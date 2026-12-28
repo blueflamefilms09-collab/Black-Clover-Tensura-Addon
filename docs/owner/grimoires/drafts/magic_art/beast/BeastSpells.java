@@ -121,15 +121,15 @@ final class BeastSpells extends MagicArt {
 
     /** Lion's Roar: a lion's head with a mane like a sunburst breaks out before him and roars; bright arcs of sound run down the cone and the ground lifts under them. */
     private static void roar(MagicMesh m, float t, float e, float len) {
-        float up = ease(e / 0.16f), left = 1 - smooth((e - 0.7f) / 0.3f), open = smooth((e - 0.14f) / 0.14f) * (1 - 0.3f * smooth((e - 0.75f) / 0.2f)), x = 2.3f + 0.6f * ease((e - 0.12f) / 0.3f), shake = 0.04f * open * sin(t * 4.1f);
-        float zl = 2.45f, turn = 1.8f;                                                          // turned across the way he looks: the open jaws show
+        float up = ease(e / 0.16f), left = 1 - smooth((e - 0.58f) / 0.34f), open = smooth((e - 0.14f) / 0.14f) * (1 - 0.3f * smooth((e - 0.75f) / 0.2f)), x = 3.5f + 0.9f * ease((e - 0.12f) / 0.3f), shake = 0.04f * open * sin(t * 4.1f);
+        float zl = 2.5f, turn = 1.8f;                                                          // turned across the way he looks: the open jaws show
         PaintFigure.rest(); PaintFigure.bend(0, -0.14f * open + shake, shake, 0); PaintFigure.bend(1, 0.72f * open, 0, 0);
-        LION.draw(m, x, 0.45f, zl, 0.092f * up, PI / 2 + turn, 0, -99, 99, 0.1f, fade(left));
-        m.halo(x, 0.7f, zl, 1.2f, 2.8f, alpha(FLARE, 0.6f * left * up));
-        for (int i = 0; i < 4; i++) lick(m, x - 0.6f, -0.3f + 0.6f * i, zl + 1.0f, -0.7f, 0.15f * (i - 1), 1.1f, 0.24f, t, i, DEEP, GOLD, left * up);      // the mane streams back from the roar
+        LION.draw(m, x, -0.15f, zl, 0.067f * up, PI / 2 + turn, 0, -99, 99, 0.1f, fade(left));
+        m.halo(x, 0, zl, 0.8f, 1.7f, alpha(FLARE, 0.4f * left * up));
+        for (int i = 0; i < 4; i++) lick(m, x - 0.4f, -0.65f + 0.4f * i, zl + 0.65f, -0.5f, 0.1f * (i - 1), 0.75f, 0.16f, t, i, DEEP, GOLD, left * up);      // the mane streams back from the roar
         for (int i = 0; i < 4; i++) {                                                          // the roar itself: thick rings, widening down the cone
             float f = (e - 0.2f - 0.11f * i) / 0.42f; if (f <= 0 || f >= 1) continue;
-            float at = x + 0.7f + (len - x) * f * 1.05f, r = 0.8f + 2.6f * f, rz = 0.8f * (1 - f);
+            float at = x + 0.5f + Math.max(1.5f, len - x) * f * 1.05f, r = 0.8f + 2.6f * f, rz = 0.8f * (1 - f);
             hoop(m, at, 0.2f, rz, 1, 0, 0, r, 0.09f * (1 - 0.6f * f), 0.05f, i, 22, AMBER, CREAM, 1 - smooth((f - 0.6f) / 0.4f));
             ripple(m, at - 0.25f, 0.2f, rz, 1, 0, 0, r * 1.25f, 0.35f + 0.5f * f, alpha(FLARE, 1 - f));
         }
@@ -287,16 +287,26 @@ final class BeastSpells extends MagicArt {
             float a = i * TAU / n, c = cos(a), d = sin(a), high = (1.4f + 1.0f * rnd(i, 3)) * flare;
             lick(m, c * r * 1.05f, 0.05f, d * r * 1.05f, -c * r * 0.35f, high * 1.2f, -d * r * 0.35f, 0.36f * flare, t, i, i % 2 == 0 ? RED : DEEP, i % 3 == 0 ? GOLD : FLARE, flare);
         }
-        float ex = m.eye(0), ez = m.eye(2), el = Math.max(0.01f, len(ex, 0, ez)), ax = -ez / el, az = ex / el, rise = ease((e - 0.08f) / 0.3f), q = r * (0.8f + 0.2f * rise), py = 0.8f + 2.0f * rise, stand = span(e, 0.08f, 0.2f, 0.72f, 0.95f);
-        print(m, 0, py, 0, ax * q * 1.3f, 0, az * q * 1.3f, 0, q * 1.3f, 0, DEEP, stand);             // the sign of the beast, upright, turned to whoever looks
-        print(m, ex / el * 0.08f, py, ez / el * 0.08f, ax * q, 0, az * q, 0, q, 0, blend(GOLD, CREAM, clamp(1.6f - e * 4)), stand);
-        m.halo(0, py, 0, 1.0f, r * 1.9f, alpha(FLARE, 0.55f * stand));
-        float look = span(e, 0.25f, 0.38f, 0.6f, 0.72f);
-        if (look > 0.02f) for (int k = -1; k < 2; k += 2) {                                       // eyes in the fire
-            float y = 1.2f + 0.05f * sin(t * 0.4f);
-            point3(m, 0, y, k * 0.16f, 0, 0.16f, k * 0.5f, 0.24f * look, 0.02f, 0.4f, 0.4f, 4, 0, GOLD, CREAM, look); point3(m, 0, y, -k * 0.16f, 0, 0.16f, -k * 0.5f, 0.24f * look, 0.02f, 0.4f, 0.4f, 4, 0, GOLD, CREAM, look);
-            m.light(0, y, k * 0.4f, 0.45f, GOLD, look);
+        float ex = m.eye(0), ez = m.eye(2), el = Math.max(0.01f, len(ex, 0, ez)), fx = ex / el, fz = ez / el, ax = fz, az = -fx, rise = ease((e - 0.08f) / 0.3f), q = r * (0.55f + 0.45f * rise), py = 0.7f + 1.2f * rise, stand = span(e, 0.08f, 0.2f, 0.72f, 0.95f);
+        for (int i = 0, n = m.some(17, 11); i < n; i++) {                                          // the mane: flames standing out all round a face, turned to whoever looks
+            float a = i * TAU / n + 0.1f * sin(t * 0.2f), c = cos(a), d = sin(a), far = q * (i % 2 == 0 ? 1.0f : 0.68f) * (d < -0.5f ? 0.75f : 1);
+            lick(m, ax * c * q * 0.42f - fx * 0.15f, py + d * q * 0.42f, az * c * q * 0.42f - fz * 0.15f, ax * c * far, d * far + 0.18f * q, az * c * far, 0.3f * q * stand, t, i, i % 2 == 0 ? RED : DEEP, i % 2 == 0 ? FLARE : GOLD, stand);
         }
+        if (stand > 0.04f) {
+            box(m, 0, py, 0, ax * q * 0.52f, 0, az * q * 0.52f, 0, q * 0.5f, 0, fx * q * 0.2f, 0, fz * q * 0.2f, DEEP, AMBER, stand);                                             // skull
+            box(m, fx * q * 0.3f, py - q * 0.22f, fz * q * 0.3f, ax * q * 0.28f, 0, az * q * 0.28f, 0, q * 0.17f, 0, fx * q * 0.16f, 0, fz * q * 0.16f, AMBER, CREAM, stand);     // muzzle
+            box(m, fx * q * 0.47f, py - q * 0.11f, fz * q * 0.47f, ax * q * 0.11f, 0, az * q * 0.11f, 0, q * 0.065f, 0, fx * q * 0.03f, 0, fz * q * 0.03f, NIGHT, BROWN, stand);   // nose
+            for (int k = -1; k < 2; k += 2) {
+                float bx = fx * q * 0.24f + ax * k * q * 0.25f, bz = fz * q * 0.24f + az * k * q * 0.25f;
+                point3(m, bx, py + q * 0.1f, bz, ax * k * q * 0.24f, q * 0.11f, az * k * q * 0.24f, q * 0.085f * stand, 0.001f, 0.45f, 0.5f, 4, 0, CREAM, HOLY, stand);                   // eyes, slanting
+                point3(m, bx, py + q * 0.21f, bz, ax * k * q * 0.3f, q * 0.14f, az * k * q * 0.3f, q * 0.075f * stand, 0.001f, 0.3f, 1, 4, 0, NIGHT, BROWN, stand);                          // brows
+                point3(m, fx * q * 0.42f + ax * k * q * 0.15f, py - q * 0.36f, fz * q * 0.42f + az * k * q * 0.15f, 0, -q * 0.34f, 0, q * 0.06f * stand, 0.001f, 0.2f, 1, 4, 0, HOLYDEEP, CREAM, stand);   // fangs
+                point3(m, ax * k * q * 0.42f, py + q * 0.38f, az * k * q * 0.42f, ax * k * q * 0.22f, q * 0.42f, az * k * q * 0.22f, q * 0.17f * stand, 0.001f, 0.3f, 1, 4, 0, DEEP, GOLD, stand);      // ears
+                m.light(bx + fx * q * 0.1f, py + q * 0.14f, bz + fz * q * 0.1f, 0.4f, GOLD, stand);
+            }
+        }
+        m.halo(0, py, 0, 1.0f, r * 1.7f, alpha(FLARE, 0.45f * stand));
+        print(m, 0, 0.13f, 0, 0, 0, s * 0.8f, s * 0.8f, 0, 0, AMBER, left);
         sparks(m, 0, 1.0f, 0, r * 2.0f, clamp((e - 0.55f) / 0.45f), 24, 5, CREAM, FLARE);
         m.light(0, 0.4f, 0, r * 1.6f, FLARE, clamp(1 - e * 2.6f));
     }
@@ -337,14 +347,16 @@ final class BeastSpells extends MagicArt {
         }
         hoop(m, 0, 0.1f, 0, 0, 1, 0, Math.max(0.1f, reach), 0.06f, 0.04f, t * 0.03f, 40, AMBER, CREAM, k);
         for (int i = 0; i < 6; i++) {                                                              // the eyes' marks: a slit pupil in a diamond
-            float b = i * TAU / 6 + 0.5f, d = r * (0.45f + 0.4f * rnd(i, 5)), in = span(e, 0.2f + 0.05f * i, 0.3f + 0.05f * i, 0.78f, 0.95f), q = 0.55f * (1 + 0.8f * (1 - in));
+            float b = i * TAU / 6 + 0.5f, d = r * (0.45f + 0.4f * rnd(i, 5)), in = span(e, 0.2f + 0.05f * i, 0.3f + 0.05f * i, 0.78f, 0.95f), q = 0.8f * (1 + 0.6f * (1 - in));
             if (in < 0.03f) continue;
             float px = cos(b) * d, pz = sin(b) * d, py = 1.4f + 0.15f * sin(t * 0.3f + i), sx = -sin(b), sz = cos(b);
             for (int s = -1; s < 2; s += 2) {
-                for (int j = 0; j <= 6; j++) { float f = j / 6f * 2 - 1; m.point(px + sx * f * q * 1.35f, py + s * q * 0.7f * (1 - f * f), pz + sz * f * q * 1.35f, 0.075f * in, alpha(GOLD, in)); }
-                m.ribbon(RIBBON, false, 1, 0.3f);
+                for (int o = 0; o < 2; o++) {
+                    for (int j = 0; j <= 6; j++) { float f = j / 6f * 2 - 1; m.point(px + sx * f * q * 1.35f, py + s * q * 0.7f * (1 - f * f), pz + sz * f * q * 1.35f, (o == 0 ? 0.19f : 0.08f) * in, alpha(o == 0 ? DEEP : GOLD, in)); }
+                    m.ribbon(RIBBON, false, 1, 0.3f);
+                }
             }
-            point3(m, px, py, pz, 0, q * 0.55f, 0, 0.13f * in, 0.02f, 0.02f, 1, 4, b, AMBER, CREAM, in); point3(m, px, py, pz, 0, -q * 0.55f, 0, 0.13f * in, 0.02f, 0.02f, 1, 4, b, AMBER, CREAM, in);
+            point3(m, px, py, pz, 0, q * 0.55f, 0, 0.2f * in, 0.02f, 0.02f, 1, 4, b, BROWN, GOLD, in); point3(m, px, py, pz, 0, -q * 0.55f, 0, 0.2f * in, 0.02f, 0.02f, 1, 4, b, AMBER, CREAM, in);
         }
         sparks(m, 0, 1.6f, 0, 2.4f, clamp(e * 2.2f), 14, 2, CREAM, AMBER);
     }

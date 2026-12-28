@@ -236,10 +236,10 @@ final class CurseSpells extends MagicArt {
     private void slop(MagicMesh m, float t, float dur) {
         float e = t / dur, left = 1 - smooth((e - 0.65f) / 0.35f), open = ease(t / 3) * 1.7f, x = 1.9f;
         for (int k = -1; k < 2; k += 2) {                                                                  // the two open pages
-            box(m, x, -0.45f, k * 0.42f * open, 0.34f, 0.04f * k, 0, 0, 0.035f, 0, 0, k * 0.1f, 0.42f * open, 0xFF241008, 0xFF6A3A20, left);
-            box(m, x, -0.39f, k * 0.40f * open, 0.29f, 0.035f * k, 0, 0, 0.02f, 0, 0, k * 0.09f, 0.36f * open, 0xFF8A7A58, 0xFFE8DCB8, left);
+            box(m, x, -0.45f, k * 0.58f * open, 0.3f, 0.48f, 0, -0.04f, 0.03f, 0, 0, k * 0.14f, 0.58f * open, 0xFF241008, 0xFF6A3A20, left);
+            box(m, x - 0.06f, -0.41f, k * 0.56f * open, 0.26f, 0.42f, 0, -0.03f, 0.022f, 0, 0, k * 0.13f, 0.50f * open, 0xFF8A7A58, 0xFFE8DCB8, left);
         }
-        shown(m, MARK, x, 0.3f + 0.3f * open, 0, 0.45f * open, t * 0.1f, alpha(VIOLET, left));
+        shown(m, MARK, x, 0.55f + 0.35f * open, 0, 0.55f * open, t * 0.1f, alpha(VIOLET, left));
         for (int k = 0; k < 3; k++) {
             int n = 8;
             for (int i = 0; i < n; i++) { float f = i / (n - 1f) * ease((t - k) / 6); X[i] = x + 0.9f * f * (1 + 0.3f * k); Y[i] = -0.45f - 1.1f * f * f; Z[i] = (k - 1) * 0.75f * (1 + f) + 0.08f * sin(f * 9 - t); W[i] = (0.3f - 0.08f * f) * left; }
@@ -467,16 +467,18 @@ final class CurseSpells extends MagicArt {
         hexMark(m, len, 1.6f, -0.9f, 0.55f * grow, 0, left);
     }
 
-    /** Hex Swarm: a little one-eyed hex on bat wings weaves in, buzzing, sting first (one for each). */
+    /** Hex Swarm: a one-eyed hex on bat wings with two smaller ones buzzing round it, sting first (one swarm for each bolt). */
     private void swarm(MagicMesh m, float t, float dur, float len) {
         float arrive = dur * 0.85f, f = clamp(t / arrive), left = 1 - smooth((t - arrive) / (dur - arrive));
         float x = 1.2f + Math.max(0, len - 1.2f) * f, y = 0.2f + 1.2f * sin(PI * f) + 0.18f * sin(t * 2.1f), z = 1.0f * sin(TAU * f) + 0.2f * sin(t * 1.4f);
         if (t < 6) { float k = 1 - t / 6; across(m, SCRIPT, 2.4f, 0.2f, 0, 0.5f + 0.15f * t, t * 0.3f, alpha(VIOLET, k)); }
-        imp(m, x, y, z, 0.1f * (0.5f + 0.5f * ease(t / 3)), PI / 2 - 0.5f * cos(TAU * f), 0.35f * cos(PI * f), t * 2.6f, left);
-        m.sprite(SOFT, true, x, y, z, 1.0f, 0, alpha(VIOLET, 0.65f * left));
+        float grown = 0.5f + 0.5f * ease(t / 3), yaw = PI / 2 - 0.5f * cos(TAU * f);
+        imp(m, x, y, z, 0.17f * grown, yaw, 0.35f * cos(PI * f), t * 2.6f, left);
+        for (int k = -1; k < 2; k += 2) { float a = t * 0.8f + k * PI / 2; imp(m, Math.max(1.2f, x - 1.3f - 0.4f * k), y + 0.9f * sin(a) * grown, z + k * 1.5f * grown + 0.3f * cos(a), 0.085f * grown, yaw, 0.2f * sin(a), t * 3.1f + k, left); }
+        m.sprite(SOFT, true, x, y, z, 1.6f, 0, alpha(VIOLET, 0.65f * left));
         for (int k = -1; k < 2; k += 2) {                                                                    // its buzzing wake
             int n = 16;
-            for (int i = 0; i < n; i++) { float g = Math.max(0, f - 0.4f * (1 - i / (n - 1f))), px = 1.2f + Math.max(0, len - 1.2f) * g; m.point(px, 0.2f + 1.2f * sin(PI * g) + 0.3f * sin(px * 3.3f + k * 2), 1.0f * sin(TAU * g) + k * 0.35f * cos(px * 3.3f), 0.04f + 0.17f * i / (n - 1f), alpha(k < 0 ? VIOLET : SICK, left * smooth(i / 8f))); }
+            for (int i = 0; i < n; i++) { float g = Math.max(0, f - 0.4f * (1 - i / (n - 1f))), px = 1.2f + Math.max(0, len - 1.2f) * g; m.point(px, 0.2f + 1.2f * sin(PI * g) + 0.3f * sin(px * 3.3f + k * 2), 1.0f * sin(TAU * g) + k * 0.35f * cos(px * 3.3f), 0.06f + 0.34f * i / (n - 1f), alpha(k < 0 ? VIOLET : SICK, left * smooth(i / 8f))); }
             m.ribbon(SOFT, false, 0, 0.5f);
         }
         for (int i = 0, n = m.some(5, 3); i < n; i++) { float g = frac(t / 8 + i * 0.381f), q = Math.max(0, f - 0.3f * g); speck(m, 1.2f + Math.max(0, len - 1.2f) * q, 0.2f + 1.2f * sin(PI * q) - 0.8f * g * g, sin(TAU * q) + 0.5f * sin(i * 2.4f), 0.1f * (1 - g) * left, i + t * 0.3f, i % 2 == 0 ? INK : VIOLET); }
@@ -726,18 +728,18 @@ final class CurseSpells extends MagicArt {
         float lunge = ease(t / 5), shut = smooth((t - 6) / 3), k = 1 - smooth((e - 0.72f) / 0.28f), shake = t > 9 && t < 20 ? 0.12f * sin(t * 2.6f) : 0;
         lizard(m, mix(-3.4f, -1.55f, lunge), mix(-1.0f, -0.55f, lunge) + Math.abs(shake) - 0.4f * smooth((e - 0.6f) * 3), shake, 0.062f * p, t * 0.9f, (1 - shut) * lunge + 0.12f, -0.55f * lunge * (1 - 0.4f * smooth((e - 0.6f) * 3)), k);
         for (int s = -1; s <= 1; s += 2) {                                                                          // the clamp itself, larger than life: two curved jaws
-            float y = 0.25f + s * mix(1.75f, 0.4f, shut) * p, gone = 1 - smooth((t - 12) / 6);
+            float y = 0.45f + s * mix(2.0f, 0.55f, shut) * p, gone = 1 - smooth((t - 12) / 6);
             if (gone < 0.03f) continue;
-            for (int i = 0; i <= 10; i++) { float a = -1.7f + 0.34f * i; X[i] = -0.25f + cos(a) * 1.15f * p; Y[i] = y + s * 0.14f * cos(a); Z[i] = sin(a) * 1.55f * p; W[i] = (0.06f + 0.16f * cos(a * 0.85f)) * gone * p; }
+            for (int i = 0; i <= 10; i++) { float a = -1.7f + 0.34f * i; X[i] = -0.25f + cos(a) * 1.45f * p; Y[i] = y + s * 0.18f * cos(a); Z[i] = sin(a) * 2.05f * p; W[i] = (0.09f + 0.24f * cos(a * 0.85f)) * gone * p; }
             cord(m, 11, BRASS, gone);
-            for (int i = 1; i < 10; i++) thorn(m, X[i], Y[i], Z[i], -0.05f, -s * (i % 2 == 1 ? 1.2f : 0.65f) * p * gone, 0, 0.16f * p * gone, 0xFF8A7A58, BONE);
+            for (int i = 1; i < 10; i++) thorn(m, X[i], Y[i], Z[i], -0.05f, -s * (i % 2 == 1 ? 1.45f : 0.8f) * p * gone, 0, 0.21f * p * gone, 0xFF8A7A58, BONE);
         }
         if (t > 8) {
             float h = (t - 8) / (dur - 8);
             m.light(0, 0.2f, 0, 1.8f * p, SICK, 1 - smooth(h * 4));
             FlowWet.dye(0xFF12280A, 0xFF6ACC28, LIME); FlowWet.crown(m, 0, -0.9f, 0, 0, 1, 0, 1.9f * p, 2.0f * p, clamp(h * 1.8f), 8, 2, k);
             shatter(m, 0, 0.2f, 0, 2.6f * p, clamp(h * 1.6f), 18, 6, SICK, BRASS);
-            for (int s = -1; s < 2; s += 2) hexMark(m, 0, 1.9f, s * 0.6f, 0.5f * ease(h * 4) * p, s * 0.2f, k);
+            for (int s = -1; s < 2; s += 2) hexMark(m, 0, 2.4f, s * 0.75f, 0.65f * ease(h * 4) * p, s * 0.2f, k);
             for (int i = 0, n = m.some(7, 4); i < n; i++) { float f = frac(h * 3 + i * 0.381f); speck(m, 0.5f * sin(i * 2.4f), 0.7f - 1.6f * f * f, 0.5f * cos(i * 2.4f), 0.1f * (1 - f) * k, i + t * 0.2f, SICK); }
             blot(m, 0, -0.96f, 0, 1.6f * p * ease(h * 3), t, 4, BOG, SICK, k);
         }
@@ -776,9 +778,10 @@ final class CurseSpells extends MagicArt {
         float k = 1 - smooth((e - 0.6f) / 0.4f);
         for (int s = 0; s < 5; s++) {
             int n = 10;
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = s * TAU / 5 + f * 2.6f + t * 0.18f, q = (1.35f + 0.5f * e) * p; m.point(cos(a) * q, -0.9f + 2.4f * ease(e * 1.4f) * f + 1.0f * e, sin(a) * q, (0.03f + 0.13f * sin(PI * f)) * p, alpha(blend(s % 2 == 0 ? VIOLET : SICK, 0xFFFFFFFF, e), k)); }
-            m.ribbon(RIBBON, false, 1.5f, -t * 0.1f);
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = s * TAU / 5 + f * 2.6f + t * 0.18f, q = (1.45f + 0.5f * e) * p; X[i] = cos(a) * q; Y[i] = -0.9f + 2.4f * ease(e * 1.4f) * f + 1.0f * e; Z[i] = sin(a) * q; W[i] = (0.06f + 0.26f * sin(PI * f)) * p * k; }
+            cord(m, n, s % 2 == 0 ? VIOLET : SICK, k);
         }
+        for (int i = 0; i < 7; i++) { float a = i * TAU / 7 + 0.3f, q = 1.55f * p; thorn(m, cos(a) * q, -0.9f, sin(a) * q, cos(a) * 0.6f * p, 1.7f * p * ease(e * 3) * k, sin(a) * 0.6f * p, 0.22f * p * k, INK, i % 2 == 0 ? VIOLET : 0xFF5AA828); }
         for (int i = 0, n = m.some(12, 8); i < n; i++) {                                                             // the rags of the old curses
             float a = i * 2.39996f, f = clamp(e * 1.5f - 0.4f * rnd(i, 3)), q = (0.35f + 1.5f * ease(f)) * p, y = -0.7f + 1.6f * rnd(i, 2) + 1.9f * f, w = 0.2f * (1 - f) * p;
             box(m, cos(a) * q, y, sin(a) * q, cos(a + f * 6) * w, 0, sin(a + f * 6) * w, 0, w * 1.5f, 0, -sin(a) * 0.03f, 0, cos(a) * 0.03f, blend(INK, VIOLET, f), blend(0xFF5A2A90, 0xFFFFFFFF, f), 1 - smooth((f - 0.7f) / 0.3f));
@@ -808,12 +811,12 @@ final class CurseSpells extends MagicArt {
         PaintFigure.bend(6, 0.3f * sin(gait), 0, 0.25f * sin(gait * 0.7f));
         BULL.draw(m, x - 0.6f * fire * (0.5f + 0.5f * sin(t * 2)), y, 0, s, PI / 2, 0.035f * sin(gait) * charge, ground, 99, 0.5f, 0xFFFFFFFF);
         blot(m, x, ground + 0.03f, 0, 4.2f * ease(t / 4) * (1 + 0.5f * melt), t, 5, BOG, VIOLET, 1 - smooth((t - dur + 5) / 5));
-        shown(m, MARK, x + 29.4f * s, y + 27.6f * s, 0, 0.8f, 0, alpha(PALE, rise * (1 - melt) * (0.7f + 0.3f * sin(t * 0.6f))));
+        shown(m, MARK, x + 35 * s, y + (28 - 3 * charge) * s, 0, 0.8f, 0, alpha(PALE, rise * (1 - melt) * (0.7f + 0.3f * sin(t * 0.6f))));
         if (t < 41) {
             for (int k = -1; k < 2; k += 2) {                                                                      // cannon mouths and horn smoke
-                for (int j = 0; j < 2; j++) { float cx = x + (j == 0 ? 3 : -10) * s; m.sprite(SOFT, true, cx, y + 27 * s, k * 21.5f * s, 0.65f + 1.1f * fire, 0, alpha(VIOLET, rise * (0.55f + 0.45f * fire))); if (fire > 0) { across(m, SCRIPT, cx, y + 27 * s, k * (22 * s + fire * 0.6f), 1.3f * fire, t * 0.4f, alpha(LILAC, fire)); fume(m, cx, y + 31 * s, k * (24 * s + 0.8f * (t - 28) / 8), 0.85f, t, j + k + 3, fire); } }
+                for (int j = 0; j < 2; j++) { float cx = x + (j == 0 ? 4 : -12) * s; m.sprite(SOFT, true, cx, y + 29 * s, k * 21.8f * s, 0.65f + 1.1f * fire, 0, alpha(VIOLET, rise * (0.55f + 0.45f * fire))); if (fire > 0) { across(m, SCRIPT, cx, y + 29 * s, k * (22 * s + fire * 0.6f), 1.3f * fire, t * 0.4f, alpha(LILAC, fire)); fume(m, cx, y + 33 * s, k * (24 * s + 0.8f * (t - 28) / 8), 0.85f, t, j + k + 3, fire); } }
                 int n = 12;
-                for (int i = 0; i < n; i++) { float f = i / (n - 1f); m.point(x + 25 * s - 10 * f * Math.min(1, run / 8), y + 49 * s - 2 * f + 0.5f * sin(f * 8 - t * 0.6f), k * (24 * s + 0.7f * sin(f * 5)), (0.14f + 0.6f * f), alpha(blend(VIOLET, BOG, f), 0.9f * rise * (1 - f * f) * (1 - melt))); }
+                for (int i = 0; i < n; i++) { float f = i / (n - 1f); m.point(x + 34 * s - 10 * f * Math.min(1, run / 8), y + 49 * s - 2 * f + 0.5f * sin(f * 8 - t * 0.6f), k * (27 * s + 0.7f * sin(f * 5)), (0.14f + 0.6f * f), alpha(blend(VIOLET, BOG, f), 0.9f * rise * (1 - f * f) * (1 - melt))); }
                 m.ribbon(SMOKE, false, 2.5f, -t * 0.08f);
             }
         }
@@ -874,9 +877,10 @@ final class CurseSpells extends MagicArt {
     /** The sickness biting again: a small skull swells out of a blister over the foe and bursts. */
     private void sickTick(MagicMesh m, float t, float e, float p) {
         float grow = ease(e * 2.5f), k = 1 - smooth((e - 0.6f) / 0.4f);
-        PaintFigure.rest(); SKULL.draw(m, 0, 1.45f + 0.5f * grow, 0, 0.085f * grow, -PI / 2 + t * 0.38f, 0, -99, 99, 0.1f, tone(k));
+        PaintFigure.rest(); SKULL.draw(m, 0, 1.7f + 0.9f * grow, 0, 0.15f * grow, -PI / 2 + t * 0.38f, 0, -99, 99, 0.1f, tone(k));
         for (int i = 0, n = m.some(5, 3); i < n; i++) { float a = i * 2.4f, f = clamp(e * 1.5f - i * 0.08f); FlowWet.dye(BOG, i % 2 == 0 ? VIOLET : 0xFF6AC028, LIME); FlowWet.glob(m, cos(a) * 0.65f, -0.2f + 1.0f * f, sin(a) * 0.65f, 0, 1, 0, 0.22f * sin(PI * f), 0.3f, t, i, 6, k); }
-        ripple(m, 0, -0.85f, 0, 0, 1, 0, 1.6f, e, SICK); hoop(m, 0, 0.5f * e, 0, 0, 1, 0, 0.75f, 0.05f, 0.04f, t * 0.2f, 14, INK, VIOLET, k);
+        ripple(m, 0, -0.85f, 0, 0, 1, 0, 1.8f, e, SICK); hoop(m, 0, 0.5f * e, 0, 0, 1, 0, 1.1f, 0.12f, 0.09f, t * 0.2f, 14, INK, VIOLET, k);
+        for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + e; thorn(m, cos(a) * 1.3f, -0.9f, sin(a) * 1.3f, -cos(a) * 0.45f, 1.8f * grow * k, -sin(a) * 0.45f, 0.17f * k, INK, i % 2 == 0 ? VIOLET : 0xFF5AA828); }
     }
 
     /** The needle's prick: more needles drive in from every side, and the strength drips out of it in sinking arrows. */
@@ -922,13 +926,15 @@ final class CurseSpells extends MagicArt {
         for (int i = 0, n = m.some(7, 5); i < n; i++) { float a = i * TAU / n + t * 0.08f, q = R * 0.82f; shown(m, EYE, cos(a) * q, -0.5f + 0.2f * sin(t * 0.3f + i), sin(a) * q, 0.24f * born * (1 - smooth((frac(t * 0.04f + i * 0.3f) - 0.9f) * 10)), 0, alpha(LIME, k)); }
     }
 
-    /** A hex of the swarm strikes home: a small ring of fangs, a green pop and a puff of black. */
+    /** A hex of the swarm strikes home: fangs snap shut, hooked flames of curse rise over the foe and the little hexes wheel up round it under the mark. */
     private void nip(MagicMesh m, float t, float e, float p) {
-        float shut = ease(e * 4), k = 1 - smooth((e - 0.5f) / 0.5f), R = mix(2.6f, 0.8f, shut) * p;
-        for (int i = 0, n = m.some(6, 5); i < n; i++) { float a = i * TAU / n + 0.3f; thorn(m, 0, 0.2f + sin(a) * R, cos(a) * R, 0, -sin(a) * 1.3f * p * k, -cos(a) * 1.3f * p * k, 0.27f * p * k, INK, i % 2 == 0 ? BONE : VIOLET); }
-        hexMark(m, 0, 1.45f, 0, 0.55f * p * ease((e - 0.2f) * 4), 0, k);
-        m.light(0, 0.2f, 0, 1.5f * p, SICK, smooth((e - 0.1f) * 8) * (1 - smooth(e * 2)));
-        fume(m, 0, 0.2f, 0, 0.85f * p * ease(e * 2), t, 2, k * smooth(e * 6));
-        shatter(m, 0, 0.2f, 0, 2.0f * p, clamp((e - 0.15f) * 1.2f), 14, 7, SICK, VIOLET); ripple(m, 0, 0.2f, 0, 1, 0, 0, 1.8f * p, e * 1.5f, LILAC);
+        float shut = ease(e * 4), k = 1 - smooth((e - 0.6f) / 0.4f), R = mix(3.0f, 1.0f, shut) * p, up = ease(e * 2.5f);
+        for (int i = 0, n = m.some(6, 5); i < n; i++) { float a = i * TAU / n + 0.3f; thorn(m, 0, 0.2f + sin(a) * R, cos(a) * R, 0, -sin(a) * 1.5f * p * k, -cos(a) * 1.5f * p * k, 0.32f * p * k, INK, i % 2 == 0 ? BONE : VIOLET); }
+        for (int i = 0, n = m.some(7, 5); i < n; i++) { float a = i * TAU / n + 0.2f, q = 1.55f * p, h = (2.0f + 0.9f * rnd(i, 1)) * p * up * k; thorn(m, cos(a) * q, -0.9f, sin(a) * q, -cos(a) * 0.5f * p, h, -sin(a) * 0.5f * p, 0.24f * p * k, INK, i % 2 == 0 ? VIOLET : 0xFF5AA828); }
+        for (int i = 0, n = m.some(4, 2); i < n; i++) { float a = i * TAU / n + e * 7, q = (1.9f - 0.6f * e) * p; imp(m, cos(a) * q, (-0.2f + 2.2f * e) * p + 0.25f * sin(a * 2), sin(a) * q, 0.075f * p, -a, 0.2f, t * 3 + i, k); }
+        hexMark(m, 0, 2.3f * p, 0, 1.0f * p * ease((e - 0.1f) * 4), 0, k);
+        m.light(0, 0.2f, 0, 1.8f * p, SICK, smooth((e - 0.1f) * 8) * (1 - smooth(e * 2)));
+        fume(m, 0, 0.2f, 0, 1.0f * p * ease(e * 2), t, 2, k * smooth(e * 6) * 0.8f);
+        shatter(m, 0, 0.2f, 0, 2.4f * p, clamp((e - 0.15f) * 1.2f), 14, 7, SICK, VIOLET); ripple(m, 0, -0.85f, 0, 0, 1, 0, 2.2f * p, e * 1.5f, LILAC);
     }
 }

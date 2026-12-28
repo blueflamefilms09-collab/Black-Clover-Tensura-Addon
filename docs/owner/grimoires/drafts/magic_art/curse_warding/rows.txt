@@ -1,4 +1,3 @@
-# Curse-Warding Magic (book_curse_warding). ultimate_cursewarding is drawn by another system.
 curse_warding_strike CURSE_WARDING_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst*2
 hex_eater CURSE_WARDING_FX1=cast:18 CURSE_WARDING_FX3=burst*1.5
 curse_cleanse CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst*1.4

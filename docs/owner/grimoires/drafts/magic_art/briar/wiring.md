@@ -18,7 +18,8 @@ briar.sheet shows thorn_reflect, queen_of_briars and briar_whirl as zones becaus
 - Original (from the mod's own description and code): every other page.
 
 ## Not happy with
-- Casts that run straight along the look (briar_strike, briar_leap, thorn_javelin, thorn_lash after the crack) still bunch up behind the caster; from the side they read well.
-- thorn_javelin seen from behind at 20 blocks is small once it has stuck.
+- Casts that run straight along the look (briar_strike, briar_leap, thorn_lash after the crack) still bunch up behind the caster; from the side they read well.
+- thorn_javelin from behind at 20 blocks: only the slanted butt end with its leaves shows above the caster.
+- creeping_vines is small from 10 blocks behind (the patch is only 3.2 blocks).
 - queen_of_briars: 2226 faces for 60 s on one player, close to the limit; after a turn a rose cane can pass in front of her eyes.
 - Not seen in a game: movement, first-person view, the drawn height of followed effects.

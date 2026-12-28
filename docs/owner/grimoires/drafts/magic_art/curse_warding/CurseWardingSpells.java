@@ -81,6 +81,12 @@ final class CurseWardingSpells extends MagicArt {
         m.facing(x, y, z, V); float c = cos(turn), s = sin(turn), h = w * 1.9f;
         talisman(m, k, x, y, z, (V[6] * c - V[3] * s) * h, (V[7] * c - V[4] * s) * h, (V[8] * c - V[5] * s) * h, (V[3] * c + V[6] * s) * w, (V[4] * c + V[7] * s) * w, (V[5] * c + V[8] * s) * w, paper, ink);
     }
+    /** A filled flat shape of {@code sides} corners between the half sides u and v, shaded from its middle to its rim: the body of a ward. */
+    private static void disc(MagicMesh m, float x, float y, float z, float ux, float uy, float uz, float vx, float vy, float vz, int sides, float turn, int mid, int rim) {
+        if (rim >>> 24 < 4) return;
+        for (int i = 0; i <= sides; i++) { float a = turn + TAU * i / sides, c = cos(a), q = sin(a); m.node(x, y, z, .4f, .4f, mid); m.node(x + ux * c + vx * q, y + uy * c + vy * q, z + uz * c + vz * q, .4f, .4f, rim); }
+        m.net(MOON, false, 2);
+    }
     /** A ring of straight bars across the normal n (a unit vector): n sides, so four make a diamond. */
     private static void frame(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r, int sides, float turn, float half, int c) {
         if (c >>> 24 < 4 || r < .02f) return;
@@ -130,6 +136,7 @@ final class CurseWardingSpells extends MagicArt {
             float at = i * len / 4.6f, born = dur * .75f * at / len, q = span(t, born, born + 1, born + 3, born + 8);
             if (at > 1.8f && q > 0) frame(m, at, 0, 0, 1, 0, 0, (1.4f + .9f * ease((t - born) / 8)), 4, 0, .1f * q, alpha(i % 2 == 0 ? CRIMSON : BONE, q));
         }
+        disc(m, x - .03f, 0, 0, 0, .9f * s, 0, 0, 0, .9f * s, 4, t * .25f, alpha(CRIMSON, a), alpha(WINE, a));
         frame(m, x, 0, 0, 1, 0, 0, .95f * s, 4, t * .25f, .11f, alpha(BONE, a));
         frame(m, x + .05f, 0, 0, 1, 0, 0, .66f * s, 4, t * .25f, .07f, alpha(CRIMSON, a));
         rune(m, 0, x, 0, 0, 0, 0, .34f * s, 0, .34f * s, 0, alpha(PALE, a));
@@ -567,7 +574,9 @@ final class CurseWardingSpells extends MagicArt {
         point3(m, -2.2f * s + 1.4f * s * f, 0, 0, 3.2f * s, 0, 0, .24f * s, .05f, .15f, 1, 4, .8f, SHADE, BONE, a);
         for (int i = 0; i < 3; i++) {
             float q = ease((t - i * 2) / 9); if (q <= 0) continue;
-            frame(m, (i - 1) * .55f, .3f, 0, 1, 0, 0, (.7f + (2.4f - i * .4f) * q) * s, 4, PI / 2 + (i == 1 ? PI / 4 : 0), .16f * (1 - .5f * q), alpha(i == 1 ? CRIMSON : BONE, a));
+            float r = (.7f + (2.4f - i * .4f) * q) * s, turn = PI / 2 + (i == 1 ? PI / 4 : 0);
+            disc(m, (i - 1) * .55f - .02f, .3f, 0, 0, 0, r, 0, r, 0, 4, turn, alpha(CRIMSON, 0), alpha(i == 1 ? CRIMSON : WINE, .6f * a * (1 - .5f * q)));
+            frame(m, (i - 1) * .55f, .3f, 0, 1, 0, 0, r, 4, turn, .2f * (1 - .5f * q), alpha(i == 1 ? CRIMSON : BONE, a));
         }
         rune(m, 0, -.6f, .15f, 0, 0, 0, .5f * s * f, 0, .5f * s * f, 0, alpha(PALE, a));
         for (int i = 0, n = m.some(10, 5); i < n; i++) { float g = TAU * i / n, q = (.6f + 2.0f * f) * s; plaque(m, i, sin(i * 3f) * .5f, .15f + sin(g) * q, cos(g) * q, .22f, alpha(INK, a), alpha(i % 2 == 0 ? CRIMSON : ROSE, a)); }
@@ -582,7 +591,7 @@ final class CurseWardingSpells extends MagicArt {
         PaintFigure.rest(); float open = 1.15f * ease(t / 3) * (1 - shut) + .12f * Math.abs(sin(Math.max(0, t - 12) * .8f)) * (t > 12 ? 1 : 0);
         PaintFigure.bend(0, -open * .7f, 0, 0); PaintFigure.bend(1, open, 0, 0);
         float jolt = span(t, 10, 11, 12, 15) * .15f;
-        figure(MAW, m, 0, .3f + jolt, 0, .18f * s * (.7f + .3f * ease(t / 5)), -PI / 2, 0, a);
+        figure(MAW, m, 0, .65f + jolt, 0, .22f * s * (.7f + .3f * ease(t / 5)), -PI / 2, 0, a);
         float bite = span(t, 10, 11, 12, 17);
         if (bite > 0) for (int i = 0; i < 10; i++) { float g = TAU * i / 10, q = 1.7f * s + 1.3f * (t - 10) / 7; thread(m, .1f, sin(g) * q * .55f + .3f, cos(g) * q * .55f, -.2f, sin(g) * q * 1.1f + .3f, cos(g) * q * 1.1f, .2f * bite, alpha(i % 2 == 0 ? CRIMSON : BONE, bite)); }
         for (int i = 0, n = m.some(9, 5); i < n; i++) {
@@ -605,9 +614,13 @@ final class CurseWardingSpells extends MagicArt {
         }
         for (int i = 0; i < 4; i++) { float g = TAU * i / 4 + .5f, h = frac(t / dur + i * .17f); cross(m, cos(g) * 1.4f, -.5f + 3.0f * h, sin(g) * 1.4f, .32f, alpha(i % 2 == 0 ? ROSE : BONE, a * (1 - h * h))); }
         float f = ease(t / 8);
-        hoop2(m, -.95f, .3f + 2.2f * f, .16f, alpha(BONE, a), 28);
-        for (int i = 0; i <= 16; i++) { float g = TAU * i / 16; m.node(cos(g) * 1.1f, -1, sin(g) * 1.1f, .5f, .5f, alpha(0xFFFFFFFF, .75f * a)); m.node(cos(g) * 1.9f, -1 + 4.0f * f, sin(g) * 1.9f, .5f, .5f, alpha(BONE, 0)); }
+        hoop2(m, -.95f, .3f + 2.2f * f, .16f, alpha(BONE, a), 28); hoop2(m, -.94f, .3f + 1.9f * f, .14f, alpha(CRIMSON, a), 28);
+        for (int i = 0; i <= 16; i++) { float g = TAU * i / 16; m.node(cos(g) * 1.1f, -1, sin(g) * 1.1f, .5f, .5f, alpha(ROSE, .8f * a)); m.node(cos(g) * 1.9f, -1 + 4.0f * f, sin(g) * 1.9f, .5f, .5f, alpha(CRIMSON, 0)); }
         m.net(SOFT, false, 2);
+        for (int i = 0, n = m.some(7, 4); i < n; i++) {
+            float g = TAU * i / n + .2f, e = clamp((t - i * .5f) / 15), q = 1.1f + 1.1f * ease(e), al = a * (1 - e * e * e);
+            slip(m, i, cos(g) * q, -.4f + 3.1f * ease(e) + .25f * (i % 2), sin(g) * q, .3f, sin(t * .3f + i) * .35f, alpha(BONE, al), alpha(CRIMSON, al));
+        }
         float shine = span(t, 2, 6, 8, 18);
         if (shine > 0) { m.facing(0, 0, 0, V); for (int i = 0; i < 8; i++) { float g = TAU * i / 8, c = cos(g), s = sin(g), q = 1.3f + 1.2f * f, l = (i % 2 == 0 ? 1.7f : 1.0f) * shine;
             float dx = V[3] * c + V[6] * s, dy = V[4] * c + V[7] * s, dz = V[5] * c + V[8] * s;
@@ -679,9 +692,12 @@ final class CurseWardingSpells extends MagicArt {
         if (p < .7f) {
             f *= 1.6f;
             m.facing(0, 0, 0, V);
-            frame(m, 0, 0, 0, V[0], V[1], V[2], .5f + .7f * f, 6, t * .05f, .1f, alpha(BONE, a));
+            float r = .6f + .85f * f;
+            disc(m, -V[0] * .04f, -V[1] * .04f, -V[2] * .04f, V[3] * r, V[4] * r, V[5] * r, V[6] * r, V[7] * r, V[8] * r, 6, t * .05f, alpha(WINE, .1f * a), alpha(CRIMSON, .7f * a));
+            for (int i = 0; i < 6; i++) { float g = t * .05f + TAU * i / 6, c = cos(g), q = sin(g), dx = V[3] * c + V[6] * q, dy = V[4] * c + V[7] * q, dz = V[5] * c + V[8] * q; point3(m, dx * r, dy * r, dz * r, dx * .9f * f, dy * .9f * f, dz * .9f * f, .17f * a, .08f, .15f, 1, 4, 0, SHADE, BONE, a); }
+            frame(m, 0, 0, 0, V[0], V[1], V[2], r, 6, t * .05f, .14f, alpha(BONE, a));
             frame(m, 0, 0, 0, V[0], V[1], V[2], .35f + .5f * f, 6, -t * .05f, .05f, alpha(CRIMSON, a));
-            plaque(m, 1, 0, 0, 0, .28f, alpha(WINE, a), alpha(BONE, a));
+            plaque(m, 1, V[0] * .05f, V[1] * .05f, V[2] * .05f, .42f, alpha(INK, a), alpha(BONE, a));
             sparks(m, 0, 0, 0, 1.3f, t / dur, m.some(10, 5), 2, BONE, CRIMSON);
             return;
         }
@@ -697,12 +713,12 @@ final class CurseWardingSpells extends MagicArt {
     private void decayBurst(MagicMesh m, float t, float dur, float p) {
         float a = span(t, 0, 1.5f, dur - 10, dur), f = ease(t / 14);
         for (int s = 0, n = m.some(10, 6); s < n; s++) {
-            float g = TAU * s / n + .2f, up = .5f + 1.2f * rnd(s, 3);
+            float g = TAU * s / n + .2f, up = .15f + .45f * rnd(s, 3);
             for (int pass = 0; pass < 2; pass++) {
-                for (int i = 0; i <= 10; i++) { float u = i / 10f * f, q = 1.7f + 3.4f * u, w = g + .5f * sin(u * 4 + s); m.point(cos(w) * q, -.8f + sin(u * PI) * up, sin(w) * q, (pass == 0 ? .09f : .033f) * (1 - u * .6f), alpha(pass == 0 ? INK : CRIMSON, a)); }
+                for (int i = 0; i <= 10; i++) { float u = i / 10f * f, q = 1.7f + 3.4f * u, w = g + .5f * sin(u * 4 + s); m.point(cos(w) * q, -.9f + sin(u * PI) * up, sin(w) * q, (pass == 0 ? .09f : .033f) * (1 - u * .6f), alpha(pass == 0 ? INK : CRIMSON, a)); }
                 m.ribbon(RIBBON, false, 3, -t * .08f);
             }
-            for (int i = 1; i <= 3; i++) { float u = i / 3f * f, q = 1.7f + 3.4f * u, w = g + .5f * sin(u * 4 + s); plaque(m, s + i, cos(w) * q, -.8f + sin(u * PI) * up + .25f, sin(w) * q, .12f, alpha(INK, a), alpha(ROSE, a)); }
+            for (int i = 1; i <= 3; i++) { float u = i / 3f * f, q = 1.7f + 3.4f * u, w = g + .5f * sin(u * 4 + s); plaque(m, s + i, cos(w) * q, -.9f + sin(u * PI) * up + .18f, sin(w) * q, .12f, alpha(INK, a), alpha(ROSE, a)); }
         }
         hoop2(m, -.92f, .6f + 4 * f, .25f * (1 - t / dur), alpha(WINE, a), 36);
     }
@@ -743,6 +759,12 @@ final class CurseWardingSpells extends MagicArt {
             m.sprite(SMOKE, false, cos(g) * d, .2f + (.6f + 2.6f * rnd(i, 13)) * s * f + 1.4f * late, sin(g) * d, (.8f + .9f * rnd(i, 14)) * s * (.5f + f * .5f + late * .4f), g + t * .03f, alpha(i % 2 == 0 ? INK : 0xFF3A0616, born * (1 - late * late) * .85f));
             float fire = span(t, 2, 4, 10, 17);
             if (fire > 0 && i % 2 == 0) m.sprite(FLAME, true, cos(g) * d * .8f, .3f + 1.5f * rnd(i, 15) * f, sin(g) * d * .8f, 1.3f * s * f, g, alpha(i % 4 == 0 ? CRIMSON : ROSE, fire));
+        }
+        float blaze = span(t, 2, 5, 14, dur - 2);
+        if (blaze > 0) for (int i = 0, n = m.some(14, 8); i < n; i++) {     // hooked tongues of black-red fire standing up out of the ground
+            float g = i * 2.39996f + .7f, d = (.6f + 2.4f * f) * s * (.45f + .55f * rnd(i, 21)), high = (2.2f + 2.4f * rnd(i, 22)) * s * ease(t / 7) * blaze * (1 + .12f * sin(t * .9f + i)), c = cos(g), q = sin(g);
+            thorn(m, c * d, -.9f, q * d, c * .9f - q * .5f, high, q * .9f + c * .5f, .42f * s * blaze, INK, CRIMSON);
+            thorn(m, c * (d + .35f), -.9f, q * (d + .35f), c * .4f + q * .4f, high * .6f, q * .4f - c * .4f, .24f * s * blaze, CRIMSON, i % 2 == 0 ? ROSE : PALE);
         }
         float core = born * (1 - clamp((t - 14) / 10));
         if (core > .03f) for (int i = 0; i < 5; i++) cube(m, sin(i * 2.5f) * .5f * s, .4f + i * .7f * s * ease(t / 16), cos(i * 2.5f) * .5f * s, (i == 4 ? 1.2f : .8f) * s * core, t * .12f + i, i % 2 == 0 ? CRIMSON : ROSE, 0xFFFFF2F4);

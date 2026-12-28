@@ -255,15 +255,15 @@ final class DiceSpells extends MagicArt {
 
     /** Critical Roll: a crimson die thrown like a blade, two cuts of light scissoring round it. */
     private void critical(MagicMesh m, float t, float dur, float len) {
-        float out = 1 - smooth((t - dur + 4) / 4), fly = clamp(t / (0.55f * dur)), x = mix(1.2f, len, fly), y = 0, spin = t * 1.5f;
+        float out = 1 - smooth((t - dur + 4) / 4), fly = clamp(t / (0.55f * dur)), x = mix(1.2f, len, fly), y = 2.1f * sin(PI * fly), side = 2.3f * sin(PI * fly), spin = t * 1.5f;
         if (t < 7) for (int k = -1; k <= 1; k += 2) { float o = ease(t / 4), gone = 1 - smooth((t - 3) / 4); for (int i = 0; i <= 8; i++) { float u = (i / 8f - 0.5f) * 2 * o; m.point(1.7f + 0.3f * u * u, u * 1.35f, k * u * 1.6f, 0.16f * (1 - u * u * 0.9f) * gone, i < 3 || i > 5 ? SCARLET : SUN); } m.blade(MOON, false, 1, 0, 0, 1, -k); }
         for (int k = -1; k <= 1; k += 2) {
-            for (int i = 0; i <= 14; i++) { float u = i / 14f, bx = x + 0.6f - u * Math.min(3.8f, x - 0.6f), a = k * (u * 4.4f - t * 0.9f) + (k > 0 ? 0 : PI); m.point(bx, sin(a) * (1.4f + 0.18f * x) * sin(PI * clamp(u * 0.9f + 0.1f)), cos(a) * (1.4f + 0.18f * x) * sin(PI * clamp(u * 0.9f + 0.1f)), 0.56f * sin(PI * clamp(u + 0.06f)) * out, blend(SUN, SCARLET, clamp(u * 2.2f))); }
+            for (int i = 0; i <= 14; i++) { float u = i / 14f, bx = x + 0.6f - u * Math.min(3.8f, x - 0.6f), a = k * (u * 4.4f - t * 0.9f) + (k > 0 ? 0 : PI); float q = clamp((bx - 1.2f) / Math.max(1, len - 1.2f)); m.point(bx, 2.1f * sin(PI * q) + sin(a) * (1.4f + 0.18f * x) * sin(PI * clamp(u * 0.9f + 0.1f)), 2.3f * sin(PI * q) + cos(a) * (1.4f + 0.18f * x) * sin(PI * clamp(u * 0.9f + 0.1f)), 0.56f * sin(PI * clamp(u + 0.06f)) * out, blend(SUN, SCARLET, clamp(u * 2.2f))); }
             m.ribbon(STREAK, false, 1, -t * 0.2f);
         }
-        m.streak(SOFT, true, x, y, 0, -Math.min(x - 0.6f, 5.5f), 0, 0, 0.7f, alpha(SCARLET, 0.9f * out), alpha(SCARLET, 0));
-        m.halo(x, y, 0, 0.8f, 1.2f * out, alpha(SCARLET, 0.6f));
-        d20(m, RUNEC, x, y, 0, (1.6f + 0.08f * x) * out * (0.6f + 0.4f * smooth(t / 3)), 7, spin, spin * 0.6f, spin * 0.5f, 0, WHITE);
+        m.streak(SOFT, true, x, y, side, -Math.min(x - 0.6f, 5.5f), -y * 0.4f, -side * 0.4f, 0.7f, alpha(SCARLET, 0.9f * out), alpha(SCARLET, 0));
+        m.halo(x, y, side, 0.8f, 1.2f * out, alpha(SCARLET, 0.6f));
+        d20(m, RUNEC, x, y, side, (1.7f + 0.08f * x) * out * (0.6f + 0.4f * smooth(t / 3)), 7, spin, spin * 0.6f, spin * 0.5f, 0, WHITE);
     }
 
     /** Bowling Roll: a heavy die tumbles corner over corner down the lane and sends the pins flying. */
@@ -413,8 +413,8 @@ final class DiceSpells extends MagicArt {
         for (int k = 0; k < 2; k++) {
             float beat = (t - 3) / 10 + k * 0.5f; if (beat < 0) continue; int no = (int) beat; float ph = beat - no, a = no * 2.3f + k * PI * 0.7f, e = ph * (2 - ph);
             for (int d = 0; d < 2; d++) {
-                float b = a + (d == 0 ? 0.25f : -0.25f), x = mix(cos(a) * r * 0.86f, -cos(b) * r * 0.45f, e), z = mix(sin(a) * r * 0.86f, -sin(b) * r * 0.45f, e), s = 1.15f * in * out;
-                float hop = ph < 0.55f ? 3.6f * sin(PI * ph / 0.55f) : ph < 0.8f ? 0.9f * sin(PI * (ph - 0.55f) / 0.25f) : 0, spin = 10 * (1 - e);
+                float b = a + (d == 0 ? 0.25f : -0.25f), x = mix(cos(a) * r * 0.86f, -cos(b) * r * 0.45f, e), z = mix(sin(a) * r * 0.86f, -sin(b) * r * 0.45f, e), s = 1.75f * in * out;
+                float hop = ph < 0.55f ? 4.6f * sin(PI * ph / 0.55f) : ph < 0.8f ? 0.9f * sin(PI * (ph - 0.55f) / 0.25f) : 0, spin = 10 * (1 - e);
                 shade(m, x, 0.1f, z, s * 0.8f);
                 if (ph < 0.6f) m.streak(SOFT, true, x, 0.5f + hop, z, (cos(a) * r * 0.86f - x) * 0.4f, 0.3f, (sin(a) * r * 0.86f - z) * 0.4f, 0.28f, alpha(LILAC, 0.85f), alpha(VIOLET, 0));
                 d6(m, d == 0 ? RED : IVORY, x, 0.12f + s / 2 + hop, z, s, 1 + (no * 5 + d * 3 + k) % 6, spin, spin * 0.8f, a + d, 0, WHITE);
@@ -466,7 +466,7 @@ final class DiceSpells extends MagicArt {
         d20(m, crit ? CRIT : RUNE, 0, y, 0, s, crit ? 20 : 7, 9 * (1 - fall), 7 * (1 - fall), 0.6f, crit ? -0.75f : 0, WHITE);
         if (t < 4) return;
         float g = clamp((t - 4) / (dur - 4));
-        wheel(m, 0, gy + 2.2f, 0, m.eye(0), m.eye(2), (crit ? 2.6f : 2.0f) * o, t * 0.12f, crit ? DEEP : AMBER, GOLD, left);
+        wheel(m, 0, gy + 3.1f, 0, m.eye(0), m.eye(2), (crit ? 2.9f : 2.5f) * o, t * 0.12f, crit ? DEEP : AMBER, GOLD, left);
         hoop(m, 0, gy + 0.1f, 0, 0, 1, 0, reach * o, 0.14f * left, 0.07f, t * 0.05f, 36, crit ? DEEP : NIGHT, crit ? GOLD : VIOLET, left);
         hoop(m, 0, gy + 0.1f, 0, 0, 1, 0, reach * 0.62f * o, 0.07f * left, 0.05f, -t * 0.08f, 28, NIGHT, VIOLET, left);
         for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + 0.2f, c = cos(a), d = sin(a); box(m, c * reach * 0.81f * o, gy + 0.1f, d * reach * 0.81f * o, c * reach * 0.19f * o, 0, d * reach * 0.19f * o, 0, 0.04f, 0, -d * 0.08f * left, 0, c * 0.08f * left, DEEP, GOLD, left); pip(m, c * reach * o, gy + 0.3f, d * reach * o, 0.16f * left, i % 2 == 0 ? SCARLET : INK); }
@@ -522,7 +522,13 @@ final class DiceSpells extends MagicArt {
             pip(m, x, y, z, 0.28f * left * smooth(e * 9), i == 0 ? SCARLET : i % 2 == 0 ? LILAC : VIOLET);
         }
         for (int i = 0; i < 6; i++) { float a = i * TAU / 6, x = cos(a) * 1.7f * o, z = sin(a) * 1.7f * o; m.streak(SOFT, true, x, -0.85f, z, x * 0.3f, 2.8f * sin(PI * clamp(e * 1.3f)), z * 0.3f, 0.26f * left, alpha(LILAC, 0.95f), alpha(VIOLET, 0)); }
-        d6(m, IVORY, 0, 1.3f + 1.4f * o - 0.3f * e, 0, 1.2f * left, 6, 8 * (1 - o), 6 * (1 - o), 0.7f, -0.4f, WHITE);
+        d6(m, IVORY, 0, 2.6f + 0.7f * o - 0.3f * e, 0, 1.6f * left, 6, 8 * (1 - o), 6 * (1 - o), 0.7f, -0.4f, WHITE);
+        float fx = -m.eye(2), fz = m.eye(0), fl = Math.max(0.1f, (float) Math.sqrt(fx * fx + fz * fz)), h = 1.9f * o; fx /= fl; fz /= fl;
+        for (int i = 0; i < 4; i++) {                                    // a die face of light stands up round the foe, its three pips corner to corner
+            float a = i * PI / 2, c = cos(a), d = sin(a);
+            box(m, fx * c * h, 1.1f + d * h, fz * c * h, fx * -d * (h + 0.12f), c * (h + 0.12f), fz * -d * (h + 0.12f), fx * c * 0.24f * left, d * 0.24f * left, fz * c * 0.24f * left, fz * 0.09f, 0, -fx * 0.09f, NIGHT, VIOLET, left);
+        }
+        for (int i = -1; i <= 1; i++) pip(m, fx * i * h * 0.6f, 1.1f + i * h * 0.6f, fz * i * h * 0.6f, 0.52f * left * o, i == 0 ? SCARLET : LILAC);
         m.wave(0, -0.85f, 0, 0, 1, 0, 2.8f, e, LILAC); square(m, 0, -0.85f, 0, 1.3f * o, 0.8f, 0.09f * left, NIGHT, VIOLET, left);
         m.light(0, 0.2f, 0, 1.4f, VIOLET, clamp(1 - e * 2.5f));
     }
@@ -553,9 +559,9 @@ final class DiceSpells extends MagicArt {
 
     /** Double or Nothing: two great dice drop either side and spin on their corners; won (sent stronger) they burst gold to six blocks, lost they crumble to ash. */
     private void doubleOrNothing(MagicMesh m, float t, float dur, float p) {
-        boolean won = p > 1.5f; float e = clamp(t / dur), gy = -0.95f, down = clamp(t / 7), pop = clamp((t - 0.42f * dur) / (0.58f * dur)), R = 6.0f, s = 1.45f;
+        boolean won = p > 1.5f; float e = clamp(t / dur), gy = -0.95f, down = clamp(t / 7), pop = clamp((t - 0.42f * dur) / (0.58f * dur)), R = 6.0f, s = 1.15f;
         for (int k = -1; k <= 1; k += 2) {
-            float x = 0.6f, z = k * 3.3f, y = mix(6.0f, gy + s * 0.75f, down * down) + 0.5f * sin(PI * clamp((t - 7) / 5));
+            float x = 3.4f, z = k * 2.9f, y = mix(6.0f, gy + s * 0.75f, down * down) + 0.5f * sin(PI * clamp((t - 7) / 5));
             if (down < 1) m.streak(SOFT, true, x, y, z, 0, 3.0f, 0, 0.55f, alpha(won ? GOLD : VIOLET, 0.9f), alpha(VIOLET, 0));
             shade(m, x, gy, z, 1.1f * (1 - pop));
             if (pop <= 0) { m.halo(x, y, z, 1.2f, 1.3f, alpha(won ? GOLD : VIOLET, 0.3f + 0.4f * down)); d6(m, k < 0 ? RED : IVORY, x, y, z, s, k < 0 ? 5 : 2, (t < 7 ? 8 * (1 - down) : 0) + 0.7854f, 0.6155f + (t < 7 ? 6 * (1 - down) : 0), t * t * 0.04f * k, 0, WHITE); }
@@ -613,6 +619,7 @@ final class DiceSpells extends MagicArt {
         for (int i = 0; i < 5; i++) { float a = 0.25f + PI / 4 + i * PI / 2, q = i == 4 ? 0 : R * 0.68f * o; m.sign(MOON, false, cos(a) * q, gy + 0.08f, sin(a) * q, 0, 1, 0, 0, 0, 0); hoop(m, cos(a) * q, gy + 0.09f, sin(a) * q, 0, 1, 0, 0.2f * o, 0.12f * left, 0.03f, 0, 12, NIGHT, VIOLET, left); }
         for (int i = 0, n = m.some(8, 4); i < n; i++) { float a = i * TAU / n, q = R * (0.8f + 0.7f * ease(e * 2)); rock(m, cos(a) * q, gy + 0.15f + 2.8f * e * (1 - e), sin(a) * q, 0.2f * left, a + t * 0.2f, 0xFF4A4458, 0xFFB8B2C6); }
         d6(m, IVORY, 0, gy + 0.6f + 2.4f * sin(PI * clamp(e * 1.25f)), 0, 1.5f * left, 4, 7 * e, 5 * e, 0.8f, 0, WHITE);
+        for (int i = 0, n = m.some(5, 3); i < n; i++) { float g = clamp(t / dur * 1.15f), a = i * TAU / 5 + 0.3f, q = 0.5f + 2.6f * ease(g); d6(m, i % 3 == 0 ? RED : i % 3 == 1 ? GOLDEN : IVORY, cos(a) * q, gy + 0.6f + (3.4f + 0.5f * (i % 2)) * sin(PI * clamp(g * 0.85f)), sin(a) * q, 1.0f * left, 1 + i, 9 * g, 6 * g, a, 0, WHITE); }
         for (int i = 0; i < 4; i++) { float g = clamp((t - i * 2.0f) / 6); if (g <= 0 || g >= 1) continue; float a = i * 2.1f + 0.7f, x = cos(a) * 0.9f, z = sin(a) * 0.9f, y = mix(5.5f, gy + 0.3f, g * g); m.streak(SOFT, true, x, y, z, 0, 2.0f, 0, 0.22f, alpha(LILAC, 0.9f), alpha(VIOLET, 0)); d6(m, i % 2 == 0 ? RED : GOLDEN, x, y, z, 0.8f, 1 + i, 6 * g, 4 * g, a, 0, WHITE); }
         m.streak(SOFT, true, 0, gy, 0, 0, 4.0f * (1 - e), 0, 0.6f * left, alpha(LILAC, 0.9f * (1 - e)), alpha(VIOLET, 0));
         m.wave(0, gy + 0.15f, 0, 0, 1, 0, 2.3f, e, VIOLET);

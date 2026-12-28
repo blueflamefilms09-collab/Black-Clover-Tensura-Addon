@@ -15,7 +15,7 @@ final class KeySpells extends MagicArt {
             SPEAR = new PaintFigure("key_spear", KIT), PICKF = new PaintFigure("key_pick", KIT), DOOR = new PaintFigure("key_door", KIT), GATEF = new PaintFigure("key_doom", KIT), VAULT = new PaintFigure("key_vault", KIT),
             WALL = new PaintFigure("key_wall", KIT), LOCK = new PaintFigure("key_lock", KIT), PLUG = new PaintFigure("key_plug", KIT), PINS = new PaintFigure("key_pins", KIT), BOOK = new PaintFigure("key_book", KIT),
             STONEBOOK = new PaintFigure("key_bookstone", KIT), MASK = new PaintFigure("key_mask", KIT);
-    private static final int GOLD0 = 0xFF6A3C0A, GOLD1 = 0xFFE9AE42, AMBER = 0xFFFFC440, GLINT = 0xFFFFF8D0, CYAN = 0xFF38F0E0, AQUA = 0xFFA8FFF6, DEEP = 0xFF0C6C88, WHITE = 0xFFFFFFFF, BLACK = 0xFF04060C,
+    private static final int GOLD0 = 0xFFB06E10, GOLD1 = 0xFFFFD050, AMBER = 0xFFFFC440, GLINT = 0xFFFFF8D0, CYAN = 0xFF38F0E0, AQUA = 0xFFA8FFF6, DEEP = 0xFF0C6C88, WHITE = 0xFFFFFFFF, BLACK = 0xFF04060C,
             ABYSS = 0xFF081420, VIOLET = 0xFF8C3CE8, LILAC = 0xFFD8B8FF, PLUM = 0xFF24083E, ROSE = 0xFFFF4A9C, BONE = 0xFFEDE2C4, BONED = 0xFF6E5E46, STEEL = 0xFFBCC8DA, STEELD = 0xFF3A4456,
             STONE = 0xFF8E9298, STONED = 0xFF3C3E46, GREEN = 0xFF7CF08A;
     private static final float TAU = PI * 2;
@@ -118,7 +118,7 @@ final class KeySpells extends MagicArt {
         spike(m, x, 0, 0, 1, 0, 0, l * ease(t / 2), t * 0.7f, fade);
         trail(m, x - l * 0.7f, 0, 0, 5 * q * go + 0.5f, 0.34f * q, AMBER, GLINT, fade);
         for (int s = 0; s < 2; s++) { for (int i = 0; i < 14; i++) { float f = i / 13f, X = x - l * 0.6f - f * 6 * q, a = X * 1.5f + s * PI, r = (0.3f + 1.25f * smooth(f * 2)) * q; m.point(Math.max(0.6f, X), cos(a) * r, sin(a) * r, 0.17f * q * (1 - f), alpha(s == 0 ? AMBER : GLINT, fade * (1 - f))); } m.ribbon(RIBBON, false, 0, 0.5f); }
-        for (int s = -1; s < 2; s += 2) { for (int i = 0; i < 9; i++) { float f = i / 8f, X = x - l * 0.62f - f * 3.4f * q; m.point(Math.max(0.8f, X), (0.15f + 1.0f * f * f) * q, s * (0.25f + 2.3f * sin(f * PI * 0.62f)) * q * ease(t / 3), (0.04f + 0.36f * sin(PI * Math.min(1, f * 1.05f))) * q, alpha(blend(GLINT, AMBER, f * 2), fade * (1 - f * f))); } m.ribbon(FLAME, false, 1, t * 0.1f); }
+        for (int s = -1; s < 2; s += 2) { for (int i = 0; i < 9; i++) { float f = i / 8f, X = x - l * 0.62f - f * 3.4f * q; m.point(Math.max(0.8f, X), (0.15f + 1.0f * f * f) * q, s * (0.25f + 2.3f * sin(f * PI * 0.62f)) * q * ease(t / 3), (0.06f + 0.66f * sin(PI * Math.min(1, f * 1.05f))) * q, alpha(blend(GLINT, AMBER, f * 2), fade * (1 - f * f))); } m.ribbon(FLAME, false, 1, t * 0.1f); }
         for (int i = 0; i < 4; i++) { float at = 3.5f + 5 * i, age = (x - l * 0.5f - at) / 7f; if (at < len && age > 0 && age < 1) gold(m, at, 0, 0, 1, 0, 0, (0.55f + 1.1f * ease(age)) * q, 0.08f * q * (1 - age), i, 1); }
     }
 
@@ -143,20 +143,22 @@ final class KeySpells extends MagicArt {
     private void baptismCast(MagicMesh m, float t, float dur, float len, float p) {
         float go = ease(clamp(t / (dur * 0.6f))), end = len - 1.7f * p, x = 3.2f + (end - 3.2f) * go, z = 1.5f * p * sin(PI * go), fade = 1 - smooth((t - dur + 2) / 2);
         for (int s = -1; s < 2; s += 2) {
-            for (int i = 0; i < 14; i++) { float f = i / 13f, h = clamp(go - f * 0.6f), X = 3.2f + (end - 3.2f) * h, a = X * 1.2f - t * 0.2f + (s > 0 ? PI : 0), r = 2.0f * p * sin(PI * Math.min(1, 0.12f + f * 0.9f)); m.point(X, cos(a) * r, 1.5f * p * sin(PI * h) + sin(a) * r, 0.48f * p * (1 - f * 0.7f), alpha(s > 0 ? AMBER : STONE, fade * (1 - f * f))); }
+            for (int i = 0; i < 14; i++) { float f = i / 13f, h = clamp(go - f * 0.6f), X = 3.2f + (end - 3.2f) * h, a = X * 1.2f - t * 0.2f + (s > 0 ? PI : 0), r = 2.0f * p * sin(PI * Math.min(1, 0.12f + f * 0.9f)); m.point(X, 1.5f * p * sin(PI * h) + cos(a) * r, 1.5f * p * sin(PI * h) + sin(a) * r, 0.62f * p * (1 - f * 0.7f), alpha(s > 0 ? AMBER : STONE, fade * (1 - f * f))); }
             m.ribbon(RIBBON, false, 0, 0.5f);
         }
-        janus(m, x, 0, z, 1, 0, -0.1f * cos(PI * go), 3.5f * p * ease(t / 2), PI * 0.5f * smooth((t - dur * 0.6f) / 3), fade);
-        m.halo(x - 1.7f * p, 0, z, 0.1f, 1.0f * p, alpha(AQUA, 0.5f * fade));
-        if (t < 6) { gold(m, 1.8f, 0, 0, 1, 0, 0, 1.3f * p * ease(t / 4), 0.07f * p * (1 - t / 6), 0, 1); hoop(m, 1.8f, 0, 0, 1, 0, 0, 1.7f * p * ease(t / 5), 0.04f * p * (1 - t / 6), 0.05f * p, 0, 24, STONED, STONE, 1); }
+        float y = 1.5f * p * sin(PI * go);
+        janus(m, x, y, z, 1, 0, -0.1f * cos(PI * go), 4.6f * p * ease(t / 2), PI * 0.5f * smooth((t - dur * 0.6f) / 3), fade);
+        m.halo(x - 1.7f * p, y, z, 0.1f, 1.0f * p, alpha(AQUA, 0.5f * fade));
+        if (t < 8) { float k = 1 - t / 8; gold(m, 1.8f, 0, 0, 1, 0, 0, 1.6f * p * ease(t / 3), 0.16f * p * k, 0, 1); band(m, 1.85f, 0, 0, 1, 0, 0, 2.4f * p * ease(t / 4), 0.3f * p * k, STONE, 1); clang(m, 1.9f, 0, 0, 1, 0, 0, 1.0f * p, (1.6f + 1.6f * ease(t / 6)) * p, 0.3f * p * k, 8, 0.4f, AQUA, k); }
     }
 
     /** Keyhole Prison: the outline of a keyhole flies at the foe and grows as it goes. */
     private void prisonCast(MagicMesh m, float t, float dur, float len, float p) {
-        float go = clamp(t / (dur * 0.75f)), fade = 1 - smooth((t - dur * 0.75f) / (dur * 0.25f)), x = 2.5f + (len - 2.5f) * go, h = (1.0f + 2.2f * go) * p;
-        hole(m, x, 0.1f, 0, -1, 0, 0, h, 0, AMBER, BLACK, fade);
-        for (int i = 1; i < 4; i++) { float g = go - 0.13f * i; if (g > 0) hole(m, 2.5f + (len - 2.5f) * g, 0.1f, 0, -1, 0, 0, (1.0f + 2.2f * g) * p * (1 - 0.1f * i), 0, i == 2 ? CYAN : GOLD1, ABYSS, fade * (1 - i / 4f)); }
-        for (int s = -1; s < 2; s += 2) { line(m, Math.max(1.4f, x - 4 * p), 0.1f, s * 2.8f * p * go, x, 0.1f, s * 0.45f * h, 0.05f, 0.34f * p, alpha(CYAN, 0), alpha(AQUA, fade)); line(m, Math.max(1, x - 3 * p), 1.3f * p, s * 0.6f * p, x, 0.1f + 0.7f * h, 0, 0.02f, 0.1f * p, alpha(GOLD1, 0), alpha(AMBER, fade)); }
+        float go = clamp(t / (dur * 0.75f)), fade = 1 - smooth((t - dur * 0.75f) / (dur * 0.25f)), x = 2.5f + (len - 2.5f) * go, h = (1.3f + 2.2f * go) * p, y = 0.1f + 2.1f * p * sin(PI * go);
+        if (t < 9) { float g = ease(t / 6), k = 1 - smooth((t - 4) / 5); for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + t * 0.08f, R = (0.8f + 1.9f * g) * p; hole(m, 2.2f, sin(a) * R, cos(a) * R, -1, 0, 0, 0.6f * p * g, a - PI / 2, i % 2 == 0 ? AMBER : CYAN, DEEP, k); } band(m, 2.25f, 0, 0, 1, 0, 0, (0.8f + 1.9f * g) * p, 0.14f * p, AMBER, k); }
+        hole(m, x, y, 0, -1, 0, 0, h, 0, AMBER, BLACK, fade);
+        for (int i = 1; i < 4; i++) { float g = go - 0.13f * i; if (g > 0) hole(m, 2.5f + (len - 2.5f) * g, 0.1f + 2.1f * p * sin(PI * g), 0, -1, 0, 0, (1.0f + 2.2f * g) * p * (1 - 0.1f * i), 0, i == 2 ? CYAN : GOLD1, ABYSS, fade * (1 - i / 4f)); }
+        for (int s = -1; s < 2; s += 2) { line(m, Math.max(1.4f, x - 4 * p), 0.1f, s * 2.8f * p * go, x, y, s * 0.45f * h, 0.05f, 0.55f * p, alpha(CYAN, 0), alpha(AQUA, fade)); line(m, Math.max(1, x - 3 * p), 1.3f * p, s * 0.6f * p, x, y + 0.6f * h, 0, 0.02f, 0.24f * p, alpha(GOLD1, 0), alpha(AMBER, fade)); }
     }
 
     /** Door Step: the way from one door to the other: a threshold of light on the ground, three small arches along it and keys that run beside. */
@@ -164,11 +166,11 @@ final class KeySpells extends MagicArt {
         float go = ease(clamp(t / (dur * 0.6f))), fade = 1 - smooth((t - dur * 0.55f) / (dur * 0.45f));
         for (int o = 0; o < 2; o++) { for (int s = -1; s < 2; s += 2) { m.point(0.3f, -0.92f, s * 0.75f * q, 0.02f, alpha(o == 0 ? CYAN : WHITE, 0)); m.point(0.3f + len * go * 0.5f, -0.92f, s * 0.8f * q, (o == 0 ? 0.2f : 0.05f) * q, alpha(o == 0 ? CYAN : WHITE, fade)); m.point(0.3f + len * go, -0.92f, s * 0.75f * q, (o == 0 ? 0.2f : 0.05f) * q, alpha(o == 0 ? CYAN : WHITE, fade)); m.ribbon(RIBBON, false, 0, 0.5f); } }
         for (int i = 1; i < 4; i++) {
-            float x = len * i / 4f, on = smooth((len * go - x) / 2 + 0.4f) * fade, r = 1.25f * q; if (on <= 0.04f) continue;
-            for (int k = 0; k <= 12; k++) { float g = PI * (k - 1) / 10, u = k == 0 ? r : k == 12 ? -r : cos(g) * r, v = k == 0 || k == 12 ? -0.95f : 0.35f + sin(g) * r; m.point(x, v, u, 0.11f * q, alpha(AMBER, on)); }
+            float x = len * i / 4f, on = smooth((len * go - x) / 2 + 0.4f) * fade, r = 1.8f * q; if (on <= 0.04f) continue;
+            for (int k = 0; k <= 12; k++) { float g = PI * (k - 1) / 10, u = k == 0 ? r : k == 12 ? -r : cos(g) * r, v = k == 0 || k == 12 ? -0.95f : 0.35f + sin(g) * r; m.point(x, v + (k == 0 || k == 12 ? 0 : 0.35f * q), u, 0.34f * q, alpha(AMBER, on)); }
             m.ribbon(RIBBON, false, 0, 0.5f);
             band(m, x, -0.9f, 0, 0, 1, 0, 0.8f * q, 0.1f * q, CYAN, on);
-            for (int k = 0; k <= 12; k++) { float g = PI * (k - 1) / 10, u = k == 0 ? r * 0.82f : k == 12 ? -r * 0.82f : cos(g) * r * 0.82f, v = k == 0 || k == 12 ? -0.95f : 0.35f + sin(g) * r * 0.82f; m.point(x, v, u, 0.05f * q, alpha(AQUA, on)); }
+            for (int k = 0; k <= 12; k++) { float g = PI * (k - 1) / 10, u = k == 0 ? r * 0.82f : k == 12 ? -r * 0.82f : cos(g) * r * 0.82f, v = k == 0 || k == 12 ? -0.95f : 0.35f + sin(g) * r * 0.82f; m.point(x, v + (k == 0 || k == 12 ? 0 : 0.2f * q), u, 0.22f * q, alpha(AQUA, on * 0.9f)); }
             m.ribbon(RIBBON, false, 0, 0.5f);
         }
         for (int s = -1; s < 2; s += 2) { float x = len * go * (s > 0 ? 1 : 0.8f); spike(m, x, 0.1f, s * 1.35f * q, 1, 0, 0, 1.3f * q, t * 0.6f * s, fade); trail(m, x - 1.0f * q, 0.1f, s * 1.35f * q, 2.5f, 0.14f * q, AMBER, GLINT, fade); }
@@ -439,8 +441,9 @@ final class KeySpells extends MagicArt {
     private void strikeHit(MagicMesh m, float t, float dur, float q) {
         float e = t / dur, left = 1 - smooth((e - 0.72f) / 0.28f), shiver = 0.14f * sin(t * 3.4f) * (1 - e) * q;
         spike(m, 0.35f * q, shiver, 0, 1, -shiver * 0.4f, 0, 3.6f * q, 0.25f * sin(t * 3.4f) * (1 - e), left);
-        for (int i = 0; i < 3; i++) { float g = (t - i * 3.2f) / 11f; if (g > 0 && g < 1) { gold(m, 0.3f, 0, 0, 1, 0, 0, (0.4f + 2.5f * ease(g)) * q, 0.24f * q * (1 - g * g), i * 0.7f, 1); ripple(m, 0.2f, 0, 0, 1, 0, 0, 3.2f * q * ease(g), g, AMBER); } }
-        clang(m, -0.1f, 0, 0, 1, 0, 0, 0.3f * q, (1.4f + 2.3f * ease(e * 3)) * q, 0.42f * q * (1 - e), 10, 0.3f, AMBER, 1 - smooth(e * 1.5f));
+        for (int i = 0; i < 3; i++) { float g = (t - i * 3.2f) / 11f; if (g > 0 && g < 1) { gold(m, 0.3f, 0, 0, 1, 0, 0, (0.4f + 2.5f * ease(g)) * q, 0.24f * q * (1 - g * g), i * 0.7f, 1); band(m, 0.15f, 0, 0, 1, 0, 0, (0.4f + 2.5f * ease(g)) * q, 0.2f * q * (1 - g * g), AMBER, 1); ripple(m, 0.2f, 0, 0, 1, 0, 0, 3.2f * q * ease(g), g, AMBER); } }
+        clang(m, -0.1f, 0, 0, 1, 0, 0, 0.3f * q, (2.2f + 2.6f * ease(e * 3)) * q, 0.75f * q * (1 - e), 10, 0.3f, AMBER, 1 - smooth(e * 1.5f));
+        hole(m, 0.3f, (1.2f + 1.3f * ease(t / 5)) * q, 0, -1, 0, 0, 1.5f * q * ease(t / 4), 0, AMBER, BLACK, left);
         bits(m, 0, 0, 0, 3.2f * q, e * 1.15f, 0.28f * q, 16, 2, GOLD0, GOLD1, -0.95f);
         m.light(0, 0, 0, 1.6f * q, AMBER, 1 - smooth(e * 4));
     }
@@ -449,16 +452,17 @@ final class KeySpells extends MagicArt {
     private void skeletonHit(MagicMesh m, float t, float dur, float q) {
         float e = t / dur, in = ease(t / 4), tw = smooth((t - 5) / 4), left = 1 - smooth((e - 0.7f) / 0.3f);
         for (int i = 0; i < 3; i++) {
-            float a = i * TAU / 3 + 0.5f, y = i == 0 ? 0.75f : -0.05f, c = cos(a), d = sin(a), back = (0.3f + 1.2f * (1 - in) + 1.2f * smooth((e - 0.65f) / 0.35f)) * q;
-            skull(m, c * back, y * q * 1.2f, d * back, -c, -y * 0.5f, -d, 2.3f * q, tw * PI, left);
+            float a = i * TAU / 3 + 0.5f, y = i == 0 ? 0.75f : -0.05f, c = cos(a), d = sin(a), back = (0.3f + 1.6f * (1 - in) + 1.2f * smooth((e - 0.65f) / 0.35f)) * q;
+            skull(m, c * back, (y + back * 0.55f) * q, d * back, -c, -y * 0.5f - 0.5f, -d, 3.4f * q, tw * PI, left);
         }
+        if (t < 11) { m.facing(0, 0.6f, 0, EYE); clang(m, 0, 0.6f, 0, EYE[0], EYE[1], EYE[2], 0.5f * q, (1.4f + 2.2f * ease(t / 6)) * q, 0.5f * q * (1 - t / 11), 8, 0.6f, LILAC, 1 - smooth((t - 4) / 7)); }
         if (t > 8) {
             float g = (t - 8) / (dur - 8);
             m.facing(0, 0.3f, 0, EYE); clang(m, 0, 0.3f, 0, EYE[0], EYE[1], EYE[2], 0.4f * q, 3.0f * q * ease(g * 2), 0.24f * q * (1 - g), 12, 0.2f, VIOLET, 1 - smooth(g));
-            hole(m, 0, 1.0f + 1.0f * q, 0, EYE[0], 0, EYE[2], 1.15f * q * ease(g * 4), 0, VIOLET, BLACK, 1 - smooth((g - 0.6f) / 0.4f));
+            hole(m, 0, 1.0f + 1.4f * q, 0, EYE[0], 0, EYE[2], 1.7f * q * ease(g * 4), 0, VIOLET, BLACK, 1 - smooth((g - 0.6f) / 0.4f));
             bits(m, 0, 0.3f, 0, 3.0f * q, g, 0.2f * q, 14, 7, BONED, BONE, -0.95f);
         }
-        ripple(m, 0, -0.9f, 0, 0, 1, 0, 1.8f * q, e * 1.4f, LILAC);
+        ripple(m, 0, -0.9f, 0, 0, 1, 0, 2.6f * q, e * 1.4f, LILAC); band(m, 0, -0.92f, 0, 0, 1, 0, 1.8f * q * ease(t / 5), 0.16f, VIOLET, left);
     }
 
     /** The key of Janus turns before the foe: their grimoire is raised, turns to stone from the foot up, cold stone closes on them and their magic is drawn back to you. */
@@ -671,16 +675,16 @@ final class KeySpells extends MagicArt {
 
     /** The pick finds the lock on them: a brass lock springs, pin after pin jumps, and the blessing that was round them shatters like glass. */
     private void pickHit(MagicMesh m, float t, float dur, float q) {
-        float e = t / dur, left = 1 - smooth((e - 0.75f) / 0.25f), in = ease(t / 4), tw = smooth((t - 9) / 4), s = 0.11f * q * (0.6f + 0.4f * in);
-        float y = 1.1f;
+        float e = t / dur, left = 1 - smooth((e - 0.75f) / 0.25f), in = ease(t / 4), tw = smooth((t - 9) / 4), s = 0.17f * q * (0.6f + 0.4f * in);
+        float y = 1.7f;
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, -tw * PI / 2);
         PLUG.draw(m, -0.55f, y, 0, s, -PI / 2, 0, -999, 999, 0.1f, alpha(WHITE, left));
         for (int i = 0; i < 5; i++) { float pop = smooth((t - 4 - i * 1.3f) / 3) - 0.35f * smooth((t - 12 - i * 1.3f) / 4); PaintFigure.bend(i, 0, -PI / 2, 0); PINS.part(m, i, -0.55f, y + pop * 6 * s, 0, s * left); }
-        key(m, PICKF, 20, 38, -0.9f + 0.45f * in - 0.35f, y - 0.05f + 0.06f * sin(t * 2.6f) * (1 - tw), 0, 1, 0.12f, 0, 3.0f * q, tw * PI, left);
-        float g = clamp((t - 9) / (dur - 9)), R = 2.1f * q;
+        key(m, PICKF, 20, 38, -0.9f + 0.45f * in - 0.35f, y - 0.05f + 0.06f * sin(t * 2.6f) * (1 - tw), 0, 1, 0.12f, 0, 4.2f * q, tw * PI, left);
+        float g = clamp((t - 9) / (dur - 9)), R = 2.6f * q;
         if (g <= 0) { m.shell(SOFT, false, 0, 0.3f, 0, R * in, t * 0.1f, alpha(0xFFFFD878, 0.85f), RIM); }
         else for (int i = 0, n = m.some(20, 10); i < n; i++) {                                 // the shell breaks: flat pieces of gold glass fall
-            float u = 1 - 2 * (i + 0.5f) / n, a = i * 2.39996f, c = (float) Math.sqrt(1 - u * u), d = R * (1 + 1.1f * ease(g)), x = cos(a) * c * d, z = sin(a) * c * d, Y = Math.max(-0.92f, 0.1f + u * R + u * R * ease(g) - 2.6f * g * g), k = 0.55f * q * (1 - g), gg = g * 7 + i;
+            float u = 1 - 2 * (i + 0.5f) / n, a = i * 2.39996f, c = (float) Math.sqrt(1 - u * u), d = R * (1 + 1.1f * ease(g)), x = cos(a) * c * d, z = sin(a) * c * d, Y = Math.max(-0.92f, 0.1f + u * R + u * R * ease(g) - 2.6f * g * g), k = 0.8f * q * (1 - g), gg = g * 7 + i;
             m.point(x - cos(gg) * k, Y - sin(gg) * k, z, 0.01f, alpha(GLINT, 1 - g)); m.point(x, Y, z, k * 0.62f, alpha(i % 3 == 0 ? CYAN : AMBER, 1 - g)); m.point(x + cos(gg) * k, Y + sin(gg) * k, z, 0.01f, alpha(GLINT, 1 - g)); m.ribbon(RIBBON, false, 0, 0.5f);
         }
         if (t > 9) { clang(m, -0.6f, y, 0, 1, 0, 0, 0.5f * q, 3.2f * q * ease(g * 2), 0.26f * q * (1 - g), 12, 0.2f, AQUA, 1 - smooth(g * 1.8f)); ripple(m, 0, -0.9f, 0, 0, 1, 0, 2.2f * q, g, STEEL); }

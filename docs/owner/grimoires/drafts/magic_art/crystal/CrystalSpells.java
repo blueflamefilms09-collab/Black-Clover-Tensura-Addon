@@ -78,31 +78,35 @@ final class CrystalSpells extends MagicArt {
         m.node(ax, ay, az, 0.5f, 0.5f, c0); m.node(bx, by, bz, 0.5f, 0.5f, c1); m.node(dx, dy, dz, 0.5f, 0.5f, c3); m.node(cx, cy, cz, 0.5f, 0.5f, c2); m.net(SOFT, false, 2);
     }
 
+    private static void slab(MagicMesh m, float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, float dx, float dy, float dz, int c0, int c1, int c2, int c3) {
+        m.node(ax, ay, az, 0.4f, 0.4f, c0); m.node(bx, by, bz, 0.4f, 0.4f, c1); m.node(dx, dy, dz, 0.4f, 0.4f, c3); m.node(cx, cy, cz, 0.4f, 0.4f, c2); m.net(MOON, false, 2);
+    }
+
     /** A clear six-sided crystal from a foot along d: see-through faces, colours caught at its foot and its point, white edges that run into red, green, violet. */
     private static void gem(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, float turn, int deep, float left) {
         int pale = deep == TINT ? HAZE : PALE;
         if (left < 0.03f || len(dx, dy, dz) < 0.02f || half < 0.004f) return;
         axes(dx, dy, dz);
         int sides = m.some(6, 4); float belly = 0.72f, hue = turn * 0.16f;
-        for (int pass = 0; pass < 2; pass++) for (int s = 0; s < sides; s++) {
+        for (int s = 0; s < sides; s++) {
             float a = turn + TAU * s / sides, b = turn + TAU * (s + 1) / sides, c = (a + b) / 2, nx = F[3] * cos(c) + F[6] * sin(c), ny = F[4] * cos(c) + F[7] * sin(c), nz = F[5] * cos(c) + F[8] * sin(c);
-            boolean near = nx * (m.eye(0) - x - nx * half) + ny * (m.eye(1) - y - ny * half) + nz * (m.eye(2) - z - nz * half) > 0;
-            if (near != (pass == 1)) continue;
-            float lit = clamp(0.12f + 0.45f * (nx * 0.36f + ny * 0.62f + nz * 0.36f) + (s % 2 == 0 ? 0.50f : -0.05f));
-            int col = blend(deep, pale, lit), foot = blend(col, spec(hue + s * 0.17f), 0.55f), tip = blend(col, spec(hue + s * 0.17f + 0.45f), 0.6f);
+            if (nx * (m.eye(0) - x - nx * half) + ny * (m.eye(1) - y - ny * half) + nz * (m.eye(2) - z - nz * half) <= 0) continue;
+            float lit = clamp(0.30f + 0.75f * (nx * 0.36f + ny * 0.62f + nz * 0.36f) + (s % 2 == 0 ? 0.28f : -0.12f));
+            int col = blend(blend(deep, INK, 0.35f * clamp(0.5f - lit) * 2), pale, lit), foot = blend(col, spec(hue + s * 0.17f), 0.45f), tip = blend(col, spec(hue + s * 0.17f + 0.45f), 0.45f);
             for (int k = 0; k < 3; k++) for (int e = 0; e < 2; e++) {
                 float g = e == 0 ? a : b, r = k == 0 ? half * 0.78f : k == 1 ? half : 0, f = k == 0 ? 0 : k == 1 ? belly : 1;
-                m.node(x + dx * f + (F[3] * cos(g) + F[6] * sin(g)) * r, y + dy * f + (F[4] * cos(g) + F[7] * sin(g)) * r, z + dz * f + (F[5] * cos(g) + F[8] * sin(g)) * r, 0.5f, 0.5f, alpha(k == 0 ? foot : k == 2 ? tip : blend(col, WHITE, s % 2 == 0 ? 0.35f : 0.05f), left * (near ? 0.74f : 0.58f)));
+                m.node(x + dx * f + (F[3] * cos(g) + F[6] * sin(g)) * r, y + dy * f + (F[4] * cos(g) + F[7] * sin(g)) * r, z + dz * f + (F[5] * cos(g) + F[8] * sin(g)) * r, 0.4f, 0.4f, alpha(k == 0 ? foot : k == 2 ? blend(tip, WHITE, 0.4f) : blend(col, WHITE, s % 2 == 0 ? 0.2f : 0), left));
             }
-            m.net(SOFT, false, 2);
+            m.net(MOON, false, 2);
         }
         for (int s = 0; s < sides; s++) {
             float a = turn + TAU * s / sides, ux = F[3] * cos(a) + F[6] * sin(a), uy = F[4] * cos(a) + F[7] * sin(a), uz = F[5] * cos(a) + F[8] * sin(a);
             if (ux * (m.eye(0) - x) + uy * (m.eye(1) - y) + uz * (m.eye(2) - z) < 0) continue;
-            for (int k = 0; k < 3; k++) { float r = k == 0 ? half * 0.78f : k == 1 ? half : 0, f = k == 0 ? 0 : k == 1 ? belly : 1; m.point(x + dx * f + ux * r, y + dy * f + uy * r, z + dz * f + uz * r, 0.012f + half * 0.10f, alpha(k == 1 ? WHITE : blend(spec(hue + s * 0.29f + k * 0.2f), WHITE, 0.25f), left * 0.95f)); }
+            boolean dark = s % 2 == 1;
+            for (int k = 0; k < 3; k++) { float r = (k == 0 ? half * 0.78f : k == 1 ? half : 0) * 1.04f, f = k == 0 ? 0 : k == 1 ? belly : 1; m.point(x + dx * f + ux * r, y + dy * f + uy * r, z + dz * f + uz * r, 0.014f + half * (dark ? 0.13f : 0.09f), alpha(dark ? INK : k == 1 ? WHITE : blend(spec(hue + s * 0.29f + k * 0.2f), WHITE, 0.35f), left)); }
             m.ribbon(RIBBON, false, 0, 0.5f);
         }
-        for (int k = 0; k < 4; k++) { float f = 0.08f + 0.27f * k; m.point(x + dx * f, y + dy * f, z + dz * f, half * 0.42f, alpha(spec(hue + k * 0.27f), 0.55f * left * (k == 0 || k == 3 ? 0.4f : 1))); }
+        for (int k = 0; k < 4; k++) { float f = 0.08f + 0.27f * k; m.point(x + dx * f, y + dy * f, z + dz * f, half * 0.3f, alpha(spec(hue + k * 0.27f), 0.45f * left * (k == 0 || k == 3 ? 0.4f : 1))); }
         m.ribbon(SOFT, true, 0, 0.5f);
     }
 
@@ -111,7 +115,7 @@ final class CrystalSpells extends MagicArt {
         if (left < 0.03f || size < 0.01f) return;
         axes(cos(spin), 0.6f * sin(spin * 0.7f), sin(spin)); float flash = Math.abs(sin(spin * 1.4f));
         for (int k = 0; k < 4; k++) { float g = spin + (k == 0 ? 0 : k == 1 ? 1.25f : k == 2 ? PI : PI + 1.9f), q = size * (k % 2 == 0 ? 1.35f : 0.55f); X[k] = x + (F[3] * cos(g) + F[6] * sin(g)) * q; Y[k] = y + (F[4] * cos(g) + F[7] * sin(g)) * q; Z[k] = z + (F[5] * cos(g) + F[8] * sin(g)) * q; }
-        quad(m, X[0], Y[0], Z[0], X[1], Y[1], Z[1], X[2], Y[2], Z[2], X[3], Y[3], Z[3], alpha(blend(DEEP, PALE, 0.9f * flash), left * 0.8f), alpha(blend(MIDDLE, spec(spin * 0.2f), 0.4f), left * 0.6f), alpha(PALE, left * 0.8f), alpha(blend(DEEP, spec(spin * 0.2f + 0.5f), 0.4f), left * 0.6f));
+        slab(m, X[0], Y[0], Z[0], X[1], Y[1], Z[1], X[2], Y[2], Z[2], X[3], Y[3], Z[3], alpha(blend(DEEP, PALE, 0.9f * flash), left), alpha(blend(MIDDLE, spec(spin * 0.2f), 0.4f), left), alpha(PALE, left), alpha(blend(DEEP, spec(spin * 0.2f + 0.5f), 0.4f), left));
         for (int k = 0; k < 5; k++) m.point(X[k % 4], Y[k % 4], Z[k % 4], 0.012f + 0.08f * size, alpha(blend(spec(spin * 0.1f + k * 0.21f), WHITE, flash), left));
         m.ribbon(RIBBON, false, 0, 0.5f);
     }
@@ -146,8 +150,8 @@ final class CrystalSpells extends MagicArt {
         if (left < 0.04f || r < 0.02f) return;
         for (int pass = 0; pass < 2; pass++) for (int s = 0; s < 3; s++) {
             float a = turn + TAU * s / 3, b = turn + TAU * (s + 1) / 3, c = (a + b) / 2; boolean near = cos(c) * (m.eye(0) - x - cos(c) * r * 0.5f) + sin(c) * (m.eye(2) - z - sin(c) * r * 0.5f) > 0; if (near != (pass == 1)) continue;
-            quad(m, x + cos(a) * r, y - high / 2, z + sin(a) * r, x + cos(b) * r, y - high / 2, z + sin(b) * r, x + cos(b) * r, y + high / 2, z + sin(b) * r, x + cos(a) * r, y + high / 2, z + sin(a) * r,
-                    alpha(blend(DEEP, spec(s * 0.33f), 0.3f), 0.55f * left), alpha(MIDDLE, 0.3f * left), alpha(blend(PALE, spec(s * 0.33f + 0.5f), 0.3f), 0.6f * left), alpha(PALE, 0.35f * left));
+            if (near) slab(m, x + cos(a) * r, y - high / 2, z + sin(a) * r, x + cos(b) * r, y - high / 2, z + sin(b) * r, x + cos(b) * r, y + high / 2, z + sin(b) * r, x + cos(a) * r, y + high / 2, z + sin(a) * r,
+                    alpha(blend(DEEP, spec(s * 0.33f), 0.3f), left), alpha(blend(DEEP, MIDDLE, 0.5f), left), alpha(blend(PALE, spec(s * 0.33f + 0.5f), 0.3f), left), alpha(PALE, left));
         }
         for (int s = 0; s < 3; s++) {
             float a = turn + TAU * s / 3, b = turn + TAU * (s + 1) / 3, w = 0.03f + 0.05f * r;
@@ -176,8 +180,9 @@ final class CrystalSpells extends MagicArt {
     }
     /** Where it ends it breaks into a flat six-point star of crystal, and a diamond mark is left standing over the spot (the foe it went through glows). */
     private static void marked(MagicMesh m, float t, float dur, float p) {
+        p *= 1.3f;
         float e = t / dur, g = ease(t / 4), left = 1 - smooth((e - 0.7f) / 0.3f), dx = -m.eye(2), dz = m.eye(0), l = Math.max(0.01f, len(dx, 0, dz)); dx /= l; dz /= l;      // across the line of sight
-        for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + PI / 6 + t * 0.03f, c = cos(a), s = sin(a), r = p * (0.25f + 0.35f * g); gem(m, dx * c * r, s * r, dz * c * r, dx * c * p * 1.15f * g, s * p * 1.15f * g, dz * c * p * 1.15f * g, 0.25f * p * g, i, DEEP, left); }
+        for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + PI / 6 + t * 0.03f, c = cos(a), s = sin(a), r = p * (0.25f + 0.35f * g); gem(m, dx * c * r, s * r, dz * c * r, dx * c * p * 1.6f * g, s * p * 1.6f * g, dz * c * p * 1.6f * g, 0.38f * p * g, i, DEEP, left); }
         float y = 0.9f * p + 0.5f + 0.1f * sin(t * 0.3f);
         gem(m, 0, y + 0.55f, 0, 0, 0.6f * g, 0, 0.26f * g, t * 0.2f, DEEP, left); gem(m, 0, y + 0.55f, 0, 0, -0.6f * g, 0, 0.26f * g, t * 0.2f, DEEP, left);
         ring(m, 0, y + 0.55f, 0, -dz, 0, dx, 0.75f * g, 4, 0.06f, 0, left);
@@ -189,9 +194,9 @@ final class CrystalSpells extends MagicArt {
     // ------------------------------------------------------------------ Crystal Shards
     /** One splinter of the handful: a long cut point with three swept fins that wheel round it, two threads of colour behind. */
     private static void shard(MagicMesh m, float t, float dur, float L, float p) {
-        float go = clamp(t / (dur - 1)), head = 1.1f + (L - 1.1f) * go, s = Math.min(1.55f, 0.7f + 0.9f * p) * ease(0.4f + t / 4), left = 1 - smooth((t - dur + 2.5f) / 2.5f), spin = t * 0.7f;
-        gem(m, head - 0.45f * s, 0, 0, 1.2f * s, 0, 0, 0.21f * s, spin, DEEP, left); gem(m, head - 0.45f * s, 0, 0, -0.45f * s, 0, 0, 0.21f * s, spin, DEEP, left);
-        for (int k = 0; k < 3; k++) { float a = spin + k * TAU / 3; gem(m, head - 0.35f * s, 0, 0, -0.65f * s, cos(a) * 0.80f * s, sin(a) * 0.80f * s, 0.12f * s, k, DEEP, left); }
+        float go = clamp(t / (dur - 1)), head = 1.1f + (L - 1.1f) * go, s = Math.min(1.9f, 1.0f + 1.0f * p) * ease(0.4f + t / 4), left = 1 - smooth((t - dur + 2.5f) / 2.5f), spin = t * 0.7f;
+        gem(m, head - 0.45f * s, 0, 0, 1.4f * s, 0, 0, 0.34f * s, spin, DEEP, left); gem(m, head - 0.45f * s, 0, 0, -0.55f * s, 0, 0, 0.34f * s, spin, DEEP, left);
+        for (int k = 0; k < 3; k++) { float a = spin + k * TAU / 3; gem(m, head - 0.3f * s, 0, 0, -0.75f * s, cos(a) * 0.95f * s, sin(a) * 0.95f * s, 0.2f * s, k, DEEP, left); }
         for (int k = 0; k < 3; k++) { for (int i = 0; i <= 12; i++) { float f = i / 12f, x = 0.9f + Math.max(0, head - 0.6f * s - 0.9f) * f, a = x * 0.8f - t * 0.6f + k * TAU / 3, q = s * (0.9f - f * 0.5f) * smooth(t / 3); m.point(x, cos(a) * q, sin(a) * q, 0.06f + 0.07f * s * f, alpha(spec(k * 0.33f + f * 0.5f), left * (0.65f + 0.35f * f))); } m.ribbon(RIBBON, false, 0, 0.5f); }
         m.sprite(SPARK, true, head + 0.75f * s, 0, 0, 0.32f * s * left, spin, WHITE);
         if (t < 7) { for (int i = 0, n = m.some(5, 3); i < n; i++) { float a = i * 1.7f + 0.4f, q = 0.6f + 1.7f * ease(t / 7); splinter(m, 1.0f, sin(a) * q * 0.7f, cos(a) * q, i + t * 0.6f, 0.24f * p, 1 - t / 7); } ring(m, 0.9f, 0, 0, 1, 0, 0, 0.3f + 1.3f * ease(t / 6), 4, 0.05f, t * 0.3f, 1 - t / 7); }
@@ -200,7 +205,9 @@ final class CrystalSpells extends MagicArt {
     private static void stuck(MagicMesh m, float t, float dur, float p) {
         float e = t / dur, g = ease(t / 3), left = 1 - smooth((e - 0.65f) / 0.35f);
         for (int i = 0; i < 5; i++) { float a = i * 2.4f + 0.3f, h = -0.3f + 0.36f * i, cx = cos(a), cz = sin(a), from = 3.6f * p - 1.95f * p * g, drop = 0.9f * smooth((e - 0.6f) / 0.4f);
-            gem(m, cx * from, h * p * 0.9f + 0.75f * from - drop, cz * from, -cx * 1.55f * p, -1.05f * p, -cz * 1.55f * p, 0.22f * p, i, DEEP, left); }
+            gem(m, cx * from, h * p * 0.9f + 0.75f * from - drop, cz * from, -cx * 2.2f * p, -1.5f * p, -cz * 2.2f * p, 0.36f * p, i, DEEP, left); }
+        float grow = ease((t - 2) / 4) * (1 - smooth((e - 0.65f) / 0.35f));                              // and the foe's own crystal bursts up from under him
+        for (int i = 0; i < 5 && grow > 0.04f; i++) { float a = i * TAU / 5 + 0.9f, h = (2.2f + 1.0f * (i % 2)) * p * grow; gem(m, cos(a) * 0.7f * p, -1, sin(a) * 0.7f * p, cos(a) * h * 0.6f, h, sin(a) * h * 0.6f, 0.36f * p * grow, i + 1, DEEP, left); }
         float sx = -m.eye(2), sz = m.eye(0), sl = Math.max(0.01f, len(sx, 0, sz)), reach = 2.4f * p * ease(t / 3); sx = sx / sl * reach; sz = sz / sl * reach;
         for (int k = -1; k < 2; k += 2) edge(m, -sx, -k * reach * 0.62f, -sz, sx, k * reach * 0.62f, sz, 0.13f * p * (1 - e), alpha(spec(0.5f + 0.3f * k), clamp(1.4f - 2 * e)), alpha(spec(0.85f + 0.3f * k), clamp(1.4f - 2 * e)), false);
         ring(m, 0, 0.1f, 0, m.eye(0), 0, m.eye(2), 2.6f * p * ease(e * 2.2f), 4, 0.13f * p * (1 - e), PI / 4, clamp(1 - e * 1.8f));
@@ -241,7 +248,7 @@ final class CrystalSpells extends MagicArt {
             float g = clamp(grow * 3.4f - row - 0.3f * rnd(i, row)); if (g <= 0.02f) continue;
             float a = TAU * (i + 0.5f * row) / n, c = cos(a), s = sin(a), d = 0.55f + reach * ease(fly) * (0.55f + 0.6f * rnd(i, row + 3)), y = -0.9f + row * 0.72f + (row - 0.6f) * reach * 0.35f * ease(fly) - reach * 0.45f * fly * fly;
             float spin = fly * (3 + 4 * rnd(i, 7)), cx = x + c * d, cz = s * d, h = (row == 2 ? 0.55f : 0.72f) * g;
-            gem(m, cx - c * 0.12f * sin(spin), y, cz - s * 0.12f * sin(spin), (-c * (row == 2 ? 0.4f : 0.02f) + sin(spin) * c) * h, cos(spin) * h, (-s * (row == 2 ? 0.4f : 0.02f) + sin(spin) * s) * h, 0.25f * g * (1 - 0.35f * fly), a, DEEP, left);
+            gem(m, cx - c * 0.12f * sin(spin), y, cz - s * 0.12f * sin(spin), (-c * (row == 2 ? 0.4f : 0.02f) + sin(spin) * c) * h, cos(spin) * h, (-s * (row == 2 ? 0.4f : 0.02f) + sin(spin) * s) * h, 0.34f * g * (1 - 0.35f * fly), a, DEEP, left);
         }
     }
     /** Crystal runs along to the one looked at, a row of points springing up one after another, and closes over him. */
@@ -250,7 +257,7 @@ final class CrystalSpells extends MagicArt {
         for (int i = 1, n = m.some((int) Math.min(16, L * 1.4f) + 2, 5); i <= n; i++) {
             float x = L * i / (n + 1f); if (x > head) break;
             float g = ease((t - 4 * x / L) / 2.5f), side = i % 2 == 0 ? 1 : -1, q = 0.6f + 0.9f * i / n;
-            gem(m, x, -0.5f - 0.3f * i / n, side * (0.55f + 0.95f * i / n) * (t > 5 ? 1 - smooth((t - 5) / 3) * 0.3f : 1), 0.35f * g, (0.8f + 0.9f * i / n) * g, side * q * 0.7f * g, 0.19f * g, i, DEEP, left);
+            gem(m, x, -0.5f - 0.3f * i / n, side * (0.6f + 1.5f * i / n) * (t > 5 ? 1 - smooth((t - 5) / 3) * 0.3f : 1), 0.35f * g, (1.3f + 1.6f * i / n) * g, side * q * 1.1f * g, 0.32f * g, i, DEEP, left);
         }
         edge(m, 0.3f, 0, 0, head, 0, 0, 0.07f, alpha(SPEC[6], 0.4f * left), alpha(PALE, left), false);
         ring(m, 0.9f, 0, 0, 1, 0, 0, 0.5f + 1.1f * ease(t / 5), 6, 0.08f, t * 0.2f, 1 - t / 6);
@@ -278,7 +285,7 @@ final class CrystalSpells extends MagicArt {
             for (int i = 0; i <= 10; i++) { float f = go * (0.35f + 0.065f * i), a = k * TAU / 3 + f * 5.2f, q = 2.3f * sin(PI * clamp(f * 0.85f + 0.07f)); hx = 0.5f + (L - 0.5f) * f; hy = cos(a) * q * 0.8f; hz = sin(a) * q; m.point(hx, hy, hz, 0.012f * i, alpha(i < 6 ? HAZE : spec(k * 0.33f), left * i / 10f)); }
             m.ribbon(RIBBON, false, 0, 0.5f);
             float a = k * TAU / 3 + go * 5.2f, q = 2.3f * sin(PI * clamp(go * 0.85f + 0.07f));
-            gem(m, hx - 0.5f, hy, hz, 1.45f, -cos(a) * q * 0.45f, -sin(a) * q * 0.45f, 0.3f, k, TINT, left);
+            gem(m, hx - 0.7f, hy, hz, 2.0f, -cos(a) * q * 0.6f, -sin(a) * q * 0.6f, 0.48f, k, TINT, left);
         }
         ring(m, 0.9f, 0, 0, 1, 0, 0, 1.7f * ease(t / 6), 6, 0.1f, -t * 0.15f, 1 - t / dur);
     }
@@ -289,9 +296,9 @@ final class CrystalSpells extends MagicArt {
         ring(m, 0, 0.08f, 0, 0, 1, 0, R * ease(t / 6), 6, 0.12f, a0, left);
         for (int i = 0; i < 6; i++) {
             float a = a0 + i * TAU / 6, c = cos(a), s = sin(a), g1 = ease(t / 4), g2 = ease((t - 2.5f) / 4), g3 = ease((t - 5) / 4), shake = over > 0 ? 0.05f * sin(t * 9 + i) : 0, fall = 1.2f * smooth((over - 3) / 5);
-            gem(m, c * (R + 0.1f), -0.2f - fall, s * (R + 0.1f), c * 0.12f * g1 + shake, 2.25f * g1, s * 0.12f * g1, 0.21f, i, TINT, left);
-            if (g2 > 0.02f) gem(m, c * (R + 0.2f), 1.85f - fall, s * (R + 0.2f), (-c * R * 0.55f) * g2 + shake, 1.45f * g2, -s * R * 0.55f * g2, 0.19f, i + 1, TINT, left);
-            if (g3 > 0.02f) gem(m, c * R * 0.57f, 3.1f - fall, s * R * 0.57f, -c * R * 0.66f * g3, 0.75f * g3, -s * R * 0.66f * g3, 0.15f, i + 2, TINT, left);
+            gem(m, c * (R + 0.1f), -0.2f - fall, s * (R + 0.1f), c * 0.12f * g1 + shake, 2.25f * g1, s * 0.12f * g1, 0.3f, i, TINT, left);
+            if (g2 > 0.02f) gem(m, c * (R + 0.2f), 1.85f - fall, s * (R + 0.2f), (-c * R * 0.55f) * g2 + shake, 1.45f * g2, -s * R * 0.55f * g2, 0.27f, i + 1, TINT, left);
+            if (g3 > 0.02f) gem(m, c * R * 0.57f, 3.1f - fall, s * R * 0.57f, -c * R * 0.66f * g3, 0.75f * g3, -s * R * 0.66f * g3, 0.21f, i + 2, TINT, left);
             float b = a + TAU / 6, g = ease((t - 4) / 4);
             if (g > 0.02f) for (int k = 0; k < 2; k++) { float y = k == 0 ? 0.75f : 2.2f, q = k == 0 ? R + 0.15f : R + 0.05f; edge(m, c * q, y - fall, s * q, c * q + (cos(b) - c) * q * g, y - fall, s * q + (sin(b) - s) * q * g, 0.05f, alpha(blend(HAZE, spec(i / 6f), 0.45f), left), alpha(blend(TINT, spec((i + 1) / 6f), 0.45f), left), false); }
         }
@@ -389,7 +396,7 @@ final class CrystalSpells extends MagicArt {
             float a = TAU * k / 6 + i, c = cos(a), s = sin(a), lift = 1.35f - 0.95f * o, r = head * (0.35f + 0.65f * o), px = c * cos(lift), py = sin(lift), pz = s * cos(lift), wx = -s * head * 0.27f, wz = c * head * 0.27f;
             float mx = tx + px * r * 0.55f, my = ty + py * r * 0.55f, mz = tz + pz * r * 0.55f, ex = tx + px * r, ey = ty + py * r, ez = tz + pz * r;
             int body = blend(MIDDLE, spec(hue), 0.8f);
-            quad(m, tx, ty, tz, mx + wx, my + 0.05f, mz + wz, ex, ey, ez, mx - wx, my + 0.05f, mz - wz, alpha(blend(DEEP, spec(hue), 0.6f), 0.92f * left), alpha(body, 0.82f * left), alpha(blend(PALE, spec(hue), 0.3f), 0.9f * left), alpha(blend(body, WHITE, 0.2f), 0.82f * left));
+            slab(m, tx, ty, tz, mx + wx, my + 0.05f, mz + wz, ex, ey, ez, mx - wx, my + 0.05f, mz - wz, alpha(blend(DEEP, spec(hue), 0.6f), left), alpha(blend(body, DEEP, 0.3f), left), alpha(blend(PALE, spec(hue), 0.3f), left), alpha(blend(body, WHITE, 0.2f), left));
             m.point(tx, ty, tz, 0.015f, alpha(WHITE, left)); m.point(mx + wx, my + 0.05f, mz + wz, 0.035f, alpha(spec(hue + 0.15f), left)); m.point(ex, ey, ez, 0.025f, alpha(WHITE, left)); m.point(mx - wx, my + 0.05f, mz - wz, 0.035f, alpha(spec(hue - 0.15f), left)); m.point(tx, ty, tz, 0.015f, alpha(WHITE, left)); m.ribbon(RIBBON, false, 0, 0.5f);
         }
         gem(m, tx, ty - 0.05f, tz, 0, head * 0.75f * o, 0, head * 0.22f * o, i, DEEP, left);

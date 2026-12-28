@@ -227,7 +227,7 @@ final class MistSpells extends MagicArt {
 
     /** Steam Ball: a boiling ball of steam with a hot heart rides on a corkscrew of vapour, shedding rings, and bursts into a cloud. */
     private static void steam(MagicMesh m, float t, float dur, float len, float p) {
-        float speed = 1.4f, x = Math.min(len, 0.6f + speed * t), hitAt = Math.max(0, len - 0.6f) / speed, s = 0.92f * p;
+        float speed = 1.4f, x = Math.min(len, 0.6f + speed * t), hitAt = Math.max(0, len - 0.6f) / speed, s = 1.2f * p;
         if (t >= hitAt) { float left = Math.max(6, dur - hitAt); steamBurst(m, len - 0.4f, 0, 0, t - hitAt, left, 1.25f * p); }
         else {
             float grow = 0.45f + 0.55f * smooth(t / 3f), side = 1.5f * p * (1 - smooth(x / 12f)), y = -0.3f * p * (1 - smooth(x / 12f));
@@ -236,7 +236,8 @@ final class MistSpells extends MagicArt {
                 float a = i * 2.4f + t * 0.5f, b = way(i, n, 1);
                 billowf(m, x + 0.55f * s * b * cos(t * 0.3f) , y + 0.55f * s * sin(a) * (1 - Math.abs(b) * 0.4f), side + 0.55f * s * cos(a) * (1 - Math.abs(b) * 0.4f), s * (0.55f + 0.2f * rnd(i, 3)) * grow, 1, i, t * 2, LOW, WHITE, 0xFF52668C);
             }
-            drop(m, x + s * 0.2f, y, side, 1, 0, 0, s * 1.3f, s * 0.55f * grow, 0xFFB9C9E4, 0xFFFFFFFF);
+            drop(m, x + s * 0.2f, y, side, 1, 0, 0, s * 1.3f, s * 0.55f * grow, 0xFFD0763C, 0xFFFFEBC8);
+            if (x > 2.5f) airRing(m, x, y, side, 1.75f * p * grow, 0.1f * p, 0.9f);
         }
         float tailEnd = Math.min(x, len), back = Math.min(tailEnd, 9);
         float fade = 1 - smooth((t - hitAt) / 7f);
@@ -317,7 +318,7 @@ final class MistSpells extends MagicArt {
         if (e < 0.35f) m.light(0, 0, 0, R * (0.5f + e * 2), WATER, 0.7f * (1 - e / 0.35f));
         int n = m.some(11, 7);
         for (int i = 0; i < n; i++) {                                                     // the crown: long teeth of water thrown up and out
-            float a = i * TAU / n + 0.3f, g = ease(e * 2.4f), up = (1.25f + 0.55f * (i % 2)) * p * sin(PI * clamp(e * 0.95f + 0.05f)), q = R * 0.55f * g + R * 0.25f * e;
+            float a = i * TAU / n + 0.3f, g = ease(e * 2.4f), up = (1.9f + 0.8f * (i % 2)) * p * sin(PI * clamp(e * 0.95f + 0.05f)), q = R * 0.55f * g + R * 0.25f * e;
             for (int j = 0; j < 7; j++) { float f = j / 6f, qq = R * 0.16f + q * f; PX[j] = cos(a) * qq; PY[j] = -0.85f + up * sin(f * PI * 0.62f); PZ[j] = sin(a) * qq; PW[j] = 0.20f * p * (1 - 0.75f * f); PA[j] = 1; }
             band(m, 7, DEEP, 0xFFD6F1FF, left);
             float l = Math.max(0.01f, len3(PX[6] - PX[5], PY[6] - PY[5], PZ[6] - PZ[5]));
@@ -332,22 +333,27 @@ final class MistSpells extends MagicArt {
     /** Dew Needles: three beads of dew gather round your head and are drawn out into long glass-blue needles that fan away, shedding drops. */
     private static void needles(MagicMesh m, float t, float dur, float len, float p) {
         float wind = 3, go = clamp((t - wind) / (dur * 0.62f)), left = 1 - smooth((t - dur * 0.75f) / (dur * 0.25f)), s = p / 1.2f;
+        float fling = 1 - smooth((t - 6) / 4f);
+        if (fling > 0) { float q = (0.9f + 1.8f * ease(t / 6f)) * s, fx = 1.3f + t * 0.25f;
+            for (int i = 0; i < 10; i++) { float a = i * TAU / 10 + 0.3f, ca = cos(a), sa = sin(a), l = (float) Math.sqrt(1 + 0.64f); drop(m, fx + 0.3f, sa * q, ca * q, 0.8f / l, sa / l, ca / l, (i % 2 == 0 ? 1.5f : 0.9f) * s, 0.24f * s * fling, 0xFF1F55A8, 0xFFD8F4FF); }
+            airRing(m, 1.3f, 0, 0, q * 0.8f, 0.09f * s, fling); }
         for (int k = 0; k < 3; k++) {
-            float az = k * 0.12f, pitch = Math.abs(k - 1) * 0.06f - 0.06f, dx = cos(az), dz = sin(az), sz = (k - 1) * 1.7f * s, sy = (k == 1 ? 1.35f : -0.05f) * s;     // the other two needles are 0.12 and 0.24 radians to the right of the first
-            float d = 0.8f + (len - 0.8f) * go, near = 1 - smooth(d / 60f), x = dx * d, y = pitch * d + sy * near, z = dz * d + sz * near;
+            float az = k * 0.12f, pitch = Math.abs(k - 1) * 0.06f - 0.06f, dx = cos(az), dz = sin(az), sz = (k - 1) * 2.5f * s, sy = (k == 1 ? 1.9f : -0.05f) * s;     // the other two needles are 0.12 and 0.24 radians to the right of the first
+            float d = 2.2f + (len - 2.2f) * go, near = 1 - smooth(d / 60f), x = dx * d, y = pitch * d + sy * near, z = dz * d + sz * near;
             if (t < wind + 2) {
                 float c = clamp(t / wind);
-                for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + t * 0.6f + k, q = 0.7f * (1 - c) + 0.12f; bead(m, 0.8f, sy + sin(a) * q, sz + cos(a) * q, 0.11f * s, 1 - 0.4f * c); }
+                for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + t * 0.6f + k, q = 0.7f * (1 - c) + 0.12f; bead(m, 2.2f, sy + sin(a) * q, sz + cos(a) * q, 0.11f * s, 1 - 0.4f * c); }
             }
-            float d0 = 0.8f + (len - 0.8f) * Math.max(0, go - 0.55f);
+            float d0 = 2.0f + (len - 2.0f) * Math.max(0, go - 0.55f);
             if (go > 0) {
-                for (int i = 0; i < 12; i++) { float f = i / 11f, dd = d0 + (d - d0) * f, nn = 1 - smooth(dd / 60f); PX[i] = dx * dd; PY[i] = pitch * dd + sy * nn; PZ[i] = dz * dd + sz * nn; PW[i] = 0.40f * s * f; PA[i] = f; }
+                for (int i = 0; i < 12; i++) { float f = i / 11f, dd = d0 + (d - d0) * f, nn = 1 - smooth(dd / 60f); PX[i] = dx * dd; PY[i] = pitch * dd + sy * nn; PZ[i] = dz * dd + sz * nn; PW[i] = 0.62f * s * f; PA[i] = f; }
                 band(m, 12, DEEP, 0xFFE9F8FF, left);
                 for (int i = 0; i < 6; i++) { float dd = 1.5f + i * 2.9f; if (dd > d - 1) break; float nn = 1 - smooth(dd / 60f), age = clamp((t - wind - (dd / len) * dur * 0.62f) / 9f); float side = ((i + k) % 2 * 2 - 1) * (0.3f + 0.5f * age); if (t > wind + dd / len * dur * 0.62f) drop(m, dx * dd, pitch * dd + sy * nn - 0.9f * age * age, dz * dd + sz * nn + side, 0, -1, 0, 0.55f * s * (1 - age), 0.17f * s * (1 - age), 0xFF2A62B4, 0xFFD8F4FF); }
             }
             float n1 = 1 - smooth((d + 0.4f) / 60f), vx = dx * (d + 0.4f) - x, vy = pitch * (d + 0.4f) + sy * n1 - y, vz = dz * (d + 0.4f) + sz * n1 - z, l = len3(vx, vy, vz); vx /= l; vy /= l; vz /= l;
-            float grow = smooth(t / (wind + 1)), r = 0.36f * s * left;
-            if (go < 1) { drop(m, x, y, z, vx, vy, vz, 3.8f * s * grow, r, 0xFF2A62B4, 0xFFD8F4FF); drop(m, x, y, z, -vx, -vy, -vz, 1.5f * s * grow, r * 0.99f, 0xFF2A62B4, 0xFFD8F4FF); m.sprite(SPARK, true, x + vx * 0.7f * s, y + vy * 0.7f * s, z + vz * 0.7f * s, 0.35f * s, t * 0.3f, alpha(0xFFFFFFFF, left)); }
+            float grow = smooth(t / (wind + 1)), r = 0.68f * s * left;
+            if (go < 1) { drop(m, x, y, z, vx, vy, vz, 5.6f * s * grow, r, 0xFF1F55A8, 0xFFD8F4FF); drop(m, x, y, z, -vx, -vy, -vz, Math.min(2.4f * s * grow, d - 1.6f), r * 0.99f, 0xFF1F55A8, 0xFFD8F4FF);
+                for (int j = 0; j < 3; j++) { float a = j * TAU / 3 + t * 0.5f + k, q = 1.15f * s; drop(m, x - 0.3f * s, y + sin(a) * q, z + cos(a) * q, vx, vy, vz, 2.2f * s * grow, 0.24f * s * left, 0xFF1F55A8, 0xFFBFE8FF); } m.sprite(SPARK, true, x + vx * 0.7f * s, y + vy * 0.7f * s, z + vz * 0.7f * s, 0.35f * s, t * 0.3f, alpha(0xFFFFFFFF, left)); }
         }
     }
 
@@ -360,6 +366,9 @@ final class MistSpells extends MagicArt {
             float out = smooth((e - 0.45f) / 0.55f) * R * 0.7f;
             drop(m, dx * (v + out), dy * (v + out) - out * out * 0.3f, dz * (v + out), dx, dy, dz, v * 0.9f * (1 - smooth((e - 0.45f) / 0.4f)) + 0.2f, 0.13f * p * left, 0xFF2A62B4, 0xFFE4F8FF);
         }
+        float stab = ease(e * 4) * left;                                                  // long needles stab up, the middle one high over a head
+        if (stab > 0.03f) for (int i = 0; i < 7; i++) { float a = i * TAU / 6 + 0.5f, q = i == 6 ? 0 : 1.15f * p, high = (i == 6 ? 3.2f : 1.5f + 0.9f * rnd(i, 8)) * p * stab, lean = i == 6 ? 0 : 0.32f, dx = cos(a) * lean, dz = sin(a) * lean, l = len3(dx, 1, dz);
+            drop(m, cos(a) * q + dx * high, -0.95f + high, sin(a) * q + dz * high, dx / l, 1 / l, dz / l, high * 0.92f, 0.24f * p * stab, 0xFF1F55A8, 0xFFD8F4FF); }
         ripple(m, 0, 0, 0, 1, 0.2f, 0.3f, R * 1.1f, e * 1.6f, 0xFF5F90D8);
         ripple(m, 0, -0.93f, 0, 0, 1, 0, R * 1.2f, e * 1.4f, 0xFF5F90D8);
         for (int i = 0; i < 6; i++) { float a = i * TAU / 6; fog(m, cos(a) * R * 0.6f * g, -0.45f + 0.5f * sin(i * 2) * g, sin(a) * R * 0.6f * g, 0.45f * p * (0.6f + e), 0.85f * left, i, t); }

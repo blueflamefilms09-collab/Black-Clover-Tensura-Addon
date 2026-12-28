@@ -98,9 +98,10 @@ final class CopperSpells extends MagicArt {
 
     /** Copper Strike: a great bell clapper is flung from the right hand, swinging as it goes, and tolls the air open behind itself. */
     private static void strike(MagicMesh m, float t, float dur, float len, float p) {
-        float x = 0.9f + (len - 0.9f) * t / dur, off = 1 - smooth((x - 2) / 17), z = 1.8f * off, y = 0.3f * off, s = Math.min(1.25f, p * 1.2f) * (0.35f + 0.65f * smooth(t / 2.5f)), out = 1 - smooth((t - dur + 2) / 2);
+        float x = 0.9f + (len - 0.9f) * t / dur, off = 1 - smooth((x - 2) / 17), z = 1.8f * off, y = 0.3f * off, s = Math.min(1.5f, p * 1.6f) * (0.55f + 0.45f * smooth(t / 2.5f)), out = 1 - smooth((t - dur + 2) / 2);
         if (t < 7) { float f = t / 7; toll(m, 1.3f, -0.1f, 0.5f, 1, 0, 0, 0.5f + 1.6f * ease(f), 0.14f, 1 - f); for (int i = 0; i < 8; i++) { float a = i * TAU / 8, q = 0.5f + 1.7f * ease(f); bit(m, INGOT, 1.3f, -0.1f + cos(a) * q, 0.5f + sin(a) * q, 0.34f * (1 - f * f), a, t, a); } }
-        for (int k = 0; k < 4; k++) { float born = 2.5f + 3 * k, age = (t - born * 1f) / 7f, at = 0.9f + (len - 0.9f) * born / dur; if (age <= 0 || age >= 1) continue; float o = 1 - smooth((at - 2) / 17); toll(m, at, 0.3f * o, 1.8f * o, 1, 0, 0, 0.8f + 1.8f * ease(age), 0.24f, (1 - age) * out); }
+        for (int k = 0; k < 4; k++) { float born = 2.5f + 3 * k, age = (t - born * 1f) / 7f, at = 0.9f + (len - 0.9f) * born / dur; if (age <= 0 || age >= 1) continue; float o = 1 - smooth((at - 2) / 17); toll(m, at, 0.3f * o, 1.8f * o, 1, 0, 0, 1.0f + 1.6f * ease(age), 0.36f, (1 - age) * out); }
+        for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + t * 0.35f, q = s * (1.75f + 0.15f * sin(t + i)), cx = Math.max(0.9f, x - 0.3f); bit(m, i % 2 == 0 ? BLOCK : BLOCK + 1, cx, y + cos(a) * q, z + sin(a) * q, 0.85f * s * out, a, t * 0.2f, a); if (i % 2 == 0) line(m, cx, y + cos(a) * q, z + sin(a) * q, Math.max(0.7f, cx - 3.5f), y + cos(a - 0.7f) * q * 1.15f, z + sin(a - 0.7f) * q * 1.15f, 0.30f * s, 0.01f, alpha(GOLD, 0.9f * out), alpha(DEEP, 0), true); }
         PaintFigure.rest(); PaintFigure.bend(0, 0.22f * sin(t * 1.1f), 0.18f * sin(t * 0.8f + 1), t * 0.5f);
         figure(m, CLAPPER, x, y, z, 0.085f * s, PI / 2, 0, out);
         for (int i = 0, n = m.some(6, 4); i < n; i++) { float f = frac(t * 0.13f + i / (float) n), a = i * TAU / n + t * 0.55f, q = s * (1.15f + 0.9f * f), xx = x - 0.6f - 3.4f * f; if (xx < 0.8f) continue; bit(m, i % 2 == 0 ? INGOT : PLATE + i % 4, xx, y + cos(a) * q, z + sin(a) * q, 0.5f * s * (1 - f * 0.7f) * out, t * 0.6f + i, a, t * 0.3f); }
@@ -240,12 +241,13 @@ final class CopperSpells extends MagicArt {
 
     /** Spark Coil: a standing coil at the right shoulder throws a caged ball of sparks: three hoops of copper turning round a white heart. */
     private static void ball(MagicMesh m, float t, float dur, float len, float p) {
-        float go = Math.min(len, 1.0f + 1.6f * Math.max(0, t - 2)), off = 1 - smooth((go - 1) / 10), z = 1.25f * off, s = 0.55f + 0.45f * smooth(t / 3), r = 0.98f * s * Math.min(1.3f, 0.6f + 0.55f * p), left = 1 - smooth((t - dur + 2) / 2); int k = (int) (t * 1.3f);
-        if (t > 3) { copper(); float from = Math.max(0.8f, go - 14), far = go - from; if (far > 0.5f) { for (int c = 0; c < 2; c++) { for (int i = 0; i < 40; i++) { float f = i / 39f, a = f * 3.2f * TAU + c * PI - t * 0.7f, q = mix(1.9f, 0.5f, f); X[i] = from + far * f; Y[i] = cos(a) * q; Z[i] = z * f + sin(a) * q; W[i] = 0.085f * left * (0.35f + 0.65f * f); } rope(m, 40, 4, 1); }
+        float go = Math.min(len, 1.0f + 1.6f * Math.max(0, t - 2)), off = 1 - smooth((go - 1) / 10), z = 1.25f * off, s = 0.55f + 0.45f * smooth(t / 3), r = 1.5f * s * Math.min(1.3f, 0.6f + 0.55f * p), left = 1 - smooth((t - dur + 2) / 2); int k = (int) (t * 1.3f);
+        if (t > 3) { copper(); float from = Math.max(0.8f, go - 14), far = go - from; if (far > 0.5f) { for (int c = 0; c < 2; c++) { for (int i = 0; i < 40; i++) { float f = i / 39f, a = f * 3.2f * TAU + c * PI - t * 0.7f, q = mix(1.9f, 0.5f, f); X[i] = from + far * f; Y[i] = cos(a) * q; Z[i] = z * f + sin(a) * q; W[i] = 0.16f * left * (0.35f + 0.65f * f); } rope(m, 40, 4, 1); }
             for (int i = 0; i < 5; i++) { float xx = from + far * (i + 0.5f) / 5f, a = i * 2.4f + k; spark(m, xx, 0, z, xx - 0.8f, cos(a) * 2.3f, z + sin(a) * 2.3f, 0.8f, 0.07f, k * 5 + i, left); } } }
         if (t < 23) { float g = smooth(t / 3) * (1 - smooth((t - 17) / 6)); figure(m, COIL, 0.9f, -1.2f, 1.7f, 0.046f * g, t * 0.4f, 0, 1); if (t < 9) { spark(m, 0.9f, 0.1f, 1.7f, go, 0, z, 0.9f, 0.05f, k, g); toll(m, 0.9f, 0.0f, 1.7f, 0, 1, 0, 0.4f + t * 0.07f, 0.07f, g); } }
+        if (t < 8) { float f = t / 8; for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + 0.3f, q = 1.2f + 1.6f * ease(f); spark(m, 0.9f, 0.1f, 1.7f, 1.4f, 0.1f + cos(a) * q, 1.7f + sin(a) * q, 0.6f, 0.07f, k * 3 + i, 1 - f); } }
         m.halo(go, 0, z, 0.8f * r, 2.6f * r, alpha(GOLD, 0.55f * left));
-        for (int i = 0; i < 3; i++) { float a = t * (0.55f + 0.14f * i) + i * 2.1f; hoop(m, go, 0, z, i == 0 ? cos(a) : sin(a) * 0.4f, i == 1 ? cos(a) : sin(a), i == 2 ? cos(a) : sin(a * 1.3f) * 0.6f, r * (1 - 0.1f * i), 0.085f * s, 0.05f * s, t, 16, DARK, COPPER, left); }
+        for (int i = 0; i < 3; i++) { float a = t * (0.55f + 0.14f * i) + i * 2.1f; hoop(m, go, 0, z, i == 0 ? cos(a) : sin(a) * 0.4f, i == 1 ? cos(a) : sin(a), i == 2 ? cos(a) : sin(a * 1.3f) * 0.6f, r * (1 - 0.1f * i), 0.14f * s, 0.085f * s, t, 16, DARK, COPPER, left); }
         bit(m, BLOCK, go, 0, z, 0.42f * r * left, t * 0.9f, t * 1.2f, t * 0.7f); m.light(go, 0, z, 1.1f * r, CORE, left);
         for (int q = 0; q < 6; q++) { float a = q * 2.4f + k * 1.9f, b = q * 1.3f + k; spark(m, go, 0, z, go + cos(a) * r * 1.8f, sin(a) * cos(b) * r * 1.8f, z + sin(a) * sin(b) * r * 1.8f, 0.6f * r, 0.035f, k * 7 + q, left); }
         for (int i = 0, n = m.some(12, 6); i < n; i++) { float f = frac(rnd(i, 1) + t * 0.11f), xx = go - 5 * f, a = i * 2.4f + t * 0.2f; if (xx < 0.8f) continue; float c = (1 - f) * left; m.sprite(SPARK, true, xx, cos(a) * r * (0.6f + f), z + sin(a) * r * (0.6f + f), 0.28f * c, t + i, alpha(GOLD, c)); bit(m, INGOT, xx, cos(a + 2) * r * (1 + f), z + sin(a + 2) * r * (1 + f), 0.22f * c, t + i, a, 0); }
@@ -392,12 +394,28 @@ final class CopperSpells extends MagicArt {
         return true;
     }
 
+    /** The bell the strike rings: eight-sided, hung above the foe's head, swinging, then coming apart. */
+    private static void bell(MagicMesh m, float t, float h, float p) {
+        float grow = ease(t / 3), left = 1 - smooth((h - 0.65f) / 0.35f), s = Math.min(1.2f, p * 1.15f) * (0.4f + 0.6f * grow), swing = 0.38f * sin(t * 0.8f) * (1 - h);
+        float ax = sin(swing) * 0.4f, ay = 1, az = sin(swing), l = len(ax, ay, az); ax /= l; ay /= l; az /= l;
+        float y = 0.75f + 0.5f * (1 - grow);
+        profile(HOT); turn(-0.10f * s, 1.75f * s, DARK, HOT); turn(0.25f * s, 1.55f * s, DEEP, COPPER); turn(0.6f * s, 1.15f * s, DARK, COPPER); turn(1.6f * s, 0.95f * s, DARK, COPPER); turn(2.0f * s, 0.6f * s, DARK, HOT); turn(2.15f * s, 0.12f * s, DARK, COPPER);
+        lathe(m, 0, y, 0, ax, ay, az, 8, 0.4f, left);
+        profile(); turn(0, 1.8f * s, GOLD, CORE); turn(0.18f * s, 1.7f * s, DEEP, GOLD); lathe(m, 0, y - 0.14f * s, 0, ax, ay, az, 8, 0.4f, left);
+        axes(ax, ay, az); float ux = F[3], uy = F[4], uz = F[5], vx = F[6], vy = F[7], vz = F[8];      // ribs down the eight corners, so it reads as cast facets
+        for (int i = 0; i < 8; i++) { float a = 0.4f + i * TAU / 8, ox = ux * cos(a) + vx * sin(a), oy = uy * cos(a) + vy * sin(a), oz = uz * cos(a) + vz * sin(a);
+            for (int j = 0; j < 2; j++) { float h0 = (j == 0 ? 0.2f : 0.6f) * s, h1 = (j == 0 ? 0.6f : 1.65f) * s, r0 = (j == 0 ? 1.62f : 1.19f) * s, r1 = (j == 0 ? 1.19f : 0.98f) * s;
+                bar(m, ax * h0 + ox * r0, y + ay * h0 + oy * r0, az * h0 + oz * r0, ax * h1 + ox * r1, y + ay * h1 + oy * r1, az * h1 + oz * r1, 0.07f * s * left, BLOODRED, COPPER, 1); } }
+        bar(m, ax * 2.1f * s, y + ay * 2.1f * s, az * 2.1f * s, ax * 2.7f * s, y + ay * 2.7f * s, az * 2.7f * s, 0.2f * s * left, DARK, COPPER, 1);
+    }
+
     /** Where the Copper Strike ends: it rings like a bell, rings of copper going out three ways, and breaks into ingots. */
     private static void knell(MagicMesh m, float t, float dur, float p) {
         float h = clamp(t / dur), left = 1 - smooth((h - 0.6f) / 0.4f), r = 2.0f * p;
         m.halo(0, 0, 0, 1, 1.6f * r, alpha(DEEP, 0.7f * left));
         m.light(0, 0, 0, 1.7f * r, GOLD, clamp(1 - h * 3));
         float shake = 0.25f * sin(t * 2.4f) * (1 - h);
+        bell(m, t, h, p);
         PaintFigure.rest(); PaintFigure.bend(0, shake, shake * 0.6f, t * 0.15f); figure(m, CLAPPER, 0, -0.1f - 0.9f * smooth((h - 0.3f) / 0.5f), 0, 0.085f * Math.min(1.2f, p) * (1 - smooth((h - 0.75f) / 0.25f)), PI / 2, 0.5f * smooth((h - 0.25f) / 0.4f), 1);
         for (int k = 0; k < 3; k++) { float f = clamp((h - 0.12f * k) * 1.7f); if (f <= 0 || f >= 1) continue; toll(m, 0, 0, 0, k == 0 ? 1 : 0, k == 1 ? 1 : 0.25f, k == 2 ? 1 : 0, r * (0.4f + 1.25f * ease(f)), 0.3f * p, 1 - f); }
         chips(m, 0, -0.2f, 0, 1.5f * r, h * 1.1f, 16, 0.6f, 3, 0);
@@ -497,6 +515,7 @@ final class CopperSpells extends MagicArt {
             if (t > land && t < land + 4) { float f = (t - land) / 4; m.light(cos(a) * q, y, sin(a) * q, 0.7f, GOLD, 1 - f); sparks(m, cos(a) * q * 1.05f, y, sin(a) * q * 1.05f, 0.9f, f, 5, i, CORE, GOLD); }
         }
         for (int e = -1; e <= 1; e += 2) { float in = ease((t - 9) / 8), z = e * mix(3.0f, mix(0.95f, 0.6f, settle), in); if (t > 2) { bit(m, BLOCK, 0, mix(1.8f, 0.14f, in), z, 0.45f * left, (1 - in) * 5, (1 - in) * 6, e * 0.35f); bit(m, PLATE, 0, mix(2.1f, 0.38f, in), z, 0.55f * left, PI / 2 + e * 0.35f, (1 - in) * 4, 0); } }
+        for (int e = -1; e <= 1; e += 2) { float in = ease((t - 3) / 9), z = e * mix(3.4f, 0.82f, in), y = mix(1.9f, 0.46f, in); bit(m, BLOCK, 0, y, z, 0.66f * left, (1 - in) * 5, (1 - in) * 4, e * 0.25f); bit(m, PLATE, 0, y + 0.36f, z + e * 0.14f, 0.74f * left, PI / 2 + e * 0.45f, (1 - in) * 6, 0); }
         if (t > 14 && left > 0.05f) {                                                        // the welding point runs round the seam
             float run = (t - 14) / 10f, q = mix(0.95f, 0.58f, settle) + 0.08f;
             if (run < 1) { float a = run * TAU; m.light(cos(a) * q, -0.3f, sin(a) * q, 0.8f, CORE, 1); sparks(m, cos(a) * q, -0.3f, sin(a) * q, 1.1f, frac(run * 5), 7, (int) (run * 5), CORE, GOLD); }
@@ -523,9 +542,13 @@ final class CopperSpells extends MagicArt {
 
     /** Conduction Field's beat: a square wave of current runs out over the plates. */
     private static void square(MagicMesh m, float t, float dur, float p) {
-        float h = clamp(t / dur), left = 1 - h * h, r = 2.5f * p * ease(h), floor = -0.8f;
-        for (int o = 0; o < 2; o++) { float q = r * (o == 0 ? 1 : 0.6f); for (int s = 0; s < 4; s++) { float a = s * TAU / 4 + TAU / 8, b = a + TAU / 4; line(m, cos(a) * q, floor + o * 0.25f, sin(a) * q, cos(b) * q, floor + o * 0.25f, sin(b) * q, 0.14f * left, 0.14f * left, alpha(o == 0 ? GOLD : CORE, left), alpha(o == 0 ? GOLD : CORE, left), true); } }
-        for (int s = 0; s < 4; s++) { float a = s * TAU / 4 + TAU / 8, x = cos(a) * r, z = sin(a) * r; bit(m, BLOCK, x, floor + 0.6f * sin(PI * h), z, 0.45f * left, h * 6, h * 8, 0); arc(m, x, floor, z, x * 0.8f, floor + 2.2f * left, z * 0.8f, 6, 0.7f, 0.06f, (int) t * 3 + s, 1, left, DEEP, GOLD, CORE); }
+        float h = clamp(t / dur), left = 1 - smooth((h - 0.65f) / 0.35f), up = ease(t / 3), r = 0.95f * p * (0.7f + 0.3f * up), floor = -0.95f, top = floor + 4.4f * up; int k = (int) t;
+        for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) bit(m, (i + j) % 2 == 0 ? SLAB : SLABG, i * r * 0.55f, floor + 0.06f + 0.25f * sin(PI * clamp(h * 2 - 0.1f * (i + j + 2))), j * r * 0.55f, r * 0.55f * left, 0, 0, 0);
+        for (int c = 0; c < 4; c++) { float a = c * TAU / 4 + TAU / 8, x = cos(a) * r, z = sin(a) * r, b = a + TAU / 4;
+            bar(m, x, floor, z, x, floor + 2.6f * up, z, 0.18f * left, DARK, COPPER, 1); bit(m, BLOCK, x, floor + 2.75f * up, z, 0.62f * left, 0, a, 0);
+            arc(m, x, floor + 2.75f * up, z, 0, top, 0, 6, 0.45f, 0.09f, k * 5 + c, 1, left, DEEP, GOLD, CORE);
+            arc(m, x, floor + 2.75f * up, z, cos(b) * r, floor + 2.75f * up, sin(b) * r, 6, 0.4f, 0.06f, k * 9 + c, 1, left, DEEP, GOLD, CORE); }
+        m.light(0, top, 0, 1.5f, CORE, left); if (t > 2) arc(m, 0, top, 0, 0, floor, 0, 8, 0.6f, 0.13f, k * 3, 1, left, DEEP, GOLD, CORE);
     }
 
     /** Copper Tempest's stroke: the charge leaves the foot of the mast along the ground in ten forks to seven blocks, and stands up in pillars. */
@@ -562,6 +585,9 @@ final class CopperSpells extends MagicArt {
         for (int i = 0, n = m.some(10, 7); i < n; i++) { float a = way(i, n, 0), b = way(i, n, 1), c = way(i, n, 2), q = r * (0.9f + 0.4f * rnd(i, k)); arc(m, 0, 0, 0, a * q, Math.max(floor, b * q), c * q, 7, 1.0f * p, 0.07f * p, k * 9 + i, 1, left, DEEP, GOLD, CORE); }
         toll(m, 0, 0, 0, 1, 0.6f, 0.4f, r * 0.85f, 0.11f, clamp(1 - h * 1.6f));
         chips(m, 0, -0.3f, 0, 2.2f * p, h, 10, 0.28f, 8, 0);
+        float up = ease(t / 6), tall = 4.2f * up, gone = 1 - smooth((h - 0.65f) / 0.35f); copper();
+        if (gone > 0.04f && tall > 0.3f) { for (int i = 0; i < 40; i++) { float f = i / 39f, a = f * 5 * TAU - t * 0.6f, q = p * (1.45f - 0.55f * f); X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = floor + tall * f; W[i] = 0.15f * gone; } rope(m, 40, 4, 1);
+            float ty = floor + tall + 0.3f; bit(m, BLOCK, 0, ty, 0, 0.7f * gone, t * 0.5f, t * 0.8f, 0); m.light(0, ty, 0, 1.4f, CORE, gone); for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + k; spark(m, 0, ty, 0, cos(a) * 1.7f * p, ty + 0.2f + 0.7f * rnd(i, k), sin(a) * 1.7f * p, 0.6f, 0.07f, k * 11 + i, gone); } }
     }
 
     /** Voltaic Pulse: a great coil spring lies round the body and leaps outward to five blocks, the ground's copper lighting as it passes. */

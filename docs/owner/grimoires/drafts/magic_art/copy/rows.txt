@@ -1,4 +1,3 @@
-# page effects
 echo_bolt +cast@24:22
 copy MIRROR_PANE=frontburst:40
 mimic_volley MIRROR_PANE=cast:16! MAGIC_CIRCLE_EXPLOSION=burst*3:16

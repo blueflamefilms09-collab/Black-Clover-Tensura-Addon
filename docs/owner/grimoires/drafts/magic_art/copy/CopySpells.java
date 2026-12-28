@@ -47,7 +47,7 @@ final class CopySpells extends MagicArt {
     @Override boolean burst(MagicMesh m, int s, float t, float dur, float p) {
         switch (s) {
             case 1 -> copyBooks(m, t, dur, p);
-            case 2 -> shatter(m, 0, 0, 0, 2.6f * p, t / dur);
+            case 2 -> volleyHit(m, t, dur, p);
             case 3 -> decoy(m, t, dur);
             case 7 -> returned(m, t, dur);
             default -> { return false; }
@@ -179,11 +179,11 @@ final class CopySpells extends MagicArt {
         for (int k = 0; k < 3; k++) { float e = (t - k * 1.2f) / 10; if (e > 0 && e < 1) gate(m, 1.7f + 0.9f * k, 0, 0.3f * k, (2.1f + 0.9f * e - 0.2f * k) * ease(e * 3), 0.25f * k, 0.17f * (1 - e) + 0.02f, k == 0 ? BLUE : ECHO2, 1 - e * e); }
         for (int k = 2; k >= 0; k--) {
             float g = clamp((t - 2.4f * k) / fly); if (t < 2.4f * k) continue;
-            float z = k == 0 ? 0 : (k == 1 ? -1 : 1) * mix(2.8f, 0.7f, g), y = k == 0 ? 0.1f : 0.9f - 0.5f * k * g, size = p * (k == 0 ? 0.2f : 0.15f) * (1 - end) * near, x = mix(2.4f - 0.5f * k, Math.max(2.6f, len - 2.2f - 0.3f * k), g);
+            float z = k == 0 ? 0 : (k == 1 ? -1 : 1) * mix(3.4f, 1.9f, g), y = k == 0 ? 0.1f : 0.9f - 0.5f * k * g, size = p * (k == 0 ? 0.23f : 0.19f) * (1 - end) * near, x = mix(2.4f - 0.5f * k, Math.max(2.6f, len - 2.2f - 0.3f * k), g);
             thing(m, ARROW, x, y, z, size, PI / 2, 0, 0.785f + t * 0.25f, k == 0 ? WHITE : k == 1 ? ECHO : ECHO2);
             if (g < 1) {
                 for (int i = -1; i < 2; i += 2) { m.point(Math.max(1.4f, x - 7), y, z + i * 0.7f, 0.01f, alpha(BLUE, 0)); m.point(x - 1.6f, y, z + i * 0.6f, 0.2f - 0.04f * k, alpha(k == 0 ? BLUE : ECHO2, 0.95f)); m.ribbon(RIBBON, false, 1, 1); }
-                if (k == 0) for (int i = 0; i < 3; i++) { float q = x - 0.6f - 2.4f * i; if (q > 1.8f) gate(m, q, y, z, (1.55f - 0.25f * i) * p, 0.785f * (i % 2) + t * 0.06f, 0.09f - 0.02f * i, i == 0 ? BLUE : ECHO2, 1 - 0.22f * i); }
+                if (k == 0) for (int i = 0; i < 3; i++) { float q = x - 0.6f - 2.4f * i; if (q > 1.8f) gate(m, q, y, z, (2.1f - 0.3f * i) * p, 0.785f * (i % 2) + t * 0.06f, 0.2f - 0.045f * i, i == 0 ? BLUE : ECHO2, 1 - 0.22f * i); }
                 else wire(m, x - 2.6f, y, z, 0.7f, 0.4f, 0.4f, 0, 0.05f, ECHO2, 0.8f);
             } else {
                 float a = t - 2.4f * k - fly, jolt = 0.35f * (1 - ease(a / 4)), side = k == 0 ? 0 : k == 1 ? -1 : 1;
@@ -224,6 +224,18 @@ final class CopySpells extends MagicArt {
         }
         if (t < 8) for (int k = 0; k < 4; k++) card(m, 1.2f, k < 2 ? 0.2f : 1.5f, k < 2 ? (k == 0 ? -2.4f : 2.4f) : (k == 2 ? -1.3f : 1.3f), 0, 0.42f * (1 - t / 8), 0.58f * (1 - t / 8), PAPER, 1);
         shatter(m, len - 0.3f, 0, 0, 2.6f * p * 1.4f, (t - fly) / (dur - fly));
+    }
+
+    /** Where the volley lands: four long copies stab in from above and the sides, a square frame closes each way, then all break. */
+    private static void volleyHit(MagicMesh m, float t, float dur, float p) {
+        float e = t / dur, in = ease(t / 3), left = 1 - smooth((e - 0.45f) / 0.25f);
+        if (left > 0.03f) for (int k = 0; k < 4; k++) {
+            float side = k % 2 == 0 ? 1 : -1, up = k < 2 ? 1 : 0.15f, dy = -up, dz = -side, dx = 0, l = len(dx, dy, dz); dy /= l; dz /= l; float back = 0.45f + 2.2f * (1 - in), x = k < 2 ? -0.15f : 0.15f, y = -dy * (back + 2.0f * p), z = -dz * (back + 2.0f * p);
+            crystal(m, x, y, z, 0, dy * 2.0f * p, dz * 2.0f * p, 0.42f * p * left, t * 0.4f + k, INK, k % 3 == 0 ? 0xFF8FB4FF : 0xFF4C84FF, 1);
+            frame(m, x, y * 0.95f, z * 0.95f, 0.6f * p, 0, 0, 0, -dz * 0.6f * p, dy * 0.6f * p, 0.11f, k < 2 ? BLUE : ECHO2, left);
+        }
+        for (int k = 0; k < 2; k++) { float f = clamp((e - 0.12f - 0.14f * k) * 1.8f); if (f > 0 && f < 1) floor(m, 0, -0.2f + 2.0f * k * f, 0, p * (1.2f + 1.3f * ease(f)), 0.785f * k + f, 0.2f * (1 - f) + 0.02f, k == 0 ? BLUE : ECHO2, 1 - f * f); }
+        if (t > 1) { m.light(0, 0.4f, 0, 2.2f * p, GLOW, 1 - clamp(e * 2.2f)); shatter(m, 0, 0.5f, 0, 3.8f * p, (e - 0.35f) / 0.65f); scraps(m, 0, 0.4f, 0, 2.4f * p, e, 14, 33); }
     }
 
     /** Reflection Double: a tall pane of ink opens ahead, and out of the caster steps a second one who waves for attention, while outline copies of him peel off to both sides. */
@@ -326,7 +338,7 @@ final class CopySpells extends MagicArt {
 
     /** Delayed Echo, the first blow: a printed fist as big as a chest swings in from the shoulder side into the foe, its outlines lagging behind it. */
     private static void punch(MagicMesh m, float t, float dur, float len, float p) {
-        float fly = 0.42f * dur, g = clamp(t / fly), end = smooth((t - 0.75f * dur) / (0.25f * dur)), near = Math.max(0.4f, Math.min(1, len / 6)), size = 0.2f * (1 - end) * ease(t / 2) * near, stop = Math.max(len - 1.3f * near, 1.4f + 3.4f * near);
+        float fly = 0.42f * dur, g = clamp(t / fly), end = smooth((t - 0.75f * dur) / (0.25f * dur)), near = Math.max(0.4f, Math.min(1, len / 6)), size = 0.3f * (1 - end) * ease(t / 2) * near, stop = Math.max(len - 1.3f * near, 1.4f + 3.4f * near);
         for (int k = 3; k >= 0; k--) {
             float q = k == 0 ? g : clamp((t - 1.6f * k) / fly); if (k > 0 && t < 1.6f * k) continue;
             float e = q * q * (3 - 2 * q), x = mix(Math.min(2.0f + 2 * near, stop), stop, e), z = 2.3f * cos(e * PI / 2), y = 0.2f * cos(e * PI / 2), yaw = PI / 2 + 0.75f * (1 - e) * (e > 0.05f ? 1 : 0.6f), fade = (1 - end) * (1 - 0.22f * k);
@@ -336,6 +348,7 @@ final class CopySpells extends MagicArt {
         }
         for (int o = 0; o < 2; o++) { int n = m.some(10, 5); for (int i = 0; i <= n; i++) { float e = clamp(g - 0.5f + 0.45f * i / n); m.point(mix(1.2f, len - 2.2f, e), (o == 0 ? 0.8f : -0.7f), 2.5f * cos(e * PI / 2), (o == 0 ? 0.22f : 0.12f) * i / n + 0.01f, alpha(o == 0 ? BLUE : ECHO2, (i / (float) n) * (1 - end))); } m.ribbon(RIBBON, false, 1, 1); }
         for (int k = 0; k < 2; k++) { float e = (t - 2 * k) / 8; if (e > 0 && e < 1) gate(m, 2.0f + k, 0, 2.2f, 1.0f + 0.8f * ease(e), 0.3f * k, 0.12f * (1 - e), k == 0 ? BLUE : ECHO2, 1 - e); }
+        for (int i = 0; i < 4; i++) { float at = mix(2.6f, len - 2.0f, i / 3f), a = (t - fly * i / 4f) / 10f; if (a > 0 && a < 1 && len > 5) gate(m, at, 0.2f, 0, (1.7f + 0.2f * i) * (0.5f + 0.5f * ease(a * 3)), 0.3f * i + 0.4f * a, 0.2f * (1 - a) + 0.02f, i % 2 == 0 ? BLUE : DEEP, 1 - a * a); }
         star(m, len - 0.3f, 0.4f, 0, 3.8f * p, (t - fly) / (dur - fly));
     }
 
@@ -410,42 +423,50 @@ final class CopySpells extends MagicArt {
             floor(m, x + 0.2f, y + 0.25f, 0.2f, r * (1.05f + 0.04f * sin(t * 0.2f + k)), k * 0.5f + t * 0.02f, 0.05f, k == 1 ? ECHO2 : BLUE, 0.85f * left * shut);
             float held = left * (1 - 0.65f * shut);
             for (int o = 0; o < 2; o++) {
-                for (int i = 0; i <= 8; i++) { float f = i / 8f * come, wave = 0.3f * sin(f * 9 - t * 0.7f + k * 2) * (1 - f); m.point(mix(1.0f, x, f), mix(-0.6f + 0.2f * k, y, f) + 0.9f * sin(PI * f) * (k == 2 ? 1 : 0.2f) + wave, mix(side * 2.0f, side * r, f) + side * 0.8f * sin(PI * f), (o == 0 ? 0.17f : 0.05f) * (0.4f + 0.6f * f), alpha(o == 0 ? c : SIL, held)); }
+                for (int i = 0; i <= 8; i++) { float f = i / 8f * come, wave = 0.3f * sin(f * 9 - t * 0.7f + k * 2) * (1 - f); m.point(mix(1.0f, x, f), mix(-0.6f + 0.2f * k, y, f) + 0.9f * sin(PI * f) * (k == 2 ? 1 : 0.2f) + wave, mix(side * 2.0f, side * r, f) + side * 0.8f * sin(PI * f), (o == 0 ? 0.3f : 0.09f) * (0.4f + 0.6f * f), alpha(o == 0 ? c : SIL, held)); }
                 m.ribbon(RIBBON, o == 1, 1.5f, -t * 0.08f);
             }
         }
-                for (int e = -1; e < 2; e += 2) for (int k = 0; k < 2; k++) { float z = e * (r + 1.0f + 0.7f * k), h = (2.2f - 0.4f * k) * shut; frame(m, x + 0.3f * k, -1 + h, z, -0.34f, 0, 0.3f * e, 0, h, 0, 0.09f - 0.03f * k, k == 0 ? BLUE : ECHO2, left * shut);
+                for (int e = -1; e < 2; e += 2) for (int k = 0; k < 2; k++) { float z = e * (r + 0.9f + 0.9f * k), h = (2.5f - 0.5f * k) * shut; frame(m, x + 0.3f * k, -1 + h, z, -0.5f, 0, 0.45f * e, 0, h, 0, 0.2f - 0.06f * k, k == 0 ? BLUE : ECHO2, left * shut);
             for (int q = 0; q < 3; q++) line(m, x + 0.3f * k + 0.22f, -1 + h * (0.6f + 0.35f * q), z - 0.19f * e, x + 0.3f * k - (q == 2 ? 0 : 0.22f), -1 + h * (0.6f + 0.35f * q), z + (q == 2 ? 0 : 0.19f * e), 0.07f, alpha(k == 0 ? INK : DEEP, left * shut), false); }
-        for (int k = 0; k < 2; k++) floor(m, len, -0.97f, 0, (1.4f + 0.4f * k) * shut, k * 0.785f + t * (k == 0 ? 0.02f : -0.02f), 0.09f, k == 0 ? BLUE : ECHO2, left * shut);
+        for (int k = 0; k < 2; k++) floor(m, len, -0.97f, 0, (1.7f + 0.5f * k) * shut, k * 0.785f + t * (k == 0 ? 0.02f : -0.02f), 0.18f, k == 0 ? BLUE : ECHO2, left * shut);
         if (t < 10) for (int k = 0; k < 3; k++) card(m, 1.4f, -0.3f + 0.45f * k, (k - 1) * 2.0f, 0, 0.45f * (1 - t / 10), 0.62f * (1 - t / 10), PAPER, 1);
         scraps(m, len, 0.2f, 0, 2.4f, gone, 12, 81);
     }
 
-    /** Copycat Pounce: the double leaps in a high arc with his outlines strung out behind him, comes down on the foe's back, and the cut lands twice, crossed. */
+    /** A cat's paw of ink on the ground: the pad and four toes. */
+    private static void paw(MagicMesh m, float x, float y, float z, float s, int tone, float a) {
+        if (a < 0.03f || s < 0.05f) return;
+        box(m, x - 0.16f * s, y, z, 0.34f * s, 0, 0, 0, 0.09f, 0, 0, 0, 0.42f * s, INK, tone, a);
+        for (int i = 0; i < 4; i++) { float g = (i - 1.5f) * 0.66f, tx = x + (0.20f + 0.66f * cos(g)) * s, tz = z + 0.74f * sin(g) * s; box(m, tx, y + 0.02f, tz, 0.17f * s, 0, 0, 0, 0.09f, 0, 0, 0, 0.16f * s, INK, tone, a); }
+    }
+    /** Copycat Pounce: square frames flash open round the caster, the double leaps like a cat with his outlines strung out behind, paw prints mark the way, and two sets of three claws rake across the foe. */
     private static void pounce(MagicMesh m, float t, float dur, float len) {
         float fly = 0.4f * dur, hit = Math.max(2, len - 1.5f), end = smooth((t - 0.72f * dur) / (0.28f * dur));
+        for (int k = 0; k < 3; k++) { float f = (t - 1.2f * k) / 9; if (f > 0 && f < 1) gate(m, 1.6f + 0.6f * k, 0.1f, 0, 1.2f + 1.3f * ease(f), 0.785f + 0.3f * k, 0.22f * (1 - f) + 0.02f, k == 0 ? BLUE : ECHO2, 1 - f * f); }
+        for (int i = 0; i < 6; i++) { float at = mix(1.8f, hit - 0.6f, i / 5f), born = fly * i / 6f, a = smooth((t - born) * 0.7f) * (1 - end); paw(m, at, -1.4f, (i % 2 == 0 ? 1 : -1) * 1.8f, 1.35f * ease((t - born) / 3), i % 2 == 0 ? BLUE : ECHO, a); }
         for (int k = 4; k >= 0; k--) {
             float g = clamp((t - 0.9f * k) / fly); if (g <= 0 || (k > 0 && t > fly + 4)) continue;
-            float x = mix(0.4f, hit, g), y = -1 + 2.9f * 4 * g * (1 - g) + 0.6f * g, z = -2.3f * sin(PI * g);
+            float x = mix(0.8f, hit, g), y = -1 + 1.7f * 4 * g * (1 - g) + 0.5f * g, z = -2.8f * sin(PI * g);
             if (k == 0) {
-                person(m, x, y, z, 2.0f, PI / 2, -2.6f + 2.0f * smooth((g - 0.7f) / 0.3f), -2.0f, 0.7f, 0.2f, end * 2.2f, WHITE);
-                if (end < 1) thing(m, SWORD, x + 0.2f, y + 2.0f - 1.3f * smooth((g - 0.7f) / 0.3f), z - 0.42f, 0.07f * (1 - end), PI / 2, mix(-0.9f, 0.7f, smooth((g - 0.7f) / 0.3f)), 1.3f, WHITE);
-            } else ghost(m, x, y, z, 2.0f, PI / 2, k < 3 ? BLUE : ECHO2, (1 - 0.18f * k) * (1 - smooth((t - fly) / 4)));
+                person(m, x, y, z, 2.7f, PI / 2, -2.6f + 2.0f * smooth((g - 0.7f) / 0.3f), -2.6f + 2.0f * smooth((g - 0.7f) / 0.3f), 0.9f, 0.45f, end * 3.0f, WHITE);
+                if (end < 1) thing(m, SWORD, x + 0.3f, y + 2.7f - 1.7f * smooth((g - 0.7f) / 0.3f), z - 0.6f, 0.095f * (1 - end), PI / 2, mix(-0.9f, 0.7f, smooth((g - 0.7f) / 0.3f)), 1.3f, WHITE);
+            } else ghost(m, x, y, z, 2.7f, PI / 2, k < 3 ? BLUE : ECHO2, (1 - 0.18f * k) * (1 - smooth((t - fly) / 4)));
         }
         for (int o = 0; o < 2; o++) { int n = m.some(16, 8); float g = clamp(t / fly), tail = clamp((t - 5) / fly);
-            if (g - tail > 0.05f) { for (int i = 0; i <= n; i++) { float f = mix(tail, g, i / (float) n); m.point(mix(0.4f, hit, f), 0.1f + 2.9f * 4 * f * (1 - f) + 0.6f * f - 1 + (o == 0 ? 0 : 0.7f), -2.3f * sin(PI * f) - (o == 0 ? 0 : 0.35f), (o == 0 ? 0.24f : 0.09f) * i / n + 0.01f, alpha(o == 0 ? BLUE : ECHO2, 0.9f * i / n)); } m.ribbon(RIBBON, false, 1, 1); } }
+            if (g - tail > 0.05f) { for (int i = 0; i <= n; i++) { float f = mix(tail, g, i / (float) n); m.point(mix(0.8f, hit, f), 0.3f + 1.7f * 4 * f * (1 - f) + 0.5f * f - 1 + (o == 0 ? 0 : 0.8f), -2.8f * sin(PI * f) - (o == 0 ? 0 : 0.4f), (o == 0 ? 0.42f : 0.16f) * i / n + 0.01f, alpha(o == 0 ? BLUE : ECHO2, 0.9f * i / n)); } m.ribbon(RIBBON, false, 1, 1); } }
         for (int k = 0; k < 2; k++) {
             float c = (t - fly - 2.5f * k) / 12; if (c <= 0 || c >= 1) continue;
             float g = ease(c * 2.4f), side = k == 0 ? 1 : -1, fade = 1 - c * c * c;
-            for (int o = 0; o < 2; o++) {
-                int n = m.some(12, 6);
+            for (int claw = -1; claw <= 1; claw++) for (int o = 0; o < 3; o++) {
+                int n = m.some(10, 6); float fat = claw == 0 ? 1 : 0.8f;
                 for (int q = 0; q <= n; q++) { float f = q / (float) n * g, bow = sin(PI * q / n);
-                    m.point(hit + 0.4f - 0.5f * k - 1.1f * side + 2.2f * side * f + 1.0f * bow - 0.12f * o, mix(3.6f, -1.1f, f) + 0.5f * bow, mix(-2.8f, 2.8f, f) * side, bow * (o == 0 ? 0.62f : 0.2f) * (1 - c * c) + 0.02f, alpha(o == 0 ? (k == 0 ? BLUE : DEEP) : SIL, fade)); }
+                    m.point(hit + 0.4f - 0.5f * k - 0.06f * o - 0.9f * bow + 0.35f * claw, mix(3.7f, -1.0f, f) + 0.8f * claw + 0.4f * bow, (mix(-1.9f, 1.9f, f) + 0.95f * claw) * side, fat * bow * (o == 0 ? 0.36f : o == 1 ? 0.22f : 0.07f) * (1 - c * c) + 0.02f, alpha(o == 0 ? INK : o == 1 ? (k == 0 ? BLUE : ECHO) : SIL, fade)); }
                 m.ribbon(RIBBON, false, 1, 0.5f);
             }
         }
-        m.light(hit, 0.6f, 0, 2.2f, GLOW, t > fly ? 1 - clamp((t - fly) / 7) : 0);
-        scraps(m, hit, 0.3f, 0, 1.8f, (t - 0.72f * dur) / (0.28f * dur), 10, 91);
+        m.light(hit, 0.6f, 0, 2.6f, GLOW, t > fly ? 1 - clamp((t - fly) / 7) : 0);
+        scraps(m, hit, 0.3f, 0, 2.2f, (t - 0.72f * dur) / (0.28f * dur), 12, 91);
     }
 
     /** One arch of the hall: two paper posts and a lintel, turned to face the middle. */

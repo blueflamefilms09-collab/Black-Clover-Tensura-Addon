@@ -1,6 +1,6 @@
 # page part dur size len
 bubble_strike cast 14 0.9 22
-bubble_strike burst 20 0.5 10
+bubble_strike burst 20 0.6 10
 bubble_barrage cast 14 0.6 20
 bubble_barrage burst 20 0.35 9
 foam_blind cast 24 1.75 7

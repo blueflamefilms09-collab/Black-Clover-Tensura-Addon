@@ -20,7 +20,8 @@
 - The mod's own descriptions and code (SlashBook, SlashWorks, pages15/Batch6). The eleven Batch6 spells are the mod's own, drawn from their descriptions.
 
 ## Not happy with
-- Shots that fly straight away from the caster end up small and partly behind him (hamstring_cut most, then crescent_salvo and slash_wave): the start and the residue carry them.
-- adaptive_edge's two long blades read as two short wings from straight behind; they are clear only from the side.
-- Hits seen from behind are mostly covered by the target itself.
+- Shots that fly straight away from the caster still end up small at the far end; the start shapes and the trails carry them (severing_line least changed).
+- hamstring_cut from far to the side (38 blocks in the film) is only a row of small teeth.
+- Hits seen from behind are mostly covered by the target itself (hamstring_cut, cross_slash, crescent_salvo).
+- reaper_field: a scythe can stand large at the edge of the view.
 - Checked only in the film tool, not in the game.

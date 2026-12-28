@@ -20,7 +20,7 @@ cursed_step cast 80 1 9
 cursed_step zone 80 2.2 7
 dwelling_poison_cloud zone 160 6 13
 dwelling_poison_cloud burst 24 1.2 10
-ultra_giant_bull burst 48 1 16
+ultra_giant_bull burst 48 8 0
 ultra_giant_bull burst 14 1 9
 ultra_giant_bull burst 24 1.6 9
 ultra_giant_bull burst 28 2.2 11

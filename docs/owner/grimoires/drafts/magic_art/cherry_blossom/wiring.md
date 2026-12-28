@@ -25,7 +25,7 @@
 
 ## Not happy with
 - From straight behind at 10 blocks the hit bursts (strike, stream, snare bite, gust) sit largely behind the caster's own body.
-- blossom_blessing is quiet on purpose (20 s buff) and may be too quiet.
+- blossom_blessing is now two large blossoms wheeling low at the sides for the whole 20 s; if it is too much over 20 s of fighting, lower the radius 0.58 in blessing().
 - beautifying_bloom's great petals read flat and pale close up.
 - petal_cyclone, scent_of_spring and petal_burst pass close to the eye; petals fade near it, to be judged in a game.
 - Nothing has been seen in the game: movement, feel and real first person are unchecked.

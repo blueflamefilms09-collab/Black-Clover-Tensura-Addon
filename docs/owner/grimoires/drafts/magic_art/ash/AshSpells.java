@@ -141,9 +141,9 @@ final class AshSpells extends MagicArt {
         for (int k = 0, n = m.some(9, 6); k < n; k++) {
             float lag = 0.28f * rnd(k, 3), f = clamp((e - lag * 0.6f) / (0.82f - lag * 0.6f)); if (f <= 0 || e > 0.97f) continue;
             float a = k * 2.4f, sw = sin(PI * Math.min(1, f * 1.05f)), q = p * (0.6f + 1.6f * rnd(k, 1)) * sw + 0.4f, x = 0.6f + (len - 0.6f) * (f * f * 0.45f + f * 0.55f) - 0.15f, y = q * sin(a + f * 5) * 0.7f + 0.3f * sw, z = q * cos(a + f * 5);
-            float s = 0.1f * p * (0.8f + 0.4f * rnd(k, 2)) * ease(f * 6);
+            float s = 0.17f * p * (0.8f + 0.4f * rnd(k, 2)) * ease(f * 6);
             moth(m, x, y, z, s, PI / 2 + 0.5f * sin(a + f * 7), 0.15f * sin(t * 0.7f + k), t * 1.9f + k);
-            int c = 5; for (int i = 0; i < c; i++) { float g = Math.max(0, f - 0.035f * (c - 1 - i)), sg = sin(PI * Math.min(1, g * 1.05f)), qg = p * (0.6f + 1.6f * rnd(k, 1)) * sg + 0.4f; m.point(0.6f + (len - 0.6f) * (g * g * 0.45f + g * 0.55f) - 0.6f, qg * sin(a + g * 5) * 0.7f + 0.3f * sg, qg * cos(a + g * 5), 0.24f * p * i / (c - 1f), alpha(k % 3 == 0 ? CURSE : DARK, 0.8f * i / (c - 1f))); }
+            int c = 5; for (int i = 0; i < c; i++) { float g = Math.max(0, f - 0.035f * (c - 1 - i)), sg = sin(PI * Math.min(1, g * 1.05f)), qg = p * (0.6f + 1.6f * rnd(k, 1)) * sg + 0.4f; m.point(0.6f + (len - 0.6f) * (g * g * 0.45f + g * 0.55f) - 0.6f, qg * sin(a + g * 5) * 0.7f + 0.3f * sg, qg * cos(a + g * 5), 0.4f * p * i / (c - 1f), alpha(k % 3 == 0 ? CURSE : DARK, 0.8f * i / (c - 1f))); }
             m.ribbon(SMOKE, false, 1, -t * 0.08f);
         }
         if (t < 6) { float k = 1 - t / 6; for (int i = 0; i < 6; i++) billow(m, 1, 0.5f * p * sin(i * 1.05f), 0.9f * p * cos(i * 1.05f), 0.32f * p, t, i, k, ASH); m.light(1, 0, 0, p, CURSE, k); }
@@ -176,9 +176,9 @@ final class AshSpells extends MagicArt {
             float f = i / (n - 1f), sw = (float) Math.sin(PI * f);
             float coilX = 0.9f + 3.0f * f - 1.3f * sin(f * 5), coilY = -0.35f + 2.2f * sw + 0.7f * sin(f * 7), coilZ = (0.5f + 3.0f * sw * (1 - 0.3f * f) + 0.7f * sin(f * 9)) * p;
             float lineX = 0.6f + (len - 0.6f) * f, wave = 1 - 0.4f * smooth((e - 0.45f) * 4), s = sin(f * 8.5f - t * 0.55f) * sin(PI * Math.min(1, f * 1.1f));
-            float lineY = -0.35f - 0.85f * f * f + 0.9f * p * sw * (1 - 0.6f * smooth((e - 0.4f) * 4)), lineZ = 0.35f * (1 - f) + 1.5f * p * s * wave;
+            float lineY = -0.35f - 0.85f * f * f + 2.2f * p * sw * (1 - 0.6f * smooth((e - 0.4f) * 4)), lineZ = 0.35f * (1 - f) + 2.6f * p * s * wave;
             X[i] = mix(coilX * out, lineX, crack); Y[i] = mix(coilY * out, lineY, crack); Z[i] = mix(coilZ * out, lineZ, crack);
-            W[i] = p * 0.36f * (1 - 0.75f * f) * Math.min(1, out * 1.3f) * Math.max(0, left);
+            W[i] = p * 0.55f * (1 - 0.75f * f) * Math.min(1, out * 1.3f) * Math.max(0, left);
         }
         rimmed(m, n, 5, DARK, PALE, left);
         for (int i = 1; i < n - 1; i += 2) {                                                             // the joints: blocks of ash threaded on it, with barbs
@@ -339,18 +339,18 @@ final class AshSpells extends MagicArt {
         band(m, 0, 0.03f, 0, r * 0.93f * open, r * open, 36, 0, 0, DARK, PALE, open);
         int n = 40;
         for (int c = 0; c < 2; c++) {                                                                     // the coil: two arms of rope from the middle outward
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = c * PI + f * TAU * 1.6f + t * 0.008f, q = r * (0.16f + 0.64f * f) * open; X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = 0.1f + 0.02f * sin(f * 30); W[i] = 0.14f * open; }
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = c * PI + f * TAU * 1.6f + t * 0.008f, q = r * (0.16f + 0.64f * f) * open; X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = 0.1f + 0.02f * sin(f * 30); W[i] = 0.22f * open; }
             rope(m, n, open);
         }
         float lift = 0.28f + 0.14f * sin(t * 0.14f);
-        for (int i = 0; i < 24; i++) { float a = TAU * i / 23; X[i] = cos(a) * r * 0.28f * open; Z[i] = sin(a) * r * 0.28f * open; Y[i] = (0.12f + lift * (0.5f + 0.5f * cos(a))) * open; W[i] = 0.17f * open; }
+        for (int i = 0; i < 24; i++) { float a = TAU * i / 23; X[i] = cos(a) * r * 0.28f * open; Z[i] = sin(a) * r * 0.28f * open; Y[i] = (0.12f + lift * (0.5f + 0.5f * cos(a))) * open; W[i] = 0.26f * open; }
         rope(m, 24, open);
         for (int k = 0; k < 4; k++) {
             float a = k * PI / 2 + PI / 4, x = cos(a) * r * 0.86f * open, z = sin(a) * r * 0.86f * open, up = ease((t - k * 2) / 8) * open;
             if (up < 0.05f) continue;
-            box(m, x, 0.5f * up, z, 0.18f, 0, 0, 0, 0.5f * up, 0, 0, 0, 0.18f, SOOT, ASH, 1); box(m, x, 1.06f * up, z, 0.26f * up, 0, 0, 0, 0.09f, 0, 0, 0, 0.26f * up, DARK, PALE, 1);
-            bit(m, x, 1.32f * up, z, 0.13f, t * 0.1f + k, EMBER); m.sprite(SOFT, true, x, 1.32f * up, z, 0.55f, 0, alpha(EMBER, 0.6f + 0.4f * sin(t * 0.25f + k * 2)));
-            for (int i = 0; i < 7; i++) { float f = i / 6f; X[i] = x * (1 - 0.68f * f); Z[i] = z * (1 - 0.68f * f); Y[i] = mix(0.95f * up, 0.1f, f) - 0.25f * sin(PI * f); W[i] = 0.07f; }
+            box(m, x, 0.95f * up, z, 0.27f, 0, 0, 0, 0.95f * up, 0, 0, 0, 0.27f, SOOT, ASH, 1); box(m, x, 1.98f * up, z, 0.4f * up, 0, 0, 0, 0.13f, 0, 0, 0, 0.4f * up, DARK, PALE, 1);
+            bit(m, x, 2.3f * up, z, 0.2f, t * 0.1f + k, EMBER); m.sprite(SOFT, true, x, 2.4f * up, z, 0.95f, 0, alpha(EMBER, 0.6f + 0.4f * sin(t * 0.25f + k * 2)));
+            for (int i = 0; i < 7; i++) { float f = i / 6f; X[i] = x * (1 - 0.68f * f); Z[i] = z * (1 - 0.68f * f); Y[i] = mix(1.8f * up, 0.1f, f) - 0.35f * sin(PI * f); W[i] = 0.13f; }
             rope(m, 7, open);
         }
         for (int i = 0, c = m.some(8, 4); i < c; i++) { float f = frac(rnd(i, 2) + t * 0.01f), a = i * 2.4f; bit(m, cos(a) * r * 0.7f, 0.1f + 1.1f * f, sin(a) * r * 0.7f, 0.035f * open * (1 - f), t * 0.1f + i, PALE); }
@@ -395,6 +395,7 @@ final class AshSpells extends MagicArt {
             m.ribbon(MOON, false, 1, 0);
         }
         float on = open * (0.5f + 0.5f * sin(t * 0.2f));
+        for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = i * TAU / n + t * 0.02f, q = r * 0.98f * open, high = 0.7f + 0.9f * (i % 2) + 0.2f * sin(t * 0.15f + i * 2); stone(m, cos(a) * q, high, sin(a) * q, (0.2f + 0.12f * rnd(i, 6)) * open, t * 0.06f + i, i, SOOT, i % 3 == 0 ? PALE : ASH); seam(m, cos(a) * q, 0.06f, sin(a) * q, cos(a) * q, high - 0.2f, sin(a) * q, 0.05f, on); billow(m, cos(a + 0.3f) * q, 0.25f, sin(a + 0.3f) * q, 0.34f, t, i, 0.7f * open, PALE); }
         for (int k = 0; k < 7; k += 2) { float a = k * TAU / 7 + 0.3f; seam(m, cos(a) * 0.1f, 0.07f, sin(a) * 0.1f, cos(a) * r * 0.45f, 0.07f, sin(a) * r * 0.45f, 0.07f, on); }
         for (int i = 0, n = m.some(9, 4); i < n; i++) { float f = frac(t * 0.025f + i * 0.37f), a = i * 2.4f, q = r * (0.3f + 0.5f * rnd(i, 1)); m.sprite(CLOUD, false, cos(a) * q, 0.25f + 1.0f * f, sin(a) * q, (0.22f + 0.32f * f) * open, i + f, alpha(PALE, 0.75f * (1 - f) * open)); bit(m, cos(a) * q, 0.12f + 0.7f * f, sin(a) * q, 0.07f * (1 - f) * open, t * 0.2f, ASH); }
     }
@@ -402,8 +403,8 @@ final class AshSpells extends MagicArt {
     /** Mine Trap, armed: a squat charge of ash sits in the middle of its warning circle, its ember heart beating faster than a heart should. */
     private void mine(MagicMesh m, float t, float r, float open) {
         float beat = (float) Math.pow(0.5f + 0.5f * sin(t * 0.45f), 4), up = ease(t / 9) * open;
-        PaintFigure.rest(); MINE.draw(m, 0, -0.5f * (1 - up), 0, 0.125f * Math.max(0.05f, up), t * 0.015f, 0, 0, 99, 0.05f, 0xFFFFFFFF);
-        m.sprite(SOFT, true, 0, 1.1f * up, 0, (0.7f + 0.7f * beat) * up, 0, alpha(EMBER, 0.65f + 0.35f * beat)); m.sprite(SPARK, true, 0, 1.1f * up, 0, 0.8f * beat * up, t * 0.1f, alpha(HOT, beat));
+        PaintFigure.rest(); MINE.draw(m, 0, -0.5f * (1 - up), 0, 0.2f * Math.max(0.05f, up), t * 0.015f, 0, 0, 99, 0.05f, 0xFFFFFFFF);
+        m.sprite(SOFT, true, 0, 1.75f * up, 0, (1.1f + 1.1f * beat) * up, 0, alpha(EMBER, 0.65f + 0.35f * beat)); m.sprite(SPARK, true, 0, 1.75f * up, 0, 1.4f * beat * up, t * 0.1f, alpha(HOT, beat));
         band(m, 0, 0.03f, 0, r * 0.93f * open, r * open, 36, 0, 0, DARK, ASH, open);
         for (int k = 0; k < 8; k++) {                                                                     // warning points that lean in at the mine, and lines to it
             float a = k * PI / 4 + t * 0.01f, c = cos(a), d = sin(a), q = r * 0.92f * open;
@@ -411,6 +412,7 @@ final class AshSpells extends MagicArt {
             for (int i = 0; i < 2; i++) m.node(c * q * 0.66f, 0.05f, d * q * 0.66f, 0.4f, 0.4f, alpha(DARK, open)); m.net(MOON, false, 2);
             if (k % 2 == 0) seam(m, c * 0.6f, 0.06f, d * 0.6f, c * q * 0.66f, 0.06f, d * q * 0.66f, 0.05f, open * (0.3f + 0.7f * beat));
         }
+        for (int k = 0; k < 8; k++) { float a = k * PI / 4 + PI / 8, c = cos(a), d = sin(a), q = r * 0.95f * open, high = (k % 2 == 0 ? 1.7f : 1.05f) * up; thorn(m, c * q, 0, d * q, -c * high * 0.35f, high, -d * high * 0.35f, 0.24f * up, SOOT, ASH); bit(m, c * (q - high * 0.37f), high * 1.08f, d * (q - high * 0.37f), 0.09f * (0.4f + beat) * up, t * 0.1f + k, EMBER); }
         ripple(m, 0, 0.08f, 0, 0, 1, 0, r * open, frac(t * 0.45f / TAU - 0.25f), EMBER);
         for (int i = 0, n = m.some(6, 3); i < n; i++) { float f = frac(rnd(i, 1) + t * 0.02f); m.sprite(SPARK, true, 0.35f * sin(i * 2.4f), 0.7f + f, 0.35f * cos(i * 2.4f), 0.09f * (1 - f) * up, 0, alpha(HOT, 1 - f)); }
     }
@@ -564,24 +566,24 @@ final class AshSpells extends MagicArt {
     private void rising(MagicMesh m, float t, float dur, float p) {
         float e = t / dur, left = 1 - smooth((e - 0.68f) / 0.32f);
         for (int s = -1; s <= 1; s += 2) {
-            float z = s * 1.4f, open = ease(t / 6) * (1 - smooth((e - 0.75f) * 4));
+            float z = s * 2.0f, open = ease(t / 6) * (1 - smooth((e - 0.75f) * 4));
             band(m, 0, -0.96f, z, 0.82f * open, 1.05f * open, 24, t * 0.08f * s, 0.07f, DARK, PALE, open);
             band(m, 0, -0.95f, z, 0.1f, 0.6f * open, 10, -t * 0.1f * s, 0.3f, EMBER, SOOT, open);
             for (int i = 0; i < BODY.length / 4; i++) {                                                   // feet first
                 float y = BODY[i * 4 + 1], g = ease((e - (y + 0.9f) * 0.2f - 0.05f * rnd(i, s + 2)) / 0.2f), gone = smooth((e - 0.62f - (0.8f - y) * 0.1f) / 0.3f); if (g <= 0 || gone >= 1) continue;
                 float a = i * 2.4f + s, q = (1 - g) * 0.9f + gone * (0.3f + rnd(i, 5));
-                stone(m, cos(a) * q, -1 + (y + 1) * 1.15f * g - gone * (y + 0.9f) * 0.8f, z + BODY[i * 4 + 2] * 1.25f + sin(a) * q, BODY[i * 4 + 3] * 1.35f * (1 - gone), (1 - g) * 4, (1 - g + gone) * 3, SOOT, i % 6 == 0 ? PALE : ASH);
+                stone(m, cos(a) * q, -1 + (y + 1) * 1.6f * g - gone * (y + 0.9f) * 1.1f, z + BODY[i * 4 + 2] * 1.75f + sin(a) * q, BODY[i * 4 + 3] * 1.9f * (1 - gone), (1 - g) * 4, (1 - g + gone) * 3, SOOT, i % 6 == 0 ? PALE : ASH);
             }
             float g = ease((e - 0.36f) / 0.2f) * left;
             if (g > 0.05f) {
-                box(m, 0, 1.42f, z, 0.23f * g, 0, 0, 0, 0.09f * g, 0, 0, 0, 0.25f * g, DARK, PALE, 1); box(m, 0, 1.57f, z, 0.17f * g, 0, 0, 0, 0.11f * g, 0, 0, 0, 0.05f * g, SOOT, ASH, 1);
-                for (int eye = -1; eye <= 1; eye += 2) { bit(m, -0.17f, 1.22f, z + eye * 0.08f, 0.055f * g, 0, EMBER); m.sprite(SOFT, true, -0.24f, 1.22f, z + eye * 0.08f, 0.17f * g, 0, alpha(EMBER, g)); }
-                float hz = z + s * 0.55f;
-                point3(m, -0.1f, 0.25f, hz, -0.35f * g, 1.6f * g, s * 0.2f * g, 0.13f * g, 0.09f * g, 0.75f, 0.25f, 4, 0, DARK, PALE, 1); box(m, -0.1f, 0.25f, hz, 0.06f * g, 0, 0, 0, 0.05f * g, 0, 0, 0, 0.22f * g, SOOT, ASH, 1);
+                box(m, 0, 2.37f, z, 0.32f * g, 0, 0, 0, 0.13f * g, 0, 0, 0, 0.35f * g, DARK, PALE, 1); box(m, 0, 2.58f, z, 0.24f * g, 0, 0, 0, 0.16f * g, 0, 0, 0, 0.07f * g, SOOT, ASH, 1);
+                for (int eye = -1; eye <= 1; eye += 2) { bit(m, -0.24f, 2.09f, z + eye * 0.11f, 0.08f * g, 0, EMBER); m.sprite(SOFT, true, -0.34f, 2.09f, z + eye * 0.11f, 0.24f * g, 0, alpha(EMBER, g)); }
+                float hz = z + s * 0.77f;
+                point3(m, -0.14f, 0.75f, hz, -0.5f * g, 2.25f * g, s * 0.3f * g, 0.19f * g, 0.13f * g, 0.75f, 0.25f, 4, 0, DARK, PALE, 1); box(m, -0.14f, 0.75f, hz, 0.09f * g, 0, 0, 0, 0.07f * g, 0, 0, 0, 0.3f * g, SOOT, ASH, 1);
             }
             for (int k = 0; k < 3; k++) {
                 int n = 12;
-                for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = k * TAU / 3 + f * 4.5f * s + t * 0.3f * s, q = (0.95f - 0.35f * f + 0.6f * (1 - left) * f); X[i] = cos(a) * q; Z[i] = z + sin(a) * q; Y[i] = -0.95f + 2.3f * f * ease(e / 0.45f); m.point(X[i], Y[i], Z[i], 0.3f * (1.1f - f) * left * open, alpha(k == 0 ? PALE : DARK, 0.8f * smooth(f * 3) * open)); }
+                for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = k * TAU / 3 + f * 4.5f * s + t * 0.3f * s, q = (0.95f - 0.35f * f + 0.6f * (1 - left) * f); X[i] = cos(a) * q; Z[i] = z + sin(a) * q; Y[i] = -0.95f + 3.3f * f * ease(e / 0.45f); m.point(X[i], Y[i], Z[i], 0.3f * (1.1f - f) * left * open, alpha(k == 0 ? PALE : DARK, 0.8f * smooth(f * 3) * open)); }
                 m.ribbon(SMOKE, false, 2, -t * 0.08f);
             }
             if (e < 0.4f) ripple(m, 0, -0.9f, z, 0, 1, 0, 1.8f, e / 0.4f, PALE);
@@ -611,20 +613,20 @@ final class AshSpells extends MagicArt {
     private void snared(MagicMesh m, float t, float dur, float p) {
         float e = t / dur, shoot = ease(t / 7), tight = smooth((t - 6) / 7), left = 1 - smooth((e - 0.8f) / 0.2f), tug = 0.04f * sin(t * 0.9f) * clamp(1 - (t - 12) / 10);
         for (int k = 0; k < 4; k++) {
-            float a0 = k * PI / 2 + PI / 4, px = cos(a0) * 1.7f * p, pz = sin(a0) * 1.7f * p, high = -0.55f + 0.45f * k;
-            box(m, px, -0.5f, pz, 0.17f * left, 0, 0, 0, 0.5f * left, 0, 0, 0, 0.17f * left, SOOT, ASH, 1); bit(m, px, 0.2f, pz, 0.12f * left, t * 0.1f, EMBER);
+            float a0 = k * PI / 2 + PI / 4, px = cos(a0) * 1.7f * p, pz = sin(a0) * 1.7f * p, high = -0.4f + 0.7f * k;
+            box(m, px, 0.0f, pz, 0.3f * left, 0, 0, 0, 1.0f * left, 0, 0, 0, 0.3f * left, SOOT, ASH, 1); bit(m, px, 1.3f, pz, 0.2f * left, t * 0.1f, EMBER);
             int n = 26, split = 9;
             for (int i = 0; i < n; i++) {
                 if (i < split) { float f = i / (split - 1f); X[i] = mix(px, cos(a0) * (0.55f + 0.5f * (1 - tight)), f); Z[i] = mix(pz, sin(a0) * (0.55f + 0.5f * (1 - tight)), f); Y[i] = mix(0.05f, high, f) + 1.8f * sin(PI * f) * (1 - 0.6f * tight) + tug * sin(PI * f); }
                 else { float f = (i - split + 1f) / (n - split), a = a0 + f * TAU * 1.15f, q = 0.42f + 0.6f * (1 - tight) + tug; X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = high + 0.34f * f; }
-                W[i] = 0.095f * p * left;
+                W[i] = 0.2f * p * left;
             }
             rope(m, Math.max(2, (int) (n * shoot)), left);
             if (tight > 0.5f) { float a = a0 + TAU * 1.15f; bit(m, cos(a) * 0.47f, high + 0.34f, sin(a) * 0.47f, 0.11f * left, k, DARK); m.sprite(SPARK, true, cos(a) * 0.55f, high + 0.34f, sin(a) * 0.55f, 0.3f * p * clamp(1 - (t - 10) / 12) + 0.07f, t * 0.2f, alpha(HOT, left)); }
         }
         band(m, 0, -0.96f, 0, 1.9f * p, 2.05f * p, 40, 0, 0, DARK, PALE, left);
         if (t < 14) { ripple(m, 0, -0.9f, 0, 0, 1, 0, 2.6f * p, t / 14, PALE); m.light(0, 0.1f, 0, 1.6f * p, EMBER, 1 - t / 14); flakes(m, 0, -0.6f, 0, 2.3f * p, t / 14, 22, 3); }
-        for (int i = 0, c = m.some(9, 4); i < c; i++) { float a = i * TAU / c + t * 0.03f; billow(m, cos(a) * 1.1f * p, -0.75f + 0.3f * ease(e * 2), sin(a) * 1.1f * p, 0.32f * p, t, i, left * clamp(1 - (t - 14) / 20), ASH); }
+        for (int i = 0, c = m.some(9, 4); i < c; i++) { float a = i * TAU / c + t * 0.03f; billow(m, cos(a) * 1.1f * p, -0.6f + 0.5f * ease(e * 2), sin(a) * 1.1f * p, 0.55f * p, t, i, left * clamp(1 - (t - 14) / 20), ASH); }
     }
 
     /** The returned spell bursts on its sender: a white-blue blast, a great cross of ash slashed through it, and the mouth of the trap snapping shut behind. */
@@ -651,13 +653,13 @@ final class AshSpells extends MagicArt {
         band(m, 0, -0.95f, 0, 0.02f, R, 22, 0, 0.09f, 0xFF050306, 0xFF15101A, 1);
         band(m, 0, -0.94f, 0, R * 0.92f, R * 1.08f, 22, 0, 0.16f, DARK, ASH, open);
         for (int i = 0, n = m.some(13, 7); i < n; i++) {                                                 // the broken rim: slabs of ground tipped up
-            float a = i * TAU / n, c = cos(a), d = sin(a), tip = 0.55f + 0.5f * rnd(i, 1), s = (0.3f + 0.13f * rnd(i, 2)) * p * open, x = c * (R + s * 0.4f), z = d * (R + s * 0.4f), y = -0.95f + s * 0.55f * sin(tip);
+            float a = i * TAU / n, c = cos(a), d = sin(a), tip = 0.55f + 0.5f * rnd(i, 1), s = (0.55f + 0.25f * rnd(i, 2)) * p * open, x = c * (R + s * 0.4f), z = d * (R + s * 0.4f), y = -0.95f + s * 0.55f * sin(tip);
             float ux = -c * cos(tip), uy = sin(tip), uz = -d * cos(tip), vx = c * sin(tip), vy = cos(tip), vz = d * sin(tip);
             box(m, x, y, z, -d * s * 0.75f, 0, c * s * 0.75f, ux * s * 0.7f, uy * s * 0.7f, uz * s * 0.7f, vx * s * 0.28f, vy * s * 0.28f, vz * s * 0.28f, 0xFF2A1A10, 0xFF9A6E4A, 1);
             box(m, x + vx * s * 0.33f, y + vy * s * 0.33f, z + vz * s * 0.33f, -d * s * 0.76f, 0, c * s * 0.76f, ux * s * 0.71f, uy * s * 0.71f, uz * s * 0.71f, vx * s * 0.07f, vy * s * 0.07f, vz * s * 0.07f, 0xFF2E5418, 0xFF86C04A, 1);
         }
         for (int i = 0; i < 9; i++) {                                                                     // the blocks that fall in
-            float f = clamp((t - i * 0.7f) / (dur * 0.6f)), a = i * 2.4f, q = R * (0.85f - 0.55f * f) * (0.5f + 0.5f * rnd(i, 3)), y = -0.75f + 2.3f * f * (1 - f) * (0.6f + rnd(i, 4)) - 0.7f * f * f * f, s = 0.22f * p * (1 - smooth((f - 0.6f) / 0.4f)) * clamp(t / 3);
+            float f = clamp((t - i * 0.7f) / (dur * 0.6f)), a = i * 2.4f, q = R * (0.85f - 0.55f * f) * (0.5f + 0.5f * rnd(i, 3)), y = -0.75f + 2.3f * f * (1 - f) * (0.6f + rnd(i, 4)) - 0.7f * f * f * f, s = 0.36f * p * (1 - smooth((f - 0.6f) / 0.4f)) * clamp(t / 3);
             if (f <= 0 || s < 0.02f) continue;
             float c = cos(f * 5 + i), d = sin(f * 5 + i);
             box(m, cos(a) * q, y, sin(a) * q, c * s, d * s, 0, -d * s * 0.75f, c * s * 0.75f, 0, 0, 0, s, 0xFF2A1A10, 0xFF9A6E4A, 1);
@@ -665,11 +667,11 @@ final class AshSpells extends MagicArt {
         }
         float shoot = ease((t - 3) / 9), left = 1 - smooth((e - 0.5f) / 0.4f);
         for (int k = 0; k < 5; k++) {
-            int n = 10; for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = k * TAU / 5 + f * 3 + t * 0.2f, q = p * (0.25f + 0.55f * f * f); X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = -0.95f + 3.9f * p * f * shoot; W[i] = 0.34f * p * (1 - 0.7f * f) * left * shoot; }
+            int n = 10; for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = k * TAU / 5 + f * 3 + t * 0.2f, q = p * (0.4f + 1.1f * f * f); X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = -0.95f + 4.6f * p * f * shoot; W[i] = 0.6f * p * (1 - 0.7f * f) * left * shoot; }
             rimmed(m, n, 4, SOOT, ASH, left);
             for (int i = 0; i < n; i++) m.point(X[i], Y[i], Z[i], W[i] * 2.0f, alpha(PALE, 0.6f * left)); m.ribbon(SMOKE, false, 2, -t * 0.1f);
         }
-        for (int i = 0, c = m.some(7, 4); i < c; i++) { float f = i / (c - 1f); billow(m, 0.3f * p * sin(i * 2.4f), -0.7f + 3.8f * p * f * shoot, 0.3f * p * cos(i * 2.4f), (0.4f + 0.6f * f) * p * shoot, t * 2, i, left, i % 2 == 0 ? PALE : ASH); }
+        for (int i = 0, c = m.some(7, 4); i < c; i++) { float f = i / (c - 1f); billow(m, 0.3f * p * sin(i * 2.4f), -0.7f + 4.4f * p * f * shoot, 0.3f * p * cos(i * 2.4f), (0.7f + 0.9f * f) * p * shoot, t * 2, i, left, i % 2 == 0 ? PALE : ASH); }
         flakes(m, 0, -0.5f, 0, 2.6f * p, (e - 0.1f) / 0.8f, 24, 11);
     }
 

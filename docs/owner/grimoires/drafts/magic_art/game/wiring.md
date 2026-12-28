@@ -34,8 +34,8 @@ temple_shuffle, initiative, dm_verdict, trap_squares: the zone method picks by r
 
 ## Not happy with
 - game_board: at radius 16 the rim pieces are small from the middle of the board.
-- fog_of_war: the fog is see-through cubes and reads more like blocks than smoke.
+- fog_of_war: low blocks with soft billows on the outer squares; movement unseen.
 - warp_tile: the gates hide behind the caster's body late in the leap; the two tiles carry it.
 - initiative (foe): the red ban cards are crowded seen from very close.
-- health_potion: small seen from far; no liquid stream, only drops.
+- health_potion: still modest seen from far.
 - Nothing seen in the game; movement judged from five stills per drawing.

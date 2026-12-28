@@ -369,10 +369,15 @@ final class GameSpells extends MagicArt {
 
     /** Health Potion: a great bottle over you tips and pours, its splash runs out to your friends and hearts rise round you. */
     private void potion(MagicMesh m, float t, float dur, float R) {
-        float on = smooth(t / 4) * (1 - smooth((t - dur + 7) / 7)), s = 0.1f * on, tip = 2.45f * smooth((t - 5) / 8) - 0.5f * sin(PI * clamp((t - 2) / 5)), cy = 3.6f + 0.25f * (1 - ease(t / 6)), h = 13 * s;
+        float on = smooth(t / 4) * (1 - smooth((t - dur + 7) / 7)), s = 0.135f * on, tip = 2.45f * smooth((t - 5) / 8) - 0.5f * sin(PI * clamp((t - 2) / 5)), cy = 3.6f + 0.25f * (1 - ease(t / 6)), h = 13 * s;
         PaintFigure.rest();
         if (tip > 1.2f) PaintFigure.bend(1, 0, 0, 0);
         POTION.draw(m, 2.1f, cy - h * cos(tip), -h * sin(tip), s, 0, tip, -99, 99, 0.1f, 0xFFFFFFFF);
+        float flow = span(t, 9, 12, 22, 27) * on;
+        if (flow > 0) for (int o = 0; o < 2; o++) {                                          // the stream
+            for (int i = 0; i <= 12; i++) { float f = i / 12f, mx = 2.1f, my = cy + h * cos(tip), mz = h * sin(tip); m.point(mix(mx, 0.9f, f), mix(my, 0.15f, f * f), mix(mz, 1.3f, f) + 0.07f * sin(f * 9 - t * 0.9f), (o == 0 ? 0.36f : 0.17f) * flow * (1 + 0.5f * f), o == 0 ? 0xFFA00C3C : 0xFFFF6A90); }
+            m.ribbon(SOFT, false, 0, 0.5f);
+        }
         for (int i = 0, n = m.some(16, 8); i < n; i++) {                                     // the pour: it breaks into drops that fly out round you
             float f = clamp((t - 10 - i * 0.55f) / 11); if (f <= 0 || f >= 1) continue;
             float a = i * 2.4f, q = 0.5f + (1.2f + 1.5f * rnd(i, 3)) * f, y = Math.max(0.1f, cy - 0.3f - 3.2f * f * f), x = 2.1f * (1 - f) + cos(a) * q * f * 1.3f, z = sin(a) * q * f * 1.3f - 1.1f * s * 14 * (1 - f) * (tip / 2.45f), w = 0.17f * (1 - 0.4f * f);
@@ -400,9 +405,9 @@ final class GameSpells extends MagicArt {
             float g = ease((reach - d) / 2.5f) * on;
             tile(m, x, 0.04f + 0.002f * (i + k & 1), z, cell * 0.5f * g, cell * 0.5f * g, 0, 0, (i + k & 1) == 0 ? 0xE81E2038 : 0xE82C3050, false);
             if (d < 1.8f) continue;                                                           // your own square stays clear
-            int n = i * 9 + k + 50; float h = (d < 3.2f ? 0.32f : 0.45f + 0.45f * rnd(n, 2)) * g, drift = 0.18f * sin(t * 0.13f + n);
+            int n = i * 9 + k + 50; float h = (d < 3.2f ? 0.14f : 0.2f + 0.16f * rnd(n, 2)) * g, drift = 0.18f * sin(t * 0.13f + n);
             mist(m, x + drift, h * 0.9f, z - drift, cell * 0.46f * g, h * 0.9f, cell * 0.46f * g, 0xFF5C6484, 0.5f * on);
-            if (d > 3.2f && rnd(n, 4) > 0.45f) mist(m, x - cell * 0.15f - drift, h * 1.8f + 0.3f, z + cell * 0.1f, cell * 0.28f * g, 0.3f * g, cell * 0.28f * g, 0xFFA8AED0, 0.45f * on);
+            if (d > 3.2f && rnd(n, 4) > 0.3f) FlowSoft.puff(m, x - drift, 0.45f + 0.5f * rnd(n, 5) * g, z + drift, cell * (0.55f + 0.35f * rnd(n, 6)) * g, 0xFF3E4466, 0xFFC4CAE6, 0.85f * on, n, t);
         }
         for (int i = 0; i < 5; i++) {
             float a = i * TAU / 5 + 0.35f, g = span(t, 6 + i * 2, 11 + i * 2, dur - 12, dur - 4), q = R * 0.68f;
@@ -546,10 +551,10 @@ final class GameSpells extends MagicArt {
 
     /** Button Mash: a great arcade button, hammered so fast it changes colour, flies with the arrows of its combo streaming behind. */
     private void button(MagicMesh m, float t, float dur, float len, float p) {
-        float go = clamp(t / (dur * 0.8f)), x = mix(1.6f, len, go), on = smooth(t / 1.5f) * (1 - smooth((t - dur * 0.86f) / (dur * 0.14f))), press = 1 - 0.18f * (float) Math.abs(sin(t * 1.9f)), hop = (float) Math.abs(sin(go * PI * 3)) * 1.3f * (1 - go * 0.4f);
+        float go = clamp(t / (dur * 0.8f)), x = mix(1.6f, len, go), on = smooth(t / 1.5f) * (1 - smooth((t - dur * 0.86f) / (dur * 0.14f))), press = 1 - 0.18f * (float) Math.abs(sin(t * 1.9f)), hop = (float) Math.abs(sin(go * PI * 3)) * 0.8f * (1 - go * 0.4f) + 1.35f * sin(PI * go);
         int colour = 1 + (int) (t / 2) % 4;
         PaintFigure.rest(); PaintFigure.bend(0, 0, -PI / 2, 0); PaintFigure.bend(colour, 0, -PI / 2, 0);
-        float s = 0.125f * p * on * (0.25f + 0.75f * smooth((x - 1.2f) / 5));
+        float s = 0.175f * p * on * (0.35f + 0.65f * smooth((x - 1.2f) / 4));
         BUTTON.part(m, 0, x, hop, 0, s);
         BUTTON.part(m, colour, x - 2.4f * s * press + 2.4f * s, hop, 0, s);
         int light = colour == 1 ? CRIM : colour == 2 ? BLUE : colour == 3 ? GREEN : GOLD;

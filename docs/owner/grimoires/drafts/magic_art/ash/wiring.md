@@ -22,8 +22,8 @@ rows.txt holds the effect mapping. Sheet: ash.sheet. Every page of the list is d
 - Repo docs/magic/pages15_batch5.md: ash_lash, ash_step, smothering_ash, ash_barricade, cinder_rain, smoldering_ground, ash_sentinels, ash_storm are original; pitfall_trap and mine_trap follow the Japanese wiki summaries.
 
 ## Not happy with
-- ash_lash from straight behind reads as a short jointed bar before the crack; it is clear only from the side.
+- ash_lash from straight behind is still foreshortened before the crack; it reads best from the side.
 - ash_barricade from its end is a plain grey post; the wall look is on its broad faces.
-- ash_soldiers, ash_snare_trap, mine_trap armed, pitfall_trap armed are small at 10 blocks (they are floor traps or person-sized).
+- ash_bullets hit is small from behind; floor traps are still modest at long range.
 - ash_storm arms still read more as sweeping bands than as dust.
 - cinder_rain and ash_bullets fly at the server's 1.8 blocks a tick, so the heads are seen only briefly from behind.

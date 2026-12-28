@@ -241,7 +241,7 @@ final class PoisonSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Acid Ball: a seething lime ball that drips through the ground and bursts in a splash of acid
     private void acidBall(MagicMesh m, float t, float dur, float len) {
-        float arrive = 0.78f * dur, go = clamp(t / arrive), h = clamp((t - arrive) / (dur - arrive)), x = 1.6f + Math.max(0, len - 1.6f) * go, y = -0.1f - 0.25f * go + 1.7f * sin(PI * go), z = 1.8f * (1 - smooth(go * 5 - 4)), r = 0.95f * ease(t / 2.5f);
+        float arrive = 0.78f * dur, go = clamp(t / arrive), h = clamp((t - arrive) / (dur - arrive)), x = 1.6f + Math.max(0, len - 1.6f) * go, y = -0.1f - 0.25f * go + 1.7f * sin(PI * go), z = 1.8f * (1 - smooth(go * 5 - 4)), r = 1.35f * ease(t / 2.5f);
         if (t < 8) { acid(); float e = t / 8; splash(m, 1.7f, -0.1f, 1.8f, 1.7f, e, AD, AL, 4); acid(); drops(m, 1.6f, -0.2f, 1.8f, 2.2f, 0.15f, e, 10, 2, -1.5f); }
         if (h <= 0) {
             acid(); glob(m, x, y, z, 1, 0, 0, r, 0.25f, t * 1.4f, 1, 9, 1);
@@ -260,7 +260,7 @@ final class PoisonSpells extends MagicArt {
         }
         if (h > 0) {
             float fade = 1 - smooth(h * 2 - 1);
-            acid(); crown(m, len, -1.45f, 0, 0, 1, 0, 1.6f, 2.0f, h, 9, 3, fade); drops(m, len, -0.4f, 0, 2.2f, 0.2f, h, 16, 7, -1.5f);
+            acid(); crown(m, len, -1.45f, 0, 0, 1, 0, 2.1f, 3.4f, h, 9, 3, fade); drops(m, len, -0.4f, 0, 2.2f, 0.2f, h, 16, 7, -1.5f);
             pool(m, len, -1.47f, 0, 1.9f * ease(h * 3), t, 8, fade);
             for (int i = 0, n = m.some(8, 4); i < n; i++) puff(m, len + way(i, n, 0) * (0.6f + h), -0.4f + way(i, n, 1) * 0.5f + 1.4f * h, way(i, n, 2) * (0.6f + h), 0.6f + 0.6f * h, 0xFF4A6A08, 0xFFDCFF78, 0.8f * smooth(h * 5) * fade, i, t);
         }
@@ -401,19 +401,19 @@ final class PoisonSpells extends MagicArt {
     // ------------------------------------------------------------------ Venom Needle Volley: a thick barbed stinger with a corkscrew of venom (drawn for each of the four)
     private void needle(MagicMesh m, float t, float dur, float len) {
         float arrive = 0.85f * dur, go = clamp(t / arrive), x = 1.8f + Math.max(0, len - 1.8f) * go, y = mix(0.6f, -0.3f, go) + 1.1f * sin(PI * go), z = 1.4f * (1 - smooth(go * 4 - 3)), live = 1 - smooth((t - arrive) / (dur - arrive));
-        if (t < 7) { float e = t / 7; splash(m, 1.9f, 0.6f, 1.4f, 1.1f, e, GD, AL, 9); green(); drops(m, 1.8f, 0.55f, 1.3f, 1.5f, 0.12f, e, 7, 3, -1.5f); }
+        if (t < 7) { float e = t / 7; splash(m, 1.9f, 0.6f, 1.4f, 2.6f, e, GD, AL, 9); green(); drops(m, 1.8f, 0.55f, 1.3f, 2.6f, 0.22f, e, 7, 3, -1.5f); ripple(m, 2.0f, 0.6f, 1.4f, 1, 0, 0, 2.4f, e, AL); }
         if (live <= 0) return;
         PaintFigure.rest();
-        NEEDLE.draw(m, x, y, z, 0.19f, PI / 2, 0, -99, 99, 0.1f, white(live));
-        float back = Math.max(1.6f, x - 3.6f);
-        green(); run(m, back, y - 0.15f, z, x - 1.8f, y, z, 0.1f, 0.03f, 0.36f, t, 1, 6, live);
+        NEEDLE.draw(m, x, y, z, 0.27f, PI / 2, 0, -99, 99, 0.1f, white(live));
+        float back = Math.max(1.6f, x - 6.0f);
+        green(); run(m, back, y - 0.15f, z, x - 2.6f, y, z, 0.1f, 0.05f, 0.6f, t, 1, 6, live);
         for (int k = 0; k < 2; k++) {                                              // two threads of venom wound round the flight
             violet();
-            for (int i = 0; i < 18; i++) { float f = i / 17f, px = mix(back, x + 0.6f, f), a = px * 2.6f - t * 0.9f + k * PI, q = 0.85f * sin(PI * (0.1f + 0.85f * f)); X[i] = px; Y[i] = y + cos(a) * q; Z[i] = z + sin(a) * q; W[i] = 0.16f * (0.25f + 0.75f * f); }
+            for (int i = 0; i < 18; i++) { float f = i / 17f, px = mix(back, x + 0.6f, f), a = px * 1.8f - t * 0.9f + k * PI, q = 1.5f * sin(PI * (0.1f + 0.85f * f)); X[i] = px; Y[i] = y + cos(a) * q; Z[i] = z + sin(a) * q; W[i] = 0.3f * (0.25f + 0.75f * f); }
             rope(m, 18, 4, live);
         }
-        green(); for (int i = 0, n = m.some(5, 3); i < n; i++) { float f = frac(t / 6 + i * 0.381f); glob(m, x - 0.6f - 2.2f * f, y - 0.2f - 1.0f * f * f, z + 0.3f * sin(i * 2.4f), -1, -1.4f * f, 0, 0.09f * (1 - f), 1.2f, t, i, 6, live); }
-        m.light(x + 1.5f, y, z, 0.7f, 0xFFA8F020, 0.7f * live);
+        green(); for (int i = 0, n = m.some(5, 3); i < n; i++) { float f = frac(t / 6 + i * 0.381f); glob(m, x - 0.6f - 2.2f * f, y - 0.2f - 1.0f * f * f, z + 0.9f * sin(i * 2.4f), -1, -1.4f * f, 0, 0.22f * (1 - f), 1.2f, t, i, 6, live); }
+        m.light(x + 2.2f, y, z, 1.4f, 0xFFA8F020, 0.8f * live);
     }
 
     /** The stingers stand in their mark, the venom sprays out of it. */
@@ -427,6 +427,8 @@ final class PoisonSpells extends MagicArt {
         }
         splash(m, 0, 0.25f, 0, 2.2f * p, clamp(e * 1.2f), GD, AL, 2); green(); pool(m, 0, -0.98f, 0, 1.25f * p * ease(e * 2.5f), t, 6, live);
         violet(); drops(m, 0, 0.5f, 0, 2.0f * p, 0.16f * p, clamp(e * 1.2f), 10, 5, -1);
+        float tall = ease(t / 3) * (1 - smooth((e - 0.45f) / 0.45f));
+        if (tall > 0.04f) for (int k = 0; k < 7; k++) { float a = k * TAU / 7, lean = k == 0 ? 0 : 0.75f, h = (k == 0 ? 3.6f : 2.0f + 0.9f * rnd(k, 8)) * p * tall; point3(m, cos(a) * 0.3f * p, -0.6f, sin(a) * 0.3f * p, cos(a) * lean * p * tall, h, sin(a) * lean * p * tall, 0.3f * p * tall, 0.22f * p, 0.25f, 0.8f, 4, a, k % 2 == 0 ? GD : DARK, k % 2 == 0 ? AL : WINE, 1); }
         for (int k = 0; k < 6; k++) { float a = k * TAU / 6 + 0.3f, o = ease(e * 2.4f); point3(m, cos(a) * 0.35f, 0.3f + sin(a) * 0.35f * 1.2f, 0, cos(a) * 1.2f * p * o, sin(a) * 1.2f * p * o, 0, 0.13f * p * (1 - smooth(e * 1.8f)), 0.02f, 0.3f, 0.5f, 4, 0, GD, GG, 1 - smooth(e * 1.8f)); }
         for (int i = 0, n = m.some(5, 3); i < n; i++) puff(m, way(i, n, 0) * p * (0.4f + 0.6f * e), 0.4f + way(i, n, 1) * 0.4f + e, way(i, n, 2) * p * (0.4f + 0.6f * e), p * (0.35f + 0.35f * e), FUME0, FUME1, 0.7f * smooth(e * 5) * live, i, t);
         ripple(m, 0, -0.85f, 0, 0, 1, 0, 1.6f * p, clamp(e * 2), AL);
@@ -453,13 +455,13 @@ final class PoisonSpells extends MagicArt {
     private void blightHit(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), live = 1 - smooth((e - 0.68f) / 0.32f), R = p * 1.25f;  // p = the radius the server hurts
         for (int i = 0, n = m.some(8, 6); i < n; i++) {                              // gobs flung up and out, each still tied to the splat by a string of it
-            float a = i * TAU / n + 0.4f, f = clamp(e * 1.5f - 0.04f * (i % 3)), far = R * (0.7f + 0.6f * rnd(i, 6)) * ease(f * 1.3f), high = R * (1.3f + 1.4f * rnd(i, 7)), y = -0.8f + high * sin(PI * clamp(f * 0.85f));
+            float a = i * TAU / n + 0.4f, f = clamp(e * 1.5f - 0.04f * (i % 3)), far = R * (0.7f + 0.6f * rnd(i, 6)) * ease(f * 1.3f), high = R * (2.0f + 1.5f * rnd(i, 7)), y = -0.8f + high * sin(PI * clamp(f * 0.85f));
             if (f >= 1) continue;
             float x = cos(a) * far, z = sin(a) * far;
             if (i % 3 == 0) dye(0xFF1E2404, 0xFF7A8A14, BG); else blight();
             float back = f * 0.45f + 0.3f, by = -0.8f + high * sin(PI * clamp(f * 0.85f * 0.72f));
             run(m, x * back / (0.3f + back), mix(by, y, 0.35f), z * back / (0.3f + back), x, y, z, 0.12f, 0.02f, 0.17f * R * (1 - 0.45f * f), t, i, 5, live);
-            glob(m, x, y, z, cos(a), 1.5f - 3 * f, sin(a), (0.2f + 0.12f * rnd(i, 8)) * R * (1 - 0.45f * f), 0.5f, t, i, 8, live);
+            glob(m, x, y, z, cos(a), 1.5f - 3 * f, sin(a), (0.3f + 0.16f * rnd(i, 8)) * R * (1 - 0.4f * f), 0.5f, t, i, 8, live);
         }
         blight(); pool(m, 0, -0.98f, 0, 1.15f * R * ease(e * 3), t, 2, live);
         dye(0xFF1E2404, 0xFF7A8A14, BG); pool(m, -0.35f, -0.95f, 0.25f, 0.62f * R * ease(e * 2.6f), t, 7, live);
@@ -470,7 +472,7 @@ final class PoisonSpells extends MagicArt {
             else { blight(); drops(m, cos(a) * q, y + 0.4f, sin(a) * q, 0.8f, 0.09f, (f - 0.85f) / 0.15f, 5, i, -1); }
         }
         blight(); drops(m, 0, 0.2f, 0, 1.6f * R, 0.17f, clamp(e * 1.25f), 14, 9, -1);
-        for (int i = 0, n = m.some(12, 6); i < n; i++) { float f = clamp(e * 1.3f - 0.03f * i), a = i * 2.4f; puff(m, cos(a) * R * (0.2f + 0.6f * f), -0.4f + (1.5f + 2.8f * rnd(i, 4)) * f, sin(a) * R * (0.2f + 0.6f * f), 0.45f + 0.5f * f, 0xFF3A3406, 0xFFDCCC54, 0.8f * smooth(f * 5) * live, i, t); }
+        for (int i = 0, n = m.some(12, 6); i < n; i++) { float f = clamp(e * 1.3f - 0.03f * i), a = i * 2.4f; puff(m, cos(a) * R * (0.2f + 0.6f * f), -0.4f + (2.6f + 3.2f * rnd(i, 4)) * f, sin(a) * R * (0.2f + 0.6f * f), 0.6f + 0.7f * f, 0xFF3A3406, 0xFFDCCC54, 0.8f * smooth(f * 5) * live, i, t); }
         ripple(m, 0, -0.85f, 0, 0, 1, 0, 1.4f * R, clamp(e * 2.2f), 0xFFE8D040);
     }
 
@@ -603,7 +605,7 @@ final class PoisonSpells extends MagicArt {
         for (int k = -1; k < 2; k += 2) {                                             // the claws close on its flanks
             float shut = smooth((t - 3) / 3);
             PaintFigure.rest(); PaintFigure.bend(0, 0, 0, k * (-0.25f + 0.62f * shut)); PaintFigure.bend(1, 0, 0, k * 0.15f * shut); PaintFigure.bend(2, 0, 0, -0.42f * (1 - shut) + 0.04f * sin(t * 2)); PaintFigure.bend(3, 0, 0, 0.42f * (1 - shut) - 0.04f * sin(t * 2));
-            CLAW.draw(m, 0.1f, -2.8f * (1 - up) - 3.4f * (1 - live), k * 1.6f, 0.07f, -PI / 2, 0, 2.8f * (1 - up) + 3.4f * (1 - live), 99, 0.1f, 0xFFFFFFFF);
+            CLAW.draw(m, 0.1f, -2.8f * (1 - up) - 3.4f * (1 - live), k * 1.8f, 0.078f, -PI / 2, 0, 2.8f * (1 - up) + 3.4f * (1 - live), 99, 0.1f, 0xFFFFFFFF);
         }
         float h = clamp((t - 6) / (dur - 6));
         if (t < 6) return;

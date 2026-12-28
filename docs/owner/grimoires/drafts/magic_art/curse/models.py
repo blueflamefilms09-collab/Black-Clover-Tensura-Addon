@@ -108,31 +108,46 @@ box(h, -7, 17, -4, 4.4, 14, 4.4, 'iron', art='wall', rot=(0, 0, 10)); box(h, -8.
 box(h, 8.6, 2.4, 10.4, 5, 4, 5, 'iron'); box(h, 8.6, 6.2, 10.4, 3.8, .6, 3.8, 'sick')
 for x in (-11.6, -8.8): box(h, x, 0, 11, 1.2, 8, 1.2, 'wood', rot=(0, 0, 4)); box(h, x, 8, 11, 2.8, 2.6, 2.6, 'bone'); box(h, x, 8.8, 12.4, .8, .8, .3, 'void')
 
-# ---- the bull of cursed matter: black house stuff, lit windows, cannons on its flanks
+# ---- the bull of cursed matter: a bull first (hump, lowered head, sweeping horns, hooves), built out of the house: tiled roof on its back, lit windows, cannons on its flanks
+ramp('snout', '1E1428 2E2240 42325A 584674 725E90')
 model('curse_bull')
 r = bone('root', -1, 0, 0, 0)
-box(r, 0, 12, -2, 24, 17, 28, 'void', art='wall')
-for x in (-12, 12):
-    for z in (-15, -2, 11): box(r, x, 12, z, 2.6, 17, 2.6, 'wood')
-    for z in (-8.5, 4.5): box(r, x * 1.03, 18, z, 1, 8, 7, 'veye'); box(r, x * 1.07, 18, z, .5, 8, 1, 'void'); box(r, x * 1.07, 21.6, z, .5, 1, 7, 'void')
-    box(r, x * 1.02, 12, -2, 1.6, 2.6, 29, 'bog')
-    for z in (-10, 3): box(r, x * 1.35, 24, z, 8, 6, 6, 'iron', art='bands'); box(r, x * 1.62, 23.4, z + 0, 2.4, 7.2, 7.2, 'iron'); box(r, x * 1.73, 25, z, .5, 4, 4, 'geye')
-box(r, 0, 10, -2, 21, 3, 25, 'bog', art='wall')
-for i, w in enumerate((27, 20, 13, 6)): box(r, 0, 29 + 3.4 * i, -5, w, 3.4, 22, 'bog', art='tiles')
-box(r, -6, 33, -12, 6, 14, 6, 'wood', art='wall'); box(r, -6, 47, -12, 8, 2.4, 8, 'void')
-box(r, 0, 13, 12.6, 21, 20, 5, 'void', art='hairs')
-h = bone('head', r, 0, 26, 15)
-box(h, 0, 15, 22, 19, 18, 13, 'void', art='wall'); box(h, 0, 12, 30, 13, 10, 5, 'bog', art='wall'); box(h, 0, 32, 22, 14, 3, 11, 'wood')
-mark(h, 0, 27.6, 28.9, 1.05)
-for s in (1, -1):
-    box(h, s * 6, 22.6, 28.8, 4.6, 3, 1, 'veye'); box(h, s * 6, 25.6, 29, 6.4, 2.2, 1.6, 'void', rot=(0, 0, s * 24), at=(s * 6, 26, 29))
-    box(h, s * 3, 16.6, 32.6, 2, 2.4, .6, 'geye')
-    box(h, s * 15, 28, 22, 13, 6.6, 6.6, 'bone'); box(h, s * 23.5, 29, 23, 7, 12, 6, 'bone'); box(h, s * 24.4, 41, 25, 5, 9, 5, 'bone'); box(h, s * 24.4, 50, 27, 2.8, 6, 2.8, 'hex')
-    box(h, s * 11, 24, 19, 4, 3.4, 5.4, 'void')
-box(h, 0, 9.4, 33, 8, 1.6, 1.6, 'hex'); box(h, -4, 9.4, 32, 1.6, 4.4, 1.6, 'hex'); box(h, 4, 9.4, 32, 1.6, 4.4, 1.6, 'hex')
-for name, x, z in (('legFL', 8, 8), ('legFR', -8, 8), ('legBL', 8, -12), ('legBR', -8, -12)):
-    b = bone(name, r, x, 13, z); box(b, x, 3, z, 7.4, 10, 7.4, 'wood', art='wall'); box(b, x, 0, z, 9.2, 3.6, 9.2, 'iron')
-t = bone('tail', r, 0, 25, -16); box(t, 0, 15, -19.5, 3.4, 12, 3.4, 'wood', rot=(26, 0, 0), at=(0, 27, -17)); box(t, 0, 10, -25, 6, 7, 6, 'hex', art='hairs')
+box(r, 0, 16, 4, 24, 17, 16, 'void', art='wall')                                     # the chest
+box(r, 0, 32, 3, 20, 6, 13, 'void', art='hairs'); box(r, 0, 37.5, 4.5, 13, 5, 8, 'void', art='hairs')      # the hump over the shoulders
+box(r, 0, 18.5, -7, 17, 12, 8, 'void', art='wall')                                     # the narrow waist
+box(r, 0, 17, -15, 20, 15, 10, 'void', art='wall')                                   # the rump
+box(r, 0, 15.6, -6, 15, 3, 22, 'bog', art='wall'); box(r, 0, 12, 9, 11, 8, 7, 'void', art='hairs')       # belly and dewlap
+for s in (-1, 1):
+    box(r, s * 6, 32.4, -10.5, 14.5, 2.6, 20, 'bog', art='tiles', rot=(0, 0, -s * 27))                 # the roof along its back
+    for y in (16, 30.6): box(r, s * 12.3, y, 4, 1.2, 2.4, 18, 'wood')
+    for z in (-4, 4, 12): box(r, s * 12.3, 16, z, 1.6, 17, 2, 'wood')
+    for z in (0, 8):                                                                 # lit windows
+        box(r, s * 12.2, 19, z, .8, 7.6, 5, 'veye'); box(r, s * 12.7, 19, z, .5, 7.6, 1, 'void'); box(r, s * 12.7, 22.4, z, .5, 1, 5, 'void')
+    box(r, s * 10.2, 20, -15, .8, 7, 6, 'veye'); box(r, s * 10.7, 20, -15, .5, 7, 1, 'void'); box(r, s * 10.7, 23, -15, .5, 1, 6, 'void')
+    for z in (4, -12):                                                               # the cannons
+        box(r, s * 15, 26.4, z, 8, 5, 5, 'iron', art='bands'); box(r, s * 20, 25.6, z, 2.6, 6.6, 6.6, 'iron'); box(r, s * 21.5, 27.2, z, .5, 3.4, 3.4, 'geye')
+box(r, 0, 40, -10.5, 3, 2.4, 21, 'wood'); box(r, 0, 32, -20.4, 12, 6, 1.4, 'wood', art='wall')
+box(r, -6, 33, -14, 5, 9, 5, 'wood', art='wall'); box(r, -6, 42, -14, 7, 2.2, 7, 'void')              # the chimney
+h = bone('head', r, 0, 25, 12)
+box(h, 0, 17, 18, 16, 15, 12, 'void', art='hairs', rot=(16, 0, 0))                    # the neck
+box(h, 0, 13, 27.5, 18, 16, 11, 'void', art='wall'); box(h, 0, 28, 27.5, 12, 4, 9, 'void', art='hairs')
+box(h, 0, 7, 35, 14, 11, 8, 'snout', art='wall'); box(h, 0, 4, 32, 11, 4, 10, 'void')                  # muzzle and jaw
+mark(h, 0, 28, 33.6, .8)
+for s in (-1, 1):
+    box(h, s * 3.6, 13.4, 39.1, 3.4, 3.2, .6, 'void'); box(h, s * 3.6, 14.2, 39.5, 1.6, 1.6, .3, 'geye')      # nostrils breathing
+    box(h, s * 5.8, 20.2, 33.2, 5.4, 3.2, .8, 'veye'); box(h, s * 4.6, 20.2, 33.7, 1.2, 3.2, .3, 'void')
+    box(h, s * 5.6, 23, 33.6, 8.4, 3, 2.2, 'wood', rot=(0, 0, s * 20), at=(s * 5.6, 24.5, 33.6))              # the angry brow
+    box(h, s * 11.4, 20.4, 25, 6, 3.2, 3, 'snout', rot=(0, 0, -s * 24))                                       # ears
+    box(h, s * 13, 24.4, 27, 10, 6.4, 6.4, 'bone', art='bands'); box(h, s * 21.5, 26.8, 27.6, 10, 5.8, 5.8, 'bone', rot=(0, 0, s * 34))      # horns: out, up, then forward
+    box(h, s * 26.8, 30, 28.6, 5, 13, 5, 'bone', rot=(14, 0, -s * 8)); box(h, s * 27.4, 41, 31.6, 3.6, 8.6, 3.6, 'bone', rot=(38, 0, 0))
+    box(h, s * 27.4, 48, 35.6, 2.4, 6, 2.4, 'hex', rot=(58, 0, 0))
+    box(h, s * 3.4, 5.4, 40, 1.6, 7, 1.6, 'bronze')                                  # the ring through its nose
+box(h, 0, 4, 40, 8.4, 1.8, 1.8, 'bronze')
+for name, x, z in (('legFL', 10, 8), ('legFR', -10, 8), ('legBL', 8, -14), ('legBR', -8, -14)):
+    b = bone(name, r, x, 19, z); front = z > 0
+    box(b, x, 10, z, 8.6 if front else 7.6, 11, 9.4 if front else 10, 'void', art='hairs'); box(b, x, 3, z + (0 if front else -1.2), 5.6, 8, 6, 'wood', art='wall')
+    box(b, x, 0, z + .4, 8.4, 3.6, 8.8, 'iron'); box(b, x, 0, z + 4.9, 1, 3, .5, 'void')
+t = bone('tail', r, 0, 31, -20); box(t, 0, 17, -21.5, 2.6, 14.6, 2.6, 'wood', rot=(24, 0, 0), at=(0, 31, -20)); box(t, 0, 12, -28.4, 5.4, 7, 5.4, 'hex', art='hairs')
 
 # ---- the withered hand (Wasting Touch): black, bony, a toothed mouth in the palm
 model('curse_hand'); arm = bone('arm', -1, 0, 0, -12)

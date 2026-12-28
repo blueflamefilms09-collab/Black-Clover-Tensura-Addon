@@ -182,13 +182,13 @@ final class TransmutationSpells extends MagicArt {
         }
         if (hit < -3) return;
         float fall = clamp((hit + 3) / 5), slam = clamp(hit / 14 - 0.14f), press = hit > 2 ? 0.07f * Math.max(0, sin(hit * 0.62f)) : 0;
-        float top = mix(4.2f, 1.25f, fall * fall) - press;
-        put(m, WEIGHT, len, top, 0, 0.125f * p * left, 0, 0.3f, 0);                                  // the great weight over its head
+        float top = mix(5.0f, 1.8f, fall * fall) - press;
+        put(m, WEIGHT, len, top, 0, 0.19f * p * left, 0, 0.3f, 0);                                  // the great weight over its head
         for (int i = 0; i < 4; i++) {
-            float a = i * TAU / 4 + PI / 4, q = 2.1f, x = len + cos(a) * q, z = sin(a) * q, y = mix(3.0f + 0.4f * i, gy, clamp(fall * 1.25f - i * 0.08f));
-            put(m, WEIGHT, x, y, z, 0.072f * p * left, 0, -a, 0);
+            float a = i * TAU / 4 + PI / 4, q = 2.7f, x = len + cos(a) * q, z = sin(a) * q, y = mix(3.0f + 0.4f * i, gy, clamp(fall * 1.25f - i * 0.08f));
+            put(m, WEIGHT, x, y, z, 0.105f * p * left, 0, -a, 0);
             float g = clamp((hit - 1) / 4);
-            if (g > 0) { for (int k = 0; k < 14; k++) { float f = k / 13f * g; X[k] = mix(x, len, f); Y[k] = mix(y + 1.6f, top + 0.2f, f) - 0.45f * sin(PI * f) * (1 - press * 6); Z[k] = mix(z, 0, f); } chain(m, 14, 1.15f, 12, 0xFF1E2230, 0xFF8A96B4, 0xFFE8F0FF, 0, 0, left); }
+            if (g > 0) { for (int k = 0; k < 14; k++) { float f = k / 13f * g; X[k] = mix(x, len, f); Y[k] = mix(y + 1.6f, top + 0.2f, f) - 0.45f * sin(PI * f) * (1 - press * 6); Z[k] = mix(z, 0, f); } chain(m, 14, 1.9f, 12, 0xFF1E2230, 0xFF8A96B4, 0xFFE8F0FF, 0, 0, left); }
         }
         if (hit > 0) {
             m.sign(CRACK, false, len, gy + 0.03f, 0, 0, 1, 0, 3.2f * ease(hit / 5), 0.4f, alpha(0xF0101018, left));
@@ -461,6 +461,15 @@ final class TransmutationSpells extends MagicArt {
             put(m, CRYSTAL, cos(a) * q, 0, sin(a) * q, (0.08f + 0.055f * rnd(i, 1)) * g * jolt, 0, a * 2, 0);
         }
         if (t > 8) { ripple(m, 0, 0.3f, 0, 0, 1, 0, r * 1.05f, beat * 1.2f, 0xFFD0D4E0); }
+        for (int i = 0, c = m.some(11, 8); i < c; i++) {               // tall prisms of salt round the rim, the middle stays open
+            float a = i * TAU / c + 0.15f, q = r * 0.9f, g = ease((t - 9 - i * 0.5f) / 6) * left, h = (2.0f + 1.8f * rnd(i, 7)) * g;
+            if (h < 0.05f) continue;
+            for (int k = -1; k <= 1; k++) { float b = a + k * 0.11f, hh = h * (k == 0 ? 1 : 0.55f); point3(m, cos(b) * q, 0, sin(b) * q, cos(b) * hh * 0.16f + k * -sin(a) * hh * 0.2f, hh, sin(b) * hh * 0.16f + k * cos(a) * hh * 0.2f, 0.36f * g, 0.30f * g, 0.3f, 0.7f, 4, a + k, 0xFF8288A8, WHITE, left); }
+        }
+        if (t > 10) for (int i = 0; i < 3; i++) {                     // the beat: salt leaps up in columns and drops back
+            float a = i * TAU / 3 + (int) (t / 10) * 1.3f, q = r * 0.55f, h = 3.4f * sin(PI * beat) * left;
+            for (int k = 0; k < 6; k++) block(m, SALT, cos(a) * q + 0.15f * sin(k * 2.0f), 0.2f + h * (k + 1) / 6, sin(a) * q + 0.15f * cos(k * 2.0f), (0.44f - 0.04f * k) * sin(PI * beat) * left, k + beat * 4, k * 0.6f);
+        }
         hoop(m, 0, 0.16f, 0, 0, 1, 0, r * ease(t / 9), 0.13f, 0.13f, 0, 48, 0xFF70748C, 0xFFE8EAF2, left);
         for (int i = 0, c = m.some(12, 6); i < c; i++) {               // the withering: dark wisps
             float f = frac(t * 0.03f + i * 0.618f), a = i * 2.4f, q = r * (0.2f + 0.75f * rnd(i, 3));
@@ -507,6 +516,13 @@ final class TransmutationSpells extends MagicArt {
         }
         for (int i = 0, c = m.some(16, 8); i < c; i++) { float a = i * TAU / c + 0.2f, q = r * w * 1.06f; dust(m, cos(a) * q, 0.6f, sin(a) * q, 0.5f + 0.7f * sin(PI * w), alpha(0xFFB0B0B4, 0.5f * (1 - clamp((t - 16) / 18))), i); }
         ripple(m, 0, 0.2f, 0, 0, 1, 0, r * 1.2f, (t - 2) / 18, WHITE);
+        for (int i = 0, c = m.some(10, 7); i < c; i++) {             // standing stones round the rim: figures of rock with a head and two shoulders
+            float a = i * TAU / c + 0.3f, q = r * 0.95f, g = ease((t - 11 - (i % 3)) / 5) * left, h = (1.7f + 0.7f * rnd(i, 8)) * g;
+            if (g < 0.05f) continue;
+            float x = cos(a) * q, z = sin(a) * q;
+            block(m, STONE, x, h * 0.25f, z, 0.75f * g, -a, 0); block(m, COBBLE, x, h * 0.62f, z, 0.62f * g, -a + 0.2f, 0); block(m, STONE, x, h + 0.25f * g, z, 0.5f * g, -a, 0.15f * sin(i * 3));
+            for (int v = -1; v <= 1; v += 2) point3(m, x - sin(a) * 0.42f * v * g, h * 0.7f, z + cos(a) * 0.42f * v * g, -sin(a) * 0.35f * v * h, h * 0.75f, cos(a) * 0.35f * v * h, 0.22f * g, 0.2f * g, 0.15f, 1, 4, a, STONE_D, STONE_L, 1);
+        }
     }
 
     // ------------------------------------------------------------------ bursts
@@ -515,7 +531,7 @@ final class TransmutationSpells extends MagicArt {
             case 1 -> converted(m, t, dur, p);
             case 4 -> { if (p > 1.55f) blades(m, t, dur, p); else clang(m, t, dur, p); }
             case 5 -> blossom(m, t, dur, p);
-            case 6 -> crumble(m, t, dur, p);
+            case 6 -> { crumble(m, t, dur, p); fist(m, t, dur, p); }
             case 7 -> armour(m, t, dur);
             case 8 -> guise(m, t, dur, p);
             case 9 -> copperHit(m, t, dur, p);
@@ -599,6 +615,17 @@ final class TransmutationSpells extends MagicArt {
         sparks(m, 0, 0.5f * p, 0, 1.8f * p, e * 1.5f, 14, 7, WHITE, GOLD);
     }
 
+    /** The sentinel's blow: a fist of iron as wide as the foe comes down on it and teeth of rock jump up round it. */
+    private static void fist(MagicMesh m, float t, float dur, float p) {
+        float left = 1 - smooth((t / dur - 0.7f) / 0.3f), fall = clamp(t / 4), y = mix(4.6f, 1.5f, fall * fall) + 0.5f * smooth((t - 8) / 8), s = 1.15f * p * left;
+        block(m, IRON, 0, y, 0, s, 0.4f, 0);
+        for (int i = -1; i <= 1; i++) block(m, IRON, 0.1f, y - s * 0.62f, i * s * 0.34f, s * 0.32f, 0.4f, 0);
+        block(m, STONE, 0, y + s * 0.75f, 0, s * 0.62f, 0.4f, 0); block(m, COBBLE, 0, y + s * 1.25f, 0, s * 0.5f, 0.8f, 0);
+        float g = ease((t - 4) / 3) * left;
+        if (g > 0.05f) for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.5f, h = (i % 2 == 0 ? 2.1f : 1.4f) * p * g; point3(m, cos(a) * 0.9f * p, -1, sin(a) * 0.9f * p, cos(a) * h * 0.4f, h, sin(a) * h * 0.4f, 0.26f * p * g, 0.24f * p * g, 0.15f, 1, 4, a, STONE_D, STONE_L, 1); }
+        if (t > 4) ripple(m, 0, -0.85f, 0, 0, 1, 0, 2.4f * p, (t - 4) / 12, WHITE);
+    }
+
     /** Alchemist's Armour, on the body (+x is where you look): eleven ingots fly in, turn into pieces of the plate on the way and clang on. */
     private static void armour(MagicMesh m, float t, float dur) {
         float left = 1 - smooth((t - dur + 5) / 5), px = 1.1f / 16;
@@ -659,12 +686,18 @@ final class TransmutationSpells extends MagicArt {
         m.light(0, 0, 0, 2.2f * p, 0xFFFF8A3C, clamp(1 - e * 2.8f));
         ripple(m, 0, 0, 0, 1, 0, 0, 2.4f * p, e * 1.6f, COP_L);
         ripple(m, 0, -0.8f, 0, 0, 1, 0, 2.6f * p, e * 1.4f, TEAL);
+        float rise = ease(t / 4) * left;
+        if (rise > 0.05f) for (int i = 0; i < 5; i++) {               // spires of copper thrown up round it, turning green
+            float a = i * TAU / 5 + 0.4f, h = (i % 2 == 0 ? 3.4f : 2.4f) * p * rise, q = 0.85f * p;
+            point3(m, cos(a) * q, -0.9f, sin(a) * q, cos(a) * h * 0.22f, h, sin(a) * h * 0.22f, 0.34f * p * rise, 0.30f * p * rise, 0.25f, 0.8f, 4, a, e < 0.4f ? COP_D : 0xFF176058, e < 0.4f ? COP_L : 0xFF9CF0D0, left);
+        }
+        for (int i = 0; i < 4; i++) block(m, i % 2 == 0 ? COPPER : VERD, 0, 0.9f + i * 0.72f * p * ease(t / 6), 0, (0.62f - 0.08f * i) * p * rise, t * 0.25f + i, 0.2f);
         sparks(m, 0, 0, 0, 2.2f * p, e * 1.3f, 20, 6, WHITE, COP_L);
     }
 
     /** Living Statue, on a foe: stone climbs it course by course until it stands cased on a plinth, spikes of rock over its head; then it crumbles. */
     private static void statue(MagicMesh m, float t, float dur, float p) {
-        float end = clamp((t - dur + 10) / 10), k = Math.min(1.7f, p * 0.8f);
+        float end = clamp((t - dur + 10) / 10), k = Math.min(2.2f, p * 1.1f);
         float left = 1 - smooth((end - 0.6f) * 2.5f);
         put(m, STONETILE, 0, -0.96f, 0, 1.9f * k / 16 * ease(t / 4) * left, 0, 0.4f, 0);
         for (int row = 0; row < 5; row++) {
@@ -679,7 +712,7 @@ final class TransmutationSpells extends MagicArt {
             if (at < 3) square(m, 0, y, 0, 0.75f * k, 0.3f, alpha(WHITE, 1 - at / 3));
         }
         float crown = ease((t - 12) / 4) * (1 - smooth(end * 2));
-        if (crown > 0.02f) for (int i = 0; i < 5; i++) { float a = i * TAU / 5, h = (i == 0 ? 1.5f : 1.0f) * crown * k; point3(m, cos(a) * 0.3f * k, 1.0f, sin(a) * 0.3f * k, cos(a) * 0.35f * h, h, sin(a) * 0.35f * h, 0.19f * k, 0.17f * k, 0.1f, 1, 4, a, STONE_D, STONE_L, 1); }
+        if (crown > 0.02f) for (int i = 0; i < 5; i++) { float a = i * TAU / 5, h = (i == 0 ? 2.0f : 1.35f) * crown * k; point3(m, cos(a) * 0.3f * k, 1.0f, sin(a) * 0.3f * k, cos(a) * 0.35f * h, h, sin(a) * 0.35f * h, 0.19f * k, 0.17f * k, 0.1f, 1, 4, a, STONE_D, STONE_L, 1); }
         for (int i = 0, n = m.some(9, 6); i < n; i++) { float a = i * TAU / n + 0.3f, g = ease((t - 4 - i * 0.4f) / 5) * (1 - smooth(end * 1.5f)), h = (1.0f + 0.7f * rnd(i, 2)) * g * k; if (g > 0.03f) point3(m, cos(a) * 1.25f * k, -1.0f, sin(a) * 1.25f * k, cos(a) * 0.45f * h, h, sin(a) * 0.45f * h, 0.24f * k * g, 0.22f * k * g, 0.15f, 1, 4, a, STONE_D, STONE_L, 1); }
         ripple(m, 0, -0.85f, 0, 0, 1, 0, 2.6f * k, (t - 2) / 14, WHITE);
         m.light(0, 0.2f, 0, 1.8f * k, 0xFFC8C8D0, clamp(1 - Math.abs(t - 13) / 5));

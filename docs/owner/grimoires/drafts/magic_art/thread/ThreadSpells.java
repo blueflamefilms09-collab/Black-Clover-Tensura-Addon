@@ -18,10 +18,13 @@ final class ThreadSpells extends MagicArt {
     /** The path of the next thread, and how many of its points are set. */
     private static final float[] PX = new float[48], PY = new float[48], PZ = new float[48];
     private static int n;
+    /** How much thicker than drawn the threads of the spell in hand are: the ones seen from far or along the look need a rope. */
+    private static float fat = 1;
 
     @Override String[] pages() { return PAGES; }
 
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
+        fat = spell == NEEDLE ? 2.1f : spell == RAZOR ? 1.65f : spell == SILK ? 1.8f : spell == THOUSAND ? 1.5f : 1;
         switch (spell) {
             case BIND -> redThread(m, t, dur, len);
             case DOLL -> doll(m, t, dur, len);
@@ -39,6 +42,7 @@ final class ThreadSpells extends MagicArt {
     }
 
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
+        fat = 1;
         switch (spell) {
             case WEB -> web(m, t, dur, r);
             case STITCH -> stitching(m, t, dur, r);
@@ -50,6 +54,7 @@ final class ThreadSpells extends MagicArt {
     }
 
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
+        fat = spell == NEEDLE || spell == THOUSAND ? 2.1f : spell == ROUGE ? 1.8f : 1;
         switch (spell) {
             case ROUGE -> rouge(m, t, dur, p);
             case MEND -> mend(m, t, dur, p);
@@ -68,6 +73,7 @@ final class ThreadSpells extends MagicArt {
     private static void cord(MagicMesh m, float half, float left, int dark, int mid, int edge) {
         int k = n; n = 0;
         if (k < 2 || left < 0.04f) return;
+        half *= fat;
         int step = m.detail() < 0.45f && k > 8 ? 2 : 1;
         for (int i = 0; ; i = Math.min(k - 1, i + step)) { m.point(PX[i], PY[i], PZ[i], half, alpha((i / step & 1) == 0 ? mid : dark, left)); if (i == k - 1) break; }
         m.ribbon(MOON, false, 0, 0.4f);
@@ -174,7 +180,7 @@ final class ThreadSpells extends MagicArt {
     // ------------------------------------------------------------------ Rouge: threads spiral up off the ground and knit a sitting red cat from its paws to its ears
     private static void rouge(MagicMesh m, float t, float dur, float p) {
         float reach = Math.min(1.25f, p / 1.6f), floor = -0.3f, on = 1 - smooth((t - dur + 5) / 5), knit = smooth((t - 3) / (dur * 0.42f)), undo = smooth((t - dur + 7) / 6);
-        float high = 1.35f * reach, small = 1 - 0.68f * smooth((t - dur + 9) / 7), size = high / 18.5f * small, edge = (high + 0.3f) * small * knit;
+        float high = 1.9f * reach, small = 1 - 0.68f * smooth((t - dur + 9) / 7), size = high / 18.5f * small, edge = (high + 0.3f) * small * knit;
         loop(0, floor + 0.05f, 0, 1.9f * reach * ease((t + 1) / 6), t * 0.12f, 1, 26, 0); red(m, 0.07f, on);
         for (int k = 0; k < 3; k++) {
             n = 0;
@@ -422,7 +428,7 @@ final class ThreadSpells extends MagicArt {
     // ------------------------------------------------------------------ Thread Needle: a great spun needle drills through the air, its thread winding behind it
     private static void needle(MagicMesh m, float t, float dur, float len) {
         float on = 1 - smooth((t - dur + 4) / 4), x = Math.min(len - 0.6f, 2.6f + 1.6f * Math.max(0, t - 1)), flying = 1 - smooth((t - 1 - len / 1.6f) / 3);
-        float spin = 1 - smooth((t - 6) / 7);
+        float spin = 1 - smooth((t - 13) / 8);
         if (spin > 0) {                                                                    // the spindle it was spun on, a star of thread beside the shoulder
             for (int k = 0; k < 5; k++) {
                 n = 0;
@@ -437,10 +443,10 @@ final class ThreadSpells extends MagicArt {
             float back = Math.min(x - 0.4f, 9f);
             n = 0;
             for (int i = 0; i <= 30; i++) { float f = i / 30f, u = x - 0.6f - back * f, a = u * 2.2f - t * 1.9f + k * PI, o = 0.22f + 0.85f * sin(PI * Math.min(1, f * 1.5f)) * (1 - f * 0.55f); pt(u, -0.1f + 0.5f * off(u) + sin(a) * o, 1.35f * off(u) + cos(a) * o); }
-            red(m, 0.075f, on * flying);
+            red(m, 0.075f, on * Math.max(flying, 0.85f));
         }
         float z = 1.35f * off(x), y = -0.1f + 0.5f * off(x);
-        pin(m, x - 0.4f, y, z, 1, -0.04f * off(x), -0.15f * off(x), 0.12f);
+        pin(m, x - 0.4f, y, z, 1, -0.04f * off(x), -0.15f * off(x), 0.18f);
         for (int k = 1; k <= 3; k++) {                                                      // knots it leaves tied along the thread
             float at = len * (0.2f + 0.2f * k), g = smooth((x - at) / 2); if (g <= 0) continue;
             float age = t - 1 - at / 1.6f, o = 0.75f + 0.09f * Math.max(0, age);
@@ -458,7 +464,7 @@ final class ThreadSpells extends MagicArt {
             float a = TAU * k / 3 + 0.5f, g = ease((t + 1 - k * 1.3f) / 3.5f), c = cos(a), s = sin(a);
             if (g <= 0) continue;
             float o = 1.6f + 2.2f * (1 - g), h = 1.75f + 2.0f * (1 - g);
-            pin(m, c * o * 0.8f, h * 0.8f - 0.1f, s * o * 0.8f, -c, -0.95f, -s, 0.1f * p);
+            pin(m, c * o * 0.8f, h * 0.8f - 0.1f, s * o * 0.8f, -c, -0.95f, -s, 0.135f * p);
             line(c * o * 1.55f, h * 1.55f, s * o * 1.55f, c * 2.6f, -0.95f, s * 2.6f, 0.1f, 0, t, g, 0.3f); red(m, 0.1f, on);      // the thread from its eye to the ground
         }
         for (int c = 0; c < 3; c++) { float g = smooth((t - 3 - c) / 5); if (g > 0) { loop(0, -0.55f + 0.35f * c, 0, mix(1.4f, 0.55f, g), t * 0.25f + c * 2, g, 16, 0); red(m, 0.055f, on); } }
@@ -558,10 +564,10 @@ final class ThreadSpells extends MagicArt {
             cord(m, 0.07f, on, RED, HOT, PALE);
         }
         for (int k = 0; k < 9; k++) {                                                      // blades tied in at the crossings
-            float a = -half + 2 * half * k / 8f, y = (k & 1) == 0 ? mix(lo, hi, 0.3f) : mix(lo, hi, 0.72f), x = cos(a) * (rad + 0.05f), z = sin(a) * (rad + 0.05f), w = 0.34f * (0.5f + 0.5f * go);
+            float a = -half + 2 * half * k / 8f, y = (k & 1) == 0 ? mix(lo, hi, 0.3f) : mix(lo, hi, 0.72f), x = cos(a) * (rad + 0.05f), z = sin(a) * (rad + 0.05f), w = 0.55f * (0.5f + 0.5f * go);
             float tx = -sin(a), tz = cos(a);
-            point3(m, x, y, z, tx * w, w * 0.9f, tz * w, 0.09f, 0.0f, 0.5f, 0.3f, 4, a, 0xFF8A2030, PALE, on);
-            point3(m, x, y, z, -tx * w, -w * 0.9f, -tz * w, 0.09f, 0.0f, 0.5f, 0.3f, 4, a, 0xFF8A2030, PALE, on);
+            point3(m, x, y, z, tx * w, w * 0.9f, tz * w, 0.17f, 0.0f, 0.5f, 0.3f, 4, a, 0xFF8A2030, PALE, on);
+            point3(m, x, y, z, -tx * w, -w * 0.9f, -tz * w, 0.17f, 0.0f, 0.5f, 0.3f, 4, a, 0xFF8A2030, PALE, on);
         }
         float cut = smooth((t - 5) / 2) * (1 - smooth((t - 9) / 4));
         if (cut > 0) for (int k = 0; k < 4; k++) {
@@ -635,8 +641,8 @@ final class ThreadSpells extends MagicArt {
 
     // ------------------------------------------------------------------ a homing thread bites: the loop cinches round the foe and the hooks set
     private static void snag(MagicMesh m, float t, float dur, float p) {
-        float on = 1 - smooth((t - dur + 5) / 5), g = ease((t + 1) / 6), s = 0.9f + 0.75f * p;
-        for (int k = 0; k < 3; k++) { float a = TAU * k / 3 + 0.9f, u = ease((t - 1 - k) / 5); if (u > 0) { line(cos(a) * 1.7f * s, -0.95f, sin(a) * 1.7f * s, -cos(a) * 0.25f, 1.5f * s, -sin(a) * 0.25f, -0.25f, 0.03f, t, u, 0.3f); red(m, 0.12f, on); } }      // hauled up tight over its head
+        float on = 1 - smooth((t - dur + 5) / 5), g = ease((t + 1) / 6), s = 1.2f + 0.9f * p;
+        for (int k = 0; k < 3; k++) { float a = TAU * k / 3 + 0.9f, u = ease((t - 1 - k) / 5); if (u > 0) { line(cos(a) * 1.7f * s, -0.95f, sin(a) * 1.7f * s, -cos(a) * 0.25f, 2.3f * s, -sin(a) * 0.25f, -0.25f, 0.03f, t, u, 0.3f); red(m, 0.12f, on); } }      // hauled up tight over its head
         for (int c = 0; c < 2; c++) { loop(0, -0.45f + 0.5f * c, 0, mix(2.1f, 0.55f, g) * s, t * 0.3f + c * 2.4f, ease((t + 2) / 5), 20, 0); red(m, 0.11f, on); }
         for (int k = 0; k < 6; k++) {
             float a = TAU * k / 6, o = mix(2.0f, 0.55f, g) * s;

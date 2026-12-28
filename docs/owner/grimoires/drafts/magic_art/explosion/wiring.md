@@ -16,7 +16,7 @@ Wiki: no copy in .github/wiki; blackclover.fandom.com/wiki/Explosion_Magic not f
 
 ## Not happy with
 - burst_shot, heat_sphere, cluster_bomb casts shrink with distance when seen straight from behind; only their rings show past the body.
-- Fireballs are facet balls up close (same lumps as the approved ExplosionFlow).
+- Small fireballs can look like cut dice when seen close and alone.
 - powder_burst is the darkest and reads as black grit more than as blasts after the first half second; it is also the closest to the face budget (2248 of 2300).
 - shockwave_ring from the caster is mostly the cracks and flying blocks once the air wall has passed.
 - cluster_bomb hit is low and small; seen from straight behind at 9 blocks the caster's body hides much of it.

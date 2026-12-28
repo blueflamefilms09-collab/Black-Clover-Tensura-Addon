@@ -175,8 +175,8 @@ final class BloodSpells extends MagicArt {
         m.light(0, 0, 0, 1.6f * p, PINK, clamp(1 - e * 4));
         splash(m, 0, 0.2f, 0, -1, 0.1f, 0, 2.1f * p, 1.1f * p, 0.04f + e, 13, 3, 1);
         splash(m, 0, foot, 0, 0, 1, 0, 1.2f * p, 1.7f * p, e * 1.3f, 9, 1, 1);
-        for (int i = 0, n = m.some(10, 7); i < n; i++) { float a = i * TAU / n + 0.3f, l = p * (1.8f + 1.0f * (i % 2)) * out * (1 - melt), dy = sin(a), dz = cos(a); needle(m, -0.15f, 0.2f + dy * 0.3f * p - 1.3f * melt * melt, dz * 0.3f * p, -0.35f * l, dy * l, dz * l, 0.27f * p * (1 - 0.5f * melt), i, 1); }
-        for (int i = -1; i <= 1; i++) needle(m, 0, 0.2f, i * 0.6f * p, 0.1f, p * (2.9f - 0.9f * Math.abs(i)) * out * (1 - melt), i * p * 0.8f * out, 0.34f * p * (1 - melt), i, 1);
+        for (int i = 0, n = m.some(10, 7); i < n; i++) { float a = i * TAU / n + 0.3f, l = p * (2.3f + 1.2f * (i % 2)) * out * (1 - melt), dy = sin(a), dz = cos(a); needle(m, -0.15f, 0.2f + dy * 0.3f * p - 1.3f * melt * melt, dz * 0.3f * p, -0.35f * l, dy * l, dz * l, 0.27f * p * (1 - 0.5f * melt), i, 1); }
+        for (int i = -1; i <= 1; i++) needle(m, 0, 0.2f, i * 0.8f * p, 0.1f, p * (4.2f - 1.4f * Math.abs(i)) * out * (1 - melt), i * p * 1.3f * out, 0.55f * p * (1 - melt), i, 1);
         blob(m, 0, 0.2f - 1.0f * melt, 0, 1, 0.2f, 0, 0.62f * p * out * (1 - melt), 0.2f, t, 4, 12, 1);
         for (int i = 0, n = m.some(16, 8); i < n; i++) { float a = i * 2.4f, q = 0.2f + 0.55f * rnd(i, 1), d = p * (0.5f + 3.0f * ease(e * 1.4f) * (0.5f + 0.5f * rnd(i, 2))); blob(m, d, 0.2f + sin(a) * q * d - 1.8f * e * e, cos(a) * q * d, 1, sin(a) * q - 2 * e, cos(a) * q, p * 0.15f * (1 - e), 2.2f, t, i, 5, 1); }
         pool(m, 0.4f, foot, 0, p * 1.8f * ease((e - 0.1f) * 3), t, 3, 1 - smooth((e - 0.8f) / 0.2f));
@@ -217,14 +217,14 @@ final class BloodSpells extends MagicArt {
         ring(m, 0, 0, 0, r, (t - 6) / 12, 0.9f);
         float up = ease((t - 6) / 5) * (1 - melt);
         for (int k = 0; k < 6; k++) {
-            float a = TAU * k / 6 + 0.26f, c = cos(a), s = sin(a), x = c * R2, z = s * R2, tipX = x - c * 0.7f * up, tipY = 3.1f * up, tipZ = z - s * 0.7f * up;
-            needle(m, x, 0, z, -c * 0.7f * up, 3.1f * up, -s * 0.7f * up, 0.45f * up, k, left);
+            float a = TAU * k / 6 + 0.26f, c = cos(a), s = sin(a), x = c * R2, z = s * R2, tall = c < -0.3f ? 0.5f : 1, tipX = x - c * 0.7f * up, tipY = 3.1f * up * tall, tipZ = z - s * 0.7f * up;
+            needle(m, x, 0, z, -c * 0.7f * up, tipY, -s * 0.7f * up, 0.45f * up, k, left);
             needle(m, x - s * 0.55f, 0, z + c * 0.55f, -s * 0.45f * up, 1.4f * up, c * 0.45f * up, 0.24f * up, k, left);
             needle(m, x + s * 0.55f, 0, z - c * 0.55f, s * 0.45f * up, 1.4f * up, -c * 0.45f * up, 0.24f * up, k, left);
             splash(m, x, 0.05f, z, 0, 1, 0, 0.8f, 0.7f, (t - 6) / 16, 7, k, 1);
             float go = ease((t - 11) / 7); if (go <= 0) continue;
             int n = 14;
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f) * go, q = mix(1, 0.1f, f), twist = 0.55f * sin(f * PI) ; float an = a + twist; X[i] = cos(an) * R2 * q - c * 0.7f * up * (1 - f); Z[i] = sin(an) * R2 * q - s * 0.7f * up * (1 - f); Y[i] = mix(tipY * 0.9f, 0.95f, f) + 0.35f * sin(f * PI) * (1 - melt) - 0.9f * melt * melt; float bead = clamp(1 - Math.abs(frac(f * 2 - t * 0.09f + k * 0.17f) - 0.5f) * 5); W[i] = (0.035f + 0.11f * bead * sin(PI * f) + 0.03f * f) * (1 - melt); }
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f) * go, q = mix(1, 0.1f, f), twist = 0.55f * sin(f * PI) ; float an = a + twist; X[i] = cos(an) * R2 * q - c * 0.7f * up * (1 - f); Z[i] = sin(an) * R2 * q - s * 0.7f * up * (1 - f); Y[i] = mix(tipY * 0.6f, 0.2f, ease(f)) + 0.08f; float bead = clamp(1 - Math.abs(frac(f * 2 - t * 0.09f + k * 0.17f) - 0.5f) * 5); W[i] = (0.035f + 0.11f * bead * sin(PI * f) + 0.03f * f) * (1 - melt); }
             tube(m, n, 6, left);
         }
         float gem = ease((t - 15) / 8) * (1 - melt) * (1 + 0.12f * sin(t * 1.1f));
@@ -271,19 +271,20 @@ final class BloodSpells extends MagicArt {
         pool(m, 0, 0, 0, r * 0.3f * grow * (1 + 0.12f * beat), t, 4, left);
         for (int k = 0, n = m.some(8, 6); k < n; k++) {                                             // the veins
             float a = TAU * k / n + 0.3f * rnd(k, 1); int c = 9;
-            for (int i = 0; i < c; i++) { float f = i / (c - 1f) * grow, b = a + 0.28f * sin(f * 8 + k * 2) * f; X[i] = cos(b) * r * f; Z[i] = sin(b) * r * f; Y[i] = 0.07f; W[i] = (0.22f - 0.18f * i / (c - 1f)) * (1 + 0.8f * clamp(1 - Math.abs(f - frac(t * 0.07f)) * 6)) * left; }
+            for (int i = 0; i < c; i++) { float f = i / (c - 1f) * grow, b = a + 0.28f * sin(f * 8 + k * 2) * f; X[i] = cos(b) * r * f; Z[i] = sin(b) * r * f; Y[i] = 0.07f; W[i] = (0.36f - 0.3f * i / (c - 1f)) * (1 + 0.8f * clamp(1 - Math.abs(f - frac(t * 0.07f)) * 6)) * left; }
             tube(m, c, 5, left);
         }
         for (int k = 0; k < 2; k++) ring(m, 0, 0, 0, r, (t - 3 - k * 11) / 13f, 0.9f);
         for (int k = 0, n = m.some(11, 7); k < n; k++) {                                            // strands torn upward, each one loose
             float a = k * 2.39996f, q = r * (float) Math.sqrt((k + 0.6f) / n) * 0.95f, g = ease((t - 3 - 7 * rnd(k, 3)) / 8), climb = 0.9f * smooth((t - 8 - 7 * rnd(k, 3)) / 16); int c = 10;
             if (g < 0.1f) continue;
-            for (int i = 0; i < c; i++) { float h = i / (c - 1f), f = h * g, up = climb + f * (1.9f + 0.9f * rnd(k, 4)), tw = f * 7 - t * 0.55f + k, in = 1 - 0.55f * clamp(up / 3.6f); X[i] = cos(a) * q * in + 0.36f * cos(tw) * f - 0.45f * up * pull; Z[i] = sin(a) * q * in + 0.36f * sin(tw) * f; Y[i] = 0.05f + up * (i == 0 ? Math.min(1, climb * 3 + 0.05f) : 1); W[i] = (0.19f * sin(PI * Math.min(1, h * 0.85f + 0.08f))) * left + 0.006f; }
+            for (int i = 0; i < c; i++) { float h = i / (c - 1f), f = h * g, up = climb + f * (1.9f + 0.9f * rnd(k, 4)), tw = f * 7 - t * 0.55f + k, in = 1 - 0.55f * clamp(up / 3.6f); X[i] = cos(a) * q * in + 0.36f * cos(tw) * f - 0.45f * up * pull; Z[i] = sin(a) * q * in + 0.36f * sin(tw) * f; Y[i] = 0.05f + up * (i == 0 ? Math.min(1, climb * 3 + 0.05f) : 1); W[i] = (0.38f * sin(PI * Math.min(1, h * 0.85f + 0.08f))) * left + 0.006f; }
             tube(m, c, 5, left);
+            needle(m, X[c - 1], Y[c - 1], Z[c - 1], (X[c - 1] - X[c - 2]) * 2, (Y[c - 1] - Y[c - 2]) * 2, (Z[c - 1] - Z[c - 2]) * 2, 0.16f * g * left, k, left);
         }
         float hx = -1.0f, hy = 4.3f, size = ease((t - 8) / 14) * (1 - pull) * left;
         if (size > 0.05f) {                                                                         // the whirl
-            for (int k = 0; k < 3; k++) { int c = 16; for (int i = 0; i < c; i++) { float f = i / (c - 1f), a = TAU * k / 3 + t * 0.45f - f * 4.6f, o = 3.2f * f * size + 0.12f; X[i] = hx + cos(a) * o; Z[i] = sin(a) * o; Y[i] = hy - 1.3f + 2.2f * f * f + 0.12f * sin(a * 2); W[i] = (0.6f * (1 - f) + 0.04f) * size; } tube(m, c, 6, left); needle(m, X[c - 1], Y[c - 1], Z[c - 1], (X[c - 1] - X[c - 2]) * 2, -0.1f, (Z[c - 1] - Z[c - 2]) * 2, 0.1f * size, k, left); }
+            for (int k = 0; k < 3; k++) { int c = 16; for (int i = 0; i < c; i++) { float f = i / (c - 1f), a = TAU * k / 3 + t * 0.45f - f * 4.6f, o = 3.2f * f * size + 0.12f; X[i] = hx + cos(a) * o; Z[i] = sin(a) * o; Y[i] = hy - 1.3f + 2.2f * f * f + 0.12f * sin(a * 2); W[i] = (0.85f * (1 - f) + 0.05f) * size; } tube(m, c, 6, left); needle(m, X[c - 1], Y[c - 1], Z[c - 1], (X[c - 1] - X[c - 2]) * 2, -0.1f, (Z[c - 1] - Z[c - 2]) * 2, 0.1f * size, k, left); }
             blob(m, hx, hy - 1.1f, 0, 0, 1, 0, 0.62f * size * (1 + 0.2f * beat), 0.7f, t, 5, 14, 1);
         }
         if (pull > 0) {                                                                             // off to the caster
@@ -419,19 +420,24 @@ final class BloodSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Blood Surge (from the middle of the body, ground at -1)
     private static final float[] CURL_X = {-3.3f, -2.0f, -1.1f, -0.45f, 0.2f, 0.9f, 1.45f, 1.55f, 1.2f}, CURL_Y = {0.02f, 0.3f, 0.95f, 1.8f, 2.35f, 2.15f, 1.55f, 1.12f, 1.18f};
+    private static final float[] CLAW_X = {-3.1f, -2.4f, -1.6f, -0.7f, 0.25f, 1.1f, 1.7f, 1.95f, 1.8f}, CLAW_Y = {0, 0.2f, 0.53f, 0.85f, 1, 0.94f, 0.76f, 0.56f, 0.4f},
+            CLAW_W = {0.08f, 0.2f, 0.29f, 0.36f, 0.4f, 0.37f, 0.29f, 0.18f, 0.08f};
     private static float part(float u) { return 0.55f + 0.45f * clamp(u * u * 2.4f); }          // the wave parts round him, so he sees ahead
     /** A breaking wave of blood rolls along the dash and carries him: curled crest, bright lip, foam of drops, a slick behind. */
     private void surge(MagicMesh m, float t, float dur, float L) {
         float e = clamp(t / dur), at = 0.3f + (L - 0.6f) * ease(t / (0.6f * dur)), g = ease(t / 3) * (1 - smooth((e - 0.62f) / 0.38f)), left = 1 - smooth((e - 0.88f) / 0.12f), foot = -1;
         int n = m.some(15, 10);
         for (int j = 0; j < CURL_X.length; j++) for (int i = 0; i <= n; i++) {
-            float u = i / (float) n * 2 - 1, fall = 1 - u * u * u * u, x = at + CURL_X[j] * (0.6f + 0.4f * fall) - 0.9f * u * u, y = foot + CURL_Y[j] * g * part(u) * (1 + 0.09f * sin(u * 9 + t * 0.9f)), z = u * (2.0f + 0.25f * (CURL_X[j] < -1 ? 1 : 0));
+            float u = i / (float) n * 2 - 1, fall = 1 - u * u * u * u, x = at + CURL_X[j] * (0.6f + 0.4f * fall) - 0.9f * u * u, y = foot + 0.8f * CURL_Y[j] * g * part(u) * (1 + 0.09f * sin(u * 9 + t * 0.9f)), z = u * (2.0f + 0.25f * (CURL_X[j] < -1 ? 1 : 0));
             int col = j == 0 ? 0xFF4A030C : j == 1 ? 0xFF7A0716 : j == 2 ? RED : j == 3 ? 0xFFC0122A : j == 4 ? RIM : j == 5 ? PINK : j == 6 ? RIM : DEEP;
             if (j > 0 && j < 4 && sin(u * 14 + j * 0.8f - t * 0.6f) > 0.55f) col = blend(col, DEEP, 0.7f);
             if (j == 5 && i % 2 == 0) col = GLOSS;
             m.node(x, y, z, 0.4f, 0.4f, alpha(col, left));
         }
         m.net(MOON, false, n + 1);
+        for (int i = 0; i <= n; i++) { float u = i / (float) n * 2 - 1, fall = 1 - u * u * u * u; m.point(at + CURL_X[4] * (0.6f + 0.4f * fall) - 0.9f * u * u, foot + (0.8f * CURL_Y[4] * part(u) * (1 + 0.09f * sin(u * 9 + t * 0.9f)) + 0.12f + 0.22f * sin(u * 13 - t * 1.3f)) * g, u * 2.1f, 0.2f * g, alpha(i % 3 == 0 ? GLOSS : PINK, left)); }
+        m.ribbon(RIBBON, false, 0, 0.5f);
+        drops(m, at, foot + 2.2f * g, 0, 2.6f, 1.3f, 0.17f * g, t / (0.8f * dur), 18, 9, foot, t);
         for (int i = 1, c = m.some(9, 7); i < c; i++) {                                              // the hooked foam on its lip
             float u = i / (float) c * 2 - 1, fall = 1 - u * u * u * u, x = at + 1.2f * (0.6f + 0.4f * fall) - 0.9f * u * u, y = foot + 1.55f * g * part(u), z = u * 2.0f, h = 0.6f + 0.4f * sin(i * 2.3f + t * 0.8f);
             needle(m, x - 0.45f, y + 0.55f * g, z, 0.85f * g * h, 0.12f, u * 0.2f, 0.2f * g, i, left); needle(m, x, y, z, 0.6f * g * h, -0.55f * g * h, u * 0.15f, 0.14f * g, i, left);
@@ -439,13 +445,14 @@ final class BloodSpells extends MagicArt {
         for (int k = -1; k <= 1; k += 2) {                                                          // the slick and the two curls at its ends
             int c = 9; for (int i = 0; i < c; i++) { float f = i / (c - 1f); m.point(mix(0.2f, at - 0.8f, f), foot + 0.08f, k * (0.3f + 0.9f * f), 0.75f * f * (0.3f + 0.7f * g) + 0.05f, alpha(f > 0.6f ? 0xFFB00E22 : 0xFF55040E, left)); }
             m.blade(RIBBON, false, 0, 0.5f, 0, 0, 1);
-            c = CURL_X.length;                                                                       // its side, filled, so the curl reads as a wave
-            for (int row = 0; row < 3; row++) for (int i = 0; i < c; i++) { float h = row / 2f, under = i < 5 ? CURL_X[i] : 0.2f - 0.12f * (i - 4); m.node(at + mix(under, CURL_X[i], h) - 0.35f, foot + CURL_Y[i] * g * (row == 0 ? 0 : row == 1 ? 0.55f : 1), k * 1.55f, 0.4f, 0.4f, alpha(row == 0 ? DEEP : row == 1 ? 0xFF75061A : RED, left)); }
-            m.net(MOON, false, c);
-            c = CURL_X.length + 3;                                                                    // the curl itself, thick, at either side
-            for (int i = 0; i < c; i++) { int j = Math.min(i, CURL_X.length - 1), q = i - CURL_X.length; X[i] = at + (q < 0 ? CURL_X[j] : q == 0 ? 0.75f : q == 1 ? 0.6f : 0.95f) - 0.35f; Y[i] = foot + (q < 0 ? CURL_Y[j] : q == 0 ? 1.15f : q == 1 ? 1.55f : 1.65f) * g; Z[i] = k * 1.75f; W[i] = (q < 0 ? 0.06f + 0.3f * i / CURL_X.length : 0.27f - 0.08f * q) * (0.25f + 0.75f * g); }
+        }
+        for (int k = -2; k <= 2; k++) {                                                             // its claws: up from behind, over, and hooking down in front
+            float high = (k == 0 ? 3.8f : k % 2 == 0 ? 2.9f : 2.3f) * g * (1 + 0.1f * sin(t * 0.9f + k * 2)), fat = (0.3f + 0.7f * g) * (k == 0 ? 0.85f : k % 2 == 0 ? 0.7f : 0.52f); int c = CLAW_X.length;
+            for (int i = 0; i < c; i++) { X[i] = at + CLAW_X[i] - 0.55f * Math.abs(k) + (k % 2 == 0 ? 0 : 0.8f); Y[i] = foot + 0.05f + CLAW_Y[i] * high; Z[i] = k * (1.0f + 0.09f * i); W[i] = CLAW_W[i] * fat; }
             tube(m, c, 6, left);
-            for (int i = 0; i < c; i++) m.point(X[i], Y[i] + W[i] * 1.1f, Z[i] + k * W[i] * 0.3f, 0.07f * g * i / c, alpha(GLOSS, left));
+            needle(m, X[c - 1], Y[c - 1], Z[c - 1], 0.45f * g, -0.55f * g, k * 0.15f, 0.17f * fat, k, left);
+            for (int i = 2; i < c - 1; i += 2) needle(m, X[i], Y[i], Z[i], -0.6f * g, 0.45f * g, k * 0.12f, 0.15f * fat, i, left);
+            for (int i = 1; i < c; i++) m.point(X[i], Y[i] + W[i] * 1.1f, Z[i], (0.05f + 0.07f * sin(PI * i / c)) * g, alpha(i % 3 == 0 ? GLOSS : PINK, left));
             m.ribbon(RIBBON, false, 0, 0.5f);
         }
         pool(m, at - 0.6f, foot, 0, 1.7f * g, t, 5, left);
@@ -577,6 +584,15 @@ final class BloodSpells extends MagicArt {
             arc(a, R2 * (1.02f + 0.35f * age), 1.5f + 1.2f * f); blob(m, kx, ky - 1.5f * age * age + 0.5f * age, kz, 0.3f, cos(a) - 2 * age, sin(a), 0.2f * (1 - age), 1.6f, t, i, 5, 1);
         }
         splash(m, 1.5f, -0.35f, 0.15f, 1, 0, 0, 0.8f, 0.45f, t / 7, 8, 3, 1);
+        if (sw > 0.04f && left > 0.04f) {                                                          // where it reaps
+            int q = m.some(24, 12); float R3 = L * (0.8f + 0.2f * ease(t / 8)), to = 1.5f - 3.0f * sw;
+            for (int k = 0; k <= 3; k++) for (int i = 0; i <= q; i++) {
+                float f = i / (float) q, a = mix(1.5f, to, f), o = k == 0 ? R3 - 0.2f - 0.9f * f : k == 1 ? R3 - 0.2f - 0.4f * f : k == 2 ? R3 : R3 + 0.2f, h = k == 2 ? 0.45f * f * (1 - gone) : k == 1 ? 0.2f * f : 0;
+                m.node(cos(a) * o, -1.38f + h, sin(a) * o, 0.4f, 0.4f, alpha(k == 0 ? DEEP : k == 1 ? RED : k == 2 ? (i % 4 == 0 ? PINK : RIM) : DEEP, left * clamp(f * 2.5f + 0.15f)));
+            }
+            m.net(MOON, false, q + 1);
+            for (int i = 2; i < q; i += 3) { float f = i / (float) q, a = mix(1.5f, to, f); needle(m, cos(a) * R3, -1.38f + 0.4f * f, sin(a) * R3, cos(a) * 0.8f * f, 0.55f * f * (1 - gone), sin(a) * 0.8f * f, 0.17f * f, i, left); }
+        }
     }
 
     // ------------------------------------------------------------------ Blood Frenzy (round him for twelve seconds)
@@ -618,9 +634,9 @@ final class BloodSpells extends MagicArt {
                 float born = wave * 10 + 1.5f * rnd(k, wave), age = t - born, g = ease(age / 3.5f) * (1 - smooth((age - 9) / 5)) * left; if (age <= 0 || g <= 0.03f || born > dur - 10) continue;
                 float a = TAU * k / n + wave * 2.1f, o = r * (0.2f + 0.68f * ((k + wave * 3) % n + 0.5f) / n), x = cos(a) * o, z = sin(a) * o, h = (2.9f + 1.4f * rnd(k, wave + 3)) * g, lean = a + (rnd(k, wave + 5) - 0.5f) * 3 + PI * 0.5f, lx = cos(lean), lz = sin(lean);
                 int c = 11;
-                for (int i = 0; i < c; i++) { float f = i / (c - 1f), bend = f * 3.6f * g, out = 0.55f * (1 - cos(bend)) + 0.18f * sin(f * 6) * (1 - f); X[i] = x + lx * out; Z[i] = z + lz * out; Y[i] = h * sin(Math.min(bend, 2.2f) * 0.71f) - (bend > 2.2f ? (bend - 2.2f) * 0.35f * h : 0); W[i] = 0.3f * (1 - f) * (0.4f + 0.6f * g) + 0.012f; }
+                for (int i = 0; i < c; i++) { float f = i / (c - 1f), bend = f * 3.6f * g, out = 0.55f * (1 - cos(bend)) + 0.18f * sin(f * 6) * (1 - f); X[i] = x + lx * out; Z[i] = z + lz * out; Y[i] = h * sin(Math.min(bend, 2.2f) * 0.71f) - (bend > 2.2f ? (bend - 2.2f) * 0.35f * h : 0); W[i] = 0.48f * (1 - f) * (0.4f + 0.6f * g) + 0.012f; }
                 tube(m, c, 5, left);
-                for (int i = 2; i < 9; i += 3) { float s = i % 2 == 0 ? 1 : -1; needle(m, X[i], Y[i], Z[i], -lz * s * 0.55f * g, 0.3f * g, lx * s * 0.55f * g, 0.09f, i, left); }
+                for (int i = 2; i < 9; i += 3) { float s = i % 2 == 0 ? 1 : -1; needle(m, X[i], Y[i], Z[i], -lz * s * 0.9f * g, 0.45f * g, lx * s * 0.9f * g, 0.17f, i, left); }
                 splash(m, x, 0.05f, z, 0, 1, 0, 0.7f, 0.55f, age / 9, 6, k, left);
             }
         }

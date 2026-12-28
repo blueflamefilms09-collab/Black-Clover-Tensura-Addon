@@ -15,7 +15,7 @@
 - hypnotic_gaze, dazzle_sweep, silencing_gaze, watchful_circle are the mod's own; other spells without a wiki entry were drawn from the mod's description and code.
 
 ## Not happy with
-- From behind the caster: mark_of_sight's flying brand and eye_strike's flying head are mostly behind him; only the frame shows round him.
-- keen_sight: after the opening flourish the 30 second part is only two small glints (on purpose, so the view stays clear).
+- From behind the caster: eye_strike's flying head is mostly behind him; only the frame shows round him.
+- keen_sight: after the opening flourish two small eyes stay over the shoulders (not drawn in first person).
 - all_seeing_eye zone: close to the caster the ground rings read as flat stripes.
 - Seen only in the offline film tool, not in the game.

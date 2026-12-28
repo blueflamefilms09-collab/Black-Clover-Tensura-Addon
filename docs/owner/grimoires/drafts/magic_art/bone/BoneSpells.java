@@ -133,7 +133,7 @@ final class BoneSpells extends MagicArt {
     // ------------------------------------------------------------------ the spells
     /** Bone Bullets: a wide crown of teeth opens before him; five great spinning fragments leave its rim one after another and close in on the mark, each on a corkscrew. */
     private static void bullets(MagicMesh m, float t, float dur, float len) {
-        float open = ease(t / 3) * (1 - smooth((t - 10) / 4));
+        float open = ease(t / 3) * (1 - smooth((t - 14) / 7));
         if (open > 0.03f) {
             m.sign(SOFT, false, 1.7f, 0, 0, 1, 0, 0, 0.8f * open, 0, alpha(DARK, 0.4f));
             for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = i * TAU / n + t * 0.12f, c = cos(a), s = sin(a), r = 1.0f + 0.8f * open; put(m, POINT, 1.8f, c * r, s * r, 0.45f, c, s, open * 1.25f / 21, a, -99); }
@@ -141,16 +141,17 @@ final class BoneSpells extends MagicArt {
         }
         for (int k = 0; k < 5; k++) {
             float u = t - 1 - 2 * k; if (u < 0) continue;
-            float x = 1.8f + 2.6f * u, a = k * TAU / 5 + 0.9f, q = mix(1.9f, 1.0f, clamp(x / len)), y = cos(a) * q * 0.8f, z = sin(a) * q, late = Math.max(0, x - len) / 16;
+            float x = 1.8f + 2.6f * u, a = k * TAU / 5 + 0.9f, q = mix(2.3f, 1.8f, clamp(x / len)), y = cos(a) * q * 0.8f, z = sin(a) * q, late = Math.max(0, x - len) / 34;
             if (late >= 1) continue;
-            if (x >= len) { chips(m, len, y, z, 2.0f, late * 1.4f, 8, k); m.light(len, y, z, 1.1f, BONE, clamp(1 - late * 3)); x = len; }
-            else put(m, DRILL, x, y, z, 1, 0, 0, (2.8f + 1.4f * x / len) / 27, u * 1.5f + k, -99);
-            float back = Math.max(1.6f, 1.8f + 2.6f * u - 7); if (x - back < 0.4f) continue;
+            float head = x;
+            if (x >= len) { chips(m, len, y, z, 2.6f, late * 2.5f, 8, k); m.light(len, y, z, 1.4f, BONE, clamp(1 - late * 6)); x = len; }
+            else put(m, DRILL, x, y, z, 1, 0, 0, (3.8f + 2.0f * x / len) / 27, u * 1.5f + k, -99);
+            float back = Math.max(1.6f, head - 15); if (x - back < 0.4f) continue;
             for (int o = 0; o < 2; o++) {
-                for (int i = 0; i <= 12; i++) { float f = i / 12f, xx = mix(back, x - 0.8f, f), g = xx * 2.2f - t * 1.1f + o * PI + k, qq = mix(1.9f, 1.0f, clamp(xx / len)); m.point(xx, cos(a) * qq * 0.8f + cos(g) * 0.5f, sin(a) * qq + sin(g) * 0.5f, (0.2f + 0.12f * xx / len) * f, alpha(o == 0 ? BONE : SHADE, (0.3f + 0.7f * f) * (1 - late))); }
+                for (int i = 0; i <= 12; i++) { float f = i / 12f, xx = mix(back, x - 0.8f, f), g = xx * 2.2f - t * 1.1f + o * PI + k, qq = mix(2.3f, 1.8f, clamp(xx / len)); m.point(xx, cos(a) * qq * 0.8f + cos(g) * 0.5f, sin(a) * qq + sin(g) * 0.5f, (0.3f + 0.18f * xx / len) * f, alpha(o == 0 ? BONE : SHADE, (0.3f + 0.7f * f) * (1 - late))); }
                 m.ribbon(RIBBON, false, 0, 0.5f);
             }
-            float qb = mix(1.9f, 1.0f, clamp(back / len)); m.streak(SOFT, true, back, cos(a) * qb * 0.8f, sin(a) * qb, x - back, y - cos(a) * qb * 0.8f, z - sin(a) * qb, 0.35f, alpha(PALE, 0), alpha(PALE, 0.55f * (1 - late)));
+            float qb = mix(2.3f, 1.8f, clamp(back / len)); m.streak(SOFT, true, back, cos(a) * qb * 0.8f, sin(a) * qb, x - back, y - cos(a) * qb * 0.8f, z - sin(a) * qb, 0.35f, alpha(PALE, 0), alpha(PALE, 0.55f * (1 - late)));
         }
     }
 
@@ -192,20 +193,20 @@ final class BoneSpells extends MagicArt {
 
     /** Eternal Fangs: three waves of long jointed bones burst out of the body in every direction, the same ways the server throws them, with a hail of splinters. */
     private static void fangs(MagicMesh m, float t, float dur, float r) {
-        int n = m.some(18, 12); float keep = out(t, dur, 8);
+        int n = m.some(15, 11); float keep = out(t, dur, 8);
         for (int k = 0; k < n; k++) {
             int i = k * 24 / n; float born = (k * 3 / n) * 6, u = t - born; if (u < 0) continue;
             float tt = (i + 0.5f) / 24, dy = 0.04f + 0.8f * tt, flat = (float) Math.sqrt(1 - dy * dy), a = i * 2.399963f, dx = cos(a) * flat, dz = sin(a) * flat;
-            float l = r * (0.7f + 0.3f * ((i * 7) % 5) / 4f), g = ease(u / 4.5f) * (1 - 0.75f * smooth((u - 15) / 8)) * keep, up = dy * 0.75f, high = 1.6f + 1.4f * rnd(i, 4), side = (rnd(i, 5) - 0.5f) * 0.18f * l;
-            reach(m, dx * 0.35f, 1.0f, dz * 0.35f, dx * l, Math.max(0.1f, 1 + up * l * 0.55f), dz * l, -dz * side, high * (1 - dy), dx * side, g, i);
+            float l = r * (0.7f + 0.3f * ((i * 7) % 5) / 4f), g = ease(u / 4.5f) * (1 - 0.75f * smooth((u - 15) / 8)) * keep, low = dx < -0.3f ? 0.3f : dx < 0.3f ? 0.85f : 1.4f, high = 0.7f + 1.1f * rnd(i, 4), side = (rnd(i, 5) - 0.5f) * 0.18f * l;
+            reach(m, dx * 1.4f, 0.35f, dz * 1.4f, dx * l, 0.15f + 2.4f * dy * low, dz * l, -dz * side, high * low, dx * side, g, i);
         }
         for (int w = 0; w < 3; w++) {
             float u = t - w * 6; if (u < 0 || u > 11) continue;
             float e = u / 11;
-            for (int i = 0, c = m.some(10, 5); i < c; i++) { float a = i * 2.39996f + w * 2, dy = 0.06f + 0.5f * rnd(i, w), d = 0.6f + r * ease(e) * (0.6f + 0.4f * rnd(i, w + 9)), l = 0.9f * (1 - e * e); point3(m, cos(a) * d, 1 + dy * d * 0.55f, sin(a) * d, cos(a) * l, dy * l * 0.55f, sin(a) * l, 0.12f * (1 - e), 0.1f, 0.3f, 1, 4, a, SHADE, BONE, 1); }
+            for (int i = 0, c = m.some(10, 5); i < c; i++) { float a = i * 2.39996f + w * 2, dy = 0.06f + 0.5f * rnd(i, w), d = 0.6f + r * ease(e) * (0.6f + 0.4f * rnd(i, w + 9)), l = 0.9f * (1 - e * e); point3(m, cos(a) * d, 0.6f + dy * d * 0.2f, sin(a) * d, cos(a) * l, dy * l * 0.2f, sin(a) * l, 0.12f * (1 - e), 0.1f, 0.3f, 1, 4, a, SHADE, BONE, 1); }
             m.wave(0, 0.08f, 0, 0, 1, 0, r, e, alpha(BONE, 0.75f));
             for (int i = 0, c = m.some(6, 4); i < c; i++) { float a = i * TAU / c + w * 0.55f, q = r * (0.35f + 0.27f * w), x = cos(a) * q, z = sin(a) * q, gi = ease((u - 1) / 3) * (1 - smooth((u - 7) / 4)); erupt(m, SPIKE, 34, x, 0, z, cos(a) * 0.5f, 1, sin(a) * 0.5f, 1.6f + 0.5f * w, gi, a); }
-            m.light(0, 1, 0, 1.6f, BONE, 0.8f * clamp(1 - u / 4));
+            m.light(0, 0.3f, 0, 1.6f, BONE, 0.8f * clamp(1 - u / 4));
         }
         m.sign(CRACK, false, 0, 0.03f, 0, 0, 1, 0, 3.2f * ease(t / 4), 0.7f, alpha(DIRT, keep));
     }
@@ -222,14 +223,14 @@ final class BoneSpells extends MagicArt {
         dig(m, len, y0, 0, 2.6f, t, 3, 9, end);
         if (g < 0.02f) return;
         float back = len + 0.85f;
-        for (int i = 0; i < 6; i++) put2(m, VERT, back, y0 + 0.2f + 0.48f * i * g, 0, -PI / 2, 0, (0.068f - 0.003f * i) * g, -99);
+        for (int i = 0; i < 6; i++) put2(m, VERT, back, y0 + 0.2f + 0.6f * i * g, 0, -PI / 2, 0, (0.086f - 0.003f * i) * g, -99);
         for (int i = 0; i < 4; i++) for (int s = -1; s <= 1; s += 2) {
-            float y = y0 + 0.75f + 0.62f * i, gi = ease((t - 3 - i) / 7) * end, swing = (1 - clamp(shut)) * 0.85f * s;
+            float y = y0 + 0.8f + 0.8f * i, gi = ease((t - 3 - i) / 7) * end, swing = (1 - clamp(shut)) * 0.85f * s;
             PaintFigure.rest(); PaintFigure.bend(0, 0, 0, -s * PI / 2);
-            RIB.draw(m, back, y, s * 0.16f, (0.068f - 0.005f * i) * gi, -PI / 2 - swing, 0.38f, -99, 99, 0.04f, 0xFFFFFFFF);
+            RIB.draw(m, back, y, s * 0.45f, (0.092f - 0.006f * i) * gi, -PI / 2 - swing, 0.38f, -99, 99, 0.04f, 0xFFFFFFFF);
         }
-        for (int s = -1; s <= 1; s += 2) erupt(m, FORK, 34, len - 0.1f, y0, s * 2.1f, -0.1f, 1, s * 0.22f, 3.4f, g, s * 1.3f);
-        float sk = ease((t - 9) / 5) * end; put2(m, SKULL, back - 0.15f, y0 + 3.6f + 0.05f * sin(t * 0.2f), 0, -PI / 2, 0.22f, 0.052f * sk, -99);
+        for (int s = -1; s <= 1; s += 2) erupt(m, FORK, 34, len - 0.1f, y0, s * 2.9f, -0.1f, 1, s * 0.3f, 4.4f, g, s * 1.3f);
+        float sk = ease((t - 9) / 5) * end; put2(m, SKULL, back - 0.15f, y0 + 4.5f + 0.05f * sin(t * 0.2f), 0, -PI / 2, 0.22f, 0.07f * sk, -99);
         for (int i = 0, n = m.some(8, 5); i < n; i++) { float a = i * TAU / n + 0.4f, c = cos(a), s = sin(a); erupt(m, POINT, 21, len + c * 1.8f, y0, s * 1.8f, -c * 0.25f, 1, -s * 0.25f, 0.9f + 0.4f * rnd(i, 2), ease((t - 5 - i * 0.3f) / 4) * end, a); }
         float snap = span(t, 11, 12, 13, 22); if (snap > 0.02f) { m.wave(len, y0 + 0.1f, 0, 0, 1, 0, 3.4f, (t - 11) / 11, alpha(BONE, snap)); chips(m, len - 0.6f, 0.4f, 0, 2.4f, (t - 11) / 11, 10, 5); }
         if (t > dur - 9) chips(m, len, 0.4f, 0, 2.6f, (t - dur + 9) / 9, 14, 8);
@@ -334,11 +335,11 @@ final class BoneSpells extends MagicArt {
     private static void sprouts(MagicMesh m, float t, float dur, float r) {
         float end = out(t, dur, 6);
         for (int i = 0; i < 5; i++) {
-            float x = mix(1.3f, r - 0.2f, i / 4f), z = (i % 2 == 0 ? -0.55f : 0.55f), u = t - i * 0.8f; if (u < 0) continue;
-            float g = ease(u / 3.5f) * (1 - smooth((u - 14) / 7)) * end, tall = 2.2f + 0.5f * i, hop = 1 + 0.12f * span(u, 2, 4, 4, 7);
+            float x = mix(1.3f, r - 0.2f, i / 4f), z = (i % 2 == 0 ? -0.8f : 0.8f), u = t - i * 0.8f; if (u < 0) continue;
+            float g = ease(u / 3.5f) * (1 - smooth((u - 14) / 7)) * end, tall = 3.0f + 0.65f * i, hop = 1 + 0.12f * span(u, 2, 4, 4, 7);
             dig(m, x, 0, z, 1.3f, t, i * 0.8f, i + 5, end);
             erupt(m, FORK, 34, x, 0, z, 0.22f, 1, z * 0.45f, tall * hop, g, 0.3f + i * 1.9f);
-            for (int s = -1; s <= 1; s += 2) erupt(m, SPIKE, 34, x + 0.15f * s, 0, z + 0.7f * s, 0.3f, 1, 1.0f * s, 1.8f + 0.4f * rnd(i, s + 2), g, i + s);
+            for (int s = -1; s <= 1; s += 2) erupt(m, SPIKE, 34, x + 0.15f * s, 0, z + 0.7f * s, 0.3f, 1, 1.3f * s, 2.3f + 0.4f * rnd(i, s + 2), g, i + s);
             float e = u / 9; if (e < 1) for (int q = 0, n = m.some(4, 2); q < n; q++) { float a = q * 2.3f + i, px = x + 0.9f * cos(a), pz = z + 1.1f * sin(a); m.streak(SPARK, true, px, 0.4f + e * 4, pz, 0, 1.8f * (1 - e), 0, 0.11f, alpha(WHITE, 0), alpha(WHITE, 1 - e)); }
         }
         dust(m, r * 0.55f, 0.15f, 0, r * 0.45f, (t - 1) / 13, 6, t);
@@ -369,10 +370,10 @@ final class BoneSpells extends MagicArt {
         if (far <= x1) { put(m, POINT, mix(x0, x1, f), mix(y0, y1, f), mix(z0, z1, f), 1, 0.1f, 0, 0.085f, t, -99); return; }
         put2(m, VERT, x1, y1, z1, PI / 2, 0, 0.07f * end, -99);
         for (int k = 0; k < 4; k++) {
-            float off = (k - 1.5f) * 0.12f, ex = len, ey = Math.abs(off) * 8 + (k % 2 == 0 ? 2.4f : 0.2f), ez = off * len * 1.3f, px = x1, py = y1, pz = z1;
-            int pieces = m.some(5, 3);
+            float off = (k - 1.5f) * 0.12f, ex = len, ey = Math.abs(off) * 8 + (k % 2 == 0 ? 2.4f : 0.2f), ez = off * len * 1.6f, px = x1, py = y1, pz = z1;
+            int pieces = m.some(4, 3);
             for (int i = 1; i <= pieces; i++) {
-                float u = i / (float) pieces, kink = i == pieces ? 0 : (i % 2 == 0 ? 0.5f : -0.5f) * (k % 2 == 0 ? 1 : -1), x = mix(x1, ex, u), y = mix(y1, ey, ease(u)) + kink * 0.5f, z = mix(z1, ez, ease(u)) + kink;
+                float u = i / (float) pieces, kink = i == pieces ? 0 : (i % 2 == 0 ? 0.5f : -0.5f) * (k % 2 == 0 ? 1 : -1), x = mix(x1, ex, u), y = mix(y1, ey, ease(u)) + kink * 0.8f, z = mix(z1, ez, ease(Math.min(1, u * 1.7f))) + kink;
                 float g = clamp((far - px) / Math.max(0.1f, x - px)); if (g <= 0) break;
                 float qx = mix(px, x, g), qy = mix(py, y, g), qz = mix(pz, z, g);
                 boolean tip = i == pieces || g < 1;
@@ -412,7 +413,7 @@ final class BoneSpells extends MagicArt {
     private static void extending(MagicMesh m, float t, float dur, float len) {
         float out_ = ease(t / 4.5f) * (1 - smooth((t - dur + 7) / 6)), x0 = 1.6f, y0 = -0.6f, z0 = 1.0f, tip = x0 + (len - x0) * out_;
         m.wave(1.8f, -0.5f, 0.55f, 1, 0, 0, 2.0f, t / 7, alpha(BONE, 0.95f));
-        for (int i = 0, n = m.some(6, 4); i < n; i++) { float a = i * TAU / n + 0.4f; put(m, POINT, x0 + 0.3f, y0 + 0.25f * cos(a), z0 + 0.25f * sin(a), 0.55f, cos(a), sin(a), ease(t / 2) * out(t, dur, 4) * 0.95f / 21, i, -99); }
+        for (int i = 0, n = m.some(7, 5); i < n; i++) { float a = i * TAU / n + 0.4f; put(m, POINT, x0 + 0.3f, y0 + 0.4f * cos(a), z0 + 0.4f * sin(a), 0.35f, cos(a), sin(a), ease(t / 2) * out(t, dur, 4) * 1.9f / 21, i, -99); }
         if (tip - x0 < 0.2f) return;
         float each = 2.6f;
         for (int i = 0; x0 + i * each < tip - 0.9f && i < 8; i++) {
@@ -420,7 +421,7 @@ final class BoneSpells extends MagicArt {
             put(m, LONG, a, ya, za, b - a, yb - ya, zb - za, (b - a) / 27, i * 0.7f, -99);
             if (i == 0) continue;
             float hit = (a - x0) / (len - x0) * 2.2f, pop = ease((t - hit) / 3), e = clamp((t - hit) / 8);
-            for (int s = -1; s <= 1; s += 2) put(m, POINT, a, ya, za, 0.35f, s * (i % 2 == 0 ? 0.8f : 0.2f), s * (i % 2 == 0 ? 0.5f : 1), (i % 2 == 0 ? 1.9f : 2.4f) * pop * out_ / 21, i, -99);
+            for (int s = -1; s <= 1; s += 2) put(m, i % 2 == 0 ? FORK : POINT, a, ya, za, 0.3f, i % 2 == 0 ? 0.75f : 0.1f * s, s, (2.2f + 0.45f * i) * pop * out_ / (i % 2 == 0 ? 34 : 21), i, -99);
             if (e < 1) m.wave(a, ya, za, 1, 0, 0, 1.25f, e, alpha(WHITE, 0.9f));
         }
         float f = (tip - x0) / (len - x0);

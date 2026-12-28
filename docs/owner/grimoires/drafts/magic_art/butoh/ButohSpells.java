@@ -221,16 +221,25 @@ final class ButohSpells extends MagicArt {
     private void mirrorStep(MagicMesh m, float t, float dur, float len, float p) {
         float at = len - 1.5f, open = out(t / 3), left = 1 - smooth((t - dur + 5) / 5), hw = 2.3f * open, hh = 2.5f * open, cy = 0.8f, hit = dur * 0.35f;
         if (hw > 0.05f && left > 0.03f) {
-            for (int i = 0; i <= 8; i++) { float f = i / 8f * 2 - 1; for (int k = 0; k <= 6; k++) { float g = k / 3f - 1, q = (float) Math.sqrt(f * f + g * g), wave = 0.09f * sin(q * 9 - t * 0.9f) * clamp((t - hit) / 3);
-                    m.node(at + wave, cy + f * hh, g * hw, 0.5f, 0.5f, alpha(blend(blend(PALE, BLUE, clamp(q)), WHITE, clamp(1 - Math.abs(f * 0.8f + g - 0.3f * sin(t * 0.3f)) * 4)), left * 0.62f)); } }
+            float sx = 0.45f, sz = 0.89f;                                          // turned a little, so the glass shows from behind and from the side
+            for (int i = 0; i <= 10; i++) { float f = i / 10f * 2 - 1, narrow = f > 0.3f ? (float) Math.sqrt(Math.max(0.02f, 1 - (f - 0.3f) * (f - 0.3f) / 0.49f)) : 1;
+                for (int k = 0; k <= 6; k++) { float g = (k / 3f - 1) * narrow, q = (float) Math.sqrt(f * f + g * g), wave = 0.09f * sin(q * 9 - t * 0.9f) * clamp((t - hit) / 3);
+                    int facet = (i + k) % 2 == 0 ? blend(PALE, AQUA, clamp(q)) : (k % 3 == 0 ? DEEP : BLUE);
+                    m.node(at + sx * g * hw + wave, cy + f * hh, sz * g * hw, 0.5f, 0.5f, alpha(blend(facet, WHITE, clamp(1 - Math.abs(f * 0.8f + g - 0.3f * sin(t * 0.3f)) * 3)), left * 0.8f)); } }
             m.net(SOFT, false, 7);
-            for (int k = 0; k < 4; k++) {                                          // the frame of white water
-                float y0 = k == 0 || k == 1 ? -1 : 1, z0 = k == 0 || k == 3 ? -1 : 1, y1 = k == 0 || k == 3 ? -1 : 1, z1 = k == 0 || k == 1 ? 1 : -1;
-                if (k == 1) { y0 = -1; z0 = 1; y1 = 1; z1 = 1; } if (k == 2) { y0 = 1; z0 = 1; y1 = 1; z1 = -1; } if (k == 3) { y0 = 1; z0 = -1; y1 = -1; z1 = -1; } if (k == 0) { y0 = -1; z0 = -1; y1 = -1; z1 = 1; }
-                m.streak(SOFT, false, at - 0.05f, cy + y0 * hh, z0 * hw, 0, (y1 - y0) * hh, (z1 - z0) * hw, 0.17f, alpha(AQUA, left), alpha(AQUA, left));
-                m.streak(SOFT, false, at - 0.08f, cy + y0 * hh, z0 * hw, 0, (y1 - y0) * hh, (z1 - z0) * hw, 0.06f, alpha(WHITE, left), alpha(WHITE, left));
-                box(m, at, cy + y0 * hh, z0 * hw, 0.2f, 0, 0, 0, 0.2f, 0, 0, 0, 0.2f, DEEP, PALE, left);
+            for (int i = 0; i < 2; i++) { float f = -0.25f + 0.6f * i, long_ = 0.55f - 0.2f * i; m.streak(SOFT, false, at - sx * hw * 0.6f - 0.06f, cy + f * hh, -sz * hw * 0.6f, sx * hw * long_, hh * long_ * 0.7f, sz * hw * long_, 0.12f - 0.04f * i, alpha(WHITE, 0), alpha(WHITE, left)); }
+            for (int i = 0; i < 16; i++) {                                         // the frame: sides, foot and the arch over it
+                float y0, g0, y1, g1;
+                if (i < 12) { float a0 = PI * i / 12f, a1 = PI * (i + 1) / 12f; g0 = cos(a0); y0 = 0.3f + 0.7f * sin(a0); g1 = cos(a1); y1 = 0.3f + 0.7f * sin(a1); }
+                else { g0 = i == 12 ? -1 : i == 13 ? 1 : i == 14 ? -1 : 0; y0 = i < 14 ? 0.3f : -1; g1 = i == 12 ? -1 : i == 13 ? 1 : i == 14 ? 0 : 1; y1 = -1; }
+                float px = at + sx * g0 * hw - 0.07f, py = cy + y0 * hh, pz = sz * g0 * hw, dx = sx * (g1 - g0) * hw, dy = (y1 - y0) * hh, dz = sz * (g1 - g0) * hw;
+                m.streak(SOFT, false, px, py, pz, dx, dy, dz, 0.27f, alpha(DEEP, left), alpha(DEEP, left));
+                m.streak(SOFT, false, px - 0.04f, py, pz, dx, dy, dz, 0.17f, alpha(AQUA, left), alpha(AQUA, left));
+                m.streak(SOFT, false, px - 0.08f, py, pz, dx, dy, dz, 0.055f, alpha(WHITE, left), alpha(WHITE, left));
             }
+            for (int i = 0; i < 5; i++) { float a0 = PI * i / 4f, g = cos(a0), y = 0.3f + 0.7f * sin(a0), dg = cos(a0), dy = sin(a0), l = (i == 2 ? 1.0f : 0.6f) * open;
+                point3(m, at + sx * g * hw, cy + y * hh, sz * g * hw, sx * dg * l, dy * l, sz * dg * l, 0.2f * open * left, 0.001f, 0.35f, 1, 4, i, DEEP, PALE, left); }
+            for (int i = -1; i < 2; i += 2) box(m, at + sx * i * hw, cy - hh, sz * i * hw, 0.24f, 0, 0, 0, 0.24f, 0, 0, 0, 0.24f, DEEP, PALE, left);
         }
         float go = smooth(t / hit), x = mix(0.6f, at - 0.35f, go), in = 1 - smooth((t - hit + 1.5f) / 3);
         if (in > 0.05f) { for (int i = 2; i >= 1; i--) dancer(m, x - i * 1.25f * clamp(go * 2), -1.5f, 0.95f, 0.058f, PI / 2, 1.3f + i * 0.5f, alpha(AQUA, in * (0.55f - 0.18f * i)), -99, 99); dancer(m, x, -1.5f, 0.95f * (1 - go * 0.9f), 0.058f, PI / 2, 1.3f, alpha(WHITE, in), -99, 99); }
@@ -247,13 +256,13 @@ final class ButohSpells extends MagicArt {
         float go = out(t / (dur * 0.34f)), back = smooth((t - dur * 0.56f) / (dur * 0.4f)), reach = len * go * (1 - back), left = 1 - smooth((t - dur + 3) / 3); if (reach < 0.4f && t > dur * 0.5f) return;
         int n = 34; float phase = t * 0.55f;
         for (int i = 0; i < n; i++) { float f = i / (n - 1f), x = 0.3f + reach * f, bend = sin(PI * clamp(f * 1.05f)), a = x * 1.15f - phase;
-            X[i] = x; Z[i] = 0.85f * (1 - f) + 2.3f * sin(a) * bend; Y[i] = -0.35f + 1.0f * sin(a * 0.7f + 1.5f) * bend + 0.35f * f; W[i] = (0.14f + 0.2f * sin(PI * clamp(f * 0.9f + 0.05f))) * clamp(f * 5 + 0.3f); A[i] = 0; B[i] = 1; C[i] = 0; }
-        for (int i = 0; i < n; i++) W[i] *= 1.45f;
+            X[i] = x; Z[i] = 2.4f * (float) Math.sqrt(1 - f) + 1.0f * sin(a) * bend; Y[i] = -0.4f + 1.15f * cos(a) * bend + 0.45f * f; W[i] = (0.14f + 0.2f * sin(PI * clamp(f * 0.9f + 0.05f))) * clamp(f * 5 + 0.3f); A[i] = 0; B[i] = 1; C[i] = 0; }
+        for (int i = 0; i < n; i++) W[i] *= 1.8f;
         silk(m, n, 0.05f + t * 0.02f, BLUE, left);
-        for (int i = 0; i < n; i++) W[i] *= 0.42f;
+        for (int i = 0; i < n; i++) W[i] *= 0.45f;
         FlowWet.dye(DEEP, AQUA, WHITE); FlowWet.rope(m, n, 6, left);
         for (int i = 2; i < n - 2; i += 4) box(m, X[i], Y[i], Z[i], 0.13f, 0, 0, 0, 0.13f, 0, 0, 0, 0.13f, 0xFF9A6410, GOLD, left);   // bangles along the arm
-        float dx = X[n - 1] - X[n - 4], dy = Y[n - 1] - Y[n - 4], dz = Z[n - 1] - Z[n - 4], size = 0.07f, bite = smooth((t - dur * 0.34f) / 3);
+        float dx = X[n - 1] - X[n - 4], dy = Y[n - 1] - Y[n - 4], dz = Z[n - 1] - Z[n - 4], size = 0.115f, bite = smooth((t - dur * 0.34f) / 3);
         float yaw = (float) Math.atan2(dx, dz), tip = PI / 2 - (float) Math.atan2(dy, Math.max(0.1f, len(dx, 0, dz)));
         PaintFigure.rest(); PaintFigure.bend(1, 0.75f - 0.35f * bite + 0.2f * sin(t), 0, 0); PaintFigure.bend(3, 0.7f, 0, 0); PaintFigure.bend(2, -0.9f + 0.4f * bite, 0, 0.5f);
         HAND.draw(m, X[n - 1], Y[n - 1], Z[n - 1], size, yaw, tip, -99, 99, 0.1f, alpha(WHITE, left));
@@ -297,7 +306,8 @@ final class ButohSpells extends MagicArt {
     /** Ebb Step, the place he left: a wet after-image of the dancer that runs away into its own puddle, with the shove going out round it. */
     private void afterTide(MagicMesh m, float t, float dur, float r) {
         float e = clamp(t / dur), gone = 1 - smooth((e - 0.45f) / 0.55f), sink = 1.3f * smooth((e - 0.35f) / 0.65f);
-        dancer(m, 0, -sink * 0.5f, 0, 0.072f, PI / 2, 2.3f, alpha(0xFF70E0FF, 0.82f * gone), sink * 0.55f, 99);
+        dancer(m, 0, -sink * 0.5f, 0, 0.105f, PI / 2, 1.3f, alpha(0xFF90F0FF, 0.95f * gone), sink * 0.55f, 99);
+        petals(m, 10, 1.7f * r, 1.7f * r, 0.38f * r, e, gone);
         pool(m, 0, 0.03f, 0, 1.6f * out(t / 4), DEEP, AQUA, gone);
         for (int i = 0; i < 3; i++) { float o = clamp(e * 1.9f - i * 0.22f); if (o > 0 && o < 1) ring(m, 0, 0.05f + i * 0.01f, 0, 2.8f * r * out(o), 0.2f, i == 1 ? AQUA : PALE, 1 - o); }
         if (t < 10) wall(m, 2.8f * r * out(t / 8), 0.75f * (1 - t / 10), 0.6f, 10, t * 0.1f, BLUE, PALE, 1 - smooth((t - 5) / 5));
@@ -344,6 +354,7 @@ final class ButohSpells extends MagicArt {
             for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = s * TAU / 6 + 3.9f * f + t * 0.14f, q = R * (1 - 0.86f * f); X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = 0.08f + 1.9f * sin(PI * f) * g * (s % 2 == 0 ? 1 : 0.55f); W[i] = 0.5f * sin(PI * clamp(0.1f + 0.8f * f)) * g; A[i] = cos(a) * 0.72f; B[i] = 0.7f; C[i] = sin(a) * 0.72f; }
             silk(m, n, s * 0.17f, s % 2 == 0 ? AQUA : BLUE, left * 0.95f);
         }
+        wall(m, R * 0.98f, 1.15f * g, 0.6f, 9, -t * 0.08f, BLUE, PALE, left * 0.85f);
         pool(m, 0, 0.09f, 0, 0.95f * g, 0xFF020A24, 0xFF0C3A9C, left);
         ring(m, 0, 0.1f, 0, 1.0f * g, 0.14f, PALE, left); ring(m, 0, 0.05f, 0, R, 0.2f, PALE, left);
         for (int i = 0; i < 2; i++) { float e = frac(t * 0.035f + i * 0.5f); ring(m, 0, 0.06f, 0, R * (1.05f - 0.9f * e), 0.11f, WHITE, left * sin(PI * e)); }   // the pull: rings that close in
@@ -482,8 +493,8 @@ final class ButohSpells extends MagicArt {
 
     /** Echo of the Dancer: an ink figure of him holds its pose where he stood, inside two brush circles, and lifts away in drops of ink. */
     private void echo(MagicMesh m, float t, float dur, float r) {
-        float e = clamp(t / dur), lift = smooth((e - 0.42f) / 0.58f), size = 0.084f;
-        if (lift < 0.98f) { dancer(m, 0, 0.04f, 0, size, PI / 2, 3.9f, alpha(0xFF2A3A68, 0.96f * (1 - 0.6f * lift)), -99, 2.35f * (1 - lift)); dancer(m, -0.5f * out(t / 8), 0.04f, 0.3f * out(t / 8), size, PI / 2, 3.4f, alpha(0xFF10182E, 0.5f * (1 - e)), -99, 2.35f * (1 - lift)); }
+        float e = clamp(t / dur), lift = smooth((e - 0.42f) / 0.58f), size = 0.105f;
+        if (lift < 0.98f) { dancer(m, 0, 0.04f, 0, size, PI / 2, 1.3f, alpha(0xFF7C98E8, 1 - 0.6f * lift), -99, 2.35f * (1 - lift)); dancer(m, -0.3f * out(t / 8), 0.04f, 1.9f * out(t / 8), size, PI / 2, 1.3f, alpha(0xFF26346C, 0.6f * (1 - e)), -99, 2.35f * (1 - lift)); }
         for (int k = 0; k < 2; k++) {                                             // two strokes of a brush, heavy where it lands, thin where it lifts
             float q = r * (k == 0 ? 0.82f : 1.3f), pen = out((t - k * 4) / 9), left = 1 - smooth((e - 0.6f) / 0.4f), a0 = k * 2.6f + 0.4f; int n = m.some(36, 18); if (pen < 0.03f) continue;
             for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = a0 + 5.7f * f * pen * (k == 0 ? 1 : -1), w = (k == 0 ? 0.3f : 0.2f) * (1 - 0.82f * f) * smooth(f * 14 + 0.2f) * (0.85f + 0.3f * rnd(i, k + 2)), c = cos(a), s = sin(a);
@@ -491,7 +502,7 @@ final class ButohSpells extends MagicArt {
             m.net(SOFT, false, 3);
         }
         for (int k = 0; k < 2; k++) { int n = m.some(30, 16); float pen = out((t - 1 - k * 2) / 10), left = 1 - smooth((e - 0.55f) / 0.45f); if (pen < 0.03f) continue;
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = k * PI + 1.2f + 6.0f * f * pen + t * 0.04f, q = r * (0.78f - 0.3f * f); X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = 0.1f + 3.7f * f * pen + 0.6f * lift; W[i] = 0.45f * sin(PI * clamp(0.06f + 0.9f * f)) * (1 - 0.5f * f) * (0.85f + 0.3f * rnd(i, k)); }
+            for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = k * PI + 1.2f + 6.0f * f * pen + t * 0.04f, q = r * (1.0f - 0.2f * f); X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = 0.1f + 3.7f * f * pen + 0.6f * lift; W[i] = 0.62f * sin(PI * clamp(0.06f + 0.9f * f)) * (1 - 0.5f * f) * (0.85f + 0.3f * rnd(i, k)); }
             for (int i = 0; i < n; i++) m.point(X[i], Y[i], Z[i], W[i] * 1.7f, alpha(INK, left)); m.ribbon(SOFT, false, 1, 0);
             for (int i = 0; i < n; i++) m.point(X[i], Y[i], Z[i], W[i] * 0.8f, alpha(0xFF05081A, left)); m.ribbon(SOFT, false, 1, 0); }
         for (int i = 0, c = m.some(28, 10); i < c; i++) { float born = dur * (0.1f + 0.55f * rnd(i, 1)), u = (t - born) / (dur * 0.4f); if (u <= 0 || u >= 1) continue; float a = i * 2.4f, q = 0.15f + 0.6f * rnd(i, 2) + 0.7f * u, x = cos(a) * q, z = sin(a) * q, y = 2.1f * rnd(i, 3) + 1.2f * u; m.streak(SOFT, false, x, y - 0.3f, z, 0, 0.3f, 0, 0.07f, alpha(INK, 0), alpha(INK, 1 - u)); m.sprite(SOFT, false, x, y, z, 0.14f * (1 - 0.5f * u), 0, alpha(i % 5 == 0 ? BLUE : INK, 1 - u * u)); }
@@ -531,9 +542,10 @@ final class ButohSpells extends MagicArt {
     /** Dance Strike arrives: three loops of silk draw a knot round the spot and snap open. */
     private void knot(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), shut = out(e * 3.5f), snap = smooth((e - 0.3f) / 0.45f), left = 1 - smooth((e - 0.55f) / 0.45f), r = p * (mix(3.0f, 1.6f, shut) + 1.3f * snap);
-        sweep(m, 0, 0.1f * p, 0, 1, 0, 0, 0, 0.34f, 0.94f, r, t * 0.45f, t * 0.45f + 5.2f, 0.62f * p, 0.45f, 0, BLUE, left);
-        sweep(m, 0, 0.1f * p, 0, 0.5f, 0.866f, 0, 0, 0, 1, r * 0.95f, 2 - t * 0.5f, 7.2f - t * 0.5f, 0.55f * p, 0, 0.35f, AQUA, left);
-        sweep(m, 0, 0.1f * p, 0, -0.5f, 0.866f, 0, 0.7f, 0.4f, 0.6f, r * 0.9f, 4 + t * 0.4f, 9.2f + t * 0.4f, 0.5f * p, 0, 0.7f, VIOLET, left);
+        sweep(m, 0, 0.1f * p, 0, 1, 0, 0, 0, 0.34f, 0.94f, r, t * 0.45f, t * 0.45f + 5.2f, 0.82f * p, 0.45f, 0, BLUE, left);
+        sweep(m, 0, 0.1f * p, 0, 0.5f, 0.866f, 0, 0, 0, 1, r * 0.95f, 2 - t * 0.5f, 7.2f - t * 0.5f, 0.72f * p, 0, 0.35f, AQUA, left);
+        sweep(m, 0, 0.1f * p, 0, -0.5f, 0.866f, 0, 0.7f, 0.4f, 0.6f, r * 0.9f, 4 + t * 0.4f, 9.2f + t * 0.4f, 0.65f * p, 0, 0.7f, VIOLET, left);
+        if (e > 0.2f) petals(m, 9, 1.5f * p, 2.3f * p, 0.42f * p, (e - 0.2f) / 0.8f, left);
         m.light(0, 0, 0, 1.8f * p, PALE, clamp(1 - e * 3));
         if (e > 0.25f) { splash(m, 0, 0, 0, 3.2f * p, 2.8f * p, (e - 0.25f) / 0.75f, 22, 1, 0.13f * p); ring(m, 0, -0.95f, 0, 2.5f * p * out((e - 0.25f) * 1.6f), 0.18f * p, PALE, left); m.wave(0, 0, 0, 1, 0, 0, 2.4f * p, clamp((e - 0.25f) * 1.6f), alpha(AQUA, 0.95f)); }
     }

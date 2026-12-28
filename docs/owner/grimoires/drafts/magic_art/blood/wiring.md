@@ -21,8 +21,8 @@
 
 ## Not happy with
 - puppet_bloodflow from behind: the hand reads, but small at 9 blocks; seen from the side it is high above the frame.
-- lifeblood_scythe: strong from behind, thin from the side (the swing is a leaning disc, seen nearly edge on there).
-- blood_surge: from the side the wave is a heavy red mass; the curl shows but with little inner detail.
-- hemorrhage: many thin strands, the weakest silhouette at long range.
-- blood_bullet hit: clear from the side, only a few heads wide from straight behind at 10 blocks.
+- blood_surge: from straight behind it is a wall with a crest and five claws, the curl only shows from the side; close by from the side it is a lot of red.
+- lifeblood_scythe: the upright swing is thin from the side; the low reaping arc carries that view.
+- blood_bullet hit: smaller from straight behind at 10 blocks than from the side.
+- blood_pact: the ring is as wide as the spell (5 blocks), so its lines still cross the lower corners from behind.
 - Seen only in the film pictures, not in the game.

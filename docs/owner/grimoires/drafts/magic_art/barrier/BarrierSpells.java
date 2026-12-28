@@ -66,6 +66,14 @@ final class BarrierSpells extends MagicArt {
         m.net(light ? SOFT : MOON, light, 7);
     }
 
+    /** A bright outline edged dark on both sides, so it never reads as a thin white line. */
+    private static void ringed(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float turn, float r, float thick, int col, float left) {
+        if (left < 0.04f) return;
+        frame(m, x, y, z, nx, ny, nz, turn, r + thick * 0.5f, thick * 0.5f, alpha(DEEP, left), false);      // the three bands do not overlap
+        frame(m, x, y, z, nx, ny, nz, turn, r, thick, alpha(col, left), false);
+        frame(m, x, y, z, nx, ny, nz, turn, r - thick, thick * 0.7f, alpha(FACE, left * 0.8f), false);
+    }
+
     /** A thick six-sided slab standing on y: top, sides, bright rim. */
     private static void slab(MagicMesh m, float x, float y, float z, float r, float high, float turn, int face, int edge, float left) {
         if (left < 0.04f || r < 0.05f) return;
@@ -105,7 +113,7 @@ final class BarrierSpells extends MagicArt {
 
     /** Barrier Strike: one heavy hexagon, two panes thick, spins in from his shoulder; its corners drag blades of light and it punches a row of hexagons out of the air behind it. */
     private void strike(MagicMesh m, float t, float dur, float len, float p) {
-        float x = Math.min(len, 1.6f + len * t / dur), left = 1 - smooth((t - dur + 3) / 3), r = 1.65f * p * (0.6f + 0.4f * ease(t / 3)), turn = t * 0.32f, off = 1 - smooth((x - 1.6f) / 14), y = 0.45f * off, z = 1.3f * off;
+        float x = Math.min(len, 1.6f + len * t / dur), left = 1 - smooth((t - dur + 3) / 3), r = 1.8f * p * (0.6f + 0.4f * ease(t / 3)), turn = t * 0.32f, off = 1 - smooth((x - 1.6f) / 14), y = 0.45f * off + 1.0f * sin(PI * clamp((x - 1.6f) / Math.max(1, len - 1.6f))), z = 1.3f * off;
         for (int k = 0; k < 6; k++) {
             float a = turn + k * TAU / 6, c = cos(a), s = sin(a), tail = Math.max(1.4f, x - 6f);
             trail(m, tail, y + s * r * 1.9f, z + c * r * 1.9f, x, y + s * r, z + c * r, 0.34f * p, alpha(k % 2 == 0 ? PINK : RIM, left));
@@ -113,12 +121,14 @@ final class BarrierSpells extends MagicArt {
         }
         for (int k = 0; k <= 6; k++) { float a = turn + (k % 6) * TAU / 6; m.node(x - 0.45f, y + sin(a) * r, z + cos(a) * r, 0.5f, 0.5f, alpha(DEEP, 0.9f * left)); m.node(x, y + sin(a) * r, z + cos(a) * r, 0.5f, 0.5f, alpha(FACE, 0.9f * left)); } m.net(SOFT, false, 2);
         cell(m, x - 0.45f, y, z, 1, 0, 0, turn, r, DEEP, FACE, left, 0); cell(m, x, y, z, 1, 0, 0, turn, r, FACE, EDGE, left, 0.9f); cell(m, x + 0.05f, y, z, 1, 0, 0, -turn, r * 0.5f, PINK, EDGE, left, 0.6f);
+        frame(m, x + 0.02f, y, z, 1, 0, 0, turn, r * 1.16f, r * 0.16f, alpha(DEEP, left), false);
         m.halo(x, y, z, 0.3f, r * 1.8f, alpha(PINK, 0.45f * left));
         for (int i = 0; i < 5; i++) {
             float at = 2.8f + i * len * 0.17f, e = (x - at) / (len * 0.55f);
-            if (e > 0 && e < 1) { float o = 1 - smooth((at - 1.6f) / 14); frame(m, at, 0.45f * o, 1.3f * o, 1, 0, 0, i * 0.5f + e * 2, r * (1.0f + 1.3f * ease(e)), 0.26f * (1 - e) + 0.03f, alpha(blend(EDGE, RIM, e * 1.6f), (1 - e * e) * left), false); }
+            if (e > 0 && e < 1) { float o = 1 - smooth((at - 1.6f) / 14); float ay = 0.45f * o + 1.0f * sin(PI * clamp((at - 1.6f) / Math.max(1, len - 1.6f)));
+                ringed(m, at, ay, 1.3f * o, 1, 0, 0, i * 0.5f + e * 2, r * (1.0f + 1.3f * ease(e)), 0.3f * (1 - e) + 0.05f, blend(EDGE, PINK, e * 1.6f), (1 - e * e) * left); }
         }
-        if (t < 6) { float e = t / 6; frame(m, 1.7f, 0, 0, 1, 0, 0, PI / 6, 1.3f + 1.3f * ease(e), 0.3f * (1 - e), alpha(EDGE, 1 - e * e), false); frame(m, 1.75f, 0, 0, 1, 0, 0, 0, 1.0f + 0.9f * ease(e), 0.45f * (1 - e), alpha(PINK, 1 - e), true); }
+        if (t < 6) { float e = t / 6; ringed(m, 1.7f, 0, 0, 1, 0, 0, PI / 6, 1.3f + 1.3f * ease(e), 0.3f * (1 - e), EDGE, 1 - e * e); frame(m, 1.75f, 0, 0, 1, 0, 0, 0, 1.0f + 0.9f * ease(e), 0.45f * (1 - e), alpha(PINK, 1 - e), true); }
     }
 
     /** Hex Shards: three little hexagons with swept wings and forked tails swoop wide like swallows and close on the foe. */
@@ -134,13 +144,13 @@ final class BarrierSpells extends MagicArt {
             float flap = sin(t * 1.3f + k * 2) * 0.6f;
             for (int side = -1; side <= 1; side += 2) {
                 for (int i = 0; i < 5; i++) {
-                    float f = i / 4f, out = side * (0.45f + 1.6f * f), back = 1.4f * f * f, up = flap * f;
-                    m.point(x - dx * back + sx * out, y - dy * back + up, z - dz * back + sz * out, 0.4f * (1 - f) + 0.02f, alpha(blend(RIM, EDGE, f), left));
+                    float f = i / 4f, out = side * (0.55f + 2.1f * f), back = 1.6f * f * f, up = flap * f;
+                    m.point(x - dx * back + sx * out, y - dy * back + up, z - dz * back + sz * out, 0.62f * (1 - f) + 0.03f, alpha(blend(FACE, EDGE, f), left));
                 }
                 m.blade(MOON, false, 1, 0, dx, dy, dz);
                 m.point(x - dx * 0.2f, y - dy * 0.2f, z - dz * 0.2f, 0.1f, alpha(EDGE, left)); m.point(x - dx * 1.3f + sx * side * 0.65f, y - dy * 1.8f, z - dz * 1.8f + sz * side * 0.65f, 0.01f, alpha(FACE, left)); m.ribbon(MOON, false, 1, 0);
             }
-            cell(m, x, y, z, dx, dy, dz, PI / 2, 0.68f, FACE, EDGE, left, 1f); m.halo(x, y, z, 0.3f, 1.3f, alpha(PINK, 0.6f * left));
+            cell(m, x, y, z, dx, dy, dz, PI / 2, 1.0f, FACE, EDGE, left, 1f); frame(m, x - dx * 0.05f, y - dy * 0.05f, z - dz * 0.05f, dx, dy, dz, PI / 2, 1.2f, 0.2f, alpha(DEEP, left), false); m.halo(x, y, z, 0.3f, 1.7f, alpha(PINK, 0.6f * left));
         }
         if (t < 6) { float e = t / 6; for (int k = 0; k < 3; k++) frame(m, 1.6f, k == 1 ? 1.1f : 0, (k - 1) * 1.4f, 1, 0, 0, t * 0.2f, 0.4f + 0.7f * ease(e), 0.2f * (1 - e), alpha(EDGE, 1 - e * e), false); }
     }
@@ -434,8 +444,9 @@ final class BarrierSpells extends MagicArt {
         float o = ease(e * 2.5f), fade = 1 - smooth((e - 0.45f) / 0.55f);
         float nx = m.eye(0), nz = m.eye(2), l = Math.max(1e-4f, len(nx, 0, nz)); nx /= l; nz /= l;
         cell(m, 0, 0.1f, 0, nx, 0, nz, PI / 2, 1.3f * p * (0.4f + 0.6f * o), FACE, EDGE, 1 - smooth((e - 0.3f) / 0.4f), 1f);
-        frame(m, 0, 0.1f, 0, nx, 0, nz, PI / 6 + t * 0.1f, 2.0f * p * ease(e * 1.8f), 0.4f * (1 - e), alpha(EDGE, fade), false);
-        frame(m, 0, 0.1f, 0, nx, 0, nz, -t * 0.08f, 2.6f * p * ease(e * 1.3f), 0.25f * (1 - e), alpha(PINK, fade), false);
+        ringed(m, 0, 0.1f, 0, nx, 0, nz, PI / 6 + t * 0.1f, 2.0f * p * ease(e * 1.8f), 0.45f * (1 - e), EDGE, fade);
+        ringed(m, 0, 0.1f, 0, nx, 0, nz, -t * 0.08f, 2.6f * p * ease(e * 1.3f), 0.3f * (1 - e), PINK, fade);
+        for (int k = 0; k < 6; k++) { float a = k * TAU / 6, h = p * (1.4f + 2.2f * ease(e * 2)); trail(m, -nz * cos(a) * p * 0.9f, 0.1f + sin(a) * p * 0.9f, nx * cos(a) * p * 0.9f, -nz * cos(a) * h, 0.1f + sin(a) * h, nx * cos(a) * h, 0.3f * p, alpha(k % 2 == 0 ? RIM : PINK, fade)); }
         for (int k = 0; k < 6; k++) {
             float a = k * TAU / 6 + PI / 6, q = p * (0.6f + 2.0f * o), x = -nz * cos(a) * q, z = nx * cos(a) * q, y = 0.1f + sin(a) * q - 1.2f * e * e;
             cell(m, x, y, z, nx + 0.5f * sin(t * 0.3f + k), 0.3f, nz, a + t * 0.25f, 0.55f * p * (1 - 0.5f * e), 0.55f * p * (1 - 0.5f * e), 3, FACE, EDGE, fade, 0);
@@ -523,6 +534,14 @@ final class BarrierSpells extends MagicArt {
             float at = dur * 0.3f + i * 1.6f, in = ease((t - at) / 5); if (t < at) continue;
             float a = i * TAU / 3 + PI / 6, q = 0.72f + 1.6f * (1 - in), y = i < 3 ? 0.12f : -0.55f, flash = clamp(1 - (t - at - 4) / 6);
             cell(m, cos(a) * q, y, sin(a) * q, cos(a), 0, sin(a), PI / 2, 0.36f, blend(FACE, WHITE, flash), EDGE, on, flash);
+        }
+        for (int i = 0; i < 6; i++) {
+            float a = i * TAU / 6 + t * 0.035f, up = ease((t - 2 - i) / 7), q = 2.2f - 0.9f * smooth((t - dur * 0.55f) / (dur * 0.4f)), h = 0.85f * up;
+            if (up <= 0) continue;
+            float c = cos(a), sn = sin(a);
+            h *= 0.82f;
+            cell(m, c * q, -0.98f + h, sn * q, c, 0, sn, PI / 2, 0.6f, h, 6, FACE, EDGE, on, 0.6f);
+            frame(m, c * q * 0.99f, -0.93f, sn * q * 0.99f, 0, 1, 0, a, 0.55f, 0.12f, alpha(PINK, on), false);
         }
         float k = clamp((t - 4) / (dur * 0.6f));
         if (t > 4 && k < 1) { float q = 6 * ease(k); ripple(m, 0, -0.93f, 0, 0, 1, 0, 6, k, PINK); for (int i = 0; i < 6; i++) { float a = i * TAU / 6; cell(m, cos(a) * q, -0.93f, sin(a) * q, 0, 1, 0, 0, 0.55f, FACE, EDGE, 1 - k, 0); } }

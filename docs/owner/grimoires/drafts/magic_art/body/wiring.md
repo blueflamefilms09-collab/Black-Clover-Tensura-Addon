@@ -25,8 +25,8 @@ Class `BodySpells` (package `com.newuniverse.nusmp.vfx.client.flow`), 16 pages. 
 ## Not happy with
 - Casts seen from straight behind are partly behind the caster; the rings carry them (Titan Strike's fist is small by the end of its flight).
 - Rapid Barrage's fists show their wrists from behind and read as blocks more than fists.
-- Tendon Sever's cast reads as a bow of cord from behind; the cut itself is only clear from the side.
+- Tendon Sever: the cut in flight is a single blade and is nearly edge-on from straight beside it.
 - Small hits (Rapid Barrage jab, Body Compression round) are still modest seen from 10 blocks.
-- Body Compression's flying cubes are plain flat-shaded boxes.
+- Body Compression's cubes (forming and hit) are plain flat-shaded boxes.
 - Several pages share the pushed-air ring; they are told apart by what stands in it.
 - Not seen in the game: first person, night, motion.

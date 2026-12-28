@@ -11,6 +11,15 @@ R['wrap'] = ramp('140E12 241A1E 362428 4A3034 644044')               # grip cord
 R['venom'] = ramp('0C3A0E 1C6A14 38A022 6CD43A B0F468 EEFFC0')
 R['red'] = ramp('3A0404 7A0A08 C01C10 F4442A FF9060 FFE0B0')
 
+_paint = L.paint
+def rusted(f, light):                                       # rust in patches and a bright worn edge on the iron
+    out = _paint(f, light)
+    if f['mat'] in ('iron', 'steel'):
+        h, w = light.shape; g = L.seed('rust', f['id']); n = L.noise(g, h, w, 4); r = (n > .72) & (g.random((h, w)) < .8); k = .55 + .7 * light
+        out[r] = np.clip(np.array((150, 74, 30), float) * k[r][:, None], 0, 255); deep = n > .82; out[deep] = np.clip(np.array((92, 40, 16), float) * k[deep][:, None], 0, 255)
+        if f['art'] == 'plate' and min(h, w) > 2: out[0, :] = np.clip(out[0, :] * 1.35 + 40, 0, 255); out[:, 0] = np.clip(out[:, 0] * 1.2 + 22, 0, 255)
+    return out
+L.paint = rusted
 def cube(b, x, y, z, w, h, d, mat, art='plate', rot=(0, 0, 0), at=None): box(b, x, y - h / 2, z, w, h, d, mat, rot=rot, at=at, art=art)      # y = middle
 def blade(b, rows, thick, mat='iron', edge='steel', z0=0):
     """a flat blade along +z from [(z, width, length)]: dark body, bright ground edges, a ridge"""

@@ -72,6 +72,19 @@ final class SandSpells extends MagicArt {
         for (int i = 0, n = m.some(8, 4); i < n; i++) { float a = i * TAU / n + 0.4f, q = s * (0.35f + 1.0f * g); dust(m, x, y + sin(a) * q * 0.7f, z + cos(a) * q, s * (0.55f + 0.5f * g), 0.8f * left, i + seed, t, ground); }
     }
 
+    /** A faceted thorn of packed sand, dark in its shaded faces so it stands out from the dust. */
+    private static void thorn(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, float turn, float left) {
+        if (half > 0.01f && left > 0.03f) FlowSolids.point3(m, x, y, z, dx, dy, dz, half, half * 0.55f, 0.28f, 0.8f, 4, turn, 0xFF4A2A08, 0xFFEDB452, left);
+    }
+
+    /** Where the spear strikes, spikes of packed sand stab up out of the ground, the middle one above a man's head. */
+    private static void spikes(MagicMesh m, float x, float ground, float z, float h, float s) {
+        float g = ease(h * 6) * (1 - smooth((h - 0.6f) / 0.4f));
+        if (h <= 0 || g < 0.03f) return;
+        for (int i = 0; i < 8; i++) { float a = i * TAU / 7 + 0.4f, q = i == 7 ? 0 : (0.7f + 0.5f * rnd(i, 3)) * s, high = (i == 7 ? 3.8f : 1.5f + 1.5f * rnd(i, 4)) * s * g, lean = i == 7 ? 0 : 0.45f;
+            thorn(m, x + cos(a) * q, ground, z + sin(a) * q, cos(a) * lean * high, high, sin(a) * lean * high, (i == 7 ? 0.5f : 0.34f) * s, a, 1); }
+    }
+
     /** A knot of a surface laid with the block texture of sand (the big face at the top left of the sheet), one block a cell; the colour shades it. */
     private static void sandNode(MagicMesh m, float x, float y, float z, int i, int j, int tint) { m.node(x, y, z, (8 - Math.abs(i % 16 - 8)) / 32f + 0.0001f, (8 - Math.abs(j % 16 - 8)) / 32f + 0.0001f, tint); }
 
@@ -95,13 +108,17 @@ final class SandSpells extends MagicArt {
     private static void spear(MagicMesh m, float t, float dur, float len, float p) {
         float arrive = 0.55f * dur, go = clamp((t - 1.5f) / (arrive - 1.5f)), h = clamp((t - arrive) / (dur - arrive)), x = mix(2.6f, len, go * (0.5f + 0.5f * go)), form = ease(t / 3f), s = 1.15f * p;
         if (h < 0.3f) {
+            float size = s / 14 * (0.4f + 0.6f * form), gone = 1 - h / 0.3f, mid = Math.max(1.6f + 31 * size, x - 36 * size), tip = mid + 36 * size;     // it never reaches back into the caster
             PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.55f);
-            SPEAR.draw(m, x - 2.3f * s, 0, 0, s / 16 * (0.4f + 0.6f * form), PI / 2, 0, -99, 99, 0.1f, alpha(WHITE, form * (1 - h / 0.3f)));
+            SPEAR.draw(m, mid, 0, 0, size, PI / 2, 0, -99, 99, 0.1f, alpha(0xFFE8B468, form * gone));
+            for (int i = 0; i < 4; i++) { float a = i * PI / 2 + PI / 4 + t * 0.55f, ca = cos(a) * form, sa = sin(a) * form;                        // four barbs that reach out past the body
+                thorn(m, tip - 2.0f * s, ca * 0.3f, sa * 0.3f, -2.4f * s, ca * 1.5f * s, sa * 1.5f * s, 0.36f * s * form, a, gone);
+                thorn(m, Math.max(2.4f, tip - 4.4f * s), ca * 0.2f, sa * 0.2f, -1.6f * s, ca * 0.9f * s, sa * 0.9f * s, 0.22f * s * form, a, gone); }
         }
         float back = Math.max(0, x - 16f), thin = 1 - smooth(h * 1.4f);
-        for (int c = 0, n = m.some(3, 2); c < n; c++) {                                                    // the coil round it and behind it
-            for (int i = 0; i < 26; i++) { float f = i / 25f, u = mix(back, Math.max(back, x - 3.4f * s), f), a = u * 1.15f - t * 0.55f + c * TAU / 3, q = p * (1.5f - 0.7f * f * f); X[i] = u; Y[i] = cos(a) * q; Z[i] = sin(a) * q; W[i] = p * (0.06f + 0.24f * sin(PI * clamp(0.05f + 0.9f * f))) * thin; }
-            stream(m, 26, SAND, PALE, thin, -t * 0.12f);
+        for (int c = 0, n = 2; c < n; c++) {                                                                  // the coil round it and behind it
+            for (int i = 0; i < 26; i++) { float f = i / 25f, u = mix(back, Math.max(back, x - 3.4f * s), f), a = u * 1.15f - t * 0.55f + c * PI, q = p * (1.9f - 0.7f * f * f); X[i] = u; Y[i] = cos(a) * q; Z[i] = sin(a) * q; W[i] = p * (0.04f + 0.16f * sin(PI * clamp(0.05f + 0.9f * f))) * thin; }
+            stream(m, 26, DARK, GOLD, thin, -t * 0.12f);
         }
         for (int i = 0; i < 8; i++) { float f = i / 7f; X[i] = mix(back, Math.max(back, x - 3.8f * s), f); Y[i] = 0; Z[i] = 0; W[i] = p * (0.1f + 0.45f * f) * thin; }
         stream(m, 8, DARK, GOLD, thin, -t * 0.2f);
@@ -114,7 +131,8 @@ final class SandSpells extends MagicArt {
             if (a > 0 && a < 1) shock(m, at, 0, 0, p * (0.6f + (2.0f + 0.35f * k) * ease(a)), p * (0.42f - 0.2f * a), 1 - smooth(a * 1.6f - 0.6f), t * 0.2f);
         }
         for (int i = 0, n = m.some(14, 6); i < n; i++) { float f = (i + 0.5f) / n, a = (t - arrive * f) / 9f; if (a <= 0 || a >= 1) continue; float an = i * 2.4f; cube(m, CUBE, mix(2.6f, len, f), sin(an) * (0.6f + a) * p - 1.2f * a * a, cos(an) * (0.7f + a) * p, 0.20f * p * (1 - a * 0.5f), i, i + a * 5, 1 - smooth(a * 2 - 1)); }
-        crash(m, len, 0, 0, h, t, 2.3f * p, -1.5f, 3);
+        crash(m, len, 0, 0, h, t, 1.3f * p, -1.5f, 3);
+        spikes(m, len, -1.5f, 0, h, 1.3f * p);
     }
 
     /** Sand Blast: one scouring shot gun of sand, a cone of thrown blocks, straight jets and rings that grow as they go. */
@@ -123,9 +141,16 @@ final class SandSpells extends MagicArt {
         for (int i = 0, n = m.some(14, 8); i < n; i++) {                                                   // jets that fan out into the cone
             float a = i * TAU / n + 0.2f, q = (i % 2 == 0 ? 3.3f : 1.9f) * s;
             for (int k = 0; k < 8; k++) { float f = k / 7f * go, u = smooth(t / (dur * 0.9f)) * 0.25f, g = u + f * (1 - u); X[k] = 1.3f + (len - 1.3f) * g; Y[k] = sin(a) * q * g * 0.75f - 0.2f * (1 - g); Z[k] = cos(a) * q * g; W[k] = (0.05f + 0.5f * g) * s * left; }
-            stream(m, 8, SAND, i % 3 == 0 ? PALE : GOLD, left, -t * 0.25f);
+            stream(m, 8, DARK, i % 3 == 0 ? GOLD : SAND, left, -t * 0.25f);
         }
         for (int k = 0; k < 3; k++) { float a = clamp((t - k * 2.2f) / (dur * 0.6f)), g = ease(a); if (a > 0 && a < 1) shock(m, 1.6f + (len - 1.6f) * g, 0, 0, s * (0.7f + 3.0f * g), s * (0.55f - 0.25f * a), 1 - smooth(a * 1.6f - 0.6f), t * (0.2f - 0.15f * k)); }
+        float flash = 1 - smooth((t - 4) / 6f);
+        if (flash > 0) for (int i = 0; i < 10; i++) { float a = i * TAU / 10 + 0.3f, long_ = (i % 2 == 0 ? 2.6f : 1.6f) * s * ease(t / 2.5f);          // the muzzle: a wheel of thorns round the caster
+            thorn(m, 1.6f, sin(a) * 0.4f, cos(a) * 0.4f, 1.9f * s * (0.6f + 0.6f * rnd(i, 8)), sin(a) * long_ * 0.8f, cos(a) * long_, 0.34f * s * flash, a, 1); }
+        for (int i = 0, n = m.some(24, 12); i < n; i++) {                                                  // the shot itself: heavy thorns of packed sand
+            float a = i * 2.4f + 1, q = sqrt((i + 0.5f) / n), far = go * (0.55f + 0.5f * rnd(i, 5)) + 0.1f * h, x = 1.6f + (len - 1.6f) * far, y = sin(a) * q * 3.0f * s * far * 0.75f - 0.8f * h * h, z = cos(a) * q * 3.0f * s * far, ox = len - 1.6f, oy = sin(a) * q * 2.2f * s, oz = cos(a) * q * 3.0f * s, l = sqrt(ox * ox + oy * oy + oz * oz), long_ = (0.8f + 0.8f * rnd(i, 6)) * s / l;
+            thorn(m, x - ox * long_, y - oy * long_, z - oz * long_, ox * long_, oy * long_, oz * long_, (0.13f + 0.12f * rnd(i, 7)) * s, i + t * 0.4f, left);
+        }
         for (int i = 0, n = m.some(34, 16); i < n; i++) {                                                  // the thrown blocks
             float a = i * 2.4f, q = sqrt((i + 0.5f) / n), far = go * (0.62f + 0.45f * rnd(i, 1)) + 0.12f * h, x = 1.4f + (len - 1.4f) * far, y = sin(a) * q * 3.2f * s * far * 0.75f - 1.1f * h * h, z = cos(a) * q * 3.2f * s * far;
             cube(m, i % 5 == 0 ? BLOCK : CUBE, x, Math.max(-1.3f, y), z, (0.16f + 0.34f * rnd(i, 2)) * s * (0.4f + 0.6f * go), i + t * 0.3f, i * 1.7f + t * 0.45f, left);
@@ -497,7 +522,7 @@ final class SandSpells extends MagicArt {
     // ------------------------------------------------------------------ bursts
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         switch (spell) {
-            case 0 -> crash(m, 0, 0, 0, t / dur, t, 1.7f * p, -1, 3);
+            case 0 -> { crash(m, 0, 0, 0, t / dur, t, 1.0f * p, -1, 3); spikes(m, 0, -1, 0, t / dur, 1.15f * p); }
             case 5 -> crash(m, 0, 0, 0, t / dur, t, 1.2f * p, -1, 11);
             case 10 -> mirage(m, t, dur, p);
             default -> { return false; }

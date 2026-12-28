@@ -212,21 +212,24 @@ final class DreamSpells extends MagicArt {
 
     /** Nightmare Seed: a stitched plum seed with one open eye tumbles out, dragging thorny black and pink vines of bad dream behind it. */
     private void seed(MagicMesh m, float t, float dur, float len) {
-        float x = 1.8f + (len - 1.8f) * clamp(t / dur), near = 1 - smooth((x - 2) / 5f), y = -0.2f * near, z = 1.7f * near, s = 0.12f * pop(t / 2.5f) * (1 - 0.35f * near) * (1 + 0.8f * clamp((x - 4) / 20f));
+        float x = 1.8f + (len - 1.8f) * clamp(t / dur), near = 1 - smooth((x - 2) / 5f), y = -0.2f * near, z = 1.7f * near, s = 0.21f * pop(t / 2.5f) * (1 - 0.4f * near) * (1 + 0.45f * clamp((x - 4) / 20f)), wide = s / 0.2f;
         PaintFigure.rest(); PaintFigure.bend(0, 0.2f * sin(t * 0.8f), 0, 0.35f * sin(t * 0.6f));
         put(m, SEED, x, y, z, s, FACE, 0);
+        m.halo(x, y, z, 1.2f, 2.8f * wide, alpha(HOT, 0.75f));                                             // a sick pink glow and two thorn hoops, so the dark pod reads against the sky
+        FlowSolids.hoop(m, x, y, z, 1, 0.25f * sin(t * 0.4f), 0, 2.1f * wide, 0.1f * wide, 0.1f * wide, t * 0.3f, 24, 0xFF3A0C50, HOT, 1);
+        for (int i = 0; i < 8; i++) { float a = i * TAU / 8 - t * 0.35f, q = 2.1f * wide; crystal(m, x, y + sin(a) * q, z + cos(a) * q, -0.4f, sin(a) * 0.8f * wide, cos(a) * 0.8f * wide, 0.22f * wide, a, 0xFF5A1470, 0xFFFF9AD8, 1); }
         for (int k = 0; k < 4; k++) {
             for (int i = 0; i <= 14; i++) {
-                float f = i / 14f, bx = Math.max(1.2f, x - 4.6f * (1 - f)), a = k * TAU / 4 + t * 0.45f - (1 - f) * 3.2f, r = 1.0f + 1.6f * sin(PI * f * 0.8f);
-                m.point(bx, y + sin(a) * r * f, z + cos(a) * r * f, 0.02f + 0.36f * f, k % 2 == 0 ? PLUM : 0xFF1C0828);
+                float f = i / 14f, bx = Math.max(1.2f, x - 4.6f * (1 - f)), a = k * TAU / 4 + t * 0.45f - (1 - f) * 3.2f, r = 1.2f + 2.0f * sin(PI * f * 0.8f);
+                m.point(bx, y + sin(a) * r * f, z + cos(a) * r * f, 0.02f + 0.52f * f, k % 2 == 0 ? HOT : 0xFF1C0828);
             }
             m.ribbon(RIBBON, false, 3, 0);
-            for (int i = 1; i < 4; i++) { float f = i / 4f + 0.08f, bx = Math.max(1.2f, x - 4.6f * (1 - f)), a = k * TAU / 4 + t * 0.45f - (1 - f) * 3.2f, r = 1.0f + 1.6f * sin(PI * f * 0.8f);
-                crystal(m, bx, y + sin(a) * r * f, z + cos(a) * r * f, -0.2f, sin(a) * 0.5f, cos(a) * 0.5f, 0.17f, a, 0xFF3A0C50, HOT, 1); }
+            for (int i = 1; i < 4; i++) { float f = i / 4f + 0.08f, bx = Math.max(1.2f, x - 4.6f * (1 - f)), a = k * TAU / 4 + t * 0.45f - (1 - f) * 3.2f, r = 1.2f + 2.0f * sin(PI * f * 0.8f);
+                crystal(m, bx, y + sin(a) * r * f, z + cos(a) * r * f, -0.3f, sin(a) * 0.8f, cos(a) * 0.8f, 0.27f, a, 0xFF3A0C50, HOT, 1); }
         }
-        for (int i = 1; i <= 7; i++) { float bx = x - i * 1.25f; if (bx < 1.6f) break; FlowSoft.puff(m, bx, y + 0.3f * sin(i * 2.6f + t * 0.3f), z + 0.35f * cos(i * 2.2f + t * 0.2f), 1.0f * (1 - i / 9f), 0xFF160620, 0xFF6A2C90, 0.9f * (1 - i / 9f), i, t); }
+        for (int i = 1; i <= 7; i++) { float bx = x - i * 1.25f; if (bx < 1.6f) break; FlowSoft.puff(m, bx, y + 0.3f * sin(i * 2.6f + t * 0.3f), z + 0.35f * cos(i * 2.2f + t * 0.2f), 1.3f * (1 - i / 9f), 0xFF160620, 0xFF6A2C90, 0.9f * (1 - i / 9f), i, t); }
         glint(m, x - 0.4f, y + 1.0f, z + 0.6f, 0.5f * pop(t / 3f), HOT);
-        float go = t / 6f; if (go < 1) { m.wave(1.6f, -0.2f, 0, 1, 0, 0, 2.3f, go, HOT); }
+        float go = t / 6f; if (go < 1) { m.wave(1.6f, -0.2f, 0, 1, 0, 0, 3.0f, go, HOT); sparks(m, 1.8f, -0.2f, 0, 2.8f, go, 18, 7, 0xFFFFC0E8, PLUM); }
     }
 
     // ------------------------------------------------------------------ zones
@@ -723,10 +726,10 @@ final class DreamSpells extends MagicArt {
     private void woolHit(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), k = Math.max(0.8f, p) * 1.25f, away = smooth((e - 0.65f) / 0.35f), up = clamp(t / 13f);
         PaintFigure.rest(); PaintFigure.bend(2, -0.9f, 0, 0); PaintFigure.bend(3, -0.9f, 0, 0); PaintFigure.bend(4, 0.9f, 0, 0); PaintFigure.bend(5, 0.9f, 0, 0);
-        put(m, SHEEP[1], -0.4f * up, 1.3f + 1.9f * sin(PI * up * 0.8f), 0.9f * up, 0.075f * k * (1 - smooth((t - 11) / 6f)), FACE, -up * TAU);
+        put(m, SHEEP[1], -0.4f * up, 1.6f + 2.4f * sin(PI * up * 0.8f), 0.9f * up, 0.11f * k * (1 - smooth((t - 11) / 6f)), FACE, -up * TAU);
         for (int i = 0, n = m.some(11, 6); i < n; i++) { float a = i * 2.39996f, u = way(i, n, 1), q = (float) Math.sqrt(Math.max(0, 1 - u * u)), d = 1.5f * k * ease(e * 2); FlowSoft.puff(m, cos(a) * q * d, 0.1f + Math.max(-0.5f, u * d * 0.7f), sin(a) * q * d, (0.55f + 0.4f * (1 - e)) * k, 0xFFB8A8E0, 0xFFFFFCFF, 1 - smooth((e - 0.35f) / 0.55f), i, t); }
-        for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + t * 0.45f; star(m, cos(a) * 1.5f * k, 1.2f + 0.15f * sin(a * 2), sin(a) * 1.5f * k, 0.036f * k * pop(t / 3f) * (1 - away), t, i); }
-        ring(m, 0, 1.2f, 0, 1.5f * k * ease(e * 3), 0.06f, BUTTER, t * 0.3f, 1 - away);
+        for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + t * 0.45f; star(m, cos(a) * 1.9f * k, 2.1f + 0.15f * sin(a * 2), sin(a) * 1.9f * k, 0.044f * k * pop(t / 3f) * (1 - away), t, i); }
+        ring(m, 0, 2.1f, 0, 1.9f * k * ease(e * 3), 0.09f, BUTTER, t * 0.3f, 1 - away);
         float boom = t / 9f; if (boom < 1) { m.wave(0, 0, 0, 1, 0, 0, 2.2f * k, boom, LILAC); m.wave(0, -0.9f, 0, 0, 1, 0, 2.0f * k, boom, WHITE); sparks(m, 0, 0.3f, 0, 2.3f * k, boom, 14, 2, WHITE, BUTTER); }
         zed(m, 0, 1.8f + e, 0, 0.055f * k * sin(PI * e), t, 1);
         feathers(m, 0, 0.5f, 0, 2.0f * k, e, 10, 5);

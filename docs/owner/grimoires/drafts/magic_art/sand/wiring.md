@@ -17,7 +17,7 @@
 * So every design here is original, not canon.
 
 ## Not happy with
-* From behind, at range, sand_spear and sand_bullets get small once they have flown: the braid and rings help, but the hit is far away.
+* From behind, at range, sand_spear (once far) and sand_bullets get small.
 * scouring_sand blades read as two wings from behind and flatter from the side.
 * dune_step is seen mostly by others: the caster has already landed at its far end.
 * The mirage double walks out of the sheet's side view; from behind and close it reads well.

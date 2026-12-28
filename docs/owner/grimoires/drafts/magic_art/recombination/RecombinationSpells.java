@@ -127,16 +127,17 @@ final class RecombinationSpells extends MagicArt {
 
     /** The fist of the hideout: a great brick fist on a wrist of house, flying on a tail of mana. */
     private void fist(MagicMesh m, float t, float dur, float len, float fade) {
-        float x = Math.min(len, 3 + 2.2f * t), k = ease(t / 2), side = 1.9f - .7f * smooth((x - 3) / 18), s = .115f * (.6f + .4f * k);
+        float x = Math.min(len, 3 + 2.2f * t), k = ease(t / 2), side = 1.9f - .7f * smooth((x - 3) / 18), s = .175f * (.6f + .4f * k);
         float bob = .45f + .08f * sin(t * 2);
-        put(m, FIST, x, bob, side, s * (.5f + .5f * fade), PI / 2 - .34f, .08f * sin(t * 1.3f));
+        put(m, FIST, x, bob, side, s * (.5f + .5f * fade), PI / 2 - .7f, .08f * sin(t * 1.3f));
         float tail = x - 2.4f, far = Math.max(.6f, tail - 7);
         for (int i = 0; i < 9; i++) {                                                        // the jets
-            float a = i * PI * 2 / 9 + t * .35f, r = 1.05f + .45f * rnd(i, 4), l = (i % 3 == 0 ? 5 : 2 + 2.5f * rnd(i, (int) t)) * (.4f + .6f * k), e = Math.max(.6f, tail - l);
-            m.point(tail, bob + sin(a) * r, side + cos(a) * r, .04f, alpha(i % 3 == 0 ? GOLD : ORANGE, fade)); m.point(mix(tail, e, .5f), bob + sin(a) * r * 1.3f, side + cos(a) * r * 1.3f, i % 3 == 0 ? .55f : .34f, alpha(ORANGE, fade * .9f)); m.point(e, bob + sin(a) * r * 1.6f, side + cos(a) * r * 1.6f, .02f, alpha(DEEP, 0));
+            float a = i * PI * 2 / 9 + t * .35f, r = 1.45f + .45f * rnd(i, 4), l = (i % 3 == 0 ? 5 : 2 + 2.5f * rnd(i, (int) t)) * (.4f + .6f * k), e = Math.max(.6f, tail - l);
+            m.point(tail, bob + sin(a) * r, side + cos(a) * r, .04f, alpha(i % 3 == 0 ? GOLD : ORANGE, fade)); m.point(mix(tail, e, .5f), bob + sin(a) * r * 1.3f, side + cos(a) * r * 1.3f, i % 3 == 0 ? .32f : .18f, alpha(ORANGE, fade * .9f)); m.point(e, bob + sin(a) * r * 1.6f, side + cos(a) * r * 1.6f, .02f, alpha(DEEP, 0));
             m.ribbon(FLAME, false, 1.4f, -t * .2f);
         }
         m.light(tail - .4f, bob, side, .7f, ORANGE, .7f * fade);
+        snap(m, x - .4f, bob, side, 1.5f, frac(t / 5) * .6f);
         for (int w = -1; w <= 1; w += 2) {                                                   // the two streams it leaves, the whole way
             for (int i = 0; i <= 24; i++) { float f = i / 24f, X = mix(1.6f, Math.max(1.8f, tail), f), a = w * (X * .55f - t * .8f); m.point(X, bob + sin(a) * .7f * (1 - f * .3f), side * clamp(.45f + f) + cos(a) * .9f, .24f * fade * clamp(f * 3), alpha(w < 0 ? ORANGE : GOLD, fade * (.35f + .65f * f))); }
             m.ribbon(RIBBON, false, 0, .5f);
@@ -149,15 +150,15 @@ final class RecombinationSpells extends MagicArt {
     private void impact(MagicMesh m, float t, float dur, float p) {
         float e = t / dur, q = Math.max(1, p);
         m.light(0, 0, 0, 2.4f * q * (1 - e), ORANGE, 1 - e);
-        m.wave(0, 0, 0, 1, 0, 0, 3.4f * q, e * 1.4f, HOT);
-        m.wave(0, 0, 0, 0, 0, 1, 2.6f * q, e * 1.8f, ORANGE);
+        m.wave(0, 0, 0, 1, 0, 0, 2.4f * q, e * 1.4f, HOT);
+        m.wave(0, 0, 0, 0, 0, 1, 1.8f * q, e * 1.8f, ORANGE);
         for (int i = 0, n = m.some(12, 6); i < n; i++) {
             float wx = way(i, 12, 0), wy = way(i, 12, 1), wz = way(i, 12, 2), a = .3f, b = a + 2.9f * q * ease(t / 6);
             m.streak(SPARK, false, wx * a, wy * a, wz * a, wx * b, wy * b, wz * b, .3f * (1 - e), alpha(ORANGE, 1 - e), alpha(HOT, 1 - e));
         }
         for (int i = 0, n = m.some(22, 9); i < n; i++) {
-            float d = (.5f + 2.6f * rnd(i, 2)) * q * ease(t / 9);
-            bit(m, i % 3 == 0 ? 1 : 2, way(i, 22, 0) * d, way(i, 22, 1) * d, way(i, 22, 2) * d, 5.5f * (1 - smooth((e - .6f) / .4f)), t * .5f);
+            float d = (.4f + 1.5f * rnd(i, 2)) * q * ease(t / 9);
+            bit(m, i % 3 == 0 ? 1 : 2, way(i, 22, 0) * d, way(i, 22, 1) * d, way(i, 22, 2) * d, 3.6f * (1 - smooth((e - .6f) / .4f)), t * .5f);
         }
     }
 
@@ -217,18 +218,22 @@ final class RecombinationSpells extends MagicArt {
 
     /** One of three: a long board torn from the wall, spinning flat like a thrown axe. */
     private boolean plank(MagicMesh m, float t, float dur, float len, float fade) {
-        float run = clamp(t / 9), x = mix(2.2f, len, run), y = .55f + .3f * sin(PI * run), spin = t * 1.3f, s = .11f * fade, half = 15 * s;
-        turned(m, BOARD, x, y, 0, s, 0, 1f, spin);
-        turned(m, BOARD, x - .7f, y, .1f, s * .75f, 0, 1f, spin - .9f);
-        turned(m, SHINGLE, x - 1.4f, y + .35f * sin(t), .5f * cos(t * 1.3f), 1.1f * P * fade, t, t * 1.4f, 0);
-        for (int k = -1; k <= 1; k += 2) {                                                     // the ends of the board draw two screws of light
-            for (int i = 0; i <= 12; i++) { float f = i / 12f, a = spin - f * 4.5f, X = x - f * Math.min(4.5f, x - 1.4f); m.point(X + k * cos(a) * cos(1f) * half * (1 - f * .4f), y + k * sin(a) * half * (1 - f * .4f), -k * cos(a) * sin(1f) * half * (1 - f * .4f), .3f * (1 - f) * fade, alpha(i < 4 ? HOT : ORANGE, fade * (1 - f * .8f))); }
-            m.ribbon(RIBBON, false, 0, .5f);
+        float run = clamp(t / 9), x = mix(2.2f, len, run), y = .55f + .3f * sin(PI * run), spin = t * 1.3f, sz = .17f * fade, half = 15 * sz;
+        for (int j = -1; j <= 1; j++) {                                                       // the three of the fan, the middle one ahead
+            float X = x - Math.abs(j) * .8f, z = j * (.5f + .2f * X), turn = spin + j * 2.1f;
+            turned(m, BOARD, X, y, z, sz * (j == 0 ? 1 : .85f), 0, 1f, turn);
+            turned(m, SHINGLE, X - 1.6f, y + .35f * sin(t + j), z + .4f * cos(t * 1.3f), 1.3f * P * fade, t, t * 1.4f, j);
+            float back = Math.max(1.4f, X - 6);                                               // its lane
+            m.point(back, y - .1f, j * (.5f + .2f * back), .04f, alpha(DEEP, 0)); m.point(mix(back, X, .6f), y - .1f, mix(j * (.5f + .2f * back), z, .6f), .3f * fade, alpha(ORANGE, fade * .85f)); m.point(X, y - .1f, z, .55f * fade, alpha(GOLD, fade * .9f)); m.ribbon(RIBBON, false, 0, .5f);
+            for (int k = -1; k <= 1; k += 2) {                                                // the ends of each board draw two screws of light
+                for (int i = 0; i <= 10; i++) { float f = i / 10f, a = turn - f * 3.6f, rr = half * (j == 0 ? 1 : .85f) * (1 - f * .4f); m.point(X - f * Math.min(3f, X - 1.4f) + k * cos(a) * cos(1f) * rr, y + k * sin(a) * rr, z - k * cos(a) * sin(1f) * rr, .3f * (1 - f) * fade, alpha(i < 3 ? HOT : ORANGE, fade * (1 - f * .8f))); }
+                m.ribbon(RIBBON, false, 0, .5f);
+            }
         }
         m.wave(1.9f, 0, 0, 1, 0, 0, 1.3f, t / 6, GOLD);
         debris(m, 2.2f, -.2f, 0, -1.6f, .16f, .2f, t, 11, 6, 5, 3);
         float hit = t - 9;
-        if (hit > 0) { snap(m, x, y, 0, 1.2f, hit / 5); debris(m, x, y, 0, -1.6f, .22f, .25f, hit, dur - 9, 7, 9, 3.5f); }
+        if (hit > 0) for (int j = -1; j <= 1; j++) { float X = x - Math.abs(j) * .8f, z = j * (.5f + .2f * X); snap(m, X, y, z, 1.5f, hit / 5); debris(m, X, y, z, -1.6f, .22f, .25f, hit, dur - 9, 5, 9 + j, 4.5f); }
         return true;
     }
 
@@ -276,10 +281,12 @@ final class RecombinationSpells extends MagicArt {
     private void bulwark(MagicMesh m, float t, float dur, float r) {
         float out = r + .1f, sink = smooth((t - dur + 10) / 10);
         int n = 18; float s = 2 * PI * out / n / 30 * 1.02f;
+        float ex = m.eye(0), ez = m.eye(2), el = Math.max(.01f, len(ex, 0, ez)), outside = clamp((el - out * .6f) / (out * .4f));
         for (int i = 0, k = n; i < k; i++) {
             float a = i * PI * 2 / n, born = i * .55f, up = ease((t - born) / 6), x = cos(a) * out, z = sin(a) * out;
             if (t < born) continue;
-            put(m, WALL, x, -sink * 34 * s + .02f, z, s, PI / 2 - a, PI / 2 * (1 - up) - (up >= 1 ? .06f * (float) Math.exp(-(t - born - 6) * .5f) * sin((t - born - 6) * 1.5f) : 0));
+            float low = .72f * outside * smooth(((x * ex + z * ez) / (out * el) - .25f) / .55f);
+            put(m, WALL, x, -Math.max(sink, low * up) * 34 * s + .02f, z, s, PI / 2 - a, PI / 2 * (1 - up) - (up >= 1 ? .06f * (float) Math.exp(-(t - born - 6) * .5f) * sin((t - born - 6) * 1.5f) : 0));
             float land = t - born - 5;
             if (land > 0) dust(m, x, 0, z, .8f, land, 9, .45f, 3, i);
         }
@@ -472,10 +479,11 @@ final class RecombinationSpells extends MagicArt {
 
     /** Scaffolding climbs round you block by block; arrows of light say up and on. */
     private void scaffold(MagicMesh m, float t, float dur, float r, float fade) {
-        float d = Math.min(2.6f, r * .7f), s = P * (r > 4 ? 1 : .8f), block = 16 * s;
+        float d = r > 4 ? 4.6f : r * .7f, s = P * (r > 4 ? .72f : .8f), block = 16 * s, ex = m.eye(0), ez = m.eye(2), el = Math.max(.01f, len(ex, 0, ez));
         for (int c = 0; c < 4; c++) {
             float a = c * PI / 2 + PI / 4, x = cos(a) * d, z = sin(a) * d;
-            for (int k = 0; k < 3; k++) {
+            boolean front = r > 4 && el > d * .5f && (x * ex + z * ez) / (d * el) > .2f;
+            for (int k = 0, high = front ? 1 : 3; k < high; k++) {
                 float born = c * .7f + k * 3, in = ease((t - born) / 4), sink = smooth((t - dur + 12 - (2 - k) * 2) / 8);
                 if (t < born || sink >= 1) continue;
                 put(m, SCAFFOLD, x, k * block + (1 - in) * 1.6f - sink * (k + 1) * block, z, s * (1 - sink), PI / 4, 0);
@@ -484,7 +492,7 @@ final class RecombinationSpells extends MagicArt {
         }
         for (int i = 0; i < 4; i++) {                                                                // the planks laid between them
             float a = i * PI / 2, born = 9 + i, in = ease((t - born) / 5), sink = smooth((t - dur + 12) / 8), q = d * .707f;
-            if (t < born) continue;
+            if (t < born || r > 4 && el > d * .5f && (cos(a) * ex + sin(a) * ez) / el > -.3f) continue;
             for (int k = -1; k <= 1; k += 2) turned(m, BOARD, cos(a) * q - sin(a) * k * q * .5f, 2 * block + .1f - sink * 2 * block, sin(a) * q + cos(a) * k * q * .5f, q / 30 * fade, 0, -a - PI / 2 + (1 - in) * 3, 0);
         }
         float glow = clamp(t / 4) * fade;
@@ -600,19 +608,20 @@ final class RecombinationSpells extends MagicArt {
         float leave = 1 - smooth((t - dur + 6) / 6);
         for (int i = 0; i < 11; i++) {
             float born = i * 1.3f, e = ease((t - born) / 9); if (t < born) continue;
-            float a = i * 2.39996f, y = -.75f + (i % 6) * .2f, d = mix(2.9f, .46f, e), x = cos(a) * d, z = sin(a) * d * 1.15f;
-            turned(m, i % 3 == 0 ? SHINGLE : i % 3 == 1 ? PANE : PLANKS, x, y + (1 - e) * 1.3f, z, (i % 3 == 0 ? .55f : i % 3 == 1 ? .5f : .62f) * P * leave, (1 - e) * 6, -a + PI / 2 + (1 - e) * 4, (1 - e) * 2);
+            float a = i * 2.39996f, y = -.75f + (i % 6) * .24f, d = mix(3.2f, .75f, e), x = cos(a) * d, z = sin(a) * d * 1.15f;
+            turned(m, i % 3 == 0 ? SHINGLE : i % 3 == 1 ? PANE : PLANKS, x, y + (1 - e) * 1.3f, z, (i % 3 == 0 ? 1.05f : i % 3 == 1 ? .95f : 1.15f) * P * leave, (1 - e) * 6, -a + PI / 2 + (1 - e) * 4, (1 - e) * 2);
             if (t - born > 8 && t - born < 14) snap(m, x * 1.15f, y, z * 1.15f, .25f, (t - born - 8) / 6);
         }
         float on = ease((t - 9) / 8), off = (1 - on) * 2.2f, k = .5f + .5f * leave;
         if (t > 9) {                                                                          // roofs for shoulder plates, a chimney and a window on the back, a door on the chest
-            for (int i = -1; i <= 1; i += 2) put(m, ROOF, 0, .34f + off, i * (.56f + off), .016f * k * leave, PI / 2, 0);
+            for (int i = -1; i <= 1; i += 2) put(m, ROOF, 0, .34f + off, i * (.9f + off), .027f * k * leave, PI / 2, 0);
             put(m, CHIMNEY, -.42f - off, .3f + off, .2f, .019f * leave, PI / 2, 0);
             put(m, PANE, -.34f - off, .02f, -.08f, .036f * leave, PI / 2, 0);
             put(m, DOOR, .3f + off, -.55f, .2f, .025f * leave, PI / 2, 0);
         }
         snap(m, -.6f, .3f, 0, .7f, (t - 17) / 8);
-        swirl(m, -1, 2.1f, 1.15f, .65f, 3, t * .3f, .09f, ORANGE, GOLD, clamp(t / 4) * fade);
+        swirl(m, -1, 2.4f, 1.7f, 1f, 4, t * .3f, .2f, ORANGE, GOLD, clamp(t / 4) * fade);
+        snap(m, 0, .2f, 0, 1.7f, (t - 9) / 10);
         ripple(m, 0, -.9f, 0, 0, 1, 0, 2.6f, (t - 17) / 12, GOLD);
     }
 
@@ -620,12 +629,13 @@ final class RecombinationSpells extends MagicArt {
     private void mended(MagicMesh m, float t, float dur, float fade) {
         float e = t / dur;
         for (int i = 0, n = m.some(8, 5); i < n; i++) {
-            float a = i * PI * 2 / n + t * .24f, y = .15f + i % 4 * .38f + e * .7f, d = mix(1.9f, .75f, ease(t / 9));
-            turned(m, BOARD, cos(a) * d, y, sin(a) * d, .85f * P * fade, .2f, -a - PI / 2, .16f);
+            float a = i * PI * 2 / n + t * .24f, y = .15f + i % 4 * .38f + e * .7f, d = mix(2.4f, 1.3f, ease(t / 9));
+            turned(m, BOARD, cos(a) * d, y, sin(a) * d, 1.45f * P * fade, .2f, -a - PI / 2, .16f);
         }
-        swirl(m, 0, 2.5f * ease(t / 8), .95f, .6f, 3, t * .35f, .12f, 0xFF78D850, HOT, fade);
-        for (int i = 0; i < 3; i++) { float a = i * PI * 2 / 3 + 1 + t * .08f; turned(m, HEART, cos(a) * .8f, 1.7f + e * 1.2f + i * .18f, sin(a) * .8f, .033f * fade * ease(t / 6), 0, -a + PI / 2, 0); }
-        ripple(m, 0, .1f, 0, 0, 1, 0, 1.8f, e * 1.3f, GOLD);
+        swirl(m, 0, 3.4f * ease(t / 8), 1.5f, 1f, 4, t * .35f, .28f, 0xFF4CC830, HOT, fade);
+        m.light(0, 1.2f, 0, 1.8f, 0xFF78D850, .7f * fade);
+        for (int i = 0; i < 3; i++) { float a = i * PI * 2 / 3 + 1 + t * .08f; turned(m, HEART, cos(a) * 1.2f, 2.1f + e * 1.2f + i * .25f, sin(a) * 1.2f, .075f * fade * ease(t / 6), 0, -a + PI / 2, 0); }
+        ripple(m, 0, .1f, 0, 0, 1, 0, 2.6f, e * 1.3f, GOLD);
     }
 
     /** The grown Bull's four cannons: chimneys thrust out high on every side and fire. The origin is on the ground at the Bull. */

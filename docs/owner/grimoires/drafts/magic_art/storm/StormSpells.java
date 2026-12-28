@@ -13,7 +13,7 @@ final class StormSpells extends MagicArt {
             "rain_curtain", "thunderhead_strike", "hailstone_volley", "squall_front", "downburst", "thundercloud", "tempest_barrage", "storm_maelstrom"};
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure HAIL = new PaintFigure("storm_hail", KIT), CLOD = new PaintFigure("storm_clod", KIT);
-    private static final int LOW = 0xFF2C3442, HIGH = 0xFF97A6BC, MIST = 0xFFDCE8F4, WIND = 0xFFB4D2E8, RAIN = 0xFFA9D4F5, GLOW = 0xFF5FB2FF, CORE = 0xFFF2FBFF, ICE0 = 0xFF6C8FB2, ICE1 = 0xFFF2FAFF, NIGHT = 0xFF161C2A, DEEP = 0xFF1D5FC4;
+    private static final int LOW = 0xFF2C3442, HIGH = 0xFF97A6BC, MIST = 0xFFDCE8F4, WIND = 0xFFB4D2E8, RAIN = 0xFFA9D4F5, GLOW = 0xFF5FB2FF, CORE = 0xFFF2FBFF, ICE0 = 0xFF6C8FB2, ICE1 = 0xFFF2FAFF, ICE_DARK = 0xFF1B428F, ICE_BLUE = 0xFFB4E0FF, VOLT = 0xFF4FC4FF, NIGHT = 0xFF161C2A, DEEP = 0xFF1D5FC4;
 
     @Override String[] pages() { return PAGES; }
 
@@ -112,8 +112,8 @@ final class StormSpells extends MagicArt {
         if (h > 0) {
             float o = ease(h * 1.8f), fade = 1 - smooth((h - 0.55f) / 0.45f);
             m.light(L, 0, 0, 2.4f * p, GLOW, clamp(1 - h * 3));
-            for (int i = 0; i < 7; i++) strike(m, L, 0, 0, L - 0.4f + way(i, 7, 0) * 1.0f, way(i, 7, 1) * 3.0f * p * o, way(i, 7, 2) * 3.0f * p * o, 0.075f * p, h * 1.6f - 0.02f * i, i * 5 + 3);
-            strike(m, L, 9 * p, 0, L, 0, 0, 0.2f * p, h * 1.3f, 71); strike(m, L, 0, 0, L, -3 * p, 0, 0.11f * p, h * 1.4f, 73);       // and the sky answers
+            for (int i = 0; i < 7; i++) strike(m, L, 0, 0, L - 0.4f + way(i, 7, 0) * 1.0f, way(i, 7, 1) * 3.0f * p * o, way(i, 7, 2) * 3.0f * p * o, 0.15f * p, h * 1.6f - 0.02f * i, i * 5 + 3);
+            strike(m, L, 9 * p, 0, L, 0, 0, 0.34f * p, h * 1.3f, 71); strike(m, L, 0, 0, L, -3 * p, 0, 0.11f * p, h * 1.4f, 73);       // and the sky answers
             ripple(m, L, 0, 0, 1, 0, 0, 4.4f * p, h * 1.5f, MIST);
             for (int i = 0, k = m.some(11, 6); i < k; i++) { float a = i * TAU / k, q = p * (0.6f + 2.6f * o); puff(m, L - 0.3f, cos(a) * q, sin(a) * q, p * (0.85f + 0.7f * o), NIGHT, HIGH, 0.95f * fade, i, t); }
             rain(m, m.some(30, 10), L, 0, 0, 2.2f * p, -2.0f, 1.2f, 0.1f, t, fade, 0.03f);
@@ -257,18 +257,19 @@ final class StormSpells extends MagicArt {
     private static void snapFlight(MagicMesh m, float t, float dur, float L) {
         float x = Math.min(L, 1.6f + 1.6f * t), left = 1 - smooth((t - dur + 6) / 6); int b = (int) (t / 1.5f);
         if (left < 0.03f) return;
-        puff(m, x, 0, 0, 0.75f, NIGHT, 0xFF56688A, 0.95f * left, 1, t * 3);
-        m.light(x, 0, 0, 1.1f, GLOW, left * (0.7f + 0.3f * sin(t * 2.6f)));
-        for (int i = 0, k = m.some(9, 6); i < k; i++) { float l = 1.15f + 0.8f * rnd(i + b * 11, 2), dx = way(i, k, 0), dy = way(i, k, 1), dz = way(i, k, 2), a = b * 0.9f, c = cos(a), s = sin(a); zap(m, x, 0, 0, x + (dx * c - dz * s) * l * 0.7f, dy * l, (dx * s + dz * c) * l, 0.085f, i + b * 13, left); }
+        puff(m, x, 0, 0, 1.15f, NIGHT, 0xFF56688A, 0.95f * left, 1, t * 3);
+        m.light(x, 0, 0, 1.7f, GLOW, left * (0.7f + 0.3f * sin(t * 2.6f)));
+        for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + b * 0.55f, l = (i % 2 == 0 ? 2.0f : 1.25f) * (0.4f + 0.6f * ease(t / 2.5f)); point3(m, x, cos(a) * 0.35f, sin(a) * 0.35f, 0.2f, cos(a) * l, sin(a) * l, 0.24f, 0.2f, 0.2f, 0.6f, 4, a, DEEP, i % 2 == 0 ? CORE : VOLT, left); }        // the spiked ball of static
+        for (int i = 0, k = m.some(9, 6); i < k; i++) { float l = 1.9f + 1.1f * rnd(i + b * 11, 2), dx = way(i, k, 0), dy = way(i, k, 1), dz = way(i, k, 2), a = b * 0.9f, c = cos(a), s = sin(a); zap(m, x, 0, 0, x + (dx * c - dz * s) * l * 0.7f, dy * l, (dx * s + dz * c) * l, 0.15f, i + b * 13, left); }
         float back = Math.max(1.6f, x - 6);
         if (x - back > 0.4f) { strike(m, back, 0, 0, x, 0, 0, 0.1f, 0.1f, b * 5 + 3); }
         for (int i = 0; i < 3; i++) { float at = x - 1.2f - i * 1.3f; if (at > 1.6f) puff(m, at, (rnd(i, b) - 0.5f) * 0.5f, (rnd(i, b + 1) - 0.5f) * 0.9f, 0.32f - 0.06f * i, LOW, HIGH, 0.65f * left, i + 4, t); }
         for (int i = 0, k = m.some(16, 9); i < k; i++) {                                           // static that stays crackling where it went
             float at = 2.6f + i * 1.9f, age = (t - (at - 1.6f) / 1.6f) / 9; if (at > L - 0.5f || age <= 0 || age >= 1) continue;
             int n = i * 7 + (int) (t / 2); float a = i * 2.4f, q = 1.3f + 0.9f * rnd(i, 4) + 1.6f * age;
-            puff(m, at, cos(a) * q, sin(a) * q, 0.42f + 0.25f * age, NIGHT, 0xFF56688A, 0.85f * (1 - age), i, t);
-            zap(m, at, cos(a) * q, sin(a) * q, at + 0.7f, cos(a + 1.3f) * (q + 0.6f), sin(a + 1.3f) * (q + 0.6f), 0.1f, n, 1 - age);
-            zap(m, at, cos(a) * 0.3f, sin(a) * 0.3f, at, cos(a) * q, sin(a) * q, 0.065f, n + 3, (1 - age) * 0.8f);
+            puff(m, at, cos(a) * q, sin(a) * q, 0.65f + 0.3f * age, NIGHT, 0xFF56688A, 0.85f * (1 - age), i, t);
+            zap(m, at, cos(a) * q, sin(a) * q, at + 0.7f, cos(a + 1.3f) * (q + 0.9f), sin(a + 1.3f) * (q + 0.9f), 0.17f, n, 1 - age);
+            zap(m, at, cos(a) * 0.3f, sin(a) * 0.3f, at, cos(a) * q, sin(a) * q, 0.11f, n + 3, (1 - age) * 0.8f);
         }
         float f = 1 - smooth((t - 9) / 9);
         if (f > 0) for (int i = 0; i < 4; i++) { float s = i < 2 ? -1 : 1, up = i % 2 == 0 ? 1.2f : -0.7f, reach = 2.0f + 1.6f * ease(t / 8); strike(m, 1.7f, 0, s * 0.3f, 4.5f + i, up, s * reach, 0.075f, frac(t / 6f + i * 0.27f), i * 11 + (int) (t / 6) * 5); puff(m, 4.5f + i, up, s * reach, 0.5f, NIGHT, 0xFF56688A, 0.85f * f, i + 60, t); }
@@ -278,11 +279,22 @@ final class StormSpells extends MagicArt {
     /** Static Snap, on impact: a cage of static snaps shut over the spot and crawls on the ground round it. */
     private static void snap(MagicMesh m, float t, float dur, float p) {
         float R = 2.6f * p, o = ease(t / 3), left = 1 - smooth((t - 0.55f * dur) / (0.45f * dur)), g = -0.92f; int b = (int) (t / 2);
-        m.light(0, 0, 0, 1.6f * p, GLOW, clamp(1 - t / 7));
+        m.light(0, 0, 0, 2.4f * p, GLOW, clamp(1 - t / 7));
+        float star = ease(t / 2.5f) * (1 - smooth((t - 0.4f * dur) / (0.35f * dur)));
+        if (star > 0.04f) {                                                                         // the snap itself
+            axes(m.eye(0), m.eye(1), m.eye(2)); float ax = F[3], ay = F[4], az = F[5], ux = F[6], uy = F[7], uz = F[8], cy = 0.55f * p;
+            puff(m, 0, cy, 0, 1.15f * p, NIGHT, 0xFF56688A, 0.9f * star, 9, t);
+            for (int i = 0; i < 11; i++) {
+                float a = i * TAU / 11 + 0.15f + (b % 2) * 0.14f, l = R * (i % 2 == 0 ? 1.15f : 0.68f) * star * (0.85f + 0.3f * rnd(i, b)), c = cos(a), d = sin(a), dx = ax * c + ux * d, dy = ay * c + uy * d, dz = az * c + uz * d;
+                point3(m, dx * 0.35f * p, cy + dy * 0.35f * p, dz * 0.35f * p, dx * l, dy * l, dz * l, 0.27f * p * star, 0.2f * p, 0.18f, 0.35f, 4, a, DEEP, i % 2 == 0 ? CORE : VOLT, 1);
+                if (i % 2 == 0) zap(m, dx * l * 0.45f, cy + dy * l * 0.45f, dz * l * 0.45f, dx * l * 1.2f - dy * 0.5f * p, cy + dy * l * 1.2f + dx * 0.5f * p, dz * l * 1.2f, 0.11f * p, i + b * 5, star);
+            }
+            m.light(0, cy, 0, 0.9f * p, CORE, star);
+        }
         for (int i = 0; i < 9; i++) { float a = i * TAU / 9 + 0.2f * rnd(i, 1); strike(m, 0, g + 0.08f, 0, cos(a) * R * o, g + 0.08f, sin(a) * R * o, 0.05f * p, (t - 0.1f) / (0.55f * dur), i * 3 + b); }
-        for (int i = 0; i < 4; i++) {                                                                // the cage: arches from rim to rim
-            float a = i * PI / 4 + 0.3f;
-            for (int k = 0; k < 2; k++) { float a0 = a + k * PI; zap(m, cos(a0) * R * o, g, sin(a0) * R * o, cos(a0) * R * 0.66f * o, g + 1.9f * p, sin(a0) * R * 0.66f * o, 0.075f * p, i * 9 + k + b * 17, left); zap(m, cos(a0) * R * 0.66f * o, g + 1.9f * p, sin(a0) * R * 0.66f * o, 0, g + 2.7f * p * o, 0, 0.075f * p, i * 9 + k + 50 + b * 17, left); }
+        for (int i = 0; i < 3; i++) {                                                                // the cage: arches from rim to rim
+            float a = i * PI / 3 + 0.3f;
+            for (int k = 0; k < 2; k++) { float a0 = a + k * PI; zap(m, cos(a0) * R * o, g, sin(a0) * R * o, cos(a0) * R * 0.66f * o, g + 2.3f * p, sin(a0) * R * 0.66f * o, 0.08f * p, i * 9 + k + b * 17, left); zap(m, cos(a0) * R * 0.66f * o, g + 2.3f * p, sin(a0) * R * 0.66f * o, 0, g + 3.4f * p * o, 0, 0.08f * p, i * 9 + k + 50 + b * 17, left); }
         }
         ripple(m, 0, g + 0.05f, 0, 0, 1, 0, R * 1.1f, t / 9, CORE);
         for (int i = 0, k = m.some(7, 4); i < k; i++) { float a = i * TAU / k, q = R * (0.3f + 0.55f * o); puff(m, cos(a) * q, g + 0.2f, sin(a) * q, 0.42f * p, NIGHT, HIGH, 0.8f * left, i, t); }
@@ -353,27 +365,27 @@ final class StormSpells extends MagicArt {
         float l = 1 - smooth((t - 6) / 9);
         if (l > 0) { puff(m, 1.9f, -0.1f, 0, 0.45f + 0.1f * t, ICE0, ICE1, 0.75f * l, 3, t); for (int i = 0, k = m.some(7, 4); i < k; i++) { float a = i * TAU / k + 0.3f; ice(m, 1.9f, cos(a) * (0.7f + 0.2f * t), sin(a) * (0.7f + 0.2f * t), 0.13f * l, i + t * 0.6f); } ripple(m, 1.8f, 0, 0, 1, 0, 0, 1.7f, t / 8, ICE1); }
         float spill = 1 - smooth((t - 13) / 5);
-        if (spill > 0) for (int i = 0, k = m.some(7, 4); i < k; i++) { float f = clamp((t - i % 4 * 1.2f) / 11), s = i % 2 * 2 - 1, at = 2.2f + 3.6f * rnd(i, 4), z = s * (0.8f + 1.8f * rnd(i, 5)), y = 1.9f + 0.7f * rnd(i, 6) - 3.5f * f * f; if (t < i % 4 * 1.2f) continue; y = Math.max(-1.5f, y); hail(m, at, y, z, 0.6f * spill, i + t * 0.5f); if (y > -1.5f) m.streak(SOFT, false, at, y + 0.1f, z, -0.1f, 0.9f * f, 0, 0.05f, alpha(ICE1, spill), alpha(RAIN, 0)); else ripple(m, at, -1.52f, z, 0, 1, 0, 0.5f, frac(f * 3), alpha(ICE1, spill)); }
+        if (spill > 0) for (int i = 0, k = m.some(7, 4); i < k; i++) { float f = clamp((t - i % 4 * 1.2f) / 11), s = i % 2 * 2 - 1, at = 2.2f + 3.6f * rnd(i, 4), z = s * (0.8f + 1.8f * rnd(i, 5)), y = 1.9f + 0.7f * rnd(i, 6) - 3.5f * f * f; if (t < i % 4 * 1.2f) continue; y = Math.max(-1.5f, y); hail(m, at, y, z, 0.85f * spill, i + t * 0.5f); if (y > -1.5f) m.streak(SOFT, false, at, y + 0.1f, z, -0.1f, 0.9f * f, 0, 0.05f, alpha(ICE1, spill), alpha(RAIN, 0)); else ripple(m, at, -1.52f, z, 0, 1, 0, 0.5f, frac(f * 3), alpha(ICE1, spill)); }
         for (int i = 0; i < 6; i++) {
             float at = 3.0f + i * 3.2f, age = (t - (at - 1.7f) / 1.8f) / 10; if (at > L - 0.5f || age <= 0 || age >= 1) continue;
             for (int k = 0; k < 3; k++) { float a = i * 2.4f + k * TAU / 3, q = 0.6f + 1.2f * ease(age); puff(m, at, cos(a) * q, sin(a) * q, 0.42f + 0.2f * age, ICE0, ICE1, 0.65f * (1 - age), i * 3 + k, t); ice(m, at + 0.4f, cos(a + 1) * (q + 0.3f), sin(a + 1) * (q + 0.3f) - 0.5f * age * age, 0.12f * (1 - age), i + k + t * 0.6f); }
         }
         if (left < 0.03f) return;
-        hail(m, x, 0, 0, 1.55f * smooth(t / 2 + 0.3f) * left, t * 0.55f);
+        hail(m, x, 0, 0, 2.3f * smooth(t / 2 + 0.3f) * left, t * 0.55f);
         float back = Math.min(x - 1.5f, 5);
         if (back > 0.2f) {
-            for (int c = 0; c < 3; c++) { for (int i = 0; i < 9; i++) { float f = i / 8f, a = c * TAU / 3 + f * 4 - t * 0.6f, q = 0.50f * f + 0.05f; X[i] = x - 0.4f - back * (1 - f); Y[i] = cos(a) * q; Z[i] = sin(a) * q; W[i] = 0.09f + 0.17f * f; A[i] = smooth(f * 2); } tube(m, 9, ICE0, ICE1, 0.8f * left); }
-            for (int i = 0, k = m.some(9, 4); i < k; i++) { float f = frac(rnd(i, 1) + t * 0.13f); ice(m, x - back * f, (rnd(i, 2) - 0.5f) * 1.2f - 0.5f * f, (rnd(i, 3) - 0.5f) * 1.2f, 0.11f * (1 - f) * left, i + t * 0.5f); }
+            for (int c = 0; c < 3; c++) { for (int i = 0; i < 9; i++) { float f = i / 8f, a = c * TAU / 3 + f * 4 - t * 0.6f, q = 0.90f * f + 0.05f; X[i] = x - 0.6f - back * (1 - f); Y[i] = cos(a) * q; Z[i] = sin(a) * q; W[i] = 0.14f + 0.30f * f; A[i] = smooth(f * 2); } tube(m, 9, ICE0, ICE1, 0.8f * left); }
+            for (int i = 0, k = m.some(9, 4); i < k; i++) { float f = frac(rnd(i, 1) + t * 0.13f); ice(m, x - back * f, (rnd(i, 2) - 0.5f) * 2.2f - 0.5f * f, (rnd(i, 3) - 0.5f) * 2.2f, 0.24f * (1 - 0.6f * f) * left, i + t * 0.5f); }
         }
     }
     /** Hailstone Volley, on impact: the ice bursts to pieces and frosts the ground. */
     private static void shatter(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), o = ease(e * 2.2f), left = 1 - smooth((e - 0.55f) / 0.45f), R = 3.2f * p, g = -0.95f;
         m.light(0, 0, 0, 1.6f * p, ICE1, clamp(1 - e * 3.5f));
-        for (int i = 0, k = m.some(12, 7); i < k; i++) { float dx = way(i, k, 0), dy = way(i, k, 1) * 0.6f + 0.45f, dz = way(i, k, 2), d = R * o * (0.6f + 0.5f * rnd(i, 1)), y = Math.max(g + 0.1f, dy * d - 2.2f * p * e * e); point3(m, dx * d, y, dz * d, dx * 0.55f * p, dy * 0.55f * p, dz * 0.55f * p, 0.17f * p * left, 0.25f * p, 0.4f, 0.6f, 4, i + t * 0.4f, ICE0, ICE1, left); }
-        for (int i = 0; i < 3; i++) { float a = i * 2.2f + 0.5f, d = R * 0.6f * o; hail(m, cos(a) * d, Math.max(g + 0.2f, 3.4f * p * o - 5.0f * p * e * e), sin(a) * d, 0.9f * p * left, t * 0.5f + i); }
+        for (int i = 0, k = m.some(12, 7); i < k; i++) { float dx = way(i, k, 0), dy = way(i, k, 1) * 0.6f + 0.45f, dz = way(i, k, 2), d = R * o * (0.6f + 0.5f * rnd(i, 1)), y = Math.max(g + 0.1f, dy * d - 2.2f * p * e * e); point3(m, dx * d, y, dz * d, dx * 0.95f * p, dy * 0.95f * p, dz * 0.95f * p, 0.33f * p * left, 0.3f * p, 0.4f, 0.6f, 4, i + t * 0.4f, ICE_DARK, ICE_BLUE, left); }
+        for (int i = 0; i < 3; i++) { float a = i * 2.2f + 0.5f, d = R * 0.6f * o; hail(m, cos(a) * d, Math.max(g + 0.2f, 4.4f * p * o - 6.0f * p * e * e), sin(a) * d, 1.6f * p * left, t * 0.5f + i); }
         for (int i = 0; i < 4; i++) { float f = i / 3f; puff(m, (rnd(i, 4) - 0.5f) * p, g + (0.5f + 3.6f * f) * p * o, (rnd(i, 5) - 0.5f) * p, (1.15f - 0.45f * f) * p * (0.6f + 0.6f * o), 0xFF3F5F88, 0xFFD6EEFF, 0.85f * (1 - smooth((e - 0.35f - 0.1f * (1 - f)) / 0.5f)), i + 20, t); }
-        for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + 0.2f; point3(m, cos(a) * R * 0.55f * o, g, sin(a) * R * 0.55f * o, cos(a) * 0.8f * p, 1.7f * p * o, sin(a) * 0.8f * p, 0.26f * p * left, 0.35f * p, 0.35f, 0.7f, 4, a, ICE0, ICE1, left); }        // frost spikes
+        for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + 0.2f; point3(m, cos(a) * R * 0.45f * o, g, sin(a) * R * 0.45f * o, cos(a) * 1.0f * p, (i % 2 == 0 ? 3.3f : 2.1f) * p * o, sin(a) * 1.0f * p, 0.45f * p * left, 0.4f * p, 0.3f, 0.7f, 4, a, ICE_DARK, ICE_BLUE, left); }        // frost spikes
         for (int i = 0, k = m.some(7, 4); i < k; i++) { float a = i * TAU / k, q = R * 0.8f * o; puff(m, cos(a) * q, g + 0.25f, sin(a) * q, 0.55f * p, ICE0, ICE1, 0.7f * left, i, t); }
         ripple(m, 0, g + 0.05f, 0, 0, 1, 0, R * 1.2f, e * 1.8f, ICE1);
     }

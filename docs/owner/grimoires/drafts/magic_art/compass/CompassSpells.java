@@ -38,6 +38,16 @@ final class CompassSpells extends MagicArt {
         float l = Math.max(1e-4f, len(dx, dy, dz));
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, roll); fig(m, NEEDLE, x, y, z, size / 34f, (float) Math.atan2(dx, dz), -(float) Math.asin(dy / l), left);
     }
+    /** A compass needle as a flat diamond turned to the eye: a red half towards d, an ivory half away, dark edged; d is half its length. */
+    private static void spindle(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, float left) {
+        if (left < 0.04f || half < 0.01f) return;
+        for (int s = -1; s <= 1; s += 2) {
+            int col = s > 0 ? RED : SUN;
+            line(m, x, y, z, x + dx * s * 1.12f, y + dy * s * 1.12f, z + dz * s * 1.12f, half * 1.8f, 0.005f, alpha(DARK, left * 0.9f), alpha(DARK, left * 0.9f), false);
+            line(m, x, y, z, x + dx * s, y + dy * s, z + dz * s, half * 1.3f, 0.004f, alpha(col, left), alpha(blend(col, GOLD, 0.35f), left), false);
+        }
+        brassRing(m, x, y, z, m.eye(0) - x, m.eye(1) - y, m.eye(2) - z, half * 0.36f, half * 0.2f, left);
+    }
     /** A letter of a quarter (0 N, 1 E, 2 S, 3 W), {@code h} blocks high, turned to the eye. */
     private static void letter(MagicMesh m, int which, float x, float y, float z, float h) {
         if (h < 0.05f) return;
@@ -171,35 +181,41 @@ final class CompassSpells extends MagicArt {
         if (go >= 1) { float e = clamp((t - 0.8f * dur) / (0.2f * dur)); glint(m, len, 0, 0, 2.0f * ease(e), 4, PI / 4, RED, 1 - e); }
     }
 
-    /** Compass Rose: each needle flies with a little eight pointed rose wheeling behind it. */
+    /** Compass Rose: each needle swings out wide and curls in on its foe, a great eight pointed rose wheeling behind it. */
     private static void roseNeedle(MagicMesh m, float t, float dur, float len, float out) {
-        float go = clamp(t / (0.8f * dur)), e = go * go * 0.4f + go * 0.6f, x = 1.3f + (len - 1.3f) * e, y = 1.1f * sin(PI * e), left = out * (go < 1 ? 1 : 0);
-        float dx = len, dy = 1.1f * PI * cos(PI * e);
+        float go = clamp(t / (0.8f * dur)), e = go * go * 0.4f + go * 0.6f, x = 1.9f + (len - 1.9f) * e, y = 1.9f * sin(PI * e), z = 0.9f * (1 - e) + 1.9f * sin(PI * e), left = out * (go < 1 ? 1 : 0);
+        float dx = len - 1.9f, dy = 1.9f * PI * cos(PI * e), dz = -0.9f + 1.9f * PI * cos(PI * e), grown = 0.4f + 0.6f * smooth(e * 3);
         for (int o = 0; o < 2; o++) {
-            for (int i = 0; i <= 12; i++) { float k = i / 12f, f = Math.max(0, e - 0.4f * (1 - k)); m.point(1.3f + (len - 1.3f) * f, 1.1f * sin(PI * f), 0, (o == 0 ? 0.28f : 0.1f) * k, alpha(o == 0 ? DARK : SUN, out * k * (o == 0 ? 0.55f : 0.95f) * (1 - clamp((t - 0.8f * dur) / (0.2f * dur))))); }
+            for (int i = 0; i <= 12; i++) { float k = i / 12f, f = Math.max(0, e - 0.55f * (1 - k)); m.point(1.9f + (len - 1.9f) * f, 1.9f * sin(PI * f), 0.9f * (1 - f) + 1.9f * sin(PI * f), (o == 0 ? 0.55f : 0.22f) * k * grown, alpha(o == 0 ? DARK : SUN, out * k * (o == 0 ? 0.6f : 0.95f) * (1 - clamp((t - 0.8f * dur) / (0.2f * dur))))); }
             m.ribbon(SOFT, false, 0, 0.5f);
         }
-        float back = x - 0.75f, by = y - 0.75f * dy / dx, spin = t * 0.45f;
-        for (int i = 0; i < 8; i++) { float g = spin + i * PI / 4, q = i % 2 == 0 ? 1.65f : 0.95f, c = cos(g), s = sin(g), w = i % 2 == 0 ? 0.22f : 0.15f;
-            line(m, back, by, 0, back - 0.15f, by + c * q, s * q, w * 1.7f, 0.01f, alpha(DARK, left), alpha(DARK, left * 0.6f), false);
-            line(m, back, by, 0, back - 0.15f, by + c * q * 0.93f, s * q * 0.93f, w, 0.004f, alpha(i % 2 == 0 ? BRASS : MINT, left), alpha(i % 2 == 0 ? SUN : JADE, left), false); }
-        needle(m, x, y, 0, dx, dy, 0, 2.5f, spin, left);
-        if (go >= 1) { float q = clamp((t - 0.8f * dur) / (0.2f * dur)); glint(m, len, 0, 0, 1.8f * ease(q), 8, spin, GOLD, 1 - q); }
+        float back = x - 0.75f, by = y - 0.75f * dy / dx, bz = z - 0.75f * dz / dx, spin = t * 0.45f;
+        for (int i = 0; i < 8; i++) { float g = spin + i * PI / 4, q = (i % 2 == 0 ? 2.1f : 1.2f) * grown, c = cos(g), s = sin(g), w = (i % 2 == 0 ? 0.36f : 0.24f) * grown;
+            line(m, back, by, bz, back - 0.15f, by + c * q, bz + s * q, w * 1.6f, 0.01f, alpha(DARK, left), alpha(DARK, left * 0.7f), false);
+            line(m, back, by, bz, back - 0.15f, by + c * q * 0.93f, bz + s * q * 0.93f, w, 0.004f, alpha(i % 2 == 0 ? BRASS : MINT, left), alpha(i % 2 == 0 ? SUN : JADE, left), false); }
+        brassRing(m, back, by, bz, 1, 0, 0, 1.2f * grown, 0.1f, left);
+        needle(m, x, y, z, dx, dy, dz, 4.2f * grown, spin, left);
+        if (go >= 1) { float q = clamp((t - 0.8f * dur) / (0.2f * dur)); glint(m, len, 0, 0, 2.2f * ease(q), 8, spin, GOLD, 1 - q); }
     }
 
-    /** Needle Flick: a snap of the fingers, the needle tumbling off them, then straight and true inside two turning rings like a gyroscope. */
+    private static float flickY(float f) { return 1.1f * sin(PI * f); }
+    private static float flickZ(float f) { return 1.3f * (1 - f) + 1.7f * sin(PI * f); }
+
+    /** Needle Flick: a snap of the fingers at the right shoulder, the needle whirring like a compass card as it leaves, inside two gyroscope rings. */
     private static void flick(MagicMesh m, float t, float dur, float len, float out) {
-        float x = Math.min(len, 1.8f + 1.6f * t), e = clamp(t / 4), left = out * (x < len ? 1 : 1 - clamp((1.8f + 1.6f * t - len) / 6));
-        if (t < 6) { float f = t / 6; for (int o = 0; o < 2; o++) { for (int i = 0; i <= 12; i++) { float a = -2.4f + 4.8f * i / 12f * ease(t / 3), q = 1.5f; m.point(1.5f, sin(a) * q * 0.75f, cos(a) * q, (o == 0 ? 0.16f : 0.07f) * sin(PI * (i + 0.5f) / 13f), alpha(o == 0 ? DARK : SUN, 1 - f)); } m.ribbon(SOFT, false, 0, 0.5f); } glint(m, 1.4f, 0.1f, 0.5f, 0.9f, 4, t * 0.4f, GOLD, 1 - f); }
-        for (int i = 0; i < 4; i++) { float xx = 3.0f + 6.5f * i, age = t - (xx - 1) / 1.6f; if (xx > len - 1 || age <= 0 || age >= 10) continue; float f = age / 10; brassRing(m, xx, 0, 0, 1, 0, 0, 0.6f + 1.5f * ease(f), 0.11f * (1 - f) + 0.02f, 1 - f * f); }
-        float tumble = (1 - e) * 7;
-        needle(m, x, 0, 0, cos(tumble), sin(tumble), 0, 2.7f * (0.45f + 0.55f * e), t * 0.7f, left);
-        float g = t * 0.55f;
-        brassRing(m, x, 0, 0, cos(g) * 0.5f + 0.6f, sin(g), cos(g), 1.45f * e, 0.085f, left);
-        brassRing(m, x, 0, 0, 0.6f - cos(g) * 0.5f, cos(g * 1.3f), -sin(g * 1.3f), 1.1f * e, 0.06f, left);
-        line(m, Math.max(0.5f, x - 6), 0, 0, Math.max(0.5f, x - 0.8f), 0, 0, 0.02f, 0.42f, alpha(DARK, 0), alpha(DARK, left * 0.7f), false);
-        line(m, Math.max(0.5f, x - 6), 0, 0, Math.max(0.5f, x - 0.8f), 0, 0, 0.01f, 0.19f, alpha(SUN, 0), alpha(SUN, left), false);
-        for (int i = 0; i < 5; i++) { float xx = x - 1.4f - 1.3f * i; if (xx < 1.6f) continue; float q = 0.36f - 0.04f * i, a = i * 2.2f + t * 0.3f; point3(m, xx, cos(a) * 0.9f, sin(a) * 0.9f, 0, q, 0, q * 0.5f, 0.01f, 0.5f, 1, 4, 0, DARK, SUN, left); point3(m, xx, cos(a) * 0.9f, sin(a) * 0.9f, 0, -q, 0, q * 0.5f, 0.01f, 0.5f, 1, 4, 0, DARK, BRASS, left); }
+        float x = Math.min(len, 1.8f + 1.6f * t), f = clamp((x - 1.8f) / Math.max(1, len - 1.8f)), y = flickY(f), z = flickZ(f), e = clamp(t / 4), left = out * (x < len ? 1 : 1 - clamp((1.8f + 1.6f * t - len) / 6));
+        if (t < 7) { float q = t / 7; for (int o = 0; o < 2; o++) { for (int i = 0; i <= 12; i++) { float a = -2.4f + 4.8f * i / 12f * ease(t / 3), r = 2.1f; m.point(1.6f, sin(a) * r * 0.75f, 1.0f + cos(a) * r, (o == 0 ? 0.3f : 0.14f) * sin(PI * (i + 0.5f) / 13f), alpha(o == 0 ? DARK : SUN, 1 - q * q)); } m.ribbon(SOFT, false, 0, 0.5f); } glint(m, 1.5f, 0.1f, 1.3f, 1.4f, 4, t * 0.4f, GOLD, 1 - q); }
+        for (int i = 0; i < 4; i++) { float xx = 3.0f + 6.5f * i, age = t - (xx - 1) / 1.6f; if (xx > len - 1 || age <= 0 || age >= 10) continue; float a = age / 10, g = (xx - 1.8f) / Math.max(1, len - 1.8f); brassRing(m, xx, flickY(g), flickZ(g), 1, 0, 0, 0.8f + 1.6f * ease(a), 0.18f * (1 - a) + 0.03f, 1 - a * a); }
+        float g = t * 0.55f, a = 0.5f + (1 - e) * 5 + 0.55f * sin(t * 0.9f);
+        needle(m, x, y, z, 1, 0, 0, 3.6f * (0.45f + 0.55f * e), t * 0.7f, left);
+        spindle(m, x - 0.6f, y, z, 0, sin(a) * 2.1f * e, cos(a) * 2.1f * e, 0.42f * e, left);
+        brassRing(m, x, y, z, cos(g) * 0.5f + 0.6f, sin(g), cos(g), 2.0f * e, 0.15f, left);
+        brassRing(m, x, y, z, 0.6f - cos(g) * 0.5f, cos(g * 1.3f), -sin(g * 1.3f), 1.5f * e, 0.11f, left);
+        for (int o = 0; o < 2; o++) {
+            for (int i = 0; i <= 12; i++) { float k = i / 12f, xx = Math.max(1.0f, x - 9 * (1 - k)), q = clamp((xx - 1.8f) / Math.max(1, len - 1.8f)); m.point(xx, flickY(q), flickZ(q), (o == 0 ? 0.6f : 0.27f) * k, alpha(o == 0 ? DARK : SUN, left * k * (o == 0 ? 0.75f : 1))); }
+            m.ribbon(SOFT, false, 0, 0.5f);
+        }
+        for (int i = 0; i < 5; i++) { float xx = x - 1.4f - 1.3f * i; if (xx < 1.6f) continue; float q = 0.55f - 0.06f * i, b = i * 2.2f + t * 0.3f, h = clamp((xx - 1.8f) / Math.max(1, len - 1.8f)), py = flickY(h) + cos(b) * 1.3f, pz = flickZ(h) + sin(b) * 1.3f; point3(m, xx, py, pz, 0, q, 0, q * 0.5f, 0.01f, 0.5f, 1, 4, 0, DARK, SUN, left); point3(m, xx, py, pz, 0, -q, 0, q * 0.5f, 0.01f, 0.5f, 1, 4, 0, DARK, BRASS, left); }
     }
 
     /** Bearing Step: brass dividers measure the step off along the ground, a dotted bearing under them, and a dial snaps shut where you arrive. */
@@ -259,16 +275,17 @@ final class CompassSpells extends MagicArt {
         float go = clamp(t / (0.82f * dur)), e = go * (0.4f + 0.6f * go), left = out * (go < 1 ? 1 : 0), open = 0.4f + 0.6f * ease(t / 3);
         if (t < 8) { float f = t / 8; for (int i = 0; i < 4; i++) { float a = i * PI / 2; bar(m, 1.6f, cos(a) * 0.4f, sin(a) * 0.4f, 1.6f, cos(a) * (0.6f + 1.6f * ease(f)), sin(a) * (0.6f + 1.6f * ease(f)), 0.09f * (1 - f), BRASS, 1 - f); } }
         for (int i = 0; i < 4; i++) {
-            float a = i * PI / 2, c = cos(a), s = sin(a), r = (i == 2 ? 1.25f : 2.1f) * open;
+            float a = i * PI / 2, c = cos(a), s = sin(a), r = (i == 2 ? 1.6f : 2.7f) * open;
             int col = i == 0 ? RED : i == 1 ? BRASS : i == 2 ? IRON : JADE;
             float q = r + 0.6f * sin(PI * e), k = 1 - e * e * e, x = 1.6f + (len - 1.6f) * e, y = c * q * k, z = s * q * k;
             float e2 = Math.min(1, e + 0.05f), q2 = r + 0.6f * sin(PI * e2), k2 = 1 - e2 * e2 * e2;
             for (int o = 0; o < 2; o++) {
-                for (int j = 0; j <= 10; j++) { float h = j / 10f, f = Math.max(0, e - 0.35f * (1 - h)), qf = r + 0.6f * sin(PI * f), kf = 1 - f * f * f; m.point(1.6f + (len - 1.6f) * f, c * qf * kf, s * qf * kf, (o == 0 ? 0.36f : 0.16f) * h, alpha(o == 0 ? DARK : col, out * h * (o == 0 ? 0.6f : 1) * (1 - clamp((t - 0.82f * dur) / (0.18f * dur))))); }
+                for (int j = 0; j <= 10; j++) { float h = j / 10f, f = Math.max(0, e - 0.35f * (1 - h)), qf = r + 0.6f * sin(PI * f), kf = 1 - f * f * f; m.point(1.6f + (len - 1.6f) * f, c * qf * kf, s * qf * kf, (o == 0 ? 0.62f : 0.3f) * h, alpha(o == 0 ? DARK : col, out * h * (o == 0 ? 0.6f : 1) * (1 - clamp((t - 0.82f * dur) / (0.18f * dur))))); }
                 m.ribbon(SOFT, false, 0, 0.5f);
             }
-            needle(m, x, y, z, (len - 0.6f) * 0.05f, c * (q2 * k2 - q * k), s * (q2 * k2 - q * k), 2.2f, a, left);
-            if (t < 11) letter(m, i, 1.8f, c * (r + 0.7f) - 0.35f, s * (r + 0.8f), 0.85f * open * (1 - clamp((t - 7) / 4)));
+            needle(m, x, y, z, (len - 0.6f) * 0.05f, c * (q2 * k2 - q * k), s * (q2 * k2 - q * k), 3.6f, a, left);
+            for (int h = 0; h < 4; h++) { float g = t * 0.3f + h * PI / 2, w = (h % 2 == 0 ? 1.1f : 0.8f) * open; line(m, x - 0.8f, y, z, x - 0.8f, y + cos(g) * w, z + sin(g) * w, 0.22f, 0.01f, alpha(DARK, left), alpha(DARK, left), false); line(m, x - 0.8f, y, z, x - 0.8f, y + cos(g) * w * 0.9f, z + sin(g) * w * 0.9f, 0.14f, 0.004f, alpha(col, left), alpha(col, left), false); }
+            letter(m, i, x, y + c * 1.25f - 0.45f, z + s * 1.35f, 1.15f * open * left * (1 - 0.6f * e));
         }
     }
 
@@ -371,10 +388,12 @@ final class CompassSpells extends MagicArt {
         brassRing(m, 0, 0.06f, 0, 0, 1, 0, r * in, 0.06f, out); band(m, 0, 0.05f, 0, 0, 1, 0, r * 0.72f * in, 0.14f, alpha(DEEP, 0.75f * out), false);
         for (int i = 0; i < 4; i++) {
             float a = i * PI / 2 + spin + PI / 4, c = cos(a), s = sin(a);
-            needle(m, c * r * in, 0.45f, s * r * in, -c, -0.12f, -s, r * 1.05f, PI / 4, out);
+            needle(m, c * r * in, 0.55f, s * r * in, -c, -0.12f, -s, r * 1.5f, PI / 4, out);
             point(m, 0, 0.04f, 0, i * PI / 2 - spin, r * 0.95f * in, r * 0.14f, 0.08f, BRASS, DARK, out);
         }
-        float drop = ease(t / (0.55f * dur)), shut = mix(r, 0.85f, drop);
+        float drop = ease(t / (0.55f * dur)), shut = mix(r, 0.85f, drop), swing = spin * 2.4f;
+        float fx = -m.eye(2), fz = m.eye(0), fl = Math.max(0.1f, len(fx, 0, fz)); fx /= fl; fz /= fl;
+        spindle(m, 0, 3.0f + 0.1f * sin(t * 0.3f), 0, fx * sin(swing) * r * 0.9f, -cos(swing) * r * 0.9f, fz * sin(swing) * r * 0.9f, r * 0.25f * in, out);
         brassRing(m, 0, mix(3.2f, 1.1f, drop), 0, sin(spin) * 0.4f, 1, cos(spin) * 0.4f * (1 - drop), shut, 0.07f, out);
         for (int i = 0; i < 4; i++) { float a = i * PI / 2 + spin; point3(m, cos(a) * (shut + 0.55f), mix(3.2f, 1.1f, drop), sin(a) * (shut + 0.55f), -cos(a) * 0.55f, 0, -sin(a) * 0.55f, 0.17f, 0.02f, 0.3f, 0.6f, 4, 0, DARK, SUN, out); }
         if (t > 0.55f * dur) ripple(m, 0, 0.3f, 0, 0, 1, 0, r * 1.6f, (t - 0.55f * dur) / (0.3f * dur), MINT);
@@ -565,13 +584,15 @@ final class CompassSpells extends MagicArt {
         if (t > 11) ripple(m, 0, 0.25f, 0, 0, 1, 0, 3.4f, (t - 11) / 12, SUN);
     }
 
-    /** Needle Flick lands: the needle stands quivering in the mark inside a sharp four pointed flash. */
+    /** Needle Flick lands: a tall compass needle snaps upright out of the mark and quivers, the needle itself stuck under it in a sharp flash. */
     private static void prick(MagicMesh m, float t, float dur, float p) {
-        float e = clamp(t / dur), out = 1 - smooth((e - 0.7f) / 0.3f), q = 0.35f * sin(t * 2.6f) * (1 - e);
-        needle(m, -0.55f * p, 0.25f * p + q * 0.4f, q, 1, -0.45f + q, -q, 1.5f * p, PI / 4, out);
+        float e = clamp(t / dur), out = 1 - smooth((e - 0.7f) / 0.3f), q = 0.35f * sin(t * 2.6f) * (1 - e), up = ease(e * 3.5f), lean = 0.7f * sin(t * 1.3f) * (1 - e);
+        float fx = -m.eye(2), fz = m.eye(0), fl = Math.max(0.1f, len(fx, 0, fz)); fx /= fl; fz /= fl;
+        needle(m, -0.55f * p, 0.25f * p + q * 0.4f, q, 1, -0.45f + q, -q, 1.8f * p, PI / 4, out);
+        spindle(m, 0, 1.2f * p * up, 0, fx * sin(lean) * 1.9f * p * up, cos(lean) * 1.9f * p * up, fz * sin(lean) * 1.9f * p * up, 0.42f * p * up, out);
         glint(m, 0, 0, 0, 2.5f * p * ease(e * 3), 4, 0.15f, GOLD, 1 - e * e);
         glint(m, 0, 0, 0, 1.5f * p * ease(e * 3), 4, 0.15f + PI / 4, JADE, 1 - e * e);
-        brassRing(m, 0, 0, 0, m.eye(0), m.eye(1), m.eye(2), 1.7f * p * ease(e * 2), 0.15f * (1 - e) + 0.02f, 1 - e);
+        brassRing(m, 0, 0.3f, 0, m.eye(0), m.eye(1), m.eye(2), 1.7f * p * ease(e * 2), 0.22f * (1 - e) + 0.03f, 1 - e);
         sparks(m, 0, 0, 0, 1.8f * p, e, m.some(14, 7), 3, SUN, GOLD);
     }
 
@@ -591,22 +612,23 @@ final class CompassSpells extends MagicArt {
         for (int i = 0, n = m.some(6, 3); i < n; i++) { float f = frac(t / 30 + i / (float) n), a = i * 2.4f + t * 0.03f; point3(m, cos(a) * 1.3f, ground + 2.0f * f, sin(a) * 1.3f, 0, 0.3f * sin(PI * f), 0, 0.06f, 0.01f, 0.5f, 1, 4, t * 0.1f, DARK, SUN, out); }
     }
 
-    /** Cardinal Volley lands: a needle strikes in from each quarter and a cross of light stands in the foe. */
+    /** Cardinal Volley lands: a needle strikes in from each quarter and a great needle of light stands up out of the foe, the four letters round it. */
     private static void cross(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), in = ease(e * 4), out = 1 - smooth((e - 0.7f) / 0.3f), q = p * mix(2.6f, 0.65f, in);
         for (int i = 0; i < 4; i++) {
             float a = i * PI / 2 + 0.35f, c = cos(a), s = sin(a);
             int col = i == 0 ? RED : i == 1 ? BRASS : i == 2 ? IRON : JADE;
-            needle(m, c * q, 0.1f, s * q, -c, 0, -s, 1.25f * p, PI / 4, out);
-            bar(m, 0, 0.1f, 0, c * 2.6f * p * in, 0.1f, s * 2.6f * p * in, 0.14f * p * (1 - e), col, 1 - e * e);
+            needle(m, c * q, 0.1f, s * q, -c, 0, -s, 1.7f * p, PI / 4, out);
+            bar(m, 0, 0.1f, 0, c * 2.4f * p * in, 0.1f, s * 2.4f * p * in, 0.24f * p * (1 - e * e), col, 1 - e * e);
+            letter(m, i, c * 2.4f * p * in, 0.2f + 0.8f * p * in, s * 2.4f * p * in, 0.55f * p * in * out);
         }
-        bar(m, 0, 0.1f, 0, 0, 0.1f + 2.7f * p * in, 0, 0.17f * p * (1 - e), SUN, 1 - e * e);
-        glint(m, 0, 0.1f, 0, 1.5f * p * in, 8, 0.35f, GOLD, 1 - e);
+        spindle(m, 0, 0.3f + 1.7f * p * in, 0, 0.001f, 1.9f * p * in, 0, 0.45f * p, 1 - e * e * e);
+        glint(m, 0, 0.1f, 0, 1.8f * p * in, 8, 0.35f, GOLD, 1 - e);
         axes(m.eye(0), m.eye(1), m.eye(2)); float ux = F[3], uy = F[4], uz = F[5], vx = F[6], vy = F[7], vz = F[8], a0 = vy < 0 ? -1 : 1;
         for (int i = 0; i < 4; i++) {
             float a = i * PI / 2, c = cos(a), s = sin(a) * a0, q0 = 0.5f * p, q1 = (i == 0 ? 2.4f : 2.1f) * p * in, dx = ux * c + vx * s, dy = uy * c + vy * s, dz = uz * c + vz * s;
             int col = i == 0 ? BRASS : i == 1 ? RED : i == 2 ? IRON : JADE;
-            bar(m, dx * q0, dy * q0, dz * q0, dx * q1, dy * q1, dz * q1, 0.3f * p * (1 - e * e), col, 1 - e * e);
+            bar(m, dx * q0, 1.2f + dy * q0, dz * q0, dx * q1, 1.2f + dy * q1, dz * q1, 0.3f * p * (1 - e * e), col, 1 - e * e);
         }
         ripple(m, 0, -0.7f, 0, 0, 1, 0, 2.6f * p, e * 1.2f, SUN);
     }

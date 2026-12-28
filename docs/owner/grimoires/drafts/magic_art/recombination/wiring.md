@@ -21,8 +21,8 @@
 
 ## Not happy with
 - mana_corkscrew from straight behind is an orange spiral disc with blocks round it; only from the side is it clearly a drill.
-- mana_rocket_punch from behind is mostly jet flame round the wrist; the knuckles and thumb show from the side only.
-- house_plank_volley is small at range (one of three boards, and it flies along the look line).
+- mana_rocket_punch is bigger now but still small straight behind the caster at long range.
+- house_plank_volley: the three boards fan out only 3.3 blocks each side at the far end, so straight behind they overlap.
 - plank_snare and room_swap read small from 7 to 8 blocks; they are sized to the one foe they act on.
-- bulwark stands at 3.4 blocks, so a third-person camera sits close behind the wall for the first seconds; the real plank blocks at radius 2 are inside it.
+- bulwark stands at 3.4 blocks; the side of the wall toward the viewer now drops to a low foundation. The real plank blocks at radius 2 are inside it.
 - Nothing was seen in the game, only in the film tool; motion feel, first person and overlap with the old props are unchecked.

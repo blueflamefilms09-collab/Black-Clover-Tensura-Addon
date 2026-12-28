@@ -166,22 +166,22 @@ final class KotodamaSpells extends MagicArt {
             if (q <= 0) continue;
             float a = (k - (n - 1) / 2f) * pitch / R, rx = -sin(a), rz = cos(a);
             float x = cx + R * (cos(a) - 1), y = cy, z = R * sin(a), slam = 1 + 1.3f * (1 - ease(q / 4f)), size = c * slam * (1 - 0.6f * gone);
-            float apart = 0, flat = 1, left = 1;
+            float apart = 0, flat = 1, left = 1, mid = (n - 1) / 2f, off = k - mid;    // every word also stands in its own shape
             int dark = INK, light = 0xFF22143C, rimD = 0xFF6E30E0, rimL = 0xFFA474FF;
             switch (spell) {
-                case SHATTER -> { float b = ease((t - 16) / 12f); apart = b * 1.5f; x += b * 0.9f * (rnd(k, 3) - 0.2f); y += b * (rnd(k, 5) - 0.6f) * 1.2f; size *= 1 - 0.5f * smooth((t - 24) / 12f); }
-                case HEAL -> { dark = 0xFF8468C8; light = WHITE; rimD = 0xFF5A24B0; rimL = BRIGHT; y += 0.012f * q + 0.08f * sin(t * 0.3f + k); }
-                case SLUDGE -> y -= 0.18f * smooth((t - 14) / 20f);
+                case SHATTER -> { y += k % 2 == 0 ? 0.55f : -0.35f; float b = ease((t - 16) / 12f); apart = b * 1.5f; x += b * 0.9f * (rnd(k, 3) - 0.2f); y += b * (rnd(k, 5) - 0.6f) * 1.2f; size *= 1 - 0.5f * smooth((t - 24) / 12f); }
+                case HEAL -> { dark = 0xFF8468C8; light = WHITE; rimD = 0xFF5A24B0; rimL = BRIGHT; float g = off / Math.max(1, mid) * 1.15f; x = cx; rx = 0; rz = 1; z = 1.9f * sin(g); y = cy - 0.75f + 1.6f * cos(g) + 0.012f * q + 0.08f * sin(t * 0.3f + k); }
+                case SLUDGE -> y += 0.95f * (Math.abs(off) / Math.max(1, mid) - 0.7f) - 0.18f * smooth((t - 14) / 20f);
                 case TRIDENT -> { float b = ease((t - 17) / 7f); x += 0.5f * b; }
-                case REJECT -> { float b = ease((t - 16) / 5f); int side = k < n / 2 ? -1 : 1; y += side * 0.3f * b; x += 0.2f * b; rimD = 0xFF6A20C8; }
-                case FALL -> { float down = smooth(q / 7f); y += 1.5f * (1 - down * down); float d2 = clamp((t - 26 - k) / 8f); y -= 1.9f * d2 * d2; }
+                case REJECT -> { y += off * 0.34f; float b = ease((t - 16) / 5f); int side = k < n / 2 ? -1 : 1; y += side * 0.3f * b; x += 0.2f * b; rimD = 0xFF6A20C8; }
+                case FALL -> { float down = smooth(q / 7f); x = cx; rx = 0; rz = 1; z = 1.9f; size *= 0.73f; y = cy - 1.0f + (n - 1 - k) * 8.1f * c * 0.73f; y += 1.5f * (1 - down * down); float d2 = clamp((t - 26 - k) / 8f); y -= 1.9f * d2 * d2; }
                 case REVEAL -> { dark = 0xFFD8C8FF; light = WHITE; rimD = INK; rimL = DUSK; }
-                case SLEEP -> { float b = smooth(q / 16f); y += -0.28f * b * (0.4f + rnd(k, 7)) + 0.07f * sin(t * 0.2f + k * 1.4f); rimD = 0xFF6650C0; rimL = 0xFFCDBCFF; dark = 0xFF1C1650; light = 0xFF4A3C98; }
+                case SLEEP -> { float b = smooth(q / 16f); y += b * (0.55f * sin(t * 0.13f + k * 1.6f) - 0.1f); rimD = 0xFF6650C0; rimL = 0xFFCDBCFF; dark = 0xFF1C1650; light = 0xFF4A3C98; }
                 case PETRIFY -> { float b = smooth((t - 10 - k) / 6f); dark = blend(dark, STONE_D, b); light = blend(light, STONE_L, b); rimD = blend(rimD, 0xFF54505C, b); rimL = blend(rimL, 0xFFD8D4E0, b); }
                 case COWER -> { float j = 0.06f + 0.05f * sin(t * 0.3f); x += j * sin(t * 5.3f + k * 2); y += j * sin(t * 6.7f + k * 3); z += j * sin(t * 4.1f + k); rimD = 0xFF7A0E78; rimL = 0xFFFF60A0; }
                 case BANISH -> { float b = clamp((t - 17) / 15f); b *= b; float away = (k - (n - 1) / 2f); x += 3.2f * b; z += away * 0.9f * b; y += b * 0.8f; size *= 1 - 0.75f * b; }
                 case REVERSE -> { flat = cos(PI * smooth((t - 14 - k * 0.6f) / 8f)); }
-                case DRAIN -> { float b = smooth((t - 18 - k * 0.8f) / 16f); x -= 1.6f * b * b; y -= 0.9f * b * b; z *= 1 - 0.7f * b; size *= 1 - 0.8f * b; }
+                case DRAIN -> { float b = smooth((t - 16 - k * 1.6f) / 18f), g = PI / 2 - TAU * k / n + t * 0.11f, rad = 1.3f * (1 - 0.85f * b); x = cx - 1.2f * b * b; rx = 0; rz = 1; z = rad * cos(g); y = cy + 0.45f + rad * sin(g); size *= 1 - 0.6f * b; }
                 default -> { }
             }
             left *= end;
@@ -233,6 +233,11 @@ final class KotodamaSpells extends MagicArt {
                     FlowSolids.point3(m, cx + sin(a) * q * 0.5f, cy + cos(a) * q, z + sin(a) * q, 0.05f, cos(a) * 0.45f, sin(a) * 0.45f, 0.11f * (1 - e), 0.07f * (1 - e), 0.3f, 0.25f, 3, a + t, i % 3 == 0 ? VIOLET : INK, i % 3 == 0 ? WHITE : DUSK, 1);
                 }
                 if (e > 0 && e < 0.4f) m.light(cx, cy, 0, 1.6f, BRIGHT, 1 - e / 0.4f);
+                float crack = ease((t - 6) / 5f) * (1 - smooth((t - 18) / 8f));                    // one jagged crack right across it
+                if (crack > 0) for (int o = 0; o < 2; o++) {
+                    for (int i = 0; i <= 10; i++) { float z = (i / 5f - 1) * (half + 0.6f) * crack; m.point(cx - 0.45f - o * 0.02f, cy + (i % 2 == 0 ? 0.3f : -0.3f) + (rnd(i, 12) - 0.5f) * 0.5f, z, (o == 0 ? 0.17f : 0.06f) * end, alpha(o == 0 ? VIOLET : WHITE, end)); }
+                    m.ribbon(SOFT, false, 0, 0.5f);
+                }
             }
             case HEAL -> {
                 for (int i = 0, k = m.some(9, 5); i < k; i++) {
@@ -241,15 +246,17 @@ final class KotodamaSpells extends MagicArt {
                 }
                 m.halo(cx, cy, 0, 0.8f, half * 1.1f, alpha(PALE, 0.35f * in * end));
             }
-            case TRIDENT -> {                                                                     // the three points that the word forges, and thrust forward
-                float g = ease((t - 12) / 7f), go = ease((t - 19) / 9f);
-                if (g > 0) for (int s = -1; s <= 1; s++) {
-                    float x = cx - 0.4f + 2.4f * go, z = s * 0.75f, long_ = (s == 0 ? 2.6f : 1.9f) * g;
-                    FlowSolids.point3(m, x, cy - 0.75f, z, long_, 0, 0, 0.23f * g, 0.09f, 0.55f, 0.55f, 4, PI / 4, INK, BRIGHT, end);
-                    if (s != 0) bar(m, x, cy - 0.75f, 0, x, cy - 0.75f, z, 0.12f * g, VIOLET, PALE, end);
-                    m.streak(SPARK, true, x + long_ * 0.4f, cy - 0.75f, z, long_ * 0.75f, 0, 0, 0.14f, alpha(VIOLET, 0), alpha(BRIGHT, 0.8f * g * end));
+            case TRIDENT -> {                                                                     // a great trident stands up through the word, then thrusts forward
+                float g = ease((t - 3) / 8f), go = ease((t - 19) / 9f), x = cx + 0.4f + 1.8f * go, base = cy + 0.55f + 0.35f * go;
+                if (g > 0) {
+                    for (int u = -1; u <= 1; u++) {
+                        float z = u * 0.95f, high = (u == 0 ? 2.3f : 1.7f) * g;
+                        FlowSolids.point3(m, x, base, z, 0, high, 0, 0.3f * g, 0.13f, 0.55f, 0.55f, 4, PI / 4, INK, BRIGHT, end);
+                        m.streak(SPARK, true, x, base + high * 0.5f, z, 0, high * 0.8f, 0, 0.16f, alpha(VIOLET, 0), alpha(BRIGHT, 0.8f * g * end));
+                    }
+                    bar(m, x, base, -1.1f * g, x, base, 1.1f * g, 0.17f * g, VIOLET, PALE, end);
+                    bar(m, x, base - 2.1f * g, 0, x, base, 0, 0.14f * g, INK, VIOLET, end);
                 }
-                if (g > 0) bar(m, cx - 1.3f + 2.4f * go, cy - 0.75f, 0, cx - 0.4f + 2.4f * go, cy - 0.75f, 0, 0.13f * g, INK, DUSK, end);
             }
             case SEAL -> {                                                                        // chains cross the word and a lock bites them
                 float g = ease((t - 6) / 8f);
@@ -273,22 +280,22 @@ final class KotodamaSpells extends MagicArt {
             }
             case FALL -> {
                 for (int i = 0, k = m.some(14, 8); i < k; i++) {
-                    float e = frac(t / 9f + rnd(i, 4)), z = (rnd(i, 5) - 0.5f) * 2.3f * half, x = cx + 0.1f + 0.3f * rnd(i, 6), y = cy + 1.8f - 3.0f * e;
+                    float e = frac(t / 9f + rnd(i, 4)), z = 1.9f + (rnd(i, 5) - 0.5f) * 1.8f, x = cx + 0.1f + 0.3f * rnd(i, 6), y = cy + 2.6f - 4.0f * e;
                     m.streak(SPARK, false, x, y + 0.9f, z, 0, -0.9f, 0, 0.06f, alpha(DUSK, 0), alpha(i % 3 == 0 ? BRIGHT : VIOLET, sin(PI * e) * end * in));
                 }
             }
             case REVEAL -> {                                                                      // light breaks out from behind the word
                 float g = ease((t - 4) / 10f);
                 for (int i = 0, k = m.some(18, 10); i < k; i++) {
-                    float a = TAU * i / k + t * 0.02f, q = (i % 2 == 0 ? 2.6f : 1.7f) * g, x = cx + 0.55f;
-                    m.point(x, cy, 0, 0.02f, alpha(WHITE, 0.9f * end)); m.point(x, cy + sin(a) * q * 0.62f, cos(a) * q * 1.4f, 0.17f, alpha(i % 2 == 0 ? BRIGHT : VIOLET, 0.0f));
+                    float a = TAU * i / k + t * 0.02f, q = (i % 2 == 0 ? 3.9f : 2.4f) * g, x = cx + 0.55f;
+                    m.point(x, cy, 0, 0.02f, alpha(WHITE, 0.9f * end)); m.point(x, cy + sin(a) * q * 0.62f, cos(a) * q, 0.3f, alpha(i % 2 == 0 ? BRIGHT : VIOLET, 0.0f));
                     m.ribbon(SOFT, true, 0, 0.5f);
                 }
                 m.halo(cx, cy, 0, 0.9f, 2.0f, alpha(PALE, 0.6f * g * end));
             }
             case SLEEP -> {
                 for (int i = 0; i < 5; i++) {
-                    float e = frac(t / 34f + i * 0.21f), z = half * 0.55f + 0.9f * e + 0.18f * sin(e * 9 + i), y = cy + 0.2f + 1.5f * e, h = c * (0.6f + 1.2f * e) * (1 - smooth((e - 0.8f) / 0.2f)) * end * in;
+                    float e = frac(t / 34f + i * 0.21f), z = half * 0.55f + 0.9f * e + 0.18f * sin(e * 9 + i), y = cy + 0.6f + 1.9f * e, h = c * (1.0f + 2.0f * e) * (1 - smooth((e - 0.8f) / 0.2f)) * end * in;
                     bar(m, cx - 0.5f, y + h, z - h, cx - 0.5f, y + h, z + h, h * 0.3f, 0xFF8A74E0, PALE, end); bar(m, cx - 0.5f, y + h, z + h, cx - 0.5f, y - h, z - h, h * 0.3f, 0xFF8A74E0, PALE, end); bar(m, cx - 0.5f, y - h, z - h, cx - 0.5f, y - h, z + h, h * 0.3f, 0xFF8A74E0, PALE, end);
                 }
             }
@@ -298,6 +305,10 @@ final class KotodamaSpells extends MagicArt {
                     float z = s * 0.85f;
                     FlowSolids.point3(m, cx - 0.1f, cy + 1.05f, z - s * 0.5f, 0, 0.36f, s * 0.9f, 0.16f * g, 0.02f, 0.45f, 0.4f, 4, PI / 4, 0xFFC01858, 0xFFFFC0E0, g);
                     m.halo(cx - 0.1f, cy + 1.2f, z, 0.3f, 0.75f, alpha(0xFFE02070, 0.7f * g));
+                }
+                for (int u = -1; u <= 1; u += 2) {                                               // and two great horns rise from it
+                    FlowSolids.point3(m, cx + 0.3f, cy + 0.5f, u * 1.1f, 0, 0.7f * g, u * 0.9f * g, 0.3f * g, 0.22f * g, 0.3f, 0.6f, 4, 0, INK, 0xFFA02870, end);
+                    FlowSolids.point3(m, cx + 0.3f, cy + 1.15f, u * 1.9f, 0, 1.3f * g, u * 0.05f, 0.23f * g, 0.17f * g, 0.02f, 0.6f, 4, 0, INK, 0xFFA02870, end);
                 }
                 m.sprite(SMOKE, false, cx + 0.6f, cy + 0.9f, 0, 2.2f * g, t * 0.05f, alpha(INK, 0.85f * g));
             }
@@ -318,8 +329,20 @@ final class KotodamaSpells extends MagicArt {
                     FlowSolids.point3(m, cx + sin(a) * 0.35f, y, z, 0, cos(a) * da, -sin(a) * (half + 0.4f) * da * 0.6f, 0.2f * g, 0.2f * g, 0.02f, 0.3f, 4, 0, VIOLET, PALE, g);
                 }
             }
+            case PETRIFY -> {                                                                     // stone teeth grow out of the word, above and below
+                float g = ease((t - 9) / 8f);
+                if (g > 0) for (int i = 0, k = 11; i < k; i++) {
+                    float z = (i / 5f - 1) * (half + 0.2f), a = z / R, x = cx + R * (cos(a) - 1) + 0.15f, high = (0.55f + 0.9f * rnd(i, 13)) * g * (i % 2 == 0 ? 1 : 0.6f), lean = (rnd(i, 14) - 0.5f) * 0.4f;
+                    FlowSolids.point3(m, x, cy + 0.45f, R * sin(a), 0, high, lean, 0.22f * g, 0.2f * g, 0.02f, 0.7f, 4, i, STONE_D, STONE_L, end);
+                    FlowSolids.point3(m, x, cy - 0.45f, R * sin(a), 0, -high * 0.6f, -lean, 0.2f * g, 0.18f * g, 0.02f, 0.7f, 4, i, STONE_D, STONE_L, end);
+                }
+            }
             case DRAIN -> {
-                float g = span(t, 14, 20, dur - 8, dur);
+                float g = span(t, 14, 20, dur - 8, dur), wheel = span(t, 3, 9, dur - 8, dur);
+                for (int arm = 0; arm < 3; arm++) {                                               // the letters ride a whirl that winds in
+                    for (int i = 0; i <= 10; i++) { float f = i / 10f, a = t * 0.11f + arm * TAU / 3 + f * 3.4f, q = 2.2f * (1 - f) + 0.1f; m.point(cx + 0.35f, cy + 0.45f + sin(a) * q, cos(a) * q, 0.2f * sin(PI * (f * 0.9f + 0.05f)) * wheel, alpha(blend(VIOLET, INK, f), wheel)); }
+                    m.ribbon(SOFT, false, 0, 0.5f);
+                }
                 for (int i = 0, k = m.some(16, 8); i < k; i++) {
                     float e = frac(t / 13f + rnd(i, 8)), z = (rnd(i, 9) - 0.5f) * 2 * half;
                     mote(m, mix(cx, -0.5f, e * e), mix(cy + (rnd(i, 10) - 0.5f), 0.1f, e), z * (1 - 0.8f * e), c * 0.55f * sin(PI * e), t * 0.3f + i, i % 3 == 0, g);

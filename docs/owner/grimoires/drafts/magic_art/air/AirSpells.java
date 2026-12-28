@@ -71,19 +71,20 @@ final class AirSpells extends MagicArt {
             m.turned(SOFT, false, x, y, z, dx, dy, dz, 6, 0, 0, 0.5f, 0.5f, 0, pass == 0 ? RIM : EVEN);
         }
     }
+    private static float arch; // bows the horns across the blade, so that it reads as a crescent from behind too
     /** A crescent of pressed air: its middle at c, its horns along s, its edge towards f (both unit). A wedge {@code thick} across at its blunt back, so that it shows from behind too; a white front with a dark lip. */
     private static void crescent(MagicMesh m, float cx, float cy, float cz, float fx, float fy, float fz, float sx, float sy, float sz, float half, float sweep, float deep, float thick, float left) {
         if (left < 0.04f || half < 0.1f) return; int n = m.some(16, 8); float nx = fy * sz - fz * sy, ny = fz * sx - fx * sz, nz = fx * sy - fy * sx;
         for (int side = -1; side <= 1; side += 2) {
             for (int k = 0; k < 5; k++) for (int i = 0; i <= n; i++) {
-                float u = 2f * i / n - 1, round = (float) Math.pow(Math.max(0, 1 - u * u), 0.55), w = deep * round, back = -sweep * u * u, at = k == 0 ? back - w : k == 1 ? back - 0.5f * w : k == 2 ? back : k == 3 ? back + 0.11f * w + 0.02f : back + 0.22f * w + 0.04f, up = side * 0.5f * thick * round * (k == 0 ? 1 : k == 1 ? 0.6f : k == 2 ? 0.08f : 0), o = u * half;
+                float u = 2f * i / n - 1, round = (float) Math.pow(Math.max(0, 1 - u * u), 0.55), w = deep * round, back = -sweep * u * u, at = k == 0 ? back - w : k == 1 ? back - 0.5f * w : k == 2 ? back : k == 3 ? back + 0.11f * w + 0.02f : back + 0.22f * w + 0.04f, up = arch * (u * u - 0.4f) + side * 0.5f * thick * round * (k == 0 ? 1 : k == 1 ? 0.6f : k == 2 ? 0.08f : 0), o = u * half;
                 int c = k == 0 ? alpha(SLATE, 0.85f * left) : k == 1 ? alpha(MID, 0.55f * left) : k == 2 ? alpha(WHITE, 0.98f * left) : k == 3 ? alpha(SLATE, 0.95f * left) : alpha(SLATE, 0);
                 m.node(cx + fx * at + sx * o + nx * up, cy + fy * at + sy * o + ny * up, cz + fz * at + sz * o + nz * up, 0.5f, 0.5f, c);
             }
             m.net(SOFT, false, n + 1);
         }
         for (int k = 0; k < 3; k++) for (int i = 0; i <= n; i++) {                                    // the blunt back
-            float u = 2f * i / n - 1, round = (float) Math.pow(Math.max(0, 1 - u * u), 0.55), at = -sweep * u * u - deep * round, up = (k - 1) * 0.5f * thick * round, o = u * half;
+            float u = 2f * i / n - 1, round = (float) Math.pow(Math.max(0, 1 - u * u), 0.55), at = -sweep * u * u - deep * round, up = arch * (u * u - 0.4f) + (k - 1) * 0.5f * thick * round, o = u * half;
             m.node(cx + fx * at + sx * o + nx * up, cy + fy * at + sy * o + ny * up, cz + fz * at + sz * o + nz * up, 0.5f, 0.5f, alpha(k == 1 ? PALE : SLATE, (k == 1 ? 0.35f : 0.8f) * left));
         }
         m.net(SOFT, false, n + 1);
@@ -144,18 +145,20 @@ final class AirSpells extends MagicArt {
 
     /** Air Blade: one wide crescent of pressed air, tipped to one side, that ploughs up the ground under it. */
     private static void blade(MagicMesh m, float t, float dur, float L, float p) {
-        float x = 1.3f + (L - 0.5f) * clamp(t / dur), y = -0.4f, out = 1 - smooth((t - dur + 4) / 4), grow = ease((t + 1) / 4), c = cos(1.0f), s = sin(1.0f), half = 2.25f * grow;
+        float x = 1.3f + (L - 0.5f) * clamp(t / dur), y = 0.1f, out = 1 - smooth((t - dur + 4) / 4), grow = ease((t + 1) / 4), c = cos(0.5f), s = sin(0.5f), half = 3.1f * grow;
         if (t < 6) { float e = ease(t / 6); donut(m, 1.8f, y, 0, 1, 0, 0, 0.5f + 1.2f * e, 0.15f * (1 - e * 0.6f), 1 - e * e); }
         if (t < 15) for (int k = 0; k < 2; k++) {                                            // the swing that threw it: a long sweep left hanging in front of you, as tilted as the blade
-            for (int j = 0; j <= 16; j++) { float f = j / 16f, a = mix(-1.25f, 1.25f, f) + (k == 0 ? 0 : PI), q = 2.3f + 0.5f * ease(t / 12), v = cos(a) * q, side = sin(a) * q;
-                m.point(2.2f + 0.6f * sin(PI * f), y + s * v - c * side * 0.35f, c * v + s * side * 0.35f, 0.24f * sin(PI * (0.04f + 0.92f * f)) * clamp(t * 0.5f), alpha(blend(DEEP, WHITE, f), (1 - smooth((t - 7) / 8)))); }
+            for (int j = 0; j <= 16; j++) { float f = j / 16f, a = mix(-1.25f, 1.25f, f) + (k == 0 ? 0 : PI), q = 3.0f + 0.6f * ease(t / 12), v = cos(a) * q, side = sin(a) * q;
+                m.point(2.2f + 0.6f * sin(PI * f), y + s * v - c * side * 0.35f, c * v + s * side * 0.35f, 0.38f * sin(PI * (0.04f + 0.92f * f)) * clamp(t * 0.5f), alpha(blend(DEEP, WHITE, f), (1 - smooth((t - 7) / 8)))); }
             m.ribbon(SOFT, false, 0, 0.5f);
         }
-        crescent(m, x, y, 0, 1, 0, 0, 0, s, c, half, 1.35f * grow, 1.4f * grow, 1.25f * grow, out);
-        for (int k = 1; k <= 2; k++) if (x - 1.35f * k > 1.4f) crescent(m, x - 1.5f * k, y, 0, 1, 0, 0, 0, s, c, half * (1 - 0.14f * k), 1.1f, 0.75f, 0.6f, (0.8f - 0.24f * k) * out);
+        arch = 2.2f * grow;
+        crescent(m, x, y, 0, 1, 0, 0, 0, s, c, half, 1.9f * grow, 2.0f * grow, 1.8f * grow, out);
+        for (int k = 1; k <= 2; k++) if (x - 1.35f * k > 1.4f) crescent(m, x - 2.0f * k, y, 0, 1, 0, 0, 0, s, c, half * (1 - 0.12f * k), 1.6f, 1.1f, 0.9f, (0.85f - 0.22f * k) * out);
+        arch = 0;
         for (int k = -1; k <= 1; k += 2) {                                                   // the two horns draw their wakes
-            float hz = k * c * half, hy = y + k * s * half;
-            for (int j = 0; j <= 7; j++) { float f = j / 7f, at = x - 1.25f * grow - 9.0f * (1 - f); m.point(Math.max(1.2f, at), hy, hz, 0.36f * f, alpha(blend(DEEP, WHITE, f * f), f * out)); }
+            float hz = k * c * half + s * 1.3f * grow, hy = y + k * s * half - c * 1.3f * grow;   // the arched horn tips
+            for (int j = 0; j <= 7; j++) { float f = j / 7f, at = x - 1.25f * grow - 9.0f * (1 - f); m.point(Math.max(1.2f, at), hy, hz, 0.6f * f, alpha(blend(DEEP, WHITE, f * f), f * out)); }
             m.ribbon(SOFT, false, 0, 0.5f);
         }
         for (int i = 0; i < 10; i++) {                                                       // dust and clods thrown up behind it
@@ -339,12 +342,12 @@ final class AirSpells extends MagicArt {
 
     /** Pressure Burst, the second before: the orb swells and trembles, pulling rings, dust and ground up into it; a ring on the floor shows how far it will throw. */
     private static void swell(MagicMesh m, float t, float dur) {
-        float e = clamp(t / dur), q = 0.55f + 1.25f * ease(e) + 0.05f * e * sin(t * 2.6f), y = 1.3f;
+        float e = clamp(t / dur), q = 0.9f + 1.5f * ease(e) + 0.05f * e * sin(t * 2.6f), y = 2.1f;
         m.ring(-q * 0.8f, 0.02f, alpha(SLATE, 0.8f)); m.ring(-q * 0.55f, q * 0.6f, alpha(DEEP, 0.72f)); m.ring(0, q * 0.82f, alpha(MID, 0.6f)); m.ring(q * 0.55f, q * 0.6f, alpha(PALE, 0.4f)); m.ring(q * 0.8f, 0.02f, alpha(WHITE, 0.5f));
         m.turned(SOFT, false, 0, y, 0, 0, 1, 0, 16, 0, 0, 0.5f, 0.5f, 0, EVEN);              // something in the middle: the air packed so tight it shows
         lens(m, 0, y, 0, q, 0.04f + 0.07f * e, t * 1.6f, 1);
         lens(m, 0, y, 0, q * 0.55f, 0.1f, -t * 2, 0.9f);
-        for (int k = 0; k < 3; k++) { float a = t * (0.13f + 0.03f * k) + k * 2.1f, f = frac(t * 0.075f + k / 3f); donut(m, 0, y, 0, sin(a) * 0.8f, cos(a * 0.7f + k), cos(a) * 0.8f, q * (2.0f - 0.95f * f), 0.16f, sin(PI * f) * smooth(t / 5)); }
+        for (int k = 0; k < 3; k++) { float a = t * (0.13f + 0.03f * k) + k * 2.1f, f = frac(t * 0.075f + k / 3f); donut(m, 0, y, 0, sin(a) * 0.8f, cos(a * 0.7f + k), cos(a) * 0.8f, q * (2.0f - 0.95f * f), 0.28f, sin(PI * f) * smooth(t / 5)); }
         for (int i = 0, n = m.some(10, 6); i < n; i++) {                                     // air dragged in
             float a = i * 2.39996f, up = -0.35f + 1.5f * rnd(i, 1), f = frac(t * 0.075f + rnd(i, 2)), d = 4.2f * (1 - f) + q * 0.6f, dx = cos(a) * cos(up), dy = sin(up), dz = sin(a) * cos(up); if (y + dy * d < 0.1f) dy = -dy * 0.4f;
             m.point(dx * d, y + dy * d, dz * d, 0.03f, alpha(PALE, 0)); m.point(dx * (d - 0.6f), y + dy * (d - 0.6f), dz * (d - 0.6f), 0.11f * f + 0.03f, alpha(DEEP, 0.9f * sin(PI * f))); m.point(dx * (d - 1.1f), y + dy * (d - 1.1f), dz * (d - 1.1f), 0.015f, alpha(WHITE, sin(PI * f))); m.ribbon(SOFT, false, 0, 0.5f);
@@ -359,16 +362,16 @@ final class AirSpells extends MagicArt {
         float in = ease(t / 6), out = 1 - smooth((t - dur + 8) / 8), live = in * out, w = r / 1.3f; if (live < 0.03f) return;
         for (int k = 0; k < 3; k++) {
             float f = frac(t / 15f + k / 3f), q = w * (2.0f - 1.4f * ease(f)), y = 0.45f + 0.55f * k;
-            donut(m, 0, y, 0, 0.16f * sin(k * 2.2f), 1, 0.16f * cos(k * 1.7f), q, 0.11f + 0.1f * f, live * smooth(f * 5) * (1 - smooth((f - 0.82f) / 0.18f)));
+            donut(m, 0, y, 0, 0.16f * sin(k * 2.2f), 1, 0.16f * cos(k * 1.7f), q, 0.18f + 0.14f * f, live * smooth(f * 5) * (1 - smooth((f - 0.82f) / 0.18f)));
             donut(m, 0, y, 0, 0, 1, 0, 0.56f * w, 0.05f, 0.85f * live);
         }
-        lens(m, 0, 1.95f, 0, (0.95f + 0.08f * sin(t * 1.9f)) * w * in, 0.14f, t, out);
+        lens(m, 0, 1.95f, 0, (1.2f + 0.08f * sin(t * 1.9f)) * w * in, 0.14f, t, out);
         for (int i = 0, n = m.some(7, 4); i < n; i++) {                                      // the air going
             float a = i * TAU / n + t * 0.05f, f0 = frac(t * 0.06f + rnd(i, 1));
-            for (int j = 0; j <= 8; j++) { float f = j / 8f, u = f0 * 0.55f + f * 0.5f, q = w * (0.35f + 1.05f * sin(PI * u * 0.75f) * (1 - u * 0.55f)); m.point(cos(a + u * 3.2f) * q, 1.9f + 2.1f * u, sin(a + u * 3.2f) * q, 0.19f * sin(PI * (0.05f + 0.9f * f)), alpha(blend(SLATE, WHITE, f), live * (0.35f + 0.65f * sin(PI * clamp(f0 + 0.05f))))); }
+            for (int j = 0; j <= 8; j++) { float f = j / 8f, u = f0 * 0.55f + f * 0.5f, q = w * (0.35f + 1.05f * sin(PI * u * 0.75f) * (1 - u * 0.55f) + 1.3f * u * u); m.point(cos(a + u * 3.2f) * q, 1.9f + 3.5f * u, sin(a + u * 3.2f) * q, 0.34f * sin(PI * (0.05f + 0.9f * f)), alpha(blend(SLATE, WHITE, f), live * (0.35f + 0.65f * sin(PI * clamp(f0 + 0.05f))))); }
             m.ribbon(SOFT, false, 0, 0.5f);
         }
-        donut(m, 0, 3.55f, 0, 0, 1, 0, 0.3f * w + 0.07f * sin(t * 0.8f), 0.09f, live);
+        donut(m, 0, 5.3f, 0, 0, 1, 0, 1.5f * w + 0.15f * sin(t * 0.8f), 0.2f, live);
         floorRing(m, 0, 0, 0, r * 1.25f * (1 - 0.3f * frac(t / 15f)), 0.4f, live);
         for (int i = 0, n = m.some(8, 4); i < n; i++) { float f = frac(t * 0.045f + rnd(i, 3)), a = i * 2.4f + t * 0.09f, q = w * (1.5f - 1.0f * f); clod(m, i, cos(a) * q, 0.1f + 3.0f * f * f, sin(a) * q, 0.018f * live * sin(PI * f), t * 0.2f + i); }
     }
@@ -392,10 +395,10 @@ final class AirSpells extends MagicArt {
 
     /** Updraft: the ground bursts and a pillar of air roars up round you, rings racing up it and blocks of earth riding it. */
     private static void updraft(MagicMesh m, float t, float dur, float r) {
-        float in = ease(t / 5), out = 1 - smooth((t - dur + 9) / 9), high = 7.0f * ease(t / 9), live = in * out; if (live < 0.02f) return;
+        float in = ease(t / 5), out = 1 - smooth((t - dur + 9) / 9), high = 5.6f * ease(t / 9), live = in * out; if (live < 0.02f) return;
         for (int pass = 0; pass < 2; pass++) {
             float k = pass == 0 ? 1 : 0.86f; int c = pass == 0 ? SLATE : WHITE;
-            m.ring(0, r * 0.68f * k * in, alpha(c, 0.7f * live)); m.ring(high * 0.2f, r * 0.42f * k * in, alpha(c, 0.45f * live)); m.ring(high * 0.6f, r * 0.4f * k * in, alpha(c, 0.4f * live)); m.ring(high, r * 0.6f * k * in, alpha(c, 0));
+            m.ring(0, r * 0.68f * k * in, alpha(c, 0.6f * live)); m.ring(high * 0.2f, r * 0.46f * k * in, alpha(c, 0.22f * live)); m.ring(high * 0.6f, r * 0.45f * k * in, alpha(c, 0.18f * live)); m.ring(high, r * 0.6f * k * in, alpha(c, 0));
             m.turned(SOFT, false, 0, 0, 0, 0, 1, 0, 24, 0, 0, 0.5f, 0.5f, 0, RIM);
         }
         for (int k = 0; k < 5; k++) { float f = frac(t * 0.085f + k / 5f), y = high * f; donut(m, 0, y + 0.15f, 0, 0.1f * sin(k * 2.0f), 1, 0.1f * cos(k * 2.6f), r * (0.66f - 0.28f * sin(PI * clamp(f * 0.9f))), 0.14f * (1 - 0.6f * f), live * (1 - f * f)); }
@@ -499,15 +502,16 @@ final class AirSpells extends MagicArt {
     private static void cut(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), o = ease(t / 6), out = 1 - e * e;
         m.facing(0, 0, 0, G);
+        float up = 0.9f * o;
         for (int k = -1; k <= 1; k += 2) {
             float fx = 0.71f * G[3], fy = 0.71f * k, fz = 0.71f * G[5], sx = -0.71f * k * G[3], sy = 0.71f, sz = -0.71f * k * G[5];
             float go = 1.0f * o * p;
-            crescent(m, fx * go, fy * go, fz * go, fx, fy, fz, sx, sy, sz, 1.8f * p * (0.6f + 0.4f * o), 1.0f * p, 1.0f * p, 0.5f * p, out);
-            for (int j = 0; j <= 12; j++) { float f = j / 12f, u = (2 * f - 1) * 2.8f * p * ease(t / 4);                // the cut it leaves: a long slash of each diagonal
-                m.point(G[3] * u * 0.71f, k * u * 0.71f, G[5] * u * 0.71f, 0.22f * p * sin(PI * (0.04f + 0.92f * f)) * (1 - e), alpha(k < 0 ? WHITE : PALE, out)); }
+            crescent(m, fx * go, fy * go + up, fz * go, fx, fy, fz, sx, sy, sz, 2.2f * p * (0.6f + 0.4f * o), 1.2f * p, 1.4f * p, 0.7f * p, out);
+            for (int j = 0; j <= 12; j++) { float f = j / 12f, u = (2 * f - 1) * 3.2f * p * ease(t / 4);                // the cut it leaves: a long slash of each diagonal
+                m.point(G[3] * u * 0.71f, k * u * 0.71f + up, G[5] * u * 0.71f, 0.38f * p * sin(PI * (0.04f + 0.92f * f)) * (1 - e), alpha(k < 0 ? WHITE : PALE, out)); }
             m.ribbon(SOFT, false, 0, 0.5f);
         }
-        lens(m, 0, 0, 0, 1.3f * p * o, 0.08f, t, 1 - smooth(e * 1.4f));
+        lens(m, 0, up, 0, 1.7f * p * o, 0.08f, t, 1 - smooth(e * 1.4f));
         donut(m, 0, 0, 0, 0, 1, 0, 0.5f * p + 1.7f * p * ease(e), 0.12f * p * (1 - e), 1 - e);
         for (int i = 0; i < 6; i++) { float a = i * TAU / 6, q = p * (0.6f + 1.3f * o); dust(m, cos(a) * q, -0.7f, sin(a) * q, p * (0.22f + 0.25f * e), 1 - e, i, t); }
     }
@@ -548,11 +552,11 @@ final class AirSpells extends MagicArt {
         float e = clamp(t / dur), o = ease(t / 4), out = 1 - smooth((e - 0.4f) / 0.6f), R = 2.3f * p;
         for (int i = 0; i < 6; i++) {
             float u = i < 3 ? 0.6f : -0.25f, a = i * 2.1f + 0.4f, s = (float) Math.sqrt(1 - u * u), dx = cos(a) * s, dy = u, dz = sin(a) * s;
-            spike(m, dx * R * 0.12f, dy * R * 0.12f, dz * R * 0.12f, dx * R * (0.4f + 0.6f * o), dy * R * (0.4f + 0.6f * o), dz * R * (0.4f + 0.6f * o), 0.3f * (1 - 0.6f * e), out);
+            spike(m, dx * R * 0.12f, 0.6f + dy * R * 0.12f, dz * R * 0.12f, dx * R * (0.5f + 0.7f * o), dy * R * (0.5f + 0.7f * o), dz * R * (0.5f + 0.7f * o), 0.52f * (1 - 0.6f * e), out);
         }
-        donut(m, 0, 0, 0, 1, 0, 0, R * (0.25f + 0.7f * o), 0.19f * (1 - e), out);
+        donut(m, 0, 0.6f, 0, 1, 0, 0, R * (0.3f + 0.8f * o), 0.34f * (1 - e), out);
         m.light(0, 0, 0, 1.1f * p, PALE, clamp(1 - t / 4));
         floorRing(m, 0, -1, 0, 0.3f + R * ease(e * 1.6f), 0.5f, out);
-        lens(m, 0, 0, 0, R * 0.45f * o, 0.1f, t, 1 - smooth(e * 1.6f));
+        lens(m, 0, 0.6f, 0, R * 0.6f * o, 0.1f, t, 1 - smooth(e * 1.6f));
     }
 }

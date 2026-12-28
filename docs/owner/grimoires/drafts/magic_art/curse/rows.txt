@@ -1,4 +1,3 @@
-# Curse Magic (book_curse). ultimate_curse is drawn by another system.
 curse_strike CURSE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*3
 aufwachen_dachs CURSE_FX1=cast CURSE_FX3=burst*2.6
 withering_hex CURSE_FX1=cast CURSE_FX3=burst:26

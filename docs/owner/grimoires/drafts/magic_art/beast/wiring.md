@@ -23,7 +23,7 @@ Picture: tex/magic_kit_draft.png (the sheet of all figures). Made by models.py (
 ## Not happy with
 - rhinoceros_armor: the lasting armour (shoulder plates, brow and horn) is plainer than the stamping rhino and reads mostly by the horn.
 - primal_beast_form: from straight behind the great head shows mane and horns, not its face.
-- lions_roar: the lion is turned across the view so its jaws are seen; from some angles it is mostly mane.
+- lions_roar: the lion head is now smaller, lower and farther out to the side so the middle of the view stays free; from some angles it is mostly mane.
 - pack_hunt: a wolf passes close in front of a third-person camera now and then.
 - beast_charge: from straight behind the bull is partly behind the caster after the first moment.
 - Nothing has been seen in the game.

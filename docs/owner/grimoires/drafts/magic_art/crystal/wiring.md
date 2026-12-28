@@ -23,8 +23,9 @@ Class `CrystalSpells` (package `com.newuniverse.nusmp.vfx.client.flow`), 15 page
 - Web search summaries only (the fandom page answered 402); they added nothing on Crystal Magic. All pages but Crystal Scope follow the mod's description and code.
 
 ## Not happy with
-- Hits seen from straight behind the target line (Strike, Shards) are partly hidden by the caster; they read much better from any side.
-- Shatter Burst, the crystal closing over the foe is short (5 ticks) and small from behind.
+- Crystals are now firm, shaded solids (dark and bright ridges), not see-through glass; panes (dome, veil, mirrors) stay clear.
+- Hits seen from straight behind the target line (Strike, Shards) are still partly behind the caster's body.
+- Shatter Burst, the crystal closing over the foe is short (5 ticks) and hidden behind the caster from straight behind.
 - Crystal Armor reads as a mantle of crystal with mirrors more than a suit.
 - Prism Beam's three split rays each draw a small prism of their own.
 - Not seen in the game: first person (the helm sits round the own eyes and relies on the worn-effect fade), night, motion.

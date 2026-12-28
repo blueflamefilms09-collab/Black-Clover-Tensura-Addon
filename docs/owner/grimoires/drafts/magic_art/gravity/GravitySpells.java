@@ -133,9 +133,9 @@ final class GravitySpells extends MagicArt {
     private static void fists(MagicMesh m, float t, float dur, float len, float out) {
         float go = ease(t / (0.7f * dur)), x = 1.0f + (len - 1.5f) * go;
         for (int s = -1; s < 2; s += 2) {
-            float z = s * (1.45f * (1 - go * go) + 0.5f), y = -0.55f + 0.25f * go;
-            PaintFigure.rest(); FIST.draw(m, x, y, z, 0.1f, PI / 2 + s * 0.12f, 0, -99, 99, 0.1f, alpha(WHITE, out));
-            for (int k = 0; k < 3; k++) line(m, Math.max(0, x - 2.2f - k * 0.3f), y + (k - 1) * 0.3f, z + s * 0.2f * (k - 1), x - 0.5f, y + (k - 1) * 0.22f, z, 0.02f, 0.11f, alpha(CRIM, 0), alpha(k == 1 ? PALE : CRIM, out), true);
+            float z = s * (2.0f * (1 - go * go) + 1.0f), y = -0.2f + 0.2f * go;
+            PaintFigure.rest(); FIST.draw(m, x, y, z, 0.13f, PI / 2 + s * 0.12f, 0, -99, 99, 0.1f, alpha(WHITE, out));
+            for (int k = 0; k < 3; k++) line(m, Math.max(0, x - 3.2f - k * 0.3f), y + (k - 1) * 0.55f, z + s * 0.4f * (k - 1), x - 0.6f, y + (k - 1) * 0.38f, z, 0.03f, 0.22f, alpha(CRIM, 0), alpha(k == 1 ? PALE : CRIM, out), true);
         }
         band(m, 1.1f, -0.3f, 0, 1, 0, 0, 0.6f + 1.4f * ease(t / 6), 0.18f * (1 - t / 8), CRIM, 1 - t / 8);
     }
@@ -145,29 +145,34 @@ final class GravitySpells extends MagicArt {
         float far = len * 2.66f, x = Math.min(far, 1.6f * t), y = 0;
         flash(m, 0.6f, y, 0, 1.4f, t / 6);
         band(m, x + 0.6f, y, 0, 1, 0, 0, 1.45f + 0.12f * sin(t * 1.7f), 0.2f, CRIM, out * smooth(t / 2));
-        for (int k = 0; k < 2; k++) { for (int i = 0; i <= 14; i++) { float f = i / 14f, xx = Math.max(0.6f, x + 3.2f - 9 * (1 - f)), a = k * PI + xx * 0.9f - t * 0.6f, q = 1.25f * (1.25f - 0.6f * f); m.point(xx, y + cos(a) * q, sin(a) * q, 0.16f * sin(PI * clamp(f * 0.95f + 0.02f)), alpha(k == 0 ? CRIM : PALE, out * f)); } m.ribbon(RIBBON, true, 0, 0.5f); }
-        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 1.1f); SWORD.draw(m, Math.max(-0.8f, x - 2.0f), y, 0, 0.12f, PI / 2, 0, -99, 99, 0.1f, alpha(WHITE, out));
+        for (int k = 0; k < 2; k++) { for (int i = 0; i <= 14; i++) { float f = i / 14f, xx = Math.max(0.6f, x + 3.2f - 9 * (1 - f)), a = k * PI + xx * 0.9f - t * 0.6f, q = 2.1f * (1.25f - 0.6f * f); m.point(xx, y + cos(a) * q, sin(a) * q, 0.3f * sin(PI * clamp(f * 0.95f + 0.02f)), alpha(k == 0 ? CRIM : PALE, out * f)); } m.ribbon(RIBBON, true, 0, 0.5f); }
+        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 1.1f); SWORD.draw(m, Math.max(-0.8f, x - 2.0f), y, 0, 0.17f, PI / 2, 0, -99, 99, 0.1f, alpha(WHITE, out));
         for (int k = 0; k < 4; k++) {
             float at = 1 + k * 5.5f, age = t - at / 1.6f; if (age < 0 || at > x) continue;
             band(m, at, y, 0, 1, 0, 0, 1.0f + 2.1f * ease(age / 7), 0.2f * (1 - age / 9), k % 2 == 0 ? CRIM : VIOLET, 1 - age / 9);
         }
+        float open = smooth(t / 3) * out, root = Math.max(1.2f, x - 0.6f), back = Math.min(6.0f, root - 0.4f);
+        for (int s = -1; s < 2; s += 2) for (int k = 0; k < 3; k++)                  // wings of crushed air, thrown wide of his shoulders
+            point3(m, root - k * 0.4f, y + 0.1f * k, s * 0.7f, -back * (1 - 0.12f * k), (k - 0.4f) * 1.1f, s * (3.3f - 0.7f * k), 0.42f - 0.08f * k, 0.03f, 0.25f, 0.45f, 4, k + s, BLACK, k == 1 ? PALE : CRIM, open);
         for (int s = -1; s < 2; s += 2) for (int k = 0; k < 2; k++) line(m, Math.max(0, x - 7), y + k * 0.2f - 0.1f, s * (1.5f + k * 0.4f), x + 1.8f, y, s * (0.55f + k * 0.2f), 0.01f, 0.14f - k * 0.05f, alpha(CRIM, 0), alpha(k == 0 ? VIOLET : PALE, out), true);
         for (int i = 0, n = m.some(16, 8); i < n; i++) {
             float at = 0.5f + i * 1.7f, age = t - at / 1.6f; if (age < 0 || age > 9 || at > far) continue;
-            float s = i % 2 == 0 ? 1 : -1; rubble(m, i, at, -0.8f + 1.6f * sin(PI * clamp(age / 9)) * rnd(i, 2), s * (0.5f + 0.18f * age + rnd(i, 3)), 0.34f * (1 - age / 10), age * 0.5f);
+            float s = i % 2 == 0 ? 1 : -1; rubble(m, i, at, -0.8f + 1.6f * sin(PI * clamp(age / 9)) * rnd(i, 2), s * (0.5f + 0.18f * age + rnd(i, 3)), 0.65f * (1 - age / 10), age * 0.5f);
         }
     }
 
     /** Gravity Jab: one short heavy fist from the right shoulder, the air crushed into three rings where it goes. */
     private static void jab(MagicMesh m, float t, float dur, float len, float out) {
-        float go = ease(t / 5), back = smooth((t - 10) / 4), x = 1.1f + (len - 2.2f) * go - 0.8f * back, z = 1.7f - 0.55f * go, y = -0.55f + 0.2f * go;
-        PaintFigure.rest(); FIST.draw(m, x, y, z, 0.105f, PI / 2, 0, -99, 99, 0.1f, alpha(WHITE, out));
+        float go = ease(t / 5), back = smooth((t - 10) / 4), x = 1.1f + (len - 2.2f) * go - 0.8f * back, z = 2.5f - 0.9f * go, y = -0.15f + 0.1f * go;
+        PaintFigure.rest(); FIST.draw(m, x, y, z, 0.13f, PI / 2, 0, -99, 99, 0.1f, alpha(WHITE, out));
         for (int k = 0; k < 6; k++) { float a = k * TAU / 6 + 0.5f, q = 0.75f; line(m, Math.max(0, x - 2.6f - rnd(k, 1)), y + cos(a) * q * 1.3f, z + sin(a) * q * 1.3f, x - 0.3f, y + cos(a) * q, z + sin(a) * q, 0.01f, 0.09f, alpha(CRIM, 0), alpha(k % 2 == 0 ? CRIM : PALE, out * (1 - back)), true); }
         for (int k = 0; k < 3; k++) {
             float age = t - 1.5f - k * 1.6f; if (age < 0) continue;
             band(m, 1.2f + k * (len - 1.2f) / 2, -0.35f, 0.4f * (1 - k / 2f), 1, 0, 0, (0.8f + 0.35f * k) + 0.9f * ease(age / 7), 0.24f * Math.max(0, 1 - age / 8), k == 1 ? VIOLET : CRIM, 1 - age / 8);
         }
-        flash(m, len, -0.3f, 0, 1.2f, (t - 4.5f) / 6);
+        flash(m, len, -0.3f, 0, 2.0f, (t - 4.5f) / 6);
+        float hit = (t - 4.5f) / (dur - 4.5f);
+        if (hit > 0) for (int k = 0, n = m.some(10, 7); k < n; k++) { float a = k * TAU / n + 0.2f, o = ease(hit * 1.8f); point3(m, len, -0.2f + cos(a) * 0.5f, sin(a) * 0.5f, -0.6f, cos(a) * 2.6f * o, sin(a) * 2.6f * o, 0.3f * (1 - hit * 0.6f), 0.03f, 0.3f, 0.6f, 4, a, BLACK, k % 2 == 0 ? CRIM : PALE, out * (1 - smooth((hit - 0.5f) * 2))); }
     }
 
     /** Pressure Lane (the server's line is 14 blocks; +x is where the caster looks): slab after slab of heavy air slams down along the ground, each leaving a black print with burning edges. */
@@ -180,13 +185,14 @@ final class GravitySpells extends MagicArt {
             dent(m, x, ground, 0, 1.0f, 0.55f * out * fall);
             if (fall >= 1) for (int s = -1; s < 2; s += 2) line(m, x - hx - 0.3f, ground + 0.05f, s * 1.55f, x + hx + 0.3f, ground + 0.05f, s * 1.55f, 0.07f, 0.07f, alpha(CRIM, out), alpha(CRIM, out), true);
             if (left < 0.04f) continue;
-            box(m, x, y, 0, hx, 0, 0, 0, 0.34f * (age > 2.2f ? 1 - 0.5f * smooth((age - 2.2f) / 3) : 1), 0, 0, 0, hz, BLACK, 0xFF4A2458, left);
+            box(m, x, y, 0, hx, 0, 0, 0, 0.55f * (age > 2.2f ? 1 - 0.4f * smooth((age - 2.2f) / 3) : 1), 0, 0, 0, hz, BLACK, 0xFF4A2458, left);
             for (int s = -1; s < 2; s += 2) { line(m, x - hx, y - 0.33f, s * hz, x + hx, y - 0.33f, s * hz, 0.06f, 0.06f, alpha(CRIM, left), alpha(CRIM, left), true); line(m, x + s * hx, y - 0.33f, -hz, x + s * hx, y - 0.33f, hz, 0.06f, 0.06f, alpha(ROSE, left), alpha(ROSE, left), true); }
             for (int s = -1; s < 2; s += 2) line(m, x + 0.45f, y + 0.36f, 0, x - 0.35f, y + 0.36f, s * 1.05f, 0.13f, 0.04f, alpha(CRIM, left), alpha(CRIM, left * 0.7f), true);
             chevron(m, x, y + 1.15f, 0, 1.15f, -1, BLACK, VIOLET, left);
             if (fall < 1) for (int s = -1; s < 2; s += 2) line(m, x, y + 2.2f, s * 1.1f, x, y + 0.2f, s * 1.1f, 0.01f, 0.09f, alpha(VIOLET, 0), alpha(PALE, left), true);
             else {
                 float e = (age - 2.2f) / 7;
+                if (e < 1) for (int s = -1; s < 2; s += 2) for (int k = -1; k < 2; k++) point3(m, x + 0.4f * k, ground, s * 1.6f, 0.25f * k, (k == 0 ? 3.0f : 1.8f) * sin(PI * clamp(e * 0.8f + 0.15f)), s * (0.9f + 0.3f * k * k), 0.24f, 0.2f, 0.2f, 1, 4, i + k, BLACK, k == 0 ? PALE : CRIM, left);
                 for (int s = -1; s < 2; s += 2) if (e < 1) rubble(m, i + s, x + 0.2f * s, ground + 0.3f + 1.3f * sin(PI * e), s * (1.6f + 0.9f * e), 0.36f * (1 - e * 0.6f) * out, age * 0.4f);
                 if (i % 2 == 0) cracks(m, x, ground, 0, 1.7f, 6, i, clamp(age / 4), left);
             }
@@ -195,10 +201,10 @@ final class GravitySpells extends MagicArt {
 
     /** Anchor Weight: a chain whips out, a great iron anchor drops beside the foe, and the chain winds round and drags them down. */
     private static void anchor(MagicMesh m, float t, float dur, float len) {
-        float out = 1 - smooth((t - dur + 6) / 6), go = ease(t / 5), ground = -0.95f, fall = clamp((t - 4) / 4f), az = 1.75f;
+        float out = 1 - smooth((t - dur + 6) / 6), go = ease(t / 5), ground = -0.95f, fall = clamp((t - 4) / 4f), az = 2.1f;
         float ay = ground - 0.15f + 6 * (1 - fall * fall), sq = fall >= 1 ? 1 - smooth((t - 8) / 3) : 0;
-        if (t > 3) { PaintFigure.rest(); ANCHOR.draw(m, len, ay, az, 0.135f, -PI / 2, 0.06f * sq * sin(t * 2), -99, 99, 0.1f, alpha(WHITE, out)); }
-        float ringY = ay + 4.15f, hx = len * go, hy = t < 4 ? -0.3f : mix(-0.3f, ringY, smooth((t - 4) / 4)), hz = az * smooth((t - 4) / 4);
+        if (t > 3) { PaintFigure.rest(); ANCHOR.draw(m, len, ay, az, 0.17f, -PI / 2, 0.06f * sq * sin(t * 2), -99, 99, 0.1f, alpha(WHITE, out)); }
+        float ringY = ay + 5.2f, hx = len * go, hy = t < 4 ? -0.3f : mix(-0.3f, ringY, smooth((t - 4) / 4)), hz = az * smooth((t - 4) / 4);
         int n = m.some(24, 12);                                                      // the chain from the hand to the anchor's eye
         for (int i = 0; i < n; i++) {
             float a = i / (float) n, b = (i + 1) / (float) n, sagA = -0.6f * sin(PI * a) * fall * smooth((t - 8) / 6), sagB = -0.6f * sin(PI * b) * fall * smooth((t - 8) / 6);
@@ -214,7 +220,7 @@ final class GravitySpells extends MagicArt {
             for (int i = 0; i < c; i++) { float a = turn + TAU * i / c, b = turn + TAU * (i + 1) / c; link(m, len + cos(a) * q, y + 0.12f * sin(a + k), sin(a) * q, len + cos(b) * q, y + 0.12f * sin(b + k), sin(b) * q, i % 2 == 1, 0.14f, 0xFF16121F, 0xFF6A6084, PALE, 0.3f, out); }
             band(m, len, y, 0, 0, 1, 0, q + 0.16f, 0.05f, CRIM, out * (0.6f + 0.4f * sin(t * 0.5f - k)));
         }
-        for (int i = 0; i < 4; i++) { float f = frac(t / 14 + i / 4f); chevron(m, len, ground + 4.4f - 1.5f * f, (i % 2 == 0 ? -0.8f : 0.3f), 0.9f, -1, BLACK, CRIM, out * sin(PI * f) * (i < 2 ? 1 : 0)); }
+        for (int i = 0; i < 4; i++) { float f = frac(t / 14 + i / 4f); chevron(m, len, ground + 6.0f - 2.2f * f, (i % 2 == 0 ? -1.4f : 0.2f), 1.8f, -1, BLACK, CRIM, out * sin(PI * f) * (i < 2 ? 1 : 0)); }
     }
 
     // ------------------------------------------------------------------ on the ground / around
@@ -372,7 +378,7 @@ final class GravitySpells extends MagicArt {
         for (int k = 0, n = m.some(12, 8); k < n; k++) {                            // the claws: hooked furrows, from the rim to the knot
             float a0 = k * TAU / n + 0.2f, head = 1 - 0.9f * in, tail = Math.min(1.05f, head + 0.65f * (1 - smooth((t - 14) / 12)) + 0.1f);
             for (int o = 0; o < 2; o++) {
-                for (int i = 0; i <= 9; i++) { float f = mix(tail, head, i / 9f), q = r * f, a = a0 + 1.1f * (1 - f) * (1 - f); m.point(cos(a) * q, 0.06f + 0.02f * o + 0.0f + (1 - f) * 0.1f + 1.5f * sin(PI * clamp(i / 9f * 1.1f - 0.1f)) * (1 - in) * 0.8f + 0.7f * (i / 9f) * (1 - f), sin(a) * q, (o == 0 ? 0.48f : 0.15f) * sin(PI * clamp(0.08f + i / 9f * 0.84f)), alpha(o == 0 ? BLACK : k % 2 == 0 ? CRIM : PALE, out)); }
+                for (int i = 0; i <= 9; i++) { float f = mix(tail, head, i / 9f), q = r * f, a = a0 + 1.1f * (1 - f) * (1 - f); m.point(cos(a) * q, 0.06f + 0.02f * o + 0.0f + (1 - f) * 0.1f + 1.5f * sin(PI * clamp(i / 9f * 1.1f - 0.1f)) * (1 - in) * 0.8f + 2.2f * (i / 9f) * (1 - f), sin(a) * q, (o == 0 ? 0.75f : 0.25f) * sin(PI * clamp(0.08f + i / 9f * 0.84f)), alpha(o == 0 ? BLACK : k % 2 == 0 ? CRIM : PALE, out)); }
                 m.ribbon(RIBBON, o == 1, 0, 0.5f);
             }
         }
@@ -381,14 +387,14 @@ final class GravitySpells extends MagicArt {
             rubble(m, i, cos(a) * q, 0.15f + 0.8f * sin(PI * e) * rnd(i, 4) + 1.0f * rnd(i, 5) * in, sin(a) * q, (0.24f + 0.28f * rnd(i, 6)) * out, t * 0.3f * (1 - e));
         }
         for (int k = 0; k < 3; k++) { float f = frac(t / 9 + k / 3f); if (t > 24) break; band(m, 0, 0.1f + 0.5f * f, 0, 0, 1, 0, r * (1 - f) + 0.6f, 0.08f, VIOLET, out * sin(PI * f)); }
-        float knot = smooth((t - 4) / 6) * out, tight = 2.5f - 0.8f * smooth((t - 8) / 8);
+        float knot = smooth((t - 4) / 6) * out, tight = 3.4f - 1.0f * smooth((t - 8) / 8);
         if (knot > 0.02f) {                                                          // the knot: black bands wound about one another
-            float y = 1.7f;
-            m.halo(0, y, 0, 1.3f, 4.6f, alpha(CRIM, 0.6f * knot));
-            chunk(m, VEIN, 0, y, 0, 2.1f * knot, t * 0.21f, t * 0.17f);
+            float y = 2.3f;
+            m.halo(0, y, 0, 1.8f, 6.0f, alpha(CRIM, 0.6f * knot));
+            chunk(m, VEIN, 0, y, 0, 3.0f * knot, t * 0.21f, t * 0.17f);
             for (int k = 0; k < 4; k++) { float a = k * PI / 4 + t * 0.12f; band(m, 0, y, 0, cos(a) * (k % 2 == 0 ? 1 : 0.4f), sin(a * 1.7f), sin(a), tight * (0.8f + 0.12f * k) * knot, 0.18f, k % 2 == 0 ? CRIM : VIOLET, knot); }
         }
-        flash(m, 0, 1.7f, 0, 3.0f, (t - 9) / 8);
+        flash(m, 0, 2.3f, 0, 3.8f, (t - 9) / 8);
     }
 
     /** Weightless Burst: up, not down. The ground round him is flung into the sky in blocks, on pillars of pale force. */
@@ -396,17 +402,19 @@ final class GravitySpells extends MagicArt {
         float in = smooth(t / 3);
         shock(m, 0, 0, 0, r * 1.1f, t / 10, VIOLET);
         dent(m, 0, 0, 0, r * 0.7f, 0.3f * in * out);
-        for (int i = 0, n = m.some(14, 9); i < n; i++) {                            // pillars that shoot up
-            float a = i * TAU / n + (i % 2) * 0.15f, q = r * (i % 2 == 0 ? 0.4f : 0.25f), e = clamp((t - (i % 3)) / 7), h = 3.8f * ease(e) * (0.7f + 0.5f * rnd(i, 1)), left = out * (1 - smooth((t - 12) / 9));
-            line(m, cos(a) * q, 0.05f + h * smooth((t - 8) / 12), sin(a) * q, cos(a) * q, h, sin(a) * q, 0.12f, 0.02f, alpha(VIOLET, left * 0.8f), alpha(PALE, left), true);
-            line(m, cos(a) * q, 0.05f, sin(a) * q, cos(a) * q, h * 0.8f, sin(a) * q, 0.06f, 0.01f, alpha(NIGHT, left), alpha(NIGHT, left * 0.5f), false);
+        for (int i = 0, n = m.some(12, 8); i < n; i++) {                            // slabs torn up in a ring, each riding a spike of force; low behind him so he sees
+            float a = i * TAU / n + 0.26f, q = r * (0.68f + 0.2f * (i % 2)), e = clamp((t - i % 3) / (dur - 5)), back = cos(a) < -0.3f ? 0.35f : cos(a) < 0.4f ? 0.65f : 1;
+            float x = cos(a) * q, z = sin(a) * q, y = -0.6f * (1 - back) - 0.3f + (2.6f + 1.8f * rnd(i, 1)) * ease(e * 1.3f) * back;
+            chunk(m, i % 3 == 0 ? STONEB : GRASS, x, y, z, (1.15f + 0.5f * rnd(i, 5)) * out * back, e * (rnd(i, 6) - 0.5f) * 2.5f, i + e * 2);
+            if (y > 0.5f) point3(m, x, 0, z, 0, y - 0.5f * back, 0, 0.34f * back, 0.34f * back, 0.15f, 1, 4, i, NIGHT, i % 2 == 0 ? VIOLET : PALE, out * (1 - smooth((t - 16) / 10)));
         }
-        for (int i = 0, n = m.some(28, 14); i < n; i++) {
-            float a = i * 2.39996f, q = 1.5f + (r * 0.52f - 1.5f) * (float) Math.sqrt(rnd(i, 2)), e = clamp((t - 3 * rnd(i, 3)) / (dur - 3)), y = 0.2f + (2.2f + 2.4f * rnd(i, 4)) * sin(PI * 0.62f * ease(e * 1.15f));
+        for (int i = 0, n = m.some(18, 10); i < n; i++) {
+            float a = i * 2.39996f, q = 1.8f + r * 0.3f * (float) Math.sqrt(rnd(i, 2)), e = clamp((t - 3 * rnd(i, 3)) / (dur - 3)), y = 0.2f + (2.2f + 2.4f * rnd(i, 4)) * sin(PI * 0.62f * ease(e * 1.15f));
             if (t < 3 * rnd(i, 3)) continue;
-            chunk(m, i % 3 == 0 ? STONEB : GRASS, cos(a) * q, y, sin(a) * q, (0.25f + 0.3f * rnd(i, 5)) * out, e * (rnd(i, 6) - 0.5f) * 5, i + e * 3);
+            chunk(m, i % 3 == 0 ? STONEB : GRASS, cos(a) * q, y, sin(a) * q, (0.3f + 0.35f * rnd(i, 5)) * out, e * (rnd(i, 6) - 0.5f) * 5, i + e * 3);
         }
-        for (int i = 0, n = m.some(8, 5); i < n; i++) { float a = i * TAU / n + 0.4f, f = clamp((t - 1 - i % 2 * 3) / 13); if (f <= 0 || f >= 1) continue; chevron(m, cos(a) * r * 0.46f, 0.6f + 4.2f * ease(f), sin(a) * r * 0.46f, 0.8f, 1, VIOLET, WHITE, sin(PI * f) * out); }
+        for (int k = 0; k < 3; k++) { float f = clamp((t - 2 - k * 4) / 16); if (f > 0 && f < 1) band(m, 0, 0.2f + 3.4f * ease(f), 0, 0, 1, 0, r * (0.95f - 0.15f * f), 0.24f * (1 - 0.6f * f), k == 1 ? PALE : VIOLET, sin(PI * f) * out); }
+        for (int i = 0, n = m.some(8, 5); i < n; i++) { float a = i * TAU / n + 0.4f, f = clamp((t - 1 - i % 2 * 3) / 13); if (f <= 0 || f >= 1) continue; chevron(m, cos(a) * r * 0.55f, 0.6f + 4.2f * ease(f), sin(a) * r * 0.55f, 1.35f, 1, VIOLET, WHITE, sin(PI * f) * out); }
     }
 
     /** Falling Weight: an enormous weight of black iron falls out of the sky and strikes; the ground breaks, everything near is shoved off. */

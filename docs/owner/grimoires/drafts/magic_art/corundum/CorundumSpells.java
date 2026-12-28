@@ -123,7 +123,7 @@ final class CorundumSpells extends MagicArt {
             m.node(x + ox * (r - wide), y + oy * (r - wide), z + oz * (r - wide), 0.4f, 0.4f, alpha(GEM[c][1], left)); m.node(x + ox * r, y + oy * r, z + oz * r, 0.4f, 0.4f, alpha(GEM[c][i % 2 == 0 ? 2 : 1], left));
         }
         m.net(MOON, false, 2);
-        for (int i = 0; i <= 6; i++) { float a = turn + TAU * i / 6, u = cos(a) * r, v = sin(a) * r; m.point(x + F[3] * u + F[6] * v, y + F[4] * u + F[7] * v, z + F[5] * u + F[8] * v, wide * 0.55f, alpha(blend(GEM[c][2], GEM[c][3], 0.5f), left)); }
+        for (int i = 0; i <= 6; i++) { float a = turn + TAU * i / 6, u = cos(a) * r, v = sin(a) * r; m.point(x + F[3] * u + F[6] * v, y + F[4] * u + F[7] * v, z + F[5] * u + F[8] * v, Math.min(0.3f, wide * 0.55f), alpha(blend(GEM[c][2], GEM[c][3], 0.5f), left)); }
         m.ribbon(RIBBON, true, 3, 0.5f);
     }
 
@@ -148,10 +148,15 @@ final class CorundumSpells extends MagicArt {
         float tail = x - 1.6f;
         for (int k = 0; k < 6 && tail > 0.2f; k++) {
             float a = TAU * k / 6 + roll, r = 1.45f * p * in;
-            m.point(x - 0.9f - tail, cos(a) * r * 1.4f, sin(a) * r * 1.4f, 0.14f * p, alpha(GEM[k % 2][1], 0.35f * left)); m.point(x - 0.9f, cos(a) * r, sin(a) * r, 0.26f * p, alpha(GEM[k % 2][2], 0.9f * left)); m.ribbon(RIBBON, false, 0.6f, -t * 0.1f);
-            gem(m, x - 1.2f * p, cos(a) * r, sin(a) * r, 1.15f * p, cos(a) * 0.45f * p, sin(a) * 0.45f * p, 0.36f * p, k, k % 2, left, false);
+            m.point(x - 0.9f - tail, cos(a) * r * 1.5f, sin(a) * r * 1.5f, 0.3f * p, alpha(GEM[k % 2][1], 0.7f * left)); m.point(x - 0.9f, cos(a) * r, sin(a) * r, 0.48f * p, alpha(GEM[k % 2][2], left)); m.ribbon(RIBBON, false, 0.6f, -t * 0.1f);
+            gem(m, x - 1.2f * p, cos(a) * r, sin(a) * r, 1.5f * p, cos(a) * 0.55f * p, sin(a) * 0.55f * p, 0.52f * p, k, k % 2, left, false);
         }
-        gem(m, x - 1.9f * p, 0, 0, 2.0f * p, 0, 0, 0.8f * p * in, roll, RUBY, left, true);
+        for (int k = 0; k < 4; k++) {                                                   // the doors of gem it breaks open, left standing along its way
+            float at = 1.6f + (L - 3) * k / 4f, age = (t - at * dur / L) / 9;
+            if (at > x || age >= 1) continue;
+            hex(m, at, 0, 0, 1, 0, 0, (1.3f + 1.3f * ease(age)) * p, 0.34f * p * (1 - age), k * 0.5f + age, k % 2, 1 - age * age);
+        }
+        gem(m, x - 1.9f * p, 0, 0, 2.2f * p, 0, 0, 1.05f * p * in, roll, RUBY, left, true);
         gem(m, x - 2.6f * p, 0, 0, 0.75f * p, 0, 0, 0.5f * p * in, -roll, SAPPH, left, true);
         m.halo(x, 0, 0, 0.9f, 2.0f * p, alpha(GEM[0][2], 0.35f * left));
         glint(m, x + 0.15f, 0.5f * p, 0.5f * p, 0.8f * p, t * 0.3f, RUBY, left);
@@ -205,12 +210,14 @@ final class CorundumSpells extends MagicArt {
         float x = Math.min(L, L * t / dur + 2.6f), left = 1 - smooth((t - dur + 2) / 2), in = ease(t / 3), roll = t * 0.55f + 0.6f, ln = Math.min(Math.max(0.3f, x - 0.5f), 2.6f * p);
         for (int k = 0; k < 4; k++) {
             float a = roll + PI / 2 * k, r = 1.9f * p * in, u = cos(a) * r, v = sin(a) * r; int c = k % 2;
-            gem(m, x - ln * 0.4f, 0, 0, -ln * 0.4f, u, v, 0.3f * p, a, c, left, false);                  // the four flukes
+            gem(m, x - ln * 0.4f, 0, 0, -ln * 0.4f, u * 1.2f, v * 1.2f, 0.52f * p, a, c, left, false);                  // the four flukes
             float back = Math.min(x - 1.6f, 6 * p);
             if (back > 0.3f) arc(m, x - ln * 0.8f, u * 0.9f, v * 0.9f, x - ln * 0.8f - back, u * 1.05f, v * 1.05f, 9, 0.8f * p, 0.06f * p, (int) (t / 3) * 3 + k, 1, left, GEM[c][0], GEM[c][2], WHITE);
         }
-        gem(m, x - ln, 0, 0, ln, 0, 0, 0.45f * p * in, roll, RUBY, left, false);
-        gem(m, x - ln, 0, 0, -0.9f * p, 0, 0, 0.45f * p * in, roll, SAPPH, left, false);
+        gem(m, x - ln, 0, 0, ln, 0, 0, 0.7f * p * in, roll, RUBY, left, false);
+        gem(m, x - ln, 0, 0, -1.1f * p, 0, 0, 0.7f * p * in, roll, SAPPH, left, false);
+        float split = ease(t / 4);
+        for (int i = 0; i < 7; i++) { float a = i * TAU / 7 + 0.35f, q = (1.5f + 0.9f * rnd(i, 31)) * p * split; arc(m, 1.8f, cos(a) * 0.5f, sin(a) * 0.5f, 2.1f, cos(a) * q, sin(a) * q, 6, 0.5f * p, 0.085f * p, i * 5 + (int) (t / 4), 1, left, GEM[i % 2][1], GEM[i % 2][2], WHITE); }
         if (t < 7) m.light(1.3f, 0, 0, 1.2f * p * (1 - t / 7), WHITE, 1 - t / 7);
         glint(m, x, 0, 0, 0.9f * p, roll, RUBY, left);
     }
@@ -253,6 +260,10 @@ final class CorundumSpells extends MagicArt {
     /** Strike's hit: a flat six-sided stamp as big as a door, ruby fists punched outward from it. */
     private void stamp(MagicMesh m, float t, float dur, float p) {
         float e = t / dur, o = ease(t / 5), left = 1 - smooth((e - 0.6f) / 0.4f);
+        hex(m, 0.45f, 0.2f, 0, 1, 0, 0, (0.6f + 1.2f * o) * p, (0.6f + 1.2f * o) * p * (0.55f + 0.4f * ease(e)), PI / 2, RUBY, left);     // the slab, behind the foe
+        hex(m, 0.4f, 0.2f, 0, 1, 0, 0, (0.35f + 0.65f * o) * p, 0.3f * p * (1 - e), PI / 6, SAPPH, left);
+        float rise = ease(t / 4) * (1 - smooth((e - 0.6f) / 0.4f));
+        for (int i = 0; i < 7 && rise > 0.03f; i++) { float a = i * TAU / 7 + 0.2f, c = cos(a), q = sin(a), h = (2.0f + 1.4f * rnd(i, 21)) * p * rise; gem(m, c * 0.55f * p, -1, q * 0.55f * p, c * h * 0.45f, h, q * h * 0.45f, 0.26f * p * rise, i, i % 2, left, false); }
         hex(m, 0, 0, 0, 1, 0, 0, (0.4f + 1.1f * o) * p, 0.34f * p * (1 - 0.7f * e), PI / 2, RUBY, left);
         hex(m, -0.25f, 0, 0, 1, 0, 0, (0.3f + 0.85f * ease(t / 8)) * p, 0.16f * p * (1 - e), PI / 6, SAPPH, left);
         axes(1, 0, 0);
@@ -287,12 +298,18 @@ final class CorundumSpells extends MagicArt {
             for (int n = 0; n < 4; n++) {                                               // centre, first corner, last corner, the middle of the rim
                 int k = n == 2 ? 3 : n == 3 ? 2 : n;
                 float u = k == 0 ? cos(mid) * R * 0.04f : k == 1 ? cos(a) * R * gap : k == 2 ? cos(mid) * R * 0.95f : cos(a + TAU / 6) * R * gap, v = k == 0 ? sin(mid) * R * 0.04f : k == 1 ? sin(a) * R * gap : k == 2 ? sin(mid) * R * 0.95f : sin(a + TAU / 6) * R * gap;
-                m.node(x - (k == 0 ? 0.3f * p : 0), cy + (u - cz) * st + (v - cy) * ct + oy, cz + (u - cz) * ct - (v - cy) * st + oz, 0.4f, 0.4f, alpha(k == 0 ? GEM[2][3] : k == 2 ? GEM[2][1] : GEM[2][i % 2 == 0 ? 2 : 1], left));
+                int[] g = GEM[i % 2];
+                m.node(x - (k == 0 ? 0.3f * p : 0), cy + (u - cz) * st + (v - cy) * ct + oy, cz + (u - cz) * ct - (v - cy) * st + oz, 0.4f, 0.4f, alpha(k == 0 ? g[2] : k == 2 ? g[0] : g[1], left));
             }
             m.net(MOON, false, 2);
         }
-        if (broke <= 0) hex(m, -0.05f, 0, 0, 1, 0, 0, R * 1.08f, 0.14f * p, PI / 6, SAPPH, 1);
-        if (t > 2) for (int i = 0; i < 7; i++) { float a = i * 0.9f + 0.4f, q = 2.4f * p * ease((t - 2) / 4); arc(m, -0.45f, 0, 0, -0.45f, sin(a) * q * (0.7f + 0.5f * rnd(i, 8)), cos(a) * q, 7, 0.5f * p, 0.085f * p, i * 5, 1, 1 - smooth((e - 0.45f) / 0.3f), GEM[0][0], GEM[i % 2][1], WHITE); }
+        hex(m, -0.05f, 0, 0, 1, 0, 0, R * (1.08f + 0.5f * ease(broke)), 0.2f * p * (1 - broke), PI / 6, STONE, 1 - broke);
+        float cut = ease(t / 5), gone = 1 - smooth((e - 0.65f) / 0.35f);
+        for (int k = -1; k <= 1; k += 2) {                                              // the two blades of the wedge, down through the ward
+            float len = 5.2f * p * cut, hy = 2.6f * p, hz = k * 2.0f * p;
+            gem(m, -0.6f - 0.15f * k, hy, hz, 0, -len * 0.79f, -k * len * 0.61f, 0.36f * p, k, k < 0 ? RUBY : SAPPH, gone, false);
+        }
+        if (t > 2) for (int i = 0; i < 7; i++) { float a = i * 0.9f + 0.4f, q = 2.4f * p * ease((t - 2) / 4); arc(m, -0.45f, 0, 0, -0.45f, sin(a) * q * (0.7f + 0.5f * rnd(i, 8)), cos(a) * q, 7, 0.5f * p, 0.16f * p, i * 5, 1, 1 - smooth((e - 0.45f) / 0.3f), GEM[0][0], GEM[i % 2][1], WHITE); }
         spray(m, -0.3f, 0, 0, 2.2f * p, broke, 12, 6, 0.14f * p, STONE);
         if (t < 6) m.light(-0.4f, 0, 0, 1.6f * p * (1 - t / 6), WHITE, 1 - t / 6);
     }
@@ -359,12 +376,24 @@ final class CorundumSpells extends MagicArt {
             int n = m.some(row == 2 ? 4 : 6, 3);
             for (int i = 0; i < n; i++) {
                 float g = ease((t - row * 2 - i * 0.5f) / 10), a = TAU * i / n + row * 0.5f + t * (row == 1 ? -0.025f : 0.025f) + (1 - g) * 2.4f, r = mix(3.0f, row == 2 ? 0.55f : row == 1 ? 0.6f : 0.72f, g), y = mix(2.4f - row, row == 0 ? 0.42f : row == 1 ? 0.86f : 1.3f, g);
-                scale(m, a, r, y, mix(0.34f, row == 2 ? 0.19f : 0.17f, settle) * ease(t / 4), (i + row) % 2, left);
+                scale(m, a, r, y, mix(0.38f, row == 2 ? 0.25f : 0.23f, settle) * ease(t / 4), (i + row) % 2, left);
             }
         }
-        for (int i = 0; i < 2; i++) scale(m, t * 0.025f + PI * i, 0.72f, 1.42f, 0.28f * ease((t - 10) / 8), i, left);       // the two shoulder stones
+        float grow = ease((t - 10) / 8), side = t * 0.025f;
+        for (int i = 0; i < 2 && grow > 0.03f; i++) {                                   // a cluster of gem standing off each shoulder
+            float a = side + PI * i, c = cos(a), q = sin(a), x = c * 0.62f, z = q * 0.62f, see = left * clear(m, c * 1.5f, q * 1.5f);
+            gem(m, x, 1.2f, z, c * 0.62f * grow, 0.62f * grow, q * 0.62f * grow, 0.2f * grow, i, i, left, false);
+            for (int k = -1; k <= 1; k += 2) gem(m, x, 1.18f, z, (c - k * q * 0.7f) * 0.48f * grow, 0.24f * grow, (q + k * c * 0.7f) * 0.48f * grow, 0.13f * grow, k, 1 - i, left, false);
+            m.halo(x + c * 0.5f, 1.6f, z + q * 0.5f, 0.12f, 0.55f * grow, alpha(GEM[i][2], 0.35f * see));
+        }
+        for (int i = 0; i < 6; i++) {                                                  // six stones that circle and catch the light
+            float a = TAU * i / 6 - t * 0.06f, c = cos(a), q = sin(a), g = ease((t - 14 - i) / 8), y = 0.75f + 0.35f * sin(t * 0.11f + i * 2.1f), see = left * clear(m, c * 1.6f, q * 1.6f);
+            if (g <= 0.03f) continue;
+            gem(m, c * 1.35f, y, q * 1.35f, 0, 0.34f * g, 0, 0.14f * g, a, i % 2, left, false); gem(m, c * 1.35f, y, q * 1.35f, 0, -0.34f * g, 0, 0.14f * g, a, i % 2, left, false);
+            glint(m, c * 1.35f, y + 0.3f, q * 1.35f, 0.28f * sin(PI * frac(t * 0.04f + i / 6f)), t * 0.1f, i % 2, see);
+        }
         if (t < 22) { for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + 0.2f, q = mix(3.2f, 0.7f, ease(t / 14)); if (t < 14) gem(m, cos(a) * q, 0.3f + 0.2f * (i % 4), sin(a) * q, cos(a) * 0.55f, 0.1f, sin(a) * 0.55f, 0.11f, i, i % 2, 1, false); } }
-        hex(m, 0, 0.04f, 0, 0, 1, 0, 1.0f, 0.07f, t * 0.02f, SAPPH, 0.8f * left * settle);
+        hex(m, 0, 0.04f, 0, 0, 1, 0, 1.55f, 0.16f, t * 0.02f, SAPPH, left * settle); hex(m, 0, 0.05f, 0, 0, 1, 0, 1.1f, 0.09f, -t * 0.02f, RUBY, left * settle);
     }
 
     /** Corundum Bastion: a six-cornered fort of gem stands up, towers at the corners and ramparts between, the floor inlaid; it crumbles away at its end. */
@@ -495,7 +524,15 @@ final class CorundumSpells extends MagicArt {
     /** Sapphire Salve: a calm sapphire wakes beside him where the grimoire is, slow blue rings go out over the ground and drops of light rise. */
     private void salve(MagicMesh m, float t, float dur, float r) {
         float left = 1 - smooth((t - dur + 10) / 10), g = ease(t / 6), y = 1.15f + 0.08f * sin(t * 0.2f), spin = t * 0.06f;
-        gem(m, 0, y, 1.15f, 0, 0.55f * g, 0, 0.3f * g, spin, SAPPH, left, false); gem(m, 0, y, 1.15f, 0, -0.55f * g, 0, 0.3f * g, spin, SAPPH, left, false);
+        gem(m, 0, y, 1.15f, 0, 0.8f * g, 0, 0.42f * g, spin, SAPPH, left, false); gem(m, 0, y, 1.15f, 0, -0.8f * g, 0, 0.42f * g, spin, SAPPH, left, false);
+        for (int i = 0; i < 3; i++) { float a = spin * 2 + TAU * i / 3; chip(m, cos(a) * 0.85f, y + 0.2f * sin(a * 2), 1.15f + sin(a) * 0.85f, 0.2f * g, a, SAPPH, left); }
+        float bloom = ease((t - 2) / 9), R = Math.min(3.0f, r * 0.45f);
+        hex(m, 0, 0.05f, 0, 0, 1, 0, R * 1.25f * bloom, 0.13f, spin, SAPPH, left);
+        for (int k = 0; k < 2; k++) { for (int i = 0; i <= 3; i++) { float a = spin + TAU * i / 3 + k * PI / 3; m.point(cos(a) * R * 1.15f * bloom, 0.09f, sin(a) * R * 1.15f * bloom, 0.09f, alpha(0xFFBFE0FF, left)); } m.ribbon(RIBBON, false, 0, 0.5f); }
+        for (int i = 0, n = m.some(12, 6); i < n && bloom > 0.03f; i++) {
+            float a = TAU * i / n + 0.26f, c = cos(a), q = sin(a), h = (i % 2 == 0 ? 1.15f : 0.75f) * bloom, lean = 0.35f + 0.55f * bloom, see = left * clear(m, c * R, q * R);
+            gem(m, c * R * 0.62f, 0, q * R * 0.62f, c * h * lean, h * (1.25f - lean * 0.6f), q * h * lean, 0.18f * bloom * (0.5f + 0.5f * see), i, SAPPH, left, false);
+        }
         m.halo(0, y, 1.15f, 0.5f, 1.4f * g, alpha(0xFF50A0FF, 0.55f * left));
         for (int k = 0; k < 3; k++) {
             float f = (t - k * 8) / 24;
@@ -507,7 +544,7 @@ final class CorundumSpells extends MagicArt {
             m.turned(SOFT, false, 0, 0.05f, 0, 0, 1, 0, 24, 0, 0, 0.5f, 0.5f, 0, EVEN);
         }
         for (int i = 0, n = m.some(16, 8); i < n; i++) {
-            float a = i * 2.4f, q = 1.4f + (r - 1.4f) * ((i + 0.5f) / n), born = 3 + q * 2.0f, f = (t - born) / 22, s = 0.32f * sin(PI * clamp(f)) * left * clear(m, cos(a) * q, sin(a) * q);
+            float a = i * 2.4f, q = 1.4f + (r - 1.4f) * ((i + 0.5f) / n), born = 3 + q * 2.0f, f = (t - born) / 22, s = 0.42f * sin(PI * clamp(f)) * left * clear(m, cos(a) * q, sin(a) * q);
             if (f <= 0 || f >= 1) continue;
             float x = cos(a) * q, z = sin(a) * q, h = 0.3f + 1.9f * f;
             gem(m, x, h, z, 0, s * 2.1f, 0, s, spin + i, SAPPH, 1, false); gem(m, x, h, z, 0, -s * 0.9f, 0, s, spin + i, SAPPH, 1, false);

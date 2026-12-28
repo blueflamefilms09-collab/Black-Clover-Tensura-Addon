@@ -836,3 +836,4 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
   - `ElementBook.empower`: the worn zone starts one block above the feet.
   - Sealing, Grand Seal: no cap on the number of foes sealed at once.
   - Waterball, Frost Lance, Frost Ball, Exploding Fireball, Sol Linea fly as Tensura projectiles: nothing is sent where they hit, and their own look has to be hidden when the new drawings go in.
+- Repaired drafts of forty more magics (Mercury to Air; before and after pictures shown to the owner). Reported on the way: Beast, Feral Claws: its cone is so narrow that it may almost never hit (still to be checked in the code).

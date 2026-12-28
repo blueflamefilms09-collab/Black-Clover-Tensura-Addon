@@ -297,43 +297,47 @@ final class EyeSpells extends MagicArt {
     private void blink(MagicMesh m, float t, float dur, float p, float fade) {
         float open = ease(t / 3f) * (1 - smooth((t - 7) / 4)) + 0.85f * smooth((t - 11) / 3) * (1 - smooth((t - 15) / 4));
         p *= 1.35f;
-        faced(m, 0, 0.55f, 0, 0); eye(m, 1.25f * p, open, 0, 0, 5, fade);
+        faced(m, 0, 1.9f, 0, 0); eye(m, 1.6f * p, open, 0, 0, 5, fade);
         for (int i = 0; i < 8; i++) {                                              // the dazzle: short rays thrown out
-            float a = TAU * i / 8 + 0.39f, d = (1.2f + 0.7f * ease(t / 8f)) * p, l = 0.8f * p * (1 - smooth(t / dur)), c = cos(a), s = sin(a);
-            faced(m, 0, 0.55f, 0, 0); tri(m, c * d - s * 0.09f, s * d + c * 0.09f, c * d + s * 0.09f, s * d - c * 0.09f, c * (d + l), s * (d + l), c * (d + l), s * (d + l), 6, alpha(BUTTER, fade), alpha(PINK, fade));
+            float a = TAU * i / 8 + 0.39f, d = (1.5f + 0.8f * ease(t / 8f)) * p, l = 0.8f * p * (1 - smooth(t / dur)), c = cos(a), s = sin(a);
+            faced(m, 0, 1.9f, 0, 0); tri(m, c * d - s * 0.09f, s * d + c * 0.09f, c * d + s * 0.09f, s * d - c * 0.09f, c * (d + l), s * (d + l), c * (d + l), s * (d + l), 6, alpha(BUTTER, fade), alpha(PINK, fade));
         }
-        m.light(0, 0.55f, 0, 1.6f * p, HOT, 1 - t / dur);
+        m.light(0, 1.9f, 0, 1.6f * p, HOT, 1 - t / dur);
         ripple(m, 0, -0.9f, 0, 0, 1, 0, 1.8f * p, t / 10f, PINK);
     }
 
     // ================================================================== Mark of Sight: a spinning brand is thrown, then hangs over the marked one
     private void brand(MagicMesh m, float t, float dur, float len, float fade) {
-        float f = smooth(Math.min(1, t / (dur * 0.7f))), x = mix(1.7f, len, f), r = mix(0.75f, 1.45f, f) * ease(t / 3f), spin = t * 0.35f;
+        float f = smooth(Math.min(1, t / (dur * 0.7f))), x = mix(1.7f, len, f), r = mix(1.1f, 2.1f, f) * ease(t / 3f), spin = t * 0.35f, lift = 1.9f * sin(PI * f);
         for (int k = 0; k < 4; k++) {                                              // four threads from its corners
             float a = spin + PI / 2 * k;
-            m.point(Math.max(1.2f, x - 4.5f), sin(a - 1.2f) * r * 0.3f, cos(a - 1.2f) * r * 0.3f, 0.01f, alpha(WINE, 0)); m.point(Math.max(1.4f, x - 1.8f), sin(a - 0.5f) * r * 0.85f, cos(a - 0.5f) * r * 0.85f, 0.09f, alpha(PINK, fade * 0.8f)); m.point(x, sin(a) * r, cos(a) * r, 0.12f, alpha(PALE, fade));
+            m.point(Math.max(1.2f, x - 4.5f), lift * 0.3f + sin(a - 1.2f) * r * 0.3f, cos(a - 1.2f) * r * 0.3f, 0.01f, alpha(WINE, 0)); m.point(Math.max(1.4f, x - 1.8f), lift * 0.8f + sin(a - 0.5f) * r * 0.85f, cos(a - 0.5f) * r * 0.85f, 0.16f, alpha(PINK, fade * 0.8f)); m.point(x, lift + sin(a) * r, cos(a) * r, 0.2f, alpha(PALE, fade));
             m.ribbon(SOFT, false, 0, 0.5f);
         }
-        plane(m, x, 0, 0, 0, 0, 1, 0, 1, 0);
-        band(m, r * 0.86f, r, spin, TAU, 4, alpha(PINK, fade), alpha(HOT, fade), 1); band(m, r, r * 1.16f, spin, TAU, 4, alpha(PLUM, fade), alpha(PLUM, fade), 1);
+        plane(m, x, lift, 0, 0, 0, 1, 0, 1, 0);
+        band(m, r * 0.78f, r, spin, TAU, 4, alpha(PINK, fade), alpha(HOT, fade), 1); band(m, r, r * 1.16f, spin, TAU, 4, alpha(PLUM, fade), alpha(PLUM, fade), 1);
         for (int k = 0; k < 4; k++) { float a = spin + PI / 2 * k, c = cos(a), s = sin(a); tri(m, c * r * 1.1f - s * 0.16f, s * r * 1.1f + c * 0.16f, c * r * 1.1f + s * 0.16f, s * r * 1.1f - c * 0.16f, c * r * 1.55f, s * r * 1.55f, c * r * 1.55f, s * r * 1.55f, 2, alpha(HOT, fade), alpha(GOLD, fade)); }
-        eye(m, r * 0.6f, 1, 0, 0, 0, fade);
-        m.halo(x, 0, 0, 0.4f, r * 1.6f, alpha(PINK, 0.3f * fade));
+        eye(m, r * 0.66f, 1, 0, 0, 3, fade);
+        m.halo(x, lift, 0, 0.4f, r * 1.6f, alpha(PINK, 0.3f * fade));
     }
     private void marked(MagicMesh m, float t, float dur, float p, float fade) {
-        float in = ease(t / 6f), bob = 0.09f * sin(t * 0.22f), stamp = 1 - smooth((t - 4) / 7), g = 1.3f;
+        float in = ease(t / 6f), bob = 0.09f * sin(t * 0.22f), stamp = 1 - smooth((t - 4) / 7), g = 1.95f;
         if (stamp > 0.02f) {                                                       // the burn: a great diamond that slams shut on the body
             faced(m, 0, 0.1f, 0, 0); float r = mix(3.4f, 0.9f, in);
             band(m, r * 0.84f, r, PI / 2, TAU, 4, alpha(HOT, stamp), alpha(PINK, stamp), 45); band(m, r, r * 1.12f, PI / 2, TAU, 4, alpha(PLUM, stamp), alpha(PLUM, stamp), 45);
             m.light(0, 0.1f, 0, 1.6f, PINK, stamp);
         }
-        float y = 2.75f + bob + (1 - in) * 1.2f;
+        float y = 3.7f + bob + (1 - in) * 1.4f;
         faced(m, 0, y, 0, 0);                                                      // the wanted sign over the head: diamond, eye, and a point aimed down
         band(m, 0, 0.98f * in * g, PI / 2, TAU, 4, alpha(INK, fade), alpha(PLUM, fade), -3);
         band(m, 0.98f * in * g, 1.16f * in * g, PI / 2, TAU, 4, alpha(PINK, fade), alpha(HOT, fade), -2);
         eye(m, 0.66f * in * g, ease((t - 3) / 5f), 0, 0, 3, fade);
-        tri(m, -0.62f, -1.62f, 0.62f, -1.62f, 0, -2.4f, 0, -2.4f, 2, alpha(HOT, fade * in), alpha(PINK, fade * in));
-        tri(m, -0.28f, -1.74f, 0.28f, -1.74f, 0, -2.1f, 0, -2.1f, 3, alpha(BUTTER, fade * in), alpha(GOLD, fade * in));
+        for (int k = 0; k < 4; k++) {                                              // rays off its four points
+            float a = PI / 2 * k, c = cos(a), s = sin(a), q = 1.3f * in * g, far = q + (k == 3 ? 0 : 0.9f * in);
+            if (k != 3) tri(m, c * q - s * 0.2f, s * q + c * 0.2f, c * q + s * 0.2f, s * q - c * 0.2f, c * far, s * far, c * far, s * far, 1, alpha(HOT, fade), alpha(GOLD, fade));
+        }
+        tri(m, -0.9f, -2.55f, 0.9f, -2.55f, 0, -3.4f, 0, -3.4f, 2, alpha(HOT, fade * in), alpha(PINK, fade * in));
+        tri(m, -0.42f, -2.7f, 0.42f, -2.7f, 0, -3.1f, 0, -3.1f, 3, alpha(BUTTER, fade * in), alpha(GOLD, fade * in));
         float spin = t * 0.07f;
         hoop(m, 0, -0.9f, 0, 0, 1, 0, mix(3.4f, 1.8f, in), 0.08f, 0.04f, spin, 20, WINE, PINK, fade);
         for (int k = 0; k < 4; k++) {                                              // four hooks at the feet: it cannot be lost
@@ -423,11 +427,21 @@ final class EyeSpells extends MagicArt {
             ripple(m, 0, -0.93f, 0, 0, 1, 0, 3.2f, t / 14f, TEAL); ripple(m, 0, -0.92f, 0, 0, 1, 0, 2.4f, (t - 4) / 14f, GOLD);
             hoop(m, 0, -0.9f, 0, 0, 1, 0, 1.5f * ease(t / 8f), 0.07f, 0.03f, t * 0.05f, 20, NIGHT, TEAL, life);
         }
-        float rest = smooth((t - 30) / 12) * (1 - smooth((t - dur + 12) / 12));        // then only two small glints keep circling while the sight lasts
+        float rest = smooth((t - 30) / 12) * (1 - smooth((t - dur + 12) / 12));        // then two small eyes stay over the shoulders while the sight lasts, and blink
+        if (rest < 0.04f) return;
+        float blink = 1 - 0.9f * clamp(1 - Math.abs(frac(t / 70f) - 0.5f) * 24);
+        for (int e = -1; e < 2; e += 2) {
+            if (len(m.eye(0), 0, m.eye(2)) < 0.9f) break;                                 // never over your own sight
+            m.facing(0, 1.3f, 0, S); float x = S[3] * e * 1.15f, y = 1.3f + 0.08f * sin(t * 0.09f + e), z = S[5] * e * 1.15f;
+            faced(m, x, y, z, e * 0.3f);
+            lids(m, 0.52f * rest, 0.27f, 0.6f * blink, -e * 0.05f, 0, 0.21f, 0.22f, GOLD, 0xFF8A4A10, NIGHT, TEAL, BUTTER, 3, rest);
+            m.halo(x, y, z, 0.25f, 0.7f, alpha(TEAL, 0.4f * rest));
+        }
         for (int k = 0; k < 2; k++) {
             float a = t * 0.11f + PI * k, x = cos(a) * 0.85f, z = sin(a) * 0.85f, y = -0.55f + 0.1f * sin(t * 0.2f + k);
-            glint(m, x, y, z, 0.2f * rest, t * 0.05f, TEAL, rest);
+            glint(m, x, y, z, 0.3f * rest, t * 0.05f, TEAL, rest);
         }
+        hoop(m, 0, -0.9f, 0, 0, 1, 0, 1.1f, 0.04f, 0.02f, t * 0.05f, 16, NIGHT, TEAL, 0.8f * rest);
     }
 
     // ================================================================== Iris Ward: a great iris opens round the mage, its blades standing as a guard
@@ -461,14 +475,14 @@ final class EyeSpells extends MagicArt {
     }
     /** A shot turned back: the aperture snaps on it and lets it go. */
     private void snap(MagicMesh m, float t, float dur, float p, float fade) {
-        float shut = sin(PI * clamp(t / (dur * 0.8f))), r = 1.45f * p * (0.7f + 0.5f * ease(t / dur));
+        float shut = sin(PI * clamp(t / (dur * 0.8f))), r = 2.2f * p * (0.7f + 0.5f * ease(t / dur));
         faced(m, 0, 0, 0, 0);
         for (int k = 0; k < 6; k++) {
             float a = TAU * k / 6 + t * 0.12f, b = a + TAU / 6, in = r * (1 - 0.55f * shut), tw = 1.5f;
             tri(m, cos(a) * r, sin(a) * r, cos(b) * r, sin(b) * r, cos(a + tw) * in, sin(a + tw) * in, cos(a + tw) * in, sin(a + tw) * in, k * 0.35f, alpha(k % 2 == 0 ? PLUM : WINE, fade), alpha(HOT, fade));
         }
         band(m, r, r * 1.13f, 0, TAU, 6, alpha(PINK, fade), alpha(PALE, fade), 4);
-        glint(m, 0, 0, 0, 2.0f * p * sin(PI * clamp((t - 3) / 9f)), 0.3f, PINK, fade);
+        glint(m, 0, 0, 0, 3.0f * p * sin(PI * clamp((t - 3) / 9f)), 0.3f, PINK, fade);
         m.light(0, 0, 0, 1.4f * p, PINK, (1 - t / dur) * 0.8f);
     }
 

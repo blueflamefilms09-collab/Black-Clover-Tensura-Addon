@@ -144,8 +144,8 @@ final class BriarSpells extends MagicArt {
         if (x - tail > 0.3f) {
             int n = 24;
             for (int i = 0; i < n; i++) { float f = i / (n - 1f), at = mix(tail, x, f), k = (float) Math.floor(at / 1.3f), q = at / 1.3f - k, side = 1 - smooth(at / Math.max(8, len)), sign = (int) k % 2 == 0 ? 1 : -1, ends = smooth((x - at) / 1.4f) * smooth(at / 0.8f);
-                X[i] = at; Y[i] = sign * mix(0.55f, -0.55f, q) * p * ends - 0.2f * side; Z[i] = sign * mix(0.75f, -0.75f, q) * p * ends + 1.3f * side; W[i] = p * (0.11f + 0.15f * f) * left + 0.004f; }
-            cane(m, n, 0.72f * p * left, 5, 1, 0.55f * left, t, false);
+                X[i] = at; Y[i] = sign * mix(0.95f, -0.95f, q) * p * ends - 0.2f * side; Z[i] = sign * mix(1.3f, -1.3f, q) * p * ends + 1.3f * side; W[i] = p * (0.2f + 0.24f * f) * left * smooth(0.2f + at / 3) + 0.004f; }
+            cane(m, n, 1.15f * p * left, 5, 1, 0.55f * left, t, false);
             for (int i = 3, k = 0; i < n - 2; i += 3, k++) { float a = k * 2.4f + 0.3f, c = cos(a), d = sin(a), l = p * left * smooth(i / 5f); leaf(m, X[i], Y[i], Z[i], -0.35f * p, d * 0.7f * p, c * 0.7f * p, 0.3f * p * left); spike(m, X[i], Y[i], Z[i], 0.45f * l, -c * 1.15f * l, d * 1.15f * l, 0.13f * l, BARK, PALE); }
             for (int k = 0; k < 2; k++) for (int o = 0; o < 2; o++) { for (int j = 0; j <= 14; j++) { float f = j / 14f, at = mix(tail, x, f), a = at * 1.0f - t * 0.6f + k * PI, q = 1.25f * p * smooth(at / 2f), side = 1 - smooth(at / Math.max(8, len)); m.point(at, cos(a) * q - 0.2f * side, sin(a) * q + 1.3f * side, (o == 0 ? 0.2f : 0.05f) * f * p + 0.002f, alpha(o == 0 ? 0xFF2F7CF0 : 0xFFE8FAFF, f * left * (o == 0 ? 0.85f : 1))); } m.ribbon(RIBBON, false, 1, 0); }
         }
@@ -157,7 +157,7 @@ final class BriarSpells extends MagicArt {
         }
         float head = 1 - smooth((h - 0.5f) / 0.4f);
         if (head > 0.03f) {
-            float s = p * head * smooth(t / 3), side = 1 - smooth(x / Math.max(8, len)), y = -0.2f * side, z = 1.3f * side;
+            float s = 1.55f * p * head * smooth(t / 3), side = 1 - smooth(x / Math.max(8, len)), y = -0.2f * side, z = 1.3f * side;
             spike(m, x - 0.15f * s, y, z, 1.9f * s, 0, 0, 0.42f * s, BARK, PALE);
             for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + 0.6f + t * 0.45f, c = cos(a), d = sin(a); spike(m, x + 0.15f * s, y, z, -0.9f * s, c * 1.05f * s, d * 1.05f * s, 0.21f * s, BARK, PALE); }
             m.halo(x, y, z, 0.4f, 1.5f * s, alpha(VEIN, 0.65f));
@@ -180,10 +180,10 @@ final class BriarSpells extends MagicArt {
         int n = 32; float c = mix(0.18f, 1.05f, crack), high = 3.0f * p * (1 - crack * 0.45f) * (1 - pull), ring = 1.3f * p * (1 - crack * 0.6f) * (1 - pull);
         for (int i = 0; i < n; i++) { float f = i / (n - 1f), g = (f - c) / 0.16f, bump = (float) Math.exp(-g * g), w = f * (1 - f) * 4;
             X[i] = 0.55f + f * (tip - 0.55f) - ring * sin(g * 2.2f) * bump; Y[i] = -0.4f * (1 - f) + high * bump * (1 + cos(g * 2.2f)) * 0.5f + 0.9f * p * w * (1 - go) + 1.1f * p * w * go * (1 - pull) + 0.05f * sin(f * 19 - t) * (1 - pull) * w - 0.55f * p * wither * w;
-            Z[i] = 0.5f * (1 - f) + (2.0f * (1 - go) + 1.5f * (1 - pull * 0.6f)) * p * w + 0.6f * p * bump * (1 - pull) * sin(g * 1.9f); W[i] = p * (0.24f - 0.13f * f) * (1 - 0.9f * wither) + 0.004f; }
-        cane(m, n, 0.56f * p * (1 - wither), 2, 1, 0.3f * (1 - wither), t, false);
+            Z[i] = 0.5f * (1 - f) + (2.0f * (1 - go) + 1.5f * (1 - pull * 0.6f)) * p * w + 0.6f * p * bump * (1 - pull) * sin(g * 1.9f); W[i] = p * (0.42f - 0.22f * f) * (1 - 0.9f * wither) * Math.min(1, 0.3f + f * 4) + 0.004f; }
+        cane(m, n, 0.95f * p * (1 - wither), 2, 1, 0.3f * (1 - wither), t, false);
         float left = 1 - wither, hx = X[n - 1], hy = Y[n - 1], hz = Z[n - 1], bite = smooth((t - 5.5f) / 2);
-        for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + 0.75f, uy = cos(a), uz = sin(a), k = 1.4f * p * left * (0.55f + 0.45f * go), in = 1 - 0.55f * bite;     // the hooks: out, then curled back into the flesh
+        for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + 0.75f, uy = cos(a), uz = sin(a), k = 2.3f * p * left * (0.55f + 0.45f * go), in = 1 - 0.55f * bite;     // the hooks: out, then curled back into the flesh
             spike(m, hx - 0.1f * k, hy, hz, 0.45f * k, uy * 0.75f * k, uz * 0.75f * k, 0.13f * k, BARK, STRAW); spike(m, hx + 0.32f * k, hy + uy * 0.7f * k, hz + uz * 0.7f * k, -0.75f * k, -uy * 0.55f * k * (1 - in), -uz * 0.55f * k * (1 - in), 0.11f * k, BARK, PALE); }
         for (int i = 6; i < n - 4; i += 6) leaf(m, X[i], Y[i], Z[i], 0.15f, 0.65f * p * cos(i), 0.65f * p * sin(i), 0.25f * p * left);
         float flash = span(t, 5.5f, 7, 8, 13);
@@ -200,12 +200,12 @@ final class BriarSpells extends MagicArt {
         m.light(0, 0.2f, 0, r * 0.8f, 0xFF8AFF4A, 0.5f * clamp(1 - t / 12f) + 0.25f * grip);
         for (int i = 0, n = m.some(9, 6); i < n; i++) { float a = rnd(i, 7) * 6 + i, d = r * rnd(i, 8), e = clamp((t - 1) / 14f); rock(m, cos(a) * d * (0.5f + 0.5f * e), Math.max(0.05f, 1.6f * e * (1 - e) * (0.5f + rnd(i, 9))), sin(a) * d * (0.5f + 0.5f * e), 0.17f * (0.5f + rnd(i, 10)) * left * smooth(t / 3f), a + e * 5, SOIL, CLOD); }
         for (int i = 0, k = m.some(9, 6); i < k; i++) {
-            float a = i * 2.39996f, d = r * (0.25f + 0.68f * (float) Math.sqrt((i + 0.5f) / k)), cx = cos(a) * d, cz = sin(a) * d, g = ease((t - 2 - 0.6f * i) / 12f), high = 1.8f + 1.0f * rnd(i, 1), way = i % 2 == 0 ? 1 : -1;
+            float a = i * 2.39996f, d = r * (0.25f + 0.68f * (float) Math.sqrt((i + 0.5f) / k)), cx = cos(a) * d, cz = sin(a) * d, g = ease((t - 2 - 0.6f * i) / 12f), high = 2.4f + 1.1f * rnd(i, 1), way = i % 2 == 0 ? 1 : -1;
             if (g * left < 0.05f) continue;
             int n = 20; float tight = 1 - 0.38f * Math.min(1, grip);
             for (int j = 0; j < n; j++) { float f = j / (n - 1f) * g, s = clamp((f - 0.2f) / 0.8f), b = a + PI + way * s * TAU * 1.9f, q = mix(0.75f, 0.28f, s) * tight * smooth(f * 5), in = smooth(f / 0.2f), curl = clamp((f - 0.9f) * 10);
-                X[j] = mix(cos(a) * d * 0.12f, cx, in) + cos(b) * q * (1 + 0.6f * curl); Z[j] = mix(sin(a) * d * 0.12f, cz, in) + sin(b) * q * (1 + 0.6f * curl); Y[j] = 0.06f + high * s * left - 0.25f * curl; W[j] = (0.21f - 0.14f * f) * left * Math.min(1, g * 3) * (j == n - 1 ? 0.3f : 1); }
-            cane(m, n, 0.42f * left, i * 3, 2, 0.6f * Math.min(1, grip) * left, t, false);
+                X[j] = mix(cos(a) * d * 0.12f, cx, in) + cos(b) * q * (1 + 0.6f * curl); Z[j] = mix(sin(a) * d * 0.12f, cz, in) + sin(b) * q * (1 + 0.6f * curl); Y[j] = 0.06f + high * s * left - 0.25f * curl; W[j] = (0.31f - 0.2f * f) * left * Math.min(1, g * 3) * (j == n - 1 ? 0.3f : 1); }
+            cane(m, n, 0.72f * left, i * 3, 2, 0.6f * Math.min(1, grip) * left, t, false);
             for (int j = 7; j < n - 2; j += 5) leaf(m, X[j], Y[j], Z[j], cos(j + i) * 0.55f, 0.15f, sin(j + i) * 0.55f, 0.2f * left * g);
         }
     }
@@ -272,11 +272,11 @@ final class BriarSpells extends MagicArt {
     private void grapple(MagicMesh m, float t, float dur, float len, float p) {
         float go = ease(t / 6f), x = len * go, haul = smooth((t - 6) / 8f), left = 1 - smooth((t - dur + 8) / 8);
         if (left < 0.04f) return;
-        int n = 38; float turns = Math.max(3, len * 0.45f), coil = 0.55f * p * haul * left;
+        int n = 38; float turns = Math.max(3, len * 0.45f), coil = 1.25f * p * haul * left;
         for (int i = 0; i < n; i++) { float f = i / (n - 1f), w = sin(PI * f), a = f * turns * TAU - t * 0.7f, sag = 2.2f * p * w * (1 - go) + 2.6f * p * w * (1 - haul * 0.55f);
-            X[i] = 0.6f + f * (x - 0.6f); Y[i] = -0.45f * (1 - f) + sag + coil * cos(a) * Math.min(1, w * 3); Z[i] = 0.8f * (1 - f) * (1 - f) + 1.8f * p * w * (1 - haul * 0.5f) + coil * sin(a) * Math.min(1, w * 3); W[i] = p * 0.21f * left; }
-        cane(m, n, 0.52f * p * left, 8, 2, 0.6f * haul * left, t, false);
-        float open = 1 - 0.65f * smooth((t - 5) / 3f), k = 1.6f * p * left * (0.5f + 0.5f * go);
+            X[i] = 0.6f + f * (x - 0.6f); Y[i] = -0.45f * (1 - f) + sag + coil * cos(a) * Math.min(1, w * 3); Z[i] = 0.8f * (1 - f) * (1 - f) + 1.8f * p * w * (1 - haul * 0.5f) + coil * sin(a) * Math.min(1, w * 3); W[i] = p * 0.4f * left * Math.min(1, 0.3f + f * 4); }
+        cane(m, n, 0.95f * p * left, 8, 2, 0.6f * haul * left, t, false);
+        float open = 1 - 0.65f * smooth((t - 5) / 3f), k = 2.8f * p * left * (0.5f + 0.5f * go);
         for (int i = 0; i < 3; i++) { float a = i * TAU / 3 - PI / 2, uy = -sin(a), uz = cos(a), ox = x + 0.55f * k;       // the claw: out and forward, then the points turn in
             spike(m, x - 0.15f * k, 0, 0, 0.8f * k, uy * (0.35f + 0.65f * open) * k, uz * (0.35f + 0.65f * open) * k, 0.20f * k, BARK, STRAW);
             spike(m, ox, uy * (0.3f + 0.55f * open) * k, uz * (0.3f + 0.55f * open) * k, 0.65f * k, -uy * 0.55f * (1 - open * 0.6f) * k, -uz * 0.55f * (1 - open * 0.6f) * k, 0.14f * k, BARK, PALE); }
@@ -569,18 +569,18 @@ final class BriarSpells extends MagicArt {
 
     /** Thorn Javelin: strands twist into a slim straight javelin above the shoulder, a barbed head with long back-swept blades; it spins, flies and sticks, shivering. */
     private void javelin(MagicMesh m, float t, float dur, float len, float p) {
-        float arrive = Math.max(5, Math.min(18, len / 1.6f)), go = clamp((t - 1) / (arrive - 1)), stuck = clamp((t - arrive) / 4f), left = 1 - smooth((t - arrive - 14) / 9f), body = 4.6f * p, nose = mix(Math.min(3.6f, len), len, go), butt = Math.max(0.9f, nose - body), side = 1 - smooth((nose - 3) / Math.max(3, len * 0.9f));
+        p *= 1.6f; float arrive = Math.max(5, Math.min(18, len / 1.6f)), go = clamp((t - 1) / (arrive - 1)), stuck = clamp((t - arrive) / 4f), left = 1 - smooth((t - dur + 12) / 12f), body = 4.6f * p, nose = mix(Math.min(3.6f, len), len, go), butt = Math.max(0.9f, nose - body), side = 1 - smooth((nose - 3) / Math.max(3, len * 0.9f));
         float rise = 3.2f * p * clamp((len - 2) / 8), oy = 0.55f * side, oz = 1.45f * side, sway = 2.6f * p * go * clamp((len - 2) / 8), shiver = sin(t * 2.6f) * 0.3f * stuck * (1 - smooth((t - arrive - 1) / 10f)), form = smooth(t / 2.5f);
         if (left < 0.04f) return;
         for (int k = 0; k < 2; k++) { int n = 24;
-            for (int j = 0; j < n; j++) { float f = j / (n - 1f), x = mix(butt, nose - 0.5f * p, f), a = k * PI + f * 11 - (go < 1 ? t * 0.8f : arrive * 0.8f), q = 0.13f * p; X[j] = x; Y[j] = oy + cos(a) * q + (rise + shiver) * (1 - f); Z[j] = oz * (1 - 0.6f * f * go) + sway * (1 - f) + sin(a) * q; W[j] = 0.17f * p * left * form; }
+            for (int j = 0; j < n; j++) { float f = j / (n - 1f), x = mix(butt, nose - 0.5f * p, f), a = k * PI + f * 11 - (go < 1 ? t * 0.8f : arrive * 0.8f), q = 0.13f * p; X[j] = x; Y[j] = oy + cos(a) * q + (rise + shiver) * (1 - f); Z[j] = oz * (1 - 0.6f * f * go) + sway * (1 - f) + sin(a) * q; W[j] = 0.24f * p * left * form; }
             stem(m, n, 4, BARK, STRAW, VEIN, 0, t); }
-        float spin = go < 1 ? t * 0.8f : arrive * 0.8f, s = 1.3f * p * left * form;
+        float spin = go < 1 ? t * 0.8f : arrive * 0.8f, s = 1.3f * p * left * form, leafy = 0.4f + 0.6f * clamp((len - 4) / 10);
         float slant = rise / Math.max(1, nose - butt), hz = oz * (1 - 0.6f * go);
         spike(m, nose - 0.8f * p, oy + slant * 0.8f * p, hz, 2.0f * s, -slant * 2.0f * s, 0, 0.36f * s, BARK, PALE);
         for (int i = 0; i < 3; i++) { float a = i * TAU / 3 + spin, c = cos(a), d = sin(a);
             spike(m, nose - 0.4f * p, oy + slant * 0.4f * p, hz, -1.6f * s, c * 1.05f * s + slant * 1.6f * s, d * 1.05f * s, 0.22f * s, BARK, PALE);                              // the barbs
-            spike(m, butt + 0.6f * p, oy + rise * 0.85f + shiver, oz + sway * 0.85f, -1.1f * s, c * 0.7f * s, d * 0.7f * s, 0.16f * s, LEAFD, LEAFL);
+            spike(m, butt + 0.6f * p, oy + rise * 0.85f + shiver, oz + sway * 0.85f, -1.5f * s, c * 1.45f * s * leafy, d * 1.45f * s * leafy, 0.34f * s * leafy, LEAFD, LEAFL);
             spike(m, mix(butt, nose, 0.5f), oy + rise * 0.5f + c * 0.15f, mix(oz, hz, 0.5f) + sway * 0.5f + d * 0.15f, -0.4f * s, c * 0.55f * s, d * 0.55f * s, 0.1f * s, BARK, PALE); }
         m.halo(nose, oy, hz, 0.4f, 1.3f * p, alpha(VEIN, 0.6f * left));
         float wake = left * (1 - smooth((t - arrive - 3) / 10f));
@@ -595,30 +595,31 @@ final class BriarSpells extends MagicArt {
         float h = t / dur, g = ease(t / 6f), left = 1 - smooth((h - 0.6f) / 0.4f); p *= 1.7f;
         m.light(0, 0, 0, 1.6f * p, VEIN, clamp(1 - h * 2.5f));
         for (int k = 0; k < 3; k++) { int n = 14; float a0 = k * TAU / 3 + 0.4f;
-            for (int j = 0; j < n; j++) { float f = j / (n - 1f) * g, q = p * 1.35f * sin(f * 2.3f), y = p * (f * 1.9f - 0.5f) + p * 0.3f * sin(f * 5) - p * 0.25f * k, a = a0 + 2.4f * f * f; X[j] = cos(a) * q; Z[j] = sin(a) * q; Y[j] = y; W[j] = 0.14f * p * (1 - 0.75f * f) * left + 0.004f; }
-            cane(m, n, 0.44f * p * left, k * 3, 2, 0.3f, t, false); leaf(m, X[n - 1], Y[n - 1], Z[n - 1], X[n - 1] * 0.35f, 0.15f, Z[n - 1] * 0.35f, 0.2f * p * left); }
+            for (int j = 0; j < n; j++) { float f = j / (n - 1f) * g, q = p * 1.35f * sin(f * 2.3f), y = p * (f * 2.8f - 0.5f) + p * 0.3f * sin(f * 5) - p * 0.25f * k, a = a0 + 2.4f * f * f; X[j] = cos(a) * q; Z[j] = sin(a) * q; Y[j] = y; W[j] = 0.19f * p * (1 - 0.75f * f) * left + 0.004f; }
+            cane(m, n, 0.6f * p * left, k * 3, 2, 0.3f, t, false); leaf(m, X[n - 1], Y[n - 1], Z[n - 1], X[n - 1] * 0.35f, 0.15f, Z[n - 1] * 0.35f, 0.2f * p * left); }
+        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + 0.9f, l = p * g * left * (i % 2 == 0 ? 1 : 0.75f); spike(m, 0, 0.2f, 0, cos(a) * 1.0f * l, 1.75f * l, sin(a) * 1.0f * l, 0.2f * p * left, BARK, PALE); }
         m.wave(0, 0, 0, 0, 1, 0, 1.9f * p, clamp(t / 10f), 0xFFD8F0A0);
         slivers(m, 0, 0, 0, 2.0f * p, h * 1.6f, 10, 51, false);
     }
 
     /** Bramble Cage: ribs of bramble spring up in a ring, bend over like claws and meet above the head; two thorned bands cinch it shut. */
     private void cage(MagicMesh m, float t, float dur, float r) {
-        float g = ease(t / 9f), cinch = 1 - 0.14f * span(t, 8, 11, 13, 19) - 0.06f * smooth((t - 11) / 8f), burst = smooth((t - dur + 9) / 9), R = 1.45f * r * (1 + 0.7f * burst), left = 1 - burst * burst;
+        float g = ease(t / 9f), cinch = 1 - 0.14f * span(t, 8, 11, 13, 19) - 0.06f * smooth((t - 11) / 8f), burst = smooth((t - dur + 9) / 9), R = 1.8f * r * (1 + 0.7f * burst), left = 1 - burst * burst;
         for (int i = 0, c = m.some(9, 7); i < c; i++) {
             float a0 = i * TAU / c; int n = 15;
-            for (int j = 0; j < n; j++) { float f = j / (n - 1f) * g, q = R * (f < 0.12f ? 1.12f : (float) Math.cos((f - 0.12f) * 1.55f) * (1 + 0.25f * sin(PI * f))) * cinch, a = a0 + 0.9f * f + burst * 0.4f; X[j] = cos(a) * q; Z[j] = sin(a) * q; Y[j] = -0.2f + 3.35f * (float) Math.pow(f, 0.82) * (1 - 0.45f * burst); W[j] = 0.18f * (1 - 0.55f * f) * left * Math.min(1, g * 3); }
-            for (int j = 2; j < n - 2; j += 3) { float l = 0.34f * g * left; spike(m, X[j], Y[j], Z[j], -X[j] * l * 0.8f, 0.05f, -Z[j] * l * 0.8f, 0.07f * left, BARK, PALE); spike(m, X[j], Y[j], Z[j], X[j] * l * 0.65f, 0.16f, Z[j] * l * 0.65f, 0.065f * left, BARK, PALE); }
+            for (int j = 0; j < n; j++) { float f = j / (n - 1f) * g, q = R * (f < 0.12f ? 1.12f : (float) Math.cos((f - 0.12f) * 1.55f) * (1 + 0.25f * sin(PI * f))) * cinch, a = a0 + 0.9f * f + burst * 0.4f; X[j] = cos(a) * q; Z[j] = sin(a) * q; Y[j] = -0.2f + 4.1f * (float) Math.pow(f, 0.82) * (1 - 0.45f * burst); W[j] = 0.25f * (1 - 0.55f * f) * left * Math.min(1, g * 3); }
+            for (int j = 2; j < n - 2; j += 3) { float l = 0.46f * g * left; spike(m, X[j], Y[j], Z[j], -X[j] * l * 0.8f, 0.05f, -Z[j] * l * 0.8f, 0.07f * left, BARK, PALE); spike(m, X[j], Y[j], Z[j], X[j] * l * 0.65f, 0.16f, Z[j] * l * 0.65f, 0.065f * left, BARK, PALE); }
             stem(m, n, 5, BARK, STRAW, VEIN, 0.5f * span(t, 8, 11, 13, 20), t);
         }
         for (int b = 0; b < 2; b++) {                                                            // the bands
-            int n = 21; float y = b == 0 ? 0.85f : 2.15f, q = R * (b == 0 ? 1.13f : 0.86f) * cinch, on = ease((t - 6 - b * 2) / 6f) * left;
+            int n = 21; float y = b == 0 ? 1.0f : 2.6f, q = R * (b == 0 ? 1.13f : 0.86f) * cinch, on = ease((t - 6 - b * 2) / 6f) * left;
             if (on < 0.05f) continue;
-            for (int j = 0; j < n; j++) { float a = TAU * j / (n - 1f) * on + b * 2 + t * 0.01f; X[j] = cos(a) * q; Z[j] = sin(a) * q; Y[j] = y + 0.14f * sin(a * 3 + b); W[j] = 0.12f * left; }
-            cane(m, n, 0.36f, b + 33, 2, 0, t, false);
+            for (int j = 0; j < n; j++) { float a = TAU * j / (n - 1f) * on + b * 2 + t * 0.01f; X[j] = cos(a) * q; Z[j] = sin(a) * q; Y[j] = y + 0.14f * sin(a * 3 + b); W[j] = 0.2f * left; }
+            cane(m, n, 0.6f, b + 33, 2, 0, t, false);
         }
         float knot = smooth((t - 8) / 6f) * left;                                               // the knot on top: a blue rose and three hooks
-        rose(m, 0, 3.15f * (1 - 0.45f * burst), 0, 0.001f, 1, 0, 0.55f * knot, knot, false, 2, 1);
-        for (int i = 0; i < 3; i++) { float a = i * TAU / 3; spike(m, 0, 3.0f, 0, cos(a) * 0.9f * knot, 0.7f * knot, sin(a) * 0.9f * knot, 0.14f * knot, BARK, PALE); }
+        rose(m, 0, 3.9f * (1 - 0.45f * burst), 0, 0.001f, 1, 0, 0.9f * knot, knot, false, 2, 1);
+        for (int i = 0; i < 3; i++) { float a = i * TAU / 3; spike(m, 0, 3.75f, 0, cos(a) * 1.3f * knot, 1.0f * knot, sin(a) * 1.3f * knot, 0.2f * knot, BARK, PALE); }
         for (int i = 0, k = m.some(8, 5); i < k; i++) { float a = i * TAU / k + 0.2f; split(m, cos(a) * r * 2.0f, sin(a) * r * 2.0f, cos(a) * r, sin(a) * r, 0.14f, ease(t / 5f) * left, i + 90, VEIN, clamp(1 - t / 16f)); }
         m.wave(0, 1.2f, 0, 0, 1, 0, 2.4f * r, clamp((t - 9) / 9f), 0xFFD8F0A0);
         slivers(m, 0, 1.2f, 0, 3.0f * r, (t - dur + 9) / 9f, 16, 61, false);

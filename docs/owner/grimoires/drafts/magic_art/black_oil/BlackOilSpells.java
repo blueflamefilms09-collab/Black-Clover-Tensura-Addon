@@ -145,12 +145,12 @@ final class BlackOilSpells extends MagicArt {
 
     /** Black Oil Strike: a great blocky fist of oil punches out of a ring of splash, two wings of oil torn along behind it. */
     private void strike(MagicMesh m, float t, float dur, float len, float p) {
-        float left = 1 - smooth((t - dur + 4) / 4), x = Math.min(len, 1.7f + 1.6f * t), s = 0.135f * p * (0.55f + 0.45f * ease(t / 3)) * (0.3f + 0.7f * left);
+        float left = 1 - smooth((t - dur + 4) / 4), x = Math.min(len, 1.7f + 1.6f * t), s = 0.19f * p * (0.45f + 0.55f * ease(t / 3)) * (0.3f + 0.7f * left);
         crown(m, 1.9f, -0.2f, 0, 1, 0, 0, 1.6f * p, 0.8f * p, t / 9, 9, 1, 1);
         for (int k = -2; k <= 2; k++) {                                                        // two pairs of wings and the keel
             int c = 12; float tail = Math.max(1.5f, x - 6.5f - (t * 1.6f - x + 1.7f));
             for (int i = 0; i < c; i++) { float f = i / (c - 1f), side = Math.signum(k) * ((Math.abs(k) == 2 ? 2.5f : 1.6f) - (Math.abs(k) == 2 ? 2.0f : 1.1f) * f * f) * p; X[i] = mix(Math.min(tail, x - 0.6f), x - 0.5f, f); Z[i] = side + 0.14f * sin(f * 9 - t + k) * (1 - f);
-                Y[i] = (k == 0 ? -0.7f * (1 - f) : (Math.abs(k) == 2 ? 1.5f * sin(f * PI) : 0.25f * sin(f * PI)) - 0.45f * (1 - f)) * p; W[i] = p * (0.09f + 0.4f * f * f * (Math.abs(k) == 1 ? 1 : 0.75f)); }
+                Y[i] = (k == 0 ? -0.7f * (1 - f) : (Math.abs(k) == 2 ? 1.5f * sin(f * PI) : 0.25f * sin(f * PI)) - 0.45f * (1 - f)) * p; W[i] = p * (0.17f + 0.55f * f * f * (Math.abs(k) == 1 ? 1 : 0.75f)); }
             rope(m, c, 6, left); if (k != 0) gloss(m, c, 0.02f, 0.05f, k > 0 ? VIO : ORG, left);
         }
         thing(m, FIST, x, 0, 0, s, PI / 2, 0);
@@ -160,11 +160,11 @@ final class BlackOilSpells extends MagicArt {
 
     /** Sticky Tar: a fat wobbling glob lobbed out, sticky strings of tar stretching from it back round both sides of you until they snap. */
     private void tarShot(MagicMesh m, float t, float dur, float len, float p) {
-        float left = 1 - smooth((t - dur + 3) / 3), x = Math.min(len, 1.7f + 1.3f * t), go = clamp((x - 1.7f) / Math.max(1, len - 1.7f)), y = 1.6f * sin(PI * go * 0.75f) * p, r = 0.9f * p * (0.6f + 0.4f * ease(t / 3));
+        float left = 1 - smooth((t - dur + 3) / 3), x = Math.min(len, 1.7f + 1.3f * t), go = clamp((x - 1.7f) / Math.max(1, len - 1.7f)), y = 2.7f * sin(PI * go) * p, r = 1.05f * p * (0.6f + 0.4f * ease(t / 3));
         float snap = smooth((t - 6) / 5);
         for (int k = 0; k < 6; k++) {
             float a = k * TAU / 6 + 0.5f, az = cos(a) * 2.6f * p, ay = sin(a) * 1.5f * p; int c = 12; float reach = 1 - snap * 0.35f;
-            for (int i = 0; i < c; i++) { float f = i / (c - 1f) * reach, g = 1 - f; X[i] = mix(x, 1.8f, f); Y[i] = mix(y, ay, f * f * (3 - 2 * f)) - 0.55f * sin(PI * f) * g - 0.8f * snap * f * f; Z[i] = az * smooth(f * 1.3f); W[i] = p * (0.095f + 0.16f * g * g * g + 0.11f * (float) Math.pow(f, 6) + 0.02f * sin(f * 23 + k)); }
+            for (int i = 0; i < c; i++) { float f = i / (c - 1f) * reach, g = 1 - f; X[i] = mix(x, 1.8f, f); Y[i] = mix(y, ay, f * f * (3 - 2 * f)) - 0.55f * sin(PI * f) * g - 0.8f * snap * f * f; Z[i] = az * smooth(f * 1.3f); W[i] = p * (0.17f + 0.22f * g * g * g + 0.15f * (float) Math.pow(f, 6) + 0.035f * sin(f * 23 + k)); }
             rope(m, c, 5, left); if (k % 2 == 0) gloss(m, c, 0, 0.025f, k % 4 == 0 ? VIO : ORG, left);
             if (snap < 0.6f) blob(m, X[c - 1], Y[c - 1], Z[c - 1], 0, 1, 0, 0.18f * p, 0, t, k, 7, left);
         }
@@ -480,35 +480,57 @@ final class BlackOilSpells extends MagicArt {
                 X[i] = x; Y[i] = y * in; Z[i] = z;
             }
             int shown = Math.max(2, (int) (30 * clamp((t - k) / 10)));
-            chain(m, shown, 2.5f, 20, 0xFF140A20, 0xFF5A3A80, 0xFFD0A0FF, t * 0.04f + k * 0.25f, 0.12f + 0.5f * jerk, left);
+            chain(m, shown, 2.9f, 15, 0xFF140A20, 0xFF5A3A80, 0xFFD0A0FF, t * 0.04f + k * 0.25f, 0.12f + 0.5f * jerk, left);
             crown(m, cos(a) * R * 1.7f, 0.05f, sin(a) * R * 1.7f, 0, 1, 0, 0.65f, 0.6f, (t - k) / 14, 6, k, left);
         }
         for (int i = 0, n = m.some(8, 4); i < n; i++) { float f = frac(t * 0.05f + rnd(i, 1)), a = rnd(i, 2) * TAU; blob(m, cos(a) * 0.65f, Math.max(0.05f, (0.6f + 0.9f * rnd(i, 3)) - f * f * 1.4f), sin(a) * 0.65f, 0, -1, 0, 0.07f * in, 1.2f, t, i, 6, left); }
         m.wave(0, 0.9f, 0, 0, 1, 0, 2.0f, clamp((t - 9) / 10), VIO);
     }
 
-    /** Oil Geyser: oil creeps out in cracks and swells in the middle, then one narrow jet shoots high and rains back. */
+    /** Oil Geyser: cracks race out and a great dome of oil boils up, then it blows: a thick gusher that splits into a fountain and rains back over the whole trap. */
     private void geyser(MagicMesh m, float t, float dur, float r) {
-        float left = 1 - smooth((t - dur + 9) / 9), seep = ease(t / 12), e = t - 16, after = 1 - smooth((e - 14) / 12);
-        pool(m, 0, 0.02f, 0, mix(1.3f * seep, r * 0.5f, ease(e / 8)), 1, 1, t * 2, 8, 0.2f, left);
-        for (int k = 0; k < 9; k++) {                                                          // the oil seeping
-            int c = 9; float a = k * TAU / 9 + 0.2f;
-            for (int i = 0; i < c; i++) { float f = i / (c - 1f), q = 0.5f + (r - 0.6f) * f * seep, b = a + 0.22f * (rnd(i, k) - 0.5f); X[i] = cos(b) * q; Z[i] = sin(b) * q; Y[i] = 0.05f; W[i] = 0.14f * (1 - f) + 0.035f; }
-            rope(m, c, 5, left); gloss(m, c, 0, 0.03f, k % 2 == 0 ? VIO : ORG, left * (0.6f + 0.4f * sin(t * 0.6f - k)));
-            if (e < 4) blob(m, X[c - 1], 0.08f, Z[c - 1], 0, 1, 0, 0.16f * seep, 0, t, k, 6, left);
+        float left = 1 - smooth((t - dur + 9) / 9), seep = ease(t / 10), e = t - 16, after = 1 - smooth((e - 16) / 11);
+        pool(m, 0, 0.02f, 0, mix(1.8f * seep, r * 0.55f, ease(e / 8)), 1, 1, t * 2, 8, 0.24f, left);
+        for (int k = 0; k < 9; k++) {                                                          // the ground splitting
+            int c = 7; float a = k * TAU / 9 + 0.2f;
+            for (int i = 0; i < c; i++) { float f = i / (c - 1f), q = 0.5f + (r - 0.6f) * f * seep, b = a + 0.26f * (rnd(i, k) - 0.5f); X[i] = cos(b) * q; Z[i] = sin(b) * q; Y[i] = 0.08f; W[i] = 0.3f * (1 - f) + 0.06f; }
+            rope(m, c, 3, left); gloss(m, c, 0, 0.07f, k % 2 == 0 ? VIO : ORG, left * (0.6f + 0.4f * sin(t * 0.6f - k)));
         }
-        for (int i = 0; i <= 40; i++) { float a = TAU * i / 40; m.point(cos(a) * r * seep, 0.08f, sin(a) * r * seep, 0.07f, alpha(VIO, 0.8f * (1 - smooth(e / 6)))); }
+        for (int i = 0; i <= 40; i++) { float a = TAU * i / 40; m.point(cos(a) * r * seep, 0.1f, sin(a) * r * seep, 0.14f, alpha(i % 4 < 2 ? VIO : ORG, 0.9f * (1 - smooth(e / 6)))); }
         m.ribbon(RIBBON, false, 0, 0.5f);
-        if (e <= 0) { float s = smooth(t / 16); blob(m, 0, 0.1f, 0, 0, 1, 0, 1.1f * s * (1 + 0.1f * sin(t * 1.9f)), 0, t * 2, 3, 16, 1); for (int i = 0; i < 6; i++) bubble(m, cos(i * 2.4f) * (0.7f + 0.25f * i), 0.05f, sin(i * 2.4f) * (0.7f + 0.25f * i), 0.25f * s, frac(t * 0.11f + i * 0.17f), i, t, 1); return; }
-        float H = 9.5f * ease(e / 6) * (1 - 0.7f * smooth((e - 13) / 14)); int c = 24;
-        for (int i = 0; i < c; i++) { float f = i / (c - 1f); X[i] = 0.12f * sin(f * 11 - t * 0.7f) * f; Z[i] = 0.12f * cos(f * 9 - t * 0.6f) * f; Y[i] = H * f; W[i] = (1.0f * (float) Math.pow(1 - f, 4) + 0.72f + 0.18f * sin(f * 26 - t * 1.4f)) * after; }
+        if (e <= 0) {                                                                          // the dome swells and spits
+            float g = smooth(t / 16), R = 2.1f * g * (1 + 0.08f * sin(t * 1.9f));
+            blob(m, 0, 0.1f, 0, 0, 1, 0, R, 0, t * 2, 3, 16, 1);
+            for (int k = 0, c = 8; k < 5; k++) {
+                float a = k * TAU / 5 + 0.7f, up = smooth((t - 4 - k) / 9), beat = 0.7f + 0.3f * sin(t * 1.3f + k * 2);
+                if (up <= 0) continue;
+                for (int i = 0; i < c; i++) { float f = i / (c - 1f), q = R * 0.5f + 1.1f * f * up; X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = R * 0.7f + 2.4f * f * up * beat * (1 - 0.3f * f); W[i] = (0.3f * (1 - f) + 0.09f) * up; }
+                rope(m, c, 5, 1); blob(m, X[c - 1], Y[c - 1], Z[c - 1], 0, 1, 0, 0.24f * up, 0, t, k, 7, 1);
+            }
+            return;
+        }
+        float H = 7.5f * ease(e / 5) * (1 - 0.65f * smooth((e - 14) / 13)); int c = 18;
+        for (int i = 0; i < c; i++) { float f = i / (c - 1f); X[i] = 0.1f * sin(f * 9 - t * 0.9f) * f; Z[i] = 0.1f * cos(f * 8 - t * 0.8f) * f; Y[i] = H * f; W[i] = (1.3f * (1 - f) * (1 - f) * (1 - f) + 1.0f + 0.22f * sin(f * 19 - t * 1.7f)) * after; }
         rope(m, c, 10, left);
-        for (int k = 0; k < 3; k++) { for (int i = 0; i < c; i++) { float f = i / (c - 1f), a = k * TAU / 3 + f * 7 - t * 0.4f; m.point(X[i] + cos(a) * W[i] * 1.12f, Y[i], Z[i] + sin(a) * W[i] * 1.12f, 0.09f * sin(PI * f), alpha(k == 0 ? ORG : VIO, left * after)); } m.ribbon(RIBBON, false, 0, 0.5f); }
-        blob(m, 0, H, 0, 0, 1, 0, 1.3f * after, 0, t, 2, 16, 1);
-        crown(m, 0, H, 0, 0, 1, 0, 3.0f, 0.9f, e / 20, 8, 7, 1);
-        crown(m, 0, 0.05f, 0, 0, 1, 0, 3.4f, 1.3f, e / 17, 9, 4, 1);
+        for (int k = 0; k < 5; k++) {                                                          // the sheen racing straight up it
+            float a = k * TAU / 5;
+            for (int i = 0; i < c; i++) { float f = i / (c - 1f), pulse = frac(f * 1.7f - t * 0.11f + k * 0.37f); m.point(X[i] + cos(a) * W[i] * 1.08f, Y[i], Z[i] + sin(a) * W[i] * 1.08f, 0.13f * sin(PI * pulse) * sin(PI * f), alpha(k % 2 == 0 ? ORG : VIO, left * after)); }
+            m.ribbon(RIBBON, false, 0, 0.5f);
+        }
+        blob(m, 0, H, 0, 0, 1, 0, 1.45f * after, 0, t * 2, 2, 14, 1);
+        float out = ease(e / 9);
+        for (int k = 0, n = 8; k < n; k++) {                                                   // the fountain: the head tears into thick tongues, each throwing fat drops on down
+            float a = k * TAU / n + 0.35f, reach = r * (0.8f + 0.18f * (k % 2)), lift = 1.8f + 1.2f * (k % 2), down = smooth((e - 17) / 10), c0 = cos(a), s0 = sin(a); int d = 6;
+            for (int i = 0; i < d; i++) { float f = mix(0.6f * down, 0.78f * out, i / (d - 1f)), q = 0.4f + reach * f; X[i] = c0 * q; Z[i] = s0 * q; Y[i] = H * (1 - f * f * f) + lift * 4 * f * (1 - f);
+                W[i] = (0.8f * (1 - f) * (1 - f) + 0.2f + (i == d - 2 ? 0.16f : 0) - (i == d - 1 ? 0.14f : 0)) * (1 - 0.7f * down); }
+            rope(m, d, 5, left); gloss(m, d, 0.02f, 0.07f, k % 2 == 0 ? VIO : ORG, left);
+            for (int j = 0; j < 2; j++) { float f = out * (0.88f + 0.14f * j) + 0.06f * sin(t * 0.7f + k * 2 + j), q = 0.4f + reach * f;
+                blob(m, c0 * q, Math.max(0.2f, H * (1 - f * f * f) + lift * 4 * f * (1 - f)), s0 * q, c0, 1.0f - 3.2f * f, s0, (0.42f - 0.1f * j) * (1 - 0.7f * down) * smooth(out * 2), 1.1f, t, k + j, 5, left); }
+            if (out > 0.9f && k % 2 == 1) m.wave(c0 * (0.4f + reach), 0.15f, s0 * (0.4f + reach), 0, 1, 0, 1.2f, frac((e - 7 - k % 3) / 9), VIO);
+        }
+        crown(m, 0, 0.05f, 0, 0, 1, 0, 3.4f, 1.7f, e / 17, 9, 4, 1);
         m.wave(0, 0.2f, 0, 0, 1, 0, r, clamp(e / 12), VIO);
-        drops(m, 0, H * 0.75f + 0.8f, 0, r, 2.4f, clamp(e / 27), 15, 3, 0.26f, 0.05f, t, 1);
+        drops(m, 0, H * 0.75f + 0.8f, 0, r, 2.4f, clamp(e / 27), 6, 3, 0.34f, 0.05f, t, 1);
     }
 
     // ------------------------------------------------------------------ on a body

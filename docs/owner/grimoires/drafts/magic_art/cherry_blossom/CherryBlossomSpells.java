@@ -132,10 +132,15 @@ final class CherryBlossomSpells extends MagicArt {
     private void fan(MagicMesh m, float t, float dur, float len) {
         float left = 1 - smooth((t - dur + 4) / 4), open = ease(t / 3), sweep = ease((t + 0.5f) / 7), reach = 2.6f + (len - 2.6f) * ease((t - 1) / (dur - 3));
         float held = span(t, 0, 2, 6, 10);                                                                  // the fan itself, low before the hand
-        if (held > 0.04f) for (int i = 0; i < 9; i++) { float a = (i - 4) * 0.27f * open + 1.1f * (sweep - 0.5f); razor(m, 1.6f, -0.95f, 0, cos(a) * 0.55f, 0.8f, sin(a), -1, 0.4f, 0, 1.35f * held, 0.4f * held); }
+        if (held > 0.04f) for (int i = 0; i < 9; i++) { float a = (i - 4) * 0.27f * open + 1.1f * (sweep - 0.5f); razor(m, 1.7f, -0.8f, 0, cos(a) * 0.4f, 0.8f, sin(a) * 1.2f, -1, 0.4f, 0, 2.2f * held, 0.65f * held); }
         float a0 = -1.15f, a1 = a0 + 2.3f * sweep, wide = left * smooth((t + 1) / 3);
         slash(m, 0, -0.35f, 0, 1, 0, 0, 0, 0.2f, 0.98f, reach, a0, a1, 2.3f * wide, 22);
         slash(m, 0, -0.75f, 0, 1, 0, 0, 0, 0.2f, 0.98f, reach * 0.78f, a0, a0 + 2.3f * ease((t - 1) / 7), 1.0f * wide, 16);
+        for (int i = 0; i < 13; i++) {                                                                      // the ribs of the fan: tall petals that stand up behind the edge as it passes
+            float a = -1.15f + 2.3f * i / 12f, up = smooth((a1 - a) * 3) * wide; if (up < 0.04f) continue;
+            float c = cos(a), s = sin(a), q = reach * 0.9f, high = (i % 2 == 0 ? 2.4f : 1.8f) * up;
+            razor(m, c * q, -0.8f + 0.2f * s * q, s * q, c * 0.25f, 1, s * 0.25f, -c, 0.2f, -s, high, high * 0.55f);
+        }
         for (int i = 0, n = m.some(70, 24); i < n; i++) { float f = rnd(i, 4), a = a0 + 2.3f * f; if (a > a1) continue; float q = reach * (0.55f + 0.5f * rnd(i, 5)), y = -0.35f + 0.2f * sin(a) * q + (rnd(i, 6) - 0.5f) * 1.5f - 0.05f * t * rnd(i, 7); loose(m, cos(a) * q, y, sin(a) * q, 0.34f * wide, t * 0.45f, i); }
     }
 
@@ -167,16 +172,16 @@ final class CherryBlossomSpells extends MagicArt {
         razor(m, len - 1.6f, -0.1f, 0, 1, 0, 0, 0, 1, 0, 1.8f * left, 1.3f * left);
     }
 
-    /** A clone's handful: three blades spread wide and drawn together on the foe. */
+    /** A clone's handful: three broad blades spread wide and drawn together on the foe. */
     private void handful(MagicMesh m, float t, float dur, float len) {
         float f = clamp((t + 0.5f) / (dur - 1)), left = 1 - smooth((t - dur + 2) / 2), head = len * f;
         for (int k = -1; k <= 1; k++) {
-            float q = 0.9f * sin(PI * f), y = (k == 0 ? q : -0.4f * q), z = k * q;
-            razor(m, head - 0.9f, y, z, 1, 0, 0, 0.2f, cos(t * 1.2f + k), sin(t * 1.2f + k), 1.5f * left, 0.85f * left);
-            for (int i = 0; i < 7; i++) { float g = mix(Math.max(0, f - 0.45f), f, i / 6f), r = 0.9f * sin(PI * g); m.point(len * g - 0.6f, k == 0 ? r : -0.4f * r, k * r, 0.11f * i / 6f, alpha(k == 0 ? PALE : DEEP, left * i / 6f)); }
+            float q = 1.6f * sin(PI * f), y = (k == 0 ? q : -0.25f * q), z = k * q;
+            razor(m, head - 1.4f, y, z, 1, 0, 0, -0.35f, cos(t * 0.6f + k) * 0.5f + 0.8f, sin(t * 0.6f + k) * 0.5f + 0.4f * k, 2.2f * left, 1.3f * left);
+            for (int i = 0; i < 7; i++) { float g = mix(Math.max(0, f - 0.5f), f, i / 6f), r = 1.6f * sin(PI * g); m.point(len * g - 0.9f, k == 0 ? r : -0.25f * r, k * r, 0.22f * i / 6f, alpha(k == 0 ? ROSE : DEEP, left * i / 6f)); }
             m.ribbon(RIBBON, false, 1, 0.3f);
         }
-        for (int i = 0; i < 8; i++) loose(m, head - 0.5f - rnd(i, 2) * 2, (rnd(i, 3) - 0.5f) * 1.2f, (rnd(i, 4) - 0.5f) * 1.2f, 0.24f * left, t * 0.5f, i);
+        for (int i = 0; i < 10; i++) loose(m, head - 0.5f - rnd(i, 2) * 2.4f, (rnd(i, 3) - 0.3f) * 2.0f, (rnd(i, 4) - 0.5f) * 2.4f, 0.34f * left, t * 0.5f, i);
     }
 
     /** One of the Dance's streams: it pours down from the fan into the line of sight and drives on, a broad river with blades at its head. */
@@ -284,17 +289,27 @@ final class CherryBlossomSpells extends MagicArt {
         snow(m, 0, 0, R * 0.9f, 0.1f, 5.2f, 0.42f, 80, t, 0.022f, left * smooth(t / 8));
     }
 
-    /** Blossom Blessing: a blossom of petals wheeling at each fist and petals running at the heels, small and low. */
+    /** Blossom Blessing: petals close in from a wide wreath onto the fists; then each fist wheels as a great blossom gauntlet, with petal wakes at the heels. */
     private void blessing(MagicMesh m, float t, float dur) {
-        float left = 1 - smooth((t - dur + 15) / 15), in = ease(t / 10), gather = 1 - ease(t / 16);
-        for (int k = 0; k < 2; k++) {
-            float a = k * PI + t * 0.13f, q = 0.75f + 2.0f * gather, x = cos(a) * q, z = sin(a) * q, y = 0.95f + 0.08f * sin(t * 0.2f + k * 3);
-            blossom(m, x, y, z, cos(a), 0.45f, sin(a), 0.3f * in * left, 0.75f, t * 0.2f);
-            for (int i = 0; i < 12; i++) { float f = i / 11f, b = a - 1.9f * (1 - f); m.point(cos(b) * q, y - 0.25f * (1 - f), sin(b) * q, 0.13f * f, alpha(k == 0 ? DEEP : PINK, left * f)); }
-            m.ribbon(RIBBON, false, 1, 0.3f);
-            for (int i = 0; i < 4; i++) { float b = a - 0.5f - 0.45f * i; loose(m, cos(b) * q, y - 0.1f * i + 0.15f * sin(t * 0.3f + i), sin(b) * q, 0.2f * left * in, t * 0.3f, i + k * 4); }
+        float left = 1 - smooth((t - dur + 15) / 15), in = ease(t / 8), gather = 1 - ease(t / 20);
+        float wreath = span(t, 0, 3, 16, 28);                                                              // the petals gather: ten blades closing in, tips to the body
+        if (wreath > 0.04f) {
+            for (int i = 0; i < 10; i++) { float a = i * TAU / 10 + t * 0.09f, c = cos(a), s = sin(a), q = 1.5f + 1.8f * gather; razor(m, c * q, 0.3f + 1.3f * gather * (i % 2), s * q, -c, 0.15f, -s, c * 0.3f, 1, s * 0.3f, 1.3f * wreath, 0.85f * wreath); }
+            ripple(m, 0, 0.1f, 0, 0, 1, 0, 2.6f, clamp(t / 22), PINK);
         }
-        for (int i = 0, n = m.some(16, 8); i < n; i++) { float f = frac(rnd(i, 3) + t * 0.035f), a = i * 2.4f + t * 0.05f, q = 0.35f + 0.6f * f; loose(m, cos(a) * q, 0.08f + 0.35f * sin(PI * f), sin(a) * q, 0.24f * left * smooth(f * 5) * smooth((1 - f) * 4), t * 0.4f, i + 9); }
+        for (int k = 0; k < 2; k++) {
+            float a = k * PI + t * 0.12f, q = 1.3f + 1.6f * gather, x = cos(a) * q, z = sin(a) * q, y = 0.78f + 0.1f * sin(t * 0.2f + k * 3), tx = -sin(a), tz = cos(a);
+            blossom(m, x, y, z, cos(a), 0.55f, sin(a), 0.58f * in * left, 0.8f, t * 0.22f);
+            for (int i = -1; i <= 1; i++) razor(m, x, y + 0.2f * i, z, -tx, 0.25f * i, -tz, cos(a), 0.3f, sin(a), (i == 0 ? 1.25f : 0.95f) * in * left, 0.5f * in * left);      // blades swept back off the fist
+            for (int i = 0; i < 14; i++) { float f = i / 13f, b = a - 2.2f * (1 - f); m.point(cos(b) * q, y - 0.3f * (1 - f), sin(b) * q, 0.26f * f * in, alpha(k == 0 ? DEEP : ROSE, left * f)); }
+            m.ribbon(RIBBON, false, 1, 0.3f);
+            for (int i = 0; i < 14; i++) { float f = i / 13f, b = a - 2.2f * (1 - f); m.point(cos(b) * q, y - 0.3f * (1 - f) + 0.09f * f, sin(b) * q, 0.06f * f * in, alpha(PALE, left * f)); }
+            m.ribbon(RIBBON, false, 1, 0.6f);
+            float h = a + PI / 2;                                                                           // the stride: a low crescent of petals at each heel
+            slash(m, 0, 0.14f, 0, 1, 0, 0, 0, 0, 1, 1.15f, h - 0.9f, h + 0.7f, 0.34f * in * left, 10);
+            for (int i = 0; i < 4; i++) { float b = a - 0.5f - 0.45f * i; loose(m, cos(b) * q, y - 0.12f * i + 0.15f * sin(t * 0.3f + i), sin(b) * q, 0.3f * left * in, t * 0.3f, i + k * 4); }
+        }
+        for (int i = 0, n = m.some(18, 8); i < n; i++) { float f = frac(rnd(i, 3) + t * 0.03f), a = i * 2.4f + t * 0.05f, q = 0.7f + 0.8f * f; loose(m, cos(a) * q, 0.08f + 1.1f * f, sin(a) * q, 0.28f * left * smooth(f * 5) * smooth((1 - f) * 4), t * 0.4f, i + 9); }
     }
 
     /** Clones of the Beautiful Me: three of the mage, made of petals, striking a pose while they fly round him. */
@@ -464,30 +479,35 @@ final class CherryBlossomSpells extends MagicArt {
         return true;
     }
 
-    /** Sakura Strike's end: two great cuts cross where the petal stopped. */
+    /** Sakura Strike's end: two great cuts cross where the petal stopped, standing over the head and turned to whoever looks. */
     private void crossCut(MagicMesh m, float t, float dur) {
         float e = t / dur, left = 1 - smooth((e - 0.55f) / 0.45f);
+        float fx = m.eye(0), fz = m.eye(2), l = Math.max(0.01f, len(fx, 0, fz)); fx /= l; fz /= l; float sx = -fz, sz = fx;
         for (int k = 0; k < 2; k++) {
-            float s = k == 0 ? 1 : -1, g = ease((t - 2 * k + 0.5f) / 5);
-            float dy = 0.707f * s, dz = 0.707f;
-            for (int q = 0; q < 2; q++) razor(m, 0, 0.3f + (q == 0 ? -1 : 1) * dy * 3.1f * g, (q == 0 ? -1 : 1) * dz * 3.1f * g, 0, (q == 0 ? 1 : -1) * dy, (q == 0 ? 1 : -1) * dz, 1, 0, 0, 4.0f * g * left, 1.5f * left);
+            float s = k == 0 ? 1 : -1, g = ease((t - 2 * k + 0.5f) / 5), hx = sx * 0.707f * s, hz = sz * 0.707f * s;
+            for (int q = -1; q <= 1; q += 2) razor(m, q * hx * 3.7f * g, 0.9f + q * 0.707f * 3.7f * g, q * hz * 3.7f * g, -q * hx, -q * 0.707f, -q * hz, fx, 0, fz, 4.5f * g * left, 1.5f * left);
         }
-        ripple(m, 0, 0.3f, 0, 1, 0, 0, 2.2f, e, PALE);
-        for (int i = 0, n = m.some(24, 10); i < n; i++) { float a = i * 2.4f, q = 2.4f * ease(e) * (0.4f + rnd(i, 2)); loose(m, (rnd(i, 3) - 0.5f) * q, 0.3f + cos(a) * q - 0.8f * e * e, sin(a) * q, 0.34f * left, t * 0.4f, i); }
+        ripple(m, 0, 0.9f, 0, fx, 0, fz, 2.6f, e, PALE);
+        float flash = 1 - clamp(e * 3); if (flash > 0) m.light(0, 0.9f, 0, 1.8f * flash, PINK, 0.9f);
+        for (int i = 0, n = m.some(24, 10); i < n; i++) { float a = i * 2.4f, q = 3.0f * ease(e) * (0.4f + rnd(i, 2)); loose(m, sx * cos(a) * q + (rnd(i, 3) - 0.5f) * q * fx, 0.9f + sin(a) * q - 0.8f * e * e, sz * cos(a) * q + (rnd(i, 3) - 0.5f) * q * fz, 0.4f * left, t * 0.4f, i); }
     }
 
-    /** A stream's end: five blades stab inward and stay a moment. */
+    /** A stream's end: six blades fall from a wide crown overhead and pin the foe under a cone of petals. */
     private void puncture(MagicMesh m, float t, float dur) {
-        float e = t / dur, in = ease(t / 4), left = 1 - smooth((e - 0.6f) / 0.4f);
-        for (int k = 0; k < 5; k++) { float a = k * TAU / 5 + 0.5f, c = cos(a), s = sin(a), q = 2.4f - 2.0f * in; razor(m, -c * 0.1f, c * (q + 2.0f), s * (q + 2.0f), 0, -c, -s, 1, 0.2f * c, 0.2f * s, 2.4f * left, 1.3f * left); }
-        ripple(m, 0, 0, 0, 1, 0, 0, 1.3f, clamp(e * 1.5f - 0.2f), DEEP);
-        for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = i * 2.4f, q = 1.6f * ease(e); loose(m, (rnd(i, 3) - 0.5f) * q, cos(a) * q, sin(a) * q, 0.26f * left, t * 0.4f, i); }
+        float e = t / dur, in = ease(t / 4), left = 1 - smooth((e - 0.65f) / 0.35f), drop = 1.6f * (1 - in);
+        for (int k = 0; k < 6; k++) { float a = k * TAU / 6 + 0.5f, c = cos(a), s = sin(a); razor(m, c * 2.0f, 3.1f + drop, s * 2.0f, -c * 0.52f, -0.85f, -s * 0.52f, c * 0.85f, 0.52f, s * 0.85f, 3.5f * left * smooth((t + 1) / 2), 1.15f * left); }
+        ripple(m, 0, -0.85f, 0, 0, 1, 0, 2.0f, clamp(e * 1.5f - 0.15f), DEEP);
+        for (int i = 0, n = m.some(14, 6); i < n; i++) { float a = i * 2.4f, q = 2.1f * ease(e); loose(m, cos(a) * q, -0.6f + 0.9f * rnd(i, 3) * (1 - e), sin(a) * q, 0.3f * left, t * 0.4f, i); }
     }
 
-    /** The snare biting: three thin cuts flick across the one held. */
+    /** The snare biting: three broad cuts whip right round the one held, low, middle and over the head. */
     private void bite(MagicMesh m, float t, float dur) {
         float e = t / dur, left = 1 - smooth((e - 0.5f) / 0.5f);
-        for (int k = 0; k < 3; k++) { float a = k * 2.3f + 0.4f, g = ease((t - k + 0.5f) / 4); slash(m, -cos(a) * 1.4f, 0.55f * (k - 1) + 0.2f, -sin(a) * 1.4f, cos(a), 0, sin(a), -sin(a) * 0.4f, 0.92f * (k == 1 ? -1 : 1), cos(a) * 0.4f, 2.3f, -0.95f, -0.95f + 1.9f * g, 0.6f * left, 12); }
+        for (int k = 0; k < 3; k++) {
+            float a = k * 2.1f + 0.4f, g = ease((t - k + 0.5f) / 4), c = cos(a), s = sin(a), tip = k == 1 ? -0.3f : 0.3f;
+            slash(m, 0, -0.35f + 0.8f * k, 0, c, tip, s, -s, 0, c, 1.9f, -2.2f + e, -2.2f + e + 4.6f * g, 0.75f * left, 18);
+        }
+        for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = i * 2.4f, q = 1.4f + 1.1f * ease(e); loose(m, cos(a) * q, -0.4f + 2.2f * rnd(i, 3), sin(a) * q, 0.3f * left, t * 0.4f, i); }
     }
 
     /** Petal Veil rising (and shredding what flies into it): a double whirl of petals bursts from the body and opens. */

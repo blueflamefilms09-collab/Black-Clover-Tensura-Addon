@@ -17,7 +17,6 @@
 - Effects, sizes and timing: ElementBooks.java, ElementBook.java, pages15/Batch1.java, ElementFlow.java.
 
 ## Not happy with
-- slag_shower in flight is small and dull from behind (one of five clots; judge the fan in game). magma_bullet from behind is mostly spatter; lava_lance's wings thin out in the last ticks.
-- magma_geyser's column and the lava ropes look smoother than the blocky pieces; pyroclastic_surge can read as rolling rock, not ash.
-- supervolcano fills much of the lower view and the sides for its caster.
+- slag_shower in flight is still modest from straight behind (the middle clot of five is hidden by the body). magma_bullet from behind is mostly spatter; lava_lance's wings thin out in the last ticks.
+- the fissure cracks of supervolcano and pyroclastic_surge read as flat orange strips from close by.
 - Not seen in game: motion, sound, first person, uneven ground.

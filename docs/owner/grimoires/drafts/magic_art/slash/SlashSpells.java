@@ -156,11 +156,11 @@ final class SlashSpells extends MagicArt {
             thrown(m, at, 0, 0, c, s, 1.15f, r, 1.22f, 1.05f * big, k == 0 ? 10 : 6, k == 0 ? 5 : 0, fade * (k == 0 ? 1 : 0.64f - 0.2f * k) * (1 - 0.8f * smooth((t - (len - 1.8f) / 2.4f - 3) / 5)));
         }
         rent(m, (1.6f + head) / 2, -0.05f, 0, (head - 1.6f) / 2, 0, 0, 0.1f * p, 3, fade * 0.9f);
-        if (t < 12) thrown(m, 1.9f, 0, 0, c, s, 1.5f, p * (1.9f + 0.9f * ease(t / 8)), 1.15f, 0.55f * p * (1 - t / 14), 9, 0, 1 - smooth((t - 6) / 6));      // the cut of the arm itself, hanging round him
+        thrown(m, 1.9f, 0, 0, c, s, 1.5f, p * (1.9f + 0.9f * ease(t / 8)), 1.15f, 0.6f * p * (1 - 0.7f * t / dur), 9, 0, fade * (1 - smooth((t - 10) / 8)));      // the cut of the arm itself, hanging round him
         float h = t - (len - 1.8f) / 2.4f;
         if (h > 0) {
             float e = clamp(h / 10);
-            rent(m, len, 0, 0, 0.2f, c * 3.6f * p * ease(e * 4), s * 3.6f * p * ease(e * 4), 0.75f * p * (1 - e), 5, 1 - e * e);
+            rent(m, len, 0, 0, 0.2f, c * 3.6f * p * ease(e * 4), s * 3.6f * p * ease(e * 4), 1.0f * p * (1 - 0.6f * e), 5, 1 - e * e * e);
             flash(m, len, 0, 0, 2.6f * p, e * 1.5f); chips(m, len, 0, 0, 3.4f * p, 0.22f * p, e, 16, 7);
         }
     }
@@ -205,9 +205,9 @@ final class SlashSpells extends MagicArt {
     private void probe(MagicMesh m, float t, float dur, float len) {
         float reach = ease(t / 4), left = 1 - smooth((t - dur + 5) / 5);
         for (int e = -1; e < 2; e += 2) {
-            float rx = 1f, rz = e * 1.2f, dx = len - rx - 0.3f, l = (float) Math.sqrt(dx * dx + rz * rz), bow = -0.4f;
-            float zz = -rz / l - bow * 0.8f * e, xx = dx / l, yy = 0.5f / l - bow * 0.6f, n = len3(xx, yy, zz), h = len3(xx, 0, zz);
-            claw(m, rx, -0.4f, rz, xx / n, yy / n, zz / n, -zz / h * e * 0.8f, 0.6f, xx / h * e * 0.8f, l * reach, bow, 0.95f, 13, left);
+            float rx = 1f, rz = e * 2.3f, dx = len - rx - 0.3f, l = (float) Math.sqrt(dx * dx + rz * rz), bow = -0.55f;
+            float zz = -rz / l - bow * 0.8f * e, xx = dx / l, yy = 1.6f / l - bow * 0.6f, n = len3(xx, yy, zz), h = len3(xx, 0, zz);
+            claw(m, rx, -0.4f, rz, xx / n, yy / n, zz / n, -zz / h * e * 0.8f, 0.6f, xx / h * e * 0.8f, l * reach, bow, 1.4f, 13, left);
         }
         for (int i = 0; i < 3; i++) {
             float g = (t - 3 - 1.7f * i) / 5;
@@ -239,10 +239,11 @@ final class SlashSpells extends MagicArt {
         for (int k = 0; k < 2; k++) {
             float age = t - 4 * k;
             if (age < 0) continue;
-            float lean = k == 0 ? 0.82f : -0.82f, c = cos(lean), s = sin(lean), head = Math.min(len, 1.8f + 1.8f * age), r = 2.3f * (0.6f + 0.4f * smooth(age / 3));
-            float grow = 2.2f * ease(age / 3);
-            if (age < 11) rent(m, 1.9f, 0, off * 1.9f, 0, c * grow, s * grow, 0.24f * (1 - age / 14), 83 + k, 1 - smooth((age - 6) / 5));
-            thrown(m, head, 0, off * head, c, s, k == 0 ? 1.1f : -1.1f, r, 1.22f, 0.75f, 7, 4, fade * (age > arrive ? 1 - 0.85f * smooth((age - arrive) / 4) : 1) * (1 - clamp((age - arrive - 4) / 3)));
+            float lean = k == 0 ? 0.82f : -0.82f, c = cos(lean), s = sin(lean), head = Math.min(len, 1.8f + 1.8f * age), r = 3.3f * (0.6f + 0.4f * smooth(age / 3));
+            float grow = 3.6f * ease(age / 3);
+            rent(m, 2.2f, 0.2f, off * 2.2f, 0, c * grow, s * grow, 0.42f * (1 - t / (dur * 1.6f)), 83 + k, fade * (1 - smooth((t - 9) / 7)));
+            if (head > 5) rent(m, head * 0.55f, 0, off * head * 0.55f, 0, c * 2.4f, s * 2.4f, 0.2f, 87 + k, fade * 0.8f);
+            thrown(m, head, 0, off * head, c, s, k == 0 ? 1.1f : -1.1f, r, 1.22f, 1.25f, 7, 5, fade * (age > arrive ? 1 - 0.85f * smooth((age - arrive) / 4) : 1) * (1 - clamp((age - arrive - 4) / 3)));
             if (age > arrive) {
                 float e = ease((age - arrive) / 2);
                 rent(m, len, 0, off * len, 0, c * 3.6f * e, s * 3.6f * e, 0.45f, 80 + k, fade);
@@ -256,14 +257,14 @@ final class SlashSpells extends MagicArt {
      * so the other four are turned from it.
      */
     private void salvo(MagicMesh m, float t, float dur, float len) {
-        float fade = 1 - smooth((t - dur + 4) / 4), r = 1.5f * (0.55f + 0.45f * smooth(t / 3)), far = 1.8f + 1.8f * t;
+        float fade = 1 - smooth((t - dur + 4) / 4), r = 2.3f * (0.55f + 0.45f * smooth(t / 3)), far = 1.8f + 1.8f * t;
         for (int k = 0; k < 5; k++) {
             float yaw = (float) Math.atan(0.12f * k - 0.24f) + 0.2355f, rise = 0.06f * Math.abs(k - 2) - 0.12f, c = cos(yaw), sn = sin(yaw), head = Math.min(len, far);
             float x = c * head, y = rise * head, z = sn * head, k0 = r * 0.4f, ux = c * 0.55f - sn * 0.83f * (k < 2 ? -1 : 1), uz = sn * 0.55f + c * 0.83f * (k < 2 ? -1 : 1);
-            fang(m, x - ux * k0, y, z - uz * k0, ux, 0, uz, 0, 1, 0, r, 1.45f, 0.42f, 4, fade);
+            fang(m, x - ux * k0, y, z - uz * k0, ux, 0, uz, 0, 1, 0, r, 1.45f, 0.75f, 4, fade);
             if (head > 3) wake(m, c * Math.max(1.4f, head - 4), rise * Math.max(1.4f, head - 4), sn * Math.max(1.4f, head - 4), x, y, z, 0.22f, fade * 0.85f);
             float g = 1.7f + 0.6f * ease(t / 2.5f);                                                 // where it left the arm a slit stands open
-            if (t < 10) rent(m, c * g, rise * g, sn * g, 0, 1.5f * ease(t / 3), 0, 0.15f * (1 - t / 12), 85 + k, 1 - smooth((t - 6) / 4));
+            rent(m, c * g, rise * g + 0.5f, sn * g + (k - 2) * 0.95f, 0, 2.1f * ease(t / 3), (k - 2) * 0.3f, 0.3f * (1 - t / (dur * 1.5f)), 85 + k, fade * (1 - smooth((t - 9) / 7)));
         }
     }
 
@@ -293,12 +294,17 @@ final class SlashSpells extends MagicArt {
 
     /** Hamstring Cut: a wide low arch of a blade skims over the ground and scores it. */
     private void hamstring(MagicMesh m, float t, float dur, float len) {
-        float head = Math.min(len, 1.9f + 1.6f * t), fade = 1 - smooth((t - dur + 4) / 4), y = -1.15f * smooth((head - 1) / 3.5f), r = 2.2f * (0.6f + 0.4f * smooth(t / 3));
-        thrown(m, head, y, 0, 0, 1, -0.95f, r, 1.38f, 0.85f, 9, 6, fade);
+        float head = Math.min(len, 1.9f + 1.6f * t), fade = 1 - smooth((t - dur + 4) / 4), y = -1.15f * smooth((head - 1) / 3.5f), r = 3.2f * (0.6f + 0.4f * smooth(t / 3));
+        thrown(m, head, y, 0, 0, 1, -0.95f, r, 1.38f, 1.5f, 9, 6, fade);
         if (head > 3.6f) thrown(m, head - 1.4f, y, 0, 0, 1, -0.95f, r * 0.75f, 1.32f, 0.45f, 6, 0, fade * 0.65f);
         if (t < 18) thrown(m, 2f, -0.6f, 0, 0, 1, -1.15f, 2.4f + 0.8f * ease(t / 9), 1.3f, 0.95f * (1 - t / 24), 11, 0, 1 - smooth((t - 12) / 6));
         float back = Math.max(1.4f, head - 8);
         for (int e = -1; e < 2; e += 2) if (head > 2.6f) rent(m, (back + head - 1) / 2, -1.5f, e * r * 0.6f, (head - 1 - back) / 2, 0, 0, 0.15f, 100 + e, fade);
+        for (int e = -1; e < 2; e += 2) for (int i = 0, n = m.some(9, 5); i < n; i++) {
+            float at = 2f + i * 2.3f * 9 / n, age = (head - at) / 1.6f; if (age <= 0 || at > len - 0.8f) continue;
+            float g = ease(age / 2.5f), far = 1.7f + 0.5f * Math.min(1, i / 3f);
+            claw(m, at + 0.9f, -1.5f, e * far, -0.55f, 0.8f, e * 0.25f, 0.8f, 0.55f, 0, 2.3f * g, 0.3f, 0.55f, 4, fade);
+        }
         for (int i = 0; i < 6; i++) { float at = 2.5f + i * 2.6f, age = (head - at) / 1.6f; if (age > 0 && at < len) chips(m, at, -1.4f, (i & 1) == 0 ? 1.1f : -1.1f, 1.3f, 0.14f, age / 9, 5, 103 + i); }
     }
 
@@ -554,16 +560,16 @@ final class SlashSpells extends MagicArt {
     /** Where the two crescents meet: an X taller than the foe. */
     private void crossHit(MagicMesh m, float t, float dur, float p) {
         float open = ease(t / 3), left = 1 - smooth((t - dur + 9) / 9);
-        for (int e = -1; e < 2; e += 2) rent(m, 0, 0.4f, 0, 0, 2.2f * p * open, e * 2f * p * open, 0.46f * p * (1 - 0.5f * t / dur), 220 + e, left);
+        for (int e = -1; e < 2; e += 2) rent(m, 0, 0.4f, 0, 0, 2.7f * p * open, e * 2.5f * p * open, 0.46f * p * (1 - 0.5f * t / dur), 220 + e, left);
         flash(m, 0, 0.2f, 0, 1.8f * p, t / 8); chips(m, 0, 0.2f, 0, 2.4f * p, 0.13f, t / dur, 14, 222);
         m.wave(0, 0.2f, 0, 1, 0, 0, 2.2f * p, t / 10, PALE);
     }
 
     /** A crescent of the salvo striking: one upright split, taller than a man, with its two halves of light pushed apart. */
     private void salvoHit(MagicMesh m, float t, float dur, float p) {
-        float open = ease(t / 3), left = 1 - smooth((t - dur + 8) / 8), gap = (0.2f + 0.9f * ease(t / 9)) * p;
+        float open = ease(t / 3), left = 1 - smooth((t - dur + 8) / 8), gap = (0.3f + 1.1f * ease(t / 9)) * p;
         rent(m, 0, 0.35f, 0, 0, 2.1f * p * open, 0, 0.17f * p * (1 - 0.5f * t / dur), 230, left);
-        for (int e = -1; e < 2; e += 2) fang(m, 0, 0.3f, e * (gap - 0.7f * p), 0, 0, e, 0, 1, 0, 1.7f * p * open, 1.2f, 0.55f * p, 5, left);
+        for (int e = -1; e < 2; e += 2) fang(m, 0, 0.3f, e * (gap - 0.7f * p), 0, 0, e, 0, 1, 0, 1.75f * p * open, 1.2f, 0.8f * p, 5, left);
         flash(m, 0, 0.3f, 0, 1.1f * p, t / 6); chips(m, 0, 0.2f, 0, 1.8f * p, 0.1f, t / dur, 8, 231);
     }
 
@@ -573,7 +579,7 @@ final class SlashSpells extends MagicArt {
         for (int e = -1; e < 2; e += 2) rent(m, 0, -0.55f + 0.22f * e, 0, 0.3f * e, 0.1f * e, 2.4f * p * open, 0.3f * p * (1 - 0.6f * t / dur), 240 + e, left);
         for (int i = 0; i < 6; i++) {
             float a = i * PI / 3 + 0.3f, x = cos(a), z = sin(a), q = (1.8f - 1.1f * shut) * p;
-            claw(m, x * q, -1.05f, z * q, -x * 0.35f, 0.94f, -z * 0.35f, -x * 0.94f, -0.35f, -z * 0.94f, 1.6f * p * open, 0.55f, 0.42f * p, 5, left);
+            claw(m, x * q * 1.6f, -1.05f, z * q * 1.6f, -x * 0.2f, 0.98f, -z * 0.2f, -x * 0.98f, -0.2f, -z * 0.98f, 2.6f * p * open, 0.42f, 0.55f * p, 5, left);
         }
         flash(m, 0, -0.55f, 0, 1.3f * p, t / 7); chips(m, 0, -0.7f, 0, 1.9f * p, 0.1f, t / dur, 10, 242);
         m.wave(0, -0.95f, 0, 0, 1, 0, 2f * p, t / 9, GREEN);

@@ -1,6 +1,6 @@
 # page part dur size len   (size and dur as rows.txt sends them)
 bone_spear cast 24 1 14
-bone_spear burst 14 1.05 9
+bone_spear burst 14 1.4 9
 bone_armor zone 240 1 0
 ossuary zone 32 9 0
 rib_cage cast 60 1 9
@@ -11,7 +11,7 @@ spatial_rupture burst 16 1.2 9
 bone_sprout zone 24 6 3
 bone_blade cast 16 1 3.5
 branching_bone cast 16 1 20
-branching_bone burst 12 1.05 9
+branching_bone burst 12 1.4 9
 bone_thicket zone 64 3.5 8
 bone_extension cast 20 1 14
 bone_wall zone 160 4 8

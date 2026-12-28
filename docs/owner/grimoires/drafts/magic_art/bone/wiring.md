@@ -20,6 +20,8 @@ The preview sheet does not show those props.
 - Repo: docs/magic/light_bone_ja.md, docs/magic/pages15_batch5.md (the other spells are the mod's own, not from the wiki).
 
 ## Not happy with
-- Casts straight ahead are partly hidden behind the caster in third person (bone_spear, branching_bone, rib_cage, the hits at 9 blocks).
-- ossuary from behind is a very large white fan; bone_cage and bone_forest use chunky large bones up close.
-- bone_thicket and bone_sprout read weaker than the rest from behind.
+- Casts straight ahead: from behind the far end is hidden along the look line; the start crown, the spurs and the hits carry them (bone_spear has almost gone by two thirds of its time).
+- ossuary: the three waves look much alike; the bones toward the camera still fill the lower corners.
+- bone_extension from behind reads as one bristling burst; its length shows only from the side.
+- bone_cage and bone_forest use chunky large bones up close; bone_thicket reads weaker than the rest from behind.
+- demon_sword_dainsleif and spatial_rupture are thin violet lines from behind (not changed).

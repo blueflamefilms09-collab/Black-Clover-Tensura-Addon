@@ -22,7 +22,8 @@ Largest: kunai_chains cast 2215 faces (drawn once per volley, `!`), aegis 2115, 
 - Two web searches (Revchi Salik, Zarick) added no spell mechanics. Japanese pages were not read.
 
 ## Not happy with
-- Casts are small in the later frames from straight behind (the chain runs away along the view): worst for scorpio, reckoning, heavy (after the ball lands), hook throw.
+- Casts are small in the later frames from straight behind (the chain runs away along the view): worst for scorpio, heavy (after the ball lands), grapple.
+- Links now turn about bright steel, black iron and rust, and the figures carry rust patches (models.py).
 - kunai_chains cast reads as a knot of heavy links from behind; the blades show well only from the side.
 - chain_reckoning covers 12 blocks with 15 chains, so it looks sparse for the daily spell.
 - chain_aegis and chain_whirl chains pass close under the third person camera.

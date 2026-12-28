@@ -216,28 +216,36 @@ final class BubbleSpells extends MagicArt {
     }
     /** The soft pop at the end of its flight. */
     private static void softPop(MagicMesh m, float t, float dur, float p) {
-        float e = t / dur, k = 3.8f * p;
+        float e = t / dur, k = 3.2f * p, up = 0.45f * k * ease(e * 2);
         m.light(0, 0, 0, k, SKY, clamp(1 - e * 4));
         if (e < 0.16f) bubble(m, 0, 0, 0, k * (0.45f + 3 * e), 1, t, 3, 14, 1);
         else {
             float h = (e - 0.16f) / 0.84f;
             pop(m, 0, 0, 0, k * 0.8f, h * 1.3f, 16, 4);
-            outline(m, 0, 0, 0, k * (0.95f + 0.75f * ease(h)), 1, 0.22f * (1 - h) + 0.03f, t, 2, -99, clamp((1 - h) * 1.6f));
+            outline(m, 0, up, 0, k * (0.95f + 0.75f * ease(h)), 1, 0.3f * (1 - h) + 0.03f, t, 2, -99, clamp((1 - h) * 1.6f));
             for (int i = 0, n = m.some(10, 5); i < n; i++) { float v = k * (0.3f + 0.8f * ease(h)) * (0.7f + 0.5f * rnd(i, 2)); mini(m, way(i, n, 0) * v, way(i, n, 1) * v * 0.7f + 1.1f * h, way(i, n, 2) * v, k * (0.09f + 0.09f * rnd(i, 3)) * smooth(h * 6), t, i, 1 - smooth((h - 0.6f) / 0.4f)); }
+            for (int i = 0; i < 3; i++) { float a = i * TAU / 3 + 0.5f; bubble(m, cos(a) * 0.55f * k, up + (0.7f + 0.45f * i) * k * ease(h), sin(a) * 0.55f * k, (0.28f - 0.04f * i) * k * smooth(h * 4), 1, t, i + 8, 9, 1 - smooth((h - 0.7f) / 0.3f)); }
         }
     }
 
     // ------------------------------------------------------------------ Bubble Barrage
-    /** Blown through a little gold wand ring: a tumbling clutch of three, small ones trailing. Five of these make the fan. */
+    /** Blown through a big gold wand ring: a gust of bubbles bursts out round the caster, three fat ones tumble out in a widening clutch. Five of these make the fan. */
     private static void barrage(MagicMesh m, float t, float dur, float len, float p) {
         float s = p / 0.6f, x = 1.0f + (len - 1.0f) * clamp(t / dur), end = 1 - smooth((t - dur + 2) / 2);
-        if (t < 7) { float e = t / 7; hoop(m, 1.3f, 0, 0, 1, 0, 0, 1.05f * s * ease(t / 2), 0.09f, 0.09f, 0, 18, 0xFFA86A10, 0xFFFFE070, 1 - smooth((e - 0.6f) / 0.4f)); ring(m, 1.45f + e, 0, 0, true, (0.5f + 0.9f * e) * s, 0.07f, t, 0, 1 - e); }
-        for (int i = 0; i < 3; i++) {
-            float a = t * 0.5f + i * TAU / 3, o = (0.35f + 0.95f * smooth(t / 4)) * s, xx = x - i * 0.3f;
-            if (xx > 0.8f) bubble(m, xx, cos(a) * o, sin(a) * o, (0.50f - 0.06f * i) * s * (0.5f + 0.5f * smooth(t / 3)), 1 + 0.08f * sin(t * 1.8f + i * 2), t, i * 3 + 1, 9, end);
+        if (t < 10) {
+            float e = t / 10, left = 1 - smooth((e - 0.6f) / 0.4f), R = 1.55f * s * ease(t / 2);
+            hoop(m, 1.7f, 0, 0, 1, 0, 0, R, 0.17f, 0.17f, 0, 22, 0xFFE09418, 0xFFFFF4A8, left);
+            ring(m, 1.7f, 0, 0, true, R * 0.84f, 0.13f, t, 0, left);                              // the soap film in it
+            ring(m, 1.9f + e, 0, 0, true, (1.4f + 1.8f * ease(e)) * s, 0.2f * (1 - 0.7f * e), t, 0.3f, 1 - e * e);
+            for (int i = 0, n = m.some(10, 5); i < n; i++) { float a = i * TAU / n + 0.3f, q = (1.0f + (1.9f + 0.7f * (i % 2)) * ease(e)) * s; mini(m, 1.6f + 2.5f * e, cos(a) * q, sin(a) * q, (0.30f + 0.18f * rnd(i, 4)) * s * smooth(t / 2), t, i, 1 - e * e * e); }
         }
-        for (int i = 0, n = m.some(9, 5); i < n; i++) { float f = (i + 0.6f) / (n + 1), age = (t - dur * f) / 9, a = i * 2.3f, q = (0.6f + 1.1f * ease(age)) * s; if (age > 0 && age < 1) mini(m, 1.0f + (len - 1.0f) * f, sin(a) * q + 0.5f * age, cos(a) * q, (0.16f + 0.14f * rnd(i, 2)) * s, t, i, 1 - age * age * age); }
-        if (x > 2) for (int k = 0; k < 3; k++) { float a = t * 0.5f + k * TAU / 3; trail(m, Math.max(1, x - 7f), cos(a) * 0.6f * s, sin(a) * 0.6f * s, x - 0.4f, cos(a) * 1.3f * s, sin(a) * 1.3f * s, 0.2f * s, k == 0 ? ROSE : k == 1 ? AQUA : GOLD, end); }
+        for (int i = 0; i < 3; i++) {
+            float a = t * 0.4f + i * TAU / 3, o = (0.45f + 1.55f * smooth(t / 5)) * s, xx = x - i * 0.5f;
+            float R = (0.86f - 0.09f * i) * s * (0.5f + 0.5f * smooth(t / 3));
+            if (xx > 0.8f) { bubble(m, xx, cos(a) * o, sin(a) * o, R, 1 + 0.08f * sin(t * 1.8f + i * 2), t, i * 3 + 1, 9, end); outline(m, xx, cos(a) * o, sin(a) * o, R, 1, 0.17f * s * smooth(t / 5), t, i * 3 + 1, -99, end); }
+        }
+        for (int i = 0, n = m.some(14, 7); i < n; i++) { float f = (i + 0.6f) / (n + 1), age = (t - dur * f) / 9, a = i * 2.3f, q = (0.9f + 1.5f * ease(age)) * s; if (age > 0 && age < 1) mini(m, 1.0f + (len - 1.0f) * f, sin(a) * q + 0.5f * age, cos(a) * q, (0.26f + 0.2f * rnd(i, 2)) * s, t, i, 1 - age * age * age); }
+        if (x > 2) for (int k = 0; k < 3; k++) { float a = t * 0.4f + k * TAU / 3; trail(m, Math.max(1, x - 9f), cos(a) * 0.8f * s, sin(a) * 0.8f * s, x - 0.4f, cos(a) * 2.0f * s, sin(a) * 2.0f * s, 0.34f * s, k == 0 ? ROSE : k == 1 ? AQUA : GOLD, end); }
     }
     /** A small pop that lifts: three bubbles carry upward off the one that was hit. */
     private static void liftPop(MagicMesh m, float t, float dur, float p) {
@@ -247,9 +255,9 @@ final class BubbleSpells extends MagicArt {
         outline(m, 0, 0, 0, (0.6f + 1.2f * ease(e * 2)) * k, 1, 0.18f * (1 - e), t, 1, -99, clamp(1 - e * 1.8f));
         if (e < 0.75f) ring(m, 0, -0.7f, 0, false, (0.4f + 1.9f * ease(e * 1.4f)) * k, 0.2f * (1 - e), t, 0, 1 - e / 0.75f);
         for (int i = 0; i < 3; i++) {
-            float g = clamp((e - 0.04f * i) / (0.8f + 0.06f * i)), a = i * TAU / 3 + e * 3, q = (0.8f + 0.7f * e) * k, y = (-0.3f + 1.7f * ease(g) + 0.35f * i * g) * k;
-            if (g < 1) bubble(m, cos(a) * q, y, sin(a) * q, (0.60f - 0.08f * i) * k * smooth(g * 6), 1, t, i + 2, 9, 1);
-            else sparks(m, cos(a) * q, y, sin(a) * q, 1.3f * k, (e - 0.84f) / 0.16f, 6, i, WHITE, AQUA);
+            float g = clamp((e - 0.04f * i) / (0.8f + 0.06f * i)), a = i * TAU / 3 + e * 3, q = (1.1f + 0.9f * e) * k, y = (-0.3f + 2.4f * ease(g) + 0.45f * i * g) * k, x = cos(a) * q, z = sin(a) * q;
+            if (g < 1) { trail(m, x * 0.55f, y - 2.2f * k * g, z * 0.55f, x, y - 0.6f * k, z, 0.22f * k, hue(i * 0.33f), 1 - g); bubble(m, x, y, z, (0.74f - 0.1f * i) * k * smooth(g * 6), 1, t, i + 2, 9, 1); }
+            else sparks(m, x, y, z, 1.9f * k, (e - 0.84f) / 0.16f, 6, i, WHITE, AQUA);
         }
         for (int i = 0, n = m.some(8, 4); i < n; i++) { float a = i * 2.4f, q = (0.6f + 1.2f * ease(e)) * k; mini(m, cos(a) * q, (way(i, n, 1) * 0.7f + 0.9f * e) * k, sin(a) * q, 0.18f * k * smooth(e * 8), t, i, 1 - smooth((e - 0.6f) / 0.4f)); }
     }
@@ -321,6 +329,14 @@ final class BubbleSpells extends MagicArt {
             m.ribbon(RIBBON, false, 0, 0.5f);
         }
         pop(m, 0, 0, 0, 1.3f * k, e * 1.3f, 22, 9);
+        float up = ease(e * 2), thin = 1 - smooth((e - 0.35f) / 0.5f);
+        if (thin > 0) for (int i = 0, n = m.some(5, 3); i < n; i++) {                        // the spout: what it held shoots up over the spot
+            float a = i * TAU / n + 0.6f, high = (3.4f + 1.2f * (i % 2)) * k * up;
+            for (int j = 0; j <= 7; j++) { float f = j / 7f, q = (0.2f + 1.2f * f * f) * k; m.point(cos(a) * q, f * high, sin(a) * q, 0.3f * k * sin(PI * (0.15f + 0.75f * f)) * thin, alpha(blend(i % 2 == 0 ? AQUA : DEEP, WHITE, 0.55f * f), thin)); }
+            m.ribbon(RIBBON, false, 0, 0.5f);
+            mini(m, cos(a) * 1.4f * k, high + 0.35f * k, sin(a) * 1.4f * k, 0.34f * k * smooth(e * 8), t, i, thin);
+        }
+        ring(m, 0, -0.8f, 0, false, (0.7f + 2.0f * ease(e * 1.6f)) * k, 0.24f * (1 - e), t, 0.4f, 1 - smooth((e - 0.4f) / 0.5f));
         for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = i * 2.4f + 1, q = k * (0.8f + 1.0f * ease(e)); mini(m, cos(a) * q, (-0.3f + 0.25f * i) * k + 1.3f * e, sin(a) * q, 0.24f * k * smooth(e * 8), t, i, 1 - smooth((e - 0.7f) / 0.3f)); }
         outline(m, 0, 0, 0, k * (1.2f + 1.2f * ease(e)), 0.85f, 0.14f * (1 - e), t, 1, -99, clamp((1 - e) * 1.4f));
         dye(0xFF3C8CD0, 0xFFD8F2FF, WHITE);
@@ -426,7 +442,8 @@ final class BubbleSpells extends MagicArt {
         float g = ease(t / 10), out = smooth((t - dur + 12) / 12), end = 1 - out, size = r * 1.32f / 41, hx = 0.68f * r;
         if (g * end > 0.05f) {
             PaintFigure.rest();
-            SHELL.draw(m, hx, -0.18f, 0, size * g * (1 - 0.6f * out), -PI / 2, 0, -99, 99, .1f, 0xFFFFFFFF);
+            float inside = 1 - smooth((len(m.eye(0), 0, m.eye(2)) - r) / 2);
+            SHELL.draw(m, hx, -0.18f - 0.22f * inside, 0, size * (1 - 0.18f * inside) * g * (1 - 0.6f * out), -PI / 2, 0, -99, 99, .1f, 0xFFFFFFFF);
             float open = ease((t - 5) / 14) * (1 - out), near = 1 - smooth((len(m.eye(0), 0, m.eye(2)) - 1.5f) / 2.5f);   // for one standing in it the lid falls further back, out of his view
             SHELL.draw(m, hx + 0.05f * r, 0.08f, 0, size * 0.68f * g * (1 - 0.6f * out), -PI / 2, -(PI / 2 + 0.12f + 1.0f * near) * open, -99, 99, .1f, 0xFFFFFFFF);
             if (open > 0.3f) bubble(m, hx - 0.55f, 0.55f, 0, 0.36f * g * end, 1, t, 31, 12, 1);                    // the pearl of it
@@ -636,16 +653,16 @@ final class BubbleSpells extends MagicArt {
         float g = ease(t / 6), end = 1 - smooth((t - dur + 7) / 7), pull = 1 - 0.25f * smooth(t / dur), turn = t * 0.30f;
         for (int k = 0; k < 3; k++) {
             for (int o = 0; o < 2; o++) {
-                for (int i = 0; i <= 24; i++) { float f = i / 24f, a = k * TAU / 3 + f * 4.4f - turn, q = r * (1 - 0.86f * f) * pull * g + 0.1f, y = 0.12f + 3.3f * f * f * f;
-                    m.point(cos(a) * q, y, sin(a) * q, (o == 0 ? 0.55f : 0.24f) * (0.25f + 0.75f * sin(PI * (0.1f + 0.8f * f))), alpha(o == 0 ? blend(DEEP, hue(k * 0.33f), 0.45f) : blend(hue(k * 0.33f + f), WHITE, 0.45f), end * (o == 0 ? 0.55f : 1) * smooth(f * 5))); }
+                for (int i = 0; i <= 24; i++) { float f = i / 24f, a = k * TAU / 3 + f * 4.4f - turn, q = r * (1 - 0.8f * f) * pull * g + 0.1f, y = 0.12f + 5.4f * f * f * (0.4f + 0.6f * f);
+                    m.point(cos(a) * q, y, sin(a) * q, (o == 0 ? 0.75f : 0.34f) * (0.25f + 0.75f * sin(PI * (0.1f + 0.8f * f))), alpha(o == 0 ? blend(DEEP, hue(k * 0.33f), 0.45f) : blend(hue(k * 0.33f + f), WHITE, 0.45f), end * (o == 0 ? 0.55f : 1) * smooth(f * 5))); }
                 m.ribbon(RIBBON, false, 0, 0.5f);
             }
             for (int i = 0; i < 6; i++) {
-                float f = frac(t * 0.028f + i / 6f + k * 0.11f), a = k * TAU / 3 + f * 4.4f - turn + 0.25f, q = r * (1 - 0.86f * f) * pull * g + 0.15f, y = 0.45f + 3.3f * f * f * f, R = r * (0.14f - 0.055f * f) * sin(PI * clamp(f * 1.05f + 0.02f)) * g;
+                float f = frac(t * 0.028f + i / 6f + k * 0.11f), a = k * TAU / 3 + f * 4.4f - turn + 0.25f, q = r * (1 - 0.8f * f) * pull * g + 0.15f, y = 0.45f + 5.4f * f * f * (0.4f + 0.6f * f), R = r * (0.17f - 0.05f * f) * sin(PI * clamp(f * 1.05f + 0.02f)) * g;
                 if (i % 2 == 0) bubble(m, cos(a) * q, y, sin(a) * q, R * 1.2f, 1, t, i + k * 7, 9, end); else mini(m, cos(a) * q, y, sin(a) * q, R, t, i + k, end);
             }
         }
-        for (int i = 0, n = m.some(14, 7); i < n; i++) { float f = frac(t * 0.05f + rnd(i, 1)), a = i * 2.4f + turn * 1.6f, q = 0.3f + 0.75f * rnd(i, 2) + 0.7f * f * f; mini(m, cos(a) * q, 0.3f + 4.4f * f, sin(a) * q, (0.18f + 0.2f * rnd(i, 3)) * sin(PI * f) * g, t, i, end); }
+        for (int i = 0, n = m.some(14, 7); i < n; i++) { float f = frac(t * 0.05f + rnd(i, 1)), a = i * 2.4f + turn * 1.6f, q = 0.3f + 0.75f * rnd(i, 2) + 0.7f * f * f; mini(m, cos(a) * q, 0.3f + 6.2f * f, sin(a) * q, (0.22f + 0.26f * rnd(i, 3)) * sin(PI * f) * g, t, i, end); }
         for (int i = 0; i < 2; i++) { float w = frac(t / 14 + i * 0.5f); ring(m, 0, 0.07f, 0, false, r * (1 - w) + 0.3f, 0.11f, t, i * 0.4f, sin(PI * w) * end); }
         foam(m, 0, 0, 0, 0.42f * g * end, 4, 3, t, 1);
     }

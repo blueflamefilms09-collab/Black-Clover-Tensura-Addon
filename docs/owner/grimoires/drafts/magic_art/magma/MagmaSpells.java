@@ -43,6 +43,30 @@ final class MagmaSpells extends MagicArt {
         m.net(MOON, false, sides + 1);
     }
 
+    private static final float[] RX = new float[24 * 8], RY = new float[24 * 8], RZ = new float[24 * 8], C = new float[3];
+    /** A faceted pillar or lash through the first n points of X, Y, Z: flat burning faces, each mostly covered by a black crust plate, so the gaps read as bright cracks. */
+    private static void crag(MagicMesh m, int n, int sides, float hot0, float hot1, float t) {
+        for (int i = 0; i < n; i++) {
+            int p = Math.max(0, i - 1), q = Math.min(n - 1, i + 1); axes(X[q] - X[p], Y[q] - Y[p], Z[q] - Z[p]);
+            for (int k = 0; k < sides; k++) { float a = (k + 0.45f * (i % 2)) * TAU / sides, c = cos(a), d = sin(a), w = W[i] * (0.72f + 0.6f * rnd(i * 13 + k, 7)); int o = i * sides + k;
+                RX[o] = X[i] + (F[3] * c + F[6] * d) * w; RY[o] = Y[i] + (F[4] * c + F[7] * d) * w; RZ[o] = Z[i] + (F[5] * c + F[8] * d) * w; }
+        }
+        for (int i = 0; i + 1 < n; i++) for (int k = 0; k < sides; k++) {
+            int a = i * sides + k, b = i * sides + (k + 1) % sides, c = a + sides, d = b + sides;
+            C[0] = (RX[a] + RX[b] + RX[c] + RX[d]) / 4; C[1] = (RY[a] + RY[b] + RY[c] + RY[d]) / 4; C[2] = (RZ[a] + RZ[b] + RZ[c] + RZ[d]) / 4;
+            float nx = C[0] - (X[i] + X[i + 1]) / 2, ny = C[1] - (Y[i] + Y[i + 1]) / 2, nz = C[2] - (Z[i] + Z[i + 1]) / 2, l = Math.max(1e-4f, len(nx, ny, nz)); nx /= l; ny /= l; nz /= l;
+            if (nx * (m.eye(0) - C[0]) + ny * (m.eye(1) - C[1]) + nz * (m.eye(2) - C[2]) < 0) continue;
+            int hot = heat(mix(hot0, hot1, i / (n - 1f)) + 0.22f * (rnd(a + (int) (t * 0.4f) * 5, 3) - 0.4f));
+            quadAt(m, a, b, c, d, 0, 0, 0, 0, hot);
+            if (rnd(a, 11) < 0.7f) quadAt(m, a, b, c, d, 0.17f + 0.1f * rnd(a, 12), nx * 0.05f, ny * 0.05f, nz * 0.05f, shade(ROCK, CRUST, nx, ny, nz));
+        }
+    }
+    /** One flat face between four of crag's corners, drawn in toward the middle C by {@code in} and lifted by ox, oy, oz. */
+    private static void quadAt(MagicMesh m, int a, int b, int c, int d, float in, float ox, float oy, float oz, int col) {
+        for (int e = 0; e < 4; e++) { int o = e == 0 ? a : e == 1 ? b : e == 2 ? c : d; m.node(mix(RX[o], C[0], in) + ox, mix(RY[o], C[1], in) + oy, mix(RZ[o], C[2], in) + oz, 0.4f, 0.4f, col); }
+        m.net(MOON, false, 2);
+    }
+
     /** A broken plate of crust lying on a surface that looks along n: dark on top, glowing along its edge. 12 faces. */
     private static void plate(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r, float thick, int seed, float hot) {
         if (r < 0.03f) return;
@@ -99,6 +123,13 @@ final class MagmaSpells extends MagicArt {
                 drop(m, px, py, pz, ca * far, top * (3.2f - 5.8f * f) - high * e * e * 0.8f, sa * far, r, 0.84f - 0.35f * e + 0.03f * j);
                 if (j == 4 || j == 2 && i % 2 == 0) chunk(m, j == 4 && i % 2 == 0 ? BLOCK : LAVA, px, py, pz, wide * (j == 4 ? 2.3f : 1.6f) * left, e * 9 + i, i + e * 6); }
         }
+    }
+
+    /** The head of a jet: a big burning block with smaller ones tumbling round it, in place of a smooth ball. */
+    private static void gout(MagicMesh m, float x, float y, float z, float s, int seed, float t) {
+        if (s < 0.06f) return;
+        chunk(m, BLOCK, x, y, z, s, t * 0.23f + seed, t * 0.17f);
+        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + t * 0.14f + seed; chunk(m, i % 2 == 0 ? LAVA : STONE, x + cos(a) * s * 0.72f, y + s * 0.45f * sin(i * 2.4f + t * 0.3f), z + sin(a) * s * 0.72f, s * (i % 2 == 0 ? 0.55f : 0.42f), t * 0.4f + i, i + t * 0.3f); }
     }
 
     /** A boiling clot of ash: crumpled, patched light and dark, with fire in the cracks on its underside. 24 faces. */
@@ -207,7 +238,7 @@ final class MagmaSpells extends MagicArt {
         for (int i = 0; i < n; i++) { float f = i / (n - 1f), wave = sin(f * 8.2f - t * 0.9f) * sin(PI * f) * (1.9f * (1 - 0.6f * smooth(crack * 2.5f)) + 0.15f), curl = cos(f * 11f - t * 1.1f) * sin(PI * f) * (0.75f - 0.5f * smooth(crack * 2.5f));
             X[i] = mix(1.35f, tx, f); Y[i] = mix(-0.75f, ty, f) + 0.7f * sin(PI * f) * (1 - crack) + curl - 0.55f * crack * sin(PI * f); Z[i] = mix(0.75f, tz, f) + wave;
             W[i] = p * left * (i == n - 1 ? 0.04f : (0.32f - 0.22f * f) * (1 + 0.3f * sin(i * 2.4f - t)) * (0.5f + 0.5f * smooth(f * 5))); }
-        if (left > 0.05f) { rope(m, n, 7, 0.6f, 0.82f, t);
+        if (left > 0.05f) { for (int i = 0; i < n; i++) W[i] *= 1.15f; crag(m, n, 6, 0.66f, 0.86f, t);
             for (int i = 2; i < n - 1; i += 3) chunk(m, i % 2 == 0 ? OBS : STONE, X[i], Y[i] + W[i] * 0.7f, Z[i], (0.2f + W[i] * 0.7f) * left, i + t * 0.2f, i * 2);
             for (int i = 3; i < n; i += 2) { float k = frac(t * 0.12f + rnd(i, 2)); drop(m, X[i], Y[i] - k * k * 1.2f, Z[i], 0, -1, 0, 0.08f * p * (1 - k) * left, 0.75f); } }
         if (crack <= 0) return;
@@ -243,9 +274,13 @@ final class MagmaSpells extends MagicArt {
 
     /** Slag Shower: a dull grey clot of slag, seamed with a few embers, that tumbles out trailing ash (five are sent in a fan). */
     private static void slag(MagicMesh m, float t, float dur, float len, float p) {
-        float e = clamp(t / dur), x = 1.4f + (len - 1.4f) * e, grow = ease(t / 2) * (1 - smooth((t - dur + 1.5f) / 1.5f)), s = Math.max(0.6f, p);
+        float e = clamp(t / dur), x = 1.4f + (len - 1.4f) * e, grow = ease(t / 2) * (1 - smooth((t - dur + 1.5f) / 1.5f)), s = Math.max(1.0f, p);
         float y = 0.5f * sin(PI * e);
-        chunk(m, SLAG, x, y, 0, 1.45f * s * grow, t * 0.43f, t * 0.61f);
+        chunk(m, SLAG, x, y, 0, 1.5f * s * grow, t * 0.43f, t * 0.61f);
+        chunk(m, LAVA, x + 0.25f, y - 0.2f, 0, 1.0f * grow, t * 0.61f, t * 0.43f);
+        for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + t * 0.6f; point3(m, x, y + cos(a) * 0.5f, sin(a) * 0.5f, -0.5f, cos(a) * 0.9f, sin(a) * 0.9f, 0.3f * grow, 0.26f * grow, 0.3f, 0.7f, 4, t, 0xFF262120, 0xFF9A8A82, 1); }
+        if (t < 7) { ripple(m, 1.7f, 0, 0, 1, 0, 0, 1.6f, t / 7, GLOW); for (int i = 0; i < 8; i++) { float a = i * TAU / 8, q = 0.5f + 1.3f * ease(t / 7); chunk(m, SLAG, 1.7f, sin(a) * q, cos(a) * q, 0.34f * (1 - t / 7), t + i, i); } }
+        m.halo(x, y, 0, 0.9f, 1.8f * grow, alpha(GLOW, 0.5f));
         for (int i = 0, n = m.some(12, 6); i < n; i++) { float f = (i + 0.5f) / n, at = 2 + (len - 2) * f, age = t - dur * f * 0.95f, side = i % 2 == 0 ? 1 : -1; if (age <= 0) continue; float k = age / 14, fade = 1 - smooth((t - dur + 4) / 4);
             puff(m, at, 0.3f * k, side * (0.5f + 1.4f * ease(k)), 0.45f + 0.6f * Math.min(1, k), 0xFF1F1B1A, 0xFF857870, 0.95f * fade * (1 - 0.45f * Math.min(1, k)), i, t); drop(m, at, 0.3f - 2.2f * k * k, side * (0.3f + 1.0f * ease(k)), 0.4f, -k, side, 0.14f * fade, 0.8f); chunk(m, SLAG, at, 0.2f - 1.5f * k * k, side * (0.5f + 1.5f * ease(k)), 0.55f * fade * (1 - 0.3f * Math.min(1, k)), age * 0.6f, i); }
         for (int i = 0; i < 3; i++) { float back = 0.6f + i * 0.55f, a = t * 0.5f + i * 2.1f; if (x - back > 1.2f) chunk(m, SLAG, x - back, y + cos(a) * 0.45f, sin(a) * 0.45f, (0.42f - 0.09f * i) * grow, t + i, i * 2); }
@@ -267,7 +302,13 @@ final class MagmaSpells extends MagicArt {
     /** Pyroclastic Surge: a tumbling wall of hot ash that rolls out low and wide, orange in its belly, with rocks bouncing in it. */
     private static void surge(MagicMesh m, float t, float dur, float len) {
         float go = ease(t / 17), front = 1.8f + (len - 1.8f) * go, gone = smooth((t - dur + 14) / 14), floor = 0;
-        int n = m.some(36, 18);
+        int n = m.some(28, 16);
+        float fire = 1 - gone, open = smooth(t / 4);
+        for (int c = 0; c < 5; c++) { float side = (c - 2) / 2f; for (int i = 0; i < 7; i++) { float f = i / 6f, x = 1.2f + (front - 0.6f - 1.2f * rnd(c, 16) - 1.2f) * f, z = side * (0.4f + 0.55f * (x - 1.2f)) + ((i % 2 == 0 ? 0.4f : -0.4f) + rnd(c * 7 + i, 17) - 0.5f) * smooth(f * 3); X[i] = x; Y[i] = floor + 0.04f; Z[i] = z; W[i] = (0.03f + 0.15f * rnd(c * 7 + i, 18)) * (i == 6 ? 0.1f : 1) * fire * open; } if (fire > 0.05f) crag(m, 7, 3, 0.56f, 0.7f, t); }
+        for (int i = 0, k = m.some(6, 3); i < k; i++) { int beat = (int) (t / 3) + i * 7; float side = (rnd(beat, 19) - 0.5f) * 1.8f, x = front - 0.4f - 2.2f * rnd(beat, 20), z = side * (0.4f + 0.55f * (x - 1.2f)); if (t > 6 && gone < 0.5f) arc(m, x, floor + 2.0f + rnd(beat, 21), z, x + 0.8f * (rnd(beat, 22) - 0.5f), floor + 3.4f + rnd(beat, 23), z + 1.6f * (rnd(beat, 24) - 0.5f), 6, 0.45f, 0.11f, beat, 1, 1, 0xFFB8340C, GLOW, WHITE); }
+        for (int i = 0; i < 13; i++) { float side = (i - 6) / 6f, x = front + 0.35f - 0.9f * side * side + 0.35f * rnd(i, 12), z = side * (0.4f + 0.62f * (front - 1.2f)), high = (i % 2 == 0 ? 1.9f : 1.1f) * (0.75f + 0.35f * sin(t * 0.9f + i * 2.1f)) * fire * smooth(t / 6);
+            if (high > 0.1f) { point3(m, x, floor, z, 0.55f * high, high, side * 0.25f, 0.32f, 0.24f, 0.28f, 0.75f, 4, i + t * 0.1f, heat(0.42f), heat(0.64f), 1); point3(m, x + 0.12f, floor, z, 0.3f * high, high * 0.55f, 0, 0.2f, 0.18f, 0.3f, 0.75f, 4, i - t * 0.1f, heat(0.72f), heat(0.92f), 1); } }
+        for (int i = 0, k = m.some(9, 5); i < k; i++) { float side = (i - (k - 1) / 2f) / (k / 2f) * 0.85f, up = smooth((t - 5 - rnd(i, 13) * 4) / 7) * fire; if (up < 0.05f) continue; ash(m, front - 0.5f - 0.6f * side * side, floor + (1.7f + 1.3f * rnd(i, 14)) * up + 0.15f * sin(t * 0.3f + i), side * (0.3f + 0.55f * (front - 1.2f)), (0.65f + 0.3f * rnd(i, 15)) * up, 0.4f - 0.2f * clamp(t / dur), i + 60 + (int) (t * 0.2f) * 41); }
         for (int i = 0; i < n; i++) {
             float lane = rnd(i, 1), f = (i + 0.5f) / n, born = 9 * (1 - f) * rnd(i, 2), k = clamp((t - born) / 9); if (k <= 0) continue;
             float x = 1.8f + (front - 1.8f) * (0.25f + 0.75f * f) * (0.85f + 0.15f * rnd(i, 3)), half = 0.5f + 0.58f * (x - 1.5f), z = (frac(i * 0.618f) * 2 - 1) * half,
@@ -275,7 +316,7 @@ final class MagmaSpells extends MagicArt {
             float y = floor + r * (0.55f + 0.35f * Math.abs(sin(roll))) + gone * (0.4f + lane);
             ash(m, x + 0.15f * cos(roll), y, z + 0.1f * sin(roll), r * 1.05f, (i % 3 == 0 ? 0.5f : 0.22f) - 0.2f * clamp(t / dur), i + (int) (t * 0.2f) * 41);
             puff(m, x - 0.2f, y + r * 0.9f, z, r * 1.45f, 0xFF1A1514, 0xFFA08C82, 0.8f * (1 - gone), i + 7, t);
-            if (i % 2 == 0) puff(m, x + 0.4f * r, y + r * (1.4f + 0.5f * sin(roll)), z + r * 0.9f * sin(i * 2.4f), r * 0.9f, 0xFF262020, 0xFFBCAAA0, 0.75f * (1 - gone), i + 31, t);
+            if (i % 3 == 0) puff(m, x + 0.4f * r, y + r * (1.4f + 0.5f * sin(roll)), z + r * 0.9f * sin(i * 2.4f), r * 0.9f, 0xFF262020, 0xFFBCAAA0, 0.75f * (1 - gone), i + 31, t);
             if (i % 5 == 2) chunk(m, i % 2 == 0 ? STONE : BLOCK, x + 0.5f * r, y + r * 0.9f, z - 0.4f * r, 0.75f * r, roll, i);
         }
         for (int i = 0, k = m.some(18, 8); i < k; i++) { float c = (t - 1 - 6 * rnd(i, 4)) / 20; if (c <= 0 || c >= 1) continue; float x = 1.8f + (len - 0.8f) * ease(c) * (0.5f + 0.5f * rnd(i, 5)), z = (rnd(i, 6) * 2 - 1) * (0.4f + 0.55f * (x - 1.5f)); chunk(m, i % 3 == 0 ? BLOCK : i % 3 == 1 ? STONE : LAVA, x, floor + 0.2f + Math.abs(sin(c * 9 + i)) * (1 - c) * 1.1f, z, 0.34f * (1 - 0.6f * c), c * 14 + i, i); }
@@ -324,7 +365,7 @@ final class MagmaSpells extends MagicArt {
             figure(m, CONE, x, -high * (1 - up) - high * (1 - left), z, s, i * 0.7f, 0, 0);
             float k = (t - born - 2) / (dur - born - 3); if (k <= 0) continue;
             float jet = ease(k * 4) * (1 - smooth((k - 0.45f) / 0.4f)), top = high * left, reach = (2.2f + 1.0f * i) * jet;
-            if (jet > 0.04f) { for (int j = 0; j < 8; j++) { float f = j / 7f; X[j] = x + 0.14f * sin(j * 1.9f - t) * f; Y[j] = top - 0.2f + reach * f; Z[j] = z + 0.14f * cos(j * 1.6f - t) * f; W[j] = (0.3f + 0.08f * i) * jet * (j == 7 ? 0.6f : 1 + 0.35f * sin(j * 2.3f - t * 0.8f)); } rope(m, 8, 6, 0.92f, 0.66f, t); lump(m, x, top + reach, z, (0.42f + 0.13f * i) * jet, 0.62f - 0.3f * k, ASH, i, t); }
+            if (jet > 0.04f) { for (int j = 0; j < 8; j++) { float f = j / 7f; X[j] = x + 0.14f * sin(j * 1.9f - t) * f; Y[j] = top - 0.2f + reach * f; Z[j] = z + 0.14f * cos(j * 1.6f - t) * f; W[j] = (0.3f + 0.08f * i) * jet * (j == 7 ? 0.6f : 1 + 0.35f * sin(j * 2.3f - t * 0.8f)); } crag(m, 8, 6, 0.9f, 0.68f, t); gout(m, x, top + reach, z, (0.8f + 0.22f * i) * jet, i, t); }
             crown(m, x, top + reach * 0.85f, z, 1.1f + 0.3f * i, 0.7f + 0.2f * i, (k - 0.08f) * 1.2f, 4, i, 0.15f + 0.02f * i);
             debris(m, x, top + 0.3f, z, 0, 1.6f + 0.3f * i, 1.0f + 0.3f * i, k, 4, i * 3, 0.36f + 0.06f * i);
             smoke(m, x, top + reach + 0.5f + k, z, 0.7f + 0.2f * i, k * 1.1f, 0.7f, i, t);
@@ -371,25 +412,25 @@ final class MagmaSpells extends MagicArt {
     /** Supervolcano: fissures split the land all round, slabs of ground heave up, a wall of magma stands out of the ring and runs outward while bombs rain. */
     private static void supervolcano(MagicMesh m, float t, float dur, float r) {
         float left = 1 - smooth((t - dur + 12) / 12), crack = ease(t / 7);
-        for (int i = 0; i < 9; i++) { float a = i * TAU / 9 + 0.2f; for (int j = 0; j < 7; j++) { float f = j / 6f, q = 1.1f + (r - 1.1f) * f * crack, b = a + (j % 2 == 0 ? 0.09f : -0.09f) * (j == 0 ? 0 : 1); X[j] = cos(b) * q; Y[j] = 0.04f; Z[j] = sin(b) * q; W[j] = (0.06f + 0.22f * sin(PI * Math.min(1, f * 0.9f + 0.05f))) * left; } rope(m, 7, 4, 0.72f, 0.62f, t); }
+        for (int i = 0; i < 9; i++) { float a = i * TAU / 9 + 0.2f; for (int j = 0; j < 7; j++) { float f = j / 6f, q = 1.1f + (r - 1.1f) * f * crack, b = a + (j % 2 == 0 ? 0.09f : -0.09f) * (j == 0 ? 0 : 1); X[j] = cos(b) * q; Y[j] = 0.02f; Z[j] = sin(b) * q; W[j] = (0.06f + 0.24f * sin(PI * Math.min(1, f * 0.9f + 0.05f))) * left; } crag(m, 7, 4, 0.66f, 0.56f, t); }
         for (int i = 0, n = m.some(9, 6); i < n; i++) {                                                                           // the land itself stands up, tipped outward
-            float a = i * TAU / n + 0.55f, up = ease((t - 4 - i % 3) / 7) * left, s = 1.6f + 0.6f * rnd(i, 3), q = r * 0.66f + 0.4f * up; if (up < 0.05f) continue;
+            float a = i * TAU / n + 0.55f, up = ease((t - 4 - i % 3) / 7) * left, s = 1.0f + 0.45f * rnd(i, 3), q = r * 0.84f + 0.4f * up; if (up < 0.05f) continue;
             float x = cos(a) * q, z = sin(a) * q;
             chunk(m, i % 3 == 0 ? OBS : STONE, x, s * 0.34f - s * 0.85f * (1 - up), z, s * (0.55f + 0.45f * up), 0.5f, PI / 2 - a);
-            chunk(m, BLOCK, cos(a + 0.2f) * (q - 0.9f), 0.35f - 0.8f * (1 - up), sin(a + 0.2f) * (q - 0.9f), 0.75f * up, 0.35f, i);
+            chunk(m, BLOCK, cos(a + 0.2f) * (q - 0.9f), 0.2f - 0.8f * (1 - up), sin(a + 0.2f) * (q - 0.9f), 0.5f * up, 0.35f, i);
         }
         float e = (t - 6) / (dur - 8);
         if (e > 0 && e < 1) {
-            float hi = 3.6f * ease(e * 4) * (1 - smooth((e - 0.45f) / 0.55f)), q = r * (0.66f + 0.34f * ease(e * 1.3f));
+            float hi = 2.1f * ease(e * 4) * (1 - smooth((e - 0.45f) / 0.55f)), q = r * (0.66f + 0.34f * ease(e * 1.3f));
             int n = m.some(48, 24);
             for (int j = 0; j <= 2; j++) for (int i = 0; i <= n; i++) { float a = i % n * TAU / n, w = q + (j - 1) * 0.8f * (1 + 0.4f * rnd(i % n, 6 + j));      // the fissure ring itself, open and boiling
                 m.node(cos(a) * w, j == 1 ? 0.35f + 0.25f * sin(i * 1.7f + t * 0.4f) : 0.04f, sin(a) * w, 0.4f, 0.4f, j == 1 ? melt(cos(a) * w, sin(a) * w, t * 0.3f, 0.74f, 0.4f * e) : blend(ROCK, heat(0.45f - 0.3f * e), 0.6f)); }
             m.net(MOON, false, n + 1);
             for (int i = 0, k = m.some(14, 8); i < k; i++) {                                                                  // the jets that stand out of it
                 float a = i * TAU / k + 0.1f + 0.12f * rnd(i, 3), tall = hi * (i % 2 == 0 ? 0.6f + 0.3f * rnd(i, 4) : 0.95f + 0.45f * rnd(i, 5)); if (tall < 0.15f) continue;
-                for (int j = 0; j < 7; j++) { float f = j / 6f, w = q + 0.9f * f * f; X[j] = cos(a + 0.03f * sin(j * 2 - t * 0.6f)) * w; Y[j] = tall * f; Z[j] = sin(a + 0.03f * sin(j * 2 - t * 0.6f)) * w; W[j] = (j == 6 ? 0.2f : 0.55f - 0.3f * f + 0.14f * sin(j * 2.4f - t * 0.9f + i)) * (1 - 0.6f * e); }
-                rope(m, 7, 5, 0.85f - 0.3f * e, 0.66f - 0.25f * e, t + i);
-                chunk(m, i % 2 == 0 ? STONE : BLOCK, cos(a) * (q + 1.1f), tall + 0.35f + 0.8f * e, sin(a) * (q + 1.1f), 0.5f * (1 - e), t * 0.2f + i, i);
+                for (int j = 0; j < 7; j++) { float f = j / 6f, w = q + 0.9f * f * f; X[j] = cos(a + 0.008f * sin(j * 2 - t * 0.6f)) * w; Y[j] = tall * f; Z[j] = sin(a + 0.008f * sin(j * 2 - t * 0.6f)) * w; W[j] = (j == 6 ? 0.18f : 0.68f - 0.42f * f + 0.1f * sin(j * 2.4f - t * 0.9f + i)) * (1 - 0.6f * e); }
+                crag(m, 7, 5, 0.88f - 0.3f * e, 0.68f - 0.25f * e, t);
+                chunk(m, i % 2 == 0 ? STONE : BLOCK, cos(a) * (q + 1.1f), tall + 0.3f + 0.5f * e, sin(a) * (q + 1.1f), 0.4f * (1 - e), t * 0.2f + i, i);
             }
             shock(m, 0, 0.05f, 0, r * 1.15f, e * 1.4f);
         }
@@ -398,7 +439,7 @@ final class MagmaSpells extends MagicArt {
             if (k < 1) { float c = 1 - k, y = 0.3f + 7.5f * c * (1 - 0.2f * c) * Math.min(1, k * 8), px = x * (0.55f + 0.45f * k), pz = z * (0.55f + 0.45f * k); PaintFigure.rest(); PaintFigure.bend(0, t * 0.3f + i, t * 0.2f, i); BOMB.draw(m, px, y, pz, 0.075f, 0, 0, -99, 99, 0.1f, 0xFFFFFFFF); smoke(m, px * 0.95f, y + 0.9f, pz * 0.95f, 0.6f, 0.3f, 0.6f, i, t); }
             else { crown(m, x, 0.1f, z, 1.6f, 1.2f, (k - 1) * 1.6f, 4, i, 0.2f); shock(m, x, 0, z, 2.0f, (k - 1) * 1.8f); }
         }
-        for (int i = 0, n = m.some(12, 6); i < n; i++) { float f = frac(t * 0.018f + rnd(i, 10)), a = i * 2.4f, q = r * (0.5f + 0.5f * rnd(i, 11)); smoke(m, cos(a) * q, 1.0f + 4.0f * f, sin(a) * q, 1.4f, f, 0.6f * left * smooth((t - 8) / 8), i, t); }
+        for (int i = 0, n = m.some(8, 5); i < n; i++) { float f = frac(t * 0.018f + rnd(i, 10)), a = i * 2.4f, q = r * (0.65f + 0.35f * rnd(i, 11)); smoke(m, cos(a) * q, 2.6f + 3.0f * f, sin(a) * q, 1.0f, f, 0.45f * left * smooth((t - 8) / 8), i, t); }
     }
 
     // ------------------------------------------------------------------ bursts
@@ -434,11 +475,11 @@ final class MagmaSpells extends MagicArt {
         for (int i = 0, n = m.some(11, 8); i < n; i++) { float a = i * TAU / n, g = ease((t - rnd(i, 1) * 3) / 4) * (1 - down), s = 0.75f + 0.4f * rnd(i, 2); chunk(m, i % 3 == 0 ? OBS : STONE, cos(a) * 1.45f, floor + s * 0.3f * g - s * 0.6f * (1 - g), sin(a) * 1.45f, s * g, 0.55f, PI / 2 - a); }
         if (high > 0.3f) {
             for (int i = 0; i < 14; i++) { float f = i / 13f; X[i] = 0.14f * sin(i * 1.3f - t * 0.55f) * f; Y[i] = floor + high * f; Z[i] = 0.14f * cos(i * 1.7f - t * 0.55f) * f; W[i] = (0.98f - 0.4f * f + 0.34f * smooth((f - 0.72f) / 0.2f) + 0.14f * sin(i * 2.1f - t * 0.9f)) * (1 - 0.75f * down) * (i == 13 ? 0.6f : 1); }
-            rope(m, 14, 10, 0.76f, 0.6f, t);
+            crag(m, 14, 9, 0.8f, 0.62f, t);
             for (int i = 0, n = m.some(12, 6); i < n; i++) { float f = frac(i * 0.19f + t * 0.06f), a = i * 2.4f, q = 0.95f - 0.35f * f; chunk(m, i % 2 == 0 ? BLOCK : STONE, cos(a) * q, floor + high * f, sin(a) * q, (0.3f + 0.2f * rnd(i, 3)) * (1 - down), t * 0.3f + i, -a); }
             for (int i = 0, n = m.some(16, 8); i < n; i++) { float f = frac(i * 0.137f + t * 0.045f), a = i * 2.4f + t * 0.03f, q = (1.05f - 0.42f * f) * (1 - 0.75f * down), ca = cos(a), sa = sin(a);
                 if (ca * (m.eye(0)) + sa * (m.eye(2)) > -1) plate(m, ca * q, floor + high * f, sa * q, ca, 0.15f, sa, (0.34f + 0.3f * rnd(i, 6)) * (1 - down) * smooth(f * 6), 0.12f, i, 0.4f); }
-            lump(m, 0, floor + high, 0, 1.15f * p / 1.33f * (1 - down), 0.72f - 0.2f * e, ASH, 5, t);
+            gout(m, 0, floor + high, 0, 1.7f * p / 1.33f * (1 - down), 5, t);
             crown(m, 0, floor + high, 0, r * 0.8f, 1.1f, (e - 0.1f) * 1.3f, 8, 1, 0.3f);
         }
         for (int i = 0, n = m.some(6, 4); i < n; i++) { float a = i * TAU / n + 0.4f, k = (t - 2 - i % 3 * 2) / (dur * 0.7f); if (k <= 0 || k >= 1) continue; float x = cos(a) * r * 0.78f, z = sin(a) * r * 0.78f, h = 2.4f * ease(k * 4) * (1 - smooth((k - 0.4f) / 0.6f));
@@ -456,6 +497,10 @@ final class MagmaSpells extends MagicArt {
         float e = clamp(t / dur), r = 3.4f * Math.max(0.7f, p), floor = -0.95f, left = 1 - smooth((e - 0.7f) / 0.3f);
         for (int i = 0, n = m.some(9, 6); i < n; i++) { float a = i * 2.4f, k = Math.min(1, e * 1.8f), q = r * (0.45f + 0.55f * rnd(i, 1)) * ease(k); chunk(m, SLAG, cos(a) * q, Math.max(floor + 0.15f, r * (0.5f + 0.5f * rnd(i, 2)) * 3.8f * k * (1 - k) - 0.95f * k * k), sin(a) * q, (0.42f + 0.34f * rnd(i, 3)) * left, k * 9 + i, i); }
         lake(m, 0, floor + 0.04f, 0, r * 0.7f * ease(e * 5) * left, t, 0.55f * e);
+        float jut = ease(e * 7) * left;                                                                                          // slag jumps up in jagged grey spikes, hot at the root
+        if (jut > 0.05f) for (int i = 0; i < 7; i++) { float a = i * TAU / 7 + 0.3f, q = i == 0 ? 0 : 0.65f + 0.5f * rnd(i, 7), high = (i == 0 ? 3.2f : 1.3f + 1.3f * rnd(i, 8)) * jut, lean = i == 0 ? 0 : 0.35f, ca = cos(a), sa = sin(a);
+            point3(m, ca * q, floor, sa * q, ca * lean * high, high, sa * lean * high, 0.36f, 0.3f, 0.25f, 0.8f, 5, a, 0xFF231D1C, 0xFF94847B, 1);
+            point3(m, ca * q * 1.25f, floor, sa * q * 1.25f, ca * lean * high * 0.5f, high * 0.45f, sa * lean * high * 0.5f, 0.2f, 0.2f, 0.3f, 0.8f, 4, a + 1, heat(0.55f), heat(0.85f - 0.4f * e), 1); }
         crown(m, 0, -0.6f, 0, r * 0.75f, 2.6f, e * 1.4f, 7, 3, 0.26f);
         for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = i * 2.4f, k = e * 1.1f - 0.03f * i; if (k > 0) puff(m, cos(a) * r * 0.55f * k, -0.2f + 2.6f * k * (0.5f + rnd(i, 4)), sin(a) * r * 0.55f * k, r * (0.22f + 0.3f * k), 0xFF1F1B1A, 0xFF857870, 0.85f * (1 - smooth((k - 0.35f) / 0.65f)), i, t); }
         m.light(0, 0, 0, r * 0.6f, GLOW, clamp(1 - e * 4));

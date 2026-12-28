@@ -30,9 +30,9 @@ Art name `dice`, book `book_dice`, 15 pages, rows in `rows.txt` (checked with `t
 ## Not happy with
 - From right behind the caster at 10 blocks the player model still hides much of the small hits (pip_toss, rain_of_dice) and
   the landing of casts; side views are fine.
-- craps_table is low and flat seen from behind at 11 blocks.
+- craps_table is flat by nature; the two thrown dice carry it from behind.
 - bowling_roll's die goes behind the caster's body for part of the run; the pins are small.
-- pip_toss is the weakest hit: beads and one die over a die-face square.
+- pip_toss hit: a standing die face; its three pips are small from 14 blocks.
 - double_or_nothing's two thrown dice are large in the caster's side view.
 - The element eruption of elemental_dice is timed inside the cast (16 to 34), not by the server's blast.
 - Nothing was seen in the game: movement, sound, first person, several casts at once and real frame cost are unchecked.

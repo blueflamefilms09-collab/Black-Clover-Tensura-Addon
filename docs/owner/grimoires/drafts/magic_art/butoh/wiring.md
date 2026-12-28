@@ -20,8 +20,8 @@ butoh_gate, butoh_god. Files: assets/anime_multiverse/paint_figures/butoh_*.txt.
 
 ## Not happy with
 - butoh_strike, butoh_sea_god_slash: from behind, the far end of the flight is small (26 blocks); the hit drawing carries it.
-- butoh_echo_step, dodge after-image (burst of butoh_dance), butoh_ebb_step after-image: small from 8 to 10 blocks.
-- butoh_mirror_step, butoh_serpent_arm: much clearer from the side than from straight behind.
-- butoh_undertow: the whirlpool is low seen from 10 blocks behind.
+- butoh_echo_step and the dodge after-image (burst of butoh_dance) are small from 8 to 10 blocks; echo_step is also dark there. butoh_ebb_step's after-image is bigger now but still modest at that range.
+- butoh_mirror_step is still small straight behind the caster; its arched glass reads best from the side.
+- butoh_undertow: the whirlpool is still low seen from 10 blocks behind, even with the crest round its rim.
 - butoh_sea_god_descent: the second side picture shows only the ring (the god has risen out of view).
 - Seen only in the preview harness, not in a game.

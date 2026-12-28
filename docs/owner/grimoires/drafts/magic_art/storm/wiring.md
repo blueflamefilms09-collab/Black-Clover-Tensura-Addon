@@ -14,7 +14,8 @@ Sources
 - Not fetched: blackclover.fandom.com/wiki/Vortex_Magic (HTTP 402). The canon look was not seen.
 
 Not happy with
-- Hits seen from behind at 10 blocks and more are still small: static_snap, hailstone_volley, storm_lance.
+- Hits seen from behind at 10 blocks and more are still modest (storm_lance most; static_snap and hailstone_volley were enlarged).
+- hailstone_volley: the server sends five casts (one per stone); the preview shows one.
 - A fast shot straight ahead is mostly hidden by the caster's body from behind; what shows is what is thrown out to the sides.
 - tempest_barrage from behind: the wheel of cloud sits at the top edge of the view; the bolt was filmed level, not straight down.
 - squall_step cloud banks and gust_jab from behind read more simply than from the side.

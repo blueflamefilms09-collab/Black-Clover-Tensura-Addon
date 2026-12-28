@@ -273,12 +273,12 @@ final class CreationSpells extends MagicArt {
     private void hawks(MagicMesh m, float t, float dur, float len) {
         float left = ink(t, dur), go = Math.max(0, t - 3), k = clamp((1.2f + go * 1.8f) / Math.max(2, len));
         for (int side = -1; side <= 1; side += 2) {
-            float x = mix(1.1f, len, k), lift = sin(PI * Math.min(1, k * 1.15f)) * 2.1f, y = .35f + side * .25f + lift * (1 + side * .12f) - .35f * k, z = side * (2.1f * (1 - k * k) + .25f + .9f * sin(PI * k));
+            float x = mix(1.1f, len, k), lift = sin(PI * Math.min(1, k * 1.15f)) * 2.1f, y = .35f + side * .25f + lift * (1 + side * .12f) - .35f * k, z = side * (2.6f * (1 - k * k) + 1.1f + .9f * sin(PI * k));
             float k2 = clamp(k + .06f), dy = (sin(PI * Math.min(1, k2 * 1.15f)) - sin(PI * Math.min(1, k * 1.15f))) * 2.1f, tip = -(float) Math.atan2(dy, Math.max(.2f, (k2 - k) * len));
             float flap = sin(t * 1.25f + side) * .55f;
             Made.rest(); Made.bend(1, 0, 0, flap); Made.bend(2, 0, 0, flap * .8f); Made.bend(3, 0, 0, -flap); Made.bend(4, 0, 0, -flap * .8f);
             float f = made(t, 0, 4, dur - 4, dur);
-            HAWK.draw(m, x, y, z, .07f * (.75f + .25f * left), PI / 2 - side * .12f, tip, side * .12f, f, plan(t, 0, 2), left);
+            HAWK.draw(m, x, y, z, .11f * (.75f + .25f * left), PI / 2 - side * .12f, tip, side * .12f, f, plan(t, 0, 2), left);
             for (int w = -1; w <= 1; w += 2) {                                                  // the wind it is made of streams off its wing tips and tail
                 for (int i = 0; i <= 16; i++) {
                     float q = i / 16f, back = Math.max(.6f, x - 11), X = mix(back, x - .6f, q), a = (X * 1.7f - t * 1.4f) * w;
@@ -322,11 +322,11 @@ final class CreationSpells extends MagicArt {
 
     /** Creation: Spear. A very long spear is written beside the caster, then driven down the whole line. */
     private void spear(MagicMesh m, float t, float dur, float len) {
-        float left = ink(t, dur), s = .098f, long_ = 60 * s, push = ease((t - 4) / 5f), back = -.6f * smooth(t / 4) * (1 - push);
-        float x = mix(.3f, Math.max(.3f, len - long_), push) + back, z = mix(1.6f, .9f, push), y = -.1f;
+        float left = ink(t, dur), s = .13f, long_ = 60 * s, push = ease((t - 4) / 5f), back = -.6f * smooth(t / 4) * (1 - push);
+        float x = mix(.3f, Math.max(.3f, len - long_), push) + back, z = mix(2.0f, 1.35f, push), y = .15f;
         m.wave(1.4f, y, z * .5f, 1, 0, 0, 2.8f, t / 9f, BRIGHT);
         for (int w = 0; w < 2; w++) {                                                        // the drill of mana round the line
-            for (int i = 0; i <= 40; i++) { float q = i / 40f, X = mix(.8f, Math.max(1, x + long_ - 1), q), a = X * 1.15f - t * 1.6f + w * PI; float wide = 2.2f - 1.35f * q; m.point(X, y + sin(a) * wide, z + cos(a) * wide, .16f + .1f * q, alpha(w == 0 ? LINE : GOLD, clamp((t - 3) / 2f) * clamp((dur - t) / 6f) * (.5f + .5f * q))); }
+            for (int i = 0; i <= 40; i++) { float q = i / 40f, X = mix(.8f, Math.max(1, x + long_ - 1), q), a = X * 1.15f - t * 1.6f + w * PI; float wide = 2.4f - 1.3f * q; m.point(X, y + sin(a) * wide, z + cos(a) * wide, .3f + .14f * q, alpha(w == 0 ? LINE : GOLD, clamp((t - 3) / 2f) * clamp((dur - t) / 6f) * (.5f + .5f * q))); }
             m.ribbon(RIBBON, false, 0, .5f);
         }
         SPEAR.draw(m, x, y, z, s, PI / 2, PI / 2, 0, made(t, -1, 4, dur - 6, dur), plan(t, 0, 2), left);
@@ -340,7 +340,8 @@ final class CreationSpells extends MagicArt {
             m.point(Math.max(.3f, point - 11), y, z, .02f, alpha(LINE, 0)); m.point(point - long_ * .7f, y, z, .34f, alpha(LINE, left * .9f)); m.point(point - .5f, y, z, .1f, alpha(BRIGHT, left)); m.ribbon(FLAME, false, 1.5f, -t * .4f);
             for (int i = 1; i <= 5; i++) { float at = len * i / 5.6f, e = (t - 4 - 5f * i / 6) / 8f; if (e > 0 && e < 1 && at > 1) { m.wave(at, y, z, 1, 0, 0, 2.3f, e, alpha(i % 2 == 0 ? GOLD : LINE, 1 - e)); motes(m, at, y, z, 1.1f, .7f, e, 6, i, .09f); } }
             float e = (t - 8) / 10f;
-            if (e > 0 && e < 1) { m.sprite(SPARK, true, len, y, z, 2.2f * (1 - e), e * 2, alpha(BRIGHT, 1 - e)); for (int i = 0; i < 6; i++) { float a = i * PI / 3 + .5f, q = 1.8f * ease(e); draft(m, len - .3f, y + sin(a) * q * .4f, z + cos(a) * q * .4f, len + .4f, y + sin(a) * q, z + cos(a) * q, .09f * (1 - e), 1, 1 - e); } }
+            if (e > 0 && e < 1) { for (int k = 0; k < 2; k++) seal(m, len - .2f - .5f * k, y, z, (1.3f + 1.1f * ease(e)) * (1 - .3f * k), 4, PI / 4 * k, .17f * (1 - e), 1, 1 - e * e);
+                m.sprite(SPARK, true, len, y, z, 2.2f * (1 - e), e * 2, alpha(BRIGHT, 1 - e)); for (int i = 0; i < 6; i++) { float a = i * PI / 3 + .5f, q = 1.8f * ease(e); draft(m, len - .3f, y + sin(a) * q * .4f, z + cos(a) * q * .4f, len + .4f, y + sin(a) * q, z + cos(a) * q, .09f * (1 - e), 1, 1 - e); } }
         }
     }
 
@@ -348,22 +349,22 @@ final class CreationSpells extends MagicArt {
     private void arrows(MagicMesh m, float t, float dur, float len) {
         float left = ink(t, dur);
         for (int i = 0; i < 4; i++) {
-            float side = i < 2 ? -1 : 1, high = i % 2 == 0 ? 1.9f : .1f, wide = i % 2 == 0 ? 1.7f : 2.7f;
+            float side = i < 2 ? -1 : 1, high = i % 2 == 0 ? 1.9f : .1f, wide = i % 2 == 0 ? 2.0f : 3.1f;
             float start = 3 + i * .7f, k = clamp((t - start) * 1.8f / Math.max(3, len)), k2 = clamp(k + .04f);
             float x = arrowX(k, len), y = arrowY(k, high), z = arrowZ(k, side * wide), dx = arrowX(k2, len) - x, dy = arrowY(k2, high) - y, dz = arrowZ(k2, side * wide) - z;
             if (k >= .96f) {
                 float e = (t - start - len / 1.8f) / 6f, fade = clamp((dur - 2 - t) / 8f);
                 motes(m, len, y, z, 1.4f, 1.2f, e, 6, i, .13f);
-                if (fade > 0) { for (int j = 0; j <= 14; j++) { float q = j / 14f; m.point(arrowX(q, len), arrowY(q, high), arrowZ(q, side * wide), .13f * fade * (.4f + q), alpha(i % 2 == 0 ? LINE : 0xFF7CF4E0, fade)); } m.ribbon(RIBBON, false, 0, .5f); }
+                if (fade > 0) { for (int j = 0; j <= 14; j++) { float q = j / 14f; m.point(arrowX(q, len), arrowY(q, high), arrowZ(q, side * wide), .28f * fade * (.4f + q), alpha(i % 2 == 0 ? LINE : 0xFF7CF4E0, fade)); } m.ribbon(RIBBON, false, 0, .5f); }
                 continue;
             }
-            float yaw = (float) Math.atan2(dx, dz), tip = (float) Math.atan2(Math.sqrt(dx * dx + dz * dz), dy), s = .09f, half = 14 * s;
+            float yaw = (float) Math.atan2(dx, dz), tip = (float) Math.atan2(Math.sqrt(dx * dx + dz * dz), dy), s = .14f, half = 14 * s;
             float ux = dx, uy = dy, uz = dz, l = Math.max(.001f, len(ux, uy, uz)); ux /= l; uy /= l; uz /= l;
             ARROW.draw(m, x - ux * half, y - uy * half, z - uz * half, s, yaw, tip, 0, made(t, i * .7f - 1, i * .7f + 3, 999, 1000), plan(t, i * .7f, 2), left);
             if (k > 0) {
-                for (int j = 0; j <= 12; j++) { float q = clamp(k - .55f * (1 - j / 12f)); m.point(arrowX(q, len), arrowY(q, high), arrowZ(q, side * wide), .3f * j / 12f + .01f, alpha(i % 2 == 0 ? LINE : 0xFF7CF4E0, left * j / 12f)); }
+                for (int j = 0; j <= 12; j++) { float q = clamp(k - .55f * (1 - j / 12f)); m.point(arrowX(q, len), arrowY(q, high), arrowZ(q, side * wide), .6f * j / 12f + .01f, alpha(i % 2 == 0 ? LINE : 0xFF7CF4E0, left * j / 12f)); }
                 m.ribbon(STREAK, false, 1, -t * .25f);
-            } else done(m, x, y, z, .55f, (t - 1.5f - i * .7f) / 4f);
+            } else done(m, x, y, z, .95f, (t - 1.5f - i * .7f) / 4f);
         }
         m.wave(1.1f, .5f, 0, 1, 0, 0, 2.5f, t / 9f, BRIGHT);
     }
@@ -421,6 +422,12 @@ final class CreationSpells extends MagicArt {
             for (int i = 0; i <= 14; i++) { float q = i / 14f, X = mix(.6f, Math.max(.7f, x - 1.3f), q); m.point(X, .5f + sin(q * 8 - t * 1.3f + w) * .25f * (1 - q), w * (1.0f + 1.0f * (1 - q)), (.16f + .26f * q) * clamp((dur - t) / 9f), alpha(w < 0 ? LINE : BRIGHT, q * left)); }
             m.ribbon(STREAK, false, 1, -t * .3f);
             draft(m, Math.max(0, x - 6), -.96f, w * 1.25f, x + .5f, -.96f, w * 1.25f, .075f, 1, left * clamp((14 - t) / 6f));
+        }
+        float wing = made(t, -1, 4, dur - 9, dur), flap = sin(t * .8f) * .45f;
+        for (int w = -1; w <= 1; w += 2) for (int f = 0; f < 5; f++) {                            // wings: five long blades a side, fanned
+            float u = f / 4f, up = 2.7f - 2.1f * u + flap * (1.3f - u), out = (3.4f - .9f * u * u) * wing, back = .5f + 2.2f * u;
+            for (int i = 0; i <= 8; i++) { float q = i / 8f; m.point(x - .3f - back * q * q, .1f - .3f * u + up * sin(q * PI * .62f), w * (.45f + out * q), (.34f - .12f * u) * sin(PI * clamp(.12f + q * .86f)) + .01f, alpha(q > .8f ? BRIGHT : f % 2 == 0 ? LINE : 0xFF1AA898, wing * left)); }
+            m.ribbon(RIBBON, false, 0, .5f);
         }
         for (int i = 0; i < 7; i++) {                                                           // hoof marks, ruled squares that stay a moment
             float at = .8f + i * Math.max(.5f, len - 1) / 7f; if (at > x) break;
@@ -559,16 +566,16 @@ final class CreationSpells extends MagicArt {
 
     /** Creation: Hammer. A hammer as tall as a house is written over the mark and brought down on it. */
     private void hammer(MagicMesh m, float t, float dur, float r) {
-        float left = ink(t, dur), s = .105f, L = 48 * s, lift = smooth((t - 3) / 3f), fall = clamp((t - 6) / 3f); fall *= fall;
+        float left = ink(t, dur), s = .135f, L = 48 * s, lift = smooth((t - 3) / 3f), fall = clamp((t - 6) / 3f); fall *= fall;
         float th = .35f - .85f * lift + (PI / 2 - .35f + .85f) * fall;                            // the angle of the shaft from upright, towards +x
         float px = -L, py = mix(1.6f, 2.1f, fall);
         if (t > 9) th = PI / 2 - .05f * Math.max(0, sin((t - 9) * 1.6f)) * clamp((16 - t) / 6f);
         Made.rest();
-        HAMMER.draw(m, px, py, 0, s, 0, 0, -th, made(t, -2, 5, dur - 9, dur), plan(t, 0, 2), left);
-        float hx = px + sin(th) * L, hy = py + cos(th) * L;
-        done(m, hx, hy, 0, 2.4f, t / 7f);
+        HAMMER.draw(m, 0, py, px, s, -PI / 2, 0, -th, made(t, -2, 5, dur - 9, dur), plan(t, 0, 2), left);
+        float hz = px + sin(th) * L, hy = py + cos(th) * L;
+        done(m, 0, hy, hz, 2.9f, t / 7f);
         if (t > 5 && t < 12) for (int w = -1; w <= 1; w++) {                                     // the arc of the blow
-            for (int i = 0; i <= 12; i++) { float q = i / 12f, b = th - 1.6f * (1 - q), l = L + w * 1.3f; m.point(px + sin(b) * l, py + cos(b) * l, w * .35f, .34f * q + .01f, alpha(w == 0 ? BRIGHT : LINE, q * clamp((12 - t) / 3f))); }
+            for (int i = 0; i <= 12; i++) { float q = i / 12f, b = th - 1.6f * (1 - q), l = L + w * 1.3f; m.point(w * .45f, py + cos(b) * l, px + sin(b) * l, .5f * q + .01f, alpha(w == 0 ? BRIGHT : LINE, q * clamp((12 - t) / 3f))); }
             m.ribbon(RIBBON, false, 0, .5f);
         }
         grid(m, 0, .05f, 0, r * .68f, 0, 6, t / 6f, left * clamp((dur - 6 - t) / 8f));
@@ -583,7 +590,7 @@ final class CreationSpells extends MagicArt {
             }
         }
         if (t > 8.5f) m.sign(CRACK, false, 0, .03f, 0, 0, 1, 0, r * .9f * ease((t - 8.5f) / 4f), .4f, alpha(0xFF2A2018, left * clamp((dur - t) / 10f)));
-        motes(m, hx, .4f, 0, 2.4f, 4, (t - dur + 11) / 11f, 22, 4, .18f);
+        motes(m, 0, .4f, hz, 2.4f, 4, (t - dur + 11) / 11f, 22, 4, .18f);
     }
 
     /** Creation: Cage. Bars are written round the mark, close in, and are roofed and locked. */
@@ -678,8 +685,14 @@ final class CreationSpells extends MagicArt {
         if (spell == 5) {                                                                        // the hawk strikes: a burst of wind, feathers of mana and two ripping talon cuts
             m.wave(0, 0, 0, 1, 0, 0, 2.6f * q, e * 1.5f, 0xFFEFFFF8); m.wave(0, 0, 0, 1, 0, 0, 1.8f * q, e * 1.1f, 0xFF1E9C84); m.wave(0, -.85f, 0, 0, 1, 0, 2.2f * q, e, 0xFF7CF0C8);
             for (int c = -1; c <= 1; c++) for (int o = 0; o < 2; o++) {                          // three claw cuts across it
-                for (int i = 0; i <= 10; i++) { float f = i / 10f * clamp(t / 4f), bow = sin(PI * f); m.point(-.45f - bow * .5f, (2.2f - 3.0f * f) * q + c * .5f * q + bow * .25f, (-1.6f + 3.2f * f) * q - c * .55f * q, (o == 0 ? .3f : .12f) * q * sin(PI * clamp(.04f + i / 10f * .92f)) * left, o == 0 ? 0xFF0E7C74 : 0xFFF4FFFC); }
+                for (int i = 0; i <= 10; i++) { float f = i / 10f * clamp(t / 4f), bow = sin(PI * f); m.point(-.45f - bow * .5f, (2.2f - 3.0f * f) * q + c * .5f * q + bow * .25f, (-1.6f + 3.2f * f) * q - c * .95f * q, (o == 0 ? .42f : .17f) * q * sin(PI * clamp(.04f + i / 10f * .92f)) * left, o == 0 ? 0xFF0E7C74 : 0xFFF4FFFC); }
                 m.ribbon(RIBBON, false, 0, .5f);
+            }
+            float stoop = ease(t / 6f);
+            for (int side = -1; side <= 1; side += 2) {                                          // the two that made the cuts, wings up, over the mark
+                float flap = .5f + .45f * sin(t * 1.1f + side), hy = mix(5.0f, 1.9f, stoop) * q + .8f * smooth((e - .55f) / .45f), hz = side * mix(2.6f, 1.25f, stoop) * q;
+                Made.rest(); Made.bend(1, 0, 0, flap); Made.bend(2, 0, 0, flap * .8f); Made.bend(3, 0, 0, -flap); Made.bend(4, 0, 0, -flap * .8f);
+                HAWK.draw(m, -.2f, hy, hz, .085f * q, side > 0 ? PI : 0, .5f, 0, made(t, -2, 1, dur - 7, dur), 0, left);
             }
             swirl(m, -.9f, 3.2f * q * ease(t / 6f), .5f * q, 1.5f * q, 3, t * .6f, .16f, 0xFF7CF0C8, 0xFFFFFFFF, left);
             for (int i = 0, n = m.some(10, 6); i < n; i++) {                                      // feathers drifting down

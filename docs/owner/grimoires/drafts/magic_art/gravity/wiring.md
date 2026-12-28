@@ -28,7 +28,8 @@ Class `GravitySpells` (package `com.newuniverse.nusmp.vfx.client.flow`), 18 page
 - Found: Heavy Infighting, Presence of the Demon King, Evil God's Pressure Craft, Gravity Singularity. The other 14 pages were not found and follow the mod's own description and code.
 
 ## Not happy with
-- Casts seen from straight behind (Pressure Craft sword, Jab, Gladiator fists) are partly behind the caster; the rings carry them.
+- Casts seen from straight behind (Pressure Craft sword, Jab, Gladiator fists) are still partly behind the caster; wings and rings carry them.
+- Weightless Burst fills much of the screen for its first moments (slabs behind the caster are kept low and small).
 - The Demon King's shade reads as horns, chest and wings more than a whole king.
 - Gravity Sphere's end is much stronger from the side than from behind.
 - The stone splinters of the broken sword are flat-shaded.

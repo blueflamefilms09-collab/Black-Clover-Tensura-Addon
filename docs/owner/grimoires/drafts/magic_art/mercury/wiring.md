@@ -18,8 +18,7 @@
 - The 11 other pages are original (docs/magic/pages15_batch4.md).
 
 ## Not happy with
-- Single hits seen from 10 blocks behind the dummy are still small for silver_bullet, silver_spear, silver_shining_regal_spear and mercury_shield's shot-sink.
+- Single hits seen from 10 blocks behind the dummy are still modest for silver_spear, silver_shining_regal_spear, mercury_rain and mercury_shield's shot-sink.
 - Fast shots (spear, regal spear, needles, toxic drop, cage spear) are mostly hidden by the caster from straight behind after a few ticks; only the launch pieces show.
 - silver_eagle's preview shows it leaving a standing caster; in game he rides it, which was not seen.
-- silver_needles shows one straight volley while the server fans four bolts.
 - Nothing was run in the game.

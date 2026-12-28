@@ -22,7 +22,8 @@ Materials and colours are those of PoisonFlow.java (wet violet), plus sickly gre
 
 ## Not happy with
 - From straight behind, the flying things (acid ball, needles, fruit, blight gob) get small and partly hide behind the caster's head in the last third.
-- blight_spit and venom_needle_volley hits look small from 10 blocks.
+- blight_spit and venom_needle_volley hits are still modest from 10 blocks (both now reach higher than the target).
+- venom_needle_volley: the server sends four casts (one per needle); the preview shows one.
 - paralytic_sting: from behind the claws are hard to see; the tail hook carries it.
 - badger_burrow: from behind the furrow piles up into one low mound; only the leaping badger reads well.
 - toxic_cloud: the preview films the curtain end-on; its umbrella shape was checked face-on with a zoomed-out camera. From inside, the canopy is above the eyes.

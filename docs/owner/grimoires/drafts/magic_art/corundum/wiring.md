@@ -30,7 +30,8 @@ Class `CorundumSpells` (package `com.newuniverse.nusmp.vfx.client.flow`), 14 pag
 
 ## Not happy with
 - Seen from straight behind at 20 blocks, the flying shots end small; the start blocks, fire and crack trails carry them.
-- Hits of Strike and Fracture read stronger from the side than from behind.
+- Hits of Strike and Fracture still read stronger from the side than from behind (teeth of gem and the two crossed blades carry them from behind).
+- Sapphire Salve's star and petals fill the lower part of the third-person view for two seconds.
 - The Ideal Closer reads as a gem golem in halves around the caster; seen from the side it is narrow.
 - Sapphire Lance from behind is one still six-blade star.
 - Gem Wall seen edge-on is a single column.

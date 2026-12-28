@@ -88,6 +88,14 @@ final class CottonSpells extends MagicArt {
     private void strikeTrail(MagicMesh m, float t, float dur, float len) {
         float end = Math.max(2.5f, len);
         float e = t / 10f; if (e < 1) { m.wave(1.6f, -1.45f, 0, 0, 1, 0, 3.2f, e, WARM); puffring(m, 1.6f, -1.1f, 0, 0.5f + 2.0f * ease(e), 0.85f, 1 - e, 10, t); tufts(m, 1.6f, -0.6f, 0, 2.8f, e, 14, 3, 0.08f); }
+        for (int i = 0; i < 4; i++) {                                                   // counting sheep: they hop the way with you, two a side
+            float born = i * 2.2f, u = clamp((t - born) / (dur - born - 1)); if (t < born) continue;
+            float side = i % 2 == 0 ? 1 : -1, x = mix(1.7f + (i / 2) * 1.6f, end - 0.6f - (1 - i / 2) * 1.6f, u), hops = Math.abs(sin(u * PI * 3)), gone = smooth((t - dur + 4) / 4f);
+            float in = pop((t - born) / 3f) * (1 - gone);
+            sheep(m, SHEEP, x, -1.35f + 1.5f * hops, side * 2.4f, 0.062f * in, PI / 2, t * 1.3f, 0.8f, -0.1f, -0.35f * cos(u * PI * 3) * (sin(u * PI * 3) >= 0 ? 1 : -1));
+            if (hops < 0.35f) FlowSoft.puff(m, x - 0.2f, -1.25f, side * 2.4f, 0.55f, WOOL_D, WOOL_L, 0.85f * (1 - gone), i + 20, t);
+            zed(m, x - 0.3f, 0.9f + 1.5f * hops, side * 2.6f, 0.085f * in, t, i);
+        }
         float now = smooth((t - 8) / 14f);
         for (int i = 0; i < 12; i++) {
             float f = (i + 0.5f) / 12; if (f > now) break;
@@ -180,14 +188,14 @@ final class CottonSpells extends MagicArt {
     /** Wool Volley: a ball of yarn with its loose end spiralling out behind, bound for its foe. */
     private void yarn(MagicMesh m, float t, float dur, float len) {
         float k = clamp(t / dur), x = 1.8f + (len - 1.8f) * k, end = smooth((t - dur + 2) / 2f);
-        float a = t * 0.85f, r = 1.4f * sin(PI * clamp(k * 0.92f + 0.04f)), y = sin(a) * r * 0.6f, z = cos(a) * r;
-        bit(m, YARN, x, y, z, 0.115f * pop(t / 2f) * (0.45f + 0.55f * clamp(k * 3)) * (1 - end), t * 0.7f, t * 0.9f, t * 0.5f);
-        if (k < 0.3f) { m.wave(2.2f, 0, 0, 1, 0, 0, 1.3f, k / 0.3f, PINK); }
+        float a = t * 0.85f, r = 2.1f * sin(PI * clamp(k * 0.92f + 0.04f)), y = sin(a) * r * 0.6f, z = cos(a) * r;
+        bit(m, YARN, x, y, z, 0.19f * pop(t / 2f) * (0.6f + 0.4f * clamp(k * 3)) * (1 - end), t * 0.7f, t * 0.9f, t * 0.5f);
+        if (k < 0.3f) { m.wave(2.2f, 0, 0, 1, 0, 0, 2.6f, k / 0.3f, PINK); m.wave(2.6f, 0, 0, 1, 0, 0, 1.7f, k / 0.3f, SKYB); tufts(m, 2.2f, 0, 0, 2.4f, k / 0.3f, 7, 5, 0.06f); }
         int n = Math.max(8, m.some(26, 8));
         for (int strand = 0; strand < 2; strand++) {
             for (int i = 0; i <= n; i++) {
-                float f = i / (float) n, u = clamp(t - 6 * (1 - f)) <= 0 ? 0 : Math.max(0, t - 6 * (1 - f)), kk = u / dur, b = u * 0.85f + strand * 2.4f * (1 - f), rr = 1.4f * sin(PI * clamp(kk * 0.92f + 0.04f)) + 0.25f * (1 - f) * strand;
-                m.point(1.8f + (len - 1.8f) * kk, sin(b) * rr * 0.6f, cos(b) * rr, strand == 0 ? 0.14f * (0.4f + f) : 0.07f, alpha(strand == 0 ? PINK : SKYB, f * (1 - end)));
+                float f = i / (float) n, u = clamp(t - 6 * (1 - f)) <= 0 ? 0 : Math.max(0, t - 6 * (1 - f)), kk = u / dur, b = u * 0.85f + strand * 2.4f * (1 - f), rr = 2.1f * sin(PI * clamp(kk * 0.92f + 0.04f)) + 0.35f * (1 - f) * strand;
+                m.point(1.8f + (len - 1.8f) * kk, sin(b) * rr * 0.6f, cos(b) * rr, strand == 0 ? 0.3f * (0.3f + f) : 0.16f, alpha(strand == 0 ? PINK : SKYB, f * (1 - end)));
             }
             m.ribbon(RIBBON, false, 4, 0);
         }
@@ -372,16 +380,17 @@ final class CottonSpells extends MagicArt {
     private void candy(MagicMesh m, float t, float dur, float r) {
         float fade = 1 - smooth((t - dur + 9) / 9f);
         for (int i = 0, n = m.some(8, 4); i < n; i++) {
-            float a = i * TAU / n + t * 0.035f, rr = r * 0.72f, up = pop((t - i) / 8f), hop = 0.3f * Math.abs(sin(t * 0.22f + i * 1.7f));
-            bit(m, i % 2 == 0 ? CANDY : CANDY_B, cos(a) * rr, 0.85f * up + hop, sin(a) * rr, 0.052f * up * fade, t * 0.09f + i, 0, 0.18f * sin(t * 0.17f + i));
-            glint(m, cos(a) * rr, 2.05f + hop, sin(a) * rr, 0.35f * fade * Math.abs(sin(t * 0.3f + i)), i % 2 == 0 ? PINK : SKYB);
+            float a = i * TAU / n + t * 0.035f, rr = r * 0.72f, up = pop((t - i) / 8f), hop = 0.18f * Math.abs(sin(t * 0.22f + i * 1.7f));
+            float near = 0.25f + 0.75f * smooth((len(cos(a) * rr - m.eye(0), 0, sin(a) * rr - m.eye(2)) - 1.3f) / 2.6f);
+            bit(m, i % 2 == 0 ? CANDY : CANDY_B, cos(a) * rr, (0.62f * up + hop) * near, sin(a) * rr, 0.034f * up * fade * near, t * 0.09f + i, 0, 0.18f * sin(t * 0.17f + i));
+            glint(m, cos(a) * rr, (1.3f + hop) * near, sin(a) * rr, 0.22f * near * fade * Math.abs(sin(t * 0.3f + i)), i % 2 == 0 ? PINK : SKYB);
         }
         for (int k = 0; k < 6; k++) {
             float at = clamp(t / 16f), a = k / 6f;
-            thread(m, 0, 0.1f + (k % 3) * 0.22f, 0, r * (0.45f + 0.09f * (k % 3)), 0.3f, 1, a + t * 0.02f * (k % 2 == 0 ? 1 : -1), a + t * 0.02f * (k % 2 == 0 ? 1 : -1) + 0.28f * at, 0.13f, k % 2 == 0 ? PINK : SKYB, fade);
+            thread(m, 0, 0.06f + (k % 3) * 0.08f, 0, r * (0.45f + 0.09f * (k % 3)), 0.1f, 1, a + t * 0.02f * (k % 2 == 0 ? 1 : -1), a + t * 0.02f * (k % 2 == 0 ? 1 : -1) + 0.28f * at, 0.13f, k % 2 == 0 ? PINK : SKYB, fade);
         }
-        for (int i = 0, n = m.some(6, 3); i < n; i++) { float u = frac((t - i * 4) / 26f); if (t < i * 4) continue; float a = i * 2.39996f, rr = 1.6f + (i % 3) * 0.5f; bit(m, HEART, cos(a) * rr, 0.6f + 2.2f * u, sin(a) * rr, 0.04f * sin(PI * u) * fade, -a - PI / 2 + 0.4f * sin(t * 0.2f + i), 0, 0); }
-        for (int i = 0, n = m.some(10, 4); i < n; i++) { float u = frac(t * 0.03f + rnd(i, 3)), a = i * 2.39996f, rr = 1.2f + (r - 1) * rnd(i, 4); FlowSoft.puff(m, cos(a) * rr, 0.2f + 1.8f * u, sin(a) * rr, 0.22f * sin(PI * u), i % 2 == 0 ? 0xFFF07AAA : 0xFF62B4F0, i % 2 == 0 ? 0xFFFFD4E8 : 0xFFDAF2FF, fade, i, t); }
+        for (int i = 0, n = m.some(6, 3); i < n; i++) { float u = frac((t - i * 4) / 26f); if (t < i * 4) continue; float a = i * 2.39996f, rr = 1.6f + (i % 3) * 0.5f; bit(m, HEART, cos(a) * rr, 0.5f + 1.6f * u, sin(a) * rr, 0.028f * sin(PI * u) * fade, -a - PI / 2 + 0.4f * sin(t * 0.2f + i), 0, 0); }
+        for (int i = 0, n = m.some(10, 4); i < n; i++) { float u = frac(t * 0.03f + rnd(i, 3)), a = i * 2.39996f, rr = 1.2f + (r - 1) * rnd(i, 4); FlowSoft.puff(m, cos(a) * rr, 0.15f + 0.8f * u, sin(a) * rr, 0.18f * sin(PI * u), i % 2 == 0 ? 0xFFF07AAA : 0xFF62B4F0, i % 2 == 0 ? 0xFFFFD4E8 : 0xFFDAF2FF, fade, i, t); }
         float e = t / 10f; if (e < 1) { m.wave(0, 0.06f, 0, 0, 1, 0, r * 1.1f, e, PINK); sparks(m, 0, 1, 0, r, e, 14, 2, WOOL_L, PINK); }
     }
 
@@ -522,8 +531,8 @@ final class CottonSpells extends MagicArt {
         float fade = 1 - smooth((t - dur + 10) / 10f), wind = smooth((t - 17) / 9f), cinch = 1 + 0.1f * sin(t * 0.55f) * smooth((t - 28) / 4f);
         for (int side = -1; side <= 1; side += 2) {
             float in = pop((t - (side < 0 ? 2 : 4)) / 7f) * fade, lean = span(t, 25, 29, dur - 14, dur - 8), strain = 0.08f * sin(t * 0.8f + side) * lean;
-            float sz = side * 2.9f;
-            sheep(m, SHEEP, 0, -1, sz + side * strain, 0.074f * in, side < 0 ? 0 : PI, t * 0.9f, 0.35f * lean, -0.2f * lean, -0.3f * lean);
+            float sz = side * 3.2f;
+            sheep(m, SHEEP, 0, -1, sz + side * strain, 0.095f * in, side < 0 ? 0 : PI, t * 0.9f, 0.35f * lean, -0.2f * lean, -0.3f * lean);
             float thrown = smooth((t - 9 - (side < 0 ? 0 : 1)) / 9f);
             if (thrown > 0.02f && in > 0.02f) {                                              // the rope from the sheep's mouth to the foe
                 int n = 12;
@@ -535,13 +544,19 @@ final class CottonSpells extends MagicArt {
             for (int k = 0; k < 2; k++) {                                                    // two coils, one wound each way
                 int n = 34;
                 for (int i = 0; i < n; i++) {
-                    float f = i / (n - 1f), a = (k == 0 ? 1 : -1) * f * 3.3f * TAU * 1f + k * PI + t * 0.02f, fat = 0.76f + 0.2f * sin(PI * f);
-                    X[i] = cos(a) * fat / cinch; Y[i] = -0.9f + 2.05f * f * wind; Z[i] = sin(a) * fat / cinch; W[i] = (0.18f + 0.04f * k) * (0.5f + 0.5f * sin(PI * clamp(f * 0.9f + 0.05f))) * fade;
+                    float f = i / (n - 1f), a = (k == 0 ? 1 : -1) * f * 3.3f * TAU * 1f + k * PI + t * 0.02f, fat = 0.98f + 0.32f * sin(PI * f);
+                    X[i] = cos(a) * fat / cinch; Y[i] = -0.9f + 2.8f * f * wind; Z[i] = sin(a) * fat / cinch; W[i] = (0.25f + 0.05f * k) * (0.5f + 0.5f * sin(PI * clamp(f * 0.9f + 0.05f))) * fade;
                 }
                 stem(m, n, 5, k == 0 ? 0xFFC4B49C : 0xFFD88AA4, k == 0 ? 0xFFFFFCF0 : 0xFFFFD8E4, 0, 0, t);
             }
-            for (int i = 0; i < 7; i++) { float u = pop((t - 22 - i) / 6f), a = i * 2.4f; bit(m, TUFT, cos(a) * 0.9f, -0.75f + 1.75f * i / 6f, sin(a) * 0.9f, 0.065f * u * fade / cinch, a, 0.3f, i); }
-            bit(m, PATCH, 0, 1.3f, 0, 0.052f * pop((t - 27) / 7f) * fade, t * 0.04f, 0.1f, 0);
+            for (int i = 0; i < 7; i++) { float u = pop((t - 22 - i) / 6f), a = i * 2.4f; bit(m, TUFT, cos(a) * 1.2f, -0.75f + 2.45f * i / 6f, sin(a) * 1.2f, 0.085f * u * fade / cinch, a, 0.3f, i); }
+            bit(m, PATCH, 0, 2.0f, 0, 0.07f * pop((t - 27) / 7f) * fade, t * 0.04f, 0.1f, 0);
+            float bow = pop((t - 24) / 6f) * fade;                                          // the bow that ties it off: two loops and two tails over the foe's head
+            for (int side = -1; side <= 1; side += 2) if (bow > 0.03f) { int n = 14;
+                for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = f * TAU; X[i] = 0; Y[i] = 2.2f + sin(a) * 0.55f * bow; Z[i] = side * (1 - cos(a)) * 0.75f * bow; W[i] = (0.11f + 0.06f * sin(PI * f)) * bow; }
+                stem(m, n, 5, 0xFFC45A80, 0xFFFFC4D8, 0, 0, t);
+                for (int i = 0; i < n; i++) { float f = i / (n - 1f); X[i] = 0.1f; Y[i] = 2.2f + (0.7f * f - 1.3f * f * f) * bow; Z[i] = side * (0.2f + 1.5f * f) * bow; W[i] = 0.12f * (1 - 0.6f * f) * bow; }
+                stem(m, n, 5, 0xFFC45A80, 0xFFFFC4D8, 0, 0, t); }
         }
         float e = (t - 22) / 10f; if (e > 0 && e < 1) { m.wave(0, -0.9f, 0, 0, 1, 0, 2.8f, e, PINK); m.wave(0, 0.2f, 0, 0, 1, 0, 2.0f, e, WARM); sparks(m, 0, 0.3f, 0, 2.4f, e, 18, 3, WOOL_L, PINK); }
         float cute = span(t, 29, 33, dur - 14, dur - 8);
@@ -572,24 +587,27 @@ final class CottonSpells extends MagicArt {
             int n = Math.max(8, m.some(20, 8)); float tilt = k * 0.8f + 0.4f;
             for (int i = 0; i <= n; i++) {
                 float f = i / (float) n, a = f * TAU * 0.85f + k * 1.6f + e * (k % 2 == 0 ? 5 : -5), rr = p * (0.45f + 0.75f * o);
-                m.point(cos(a) * rr, sin(a) * rr * sin(tilt) * 0.8f + (k - 1.5f) * 0.18f, sin(a) * rr * cos(tilt), 0.08f * p * sin(PI * f) + 0.012f, alpha(k % 2 == 0 ? PINK : SKYB, left));
+                m.point(cos(a) * rr, sin(a) * rr * sin(tilt) * 0.8f + (k - 1.5f) * 0.18f, sin(a) * rr * cos(tilt), 0.17f * p * sin(PI * f) + 0.012f, alpha(k % 2 == 0 ? PINK : SKYB, left));
             }
             m.ribbon(RIBBON, false, 3, 0);
         }
-        bit(m, YARN, 0, 0.3f + 1.4f * o - 1.1f * e * e, 0, 0.062f * p * (1 - e), t * 0.6f, t * 0.8f, t * 0.4f);
+        for (int k = 0; k < 2; k++) { int n = Math.max(12, m.some(32, 12));
+            for (int i = 0; i <= n; i++) { float f = i / (float) n, a = f * 2.6f * TAU + k * PI + t * 0.35f, rr = p * (1.15f - 0.65f * f); m.point(cos(a) * rr, -0.9f + 3.6f * o * f, sin(a) * rr, (k == 0 ? 0.13f : 0.09f) * p * left + 0.008f, alpha(k == 0 ? PINK : SKYB, left)); }
+            m.ribbon(RIBBON, false, 3, 0); }
+        bit(m, YARN, 0, -0.6f + 3.7f * o - 0.7f * e * e, 0, 0.11f * p * (1 - e * e) * ease(t / 2f), t * 0.6f, t * 0.8f, t * 0.4f);
         for (int i = 0, n = m.some(6, 3); i < n; i++) { float a = i * TAU / 6; FlowSoft.puff(m, cos(a) * o * p, 0.2f + 0.5f * o, sin(a) * o * p, 0.4f * p, WOOL_D, WOOL_L, left, i, t); }
         sparks(m, 0, 0.3f, 0, 1.8f * p, e, 10, 3, WOOL_L, PINK); m.wave(0, -0.9f, 0, 0, 1, 0, 1.8f * p, e, PINK);
     }
 
-    /** Sleepy Sheep Parade, the hit: a soft heap, a spiral of Z's and a ring of counting stars over the foe's head. */
+    /** Sleepy Sheep Parade, the hit: a soft heap, a tower of great Z's and a ring of counting stars over the foe's head. */
     private void lull(MagicMesh m, float t, float dur, float p) {
-        float e = t / dur, o = ease(clamp(e * 2)), left = 1 - smooth((e - 0.65f) / 0.35f);
-        for (int i = 0, n = m.some(8, 5); i < n; i++) { float a = i * TAU / n; FlowSoft.puff(m, cos(a) * o * p, -0.45f + 0.2f * o, sin(a) * o * p, 0.55f * p, 0xFF9C90C8, 0xFFF8F2FF, left, i, t); }
+        float e = t / dur, o = ease(clamp(e * 2.5f)), left = 1 - smooth((e - 0.65f) / 0.35f);
+        for (int i = 0, n = m.some(8, 5); i < n; i++) { float a = i * TAU / n; FlowSoft.puff(m, cos(a) * o * p * 1.2f, -0.35f + 0.3f * o, sin(a) * o * p * 1.2f, 0.85f * p, 0xFF8470C0, 0xFFF0E8FF, left, i, t); }
         for (int i = 0; i < 4; i++) {
-            float u = clamp(e * 1.3f - i * 0.1f), a = i * 1.9f + t * 0.22f;
-            if (u > 0 && u < 1) zed(m, cos(a) * 0.55f, 0.7f + 2.0f * u, sin(a) * 0.55f, 0.05f * p * sin(PI * u), t, i);
+            float u = clamp(e * 1.6f - i * 0.16f), a = i * 1.9f + t * 0.22f;
+            if (u > 0 && u < 1) zed(m, cos(a) * 0.5f, 1.6f + 3.3f * u, sin(a) * 0.5f + (i % 2 == 0 ? 0.55f : -0.55f), (0.07f + 0.05f * u) * p * sin(PI * Math.min(1, u * 0.8f + 0.2f)), t, i);
         }
-        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 + t * 0.25f; star(m, cos(a) * 1.0f * p * o, 1.25f, sin(a) * 1.0f * p * o, -1, 0, 0, 0.27f * p * left * clamp(t / 3f), t * 0.2f, 0xFFD89020, 0xFFFFE458, 0xFFFFFFE0); }
-        tufts(m, 0, 0.2f, 0, 2.0f * p, e, 8, 6, 0.045f); m.wave(0, -0.9f, 0, 0, 1, 0, 2.0f * p, e, 0xFFC0A8FF);
+        for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + t * 0.25f; star(m, cos(a) * 1.55f * p * o, 2.0f + 0.25f * sin(a * 2), sin(a) * 1.55f * p * o, -1, 0, 0, 0.45f * p * left * clamp(t / 3f), t * 0.2f, 0xFF8A50D0, 0xFFFFE458, 0xFFFFFFE0); }
+        tufts(m, 0, 0.4f, 0, 2.6f * p, e, 10, 6, 0.065f); m.wave(0, -0.9f, 0, 0, 1, 0, 2.2f * p, e, 0xFFC0A8FF); m.wave(0, 0.4f, 0, 1, 0, 0, 2.0f * p, clamp(e * 1.8f), 0xFFC0A8FF);
     }
 }

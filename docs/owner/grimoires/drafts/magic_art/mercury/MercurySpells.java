@@ -59,7 +59,7 @@ final class MercurySpells extends MagicArt {
             case 1 -> { if (p >= 0.9f) coatPour(m, t, e, p); else sinkIn(m, t, e, p); }
             case 2 -> rainHit(m, t, e, p * 1.45f);
             case 3 -> featherStorm(m, t, e, p);
-            case 4 -> pelletSplat(m, t, e, p * 1.45f);
+            case 4 -> pelletSplat(m, t, e, p * 1.7f);
             case 5 -> urchin(m, t, e, p * 1.2f);
             case 9 -> pinCushion(m, t, e, p * 1.3f);
             case 6 -> { if (p >= 2) charging(m, t, dur); else cutFlash(m, t, e, p); }
@@ -72,6 +72,51 @@ final class MercurySpells extends MagicArt {
     }
 
     // ================================================================== shared mercury
+    /** Liquid mirror: hard bands of white sky and near-black horizon, a sun spot and a dark edge, so it never reads as grey paint. */
+    private static int silver(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float left) {
+        float l = Math.max(1e-5f, len(nx, ny, nz)); nx /= l; ny /= l; nz /= l;
+        float vx = m.eye(0) - x, vy = m.eye(1) - y, vz = m.eye(2) - z; l = Math.max(1e-5f, len(vx, vy, vz)); vx /= l; vy /= l; vz /= l;
+        float nv = nx * vx + ny * vy + nz * vz, rx = 2 * nv * nx - vx, ry = 2 * nv * ny - vy, rz = 2 * nv * nz - vz, v = ry + 0.16f * sin(rx * 4.3f + rz * 3.1f);
+        int c = v > 0.84f ? 0xFF9DB1D8 : v > 0.55f ? 0xFFF4F8FF : v > 0.36f ? 0xFF7F8FB2 : v > 0.14f ? 0xFFFFFFFF : v > -0.08f ? 0xFFAEBBD6 : v > -0.3f ? 0xFF131829 : v > -0.52f ? 0xFF404B6A : v > -0.76f ? 0xFFC9D0E0 : 0xFF6A738A;
+        if (rx * 0.55f + ry * 0.62f + rz * 0.56f > 0.88f) c = 0xFFFFFFFF;
+        else if (nv < 0.24f && nv > -0.24f) c = 0xFF1B2236;
+        return alpha(c, left);
+    }
+
+    /** The liquid body through the first n points of X, Y, Z with the half widths W, in flat facets so the bands stay sharp. */
+    private static void metal(MagicMesh m, int n, int sides, float left) {
+        float px = 0.31f, py = 0.2f, pz = 0.93f, ax = 0, ay = 0, az = 0, bx = 0, by = 0, bz = 0;
+        sides = m.some(sides, 5);
+        for (int i = 0; i < n; i++) {
+            int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1);
+            float dx = X[b] - X[a], dy = Y[b] - Y[a], dz = Z[b] - Z[a], l = Math.max(1e-5f, len(dx, dy, dz)); dx /= l; dy /= l; dz /= l;
+            float k = px * dx + py * dy + pz * dz; px -= k * dx; py -= k * dy; pz -= k * dz; l = Math.max(1e-5f, len(px, py, pz)); px /= l; py /= l; pz /= l;
+            float qx = dy * pz - dz * py, qy = dz * px - dx * pz, qz = dx * py - dy * px;
+            if (i > 0) for (int s = 0; s < sides; s++) {
+                float g0 = TAU * s / sides, g1 = TAU * (s + 1) / sides, c0 = cos(g0), e0 = sin(g0), c1 = cos(g1), e1 = sin(g1), cm = cos((g0 + g1) / 2), em = sin((g0 + g1) / 2);
+                float nx = (ax + px) * cm + (bx + qx) * em, ny = (ay + py) * cm + (by + qy) * em, nz = (az + pz) * cm + (bz + qz) * em, x = (X[i] + X[i - 1]) / 2, y = (Y[i] + Y[i - 1]) / 2, z = (Z[i] + Z[i - 1]) / 2, w = (W[i] + W[i - 1]) / 2;
+                int c = silver(m, x + nx / 2 * w, y + ny / 2 * w, z + nz / 2 * w, nx, ny, nz, left), hi = blend(c, alpha(WHITE, left), 0.16f);
+                float u = W[i - 1], v = W[i];
+                m.node(X[i - 1] + (ax * c0 + bx * e0) * u, Y[i - 1] + (ay * c0 + by * e0) * u, Z[i - 1] + (az * c0 + bz * e0) * u, 0.4f, 0.4f, c);
+                m.node(X[i - 1] + (ax * c1 + bx * e1) * u, Y[i - 1] + (ay * c1 + by * e1) * u, Z[i - 1] + (az * c1 + bz * e1) * u, 0.4f, 0.4f, hi);
+                m.node(X[i] + (px * c0 + qx * e0) * v, Y[i] + (py * c0 + qy * e0) * v, Z[i] + (pz * c0 + qz * e0) * v, 0.4f, 0.4f, c);
+                m.node(X[i] + (px * c1 + qx * e1) * v, Y[i] + (py * c1 + qy * e1) * v, Z[i] + (pz * c1 + qz * e1) * v, 0.4f, 0.4f, c);
+                m.net(MOON, false, 2);
+            }
+            ax = px; ay = py; az = pz; bx = qx; by = qy; bz = qz;
+        }
+    }
+
+    /** A drop of it that flies along vx, vy, vz: round in front, drawn out behind. */
+    private static void drop(MagicMesh m, float x, float y, float z, float vx, float vy, float vz, float r, float left) {
+        if (r < 0.012f) return;
+        float l = Math.max(1e-4f, len(vx, vy, vz)), tail = r * (1 + Math.min(2.2f, l * 5)); vx /= l; vy /= l; vz /= l;
+        int k0 = m.some(100, 0) < 30 ? 5 : 6;
+        for (int i = 0; i < k0; i++) { float g = PI * i / (k0 - 1), c = -cos(g), k = c < 0 ? tail : r; X[i] = x + vx * c * k; Y[i] = y + vy * c * k; Z[i] = z + vz * c * k; W[i] = Math.max(0.001f, r * sin(g)); }
+        metal(m, k0, k0 == 5 ? 5 : 8, left);
+        if (k0 > 5) m.sprite(SPARK, true, x + 0.25f * r, y + 0.75f * r, z + 0.25f * r, r * 1.1f, 0, alpha(WHITE, 0.8f * left));
+    }
+
     /** A figure whose long axis (its +y) points along d, turned by roll about that axis. */
     private static void aim(MagicMesh m, PaintFigure f, float x, float y, float z, float dx, float dy, float dz, float size, float roll) {
         if (size < 0.004f) return;
@@ -377,8 +422,8 @@ final class MercurySpells extends MagicArt {
     // ================================================================== Silver Eagle
     /** A great eagle of mercury wells up under your feet and beats away along your eye line, shedding silver from its wing tips. */
     private void eagle(MagicMesh m, float t, float dur, float L) {
-        float fly = 26, x = L * clamp(t / fly), born = ease(t / 5), away = smooth((t - fly - 1) / Math.max(1, dur - fly - 1)), s = 0.13f * (0.35f + 0.65f * born) * (1 - away);
-        float y = -2.0f + 0.14f * sin(t * 0.55f) - 0.9f * (1 - born);
+        float fly = 26, x = L * clamp(t / fly), born = ease(t / 5), away = smooth((t - fly - 1) / Math.max(1, dur - fly - 1)), s = 0.19f * (0.35f + 0.65f * born) * (1 - away);
+        float y = -2.7f + 0.14f * sin(t * 0.55f) - 0.9f * (1 - born);
         float beat = sin(t * 0.55f), late = sin(t * 0.55f - 0.9f);
         if (s > 0.01f) {
             PaintFigure.rest();
@@ -390,12 +435,12 @@ final class MercurySpells extends MagicArt {
         if (born < 1) {                                                                  // the mercury it wells up from
             for (int k = 0; k < 6; k++) { float a = TAU * k / 6 + t * 0.3f; for (int i = 0; i < 5; i++) { float g = i / 4f, q = 2.6f * (1 - g) * (1 - born) + 0.5f; X[i] = x + cos(a) * q; Y[i] = -1.62f + (y + 1.62f) * g; Z[i] = sin(a) * q; W[i] = 0.05f + 0.16f * g * (1 - born); } metal(m, 5, 5, 1); }
         }
-        if (t < 8) { ripple(m, 0, -1.55f, 0, 0, 1, 0, 4.5f, t / 8, COOL); pool(m, 0, -1.62f, 0, 2.4f * sin(PI * clamp(t / 8)), 0.15f, t, 5, 30); }
+        if (t < 8) { ripple(m, 0, -1.55f, 0, 0, 1, 0, 6.5f, t / 8, COOL); ripple(m, 0, -1.3f, 0, 0, 1, 0, 4.0f, clamp(t / 6), PALE); pool(m, 0, -1.62f, 0, 3.4f * sin(PI * clamp(t / 8)), 0.2f, t, 5, 30); splash(m, 0, -1.6f, 0, 3.4f, 1.6f, t / 8, 16, 0.18f, 9); }
         float tip = s * 30, rise = s * 30 * sin(0.12f + 0.55f * beat) + s * 12 * sin(0.42f * late);
         for (int side = -1; side <= 1; side += 2) {                                       // silver streaming from the wing tips
             float len = Math.min(x, 7.5f);
             if (len < 0.3f || tip < 0.4f) continue;
-            for (int i = 0; i < 12; i++) { float g = i / 11f; X[i] = x - 0.6f - len * (1 - g); Y[i] = y + rise * g + (-s * 4) * g + 0.3f * sin(g * 7 - t * 0.9f) * (1 - g); Z[i] = side * tip * (0.62f + 0.38f * g); W[i] = 0.14f * g * g * (1 + 0.6f * sin(g * 19 - t * 2)) * (1 - away) + 0.004f; }
+            for (int i = 0; i < 12; i++) { float g = i / 11f; X[i] = x - 0.6f - len * (1 - g); Y[i] = y + rise * g + (-s * 4) * g + 0.3f * sin(g * 7 - t * 0.9f) * (1 - g); Z[i] = side * tip * (0.62f + 0.38f * g); W[i] = 0.27f * g * g * (1 + 0.6f * sin(g * 19 - t * 2)) * (1 - away) + 0.004f; }
             metal(m, 12, 5, 1);
             for (int i = 0; i < 4; i++) { float g = frac(t * 0.11f + i * 0.25f + side * 0.1f), bx = x - 1 - len * g; drop(m, bx, y + rise * (1 - g) - 1.5f * g * g, side * tip * (1 - 0.3f * g), 0.3f, -0.15f, 0, 0.12f * (1 - g), 1); }
         }
@@ -411,15 +456,15 @@ final class MercurySpells extends MagicArt {
 
     /** Silver feathers fly up in a wheel and come spinning down. */
     private void featherStorm(MagicMesh m, float t, float e, float p) {
-        float s = Math.max(0.6f, p * 0.9f), left = 1 - smooth((e - 0.75f) / 0.25f), body = 0.98f;                 // sent at the feet: 0 is the ground here
+        float s = Math.max(1.15f, p), left = 1 - smooth((e - 0.75f) / 0.25f), body = 0.98f;                 // sent at the feet: 0 is the ground here
         for (int i = 0, n = m.some(p >= 1 ? 26 : 12, 8); i < n; i++) {
             float a = i * 2.39996f, o = s * (0.4f + 2.2f * ease(e) * (0.5f + 0.6f * rnd(i, 1))), up = s * ((1.6f + 2.2f * rnd(i, 2)) * ease(e * 1.8f) - 2.2f * sq(clamp(e - 0.35f)) * 2);
-            float spin = a + t * (0.25f + 0.2f * rnd(i, 3)), tip = 0.9f - 2.0f * e * rnd(i, 4), c = cos(spin), d = sin(spin), l = s * (0.75f + 0.45f * rnd(i, 5)) * left, w = 0.17f * l;
+            float spin = a + t * (0.25f + 0.2f * rnd(i, 3)), tip = 0.9f - 2.0f * e * rnd(i, 4), c = cos(spin), d = sin(spin), l = s * (1.0f + 0.6f * rnd(i, 5)) * left, w = 0.19f * l;
             float px = cos(a) * o, pz = sin(a) * o, py = body - 0.6f + up;
             feather(m, px, Math.max(0.08f, py), pz, c * l * cos(tip), sin(tip) * l, d * l * cos(tip), -d * w, w * 0.5f * sin(spin * 2), c * w, 1);
         }
         ripple(m, 0, 0.08f, 0, 0, 1, 0, 3.6f * s, e * 1.3f, COOL);
-        crown(m, 0, 0.02f, 0, 1.5f * s, 1.5f * s, clamp(e * 1.6f), 7, 2);
+        crown(m, 0, 0.02f, 0, 1.5f * s, 2.3f * s, clamp(e * 1.4f), 7, 2);
         flash(m, 0, body + 0.2f, 0, 1.8f * s, 1 - clamp(e * 3));
     }
 
@@ -431,17 +476,17 @@ final class MercurySpells extends MagicArt {
             float form = clamp(t / 3.2f), go = 3.2f + k * 0.55f, f = (t - go) * 2.6f;
             float tx = L, ty = -0.2f + (rnd(k, 5) - 0.5f) * 1.0f, tz = (rnd(k, 6) - 0.5f) * 1.6f, dx = tx - ox, dy = ty - oy, dz = tz - oz, l = len(dx, dy, dz); dx /= l; dy /= l; dz /= l;
             if (t < go) {
-                bead(m, ox, oy, oz, 0.27f * ease(form), t * 0.3f + k);
+                bead(m, ox, oy, oz, 0.42f * ease(form), t * 0.3f + k);
                 if (form < 1) for (int i = 0; i < 3; i++) { float b = i * 2.1f + k, q = 0.9f * (1 - form) + 0.2f; drop(m, ox + cos(b) * q * 0.4f, oy + sin(b) * q, oz + cos(b * 1.7f) * q, -cos(b) * 0.1f, -sin(b) * 0.25f, -cos(b * 1.7f) * 0.25f, 0.07f, 1); }
                 continue;
             }
             if (f < l) {
                 float px = ox + dx * f, py = oy + dy * f, pz = oz + dz * f, back = Math.min(f, 3.0f);
-                for (int i = 0; i < 6; i++) { float g = i / 5f; X[i] = px - dx * back * (1 - g); Y[i] = py - dy * back * (1 - g); Z[i] = pz - dz * back * (1 - g); W[i] = 0.17f * g * g + 0.004f; }
+                for (int i = 0; i < 6; i++) { float g = i / 5f; X[i] = px - dx * back * (1 - g); Y[i] = py - dy * back * (1 - g); Z[i] = pz - dz * back * (1 - g); W[i] = 0.3f * g * g + 0.004f; }
                 metal(m, 6, 5, 1);
-                bead(m, px, py, pz, 0.27f, t * 0.8f + k);
-                m.sprite(SPARK, true, px + dx * 0.25f, py + dy * 0.25f, pz + dz * 0.25f, 0.3f, t * 0.5f, alpha(WHITE, 0.85f));
-            } else splash(m, tx, ty, tz, 0.9f, 0.5f, clamp((f - l) / 14), 5, 0.07f, k);
+                bead(m, px, py, pz, 0.45f, t * 0.8f + k);
+                m.sprite(SPARK, true, px + dx * 0.4f, py + dy * 0.4f, pz + dz * 0.4f, 0.55f, t * 0.5f, alpha(WHITE, 0.85f));
+            } else splash(m, tx, ty, tz, 0.9f, 0.5f, clamp((f - l) / 14), 4, 0.09f, k);
             float h = (t - go) / 3.5f; if (h < 1) ripple(m, ox, oy, oz, dx, dy, dz, 0.75f, h, PALE);
             drip(m, ox, oy, oz, t - go - 1, k, 0.09f);
         }
@@ -453,31 +498,31 @@ final class MercurySpells extends MagicArt {
         float open = ease(e * 2.2f), left = 1 - smooth((e - 0.55f) / 0.45f);
         for (int k = 0; k < 7; k++) {
             float a = TAU * k / 7 + rnd(k, 3) * 0.5f + p * 5, l = p * (0.9f + 0.7f * rnd(k, 1)) * open, c = cos(a), s = sin(a), dx = ax * c + bx * s, dy = ay * c + by * s, dz = az * c + bz * s;
-            for (int i = 0; i < 6; i++) { float g = i / 5f; float o = l * g * (i == 0 ? 0 : 1); X[i] = dx * o; Y[i] = dy * o - 0.9f * p * e * e * g; Z[i] = dz * o; W[i] = p * (i == 4 ? 0.14f : i == 5 ? 0.01f : 0.17f * (1 - g) + 0.04f) * left + 0.004f; }
+            for (int i = 0; i < 6; i++) { float g = i / 5f; float o = l * g * (i == 0 ? 0 : 1); X[i] = dx * o; Y[i] = dy * o - 0.9f * p * e * e * g; Z[i] = dz * o; W[i] = p * (i == 4 ? 0.22f : i == 5 ? 0.01f : 0.25f * (1 - g) + 0.06f) * left + 0.004f; }
             metal(m, 6, 5, 1);
         }
         bead(m, 0, 0, 0, 0.36f * p * left * (1 - 0.4f * e), t * 0.1f);
         ripple(m, 0, 0, 0, m.eye(0), m.eye(1), m.eye(2), 1.8f * p, e * 1.4f, PALE);
-        splash(m, 0, 0, 0, 1.7f * p, 0.8f * p, e, 5, 0.09f * p, 1);
+        splash(m, 0, 0.2f, 0, 1.3f * p, 2.0f * p, e, 7, 0.17f * p, 1);
         flash(m, 0, 0, 0, 0.9f * p, 1 - clamp(e * 3.5f));
     }
 
     // ================================================================== Silver Spear
     /** A ring of mercury closes into a long lance that drives out with two streams twisting round it. */
     private void spearShot(MagicMesh m, float t, float dur, float L) {
-        float gone = smooth((t - dur + 4) / 4), form = ease(t / 2.5f), grown = 0.11f * (0.35f + 0.65f * form), s = grown * (1 - gone), x = Math.min(L + 0.5f, 46 * grown + 0.3f + 2.2f * Math.max(0, t - 2));
+        float gone = smooth((t - dur + 4) / 4), form = ease(t / 2.5f), grown = 0.145f * (0.35f + 0.65f * form), s = grown * (1 - gone), x = Math.min(L + 0.5f, 46 * grown + 0.3f + 2.2f * Math.max(0, t - 2));
         if (t < 4) { float c = t / 4; ring(m, 1.1f, 0, 0, 1, 0, 0, 1.6f * (1 - c) + 0.15f, 0.10f * sin(PI * Math.min(0.95f, c + 0.1f)), 0.07f, t, 30, 6); for (int i = 0; i < 6; i++) { float a = i * PI / 3 + t; drop(m, 1.1f, sin(a) * 1.6f * (1 - c), cos(a) * 1.6f * (1 - c), 0, -sin(a) * 0.3f, -cos(a) * 0.3f, 0.11f * (1 - c), 1); } }
-        float sh = beside(x, L), dz = -1.25f / L, dy = -0.5f / L, butt = x - 46 * s;          // thrown from over the shoulder, so you see it from behind
-        aim(m, SPEAR, butt, 0.5f * beside(butt, L), 1.25f * beside(butt, L), 1, dy, dz, s, t * 0.45f);
+        float dz = -2.0f / L, dy = -0.8f / L, butt = x - 46 * s;          // thrown from over the shoulder, so you see it from behind
+        aim(m, SPEAR, butt, 0.8f * beside(butt, L), 2.0f * beside(butt, L), 1, dy, dz, s, t * 0.45f);
         float from = Math.max(0.5f, x - 8.5f);
         for (int k = 0; k < 3; k++) { float a = k * TAU / 3 + 0.4f; drip(m, 1.1f, sin(a) * 1.5f, cos(a) * 1.5f, t - 2.5f, k, 0.14f); }
         for (int k = 0; k < 2 && x - from > 1; k++) {
             int n = 15;
-            for (int i = 0; i < n; i++) { float g = i / (float) (n - 1), px = mix(from, x - 0.7f, g), a = px * 1.55f - t * 1.2f + k * PI, q = 0.95f * (1 - 0.6f * g * g); X[i] = px; Y[i] = 0.5f * beside(px, L) + sin(a) * q; Z[i] = 1.25f * beside(px, L) + cos(a) * q; W[i] = 0.2f * g * (1 - gone) * sin(PI * Math.min(0.96f, g + 0.03f)) + 0.004f; }
+            for (int i = 0; i < n; i++) { float g = i / (float) (n - 1), px = mix(from, x - 0.7f, g), a = px * 1.55f - t * 1.2f + k * PI, q = 1.5f * (1 - 0.6f * g * g); X[i] = px; Y[i] = 0.8f * beside(px, L) + sin(a) * q; Z[i] = 2.0f * beside(px, L) + cos(a) * q; W[i] = 0.34f * g * (1 - gone) * sin(PI * Math.min(0.96f, g + 0.03f)) + 0.004f; }
             metal(m, n, 5, 1);
         }
         for (int k = 1; k <= 3; k++) { float at = 5.5f * k - 1, a = (t - 2 - at / 2.2f) / 6; if (a > 0 && a < 1 && at < L) ring(m, at, 0, 0, 1, 0, 0, 0.9f + 1.7f * ease(a), 0.13f * (1 - a), 0.08f, t, 16, 5); }
-        if (x > 3 && gone < 0.5f) m.streak(SPARK, true, x - 3.5f, 0.5f * beside(x - 3.5f, L), 1.25f * beside(x - 3.5f, L), 3.8f, 3.8f * dy, 3.8f * dz, 0.14f, alpha(COOL, 0), alpha(WHITE, 0.95f * (1 - gone)));
+        if (x > 3 && gone < 0.5f) m.streak(SPARK, true, x - 3.5f, 0.8f * beside(x - 3.5f, L), 2.0f * beside(x - 3.5f, L), 3.8f, 3.8f * dy, 3.8f * dz, 0.26f, alpha(COOL, 0), alpha(WHITE, 0.95f * (1 - gone)));
     }
 
     /** How much of the sideways start is left at x: all of it at the hand, none at the target. */
@@ -488,11 +533,12 @@ final class MercurySpells extends MagicArt {
         float out = ease(t / 3), sag = smooth((e - 0.55f) / 0.45f);
         for (int k = 0; k < 11; k++) {
             float dx = way(k, 11, 0), dy = way(k, 11, 1) * 0.8f + 0.35f, dz = way(k, 11, 2), l = p * (1.7f + 1.3f * rnd(k, 2)) * out * (1 - 0.4f * sag);
-            for (int i = 0; i < 6; i++) { float g = i / 5f; X[i] = dx * l * g; Y[i] = Math.max(-0.95f, 0.1f + dy * l * g - 2.2f * sag * g * g * p); Z[i] = dz * l * g; W[i] = p * 0.17f * (1 - g) * (1 - 0.6f * sag) * (1 + 0.25f * sin(g * 9 + k)) + 0.004f; }
+            for (int i = 0; i < 6; i++) { float g = i / 5f; X[i] = dx * l * g; Y[i] = Math.max(-0.95f, 0.1f + dy * l * g - 2.2f * sag * g * g * p); Z[i] = dz * l * g; W[i] = p * 0.32f * (1 - g) * (1 - 0.6f * sag) * (1 + 0.25f * sin(g * 9 + k)) + 0.004f; }
             metal(m, 6, 5, 1);
             if (sag > 0) drop(m, X[5], Math.max(-0.9f, Y[5] - sag * sag * 1.2f), Z[5], 0, -0.3f, 0, 0.1f * p * sin(PI * clamp(sag * 1.1f)), 1);
         }
-        bead(m, 0, 0.1f, 0, 0.45f * p * (1 - smooth((e - 0.6f) / 0.4f)), t * 0.1f);
+        bead(m, 0, 0.1f, 0, 0.75f * p * (1 - smooth((e - 0.6f) / 0.4f)), t * 0.1f);
+        splash(m, 0, 0.3f, 0, 2.4f * p, 2.4f * p, e, 10, 0.17f * p, 6);
         ripple(m, 0, -0.9f, 0, 0, 1, 0, 3.0f * p, e * 1.2f, COOL);
         flash(m, 0, 0.2f, 0, 1.7f * p, 1 - clamp(e * 4));
     }
@@ -653,30 +699,37 @@ final class MercurySpells extends MagicArt {
     }
 
     // ================================================================== Silver Needles
-    /** A bundle of long needles flicked from the page, their points wet with green poison. */
+    /** Four long needles fanned from the page as the four bolts fly, thrown from beside the shoulders, each point wet with green poison and drawing a thread of silver. */
     private void needles(MagicMesh m, float t, float dur, float L) {
-        float x = 1.4f + 1.8f * Math.max(0, t - 1.5f), gone = smooth((t - dur + 4) / 4);
-        for (int k = 0; k < 5; k++) {
-            float a = PI * (k / 4f) * 1.3f - 0.45f, nx = Math.min(L + 0.3f, x - 0.45f * rnd(k, 3)), q = 1.7f * (1 - smooth(nx / 9f)) + (k == 2 ? 0.05f : 0.35f), y = sin(a) * q, z = cos(a) * q;
-            float l = 2.9f * (0.35f + 0.65f * ease(t / 2)) * (1 - gone), half = 0.19f * (1 - gone), from = Math.max(0.2f, nx - l);
-            if (nx - from < 0.3f) continue;
-            point3(m, from, y, z, nx - from, 0, 0, half, 0.015f, 0.62f, 1, 5, t * 0.3f, 0xFF333C54, 0xFFF4F8FF, 1);
-            m.streak(SPARK, true, from - 2.2f < 0 ? 0 : from - 2.2f, y, z, Math.min(2.2f, from), 0, 0, half, alpha(VENOM, 0), alpha(VENOM, 0.85f * (1 - gone)));
-            m.sprite(SPARK, true, nx, y, z, 0.32f * (1 - gone), t * 0.4f + k, alpha(blend(VENOM, WHITE, 0.3f), 0.9f));
-            drip(m, 1.6f, sin(a) * 1.7f, cos(a) * 1.7f, t - 2.5f, k, 0.09f);
+        float x = 1.8f + 1.45f * Math.max(0, t - 1.5f), gone = smooth((t - dur + 4) / 4), form = 0.45f + 0.55f * ease(t / 2);
+        for (int k = 0; k < 4; k++) {
+            float off = (k - 1.5f) * 0.12f, nx = Math.min(L, x - 0.5f * (k % 2)), open = 1 - clamp(nx / 18);
+            float y = 1.7f * open * (k == 1 || k == 2 ? 1 : 0.1f) + Math.abs(off) * 0.5f * nx - 0.15f, z = (k - 1.5f) * 1.4f * open + off * nx;
+            float dy = Math.abs(off) * 0.5f, dz = off, l = len(1, dy, dz), dx = 1 / l; dy /= l; dz /= l;
+            float nl = Math.min(nx - 0.2f, 4.2f * form) * (1 - gone), half = 0.3f * (1 - gone);
+            if (nl < 0.3f) continue;
+            point3(m, nx - dx * nl, y - dy * nl, z - dz * nl, dx * nl, dy * nl, dz * nl, half, 0.015f, 0.66f, 1, 5, t * 0.3f + k, 0xFF151B2C, 0xFFF4F8FF, 1);
+            float back = Math.min(nx - nl - 0.2f, 4.5f);
+            if (back > 0.4f) {
+                for (int i = 0; i < 8; i++) { float g = i / 7f, d = nl * 0.9f + back * (1 - g); X[i] = nx - dx * d; Y[i] = y - dy * d + 0.12f * sin(g * 11 - t * 2 + k) * (1 - g); Z[i] = z - dz * d; W[i] = 0.14f * g * g * (1 - gone) * (1 + 0.5f * sin(g * 19 - t * 3)) + 0.004f; }
+                metal(m, 8, 5, 1);
+            }
+            m.streak(SPARK, true, nx - dx * nl * 0.7f, y - dy * nl * 0.7f, z - dz * nl * 0.7f, dx * nl * 0.75f, dy * nl * 0.75f, dz * nl * 0.75f, half * 1.4f, alpha(VENOM, 0), alpha(VENOM, 0.8f * (1 - gone)));
+            m.sprite(SPARK, true, nx, y, z, 0.85f * (1 - gone), t * 0.4f + k, alpha(blend(VENOM, WHITE, 0.3f), 0.95f));
+            m.light(nx, y, z, 0.5f, VENOM, 0.6f * (1 - gone));
+            drip(m, 1.8f, 1.2f * (k % 2), (k - 1.5f) * 1.2f, t - 2.5f, k, 0.12f);
         }
-        if (t < 7) { float c = t / 7; ripple(m, 1.2f, 0, 0, 1, 0, 0, 1.5f, c, PALE); ripple(m, 1.9f, 0, 0, 1, 0, 0, 1.0f, clamp(c * 1.3f), VENOM); }
-        splash(m, L, 0, 0, 0.9f, 0.6f, clamp((t - (L - 1) / 1.8f) / 8), 5, 0.06f, 4);
+        if (t < 7) { float c = t / 7; ripple(m, 1.3f, 0, 0, 1, 0, 0, 2.5f, c, PALE); ripple(m, 2.0f, 0, 0, 1, 0, 0, 1.7f, clamp(c * 1.3f), VENOM); }
     }
 
     /** Needles come in from all round and stand in the struck one; green-violet fume and drips follow. */
     private void pinCushion(MagicMesh m, float t, float e, float p) {
         float in = ease(t / 3), left = 1 - smooth((e - 0.7f) / 0.3f);
         for (int k = 0; k < 14; k++) {
-            float dx = way(k, 14, 0), dy = way(k, 14, 1) * 0.75f + 0.25f, dz = way(k, 14, 2), o = mix(2.8f, 0.2f, in) * p, l = 1.5f * p * (0.75f + 0.5f * rnd(k, 1)) * left;
+            float dx = way(k, 14, 0), dy = way(k, 14, 1) * 0.75f + 0.25f, dz = way(k, 14, 2), o = mix(3.0f, 0.2f, in) * p, l = 1.8f * p * (0.75f + 0.5f * rnd(k, 1)) * left;
             if (dy * l + 0.1f < -0.9f) dy = -dy;
-            point3(m, dx * (o + l), 0.2f + dy * (o + l), dz * (o + l), -dx * l, -dy * l, -dz * l, 0.075f * p * left, 0.012f * p, 0.3f, 1, 4, k, 0xFF333C54, 0xFFF4F8FF, 1);
-            bead(m, dx * (o + l), 0.2f + dy * (o + l), dz * (o + l), 0.085f * p * left, k);
+            point3(m, dx * (o + l), 0.2f + dy * (o + l), dz * (o + l), -dx * l, -dy * l, -dz * l, 0.13f * p * left, 0.012f * p, 0.3f, 1, 4, k, 0xFF151B2C, 0xFFF4F8FF, 1);
+            bead(m, dx * (o + l), 0.2f + dy * (o + l), dz * (o + l), 0.13f * p * left, k);
         }
         float v = clamp((e - 0.15f) / 0.85f);
         if (v > 0 && v < 1) for (int i = 0; i < 5; i++) { float a = i * 2.39996f, q = p * (0.3f + 0.7f * v); FlowSoft.puff(m, cos(a) * q, -0.2f + p * (0.4f * i / 2 + 1.1f * v), sin(a) * q, p * (0.3f + 0.45f * v), 0xFF2A1240, i % 2 == 0 ? 0xFF6FC24A : 0xFF8A4AB0, 0.75f * sin(PI * v), i, t); }
@@ -773,7 +826,7 @@ final class MercurySpells extends MagicArt {
         ring(m, 0, 0.1f, 0, 0, 1, 0, r * 1.04f * shut, 0.14f * k, 0.03f, t, 38, 6);
         bead(m, 0, H + 0.15f + 0.08f * sin(t * 0.3f), 0, 0.34f * k, t * 0.08f);
         ring(m, 0, H + 0.02f, 0, 0, 1, 0, 0.55f * k, 0.07f * k, 0.1f, t, 16, 5);
-        if (t < 14) { ripple(m, 0, 0.12f, 0, 0, 1, 0, r * 1.7f, t / 14, COOL); splash(m, 0, 0.1f, 0, r * 1.4f, 1.0f, t / 14, 14, 0.11f, 3); }
+        if (t < 14) { ripple(m, 0, 0.12f, 0, 0, 1, 0, r * 1.7f, t / 14, COOL); splash(m, 0, 0.1f, 0, r * 1.4f, 1.0f, t / 14, 13, 0.11f, 3); }
         if (end > 0) splash(m, 0, 0.3f, 0, r * 1.5f, 0.8f, end, 14, 0.13f, 6);
         float g = frac(t * 0.025f);
         if (g < 0.3f && end < 0.1f) { float el = (1 - g / 0.3f) * PI / 2; m.sprite(SPARK, true, -r * cos(el) * 0.9f, H * sin(el), -r * cos(el) * 0.45f, 0.5f * sin(PI * g / 0.3f), 0.3f, GLINT); }
@@ -784,12 +837,12 @@ final class MercurySpells extends MagicArt {
     private void shackles(MagicMesh m, float t, float dur, float L) {
         float reach = ease(t / 4.5f), back = smooth((t - 8) / 7), end = smooth((t - dur + 7) / 7);
         if (back < 1) for (int s = 0; s < 2; s++) {
-            int n = 26;
+            int n = 18;
             for (int i = 0; i < n; i++) {
                 float g = mix(back, reach, i / (float) (n - 1)), side = s == 0 ? 1 : -1, x = 0.7f + (L - 0.7f) * g;
                 X[i] = x; Z[i] = side * (1.9f * sin(PI * g) + 0.22f * sin(g * 17 - t * 1.6f)); Y[i] = -0.35f * (1 - g) + 0.25f * sin(g * 14 - t * 1.4f + s * 2) * (1 - g * 0.5f); W[i] = 0.13f * (0.6f + 0.4f * sin(g * 23 - t * 2)) * sin(PI * Math.min(0.95f, 0.08f + i / (float) n * 0.9f)) + 0.004f;
             }
-            metal(m, n, 6, 1);
+            metal(m, n, 5, 1);
             drop(m, X[n - 1], Y[n - 1], Z[n - 1], 0.3f, 0, 0, 0.2f * (1 - back), 1);
         }
         for (int k = 0; k < 3; k++) {                                                           // the cuffs: wide and liquid first, then small and hard
@@ -799,6 +852,17 @@ final class MercurySpells extends MagicArt {
             if (a < 0.75f) ring(m, L, y, 0, 0.12f * sin(k * 3f), 1, 0.12f * cos(k * 3f), R, 0.14f * (1 - a * 0.6f), 0.1f * (1 - a), t * 2 + k, 30, 6);
             else { PaintFigure.rest(); CUFF.draw(m, L, y - end * end * 0.5f, 0, R / 9.2f * (1 - end), k * 0.5f + 0.2f, k == 1 ? -0.24f : 0.22f, -99, 99, 0.1f, WHITE); }
             if (a >= 0.75f && t < born + 8) { float h = (t - born - 3) / 5; ripple(m, L, y, 0, 0, 1, 0, 1.8f, h, GLINT); flash(m, L, y, 0, 1.0f, 1 - clamp(h)); }
+        }
+        float over = ease((t - 4) / 7) * (1 - end);
+        if (over > 0.02f) {
+            for (int k = 0; k < 4; k++) {
+                float a = TAU * k / 4 + 0.2f, c = cos(a), s = sin(a);
+                for (int i = 0; i < 9; i++) { float g = over * i / 8f, q = 1.55f * (1 - g * g) + 0.7f * sin(PI * g) + 0.1f, tw = a + g * 1.4f; X[i] = L + cos(tw) * q; Z[i] = sin(tw) * q; Y[i] = -0.95f + 3.6f * (float) Math.pow(g, 0.8f); W[i] = (0.2f - 0.1f * g) * (1 + 0.35f * sin(g * 17 - t * 1.2f + k)) * (1 - end); }
+                metal(m, 9, 5, 1);
+            }
+            float knot = ease((t - 11) / 4) * (1 - end);
+            bead(m, L, 2.75f, 0, 0.42f * knot, t * 0.1f);
+            if (t > 11 && t < 20) flash(m, L, 2.75f, 0, 1.6f, 1 - clamp((t - 11) / 9));
         }
         float stake = ease((t - 7) / 5) * (1 - end);
         if (stake > 0.02f) for (int k = 0; k < 4; k++) {
@@ -810,8 +874,8 @@ final class MercurySpells extends MagicArt {
             point3(m, px, -0.3f, pz, c * 0.12f, -0.75f, s * 0.12f, 0.16f * stake, 0.1f * stake, 0.25f, 1, 5, 0.3f, 0xFF2A3248, 0xFFF0F6FF, 1);
             if (stake < 0.99f || t < 16) splash(m, px, -0.95f, pz, 0.6f, 0.4f, clamp((t - 11) / 7), 4, 0.07f, k);
         }
-        pool(m, L, -0.99f, 0, 1.5f * ease((t - 4) / 8) * (1 - end), 0.05f, t, 4, 28);
-        if (end > 0) splash(m, L, 0, 0, 1.6f, 0.9f, end, 10, 0.12f, 4);
+        pool(m, L, -0.99f, 0, 1.5f * ease((t - 4) / 8) * (1 - end), 0.05f, t, 3, 24);
+        if (end > 0) splash(m, L, 0, 0, 1.6f, 0.9f, end, 8, 0.12f, 4);
     }
 
     // ================================================================== Silver Wave

@@ -21,9 +21,9 @@
 - Mod's own description and code: thread_mending (no canon page found).
 
 ## Not happy with
-- Hits and figures are small from straight behind at 10 blocks (thread_needle and thousand_threads hits most); threads are thin shapes by nature.
-- thread_needle cast from behind: after the spindle goes, the thread is hidden along the look line.
+- Hits are still mostly behind the target from straight behind at 10 blocks (thread_needle, thousand_threads).
+- thread_needle cast from behind: only the spindle star shows; the thread itself runs hidden along the look line.
 - rouge: the knit cat is mostly hidden by the film's stand-in body; in game the small real Rouge stands there and the big cat shrinks into her. Not seen in game.
-- razor_weave from the side close by is one broad pale-red sweep.
+- razor_weave from the side close by is one broad sweep.
 - arachnes_web spider is blocky and reads best from the front.
 - Seen only in the film pictures, not in the game.

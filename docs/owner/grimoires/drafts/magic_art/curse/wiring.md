@@ -22,4 +22,4 @@
 ## Not happy with / not seen
 - Nothing was seen in the game, and no first-person view was rendered.
 - From straight behind, the body hides part of: the crawling lizard, the needle (its thread and side stitches show), a badger once it is near its prey, a single hex imp.
-- The bull's charge is too far off for the sheet's side camera; it was looked at with a moved camera.
+- The bull (rebuilt as a bull: hump, lowered head, sweeping horns) runs 20 blocks ahead; from behind the caster mostly its rump, roof and cannons show, the head only from the side or front.
