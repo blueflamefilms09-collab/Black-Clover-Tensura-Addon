@@ -17,11 +17,11 @@
  },
  "aegis_of_the_abyss": {
   "class": "shield",
-  "fraction": 0.186,
+  "fraction": 0.161,
   "source": "gripxyz",
   "x": 0.28,
-  "y": -27.477,
-  "z": 2.071
+  "y": -27.558,
+  "z": 2.324
  },
  "amulet_of_the_juggernauts_blindness": {
   "class": "handitem",
@@ -169,11 +169,11 @@
  },
  "bastion_aegis": {
   "class": "shield",
-  "fraction": 0.207,
+  "fraction": 0.218,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 42.27,
-  "z": 3.554
+  "y": 13.451,
+  "z": 2.875
  },
  "beast_will_core": {
   "class": "handitem",
@@ -353,11 +353,11 @@
  },
  "black_sword_greed_shield": {
   "class": "shield",
-  "fraction": 0.196,
+  "fraction": 0.166,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -22.583,
-  "z": 2.482
+  "y": -39.811,
+  "z": 2.622
  },
  "black_sword_greed_spear": {
   "class": "spear",
@@ -513,11 +513,11 @@
  },
  "calamity_wave_aegis": {
   "class": "shield",
-  "fraction": 0.195,
+  "fraction": 0.179,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -28.835,
-  "z": 1.484
+  "y": -25.543,
+  "z": 0.444
  },
  "cantors_cinderstaff": {
   "class": "staff",
@@ -545,11 +545,11 @@
  },
  "celestial_support": {
   "class": "shield",
-  "fraction": 0.174,
+  "fraction": 0.184,
   "source": "gripxyz",
   "x": -0.873,
-  "y": -32.037,
-  "z": 0.776
+  "y": -21.783,
+  "z": -0.112
  },
  "chronarchs_pendulum_sabre": {
   "class": "sabre",
@@ -2049,11 +2049,11 @@
  },
  "heros_shield": {
   "class": "shield",
-  "fraction": 0.207,
+  "fraction": 0.225,
   "source": "gripxyz",
   "x": -2.877,
-  "y": -23.989,
-  "z": 1.616
+  "y": -15.628,
+  "z": 0.688
  },
  "holy_avenger": {
   "class": "longsword",
@@ -2089,11 +2089,11 @@
  },
  "hylian_hero_shield": {
   "class": "shield",
-  "fraction": 0.207,
+  "fraction": 0.226,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -29.74,
-  "z": 0.956
+  "y": -21.522,
+  "z": 1.113
  },
  "hyperborean_crossbow": {
   "class": "crossbow",
@@ -2561,11 +2561,11 @@
  },
  "legendary_shield": {
   "class": "shield",
-  "fraction": 0.207,
+  "fraction": 0.23,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -18.026,
-  "z": 3.51
+  "y": -20.092,
+  "z": 1.652
  },
  "legendary_shield__chimera_viper_shield": {
   "class": "shield",
@@ -2921,11 +2921,11 @@
  },
  "magebane_shield": {
   "class": "shield",
-  "fraction": 0.207,
+  "fraction": 0.229,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -9.125,
-  "z": -0.861
+  "y": -12.669,
+  "z": -0.483
  },
  "magic_emperors_black_halberd": {
   "class": "glaive",
@@ -3025,11 +3025,11 @@
  },
  "monolith_shield": {
   "class": "shield",
-  "fraction": 0.21,
+  "fraction": 0.227,
   "source": "gripxyz",
   "x": 6.72,
-  "y": 4.182,
-  "z": 1.252
+  "y": -2.455,
+  "z": 1.154
  },
  "moonfang_zangetsu": {
   "class": "greatsword",
@@ -3505,11 +3505,11 @@
  },
  "shishou_shield": {
   "class": "shield",
-  "fraction": 0.254,
+  "fraction": 0.272,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 13.232,
-  "z": 3.22
+  "y": 10.954,
+  "z": 3.133
  },
  "shroud_of_margins": {
   "class": "handitem",
@@ -4033,11 +4033,11 @@
  },
  "thunder_shield": {
   "class": "shield",
-  "fraction": 0.207,
+  "fraction": 0.232,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -20.297,
-  "z": 2.632
+  "y": -11.786,
+  "z": 1.401
  },
  "thundercleave": {
   "class": "greatsword",
@@ -4081,11 +4081,11 @@
  },
  "timekeepers_bulwark": {
   "class": "shield",
-  "fraction": 0.207,
+  "fraction": 0.182,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -5.876,
-  "z": -0.731
+  "y": -11.659,
+  "z": -0.471
  },
  "tripolar_sword": {
   "class": "longsword",
@@ -5969,11 +5969,11 @@
  },
  "vassal_mirror": {
   "class": "shield",
-  "fraction": 0.222,
+  "fraction": 0.31,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 9.285,
-  "z": 1.375
+  "y": 11.014,
+  "z": 0.668
  },
  "vassal_mirror__envious_glass": {
   "class": "shield",

@@ -197,3 +197,11 @@
 - Each is a curved face with a raised rim, straps and a grip behind, the old original's picture built on the front. 256 stays a hand mirror (glass both sides); only its base model, the other mirror forms keep their look.
 - Sizes now 1.1 to 1.7 blocks (before 0.8 to 2.2). 249 is still Zelda's shield design, as the old one was.
 - Nothing is in the mod. Not checked: first person, blocking pose, in game. Built by the Python weaponkit, not Blender or Blockbench.
+
+## PORTED 2026-12-28: shields 243-255 (owner: "Put the shields in")
+- **REPLACED:** 14 shield looks. Flat faces on the round and odd shapes (244, 245, 250, 252, 254, 255, 256 mirror); kites and heaters keep their curve.
+- **REPLACED:** the shield hold now uses Minecraft 1.21.1's real shield.json / shield_blocking.json numbers (the old ones were labelled vanilla but were not; the first-person shield sat on the camera).
+- **NEW:** Black Sword Greed (shield form) is held and raised as a shield (`ShieldSet.BOUND`, owner only, as before).
+- **KEPT:** old looks behind Classic Looks; the vassal mirror stays a hand mirror.
+- **NOT DONE:** the Legendary Shield's ten other forms (`legendary_shield__*`, `legendary_shield_curse`) still have their old looks.
+- Test it: commit token `[shot-shields]`. No new admin command.

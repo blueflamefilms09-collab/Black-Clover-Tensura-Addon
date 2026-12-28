@@ -41,12 +41,12 @@ class ShieldModelsTest {
         // minecraft:item/shield and shield_blocking of 1.21.1, spelled once more here so an accidental edit of the preset is caught
         assertTrue(ShieldPreset.within(new double[]{0, 90, 0, 10, 6, -4, 1, 1, 1}, ShieldPreset.of("thirdperson_righthand", false)));
         assertTrue(ShieldPreset.within(new double[]{0, 90, 0, 10, 6, 12, 1, 1, 1}, ShieldPreset.of("thirdperson_lefthand", false)));
-        assertTrue(ShieldPreset.within(new double[]{0, 180, 5, -10, 2, 0, 1.25, 1.25, 1.25}, ShieldPreset.of("firstperson_righthand", false)));
-        assertTrue(ShieldPreset.within(new double[]{0, 180, 5, 10, 0, 0, 1.25, 1.25, 1.25}, ShieldPreset.of("firstperson_lefthand", false)));
-        assertTrue(ShieldPreset.within(new double[]{0, 180, 0, -2, 4, -5, 0.5, 0.5, 0.5}, ShieldPreset.of("fixed", false)));
-        assertTrue(ShieldPreset.within(new double[]{0, 0, 0, 4, 4, 2, 0.25, 0.25, 0.25}, ShieldPreset.of("ground", false)));
-        assertTrue(ShieldPreset.within(new double[]{45, 135, 0, 3.51, 11, -2, 1, 1, 1}, ShieldPreset.of("thirdperson_righthand", true)));
-        assertTrue(ShieldPreset.within(new double[]{45, 135, 0, 13.51, 3, 5, 1, 1, 1}, ShieldPreset.of("thirdperson_lefthand", true)));
+        assertTrue(ShieldPreset.within(new double[]{0, 180, 5, -10, 2, -10, 1.25, 1.25, 1.25}, ShieldPreset.of("firstperson_righthand", false)));
+        assertTrue(ShieldPreset.within(new double[]{0, 180, 5, 10, 0, -10, 1.25, 1.25, 1.25}, ShieldPreset.of("firstperson_lefthand", false)));
+        assertTrue(ShieldPreset.within(new double[]{0, 180, 0, -4.5, 4.5, -5, 0.55, 0.55, 0.55}, ShieldPreset.of("fixed", false)));
+        assertTrue(ShieldPreset.within(new double[]{0, 0, 0, 2, 4, 2, 0.25, 0.25, 0.25}, ShieldPreset.of("ground", false)));
+        assertTrue(ShieldPreset.within(new double[]{45, 155, 0, -3.49, 11, -2, 1, 1, 1}, ShieldPreset.of("thirdperson_righthand", true)));
+        assertTrue(ShieldPreset.within(new double[]{45, 155, 0, 11.51, 7, 2.5, 1, 1, 1}, ShieldPreset.of("thirdperson_lefthand", true)));
         assertTrue(ShieldPreset.within(new double[]{0, 180, -5, -15, 5, -11, 1.25, 1.25, 1.25}, ShieldPreset.of("firstperson_righthand", true)));
         assertTrue(ShieldPreset.within(new double[]{0, 180, -5, 5, 5, -11, 1.25, 1.25, 1.25}, ShieldPreset.of("firstperson_lefthand", true)));
         for (String ctx : ShieldPreset.CONTEXTS) {
@@ -89,7 +89,7 @@ class ShieldModelsTest {
     void theClassTableAndTheSetAgree() throws IOException {
         JsonObject weapons = json(RES.resolve("weapon_classes.json")).getAsJsonObject("weapons");
         Set<String> inTable = new TreeSet<>();
-        for (var e : weapons.entrySet()) if ("shield".equals(e.getValue().getAsString()) && !ShieldSet.CLASS_ONLY.contains(e.getKey()) && !e.getKey().contains("__")) inTable.add(e.getKey());
+        for (var e : weapons.entrySet()) if ("shield".equals(e.getValue().getAsString()) && !ShieldSet.CLASS_ONLY.contains(e.getKey()) && !ShieldSet.BOUND.contains(e.getKey()) && !e.getKey().contains("__")) inTable.add(e.getKey());
         assertEquals(new TreeSet<>(ShieldSet.IDS), inTable, "every id the class table files under shield (but the mirror) is in ShieldSet, and nothing more");
     }
 
@@ -101,7 +101,8 @@ class ShieldModelsTest {
                 String name = p.getFileName().toString();
                 if (!name.endsWith(".json")) continue;
                 String id = name.substring(0, name.length() - 5);
-                if (ShieldSet.IDS.contains(id) || (id.endsWith("_blocking") && ShieldSet.IDS.contains(id.substring(0, id.length() - 9)))) continue;
+                String base = id.endsWith("_blocking") ? id.substring(0, id.length() - 9) : id;
+                if (ShieldSet.IDS.contains(base) || ShieldSet.BOUND.contains(base)) continue;
                 if (Files.readString(p).contains("\"blocking\"")) stray.add(id);
             }
         }

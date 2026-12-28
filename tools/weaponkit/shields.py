@@ -1,5 +1,5 @@
-"""Numbers 243 to 256, the shields (owner, 2026-12-28: "Preview the shields"): a PREVIEW until the owner's yes.
-A real shield first (curved face, raised rim, boss or emblem, straps and a grip behind), the picture of the old original built on it in relief.
+"""Numbers 243 to 256, the shields (owner, 2026-12-28: "Put the shields in").
+A real shield first (kites and heaters curved; round, slab and odd shapes flat; raised rim, boss or emblem, straps and a grip behind), the picture of the old original built on it in relief.
 Look: python -B maces.py <model dir> <sheet.png> --shields [--hand]"""
 from poles3 import *
 
@@ -116,7 +116,7 @@ def bastion_aegis():
     def stone(x, y):
         row = int(y // 13); v = ((int((x + 60 + (row % 2) * 10) // 20) * 7 + row * 3) % 4)
         return ("666C78", "747A86", "5E6470", "6C727E")[v]
-    s = Sh(244, [(0, 30), (6, 33), (100, 33), (106, 31)], stone, G, bulge=6, fine=17, th=4)
+    s = Sh(244, [(0, 30), (6, 33), (100, 33), (106, 31)], stone, G, bulge=0, fine=17, th=4)
     for x in (-23, 0, 23):                                                  # merlons
         for dz in (0,):
             s.w.rod((x, 104, s.z(x)), (x, 118, s.z(x)), 9, 9, "6C727E", "stone", "merlon", 4)
@@ -139,7 +139,7 @@ def bastion_aegis():
 def black_sword_greed_shield():
     """245. The Black Sword of Greed spread into a shield: black blade plates, two long upswept points, the slit eye of greed, pink veins."""
     K, K2, P_, L_ = "17101C", "33233C", "FF4FA8", "FFC0E0"
-    s = Sh(245, [(0, 1), (16, 12), (36, 23), (58, 31), (80, 33), (96, 30)], K, "4A2A48", bulge=8)
+    s = Sh(245, [(0, 1), (16, 12), (36, 23), (58, 31), (80, 33), (96, 30)], K, "4A2A48", bulge=0)
     for sx in (-1, 1):
         s.poly([(sx * 6, 96), (sx * 30, 96), (sx * 38, 122)], K2, 1.4); s.line([(sx * 6, 96), (sx * 38, 122), (sx * 30, 96)], 1.5, "6A3A62", up=1.6)
         s.line([(sx * 14, 96), (sx * 34, 114)], .9, P_, 220, 2.2)
@@ -230,7 +230,7 @@ def legendary_shield():
     Sv, G, U, E, Gr = "AEB8CC", "D8AA3A", "1E2A5A", "8FE8FF", "40E080"
     R = 46; rows = [(R - R * math.cos(t), R * math.sin(t) + .6) for t in np.linspace(0, math.pi, 15)]
     ring_col = lambda x, y: U if 25 < math.hypot(x, y - R) < 39 else Sv
-    s = Sh(250, rows, ring_col, G, bulge=9, fine=24, cols=12, edge=3.4)
+    s = Sh(250, rows, ring_col, G, bulge=0, fine=24, cols=12, edge=3.4)
     for r, wr in ((25, 1.5), (39, 1.8)): s.hoop(0, R, r, wr, G, n=28)
     runes = (((0, -1), (0, 1), (.7, .4)), ((-.6, -1), (0, 1), (.6, -1)), ((0, 1), (0, -1), (.7, -.2), (0, .1)), ((-.6, .8), (.6, -.8), (-.6, -.8)))
     for k in range(12):
@@ -266,7 +266,7 @@ def monolith_shield():
     """252. A standing stone on straps: rough, uneven, cracked, bound twice in old gold, one rune burning in its heart."""
     G, Rn, D, M_ = "A87C2C", "FFC060", "3A342C", "647C34"
     def stone(x, y): return ("8A7E6C", "7E7262", "968A76", "726858", "84786A")[(int((x + 40) // 11) * 3 + int((y + (x > 0) * 5) // 13) * 7) % 5]
-    s = Sh(252, [(0, 24), (5, 30), (24, 28), (46, 33), (70, 29), (90, 31), (104, 24), (116, 9)], stone, "6E6252", back="4A4238", bulge=4, th=8, edge=3, fine=22)
+    s = Sh(252, [(0, 24), (5, 30), (24, 28), (46, 33), (70, 29), (90, 31), (104, 24), (116, 9)], stone, "6E6252", back="4A4238", bulge=0, th=8, edge=3, fine=22)
     for y in (16, 88):
         hw = s.half(y) + 2; s.line([(-hw, y), (hw, y)], 4, G, up=1.6); s.studs([(x, y) for x in (-hw + 8, 0, hw - 8)], 3.2, "E8C468")
     for pts in (((-6, 116), (-2, 104), (-9, 96)), ((28, 58), (17, 52), (20, 42), (14, 36)), ((-30, 46), (-21, 41), (-22, 30))): s.line(pts, 1, D, up=.5)
@@ -300,7 +300,7 @@ def thunder_shield():
     """254. A round steel-blue shield in an iron ring, four live bolts wheeling out from the boss."""
     B1, B2, I, F, W_ = "2A446E", "22385E", "8AA0C4", "8FE8FF", "F0FDFF"
     R = 45; rows = [(R - R * math.cos(t), R * math.sin(t) + .6) for t in np.linspace(0, math.pi, 13)]
-    s = Sh(254, rows, lambda x, y: B1 if int((math.atan2(y - R, x) + math.pi) / (math.pi / 6)) % 2 else B2, I, bulge=11, fine=22, cols=12, edge=4)
+    s = Sh(254, rows, lambda x, y: B1 if int((math.atan2(y - R, x) + math.pi) / (math.pi / 6)) % 2 else B2, I, bulge=0, fine=22, cols=12, edge=4)
     for k in range(4):
         a = math.pi / 2 * k + .5
         P = lambda r, d: (r * math.cos(a + d), R + r * math.sin(a + d))
@@ -317,7 +317,7 @@ def timekeepers_bulwark():
     """255. A brass clock: the rim is a great gear, an ivory face with twelve hours, the two hands stopped, a gear showing in the glass."""
     Br, Br2, Iv, K, G = "B8862E", "8A6020", "E8DCC0", "221810", "FFD060"
     R = 42; rows = [(R - R * math.cos(t), R * math.sin(t) + .6) for t in np.linspace(0, math.pi, 13)]
-    s = Sh(255, [(y + 7, x) for y, x in rows], lambda x, y: Iv if math.hypot(x, y - R - 7) < 31 else Br, Br2, bulge=6, fine=22, cols=12, edge=3); C = R + 7
+    s = Sh(255, [(y + 7, x) for y, x in rows], lambda x, y: Iv if math.hypot(x, y - R - 7) < 31 else Br, Br2, bulge=0, fine=22, cols=12, edge=3); C = R + 7
     for k in range(14):                                                     # the gear teeth
         a = 2 * math.pi * k / 14; o = V3(R * math.cos(a), C + R * math.sin(a), s.z(R * math.cos(a)))
         s.w.rod(o, o + V3(math.cos(a) * 8, math.sin(a) * 8, 0), 5.4, 4, Br, "steel", "tooth", 4)
