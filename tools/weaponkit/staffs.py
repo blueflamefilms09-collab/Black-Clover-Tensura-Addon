@@ -142,19 +142,51 @@ def apprentice():                                                         # the 
     return w, 214
 
 
-def magi_a():                                                             # Aladdin's staff from the anime: golden wood, slim, ending in a big knotted root
-    w = N(335); G, D = "D89420", "8A4A12"
-    w.limb([(0, 4), (0, 60), (0, 112), (.5, 140), (1.5, 156), (3, 166)], [3, 3.4, 3.9, 4.8, 7.2, 9.4], G, "wood")
-    w.ball((0, 3, 0), 4.2, G, "wood", "knob", rows=3)
-    w.ball((2, 171, 0), 13.5, G, "wood", "knot")
-    w.path([V3(x, y) for x, y in ((6, 171), (18, 174), (26, 184))], 9.6, 6.4, G, "wood", "root", 8); w.ball((26, 185, 0), 6.8, G, "wood", "tip", rows=4)
-    w.path([V3(x, y) for x, y in ((-1, 176), (-7, 188), (-6, 196))], 8.6, 5.4, G, "wood", "toe", 8); w.ball((-6, 197, 0), 5.8, G, "wood", "tip", rows=4)
-    w.ball((-8, 166, 0), 5.4, G, "wood", "lump", rows=3)
+def twist(w, y0, y1, r, k, c, turns=1.5, strands=2):                      # rope-like strands round the shaft
+    for s in range(strands):
+        o = 2 * math.pi * s / strands
+        w.path([V3(r * math.cos(o + turns * 2 * math.pi * t / 30), y0 + (y1 - y0) * t / 30, r * math.sin(o + turns * 2 * math.pi * t / 30)) for t in range(31)], k, k, c, "wood", "twist", 6)
+
+
+def slab(w, q, th, c, part="wing"):                                       # a flat four-cornered piece of wood; corners counter-clockwise seen from the front
+    f = [V3(x, y, th) for x, y in q]; b = [V3(x, y, -th) for x, y in q]
+    w.face_(f, 8, 16, c, "wood", (0, 0, 1), part, 0, 3); w.face_([b[1], b[0], b[3], b[2]], 8, 16, c, "wood", (0, 0, -1), part, 0, 3)
+    for i in range(4):
+        j = (i + 1) % 4; d = f[j] - f[i]; w.face_([b[i], b[j], f[j], f[i]], 2, 8, dk(c, .75), "wood", np.array((d[1], -d[0], 0)) / (np.linalg.norm(d) or 1), part, 0, 3)
+
+
+def magi_a():                                                             # Aladdin's staff, the owner's first picture: orange-brown wood twisted like rope under a forked knot
+    w = N(335); G, D = "B8622C", "6A2E14"
+    w.limb([(0, 2), (0, 60), (0, 112), (0, 158)], [2.8, 3.6, 4.1, 4.6], G, "wood"); w.ball((0, 3, 0), 3.4, D, "wood", "foot", rows=3)
+    twist(w, 112, 160, 3.4, 2.9, G, 1.4)
+    for o in (.4, 2.5, 4.4): w.path([V3((3.1 + y / 120) * math.cos(o + y / 90), y, (3.1 + y / 120) * math.sin(o + y / 90)) for y in range(12, 113, 20)], .55, .55, D, "plain", "grain", 4)
+    # the head, cut as one flat piece along the picture's outline (x is mirrored: the preview looks from the other side)
+    def cut(q, th, c=G): slab(w, [(-x, y) for x, y in (q[1], q[0], q[3], q[2])], th, c, "knot")
+    cut(((-5, 155), (5, 155), (10, 170), (-9, 170)), 4.6)
+    cut(((-20, 158), (-5, 157), (-9, 170), (-24, 172)), 3.8); cut(((-27, 163), (-20, 158), (-24, 172), (-27, 168)), 2.6)        # the blunt foot, out to the left
+    cut(((-9, 170), (11, 170), (11, 184), (-12, 184)), 5.4)
+    cut(((-12, 184), (0, 184), (-4, 202), (-14, 196)), 4.6); cut(((0, 184), (11, 184), (6, 195), (-4, 202)), 4.6)
+    low, up = ((11, 172), (15, 181), (27, 195), (38, 208)), ((0, 184), (7, 193), (21, 205), (33, 215))                       # the long point, up and right
+    for k, th in enumerate((4.4, 3.4, 2.2)): cut((low[k], low[k + 1], up[k + 1], up[k]), th)
     for z in (1, -1):
-        for P in (((0, 132), (2, 150), (-2, 164), (-10, 176)), ((3, 146), (8, 166), (16, 180), (18, 196))):
-            w.path([V3(x, y, z * (10.4 if y > 160 else 6.2)) for x, y in P], .6, .6, D, "plain", "grain", 4)
+        for P, d in ((((-1, 160), (-4, 176), (-8, 194)), 6), (((2, 164), (5, 178), (2, 190)), 5.8), (((8, 178), (18, 192), (32, 208)), 4.6), (((-4, 165), (-14, 163), (-23, 165)), 4.4)):
+            w.path([V3(-x, y, z * d) for x, y in P], .9, .5, D, "plain", "grain", 4)
     w.hold(40, 70)
-    return w, 210
+    return w, 214
+
+
+def magi_a2():                                                            # the owner's second picture: a slim golden-orange staff, two small wings and a round head over a twist
+    w = N(335); G, D = "E8901C", "8A3E08"
+    w.limb([(0, 2), (0, 90), (0, 172)], [2.6, 3.1, 3.6], G, "wood"); w.ball((0, 3, 0), 3.2, D, "wood", "foot", rows=3)
+    w.path([V3(0, 170), V3(0, 192)], 3.6, 3.6, D, "wood", "core", 8); twist(w, 171, 191, 3.3, 3, G, 1.3)
+    w.path([V3(0, y) for y in (189, 197, 206, 211)], 4.6, 6.6, G, "wood", "head", 8); w.ball((0, 209, 0), 6.8, G, "wood", "head")
+    for q in (((4, 203), (19, 204), (25, 212), (4, 211)), ((4, 198), (15, 199), (19, 204), (4, 203)), ((4, 193), (9, 194), (15, 199), (4, 198))):
+        slab(w, q, 2.4, G); slab(w, [(-x, y) for x, y in (q[1], q[0], q[3], q[2])], 2.4, G)
+    for f in (1, -1):
+        w.path([V3(x, y, f * 7) for x, y in ((-5, 210), (0, 204), (5, 210))], .7, .7, D, "plain", "mark", 4)
+        for s in (1, -1): w.path([V3(s * x, y, f * 2.6) for x, y in ((6, 204), (18, 204.5))], .5, .5, D, "plain", "mark", 4); w.path([V3(s * x, y, f * 2.6) for x, y in ((6, 199), (14, 199.5))], .5, .5, D, "plain", "mark", 4)
+    w.hold(40, 70)
+    return w, 216
 
 
 def magi_b():                                                             # the headmaster's staff Aladdin is later given: a flat spiral head with a thorn vine
