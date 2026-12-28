@@ -1,5 +1,16 @@
 # Changelog
 
+## 7.85.0: the Black Cat's own quest page, Djinn weapons held where you can see them
+
+### Black Cat
+- **NEW:** a chapter "The Black Cat" in the quest book, the last one of The Journey: 18 quests for the start, the six ranks, six race skills, Black Thunder, Death's Edge and the sword bond, on a painted page of its own. It uses the advancements that exist.
+- **FIXED:** a rank passed within two seconds, or set by an admin, never gave its advancement. Being at a rank now also counts the ranks below it, once each.
+- Servers that already installed the quest book: `/anime_multiverse quests update`, then `/ftbquests reload`.
+- Cost: at most 9 small checks per Black Cat every 2 seconds, no new packets.
+
+### Djinns
+- **REPLACED (first person only):** 20 more Djinn weapons, light and dark, are held higher, with the fist closed round the grip like the 17 custom ones. Their old looks follow. Models, damage, reach, price, cooldowns and the third-person hold are as before.
+
 ## 7.84.0: the staffs have moves of their own
 
 ### Relics

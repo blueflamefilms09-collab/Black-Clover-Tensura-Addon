@@ -1,6 +1,7 @@
 # djinn_weapon_belial_dark: the light weapon's model with a skin of its own (tools/blender/djinn/dark_weapons.py)
 place -0.33189 -0.33189 45.000 0.031499 -20.200
 gripxyz 0.000 -11.000 0.000
+fpgrip 0 -17.8 0
 orient manual
 glow FFFFFF 0.1 0.7 1.0
 qn 0 1.109 -16.400 0.390 0.697 44.845 0.6476 -0.0117 0.7619 1.175 -11.200 0.414 12.617 45.001 0.6476 0.0000 0.7619 0.487 -11.200 0.999 12.619 43.798 0.6476 0.0000 0.7619 0.459 -16.400 0.942 0.699 43.710 0.6476 -0.0117 0.7619

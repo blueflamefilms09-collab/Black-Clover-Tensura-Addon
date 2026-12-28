@@ -35,16 +35,16 @@ public final class DjinnFirstPerson {
     /** 5.25.0: false brings the old look back (the gauntlet's fist drawn over the Djinn weapon's grip). */
     public static final boolean GAUNTLET_YIELDS_TO_WEAPON = true;
 
-    /** The custom Djinns' weapons are held high enough to be seen with the fist closed round the grip (tools/blender/djinn/weapon_eyes.py: FIST, ARM, ARM_K and the grip's place in the view). */
+    /** The Djinns' weapons are held high enough to be seen with the fist closed round the grip (tools/blender/djinn/weapon_eyes.py: FIST, ARM, ARM_K and the grip's place in the view). */
     private static final float[] HAND = com.newuniverse.nusmp.visual.grip.GripMath.FP_HAND;
     static final float[] GRIP = {0.644f, -0.464f, -0.608f};
     private static final float FIST_X = 1f / 16f, FIST_Y = 9f / 16f, FIST_Z = -0.6f / 16f, ARM_SIZE = 0.6f;
     private static final org.joml.Matrix4f SWUNG = new org.joml.Matrix4f();
     private static final org.joml.Vector3f FIST = new org.joml.Vector3f();
 
-    /** True for a weapon the gauntlet closes round: the custom Djinns' own ones in their new look, light and dark. Marchosias' claw is a gauntlet itself. */
+    /** True for a weapon the gauntlet closes round: every Djinn's own one in its new look, light and dark. Marchosias' claw is a gauntlet itself. */
     static boolean closesRound(ItemStack weapon) {
-        return weapon.getItem() instanceof DjinnWeaponItem w && w.djinn() != Djinn.MARCHOSIAS && com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(w.djinn(), false) && !HeroClientConfig.classicKatanas();
+        return weapon.getItem() instanceof DjinnWeaponItem w && w.djinn() != Djinn.MARCHOSIAS && !HeroClientConfig.classicKatanas();
     }
 
     private static boolean dressed(Snap s, HumanoidArm arm, HumanoidArm main) {

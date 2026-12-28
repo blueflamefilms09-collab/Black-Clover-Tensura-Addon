@@ -428,6 +428,7 @@ public final class ClientShot {
                 com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.CLASSIC_KATANAS.set(relicPage >= 8);
                 var all = com.newuniverse.nusmp.relics.djinn.Djinn.values();
                 for (int k = 0; k < 9; k++) p.getInventory().setItem(k, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponRules.itemPath(all[relicPage % 4 * 9 + k], relicPage % 8 < 4, false)))));
+                p.getInventory().selected = relicPage * 2 % 9;                                 // another weapon in the hand each time
                 stage = 617;
                 wait = 12;
             }

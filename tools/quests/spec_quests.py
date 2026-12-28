@@ -8,6 +8,7 @@ import spec_qlib as Q
 import spec_q_journey
 import spec_q_arcs
 import spec_q_bosses
+import spec_q_blackcat
 
 
 def build_registry():
@@ -19,6 +20,7 @@ def build_registry():
     spec_q_journey.build(reg)
     spec_q_arcs.build(reg)
     spec_q_bosses.build(reg)
+    spec_q_blackcat.build(reg)       # last, so the order of the chapters before it stays
     return reg
 
 

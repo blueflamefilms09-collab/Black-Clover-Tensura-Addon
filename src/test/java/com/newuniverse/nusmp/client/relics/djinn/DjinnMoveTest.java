@@ -83,8 +83,8 @@ class DjinnMoveTest {
 
     @Test
     void theFistOfTheOwnViewLiesOnTheGrip() throws Exception {
-        for (String id : moves().keySet()) {
-            if (id.equals("marchosias")) continue;                                       // a claw: no fist is drawn
+        for (var dj : com.newuniverse.nusmp.relics.djinn.Djinn.values()) for (String id : new String[]{dj.id(), dj.id() + "_dark"}) {
+            if (id.startsWith("marchosias")) continue;                                   // a claw: no fist is drawn
             var fp = JsonParser.parseString(Files.readString(ASSETS.resolve("models/item/djinn_weapon_" + id + ".json"))).getAsJsonObject().getAsJsonObject("display").getAsJsonObject("firstperson_righthand");
             JsonArray r = fp.getAsJsonArray("rotation"), t = fp.getAsJsonArray("translation");
             var d = new GripMath.Display(r.get(0).getAsFloat(), r.get(1).getAsFloat(), r.get(2).getAsFloat(), t.get(0).getAsFloat(), t.get(1).getAsFloat(), t.get(2).getAsFloat(), fp.getAsJsonArray("scale").get(0).getAsFloat());
@@ -94,6 +94,7 @@ class DjinnMoveTest {
                 if (l.startsWith("gripxyz ")) grip = numbers(l);
                 if (l.startsWith("fpgrip ")) hold = numbers(l);
             }
+            assertNotNull(hold, id);
             float[] s = GripMath.shift(place, hold, GripMath.firstPersonTarget(d, false)), g = GripMath.cubePoint(place[0], place[1], place[2], place[3], place[4], grip[0], grip[1], grip[2]);
             float[] at = GripMath.camera(d, false, g[0] + s[0], g[1] + s[1], g[2] + s[2]);
             for (int i = 0; i < 3; i++) assertEquals(DjinnFirstPerson.GRIP[i], at[i], 0.03f, id);
