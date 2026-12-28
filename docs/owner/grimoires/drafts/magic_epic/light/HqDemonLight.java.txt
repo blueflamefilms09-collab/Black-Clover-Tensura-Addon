@@ -233,8 +233,8 @@ final class HqDark extends MagicArt {
         m.net(SOFT, false, 5);
         for (int s = -1; s <= 1; s += 2) { float a = mix(PI, s > 0 ? gap : TAU - gap, on); bar(m, cos(a) * 0.62f, 0.34f, sin(a) * 0.62f, cos(a) * 0.74f, -0.50f, sin(a) * 0.74f, 0.028f * (1 - end), true); }
         for (int i = 0; i < 8; i++) {                                                 // eight mirrors stand where a shot is turned round, their faces outward
-            float a = TAU * (i + 0.5f) / 8 + t * 0.010f, C = cos(a), S = sin(a), R = 3.5f * ease((t - 3) / 8), y = 0.06f * sin(t * 0.08f + i * 1.9f) - 0.15f, z = 0.62f * (1 - end) * on, tilt = 0.10f; if (z < 0.03f) continue; boolean face = (m.eye(0) - C * R) * C + (m.eye(2) - S * R) * S > 0;
-            mirror(m, C, S, R, HqPatry.own(m) ? y - 0.42f : y, z, tilt, face, t, i);
+            float a = TAU * (i + 0.5f) / 8 + t * (HqPatry.own(m) ? 0.035f : 0.010f), C = cos(a), S = sin(a), R = 3.5f * ease((t - 3) / 8), y = 0.06f * sin(t * 0.08f + i * 1.9f) - 0.15f, z = 0.62f * (1 - end) * on, tilt = 0.10f; if (z < 0.03f) continue; boolean face = (m.eye(0) - C * R) * C + (m.eye(2) - S * R) * S > 0;
+            mirror(m, C, S, R, HqPatry.own(m) ? y - 0.50f : y, HqPatry.own(m) ? z * 0.5f : z, tilt, face, t, i);
         }
         if (HqPatry.own(m)) for (int s = -1; s <= 1; s += 2) {                          // his own view: the torn front edges of the cloth hang into the lower corners
             int c = 9; for (int i = 0; i <= c; i++) { float f = i / (float) c, x = 1.15f, z = s * mix(1.02f, 0.40f, f) , y = mix(0.44f, 0.10f, f * f) * on - 0.5f * (1 - on) - 0.6f * end + 0.02f * sin(t * 0.12f + i * 0.9f), tooth = i % 2 == 0 ? 0.07f : -0.03f, fold = 0.5f + 0.5f * sin(i * 1.7f + t * 0.10f); m.node(x + 0.05f * fold, y - 0.75f, z * 1.25f, .5f, .5f, 0xFF0B0814); m.node(x + 0.03f * fold, y - 0.02f + tooth, z, .5f, .5f, blend(0xFF0B0814, 0xFFB9AEE6, 0.7f * fold * fold)); m.node(x, y - 0.018f + tooth, z, .5f, .5f, WHITE); m.node(x, y + 0.004f + tooth * 1.06f, z, .5f, .5f, WHITE); } m.net(SOFT, false, 4);

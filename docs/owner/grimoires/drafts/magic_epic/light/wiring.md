@@ -69,3 +69,14 @@ All 16 pages are in HqDark, drawn to the times in DemonLightArts / ElementBook /
 | photon_lance | bolt 1.6 blocks a tick, 24 ticks, hurts where it hits | `cast(1)` once with the whole reach (24 ticks), `burst(1)` at the hit, 20 ticks, p 1.3 | stop the lance at the hit: send `cast` the real length, or end it when the burst starts |
 | radiant_flare | nova radius 5 round the caster, hurts and blinds at 0 | `zone(2)` 24 ticks | nothing |
 Nothing here is a dome. Damage, cooldowns, reach and ticks stay as they are.
+
+## Basic Light pages, all six (`HqPlain.java`, replaces the table above for light_speed, photon_lance, radiant_flare)
+| page | server today (unchanged) | effect to call | needs |
+|---|---|---|---|
+| light_speed | teleport, hurts at 0 | `cast(0)` 8 ticks from the old to the new place, `burst(0)` 12 ticks at the arrival | line at eye height (or G = -0.97) |
+| photon_lance | bolt 1.6 blocks a tick, 24 ticks | `cast(1)` 24 ticks with the REAL distance to the hit (spike, splinters and scar behind the foe are drawn at its end), `burst(1)` 20 ticks at the hit | the bolt meets its target later than the cast: either send a second `cast` when it hits, or look the distance up at the start. If nothing is hit: length = reach |
+| radiant_flare | nova 5, hurts and blinds at 0 | `zone(2)` 24 ticks | nothing |
+| radiant_ward | ward 120 ticks | `burst(3)` 120 ticks, bound to the caster (moves along); `burst(3)` 14 ticks, p 0.6, where a blow lands, +x to the attacker (under 40 ticks = the struck picture) | the blow effect is new: at most one per 10 ticks. Is the mod's Dome.glass |
+| dawn_beam | line 18 blocks, hurts at 0 | `cast(4)` 18 ticks, `burst(4)` 16 ticks, p 0.9, per foe hurt (at most 6) | places of the foes. Six bursts cost about 620 faces each on top: draw the full one for the nearest two, the others with half the detail or not at all |
+| ultimate_light | wind-up 180, pulses 0/10/20 | `zone(5)` 180 ticks once, `burst(5)` 60 ticks, p 8 = radius 20 | one effect over the whole wind-up (today sent in pieces of at most 80), cut off when the cast breaks; hide the echo effects |
+Veil: in the caster's own view the mirrors are half as big, lower, and go round 3.5 times as fast.

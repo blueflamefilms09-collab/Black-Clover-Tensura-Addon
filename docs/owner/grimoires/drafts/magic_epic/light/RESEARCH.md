@@ -62,3 +62,6 @@ Not looked up again; their looks are ours, after the page texts of the mod (need
 
 ## Basic Light pages, first half
 No new search. light_speed follows the known idea of light magic (faster than sight; hence his own light arrives after him). photon_lance and radiant_flare are the mod's own pages without a model in the story; their looks are ours: a smooth lance with a hair of light behind it, and light splashing up like water. No swords, no hanging shards: those belong to Patry and Lumiere.
+
+## Basic Light pages, second half
+No new search. The common idea of the six: light behaves like water (splashes, frays, runs between the grass, climbs over the ward) and like a morning (Dawn Beam, Dawn of Judgment). All three are pages of the mod without a model in the story.

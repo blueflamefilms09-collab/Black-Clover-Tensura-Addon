@@ -70,3 +70,6 @@ Both hands stay on the grip until the throw. In the game both arms must aim at t
 - light_speed `palm`: he stands at the new place with the arm forward from tick 0. In the game better a short sprint lean of the body (10 degrees) for 4 ticks.
 - photon_lance `palm` (in the mod "thrust"): the arm shoots forward in 2.5 ticks.
 - radiant_flare `slam` (in the mod "slam"): both arms up at tick 0.5, down to the ground by tick 3, body bent, back upright by tick 20.
+
+## Basic Light pages, second half
+- radiant_ward `up`, dawn_beam `palm` (mod: "thrust"), ultimate_light `up` through the whole wind-up and the release.
