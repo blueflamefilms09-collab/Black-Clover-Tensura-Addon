@@ -391,7 +391,7 @@ final class SaiyanTechniques {
     // ================================================================== Meteor Combination
     static boolean meteor(ServerPlayer p, SaiyanState s, SaiyanManager.Run r, long now) {
         State t = r.tech;
-        if (t.meteorLeft > 0 || !open(p, s, true) || !s.ready("meteor", now)) return false;
+        if (t.meteorLeft > 0 || !open(p, s, !SaiyanMoves.grants(p, "meteor")) || !s.ready("meteor", now)) return false;
         LivingEntity target = lockFoe(p, SaiyanConfig.meteorRange());
         if (target == null) {
             SaiyanAbilities.say(p, "meteor_none");

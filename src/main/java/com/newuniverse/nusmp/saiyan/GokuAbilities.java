@@ -70,9 +70,9 @@ final class GokuAbilities {
     }
 
     // ================================================================== the gate every Goku technique shares
-    private static boolean open(ServerPlayer p, SaiyanState s) {
+    private static boolean open(ServerPlayer p, SaiyanState s, boolean granted) {
         if (!SaiyanConfig.gokuEnabled() || p.isSpectator()) return false;
-        if (!isGoku(s)) {
+        if (!isGoku(s) && !granted) {
             SaiyanAbilities.say(p, "goku_locked");
             return false;
         }
@@ -85,7 +85,7 @@ final class GokuAbilities {
 
     // ================================================================== Kamehameha
     static boolean kameStart(ServerPlayer p, SaiyanState s, SaiyanManager.Run r, long now) {
-        if (r.charging || !open(p, s) || !s.ready("kame", now)) return false;
+        if (r.charging || !open(p, s, SaiyanMoves.grants(p, "kame")) || !s.ready("kame", now)) return false;
         if (!SaiyanKi.canPay(p, SaiyanConfig.kameChargeCost())) {
             SaiyanAbilities.say(p, "no_ki");
             return false;
@@ -205,7 +205,7 @@ final class GokuAbilities {
 
     /** The combo key: each press is the next part if it comes inside the window and not too soon; Rock starts a new combo. */
     static boolean combo(ServerPlayer p, SaiyanState s, SaiyanManager.Run r, long now) {
-        if (!open(p, s)) return false;
+        if (!open(p, s, false)) return false;
         int stage = GokuRules.nextStage(r.comboStage, now, r.comboAt, SaiyanConfig.rspGap(), SaiyanConfig.rspWindow());
         if (stage == 0 || (stage == GokuRules.ROCK && !s.ready("combo", now))) return false;
         if (!SaiyanAbilities.pay(p, s, SaiyanConfig.rspStamina(), SaiyanConfig.rspCost())) {

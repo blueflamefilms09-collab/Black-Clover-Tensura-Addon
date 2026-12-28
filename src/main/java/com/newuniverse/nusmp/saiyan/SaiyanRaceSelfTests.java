@@ -86,6 +86,7 @@ public final class SaiyanRaceSelfTests {
             if (SaiyanTreeConfig.enabled() && SaiyanTreeConfig.get().carryOldStages) {          // an old world's Divine Saiyan logs in
                 SaiyanStore.of(p).raceStage = SaiyanRaceRules.DIVINE;
                 SaiyanRaceLink.onLogin(p);
+                if (SaiyanTreeConfig.get().moveSkills && (!SaiyanMoves.grants(p, "bind") || SaiyanMoves.grants(p, "dragon"))) return Result.fail("the tree step does not open exactly its own moves");
                 if (!SaiyanRaces.id("divine_saiyan").equals(SaiyanRaceLink.current(p)) || SaiyanStore.of(p).raceStage != SaiyanRaceRules.SAIYAN) return Result.fail("the old Divine stage was not carried to the tree");
             }
             SaiyanManager.setSaiyan(p, false);

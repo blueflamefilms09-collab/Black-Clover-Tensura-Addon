@@ -62,6 +62,13 @@ final class SaiyanRaceLink {
         return saiyan(race) ? SaiyanTree.forms(race.getPath()) : java.util.Set.of();
     }
 
+    /** The player's tree step while the tree's moves are on; null otherwise. */
+    static String moveStep(Player p) {
+        if (!enabled() || !SaiyanTreeConfig.enabled() || !SaiyanTreeConfig.get().moveSkills) return null;
+        ResourceLocation race = current(p);
+        return saiyan(race) ? race.getPath() : null;
+    }
+
     private static boolean saiyan(ResourceLocation race) { return race != null && SaiyanTree.isSaiyanRace(race.toString()); }
 
     /** {@link SaiyanManager#setSaiyan} changed the flag: the race follows. */

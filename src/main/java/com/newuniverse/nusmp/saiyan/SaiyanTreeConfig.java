@@ -24,6 +24,9 @@ public class SaiyanTreeConfig extends ManasConfig {
     @Comment("true = a player with an old race stage (Primal, Divine, Autonomous Martial God) moves to the matching tree step at login, and the old stages stop adding buffs. false = old stages as before.")
     public boolean carryOldStages = true;
 
+    @Comment("true = each step of the tree gives one skill you press (an existing Saiyan move, without its old training or Son Goku lock). false = the moves stay on the old keys and locks only.")
+    public boolean moveSkills = true;
+
     public Stats saiyan = new Stats(0);
     public Stats elite_saiyan = new Stats(1);
     public Stats super_saiyan_blood = new Stats(2);

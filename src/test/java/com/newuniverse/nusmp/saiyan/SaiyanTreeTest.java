@@ -40,6 +40,13 @@ class SaiyanTreeTest {
     }
 
     @Test
+    void everyStepHasOneMove() {
+        for (var n : SaiyanTree.ALL) assertTrue(SaiyanMoves.ALL.stream().filter(m -> m.step().equals(n.id())).count() == 1, n.id());
+        assertTrue(SaiyanMoves.ALL.size() == SaiyanTree.ALL.size() && SaiyanMoves.ALL.stream().map(SaiyanMoves.Move::id).distinct().count() == SaiyanMoves.ALL.size());
+        assertTrue(SaiyanMoves.opens("primal_king", "dragon") && SaiyanMoves.opens("primal_king", "kame") && !SaiyanMoves.opens("primal_king", "bind") && !SaiyanMoves.opens("saiyan", "kame"));
+    }
+
+    @Test
     void formsFollowTheBranch() {
         var ids = SaiyanForms.ALL.stream().map(SaiyanForms.Form::id).collect(java.util.stream.Collectors.toSet());
         for (var n : SaiyanTree.ALL) assertTrue(ids.containsAll(SaiyanTree.forms(n.id())), n.id());

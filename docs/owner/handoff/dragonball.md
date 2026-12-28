@@ -150,3 +150,7 @@ Done: tree, three ways in, race skills and icons, forms by step, the five new fo
 ## Slice 3f: old stages carried over
 CHANGED: at login a base Saiyan with an old stage moves to its step (Primal -> Super Saiyan Blood, Divine -> Divine Saiyan, Autonomous -> Ultra Instinct), once. On the tree the old stages stop rising and add no buffs; the Divine branch keeps god ki. Unlocked forms stay. `carryOldStages = false` restores the old stages. Admin: `/saiyan stage`, then log in again.
 Cost: one check per login. Not seen in a game.
+
+## Slice 3g: moves you press
+NEW: one intrinsic skill per tree step, each an existing move (`SaiyanMoves`; press and release go through the Ki key entry). Kamehameha, Meteor Rush, Dragon Fist and God Bind no longer need training or Son Goku on their step. Icons `tools/saiyan/gen_move_skill_icons.py`. `moveSkills = false` turns it off. Admin: `/saiyan tree set`, `/skilltest`.
+Cost: the moves' own limits (4-tick gap, their cooldowns). Not seen in a game.

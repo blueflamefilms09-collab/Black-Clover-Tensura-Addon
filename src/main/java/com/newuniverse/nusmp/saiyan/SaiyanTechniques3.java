@@ -98,7 +98,7 @@ final class SaiyanTechniques3 {
     static boolean dragon(ServerPlayer p, SaiyanState s, SaiyanManager.Run r, long now) {
         State t = r.tech3;
         if (t.dragonTarget != null || !open(p, s, false) || !s.ready("dragon", now)) return false;
-        if (!SaiyanTech3Rules.dragonUnlocked(s.trained(SaiyanTraining.Cat.MARTIAL), SaiyanConfig.dragonUnlock())) {
+        if (!SaiyanMoves.grants(p, "dragon") && !SaiyanTech3Rules.dragonUnlocked(s.trained(SaiyanTraining.Cat.MARTIAL), SaiyanConfig.dragonUnlock())) {
             SaiyanAbilities.say(p, "dragon_locked");
             return false;
         }
@@ -168,7 +168,7 @@ final class SaiyanTechniques3 {
     // ================================================================== God Bind
     static boolean bind(ServerPlayer p, SaiyanState s, SaiyanManager.Run r, long now) {
         State t = r.tech3;
-        if (!open(p, s, true) || !s.ready("bind", now)) return false;
+        if (!open(p, s, !SaiyanMoves.grants(p, "bind")) || !s.ready("bind", now)) return false;
         LivingEntity target = lockFoe(p, SaiyanConfig.bindRange());
         if (target == null) {
             SaiyanAbilities.say(p, "bind_none");

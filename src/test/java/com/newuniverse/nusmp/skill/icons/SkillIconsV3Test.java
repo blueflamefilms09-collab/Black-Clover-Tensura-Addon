@@ -54,6 +54,8 @@ class SkillIconsV3Test {
             "cat_instinct", "cat_reflex", "shadow_prowl", "tiger_instinct", "predators_mark", "storm_charge", "celestial_instinct", "celestial_roar", "sovereigns_domain",
             // the race skills of the Saiyan tree, painted and animated by tools/saiyan/gen_race_skill_icons.py
             "fighting_spirit", "battle_hunger", "rising_rage", "ape_hide", "kings_blow", "endless_power", "no_limit", "god_ki", "body_moves_alone", "pride_of_destruction", "guarded_heart", "untapped_reserve", "beast_awakening",
+            // the Saiyan tree's moves, painted and animated by tools/saiyan/gen_move_skill_icons.py
+            "saiyan_ki_blast", "saiyan_ki_barrage", "saiyan_kamehameha", "saiyan_meteor_rush", "saiyan_dragon_fist", "saiyan_breaker", "saiyan_ki_sphere", "saiyan_god_bind", "saiyan_vanish", "saiyan_counter", "saiyan_ki_barrier", "saiyan_rush", "saiyan_ki_wave",
             // One For All: the owner's own icons (docs/owner/mha/one_for_all/pictures/approved/icons)
             "one_for_all", "one_for_all_plus_ultra", "last_embers",
             // Half-Cold Half-Hot: the owner's approved icons (docs/owner/mha/half_cold_half_hot)

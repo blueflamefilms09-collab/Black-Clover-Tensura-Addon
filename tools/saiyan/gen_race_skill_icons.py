@@ -319,10 +319,10 @@ def frame(fn, f):
     im, lights, edge = fn(f)
     return done(im, shine(im, lights, .3), edge)
 
-if __name__ == "__main__":
-    out = sys.argv[1]; os.makedirs(os.path.join(out, "extra"), exist_ok=True)
+def write(fns, argv):
+    out = argv[1]; os.makedirs(os.path.join(out, "extra"), exist_ok=True)
     stills = []
-    for fn in ALL:
+    for fn in fns:
         frames = [frame(fn, f) for f in range(N)]
         strip = Image.new("RGBA", (32, 32 * N))
         for i, im in enumerate(frames): strip.paste(im, (0, 32 * i))
@@ -330,7 +330,10 @@ if __name__ == "__main__":
         still.save(os.path.join(out, fn.__name__ + ".png"), optimize=True)
         strip.save(os.path.join(out, "extra", fn.__name__ + "_anim.png"), optimize=True)
         open(os.path.join(out, "extra", fn.__name__ + "_anim.png.mcmeta"), "w").write('{\n  "animation": {\n    "frametime": 3,\n    "interpolate": false\n  }\n}\n')
-    if "--sheet" in sys.argv:
+    if "--sheet" in argv:
         s = Image.new("RGB", (5 * 200, 3 * 200), (34, 36, 44))
         for i, im in enumerate(stills): s.paste(im.convert("RGB").resize((192, 192), Image.NEAREST), (i % 5 * 200 + 4, i // 5 * 200 + 4))
-        s.save(sys.argv[sys.argv.index("--sheet") + 1])
+        s.save(argv[argv.index("--sheet") + 1])
+
+if __name__ == "__main__":
+    write(ALL, sys.argv)
