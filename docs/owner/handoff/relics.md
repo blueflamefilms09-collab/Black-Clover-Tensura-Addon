@@ -211,3 +211,5 @@
 - **CHANGED:** arm straps only on Bastion Aegis, Hero's Shield, Hylian Hero's Shield and Magebane (`ShieldStraps.wornBy`). The Legendary Shield's other forms keep theirs; Classic Looks draws straps as before.
 - **Seen in the game** (first push, before the backs): `docs/owner/art/relics_hammers/shields_game.jpg`, all 13 sit right.
 - **Not ours:** the server smoke test fails `selftest-puzzle.ice_path` (also on `claude/lane-grimoires`, runs 52221012688 and 52221849137).
+- **Backs seen in the game:** `docs/owner/art/relics_hammers/shields_game_backs.jpg` (run 52223562927). Server test 52223562972: every shield self-test passes, only `puzzle.ice_path` fails.
+- **Looks weak:** Celestial Support barely shows in first person (its wide wings make the fit small). Fix offered to the owner: narrower wings.
