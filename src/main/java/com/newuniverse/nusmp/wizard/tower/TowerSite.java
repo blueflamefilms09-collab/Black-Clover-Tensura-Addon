@@ -76,7 +76,9 @@ public final class TowerSite {
     }
 
     /** Does the tower refuse this block change? Server side; off with {@code tower.unbreakable}, while an admin edits, and for the mod's own building. */
-    public static boolean refuses(Level level, BlockPos pos) {
+    public static boolean refuses(Level level, BlockPos pos) { return refusesHere(level, pos) || com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceSite.refuses(level, pos); }        // 7.73.0: the dungeon's entrance is held in the same way
+
+    static boolean refusesHere(Level level, BlockPos pos) {
         return standing.length > 0 && !level.isClientSide() && holds(level, pos) && !editing && MultiverseConfig.get(MultiverseConfig.TOWER_UNBREAKABLE) && !DungeonGuard.inInternal();
     }
 

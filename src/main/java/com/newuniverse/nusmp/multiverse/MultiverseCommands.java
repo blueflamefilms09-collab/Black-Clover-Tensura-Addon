@@ -390,6 +390,7 @@ public final class MultiverseCommands {
         var dungeonNode = Commands.literal("dungeon");                                                       // 1.58.0: all that is left of /multiverse dungeon ... is the Treasury relics (they keep their word)
         com.newuniverse.nusmp.dungeon.nexus.relic.RelicCommand.addTo(dungeonNode);                           // /multiverse dungeon relic give | attune | release | status
         root.then(dungeonNode);
+        root.then(com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceCommands.node());                      // 7.73.0: the way into the dungeon
         root.then(com.newuniverse.nusmp.wizard.tower.GreatTowerCommands.node());                               // 7.26.0: the great tower
         root.then(Commands.literal("wizard").requires(MultiverseCommands::admin)                              // 1.6.0: the Tower Wizard
                 .then(Commands.literal("summon").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {

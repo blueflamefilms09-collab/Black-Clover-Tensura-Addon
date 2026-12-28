@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.73.0: a real entrance to the dungeon
+
+### Dungeon
+- **NEW:** the dungeon's entrance is a landmark you see from afar: eight black claws bend over a stone plaza (two are broken), a broken crown floats above, and a stairway winds 34 blocks down to one great round gate that turns in the floor. A pillar of violet light stands over it.
+- **REPLACED:** it takes the place of the old Gateway ruin, in land nobody has explored yet. A ruin that stands in your world stays and keeps working. `newEntrance = false` (`labyrinth` server settings) makes new worlds use the old ruin again.
+- **NEW:** nobody can break it, build in it or block its gate, no monsters appear in it, and a fall into it does not hurt. Whoever comes home through it stands beside the gate.
+- **NEW:** advancement "The Ground Has Claws."
+- **ADMIN:** `/multiverse entrance jump`, `place confirm` (puts it into an old world), `edit on|off`, `forget`.
+
 ## 7.72.0: new dungeon monsters, ten more block-built Djinns, Keel's own moves, a new recipe for the Sage-Forge Hammer
 
 ### Dungeon

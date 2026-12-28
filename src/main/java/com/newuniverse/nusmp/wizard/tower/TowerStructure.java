@@ -44,7 +44,7 @@ public final class TowerStructure extends Structure {
 
     /** Does the great tower stand in this chunk, or right beside it? For the small features of the land, which would be built into its hall. */
     public static boolean isNear(WorldGenLevel level, BlockPos pos) {
-        for (Structure s : level.getChunk(pos).getAllReferences().keySet()) if (s instanceof TowerStructure) return true;
+        for (Structure s : level.getChunk(pos).getAllReferences().keySet()) if (s instanceof TowerStructure || s instanceof com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceStructure) return true;
         return false;
     }
 

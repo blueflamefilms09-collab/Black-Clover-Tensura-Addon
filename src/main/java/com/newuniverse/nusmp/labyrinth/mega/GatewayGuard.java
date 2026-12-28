@@ -33,7 +33,8 @@ public final class GatewayGuard {
     public static boolean holds(Level level, BlockPos pos) {
         if (!(level instanceof ServerLevel server) || Labyrinth.in(level)) return false;
         if (!LabyrinthConfig.get(LabyrinthConfig.GATEWAY_UNBREAKABLE)) return false;
-        return server.structureManager().getStructureWithPieceAt(pos, Labyrinth.MEGA_GATEWAY_TAG).isValid();
+        var start = server.structureManager().getStructureWithPieceAt(pos, Labyrinth.MEGA_GATEWAY_TAG);
+        return start.isValid() && !(start.getPieces().get(0) instanceof com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceStructure.Piece);        // 7.73.0: the new entrance is held by EntranceSite, to its own shape
     }
 
     /** May this player edit the ruin? Only a builder: creative mode and operator rights together. */
