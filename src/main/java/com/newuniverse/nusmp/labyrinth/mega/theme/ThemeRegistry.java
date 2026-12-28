@@ -34,6 +34,7 @@ public final class ThemeRegistry {
 
     public static void init(IEventBus modBus) {
         PROCESSORS.register(modBus);
+        modBus.addListener(ThemeMist::register);
         CrucibleRegistry.installHooks();
         MegaDungeon.setThemeOverride(NextTheme.HOOK);
         ThemeSelfTests.register();

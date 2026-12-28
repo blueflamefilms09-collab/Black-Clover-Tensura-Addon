@@ -370,3 +370,20 @@ sound id (checked against the API dump, not played); the Tensura entity ids of t
 `healthScale` values are first guesses); the balance of the catastrophes (damage, flood level, spirit health); whether the sculk, moss, snow and copper blocks of the themes look good together; the light of the
 vault templates (a model of vanilla's rule, not the game's); that the generator places the vault with the pedestal markers where the sector's `pedestals` list expects them; the previews are scratch renders from
 a keyword colour table, not the game's textures.
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+## 16. The dress of a theme (7.80.0)
+
+Every theme file has a `"dress"` object (`ThemeDress`): stone families that replace the plain ones, the dye colour of cloth and glass, the lamp block, growth in the walls (`vein`) and floor (`ground`) with their share, heaps at the
+foot of the walls, what hangs from the roof (rope, tip, longest, share), the mist colour and the wall sign (`crest`: rows of `#` body and `o` glow, at most 15 x 12). A broken dress is logged and left off.
+
+`RegionThemeProcessor.finalizeProcessing` hands the room's block list to `ThemeDresser` once, when the room is placed. Rules: only the theme's own wall stone and empty cells the doors lead to; never a chest, mechanism or light; 5 blocks
+round doors and 3 round markers free; a heap only where 3 blocks stay free beside it; hangings and signs from row 16 up; the 7 x 7 cut runs afterwards. A sign needs a wall stretch that holds four fifths of it, so about half of the room types have one.
+Never used: blocks that burn, slip, web, fall, power something or are worth money on the ground.
+
+**Settings:** SERVER `theme.clearThemes`, CLIENT `dungeonThemeMist`. **Admin:** `/multiverse mega look <theme>` (replaces 27 x 48 x 27 blocks round you), `look off` clears its mist. **Self-test:** `theme.dress`. **Pictures:** `tools/labyrinth/theme_dress.py <folder> [theme ...]`, in the game `[clientshot] [shot-themes]`.
+
+**Worst case:** nothing per tick for the rooms; one pass over at most 250,000 cells per room while it is placed (measured 8 to 21 ms for the largest hall of 58,320 cells, once); one packet of 4 bytes per player when the theme changes, checked every 2 seconds; the mist changes two fog numbers per frame and draws nothing.
+
+**Known:** gravity keeps its plain deepslate and only gains the dress; `cell_block_a` gets none (the search starts inside a wall); with shaders the mist may not show.

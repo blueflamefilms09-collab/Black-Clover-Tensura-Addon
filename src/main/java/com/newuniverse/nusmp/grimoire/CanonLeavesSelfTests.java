@@ -20,6 +20,7 @@ public final class CanonLeavesSelfTests {
         SelfTests.register("canon.luck", s -> luck());
         SelfTests.register("canon.price", s -> price());
         SelfTests.register("canon.mastery", s -> mastery());
+        SelfTests.register("canon.despair", s -> despair());
         CanonLeaves.register(bus);
     }
 
@@ -30,6 +31,13 @@ public final class CanonLeavesSelfTests {
             if (GrimoireMeaning.modOnly(c)) { modOnly++; if (!c.isLegendary() || !GrimoireMeaning.text(c).startsWith("Mod-only")) return Result.fail(c + " is marked wrong"); }
         }
         return modOnly == 2 ? Result.ok(GrimoireCover.values().length + " covers have a meaning, 2 are mod-only") : Result.fail(modOnly + " mod-only covers");
+    }
+
+    private static Result despair() {
+        boolean anime = LeafRules.likeTheAnime();
+        if (com.newuniverse.nusmp.devil.dual.ConfigCondition.value("grimoire.leavesCanBeBought") == anime) return Result.fail("the Sigil of Ascension recipe does not follow the setting");
+        double c = LeafRules.despairChance();
+        return c >= 0 && c <= 1 ? Result.ok("leavesLikeTheAnime=" + anime + ", despair chance " + c) : Result.fail("despair chance " + c);
     }
 
     private static Result ceremony() {

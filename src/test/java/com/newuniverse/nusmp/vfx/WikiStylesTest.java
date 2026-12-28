@@ -145,6 +145,7 @@ class WikiStylesTest {
         assertEquals(27, inBooks.size());
         Set<String> live = tableNames();
         live.removeIf(com.newuniverse.nusmp.core.magic.profile.MagicKeys::isRemoved);     // their rows stay, so the looks of the others do not move
+        inBooks.removeIf(com.newuniverse.nusmp.core.magic.profile.MagicKeys::isRemoved);   // Memory keeps its book code (MagicKeys.KEPT_CODE)
         assertEquals(new HashSet<>(inBooks), live);
         // and the colour switch has an entry for each
         for (String n : inBooks) assertTrue(src.contains("case " + n + " -> 0xFF"), "palette of " + n);

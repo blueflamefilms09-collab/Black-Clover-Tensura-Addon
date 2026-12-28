@@ -236,7 +236,7 @@ public final class Wave71 {
         // ---------------------------------------------------------------- Staff of the Magi (God, Dungeons and Dragons)
         out.accept(RelicDef.of("staff_of_the_magi", "Staff of the Magi", Grade.GOD, RelicSlot.MAIN_HAND).attune().vessel().model3d()
                 .look(Look.STAFF).palette(0x5A3A8A, 0xE8D080, 0xB88AFF)
-                .desc("The master staff of a great mage: a twisted violet shaft bound in gold, topped with a floating crystal. Magic bends to it and, struck at it, turns back. 20% more damage on every blow. Use: Retributive Strike, Spell Turning and Arcane Tempest.")
+                .desc("The master staff of a great mage: shaped like Aladdin's: slim wood, a rope twist under two small wings and a round head. Magic bends to it and, struck at it, turns back. 20% more damage on every blow. Use: Retributive Strike, Spell Turning and Arcane Tempest.")
                 .passive(Passive.flag("w71_staff_of_the_magi"))
                 .passive(Passive.attr("tensura:max_magicule", 0.25, Operation.ADD_MULTIPLIED_TOTAL))
                 .passive(Passive.attr("minecraft:generic.luck", 2.0, Operation.ADD_VALUE))

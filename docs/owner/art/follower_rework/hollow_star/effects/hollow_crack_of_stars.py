@@ -1,0 +1,5 @@
+"""Crack of Stars (Ultimate, line, 64 ticks, lands at 22): she drives the light into the ground, then lifts, and the lane opens before her. The magic is HollowBMoves.crack"""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hollowb_lib import *
+DURATION = 64
+pose, turns = move(64, (4, smooth, dict(arm_r=(112, 8, 0), arm_l=(84, 20, 0), head=(-6, 0, 0), body=(-4, 0, 0))), (8, snap, dict(arm_r=(64, 2, 0), arm_l=(34, 8, 0), head=(14, 0, 0), body=(12, 0, 0), leg_l=(14, 0, 0), leg_r=(-14, 0, 0), root=(-.04,))), (13, smooth, dict(arm_r=(66, 2, 0), arm_l=(36, 10, 0), head=(12, 0, 0), body=(12, 0, 0), leg_l=(14, 0, 0), leg_r=(-14, 0, 0), root=(-.04,))), (22, smooth, dict(arm_r=(148, 16, 0), arm_l=(146, 26, 0), head=(-10, 0, 0), body=(-6, 0, 0), leg_l=(8, 0, 0), leg_r=(-8, 0, 0), root=(0,))), (44, smooth, dict(arm_r=(140, 18, 0), arm_l=(136, 28, 0), head=(-6, 0, 0), body=(-4, 0, 0))), (54, smooth, dict(arm_r=(72, 8, 0), arm_l=(40, 14, 0), head=(6, 0, 0), body=(3, 0, 0))))

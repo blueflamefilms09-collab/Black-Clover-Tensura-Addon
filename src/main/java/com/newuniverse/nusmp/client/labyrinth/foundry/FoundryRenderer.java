@@ -160,7 +160,7 @@ public class FoundryRenderer extends ZogratisRenderer<FoundryMobEntity> {
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-facing));
         pose.scale(en.size(), en.size(), en.size());
-        paint(pose, buffers, spec, clock.clip, clock.seconds, light, bodyRgb(e), fade, glow);
+        paint(pose, buffers, spec, clock.clip, clock.seconds, light, bodyRgb(e), "swallower_slime".equals(id) ? Math.min(fade, 0.99f) : fade, glow);      // below 0.995 the body is drawn see-through: its last victims show
         pose.popPose();
         super.render(e, yaw, partial, pose, buffers, light);                                       // the name tag of a custom-named mob
     }

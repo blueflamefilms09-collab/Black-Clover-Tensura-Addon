@@ -55,5 +55,28 @@
     "pitch": 0.7,
     "every": 5
   },
-  "danger": 1.2
+  "danger": 1.2,
+  "dress": {
+    "families": {},
+    "cloth": "brown",
+    "glass": "brown",
+    "lamp": "minecraft:shroomlight",
+    "vein": ["minecraft:brown_mushroom_block", 0.26],
+    "ground": ["minecraft:mycelium", 0.42],
+    "heap": ["minecraft:mushroom_stem", "minecraft:red_mushroom_block", 0.36],
+    "hang": ["minecraft:mushroom_stem", "minecraft:shroomlight", 8, 0.08],
+    "mist": "#4A2A58",
+    "crest": {"body": "minecraft:red_concrete", "glow": "minecraft:shroomlight", "rows": [
+      "....#####....",
+      "..###o#####..",
+      ".#####..##o#.",
+      "####o########",
+      "#############",
+      "....#####....",
+      ".....###.....",
+      ".....###.....",
+      ".....###.....",
+      "....#####...."
+    ]}
+  }
 }

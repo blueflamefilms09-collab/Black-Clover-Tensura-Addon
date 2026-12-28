@@ -7,7 +7,7 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
 import static com.newuniverse.nusmp.vfx.client.flow.FlowWet.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
-/** World Tree Magic, Vangeance's: ancient wood with green light that runs in it, roots that hold and drink, and branches that close over the place like the roof of a hall. */
+/** World Tree Magic, Vangeance's: ancient wood with green light that runs in it, roots that hold and drink, and whole trees that come up out of the ground log by log, built of the same cubes as the world they stand in. */
 final class WorldTreeFlow implements FlowTrio {
     private static final int BARKD = 0xFF3A2413, BARK = 0xFFB08858, SAP = 0xFF3CE08A, PALE = 0xFFE4FFE8, LEAFD = 0xFF0E7A44, LEAF = 0xFF8CF5A0, GOLD = 0xFFF2FF9C;
 
@@ -32,34 +32,51 @@ final class WorldTreeFlow implements FlowTrio {
         if (h < 0.12f) { point3(m, x - 0.15f * p, 0, 0, 0.85f * p * smooth(go * 5), 0, 0, 0.17f * p, 0.10f * p, 0.28f, 1, 6, t * 0.5f, BARKD, BARK, 1); m.halo(x + 0.35f * p, 0, 0, 0.2f * p, 0.7f * p, alpha(SAP, 0.55f)); m.streak(SOFT, false, x + 0.6f * p, 0, 0, -1.5f * p, 0, 0, 0.12f * p, alpha(SAP, 0), alpha(PALE, 0.7f)); }
         if (h <= 0) return; float w = ease(h * 3); m.light(L, 0, 0, 1.0f * p, SAP, clamp(1 - h * 5)); sparks(m, L, 0, 0, 1.5f * p, h * 1.8f, 12, 4, PALE, SAP);
         for (int k = 0; k < 3; k++) { int c = m.some(17, 8); for (int i = 0; i < c; i++) { float f = i / (c - 1f) * w, a = k * TAU / 3 + f * 5.0f, q = p * (0.80f - 0.12f * f); X[i] = L + cos(a) * q; Y[i] = foot + p * (0.05f + 1.75f * f) * (1 - 0.5f * gone); Z[i] = sin(a) * q; W[i] = p * (0.105f - 0.07f * i / (c - 1f)) * (1 - gone) * smooth(w * 4); } wood(m, c, 6, 0.8f * (1 - gone), t); }
-        float b = ease((h - 0.20f) * 3) * (1 - gone); for (int k = 0; k < 6; k++) { float a = k * TAU / 6 + 0.3f, c = cos(a), d = sin(a); tuft(m, L + c * 0.52f * p, foot + 1.98f * p, d * 0.52f * p, c * 0.6f, 1, d * 0.6f, 0.46f * p * b, m.some(9, 4), k, 0.9f); }
+        float b = ease((h - 0.20f) * 3) * (1 - gone); for (int k = 0; k < 6; k++) { float a = k * TAU / 6 + 0.3f, c = cos(a), d = sin(a); tuft(m, L + c * 0.58f * p, foot + 1.80f * p, d * 0.58f * p, c * 0.6f, 1, d * 0.6f, 0.46f * p * b, m.some(9, 4), k, 0.9f); }
         if (h > 0.15f) for (int i = 0; i < 9; i++) { float f = clamp((h - 0.15f - 0.05f * i) * 2.0f); if (f <= 0 || f >= 1) continue; float at = L * (1 - f); m.halo(at, 0.32f * p * sin(f * 9 + i) - 0.2f * p * sin(PI * f), 0.32f * p * cos(f * 9 + i), 0, 0.34f * p, alpha(SAP, 0.8f)); m.sprite(SPARK, false, at, 0.32f * p * sin(f * 9 + i) - 0.2f * p * sin(PI * f), 0.32f * p * cos(f * 9 + i), 0.24f * p, t * 0.2f, PALE); }
     }
 
-    /** World Tree Awakening: trunks rise round the place, lean in and grow together overhead to one roof of leaves; their roots run over the ground, light climbs in the wood and falls again from the crown. */
-    @Override public void zone(MagicMesh m, float t, float dur, float r) {
-        float over = clamp((t - dur + 10) / 10), left = 1 - smooth(over), s = 0.42f + 0.15f * r, high = 1.55f * s + 0.38f * r; if (left < 0.03f) return; int k = r < 1.6f ? 4 : r < 5 ? 6 : 7; float spin = 0.35f;
-        for (int j = 0; j < k; j++) {
-            float a0 = j * TAU / k + spin, g = ease((t - 0.8f * j) / 14) * left; if (g < 0.04f) continue; int n = m.some(13, 6); float sway = 0.03f * sin(t * 0.07f + j);
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f) * g, a = a0 + 0.85f * f * f + sway * f + 0.05f * sin(f * 11 + j), q = r * (0.97f - 0.78f * f * f * f - 0.05f * sin(f * 8 + j)); X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = high * (float) Math.pow(sin(f * PI / 2), 0.9) - 0.05f; W[i] = s * (0.185f * (1 - 0.72f * f) + 0.13f * (float) Math.exp(-f * 14)) * smooth(g * 3) * (i == n - 1 ? 0.3f : 1); } wood(m, n, 6, 0.75f * left, t);
-            for (int b = 0, z = m.some(3, 2); b < z; b++) { float f = 0.42f + 0.17f * b; if (g < f) continue; float grow = smooth((g - f) * 5) * left, a = a0 + 0.85f * f * f + sway * f, q = r * (0.97f - 0.78f * f * f * f), side = b % 2 == 0 ? 1 : -1, bx = cos(a) * q, bz = sin(a) * q, by = high * (float) Math.pow(sin(f * PI / 2), 0.9), len = s * (0.95f - 0.12f * b) * grow; int c = 4; for (int i = 0; i < c; i++) { float e = i / (c - 1f), w = a + side * e * len / Math.max(0.4f, q) * 0.9f; X[i] = cos(w) * q; Z[i] = sin(w) * q; Y[i] = by + 0.45f * len * smooth(e); W[i] = s * 0.075f * (1 - 0.7f * e); } wood(m, c, 4, 0, t); tuft(m, X[3], Y[3], Z[3], X[3] * 0.12f, 1, Z[3] * 0.12f, 0.48f * s * grow, m.some(9, 3), j * 3 + b, 0.7f); tuft(m, bx, by + 0.12f * s, bz, bx * 0.1f, 1, bz * 0.1f, 0.40f * s * grow, m.some(5, 0), j * 3 + b + 20, 0.5f); }
-            for (int b = m.some(100, 0) < 30 ? 0 : -1; b <= 1; b++) { int c = m.some(7, 4); for (int i = 0; i < c; i++) { float e = i / (c - 1f) * g, w = a0 + b * 0.55f * e + 0.16f * sin(e * 7 + j + b), q = r * (b == 0 ? 0.97f - 0.62f * e : 0.97f - 0.22f * e); X[i] = cos(w) * q; Z[i] = sin(w) * q; Y[i] = s * (0.06f + 0.10f * Math.abs(sin(e * 8 + b)) * (1 - e)); W[i] = s * 0.10f * (1 - 0.85f * i / (c - 1f)) * smooth(g * 4); } wood(m, c, 4, b == 0 ? 0.7f * left : 0, t); }
+    /** One block that jumps into its place: {@code g} 0..1. {@code kind} 0 log, 1 leaves, 2 root with green light in it. */
+    private static void cube(MagicMesh m, float x, float y, float z, float half, float g, int kind, int salt, float lit) {
+        if (g < 0.04f) return; float s = half * ease(g * 1.2f) * (g < 0.8f ? 1 : 1 + 0.12f * sin(PI * (g - 0.8f) / 0.2f)), k = 0.88f + 0.24f * rnd(salt, 5); int dark = kind == 1 ? LEAFD : BARKD, light = kind == 1 ? blend(LEAF, 0xFF4CC070, rnd(salt, 6)) : BARK;
+        light = blend(0xFF000000, light, Math.min(1, k)); if (lit > 0.02f) { light = blend(light, kind == 1 ? GOLD : 0xFF7CFFB4, 0.85f * lit); dark = blend(dark, SAP, 0.85f * lit); }
+        for (int f = 0; f < 6; f++) {
+            int o = f / 2; float d = f % 2 == 0 ? 1 : -1, nx = o == 0 ? d : 0, ny = o == 1 ? d : 0, nz = o == 2 ? d : 0; if (f == 3 && y - s < 0.05f || nx * (m.eye(0) - x) + ny * (m.eye(1) - y) + nz * (m.eye(2) - z) < s) continue; int c = shade(dark, light, nx, ny, nz); boolean plain = m.some(100, 0) < 60;
+            // bark: three strips with the grain; leaves: four patches, every one another green, one of them a gap
+            int w = plain ? 1 : kind == 1 ? 2 : 3, h = plain || kind != 1 ? 1 : 2, gap = (int) (rnd(salt, f + 9) * 5); for (int i = 0; i < w; i++) for (int j = 0; j < h; j++) {
+                float a0 = -1 + 2f * i / w, a1 = a0 + 2f / w, b0 = -1 + 2f * j / h, b1 = b0 + 2f / h; int q = plain ? c : kind == 1 ? i * 2 + j == gap ? blend(c, LEAFD, 0.75f) : blend(c, 0xFFE8FFC0, 0.22f * rnd(salt + i * 2 + j, f + 7)) : blend(c, i == 1 ? 0xFF000000 : 0xFFFFFFFF, i == 1 ? 0.16f : 0.05f);
+                for (int e = 0; e < 4; e++) { float u = (e % 2 == 0 ? a0 : a1) * s, v = (e < 2 ? b0 : b1) * s; m.node(x + nx * s + (o == 0 ? 0 : u), y + ny * s + (o == 1 ? 0 : v), z + nz * s + (o == 0 ? u : o == 1 ? v : 0), 0.4f, 0.4f, q); } m.net(MOON, false, 2);
+            }
         }
-        float crown = ease((t - 11) / 9) * left; for (int j = 0, c = m.some(7, 3); j < c; j++) { float a = j * 2.4f, q = j == 0 ? 0 : r * 0.24f; tuft(m, cos(a) * q, high * 0.985f, sin(a) * q, cos(a) * 0.4f, 1, sin(a) * 0.4f, 0.60f * s * crown, m.some(12, 5), j + 50, 1); }
-        if (crown > 0.05f) { m.halo(0, high, 0, 0.4f * s, 1.5f * s * crown, alpha(SAP, 0.5f * crown)); motes(m, 0, 0.05f, 0, 0.85f * r, 0.9f * high, 26, -t, left); float e = frac((t - 12) / 20); ripple(m, 0, 0.08f * s, 0, 0, 1, 0, 0.92f * r, e * 1.25f, alpha(SAP, left)); }
-        for (int i = 0, c = m.some(14, 4); i < c; i++) { float f = frac(t / 44 + rnd(i, 1)), a = i * 2.4f + 2 * f, q = r * (0.2f + 0.65f * rnd(i, 2)) + 0.2f * s * sin(f * 12 + i), g = crown * smooth(sin(PI * f) * 4), b = t * 0.16f + i; leaf(m, cos(a) * q, high * (1 - f), sin(a) * q, cos(b), -0.35f, sin(b), -sin(b), 0.5f * sin(t * 0.2f + i), cos(b), 0.20f * s * g, 0.8f); }
+    }
+    /** A tree of blocks {@code c} wide, {@code high} logs tall, with a crown {@code wide} blocks out; {@code g} 0..1 grown, from below to above. */
+    private static void tree(MagicMesh m, float x, float foot, float z, float c, int high, float wide, float g, float t, int salt, float drink) {
+        if (g < 0.02f) return; float half = c / 2, all = high + wide * 1.6f, now = g * (all + 2);
+        for (int i = 0; i < high; i++) { float pulse = clamp(1 - Math.abs(frac(t / 24) * (high + 4) - i) * 0.6f) * drink; cube(m, x, foot + c * i + half, z, half * 0.98f, clamp(now - i), 0, salt + i, pulse); }
+        for (int k = 0; k < 4; k++) { float a = k * TAU / 4, dx = Math.round(cos(a)), dz = Math.round(sin(a)); cube(m, x + dx * c, foot + half * 0.9f, z + dz * c, half * 0.9f, clamp(now - 0.6f), 0, salt + 40 + k, 0); if (high > 5) { cube(m, x + dx * c, foot + c * 1.5f, z + dz * c, half * 0.62f, clamp(now - 1.5f), 0, salt + 44 + k, 0); cube(m, x + dx * c, foot + c * (high - 1.6f), z + dz * c, half * 0.70f, clamp(now - high + 1), 0, salt + 48 + k, 0); } }     // feet and boughs
+        int w = (int) Math.ceil(wide); boolean few = m.some(100, 0) < 60; for (int iy = -1; iy <= w; iy++) for (int ix = -w; ix <= w; ix++) for (int iz = -w; iz <= w; iz++) {
+            float d = (float) Math.sqrt(ix * ix + iz * iz + iy * iy * 1.9f), edge = wide - 0.35f * rnd(ix * 7 + iz * 13 + iy * 31 + 200, salt); if (d > edge || d < edge - 1.15f) continue; if (few && (ix + iy + iz & 1) == 0) continue; int id = ix * 7 + iz * 13 + iy * 31 + 300;
+            cube(m, x + ix * c, foot + c * (high + iy) + half + 0.03f * c * sin(t * 0.12f + ix + iz), z + iz * c, half * (few ? 1.25f : 0.98f), clamp(now - high - iy * 0.8f - d * 0.4f), 1, id, 0.45f * clamp(sin(t * 0.10f + ix * 0.9f + iz * 1.3f + iy) - 0.55f)); }
+    }
+    /** A root of blocks that runs out over the ground from the middle and dips in and out of it. */
+    private static void root(MagicMesh m, float a, float from, float to, float foot, float c, float g, float t, int salt) {
+        float x = cos(a) * from, z = sin(a) * from, q = from; int i = 0; while (q < to && i < 18) { float f = (q - from) / (to - from), s = c * (0.46f - 0.20f * f), y = foot + c * (0.20f + 0.42f * Math.abs(sin(i * 1.25f + salt))), b = a + 0.32f * sin(i * 0.9f + salt * 2); cube(m, cos(b) * q, y, sin(b) * q, s, clamp(g * 16 - i), 2, salt * 17 + i, clamp(1 - Math.abs(frac(t / 20 + salt * 0.13f) * 14 - (13 - i)) * 0.45f)); q += c * (0.66f - 0.24f * f); i++; }
     }
 
-    /** Dracaena Formation: roots as thick as a man break out of the ground in a ring, rear up and strike outward, their tips burst into leaf, and green light goes over the ground. */
+    /** World Tree Awakening: roots of blocks run out over the ground to the rim, a great tree goes up in the middle log by log and spreads its crown over the place, and green light climbs in the wood; at the end it goes back into the earth. */
+    @Override public void zone(MagicMesh m, float t, float dur, float r) {
+        float end = clamp((t - dur + 12) / 12), g = clamp(t / 22) * (1 - end); if (g <= 0) return; float c = 0.32f + 0.105f * r; int high = 5;
+        tree(m, 0, 0, 0, c, high, 3.4f, g, t, 3, 1);
+        for (int k = 0, n = m.some(8, 5); k < n; k++) root(m, k * TAU / n + 0.3f, 1.4f * c, r * 0.98f, 0, c, clamp(t / 16) * (1 - end), t, k + 1);
+        motes(m, 0, 0.1f, 0, 0.9f * r, 1.5f + 0.7f * r, 26, t, g); for (int i = 0, n = m.some(26, 8); i < n && g > 0.8f; i++) { float f = frac(rnd(i, 1) + t * 0.014f), a = i * 2.4f + 2 * f, q = r * 0.8f * (float) Math.sqrt(rnd(i, 2)), b = t * 0.2f + i; leaf(m, cos(a) * q, (high + 0.5f) * c * (1 - f), sin(a) * q, cos(b), 0.5f * sin(b * 0.7f), sin(b), -sin(b), 0.4f, cos(b), 0.42f * c * smooth(f * 8) * (1 - smooth((f - 0.9f) / 0.1f)), rnd(i, 3)); }
+    }
+
+    /** Magic Tree Descent: the ground breaks, a young tree shoots up out of it block by block and throws its roots round; it stands, breathes out green light, and sinks. */
     @Override public void burst(MagicMesh m, float t, float dur, float p) {
-        float h = clamp(t / dur), foot = -0.95f * p, gone = smooth((h - 0.68f) / 0.30f); m.light(0, 0, 0, 1.4f * p, SAP, clamp(1 - h * 4.5f)); ripple(m, 0, foot + 0.06f * p, 0, 0, 1, 0, 3.0f * p, h * 1.7f, SAP); int k = m.some(9, 6);
-        for (int j = 0; j < k; j++) {
-            float a = j * TAU / k + 0.2f, v = 0.85f + 0.3f * rnd(j, 1), g = ease((h - 0.02f * (j % 3)) * 3.4f) * (1 - 0.9f * gone), twist = j % 2 == 0 ? 0.8f : -0.8f; if (g < 0.05f) continue; int n = m.some(14, 7);
-            for (int i = 0; i < n; i++) { float f = i / (n - 1f) * g, w = a + twist * f * f, q = p * (0.62f + 0.20f * sin(f * PI) * -1 + 1.45f * v * f * f), y = 2.25f * v * sin(f * 2.2f) * (1 - 0.18f * f); X[i] = cos(w) * q; Z[i] = sin(w) * q; Y[i] = foot + p * y - 0.05f * p; W[i] = p * (0.17f * (1 - 0.93f * i / (n - 1f)) + 0.012f) * smooth(g * 3) * (1 - 0.7f * gone); } wood(m, n, 7, 0.9f * (1 - gone), t);
-            float open = ease((h - 0.20f) * 4) * (1 - gone); for (int b = 0; b < 2; b++) { int e = b == 0 ? n - 1 : n * 5 / 8, o = Math.max(0, e - 1); float px = X[e], py = Y[e], pz = Z[e], dx = px - X[o], dy = py - Y[o], dz = pz - Z[o]; tuft(m, px, py, pz, b == 0 ? dx : 0.3f * dx, b == 0 ? dy : 1, b == 0 ? dz : 0.3f * dz, p * (b == 0 ? 0.42f : 0.30f) * open, m.some(b == 0 ? 11 : 6, 4), j + b * 9, 0.8f); }
-            float c = cos(a), d = sin(a), y = 0.9f * h - 1.9f * h * h; if (h < 0.75f) rock(m, c * p * (0.85f + 1.3f * h * v), foot + p * Math.max(0.05f, y * 1.8f * v), d * p * (0.85f + 1.3f * h * v), 0.13f * p * (1 - smooth((h - 0.5f) / 0.25f)), h * 8 + j, 0xFF4A3420, 0xFF9A7850);
-        }
-        motes(m, 0, foot, 0, 1.7f * p, 2.5f * p, 22, t, smooth(h * 4) * (1 - gone));
-        for (int i = 0, n = m.some(44, 12); i < n; i++) { float a = i * 2.4f + 1.3f * h, v = 0.5f + 0.7f * rnd(i, 3), q = p * (0.4f + 2.1f * v * ease(h * 1.3f)), y = foot + p * (0.2f + 3.4f * rnd(i, 4) * ease(h * 1.6f) - 1.1f * h * h), b = h * 9 + i; leaf(m, cos(a) * q, Math.max(foot + 0.03f * p, y), sin(a) * q, cos(b), 0.6f * sin(b * 0.7f), sin(b), -sin(b), 0.5f, cos(b), 0.24f * p * smooth(h * 9) * (1 - smooth((h - 0.78f) / 0.22f)), rnd(i, 5)); }
+        float e = clamp(t / dur), end = smooth((e - 0.76f) / 0.24f), g = ease(e * 2.6f) * (1 - end), foot = -0.95f * p, c = 0.36f * p; m.light(0, foot + 0.3f * p, 0, 1.3f * p, SAP, clamp(1 - e * 4)); ripple(m, 0, foot + 0.05f * p, 0, 0, 1, 0, 2.6f * p, e * 1.8f, SAP);
+        tree(m, 0, foot, 0, c, 5, 2.35f, g, t, 9, 1); for (int k = 0, n = m.some(7, 4); k < n; k++) root(m, k * TAU / n + 0.2f, 1.3f * c, 2.0f * p, foot, c, ease(e * 3.2f) * (1 - end), t, k + 2);
+        for (int i = 0, n = m.some(14, 5); i < n; i++) { float a = i * 2.4f, v = 0.6f + 0.6f * rnd(i, 6), y = foot + p * (3.4f * v * e - 6.0f * e * e), q = p * (0.4f + 2.4f * v * e); if (y > foot) cube(m, cos(a) * q, y, sin(a) * q, 0.10f * p, 1, 0, i + 70, 0); }
+        for (int i = 0, n = m.some(34, 10); i < n; i++) { float a = i * 2.4f + 1.2f * e, v = 0.5f + 0.7f * rnd(i, 3), q = p * (0.5f + 1.7f * v * ease(e * 1.3f)), y = foot + p * (1.4f + 1.6f * rnd(i, 4)) * (1 - 0.8f * e * e), b = e * 9 + i; leaf(m, cos(a) * q, Math.max(foot + 0.03f * p, y), sin(a) * q, cos(b), 0.6f * sin(b * 0.7f), sin(b), -sin(b), 0.5f, cos(b), 0.22f * p * smooth((e - 0.2f) * 7) * (1 - smooth((e - 0.80f) / 0.2f)), rnd(i, 5)); }
+        motes(m, 0, foot, 0, 1.5f * p, 2.7f * p, 20, t, smooth(e * 4) * (1 - end));
     }
 }

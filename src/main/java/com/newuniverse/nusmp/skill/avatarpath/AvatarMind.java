@@ -253,8 +253,18 @@ public final class AvatarMind {
 
     public boolean aggressive() { return is(AvatarPersonality.AGGRESSIVE) || is(AvatarPersonality.SADISTIC) || drive(Drive.BOLD) >= 80; }
 
-    /** The way of building it likes: {@link AvatarHouse} style. */
+    private static final int[][] LIKES = {{AvatarHouse.CABIN, AvatarHouse.LODGE, AvatarHouse.STILTS, AvatarHouse.BURROW}, {AvatarHouse.LONGHOUSE, AvatarHouse.TOWN, AvatarHouse.WINDMILL},
+            {AvatarHouse.TOWER, AvatarHouse.WINDMILL}, {AvatarHouse.KEEP, AvatarHouse.TOWN}, {AvatarHouse.PAVILION, AvatarHouse.PAGODA}};
+
+    /** The way of building it likes: an {@link AvatarHouse} design out of those that suit its people and calling, by its nature. */
     public int taste(String family, String outfit) {
+        int[] all = LIKES[calling(family, outfit)];
+        int own = 0;
+        for (Drive d : Drive.values()) own += drive(d);
+        return all[Math.floorMod(own, all.length)];
+    }
+
+    private int calling(String family, String outfit) {
         String o = outfit == null ? "" : outfit.toLowerCase(Locale.ROOT);
         if (o.contains("sorcerer") || o.contains("wizard") || o.contains("mage") || o.contains("warlock") || o.equals("necromancer")) return AvatarHouse.TOWER;
         if ("DWARF".equals(family) || "GIANT".equals(family) || "WIGHT".equals(family) || o.equals("knight") || o.equals("paladin")) return AvatarHouse.KEEP;

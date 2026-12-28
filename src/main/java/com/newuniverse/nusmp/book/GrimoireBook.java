@@ -138,8 +138,8 @@ public abstract class GrimoireBook extends Skill {
             if (universalPages()) {                                                 // 0.54: as in the show, a weapon goes back into the book and comes out again
                 l.add(new BookPage(STORE_ID, "Store Weapon", "Store Weapon", 0, 0, 0, (b, i, p, m) -> true));
                 l.add(new BookPage(DRAW_ID, "Draw Weapon", "Draw Weapon", 0, 0, 0, (b, i, p, m) -> true));
-                // 1.5.0: every magic is a combat magic: raw mana as a bolt, and the Mana Zone (appended last, so no mode number moves)
-                l.add(new BookPage(STRIKE_ID, "Mana Strike", "Mana Strike", 5, 100, 40, (b, i, p, m) -> com.newuniverse.nusmp.mana.ManaLaw.manaStrike(b, p)));
+                // 1.5.0: the Mana Zone in every grimoire (appended last, so no mode number moves)
+                l.add(new BookPage(STRIKE_ID, "-", "-", 0, 0, 0, (b, i, p, m) -> false));   // Mana Strike was scrapped (owner): an empty, hidden page holds its number so no other mode moves
                 l.add(new BookPage(ZONE_ID, "Mana Zone", "Mana Zone", 0, 0, 0, (b, i, p, m) -> true));
                 l.addAll(SignatureSpell.pages());                                       // 1.16.0: the wizard's own spells, appended last
                 l.add(com.newuniverse.nusmp.mana.zone.ManaZoneActions.volleyPage());     // 1.99.0: the Mana Zone's offence and its pressurised space, appended after everything (late-game gate: see usable)
@@ -244,7 +244,7 @@ public abstract class GrimoireBook extends Skill {
         if (isDrawWeapon(mode)) return com.newuniverse.nusmp.anim.WeaponStore.allowed(this) || com.newuniverse.nusmp.anim.WeaponStore.hasStored(i);
         if (page(mode) != null && CraftedSpells.isPage(page(mode).id())) return CraftedSpells.usable(i, e, page(mode).id());
         if (instant(mode)) return true;
-        if (page(mode) != null && page(mode).id().equals(STRIKE_ID)) return true;      // 1.5.0: Mana Strike, in every grimoire
+        if (page(mode) != null && page(mode).id().equals(STRIKE_ID)) return false;     // scrapped: never selectable or castable
         if (page(mode) != null && SignatureSpell.isSig(page(mode).id()))                // 1.16.0: the Signature Spell for every wizard, the born spells for a fused book
             return page(mode).id().equals(SignatureSpell.SIG_ID) || SignatureSpell.fused(i);
         return false;
@@ -269,12 +269,16 @@ public abstract class GrimoireBook extends Skill {
         return next;
     }
 
+    /** Flips the summoned grimoire to a page picked from the spell book or wheel. */
+    public void turnTo(ServerPlayer p, ManasSkillInstance i, int mode) { GrimoireSummon.onSpellSwitch(p, summonMagic(), getModeId(i, mode), false); }
+
     @Override public String getModeId(ManasSkillInstance instance, int mode) { BookPage p = page(mode); return p == null ? "none" : p.id(); }
 
     @Override
     public Component getModeName(ManasSkillInstance instance, int mode) {
         BookPage p = page(mode);
         if (p == null) return Component.literal("?");
+        if (p.id().equals(STRIKE_ID)) return Component.literal("-").withStyle(ChatFormatting.DARK_GRAY);
         if (com.newuniverse.nusmp.charset.CharacterSets.hidden(instance, mode)) return Component.literal("-").withStyle(ChatFormatting.DARK_GRAY);      // character spell sets: not a page of this grimoire at all
         if (mode < familyCount() && !isUnlocked(instance, mode)) return Component.literal("Sealed Page").withStyle(ChatFormatting.DARK_GRAY);
         if (mode >= familyCount() && !usable(instance, null, mode)) return Component.literal(com.newuniverse.nusmp.core.discovery.DiscoveryRules.QUESTION).withStyle(ChatFormatting.DARK_GRAY);   // 1.27.0: a base page that cannot be used yet stays hidden
@@ -579,7 +583,11 @@ public abstract class GrimoireBook extends Skill {
     }
 
     /** The same in another colour than the book's. */
-    public void vfx(ServerPlayer p, VfxShape shape, int color, Vec3 from, Vec3 to, int ticks, float power) { vfx(p, shape, color, from, to, ticks, power, p.serverLevel().random.nextLong()); }
+    public void vfx(ServerPlayer p, VfxShape shape, int color, Vec3 from, Vec3 to, int ticks, float power) {
+        long seed = p.serverLevel().random.nextLong(), tag = com.newuniverse.nusmp.vfx.SpellLooks.casting;
+        if (tag != 0 && shape.name().startsWith("PAINT")) seed = tag | seed & 0xFFFFFFFFL;                  // not the chant circle
+        vfx(p, shape, color, from, to, ticks, power, seed);
+    }
 
     /** The same with a seed that says something (SolidSpells.CHAIN_VIPER). */
     public void vfx(ServerPlayer p, VfxShape shape, int color, Vec3 from, Vec3 to, int ticks, float power, long seed) {

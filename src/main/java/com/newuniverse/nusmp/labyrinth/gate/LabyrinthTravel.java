@@ -175,10 +175,11 @@ public final class LabyrinthTravel {
 
     private static void rememberOrigin(ServerPlayer p) {
         CompoundTag o = new CompoundTag();
+        var at = com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceSite.wayBack(p);
         o.putString("Dim", p.level().dimension().location().toString());
-        o.putDouble("X", p.getX());
-        o.putDouble("Y", p.getY());
-        o.putDouble("Z", p.getZ());
+        o.putDouble("X", at.x);
+        o.putDouble("Y", at.y);
+        o.putDouble("Z", at.z);
         o.putFloat("Yaw", p.getYRot());
         o.putFloat("Pitch", p.getXRot());
         p.getPersistentData().put(ORIGIN, o);

@@ -17,7 +17,8 @@
     "SkillShopPermitMixin",
     "ResearcherEngravingMixin",
     "SynthesisEngravingMixin",
-    "SkillShopBlacklistMixin"
+    "SkillShopBlacklistMixin",
+    "EnergyCostMixin"
   ],
   "client": [
     "client.ComingSoonTextMixin",

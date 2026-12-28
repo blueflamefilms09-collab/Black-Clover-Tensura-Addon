@@ -1,0 +1,71 @@
+{
+ "wtree_grove_without_axes": {
+  "len": 90,
+  "hits": [
+   28
+  ]
+ },
+ "wtree_antler_charge": {
+  "len": 38,
+  "hits": [
+   8
+  ]
+ },
+ "wtree_falling_bough": {
+  "len": 46,
+  "hits": [
+   18
+  ]
+ },
+ "wtree_thornwood_volley": {
+  "len": 48,
+  "hits": [
+   16,
+   20,
+   24,
+   28
+  ]
+ },
+ "wtree_shoulder_falls": {
+  "len": 66,
+  "hits": [
+   20
+  ]
+ },
+ "wtree_grudge_seed": {
+  "len": 58,
+  "hits": [
+   22
+  ]
+ },
+ "wtree_taproot_eruption": {
+  "len": 78,
+  "hits": [
+   28
+  ]
+ },
+ "wtree_crownfall": {
+  "len": 84,
+  "hits": [
+   34
+  ]
+ },
+ "wtree_flood_of_ages": {
+  "len": 78,
+  "hits": [
+   26
+  ]
+ },
+ "wtree_first_rain": {
+  "len": 84,
+  "hits": [
+   24
+  ]
+ },
+ "wtree_ring_of_winter": {
+  "len": 84,
+  "hits": [
+   26
+  ]
+ }
+}

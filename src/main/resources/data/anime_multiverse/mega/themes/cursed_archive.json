@@ -31,5 +31,25 @@
   "ambient": "minecraft:enchant",
   "light": -1,
   "sound": {"id": "minecraft:item.book.page_turn", "volume": 0.4, "pitch": 0.6, "every": 5},
-  "danger": 1.1
+  "danger": 1.1,
+  "dress": {
+    "families": {"polished": "minecraft:dark_oak_planks"},
+    "cloth": "purple",
+    "glass": "purple",
+    "lamp": "minecraft:pearlescent_froglight",
+    "vein": ["minecraft:bookshelf", 0.46],
+    "ground": ["minecraft:purple_wool", 0.1],
+    "heap": ["minecraft:bookshelf", "minecraft:bookshelf", 0.3],
+    "hang": ["minecraft:chain", "minecraft:soul_lantern", 7, 0.05],
+    "mist": "#2C1042",
+    "crest": {"body": "minecraft:purple_concrete", "glow": "minecraft:pearlescent_froglight", "rows": [
+      "....#####....",
+      "..##.....##..",
+      ".#...ooo...#.",
+      "#...oo#oo...#",
+      ".#...ooo...#.",
+      "..##.....##..",
+      "....#####...."
+    ]}
+  }
 }

@@ -36,5 +36,28 @@
   "ambient": "minecraft:witch",
   "light": 2,
   "sound": {"id": "minecraft:block.amethyst_cluster.hit", "volume": 0.4, "pitch": 0.5, "every": 6},
-  "danger": 0.95
+  "danger": 0.95,
+  "dress": {
+    "families": {},
+    "cloth": "purple",
+    "glass": "purple",
+    "lamp": "minecraft:pearlescent_froglight",
+    "vein": ["minecraft:amethyst_block", 0.62],
+    "ground": ["minecraft:amethyst_block", 0.22],
+    "heap": ["minecraft:amethyst_block", "minecraft:amethyst_block", 0.34],
+    "hang": ["minecraft:amethyst_block", "minecraft:pearlescent_froglight", 6, 0.07],
+    "mist": "#7A50A0",
+    "crest": {"body": "minecraft:magenta_concrete", "glow": "minecraft:pearlescent_froglight", "rows": [
+      "...#######...",
+      "..##..#..##..",
+      ".##..###..##.",
+      "#####ooo#####",
+      ".###.ooo.###.",
+      "..##.ooo.##..",
+      "...##.o.##...",
+      "....##o##....",
+      ".....###.....",
+      "......#......"
+    ]}
+  }
 }

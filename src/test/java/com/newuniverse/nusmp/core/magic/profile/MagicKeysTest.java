@@ -8,10 +8,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class MagicKeysTest {
     @Test
-    void restrictedNamesAreTheEightOldOnesAndTheFiveTakenOut() {
+    void restrictedNamesAreTheEightOldOnesAndTheSixTakenOut() {
         // the switch in MagicType.restricted() before 1.27.0
         List<String> before = List.of("ANTI_MAGIC", "KOTODAMA", "DEMON_BEAST", "CURSE", "DEMON_FIRE", "DEMON_ICE", "DEMON_LIGHT", "DEMON_WATER",
-                "HAIR", "SKIN", "TONGUE", "REINFORCEMENT", "ILLUSION");                 // removed or out of circulation (owner, 2026-12-27)
+                "HAIR", "SKIN", "TONGUE", "REINFORCEMENT", "ILLUSION", "MEMORY");                 // removed or out of circulation (owner, 2026-12-27)
         assertEquals(before.size(), MagicKeys.RESTRICTED.size());
         for (String n : before) assertTrue(MagicKeys.isRestricted(n), n);
         assertFalse(MagicKeys.isRestricted("FLAME"));

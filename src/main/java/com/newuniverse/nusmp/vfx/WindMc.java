@@ -187,6 +187,7 @@ public final class WindMc {
     public static boolean isPixelTexture(String path) {
         if (path == null) return false;
         int colon = path.indexOf(':');
-        return path.startsWith("textures/particle/" + PREFIX, colon + 1) || path.startsWith("textures/particle/mix_stuff", colon + 1);          // the materials of the named mixed spells
+        return path.startsWith("textures/particle/" + PREFIX, colon + 1) || path.startsWith("textures/particle/mix_stuff", colon + 1)          // the materials of the named mixed spells
+                || path.startsWith("textures/particle/magic_kit_painting", colon + 1);          // the painted gods, the arm and the sword
     }
 }

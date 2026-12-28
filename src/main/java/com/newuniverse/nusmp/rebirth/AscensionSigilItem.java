@@ -22,6 +22,10 @@ public class AscensionSigilItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide || !(player instanceof ServerPlayer p)) return InteractionResultHolder.pass(stack);
+        if (!p.getAbilities().instabuild && com.newuniverse.nusmp.grimoire.LeafRules.likeTheAnime()) {
+            p.sendSystemMessage(Component.translatable("item.anime_multiverse.sigil_of_ascension.dormant").withStyle(ChatFormatting.GRAY));
+            return InteractionResultHolder.fail(stack);
+        }
         var cur = com.newuniverse.nusmp.blackclover.GrimoirePages.grimoireOf(p);                                      // 5.53.0: the five-leaf is the devil's leaf: no contract, no fifth leaf (setting devil.capacity.darkenOnContract)
         if (cur.isPresent() && com.newuniverse.nusmp.devil.DevilConfig.darkenOnContract()) {
             GrimoireCover nx = GrimoireUpgrade.next(com.newuniverse.nusmp.blackclover.GrimoirePages.coverOf(cur.get()));
@@ -43,6 +47,7 @@ public class AscensionSigilItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
+        if (com.newuniverse.nusmp.grimoire.LeafRules.likeTheAnime()) { tip.add(Component.translatable("item.anime_multiverse.sigil_of_ascension.dormant").withStyle(ChatFormatting.GRAY)); return; }
         tip.add(Component.translatable("item.anime_multiverse.sigil_of_ascension.tip1").withStyle(ChatFormatting.GOLD));
         tip.add(Component.translatable("item.anime_multiverse.sigil_of_ascension.tip2").withStyle(ChatFormatting.GRAY));
     }

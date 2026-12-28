@@ -26,7 +26,7 @@ import java.util.regex.Pattern;
  * danger 1.
  */
 public record ThemeDef(String id, String name, int color, Map<String, String> families, Map<String, String> explicit, List<String> keywords,
-                       Map<String, Integer> catastrophes, String ambient, int lightShift, Mood mood, double danger) {
+                       Map<String, Integer> catastrophes, String ambient, int lightShift, Mood mood, double danger, ThemeDress dress) {
     /** Largest shift of the light blocks, either way. */
     public static final int MAX_LIGHT_SHIFT = 8;
     /** The bounds of a theme's danger multiplier. */
@@ -44,6 +44,11 @@ public record ThemeDef(String id, String name, int color, Map<String, String> fa
 
     private static final Pattern ID = Pattern.compile("[a-z0-9_.-]+:[a-z0-9_./-]+");
     private static final Pattern COLOR = Pattern.compile("#?[0-9a-fA-F]{6}");
+
+    public ThemeDef(String id, String name, int color, Map<String, String> families, Map<String, String> explicit, List<String> keywords,
+                    Map<String, Integer> catastrophes, String ambient, int lightShift, Mood mood, double danger) {
+        this(id, name, color, families, explicit, keywords, catastrophes, ambient, lightShift, mood, danger, null);
+    }
 
     public ThemeDef {
         families = Collections.unmodifiableMap(new LinkedHashMap<>(families));
@@ -207,7 +212,7 @@ public record ThemeDef(String id, String name, int color, Map<String, String> fa
         } else if (root.get("sound") != null) {
             warn.add("sound must be an object {id, volume, pitch, every}");
         }
-        return new Parsed(new ThemeDef(id, name, color, families, explicit, keywords, cats, ambient, light, mood, danger), warn);
+        return new Parsed(new ThemeDef(id, name, color, families, explicit, keywords, cats, ambient, light, mood, danger, ThemeDress.parse(root.get("dress"), warn)), warn);
     }
 
     /** A number field with a default and bounds; a value outside the bounds, or not a number, is clamped (or defaulted) with one warning. */

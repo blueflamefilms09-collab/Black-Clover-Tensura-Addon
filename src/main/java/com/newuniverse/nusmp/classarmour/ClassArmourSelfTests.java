@@ -28,6 +28,7 @@ final class ClassArmourSelfTests {
         SelfTests.register("classarmour.avatar", s -> worn(new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld())));
         SelfTests.register("classarmour.drops", ClassArmourSelfTests::drops);
         SelfTests.register("classarmour.six", ClassArmourSelfTests::six);
+        SelfTests.register("classarmour.outfits", ClassArmourSelfTests::outfits);
     }
 
     private static Result worn(LivingEntity e) {
@@ -97,6 +98,46 @@ final class ClassArmourSelfTests {
         }
         return Result.ok("the six newest bonuses work");
     }
+
+    /** The twelve bonuses only the avatar outfits have, in numbers: a hit of 10 before and after. */
+    private static Result outfits(MinecraftServer server) {
+        if (ClassArmourConfig.strength() != 1) return Result.ok("set bonuses are off or changed");
+        var level = server.overworld();
+        var src = level.damageSources();
+        for (var set : ClassArmourRules.SETS) {
+            if (set.bonus().ordinal() < Bonus.KIMONO.ordinal()) continue;
+            var worn = new Husk(EntityType.HUSK, level);
+            var plain = new Husk(EntityType.HUSK, level);
+            plain.setPos(0, 0, 2);                                                               // yaw 0 looks to +z: in front of the wearer
+            ClassArmourBoot.wear(worn, set);
+            var blow = src.mobAttack(worn);
+            boolean works = switch (set.bonus()) {
+                case KIMONO -> is(14, ClassArmourBonus.after(plain, worn, blow, 10)) && is(10, ClassArmourBonus.after(plain, worn, blow, 10));
+                case FIGHTER -> is(10, ClassArmourBonus.after(plain, worn, blow, 10)) && is(10, ClassArmourBonus.after(plain, worn, blow, 10)) && is(15, ClassArmourBonus.after(plain, worn, blow, 10)) && is(10, ClassArmourBonus.after(plain, worn, blow, 10));
+                case KNIGHT -> {
+                    boolean front = is(8, ClassArmourBonus.after(worn, plain, src.mobAttack(plain), 10));
+                    plain.setPos(0, 0, -2);
+                    yield front && is(10, ClassArmourBonus.after(worn, plain, src.mobAttack(plain), 10));
+                }
+                case RUNE -> is(8, ClassArmourBonus.after(worn, plain, src.indirectMagic(plain, plain), 10)) && is(10, ClassArmourBonus.after(worn, plain, src.mobAttack(plain), 10));
+                case EMBER -> is(0, ClassArmourBonus.after(worn, null, src.onFire(), 10)) && is(10, ClassArmourBonus.after(plain, worn, blow, 10));
+                case STORM -> is(10, ClassArmourBonus.after(plain, worn, blow, 10)) && ClassArmourBonus.value(worn, Bonus.STORM, 0) == 20;
+                case STAR -> is(level.isNight() ? 12 : 10, ClassArmourBonus.after(plain, worn, src.indirectMagic(worn, worn), 10));
+                case SWARM -> { worn.hurt(src.mobAttack(plain), 5); yield ClassArmourBonus.value(worn, Bonus.SWARM, 0) == 3; }     // a husk cannot be poisoned
+                case HEX -> { plain.hurt(blow, 5); yield is(9, ClassArmourBonus.after(worn, plain, src.mobAttack(plain), 10)); }
+                case MAGE_ROBE -> {
+                    var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(worn);
+                    ex.setMagicule(1000);
+                    yield !io.github.manasmods.tensura.util.EnergyHelper.isOutOfEnergy(worn, 0, 100) && is(910, (float) ex.getMagicule());
+                }
+                default -> ClassArmourBonus.value(worn, set.bonus(), 0) > 0;                      // XP and critical hits belong to players: seen in the game only
+            };
+            if (!works) return Result.fail(set.id() + " does not do what it says");
+        }
+        return Result.ok("the bonuses of the twelve plain outfits work");
+    }
+
+    private static boolean is(float want, float got) { return Math.abs(want - got) < 0.01f; }
 
     private static EquipmentSlot slot(int piece) { return new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}[piece]; }
 

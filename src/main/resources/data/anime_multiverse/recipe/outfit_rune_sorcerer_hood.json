@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "minecraft:leather"
+    },
+    "T": {
+      "item": "minecraft:chiseled_stone_bricks"
+    }
+  },
+  "pattern": [
+    "MTM",
+    "M M"
+  ],
+  "result": {
+    "id": "anime_multiverse:outfit_rune_sorcerer_hood",
+    "count": 1
+  }
+}

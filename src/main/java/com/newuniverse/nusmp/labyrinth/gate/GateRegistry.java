@@ -47,7 +47,22 @@ public final class GateRegistry {
                     .lightLevel(s -> 13).noLootTable().pushReaction(PushReaction.BLOCK).sound(SoundType.AMETHYST)));
     public static final DeferredItem<BlockItem> LINKED_PORTAL_ITEM = NUItems.ITEMS.register("linked_portal", () -> new BlockItem(LINKED_PORTAL.get(), new Item.Properties().rarity(Rarity.EPIC)));
 
+    /** 7.73.0: the middle of the great round gate at the foot of the dungeon's entrance (no item: only the entrance has one). */
+    public static final DeferredBlock<GateHeartBlock> GATE_HEART = BLOCKS.register("labyrinth_gate_heart", () -> new GateHeartBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollission().noOcclusion().strength(-1.0F, 3600000.0F)
+                    .lightLevel(s -> 15).noLootTable().pushReaction(PushReaction.BLOCK).sound(SoundType.AMETHYST)));
+    /** 7.74.0: the rest of that round gate: a gate block nobody sees, because the heart draws the whole disc. */
+    public static final DeferredBlock<GateBlock> GATE_POOL = BLOCKS.register("labyrinth_gate_pool", () -> new GateBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollission().noOcclusion().strength(-1.0F, 3600000.0F)
+                    .lightLevel(s -> 11).noLootTable().pushReaction(PushReaction.BLOCK).sound(SoundType.AMETHYST)) {
+        @Override protected net.minecraft.world.level.block.RenderShape getRenderShape(net.minecraft.world.level.block.state.BlockState s) { return net.minecraft.world.level.block.RenderShape.INVISIBLE; }
+    });
+    public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(net.minecraft.core.registries.Registries.BLOCK_ENTITY_TYPE, NUSMP.MODID);
+    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.world.level.block.entity.BlockEntityType<GateHeartBlock.Heart>> GATE_HEART_BE =
+            BLOCK_ENTITIES.register("labyrinth_gate_heart", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(GateHeartBlock.Heart::new, GATE_HEART.get()).build(null));
+
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
     }
 }

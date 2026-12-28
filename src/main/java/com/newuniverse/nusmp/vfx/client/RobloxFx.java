@@ -197,7 +197,7 @@ public final class RobloxFx {
         rel(ctx, inst.from(ctx), A);
         rel(ctx, inst.to(ctx), B);
         float len = Mth.sqrt((B[0] - A[0]) * (B[0] - A[0]) + (B[1] - A[1]) * (B[1] - A[1]) + (B[2] - A[2]) * (B[2] - A[2]));
-        float travel = Mth.clamp(len / 6f, 2f, 6f), spread = n > 1 ? Math.min(1.4f, 0.1f * len) : 0f;
+        float travel = n > 1 ? Mth.clamp(len / 6f, 2f, 6f) : Mth.clamp(len / 3f, 4f, 7f), spread = n > 1 ? Math.min(1.4f, 0.1f * len) : 0f;
         if (age < 3f) RobloxStyle.coreShell(buf, ctx, A[0], A[1], A[2], 0.9f, col, hotc, 1f - age / 3f, false);
         for (int i = 0; i < n; i++) {
             float ex = B[0] + (rnd(inst, i, 1) - 0.5f) * 2f * spread, ey = B[1] + (rnd(inst, i, 2) - 0.5f) * 1.2f * spread, ez = B[2] + (rnd(inst, i, 3) - 0.5f) * 2f * spread;
@@ -209,7 +209,7 @@ public final class RobloxFx {
                 float txx = A[0] + (ex - A[0]) * t0, tyy = A[1] + (ey - A[1]) * t0, tzz = A[2] + (ez - A[2]) * t0;
                 RobloxStyle.line(3, txx, tyy, tzz, pxx, pyy, pzz);
                 RobloxStyle.swoosh(buf, ctx, RobloxStyle.SWOOSH, VfxBlend.ADD, RobloxStyle.PATH, 3, 0.02f, 0.34f, 1.3f, -age * 0.5f, -age * 0.5f + 1f, a(col, 0.1f), a(hot(col, 0.3f), 0.9f));
-                RobloxStyle.coreShell(buf, ctx, pxx, pyy, pzz, inst.power >= 10f ? 0.25f : 0.5f, col, hotc, 1f, false);
+                RobloxStyle.coreShell(buf, ctx, pxx, pyy, pzz, inst.power >= 10f ? 0.25f : n > 1 ? 0.55f : 0.9f, col, hotc, 1f, false);
                 if (inst.power >= 10f)                                                          // the Destructo Disc: three bars turning flat round the core = a spinning saw
                     for (int k = 0; k < 3; k++) { float ang = age * 0.9f + k * Mth.PI / 3f; RobloxStyle.streak(buf, pxx, pyy, pzz, Mth.cos(ang), 0f, Mth.sin(ang), 1.3f, 0.16f, a(hot(col, 0.4f), 0.95f)); }
             } else {

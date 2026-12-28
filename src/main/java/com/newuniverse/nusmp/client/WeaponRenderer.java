@@ -318,6 +318,8 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
         }
         if (mesh.up != null && mesh.up.sand != null) pose.mulPose(Axis.ZP.rotationDegrees(mesh.up.sand.angle(time)));      // the hourglass turns over about the hand
         PoseStack.Pose p = pose.last();
+        if (stack.getItem() instanceof com.newuniverse.nusmp.shishou.ShishouItem && mesh.shield == null && (tpHand || ctx.firstPerson()))      // the sword bond of the Black Cat needs to know where the sword is
+            com.newuniverse.nusmp.vfx.client.flow.BondFlow.held(com.newuniverse.nusmp.client.relics.item.HolderTracker.holderFor(ctx), ctx.firstPerson(), p.pose(), mesh.explicitGrip, mesh.ymax);
         com.newuniverse.nusmp.client.upgrade.UpgradeSpec hitSpec = hitSpec(id);
         float hitTone = hitSpec == null ? 0f : com.newuniverse.nusmp.client.upgrade.HellblazeHits.tone(ctx, time, hitSpec.hitTicks);
         String coreWill = coreWill(stack);                                         // a Beast Will Core: its will's colour tints the body and the glow

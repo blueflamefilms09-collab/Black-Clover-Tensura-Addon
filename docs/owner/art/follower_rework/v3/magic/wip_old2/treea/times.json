@@ -1,0 +1,65 @@
+{
+ "wtree_elderroot_fist": {
+  "len": 40,
+  "hits": [
+   14
+  ]
+ },
+ "wtree_rootbound_hold": {
+  "len": 58,
+  "hits": [
+   16
+  ]
+ },
+ "wtree_moss_mantle": {
+  "len": 54,
+  "hits": [
+   14
+  ]
+ },
+ "wtree_saplings_gift": {
+  "len": 58,
+  "hits": [
+   20
+  ]
+ },
+ "wtree_year_ring_wall": {
+  "len": 66,
+  "hits": [
+   18
+  ]
+ },
+ "wtree_river_cleave": {
+  "len": 48,
+  "hits": [
+   16
+  ]
+ },
+ "wtree_skipping_slice": {
+  "len": 42,
+  "hits": [
+   14,
+   18,
+   22,
+   26
+  ]
+ },
+ "wtree_felling_blow": {
+  "len": 58,
+  "hits": [
+   24
+  ]
+ },
+ "wtree_root_drag": {
+  "len": 56,
+  "hits": [
+   18
+  ]
+ },
+ "wtree_canopy_rest": {
+  "len": 66,
+  "hits": [
+   18
+  ]
+ }
+}

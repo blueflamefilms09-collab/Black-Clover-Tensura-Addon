@@ -100,6 +100,7 @@ public class GrimoireAltarBlock extends Block {
         data.putLong("nusmp_altar_day", day + 1);
         GrimoireCover cover = GrimoirePages.coverOf(g.get());
         GrimoireCover next = cover == GrimoireCover.THREE_LEAF ? GrimoireCover.FOUR_LEAF : cover == GrimoireCover.SPADE ? GrimoireCover.DOUBLE_SPADE : null;
+        if (com.newuniverse.nusmp.grimoire.LeafRules.likeTheAnime()) next = null;             // leaves are not prayed for (owner, 2026-12-28)
         if (next != null && p.getRandom().nextFloat() < 0.05f) {
             MagicGear.setCover(p, g.get(), next);
             glow(p, pos, 0xFFFFE070, 2.0f);

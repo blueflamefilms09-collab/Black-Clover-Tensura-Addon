@@ -224,6 +224,8 @@ public final class DbWishes {
         if (!DbConfig.saiyanWish()) return no(set, "saiyan_off");
         String path = DbHooks.switchBranch.apply(p, text);      // already a Saiyan and another path was named
         if (path != null) return yes(set, "saiyan_path", path);
+        String paths = DbHooks.paths.apply(p);
+        if (paths != null) return paths.isEmpty() ? no(set, "saiyan_path_early") : no(set, "saiyan_path_no", paths);
         return DbHooks.makeSaiyan.test(p) ? yes(set, "saiyan") : no(set, "saiyan_no");
     }
 }

@@ -30,6 +30,7 @@ public final class MegaSystem {
         com.newuniverse.nusmp.labyrinth.mega.flow.FlowRegistry.init(modBus);         // the Rukh flow, the decennial Metal Vessel
         com.newuniverse.nusmp.labyrinth.mega.gear.GearRegistry.init(modBus);         // standard Normal / Special / Rare gear drops
         com.newuniverse.nusmp.labyrinth.mega.party.PartyRegistry.init(modBus);       // 1.58.0 parties: lanes per party, the book, the System's party provider, self-tests
+        com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceSelfTests.register();  // 7.73.0: the great entrance
         com.newuniverse.nusmp.labyrinth.mega.rift.RiftRegistry.init(modBus);         // 1.72.0 dimensional rifts, pocket realms and the waypoint
         com.newuniverse.nusmp.labyrinth.mega.mechanics.MechanicsRegistry.init(modBus); // the dungeon mechanics library: 1000 data-defined floor, room, hazard, combat, risk, boss, traversal and party mechanics
         com.newuniverse.nusmp.labyrinth.mega.foundry.FoundryRegistry.init(modBus);   // the Mob Foundry: 400 custom dungeon mobs, one entity type (docs/labyrinth/foundry.md)

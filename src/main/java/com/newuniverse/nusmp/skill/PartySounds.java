@@ -1,14 +1,35 @@
 package com.newuniverse.nusmp.skill;
 
 import com.newuniverse.nusmp.NUConfig;
+import com.newuniverse.nusmp.sound.NUSounds;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
-/** The sound of a party cast: a vanilla sound picked by what the move is called (nothing is added to the jar). One sound a cast, heard by those nearby. */
-final class PartySounds {
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * The sound of a party cast: the move's own mix ({@code party.<hero>_<move>}, made by tools/party/sounds.py from CC0 recordings), one packet a cast to those nearby.
+ * SERVER {@code partySounds=false} = the vanilla sound picked by what the move is called, as before; {@code summonSounds=false} = silent.
+ */
+public final class PartySounds {
     private PartySounds() {}
+
+    private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> OWN = new HashMap<>();
+
+    /** Before the sound register is attached to the mod bus. */
+    public static void init() {
+        if (!OWN.isEmpty()) return;
+        for (var m : PartyFx.moves()) {
+            String id = m.id().substring("party_".length());
+            ResourceLocation at = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "party." + id);
+            OWN.put(id, NUSounds.SOUNDS.register(at.getPath(), () -> SoundEvent.createVariableRangeEvent(at)));
+        }
+    }
 
     private static boolean any(String move, String words) {
         for (String w : words.split(" ")) if (move.contains(w)) return true;
@@ -17,6 +38,8 @@ final class PartySounds {
 
     static void play(ServerPlayer p, String hero, String move) {
         if (!NUConfig.summonSounds()) return;
+        var own = NUConfig.partySounds() ? OWN.get(hero + "_" + move) : null;
+        if (own != null) { p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), own.get(), SoundSource.PLAYERS, 1.3f, 1f); return; }
         SoundEvent s; float volume = 0.8f, pitch = 1f;
         if (any(move, "meteor exploding blast break quake dive cannon rocket")) { s = SoundEvents.GENERIC_EXPLODE.value(); volume = 0.7f; pitch = 0.9f; }
         else if (any(move, "lightning")) { s = SoundEvents.LIGHTNING_BOLT_IMPACT; volume = 0.6f; pitch = 1.3f; }

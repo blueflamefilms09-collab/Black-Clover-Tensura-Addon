@@ -18,7 +18,8 @@ class ClassicLooksTest {
 
     private static boolean old(String rel) {
         return rel.matches("(weapon_meshes\\w*|textures/entity/weapon)/(up/)?classic\\w*/.*") || rel.matches("(follower_fx|follower_look|textures/entity/gacha/look)/first/.*")
-                || rel.matches("textures/(skill_old|skill/classic|skill/avatars_path/classic|grimoire_clover/old)/.*|(geo|animations|textures)/entity/classic_devil_canon/.*|sounds/voice/\\w+/classic/.*");
+                || rel.matches("textures/(skill_old|skill/classic|skill/avatars_path/classic|grimoire_clover/old)/.*|(geo|animations|textures)/entity/classic_devil_canon/.*|sounds/voice/\\w+/classic/.*")
+                || rel.matches("(textures|models)/item/classic_relic/.*|(weapon_meshes|textures/entity/weapon)/up/djinn_weapon_\\w+_dark\\w*\\.(txt|png)");              // the Djinn weapons' old icons and old dark weapons
     }
 
     @Test

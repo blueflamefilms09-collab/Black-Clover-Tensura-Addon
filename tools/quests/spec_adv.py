@@ -65,6 +65,12 @@ add(st + "wiki_book", st + "first_grimoire", "Ask the Archive", "\"Everything is
 add(st + "questionnaire", st + "first_grimoire", "The Wizard's Questions",
     "\"Answer honestly, child. The soul cannot be lied to.\" - the Tower Wizard. Answer every question of the Tower Wizard and learn which magic is born in you.",
     "minecraft:enchanted_book", ev("wizard.questionnaire"), xp=15)
+add(st + "despair_leaf", st + "first_grimoire", "Never Give Up?",
+    "\"Despair... and the fifth leaf opens. A devil likes a broken heart.\" - a voice in your grimoire. Die with a four-leaf or double-spade grimoire and come back with it darkened.",
+    "anime_multiverse:grimoire_altar", ev("grimoire.despair"), frame="goal", xp=30)
+add(st + "spell_pick", st + "first_grimoire", "Straight to the Page",
+    "\"I already know which page I want.\" - a Magic Knight. Pick a spell from your spell book or spell wheel.",
+    "minecraft:book", ev("grimoire.pick"), xp=10)
 add(st + "meet_wizard", st + "first_grimoire", "A Word with the Wizard", "\"Ah, a new face. Sit down, sit down, I have questions for you.\" - the Tower Wizard. Speak with the wizard of a Grimoire Tower.",
     "minecraft:book", talk("anime_multiverse:tower_wizard"), xp=5)
 add(st + "tower_letter", "root", "A Letter with a Clover Seal", "\"A tower knows your name. Do not keep it waiting.\" - the letter. Read your Grimoire Summons: it tells you the way to the great Grimoire Tower.",
@@ -471,6 +477,10 @@ add(du + "mega_three_spirits", du + "mega_clue", "Two of Them Lied", "\"One of u
 # 7.69.0: the goals of locked rooms and the rule of every ten floors (labyrinth.mega.lockdown, labyrinth.mega.twist)
 add(du + "mega_twist", du + "mega", "House Rules", "\"Read the sign first. The last party did not.\" - an old dungeon explorer. Come into ten floors of the Mega-Dungeon that have their own rule.",
     "minecraft:warped_sign", ev("mega.twist"), xp=20)
+add(du + "mega_new_faces", du + "mega", "New Faces Downstairs", "\"The goblins got shields. The wolves got masks. I got a new route.\" - an old dungeon explorer. Defeat one of the monsters that moved into floors 1 to 20.",
+    "minecraft:bone", ev("mega.new_monster"), xp=20)
+add(du + "mega_hollow_knight", du + "mega_new_faces", "Nobody Home", "\"I knocked on the helmet. Something in there knocked back.\" - a dungeon explorer. Defeat a Hollow Knight.",
+    "minecraft:iron_helmet", ev("mega.new_monster", arg="hollow_knight"), xp=30)
 add(du + "mega_goal_hold", du + "mega", "Stand Your Ground", "\"Everyone runs from the light. Try standing in it.\" - an old dungeon explorer. Open a locked room by holding its circle.",
     "minecraft:glowstone", ev("mega.room_goal", arg="hold"), xp=30)
 add(du + "mega_goal_crystals", du + "mega", "Bad for Business", "\"The crystals pay for the lock. So break the bank.\" - an old dungeon explorer. Open a locked room by breaking its crystals.",
@@ -917,6 +927,14 @@ add(sk + "class_armour", sk + "learn_creator_of_avatars", "Dress for the Part", 
     "anime_multiverse:dawnward", have(*["anime_multiverse:" + c[0] for c in CLASS_ARMOUR], mode="any"), xp=15)
 for sid, full, nm, line in CLASS_ARMOUR:
     add(sk + "class_" + sid, sk + "class_armour", "Dressed: " + full, line + " Gather all four pieces of the " + nm + " set.", "anime_multiverse:" + sid,
+        have(*["anime_multiverse:" + sid + sfx for sfx in ("_hood", "", "_leggings", "_boots")]), frame="goal", xp=40)
+# The thirty outfits of the avatar creator as armour; texts and files come from tools/armour/build_outfits.py.
+_outfit = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lang", "outfit_armour.json"), encoding="utf8"))
+_outfits = [k.split(".")[2] for k in _outfit if k.startswith("item.") and k.endswith("_hood")]; _outfits = [k[:-5] for k in _outfits]
+_word = lambda name, end: _outfit["advancement.anime_multiverse.skills." + name + "." + end]
+add(sk + "outfit_armour", sk + "class_armour", _word("outfit_armour", "title"), _word("outfit_armour", "desc"), "anime_multiverse:outfit_wizard", have(*["anime_multiverse:" + c for c in _outfits], mode="any"), xp=15)
+for _n, sid in enumerate(_outfits):                                            # six chains of five: one column of thirty is too tall for the tab
+    add(sk + "class_" + sid, sk + ("outfit_armour" if _n < 6 else "class_" + _outfits[_n - 6]), _word("class_" + sid, "title"), _word("class_" + sid, "desc"), "anime_multiverse:" + sid,
         have(*["anime_multiverse:" + sid + sfx for sfx in ("_hood", "", "_leggings", "_boots")]), frame="goal", xp=40)
 
 import spec_arc  # noqa: E402,F401  1.61.0: the characters of the arcs (tools/quests/arc_roster.txt)

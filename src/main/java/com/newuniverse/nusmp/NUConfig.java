@@ -70,6 +70,9 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue FOUR_LEAF_CHANCE;
     public static final ModConfigSpec.DoubleValue FIVE_LEAF_CHANCE;
     public static final ModConfigSpec.DoubleValue DESPAIR_CHANCE;
+    /** Leaves come the anime way (see grimoire/LeafRules). */
+    public static final ModConfigSpec.BooleanValue LEAVES_LIKE_ANIME;
+    public static final ModConfigSpec.DoubleValue DESPAIR_DEATH_CHANCE;
     public static final ModConfigSpec.IntValue DEVIL_UNION_SECONDS;
     public static final ModConfigSpec.BooleanValue ANNOUNCE_THREE_LEAF;
     public static final ModConfigSpec.IntValue WEIGHT_CLOVER, WEIGHT_SPADE, WEIGHT_HEART, WEIGHT_DIAMOND;
@@ -127,7 +130,7 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue MASTERY_GAIN;                                                          // 5.22.0: one multiplier on how fast every mastery grows (skills, Saiyan forms, Lords, hero weapon forms)
     public static final ModConfigSpec.BooleanValue UC_FLAT_COSTS, UC_CLASS_MASTERY, UC_MASTERED_TIER, UC_MILESTONES, UC_CLASS_DAMAGE, SUMMONER_GOD_CLASS;
     public static final ModConfigSpec.DoubleValue UC_LATE_SHARE, UC_PLAIN_COST_PCT, UC_PLAIN_COST_REF;
-    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS, SUMMONER_CARD_LOSS, SUMMONER_HELL_MODE, SUMMONER_TENSURA_MAGIC, SUMMONER_NAMES, SUMMONER_FUSIONS, SUMMONER_ECHO, SUMMONER_MIREN, SUMMONER_MIREN_WANDER, SUMMONER_TRN_SKILLS, PARTY_REWORK, KRENA_KIT, DOGORA_KIT, CECILE_KIT, PARTY_WEAPONS, PARTY_MAGIC, KEEL_KIT, SUMMON_SOUNDS;
+    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS, SUMMONER_CARD_LOSS, SUMMONER_HELL_MODE, SUMMONER_TENSURA_MAGIC, SUMMONER_NAMES, SUMMONER_FUSIONS, SUMMONER_ECHO, SUMMONER_MIREN, SUMMONER_MIREN_WANDER, SUMMONER_TRN_SKILLS, PARTY_REWORK, KRENA_KIT, DOGORA_KIT, CECILE_KIT, PARTY_WEAPONS, PARTY_MAGIC, KEEL_KIT, SUMMON_SOUNDS, PARTY_SOUNDS;
     public static final ModConfigSpec.ConfigValue<String> SUMMONER_ECHO_BOSSES;
     public static final ModConfigSpec.ConfigValue<String> SUMMONER_BOOK_VISIBLE;      // 6.76.0: the Summoner pack (docs/owner/summoner_pack)
     public static final ModConfigSpec.DoubleValue SUMMONER_ARMY_POWER;
@@ -159,6 +162,7 @@ public final class NUConfig {
         PARTY_MAGIC = b.comment("The new cast effects of the party heroes (all party heroes). false = the simple shapes they had before.").define("partyMagic", true);
         KEEL_KIT = b.comment("Keel's own kit (docs/owner/summoner_pack/party/keel.md): 4 / 6 / 7 moves, mastery unlocks and costs. false = his skills use the shared party moves again (partyRework decides which list).").define("keelKit", true);
         SUMMON_SOUNDS = b.comment("Sounds of the party casts and of the summoned creatures. false = silent, as before.").define("summonSounds", true);
+        PARTY_SOUNDS = b.comment("The party heroes' casts have their own sounds. false = the vanilla sounds they had before.").define("partySounds", true);
         CECILE_KIT = b.comment("Cecile's own kit (docs/owner/summoner_pack/party/cecile.md): 4 / 7 / 8 moves with their own looks, five elemental bolts, mastery unlocks and costs. false = her skills use the shared party moves again (partyRework decides which list).").define("cecileKit", true);
         PARTY_WEAPONS = b.comment("Party hero moves that are weapon blows or shots need that weapon in hand (sword, axe, staff, bow, trident); buffs, heals and the like never do. false = no weapon is ever needed.").define("partyWeapons", true);
         KRENA_KIT = b.comment("Krena's own kit (docs/owner/summoner_pack/party/krena.md): 4 / 6 / 8 moves with their own looks, Overlord Sword, mounting a dragon follower and the Rider Dive. false = her skills use the shared party moves again (partyRework decides which list).").define("krenaKit", true);
@@ -248,6 +252,8 @@ public final class NUConfig {
         FOUR_LEAF_CHANCE = b.comment("Percent chance of a four-leaf grimoire.").defineInRange("fourLeafChance", 2.0, 0.0, 100.0);
         FIVE_LEAF_CHANCE = b.comment("Percent chance of a five-leaf grimoire (with a devil).").defineInRange("fiveLeafChance", 1.0, 0.0, 100.0);
         DESPAIR_CHANCE = b.comment("Chance (0-1) a four-leaf owner's grimoire darkens into a five-leaf when they die.").defineInRange("despairChance", 0.05, 0.0, 1.0);
+        LEAVES_LIKE_ANIME = b.comment("Leaves like the anime: the altar and the Sigil of Ascension add no leaf; a four-leaf (or double spade) can turn five-leaf (triple spade) when its owner dies (despairDeathChance). false = the old altar, sigil and despairChance.").define("leafUpgradesLikeTheAnime", true);
+        DESPAIR_DEATH_CHANCE = b.comment("Chance (0-1) a four-leaf or double-spade grimoire darkens when its owner dies, while leafUpgradesLikeTheAnime is on.").defineInRange("despairDeathChance", 0.15, 0.0, 1.0);
         DEVIL_UNION_SECONDS = b.defineInRange("devilUnionSeconds", 30, 1, 600);
         ANNOUNCE_THREE_LEAF = b.comment("Announce three-leaf grimoires to the whole server (four/five-leaf always are).").define("announceThreeLeaf", false);
         WEIGHT_CLOVER = b.comment("Kingdom weights at Grimoire Acceptance.").defineInRange("weightClover", 40, 0, 1000);
@@ -493,6 +499,7 @@ public final class NUConfig {
     public static boolean cecileKit() { return live(CECILE_KIT); }
     public static boolean keelKit() { return live(KEEL_KIT); }
     public static boolean summonSounds() { return live(SUMMON_SOUNDS); }
+    public static boolean partySounds() { return live(PARTY_SOUNDS); }
     public static boolean partyMagic() { return live(PARTY_MAGIC); }
     public static boolean dogoraKit() { return live(DOGORA_KIT); }
     public static boolean krenaKit() { return live(KRENA_KIT); }

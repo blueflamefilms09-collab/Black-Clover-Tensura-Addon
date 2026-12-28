@@ -137,7 +137,7 @@ class ElsdociaLineageTest {
 
     @Test
     void theTooltipCountsAgainstEveryMagic() {
-        assertEquals(101, ElsdociaMath.TOTAL_MAGICS);
+        assertEquals(99, ElsdociaMath.TOTAL_MAGICS);
         assertTrue(ElsdociaMath.MAX_MOTES >= 1);
     }
 }

@@ -27,6 +27,7 @@ public final class GateClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(GateClient::registerEffects);
+        modBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> e.registerBlockEntityRenderer(com.newuniverse.nusmp.labyrinth.gate.GateRegistry.GATE_HEART_BE.get(), GateHeartRenderer::new));
     }
 
     private static void registerEffects(RegisterDimensionSpecialEffectsEvent e) {

@@ -48,7 +48,7 @@ class FollowerFxTest {
     @Test
     void everyMoveHasItsFileItsLengthAndItsRow() throws IOException {
         Map<String, Integer> table = table();
-        assertEquals(149, table.size());
+        assertEquals(266, table.size());
         Set<String> files = new HashSet<>();
         try (var s = Files.list(DIR)) { s.filter(Files::isRegularFile).map(p -> p.getFileName().toString().replace(".fx.gz", "")).filter(n -> !n.endsWith("_shoot") && !n.endsWith("_idle")).forEach(files::add); }
         assertEquals(table.keySet(), files);

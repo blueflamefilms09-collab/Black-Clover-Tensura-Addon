@@ -165,7 +165,7 @@ public final class AvatarActions {
         if (c == null) { AvatarPathService.say(p, "need_out", "%s must be out beside you.", i.name); return; }
         var hit = p.pick(40, 1, false);
         var where = hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK ? net.minecraft.core.BlockPos.containing(hit.getLocation()) : p.blockPosition().relative(p.getDirection(), 12);
-        AvatarPathService.say(p, "base", "%s", AvatarBase.request(p, c, i, style < 0 || style >= AvatarHouse.STYLES ? -1 : style, where));
+        AvatarPathService.say(p, "base", "%s", AvatarBase.request(p, c, i, style < 0 || style >= AvatarHouse.KINDS ? -1 : style, where));
     }
 
     /** The creation screen's Create button. Every choice is checked here; looks count only once Customize is bought. */

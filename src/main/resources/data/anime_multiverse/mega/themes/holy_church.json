@@ -33,5 +33,29 @@
   "ambient": "minecraft:white_ash",
   "light": 1,
   "sound": {"id": "minecraft:block.bell.resonate", "volume": 0.3, "pitch": 0.5, "every": 10},
-  "danger": 0.9
+  "danger": 0.9,
+  "dress": {
+    "families": {},
+    "cloth": "white",
+    "glass": "yellow",
+    "lamp": "minecraft:ochre_froglight",
+    "vein": ["minecraft:white_concrete", 0.12],
+    "ground": ["minecraft:smooth_quartz", 0.2],
+    "heap": ["minecraft:smooth_quartz", "minecraft:smooth_quartz", 0.08],
+    "hang": ["minecraft:chain", "minecraft:lantern", 6, 0.07],
+    "mist": "#C8B07A",
+    "crest": {"body": "minecraft:yellow_concrete", "glow": "minecraft:ochre_froglight", "rows": [
+      ".....###.....",
+      ".....###.....",
+      ".....###.....",
+      ".#####o#####.",
+      ".####ooo####.",
+      ".#####o#####.",
+      ".....###.....",
+      ".....###.....",
+      ".....###.....",
+      ".....###.....",
+      "....#####...."
+    ]}
+  }
 }
