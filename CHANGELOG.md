@@ -1,5 +1,41 @@
 # Changelog
 
+## 7.87.0: sew your own cloak
+
+### Armour
+- **NEW:** the Cloak Table (string, wool, planks). Six shapes, four patterns, five collars, five clasps, 16 dyes for cloth, trim, lining and thread, and a badge you draw yourself or pick from eight. 8 wool, 4 string and the dyes make a cloak; a cloak in your hand can be changed later.
+- **NEW:** up to three cores or rare monster parts go into a cloak, and each gives it a passive effect: Spirit Cores, Devil Cores, Boss Cores, Mana Cores, the slime, golem and shadow cores, and Tensura's daemon core, Charybdis scale, unicorn horn and others. The full list: `docs/owner/cloaks.md`.
+- **NEW:** a cloak place in Curios, so a cloak goes over any armour. Cloaks also hang on armour stands. Sneak + right-click puts the hood up or down.
+- **NEW:** two advancements (The Squads).
+- Settings: `anime_multiverse/cloak-server.toml` (price, number and strength of cores, off), `robes.ownCloaks` in `flatprops-client.toml` (do not show them).
+- Admins: `/multiverse cloak <players> [1-6] [cores]`, `/multiverse menu cloak_table`.
+- Cost: at most 12 boxes a wearer, one look a second per player, one small packet per sewing.
+
+## 7.86.0: the Magic Knight robes as in Black Clover, one for every squad
+
+### Armour
+- **REPLACED (look only):** the robes of Black Bull, Golden Dawn, Silver Eagle, Crimson Lion and Coral Peacock are drawn after the series: short robes over plain clothes, the hood down the back, no horns or other headgear. The head piece pulls the hood up; Silver Eagle and Crimson Lion have no hood, so theirs shows nothing. New icons.
+- **NEW:** the robes of Blue Rose, Green Mantis, Purple Orca and Aqua Deer, and the robes of Asta, Noelle, Vangeance, Nozel, Fuegoleon, Charlotte, Jack the Ripper and the Magic Emperor: 12 sets, 48 pieces, each with set bonuses and engravings.
+- **NEW:** recipes for all 17 sets, three advancements (The Squads).
+- **FIXED:** a robe on an armour stand or a mob looks like the robe on a player.
+- **FIXED:** the Boss Core armours and the Trophy Plate drew a second, plain suit over their own 3D armour, which made them look too big.
+- **FIXED:** armour stands show the 3D armour (Boss Core, Drakescale, Shadowsteel, Trophy Plate, Saiyan alloy, Lucifero and the others) instead of a plain suit, up to 32 blocks away.
+- **FIXED:** the boots of the 48 class armours and outfits had the same recipe as the hood, so only one of the two could be made. Boots are now made with the open side up.
+- **KEPT:** ids, armour and bonuses of the five older robes. Their look of before: `robes.squadLook` off in `anime_multiverse/flatprops-client.toml`.
+- Admins: `/classarmour give <player> <robe id|robes>`.
+- Cost: under 70 boxes for a whole set, nothing per tick beyond the once-a-second look at the robe that was there, no packets.
+
+## 7.85.0: the Black Cat's own quest page, Djinn weapons held where you can see them
+
+### Black Cat
+- **NEW:** a chapter "The Black Cat" in the quest book, the last one of The Journey: 18 quests for the start, the six ranks, six race skills, Black Thunder, Death's Edge and the sword bond, on a painted page of its own. It uses the advancements that exist.
+- **FIXED:** a rank passed within two seconds, or set by an admin, never gave its advancement. Being at a rank now also counts the ranks below it, once each.
+- Servers that already installed the quest book: `/anime_multiverse quests update`, then `/ftbquests reload`.
+- Cost: at most 9 small checks per Black Cat every 2 seconds, no new packets.
+
+### Djinns
+- **REPLACED (first person only):** 20 more Djinn weapons, light and dark, are held higher, with the fist closed round the grip like the 17 custom ones. Their old looks follow. Models, damage, reach, price, cooldowns and the third-person hold are as before.
+
 ## 7.84.0: the staffs have moves of their own
 
 ### Relics

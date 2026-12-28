@@ -11,6 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -45,6 +46,7 @@ public final class ArmorItems {
     public static boolean isLibraryArmor(Item item) {
         if (!(item instanceof ArmorItem) || item instanceof RelicArmorItem
                 || item instanceof com.newuniverse.nusmp.gachaarmour.GachaArmourItems.GearItem) return false;             // follower and class armour bring their own worn model (GachaArmourClient)
+        if (item instanceof com.newuniverse.nusmp.item.RobeItem r && r.seriesLook()) return false;          // the robes of the series likewise (RobeWorn)
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
         return id != null && "anime_multiverse".equals(id.getNamespace());
     }
@@ -65,11 +67,16 @@ public final class ArmorItems {
      */
     public static void collect(AbstractClientPlayer p, List<WornLibrary.Ensemble> out) {
         if (!RelicFxOptions.models()) return;
-        for (EquipmentSlot slot : SLOTS) {
-            WornLibrary.Ensemble e = of(p.getItemBySlot(slot), slot);
-            if (e != null) out.add(e);
-        }
+        armour(p, out);
         collectCurios(p, out);
+    }
+
+    /** The armour alone, head to feet. */
+    static void armour(LivingEntity e, List<WornLibrary.Ensemble> out) {
+        for (EquipmentSlot slot : SLOTS) {
+            WornLibrary.Ensemble w = of(e.getItemBySlot(slot), slot);
+            if (w != null) out.add(w);
+        }
     }
 
     private record CurioCache(long tick, List<WornLibrary.Ensemble> sets) {}
@@ -107,11 +114,11 @@ public final class ArmorItems {
     }
 
     /**
-     * Should the older renderer of this item (the 3D GeckoLib robe) draw nothing because the model library draws it? Only for a player wearing it, with the option on and a
-     * model available: a mob or an armour stand wearing the item still gets the older renderer, so nothing is ever invisible.
+     * Should the older renderer of this item (the 3D GeckoLib robe) draw nothing because the model library draws it? Only for a player or an armour stand (7.86.0) wearing it, with the
+     * option on and a model available: a mob wearing the item still gets the older renderer, so nothing is ever invisible.
      */
     public static boolean replaces(LivingEntity wearer, ItemStack stack, EquipmentSlot slot) {
-        return wearer instanceof AbstractClientPlayer && slot != null && RelicFxOptions.models() && of(stack, slot) != null;
+        return (wearer instanceof AbstractClientPlayer || wearer instanceof ArmorStand a && ArmorStandWorn.near(a)) && slot != null && RelicFxOptions.models() && of(stack, slot) != null;
     }
 
     /** A humanoid model with no cubes: handed to the armour layer in place of an older renderer, it draws nothing. */

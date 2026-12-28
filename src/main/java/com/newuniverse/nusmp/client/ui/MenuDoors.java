@@ -28,6 +28,7 @@ public final class MenuDoors {
             case "order_book" -> { com.newuniverse.nusmp.client.neworder.OrderClient.openForShot(true); yield null; }
             case "system_edit" -> new com.newuniverse.nusmp.client.mega.system.SystemEditScreen(null);
             case "system_stats" -> new com.newuniverse.nusmp.client.mega.system.SystemStatsScreen(null);
+            case "cloak_table" -> new com.newuniverse.nusmp.client.cloak.CloakScreen(net.minecraft.client.Minecraft.getInstance().player.blockPosition());
             case "gui_size" -> new GuiSizeScreen(null, null);
             case "gui_move" -> new com.newuniverse.nusmp.client.ui.move.GuiMoveScreen(null);
             default -> null;

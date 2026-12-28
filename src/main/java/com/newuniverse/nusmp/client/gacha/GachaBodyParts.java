@@ -42,7 +42,8 @@ public final class GachaBodyParts {
         if (p == null) {
             java.util.function.Predicate<String> f = switch (slot) {
                 case "head" -> b -> b.equals("armorHead");
-                case "chest" -> b -> b.equals("armorBody") || b.equals("armorRightArm") || b.equals("armorLeftArm");
+                case "chest" -> b -> b.equals("armorBody") || b.equals("armorHoodDown") || b.equals("armorRightArm") || b.equals("armorLeftArm");
+                case "chest_up" -> b -> b.equals("armorBody") || b.equals("armorRightArm") || b.equals("armorLeftArm");
                 case "legs" -> b -> b.equals("armorRightLeg") || b.equals("armorLeftLeg");
                 default -> b -> b.equals("armorRightBoot") || b.equals("armorLeftBoot");
             };
@@ -78,7 +79,7 @@ public final class GachaBodyParts {
         } catch (Exception e) { return NONE; }
     }
 
-    static Parts build(String id, String suffix, java.util.function.Predicate<String> bones, JsonObject root) {
+    public static Parts build(String id, String suffix, java.util.function.Predicate<String> bones, JsonObject root) {
         JsonObject geo = root.getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();
         JsonObject desc = geo.getAsJsonObject("description");
         int tw = desc.get("texture_width").getAsInt(), th = desc.get("texture_height").getAsInt();
@@ -118,7 +119,7 @@ public final class GachaBodyParts {
     private static String key(String bone) {
         return switch (bone) {
             case "x_head", "armorHead" -> "head";
-            case "x_body", "armorBody" -> "body";
+            case "x_body", "armorBody", "armorHoodDown" -> "body";
             case "armorRightArm" -> "rightArm";
             case "armorLeftArm" -> "leftArm";
             case "armorRightLeg", "armorRightBoot" -> "rightLeg";

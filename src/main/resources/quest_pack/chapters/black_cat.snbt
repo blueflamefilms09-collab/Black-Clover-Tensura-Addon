@@ -1,0 +1,587 @@
+{
+	id: "57DB2009F50658A9"
+	group: "5D0FDBAA39C60882"
+	order_index: 22
+	filename: "black_cat"
+	icon: {
+		id: "ftbquests:custom_icon"
+		components: {
+			"ftbquests:icon": "anime_multiverse:textures/gui/quests/black_cat_1.png"
+		}
+	}
+	default_hide_dependency_lines: true
+	quests: [
+		{
+			id: "057E990619F70A4A"
+			x: 0.0d
+			y: 8.7d
+			shape: "rsquare"
+			size: 1.25d
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/skill/cat_instinct.png"
+				}
+			}
+			tasks: [
+				{
+					id: "4036784C40FDF991"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "1ADE5A85CC5169CE"
+					type: "xp"
+					xp: 25
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "267AF7AF0E742461"
+			x: 2.4000000000000004d
+			y: 7.800000000000001d
+			size: 1.4d
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/gui/quests/black_cat_1.png"
+				}
+			}
+			dependencies: ["057E990619F70A4A"]
+			tasks: [
+				{
+					id: "660ECD9C0D112FCC"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/black_cat"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "1DEAFEA8D15F762F"
+					type: "xp"
+					xp: 20
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "15CF72EEB78EDB74"
+			x: 5.1d
+			y: 6.5249999999999995d
+			size: 1.5d
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/gui/quests/black_cat_2.png"
+				}
+			}
+			dependencies: ["267AF7AF0E742461"]
+			tasks: [
+				{
+					id: "30B440314875AEC7"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/shadow_cat"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "4452707462A5A41A"
+					type: "xp"
+					xp: 20
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "6823F1CC463CA754"
+			x: 6.6000000000000005d
+			y: 4.574999999999999d
+			shape: "diamond"
+			size: 1.75d
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/gui/quests/black_cat_3.png"
+				}
+			}
+			dependencies: ["15CF72EEB78EDB74"]
+			tasks: [
+				{
+					id: "2BF497F39B331D3A"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/black_tiger"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "39D04E93EAF8089F"
+					type: "xp"
+					xp: 50
+					auto: "enabled"
+				}
+				{
+					id: "7D5358612D7A7C06"
+					type: "loot"
+					table_id: 7255529209430744368L
+				}
+			]
+		}
+		{
+			id: "1CA92ED862BA550D"
+			x: 9.45d
+			y: 4.125d
+			shape: "diamond"
+			size: 1.85d
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/gui/quests/black_cat_4.png"
+				}
+			}
+			dependencies: ["6823F1CC463CA754"]
+			tasks: [
+				{
+					id: "7B3A4CD69B717492"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/storm_tiger"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "58A4107F3A0D50D7"
+					type: "xp"
+					xp: 50
+					auto: "enabled"
+				}
+				{
+					id: "58021FBE57841C0B"
+					type: "loot"
+					table_id: 7255529209430744368L
+				}
+			]
+		}
+		{
+			id: "40579EF70B5513D7"
+			x: 10.95d
+			y: 2.0250000000000004d
+			shape: "diamond"
+			size: 1.95d
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/gui/quests/black_cat_5.png"
+				}
+			}
+			dependencies: ["1CA92ED862BA550D"]
+			tasks: [
+				{
+					id: "6859FFCDDFCC714E"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/celestial"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "6EF0E8CDF534184D"
+					type: "xp"
+					xp: 50
+					auto: "enabled"
+				}
+				{
+					id: "237FB029BE6050AB"
+					type: "loot"
+					table_id: 7255529209430744368L
+				}
+			]
+		}
+		{
+			id: "5AE24C3502309F33"
+			x: 13.950000000000001d
+			y: 0.8250000000000001d
+			shape: "hexagon"
+			size: 2.2d
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/gui/quests/black_cat_6.png"
+				}
+			}
+			dependencies: ["40579EF70B5513D7"]
+			tasks: [
+				{
+					id: "24EF0FBFABBFFF01"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/thunder_sovereign"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "09D73B8E1953D178"
+					type: "xp"
+					xp: 100
+					auto: "enabled"
+				}
+				{
+					id: "092754FD2A36D1E2"
+					type: "choice"
+					table_id: 9171611916907347595L
+				}
+			]
+		}
+		{
+			id: "2EE90C1318F273D9"
+			x: 3.2249999999999996d
+			y: 5.699999999999999d
+			shape: "square"
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/skill/cat_reflex.png"
+				}
+			}
+			dependencies: ["267AF7AF0E742461"]
+			optional: true
+			tasks: [
+				{
+					id: "7DF59E8C6372E810"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/cat_reflex"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "6A7F4620904A67ED"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "1078DB8D452B7F1D"
+			x: 7.425000000000001d
+			y: 6.9750000000000005d
+			shape: "square"
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/skill/shadow_prowl.png"
+				}
+			}
+			dependencies: ["15CF72EEB78EDB74"]
+			optional: true
+			tasks: [
+				{
+					id: "4BD38EEAFE70CB1A"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/shadow_prowl"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "67E9F1FA644B51FD"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "4650660DA7E95E01"
+			x: 7.425000000000001d
+			y: 2.625d
+			shape: "square"
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/skill/predators_mark.png"
+				}
+			}
+			dependencies: ["6823F1CC463CA754"]
+			optional: true
+			tasks: [
+				{
+					id: "6F26D3EBBB4B1EEB"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/predators_mark"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "400B2B1789057570"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "204BC75510FA158F"
+			x: 11.25d
+			y: 6.0d
+			shape: "square"
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/skill/storm_charge.png"
+				}
+			}
+			dependencies: ["1CA92ED862BA550D"]
+			optional: true
+			tasks: [
+				{
+					id: "513ABED0827CF062"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/storm_charge"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "7AE0B0DA76A1EF0F"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "5324F15384F0C83A"
+			x: 9.0d
+			y: 0.5249999999999999d
+			shape: "square"
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/skill/celestial_roar.png"
+				}
+			}
+			dependencies: ["40579EF70B5513D7"]
+			optional: true
+			tasks: [
+				{
+					id: "3BB378E88B4CD3BC"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/celestial_roar"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "6CE7FE59FC323A5E"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "3B5788A958C3CC7B"
+			x: 13.350000000000001d
+			y: 3.75d
+			shape: "square"
+			size: 1.25d
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/skill/black_thunder_awakening.png"
+				}
+			}
+			dependencies: ["40579EF70B5513D7"]
+			tasks: [
+				{
+					id: "58E92C8B4A14B35A"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/black_thunder"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "63F1F626B0F7177B"
+					type: "xp"
+					xp: 50
+					auto: "enabled"
+				}
+				{
+					id: "46C1F6C651A612F9"
+					type: "loot"
+					table_id: 7255529209430744368L
+				}
+			]
+		}
+		{
+			id: "48A0382C0715A85C"
+			x: 11.7d
+			y: -0.07500000000000001d
+			shape: "square"
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/skill/celestial_instinct.png"
+				}
+			}
+			dependencies: ["40579EF70B5513D7"]
+			optional: true
+			tasks: [
+				{
+					id: "6CA61655B8CEB6DF"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/deaths_edge"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "298B9B02759C2943"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "659E6088A463EE1F"
+			x: 16.049999999999997d
+			y: 2.8499999999999996d
+			shape: "square"
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/skill/sovereigns_domain.png"
+				}
+			}
+			dependencies: ["5AE24C3502309F33"]
+			optional: true
+			tasks: [
+				{
+					id: "6D48699918E3D3FD"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/sovereigns_domain"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "0911FA47678DED29"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "6FB81593D7C73055"
+			x: 7.5d
+			y: 8.82d
+			shape: "square"
+			size: 1.25d
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/skill/shishou.png"
+				}
+			}
+			dependencies: ["267AF7AF0E742461"]
+			tasks: [
+				{
+					id: "266BE57C34BD3CAB"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/bond"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "1ED62AFE2E322F9F"
+					type: "xp"
+					xp: 50
+					auto: "enabled"
+				}
+				{
+					id: "6A057A2E148BAF7D"
+					type: "loot"
+					table_id: 7255529209430744368L
+				}
+			]
+		}
+		{
+			id: "6B5520FA07012E46"
+			x: 10.5d
+			y: 8.459999999999999d
+			shape: "square"
+			icon: {
+				id: "anime_multiverse:shishou"
+			}
+			dependencies: ["6FB81593D7C73055"]
+			optional: true
+			tasks: [
+				{
+					id: "727DF86579E89CBB"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/twin_cast"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "386F76D709574A18"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "5156A4444F7344CB"
+			x: 13.5d
+			y: 8.084999999999999d
+			shape: "square"
+			icon: {
+				id: "minecraft:iron_chestplate"
+			}
+			dependencies: ["6FB81593D7C73055"]
+			optional: true
+			tasks: [
+				{
+					id: "40B018C3D4805524"
+					type: "advancement"
+					advancement: "anime_multiverse:sword/sword_armour"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "4B64B79AA7DAFCA1"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+	images: [
+		{
+			x: 7.574999999999999d
+			y: 4.3500000000000005d
+			width: 22.925d
+			height: 14.875d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/black_cat.png"
+			order: -1
+			position_locked: true
+		}
+	]
+}

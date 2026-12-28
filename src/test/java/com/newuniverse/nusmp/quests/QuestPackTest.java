@@ -174,6 +174,22 @@ class QuestPackTest {
         for (String start : deps.keySet()) visit(start, deps, state);
     }
 
+    /** A picture that is missing shows as the pink and black square in the book. */
+    @Test
+    void picturesExist() throws IOException {
+        Pattern tex = Pattern.compile("(?:\"ftbquests:icon\"|\\bimage): \"([^\"]*)\"");
+        int seen = 0;
+        for (Path p : chapterFiles()) {
+            var m = tex.matcher(Files.readString(p));
+            while (m.find()) {
+                String t = m.group(1);
+                assertTrue(t.startsWith("anime_multiverse:") && Files.isRegularFile(Path.of("src/main/resources/assets", t.split(":"))), p.getFileName() + ": no picture " + t);
+                seen++;
+            }
+        }
+        assertTrue(seen >= 18, "the Black Cat chapter has its icons and its page, found " + seen);
+    }
+
     private static void visit(String n, Map<String, List<String>> deps, Map<String, Integer> state) {
         Integer st = state.get(n);
         if (st != null) {
