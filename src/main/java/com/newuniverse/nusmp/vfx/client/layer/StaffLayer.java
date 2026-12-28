@@ -13,7 +13,7 @@ import java.util.Set;
 
 /**
  * Why: one picture per staff move (docs/owner/handoff/staff_abilities_table.md). One shape, {@code STAFF_MOVE}; the seed is the {@link StaffFx.Kind}. White masks that already exist, tinted here; the
- * skulls, the ghost cat and the fire palms are small blocky {@link SolidParts} models (docs/visual/flat_props.md: no flat cut-outs).
+ * skulls and the ghost cat are small blocky {@link SolidParts} models (docs/visual/flat_props.md: no flat cut-outs); the fire palms are built from tongues of flame.
  * <b>Budget (rule 11).</b> Every loop is a constant of at most 24; every picture stays under the buffer's 100 quads (the Borg shield, at 85, is the worst); nothing is kept between frames.
  */
 public final class StaffLayer extends AbstractVfxLayer {
@@ -21,7 +21,7 @@ public final class StaffLayer extends AbstractVfxLayer {
 
     private static final ResourceLocation GLOW = t("greed_glow"), CORE = t("greed_core"), RING = t("greed_ring"), RUNES = t("greed_runes"), FLAME = t("greed_flame"), TEETH = t("greed_teeth"),
             VOID = t("greed_void"), GLINT = t("greed_glint"), CRACK = t("greed_crack"), FLASH = t("greed_flash"), PETAL = t("petal_0"), PAGE = t("page_0"), EMBER = t("ember_0"),
-            PAW = t("beast_paw"), CLOCK = t("judgment_clock"), DIAL = t("magic_sigil_clock"), WISP = t("soul_wisp_0");
+            PAW = t("beast_paw"), TONGUE = t("fire_tongue"), CLOCK = t("judgment_clock"), DIAL = t("magic_sigil_clock"), WISP = t("soul_wisp_0");
 
     private static final int[] SCHOOL = {0xFF5A90FF, 0xFFFFE060, 0xFFD8E8FF, 0xFFFF80C0, 0xFFFF5830, 0xFFB070FF, 0xFF60E060, 0xFFFFA840};
     private static final Vector3f UP = new Vector3f(0, 1, 0);
@@ -73,8 +73,8 @@ public final class StaffLayer extends AbstractVfxLayer {
             case WISP -> {
                 float head = Math.min(1f, p * 2.2f);
                 Vector3f at = lerp(a, b, head).add(Mth.sin(age * 0.8f) * 0.2f * (1 - head), Mth.sin(age * 0.5f) * 0.15f + head * 0.9f, 0);
-                buf.billboard(ctx, WISP, VfxBlend.ADD, at, 0.55f, 0, al(0xFFFFFFFF, fade));
-                glow(ctx, buf, at, 0.9f, col, fade);
+                buf.billboard(ctx, WISP, VfxBlend.ADD, at, 1.05f, 0, al(0xFFFFFFFF, fade));
+                glow(ctx, buf, at, 1.7f, col, fade);
                 if (head >= 1f) buf.ring(RING, VfxBlend.ADD, VfxPose.ground(new Vector3f(b).add(0, -0.3f, 0)), 0.55f, 0.75f, ctx.seg(20, 10), 3, age * 0.04f, al(col, fade));
             }
             case ASH -> {
@@ -180,7 +180,7 @@ public final class StaffLayer extends AbstractVfxLayer {
                 side.normalize();
                 for (int i = -1; i <= 1; i += 2) {
                     Vector3f at = new Vector3f(b).add(new Vector3f(side).mul(i * (1.15f + (1 - close) * 2.2f))).add(0, (1 - close) * 2.2f + 0.4f, 0);
-                    palm(buf, at, i, tall * 0.62f, col, fade);
+                    palm(ctx, buf, at, i, tall * 0.66f, age, fade);
                     buf.billboard(ctx, GLOW, VfxBlend.ADD, at, tall * 1.3f, 0, al(col, 0.3f * fade));
                 }
                 if (close >= 1f) {
@@ -203,7 +203,7 @@ public final class StaffLayer extends AbstractVfxLayer {
                 }
                 Vector3f at = lerp(a, b, p).add(0, 0.7f + Mth.sin(p * Mth.PI) * 1.3f, 0);
                 Vector3f run = dir(a, b);
-                cat(ctx, buf, at, (float) Mth.atan2(-run.z, run.x), (0.5f - p) * 0.9f, 1.25f, col, fade);
+                cat(buf, at, (float) Mth.atan2(-run.z, run.x), (0.5f - p) * 0.9f, 1.25f, col, fade);
                 glow(ctx, buf, at, 1.0f, col, 0.5f * fade);
             }
             case CAT_SPEAK -> {
@@ -215,7 +215,7 @@ public final class StaffLayer extends AbstractVfxLayer {
             }
             case CAT_FORM -> {
                 Vector3f over = new Vector3f(a).add(0, 2.5f + p * 0.6f, 0);
-                cat(ctx, buf, over, facing(over), 0, 1.4f + p * 0.5f, col, fade);
+                cat(buf, over, facing(over), 0, 1.4f + p * 0.5f, col, fade);
                 for (int i = 0; i < 6; i++) {
                     float ang = age * 0.12f + i * 1.047f;
                     buf.billboard(ctx, PAW, VfxBlend.ADD, new Vector3f(a).add(Mth.cos(ang), 0.2f + i * 0.22f, Mth.sin(ang)), 0.32f, ang, al(col, fade));
@@ -263,7 +263,7 @@ public final class StaffLayer extends AbstractVfxLayer {
         for (int i = 0; i < 10; i++) {
             float x = (p * 1.3f + i * 0.1f) % 1f, ang = i * 0.63f + age * 0.25f;
             Vector3f at = lerp(a, b, x).add(new Vector3f(side(a, b)).mul(Mth.cos(ang) * 0.35f * x)).add(0, Mth.sin(ang) * 0.35f * x, 0);
-            buf.billboard(ctx, i % 2 == 0 ? GLINT : sign, VfxBlend.ADD, at, 0.22f, ang, al(col, fade * (1 - x * 0.6f)));
+            buf.billboard(ctx, i % 2 == 0 ? GLINT : sign, VfxBlend.ADD, at, 0.36f, ang, al(col, fade * (1 - x * 0.6f)));
         }
         glow(ctx, buf, front, 1.0f, col, 0.7f * fade);
     }
@@ -323,33 +323,47 @@ public final class StaffLayer extends AbstractVfxLayer {
     }
 
     /** A blocky ghost cat stretched out in a leap, nose along local +x (no tail: the owner had it taken off the staff). */
-    private static void cat(VfxRenderContext ctx, VfxVertexBuffer buf, Vector3f c, float yaw, float tilt, float size, int col, float fade) {
-        int fur = 0xFF000000 | VfxVertexBuffer.whiten(col, 0.6f), eye = 0xFF302010;
-        SolidParts.Model m = SolidParts.begin(c, yaw, tilt, size, 0.9f * fade)
-                .box(-0.45f, 0f, -0.17f, 0.35f, 0.34f, 0.17f, SolidParts.BONE, fur)
-                .box(0.3f, 0.2f, -0.21f, 0.68f, 0.56f, 0.21f, SolidParts.BONE, fur)
+    private static void cat(VfxVertexBuffer buf, Vector3f c, float yaw, float tilt, float size, int col, float fade) {
+        int fur = 0xFF000000 | VfxVertexBuffer.whiten(col, 0.85f), eye = 0xFF302010;
+        SolidParts.Model m = SolidParts.begin(c, yaw, tilt, size, 0.75f * fade)
+                .box(-0.45f, 0f, -0.17f, 0.35f, 0.34f, 0.17f, SolidParts.SILVER, fur)
+                .box(0.3f, 0.2f, -0.21f, 0.68f, 0.56f, 0.21f, SolidParts.SILVER, fur)
                 .box(0.68f, 0.38f, -0.15f, 0.7f, 0.47f, -0.06f, SolidParts.DARK, eye)
                 .box(0.68f, 0.38f, 0.06f, 0.7f, 0.47f, 0.15f, SolidParts.DARK, eye);
         for (int s = -1; s <= 1; s += 2) {
-            m.pyramid(0.42f, 0.56f, s * 0.13f, 0.08f, 0.07f, 0.42f, 0.76f, s * 0.14f, SolidParts.BONE, fur)
-                    .box(0.28f, -0.14f, s * 0.11f - 0.06f, 0.68f, 0.02f, s * 0.11f + 0.06f, SolidParts.BONE, fur)
-                    .box(-0.78f, -0.14f, s * 0.11f - 0.06f, -0.34f, 0.04f, s * 0.11f + 0.06f, SolidParts.BONE, fur);
+            m.pyramid(0.42f, 0.56f, s * 0.13f, 0.08f, 0.07f, 0.42f, 0.76f, s * 0.14f, SolidParts.SILVER, fur)
+                    .box(0.28f, -0.14f, s * 0.11f - 0.06f, 0.68f, 0.02f, s * 0.11f + 0.06f, SolidParts.SILVER, fur)
+                    .box(-0.78f, -0.14f, s * 0.11f - 0.06f, -0.34f, 0.04f, s * 0.11f + 0.06f, SolidParts.SILVER, fur);
         }
         m.draw(buf);
-        buf.billboard(ctx, GLOW, VfxBlend.ADD, c, size * 1.8f, 0, al(col, 0.35f * fade));
     }
 
-    /** A giant blocky hand of fire standing with its palm to the camera, its thumb toward the foe ({@code thumb} = -1 or 1). */
-    private static void palm(VfxVertexBuffer buf, Vector3f c, int thumb, float half, int col, float fade) {
-        int fire = 0xFF000000 | VfxVertexBuffer.whiten(col, 0.3f), tip = 0xFF000000 | VfxVertexBuffer.whiten(col, 0.65f);
-        SolidParts.Model m = SolidParts.begin(c, facing(c), 0, half, 0.95f * fade)
-                .box(-0.45f, -0.85f, -0.14f, 0.43f, 0.15f, 0.14f, SolidParts.BONE, fire)
-                .box(Math.min(0.43f * thumb, 0.72f * thumb), -0.6f, -0.11f, Math.max(0.43f * thumb, 0.72f * thumb), -0.05f, 0.11f, SolidParts.BONE, tip);
-        for (int f = 0; f < 4; f++) {
-            float x = -0.45f + f * 0.23f, top = f == 1 ? 0.98f : f == 2 ? 0.94f : 0.78f;
-            m.box(x, 0.15f, -0.1f, x + 0.19f, top, 0.1f, SolidParts.BONE, tip);
+    /** A giant hand of living flame with its palm to the camera, its thumb toward the foe ({@code thumb} = -1 or 1): tongues of fire for the palm, the four fingers and the thumb. */
+    private static void palm(VfxRenderContext ctx, VfxVertexBuffer buf, Vector3f c, int thumb, float half, float age, float fade) {
+        Vector3f toward = new Vector3f(-c.x, 0, -c.z);
+        if (toward.lengthSquared() < 1.0e-6f) toward.set(0, 0, 1);
+        Vector3f right = new Vector3f(UP).cross(toward.normalize()).mul(half), up = new Vector3f(0, half, 0);
+        for (VfxBlend blend : new VfxBlend[]{VfxBlend.ALPHA, VfxBlend.ADD}) {                // a painted body that reads against any sky, then its own light
+            int col = al(0xFFFFFFFF, (blend == VfxBlend.ALPHA ? 1f : 0.6f) * fade);
+            for (int i = -1; i <= 1; i++) tongue(buf, blend, c, right, up, i * 0.24f, -1.15f, i * 0.2f, 0.5f, 1.15f, col);
+            for (int f = 0; f < 4; f++) {
+                float x = -0.42f + f * 0.28f, top = (f == 1 ? 1.45f : f == 2 ? 1.38f : f == 3 ? 1.12f : 1.2f) + Mth.sin(age * 0.7f + f * 1.7f) * 0.07f;
+                tongue(buf, blend, c, right, up, x * 0.85f, -0.3f, x * 1.45f, top, 0.56f, col);
+            }
+            tongue(buf, blend, c, right, up, 0.1f * thumb, -0.75f, 1.05f * thumb, 0.25f, 0.6f, col);
         }
-        m.draw(buf);
+        buf.billboard(ctx, CORE, VfxBlend.ADD, new Vector3f(c).sub(0, half * 0.35f, 0), half * 0.6f, 0, al(0xFFFFC860, fade));
+    }
+
+    /** One tongue of fire from a base to a tip, both in the hand's own flat plane. */
+    private static void tongue(VfxVertexBuffer buf, VfxBlend blend, Vector3f c, Vector3f right, Vector3f up, float bx, float by, float tx, float ty, float width, int col) {
+        float dx = tx - bx, dy = ty - by, k = width * 0.5f / Math.max(0.01f, Mth.sqrt(dx * dx + dy * dy)), px = dy * k, py = -dx * k;
+        buf.quad(TONGUE, blend, at(c, right, up, tx - px, ty - py), at(c, right, up, tx + px, ty + py), at(c, right, up, bx + px, by + py), at(c, right, up, bx - px, by - py),
+                0, 0, 1, 1, col, col, col, col);
+    }
+
+    private static Vector3f at(Vector3f c, Vector3f right, Vector3f up, float x, float y) {
+        return new Vector3f(c).add(right.x * x + up.x * y, right.y * x + up.y * y, right.z * x + up.z * y);
     }
 
     /** A crown of teeth round a point; a negative height hangs them down. */
