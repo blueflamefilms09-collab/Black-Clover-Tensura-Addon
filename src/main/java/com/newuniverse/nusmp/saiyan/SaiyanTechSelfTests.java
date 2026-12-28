@@ -62,7 +62,7 @@ public final class SaiyanTechSelfTests {
             var ex = TensuraStorages.getExistenceFrom(p);
             double max = SaiyanKi.max(p);
             if (ex == null || !(max > 1.0)) return Result.ok("the techniques were NOT exercised (the stand-in has no Tensura magicule data)");
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             s.stamina = SaiyanManager.staminaMax(s);
             s.readyAt.clear();
 
@@ -73,7 +73,7 @@ public final class SaiyanTechSelfTests {
             float big = SaiyanTechniques.absorb(p, r, 1.0e6f, now);
             if (!(big > 0f) || big >= 1.0e6f || r.tech.barrier > 0.0) return Result.fail("a huge blow did not break the Ki Barrier and pass only the rest");
             if (SaiyanTechniques.absorb(p, r, 7f, now) != 7f) return Result.fail("a broken Ki Barrier still soaked");
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             if (SaiyanTechniques.barrier(p, s, r, now)) return Result.fail("the Ki Barrier ignored its cool-down");
 
             // the three Goku techniques need the Ultimate
@@ -92,7 +92,7 @@ public final class SaiyanTechSelfTests {
             int before = level.getEntities((Entity) null, box, e -> true).size();
 
             // Instant Transmission: moves within range and cools down, or refuses and changes nothing
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             p.setYRot(0f);
             p.setXRot(0f);
             Vec3 from = p.position();
@@ -105,7 +105,7 @@ public final class SaiyanTechSelfTests {
             p.setPos(from.x, from.y, from.z);
 
             // Spirit Bomb: gather, fizzle when thrown too soon, fly, land
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             s.readyAt.clear();
             if (!SaiyanTechniques.bombStart(p, s, r, now) || !r.tech.gathering) return Result.fail("the Spirit Bomb did not start gathering");
             SaiyanTechniques.bombRelease(p, s, r, now + 1);
@@ -120,7 +120,7 @@ public final class SaiyanTechSelfTests {
             if (r.tech.bombFlying) return Result.fail("the Spirit Bomb never landed");
 
             // Meteor Combination: locks onto the zombie, strikes it in order, ends
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             s.stamina = SaiyanManager.staminaMax(s);
             s.readyAt.clear();
             p.setPos(from.x, from.y, from.z);

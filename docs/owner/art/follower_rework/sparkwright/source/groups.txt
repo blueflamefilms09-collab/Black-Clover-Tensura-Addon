@@ -1,0 +1,6 @@
+# ready for GROUPS in tools/followers/bake_looks.py
+    "sparkwright": [g("hair", "sway_crown", (2.5, 0, 2), 58, out=1), g("hair", "sway_mane_r", (2, 0, -3), 58, 7, out=1), g("hair", "sway_mane_l", (2, 0, 3), 58, 12, out=1), g("hair", "sway_nape", (4, 0, 0), 64, 9, out=1, walk=(4, (8, 0, 0), 1)), g("tail", "sway_tail", (4, 0, 7), 46, 15, walk=(4, (12, 0, 0), 1)),
+                    g("apron", "sway_apron", (-3, 0, 0), 66, out=1, walk=(3, (-1.15, 0, 0), 70)), g("coat", "sway_coat_r", (4, 0, -1), 72, out=1, walk=(3, (.9, 0, 0), 70)), g("coat", "sway_coat_l", (4, 0, 1), 72, 10, out=1, walk=(3, (.9, 0, 0), 70)), g("coat", "sway_side_r", (0, 0, -3), 80, 5, out=1), g("coat", "sway_side_l", (0, 0, 3), 80, 15, out=1)],
+# ready for L in the same file (both hands hold the spark: the arms do not swing)
+    "sparkwright": ("source/after.json", None, (0, 0), (0, 0)),
+# idle stance: feet a little apart and leaning in over the spark, both gauntlets creeping 2 degrees together and apart round it every 50 ticks as if tuning it; now and then the head tilts, the grin comes closer, and they jerk back 4 degrees when it crackles.

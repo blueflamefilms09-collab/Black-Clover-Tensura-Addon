@@ -50,14 +50,20 @@ public final class SaiyanAttributes {
     /** Takes a form's modifiers off. */
     public static void clearForm(ServerPlayer p) { applyForm(p, 0.0, 0.0); }
 
+    /** The pool that is Ki. */
+    private static net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> pool() { return SaiyanKi.aura() ? TensuraAttributes.MAX_AURA : TensuraAttributes.MAX_MAGICULE; }
+
     /** Puts the modifiers for these bonuses on the player, replacing the old ones only where the value changed. {@code kiBase} is the flat Ki every Saiyan has (the spec's "Ki capacity 100"). */
     public static void apply(ServerPlayer p, SaiyanRules.Table t, double kiBase) {
+        var other = SaiyanKi.aura() ? TensuraAttributes.MAX_MAGICULE : TensuraAttributes.MAX_AURA;
+        set(p, other, KI_BASE, 0.0, AttributeModifier.Operation.ADD_VALUE);
+        set(p, other, KI_CAPACITY, 0.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         set(p, Attributes.MOVEMENT_SPEED, SPEED, t.speed(), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         set(p, Attributes.ATTACK_SPEED, ATTACK_SPEED, t.attackSpeed(), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         set(p, Attributes.JUMP_STRENGTH, JUMP, t.jump(), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         set(p, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK, t.knockback(), AttributeModifier.Operation.ADD_VALUE);
-        set(p, TensuraAttributes.MAX_MAGICULE, KI_BASE, kiBase, AttributeModifier.Operation.ADD_VALUE);
-        set(p, TensuraAttributes.MAX_MAGICULE, KI_CAPACITY, t.kiCapacity(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        set(p, pool(), KI_BASE, kiBase, AttributeModifier.Operation.ADD_VALUE);
+        set(p, pool(), KI_CAPACITY, t.kiCapacity(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 
     /** Removes every modifier of the system. */
@@ -66,8 +72,10 @@ public final class SaiyanAttributes {
         set(p, Attributes.ATTACK_SPEED, ATTACK_SPEED, 0.0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         set(p, Attributes.JUMP_STRENGTH, JUMP, 0.0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         set(p, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK, 0.0, AttributeModifier.Operation.ADD_VALUE);
-        set(p, TensuraAttributes.MAX_MAGICULE, KI_BASE, 0.0, AttributeModifier.Operation.ADD_VALUE);
-        set(p, TensuraAttributes.MAX_MAGICULE, KI_CAPACITY, 0.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        for (var pool : java.util.List.of(TensuraAttributes.MAX_MAGICULE, TensuraAttributes.MAX_AURA)) {
+            set(p, pool, KI_BASE, 0.0, AttributeModifier.Operation.ADD_VALUE);
+            set(p, pool, KI_CAPACITY, 0.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        }
         clearForm(p);
         applyTech(p, 0.0, 0.0, 0.0);
         applyRace(p, SaiyanRaceRules.bonus(SaiyanRaceRules.NONE, 0.0));
@@ -77,7 +85,7 @@ public final class SaiyanAttributes {
     public static boolean any(ServerPlayer p) {
         return has(p, Attributes.MOVEMENT_SPEED, FORM_SPEED) || has(p, Attributes.ATTACK_SPEED, FORM_ATTACK_SPEED)
                 || has(p, Attributes.MOVEMENT_SPEED, SPEED) || has(p, Attributes.ATTACK_SPEED, ATTACK_SPEED) || has(p, Attributes.JUMP_STRENGTH, JUMP)
-                || has(p, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK) || has(p, TensuraAttributes.MAX_MAGICULE, KI_CAPACITY) || has(p, TensuraAttributes.MAX_MAGICULE, KI_BASE)
+                || has(p, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK) || has(p, TensuraAttributes.MAX_MAGICULE, KI_CAPACITY) || has(p, TensuraAttributes.MAX_MAGICULE, KI_BASE) || has(p, TensuraAttributes.MAX_AURA, KI_CAPACITY) || has(p, TensuraAttributes.MAX_AURA, KI_BASE)
                 || has(p, Attributes.MOVEMENT_SPEED, TECH_SPEED) || has(p, Attributes.ATTACK_SPEED, TECH_ATTACK_SPEED) || has(p, Attributes.JUMP_STRENGTH, TECH_JUMP)
                 || has(p, Attributes.ATTACK_DAMAGE, RACE_ATTACK) || has(p, Attributes.MOVEMENT_SPEED, RACE_SPEED) || has(p, Attributes.MAX_HEALTH, RACE_HEALTH)
                 || has(p, Attributes.ARMOR, RACE_ARMOR) || has(p, Attributes.KNOCKBACK_RESISTANCE, RACE_KNOCKBACK);

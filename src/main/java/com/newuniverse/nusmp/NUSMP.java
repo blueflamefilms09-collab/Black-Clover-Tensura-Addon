@@ -286,6 +286,7 @@ public class NUSMP {
             modEventBus.addListener(com.newuniverse.nusmp.client.corpse.CorpseClient::register);
             modEventBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, com.newuniverse.nusmp.client.corpse.CorpseClient::registerLooks);     // after the dungeon player-model kit: the new looks of Jimmy, Alfredo and Carl win
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.OrderLookConfig.SPEC, "anime_multiverse/neworder-client.toml");   // newOrder.swordSize
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.saiyan.SaiyanHudConfig.SPEC, "anime_multiverse/saiyan-hud-client.toml");   // saiyanHud.alwaysShow
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.corpse.CorpseClientConfig.SPEC, "anime_multiverse/corpse-client.toml");   // corpse.classicLooks
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.djinn.DjinnLookConfig.SPEC, "anime_multiverse/djinn-look-client.toml");   // djinnLook.djinnLookClassic: the Djinn designs the design audit reworked (busts, tiny Vepar / Barbatos) as they were
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.tooltip.RankDisplayConfig.SPEC, "anime_multiverse/rank-display-client.toml");   // rankDisplay.rankDisplayClassic: the old text lines for ranks instead of the relic grade card
@@ -608,6 +609,7 @@ public class NUSMP {
         com.newuniverse.nusmp.skill.DbSkillSelfTests.register();                                  // 3.56.0
         com.newuniverse.nusmp.skill.BeastSkillSelfTests.register();                               // 3.58.0
         com.newuniverse.nusmp.skill.CecileSelfTests.register();
+        com.newuniverse.nusmp.skill.KeelSelfTests.register();
         com.newuniverse.nusmp.skill.DogoraSelfTests.register();
         com.newuniverse.nusmp.skill.KrenaSelfTests.register();                                    // Krena's own kit
         com.newuniverse.nusmp.skill.WeaponSkills.init();                                          // weapon skills (docs/weapon_skills.md): the grant hooks and the self-test weapon.skills

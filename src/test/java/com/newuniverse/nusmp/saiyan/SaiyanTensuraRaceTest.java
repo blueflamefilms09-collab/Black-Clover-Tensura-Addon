@@ -59,7 +59,7 @@ class SaiyanTensuraRaceTest {
     }
 
     @Test
-    void theMenuListGetsTheSaiyanOnceAndIsNeverShrunk() {
+    void withTheOldSettingTheMenuListGetsTheSaiyanOnce() {
         List<String> base = List.of("tensura:human", "tensura:elf");
         List<String> now = SaiyanRaceRules.withMenuEntry(base, SaiyanRaceRules.RACE_ID);
         assertEquals(List.of("tensura:human", "tensura:elf", "anime_multiverse:saiyan"), now);
@@ -67,6 +67,15 @@ class SaiyanTensuraRaceTest {
         assertSame(now, SaiyanRaceRules.withMenuEntry(now, SaiyanRaceRules.RACE_ID));
         assertEquals(List.of("anime_multiverse:saiyan"), SaiyanRaceRules.withMenuEntry(null, SaiyanRaceRules.RACE_ID));
         assertEquals(new ArrayList<>(List.of("a", "anime_multiverse:saiyan")), SaiyanRaceRules.withMenuEntry(List.of("a"), SaiyanRaceRules.RACE_ID));
+    }
+
+    @Test
+    void theSaiyanIsTakenOutOfTheStartingListUnlessTheServerAsksForTheOldWay() throws IOException {
+        List<String> old = List.of("tensura:human", "anime_multiverse:saiyan");
+        assertEquals(List.of("tensura:human"), SaiyanRaceRules.withoutMenuEntry(old, SaiyanRaceRules.RACE_ID));
+        List<String> clean = List.of("tensura:human");
+        assertSame(clean, SaiyanRaceRules.withoutMenuEntry(clean, SaiyanRaceRules.RACE_ID));
+        assertTrue(read(DIR + "SaiyanPhaseConfig.java").contains(".define(\"pickAtStart\", false)"), "off by default");
     }
 
     @Test
@@ -89,7 +98,7 @@ class SaiyanTensuraRaceTest {
     @Test
     void theRaceIsRegisteredAlwaysAndLinkedBehindTwoServerSettingsThatAreOnByDefault() throws IOException {
         String races = read(DIR + "SaiyanRaces.java");
-        assertTrue(races.contains("DeferredRegister.create(RaceAPI.getRaceRegistryKey(), NUSMP.MODID)") && races.contains("RACES.register(\"saiyan\""), "registered in ManasCore's race registry like the skills are");
+        assertTrue(races.contains("DeferredRegister.create(RaceAPI.getRaceRegistryKey(), NUSMP.MODID)") && races.contains("register(n.id(), () -> new SaiyanTensuraRace(n.id()))"), "registered in ManasCore's race registry like the skills are");
         assertFalse(Pattern.compile("import io\\.github\\.manasmods\\.tensura").matcher(races).find(), "the holder names no Tensura class, so the constructor does not load Tensura's races early");
         String race = read(DIR + "SaiyanTensuraRace.java");
         assertTrue(race.contains("extends DefaultRace") && race.contains("applyDefaultAttributeModifiers()") && race.contains("getDefaultConfig()"));

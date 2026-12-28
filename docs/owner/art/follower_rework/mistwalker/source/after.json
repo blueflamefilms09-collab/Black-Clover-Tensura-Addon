@@ -1,0 +1,84 @@
+{
+ "name": "Mistwalker Ranger AFTER (proposal)",
+ "skin": "../model/mistwalker.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   68.4,
+   37.6,
+   103.7
+  ],
+  "arm_l": [
+   54.4,
+   10.9,
+   0.0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/mistwalker_parts.geo.json",
+   "tex": "../model/mistwalker_parts.png",
+   "glow": "../model/mistwalker_parts_glow.png"
+  },
+  {
+   "geo": "../model/mistwalker_armour.geo.json",
+   "tex": "../model/mistwalker_armour.png",
+   "glow": "../model/mistwalker_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/mistwalker_crossbow.txt",
+   "tex": "../weapon/mistwalker_crossbow.png",
+   "glow": "../weapon/mistwalker_crossbow_glow.png",
+   "length": 1.3,
+   "grip": 0.255,
+   "tilt": 171.8,
+   "at": [
+    -6,
+    13,
+    0
+   ],
+   "twist": -13.2
+  }
+ ],
+ "fist": [
+  2.4,
+  19.6,
+  4.7
+ ],
+ "aim": {
+  "pose": {
+   "arm_r": [
+    72,
+    0,
+    48
+   ],
+   "arm_l": [
+    72,
+    5,
+    10
+   ],
+   "head": [
+    0,
+    0,
+    40
+   ],
+   "leg_r": [
+    -10,
+    8,
+    0
+   ],
+   "leg_l": [
+    12,
+    6,
+    0
+   ]
+  },
+  "weapon": {
+   "tilt": 162,
+   "twist": 0
+  }
+ }
+}

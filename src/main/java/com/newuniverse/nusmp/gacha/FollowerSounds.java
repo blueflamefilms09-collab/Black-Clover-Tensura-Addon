@@ -21,7 +21,8 @@ import java.util.Map;
 public final class FollowerSounds {
     private FollowerSounds() {}
 
-    public static final List<String> SMALL = List.of("bow_draw", "bow_loose", "bow_feather_draw", "bow_feather_loose", "bow_void_draw", "bow_void_loose", "bow_veil_draw", "bow_veil_loose", "tree_vanish");
+    public static final List<String> SMALL = List.of("bow_draw", "bow_loose", "bow_feather_draw", "bow_feather_loose", "bow_void_draw", "bow_void_loose", "bow_veil_draw", "bow_veil_loose", "tree_vanish",
+            "bow_briar_draw", "bow_briar_loose", "bow_rain_draw", "bow_rain_loose", "bow_raven_draw", "bow_raven_loose");
     private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> EVENTS = new LinkedHashMap<>();
 
     /** Before the registers are attached to the mod bus. */

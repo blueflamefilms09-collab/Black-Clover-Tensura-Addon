@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.client.relics.djinn;
 
+import net.minecraft.client.model.PlayerModel;
 import com.newuniverse.nusmp.client.relics.djinn.DjinnMeshes.Piece;
 import com.newuniverse.nusmp.relics.djinn.Djinn;
 import org.joml.Matrix4f;
@@ -60,16 +61,41 @@ final class DjinnActBaal extends DjinnAct {
         g.put(piece, M, k, 1f, heat, 1f);
     }
 
+    // ================================================================ flying: on wings of thunder, the legs trailing
+    @Override boolean flies() { return true; }
+    @Override float lean(float pace) { return 6f + 44f * pace; }
+
+    @Override void fly(PlayerModel<?> m, float[] w, boolean right) {
+        DjinnActClient.turn(m.rightLeg, (10f + 12f * w[1]) * RAD, 0f, 0.04f, w[0]);
+        DjinnActClient.turn(m.leftLeg, (22f + 8f * w[1]) * RAD, 0f, -0.04f, w[0]);
+        m.rightPants.copyFrom(m.rightLeg);
+        m.leftPants.copyFrom(m.leftLeg);
+        m.head.xRot -= lean(w[1]) * 0.7f * w[0] * RAD;
+        m.hat.copyFrom(m.head);
+    }
+
     @Override void back(Pieces g, Clock c, boolean detail, float beat, boolean fold) {
         float w = c.full - WINGS, off = c.fullGoes ? c.off : 0f;
         float shut = clamp(off / 9f);
         shut *= shut;
-        if (w > 0f && off < 11f) {                                             // furled behind the back, thrown open; furled again
-            float op = back(clamp(w / 14f)) * (1f - shut), bt = beat * clamp((w - 14f) / 10f), heat = clamp(1f - w / 14f);
+        float stay = Math.max(passes(w), clamp(BODY.swim * 2f));                // he has no wings in Magi: they are there when he arrives and when he flies
+        if (w > 0f && off < 11f && stay > 0.01f) {                                             // furled behind the back, thrown open; furled again
+            float op = back(clamp(w / 14f)) * (1f - shut) * stay, bt = beat * clamp((w - 14f) / 10f), heat = clamp(1f - w / 14f);
             float lift = lerp(-62f, fold ? 8f : 36f, op) + (fold ? 0f : bt), sweep = lerp(74f, fold ? 62f : 20f, op), bend = lerp(150f, fold ? 120f : 62f, op) - (fold ? 0f : bt * 0.6f);
-            wings(g, lift, sweep, bend, 8.8f, Math.min(1f, w / 4f) * (1f - clamp((off - 7f) / 4f)), heat * heat + shut);      // hinged on the wheel's hub, behind it
+            wings(g, lift, sweep, bend, 8.8f, Math.min(1f, w / 4f) * (1f - clamp((off - 7f) / 4f)) * stay, heat * heat + shut);      // hinged on the wheel's hub, behind it
         }
-        float s = c.full - WHEEL, y = clamp((off - 10f) / 8f);
+        float grown = clamp(w / 10f) * (1f - clamp((off - 4f) / 7f));
+        if (detail && grown > 0.01f) {                                          // the scaled tail, five links that follow one another (the older blocky set has none)
+            M.set(BODY.body).translate(0f, 10.5f, 2.2f).rotateX(-18f * RAD);
+            for (int i = 0; i < 5; i++) {
+                float k = (1f - i * 0.1f) * grown;
+                M.rotateY(sin(c.now * 0.14f - i * 0.8f) * 9f * RAD).rotateX((4f + 3f * cos(c.now * 0.1f - i * 0.6f)) * RAD);
+                g.put(Piece.TAIL_SEG, M, k, 1f, clamp(1f - w / 14f), 1f);
+                M.translate(0f, 0f, 6f * k);
+            }
+            g.put(Piece.TAIL_TIP, M, 0.55f * grown, 1f, clamp(1f - w / 14f), 1f);
+        }
+        float s = c.full - WHEEL, y = Math.max(clamp((off - 10f) / 8f), 1f - passes(s));
         if (s <= 0f || y >= 1f) return;
         float x = clamp(s / 9f), cool = clamp(1f - s / 12f);
         M2.set(BODY.body).translate(0f, 3f, 5f).rotateZ((22.5f + 300f * (1f - ease(x)) + c.now * 0.6f - 260f * y * y) * RAD).scale(Math.max(0.01f, back(x) * (1f - y * y)));

@@ -29,15 +29,23 @@ public final class MagicMesh {
     public static final int THUNDER_SIGIL = 43, FUR = 44, STRIPE = 45, BOLT = 46, TUFT = 47;
     /** The avatar skill (client.avatar): the loom, the twins and the web of selves, and cloth of light that repeats at every edge. */
     public static final int SIGIL_LOOM = 48, SIGIL_TWINS = 49, SIGIL_SELVES = 50, WEAVE = 51;
+    /** The newer followers (the *Moves classes): a drawing of light (sigil, letters, whatever they need) and one sheet for their solid things each. */
+    public static final int SIGN_HEARTHGUARD = 52, KIT_HEARTHGUARD = 53, SIGN_THORNBOW = 54, KIT_THORNBOW = 55, SIGN_DUSK_ACOLYTE = 56, KIT_DUSK_ACOLYTE = 57, SIGN_IRONVINE = 58, KIT_IRONVINE = 59, SIGN_SPARKWRIGHT = 60, KIT_SPARKWRIGHT = 61, SIGN_MISTWALKER = 62, KIT_MISTWALKER = 63;
+    /** The billows of Half-Cold Half-Hot: eight frames of 32 side by side ({@link #billow}). */
+    public static final int HCHH_FIRE = 64;
+    /** The seven newer SSR followers: the painted sheet of their solid things (an odd number, so it is firm) and their casting sigil. */
+    public static final int KIT_EMBERWING = 65, SIGN_EMBERWING = 66, KIT_FROSTWEAVER = 67, SIGN_FROSTWEAVER = 68, KIT_SUNPETAL = 69, SIGN_SUNPETAL = 70, KIT_RAVENSHOT = 71, SIGN_RAVENSHOT = 72, KIT_GRANITE = 73, SIGN_GRANITE = 74, KIT_FANDANCE = 75, SIGN_FANDANCE = 76, KIT_RUNEBOUND = 77, SIGN_RUNEBOUND = 78;
     public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face",
         "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora", "magic_milky", "magic_sigil_moon", "magic_chain", "magic_rime", "magic_crown", "magic_silk", "magic_ice", "magic_star_runes",
         "magic_sigil_star", "magic_sigil_thorn", "magic_sigil_clock", "magic_numerals", "magic_sigil_seal", "magic_runes_seal", "magic_props",
         "thunder_sigil", "thunder_fur", "thunder_stripe", "thunder_bolt", "thunder_tuft",
-        "magic_sigil_loom", "magic_sigil_twins", "magic_sigil_selves", "magic_weave"};
+        "magic_sigil_loom", "magic_sigil_twins", "magic_sigil_selves", "magic_weave",
+        "magic_sign_hearthguard", "magic_kit_hearthguard", "magic_sign_thornbow", "magic_kit_thornbow", "magic_sign_dusk_acolyte", "magic_kit_dusk_acolyte", "magic_sign_ironvine", "magic_kit_ironvine", "magic_sign_sparkwright", "magic_kit_sparkwright", "magic_sign_mistwalker", "magic_kit_mistwalker", "hchh_fire",
+        "magic_kit_emberwing", "magic_sign_emberwing", "magic_kit_frostweaver", "magic_sign_frostweaver", "magic_kit_sunpetal", "magic_sign_sunpetal", "magic_kit_ravenshot", "magic_sign_ravenshot", "magic_kit_granite", "magic_sign_granite", "magic_kit_fandance", "magic_sign_fandance", "magic_kit_runebound", "magic_sign_runebound"};
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
     public static final int EVEN = 0, CORE = 1, RIM = 2, LAMP = 3;
     /** The firm pictures: drawn first, without light, and they hide what is behind them. */
-    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE || tex == ICE || tex == PROPS || tex == FUR; }
+    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE || tex == ICE || tex == PROPS || tex == FUR || tex > WEAVE && (tex - WEAVE) % 2 == 0; }
     private static final int POINTS = 65;
     private static final float TAU = (float) (Math.PI * 2);
 
@@ -95,6 +103,17 @@ public final class MagicMesh {
         warp(x, y, z);
         x = w[0]; y = w[1]; z = w[2];
         raw(t, light, x - ax - bx, y - ay - by, z - az - bz, x + ax - bx, y + ay - by, z + az - bz, x + ax + bx, y + ay + by, z + az + bz, x - ax + bx, y - ay + by, z - az + bz, 0, 1, 1, 1, 1, 0, 0, 0, argb, argb, argb, argb);
+    }
+
+    /** One frame of a picture that holds {@code frames} side by side, always facing you: {@code life} 0..1 picks it. */
+    public void billow(int t, boolean light, float x, float y, float z, float half, float turn, int frames, float life, int argb) {
+        if (half <= 0.004f || argb >>> 24 < 3) return;
+        float c = cos(turn) * half, s = sin(turn) * half;
+        float ax = rx * c + ux * s, ay = ry * c + uy * s, az = rz * c + uz * s, bx = ux * c - rx * s, by = uy * c - ry * s, bz = uz * c - rz * s;
+        warp(x, y, z);
+        x = w[0]; y = w[1]; z = w[2];
+        float u = Math.min(frames - 1, (int) (clamp(life) * frames)) / (float) frames, v = u + 1f / frames;
+        raw(t, light, x - ax - bx, y - ay - by, z - az - bz, x + ax - bx, y + ay - by, z + az - bz, x + ax + bx, y + ay + by, z + az + bz, x - ax + bx, y - ay + by, z - az + bz, u, 1, v, 1, v, 0, u, 0, argb, argb, argb, argb);
     }
 
     /** A flame, a spark or a drop drawn out along a direction, still facing you. */

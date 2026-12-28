@@ -35,6 +35,11 @@ final class SaiyanKiFx {
         VfxSpawn.send(level, new VfxPayload(shape.ordinal(), at, at, color, duration, power, e.getId(), level.random.nextLong()));
     }
 
+    /** The Dragon Fist: the dragon leaves {@code fist} and winds up round the foe. */
+    static void dragon(ServerLevel level, Entity foe, Vec3 fist, int duration) {
+        VfxSpawn.send(level, new VfxPayload(VfxShape.KI_DRAGON.ordinal(), foe.position(), fist, GOLD, duration, foe.getBbHeight(), foe.getId(), level.random.nextLong()));
+    }
+
     /** The chest of a creature (a little under the eyes). */
     static Vec3 chest(Entity e) { return e.position().add(0.0, e.getBbHeight() * 0.6, 0.0); }
 

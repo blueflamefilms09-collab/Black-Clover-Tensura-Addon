@@ -104,7 +104,7 @@ public final class SaiyanPhaseSelfTests {
             var ex = TensuraStorages.getExistenceFrom(p);
             double max = SaiyanKi.max(p);
             if (ex == null || !(max > 1.0)) return Result.ok("the techniques were NOT exercised (the stand-in has no Tensura magicule data)");
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             s.stamina = SaiyanManager.staminaMax(s);
             s.readyAt.clear();
             AABB box = new AABB(at, at).inflate(48);
@@ -138,7 +138,7 @@ public final class SaiyanPhaseSelfTests {
             if (r.tech4.instinctUntil != 0) return Result.fail("Combat Instinct never ended");
 
             // Warrior's Counter: arms, then expires
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             s.stamina = SaiyanManager.staminaMax(s);
             if (!SaiyanTechniques4.action(p, s, r, SaiyanNet2.OP_COUNTER, now) || !SaiyanPhaseRules.counterArmed(now, r.tech4.counterUntil)) return Result.fail("Warrior's Counter did not arm");
             SaiyanTechniques4.second(p, s, r, r.tech4.counterUntil);
@@ -146,7 +146,7 @@ public final class SaiyanPhaseSelfTests {
 
             // Charged Ki Sphere: flies, ends
             s.readyAt.clear();
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             s.stamina = SaiyanManager.staminaMax(s);
             if (SaiyanTechniques4.action(p, s, r, SaiyanNet2.OP_SPHERE, now)) {
                 long t = now;
@@ -156,7 +156,7 @@ public final class SaiyanPhaseSelfTests {
 
             // Ki Wave: a short charge fizzles, a long one fires and ends
             s.readyAt.clear();
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             if (!SaiyanTechniques4.action(p, s, r, SaiyanNet2.OP_WAVE_START, now) || r.tech4.waveStart < 0) return Result.fail("Ki Wave did not start charging");
             SaiyanTechniques4.waveRelease(p, s, r, now + 1);
             if (r.tech4.waveEnd != 0 || r.tech4.waveStart != -1) return Result.fail("a short Ki Wave charge fired");
@@ -213,7 +213,7 @@ public final class SaiyanPhaseSelfTests {
             var ex = TensuraStorages.getExistenceFrom(p);
             double max = SaiyanKi.max(p);
             if (ex == null || !(max > 1.0)) return Result.ok("the avatar was NOT exercised (the stand-in has no Tensura magicule data)");
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             s.stamina = SaiyanManager.staminaMax(s);
             s.readyAt.clear();
             r.form = "";

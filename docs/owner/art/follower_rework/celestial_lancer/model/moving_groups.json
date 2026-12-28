@@ -1,0 +1,46 @@
+{
+ "sway_back": {
+  "file": "parts",
+  "cubes": 5
+ },
+ "sway_wind": {
+  "file": "parts",
+  "cubes": 3
+ },
+ "sway_ahoge": {
+  "file": "parts",
+  "cubes": 2
+ },
+ "sway_wing_r": {
+  "file": "parts",
+  "cubes": 5
+ },
+ "sway_wing_l": {
+  "file": "parts",
+  "cubes": 5
+ },
+ "sway_skirt": {
+  "file": "armour",
+  "cubes": 8
+ },
+ "sway_charm": {
+  "file": "armour",
+  "cubes": 1
+ },
+ "sway_ribbon_l": {
+  "file": "armour",
+  "cubes": 3
+ },
+ "sway_ribbon_l_end": {
+  "file": "armour",
+  "cubes": 3
+ },
+ "sway_ribbon_r": {
+  "file": "armour",
+  "cubes": 3
+ },
+ "sway_ribbon_r_end": {
+  "file": "armour",
+  "cubes": 3
+ }
+}

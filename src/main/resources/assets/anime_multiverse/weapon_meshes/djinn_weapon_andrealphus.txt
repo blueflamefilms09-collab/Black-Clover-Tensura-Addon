@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_andrealphus); 5 parts
-place -0.41320 -0.41320 45.000 0.050950 -14.800
+place -0.37348 -0.37348 45.000 0.032594 -14.800
 gripxyz 0.000 4.000 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

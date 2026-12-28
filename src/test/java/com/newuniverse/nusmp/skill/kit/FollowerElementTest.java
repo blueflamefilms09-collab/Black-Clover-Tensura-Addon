@@ -24,6 +24,8 @@ class FollowerElementTest {
         assertEquals(FollowerElement.FIRE, FollowerElement.ofMove("ember_meteor_rain"));
         assertEquals(FollowerElement.LIGHTNING, FollowerElement.ofMove("gleipnir_lightning_maw"));
         assertEquals(FollowerElement.ICE, FollowerElement.ofMove("gleipnir_ice_spear_rain"));
+        assertEquals(FollowerElement.WATER, FollowerElement.ofMove("mistwalker_rain_bolt"));
+        assertEquals(FollowerElement.WIND, FollowerElement.ofMove("fandance_borrowed_fan"));
         assertEquals(FollowerElement.MAGIC, FollowerElement.ofMove("no_such_move"));
     }
 }

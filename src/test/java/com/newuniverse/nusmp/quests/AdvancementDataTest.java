@@ -50,7 +50,7 @@ class AdvancementDataTest {
             "paladin.converted", "rouge.saved", "thread.trap", "shadow.travel", "unite.mode", "time.stop",
             "mega.entered", "mega.sector_cleared", "mega.rested", "mega.crucible_choice", "mega.wanderer_survived",
             "mega.hub", "mega.aligned", "mega.floor", "mega.gear", "mega.system_quest", "mega.shadow", "mega.vessel",
-            "arc.defeated", "arc.met", "arc.saga_clear", "arc.arena", "party.krena.move", "party.dogora.move", "party.cecile.move", "mode.entered", "mode.hell_level", "mega.stairs_earned", "mega.elite", "mega.path", "mega.puzzle", "mega.clue", "mega.overstay_slain", "mega.overstay_escape");
+            "arc.defeated", "arc.met", "arc.saga_clear", "arc.arena", "party.krena.move", "party.dogora.move", "party.cecile.move", "party.keel.move", "mode.entered", "mode.hell_level", "mega.stairs_earned", "mega.elite", "mega.path", "mega.twist", "mega.room_goal", "mega.puzzle", "mega.clue", "mega.overstay_slain", "mega.overstay_escape");
 
     private static final Set<String> DIMENSIONS = Set.of("anime_multiverse:labyrinth", "anime_multiverse:living_dungeon", "anime_multiverse:zogratis_arena", "anime_multiverse:dream",
             "anime_multiverse:grimoire_library", "anime_multiverse:mega_dungeon", "minecraft:overworld", "minecraft:the_nether", "minecraft:the_end");

@@ -25,7 +25,7 @@ import java.util.List;
  * <li>flag on ({@code /saiyan race on}, {@link SaiyanManager#setSaiyan}): the race the player had is remembered (player data, key {@link #PREV}) and the Saiyan race is set. Flag off: the remembered race (else Human) is set back.</li>
  * <li>Tensura sets the Saiyan race (race menu, command, scroll): the flag goes on. Tensura takes the player out of the Saiyan race: the flag goes off.</li>
  * <li>login: a flagged Saiyan without the race gets it; a holder of the race without the flag gets the flag (a missed event, or a world from before).</li>
- * <li>server start: the Saiyan is added once to Tensura's starting-race list, so it shows in the race menu ({@link #listInMenu}).</li>
+ * <li>server start: the Saiyan is taken out of Tensura's starting-race list ({@link #listInMenu}).</li>
  * </ul>
  * Every Tensura call is wrapped: a failure is logged and the flag path goes on. Server thread only; the one static is a re-entrancy guard (our own race change fires {@code SET_RACE} again), not player state.
  * Cost: one race lookup per flag change, login or race change; one list check per server start. No tick work.
@@ -53,7 +53,23 @@ final class SaiyanRaceLink {
     }
 
     /** True if the player's Tensura race is the Saiyan race. */
-    static boolean holdsRace(Player p) { return SaiyanRaces.id().equals(current(p)); }
+    static boolean holdsRace(Player p) { return saiyan(current(p)); }
+
+    /** The forms the player's tree step opens; empty when the tree does not decide (not on a step, tree or setting off). */
+    static java.util.Set<String> branchForms(Player p) {
+        if (!enabled() || !SaiyanTreeConfig.enabled() || !SaiyanTreeConfig.get().formsByBranch) return java.util.Set.of();
+        ResourceLocation race = current(p);
+        return saiyan(race) ? SaiyanTree.forms(race.getPath()) : java.util.Set.of();
+    }
+
+    /** The player's tree step while the tree's moves are on; null otherwise. */
+    static String moveStep(Player p) {
+        if (!enabled() || !SaiyanTreeConfig.enabled() || !SaiyanTreeConfig.get().moveSkills) return null;
+        ResourceLocation race = current(p);
+        return saiyan(race) ? race.getPath() : null;
+    }
+
+    private static boolean saiyan(ResourceLocation race) { return race != null && SaiyanTree.isSaiyanRace(race.toString()); }
 
     /** {@link SaiyanManager#setSaiyan} changed the flag: the race follows. */
     static void afterFlag(ServerPlayer p, boolean on) {
@@ -65,15 +81,47 @@ final class SaiyanRaceLink {
     static void onLogin(ServerPlayer p) {
         if (!enabled()) return;
         apply(p, SaiyanRaceRules.atLogin(true, SaiyanStore.isSaiyan(p), holdsRace(p)));
+        carryStage(p);
+    }
+
+    /** True while the tree replaces the old stages for this player: they stop rising and add no buffs. */
+    static boolean treeOwnsStages(Player p) { return enabled() && SaiyanTreeConfig.enabled() && SaiyanTreeConfig.get().carryOldStages && holdsRace(p); }
+
+    /** Old worlds: a base Saiyan with an old stage moves to its tree step, once (the stage is set back to Saiyan). Unlocked forms are not touched. */
+    private static void carryStage(ServerPlayer p) {
+        if (!treeOwnsStages(p) || !SaiyanRaces.id().equals(current(p))) return;
+        SaiyanState s = SaiyanStore.peek(p);
+        String step = s == null ? null : SaiyanTree.carried(s.raceStage);
+        if (step == null) return;
+        boolean was = linking;
+        linking = true;
+        try {
+            if (!RaceAPI.getRaceFrom(p).setRace(SaiyanRaces.id(step), false)) return;          // left as it was, tried again next login
+            s.raceStage = SaiyanRaceRules.SAIYAN;
+            SaiyanManager.markDirty(p);
+            com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "saiyan.step", step);
+        } catch (RuntimeException | LinkageError e) {
+            LOG.warn("Saiyan race link: the old stage of {} was not carried over ({})", p.getGameProfile().getName(), e.toString());
+        } finally {
+            linking = was;
+        }
+    }
+
+    /** True for a tree step with god ki of its own (the Divine branch), as the old Divine stage had. */
+    static boolean godBlood(Player p) {
+        if (!enabled()) return false;
+        ResourceLocation race = current(p);
+        return saiyan(race) && SaiyanTree.forms(race.getPath()).contains("super_saiyan_god");
     }
 
     /** ManasCore's {@code RaceEvents.SET_RACE}: fired BEFORE the race changes ({@code old} may be null). Never cancels. */
     static EventResult onSetRace(ManasRaceInstance old, LivingEntity entity, ManasRaceInstance now, boolean evolution, Changeable<Boolean> teleport, Changeable<MutableComponent> message) {
         if (linking || !(entity instanceof ServerPlayer p) || !enabled()) return EventResult.pass();
         try {
-            ResourceLocation id = SaiyanRaces.id();
-            apply(p, SaiyanRaceRules.onSetRace(true, SaiyanStore.isSaiyan(p), old != null && id.equals(old.getRaceId()), now != null && id.equals(now.getRaceId())));
-            if (evolution && now != null && id.equals(now.getRaceId())) SaiyanProdigyHub.onEvolved(p);          // the Saiyan-blooded evolution: the Ki awakens at once (prodigy.evolutionAwakens)
+            boolean was = old != null && saiyan(old.getRaceId()), is = now != null && saiyan(now.getRaceId());
+            apply(p, SaiyanRaceRules.onSetRace(true, SaiyanStore.isSaiyan(p), was, is));
+            if (is) com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "saiyan.step", now.getRaceId().getPath());          // the tree advancements
+            if (evolution && is && !was) SaiyanProdigyHub.onEvolved(p);          // the Saiyan-blooded evolution: the Ki awakens at once (prodigy.evolutionAwakens)
         } catch (RuntimeException | LinkageError e) {
             LOG.warn("Saiyan race link: the race change of {} was not mirrored to the flag ({})", p.getGameProfile().getName(), e.toString());
         }
@@ -123,7 +171,7 @@ final class SaiyanRaceLink {
             String prev = data.getString(PREV);
             data.remove(PREV);
             ResourceLocation back = prev.isEmpty() ? null : ResourceLocation.tryParse(prev);
-            if (back == null || SaiyanRaces.id().equals(back)) back = HUMAN;
+            if (back == null || saiyan(back)) back = HUMAN;
             if (!RaceAPI.getRaceFrom(p).setRace(back, false)) RaceAPI.getRaceFrom(p).setRace(HUMAN, false);     // the old race is gone (a removed add-on): Human
         } catch (RuntimeException | LinkageError e) {
             LOG.warn("Saiyan race link: could not take the Saiyan race off {} ({})", p.getGameProfile().getName(), e.toString());
@@ -133,20 +181,21 @@ final class SaiyanRaceLink {
     }
 
     /**
-     * Server start: puts the Saiyan into Tensura's STARTING race list (the menu a new player picks from). Tensura reads that list from its reincarnation config FILE (it is re-read from the file whenever the config is
-     * synced to a client, so a change in memory alone is lost), so the list is changed and the file saved, once; nothing happens if the id is already there. Removing it by hand later is respected with
-     * {@code phase.race.listInRaceMenu = false}. A failure is only logged.
+     * Server start: keeps the Saiyan OUT of Tensura's starting-race list (owner: nobody picks Saiyan at the start) and takes it out of a config an older version wrote it into. Only with
+     * {@code phase.race.pickAtStart = true} (and tensuraRace, listInRaceMenu) is it listed, as before. Tensura re-reads the list from its config FILE, so the file is saved; only when it changes.
+     * Players who already are Saiyans are not touched. A failure is only logged.
      */
     static void listInMenu() {
-        if (!enabled() || !SaiyanPhaseConfig.listInRaceMenu()) return;
         try {
             ReincarnationConfig cfg = ConfigRegistry.getConfig(ReincarnationConfig.class);
             if (cfg == null || cfg.Races == null) return;
-            List<String> now = SaiyanRaceRules.withMenuEntry(cfg.Races.startingRaces, SaiyanRaceRules.RACE_ID);
+            boolean want = enabled() && SaiyanPhaseConfig.listInRaceMenu() && SaiyanPhaseConfig.pickAtStart();
+            List<String> now = want ? SaiyanRaceRules.withMenuEntry(cfg.Races.startingRaces, SaiyanRaceRules.RACE_ID)
+                    : SaiyanRaceRules.withoutMenuEntry(cfg.Races.startingRaces, SaiyanRaceRules.RACE_ID);
             if (now == cfg.Races.startingRaces) return;
             cfg.Races.startingRaces = now;
             cfg.save();
-            LOG.info("Saiyan race link: {} added to Tensura's starting-race list.", SaiyanRaceRules.RACE_ID);
+            LOG.info("Saiyan race link: {} {} Tensura's starting-race list.", SaiyanRaceRules.RACE_ID, want ? "added to" : "taken out of");
         } catch (RuntimeException | LinkageError e) {
             LOG.warn("Saiyan race link: Tensura's race menu list was not changed ({})", e.toString());
         }

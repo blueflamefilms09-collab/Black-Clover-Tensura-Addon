@@ -261,6 +261,7 @@ public final class DungeonGoals {
                     return true;
                 }
                 int moves = DepthConfig.get(DepthConfig.KEY_MOVES) * 60;
+                if (com.newuniverse.nusmp.labyrinth.mega.twist.FloorTwists.is(com.newuniverse.nusmp.labyrinth.mega.twist.FloorTwist.RESTLESS, s.firstFloor())) moves /= 2;
                 if (moves > 0 && keyPlaces(s).size() > 1 && f.seconds - f.hopAt >= moves && near > KEY_STAYS * KEY_STAYS) {
                     if (near <= KEY_SHOW * KEY_SHOW) keys(level, at).forEach(ItemEntity::discard);
                     moveKey(level, s);

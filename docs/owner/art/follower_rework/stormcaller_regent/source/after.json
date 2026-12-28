@@ -1,0 +1,60 @@
+{
+ "name": "Stormcaller Regent AFTER (proposal)",
+ "skin": "../model/stormcaller_regent.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   50,
+   0,
+   -44
+  ],
+  "arm_l": [
+   46,
+   0,
+   -40
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/stormcaller_regent_parts.geo.json",
+   "tex": "../model/stormcaller_regent_parts.png",
+   "glow": "../model/stormcaller_regent_parts_glow.png"
+  },
+  {
+   "geo": "../model/stormcaller_regent_armour.geo.json",
+   "tex": "../model/stormcaller_regent_armour.png",
+   "glow": "../model/stormcaller_regent_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/storm_rod.txt",
+   "tex": "../weapon/storm_rod.png",
+   "glow": "../weapon/storm_rod_glow.png",
+   "length": 2.3,
+   "grip": 0.348,
+   "tilt": 50,
+   "twist": 90,
+   "at": [
+    -6,
+    12.9,
+    0.2
+   ]
+  },
+  {
+   "hand": "l",
+   "mesh": "../weapon/storm_cloud.txt",
+   "tex": "../weapon/storm_cloud.png",
+   "glow": "../weapon/storm_cloud_glow.png",
+   "length": 0.96,
+   "grip": 0.5,
+   "tilt": 46,
+   "at": [
+    7.22,
+    16.37,
+    7.84
+   ]
+  }
+ ]
+}

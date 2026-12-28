@@ -73,10 +73,15 @@ public final class SaiyanHair {
         TABLE.add(h("super_saiyan_god",                "god",  0xE02828, 0xFF3030, 0.60f, true));
         TABLE.add(h("super_saiyan_blue",               "ss",  0x48B8FF, 0x40B0FF, 0.60f, true));
         TABLE.add(h("perfected_super_saiyan_blue",     "ss",  0x68D0FF, 0x80D8FF, 0.70f, true));
-        TABLE.add(h("super_saiyan_blue_kaioken",       "ss",  0x58A8FF, 0xFF4060, 0.60f, true));
+        TABLE.add(h("super_saiyan_blue_kaioken",       "ss",  0x48B8FF, 0x40B0FF, 0.60f, true));      // blue hair: only the aura is red
         TABLE.add(h("ultra_instinct_sign",             "ui",   0x23242C, 0xB0C8FF, 0.60f, true));
         TABLE.add(h("perfected_ultra_instinct",        "ui",   0xDCE6F8, 0xE8F0FF, 0.70f, true));
         TABLE.add(h("true_ultra_instinct",             "ui",   0xF4F8FF, 0xFFFFFF, 0.80f, true));
+        TABLE.add(h("legendary_super_saiyan",           "ss2", 0x90E050, 0x60E040, 0.65f, true));
+        TABLE.add(h("legendary_super_saiyan_full_power", "ss3", 0xB0F060, 0x90FF60, 0.75f, true));
+        TABLE.add(h("ultra_ego",                        "god", 0x9030D0, 0xB040FF, 0.70f, true));
+        TABLE.add(h("ultimate_saiyan",                  "base", 0x16121A, 0xF0F0FF, 0.45f, false));
+        TABLE.add(h("beast",                            "ss2", 0xE8ECFF, 0xFF3050, 0.80f, true));
     }
 
     /** The hair of a form id, or null (Base keeps the player's own hair). */

@@ -33,14 +33,19 @@ final class LookShot {
     private static final java.util.Map<String, String> NO_KIT = new java.util.TreeMap<>(java.util.Map.of("wtree_the_tree_goes_home", "world_tree_guardian"));
     /** The skill icons, the skill window and the ability keys first: seen and approved, so they are left out unless they change (10 minutes). */
     private static final boolean ICONS = false;
-    private static final String[] BOWS = {"heavenpiercer", "void_fletcher", "veil_empress"};
+    private static final String[] BOWS = {"heavenpiercer", "void_fletcher", "veil_empress", "thornbow", "nightfall_huntress", "mistwalker", "abyss_harpooner", "ravenshot"};
+    /** What this run looks at (the newest followers); empty = all of them. All 47 with their 100 moves take most of an hour. */
+    private static final java.util.Set<String> ONLY = java.util.Set.of("emberwing_knight", "frostweaver", "sunpetal_cleric", "ravenshot", "granite_warden", "tempest_dancer", "runebound_scholar");
+    private static List<FollowerFx.Move> moves;
     private static int step = -1, part, bow;
 
     /** One step; returns the ticks to wait before the next, or -1 when the scene is over. */
     static int next(Minecraft mc) {
         if (cards == null) {
             cards = KitCatalog.ALL.stream().map(k -> k.card()).filter(c -> GachaCards.index(c) >= 0).collect(java.util.stream.Collectors.toCollection(ArrayList::new));
-            for (String c : NO_KIT.values()) if (!cards.contains(c)) cards.add(c);
+            for (var c : GachaCards.ALL) if (!cards.contains(c.id()) && com.newuniverse.nusmp.client.gacha.FollowerLook.has(c.id())) cards.add(c.id());       // looks whose cards are still locked
+            if (!ONLY.isEmpty()) cards.retainAll(ONLY);
+            moves = FollowerFx.moves().stream().filter(m -> ONLY.isEmpty() || ONLY.contains(owner(m))).toList();
             if (!ICONS) { icons = 6; menuStep = -1; }
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             mc.options.hideGui = true;
@@ -59,16 +64,15 @@ final class LookShot {
         if (bow < BOWS.length * 3) return bow(mc);
         int menu = menuStep < 0 ? -1 : menu(mc);
         if (menu >= 0) return menu;
-        int moves = FollowerFx.moves().size();
         if (part == 0) {
-            if (++step >= cards.size() + moves) return -1;
+            if (++step >= cards.size() + moves.size()) return -1;
             if (step < cards.size()) {
                 String card = cards.get(step);
                 server(mc, sp -> { sp.teleportTo(sp.serverLevel(), 0.5, sp.getY(), 0.5, 0f, 10f); clear(); place(sp, card, 1.5, 3.4, 150f); place(sp, card, -1.5, 3.4, -30f); });
                 part = 1;
                 return 16;
             }
-            FollowerFx.Move m = FollowerFx.moves().get(step - cards.size());
+            FollowerFx.Move m = moves.get(step - cards.size());
             server(mc, sp -> {
                 clear();
                 boolean tree = m.id().startsWith("wtree_the_tree");
@@ -88,7 +92,7 @@ final class LookShot {
             part = 0;
             return 1;
         }
-        FollowerFx.Move m = FollowerFx.moves().get(step - cards.size());
+        FollowerFx.Move m = moves.get(step - cards.size());
         if (part == 2) {
             server(mc, sp -> {
                 if (OUT.size() < 2 || !(OUT.get(0) instanceof GachaFollowerEntity f) || !(OUT.get(1) instanceof LivingEntity foe)) return;
@@ -108,6 +112,7 @@ final class LookShot {
     private static int bow(Minecraft mc) {
         int at = bow++ % 3;
         String card = BOWS[(bow - 1) / 3];
+        if (!ONLY.isEmpty() && !ONLY.contains(card)) return 1;
         if (at == 0) { server(mc, sp -> { sp.teleportTo(sp.serverLevel(), 0.5, sp.getY(), 0.5, 0f, 8f); clear(); place(sp, card, 1.6, 3.6, 90f); place(sp, card, -1.4, 3.6, 150f); }); return 14; }
         if (at == 1) { server(mc, sp -> OUT.forEach(e -> sp.serverLevel().broadcastEntityEvent(e, (byte) 78))); return 19; }
         ClientShot.shot(mc, "bow_" + card);

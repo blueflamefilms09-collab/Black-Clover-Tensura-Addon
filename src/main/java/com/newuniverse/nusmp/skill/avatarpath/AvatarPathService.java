@@ -412,7 +412,7 @@ public final class AvatarPathService {
                 c.setWanderPos(c.blockPosition());
                 SubordinateHelper.setProtect(c);
             }
-            case FREE -> {
+            case FREE, BASE -> {
                 SubordinateHelper.setWander(c);
                 c.setWanderPos(c.blockPosition());
                 SubordinateHelper.setProtect(c);

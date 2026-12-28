@@ -58,6 +58,13 @@ public final class SaiyanCommands {
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.literal("on").executes(c -> race(c, EntityArgument.getPlayer(c, "player"), true)))
                                 .then(Commands.literal("off").executes(c -> race(c, EntityArgument.getPlayer(c, "player"), false)))))
+                .then(Commands.literal("enter").requires(s -> s.hasPermission(2))          // admin: the same way in as the vial and the wish
+                        .then(Commands.argument("player", EntityArgument.player()).executes(c -> enter(c, EntityArgument.getPlayer(c, "player")))))
+                .then(Commands.literal("tree").requires(s -> s.hasPermission(2))          // admin: put a player on any step of the race tree, or fill the current step's deeds
+                        .then(Commands.literal("set").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("step", StringArgumentType.word())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggest(SaiyanTree.ALL.stream().map(SaiyanTree.Node::id), b))
+                                .executes(c -> treeSet(c, EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "step"))))))
+                        .then(Commands.literal("fill").then(Commands.argument("player", EntityArgument.player()).executes(c -> treeFill(c, EntityArgument.getPlayer(c, "player"))))))
                 .then(Commands.literal("ritual").executes(c -> ritual(c, c.getSource().getPlayerOrException())))
                 .then(Commands.literal("stage").executes(c -> stage(c, c.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player()).requires(s -> s.hasPermission(2))
@@ -99,6 +106,22 @@ public final class SaiyanCommands {
         if (s == null || !s.saiyan) return no(c, p.getGameProfile().getName() + " is not a Saiyan.");
         SaiyanRace.set(p, s, stage);
         return say(c, p.getGameProfile().getName() + " is now at race stage " + stage + " (" + SaiyanRaceRules.name(stage) + ").");
+    }
+
+    private static int enter(CommandContext<CommandSourceStack> c, ServerPlayer p) {
+        SaiyanTree.Entry e = SaiyanEntry.become(p);
+        String text = p.getGameProfile().getName() + ": " + e;
+        return e == SaiyanTree.Entry.OK ? say(c, text) : no(c, text);
+    }
+
+    private static int treeSet(CommandContext<CommandSourceStack> c, ServerPlayer p, String step) {
+        if (SaiyanTree.of(step) == null) return no(c, "No such step: " + step);
+        io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(p).setRace(SaiyanRaces.get(step), false);          // the race link sets the Saiyan flag
+        return say(c, p.getGameProfile().getName() + " is now: " + SaiyanTree.of(step).name());
+    }
+
+    private static int treeFill(CommandContext<CommandSourceStack> c, ServerPlayer p) {
+        return SaiyanDeeds.fill(p) ? say(c, "Filled the deeds of " + p.getGameProfile().getName() + " (EP and True Hero / Demon Lord are not deeds).") : no(c, "Only a Human or a Saiyan has these deeds.");
     }
 
     // ---- the Saiyan Prodigy and the Saiyan-blooded evolution
@@ -197,9 +220,12 @@ public final class SaiyanCommands {
         SaiyanForms.Progress pr = s.progress();
         SaiyanManager.Run r = SaiyanManager.runOf(p);
         StringBuilder sb = new StringBuilder("Forms (Base is always yours; active: " + (r.form.isEmpty() ? "Base" : r.form) + ", selected: " + (s.selectedForm.isEmpty() ? "none" : s.selectedForm) + ")");
+        java.util.Set<String> branch = SaiyanRaceLink.branchForms(p);
         for (SaiyanForms.Form f : SaiyanForms.ALL) {
             sb.append("\n ").append(f.id()).append(" - ");
             if (s.unlocked.contains(f.id())) sb.append("unlocked, mastery ").append(pct(s.mastery(f.id()))).append("%");
+            else if (!SaiyanTree.unlocks(branch, f.id(), GokuAbilities.isGoku(s), true)) sb.append("locked: not on your branch of the Saiyan tree");
+            else if (branch.contains(f.id())) sb.append("yours in a moment");
             else sb.append("locked: ").append(String.join(", ", SaiyanForms.missing(f, SaiyanConfig.formMinBp(f), pr)));
         }
         return say(c, sb.toString());

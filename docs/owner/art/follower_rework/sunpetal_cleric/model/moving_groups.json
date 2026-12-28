@@ -1,0 +1,90 @@
+{
+ "lock_right": {
+  "bone": "armorHead",
+  "cubes": [
+   7,
+   8
+  ],
+  "motion": "sways 3 degrees, period 58"
+ },
+ "lock_left": {
+  "bone": "armorHead",
+  "cubes": [
+   9,
+   10
+  ],
+  "motion": "sways 3 degrees, period 64"
+ },
+ "curls": {
+  "bone": "armorHead",
+  "cubes": [
+   11,
+   28
+  ],
+  "motion": "sway 4 degrees back and 2 sideways, period 72, late behind the head"
+ },
+ "petal_fan": {
+  "bone": "armorHead",
+  "cubes": [
+   29,
+   35
+  ],
+  "motion": "breathes: opens 2 degrees, period 90"
+ },
+ "tassel": {
+  "bone": "armorBody",
+  "cubes": [
+   5,
+   5
+  ],
+  "motion": "swings 7 degrees, period 46"
+ },
+ "skirt_front": {
+  "bone": "armorBody",
+  "cubes": [
+   7,
+   7
+  ],
+  "motion": "3 degrees out, period 66; goes with the leg in front"
+ },
+ "skirt_back": {
+  "bone": "armorBody",
+  "cubes": [
+   8,
+   8
+  ],
+  "motion": "4 degrees out, period 74"
+ },
+ "skirt_right": {
+  "bone": "armorRightLeg",
+  "cubes": [
+   0,
+   2
+  ],
+  "motion": "2 to 3 degrees out, period 70"
+ },
+ "skirt_left": {
+  "bone": "armorLeftLeg",
+  "cubes": [
+   0,
+   2
+  ],
+  "motion": "2 to 3 degrees out, period 70"
+ },
+ "sleeve_right": {
+  "bone": "armorRightArm",
+  "cubes": [
+   1,
+   1
+  ],
+  "motion": "hangs, follows the arm 6 ticks late"
+ },
+ "sleeve_left": {
+  "bone": "armorLeftArm",
+  "cubes": [
+   1,
+   1
+  ],
+  "motion": "hangs, follows the arm 6 ticks late"
+ }
+}

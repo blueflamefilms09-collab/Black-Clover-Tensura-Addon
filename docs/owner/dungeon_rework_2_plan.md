@@ -48,7 +48,7 @@ New kinds, each a room of its own:
 ## Monsters
 In groups of six, **pictures first, built only after a yes**. Quality mark: Miren. The names, weapons and fighting roles come from `dungeon_pack/05_MONSTERS.md`.
 
-1. Floors 1 to 20: goblins, skeletons, slimes, wolves, bandits, first knights.
+1. Floors 1 to 20: goblins, skeletons, slimes, wolves, bandits, first knights. **First draft drawn 2026-12-28, waits for the owner's yes:** `docs/previews/monsters/group1_before_after.jpg` (models by script: `tools/dungeon_monsters/group1.py`).
 2. Floors 21 to 50: orcs, lizardmen, dead knights, cultists, golems, bats.
 3. Floors 51 to 100: holy knights, seraph guards, demons, shadow hunters.
 4. Floors 101 to 200: dragonkin, high demons, angels, void beasts.
@@ -65,6 +65,19 @@ Every step is a release of its own that can be played.
 5. The other five new puzzle kinds and the escape rooms.
 6. Bosses in groups, each one shown first.
 
+## Inspiration the owner named (2026-12-28): Tensura Dungeons Unbound
+Owner: "For my dungeons redesigns, I want you to take inspiration from this mod." [CurseForge page](https://www.curseforge.com/minecraft/mc-mods/tensura-dungeons-unbound), read on 2026-12-28. All Rights Reserved: ideas only, never its files,
+buildings or textures. The page text was read; its gallery pictures could not be loaded, so nothing here is about how it looks.
+
+| What its page says | Ours today | Approved ("Use all five ideas", 2026-12-28) |
+|---|---|---|
+| Rooms lock on entry and open when their objective is done | Rooms lock for monster waves (`lockdown`) | More kinds of objective for a locked room: beat the waves, hold a circle, break the crystals, survive a time, kill the marked elite |
+| Modifiers change every run | Hard and cursed paths carry a penalty | One modifier for each stretch of ten floors, said on the sign at the start, changing the monsters or the room and not only the player |
+| Elites and bosses from across the series | Own monsters, elites, a boss every 10th floor | Goes with monster groups 1 to 4 and the boss groups |
+| Over 300 structure possibilities | 704 room pieces, but many feel alike | No more pieces: redo looks per theme so a theme is known at first sight |
+| A colosseum in the open world leads to the hub | Rifts and gateways | An own landmark as the entrance, not a colosseum |
+| Subordinates fight along | not checked | Check that followers and subordinates go through locks and stairs with their owner |
+
 ## Cost and testing
 - No new work every tick for the whole dungeon: forks and penalties are read once a second per player on a floor; clues are at most three blocks a puzzle; monster numbers a floor do not go up.
 - Admin commands with step 1: go to any floor, pick a path, set or clear a penalty. With step 3: start any puzzle kind, show its clues. Existing: `/multiverse mega goal key`, `/multiverse mega goal answers`.
@@ -77,3 +90,5 @@ Search results and summaries only, no game was played for this.
 
 # Other Veldanava-type menus (owner, 2026-12-27)
 The dragon stays in every one of them. Only what he offers changes how it is drawn: skills as today, **relics** as floating relic models, **grimoires** as open books that turn their pages, **characters** as standing cards. Same hall, same boot-up, sounds and idle movement. A picture of each comes before it is built.
+
+Status 7.69.0: ideas 1 (room goals) and 2 (a rule every ten floors) are built. Next: 3 (pictures first), 4, 5 (picture first), and followers through locks and stairs.

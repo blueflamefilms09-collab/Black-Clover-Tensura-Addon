@@ -1,6 +1,6 @@
 {
-  "parent": "bettercombat:spear",
+  "parent": "bettercombat:sword",
   "attributes": {
-    "range_bonus": 0.01
+    "range_bonus": 0.0
   }
 }

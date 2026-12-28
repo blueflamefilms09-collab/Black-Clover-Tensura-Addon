@@ -1,4 +1,4 @@
-"""How the three archer followers hold, aim and shoot their bows. bake_fx.py takes the poses of their moves from here (move), and
+"""How the archer followers with a bow hold, aim and shoot their bows. bake_fx.py takes the poses of their moves from here (move), and
   python3 -B archer.py <card> [out folder]     writes <card>_shoot.fx.gz, the shot of the everyday attack (the game starts it when a hit lands)
 World: blocks or pixels, follower at 0 0 0, foe along +z, its right hand at -x. "root" turns the whole follower about y (its right shoulder goes towards the foe), the rest are limb angles [forward, outward, twist] of _tool/preview.py.
 Three things meet in one point: the middle of the bow, the middle of the fist and the line of the arrow. The arrow line is given (straight at the target), aim() finds the two arms and the turn of the body that belong to it."""
@@ -11,7 +11,10 @@ V = lambda *a: np.array(a, float); unit = lambda v: v / max(1e-9, np.linalg.norm
 # spec file, slim arms, degrees the bow leans over when it is aimed, how far the arrow passes beside the middle of the body and above the shoulders (pixels), colours of the shot
 CARDS = {"heavenpiercer": ("source/after.json", False, 26, 6.6, 1.6, (0xFFFFD66E, 0xFFFFAA32, 0xFFFFFCE6)),
          "void_fletcher": ("after.json", True, 26, 7.3, 1.6, (0xFFD696FF, 0xFF9650FF, 0xFFFAF0FF)),
-         "veil_empress": ("source/after.json", True, 24, 6.4, 1.4, (0xFFFF96C4, 0xFFFF69A5, 0xFFFFF0F6))}
+         "veil_empress": ("source/after.json", True, 24, 6.4, 1.4, (0xFFFF96C4, 0xFFFF69A5, 0xFFFFF0F6)),
+         "thornbow": ("source/after.json", True, 0, 7., 1.5, (0xFFA9D2FF, 0xFF5A9BE8, 0xFFF2F8FF)),
+         "nightfall_huntress": ("source/after.json", True, 0, 7.6, 1.4, (0xFFFFE49A, 0xFFD3B264, 0xFFFFFAE4)),
+         "ravenshot": ("source/after.json", True, 0, 7.6, 1.4, (0xFFB478FF, 0xFFD8A648, 0xFFF0DCFF))}
 STRING, FULL = 8., 30.                                                       # mesh units from the grip to the string: at rest, fully drawn (make_bows.py)
 LIMBS = ("arm_r", "arm_l", "leg_r", "leg_l", "head", "body"); S = np.diag((1., -1., -1.))
 def rot(ax, d): c, s = math.cos(math.radians(d)), math.sin(math.radians(d)); i, j = [(1, 2), (2, 0), (0, 1)][ax]; R = np.eye(3); R[i, i] = R[j, j] = c; R[i, j], R[j, i] = -s, s; return R
@@ -28,7 +31,7 @@ def lead(d, sx):
 near = lambda a, b: V(a[0] + 360 * round((b[0] - a[0]) / 360), *a[1:])
 class Archer:
     def __init__(self, card):
-        path, slim, self.cant, self.beside, self.above, self.colours = CARDS[card]; self.card = card; d = os.path.join(ART, card, os.path.dirname(path)); s = json.load(open(os.path.join(ART, card, path), encoding="utf8")); b = s["bow"]
+        path, slim, self.cant, self.beside, self.above, self.colours = CARDS[card]; self.card = card; self.tip = 3 if card == "thornbow" else 13; d = os.path.join(ART, card, os.path.dirname(path)); s = json.load(open(os.path.join(ART, card, path), encoding="utf8")); b = s["bow"]
         ys = [float(v[i]) for v in (l.split() for l in open(os.path.join(d, b["mesh"] + ".txt"))) if v and v[0] == "q" and v[1] in "01" for i in (3, 8, 13, 18)]; self.k = b["length"] * 16 / (max(ys) - min(ys))      # pixels per mesh unit
         self.rest = {l: V(*s["pose"].get(l, (0, 0, 0))) for l in LIMBS}; y = 21.5 if slim else 22.; self.R, self.L, self.arm, self.off = V(-5, y, 0), V(5, y, 0), y - 13, V(-.5 if slim else -1, 0, 0); self.idle = frame(b["away"], b["up"]); self.seat = P.turn(self.rest["arm_r"]).T @ self.idle; self.cache = {}
     def fist(self, a): return self.R + P.turn(a) @ (V(0, -self.arm, 0) + self.off)
@@ -36,13 +39,13 @@ class Archer:
         """arms and body turn with the string drawn f (0..1) and the arrow pointing `up` degrees above the foe's line; also where the bow, the string hand and the arrow are, in the world"""
         cant = self.cant if cant is None else cant; key = (round(f, 4), round(up, 3), cant, turn)
         if key in self.cache: return self.cache[key]
-        e = math.radians(up); d, over = V(0, math.sin(e), math.cos(e)), V(0, math.cos(e), -math.sin(e)); want = (50 + 27 * f) if turn is None else turn; mid = V(0, self.R[1], 0)
+        e = math.radians(up); d, over = V(0, math.sin(e), math.cos(e)), V(0, math.cos(e), -math.sin(e)); want = (62 + 40 * f if self.card == "thornbow" else 50 + 27 * f) if turn is None else turn; mid = V(0, self.R[1], 0)
         def see(q):
             a = V(q[0], q[1], 0); B = rot(1, q[2]); g = B @ self.fist(a); nock = g - d * mix(STRING, FULL, f) * self.k; h = B.T @ nock - self.L; return a, B, g, nock, h
         def miss(q):
             a, B, g, nock, h = see(q); return V((np.linalg.norm(h) - self.arm - .5) / .06, (q[2] - want) / (2.5 if up <= 0 else 9), (g[0] - self.beside * (.55 + .45 * f)) / mix(1.6, .3, f), ((g - mid) @ over - self.above) / .3)
         if up > 0: near_ = self.aim(f, max(0., up - 8), cant, turn); q = V(near_["arm_r"][0] + 6, near_["arm_r"][1], near_["turn"])      # from the level shot up in steps, so that it stays the same way of standing
-        else: q = V(100, 55 * f - 18, want)
+        else: q = V(85, 22 + 26 * f, want) if self.card == "thornbow" else V(100, 55 * f - 18, want)      # her tall bow is drawn with the bow arm stretched out to the foe
         for _ in range(60):
             m = miss(q); J = np.stack([(miss(q + h) - m) / .01 for h in np.eye(3) * .01], 1); q = q - np.clip(np.linalg.solve(J.T @ J + 1e-3 * np.eye(3), J.T @ m), -8, 8)
         a, B, g, nock, h = see(q); W = frame(d, V(math.sin(math.radians(cant)), 0, 0) + over * math.cos(math.radians(cant))); r = self.cache[key] = dict(arm_r=a, arm_l=lead(h, 1), turn=q[2], fist=g, nock=nock, reach=np.linalg.norm(h), W=B.T @ W, up=up); return r
@@ -60,12 +63,12 @@ class Archer:
     def blend(self, a, b, k): return {n: slide(a[n], b[n], k) if n == "W" else mix(a[n], near(b[n], a[n]) if n == "left" else b[n], k) for n in a}
     def show(self, q, f=0., arrow=0., kick=0., hum=0.):
         """the limbs, and the turns of the named groups, as bake_fx.py wants them. kick = the bow jumps up and tips forward in the fist after a shot"""
-        bow, turn = q["bow"] + V(3.2 * kick + .35 * hum, -2.5 * kick, 0), q["turn"]; W = rot(1, -turn) @ rot(0, 13 * kick + .35 * hum) @ rot(1, turn) @ q["W"]
+        bow, turn = q["bow"] + V(3.2 * kick + .35 * hum, -2.5 * kick, 0), q["turn"]; W = rot(1, -turn) @ rot(0, self.tip * kick + .35 * hum) @ rot(1, turn) @ q["W"]
         T = S @ P.turn(bow).T @ W @ self.seat.T @ S; e = [math.degrees(x) for x in (math.atan2(T[2, 1], T[2, 2]), math.asin(max(-1, min(1, -T[2, 0]))), math.atan2(T[1, 0], T[0, 0]))]
         limbs = {"arm_r": bow, "arm_l": q["left"], "head": q["head"] + V(1.5 * kick, 0, 0), "leg_r": q["legs"][0], "leg_l": q["legs"][1], "body": self.rest["body"]}
         return {n: [float(x) for x in v] for n, v in limbs.items()}, {"weapon": e, "root": (0., float(turn), 0.), "draw": (float(f), float(arrow), 0.)}
     # ------------------------------------------------ the shot
-    fetch = property(lambda self: {"heavenpiercer": V(168, 26, 0), "void_fletcher": V(196, 14, 0), "veil_empress": V(26, 62, 0)}[self.card])      # where the free hand gets the next arrow: light out of the sky, one of the arrows that float at her shoulder, petals swept up from her side
+    fetch = property(lambda self: {"heavenpiercer": V(168, 26, 0), "void_fletcher": V(196, 14, 0), "veil_empress": V(26, 62, 0), "thornbow": V(-52, 30, 0), "nightfall_huntress": V(150, 48, 0), "ravenshot": V(24, 16, 0)}[self.card])      # where the free hand gets the next arrow: light out of the sky, one of the arrows that float at her shoulder, petals swept up from her side, the quiver low on the back, the ring of the eclipse behind the shoulders; ravenshot: the quiver at the left hip
     def shoot(self, t):
         t = float(t); ease_, lower = smooth((t - 34) / 5), smooth((t - 39) / 9)                                # no new shot: let the string down, then lower the bow
         g = 1 - smooth((t - 4) / 9) if t < 14 else smooth((t - 15.5) / 10.5) * (1 - ease_)                     # how far arms and body stand in the full draw

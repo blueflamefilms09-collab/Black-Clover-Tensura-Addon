@@ -312,6 +312,8 @@ abstract class DjinnAct {
 
     // ================================================================ curves (the film's)
     static float clamp(float x) { return x < 0f ? 0f : Math.min(x, 1f); }
+    /** 1 while a Djinn arrives, 0 from two seconds after the {@code since}-th tick of a piece behind the back (owner, 2026-12-28: not every armour with a circle on its back); the old look keeps it. */
+    static float passes(float since) { return DjinnLookConfig.blockyArmour() ? 1f : 1f - smooth((since - 40f) / 14f); }
     static float ease(float x) { float q = 1f - x; return 1f - q * q * q; }
     /** Overshoots, then settles. */
     static float back(float x) { float q = x - 1f; return 1f + 2.7f * q * q * q + 1.7f * q * q; }

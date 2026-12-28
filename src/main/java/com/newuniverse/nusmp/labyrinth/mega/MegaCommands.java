@@ -37,6 +37,7 @@ public final class MegaCommands {
         mega.then(com.newuniverse.nusmp.labyrinth.mega.lockdown.LockdownRegistry.command());   // lockdown: room lockdown and the ambush (status, rules, release, forget, ambush)
         mega.then(com.newuniverse.nusmp.labyrinth.mega.goal.GoalCommand.command());           // goal: earned stairs, guaranteed squads, elites, no flight
         mega.then(com.newuniverse.nusmp.labyrinth.mega.path.DungeonPaths.command());          // path: the safe, hard and cursed paths (status, set, clear)
+        mega.then(com.newuniverse.nusmp.labyrinth.mega.twist.FloorTwists.command());          // twist: the rule of every ten floors (show, set, auto)
         mega.then(com.newuniverse.nusmp.labyrinth.mega.overstay.OverstayCommand.command());   // overstay: the timer of the floor and the Juggernaut
         mega.then(com.newuniverse.nusmp.labyrinth.mega.weekly.WeeklyCommand.command());       // weekly: this week's dungeon twists
         mega.then(com.newuniverse.nusmp.labyrinth.mega.enc.BalanceLog.command());           // balance: the balance log (expect, summary, reset)

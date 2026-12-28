@@ -5,15 +5,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "HMH",
-    "MBM",
-    " S "
+    "HGH",
+    "FCI",
+    " R "
   ],
   "key": {
-    "H": { "item": "tensura:hihiirokane_ingot" },
-    "M": { "item": "tensura:high_magisteel_ingot" },
-    "B": { "item": "minecraft:netherite_block" },
-    "S": { "item": "minecraft:nether_star" }
+    "H": { "item": "tensura:hihiirokane_block" },
+    "G": { "item": "anime_multiverse:genesis_seed" },
+    "F": { "item": "anime_multiverse:devil_core_nahamah" },
+    "C": { "item": "anime_multiverse:calling_gem" },
+    "I": { "item": "anime_multiverse:devil_core_lilith" },
+    "R": { "item": "minecraft:end_rod" }
   },
   "result": { "id": "anime_multiverse:sage_forge_hammer", "count": 1 }
 }

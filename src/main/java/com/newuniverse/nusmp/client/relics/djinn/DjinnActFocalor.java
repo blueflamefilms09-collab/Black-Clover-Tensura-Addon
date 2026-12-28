@@ -72,15 +72,16 @@ final class DjinnActFocalor extends DjinnAct {
         float off = c.fullGoes ? c.off : 0f, e = BODY.swim, t = c.now, w = c.full - WINGS;
         if (w <= -6f) return;
         float k = back(clamp((w + 6f) / 10f)) * (1f - clamp((off - 2f) / 14f));
-        g.put(Piece.BACKDROP, M.set(BODY.body).translate(0f, 4f, 4.6f).rotateZ(-t * 4f * RAD), k, 1f, 0.6f * clamp(1f - w / 12f), 1f);
-        float open = sin(t * 0.30f) * e + sin(t * 0.1f) * 0.3f;                 // the feathers never touch him: the wind opens and closes them like a wing
+        k *= passes(w);
+        if (k > 0.01f) g.put(Piece.BACKDROP, M.set(BODY.body).translate(0f, 4f, 4.6f).rotateZ(-t * 4f * RAD), k, 1f, 0.6f * clamp(1f - w / 12f), 1f);
+        float open = sin(t * 0.30f) * e + sin(t * 0.1f) * 0.3f;                 // the feathers never touch him: they hang as a mantle, and in flight the wind opens and closes them like a wing
         for (int i = 0; i < 14; i++) {
             float side = i % 2 == 0 ? 1f : -1f;
             int n = i / 2;
             if (!detail && n % 2 == 1) continue;
             float x = (w - n * 1.2f) / 14f, y = (off - (6 - n) * 1.1f) / 13f;
             if (x <= 0f || y >= 1f) continue;
-            float turn = 28f + n * 17f - open * (9f + n * 2.6f) + 2f * sin(t * 0.13f + n) + BODY.pace * e * 16f;
+            float turn = lerp(DjinnLookConfig.blockyArmour() ? 28f + n * 17f : 126f + n * 8f, 28f + n * 17f, e) - open * (9f + n * 2.6f) + 2f * sin(t * 0.13f + n) + BODY.pace * e * 16f;
             M.set(BODY.body).translate(side * (3.5f + n * 1.1f), 2f - n * 0.3f, 5f + n * 0.5f).rotateY(-side * (14f + 10f * e * open + 26f * BODY.pace * e) * RAD).rotateZ(side * turn * RAD).translate(0f, -3f - 0.5f * sin(t * 0.2f + n * 1.3f), 0f);
             float in = smooth(x) * (1f - smooth(y)), th = t * 0.3f + i * 0.45f, size = (1f - 0.05f * Math.abs(n - 2)) * Math.min(1f, x * 5f) * (1f - clamp(y) * clamp(y));
             if (in < 0.999f) {

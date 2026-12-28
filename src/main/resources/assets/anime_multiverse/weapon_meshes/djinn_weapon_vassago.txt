@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_vassago); 5 parts
-place -0.46262 -0.46262 45.000 0.057620 -14.300
+place -0.31109 -0.31109 45.000 0.040074 -14.300
 gripxyz 0.000 4.600 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

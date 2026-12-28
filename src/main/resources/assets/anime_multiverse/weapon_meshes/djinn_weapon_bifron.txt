@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_bifron); 3 parts
-place -0.94768 -0.94768 45.000 0.052980 -28.500
+place -0.33189 -0.33189 45.000 0.031165 -28.500
 gripxyz 0.000 4.000 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

@@ -31,6 +31,28 @@ public final class SaiyanNet {
     /** Set by the client at start-up; null on a dedicated server. */
     public static volatile Consumer<Sync> clientSync;
     public static volatile Consumer<Ping> clientPing;
+    public static volatile Consumer<Status> clientStatus;
+
+    /** Opens the Saiyan status menu: the tree step and what the next steps ask. Sent only when the player presses the Prodigy's Status mode. */
+    public record Status(String step, List<String> lines) implements CustomPacketPayload {
+        public static final Type<Status> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "saiyan_status"));
+        public static final StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Status> STREAM_CODEC = StreamCodec.of(
+                (b, s) -> { b.writeUtf(s.step, 64); b.writeCollection(s.lines, (buf, v) -> buf.writeUtf(v, 200)); },
+                b -> new Status(b.readUtf(64), b.readCollection(size -> new java.util.ArrayList<>(Math.min(size, 16)), buf -> buf.readUtf(200))));
+        @Override public Type<Status> type() { return TYPE; }
+    }
+
+    static void sendStatus(ServerPlayer p) {
+        if (p.connection == null) return;
+        String step = SaiyanRaceLink.current(p) == null ? "" : SaiyanRaceLink.current(p).getPath();
+        List<String> lines = new java.util.ArrayList<>();
+        for (SaiyanTree.Node n : SaiyanTree.ALL)
+            if (!step.isEmpty() && step.equals(n.parent()) && lines.size() < 6) {
+                lines.add(n.name() + " - " + String.format(java.util.Locale.ROOT, "%,d", Math.round(n.ep())) + " EP");
+                if (n.need() > 0) lines.add("  " + SaiyanDeeds.progress(p, n));
+            }
+        PacketDistributor.sendToPlayer(p, new Status(step, lines));
+    }
 
     /** What the player asked: {@code op} (see OP_*). */
     public record Action(int op) implements CustomPacketPayload {
@@ -131,6 +153,7 @@ public final class SaiyanNet {
     public static void registerPayloads(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("1").optional();
         r.playToServer(Action.TYPE, Action.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer sp) onAction(sp, payload.op()); }));
+        r.playToClient(Status.TYPE, Status.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<Status> c = clientStatus; if (c != null) c.accept(payload); }));
         r.playToClient(Sync.TYPE, Sync.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<Sync> c = clientSync; if (c != null) c.accept(payload); }));
         r.playToClient(Ping.TYPE, Ping.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<Ping> c = clientPing; if (c != null) c.accept(payload); }));
     }

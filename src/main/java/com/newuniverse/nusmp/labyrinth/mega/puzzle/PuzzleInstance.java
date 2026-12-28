@@ -301,7 +301,7 @@ public final class PuzzleInstance {
     private void slide(Fx f) {
         for (ServerPlayer p : playersOf(f.actor())) {
             standing.put(actorOf(p), f.cell());
-            if (f.more().isEmpty() || p.connection == null) {
+            if (f.more().isEmpty() || p.connection == null || p instanceof net.neoforged.neoforge.common.util.FakePlayer) {      // a stand-in has nobody to carry: its connection ignores teleports
                 BlockPos to = stage.standing(f.cell());
                 PuzzleBridge.teleport(p, to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
                 level.playSound(null, to, SoundEvents.CHORUS_FRUIT_TELEPORT, SoundSource.BLOCKS, 0.6f, 1.2f);

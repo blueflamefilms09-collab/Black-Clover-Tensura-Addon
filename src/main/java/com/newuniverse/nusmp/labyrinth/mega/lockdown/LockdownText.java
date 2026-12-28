@@ -30,6 +30,33 @@ public final class LockdownText {
     public static final String CLEARED = put(CHAT + "cleared", "The room is cleared. The seals fade.");
     public static final String ESCAPED = put(CHAT + "escaped", "The room was left uncleared. Something will be waiting for you.");
     public static final String SQUAD_CLEARED = put(CHAT + "squad_cleared", "The squad of this room is beaten.");   // 7.34.0
+    // ---- what else may open the doors (7.69.0)
+    private static final String[] GOALS = new String[RoomGoal.values().length], GOAL_TOASTS = new String[GOALS.length];
+
+    private static void goal(RoomGoal g, String chat, String toast) {
+        GOALS[g.ordinal()] = put(CHAT + "goal." + g.id(), chat);
+        GOAL_TOASTS[g.ordinal()] = put(TOAST + "goal." + g.id(), toast);
+    }
+
+    static {
+        goal(RoomGoal.WAVES, "The doors seal behind you. Defeat every enemy in the room to open them.", "ROOM SEALED: DEFEAT THEM ALL");
+        goal(RoomGoal.HOLD, "The doors seal behind you. Stand in the golden circle until it gives in.", "ROOM SEALED: HOLD THE CIRCLE");
+        goal(RoomGoal.CRYSTALS, "The doors seal behind you. Crystals feed the seal: strike each one until it breaks.", "ROOM SEALED: BREAK THE CRYSTALS");
+        goal(RoomGoal.SURVIVE, "The doors seal behind you. Stay alive until the seal runs out.", "ROOM SEALED: SURVIVE");
+        goal(RoomGoal.HUNT, "The doors seal behind you. One of them carries the seal: kill the one that glows.", "ROOM SEALED: KILL THE MARKED ONE");
+    }
+
+    public static String goal(RoomGoal g) { return GOALS[g.ordinal()]; }
+
+    public static String goalToast(RoomGoal g) { return GOAL_TOASTS[g.ordinal()]; }
+
+    public static final String BAR_HOLD = put(CHAT + "bar.hold", "Circle held: %1$s of %2$s s");
+    public static final String BAR_SURVIVE = put(CHAT + "bar.survive", "The seal lasts %1$s s more");
+    public static final String BAR_CRYSTALS = put(CHAT + "bar.crystals", "Crystals left: %1$s");
+    public static final String BAR_HUNT = put(CHAT + "bar.hunt", "Kill the marked one");
+    public static final String MORE = put(CHAT + "more", "More of them push into the room.");
+    public static final String GOAL_REFUSED = put(CHAT + "goal_refused", "This room cannot be locked now: %1$s.");
+    public static final String GOAL_SET = put(CHAT + "goal_set", "The room is locked with the goal: %1$s.");
     public static final String TOAST_SEALED = put(TOAST + "sealed", "ROOM SEALED: WAVE %1$s OF %2$s");
     public static final String TOAST_WAVE = put(TOAST + "wave", "WAVE %1$s OF %2$s");
     public static final String TOAST_CLEARED = put(TOAST + "cleared", "ROOM CLEARED");

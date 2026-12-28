@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_seere); 4 parts
-place -0.88266 -0.88266 45.000 0.048586 -29.185
+place -0.24870 -0.24870 45.000 0.031287 -29.185
 gripxyz 0.000 -22.000 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

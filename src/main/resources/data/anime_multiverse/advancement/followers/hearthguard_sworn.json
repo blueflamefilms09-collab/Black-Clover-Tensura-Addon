@@ -1,5 +1,5 @@
 {
-  "parent": "anime_multiverse:followers/hearthguard",
+  "parent": "anime_multiverse:followers/gift_hearthguard",
   "display": {
     "icon": {
       "id": "minecraft:shield"

@@ -220,3 +220,72 @@ The owner said yes to "Film and previews". **Nothing here is in the mod or in a 
 
 ## 2026-12-27: the four sets seen in the game (main chat, 7.66.0)
 - `[shot-djinn]` on the merged code: Zepar, the flights, first person and the light far version of all four look right (`docs/previews/djinn_armour/in_game_four_sets_7_66.jpg`). Mean frame 9.5 to 9.9 ms in the first two steps of the speed part, 11.5 to 12.9 in the third, 13.6 to 17.6 in the fourth. Still not seen: a set on a boss.
+
+## 2026-12-27: going on (owner: "keep going")
+- **The four armours in the mod, checks finished** with the pictures and the log of main's own client run (7.66.0): Zepar front, back and Half Equip, the flights of all four and their light version from 26 blocks look right. Mean frame in that run (a test server, not a player's PC): nothing worn 9 to 10 ms, step 3 11.5 to 12.9 ms (Baal's older set 11.3), step 4 13.6 to 17.6 ms. Still NOT seen: the sets on the Sinbad boss, several players at once.
+- **Next four, previews only, nothing in the mod yet**: Valefor (4,641 quads), Vepar (4,530), Crocell (5,232), Furfur (5,507); recipes `tools/blender/djinn/armour_<id>.py`, sheets `docs/previews/djinn_armour/<id>_blender.jpg`. Skins 768. The limit in `DjinnActTest` is 6,000.
+  Looks from Magi (`docs/sinbad_boss_lore.md`, English wiki): Valefor's nine-tailed white fox with eyes on the palms and the red jewel; Vepar's feelers, moth wings, earrings and ring; Crocell's horned crown, jaw guard, cheek stripes, furry ears and gold bracelet; Furfur's upright antlers, black hair and silver necklace. Invented here where the wiki is silent: Valefor's mask, keys and foxfire, Vepar's ring of swords (from her spell Vepar Istella), Crocell's ice wings and cape, Furfur's raven wings, moon and bells.
+  Valefor's old cloth wings make way for eight of his tails (the piece `wing_in`, so they sway with the wing beat); the ninth is the tail chain.
+- These four have no act of their own, so they are built for the shared places of `DjinnArmorLayer` (`armour_kit.back()` turns a place on the body into the wing piece's space; `armour_look.py` REST shows them the same way). `DjinnAct.of` is null for them: check that path when they are wired in.
+- If the preview renderer dies with "Illegal instruction": the machine changed; set `MESA_SHADER_CACHE_DISABLE=1`.
+- Next: the owner's yes for these four, Baal's own Blender armour (preview shown, no answer yet), then the other 27 in batches, previews first.
+
+## 2026-12-28: calmer armours, player-sized weapons, real thunder
+
+The owner: the armours look too high-def, not every one should have a circle or wings behind it, the weapons are ginormous, take the weapons from the anime, and Baal's sound got worse.
+
+**The look (every armour from now on):** `K.PLAIN = True` in `tools/blender/djinn/armour_kit.py`: a 384 skin (was 768), flat steps of light, no grime, no engraving, fewer quads (new ones 1,805 to 2,875 near). Every armour is
+drawn after its own picture on the English Magi wiki (looked at, never committed).
+
+**What stands behind a Djinn** (one thing each, only what Magi shows):
+
+| Djinn | Behind him | Weapon in Magi |
+|---|---|---|
+| Valefor | nine fox tails | none (hands, palm eyes) -> the mod's: one fox-fang dagger |
+| Vepar | moth wings | slim gold sword with a red diamond in the guard (Vepar Istella) |
+| Crocell | nothing (the mane) | very long thin saber |
+| Furfur | ragged bat wings, thin tail | curved sword |
+| Baal | nothing; wings only when he arrives or flies | straight sword, scaled claw guard |
+| Amon | white cloths | black greatsword with flame |
+| Vinea | nothing (the moon passes) | broad sword, crystal ball in the guard |
+| Focalor | black feather mantle; opens in flight | none (tornadoes from the palms) |
+| Zagan | plume of great leaves | long spear with a leaf blade |
+| Zepar | bat wings, tail | none (voice) |
+| Paimon | feathers on the body | fan that becomes a trident |
+| Agares | flame ring (the only ring) | sword; huge claw arm |
+| Alloces | nothing (plate) | lance |
+| Barbatos | lion mane; small wings at the ankles | long spear |
+| Belial | dragon bones | great black sword, scythe |
+| Dantalion | long hair | fan |
+| Glasya-Labolas | cape, half sun | poleaxe |
+| Vassago | feathered angel wings | wavy greatsword |
+| Gusion | no picture found | no picture found |
+
+- Amon's sun ring, Zepar's gong, Focalor's wind ring, Vinea's moon and Baal's drum wheel show for two seconds while he arrives, then go (`DjinnAct.passes`). `djinnBlockyArmour = true` keeps them and brings back the older armours.
+- **Weapons:** `LEN` in `weapon_kit.py` holds how long each one looks (1.1 to 2.2 blocks; they were 2.2 to 3.5), light and dark, all 36. Only the `place` line changed: damage, speed, reach and cooldowns are the same.
+  Vepar, Crocell, Furfur and Valefor have new models; the old ones are in the Classic Looks add-on. Their `kind` in `DjinnWeaponRules` stays (the damage hangs on it); the swing files follow the new shape (`DJINN_REMADE`). The dark twins keep their old models and swings.
+- **Baal's sounds** are Minecraft's own thunder and trident thunder now (`sounds.json`, no files of ours), with the lightning impact under the strike of the Extreme Magic. No other Djinn got a new sound.
+- Amon, Focalor, Zagan and Zepar were baked again in the same calmer look (Zagan with the plume, Focalor with shorter black feathers).
+- Worst case for one wearer: 4,863 quads near (Zepar; it was 5,841), under 60 % of that past 24 blocks, no entities, no new packets; one more sound per Extreme Magic of Baal.
+
+- Under a closed Blender armour only the head keeps the glowing rune paint; on the body only scraps of it showed between the plates. Baal leans into his flight and his wings open only then.
+- Seen in the real game (one player, software renderer): see `docs/previews/djinn_armour/eight_calmer_in_game.jpg`. Mean frame there, nothing worn 11.6 to 28 ms (noisy), Vepar 11.9 to 19.3, Furfur 11.1 to 17.0. Not seen: a set on a boss, several players, a real graphics card; the sounds cannot be heard here.
+
+- **Preview only, not in the mod:** Baal's own Blender armour and sword after Magi's picture (`armour_baal.py`, `weapons_all.py` baal; `docs/previews/djinn_armour/baal_blender.jpg`, 3,500 quads). To wire him in: `DjinnActBaal` has no place for a tail yet, his wheel, drums and wings come from `n_baal`, and the sword must go through `port_weapons.py` with the swing file and the grip of a sword.
+
+Still to do in this look: the other Magi Djinns (Vinea, Paimon, Agares, Vassago, Barbatos, Gusion, Dantalion, Alloces, Glasya-Labolas, Belial), then the 17 customs; weapons of the table that are not remade yet.
+
+## 2026-12-28, later: built from blocks again (this replaces the "calmer" Blender look above)
+
+The owner on the smooth sets: "You went from having a cool looking one to choppy looking", Baal "looks hideous"; "it needs to have the same design the original had, with the actual Minecraft blockiness of it, but I do like the new design, his claws, his tail and stuff ... of the same quality that the current game version had. That applies for all of them."
+
+- **How:** `python3 tools/relics/djinn_blocky.py <id>2 <armour out> <weapon out>` writes the second look (`djinn/b_<id>/`, 384 skin) from `tools/relics/djinn_blocky_<id>2.py`, with the same cube kit and hard pixels as the `n_` sets. Baal, Amon, Focalor, Zagan and Zepar
+  start from their `n_` set and add what Magi shows; Valefor, Vepar, Crocell and Furfur had no blocky set, so theirs are new. Shared hands, feet and hair: `djinn_blocky_parts.py`. New in the kit: scales, stripes and strands as pixel patterns, `limb` (tails, horns), `sheet` (a wing as one cut-out picture), `weapon`.
+  These are models written by a script, not made in Blender or Blockbench.
+- **New parts:** Baal scales, claws, tail; Amon red mane, claws; Focalor long dark hair, black feather mantle, talons; Zagan leaf plume instead of the arch, root claws; Zepar mane, shaggy arms, claws; Valefor nine fox tails; Vepar moth wings; Crocell tiger stripes, mane, horn; Furfur antlers, bat wings, tail.
+- **Weapons:** the same nine are block-built too (198 to 522 quads). Baal's lance is a straight sword now (as in Magi), so it swings like a sword (`DJINN_REMADE`) and is called Baal's Thunder Sword; his `kind` stays a lance, so no number changes.
+- **Replaced:** the smooth Blender bakes of the eight armours and the weapons above; their recipes stay in `tools/blender/djinn/`. `djinnBlockyArmour = true` still shows the first sets.
+- `DjinnActBaal` draws his tail (five links and a tip) from the Full Equip on, only near by.
+- **Cost near one wearer:** 1,384 (Vepar) to 3,774 quads (Zagan, 14 petals counted), all less than the smooth sets (up to 4,863); 650 to 1,694 past 24 blocks. Measured in the client with Baal on: mean frame 13.1 to 15.1 ms, with nothing on 12.8 to 14.2. No new entities or packets.
+- **Seen in the real game** (one player, software renderer): `docs/previews/djinn_armour/blocks_in_game_{1,2}.jpg`. Not seen: several players, a real graphics card, a set on a boss; the dark twins and the inventory icons still show the older weapons.
+- The owner said yes to these nine on 2026-12-28 ("Merge the nine").

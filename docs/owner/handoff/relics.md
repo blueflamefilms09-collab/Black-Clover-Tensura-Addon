@@ -213,3 +213,5 @@
 - **Not ours:** the server smoke test fails `selftest-puzzle.ice_path` (also on `claude/lane-grimoires`, runs 52221012688 and 52221849137).
 - **Backs seen in the game:** `docs/owner/art/relics_hammers/shields_game_backs.jpg` (run 52223562927). Server test 52223562972: every shield self-test passes, only `puzzle.ice_path` fails.
 - **Looks weak:** Celestial Support barely shows in first person (its wide wings make the fit small). FIXED (owner: "Narrow the wings"): `docs/owner/art/relics_hammers/celestial_wings.jpg`.
+
+## 2026-12-28: main line merged in (owner: "Continue with relics"), wings seen in the game (`docs/owner/art/relics_hammers/celestial_wings_game.jpg`)

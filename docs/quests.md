@@ -134,12 +134,15 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `arc.arena` | boss id lower case | a player is carried into a story arena by the Chronicle Sigil: arc/arena/ArcArenaTravel.enter |
 | `party.krena.move` | move id (e.g. `overlord_sword`) | Krena uses one of her own moves: skill/KrenaSkill |
 | `party.dogora.move` | move id (e.g. `peerless_slash`) | Dogora uses one of his own moves: skill/DogoraSkill |
+| `party.keel.move` | move id (e.g. `holy_prayer`) | Keel uses one of his own moves: skill/KeelSkill |
 | `party.cecile.move` | move id (e.g. `twin_meteor`) | Cecile uses one of her own moves: skill/CecileSkill |
 | `mode.entered` | step name (`extra`, `hell`, `heaven`; with threeModes off `trial`, `purgatory`, `abyss`, `hell`) | A player reaches a step of the mode ladder: modeladder/ModeLadder |
 | `mode.hell_level` | `100` | A player reaches Hell level 100: modeladder/ModeLadder |
 | `mega.stairs_earned` | (none) | A player opens a dungeon floor's sealed stairs by its goal (not by waiting): labyrinth/mega/goal/DungeonGoals |
 | `mega.elite` | (none) | A player defeats a dungeon elite: labyrinth/mega/enc/FloorElite |
 | `mega.path` | `hard`, `cursed` | A player takes a hard or cursed path at the stairs: labyrinth/mega/path/DungeonPaths |
+| `mega.twist` | `sealed`, `restless`, `crowned`, `vengeful`, `bloodthirst` | A player comes into another ten floors of the dungeon: labyrinth/mega/twist/FloorTwists |
+| `mega.room_goal` | `hold`, `crystals`, `survive`, `hunt` | A locked room opens because its goal was reached, for everybody in it: labyrinth/mega/lockdown/LockdownBarrierBlockEntity |
 | `mega.puzzle` | the puzzle's id (`ice_path`, `number_lock`, ...) | A puzzle room of the Mega-Dungeon is solved, for everybody in it: labyrinth/mega/puzzle/PuzzleInstance |
 | `mega.clue` | the puzzle's id | A player reads a carved clue in another room: labyrinth/mega/puzzle/HiddenClues |
 | `mega.overstay_escape` | (none) | A player takes the stairs while the Juggernaut hunts the floor: labyrinth/mega/overstay/OverstayDirector |

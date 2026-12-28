@@ -468,6 +468,17 @@ add(du + "mega_water_board", du + "mega_clue", "Down the Drain", "\"Water never 
     "minecraft:water_bucket", ev("mega.puzzle", arg="water_board"), xp=30)
 add(du + "mega_three_spirits", du + "mega_clue", "Two of Them Lied", "\"One of us is honest. It is not me.\" - a spirit of the dungeon. Solve the riddle of the Three Spirits in the Mega-Dungeon.",
     "minecraft:soul_lantern", ev("mega.puzzle", arg="three_spirits"), xp=30)
+# 7.69.0: the goals of locked rooms and the rule of every ten floors (labyrinth.mega.lockdown, labyrinth.mega.twist)
+add(du + "mega_twist", du + "mega", "House Rules", "\"Read the sign first. The last party did not.\" - an old dungeon explorer. Come into ten floors of the Mega-Dungeon that have their own rule.",
+    "minecraft:warped_sign", ev("mega.twist"), xp=20)
+add(du + "mega_goal_hold", du + "mega", "Stand Your Ground", "\"Everyone runs from the light. Try standing in it.\" - an old dungeon explorer. Open a locked room by holding its circle.",
+    "minecraft:glowstone", ev("mega.room_goal", arg="hold"), xp=30)
+add(du + "mega_goal_crystals", du + "mega", "Bad for Business", "\"The crystals pay for the lock. So break the bank.\" - an old dungeon explorer. Open a locked room by breaking its crystals.",
+    "minecraft:amethyst_cluster", ev("mega.room_goal", arg="crystals"), xp=30)
+add(du + "mega_goal_survive", du + "mega", "Forty-Five Seconds", "\"You do not have to win. You only have to still be here.\" - an old dungeon explorer. Open a locked room by staying alive.",
+    "minecraft:clock", ev("mega.room_goal", arg="survive"), xp=30)
+add(du + "mega_goal_hunt", du + "mega", "The One That Glows", "\"Forget the others. That one has the seal.\" - an old dungeon explorer. Open a locked room by killing the marked one.",
+    "minecraft:spectral_arrow", ev("mega.room_goal", arg="hunt"), xp=30)
 # 7.36.0: the Overstay Boss (labyrinth.mega.overstay)
 add(du + "mega_overstay_escape", du + "mega", "Run, Adventurer", "\"Do not look back. If you can hear its claws, you are still alive.\" - Ryu Lion. Take the stairs while the Juggernaut hunts your floor.",
     "minecraft:leather_boots", ev("mega.overstay_escape"), frame="goal", xp=80, chat=True)
@@ -697,6 +708,19 @@ NEW_GIFTS = {   # the newer followers that have a kit: the first gift stands bet
     "heavenpiercer": "\"I gave the sky an arrow. I can spare you a feather.\"",
     "primordial_dragon": "\"I do not share my hoard. Take it before I think again.\"",
     "grace_of_the_first_dawn": "\"Hold out your hands. The morning is not heavy.\"",
+    "hearthguard": "\"Hands out. It is hot, so do not say I did not warn you.\"",
+    "thornbow": "\"Mind the thorns. The good part is behind them.\"",
+    "dusk_acolyte": "\"Take a little of the evening with you. It keeps.\"",
+    "ironvine": "\"I pruned this one for you. It still bites.\"",
+    "sparkwright": "\"It probably will not explode. Probably!\"",
+    "mistwalker": "\"Rain does not ask who it falls on. Here, hold some.\"",
+    "emberwing_knight": "\"Every flame I own was somebody\u2019s last candle. Take one. Keep it lit.\"",
+    "frostweaver": "\"I wove you in. One thread, near the edge, where it holds.\"",
+    "sunpetal_cleric": "\"Turn your face to it, dear. That is all the flowers ever do.\"",
+    "ravenshot": "\"The raven picked it for you. I would not ask where from.\"",
+    "granite_warden": "\"Took me a hundred years to learn. You have the afternoon.\"",
+    "tempest_dancer": "\"One step of mine for you. Do not count, listen.\"",
+    "runebound_scholar": "\"I have copied it out for you. Please, no fingerprints.\"",
 }
 for n_, (cid, nm, line, ic) in enumerate(FOLLOWERS):
     add(fo + cid, fo + ("first" if n_ < NEW_FROM else "first_new"), "Called: " + nm, line + " Call " + nm + " to your side.", ic, ev("gacha.summon", 1, cid), xp=15)
@@ -750,6 +774,11 @@ add(SU + "cecile_twin", SU + "dogora_peerless", "Two Stars Falling", "\"One was 
     "minecraft:fire_charge", ev("party.cecile.move", 1, "twin_meteor"), frame="goal", xp=80)
 add(SU + "cecile_abyss", SU + "dogora_kagutsuchi", "Into the Abyss", "\"Do not look down. I mean it, Allen.\" - Cecile. Open the Abyss.",
     "minecraft:ender_eye", ev("party.cecile.move", 1, "abyss"), frame="challenge", xp=150)
+# Keel's own kit. Event (server): party.keel.move <move id>, fired by KeelSkill.
+add(SU + "keel_prayer", SU + "cecile_twin", "A Saint Kneels", "\"Stand still. All of you. I only want to say this once.\" - Keel. Call Holy Prayer.",
+    "minecraft:golden_apple", ev("party.keel.move", 1, "holy_prayer"), frame="goal", xp=80)
+add(SU + "keel_revive", SU + "cecile_abyss", "Not Today", "\"I did not give you permission to die.\" - Keel. Call Last Prayer.",
+    "minecraft:totem_of_undying", ev("party.keel.move", 1, "last_prayer"), frame="challenge", xp=150)
 # Miren, the Cardless (lane MIREN, rule 24): same tab, hung under the last leaf so the tab stays within the 32-row limit (AdvancementLayoutTest). Events (server): miren.meet, miren.trial <1|2|3>, miren.duel, miren.skin.
 MI = "followers/miren_"
 add(MI + "meet", SU + "astrel", "Miren, the Cardless", "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",

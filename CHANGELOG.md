@@ -1,7 +1,91 @@
 # Changelog
 
-## 7.68.0: dungeon puzzles that make you look around
+## 7.72.0: new dungeon monsters, Keel's own moves, a new recipe for the Sage-Forge Hammer
 
+### Soul Forge
+- **REPLACED:** the recipe of the Sage-Forge Hammer: two Blocks of Hihi'Irokane in the top corners with a Genesis Seed between them; Devil Core: Nahamah (fire), a Calling Gem and Devil Core: Lilith (ice) in the middle row; an End Rod at the bottom. The old recipe is gone. The setting `forge.hammerCraftable` still turns crafting on and off.
+
+## 7.71.0: avatars build whole homesteads, 14 shields redrawn, a new Celestial Roar
+
+### Creator of Avatars
+- **NEW:** "Build me a base" (Orders, or `/avatarpath do base <number> [0-4]`): an avatar beside you builds a base where you look, block by block. Five designs: cabin, longhouse, tower, stone keep, pavilion, or its own taste.
+- **NEW:** homesteads: a house with porch and chimney, two watered fields, an animal pen, a store shed, paths, a fence with gates and lamps. The avatar picks its blocks from what it carries (also blocks of other mods), fetches wood and stone when it runs out, and leads wild animals home.
+- **NEW:** advancement "You said a base. I heard a home."
+- **REPLACED:** an avatar that settles by itself builds a homestead where there is room (`avatarHomesteads = false` brings the small houses back). Small houses that already stand stay as they are.
+- **FIXED:** a fishing line that fell on the bank was never cast again; a builder on top of its own wall went round in circles.
+- **ADMIN:** `/avatarpath admin base <player> <n> <0-5>`, `/avatarpath admin hurry <player> <n>`. Settings in `avatars-server.toml`: `avatarHomesteads`, `avatarBases`, `avatarBuildSpeed`, `avatarPenAnimals`.
+
+### Relics
+- **REPLACED:** the look of 14 shields (one of them a hand mirror). The 13 real shields have backs and grips of their own; the shield is held and raised as in Minecraft.
+- **NEW:** the shield form of Black Sword Greed is held and raised as a shield.
+- **KEPT:** the old looks, in the Classic Looks add-on.
+
+### Black Cat
+- **REPLACED:** the look of Celestial Roar: a tiger's head of stars and lightning roars, and each foe it holds gets a chain of five stars that go out one by one. Rules, numbers and sound are the same; the older look is back with `flowingMagic` off.
+
+### Dungeon
+- **FIXED:** in the dungeon a long pop-up line ("Squad: ...") ran into the System window at its new place. Lines now stop before the window, and the Squad line is shorter.
+
+## 7.70.0: seven more Gacha followers, a wish for another Saiyan branch, the System window off your health bars
+
+### Gacha followers
+- **NEW:** seven more followers can be summoned: Emberwing Knight, Frostweaver, Sunpetal Cleric, Ravenshot, Granite Warden, Tempest Dancer and Runebound Scholar, with 21 skills and 49 new attacks that have their own effects, icons and sounds.
+- **NEW:** seven advancements in the "New Arrivals" tab.
+- **REPLACED:** the drawing of eight attacks of the six followers before them: Snare Root, Moth Light, Iron Bloom, Fog Bank, Basket Guard, Magnet Trick, Three Drops, Mind the Door.
+- **KEPT:** every other card, attack, number, icon and sound.
+
+### Dragon Ball
+- **NEW:** a tier 4 or 5 Saiyan can wish for another branch of the same tier by name ("become a divine saiyan"). The old branch's moves, signatures and passives are lost. `branchWish = false` turns it off.
+
+### Dungeon
+- **FIXED:** the System window covered Tensura's health, aura and magicule bars. A window you never moved now stands at the top right, under the effect icons and the quest tracker, and its pop-up lines start below the bars. A window you moved stays where you put it.
+
+## 7.69.0: locked rooms with goals, a rule for every ten floors, nine block-built Djinns
+
+### Dungeon
+- **NEW:** a locked room can ask for something else than beating its waves: hold a golden circle for 20 seconds, break three crystals, survive 45 seconds, or kill the monster that glows. Six locked rooms in ten do. Old way: server setting `lockdown.roomGoals = false`.
+- **NEW:** every ten floors have one extra rule, told by a sign beside the landing, a line in chat and a toast: Sealed Halls (1-10), Restless Key (11-20), Crowned Packs (21-30), Vengeance (31-40), Bloodthirst (41-50), then again from the start. Off: `noSkipping.floorTwists = false`.
+- **NEW (admins):** `/multiverse mega lockdown goal <waves|hold|crystals|survive|hunt>` locks the room you stand in; `/multiverse mega twist [set <rule>|auto]` shows or picks the rule.
+- **NEW:** five advancements.
+- **FIXED:** your followers, tamed creatures and Tensura subordinates come along on the stairs and through the gates of the dungeon, and are called in when a room locks (at most 6, not the ones told to stay or wander). Before, they were left behind.
+- **KEPT:** the waves, the weekly twists (they change monster numbers, the new rules do not), all puzzles.
+
+### Djinns
+- **REPLACED (looks only):** Baal, Amon, Focalor, Zagan, Zepar, Valefor, Vepar, Crocell and Furfur have armour and weapons built from blocks, with moving tails, scales and claws. First sets: client setting `djinnBlockyArmour = true`.
+- **REPLACED:** Baal's five sounds are made from Minecraft's own thunder.
+
+### Black Cat
+- **NEW:** Storm Charge lashes with tails of black lightning. Off: client setting `visual.flowingMagic = false`.
+
+## 7.68.0: the Saiyan race tree, new Gacha followers, dungeon puzzles
+
+### Saiyan race
+- **NEW:** the Saiyan race is a tree in Tensura's own evolution screen: Saiyan, Elite Saiyan, Super Saiyan Blood, then Primal Saiyan to Primal King, Legendary Saiyan to True Legendary, or Divine Saiyan to Ultra Instinct or Ultra Ego; and Half-Saiyan, Hidden Potential, Beast. Every step asks for deeds (strong foes, rage, long fights, close calls).
+- **NEW:** ways in, for Humans only: the Saiyan Blood Vial (Goku drops it, 1 in 4) or a wish. Saiyan is no longer in the list of starting races; Saiyans who exist stay Saiyans. Old way: server setting `phase.race.pickAtStart = true`.
+- **NEW:** each step has a race skill of its own, one move you press, and a signature Unique skill (Big Bang, Final Flash, Eraser Cannon, Gigantic Meteor, Silver Kamehameha, Hakai and more).
+- **NEW:** young Saiyans have a monkey tail that sways, a different one on each of six steps; the other steps lose it (`tailSteps` in `saiyan_races.toml`).
+- **NEW:** five forms: Legendary Super Saiyan, Legendary Full Power, Ultra Ego, Ultimate, Beast. The other forms open by step; Son Goku holders can still earn them the old way.
+- **REPLACED:** Ki is paid with Tensura's aura, not magicules (`kiUsesAura = false` = old); Saiyans have much aura and few magicules. A base Saiyan has 60 health.
+- **REPLACED:** the panel in the corner shows only while you charge or sense (client `saiyanHud.alwaysShow = true` = old). Saiyan Prodigy has a new mode, Status, that opens a menu.
+- **REPLACED:** the old stages (Primal, Divine, Autonomous) become steps of the tree at the next login; unlocked forms stay (`carryOldStages = false` = old).
+- **REPLACED (looks only):** ki is solid 3D and no longer has green leaves.
+- **KEPT:** all older moves, keys and forms. Off switches in `anime_multiverse/saiyan_races.toml`: `tree`, `traits`, `formsByBranch`, `moveSkills`, `signatureSkills`, `humansOnly`.
+- **NOT IN IT YET:** changing the branch later.
+
+### Gacha followers
+- **NEW:** six SR followers can be used: Hearthguard Squire, Thornbow Scout, Dusk Acolyte, Ironvine Duelist, Sparkwright Apprentice, Mistwalker Ranger. Twelve skills and 42 attacks with their own effects, icons and sounds.
+- **FIXED:** followers use their short dashes (6 to 8 blocks) now; before they dashed only at foes more than 8 blocks away.
+- **NEW:** all 25 newer followers have their own body, weapon, stance and shots. Nineteen of them still say "Coming soon": their skills are not made yet.
+
+### Grimoires, Black Cat, relics
+- **NEW:** a server test that no grimoire can be bought in the shops of the add-on Tensura RPG System.
+- **REPLACED (looks only):** Black Cat: Shadow Prowl sinks into her own shadow, and the foe's shadow gets up as a great cat at the first hit; Predator Mark burns a paw of black lightning into the foe, gold at the fifth hit. Old: `visual.flowingMagic = false`.
+- **REPLACED (looks only):** 23 relic weapons: halberds, glaives, tridents, scythes, whips and chains; Efreeti's Kusarigama has a chain that hangs and swings. Old: `vassalForms.classicKatanas` with the add-on Classic Looks.
+- **ADMIN:** `/saiyan tree set <player> <step>`, `/saiyan tree fill <player>`, `/saiyan enter <player>`, `/saiyan forms`; `/skilltest grant <player> <skill>` for the followers' skills; `/blackcat race <player> 2` or `3`, `/blackcat ready <player>`.
+- **COST:** no new entities and no scans. Saiyan: a few lookups a hit, one race lookup every 5 s. Black Cat: one packet more a prowl, at most 672 faces. Followers: one packet a cast as before.
+- **NOT CHECKED:** several real players at once.
+
+### Dungeon puzzles
 - **NEW:** five puzzle kinds. **Ice Path:** slide over the ice to the gold tile. **Boulder Room:** push boulders out of the way; a lever puts them back. **Portal Maze:** small chambers with four portals each, only one leads on. **Water Board:** levers turn gates, the water has to reach the gold drain. **Three Spirits:** one tells the truth, one chest is real, the others bite.
 - **REPLACED:** the code lock, coloured plates, rune copy, brazier order and coloured floor no longer show their answer in their own room. It is carved on one to three things in other rooms of the floor, a part on each; a faint glimmer shows them. The Portal Maze's doors are carved the same way. After three minutes the puzzle tells you the direction and distance of a carving you have not read. If a floor has no place for a carving, the answer stands in the room as before.
 - **FIXED:** nine puzzle kinds never appeared and every board stayed at its easiest, because the puzzles still counted in steps of 200 floors and the dungeon now ends at 200. They count in steps of 40 floors now: deeper floors bring more kinds and bigger boards. Damage and penalties are the same as before.

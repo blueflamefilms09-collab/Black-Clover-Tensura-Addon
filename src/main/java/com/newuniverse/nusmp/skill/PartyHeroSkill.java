@@ -76,6 +76,7 @@ public class PartyHeroSkill extends NUSkill {
         if (!(own != null ? own : run(this, instance, p, mv))) { SkillUtil.fail(p, SkillMsg.t("party.nothing", "Nothing to use it on.")); return; }
         cooldown(instance, m, Math.max(PartyTable.MIN_COOLDOWN, mv.cooldown()) * 20);
         fx(p, mv, spot);
+        PartySounds.play(p, def.hero(), mv.id());
         grow(instance, p, 0.5 + 0.5 * def.tier());
     }
 
