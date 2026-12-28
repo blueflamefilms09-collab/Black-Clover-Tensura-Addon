@@ -6,7 +6,7 @@ Why: the owner asked for "a fully fleshed out questline with FTB Quests and Team
 
 ## What is in the book
 
-22 chapters in 3 groups, 333 quests (60 boss, 25 final, 23 intro, 65 mile, 48 side, 11 soon, 101 step), 10 reward tables. Nearly every task is an `advancement` task on the advancement tree (`docs/advancements.md`), plus `item` (obtain, squad treasuries), `kill` (hunters), `dimension` and `checkmark` tasks.
+23 chapters in 3 groups, 351 quests (60 boss, 26 final, 24 intro, 70 mile, 57 side, 11 soon, 103 step), 10 reward tables. Nearly every task is an `advancement` task on the advancement tree (`docs/advancements.md`), plus `item` (obtain, squad treasuries), `kill` (hunters), `dimension` and `checkmark` tasks.
 
 | Group | Chapter (file) | Title | Quests | Optional | Boss-kind quests |
 | --- | --- | --- | --- | --- | --- |
@@ -32,6 +32,7 @@ Why: the owner asked for "a fully fleshed out questline with FTB Quests and Team
 | Bosses and Challenges | `gauntlet` | The Boss Gauntlet | 25 | 6 | 12 |
 | Bosses and Challenges | `lucius_god` | Lucius: The God Tier | 18 | 8 | 4 |
 | Bosses and Challenges | `hard_mode` | Hard Mode | 14 | 13 | 7 |
+| The Journey | `black_cat` | The Black Cat | 18 | 9 | 0 |
 
 Quest kinds (shape and default reward): `intro` (rounded square, the welcome node), `step` (circle), `mile` (diamond, journey cache), `boss` (octagon, boss trophy), `final` (hexagon, a pick-one reward), `side` (square, optional), `soon` (octagon with a barrier icon: a locked placeholder). Arcs are visible and ordered but not hidden: chapter 2, 3 and 13 wait for the previous arc's final quest, the others wait only for the previous arc's (free) welcome node. `hide_until_deps_complete` is off everywhere.
 
@@ -190,7 +191,7 @@ The pack is bundled in the jar under `/quest_pack/` (FTB's files directly at its
 ## Validation result
 
 ```
-quest pack src/main/resources/quest_pack: 22 chapters, 3 groups, 333 quests, 464 tasks (412 advancement tasks), 528 rewards, 10 reward tables, 351 dependency edges, 1091 lang entries; 0 errors, 0 warnings
+quest pack src/main/resources/quest_pack: 23 chapters, 3 groups, 351 quests, 476 tasks (423 advancement tasks), 552 rewards, 10 reward tables, 368 dependency edges, 1148 lang entries; 0 errors, 0 warnings
 ```
 
 `validate_snbt.py` also ran with deliberately broken packs (unknown key, a missing dependency, an int `x`, a missing advancement) and reported each of them; `QuestPackTest` fails on the same mutations.
@@ -199,7 +200,7 @@ quest pack src/main/resources/quest_pack: 22 chapters, 3 groups, 333 quests, 464
 
 ## Unverified in the game
 
-- **FTB Quests never loaded this pack.** The format was derived by reading the FTB Quests 2101.1.x and FTB Library sources and checked with a re-implementation of their SNBT parser; a mistake the source reading missed would show as a log line at load or a missing field.
+- The pack was loaded and opened in the real client once (2026-12-28, FTB Quests 2101.1.42: 23 chapters, 351 quests, no error); only the Black Cat chapter was looked at. Before that: the format was derived by reading the FTB Quests 2101.1.x and FTB Library sources and checked with a re-implementation of their SNBT parser; a mistake the source reading missed would show as a log line at load or a missing field.
 - Layouts (x/y) were laid out by hand on a grid and checked for overlaps only; whether the lines read well on screen is untested.
 - Advancement tasks are detected on a 5-tick auto-submit per online member; a quest whose advancement was earned before the quest unlocked completes the moment it unlocks.
 - Team behaviour (shared progress, `team_reward`) is as the FTB Teams / FTB Quests source describes it; not tried with two players.

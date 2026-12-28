@@ -53,6 +53,10 @@
 		"Contracts with spirits, bargains with devils, and what each one costs."
 	]
 	"chapter.523F27D303C24410.title": "Spirits and Devils"
+	"chapter.57DB2009F50658A9.chapter_subtitle": [
+		"\"They say Black Cats never evolve. Nn. Watch me.\""
+	]
+	"chapter.57DB2009F50658A9.title": "The Black Cat"
 	"chapter.5A9C33F38DE7305F.chapter_subtitle": [
 		"One chain for every family of magic: awaken, cast, sign, master."
 	]
@@ -150,6 +154,17 @@
 	]
 	"quest.054034E25FC6DC8F.quest_subtitle": "Eat"
 	"quest.054034E25FC6DC8F.title": "Delicious in Dungeon"
+	"quest.057E990619F70A4A.quest_desc": [
+		"Everyone laughs at the Black Cats. This page is the way from the bottom of that joke to the top of the sky."
+		""
+		"How to become one: pick Black Cat when you choose your race, or evolve into it from Beastfolk."
+		""
+		"Follow the black lightning. The big heads are your ranks, the forks are the skills each rank gives you, and the sword below is your teacher."
+		""
+		"The numbers here are the normal ones. A server can change them, and your race screen always shows the real count."
+	]
+	"quest.057E990619F70A4A.quest_subtitle": "\"No Black Cat has evolved in five hundred years.\""
+	"quest.057E990619F70A4A.title": "The Weakest Tribe"
 	"quest.058E3D5BD1B4797F.quest_desc": [
 		"The Wind Spirit Lord has proven too stubborn to be called. Defeat it."
 	]
@@ -280,6 +295,13 @@
 	"quest.10344E83C0F3359B.quest_desc": ["Carry all nine devil cores."]
 	"quest.10344E83C0F3359B.quest_subtitle": "The whole choir"
 	"quest.10344E83C0F3359B.title": "Nine Devil Cores"
+	"quest.1078DB8D452B7F1D.quest_desc": [
+		"Strike a foe out of Shadow Prowl."
+		""
+		"Press the skill: for 8 seconds foes lose sight of you, but bosses do not. Your first hit does 50% more damage and ends it. 30 second wait."
+	]
+	"quest.1078DB8D452B7F1D.quest_subtitle": "\"Nn. Over here.\""
+	"quest.1078DB8D452B7F1D.title": "Behind You"
 	"quest.10D761F0E728ED4A.quest_desc": [
 		"Obtain a relic. The capital's armoury has opened its doors, in a manner of speaking."
 	]
@@ -343,6 +365,13 @@
 	]
 	"quest.14F613CB9FFE1564.quest_subtitle": "Pool the lapis"
 	"quest.14F613CB9FFE1564.title": "Squad Library"
+	"quest.15CF72EEB78EDB74.quest_desc": [
+		"Evolve into a Shadow Cat."
+		""
+		"You need: 30,000 EP and 5 worthy foes beaten. A worthy foe is a hostile monster with at least 10 health."
+	]
+	"quest.15CF72EEB78EDB74.quest_subtitle": "\"They laughed at us. Not tonight.\""
+	"quest.15CF72EEB78EDB74.title": "Out of the Shadow"
 	"quest.15DADB4602A4328D.quest_desc": ["Eat a roast basilisk fillet."]
 	"quest.15DADB4602A4328D.quest_subtitle": "A delicacy"
 	"quest.15DADB4602A4328D.title": "Basilisk Fillet"
@@ -421,6 +450,13 @@
 	"quest.1C4F8762F1DD088A.quest_desc": ["Obtain ten relics over time."]
 	"quest.1C4F8762F1DD088A.quest_subtitle": "Ten relics"
 	"quest.1C4F8762F1DD088A.title": "A Small Hoard"
+	"quest.1CA92ED862BA550D.quest_desc": [
+		"Evolve into a Storm Tiger."
+		""
+		"You need: 220,000 EP and 2 edge-of-death survivals. One counts when a hit leaves you alive with a fifth of your health or less, at most once every 10 minutes."
+	]
+	"quest.1CA92ED862BA550D.quest_subtitle": "\"It hurts. Good. I am getting stronger.\""
+	"quest.1CA92ED862BA550D.title": "Walk Through the Storm"
 	"quest.1CC9FE61B2584BAA.quest_desc": [
 		"Every spell costs mana and mana refills slowly. Cast twenty-five times to learn the rhythm of spending and recovering."
 	]
@@ -481,6 +517,13 @@
 	]
 	"quest.20487F7B1236A431.quest_subtitle": "Grade 1 of 7"
 	"quest.20487F7B1236A431.title": "Normal Grade"
+	"quest.204BC75510FA158F.quest_desc": [
+		"Let go of a full Storm Charge."
+		""
+		"Sprint: every 10 blocks store a charge, up to 3. Your next hit lets them all go, 6 lightning damage each. They fade 15 seconds after you stop."
+	]
+	"quest.204BC75510FA158F.quest_subtitle": "\"Save it up. Then let it all go at once!\""
+	"quest.204BC75510FA158F.title": "Running With the Storm"
 	"quest.205E786854A6C9B8.quest_desc": [
 		"Carry both halves of the Twin Hook Swords, the Whirling Blades and the Twin Swords of Deflection."
 	]
@@ -554,6 +597,15 @@
 	"quest.263433EECDAF3480.quest_desc": ["Defeat Goliath in its pit."]
 	"quest.263433EECDAF3480.quest_subtitle": "The pit guardian"
 	"quest.263433EECDAF3480.title": "Goliath"
+	"quest.267AF7AF0E742461.quest_desc": [
+		"Become a Black Cat."
+		""
+		"Your body already helps you: you see in the dark, fall damage is halved, your steps make no sound and your aura comes back 10% faster. 1 hit in 8 sparks black lightning."
+		""
+		"Hunter's Nose: sneak for 2 seconds and foes within 12 blocks glow for you."
+	]
+	"quest.267AF7AF0E742461.quest_subtitle": "\"Small. Quick. Not weak.\""
+	"quest.267AF7AF0E742461.title": "Nn. A Black Cat"
 	"quest.26BCB82926113C87.quest_desc": ["Carry the four spirit cores."]
 	"quest.26BCB82926113C87.quest_subtitle": "Fire, water, wind, earth"
 	"quest.26BCB82926113C87.title": "Four Spirit Cores"
@@ -627,6 +679,13 @@
 	"quest.2EBEA08212893E57.quest_desc": ["Cast Crystal Magic and Corundum Magic."]
 	"quest.2EBEA08212893E57.quest_subtitle": "Gem magics"
 	"quest.2EBEA08212893E57.title": "Crystal and Corundum"
+	"quest.2EE90C1318F273D9.quest_desc": [
+		"Slip out of a hit with Cat Reflex."
+		""
+		"It works by itself: 10% of the hits find only your shadow, at most one every 2 seconds."
+	]
+	"quest.2EE90C1318F273D9.quest_subtitle": "\"You missed.\""
+	"quest.2EE90C1318F273D9.title": "Too Slow"
 	"quest.2F7EC4D8F0CB699B.quest_desc": ["Merge magics five times."]
 	"quest.2F7EC4D8F0CB699B.quest_subtitle": "Five mergers"
 	"quest.2F7EC4D8F0CB699B.title": "Alchemist of Magic"
@@ -781,6 +840,15 @@
 	]
 	"quest.3A89FB976233DA1E.quest_subtitle": "The last Zogratis"
 	"quest.3A89FB976233DA1E.title": "Lucius, the Final Hour"
+	"quest.3B5788A958C3CC7B.quest_desc": [
+		"Use Black Thunder."
+		""
+		"For 30 seconds you are faster and stronger, and lightning jumps from every hit. A Thunder Sovereign holds it for 45. 2 minute wait."
+		""
+		"While it burns you also have Blackbolt Step, a dash through your foe, and Thunder Fang, the bite of the storm."
+	]
+	"quest.3B5788A958C3CC7B.quest_subtitle": "\"Awaken. Black Thunder Advent.\""
+	"quest.3B5788A958C3CC7B.title": "Black Thunder"
 	"quest.3BAD16A73BAC8402.quest_desc": ["Cast a spell of Thread Magic."]
 	"quest.3BAD16A73BAC8402.quest_subtitle": "Cast it"
 	"quest.3BAD16A73BAC8402.title": "Thread Magic"
@@ -863,6 +931,15 @@
 	]
 	"quest.404DFE4F8D651CC6.quest_subtitle": "Pool the iron"
 	"quest.404DFE4F8D651CC6.title": "Squad Armoury"
+	"quest.40579EF70B5513D7.quest_desc": [
+		"Evolve into a Black Celestial Tiger."
+		""
+		"You need: 400,000 EP and 5 edge-of-death survivals as a Storm Tiger."
+		""
+		"Lightning cannot hurt you any more, and the black thunder answers when you call."
+	]
+	"quest.40579EF70B5513D7.quest_subtitle": "\"You did it yourself. I am so proud of you.\""
+	"quest.40579EF70B5513D7.title": "Black Celestial Tiger"
 	"quest.40696B24201ED87C.quest_desc": [
 		"Four spirit lords have true bodies, and only one mage per element can call each. Meet one."
 	]
@@ -942,6 +1019,13 @@
 	]
 	"quest.45D41C2EF163B286.quest_subtitle": "Fuse with a devil"
 	"quest.45D41C2EF163B286.title": "Devil Union"
+	"quest.4650660DA7E95E01.quest_desc": [
+		"Fill Predator Mark on one foe."
+		""
+		"It works by itself: every hit in a row on the same foe adds 5% damage, up to 25%. Hit another foe or wait 10 seconds and it is gone."
+	]
+	"quest.4650660DA7E95E01.quest_subtitle": "\"I will not lose sight of you.\""
+	"quest.4650660DA7E95E01.title": "Prey"
 	"quest.46A8AD51FDFB0705.quest_desc": ["Be marked a paladin."]
 	"quest.46A8AD51FDFB0705.quest_subtitle": "Marked a paladin"
 	"quest.46A8AD51FDFB0705.title": "Soul Paladin"
@@ -966,6 +1050,13 @@
 	"quest.48980B2BF6DE3AA5.quest_desc": ["Carry the Miasma-Infused Katana."]
 	"quest.48980B2BF6DE3AA5.quest_subtitle": "A dimension-cutting darkness"
 	"quest.48980B2BF6DE3AA5.title": "Miasma Katana"
+	"quest.48A0382C0715A85C.quest_desc": [
+		"Let Death's Edge keep you alive."
+		""
+		"A killing blow leaves you at 1 health instead, once every 10 minutes. Do not count on it twice."
+	]
+	"quest.48A0382C0715A85C.quest_subtitle": "\"Nn. Still standing.\""
+	"quest.48A0382C0715A85C.title": "Not Yet"
 	"quest.48A5656F3F70A587.quest_desc": [
 		"Ten pages. A grimoire that has grown with its master."
 	]
@@ -1104,6 +1195,13 @@
 	"quest.513DE0C789A51027.quest_desc": ["Kill ten Zogratis clones."]
 	"quest.513DE0C789A51027.quest_subtitle": "Zogratis clones"
 	"quest.513DE0C789A51027.title": "Echoes"
+	"quest.5156A4444F7344CB.quest_desc": [
+		"Let the sword wrap you in its armour."
+		""
+		"It happens by itself when you fall under 30% health: you take 30% less damage for 10 seconds. 3 minute wait."
+	]
+	"quest.5156A4444F7344CB.quest_subtitle": "\"Stay behind me. Or rather, inside me.\""
+	"quest.5156A4444F7344CB.title": "I Will Not Let You Fall"
 	"quest.519D28E29EE8273D.quest_desc": [
 		"The Royal Knights pick their next members in a tournament of squads and trials. In this world the trial is the Labyrinth: a dungeon with doors that open only to those who earned them."
 	]
@@ -1140,6 +1238,13 @@
 	"quest.52D84D4A7EB85132.quest_desc": ["Kill five basilisks of the dungeon."]
 	"quest.52D84D4A7EB85132.quest_subtitle": "Five basilisks"
 	"quest.52D84D4A7EB85132.title": "Basilisk Hunt"
+	"quest.5324F15384F0C83A.quest_desc": [
+		"Use Celestial Roar."
+		""
+		"Press the skill: every foe within 8 blocks is slowed and weakened for 5 seconds. 45 second wait."
+	]
+	"quest.5324F15384F0C83A.quest_subtitle": "\"They stopped laughing.\""
+	"quest.5324F15384F0C83A.title": "Hear Me"
 	"quest.5465D14C08E96C1C.quest_desc": [
 		"Feel your soul corrode. It is how a devil's price shows up."
 	]
@@ -1239,6 +1344,13 @@
 	]
 	"quest.5A6CFCE0D9770B2B.quest_subtitle": "Arc 13"
 	"quest.5A6CFCE0D9770B2B.title": "The Devil Arc"
+	"quest.5AE24C3502309F33.quest_desc": [
+		"Evolve into a Thunder Sovereign, the last step of the line."
+		""
+		"You need: 1,000,000 EP, and you must be a True Demon Lord or a True Hero."
+	]
+	"quest.5AE24C3502309F33.quest_subtitle": "\"You went further than any Black Cat ever did.\""
+	"quest.5AE24C3502309F33.title": "The Thunder Kneels"
 	"quest.5AE5A46F058E1140.quest_desc": [
 		"Cast each of the 6 magics of this branch once. Not all of them are in the same grimoire: magics can be learned, merged and borrowed over a long career."
 	]
@@ -1348,6 +1460,13 @@
 	]
 	"quest.65836F3A0D9FEDE2.quest_subtitle": "Five open pages"
 	"quest.65836F3A0D9FEDE2.title": "Bound by a Grimoire"
+	"quest.659E6088A463EE1F.quest_desc": [
+		"Strike a foe with Thunder Domain."
+		""
+		"It works by itself while Black Thunder is on: every second lightning strikes the nearest foe within 10 blocks for 8 damage."
+	]
+	"quest.659E6088A463EE1F.quest_subtitle": "\"Inside this ring, the sky listens to you.\""
+	"quest.659E6088A463EE1F.title": "Nobody Moves"
 	"quest.66D12DC0E20C983B.quest_desc": [
 		"Zagred and the avatar are down. The rest are still waiting; the book will tell you when they come."
 	]
@@ -1368,6 +1487,15 @@
 	]
 	"quest.6801A5BA3BC1D657.quest_subtitle": "Right hand and left"
 	"quest.6801A5BA3BC1D657.title": "A Matched Pair"
+	"quest.6823F1CC463CA754.quest_desc": [
+		"Evolve into a Black Tiger."
+		""
+		"You need: 100,000 EP, 10 worthy foes beaten, and 1 wicked foe beaten alone. Wicked foes are undead, daemons and their like with at least 100 health. If someone else hurts it, it does not count."
+		""
+		"From now on lightning does half damage to you, sprint jumps carry you 30% further, and 1 hit in 5 strikes with black lightning."
+	]
+	"quest.6823F1CC463CA754.quest_subtitle": "\"No Black Cat is weak. Not any more.\""
+	"quest.6823F1CC463CA754.title": "The Curse Is Broken"
 	"quest.6827079BC0B8F1DF.quest_desc": [
 		"A devil's avatar walks the world. Defeat it."
 	]
@@ -1436,6 +1564,13 @@
 	]
 	"quest.6B4E1318125129C6.quest_subtitle": "Victory"
 	"quest.6B4E1318125129C6.title": "Hour's End"
+	"quest.6B5520FA07012E46.quest_desc": [
+		"Strike with Twin Cast."
+		""
+		"When the sword casts a spell, hit a foe within 5 seconds: that hit does 50% more damage."
+	]
+	"quest.6B5520FA07012E46.quest_subtitle": "\"Now, together!\""
+	"quest.6B5520FA07012E46.title": "Two as One"
 	"quest.6B668D1768BA4490.quest_desc": [
 		"The walls held. The capital knows your name now."
 	]
@@ -1474,6 +1609,13 @@
 	]
 	"quest.6ED5F666577E6219.quest_subtitle": "Spirit Lord"
 	"quest.6ED5F666577E6219.title": "Pacts Kept"
+	"quest.6FB81593D7C73055.quest_desc": [
+		"Hold Shishou, the Shinso sword, as its wielder while you are a Black Cat."
+		""
+		"There is only one of him in the world, so somebody else may hold him already. You do not need him to reach any rank."
+	]
+	"quest.6FB81593D7C73055.quest_subtitle": "\"Teacher is my sword. I am Teacher's wielder.\""
+	"quest.6FB81593D7C73055.title": "Teacher and Student"
 	"quest.6FE45CBADABB0F3F.quest_desc": ["Enter the Dream dimension."]
 	"quest.6FE45CBADABB0F3F.quest_subtitle": "Dream Magic's place"
 	"quest.6FE45CBADABB0F3F.title": "The Dream World"
@@ -1654,6 +1796,7 @@
 	"task.3D688F253C80EABF.title": "Ready for the Final Hour"
 	"task.3DBD234AC99ADA13.title": "Begin the arc"
 	"task.3E9381141D45CFFF.title": "I am a legend"
+	"task.4036784C40FDF991.title": "I am ready to climb"
 	"task.410ABFB141116224.title": "Open the Four Kingdoms menu"
 	"task.4720B09FEF691D65.title": "Look over the branches"
 	"task.51E479CED1976118.title": "Open the Codex"
@@ -1668,4 +1811,5 @@
 	"task.7813A34355A1BE82.title": "My squad is first"
 	"task.7D9F304B7ED92669.title": "Top ten"
 	"task.7E1D0C1D7A9F6FF2.title": "Read the squad rules"
+
 }
