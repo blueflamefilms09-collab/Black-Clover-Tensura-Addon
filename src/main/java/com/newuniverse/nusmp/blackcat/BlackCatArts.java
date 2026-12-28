@@ -119,13 +119,16 @@ public final class BlackCatArts {
                     s.charges++;
                     s.chargeUntil = now + c.stormChargeSeconds * 20L;
                     sound(p, SoundEvents.AMETHYST_BLOCK_CHIME, 0.6F, 0.7F + 0.25F * s.charges);
+                    if (!prowling(p)) showCharges(p, s);
                 }
             }
         }
         if (s.charges == 0) return;
         if (now >= s.chargeUntil) s.charges = 0;
-        else if (p.tickCount % 20 == 0 && !prowling(p)) VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.CAT_STORM_CHARGE, p, p.position(), VIOLET, 24, s.charges);
+        else if (p.tickCount % 20 == 0 && !prowling(p)) showCharges(p, s);
     }
+    /** Longer than the second to the next one: the end of it is the fading. */
+    private static void showCharges(ServerPlayer p, State s) { VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.CAT_STORM_CHARGE, p, p.position(), VIOLET, 34, s.charges); }
 
     /** What a dodge looks and sounds like, without its rules (also {@code /blackcat reflex}). */
     static void reflexLook(ServerPlayer p, net.minecraft.world.phys.Vec3 foe) {
@@ -180,6 +183,7 @@ public final class BlackCatArts {
         if (s == null || s.charges == 0 || !t.getUUID().equals(s.marked) || s.markedAt != p.level().getGameTime() || t.invulnerableTime > 10 || !has(p, BlackCatSkills.STORM_CHARGE)) return 0;
         float damage = (float) (s.charges * BlackCatConfig.get().stormChargeDamage);
         if (s.charges >= BlackCatConfig.get().stormChargeMax) NusmpEvents.fire(p, "blackcat.charge");
+        VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_STORM_CHARGE.ordinal(), p.position(), t.getBoundingBox().getCenter(), VIOLET, 16, -s.charges, p.getId(), t.getId()));      // below 0 = let go
         s.charges = 0;
         BlackCatAwakening.pounce(p, p.position().add(0, 1, 0), t, 1.6F);
         sound(p, SoundEvents.LIGHTNING_BOLT_IMPACT, 0.4F, 1.7F);
