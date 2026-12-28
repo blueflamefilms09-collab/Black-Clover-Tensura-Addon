@@ -47,13 +47,13 @@
       ],
       "translation": [
         1.13,
-        3.86,
-        1.37
+        4.06,
+        1.44
       ],
       "scale": [
-        0.529,
-        0.529,
-        0.529
+        0.554,
+        0.554,
+        0.554
       ]
     },
     "firstperson_lefthand": {
@@ -64,13 +64,13 @@
       ],
       "translation": [
         1.13,
-        3.86,
-        1.37
+        4.06,
+        1.44
       ],
       "scale": [
-        0.529,
-        0.529,
-        0.529
+        0.554,
+        0.554,
+        0.554
       ]
     },
     "ground": {
@@ -145,7 +145,7 @@
   "nusmp_display_preset": "manual",
   "nusmp_djinn_weapon": {
     "length_blocks": 2.3,
-    "first_person_scale": 0.529,
+    "first_person_scale": 0.554,
     "tip_in_view": true
   }
 }

@@ -1,5 +1,5 @@
 {
-  "parent": "bettercombat:mace",
+  "parent": "bettercombat:cutlass",
   "attributes": {
     "range_bonus": 0.01
   }

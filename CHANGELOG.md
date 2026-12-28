@@ -1,5 +1,13 @@
 # Changelog
 
+## Next release (in the tree, not built yet)
+
+### Djinns
+- **REPLACED:** all 36 dark Djinn weapons, and the dark Belial scythe has a real model for the first time. Each has the shape of its light weapon in black metal and gold, burning in the Djinn's own colour. Damage, price, reach and cooldowns are the same.
+- **REPLACED:** 74 inventory icons of the Djinn weapons, drawn from the models, twice as fine.
+- **CHANGED:** ten dark weapons have names that fit their new shape; Djinn weapons no longer shimmer purple from engravings (the engravings still work).
+- **KEPT:** the old dark weapons and icons are in the Classic Looks add-on, which makes the main jar about 16 MB smaller.
+
 ## 7.82.1: a relic the Order takes off you is gone on your own screen too
 
 ### Relics

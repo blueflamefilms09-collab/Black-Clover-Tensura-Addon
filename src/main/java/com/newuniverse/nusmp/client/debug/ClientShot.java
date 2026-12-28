@@ -365,6 +365,7 @@ public final class ClientShot {
             }
             case 604 -> { shot(mc, String.format(java.util.Locale.ROOT, XBOWS ? "relics_xbow_held%02d" : DJINN_ARMS ? "djinn_arms_held%02d" : "relics_held%02d", ++relicPage)); stage = 603; wait = 2; }
             case 605 -> {
+                if (DJINN_DARK && relicPage >= RELIC_USED.length) { relicPage = 0; stage = 616; break; }
                 if (relicPage >= RELIC_USED.length) { if (XBOWS || DJINN_ARMS || SHIELDS || BOWS || STAFFS) System.exit(0); stage = 611; wait = 10; break; }
                 mc.options.keyUse.setDown(false);
                 p.stopUsingItem();
@@ -421,6 +422,19 @@ public final class ClientShot {
                 relicRun(mc, p, "gamemode spectator @s", "fill -8 " + (relicY - 1) + " -4 8 " + (relicY - 1) + " 8 minecraft:air", "tp @s 0.5 " + relicY + " 0.5 0 0");
                 stage = 601;
                 wait = 40;
+            }
+            case 616 -> {                                                                    // the icons in the bar, nine a picture: 0-3 dark, 4-7 light, 8-15 the same with the old looks
+                com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.CLASSIC_KATANAS.set(relicPage >= 8);
+                var all = com.newuniverse.nusmp.relics.djinn.Djinn.values();
+                for (int k = 0; k < 9; k++) p.getInventory().setItem(k, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponRules.itemPath(all[relicPage % 4 * 9 + k], relicPage % 8 < 4, false)))));
+                stage = 617;
+                wait = 12;
+            }
+            case 617 -> {
+                shot(mc, String.format(java.util.Locale.ROOT, "djinn_icons_%02d", relicPage));
+                if (++relicPage < 16) { stage = 616; wait = 2; break; }
+                com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.CLASSIC_KATANAS.set(false);
+                System.exit(0);
             }
             case 615 -> { com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.CLASSIC_KATANAS.set(false); System.exit(0); }
             // ---- every remade weapon in the hands of four armour stands: left side, front, back, right side (commit token [shot-stands]); the pictures stay in the run's client-shots artifact
@@ -1643,8 +1657,9 @@ public final class ClientShot {
     private static final boolean XBOWS = "crossbows".equals(System.getenv("CLIENTSHOT_SCENE"));
     private static final String[] XBOW_IDS = {"bianca", "bolt_thrower", "crossbow_of_swift_death", "dawnpiercer_crossbow", "hyperborean_crossbow", "needler", "warlute"};
     /** The commit token [shot-djinnarms]: the same scene with the 36 Djinn weapons, five a picture in the hands of stands, then each in first person. */
-    private static final boolean DJINN_ARMS = "djinnarms".equals(System.getenv("CLIENTSHOT_SCENE"));
-    private static String[] djinnArms() { return java.util.Arrays.stream(com.newuniverse.nusmp.relics.djinn.Djinn.values()).map(d -> com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponRules.itemPath(d, false)).toArray(String[]::new); }
+    private static final boolean DJINN_DARK = "djinndark".equals(System.getenv("CLIENTSHOT_SCENE"));      // [shot-djinndark]: the dark twins instead, then the icons of both in the inventory, new and old (the old need the add-on Classic Looks)
+    private static final boolean DJINN_ARMS = DJINN_DARK || "djinnarms".equals(System.getenv("CLIENTSHOT_SCENE"));
+    private static String[] djinnArms() { return java.util.stream.Stream.concat(java.util.Arrays.stream(com.newuniverse.nusmp.relics.djinn.Djinn.values()).map(d -> com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponRules.itemPath(d, DJINN_DARK)), java.util.stream.Stream.of("djinn_weapon_belial_scythe" + (DJINN_DARK ? "_dark" : ""))).toArray(String[]::new); }
     private static final boolean SHIELDS = "shields".equals(System.getenv("CLIENTSHOT_SCENE"));          // commit token [shot-shields]: each shield in the off hand, lowered, raised, third person
     private static final boolean BOWS = "bows".equals(System.getenv("CLIENTSHOT_SCENE"));              // commit token [shot-bows]: each remade bow held, drawn, third person
     private static final boolean STAFFS = "staffs".equals(System.getenv("CLIENTSHOT_SCENE"));          // commit token [shot-staffs]: each remade staff held, first and third person

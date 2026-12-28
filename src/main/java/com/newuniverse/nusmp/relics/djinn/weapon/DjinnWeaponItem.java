@@ -70,7 +70,8 @@ public class DjinnWeaponItem extends Item {
     /** The spec of this weapon (the scythe's for the canon item). */
     public DjinnWeaponRules.Spec spec() { return DjinnWeaponRules.spec(djinn, canon); }
 
-    @Override public boolean isFoil(ItemStack stack) { return true; }
+    /** No shimmer of an enchantment: it lay over the inventory icons and turned the black metal purple. */
+    @Override public boolean isFoil(ItemStack stack) { return false; }
 
     /** The stack's own state (a cooldown shown nowhere, a mark) must not replay the draw animation. */
     @Override public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
@@ -100,7 +101,7 @@ public class DjinnWeaponItem extends Item {
         boolean admin = t == null || t.admin();
         tip.add(Component.translatable(admin ? "tooltip.anime_multiverse.djinn_weapon.admin" : "tooltip.anime_multiverse.djinn_weapon.temp", djinn.displayName()).withStyle(ChatFormatting.GRAY));
         if (dark) tip.add(Component.translatable("tooltip.anime_multiverse.djinn_weapon.dark").withStyle(ChatFormatting.DARK_PURPLE));
-        if (dark) tip.add(Component.translatableWithFallback("tooltip.anime_multiverse.djinn_weapon.dark_look", "Its dark form is upgraded: energy veins run up the weapon and its own pieces orbit it (client option visual.upgrade).").withStyle(ChatFormatting.DARK_GRAY));      // 1.108.0 djinn_dark_weapons
+        if (dark) tip.add(Component.translatableWithFallback("tooltip.anime_multiverse.djinn_weapon.dark_look", "Its dark form is alive: energy runs up the weapon and trails its swing (client option visual.upgrade).").withStyle(ChatFormatting.DARK_GRAY));      // 1.108.0 djinn_dark_weapons
         tip.add(actLine(s, DjinnWeaponRules.ACT_ONE, "tooltip.anime_multiverse.djinn_weapon.act1", color));
         tip.add(Component.translatable("djinn_weapon.act." + s.one().key() + ".desc").withStyle(ChatFormatting.DARK_GRAY));
         tip.add(actLine(s, DjinnWeaponRules.ACT_TWO, "tooltip.anime_multiverse.djinn_weapon.act2", color));

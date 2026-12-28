@@ -82,7 +82,9 @@ def djinn_classes():
         cls = KIND_CLASS[kind]
         out["djinn_weapon_" + name] = cls
         out["djinn_weapon_" + name + "_dark"] = cls
-    out.update(djinn_weapon_baal="longsword", djinn_weapon_vepar="longsword", djinn_weapon_crocell="katana", djinn_weapon_furfur="sabre", djinn_weapon_vinea="longsword", djinn_weapon_vassago="greatsword", djinn_weapon_agares="longsword", djinn_weapon_glasya_labolas="glaive")      # 2026-12-28: remade after Magi (tools/bettercombat/profiles.py DJINN_REMADE)
+    remade = dict(djinn_weapon_baal="longsword", djinn_weapon_vepar="longsword", djinn_weapon_crocell="katana", djinn_weapon_furfur="sabre", djinn_weapon_vinea="longsword", djinn_weapon_vassago="greatsword", djinn_weapon_agares="longsword", djinn_weapon_glasya_labolas="glaive")      # 2026-12-28: remade after Magi (tools/bettercombat/profiles.py DJINN_REMADE)
+    out.update(remade)
+    out.update({i + "_dark": c for i, c in remade.items()})
     out["djinn_weapon_belial_scythe"] = out["djinn_weapon_belial_scythe_dark"] = "glaive"      # the canon Belial scythe (docs/belial_rework.md)
     return out
 
