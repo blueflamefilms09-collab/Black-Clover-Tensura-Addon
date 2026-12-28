@@ -255,7 +255,7 @@ REPLACED looks: Spectral Fenrir Lunge and the head in Ragnarok Hunt (`GreatWolf`
 Setting: CLIENT `followers.remade`=false brings back the old wolf of both moves and the old Hunt Leap (Classic Looks add-on). Admin: `/skilltest`, as before.
 Cost: within the budgets `FollowerFxTest.theFlowingMagicFits` checks (looks only: no packet, no entity, no server work). Jar smaller by about 250 KB (the old files of the lunge and the leap).
 Pictures: `docs/previews/followers_redo_1.jpg`, `followers_redo_2.jpg`, `followers_redo_3.jpg` (before is on the left).
-Limits: seen in preview films, not yet in the game.
+CHECKED in the game (run 52298548976, commit d0263da6a: unit, smoke and pictures green), stills only: `docs/previews/ingame/followers_redo_in_game_1.jpg` to `_5.jpg`. Movement, sound and multiplayer were not seen.
 Changelog line: Eleven follower attacks look better, among them Fenrir's giant ghost wolf.
 
 ### The last six weak attacks redone (2026-12-28)
@@ -263,5 +263,6 @@ REPLACED looks: Siege Horn (`BulwarkBMoves`: round golden shells of sound with h
 KEPT: horn, wall, sun, seed and bird, all timings, damage and sounds. No setting for the older drawing of these six: only their Java drawing changed; `followers.newEffects`=false still gives the first effects. Admin: `/skilltest`.
 Cost: within the budgets of `FollowerFxTest`; looks only (no packet, entity or server work).
 Pictures: `docs/previews/followers_redo_4.jpg`, `followers_redo_5.jpg`.
-Limits: seen in preview films, not yet in the game.
+CHECKED in the game (run 52298548976, commit d0263da6a: unit, smoke and pictures green), stills only: `docs/previews/ingame/followers_redo_in_game_1.jpg` to `_5.jpg`. Movement, sound and multiplayer were not seen.
+Fixed after those pictures: a big cloud or smoke puff right at your eye now thins out (`MagicMesh.sprite`, all follower attacks; it filled the screen in The Highest Perch); Black Noon's ring stays dark until it sinks into the ground; the light in the Crack of Stars stays above its slabs. `FILM_DAY=1` gives the preview film the daylight of the game's test pictures.
 Changelog line: Six more follower attacks look better, among them the Crack of Stars and the Last Bulwark's golden dome.

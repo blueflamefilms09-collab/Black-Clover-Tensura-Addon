@@ -118,6 +118,9 @@ public final class MagicMesh {
         float ax = rx * c + ux * s, ay = ry * c + uy * s, az = rz * c + uz * s, bx = ux * c - rx * s, by = uy * c - ry * s, bz = uz * c - rz * s;
         warp(x, y, z);
         x = w[0]; y = w[1]; z = w[2];
+        if ((t == CLOUD || t == SMOKE) && half > 0.7f) {                                   // a big cloud right at your eye thins out, or it would fill the whole screen
+            float near = clamp((len(ex - x, ey - y, ez - z) / half - 1.2f) / 2.2f); if (near < 1) { argb = Math.round((argb >>> 24) * near) << 24 | argb & 0xFFFFFF; if (argb >>> 24 < 3) return; }
+        }
         raw(t, light, x - ax - bx, y - ay - by, z - az - bz, x + ax - bx, y + ay - by, z + az - bz, x + ax + bx, y + ay + by, z + az + bz, x - ax + bx, y - ay + by, z - az + bz, 0, 1, 1, 1, 1, 0, 0, 0, argb, argb, argb, argb);
     }
 
