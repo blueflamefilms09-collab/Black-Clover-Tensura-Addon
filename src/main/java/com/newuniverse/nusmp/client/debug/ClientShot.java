@@ -1661,9 +1661,8 @@ public final class ClientShot {
 
     /** Four follower armours on stands before the camera; past the last: the seven of before, then two on the young (one with the enchantment shine). */
     /** Four stands a picture: the robes with the hood up and down, then the older armours of other series beside plain diamond armour. */
-    private static final String[][] ROBE_STANDS = {{"magic_knight_robe_junior", "magic_knight_robe_junior!", "magic_knight_robe_senior", "magic_knight_robe_senior!"},
-            {"heart_kingdom_uniform", "diamond_mage_coat", "spade_war_coat", "devil_bound_coat"}, {"devil_bound_coat!", "julius_robe", "black_bull_robe", "lucifero"}};
-    private static final String[] ROBE_WORN = {"magic_knight_robe_junior", "magic_knight_robe_senior", "heart_kingdom_uniform", "diamond_mage_coat", "spade_war_coat", "julius_robe", "lucifero", "lucifero"};
+    private static final String[][] ROBE_STANDS = {{"lucifero", "lucifero!", "spade_war_coat", "julius_robe"}};
+    private static final String[] ROBE_WORN = {"lucifero", "spade_war_coat"};
 
     /** The piece (0 helmet .. 3 boots) whose material has this worn layer, whatever the item is called; air if the set has none. */
     private static net.minecraft.world.item.Item robePiece(String layer, int piece) {

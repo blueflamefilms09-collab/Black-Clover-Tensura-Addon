@@ -57,13 +57,11 @@ public final class ArmorItemRenderer extends BlockEntityWithoutLevelRenderer {
             @Override
             public BlockEntityWithoutLevelRenderer getCustomRenderer() { return instance(); }
 
-            private String item(ItemStack stack) { return stack.getItem() instanceof com.newuniverse.nusmp.bossdrops.BossDropItems.GearItem ? BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath() : ""; }
-
             /** 1.110.0: a relic whose model (or own renderer) stands in for its painted layer draws an empty armour model, decided on every frame ({@link ArmorSlotClient}); never a blank texture. */
             @Override
             public net.minecraft.client.model.HumanoidModel<?> getHumanoidArmorModel(net.minecraft.world.entity.LivingEntity wearer, ItemStack stack,
                                                                                     net.minecraft.world.entity.EquipmentSlot slot, net.minecraft.client.model.HumanoidModel<?> original) {
-                if (com.newuniverse.nusmp.item.RobeItem.newLooks && item(stack).startsWith("lucifero_")) return com.newuniverse.nusmp.client.gachaarmour.RobeWorn.of("lucifero", false, wearer, stack, slot, original);
+                if (ArmorItems.lucifero(stack.getItem())) return com.newuniverse.nusmp.client.gachaarmour.RobeWorn.of("lucifero", false, wearer, stack, slot, original);
                 return ArmorSlotClient.hidesPainted(wearer, stack, slot) || ArmorItems.replaces(wearer, stack, slot) ? ArmorItems.emptyModel() : original;
             }
         };
