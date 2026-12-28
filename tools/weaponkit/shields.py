@@ -10,7 +10,7 @@ class Sh:
     """A curved face from an outline: rows of (y, half width) from the bottom up. The front is +z, the grip behind."""
 
     def __init__(self, seed, rows, col, rim, back="5A3A24", bulge=6.0, th=3.0, fine=20, cols=8, edge=2.4):
-        w = self.w = H(seed); self.bulge, self.th = bulge, th
+        w = self.w = H(seed); self.n, self.bulge, self.th = seed, bulge, th; back, wood = BACK_PAINT.get(seed, (back, "wood"))
         ys, hw = np.array([r[0] for r in rows], float), np.array([r[1] for r in rows], float); self.ys, self.hw, self.W = ys, hw, hw.max()
         Y = []
         for y in np.unique(np.r_[ys, np.linspace(ys[0], ys[-1], fine)]):      # no slivers: rows closer than 3 are one
@@ -26,7 +26,7 @@ class Sh:
                 w.face_(P, h, n, c, "sheet", V3(0, 0, 1), "plate", 0, int(t0 * 8))
             for t0, t1 in zip(T[::2], T[2::2]):                              # the back is half as fine: it is all one wood
                 P = [V3(t * a, y, self.z(t * a) - th / 2) for t, a, y in ((t0, a0, y0), (t1, a0, y0), (t1, a1, y1), (t0, a1, y1))]
-                w.face_(P, max(2, int(round(y1 - y0))), max(2, int(round((t1 - t0) * max(a0, a1)))), back, "wood", V3(0, 0, -1), "plate", 0, 1)
+                w.face_(P, max(2, int(round(y1 - y0))), max(2, int(round((t1 - t0) * max(a0, a1)))), back, wood, V3(0, 0, -1), "plate", 0, 1)
             for s in (-1, 1):
                 P = [V3(s * a, y, self.z(s * a) + z) for a, y, z in ((a0, y0, -th / 2), (a0, y0, th / 2), (a1, y1, th / 2), (a1, y1, -th / 2))]
                 w.face_(P, max(2, int(round(y1 - y0))), 3, rim, "plain", V3(s, 0, 0), "rim", 0, 0)
@@ -36,12 +36,6 @@ class Sh:
         for line in (L, R_, top, bot):
             for a, b in zip(line, line[1:]):
                 if np.linalg.norm(b - a) > .5: w.rod(a, b, edge, edge, rim, "steel", "rim", 4, caps=False)
-        # grip and straps behind (where the old shields had them)
-        h = ys[-1] - ys[0]; lo, hi = ys[0] + h * .42, ys[0] + h * .72
-        w.rod((0, lo, -7.5), (0, hi, -7.5), 2.6, 2.6, "6A4426", "wrap", "handle", 8)
-        for y in (lo, hi): w.rod((0, y, -7.5), (0, y, -th / 2), 1.8, 2.4, "3A2414", "cord", "handle", 6)
-        for y in (lo - 4, hi + 6): w.rod((-self.half(y) * .5, y, self.z(self.half(y) * .5) - th / 2 - .6), (self.half(y) * .5, y, self.z(self.half(y) * .5) - th / 2 - .6), 1.1, 1.1, "3A2414", "cord", "handle", 4)
-
     def half(self, y): return float(np.interp(y, self.ys, self.hw))
 
     def z(self, x): return -self.bulge * (x / self.W) ** 2
@@ -85,7 +79,140 @@ class Sh:
         """A horn, spur or flame standing out past the edge."""
         self.w.rod((x, y, self.z(min(abs(x), self.W)) + z), (x2, y2, self.z(min(abs(x2), self.W)) + z), r, .2, c, "steel", part, 6, glow)
 
-    def done(self): return self.w, self.ys[-1] + 4
+    # ---- the back (owner, 2026-12-28: "the backs can have different designs"; straps only on a few)
+    def bat(self, x, y, up=0.0): return V3(x, y, self.z(x) - self.th / 2 - up)
+
+    def bline(self, pts, r, c, glow=0, kind="steel", sides=4):
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            m = max(1, int(abs(x1 - x0) // 12) + 1); P = [self.bat(x0 + (x1 - x0) * k / m, y0 + (y1 - y0) * k / m, r * .6) for k in range(m + 1)]
+            for a, b in zip(P, P[1:]): self.w.rod(a, b, r, r, c, kind, "back", sides, glow, caps=False)
+
+    def bhoop(self, x, y, r, wire, c, glow=0, a0=0, a1=360, n=14): self.bline([(x + r * math.cos(t), y + r * math.sin(t)) for t in np.radians(np.linspace(a0, a1, n + 1))], wire, c, glow)
+
+    def bpoly(self, pts, c, up=1.0, glow=0, kind="sheet"):
+        m = self.bat(sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts), up + .2); F = [self.bat(x, y, up) for x, y in pts]; size = max(2, int(round(np.ptp([p[1] for p in pts]))))
+        for k in range(len(F)): self.w.face_([m, F[k], F[(k + 1) % len(F)], F[(k + 1) % len(F)]], size, size, c, kind, V3(0, 0, -1), "back", glow, k)
+
+    def boval(self, x, y, rx, ry, c, up=1.0, glow=0, n=10): self.bpoly([(x + rx * math.cos(2 * math.pi * i / n), y + ry * math.sin(2 * math.pi * i / n)) for i in range(n)], c, up, glow)
+
+    def bstuds(self, pts, r, c, glow=0):
+        for x, y in pts: self.w.rod(self.bat(x, y), self.bat(x, y, r), r, r * .5, c, "steel" if not glow else "plain", "back", 6, glow)
+
+    def span(self): h = self.ys[-1] - self.ys[0]; return self.ys[0] + h * .42, self.ys[0] + h * .72
+
+    def grip(self, c="6A4426", kind="wrap", post="3A2414", r=2.6, across=False):
+        lo, hi = self.span(); mid = (lo + hi) / 2; ends = [(-12, mid), (12, mid)] if across else [(0, lo), (0, hi)]
+        self.w.rod((*ends[0], -7.5), (*ends[1], -7.5), r, r, c, kind, "handle", 8)
+        for x, y in ends: self.w.rod((x, y, -7.5), (x, y, self.z(x) - self.th / 2), 1.8, 2.4, post, "cord", "handle", 6)
+
+    def cords(self, c="3A2414"):
+        lo, hi = self.span()
+        for y in (lo - 4, hi + 6): self.w.rod((-self.half(y) * .5, y, self.z(self.half(y) * .5) - self.th / 2 - .6), (self.half(y) * .5, y, self.z(self.half(y) * .5) - self.th / 2 - .6), 1.1, 1.1, c, "cord", "handle", 4)
+
+    def done(self):
+        BACKS[self.n](self); return self.w, self.ys[-1] + 4
+
+
+STRAPPED = ("bastion_aegis", "heros_shield", "hylian_hero_shield", "magebane_shield")      # arm straps are these four's signature; the rest are held by their own grip
+BACK_PAINT = {243: ("221830", "stone"), 244: ("7A7E88", "stone"), 245: ("1E1420", "sheet"), 246: ("D4E6EE", "sheet"), 247: ("EEEADC", "sheet"), 248: ("8A5A34", "wood"), 249: ("2A3E78", "sheet"),
+              250: ("8A6E24", "sheet"), 251: ("3A424C", "sheet"), 252: ("6E6656", "stone"), 253: ("C4CED8", "sheet"), 254: ("8A4A28", "sheet"), 255: ("3A2A18", "sheet")}
+
+
+def b243(s):      # one watching eye, its veins running in from the edges
+    for x in (-1, 1):
+        for p in ([(x * 30, 96), (x * 19, 89), (x * 9, 90)], [(x * 32, 66), (x * 21, 72), (x * 9, 86)], [(x * 13, 36), (x * 17, 56), (x * 6, 82)]): s.bline(p, 1, "8A4AD0", 170)
+    s.boval(0, 89, 11, 6.4, "D89AFF", 1.4, 220); s.boval(0, 89, 2.2, 6, "160820", 2.2); s.bhoop(0, 89, 13, 1.2, "56447A")
+    s.grip("D8D0C0", "plain", "56447A", 2.8)
+    for y in s.span(): s.w.ball((0, y, -7.5), 3.6, "EDE6D8", "plain", "handle", 0, rows=3)
+
+
+def b244(s):      # the inside of a castle gate: crossed beams and iron
+    for x in (-1, 1): s.bline([(x * 26, 34), (-x * 26, 96)], 3, "7A5030", kind="wrap")
+    s.bline([(-30, 98), (30, 98)], 2.6, "5A3A24", kind="wrap"); s.bstuds([(0, 65), (-26, 34), (26, 34), (-26, 96), (26, 96), (-14, 98), (14, 98)], 3, "C8CCD4")
+    s.grip(); s.cords()
+
+
+def b245(s):      # held by the black sword's own hilt
+    for x in (-1, 1):
+        for p in ([(x * 3, 76), (x * 12, 83), (x * 10, 90), (x * 22, 94)], [(x * 4, 60), (x * 18, 68), (x * 22, 80)], [(x * 3, 40), (x * 13, 46), (x * 14, 30)]): s.bline(p, .9, "FF4FA8", 220)
+    lo, hi = s.span(); s.grip("3A1E3A", "wrap", "17101C", 2.6)
+    for x in (-1, 1): s.w.rod((0, hi + 3, -7.5), (x * 15, hi + 7, -7.5), 3, .8, "6A3A62", "steel", "handle", 6)
+    s.w.ball((0, lo - 5, -7.5), 4, "FF4FA8", "plain", "handle", 220, rows=3)
+
+
+def b246(s):      # the pearl inside of a shell, a coral branch to hold
+    for a in (-48, -32, -16, 0, 16, 32, 48): s.bline([(0, 26), (30 * math.sin(math.radians(a)) * 1.2, 26 + 66 * math.cos(math.radians(a)))], 1.1, "8FC4E0", 60)
+    s.boval(0, 27, 8, 6, "F4FAFF", 1.6, 120)
+    s.grip("F0785A", "stone", "D8603F", 3)
+    for y, x in ((48, 7), (58, -7), (66, 6)): s.w.rod((0, y, -7.5), (x, y + 6, -8), 1.8, .7, "FF9A78", "stone", "handle", 5)
+
+
+def b247(s):      # a halo and a four-point star, a gold grip
+    s.bhoop(0, 81, 12, 1.6, "E0BE5A", 190, n=16)
+    s.bpoly([(0, 93), (3.6, 81), (0, 69), (-3.6, 81)], "E0BE5A", 1.4, 160); s.bpoly([(-11, 81), (0, 84.6), (11, 81), (0, 77.4)], "E0BE5A", 1.8, 160)
+    s.grip("E0BE5A", "steel", "C89A30", 2.2)
+
+
+def b248(s):      # leather pad on warm wood, a small silver maze stitched above
+    s.bpoly([(-17, 38), (17, 38), (19, 76), (-19, 76)], "5A2E18", .8)
+    for r, gap in ((10, 40), (5.5, 220)): s.bhoop(0, 88, r, .9, "D8E4F0", a0=gap, a1=gap + 290)
+    s.bstuds([(x, y) for x in (-15, 15) for y in (41, 57, 73)], 1.8, "D8E4F0"); s.grip(); s.cords()
+
+
+def b249(s):      # brown leather pad, three gold triangles of the royal crest
+    s.bpoly([(-18, 36), (18, 36), (22, 76), (-22, 76)], "6E4024", .8)
+    for x, y in ((0, 90), (-6, 80), (6, 80)): s.bpoly([(x - 6, y), (x + 6, y), (x, y + 10)], "FFCC3A", 1.6, 110)
+    s.bstuds([(x, y) for x in (-19, 19) for y in (40, 72)], 2, "C8CEDC"); s.grip("4A2A18"); s.cords("5A3014")
+
+
+def b250(s):      # no straps: a brass arm cuff and the green gem's socket
+    s.bhoop(0, 46, 33, 2, "D8AA3A", n=14); s.boval(0, 82, 6.5, 6.5, "40E080", 1.6, 220); s.bhoop(0, 82, 8.5, 1.6, "D8AA3A")
+    lo, hi = s.span()
+    for y in (lo - 3, hi + 2):
+        P = [(-13, y, -2), (-9, y, -9), (9, y, -9), (13, y, -2)]
+        for a, b in zip(P, P[1:]): s.w.rod(a, b, 2.4, 2.4, "C89A30", "steel", "handle", 6)
+    s.grip("1E2A5A", "wrap", "D8AA3A")
+
+
+def b251(s):      # iron plates and the sign of broken magic
+    for y in (30, 56, 98): s.bline([(-30, y), (30, y)], .9, "1C2026")
+    s.bhoop(0, 82, 12, 1.3, "8FFFF0", 200, a0=75, a1=375); s.bline([(-11, 71), (11, 93)], 1.8, "8FFFF0", 220)
+    s.bstuds([(sx * 27, y) for sx in (-1, 1) for y in (36, 62, 92)], 2.4, "B08050"); s.grip("2A2E34"); s.cords("20242A")
+
+
+def b252(s):      # a handhold hewn out of the standing stone, one rune, moss
+    s.bpoly([(-15, 40), (15, 40), (17, 80), (-17, 80)], "3A342C", .6, kind="stone")
+    for p in ([(0, 86), (0, 106)], [(0, 101), (7, 95), (0, 90)], [(0, 101), (-7, 95)]): s.bline(p, 1.4, "FFC060", 230)
+    for x, y in ((-22, 12), (20, 30), (-24, 88), (16, 6)): s.boval(x, y, 7, 3.4, "647C34", 1.2)
+    s.grip("8A7E6C", "stone", "6E6252", 4)
+
+
+def b253(s):      # the sword's blue eye and winged guard, its hilt to hold
+    for x in (-1, 1): s.bpoly([(x * 6, 93), (x * 24, 103), (x * 21, 90), (x * 8, 85)], "E0B440", 1.2)
+    s.bhoop(0, 91, 10, 1.8, "E0B440"); s.boval(0, 91, 7, 7, "5AE8F0", 1.8, 230)
+    lo, hi = s.span(); s.grip("2C3440", "wrap", "5A6A76")
+    for x in (-1, 1): s.w.rod((0, hi + 2, -7.5), (x * 13, hi - 3, -7.5), 2.8, .8, "E0B440", "steel", "handle", 6)
+    s.w.ball((0, lo - 4, -7.5), 3.4, "5AE8F0", "plain", "handle", 200, rows=3)
+
+
+def b254(s):      # copper coils round a fist grip
+    for r in (17, 27, 37): s.bhoop(0, 46, r, 1.7, "F09048", 60 if r == 17 else 0, n=10)
+    for k in range(4): a = math.pi / 2 * k + .8; s.bline([(17 * math.cos(a), 46 + 17 * math.sin(a)), (37 * math.cos(a + .2), 46 + 37 * math.sin(a + .2))], 1, "8FE8FF", 220)
+    s.grip("22385E", "wrap", "8AA0C4", 3, across=True)
+
+
+def b255(s):      # the open clockwork, a winding key to hold
+    for x, y, r, n in ((-13, 62, 11, 9), (11, 72, 8, 7), (11, 38, 12, 10)):
+        s.bhoop(x, y, r, 1.5, "D8A840", n=8); s.bstuds([(x, y)], 2.2, "FFE9A0")
+        for k in range(n): a = 2 * math.pi * k / n; s.bline([(x + r * math.cos(a), y + r * math.sin(a)), (x + (r + 3) * math.cos(a), y + (r + 3) * math.sin(a))], 1.1, "D8A840")
+    s.grip("B8862E", "steel", "8A6020")
+    hi = s.span()[1]
+    for x in (-1, 1):
+        P = [(0, hi, -7.5), (x * 9, hi + 9, -7.5), (x * 11, hi + 2, -7.5), (0, hi, -7.5)]
+        for a, b in zip(P, P[1:]): s.w.rod(a, b, 1.6, 1.6, "FFD060", "steel", "handle", 5)
+
+
+BACKS = {243: b243, 244: b244, 245: b245, 246: b246, 247: b247, 248: b248, 249: b249, 250: b250, 251: b251, 252: b252, 253: b253, 254: b254, 255: b255}
 
 
 def aegis_of_the_abyss():
@@ -158,14 +285,14 @@ def black_sword_greed_shield():
 def calamity_wave_aegis():
     """246. Sea-blue wave steel under a gold rim: the top edge is two breaking waves, silver swells across the face, a pearl in a gold boss."""
     B1, B2, G, F, W_ = "1C5C96", "2A7AB8", "D2A23A", "8FE8FF", "F0FDFF"
-    s = Sh(246, [(0, 1), (14, 14), (36, 26), (64, 33), (92, 34), (98, 32)], lambda x, y: B1 if int((y + 5 * math.sin(x / 9)) // 11) % 2 else B2, G, bulge=8, fine=20, cols=6)
+    s = Sh(246, [(0, 1), (14, 14), (36, 26), (64, 33), (92, 34), (98, 32)], lambda x, y: B1 if int((y + 5 * math.sin(x / 9)) // 11) % 2 else B2, G, bulge=8, fine=12, cols=6)
     for x0, k_ in ((-17, 1.15), (5, 1.0), (24, .8)):                        # three breakers rolling the same way along the top
         P = [(x0 + 9 * k_, 98), (x0 + 7 * k_, 98 + 11 * k_), (x0, 98 + 17 * k_), (x0 - 8 * k_, 98 + 15 * k_), (x0 - 10 * k_, 98 + 8 * k_), (x0 - 6 * k_, 98 + 6 * k_)]
         for k, (p, q) in enumerate(zip(P, P[1:])): s.w.rod(V3(p[0], p[1], -3), V3(q[0], q[1], -3), (6.4 - k * 1.1) * k_, (5.3 - k * 1.1) * k_ if k < 4 else .3, "2E8AC8" if k < 2 else F if k < 4 else W_, "steel", "crest", 6, 0 if k < 2 else 120)
         s.poly([(x0 - 8 * k_, 98), (x0 + 12 * k_, 98), (x0 + 5 * k_, 98 + 9 * k_)], "2E8AC8", 1)
         s.studs([(x0 - 7 * k_, 99 + 3 * k_)], 1.5, W_, 200)
     for y0, a, r in ((84, 5, 1.6), (36, 4.4, 1.7), (24, 3.6, 1.4), (13, 2.4, 1.1)):
-        hw = s.half(y0) - 6; s.line([(x, y0 + a * .7 * math.sin(x * .2)) for x in np.linspace(-hw, hw, 11)], r, W_, 120)
+        hw = s.half(y0) - 6; s.line([(x, y0 + a * .7 * math.sin(x * .2)) for x in np.linspace(-hw, hw, 9)], r, W_, 120)
     s.hoop(0, 62, 17, 2.6, G, up=2); s.hoop(0, 62, 12.6, 1, F, 200, up=2.4)
     s.boss(0, 62, 11, G, "DFF8FF", 210)
     for k in range(8): a = math.pi / 4 * k; s.w.rod(s.at(19 * math.cos(a), 62 + 19 * math.sin(a), 1.6), s.at(26 * math.cos(a + .25), 62 + 26 * math.sin(a + .25), 1.6), 2.2, .2, F, "plain", "relief", 5, 160)
@@ -230,7 +357,7 @@ def legendary_shield():
     Sv, G, U, E, Gr = "AEB8CC", "D8AA3A", "1E2A5A", "8FE8FF", "40E080"
     R = 46; rows = [(R - R * math.cos(t), R * math.sin(t) + .6) for t in np.linspace(0, math.pi, 15)]
     ring_col = lambda x, y: U if 25 < math.hypot(x, y - R) < 39 else Sv
-    s = Sh(250, rows, ring_col, G, bulge=0, fine=24, cols=12, edge=3.4)
+    s = Sh(250, rows, ring_col, G, bulge=0, fine=11, cols=10, edge=3.4)
     for r, wr in ((25, 1.5), (39, 1.8)): s.hoop(0, R, r, wr, G, n=28)
     runes = (((0, -1), (0, 1), (.7, .4)), ((-.6, -1), (0, 1), (.6, -1)), ((0, 1), (0, -1), (.7, -.2), (0, .1)), ((-.6, .8), (.6, -.8), (-.6, -.8)))
     for k in range(12):
@@ -300,7 +427,7 @@ def thunder_shield():
     """254. A round steel-blue shield in an iron ring, four live bolts wheeling out from the boss."""
     B1, B2, I, F, W_ = "2A446E", "22385E", "8AA0C4", "8FE8FF", "F0FDFF"
     R = 45; rows = [(R - R * math.cos(t), R * math.sin(t) + .6) for t in np.linspace(0, math.pi, 13)]
-    s = Sh(254, rows, lambda x, y: B1 if int((math.atan2(y - R, x) + math.pi) / (math.pi / 6)) % 2 else B2, I, bulge=0, fine=22, cols=12, edge=4)
+    s = Sh(254, rows, lambda x, y: B1 if int((math.atan2(y - R, x) + math.pi) / (math.pi / 6)) % 2 else B2, I, bulge=0, fine=11, cols=10, edge=4)
     for k in range(4):
         a = math.pi / 2 * k + .5
         P = lambda r, d: (r * math.cos(a + d), R + r * math.sin(a + d))
@@ -317,7 +444,7 @@ def timekeepers_bulwark():
     """255. A brass clock: the rim is a great gear, an ivory face with twelve hours, the two hands stopped, a gear showing in the glass."""
     Br, Br2, Iv, K, G = "B8862E", "8A6020", "E8DCC0", "221810", "FFD060"
     R = 42; rows = [(R - R * math.cos(t), R * math.sin(t) + .6) for t in np.linspace(0, math.pi, 13)]
-    s = Sh(255, [(y + 7, x) for y, x in rows], lambda x, y: Iv if math.hypot(x, y - R - 7) < 31 else Br, Br2, bulge=0, fine=22, cols=12, edge=3); C = R + 7
+    s = Sh(255, [(y + 7, x) for y, x in rows], lambda x, y: Iv if math.hypot(x, y - R - 7) < 31 else Br, Br2, bulge=0, fine=11, cols=8, edge=3); C = R + 7
     for k in range(14):                                                     # the gear teeth
         a = 2 * math.pi * k / 14; o = V3(R * math.cos(a), C + R * math.sin(a), s.z(R * math.cos(a)))
         s.w.rod(o, o + V3(math.cos(a) * 8, math.sin(a) * 8, 0), 5.4, 4, Br, "steel", "tooth", 4)
