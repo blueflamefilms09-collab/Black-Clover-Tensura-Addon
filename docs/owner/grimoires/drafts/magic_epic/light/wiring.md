@@ -59,3 +59,13 @@ All 16 pages are in HqDark, drawn to the times in DemonLightArts / ElementBook /
 | ultimate_demonlight | wind-up 180, then three pulses 0, 10, 20 | `zone` dur 180 (once; the charge effect today is sent in pieces of at most 80), `burst` 60 | one effect over the whole wind-up, cut off when the cast breaks; direction as for demon_dawn; hide the echo effects |
 - blinding_flash has the same id in the Eye book: choose by the book, as for bright_judgment_whip.
 - `mkfilm.py`: new film options when, then, might (time, length, size of the second part), dash (the caster is moved at tick 0).
+
+## Repairs of the Demon Light book, and the basic Light pages (first half: `HqPlain.java`)
+| page | server today (unchanged) | effect to call | needs |
+|---|---|---|---|
+| blinding_flash | hurts at 0 | zone 24 ticks as before, plus for each foe hurt (at most 4) `cast(6)` from the caster to that foe, 24 ticks | the places of the foes, otherwise only the stripes are drawn |
+| light_step | as before | `burst` at the arrival draws the rushing land and the outlines only in the caster's own view | nothing |
+| light_speed | teleport 14 to 20 blocks, hurts at 0 | `cast(0)` old to new place 8 ticks (LIGHT_BLADE today), `burst(0)` at the arrival 12 ticks (LIGHT_FLARE today) | the server sends the line at 1 block above the feet; the drawing expects eye height (1.62, ground at -1.47): send it from the eyes or set G = -0.97 for this page. Film shows 12 ticks for the line too |
+| photon_lance | bolt 1.6 blocks a tick, 24 ticks, hurts where it hits | `cast(1)` once with the whole reach (24 ticks), `burst(1)` at the hit, 20 ticks, p 1.3 | stop the lance at the hit: send `cast` the real length, or end it when the burst starts |
+| radiant_flare | nova radius 5 round the caster, hurts and blinds at 0 | `zone(2)` 24 ticks | nothing |
+Nothing here is a dome. Damage, cooldowns, reach and ticks stay as they are.

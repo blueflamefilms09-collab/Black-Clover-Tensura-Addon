@@ -65,3 +65,8 @@ Both hands stay on the grip until the throw. In the game both arms must aim at t
 ## Demon Light, the rest of the book (film poses, six parts of the plain player)
 - bright_judgment_whip (dark) `lash`: the arm is already forward at tick 0, back over the shoulder by 3.6, down again at 6.6.
 - strike, prism, prison, step, ray: right arm forward (`palm`), 2.5 ticks. flash, purge, veil, eclipse, dawn, Fallen Dawn: right arm up (`up`), 3 ticks, down near the end.
+
+## Basic Light pages, first half (six parts of the plain player)
+- light_speed `palm`: he stands at the new place with the arm forward from tick 0. In the game better a short sprint lean of the body (10 degrees) for 4 ticks.
+- photon_lance `palm` (in the mod "thrust"): the arm shoots forward in 2.5 ticks.
+- radiant_flare `slam` (in the mod "slam"): both arms up at tick 0.5, down to the ground by tick 3, body bent, back upright by tick 20.

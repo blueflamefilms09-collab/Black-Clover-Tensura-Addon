@@ -1,0 +1,65 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.flow.HqLight.*;
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Light Magic as anyone may learn it: white with a gold edge, one plain thing per page, no swords and no hanging shards. */
+final class HqPlain extends MagicArt {
+    private static final String[] PAGES = {"light_speed", "photon_lance", "radiant_flare"};
+    @Override String[] pages() { return PAGES; }
+
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { G = -1.47f; if (spell == 0) speed(m, t, len); else if (spell == 1) lance(m, t, dur, len); else return false; return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { if (spell != 2) return false; G = 0.03f; flare(m, t, dur, r); return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { G = -0.97f; if (spell == 0) there(m, t, dur); else if (spell == 1) pierced(m, t, dur, p); else return false; return true; }
+
+    /** The path in PX.. PW: a gold edge round a white body. */
+    private static void lit(MagicMesh m, int n, float rim) { for (int i = 0; i < n; i++) if (PW[i] > 0.003f) PW[i] += rim; hard(m, n, GOLD, GOLD); for (int i = 0; i < n; i++) if (PW[i] > rim) PW[i] -= rim; hard(m, n, WHITE, WHITE); }
+
+    // ------------------------------------------------------------------ Light Speed: he is there before his own light; it comes after him, picture by picture, and runs into him
+    private static void speed(MagicMesh m, float t, float len) {
+        for (int k = 0; k < 6; k++) { float at = 0.08f + 0.15f * k, late = 1.0f + 0.55f * k, q = clamp((t - late) / 2.4f), x = len * mix(at, 1, q * q); if (q < 1 && t < 8) HqDark.outline(m, x, G, 0, 0.35f * q, 20 + k, WHITE, GOLD); }
+        float tail = smooth(t / 6), left = 1 - smooth((t - 4) / 4);
+        for (int k = 0; k < 5; k++) { float y = -1.1f + 0.42f * k, z = 0.24f * (k % 2 == 0 ? 1 : -1) * (k == 4 ? 0.2f : 1); for (int q = 0; q <= 8; q++) { float f = mix(tail, 1, q / 8f); PX[q] = len * f; PY[q] = y; PZ[q] = z * (1 - 0.6f * f); PW[q] = (0.030f + 0.022f * (k % 2)) * left * (float) Math.pow(sin(PI * (0.02f + 0.96f * q / 8f)), 0.5f); } if (left > 0.02f) lit(m, 9, 0.014f); }   // straight as a ruler: light has no corners
+        for (int i = 0, n = m.some(16, 8); i < n; i++) { float f = (i + rnd(i, 1701)) / n, e = (t - 3 * f) / 6, s = i % 2 == 0 ? 1 : -1; if (e > 0 && e < 1) dust(m, len * f + 1.2f * e, G + 0.15f + 0.5f * e, s * (0.3f + 1.1f * ease(e)), 0.25f + 0.5f * e, i, 0.4f * (1 - e)); }
+        for (int s = -1; s <= 1; s += 2) { for (int q = 0; q <= 10; q++) { float f = q / 10f, w = 0.05f * left * sin(PI * (0.03f + 0.94f * f)); m.node(len * f, G + 0.02f, s * (0.42f + 0.05f * rnd(q, 1702)) - w, .5f, .5f, alpha(HOT, left)); m.node(len * f, G + 0.02f, s * (0.42f + 0.05f * rnd(q, 1702)) + w, .5f, .5f, alpha(GOLD, left)); } m.net(SOFT, false, 2); }   // two scorched lines in the grass
+    }
+    private static void there(MagicMesh m, float t, float dur) {
+        float k = t / dur; boolean own = HqPatry.own(m); int c = own ? 22 : 14;
+        for (int i = 0; i < c; i++) { float e = (t - 2.5f * rnd(i, 1711)) / 3.5f; if (e <= 0 || e >= 1) continue; float a = TAU * (i + 0.5f * rnd(i, 1712)) / c, R = 1.1f + 1.7f * rnd(i, 1713), x = -5 + 17 * e; line(m, false, Math.max(0.7f, x), Math.max(G + 0.04f, 0.6f + R * sin(a)), R * 1.25f * cos(a), Math.max(0.7f, x + 4), Math.max(G + 0.04f, 0.6f + R * sin(a)), R * 1.25f * cos(a), 0, 0.022f, i % 3 == 0 ? GOLD : WHITE, WHITE, 3); }   // its light overtakes him
+        if (t < 7) { float e = t / 7, R = 0.5f + 2.6f * ease(e), w = 0.12f * (1 - e); for (int o = 0; o < 2; o++) { for (int i = 0; i <= 28; i++) { float a = TAU * i / 28, q = w * (o == 0 ? 1.5f : 0.9f); for (int s = -1; s <= 1; s += 2) m.node(cos(a) * (R + s * q), G + 0.02f + 0.01f * o, sin(a) * (R + s * q), .5f, .5f, o == 0 ? GOLD : WHITE); } m.net(SOFT, false, 2); } }
+        for (int i = 0; i < 12; i++) { float e = (t - 1.5f) / (6 + 4 * rnd(i, 1714)), a = TAU * rnd(i, 1715); if (e > 0 && e < 1) chip(m, cos(a) * (0.5f + 1.2f * e), G + 0.2f + 1.5f * rnd(i, 1716) + 0.4f * e, sin(a) * (0.5f + 1.2f * e), 0.085f * (1 - e), i + t * 0.3f, i, WHITE, GOLD); }
+        if (!own) m.halo(0, 0, 0, 0.5f, 1.8f * (1 - k), alpha(GLOW, 0.5f * (1 - k)));
+    }
+
+    // ------------------------------------------------------------------ Photon Lance: one long smooth lance, and behind it a hair of light that is still there when it has gone through
+    private static void lance(MagicMesh m, float t, float dur, float len) {
+        boolean own = HqPatry.own(m); float tip = 1.6f * t + 2.2f, back = Math.max(own ? 1.2f : 0.7f, tip - 4.6f), hy = own ? -0.42f : -0.05f, hz = own ? 0.50f : 0.32f, die = smooth((t - dur + 4) / 4);
+        if (tip > len + 5) die = 1; int n = 11; float X0 = own ? 1.2f : 0.7f;
+        { float from = Math.max(X0, tip - 14), left = 1 - die; if (tip > 4) { for (int q = 0; q <= 6; q++) { float x = mix(from, back + 0.5f, q / 6f), g = 1 - smooth(x / 12); PX[q] = x; PY[q] = hy * g; PZ[q] = hz * g; PW[q] = 0.020f * q / 6f * left; } hard(m, 7, HOT, HOT); } }
+        if (die < 1) { for (int q = 0; q <= n; q++) { float f = q / (float) n, x = mix(back, tip, f), g = 1 - smooth(x / 12); PX[q] = x; PY[q] = hy * g; PZ[q] = hz * g; PW[q] = 0.13f * (1 - die) * (f < 0.72f ? 0.25f + 0.55f * (float) Math.pow(f / 0.72f, 1.5f) : f < 0.80f ? 1 : (1 - f) / 0.20f * 0.95f + 0.02f); }
+            for (int q = 0; q <= n; q++) PW[q] *= 2.2f; hard(m, n + 1, GLOW, GLOW); for (int q = 0; q <= n; q++) PW[q] /= 2.2f; lit(m, n + 1, 0.028f);
+            float hx = mix(back, tip, 0.70f), g = 1 - smooth(hx / 12); m.facing(hx, hy * g, hz * g, SEE); for (int i = 0; i < 4; i++) { float a = PI / 2 * i + 0.8f + t * 0.35f, l = 0.34f; for (int o = 0; o < 2; o++) line(m, false, hx, hy * g + 0.06f * sin(a), hz * g + 0.06f * cos(a), hx - 0.65f, hy * g + l * sin(a), hz * g + l * cos(a), 0, o == 0 ? 0.050f : 0.030f, o == 0 ? GOLD : WHITE, o == 0 ? GOLD : WHITE, 3); } }   // four short vanes turn round it
+        if (t < 5) { float e = t / 5, R = 0.15f + 0.45f * ease(e); m.facing(X0 + 0.3f, hy, hz, SEE); for (int i = 0; i < 9; i++) { float a = TAU * i / 9 + 0.3f, l = R * (0.7f + 0.6f * rnd(i, 1721)); line(m, false, X0 + 0.4f, hy + 0.6f * l * sin(a), hz + 0.6f * l * cos(a), X0 + 0.1f, hy + l * sin(a), hz + l * cos(a), 0, 0.018f * (1 - e), GOLD, WHITE, 2); } }
+    }
+    /** It goes in as a point and comes out as straight splinters on the other side. */
+    private static void pierced(MagicMesh m, float t, float dur, float p) {
+        float e = t / dur, in = smooth((t - 1.5f) / 7), out = ease(t / 2.2f);
+        for (int i = 0; i < 13; i++) { float a = TAU * (i + 0.7f * rnd(i, 1731)) / 13, l = (1.6f + 2.4f * rnd(i, 1732)) * p, wide = (0.25f + 0.55f * rnd(i, 1733)), f0 = mix(0, 0.98f, in), f1 = out; if (f1 - f0 < 0.03f) continue; float X = l, Y = l * wide * sin(a), Z = l * wide * cos(a); for (int o = 0; o < 2; o++) line(m, false, X * f0, Math.max(G + 0.04f, Y * f0), Z * f0, X * f1, Math.max(G + 0.04f, Y * f1), Z * f1, 0, (o == 0 ? 0.075f : 0.045f) * (1 - 0.6f * in), o == 0 ? GOLD : WHITE, o == 0 ? GOLD : WHITE, 3); }
+        if (t < 8) { float k = t / 8, R = 0.25f + 1.0f * ease(k * 1.5f) * p, w = 0.09f * (1 - k); for (int o = 0; o < 2; o++) { for (int i = 0; i <= 24; i++) { float a = TAU * i / 24, q = w * (o == 0 ? 1.6f : 0.9f); for (int s = -1; s <= 1; s += 2) m.node(-0.25f - 0.02f * o, (R + s * q) * sin(a), (R + s * q) * cos(a), .5f, .5f, o == 0 ? GOLD : WHITE); } m.net(SOFT, false, 2); } }
+        if (t < 3) m.sprite(SOFT, true, 0, 0, 0, 1.3f * p * (1 - t / 3), 0, alpha(HOT, 0.9f)); HqPatry.splash(m, 0, 0, 0, 1.1f * p, t, dur, 12, 1734, GOLD, LEMON);
+    }
+
+    // ------------------------------------------------------------------ Radiant Flare: he strikes the ground, and the light goes up round him like water when a stone falls in
+    private static void flare(MagicMesh m, float t, float dur, float r) {
+        float out = ease(t / 6), left = 1 - smooth((t - 9) / 11), R = r * (0.12f + 0.88f * out), high = 1.7f * sin(PI * clamp(t / 15 + 0.08f)); int n = 30;
+        if (t < 7) { float b = 1 - smooth(t / 7); for (int i = 0; i <= 24; i++) { float a = TAU * i / 24; for (int k = 0; k < 3; k++) { float q = R * (k == 0 ? 0 : k == 1 ? 0.9f : 1.5f); m.node(cos(a) * q, G + 0.006f, sin(a) * q, .5f, .5f, alpha(k == 2 ? GOLD : HOT, b * (k == 0 ? 0.5f : k == 1 ? 0.85f : 0))); } } m.net(SOFT, false, 3); }
+        if (t < 16) for (int o = 0; o < 2; o++) { for (int i = 0; i <= 48; i++) { float a = TAU * (i + 2) / 48, tall = (HqPatry.own(m) ? 0.7f : 1) * high * (i % 4 == 0 ? 0.65f + 0.6f * rnd(i / 4 % 12, 1741) : i % 2 == 0 ? 0.30f + 0.25f * rnd(i % 48, 1742) : 0.16f) * (1 - smooth((t - 8) / 8)), lean = 0.35f * tall, g = o == 0 ? 0.07f : 0; m.node(cos(a) * (R - 0.04f * o), G + 0.02f, sin(a) * (R - 0.04f * o), .5f, .5f, alpha(o == 0 ? GOLD : LEMON, 0.15f)); m.node(cos(a) * (R + lean * 0.35f - 0.04f * o), G + tall * 0.45f + g, sin(a) * (R + lean * 0.35f - 0.04f * o), .5f, .5f, alpha(o == 0 ? GOLD : HOT, 0.8f)); m.node(cos(a) * (R + lean - 0.04f * o), G + tall + g * 1.6f, sin(a) * (R + lean - 0.04f * o), .5f, .5f, o == 0 ? GOLD : WHITE); } m.net(SOFT, false, 3); }   // the crown: tall and low points by turns, leaning out
+        for (int i = 0; i < 24; i++) { float e = (t - 3 - 3 * rnd(i, 1743)) / (9 + 5 * rnd(i, 1744)); if (e <= 0 || e >= 1) continue; float a = TAU * (i + 0.5f * rnd(i, 1745)) / 24, d = r * (0.6f + 0.55f * e + 0.15f * rnd(i, 1746)), h = 1.6f * (0.6f + rnd(i, 1747)) * 4 * e * (1 - e) * 0.8f + 0.1f; for (int o = 0; o < 2; o++) { float w = 0.115f * (1 - 0.5f * e) * (o == 0 ? 1.4f : 1); m.facing(cos(a) * d, G + h, sin(a) * d, SEE); for (int q = 0; q < 4; q++) corner(m, cos(a) * d, G + h, sin(a) * d, (q == 1 ? -0.6f : q == 2 ? 0.6f : 0) * w, (q == 0 ? -w : q == 3 ? 1.7f * w : -0.1f * w), 0.01f * o, o == 0 ? GOLD : WHITE); m.net(SOFT, false, 2); } }   // drops of light fly off it and fall
+        for (int k = 0; k < 2; k++) { float e = (t - 3 - 4 * k) / 11; if (e <= 0 || e >= 1) continue; float q = r * (0.2f + 0.8f * ease(e)), w = 0.07f * (1 - e); for (int i = 0; i <= 32; i++) { float a = TAU * i / 32; for (int s = -1; s <= 1; s += 2) m.node(cos(a) * (q + s * w), G + 0.02f, sin(a) * (q + s * w), .5f, .5f, s < 0 ? GOLD : WHITE); } m.net(SOFT, false, 2); }   // ripples after it
+        if (left > 0) for (int i = 0; i < 15; i++) { float a = TAU * (i + 0.6f * rnd(i, 1748)) / 15, l = r * (0.5f + 0.5f * rnd(i, 1749)) * out, f = smooth((t - 6) / 12); line(m, false, cos(a) * mix(0.5f, l, f), G + 0.03f, sin(a) * mix(0.5f, l, f), cos(a) * l, G + 0.03f, sin(a) * l, 0, 0.05f * left, HOT, GOLD, 3); }
+        if (t < 5 && !HqPatry.own(m)) m.halo(0, G + 0.7f, 0, 0.6f, 2.6f * (1 - t / 5), alpha(GLOW, 0.8f * (1 - t / 5)));
+        for (int i = 0, c = m.some(18, 8); i < c; i++) { float a = TAU * i / c, e = t / 14; if (e < 1) dust(m, cos(a) * R * 1.05f, G + 0.15f + 0.5f * e, sin(a) * R * 1.05f, 0.3f + 0.5f * e, i, 0.3f * (1 - e)); }
+    }
+}

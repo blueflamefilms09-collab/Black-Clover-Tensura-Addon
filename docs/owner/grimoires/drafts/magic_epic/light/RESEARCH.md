@@ -59,3 +59,6 @@ Black light (dark elf): five of these pages already exist in the mod's Demon Lig
 
 ## Demon Light, the other eleven pages
 Not looked up again; their looks are ours, after the page texts of the mod (needle, prism, bars, mirror film, black sun, dark sunrise). Only the look of the dark elf's black light (black, white edge, hard corners) comes from the research above. Fallen Dawn is marked original in the mod.
+
+## Basic Light pages, first half
+No new search. light_speed follows the known idea of light magic (faster than sight; hence his own light arrives after him). photon_lance and radiant_flare are the mod's own pages without a model in the story; their looks are ours: a smooth lance with a hair of light behind it, and light splashing up like water. No swords, no hanging shards: those belong to Patry and Lumiere.
