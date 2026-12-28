@@ -1,3 +1,8 @@
-[11:33:58] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] neworder: spoke WEAPON
-[11:34:01] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] neworder: spoke BODY
-[11:34:14] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] neworder: spoke GIANT
+[06:20:55] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] neworder menu: the ; key opened OrderWheelScreen
+[06:20:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] neworder menu: the first ability opened OrderWheelScreen
+[06:20:58] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] neworder menu: after clicking Weapon the screen is nothing
+[06:20:58] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] neworder menu: a key holds com.newuniverse.nusmp.skill.NewOrderSkill@32f8d2e5 mode 2
+[06:21:00] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] neworder menu: the corner button opened OrderBookScreen
+[06:21:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] neworder: spoke WEAPON
+[06:21:08] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] neworder: spoke BODY
+[06:21:21] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] neworder: spoke GIANT
