@@ -1,5 +1,20 @@
 # Changelog
 
+## 7.76.0: grimoires, twelve bows, six home bases
+
+### Grimoires
+- **NEW:** a spell book (key G) and a spell wheel (hold H) to pick spells quickly; both keys can be changed, the old way still works. `grimoire.spellPicker = false` turns picking off.
+- **NEW:** a four-leaf or double-spade grimoire can darken into despair when its owner dies (15 %, `despairDeathChance`).
+- **REPLACED (looks):** Light, Dice, Compass, Cherry Blossom, World Tree, Bone, Barrier, Ash, Beast, Bronze, Butoh, Body and Imitation Magic are redrawn; Scale Magic is golden balance scales; four Painting spells have their own look. `visual.flowingMagic` off shows the old ones.
+- **CHANGED:** a first grimoire comes only from the tower (`grimoiresOnlyFromTheTower`); the altar and the Sigil of Ascension add no leaves (`leafUpgradesLikeTheAnime`).
+- **REMOVED (owner's wish):** Memory Magic (its books become Dream), Illusion Magic (its books become Mirror), each with a free Sigil of Affinity, and the spell Mana Strike.
+
+### Relics
+- **REPLACED:** twelve bows have a shape of their own. **FIXED:** the Veilbow shows its string being drawn.
+
+### Avatars
+- **NEW:** six more home bases: pagoda, windmill, A-frame lodge, stilt house, burrow and town house; "You pick" chooses by race, class and nature. One new advancement.
+
 ## 7.75.0: 57 follower attacks with their own models
 
 ### Gacha followers
