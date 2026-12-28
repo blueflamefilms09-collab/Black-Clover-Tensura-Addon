@@ -18,11 +18,11 @@ public class EpicStage {
     /** Where the viewer's eye is, counted from the hand of the cast. */
     public static float[] cam = {0, 0.12f, 0};
     /** The mouth of the sheath, in the film's own blocks. */
-    public static float[] hip = {.30f, .99f, -.20f}, hip0 = {.62f, 1.27f, -.06f};
+    public static float[] hip = {.30f, .99f, -.20f}, hip0 = {.62f, 1.27f, -.06f}, saya = {-.843f, -.295f, -.443f};
     private static final PaintFigure SHEATH = new PaintFigure("dark_sheath", NAMES.length - 1);
     /** The draw: the sheath at the left hip, the sword in it or out of it, and ink like a wet brush along the blade while it is out. */
     public static void iai(MagicMesh m, float[] h, float[] d, float size, float t, boolean first) {
-        float[] b = {-.843f, -.295f, -.443f}, hip = first ? hip0 : EpicStage.hip;
+        float[] b = saya, hip = first ? hip0 : EpicStage.hip;
         PaintFigure.rest(); SHEATH.draw(m, hip[0], hip[1], hip[2], size, (float) Math.atan2(b[0], b[2]), -(float) Math.asin(b[1]), -99, 99, 0.1f, 0xFFFFFFFF);
         PaintFigure.rest(); SWORD.draw(m, h[0], h[1], h[2], size, (float) Math.atan2(d[0], d[2]), -(float) Math.asin(d[1]), -99, 99, 0.1f, 0xFFFFFFFF);
         float on = smooth((t - 6.2f) / 0.6f) * (1 - smooth((t - 14) / 8)), l = 33 * size; if (on <= 0) return;
