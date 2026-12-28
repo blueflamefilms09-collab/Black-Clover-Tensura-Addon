@@ -1,0 +1,16 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** For the film only: hands the drawing the way of the stroke and the sword in the hand. */
+public class SwordStage {
+    private static final PaintFigure SWORD = new PaintFigure("sword_dweller_white", NAMES.length - 1);
+    public static float lean(float t) { return HqSword.lean(t); }
+    /** h: grip in the world, d: where the blade points, edge: the turn round its own axis. */
+    public static void sword(MagicMesh m, float[] h, float[] d, float size, float edge, float lift, float roll, boolean seen) {
+        if (seen) { PaintFigure.rest(); PaintFigure.bend(0, 0, 0, edge); SWORD.draw(m, h[0], h[1], h[2], size, (float) Math.atan2(d[0], d[2]), -(float) Math.asin(d[1]), -99, 99, 0.1f, 0xFFFFFFFF); }
+        HqSword.roll = roll; HqSword.reach = 49 * size; HqSword.hand[0] = h[0]; HqSword.hand[1] = h[1] - lift; HqSword.hand[2] = h[2]; System.arraycopy(d, 0, HqSword.dir, 0, 3);
+    }
+}
