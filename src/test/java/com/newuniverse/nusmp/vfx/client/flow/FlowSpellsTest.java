@@ -69,6 +69,13 @@ class FlowSpellsTest {
         return most;
     }
 
+    /** A drawing that no layer calls is never seen: the manager itself hands every whole-magic shape to {@link FlowDraw}. */
+    @Test
+    void theRedrawnAreDrawnByTheManager() throws Exception {
+        String s = java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/com/newuniverse/nusmp/vfx/client/VfxManager.java"));
+        org.junit.jupiter.api.Assertions.assertTrue(s.contains("!redrawn || !FlowDraw.render(inst, ctx, buffer)") && s.contains("boolean redrawn = FlowDraw.redrawn(inst);"));
+    }
+
     @Test
     void facesStayUnderTheLimit() {
         StringBuilder all = new StringBuilder();
@@ -122,14 +129,16 @@ class FlowSpellsTest {
     void aWholeMagicKeepsToItsOwnColours() {
         int[] books = {0xFFC0C8E0, 0xFF5B3A8A, 0xFFFFE14A, 0xFFC8E8FF, 0xFFA0E0FF, 0xFFBCA8FF, 0xFF72D9CC, 0xFF6C7899, 0xFFFFB4E8, 0xFF70C8F0, 0xFF7AF0D8, 0xFFFF9B58, 0xFF8A593D, 0xFFC7B9A6, 0xFF6E4946, 0xFF63BDB5, 0xFF9BA8B9, 0xFF7A3CC8, 0xFF48FF7A, 0xFFB088FF, 0xFFB01020, 0xFF9FE8FF, 0xFF40E0A0, 0xFF8AFF4A, 0xFFA0D8FF, 0xFFFF9A4A, 0xFF3A7BFF,
                 0, 0, 0, 0, 0, 0, 0xFF9FE6FF, 0xFF6CFF7A, 0xFF82788F, 0xFFE7F7FF,
-                0xFFE0FFFF, 0xFFC0A04A, 0xFFFFD04A, 0xFF7AFFD8, 0xFFB0B8C8, 0, 0xFFDDEEFF, 0xFFB08850, 0xFF8BD13C, 0xFF3A3A55};
+                0xFFE0FFFF, 0xFFC0A04A, 0xFFFFD04A, 0xFF7AFFD8, 0xFFB0B8C8, 0, 0xFFDDEEFF, 0xFFB08850, 0xFF8BD13C, 0xFF3A3A55,
+                0xFFFFF2A8, 0, 0, 0, 0, 0xFFE8E0C8, 0xFF6AD0FF, 0, 0, 0, 0, 0, 0};                      // the thirteen; Light, Bone and Barrier only in their book's colour
         assertEquals(FlowTrios.COUNT, books.length * 3);
         for (int id = FlowTrios.ELEMENTS * 3; id < FlowTrios.STEEL * 3 + 3; id++) assertTrue(FlowTrios.takes(id, 0xFFD94A8C, false), "a shape of its own comes in the colour of any book: " + id);
         assertTrue(FlowTrios.takes(FlowTrios.SWORD * 3, 0xFFD94A8C, false), "the same for Sword");
         for (int id = 0; id < FlowTrios.COUNT; id++) {
             if (books[id / 3] == 0) continue;
-            assertTrue(FlowTrios.takes(id, 0, false) && FlowTrios.takes(id, books[id / 3], false), "its book: " + id);
-            assertEquals(id % 3 != FlowTrios.CAST || FlowTrios.puff(id), FlowTrios.takes(id, 0, true), "worn: " + id);
+            boolean light = books[id / 3] == 0xFFFFF2A8;                                              // LIGHT_BLADE and LIGHT_FLARE are shared by many: no colour is not the Light book
+            assertTrue(FlowTrios.takes(id, 0, false) != light && FlowTrios.takes(id, books[id / 3], false), "its book: " + id);
+            assertEquals(id % 3 != FlowTrios.CAST || FlowTrios.puff(id), FlowTrios.takes(id, books[id / 3], true), "worn: " + id);
             assertTrue(!FlowTrios.takes(id, 0xFFD94A8C, false), "a pink chain keeps its look: " + id);
         }
         assertEquals(TransmutationFlow.FLOWERS, FlowTrios.kind(32, 0xFFFF9AD0, 77, false));

@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.flow;
 
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 
@@ -18,17 +19,23 @@ public final class FlowTrios {
     static final int ELEMENTS = 27, MAGMA = 29, STEEL = 32;
     private static final int ICE = 33, PLANT = 34, SMOKE = 35, SNOW = 36;
     static final int GLASS = 37, FUNGUS = 38, KEY = 39, GEL = 40, IRON = 41, SWORD = 42, MIRROR = 43, EARTH = 44, POISON = 45, SHADOW = 46;
+    /** The thirteen drawn again from the anime (owner 2026-12-28). */
+    private static final int LIGHT = 47, BARRIER = 53, BONE = 52, DICE = 48, ASH = 54;
     private static final FlowTrio[] ALL = {new ChainFlow(), new DarkFlow(), new LightningFlow(), new MercuryFlow(), new CrystalFlow(),
             new MemoryFlow(), new SoulFlow(), new SoulCorpseFlow(), new SongFlow(), new SoundFlow(), new TransmutationFlow(TransmutationFlow.METAL), new ModificationFlow(), new MudFlow(), new NailFlow(), new ShakudoFlow(),
             new ScaleFlow(), new SpikeFlow(), new GravityFlow(), new SlashFlow(), new SpatialFlow(),
             new BloodFlow(), new AirFlow(), new BlackOilFlow(), new BriarFlow(), new BubbleFlow(), new CopperFlow(), new PaintingFlow(),
             new SandFlow(), new MistFlow(), new MagmaFlow(), new ExplosionFlow(), new StormFlow(),
             new SteelFlow(), new IceFlow(), new PlantFlow(), new SmokeFlow(), new SnowFlow(),
-            new GlassFlow(), new FungusFlow(), new KeyFlow(), new GelFlow(), new IronFlow(), new SwordFlow(), new MirrorFlow(), new EarthFlow(), new PoisonFlow(), new ShadowFlow()};
+            new GlassFlow(), new FungusFlow(), new KeyFlow(), new GelFlow(), new IronFlow(), new SwordFlow(), new MirrorFlow(), new EarthFlow(), new PoisonFlow(), new ShadowFlow(),
+            new LightFlow(), new DiceFlow(), new CompassFlow(), new CherryFlow(), new WorldTreeFlow(), new BoneFlow(), new BarrierFlow(), new AshFlow(), new BeastFlow(), new BronzeFlow(), new ButohFlow(), new BodyFlow(), new ImitationFlow()};
     private static final FlowTrio FLOWERS = new TransmutationFlow(TransmutationFlow.FLOWERS), SAND = new TransmutationFlow(TransmutationFlow.SAND);
     /** From here on (Memory ...) a worn impact is drawn at the size of a body. */
     static final int LATER = MEMORY * 3;
     static final int COUNT = ALL.length * 3;
+    /** Drawings of single spells, one for each of {@link SpellLooks} in its order; their ids follow the whole magics'. */
+    private static final PaintSpells[] ART = {new PaintSpells(SpellLooks.BRUSH), new PaintSpells(SpellLooks.SPRING), new PaintSpells(SpellLooks.CAMO), new PaintSpells(SpellLooks.HEAT_ICE)};
+    static final int SPELLS = ALL.length;
 
     private static final int ROSE = 0xFF9AD0, DUNE = 0xE0C080;                                // Transmutation's Flowering and Quagmire
     /** The grimoire's colour and those of the bosses with the same magic. Gold chains, pink chains and white bolts of other skills keep their look. */
@@ -37,7 +44,8 @@ public final class FlowTrios {
             {0x63BDB5}, {0x9BA8B9}, {0x7A3CC8, 0xB45AFF}, {0x48FF7A}, {0xB088FF},
             {0xB01020, 0xE0182C}, {0x9FE8FF, 0xB8F2FF}, {0x40E0A0, 0xFF2D9A}, {0x8AFF4A, 0xF0E9A8}, {0xA0D8FF}, {0xFF9A4A}, {0x3A7BFF},
             {}, {}, {}, {}, {}, {}, {0x9FE6FF, 0x7FD0FF}, {0x6CFF7A, 0xF2A0C8, 0xA8E070, 0xF8E080}, {0x82788F, 0x9A90B2}, {0xE7F7FF, 0xBFE6FF},      // Ice: also Heath Grice; Plant: also Mimosa's pages
-            {0xE0FFFF}, {0xC0A04A}, {0xFFD04A}, {0x7AFFD8}, {0xB0B8C8}, {}, {0xDDEEFF, 0xB89CFF, 0xC8B0FF}, {0xB08850}, {0x8BD13C}, {0x3A3A55}};      // Mirror: also the Real Double
+            {0xE0FFFF}, {0xC0A04A}, {0xFFD04A}, {0x7AFFD8}, {0xB0B8C8}, {}, {0xDDEEFF, 0xB89CFF, 0xC8B0FF}, {0xB08850}, {0x8BD13C}, {0x3A3A55},      // Mirror: also the Real Double
+            {0xFFF2A8}, {}, {}, {}, {}, {0xE8E0C8}, {0x6AD0FF}, {}, {}, {}, {}, {}, {}};
 
     /** Magic * 3 + part, or -1. */
     static int of(VfxShape s) {
@@ -83,6 +91,19 @@ public final class FlowTrios {
             case MIRROR_FX1, MIRROR_RAY -> 129; case MIRROR_FX2, MIRROR_ARRAY -> 130; case MIRROR_FX3, MIRROR_SHATTER -> 131;
             case EARTHFAM_CAST, EARTH_CLAWS -> 132; case EARTHFAM_ZONE, EARTHFAM_BURST, STONE_SPIKES, EARTH_FISSURE -> 133; case EARTH_RAMPAGE -> 134;
             case POISON_BREATH -> 135; case POISON_CURTAIN -> 136; case SHADOW_POOL -> 139;
+            case LIGHT_FX1, LIGHT_BLADE -> 141; case LIGHT_FX2 -> 142; case LIGHT_FX3, LIGHT_FLARE -> 143;
+            case DICE_FX1, DICE_D6 -> 144; case DICE_FX2 -> 145; case DICE_FX3 -> 146;
+            case COMPASS_FX1, COMPASS_NEEDLE -> 147; case COMPASS_FX2 -> 148; case COMPASS_FX3 -> 149;
+            case CHERRY_BLOSSOM_FX1 -> 150; case CHERRY_BLOSSOM_FX2 -> 151; case CHERRY_BLOSSOM_FX3 -> 152;
+            case WORLD_TREE_FX1 -> 153; case WORLD_TREE_FX2 -> 154; case WORLD_TREE_FX3 -> 155;
+            case BONE_FX1 -> 156; case BONE_FX2 -> 157; case BONE_FX3 -> 158;
+            case BARRIER_FX1 -> 159; case BARRIER_FX2 -> 160; case BARRIER_FX3 -> 161;
+            case ASH_FX1 -> 162; case ASH_FX2 -> 163; case ASH_FX3 -> 164;
+            case BEAST_FX1 -> 165; case BEAST_FX2 -> 166; case BEAST_FX3 -> 167;
+            case BRONZE_FX1 -> 168; case BRONZE_FX2 -> 169; case BRONZE_FX3 -> 170;
+            case BUTOH_FX1 -> 171; case BUTOH_FX2 -> 172; case BUTOH_FX3 -> 173;
+            case BODY_FX1 -> 174; case BODY_FX2 -> 175; case BODY_FX3 -> 176;
+            case IMITATION_FX1 -> 177; case IMITATION_FX2 -> 178; case IMITATION_FX3 -> 179;
             default -> { int e = s.ordinal() - VfxShape.SAND_FX1.ordinal(); yield e >= 0 && e < 15 ? ELEMENTS * 3 + e : -1; }
         };
     }
@@ -99,6 +120,8 @@ public final class FlowTrios {
             case POISON_BREATH -> worn || !still ? id : dur <= 40 ? id + BURST : id + ZONE;
             case POISON_CURTAIN -> worn || still ? id : -1;                                            // Violett Schirm: a wall keeps its curtain
             case SHADOW_POOL -> worn ? id : !still ? id - ZONE : power < 1.2f && dur < 40 ? -1 : power <= 1.9f && dur >= 40 ? id - ZONE + BURST : id;      // a dash; the small mark under a step; hands that hold somebody
+            case LIGHT_BLADE, DICE_D6, COMPASS_NEEDLE -> worn || still ? -1 : id;                    // thrown: a lasting or standing one keeps its older look
+            case LIGHT_FLARE -> worn || !still ? -1 : id;
             default -> id;
         };
     }
@@ -121,7 +144,8 @@ public final class FlowTrios {
 
     static boolean takes(int id, int color, boolean worn) {
         if (worn && id % 3 == CAST && !puff(id)) return false;                                          // Gloom Cloak: something that flies, worn as a cloak
-        if (color == 0 || id / 3 >= ELEMENTS && id / 3 <= STEEL || id / 3 == SWORD) return true;
+        int g = id / 3;
+        if (g != LIGHT && (color == 0 || g >= ELEMENTS && g <= STEEL || g == SWORD || g >= DICE && g != BARRIER && g != BONE)) return true;     // LIGHT_BLADE and LIGHT_FLARE: only the Light book's own
         for (int c : COLORS[id / 3]) if (c == (color & 0xFFFFFF)) return true;
         return false;
     }
@@ -167,13 +191,18 @@ public final class FlowTrios {
         int g = id / 3; boolean large = g != DARK && g != LIGHTNING; if (power <= 0) power = 1;
         return switch (id % 3) {
             case CAST -> Math.max(0.3f, Math.min(Math.min(3, power * (large ? 1.5f : 1)), 0.3f * len + 0.5f));
-            case ZONE -> Math.max(0.7f, Math.min(14, power * (g == MERCURY || g == TRANSMUTATION || g == MODIFICATION || g == AIR || g == SMOKE || g == SNOW ? 1.5f : 1)));     // the true radius: these are sent as two thirds of it (SolidSpells.wide)
+            case ZONE -> Math.max(0.7f, Math.min(14, power * (g == MERCURY || g == TRANSMUTATION || g == MODIFICATION || g == AIR || g == SMOKE || g == SNOW || g == ASH ? 1.5f : 1)));     // the true radius: these are sent as two thirds of it (SolidSpells.wide)
             default -> stays(id, dur) && g != PLANT ? power * (g == CRYSTAL ? 0.6f : 1) : Math.max(0.25f, Math.min(3.5f, power * (large ? 2 : 1)));
         };
     }
 
     static void draw(MagicMesh m, int id, float t, float dur, float len, float size, int kind) {
         int g = id / 3, part = id % 3;
+        if (g >= SPELLS) {                                                                       // a spell's own drawing: {@code kind} is its colour
+            PaintSpells s = ART[g - SPELLS]; s.tint = kind; FlowSoft.floor = part == ZONE ? 0 : FlowSoft.AIR;
+            if (part == CAST) s.cast(m, t, dur, len, size, 0); else if (part == ZONE) s.zone(m, t, dur, size); else s.burst(m, t, dur, size);
+            return;
+        }
         FlowTrio f = g != TRANSMUTATION || kind == TransmutationFlow.METAL ? ALL[g] : kind == TransmutationFlow.FLOWERS ? FLOWERS : SAND;
         FlowSoft.floor = part == ZONE ? 0 : stood(id) && kind != WORN ? -0.95f * size : FlowSoft.AIR;
         if (kind >= OTHER) { f.other(m, t, dur, len, size, kind - OTHER); return; }

@@ -32,7 +32,8 @@ public final class RebirthSelfTests {
         for (String id : new String[]{"sigil_of_rebirth", "sigil_of_the_second_book", "sigil_of_release", "sigil_of_ascension", "sigil_of_affinity", "card_of_sandalphon", "card_of_israfil", "card_of_jibril", "card_of_solomon", "card_of_hercules"}) {
             ResourceLocation rl = ResourceLocation.fromNamespaceAndPath("anime_multiverse", id);
             if (BuiltInRegistries.ITEM.getOptional(rl).isEmpty()) bad.add("no item " + id);
-            if (server.getRecipeManager().byKey(rl).isEmpty()) bad.add("no recipe " + id);
+            boolean sleeping = id.equals("sigil_of_ascension") && com.newuniverse.nusmp.grimoire.LeafRules.likeTheAnime();   // leaves like the anime: its recipe is off
+            if (server.getRecipeManager().byKey(rl).isEmpty() != sleeping) bad.add((sleeping ? "a recipe is still there for " : "no recipe ") + id);
         }
         if (GrimoireUpgrade.next(com.newuniverse.nusmp.blackclover.GrimoireCover.THREE_LEAF) != com.newuniverse.nusmp.blackclover.GrimoireCover.FOUR_LEAF || GrimoireUpgrade.next(com.newuniverse.nusmp.blackclover.GrimoireCover.FIVE_LEAF) != null || GrimoireUpgrade.next(com.newuniverse.nusmp.blackclover.GrimoireCover.GOD_TIER) != null) bad.add("upgrade ladder");
         if (!ReleaseSigilItem.confirmed(100, 200, true) || ReleaseSigilItem.confirmed(100, 200, false) || ReleaseSigilItem.confirmed(-1, 200, true) || ReleaseSigilItem.confirmed(100, 100 + ReleaseSigilItem.WINDOW_TICKS + 1, true)) bad.add("release confirm window");

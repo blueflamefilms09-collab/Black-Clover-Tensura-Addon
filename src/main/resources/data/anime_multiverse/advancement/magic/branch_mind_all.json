@@ -51,13 +51,6 @@
         "arg": "copy"
       }
     },
-    "e_spell_cast_memory": {
-      "trigger": "anime_multiverse:event",
-      "conditions": {
-        "key": "spell.cast",
-        "arg": "memory"
-      }
-    },
     "e_spell_cast_eye": {
       "trigger": "anime_multiverse:event",
       "conditions": {
@@ -81,9 +74,6 @@
     ],
     [
       "e_spell_cast_copy"
-    ],
-    [
-      "e_spell_cast_memory"
     ],
     [
       "e_spell_cast_eye"

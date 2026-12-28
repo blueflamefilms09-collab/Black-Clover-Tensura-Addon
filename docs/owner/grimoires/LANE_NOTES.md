@@ -683,3 +683,75 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 ## Status 2026-12-28
 - Build v7.67.0-b2322 (efcecdee8) released; build and server test green. With the RPG System installed the server test fails about twenty checks on the main line too (run of 7f456efe2); not from this lane.
 - NEXT: the owner's answers (leaf table, order of the list above); then Flame, Creation, Dream, Anti-Magic, Thread. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava, whether the tower becomes the only way to a grimoire.
+
+## Slice 53: the thirteen redrawn magics in the mod; Memory and Illusion removed (owner's yes 2026-12-28)
+- NEW drawings in the game: Light, Dice, Compass, Cherry Blossom, World Tree, Bone, Barrier, Ash, Beast, Bronze, Butoh, Body, Imitation (slices 30 to 34). Karna's moon spells keep the old soft drawing (`MoonlightFlow`, not used by the Light books).
+- KEPT: damage, cost, range; Dice D20, Compass Lock and Array, Ash Formation, Butoh afterimage and ripple. With `visual.flowingMagic` off everything looks as before.
+- REMOVED: Memory (books become Dream) and Illusion (books become Mirror), free Sigil of Affinity with each. 99 grimoire magics. Their two cast advancements are deleted.
+- COST: no new entities, packets or ticks; drawing inside the MagicMesh cap (2600 faces), client only.
+- ADMIN: `/anime_multiverse vfx light_fx1` (and `dice_fx2`, `bone_fx3`, ...), `/anime_multiverse grimoire show <player> <magic> <page>`.
+- NOT DONE: sounds. Still to come from the owner's answers: tower as the only way to a grimoire (plus the rare blessed second book), Modification as an item, Scale Magic as Damnatio Kira's balance scales.
+- NEW: server setting `grimoiresOnlyFromTheTower` (rebirth config, default true). While on, the Twin Grimoire trait is off and the Sigil of the Second Book goes through the Tower Wizard instead of handing a book out. false = as before. Admin grimoire commands, creative books and the altar on top of the towers are unchanged (the altar has no recipe and drops nothing).
+- WAITING FOR THE OWNER: the chance of the blessed second grimoire; whether the Sigil of the Second Book and Zagred's Kotodama reward stay; the Modification item's numbers.
+
+## Slice 54: Scale Magic as Damnatio Kira's balance scales (owner's yes 2026-12-28: "Put scales in")
+- REPLACED: the reptile-scale drawing (`ScaleFlow`) by golden balances and weights: cast (a balance tips, a weight comes down on the foe), a flying weight for each shot of a volley, gold rings for the slide, a great winged balance for the area, falling weights for the impact, weights hanging round the body for the armour.
+- REPLACED names (page ids, damage, cost, cooldowns unchanged): Scale Regulate, Weightless Step, Falling Weights, Tipped Verdict, Scale Dominate, Weight Volley, Counterweight, Rebalance.
+- KEPT: the Scale Serpent and Scale Shield summons (still reptile models), the floating balance the volley starts from, the old look with `visual.flowingMagic` off.
+- COST: inside the MagicMesh cap (2600 faces), client only; no new entities, packets or ticks.
+- ADMIN: `/anime_multiverse vfx scale_fx1|scale_fx2|scale_fx3`, `/anime_multiverse grimoire show <player> scale <page>`.
+
+## Slice 55: the thirteen redrawn magics were not reaching the screen (found in the in-game pictures)
+- FIXED: slice 53 listed the thirteen drawings but no layer called them, so the old looks still showed. `VfxManager` now draws every magic that has a drawing in `FlowTrios` (`FlowDraw.redrawn`).
+- Light's screenshot takes send the Light book's colour (its drawing is only for that book).
+- KEPT: the old looks behind `visual.flowingMagic` = off.
+
+## Owner's decisions on second books and boss magics (2026-12-28, typed)
+- The Sigil of the Second Book and the Kotodama grimoire from beating Zagred STAY, although the tower is the only source of a first grimoire.
+- A second book is to come from the full quest system (not built yet): the quests give it, or give the crafting recipe for the Sigil after enough quests (the number is not decided).
+- Some magics come only from bosses, because nobody is born with them (Kotodama / Word Soul from Zagred already works that way).
+- TODAY the Sigil still has an open recipe (`recipe/sigil_of_the_second_book.json`); not changed.
+
+## Slice 56: leaves like the anime (owner, typed 2026-12-28: "Can you set that up? ... up that 5% to like a 15%")
+- NEW: SERVER setting `leafUpgradesLikeTheAnime` (default true) and `despairDeathChance` (0.15). A four-leaf or double-spade grimoire can darken when its owner dies, now on the grimoire book too.
+- REPLACED (with the setting on): the altar adds no leaf; the Sigil of Ascension does nothing and has no recipe. KEPT: the items, relics, bonds, devil contracts.
+- ADMIN: `/anime_multiverse grimoire despair <player>`. Advancement `start/despair_leaf`. COST: one roll per player death.
+- KNOWN: dying on purpose can farm the roll (about 7 deaths on average).
+- NOT BUILT, waiting for the owner: summoning a devil with that devil's relic (guaranteed) or through a Dark/Shadow mage; the Infernal Contract's instant pact stays until then. Canon: a sacrifice and Forbidden Magic summon a devil; the Devil-Binding Ritual uses a relic linked to the devil (English wiki, Devil / Devil Host).
+
+## Slice 57: spell book and spell wheel (owner, typed 2026-12-28: "Book and wheel")
+- NEW: key G opens the spell book (16 spells a spread, click picks, right-click stars for the wheel); hold H for the wheel (8 starred spells). Both rebindable. The pick goes onto the ability slot holding the grimoire; the server checks it. Advancement `start/spell_pick`.
+- KEPT: the Tensura mode button works as before; costs and damage unchanged.
+- SETTINGS: SERVER `grimoire.spellPicker` (false = no picking from these screens); CLIENT `spell-picker-client.toml` (the stars). ADMIN: `/anime_multiverse grimoire pick <player> <page>`; self-test `grimoire.pick`.
+- COST: one small packet per pick (at most one per 4 ticks a player); screens draw only while open.
+- REPLACED (scales): the weight is straight-sided instead of bell-shaped; a volley throws one weight a shot instead of drawing a balance each; the cast balance is smaller and to the side; the burst's middle weight is under half the size.
+- NOT DONE: with grimoires bound to two slots the first one is used.
+
+## Owner's play-test feedback (2026-12-28, in the grimoire chat). OPEN LIST, do not lose
+- REMOVE: Mana Strike ("Scrap it completely"). Done: its page number stays as an empty hidden page.
+- Every spell gets its own drawing that looks like what it is called, not a recolour of a shared effect (Painter first: Brushstroke, Spring of Restriction, Camouflage still old PNG; Heat-Infused Ice is "just colours"; Living Illustration's effect is fine). Signature spells too.
+- Painted figures (Living Illustration): keep the designs; fix the weapons, how they are held, the armour and look.
+- Time Magic: each spell unique, upgraded, never below today's quality; show before and after.
+- Grimoire skill icons up to the gacha skill icons' quality (they show as Unique skills: "fine").
+- Spells that do nothing by themselves become passives (Counter Palette); counter spells have a 25% chance to fire when hit by magic (by a physical hit if the spell is physical). Show the list of spells first.
+- No spam: what was just sealed cannot be sealed again for a while. Seal Magic can seal one spell of the target for a good while, a stat (aura, magicule or health regeneration, or its use), all magic (closing the magic channels), or freeze injuries, poison and potion effects. Numbers: a table, then the owner's yes.
+- Sword Magic: a basic holder gets magic weapons of their type; a named one (Licht's) gets the swords in the grimoire and draws them under their spells.
+- Fix right click and shift right click on the Black Clover weapons (Asta's, Yami's katana, all).
+- Asta starts with the first sword of the anime (Demon-Slayer); the others come from dungeons or the coming quest system.
+- ASKED (question, nothing to build yet): how to change the grimoire's holster. There is no option today.
+
+## Every spell its own look: Painter, batch 1 (2026-12-28)
+
+Owner: every spell gets the upgraded VFX style and a shape that matches the spell; use the wiki description where one exists
+(Painting Magic and its spell pages, English Black Clover fandom wiki).
+
+- NEW: a spell can tag its effect (`vfx/SpellLooks`, in the effect's seed, no new packet) and is then drawn by its own code
+  (`vfx/client/flow/PaintSpells`). Screenshot scene `[shot-paint]`. Test `SpellLooksTest`.
+- REPLACED (look only; `visual.flowingMagic` off shows the old one): Brushstroke (brush, one thick stroke, puddle), Spring of
+  Restriction (thrown line, a spring of paint whose coils climb the body and set), Camouflage (scenery-coloured strokes paint you
+  away in two seconds), Invasion of Heat-Infused Ice (painted circle pours ice with a hot core, crystals close over the target, steam).
+- KEPT: damage, cooldowns, gameplay.
+- Cost: at most about 1,400 faces for one effect; same number of packets as before.
+- Admin: `/skilltest grant <player> book_painting`.
+- Not done: the other Painting spells (Living Illustration's effect stays, owner), the painted figures' weapons and armour, every
+  other magic, signature spells.

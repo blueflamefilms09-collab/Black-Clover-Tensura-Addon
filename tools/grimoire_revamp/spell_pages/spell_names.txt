@@ -3543,16 +3543,16 @@ SCALE attribute_cut Scale Manifestation
 SCALE attribute_field Scale Field
 SCALE attribute_domain Scale Domain
 SCALE attribute_guard Scale Guard
-SCALE scale_volley Scale Volley
+SCALE scale_volley Weight Volley
 SCALE scale_serpent Scale Serpent
 SCALE scale_shield Scale Shield
-SCALE scale_mail Scale Mail
-SCALE scale_tide Shedding Tide
-SCALE scale_dart Scale Dart
-SCALE scale_slide Scale Slide
-SCALE scale_cyclone Scale Cyclone
-SCALE scale_dragon_tail Dragon Tail Sweep
-SCALE scale_reef Scale Reef
+SCALE scale_mail Counterweight
+SCALE scale_tide Rebalance
+SCALE scale_dart Scale Regulate
+SCALE scale_slide Weightless Step
+SCALE scale_cyclone Falling Weights
+SCALE scale_dragon_tail Tipped Verdict
+SCALE scale_reef Scale Dominate
 SCALE ultimate_scale Ultimate Scale Magic: Judgement Scale
 SCALE devil_union Devil Union
 SCALE summon_grimoire Summon Grimoire

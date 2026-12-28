@@ -109,6 +109,8 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `boss.phase` | <boss>:<stage>, e.g. lucius:2, lucius:3, zagred:2 (extra format) | stage change of a boss |
 | `spirit.contract` | - | spirit contract signed |
 | `devil.union` | - | devil union |
+| `grimoire.despair` | - | a grimoire darkens through despair |
+| `grimoire.pick` | - | a spell is picked from the spell book or wheel |
 | `squad.created` | - | multiverse/Squads |
 | `squad.joined` | - | multiverse/Squads |
 | `squad.captain` | - | multiverse/Squads |
