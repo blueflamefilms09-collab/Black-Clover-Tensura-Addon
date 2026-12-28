@@ -188,5 +188,12 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Admin (new):** `/blackcat reflex <player>` shows the look at once, without the luck and the wait (it protects from nothing). `/blackcat ready` ends the wait as before.
 - **Not done:** it has no sound of its own; two real players untested.
 
-## Shadow Prowl, a PREVIEW only (not in the mod, waits for the owner's yes)
-- Film `docs/owner/fran_race/prowl_film.mp4`, draft `tools/fran_race/prowl_draft/ShadowProwl.java`: her shadow rises round her like black water, she sinks in, gold eyes blink and it closes; while unseen her own view has moving dark edges; at the first hit the foe's own shadow gets up as a great cat and strikes too (look only).
+## Shadow Prowl in its new look (owner's yes to the preview film `docs/owner/fran_race/prowl_film.mp4`)
+- **NEW:** `vfx/client/flow/ShadowProwl.java`: her shadow spreads and rises round her like black water, she sinks into it, two gold eyes blink and it closes. While she is unseen, dark edges move round her own view (only hers; they end with the first blow or when the invisibility ends in any other way).
+  At the first blow the foe's own shadow gets up behind it as a great cat and claws it; it fits the size of the foe, the ceiling and the room behind it. `ShadowProwlTest`, recording token `[shot-blackcat-prowl]`.
+- **REPLACED (look only):** `CAT_SHADOW_PROWL`. 8 s unseen, +50 % on the first hit, 30 s wait, the sound: unchanged. The great cat does no damage of its own.
+- **KEPT:** the older look with `visual.flowingMagic` off (claws of shadow at the start; no edge, no great cat).
+- **To know:** the server makes her invisible at once, as before; with the new look other players still SEE her body for the 13 ticks (0.65 s) in which she sinks. Drawing only, foes lose her at once. The shadow goes with her until she is gone, then it stays behind.
+- **Cost, worst case:** going in 602 faces for the first two of a frame, 360 for the next four, 312 for the rest, 24 ticks; the first blow 441 / 368 / 354 for 18 ticks (planned 2,600 vertices). The edge 240 flat faces, only on the player's own client. One packet at the start as before and ONE NEW packet at the first hit (one per prowl, so at most one in 30 s a player); two or three block looks once each. No new server work a tick.
+- **Admin:** no new command: `/blackcat ready <player>` ends the wait, `/blackcat race <player> 2` gives the rank, a hit shows the great cat.
+- **Not done:** no sound of its own; two real players untested.

@@ -49,11 +49,12 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
     @Override public void onSpawn(VfxInstance inst) { ThunderFlow.spawn(inst); }
     @Override public int defaultColor(VfxShape shape) { return RIM; }
     /** The server lets these follow somebody for the new look; the older one stays where it began. */
-    private static boolean still(VfxShape s) { return s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_FANG || s == VfxShape.BLACK_THUNDER_ARC || s == VfxShape.CAT_SOVEREIGN_STRIKE || s == VfxShape.CAT_REFLEX; }
+    private static boolean still(VfxShape s) { return s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_FANG || s == VfxShape.BLACK_THUNDER_ARC || s == VfxShape.CAT_SOVEREIGN_STRIKE || s == VfxShape.CAT_REFLEX || s == VfxShape.CAT_SHADOW_PROWL; }
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (ThunderFlow.render(inst, ctx, buf)) return;
+        if (inst.shape == VfxShape.CAT_SHADOW_PROWL && inst.payload.power() == 0) return;                     // the older look has no first blow
         int now = System.identityHashCode(ctx);                             // one context per frame
         if (now != frame) { frame = now; full = 0; }
         float age = inst.ageTicks(ctx.partialTick), p = inst.power;
@@ -71,7 +72,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
             case BLACK_THUNDER_FANG -> { if (age < FANG) fang(a, b, age, FANG, p, beat, inst.seed); }
             case BLACK_THUNDER_ARC -> { float until = p > 1.5f ? 10 : 8; if (age < until) arc(a, b, age, until, p, beat, inst.seed); }
             case CAT_REFLEX -> { if (age < REFLEX) reflex(a, b, age, REFLEX, p, inst.seed); }
-            case CAT_SHADOW_PROWL -> prowl(a, facing(inst, ctx, a, b), age, inst.duration, p, inst.seed);
+            case CAT_SHADOW_PROWL -> prowl(a, facing(inst, ctx, a, b), age, inst.duration, 1, inst.seed);      // its power is the seconds unseen
             case CAT_PREDATOR_MARK -> mark(a, age, inst.duration, p);
             case CAT_STORM_CHARGE -> charge(a, facing(inst, ctx, a, b), age, inst.duration, p, beat);
             case CAT_CELESTIAL_ROAR -> roar(a, facing(inst, ctx, a, b), age, inst.duration, p, inst.seed);

@@ -11,8 +11,10 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
  */
 final class ShadowProwl {
     static final float GONE = 13, TICKS = 24, HIT = 18;
-    /** Set before {@link #strike}: how tall the foe is (1 = a person). */
-    static float foe = 1;
+    /** Set before {@link #strike}: how tall the foe is (1 = a person), half its width, how large the great cat can be here and how far behind the foe it has room; {@code mine} = seen with the foe's own eyes. */
+    static float foe = 1, wide = 0.3f, big = 1.15f, back = 1.265f;
+    static boolean mine;
+    static float size(float foe) { return 0.55f + 0.6f * foe; }
     private static final float[] V = new float[10], H = new float[24];
     private ShadowProwl() {}
 
@@ -23,7 +25,7 @@ final class ShadowProwl {
     /** Black water on the ground: a round pool whose edge laps, a thin violet light along it. */
     private static void pool(MagicMesh m, float x, float z, float r, float on, float t, int salt) {
         if (r < 0.03f || on <= 0) return;
-        int n = 44;
+        int n = m.some(44, 18);
         for (int pass = 0; pass < 3; pass++) {
             for (int side = 0; side < 2; side++) for (int i = 0; i <= n; i++) {
                 float a = TAU * i / n, lap = 1 + 0.10f * sin(a * 3 + t * 0.35f + salt) + 0.07f * sin(a * 7 - t * 0.5f), k = r * lap * (pass == 0 ? side == 0 ? 0 : 0.86f : pass == 1 ? side == 0 ? 0.86f : 1.02f : side == 0 ? 0.92f : 1.10f);
@@ -50,7 +52,7 @@ final class ShadowProwl {
     private static void veil(MagicMesh m, float t, boolean own) {
         float up = ease((t - 1) / 6.5f), down = smooth((t - 7.5f) / 6), h = up * (1 - down);
         if (h < 0.02f) return;
-        int n = 30, rows = 6;
+        int n = m.some(30, 14), rows = 6;
         for (int pass = 0; pass < 2; pass++) {
             for (int j = 0; j < rows; j++) for (int i = 0; i <= n; i++) {
                 float f = j / (rows - 1f), a = TAU * i / n, turn = a + 0.12f * t + 0.9f * f * up, tall = (own ? 2.6f : 2.15f) * h * (0.80f + 0.20f * sin(a * 4 + t * 0.25f) + 0.10f * sin(a * 9 - t * 0.4f)), fold = 1 + (0.09f - 0.03f * f) * sin(a * 6 + f * 3 - t * 0.3f), r = (0.98f - 0.42f * f * f * up - 0.25f * down) * fold;
@@ -89,10 +91,10 @@ final class ShadowProwl {
     /** Stage: the foe's feet at 0, she who struck stands at -z. */
     static void strike(MagicMesh m, float t) {
         if (t < 0 || t >= HIT) return;
-        float up = ease(t / 2.6f), down = smooth((t - 9) / 6), h = up * (1 - down), big = 0.55f + 0.6f * foe;
-        pool(m, 0, 0.62f * big, 1.5f * big * ease(t / 2) * (1 - smooth((t - 12) / 5)), 1, t, 3);
+        float up = ease(t / 2.6f), down = smooth((t - 9) / 6), h = up * (1 - down);
+        pool(m, 0, 0.56f * back, 1.5f * big * ease(t / 2) * (1 - smooth((t - 12) / 5)), 1, t, 3);
         if (h > 0.02f) {
-            float cz = 1.1f * big;
+            float cz = back;
             m.facing(0, 1.6f * big, cz, V);
             float bow = 0.16f * smooth((t - 2) / 1.5f), on = 1;
             m.sprite(SOFT, true, -V[0] * 0.4f, 1.3f * big * h, cz - V[2] * 0.4f, 2.0f * big, 0, alpha(VIOLET, 0.20f * h));
@@ -110,7 +112,7 @@ final class ShadowProwl {
             eyes(m, X[0] + V[0] * 0.05f, Y[0], Z[0] + V[2] * 0.05f, 0.21f * big, 0.115f * big, smooth((t - 0.8f) / 1.2f) * (1 - smooth((t - 10) / 2)), 1);
             paw(m, t, h, big, cz, on);
         }
-        rake(m, t, big);
+        if (!mine) rake(m, t);
         for (int i = 0, n = m.some(14, 5); i < n; i++) {
             float q = (t - 2.8f - 1.5f * rnd(i, 11)) / 7; if (q <= 0 || q >= 1) continue;
             float d = (0.2f + 1.3f * q * rnd(i, 13)) * big, a = -0.4f - 2.4f * rnd(i, 12);
@@ -126,7 +128,7 @@ final class ShadowProwl {
     /** Its right paw comes from high up, over the foe and down across it. */
     private static void paw(MagicMesh m, float t, float h, float big, float cz, float on) {
         float lift = smooth(t / 2), hit = smooth((t - 2) / 1.6f), back = smooth((t - 6.5f) / 4), rx = V[3], rz = V[5];
-        float px = mix(mix(0.62f, 1.05f, lift), -0.62f, hit) * (1 - 0.4f * back), py = mix(mix(0.6f, 2.55f, lift), 0.75f, hit) - 0.5f * back, near = mix(cz, -0.42f * foe, smooth(lift * 0.4f + hit * 1.2f)) * (1 - back) + cz * back;
+        float px = mix(mix(0.62f, 1.05f, lift), -0.62f, hit) * (1 - 0.4f * back), py = mix(mix(0.6f, 2.55f, lift), 0.75f, hit) - 0.5f * back, near = mix(cz, -wide - 0.12f, smooth(lift * 0.4f + hit * 1.2f)) * (1 - back) + cz * back;
         float ax = 0.44f, ay = 1.42f, mx = (ax + px) / 2 + 0.28f, my = (ay + py) / 2 + 0.42f * (1 - 0.6f * hit);
         for (int i = 0; i < 9; i++) {
             float f = i / 8f, g = 1 - f, w = g * g * ax + 2 * g * f * mx + f * f * px, y = g * g * ay + 2 * g * f * my + f * f * py;
@@ -144,7 +146,7 @@ final class ShadowProwl {
         float out = smooth((t - 1) / 1.2f) * (1 - smooth((t - 8) / 2));
         for (int k = -1; k <= 1 && out > 0; k++) {                                                  // three claws, curved
             float dx = X[8] - X[7], dy = Y[8] - Y[7], dz = Z[8] - Z[7], l = 1 / Math.max(1e-4f, (float) Math.sqrt(dx * dx + dy * dy + dz * dz)); dx *= l; dy *= l; dz *= l;
-            float ox = X[8] + rx * dy * 0.13f * k * big - 0, oy = Y[8] - dx * rx * 0.13f * k * big, oz = Z[8];
+            float ox = X[8] + rx * dy * 0.13f * k * big, oy = Y[8] - dx * rx * 0.13f * k * big, oz = Z[8];
             for (int i = 0; i < 5; i++) { float f = i / 4f, s = 0.34f * f * out * big; m.point(ox + dx * s + V[0] * 0.05f, oy + dy * s - 0.10f * f * f * big, oz + dz * s + V[2] * 0.05f, 0.045f * (1 - f) * big + 0.003f, alpha(HOT, on)); }
             m.ribbon(SOFT, false, 1, 0);
         }
@@ -160,16 +162,17 @@ final class ShadowProwl {
         }
     }
     /** What the paw leaves on the foe: three long cuts, white at first, then violet. */
-    private static void rake(MagicMesh m, float t, float big) {
+    private static void rake(MagicMesh m, float t) {
         float to = ease((t - 2.4f) / 1.6f), on = 1 - smooth((t - 6) / 7);
         if (to <= 0 || on <= 0) return;
-        m.facing(0, foe, -0.35f * foe, V);
+        m.facing(0, foe, -wide, V);
+        float across = 0.95f * Math.max(foe, 1.6f * wide), deep = wide + 0.12f;
         for (int k = -1; k <= 1; k++) for (int pass = 0; pass < 2; pass++) {
             for (int i = 0; i <= 10; i++) {
-                float f = to * i / 10, w = (0.62f - 1.24f * f) * foe * 0.95f, y = (1.62f - 1.05f * f + 0.22f * k + 0.10f * sin(PI * f)) * foe;
-                m.point(V[3] * w + V[0] * (0.42f + 0.02f * pass) * foe, y, V[5] * w + V[2] * (0.42f + 0.02f * pass) * foe, (pass == 0 ? 0.10f : 0.035f) * foe * sin(PI * clamp(0.04f + 0.93f * f / to)), pass == 0 ? alpha(VIOLET, 0.8f * on) : alpha(blend(HOT, LILAC, smooth((t - 5) / 6)), on));
+                float f = to * i / 10, w = (0.62f - 1.24f * f) * across, y = (1.62f - 1.05f * f + 0.22f * k + 0.10f * sin(PI * f)) * foe;
+                m.point(V[3] * w + V[0] * (deep + 0.02f * pass), y, V[5] * w + V[2] * (deep + 0.02f * pass), (pass == 0 ? 0.10f : 0.035f) * foe * sin(PI * clamp(0.04f + 0.93f * f / to)), pass == 0 ? alpha(VIOLET, 0.8f * on) : alpha(blend(HOT, LILAC, smooth((t - 5) / 6)), on));
             }
-            m.ribbon(pass == 0 ? SOFT : SOFT, true, 1, 0);
+            m.ribbon(SOFT, true, 1, 0);
         }
     }
 }

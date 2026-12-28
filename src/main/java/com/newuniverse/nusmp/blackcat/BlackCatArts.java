@@ -158,6 +158,7 @@ public final class BlackCatArts {
         if (s.prowlUntil > now) {
             amount *= (float) (1 + c.prowlHit);
             reveal(p, s, now);
+            VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_SHADOW_PROWL.ordinal(), t.position(), p.position(), VIOLET, 18, 0, t.getId(), p.getId()));      // power 0 = the first blow
             NusmpEvents.fire(p, "blackcat.prowl_hit");
         }
         s.marks = BlackCatRules.marks(s.marks, same, now - s.markedAt, c.markSeconds * 20L);
@@ -200,7 +201,7 @@ public final class BlackCatArts {
         p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, ticks, 0, false, false, true));
         List<Mob> hunters = p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), m -> m.getTarget() == p && !BossIdentity.isBoss(m));
         for (Mob m : hunters.subList(0, Math.min(CAP, hunters.size()))) { m.setTarget(null); m.getNavigation().stop(); }
-        VfxSpawn.send(p.serverLevel(), VfxShape.CAT_SHADOW_PROWL, p.position(), p.position().add(Vec3.directionFromRotation(0, p.getYRot())), VIOLET, 24, 1.0F);
+        VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_SHADOW_PROWL.ordinal(), p.position(), p.position().add(Vec3.directionFromRotation(0, p.getYRot())), VIOLET, 24, c.prowlSeconds, p.getId(), p.getRandom().nextLong()));
         sound(p, SoundEvents.ILLUSIONER_MIRROR_MOVE, 0.7F, 0.6F);
         BlackCatArtSkill.rest(i, c.prowlWaitSeconds);
     }
