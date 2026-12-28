@@ -89,8 +89,8 @@ First person: only the collar thorns at both lower corners; the hands come in at
 |---|---|---|---|---|
 | 0-1.5 | points at the feet of the target, palm up | hangs | leans 3 degrees forward | still |
 | 1.5-5 | lifted sharply, fingers close like a jaw (4.8 = it is shut) | hangs, fist | leans back 6 degrees | half a step back |
-| 5-50 | fist held out; every 10 ticks it squeezes and sinks 2 px | hangs | calm, head tilted | free, may walk |
-| 50-60 | opens, falls | hangs | upright | standing |
+| 5-50 | fist held out; at 15.8, 26.8 and 37.8 it squeezes once, hard, and sinks 2 px; the cage jerks shut on the same tick | hangs | calm, head tilted | free, may walk |
+| 48.8-60 | crushes shut (48.8: the cage breaks inwards), then opens and falls | hangs | upright | standing |
 First person: fist at the lower right.
 
 ## midnight_wave - "scoop it off the ground and shove" (34 ticks)
@@ -125,5 +125,19 @@ First person: the hand follows under the jaw and is gone at 18.
 | 98-110 | down | down | upright | standing |
 First person: hands leave the top edge at 20 and come through at 37-41 only.
 
+## black_crescent_moon - "turn once, cut upwards, draw the moon, pull the line shut" (46 ticks, katana in the right hand)
+| tick | right arm and blade | left arm | body and head | legs |
+|---|---|---|---|---|
+| 0-2.7 | blade low behind the right hip | forward, open hand | coils 40 degrees to the right, eyes stay on the target | low, wide |
+| 2.7-5.2 | blade held flat and low, dragged round behind the body | thrown out for balance | one full turn to the left | turns on the left foot |
+| 5.2-6.2 | the cut: from low right to high left, the same line as the crescent | swings back | opens to the left, leans into it | right foot steps through |
+| 6.2-9 | comes back to the front, tip towards the target | back | faces the target again | firm |
+| 9-25.5 | held out; 11-18 the tip draws one slow small circle while the crescent closes to a full moon | back | still | still |
+| 25.5-27.3 | wrist turns over, the blade is pulled down to the left: the moon folds shut on the same line | back | dips a little | firm |
+| 27.3-32 | held low | hangs | calm | firm |
+| 32-41 | tip finds the scabbard, slides home (41 = click) | on the scabbard | head bows | feet together |
+| 41-46 | hand leaves the grip | down | upright | standing |
+First person: hands and blade out of view while it turns, only the grip and a band of ink pass below; the cut runs from the lower right to the upper left; from 9 the blade stands at the right edge, the middle is free.
+
 Sound marks: pit 6 / 17 / every strike / 79; star 0 low hum rising, 10, 17, 41 silence, 45; moon 1 tearing cloth, 22 groan, 28, 34 stone rolling; embrace 20/40/60 cloth and a long breath in; hole 0 low hum, 70 silence, 72 one deep knock, 76 the land lands;
-lance 1 wings, then the hit and bones cracking open; cloak 7 cloth, last 10 crows; snare 4.8 bone on bone; wave 0-10 running paws, then teeth; shade 3 wet ground, 7 the bite, 18 swallow; ultimate 0-24 a gate closing, 34 breath, 40, 90 a groan going down.
+black crescent moon 2.7 feet turning, 5.2 one clean cut, 8 earth ripping, 11-17 low hum rising, 27 silence, 28.4 one deep knock, 41 sword clicks home; lance 1 wings, then the hit and bones cracking open; cloak 7 cloth, last 10 crows; snare 4.8 bone on bone, the same shorter at 15.8 / 26.8 / 37.8, 48.8 bones snapping; wave 0-10 running paws, then teeth; shade 3 wet ground, 7 the bite, 18 swallow; ultimate 0-24 a gate closing, 34 breath, 40, 90 a groan going down.

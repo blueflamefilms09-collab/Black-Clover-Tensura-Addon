@@ -66,6 +66,8 @@ Ichika's own should be the swarm of small plain black balls round her, no fire r
 - Black Cocoon, Dusk, Deep Black Blade, Avidya Blunt Strike: no picture seen.
 - Tick-exact movement of any of them: no video could be watched, only stills and text.
 
+- Black Crescent Moon: the page's name belongs to Ichika's list, but no source describes it. The drawing is therefore our own; it only uses what ch. 342 says of the magic: first it repels, then it pulls.
+
 ## Sources
 - sportskeeda.com: ch. 342 (the armour), ch. 376 summary, Ichika and Yami compared
 - comicbook.com: Black Warrior; Black Moon and the Iai Slash in the anime; the new Black Moon after the time skip

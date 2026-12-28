@@ -10,17 +10,23 @@ R['stone']=ramp('4A4A4E 62626A 78787E 8C8C92 A0A0A6')
 R['moon']=ramp('08090B 0F1215 181C20 242A30 363F46 606E77')
 R['crater']=ramp('040507 080B0F 0E141A 172029')
 
-# an arm out of the dark: stands on +y, bends towards +z
-model('dark_arm')
-u=bone('upper',-1,0,0,0); box(u,0,-6,0,9,20,9,'ink',art='plates'); box(u,0,12,0,7,14,7,'ink',art='plates'); box(u,0,20,-3.6,4,9,4,'ink',rot=(-24,0,0)); box(u,0,8,-5,3,8,3,'ink',rot=(-28,0,0))
-f=bone('fore',u,0,26,0); box(f,0,23,0,8,8,8,'ink',art='plate'); box(f,0,29,0,7,12,7,'ink',art='plates'); box(f,0,38,0,9,11,8,'ink',art='plates')
-box(f,0,30,-4.6,2.5,9,3,'ink',rot=(-26,0,0)); box(f,3.7,35,.5,.9,6,1.4,'claw',rot=(24,0,0)); box(f,-3.7,30,-1,.9,8,1.4,'claw',rot=(-18,0,0)); box(f,-1.4,28,3.6,1.4,7,.9,'claw',rot=(0,0,20))
-h=bone('hand',f,0,50,0); box(h,0,48.5,0,12,9,6,'ink',art='plate'); box(h,0,51,-3.4,8,5,1.6,'ink',art='plates')
-for k,x in enumerate((-4.3,0,4.3)):
-    a=bone('f%da'%k,h,x,57,0); box(a,x,56,0,3.2,9,3.6,'ink',art='plate')
-    b=bone('f%db'%k,a,x,64.5,0); box(b,x,63.6,0,2.6,6,2.8,'ink'); box(b,x,69,0.2,2.0,5,2.0,'claw'); box(b,x,73.4,0.9,1.1,3.4,1.1,'claw',rot=(12,0,0))
-a=bone('ta',h,6,51,1); box(a,7.4,50,1.4,3.4,8,3.4,'ink',art='plate',rot=(0,0,-38),at=(6,51,1))
-b=bone('tb',a,11,57,1.4); box(b,11.4,56,1.6,2.4,5.5,2.4,'ink',rot=(0,0,-14),at=(11,57,1.4)); box(b,12.6,61,1.8,1.6,5,1.6,'claw',rot=(0,0,-10),at=(11,57,1.4))
+# an arm out of the dark: stands on +y, bends towards +z; uneven flesh, no two lumps alike. Two builds with the same joints: heavy and starved
+def arm(name,lumps_u,lumps_f,hw,fw,cl,bones):
+    model(name)
+    u=bone('upper',-1,0,0,0); [box(u,*q[:6],'ink',rot=q[6],art='drip2') for q in lumps_u]
+    f=bone('fore',u,0,26,0); [box(f,*q[:6],'ink',rot=q[6],art='drip2') for q in lumps_f]; [box(f,*q[:6],'claw',rot=q[6]) for q in bones]
+    h=bone('hand',f,0,50,0); box(h,-.5,47.5,0,hw,6,6,'ink',rot=(0,0,5),art='drip2'); box(h,.4,51,-.5,hw-1.5,7,5,'ink',rot=(0,0,-4),art='drip2')
+    for k,x in enumerate((-4.3,0,4.3)):
+        a=bone('f%da'%k,h,x,57,0); box(a,x,55.5,0,fw+.3*k,10,fw+.5,'ink',rot=(0,0,(-4,2,5)[k]),art='drip2')
+        b=bone('f%db'%k,a,x,64.5,0); box(b,x,63.4,0,fw-.8,5.5,fw-.5,'ink',art='drip2'); box(b,x,68,0.2,1.7,cl-k%2,1.8,'claw'); box(b,x,67.5+cl,0.9,.9,3,.9,'claw',rot=(14,0,0))
+    a=bone('ta',h,6,51,1); box(a,6.6,47.5,1.2,fw+.6,10.5,fw+.6,'ink',art='drip2',rot=(0,0,-38),at=(6,51,1))
+    b=bone('tb',a,11,57,1.4); box(b,11.4,56,1.6,fw-1,5.5,fw-1,'ink',rot=(0,0,-14),at=(11,57,1.4)); box(b,12.6,61,1.8,1.6,cl,1.6,'claw',rot=(0,0,-10),at=(11,57,1.4))
+arm('dark_arm',[(0,-6,0,11,18,10,(0,0,3)),(-3,3,2,8,13,8,(6,0,11)),(3,9,-1.5,8,12,7,(-5,0,-9)),(0,16,0,7,12,7,(0,0,2)),(-1,15,-4,3.5,8,3,(-24,0,8))],
+    [(.5,22,0,9,8,9,(0,12,6)),(-1.5,27,1,8.5,11,8,(5,0,7)),(2.4,31,-1,6,10,7,(-6,0,-10)),(0,37,0,6,12,6,(0,0,-2)),(1,29,-4.6,2.6,7,2.6,(-30,0,-8))],11,3.4,5,
+    [(4.6,33,.6,1.1,7,1.3,(30,0,-24)),(-4.4,37,-1.5,1,5,1.1,(-26,0,28)),(-3.4,24,-3.6,1.2,6,1.2,(-38,0,16))])
+arm('dark_arm_thin',[(0,-6,0,6.5,20,6,(0,0,-3)),(1.4,6,1,5,12,5,(4,0,-8)),(-.8,14,0,4.6,13,5,(0,0,4))],
+    [(0,22.5,0,6.5,6,7,(0,20,0)),(.8,27,.6,4.6,14,5,(3,0,-5)),(-.6,38,0,4,11,4.4,(0,0,4)),(0,22,-4,2,8,2,(-40,0,0))],9,2.6,7,
+    [(-2.4,32,-1.6,.9,8,1,(-20,0,20)),(2.4,40,.5,.8,5,1,(22,0,-26))])
 
 # loose pieces of the world, 1 block = 8 units
 model('dark_bits')
@@ -76,4 +82,75 @@ for n in range(14):
         v,c,s,mt=best; left-={(c[0]+a,c[1]+b,c[2]+e) for a in range(s[0]) for b in range(s[1]) for e in range(s[2])}
         box(bo,(c[0]+(s[0]-1)/2-half-m0[0])*C,(c[1]-.5-half-m0[1])*C,(c[2]+(s[2]-1)/2-half-m0[2])*C,s[0]*C,s[1]*C,s[2]*C,mt,art='dirt')
 print('MID',', '.join('%sf, %sf, %sf'%tuple(q) for q in mid))
-finish(sys.argv[1],'magic_kit_draft',512)
+
+# a shade: a tall hooded thing with nobody in it, a broken bone mask, sleeves to the ground
+model('dark_shade'); g=np.random.default_rng(3)
+b=bone('body',-1,0,0,0); box(b,0,20,0,10,17,7,'ink',art='drip2'); box(b,0,33,-.5,16,6,9,'ink',rot=(4,0,2),art='drip2'); box(b,-5,30,1,7,7,8,'ink',rot=(0,0,14),art='drip2'); box(b,5.5,31,0,7,6,8,'ink',rot=(0,0,-11),art='drip2')
+lo=bone('hem',b,0,22,0)
+for k in range(9): a=2*math.pi*k/9+.3; box(lo,6*math.cos(a),(2+7*g.random())*(k%2)-1,4.6*math.sin(a),4.5+2*g.random(),24-6*(k%2),3,'ink',rot=(11*math.sin(a),0,-13*math.cos(a)),at=(6*math.cos(a),24,4.6*math.sin(a)),art='drip2')
+h=bone('head',b,0,38,0); box(h,0,37,-1.5,10,12,9,'ink',art='drip2'); box(h,0,47,-2.5,7,4,8,'ink',rot=(-14,0,0),art='drip2'); box(h,-4.6,36,3.5,2.4,12,3.5,'ink',rot=(0,0,4),art='drip2'); box(h,4.6,37,3.5,2.4,11,3.5,'ink',rot=(0,0,-5),art='drip2'); box(h,0,47,3.2,9,2.4,4,'ink',rot=(10,0,0))
+box(h,-.7,39,3.4,5,7.5,1,'claw',rot=(-4,0,4)); box(h,-2.1,42.8,4,2,1,.6,'crater',rot=(0,0,-22)); box(h,.9,42.5,4,1.8,.9,.6,'crater',rot=(0,0,20)); box(h,-.7,39,4,.7,3,.6,'crater',rot=(0,0,6))
+
+# the lance: a thorn grown for one throw; points to +z
+model('dark_lance'); b=bone('lance',-1,0,0,0)
+for z,l,w,r in ((-26,14,2.2,6),(-15,14,3.4,-5),(-4,14,5,7),(8,13,4.4,-6),(18,10,3,4)): box(b,0,-w/2,z,w,w,l,'ink',rot=(0,(r/3),r*4),art='drip2')
+box(b,0,-1.1,27,2.2,2.2,12,'claw',rot=(0,0,20)); box(b,0,-.6,36,1.2,1.2,8,'claw',rot=(0,0,45))
+for z,a,l in ((14,40,11),(10,160,13),(6,275,10),(-4,100,12),(-9,220,11),(-16,330,9),(-20,60,8)): r=math.radians(a); box(b,2.6*math.cos(r),2.6*math.sin(r)-.8,z-l*.4,1.5,1.5,l,'claw' if a in (40,220) else 'ink',rot=(24*math.sin(r),-24*math.cos(r),0),at=(1.6*math.cos(r),1.6*math.sin(r),z))
+
+# the snare: two half rings of flesh with ribs on them that lie splayed on the ground (hinge along z) and close over the head
+model('dark_trap'); b=bone('plate',-1,0,0,0); box(b,0,-1,0,5,3,24,'ink',art='drip2'); box(b,0,-.6,-12.5,5,4,4,'ink',rot=(0,20,0)); box(b,0,-.6,12.5,5,4,4,'ink',rot=(0,-15,0))
+for s_,n in ((-1,'l'),(1,'r')):
+    j=bone('j'+n,-1,0,1,0)
+    for k in range(5):
+        a=math.radians(-66+33*k); c,q=math.cos(a),math.sin(a); box(j,12*c*s_,-.6,12*q,3.6+k%2,3,8,'ink',rot=(0,-math.degrees(a)*s_,0),art='drip2')
+        p=V((12*c*s_,1,12*q))
+        for L,w,th,mat in (((11,13,12,13.5,11)[k]*.55,2.7,-10,'ink'),((11,13,12,13.5,11)[k]*.6,2.1,12,'claw'),(6.5+k%2,1.6,44,'claw'),(4.6,1.0,74,'claw')):
+            r=(-th*q,0,th*c*s_); box(j,p.x,p.y-.3,p.z,w,L+.6,w*1.15,mat,rot=r,at=tuple(p),art='drip2' if mat=='ink' else None); p=p+Euler([math.radians(v) for v in r]).to_matrix()@V((0,L,0))
+
+# a hound without eyes; runs towards +z
+model('dark_hound'); b=bone('body',-1,0,16,0); box(b,0,12,5,9,10,11,'ink',rot=(-6,0,0),art='drip2'); box(b,0,13,-6,7,7.5,14,'ink',rot=(5,0,0),art='drip2'); box(b,.6,20,4,4,6,8,'ink',rot=(-34,0,6),art='drip2'); box(b,-.5,19,-3,3,5,7,'ink',rot=(-30,0,-8),art='drip2')
+h=bone('head',b,0,20,10); box(h,0,17,12,5.5,6.5,9,'ink',rot=(-18,0,0),art='drip2'); box(h,0,19,19,6,5,8,'ink',art='drip2'); box(h,0,19.6,25.5,4,3.2,7,'claw',art='chip'); [box(h,2.4*q,23,15.5,1.6,6,2.4,'ink',rot=(-46,0,12*q)) for q in (-1,1)]; [box(h,1.6*q,17.4,27.4,.8,2.6,.8,'claw') for q in (-1,1)]
+j=bone('jaw',h,0,19,18); box(j,0,17,23,3.6,1.8,11,'ink'); [box(j,1.3*q,18.4,27,.8,2.2,.8,'claw') for q in (-1,1)]
+for n,x,z in (('fl',-3.4,8),('fr',3.4,8),('bl',-3,-10),('br',3,-10)): l=bone(n,b,x,14,z); box(l,x,7,z,3.6,9,4.6,'ink',rot=(10 if z>0 else -14,0,0),art='drip2'); box(l,x,-.5,z+(-1 if z>0 else 2),2.3,9,2.6,'ink',rot=(-8 if z>0 else 12,0,0)); box(l,x,-.5,z+1.6,2.8,1.6,4,'claw')
+l=bone('tail',b,0,18,-12); box(l,0,16,-18,2.6,2.6,13,'ink',rot=(-14,0,0),art='drip2')
+
+# the maw: a head too big for any body; looks to +z, neck goes down behind it
+model('dark_maw'); n=bone('neck',-1,0,0,-10); box(n,0,-16,-17,22,22,16,'ink',rot=(-24,0,3),art='drip2'); box(n,1,-2,-12,19,20,16,'ink',rot=(-14,0,-4),art='drip2')
+h=bone('skull',n,0,12,-6); box(h,0,10,-2,24,15,18,'ink',art='drip2'); box(h,0,12,13,17,9,18,'ink',rot=(5,0,0),art='drip2'); box(h,0,17,13,8,7,20,'claw',rot=(9,0,0),art='chip'); box(h,-8,20,3,7,6,12,'ink',rot=(-10,0,14),art='drip2'); box(h,8,20,3,7,6,12,'ink',rot=(-10,0,-14),art='drip2')
+[box(h,8.6*q,17,9.2,2.6,1.6,9,'claw',rot=(16,0,-12*q),art='chip') for q in (-1,1)]; [box(h,8.4*q,14.8,10,1.6,2.0,5.5,'crater',rot=(16,0,-8*q)) for q in (-1,1)]; [box(h,8.7*q,15.2,11.2,1.4,.9,1.6,'claw',rot=(16,0,-8*q)) for q in (-1,1)]
+for x,z,l,a in ((-9,-6,20,-16),(9.5,-5,15,14),(-4,-9,16,-6),(4.5,-8,22,7),(0,-3,12,0)): box(h,x,22,z,4,l,5,'ink',rot=(-48,0,-a),at=(x,22,z),art='drip2')
+for q in (-1,1):
+    for k,(z,l) in enumerate(((20,9),(15.5,6),(11,7.5),(6,5))): box(h,7*q,12.5-l,z,2,l+1,2.2,'claw',rot=(0,0,5*q))
+[box(h,x,12.6-l,21.4,2,l+1,2,'claw') for x,l in ((-3.6,5),(0,3.6),(3.8,6))]; box(h,0,9.6,6,13,1,24,'crater')
+j=bone('jaw',n,0,10,-6); box(j,0,3,8,16,6,28,'ink',art='drip2'); box(j,0,8.7,8,11,1,25,'crater'); box(j,0,-1,-1,19,8,12,'ink',rot=(8,0,0),art='drip2')
+for q in (-1,1):
+    for k,(z,l) in enumerate(((19.5,8),(14,5),(9,6.5),(4,4.5))): box(j,6.4*q,8,z,1.9,l,2,'claw',rot=(0,0,-6*q))
+[box(j,x,8,20.6,1.7,l,1.8,'claw') for x,l in ((-2.6,4.4),(2.4,5.4))]; box(j,0,9,6,6,2,20,'ink',rot=(-4,0,0),art='flow')
+
+# Ichika's katana and its scabbard: front +z, the hand grips round z = 0. Slim, long handle in indigo, a round guard with a crescent cut out, a wave of temper along the edge
+R['steel']=ramp('2A2E36 5A626E 8E98A4 BCC6CE E6ECF0'); R['wrap']=ramp('0C1020 16203C 22305A 34467C'); R['silver']=ramp('3A3E46 666C76 989EA8 C8CED6')
+model('ichika_katana'); b=bone('root',-1,0,0,0); box(b,0,-.9,-7,1.7,1.8,12.5,'wrap',art='bands'); box(b,0,-1.05,-13.6,2,2.1,1.1,'silver')
+[box(b,x,y,-.1,w,h,.9,'silver') for x,y,w,h in ((0,-2.7,4.2,1.3),(0,1.4,4.2,1.3),(-2.4,-1.6,1.3,3.2),(2.4,-1.6,1.3,3.2),(-.9,-1.6,1.6,3.2))]; box(b,0,-1.1,1.2,1.2,2.2,1.5,'silver')
+z=2.
+for k,(l,y) in enumerate(((8,0),(8,.18),(8,.5),(7,1.0))): box(b,0,-1.05+y,z+l/2,.55,1.35,l+.2,'steel',rot=(-1.2*k,0,0)); box(b,0,-1.05+y+1.2,z+l/2,.8,.95,l+.2,'moon',rot=(-1.2*k,0,0)); z+=l
+box(b,0,.45,z+1,.6,1.3,2.2,'steel',rot=(-16,0,0))
+model('ichika_sheath'); b=bone('root',-1,0,0,0); z=2.
+for k,(l,y) in enumerate(((8,0),(8,.18),(8,.5),(8.5,1.0))): box(b,0,-1.4+y,z+l/2,1.9,2.9,l+.2,'moon' if k else 'wrap',rot=(-1.2*k,0,0)); z+=l
+box(b,0,-1.5,2.4,2.3,3.2,1,'silver'); box(b,1.1,-1.2,8,.5,1.8,4.5,'wrap',art='bands'); box(b,0,-.5,z,2.2,3,1.2,'silver')
+
+# the thing behind the night: head and arms over the edge of the world; looks to +z
+model('dark_titan'); g=np.random.default_rng(9); b=bone('torso',-1,0,0,0); box(b,0,-10,0,30,34,18,'ink',art='drip2'); box(b,0,20,-2,40,14,20,'ink',rot=(6,0,2),art='drip2'); box(b,-18,22,0,18,13,19,'ink',rot=(0,0,17),art='drip2'); box(b,18,23,0,18,12,19,'ink',rot=(0,0,-14),art='drip2')
+[box(b,x,y,9.4,w,3,3,'claw',rot=(0,0,r)) for x,y,w,r in ((-7,15,13,-12),(7,15.5,13,10),(-6.5,8,11,-15),(7,9,10,13),(-5,2,8,-18),(6,2.6,8,15))]
+for k in range(8): x=-21+6*k; box(b,x,6+5*g.random(),-8,6,18+6*g.random(),4,'ink',rot=(-8,0,(k-3.5)*3),art='drip2')
+h=bone('head',b,0,32,2); box(h,0,28,2,13,17,14,'ink',art='drip2'); box(h,0,43,-1,10,6,14,'ink',rot=(-14,0,0),art='drip2'); box(h,-6.4,28,8.5,3.4,17,5,'ink',rot=(0,0,4),art='drip2'); box(h,6.4,29,8.5,3.4,16,5,'ink',rot=(0,0,-5),art='drip2')
+box(h,0,30,8.8,8,12,1.4,'claw',art='chip'); box(h,-2.1,36,9.4,2.2,3,.9,'crater',rot=(0,0,-10)); box(h,2.1,36,9.4,2.2,3,.9,'crater',rot=(0,0,10)); box(h,0,30.6,9.4,1,4,.9,'crater')
+for q in (-1,1):
+    box(h,8*q,44,0,2.6,13,2.6,'claw',rot=(0,0,-38*q),at=(5*q,45,0)); box(h,13.6*q,52,0,2.2,12,2.2,'claw',rot=(-10,0,-6*q)); box(h,16*q,53,1,1.6,8,1.6,'claw',rot=(12,0,-48*q)); box(h,9*q,50,0,1.5,8,1.5,'claw',rot=(0,0,14*q))
+for q,n in ((-1,'l'),(1,'r')):
+    u=bone('u'+n,b,24*q,31,0); box(u,24*q,6,0,10,28,11,'ink',rot=(0,0,2*q),art='drip2'); box(u,26*q,14,1,9,14,12,'ink',rot=(0,0,-9*q),art='drip2')
+    f=bone('f'+n,u,24*q,6,0); box(f,24*q,-20,0,8,28,9,'ink',art='drip2'); box(f,25.5*q,-8,-1,8,13,9,'ink',rot=(0,0,8*q),art='drip2'); box(f,28.6*q,-12,0,1.6,14,2,'claw',rot=(10,0,-14*q)); box(f,20.5*q,-19,2,1.4,9,1.8,'claw',rot=(-16,0,18*q))
+    p=bone('h'+n,f,24*q,-20,0); box(p,24*q,-31,0,12,12,6,'ink',art='drip2')
+    e=bone('c'+n,p,24*q,-30,0)
+    for k in range(4): x=(19.2+3.2*k)*q; l=(10,12.5,12,9.5)[k]; box(e,x,-30-l,0,2.8,l+1,3.2,'ink',rot=(0,0,(k-1.5)*5*q),at=(x,-30,0),art='drip2'); box(e,x+(k-1.5)*1.4*q,-37-l,.6,1.7,8,1.8,'claw',rot=(-10,0,(k-1.5)*5*q))
+    box(p,17*q,-33,1.6,3,10,3,'ink',rot=(-10,0,-34*q),at=(18*q,-24,1.6),art='drip2'); box(p,13*q,-39,2.6,1.8,7,1.8,'claw',rot=(-14,0,-20*q))
+finish(sys.argv[1],'magic_kit_draft',1024)

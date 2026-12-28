@@ -1,0 +1,11 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** For the film only: Ichika's sword in the hand and its scabbard at the hip, h = where, d = where it points, turn = which way the edge looks. */
+public class HqDarkHand {
+    private static final PaintFigure SWORD = new PaintFigure("ichika_katana", NAMES.length - 1), SHEATH = new PaintFigure("ichika_sheath", NAMES.length - 1);
+    public static void draw(MagicMesh m, boolean sheath, float[] h, float[] d, float size, float turn) { PaintFigure.rest(); PaintFigure.bend(0, 0, 0, turn); (sheath ? SHEATH : SWORD).draw(m, h[0], h[1], h[2], size, (float) Math.atan2(d[0], d[2]), -(float) Math.asin(d[1]), -99, 99, 0.1f, 0xFFFFFFFF); }
+}
