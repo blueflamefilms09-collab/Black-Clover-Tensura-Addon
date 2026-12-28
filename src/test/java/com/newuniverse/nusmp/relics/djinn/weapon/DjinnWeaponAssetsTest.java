@@ -109,8 +109,8 @@ class DjinnWeaponAssetsTest {
             assertTrue(opaquePixels(skin) > (blocks ? 800 : 2000), id + ": the skin has the weapon's paint");
             assertTrue(opaquePixels(glow) > (blocks ? 30 : 200), id + ": the glow skin has paint");
             BufferedImage icon = png(ASSETS.resolve("textures/item").resolve(id + ".png"));
-            assertEquals(16, icon.getWidth(), id);
-            assertEquals(16, icon.getHeight(), id);
+            assertEquals(32, icon.getWidth(), id);
+            assertEquals(32, icon.getHeight(), id);
             assertTrue(opaquePixels(icon) >= 20, id + ": the icon shows something");
         }
     }

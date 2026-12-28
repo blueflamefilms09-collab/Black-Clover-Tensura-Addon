@@ -165,6 +165,18 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
 
     static ModelResourceLocation icon(String id) { return ModelResourceLocation.standalone(DemonSlayerRenderer.rl("item/" + id + "_icon")); }
 
+    /** The icon a Djinn weapon had before its remake (registered by DjinnWeaponClient): only in the add-on Classic Looks, shown with the old model (vassalForms.classicKatanas). */
+    public static ModelResourceLocation classicIcon(String id) { return ModelResourceLocation.standalone(DemonSlayerRenderer.rl("item/classic_relic/" + id + "_icon")); }
+
+    private static BakedModel iconModel(String id) {
+        net.minecraft.client.resources.model.ModelManager models = Minecraft.getInstance().getModelManager();
+        if (id.startsWith("djinn_weapon_") && com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.classicKatanas()) {
+            BakedModel old = models.getModel(classicIcon(id));
+            if (old != models.getMissingModel()) return old;
+        }
+        return models.getModel(icon(id));
+    }
+
     /**
      * An item's inventory icon model with its overrides applied. This renderer draws the {@code _icon} model directly, which skips the override lookup,
      * so an item whose icon switches on a property (a state, an angle) must pass the icon through here first. (It lived in the Dungeon Delving Gear's
@@ -249,7 +261,7 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
         if (upTier >= com.newuniverse.nusmp.client.vupgrade.godb.UpgradeMath.TIER_LOD) mesh = GodMeleeBRender.lod(mesh, state.meshId());
         if (mesh != null && mesh.up != null) mesh = WeaponUpgrade.pick(mesh, pose.last().pose());             // 1.102.0: the low-detail mesh of an upgraded weapon from 12 blocks, without its glow from 24
         if (mesh == null) {                                                        // the inventory (or a missing mesh): the old icon
-            BakedModel icon = resolveIcon(mc.getModelManager().getModel(icon(id)), stack);
+            BakedModel icon = resolveIcon(iconModel(id), stack);
             pose.pushPose();
             pose.translate(0.5f, 0.5f, 0.5f);                                      // render() translates by -0.5 again
             mc.getItemRenderer().render(stack, ctx, false, pose, buffers, light, overlay, icon);

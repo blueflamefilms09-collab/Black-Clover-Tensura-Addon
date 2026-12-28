@@ -1,7 +1,6 @@
 {
-  "parent": "bettercombat:staff",
+  "parent": "bettercombat:katana",
   "attributes": {
-    "range_bonus": 0.25,
-    "two_handed": true
+    "range_bonus": 0.25
   }
 }
