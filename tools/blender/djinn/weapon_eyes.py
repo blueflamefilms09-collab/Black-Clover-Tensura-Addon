@@ -8,6 +8,7 @@ from mathutils import Matrix, Vector
 
 HAND, T0, HILT, S0 = Vector((.56, -.52, -.72)), Vector((1.13, 3.2, 1.13)) / 16, Vector((-.25, -.25, 0)), .68                       # vanilla, as in GripMath
 TURN, LIFT, TOP, MOST = (0, -72, 62), .09, .50, .42                              # the item's rotation; how far the fist is up the weapon from the hilt spot, blocks; how high the tip may stand (0.70 = the screen's edge); the largest scale
+CUSTOM = "marchosias sitri bifron bael shax buer andrealphus kimaris amdusias decarabia seere andromalius haagenti furcas balam camio murmur".split()
 OWN = {"sitri": dict(turn=(0, -64, 56), most=.36), "marchosias": dict(turn=None, most=.62), "shax": dict(most=.34)}
 FIST, ARM, ARM_K = Vector((-1.0, 9.0, -.6)) / 16, (14, -62, 74), .6                         # DjinnFirstPerson: where the fingers close (the arm's own frame), how the arm is turned (y, x, then about itself), and its size beside a weapon that is drawn small too
 
