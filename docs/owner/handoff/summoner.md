@@ -265,4 +265,7 @@ NEW: `CecileKit`/`CecileSkill` (4/7/8 moves: five elemental bolts, Small/Great/T
 ## Cast magic at the follower level (2026-12-28, owner: "on par with the gacha characters")
 - Cecile done: `vfx/client/follower/magic/PartyMagic.java` (textured MagicMesh layer, played with the baked files). Her solid files keep only the meteor stones. Preview without the game: `python -B tools/followers/film/film.py party_cecile_<move> out.mp4 solids=.../party_fx/<id>.fx.gz card=eclipse_queen ...`.
 - Cost: client only; follower layer caps (at most 2,600 textured faces for the first effect of a frame, 40 % detail after, 12 whole effects).
-- To do after the owner's yes: the same layer for Dogora, Krena, Keel, Sophie, Formar, Merle, Luke, Rosalina, Igunomas, Shia.
+- DONE (owner: "yes, do the other ten"): Dogora, Krena, Keel, Sophie, Formar, Merle, Luke, Rosalina, Igunomas, Shia, one `<Hero>Magic.java` each. Their baked files now keep only the solid things (`FLOWING_HEROES` / `Solid` in `tools/party/gen_fx.py`); the old flat light shapes come back by taking a hero out of `FLOWING_HEROES` and out of `PartyMagic.has`.
+- REPLACED: the flat solid-colour light of all eleven friends' effects; Shia's pyramid beast head (now a blocky head). KEPT: the solid weapons, rocks, golem parts, talismans, gears, music notes, paws. NEW: nothing gameplay. No new admin commands or rules (look only).
+- CHANGELOG text for main: "Allen's friends' skills have new magic: flowing, textured effects at the same level as the gacha followers."
+- Not seen in a real game yet unless the screenshot run of commit 3373371aa passed.
