@@ -44,7 +44,16 @@ public final class FollowerFx {
             + "ravenshot_unkindness_of_ravens:78 ravenshot_black_quill:32 ravenshot_thiefs_errand:46 ravenshot_one_feather_falls:54 ravenshot_dead_tree_roost:60 ravenshot_folded_cloak:30 ravenshot_shiny_thing:52 "
             + "granite_quarry_blow:36 granite_runaway_millstone:44 granite_keystone_drop:54 granite_purple_vein:44 granite_lions_greeting:50 granite_the_old_road:32 granite_lion_of_the_mountain:82 "
             + "fandance_opening_bow:32 fandance_borrowed_fan:40 fandance_peacocks_eyes:44 fandance_sash_draw:42 fandance_behind_the_fan:46 fandance_turn_on_one_foot:30 fandance_nine_fan_waltz:78 "
-            + "runebound_underline:34 runebound_ink_blot:52 runebound_bookmark:30 runebound_in_brackets:38 runebound_dust_jacket:50 runebound_pop_up_chapter:56 runebound_unwritten_page:82";
+            + "runebound_underline:34 runebound_ink_blot:52 runebound_bookmark:30 runebound_in_brackets:38 runebound_dust_jacket:50 runebound_pop_up_chapter:56 runebound_unwritten_page:82 "
+            + "ember_phoenix_dart:36 ember_crown_flare:44 ember_pyre_lance:46 ember_meteor_rain:70 ember_phoenix_dive:52 ember_flame_wall:62 ember_phoenix_tears:60 "
+            + "ember_inferno_chain:46 ember_phoenix_nova:66 ember_rebirth_flame:72 gleipnir_snap:48 gleipnir_lightning_maw:52 gleipnir_glacial_claw:38 gleipnir_aurora_howl:64 "
+            + "gleipnir_fang_storm:44 gleipnir_chain_lash:30 gleipnir_rending_pounce:32 gleipnir_frost_howl:50 gleipnir_storm_fang:40 gleipnir_gjallar_howl:54 gleipnir_iron_fang_bite:34 "
+            + "gleipnir_skolls_chase:34 gleipnir_ice_spear_rain:56 gleipnir_chain_web:58 gleipnir_chain_snap_nova:72 gleipnir_fenrir_unleashed:60 gleipnir_storm_and_blizzard:86 gleipnir_ragnarok_bolts:70 "
+            + "gleipnir_world_ending_howl:90 firstdawn_dewdrop_mending:48 firstdawn_sepal_shelter:56 firstdawn_ribbon_glide:36 firstdawn_glass_petal_fan:42 firstdawn_six_slow_feathers:58 firstdawn_lily_pad_path:56 "
+            + "firstdawn_rosy_horizon:50 firstdawn_undertow_of_roots:58 firstdawn_morning_bell:62 firstdawn_quiet_pond:74 firstdawn_the_hour_before_sunrise:100 firstdawn_one_petal_each:56 firstdawn_crown_of_cut_glass:48 "
+            + "firstdawn_wings_drawn_close:56 firstdawn_slow_sunrise:66 firstdawn_lantern_for_the_lost:60 firstdawn_season_of_falling_petals:70 firstdawn_stillness_of_the_pond:72 firstdawn_the_dawn_waits_for_you:72 firstdawn_nightfall_undone:72 "
+            + "firstdawn_arms_of_the_morning:78 piston_punch:36 steam_vent_burst:50 clock_face_ram:38 gear_barrage:46 overclock:62 titans_descent:84 "
+            + "winding_wall:76";
     public static final int MARKS = 4;
     private static final int BITS = 19, MASK = (1 << BITS) - 1;
 
