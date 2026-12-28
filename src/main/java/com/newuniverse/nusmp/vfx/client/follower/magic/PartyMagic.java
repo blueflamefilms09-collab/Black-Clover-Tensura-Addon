@@ -61,12 +61,12 @@ final class PartyMagic {
         if (scorch) { m.sign(CRACK, false, x, 0.06f, z, 0, 1, 0, r * 1.05f * open, x, alpha(NIGHT, 0.8f * smooth(left * 2))); m.sign(CRACK, true, x, 0.08f, z, 0, 1, 0, r * 1.05f * open, x, alpha(blend(hot, mid, age), smooth(left * 2))); }
         m.wave(x, 0.14f, z, 0, 1, 0, r * 1.35f, clamp(age * 1.6f), hot);
         m.wave(x, 0.5f, z, 0, 1, 0, r * 0.9f, clamp(age * 1.6f - 0.2f), mid);
-        m.light(x, r * 0.35f, z, r * 1.5f * left * left + 0.2f, hot, 0.85f * left);
-        m.sprite(SPARK, true, x, r * 0.3f, z, r * 2.1f * left * left * left, 0, alpha(WHITE, left));
+        m.light(x, r * 0.35f, z, r * 0.9f * left * left + 0.2f, mid, 0.5f * left);      // kept low: a bright flash here washed the fire out to white in the game
+        m.sprite(SPARK, true, x, r * 0.3f, z, r * 1.1f * left * left * left, 0, alpha(PALE, 0.7f * left));
         for (int i = 0, n = m.some(11, 6); i < n; i++) {                        // tongues of fire or light standing in it
             float a = i * 2.4f, d = r * 0.75f * (float) Math.sqrt(rnd(i, 71)) * open, h = r * (0.7f + 1.1f * rnd(i, 72)) * ease(age * 4) * left;
             if (h < 0.1f) continue;
-            for (int q = 0; q <= 4; q++) { float f = q / 4f; m.point(x + cos(a) * d + 0.15f * h * f * sin(age * 30 + i), 0.05f + h * f, z + sin(a) * d, r * 0.17f * (0.5f + 1.6f * f - 2f * f * f), alpha(f < 0.35f ? blend(WHITE, hot, f * 3) : blend(mid, dark, (f - 0.35f) * 1.6f), left * (1 - 0.6f * f))); }
+            for (int q = 0; q <= 4; q++) { float f = q / 4f; m.point(x + cos(a) * d + 0.15f * h * f * sin(age * 30 + i), 0.05f + h * f, z + sin(a) * d, r * 0.17f * (0.5f + 1.6f * f - 2f * f * f), alpha(f < 0.35f ? blend(hot, mid, f * 3) : blend(mid, dark, (f - 0.35f) * 1.6f), left * 0.85f * (1 - 0.6f * f))); }
             m.ribbon(FLAME, true, 0.8f, age * 3 + i * 0.37f);
         }
         for (int i = 0, n = m.some(9, 5); i < n; i++) {

@@ -261,3 +261,8 @@ NEW: `CecileKit`/`CecileSkill` (4/7/8 moves: five elemental bolts, Small/Great/T
 - NEW sounds: every party cast (`PartySounds`, vanilla sounds) and every summon idle / hurt / death / attack (`skill/rules/SummonVoices` -> the mod's mob voice sets; idle every ~16 s at most, volume 0.55, performers silent). `summonSounds=false` is silent. No new files in the jar.
 - Cost: one sound packet a cast; follower voices are vanilla mob sounds. Admin: `/skilltest`, spawn any summon.
 - Not built: Keel's staff model; the unapproved "30 % less damage, 30 % more healing" passive; Holy Wall is a shield on him, not a wall.
+
+## Cast magic at the follower level (2026-12-28, owner: "on par with the gacha characters")
+- Cecile done: `vfx/client/follower/magic/PartyMagic.java` (textured MagicMesh layer, played with the baked files). Her solid files keep only the meteor stones. Preview without the game: `python -B tools/followers/film/film.py party_cecile_<move> out.mp4 solids=.../party_fx/<id>.fx.gz card=eclipse_queen ...`.
+- Cost: client only; follower layer caps (at most 2,600 textured faces for the first effect of a frame, 40 % detail after, 12 whole effects).
+- To do after the owner's yes: the same layer for Dogora, Krena, Keel, Sophie, Formar, Merle, Luke, Rosalina, Igunomas, Shia.
