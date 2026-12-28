@@ -1,0 +1,21 @@
+# page part dur size len
+game_board zone 260 14 0
+monster_toy zone 40 3 7
+temple_shuffle zone 36 6 0
+temple_shuffle zone 18 1.8 8
+initiative zone 36 5 0
+initiative zone 32 1.8 8
+dm_verdict zone 36 6 0
+dm_verdict zone 26 2.0 9
+trap_squares zone 34 4 0
+trap_squares zone 30 2.6 8
+health_potion zone 40 6 0
+warp_tile cast 22 1.0 8
+button_mash cast 16 1.2 14
+button_mash burst 18 1.6 9
+skip_turn cast 60 1.0 9
+fog_of_war zone 50 6 0
+combo_chain cast 26 1.0 9
+loot_drop zone 36 4 0
+boss_arena zone 104 6 11
+random_encounter zone 40 6 11

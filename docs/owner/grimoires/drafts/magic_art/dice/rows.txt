@@ -1,0 +1,15 @@
+elemental_dice DICE_D6=cast MAGIC_CIRCLE_EXPLOSION=burst
+fate_die DICE_D20=cast:30 MAGIC_CIRCLE_EXPLOSION=burst LIGHT_FLARE=burst
+gamblers_fallacy DICE_D20=cast:30 MAGIC_CIRCLE_EXPLOSION=burst LIGHT_FLARE=burst
+loaded_dice DICE_D20=hide +zone*2.5:60
+snake_eyes DICE_D6=cast DICE_FX1=burst
+pip_toss DICE_D6=cast MAGIC_CIRCLE_EXPLOSION=burst
+lucky_seven DICE_FX2=zone*1.5
+dice_cup_shake DICE_FX3=cast:24
+critical_roll DICE_FX2=cast MAGIC_CIRCLE_EXPLOSION=burst
+double_or_nothing DICE_FX3=burst:36
+bowling_roll DICE_D6=cast:28
+snare_roll DICE_D20=cast
+reroll DICE_FX1=burst:34
+craps_table DICE_FX2=zone*3:80!
+rain_of_dice DICE_D6=cast:22 MAGIC_CIRCLE_EXPLOSION=burst

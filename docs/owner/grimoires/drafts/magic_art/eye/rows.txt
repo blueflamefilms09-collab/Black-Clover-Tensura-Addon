@@ -1,0 +1,16 @@
+eye_strike EYE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+piercing_glance EYE_FX1=cast:12 EYE_FX3=burst:24
+seeker_eyes EYE_FX1=cast:20! MAGIC_CIRCLE_EXPLOSION=burst*3
+mark_of_sight EYE_FX1=cast:16 EYE_FX3=burst:48
+blinding_flash EYE_FX3=cast EYE_FX1=hide
+evil_eye EYE_FX1=cast:30 EYE_FX3=burst:36
+keen_sight EYE_FX3=burst
+iris_ward EYE_FX2=zone EYE_FX3=burst*2
+sight_step EYE_FX1=cast:22 EYE_FX3=burst:24
+field_of_eyes EYE_FX2=zone
+reflect_iris EYE_FX2=zone MIRROR_PANE=cast EYE_FX1=cast:14 EYE_FX3=burst
+all_seeing_eye EYE_FX3=burst:40 EYE_FX2=zone:60
+hypnotic_gaze EYE_FX2=cast
+dazzle_sweep EYE_FX1=cast:22
+silencing_gaze EYE_FX1=cast:26
+watchful_circle EYE_FX2=zone*3:80!

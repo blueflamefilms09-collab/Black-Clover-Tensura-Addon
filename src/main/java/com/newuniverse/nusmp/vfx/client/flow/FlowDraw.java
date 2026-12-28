@@ -164,6 +164,8 @@ public final class FlowDraw {
             AT.set(x, y, z, 0, -sz * y, sz * x - sx * z, sx * y, 0, sx, 0, sz, 0, (float) (a.x - cam.x), (float) (a.y - cam.y), (float) (a.z - cam.z), 1);
         } else {
             double y = other && id / 3 == FlowTrios.KEY ? Math.max(a.y, floor(ctx, a, 99) + 0.5 * KeyFlow.high(inst.payload.power())) : id % 3 != FlowTrios.ZONE ? worn ? a.y + 1 : a.y : worn ? Math.min(a.y, b.y) : floor(ctx, b.y < a.y ? b : a, 0);      // a bolt may open an area at the height of a chest: it stands on the ground under it
+            Entity on = art && worn && id % 3 == FlowTrios.BURST ? ctx.level.getEntity(inst.payload.followEntity()) : null;
+            if (on != null) y = on.getPosition(ctx.partialTick).y + 1;                            // a drawing on a body: always one block over the feet, from wherever it was sent
             AT.translation((float) (a.x - cam.x), (float) (y - cam.y), (float) (a.z - cam.z));
         }
         if (art && (com.newuniverse.nusmp.vfx.SpellLooks.part(inst.payload.seed()) & com.newuniverse.nusmp.vfx.SpellLooks.FRONT) != 0) turn = com.newuniverse.nusmp.vfx.SpellLooks.turn(inst.payload.seed());
@@ -182,7 +184,7 @@ public final class FlowDraw {
             else if (worn && id / 3 < FlowTrios.SPELLS) AT.rotateY(t * 0.03f);
             else if (id / 3 == FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.GODS_GAME && ctx.level.getEntity(inst.payload.followEntity()) instanceof net.minecraft.world.entity.LivingEntity god)
                 AT.rotateY(-god.yBodyRot * ((float) Math.PI / 180));                       // the painted god floats ahead of him, to the side
-            else if (!ctx.level.getBlockState(BlockPos.containing(a.x, a.y - 0.3, a.z)).isAir()) AT.translate(0, art ? 1 : 0.45f * Math.min(size, 2.5f), 0);      // sent from the ground: not half under it
+            else if (!(art && worn) && !ctx.level.getBlockState(BlockPos.containing(a.x, a.y - 0.3, a.z)).isAir()) AT.translate(0, art ? 1 : 0.45f * Math.min(size, 2.5f), 0);      // sent from the ground: not half under it
         }
         int nth = puff ? 9 : nth(TRIOS + id);
         double far = Math.min(a.distanceTo(cam), b.distanceTo(cam)) - 3 * size;
