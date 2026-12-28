@@ -176,6 +176,7 @@ public final class BlackCatClient {
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, float swing, float swingAmount, float partial, float age, float yaw, float pitch) {
             Integer step = STEPS.get(p.getUUID());
+            if (step != null) { pose.pushPose(); getParentModel().body.translateAndRotate(pose); com.newuniverse.nusmp.vfx.client.flow.ThunderFlow.body(p, pose); pose.popPose(); }      // the tails of Storm Charge hang on it
             if (step == null || p.isInvisible() || !shown() || Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(p.position()) > 64 * 64) return;
             Parts parts = parts(step);
             if (parts.head() == null) return;

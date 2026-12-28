@@ -65,7 +65,7 @@ public final class BlackCat {
 
     /** The screenshot run ({@code client/debug/ClientShot}): what {@code /blackcat ready} does. */
     /** For the CI recorder: the awakening of the clip before is over. */
-    public static void calmForShot(ServerPlayer p) { if (BlackCatAwakening.active(p)) BlackCatAwakening.end(p, false); }
+    public static void calmForShot(ServerPlayer p) { if (BlackCatAwakening.active(p)) BlackCatAwakening.end(p, false); BlackCatArts.calm(p); }
     public static void readyForShot(ServerPlayer p) { BlackCatAwakening.ready(p); BlackCatArts.ready(p); }
 
     /** True when the server forbids this player a grimoire (asked by {@code GrimoireAcceptance}). */

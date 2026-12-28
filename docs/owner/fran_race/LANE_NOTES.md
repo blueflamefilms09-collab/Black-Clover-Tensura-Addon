@@ -206,3 +206,14 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Cost, worst case:** one running effect for each cat (a new hit ends the last one). At most 672 faces in the 12 ticks after a hit, 464 while it stays; the first two of a frame in full, the next four with half the detail, the rest a fifth (planned 2,800, then 2,000 vertices). At most one short block look a frame for each drawn mark. One packet a hit as before; the hit that changes prey now sends one tiny packet (it sent none), so never more than one a hit.
 - **Admin:** no new command: `/blackcat race <player> 3` gives the rank, then hit one foe six times.
 - **Not done:** no sound of its own; two real players untested.
+
+## Storm Charge in its new look
+Approved from `docs/owner/fran_race/storm_film.mp4` ("Build this Storm Charge").
+
+**NEW:** every charge is one more tail of black lightning. Two bolts climb from her feet, the tail shoots out behind her. The tails hang on her body as it is drawn, so they go with a sneak, a swim and a glide; they stream back while she runs and fan out when she stands. In her own view their tips stand at the lower left edge, inside whatever field of view is set. The next hit lets them go: one after the other they lash over her shoulders into the foe.
+**REPLACED:** only the look (the blocks of thunder round the hips).
+**KEPT:** rules, numbers and texts (a charge every 10 blocks sprinted, up to 3, 6 lightning damage each, gone 15 seconds after she stops); the panther that jumps to other foes; the older look with the client setting `visual.flowingMagic` off.
+**To know:** a new tail shows the moment it is earned, not at the next full second. Nobody sees the tails of a cat that is invisible or in Shadow Prowl.
+**Cost:** still one small packet a second to players nearby, one more per charge earned and one per hit that lets them go. No entities, no world scans. Per frame at most 121 faces with one tail, 271 with three, 721 with nine (the most the setting allows); the hit 177 / 529 / 1060 for less than a second; far away or in a crowd about 190 / 310 with three.
+**Admin:** nothing new: `/blackcat race <player> 4`, `/blackcat ready <player>` fills the charges.
+**Not done:** no sound of its own for the lash; two real players at once are untested.
