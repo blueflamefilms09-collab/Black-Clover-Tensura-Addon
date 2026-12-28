@@ -27,7 +27,7 @@ def build(s):
     # ---- half a sun
     for k in range(9):
         a = -80 + k * 20; w = 8 * math.tan(math.radians(10)) + .2; B("backdrop", (-w, -8.6, -.45), (w, -7.4, .45), "gold", (("z", a),), (0, 0, 0))
-        q = math.radians(a); P("backdrop", (math.sin(q) * 8.2, -math.cos(q) * 8.2, 0), 7.6 if k % 2 == 0 else 4.4, 1.9 if k % 2 == 0 else 1.4, a, ("gold", "gore", "gore") if k % 2 == 0 else ("gold", "gold"), bend=0, n=3)
+        q = math.radians(a); P("backdrop", (math.sin(q) * 8.2, -math.cos(q) * 8.2, 0), 7.6 if k % 2 == 0 else 4.4, 1.9 if k % 2 == 0 else 1.4, a, ("gold", "crim", "crim") if k % 2 == 0 else ("gold", "gold"), bend=0, n=3)
     s.pieces["backdrop"] = [(g, [(x, y - 1.5, z, *v) for x, y, z, *v in q]) for g, q in s.pieces["backdrop"]]
     # ---- the sleeves of the coat, plated gauntlets
     B("pauldron_l", (-1.5, -3.4, -3), (4.3, -1.6, 3), "jet", (("z", 7),), trim="silver"); B("pauldron_l", (.4, -1.8, -2.9), (4.5, 1.6, 2.9), "jet", (("z", 10),), trim="crim")
