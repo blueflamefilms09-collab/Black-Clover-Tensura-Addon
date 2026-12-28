@@ -379,4 +379,4 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - The black is a step lighter in the skin than it looks in a render: the game draws it darker, and at dusk the plates ran together. The Djinns of fur, bark and bone (Barbatos, Belial, Marchosias, Camio, ...) have only a little gold.
 - **Seen in the real game** (one player, software renderer, by day): all 36 in the Half Equip and the Full Equip, front, back and from the own eyes (`docs/previews/djinn_armour/dark_armour_game_1..3.jpg`). Not seen: several players, the Dark Djinns' flight, putting on and taking off, a real graphics card.
 - The sparks a Dark Djinn's hand gave off piled up on the chest and hid the armour: gone for all 36 dark sets, as they already were for 23 light ones (`DjinnEngine.trail`). The other 13 light sets still have them.
-- Not merged: waits for the owner's yes.
+- Approved by the owner for the merge on 2026-12-28 ("Merge the dark armour").
