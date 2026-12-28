@@ -669,7 +669,7 @@ def murmur(w):                                                                  
         for s in (-1, 1): w.gem((s * 1.3, 44, g * 2.75), .95, li, (s * .25, 0, g))
         w.tube("nose", [(0, 42.9, g * 3.2), (0, 41.9, g * 3.0)], [.12, .4], ir, 4, True, sub=1); w.tube("teeth", [(-1.3, 40.8, g * 2.1), (0, 40.7, g * 2.7), (1.3, 40.8, g * 2.1)], .4, ir, 4, True, sub=1)
     w.collar(46.0, 1.4, 3.6, br)
-    for k in range(6): a = k * 1.0472 + .52; w.tube("crown", [(math.cos(a) * 3.2, 46.8, math.sin(a) * 3.2), (math.cos(a) * 4.0, 51.6, math.sin(a) * 4.0)], [.85, .05], br, 4, sub=1); w.mote((math.cos(a) * 3.8, 46.8, math.sin(a) * 3.8), .45, li, 1.2)
+    for k in range(6): a = k * 1.0472 + .52; w.tube("crown", [(math.cos(a) * 3.2, 46.8, math.sin(a) * 3.2), (math.cos(a) * 4.0, 51.6, math.sin(a) * 4.0)], [.85, .05], br, 4, sub=1); k % 2 or w.mote((math.cos(a) * 3.8, 46.8, math.sin(a) * 3.8), .45, li, 1.2)
     w.part("butt"); w.turned([(1.2, -9.8), (2.2, -11), (2.0, -12.8), (.5, -14)], bn, 7)
     lt = glow((190, 90, 255), (222, 150, 255), .8); w.orbit("orb_souls", (0, 20, 0), (.14, 1, 0), 2.2)       # the souls he calls circle the drum, their tails behind them
     for k in range(4):
