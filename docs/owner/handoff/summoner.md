@@ -254,4 +254,4 @@ NEW: `CecileKit`/`CecileSkill` (4/7/8 moves: five elemental bolts, Small/Great/T
 - Fixed on the way: thrown and single-foe effects stay on the foe even when the cast kills it.
 - Cost: one packet a cast, at most 512 faces, follower layer caps (12 whole effects a frame).
 - Not tested in game: Krena's Mount Dragon / Rider Dive (need a dragon); movement, sound, multiplayer. Great Meteor falls from above the test frame.
-- Open: a level dash still lifts the player to eye height (old shared dash code). Server test `selftest-avatarpath.free` (avatar companion, not this lane) fails at random.
+- Fixed 2026-12-28: a level dash no longer lifts the player (`skill/rules/DashRules`). Open: Server test `selftest-avatarpath.free` (avatar companion, not this lane) fails at random.
