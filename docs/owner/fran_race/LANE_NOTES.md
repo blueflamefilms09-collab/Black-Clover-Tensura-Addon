@@ -217,3 +217,14 @@ Approved from `docs/owner/fran_race/storm_film.mp4` ("Build this Storm Charge").
 **Cost:** still one small packet a second to players nearby, one more per charge earned and one per hit that lets them go. No entities, no world scans. Per frame at most 121 faces with one tail, 271 with three, 721 with nine (the most the setting allows); the hit 177 / 529 / 1060 for less than a second; far away or in a crowd about 190 / 310 with three.
 **Admin:** nothing new: `/blackcat race <player> 4`, `/blackcat ready <player>` fills the charges.
 **Not done:** no sound of its own for the lash; two real players at once are untested.
+
+## Celestial Roar in its new look: PREVIEW only, not in the mod
+
+Film: `docs/owner/fran_race/roar_film.mp4` (drawn outside the game). Draft: `tools/fran_race/roar_draft/CelestialRoar.java`.
+
+- She calls, black lightning runs up, and stars light up one after the other: lightning joins them into the head of a tiger with the night in it. The eyes open, then the jaws (tick 11).
+- The voice rolls over the ground as far as the skill reaches (8 blocks). To every foe a star flies out of the head and closes a chain of five stars round it, tied to the ground. One star goes out each second, the last when the 5 seconds are over.
+- The head turns to whoever is watching (each player sees it look at them). In her own eyes it stands in front of her instead of over her.
+- Cost: no entity. Most faces at once 1983 with four foes (head and voice about 1000 to 1500, each chain up to about 110). The budget for many foes and far players is set when it is built in.
+- Rules, numbers and texts stay as they are. The slow and weakness start on the press, the star arrives about 0.7 s later.
+- Not done: nothing is in the mod, no sound of its own.
