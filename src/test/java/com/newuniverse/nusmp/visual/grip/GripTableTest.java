@@ -68,7 +68,10 @@ class GripTableTest {
         return id;
     }
 
+    private static List<Mesh> read;                                                // the files are read once: sixty weapons ask for them one after the other
+
     static List<Mesh> meshes() throws IOException {
+        if (read != null) return read;
         List<Mesh> out = new ArrayList<>();
         for (String[] d : DIRS) {
             Path dir = RES.resolve(d[0]);
@@ -83,7 +86,7 @@ class GripTableTest {
                 out.add(vu ? readVu(d[1] + file.substring(0, file.length() - 4), idOf(file), p) : readOld(d[1] + file.substring(0, file.length() - 4), idOf(file), p));
             }
         }
-        return out;
+        return read = List.copyOf(out);
     }
 
     static Mesh readOld(String key, String id, Path p) throws IOException {

@@ -40,7 +40,7 @@ import org.joml.Vector3f;
  *   <li><b>Dark Djinn</b> (flag bit 3 of the synced state): the same Djinn in black metal and gold, a halo of thorns, an eye crest on the brow whose pupil
  *       keeps the Djinn's colour, black rukh feathers on the wings, black veins on the skin, a dark red-violet aura and black rukh streaming off the wings.</li>
  * </ul>
- * A Djinn with the remade armour assembles and leaves in its own way ({@link DjinnAct}). Each Djinn is drawn from ONE set of meshes ({@link DjinnMeshes#setOf}): its own look, else (the Dark Djinn first) the shared rig it had first. Pieces
+ * A Djinn with the remade armour assembles and leaves in its own way ({@link DjinnAct}); the custom Djinns are called up with a move of their own ({@link DjinnMove}). Each Djinn is drawn from ONE set of meshes ({@link DjinnMeshes#setOf}): its own look, else (the Dark Djinn first) the shared rig it had first. Pieces
  * assemble over about twenty ticks (each flies in from its own side and fades up) and shatter out when the phase ends. Drawing costs nothing but the
  * vertex writes (no allocation per frame), and a player more than 48 blocks away is skipped, one more than 24 away loses the small details.
  */
@@ -90,6 +90,8 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
     }
 
     private static int hideMask;
+    /** The move the wearer being drawn is in the middle of, else null. */
+    private static DjinnMove move;
 
     /** Wearers one frame draws in full besides the player's own body (half as many at a low effect quality); the rest get the light version of their pieces, as everyone beyond {@link #DETAIL2} does. */
     // shortcut: first come, first served, not the nearest first; sort by distance if a crowd ever shows the light version close by
@@ -122,6 +124,8 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
         boolean realWeapon = p.getMainHandItem().getItem() instanceof com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponItem;
         float a = assembled(s, 3, 8, now);
         DjinnAct act = DjinnAct.of(s);
+        move = act == null && hideMask == 0 && p instanceof AbstractClientPlayer ? DjinnMove.playing(p, s, partial) : null;
+        if (move != null && s.phase() >= 3) a = DjinnMove.lit();
         boolean weaponLeaves = false;                                       // the act shows the dismissed weapon in the hand itself (DjinnActClient)
         if (act != null) {
             DjinnAct.Clock c = DjinnAct.CLOCK.set(s, gt, partial);
@@ -136,7 +140,7 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
             Piece gauM = mainRight ? Piece.GAUNTLET_R : Piece.GAUNTLET_L, gauO = mainRight ? Piece.GAUNTLET_L : Piece.GAUNTLET_R;
             ModelPart armM = mainRight ? m.rightArm : m.leftArm, armO = mainRight ? m.leftArm : m.rightArm;
 
-            boolean yieldFist = realWeapon && DjinnFirstPerson.GAUNTLET_YIELDS_TO_WEAPON;
+            boolean yieldFist = realWeapon && DjinnFirstPerson.GAUNTLET_YIELDS_TO_WEAPON && !DjinnFirstPerson.closesRound(p.getMainHandItem());
             // ---- head
             if (detail) part(pose, buffers, m.head, d, dark, Piece.CREST, s, 2, 0, 0f, -8f, -8f, light, now, glow);
             if (detail && DjinnLook.drawsEye(dark)) part(pose, buffers, m.head, d, dark, Piece.EYE, s, 2, 1, 0f, -8f, -10f, light, now, glow);
@@ -168,6 +172,13 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
                 halo(pose, buffers, m, d, dark, st, a, light, now, glow);
                 backdrop(pose, buffers, m, d, dark, st, a, light, now, glow);
             }
+        }
+        if (move != null && detail && !DjinnDraw.far) {
+            pose.pushPose();
+            pose.scale(1f / 16f, 1f / 16f, 1f / 16f);
+            DjinnMove.upright(pose);
+            move.element(pose, buffers, false);
+            pose.popPose();
         }
         // ---- the weapon in hand (1.34.0: when the real temporary Djinn weapon is in the main hand it is drawn by WeaponRenderer, so the layer's own piece is skipped: no duplicate)
         if (realWeapon || weaponLeaves) { /* the item in the hand is the Djinn's weapon */ }
@@ -223,6 +234,10 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
     /** One piece on one model part, forged in from the direction (dx, dy, dz) in model pixels. */
     private static void part(PoseStack pose, MultiBufferSource buffers, ModelPart anchor, Djinn d, boolean dark, Piece piece, Snap s, int minPhase, int delay, float dx, float dy, float dz,
                       int light, float now, float glow) {
+        if (move != null && s.phase() >= minPhase && s.prev() < minPhase) {
+            move.plate(pose, buffers, anchor, d, piece, minPhase - 2, light, glow);
+            return;
+        }
         float a = assembled(s, minPhase, delay, now);
         if (a == 0f) return;
         boolean hid = (hideMask & (1 << piece.ordinal())) != 0;
@@ -312,15 +327,16 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
             float wave = Mth.sin(now * 0.14f - i * 0.8f) * (9f + 14f * run) * wv;
             pose.mulPose(Axis.YP.rotationDegrees(wave));
             pose.mulPose(Axis.XP.rotationDegrees(4f + Mth.cos(now * 0.1f - i * 0.6f) * 3f));
-            float sc = 1f - i * 0.1f;
+            float sc = 1f - i * 0.1f, out = move == null ? 1f : DjinnMove.tail(i);
             pose.pushPose();
-            pose.scale(sc, sc, sc);
-            DjinnDraw.piece(pose, buffers, d, Piece.TAIL_SEG, dark, light, alpha, glow);
+            pose.scale(sc * out, sc * out, sc * out);
+            if (out > 0.01f) DjinnDraw.piece(pose, buffers, d, Piece.TAIL_SEG, dark, light, alpha, glow);
             pose.popPose();
             pose.translate(0f, 0f, 6f * sc);
         }
-        pose.scale(0.55f, 0.55f, 0.55f);
-        DjinnDraw.piece(pose, buffers, d, Piece.TAIL_TIP, dark, light, alpha, glow);
+        float tip = 0.55f * (move == null ? 1f : DjinnMove.tail(n));
+        pose.scale(tip, tip, tip);
+        if (tip > 0.01f) DjinnDraw.piece(pose, buffers, d, Piece.TAIL_TIP, dark, light, alpha, glow);
         pose.popPose();
     }
 

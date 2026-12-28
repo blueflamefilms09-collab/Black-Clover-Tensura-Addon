@@ -19,3 +19,12 @@ if "marchosias" in ids:                                                         
     if d["thirdperson_righthand"]["rotation"][2] == 55:
         assert t.count("-55") == 1 and __import__("re").sub("-55", "", t).count("55") == 1
         open(p, "w").write(t.replace("-55", "@").replace("55", "135").replace("@", "-135"))
+from weapon_eyes import CUSTOM, fit                                              # the custom Djinns' hold in the own view (needs bpy: run with Blender's python); the anime ones keep theirs
+import json
+for i in ids:
+    if i not in CUSTOM: continue
+    p, w = os.path.join(A, "models", "item", f"djinn_weapon_{i}.json"), os.path.join(A, "weapon_meshes", f"djinn_weapon_{i}.txt"); m = json.load(open(p)); head, (rx, ry, rz), k, y, _, _ = fit(w, i)
+    for side, r in (("right", (rx, ry, rz)), ("left", (rx, ry + 180, -rz))):       # the left hand mirrors it: the blade is alike on both flat sides
+        m["display"][f"firstperson_{side}hand"] = {"rotation": list(r), "translation": [1.13, 3.2, 1.13], "scale": [round(k, 3)] * 3}
+    m["nusmp_djinn_weapon"]["first_person_scale"] = round(k, 3); json.dump(m, open(p, "w"), indent=2); open(p, "a").write("\n")
+    t = open(w).read().split("\n"); n = next(j for j, ln in enumerate(t) if ln.startswith("gripxyz")); t.insert(n + 1, "fpgrip %g %g %g" % (head["gripxyz"][0], round(y, 2), head["gripxyz"][2])); open(w, "w").write("\n".join(t))

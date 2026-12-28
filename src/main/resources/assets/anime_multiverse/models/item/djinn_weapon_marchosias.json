@@ -41,36 +41,36 @@
     },
     "firstperson_righthand": {
       "rotation": [
-        0,
-        -90,
-        25
+        124.7,
+        25.4,
+        -148.7
       ],
       "translation": [
         1.13,
-        3.52,
-        1.25
+        3.2,
+        1.13
       ],
       "scale": [
-        0.487,
-        0.487,
-        0.487
+        0.62,
+        0.62,
+        0.62
       ]
     },
     "firstperson_lefthand": {
       "rotation": [
-        0,
-        90,
-        -25
+        124.7,
+        205.4,
+        148.7
       ],
       "translation": [
         1.13,
-        3.52,
-        1.25
+        3.2,
+        1.13
       ],
       "scale": [
-        0.487,
-        0.487,
-        0.487
+        0.62,
+        0.62,
+        0.62
       ]
     },
     "ground": {
@@ -145,7 +145,7 @@
   "nusmp_display_preset": "manual",
   "nusmp_djinn_weapon": {
     "length_blocks": 1.7,
-    "first_person_scale": 0.487,
+    "first_person_scale": 0.62,
     "tip_in_view": true
   }
 }

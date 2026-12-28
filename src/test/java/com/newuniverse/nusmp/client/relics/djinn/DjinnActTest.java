@@ -127,7 +127,9 @@ class DjinnActTest {
     @Test
     void theSecondLookFitsTheActsAndHasALightVersion() throws Exception {
         for (Djinn d : new Djinn[]{Djinn.BAAL, Djinn.AMON, Djinn.FOCALOR, Djinn.ZAGAN, Djinn.ZEPAR, Djinn.VALEFOR, Djinn.VEPAR, Djinn.CROCELL, Djinn.FURFUR,
-                Djinn.VINEA, Djinn.PAIMON, Djinn.AGARES, Djinn.VASSAGO, Djinn.BARBATOS, Djinn.GUSION, Djinn.DANTALION, Djinn.ALLOCES, Djinn.GLASYA_LABOLAS, Djinn.BELIAL}) {
+                Djinn.VINEA, Djinn.PAIMON, Djinn.AGARES, Djinn.VASSAGO, Djinn.BARBATOS, Djinn.GUSION, Djinn.DANTALION, Djinn.ALLOCES, Djinn.GLASYA_LABOLAS, Djinn.BELIAL,
+                Djinn.MARCHOSIAS, Djinn.SITRI, Djinn.BIFRON, Djinn.BAEL, Djinn.SHAX, Djinn.BUER, Djinn.ANDREALPHUS, Djinn.KIMARIS, Djinn.AMDUSIAS, Djinn.DECARABIA, Djinn.SEERE, Djinn.ANDROMALIUS, Djinn.HAAGENTI,
+                Djinn.FURCAS, Djinn.BALAM, Djinn.CAMIO, Djinn.MURMUR}) {
             boolean calm = !Files.exists(ASSETS.resolve("djinn/n_" + d.id()));         // no blocky set before it
             int near = 0, far = 0;
             for (Piece p : Piece.values()) {

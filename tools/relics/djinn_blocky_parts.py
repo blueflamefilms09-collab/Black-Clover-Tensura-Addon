@@ -85,3 +85,35 @@ def shoulder(B, mat, trim, n=3, spread=1.0):
 def feathers(s, piece, plume, mats, angs, lens, w, at=lambda k: (0, 0, 0), **kw):
     """A row of feathers, each a little further back than the one before."""
     for k, (a, ln) in enumerate(zip(angs, lens)): x, y, z = at(k); plume(s, piece, (x, y, z + (k % 2) * .3), ln, w, a, mats, **kw)
+
+
+def pair(B):
+    """A box on both sides of the body: written for the left (+x), its turns about y and z mirrored on the right."""
+    def both(piece, a, b, mat, r=(), pivot=None, **kw):
+        for x in (1, -1):
+            lo, hi = sorted((x * a[0], x * b[0]))
+            B(piece, (lo, a[1], a[2]), (hi, b[1], b[2]), mat, tuple((ax, d if ax == "x" else x * d) for ax, d in r), pivot and (x * pivot[0], *pivot[1:]), **kw)
+    return both
+
+
+def rows(B, piece, ys, mats, lip=.3, trims=None, x=(-1.15, 3.15), z=2.15, h=1.8):
+    """Rows of a limb from the top down (arm by default; a leg: x=(-2.15, 2.15))."""
+    for k, y in enumerate(ys): ring(B, piece, *x, -z, z, y, h, mats[k % len(mats)], lip, trims[k % len(trims)] if trims else None)
+
+
+def cape(B, mat, lining, hem, ln=20, wide=7.0, n=5, top=.2, tilt=7, z=3.2, ragged=0):
+    """A cloak from the shoulders down in n folds, lined, with a hem."""
+    for k in range(n):
+        x = (k - (n - 1) / 2) * 2 * wide / n; l = ln - abs(x) * .28 - ragged * (k * 5 % 3); zz = z + (k % 2) * .4; w = wide / n + .25; r, at = (("x", tilt), ("z", -x * 1.6)), (x, 0, z)
+        B("chest", (x - w, top, zz), (x + w, l, zz + .45), mat, r, at, trim=hem); B("chest", (x - w + .1, top, zz - .3), (x + w - .1, l - .5, zz), lining, r, at)
+
+
+def grip(B, y, n, a, b, w=.95, step=1.8):
+    """A wrapped handle from y down, n turns."""
+    for k in range(n): B("weapon", (-w, y + k * step, -w), (w, y + step * .8 + k * step, w), a); B("weapon", (-w - .15, y + step * .76 + k * step, -w - .15), (w + .15, y + step + .02 + k * step, w + .15), b)
+
+
+def shaft(B, y0, y1, a, b, n=7, w=.75):
+    """A long shaft in n lengths with a band between them."""
+    h = (y1 - y0) / n
+    for k in range(n): B("weapon", (-w, y0 + k * h, -w), (w, y0 + (k + 1) * h, w), a[k % len(a)] if isinstance(a, tuple) else a); B("weapon", (-w - .22, y0 + (k + 1) * h - .6, -w - .22), (w + .22, y0 + (k + 1) * h + .1, w + .22), b)

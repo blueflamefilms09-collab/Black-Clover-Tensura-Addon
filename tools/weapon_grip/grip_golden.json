@@ -1089,7 +1089,7 @@
  },
  "djinn_weapon_amdusias": {
   "class": "rapier",
-  "fraction": 0.11,
+  "fraction": 0.225,
   "source": "gripxyz",
   "x": 0.0,
   "y": -4.8,
@@ -1121,7 +1121,7 @@
  },
  "djinn_weapon_andrealphus": {
   "class": "spear",
-  "fraction": 0.248,
+  "fraction": 0.251,
   "source": "gripxyz",
   "x": 0.0,
   "y": 4.0,
@@ -1137,7 +1137,7 @@
  },
  "djinn_weapon_andromalius": {
   "class": "spear",
-  "fraction": 0.329,
+  "fraction": 0.298,
   "source": "gripxyz",
   "x": 0.0,
   "y": 9.0,
@@ -1169,7 +1169,7 @@
  },
  "djinn_weapon_bael": {
   "class": "greatsword",
-  "fraction": 0.109,
+  "fraction": 0.149,
   "source": "gripxyz",
   "x": 0.0,
   "y": -5.0,
@@ -1185,7 +1185,7 @@
  },
  "djinn_weapon_balam": {
   "class": "trident",
-  "fraction": 0.33,
+  "fraction": 0.337,
   "source": "gripxyz",
   "x": 0.0,
   "y": 10.6,
@@ -1241,7 +1241,7 @@
  },
  "djinn_weapon_bifron": {
   "class": "glaive",
-  "fraction": 0.43,
+  "fraction": 0.441,
   "source": "gripxyz",
   "x": 0.0,
   "y": 4.0,
@@ -1257,7 +1257,7 @@
  },
  "djinn_weapon_buer": {
   "class": "staff",
-  "fraction": 0.388,
+  "fraction": 0.378,
   "source": "gripxyz",
   "x": 0.0,
   "y": 11.2,
@@ -1273,7 +1273,7 @@
  },
  "djinn_weapon_camio": {
   "class": "staff",
-  "fraction": 0.4,
+  "fraction": 0.37,
   "source": "gripxyz",
   "x": 0.0,
   "y": 11.8,
@@ -1321,7 +1321,7 @@
  },
  "djinn_weapon_decarabia": {
   "class": "handitem",
-  "fraction": 0.136,
+  "fraction": 0.185,
   "source": "gripxyz",
   "x": 0.0,
   "y": -4.5,
@@ -1353,7 +1353,7 @@
  },
  "djinn_weapon_furcas": {
   "class": "glaive",
-  "fraction": 0.33,
+  "fraction": 0.326,
   "source": "gripxyz",
   "x": 0.0,
   "y": 6.5,
@@ -1417,7 +1417,7 @@
  },
  "djinn_weapon_haagenti": {
   "class": "cleaver",
-  "fraction": 0.155,
+  "fraction": 0.163,
   "source": "gripxyz",
   "x": 0.0,
   "y": -9.0,
@@ -1433,7 +1433,7 @@
  },
  "djinn_weapon_kimaris": {
   "class": "spear",
-  "fraction": 0.25,
+  "fraction": 0.238,
   "source": "gripxyz",
   "x": 0.0,
   "y": 3.0,
@@ -1465,7 +1465,7 @@
  },
  "djinn_weapon_murmur": {
   "class": "mace",
-  "fraction": 0.25,
+  "fraction": 0.247,
   "source": "gripxyz",
   "x": 0.0,
   "y": 2.2,
@@ -1497,7 +1497,7 @@
  },
  "djinn_weapon_seere": {
   "class": "sabre",
-  "fraction": 0.106,
+  "fraction": 0.182,
   "source": "gripxyz",
   "x": 0.0,
   "y": -22.0,
@@ -1513,7 +1513,7 @@
  },
  "djinn_weapon_shax": {
   "class": "handitem",
-  "fraction": 0.154,
+  "fraction": 0.234,
   "source": "gripxyz",
   "x": 0.0,
   "y": -17.0,

@@ -17,7 +17,7 @@ public final class DjinnLookConfig {
         b.push("djinnLook");
         CLASSIC = b.comment("true: the Djinn designs that the design audit reworked (the Lesser Summon busts, the tiny Vepar and Barbatos) are drawn as they were before. Applied when the game starts.")
                 .define("djinnLookClassic", false);
-        BLOCKY_ARMOUR = b.comment("true: the second look of the Djinn Equips (Baal, Amon, Focalor, Zagan, Zepar, Valefor, Vepar, Crocell, Furfur, Vinea, Paimon, Agares, Vassago, Barbatos, Gusion, Dantalion, Alloces, Glasya-Labolas, Belial) are drawn as the armour they had before. Applied when the game starts.")
+        BLOCKY_ARMOUR = b.comment("true: every Djinn Equip is drawn as the armour it had before its second look. Applied when the game starts.")
                 .define("djinnBlockyArmour", false);
         b.pop();
         SPEC = b.build();

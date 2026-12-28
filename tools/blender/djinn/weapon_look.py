@@ -53,7 +53,7 @@ def box(b, mat):
     return s.quad_object("box", [P(0,0,0, 1,0,0, 1,1,0, 0,1,0), P(1,0,1, 0,0,1, 0,1,1, 1,1,1), P(0,0,1, 0,0,0, 0,1,0, 0,1,1), P(1,0,0, 1,0,1, 1,1,1, 1,1,0), P(0,0,1, 1,0,1, 1,0,0, 0,0,0), P(0,1,0, 1,1,0, 1,1,1, 0,1,1)], mat)
 
 
-for i in ids:
+for i in ids if __name__ == "__main__" else ():
     head, lay = quads(i)
     # ---- the weapon alone, from its flat side
     sc = s.reset(560, 1150); sc.eevee.taa_render_samples = 12
