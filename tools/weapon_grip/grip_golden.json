@@ -369,10 +369,10 @@
  },
  "black_sword_greed_staff": {
   "class": "staff",
-  "fraction": 0.309,
+  "fraction": 0.293,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 77.296,
+  "y": 68.285,
   "z": 0.0
  },
  "blackrazor": {
@@ -537,10 +537,10 @@
  },
  "catstaff": {
   "class": "staff",
-  "fraction": 0.327,
+  "fraction": 0.352,
   "source": "gripxyz",
   "x": -0.837,
-  "y": 55.716,
+  "y": 59.75,
   "z": -0.835
  },
  "celestial_support": {
@@ -857,10 +857,10 @@
  },
  "dark_master_staff": {
   "class": "staff",
-  "fraction": 0.266,
+  "fraction": 0.27,
   "source": "gripxyz",
   "x": 0.434,
-  "y": 53.256,
+  "y": 56.51,
   "z": 0.131
  },
  "dawnpiercer_crossbow": {
@@ -3049,10 +3049,10 @@
  },
  "nameless_sceptre": {
   "class": "staff",
-  "fraction": 0.26,
+  "fraction": 0.245,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 58.611,
+  "y": 41.091,
   "z": 0.0
  },
  "needler": {
@@ -3700,7 +3700,7 @@
   "fraction": 0.212,
   "source": "gripxyz",
   "x": 0.155,
-  "y": 46.763,
+  "y": 46.593,
   "z": 0.209
  },
  "staff_of_the_magi": {
@@ -3788,7 +3788,7 @@
   "fraction": 0.254,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 43.432,
+  "y": 39.015,
   "z": 0.0
  },
  "sun_gift": {
@@ -6737,10 +6737,10 @@
  },
  "wisp_staff": {
   "class": "staff",
-  "fraction": 0.259,
+  "fraction": 0.264,
   "source": "gripxyz",
   "x": 0.073,
-  "y": 52.495,
+  "y": 54.102,
   "z": 0.066
  },
  "wizard_kings_vow": {
