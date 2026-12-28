@@ -13,6 +13,8 @@ final class DbSaiyanBridge {
 
     static void install() {
         DbHooks.earnedRace = SaiyanEntry::earnedOnly;
+        DbHooks.paths = SaiyanEntry::paths;
+        DbHooks.namesPath = SaiyanTree::namesPath;
         DbHooks.switchBranch = (p, text) -> {
             try {
                 return SaiyanEntry.switchBranch(p, text);
