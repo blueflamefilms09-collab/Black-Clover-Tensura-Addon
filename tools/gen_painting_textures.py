@@ -25,3 +25,9 @@ for k in range(17):
     b = k * 2 * np.pi / 17 + rs.uniform(-.13, .13); l = rs.uniform(.60, .94); w = rs.uniform(.045, .10); d = np.abs((a - b + np.pi) % (2 * np.pi) - np.pi) * np.maximum(r, .05); arm = np.maximum(arm, np.clip((w * (1.25 - .75 * r / l) - d) / .05, 0, 1) * (r < l)); cx, cy = np.cos(b) * l, np.sin(b) * l; arm = np.maximum(arm, np.clip((w * .95 - np.hypot(X - cx, Y - cy)) / .04, 0, 1))
 body = np.clip((.52 + .05 * np.sin(a * 5) + .04 * np.sin(a * 9 + 1) - r) / .06, 0, 1); high = np.maximum(arm, body) * (.95 - .55 * np.clip(r, 0, 1)) * (.85 + .15 * np.sin(r * 26 + a * 3))
 Image.fromarray(np.dstack([np.full((N, N, 3), 255, np.uint8), (np.clip(high, 0, 1) * 255).astype(np.uint8)]), 'RGBA').save(OUT + '/magic_paint_splash.png', optimize=True)
+# magic_flow_painting.png: four bands of flowing paint one can see through (earth, sea, gold, the vouivre's violet); alpha = how thick the paint lies
+def flow(ramp, thick, soft=1):
+    warp = lattice(4, 3, X * 4, Y * 3) - .5; strand = lattice(3, 14, X * 3, Y * 14 + warp * 2.4); fine = lattice(9, 34, X * 9, Y * 34 + warp * 3); q = np.sin(np.pi * Y)
+    pal = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in ramp.split()], float); v = np.clip(.10 + .31 * (1 - soft) + soft * .62 * strand + .34 * (fine - .4) + .16 * q, 0, .999); k = (v * len(pal)).astype(int)
+    a = np.clip((strand - thick) / .05, 0, 1) * np.clip(q * 5 - .35, 0, 1) * (.88 + .12 * fine); return np.dstack([pal[k], np.round(a * 6) / 6 * 255])
+Image.fromarray(np.clip(np.vstack([flow('2A160B 43240F 5C3518 784822 976233 B98450', .12, .45), flow('0C50A8 1784DC 38B4F6 7CDEFF C8F8FF FFFFFF', .24), flow('B8761A E8A42C FFCB4C FFE68C FFF8D0 FFFFFF', .26), flow('3C1A66 6A349E 9C5CD0 CC94F4 F0D4FF FFFFFF', .24)]), 0, 255).astype(np.uint8), 'RGBA').save(OUT + '/magic_flow_painting.png', optimize=True)

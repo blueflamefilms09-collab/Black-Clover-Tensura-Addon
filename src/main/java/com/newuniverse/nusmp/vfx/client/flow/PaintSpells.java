@@ -30,17 +30,24 @@ final class PaintSpells implements FlowTrio {
         else if (look == SpellLooks.VALHALLA) PaintGrand.valhalla(m, t, dur, len);
         else if (look == SpellLooks.QUINTET) { if ((tint & 0xFFFFFF) == 0xFFF6C8) PaintGrand.quintetSword(m, t, dur, len); else PaintGrand.quintetStream(m, t, dur, len, p, tint & 0xFFFFFF); }
         else if (look == SpellLooks.GODS_GAME) PaintGrand.bent(m, t, dur, p);
+        else if (look == SpellLooks.GROUNDSWELL) PaintLegends.groundswell(m, t, dur, len);
+        else if (look == SpellLooks.SIRENS) PaintLegends.sirens(m, t, dur, len);
+        else if (look == SpellLooks.LINDWORM) PaintLegends.lindworm(m, t, dur, len, tint);
+        else if (look == SpellLooks.VOUIVRE) PaintLegends.vouivre(m, t, dur, tint);
+        else if (look == SpellLooks.EARTH_GIANT) PaintLegends.earthGiant(m, t, dur, 0);      // sent from the spot he strikes, away from his painter
     }
 
     @Override public void zone(MagicMesh m, float t, float dur, float r) {
         if (look == SpellLooks.BRUSH) puddle(m, t, dur, r, 0);
         else if (look == SpellLooks.SPRING) spring(m, t, dur, r);
+        else if (look == SpellLooks.TWILIGHT) PaintLegends.twilight(m, t, dur, r);
     }
 
     @Override public void burst(MagicMesh m, float t, float dur, float p) {
         if (look == SpellLooks.CAMO) camouflage(m, t, p);
         else if (look == SpellLooks.TEMPESTS) PaintGrand.tempests(m, t, dur, p);
         else if (look == SpellLooks.GODS_GAME) PaintGrand.godsGame(m, t, dur);
+        else if (look == SpellLooks.VOUIVRE) PaintLegends.shoutBurst(m, t, dur, p);
     }
 
     /** Brushstroke: a brush as long as an arm sweeps once and leaves one thick wet stroke to where it lands. */

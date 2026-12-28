@@ -35,7 +35,8 @@ public final class FlowTrios {
     static final int COUNT = ALL.length * 3;
     /** Drawings of single spells, one for each of {@link SpellLooks} in its order; their ids follow the whole magics'. */
     private static final PaintSpells[] ART = {new PaintSpells(SpellLooks.BRUSH), new PaintSpells(SpellLooks.SPRING), new PaintSpells(SpellLooks.CAMO), new PaintSpells(SpellLooks.HEAT_ICE),
-            new PaintSpells(SpellLooks.GIANT_ARM), new PaintSpells(SpellLooks.TEMPESTS), new PaintSpells(SpellLooks.GODS_GAME), new PaintSpells(SpellLooks.VALHALLA), new PaintSpells(SpellLooks.QUINTET)};
+            new PaintSpells(SpellLooks.GIANT_ARM), new PaintSpells(SpellLooks.TEMPESTS), new PaintSpells(SpellLooks.GODS_GAME), new PaintSpells(SpellLooks.VALHALLA), new PaintSpells(SpellLooks.QUINTET),
+            new PaintSpells(SpellLooks.GROUNDSWELL), new PaintSpells(SpellLooks.SIRENS), new PaintSpells(SpellLooks.LINDWORM), new PaintSpells(SpellLooks.VOUIVRE), new PaintSpells(SpellLooks.EARTH_GIANT), new PaintSpells(SpellLooks.TWILIGHT)};
     static final int SPELLS = ALL.length;
 
     private static final int ROSE = 0xFF9AD0, DUNE = 0xE0C080;                                // Transmutation's Flowering and Quagmire

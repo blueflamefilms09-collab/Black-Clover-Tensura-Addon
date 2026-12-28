@@ -12,7 +12,9 @@ import java.util.List;
 
 /** A jointed figure of Painting Magic, modelled in Blender ({@code tools/blender/painting_spells.py}), read once. Render thread only; nothing is allocated while it is drawn. */
 final class PaintFigure {
-    static final PaintFigure WAR_GOD = new PaintFigure("wargod"), CLOUD_GOD = new PaintFigure("cloudgod"), FIST = new PaintFigure("earthfist"), RUBBLE = new PaintFigure("rubble"), SWORD = new PaintFigure("lightsword");
+    static final PaintFigure WAR_GOD = new PaintFigure("wargod"), CLOUD_GOD = new PaintFigure("cloudgod"), FIST = new PaintFigure("earthfist"), RUBBLE = new PaintFigure("rubble"), SWORD = new PaintFigure("lightsword"),
+        NECK = new PaintFigure("lindneck", KIT_PAINTING_TWO), COIL = new PaintFigure("lindcoil", KIT_PAINTING_TWO), VOUIVRE = new PaintFigure("vouivre", KIT_PAINTING_TWO), EARTH_GIANT = new PaintFigure("earthgiant", KIT_PAINTING_TWO),
+        SWELL = new PaintFigure("swell", KIT_PAINTING_TWO), RIDER = new PaintFigure("rider", KIT_PAINTING_TWO), SIREN = new PaintFigure("siren", KIT_PAINTING_TWO), HALL = new PaintFigure("hall", KIT_PAINTING_TWO), MAIDEN = new PaintFigure("maiden", KIT_PAINTING_TWO);
     private static final float[] Q = new float[20];
     private static final int[] C = new int[4];
     private static final int JOINTS = 16;
@@ -24,7 +26,11 @@ final class PaintFigure {
     private final float[] at, pivot;
     private final int[] joint, parent;
 
-    private PaintFigure(String name) {
+    private final int sheet;
+
+    private PaintFigure(String name) { this(name, KIT_PAINTING); }
+    private PaintFigure(String name, int sheet) {
+        this.sheet = sheet;
         List<float[]> f = new ArrayList<>(), b = new ArrayList<>();
         try (InputStream in = PaintFigure.class.getResourceAsStream("/assets/anime_multiverse/paint_figures/" + name + ".txt")) {
             for (String row : new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8)).lines().toList()) {
@@ -73,7 +79,7 @@ final class PaintFigure {
                 Q[k * 5] = x + X * c + Z2 * s; Q[k * 5 + 1] = y + Y2; Q[k * 5 + 2] = z - X * s + Z2 * c; Q[k * 5 + 3] = at[v + 3]; Q[k * 5 + 4] = at[v + 4];
                 C[k] = alpha(tone, left); seen |= left > 0;
             }
-            if (seen) m.face(KIT_PAINTING, false, Q, C);
+            if (seen) m.face(sheet, false, Q, C);
         }
     }
     /** Only what hangs on one joint, turned as {@link #bend} says: a chunk of rubble. */
@@ -85,7 +91,7 @@ final class PaintFigure {
                 int v = i * 20 + k * 5; float a = at[v] * size, b = at[v + 1] * size, d = at[v + 2] * size;
                 Q[k * 5] = x + L[0] * a + L[1] * b + L[2] * d; Q[k * 5 + 1] = y + L[4] * a + L[5] * b + L[6] * d; Q[k * 5 + 2] = z + L[8] * a + L[9] * b + L[10] * d; Q[k * 5 + 3] = at[v + 3]; Q[k * 5 + 4] = at[v + 4]; C[k] = 0xFFFFFFFF;
             }
-            m.face(KIT_PAINTING, false, Q, C);
+            m.face(sheet, false, Q, C);
         }
     }
 }
