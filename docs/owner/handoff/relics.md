@@ -260,5 +260,7 @@
 ### Greed staff, monster shape (preview only, waiting for the owner's pick)
 
 - Sheet: `docs/owner/art/relics_greed_monster/three_shapes.jpg` (today, A open mouth, B many eyes, C demon hand). Recipe: `tools/weaponkit/greed_monster.py`.
-- Nothing is in the mod. Quads: A 1226, B 1198, C 1154 (limit 1500). Built by the weaponkit script, not modelled in Blender.
+- Owner: likes C and A; the blue flame shapes looked wrong, so they are gone (the white fire is to be a game effect).
+- Second sheet `three_shapes_2.jpg`: today, A, C, D (the hand inside the jaws). Quads: A 1044, C 1438, D 1390 (limit 1500).
+- Nothing is in the mod. Built by the weaponkit script, not modelled in Blender.
 - If picked: a second mesh shown while Twilight Healing is cast, then back to today's staff.

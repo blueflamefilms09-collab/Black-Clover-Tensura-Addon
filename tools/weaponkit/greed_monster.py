@@ -1,24 +1,12 @@
 """The black staff while Twilight Healing is cast: three monster shapes to pick from (PREVIEW, nothing goes into the mod).
-The book: the staff turns into something horrible and gives off white healing fire. Same staff and grip as today, only the head changes.
+The book: the staff turns into something horrible. Same staff and grip as today, only the head changes; its white fire is left to the game effect.
 python -B tools/weaponkit/greed_monster.py <model dir> <sheet.jpg>"""
 import math, os, sys
 from staffs import *
 import all_run
 
 IID = "black_sword_greed_staff"
-P, BLACK_, DEEP, FLESH, TOOTH, FIRE = "FF5AA8", "2A2030", "3A2A40", "7A1A30", "EDE3CC", "F4FAFF"
-
-
-def white(a, g, R):                                                        # lit all over: a white core fading to pale blue at the rim
-    n = len(a)
-    for r in range(n):
-        k = min(1.0, abs((r + .5) / n * 2 - 1) * 1.25)
-        c = [round(u + (v - u) * k) for u, v in zip((255, 255, 255), (105, 175, 255))]
-        a[r, :, :3] = c; g[r] = (*c, 225)
-
-
-def fire(w, x, y, h, k=5.0, z=0):                                           # a white healing flame
-    curve(w, [(x, y), (x + h * .16, y + h * .34), (x - h * .12, y + h * .68), (x + h * .06, y + h)], k, FIRE, "flame", FIRE, 1.6, 8, z=z, lore=white, edge="ab")
+P, BLACK_, DEEP, FLESH, TOOTH = "FF5AA8", "2A2030", "3A2A40", "7A1A30", "EDE3CC"
 
 
 def fang(w, p, q, r, z=0):
@@ -44,11 +32,10 @@ def maw(w):                                                                 # A:
         curve(w, jaw, 8.5, BLACK_, "horn", P, 6, 16)
         curve(w, [(s * 10, 156), (s * 30, 170), (s * 35, 195), (s * 28, 220), (s * 11, 236)], 6.5, FLESH, "horn", None, 7, 12)
         for (x, y), l in zip(((22, 163), (32, 177), (36, 194), (33, 210), (25, 224), (15, 234)), (13, 17, 19, 16, 13, 9)):
-            fang(w, (s * x, y), (s * (x - l), y + (3 if y < 196 else -3)), 3.4)
+            fang(w, (s * (x + 1.5), y), (s * (x - l), y + (3 if y < 196 else -3)), 3.6)
         curve(w, [(s * 32, 166), (s * 46, 162), (s * 54, 150)], 3.6, DEEP, "horn", P, 3, 8)
     eye(w, 0, 196, 10.5)
-    w.path([V3(x, y, z) for x, y, z in ((0, 154, 0), (-3, 170, 7), (4, 178, 9), (9, 166, 10), (7, 146, 8), (15, 130, 7))], 5.4, .8, "C0305A", "petal", "tongue", 6)
-    fire(w, 0, 208, 52, 7); fire(w, -8, 206, 32, 4.4, 2); fire(w, 9, 208, 36, 4.4, -2)
+    curve(w, [(0, 170), (7, 154), (2, 138), (13, 124)], 6.5, "C0305A", "horn", None, 3, 12, z=-9)
 
 
 def brood(w):                                                               # B: a swollen knot of black flesh, many eyes, tendrils wound round the staff
@@ -65,7 +52,6 @@ def brood(w):                                                               # B:
         a0 = 2 * math.pi * k / 3
         Q = [V3((14 - 9 * t) * math.cos(a0 + 7 * t), 168 - (44 + 12 * k) * t, (14 - 9 * t) * math.sin(a0 + 7 * t)) for t in np.linspace(0, 1, 11)]
         w.path(Q, 4.2, 1, FLESH, "bark", "tendril", 4)
-    fire(w, -29, 228, 26, 4.8); fire(w, 9, 236, 32, 4.8)
 
 
 def claw(w):                                                                # C: a demon's hand bursts out, the eye set in its palm; a fanged face below bites the staff
@@ -76,6 +62,10 @@ def claw(w):                                                                # C:
             w.ball((s * 6, 155, f * 11.5), 3.4, P, "steel", "glare", 240, rows=2)
             fang(w, (s * 6.5, 146), (s * 3.4, 129), 2.8, f * 8)
         curve(w, [(s * 11, 154), (s * 34, 160), (s * 40, 182)], 4.8, DEEP, "horn", None, 4, 8)
+    hand(w)
+
+
+def hand(w):
     w.rod(V3(0, 160), V3(0, 178), 8, 12, BLACK_, "bark", "wrist", 8)
     w.rod(V3(0, 176), V3(0, 212), 15, 21, BLACK_, "bark", "palm", 8)
     for x, lean, h in ((-15, -13, 40), (-5, -4, 54), (5, 4, 56), (15, 13, 44)):          # four fingers, the tips curling back in
@@ -84,12 +74,18 @@ def claw(w):                                                                # C:
         w.path([c, t, t + V3(-lean * .5, 7, 5)], 3.8, .2, "D8304A", "steel", "nail", 4, 120)
     a, b, c = V3(16, 180), V3(33, 192, 2), V3(41, 214, 4)                                   # the thumb
     w.path([a, b, c], 6.4, 4, BLACK_, "bark", "finger", 6); w.ball(tuple(b), 6, FLESH, "bark", "knuckle", rows=2); w.path([c, V3(40, 224, 8), V3(33, 232, 10)], 4, .2, "D8304A", "steel", "nail", 4, 120)
-    bud(w, 0, 194, 10, 17)
-    for f in (1, -1): w.rod(V3(0, 186, f * 28), V3(0, 202, f * 28), 1.9, 1.9, "200812", "plain", "slit", 4)
-    fire(w, 0, 212, 50, 4.6); fire(w, -10, 212, 30, 3.4, 4); fire(w, 10, 212, 34, 3.4, -4)
+    for f in (1, -1): eye(w, 0, 194, 10, f * 14)
 
 
-FORMS = (("A: the open mouth", maw), ("B: the many eyes", brood), ("C: the demon hand", claw))
+def both_(w):                                                               # D: the hand reaches up out of the open jaws
+    w.__class__ = N
+    for s in (1, -1):
+        curve(w, [(s * 3, 150), (s * 34, 156), (s * 56, 188), (s * 50, 224), (s * 32, 248)], 8.5, BLACK_, "horn", P, 6, 14)
+        for (x, y), l in zip(((31, 155), (49, 175), (57, 198), (53, 222)), (13, 17, 18, 17)): fang(w, (s * x, y), (s * (x - l), y + 4), 4)
+    hand(w)
+
+
+FORMS = (("A: the open mouth", maw), ("C: the demon hand", claw), ("D: both together", both_))
 
 if __name__ == "__main__":
     import json
@@ -100,7 +96,7 @@ if __name__ == "__main__":
     cards = [("Today", V.load(now[0]), now[1])]
     for k, (name, head) in enumerate(FORMS):
         all_run.RS[IID] = st(316, "221A28", "3A2A40", "6A2438", head)
-        o = os.path.join(out, "abc"[k]); m, q = all_run.build(IID, o); print(name, q, "quads")
+        o = os.path.join(out, str(k)); m, q = all_run.build(IID, o); print(name, q, "quads")
         cards.append((name, m, os.path.join(o, IID)))
     W_, H = 470, 1100
     span = max(np.ptp(m["quads"][1][m["quads"][0] != 2][..., 1]) * m["place"][3] * .7 for _, m, _ in cards) * 1.04   # one scale for all four
