@@ -12,6 +12,6 @@ Step 2 of `docs/owner/dungeon_rework_2_plan.md`. On open stairs Veldanava's hall
 - Which floors offer a cursed path, and which curse, comes from the floor's seed: walking back does not roll again. Penalties survive death and logout and act only inside the dungeon. The food bar is never touched (`hunger_ban.md`).
 - Settings: `anime_multiverse/labyrinth-mega-depth-server.toml`, `[noSkipping]`: `paths` (false = as before), `pathWeakerHealing`, `pathWatchedRange`.
 - Admin (permission 2): `/multiverse mega path status <player>`, `set <player> safe|hard|cursed [wounds|drained|watched]` (on the floor they stand on), `clear <player>`.
-- Not built: the extra puzzle of a hard path (step 3), a time-limit curse (the Overstay Boss is one already), a relic chance (relic sources are the owner's call), a screen for the choice (picture first).
+- Since 7.68.0 a floor walked on a hard or cursed path holds one puzzle more (`hardPathExtra` in `mega/puzzles/weights.json`). Not built: a time-limit curse (the Overstay Boss is one already), a relic chance (relic sources are the owner's call), a screen for the choice (picture first).
 - Worst case: one tag read and one attribute look a second a player, a tag read per heal and per look of a monster, one action-bar line a second for a player on the stairs. At most one elite a squad; no extra monsters, entities or packets.
 - Code: `mega/path/PathRules` (pure, `PathRulesTest`), `DungeonPaths`, self-test `mega.paths`; hooks in `StairTravel.goOn`, `GuaranteedSquads.onWave`, `ChestLootModifier.add`.

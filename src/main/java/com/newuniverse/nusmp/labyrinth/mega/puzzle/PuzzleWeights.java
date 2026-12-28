@@ -27,18 +27,23 @@ public final class PuzzleWeights {
 
     public final boolean enabled;
     public final int maxPerFloor, minSpan, bypassSeconds;
+    /** {@code rotateFloors}: a kind may return only every so many floors (1: any floor). {@code floorsPerTier}: how many floors a puzzle tier lasts. {@code hardPathExtra}: more puzzles on a floor walked by a hard path. */
+    public final int rotateFloors, floorsPerTier, hardPathExtra;
     public final double repeatDecay, familyDecay, likeBoost, dislikeCut;
     public final Map<String, Double> roomChance, legacy;
     public final List<String> openRooms;
     public final Map<String, List<String>> themeTags;
     public final Map<String, TypeW> types;
 
-    private PuzzleWeights(boolean enabled, int maxPerFloor, int minSpan, int bypassSeconds, double repeatDecay, double familyDecay, double likeBoost, double dislikeCut, Map<String, Double> roomChance,
+    private PuzzleWeights(boolean enabled, int maxPerFloor, int minSpan, int bypassSeconds, int rotateFloors, int floorsPerTier, int hardPathExtra, double repeatDecay, double familyDecay, double likeBoost, double dislikeCut, Map<String, Double> roomChance,
                           Map<String, Double> legacy, List<String> openRooms, Map<String, List<String>> themeTags, Map<String, TypeW> types) {
         this.enabled = enabled;
         this.maxPerFloor = maxPerFloor;
         this.minSpan = minSpan;
         this.bypassSeconds = bypassSeconds;
+        this.rotateFloors = rotateFloors;
+        this.floorsPerTier = floorsPerTier;
+        this.hardPathExtra = hardPathExtra;
         this.repeatDecay = repeatDecay;
         this.familyDecay = familyDecay;
         this.likeBoost = likeBoost;
@@ -56,6 +61,9 @@ public final class PuzzleWeights {
 
     public static void install(PuzzleWeights w) { current = w == null ? defaults() : w; }
 
+    /** The puzzle tier (1 to 5) of a floor: how big its boards are and which kinds it may draw. */
+    public int tierOf(int floor) { return Math.min(5, (Math.max(1, Math.abs(floor)) - 1) / floorsPerTier + 1); }
+
     /** The built-in fallback: every puzzle, equal weight, every tier. */
     public static PuzzleWeights defaults() {
         Map<String, TypeW> t = new LinkedHashMap<>();
@@ -68,7 +76,7 @@ public final class PuzzleWeights {
         chance.put("cavern", 0.05);
         Map<String, Double> legacy = new LinkedHashMap<>();
         legacy.put("puzzle", 30.0);
-        return new PuzzleWeights(true, 3, 13, 420, 0.3, 0.6, 2.5, 0.4, chance, legacy, List.of("mega/puzzle/gallery"), Map.of(), t);
+        return new PuzzleWeights(true, 3, 13, 420, 4, 40, 1, 0.3, 0.6, 2.5, 0.4, chance, legacy, List.of("mega/puzzle/gallery"), Map.of(), t);
     }
 
     // ---------------------------------------------------------------- reading
@@ -118,6 +126,9 @@ public final class PuzzleWeights {
         int maxPerFloor = (int) Math.max(0, Math.min(12, num(root, "maxPerFloor", def.maxPerFloor, problems, "root")));
         int minSpan = (int) Math.max(7, Math.min(60, num(root, "minSpan", def.minSpan, problems, "root")));
         int bypass = (int) Math.max(60, Math.min(3600, num(root, "bypassSeconds", def.bypassSeconds, problems, "root")));
+        int rotate = (int) Math.max(1, Math.min(6, num(root, "rotateFloors", def.rotateFloors, problems, "root")));
+        int perTier = (int) Math.max(1, Math.min(1000, num(root, "floorsPerTier", def.floorsPerTier, problems, "root")));
+        int extra = (int) Math.max(0, Math.min(3, num(root, "hardPathExtra", def.hardPathExtra, problems, "root")));
         double repeat = Math.max(0, Math.min(1, num(root, "repeatDecay", def.repeatDecay, problems, "root")));
         double family = Math.max(0, Math.min(1, num(root, "familyDecay", def.familyDecay, problems, "root")));
         double like = Math.max(1, Math.min(10, num(root, "likeBoost", def.likeBoost, problems, "root")));
@@ -155,7 +166,7 @@ public final class PuzzleWeights {
             }
         }
         for (String id : PuzzleCatalog.ids()) if (!types.containsKey(id)) { problems.add("types." + id + ": missing (using the default line)"); types.put(id, def.types.get(id)); }
-        return new PuzzleWeights(enabled, maxPerFloor, minSpan, bypass, repeat, family, like, dislike, Collections.unmodifiableMap(chance), Collections.unmodifiableMap(legacy), Collections.unmodifiableList(open),
+        return new PuzzleWeights(enabled, maxPerFloor, minSpan, bypass, rotate, perTier, extra, repeat, family, like, dislike, Collections.unmodifiableMap(chance), Collections.unmodifiableMap(legacy), Collections.unmodifiableList(open),
                 Collections.unmodifiableMap(tags), Collections.unmodifiableMap(types));
     }
 

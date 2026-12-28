@@ -9,6 +9,7 @@ import com.newuniverse.nusmp.labyrinth.mega.mechanics.MechanicsData;
 import com.newuniverse.nusmp.labyrinth.mega.mechanics.PuzzleBridge;
 import com.newuniverse.nusmp.labyrinth.mega.mechanics.Seeds;
 import com.newuniverse.nusmp.particle.rukh.RukhFx;
+import com.newuniverse.nusmp.quests.NusmpEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.ClickEvent;
@@ -28,12 +29,14 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.RelativeMovement;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -77,6 +80,10 @@ public final class PuzzleInstance {
 
     PuzzleRule rule;
     PuzzleStage stage;
+    /** The answer, carved in other rooms; null when the board shows it itself or needs none. */
+    HiddenClues clues;
+    /** Players gliding over the ice: the tiles still ahead of them. */
+    private final Map<UUID, ArrayDeque<Integer>> gliding = new HashMap<>();
     private final Journal journal;
     private int[][] drawn;
     private final Map<UUID, Integer> actors = new LinkedHashMap<>();
@@ -126,10 +133,15 @@ public final class PuzzleInstance {
         lastActAt = tick;
         int party = 0;
         for (ServerPlayer p : players) if (PuzzleBridge.affects(p)) party++;
-        PuzzleRule r = PuzzleCatalog.create(type, new Params(seed, Math.max(1, party), PuzzleBridge.tier(floor)));
+        Params p = new Params(seed, Math.max(1, party), PuzzleWeights.get().tierOf(floor));
+        clues = HiddenClues.open(this, p, tick);
+        PuzzleRule r = PuzzleCatalog.create(type, clues == null ? p : clues.params);
         if (r == null) return false;
         PuzzleStage st = PuzzleStage.plan(level, r, anchor, room, seed);
-        if (st == null) return false;
+        if (st == null) {
+            HiddenClues.close(key);
+            return false;
+        }
         rule = r;
         stage = st;
         drawn = fresh();
@@ -146,7 +158,7 @@ public final class PuzzleInstance {
     private int[][] fresh() {
         int[][] d = new int[stage.cells.size()][];
         for (PuzzleStage.Cell c : stage.cells) {
-            d[c.index()] = new int[c.tile() ? 1 : c.height()];
+            d[c.index()] = new int[c.height()];
             java.util.Arrays.fill(d[c.index()], -1);
         }
         return d;
@@ -159,7 +171,7 @@ public final class PuzzleInstance {
 
     /** A new party size before anybody has done anything: build the puzzle again for it (the same seed, a board sized for the party). */
     private void maybeRescale() {
-        if (acts > 0 || state != State.ARMED) return;
+        if (acts > 0 || state != State.ARMED || clues != null) return;                       // carved clues belong to one board: it stays
         int party = 0;
         for (ServerPlayer p : inside) if (PuzzleBridge.affects(p)) party++;
         if (party < 1 || party == rule.params().party()) return;
@@ -223,6 +235,7 @@ public final class PuzzleInstance {
             if (!players.isEmpty()) insideTicks += dt;
             if (state == State.ARMED) {
                 if (tick % 40 == 0) maybeRescale();
+                glide();
                 syncSteps();
                 apply(rule.tick(tick), null);
                 if (state == State.ARMED) {
@@ -250,6 +263,7 @@ public final class PuzzleInstance {
         for (ServerPlayer p : inside) {
             int actor = actorOf(p);
             present.add(actor);
+            if (gliding.containsKey(p.getUUID())) continue;
             int cell = tileUnder(p);
             int prev = standing.getOrDefault(actor, -1);
             if (cell == prev) continue;
@@ -268,7 +282,41 @@ public final class PuzzleInstance {
         }
     }
 
+    /** One tile a tick and a half: carries the gliding players to the end of their slide. */
+    private void glide() {
+        if (gliding.isEmpty()) return;
+        for (ServerPlayer p : inside) {
+            ArrayDeque<Integer> way = gliding.get(p.getUUID());
+            if (way == null) continue;
+            BlockPos to = stage.standing(way.peek());
+            double x = to.getX() + 0.5 - p.getX(), z = to.getZ() + 0.5 - p.getZ(), far = Math.sqrt(x * x + z * z), go = Math.min(1.0, 0.7 / Math.max(far, 1.0E-3));
+            p.connection.teleport(p.getX() + x * go, to.getY(), p.getZ() + z * go, p.getYRot(), p.getXRot(), Set.of(RelativeMovement.X_ROT, RelativeMovement.Y_ROT));
+            if (far > 0.75) continue;
+            way.poll();
+            if (way.isEmpty()) gliding.remove(p.getUUID());
+        }
+        if (now % 20 == 0) gliding.keySet().removeIf(id -> inside.stream().noneMatch(p -> p.getUUID().equals(id)));
+    }
+
+    private void slide(Fx f) {
+        for (ServerPlayer p : playersOf(f.actor())) {
+            standing.put(actorOf(p), f.cell());
+            if (f.more().isEmpty() || p.connection == null) {
+                BlockPos to = stage.standing(f.cell());
+                PuzzleBridge.teleport(p, to.getX() + 0.5, to.getY(), to.getZ() + 0.5);
+                level.playSound(null, to, SoundEvents.CHORUS_FRUIT_TELEPORT, SoundSource.BLOCKS, 0.6f, 1.2f);
+            } else {
+                gliding.put(p.getUUID(), new ArrayDeque<>(f.more().stream().map(Integer::valueOf).toList()));
+                level.playSound(null, p.blockPosition(), SoundEvents.GLASS_STEP, SoundSource.BLOCKS, 1.0f, 0.6f);
+            }
+        }
+    }
+
     private void pityAndNudge() {
+        if (clues != null) {
+            clues.whisper(inside, now);
+            return;
+        }
         int fails = rule.fails();
         if (fails >= 3 && fails > lastPityFails) {
             lastPityFails = fails;
@@ -308,12 +356,11 @@ public final class PuzzleInstance {
     // ---------------------------------------------------------------- drawing
     private void redraw(boolean force) {
         for (PuzzleStage.Cell c : stage.cells) {
-            int layers = c.tile() ? 1 : c.height();
-            for (int l = 0; l < layers; l++) {
+            for (int l = 0; l < c.height(); l++) {
                 int face = rule.face(c.index(), l);
                 if (!force && drawn[c.index()][l] == face) continue;
                 drawn[c.index()][l] = face;
-                BlockPos pos = c.tile() ? c.base() : c.base().above(l);
+                BlockPos pos = c.base().above(l);
                 journal.set(pos, PuzzlePalette.state(c.palette(), face, flavour));
             }
         }
@@ -377,6 +424,7 @@ public final class PuzzleInstance {
         }
         send(p, name().withStyle(ChatFormatting.GOLD), false);
         send(p, hint().withStyle(ChatFormatting.GRAY), false);
+        carvings(p);
         send(p, common("progress", Integer.toString(rule.fails())), true);
         apply(rule.question(), p);
     }
@@ -425,6 +473,7 @@ public final class PuzzleInstance {
                     case PIT -> pit(f);
                     case RETURN -> back(f);
                     case MIMIC -> mimic(f);
+                    case SLIDE -> slide(f);
                 }
             } catch (RuntimeException e) {
                 errors++;
@@ -464,7 +513,7 @@ public final class PuzzleInstance {
     private void say(Fx f) {
         Component line = line(f.key(), f.more());
         boolean chat = f.key().startsWith("clue") || f.key().startsWith("rule") || f.key().equals("recite") || f.key().startsWith("inscr") || f.key().startsWith("item.") || f.key().equals("wants")
-                || f.key().equals("close") || f.key().equals("digitsRight");
+                || f.key().equals("close") || f.key().equals("digitsRight") || f.key().equals("torn") || f.key().equals("more") || f.key().equals("nextDrain");
         for (ServerPlayer p : playersOf(f.actor())) send(p, line, !chat);
     }
 
@@ -555,6 +604,9 @@ public final class PuzzleInstance {
 
     private void mimic(Fx f) {
         BlockPos at = posOf(f.cell());
+        int alive = 0;
+        for (UUID id : mobs) if (level.getEntity(id) != null) alive++;
+        if (alive >= 4) return;
         Mob m = PuzzleMobs.spawn(level, "beast", floor, at, rng, mobTag, 1.8);
         if (m == null) m = PuzzleMobs.spawn(level, "swarm", floor, at, rng, mobTag, 1.0);
         if (m != null) {
@@ -568,6 +620,7 @@ public final class PuzzleInstance {
 
     private void onReset() {
         standing.clear();
+        gliding.clear();
         redrawAll();
         lastActAt = now;
     }
@@ -601,6 +654,8 @@ public final class PuzzleInstance {
         }
         tellAll(common("solved"), false);
         if (flawless) tellAll(common("flawless"), true);
+        for (ServerPlayer p : who) NusmpEvents.fire(p, "mega.puzzle", type);
+        HiddenClues.close(key);
         if (!admin) MechanicsData.get(level.getServer()).markSolved("puzzle:" + key);
     }
 
@@ -625,26 +680,30 @@ public final class PuzzleInstance {
         for (ServerPlayer p : level.getServer().getPlayerList().getPlayers()) PuzzleTokens.purge(p, key);
         for (ServerPlayer p : inside) PuzzleTokens.purge(p, key);
         inside.clear();
+        gliding.clear();
+        if (admin) HiddenClues.close(key);
         PuzzleData.get(level.getServer()).forget(this);
     }
 
     // ---------------------------------------------------------------- text
     private MutableComponent name() { return Component.translatableWithFallback(PuzzleText.langKey(type + ".name"), PuzzleText.en(type + ".name")); }
 
-    private MutableComponent hint() { return Component.translatableWithFallback(PuzzleText.langKey(type + ".hint"), PuzzleText.en(type + ".hint")); }
-
-    private MutableComponent common(String key, String... args) {
-        String rel = "common." + key;
-        return Component.translatableWithFallback(PuzzleText.langKey(rel), PuzzleText.en(rel), (Object[]) args);
+    private MutableComponent hint() {
+        String rel = type + (clues == null ? ".hint" : ".away");
+        return Component.translatableWithFallback(PuzzleText.langKey(rel), PuzzleText.en(rel));
     }
+
+    static MutableComponent common(String key, String... args) { return line("common", key, List.of(args)); }
 
     private MutableComponent flavourLine() {
         String rel = PuzzleText.en("theme." + theme) != null ? "theme." + theme : "theme.default";
         return Component.translatableWithFallback(PuzzleText.langKey(rel), PuzzleText.en(rel), name());
     }
 
-    private Component line(String key, List<String> more) {
-        String rel = PuzzleText.resolve(rule == null ? type : rule.id(), key);
+    private Component line(String key, List<String> more) { return line(type, key, more); }
+
+    static MutableComponent line(String type, String key, List<String> more) {
+        String rel = PuzzleText.resolve(type, key);
         if (rel == null) return Component.literal(key);
         Object[] args = new Object[more.size()];
         for (int i = 0; i < args.length; i++) {
@@ -658,7 +717,10 @@ public final class PuzzleInstance {
         send(p, Component.translatableWithFallback(PuzzleText.langKey("common.enter"), PuzzleText.en("common.enter"), name()).withStyle(ChatFormatting.GOLD), true);
         send(p, flavourLine().withStyle(ChatFormatting.DARK_AQUA), false);
         send(p, hint().withStyle(ChatFormatting.GRAY), false);
+        carvings(p);
     }
+
+    private void carvings(ServerPlayer p) { if (clues != null) send(p, common("carvings", Integer.toString(clues.at.size())).withStyle(ChatFormatting.AQUA), false); }
 
     private void tellAll(Component c, boolean bar) {
         for (ServerPlayer p : inside) send(p, c, bar);
@@ -682,6 +744,6 @@ public final class PuzzleInstance {
     /** For the self-tests: the block the world shows for a cell layer right now. */
     BlockState shown(int cell, int layer) {
         PuzzleStage.Cell c = stage.cells.get(cell);
-        return level.getBlockState(c.tile() ? c.base() : c.base().above(layer));
+        return level.getBlockState(c.base().above(layer));
     }
 }

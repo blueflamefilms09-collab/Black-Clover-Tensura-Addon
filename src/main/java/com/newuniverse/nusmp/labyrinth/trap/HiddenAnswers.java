@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.TreeMap;
+import java.util.function.Predicate;
 
 /**
  * Why (owner): reading the answer off the stone beside the plates is too easy. In the Mega-Dungeon the stone of a puzzle room is blank and its answer is carved, in two parts, on stones that stand
@@ -36,20 +37,11 @@ public final class HiddenAnswers {
         if (!DndConfig.get(DndConfig.HIDDEN_ANSWERS) || !MegaDungeon.in(level)) return List.of();
         Sector s = MegaDungeon.sectorAt(level, at);
         if (s == null) return List.of();
-        Room own = s.roomAt(at);
-        Map<Integer, BlockPos> byRoom = new TreeMap<>();
-        for (Marker m : s.markers) {
-            if (m.kind() != MarkerKind.SPAWN) continue;
-            Room r = s.roomAt(m.pos());
-            if (r == null || r == own || r.kind != RoomKind.HALL && r.kind != RoomKind.SET_PIECE && r.kind != RoomKind.CAVERN) continue;
-            byRoom.put(r.id, m.pos());                                                          // the last one of a room: the floor key takes the first
-        }
-        List<BlockPos> places = new ArrayList<>(byRoom.values());
-        Collections.shuffle(places, new Random(s.seed ^ at.asLong()));                          // the same places every time, so a look never adds a second pair
+        List<BlockPos> places = spots(s, s.roomAt(at), at.asLong(), r -> true);
         List<BlockPos> out = new ArrayList<>();
         for (BlockPos p : places.subList(0, Math.min(TRIES, places.size()))) {
             if (out.size() >= PARTS) break;
-            if (isAnswerOf(level, p, at) || level.getBlockState(p).isAir() && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)) out.add(p);
+            if (isAnswerOf(level, p, at) || fits(level, p)) out.add(p);
         }
         for (int i = 0; i < out.size(); i++) {
             BlockPos p = out.get(i);
@@ -58,6 +50,23 @@ public final class HiddenAnswers {
         }
         return out;
     }
+
+    /** One place in every other open room of the floor, in an order that is always the same for the same salt. Never a treasure room: those may lie behind a puzzle door. */
+    public static List<BlockPos> spots(Sector s, Room own, long salt, Predicate<Room> ok) {
+        Map<Integer, BlockPos> byRoom = new TreeMap<>();
+        for (Marker m : s.markers) {
+            if (m.kind() != MarkerKind.SPAWN) continue;
+            Room r = s.roomAt(m.pos());
+            if (r == null || r == own || r.kind != RoomKind.HALL && r.kind != RoomKind.SET_PIECE && r.kind != RoomKind.CAVERN || !ok.test(r)) continue;
+            byRoom.put(r.id, m.pos());                                                          // the last one of a room: the floor key takes the first
+        }
+        List<BlockPos> places = new ArrayList<>(byRoom.values());
+        Collections.shuffle(places, new Random(s.seed ^ salt));                                 // the same places every time, so a look never adds a second set
+        return places;
+    }
+
+    /** Can a block stand here: air on solid ground? */
+    public static boolean fits(ServerLevel level, BlockPos p) { return level.getBlockState(p).isAir() && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP); }
 
     private static boolean isAnswerOf(ServerLevel level, BlockPos p, BlockPos home) {
         return level.getBlockEntity(p) instanceof RiddleStoneBlockEntity be && home.equals(be.answers());

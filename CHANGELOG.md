@@ -1,5 +1,19 @@
 # Changelog
 
+## 7.68.0: dungeon puzzles that make you look around
+
+- **NEW:** five puzzle kinds. **Ice Path:** slide over the ice to the gold tile. **Boulder Room:** push boulders out of the way; a lever puts them back. **Portal Maze:** small chambers with four portals each, only one leads on. **Water Board:** levers turn gates, the water has to reach the gold drain. **Three Spirits:** one tells the truth, one chest is real, the others bite.
+- **REPLACED:** the code lock, coloured plates, rune copy, brazier order and coloured floor no longer show their answer in their own room. It is carved on one to three things in other rooms of the floor, a part on each; a faint glimmer shows them. The Portal Maze's doors are carved the same way. After three minutes the puzzle tells you the direction and distance of a carving you have not read. If a floor has no place for a carving, the answer stands in the room as before.
+- **FIXED:** nine puzzle kinds never appeared and every board stayed at its easiest, because the puzzles still counted in steps of 200 floors and the dungeon now ends at 200. They count in steps of 40 floors now: deeper floors bring more kinds and bigger boards. Damage and penalties are the same as before.
+- **NEW:** a puzzle kind does not come back for the next three floors.
+- **NEW:** a floor walked on a hard or cursed path holds one puzzle more.
+- **CHANGED:** wrong chests can have at most four mimics alive in one puzzle.
+- **NEW:** six advancements, one for the first carving and one for each new kind.
+- **KEPT:** all 29 older puzzles, the sigil rooms and every reward. The old way: `hiddenAnswers = false` in the dungeon's server settings; `rotateFloors` 1, `floorsPerTier` 200, `hardPathExtra` 0 and weight 0 for a kind in `data/anime_multiverse/mega/puzzles/weights.json` (a data pack can replace it).
+- **ADMIN:** `/multiverse mega puzzle clues` lists every carving with its place and text; `/multiverse mega puzzle apply <kind> here` starts any kind where you stand, with its carvings when you stand on a real floor; `clear` ends them.
+- **COST:** at most three blocks a puzzle for the carvings, no entities, one distance check a player and carving every two seconds. A sliding player is moved once a tick until the slide ends. Dealing a boulder board takes about 3 ms once, at worst about 25 ms.
+- **NOT IN IT YET:** Two Halves, Turned Statues, Footprints, Monster Order, Stolen Piece, and the escape rooms.
+
 ## 7.67.0: dungeon paths, fifteen magics redrawn, a bright grimoire tower
 
 - **NEW:** at the stairs of a floor you choose how to go on. Veldanava's hall opens and shows them; Esc stays on the floor. The paths meet again at every boss floor.

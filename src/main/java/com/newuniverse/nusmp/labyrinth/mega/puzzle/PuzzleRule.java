@@ -53,6 +53,9 @@ public interface PuzzleRule {
     /** The open question again (a question puzzle re-asks on request); empty for most puzzles. */
     default List<Fx> question() { return List.of(); }
 
+    /** The lines that tell the answer, to be carved in other rooms of the floor; empty for a puzzle that is solved by looking and thinking in its own room. */
+    default List<Fx> clues() { return List.of(); }
+
     /** Ticks without any action after which the world gives the party a nudge (the hint line). */
     default int nudgeTicks() { return 600; }
 }

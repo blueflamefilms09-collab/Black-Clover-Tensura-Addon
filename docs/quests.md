@@ -140,6 +140,8 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `mega.stairs_earned` | (none) | A player opens a dungeon floor's sealed stairs by its goal (not by waiting): labyrinth/mega/goal/DungeonGoals |
 | `mega.elite` | (none) | A player defeats a dungeon elite: labyrinth/mega/enc/FloorElite |
 | `mega.path` | `hard`, `cursed` | A player takes a hard or cursed path at the stairs: labyrinth/mega/path/DungeonPaths |
+| `mega.puzzle` | the puzzle's id (`ice_path`, `number_lock`, ...) | A puzzle room of the Mega-Dungeon is solved, for everybody in it: labyrinth/mega/puzzle/PuzzleInstance |
+| `mega.clue` | the puzzle's id | A player reads a carved clue in another room: labyrinth/mega/puzzle/HiddenClues |
 | `mega.overstay_escape` | (none) | A player takes the stairs while the Juggernaut hunts the floor: labyrinth/mega/overstay/OverstayDirector |
 | `mega.overstay_slain` | (none) | The Juggernaut that hunts a floor falls (everybody who fought it): labyrinth/mega/overstay/OverstayDirector |
 

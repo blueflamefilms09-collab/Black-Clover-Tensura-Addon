@@ -1,9 +1,12 @@
 package com.newuniverse.nusmp.labyrinth.mega.puzzle.rules;
 
+import com.newuniverse.nusmp.labyrinth.mega.puzzle.Fx;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Act;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Layout;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Params;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.PuzzleBase;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Why: rune copying is a memory-and-craft puzzle: a master row of runes is shown, a row of blank copy stones stands in front of it, and a right click on a copy stone cycles its rune (a
@@ -22,6 +25,7 @@ public final class RuneCopy extends PuzzleBase {
     }
 
     @Override protected Layout makeLayout() {
+        if (p.hidden()) return Layout.of(Layout.Group.row("master", Layout.Role.DISPLAY, n, "rune"), Layout.Group.row("copy", Layout.Role.PILLAR, n, "rune"), Layout.Group.row("seal", Layout.Role.PILLAR, 1, "altar"));
         return Layout.of(Layout.Group.row("master", Layout.Role.DISPLAY, n, "rune"), Layout.Group.row("copy", Layout.Role.PILLAR, n, "rune"),
                 Layout.Group.row("seal", Layout.Role.PILLAR, 1, "altar"), Layout.Group.row("oracle", Layout.Role.PILLAR, 1, "altar"));
     }
@@ -69,9 +73,15 @@ public final class RuneCopy extends PuzzleBase {
     }
 
     @Override protected int face(int cell) {
-        if (cell < n) return now < shownUntil ? target[cell] : 6;
+        if (cell < n) return !p.hidden() && now < shownUntil ? target[cell] : 6;
         if (cell < 2 * n) return cur[cell - n];
         return 0;
+    }
+
+    @Override public List<Fx> clues() {
+        List<Fx> out = new ArrayList<>();
+        for (int i = 0; i < n; i++) out.add(Fx.say(-1, "clue", 0, Integer.toString(i + 1), "$rune_copy.rune." + target[i]));
+        return out;
     }
 
     @Override protected Act next(long tick) {

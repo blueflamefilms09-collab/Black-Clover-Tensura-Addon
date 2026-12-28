@@ -29,6 +29,11 @@ import com.newuniverse.nusmp.labyrinth.mega.puzzle.rules.PlateSequence;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.rules.RotatingPillars;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.rules.SimonLevers;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.rules.WeightScales;
+import com.newuniverse.nusmp.labyrinth.mega.puzzle.rules.IcePath;
+import com.newuniverse.nusmp.labyrinth.mega.puzzle.rules.BoulderRoom;
+import com.newuniverse.nusmp.labyrinth.mega.puzzle.rules.PortalMaze;
+import com.newuniverse.nusmp.labyrinth.mega.puzzle.rules.WaterBoard;
+import com.newuniverse.nusmp.labyrinth.mega.puzzle.rules.ThreeSpirits;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -83,6 +88,11 @@ public final class PuzzleCatalog {
         add("mimic_chests", "logic", MimicChests::new);
         add("elemental_mix", "carry", ElementalMix::new);
         add("chain_reaction", "mechanism", ChainReaction::new);
+        add("ice_path", "floor", IcePath::new);
+        add("boulder_room", "grid", BoulderRoom::new);
+        add("portal_maze", "maze", PortalMaze::new);
+        add("water_board", "mechanism", WaterBoard::new);
+        add("three_spirits", "logic", ThreeSpirits::new);
     }
 
     public static List<String> ids() { return new ArrayList<>(ALL.keySet()); }
