@@ -1,5 +1,16 @@
 # Changelog
 
+## 7.87.0: sew your own cloak
+
+### Armour
+- **NEW:** the Cloak Table (string, wool, planks). Six shapes, four patterns, five collars, five clasps, 16 dyes for cloth, trim, lining and thread, and a badge you draw yourself or pick from eight. 8 wool, 4 string and the dyes make a cloak; a cloak in your hand can be changed later.
+- **NEW:** up to three cores or rare monster parts go into a cloak, and each gives it a passive effect: Spirit Cores, Devil Cores, Boss Cores, Mana Cores, the slime, golem and shadow cores, and Tensura's daemon core, Charybdis scale, unicorn horn and others. The full list: `docs/owner/cloaks.md`.
+- **NEW:** a cloak place in Curios, so a cloak goes over any armour. Cloaks also hang on armour stands. Sneak + right-click puts the hood up or down.
+- **NEW:** two advancements (The Squads).
+- Settings: `anime_multiverse/cloak-server.toml` (price, number and strength of cores, off), `robes.ownCloaks` in `flatprops-client.toml` (do not show them).
+- Admins: `/multiverse cloak <players> [1-6] [cores]`, `/multiverse menu cloak_table`.
+- Cost: at most 12 boxes a wearer, one look a second per player, one small packet per sewing.
+
 ## 7.86.0: the Magic Knight robes as in Black Clover, one for every squad
 
 ### Armour

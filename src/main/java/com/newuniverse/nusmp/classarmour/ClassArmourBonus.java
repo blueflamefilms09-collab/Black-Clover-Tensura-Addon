@@ -99,25 +99,26 @@ public final class ClassArmourBonus {
     /** The tooltip lines of a set: what four pieces do and, if the server gives anything for them, what two do. */
     public static void words(java.util.List<Bonus> bonuses, java.util.List<Component> tip) {
         if (ClassArmourConfig.strength() <= 0) return;
-        for (Bonus b : bonuses) tip.add(Component.translatable("tooltip.anime_multiverse.class_armour.full", words(b, 1)).withStyle(ChatFormatting.GOLD));
-        if (ClassArmourConfig.small() > 0) for (Bonus b : bonuses) tip.add(Component.translatable("tooltip.anime_multiverse.class_armour.two", words(b, ClassArmourConfig.small())).withStyle(ChatFormatting.DARK_AQUA));
+        for (Bonus b : bonuses) tip.add(Component.translatable("tooltip.anime_multiverse.class_armour.full", words(b, ClassArmourConfig.strength())).withStyle(ChatFormatting.GOLD));
+        if (ClassArmourConfig.small() > 0) for (Bonus b : bonuses) tip.add(Component.translatable("tooltip.anime_multiverse.class_armour.two", words(b, ClassArmourConfig.small() * ClassArmourConfig.strength())).withStyle(ChatFormatting.DARK_AQUA));
     }
 
-    private static Component words(Bonus b, double share) {
+    /** What a bonus does, at {@code share} of its full numbers. */
+    public static Component words(Bonus b, double share) {
         Object[] n = new Object[b.count()];
-        for (int k = 0; k < n.length; k++) n[k] = new java.text.DecimalFormat("0.#", java.text.DecimalFormatSymbols.getInstance(java.util.Locale.ROOT)).format(b.full(k) * share * ClassArmourConfig.strength());
+        for (int k = 0; k < n.length; k++) n[k] = new java.text.DecimalFormat("0.#", java.text.DecimalFormatSymbols.getInstance(java.util.Locale.ROOT)).format(b.full(k) * share);
         return Component.translatable("tooltip.anime_multiverse.class_armour." + ClassArmourRules.first(b).id(), n);
     }
 
-    /** Number {@code n} of a bonus as this wearer has it now; 0 without two pieces of that set. */
+    /** Number {@code n} of a bonus as this wearer has it now: 0 without two pieces of that set, plus what the cores in a cloak give (7.87.0). */
     static double value(LivingEntity e, Bonus b, int n) {
         int worn = 0;
         for (EquipmentSlot s : ARMOUR) if (e.getItemBySlot(s).getItem() instanceof GachaArmourItems.GearItem p && p.bonuses().contains(b)) worn++;
-        return worn < 2 ? 0 : b.full(n) * ClassArmourRules.share(worn, ClassArmourConfig.small()) * ClassArmourConfig.strength();
+        return (worn < 2 ? 0 : b.full(n) * ClassArmourRules.share(worn, ClassArmourConfig.small()) * ClassArmourConfig.strength()) + com.newuniverse.nusmp.cloak.CloakPower.value(e, b, n);
     }
 
     /** The bonuses that are attributes, put on anew after a change of armour. */
-    static void refresh(LivingEntity e) {
+    public static void refresh(LivingEntity e) {
         if (e.level().isClientSide) return;
         set(e, Attributes.ATTACK_SPEED, value(e, Bonus.SAMURAI, 0) / 100, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         set(e, Attributes.MOVEMENT_SPEED, value(e, Bonus.RANGER, 0) / 100, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);

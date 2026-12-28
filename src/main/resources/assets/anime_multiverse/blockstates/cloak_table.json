@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "anime_multiverse:block/cloak_table"
+    },
+    "facing=east": {
+      "model": "anime_multiverse:block/cloak_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "anime_multiverse:block/cloak_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "anime_multiverse:block/cloak_table",
+      "y": 270
+    }
+  }
+}
