@@ -19,7 +19,7 @@ class RemadeWeaponsTest {
     @Test
     void everyRemadeItemHasItsNewAndItsOldLook() throws IOException {
         List<String> ids = Files.readAllLines(A.resolve("remade_weapons.txt")).stream().map(String::trim).filter(l -> !l.isEmpty() && !l.startsWith("#")).toList(), bad = new ArrayList<>();
-        assertEquals(356, ids.size());          // 359 recipes; the two Moonblades keep the approved pair, the Valkyrie Drill Lance its original look
+        assertEquals(392, ids.size());          // 356 and the 36 dark Djinn weapons; 359 recipes; the two Moonblades keep the approved pair, the Valkyrie Drill Lance its original look
         for (String id : ids) {
             for (Path p : new Path[]{MESH.resolve(id + ".txt"), OLD.resolve("weapon_meshes/classic_relic/" + id + ".txt"), SKIN.resolve(id + ".png"), SKIN.resolve(id + "_glow.png"), OLD.resolve("textures/entity/weapon/classic_relic/" + id + ".png"),
                     OLD.resolve("textures/entity/weapon/classic_relic/" + id + "_glow.png")}) if (!Files.exists(p) && !(id.equals("vassal_carriage") && Files.exists(A.resolve(OLD.relativize(p))) && p.startsWith(OLD))) bad.add(p + " is missing");      // the ridden carriage keeps its old model in the main mod

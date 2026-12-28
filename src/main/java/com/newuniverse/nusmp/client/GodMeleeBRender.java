@@ -43,6 +43,12 @@ public final class GodMeleeBRender {
     private static final float[] TABLE = new float[128];
     private static final int FULL_BRIGHT = 0xF000F0;
 
+    /** The table a drawn mesh takes its extra passes from: an upgraded mesh's, or that of a remade dark Djinn weapon (a plain mesh whose energy still flows; no halo shell and no pieces round it). */
+    private static UpgradeSpecs.Entry entry(String meshId) {
+        if (meshId.startsWith("up/")) return UpgradeSpecs.byMesh(meshId);
+        return meshId.startsWith("djinn_weapon_") && UpgradeConfig.upgrade() && !com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.classicKatanas() ? UpgradeSpecs.get(meshId) : null;
+    }
+
     // ---------------------------------------------------------------- the five hooks of WeaponRenderer
     /** Hook 1 (WeaponRenderer.meshId): the mesh id of an item: the upgraded one while {@code visual.upgrade} is on and it loads, else {@code id}. */
     static String meshFor(String id) {
@@ -54,8 +60,7 @@ public final class GodMeleeBRender {
 
     /** Hook 2: the level-of-detail tier of this draw (the distance of the pose from the camera), or -1 when the mesh is not an upgraded one. */
     static int tier(String meshId, PoseStack pose) {
-        if (!meshId.startsWith("up/")) return -1;
-        UpgradeSpecs.Entry e = UpgradeSpecs.byMesh(meshId);
+        UpgradeSpecs.Entry e = entry(meshId);
         if (e == null) return -1;
         Matrix4f m = pose.last().pose();
         double dx = m.m30(), dy = m.m31(), dz = m.m32();
@@ -72,17 +77,24 @@ public final class GodMeleeBRender {
     /** Hook 3: the multiplier of the core glow (a slow flicker); 1 for everything that is not an upgraded draw. */
     static float flicker(int tier, String meshId, float time) {
         if (tier < 0) return 1f;
-        UpgradeSpecs.Entry e = UpgradeSpecs.byMesh(meshId);
+        UpgradeSpecs.Entry e = entry(meshId);
         return e == null ? 1f : UpgradeMath.flicker(time, e.spec.coreFlicker(), e.spec.coreFlickerSpeed());
     }
 
     /** Hook 4: the passes after the core glow. {@code pose} is the pose the body was drawn with (the model space of the mesh). */
     static void extras(ItemStack stack, String meshId, ItemDisplayContext ctx, PoseStack pose, MultiBufferSource buffers, WeaponRenderer.Mesh drawn, int tier, float time, int light, int overlay) {
-        UpgradeSpecs.Entry e = UpgradeSpecs.byMesh(meshId);
+        UpgradeSpecs.Entry e = entry(meshId);
         if (e == null || tier >= UpgradeMath.TIER_FAR) return;
         UpgradeSpec s = e.spec;
         PoseStack.Pose p = pose.last();
         List<float[]> glowQuads = drawn.layers[WeaponRenderer.GLOW];
+        if (!meshId.startsWith("up/")) {                                           // a remade dark Djinn weapon: the wave runs through its own glow map, over its own length, and the glow trails its swing
+            if (glowQuads.isEmpty() || drawn.glowTex == null) return;
+            UpgradeMath.waveTable(time, s.veinSpeed(), s.veinWavelength(), s.veinBase(), s.veinPeak(), drawn.ymin, drawn.ymax, TABLE);
+            emitWave(p, buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(drawn.glowTex)), glowQuads, drawn.ymin, drawn.ymax);
+            swing(s, ctx, pose, buffers, drawn, time);
+            return;
+        }
         // ---- the energy veins: the second emissive map, brightness = a wave running up the weapon
         if (!glowQuads.isEmpty()) {
             UpgradeMath.waveTable(time, s.veinSpeed(), s.veinWavelength(), s.veinBase(), s.veinPeak(), s.axisY0(), s.axisY1(), TABLE);
