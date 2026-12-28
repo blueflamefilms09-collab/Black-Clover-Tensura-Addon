@@ -259,7 +259,6 @@ final class SaiyanTechniques3 {
             Entity owner = pr.getOwner();
             Vec3 dir;
             if (owner instanceof LivingEntity o && o.isAlive()) {
-                if (o instanceof Player op && SongTargets.isAlly(p, op)) continue;
                 if (!SaiyanAbilities.allowed(p, o)) continue;
                 dir = o.getBoundingBox().getCenter().subtract(pr.position());
                 if (dir.lengthSqr() < 1.0e-6) dir = p.getLookAngle();

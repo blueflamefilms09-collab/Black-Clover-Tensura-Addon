@@ -203,4 +203,16 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 - FIXED: a Saiyan who lost the tail while another player was far away was still drawn with it when that player came back. `SaiyanTail` now also sends "no tail" when a player comes into view.
 - Seen, left alone: two dragons called a few blocks apart overlap in the sky.
 - Cost: one small packet to a viewer each time a player comes into their view (before: only for players with a tail); nothing per tick.
-- Not tested: more than three players, a slow connection, voice wishes, fights between Saiyans. The script runs by hand, not in GitHub CI.
+- Not tested: more than three players, a slow connection, voice wishes. (Fights between Saiyans: slice 9.) The script runs by hand, not in GitHub CI.
+
+## Slice 9: Saiyans fighting each other
+- TESTED: a dedicated server with three real clients (`python3 tools/ci/multiplayer.py fight`, 225 of 225 checks). Every damaging move of all 13 steps, in base and in the best form, Saiyan against Saiyan of the same step; team mates; Counter, Ki Barrier, God Bind; and a duel to the death, Primal King against Ultra Ego, with race, skills, health and tail checked after the respawn. Picture: `docs/previews/ingame/saiyan_fight.jpg`.
+- FIXED: a Saiyan's Ki moves (Ki Blast, Barrage, Kamehameha, Meteor Rush, Dragon Fist, ...) did nothing to another player. They asked the song rule, where every player without a team is a friend. Now: any player that may be hurt, except creative, spectator, the same scoreboard or FTB team, server PvP off, and protected places. The Saiyan config `hitPlayers` still turns it off.
+- FIXED: the Saiyan bonuses came after the balance law and passed the PvP limit per hit (43% where 40% is allowed). The bonus now stops at `animeMultiversePvpHitCapPercent`. Against creatures nothing changed.
+- FIXED: Meteor Rush is eight blows, each with its own limit, and killed a healthy player with one press. The whole rush now shares one hit's limit against players (20% measured).
+- FIXED: `/skilltest cooldowns` also clears the Saiyan moves' own waits, and `/skilltest refill` also fills stamina.
+- Measured, share of the foe's health per use: signature moves 19 to 40%, Ki moves 11 to 27%, bare fists 1 to 3%. The duel lasted 4 to 5 seconds of both sides using their strongest moves with no waits.
+- For the owner to decide, not changed: between two Saiyans of the same step a form adds almost nothing to the numbers, because the balance law and the limit come first, and bare fists are weak at high steps (health grows, fists do not).
+- Cost: no new packet, entity or tick work.
+- Unit tests after merging the newest main-chat version: 13,871 pass, 0 failed. The fight itself ran before that merge.
+- Not tested: more than two fighting at once, a slow connection, fights in protected land.

@@ -1,8 +1,10 @@
 package com.newuniverse.nusmp.saiyan;
 
+import com.newuniverse.nusmp.NUGameRules;
 import com.newuniverse.nusmp.particle.fx.Fx;
 import com.newuniverse.nusmp.particle.fx.FxOld;
 import com.newuniverse.nusmp.particle.fx.FxThemes;
+import com.newuniverse.nusmp.power.PowerRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -11,6 +13,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 import java.util.Arrays;
@@ -120,10 +123,16 @@ final class SaiyanCombat {
             mul *= 1.0 + r.counterBonus;
             r.counterUntil = -1;
         }
-        e.setAmount((float) (e.getAmount() * mul));
+        e.setAmount(raised(e, mul));
         r.lastCombat = now;
         trainOn(s, e.getEntity(), SaiyanTraining.Cat.MARTIAL, now);
         trainOn(s, e.getEntity(), SaiyanTraining.Cat.PHYSICAL, now);
+    }
+
+    /** The blow after a Saiyan's bonus: against a player the bonus can not lift it past the balance law's share of the health per hit, which was applied before the bonus. */
+    static float raised(LivingIncomingDamageEvent e, double factor) {
+        LivingEntity t = e.getEntity();
+        return PowerRules.dealt(e.getAmount(), factor, t instanceof Player, t.getMaxHealth(), NUGameRules.pvpHitCap(t.level()));
     }
 
     /** Training from a hit on a creature: nothing for a weak one, a share of the category's per-hit value for a worthy one, under the daily cap. */

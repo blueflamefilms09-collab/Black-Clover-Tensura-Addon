@@ -8,8 +8,11 @@ import com.newuniverse.nusmp.saiyan.SaiyanTree;
 import com.newuniverse.nusmp.skill.SaiyanMoveSkill;
 import com.newuniverse.nusmp.skill.SaiyanSignatureSkill;
 import com.newuniverse.nusmp.skill.SaiyanTraitSkills;
+import dev.architectury.networking.NetworkManager;
 import io.github.manasmods.manascore.race.api.RaceAPI;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
+import io.github.manasmods.tensura.menu.ReincarnationMenu;
+import io.github.manasmods.tensura.network.c2s.RequestAbilityModeChangePacket;
 import java.util.List;
 import java.util.TreeSet;
 import net.minecraft.client.Minecraft;
@@ -30,6 +33,7 @@ final class MultiShots {
     private MultiShots() {}
 
     private static int ticks;
+    private static float health;
 
     static void init() {
         NeoForge.EVENT_BUS.addListener(MultiShots::tick);
@@ -40,6 +44,17 @@ final class MultiShots {
     private static void tick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != null) {
+            if (mc.player != null) {
+                float now = mc.player.getHealth();
+                if (now < health) ClientShot.say("mp hurt " + (health - now) + " of " + mc.player.getMaxHealth());
+                if (now <= 0 && health > 0) { ClientShot.say("mp died"); mc.player.respawn(); }
+                health = now;
+            }
+            if (mc.player != null && mc.player.containerMenu instanceof ReincarnationMenu m) {          // a new player cannot be hurt until a race is chosen
+                var pool = m.getRacePool();
+                for (int i = 0; i < pool.size(); i++) if (pool.get(i).getRegistryName().getPath().equals("human")) mc.gameMode.handleInventoryButtonClick(m.containerId, i);
+                mc.gameMode.handleInventoryButtonClick(m.containerId, ReincarnationMenu.CHANGE_RACE_ONLY_SUBMIT_ID);          // without the random starter skill: every run is the same
+            }
             if (mc.screen != null) ClientShot.closeScreen(mc);
             ticks = 0;
         } else if (++ticks > 60 && !(mc.screen instanceof ConnectScreen)) {
@@ -64,6 +79,13 @@ final class MultiShots {
             case "say" -> mc.player.connection.sendChat(arg);
             case "evolve" -> RaceAPI.raceEvolutionPacket(SaiyanRaces.id(arg));
             case "use" -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
+            case "press" -> {                                                                  // the move into the first slot, as the ability menu does, then what the ability key sends
+                NetworkManager.sendToServer(RequestAbilityModeChangePacket.changeAbilityPacket(0, 0, SaiyanRaces.id(arg)));
+                SkillAPI.skillActivationPacket(SaiyanRaces.id(arg), 0, 0);
+            }
+            case "release" -> SkillAPI.skillReleasePacket(SaiyanRaces.id(arg), 0, 0);
+            case "walk" -> mc.options.keyUp.setDown(arg.equals("on"));
+            case "hit" -> mc.level.players().stream().filter(p -> p.getGameProfile().getName().equals(arg)).findFirst().ifPresent(p -> { mc.gameMode.attack(mc.player, p); mc.player.swing(InteractionHand.MAIN_HAND); });
             case "shot" -> ClientShot.shot(mc, "mp_" + arg);
             case "chat" -> mc.gui.getChat().clearMessages(false);
             case "rejoin" -> { mc.level.disconnect(); mc.disconnect(new TitleScreen()); }
