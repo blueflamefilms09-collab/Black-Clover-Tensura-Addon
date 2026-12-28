@@ -73,6 +73,6 @@ def build(reg):
     q("bond", "Teacher and Student", SKILL % "shishou", "mile", "\"Teacher is my sword. I am Teacher's wielder.\"",
       "Hold Shishou, the Shinso sword, as its wielder while you are a Black Cat.\nThere is only one of him in the world, so somebody else may hold him already. You do not need him to reach any rank.", "bond", ["rank_1"])
     q("twin", "Two as One", "anime_multiverse:shishou", "side", "\"Now, together!\"",
-      "Strike with Twin Cast.\nWhen the sword casts a spell, hit a foe within 5 seconds: that hit does 50% more damage.", "twin_cast", ["bond"])
+      "Strike with Twin Cast.\nWhen the sword casts a spell, hit a foe within 5 seconds: that hit does 50% more damage.\nA new sword cannot cast yet. Raise him to level 10 and buy Defence in his System screen.", "twin_cast", ["bond"])
     q("armour", "I Will Not Let You Fall", "minecraft:iron_chestplate", "side", "\"Stay behind me. Or rather, inside me.\"",
       "Let the sword wrap you in its armour.\nIt happens by itself when you fall under 30% health: you take 30% less damage for 10 seconds. 3 minute wait.", "sword_armour", ["bond"])
