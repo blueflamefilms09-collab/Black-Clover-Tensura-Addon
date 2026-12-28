@@ -13,7 +13,7 @@ public final class MagicMoves {
     static { java.util.stream.Stream.of(HearthguardMoves.MOVES, ThornbowMoves.MOVES, DuskAcolyteMoves.MOVES, IronvineMoves.MOVES, SparkwrightMoves.MOVES, MistwalkerMoves.MOVES,
             EmberwingMoves.MOVES, FrostweaverMoves.MOVES, SunpetalMoves.MOVES, RavenshotMoves.MOVES, GraniteMoves.MOVES, FandanceMoves.MOVES, RuneboundMoves.MOVES).forEach(ALL::addAll); }
 
-    public static boolean has(String move) { return ALL.contains(move); }
+    public static boolean has(String move) { return ALL.contains(move) || PartyMagic.ALL.contains(move); }
     public static java.util.Set<String> all() { return ALL; }
 
     /** Before the solid shapes of this move are played, after {@link #draw} at the same moment: some of them hang where the magic says (the wolf of Ragnarok Hunt turns to the real foes). */
@@ -21,6 +21,7 @@ public final class MagicMoves {
 
     /** Adds the magic of a move at a moment (ticks). False = this move has none. */
     public static boolean draw(String move, MagicMesh m, float t) {
+        if (PartyMagic.ALL.contains(move)) { PartyMagic.draw(move, m, t); return true; }
         switch (move) {
             case "totality_path_of_totality" -> PathOfTotality.draw(m, t);
             case "primordial_first_fire_breath" -> FirstFire.draw(m, t);

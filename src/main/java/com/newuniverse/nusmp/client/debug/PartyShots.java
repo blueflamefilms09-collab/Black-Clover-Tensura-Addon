@@ -70,7 +70,7 @@ final class PartyShots {
     /** Ticks to wait before the next call, or 0 when every picture is taken. */
     static int next(Minecraft mc, Player p) {
         if (casts == null) {
-            casts = java.util.Arrays.stream(build()).filter(c -> c.name().startsWith("keel")).toArray(Cast[]::new);
+            casts = java.util.Arrays.stream(build()).filter(c -> c.name().startsWith("cecile")).toArray(Cast[]::new);
             mc.options.hideGui = true;                       // no chat, titles or held shield over the picture
             mc.options.setCameraType(CameraType.FIRST_PERSON);   // the camera is a stand beside the player, see side()
             ClientShot.onServer(mc, p, sp -> {

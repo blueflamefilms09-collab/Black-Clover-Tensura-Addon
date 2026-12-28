@@ -61,7 +61,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         private final long start;
         /** It has flowing magic (the setting is on and the move has one). */
         final boolean magic;
-        private Cast(FollowerFx.Move move, VfxInstance inst, long start) { this.start = start; this.move = move; this.inst = inst; this.magic = remade && MagicMoves.has(move.id()); this.file = file(move.id()); }
+        private Cast(FollowerFx.Move move, VfxInstance inst, long start) { this.start = start; this.move = move; this.inst = inst; this.magic = (remade || move.id().startsWith("party_")) && MagicMoves.has(move.id()); this.file = file(move.id()); }
         /** The file, or null while it is being read (or when it is missing: logged once). */
         public FollowerFxData data() { return file.getNow(null); }
         /** Over, or left behind by a change of world (then its effect is no longer ticked). The clock may step back a little: the server corrects a client that ran ahead. */

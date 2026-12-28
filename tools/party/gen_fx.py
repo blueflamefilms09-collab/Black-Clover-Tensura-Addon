@@ -35,9 +35,12 @@ def band(m, c, n, r0, r1, col, segs=16, turn=0.0, part=1.0):
         m.face([c + u * r0, c + u * r1, c + v * r1, c + v * r0], col, None, False)
 
 
+FLOWING = [False]                                   # set per move while baking
+
+
 def sigil(m, c, n, r, col, t, hot=WHITE, points=6):
     """a magic circle: two bands, a star polygon turning one way and small runes the other"""
-    if r <= 0.05: return
+    if r <= 0.05 or FLOWING[0]: return      # these moves wear the textured sigils of vfx/client/follower/magic/PartyMagic
     x, y, n = basis(n); c = V(c)
     band(m, c, n, r * .93, r, col, 20); band(m, c, n, r * .55, r * .60, col, 14)
     at = lambda a, k: c + (x * cos(a) + y * sin(a)) * r * k
@@ -1584,6 +1587,17 @@ B.E = {k: (k, z, rigid, flags) for k, (_, _, z, rigid, flags) in FX.items()}
 B.load = lambda path: (lambda k: types.SimpleNamespace(DURATION=FX[k][1], effect=FX[k][0]))(os.path.basename(path))
 
 
+def solid_only(name):
+    """the solid things of a move whose light is flowing magic: the meteors keep their stones"""
+    def stone(m, t, spot, start, r, hit, seed=0):
+        if 3 < t < hit:
+            k = ((t - 3) / (hit - 3)) ** 1.6; rock(m, V(start) + (V(spot) - V(start)) * k, r * .8, t + seed)
+    if name.endswith("great_meteor"): return lambda m, t: stone(m, t, (0, 0, 12), (-3, 17, 4), 2.1, 24, 3)
+    if name.endswith("twin_meteor"): return lambda m, t: (stone(m, t, (-1.6, 0, 11), (-8, 13, 5), .95, 17), stone(m, t - 3, (1.6, 0, 13), (8, 14, 7), .95, 17, 9))
+    if name.endswith("meteor"): return lambda m, t: stone(m, t, (0, 0, 12), (-5, 13, 6), 1.0, 17)
+    return lambda m, t: None
+
+
 def preview(hero):
     """the same shapes the file holds, seen from the side and behind, at dusk"""
     rows, peak = [], {}
@@ -1606,6 +1620,8 @@ def preview(hero):
 
 
 if __name__ == "__main__":
-    for k in FX: B.bake(k)
+    for k in FX:
+        if k.startswith("party_cecile_"): FX[k] = (solid_only(k), *FX[k][1:])      # the textured magic draws the rest
+        B.bake(k)
     preview("cecile"); preview("dogora"); preview("krena"); preview("keel")
     for h in REST: preview(h)
