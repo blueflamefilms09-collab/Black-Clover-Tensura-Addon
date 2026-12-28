@@ -47,8 +47,10 @@ public final class SaiyanNet {
         String step = SaiyanRaceLink.current(p) == null ? "" : SaiyanRaceLink.current(p).getPath();
         List<String> lines = new java.util.ArrayList<>();
         for (SaiyanTree.Node n : SaiyanTree.ALL)
-            if (!step.isEmpty() && step.equals(n.parent()) && lines.size() < 6)
-                lines.add(n.name() + " - " + String.format(java.util.Locale.ROOT, "%,d", Math.round(n.ep())) + " EP" + (n.need() > 0 ? ", " + n.deed() + " x" + n.need() : ""));
+            if (!step.isEmpty() && step.equals(n.parent()) && lines.size() < 6) {
+                lines.add(n.name() + " - " + String.format(java.util.Locale.ROOT, "%,d", Math.round(n.ep())) + " EP");
+                if (n.need() > 0) lines.add("  " + SaiyanDeeds.progress(p, n));
+            }
         PacketDistributor.sendToPlayer(p, new Status(step, lines));
     }
 

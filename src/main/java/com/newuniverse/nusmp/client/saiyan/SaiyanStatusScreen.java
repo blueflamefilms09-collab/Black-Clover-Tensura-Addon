@@ -49,9 +49,11 @@ final class SaiyanStatusScreen extends Screen {
         cy += 4;
         g.drawString(font, status.lines().isEmpty() ? "No further step" : "Next step (evolve in the Tensura menu)", x + 10, cy, ORANGE, false);
         for (String line : status.lines()) {
-            cy += 11;
-            if (cy > y + H - 10) break;
-            g.drawString(font, font.plainSubstrByWidth(line, W - 20), x + 10, cy, TEXT, false);
+            for (var part : font.split(Component.literal(line), W - 20)) {
+                cy += 10;
+                if (cy > y + H - 10) return;
+                g.drawString(font, part, x + 10, cy, line.startsWith(" ") ? LENS : TEXT, false);
+            }
         }
     }
 
