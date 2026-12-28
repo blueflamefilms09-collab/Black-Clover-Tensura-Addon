@@ -223,7 +223,11 @@ public final class AvatarGod {
         }
         if (near.isEmpty()) { AvatarPathService.say(p, "need_near", "No avatar is near you."); return false; }
         if (!pay.getAsBoolean()) return false;
-        near.forEach(e -> AvatarCombat.strike(e.getKey(), e.getValue(), (LivingEntity) hit.getEntity()));
+        LivingEntity t = (LivingEntity) hit.getEntity();
+        for (var e : near) {
+            AvatarCombat.strike(e.getKey(), e.getValue(), t);
+            t.invulnerableTime = 0;                                    // they strike together: without this only the first one counts
+        }
         return true;
     }
 
