@@ -772,3 +772,17 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - Admin: `/skilltest grant <player> book_painting`. Pictures in the game: commit token `[shot-paint]`.
 - Not done: Painted Menagerie and the smaller Painting pages, the painted knights' weapons and armour.
 
+
+## Painter, batch 3 (2026-12-28, owner saw the film and pictures first: "Put all six in")
+
+- NEW: seven more block figures sculpted in Blender (`tools/blender/painting_spells.py two`: serpent neck and coil, vouivre, earth
+  giant, wave and rider, siren, hall, shield-maiden), scenes in `PaintLegends`. Two textures: `magic_kit_painting_two`,
+  `magic_flow_painting`. Looks 9 to 14 in `SpellLooks`.
+- REPLACED (look only): Souterrain Groundswell, Sirene's Game, Four-Headed Lindworm, Phantom Dragon Vouivre's Shout, Souterrain
+  Giant, Twilight of Valhalla. God's Game: the cloud god's raised arm is lowered so that his face is seen.
+- KEPT: damage, cooldowns, timing, and the older looks with `visual.flowingMagic` off (their effects are still sent, hidden).
+- Cost, most faces at once: groundswell 2092, sirens 2097, lindworm 2508, vouivre 1368, her shout's burst 441, giant 1418, hall
+  2505 (limit 2600 per effect). One extra effect per cast (Vouivre's Shout two); at most 8 effect packets a cast (giant, over 3 s).
+- Admin: `/skilltest grant <player> book_painting`. Pictures in the game: commit token `[shot-paint]`.
+- Not done: the eleven smaller Painting pages, Counter Palette as a passive (list for the owner first), the painted knights' gear.
+- Known: the serpent, the wave and the sirens grow with the spell's size; the giant and the vouivre keep one size.

@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.book;
 
 import com.newuniverse.nusmp.balance.BalanceLaw;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -15,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
  * effects) with the helpers every other page uses, and the picture is a LAYERED effect of the existing {@link VfxShape}s (three to five shapes per cast in the character's own colours, so a
  * character's page reads richer than a basic one) sent to nearby players only through {@link VfxSpawn}, which is inside the performance packet budget. No new shape, texture or sound.
  *
- * <p>Worst case per cast (the doc repeats this): at most 7 effect packets (a zone adds one packet per 40 ticks at most), one zone per cast that lasts at most 10 s and runs every 20 ticks, at
+ * <p>Worst case per cast (the doc repeats this): at most 8 effect packets (a zone adds one packet per 40 ticks at most), one zone per cast that lasts at most 10 s and runs every 20 ticks, at
  * most 8 live targets hurt per hit loop, no entity is spawned, no chunk is loaded, no block is placed. The cooldowns are 10 to 90 s. The two spells that cost the caster blood (Vanica's, and
  * Gadjah's Ultimate Magic that burns life force) refuse to be cast when the price would leave under 1 heart and charge it through the usual self-damage law.
  * Effects the sources did not describe precisely are marked "inferred" in the doc: the numbers are this mod's, the names and the intent are the series'.
@@ -38,6 +39,19 @@ public final class CharacterArtsRest {
     private static void fx(ServerPlayer p, VfxShape shape, Vec3 from, Vec3 to, int color, int ticks, float power) {
         VfxSpawn.send(p.serverLevel(), shape, from, to, color, ticks, power);
     }
+
+    /** The spell's own drawing ({@link SpellLooks}); with {@code visual.flowingMagic} off nothing of it is shown. */
+    private static void legend(ServerPlayer p, int look, int part, Vec3 from, Vec3 to, int color, int ticks, float power) {
+        VfxSpawn.look(p.serverLevel(), look, part | SpellLooks.EXTRA, VfxShape.PAINT_BEAST, null, from, to, color, ticks, power);
+    }
+
+    /** A piece of the look before it: shown only with that setting off. */
+    private static void hidden(ServerPlayer p, int look, VfxShape shape, Vec3 from, Vec3 to, int color, int ticks, float power) {
+        VfxSpawn.look(p.serverLevel(), look, SpellLooks.HIDE, shape, null, from, to, color, ticks, power);
+    }
+
+    /** Straight ahead, level, also for one who looks at their feet. */
+    private static Vec3 ahead(ServerPlayer p) { return Vec3.directionFromRotation(0, p.getYRot()); }
 
     private static void push(LivingEntity t, Vec3 dir, double h, double up) {
         t.setDeltaMovement(dir.x * h, up, dir.z * h);
@@ -103,9 +117,10 @@ public final class CharacterArtsRest {
             t.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0));
             push(t, dir, 0.9, 0.3);
         }
-        fx(p, VfxShape.PAINT_STROKE, p.getEyePosition(), end, PAINT_EARTH, 14, 1.2f);
+        legend(p, SpellLooks.GROUNDSWELL, SpellLooks.CAST, p.position(), p.position().add(ahead(p).scale(13 * s)), PAINT_EARTH, 34, 1f);
+        hidden(p, SpellLooks.GROUNDSWELL, VfxShape.PAINT_STROKE, p.getEyePosition(), end, PAINT_EARTH, 14, 1.2f);
         b.vfx(p, VfxShape.PAINT_TRAIL, a, end, 18, 1.2f * s);
-        fx(p, VfxShape.EARTH_RISE, end, end.add(0, 1, 0), PAINT_EARTH, 22, 1.4f);
+        hidden(p, SpellLooks.GROUNDSWELL, VfxShape.EARTH_RISE, end, end.add(0, 1, 0), PAINT_EARTH, 22, 1.4f);
         return true;
     }
 
@@ -122,10 +137,11 @@ public final class CharacterArtsRest {
             t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
             push(t, dir, 1.0, 0.25);
         }
-        fx(p, VfxShape.PAINT_STROKE, a, end, PAINT_BLUE, 14, 1.2f);
+        legend(p, SpellLooks.SIRENS, SpellLooks.CAST, a, end, PAINT_BLUE, 34, 1f);
+        hidden(p, SpellLooks.SIRENS, VfxShape.PAINT_STROKE, a, end, PAINT_BLUE, 14, 1.2f);
         b.vfx(p, VfxShape.PAINT_BEAST, a.add(dir.scale(2)), end, 20, 0.9f * s);
-        fx(p, VfxShape.WATER_SPLASH, end, end.add(0, 1, 0), PAINT_ICE, 20, 1.5f);
-        fx(p, VfxShape.WATER_RING, end, end.add(0, 1, 0), PAINT_BLUE, 20, 2.0f);
+        hidden(p, SpellLooks.SIRENS, VfxShape.WATER_SPLASH, end, end.add(0, 1, 0), PAINT_ICE, 20, 1.5f);
+        hidden(p, SpellLooks.SIRENS, VfxShape.WATER_RING, end, end.add(0, 1, 0), PAINT_BLUE, 20, 2.0f);
         return true;
     }
 
@@ -149,11 +165,12 @@ public final class CharacterArtsRest {
                 default -> t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
             }
         }
+        legend(p, SpellLooks.LINDWORM, SpellLooks.CAST, p.position(), p.position().add(ahead(p).scale(range)), SpellLooks.aim(p.getXRot(), range), 48, 1f);
         b.vfx(p, VfxShape.PAINT_BEAST, p.position().add(0, 1.5, 0), eye.add(look.scale(range)), 30, 1.3f * s);
-        fx(p, VfxShape.PAINT_TRAIL, eye.add(side.scale(-1.2)), eye.add(look.scale(range)).add(side.scale(-3)), PAINT_FIRE, 18, 1.1f);
-        fx(p, VfxShape.PAINT_TRAIL, eye.add(side.scale(-0.4)), eye.add(look.scale(range)).add(side.scale(-1)), PAINT_ICE, 18, 1.1f);
-        fx(p, VfxShape.PAINT_TRAIL, eye.add(side.scale(0.4)), eye.add(look.scale(range)).add(side.scale(1)), PAINT_WIND, 18, 1.1f);
-        fx(p, VfxShape.PAINT_TRAIL, eye.add(side.scale(1.2)), eye.add(look.scale(range)).add(side.scale(3)), PAINT_EARTH, 18, 1.1f);
+        hidden(p, SpellLooks.LINDWORM, VfxShape.PAINT_TRAIL, eye.add(side.scale(-1.2)), eye.add(look.scale(range)).add(side.scale(-3)), PAINT_FIRE, 18, 1.1f);
+        hidden(p, SpellLooks.LINDWORM, VfxShape.PAINT_TRAIL, eye.add(side.scale(-0.4)), eye.add(look.scale(range)).add(side.scale(-1)), PAINT_ICE, 18, 1.1f);
+        hidden(p, SpellLooks.LINDWORM, VfxShape.PAINT_TRAIL, eye.add(side.scale(0.4)), eye.add(look.scale(range)).add(side.scale(1)), PAINT_WIND, 18, 1.1f);
+        hidden(p, SpellLooks.LINDWORM, VfxShape.PAINT_TRAIL, eye.add(side.scale(1.2)), eye.add(look.scale(range)).add(side.scale(3)), PAINT_EARTH, 18, 1.1f);
         return true;
     }
 
@@ -163,10 +180,12 @@ public final class CharacterArtsRest {
         Vec3 eye = p.getEyePosition(), dir = p.getViewVector(1f);
         b.castCircle(p, 1.2f);
         p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 100, 0));
+        legend(p, SpellLooks.VOUIVRE, SpellLooks.CAST, p.position(), p.position().add(ahead(p).scale(14)), SpellLooks.aim(p.getXRot(), p.pick(44, 1f, false).getLocation().distanceTo(eye)), 48, 1f);
         b.vfx(p, VfxShape.PAINT_EMERGE, p.position(), p.position().add(0, 2, 0), 40, 1.4f * s);
-        fx(p, VfxShape.PAINT_BEAST, p.position().add(0, 1.5, 0), eye.add(dir.scale(6)), PAINT_GOLD, 40, 1.5f * s);
+        hidden(p, SpellLooks.VOUIVRE, VfxShape.PAINT_BEAST, p.position().add(0, 1.5, 0), eye.add(dir.scale(6)), PAINT_GOLD, 40, 1.5f * s);
         SpellRuntime.bolt(p, eye, dir.scale(2.2), 1.0 * s, 20, false, null, (bolt, t) -> { }, (bolt, at) -> {
-            fx(p, VfxShape.MAGIC_CIRCLE_EXPLOSION, at, at.add(0, 1, 0), PAINT_GOLD, 22, 2.0f * s);
+            legend(p, SpellLooks.VOUIVRE, SpellLooks.BURST, at, at, PAINT_GOLD, 22, 0.53f * s);                  // drawn 3.5 blocks wide, as far as it hurts
+            hidden(p, SpellLooks.VOUIVRE, VfxShape.MAGIC_CIRCLE_EXPLOSION, at, at.add(0, 1, 0), PAINT_GOLD, 22, 2.0f * s);
             int n = 0;
             for (LivingEntity t : GrimoireBook.around(p, at, 3.5 * s)) {
                 if (n++ >= MAX_HITS) break;
@@ -174,7 +193,7 @@ public final class CharacterArtsRest {
                 push(t, t.position().subtract(at).normalize(), 1.0, 0.4);
             }
         });
-        fx(p, VfxShape.PAINT_TRAIL, eye, eye.add(dir.scale(44)), PAINT_GOLD, 20, 1.3f * s);
+        hidden(p, SpellLooks.VOUIVRE, VfxShape.PAINT_TRAIL, eye, eye.add(dir.scale(44)), PAINT_GOLD, 20, 1.3f * s);
         return true;
     }
 
@@ -183,9 +202,10 @@ public final class CharacterArtsRest {
         float r = 4.5f * GrimoireBook.size(i, p);
         Vec3 c = GrimoireBook.aim(p, 20);
         b.castCircle(p, 1.1f);
-        fx(p, VfxShape.PAINT_EMERGE, c, c.add(0, 2, 0), PAINT_EARTH, 70, 1.8f);
-        fx(p, VfxShape.PAINT_BEAST, c, c.add(0, 4, 0), PAINT_EARTH, 70, 2.0f);
-        fx(p, VfxShape.EARTH_RISE, c, c.add(0, 1, 0), PAINT_EARTH, 30, r);
+        legend(p, SpellLooks.EARTH_GIANT, SpellLooks.CAST, c, c.add(ahead(p).scale(10)), PAINT_EARTH, 80, 1f);
+        hidden(p, SpellLooks.EARTH_GIANT, VfxShape.PAINT_EMERGE, c, c.add(0, 2, 0), PAINT_EARTH, 70, 1.8f);
+        hidden(p, SpellLooks.EARTH_GIANT, VfxShape.PAINT_BEAST, c, c.add(0, 4, 0), PAINT_EARTH, 70, 2.0f);
+        hidden(p, SpellLooks.EARTH_GIANT, VfxShape.EARTH_RISE, c, c.add(0, 1, 0), PAINT_EARTH, 30, r);
         for (int k = 0; k < 3; k++) {
             SpellRuntime.later(p.serverLevel(), 20 + k * 20, () -> {
                 if (gone(p)) return;
@@ -195,7 +215,7 @@ public final class CharacterArtsRest {
                     b.hurt(i, p, t, mode, 7f);
                     push(t, t.position().subtract(c).normalize(), 0.8, 0.35);
                 }
-                fx(p, VfxShape.EARTH_FISSURE, c, c.add(0, 1, 0), PAINT_EARTH, 16, r * 0.6f);
+                hidden(p, SpellLooks.EARTH_GIANT, VfxShape.EARTH_FISSURE, c, c.add(0, 1, 0), PAINT_EARTH, 16, r * 0.6f);
             });
         }
         return true;
@@ -206,9 +226,10 @@ public final class CharacterArtsRest {
         float r = 6f * GrimoireBook.size(i, p);
         Vec3 c = p.position();
         b.castCircle(p, 1.4f);
-        fx(p, VfxShape.PAINT_EMERGE, c, c.add(0, 4, 0), PAINT_GOLD, 220, 2.2f);
-        fx(p, VfxShape.PAINT_BEAST, c, c.add(0, 4, 0), PAINT_GOLD, 220, 2.4f);
-        fx(p, VfxShape.DIVINE_HALO, c.add(0, 4, 0), c.add(0, 5, 0), PAINT_GOLD, 220, 1.6f);
+        legend(p, SpellLooks.TWILIGHT, SpellLooks.ZONE, c, c.add(0, 1, 0), PAINT_GOLD, 220, r);
+        hidden(p, SpellLooks.TWILIGHT, VfxShape.PAINT_EMERGE, c, c.add(0, 4, 0), PAINT_GOLD, 220, 2.2f);
+        hidden(p, SpellLooks.TWILIGHT, VfxShape.PAINT_BEAST, c, c.add(0, 4, 0), PAINT_GOLD, 220, 2.4f);
+        hidden(p, SpellLooks.TWILIGHT, VfxShape.DIVINE_HALO, c.add(0, 4, 0), c.add(0, 5, 0), PAINT_GOLD, 220, 1.6f);
         SpellRuntime.zone(p.serverLevel(), 220, 20, age -> {
             if (gone(p) || age < 60) return;                                                              // the delay
             int n = 0;
@@ -219,7 +240,7 @@ public final class CharacterArtsRest {
                 t.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 1));
                 t.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 60, 2));
             }
-            if (age == 60) fx(p, VfxShape.MAGIC_CIRCLE_EXPLOSION, c, c.add(0, 1, 0), PAINT_GOLD, 24, r * 0.5f);
+            if (age == 60) hidden(p, SpellLooks.TWILIGHT, VfxShape.MAGIC_CIRCLE_EXPLOSION, c, c.add(0, 1, 0), PAINT_GOLD, 24, r * 0.5f);
         });
         return true;
     }

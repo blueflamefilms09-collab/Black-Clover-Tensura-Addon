@@ -15,8 +15,8 @@ final class PaintGrand {
     private static final int SMOKE_DARK = 0xFF6B5A4C, DUST = 0xFFB79A78, GOLD = 0xFFFFD860, PALE = 0xFFFFF4C8;
     private PaintGrand() {}
 
-    private static float back(float x) { x = clamp(x) - 1; return 1 + 2.7f * x * x * x + 1.7f * x * x; }      // past the mark, then home
-    private static int grey(float k) { int g = Math.round(255 * clamp(k)); return 0xFF000000 | g << 16 | g << 8 | g; }
+    static float back(float x) { x = clamp(x) - 1; return 1 + 2.7f * x * x * x + 1.7f * x * x; }      // past the mark, then home
+    static int grey(float k) { int g = Math.round(255 * clamp(k)); return 0xFF000000 | g << 16 | g << 8 | g; }
 
     // ------------------------------------------------------------------ pieces
     static final int BALL = 0, COLUMN = 1;
@@ -57,27 +57,27 @@ final class PaintGrand {
         }
     }
     /** A stream of storm along the points X, Y, Z with the half width W (FlowParts), n of them. */
-    private static void stream(MagicMesh m, int band, int n, float t, float left) {
-        int sides = 9;
+    static void stream(MagicMesh m, int band, int n, float t, float left) { stream(m, STORM_PAINTING, band, n, 9, t, left); }
+    static void stream(MagicMesh m, int tex, int band, int n, int sides, float t, float left) {
         for (int i = 0; i < n; i++) {
             int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); float dx = X[b] - X[a], dy = Y[b] - Y[a], dz = Z[b] - Z[a], l = Math.max(1e-4f, (float) Math.sqrt(dx * dx + dy * dy + dz * dz)); dx /= l; dy /= l; dz /= l;
             float ux = Math.abs(dy) > 0.9f ? 1 : 0, uy = 1 - ux, px = dy * 0 - dz * uy, py = dz * ux, pz = dx * uy - dy * ux; l = Math.max(1e-4f, (float) Math.sqrt(px * px + py * py + pz * pz)); px /= l; py /= l; pz /= l;
             float qx = dy * pz - dz * py, qy = dz * px - dx * pz, qz = dx * py - dy * px, f = i / (n - 1f), on = left * smooth(f * 5 + 0.15f) * smooth((1 - f) * 7 + 0.25f);
             for (int k = 0; k <= sides; k++) { float g = k % sides * TAU / sides, w = W[i] * (1 + 0.16f * sin(2 * g + f * 15 - t * 0.9f)), c = cos(g) * w, s = sin(g) * w; m.node(X[i] + px * c + qx * s, Y[i] + py * c + qy * s, Z[i] + pz * c + qz * s, f * 1.6f - t * 0.09f, (band + 0.04f + 0.92f * k / sides) / 4f, alpha(0xFFFFFFFF, on)); }
         }
-        m.net(STORM_PAINTING, false, sides + 1);
+        m.net(tex, false, sides + 1);
     }
     /** Tongues of flame, or of frost, licking off a storm. */
-    private static void tongues(MagicMesh m, float x, float y, float z, float r, float h, float t, int count, int color, float left) {
+    static void tongues(MagicMesh m, float x, float y, float z, float r, float h, float t, int count, int color, float left) {
         for (int i = 0, n = m.some(count, count / 3); i < n; i++) { float f = frac(t * 0.045f + rnd(i, 3)), a = i * 2.4f + t * 0.16f, q = r * (0.75f + 0.45f * f); m.sprite(LICK, true, x + cos(a) * q, y + h * (0.25f + 0.95f * f), z + sin(a) * q, r * (0.30f + 0.28f * rnd(i, 5)) * sin(PI * clamp(f * 1.1f)), 0.5f * sin(a), alpha(color, left * (1 - f) * 0.9f)); }
     }
     /** Dust thrown out over the ground. */
-    private static void dust(MagicMesh m, float x, float y, float z, float r, float e, int color, int count) {
+    static void dust(MagicMesh m, float x, float y, float z, float r, float e, int color, int count) {
         if (e <= 0 || e >= 1) return;
         for (int i = 0, n = m.some(count, count / 2); i < n; i++) { float a = i * 2.4f, v = 0.55f + 0.5f * rnd(i, 7), q = r * v * ease(e); m.sprite(SMOKE, false, x + cos(a) * q, y + 0.25f + (0.5f + 0.8f * rnd(i, 8)) * e * r * 0.3f, z + sin(a) * q, r * (0.18f + 0.26f * e), a + e, alpha(color, 0.62f * (1 - e) * smooth(e * 8))); }
     }
     /** Chunks of the ground flung up and falling again. */
-    private static void rubble(MagicMesh m, float x, float y, float z, float r, float high, float time, float life, int count, int salt) {
+    static void rubble(MagicMesh m, float x, float y, float z, float r, float high, float time, float life, int count, int salt) {
         float e = time / life; if (e <= 0 || e >= 1) return;
         for (int i = 0, n = m.some(count, count / 2); i < n; i++) {
             float a = i * 2.4f + salt, v = 0.45f + 0.65f * rnd(i, salt), up = high * (0.5f + 0.7f * rnd(i, salt + 1)) * 4 * e * (1 - e), s = (0.030f + 0.030f * rnd(i, salt + 2)) * smooth((1 - e) * 5);
@@ -85,11 +85,11 @@ final class PaintGrand {
         }
     }
     /** Slabs of ground pushed up in a ring, leaning outwards. */
-    private static void slabs(MagicMesh m, float x, float y, float z, float r, float size, float up, int count, int salt) {
+    static void slabs(MagicMesh m, float x, float y, float z, float r, float size, float up, int count, int salt) {
         for (int i = 0, n = m.some(count, count / 2); i < n; i++) { float a = i * TAU / n + 0.3f * rnd(i, salt), q = r * (0.86f + 0.28f * rnd(i, salt + 1)), s = size * (0.7f + 0.6f * rnd(i, salt + 2)); PaintFigure.rest(); for (int j = 0; j < 3; j++) PaintFigure.bend(j, sin(a) * 0.65f, a * 3, -cos(a) * 0.65f); chunk(m, i % 4 == 3 ? 2 : i % 2, x + cos(a) * q, y - s * 5 * (1 - up), z + sin(a) * q, s); }
     }
     /** Paint that bursts from a point: long drops that stretch along their way, and fall. */
-    private static void spatter(MagicMesh m, float x, float y, float z, float r, float e, int count, int salt, int low, int high) {
+    static void spatter(MagicMesh m, float x, float y, float z, float r, float e, int count, int salt, int low, int high) {
         if (e <= 0 || e >= 1) return;
         for (int i = 0, n = m.some(count, count / 2); i < n; i++) {
             float a = i * 2.4f + salt, v = 0.5f + 0.6f * rnd(i, salt), lift = 0.35f + 0.9f * rnd(i, salt + 1), q = r * v * ease(e), h = r * lift * (2.6f * e - 2.9f * e * e), l = r * 0.34f * (1 - e), w = r * (0.045f + 0.05f * rnd(i, salt + 2)) * (1 - e * e);
@@ -100,7 +100,7 @@ int c = i % 3 == 0 ? high : low; float dx = cos(a) * l, dy = l * (lift - 1.8f * 
         m.sprite(PAINT_SPLASH, false, x, y + 0.1f, z, r * (0.35f + 0.5f * ease(e)), salt + e * 0.4f, alpha(low, 0.9f * (1 - e)));
     }
     /** A heavy blow: a white flash, cracked ground, spears of light, two rings, embers and rolling dust. {@code time} in ticks since it landed. */
-    private static void impact(MagicMesh m, float x, float y, float z, float r, float time, int hot, int pale) {
+    static void impact(MagicMesh m, float x, float y, float z, float r, float time, int hot, int pale) {
         if (time < 0) return; float e = clamp(time / 16);
         m.sign(CRACK, false, x, y + 0.03f, z, 0, 1, 0, r * 1.25f * ease(time / 3), 0.7f, alpha(0xFF140C08, 0.95f * (1 - smooth((time - 16) / 10))));
         if (e >= 1) return;
@@ -111,14 +111,14 @@ int c = i % 3 == 0 ? high : low; float dx = cos(a) * l, dy = l * (lift - 1.8f * 
         dust(m, x, y, z, r * 1.3f, e, DUST, 16);
     }
     /** One of the three kinds of chunk; the others are shrunk away. */
-    private static void chunk(MagicMesh m, int kind, float x, float y, float z, float s) { PaintFigure.RUBBLE.part(m, kind, x, y, z, s); }
+    static void chunk(MagicMesh m, int kind, float x, float y, float z, float s) { PaintFigure.RUBBLE.part(m, kind, x, y, z, s); }
     /** A splat of wet paint lying on the ground. */
-    private static void splat(MagicMesh m, float x, float y, float z, float r, float turn, int color, float left) { m.sign(PAINT_SPLASH, false, x, y, z, 0, 1, 0, r, turn, alpha(color, left)); }
-    private static void sparks(MagicMesh m, float x, float y, float z, float r, float h, float t, int count, int color, float left) {
+    static void splat(MagicMesh m, float x, float y, float z, float r, float turn, int color, float left) { m.sign(PAINT_SPLASH, false, x, y, z, 0, 1, 0, r, turn, alpha(color, left)); }
+    static void sparks(MagicMesh m, float x, float y, float z, float r, float h, float t, int count, int color, float left) {
         for (int i = 0, n = m.some(count, count / 3); i < n; i++) { float f = frac(t * (0.018f + 0.02f * rnd(i, 1)) + rnd(i, 2)), a = i * 2.4f + f * 2; m.sprite(SPARK, true, x + cos(a) * r * (0.35f + 0.75f * rnd(i, 4)), y + h * f, z + sin(a) * r * (0.35f + 0.75f * rnd(i, 4)), 0.10f + 0.12f * rnd(i, 6), a, alpha(color, left * sin(PI * f))); }
     }
     /** Rays that fan out behind a figure. */
-    private static void rays(MagicMesh m, float x, float y, float z, float r, float t, int color, float left) {
+    static void rays(MagicMesh m, float x, float y, float z, float r, float t, int color, float left) {
         for (int i = 0; i < 9; i++) { float a = i * TAU / 9 + t * 0.012f, l = r * (0.75f + 0.35f * sin(i * 1.9f + t * 0.07f)), dx = (m.eye(2) - z), dz = -(m.eye(0) - x), d = Math.max(1e-3f, (float) Math.sqrt(dx * dx + dz * dz)); dx /= d; dz /= d; m.streak(STREAK, true, x + dx * cos(a) * r * 0.2f, y + sin(a) * r * 0.2f, z + dz * cos(a) * r * 0.2f, dx * cos(a) * l, sin(a) * l, dz * cos(a) * l, r * 0.10f, alpha(color, left * 0.55f), alpha(color, 0)); }
     }
 
@@ -163,8 +163,8 @@ float bx = x + 1.6f * (x - m.eye(0)) / 14, bz = z + 1.6f * (z - m.eye(2)) / 14; 
         rays(m, bx, y + 7.0f, bz, 9.5f * hit, t, 0xFFBFE8FF, left); m.halo(bx, y + 7.2f, bz, 3.4f, 7.5f * hit, alpha(0xFF9AD8FF, 0.42f * left)); m.halo(bx, y + 7.2f, bz, 1.4f, 3.2f * hit, alpha(0xFFFFFFFF, 0.5f * left));
         PaintFigure.rest(); float b = 0.03f * sin(t * 0.09f), blow = smooth((t - 12) / 10), knock = 0.10f * sin(t * 0.13f);
         PaintFigure.bend(0, b * 0.5f, -0.16f * blow, 0); PaintFigure.bend(1, 0.10f + b, 0.22f * sin(t * 0.045f) - 0.1f, 0);
-        PaintFigure.bend(2, -0.05f + knock * 1.6f, 0, 0.55f + 0.45f * blow); PaintFigure.bend(3, -1.0f - 0.95f * blow, 0, -0.35f);      // both fists raised, the left one leads
-        PaintFigure.bend(5, 0.10f - knock * 1.2f, 0, -0.60f - 0.10f * blow); PaintFigure.bend(6, -1.0f - 0.45f * blow, 0, 0.55f);
+        PaintFigure.bend(2, 0.10f + knock * 1.2f, 0, 0.62f + 0.18f * blow); PaintFigure.bend(3, -0.85f - 0.45f * blow, 0, 0.10f);      // both fists held low and wide, so that his face is seen
+        PaintFigure.bend(5, 0.05f - knock * 1.2f, 0, -0.62f - 0.12f * blow); PaintFigure.bend(6, -0.95f - 0.35f * blow, 0, 0.10f);
         PaintFigure.bend(8, 0, 0.03f * sin(t * 0.05f), 0);
         float rise = mix(-5, 0, in); PaintFigure.CLOUD_GOD.draw(m, x, y + 1.6f + rise, z, size, 2.25f, 0, -9, mix(-2, 8, hit) * left + (left - 1) * 3, 1.4f, 0xFFFFFFFF);
         for (int i = 0, n = m.some(16, 8); i < n; i++) { float a = i * 2.4f + t * 0.008f, q = 2.0f + 2.1f * rnd(i, 1); m.sprite(CLOUD, false, x + cos(a) * q * 1.7f, y - 0.4f + 0.9f * rnd(i, 2), z + sin(a) * q * 1.3f, 1.5f + 0.9f * rnd(i, 3), 0.2f * sin(a), alpha(0xFFF4F8FF, 0.72f * hit * left)); }

@@ -1,17 +1,19 @@
 """The figures of Rill-style Painting Magic: war god, cloud god, earth fist, sword of light. Minecraft-like boxes, built, lit and baked in Blender (bpy), then coloured pixel by pixel in small ramps.
-Run: python tools/blender/painting_spells.py <out folder> [preview.png]
+Run: python tools/blender/painting_spells.py <out folder> [two]     (two: the second sheet, magic_kit_painting_two.png: lindworm, vouivre, earth giant, mud riders and their wave, sirens, hall and shield-maidens)
 Units: 1 = K pixels of the texture (at the size they are drawn that is Minecraft's own 16 pixels a block). Front +z, up +y. Writes <model>.txt ("b name parent px py pz" = a joint, "q joint" + 4 corners x y z u v) and magic_kit_painting.png.
 Own designs after the idea of each spell; no picture of the show is used or copied."""
 import bpy, sys, math, zlib
 import numpy as np
 from mathutils import Vector as V, Euler, Matrix
 SIZE, K = 1024, 2
-OUT = sys.argv[1]
+OUT = sys.argv[1]; TWO = sys.argv[2:3] == ['two']
 R = {k: np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in c.split()], float) for k, c in {
     'gold': '4A2A08 8A5510 C98A1C F0BC34 FFE070 FFF9C8', 'fur': '7A6A58 B5A58A DDD0B2 F4ECD6 FFFFFF', 'hair': '6E7486 A3A9BA D0D5E0 EEF1F6 FFFFFF',
     'skin': '5A2A1C 8E4E30 BE7A4C E2A673 F7CD9E', 'cape': '0E1638 182A60 234490 3568C0 5C98E6', 'leather': '2A160E 4A2A18 6E4426 946238 BC8A54',
     'pelt': 'A08C5C CDBB8C E8DCB6 F7F0D8 FFFDF2 FFFFFF', 'petal': '0E5A8C 1E8CC8 38C0EC 8CE6FF E8FCFF', 'marble': '2E3850 566580 8896AE B8C4D4 DDE5EE F6F9FC FFFFFF', 'cloth': '34435F 6A7C9C A2B2CA D2DCE9 F0F5FA FFFFFF', 'mud': '24120A 43240F 663A1B 8C552B B17843 DAA670',
-    'moss': '10281A 1B4426 2C6832 4A9040 86C65A', 'rock': '26262C 42424A 64646C 8A8A90 B4B4B6', 'cloud': '7488B0 A3B5D2 CFDCED F0F6FC FFFFFF', 'light': 'E8A82C FFD768 FFF0B0 FFFCEA FFFFFF'}.items()}
+    'moss': '10281A 1B4426 2C6832 4A9040 86C65A', 'rock': '26262C 42424A 64646C 8A8A90 B4B4B6', 'cloud': '7488B0 A3B5D2 CFDCED F0F6FC FFFFFF', 'light': 'E8A82C FFD768 FFF0B0 FFFCEA FFFFFF',
+    'scale': '0A1712 16301F 275036 3F7549 68A062 A6D08C', 'belly': '56563F 88876A B6B58F DAD9B8 F3F2DA', 'fang': 'B8AE90 E6DEC4 FFFCEE FFFFFF', 'pale': '4C465E 7E7894 B0AAC2 D8D4E4 F2F0F8 FFFFFF', 'plum': '1C0E26 361A46 582C6C 804A9A AE7CC4', 'sea': '1466B0 1E92DC 40BCF4 7CDEFF B8F4FF F0FFFF',
+    'plaster': '8E7E66 BCAA88 DECFAA F2E8CA FCF8E6 FFFFFF', 'roof': '12402E 1E6244 2F885A 4CAE70 8AD890', 'timber': '3A2212 603A1C 8A5A2C B8844A DCB278', 'pane': '7A1C2C B8323C E85C50 FF9C78 FFE0B0', 'robe': '2A3C78 4460A8 7090D0 A8C2EC DCE8FC FFFFFF', 'tan': '6E3A22 A4623A D29566 F0BE90 FFE0BC'}.items()}
 B, F = [], []           # joints, faces
 MODEL = None
 def bone(name, parent, x, y, z): B.append((MODEL, name, parent, V((x, y, z)))); return len(B) - 1
@@ -164,6 +166,137 @@ def sword():
     for y, l in ((24, 20), (9, 36), (-4, 27), (-16, 17)):
         for s in (1, -1): spike(s * 4, y, s, 0, 2.6, 1.9, l)
 
+
+# ================================================================ the second sheet
+# ---------------------------------------------------------------- the four-headed lindworm: one neck (drawn four times), and the coil it grows from
+def lindworm():
+    global MODEL; MODEL = 'lindneck'; p = -1
+    for k in range(6):
+        w = 17 - k * .9; p = bone('n%d' % k, p, 0, k * 10, 0); y = k * 10
+        box(p, 0, y - 1.4, -1.6, w, 12.4, w * .84, 'scale', art='scales'); box(p, 0, y - 1, w * .36, w * .78, 11.6, 4, 'belly', art='plates'); box(p, 0, y + 1.5, -w * .46, 3.4, 7, 5, 'scale', art='chip', rot=(-24, 0, 0))
+        mirror(lambda s: box(p, s * w * .47, y + .6, -1, 3, 8.6, w * .56, 'scale', art='scales', rot=(0, 0, s * -7)))
+    h = bone('head', p, 0, 60, 0)
+    box(h, 0, 57, -1, 21, 13, 20, 'scale', art='scales'); box(h, 0, 59.4, 14, 17.4, 8.6, 14, 'scale', art='scales'); box(h, 0, 59, 21, 14, 6.4, 5, 'scale', art='scales'); box(h, 0, 69, -3, 15, 3.6, 17, 'scale', art='scales'); box(h, 0, 67, 11, 10, 2.6, 12, 'scale', art='scales', rot=(9, 0, 0))
+    mirror(lambda s: (box(h, s * 9.4, 66.6, 7, 4.6, 3.4, 9.6, 'scale', art='chip', rot=(6, s * 6, s * -12)), box(h, s * 10, 62.4, 7.4, 2.4, 4.4, 5.4, 'pane', art='eye'), box(h, s * 4, 65.4, 22, 2.4, 1.8, 2.2, 'scale', art='chip')))
+    mirror(lambda s: [box(h, s * (10 - k * 1.4), 64 + k * 3.4, -11 + k, 3.6, 3.6, 13 - k * 2, 'belly', art='chip', rot=(24 + k * 8, s * (34 - k * 9), 0), at=(s * (10 - k * 1.4), 65 + k * 3, -8)) for k in range(3)])        # a crest of spines
+    mirror(lambda s: [box(h, s * x, 59.4 - l, z, 2, l, 2, 'fang', rot=(0, 45, 0)) for x, z, l in ((6.4, 21.6, 6), (7.8, 15, 3.4), (8, 10.4, 3))]); box(h, 0, 58.2, 8, 13, 1.4, 22, 'pane', art='throat')
+    j = bone('jaw', h, 0, 57.6, 3); box(j, 0, 52.6, 11, 15.4, 4.6, 21, 'belly', art='plates'); box(j, 0, 56.6, 11, 12, 1, 18, 'pane', art='throat'); mirror(lambda s: (box(j, s * 7.4, 54, 9, 2.4, 4.6, 18, 'scale', art='scales'), box(j, s * 5.8, 56.8, 20, 1.8, 4.6, 1.8, 'fang', rot=(0, 45, 0)), box(j, s * 6.4, 56.8, 14, 1.6, 3, 1.6, 'fang', rot=(0, 45, 0)))); box(j, 0, 57.4, 12, 4, 1.2, 15, 'pane', rot=(-5, 0, 0))
+    MODEL = 'lindcoil'; b = bone('coil', -1, 0, 0, 0)
+    for k in range(30):
+        a = k * .42 + .5; f = k / 29; w = 18 - 12 * max(0, f - .55) / .45; rx, rz = 44 - 13 * f, 21 - 5 * f; y = max(0, (k - 14) * .8) if k > 14 else 0; y = min(y, 9) if f < .8 else max(0, 9 - (f - .8) * 45); x, z = math.cos(a) * rx, math.sin(a) * rz; yaw = -math.degrees(math.atan2(rz * math.cos(a), -rx * math.sin(a)))
+        box(b, x, y + w * .16, z, 16, w * .84, w, 'scale', art='scales', rot=(0, yaw, 0)); box(b, x, y, z, 15, w * .3, w * 1.1, 'belly', art='plates', rot=(0, yaw, 0))
+        if k % 2 == 0: box(b, x, y + w * .92, z, 7, 4, 3.4, 'scale', art='chip', rot=(0, yaw, 16))
+
+# ---------------------------------------------------------------- the vouivre: head and body of a woman, wings of a bat, legs of a bird, tail of a dragon
+def vouivre():
+    global MODEL; MODEL = 'vouivre'
+    b = bone('body', -1, 0, 30, 0)
+    box(b, 0, 27, 0, 15, 8, 11, 'plum', art='scales'); box(b, 0, 34, .4, 11, 8, 8.6, 'plum', art='scales'); box(b, 0, 41, .6, 15.4, 9, 10, 'pale', art='down'); mirror(lambda s: box(b, s * 3.7, 41.6, 4.6, 7.2, 7, 4.6, 'pale', art='down', rot=(-8, s * 6, 0))); box(b, 0, 49.4, 0, 17.6, 4, 8.6, 'plum', art='scales'); box(b, 0, 52, .4, 5, 4.4, 5, 'pale')
+    mirror(lambda s: [box(b, s * (8.6 + k * 1.3), 50.6 - k * 1.2, -1 - k, 3, 8 - k, 4.4, 'plum', art='feather', rot=(-20, 0, s * (-34 - k * 14)), at=(s * 8, 51, -1)) for k in range(3)]); box(b, 0, 37.6, 4.8, 5, 5, 1.6, 'gold', art='gem', rot=(0, 0, 45)); box(b, 0, 33, 0, 12.6, 1.8, 9.8, 'gold', art='bands')
+    for k in range(5): box(b, 0, 30 + k * 4.4, -5.6 - (k in (1, 2, 3)), 2.6, 3.6, 4.6, 'fang', rot=(-34, 0, 0))
+    h = bone('head', b, 0, 55, .6)
+    box(h, 0, 54.6, 1, 11.4, 12, 11.4, 'pale', art='ladyface'); box(h, 0, 64.4, .4, 12.8, 3.4, 13, 'fang', art='hairs'); box(h, 0, 56, -5.4, 13, 11, 4, 'fang', art='hairs'); mirror(lambda s: (box(h, s * 6.2, 57, -1, 2, 9, 8, 'fang', art='hairs'), box(h, s * 7.4, 59, 2, 6, 2, 3, 'pale', rot=(0, s * 24, s * 26))))
+    mirror(lambda s: [lock(h, s * (4 + k * .8), 66 - k * 3.4, -2.4 - k, s * (-38 - k * 24), 17 - k * 1.6, 5.4, 4.6, 'fang', lean=-34, curl=s * (15 if k % 2 else -13)) for k in range(4)]); lock(h, 0, 67, -2, 0, 16, 5.6, 5, 'fang', lean=-46, curl=8)
+    mirror(lambda s: [box(h, s * (4.4 + k * .9), 66.4 + k * 4.4, 1.6 - k * 2.2, 3 - k * .7, 5.4, 3 - k * .7, 'plum', art='bands', rot=(-24 - 12 * k, 0, s * (-14 + k * 4))) for k in range(3)]); box(h, 0, 64.6, 6.4, 3.4, 3.4, 1.4, 'gold', art='gem', rot=(0, 0, 45))
+    for s, n in ((1, 'R'), (-1, 'L')):
+        w = bone('wing' + n, b, s * 8, 50, -3); box(w, s * 17, 48, -4, 20, 4.6, 5, 'pale', art='bands', rot=(0, 0, s * 38), at=(s * 8, 50, -3)); x, y = s * (8 + 19 * .788), 50 + 19 * .616
+        for k in range(4): box(w, s * (9.4 + k * 4.6), 31 + k * 4.4, -4.4 - k * .16, 5.6, 21 + k * 1.4, 1, 'plum', art='web', rot=(0, 0, s * (2 + k * 3)))
+        q = bone('tip' + n, w, x, y, -4); box(q, x, y - 2, -4, 5, 5, 5.6, 'pale'); box(q, x + s * 1, y + 1, -1.4, 2, 7, 2.4, 'fang', rot=(30, 0, s * 12))
+        for k, (a, l) in enumerate(((-20, 47), (-50, 50), (-80, 48), (-108, 42), (-134, 37), (-158, 33))):       # the fingers, and the skin between them
+            box(q, x, y, -4 - k * .1, 2.6, l, 2.6, 'pale', art='bands', rot=(0, 0, s * a), at=(x, y, -4))
+            if k < 5: aa = a - 14; box(q, x, y + 1, -4.3 - k * .12, l * .50, l * .86, 1, 'plum', art='web', rot=(0, 0, s * aa), at=(x, y, -4)); box(q, x, y + l * .84, -4.3 - k * .12, l * .24, 4, 1, 'plum', art='web', rot=(0, 0, s * aa), at=(x, y, -4))
+    for s, n in ((1, 'R'), (-1, 'L')):
+        l = bone('leg' + n, b, s * 5.6, 29, 0); x = s * 6.6; box(l, x, 14, 1, 8, 16, 9.6, 'pale', art='down', rot=(-16, 0, s * 4)); box(l, x, 6, -2.4, 4.4, 11, 4.4, 'fang', art='bands', rot=(26, 0, 0)); box(l, x, 2.4, -1, 5, 4.4, 5, 'fang', art='bands')
+        for t in (-1, 0, 1): box(l, x + t * 2.6, .8, 4, 2.4, 2.4, 9, 'fang', art='bands', rot=(0, t * 18, 0)); box(l, x + t * 4, 0, 9, 1.6, 2.6, 3, 'plum', rot=(24, t * 18, 0))
+        box(l, x, .8, -4.6, 2.4, 2.4, 5, 'fang', art='bands')
+    p = b
+    for k in range(4):
+        z0 = -4 - k * 15; p = bone('tail%d' % k, p, 0, 30, z0); w = (10, 7.6, 5.4, 3.4)[k]; box(p, 0, 30 - w * .5, z0 - 7.5, w, w, 17, 'plum', art='scales'); box(p, 0, 29.4 - w * .5, z0 - 7.5, w * .7, 2, 16.6, 'fang', art='bands'); [box(p, 0, 30 + w * .4, z0 - 4 - j * 7, 1.8, 4.4, 3.6, 'fang', rot=(-28, 0, 0)) for j in (0, 1)]
+    [box(p, 0, 28, -68 - k * 5, w2, 2.4, 6, 'plum', art='web') for k, w2 in enumerate((9, 14, 9, 4))]
+
+# ---------------------------------------------------------------- the giant of dense earth, down to the waist
+def earthgiant():
+    global MODEL; MODEL = 'earthgiant'; g = seed('giant'); b = bone('body', -1, 0, 0, 0)
+    box(b, 0, -8, 0, 27, 20, 17, 'mud', art='dirt'); box(b, 0, 9, -.6, 36, 11, 19, 'mud', art='dirt'); box(b, 0, 18, -2, 42, 9, 18, 'mud', art='dirt'); box(b, 0, 25, -4, 25, 6, 14, 'mud', art='dirt')
+    mirror(lambda s: (box(b, s * 9, 12, 8.4, 17, 12, 5, 'mud', art='dirt', rot=(-7, s * 9, s * 3)), box(b, s * 14.4, 2, 1, 7, 13, 14, 'mud', art='dirt', rot=(0, 0, s * -10)), box(b, s * 11, 12, -10, 17, 14, 5, 'mud', art='dirt', rot=(8, s * -7, 0)))); [mirror(lambda s: box(b, s * 5, 6.4 - k * 5.4, 8.2, 9, 5, 2.8, 'mud', art='dirt', rot=(0, s * 7, 0))) for k in range(3)]
+    for k in range(13): a = k * .483 + .2; box(b, math.cos(a) * 17, -13 + g.uniform(0, 5), math.sin(a) * 12.5, 11, g.uniform(8, 15), 5, 'moss' if k % 3 else 'mud', art=None if k % 3 else 'dirt', rot=(0, 90 - math.degrees(a), g.uniform(-9, 9)))
+    for k in range(5): box(b, -17 + k * 2.6, -4 + k * 4.8, -12.4 + abs(k - 2) * .6, 13 - k, 9, 4, 'moss', rot=(6, 14, -12 + k * 5))         # moss creeping up his back, with vines and blue flowers
+    for x, y, z, r in ((-15, 6, -14, 20), (-9, 14, -15, -18), (-16, 17, -13, 12), (-4, 8, -14, 28), (-11, 0, -14, -10)): box(b, x, y, z, 1.8, 9, 1.8, 'moss', rot=(0, 0, r)); flower(b, x - r * .1, y + 9, z - 1.2, 180)
+    for x, y in ((-13, 25), (14, 5), (-19, 10)): flower(b, x, y, 10 if x != -13 else 6, 0)
+    h = bone('head', b, 0, 29, 3); box(h, 0, 28.6, 4, 15, 15, 14, 'mud', art='giantface'); box(h, 0, 37.4, 11, 13.4, 3, 3, 'mud', art='dirt', rot=(10, 0, 0)); box(h, 0, 33, 11.4, 3.4, 5, 3, 'mud', art='dirt'); box(h, 0, 26.4, 8, 11, 5.4, 7, 'mud', art='dirt')
+    box(h, 0, 41.6, 2, 18, 4.4, 17, 'mud', art='dirt'); box(h, 0, 29, -5, 18, 15, 5.4, 'mud', art='dirt')
+    for k in range(15): a = math.radians(158 - k * 22.7); c, q = math.cos(a), math.sin(a); long = 13 if q > .3 else 21; (q > .75) or box(h, c * 9.6, 43 - long, 2 + q * 9, 5.6, long + 1, 4.4, 'mud', art='drip2', rot=(q * -7, 90 - math.degrees(a), c * 9), at=(c * 9, 43, 2 + q * 9))      # the shaggy hair, wet earth in thick strands
+    for k in range(4): box(h, -6 + k * 4, 38.4 - (k % 2) * 2, 10.8, 4, 6 + (k % 2) * 2, 2.6, 'mud', art='drip2', rot=(-10, 0, (k - 1.5) * 9))
+    for s, n in ((1, 'R'), (-1, 'L')):
+        a = bone('arm' + n, b, s * 20, 22, 0); x = s * 25; box(a, x - s, 14, 0, 17, 13, 18, 'mud', art='dirt', rot=(0, 0, s * -13)); box(a, x, 1, 0, 13, 15, 14, 'mud', art='dirt'); box(a, x + s * .8, 5, 2.6, 13, 9, 11, 'mud', art='dirt')
+        if s < 0: box(a, x - 1, 20, -3, 14, 8, 12, 'moss', rot=(0, 0, 13)); flower(a, x - 6, 23, 6, 0); flower(a, x + 2, 27, -2, 40)
+        f = bone('fore' + n, a, x, 2, 0); box(f, x, -14, 0, 14, 17, 15, 'mud', art='dirt'); box(f, x + s, -8, 0, 15, 9, 13, 'mud', art='dirt'); box(f, x, -20, 0, 11.6, 8, 12.6, 'mud', art='dirt'); [box(f, x + s * (k * 5 - 5), -13 - k * 3, 5 - k * 6, 2.6, 6 + k * 2, 2.6, 'mud', art='drip2') for k in range(3)]
+        d = bone('hand' + n, f, x, -19, 0); box(d, x, -33, 0, 14, 15, 17, 'mud', art='dirt'); [box(d, x + s * .6, -36.4 - (k in (1, 2)), -6.4 + k * 4.3, 13, 6.4, 4, 'mud', art='dirt') for k in range(4)]; [box(d, x - s * 6.4, -34.6, -6.4 + k * 4.3, 4.6, 9, 4, 'mud', art='dirt') for k in range(4)]; box(d, x - s * 5, -27, 8.4, 7, 9, 4.6, 'mud', art='dirt', rot=(14, 0, 0))
+
+# ---------------------------------------------------------------- the wave of dirt, and one that rides it (from the hips up)
+def groundswell():
+    global MODEL; MODEL = 'swell'; b = bone('wave', -1, 0, 0, 0); g = seed('swell')
+    for c in range(7):
+        x = (c - 3) * 10.6; m = 1 - abs(c - 3) * .10; o = g.uniform(-2, 2)
+        for y, z, h, d, r in ((-6, -9, 17, 25, -16), (4, -5, 18, 19, -6), (15, -1, 15, 15, 14), (25, 6, 11, 15, 38), (31, 16, 8, 16, 66)):
+            box(b, x + g.uniform(-1.4, 1.4), y * m, (z + o) * m, 12.4, round(h * m / 2) * 2, round(d * m / 3) * 3, 'mud', art='dirt', rot=(r + g.uniform(-6, 6), g.uniform(-6, 6), g.uniform(-7, 7)))
+    for k in range(17):       # tongues of earth that lick ahead of it
+        x = g.uniform(-34, 34); m = 1 - abs(x) / 90; y = g.uniform(2, 33) * m; l = g.uniform(11, 20); box(b, x, y, 7 * m + y * .26, 6.4, 5.4, l, 'mud', art='dirt', rot=(g.uniform(-26, 10), g.uniform(-16, 16), 0)); box(b, x, y + 1.4, 7 * m + y * .26 + l * .6, 4, 3.4, l * .5, 'mud', art='dirt', rot=(-14, 0, 0))
+    for k in range(9): x = (k - 4) * 8; box(b, x, 32 - abs(k - 4) * 2.6 + g.uniform(-2, 2), 14 + g.uniform(-3, 3), 7, 8, 6, 'mud', art='dirt', rot=(52, 0, g.uniform(-20, 20)))
+    for k in range(8): box(b, g.uniform(-36, 36), g.uniform(0, 10), g.uniform(-22, -14), 8, 7, 7, ('rock', 'moss')[k % 2], art='chip', rot=tuple(g.uniform(-40, 40, 3)))
+    MODEL = 'rider'; b = bone('body', -1, 0, 0, 0); box(b, 0, -3, -.4, 9.4, 9, 7, 'mud', art='clay'); box(b, 0, 5, .2, 11, 8.4, 7, 'mud', art='clay'); box(b, 0, 13, 0, 4, 2.4, 4, 'mud')
+    h = bone('head', b, 0, 14, 0); box(h, 0, 14, .4, 8.6, 9, 8.6, 'mud', art='mudface'); box(h, 0, 21.4, -.6, 9.8, 3, 9.8, 'mud', art='dirt'); box(h, 0, 13.4, -4.4, 9.8, 9, 2.6, 'mud', art='dirt'); mirror(lambda s: box(h, s * 4.8, 17, -1.6, 1.6, 6, 6, 'mud', art='dirt')); box(h, 1.4, 21, -7.4, 5, 3.4, 7, 'mud', art='dirt', rot=(-20, 0, 0))
+    for s, n in ((1, 'R'), (-1, 'L')): a = bone('arm' + n, b, s * 5.4, 11.6, 0); box(a, s * 7, 4, 0, 4, 9, 4.6, 'mud', art='clay'); box(a, s * 7, -3.6, .4, 3.6, 8.4, 4, 'mud', art='clay'); box(a, s * 7, -6.4, .4, 4.4, 4, 4.8, 'mud', art='clay')
+
+# ---------------------------------------------------------------- a siren of water, swimming along +z
+def siren():
+    global MODEL; MODEL = 'siren'; b = bone('body', -1, 0, 0, 0); box(b, 0, -3, 0, 8.6, 6, 10, 'sea', art='flow'); box(b, 0, -2.4, -8, 6.6, 5, 7, 'sea', art='flow'); mirror(lambda s: box(b, s * 2, -4.6, 1.4, 3.8, 3, 5, 'sea', art='flow'))
+    h = bone('head', b, 0, 0, 5); box(h, 0, -2, 9.6, 7.6, 8, 7.6, 'sea', art='sirenface'); box(h, 0, 5, 8.4, 8.6, 2.4, 9, 'sea', art='flow'); box(h, 0, -1.4, 5, 8.6, 8, 2.4, 'sea', art='flow')
+    for k, (x, y, l, r) in enumerate(((0, 6, 22, 7), (-3.4, 4.6, 19, 13), (3.4, 4.6, 20, 11), (-4.4, 1, 16, 4), (4.4, 1, 15, 5))): box(h, x, y, 5 - l / 2, 3.8, 3.4, l, 'sea', art='flow', rot=(r, x * 2.4, 0), at=(x, y, 5)); box(h, x * 1.5, y + math.sin(math.radians(r)) * l, 3 - l, 2.4, 2.4, 9, 'sea', art='flow', rot=(-r, x * 2, 0))
+    for s, n in ((1, 'R'), (-1, 'L')): a = bone('arm' + n, b, s * 5, 1, 4); box(a, s * 5.4, -1, 9.4, 3, 3, 12, 'sea', art='flow'); box(a, s * 5, -.8, 20, 2.6, 2.6, 11, 'sea', art='flow'); box(a, s * 4.8, -.8, 27, 3.4, 1.8, 5, 'sea', art='flow'); [box(a, s * (4.8 + (k - 1) * 1.4), -.6, 31, .9, 1.2, 5, 'sea', art='flow', rot=(0, (k - 1) * s * 12, 0)) for k in range(3)]
+    p = b
+    for k in range(4): z = -10 - k * 9; p = bone('tail%d' % k, p, 0, 0, z); w = (8.6, 7.4, 5.6, 4)[k]; box(p, 0, -w * .4, z - 4.6, w, w * .84, 11, 'sea', art='scales'); box(p, 0, w * .4, z - 4.6, 1.2, 3, 8, 'sea', art='flow', rot=(12, 0, 0))
+    mirror(lambda s: [box(p, 0, -.6, -46, 5 - k * .6, 1.4, 17 - k * 2.4, 'sea', art='flow', rot=(0, s * (16 + k * 24), 0), at=(0, 0, -45 + 8)) for k in range(3)])
+
+# ---------------------------------------------------------------- the hall of Valhalla: open below so one can stand in it and see out; and a shield-maiden
+def hall():
+    global MODEL; MODEL = 'hall'; b = bone('hall', -1, 0, 0, 0); H = 42
+    def ring(f):
+        for r in range(4): f(r)
+    def at(r, u, v): return [(u, v), (v, -u), (-u, -v), (-v, u)][r]        # u along a side, v outwards
+    def side(r, u, y, v, w, h, d, mat, art=None, tilt=0, roll=0): x, z = at(r, u, v); box(b, x, y, z, w, h, d, mat, art=art, rot=(tilt, r * 90, 0)) if not roll else box(b, x, y, z, w, h, d, mat, art=art, rot=(0, 0, roll)) if r % 2 == 0 else box(b, x, y, z, d, h, w, mat, art=art, rot=(roll, 0, 0))
+    def one(r):
+        for u in (-14, 14): side(r, u, 0, H, 5.4, 28, 5.4, 'plaster', 'fold'); side(r, u, 0, H, 8, 3.4, 8, 'gold', 'bands'); side(r, u, 27, H, 8, 3.4, 8, 'gold', 'bands')
+        for u in (-28, 0, 28): side(r, u, 35, H, 24, 4, 4.6, 'plaster', 'wall'); [side(r, u + s * 9.4, 30.4, H, 6, 5, 4.6, 'plaster', 'wall') for s in (1, -1)]
+        side(r, 0, 38.6, H, 88, 4, 7.4, 'timber', 'bands'); side(r, 0, 42.4, H - 2, 84, 24, 3.4, 'plaster', 'wall'); side(r, 0, 66, H, 90, 3.4, 8, 'gold', 'bands')
+        for k, u in enumerate((-26, 0, 26)): side(r, u, 46.4, H + .6, 13, 15.4, 2.6, 'pane' if (k + r) % 2 else 'moss', 'window')
+        for u in (-13, 13): side(r, u, 48, H + .6, 9, 9, 2.4, 'gold', 'shield', roll=45)
+    ring(one)
+    for sx in (1, -1):
+        for sz in (1, -1):        # four corner towers with green caps
+            x, z = sx * 43, sz * 43; box(b, x, 0, z, 9, 40, 9, 'plaster', art='fold'); box(b, x, 40, z, 14, 34, 14, 'plaster', art='wall'); box(b, x, 73, z, 17, 3.4, 17, 'gold', art='bands')
+            for k, w in enumerate((18, 13.6, 9.4, 5.4)): box(b, x, 76 + k * 6, z, w, 6.4, w, 'roof', art='tiles')
+            box(b, x, 100, z, 1.6, 9, 1.6, 'gold'); box(b, x + 4, 104, z, 7, 4.4, 1, 'pane', art='bands'); [box(b, x + sx * (dx * 7.4), 52, z + sz * ((1 - dx) * 7.4), 1.4 if dx else 6, 11, 6 if dx else 1.4, 'pane', art='window') for dx in (0, 1)]
+    for k in range(6):        # the great roof, step by step, hung with shields
+        w = 84 - k * 14.6; mirror(lambda s: box(b, s * (w / 2 - 4.6), 69 + k * 7, 0, 9.2, 7.4, 86 - k * 2.4, 'roof', art='tiles'))
+        for z in (1, -1):
+            box(b, 0, 69 + k * 7, z * (42.4 - k * 1.2), w - 7, 7.4, 3, 'plaster', art='wall')
+        if k < 5: mirror(lambda s: [box(b, s * (w / 2 - 1), 70.4 + k * 7, z, 2.4, 7.4, 7.4, 'gold', art='shield', rot=(45, 0, 0)) for z in ((-26, 0, 26) if k % 2 else (-14, 14))])
+    for z in (1, -1): box(b, 0, 80, z * 44.4, 13, 13, 2.6, 'gold', art='shield', rot=(0, 0, 45)); box(b, 0, 83.6, z * 46, 6, 6, 2, 'gold', art='gem')
+    box(b, 0, 110, 0, 5, 6, 88, 'gold', art='bands'); [box(b, 0, 115, z, w, h, w, 'gold', art='plate') for z in (0, 41, -41) for w, h in ((4, 9), (8, 5))]; box(b, 0, 128, 0, 5, 5, 5, 'gold', art='gem', rot=(45, 0, 45))
+    for k in range(16): box(b, -31.5 + k % 4 * 21, 37.6, -31.5 + k // 4 * 21, 21, 2, 21, 'timber', art='ceil')         # the ceiling, in panels
+def maiden():
+    global MODEL; MODEL = 'maiden'; b = bone('body', -1, 0, 24, 0); box(b, 0, 23, 0, 8.6, 6, 6, 'gold', art='bands'); box(b, 0, 28, 0, 9.6, 8, 6.6, 'gold', art='plate'); mirror(lambda s: box(b, s * 2.4, 30, 2.8, 4.6, 4.4, 2.6, 'gold', art='plate', rot=(-6, s * 6, 0))); box(b, 0, 31.6, 4.2, 2.6, 2.6, 1.4, 'gold', art='gem', rot=(0, 0, 45)); box(b, 0, 36, 0, 3.6, 2, 3.6, 'tan')
+    k0 = bone('skirt', b, 0, 24, 0); [box(k0, 0, 17 - k * 6.4, -.6 * k, 10 + k * 2.4, 7.4, 7.6 + k * 2, 'robe', art='fold') for k in range(3)]; mirror(lambda s: box(k0, s * 4.6, 16, 2.4, 3.6, 8.6, 5.4, 'gold', art='plate', rot=(-6, 0, s * 8))); mirror(lambda s: box(k0, s * 2.4, 0, .6, 3.4, 6, 4.4, 'gold', art='bands'))
+    h = bone('head', b, 0, 38, 0); box(h, 0, 37.6, 0, 8, 8, 8, 'tan', art='maidface'); box(h, 0, 43.4, 0, 9.2, 3.4, 9.2, 'gold', art='plate'); mirror(lambda s: (box(h, s * 4.6, 39.4, -.6, 1.2, 5, 5.6, 'gold', art='plate'), [box(h, s * 5, 42.6, -1 - k, 1.6, 8 - k * 1.6, 2.8, 'hair', art='feather', rot=(-16 - k * 16, 0, s * (-16 - k * 14)), at=(s * 4.8, 43, -.6)) for k in range(2)])); box(h, 0, 43.6, 4.6, 2.4, 2.4, 1.2, 'gold', art='gem', rot=(0, 0, 45)); box(h, 0, 26, -5, 7, 17, 2.6, 'light', art='hairs'); mirror(lambda s: box(h, s * 4.2, 29, -2, 2, 10, 2.6, 'light', art='hairs'))
+    a = bone('armR', b, 6, 34, 0); box(a, 6.8, 32, 0, 4.6, 4, 5.4, 'gold', art='plate', rot=(0, 0, -14)); box(a, 6.8, 24.6, 0, 3.2, 8, 3.6, 'tan'); box(a, 6.8, 20, 0, 4, 6, 4.4, 'gold', art='bands'); box(a, 6.8, 17.4, 0, 3.4, 3, 3.6, 'tan'); box(a, 6.8, 18.2, -4, 1.4, 1.4, 46, 'timber', art='bands'); box(a, 6.8, 17.4, 21, 3, 3, 3, 'gold', art='gem'); box(a, 6.8, 18.2, 27, 3.6, 1.4, 9, 'fang', rot=(0, 0, 0)); box(a, 6.8, 18.2, 33, 1.8, 1.4, 6, 'fang')
+    a = bone('armL', b, -6, 34, 0); box(a, -6.8, 32, 0, 4.6, 4, 5.4, 'gold', art='plate', rot=(0, 0, 14)); box(a, -6.8, 24.6, 0, 3.2, 8, 3.6, 'tan'); box(a, -6.8, 18, 0, 4, 7.4, 4.4, 'gold', art='bands'); box(a, -9.6, 14, 1, 1.8, 14, 14, 'gold', art='shield', rot=(45, 0, 0)); box(a, -10.8, 18.6, 1, 1.6, 5, 5, 'gold', art='gem')
+    for s, n in ((1, 'R'), (-1, 'L')):
+        w = bone('wing' + n, b, s * 2.6, 34, -3.6)
+        for k, (l, t) in enumerate(((28, 42), (29, 62), (26, 84), (20, 108), (14, 134))): box(w, s * 3, 34, -4 - k * .4, 6.6, l, 1.2, 'hair', art='feather', rot=(0, 0, s * -t), at=(s * 3, 34, -4))
+        for k, (l, t) in enumerate(((16, 50), (15, 78))): box(w, s * 3, 34, -3 - k * .3, 6.4, l, 1.2, 'hair', art='feather', rot=(0, 0, s * -t), at=(s * 3, 34, -3))
+        box(w, s * 5, 33, -3.4, 5, 5, 3, 'gold', art='plate')
+
 # ---------------------------------------------------------------- colour
 def noise(g, h, w, k):
     a = g.random((h // k + 2, w // k + 2)); y, x = np.mgrid[0:h, 0:w] / k; i, j = y.astype(int), x.astype(int); fy, fx = y - i, x - j
@@ -209,7 +342,38 @@ def paint(f, light):
     if m == 'moss': v += (noise(g, h, w, 3) - .5) * .5 - .16 * (up < 3)
     if m == 'petal': r = np.hypot(x - (w - 1) / 2, y - (h - 1) / 2); v = .40 + r / max(r.max(), 1) * .5; over = {(int(a), int(b)): (255, 246, 170) for a, b in zip(*np.where(r < 1.3))} if min(w, h) > 2 else {}
     if art == 'chip': v = .48 + (noise(g, h, w, 5) - .5) * .5 + .20 * (y < 2) + .12 * (x < 1) - .2 * (up < 1) - .26 * (np.abs(noise(g, h, w, 8) - .5) < .03)
-    if m == 'light': e = np.minimum(x, w - 1 - x); v = .10 + .95 * np.clip(e / max(1, w / 3.2), 0, 1) + .06 * (g.random((h, w)) - .5); light = light * 0 + .5
+    if art == 'scales':         # plates of hide, no two alike, with a dark seam between them
+        q = 9 if m == 'scale' else 6; near = np.full((h, w), 99.); next_ = near.copy(); who = np.zeros((h, w), int)
+        for r in range(-1, h // q + 2):
+            for c in range(-1, w // q + 2):
+                e = np.hypot(x - (c + .5 + r % 2 * .5) * q - g.uniform(-1.6, 1.6), (y - (r + .5) * q - g.uniform(-1.4, 1.4)) * 1.12); new = e < near; next_ = np.where(new, near, np.minimum(next_, e)); who = np.where(new, r * 31 + c + 40, who); near = np.minimum(near, e)
+        v = .56 + (np.array([seed(f['id'], k).random() for k in range(int(who.max()) + 1)])[who] - .5) * .30 - .030 * near + .012 * (h / 2 - y) / h * 8; v += .12; v = np.where(next_ - near < 1.3, .08, v) + .20 * ((next_ - near >= 1.5) & (next_ - near < 2.8) & (np.roll(next_ - near, 1, 0) < 1.5)); push = .7
+    if art == 'clay': v = .80 + (noise(g, h, w, 5) - .5) * .24 + .08 * np.sin(np.pi * (x + .5) / w) - .12 * (up < 1); push = .7
+    if art == 'dirt':           # the ground itself: clods and pebbles, as the block has them
+        a = np.kron(g.random((h // 2 + 1, w // 2 + 1)), np.ones((2, 2)))[:h, :w]; v = .43 + (a - .5) * .38 + (noise(g, h, w, 8) - .5) * .36 + .12 * (y < 2) - .12 * (up < 2); push = .85
+    if art == 'plates': v += .26 * (y % 7 == 0) + .10 * (y % 7 == 1) - .34 * (y % 7 == 6) + .08 * np.sin(np.pi * (x + .5) / w)
+    if art == 'web': n = grain(g, h, w, 18, 4); v = .40 + .30 * (1 - y / h) + (n - .5) * .5 - .24 * (np.abs(n - .5) < .05) + .22 * (x < 1)
+    if art == 'down': v = .62 + .16 * np.sin(np.pi * (x + .5) / w) - .16 * ((y + (x // 3) % 2 * 2) % 5 == 4) + .10 * ((y + (x // 3) % 2 * 2) % 5 == 0)
+    if art in ('hairs', 'drip2'): n = grain(g, h, w, 24, 2.4); v = (.70 if art == 'hairs' else .40) + (n - .5) * .8 - .14 * (up < 2) + .12 * (y < 2) * (art == 'drip2')
+    if art == 'flow': n = grain(g, h, w, 7, 9) if w > h else grain(g, h, w, 14, 3); v = .52 + (n - .5) * .9 + .16 * (y < 1); push = .5
+    if art == 'wall': v = .66 + (noise(g, h, w, 11) - .5) * .20 + (g.random((h, w)) - .5) * .06 - .22 * (up < 2) + .10 * (y < 1) - .16 * ((y % 8 == 7) & (g.random((h, w)) < .5) & (noise(g, h, w, 10) > .55))
+    if art == 'fold' and m == 'plaster': v = .62 + .22 * np.sin(np.pi * (x + .5) / w) - .22 * (x % 4 == 3)
+    if art == 'tiles': r = y // 5; c = (x + r % 2 * 3) % 6; v = .50 + (g.random((h // 5 + 2, w // 6 + 3))[r, (x + r % 2 * 3) // 6] - .5) * .34 + .22 * (y % 5 == 0) - .30 * (y % 5 == 4) - .18 * (c == 5)
+    if art == 'window': v = .74 - .4 * (np.abs(x - (w - 1) / 2) + np.abs(y - (h - 1) / 2)) / (w + h) * 2 + (((x + y) // 4 + (x - y) // 4) % 2) * .12; light = light * 0 + .5; over = {(int(a), int(b)): (92, 58, 26) for a, b in zip(*np.where((edge < 3) | (np.abs(x - (w - 1) / 2) < .8) | (np.abs(y - h * .45) < .8)))}
+    if art == 'shield': r = np.maximum(np.abs(x - (w - 1) / 2) / w, np.abs(y - (h - 1) / 2) / h) * 2; v = .30 + .5 * (r > .84) + .16 * (((x - w / 2) * (y - h / 2)) > 0); over = {(int(a), int(b)): c for a, b in zip(*np.where((r <= .84) & (r > .34))) for c in ((196, 56, 48) if (x[a, b] - w / 2) * (y[a, b] - h / 2) > 0 else (248, 240, 214),)}
+    if art == 'eye': over = {(int(a), int(b)): (18, 6, 6) if abs(x[a, b] - (w - 1) / 2) < 1 and 0 < y[a, b] < h - 1 else (255, 232, 120) if y[a, b] < h * .4 else (226, 40, 30) for a, b in zip(*np.where(y >= 0))}; light = light * 0 + .76
+    if art == 'ceil': v = np.where(edge < 3, .72 - .14 * (edge == 2), .34 + .10 * ((x // 5) % 2) + (g.random((h, w)) - .5) * .08); q = np.abs(x - (w - 1) / 2) + np.abs(y - (h - 1) / 2); light = light * 0 + .55; over = {(int(a), int(b)): (246, 200, 76) if q[a, b] > 6 else (255, 240, 170) for a, b in zip(*np.where((q < 9) & (q != 6)))}
+    if art == 'throat': v = .16 + .3 * (y / h)
+    if side == 'front' and art in ('ladyface', 'maidface', 'mudface', 'sirenface', 'giantface'):
+        dark, iris, white = {'ladyface': ((52, 24, 66), (200, 90, 230), (255, 255, 255)), 'maidface': ((110, 56, 30), (60, 130, 230), (255, 255, 255)), 'mudface': ((34, 16, 8), (34, 16, 8), (34, 16, 8)), 'sirenface': ((20, 100, 180), (255, 255, 255), (255, 255, 255)), 'giantface': ((26, 12, 6), (255, 190, 70), (255, 236, 150))}[art]; e = round(h * .46); c = (w - 1) / 2; u = w / 16
+        for a in range(h):
+            for z in range(w):
+                q = abs(z - c) / u; k = a - e; big = art == 'giantface'
+                if 1.4 < q < 5.4 and 0 <= k < 2 * u + big: over[(a, z)] = iris if 1.9 < q < 3.9 else white
+                if 1.2 < q < 6 and -2 + (q < 2.6 and big) <= k < 0 + (q < 2.6) * big: over[(a, z)] = dark
+                if q < (3.4 if big else 1.7) and k == round(6.2 * u): over[(a, z)] = dark if art not in ('ladyface', 'maidface') else (176, 60, 84)
+        v += .08
+    if m == 'light' and art is None: e = np.minimum(x, w - 1 - x); v = .10 + .95 * np.clip(e / max(1, w / 3.2), 0, 1) + .06 * (g.random((h, w)) - .5); light = light * 0 + .5
     if m == 'skin': v += .10 * np.sin(np.pi * (x + .5) / w) - .14 * (up < 2)
     if art == 'face' and side == 'front': over = face(w, h, .43, (74, 34, 26), (120, 226, 255)); v += .06
     if art == 'godface' and side == 'front': over = face(w, h, .40, (30, 40, 66), (150, 236, 255)); v += .04 - .16 * (np.abs(x - (w - 1) / 2) > 10.5)
@@ -229,7 +393,7 @@ def face(w, h, at, dark, iris):
     return o
 
 # ---------------------------------------------------------------- put together
-for make in (wargod, cloudgod, fist, sword): make()
+for make in (lindworm, vouivre, earthgiant, groundswell, siren, hall, maiden) if TWO else (wargod, cloudgod, fist, sword): make()
 def hidden(f):
     """inside another box of the same joint: nobody ever sees it"""
     if not f['box']: return False
@@ -242,20 +406,24 @@ def hidden(f):
 BOXES = {}
 for f in F:
     if f['box'] and f['side'] == 'front': BOXES.setdefault((f['model'], f['bone']), []).append(f['box'])
-F = [f for f in F if not hidden(f)]
-x = y = row = 0           # the sheet, packed in shelves
+F = [f for f in F if not hidden(f) and not (f['model'] in ('lindcoil', 'swell') and f['side'] == 'bottom') and not (f['art'] == 'ceil' and f['side'] != 'bottom')]
+x = y = row = 0           # the sheet, packed in shelves; the four sides of the hall share their pixels where they look alike
+SAME = {}
 for f in sorted(F, key=lambda f: (-f['size'][1], -f['size'][0])):
-    w, h = f['size']
+    w, h = f['size']; key = (f['mat'], f['art'], f['size'], f['y0'] < 40 and f['model'] == 'hall', tuple(round(c) for c in f['n']) if f['side'] in ('top', 'bottom') else f['n'].x + f['n'].z > 0) if f['model'] in ('hall', 'lindcoil', 'swell') else f['id']
+    if key in SAME: f['uv'] = SAME[key]['uv']; f['same'] = SAME[key]; continue
+    SAME[key] = f
     if x + w > SIZE: x = 0; y += row; row = 0
     f['uv'] = (x, y); x += w; row = max(row, h)
+print({m: sum(f['size'][0] * f['size'][1] for f in F if f['model'] == m and 'same' not in f) >> 10 for m in dict.fromkeys(f['model'] for f in F)}, 'thousand pixels')
 assert y + row <= SIZE, y + row
 print({m: sum(f['model'] == m for f in F) for m in dict.fromkeys(f['model'] for f in F)}, 'faces; sheet rows', y + row)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 ORDER = list(dict.fromkeys(f['model'] for f in F)); ARM = {'armR': 1, 'foreR': 1, 'handR': 1, 'armL': -1, 'foreL': -1, 'handL': -1}
-def spread(f, p): s = ARM.get(B[f['bone']][1], 0) if f['model'] in ('wargod', 'cloudgod') else 0; return p + V((ORDER.index(f['model']) * 200 + s * 22, 0, 0))      # arms held off the body, or their shadow stays on it
+def spread(f, p): s = ARM.get(B[f['bone']][1], 0) if f['model'] in ('wargod', 'cloudgod', 'earthgiant') else 0; return p + V((ORDER.index(f['model']) * 200 + s * 22, 0, 0))      # arms held off the body, or their shadow stays on it
 vs, fs, uvs = [], [], []
 for f in F:
-    i = len(vs); vs += [spread(f, p) for p in f['p']]; fs.append((i, i + 1, i + 2, i + 3)); (a, b), (w, h) = f['uv'], f['size']; uvs += [((a + i * w) / SIZE, 1 - (b + h - j * h) / SIZE) for i, j in ((0, 0), (1, 0), (1, 1), (0, 1))]
+    i = len(vs); vs += [spread(f, p) for p in f['p']]; fs.append((i, i + 1, i + 2, i + 3)); (a, b), (w, h) = f['uv'] if 'same' not in f else (-9, -9), f['size'] if 'same' not in f else (0, 0); uvs += [((a + i * w) / SIZE, 1 - (b + h - j * h) / SIZE) for i, j in ((0, 0), (1, 0), (1, 1), (0, 1))]
 me = bpy.data.meshes.new('all'); me.from_pydata(vs, [], fs); layer = me.uv_layers.new(name='uv')
 for i, uv in enumerate(uvs): layer.data[i].uv = uv
 ob = bpy.data.objects.new('all', me); s = bpy.context.scene; s.collection.objects.link(ob); im = bpy.data.images.new('light', SIZE, SIZE, float_buffer=True); im.colorspace_settings.name = 'Non-Color'
@@ -263,14 +431,15 @@ mat = bpy.data.materials.new('m'); mat.use_nodes = True; nt = mat.node_tree; nt.
 def sun(d, e, a): l = bpy.data.lights.new('s', 'SUN'); l.energy = e; l.angle = a; o = bpy.data.objects.new('s', l); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = V(d).to_track_quat('-Z', 'Y'); s.collection.objects.link(o)
 sun((-.45, -.95, -.75), 2.1, .5); sun((.8, -.2, .5), .45, .8)
 wd = bpy.data.worlds.new('w'); s.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[0].default_value = (1, 1, 1, 1); wd.node_tree.nodes['Background'].inputs[1].default_value = .62
-s.render.engine = 'CYCLES'; s.cycles.samples = 40; s.cycles.device = 'CPU'; s.render.bake.margin = 0; bpy.context.view_layer.objects.active = ob; ob.select_set(True)
+s.render.engine = 'CYCLES'; s.cycles.samples = 24; s.cycles.device = 'CPU'; s.render.bake.margin = 0; bpy.context.view_layer.objects.active = ob; ob.select_set(True)
 bpy.ops.object.bake(type='COMBINED', pass_filter={'DIRECT', 'INDIRECT', 'DIFFUSE'})
 lit = np.array(im.pixels[:]).reshape(SIZE, SIZE, 4)[::-1, :, 0]; lit = np.clip(np.clip(lit, 0, 1.3) ** .75 * .80, .26, 1)
 sheet = np.zeros((SIZE, SIZE, 4), np.uint8); g = seed('burn')
 for f in F:
+    if 'same' in f: continue
     (a, b), (w, h) = f['uv'], f['size']; sheet[b:b + h, a:a + w, :3] = paint(f, np.clip(lit[b:b + h, a:a + w], 0, 1)); sheet[b:b + h, a:a + w, 3] = np.kron(g.integers(236, 256, (h // 2 + 1, w // 2 + 1)), np.ones((2, 2)))[:h, :w]         # the alpha says in what order the pixels are painted in
 from PIL import Image
-Image.fromarray(sheet).save(OUT + '/magic_kit_painting.png', optimize=True)
+Image.fromarray(sheet).save(OUT + '/magic_kit_painting%s.png' % ('_two' if TWO else ''), optimize=True)
 E = .03
 for m in ORDER:
     ids = [i for i, b in enumerate(B) if b[0] == m]
