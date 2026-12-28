@@ -120,3 +120,10 @@ Pictures, waiting for a yes: `docs/previews/armour/robes_squads.jpg` (nine squad
 Our own: the plain clothes under the robes and how the badges are simplified. No picture of a squad robe was at hand (the owner's Spade pack shows only Dante, Zenon and Vanica).
 Silver Eagle, Crimson Lion and Aqua Deer have no hood, so their head piece would draw nothing.
 Not drawn yet: Magic Knight robes Junior and Senior, Heart, Diamond, Spade (from the pack's pictures) and Devil-bound.
+
+## Part 4: cloaks players make themselves (owner, 2026-12-28; PICTURES ONLY, not built before the owner's yes)
+Pictures: `docs/previews/cloaks/screen_1.jpg`, `screen_2.jpg` (the screen), `samples.jpg` (six designs). Made by `tools/cloak_ui/screen.py` and `tools/armour/older/cloak.py`.
+- **The block:** a Cloak Table. Pick a cut (6), a pattern (4), a collar (5), a clasp (5), four colours out of the 16 dyes, and draw a badge of 8 x 8 stitches (or start from one of 8). Pay wool, string and dye.
+- **How it is kept:** the design is a few small numbers on the item (four choices, four colours, a 64-bit badge), so nothing is uploaded and it looks the same for every player, on stands and on mobs. The server checks every number and takes the cost.
+- **Still the owner's to decide:** what a cloak gives. Proposal: looks only, worn over the chest armour you have, so nobody has to give up a set bonus.
+- **Cost to run:** no ticks; one small packet a cloak sewn; at most 70 boxes a wearer; each design's picture is made once and the 64 used last are kept.
