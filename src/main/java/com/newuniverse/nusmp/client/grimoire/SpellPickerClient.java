@@ -60,7 +60,7 @@ public final class SpellPickerClient {
         List<Spell> spells = new ArrayList<>();
         String id = book.getSkillId().getPath();
         for (int m = 0; m < book.getModes(); m++) {
-            if (CharacterSets.hidden(book, m)) continue;
+            if (CharacterSets.hidden(book, m) || GrimoireBook.STRIKE_ID.equals(skill.getModeId(book, m))) continue;
             spells.add(new Spell(m, id + "/" + skill.getModeId(book, m), skill.getModeName(book, m).getString(), skill.usable(book, p, m)));
         }
         var a = TensuraStorages.getAbilityFrom(p);

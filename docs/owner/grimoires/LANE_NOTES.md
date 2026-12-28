@@ -726,3 +726,16 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - COST: one small packet per pick (at most one per 4 ticks a player); screens draw only while open.
 - REPLACED (scales): the weight is straight-sided instead of bell-shaped; a volley throws one weight a shot instead of drawing a balance each; the cast balance is smaller and to the side; the burst's middle weight is under half the size.
 - NOT DONE: with grimoires bound to two slots the first one is used.
+
+## Owner's play-test feedback (2026-12-28, in the grimoire chat). OPEN LIST, do not lose
+- REMOVE: Mana Strike ("Scrap it completely"). Done: its page number stays as an empty hidden page.
+- Every spell gets its own drawing that looks like what it is called, not a recolour of a shared effect (Painter first: Brushstroke, Spring of Restriction, Camouflage still old PNG; Heat-Infused Ice is "just colours"; Living Illustration's effect is fine). Signature spells too.
+- Painted figures (Living Illustration): keep the designs; fix the weapons, how they are held, the armour and look.
+- Time Magic: each spell unique, upgraded, never below today's quality; show before and after.
+- Grimoire skill icons up to the gacha skill icons' quality (they show as Unique skills: "fine").
+- Spells that do nothing by themselves become passives (Counter Palette); counter spells have a 25% chance to fire when hit by magic (by a physical hit if the spell is physical). Show the list of spells first.
+- No spam: what was just sealed cannot be sealed again for a while. Seal Magic can seal one spell of the target for a good while, a stat (aura, magicule or health regeneration, or its use), all magic (closing the magic channels), or freeze injuries, poison and potion effects. Numbers: a table, then the owner's yes.
+- Sword Magic: a basic holder gets magic weapons of their type; a named one (Licht's) gets the swords in the grimoire and draws them under their spells.
+- Fix right click and shift right click on the Black Clover weapons (Asta's, Yami's katana, all).
+- Asta starts with the first sword of the anime (Demon-Slayer); the others come from dungeons or the coming quest system.
+- ASKED (question, nothing to build yet): how to change the grimoire's holster. There is no option today.
