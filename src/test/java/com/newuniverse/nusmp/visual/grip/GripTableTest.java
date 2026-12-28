@@ -259,7 +259,8 @@ class GripTableTest {
     void theWideWeaponsAreOnTheScreenInBothHands() throws IOException {
         onTheScreen("spirit_of_boreas", 158);
         onTheScreen("buster_sword", 54);
-        for (String id : new String[]{"doom_hammer", "familia_smiths_mace", "mjolnir", "sage_forge_hammer", "starsplitter_hammer", "the_legacy", "the_librarians_maul", "time_hammer", "vanguard_hammer", "vassal_hammer"}) onTheScreen(id, Float.NaN);
+        for (String id : new String[]{"doom_hammer", "familia_smiths_mace", "mjolnir", "sage_forge_hammer", "starsplitter_hammer", "the_legacy", "the_librarians_maul", "time_hammer", "vanguard_hammer", "vassal_hammer",
+                "willbreaker", "axel_frontier_club", "club_of_rot", "demon_shovel", "lightworkers_scepter"}) onTheScreen(id, Float.NaN);
     }
 
     /** The Starsplitter is drawn from its animated Genesis mesh: that one must be the same hammer, held at the same points. */

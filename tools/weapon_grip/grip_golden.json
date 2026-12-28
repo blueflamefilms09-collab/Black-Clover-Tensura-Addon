@@ -137,10 +137,10 @@
  },
  "aurora_tonic_tray": {
   "class": "club",
-  "fraction": 0.204,
+  "fraction": 0.139,
   "source": "gripxyz",
   "x": -0.296,
-  "y": 2.455,
+  "y": 1.409,
   "z": -0.36
  },
  "axe_of_the_crimson_saint": {
@@ -164,7 +164,7 @@
   "fraction": 0.178,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 12.452,
+  "y": 18.868,
   "z": 0.0
  },
  "bastion_aegis": {
@@ -577,10 +577,10 @@
  },
  "club_of_rot": {
   "class": "club",
-  "fraction": 0.206,
+  "fraction": 0.219,
   "source": "gripxyz",
   "x": -0.1,
-  "y": -12.201,
+  "y": -7.408,
   "z": -0.043
  },
  "communication_magic_device": {
@@ -969,10 +969,10 @@
  },
  "demon_shovel": {
   "class": "club",
-  "fraction": 0.385,
+  "fraction": 0.397,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 40.541,
+  "y": 42.549,
   "z": 0.0
  },
  "demon_slasher_katana": {
@@ -2873,10 +2873,10 @@
  },
  "lightworkers_scepter": {
   "class": "club",
-  "fraction": 0.303,
+  "fraction": 0.309,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 47.257,
+  "y": 47.537,
   "z": 0.0
  },
  "liquid_sword": {
@@ -3281,10 +3281,10 @@
  },
  "rems_morning_star": {
   "class": "club",
-  "fraction": 0.179,
+  "fraction": 0.271,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 16.397,
+  "y": 38.191,
   "z": 0.0
  },
  "requiem_stand_arrow": {
@@ -6705,10 +6705,10 @@
  },
  "willbreaker": {
   "class": "hammer",
-  "fraction": 0.12,
+  "fraction": 0.183,
   "source": "gripxyz",
   "x": -0.003,
-  "y": 13.548,
+  "y": 27.208,
   "z": 0.0
  },
  "windcutter": {
