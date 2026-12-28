@@ -705,3 +705,9 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - FIXED: slice 53 listed the thirteen drawings but no layer called them, so the old looks still showed. `VfxManager` now draws every magic that has a drawing in `FlowTrios` (`FlowDraw.redrawn`).
 - Light's screenshot takes send the Light book's colour (its drawing is only for that book).
 - KEPT: the old looks behind `visual.flowingMagic` = off.
+
+## Owner's decisions on second books and boss magics (2026-12-28, typed)
+- The Sigil of the Second Book and the Kotodama grimoire from beating Zagred STAY, although the tower is the only source of a first grimoire.
+- A second book is to come from the full quest system (not built yet): the quests give it, or give the crafting recipe for the Sigil after enough quests (the number is not decided).
+- Some magics come only from bosses, because nobody is born with them (Kotodama / Word Soul from Zagred already works that way).
+- TODAY the Sigil still has an open recipe (`recipe/sigil_of_the_second_book.json`); not changed.
