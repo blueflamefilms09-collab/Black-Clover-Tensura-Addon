@@ -117,7 +117,6 @@ public final class SaiyanCommands {
     private static int treeSet(CommandContext<CommandSourceStack> c, ServerPlayer p, String step) {
         if (SaiyanTree.of(step) == null) return no(c, "No such step: " + step);
         io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(p).setRace(SaiyanRaces.get(step), false);          // the race link sets the Saiyan flag
-        p.resetSentInfo();          // see SaiyanEntry.switchBranch
         return say(c, p.getGameProfile().getName() + " is now: " + SaiyanTree.of(step).name());
     }
 

@@ -303,10 +303,11 @@ final class DragonBallShots {
         cmd(60, "multiverse dragonballs end super");
         // Earth's Shenron, in survival: three wishes, and two refusals that must not use one up
         cmd(100, "clear @s", "gamemode survival @s", "multiverse dragonballs unlock earth");
-        run(40, mc -> ClientShot.onServer(mc, mc.player, sp -> io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(sp).setRace(com.newuniverse.nusmp.saiyan.SaiyanRaces.get("primal_king"), false)));
-        health("raw race set, no resend");
+        for (int i = 1; i <= 10; i++) {          // the stale number came and went with the tick it fell on, so ask often
+            cmd(9 + i % 4, "saiyan tree set @s " + (i % 3 == 0 ? "ultra_ego_saiyan" : "primal_king"));
+            health("race set " + i);
+        }
         cmd(40, "saiyan tree set @s primal_king");
-        health("tree set, with resend");
         summon(BallSet.EARTH);
         say("I wish to become a primal king saiyan", "earth_1_same_refused", "primal_king");
         say("I wish to become a divine saiyan", "earth_2_lower_tier_refused", "primal_king");

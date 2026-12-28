@@ -41,7 +41,6 @@ public final class SaiyanEntry {
         if (!SaiyanRaceLink.enabled() || !SaiyanTreeConfig.enabled() || !SaiyanTreeConfig.get().branchWish || race == null || !SaiyanTree.isSaiyanRace(race.toString())) return null;
         SaiyanTree.Node to = SaiyanTree.switchTarget(race.getPath(), text);
         if (to == null || !RaceAPI.getRaceFrom(p).setRace(SaiyanRaces.get(to.id()), false)) return null;
-        p.resetSentInfo();          // same max health on both steps: without this the screen keeps a stale health number
         SaiyanManager.Run r = SaiyanManager.peekRun(p);
         if (r != null) { SaiyanFormEngine.reset(r); SaiyanAttributes.clearForm(p); r.dirty = true; }      // a form of the old branch ends
         forgetOtherBranches(p, to.id());
