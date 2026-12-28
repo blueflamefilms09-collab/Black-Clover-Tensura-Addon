@@ -1,0 +1,4 @@
+# Movements (turns of the six parts of the plain player), in ticks
+**Large Reflect Refrain** (18): 0-2.5 right arm from hanging to straight forward, the hand mirror in it held up beside the line of sight; upper body turned a little after the arm; left arm slightly forward, legs in a half step, right foot behind. 2.5-13 held; at 4.8 (blow) the arm is knocked up by 5 degrees and settles in 3 ticks. 13-18 arm down, feet together.
+**Real Double** (36): 0-1.5 still. 1.5-4 right arm straight forward, palm to the glass, feet together. 4-26 held (the copy does the same with the arm on the same side: it is his mirror image). 26-34 arm down, both at once.
+**Full Reflection** (160): 0-3 right arm straight up, left arm hanging, legs in a half step. 3-108 held up while the panes stand (looser after 20: arm bent 20 degrees is enough). At the end arm down in 6 ticks, half a step back when the panes drop.
