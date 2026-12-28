@@ -311,7 +311,12 @@ public final class ThunderFlow {
 
     public static void spawn(VfxInstance inst) {
         ClientLevel level = Minecraft.getInstance().level;
-        if (level == null || !takes(inst.shape) || inst.shape == VfxShape.BLACK_THUNDER_ARC) return;      // a pounce keeps nothing: several run at once
+        if (level == null || !takes(inst.shape)) return;
+        if (inst.shape == VfxShape.BLACK_THUNDER_ARC) {                                             // a pounce keeps nothing: several run at once, and one of them is heard; the one of the Storm Charge (1.6) has the lash
+            Vec3 to = inst.payload.to();
+            if (inst.payload.power() < 1.5f && heard != level.getGameTime() && to.distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()) < 256) { heard = level.getGameTime(); sound(level, to, "pounce", 0.8f, 1); }
+            return;
+        }
         int id = inst.payload.followEntity();
         if (inst.shape == VfxShape.BLACK_THUNDER_AURA) {
             WORN.values().removeIf(w -> w.inst.done());
@@ -378,7 +383,9 @@ public final class ThunderFlow {
             Mark old = MARKS.get((int) inst.seed);
             if (inst.payload.power() == 0) { if (old != null && old.lost < 0) old.lost = old.inst.age(); return; }
             if (old != null) old.inst.expire();                                                     // one running effect for each cat, however fast she strikes
-            MARKS.put((int) inst.seed, new Mark(level, inst, old));
+            Mark k = new Mark(level, inst, old);
+            MARKS.put((int) inst.seed, k);
+            if (k.fresh) sound(level, k.at, k.pieces < 5 ? "mark" : "mark_full", k.pieces < 5 ? 0.6f : 0.9f, k.pieces < 5 ? (float) Math.pow(2, (k.pieces - 1) / 6f) : 1);      // two half tones up with every piece
             return;
         }
         if (inst.shape == VfxShape.BLACK_THUNDER_FANG) {
@@ -400,6 +407,9 @@ public final class ThunderFlow {
         STAGES.put(id, s);
         level.playLocalSound(s.ground.x, s.ground.y + 2, s.ground.z, SOUND, SoundSource.PLAYERS, 2f, 1f, false);
     }
+
+    private static long heard;
+    private static void sound(ClientLevel level, Vec3 at, String name, float volume, float pitch) { level.playLocalSound(at.x, at.y + 1, at.z, com.newuniverse.nusmp.sound.NUSounds.BLACK_CAT.get(name).value(), SoundSource.PLAYERS, volume, pitch, false); }
 
     /** Four short looks round the place, once for each awakening: the ground under it, the ceiling (a low one makes all of it smaller) and the wall ahead. */
     private static Stage stage(ClientLevel level, VfxInstance inst) {

@@ -227,6 +227,13 @@ Approved from `docs/owner/fran_race/storm_film.mp4` ("Build this Storm Charge").
 **Admin:** nothing new: `/blackcat race <player> 5`, `/blackcat ready <player>` clears the wait. Recording: commit token `[shot-blackcat-roar]`.
 **Not done:** no sound of its own; two real players at once are untested.
 
-## Own sounds for the other seven skills (PREVIEW, not in the mod yet)
-- `tools/fran_race/gen_skill_sounds.py` makes 16 short sounds from nothing (no recording, no ElevenLabs, nothing taken from anywhere), each timed to its effect: panther (3 variants), Domain strike (3 variants), Reflex, Prowl, Prowl's first blow, Mark (one piece; whole paw), Storm Charge (a tail grows; 1, 2 or 3 let go), Celestial Roar. About 270 KB together.
-- `docs/owner/fran_race/skill_sounds_film.mp4`: the sounds laid over recordings of the real game. Waits for the owner's yes; no sound file is in the resources yet.
+## Own sounds for the other seven skills (built in)
+The owner heard them in `skill_sounds_film.mp4` (laid over recordings of the real game) and said "Build these sounds".
+- **NEW:** 16 files in `sounds/black_cat/` (about 240 KB), made from nothing by `tools/fran_race/gen_skill_sounds.py` (no recording, no ElevenLabs, nothing taken from anywhere; a re-run writes the same bytes), 14 sound events with subtitles (`BlackCatRules.SOUNDS`, `NUSounds.BLACK_CAT`): `reflex`, `prowl`, `prowl_hit`, `charge_1..3`, `lash_1..3`, `domain`, `roar`, `pounce`, `mark`, `mark_full`. The first blow out of Shadow Prowl, the panther and the mark had no sound before.
+- **REPLACED:** the borrowed game sounds of Cat Reflex, Shadow Prowl, Storm Charge (gained, let go), Thunder Domain's strike and Celestial Roar. The roar now comes when the jaws open and is heard 40 blocks away (before: 19).
+- **KEPT:** with `visual.flowingMagic` off the older look keeps its older sounds (`BlackCatClient.older`). Rules and numbers unchanged. The Awakening, Fang and Step sounds unchanged.
+- **Cost:** the server sends as many sound packets as before, and one more for the first blow out of Shadow Prowl. The panther and the mark are played by the client with their effect, without a packet; the panther at most once a tick and only within 16 blocks.
+- **Particles on Minimal:** the pictures are off there, so the panther and the mark are silent; all others are heard.
+- **Checks:** `BlackCatSoundsTest`; recording token `[shot-blackcat-sounds]` plays every skill at full speed, new and older look, and writes what the game really plays into `clientshot/heard.ogg`.
+- **Admin:** nothing new: `/blackcat race <player> 5`, `/blackcat ready <player>`, `/blackcat reflex <player>`.
+- **Not done:** Thunder Domain's ring has no opening sound (the Awakening's sound plays there); two real players at once are untested.
