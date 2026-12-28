@@ -225,3 +225,4 @@
 - `port_all.py` takes `bows.R`; draw poses in `docs/owner/art/relics_hammers/bows_drawn.jpg`. Greed bow and Nightfall's Reach have no pull poses, as before.
 - Classic Looks still shows the ORIGINAL bows; the first redesign is only in git history.
 - In-game pictures: ClientShot scene `bows` (token [shot-bows]), `docs/previews/ingame/relics/relics_bow_*`.
+- Seen in the game: `docs/owner/art/relics_hammers/bows_game.jpg` (server test 52247111559 passed, 1202 ok). Fixed: the Veilbow (GachaBowItem) never showed its draw meshes. Third person front shows a drawn bow edge-on, as vanilla does.
