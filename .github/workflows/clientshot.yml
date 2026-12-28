@@ -107,6 +107,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-newui]"* ]]; then export CLIENTSHOT_SCENE=newui; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-avatars]"* ]]; then export CLIENTSHOT_SCENE=avatars; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-avatarfx]"* ]]; then export CLIENTSHOT_SCENE=avatarfx; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-avatarbase]"* ]]; then export CLIENTSHOT_SCENE=avatarbase; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-neworder]"* ]]; then export CLIENTSHOT_SCENE=neworder; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-ofa]"* ]]; then export CLIENTSHOT_SCENE=ofa; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-held]"* ]]; then export CLIENTSHOT_SCENE=held; fi

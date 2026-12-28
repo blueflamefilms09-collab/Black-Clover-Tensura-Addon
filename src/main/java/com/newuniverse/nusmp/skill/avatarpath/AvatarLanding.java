@@ -156,7 +156,7 @@ final class AvatarLanding {
                 CloneEntity c = AvatarPathService.body(server, p.getUUID(), i);
                 BlockPos at = c != null ? c.blockPosition() : BlockPos.of(i.pos);
                 if (level == null || (level == p.level() && at.closerThan(p.blockPosition(), 64))) continue;
-                level.getChunkSource().addRegionTicket(TICKET, new ChunkPos(at), i.order == AvatarRecords.Order.FREE && !AvatarHands.strained(level) ? 4 : 3, i.id);
+                level.getChunkSource().addRegionTicket(TICKET, new ChunkPos(at), AvatarLife.alone(i.order) && !AvatarHands.strained(level) ? 4 : 3, i.id);
                 left--;
             }
         }

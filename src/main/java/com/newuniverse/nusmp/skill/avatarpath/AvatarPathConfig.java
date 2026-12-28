@@ -11,9 +11,9 @@ public final class AvatarPathConfig {
     private static final ModConfigSpec.IntValue MAX_SLOTS, AWAKE, FOCUS_RANGE, LOSS_DAYS, PROJECT_SECONDS, CLOUD_SLOTS;
     private static final ModConfigSpec.DoubleValue POWER;
     private static final ModConfigSpec.BooleanValue PERSONA_CHAT, PICK_ANY, NOVEL, LEND_ALL, JOBS, PAINTED, FREE, KIT, SKILLS, UNIQUES, BIRTH_TRAIT, QUESTS, PORTAL;
-    private static final ModConfigSpec.IntValue DISTANCE, FAR_AWAKE, UNIQUE_LIMIT, FREE_AFTER, EXPLORERS, ROAM, GRUDGE_MINUTES;
+    private static final ModConfigSpec.IntValue DISTANCE, FAR_AWAKE, UNIQUE_LIMIT, FREE_AFTER, EXPLORERS, ROAM, GRUDGE_MINUTES, BUILD_SPEED, PEN;
     private static final ModConfigSpec.DoubleValue BIRTH_UNIQUE, EVOLVE_UNIQUE, GRUDGE_CHANCE;
-    private static final ModConfigSpec.BooleanValue LIFE, NEEDS, WORLD_WORK, NETHER, GRUDGE, ARTS, SKILL_GUARD;
+    private static final ModConfigSpec.BooleanValue LIFE, NEEDS, WORLD_WORK, NETHER, GRUDGE, ARTS, SKILL_GUARD, HOMESTEADS, BASES;
     private static final ModConfigSpec.ConfigValue<java.util.List<? extends Number>> WEAPON_PRICES;
     private static final ModConfigSpec.ConfigValue<java.util.List<? extends Long>> LADDER;
     private static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> SHARED, TRAITS;
@@ -61,6 +61,10 @@ public final class AvatarPathConfig {
         FREE_AFTER = b.comment("Minutes an avatar on Follow or Guard waits, with its maker in the world but not near, before it starts living on its own.").defineInRange("avatarFreeAfterMinutes", 5, 1, 1440);
         NEEDS = b.comment("Avatars grow hungry, tired, bored and lonely and see to it themselves.").define("avatarNeeds", true);
         WORLD_WORK = b.comment("Avatars may dig and place blocks. They also need the mobGriefing rule and their maker's right to build there.").define("avatarWorldWork", true);
+        HOMESTEADS = b.comment("Avatars that settle build a whole homestead (house, two fields, pen, store shed, fence and lamps on 21 x 18 blocks) where there is room. false = only the small houses, as before.").define("avatarHomesteads", true);
+        BASES = b.comment("You may ask an avatar that is with you to build you a base.").define("avatarBases", true);
+        BUILD_SPEED = b.comment("Blocks of a homestead or base an avatar lays at most every half second. All avatars together never change more than 8 blocks per server tick.").defineInRange("avatarBuildSpeed", 3, 1, 8);
+        PEN = b.comment("Most animals an avatar leads into the pen of its homestead. It breeds none. 0 = none.").defineInRange("avatarPenAnimals", 4, 0, 12);
         NETHER = b.comment("Avatars may build a portal at home and travel to the Nether.").define("avatarNether", true);
         EXPLORERS = b.comment("Most avatars on the whole server that may be exploring at once (new land is what costs a server most).").defineInRange("avatarExplorers", 3, 0, 32);
         ROAM = b.comment("How far from home an exploring avatar goes, in blocks.").defineInRange("avatarRoam", 500, 64, 5000);
@@ -113,6 +117,10 @@ public final class AvatarPathConfig {
     public static int freeAfterMinutes() { return get(FREE_AFTER); }
     public static boolean needs() { return get(NEEDS); }
     public static boolean worldWork() { return get(WORLD_WORK); }
+    public static boolean homesteads() { return get(HOMESTEADS); }
+    public static boolean bases() { return get(BASES); }
+    public static int buildSpeed() { return get(BUILD_SPEED); }
+    public static int penAnimals() { return get(PEN); }
     public static boolean nether() { return get(NETHER); }
     public static int explorers() { return get(EXPLORERS); }
     public static int roam() { return get(ROAM); }
