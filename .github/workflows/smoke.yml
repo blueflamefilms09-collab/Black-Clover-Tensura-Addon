@@ -31,6 +31,18 @@ jobs:
         with:
           cache-read-only: false      # by default only the default branch saves its downloads, and this never runs there: every run fetched every library again
 
+      - name: Tensura RPG System and Mysticism, only for the token [with-rpg] (they refuse skills they did not sell; our grimoires must still arrive; nothing of them is kept)
+        if: contains(github.event.head_commit.message, '[with-rpg]')
+        run: |
+          mkdir -p run/server/mods
+          curl -fsSL -o run/server/mods/tensurarpg.jar https://www.cursemaven.com/curse/maven/x-1732877/9852659/x-1732877-9852659.jar
+          python3 - <<'PY'
+          import json, urllib.request
+          vs = json.load(urllib.request.urlopen(urllib.request.Request("https://api.modrinth.com/v2/project/tensura-mysticism/version", headers={"User-Agent": "nusmp-ci-smoke/1.0"}), timeout=60))
+          f = next(f for v in vs if v["version_number"] == "2.2.1-neoforge" for f in v["files"])
+          urllib.request.urlretrieve(f["url"], "run/server/mods/mysticism.jar")
+          PY
+
       - name: Boot the server and run the smoke checks
         env:
           # through the environment, never pasted into the script text: a commit message is free text

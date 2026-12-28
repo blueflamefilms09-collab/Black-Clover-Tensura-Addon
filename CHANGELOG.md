@@ -6,6 +6,8 @@
   - **Safe:** the next floor as before.
   - **Hard:** an elite leads every squad, and each chest you open rolls once more for gear. Until the next boss floor is behind you, all healing is 25 % weaker.
   - **Cursed** (1 floor in 4, 1 in 2 on Hell or Heaven): an elite leads every squad, and each chest rolls twice more and as a treasure chest. Until the next boss floor is behind you, you carry one curse, named before you choose: wounds do not close by themselves, magicules come back half as fast, or monsters notice you from further away.
+- **FIXED:** next to the add-on Tensura RPG System nobody could get a grimoire ("a server rule on unique skills says another player already holds it"). That add-on refuses every skill its own shop did not sell; the skills this mod gives now use its permit, whatever its shop mode is. Nobody else held the magic: the message only guessed, and now says what is known.
+- **FIXED:** a new player can no longer be refused a grimoire for having too few magicules, or too little soul energy (Tensura: Mysticism).
 - **NEW:** two advancements, The Long Way Down and Signed in Blood.
 - **REPLACED:** Veldanava himself now waits in every relic vault's hall; Miren, Asta and Noelle no longer take turns with him. `hallGuests = true` in `labyrinth-mega-theme-server.toml` brings them back, and `/multiverse menu hall_miren`, `hall_asta`, `hall_noelle` still show them.
 - **SMALLER:** the pictures new in 7.66.0 are packed tighter (1.8 MB), every pixel the same.
