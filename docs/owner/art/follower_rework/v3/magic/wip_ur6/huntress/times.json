@@ -1,0 +1,72 @@
+{
+ "huntress_put_out_the_lanterns": {
+  "len": 46,
+  "hits": [
+   12,
+   14,
+   16,
+   18,
+   20
+  ]
+ },
+ "huntress_a_bat_for_every_hat": {
+  "len": 46,
+  "hits": [
+   14,
+   17,
+   19,
+   22
+  ]
+ },
+ "huntress_snare_with_silver_bells": {
+  "len": 58,
+  "hits": [
+   16
+  ]
+ },
+ "huntress_a_black_cat_crosses": {
+  "len": 38,
+  "hits": [
+   7
+  ]
+ },
+ "huntress_hunters_blind": {
+  "len": 56,
+  "hits": [
+   14
+  ]
+ },
+ "huntress_moon_in_the_well": {
+  "len": 62,
+  "hits": [
+   22
+  ]
+ },
+ "huntress_twelve_arrows_at_midnight": {
+  "len": 54,
+  "hits": [
+   20,
+   25,
+   30
+  ]
+ },
+ "huntress_night_without_moon": {
+  "len": 108,
+  "hits": [
+   62
+  ]
+ },
+ "huntress_pull_down_the_sky": {
+  "len": 86,
+  "hits": [
+   42
+  ]
+ },
+ "huntress_the_moon_swings_low": {
+  "len": 78,
+  "hits": [
+   26,
+   46
+  ]
+ }
+}

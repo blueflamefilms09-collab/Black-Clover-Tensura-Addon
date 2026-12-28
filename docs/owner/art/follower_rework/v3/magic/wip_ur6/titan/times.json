@@ -1,0 +1,69 @@
+{
+ "titan_the_walls_remember": {
+  "len": 114,
+  "hits": [
+   56
+  ]
+ },
+ "titan_the_aqueduct_comes_down": {
+  "len": 88,
+  "hits": [
+   36,
+   41,
+   46,
+   51,
+   56
+  ]
+ },
+ "titan_the_buried_head_speaks": {
+  "len": 84,
+  "hits": [
+   38
+  ]
+ },
+ "titan_the_hand_says_no": {
+  "len": 46,
+  "hits": [
+   14
+  ]
+ },
+ "titan_ram_for_the_gate": {
+  "len": 54,
+  "hits": [
+   20
+  ]
+ },
+ "titan_one_foot_of_the_colossus": {
+  "len": 52,
+  "hits": [
+   20
+  ]
+ },
+ "titan_hourglass_of_ash": {
+  "len": 66,
+  "hits": [
+   20
+  ]
+ },
+ "titan_drawbridge_up": {
+  "len": 58,
+  "hits": [
+   16
+  ]
+ },
+ "titan_a_statue_falls_over": {
+  "len": 50,
+  "hits": [
+   20
+  ]
+ },
+ "titan_masks_of_the_old_theatre": {
+  "len": 52,
+  "hits": [
+   19,
+   22,
+   25,
+   28
+  ]
+ }
+}
