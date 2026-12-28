@@ -7,6 +7,7 @@
   - **Hard:** an elite leads every squad, and each chest you open rolls once more for gear. Until the next boss floor is behind you, all healing is 25 % weaker.
   - **Cursed** (1 floor in 4, 1 in 2 on Hell or Heaven): an elite leads every squad, and each chest rolls twice more and as a treasure chest. Until the next boss floor is behind you, you carry one curse, named before you choose: wounds do not close by themselves, magicules come back half as fast, or monsters notice you from further away.
 - **NEW:** two advancements, The Long Way Down and Signed in Blood.
+- **REPLACED:** Veldanava himself now waits in every relic vault's hall; Miren, Asta and Noelle no longer take turns with him. `hallGuests = true` in `labyrinth-mega-theme-server.toml` brings them back, and `/multiverse menu hall_miren`, `hall_asta`, `hall_noelle` still show them.
 - **SMALLER:** the pictures new in 7.66.0 are packed tighter (1.8 MB), every pixel the same.
 - **KEPT:** every monster, chest and number of the safe path. The old way: `noSkipping.paths = false` in `labyrinth-mega-depth-server.toml` (`pathWeakerHealing` and `pathWatchedRange` are there too).
 - **ADMIN:** `/multiverse mega path status|clear <player>`, `/multiverse mega path set <player> safe|hard|cursed [wounds|drained|watched]`.

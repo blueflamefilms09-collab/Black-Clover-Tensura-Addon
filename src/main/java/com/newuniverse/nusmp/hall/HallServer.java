@@ -53,7 +53,7 @@ public final class HallServer {
         if (!HallNet.reaches(p)) return false;
         List<String> ids = new ArrayList<>(), sides = new ArrayList<>(); for (String id : s.crucible.offered) if (id != null && !id.isEmpty() && ids.size() < HallRules.MAX) { ids.add(id); sides.add(CrucibleHook.road(id)); }
         if (ids.isEmpty()) return false;
-        show(p, new Open(HallRules.RELICS, HallRules.host(s.seed), ids, sides, s.id, false)); return true;
+        show(p, new Open(HallRules.RELICS, host(s.seed), ids, sides, s.id, false)); return true;
     }
     /** The line in chat when a vault shows its relics. */
     public static void prompt(ServerPlayer p) {
@@ -80,8 +80,10 @@ public final class HallServer {
         List<RelicDef> l = RelicLoot.peekUnissued(p.serverLevel(), p.getRandom(), Grade.UNIQUE, Grade.GENESIS, 3, d -> !d.hasPair()); if (l.isEmpty()) { p.sendSystemMessage(Component.literal("No free relic is left in this world to show.")); return; }
         show(p, new Open(HallRules.RELICS, next(), l.stream().map(RelicDef::id).toList(), l.stream().map(d -> CrucibleHook.road(d.id())).toList(), -1, true));
     }
-    /** The hosts take turns in the test halls. */
-    public static int next() { return Math.floorMod(++turn, HallRules.HOSTS); }
+    /** The owner's word (2026-12-27): the dragon waits in every hall, only what he offers differs. The setting hallGuests lets Miren, Asta and Noelle take turns with him as in 7.52.0. */
+    private static int host(long seed) { return com.newuniverse.nusmp.labyrinth.mega.theme.ThemeConfig.get(com.newuniverse.nusmp.labyrinth.mega.theme.ThemeConfig.HALL_GUESTS) ? HallRules.host(seed) : HallRules.DRAGON; }
+    /** The host of a test hall. */
+    public static int next() { return host(++turn * 7919L); }
 
     static GrimoireCover cover(String id) { return GrimoireCover.byName(id.substring(0, Math.max(0, id.indexOf(':'))), 3); }
     static MagicType magic(String id) { try { return MagicType.valueOf(id.substring(id.indexOf(':') + 1)); } catch (IllegalArgumentException e) { return null; } }
@@ -118,7 +120,7 @@ public final class HallServer {
     private static final List<String> NAMES = List.of("veldanava", "miren", "asta", "noelle");
     /** /multiverse hall_grimoires (players) [host]: opens the hall with three grimoires; the chosen one is really given. */
     public static LiteralArgumentBuilder<CommandSourceStack> admin() {
-        return Commands.literal("hall_grimoires").requires(s -> s.hasPermission(2)).then(Commands.argument("players", EntityArgument.players()).executes(c -> give(c.getSource(), EntityArgument.getPlayers(c, "players"), "miren"))
+        return Commands.literal("hall_grimoires").requires(s -> s.hasPermission(2)).then(Commands.argument("players", EntityArgument.players()).executes(c -> give(c.getSource(), EntityArgument.getPlayers(c, "players"), "veldanava"))
                 .then(Commands.argument("host", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(NAMES, b)).executes(c -> give(c.getSource(), EntityArgument.getPlayers(c, "players"), StringArgumentType.getString(c, "host")))));
     }
     private static int give(CommandSourceStack s, java.util.Collection<ServerPlayer> players, String host) {
