@@ -53,4 +53,5 @@ def weapon(s):
     for k in range(10): B("weapon", (-1.75, -20.2, -.6), (1.75, -18.9, .6), "bark", (("z", k * 36),), c); B("weapon", (-.5, -20.5, -.8), (.5, -18.6, .8), "gold", (("z", k * 36),), c) if k % 2 == 0 else None
     for k in range(5): B("weapon", (-.45, -19, -.3), (.45, -15, .3), "gold", (("z", k * 72),), c)
     for k in range(7): a = -108 + k * 36; q = math.radians(a); leaf(s, "weapon", (math.sin(q) * 5.2, -15 - math.cos(q) * 5.2, 0), 3.8, 2, a + 24)
+    for k in range(5): q = math.radians(k * 72 + 36); x, y = math.sin(q) * 4.5, -15 - math.cos(q) * 4.5; B("weapon", (x - .55, y - .55, -.95), (x + .55, y + .55, .95), "life", (("z", 45),))          # a drop of light on every second felloe
     B("weapon", (-1.4, -16.4, -1), (1.4, -13.6, 1), "gold"); B("weapon", (-.9, -15.9, -1.5), (.9, -14.1, 1.5), "life", (("z", 45),)); s.spire("weapon", (0, 16, 0), 3.6, 1.6, 180, ("bark", "gold"), bend=0, n=2)
