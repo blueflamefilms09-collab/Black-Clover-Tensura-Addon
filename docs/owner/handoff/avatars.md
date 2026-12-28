@@ -390,3 +390,9 @@ Damage, costs, cooldowns, every id and every saved avatar. Old saved weapons rea
 ### CAVEATS
 - The designs were drawn by code (block plans), not in Blockbench.
 - A furnace needs cobblestone; bricks do not do. Glass, wool, a bucket and torches it makes only from what it has or finds.
+
+## After 7.69.0: Barrage counts every avatar
+
+**FIXED:** Barrage (God of Avatars) let only the first avatar's strike count, however many stood beside you: Minecraft ignores further hits for half a second. Every avatar's strike counts now, so with several avatars it hits that much harder. A finished avatar effect keeps the world it was in no longer in memory after a change of dimension.
+**NEW / REPLACED:** nothing. **KEPT:** price, wait and strength of one strike. **COST:** no more than before (at most 12 strikes for one press).
+**TEST:** `avatarpath.powers` compares Barrage with one strike.
