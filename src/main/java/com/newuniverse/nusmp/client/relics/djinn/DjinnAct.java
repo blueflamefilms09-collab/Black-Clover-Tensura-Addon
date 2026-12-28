@@ -196,10 +196,11 @@ abstract class DjinnAct {
         MultiBufferSource buffers;
         Djinn d;
         int light, hide, heatRgb;
+        boolean dark;
         float glow;
 
         void put(Piece p, Matrix4f m, float k, float alpha, float heat, float glowK) {
-            if (k <= 0.01f || alpha <= 0.02f || DjinnMeshes.get(d, p, false).isEmpty()) return;
+            if (k <= 0.01f || alpha <= 0.02f || DjinnMeshes.get(d, p, dark).isEmpty()) return;
             if ((hide & (1 << p.ordinal())) != 0) {                       // the body's own gear stands in for it once it has cooled
                 alpha *= Math.min(1f, heat * 2f);
                 if (alpha <= 0.02f) return;
@@ -207,7 +208,7 @@ abstract class DjinnAct {
             pose.pushPose();
             pose.mulPose(m);
             pose.scale(k, k, k);
-            DjinnDraw.piece(pose, buffers, d, p, false, light, alpha, glow * glowK);
+            DjinnDraw.piece(pose, buffers, d, p, dark, light, alpha, glow * glowK);
             if (heat > 0.02f) DjinnDraw.heat(pose, buffers, d, p, Math.min(1f, heat) * alpha, heatRgb);
             pose.popPose();
         }
@@ -215,9 +216,8 @@ abstract class DjinnAct {
 
     private static final Pieces PIECES = new Pieces();
 
-    /** The whole set of one body: the pieces, then the element. The pose is the model's own. */
-    final void draw(PoseStack pose, MultiBufferSource buffers, int light, PlayerModel<?> m, Djinn d, Clock c, boolean mainRight, boolean detail, float glow, int hide, float beat, boolean fold) {
-        if (c.off > end() && !(c.fullGoes && !c.halfGoes)) return;
+    /** Scales the pose (pushed; the caller pops it) to model pixels and takes the body as it is posed. */
+    private Pieces open(PoseStack pose, MultiBufferSource buffers, int light, PlayerModel<?> m, Djinn d, boolean mainRight, float glow, int hide, boolean dark) {
         BODY.from(m, mainRight);
         pose.pushPose();
         pose.scale(1f / 16f, 1f / 16f, 1f / 16f);
@@ -228,7 +228,25 @@ abstract class DjinnAct {
         g.light = light;
         g.hide = hide;
         g.glow = glow;
+        g.dark = dark;
         g.heatRgb = heatRgb();
+        return g;
+    }
+
+    /** Only what this Djinn has behind its back, in the dark set: a Dark Djinn is put together the shared way, with its black rukh. */
+    final void cape(PoseStack pose, MultiBufferSource buffers, int light, PlayerModel<?> m, Djinn d, Clock c, boolean mainRight, boolean detail, float glow, int hide, float beat, boolean fold) {
+        if (c.off > end() || c.full <= 0f) return;
+        Pieces g = open(pose, buffers, light, m, d, mainRight, glow, hide, true);
+        back(g, c, detail, beat, fold);
+        g.pose = null;
+        g.buffers = null;
+        pose.popPose();
+    }
+
+    /** The whole set of one body: the pieces, then the element. The pose is the model's own. */
+    final void draw(PoseStack pose, MultiBufferSource buffers, int light, PlayerModel<?> m, Djinn d, Clock c, boolean mainRight, boolean detail, float glow, int hide, float beat, boolean fold) {
+        if (c.off > end() && !(c.fullGoes && !c.halfGoes)) return;
+        Pieces g = open(pose, buffers, light, m, d, mainRight, glow, hide, false);
         for (Piece p : WORN) {
             if (!detail && (p == Piece.CREST || p == Piece.EARS)) continue;
             Piece k = key(p, mainRight);

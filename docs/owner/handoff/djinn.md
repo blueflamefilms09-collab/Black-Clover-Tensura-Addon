@@ -366,4 +366,13 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - The old looks (Classic Looks add-on) of these 20 hang a little lower in the hand where their heads would leave the screen (`weapon_eyes.top`, `OLD_TOP`): measured offline, not looked at again in the game.
 - **Seen in the real game** (one player, software renderer): all 20, light and dark (`docs/previews/djinn_armour/own_view_light_now.jpg`, `own_view_dark_before_now.jpg`), and Baal, Focalor, Barbatos, Dantalion, Zagan and Valefor in the Half and the Full Equip and during a blow
   (`own_view_with_armour.jpg`). During a blow the gauntlet hides part of a short weapon (Valefor's dagger). Not seen: the left hand, drawing Barbatos' bow, several players, a real graphics card.
-- Approved by the owner for the merge on 2026-12-28 ("Merge raised weapons").
+- Approved by the owner for the merge on 2026-12-28 ("Merge raised weapons"). Released in 7.85.0.
+
+## The dark armour (owner, 2026-12-28: "Start the dark armour")
+
+- **REPLACED (what is drawn): the Full and Half Equip of all 36 Dark Djinns** (`DjinnLook.BLENDER_DARK`): the light set's own models in a skin of its own, black plates with a thin gold rim, deep cloth, the Djinn's own glow. No new models.
+  Skins: `textures/entity/djinn/<id>_b_dark_armor[_glow].png`, written by `python -B tools/blender/djinn/dark_armour.py <out> [id ...]` out of the light skin. **Run it again after a light skin changes** (a script recolours them, they were not painted by hand; the models came from Blender's block kit as before).
+- **KEPT**: the old dark sets (`djinn/d_<id>`), back with the client setting `djinnBlockyArmour` or `djinnLookClassic` (restart the game); the black veins, the dark rune, the dark aura and the black rukh; the shared way a Dark Djinn is put on and flies; every number.
+- The six Djinns with an act of their own wear what hangs behind them (cape, tail, wings, mantle, arch) in the dark set too, placed by `DjinnAct.cape`; the act itself stays the light one's.
+- Cost: the same quads as the light set (at most 6,000 near, the light version beyond 24 blocks), 72 small pictures, about 0.6 MB. No packets, no entities.
+- Test: `/multiverse djinn dark on`, then `/multiverse djinn phase 2` and `3`; pictures: scene `djinn` with `CLIENTSHOT_VIDEO=dark` and `CLIENTSHOT_DJINNS=<id,...>`. `DjinnActTest.everyDarkSkinFitsTheLightModel` fails when a dark skin no longer covers the light one's pixels.

@@ -166,7 +166,11 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
             part(pose, buffers, m.rightLeg, d, dark, Piece.GREAVE_R, s, 3, 6, -3f, 14f, -6f, light, now, glow);
             part(pose, buffers, m.leftLeg, d, dark, Piece.GREAVE_L, s, 3, 7, 3f, 14f, -6f, light, now, glow);
             // ---- the back: wings, tail, halo, the piece behind the back
-            if (a != 0f) {
+            DjinnAct cape = dark && DjinnLook.remade(DjinnMeshes.setOf(d, true)) ? DjinnAct.of(d) : null;
+            if (cape != null) {                                             // these six have theirs placed by their act: a Dark Djinn wears it too, without the act itself
+                DjinnActClient.motion(p, partial);
+                cape.cape(pose, buffers, light, m, d, DjinnAct.CLOCK.set(s, gt, partial), mainRight, detail, glow, hideMask, beat(p, st, now), p.isFallFlying() || p.isSwimming());
+            } else if (a != 0f) {
                 wings(pose, buffers, p, m, d, dark, st, a, light, now, glow);
                 if (detail) tail(pose, buffers, p, m, d, dark, st, a, light, now, glow);
                 halo(pose, buffers, m, d, dark, st, a, light, now, glow);
@@ -199,7 +203,7 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
             if (v > 0.02f) {
                 int rgb = DjinnLook.scale(dark ? DjinnLook.darkGlow(d.color(), d.glow()) : d.glow(), v);
                 var runes = buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(DjinnMeshes.rune(d, dark)));
-                if (body > 0.98f && DjinnMeshes.setOf(d, dark) == DjinnLook.BLENDER) m.head.render(pose, runes, DjinnDraw.FULL, OverlayTexture.NO_OVERLAY, 0xFF000000 | rgb);      // the plates close over the body: only scraps of its runes would show
+                if (body > 0.98f && DjinnLook.blender(DjinnMeshes.setOf(d, dark))) m.head.render(pose, runes, DjinnDraw.FULL, OverlayTexture.NO_OVERLAY, 0xFF000000 | rgb);      // the plates close over the body: only scraps of its runes would show
                 else m.renderToBuffer(pose, runes, DjinnDraw.FULL, OverlayTexture.NO_OVERLAY, 0xFF000000 | rgb);
             }
             if (s.phase() >= 3 && body > 0.05f && NUShaders.zagredAura() != null) {

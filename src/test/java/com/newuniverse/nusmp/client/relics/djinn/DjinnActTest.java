@@ -150,6 +150,26 @@ class DjinnActTest {
         }
     }
 
+    /** A Dark Djinn wears the light models in a black skin of its own; one that no longer covers the same pixels was made before its light skin changed (run tools/blender/djinn/dark_armour.py again). */
+    @Test
+    void everyDarkSkinFitsTheLightModel() throws Exception {
+        for (Djinn d : Djinn.values()) {
+            assertEquals(DjinnLook.dir(d.id(), DjinnLook.BLENDER), DjinnLook.dir(d.id(), DjinnLook.BLENDER_DARK));
+            var light = ImageIO.read(ASSETS.resolve(DjinnLook.skinPath(d.id(), DjinnLook.BLENDER, false)).toFile());
+            var dark = ImageIO.read(ASSETS.resolve(DjinnLook.skinPath(d.id(), DjinnLook.BLENDER_DARK, false)).toFile());
+            assertEquals(light.getWidth(), ImageIO.read(ASSETS.resolve(DjinnLook.skinPath(d.id(), DjinnLook.BLENDER_DARK, true)).toFile()).getWidth(), d.id());
+            long a = 0, b = 0;
+            for (int y = 0; y < 384; y++) for (int x = 0; x < 384; x++) {
+                int l = light.getRGB(x, y), k = dark.getRGB(x, y);
+                assertEquals(l >>> 24, k >>> 24, d.id() + " at " + x + ", " + y);
+                if (l >>> 24 == 0) continue;
+                a += (l >> 16 & 255) + (l >> 8 & 255) + (l & 255);
+                b += (k >> 16 & 255) + (k >> 8 & 255) + (k & 255);
+            }
+            assertTrue(b < a, d.id() + " is not darker than the light one");
+        }
+    }
+
     /** Draws nothing: counts the quads, and stops at the first corner that is no number or lies absurdly far away. */
     private static final class Counter implements com.mojang.blaze3d.vertex.VertexConsumer {
         int corners;

@@ -31,6 +31,8 @@ final class DjinnShots {
             : new int[][] {{2, 3, 7, 16}, {3, 5, 9, 11, 16, 24, 34, 60}, {4, 30, 56, 63, 70, 82, 96}, {0, 4, 12, 20, 28, 36}};
     /** CLIENTSHOT_VIDEO=speed: only how heavy the acts are, and a picture of each (commit token [shot-djinn-lag]). */
     private static final boolean SPEED = "speed".equals(System.getenv("CLIENTSHOT_VIDEO"));
+    /** CLIENTSHOT_VIDEO=dark: the Dark Djinns' Half Equip and their Full Equip from the front, from behind and from the own eyes. */
+    private static final boolean DARK = "dark".equals(System.getenv("CLIENTSHOT_VIDEO"));
     private static final String[] VIEWS = "grand".equals(System.getenv("CLIENTSHOT_VIDEO")) ? new String[] {"_front_"} : MOVES ? new String[] {"_front_", "_own_"} : new String[] {"_front_", "_back_", "_own_"};
 
     private static int[] everyTick(int phase, int ticks) {
@@ -53,13 +55,17 @@ final class DjinnShots {
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent e) -> { if (away || far) e.setDistance(away ? 26f : 17f); });
             mc.options.fovEffectScale().set(0.0);                                            // rooted and charging must not zoom the picture
             mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
-            run(mc, p, "gamemode survival @s", "effect give @s minecraft:resistance infinite 4 true", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", "time set 12900", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule nusmpGodOfOrder false", "weather clear");
+            run(mc, p, "gamemode survival @s", "effect give @s minecraft:resistance infinite 4 true", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", DARK ? "time set 3000" : "time set 12900", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule nusmpGodOfOrder false", "weather clear");
             ClientShot.onServer(mc, p, sp -> { for (int i = 0; i < 36; i++) sp.getInventory().items.set(i, i < DjinnItems.allSeals().size() ? new ItemStack(DjinnItems.allSeals().get(i).get()) : ItemStack.EMPTY); });
             return 80;
         }
         if (SPEED) {
             if (s == 0) { ClientShot.onServer(mc, p, DjinnShots::vessel); return 40; }
             return speed(mc, p, s - 1);
+        }
+        if (DARK) {
+            if (s == 0) { ClientShot.onServer(mc, p, DjinnShots::vessel); return 40; }
+            return dark(mc, p, s - 1);
         }
         if (VIDEO) {                                                                         // the film only, without the still pictures
             if (s == 0) { ClientShot.onServer(mc, p, DjinnShots::vessel); return 40; }
@@ -86,6 +92,19 @@ final class DjinnShots {
             case 11 -> { ClientShot.shot(mc, n + "9_dark_full"); run(mc, p, "multiverse djinn phase 0", "multiverse djinn dark off"); return 40; }
             case 12 -> { run(mc, p, "multiverse djinn release"); return 20; }
             default -> { return 5; }
+        }
+    }
+
+    private static int dark(Minecraft mc, Player p, int s) {
+        if (s / 6 >= ACTS.length) return 0;
+        String id = ACTS[s / 6], n = "system_djinn_dark_" + id;
+        switch (s % 6) {
+            case 0 -> { run(mc, p, "multiverse djinn reset " + id, "multiverse djinn grant @s " + id + " bind", "multiverse djinn dark on", "multiverse djinn phase 1", "multiverse djinn phase 2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); return 70; }
+            case 1 -> { ClientShot.shot(mc, n + "_1_half"); run(mc, p, "multiverse djinn phase 3"); return 130; }
+            case 2 -> { ClientShot.shot(mc, n + "_2_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); return 10; }
+            case 3 -> { ClientShot.shot(mc, n + "_3_back"); mc.options.hideGui = false; mc.options.setCameraType(CameraType.FIRST_PERSON); return 10; }
+            case 4 -> { ClientShot.shot(mc, n + "_4_own"); run(mc, p, "multiverse djinn phase 0"); return 30; }
+            default -> { run(mc, p, "multiverse djinn dark off", "multiverse djinn release"); return 10; }
         }
     }
 
