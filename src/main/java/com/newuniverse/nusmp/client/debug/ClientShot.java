@@ -183,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1600 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : 7;          // the follower scene alone: commit message token [shot-followers];
+                stage = "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : 7;          // the follower scene alone: commit message token [shot-followers];
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -593,27 +593,27 @@ public final class ClientShot {
             case 1500 -> { shot(mc, "tower_20_roads_three"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads full off", "multiverse wizard choice @s"); stage = 1501; wait = 40; }      // 7.57.0: the roads an admin left open
             case 1501 -> { shot(mc, "tower_21_roads_two"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads only chosen", "multiverse wizard choice @s"); stage = 1502; wait = 40; }
             case 1502 -> { shot(mc, "tower_22_roads_one"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads all"); stage = 1700; wait = 20; }
-            case 1600 -> {      // the five new puzzles of 7.68.0 on a bare floor in the dungeon's dimension (commit token [shot-puzzles])
+            case 1800 -> {      // the five new puzzles of 7.68.0 on a bare floor in the dungeon's dimension (commit token [shot-puzzles])
                 mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON);
                 towerCmd(mc, p, "gamemode creative @s", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "execute in anime_multiverse:mega_dungeon run tp @s 6400000 66 6400000 0 90", "effect give @s minecraft:night_vision infinite 0 true");
-                stage = 1601; wait = 200;
+                stage = 1801; wait = 200;
             }
-            case 1601 -> { towerCmd(mc, p, "fill ~-22 64 ~-22 ~22 64 ~22 minecraft:stone_bricks", "fill ~-22 65 ~-22 ~22 80 ~22 minecraft:air", "tp @s 6400000.5 65 6400000.5 180 0"); stage = 1602; wait = 60; }
-            case 1602 -> { towerCmd(mc, p, "multiverse mega puzzle clear", "multiverse mega puzzle apply ice_path here"); puzzleView(mc, p, 9, 9, 180, 48); stage = 1603; wait = 50; }
-            case 1603 -> { shot(mc, "puzzle_01_ice_path"); puzzleView(mc, p, 0, 14, 180, 90); stage = 1604; wait = 30; }
-            case 1604 -> { shot(mc, "puzzle_02_ice_path_above"); puzzleView(mc, p, 0, 0, 180, 0); stage = 1605; wait = 20; }
-            case 1605 -> { towerCmd(mc, p, "multiverse mega puzzle clear", "multiverse mega puzzle apply boulder_room here"); puzzleView(mc, p, 9, 9, 180, 48); stage = 1606; wait = 50; }
-            case 1606 -> { shot(mc, "puzzle_03_boulder_room"); puzzleView(mc, p, 0, 14, 180, 90); stage = 1607; wait = 30; }
-            case 1607 -> { shot(mc, "puzzle_04_boulder_room_above"); puzzleView(mc, p, 0, 0, 180, 0); stage = 1608; wait = 20; }
-            case 1608 -> { towerCmd(mc, p, "multiverse mega puzzle clear", "multiverse mega puzzle apply portal_maze here"); puzzleView(mc, p, 9, 9, 180, 48); stage = 1609; wait = 50; }
-            case 1609 -> { shot(mc, "puzzle_05_portal_maze"); puzzleView(mc, p, 0, 14, 180, 90); stage = 1610; wait = 30; }
-            case 1610 -> { shot(mc, "puzzle_06_portal_maze_above"); puzzleView(mc, p, 0, 0, 180, 0); stage = 1611; wait = 20; }
-            case 1611 -> { towerCmd(mc, p, "multiverse mega puzzle clear", "multiverse mega puzzle apply water_board here"); puzzleView(mc, p, 9, 9, 180, 48); stage = 1612; wait = 50; }
-            case 1612 -> { shot(mc, "puzzle_07_water_board"); puzzleView(mc, p, 0, 14, 180, 90); stage = 1613; wait = 30; }
-            case 1613 -> { shot(mc, "puzzle_08_water_board_above"); puzzleView(mc, p, 0, 0, 180, 0); stage = 1614; wait = 20; }
-            case 1614 -> { towerCmd(mc, p, "multiverse mega puzzle clear", "multiverse mega puzzle apply three_spirits here"); puzzleView(mc, p, 9, 9, 180, 48); stage = 1615; wait = 50; }
-            case 1615 -> { shot(mc, "puzzle_09_three_spirits"); puzzleView(mc, p, 0, 14, 180, 90); stage = 1616; wait = 30; }
-            case 1616 -> { shot(mc, "puzzle_10_three_spirits_above"); puzzleView(mc, p, 0, 0, 180, 0); stage = 99; wait = 20; }
+            case 1801 -> { towerCmd(mc, p, "fill ~-22 64 ~-22 ~22 64 ~22 minecraft:stone_bricks", "fill ~-22 65 ~-22 ~22 80 ~22 minecraft:air", "tp @s 6400000.5 65 6400000.5 180 0"); stage = 1802; wait = 60; }
+            case 1802 -> { towerCmd(mc, p, "multiverse mega puzzle clear", "multiverse mega puzzle apply ice_path here"); puzzleView(mc, p, 9, 9, 180, 48); stage = 1803; wait = 50; }
+            case 1803 -> { shot(mc, "puzzle_01_ice_path"); puzzleView(mc, p, 0, 14, 180, 90); stage = 1804; wait = 30; }
+            case 1804 -> { shot(mc, "puzzle_02_ice_path_above"); puzzleView(mc, p, 0, 0, 180, 0); stage = 1805; wait = 20; }
+            case 1805 -> { towerCmd(mc, p, "multiverse mega puzzle clear", "multiverse mega puzzle apply boulder_room here"); puzzleView(mc, p, 9, 9, 180, 48); stage = 1806; wait = 50; }
+            case 1806 -> { shot(mc, "puzzle_03_boulder_room"); puzzleView(mc, p, 0, 14, 180, 90); stage = 1807; wait = 30; }
+            case 1807 -> { shot(mc, "puzzle_04_boulder_room_above"); puzzleView(mc, p, 0, 0, 180, 0); stage = 1808; wait = 20; }
+            case 1808 -> { towerCmd(mc, p, "multiverse mega puzzle clear", "multiverse mega puzzle apply portal_maze here"); puzzleView(mc, p, 9, 9, 180, 48); stage = 1809; wait = 50; }
+            case 1809 -> { shot(mc, "puzzle_05_portal_maze"); puzzleView(mc, p, 0, 14, 180, 90); stage = 1810; wait = 30; }
+            case 1810 -> { shot(mc, "puzzle_06_portal_maze_above"); puzzleView(mc, p, 0, 0, 180, 0); stage = 1811; wait = 20; }
+            case 1811 -> { towerCmd(mc, p, "multiverse mega puzzle clear", "multiverse mega puzzle apply water_board here"); puzzleView(mc, p, 9, 9, 180, 48); stage = 1812; wait = 50; }
+            case 1812 -> { shot(mc, "puzzle_07_water_board"); puzzleView(mc, p, 0, 14, 180, 90); stage = 1813; wait = 30; }
+            case 1813 -> { shot(mc, "puzzle_08_water_board_above"); puzzleView(mc, p, 0, 0, 180, 0); stage = 1814; wait = 20; }
+            case 1814 -> { towerCmd(mc, p, "multiverse mega puzzle clear", "multiverse mega puzzle apply three_spirits here"); puzzleView(mc, p, 9, 9, 180, 48); stage = 1815; wait = 50; }
+            case 1815 -> { shot(mc, "puzzle_09_three_spirits"); puzzleView(mc, p, 0, 14, 180, 90); stage = 1816; wait = 30; }
+            case 1816 -> { shot(mc, "puzzle_10_three_spirits_above"); puzzleView(mc, p, 0, 0, 180, 0); stage = 99; wait = 20; }
             case 1700 -> {      // inside the great tower: dark as it was, then lit; the flying books, half of them light
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
                 towerCmd(mc, p, "time set midnight", "multiverse tower light off", "tp @s 3000 100 3000 180 0");
@@ -1429,7 +1429,7 @@ public final class ClientShot {
         });
     }
 
-    /** The player flying over the puzzle floor of scene 1600, looking at its middle. */
+    /** The player flying over the puzzle floor of scene 1800, looking at its middle. */
     private static void puzzleView(Minecraft mc, net.minecraft.world.entity.player.Player p, double south, double up, float yaw, float pitch) {
         onServer(mc, p, sp -> {
             sp.getAbilities().flying = up > 0; sp.onUpdateAbilities();

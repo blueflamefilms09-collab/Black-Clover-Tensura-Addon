@@ -133,9 +133,9 @@ public final class PuzzleInstance {
         lastActAt = tick;
         int party = 0;
         for (ServerPlayer p : players) if (PuzzleBridge.affects(p)) party++;
-        Params p = new Params(seed, Math.max(1, party), PuzzleWeights.get().tierOf(floor));
-        clues = HiddenClues.open(this, p, tick);
-        PuzzleRule r = PuzzleCatalog.create(type, clues == null ? p : clues.params);
+        Params board = new Params(seed, Math.max(1, party), PuzzleWeights.get().tierOf(floor));
+        clues = HiddenClues.open(this, board, tick);
+        PuzzleRule r = PuzzleCatalog.create(type, clues == null ? board : clues.params);
         if (r == null) return false;
         PuzzleStage st = PuzzleStage.plan(level, r, anchor, room, seed);
         if (st == null) {
