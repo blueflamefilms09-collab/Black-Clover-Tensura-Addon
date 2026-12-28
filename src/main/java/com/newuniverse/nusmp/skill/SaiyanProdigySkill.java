@@ -92,6 +92,7 @@ public class SaiyanProdigySkill extends MultiModeSkill {
             case SaiyanProdigyModes.ACT_ART_NEXT -> nextArt(instance, p, tag);
             case SaiyanProdigyModes.ACT_STYLE -> style(instance, p, tag, false);
             case SaiyanProdigyModes.ACT_STYLE_NEXT -> style(instance, p, tag, true);
+            case SaiyanProdigyModes.ACT_STATUS -> SaiyanProdigyHub.status(p);
             default -> {
                 SaiyanProdigyHub.act(p, op);
                 growSlowly(instance, p, tag, now);

@@ -155,6 +155,7 @@ public final class GuiMoveRegistry {
         panel("shishou_stomach", "Shishou Stomach", 176, 168, "client/shishou/ShishouStomachScreen.java");
 
         // ---------------- custom GUI classes that stay where they are, with the reason
+        fixed("client/saiyan/SaiyanStatusScreen.java", "the Saiyan status menu: a centred window opened by the Saiyan Prodigy, not a HUD");
         fixed("client/ui/move/GuiMove.java", "the framework itself: it moves the others");
         fixed("client/ui/move/GuiMoveScreen.java", "the edit tool, drawn in raw screen pixels");
         fixed("client/summon/grimoire/GrimoireScreen.java", "the Summoner book: a full-screen book that scales to the window, so it is not moved");

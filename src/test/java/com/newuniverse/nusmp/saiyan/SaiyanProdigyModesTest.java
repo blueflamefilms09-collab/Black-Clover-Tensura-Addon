@@ -15,13 +15,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class SaiyanProdigyModesTest {
     @Test
     void theTableHasTheFixedModesInTheFixedOrder() {
-        assertEquals(18, SaiyanProdigyModes.BUNDLE.size());
+        assertEquals(19, SaiyanProdigyModes.BUNDLE.size());
+        assertEquals("status", SaiyanProdigyModes.BUNDLE.at(SaiyanProdigyModes.STATUS).id());
         assertEquals("ki_blast", SaiyanProdigyModes.BUNDLE.at(SaiyanProdigyModes.KI_BLAST).id());
         assertEquals("art", SaiyanProdigyModes.BUNDLE.at(SaiyanProdigyModes.ART).id());
         assertEquals("kamehameha", SaiyanProdigyModes.BUNDLE.at(SaiyanProdigyModes.KAMEHAMEHA).id());
         assertEquals("god_bind", SaiyanProdigyModes.BUNDLE.at(SaiyanProdigyModes.GOD_BIND).id());
         assertEquals("style", SaiyanProdigyModes.BUNDLE.at(SaiyanProdigyModes.STYLE).id());
-        assertEquals(SaiyanProdigyModes.STYLE, SaiyanProdigyModes.BUNDLE.size() - 1, "the last mode is the newest: modes are only appended");
+        assertEquals(SaiyanProdigyModes.STATUS, SaiyanProdigyModes.BUNDLE.size() - 1, "the last mode is the newest: modes are only appended");
     }
 
     @Test
@@ -40,7 +41,7 @@ class SaiyanProdigyModesTest {
             for (int a : new int[] {m.action(), m.sneakAction(), m.releaseAction()}) {
                 if (a == 0) continue;
                 boolean saiyanOp = a >= SaiyanNet.OP_BLAST && a <= SaiyanNet2.LAST;
-                boolean own = a >= SaiyanProdigyModes.ACT_ART && a <= SaiyanProdigyModes.ACT_STYLE_NEXT;
+                boolean own = a >= SaiyanProdigyModes.ACT_ART && a <= SaiyanProdigyModes.ACT_STATUS;
                 assertTrue(saiyanOp || own, m.id() + " has an unknown action " + a);
             }
             assertTrue(m.action() != 0, m.id() + " does nothing");

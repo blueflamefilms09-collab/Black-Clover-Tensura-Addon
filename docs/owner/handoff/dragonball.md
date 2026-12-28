@@ -157,3 +157,6 @@ Cost: the moves' own limits (4-tick gap, their cooldowns). Not seen in a game.
 
 ## Slice 4a: aura, not magicules (owner)
 CHANGED: Ki is Tensura aura (`kiUsesAura`, false = magicule as before). Moves, forms and a Saiyan's Dragon Ball skills pay aura. Tree stats: magicule = a twentieth of the old number, the rest of the share moved into aura. Not seen in a game.
+
+## Slice 4b: status menu (owner)
+NEW: Saiyan Prodigy mode "Status" opens `SaiyanStatusScreen` (packet `saiyan_status`, only on the press). REPLACED: the corner panel now shows only while charging or sensing (client `saiyanHud.alwaysShow = true` for the old way). Not seen in a game.

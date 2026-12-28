@@ -166,4 +166,7 @@ public final class SaiyanProdigyHub {
         AttributeInstance a = p.getAttribute(attr);
         if (a != null && a.getModifier(id) != null) a.removeModifier(id);
     }
+
+    /** Opens the status menu on the player's screen. */
+    public static void status(ServerPlayer p) { SaiyanNet.sendStatus(p); }
 }
