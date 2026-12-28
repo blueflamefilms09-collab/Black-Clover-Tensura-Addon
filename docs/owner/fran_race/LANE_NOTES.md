@@ -178,3 +178,6 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
   foe's id). On each client that sees it: 48 places looked at once when it opens, then 6 a tick for the first three domains within 48 blocks and 1 for the others (at most two block looks each); two block looks a strike. No new server work.
 - **Admin:** nothing new needed: `/blackcat race <player> <rank>`, `/skilltest` for the waits.
 - **Not done:** it has no sound of its own (a strike keeps the thunder sound); two real players untested.
+
+## Cat Reflex, a PREVIEW only (waits for the owner's yes)
+- Film `docs/owner/fran_race/reflex_film.mp4`, draft class `tools/fran_race/reflex_draft/CatReflex.java`, not compiled into the mod. She sways aside, the blow cuts her shadow, it pours down and lands as a small black cat that looks at the foe, runs round her and slips into her shadow. At most about 200 faces for 25 ticks. 10 % chance, at most every 2 s: unchanged.
