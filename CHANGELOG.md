@@ -1,7 +1,24 @@
 # Changelog
 
-## 7.70.1: pop-up lines stop at the System window
+## 7.71.0: avatars build whole homesteads, 14 shields redrawn, a new Celestial Roar
 
+### Creator of Avatars
+- **NEW:** "Build me a base" (Orders, or `/avatarpath do base <number> [0-4]`): an avatar beside you builds a base where you look, block by block. Five designs: cabin, longhouse, tower, stone keep, pavilion, or its own taste.
+- **NEW:** homesteads: a house with porch and chimney, two watered fields, an animal pen, a store shed, paths, a fence with gates and lamps. The avatar picks its blocks from what it carries (also blocks of other mods), fetches wood and stone when it runs out, and leads wild animals home.
+- **NEW:** advancement "You said a base. I heard a home."
+- **REPLACED:** an avatar that settles by itself builds a homestead where there is room (`avatarHomesteads = false` brings the small houses back). Small houses that already stand stay as they are.
+- **FIXED:** a fishing line that fell on the bank was never cast again; a builder on top of its own wall went round in circles.
+- **ADMIN:** `/avatarpath admin base <player> <n> <0-5>`, `/avatarpath admin hurry <player> <n>`. Settings in `avatars-server.toml`: `avatarHomesteads`, `avatarBases`, `avatarBuildSpeed`, `avatarPenAnimals`.
+
+### Relics
+- **REPLACED:** the look of 14 shields (one of them a hand mirror). The 13 real shields have backs and grips of their own; the shield is held and raised as in Minecraft.
+- **NEW:** the shield form of Black Sword Greed is held and raised as a shield.
+- **KEPT:** the old looks, in the Classic Looks add-on.
+
+### Black Cat
+- **REPLACED:** the look of Celestial Roar: a tiger's head of stars and lightning roars, and each foe it holds gets a chain of five stars that go out one by one. Rules, numbers and sound are the same; the older look is back with `flowingMagic` off.
+
+### Dungeon
 - **FIXED:** in the dungeon a long pop-up line ("Squad: ...") ran into the System window at its new place. Lines now stop before the window, and the Squad line is shorter.
 
 ## 7.70.0: seven more Gacha followers, a wish for another Saiyan branch, the System window off your health bars
