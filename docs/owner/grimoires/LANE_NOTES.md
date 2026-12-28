@@ -693,3 +693,10 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - NOT DONE: sounds. Still to come from the owner's answers: tower as the only way to a grimoire (plus the rare blessed second book), Modification as an item, Scale Magic as Damnatio Kira's balance scales.
 - NEW: server setting `grimoiresOnlyFromTheTower` (rebirth config, default true). While on, the Twin Grimoire trait is off and the Sigil of the Second Book goes through the Tower Wizard instead of handing a book out. false = as before. Admin grimoire commands, creative books and the altar on top of the towers are unchanged (the altar has no recipe and drops nothing).
 - WAITING FOR THE OWNER: the chance of the blessed second grimoire; whether the Sigil of the Second Book and Zagred's Kotodama reward stay; the Modification item's numbers.
+
+## Slice 54: Scale Magic as Damnatio Kira's balance scales (owner's yes 2026-12-28: "Put scales in")
+- REPLACED: the reptile-scale drawing (`ScaleFlow`) by golden balances and weights: cast (a balance tips, a weight comes down on the foe), a flying weight for each shot of a volley, gold rings for the slide, a great winged balance for the area, falling weights for the impact, weights hanging round the body for the armour.
+- REPLACED names (page ids, damage, cost, cooldowns unchanged): Scale Regulate, Weightless Step, Falling Weights, Tipped Verdict, Scale Dominate, Weight Volley, Counterweight, Rebalance.
+- KEPT: the Scale Serpent and Scale Shield summons (still reptile models), the floating balance the volley starts from, the old look with `visual.flowingMagic` off.
+- COST: inside the MagicMesh cap (2600 faces), client only; no new entities, packets or ticks.
+- ADMIN: `/anime_multiverse vfx scale_fx1|scale_fx2|scale_fx3`, `/anime_multiverse grimoire show <player> scale <page>`.
