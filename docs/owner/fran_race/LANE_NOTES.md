@@ -237,3 +237,11 @@ The owner heard them in `skill_sounds_film.mp4` (laid over recordings of the rea
 - **Checks:** `BlackCatSoundsTest`; recording token `[shot-blackcat-sounds]` plays every skill at full speed, new and older look, and writes what the game really plays into `clientshot/heard.ogg`.
 - **Admin:** nothing new: `/blackcat race <player> 5`, `/blackcat ready <player>`, `/blackcat reflex <player>`.
 - **Not done:** Thunder Domain's ring has no opening sound (the Awakening's sound plays there); two real players at once are untested.
+
+## PREVIEW: the sword bond gets its first look (not in the mod yet)
+Film: `docs/owner/fran_race/bond_film.mp4`, draft in `tools/fran_race/bond_draft/`. Waits for the owner's yes. The bond has no picture at all today, only one line of text, so nothing is replaced.
+- **She takes the sword:** its blue light and her violet lightning meet in her hand and climb the blade together.
+- **Twin Cast:** the sword leaves a double of light at her shoulder (for herself: in the free hand); her next blow is answered by it, two cuts make one cross, the double goes home into the blade as light.
+- **Sword Armour:** the plates of the sword's own armour fly out of the blade and close round her, without the helmet; a blow lights up a shield in the shape of the blade; at the end the plates fly back.
+- **Black Thunder Blade:** the black thunder makes the blade longer, each blow leaves a black moon. The jumps stay the panthers.
+- Rules and numbers unchanged. At most 387 faces at once for the effect, plus the sword (722) for the double and about 20 boxes for the armour.
