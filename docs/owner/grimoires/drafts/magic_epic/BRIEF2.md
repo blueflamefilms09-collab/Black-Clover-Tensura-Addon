@@ -37,3 +37,10 @@ Class: `final class Hq<Magic> extends MagicArt` with `pages()`, `cast`, `zone`, 
 `bash M/spell.sh hq_<magic> Hq<Magic> <page> "<options>" "0:1:1:a;0:3:1:a" still 1,4,8,12,16,24 M/work/hq_<magic>/<page>.png` gives first person (upper row) and third person (lower row); options are explained in the script. Then the film: `... "0:1:1:<Spell name>  -  first person;0:3:1:<Spell name>  -  third person;0:3:0.4:Slow motion" M/work/hq_<magic>/<page>.mp4`.
 Work spell by spell. For each: draw, film stills, READ the picture, write down the three worst things about it honestly, fix them, again; at least 5 rounds. Compare with the samples each time: would the owner put it next to the Black Slash? Then the film.
 Report at the end in plain words: per spell what one sees, faces at most, what is still weak, and the paths of the films.
+
+## Owner's words of 2026-12-28 (they win over everything above)
+- DOMES: every dome, bubble or closed space is the mod's own finished dome (Sealing Barrier / Chrono Stasis: a clear ball, coloured outline, one soft light, closes upwards from the ground), "recolored and designed" for the magic. Call `Dome.glass(...)` in work/epic_ref/Dome.java. What belongs to the magic (stars, whirlpools, runes, figures) goes on, in or round it. No own shells, no tiles, no smoke domes, no half balls on a flat plate.
+- FIGURES: the caster in every film is the plain Minecraft player (Steve proportions, 64x64 skin, 4 px arms, no coat, hood or own model). Movements are turns of the six normal player parts.
+- LIGHT is pure white with gold, never black with yellow.
+- Worn magic that the mod already has is used as it is: Luck's Thunder God's Gloves and Boots (MagicWear, assets magic_wear/thunder_glove.txt, thunder_boot.txt).
+- The other spells shown so far look good to the owner: keep their look.
