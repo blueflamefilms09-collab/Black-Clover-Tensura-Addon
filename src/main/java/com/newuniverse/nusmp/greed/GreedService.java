@@ -63,7 +63,7 @@ public final class GreedService {
         return d.valid(GreedComponents.token(stack)) && d.isOwner(p.getUUID()) && p.getUUID().equals(GreedComponents.owner(stack));
     }
 
-    private static ItemStack held(ServerPlayer p) {
+    static ItemStack held(ServerPlayer p) {
         ItemStack m = p.getMainHandItem();
         if (m.getItem() instanceof GreedItem) return m;
         ItemStack o = p.getOffhandItem();

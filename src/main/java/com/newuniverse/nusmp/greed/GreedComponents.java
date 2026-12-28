@@ -27,6 +27,10 @@ public final class GreedComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> TOKEN =
             COMPONENTS.registerComponentType("greed_token", b -> b.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
 
+    /** Until this game time the black staff is drawn as its demon arm (Twilight Healing). Sent to clients, never saved. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> MONSTER_UNTIL =
+            COMPONENTS.registerComponentType("greed_monster_until", b -> b.networkSynchronized(ByteBufCodecs.VAR_LONG));
+
     public static UUID owner(ItemStack stack) {
         String s = stack.isEmpty() ? null : stack.get(OWNER.get());
         if (s == null || s.isEmpty()) return null;

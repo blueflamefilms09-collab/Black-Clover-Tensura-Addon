@@ -25,6 +25,14 @@ final class StaffSelfTests {
             var def = com.newuniverse.nusmp.relics.Relics.byId(k[0]);
             if (def == null || def.actByKey(k[1]) == null) return SelfTests.Result.fail("missing act " + key);
         }
+        var fake = net.neoforged.neoforge.common.util.FakePlayerFactory.get(server.overworld(),
+                new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("staff_selftest".getBytes()), "staff_selftest"));
+        var staff = new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_sword_greed_staff")));
+        fake.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, staff);
+        com.newuniverse.nusmp.greed.GreedForms.secret(fake, com.newuniverse.nusmp.greed.GreedRules.Form.STAFF, 0.0);
+        boolean marked = fake.getMainHandItem().has(com.newuniverse.nusmp.greed.GreedComponents.MONSTER_UNTIL.get());
+        fake.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+        if (marked != StaffConfig.newMoves()) return SelfTests.Result.fail("Twilight Healing: the staff's monster mark is " + marked);
         return SelfTests.Result.ok(StaffFx.Kind.values().length + " effects sent, 5 items, 5 relic acts present");
     }
 }
