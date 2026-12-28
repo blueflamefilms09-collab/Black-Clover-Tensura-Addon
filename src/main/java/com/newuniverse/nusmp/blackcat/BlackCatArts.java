@@ -5,6 +5,7 @@ import com.newuniverse.nusmp.boss.rules.BossIdentity;
 import com.newuniverse.nusmp.quests.NusmpEvents;
 import com.newuniverse.nusmp.skill.BlackCatArtSkill;
 import com.newuniverse.nusmp.skill.BlackCatSkills;
+import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkill;
@@ -242,7 +243,7 @@ public final class BlackCatArts {
             t.invulnerableTime = 0;
             t.hurt(p.damageSources().indirectMagic(p, p), (float) c.domainDamage);
             t.invulnerableTime = shield;
-            VfxSpawn.send(p.serverLevel(), VfxShape.CAT_SOVEREIGN_STRIKE, t.position(), p.position(), VIOLET, 14, 1.0F);
+            VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_SOVEREIGN_STRIKE.ordinal(), t.position(), p.position(), VIOLET, 20, 1.0F, t.getId(), p.getRandom().nextLong()));      // the foe's id tells its size
             NusmpEvents.fire(p, "blackcat.domain");
             p.level().playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.35F, 1.5F);
             return;

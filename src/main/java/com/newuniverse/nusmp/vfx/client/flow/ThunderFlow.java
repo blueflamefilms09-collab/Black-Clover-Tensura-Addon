@@ -38,8 +38,8 @@ import java.util.Map;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.smooth;
 
 /**
- * Puts {@link ThunderAwakening}, {@link ThunderFang}, {@link ThunderStep} and {@link ThunderPounce} into the world for {@code BlackThunderLayer}: where it stands, how much room it has, the darkened light, the cat's arms and the sound. {@code visual.flowingMagic} off = the layer draws its older look.
- * Cost: at most 2,600 faces for the first awakening of a frame, half the detail for the next two, a fifth for the rest; about 580 for an aura (the first four), then less; both less with the distance. A bite counts like an awakening for its 31 ticks and is about 60 faces after that; a step counts like one for its 26. A pounce is about 430 faces for 14 ticks (the first three of a frame), then less. Render thread only.
+ * Puts {@link ThunderAwakening}, {@link ThunderFang}, {@link ThunderStep}, {@link ThunderPounce} and {@link ThunderDomain} into the world for {@code BlackThunderLayer}: where it stands, how much room it has, the darkened light, the cat's arms and the sound. {@code visual.flowingMagic} off = the layer draws its older look.
+ * Cost: at most 2,600 faces for the first awakening of a frame, half the detail for the next two, a fifth for the rest; about 580 for an aura (the first four), then less; both less with the distance. A bite counts like an awakening for its 31 ticks and is about 60 faces after that; a step counts like one for its 26. A pounce is about 430 faces for 14 ticks (the first three of a frame), then less. A domain is about 1,190 faces for the first of a frame, a strike of it about 650 for 20 ticks. Render thread only.
  */
 public final class ThunderFlow {
     private ThunderFlow() {}
@@ -104,21 +104,56 @@ public final class ThunderFlow {
         }
     }
 
+    /** The hunting ground of a cat: its newest packet, since when, which way it was opened, and the ground under the ring, looked for a few places a tick and followed softly. It glides after the cat and stays down when the cat jumps. */
+    private static final class Land {
+        VfxInstance inst; float since, seen = -100, yaw; Vec3 at; long looked; int next;
+        final double[] found = new double[ThunderDomain.FLOOR.length], shown = new double[found.length];
+        void look(ClientLevel level, float reach, double feet, int places) {
+            for (int k = 0; k < places; k++, next = (next + 1) % found.length) {
+                double a = Math.PI * 2 * next / found.length + yaw, x = at.x + Math.sin(a) * reach, z = at.z + Math.cos(a) * reach;
+                double down = free(level, new Vec3(x, feet + 1.2, z), new Vec3(0, -1, 0), 5.7, -1), up = 1.2;
+                if (down >= 0 && down < 0.01) { down = free(level, new Vec3(x, feet + 3.6, z), new Vec3(0, -1, 0), 2.5, -1); up = 3.6; }       // inside a hill: on top of it
+                found[next] = down < 0.01 ? feet : feet + up - down;                                 // inside a wall, or over an abyss: as high as the cat stands
+            }
+        }
+    }
+    /** One strike of a domain: the ground under the foe, how high the cloud can hang, how large the foe is. */
+    private static final class Strike {
+        final VfxInstance inst; final Vec3 at; final float yaw, sky, foe; final boolean landed;
+        Strike(ClientLevel level, VfxInstance inst) {
+            this.inst = inst;
+            Vec3 feet = inst.payload.from(), way = feet.subtract(inst.payload.to());
+            Entity e = level.getEntity(inst.payload.followEntity());
+            float tall = e == null ? 1.8f : e.getBbHeight();
+            double down = free(level, feet.add(0, 0.3, 0), new Vec3(0, -1, 0), 3.3, -1);
+            landed = down >= 0;
+            at = landed ? feet.add(0, 0.3 - down, 0) : feet;
+            float head = (float) (feet.y - at.y) + tall, want = Math.max(6.5f, head + 3.5f);
+            sky = Math.max(head + 0.4f, head - 0.2f + (float) free(level, feet.add(0, tall - 0.2, 0), new Vec3(0, 1, 0), want - head + 0.8, want - head + 0.8) - 0.6f);
+            foe = Math.clamp(tall / 1.8f, 0.5f, 2.5f);
+            yaw = (float) Math.atan2(way.x, way.z);                                                 // its eyes look towards the cat
+        }
+    }
+
     private static final Map<Integer, Stage> STAGES = new HashMap<>();
     private static final Map<Integer, Worn> WORN = new HashMap<>();
     /** By the cat that bites (the payload's seed is its id): it has one bite at a time. */
     private static final Map<Integer, Bite> BITES = new HashMap<>();
     /** By the cat that steps, the same way. */
     private static final Map<Integer, Step> STEPS = new HashMap<>();
+    /** By the cat whose domain it is. */
+    private static final Map<Integer, Land> LANDS = new HashMap<>();
+    /** By the seed of the packet: one a second for each cat. */
+    private static final Map<Long, Strike> STRIKES = new HashMap<>();
     private static final SoundEvent SOUND = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.awaken")), FANG = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.fang")), DASH = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.step"));
     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f(), FLAT = new Matrix4f();
     private static final Vector3f CAT = new Vector3f();
     private static final float OWN_TURN = 2.45f, OWN_BOW = 0.45f, DARK = 0.52f, BITE_DARK = 0.30f;
-    private static int frame, stages, auras, bites, steps, pounces;
+    private static int frame, stages, auras, bites, steps, pounces, lands, strikes;
 
-    public static boolean takes(VfxShape s) { return (s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_AURA || s == VfxShape.BLACK_THUNDER_FANG || s == VfxShape.BLACK_THUNDER_STEP || s == VfxShape.BLACK_THUNDER_ARC) && SolidSpells.flowing(); }
-    public static void clear() { STAGES.clear(); WORN.clear(); BITES.clear(); STEPS.clear(); }
-    public static int planCost(VfxInstance inst, double distance) { return inst.shape == VfxShape.BLACK_THUNDER_ARC ? distance > 32 ? 900 : 1800 : inst.shape == VfxShape.BLACK_THUNDER_FANG && inst.age() > ThunderFang.GONE ? 400 : inst.shape != VfxShape.BLACK_THUNDER_AURA ? FlowDraw.planCost(distance) : distance > 48 ? 700 : 2400; }
+    public static boolean takes(VfxShape s) { return (s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_AURA || s == VfxShape.BLACK_THUNDER_FANG || s == VfxShape.BLACK_THUNDER_STEP || s == VfxShape.BLACK_THUNDER_ARC || s == VfxShape.CAT_SOVEREIGN_DOMAIN || s == VfxShape.CAT_SOVEREIGN_STRIKE) && SolidSpells.flowing(); }
+    public static void clear() { STAGES.clear(); WORN.clear(); BITES.clear(); STEPS.clear(); LANDS.clear(); STRIKES.clear(); }
+    public static int planCost(VfxInstance inst, double distance) { return inst.shape == VfxShape.BLACK_THUNDER_ARC ? distance > 32 ? 900 : 1800 : inst.shape == VfxShape.CAT_SOVEREIGN_STRIKE ? distance > 32 ? 1400 : 2700 : inst.shape == VfxShape.BLACK_THUNDER_FANG && inst.age() > ThunderFang.GONE ? 400 : inst.shape != VfxShape.BLACK_THUNDER_AURA ? FlowDraw.planCost(distance) : distance > 48 ? 700 : 2400; }
 
     public static void spawn(VfxInstance inst) {
         ClientLevel level = Minecraft.getInstance().level;
@@ -127,6 +162,16 @@ public final class ThunderFlow {
         if (inst.shape == VfxShape.BLACK_THUNDER_AURA) {
             WORN.values().removeIf(w -> w.inst.done());
             WORN.computeIfAbsent(id, k -> new Worn()).inst = inst;
+            return;
+        }
+        if (inst.shape == VfxShape.CAT_SOVEREIGN_DOMAIN) {
+            LANDS.values().removeIf(w -> w.inst.done());
+            LANDS.computeIfAbsent(id, k -> new Land()).inst = inst;
+            return;
+        }
+        if (inst.shape == VfxShape.CAT_SOVEREIGN_STRIKE) {
+            STRIKES.values().removeIf(s -> s.inst.done());
+            STRIKES.put(inst.seed, new Strike(level, inst));
             return;
         }
         if (inst.shape == VfxShape.BLACK_THUNDER_FANG) {
@@ -166,10 +211,12 @@ public final class ThunderFlow {
     /** Draws the effect and says so, or false = the layer draws its older look. */
     public static boolean render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (!takes(inst.shape)) return false;
-        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); stages = auras = bites = steps = pounces = 0; }
+        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); stages = auras = bites = steps = pounces = lands = strikes = 0; }
         if (inst.shape == VfxShape.BLACK_THUNDER_FANG) { bite(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.BLACK_THUNDER_STEP) { step(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.BLACK_THUNDER_ARC) { pounce(inst, ctx, buf); return true; }
+        if (inst.shape == VfxShape.CAT_SOVEREIGN_DOMAIN) { domain(inst, ctx, buf); return true; }
+        if (inst.shape == VfxShape.CAT_SOVEREIGN_STRIKE) { strike(inst, ctx, buf); return true; }
         int id = inst.payload.followEntity();
         Stage s = STAGES.get(id);
         boolean own = FollowerFxLayer.ownEyes(inst);
@@ -232,7 +279,8 @@ public final class ThunderFlow {
         Vec3 from = inst.payload.from(), to = inst.payload.to();
         Entity foe = ctx.level.getEntity(inst.payload.followEntity());
         if (foe != null) to = foe.getPosition(ctx.partialTick).add(0, foe.getBbHeight() / 2, 0);
-        if (Minecraft.getInstance().options.getCameraType().isFirstPerson() && from.distanceToSqr(ctx.camPos) < 1.5) {
+        ThunderPounce.mine = Minecraft.getInstance().options.getCameraType().isFirstPerson() && from.distanceToSqr(ctx.camPos) < 1.5;
+        if (ThunderPounce.mine) {
             Vec3 way = to.subtract(from), right = new Vec3(-way.z, 0, way.x).normalize();
             from = from.add(way.scale(Math.min(0.5, 0.9 / Math.max(0.1, way.length())))).add(right.scale(0.45)).add(0, -0.25, 0);
         }
@@ -245,6 +293,45 @@ public final class ThunderFlow {
         int nth = pounces++;
         FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth < 3 ? 1f : nth < 8 ? 0.5f : 0.2f) * far(to.distanceTo(ctx.camPos)));
         ThunderPounce.draw(FlowDraw.MESH, inst.ageTicks(ctx.partialTick));
+        FlowDraw.put(AT, buf);
+    }
+    /** One packet a second; the newest is drawn and the clock of the world joins them, like the aura. It opens when the tiger has come down. */
+    private static void domain(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        int id = inst.payload.followEntity();
+        Land w = LANDS.get(id);
+        if (w == null || w.inst != inst) return;
+        Stage s = STAGES.get(id);
+        if (s != null && !s.inst.done() && s.inst.ageTicks(ctx.partialTick) < ThunderAwakening.AURA) return;
+        float now = ctx.level.getGameTime() % 24000 + ctx.partialTick, reach = Math.clamp(inst.payload.power() * 10, 2f, 24f), gone = now - w.seen;
+        Vec3 cat = inst.from(ctx);
+        int nth = lands++;
+        double d = Math.max(0, cat.distanceTo(ctx.camPos) - reach);
+        if (Math.abs(gone) > 10 || w.at.distanceToSqr(cat) > 24 * 24) {
+            w.since = now; w.at = cat; gone = 0;
+            w.yaw = ctx.level.getEntity(id) instanceof Entity e ? -(float) Math.toRadians(e.getYRot()) : 0;
+            w.look(ctx.level, reach, cat.y, w.found.length);
+            System.arraycopy(w.found, 0, w.shown, 0, w.found.length);
+        } else if (w.looked != ctx.level.getGameTime()) w.look(ctx.level, reach, cat.y, nth < 3 && d < 48 ? 6 : 1);
+        w.looked = ctx.level.getGameTime();
+        w.seen = now;
+        w.at = w.at.lerp(cat, 1 - Math.exp(-0.5 * Math.max(0, gone)));
+        double near = 1 - Math.exp(-0.35 * Math.max(0, gone));
+        for (int i = 0; i < w.shown.length; i++) { w.shown[i] += (w.found[i] - w.shown[i]) * near; ThunderDomain.FLOOR[i] = (float) (w.shown[i] - w.at.y); }
+        ThunderDomain.reach = reach;
+        AT.translation((float) (w.at.x - ctx.camPos.x), (float) (w.at.y - ctx.camPos.y), (float) (w.at.z - ctx.camPos.z)).rotateY(w.yaw);
+        FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth == 0 ? 1f : nth < 3 ? 0.5f : 0.2f) * far(d));
+        ThunderDomain.draw(FlowDraw.MESH, now, now - w.since, Math.clamp((inst.duration - inst.ageTicks(ctx.partialTick)) / 4, 0f, 1f));
+        FlowDraw.put(AT, buf);
+    }
+    /** Where the foe stood when it was struck. */
+    private static void strike(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        Strike s = STRIKES.get(inst.seed);
+        if (s == null || s.inst != inst) return;
+        ThunderDomain.sky = s.sky; ThunderDomain.foe = s.foe; ThunderDomain.landed = s.landed; ThunderDomain.which = (int) (inst.seed & 15);
+        AT.translation((float) (s.at.x - ctx.camPos.x), (float) (s.at.y - ctx.camPos.y), (float) (s.at.z - ctx.camPos.z)).rotateY(s.yaw);
+        int nth = strikes++;
+        FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth < 2 ? 1f : nth < 6 ? 0.5f : 0.2f) * far(s.at.distanceTo(ctx.camPos)));
+        ThunderDomain.strike(FlowDraw.MESH, inst.ageTicks(ctx.partialTick));
         FlowDraw.put(AT, buf);
     }
     /** For its three ticks as lightning the cat has no body (BlackCatClient). */
