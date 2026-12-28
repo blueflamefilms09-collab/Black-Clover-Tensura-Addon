@@ -106,9 +106,10 @@ final class PartyShots {
                 if (inst == null) { ClientShot.say("party: " + c.name() + " could not be learned"); return; }
                 inst.setMastery(inst.getMaxMastery());
                 inst.setCoolDown(0, c.mode());
+                double was = sp.getY();
                 c.skill().get().onPressed(inst, sp, 0, c.mode());
                 inst.markDirty();
-                ClientShot.say("party: " + c.name() + " " + c.skill().get().getModeId(inst, c.mode()) + (inst.onCoolDown(c.mode()) ? " CAST" : " DID NOT CAST"));
+                ClientShot.say("party: " + c.name() + " " + c.skill().get().getModeId(inst, c.mode()) + (inst.onCoolDown(c.mode()) ? " CAST" : " DID NOT CAST") + String.format(java.util.Locale.ROOT, " up=%.2f", sp.getY() - was));
             });
             side(mc, p);
             pressed = true;

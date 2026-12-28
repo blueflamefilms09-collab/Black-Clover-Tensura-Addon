@@ -48,7 +48,7 @@ public class KrenaSkill extends PartyHeroSkill {
         if (mv.has("mounted") && p.getVehicle() != null) {          // Super Charge from a dragon's back: the dragon carries her further
             Entity v = p.getVehicle();
             double len = mv.num("mounted", mv.range());
-            Vec3 end = DMUtil.lookPoint(p, len);
+            Vec3 end = dashPoint(p, v, len);
             run(this, instance, p, new Move(mv.id(), mv.name(), Kind.LINE, mv.power(), len, mv.hits(), mv.cooldown(), ""));
             v.teleportTo(end.x, end.y, end.z);
             return true;                                              // a charge with no one in the way still moves

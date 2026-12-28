@@ -266,7 +266,7 @@ public class PartyHeroSkill extends NUSkill {
                 }
             }
             case DASH -> {
-                Vec3 end = mv.has("back") ? backPoint(p, mv.range()) : DMUtil.lookPoint(p, mv.range());
+                Vec3 end = mv.has("back") ? backPoint(p, mv.range()) : dashPoint(p, p, mv.range());
                 Vec3 dir = end.subtract(p.position());
                 for (LivingEntity e : SkillTargets.foes(p, p.position().add(dir.scale(0.5)), dir.length() / 2 + 2)) {
                     Vec3 to = e.position().subtract(p.position()); double len = dir.length(); if (len < 0.01) break;
@@ -346,6 +346,12 @@ public class PartyHeroSkill extends NUSkill {
         p.teleportTo(level, f.at().x, f.at().y, f.at().z, p.getYRot(), p.getXRot());
         p.setHealth(p.getMaxHealth() * 0.5f);
         p.displayClientMessage(Component.literal("A prayer brings you back.").withStyle(ChatFormatting.GOLD), true);
+    }
+
+    /** The end of a dash for {@code mover} (the caster, or what they ride) along the caster's look. */
+    static Vec3 dashPoint(ServerPlayer p, net.minecraft.world.entity.Entity mover, double range) {
+        Vec3 hit = DMUtil.lookPoint(p, range);
+        return new Vec3(hit.x, com.newuniverse.nusmp.skill.rules.DashRules.footY(hit.y, p.getEyeY() - mover.getY(), mover.getY()), hit.z);
     }
 
     private static Vec3 backPoint(ServerPlayer p, double dist) {
