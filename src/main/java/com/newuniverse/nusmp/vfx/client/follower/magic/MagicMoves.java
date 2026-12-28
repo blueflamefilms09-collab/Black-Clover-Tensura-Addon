@@ -11,7 +11,8 @@ public final class MagicMoves {
             "hollow_galaxy_rain", "hollow_hollow_sun_pull", "dawn_judgement_beam", "dawn_eternal_daybreak", "aurora_borealis_blessing", "rift_step",
             "hollow_firmament", "lunar_eclipse", "gleipnir_ragnarok_hunt", "winter_white_hunt", "pyre_of_the_last_library", "meteor_constellation", "sovereign_sword_rain", "veil_palace_garden"));
     static { java.util.stream.Stream.of(HearthguardMoves.MOVES, ThornbowMoves.MOVES, DuskAcolyteMoves.MOVES, IronvineMoves.MOVES, SparkwrightMoves.MOVES, MistwalkerMoves.MOVES,
-            EmberwingMoves.MOVES, FrostweaverMoves.MOVES, SunpetalMoves.MOVES, RavenshotMoves.MOVES, GraniteMoves.MOVES, FandanceMoves.MOVES, RuneboundMoves.MOVES).forEach(ALL::addAll); }
+            EmberwingMoves.MOVES, FrostweaverMoves.MOVES, SunpetalMoves.MOVES, RavenshotMoves.MOVES, GraniteMoves.MOVES, FandanceMoves.MOVES, RuneboundMoves.MOVES,
+            EmberAMoves.MOVES, FenrirAMoves.MOVES, FenrirBMoves.MOVES, GraceAMoves.MOVES, GraceBMoves.MOVES, ClockAMoves.MOVES).forEach(ALL::addAll); }
 
     public static boolean has(String move) { return ALL.contains(move); }
     public static java.util.Set<String> all() { return ALL; }
@@ -43,7 +44,8 @@ public final class MagicMoves {
             case "sovereign_sword_rain" -> SwordRain.draw(m, t);
             case "veil_palace_garden" -> PalaceGarden.draw(m, t);
             default -> { return HearthguardMoves.draw(move, m, t) || ThornbowMoves.draw(move, m, t) || DuskAcolyteMoves.draw(move, m, t) || IronvineMoves.draw(move, m, t) || SparkwrightMoves.draw(move, m, t) || MistwalkerMoves.draw(move, m, t)
-                    || EmberwingMoves.draw(move, m, t) || FrostweaverMoves.draw(move, m, t) || SunpetalMoves.draw(move, m, t) || RavenshotMoves.draw(move, m, t) || GraniteMoves.draw(move, m, t) || FandanceMoves.draw(move, m, t) || RuneboundMoves.draw(move, m, t); }
+                    || EmberwingMoves.draw(move, m, t) || FrostweaverMoves.draw(move, m, t) || SunpetalMoves.draw(move, m, t) || RavenshotMoves.draw(move, m, t) || GraniteMoves.draw(move, m, t) || FandanceMoves.draw(move, m, t) || RuneboundMoves.draw(move, m, t)
+                    || EmberAMoves.draw(move, m, t) || FenrirAMoves.draw(move, m, t) || FenrirBMoves.draw(move, m, t) || GraceAMoves.draw(move, m, t) || GraceBMoves.draw(move, m, t) || ClockAMoves.draw(move, m, t); }
         }
         return true;
     }
