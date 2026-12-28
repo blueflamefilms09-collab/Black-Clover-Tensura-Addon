@@ -19,7 +19,7 @@
 - **FIXED:** Ki moves did no damage to other players; Saiyan bonuses passed the 40 % limit between players; Meteor Rush could kill a healthy player with one press. `/skilltest` cooldowns and refill cover Saiyan waits and stamina.
 
 ### Black Cat
-- One hint more in the quest "Two as One". A server that has the quest book already: `/anime_multiverse quests update`, then `/ftbquests reload`.
+- One hint more in the quest "Two as One". A server that has the quest book already: `/anime_multiverse quests update` (nothing else: a bare `/ftbquests reload` after it can pay rewards twice).
 
 ## 7.87.0: sew your own cloak
 
@@ -51,7 +51,7 @@
 ### Black Cat
 - **NEW:** a chapter "The Black Cat" in the quest book, the last one of The Journey: 18 quests for the start, the six ranks, six race skills, Black Thunder, Death's Edge and the sword bond, on a painted page of its own. It uses the advancements that exist.
 - **FIXED:** a rank passed within two seconds, or set by an admin, never gave its advancement. Being at a rank now also counts the ranks below it, once each.
-- Servers that already installed the quest book: `/anime_multiverse quests update`, then `/ftbquests reload`.
+- Servers that already installed the quest book: `/anime_multiverse quests update` (nothing else: a bare `/ftbquests reload` after it can pay rewards twice).
 - Cost: at most 9 small checks per Black Cat every 2 seconds, no new packets.
 
 ### Djinns
