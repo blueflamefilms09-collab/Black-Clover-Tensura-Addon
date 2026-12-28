@@ -226,3 +226,7 @@ Approved from `docs/owner/fran_race/storm_film.mp4` ("Build this Storm Charge").
 **Cost:** one small packet for the head and one for each foe held (at most 24), once in 45 seconds for each cat, to players nearby; they count in the packet budget of a tick. No entities. When it starts each client looks for the ground at 48 places and for room with a few looks, once. Per frame at most 1307 faces for the first roar for 38 ticks, 986 for the next two, 874 after that and far away; a chain at most 185 (the first six), 91 (the next ten), 81 (the rest).
 **Admin:** nothing new: `/blackcat race <player> 5`, `/blackcat ready <player>` clears the wait. Recording: commit token `[shot-blackcat-roar]`.
 **Not done:** no sound of its own; two real players at once are untested.
+
+## Own sounds for the other seven skills (PREVIEW, not in the mod yet)
+- `tools/fran_race/gen_skill_sounds.py` makes 16 short sounds from nothing (no recording, no ElevenLabs, nothing taken from anywhere), each timed to its effect: panther (3 variants), Domain strike (3 variants), Reflex, Prowl, Prowl's first blow, Mark (one piece; whole paw), Storm Charge (a tail grows; 1, 2 or 3 let go), Celestial Roar. About 270 KB together.
+- `docs/owner/fran_race/skill_sounds_film.mp4`: the sounds laid over recordings of the real game. Waits for the owner's yes; no sound file is in the resources yet.
