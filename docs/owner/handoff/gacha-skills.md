@@ -255,5 +255,13 @@ REPLACED looks: Spectral Fenrir Lunge and the head in Ragnarok Hunt (`GreatWolf`
 Setting: CLIENT `followers.remade`=false brings back the old wolf of both moves and the old Hunt Leap (Classic Looks add-on). Admin: `/skilltest`, as before.
 Cost: within the budgets `FollowerFxTest.theFlowingMagicFits` checks (looks only: no packet, no entity, no server work). Jar smaller by about 250 KB (the old files of the lunge and the leap).
 Pictures: `docs/previews/followers_redo_1.jpg`, `followers_redo_2.jpg`, `followers_redo_3.jpg` (before is on the left).
-Limits: seen in preview films, not yet in the game. Still on the redo list: Preening Calm, Siege Horn, Kneel and Hold, Crack of Stars, Black Noon, Grudge Seed.
+Limits: seen in preview films, not yet in the game.
 Changelog line: Eleven follower attacks look better, among them Fenrir's giant ghost wolf.
+
+### The last six weak attacks redone (2026-12-28)
+REPLACED looks: Siege Horn (`BulwarkBMoves`: round golden shells of sound with hoops, instead of grey lumps), Kneel and Hold (`BulwarkBMoves`: a golden dome round the wall, shadow arrows burst on it, a wave throws back who is close; the purple flood is gone), Crack of Stars (`HollowBMoves`: white-gold light shoots out of the crack, its lips burn; the slabs and clods in the Blender kit `make_kit_hollowb.py` are night glass with gold cracks, no longer grass; the clods are shared with the gravity attack), Black Noon (`EclipseAMoves`: a rounder bank with fire and violet rolling in it, soft shade instead of ink blots), Grudge Seed (`TreeBMoves`: five green spirits come out of the seed and circle the spot), Preening Calm (`PiercerAMoves`: two breaths of golden light run out over the seven blocks).
+KEPT: horn, wall, sun, seed and bird, all timings, damage and sounds. No setting for the older drawing of these six: only their Java drawing changed; `followers.newEffects`=false still gives the first effects. Admin: `/skilltest`.
+Cost: within the budgets of `FollowerFxTest`; looks only (no packet, entity or server work).
+Pictures: `docs/previews/followers_redo_4.jpg`, `followers_redo_5.jpg`.
+Limits: seen in preview films, not yet in the game.
+Changelog line: Six more follower attacks look better, among them the Crack of Stars and the Last Bulwark's golden dome.

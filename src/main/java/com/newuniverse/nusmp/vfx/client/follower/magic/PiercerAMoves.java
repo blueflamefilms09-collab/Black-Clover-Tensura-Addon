@@ -477,6 +477,11 @@ final class PiercerAMoves {
             if (w > 0 && w < 30) { float on = smooth(w / 2) * (1 - smooth((w - 14) / 14)); m.sprite(SOFT, true, x, y + 1.25f, z, 0.9f + 0.35f * ease(w / 6), 0, alpha(GOLD, 0.75f * on)); m.sprite(SOFT, true, x, y + 1.25f, z, 0.42f, 0, alpha(CREAM, 0.8f * on)); m.sign(SOFT, true, x, y + 0.06f, z, 0, 1, 0, 1.5f, 0, alpha(GOLD, 0.8f * on));
                 for (int k = 0; k < 4; k++) { float q = frac(w * 0.045f + k / 4f), a = k * 1.57f + i + q; m.streak(LICK, true, x + cos(a) * 0.55f, y + 0.2f + 1.7f * q, z + sin(a) * 0.55f, 0, 0.40f, 0, 0.13f, alpha(GOLD, 0), alpha(CREAM, on * sin(PI * q))); } }
         }
+        for (int w = 0; w < 2; w++) {                                                                      // the quiet breath: it goes out over the whole seven blocks, and warm light rises where it was
+            float f = (t - 20 - 13 * w) / 16; if (f <= 0 || f >= 1) continue; float r = 0.6f + 6.4f * ease(f), on = smooth(f * 6) * (1 - f);
+            for (int p = 0; p < 3; p++) { for (int i = 0; i <= 36; i++) { float a = TAU * i / 36, q = r - 0.35f * p; m.point(cos(a) * q, 0.08f + 0.10f * (2 - p) * sin(PI * f), sin(a) * q, p == 0 ? 0.10f : p == 1 ? 0.45f : 0.80f, alpha(p == 0 ? CREAM : p == 1 ? GOLD : SUN, on * (p == 0 ? 1 : p == 1 ? 0.6f : 0.30f))); } m.blade(SOFT, true, 0, 0.5f, 0, 1, 0); }
+            for (int i = 0, c = m.some(18, 9); i < c; i++) { float a = i * 2.39996f + w, q = r * (0.55f + 0.42f * rnd(i, 91)), up = 0.2f + 1.5f * f * rnd(i, 92); m.streak(LICK, true, cos(a) * q, up, sin(a) * q, 0.1f * cos(a), 0.55f, 0.1f * sin(a), 0.12f, alpha(GOLD, 0), alpha(CREAM, 0.9f * on)); }
+        }
         for (int k = 0, c = m.some(13, 7); k < c; k++) { float f = (t - 16 - k * 1.7f) / 19, a = k * 2.4f, r = 0.6f + 2.6f * rnd(k, 1); if (f <= 0 || f >= 1) continue; float g = 0.4f * sin(f * 8 + k); turn(a + f * 2, g, g * 1.4f); put(m, PiercerAModels.FLAKE, 0.7f + cos(a) * r + g, Math.max(0.1f, 3.6f * (1 - f)), sin(a) * r * 0.8f - 0.2f + g * 0.5f, 0.95f * smooth(f * 6) * smooth((1 - f) * 7), 0.45f, WHITE, 0); }
     }
 }

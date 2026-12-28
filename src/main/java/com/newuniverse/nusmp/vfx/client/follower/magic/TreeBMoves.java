@@ -284,6 +284,14 @@ final class TreeBMoves {
         }
         float glow = swell * (1 - end); m.sprite(SOFT, true, sin(turn_) * 1.1f, y + 0.5f, Z + cos(turn_) * 1.1f, 1.7f, 0, alpha(SICK, 0.38f * glow * (0.8f + 0.2f * sin(t * 0.7f))));
         for (int k = 0, n = m.some(26, 12); k < n && t > 21.5f; k++) { float f = (t - 21.5f - 9 * rnd(k, 11)) / 22, a = k * 2.39996f + f * 0.8f, r = 0.6f + 3.8f * rnd(k, 12) * ease(f * 1.4f); if (f <= 0 || f >= 1) continue; if (k % 3 == 0) m.sprite(SMOKE, false, sin(a) * r, 0.6f + 2.1f * f, Z + cos(a) * r, 0.8f + 0.9f * f, k + f, alpha(k % 2 == 0 ? 0xFFA6B048 : 0xFF6E8040, 0.62f * sin(PI * f) * (1 - end))); else m.sprite(SOFT, false, sin(a) * r, 0.4f + 2.9f * f, Z + cos(a) * r, 0.13f, 0, alpha(0xFFE4F06A, 0.98f * sin(PI * f) * (1 - end))); }
+        // the grudge itself: pale green spirits slip out of the mouth and go round and round the spot
+        for (int k = 0; k < 5; k++) {
+            float age = t - 22.5f - 1.6f * k, on = smooth(age / 3) * (1 - end); if (on <= 0) continue;
+            float run = age * 0.17f + k * 1.2566f, rad = 2.7f * ease(age / 9) + 0.25f * sin(k * 3 + t * 0.2f);
+            for (int p = 0; p < 2; p++) { for (int q = 0; q <= 9; q++) { float f = q / 9f, a = run - 1.15f * f, r = Math.max(0.15f, rad * (1 - 0.18f * f)), h = 1.35f + 0.55f * sin(a * 2 + k) + 0.25f * f; m.point(sin(a) * r, h, Z + cos(a) * r, (p == 0 ? 0.62f : 0.30f) * (0.55f + 0.45f * smooth(f * 6)) * (1 - f) + 0.02f, alpha(p == 0 ? blend(SICK, 0xFF2E6A2A, f) : 0xFFF0FFC0, on * (p == 0 ? 0.75f : 0.6f) * (1 - f))); } m.ribbon(p == 0 ? SOFT : STREAK, true, p == 0 ? 0 : 1, p == 0 ? 0.5f : -t * 0.06f + k * 0.3f); }
+            float hx = sin(run) * rad, hy = 1.35f + 0.55f * sin(run * 2 + k), hz = Z + cos(run) * rad; m.sprite(SOFT, true, hx, hy, hz, 0.55f, 0, alpha(0xFFD8F88A, 0.85f * on)); m.facing(hx, hy, hz, VIEW);
+            for (int o = -1; o <= 1; o++) { float u = o * 0.15f, v = o == 0 ? -0.17f : 0.07f; m.sprite(SOFT, false, hx + VIEW[3] * u + VIEW[6] * v + VIEW[0] * 0.25f, hy + VIEW[4] * u + VIEW[7] * v + VIEW[1] * 0.25f, hz + VIEW[5] * u + VIEW[8] * v + VIEW[2] * 0.25f, o == 0 ? 0.15f : 0.12f, 0, alpha(0xFF10240A, on)); }
+        }
         m.hold(-1);
     }
     /** Tips the thing round a hinge of its own that runs along its x axis. */

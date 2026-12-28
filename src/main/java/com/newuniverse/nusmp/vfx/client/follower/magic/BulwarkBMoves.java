@@ -221,11 +221,16 @@ final class BulwarkBMoves {
         m.light(mx - X * 0.35f, my, mz - Z * 0.35f, 0.55f + 0.95f * fill + 0.4f * blow, AMBER, (0.75f * fill + 0.3f * blow) * (1 - smooth((t - 30) / 8)));
         for (int k = 0; k < 3; k++) {                                                                                   // the waves: thick bows of dust, each rolls wider than the last
             float f = (t - 17 - k * 5.5f) / 15; if (f <= 0 || f >= 1) continue;
-            float far = 0.6f + 9.4f * (0.4f * f + 0.6f * ease(f)), r = 1.05f + 0.43f * far, on = smooth(f * 7) * (1 - f * f * f), cx = mix(mx, 0, clamp(far / 9)), cy = mix(my, 0.2f, smooth(far / 6)), cz = mz + Z * far, th = 0.55f + 0.16f * far; int n = m.some(16, 10);
-            for (int p = 0; p < 2; p++) {                                                                               // thick bent air: a bow over the ground, dark behind, pale on its front, bent back at its edge
-                for (int j = 0; j < 4; j++) for (int i = 0; i <= n; i++) { float a = TAU * i / n, v = j / 3f, rr = r * (1.10f - 0.62f * v) * (1 + 0.04f * sin(a * 5 + t * 0.4f + k)) * (p == 0 ? 1.06f : 1), y0 = cy + sin(a) * rr * 0.92f; m.node(cx + cos(a) * rr, Math.max(0.05f, y0), cz + th * (1.25f * sin(PI * 0.5f * v) - 0.35f) - (p == 0 ? 0.30f : 0), 0.5f, 0.26f + v * 0.24f, alpha(p == 0 ? SHADE : j == 1 ? 0xFFFFF4D8 : j == 0 ? SAND : DUST, on * (j == 0 ? 0.35f : j == 1 ? 1 : j == 2 ? 0.75f : 0.10f) * (p == 0 ? 0.85f : 1))); }
-                m.net(SOFT, false, n + 1);
+            float far = 0.6f + 9.4f * (0.4f * f + 0.6f * ease(f)), r = 1.05f + 0.43f * far, on = smooth(f * 7) * (1 - f * f * f), cx = mix(mx, 0, clamp(far / 9)), cy = mix(my, 0.2f, smooth(far / 6)), cz = mz + Z * far, th = 0.55f + 0.16f * far; 
+            for (int p = 0; p < 2; p++) {                                                                               // the blow of sound: a round shell of bent air, clear in the middle, bright and gold at its edge
+                for (int j = 0; j <= 5; j++) { float g = PI / 2 * j / 5; m.ring(th * 2.4f * sin(g) - 0.35f * th - 0.2f * p, Math.max(0.02f, r * 1.04f * cos(g)), alpha(p == 0 ? AMBER : j < 2 ? WHITE : PALE, on * (p == 0 ? 0.34f : 0.85f) * (1 - 0.12f * j))); }
+                m.turned(SOFT, p == 1, cx, cy, cz, 0, 0, 1, m.some(24, 14), 0, 0, 0.5f, 0.5f, 0, p == 0 ? EVEN : RIM);
             }
+            for (int h = 0; h < 3; h++) for (int p = 0; p < 2; p++) {                                                   // and the hoops that ride on it, each one a little behind
+                float rr = r * (1.04f - 0.27f * h), dz = th * (h == 0 ? -0.35f : h == 1 ? 0.35f : 0.95f), w = (p == 0 ? 0.30f : 0.10f) * (0.6f + 0.05f * far) * (1 - 0.25f * h);
+                for (int i = 0; i <= 28; i++) { float a = TAU * i / 28, q = rr * (1 + 0.018f * sin(a * 7 + t * 1.6f + h * 2)); m.point(cx + cos(a) * q, cy + sin(a) * q, cz + dz, w, alpha(p == 0 ? AMBER : WHITE, on * (p == 0 ? 0.7f : 0.95f) * (1 - 0.25f * h))); } m.ribbon(SOFT, p == 1, 0, 0.5f);
+            }
+            for (int i = 0; i < 9; i++) { float a = i * 2.4f + k, q = r * (0.45f + 0.5f * rnd(i + k * 9, 61)); m.streak(STREAK, true, cx + cos(a) * q, Math.max(0.15f, cy + sin(a) * q * 0.9f), cz - 0.4f, -cos(a) * 0.12f * far, -sin(a) * 0.10f * far, -(0.8f + 0.35f * far), 0.11f, alpha(PALE, 0.8f * on), alpha(AMBER, 0)); }
             front(m, k, f, cx, 0.35f, cz - far * 0.55f, X * 0.5f, 1, 0.80f, far * 0.55f + 0.6f, 1, 0.2f, 0.42f + 0.055f * far, 0.9f);
         }
         if (blow > 0.02f) for (int i = 0; i < 6; i++) {                                                                 // the breath itself, thick, right out of the mouth
@@ -357,22 +362,18 @@ final class BulwarkBMoves {
         burst(m, 9, 3, (t - 3) / 15, 0, 0.6f, 2.5f, 1.8f, 0.7f, 0.55f, 0.85f);
         float seal = smooth((t - 15) / 2) * (0.72f + 0.28f * (float) Math.exp(-Math.max(0, t - 16) * 0.15f)) * (1 - smooth((t - 57) / 5));
         for (int s = -1; s <= 1; s += 2) { float a = 0.95f, nx = s * 0.575f * a, nz = 0.805f * a, ny = 0.20f, x = s * 1.27f, y = 2.42f, z = 1.62f; m.sprite(SOFT, true, x + nx * 0.2f, y, z + nz * 0.2f, 1.0f, 0, alpha(AMBER, 0.45f * seal)); m.sign(SEAL, false, x, y, z, nx, ny, nz, 0.70f, 0, alpha(RUST, 0.9f * seal)); m.sign(SEAL, true, x + nx * 0.05f, y, z + nz * 0.05f, nx, ny, nz, 0.68f, 0, alpha(PALE, seal)); }
-        // the sea of shadow: it comes at the edge, climbs it, and runs off along both flanks
-        float front = clamp((t - 6) / 10), ebb = smooth((t - 50) / 13), sea = smooth((t - 6) / 4) * (1 - ebb); if (sea <= 0.02f) return;
-        final int rows = 14, cols = 6;
-        for (int s = -1; s <= 1; s += 2) for (int k = 0; k < 2; k++) {
-            for (int i = 0; i < rows; i++) for (int j = 0; j < cols; j++) {
-                float a = i / (rows - 1f), w = j / (cols - 1f), reach = clamp(front * 1.9f), z = 9.2f - 13.4f * a * reach, near = z > 2.7f ? 0 : z > 1.15f ? 2.45f * (2.9f - z) / 1.75f + 0.25f : 2.75f + 0.12f * (1.15f - z), gate = smooth((3.6f - z) / 1.4f), x = near + w * (2.5f + 0.8f * smooth((2 - z) / 5) + 0.35f * sin(z * 1.3f + t * 0.2f)) * (0.04f + 0.96f * smooth(1.35f * sin(PI * clamp(0.01f + a * 0.985f))));
-                float crash = (float) Math.exp(-(z - 2.5f) * (z - 2.5f) * 0.30f) * smooth((t - 14) / 3), h = (0.75f + 0.45f * sin(z * 1.1f + t * 0.45f + w * 2) * (0.4f + 0.6f * w) + 1.35f * crash * (1 - w) * (0.85f + 0.15f * sin(t * 0.7f)) + 0.35f * (1 - w) * gate) * (1 - (float) Math.pow(w, 3)) * (float) Math.sqrt(sin(PI * clamp(0.02f + a * 0.96f))) * sea * clamp(reach * 1.4f) * 0.72f;
-                if (k == 0) { float g = Math.abs(frac((a * 2.6f + t * 0.03f) * 0.5f) * 2 - 1); int c = (int) (255 * clamp(0.55f + 0.40f * h)); m.node(s * x, h - 0.04f, z, (64.6f + 62.8f * w) / 256, (128.6f + 62.8f * g) / 256, 0xFF000000 | c << 16 | c << 8 | Math.min(255, c + 45)); }
-                else m.node(s * x, h + 0.03f, z, w * 1.4f, a * 3 - t * 0.055f, alpha(blend(VIOLET, LILAC, clamp(h * 0.6f)), sea * clamp(h * 1.2f) * (0.35f + 0.5f * (1 - w))));
-            }
-            m.net(k == 0 ? KIT : RIBBON, k == 1, cols);
-        }
-        float hit = smooth((t - 13) / 3) * (1 - ebb); int c = m.some(14, 8);
-        for (int i = 0; i < c; i++) {                                                                                   // what is thrown up at the edge falls over to left and right
-            float f = frac(t * 0.07f + rnd(i, 4)), s = i % 2 == 0 ? 1 : -1, l = 1.1f + 0.9f * rnd(i, 5), x0 = s * (0.15f + 1.1f * rnd(i, 6)), z0 = 3.0f - 0.6f * Math.abs(x0);
-            for (int j = 0; j <= 4; j++) { float g = j / 4f * (0.35f + 0.65f * f); m.point(x0 + s * 1.7f * g * g + s * 0.4f * f, 0.5f + l * (2.2f * g - 1.5f * g * g - 0.7f * f * f), z0 + 0.35f * sin(PI * g) - 0.4f * g, 0.40f * (1 - 0.6f * g) * (0.5f + 0.5f * smooth(g * 4)), alpha(i % 3 == 0 ? VIOLET : i % 3 == 1 ? NIGHT : INK, hit * sin(PI * f))); } m.ribbon(i % 3 == 0 ? FLAME : SMOKE, false, 0.9f, -t * 0.09f - i * 0.3f);
+        // his word holds: a dome of golden light stands round the wall, arrows of shadow break on it, and it throws back whoever is close
+        float dome = rise((t - 13) / 5) * (t > 13 ? 1 : 0) * (1 - smooth((t - 56) / 6)); if (dome <= 0.02f) return;
+        final float R = 4.3f, H = 0.86f; float beat = (float) Math.exp(-Math.max(0, t - 15) * 0.16f); int sides = m.some(24, 14);
+        for (int p = 0; p < 2; p++) { for (int i = 0; i <= 6; i++) { float g = i / 6f * PI / 2; m.ring(sin(g) * R * H * dome, Math.max(0.02f, cos(g) * R * dome), alpha(p == 0 ? AMBER : i == 0 ? WHITE : GOLD, (p == 0 ? 0.30f : 0.62f + 0.38f * beat) * Math.min(1, dome) * (1 - 0.10f * i))); } m.turned(SOFT, p == 1, 0, 0.03f, 0.2f, 0, 1, 0, sides, 0, 0, 0.5f, 0.5f, 0, p == 0 ? EVEN : RIM); }
+        for (int i = 0; i < 8; i++) { float a = PI * i / 8 + 0.2f; for (int j = 0; j <= 14; j++) { float g = PI * j / 14, run = frac(t * 0.035f + i * 0.13f), near = clamp(1 - Math.abs(j / 14f - run) * 6); m.point(cos(a) * cos(g) * R * dome, 0.05f + sin(g) * R * H * dome, 0.2f + sin(a) * cos(g) * R * dome, 0.055f + 0.05f * near, alpha(blend(GOLD, WHITE, near), dome * (0.38f + 0.62f * near))); } m.ribbon(SOFT, true, 0, 0.5f); }
+        for (int p = 0; p < 2; p++) { for (int i = 0; i <= 32; i++) { float a = TAU * i / 32; m.point(cos(a) * R * dome, 0.07f, 0.2f + sin(a) * R * dome, p == 0 ? 0.34f : 0.10f, alpha(p == 0 ? AMBER : WHITE, dome * (p == 0 ? 0.7f : 0.9f))); } m.blade(SOFT, p == 1, 0, 0.5f, 0, 1, 0); }
+        for (int k = 0; k < 2; k++) { float f = (t - 15 - 20 * k) / 11; if (f <= 0 || f >= 1) continue; float r = R + 4.2f * ease(f), on = (1 - f) * (1 - f); m.wave(0, 0.15f, 0.2f, 0, 1, 0, r, 0.25f, alpha(GOLD, 0.9f * on)); m.wave(0, 0.10f, 0.2f, 0, 1, 0, r * 0.93f, 0.10f, alpha(WHITE, 0.7f * on)); for (int i = 0; i < 9; i++) { float a = i * TAU / 9 + k; dust(m, i, f, cos(a) * r, 0.1f, sin(a) * r, 0.55f + 0.5f * f, DUST, 0.8f * (1 - f)); } }
+        for (int i = 0; i < 12; i++) {                                                                                  // the arrows: they come in from in front and above, and burst where they touch the light
+            float at = 19 + 3.1f * i, f = (t - at) / 5, a = PI / 2 + 1.35f * (rnd(i, 71) - 0.5f) * 2, g = 0.35f + 0.65f * rnd(i, 72), hx1 = cos(a) * cos(g) * R, hy1 = sin(g) * R * H, hz1 = 0.2f + sin(a) * cos(g) * R; if (f <= 0 || f >= 2.6f || at > 53) continue;
+            float dx = cos(a) * 7.5f, dy = 3.6f, dz = sin(a) * 7.5f;
+            if (f < 1) { float q = 1 - f; m.streak(FLAME, false, hx1 + dx * q, hy1 + dy * q, hz1 + dz * q, dx * 0.24f, dy * 0.24f, dz * 0.24f, 0.26f, INK, alpha(VIOLET, 0)); m.streak(SPARK, true, hx1 + dx * q, hy1 + dy * q, hz1 + dz * q, dx * 0.16f, dy * 0.16f, dz * 0.16f, 0.11f, LILAC, alpha(VIOLET, 0)); }
+            else { float q = (f - 1) / 1.6f, nx = cos(a) * cos(g), ny = sin(g), nz = sin(a) * cos(g); m.light(hx1, hy1, hz1, 0.75f, PALE, (1 - q) * (1 - q)); m.wave(hx1, hy1, hz1, nx, ny, nz, 0.25f + 1.3f * ease(q), 0.10f, alpha(WHITE, 0.9f * (1 - q))); for (int j = 0; j < 4; j++) { float b = j * 1.57f + i, u = cos(b), v = sin(b); m.streak(SPARK, true, hx1 + (nx + u * nz - v * nx * ny) * 1.3f * q, hy1 + (ny + v * cos(g)) * 1.3f * q - 0.8f * q * q, hz1 + (nz - u * nx - v * nz * ny) * 1.3f * q, nx * 0.2f, ny * 0.2f - 0.2f * q, nz * 0.2f, 0.10f * (1 - q), alpha(LILAC, 1 - q), alpha(VIOLET, 0)); } }
         }
         if (t > 15 && t < 24) { float f = (t - 15) / 9; for (int i = 0; i < 8; i++) { float a = PI * (i + 0.5f) / 8; m.sprite(SPARK, true, cos(a) * (1.2f + 3 * f), 1.0f + 1.6f * f * (1 - f) * 2, 2.6f + sin(a) * 2.2f * f, 0.35f * (1 - f), a, alpha(PALE, 1 - f)); } }
     }

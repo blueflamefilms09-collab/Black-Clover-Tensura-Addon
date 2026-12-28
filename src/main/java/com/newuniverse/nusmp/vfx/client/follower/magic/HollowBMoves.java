@@ -493,11 +493,22 @@ final class HollowBMoves {
             float z = 2.4f + 2.6f * i, o0 = lid(t, i, 0), o1 = lid(t, i, 1), o = Math.min(o0, o1); if (o0 <= 0 && o1 <= 0) continue;
             for (int s = 0; s < 2; s++) {
                 float th = (s == 0 ? o0 : o1) * (1.02f + 0.42f * (rnd(i * 2 + s, 5) - 0.5f)) + (t < 40 ? 0.012f * sin(t * 1.7f + i * 2 + s) * o : 0), c = cos(th), d = sin(th), q = s == 0 ? 1 : -1; if (th <= 0.004f) continue;
-                axes(-q * c, d, 0, q * d, c, 0); put(m, (i + s) % 3 == 0 ? HollowBModels.SLAB0 : (i + s) % 3 == 1 ? HollowBModels.SLAB1 : HollowBModels.SLAB2, q * 2.72f, 0.03f, z, 0.99f + 0.10f * (rnd(i + 9 * s, 6) - 0.5f));
+                axes(-q * c, d, 0, q * d, c, 0); Props.thing(m, KIT_HOLLOWB, (i + s) % 3 == 0 ? HollowBModels.SLAB0 : (i + s) % 3 == 1 ? HollowBModels.SLAB1 : HollowBModels.SLAB2, q * 2.72f, 0.03f, z, ux, uy, uz, sx, sy, sz, 0.99f + 0.10f * (rnd(i + 9 * s, 6) - 0.5f), -99, 99, 1, 0, 0, 0);
             }
             float slam = t - 48 - 1.35f * i; if (slam > 0 && slam < 7) for (int k = 0; k < 3; k++) puff(m, k + i, t, (k - 1) * 1.8f, 0.2f + 0.08f * slam, z, 0.45f + 0.08f * slam, k == 1 ? AMBER : DUST, 0.6f * (1 - slam / 7));
         }
+        for (int s = 0; s < 2; s++) for (int p = 0; p < 2; p++) {                                                        // the lips of the wound burn white-gold
+            float q = s == 0 ? 1 : -1; for (int i = 0; i <= ROWS * 2; i++) { int k = Math.min(ROWS - 1, i / 2); float o = lid(t, k, s), th = o * (1.02f + 0.42f * (rnd(k * 2 + s, 5) - 0.5f)), l = 2.36f + 0.14f * sin(i * 2.7f + s); m.point(q * (2.72f - l * cos(th)), 0.08f + l * sin(th), 1.1f + 1.3f * i, p == 0 ? 0.34f : 0.10f, alpha(p == 0 ? AMBER : CREAM, clamp(o * 3) * (p == 0 ? 0.6f : 0.95f) * (i == 0 || i == ROWS * 2 ? 0 : 1))); } m.ribbon(SOFT, true, 0, 0.5f);
+        }
         river(m, t);
+        // the light that was under the field: white-gold curtains shoot up out of the crack behind its running tip, sink, and glow on until it shuts
+        float glow = smooth((t - 7) / 3) * (1 - smooth((t - 44) / 9)), jet = (float) Math.exp(-Math.max(0, t - 12) * 0.10f);
+        if (glow > 0) for (int p = 0; p < 3; p++) {
+            for (int i = 0; i <= 26; i++) { float z = 1.2f + 22.6f * i / 26f, came = clamp((far - z) / 3), old = Math.max(0, (far - z) / 23.6f), h = came * (1.9f + (5.4f - 1.5f * Math.abs(p - 1)) * (0.36f + 0.64f * jet) * (0.55f + 0.45f * sin(i * 2.3f + t * 0.55f + p * 2)) * (1 - 0.25f * old)) * (1 - smooth((t - 42 - i * 0.2f) / 8)), x = 0.55f * (p - 1) + 0.18f * sin(i * 1.7f + p); for (int j = 0; j < 3; j++) m.node(x * (1 + 0.5f * j) + 0.25f * j * sin(i * 0.9f + t * 0.2f), 0.02f + h * j / 2f, z, i * 0.32f + p * 0.4f, 0.96f - j * 0.46f + 0.0f * t, alpha(j == 0 ? CREAM : j == 1 ? GOLD : VIOLET, glow * came * (j == 0 ? 0.95f : j == 1 ? 0.80f : 0))); }
+            m.net(p == 1 ? AURORA : SOFT, true, 3);
+        }
+        float tip = clamp((t - 6) / 7); if (tip > 0 && t < 17) { float left = 1 - smooth((t - 12.5f) / 4); m.light(0, 0.7f, Math.min(far, 24), 1.9f, CREAM, left); for (int i = 0; i < 12; i++) { float a = 3.1416f * (i + 0.5f) / 12, l = 1.6f + 1.8f * rnd(i, 81); m.streak(STREAK, true, 0, 0.2f, Math.min(far, 24), cos(a) * l * 0.8f, sin(a) * l, -0.8f, 0.13f, alpha(PALE, left), alpha(GOLD, 0)); } }
+        for (int i = 0, n = m.some(20, 10); i < n && glow > 0; i++) { float z = 1.6f + 21.5f * rnd(i, 82), f = frac(t * 0.045f + rnd(i, 83)); if (z > far) continue; m.sprite(SPARK, true, 1.5f * (rnd(i, 84) - 0.5f) + 0.3f * sin(f * 6 + i), 0.3f + 4.2f * f, z, 0.30f * (1 - 0.6f * f), i, alpha(i % 3 == 0 ? LILAC : CREAM, glow * sin(3.1416f * f))); }
     }
     /** The river of stars in the open lane: a dark deep, bands of gold that flow away from her, white threads in the middle, light that stands up out of it, stars that ride on it. */
     private static void river(MagicMesh m, float t) {
