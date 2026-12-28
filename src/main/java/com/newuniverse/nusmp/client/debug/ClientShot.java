@@ -589,7 +589,8 @@ public final class ClientShot {
             case 1502 -> { shot(mc, "tower_22_roads_one"); mc.setScreen(null); towerCmd(mc, p, "multiverse wizard roads all"); stage = 1700; wait = 20; }
             case 1700 -> {      // inside the great tower: dark as it was, then lit; the flying books, half of them light
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
-                towerCmd(mc, p, "time set midnight", "multiverse tower light off", "tp @s 3000 100 3000 180 0");
+                towerCmd(mc, p, "time set midnight", "multiverse tower light off", "tp @s 3000 -40 3000 180 0");
+                onServer(mc, p, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });        // the flat world is too low to build the tower on its ground
                 stage = 1701; wait = 200;
             }
             case 1701 -> { towerCmd(mc, p, "multiverse tower place confirm"); stage = 1702; wait = 400; }
