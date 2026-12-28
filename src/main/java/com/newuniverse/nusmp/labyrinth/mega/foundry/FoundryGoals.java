@@ -67,6 +67,11 @@ public final class FoundryGoals {
         public boolean canUse() {
             if (m.level().isClientSide || !m.isAlive() || m.casting() || PoiseSystem.staggered(m) || !FoundryConfig.get(FoundryConfig.ABILITIES)) return false;
             long now = m.tickCount;
+            if (m.fx.packCall) {                                    // a packmate is about to pounce: go with it if this one's own pounce is ready and the prey is in reach
+                m.fx.packCall = false;
+                pending = m.brain().leap(now, FoundryAbilityRunner.situation(m));
+                if (pending >= 0) return true;
+            }
             if (!m.brain().due(now)) return false;
             pending = m.brain().choose(now, false, FoundryAbilityRunner.situation(m), rnd);
             return pending >= 0;
@@ -83,6 +88,7 @@ public final class FoundryGoals {
             int wind = Math.max(1, a.wind());
             m.setCast(wind, wind);
             m.getNavigation().stop();
+            FoundryAbilityRunner.callPack(m, a);
         }
 
         @Override

@@ -54,3 +54,34 @@ def frame(B, mat, trim, lining=None):
 
 def mirror(s, *more):
     for p in ("pauldron", "vambrace", "gauntlet", "greave", *more): s.mirror(p + "_l", p + "_r")
+
+
+def torso(s, mat, trim, under, back=None, side=None):
+    """Two breast plates, two rows below them, the flanks and a back plate."""
+    B = s.box
+    for x in (-1, 1):
+        a, b = sorted((x * .1, x * 4.35)); B("chest", (a, .9, -2.8), (b, 5.6, -1.95), mat, (("y", x * 5),), (0, 3, -2.4), trim=trim)
+        a, b = sorted((x * .2, x * 3.75))
+        for k in range(2): B("chest", (a, 5.9 + k * 1.8, -2.45), (b, 7.5 + k * 1.8, -1.95), under)
+        a, b = sorted((x * 3.95, x * 4.35)); B("chest", (a, 1, -2.2), (b, 9, 2.2), side or under)
+    B("chest", (-4.35, .4, 1.95), (4.35, 9.4, 2.55), mat, trim=trim, back=back)
+
+
+def skirt(s, front, side, back, trim, ln=8.6, buckle=None, under=None):
+    """A belt with a stone, a cloth in front, one on each hip and two behind."""
+    B = s.box; B("belt", (-4.4, 9.3, -2.4), (4.4, 11, 2.4), under or side, trim=trim)
+    if buckle: stone(B, "belt", (0, 10.2, -2.9), 1.5, buckle, trim)
+    B("belt", (-1.25, 11.4, -2.85), (1.25, 11.4 + ln * .85, -2.4), front, trim=trim)
+    for x in (-1, 1):
+        for a, b, z0, z1, l, r, m in ((1.4, 4.6, -3, -2.45, ln, (("x", -4), ("z", -x * 5)), side), (4.3, 4.88, -2.6, 2.6, ln * 1.05, (("z", -x * 7),), side), (.08, 4.7, 2.4, 2.95, ln * 1.12, (("x", 6), ("z", -x * 3)), back)):
+            a, b = sorted((x * a, x * b)); B("belt", (a, 10.8, z0), (b, 10.8 + l, z1), m, r, (x * 3, 11, 0), trim=trim)
+
+
+def shoulder(B, mat, trim, n=3, spread=1.0):
+    """Plates that lie over one another down the shoulder, each wider than the one above."""
+    for k in range(n): B("pauldron_l", (-1.35 + k * 1.1, -3.2 + k * 1.75, -2.65 - (k == 0) * .1), (3.6 + k * .28 * spread, -1.1 + k * 1.75, 2.65 + (k == 0) * .1), mat, (("z", 8 + k * 5 * spread),), (1 + k * .5, -2 + k * 1.6, 0), trim=trim)
+
+
+def feathers(s, piece, plume, mats, angs, lens, w, at=lambda k: (0, 0, 0), **kw):
+    """A row of feathers, each a little further back than the one before."""
+    for k, (a, ln) in enumerate(zip(angs, lens)): x, y, z = at(k); plume(s, piece, (x, y, z + (k % 2) * .3), ln, w, a, mats, **kw)

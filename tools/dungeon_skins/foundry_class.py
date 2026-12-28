@@ -35,6 +35,8 @@ LEGACY = {
     "great_spirit_of_the_four_leaf_crown": "a spirit", "spirit_guardian_of_the_four_leaf_altar": "a spirit", "pillar_ignition_warden": "a pillar of fire",
     "pillar_of_the_sunlit_inferno": "a pillar of fire", "cursed_spirit_grunt": "a cursed spirit", "cursed_spirit_grade_three": "a cursed spirit",
     "cursed_spirit_grade_two": "a cursed spirit", "cursed_spirit_special_grade": "a cursed spirit", "special_grade_curse_of_the_ninth_hour": "a cursed spirit",
+    # dungeon monster group 1 (7.72.0): bodies of their own, tools/dungeon_monsters/build_group1.py
+    "goblin_raider": "own body", "grave_guard": "own body", "bonemask_wolf": "own body", "stair_cutpurse": "own body", "hollow_knight": "own body",
     "kitchen_knife_poltergeist": "a poltergeist", "whisper_gallery_phantom": "a phantom",
 }
 

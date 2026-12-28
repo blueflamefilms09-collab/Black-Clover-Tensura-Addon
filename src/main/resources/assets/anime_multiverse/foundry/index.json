@@ -273,6 +273,13 @@
    "size": 1.0,
    "tier": 1
   },
+  "bonemask_wolf": {
+   "anim": "bonemask_wolf",
+   "glow": 16742954,
+   "height": 1.4,
+   "size": 1.0,
+   "tier": 1
+  },
   "bramble_pup": {
    "anim": "child__none-none__auto-auto-auto",
    "glow": 14207136,
@@ -1050,6 +1057,13 @@
    "size": 1.0,
    "tier": 1
   },
+  "goblin_raider": {
+   "anim": "goblin_raider",
+   "glow": 16765498,
+   "height": 1.5,
+   "size": 1.0,
+   "tier": 1
+  },
   "gold_dragon_wyrmkin_duelist": {
    "anim": "slim__sword-dagger__auto-auto-auto",
    "glow": 12739435,
@@ -1077,6 +1091,13 @@
    "height": 2.0,
    "size": 1.0,
    "tier": 4
+  },
+  "grave_guard": {
+   "anim": "grave_guard",
+   "glow": 5890256,
+   "height": 2.0,
+   "size": 1.0,
+   "tier": 1
   },
   "grave_robber_alchemist": {
    "anim": "small__hammer-none__auto-auto-auto",
@@ -1299,6 +1320,13 @@
    "anim": "child__none-none__auto-auto-auto",
    "glow": 12091492,
    "height": 1.41,
+   "size": 1.0,
+   "tier": 1
+  },
+  "hollow_knight": {
+   "anim": "hollow_knight",
+   "glow": 9430783,
+   "height": 2.15,
    "size": 1.0,
    "tier": 1
   },
@@ -2366,6 +2394,13 @@
    "size": 1.0,
    "tier": 2
   },
+  "stair_cutpurse": {
+   "anim": "stair_cutpurse",
+   "glow": 15249978,
+   "height": 2.0,
+   "size": 1.0,
+   "tier": 1
+  },
   "starfall_lance_cavalier": {
    "anim": "slim__spear-none__auto-auto-auto",
    "glow": 16773296,
@@ -2447,6 +2482,13 @@
    "anim": "broad__spear-none__auto-auto-auto",
    "glow": 14795380,
    "height": 2.09,
+   "size": 1.0,
+   "tier": 1
+  },
+  "swallower_slime": {
+   "anim": "swallower_slime",
+   "glow": 16751164,
+   "height": 1.2,
    "size": 1.0,
    "tier": 1
   },
