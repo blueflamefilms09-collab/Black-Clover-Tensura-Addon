@@ -229,23 +229,24 @@ final class JuggernautMoves {
         }
         // the curtain: two sheets a little apart that boil upwards, thicker where a fountain stands
         if (t > 10 && t < 77) {
-            int c = 32;
+            int c = m.some(42, 22);
             for (int s = 0; s < 2; s++) {
-                for (int j = 0; j < 5; j++) for (int i = 0; i <= c; i++) {
-                    float z = 2 + 20.8f * i / c, h = jet(z, t), near = 0.5f + 0.5f * cos((z - 3) * TAU / 2.38f), f = j / 4f, y = 0.05f + h * f * (0.44f + 0.48f * near * near + 0.07f * sin(i * 2.7f + s * 2 + t * 0.3f)), x = (s == 0 ? -1 : 1) * (0.20f + 0.16f * near + 0.45f * f * f * f) + 0.20f * sin(z * 0.9f + t * 0.16f + f * 2) * f;
-                    lava(m, x, y, z, z * 0.42f + s * 0.5f, f * h * 0.24f - t * 0.13f + s * 0.37f, 1 - 0.22f * f * f, 1.0f - 0.24f * f * (1 - near), h < 0.15f ? 0 : clamp(1.35f - 0.5f * f - 0.55f * f * f * (1.3f - near) + (h > 1 ? 0 : h - 1)));
+                for (int j = 0; j < 4; j++) for (int i = 0; i <= c; i++) {
+                    float z = 2 + 20.8f * i / c, h = jet(z, t), off = (cell((z - 3) / 2.38f + 0.5f) - 0.5f) * 2, dome = (float) Math.sqrt(Math.max(0, 1 - off * off * 0.96f)), f = j / 3f, lap = 0.5f + 0.5f * sin(z * 2.6f + s * 2.1f - t * 0.35f);
+                    float y = 0.05f + h * f * (0.40f + 0.36f * dome + 0.07f * lap) * (0.35f + 0.65f * smooth((z - 1.9f) / 1.1f)), x = (s == 0 ? -1 : 1) * (0.26f + 0.34f * dome * (1 - 0.35f * f) + 0.10f * lap * f) + 0.22f * sin(z * 0.9f + t * 0.16f + f * 2) * f;
+                    lava(m, x, y, z, z * 0.42f + s * 0.5f, f * h * 0.24f - t * 0.13f + s * 0.37f, 1 - 0.16f * f, 1.0f - 0.26f * f * (1 - dome), h < 0.15f ? 0 : clamp(1.45f - 0.45f * f * f + (h > 1 ? 0 : h - 1)));
                 }
                 m.net(KIT_JUGGERNAUT, false, c + 1);
             }
             for (int i = 0; i < FONTS; i++) {
                 float z = font(i), h = jet(z, t); if (h < 0.3f) continue;
-                float bend = 0.20f * sin(z * 0.9f + t * 0.16f + 2), top = h * 1.14f;
-                for (int k = 0; k <= 6; k++) { float f = k / 6f; at(bend * f, top * f, z, k == 6 ? 0.02f : 0.62f - 0.44f * f + 0.10f * sin(f * 9 - t * 0.9f + i), 1); }
-                rope(m, 4, t * 0.16f, 1);
-                for (int k = 0; k < 2 && h > 3; k++) {                                  // drops thrown out of its head, each on a thread that tears
-                    float e = frac(t * 0.055f + rnd(i * 3 + k, 23)), a = i * 2.4f + k * 2.1f, far = 0.7f + 1.0f * rnd(i * 3 + k, 24), on = clamp(e * 6) * clamp((1 - e) * 5);
-                    for (int q = 0; q <= 3; q++) { float g = Math.max(0, e - 0.16f + 0.16f * q / 3f), y = top * 0.93f + 1.5f * 4 * g * (1 - g) - top * 0.80f * g * g; at(bend + cos(a) * far * g * 1.2f, Math.max(0.1f, y) - (q == 3 ? 0.10f : 0), z + sin(a) * far * g * 1.5f, (q == 0 ? 0.02f : q == 1 ? 0.06f : q == 2 ? 0.20f : 0.05f) * on, 1 - 0.3f * e); }
-                    rope(m, 4, 0, 1);
+                float beat = 0.5f + 0.5f * sin(t * 0.42f + i * 1.9f), top = h * (0.86f + 0.16f * beat), lean = 0.22f * sin(z * 0.9f + t * 0.16f + 2);
+                for (int k = 0; k <= 6; k++) { float f = k < 4 ? k * 0.27f : k == 4 ? 0.90f : k == 5 ? 0.97f : 1; at(lean * f, top * f, z + 0.18f * sin(t * 0.2f + i) * f, k == 6 ? 0.05f : k == 5 ? 0.30f : k == 4 ? 0.46f + 0.06f * beat : 0.66f - 0.06f * k + 0.06f * sin(k * 2 - t * 0.9f + i), 1); }      // a round head, not a point
+                rope(m, 4, t * 0.16f, 1); m.halo(lean, top * 0.9f, z, 0.3f, 1.9f, alpha(0xFFFF7A1E, 0.45f * clamp(h / 3)));
+                for (int k = 0; k < m.some(2, 1) && h > 3; k++) {                       // gouts thrown out of its head, thick in front
+                    float e = frac(t * 0.05f + rnd(i * 3 + k, 23)), a = i * 2.4f + k * 2.6f, far = 1.1f + 0.9f * rnd(i * 3 + k, 24), on = clamp(e * 6) * clamp((1 - e) * 5);
+                    for (int q = 0; q <= 4; q++) { float g = Math.max(0, e - 0.20f + 0.20f * q / 4f), y = top * 0.92f + 1.7f * 4 * g * (1 - g) - top * 0.80f * g * g; at(lean + cos(a) * far * g, Math.max(0.1f, y), z + sin(a) * far * g * 1.4f, (q == 0 ? 0.03f : q == 1 ? 0.10f : q == 2 ? 0.19f : q == 3 ? 0.27f : 0.08f) * on, 1 - 0.3f * e); }
+                    rope(m, 3, 0, 1);
                 }
             }
         }

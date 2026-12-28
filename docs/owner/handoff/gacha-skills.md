@@ -279,3 +279,7 @@ FIXED
 COST: at most 1200 quads for an Ultimate attack, 800 for the others, no memory per frame, one effect packet per cast as before.
 TEST: `/skilltest`, `/gacha` tools as for the other followers; `[clientshot] [shot-looks]` shows these six.
 Models: scripts run in Blender (`<card>/kit/make_kit.py` and `kit.blend`), not modelled by hand in its window.
+
+## 2026-12-28: four SSSR attacks redrawn after the first in-game pictures
+REPLACED (looks only, same damage and length): Five Cuts One Sound (a lone foe now stands in a ring of five strokes, five cuts cross it at once; with several foes as before), Bamboo Waits (the cut bamboo stays green until it dissolves, no flat black shapes), Curtain of Fire Fountains (one boiling wall with round heads instead of cones), Struck While Hot (bigger blow, stars and bursts).
+COST: most faces at once 683 / 799 / 1175 / 646 (limits 800, 800, 1200 for the Ultimate, 800), no allocation per frame. TOOL: `film.py ... foe=8` shows a move against one foe, as the game test does.

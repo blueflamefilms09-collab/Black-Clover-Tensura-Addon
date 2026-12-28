@@ -582,11 +582,11 @@ final class RoninMoves {
         }
         int foes = m.places > 0 ? Math.min(4, m.places) : m.places < 0 ? 4 : 1;                      // always five strokes: whoever is left over gets the next one too, a little beside the first
         for (int i = 0; i < 5; i++) {
-            int f = i % foes, again = i / foes; float x = m.places > 0 ? m.place[f * 3] : MARK[f * 2], y = m.places > 0 ? m.place[f * 3 + 1] : 0, z = m.places > 0 ? m.place[f * 3 + 2] : MARK[f * 2 + 1], born = 5.5f + i * 2.1f, side = again == 0 ? 0 : again % 2 == 1 ? 1.7f * ((again + 1) / 2) : -1.7f * (again / 2), high = again == 0 ? 0 : 0.75f * (again % 2);
+            int f = i % foes, again = i / foes; float x = m.places > 0 ? m.place[f * 3] : MARK[f * 2], y = m.places > 0 ? m.place[f * 3 + 1] : 0, z = m.places > 0 ? m.place[f * 3 + 2] : MARK[f * 2 + 1], born = 5.5f + i * 2.1f, side = foes == 1 ? 2.35f * sin(i * TAU / 5) : again == 0 ? 0 : again % 2 == 1 ? 1.7f * ((again + 1) / 2) : -1.7f * (again / 2), high = foes == 1 ? 0.95f + 1.75f * cos(i * TAU / 5) : again == 0 ? 0 : 0.75f * (again % 2);      // round a lone foe they stand in a ring
             if (t < born) continue;
             m.hold(z); m.facing(x, y + 1.3f, z, facing);
             float fx = facing[0], fz = facing[2], l = 1 / Math.max(1e-3f, (float) Math.sqrt(fx * fx + fz * fz)); fx *= l; fz *= l;
-            float X = x + fx * 0.65f + fz * side, Y = y + 1.55f + high, Z = z + fz * 0.65f - fx * side, far = clamp((t - born) / 2.6f), dry = clamp((t - 24) / 12), big = 1.02f;
+            float X = x + fx * 0.65f + fz * side, Y = y + 1.55f + high, Z = z + fz * 0.65f - fx * side, far = clamp((t - born) / 2.6f), dry = clamp((t - 24) / 12), big = foes == 1 ? 0.86f : 1.02f;
             turn((float) Math.atan2(fx, fz), 0, 0);
             written(m, STROKE[i], X, Y, Z, big, far, 1 - dry);
             float[] w = WAY[i];
@@ -597,6 +597,11 @@ final class RoninMoves {
             if (open > 0) for (int j = 0; j < 3; j++) {
                 for (int k = 0; k < 10; k++) { float v = k / 9f, a = w[k * 2] * big * 1.08f, b = w[k * 2 + 1] * big * 1.08f; m.point(X + sx * a + fx * (0.38f + 0.02f * j), Y + b, Z + sz * a + fz * (0.38f + 0.02f * j), (j == 0 ? 0.27f : j == 1 ? 0.17f : 0.42f) * wide * open * (float) Math.sqrt(clamp(4.1f * v * (1.02f - v))), j == 0 ? RED : j == 1 ? 0xFFFFF6E6 : alpha(RED, 0.28f)); }
                 m.ribbon(SOFT, j == 2, 0, 0.5f);
+            }
+            if (foes == 1 && open > 0) for (int j = 0; j < 2; j++) {                  // and through the lone foe itself, all five at once
+                float b = (i + 0.5f) * TAU / 10, reach = 2.1f * ease((t - 19.6f) / 1.2f), cx = x + fx * 0.75f, cy = y + 1.15f, cz = z + fz * 0.75f;
+                for (int k = 0; k <= 6; k++) { float v = k / 3f - 1, q = v * reach; m.point(cx + sx * cos(b) * q, cy + sin(b) * q, cz + sz * cos(b) * q, (j == 0 ? 0.20f : 0.09f) * open * wide * (1.02f - v * v), j == 0 ? RED : 0xFFFFF6E6); }
+                m.ribbon(SOFT, false, 0, 0.5f);
             }
             // ink runs down from it
             float run = clamp((t - 21) / 12);
@@ -633,7 +638,7 @@ final class RoninMoves {
                 float s = Math.max(0, t - 25 - 0.42f * i), d = 0.045f * s * s, tip = Math.max(0, d - 0.22f), ink = clamp((s - 6.5f) / 6); if (ink >= 1) continue;
                 float fall = Math.min(1.5f, tip * 0.95f), drop = Math.min(low - 0.12f, slant * Math.min(d, 0.3f) + 1.0f * tip); d = Math.min(d, 1.7f);
                 turn(yaw, 0, 0); float roll = fall + (s <= 0 ? rustle : 0); turn(yaw, 0, roll);
-                put(m, TOP[i % 2], x + lx * d, y + low - drop, z + lz * d, size, -99, 99, smooth(ink * 2.2f), INK, clamp(ink * 1.3f - 0.3f));
+                put(m, TOP[i % 2], x + lx * d, y + low - drop, z + lz * d, size, -99, 99, 0.55f * smooth(ink * 1.6f), 0xFF3A1030, clamp(ink * 1.15f - 0.05f));
             }
         }
         // the cut: one low flat stroke through the whole grove

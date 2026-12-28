@@ -39,7 +39,7 @@ public class Film {
                 float d = across * 1.25f; focal = W / across * d; set(eye, cx - fw[0] * d, cy - fw[1] * d, cz - fw[2] * d); if (MOTION != null) motion(look, t); sky();
                 List<Q> q = new ArrayList<>(); dummies(q, a.length > 16 ? a[16] : "", skin); if (tree) BlockTree.draw(q, t, home); look(q, look, pose, fx, t, body, skin, sheet); draw(q);
                 q.clear(); List<Q> late = new ArrayList<>();
-                float hx = home ? BlockTree.X : 0, hz = home ? BlockTree.Z : 0; flow.begin(eye[0] - hx, eye[1], eye[2] - hz, rt[0], rt[1], rt[2], up[0], up[1], up[2], 1f, 1f); if (fx != null) flow.reach(fx.target, fx.rigid, Math.max(1f, fx.target), 0f); MagicMoves.draw(a[2], flow, t);      // before the solids: it may say where they hang
+                float hx = home ? BlockTree.X : 0, hz = home ? BlockTree.Z : 0; flow.begin(eye[0] - hx, eye[1], eye[2] - hz, rt[0], rt[1], rt[2], up[0], up[1], up[2], 1f, 1f); if (fx != null) flow.reach(fx.target, fx.rigid, Math.max(1f, fx.target), 0f); if (System.getProperty("foe") != null) { flow.places = 1; flow.place[0] = 0; flow.place[1] = 0; flow.place[2] = f(System.getProperty("foe")); } MagicMoves.draw(a[2], flow, t);      // before the solids: it may say where they hang
                 if (fx != null && t < fx.ticks + 1) {
                     for (int i = 0; i < 4; i++) { solid.has[i] = i < fx.places.length / 2; if (solid.has[i]) { solid.foe[i * 3] = fx.places[i * 2]; solid.foe[i * 3 + 1] = 0; solid.foe[i * 3 + 2] = fx.places[i * 2 + 1]; } }
                     solid.begin(eye[0], eye[1], eye[2], 1f); MagicMoves.hang(a[2], solid); solid.play(fx, t, Math.max(1f, fx.target), 0f); solid.sort();

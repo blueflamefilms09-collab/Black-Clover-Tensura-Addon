@@ -451,19 +451,19 @@ final class ArtificerMoves {
         if (e < -0.5f && t > 3) for (int i = 0; i < 5; i++) { float q = frac(t * 0.16f + i * 0.2f); m.sprite(SPARK, false, X - 0.5f - 0.25f * i, Y + 0.12f + 0.55f * q, Z + 0.1f, 0.10f * (1 - q), i, alpha(GOLD, 1 - q)); }   // scale floats up from it
         if (e <= 0) return;
         float bx = -0.22f, by = 1.15f, bz = 1.72f;                                 // where the hammer meets it
-        if (e < 7) { float f = e / 7, r = 0.45f + 1.1f * ease(f); m.sprite(SOFT, false, bx, by, bz, r * 1.6f, 0, alpha(ORANGE, 0.9f * (1 - f))); m.sprite(SOFT, false, bx, by, bz, r * 0.8f, 0, alpha(PALE, 1 - f)); m.sprite(SPARK, false, bx, by, bz, r * 1.7f, 0.4f, alpha(WHITE, 1 - f));
-            for (int i = 0; i < 7; i++) { float w = (i / 6f * 2 - 1) * 1.3f, l = (1.1f + 0.5f * rnd(i, 79)) * ease(f * 1.6f); tongue(m, bx, by, bz, sin(w) * l, 0.35f * l * (1 + rnd(i, 78)), cos(w) * l, 0, 0.3f * l, 0, 0.26f * (1 - 0.6f * f), e * 0.2f + i, 0xFFF0640E, PALE, 1 - f * f); } }
+        if (e < 7) { float f = e / 7, r = 0.7f + 1.7f * ease(f); m.sprite(SOFT, false, bx, by, bz, r * 1.6f, 0, alpha(ORANGE, 0.9f * (1 - f))); m.sprite(SOFT, false, bx, by, bz, r * 0.8f, 0, alpha(PALE, 1 - f)); m.sprite(SPARK, false, bx, by, bz, r * 1.7f, 0.4f, alpha(WHITE, 1 - f));
+            for (int i = 0; i < 7; i++) { float w = (i / 6f * 2 - 1) * 1.3f, l = (1.8f + 0.8f * rnd(i, 79)) * ease(f * 1.6f); tongue(m, bx, by, bz, sin(w) * l, 0.35f * l * (1 + rnd(i, 78)), cos(w) * l, 0, 0.3f * l, 0, 0.42f * (1 - 0.6f * f), e * 0.2f + i, 0xFFF0640E, PALE, 1 - f * f); } }
         int k = m.some(15, 10);
         for (int i = 0; i < k; i++) {                                            // the stars: out in a fan, down, one hop, a last small burst
             float side = (i + 0.5f) / k * 2 - 1, way = side * 0.86f + 0.10f * (rnd(i, 71) - 0.5f), far = (i % 2 == 0 ? 7.1f : 5.0f) * (0.86f + 0.24f * rnd(i, 72)), start = 1.9f * rnd(i, 73), life = 10.5f + 3 * rnd(i, 74), f = (e - start) / life; if (f <= 0 || f >= 1.35f) continue;
-            float s = sin(way), c = cos(way), g = 1.25f + 1.35f * rnd(i, 75), size = (i % 3 == 0 ? 0.52f : 0.36f) * (0.85f + 0.3f * rnd(i, 76)), q = Math.min(1, f);
+            float s = sin(way), c = cos(way), g = 1.25f + 1.35f * rnd(i, 75), size = (i % 3 == 0 ? 0.86f : 0.60f) * (0.85f + 0.3f * rnd(i, 76)), q = Math.min(1, f);
             if (f < 1) {
                 int N = 5; for (int w = 0; w < 2; w++) { for (int j = 0; j <= N; j++) { float b = Math.max(0, q - (0.36f - 0.12f * q) * (1 - j / (float) N)), r = far * run(b); m.point(bx * (1 - b) + s * r, arc(b, by, g), bz * (1 - b) + 0.5f * b + c * r, size * (w == 0 ? 0.95f : 0.45f) * (0.10f + 0.90f * j / N), alpha(w == 0 ? blend(CHERRY, ORANGE, j / (float) N) : 0xFFFFD257, j / (float) N * (1 - 0.35f * q))); } m.ribbon(SOFT, false, 0, 0.5f); }
                 float r = far * run(q), x = bx * (1 - q) + s * r, y = arc(q, by, g), z = bz * (1 - q) + 0.5f * q + c * r; turn(way + e * 0.5f, 0.3f * e, i + e * 0.4f);
                 m.sprite(SOFT, false, x, y, z, size * 1.5f, 0, alpha(ORANGE, 0.55f)); put(m, ArtificerModels.SPARK, x, y, z, size * (1 - 0.25f * q), -99, 99, 0.55f, 0xFFFFE27A, 0);
                 float land = Math.abs(q - 0.56f) / 0.07f; if (land < 1) { m.sprite(SOFT, false, x, 0.12f, z, 0.5f * (1 - land), 0, alpha(ORANGE, 0.8f)); m.sprite(SPARK, false, x, 0.22f, z, 0.45f * (1 - land), i, alpha(PALE, 1)); }
             } else {
-                float b = (f - 1) / 0.35f, x = s * far, z = 0.5f + c * far, on = 1 - b; m.sprite(SOFT, false, x, 0.35f, z, 0.6f * ease(b) + 0.2f, 0, alpha(ORANGE, 0.75f * on)); m.sprite(SPARK, false, x, 0.35f, z, 0.62f * (0.5f + 0.5f * ease(b)), i, alpha(i % 2 == 0 ? WHITE : GOLD, on));
+                float b = (f - 1) / 0.35f, x = s * far, z = 0.5f + c * far, on = 1 - b; m.sprite(SOFT, false, x, 0.35f, z, 1.1f * ease(b) + 0.3f, 0, alpha(ORANGE, 0.75f * on)); m.sprite(SPARK, false, x, 0.35f, z, 1.05f * (0.5f + 0.5f * ease(b)), i, alpha(i % 2 == 0 ? WHITE : GOLD, on));
                 for (int j = 0; j < 4; j++) { float v = j * PI / 2 + i, o = 0.75f * ease(b); m.sprite(SPARK, false, x + cos(v) * o, 0.35f + 0.5f * Math.abs(sin(v)) * o + 0.2f * b, z + sin(v) * o, 0.14f * on, v, alpha(GOLD, on)); }
             }
         }

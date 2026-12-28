@@ -1,6 +1,6 @@
 """A moving clip (or stills) of a follower's move, drawn by the game's own Java classes. Needs a JDK, numpy, pillow, ffmpeg.
   python3 -B tools/followers/film/film.py <move> <out.mp4|out.png> [key=value ...]
-keys: solids=<file.fx.gz|-> (default: the mod's own)  card=  yaw= pitch= across= c=x,y,z  orbit=  from= to=  size=960x540  dummies=x,z;x,z  slow=1 (2 = half speed)  tree=on|- (a tree of blocks as the server grows it; on by itself for the two World-Tree moves)  t=10,30,45 (moments of a .png sheet)"""
+keys: solids=<file.fx.gz|-> (default: the mod's own)  card=  yaw= pitch= across= c=x,y,z  orbit=  from= to=  size=960x540  dummies=x,z;x,z  slow=1 (2 = half speed)  tree=on|- (a tree of blocks as the server grows it; on by itself for the two World-Tree moves)  foe=8 (one foe that far off instead of the usual marks)  t=10,30,45 (moments of a .png sheet)"""
 import hashlib, os, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image
@@ -28,7 +28,7 @@ def film(move, out, **k):
     slim = subprocess.run(["java", "-Dlooks=" + LOOKS, "-cp", cl, HERE + "/Slim.java", card], capture_output=True, text=True, cwd=ROOT).stdout.strip() == "true"
     sk = skin(card, slim); raw = tempfile.mktemp(".rgb"); step = .5 / float(g("slow", 1)); imgs = []
     def run(a, b, s):
-        r = subprocess.run(["java", "-Djava.awt.headless=true", "-Dwalk=" + g("walk", 0), *(["-Dmotion=" + g("motion", "")] if g("motion", "") else []), "-Dskin=" + sk, *(["-Dtree=" + HERE + "/blocks/"] if g("tree", "on" if move.startswith("wtree_the_tree") else "-") != "-" else []), "-Dlooks=" + LOOKS, "-Dpaint=" + os.environ.get("FILM_PAINT", ASSETS + "textures/particle").rstrip("/") + "/", "-cp", cl, "Film", card, g("solids", "-" if move.endswith("goes_home") else ASSETS + f"follower_fx/{move}.fx.gz"), move, raw, str(w), str(h), g("yaw", yaw), g("pitch", pitch), g("across", across), *g("c", c).split(","), g("orbit", 0 if png else 24), str(a), str(b), str(s), g("dummies", dum)], capture_output=True, text=True, cwd=ROOT)
+        r = subprocess.run(["java", "-Djava.awt.headless=true", "-Dwalk=" + g("walk", 0), *(["-Dmotion=" + g("motion", "")] if g("motion", "") else []), "-Dskin=" + sk, *(["-Dfoe=" + g("foe", "")] if g("foe", "") else []), *(["-Dtree=" + HERE + "/blocks/"] if g("tree", "on" if move.startswith("wtree_the_tree") else "-") != "-" else []), "-Dlooks=" + LOOKS, "-Dpaint=" + os.environ.get("FILM_PAINT", ASSETS + "textures/particle").rstrip("/") + "/", "-cp", cl, "Film", card, g("solids", "-" if move.endswith("goes_home") else ASSETS + f"follower_fx/{move}.fx.gz"), move, raw, str(w), str(h), g("yaw", yaw), g("pitch", pitch), g("across", across), *g("c", c).split(","), g("orbit", 0 if png else 24), str(a), str(b), str(s), g("dummies", dum)], capture_output=True, text=True, cwd=ROOT)
         if r.returncode: sys.exit(r.stderr[-3000:])
         return r.stdout.strip()
     if png:
