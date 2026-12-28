@@ -52,6 +52,7 @@ public final class RobeWorn extends HumanoidModel<LivingEntity> {
     @SuppressWarnings("unchecked")
     public void renderToBuffer(PoseStack pose, VertexConsumer none, int light, int overlay, int colour) {
         if (posed != null) ((HumanoidModel<LivingEntity>) posed).copyPropertiesTo(this);
+        rightLeg.visible = leftLeg.visible = true;                                     // the lower back of a long robe hangs from the legs, but belongs to the chest piece
         var buffers = Minecraft.getInstance().renderBuffers().bufferSource();
         super.renderToBuffer(pose, buffers.getBuffer(cloth), light, overlay, colour);
         if (shiny) super.renderToBuffer(pose, buffers.getBuffer(RenderType.armorEntityGlint()), light, overlay, colour);

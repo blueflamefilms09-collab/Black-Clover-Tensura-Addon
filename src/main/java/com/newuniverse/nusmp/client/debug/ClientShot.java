@@ -776,8 +776,8 @@ public final class ClientShot {
                 mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 2605; wait = 14;
             }
             case 2605 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 2606; wait = 6; }
-            case 2606 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_back"); if (ROBE_WORN[themeShot].equals("spade_war_coat")) { mc.options.keyUp.setDown(true); stage = 2608; } else if (++themeShot < ROBE_WORN.length) stage = 2604; else { mc.options.hideGui = false; mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(p)); stage = 2607; } wait = 14; }
-            case 2608 -> { shot(mc, "robe_p_spade_walks"); mc.options.keyUp.setDown(false); themeShot++; stage = 2604; wait = 10; }
+            case 2606 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_back"); if (List.of("spade_war_coat", "diamond_mage_coat", "julius_robe").contains(ROBE_WORN[themeShot])) { mc.options.keyUp.setDown(true); stage = 2608; } else if (++themeShot < ROBE_WORN.length) stage = 2604; else { mc.options.hideGui = false; mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(p)); stage = 2607; } wait = 14; }
+            case 2608 -> { shot(mc, "robe_p_" + ROBE_WORN[themeShot] + "_walks"); mc.options.keyUp.setDown(false); themeShot++; stage = 2604; wait = 10; }
             case 2607 -> { shot(mc, "robe_z_inventory"); stage = 99; wait = 10; }
             case 2700 -> {      // the players' own cloaks on stands, on the player with and without armour, and the Cloak Table (commit token [shot-cloaks])
                 closeScreen(mc); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70);

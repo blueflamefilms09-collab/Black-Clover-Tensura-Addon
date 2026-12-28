@@ -67,7 +67,7 @@ def main():
         for k, (suffix, bones) in enumerate(PIECES):
             i = sid + ENDS[k]; pic = f"{A}/textures/item/{i}.png"
             if name in OLD and not os.path.exists(f"{kept}/{i}.png"): shutil.copy(pic, kept)
-            (cloth_icon(a, (TROUSERS, BOOTS)[k - 2], TRIM[sid], WEAR.get(sid, "tb")) if k > 1 else icon(sid, bones + (("armorHoodDown",) if k == 1 else ()), src, png) if up or k or name in KINGDOM else badge(a, BADGE[sid])).save(pic, optimize=True)
+            (cloth_icon(a, (TROUSERS, BOOTS)[k - 2], TRIM[sid], WEAR.get(sid, "tb")) if k > 1 else icon(sid, bones + (("armorHoodDown", "armorRightTail", "armorLeftTail") if k == 1 else ()), src, png) if up or k or name in KINGDOM else badge(a, BADGE[sid])).save(pic, optimize=True)
             if name not in OLD:
                 write(f"{A}/models/item/{i}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": M + "item/" + i}})
                 lang["item." + M.replace(":", ".") + i] = label + ("" if k == 1 else (" Hood" if up else " Badge") if k == 0 else (" Trousers", " Boots")[k - 2])

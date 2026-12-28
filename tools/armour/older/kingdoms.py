@@ -10,7 +10,7 @@ def coat(a, m, edge, front, lining=None, hem=None, long=20, open_=3, inf=.5, sta
     k = open_ - 1; gap = "." * (8 - 2 * open_); f = m * k + edge + gap + edge + m * k
     body(a, *[f"{m*4}|{f}|{m*4}|{m*8}"] * 12, inf=inf, top=[m * 8] * 4); n = long; back = [m * 11] * (n - 1) + [edge * 11]
     if hem: back = back[:-1] + [hem]
-    a.box("armorBody", [-5.5, start - n, 2.9], [11, n, 1], {"back": back, "front": [(lining or m) * 11] * (n - 1) + [back[-1][::-1]], "right": [m] * (n - 1) + [edge], "left": [m] * (n - 1) + [edge]}, 0, [4, 0, 0], [0, start, 2.9], seed=4)
+    long_back(a, -5.5, start, 2.9, back, 4, [(lining or m) * 11] * (n - 1) + [back[-1][::-1]])
     flank(a, "armorRightLeg", [-5.5, 2.2, -2.4], [m * 5] * 9 + [edge * 5], (0, 0, -3), (-5, 12, 0)); plank(a, "armorRightLeg", [-4.9, 2.2, -3], [m + edge] * 9 + [edge * 2], (3, 0, 0), (-3.7, 12.2, -2.5), mirror=True)
 
 
