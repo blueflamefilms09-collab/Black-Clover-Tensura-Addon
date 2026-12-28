@@ -718,3 +718,11 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - ADMIN: `/anime_multiverse grimoire despair <player>`. Advancement `start/despair_leaf`. COST: one roll per player death.
 - KNOWN: dying on purpose can farm the roll (about 7 deaths on average).
 - NOT BUILT, waiting for the owner: summoning a devil with that devil's relic (guaranteed) or through a Dark/Shadow mage; the Infernal Contract's instant pact stays until then. Canon: a sacrifice and Forbidden Magic summon a devil; the Devil-Binding Ritual uses a relic linked to the devil (English wiki, Devil / Devil Host).
+
+## Slice 57: spell book and spell wheel (owner, typed 2026-12-28: "Book and wheel")
+- NEW: key G opens the spell book (16 spells a spread, click picks, right-click stars for the wheel); hold H for the wheel (8 starred spells). Both rebindable. The pick goes onto the ability slot holding the grimoire; the server checks it. Advancement `start/spell_pick`.
+- KEPT: the Tensura mode button works as before; costs and damage unchanged.
+- SETTINGS: SERVER `grimoire.spellPicker` (false = no picking from these screens); CLIENT `spell-picker-client.toml` (the stars). ADMIN: `/anime_multiverse grimoire pick <player> <page>`; self-test `grimoire.pick`.
+- COST: one small packet per pick (at most one per 4 ticks a player); screens draw only while open.
+- REPLACED (scales): the weight is straight-sided instead of bell-shaped; a volley throws one weight a shot instead of drawing a balance each; the cast balance is smaller and to the side; the burst's middle weight is under half the size.
+- NOT DONE: with grimoires bound to two slots the first one is used.
