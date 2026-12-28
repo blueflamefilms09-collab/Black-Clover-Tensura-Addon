@@ -1,5 +1,20 @@
 # Changelog
 
+## 7.81.0: seventeen custom Djinns, the sword bond, staffs in your own view
+
+### Djinns
+- **NEW:** the 17 custom Djinns have armours built of blocks, weapons made in Blender, a fist that closes round the grip in your own view, and a summoning move each for Half and Full Equip.
+- **REPLACED (these 17, light form):** the shared flare and ring on equipping and the sparks over the chest. The older armours (`djinnBlockyArmour`) and weapons (Classic Looks) stay.
+- **FIXED (all 36):** the skin's outer layer no longer shows through a Full Equip.
+
+### Black Cat
+- **NEW:** the sword bond can be seen: light and lightning climb the blade when the sword is taken, a double of light waits for the next blow (Twin Cast), the sword's plates close round her (Sword Armour), thunder and a black moon follow the awakened blade. `visual.flowingMagic` off draws nothing, as before. No rule or number changed.
+- Admins: `/blackcat bond <player> take|twin|cross|armour|blow|moon|blade` shows one picture.
+
+### Relics
+- **CHANGED:** staffs are held further in, so their heads stay on screen in your own view.
+- **REPLACED:** the icon of the Staff of the Magi.
+
 ## 7.80.0: thirty outfit armours, a face for every dungeon theme, five painter spells
 
 ### Armour
