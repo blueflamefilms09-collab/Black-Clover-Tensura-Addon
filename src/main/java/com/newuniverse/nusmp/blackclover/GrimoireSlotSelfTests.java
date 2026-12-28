@@ -37,7 +37,13 @@ public final class GrimoireSlotSelfTests {
         var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
         try {
             if (!GrimoireAcceptance.grantExactChecked(p, Kingdom.CLOVER.coverFor(3), MagicType.EYEBALL, null)) return Result.fail("a new player was refused a grimoire");
-            return GrimoirePages.grimoireOf(p).isPresent() ? Result.ok("a new player with 1 magicule got Eyeball Magic, RPG System " + (net.neoforged.fml.ModList.get().isLoaded("tensurarpg") ? "installed" : "not installed")) : Result.fail("granted, but the skill is not held");
+            if (GrimoirePages.grimoireOf(p).isEmpty()) return Result.fail("granted, but the skill is not held");
+            for (var id : java.util.List.of(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tensura", "coercion"), net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "creator_of_avatars"))) {
+                var sk = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry().get(id);
+                if (sk == null || !skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(sk)) || skills.getSkill(id).isEmpty()) return Result.fail("this mod could not give " + id);
+                skills.forgetSkill(id);
+            }
+            return Result.ok("a new player with 1 magicule got Eyeball Magic, Coercion and Creator of Avatars, RPG System " + (net.neoforged.fml.ModList.get().isLoaded("tensurarpg") ? "installed" : "not installed"));
         } finally {
             for (var id : com.newuniverse.nusmp.skill.NUSkills.allGrimoireSkillIds()) skills.forgetSkill(id);
             p.getInventory().clearContent();
