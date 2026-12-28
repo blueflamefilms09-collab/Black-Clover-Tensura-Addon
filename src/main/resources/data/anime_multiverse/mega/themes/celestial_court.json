@@ -34,5 +34,28 @@
   "ambient": "minecraft:enchant",
   "light": 2,
   "sound": {"id": "minecraft:block.beacon.ambient", "volume": 0.3, "pitch": 1.0, "every": 9},
-  "danger": 0.9
+  "danger": 0.9,
+  "dress": {
+    "families": {"brick": "minecraft:quartz_bricks", "tile": "minecraft:light_blue_concrete", "polished": "minecraft:dark_prismarine"},
+    "cloth": "cyan",
+    "glass": "cyan",
+    "lamp": "minecraft:ochre_froglight",
+    "vein": ["minecraft:light_blue_terracotta", 0.0],
+    "ground": ["minecraft:cyan_terracotta", 0.0],
+    "heap": ["minecraft:quartz_block", "minecraft:quartz_block", 0.1],
+    "hang": ["minecraft:light_blue_stained_glass", "minecraft:ochre_froglight", 6, 0.06],
+    "mist": "#7CC0C8",
+    "crest": {"body": "minecraft:yellow_concrete", "glow": "minecraft:ochre_froglight", "rows": [
+      "....#####....",
+      "..####.......",
+      ".####......o.",
+      "####.........",
+      "####...o.....",
+      "####.........",
+      ".####........",
+      ".#####....##.",
+      "..#########..",
+      "....#####...."
+    ]}
+  }
 }

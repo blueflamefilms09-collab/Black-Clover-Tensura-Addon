@@ -38,5 +38,27 @@
   "ambient": "minecraft:smoke",
   "light": 1,
   "sound": {"id": "minecraft:block.amethyst_block.chime", "volume": 0.3, "pitch": 1.4, "every": 9},
-  "danger": 0.95
+  "danger": 0.95,
+  "dress": {
+    "families": {},
+    "cloth": "red",
+    "glass": "red",
+    "lamp": "minecraft:ochre_froglight",
+    "vein": ["minecraft:red_terracotta", 0.24],
+    "ground": ["minecraft:moss_block", 0.1],
+    "heap": ["minecraft:stripped_bamboo_block", "minecraft:moss_block", 0.16],
+    "hang": ["minecraft:chain", "minecraft:lantern", 6, 0.08],
+    "mist": "#7A4A20",
+    "crest": {"body": "minecraft:red_concrete", "glow": "minecraft:ochre_froglight", "rows": [
+      "......#......",
+      ".....###.....",
+      "..#..###..#..",
+      "..##.###.##..",
+      "#.###.#.###.#",
+      "##.###o###.##",
+      ".##.#ooo#.##.",
+      "..####o####..",
+      "....#####...."
+    ]}
+  }
 }

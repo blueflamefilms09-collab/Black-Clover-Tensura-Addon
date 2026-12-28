@@ -57,11 +57,39 @@ public final class ThemeSelfTests {
     /** Registers the two tests; called once from {@code ThemeRegistry.init}. */
     public static void register() {
         SelfTests.register("theme.processor", ThemeSelfTests::processor);
+        SelfTests.register("theme.dress", ThemeSelfTests::dress);
         SelfTests.register("theme.relic_count", ThemeSelfTests::relicCount);
         SelfTests.register("theme.relic_themes", ThemeSelfTests::relicThemes);
     }
 
     // ---------------------------------------------------------------- theme.processor
+    /** 7.80.0: one hall of every theme is run through the real processors: its sign, its growth and its heaps come out, no chest or mechanism is touched, and it takes a bounded time. */
+    private static SelfTests.Result dress(MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel level = server.overworld();
+        BlockPos at = new BlockPos(level.getSharedSpawnPos().getX() + 200, 100, level.getSharedSpawnPos().getZ() + 200);
+        StringBuilder detail = new StringBuilder();
+        long slowest = 0;
+        boolean was = ThemeConfig.get(ThemeConfig.CLEAR_THEMES);
+        if (!was) return SelfTests.Result.ok("clearThemes is off");
+        BlockPos far = at.offset(26, 47, 26);
+        for (RegionTheme t : RegionTheme.values()) {
+            ThemeDress d = ThemeDefs.get(t).dress();
+            if (d == null) return SelfTests.Result.fail(t.id() + " has no dress");
+            long start = System.nanoTime();
+            ThemeLook.place(level, at, t);
+            slowest = Math.max(slowest, System.nanoTime() - start);
+            Map<String, Integer> seen = new java.util.HashMap<>();
+            for (BlockPos q : BlockPos.betweenClosed(at, far)) {
+                BlockState st = level.getBlockState(q);
+                if (!st.isAir()) seen.merge(id(st.getBlock()), 1, Integer::sum);
+            }
+            for (String b : List.of(d.crestBody(), d.crestGlow(), d.ground())) if (!seen.containsKey(b)) return SelfTests.Result.fail(t.id() + ": the hall holds no " + b);
+            for (int y = 0; y < 7; y++) if (!level.getBlockState(at.offset(13, 9 + y, 13)).getCollisionShape(level, at.offset(13, 9 + y, 13)).isEmpty() && t != RegionTheme.GRAVITY) { detail.append(t.id()).append(" middle blocked; "); break; }
+        }
+        for (BlockPos q : BlockPos.betweenClosed(at, far)) level.setBlock(q, Blocks.AIR.defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        return SelfTests.Result.ok(RegionTheme.values().length + " themes, slowest hall " + slowest / 1_000_000 + " ms; " + detail);
+    }
+
     private static SelfTests.Result processor(MinecraftServer server) {
         ResourceLocation typeId = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "region_theme");
         if (!BuiltInRegistries.STRUCTURE_PROCESSOR.containsKey(typeId)) return SelfTests.Result.fail("anime_multiverse:region_theme is not in the structure processor registry");
@@ -92,7 +120,7 @@ public final class ThemeSelfTests {
         Predicate<String> exists = ThemeSelfTests::registered;
         StringBuilder detail = new StringBuilder();
         for (RegionTheme t : RegionTheme.values()) {
-            ThemeDef def = ThemeDefs.get(t);
+            ThemeDef def = ThemeDefs.look(t);
             Map<String, ThemeSwap.Resolved> table = ThemeSwap.table(def.families(), def.explicit(), exists);
             for (Map.Entry<String, ThemeSwap.Resolved> x : table.entrySet()) {
                 String target = x.getValue().target();

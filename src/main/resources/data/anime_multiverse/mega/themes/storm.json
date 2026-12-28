@@ -26,5 +26,29 @@
   "ambient": "minecraft:electric_spark",
   "light": 0,
   "sound": {"id": "minecraft:entity.lightning_bolt.thunder", "volume": 0.25, "pitch": 0.9, "every": 9},
-  "danger": 1.1
+  "danger": 1.1,
+  "dress": {
+    "families": {},
+    "cloth": "cyan",
+    "glass": "cyan",
+    "lamp": "minecraft:sea_lantern",
+    "vein": ["minecraft:waxed_oxidized_copper", 0.36],
+    "ground": ["minecraft:waxed_weathered_copper", 0.2],
+    "heap": ["minecraft:waxed_oxidized_copper", "minecraft:tuff", 0.18],
+    "hang": ["minecraft:chain", "minecraft:sea_lantern", 7, 0.05],
+    "mist": "#2F4A56",
+    "crest": {"body": "minecraft:yellow_concrete", "glow": "minecraft:ochre_froglight", "rows": [
+      "......#####..",
+      ".....#####...",
+      "....#####....",
+      "...####......",
+      "..#########..",
+      ".....oo##....",
+      "....ooo#.....",
+      "....oo#......",
+      "...##........",
+      "..##.........",
+      "..#.........."
+    ]}
+  }
 }

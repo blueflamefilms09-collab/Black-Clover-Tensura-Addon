@@ -47,5 +47,29 @@
     "pitch": 0.6,
     "every": 5
   },
-  "danger": 1.15
+  "danger": 1.15,
+  "dress": {
+    "families": {},
+    "cloth": "cyan",
+    "glass": "cyan",
+    "lamp": "minecraft:sea_lantern",
+    "vein": ["minecraft:moss_block", 0.34],
+    "ground": ["minecraft:moss_block", 0.22],
+    "heap": ["minecraft:mossy_cobblestone", "minecraft:moss_block", 0.26],
+    "hang": ["minecraft:dried_kelp_block", "minecraft:dried_kelp_block", 9, 0.09],
+    "mist": "#103A40",
+    "crest": {"body": "minecraft:light_gray_concrete", "glow": "minecraft:sea_lantern", "rows": [
+      "......o......",
+      ".....o.o.....",
+      "......#......",
+      "...#######...",
+      "......#......",
+      "......#......",
+      "#.....#.....#",
+      "##....#....##",
+      ".##...#...##.",
+      "..#########..",
+      "....#####...."
+    ]}
+  }
 }

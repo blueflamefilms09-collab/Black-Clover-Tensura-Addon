@@ -32,6 +32,7 @@ public final class ThemeDefs implements ResourceManagerReloadListener {
     private static volatile Map<String, ThemeDef> DEFS = Map.of("gravity", ThemeDef.gravity());
     /** The baseline-looking definitions handed out for themes without a file: ONE instance per theme, because the block tables are cached by identity of the definition. */
     private static final Map<String, ThemeDef> PLAIN = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Map<String, ThemeDef> DRESSED = new java.util.concurrent.ConcurrentHashMap<>();
     private static final ThemeDef BASELINE = ThemeDef.gravity();
 
     /** The definition of a theme: its file, or a plain baseline-looking one when it has none. Never null, and the same object every time for the same loaded set. */
@@ -39,6 +40,12 @@ public final class ThemeDefs implements ResourceManagerReloadListener {
         if (theme == null) return BASELINE;
         ThemeDef d = DEFS.get(theme.id());
         return d != null ? d : PLAIN.computeIfAbsent(theme.id(), ThemeDef::plain);
+    }
+
+    /** 7.80.0: how the theme is built now: {@link #get} in its dress, or plain when {@code clearThemes} is off or the theme has none. The same object every time for the same loaded set. */
+    static ThemeDef look(RegionTheme theme) {
+        ThemeDef d = get(theme);
+        return d.dress() == null || theme == RegionTheme.GRAVITY || !ThemeConfig.get(ThemeConfig.CLEAR_THEMES) ? d : DRESSED.computeIfAbsent(d.id(), k -> d.dress().over(d));
     }
 
     /** The definition with this id (any case), or null. */
@@ -53,6 +60,7 @@ public final class ThemeDefs implements ResourceManagerReloadListener {
         m.putIfAbsent("gravity", ThemeDef.gravity());
         DEFS = Collections.unmodifiableMap(m);
         PLAIN.clear();
+        DRESSED.clear();
         ThemeTables.clear();
     }
 

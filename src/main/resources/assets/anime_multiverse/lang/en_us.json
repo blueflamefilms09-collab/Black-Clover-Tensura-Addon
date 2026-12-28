@@ -25130,5 +25130,7 @@
   "advancement.anime_multiverse.skills.class_outfit_artificer.title": "Dressed: Artificer",
   "advancement.anime_multiverse.skills.class_outfit_artificer.desc": "\"Do not touch that. Or that. That is fine.\" Gather all four pieces of the Artificer outfit.",
   "advancement.anime_multiverse.skills.outfit_armour.title": "Off the Rack",
-  "advancement.anime_multiverse.skills.outfit_armour.desc": "\"You drew it. Now you may wear it.\" Make the chest piece of any avatar outfit."
+  "advancement.anime_multiverse.skills.outfit_armour.desc": "\"You drew it. Now you may wear it.\" Make the chest piece of any avatar outfit.",
+  "message.anime_multiverse.mega.look.unknown": "There is no dungeon theme called %s.",
+  "message.anime_multiverse.mega.look.done": "A hall of the theme %s stands here now."
 }

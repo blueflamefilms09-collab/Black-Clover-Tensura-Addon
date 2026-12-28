@@ -15,7 +15,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class ThemeConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue CRUCIBLE_ENABLED, AMBIENT_ENABLED, SHOW_ROADS, RELIC_HALL, HALL_GUESTS;
+    public static final ModConfigSpec.BooleanValue CRUCIBLE_ENABLED, AMBIENT_ENABLED, CLEAR_THEMES, SHOW_ROADS, RELIC_HALL, HALL_GUESTS;
     public static final ModConfigSpec.IntValue OFFER_COUNT, FLOOD_SECONDS, SPIRIT_MINUTES, COLLAPSE_SECONDS;
     public static final ModConfigSpec.ConfigValue<String> MIN_GRADE;
     public static final ModConfigSpec.DoubleValue FLOOD_AMPLIFIER_PER_THREAT, COLLAPSE_DAMAGE, COLLAPSE_DAMAGE_PER_THREAT, SPIRIT_HEALTH_PER_THREAT, SPIRIT_DAMAGE_PER_THREAT;
@@ -57,6 +57,9 @@ public final class ThemeConfig {
                 .defineInRange("spiritDamagePerThreat", 0.08, 0.0, 2.0);
         AMBIENT_ENABLED = b.comment("A few ambient particles of the sector's theme around the players inside it (every two seconds, a handful per player).")
                 .define("ambientEnabled", true);
+        CLEAR_THEMES = b.comment("7.80.0: every dungeon theme is known at first sight: its own stone, cloth and lamp colours, growth on walls and floor, things hanging from the roof, a big sign on the walls, coloured mist.",
+                        "false = new rooms are built as before (only the stone changes). Rooms that are already built stay as they are either way.")
+                .define("clearThemes", true);
         b.pop();
         SPEC = b.build();
     }

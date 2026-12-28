@@ -26,5 +26,29 @@
   "ambient": "minecraft:portal",
   "light": 0,
   "sound": {"id": "minecraft:block.portal.ambient", "volume": 0.35, "pitch": 0.9, "every": 7},
-  "danger": 1
+  "danger": 1,
+  "dress": {
+    "families": {},
+    "cloth": "magenta",
+    "glass": "magenta",
+    "lamp": "minecraft:pearlescent_froglight",
+    "vein": ["minecraft:obsidian", 0.22],
+    "ground": ["minecraft:black_concrete", 0.18],
+    "heap": ["minecraft:end_stone", "minecraft:purpur_block", 0.22],
+    "hang": ["minecraft:purple_stained_glass", "minecraft:pearlescent_froglight", 7, 0.05],
+    "mist": "#3A1450",
+    "crest": {"body": "minecraft:magenta_concrete", "glow": "minecraft:pearlescent_froglight", "rows": [
+      "....#####....",
+      "..##.....##..",
+      ".#..#####..#.",
+      ".#.#.....#.#.",
+      "#..#.ooo.#..#",
+      "#..#.o.o.#..#",
+      "#..#.oo..#..#",
+      ".#.#....##.#.",
+      ".#..###.#..#.",
+      "..##...##.#..",
+      "....###..#..."
+    ]}
+  }
 }

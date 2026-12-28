@@ -31,5 +31,28 @@
   "ambient": "minecraft:sculk_soul",
   "light": -2,
   "sound": {"id": "minecraft:ambient.soul_sand_valley.mood", "volume": 0.55, "pitch": 1, "every": 5},
-  "danger": 1.15
+  "danger": 1.15,
+  "dress": {
+    "families": {},
+    "cloth": "black",
+    "glass": "gray",
+    "lamp": "minecraft:sea_lantern",
+    "vein": ["minecraft:black_concrete", 0.46],
+    "ground": ["minecraft:black_wool", 0.24],
+    "heap": ["minecraft:obsidian", "minecraft:black_wool", 0.2],
+    "hang": ["minecraft:black_wool", "minecraft:black_wool", 8, 0.1],
+    "mist": "#101224",
+    "crest": {"body": "minecraft:gray_concrete", "glow": "minecraft:sea_lantern", "rows": [
+      "##.........##",
+      "####.....####",
+      "#############",
+      "#oo#######oo#",
+      "##ooo###ooo##",
+      ".####.#.####.",
+      "..#########..",
+      "...##...##...",
+      "....#####....",
+      ".....###....."
+    ]}
+  }
 }

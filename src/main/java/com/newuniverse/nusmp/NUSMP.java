@@ -287,6 +287,8 @@ public class NUSMP {
             com.newuniverse.nusmp.client.soul.PaladinClient.register(modEventBus);
             modEventBus.addListener(com.newuniverse.nusmp.client.corpse.CorpseClient::register);
             modEventBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, com.newuniverse.nusmp.client.corpse.CorpseClient::registerLooks);     // after the dungeon player-model kit: the new looks of Jimmy, Alfredo and Carl win
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.mega.ThemeMistClient.SPEC, "anime_multiverse/dungeon-mist-client.toml");   // dungeonThemeMist
+            com.newuniverse.nusmp.client.mega.ThemeMistClient.init(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.OrderLookConfig.SPEC, "anime_multiverse/neworder-client.toml");   // newOrder.swordSize
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.saiyan.SaiyanHudConfig.SPEC, "anime_multiverse/saiyan-hud-client.toml");   // saiyanHud.alwaysShow
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.corpse.CorpseClientConfig.SPEC, "anime_multiverse/corpse-client.toml");   // corpse.classicLooks

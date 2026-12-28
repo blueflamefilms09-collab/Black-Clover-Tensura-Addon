@@ -33,5 +33,28 @@
   "ambient": "minecraft:end_rod",
   "light": 2,
   "sound": {"id": "minecraft:block.amethyst_block.resonate", "volume": 0.4, "pitch": 1, "every": 6},
-  "danger": 0.95
+  "danger": 0.95,
+  "dress": {
+    "families": {"brick": "minecraft:blue_concrete", "tile": "minecraft:polished_diorite", "polished": "minecraft:quartz_block", "wood": "minecraft:birch_planks"},
+    "cloth": "blue",
+    "glass": "blue",
+    "lamp": "minecraft:ochre_froglight",
+    "vein": ["minecraft:black_concrete", 0.26],
+    "ground": ["minecraft:black_concrete", 0.2],
+    "heap": ["minecraft:white_concrete", "minecraft:quartz_block", 0.1],
+    "hang": ["minecraft:chain", "minecraft:ochre_froglight", 9, 0.07],
+    "mist": "#1A2358",
+    "crest": {"body": "minecraft:yellow_concrete", "glow": "minecraft:ochre_froglight", "rows": [
+      "......#......",
+      "......#......",
+      ".....###.....",
+      "#...##o##...#",
+      ".####ooo####.",
+      "...##ooo##...",
+      "....##o##....",
+      "...###.###...",
+      "..##.....##..",
+      ".#.........#."
+    ]}
+  }
 }

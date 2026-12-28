@@ -28,5 +28,29 @@
   "ambient": "minecraft:snowflake",
   "light": 1,
   "sound": {"id": "minecraft:block.amethyst_block.chime", "volume": 0.45, "pitch": 0.6, "every": 6},
-  "danger": 1
+  "danger": 1,
+  "dress": {
+    "families": {"brick": "minecraft:light_blue_concrete", "cracked_brick": "minecraft:snow_block"},
+    "cloth": "light_blue",
+    "glass": "light_blue",
+    "lamp": "minecraft:sea_lantern",
+    "vein": ["minecraft:packed_ice", 0.52],
+    "ground": ["minecraft:snow_block", 0.3],
+    "heap": ["minecraft:snow_block", "minecraft:snow_block", 0.4],
+    "hang": ["minecraft:packed_ice", "minecraft:blue_ice", 8, 0.1],
+    "mist": "#8FB8D0",
+    "crest": {"body": "minecraft:blue_ice", "glow": "minecraft:sea_lantern", "rows": [
+      "#.....#.....#",
+      ".#..#.#.#..#.",
+      "..#..###..#..",
+      ".#.#..#..#.#.",
+      "....#.#.#....",
+      "######o######",
+      "....#.#.#....",
+      ".#.#..#..#.#.",
+      "..#..###..#..",
+      ".#..#.#.#..#.",
+      "#.....#.....#"
+    ]}
+  }
 }
