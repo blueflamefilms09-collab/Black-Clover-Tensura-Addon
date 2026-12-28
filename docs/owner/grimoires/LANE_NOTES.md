@@ -796,3 +796,9 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - Cost: no new packet unless a line asks for one (`+`), at most 2600 faces for one effect (`MagicArtsTest`).
 - Drafts for the owner: `docs/owner/grimoires/drafts/magic_art/`. Tool: `tools/magic_art/`.
 - Admin: `/anime_multiverse grimoire show <player> <magic> <page>`.
+
+### Found while drawing, to fix when the drawings go in (not fixed yet)
+- `BarrierArts.dome`: Voodoo Kingdom's weapon rain uses `if (skip(t) || hit++ >= 3) break;`, so one creative or dead player inside ends the rain for everybody after them. Skipped ones should be passed over (`continue`).
+- `BarrierArts.lock` (Spatial Lock): bosses are slowed for 1 second, the page text says 2 seconds. Text or number: ask the owner (balance).
+- Cotton: the hits of Sleeping Sheep Strike and Sheep Bondage are drawn where the caster aims, not on the foe.
+- Every folder in `drafts/magic_art` lists more of these under "needs code" in its `wiring.md`.
