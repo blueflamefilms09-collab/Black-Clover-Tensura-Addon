@@ -304,13 +304,13 @@ def celestial_support():
     """247. A small speckled-stone kite with a blue rim between two great feathered wings, two pale feathers crossed on its face."""
     S1, B, G, P_, W_ = "AEB2C0", "2A58C0", "E0BE5A", "BFE4FF", "F6F1DC"
     s = Sh(247, [(0, 1), (16, 14), (40, 26), (66, 30), (90, 31), (96, 28)], lambda x, y: ("AEB2C0", "A2A6B6", "BABECA")[(int(x // 5) * 5 + int(y // 6) * 3) % 3], B, bulge=5, edge=3)
-    for sx in (-1, 1):
-        arm = [(sx * 26, 64), (sx * 40, 80), (sx * 52, 90), (sx * 64, 96)]
-        for k, (a, b) in enumerate(zip(arm, arm[1:])): s.w.rod(V3(a[0], a[1], -5), V3(b[0], b[1], -5), 4.4 - k, 3.4 - k, G, "steel", "wing", 7)
-        for k in range(8):                                                   # long flight feathers, fanning down
-            t = k / 7; o = (sx * (30 + 33 * t), 68 + 27 * t ** .7); ang = sx * (158 - 82 * t)
-            s.w.quill(o, ang, 22 + 13 * math.sin(math.pi * (.25 + .7 * t)), 5.6, W_ if k % 2 else "E4DCC0", "FFF6C8", 1.2, -5.4 - .25 * k, "wing")
-        for k in range(5): t = k / 4; s.w.quill((sx * (32 + 28 * t), 72 + 22 * t ** .7), sx * (150 - 70 * t), 14, 4.6, "FFFFFF", "FFF8D0", 1.2, -3.4, "wing")
+    for sx in (-1, 1):                                                          # wings held close (owner: "Narrow the wings"): wide ones made the whole shield shrink to fit
+        arm = [(sx * 25, 66), (sx * 31, 82), (sx * 35, 96), (sx * 37, 108)]
+        for k, (a, b) in enumerate(zip(arm, arm[1:])): s.w.rod(V3(a[0], a[1], -5), V3(b[0], b[1], -5), 4 - k, 3 - k * .9, G, "steel", "wing", 7)
+        for k in range(8):                                                   # long flight feathers, hanging down
+            t = k / 7; o = (sx * (26 + 11 * t), 68 + 39 * t ** .8); ang = sx * (176 - 34 * t)
+            s.w.quill(o, ang, 18 + 10 * math.sin(math.pi * (.25 + .7 * t)), 5.2, W_ if k % 2 else "E4DCC0", "FFF6C8", 1.2, -5.4 - .25 * k, "wing")
+        for k in range(5): t = k / 4; s.w.quill((sx * (27 + 9 * t), 72 + 34 * t ** .8), sx * (170 - 36 * t), 11, 4.2, "FFFFFF", "FFF8D0", 1.2, -3.4, "wing")
         s.w.quill((sx * 1.5, 24), sx * 25, 50, 6.4, P_, "FFFFFF", 1.2, s.z(8) + 3.4, "relief")
         s.line([(sx * 1.5, 24), (sx * 21, 68)], .8, B, up=4.6)
     s.boss(0, 32, 7, G, "E8F8FF", 220)
