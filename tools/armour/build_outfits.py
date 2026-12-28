@@ -87,7 +87,7 @@ if __name__ == "__main__":
         lang[f"item.anime_multiverse.{sid}.desc"] = about
         lang["tooltip.anime_multiverse.class_armour." + sid] = WORDS[bonus] if bonus in WORDS else oldwords["tooltip.anime_multiverse.class_armour." + old[bonus][0]]
         lang[f"advancement.anime_multiverse.skills.class_{sid}.title"] = "Dressed: " + name.title(); lang[f"advancement.anime_multiverse.skills.class_{sid}.desc"] = f'"{said}" Gather all four pieces of the {name} outfit.'
-        t = open(f"{DATA}/anime_multiverse/advancement/skills/class_dawnward.json", encoding="utf8").read().replace("skills/class_armour", "skills/outfit_armour").replace("dawnward", sid)
+        t = open(f"{DATA}/anime_multiverse/advancement/skills/class_dawnward.json", encoding="utf8").read().replace("skills/class_armour", "skills/" + ("outfit_armour" if len(java) < 6 else "class_" + re.match(r'new Set\("(\w+)"', java[-6])[1])).replace("dawnward", sid)
         open(f"{DATA}/anime_multiverse/advancement/skills/class_{sid}.json", "w", encoding="utf8").write(t)
         java.append(f'new Set("{sid}", {stats}, Bonus.{bonus})')
         engr.append(f'Map.entry("{sid}", ' + (re.search(r'Map\.entry\("%s", (List\.of\(.*?\)\))\)' % old[bonus][0], engraved)[1] if gravings is None else "List.of(" + ", ".join(f'e("{a}", {n})' for a, n in gravings) + ")") + ")")

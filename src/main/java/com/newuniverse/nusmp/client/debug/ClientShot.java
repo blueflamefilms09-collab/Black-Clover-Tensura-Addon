@@ -661,7 +661,8 @@ public final class ClientShot {
                 onServer(mc, p, sp -> { sp.getAbilities().flying = true; sp.onUpdateAbilities(); });
                 themeShot = 0; stage = 2301; wait = 100;
             }
-            case 2301 -> { towerCmd(mc, p, "tp @s " + (4000.5 + themeShot * 64) + " 40 4000.5 180 -14"); stage = 2302; wait = 60; }
+            case 2301 -> { towerCmd(mc, p, "tp @s " + (4000.5 + themeShot * 64) + " 40 4000.5 180 -14"); stage = 2304; wait = 40; }
+            case 2304 -> { String at = (4000 + themeShot * 64) + " 39 4000"; towerCmd(mc, p, "setblock " + at + " minecraft:barrier", "tp @s " + (4000.5 + themeShot * 64) + " 40 4000.5 180 -14"); stage = 2302; wait = 20; }      // something to stand on until the hall stands
             case 2302 -> { towerCmd(mc, p, "multiverse mega look " + com.newuniverse.nusmp.labyrinth.mega.RegionTheme.values()[themeShot].id(), "tp @s " + (4000.5 + themeShot * 64) + " 44 4010.5 180 -14"); stage = 2303; wait = 120; }
             case 2303 -> {
                 shot(mc, "theme_" + String.format(java.util.Locale.ROOT, "%02d_", themeShot) + com.newuniverse.nusmp.labyrinth.mega.RegionTheme.values()[themeShot].id());

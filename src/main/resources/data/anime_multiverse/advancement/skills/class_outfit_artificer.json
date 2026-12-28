@@ -1,5 +1,5 @@
 {
-  "parent": "anime_multiverse:skills/outfit_armour",
+  "parent": "anime_multiverse:skills/class_outfit_hex_sorcerer",
   "display": {
     "icon": {
       "id": "anime_multiverse:outfit_artificer"

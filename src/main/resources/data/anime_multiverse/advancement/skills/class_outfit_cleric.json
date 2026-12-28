@@ -1,5 +1,5 @@
 {
-  "parent": "anime_multiverse:skills/outfit_armour",
+  "parent": "anime_multiverse:skills/class_outfit_rune_sorcerer",
   "display": {
     "icon": {
       "id": "anime_multiverse:outfit_cleric"

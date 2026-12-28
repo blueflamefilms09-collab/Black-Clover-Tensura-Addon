@@ -933,8 +933,8 @@ _outfit = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file
 _outfits = [k.split(".")[2] for k in _outfit if k.startswith("item.") and k.endswith("_hood")]; _outfits = [k[:-5] for k in _outfits]
 _word = lambda name, end: _outfit["advancement.anime_multiverse.skills." + name + "." + end]
 add(sk + "outfit_armour", sk + "class_armour", _word("outfit_armour", "title"), _word("outfit_armour", "desc"), "anime_multiverse:outfit_wizard", have(*["anime_multiverse:" + c for c in _outfits], mode="any"), xp=15)
-for sid in _outfits:
-    add(sk + "class_" + sid, sk + "outfit_armour", _word("class_" + sid, "title"), _word("class_" + sid, "desc"), "anime_multiverse:" + sid,
+for _n, sid in enumerate(_outfits):                                            # six chains of five: one column of thirty is too tall for the tab
+    add(sk + "class_" + sid, sk + ("outfit_armour" if _n < 6 else "class_" + _outfits[_n - 6]), _word("class_" + sid, "title"), _word("class_" + sid, "desc"), "anime_multiverse:" + sid,
         have(*["anime_multiverse:" + sid + sfx for sfx in ("_hood", "", "_leggings", "_boots")]), frame="goal", xp=40)
 
 import spec_arc  # noqa: E402,F401  1.61.0: the characters of the arcs (tools/quests/arc_roster.txt)

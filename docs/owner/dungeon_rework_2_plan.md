@@ -93,7 +93,8 @@ The dragon stays in every one of them. Only what he offers changes how it is dra
 
 Status 7.69.0: ideas 1 (room goals) and 2 (a rule every ten floors) are built. Next: 3 (pictures first), 4, 5 (picture first), and followers through locks and stairs.
 
-## Clearer themes (idea 4, started 2026-12-28, pictures shown, waits for the owner's yes)
+## Clearer themes (idea 4, owner: "Build both", built in 7.80.0; see `docs/labyrinth/mega_theme.md`, section 16)
+All 27: `docs/previews/dungeon_themes/all_27.jpg`.
 Pictures: `docs/previews/dungeon_themes/group1.jpg`, drawn by `tools/labyrinth/theme_dress.py` (not the game). Found: every theme shares the red carpet and the lamps, only the stone changes; about 8 of 27 are near black, 5 near white.
 Per theme, over the rooms that exist: own stone, carpet, glass and big lamps; growth in the walls; floor patches; heaps along the walls; things hanging from the roof; a wall crest (56 of the 115 room types have a wall for it); coloured mist.
 Build: `RegionThemeProcessor.finalizeProcessing`, once when a room is placed, nothing every tick; the mist is client-only and needs the theme sent when a player changes sector. Never touches chests, mechanisms or markers, 5 blocks round a door or the 7-high lanes; the light never goes down. Setting for the old look; floors already built stay as they are.
