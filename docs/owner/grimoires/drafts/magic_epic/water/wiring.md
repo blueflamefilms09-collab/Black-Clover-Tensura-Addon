@@ -9,3 +9,10 @@ Figures made in Blender (models.py): water_dragon 467 faces, water_fin 22, water
 - valkyrie_dress: the present Valkyrie form layer must be off while this one is drawn, or both show.
 - roar: the server still spawns the `WaterProps.dragon` entity; do not spawn it while this drawing is on.
 - camera shake and colour change are done by the film, not by these drawings.
+
+## Second round (dome, new dragon)
+- `HqWater` now calls `Dome.glass` (work/epic_ref/Dome.java): that class must go into the mod with it.
+- The kit sheet has a new card: the whirlpool, 150x150 at 352,344. `water_fin` is no longer drawn (kept in models.py).
+- Nest: ball middle at 0.42 r, so it stands on the ground at 0.91 r while the server counts to r. The dragon swims at 1.27 r, outside the zone.
+- The thing that flies into a whirlpool in the film is film only; the server just makes it vanish.
+- Film only, not for the mod: WaterFilm, WaterStage, WaterTurn, turn.sh.
