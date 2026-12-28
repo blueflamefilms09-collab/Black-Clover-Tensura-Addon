@@ -257,17 +257,18 @@
 - `claude/new-session-hn036o` merged in. `STAFF_MOVE` is appended after `CAT_SWORD_BOND`; the staff screenshot scene now uses stages 2500-2506 (the picker scene has 2100).
 - All tests passed on the merged tree before this commit.
 
-### Greed staff, monster shape (preview only, waiting for the owner's pick)
+### Greed staff, monster shape (preview; the owner picked C)
 
 - Sheet: `docs/owner/art/relics_greed_monster/three_shapes.jpg` (today, A open mouth, B many eyes, C demon hand). Recipe: `tools/weaponkit/greed_monster.py`.
 - Owner: likes C and A; the blue flame shapes looked wrong, so they are gone (the white fire is to be a game effect).
 - Second sheet `three_shapes_2.jpg`: today, A, C, D (the hand inside the jaws). Quads: A 1044, C 1438, D 1390 (limit 1500).
 - Nothing is in the mod. Built by the weaponkit script, not modelled in Blender.
 - If picked: a second mesh shown while Twilight Healing is cast, then back to today's staff.
-- Owner then asked for the whole staff to be remade (eyes one included): `whole_staffs.jpg` = today, A serpent mouth, B many eyes, C demon arm, new butt to tip. Quads 1279 / 1421 / 1392. Waiting for the pick.
+- Owner then asked for the whole staff to be remade (eyes one included): `whole_staffs.jpg` = today, A serpent mouth, B many eyes, C demon arm, new butt to tip. Quads 1279 / 1421 / 1392.
 
 ### Demon arm built in (owner picked C)
 
 - NEW: mesh and skins `black_sword_greed_staff_monster` (made by `tools/weaponkit/greed_monster.py --install`, not modelled in Blender), drawn for 3 s after Twilight Healing. Scaled near today's length; from the side it shows the picked drawing. KEPT: today's staff, healing numbers, cost, icon.
 - How: server puts the network-only component `greed_monster_until` on the held staff; off with `staffs.newMoves`. Test: hold the staff, `/multiverse staffs show twilight`; self-test `staffs.moves`; screenshot scene `staffmoves` (stages 2507-2512).
 - Cost: one mesh of 1392 quads instead of the staff's, one extra component sync per cast. No new packets or entities. No new advancement or sounds.
+- Seen in the real client (`docs/owner/art/relics_greed_monster/in_game.jpg`): from the side the picked hand reads well and turns back after. Weak spots: from straight ahead it is end-on (a clawed lump), and in first person it is mostly off screen, as today's staff is. Not seen: movement, sound, multiplayer. Waiting for the owner's yes to hand in.
