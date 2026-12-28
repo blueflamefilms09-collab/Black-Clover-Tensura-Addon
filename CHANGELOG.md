@@ -1,6 +1,6 @@
 # Changelog
 
-## 7.72.0: new dungeon monsters, Keel's own moves, a new recipe for the Sage-Forge Hammer
+## 7.72.0: new dungeon monsters, ten more block-built Djinns, Keel's own moves, a new recipe for the Sage-Forge Hammer
 
 ### Dungeon
 - **NEW:** six monsters with bodies, weapons and moves of their own on floors 1 to 20: Goblin Raider, Grave Guard, Swallower Slime (its last victims float inside it), Bonemask Wolf (the pack pounces together), Stair Cutpurse and Hollow Knight.
@@ -15,6 +15,14 @@
 ### Gacha followers
 - **NEW:** Keel has moves of their own (4, 6 or 7 by rarity) instead of borrowed ones; `keelKit = false` brings the old ones back. Two advancements.
 - **NEW:** sounds for party casts and summons (`summonSounds`).
+
+### Djinns
+- **REPLACED (looks only):** the armour and weapons of ten more Djinns are built from blocks after Magi: Vinea, Paimon, Agares, Vassago, Barbatos, Gusion, Dantalion, Alloces, Glasya-Labolas and Belial. Damage, reach and cooldowns are the same.
+- **FIXED:** the light on all nineteen block-built sets and weapons came from the wrong side.
+- **KEPT:** the older sets behind `djinnBlockyArmour`, the older weapon looks in the Classic Looks add-on.
+
+### Relics
+- **REPLACED:** Celestial Support holds its wings closer, so the shield itself shows better.
 
 ### Soul Forge
 - **REPLACED:** the recipe of the Sage-Forge Hammer: two Blocks of Hihi'Irokane in the top corners with a Genesis Seed between them; Devil Core: Nahamah (fire), a Calling Gem and Devil Core: Lilith (ice) in the middle row; an End Rod at the bottom. The old recipe is gone. The setting `forge.hammerCraftable` still turns crafting on and off.

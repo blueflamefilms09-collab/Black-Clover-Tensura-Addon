@@ -632,7 +632,7 @@ public final class ClientShot {
                 else { shot(mc, "monster_3" + i + "_" + MONSTERS[i] + "_falls"); wait = 20; }
                 goalTries++;
             }
-            case 2038 -> { towerCmd(mc, p, "kill @e[type=!player,distance=..60]", "gamemode survival @s"); monsterCam(mc, p, 0, 4, 180, 10); for (int i = -1; i < 2; i++) monster(mc, p, "bonemask_wolf", i * 4, -5, 0, false); stage = 2039; wait = 16; }
+            case 2038 -> { towerCmd(mc, p, "kill @e[type=!player,distance=..60]", "gamemode survival @s"); monsterCam(mc, p, 0, 4, 180, 10); for (int i = -1; i < 2; i++) monster(mc, p, "bonemask_wolf", i * 2, -3, 0, false); stage = 2039; wait = 16; }
             case 2039 -> { shot(mc, "monster_40_pack"); stage = 2040; wait = 14; }
             case 2040 -> { shot(mc, "monster_41_pack_charge"); stage = 99; wait = 20; }
             case 1800 -> {      // the five new puzzles of 7.68.0 on a bare floor in the dungeon's dimension (commit token [shot-puzzles])
