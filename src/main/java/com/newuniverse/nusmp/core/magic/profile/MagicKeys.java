@@ -23,13 +23,16 @@ public final class MagicKeys {
     public static final Set<String> RESTRICTED = Collections.unmodifiableSet(new LinkedHashSet<>(java.util.List.of(
             "ANTI_MAGIC", "KOTODAMA", "DEMON_BEAST", "CURSE", "DEMON_FIRE", "DEMON_ICE", "DEMON_LIGHT", "DEMON_WATER",
             "HAIR", "SKIN", "TONGUE", "REINFORCEMENT",      // removed by the owner: see SUCCESSOR
-            "ILLUSION")));                                  // no new books until the owner picks what replaces it; books that exist keep working
+            "ILLUSION", "MEMORY")));                        // removed by the owner 2026-12-28
 
     /**
      * The magics the owner had removed, and the magic a grimoire of theirs from an older world becomes. The names stay in the MagicType enum (the ordinals are saved in item
      * models and packets) but nothing else of them is left: every reader of a saved name goes through {@link #successor}.
      */
-    public static final java.util.Map<String, String> SUCCESSOR = java.util.Map.of("HAIR", "THREAD", "SKIN", "BODY", "TONGUE", "BODY", "REINFORCEMENT", "BEAST");
+    public static final java.util.Map<String, String> SUCCESSOR = java.util.Map.of("HAIR", "THREAD", "SKIN", "BODY", "TONGUE", "BODY", "REINFORCEMENT", "BEAST", "MEMORY", "DREAM", "ILLUSION", "MIRROR");
+
+    /** Removed like the others, but their book class and data are still in the mod: the old book ids stay registered as they are, and nothing hands them out or shows them. */
+    public static final Set<String> KEPT_CODE = Set.of("MEMORY", "ILLUSION");
 
     public static boolean isRemoved(String id) { return SUCCESSOR.containsKey(enumKey(id)); }
 
