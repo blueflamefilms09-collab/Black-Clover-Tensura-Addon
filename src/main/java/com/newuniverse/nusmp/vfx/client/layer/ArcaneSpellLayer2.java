@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.vfx.client.layer;
 import com.newuniverse.nusmp.vfx.FlatProps;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
@@ -83,6 +84,7 @@ public class ArcaneSpellLayer2 extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = the look below
         switch (inst.shape) {
             case SPACE_CUBE -> cube(inst, ctx, buf);
             case ASH_FORMATION -> ash(inst, ctx, buf);
@@ -461,4 +463,8 @@ public class ArcaneSpellLayer2 extends AbstractVfxLayer {
         }
         VfxBloom.glow(ctx, buf, new Vector3f(seat).add(0, 0.35f, 0), 0.5f, col, 0.4f * fade);
     }
+
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : super.planCost(inst, distance); }
 }

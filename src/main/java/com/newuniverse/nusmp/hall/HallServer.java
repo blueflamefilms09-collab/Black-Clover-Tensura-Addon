@@ -8,6 +8,9 @@ import com.newuniverse.nusmp.blackclover.GrimoireCover;
 import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.labyrinth.mega.Sector;
 import com.newuniverse.nusmp.labyrinth.mega.crucible.CrucibleHook;
+import com.newuniverse.nusmp.labyrinth.mega.path.DungeonPaths;
+import com.newuniverse.nusmp.modeladder.LadderRules;
+import com.newuniverse.nusmp.modeladder.ModeLadder;
 import com.newuniverse.nusmp.relics.Grade;
 import com.newuniverse.nusmp.relics.RelicDef;
 import com.newuniverse.nusmp.relics.RelicLoot;
@@ -88,10 +91,28 @@ public final class HallServer {
     static GrimoireCover cover(String id) { return GrimoireCover.byName(id.substring(0, Math.max(0, id.indexOf(':'))), 3); }
     static MagicType magic(String id) { try { return MagicType.valueOf(id.substring(id.indexOf(':') + 1)); } catch (IllegalArgumentException e) { return null; } }
 
+    // ---------------------------------------------------------------- paths and difficulties
+    public static boolean busy(ServerPlayer p) { return OPEN.containsKey(p.getUUID()); }
+    /** The paths down (7.67.0): {@code weaker} per cent less healing on the hard one, {@code curse} on the cursed one (null: not offered), until {@code floor} is behind the player. False: this player cannot see the hall. */
+    public static boolean paths(ServerPlayer p, int weaker, String curse, int floor, boolean test) {
+        if (!HallNet.reaches(p)) return false;
+        List<String> ids = new ArrayList<>(List.of("safe:", "hard:" + weaker)); if (curse != null) ids.add("cursed:" + curse);
+        show(p, new Open(HallRules.PATHS, HallRules.DRAGON, ids, ids.stream().map(i -> String.valueOf(floor)).toList(), -1, test)); return true;
+    }
+    /** The four difficulties; {@code doors}: for each of {@link LadderRules#DOORS} what LadderRules.door says. */
+    public static boolean modes(ServerPlayer p, List<String> doors, boolean test) {
+        if (!HallNet.reaches(p)) return false;
+        List<String> ids = new ArrayList<>(), sides = new ArrayList<>();
+        for (int i = 0; i < LadderRules.DOORS.length; i++) { int d = LadderRules.DOORS[i]; ids.add(LadderRules.name(d).toLowerCase(java.util.Locale.ROOT) + ":" + doors.get(i)); sides.add(String.valueOf(Math.round(100 * LadderRules.dropChance(d)))); }
+        show(p, new Open(HallRules.MODES, HallRules.DRAGON, ids, sides, -1, test)); return true;
+    }
+    private static String before(String id) { return id.substring(0, Math.max(0, id.indexOf(':'))); }
+
     // ---------------------------------------------------------------- the choice
     /** What the player asked for; true when it was given. Everything is judged here: an open hall, a real stand, at most two asks a second, then the rules of the vault or of the grimoires. */
     public static boolean pick(ServerPlayer p, int index) {
         Open o = OPEN.get(p.getUUID()); if (o == null || !p.isAlive() || p.isSpectator()) return false;
+        if (index == HallRules.LEFT) { OPEN.remove(p.getUUID()); if (o.kind == HallRules.PATHS && !o.test) DungeonPaths.left(p); return false; }
         long now = p.getServer().getTickCount(); Long last = LAST.put(p.getUUID(), now); if (last != null && now - last >= 0 && now - last < 10) return false;
         if (index < 0 || index >= o.ids.size()) { answer(p, o, HallRules.NO); return false; }
         boolean given;
@@ -99,7 +120,7 @@ public final class HallServer {
         else if (o.kind == HallRules.RELICS) {
             CrucibleHook.HallPick r = CrucibleHook.fromHall(p, o.sector, o.ids, index); if (r != CrucibleHook.HallPick.NO) others(p, o.sector); if (r == CrucibleHook.HallPick.OVER) { answer(p, o, HallRules.CLOSED); return false; }
             given = r == CrucibleHook.HallPick.GIVEN; if (given) com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "hall.relic");
-        } else given = grimoire(p, o.ids.get(index));
+        } else given = o.kind == HallRules.PATHS ? DungeonPaths.fromHall(p, before(o.ids.get(index))) : o.kind == HallRules.MODES ? ModeLadder.fromHall(p, before(o.ids.get(index))) : grimoire(p, o.ids.get(index));
         answer(p, o, given ? index : HallRules.NO); return given;
     }
     /** The first grimoire of a player binds as in the tower; whoever has one gets a second book and keeps the first. */

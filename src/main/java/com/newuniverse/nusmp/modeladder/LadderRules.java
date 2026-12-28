@@ -129,6 +129,14 @@ public final class LadderRules {
     }
 
     public static boolean canClimb(State s, int maxStep) { return s.seal() && height(s.step()) < Math.min(TOP, clamp(maxStep)); }
+    /** The four difficulties in the order the hall shows them. */
+    public static final int[] DOORS = {NORMAL, EXTRA, HELL, HEAVEN};
+    /** May a player go from where they are to difficulty {@code to} now (three difficulties)? "open", "here", or why not: "top" the server's limit, "seal" no boss beaten yet, "step" not the next one, "wait" stepped down less than a day ago. */
+    public static String door(State s, int to, int maxStep, long now) {
+        if (to == s.step()) return "here";
+        if (height(to) > height(s.step())) return height(s.step()) >= Math.min(TOP, clamp(maxStep)) ? "top" : above(s.step(), true, to == HEAVEN) != to ? "step" : s.seal() ? "open" : "seal";
+        return height(to) == height(s.step()) || below(s.step()) != to ? "step" : downWait(s, now) > 0 ? "wait" : "open";
+    }
     public static State climb(State s) { return new State(s.step() + 1, 1, 0, false, s.lastDown()); }
 
     /** Milliseconds until a step down is allowed (0 = now). */

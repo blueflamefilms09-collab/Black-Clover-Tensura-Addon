@@ -934,6 +934,10 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
                 if (mesh.rig == null) mesh.rig = new com.newuniverse.nusmp.client.motion.SwingRig();
                 mesh.rig.addSkin(v);
             }
+            case "hang" -> {
+                if (mesh.rig == null) mesh.rig = new com.newuniverse.nusmp.client.motion.SwingRig();
+                mesh.rig.addHang(v);
+            }
             case "orbit" -> WeaponUpgrade.addOrbit(mesh, v);                         // 1.102.0: `orbit <layer> <pivot xyz> <axis xyz> <degrees per tick> <phase> <glow 0|1>`
             default -> { }
         }

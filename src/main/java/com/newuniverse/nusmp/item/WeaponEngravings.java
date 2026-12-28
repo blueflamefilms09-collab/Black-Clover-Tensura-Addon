@@ -174,6 +174,12 @@ public final class WeaponEngravings {
 
     static final String FLAG = "NUEngraved";
 
+    /** The level this weapon's own list gives an engraving; 0 = not on the list. */
+    static int levelOn(String item, String engraving) {
+        for (Engraving g : ENGRAVINGS.getOrDefault(item, List.of())) if (g.id().equals(engraving)) return g.level();
+        return 0;
+    }
+
     /** Read-only view for the Engravement Codex (engraving/codex/CodexGather): item path -> its engravings as "id@level" ("anime_multiverse:anti_magic@1"). Built on first use. */
     public static Map<String, List<String>> codexTable() {
         Map<String, List<String>> t = CODEX_TABLE;
@@ -239,9 +245,12 @@ public final class WeaponEngravings {
         Player p = e.getEntity();
         if (!(p instanceof ServerPlayer sp) || sp.tickCount % 20 != 7) return;
         var inv = sp.getInventory();
+        boolean home = EngravingHome.on() && !sp.isCreative(), off = false;
         for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (home) off |= EngravingHome.sweep(inv.getItem(i));
             engrave(inv.getItem(i), sp.registryAccess());
             com.newuniverse.nusmp.franchise.FranchiseEngravings.engrave(inv.getItem(i), sp.registryAccess());      // 1.111.0: the franchise engravings (own marker "NUFranchise")
         }
+        if (off) sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.anime_multiverse.engraving_home"), true);
     }
 }

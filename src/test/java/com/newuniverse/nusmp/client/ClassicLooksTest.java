@@ -17,7 +17,8 @@ class ClassicLooksTest {
             "textures/entity/weapon/classic_relic/vassal_carriage_glow.png");
 
     private static boolean old(String rel) {
-        return rel.matches("(weapon_meshes\\w*|textures/entity/weapon)/(up/)?classic\\w*/.*") || rel.matches("(follower_fx|follower_look|textures/entity/gacha/look)/first/.*");
+        return rel.matches("(weapon_meshes\\w*|textures/entity/weapon)/(up/)?classic\\w*/.*") || rel.matches("(follower_fx|follower_look|textures/entity/gacha/look)/first/.*")
+                || rel.matches("textures/(skill_old|skill/classic|skill/avatars_path/classic|grimoire_clover/old)/.*|(geo|animations|textures)/entity/classic_devil_canon/.*|sounds/voice/\\w+/classic/.*");
     }
 
     @Test
@@ -36,6 +37,12 @@ class ClassicLooksTest {
         String hero = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/client/heroweapon/HeroClientConfig.java"));
         for (String key : new String[]{"CLASSIC_LEGENDARY", "CLASSIC_VASSAL_FORMS", "CLASSIC_STYLE_WAVE2", "CLASSIC_STYLE_WAVE3", "CLASSIC_FOLLOWER_WEAPONS", "CLASSIC_KATANAS"})
             assertTrue(hero.contains("ClassicLooks.on(get(" + key + "))"), key);
+        String[][] more = {{"skillicons/SkillIconOptions", "NEW_STYLE.get()"}, {"skillicons/SkillIconOptions", "(CLASSIC.get()"}, {"skillicons/SkillIconOptions", "NEW_FOLLOWER_ICONS.get()"}, {"playermodel/PlayerModelOptions", "DEVIL_CANON_CLASSIC.get()"},
+                {"avatarpath/MindWebScreen", "AnimatedIconOptions.Style.CLASSIC)"}, {"grimoire/GrimoireFloatClient", "GrimoireRevampConfig.greatCovers()"}};
+        for (String[] m : more) {
+            var lines = Files.readAllLines(Path.of("src/main/java/com/newuniverse/nusmp/client/" + m[0] + ".java")).stream().filter(l -> l.contains(m[1])).toList();
+            assertTrue(!lines.isEmpty() && lines.stream().allMatch(l -> l.contains("ClassicLooks.on(")), m[0] + " " + m[1]);
+        }
         String toml = Files.readString(Path.of("src/classic/resources/META-INF/neoforge.mods.toml"));
         assertTrue(toml.contains("modId=\"anime_multiverse_classic\""));
         assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/client/ClassicLooks.java")).contains("MOD_ID = \"anime_multiverse_classic\""));

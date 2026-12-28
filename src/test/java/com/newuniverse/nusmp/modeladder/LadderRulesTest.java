@@ -114,4 +114,19 @@ class LadderRulesTest {
         assertEquals(50, LadderRules.death(new LadderRules.State(LadderRules.HEAVEN, 1, 100, false, 0)).points());
         assertEquals(100, LadderRules.death(new LadderRules.State(LadderRules.EXTRA, 1, 100, false, 0)).points());
     }
+
+    /** 7.67.0: what the hall says about each difficulty is what climb and down allow. */
+    @Test void theDoorsOfTheHall() {
+        long now = 1_000_000_000_000L; var n = LadderRules.State.FRESH; var sealed = n.sealed(true); int top = LadderRules.TOP;
+        assertEquals("here", LadderRules.door(n, LadderRules.NORMAL, top, now)); assertEquals("seal", LadderRules.door(n, LadderRules.EXTRA, top, now)); assertEquals("step", LadderRules.door(sealed, LadderRules.HELL, top, now));
+        assertEquals("open", LadderRules.door(sealed, LadderRules.EXTRA, top, now)); assertEquals("top", LadderRules.door(sealed, LadderRules.EXTRA, LadderRules.NORMAL, now));
+        var x = new LadderRules.State(LadderRules.EXTRA, 1, 0, true, now - 1000);
+        assertEquals("open", LadderRules.door(x, LadderRules.HELL, top, now)); assertEquals("open", LadderRules.door(x, LadderRules.HEAVEN, top, now)); assertEquals("wait", LadderRules.door(x, LadderRules.NORMAL, top, now));
+        var h = new LadderRules.State(LadderRules.HEAVEN, 1, 0, true, 0);
+        assertEquals("step", LadderRules.door(h, LadderRules.HELL, top, now)); assertEquals("open", LadderRules.door(h, LadderRules.EXTRA, top, now)); assertEquals("step", LadderRules.door(h, LadderRules.NORMAL, top, now));
+        for (int step : LadderRules.DOORS) for (int max = 0; max <= top; max++) for (boolean seal : new boolean[]{false, true}) {
+            var s = new LadderRules.State(step, 1, 0, seal, 0); boolean up = false; for (int to : LadderRules.DOORS) up |= LadderRules.height(to) > LadderRules.height(step) && LadderRules.door(s, to, max, now).equals("open");
+            assertEquals(LadderRules.canClimb(s, max), up, step + " " + max + " " + seal);
+        }
+    }
 }

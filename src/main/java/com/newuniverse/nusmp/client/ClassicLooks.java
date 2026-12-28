@@ -4,7 +4,7 @@ import net.neoforged.fml.ModList;
 
 /**
  * 7.54.0: the old weapon, relic and follower looks are in the optional add-on "Anime Multiverse: Classic Looks" (src/classic, built by the classicJar task). Without it every old-look setting counts as off,
- * so nothing is drawn half old and half new.
+ * so nothing is drawn half old and half new. 7.67.0: the old skill icons, book covers, devil bodies and first voice takes are in it too.
  */
 public final class ClassicLooks {
     private ClassicLooks() {}

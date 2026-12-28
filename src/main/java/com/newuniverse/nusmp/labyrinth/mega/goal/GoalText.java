@@ -36,6 +36,7 @@ public final class GoalText {
     public static final String PATH_ASK = put("path.ask", "Floor %s: choose your path. Click one, or wait on the stairs for the safe path.");
     public static final String PATH_WAIT = put("path.wait", "Safe path in %s s");
     public static final String PATH_NOT_NOW = put("path.not_now", "You can only choose a path while you stand on the stairs.");
+    public static final String PATH_STAY = put("path.stay", "You stay on this floor. Step off the stairs and on again to choose.");
     public static final String PATH_PENALTY = put("path.penalty", "Until floor %1$s is behind you: %2$s");
     public static final String PATH_WEAK = put("path.weak", "all healing is weaker.");
 

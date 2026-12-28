@@ -22,12 +22,20 @@ public final class GrimoireGuardRules {
 
     /** True when this mod's own code teaches the skill, or a Tensura / ManasCore command (those need an operator). {@code stack}: class names, the innermost first. */
     static boolean given(Stream<String> stack) {
-        String[] all = stack.limit(48).toArray(String[]::new);
-        int api = 0;                                                                        // whatever stands above the skill API only carries the event
-        for (int i = 0; i < all.length && api == 0; i++) if (all[i].startsWith("io.github.manasmods.manascore.")) api = i;
-        String[] outside = java.util.Arrays.stream(all, api, all.length).filter(c -> !plumbing(c)).limit(6).toArray(String[]::new);
+        String[] outside = outside(stack);
         if (outside.length > 0 && outside[0].startsWith("com.newuniverse.nusmp.")) return true;
         for (String c : outside) if (c.startsWith("io.github.manasmods.") && c.contains(".command.")) return true;
         return false;
+    }
+
+    /** True when this mod's own code teaches the skill. */
+    static boolean taughtHere(Stream<String> stack) { String[] outside = outside(stack); return outside.length > 0 && outside[0].startsWith("com.newuniverse.nusmp."); }
+
+    /** The first classes that are not plumbing, the innermost first. */
+    private static String[] outside(Stream<String> stack) {
+        String[] all = stack.limit(48).toArray(String[]::new);
+        int api = 0;                                                                        // whatever stands above the skill API only carries the event
+        for (int i = 0; i < all.length && api == 0; i++) if (all[i].startsWith("io.github.manasmods.manascore.")) api = i;
+        return java.util.Arrays.stream(all, api, all.length).filter(c -> !plumbing(c)).limit(6).toArray(String[]::new);
     }
 }

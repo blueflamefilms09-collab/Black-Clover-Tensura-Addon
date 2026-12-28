@@ -53,5 +53,6 @@
   "advancement.anime_multiverse.dungeon.mega_path_hard.title": "The Long Way Down",
   "advancement.anime_multiverse.dungeon.mega_path_hard.desc": "\"Left is safe. Right is worth telling people about.\" - an old dungeon explorer. Take a hard path in the Mega-Dungeon.",
   "advancement.anime_multiverse.dungeon.mega_path_cursed.title": "Signed in Blood",
-  "advancement.anime_multiverse.dungeon.mega_path_cursed.desc": "\"The dungeon always pays. It also always collects.\" - an old dungeon explorer. Take a cursed path in the Mega-Dungeon."
+  "advancement.anime_multiverse.dungeon.mega_path_cursed.desc": "\"The dungeon always pays. It also always collects.\" - an old dungeon explorer. Take a cursed path in the Mega-Dungeon.",
+  "message.anime_multiverse.mega.goal.path.stay": "You stay on this floor. Step off the stairs and on again to choose."
 }

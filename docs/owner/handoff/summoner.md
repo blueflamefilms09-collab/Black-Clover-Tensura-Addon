@@ -247,3 +247,11 @@ NEW: `CecileKit`/`CecileSkill` (4/7/8 moves: five elemental bolts, Small/Great/T
 - Owner asked (voice/text): new icons for Summoner, Summoner of Beginnings and all party skills, and party effects at the gacha follower / new grimoire quality.
 - Icons: applied (owner: "Use icons, start Cecile"). `python tools/party/gen_icons.py --apply` regenerates them.
 - Effects: Cecile done (`python -B tools/party/gen_fx.py`, preview docs/previews/party_fx_cecile.png, server setting partyMagic=false for the old ones). New: VfxShape.PARTY_FX, skill/PartyFx, party_fx/*. Cost: one packet a cast, at most 444 faces, follower layer caps. Next: Dogora.
+
+## Party cast effects: all heroes done (2026-12-28)
+- 132 effects (`party_fx/`, `skill/PartyFx`, `python -B tools/party/gen_fx.py`, previews docs/previews/party_fx_<hero>.png, in game docs/previews/ingame/party_*.jpg). `partyMagic=false` restores the old shapes.
+- Admin test: `[clientshot] [shot-party]`; PartyShots films whatever its filter names (now the last seven heroes).
+- Fixed on the way: thrown and single-foe effects stay on the foe even when the cast kills it.
+- Cost: one packet a cast, at most 512 faces, follower layer caps (12 whole effects a frame).
+- Not tested in game: Krena's Mount Dragon / Rider Dive (need a dragon); movement, sound, multiplayer. Great Meteor falls from above the test frame.
+- Fixed 2026-12-28: a level dash no longer lifts the player (`skill/rules/DashRules`). Open: Server test `selftest-avatarpath.free` (avatar companion, not this lane) fails at random.

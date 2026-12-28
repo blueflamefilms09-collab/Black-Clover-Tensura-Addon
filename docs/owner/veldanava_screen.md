@@ -33,3 +33,7 @@ All are plain Tensura skills, checked against Tensura's own files on 2026-12-26.
 | Hell | Gravity Domination, Ultraspeed Regeneration, Infinite Regeneration, Reaper |
 
 With the mode ladder switched off, everybody counts as Normal. The five names that do not exist in Tensura (Fear, Darkness Elemental, Magicule Poison, Instant Regeneration, Death Tornado) are never offered. The old list screen stays behind a setting.
+
+## The other halls (7.52.0, 7.67.0)
+
+Grimoires, relics, dungeon paths and difficulties use the same hall with the dragon (`hall/HallServer`, kinds in `hall/HallRules`). Look at them with `/multiverse menu hall_grimoires|hall_relics|hall_paths|hall_modes`; nothing is given there.

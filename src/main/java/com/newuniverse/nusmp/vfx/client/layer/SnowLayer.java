@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.layer;
 
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
 import net.minecraft.resources.ResourceLocation;
@@ -46,6 +47,7 @@ public class SnowLayer extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = the look below
         switch (inst.shape) {
             case SNOW_FX1 -> cast(inst, ctx, buf);
             case SNOW_FX2 -> zone(inst, ctx, buf);
@@ -205,4 +207,8 @@ public class SnowLayer extends AbstractVfxLayer {
             sprite(ctx, buf, GLINT, VfxBlend.ADD, new Vector3f(c).add(Mth.cos(ang) * d, P * (0.2f + 0.8f * hash(seed, k, 10)), Mth.sin(ang) * d), P * (0.08f + 0.12f * tw), 0f, a(WHITE, 0.9f * out * tw));
         }
     }
+
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : super.planCost(inst, distance); }
 }

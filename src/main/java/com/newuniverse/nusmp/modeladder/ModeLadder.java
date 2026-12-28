@@ -12,6 +12,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.newuniverse.nusmp.balance.BalanceLaw;
+import com.newuniverse.nusmp.hall.HallServer;
 import com.newuniverse.nusmp.quests.NusmpEvents;
 import com.newuniverse.nusmp.skill.SummonerSkill;
 import io.github.manasmods.tensura.registry.attribute.TensuraAttributes;
@@ -80,7 +81,7 @@ public final class ModeLadder {
         bus.addListener(ModeLadder::onDeath);
         bus.addListener(ModeLadder::onDrops);
         bus.addListener(ModeLadder::onRespawn);
-        bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> CACHE.remove(e.getEntity().getUUID()));
+        bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { CACHE.remove(e.getEntity().getUUID()); EARNED.remove(e.getEntity().getUUID()); });
         bus.addListener(ModeLadder::onCommands);
         ModeLadderSelfTests.register();
     }
@@ -164,11 +165,42 @@ public final class ModeLadder {
         return line;
     }
 
+    // ------------------------------------------------------------------ the hall with the four difficulties
+    /** Players who just earned the next difficulty: the hall opens for them once the fight is over. */
+    private static final java.util.Set<UUID> EARNED = ConcurrentHashMap.newKeySet();
+
+    /** Five seconds without a blow given or taken, and nothing else open. */
+    private static boolean calm(ServerPlayer p) {
+        return p.isAlive() && p.tickCount - p.getLastHurtByMobTimestamp() > 100 && p.tickCount - p.getLastHurtMobTimestamp() > 100 && p.containerMenu == p.inventoryMenu && !HallServer.busy(p);
+    }
+
+    private static String door(ServerPlayer p, int to) {
+        LadderRules.State s = state(p);
+        String d = LadderRules.door(s, to, ModeLadderConfig.maxStep(), System.currentTimeMillis());
+        return d.equals("open") && LadderRules.height(to) < LadderRules.height(s.step()) && wanted(p, to) != to ? "skill" : d;
+    }
+
+    private static void hall(ServerPlayer p) {
+        if (!ModeLadderConfig.hall() || !ModeLadderConfig.three() || !on(p.level())) return;
+        List<String> doors = new ArrayList<>();
+        for (int to : LadderRules.DOORS) doors.add(door(p, to));
+        HallServer.modes(p, doors, false);
+    }
+
+    /** The choice made in the hall, by the rules of {@code /multiverse mode climb} and {@code down}. */
+    public static boolean fromHall(ServerPlayer p, String step) {
+        int to = LadderRules.parse(step);
+        if (to < 0 || !ModeLadderConfig.three() || !on(p.level()) || !door(p, to).equals("open")) return false;
+        CommandSourceStack src = p.createCommandSourceStack();
+        return (LadderRules.height(to) > LadderRules.height(state(p).step()) ? climb(src, p, to == LadderRules.HEAVEN) : down(src, p)) == 1;
+    }
+
     // ------------------------------------------------------------------ growth
 
     private static void onPlayerTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
         if (p.tickCount % 100 == 0) place(p);
+        if (EARNED.contains(p.getUUID()) && calm(p)) { EARNED.remove(p.getUUID()); if (state(p).seal()) hall(p); }
         refresh(p);
     }
 
@@ -226,6 +258,7 @@ public final class ModeLadder {
         if (LadderRules.earnsSeal(n, boss, foe, own)) {
             n = n.sealed(true);
             p.sendSystemMessage(climbLine(n));
+            EARNED.add(p.getUUID());
         }
         if (!n.equals(s)) save(p, n);
         if (n.step() == LadderRules.HELL && n.level() > s.level()) {
@@ -304,6 +337,7 @@ public final class ModeLadder {
     private static int info(CommandSourceStack src, ServerPlayer p) {
         if (off(src)) return 0;
         src.sendSuccess(() -> Component.literal(p.getGameProfile().getName() + ": " + describe(state(p))), false);
+        if (src.getEntity() == p) hall(p);
         return 1;
     }
 
@@ -361,11 +395,13 @@ public final class ModeLadder {
     }
 
     private static int seal(CommandSourceStack src, ServerPlayer p) {
-        LadderRules.State s = state(p);
-        save(p, new LadderRules.State(s.step(), s.level(), s.points(), true, 0, s.from(), s.since()));
+        giveSeal(p);
         src.sendSuccess(() -> Component.literal(p.getGameProfile().getName() + " has the trial seal (and no step-down wait)."), true);
         return 1;
     }
+
+    /** As if a boss had been beaten, and no wait after a step down (admins and the self-test). */
+    public static void giveSeal(ServerPlayer p) { LadderRules.State s = state(p); save(p, new LadderRules.State(s.step(), s.level(), s.points(), true, 0, s.from(), s.since())); }
 
     /** For the self-test only. */
     static int cached() { return CACHE.size(); }

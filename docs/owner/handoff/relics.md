@@ -148,14 +148,30 @@
 - Game pictures: the Starsplitter still showed its older look, because the game draws its animated Genesis mesh (weapon_meshes_vu) first. `tools/weaponkit/motion_star.py` puts the new hammer on that mesh and keeps the meteors, star map, gravity ring, sparks and chain (grown 1.72 times with the head). VuMesh and WeaponGrip.forVu now read `fpgrip` too. Run motion_star.py after every port of 163. Worst case: 554 quads where the old body had 516; no new entities or packets.
 - Still open: 169 to 174 and 176 (chains and a ball that hang and swing).
 
-### PREVIEW, waiting for the owner's yes: 169 to 174 and 176 (owner: "One 169 all the way through literally 176", "the ball actually like hanging")
-- `tools/weaponkit/maces2.py` (python-built meshes, not Blender); pictures `docs/owner/art/relics_hammers/chain_new.jpg`, `chain_in_hand.jpg`, `rems_ball_swing.jpg`. Nothing in the game shows them yet. 175 Magna's Soul Bat is Black Clover and stays out.
+### PORTED 2026-12-28 (owner: "Put all seven in"): 169 to 174 and 176 (owner: "One 169 all the way through literally 176", "the ball actually like hanging")
+- `tools/weaponkit/maces2.py` (python-built meshes, not Blender); pictures `docs/owner/art/relics_hammers/chain_new.jpg`, `chain_in_hand.jpg`, `rems_ball_swing.jpg`. REPLACED: only the looks; the old ones stay behind vassalForms.classicKatanas (classic_relic). Reach, damage and ids do not change. 175 Magna's Soul Bat is Black Clover and stays out.
 - Rem's ball follows the anime clip on the Re:Zero wiki (study only, not committed). No picture was found for the Lightworker's Scepter, Demon Shovel and Club of Rot: they follow the mod's own old looks.
-- `client/motion/HangMath.java`: gravity, links that keep their length, a heavy ball. Nothing calls it yet. The old `SwingMath` springs have no gravity. Worst case per weapon and frame: 4 substeps x 11 passes x 6 links, no allocation; it is meant to run under SwingRuntime's caps (48 holders, 24 blocks). The ball passes through the ground, the arm and the haft (no collision).
-- To do after the yes: a `hang` line in the mesh read by SwingRig, SwingRuntime.prepare placing the bones from HangMath, the port (`LORE`, `FP`), a game test. The chain is modelled the way it hangs in the vanilla hand (`DOWN`).
+- `client/motion/HangMath.java`: gravity, links that keep their length, a heavy ball. SwingRuntime uses it for a mesh whose rig has a `hang <ball x y z> <weight>` line (SwingRig.addHang); so far only rems_morning_star has it (`HANG` in port_all.py, no longer in motion_specs.json). The old `SwingMath` springs have no gravity. Worst case per weapon and frame: 4 substeps x 11 passes x 6 links, no allocation; it is meant to run under SwingRuntime's caps (48 holders, 24 blocks). The ball passes through the ground, the arm and the haft (no collision).
+- First person: `FP` in port_all.py and new first-person scales / rotations in models/item (the tray level, the flail's haft pointing in from the right so that the ball hangs clear). The chain is modelled the way it hangs in the vanilla hand (`DOWN`), for menus and frames. ClientShot takes eight pictures of one swing (relics_used_rems_morning_star_swing0-7).
 - Film: `maces.py <dir> x.png rems_morning_star --next --hand`, then `hang_strip.py` (its class path needs HangMath, SwingMath and `Strip.java`).
+
+### PORTED 2026-12-28 (owner: "Put all twelve in"): 177, 182, 184 to 190, 192, 193, 195 (owner: "start on the next weapons while we wait")
+- `tools/weaponkit/poles2.py` (python-built meshes, not Blender); pictures `docs/owner/art/relics_hammers/spears_new.jpg`, `spears_in_hand.jpg`. At most 731 quads, no new entities, packets or draw states. REPLACED: only the looks; the old ones stay behind vassalForms.classicKatanas (classic_relic). Reach, damage and ids do not change. Gae Bolg is in remade_weapons.txt, so its old animated Genesis mesh is skipped as before. Sizes: 2.0 to 2.6 blocks (most are 3.2 now), the stick 1.0.
+- Left alone: Black Clover 178 to 181 and 183, the Magic Tool Spear 191 (owner: "looks good"), the Valkyrie Drill Lance 194.
+- Sources: Gae Bolg is made of a sea monster's bones and barbed (Irish myth, Wikipedia and luminarium.org; the Fate design was not looked up), Gungnir has runes on its point (norse-mythology.org, Wikipedia). The others follow the mod's own item texts and old looks.
+- First person: `FP` in port_all.py and new first-person scales in models/item, chosen so that every head is on a 16:9 screen (GripTableTest). ClientShot holds the twelve first; the ten hammers left its list (already seen).
+
+### PREVIEW, waiting for the owner's yes: 196 to 198, 200 to 207, 211 to 214
+- `tools/weaponkit/poles3.py` (python-built, not Blender); pictures `relics_hammers/poles3_new.jpg`, `poles3_in_hand.jpg`. At most 1381 quads. Not in the game. Left alone: 199, 208 (Black Clover), 209, 210 (Calamity and Belial scythes: 210 is Djinn; 209 the owner liked as the scythe sample).
+- Efreeti's Kusarigama has a separate-link chain with a hang rig (w.rig), add it to HANG when porting.
+
+### ASKED 2026-12-28: abilities (owner)
+- "the abilities do need to be of high quality for the weapons on the par with ... the newer skill designs" and "remake their abilities to actually match either the anime ... manga ... webtoon ... or D&D weapon or whatever they're from."
+- State: relic abilities are mostly shared templates (Wave71Acts.execute / volley / brand ...) drawn with FxRelic rings and bursts. The bar is the baked follower effects (tools/followers/bake_fx.py, FollowerFx).
+- Order: a table (weapon, source, moves, numbers) first; the owner's yes; then build behind a setting that keeps the old effects. Time Magic off limits.
 
 ### PAUSED 2026-12-27 (owner's word, passed on by the main chat)
 - Done: everything above marked as ported, up to the ten hammers and maces (server smoke green on 5c9737363).
 - Half done: 169 to 174 and 176 are previews waiting for the owner's yes; HangMath is written and tested but nothing calls it.
 - Next: send the owner the game pictures of 162 to 167 (run 52146587976, artifact client-shots, relics_used_<id>_1/2/3.png; look at each first), then port the seven after the yes.
+- Resumed the same day on the owner's word ("keep going"). Run 52146587976 had hung in GitHub's checkout for an hour; started again.

@@ -79,6 +79,7 @@ final class AvatarLife {
         long planAt, lineAt, bookAt;
         int page;
         String doing = "";
+        boolean dry;
         Search search;
         final Deque<BlockPos> todo = new ArrayDeque<>();
         final Set<Long> bad = new HashSet<>();
@@ -90,6 +91,7 @@ final class AvatarLife {
             best = Double.MAX_VALUE;
             at = spot = heading = null;
             search = null;
+            dry = false;
             todo.clear();
         }
     }
@@ -803,6 +805,10 @@ final class AvatarLife {
             if (high - low > 3) return false;
         }
         BlockPos home = new BlockPos(at.getX(), high - 1, at.getZ());
+        for (int x = -BED; x <= BED; x++) for (int z = -BED; z <= BED; z++) {      // and room for the garden, at the same height
+            BlockPos p = world(t, AvatarHouse.half(style) + 5 + x, 0, 3 + z), g = AvatarHands.surface(level, p.getX(), p.getZ());
+            if (g == null || g.getY() - 1 != home.getY() || !level.getBlockState(g.below()).is(BlockTags.DIRT)) return false;
+        }
         if (!level.mayInteract(maker, home) || home.closerThan(level.getSharedSpawnPos(), 24)) return false;
         m.home = home.asLong();
         m.homeTurn = turn;
@@ -918,7 +924,7 @@ final class AvatarLife {
         if (p == null) return false;
         BlockPos at = world(m, p.x(), p.y(), p.z());
         BlockPos door = world(m, 0, 1, -3);
-        BlockPos stand = p.role() == AvatarHouse.Role.FLOOR || p.y() > 1 || fix ? at                 // the first row is laid from inside, beside it
+        BlockPos stand = p.role() == AvatarHouse.Role.FLOOR || fix ? at                 // walls and roof are built from inside: on top of its own wall it would only be in the way
                 : world(m, Math.clamp(p.x(), 2 - AvatarHouse.half(m.homeStyle), AvatarHouse.half(m.homeStyle) - 2), 1, Math.clamp(p.z(), 2, AvatarHouse.depth(m.homeStyle) - 2));
         double flat = Math.hypot(at.getX() + 0.5 - c.getX(), at.getZ() + 0.5 - c.getZ());
         if (flat > 6.5 || Math.abs(at.getY() - c.getY()) > 12) {
@@ -1223,7 +1229,7 @@ final class AvatarLife {
             for (BlockPos p : j.search.found) {
                 if (!level.getBlockState(p.above()).isAir() || !level.getBlockState(p.below()).is(Blocks.WATER) || j.bad.contains(p.asLong())) continue;
                 for (Direction d : Direction.Plane.HORIZONTAL) {
-                    BlockPos bank = p.relative(d, 2);
+                    BlockPos bank = p.relative(d, j.dry ? 1 : 2);
                     for (int dy = 0; dy <= 1 && j.at == null; dy++) if (AvatarHands.stand(level, bank.above(dy))) { j.at = p; j.spot = bank.above(dy); }
                 }
                 if (j.at != null) break;
@@ -1232,7 +1238,7 @@ final class AvatarLife {
             j.phase = 1;
         }
         if (j.phase == 1) {
-            if (!go(c, level, j, j.spot, 1.6)) { if (lost(j)) j.bad.add(j.at.asLong()); return !lost(j); }
+            if (!go(c, level, j, j.spot, 1)) { if (lost(j)) j.bad.add(j.at.asLong()); return !lost(j); }
             j.phase = 2;
         }
         if (!AvatarHands.hold(c, s -> s.getItem() instanceof FishingRodItem ? 1 : 0)) return false;
@@ -1249,6 +1255,16 @@ final class AvatarLife {
             return true;
         }
         boolean bite = c.fishing.isBiting() || c.fishing.getNibble() > 0;
+        if (!bite && j.wait == 6 && c.fishing.isAlive() && level.getFluidState(c.fishing.blockPosition()).isEmpty() && level.getFluidState(c.fishing.blockPosition().below()).isEmpty()) {      // it fell short, on the bank: closer
+            c.fishing.discard();
+            c.fishing = null;
+            if (j.dry) j.bad.add(j.at.asLong());
+            j.dry = true;
+            j.at = null;
+            j.search = null;
+            j.phase = 0;
+            return true;
+        }
         if (!bite && c.fishing.isAlive() && ++j.wait < 90) return true;
         c.swing(InteractionHand.MAIN_HAND, true);
         int wear = c.fishing.isAlive() ? c.fishing.retrieve(rod) : 0;
