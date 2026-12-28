@@ -844,7 +844,7 @@ final class AvatarLife {
 
     /** Looks at one spot: nearly level, natural ground, nobody's building on it or beside it. */
     private static boolean settle(CloneEntity c, ServerLevel level, AvatarRoster.Individual i, AvatarMind m, ServerPlayer maker) {
-        int style = AvatarHouse.house(m.homeStyle >= 0 ? m.homeStyle : m.taste(i.family, AvatarLooks.OUTFITS[Math.floorMod(i.style.outfit(), AvatarLooks.OUTFITS.length)]));
+        int style = m.homeStyle >= 0 ? AvatarHouse.house(m.homeStyle) : m.taste(i.family, AvatarLooks.OUTFITS[Math.floorMod(i.style.outfit(), AvatarLooks.OUTFITS.length)]);
         if (AvatarPathConfig.homesteads() && job(i).age < 140) {                      // where it finds no room for a homestead it is content with a house
             int round = c.getRandom().nextInt(4);
             BlockPos there = AvatarBase.site(level, maker, c.getBlockX() + c.getRandom().nextInt(33) - 16, c.getBlockZ() + c.getRandom().nextInt(33) - 16, round, style + AvatarHouse.HOMESTEAD, 2);
@@ -853,6 +853,7 @@ final class AvatarLife {
             AvatarBase.claim(c, level, m, there, round, style + AvatarHouse.HOMESTEAD);
             return true;
         }
+        style = AvatarHouse.small(style);
         int turn = c.getRandom().nextInt(4), half = AvatarHouse.half(style) + 1, deep = AvatarHouse.depth(style) + 1;
         BlockPos at = AvatarHands.surface(level, c.getBlockX() + c.getRandom().nextInt(33) - 16, c.getBlockZ() + c.getRandom().nextInt(33) - 16);
         if (at == null) return false;

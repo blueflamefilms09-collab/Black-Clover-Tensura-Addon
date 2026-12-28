@@ -58,7 +58,7 @@ final class AvatarBase {
 
     static final int TRIES = 600;
     /** What is still seen to once everything stands: glass, seeds, lights, the fields, animals. Each once. */
-    private static final java.util.regex.Pattern WOODEN = java.util.regex.Pattern.compile("barrel|composter|gate|torches");
+    private static final java.util.regex.Pattern WOODEN = java.util.regex.Pattern.compile("barrel|composter|gate|torches|ladder");
     private static final Goal[] AFTER = {Goal.CRAFT, Goal.FORAGE, Goal.COOK, Goal.CRAFT, Goal.BUILD, Goal.FARM, Goal.HERD, Goal.HERD};
 
     // ------------------------------------------------------------------ the plot
@@ -115,7 +115,7 @@ final class AvatarBase {
             return i.name + " goes on with your base (" + percent(m) + "%).";
         }
         if (!level.dimensionType().natural()) return "Nothing grows here. " + i.name + " builds bases only in worlds with ground and sky.";
-        int kind = AvatarHouse.HOMESTEAD + AvatarHouse.house(style >= 0 ? style : m.taste(i.family, AvatarLooks.OUTFITS[Math.floorMod(i.style.outfit(), AvatarLooks.OUTFITS.length)]));
+        int kind = AvatarHouse.HOMESTEAD + (style >= 0 ? style : m.taste(i.family, AvatarLooks.OUTFITS[Math.floorMod(i.style.outfit(), AvatarLooks.OUTFITS.length)]));
         Job asked = AvatarLife.job(i);
         if (level.getGameTime() < asked.askAt) return i.name + " is still looking the ground over. Ask again in a moment.";
         asked.askAt = level.getGameTime() + 60;                                      // the search reads many blocks: not at every click
@@ -263,6 +263,7 @@ final class AvatarBase {
             case BARREL -> Blocks.BARREL;
             case HAY -> Blocks.HAY_BLOCK;
             case COMPOSTER -> Blocks.COMPOSTER;
+            case LADDER -> Blocks.LADDER;
             case CLEAR -> Blocks.AIR;
         };
         BlockState s = b.defaultBlockState();
@@ -294,6 +295,7 @@ final class AvatarBase {
             case BARREL -> s.is(Blocks.BARREL) || s.is(Blocks.CHEST);
             case HAY -> s.is(Blocks.HAY_BLOCK);
             case COMPOSTER -> s.is(Blocks.COMPOSTER);
+            case LADDER -> s.is(Blocks.LADDER);
             default -> AvatarLife.fits(r, s);
         };
     }
@@ -459,6 +461,7 @@ final class AvatarBase {
         m.run(AvatarMind.Need.FUN, 30);
         m.xp += 20;
         com.newuniverse.nusmp.quests.NusmpEvents.fire(maker, m.wished ? "avatarpath.base" : "avatarpath.home");
+        if (AvatarHouse.house(m.homeStyle) >= AvatarHouse.STYLES) com.newuniverse.nusmp.quests.NusmpEvents.fire(maker, "avatarpath.base_new");
         if (m.wished) return;                                                      // it speaks when the last lamp burns and the fields are sown
         BlockPos at = BlockPos.of(m.home);
         AvatarLife.say(maker, i, "home", "My %s is finished. Come and see it some time: %s %s %s.", AvatarHouse.NAMES[m.homeStyle], at.getX(), at.getY(), at.getZ());
@@ -489,9 +492,9 @@ final class AvatarBase {
         BlockState now = level.getBlockState(at);
         if (r != Role.CLEAR && right(r, now)) return NEXT;
         // where it stands to do it: inside for the house, so that it is never on top of its own wall, beside it in the yard
-        int old = AvatarHouse.house(m.homeStyle), w = AvatarHouse.half(old) - 2;
-        boolean inside = house && r != Role.CLEAR && p.y() > 0 && !fix;
-        BlockPos stand = inside ? AvatarLife.world(m, Math.clamp(p.x(), -w, w), 1, Math.clamp(p.z(), 2, AvatarHouse.depth(old) - 2)) : AvatarLife.world(m, p.x() == -2 && p.z() < -2 ? -1 : Math.clamp(p.x(), -9, 9), 1, p.x() <= -2 && p.z() == -2 ? -1 : Math.clamp(p.z(), -6, 9));      // always this side of the fence
+        int old = AvatarHouse.house(m.homeStyle), w = AvatarHouse.half(AvatarHouse.small(old)) - 2;
+        boolean inside = house && r != Role.CLEAR && p.y() > 0 && p.z() > -3 && !fix;     // a stair further out is laid from the yard
+        BlockPos stand = inside ? AvatarLife.world(m, Math.clamp(p.x(), -w, w), 1, Math.clamp(p.z(), 2, AvatarHouse.depth(AvatarHouse.small(old)) - 2)) : AvatarLife.world(m, p.x() == -2 && p.z() < -2 ? -1 : Math.clamp(p.x(), -9, 9), 1, p.x() <= -2 && p.z() == -2 ? -1 : Math.clamp(p.z(), -6, 9));      // always this side of the fence
         double flat = Math.hypot(at.getX() + 0.5 - c.getX(), at.getZ() + 0.5 - c.getZ());
         if (flat > 6.5 || Math.abs(at.getY() - c.getY()) > 13) { 
             AvatarLife.go(c, level, j, stand, 1.8);
@@ -528,6 +531,13 @@ final class AvatarBase {
         BlockState want = look(m, p);
         Item with = material(c, book, m, p, want);
         if (with == null) {
+            if (r == Role.SOIL && p.y() > 0) {                                      // a hill takes more earth than it carries: out from under the floor
+                BlockPos earth = under(level, m);
+                if (earth != null) { AvatarLife.tool(c, level.getBlockState(earth)); if (AvatarLife.dig(c, level, j, earth, maker) >= 0 || ++j.wait <= 4) return WAIT; }
+                with = nearest(c, want, x -> stone(block(x)), 9);                      // thin earth over rock: a stony hill
+            }
+        }
+        if (with == null) {
             if (later(r) || r == Role.FIELD || r == Role.PATH) return NEXT;
             j.lack = kind(m, r);
             return STOP;
@@ -551,6 +561,15 @@ final class AvatarBase {
         AvatarKit.use(c, with, 1);
         if (r == Role.WATER) AvatarKit.store(c, new ItemStack(Items.BUCKET));
         return LAID;
+    }
+
+    /** Earth below the house. Two layers with one left between them: no hollow is high enough for a monster to appear in. */
+    private static BlockPos under(ServerLevel level, AvatarMind m) {
+        for (int y : new int[]{-1, -3}) for (int z = 0; z <= 8; z++) for (int x = -4; x <= 4; x++) {
+            BlockPos at = AvatarLife.world(m, x, y, z);
+            if (level.getBlockState(at).is(BlockTags.DIRT) && level.getBlockState(at.above()).canOcclude()) return at;
+        }
+        return null;
     }
 
     /** What sticks out of this column and has to go, topmost first: a rise of the ground, a tree. Grass and flowers may stay. */
