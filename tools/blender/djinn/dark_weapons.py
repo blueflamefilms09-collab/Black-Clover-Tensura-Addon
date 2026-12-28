@@ -40,32 +40,38 @@ def islands(mesh, size):
     return im
 
 
-def rims(mesh, size, steel):
-    """The block-built weapons: every steel face is black with a rim of gold one pixel wide, up and left, where djinn_blocky.py lights it."""
+def rims(mesh, size, steel, small=0):
+    """The block-built weapons: every steel face is black with a rim of gold one pixel wide, up and left, where djinn_blocky.py lights it. An armour's steel (`small`) has it on top only, and none on faces smaller than that: they would be all rim."""
     e = np.zeros(steel.shape)
     for f in faces(mesh, size):
         (x0, y0), (x1, y1) = (map(round, map(k, zip(*f))) for k in (min, max)); s = steel[y0:y1, x0:x1]
-        if s.size and s.mean() > .5: r = np.zeros(s.shape); r[0] = 1; r[:, 0] = 1; e[y0:y1, x0:x1] = r * s
+        if s.size and s.mean() > .5 and min(s.shape) >= small: r = np.zeros(s.shape); r[0] = 1; r[:, 0] = small == 0; e[y0:y1, x0:x1] = r * s
     return e
 
 
-def dark(i, skin, glow, mesh):
+def dark(i, skin, glow, mesh, armour=False):
     p = np.asarray(skin, float) / 255; c, a = p[..., :3], p[..., 3:]; g = np.asarray(glow.convert("RGBA").resize(skin.size, 0), float) / 255
     hi, lo = c.max(-1), c.min(-1); sat = np.where(hi > 0, (hi - lo) / np.maximum(hi, 1e-6), 0); lum = c @ np.array([.3, .59, .11])
     hue = np.zeros(hi.shape); d = np.maximum(hi - lo, 1e-6); r, gg, b = c[..., 0], c[..., 1], c[..., 2]
     hue = np.where(hi == r, ((gg - b) / d) % 6, np.where(hi == gg, (b - r) / d + 2, (r - gg) / d + 4)) * 60
     h, s, _ = colour(i); tint = np.array(colorsys.hsv_to_rgb(h, min(1, s * .8), 1)); fire = np.array(colorsys.hsv_to_rgb(h, max(.62, min(.9, s)) if s > .12 else .12, 1))
-    metal = (.045 + .25 * lum[..., None] ** 1.5) * (.62 + .38 * tint)                                             # black steel
-    cloth = np.clip(c * .34 + .02, 0, 1) * (.8 + .2 * tint)                                                      # leather, scales, feathers keep their hue
+    metal = ((.065 if armour else .045) + .25 * lum[..., None] ** 1.5) * (.62 + .38 * tint)                                             # black steel
+    cloth = np.clip(c * .34 + (.03 if armour else .02), 0, 1) * (.8 + .2 * tint)                                                      # leather, scales, feathers keep their hue
     gold = ramp(np.clip(lum * 1.05, 0, 1), GOLD)
-    out = np.where(((sat < .3) | ((hue > 24) & (hue < 56) & (sat >= .38) & (hi > .22)))[..., None], metal, cloth)
-    trim = ((hue > 24) & (hue < 56) & (sat >= .38) & (hi > .22)).astype(float); blocky = skin.size[0] < 512
+    gilded = (hue > 24) & (hue < 56) & (sat >= (.68 if armour and i == "crocell" else .38)) & (hi > .22)                                # Crocell's blond hair is no gold
+    out = np.where(((sat < .3) | gilded)[..., None], metal, cloth)
+    trim = gilded.astype(float); blocky = skin.size[0] < 512
     edge = rims(mesh, skin.size, (sat < .3) & (lum > .52)) if blocky else np.clip((lum - .86) / .1, 0, 1) * (sat < .3)                       # what was gold; the bright cutting edges
+    if armour:                                                                   # a whole body of gold is not dark: its plates turn black too and keep the rim
+        edge = rims(mesh, skin.size, (sat < .3) & (lum > .52), 4); out = np.where((trim > 0)[..., None], metal, out); gilt = trim; trim = rims(mesh, skin.size, gilt)
     on = np.asarray(islands(mesh, skin.size)) > 0; ft, fe = trim[on].mean(), edge[on].mean()
+    if armour and ft > .12: trim = rims(mesh, skin.size, gilt, 3); ft = trim[on].mean()      # a king in gold: only his bigger plates keep a rim, on top
     if not blocky and ft + fe > .24:                                                             # too much gold is not dark: only the smaller of the two stays gold, the other turns to black steel
         if ft < .04 or fe > ft: edge = edge * .12
         else: trim = trim * .12
-    for m, k in ((trim, 1.05), (edge, .86 if not blocky else .82)): out = out * (1 - m[..., None]) + ramp(np.clip(lum * k, 0, 1), GOLD) * m[..., None]
+    if armour and ft + fe < .03: edge = np.maximum(edge, rims(mesh, skin.size, on & (lum > .16), 4)); fe = edge[on].mean()      # fur, bark and bone: hardly any gold of their own, so their bigger plates get the rim
+    old = min(1, .13 / max(ft + fe, .01)) if armour else 1                         # where much of it is left it is old, dark gold
+    for m, k in ((trim, 1.05 * old), (edge, (.86 if not blocky else .82) * old)): out = out * (1 - m[..., None]) + ramp(np.clip(lum * k, 0, 1), GOLD) * m[..., None]
     print(i, "gold %.2f edges %.2f" % (ft, fe))
     lit = np.clip(g[..., :3].max(-1) * g[..., 3] * 1.3 - .1, 0, 1)[..., None]; burn = fire * .34                       # dark under the light: the game adds the glow on top, and once more where the energy runs
     out = out * (1 - lit) + np.clip(burn, 0, 1) * lit
