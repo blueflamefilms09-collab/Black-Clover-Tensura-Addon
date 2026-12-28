@@ -211,6 +211,7 @@ public class NUSMP {
         com.newuniverse.nusmp.item.NUItems.MATERIALS.register(modEventBus);
         com.newuniverse.nusmp.entity.NUEntities.ENTITIES.register(modEventBus);
         com.newuniverse.nusmp.gacha.FollowerSounds.init();
+        com.newuniverse.nusmp.skill.PartySounds.init();
         com.newuniverse.nusmp.sound.NUSounds.SOUNDS.register(modEventBus);
         com.newuniverse.nusmp.audio.ModSounds.SOUNDS.register(modEventBus);                                                // 1.99.0: the bespoke mob voices, 25 families x 8 cues
         com.newuniverse.nusmp.dungeon.rework2.DungeonBossSounds.SOUNDS.register(modEventBus);                              // dungeon-boss rework 2: 16 boss cues (dboss.*)

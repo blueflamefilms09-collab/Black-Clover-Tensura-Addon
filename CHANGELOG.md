@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.78.0: Allen's friends' casts have their own sounds
+
+### Party skills
+- **REPLACED:** all 134 moves of the eleven friends have their own cast sound, mixed by us from free (CC0) recordings and calculated layers, in place of the vanilla sounds. SERVER `partySounds = false` brings the old ones back.
+
 ## 7.77.0: grimoires, twelve bows, six home bases, Black Cat sounds
 
 ### Grimoires
