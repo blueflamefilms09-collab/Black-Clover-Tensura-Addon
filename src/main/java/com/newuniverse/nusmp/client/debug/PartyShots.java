@@ -73,7 +73,7 @@ final class PartyShots {
     static int next(Minecraft mc, Player p) {
         if (casts == null) {
             var all = build();                               // the last two moves of each friend's top skill: enough to see every look in the game
-            casts = java.util.Arrays.stream(all).filter(c -> group(c).matches(".*(_ult|_2)|igunomas_1|shia_0") && java.util.Arrays.stream(all).filter(o -> group(o).equals(group(c)) && o.mode() > c.mode()).count() < 2).toArray(Cast[]::new);
+            casts = java.util.Arrays.stream(all).filter(c -> group(c).matches("rosalina_2|merle_2") && java.util.Arrays.stream(all).filter(o -> group(o).equals(group(c)) && o.mode() > c.mode()).count() < 2).toArray(Cast[]::new);
             mc.options.hideGui = true;                       // no chat, titles or held shield over the picture
             mc.options.setCameraType(CameraType.FIRST_PERSON);   // the camera is a stand beside the player, see side()
             ClientShot.onServer(mc, p, sp -> {

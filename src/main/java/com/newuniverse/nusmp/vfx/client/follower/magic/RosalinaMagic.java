@@ -145,8 +145,8 @@ final class RosalinaMagic {
         circle(m, SIGIL_MOON, 0, 0, 2.8f, t, 6, 8, 36, LAVD, ROSEP);
         for (int i = 0, n = 7; i < n; i++) {                                        // voices curl out like arms of water
             float an = TAU * i / n + t * 0.03f; int col = i % 2 == 0 ? ROSEP : SEA;
-            for (int q = 0; q <= 22; q++) { float f = q / 22f; m.point(cos(an + f * 1.3f) * reach * f, 1.2f + 0.7f * sin(f * 9 - t * 0.5f), sin(an + f * 1.3f) * reach * f, 0.38f * (float) Math.sin(3.1416f * f * 0.93f) * on + 0.03f, alpha(blend(SEAP, col, f), on)); }
-            m.ribbon(FLAME, true, 2f, -t * 0.12f + i * 0.3f);
+            for (int q = 0; q <= 22; q++) { float f = q / 22f; m.point(cos(an + f * 1.3f) * reach * f, 1.2f + 0.7f * sin(f * 9 - t * 0.5f), sin(an + f * 1.3f) * reach * f, 0.24f * (float) Math.sin(3.1416f * f * 0.93f) * on + 0.02f, alpha(col, on * (0.2f + 0.55f * f))); }
+            m.ribbon(STREAK, true, 2f, -t * 0.12f + i * 0.3f);
             float x = cos(an + 1.3f) * reach, y = 1.2f + 0.7f * sin(9 - t * 0.5f), z = sin(an + 1.3f) * reach; m.halo(x, y, z, 0.2f, 0.9f, alpha(col, on)); m.sprite(SPARK, true, x, y, z, 0.9f * on, t * 0.2f, SEAP);
         }
         float a = (t - 6) / 22; if (a >= 0 && a < 1) m.wave(0, 0.2f, 0, 0, 1, 0, 14f, a, FROST);

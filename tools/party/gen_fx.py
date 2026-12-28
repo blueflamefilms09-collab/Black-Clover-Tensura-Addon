@@ -1238,7 +1238,7 @@ def me_eyes(m, t):
 def me_rail(m, t):
     c = clamp(t / 6); a = 1 - clamp((t - 13) / 6)
     for i in range(4): band(m, (0, 1.35, 1.2 + i * .75), FWD, (.55 - i * .05) * out(t / 4) * a - .09, (.55 - i * .05) * out(t / 4) * a, (STEEL, AQUA)[i % 2], 12, t * .6 * (1 if i % 2 else -1), .8)
-    for s in (1, -1): m.box((s * .55, 1.35, 2.2), (.07 * a, 0, 0), (0, .12 * a, 0), (0, 0, 1.5 * a), STONE2)
+    for s in (1, -1): m.box((s * .55, 1.35, 2.2), (.07 * a, 0, 0), (0, .12 * a, 0), (0, 0, 1.5 * a), STONE2, False)
     if t < 7: orb(m, (0, 1.35, 1.6), .3 * c, AQUA)
     elif a > 0:
         m.bar((0, 1.35, 1.6), (0, 1.35, 12.4), .26 * a, AQUA, False); m.bar((0, 1.35, 1.6), (0, 1.35, 12.4), .12 * a, WHITE, False)
