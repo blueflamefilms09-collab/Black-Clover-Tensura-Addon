@@ -169,10 +169,11 @@ public final class HubTravel {
 
     private static void rememberOrigin(ServerPlayer p) {
         CompoundTag o = new CompoundTag();
+        var at = com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceSite.wayBack(p);
         o.putString(HubKeys.DIM, p.level().dimension().location().toString());
-        o.putDouble(HubKeys.X, p.getX());
-        o.putDouble(HubKeys.Y, p.getY());
-        o.putDouble(HubKeys.Z, p.getZ());
+        o.putDouble(HubKeys.X, at.x);
+        o.putDouble(HubKeys.Y, at.y);
+        o.putDouble(HubKeys.Z, at.z);
         o.putFloat(HubKeys.YAW, p.getYRot());
         o.putFloat(HubKeys.PITCH, p.getXRot());
         p.getPersistentData().put(HubKeys.ORIGIN, o);

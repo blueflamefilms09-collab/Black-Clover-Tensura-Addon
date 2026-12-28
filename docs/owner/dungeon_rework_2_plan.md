@@ -75,7 +75,7 @@ buildings or textures. The page text was read; its gallery pictures could not be
 | Modifiers change every run | Hard and cursed paths carry a penalty | One modifier for each stretch of ten floors, said on the sign at the start, changing the monsters or the room and not only the player |
 | Elites and bosses from across the series | Own monsters, elites, a boss every 10th floor | Goes with monster groups 1 to 4 and the boss groups |
 | Over 300 structure possibilities | 704 room pieces, but many feel alike | No more pieces: redo looks per theme so a theme is known at first sight |
-| A colosseum in the open world leads to the hub | Rifts and gateways | An own landmark as the entrance, not a colosseum |
+| A colosseum in the open world leads to the hub | Rifts and gateways | An own landmark as the entrance, not a colosseum (built in 7.73.0, `docs/labyrinth/entrance.md`) |
 | Subordinates fight along | not checked | Check that followers and subordinates go through locks and stairs with their owner |
 
 ## Cost and testing
