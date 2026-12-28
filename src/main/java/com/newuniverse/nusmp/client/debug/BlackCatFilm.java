@@ -110,15 +110,15 @@ final class BlackCatFilm {
             {"8_roar_looking_down_ravager_spider", "noon", "own", "fill ~-14 ~ ~3 ~14 ~1 ~14 minecraft:air", foe("ravager", "~2 ~ ~5.5"), foe("spider", "~-1.4 ~ ~3"), "tp @s ~ ~ ~ 0 25"},
             {"9_roar_older_look", "noon", "4.5 3.6 -8", LEFT, RIGHT, FAR, BACK}};
     private static final String[][] BONDS = {
-            {"01_take_side", "noon", "3 2 3.4", RESET, POCKET},
+            {"01_take_side", "noon", "-3 1.9 1.8", RESET, POCKET},
             {"02_take_own_eyes", "noon", "own", RESET, POCKET},
             {"03_twin_and_cross_side", "noon", "4.4 2.3 -1.6", RESET, SWORD, NEAR},
             {"04_twin_and_cross_own_eyes", "noon", "own", RESET, SWORD, NEAR},
             {"05_twin_and_cross_night", "midnight", "-4 2.4 -2.4", RESET, SWORD, NEAR},
             {"06_twin_called_back_spear", "noon", "3.4 2.2 4", RESET, "item replace entity @s weapon.mainhand with anime_multiverse:shishou[anime_multiverse:shishou_form=%SPEAR%]"},
-            {"07_armour_front", "noon", "2.2 2 4", RESET, SWORD, "gamemode survival @s"},
+            {"07_armour_front", "noon", "1.4 1.9 3.8", RESET, SWORD, "gamemode survival @s"},
             {"08_armour_own_eyes", "noon", "own", RESET, SWORD, "gamemode survival @s"},
-            {"09_armour_swims", "noon", "4 2 1", RESET, SWORD, "gamemode survival @s"},
+            {"09_armour_swims", "noon", "3 1.9 1", RESET, SWORD, "gamemode survival @s"},
             {"10_blade_and_moons_side", "noon", "4.4 2.3 -1.6", RESET, SWORD, NEAR},
             {"11_blade_and_moons_own_eyes", "noon", "own", RESET, SWORD, NEAR},
             {"12_blade_and_moons_night", "midnight", "3 2.2 4.4", RESET, SWORD, NEAR},
@@ -194,7 +194,8 @@ final class BlackCatFilm {
         if (t == -2) {
             mc.setScreen(null);
             mc.setCameraEntity(p);
-            mc.options.hideGui = true;
+            mc.options.hideGui = !(BOND && c[2].equals("own"));                                        // without the gui the game does not draw the hand
+            if (BOND) mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
             run(mc, p, "tick rate 20", "gamemode creative @s", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", FIGHT ? "difficulty normal" : "difficulty peaceful", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 400 -60 400 0 0", "blackcat race @s " + (DODGE ? 1 : PROWL ? 2 : MARK ? 3 : STORM ? 4 : ROAR ? 5 : 6), "time set " + c[1]);
             ClientShot.onServer(mc, p, BlackCat::calmForShot);
             if (!c[0].contains("storm_runs")) ClientShot.onServer(mc, p, BlackCat::readyForShot);                       // a run earns its own charges
@@ -207,6 +208,7 @@ final class BlackCatFilm {
         }
         if (t == -1) {
             for (int i = 3; i < c.length; i++) run(mc, p, c[i].replace("%SPEAR%", "" + com.newuniverse.nusmp.shishou.ShishouForms.SPEAR.ordinal()));
+            if (BOND) run(mc, p, "kill @e[type=item]");
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             if (c[2].equals("behind")) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
             else if (!c[2].equals("own")) {
@@ -240,13 +242,19 @@ final class BlackCatFilm {
         if (BOND && t == BEFORE) {
             if (c[0].contains("take")) p.getInventory().selected = 1;
             else if (c[0].contains("twin") || c[0].endsWith("older_look")) ClientShot.onServer(mc, p, com.newuniverse.nusmp.blackcat.BlackCatBond::swordCast);
-            else if (suit) { ClientShot.onServer(mc, p, sp -> sp.setHealth(sp.getMaxHealth() * 0.3f)); run(mc, p, "damage @s 2 minecraft:mob_attack"); }
+            else if (suit) { ClientShot.onServer(mc, p, sp -> {
+                sp.setInvulnerable(false);                                                       // the screenshot player is left immune; a real player is not
+                sp.setHealth(sp.getMaxHealth() * 0.3f);
+                float before = sp.getHealth();
+                boolean hurt = sp.hurt(sp.damageSources().generic(), 2);
+                ClientShot.say("blackcatfilm: armour " + (hurt ? "hurt" : "NOT hurt") + ", health " + before + " -> " + sp.getHealth() + " of " + sp.getMaxHealth() + ", " + sp.gameMode.getGameModeForPlayer() + ", invulnerable " + sp.getAbilities().invulnerable + " " + sp.isInvulnerable() + " " + sp.invulnerableTime);
+            }); }
         }
         if (suit && t == 50) run(mc, p, "damage @s 2 minecraft:mob_attack");
         if (BOND && (c[0].contains("cross") || c[0].endsWith("older_look")) && t == 40 || c[0].contains("blade") && (t == 12 || t == 26 || t == 54)) blow(mc, p);
         boolean runs = c[0].contains("storm_runs");
         if (runs) { boolean go = t >= BEFORE && t < 124; mc.options.keyUp.setDown(go); mc.options.keySprint.setDown(go); }
-        if (c[0].endsWith("swims") && t >= BEFORE) { p.setSprinting(true); p.setSwimming(true); p.setPose(net.minecraft.world.entity.Pose.SWIMMING); p.setDeltaMovement(0, 0, 0.18); }
+        if (c[0].endsWith("swims") && t >= BEFORE) { p.setSprinting(true); p.setSwimming(true); p.setPose(net.minecraft.world.entity.Pose.SWIMMING); p.setDeltaMovement(0, 0, BOND ? 0 : 0.18); }
         if (c[0].endsWith("glides") && !p.isFallFlying()) { p.startFallFlying(); ClientShot.onServer(mc, p, sp -> sp.startFallFlying()); }
         if (STORM && t == 30 && c[0].contains("hit") || c[0].equals("9_storm_older_look") && t == 30) blow(mc, p);
         boolean runsOut = c[0].contains("runs_out");
