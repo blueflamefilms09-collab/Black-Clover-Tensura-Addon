@@ -1,0 +1,357 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:outfit_wizard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.outfit_armour.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.outfit_armour.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "have_outfit_kimono": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_kimono"
+          }
+        ]
+      }
+    },
+    "have_outfit_knight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_knight"
+          }
+        ]
+      }
+    },
+    "have_outfit_noble_coat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_noble_coat"
+          }
+        ]
+      }
+    },
+    "have_outfit_mage_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_mage_robe"
+          }
+        ]
+      }
+    },
+    "have_outfit_rogue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_rogue"
+          }
+        ]
+      }
+    },
+    "have_outfit_fighter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_fighter"
+          }
+        ]
+      }
+    },
+    "have_outfit_paladin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_paladin"
+          }
+        ]
+      }
+    },
+    "have_outfit_assassin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_assassin"
+          }
+        ]
+      }
+    },
+    "have_outfit_berserker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_berserker"
+          }
+        ]
+      }
+    },
+    "have_outfit_wizard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_wizard"
+          }
+        ]
+      }
+    },
+    "have_outfit_samurai": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_samurai"
+          }
+        ]
+      }
+    },
+    "have_outfit_druid": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_druid"
+          }
+        ]
+      }
+    },
+    "have_outfit_archer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_archer"
+          }
+        ]
+      }
+    },
+    "have_outfit_ranger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_ranger"
+          }
+        ]
+      }
+    },
+    "have_outfit_warrior": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_warrior"
+          }
+        ]
+      }
+    },
+    "have_outfit_sorcerer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_sorcerer"
+          }
+        ]
+      }
+    },
+    "have_outfit_ninja": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_ninja"
+          }
+        ]
+      }
+    },
+    "have_outfit_thief": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_thief"
+          }
+        ]
+      }
+    },
+    "have_outfit_rune_sorcerer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_rune_sorcerer"
+          }
+        ]
+      }
+    },
+    "have_outfit_swarm_sorcerer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_swarm_sorcerer"
+          }
+        ]
+      }
+    },
+    "have_outfit_ember_sorcerer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_ember_sorcerer"
+          }
+        ]
+      }
+    },
+    "have_outfit_storm_sorcerer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_storm_sorcerer"
+          }
+        ]
+      }
+    },
+    "have_outfit_star_sorcerer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_star_sorcerer"
+          }
+        ]
+      }
+    },
+    "have_outfit_hex_sorcerer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_hex_sorcerer"
+          }
+        ]
+      }
+    },
+    "have_outfit_cleric": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_cleric"
+          }
+        ]
+      }
+    },
+    "have_outfit_monk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_monk"
+          }
+        ]
+      }
+    },
+    "have_outfit_bard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_bard"
+          }
+        ]
+      }
+    },
+    "have_outfit_necromancer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_necromancer"
+          }
+        ]
+      }
+    },
+    "have_outfit_warlock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_warlock"
+          }
+        ]
+      }
+    },
+    "have_outfit_artificer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_artificer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_outfit_kimono",
+      "have_outfit_knight",
+      "have_outfit_noble_coat",
+      "have_outfit_mage_robe",
+      "have_outfit_rogue",
+      "have_outfit_fighter",
+      "have_outfit_paladin",
+      "have_outfit_assassin",
+      "have_outfit_berserker",
+      "have_outfit_wizard",
+      "have_outfit_samurai",
+      "have_outfit_druid",
+      "have_outfit_archer",
+      "have_outfit_ranger",
+      "have_outfit_warrior",
+      "have_outfit_sorcerer",
+      "have_outfit_ninja",
+      "have_outfit_thief",
+      "have_outfit_rune_sorcerer",
+      "have_outfit_swarm_sorcerer",
+      "have_outfit_ember_sorcerer",
+      "have_outfit_storm_sorcerer",
+      "have_outfit_star_sorcerer",
+      "have_outfit_hex_sorcerer",
+      "have_outfit_cleric",
+      "have_outfit_monk",
+      "have_outfit_bard",
+      "have_outfit_necromancer",
+      "have_outfit_warlock",
+      "have_outfit_artificer"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

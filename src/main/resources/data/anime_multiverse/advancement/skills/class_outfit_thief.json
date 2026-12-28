@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/outfit_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:outfit_thief"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_thief.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_thief.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_outfit_thief_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_thief_hood"
+          }
+        ]
+      }
+    },
+    "have_outfit_thief": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_thief"
+          }
+        ]
+      }
+    },
+    "have_outfit_thief_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_thief_leggings"
+          }
+        ]
+      }
+    },
+    "have_outfit_thief_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_thief_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_outfit_thief_hood"
+    ],
+    [
+      "have_outfit_thief"
+    ],
+    [
+      "have_outfit_thief_leggings"
+    ],
+    [
+      "have_outfit_thief_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

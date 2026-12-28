@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/outfit_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:outfit_archer"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_archer.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_archer.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_outfit_archer_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_archer_hood"
+          }
+        ]
+      }
+    },
+    "have_outfit_archer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_archer"
+          }
+        ]
+      }
+    },
+    "have_outfit_archer_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_archer_leggings"
+          }
+        ]
+      }
+    },
+    "have_outfit_archer_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_archer_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_outfit_archer_hood"
+    ],
+    [
+      "have_outfit_archer"
+    ],
+    [
+      "have_outfit_archer_leggings"
+    ],
+    [
+      "have_outfit_archer_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

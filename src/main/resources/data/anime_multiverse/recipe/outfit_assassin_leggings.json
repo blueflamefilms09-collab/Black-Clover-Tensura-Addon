@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "minecraft:leather"
+    },
+    "T": {
+      "item": "minecraft:black_wool"
+    }
+  },
+  "pattern": [
+    "MMM",
+    "MTM",
+    "M M"
+  ],
+  "result": {
+    "id": "anime_multiverse:outfit_assassin_leggings",
+    "count": 1
+  }
+}

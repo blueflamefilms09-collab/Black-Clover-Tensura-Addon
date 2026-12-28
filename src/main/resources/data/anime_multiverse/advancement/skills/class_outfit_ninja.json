@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/outfit_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:outfit_ninja"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_ninja.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_ninja.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_outfit_ninja_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_ninja_hood"
+          }
+        ]
+      }
+    },
+    "have_outfit_ninja": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_ninja"
+          }
+        ]
+      }
+    },
+    "have_outfit_ninja_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_ninja_leggings"
+          }
+        ]
+      }
+    },
+    "have_outfit_ninja_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_ninja_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_outfit_ninja_hood"
+    ],
+    [
+      "have_outfit_ninja"
+    ],
+    [
+      "have_outfit_ninja_leggings"
+    ],
+    [
+      "have_outfit_ninja_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/outfit_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:outfit_monk"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_monk.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_monk.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_outfit_monk_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_monk_hood"
+          }
+        ]
+      }
+    },
+    "have_outfit_monk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_monk"
+          }
+        ]
+      }
+    },
+    "have_outfit_monk_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_monk_leggings"
+          }
+        ]
+      }
+    },
+    "have_outfit_monk_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_monk_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_outfit_monk_hood"
+    ],
+    [
+      "have_outfit_monk"
+    ],
+    [
+      "have_outfit_monk_leggings"
+    ],
+    [
+      "have_outfit_monk_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

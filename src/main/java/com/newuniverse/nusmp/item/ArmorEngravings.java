@@ -70,7 +70,38 @@ public final class ArmorEngravings {
             Map.entry("larksong", List.of(e("swift", 1), e("magic_capacity", 1), e("breathing_support", 1))),      // a long breath and quick feet
             Map.entry("gravebloom", List.of(e("spiritual_protection", 2), e("magicule_absorption", 1), e("vitality", 1))),      // the dead look after it
             Map.entry("hexbound", List.of(e("magic_protection", 2), e("magic_capacity", 1), e("severance_protection", 1))),      // the seals hold both ways
-            Map.entry("cogwright", List.of(e("sturdy", 2), e("elemental_resistance", 1), e("energy_protection", 1))));      // steam, sparks and rivets
+            Map.entry("cogwright", List.of(e("sturdy", 2), e("elemental_resistance", 1), e("energy_protection", 1))),      // steam, sparks and rivets
+            // the outfits of the avatar creator as armour
+            Map.entry("outfit_kimono", List.of(e("vigor", 2), e("swift", 1))),
+            Map.entry("outfit_knight", List.of(e("sturdy", 2), e("severance_protection", 1), e("vitality", 1))),
+            Map.entry("outfit_noble_coat", List.of(e("magic_capacity", 1), e("vitality", 1), e("swift", 1))),
+            Map.entry("outfit_mage_robe", List.of(e("magic_capacity", 2), e("magic_protection", 1))),
+            Map.entry("outfit_rogue", List.of(e("vigor", 2), e("swift", 1))),
+            Map.entry("outfit_fighter", List.of(e("vigor", 2), e("vitality", 1))),
+            Map.entry("outfit_paladin", List.of(e("holy_coat", 2), e("sturdy", 2), e("vitality", 1))),
+            Map.entry("outfit_assassin", List.of(e("swift", 2), e("vigor", 1))),
+            Map.entry("outfit_berserker", List.of(e("vigor", 2), e("sturdy", 1), e("vitality", 1))),
+            Map.entry("outfit_wizard", List.of(e("magic_capacity", 2), e("elemental_resistance", 1), e("breathing_support", 1))),
+            Map.entry("outfit_samurai", List.of(e("sturdy", 2), e("severance_protection", 1), e("vigor", 1))),
+            Map.entry("outfit_druid", List.of(e("restoration", 2), e("vitality", 1), e("elemental_resistance", 1))),
+            Map.entry("outfit_archer", List.of(e("swift", 1), e("breathing_support", 1), e("vigor", 1))),
+            Map.entry("outfit_ranger", List.of(e("swift", 2), e("vigor", 1))),
+            Map.entry("outfit_warrior", List.of(e("sturdy", 3), e("energy_protection", 1), e("vitality", 1))),
+            Map.entry("outfit_sorcerer", List.of(e("magic_capacity", 2), e("magic_protection", 1), e("magicule_absorption", 1))),
+            Map.entry("outfit_ninja", List.of(e("swift", 2), e("spiritual_protection", 1))),
+            Map.entry("outfit_thief", List.of(e("swift", 1), e("vigor", 1), e("energy_protection", 1))),
+            Map.entry("outfit_rune_sorcerer", List.of(e("magic_protection", 2), e("elemental_resistance", 1))),
+            Map.entry("outfit_swarm_sorcerer", List.of(e("elemental_resistance", 1), e("vitality", 1), e("swift", 1))),
+            Map.entry("outfit_ember_sorcerer", List.of(e("elemental_resistance", 2), e("magic_capacity", 1))),
+            Map.entry("outfit_storm_sorcerer", List.of(e("elemental_resistance", 1), e("swift", 1), e("magic_capacity", 1))),
+            Map.entry("outfit_star_sorcerer", List.of(e("magic_capacity", 2), e("spiritual_protection", 1))),
+            Map.entry("outfit_hex_sorcerer", List.of(e("magic_protection", 1), e("spiritual_protection", 2))),
+            Map.entry("outfit_cleric", List.of(e("holy_coat", 2), e("restoration", 2), e("vitality", 1))),
+            Map.entry("outfit_monk", List.of(e("sturdy", 2), e("vigor", 2))),
+            Map.entry("outfit_bard", List.of(e("swift", 1), e("magic_capacity", 1), e("breathing_support", 1))),
+            Map.entry("outfit_necromancer", List.of(e("spiritual_protection", 2), e("magicule_absorption", 1), e("vitality", 1))),
+            Map.entry("outfit_warlock", List.of(e("magic_protection", 2), e("magic_capacity", 1), e("severance_protection", 1))),
+            Map.entry("outfit_artificer", List.of(e("sturdy", 2), e("elemental_resistance", 1), e("energy_protection", 1))));
 
     /**
      * The armour relics (head, chest and feet defs of the relic catalog) by item id: the relic defs of waves 3, 6, 7, 14 and 15 name no engravings of their own, so this table gives
