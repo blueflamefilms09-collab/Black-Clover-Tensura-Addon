@@ -47,7 +47,11 @@ public final class GachaArmourClient {
     /** The bones of a humanoid with the pieces of one slot on them; null when the set has no files. */
     static ModelPart root(String npc, String which) {
         GachaBodyParts.Parts p = GachaBodyParts.armourPiece(npc, which);
-        if (p.tex() == null) return null;
+        return p.tex() == null ? null : root(p);
+    }
+
+    /** The bones of a humanoid with these pieces on them (also the players' own cloaks). */
+    public static ModelPart root(GachaBodyParts.Parts p) {
         Map<String, ModelPart> root = new HashMap<>();
         root.put("head", holder(p.head(), 0f, 0f, 0f));
         root.put("hat", holder(null, 0f, 0f, 0f));

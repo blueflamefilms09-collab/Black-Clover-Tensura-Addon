@@ -13,15 +13,17 @@ BADGES = {"Bull": ["g......g", "gg....gg", ".gggggg.", "..g..g..", "..gggg..", "
           "Rose": ["..gggg..", ".g....g.", "g..gg..g", "g.g.g..g", "g..gg.g.", ".g...g..", "..ggg...", "g..gg..g"], "Sword": ["......gg", ".....ggg", "....ggg.", "g..ggg..", ".gggg...", "..gg....", ".gggg...", "gg..g..."]}
 
 
-def cloak(d):
+def cloak(d, mats=None):          # mats: other colours and no clothes under it (export.py)
     pat = d.get("pattern", "Plain")
     def p(row, k):
         hit = {"Plain": lambda i: False, "Woven": lambda i: k % 2 and (i + 2 * k) % 4 == 0, "Stripes": lambda i: i % 4 == 1, "Diamonds": lambda i: (i + k) % 6 == 0 or (i - k) % 6 == 0}[pat]
         return "".join("M" if c == "m" and hit(i) else c for i, c in enumerate(row))
     P = lambda rows: [p(r, k) for k, r in enumerate(rows)]; side = lambda n, full: ["|".join([p("tttt" if i == n - 1 else "mmmm", i)] * 2 + [p("tttt" if i == n - 1 else "mmmm", i) if i < full else "....", p("tttt" if i == n - 1 else "mmmm", i)]) for i in range(n)]
-    c, t, l = (DYES.get(d[k], d[k]) for k in ("cloth", "trim", "lining")); a = Armour(CLOTH | {"m": ramp(c, 1.05), "M": [ramp(c, 1.05)[min(4, i + 1)] for i in range(5)], "t": ramp(t, 1), "q": ramp("#4a4652", 1), "l": ramp(l, .95), "f": ramp("#f1eff2", .55)})
-    clothes(a, "w", "q", "b"); shape = d["shape"]; flat = "mmmmmmmm"; m = lambda *v, **k: mantle(a, "m", "t", *v, **k)
-    if shape == "One Shoulder":
+    c, t, l = (DYES.get(d.get(k, "white"), d.get(k)) for k in ("cloth", "trim", "lining")); a = Armour(mats or CLOTH | {"m": ramp(c, 1.05), "M": [ramp(c, 1.05)[min(4, i + 1)] for i in range(5)], "t": ramp(t, 1), "q": ramp("#4a4652", 1), "l": ramp(l, .95), "f": ramp("#f1eff2", .55)})
+    if not mats: clothes(a, "w", "q", "b")
+    shape = d["shape"]; flat = "mmmmmmmm"; m = lambda *v, **k: mantle(a, "m", "t", *v, **k)
+    if shape is None: pass
+    elif shape == "One Shoulder":
         a.box("armorLeftArm", [4, 17, -2], [4, 7, 4], st(*P(["mmmm|mmmm|mmmm|mmmm"] * 3 + ["....|mmmm|mmmm|mmmm"] * 3), "....|tttt|tttt|tttt", top=["mmmm"] * 4), .62, seed=3, mirror=False)
         a.box("armorLeftArm", [8, 16, -2.5], [1, 3, 5], full("m", 1, 3, 5, left=["mmmmm", "mmmmm", "ttttt"], front=["m", "m", "t"], back=["m", "m", "t"]), 0, [0, 0, 9], [8.5, 19, 0], seed=4, mirror=False)
         body(a, "....|.....mmm|mmmm|mmmmm...", "....|.....tmm|mmmm|mmmmt...", *["....|.....tmm|mmmm|mmmmt..."] * 4, "....|......tt|tttt|tttt....", inf=.62, y=17, top=["...mmmmm", "....mmmm", ".....mmm", "......mm"])

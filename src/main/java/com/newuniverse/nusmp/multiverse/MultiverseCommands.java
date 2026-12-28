@@ -432,6 +432,7 @@ public final class MultiverseCommands {
             ServerPlayer p = ctx.getSource().getPlayerOrException();
             return com.newuniverse.nusmp.rebirth.AffinitySigilItem.setPick(p, StringArgumentType.getString(ctx, "magic")) ? 1 : fail(ctx, "Hold a Sigil of Affinity and pick a magic from its list.");
         })));
+        root.then(com.newuniverse.nusmp.cloak.CloakBoot.node());                                              // 7.87.0: /multiverse cloak <players> [1-6] [cores]
         root.then(MenuCommand.node());                                                                        // 7.51.0: /multiverse menu <name>: opens any menu for a test
         root.then(com.newuniverse.nusmp.heroweapon.tracker.WeaponTrackerService.node());                       // weapons: the Weapon Tracker screen (which hero weapons are free, taken, yours)
         d.register(root);

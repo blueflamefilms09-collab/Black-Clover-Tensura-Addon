@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "anime_multiverse:item/cloak_cloth",
+    "layer1": "anime_multiverse:item/cloak_trim",
+    "layer2": "anime_multiverse:item/cloak_lining",
+    "layer3": "anime_multiverse:item/cloak_clasp"
+  }
+}

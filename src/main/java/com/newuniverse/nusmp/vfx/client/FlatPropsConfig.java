@@ -22,7 +22,7 @@ public final class FlatPropsConfig {
     private static final ModConfigSpec.BooleanValue HERO_SOLID_PARTS;
     private static final ModConfigSpec.BooleanValue BIG_BOWS;
     private static final ModConfigSpec.DoubleValue BOW_SCALE;
-    private static final ModConfigSpec.BooleanValue SHIELD_STRAPS, CODEX_CONTENTS, WIKI_SEARCH, SYSTEM_FORGE, SYSTEM_MERGED, SYSTEM_EVOLVE, SYSTEM_BOOKS, LADY_SKIN_V2, SYSTEM_BOOT, SYSTEM_TILT, SYSTEM_POPOUT, GACHA_NPC_SKINS, GACHA_NPC_ARMOUR, FOLLOWER_LOOKS, FOLLOWER_ARMOUR, FOLLOWER_REMADE, FOLLOWER_EFFECTS, SQUAD_ROBES;
+    private static final ModConfigSpec.BooleanValue OWN_CLOAKS, SHIELD_STRAPS, CODEX_CONTENTS, WIKI_SEARCH, SYSTEM_FORGE, SYSTEM_MERGED, SYSTEM_EVOLVE, SYSTEM_BOOKS, LADY_SKIN_V2, SYSTEM_BOOT, SYSTEM_TILT, SYSTEM_POPOUT, GACHA_NPC_SKINS, GACHA_NPC_ARMOUR, FOLLOWER_LOOKS, FOLLOWER_ARMOUR, FOLLOWER_REMADE, FOLLOWER_EFFECTS, SQUAD_ROBES;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -62,6 +62,7 @@ public final class FlatPropsConfig {
         b.pop();
         b.push("robes");
         SQUAD_ROBES = b.comment("The robes of Black Bull, Golden Dawn, Silver Eagle, Crimson Lion and Coral Peacock look as in the series, on players and on armour stands. Off = the look they had before.").define("squadLook", true);
+        OWN_CLOAKS = b.comment("Show the cloaks that players sewed at the Cloak Table. Off = you do not see them (they still work).").define("ownCloaks", true);
         b.pop();
         SPEC = b.build();
     }
@@ -75,7 +76,12 @@ public final class FlatPropsConfig {
         modBus.addListener((ModConfigEvent.Reloading e) -> apply());
     }
 
+    /** Are the players' own cloaks drawn? */
+    public static boolean ownCloaks() { return ownCloaks; }
+    private static boolean ownCloaks = true;
+
     static void apply() {
+        try { ownCloaks = OWN_CLOAKS.get(); } catch (IllegalStateException notLoaded) { ownCloaks = true; }
         try { com.newuniverse.nusmp.item.RobeItem.newLooks = SQUAD_ROBES.get(); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.item.RobeItem.newLooks = true; }
         try { com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.setRemade(FOLLOWER_REMADE.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.setRemade(true); }
         try { com.newuniverse.nusmp.client.gacha.FollowerLook.setOn(FOLLOWER_LOOKS.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.gacha.FollowerLook.setOn(true); }

@@ -4,6 +4,7 @@
     "_note": "ids that may be registered WITHOUT a mapColor on purpose (glass-like or invisible blocks), each with a reason. Empty today: even the invisible dimensional_rift has a colour."
   },
   "blocks": {
+    "cloak_table": "WOOD",
     "arena_return_sigil": "COLOR_LIGHT_BLUE",
     "relic_forge": "METAL",
     "linked_portal": "COLOR_PURPLE",

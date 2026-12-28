@@ -91,6 +91,7 @@ public final class NUCreativeTab {
                 com.newuniverse.nusmp.bossdrops.BossDropItems.addTo(o.apply(G.RELICS), o.apply(G.ARMOR));                         // the boss trophies (relic tab) and the Trophy Plate / Lucifero armour (armour tab)
                 com.newuniverse.nusmp.gachaarmour.GachaArmourItems.addTo(o.apply(G.ARMOR));                                       // ART-2 phase 5: the seven follower armour sets
                 com.newuniverse.nusmp.classarmour.ClassArmourItems.addTo(o.apply(G.ARMOR));                                       // the twelve class armours
+                com.newuniverse.nusmp.cloak.CloakBoot.addTo(o.apply(G.ARMOR)::accept);                                              // the Cloak Table and six sample cloaks
 
                 for (var relic : new net.neoforged.neoforge.registries.DeferredItem[]{com.newuniverse.nusmp.dungeon.nexus.relic.RelicItems.GLUTTON_CHALICE, com.newuniverse.nusmp.dungeon.nexus.relic.RelicItems.MANTLE_OF_THE_SCAVENGER,
                         com.newuniverse.nusmp.dungeon.nexus.relic.RelicItems.BAND_OF_THE_SPATIAL_ANCHOR, com.newuniverse.nusmp.dungeon.nexus.relic.RelicItems.DEVIL_BOUND_SHEATH, com.newuniverse.nusmp.dungeon.nexus.relic.RelicItems.GAMBLERS_GRIMOIRE_PAGE,

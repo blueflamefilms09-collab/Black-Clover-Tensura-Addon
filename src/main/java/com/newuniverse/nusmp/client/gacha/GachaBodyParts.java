@@ -79,7 +79,7 @@ public final class GachaBodyParts {
         } catch (Exception e) { return NONE; }
     }
 
-    static Parts build(String id, String suffix, java.util.function.Predicate<String> bones, JsonObject root) {
+    public static Parts build(String id, String suffix, java.util.function.Predicate<String> bones, JsonObject root) {
         JsonObject geo = root.getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();
         JsonObject desc = geo.getAsJsonObject("description");
         int tw = desc.get("texture_width").getAsInt(), th = desc.get("texture_height").getAsInt();

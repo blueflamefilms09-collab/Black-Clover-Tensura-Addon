@@ -38,7 +38,7 @@ public final class MenuCommand {
     public static volatile Consumer<String> clientOpen;
 
     /** Opened by client.ui.MenuDoors; MenuCommandTest keeps both lists the same. */
-    static final List<String> CLIENT = List.of("hub", "codex", "wiki", "compat", "engravings", "kingdoms", "status", "beasts", "gacha_pool", "summoner", "weapon_book", "order_wheel", "order_book", "system_edit", "system_stats", "gui_size", "gui_move");
+    static final List<String> CLIENT = List.of("hub", "codex", "wiki", "compat", "engravings", "kingdoms", "status", "beasts", "gacha_pool", "summoner", "weapon_book", "order_wheel", "order_book", "system_edit", "system_stats", "gui_size", "gui_move", "cloak_table");
     static final Map<String, Consumer<ServerPlayer>> SERVER = new TreeMap<>(Map.ofEntries(
             Map.entry("veldanava", p -> { NamelessReward.grant(p, 1, 3, true); NamelessReward.offer(p); }),
             Map.entry("hall_miren", p -> { NamelessReward.grant(p, 1, 1, false); NamelessReward.offer(p, 1); }),
