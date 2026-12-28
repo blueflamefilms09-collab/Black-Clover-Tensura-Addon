@@ -69,8 +69,8 @@ public final class SaiyanTail {
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new Tail(p.getUUID(), tail));
         });
         bus.addListener((PlayerEvent.StartTracking e) -> {
-            if (e.getEntity() instanceof ServerPlayer viewer && e.getTarget() instanceof ServerPlayer target && SENT.containsKey(target.getUUID()))
-                PacketDistributor.sendToPlayer(viewer, new Tail(target.getUUID(), SENT.get(target.getUUID())));
+            if (e.getEntity() instanceof ServerPlayer viewer && e.getTarget() instanceof ServerPlayer target)          // "no tail" too: he may have lost it while the viewer was away
+                PacketDistributor.sendToPlayer(viewer, new Tail(target.getUUID(), SENT.getOrDefault(target.getUUID(), 0)));
         });
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));
     }

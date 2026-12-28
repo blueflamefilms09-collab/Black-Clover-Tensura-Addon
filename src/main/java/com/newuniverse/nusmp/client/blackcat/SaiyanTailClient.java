@@ -69,6 +69,12 @@ public final class SaiyanTailClient {
         });
     }
 
+    /** The tree step whose tail this client draws on the player ("" = none); the multiplayer test asks. */
+    public static String shown(UUID player) {
+        Integer tail = TAILS.get(player);
+        return tail == null ? "" : SaiyanTree.ALL.get(tail - 1).id();
+    }
+
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.isPaused() || TAILS.isEmpty()) return;
