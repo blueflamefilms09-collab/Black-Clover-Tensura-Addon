@@ -69,6 +69,11 @@ public final class PaintingBook {
         VfxSpawn.send(p.serverLevel(), VfxShape.PAINT_STROKE, from, to, color, ticks, width);
     }
 
+    /** One effect drawn with a spell's own art ({@link SpellLooks}). */
+    private static void art(ServerPlayer p, int look, int part, VfxShape shape, Vec3 from, Vec3 to, int color, int ticks, float power) {
+        VfxSpawn.look(p.serverLevel(), look, part, shape, null, from, to, color, ticks, power);
+    }
+
     /** A sticky ink splash at 'at': slows what walks in it; once dry (after half its time) it roots them. {@code look}: the spell whose drawing the splash is ({@link SpellLooks}). */
     private static void stickyInk(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode, Vec3 at, float r, int ticks, int color, boolean root, int look) {
         ServerLevel level = p.serverLevel();
@@ -145,8 +150,10 @@ public final class PaintingBook {
         LivingEntity t = GrimoireBook.target(p, 24);
         Vec3 at = t != null ? t.position() : GrimoireBook.aim(p, 24);
         b.castCircle(p, 1.2f);
-        stroke(p, p.getEyePosition(), at, EARTH, 14, 0.6f);
-        VfxSpawn.send(p.serverLevel(), VfxShape.PAINT_BEAST, at, at.add(0, 3, 0), EARTH, 30, 1.8f);
+        art(p, SpellLooks.SPRING, SpellLooks.CAST, VfxShape.PAINT_STROKE, p.getEyePosition(), at, EARTH, 14, 0.6f);
+        Vec3 ahead = new Vec3(at.x - p.getX(), 0, at.z - p.getZ()).normalize();
+        art(p, SpellLooks.GIANT_ARM, SpellLooks.HIDE, VfxShape.PAINT_BEAST, at, at.add(0, 3, 0), EARTH, 30, 1.8f);
+        art(p, SpellLooks.GIANT_ARM, SpellLooks.CAST | SpellLooks.EXTRA, VfxShape.PAINT_BEAST, at.subtract(ahead.scale(4)), at, EARTH, 32, 1.8f);
         SpellRuntime.later(p.serverLevel(), 10, () -> {
             p.serverLevel().playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.IRON_GOLEM_ATTACK, SoundSource.PLAYERS, 1.5f, 0.6f);
             for (LivingEntity v : GrimoireBook.around(p, at, 2.5 * PaintStudio.size(i, p))) {
@@ -163,6 +170,7 @@ public final class PaintingBook {
         b.castCircle(p, 1.5f);
         ServerLevel level = p.serverLevel();
         float r = 6 * PaintStudio.size(i, p);
+        VfxSpawn.look(level, SpellLooks.TEMPESTS, SpellLooks.BURST | SpellLooks.EXTRA, VfxShape.PAINT_BEAST, p, p.position(), p.position(), FIRE, 100, PaintStudio.size(i, p));
         SpellRuntime.zone(level, 100, 5, age -> {
             float spin = age * 0.12f;
             for (int k = 0; k < 2; k++) {
@@ -170,8 +178,8 @@ public final class PaintingBook {
                 Vec3 c = p.position().add(Mth.cos(a) * r * 0.55, 0.2, Mth.sin(a) * r * 0.55);
                 int col = k == 0 ? FIRE : ICE;
                 if (age % 15 == 0) {
-                    VfxSpawn.send(level, VfxShape.PAINT_SPLAT, c, c.add(0, 1, 0), col, 20, 1.8f);
-                    stroke(p, c.add(Mth.cos(a + 1.2f) * 2, 2.5, Mth.sin(a + 1.2f) * 2), c, col, 12, 0.9f);
+                    art(p, SpellLooks.TEMPESTS, SpellLooks.HIDE, VfxShape.PAINT_SPLAT, c, c.add(0, 1, 0), col, 20, 1.8f);
+                    art(p, SpellLooks.TEMPESTS, SpellLooks.HIDE, VfxShape.PAINT_STROKE, c.add(Mth.cos(a + 1.2f) * 2, 2.5, Mth.sin(a + 1.2f) * 2), c, col, 12, 0.9f);
                 }
                 for (LivingEntity t : GrimoireBook.around(p, c, 2.6)) {
                     b.hurt(i, p, t, mode, 2.5f * PaintStudio.power(p));
@@ -192,14 +200,15 @@ public final class PaintingBook {
         ServerLevel level = p.serverLevel();
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 2));
         p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 160, 2));
-        VfxSpawn.send(level, VfxShape.PAINT_BEAST, p.position(), p.position().add(0, 2, 0), GOLD, 36, 2.6f);
+        art(p, SpellLooks.GODS_GAME, SpellLooks.HIDE, VfxShape.PAINT_BEAST, p.position(), p.position().add(0, 2, 0), GOLD, 36, 2.6f);
+        VfxSpawn.look(level, SpellLooks.GODS_GAME, SpellLooks.BURST | SpellLooks.EXTRA, VfxShape.PAINT_BEAST, p, p.position(), p.position(), GOLD, 160, 1f);
         SpellRuntime.zone(level, 160, 2, age -> {
             for (Projectile pr : level.getEntitiesOfClass(Projectile.class, p.getBoundingBox().inflate(4.5),
                     x -> x.getOwner() != p && !(x.getOwner() instanceof LivingEntity o && o.isAlliedTo(p)))) {
-                VfxSpawn.send(level, VfxShape.PAINT_SPLAT, pr.position(), pr.position().add(0, 1, 0), GOLD, 20, 0.6f);
+                art(p, SpellLooks.GODS_GAME, SpellLooks.CAST, VfxShape.PAINT_SPLAT, pr.position(), pr.position().add(0, 1, 0), GOLD, 12, 0.6f);
                 pr.discard();
             }
-            if (age % 40 == 0) VfxSpawn.send(level, VfxShape.PAINT_SPLAT, p.position(), p.position().add(0, 1, 0), GOLD, 40, 3.5f);
+            if (age % 40 == 0) art(p, SpellLooks.GODS_GAME, SpellLooks.HIDE, VfxShape.PAINT_SPLAT, p.position(), p.position().add(0, 1, 0), GOLD, 40, 3.5f);
         });
         return true;
     }
@@ -210,6 +219,8 @@ public final class PaintingBook {
         List<LivingEntity> foes = GrimoireBook.around(p, p.position(), 16 * PaintStudio.size(i, p));
         foes.sort((x, y) -> Double.compare(x.distanceToSqr(p), y.distanceToSqr(p)));
         int[] cols = {FIRE, 0xFF4AA8FF, WIND, EARTH, BOLT};
+        Vec3 mark = foes.isEmpty() ? GrimoireBook.aim(p, 20) : foes.get(0).getBoundingBox().getCenter();
+        art(p, SpellLooks.QUINTET, SpellLooks.CAST | SpellLooks.EXTRA, VfxShape.PAINT_STROKE, p.getEyePosition().add(0, 2.2, 0), mark, 0xFFF6C8, 30, 1f);
         for (int k = 0; k < 5; k++) {
             LivingEntity t = foes.isEmpty() ? null : foes.get(k % foes.size());
             Vec3 at = t != null ? t.getBoundingBox().getCenter() : GrimoireBook.aim(p, 20).add((k - 2) * 1.5, 0, 0);
@@ -217,7 +228,7 @@ public final class PaintingBook {
             float a = Mth.TWO_PI * k / 5;
             Vec3 start = p.getEyePosition().add(Mth.cos(a) * 1.2, 0.6 + Mth.sin(a) * 0.6, Mth.sin(a) * 1.2);
             SpellRuntime.later(p.serverLevel(), 2 + k * 3, () -> {
-                stroke(p, start, at, cols[el], 16, 0.8f);
+                art(p, SpellLooks.QUINTET, SpellLooks.CAST, VfxShape.PAINT_STROKE, start, at, cols[el], 16, 0.8f);
                 if (t == null || !t.isAlive()) return;
                 b.hurt(i, p, t, mode, 8f * PaintStudio.power(p));
                 switch (el) {
@@ -240,11 +251,12 @@ public final class PaintingBook {
         Vec3 side = new Vec3(-dir.z, 0, dir.x);
         float len = 16 * PaintStudio.size(i, p);
         level.playSound(null, p.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.PLAYERS, 0.8f, 1.4f);
+        art(p, SpellLooks.VALHALLA, SpellLooks.CAST | SpellLooks.EXTRA, VfxShape.PAINT_BEAST, p.position(), p.position().add(dir.scale(len)), GOLD, 50, 2f);
         for (int k = -3; k <= 3; k++) {
             Vec3 start = p.position().add(side.scale(k * 1.4)).add(dir.scale(1.5));
-            VfxSpawn.send(level, VfxShape.PAINT_BEAST, start, start.add(0, 2, 0), GOLD, 30, 1.2f);
+            art(p, SpellLooks.VALHALLA, SpellLooks.HIDE, VfxShape.PAINT_BEAST, start, start.add(0, 2, 0), GOLD, 30, 1.2f);
             int lane = k;
-            SpellRuntime.later(level, 14, () -> stroke(p, start.add(0, 1, 0), start.add(dir.scale(len)).add(0, 1, 0), lane % 2 == 0 ? GOLD : INK, 18, 1.1f));
+            SpellRuntime.later(level, 14, () -> art(p, SpellLooks.VALHALLA, SpellLooks.HIDE, VfxShape.PAINT_STROKE, start.add(0, 1, 0), start.add(dir.scale(len)).add(0, 1, 0), lane % 2 == 0 ? GOLD : INK, 18, 1.1f));
         }
         for (int k = 0; k < 4; k++) {                                                    // 0.44: four einherjar stay to fight
             Vec3 at = p.position().add(side.scale((k - 1.5) * 2.2)).add(dir.scale(3));

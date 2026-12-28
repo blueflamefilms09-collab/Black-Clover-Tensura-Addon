@@ -45,7 +45,7 @@ public final class FlowDraw {
 
     /** Is this effect drawn here? */
     public static boolean takes(VfxInstance inst) {
-        if (com.newuniverse.nusmp.vfx.SpellLooks.look(inst.payload.seed()) >= 0) return SolidSpells.flowing();
+        if (com.newuniverse.nusmp.vfx.SpellLooks.look(inst.payload.seed()) >= 0) return SolidSpells.flowing() || (com.newuniverse.nusmp.vfx.SpellLooks.part(inst.payload.seed()) & com.newuniverse.nusmp.vfx.SpellLooks.EXTRA) != 0;
         if (!has(inst.shape)) return false;
         if (inst.shape == VfxShape.MIX_NOVA) return mixed(inst.payload) != null;
         if (inst.shape == VfxShape.THUNDER_GLOVES || inst.shape == VfxShape.THUNDER_BOOTS) return inst.payload.followEntity() >= 0;
@@ -83,8 +83,8 @@ public final class FlowDraw {
         if (!takes(inst)) return false;
         int spell0 = com.newuniverse.nusmp.vfx.SpellLooks.look(inst.payload.seed());
         if (spell0 >= 0) {
-            int part = com.newuniverse.nusmp.vfx.SpellLooks.part(inst.payload.seed());
-            if (part < 3) trio((FlowTrios.SPELLS + spell0) * 3 + part, 0, inst, ctx, buf);
+            int part = com.newuniverse.nusmp.vfx.SpellLooks.part(inst.payload.seed()) & 3;
+            if (part < 3 && SolidSpells.flowing()) trio((FlowTrios.SPELLS + spell0) * 3 + part, 0, inst, ctx, buf);
             return true;
         }
         int trio = id(inst);
@@ -178,14 +178,16 @@ public final class FlowDraw {
         else if (worn && id >= FlowTrios.LATER && id % 3 == FlowTrios.BURST) size = id / 3 > FlowTrios.STEEL ? Math.max(0.9f, size * 0.5f) : size * (inst.duration <= 16 ? 0.3f : 0.5f);             // on a body: its own size, not three times larger
         if (id % 3 == FlowTrios.BURST) {
             if (kind != FlowTrios.WORN && FlowTrios.stood(id)) AT.setTranslation(AT.m30(), (float) ((worn ? a.y : floor(ctx, a, 1)) - cam.y) + 0.95f * size, AT.m32());
-            else if (worn) AT.rotateY(t * 0.03f);
+            else if (worn && id / 3 < FlowTrios.SPELLS) AT.rotateY(t * 0.03f);
+            else if (id / 3 == FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.GODS_GAME && ctx.level.getEntity(inst.payload.followEntity()) instanceof net.minecraft.world.entity.LivingEntity god)
+                AT.rotateY(-god.yBodyRot * ((float) Math.PI / 180));                       // the painted figure stands at his back
             else if (!ctx.level.getBlockState(BlockPos.containing(a.x, a.y - 0.3, a.z)).isAir()) AT.translate(0, 0.45f * Math.min(size, 2.5f), 0);      // sent from the ground: not half under it
         }
         int nth = puff ? 9 : nth(TRIOS + id);
         double far = Math.min(a.distanceTo(cam), b.distanceTo(cam)) - 3 * size;
         Entity me = Minecraft.getInstance().getCameraEntity();
         boolean inside = id / 3 >= FlowTrios.ELEMENTS && id % 3 == FlowTrios.BURST && (a.distanceToSqr(cam) < 2.25 * size * size || me != null && me.distanceToSqr(a) < Math.max(2.25, size * size));      // the eye stands in the blast (the caster's own, or the camera behind them): they see through it
-        begin(AT, ctx, inside ? Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 0.22f : 0.4f : worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
+        begin(AT, ctx, id / 3 >= FlowTrios.SPELLS && id / 3 != FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.CAMO ? 1f : inside ? Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 0.22f : 0.4f : worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
         if (id / 3 >= FlowTrios.SPELLS) {
             kind = inst.payload.color() & 0xFFFFFF;
             if (id / 3 == FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.CAMO) {      // the colours of the world round him

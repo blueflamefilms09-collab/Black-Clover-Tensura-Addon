@@ -755,3 +755,16 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - Admin: `/skilltest grant <player> book_painting`.
 - Not done: the other Painting spells (Living Illustration's effect stays, owner), the painted figures' weapons and armour, every
   other magic, signature spells.
+
+## Painter, batch 2 (2026-12-28, owner approved batch 1: "Looks good, next batch")
+
+- NEW: the old look of these had no such effect, so the new one is an extra packet (at most one per cast; none shown with
+  `visual.flowingMagic` off).
+- REPLACED (look only): Souterrain Giant's Strong Arm (a painted giant rises, its fist comes up under the target), Deux
+  Tempetes (a fire and an ice twister where the spell hurts), God's Game (bearded figure at your back, shots bend and splash
+  in gold), Master of Valhalla (winged-helmet giant with spear, three tornadoes down the path), Elemental Quintet (great
+  light sword, and each of the five strokes is its element).
+- KEPT: damage, cooldowns, the painted knights.
+- Cost: at most about 1,500 faces for one figure; the Quintet sends six effects at once, each under 700.
+- Admin: `/skilltest grant <player> book_painting`.
+- Not done: Painted Menagerie and the ten smaller Painting pages, the painted knights' weapons and armour.
