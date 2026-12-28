@@ -1,0 +1,34 @@
+{
+ "sway_sail_r": {
+  "file": "parts",
+  "cubes": 2
+ },
+ "sway_sail_l": {
+  "file": "parts",
+  "cubes": 2
+ },
+ "sway_hair": {
+  "file": "parts",
+  "cubes": 5
+ },
+ "sway_beard": {
+  "file": "parts",
+  "cubes": 3
+ },
+ "sway_cloak": {
+  "file": "parts",
+  "cubes": 10
+ },
+ "sway_cloak_end": {
+  "file": "parts",
+  "cubes": 7
+ },
+ "sway_tabard": {
+  "file": "armour",
+  "cubes": 3
+ },
+ "sway_strap": {
+  "file": "armour",
+  "cubes": 1
+ }
+}

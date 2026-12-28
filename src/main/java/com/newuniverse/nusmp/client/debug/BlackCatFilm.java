@@ -13,12 +13,12 @@ import net.minecraft.world.entity.player.Player;
 
 import java.io.File;
 
-/** The Black Thunder Awakening (commit token [shot-blackcat-film]) the Black Thunder Fang ([shot-blackcat-fang]) the Blackbolt Step ([shot-blackcat-step]) the jumping lightning ([shot-blackcat-pounce]) Thunder Domain ([shot-blackcat-domain]) or Cat Reflex ([shot-blackcat-reflex]) in the real game, every tick a picture in clientshot/film/NAME; the workflow joins them into videos. The game runs at 4 ticks a second meanwhile. CI only, client only. */
+/** The Black Thunder Awakening (commit token [shot-blackcat-film]) the Black Thunder Fang ([shot-blackcat-fang]) the Blackbolt Step ([shot-blackcat-step]) the jumping lightning ([shot-blackcat-pounce]) Thunder Domain ([shot-blackcat-domain]) Cat Reflex ([shot-blackcat-reflex]) Shadow Prowl ([shot-blackcat-prowl]) Predator Mark ([shot-blackcat-mark]) or Storm Charge ([shot-blackcat-storm]) in the real game, every tick a picture in clientshot/film/NAME; the workflow joins them into videos. The game runs at 4 ticks a second meanwhile. CI only, client only. */
 final class BlackCatFilm {
     private BlackCatFilm() {}
 
     /** name; time of the day; the camera beside the player (left, up, ahead), or "own" eyes; commands first, separated by a bar. */
-    private static final boolean BITE = "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")), DASH = "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")), JUMP = "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")), DOMAIN = "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")), DODGE = "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")), FIGHT = BITE || DASH || JUMP || DOMAIN || DODGE;
+    private static final boolean BITE = "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")), DASH = "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")), JUMP = "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")), DOMAIN = "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")), DODGE = "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")), PROWL = "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")), MARK = "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")), STORM = "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")), QUIET = DODGE || PROWL || MARK || STORM, FIGHT = BITE || DASH || JUMP || DOMAIN || QUIET;
     private static final String FOE = "summon minecraft:%s ~ ~ ~3 {NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:[\"shot\"],attributes:[{id:\"minecraft:generic.max_health\",base:500}],Health:500f}";
     private static final String[][] FANG = {
             {"1_fang_own_eyes", "noon", "own", foe("husk")},
@@ -69,14 +69,43 @@ final class BlackCatFilm {
             {"6_reflex_on_a_step", "noon", "4.6 2 0.6", CLEAR, "fill ~-3 ~ ~-3 ~3 ~ ~ minecraft:smooth_stone", "tp @s ~ ~1 ~", foe("husk", "~ ~ ~2.1"), BLADE},
             {"7_reflex_ravager_own_eyes", "noon", "own", CLEAR, foe("ravager", "~ ~ ~3")},
             {"8_reflex_older_look", "noon", "4.6 2 0.6", NEAR, BLADE}};
-    private static final String[][] CLIPS = DODGE ? DODGES : DOMAIN ? DOMAINS : JUMP ? JUMPS : DASH ? DASHES : BITE ? FANG : new String[][]{
+    private static final String[][] PROWLS = {
+            {"1_prowl_side_noon", "noon", "4.6 2.6 -0.6", NEAR},
+            {"2_prowl_own_eyes", "noon", "own", NEAR},
+            {"3_prowl_night", "midnight", "-4.2 2.6 -2.6", NEAR},
+            {"4_prowl_the_cat_walks_away", "noon", "5.5 2.6 0"},
+            {"5_prowl_low_roof_and_wall", "noon", "4.2 1.7 -0.6", "fill ~-3 ~3 ~-3 ~3 ~3 ~3 minecraft:smooth_stone", "fill ~-3 ~ ~3 ~3 ~2 ~3 minecraft:smooth_stone", NEAR},
+            {"6_prowl_on_a_step", "noon", "4.6 2 0.6", CLEAR, "fill ~-3 ~ ~-3 ~3 ~ ~ minecraft:smooth_stone", "tp @s ~ ~1 ~", foe("husk", "~ ~-1 ~2.1")},
+            {"7_prowl_ravager", "noon", "6.4 3.2 -0.5", CLEAR, foe("ravager", "~ ~ ~2.9")},
+            {"8_prowl_older_look", "noon", "4.6 2.6 -0.6", NEAR}};
+    private static final String[][] MARKS = {
+            {"1_mark_side_then_the_foe_dies", "noon", "4.2 2.2 -1.2", NEAR},
+            {"2_mark_own_eyes", "noon", "own", NEAR},
+            {"3_mark_night", "midnight", "-3.6 2.2 -1.6", NEAR},
+            {"4_mark_lost_to_another_foe", "noon", "5 2.6 -2.6", NEAR, foe("husk", "~-3 ~ ~2.1")},
+            {"5_mark_behind_a_low_wall", "noon", "4.4 2 0.6", "fill ~1 ~ ~-1 ~1 ~ ~4 minecraft:smooth_stone", NEAR},
+            {"6_mark_spider_own_eyes", "noon", "own", CLEAR, foe("spider", "~ ~ ~2.1"), "tp @s ~ ~ ~ 0 25"},
+            {"7_mark_ravager", "noon", "6.4 3.2 -2.5", foe("ravager", "~ ~ ~2.9")},
+            {"8_mark_runs_out_own_eyes", "noon", "own", NEAR},
+            {"9_mark_older_look", "noon", "4.2 2.2 -1.2", NEAR}};
+    private static final String[][] STORMS = {
+            {"1_storm_runs_from_behind", "noon", "behind"},
+            {"2_storm_runs_own_eyes", "noon", "own"},
+            {"3_storm_hit_side", "noon", "4.6 2.4 -2.2", NEAR},
+            {"4_storm_hit_own_eyes", "noon", "own", NEAR},
+            {"5_storm_hit_night", "midnight", "-4.2 2.4 -2.4", NEAR},
+            {"6_storm_swims", "noon", "behind"},
+            {"7_storm_glides", "noon", "behind", "item replace entity @s armor.chest with minecraft:elytra", "tp @s ~ ~60 ~ 0 0"},
+            {"8_storm_hit_ravager", "noon", "6.4 3.2 -2.5", foe("ravager", "~ ~ ~2.9")},
+            {"9_storm_older_look", "noon", "4.6 2.4 -2.2", NEAR}};
+    private static final String[][] CLIPS = STORM ? STORMS : MARK ? MARKS : PROWL ? PROWLS : DODGE ? DODGES : DOMAIN ? DOMAINS : JUMP ? JUMPS : DASH ? DASHES : BITE ? FANG : new String[][]{
             {"1_front_noon", "noon", "5.5 3.2 11"},
             {"2_behind_dusk", "13000", "4.5 3.4 -10"},
             {"3_own_eyes_noon", "noon", "own"},
             {"4_front_night", "midnight", "-5.5 3 11"},
             {"5_low_ceiling", "noon", "4 1.8 7", "fill ~-9 ~3 ~-9 ~9 ~3 ~14 minecraft:smooth_stone"},
             {"6_older_look", "noon", "5.5 3.2 11", "fill ~-9 ~3 ~-9 ~9 ~3 ~14 minecraft:air"}};
-    private static final int BEFORE = 4, TICKS = DODGE ? 36 : DASH || JUMP ? 56 : 116;
+    private static final int BEFORE = 4, TICKS = DODGE ? 36 : PROWL ? 62 : MARK ? 104 : STORM ? 66 : DASH || JUMP ? 56 : 116;
     private static int clip, t = -2;
     private static net.minecraft.world.phys.Vec3 stood;
 
@@ -105,21 +134,22 @@ final class BlackCatFilm {
             mc.setScreen(null);
             mc.setCameraEntity(p);
             mc.options.hideGui = true;
-            run(mc, p, "tick rate 20", "gamemode creative @s", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", FIGHT ? "difficulty normal" : "difficulty peaceful", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 400 -60 400 0 0", "blackcat race @s " + (DODGE ? 1 : 6), "time set " + c[1]);
+            run(mc, p, "tick rate 20", "gamemode creative @s", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", FIGHT ? "difficulty normal" : "difficulty peaceful", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 400 -60 400 0 0", "blackcat race @s " + (DODGE ? 1 : PROWL ? 2 : MARK ? 3 : STORM ? 4 : 6), "time set " + c[1]);
             ClientShot.onServer(mc, p, BlackCat::calmForShot);
-            ClientShot.onServer(mc, p, BlackCat::readyForShot);
+            if (!c[0].contains("storm_runs")) ClientShot.onServer(mc, p, BlackCat::readyForShot);                       // a run earns its own charges
             SolidSpells.setFlowing(!c[0].endsWith("older_look"));
-            if (FIGHT && !DODGE && !c[0].endsWith("opens")) press(mc, p, 0);                                                       // the Fang needs the awakening; its storm is over before the clip begins
+            if (FIGHT && !QUIET && !c[0].endsWith("opens")) press(mc, p, 0);                                                       // the Fang needs the awakening; its storm is over before the clip begins
             t = -1;
-            return clip == 0 ? 160 : FIGHT && !DODGE ? 130 : 60;
+            return clip == 0 ? 160 : FIGHT && !QUIET ? 130 : 60;
         }
         if (t == -1) {
             for (int i = 3; i < c.length; i++) run(mc, p, c[i]);
             mc.options.setCameraType(CameraType.FIRST_PERSON);
-            if (!c[2].equals("own")) {
+            if (c[2].equals("behind")) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            else if (!c[2].equals("own")) {
                 String[] at = c[2].split(" ");
                 double dx = Double.parseDouble(at[0]), dy = Double.parseDouble(at[1]), dz = Double.parseDouble(at[2]), look = FIGHT ? 1.4 : dy < 2 ? 1.5 : 2.9;
-                double mid = BITE ? 2 : DASH ? 4 : JUMP ? 3 : DODGE ? 1 : 0;
+                double mid = BITE ? 2 : DASH ? 4 : JUMP ? 3 : QUIET ? 1 : 0;
                 dz -= mid;                                                              // it looks at a place between the cat and the foe
                 float yaw = (float) Math.toDegrees(Math.atan2(dx, -dz)), pitch = (float) Math.toDegrees(Math.atan2(dy - look, Math.sqrt(dx * dx + dz * dz)));
                 ArmorStand cam = new ArmorStand(mc.level, p.getX() + dx, p.getY() + dy - 1.7775, p.getZ() + dz + mid);
@@ -137,7 +167,20 @@ final class BlackCatFilm {
         if (DODGE && t == BEFORE - 2) ClientShot.onServer(mc, p, sp -> sp.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, sp.getBoundingBox().inflate(6)).forEach(m -> m.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true)));
         if (DODGE && t == BEFORE) run(mc, p, "blackcat reflex @s");
         if (c[0].endsWith("walks_away") && t > BEFORE + 6 && t < 30) run(mc, p, "tp @s ~0.06 ~ ~-0.13");
-        if (t == BEFORE && !DODGE) { stood = p.position(); if (JUMP || c[0].startsWith("7_storm")) blow(mc, p); else if (!DOMAIN || c[0].endsWith("opens")) press(mc, p, BITE ? 2 : DASH ? 1 : 0); }
+        if (PROWL && t == BEFORE) ClientShot.onServer(mc, p, sp -> SkillAPI.getSkillsFrom(sp).getSkill(BlackCatSkills.SHADOW_PROWL.getId()).ifPresentOrElse(i -> com.newuniverse.nusmp.blackcat.BlackCatArts.prowl(sp, i), () -> ClientShot.say("blackcatfilm: the player does NOT have the skill")));
+        if (PROWL && (t == 34 || t == 58)) ClientShot.say("blackcatfilm: " + c[0] + " at " + t + " invisible " + p.isInvisible());
+        if (PROWL && t == 38 && !c[0].endsWith("walks_away")) blow(mc, p);
+        boolean runs = c[0].contains("storm_runs");
+        if (runs) { boolean go = t >= BEFORE && t < 124; mc.options.keyUp.setDown(go); mc.options.keySprint.setDown(go); }
+        if (c[0].endsWith("swims") && t >= BEFORE) { p.setSprinting(true); p.setSwimming(true); p.setPose(net.minecraft.world.entity.Pose.SWIMMING); p.setDeltaMovement(0, 0, 0.18); }
+        if (c[0].endsWith("glides") && !p.isFallFlying()) { p.startFallFlying(); ClientShot.onServer(mc, p, sp -> sp.startFallFlying()); }
+        if (STORM && t == 30 && c[0].contains("hit") || c[0].equals("9_storm_older_look") && t == 30) blow(mc, p);
+        boolean runsOut = c[0].contains("runs_out");
+        if (MARK && t >= BEFORE && t <= (runsOut ? 30 : 76) && (t - BEFORE) % 12 == 0) blow(mc, p);              // the first starts the count, the sixth closes the paw, the seventh only makes it flare
+        if (MARK && t == 84 && c[0].endsWith("another_foe")) run(mc, p, "tp @s ~-3 ~ ~");
+        if (MARK && t == 86 && c[0].endsWith("another_foe")) blow(mc, p);
+        if (MARK && t == 88 && c[0].endsWith("foe_dies")) run(mc, p, "kill @e[tag=shot]");
+        if (t == BEFORE && !QUIET) { stood = p.position(); if (JUMP || c[0].startsWith("7_storm")) blow(mc, p); else if (!DOMAIN || c[0].endsWith("opens")) press(mc, p, BITE ? 2 : DASH ? 1 : 0); }
         if (JUMP && t == BEFORE + 22) blow(mc, p);                                              // a second blow: the lightning of a real fight
         if (DASH && t == BEFORE + 3) ClientShot.say("blackcatfilm: " + c[0] + " moved " + p.position().subtract(stood) + ", hit " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(12), m -> m.hurtTime > 0).size());
         if (c[0].endsWith("over_a_hill") && t > BEFORE && t < 50) run(mc, p, "tp @s ~ " + (-60 + (p.getZ() > 416.7 ? 3 : p.getZ() > 412.7 ? 2 : p.getZ() > 407.7 ? 1 : 0)) + " ~0.3");
@@ -149,10 +192,10 @@ final class BlackCatFilm {
         if (c[0].endsWith("foe_runs") && t > BEFORE + 6 && t < 70) run(mc, p, "execute as @e[tag=shot] at @s run tp @s ~0.09 ~ ~0.05 ~4 ~");
         File dir = new File(mc.gameDirectory, "clientshot/film/" + c[0]);
         dir.mkdirs();
-        try (var image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+        if (!runsOut || t < 40 || t > 222) try (var image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
             image.writeToFile(new File(dir, String.format("f%04d.png", t)));
         } catch (java.io.IOException e) { ClientShot.say("blackcatfilm: frame failed " + e); }
-        if (++t > (DOMAIN && !c[0].endsWith("opens") ? 60 : TICKS)) { ClientShot.say("blackcatfilm: recorded " + c[0]); clip++; t = -2; }
+        if (++t > (DOMAIN && !c[0].endsWith("opens") ? 60 : runsOut ? 250 : runs ? 150 : TICKS)) { ClientShot.say("blackcatfilm: recorded " + c[0]); clip++; t = -2; }
         return 0;
     }
 }

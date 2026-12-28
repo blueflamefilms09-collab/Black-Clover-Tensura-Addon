@@ -1,0 +1,14 @@
+{
+ "name": "Tempest Dancer AFTER (proposal)",
+ "skin": "../model/tempest_dancer.png",
+ "slim": true,
+ "pose": {"arm_r": [44, 0, -72], "arm_l": [120, 0, -80], "leg_r": [-5, 5, 0], "leg_l": [7, 3, 0]},
+ "pieces": [
+  {"geo": "../model/tempest_dancer_parts.geo.json", "tex": "../model/tempest_dancer_parts.png", "glow": "../model/tempest_dancer_parts_glow.png"},
+  {"geo": "../model/tempest_dancer_armour.geo.json", "tex": "../model/tempest_dancer_armour.png", "glow": "../model/tempest_dancer_armour_glow.png"}
+ ],
+ "weapons": [
+  {"hand": "r", "mesh": "../weapon/tempest_fan.txt", "tex": "../weapon/tempest_fan.png", "glow": "../weapon/tempest_fan_glow.png", "length": 1.42, "grip": 0.3135, "tilt": 112, "at": [-5.5, 13.2, 0]},
+  {"hand": "l", "mesh": "../weapon/tempest_fan.txt", "tex": "../weapon/tempest_fan.png", "glow": "../weapon/tempest_fan_glow.png", "length": 1.42, "grip": 0.3135, "tilt": 132, "at": [5.5, 13.2, 0]}
+ ]
+}

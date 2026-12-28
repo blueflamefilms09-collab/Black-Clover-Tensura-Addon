@@ -6,7 +6,7 @@ package com.newuniverse.nusmp.client.relics.djinn;
  * particle tables, and how many particles a tick's share of a rate spawns.
  *
  * <p>{@link #NEW} {@code djinn/n_<id>/} (tools/relics/djinn_blocky.py) is the remade blocky armour; a light Djinn that has one wears it, unless {@code djinnLookClassic} is on.
- * {@link #BLENDER} {@code djinn/b_<id>/} (tools/blender/djinn/armour_*.py) is the same set modelled in Blender; it goes before the blocky one, unless {@code djinnBlockyArmour} is on.
+ * {@link #BLENDER} {@code djinn/b_<id>/} (tools/relics/djinn_blocky_*2.py) is the second look, cube-built too, with what each Djinn has in Magi (claws, tails, wings); it goes before the first blocky one, unless {@code djinnBlockyArmour} is on.
  *
  * <p>Three mesh sets exist per Djinn: {@link #BASE} {@code djinn/<id>/} (the old shared rig, kept as the fallback), {@link #UNIQUE}
  * {@code djinn/u_<id>/} and {@link #DARK} {@code djinn/d_<id>/}. A Djinn is drawn from ONE set: the first of the preferred chain whose marker piece

@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.labyrinth.mega.puzzle.rules;
 
+import com.newuniverse.nusmp.labyrinth.mega.puzzle.Fx;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Act;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Layout;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Params;
@@ -57,9 +58,13 @@ public final class TorchOrder extends PuzzleBase {
     @Override protected void handle(Act a) {
         if (a.kind() != Act.Kind.CLICK) return;
         int i = a.cell();
+        if (i == n && p.hidden()) {
+            say(a.actor(), "torn", 0);
+            return;
+        }
         if (i == n) {
             say(a.actor(), "recite", rules.size(), Integer.toString(rules.size()));
-            for (int[] r : rules) say(a.actor(), "rule", 0, "$colour." + NAMES[col[r[0]]], "$colour." + NAMES[col[r[1]]]);
+            clues().forEach(f -> say(a.actor(), f.key(), 0, f.more().toArray(new String[0])));
             return;
         }
         if (lit[i]) return;
@@ -76,6 +81,8 @@ public final class TorchOrder extends PuzzleBase {
             fail(a.actor(), 1, "hurt", "gutter");
         }
     }
+
+    @Override public List<Fx> clues() { return rules.stream().map(r -> Fx.say(-1, "rule", 0, "$colour." + NAMES[col[r[0]]], "$colour." + NAMES[col[r[1]]])).toList(); }
 
     private int count() {
         int k = 0;

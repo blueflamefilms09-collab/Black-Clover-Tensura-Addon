@@ -1,8 +1,12 @@
 package com.newuniverse.nusmp.labyrinth.mega.puzzle;
 
 import com.newuniverse.nusmp.dungeon.DungeonGuard;
+import com.newuniverse.nusmp.labyrinth.mega.MegaData;
 import com.newuniverse.nusmp.labyrinth.mega.MegaGrid;
+import com.newuniverse.nusmp.labyrinth.mega.Room;
+import com.newuniverse.nusmp.labyrinth.mega.Sector;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
+import com.newuniverse.nusmp.labyrinth.mega.mechanics.Area;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
@@ -40,6 +44,7 @@ public final class PuzzleSelfTests {
         SelfTests.register("puzzle.catalog", PuzzleSelfTests::catalog);
         SelfTests.register("puzzle.plan", PuzzleSelfTests::plan);
         SelfTests.register("puzzle.restore", PuzzleSelfTests::restore);
+        SelfTests.register("puzzle.hidden_clues", PuzzleSelfTests::clues);
         for (String id : PuzzleCatalog.ids()) SelfTests.register("puzzle." + id, server -> one(id, server));
     }
 
@@ -78,6 +83,39 @@ public final class PuzzleSelfTests {
         return SelfTests.standIn(level, name, ORIGIN.getX() - HALF + 1.5, MegaGrid.FLOOR_Y + 1, ORIGIN.getZ() - HALF + 1.5);
     }
 
+    /** The answer of a code lock is carved in other rooms of a real floor, can be read there, and the carvings go away again. */
+    private static SelfTests.Result clues(MinecraftServer server) {
+        ServerLevel level = SelfTests.mega(server);
+        if (level == null) return SelfTests.Result.fail("the Mega-Dungeon dimension is not loaded");
+        for (Sector s : MegaData.get(server).sectors()) {
+            if (!s.isFloor() || s.rooms.isEmpty()) continue;
+            Room room = s.rooms.get(0);
+            PuzzleInstance in = new PuzzleInstance("selftest:clues", "number_lock", level, s, room, Area.room(room.box), room.box.getCenter(), s.firstFloor(), s.theme.id(), "arcane", 4711L);
+            try {
+                Params plain = new Params(4711L, 1, 1);
+                HiddenClues c = HiddenClues.open(in, plain, level.getGameTime());
+                if (c == null) continue;                                                     // no room of this floor fits: the lock would tell it itself
+                if (HiddenClues.open(in, plain, level.getGameTime()) != c) return SelfTests.Result.fail("a second look carved a second set");
+                if (!c.params.hidden() || !PuzzleCatalog.create("number_lock", c.params).clues().equals(PuzzleCatalog.create("number_lock", plain).clues())) return SelfTests.Result.fail("the carvings belong to another board");
+                ServerPlayer p = SelfTests.standIn(level, "clue_reader", c.at.get(0).getX() + 0.5, c.at.get(0).getY() + 1.0, c.at.get(0).getZ() + 0.5);
+                int lines = 0;
+                for (int i = 0; i < c.at.size(); i++) {
+                    if (s.roomAt(c.at.get(i)) == room) return SelfTests.Result.fail("a carving stands in the puzzle's own room");
+                    if (!HiddenClues.click(p, c.at.get(i))) return SelfTests.Result.fail("the carving at " + c.at.get(i) + " cannot be read");
+                    lines += c.part(i).size();
+                }
+                if (lines != PuzzleCatalog.create("number_lock", c.params).clues().size()) return SelfTests.Result.fail("the carvings leave a part of the answer out");
+                List<BlockPos> at = List.copyOf(c.at);
+                HiddenClues.close(in.key);
+                for (BlockPos q : at) if (!level.getBlockState(q).isAir()) return SelfTests.Result.fail("a carving was left behind at " + q);
+                return SelfTests.Result.ok(at.size() + " carvings in other rooms of floor " + s.firstFloor() + ", " + lines + " facts, gone when solved");
+            } finally {
+                HiddenClues.close(in.key);
+            }
+        }
+        return SelfTests.Result.ok("skipped: no floor stands that has a place for a carving");
+    }
+
     // ---------------------------------------------------------------- one puzzle, end to end
     private static SelfTests.Result one(String id, MinecraftServer server) {
         ServerLevel level = SelfTests.mega(server);
@@ -92,8 +130,7 @@ public final class PuzzleSelfTests {
         String detail;
         try {
             for (PuzzleStage.Cell c : in.stage.cells) {
-                int layers = c.tile() ? 1 : c.height();
-                for (int l = 0; l < layers; l++) {
+                for (int l = 0; l < c.height(); l++) {
                     BlockState want = PuzzlePalette.state(c.palette(), in.rule.face(c.index(), l), in.flavour);
                     if (in.shown(c.index(), l) != want) return SelfTests.Result.fail("cell " + c.index() + " layer " + l + " shows " + in.shown(c.index(), l) + " but the rule says " + want);
                 }

@@ -38,8 +38,8 @@ import java.util.Map;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.smooth;
 
 /**
- * Puts {@link ThunderAwakening}, {@link ThunderFang}, {@link ThunderStep}, {@link ThunderPounce}, {@link ThunderDomain} and {@link CatReflex} into the world for {@code BlackThunderLayer}: where it stands, how much room it has, the darkened light, the cat's arms and the sound. {@code visual.flowingMagic} off = the layer draws its older look.
- * Cost: at most 2,600 faces for the first awakening of a frame, half the detail for the next two, a fifth for the rest; about 580 for an aura (the first four), then less; both less with the distance. A bite counts like an awakening for its 31 ticks and is about 60 faces after that; a step counts like one for its 26. A pounce is about 430 faces for 14 ticks (the first three of a frame), then less. A domain is about 1,190 faces for the first of a frame, a strike of it about 650 for 20 ticks. A dodge is about 210 faces for 25 ticks. Render thread only.
+ * Puts {@link ThunderAwakening}, {@link ThunderFang}, {@link ThunderStep}, {@link ThunderPounce}, {@link ThunderDomain}, {@link CatReflex}, {@link ShadowProwl}, {@link PredatorMark} and {@link StormCharge} into the world for {@code BlackThunderLayer}: where it stands, how much room it has, the darkened light, the cat's arms and the sound. {@code visual.flowingMagic} off = the layer draws its older look.
+ * Cost: at most 2,600 faces for the first awakening of a frame, half the detail for the next two, a fifth for the rest; about 580 for an aura (the first four), then less; both less with the distance. A bite counts like an awakening for its 31 ticks and is about 60 faces after that; a step counts like one for its 26. A pounce is about 430 faces for 14 ticks (the first three of a frame), then less. A domain is about 1,190 faces for the first of a frame, a strike of it about 650 for 20 ticks. A dodge is about 210 faces for 25 ticks. A prowl is about 600 faces for 24 ticks (the first two of a frame), its first blow about 440 for 18; the dark edge of your own view is 240, for yourself alone. Render thread only.
  */
 public final class ThunderFlow {
     private ThunderFlow() {}
@@ -168,6 +168,61 @@ public final class ThunderFlow {
         void place() { CatReflex.side = side; CatReflex.foe = foe; CatReflex.stand(own, room); }
     }
 
+    /** She goes into her shadow: it stays under her until she is gone, then it stays behind (it must not give her away). */
+    private static final class Prowl {
+        final VfxInstance inst; final float size; Vec3 at; boolean left;
+        Prowl(ClientLevel level, VfxInstance inst) {
+            this.inst = inst;
+            Vec3 p = inst.payload.from();
+            at = p.add(0, 0.3 - free(level, p.add(0, 0.3, 0), new Vec3(0, -1, 0), 3.3, 0.3), 0);
+            size = level.getEntity(inst.payload.followEntity()) instanceof LivingEntity e ? Math.clamp(e.getScale(), 0.4f, 3f) : 1;
+        }
+    }
+    /** Her first blow out of the shadow: the foe, its size, and how much room there is behind and above it for the great cat. */
+    private static final class Ambush {
+        final VfxInstance inst; final float yaw, foe, wide, big, back; Vec3 at;
+        Ambush(ClientLevel level, VfxInstance inst) {
+            this.inst = inst;
+            Vec3 feet = inst.payload.from(), way = feet.subtract(inst.payload.to());
+            Entity e = level.getEntity(inst.payload.followEntity());
+            foe = Math.clamp(e == null ? 1 : e.getBbHeight() / 1.8f, 0.5f, 2.5f); wide = Math.clamp(e == null ? 0.3f : e.getBbWidth() / 2, 0.2f, 1.5f);
+            yaw = (float) Math.atan2(way.x, way.z);
+            at = feet.add(0, 0.3 - free(level, feet.add(0, 0.3, 0), new Vec3(0, -1, 0), 3.3, 0.3), 0);
+            float want = Math.max(1.1f * ShadowProwl.size(foe), wide + 0.6f);
+            back = Math.max(wide + 0.3f, Math.min(want, (float) free(level, at.add(0, 1, 0), new Vec3(Math.sin(yaw), 0, Math.cos(yaw)), want + 0.2, want + 0.2) - 0.2f));
+            big = Math.max(0.5f, Math.min(ShadowProwl.size(foe), (float) free(level, at.add(0, 0.5, 0), new Vec3(0, 1, 0), 7, 7) / 2.9f + 0.17f));
+        }
+    }
+
+    /** The tails of a cat: how many, since when the last one, how much she runs and lies (followed softly), and where her body was drawn in this frame. */
+    private static final class Tails { VfxInstance inst; int n; float since, seen, run, lie; boolean posed; final Matrix4f body = new Matrix4f(); }
+    /** The tails let go: the foe, where its middle was last, its half width and its size. */
+    private static final class Lash {
+        final VfxInstance inst; final int n; final float wide, foe; Vec3 at;
+        Lash(ClientLevel level, VfxInstance inst) {
+            this.inst = inst; n = Math.clamp(Math.round(-inst.payload.power()), 1, 9); at = inst.payload.to();
+            Entity e = level.getEntity((int) inst.seed);
+            wide = Math.clamp(e == null ? 0.3f : e.getBbWidth() / 2, 0.15f, 1.5f); foe = Math.clamp(e == null ? 1 : e.getBbHeight() / 1.8f, 0.5f, 2f);
+        }
+    }
+    /** The mark on a foe: how many pieces, whether the last one is new, its size, where her hand was, and since when it is lost (-1 = it holds). */
+    private static final class Mark {
+        final VfxInstance inst; final int pieces; final boolean fresh; final float yaw, foe, wide, handX, handY, handZ; Vec3 at; float lost = -1;
+        Mark(ClientLevel level, VfxInstance inst, Mark old) {
+            this.inst = inst; at = inst.payload.from();
+            int id = inst.payload.followEntity(), cat = (int) inst.seed;
+            Entity e = level.getEntity(id), c = level.getEntity(cat);
+            pieces = Math.clamp((int) inst.payload.power(), 1, 5);
+            fresh = pieces < 5 || old == null || old.pieces < 5 || old.lost >= 0 || old.inst.payload.followEntity() != id;
+            float tall = e == null ? 10 * (inst.payload.power() - (int) inst.payload.power()) : e.getBbHeight();
+            foe = Math.clamp(tall / 1.8f, 0.3f, 2.5f); wide = Math.clamp(e == null ? 0.3f : e.getBbWidth() / 2, 0.15f, 1.5f);
+            Vec3 way = c == null ? new Vec3(0, 0, 1.9) : at.subtract(c.position());
+            yaw = (float) Math.atan2(way.x, way.z);
+            boolean mine = Bite.eyes(cat);
+            handX = mine ? -0.62f : -0.34f; handY = (float) -way.y + (mine ? 0.95f : 1.2f); handZ = (mine ? 0.75f : 0.5f) - (float) way.horizontalDistance();
+        }
+    }
+
     private static final Map<Integer, Stage> STAGES = new HashMap<>();
     private static final Map<Integer, Worn> WORN = new HashMap<>();
     /** By the cat that bites (the payload's seed is its id): it has one bite at a time. */
@@ -180,15 +235,24 @@ public final class ThunderFlow {
     private static final Map<Long, Strike> STRIKES = new HashMap<>();
     /** By the cat that dodged. */
     private static final Map<Integer, Dodge> DODGES = new HashMap<>();
+    /** By the cat that goes into the shadow. */
+    private static final Map<Integer, Prowl> PROWLS = new HashMap<>();
+    /** By the cat that struck out of it (the payload's seed is its id). */
+    private static final Map<Integer, Ambush> AMBUSHES = new HashMap<>();
+    /** By the cat whose prey it is (the payload's seed is its id): it has one prey at a time. */
+    private static final Map<Integer, Mark> MARKS = new HashMap<>();
+    /** By the cat that holds charges, and by the cat that lets them go. */
+    private static final Map<Integer, Tails> TAILS = new HashMap<>();
+    private static final Map<Integer, Lash> LASHES = new HashMap<>();
     private static final SoundEvent SOUND = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.awaken")), FANG = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.fang")), DASH = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.step"));
     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f(), FLAT = new Matrix4f();
     private static final Vector3f CAT = new Vector3f();
     private static final float OWN_TURN = 2.45f, OWN_BOW = 0.45f, DARK = 0.52f, BITE_DARK = 0.30f;
-    private static int frame, stages, auras, bites, steps, pounces, lands, strikes, dodges;
+    private static int frame, stages, auras, bites, steps, pounces, lands, strikes, dodges, prowls, marks, storms;
 
-    public static boolean takes(VfxShape s) { return (s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_AURA || s == VfxShape.BLACK_THUNDER_FANG || s == VfxShape.BLACK_THUNDER_STEP || s == VfxShape.BLACK_THUNDER_ARC || s == VfxShape.CAT_SOVEREIGN_DOMAIN || s == VfxShape.CAT_SOVEREIGN_STRIKE || s == VfxShape.CAT_REFLEX) && SolidSpells.flowing(); }
-    public static void clear() { STAGES.clear(); WORN.clear(); BITES.clear(); STEPS.clear(); LANDS.clear(); STRIKES.clear(); DODGES.clear(); }
-    public static int planCost(VfxInstance inst, double distance) { return inst.shape == VfxShape.BLACK_THUNDER_ARC ? distance > 32 ? 900 : 1800 : inst.shape == VfxShape.CAT_SOVEREIGN_STRIKE ? distance > 32 ? 1400 : 2700 : inst.shape == VfxShape.CAT_REFLEX ? 1000 : inst.shape == VfxShape.BLACK_THUNDER_FANG && inst.age() > ThunderFang.GONE ? 400 : inst.shape != VfxShape.BLACK_THUNDER_AURA ? FlowDraw.planCost(distance) : distance > 48 ? 700 : 2400; }
+    public static boolean takes(VfxShape s) { return (s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_AURA || s == VfxShape.BLACK_THUNDER_FANG || s == VfxShape.BLACK_THUNDER_STEP || s == VfxShape.BLACK_THUNDER_ARC || s == VfxShape.CAT_SOVEREIGN_DOMAIN || s == VfxShape.CAT_SOVEREIGN_STRIKE || s == VfxShape.CAT_REFLEX || s == VfxShape.CAT_SHADOW_PROWL || s == VfxShape.CAT_PREDATOR_MARK || s == VfxShape.CAT_STORM_CHARGE) && SolidSpells.flowing(); }
+    public static void clear() { STAGES.clear(); WORN.clear(); BITES.clear(); STEPS.clear(); LANDS.clear(); STRIKES.clear(); DODGES.clear(); PROWLS.clear(); AMBUSHES.clear(); MARKS.clear(); TAILS.clear(); LASHES.clear(); hiddenTill = 0; veil = 0; }
+    public static int planCost(VfxInstance inst, double distance) { return inst.shape == VfxShape.BLACK_THUNDER_ARC ? distance > 32 ? 900 : 1800 : inst.shape == VfxShape.CAT_SOVEREIGN_STRIKE ? distance > 32 ? 1400 : 2700 : inst.shape == VfxShape.CAT_REFLEX ? 1000 : inst.shape == VfxShape.CAT_SHADOW_PROWL ? 2600 : inst.shape == VfxShape.CAT_PREDATOR_MARK ? inst.age() < 12 ? 2800 : 2000 : inst.shape == VfxShape.CAT_STORM_CHARGE ? (int) (inst.payload.power() < 0 ? 1200 - 440 * inst.payload.power() : 500 + 320 * inst.payload.power()) : inst.shape == VfxShape.BLACK_THUNDER_FANG && inst.age() > ThunderFang.GONE ? 400 : inst.shape != VfxShape.BLACK_THUNDER_AURA ? FlowDraw.planCost(distance) : distance > 48 ? 700 : 2400; }
 
     public static void spawn(VfxInstance inst) {
         ClientLevel level = Minecraft.getInstance().level;
@@ -212,6 +276,46 @@ public final class ThunderFlow {
         if (inst.shape == VfxShape.CAT_REFLEX) {
             DODGES.values().removeIf(d -> d.inst.done());
             DODGES.put(id, new Dodge(level, inst));
+            return;
+        }
+        if (inst.shape == VfxShape.CAT_SHADOW_PROWL) {
+            Entity me = Minecraft.getInstance().player;
+            if (inst.payload.power() > 0) {                                                         // the seconds she stays unseen
+                PROWLS.values().removeIf(p -> p.inst.done());
+                PROWLS.put(id, new Prowl(level, inst));
+                if (me != null && me.getId() == id) { hiddenFrom = level.getGameTime(); hiddenTill = hiddenFrom + (long) (inst.payload.power() * 20); }
+                return;
+            }
+            AMBUSHES.values().removeIf(a -> a.inst.done());
+            AMBUSHES.put((int) inst.seed, new Ambush(level, inst));
+            Prowl p = PROWLS.get((int) inst.seed);
+            if (p != null) p.left = true;
+            if (me != null && me.getId() == (int) inst.seed) hiddenTill = 0;
+            return;
+        }
+        if (inst.shape == VfxShape.CAT_STORM_CHARGE) {
+            TAILS.values().removeIf(w -> w.inst.done());
+            LASHES.values().removeIf(l -> l.inst.done());
+            if (inst.payload.power() < 0) {
+                Tails w = TAILS.remove(id);
+                if (w != null) w.inst.expire();
+                LASHES.put(id, new Lash(level, inst));
+                return;
+            }
+            Tails w = TAILS.computeIfAbsent(id, k -> new Tails());
+            int n = Math.clamp(Math.round(inst.payload.power()), 1, 9);
+            if (n > w.n) w.since = level.getGameTime() % 24000;
+            w.n = n;
+            if (w.inst != null) w.inst.expire();                                                    // only the newest is drawn
+            w.inst = inst;
+            return;
+        }
+        if (inst.shape == VfxShape.CAT_PREDATOR_MARK) {
+            MARKS.values().removeIf(k -> k.inst.done());
+            Mark old = MARKS.get((int) inst.seed);
+            if (inst.payload.power() == 0) { if (old != null && old.lost < 0) old.lost = old.inst.age(); return; }
+            if (old != null) old.inst.expire();                                                     // one running effect for each cat, however fast she strikes
+            MARKS.put((int) inst.seed, new Mark(level, inst, old));
             return;
         }
         if (inst.shape == VfxShape.BLACK_THUNDER_FANG) {
@@ -251,13 +355,16 @@ public final class ThunderFlow {
     /** Draws the effect and says so, or false = the layer draws its older look. */
     public static boolean render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (!takes(inst.shape)) return false;
-        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); stages = auras = bites = steps = pounces = lands = strikes = dodges = 0; }
+        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); stages = auras = bites = steps = pounces = lands = strikes = dodges = prowls = marks = storms = 0; }
         if (inst.shape == VfxShape.BLACK_THUNDER_FANG) { bite(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.BLACK_THUNDER_STEP) { step(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.BLACK_THUNDER_ARC) { pounce(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.CAT_SOVEREIGN_DOMAIN) { domain(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.CAT_SOVEREIGN_STRIKE) { strike(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.CAT_REFLEX) { dodge(inst, ctx, buf); return true; }
+        if (inst.shape == VfxShape.CAT_SHADOW_PROWL) { if (inst.payload.power() > 0) prowl(inst, ctx, buf); else ambush(inst, ctx, buf); return true; }
+        if (inst.shape == VfxShape.CAT_STORM_CHARGE) { if (inst.payload.power() < 0) lash(inst, ctx, buf); else tails(inst, ctx, buf); return true; }
+        if (inst.shape == VfxShape.CAT_PREDATOR_MARK) { mark(inst, ctx, buf); return true; }
         int id = inst.payload.followEntity();
         Stage s = STAGES.get(id);
         boolean own = FollowerFxLayer.ownEyes(inst);
@@ -392,6 +499,150 @@ public final class ThunderFlow {
         CatReflex.draw(FlowDraw.MESH, inst.ageTicks(ctx.partialTick));
         FlowDraw.put(AT, buf);
     }
+    private static void prowl(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        Prowl p = PROWLS.get(inst.payload.followEntity());
+        if (p == null || p.inst != inst) return;
+        float t = inst.ageTicks(ctx.partialTick);
+        p.left |= t >= ShadowProwl.GONE;
+        if (!p.left && ctx.level.getEntity(inst.payload.followEntity()) instanceof Entity e) { Vec3 at = e.getPosition(ctx.partialTick); p.at = new Vec3(at.x, e.onGround() ? at.y : Math.min(p.at.y, at.y), at.z); }
+        AT.translation((float) (p.at.x - ctx.camPos.x), (float) (p.at.y - ctx.camPos.y), (float) (p.at.z - ctx.camPos.z)).scale(p.size);
+        int nth = prowls++;
+        FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth < 2 ? 1f : nth < 6 ? 0.5f : 0.2f) * far(p.at.distanceTo(ctx.camPos)));
+        ShadowProwl.vanish(FlowDraw.MESH, t, Bite.eyes(inst.payload.followEntity()));
+        FlowDraw.put(AT, buf);
+    }
+    /** It is the foe's own shadow: it goes where the foe goes. */
+    private static void ambush(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        Ambush a = AMBUSHES.get((int) inst.seed);
+        if (a == null || a.inst != inst) return;
+        Entity foe = ctx.level.getEntity(inst.payload.followEntity());
+        if (foe != null) {
+            if (foe.isInvisible()) return;                                                          // it must not give somebody else away
+            Vec3 p = foe.getPosition(ctx.partialTick); a.at = new Vec3(p.x, foe.onGround() ? p.y : Math.min(a.at.y, p.y), p.z);
+        }
+        ShadowProwl.foe = a.foe; ShadowProwl.wide = a.wide; ShadowProwl.big = a.big; ShadowProwl.back = a.back; ShadowProwl.mine = Bite.eyes(inst.payload.followEntity());
+        AT.translation((float) (a.at.x - ctx.camPos.x), (float) (a.at.y - ctx.camPos.y), (float) (a.at.z - ctx.camPos.z)).rotateY(a.yaw);
+        int nth = prowls++;
+        FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth < 2 ? 1f : nth < 6 ? 0.5f : 0.2f) * far(a.at.distanceTo(ctx.camPos)));
+        ShadowProwl.strike(FlowDraw.MESH, inst.ageTicks(ctx.partialTick));
+        FlowDraw.put(AT, buf);
+    }
+
+    /** The paw on the prey. It looks at whoever looks at it, in front of the foe's arms but never past a wall, and falls to ash when the mark is lost or the foe dies. */
+    private static void mark(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        Mark k = MARKS.get((int) inst.seed);
+        if (k == null || k.inst != inst) return;
+        int id = inst.payload.followEntity();
+        Entity foe = ctx.level.getEntity(id);
+        float t = inst.ageTicks(ctx.partialTick), end = inst.duration - PredatorMark.ASH;
+        if (k.lost < 0 && (t >= end || foe == null || foe instanceof LivingEntity e && e.isDeadOrDying())) k.lost = Math.min(t, end);
+        if (k.lost >= 0 && t - k.lost >= PredatorMark.ASH) { inst.expire(); return; }
+        if (foe != null) {
+            if (foe.isInvisible() || Bite.eyes(id)) return;                                         // it must not give somebody away, nor stand in the prey's own view
+            k.at = foe.getPosition(ctx.partialTick);
+        }
+        Entity me = Minecraft.getInstance().player;
+        int mine = me == null ? -1 : me.getId();
+        if ((int) inst.seed != mine) for (Mark o : MARKS.values())                                  // two cats, one prey: your own mark, else the newest
+            if (o != k && o.lost < 0 && !o.inst.done() && o.inst.payload.followEntity() == id && ((int) o.inst.seed == mine || o.inst.age() < inst.age())) return;
+        Vec3 mid = k.at.add(0, PredatorMark.MIDDLE * k.foe, 0), way = ctx.camPos.subtract(mid);
+        float far = (float) way.length(), want = Math.min(1.4f * k.wide + 0.3f, far - 0.9f);
+        if (far < 0.7f) return;
+        float deep = Math.max(0.05f, Math.min(want, (float) free(ctx.level, mid, way.scale(1 / far), want + 0.15, want + 0.15) - 0.12f));
+        PredatorMark.foe = k.foe; PredatorMark.deep = deep;
+        PredatorMark.s = Math.min(PredatorMark.size(k.foe, k.wide) * Math.clamp((far - deep) / Math.max(0.1f, far - k.wide - 0.16f), 0.4f, 1.2f), 0.5f * (far - deep));      // nearer to you, but not larger; close up it leaves you your view
+        PredatorMark.handX = k.handX; PredatorMark.handY = k.handY; PredatorMark.handZ = k.handZ;
+        AT.translation((float) (k.at.x - ctx.camPos.x), (float) (k.at.y - ctx.camPos.y), (float) (k.at.z - ctx.camPos.z)).rotateY(k.yaw);
+        int nth = marks++;
+        FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth < 2 ? 1f : nth < 6 ? 0.5f : 0.2f) * far(far));
+        PredatorMark.draw(FlowDraw.MESH, k.pieces, k.fresh, t, k.lost < 0 ? -1 : t - k.lost, ctx.level.getGameTime() % 24000 + ctx.partialTick);
+        FlowDraw.put(AT, buf, 6);
+    }
+
+    /** The cat's body as it is drawn right now, neck at 0: the tails hang on it, so they go with every pose. */
+    public static void body(Entity e, com.mojang.blaze3d.vertex.PoseStack pose) {
+        Tails w = TAILS.isEmpty() ? null : TAILS.get(e.getId());
+        if (w == null || RenderSystem.getProjectionMatrix().m23() == 0) return;                      // the figure in the inventory is not the one in the world
+        w.body.set(pose.last().pose()).translate(0, 1.5f, 0).rotateX((float) Math.PI);              // a model stands on its head and looks back
+        w.posed = true;
+    }
+    /** One packet a second; the clock of the world joins them. When none comes any more the tails fade. */
+    private static void tails(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        int id = inst.payload.followEntity();
+        Tails w = TAILS.get(id);
+        if (w == null || w.inst != inst) return;
+        Entity cat = ctx.level.getEntity(id);
+        boolean posed = w.posed, own = Bite.eyes(id);
+        w.posed = false;
+        if (cat == null || cat.isInvisible() || !own && (!posed || gone(cat, ctx.partialTick))) return;
+        float now = ctx.level.getGameTime() % 24000 + ctx.partialTick, soft = 1 - (float) Math.exp(-0.25 * Math.clamp(now - w.seen, 0f, 20f)), speed = (float) Math.hypot(cat.getX() - cat.xo, cat.getZ() - cat.zo);
+        w.seen = now;
+        w.run += (smooth(speed / 0.26f) - w.run) * soft;
+        w.lie += ((cat instanceof LivingEntity e && (e.isVisuallySwimming() || e.isFallFlying()) ? 1 : 0) - w.lie) * soft;
+        if (own) {
+            Matrix4f view = RenderSystem.getProjectionMatrix();
+            StormCharge.viewX = 1 / Math.max(0.2f, Math.abs(view.m00())); StormCharge.viewY = 1 / Math.max(0.2f, Math.abs(view.m11()));
+            CAT.set(ctx.camRight).negate().cross(ctx.camUp);
+            AT.set(-ctx.camRight.x, -ctx.camRight.y, -ctx.camRight.z, 0, ctx.camUp.x, ctx.camUp.y, ctx.camUp.z, 0, CAT.x, CAT.y, CAT.z, 0, 0, 0, 0, 1);
+        } else AT.set(w.body);
+        StormCharge.lie = w.lie;
+        int nth = storms++;
+        FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth < 3 ? 1f : nth < 8 ? 0.5f : 0.2f) * far(cat.position().distanceTo(ctx.camPos)));
+        StormCharge.draw(FlowDraw.MESH, w.n, now - w.since < 0 ? 100 : now - w.since, w.run, inst.ageTicks(ctx.partialTick) - (inst.duration - StormCharge.FADE - 1), now, own);
+        FlowDraw.put(AT, buf, 6);
+    }
+    /** Out of her back, over her shoulders, into the foe, wherever both go. */
+    private static void lash(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        int id = inst.payload.followEntity();
+        Lash l = LASHES.get(id);
+        if (l == null || l.inst != inst) return;
+        Entity cat = ctx.level.getEntity(id), foe = ctx.level.getEntity((int) inst.seed);
+        if (foe != null) l.at = foe.getPosition(ctx.partialTick).add(0, foe.getBbHeight() / 2, 0);
+        boolean own = Bite.eyes(id);
+        float size = cat instanceof LivingEntity e ? Math.clamp(e.getScale(), 0.4f, 3f) : 1;
+        Vec3 at = own ? ctx.camPos.subtract(0, 1.62 * size, 0) : cat == null ? inst.payload.from() : cat.getPosition(ctx.partialTick), way = l.at.subtract(at);
+        StormCharge.foeZ = Math.max(0.3f, (float) way.horizontalDistance() / size); StormCharge.foeY = (float) way.y / size; StormCharge.foe = l.foe / size; StormCharge.front = Math.min(l.wide / size, StormCharge.foeZ - 0.2f);
+        AT.translation((float) (at.x - ctx.camPos.x), (float) (at.y - ctx.camPos.y), (float) (at.z - ctx.camPos.z)).rotateY((float) Math.atan2(way.x, way.z)).scale(size);
+        int nth = storms++;
+        FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth < 3 ? 1f : nth < 8 ? 0.5f : 0.2f) * far(at.distanceTo(ctx.camPos)));
+        StormCharge.lash(FlowDraw.MESH, l.n, inst.ageTicks(ctx.partialTick), ctx.level.getGameTime() % 24000 + ctx.partialTick, own);
+        FlowDraw.put(AT, buf, 2);
+    }
+
+    private static Entity lent;
+    private static long hiddenFrom, hiddenTill;
+    private static float veil, veilAt;
+    /** The game makes her invisible at once; while her shadow swallows her (13 ticks) her body is still drawn, lower and lower. Looks only: nobody but this renderer sees the borrowed flag, and {@link #giveBack} returns it. */
+    public static boolean sink(Entity e, com.mojang.blaze3d.vertex.PoseStack pose, float partial) {
+        Prowl p = PROWLS.isEmpty() ? null : PROWLS.get(e.getId());
+        if (p == null || p.left || p.inst.done() || !SolidSpells.flowing() || !e.isInvisible()) return false;
+        float t = p.inst.ageTicks(partial);
+        if (t >= ShadowProwl.GONE) return false;
+        giveBack();
+        e.setInvisible(false); lent = e;
+        pose.translate(0, -2.25f * p.size * ShadowProwl.sunk(t), 0);
+        return true;
+    }
+    public static void giveBack() { if (lent != null) { lent.setInvisible(true); lent = null; } }
+
+    /** While nobody sees you, the dark stands round your own view; it goes with your first blow, or when the invisibility ends in any other way. */
+    public static void edge(float partial) {
+        Minecraft mc = Minecraft.getInstance();
+        if (hiddenTill == 0 && veil == 0 || mc.level == null || mc.player == null) return;
+        long tick = mc.level.getGameTime();
+        float now = tick % 24000 + partial, want = tick < hiddenTill && mc.player.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY) ? smooth((tick - hiddenFrom + partial - 6) / 5) : 0, step = 0.3f * Math.clamp(now - veilAt, 0f, 4f);
+        veilAt = now;
+        veil += Math.clamp(want - veil, -step, step);
+        if (tick >= hiddenTill && veil == 0) hiddenTill = 0;
+        if (veil < 0.01f || !SolidSpells.flowing() || !Bite.eyes(mc.player.getId())) return;
+        MagicMesh m = FlowDraw.MESH.begin(0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 1);
+        ShadowProwl.edge(m, 0, 0, 0, 1, 1, now, veil);
+        if (m.quads() == 0) return;
+        var b = sheet();
+        for (int i = 0; i < m.quads() * 4; i++) b.addVertex(m.pos[i * 3], m.pos[i * 3 + 1], 0).setColor(m.col[i]);
+        sheetDone(b);
+    }
+
     /** For its three ticks as lightning the cat has no body (BlackCatClient). */
     public static boolean gone(Entity e, float partial) {
         Step s = STEPS.isEmpty() ? null : STEPS.get(e.getId());
@@ -439,6 +690,13 @@ public final class ThunderFlow {
         float dark = dark(cam, partial);
         if (dark < 0.01f) return;
         int c = (int) (dark * 255) << 24 | 0x05030B;
+        var b = sheet();
+        b.addVertex(-1, -1, 0).setColor(c); b.addVertex(1, -1, 0).setColor(c); b.addVertex(1, 1, 0).setColor(c); b.addVertex(-1, 1, 0).setColor(c);
+        sheetDone(b);
+        fog(dark);
+    }
+    /** Coloured faces straight on the screen, -1..1 each way, over all that is drawn so far. */
+    private static com.mojang.blaze3d.vertex.BufferBuilder sheet() {
         RenderSystem.backupProjectionMatrix();
         RenderSystem.setProjectionMatrix(FLAT, VertexSorting.ORTHOGRAPHIC_Z);
         var view = RenderSystem.getModelViewStack();
@@ -446,13 +704,13 @@ public final class ThunderFlow {
         RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         RenderSystem.enableBlend(); RenderSystem.defaultBlendFunc(); RenderSystem.disableDepthTest(); RenderSystem.depthMask(false); RenderSystem.disableCull();
-        var b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        b.addVertex(-1, -1, 0).setColor(c); b.addVertex(1, -1, 0).setColor(c); b.addVertex(1, 1, 0).setColor(c); b.addVertex(-1, 1, 0).setColor(c);
+        return Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+    }
+    private static void sheetDone(com.mojang.blaze3d.vertex.BufferBuilder b) {
         BufferUploader.drawWithShader(b.buildOrThrow());
         RenderSystem.enableCull(); RenderSystem.depthMask(true); RenderSystem.enableDepthTest(); RenderSystem.disableBlend();
-        view.popMatrix(); RenderSystem.applyModelViewMatrix();
+        RenderSystem.getModelViewStack().popMatrix(); RenderSystem.applyModelViewMatrix();
         RenderSystem.restoreProjectionMatrix();
-        fog(dark);
     }
     /** The game sets the fog colour anew every frame, and once more right before the clouds (StormFogMixin): what it draws after the sheet, far clouds and rain, fades into the dark as well. */
     public static void cloudFog(float partial) {

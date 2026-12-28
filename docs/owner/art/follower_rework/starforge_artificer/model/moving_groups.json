@@ -1,0 +1,110 @@
+{
+ "crown_right": {
+  "bone": "x_head",
+  "cubes": [
+   0,
+   7
+  ],
+  "motion": "4 deg back, 3 deg sideways, period 70",
+  "file": "starforge_artificer_parts"
+ },
+ "crown_left": {
+  "bone": "x_head",
+  "cubes": [
+   8,
+   13
+  ],
+  "motion": "the same, 9 ticks later, period 66",
+  "file": "starforge_artificer_parts"
+ },
+ "mane_right": {
+  "bone": "x_head",
+  "cubes": [
+   14,
+   19
+  ],
+  "motion": "5 deg, period 58",
+  "file": "starforge_artificer_parts"
+ },
+ "mane_left": {
+  "bone": "x_head",
+  "cubes": [
+   20,
+   25
+  ],
+  "motion": "5 deg, period 62",
+  "file": "starforge_artificer_parts"
+ },
+ "nape": {
+  "bone": "x_head",
+  "cubes": [
+   26,
+   29
+  ],
+  "motion": "4 deg outward, period 54",
+  "file": "starforge_artificer_parts"
+ },
+ "fringe": {
+  "bone": "x_head",
+  "cubes": [
+   30,
+   33
+  ],
+  "motion": "2 deg, period 64",
+  "file": "starforge_artificer_parts"
+ },
+ "star": {
+  "bone": "x_body",
+  "cubes": [
+   4,
+   4
+  ],
+  "motion": "turns 1.5 deg a tick over the anvil and bobs half a pixel",
+  "file": "starforge_artificer_parts"
+ },
+ "star_ring": {
+  "bone": "x_body",
+  "cubes": [
+   5,
+   5
+  ],
+  "motion": "turns the other way in its own plane, 0.75 deg a tick",
+  "file": "starforge_artificer_parts"
+ },
+ "earrings": {
+  "bone": "x_head",
+  "cubes": [
+   34,
+   35
+  ],
+  "motion": "8 deg, period 34",
+  "file": "starforge_artificer_parts"
+ },
+ "skirt_front": {
+  "bone": "armorBody",
+  "cubes": [
+   8,
+   10
+  ],
+  "motion": "each panel 4 deg and with its own leg",
+  "file": "starforge_artificer_armour"
+ },
+ "coat_tails": {
+  "bone": "armorBody",
+  "cubes": [
+   11,
+   13
+  ],
+  "motion": "4 deg outward and with the stride, periods 72 to 84",
+  "file": "starforge_artificer_armour"
+ },
+ "pendant": {
+  "bone": "armorBody",
+  "cubes": [
+   18,
+   20
+  ],
+  "motion": "8 deg on its chain, period 46",
+  "file": "starforge_artificer_armour"
+ }
+}

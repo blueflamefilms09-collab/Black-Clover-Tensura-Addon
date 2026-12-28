@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_andromalius); 5 parts
-place -0.40775 -0.40775 45.000 0.054879 -13.600
+place -0.33189 -0.33189 45.000 0.034299 -13.600
 gripxyz 0.000 9.000 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

@@ -63,7 +63,7 @@ public final class SaiyanTech3SelfTests {
             var ex = TensuraStorages.getExistenceFrom(p);
             double max = SaiyanKi.max(p);
             if (ex == null || !(max > 1.0)) return Result.ok("the techniques were NOT exercised (the stand-in has no Tensura magicule data)");
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             s.stamina = SaiyanManager.staminaMax(s);
             s.readyAt.clear();
 
@@ -96,7 +96,7 @@ public final class SaiyanTech3SelfTests {
             p.setXRot(0f);
 
             // God Bind: holds the zombie, lets it go
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             String bind;
             if (SaiyanTechniques3.bind(p, s, r, now)) {
                 if (r.tech3.bindTarget == null || s.ready("bind", now) || s.uses("bind") != 1) return Result.fail("God Bind did not hold the foe or start its cool-down");
@@ -112,7 +112,7 @@ public final class SaiyanTech3SelfTests {
 
             // Dragon Fist: refused while untrained, runs and ends once unlocked
             s.readyAt.clear();
-            ex.setMagicule(max);
+            SaiyanKi.set(p, max);
             s.stamina = SaiyanManager.staminaMax(s);
             s.training.clear();
             if (SaiyanTechniques3.dragon(p, s, r, now)) return Result.fail("Dragon Fist worked without the martial training");

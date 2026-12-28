@@ -455,6 +455,30 @@ add(du + "mega_path_hard", du + "mega", "The Long Way Down", "\"Left is safe. Ri
     "minecraft:iron_boots", ev("mega.path", arg="hard"), xp=30)
 add(du + "mega_path_cursed", du + "mega_path_hard", "Signed in Blood", "\"The dungeon always pays. It also always collects.\" - an old dungeon explorer. Take a cursed path in the Mega-Dungeon.",
     "minecraft:crying_obsidian", ev("mega.path", arg="cursed"), frame="goal", xp=80)
+# 7.68.0: carved clues and five new puzzle kinds (labyrinth.mega.puzzle)
+add(du + "mega_clue", du + "mega", "Read the Room, Then the Next", "\"The one who built this wanted you to look around first.\" - an old dungeon explorer. Read a carving that belongs to a puzzle in another room of the Mega-Dungeon.",
+    "minecraft:chiseled_stone_bricks", ev("mega.clue"), xp=20)
+add(du + "mega_ice_path", du + "mega_clue", "Cold Feet", "\"Do not fight the ice. Ask it where it is going.\" - an old dungeon explorer. Solve an Ice Path in the Mega-Dungeon.",
+    "minecraft:packed_ice", ev("mega.puzzle", arg="ice_path"), xp=30)
+add(du + "mega_boulder_room", du + "mega_clue", "Push Your Luck", "\"Think first. The boulder will not say sorry.\" - an old dungeon explorer. Solve a Boulder Room in the Mega-Dungeon.",
+    "minecraft:mossy_cobblestone", ev("mega.puzzle", arg="boulder_room"), xp=30)
+add(du + "mega_portal_maze", du + "mega_clue", "Been Here Before", "\"I walked through nine doors and met myself twice.\" - an old dungeon explorer. Solve a Portal Maze in the Mega-Dungeon.",
+    "minecraft:obsidian", ev("mega.puzzle", arg="portal_maze"), xp=30)
+add(du + "mega_water_board", du + "mega_clue", "Down the Drain", "\"Water never lies about where it wants to go.\" - an old dungeon explorer. Solve a Water Board in the Mega-Dungeon.",
+    "minecraft:water_bucket", ev("mega.puzzle", arg="water_board"), xp=30)
+add(du + "mega_three_spirits", du + "mega_clue", "Two of Them Lied", "\"One of us is honest. It is not me.\" - a spirit of the dungeon. Solve the riddle of the Three Spirits in the Mega-Dungeon.",
+    "minecraft:soul_lantern", ev("mega.puzzle", arg="three_spirits"), xp=30)
+# 7.69.0: the goals of locked rooms and the rule of every ten floors (labyrinth.mega.lockdown, labyrinth.mega.twist)
+add(du + "mega_twist", du + "mega", "House Rules", "\"Read the sign first. The last party did not.\" - an old dungeon explorer. Come into ten floors of the Mega-Dungeon that have their own rule.",
+    "minecraft:warped_sign", ev("mega.twist"), xp=20)
+add(du + "mega_goal_hold", du + "mega", "Stand Your Ground", "\"Everyone runs from the light. Try standing in it.\" - an old dungeon explorer. Open a locked room by holding its circle.",
+    "minecraft:glowstone", ev("mega.room_goal", arg="hold"), xp=30)
+add(du + "mega_goal_crystals", du + "mega", "Bad for Business", "\"The crystals pay for the lock. So break the bank.\" - an old dungeon explorer. Open a locked room by breaking its crystals.",
+    "minecraft:amethyst_cluster", ev("mega.room_goal", arg="crystals"), xp=30)
+add(du + "mega_goal_survive", du + "mega", "Forty-Five Seconds", "\"You do not have to win. You only have to still be here.\" - an old dungeon explorer. Open a locked room by staying alive.",
+    "minecraft:clock", ev("mega.room_goal", arg="survive"), xp=30)
+add(du + "mega_goal_hunt", du + "mega", "The One That Glows", "\"Forget the others. That one has the seal.\" - an old dungeon explorer. Open a locked room by killing the marked one.",
+    "minecraft:spectral_arrow", ev("mega.room_goal", arg="hunt"), xp=30)
 # 7.36.0: the Overstay Boss (labyrinth.mega.overstay)
 add(du + "mega_overstay_escape", du + "mega", "Run, Adventurer", "\"Do not look back. If you can hear its claws, you are still alive.\" - Ryu Lion. Take the stairs while the Juggernaut hunts your floor.",
     "minecraft:leather_boots", ev("mega.overstay_escape"), frame="goal", xp=80, chat=True)
@@ -684,6 +708,12 @@ NEW_GIFTS = {   # the newer followers that have a kit: the first gift stands bet
     "heavenpiercer": "\"I gave the sky an arrow. I can spare you a feather.\"",
     "primordial_dragon": "\"I do not share my hoard. Take it before I think again.\"",
     "grace_of_the_first_dawn": "\"Hold out your hands. The morning is not heavy.\"",
+    "hearthguard": "\"Hands out. It is hot, so do not say I did not warn you.\"",
+    "thornbow": "\"Mind the thorns. The good part is behind them.\"",
+    "dusk_acolyte": "\"Take a little of the evening with you. It keeps.\"",
+    "ironvine": "\"I pruned this one for you. It still bites.\"",
+    "sparkwright": "\"It probably will not explode. Probably!\"",
+    "mistwalker": "\"Rain does not ask who it falls on. Here, hold some.\"",
 }
 for n_, (cid, nm, line, ic) in enumerate(FOLLOWERS):
     add(fo + cid, fo + ("first" if n_ < NEW_FROM else "first_new"), "Called: " + nm, line + " Call " + nm + " to your side.", ic, ev("gacha.summon", 1, cid), xp=15)

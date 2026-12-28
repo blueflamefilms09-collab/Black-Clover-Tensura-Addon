@@ -33,10 +33,10 @@
  },
  "anheteps_sunscourge": {
   "class": "whip",
-  "fraction": 0.111,
+  "fraction": 0.213,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 11.393,
+  "y": 37.602,
   "z": 0.0
  },
  "anneal_blade": {
@@ -121,10 +121,10 @@
  },
  "aurliels_seraph_halberd": {
   "class": "glaive",
-  "fraction": 0.273,
+  "fraction": 0.306,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 55.455,
+  "y": 76.689,
   "z": 0.0
  },
  "aurora_lantern": {
@@ -452,7 +452,7 @@
   "fraction": 0.186,
   "source": "gripxyz",
   "x": -22.896,
-  "y": 43.73,
+  "y": -7.226,
   "z": 0.0
  },
  "brooch_pin": {
@@ -905,10 +905,10 @@
  },
  "dead_blade": {
   "class": "glaive",
-  "fraction": 0.231,
+  "fraction": 0.288,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 37.169,
+  "y": 59.872,
   "z": 0.0
  },
  "death_gaze": {
@@ -1105,10 +1105,10 @@
  },
  "djinn_weapon_amon": {
   "class": "greatsword",
-  "fraction": 0.1,
+  "fraction": 0.204,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -4.2,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_amon_dark": {
@@ -1152,11 +1152,11 @@
   "z": -0.875
  },
  "djinn_weapon_baal": {
-  "class": "spear",
-  "fraction": 0.33,
+  "class": "longsword",
+  "fraction": 0.152,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 8.1,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_baal_dark": {
@@ -1288,11 +1288,11 @@
   "z": 0.52
  },
  "djinn_weapon_crocell": {
-  "class": "staff",
-  "fraction": 0.4,
+  "class": "katana",
+  "fraction": 0.23,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 10.0,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_crocell_dark": {
@@ -1337,10 +1337,10 @@
  },
  "djinn_weapon_focalor": {
   "class": "glaive",
-  "fraction": 0.331,
+  "fraction": 0.237,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 9.5,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_focalor_dark": {
@@ -1368,11 +1368,11 @@
   "z": 0.0
  },
  "djinn_weapon_furfur": {
-  "class": "club",
-  "fraction": 0.221,
+  "class": "sabre",
+  "fraction": 0.217,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -1.6,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_furfur_dark": {
@@ -1545,10 +1545,10 @@
  },
  "djinn_weapon_valefor": {
   "class": "handitem",
-  "fraction": 0.48,
+  "fraction": 0.28,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -1.7,
+  "y": -2.0,
   "z": 0.0
  },
  "djinn_weapon_valefor_dark": {
@@ -1576,11 +1576,11 @@
   "z": 0.0
  },
  "djinn_weapon_vepar": {
-  "class": "hammer",
-  "fraction": 0.248,
+  "class": "longsword",
+  "fraction": 0.224,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -6.6,
+  "y": -3.0,
   "z": 0.0
  },
  "djinn_weapon_vepar_dark": {
@@ -1609,10 +1609,10 @@
  },
  "djinn_weapon_zagan": {
   "class": "staff",
-  "fraction": 0.4,
+  "fraction": 0.303,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 8.3,
+  "y": -9.0,
   "z": 0.0
  },
  "djinn_weapon_zagan_dark": {
@@ -1625,10 +1625,10 @@
  },
  "djinn_weapon_zepar": {
   "class": "battleaxe",
-  "fraction": 0.25,
+  "fraction": 0.227,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 0.0,
+  "y": -5.0,
   "z": 0.0
  },
  "djinn_weapon_zepar_dark": {
@@ -1673,10 +1673,10 @@
  },
  "dragoons_halberd": {
   "class": "glaive",
-  "fraction": 0.26,
+  "fraction": 0.309,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 53.529,
+  "y": 75.322,
   "z": 0.0
  },
  "drakefang_greatsword": {
@@ -1745,10 +1745,10 @@
  },
  "efreetis_kusarigama": {
   "class": "scythe",
-  "fraction": 0.383,
+  "fraction": 0.513,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 59.456,
+  "y": 79.026,
   "z": 0.0
  },
  "elders_spear": {
@@ -2161,10 +2161,10 @@
  },
  "junglethorn_whip": {
   "class": "coilwhip",
-  "fraction": 0.277,
+  "fraction": 0.239,
   "source": "gripxyz",
   "x": 0.082,
-  "y": 5.304,
+  "y": -7.791,
   "z": -0.225
  },
  "katana_of_carnage": {
@@ -2833,10 +2833,10 @@
  },
  "leviathans_crown_trident": {
   "class": "trident",
-  "fraction": 0.262,
+  "fraction": 0.328,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 54.18,
+  "y": 84.175,
   "z": 0.0
  },
  "lich_dust_pendant": {
@@ -3097,10 +3097,10 @@
  },
  "nekrathuls_pact_scythe": {
   "class": "scythe",
-  "fraction": 0.546,
+  "fraction": 0.434,
   "source": "gripxyz",
   "x": -2.758,
-  "y": 117.667,
+  "y": 93.37,
   "z": -1.553
  },
  "nightfalls_reach": {
@@ -3161,18 +3161,18 @@
  },
  "otherworld_trident": {
   "class": "trident",
-  "fraction": 0.262,
+  "fraction": 0.402,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -34.895,
+  "y": -21.951,
   "z": 0.0
  },
  "overprotective_halberd": {
   "class": "glaive",
-  "fraction": 0.262,
+  "fraction": 0.28,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 51.961,
+  "y": 70.443,
   "z": 1.9
  },
  "palladion": {
@@ -3201,10 +3201,10 @@
  },
  "phoenix_flame": {
   "class": "glaive",
-  "fraction": 0.278,
+  "fraction": 0.284,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 62.24,
+  "y": 76.426,
   "z": 0.0
  },
  "primal_chaos": {
@@ -3257,10 +3257,10 @@
  },
  "ravens_wing": {
   "class": "glaive",
-  "fraction": 0.475,
+  "fraction": 0.362,
   "source": "gripxyz",
   "x": 0.496,
-  "y": 116.258,
+  "y": 99.418,
   "z": 0.791
  },
  "recovery_salve": {
@@ -3425,10 +3425,10 @@
  },
  "seraph_wing_halberd": {
   "class": "glaive",
-  "fraction": 0.242,
+  "fraction": 0.277,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 4.121,
+  "y": -4.236,
   "z": 0.0
  },
  "serpant_head_staff": {
@@ -3561,10 +3561,10 @@
  },
  "silver_wind_mountain_glaive": {
   "class": "glaive",
-  "fraction": 0.362,
+  "fraction": 0.532,
   "source": "gripxyz",
   "x": 1.233,
-  "y": 85.952,
+  "y": 127.777,
   "z": 0.0
  },
  "silvered_shortsword": {
@@ -3753,10 +3753,10 @@
  },
  "starlight_whip": {
   "class": "whip",
-  "fraction": 0.135,
+  "fraction": 0.246,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 11.791,
+  "y": 29.948,
   "z": 0.0
  },
  "starsplitter_hammer": {
@@ -3793,10 +3793,10 @@
  },
  "sun_gift": {
   "class": "glaive",
-  "fraction": 0.358,
+  "fraction": 0.536,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 70.223,
+  "y": 106.06,
   "z": 0.0
  },
  "sunbrand": {
@@ -3913,10 +3913,10 @@
  },
  "the_last_horseman": {
   "class": "scythe",
-  "fraction": 0.229,
+  "fraction": 0.339,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 38.608,
+  "y": 64.331,
   "z": 0.0
  },
  "the_legacy": {
@@ -5793,10 +5793,10 @@
  },
  "vassal_chain": {
   "class": "whip",
-  "fraction": 0.14,
+  "fraction": 0.21,
   "source": "gripxyz",
   "x": -0.765,
-  "y": 19.55,
+  "y": 31.633,
   "z": 0.0
  },
  "vassal_chain__drowsy_chain": {
@@ -6065,10 +6065,10 @@
  },
  "vassal_scythe": {
   "class": "scythe",
-  "fraction": 0.232,
+  "fraction": 0.344,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 57.066,
+  "y": 89.442,
   "z": 0.0
  },
  "vassal_scythe__demon_dragon_scythe": {
@@ -6177,10 +6177,10 @@
  },
  "vassal_whip": {
   "class": "coilwhip",
-  "fraction": 0.219,
+  "fraction": 0.241,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 22.948,
+  "y": 8.862,
   "z": 0.0
  },
  "vassal_whip__hourglass_whip": {
@@ -6257,10 +6257,10 @@
  },
  "viper_whip": {
   "class": "coilwhip",
-  "fraction": 0.257,
+  "fraction": 0.23,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 14.647,
+  "y": 1.889,
   "z": 0.0
  },
  "void_origin_katana": {
@@ -6697,10 +6697,10 @@
  },
  "white_whip_of_welting": {
   "class": "whip",
-  "fraction": 0.278,
+  "fraction": 0.221,
   "source": "gripxyz",
   "x": -0.176,
-  "y": 10.491,
+  "y": 13.732,
   "z": 0.0
  },
  "willbreaker": {

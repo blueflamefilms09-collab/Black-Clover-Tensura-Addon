@@ -1,5 +1,5 @@
 # modelled and baked in Blender (tools/blender/djinn/weapons_all.py) (djinn_weapon_glasya_labolas); 5 parts
-place -0.65269 -0.65269 45.000 0.053046 -20.600
+place -0.37348 -0.37348 45.000 0.048443 -20.600
 gripxyz 0.000 -9.500 0.000
 orient manual
 glow FFFFFF 0.1 0.7 1.0

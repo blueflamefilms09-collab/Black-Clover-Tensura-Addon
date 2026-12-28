@@ -61,7 +61,9 @@ public final class LabyrinthTravel {
         if (!Labyrinth.in(p)) rememberOrigin(p);
         p.getPersistentData().putLong(PAD, pad.asLong());
         stamp(p, level);
+        boolean stairs = p.level() == level && com.newuniverse.nusmp.companion.follow.CompanionTravel.collectParty(p) > 0;      // 7.69.0: those who walk with the player come along; a change of dimension notes them itself
         p.teleportTo(level, pad.getX() + 0.5, pad.getY(), pad.getZ() + 0.5, p.getYRot(), 0f);
+        if (stairs) com.newuniverse.nusmp.companion.follow.CompanionTravel.markArrived(p);
         level.playSound(null, pad, SoundEvents.PORTAL_TRAVEL, SoundSource.PLAYERS, 0.5f, 0.6f);
         if (message != null) p.sendSystemMessage(Component.literal(message).withStyle(ChatFormatting.DARK_PURPLE));
     }

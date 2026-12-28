@@ -1,0 +1,44 @@
+{
+ "mistwalker_rain_bolt": {
+  "len": 32,
+  "hits": [
+   7
+  ]
+ },
+ "mistwalker_fog_bank": {
+  "len": 62,
+  "hits": [
+   14
+  ]
+ },
+ "mistwalker_curtain_of_rain": {
+  "len": 50,
+  "hits": [
+   12
+  ]
+ },
+ "mistwalker_reed_step": {
+  "len": 30,
+  "hits": [
+   7
+  ]
+ },
+ "mistwalker_three_drops": {
+  "len": 40,
+  "hits": [
+   13
+  ]
+ },
+ "mistwalker_heron_strike": {
+  "len": 52,
+  "hits": [
+   20
+  ]
+ },
+ "mistwalker_fogline_shot": {
+  "len": 70,
+  "hits": [
+   26
+  ]
+ }
+}

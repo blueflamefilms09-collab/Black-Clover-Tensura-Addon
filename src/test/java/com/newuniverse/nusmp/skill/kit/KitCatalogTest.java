@@ -114,6 +114,7 @@ class KitCatalogTest {
         assertEquals(-1, KitRules.pick(acts, ready, 6, 1, 0.3f, 10), "the global gap holds");
         assertEquals(-1, KitRules.pick(acts, new int[]{40, 40, 40, 40}, 6, 1, 0.3f, 0), "all on cooldown");
         assertEquals(-1, KitRules.pick(acts, ready, 40, 1, 1.0f, 0), "nothing in reach");
+        assertEquals(0, KitRules.pick(List.of(Active.of("s", "Short", "a dash of only six blocks", Arch.DASH, 50, 100).reach(6, 1.5).hurt(1, 4)), new int[]{0}, 5, 1, 1.0f, 0), "a short dash closes a short gap");
     }
 
     @Test void everyRowHasItsIcon() throws Exception {

@@ -12,7 +12,9 @@ import java.util.Map;
  */
 public enum SkillSeries {
     BLACK_CLOVER("Black Clover", "anti_magic_spirit_lord wizard_king spirit_lord devil_magic devil_bond devil_awakening wave_lash pearl_ward tidecallers_dominion"),
-    DRAGON_BALL("Dragon Ball", "ki saiyan_prodigy"),
+    DRAGON_BALL("Dragon Ball", "ki saiyan_prodigy saiyan_ki_blast saiyan_ki_barrage saiyan_kamehameha saiyan_meteor_rush saiyan_dragon_fist saiyan_breaker saiyan_ki_sphere saiyan_god_bind saiyan_vanish "
+            + "saiyan_counter saiyan_ki_barrier saiyan_rush saiyan_ki_wave sig_galick_gun sig_big_bang sig_final_flash sig_god_kamehameha sig_masenko sig_father_son sig_beast_cannon sig_eraser_cannon "
+            + "sig_gigantic_meteor sig_silver_kamehameha sig_hakai"),
     NARUTO("Naruto", "sharingan mangekyo_sharingan kamui"),
     MY_HERO_ACADEMIA("My Hero Academia", "one_for_all one_for_all_plus_ultra last_embers half_cold_half_hot new_order themis"),
     DANMACHI("DanMachi", "firebolt argonaut liaris_freese airiel hestia freya hephaestus loki wynn_fimbulvetr rea_laevateinn arcs_ray futsunomitama uchide_no_kozuchi hati heros_argonaut"),

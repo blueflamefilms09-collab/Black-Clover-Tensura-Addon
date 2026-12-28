@@ -41,7 +41,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * The approved looks of the sixteen followers with a kit (docs/owner/handoff/gacha-skills.md): their skin on the vanilla player model, everything worn and held from the file tools/followers/bake_looks.py wrote, their way of
+ * The approved looks of the followers (docs/owner/handoff/gacha-skills.md): their skin on the vanilla player model, everything worn and held from the file tools/followers/bake_looks.py wrote, their way of
  * standing, and the pose of the move they are casting. {@code followers.newLooks} off = the looks from before. Two draw calls more than a plain skin; at most {@link #WHOLE} followers a frame are drawn whole (2,700 quads each at
  * the most, about 1,600 on average), {@link #SIMPLER} more without their smallest faces, the rest and those beyond 48 blocks with their largest faces only (420 at the most). Render thread only.
  */
@@ -50,13 +50,19 @@ public final class FollowerLook {
 
     private static final Logger LOG = com.mojang.logging.LogUtils.getLogger();
     private static final Set<String> IDS = Set.of("aurora_maid", "cinder_sage", "clockwork", "crimson_sovereign", "dawnbreaker", "ember_archmage", "fenrir", "gale_lancer", "hollow_star", "last_bulwark", "moonblade", "stonehide",
-            "veil_empress", "void_fletcher", "war_doll", "winterfang", "world_tree_guardian", "eclipse_queen", "heavenpiercer", "primordial_dragon", "grace_of_the_first_dawn");
+            "veil_empress", "void_fletcher", "war_doll", "winterfang", "world_tree_guardian", "eclipse_queen", "heavenpiercer", "primordial_dragon", "grace_of_the_first_dawn",
+            "hearthguard", "thornbow", "dusk_acolyte", "ironvine", "sparkwright", "mistwalker", "abyss_harpooner", "stormcaller_regent", "phoenix_vestal", "obsidian_juggernaut",
+            "shadow_ronin", "starforge_artificer", "dragonbane_templar", "tempest_archon", "verdant_oracle", "nightfall_huntress", "titan_of_ash", "celestial_lancer",
+            "emberwing_knight", "frostweaver", "sunpetal_cleric", "ravenshot", "granite_warden", "tempest_dancer", "runebound_scholar");
     private static final int WHOLE = 8, SIMPLER = 16;
     private static final float WHOLE_WITHIN_SQR = 24 * 24, SIMPLE_BEYOND_SQR = 48 * 48;
     private static final Map<String, CompletableFuture<FollowerLookData>> FILES = new HashMap<>();
     private static volatile boolean on = true;
 
     public static void setOn(boolean v) { on = v; }
+
+    /** Whether a card has a look of its own, whatever the setting says. */
+    public static boolean has(String card) { return IDS.contains(card); }
 
     /** The look of a card, or null when it has none, it is still being read, or the setting is off. */
     static FollowerLookData get(String card) {
@@ -87,7 +93,7 @@ public final class FollowerLook {
     /** The plain shot of an archer ({@code <card>_shoot}, 60 ticks): 0 the arrow leaves, 14 the next is laid on, 26 drawn, 30 as at 0, 34 to 48 back to rest. The hits come every 30 ticks, so shot follows shot without a seam. */
     private static final int SHOT_OVER = 48;
     /** The archers with a shot of their own. */
-    private static final Set<String> ARCHERS = Set.of("void_fletcher", "veil_empress", "heavenpiercer");
+    private static final Set<String> ARCHERS = Set.of("void_fletcher", "veil_empress", "heavenpiercer", "thornbow", "nightfall_huntress", "mistwalker", "abyss_harpooner", "ravenshot");
     private static FollowerFxData shot(GachaFollowerEntity e, float partial) {
         String card = e.cardInfo().id();
         return e.sinceShot(partial) >= SHOT_OVER || !FollowerFxLayer.remade() || !ARCHERS.contains(card) || !FollowerGear.ownWeapon(e.cardInfo(), e.getMainHandItem()) ? null : FollowerFxLayer.file(card + "_shoot").getNow(null);

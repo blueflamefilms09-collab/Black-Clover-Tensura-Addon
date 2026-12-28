@@ -114,7 +114,7 @@ class KiVfxAssetTest {
             assertFalse(c.contains("VfxSpawn."), f + " must send its Ki effects through SaiyanKiFx");
             all.append(c);
         }
-        for (VfxShape s : SHAPES) assertTrue(all.toString().contains("VfxShape." + s.name()), s + " is never sent");
+        for (VfxShape s : SHAPES) assertTrue(all.toString().contains("VfxShape." + s.name()) || s == VfxShape.KI_DRAGON && all.toString().contains("SaiyanKiFx.dragon("), s + " is never sent");
         assertTrue(code(saiyan.resolve("SaiyanKiFx.java")).contains("VfxSpawn.send("), "SaiyanKiFx must go through VfxSpawn (the per-tick effect budget)");
     }
 }

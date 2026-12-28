@@ -106,7 +106,7 @@ final class SaiyanCombat {
         }
         r.dirty = true;
         var level = v.serverLevel();
-        Fx.spray(level, FxThemes.WORLD, FxOld.ELECTRIC_SPARK, v.getX(), v.getY() + 1.0, v.getZ(), 6, 0.4, 0.6, 0.4, 0.08);
+        Fx.spray(level, FxThemes.SKILL_KI, FxOld.ELECTRIC_SPARK, v.getX(), v.getY() + 1.0, v.getZ(), 6, 0.4, 0.6, 0.4, 0.08);
         level.playSound(null, v.getX(), v.getY(), v.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.35f, 1.9f);
         return true;
     }
@@ -160,7 +160,7 @@ final class SaiyanCombat {
         s.setBattlePower(s.battlePower + gain);
         r.dirty = true;
         p.displayClientMessage(Component.translatable("anime_multiverse.saiyan.msg.zenkai", Math.round(gain)), false);
-        Fx.spray(p.serverLevel(), FxThemes.WORLD, FxOld.FIREWORK, p.getX(), p.getY() + 1.0, p.getZ(), 24, 0.6, 0.9, 0.6, 0.15);
+        Fx.spray(p.serverLevel(), FxThemes.SKILL_KI, FxOld.FIREWORK, p.getX(), p.getY() + 1.0, p.getZ(), 24, 0.6, 0.9, 0.6, 0.15);
         p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8f, 0.8f);
         return gain;
     }

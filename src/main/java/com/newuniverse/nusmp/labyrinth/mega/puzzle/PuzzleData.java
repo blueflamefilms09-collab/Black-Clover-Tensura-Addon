@@ -41,7 +41,7 @@ public final class PuzzleData extends SavedData {
 
     boolean anyJournal() {
         for (PuzzleInstance in : live.values()) if (!in.journal().isEmpty()) return true;
-        return false;
+        return !HiddenClues.LIVE.isEmpty();
     }
 
     public int liveCount() { return live.size(); }
@@ -72,6 +72,11 @@ public final class PuzzleData extends SavedData {
             ListTag l = new ListTag();
             if (!e.getValue().journal().isEmpty()) l.add(e.getValue().journal().save());
             if (!l.isEmpty()) j.put(e.getKey(), l);
+        }
+        for (Map.Entry<String, HiddenClues> e : HiddenClues.LIVE.entrySet()) {
+            ListTag l = new ListTag();
+            l.add(e.getValue().journal.save());
+            j.put("clues:" + e.getKey(), l);
         }
         tag.put("journals", j);
         return tag;

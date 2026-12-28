@@ -138,11 +138,24 @@ public final class CcGokuMoves {
         return out;
     }
 
+    /** Where his hands hold the ki of a Kamehameha: at his right hip in the 3D look, else in front of him. */
+    static Vec3 kameHands(GokuBoss g) {
+        if (!GokuFx.solid()) return g.position().add(g.getLookAngle().scale(0.8)).add(0, g.getBbHeight() * 0.65, 0);
+        double y = Math.toRadians(g.getYRot());
+        return g.position().add(-Math.cos(y) * 0.42 - Math.sin(y) * 0.12, g.getBbHeight() * 0.42, -Math.sin(y) * 0.42 + Math.cos(y) * 0.12);
+    }
+
+    /** The ki in his hand while he warns (the 3D look only: before it was dust). */
+    private static void hold(GokuBoss g, ServerLevel sl, Vec3 hand, int rgb, int left, int total) {
+        if (GokuFx.solid() && GokuFx.due(total, left, 12)) GokuFx.kiCharge(sl, g, hand, rgb, (total - left) / (float) Math.max(1, total));
+    }
+
     // ================================================================ 1 Ki Blast Barrage
     private static void barrageTell(GokuBoss g, LivingEntity t, int left, int total) {
         if (!(g.level() instanceof ServerLevel sl) || t == null) return;
         Vec3 hands = chest(g).add(g.getLookAngle().scale(0.7));
         GokuFx.gather(sl, hands, 0.45 + (total - left) * 0.03, 0xBFEFFF, 6);
+        hold(g, sl, hands, 0x9FD8FF, left, total);
         if (left % 6 == 0) BossFx.points(sl, chest(g), lineAlong(mid(t).subtract(chest(g)).normalize(), Math.min(12.0, g.distanceTo(t)), 8), 0xFFFFFF, 0.9f);
     }
 
@@ -165,6 +178,7 @@ public final class CcGokuMoves {
         Vec3 from = chest(g).add(d.cross(new Vec3(0, 1, 0)).normalize().scale(n % 2 == 0 ? 0.35 : -0.35));
         Vec3 end = SdsaStrikes.clipEnd(sl, g, from, from.add(d.scale(30.0)));
         GokuFx.trail(sl, from, end, 0xBFEFFF);
+        GokuFx.blast(sl, from, end, 0x9FD8FF);
         g.swing(n % 2 == 0 ? net.minecraft.world.InteractionHand.MAIN_HAND : net.minecraft.world.InteractionHand.OFF_HAND);
         for (LivingEntity f : g.foes(34.0)) {
             Vec3 c = mid(f);
@@ -180,6 +194,7 @@ public final class CcGokuMoves {
         double k = BossShapes.grow(total - left, total);
         BossFx.points(sl, g.position().add(0, 0.12, 0), BossShapes.ring(WAVE_RADIUS, 0.0, 28, 0.0), 0xFFB040, 1.2f);          // the edge of the dome, shown from the start
         BossFx.points(sl, g.position().add(0, 0.2, 0), BossShapes.ring(WAVE_RADIUS * k * 0.6, 0.0, 14, (total - left) * 0.3), 0xFFFFFF, 1.0f);
+        hold(g, sl, chest(g), rgb(g), left, total);
     }
 
     private static void wave(GokuBoss g) {
@@ -206,9 +221,9 @@ public final class CcGokuMoves {
     /** Hands glow and a line shows where the beam will go (the target's spot while he charges). */
     private static void beamTell(GokuBoss g, LivingEntity t, int left, int total, int rgb) {
         if (!(g.level() instanceof ServerLevel sl) || t == null) return;
-        Vec3 hands = chest(g).add(g.getLookAngle().scale(0.8));
+        Vec3 hands = GokuFx.solid() ? kameHands(g) : chest(g).add(g.getLookAngle().scale(0.8));
         GokuFx.gather(sl, hands, 0.5 + (total - left) * 0.02, rgb, 6);
-        if (left % 10 == 0) GokuFx.kiCharge(sl, g, hands, rgb, (total - left) / (float) Math.max(1, total));
+        if (GokuFx.solid() ? GokuFx.due(total, left, 12) : left % 10 == 0) GokuFx.kiCharge(sl, g, hands, rgb, (total - left) / (float) Math.max(1, total));
         if (left % 9 == 0) GokuFx.beam(sl, g.getEyePosition(), mid(t), rgb);
     }
 
@@ -235,6 +250,7 @@ public final class CcGokuMoves {
         CcGokuState s = g.ccs;
         Vec3 fist = chest(g).add(g.getLookAngle().scale(-0.4));
         GokuFx.gather(sl, fist, 0.4 + (total - left) * 0.02, 0xFFD040, 7);
+        hold(g, sl, fist, 0xFFD040, left, total);
         if (left > 12 || s.aim == null) {                                                                          // until 12 ticks before the punch his aim follows; then it is frozen
             Vec3 f = mid(t).subtract(chest(g));
             s.aim = new Vec3(f.x, 0.0, f.z).lengthSqr() < 1e-6 ? g.getLookAngle() : new Vec3(f.x, 0.0, f.z).normalize();
@@ -248,6 +264,7 @@ public final class CcGokuMoves {
         Vec3 dir = s.aim != null ? s.aim : g.getLookAngle();
         s.aim = null;
         Vec3 a = chest(g), b = a.add(dir.scale(9.0));
+        boolean flown = false;
         g.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
         sl.playSound(null, g.blockPosition(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.HOSTILE, 2.0f, 0.7f);
         for (LivingEntity f : g.foesAround(g.position(), 11.0)) {
@@ -256,11 +273,14 @@ public final class CcGokuMoves {
             if (g.strike(f, g.base() * 3.5f, false, share(DRAGON, g))) {
                 f.setDeltaMovement(f.getDeltaMovement().x * 0.2, 1.15, f.getDeltaMovement().z * 0.2);                // the dragon lifts him
                 f.hurtMarked = true;
+                if (!flown) GokuFx.dragon(sl, f, a.add(dir.scale(0.6)), 0xFFC832);                                  // one dragon a punch, round the first he hits
+                flown = true;
                 GokuFx.helix(sl, f.position(), 3.2, 0.9, 0xFFD040, 3);
                 GokuFx.burst(sl, f.position().add(0, 1, 0), 0xFFD040, 14);
             }
         }
-        BossFx.points(sl, a, lineAlong(dir, 9.0, 12), 0xFFFFFF, 1.4f);
+        if (!flown) GokuFx.dragonMiss(sl, b.subtract(0, g.getBbHeight() * 0.5, 0), a.add(dir.scale(0.6)), 0xFFC832);              // a miss: it flies on to the end of the punch
+        if (!GokuFx.solid()) BossFx.points(sl, a, lineAlong(dir, 9.0, 12), 0xFFFFFF, 1.4f);
     }
 
     // ================================================================ 5 God Bind
@@ -269,6 +289,7 @@ public final class CcGokuMoves {
         if (left >= total - 3) g.announce("Goku raises a hand: a god's grip! Allies, hit him to break it!");
         BossFx.points(sl, t.position().add(0, 0.1, 0), BossShapes.ring(1.1, 0.0, 14, (total - left) * 0.4), 0xFFA0E0, 1.3f);
         GokuFx.gather(sl, chest(g).add(g.getLookAngle().scale(0.8)), 0.6, 0xFFA0E0, 5);
+        hold(g, sl, chest(g).add(g.getLookAngle().scale(0.8)), 0xFFA0E0, left, total);
     }
 
     private static void bind(GokuBoss g, LivingEntity t) {
@@ -293,6 +314,7 @@ public final class CcGokuMoves {
         s.remember(s.bindSeen, victim.getUUID(), now);
         victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, (int) (s.bindUntil - now) + 2, 9, false, false), g);
         GokuFx.burst(sl, victim.position().add(0, 1, 0), 0xFFA0E0, 12);
+        GokuFx.bindRings(sl, victim, 0xFFC832, (int) (s.bindUntil - now) + 4);
         sl.playSound(null, victim.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 1.5f, 0.6f);
     }
 
@@ -302,7 +324,7 @@ public final class CcGokuMoves {
         p.setDeltaMovement(now - s.bindStart < 6 ? new Vec3(0.0, 0.32, 0.0) : Vec3.ZERO);                          // lifted, then held in the air
         p.hurtMarked = true;
         p.fallDistance = 0.0f;
-        if (now % 5 == 0) {
+        if (now % 5 == 0 && !GokuFx.solid()) {
             BossFx.points(sl, p.position().add(0, 0.1, 0), BossShapes.ring(0.9, 0.0, 10, now * 0.3), 0xFFA0E0, 1.1f);
             GokuFx.beam(sl, chest(g), mid(p), 0xFFA0E0);
         }
@@ -321,6 +343,7 @@ public final class CcGokuMoves {
         if (!(g.level() instanceof ServerLevel sl)) return;
         if (left >= total - 3) g.announce("Goku scatters small lights on the ground. Watch your step, or shoot them!");
         GokuFx.gather(sl, g.position().add(0, 0.4, 0), 1.2, 0xFFE040, 6);
+        hold(g, sl, chest(g).add(g.getLookAngle().scale(0.7)), 0xFFE040, left, total);
     }
 
     private static void mines(GokuBoss g, LivingEntity t) {
@@ -334,7 +357,7 @@ public final class CcGokuMoves {
             if (spot != null && GokuArts.inLeash(g, spot)) s.mines.add(spot);
         }
         s.minesUntil = g.tickCount + MINE_TICKS;
-        for (Vec3 m : s.mines) GokuFx.burst(sl, m.add(0, 0.3, 0), 0xFFE040, 4);
+        for (Vec3 m : s.mines) if (GokuFx.solid()) GokuFx.mine(sl, m.add(0, 0.45, 0), 0xFFE040, 24); else GokuFx.burst(sl, m.add(0, 0.3, 0), 0xFFE040, 4);
         sl.playSound(null, g.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.HOSTILE, 1.6f, 0.5f);
     }
 
@@ -342,13 +365,16 @@ public final class CcGokuMoves {
         if (now >= s.minesUntil || !g.isAlive()) { s.mines.clear(); return; }
         for (int i = s.mines.size() - 1; i >= 0; i--) {
             Vec3 m = s.mines.get(i);
-            BossFx.points(sl, m.add(0, 0.25, 0), BossShapes.ring(0.35, 0.0, 6, now * 0.2), 0xFFE040, 1.1f);
+            if (GokuFx.solid()) { if (now % 20 == 0) GokuFx.mine(sl, m.add(0, 0.45, 0), 0xFFE040, 24); }
+            else BossFx.points(sl, m.add(0, 0.25, 0), BossShapes.ring(0.35, 0.0, 6, now * 0.2), 0xFFE040, 1.1f);
             boolean trig = !g.foesAround(m, MINE_TRIGGER).isEmpty()
                     || !sl.getEntitiesOfClass(Projectile.class, new AABB(m, m).inflate(MINE_TRIGGER), p -> p.getOwner() != g).isEmpty();      // a step or a shot sets it off
             if (!trig) continue;
             s.mines.remove(i);
             for (LivingEntity f : g.foesAround(m, MINE_RADIUS)) if (g.strike(f, g.base() * 1.5f, true, share(MINE, g))) push(f, m, 0.9);
-            GokuFx.burst(sl, m.add(0, 0.5, 0), 0xFFE040, 14);
+            GokuFx.mine(sl, m.add(0, 0.45, 0), 0xFFE040, 1);
+            if (GokuFx.solid()) GokuFx.kiShock(sl, m, 0xFFE040, (float) MINE_RADIUS);
+            else GokuFx.burst(sl, m.add(0, 0.5, 0), 0xFFE040, 14);
             GokuFx.ring(sl, m, MINE_RADIUS, 0xFFE040, 14);
             sl.playSound(null, BlockPos.containing(m), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 1.4f);
         }
@@ -431,6 +457,7 @@ public final class CcGokuMoves {
         if (left > 6 || s.aim == null) s.aim = t.position();                                // the spot of the first punch is frozen for the last 6 ticks: step away from it
         BossFx.points(sl, s.aim.add(0, 0.1, 0), BossShapes.ring(2.2, 0.0, 16, (total - left) * 0.4), 0xFFD860, 1.3f);
         GokuFx.gather(sl, chest(g).add(g.getLookAngle().scale(0.6)), 0.5, 0xFFD860, 5);
+        hold(g, sl, chest(g).add(g.getLookAngle().scale(0.6)), 0xFFD860, left, total);
     }
 
     private static void extreme(GokuBoss g, LivingEntity t) {
@@ -468,8 +495,7 @@ public final class CcGokuMoves {
                 if (CcGokuMoveTable.nearSegment(new double[] {c.x, c.y, c.z}, new double[] {e.x, e.y, e.z}, new double[] {e.x + dir.x * 44, e.y + dir.y * 44, e.z + dir.z * 44}, 2.4 + f.getBbWidth() * 0.5) && seen.add(f.getId())
                         && budget.hit(g, f, g.base() * 2.2f, true)) { hits++; push(f, g.position(), 0.9); }
             }
-            GokuFx.beam(sl, g.getEyePosition(), g.getEyePosition().add(dir.scale(44)), 0xFFD860);
-            GokuFx.kiBeam(sl, g.getEyePosition(), g.getEyePosition().add(dir.scale(44)), 0xFFD860, 1.4f);
+            GokuFx.shoot(sl, g, g.getEyePosition(), g.getEyePosition().add(dir.scale(44)), 0xFFD860, 1.4f);
             GokuFx.burst(sl, g.getEyePosition().add(dir.scale(10)), 0xFFFFFF, 8);
         });
     }
@@ -483,7 +509,7 @@ public final class CcGokuMoves {
         double grow = 0.3 + 3.2 * (total - left) / (double) Math.max(1, total);
         Vec3 hand = g.position().add(0, g.getBbHeight() + 1.2, 0);
         GokuFx.gather(sl, hand, grow, 0xFFD860, 8);
-        if (left % 20 == 0) GokuFx.kiSphere(sl, g, hand, 0xFFD860, (float) grow);
+        if (GokuFx.solid() ? GokuFx.due(total, left, 18) : left % 20 == 0) GokuFx.kiSphere(sl, g, hand, 0xFFD860, (float) grow);
         BossFx.points(sl, g.position().add(0, 0.12, 0), BossShapes.ring(BANG_RADIUS, 0.0, 32, (total - left) * 0.05), 0xFFFFFF, 1.6f);     // the edge of the blast, bright
     }
 
@@ -493,6 +519,7 @@ public final class CcGokuMoves {
         for (LivingEntity f : g.foesAround(at, BANG_RADIUS)) {
             if (g.strike(f, g.base() * 4.8f, true, share(BIG_BANG, g))) push(f, at, 1.6);
         }
+        GokuFx.fall(sl, g, at.add(0, g.getBbHeight() + 1.2, 0), at, 0xFFD860, 3.5f);
         GokuFx.burst(sl, at.add(0, 2, 0), 0xFFD860, 30);
         GokuFx.shockwave(sl, at, 0xFFD860, BANG_RADIUS);
         GokuFx.kiShock(sl, at, 0xFFD860, (float) BANG_RADIUS);
@@ -516,7 +543,8 @@ public final class CcGokuMoves {
         if (!(g.level() instanceof ServerLevel sl)) return;
         LivingEntity v = hakaiTarget(g);
         Vec3 hand = chest(g).add(g.getLookAngle().scale(0.8));
-        GokuFx.gather(sl, hand, 0.35 + (total - left) * 0.02, 0xB040FF, 6);                    // the purple ball forms in his hand: hit him now and it fails
+        GokuFx.gather(sl, hand, 0.35 + (total - left) * 0.02, 0xB040FF, 6);
+        hold(g, sl, hand, 0xB040FF, left, total);                    // the purple ball forms in his hand: hit him now and it fails
         if (v != null && left % 6 == 0) GokuFx.beam(sl, hand, mid(v), 0xB040FF);
         if (left >= total - 3) g.announce("A purple ball forms in Goku's hand. Hit him to stop it!");
     }
@@ -529,6 +557,7 @@ public final class CcGokuMoves {
         Vec3 at = mid(v);
         GokuFx.burst(sl, at, 0xB040FF, 16);
         GokuFx.ring(sl, v.position(), 1.6, 0xB040FF, 14);
+        if (GokuFx.solid()) GokuFx.kiShock(sl, v.position(), 0xB040FF, 2f);
         sl.playSound(null, v.blockPosition(), SoundEvents.WITHER_BREAK_BLOCK, SoundSource.HOSTILE, 1.4f, 1.6f);
         java.util.UUID owner = v.getPersistentData().getUUID(OWNER_KEY);
         v.discard();                                                                            // it goes home, and its owner cannot call a summon for 60 s
@@ -559,7 +588,7 @@ public final class CcGokuMoves {
         double grow = 0.8 + 4.5 * (total - left) / (double) Math.max(1, total);
         Vec3 over = g.position().add(0, g.getBbHeight() + 4.0, 0);
         GokuFx.gather(sl, over, grow, 0xBFE8FF, 8);
-        if (left % 20 == 0) GokuFx.kiSphere(sl, g, over, 0xBFE8FF, (float) grow);
+        if (GokuFx.solid() ? GokuFx.due(total, left, 18) : left % 20 == 0) GokuFx.kiSphere(sl, g, over, 0xBFE8FF, (float) grow);
         if (left % 30 == 0) BossFx.points(sl, g.arenaCenter().add(0, 0.2, 0), BossShapes.ring(ZogratisBoss.ARENA_RADIUS * 0.5, 0.0, 32, left * 0.02), 0xBFE8FF, 1.5f);
     }
 
@@ -570,6 +599,8 @@ public final class CcGokuMoves {
         for (LivingEntity f : g.foesAround(c, ZogratisBoss.ARENA_RADIUS)) if (budget.hit(g, f, g.base() * 5.0f, true)) push(f, c, 1.2);
         GokuFx.burst(sl, c.add(0, 2, 0), 0xBFE8FF, 30);
         GokuFx.shockwave(sl, c, 0xBFE8FF, ZogratisBoss.ARENA_RADIUS * 0.6);
+        GokuFx.fall(sl, g, g.position().add(0, g.getBbHeight() + 4.0, 0), c, 0xBFE8FF, 5.3f);
+        if (GokuFx.solid()) g.later(GokuFx.FALL_TICKS - 1, () -> GokuFx.kiShock(sl, c, 0xBFE8FF, (float) (ZogratisBoss.ARENA_RADIUS * 0.6)));
         sl.playSound(null, BlockPos.containing(c), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 5.0f, 0.4f);
     }
 

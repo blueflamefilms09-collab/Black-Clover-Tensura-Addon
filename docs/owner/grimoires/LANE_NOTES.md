@@ -670,7 +670,7 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - FIXED: the open book in third person is about half as big (0.85 instead of 1.6; `GrimoireCarry.OUTSIDE`). The relics lane had asked to leave `GrimoireFloatClient` alone; the owner reported this directly. Your own first-person view, NPCs and the setting `grimoireOpenSize` are unchanged.
 - FIXED: the old book models no longer flash up in the creative tab before the new ones: while a picture is being painted nothing is drawn, and four are painted at once instead of one. The old models stay for `visual.cloverGrimoires` off, `classicGrimoires` and far away owners.
 - COST: most faces near / further / far: Glass 1378/708/708, Fungus 2204/1035/897, Key 1716/985/979, Gel 2152/859/742, Iron 2074/974/842, Sword 1556/731/606, Mirror 1927/533/474, Earth 1290/924/627, Poison 2294/1008/876, Shadow 2251/1026/948. Tower books: about 730 faces instead of 1,176. Tower lights: once per tower and server start, one chunk every second tick, at most 300 blocks in one step, nothing afterwards. No new entity, no new packet.
-- ADMIN: `/anime_multiverse grimoire show <player> <magic> <page>`, `/anime_multiverse vfx sword_fx1|sword_fx2|sword_fx3` (and the others), `/multiverse tower light on|off`. Self-tests: `tower.light` (new), `grimoire.one`, `magic.element_flow` (now twenty magics).
+- ADMIN: `/anime_multiverse grimoire show <player> <magic> <page>`, `/anime_multiverse vfx sword_fx1|sword_fx2|sword_fx3` (and the others), `/multiverse tower light on|off`. Self-tests: `tower.light` and `grimoire.shop` (new), `grimoire.one`, `magic.element_flow` (now twenty magics).
 - NOT DONE: sounds. The owner's rule for them (2026-12-28): our own, from free material, never ElevenLabs (CLAUDE.md rule 30).
 
 ## Asked for by the owner on 2026-12-28, to come after slice 52
@@ -681,4 +681,5 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - Lucius Zogratis: his magic and his full-arena boss fight. The four kingdoms in the world, bandits, quest givers to find, start in your kingdom (teleport or coordinates). NPCs of the hub (Black Bulls first) by the NPC skin guide, a quest screen for each with their head, quests only for owners of a character's grimoire. Previews first (rules 18, 25, 26).
 
 ## Status 2026-12-28
+- Build v7.67.0-b2322 (efcecdee8) released; build and server test green. With the RPG System installed the server test fails about twenty checks on the main line too (run of 7f456efe2); not from this lane.
 - NEXT: the owner's answers (leaf table, order of the list above); then Flame, Creation, Dream, Anti-Magic, Thread. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava, whether the tower becomes the only way to a grimoire.

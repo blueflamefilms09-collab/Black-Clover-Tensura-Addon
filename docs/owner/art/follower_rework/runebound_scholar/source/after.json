@@ -1,0 +1,61 @@
+{
+ "name": "AFTER (proposal): Runebound Scholar",
+ "skin": "../model/runebound_scholar.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   66,
+   30,
+   0
+  ],
+  "arm_l": [
+   42,
+   20,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/runebound_scholar_parts.geo.json",
+   "tex": "../model/runebound_scholar_parts.png",
+   "glow": "../model/runebound_scholar_parts_glow.png"
+  },
+  {
+   "geo": "../model/runebound_scholar_armour.geo.json",
+   "tex": "../model/runebound_scholar_armour.png",
+   "glow": "../model/runebound_scholar_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "l",
+   "mesh": "../weapon/runebound_book.txt",
+   "tex": "../weapon/runebound_book.png",
+   "glow": "../weapon/runebound_book_glow.png",
+   "length": 1.1697,
+   "grip": 0.30052,
+   "tilt": 156,
+   "twist": -90,
+   "at": [
+    3.1852,
+    16.4644,
+    10.5312
+   ]
+  },
+  {
+   "hand": "r",
+   "mesh": "../weapon/runebound_quill.txt",
+   "tex": "../weapon/runebound_quill.png",
+   "glow": "../weapon/runebound_quill_glow.png",
+   "length": 1.59432,
+   "grip": 0.30734,
+   "tilt": 52,
+   "twist": 200,
+   "at": [
+    -6.0,
+    13.1,
+    0.0
+   ]
+  }
+ ]
+}

@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import armour_kit as K
 
 draft = len(sys.argv) > 2
-K.start(6 if draft else 8); K.FALL = .4
+K.start(6 if draft else 8); K.FALL = .4; K.PLAIN = True
 k = K.Kit()
 BARK = K.metal("bark", (112, 74, 44), .75, (206, 164, 112), .0, ribs=2.1, dark=.14, bump=.6)
 WOOD = K.metal("wood", (134, 94, 58), .7, (222, 184, 132), .0, dark=.16, bump=.45)
@@ -117,21 +117,16 @@ k.bloom((0, -5.6, 3.2), (0, .1, 1), 1.35, (PETAL,), POLLEN, 5)
 leaf((2.4, -8.0, -.6), (5.2, -5.4, -2.4), 1.0, YOUNG, (.6, 0, 1), .4, 2); leaf((2.4, -9.0, .4), (4.8, -8.0, .2), .85, LEAF, (.3, .8, 1), .3, 2)
 k.plate("foot", (0, 0, .3), 2.05, 2.35, 0, 360, -10.7, -12.0, BARK, lambda u, v: .3 + .35 * v, 10, 1, WOOD, .24)
 for i in range(4): x = (i - 1.5) * 1.15; k.tube("roottoe", [(x, -11.0, 2.4), (x * 1.25, -10.9, 3.9), (x * 1.5, -12.0, 5.4 - abs(i - 1.5) * .5)], [.55, .5, .04], WOOD, 4, sub=1)
-# ---- an arch of branches behind him; the flower he stands on in the air
+# ---- a plume of great leaves behind his shoulders (Magi); the flower he stands on in the air
 k.piece("backdrop")
-for q in (1, -1):
-    pts = [(q * 5.0, -13, 0), (q * 10.6, -7.5, .3), (q * 13.2, 0, 0), (q * 11.4, 8.0, -.3), (q * 6.2, 13.8, 0), (q * -.6, 15.6, .3)]
-    k.tube("bough", pts, [.95, 1.1, 1.0, .85, .6, .08], BARK, 5, sub=2); k.tube("vine", [(p[0] * (1.07 if i % 2 else .93), p[1], .8 * (-1) ** i) for i, p in enumerate(pts)], [.2, .3, .3, .28, .24, .05], VINE, 4, sub=2)
-    for a, b in (((13.0, 1.4), (17.0, 5.6)), ((11.0, 8.4), (14.6, 13.2)), ((6.4, 13.6), (8.2, 17.4)), ((12.0, -5.0), (16.2, -5.6))):
-        k.tube("twig", [(q * a[0], a[1], 0), (q * (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + .8, .4), (q * b[0], b[1], 0)], [.5, .36, .04], BARK, 5, sub=1)
-        for w in (1, -1): leaf((q * (a[0] * .4 + b[0] * .6), a[1] * .4 + b[1] * .6, 0), (q * (b[0] + w * 1.0), b[1] + 1.2 - w * 1.6, .8 * w), 1.0, YOUNG if w > 0 else LEAF, (0, 0, 1), .3, 2)
-    for x, y, r, m in ((13.4, -1.6, 2.2, (PETAL, WHITE)), (9.8, 10.6, 1.9, (WHITE,)), (10.2, -8.6, 1.6, (PETAL,))): k.bloom((q * x, y, .8), (0, 0, 1), r, m, POLLEN, 5, .35, x, .28, len(m))
-    for x, y, ln in ((12.6, 4.6, 4.4), (8.6, 11.8, 5.6), (4.0, 14.8, 3.6)):       # hanging tendrils with a light at the end
-        k.tube("tendril", [(q * x * .93, y, 0), (q * (x * .93 - .5), y - ln * .5, .3), (q * x * .9, y - ln, 0)], [.18, .15, .08], VINE, 4, sub=1); k.tube("seed", [(q * x * .9, y - ln + .2, 0), (q * x * .9, y - ln - .5, 0), (q * x * .9, y - ln - 1.4, 0)], [.1, .42, .04], SAP, 5, sub=1)
-k.bloom((0, 15.4, .9), (0, 0, 1), 2.6, (PETAL, WHITE), SAP, 6, .35, .2, .28, 2)
+for r, (n, a0, ln, w, m) in enumerate(((7, 78, 19.0, 3.0, LEAF), (6, 62, 13.5, 2.5, YOUNG))):
+    for i in range(n):
+        a = math.radians(-a0 + 2 * a0 * i / (n - 1)); d = ln * (1 - .16 * abs(i / (n - 1) - .5) * 2); c, q = cos(a), sin(a); z = -.9 * r
+        k.leaf("plume", [(q * 1.5, c * 1.5 - 2, z), (q * d * .4, c * d * .4 - 2, z + .3), (q * d * .75, c * d * .75 - 2, z), (q * d * 1.02, c * d - 3.0, z - 1.6)], w, m, (0, 0, -1), (.35, .95, 1, .05), .16, VINE, .12)
+k.bloom((0, -1.5, -1.9), (0, 0, -1), 3.0, (PETAL, WHITE), SAP, 6, .35, .2, .28, 2)
 k.piece("petal")
 k.leaf("petal", [(0, 0, .5), (0, .3, 6), (0, 1.4, 11), (0, 3.4, 15.6), (0, 6.2, 19)], 3.1, PETAL, (0, 1, 0), (.35, .95, 1, .8, .05), .1, WHITE, .16); k.leaf("inner", [(0, .5, .5), (0, .9, 5), (0, 2.0, 10)], 1.8, WHITE, (0, 1, 0), (.4, 1, .05), .24, detail=True)
 k.piece("heart")
 k.shell("pod", lambda u, v: (sin(u * 2 * pi) * 4.8 * max(v, .03), 1.2 - 1.6 * v ** 3, cos(u * 2 * pi) * 4.8 * max(v, .03)), 12, 2, YOUNG, 0)
 for i in range(9): a = i * 2.4; r = 3.4 * math.sqrt(i / 9); k.gem((sin(a) * r, 1.05, cos(a) * r), .44, POLLEN, (0, 1, 0))
-K.finish(k, "zagan", "b", sys.argv[1], *((512, 1024) if draft else (768, 1536)), budget=5000)
+K.finish(k, "zagan", "b", sys.argv[1], *((256, 1024) if draft else (384, 1536)), budget=5000)

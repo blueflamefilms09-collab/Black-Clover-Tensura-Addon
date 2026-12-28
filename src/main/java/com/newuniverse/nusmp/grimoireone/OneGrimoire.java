@@ -45,6 +45,7 @@ public final class OneGrimoire {
         container.registerConfig(ModConfig.Type.SERVER, SPEC, "anime_multiverse/grimoire-server.toml");
         NeoForge.EVENT_BUS.addListener(OneGrimoire::onTick);
         SelfTests.register("grimoire.one", OneGrimoire::selfTest);
+        SelfTests.register("grimoire.shop", OneGrimoire::shop);
     }
 
     static boolean enabled() { try { return ONE_SKILL.get(); } catch (IllegalStateException notLoaded) { return false; } }
@@ -57,6 +58,16 @@ public final class OneGrimoire {
         ManasSkillInstance front = skills.getSkill(OneGrimoireSkill.self().getRegistryName()).orElse(null);
         ManasSkillInstance book = front == null ? null : OneGrimoireSkill.active(front);
         if (book != null) OneGrimoireSkill.mirror(front, book);
+    }
+
+    /** With the add-on "Tensura RPG System": its shops must not offer a grimoire ({@code mixin/SkillShopBlacklistMixin}), and still offer what is not one. */
+    private static SelfTests.Result shop(net.minecraft.server.MinecraftServer server) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("tensurarpg")) return SelfTests.Result.ok("skipped: the RPG System is not installed");
+        try {
+            var blocked = Class.forName("com.japaeditor.tensuraevolution.core.ShopSkillBlacklist").getMethod("blocked", ResourceLocation.class);
+            boolean book = (boolean) blocked.invoke(null, NUSkills.BOOK_FIRE.get().getRegistryName()), other = (boolean) blocked.invoke(null, ResourceLocation.fromNamespaceAndPath("tensura", "coercion"));
+            return book && !other ? SelfTests.Result.ok("the shops refuse a grimoire and still sell Coercion") : SelfTests.Result.fail("blocked: a grimoire " + book + ", Coercion " + other);
+        } catch (ReflectiveOperationException | LinkageError ex) { return SelfTests.Result.fail("the shop's blacklist was not found: " + ex); }
     }
 
     static void sync(ServerPlayer p, Skills skills, boolean on) {

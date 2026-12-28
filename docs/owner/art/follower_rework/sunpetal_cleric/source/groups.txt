@@ -1,0 +1,9 @@
+# moving groups, ready for GROUPS in tools/followers/bake_looks.py
+    "sunpetal_cleric": [g("locks", (*H, 7, 8), (0, 0, -3), 58, out=1), g("locks", (*H, 9, 10), (0, 0, 3), 64, 7, out=1), g("hair", (*H, 11, 28), (4, 0, 2), 72, 8, out=1, walk=(4, (8, 0, 0), 1)), g("wreath", (*H, 29, 35), (2, 0, 0), 90, out=1, pivot=(0, 31, -1)),
+                        g("tassel", (*AB, 5, 5), (-4, 0, 5), 46, out=0, walk=(3, (-.9, 0, 0), 70)), g("skirt", (*AB, 7, 7), (-3, 0, 0), 66, out=1, walk=(3, (-1.1, 0, 0), 70)), g("skirt", (*AB, 8, 8), (4, 0, 0), 74, 10, out=1, walk=(3, (.8, 0, 0), 70)),
+                        g("skirt", (*RL, 0, 2), (0, 0, -3), 70, out=1), g("skirt", (*LL, 0, 2), (0, 0, 3), 70, 14, out=1), g("sleeve", (*RA, 1, 1), (0, 0, -2), 62, 6, out=1), g("sleeve", (*LA, 1, 1), (0, 0, 2), 62, 12, out=1)],
+
+# line for L in the same file (the arms hardly swing: the staff stands upright and the jug must not spill)
+    "sunpetal_cleric": ("source/after.json", None, (.2, .15), (0, 0)),
+
+# idle stance: weight on the left leg, chest open and head a little back in an easy laugh, the staff planted upright beside them; the jug hand dips 6 degrees and lifts again every 90 ticks, and the head tilts to look at the flower on the staff.

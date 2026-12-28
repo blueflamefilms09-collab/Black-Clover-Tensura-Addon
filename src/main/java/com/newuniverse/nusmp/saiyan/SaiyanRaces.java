@@ -18,8 +18,15 @@ public final class SaiyanRaces {
 
     public static final DeferredRegister<ManasRace> RACES = DeferredRegister.create(RaceAPI.getRaceRegistryKey(), NUSMP.MODID);
 
-    public static final DeferredHolder<ManasRace, ManasRace> SAIYAN = RACES.register("saiyan", () -> new SaiyanTensuraRace());
+    private static final java.util.List<DeferredHolder<ManasRace, ManasRace>> LINE = SaiyanTree.ALL.stream()
+            .map(n -> RACES.<ManasRace>register(n.id(), () -> new SaiyanTensuraRace(n.id()))).toList();
+
+    public static final DeferredHolder<ManasRace, ManasRace> SAIYAN = LINE.get(0);
+
+    public static ManasRace get(String node) { return LINE.get(SaiyanTree.ALL.indexOf(SaiyanTree.of(node))).get(); }
 
     /** The id of the Saiyan race. */
-    public static ResourceLocation id() { return ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "saiyan"); }
+    public static ResourceLocation id() { return id("saiyan"); }
+
+    public static ResourceLocation id(String node) { return ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, node); }
 }

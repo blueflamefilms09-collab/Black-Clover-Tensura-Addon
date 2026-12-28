@@ -233,3 +233,23 @@ Not verified, because it needs the real game:
   with other mods' right-click handlers.
 * The pocket-realm and rift rooms are not touched; the puzzles do not run there (the safety rule refuses rift pockets).
 * The gallery templates were produced and checked by the repository's own generators and checkers (`mega_check.py`: 0 errors; `mega_arch_check.py`; `gen_mega_pools.py --check`; `MegaCatalogTest`), not seen in the game.
+
+## 9. 7.68.0: carved clues, five new kinds, depth and turns
+
+**Carved clues** (`HiddenClues`, rules through `PuzzleRule.clues()` and `Params.hidden`). `number_lock`, `plate_sequence`, `rune_copy`, `torch_order`, `pit_jump` and `portal_maze` do not show their answer; its lines are dealt over one to three blocks
+in other rooms (`HiddenAnswers.spots`: halls, set pieces and caverns, never a room with a puzzle, never a treasure room). The block fits the theme (`Palettes.clue`). They are placed through a `Journal` that is saved with the
+world, so a crash leaves nothing behind, and they keep the puzzle's `Params`: the board is the same when the party returns, whatever its size. They go when the puzzle is solved, after five minutes with nobody on the floor and at
+server stop. A hint (direction and distance of the nearest unread one) comes after three minutes and every three minutes. No spot, or `hiddenAnswers = false`: the old board with its answer.
+
+| Kind | How it is dealt | What a mistake costs |
+|---|---|---|
+| `ice_path` | rocks at random until a search finds a shortest way of at least 3 slides | too many slides: slowness and back to the snow |
+| `boulder_room` | walls and boulders at random until a search over tile and boulders finds a way with at least 2 pushes; that way is the self-test's hint | the lever puts the boulders back; boulders are one block high, so nobody is locked in |
+| `portal_maze` | a random order of 4 or 6 chambers; wrong portals lead to chambers already passed | darkness for a moment |
+| `water_board` | gates at random until the levers reach at least three drains; every drain asked for is one of those | slowness |
+| `three_spirits` | sayings at random until exactly one chest fits (all 9 cases are tried) | a mimic (at most four alive), a wound, new sayings |
+
+**Depth:** the puzzle tier is `(floor - 1) / floorsPerTier + 1` (40), no longer the 200-floor tier of the monsters; penalties and mobs still use the latter. **Turns:** `rotateFloors` (4) gives every floor a quarter of the
+kinds, so a kind returns after four floors at the earliest; the legacy entry keeps its share. **Hard paths:** `hardPathExtra` (1) adds a puzzle to a floor somebody walks on a hard or cursed path, without changing the others.
+
+Tests: `HiddenCluesTest`, two new ones in `PuzzlePlanTest`; self-tests `puzzle.hidden_clues` and `puzzle.<id>` of the five. Pictures: `[clientshot] [shot-puzzles]`.

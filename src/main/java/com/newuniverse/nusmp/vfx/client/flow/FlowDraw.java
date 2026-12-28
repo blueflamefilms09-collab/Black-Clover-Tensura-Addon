@@ -178,7 +178,7 @@ public final class FlowDraw {
         begin(AT, ctx, inside ? Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 0.22f : 0.4f : worn && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
         float pace = ring ? 1.6f : 1;                                                           // a whole field, opened and closed within a cast
         if (t < dur) FlowTrios.draw(MESH, id, t * pace, dur * pace, len, size, kind);
-        put(AT, buf, !inside);
+        put(AT, buf, !inside, 1);
     }
 
     /** The ground under a point, at most two blocks down; without any, {@code none} blocks under it. */
@@ -199,16 +199,19 @@ public final class FlowDraw {
         MESH.begin(EYE.x, EYE.y, EYE.z, RIGHT.x, RIGHT.y, RIGHT.z, UP.x, UP.y, UP.z, fade, detail);
     }
 
-    static void put(Matrix4f at, VfxVertexBuffer buf) { put(at, buf, true); }
+    static void put(Matrix4f at, VfxVertexBuffer buf) { put(at, buf, true, 1); }
+
+    /** {@code steep}: what is made small enough for a close look is whole again sooner: 1 = from 1.7 blocks on, 6 = from 0.87. */
+    static void put(Matrix4f at, VfxVertexBuffer buf, float steep) { put(at, buf, true, steep); }
 
     /** {@code hides}: firm faces hide what is behind them; if not, they can be seen through (a solid face has no transparency). */
-    private static void put(Matrix4f at, VfxVertexBuffer buf, boolean hides) {
+    private static void put(Matrix4f at, VfxVertexBuffer buf, boolean hides, float steep) {
         for (int i = 0; i < MESH.quads(); i++) {
             for (int k = 0; k < 12; k += 3) {
                 at.transformPosition(V.set(MESH.pos[i * 12 + k], MESH.pos[i * 12 + k + 1], MESH.pos[i * 12 + k + 2]));
                 QUAD[k] = V.x; QUAD[k + 1] = V.y; QUAD[k + 2] = V.z;
             }
-            float near = FlowTrios.near(QUAD);
+            float near = steep * FlowTrios.near(QUAD);
             if (near < 0.02f) continue;
             if (near < 1) for (int k = i * 4; k < i * 4 + 4; k++) MESH.col[k] = MESH.col[k] & 0xFFFFFF | (int) ((MESH.col[k] >>> 24) * near) << 24;
             int p = MESH.tex[i];

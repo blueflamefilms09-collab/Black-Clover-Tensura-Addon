@@ -11,6 +11,8 @@ BOX = {"baal": (-11.5, 48, 8.1), "amon": (-10.1, 49.5, -4.2), "vinea": (-12.2, 4
        "bifron": (-28.5, 47, 4), "bael": (-12.3, 54.5, -5), "shax": (-24.3, 24.3, -17), "buer": (-12.6, 46.8, 11.2), "andrealphus": (-14.8, 61, 4), "kimaris": (-16.7, 62, 3), "amdusias": (-10.7, 42.9, -4.8),
        "decarabia": (-10.9, 30.5, -4.5), "seere": (-29.3, 38.5, -22), "andromalius": (-13.6, 55, 9), "haagenti": (-17, 36.5, -9), "furcas": (-16.4, 53, 6.5), "balam": (-12.7, 58, 10.6), "camio": (-12.6, 48.4, 11.8),
        "murmur": (-13.1, 48.2, 2.2)}
+CALM = {"baal", "valefor", "vepar", "crocell", "furfur"}                              # the calmer look (armour_kit.PLAIN) with a 256 skin; the others follow as they are redone
+for i, b in dict(baal=(-8.8, 37.5, -2.2), valefor=(-7, 20.5, -1.8), vepar=(-8.8, 34, -2), crocell=(-9, 39.5, -2.6), furfur=(-9.9, 31, -2.1)).items(): BOX[i] = b      # their Magi weapons, held at the grip
 GOLD, SILVER, IRON, BONE, WOOD = (196, 146, 62), (176, 184, 200), (74, 78, 92), (214, 198, 164), (104, 68, 40)
 
 
@@ -22,17 +24,14 @@ def glow(c, core=None, s=2.6): return A.light("glow", c, s, core)
 def horn(c=BONE, r=1.1): return m("horn", c, rough=.5, metallic=0.0, ribs=r, dark=.25)
 
 
-def baal(w):                                                                     # a lance: the dragon's claw grips a blade forked like lightning
-    navy, gold, st, ed, li, bn = m("navy", (30, 58, 140), scales=(1.1, 1.3)), m("gold", GOLD), steel((120, 150, 205)), edge(), glow((120, 200, 255), (225, 246, 255)), horn()
-    w.part("haft"); w.turned([(1.0, -8), (1.05, 4), (1.05, 12), (1.0, 25)], navy); w.grip(3, 13, 1.12, hide((36, 32, 52)), gold, 5)
-    for y in (2, 13, 23.5): w.collar(y, 1.3, 1.6, gold)
-    w.part("butt"); w.tube("spike", [(0, -8, 0), (0, -9.5, 0), (.5, -11.5, 0)], [1.3, .9, .05], bn, 6)
-    w.part("blade"); w.blade([(-2.0, 28), (-2.6, 32), (-1.5, 35.5), (-2.4, 37.5), (-1.7, 42), (0, 48)], [(2.0, 28), (1.7, 33), (2.5, 36), (1.4, 38.5), (1.8, 42), (0, 48)], .9, st, ed, True, raw=True, n=12, core=(li, .42, .58, .04, .86, "bolt"))
-    for s in (-1, 1): w.blade([(s * 1.6, 27.5), (s * 4.2, 30), (s * 5.4, 34), (s * 4.6, 38)], [(s * .8, 29), (s * 3.0, 31.4), (s * 4.0, 34.2), (s * 4.6, 38)], .6, st, ed, n=7)
-    w.part("claw"); w.turned([(1.2, 24.8), (2.2, 26.2), (2.4, 27.6), (1.6, 29)], navy)
-    for k in range(4):
-        a = k * 1.5708 + .785; c, z = math.cos(a), math.sin(a); w.tube("claw", [(c * 1.9, 25.6, z * 1.6), (c * 3.0, 28, z * 2.3), (c * 2.2, 31.2, z * 1.5)], [.85, .7, .04], bn, 5, sub=3)
-    for s in (-1, 1): w.tube("horn", [(s * 1.4, 24.6, 0), (s * 3.8, 23.6, 0), (s * 5.2, 20.6, 0), (s * 4.6, 18, 0)], [.8, .7, .5, .04], bn, 6, sub=3)
+def baal(w):                                                                     # his sword (Magi): a plain straight blade with a diamond point; two scaled dragon claws hold it, a red cord on the hilt
+    gold, st, ed, li, sc = m("gold", GOLD), steel((196, 206, 222)), edge((240, 248, 255)), glow((90, 206, 255), (216, 246, 255), 1.8), m("scale", (56, 142, 194), scales=(1.0, 1.0))
+    w.part("grip"); w.grip(-6.0, 1.0, 1.0, hide((150, 36, 44)), gold, 5)
+    w.part("guard"); w.turned([(1.1, .6), (1.7, 1.4), (1.8, 2.6), (1.2, 3.6)], sc, 8); w.gem((0, 2.0, 1.75), .8, li, setting=gold)
+    for s in (-1, 1):
+        w.tube("claw", [(s * 1.0, 1.8, 0), (s * 3.4, 1.4, 0), (s * 4.8, 3.2, 0), (s * 4.0, 5.8, 0), (s * 2.4, 7.4, 0)], [1.2, 1.1, .9, .6, .04], sc, 6, sub=1); w.tube("talon", [(s * 3.6, 1.2, 0), (s * 5.4, .2, 0), (s * 6.0, -1.8, 0)], [.7, .5, .04], gold, 5, sub=1)
+    w.part("blade"); w.blade([(-1.5, 3), (-1.35, 18), (-1.3, 30), (-2.0, 32.5), (0, 37.5)], [(1.5, 3), (1.35, 18), (1.3, 30), (2.0, 32.5), (0, 37.5)], .8, st, ed, True, n=10, bev=.42, core=(li, .5, .5, .04, .72, "line"))
+    w.part("pommel"); w.turned([(1.1, -5.8), (1.7, -6.8), (1.2, -8.0), (.05, -8.8)], gold, 6)
 
 
 def amon(w):                                                                     # a sword on fire: a black blade with a molten heart, wrapped in three layers of flame; ram horns guard the hand
@@ -135,34 +134,24 @@ def paimon(w):                                                                  
     for x, l in ((1.3, 9), (.2, 6.4)): w.tube("ribbon", [(x, 24.6, .9), (x + 1.6, 24.6 - l * .35, 1.5), (x + .5, 24.6 - l * .7, 1.3), (x + 1.9, 24.6 - l, 1.6)], [.55, .85, .75, .05], sk, 4, flat=.25, sub=3)
 
 
-def valefor(w):                                                                  # a double dagger, not a bow: two straight storm blades, each broken like a bolt, a cross of gold before each
-    gold, st, ed, li = m("gold", GOLD), steel((112, 88, 190)), edge(), glow((178, 120, 255), (250, 240, 255))
-    c = -1.7; w.part("grip"); w.grip(c - 4.6, c + 4.6, 1.2, hide((44, 32, 78)), gold, 5)
-    for s, L in ((1, 23.6), (-1, 21.8)):
-        k = (L - 6.2) / 17.4; Y = lambda y: c + s * (6.2 + (y - 6.2) * k)
-        w.part("hilt"); w.turned([(1.5, c + s * 4.4), (2.2, c + s * 5.2), (2.2, c + s * 6.4), (1.5, c + s * 7.2)], gold, 8, squash=.8)
-        for q in (-1, 1): w.tube("quillon", [(q * 1.6, c + s * 5.8, 0), (q * 3.8, c + s * 5.4, 0), (q * 4.6, c + s * 7.0, 0), (q * 6.0, c + s * 6.8, 0)], [.85, .75, .6, .05], gold, 6, sub=2)
-        for g in (1, -1): w.gem((0, c + s * 5.8, g * 1.7), .8, li, (0, 0, g))
-        w.part("blade"); w.blade([(-2.0, Y(6.4)), (-3.3, Y(12.6)), (-1.8, Y(13.4)), (-2.9, Y(18.8)), (.2, Y(23.6))], [(2.0, Y(6.4)), (1.0, Y(11.4)), (2.6, Y(12.4)), (1.5, Y(17.8)), (.2, Y(23.6))], .85, st, ed, True, n=16, bev=.28, raw=True, core=(li, .42, .58, .04, .84, "bolt"))
+def valefor(w):                                                                  # Magi gives him no weapon, so a fox's fang to go with the armour: one short curved dagger, white, with a violet wrap and a red jewel
+    gold, li, fang, ed = m("gold", GOLD), glow((255, 50, 60), (255, 130, 130)), m("fang", (226, 222, 236), metallic=.1, rough=.4, dark=.4), edge((255, 255, 255))
+    w.part("grip"); w.grip(-5.0, 1.4, 1.05, hide((70, 50, 150)), gold, 4)
+    w.part("guard"); w.turned([(1.2, 1.2), (2.1, 2.0), (1.7, 3.2)], gold, 6, squash=.75)
+    for s in (-1, 1): w.tube("ear", [(s * 1.2, 2.0, 0), (s * 2.8, 3.0, 0), (s * 3.4, 5.4, 0)], [.8, .7, .05], gold, 5, sub=1)
+    for g in (1, -1): w.gem((0, 2.2, g * 1.1), .8, li, (0, 0, g))
+    w.part("blade"); w.blade([(-1.8, 3), (-2.9, 9), (-2.0, 15), (1.8, 20.5)], [(1.4, 3), (.7, 9), (1.0, 14), (1.8, 20.5)], .85, fang, ed, n=9, bev=.34)
+    w.part("pommel"); w.turned([(1.0, -4.8), (1.6, -5.8), (.8, -7.0)], gold, 6)
 
 
-def vepar(w):                                                                    # a real anchor: shank, wooden stock, two swept arms with spade flukes, its chain round the shank
-    te, gold, st, ed, li, wd, ir = m("teal", (28, 108, 116)), m("gold", GOLD), steel((88, 150, 156)), edge((214, 244, 240)), glow((60, 230, 240), (220, 255, 255)), m("wood", WOOD, metallic=0, rough=.7), m("iron", (92, 104, 112))
-    w.part("haft"); w.turned([(1.3, -21), (1.35, -2), (1.5, 20), (1.9, 42)], te); w.grip(-12, 0, 1.45, hide((92, 74, 50)), gold, 6)
-    for y in (-13.2, 0, 12.4, 17.4): w.collar(y, 1.4, 2.0, gold)
-    w.part("stock"); w.tube("stock", [(-9, 15.4, 0), (-4, 15.8, 0), (4, 15.8, 0), (9, 15.4, 0)], [.9, 1.3, 1.3, .9], wd, 8, sub=1)
-    for s in (-1, 1): w.tube("cap", [(s * 8.4, 15.4, 0), (s * 9, 15.4, 0), (s * 10.2, 15.3, 0)], [1.25, 1.25, .7], gold, 8, sub=1)
-    w.part("blade")
-    for s in (-1, 1):
-        w.blade([(0, 46), (s * 5.4, 45), (s * 9.6, 40.4), (s * 10.8, 33.4)], [(0, 40.6), (s * 4.6, 40), (s * 7.4, 37), (s * 8.4, 33.0)], 1.3, te, ed, n=10, tip=.02, bev=.3, core=(li, .56, .68, .1, .9, "vein"))
-        w.blade([(s * 12.6, 38.6), (s * 13, 34), (s * 11.6, 28.4)], [(s * 5.4, 34.4), (s * 7.4, 32), (s * 11.6, 28.4)], 1.0, st, ed, True, n=7, bev=.24)
-    w.part("crown"); w.turned([(2.6, 39.6), (3.0, 42), (2.4, 45.6), (1.3, 47), (.05, 49.4)], gold, 8, squash=.8)
-    w.part("ring"); w.tube("ring", [(1.9 * math.cos(t / 10 * 6.2832), -22.9 + 1.9 * math.sin(t / 10 * 6.2832), 0) for t in range(11)], .42, ir, 6, sub=1, cap=False); w.collar(-21.6, 1.2, 1.7, gold)
-    w.part("chain")
-    for i in range(13):                                                          # closed links on a spiral round the shank, flat and upright in turn
-        a, y = i * .8, 20.8 + i * 1.3; n = (math.cos(a), 0, math.sin(a)); q = math.hypot(2.25 * .8, 1.3); t = (-n[2] * 1.8 / q, 1.3 / q, n[0] * 1.8 / q)
-        b = (-n[2] * 1.3 / q, -1.8 / q, n[0] * 1.3 / q); u = n if i % 2 else b; r = 2.45 if i % 2 else 2.2
-        w.tube("link", [(r * n[0] + t[0] * h + u[0] * k, y + t[1] * h + u[1] * k, r * n[2] + t[2] * h + u[2] * k) for h, k in ((-1.35, 0), (-.8, .7), (.8, .7), (1.35, 0), (.8, -.7), (-.8, -.7), (-1.35, 0))], .3, ir, 4, sub=1, cap=False)
+def vepar(w):                                                                    # one of her thousand swords (Magi, Vepar Istella): long, slim, straight as a needle, a red diamond set in gold at its root
+    gold, dk, st, ed, li = m("gold", GOLD), m("dark", (46, 40, 84)), steel((196, 204, 220)), edge((240, 246, 255)), glow((255, 60, 84), (255, 150, 160))
+    w.part("grip"); w.grip(-5.6, 1.6, 1.0, hide((60, 44, 104)), gold, 4)
+    w.part("guard"); w.turned([(1.1, 1.4), (2.0, 2.4), (1.5, 3.8), (1.3, 5.0)], gold, 6, squash=.7)
+    for s in (-1, 1): w.tube("quillon", [(s * 1.2, 2.6, 0), (s * 3.4, 3.0, 0), (s * 4.4, 4.8, 0)], [.8, .6, .05], gold, 5, sub=1)
+    w.part("blade"); w.blade([(-2.2, 4.4), (-2.6, 8), (-1.5, 13), (-1.0, 24), (0, 34)], [(2.2, 4.4), (2.6, 8), (1.5, 13), (1.0, 24), (0, 34)], .8, st, ed, True, n=8, raw=True, bev=.3)
+    for g in (1, -1): w.tube("frame", [(0, 5.0, g * .85), (-1.35, 8.2, g * .85), (0, 11.4, g * .85), (1.35, 8.2, g * .85), (0, 5.0, g * .85)], .32, gold, 4, sub=1, cap=False); w.gem((0, 8.2, g * .7), 1.0, li, (0, 0, g), long=1.7)
+    w.part("pommel"); w.turned([(.9, -5.4), (1.5, -6.4), (1.0, -7.6), (.05, -8.8)], gold, 6)
 
 
 def agares(w):                                                                   # a harpoon: barbs swept back, driven out of a crocodile's jaws, its line coiled on the haft
@@ -180,25 +169,12 @@ def agares(w):                                                                  
     w.part("butt"); w.turned([(1.0, -13), (1.7, -13.8), (1.2, -15), (.05, -16)], gold, 6)
 
 
-def crocell(w):                                                                  # a frost staff: grown crystals held by silver icicle claws, rime climbing the haft
-    wh, sil, ice, ed, li = m("haft", (150, 178, 196)), m("silver", (200, 214, 226)), m("ice", (128, 196, 232), rough=.12, metallic=.3, dark=.45, bump=.05), edge((240, 250, 255)), glow((120, 220, 255), (240, 252, 255), 1.8)
-    w.part("haft"); w.turned([(1.0, -9.6), (1.05, 10), (1.05, 27)], wh); w.grip(5, 15, 1.12, hide((70, 104, 130)), sil, 5)
-    for y in (3.8, 15, 25): w.collar(y, 1.2, 1.6, sil)
-    w.part("crystal")
-    def shard(x0, y0, x1, y1, r, z0=0.0, z1=0.0, mat=ice):
-        a, b = (x0, y0, z0), (x1, y1, z1); p = lambda t: tuple(a[i] + (b[i] - a[i]) * t for i in range(3)); o = w.tube("shard", [p(0), p(.12), p(.68), p(1)], [r * .7, r, r * .92, .03], mat, 6, sub=1)
-        for q in o.data.polygons: q.use_smooth = False
-    shard(0, 27, .3, 44, 2.4); shard(-1.2, 28, -5.2, 38.6, 1.6); shard(1.2, 28, 4.6, 36.8, 1.5); shard(.2, 28, 1.6, 36, 1.3, 1.4, 4.2); shard(-.2, 28, -1.8, 36.8, 1.3, -1.4, -4.2); shard(-.8, 29, -2.6, 41, 1.1, .6, 1.8, li); shard(1.0, 29, 2.8, 40, 1.0, -.6, -1.6, li)
-    w.part("claws"); w.turned([(1.3, 26), (2.4, 27.2), (2.7, 28.6), (2.2, 29.8)], sil, 8)
-    for k in range(5): a = k * 1.2566 + .3; c, z = math.cos(a), math.sin(a); w.tube("claw", [(c * 2.2, 28, z * 2.2), (c * 3.8, 25.6, z * 3.8), (c * 4.0, 21.6 - k % 2 * 1.6, z * 4.0)], [.7, .55, .04], ice, 5, sub=2)
-    w.part("rime")
-    for y, a in ((17.5, .3), (19.6, 2.2), (21.4, 4.2), (0, 1.0), (-2.6, 3.4)): c, z = math.cos(a), math.sin(a); w.tube("rime", [(c * .8, y, z * .8), (c * 2.5, y + 2.4, z * 2.5)], [.75, .03], ice, 5, sub=1)
-    w.part("butt"); shard(0, -9, 0, -12.7, 1.3)
-    lt = glow((90, 200, 255), (160, 232, 255), .8)
-    w.orbit("orb_shards", (0, 33, 0), (.2, 1, 0), 1.8)                           # splinters of ice hang about the crystal, frost light between them
-    for k in range(6): a = k * 1.0472; c, z = math.cos(a), math.sin(a); y = 31 + (k * 5 % 6) * 1.1; shard(c * 7.4, y - 1.9, c * 7.7, y + 2.3, .62, z * 7.4, z * 7.7)
-    w.orbit("orb_frost", (0, 33, 0), (-.16, 1, .14), -2.4)
-    for k in range(6): a = k * 1.0472 + .5; w.mote((6.2 * math.cos(a), 29.4 + (k * 5 % 6) * 1.8, 6.2 * math.sin(a)), .42, lt, 2.0)
+def crocell(w):                                                                  # his saber (Magi): very long and thin, hardly bent, a plain gold guard; the frost lies along the edge
+    gold, st, ed, li = m("gold", GOLD), steel((178, 206, 226)), edge((236, 250, 255)), glow((120, 220, 255), (220, 248, 255), 1.8)
+    w.part("grip"); w.grip(-6.4, 1.2, 1.0, hide((44, 74, 128)), gold, 5)
+    w.part("guard"); w.tube("guard", [(-3.2, 2.6, 0), (-1.6, 1.8, 0), (0, 1.6, 0), (1.8, 1.4, 0), (3.0, .2, 0)], [.5, .8, 1.1, .8, .5], gold, 6, sub=1); w.collar(2.6, 1.2, 1.4, gold)
+    w.part("blade"); w.blade([(-1.2, 3), (-1.5, 14), (-1.0, 25), (.9, 34), (3.6, 39.5)], [(1.1, 3), (.8, 14), (1.2, 25), (2.6, 33), (3.6, 39.5)], .62, st, ed, n=12, bev=.36, core=(li, .5, .62, .03, .8, "line"))
+    w.part("pommel"); w.turned([(1.0, -6.2), (1.5, -7.2), (.9, -8.4), (.05, -9)], gold, 6)
 
 
 def vassago(w):                                                                  # a scythe: an anglerfish bites the great blade whose inner curve cuts, the lure hangs behind
@@ -216,21 +192,13 @@ def vassago(w):                                                                 
     w.part("butt"); w.blade([(-.8, -10.4), (-1.8, -12.4), (.2, -14.3)], [(1.0, -10.4), (.8, -12.4), (.2, -14.3)], .6, st, ed, n=4); w.collar(-11.2, 1.2, 1.5, sil)
 
 
-def furfur(w):                                                                   # a war horn the hand can carry: it curls up from the fist, the bell forward; silver bands with thunder let in
-    pu, sil, li, dk = m("horn", (108, 74, 160), rough=.4, metallic=.1, ribs=1.8, dark=.3), m("silver", (196, 190, 214)), glow((190, 120, 255), (246, 230, 255)), m("inside", (34, 22, 52), metallic=0, rough=.9)
-    from mathutils import Vector as V
-    P = [(.6, -6.6, 0), (.1, -2, 0), (0, 4, 0), (1.6, 10, 0), (5.4, 15.2, 0), (10.6, 18.4, 0)]; B, d = P[-1], (.86, .51)
-    w.part("horn"); w.tube("horn", P, [.9, 1.15, 1.5, 2.15, 3.0, 4.0], pu, 10, sub=3, cap=False)
-    ring = lambda r, t, n=10: [(B[0] + d[0] * t + d[1] * r * math.cos(a / n * 6.2832), B[1] + d[1] * t - d[0] * r * math.cos(a / n * 6.2832), r * math.sin(a / n * 6.2832)) for a in range(n)]
-    w.part("bell"); w.solid([[V(p) for p in ring(r, t)] for r, t in ((3.8, -.6), (4.6, .2), (5.1, 1.3), (4.4, 1.6), (3.2, -1.2), (.1, -3.0))], [sil, dk], lambda k: 0, caps=(False, True))
-    w.gem((B[0] - d[0], B[1] - d[1], 0), 1.35, li, (d[0], d[1], 0))
-    w.part("grip"); w.grip(-5.6, 1.6, 1.4, hide((50, 34, 70)), sil, 5)
-    def band(at, t, r, wide):                                                    # a ring square to the horn, a line of light in its middle
-        n = V((-t[1], t[0], 0)); t = V((*t, 0)); at = V(at); w.solid([[at + t * h + n * q * math.cos(a / 10 * 6.2832) + V((0, 0, q * math.sin(a / 10 * 6.2832))) for a in range(10)] for q, h in ((r * .9, -wide), (r, -wide * .6), (r, wide * .6), (r * .9, wide))], [sil], lambda k: 0)
-        w.tube("light", [at + n * (r + .05) * math.cos(a / 20 * 6.2832) + V((0, 0, (r + .05) * math.sin(a / 20 * 6.2832))) for a in range(21)], .2, li, 4, True, sub=1, cap=False)
-    w.part("band"); w.collar(1.8, 1.1, 1.85, sil, 10, .0); band((1.0, 8.4, 0), (.28, .96), 2.35, .75); band((4.5, 14.3, 0), (.66, .75), 3.15, .9)
-    w.part("mouthpiece"); w.turned([(1.0, -6.4), (.85, -7.2), (1.6, -8.2), (1.3, -8.7)], sil, 8, x=.6)
-    w.part("strap"); w.tube("strap", [(2.0, 8.2, 1.9), (4.0, 3.4, 1.4), (1.2, -4.6, 1.2)], .3, hide((74, 44, 60)), 5, sub=4)
+def furfur(w):                                                                   # his curved sword (Magi): a scimitar, narrow at the hand, broad near the point; a bell hangs from the pommel for the voice of ruin
+    sil, dk, st, ed, li = m("silver", (186, 184, 206)), m("dark", (58, 44, 92)), steel((150, 146, 178)), edge((238, 236, 255)), glow((190, 100, 255), (230, 180, 255))
+    w.part("grip"); w.grip(-5.4, 1.2, 1.05, hide((46, 34, 72)), sil, 4)
+    w.part("guard"); w.tube("guard", [(-3.8, 3.0, 0), (-2.2, 1.6, 0), (0, 1.6, 0), (2.2, 1.6, 0), (3.6, -.2, 0)], [.05, .8, 1.15, .8, .1], sil, 6, sub=1)
+    for g in (1, -1): w.gem((0, 1.7, g * .95), .7, li, (0, 0, g))
+    w.part("blade"); w.blade([(-1.4, 2.6), (-2.6, 10), (-3.4, 18), (-1.6, 25.5), (4.6, 31)], [(1.2, 2.6), (.4, 10), (.8, 17), (2.6, 23), (4.6, 31)], .8, st, ed, n=12, bev=.34, core=(li, .62, .74, .06, .7, "line"))
+    w.part("pommel"); w.turned([(1.0, -5.2), (1.5, -6.2), (1.0, -7.2)], sil, 6); w.turned([(.4, -7.6), (.9, -8.2), (1.05, -9.2), (1.4, -9.9)], sil, 6)
 
 
 def barbatos(w):                                                                 # a hunter's recurve bow of grown wood: belly away from the archer, string on the archer's side
@@ -633,5 +601,5 @@ def murmur(w):                                                                  
 if __name__ == "__main__":
     out, draft = sys.argv[1], os.environ.get("DRAFT")
     for i in sys.argv[2:] or BOX:
-        w = Weapon(3 if draft else 5); wide = globals()[i](w); y0, y1, g = BOX[i]
-        w.done(i, out, (0, g, 0), weights=wide, **(dict(skin=384, bake=384) if draft else {}))
+        A.PLAIN = i in CALM; w = Weapon(3 if draft else 5); wide = globals()[i](w); y0, y1, g = BOX[i]
+        w.done(i, out, (0, g, 0), weights=wide, **(dict(skin=256, bake=512 if draft else 1024) if A.PLAIN else dict(skin=384, bake=384) if draft else {}))

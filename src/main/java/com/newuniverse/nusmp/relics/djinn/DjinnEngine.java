@@ -444,6 +444,7 @@ public final class DjinnEngine {
     private static boolean actSound(ServerPlayer p, DjinnState s, Djinn d, String step) {
         if (!DjinnLook.actsItself(d, DarkDjinn.active(s))) return false;
         p.serverLevel().playSound(null, p, com.newuniverse.nusmp.sound.NUSounds.DJINN_ACTS.get(d.id() + "_" + step).get(), SoundSource.PLAYERS, step.equals("charge") || step.equals("strike") ? 3.0f : 1.0f, 1.0f);      // an Extreme Magic is heard three times as far
+        if (d == Djinn.BAAL && step.equals("strike")) p.serverLevel().playSound(null, p, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 3.0f, 0.8f);      // the bolt lands under the thunder (sounds.json: Minecraft's own)
         return true;
     }
 

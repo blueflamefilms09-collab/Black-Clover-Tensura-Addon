@@ -92,24 +92,24 @@ public final class SaiyanSelfTests {
             if (s.bpToday > cap + 1.0e-6) return Result.fail("the daily cap was passed: " + s.bpToday + " > " + cap);
             if (s.battlePower > SaiyanConfig.maxBp() + 1.0e-6) return Result.fail("Battle Power passed the configured maximum");
 
-            // Ki is the magicule
+            // Ki is the aura (or the magicule)
             var ex = TensuraStorages.getExistenceFrom(p);
             double max = SaiyanKi.max(p);
             String ki;
             if (ex != null && max > 1.0) {
-                ex.setMagicule(max);
-                if (!SaiyanKi.pay(p, 10.0) || !(SaiyanKi.current(p) < max)) return Result.fail("paying Ki did not take magicule");
-                ex.setMagicule(0.0);
+                SaiyanKi.set(p, max);
+                if (!SaiyanKi.pay(p, 10.0) || !(SaiyanKi.current(p) < max)) return Result.fail("paying Ki did not take from the pool");
+                SaiyanKi.set(p, 0.0);
                 if (SaiyanKi.pay(p, 10.0)) return Result.fail("an empty Ki pool paid");
 
                 // the two attacks: they take effect, start a cooldown and spawn nothing
-                ex.setMagicule(max);
+                SaiyanKi.set(p, max);
                 s.stamina = SaiyanManager.staminaMax(s);
                 AABB box = new AABB(at, at).inflate(48);
                 int before = level.getEntities((Entity) null, box, e -> true).size();
                 if (!SaiyanAbilities.blast(p, s, now) || s.ready("blast", now)) return Result.fail("the Ki Blast did not take effect and start its cooldown");
                 if (SaiyanAbilities.blast(p, s, now)) return Result.fail("the Ki Blast ignored its cooldown");
-                ex.setMagicule(max);
+                SaiyanKi.set(p, max);
                 s.stamina = SaiyanManager.staminaMax(s);
                 if (!SaiyanAbilities.barrage(p, s, now) || s.ready("barrage", now)) return Result.fail("the Rapid Ki Barrage did not take effect and start its cooldown");
                 int after = level.getEntities((Entity) null, box, e -> true).size();

@@ -1,9 +1,12 @@
 package com.newuniverse.nusmp.labyrinth.mega.puzzle.rules;
 
+import com.newuniverse.nusmp.labyrinth.mega.puzzle.Fx;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Act;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Layout;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.Params;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.PuzzleBase;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Why: the plain pressure-plate sequence, made fair. A ring of coloured plates is set in the floor and a row of coloured tiles on the wall side spells the order to walk them in; each right
@@ -24,6 +27,7 @@ public final class PlateSequence extends PuzzleBase {
     }
 
     @Override protected Layout makeLayout() {
+        if (p.hidden()) return Layout.of(Layout.Group.ring("plates", Layout.Role.PLATE, n, "colour"));
         return Layout.of(Layout.Group.ring("plates", Layout.Role.PLATE, n, "colour"), Layout.Group.row("inscription", Layout.Role.DISPLAY, k, "colour"));
     }
 
@@ -75,6 +79,12 @@ public final class PlateSequence extends PuzzleBase {
         if (cell < n) return lit[cell] ? 8 + colour[cell] : colour[cell];
         int j = cell - n;
         return j < step ? 8 + colour[order[j]] : colour[order[j]];
+    }
+
+    @Override public List<Fx> clues() {
+        List<Fx> out = new ArrayList<>();
+        for (int i = 0; i < k; i++) out.add(Fx.say(-1, "clue", 0, Integer.toString(i + 1), "$colour." + TorchOrder.NAMES[colour[order[i]]]));
+        return out;
     }
 
     @Override protected Act next(long tick) { return step < k ? Act.stepOn(0, order[step], tick, 0) : null; }
