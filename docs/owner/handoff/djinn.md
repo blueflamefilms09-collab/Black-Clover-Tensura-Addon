@@ -315,5 +315,5 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - **Replaced:** the look these 17 showed before (`u_` sets) stays in the mod and is shown with `djinnBlockyArmour = true`; the weapon looks of the first version stay in the Classic Looks add-on.
 - Under the plates: a sleeve in the set's own colour, and the skin's outer layer (jacket, sleeves, trousers) is not drawn while a Full Equip of the second look is on
   (`DjinnActClient.underArmour`). It showed through between the rows as thin strips of the player's shirt. This goes for all 36 Djinns.
-- Cost: 1,098 (Seere) to 3,270 (Camio) quads close by, 429 to 1,206 far away; the weapons as above. Same limits as before: four wearers in full, the rest light, none beyond 48 blocks. No new entity, packet or particle.
+- Cost: 1,104 (Seere) to 3,276 (Camio) quads close by, 429 to 1,206 far away; the weapons as above. Same limits as before: four wearers in full, the rest light, none beyond 48 blocks. No new entity, packet or particle.
 - Seen in the real game: all 17, Half Equip, Full Equip from the front and the back, and the player's own eyes (`docs/previews/djinn_armour/custom_in_game_1..5.jpg`).

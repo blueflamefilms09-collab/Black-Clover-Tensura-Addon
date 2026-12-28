@@ -203,5 +203,6 @@ if __name__ == "__main__":
     # <djinn>2: the second look of a Djinn (owner, 2026-12-28), written as its b_ set
     if hasattr(m, "SLEEVE"):                                                        # under the plates, so no shirt shows at the armpit
         for p, x in (("vambrace_l", -1), ("vambrace_r", -3)): s.box(p, (x - .08, -2.08, -2.08), (x + 4.08, 7, 2.08), m.SLEEVE)
+        s.box("chest", (-.45, .5, -2.2), (.45, 11, -2.02), m.SLEEVE)                      # and none in the seam between the breast plates
     if hasattr(m, "weapon") and len(sys.argv) > 3: w = Set(); m.weapon(w); w.weapon(sys.argv[1].rstrip("2"), sys.argv[3], *m.HELD)
     s.write(sys.argv[1].rstrip("2"), sys.argv[2], "b" if sys.argv[1].endswith("2") else "n")
