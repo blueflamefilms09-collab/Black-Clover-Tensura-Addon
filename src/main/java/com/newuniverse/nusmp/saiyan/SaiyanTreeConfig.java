@@ -33,6 +33,9 @@ public class SaiyanTreeConfig extends ManasConfig {
     @Comment("true = each step of the tree also gives its signature move from the show as a Unique skill (paid in aura).")
     public boolean signatureSkills = true;
 
+    @Comment("The tree steps that have their monkey tail (each step's tail looks different). Evolving to a step that is not listed takes it away. Empty = no tails.")
+    public java.util.List<String> tailSteps = new java.util.ArrayList<>(java.util.List.of("saiyan", "elite_saiyan", "super_saiyan_blood", "primal_saiyan", "primal_king", "half_saiyan"));
+
     public Stats saiyan = new Stats(0);
     public Stats elite_saiyan = new Stats(1);
     public Stats super_saiyan_blood = new Stats(2);

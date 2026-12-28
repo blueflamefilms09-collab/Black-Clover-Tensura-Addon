@@ -203,6 +203,12 @@ final class DragonBallShots {
         shot("items_inventory", 2);
         run(10, mc -> { keepScreen = false; mc.setScreen(null); mc.options.hideGui = true; });
         cmd(20, "gamemode creative @s", "clear @s");
+        for (String step : List.of("saiyan", "elite_saiyan", "super_saiyan_blood", "primal_saiyan", "primal_king", "half_saiyan")) {      // the tails, one look a step
+            cmd(50, "saiyan tree set @s " + step);
+            cam(20, -1.8, 1.6, -2.6, 0, 0.8, 0);
+            shot("tail_" + step, 2);
+        }
+        ownView(5, CameraType.FIRST_PERSON);
     }
 
     private static void tech(String name, int op) {

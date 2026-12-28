@@ -6,6 +6,7 @@
 - **NEW:** the Saiyan race is a tree in Tensura's own evolution screen: Saiyan, Elite Saiyan, Super Saiyan Blood, then Primal Saiyan to Primal King, Legendary Saiyan to True Legendary, or Divine Saiyan to Ultra Instinct or Ultra Ego; and Half-Saiyan, Hidden Potential, Beast. Every step asks for deeds (strong foes, rage, long fights, close calls).
 - **NEW:** ways in, for Humans only: the Saiyan Blood Vial (Goku drops it, 1 in 4) or a wish. Saiyan is no longer in the list of starting races; Saiyans who exist stay Saiyans. Old way: server setting `phase.race.pickAtStart = true`.
 - **NEW:** each step has a race skill of its own, one move you press, and a signature Unique skill (Big Bang, Final Flash, Eraser Cannon, Gigantic Meteor, Silver Kamehameha, Hakai and more).
+- **NEW:** young Saiyans have a monkey tail that sways, a different one on each of six steps; the other steps lose it (`tailSteps` in `saiyan_races.toml`).
 - **NEW:** five forms: Legendary Super Saiyan, Legendary Full Power, Ultra Ego, Ultimate, Beast. The other forms open by step; Son Goku holders can still earn them the old way.
 - **REPLACED:** Ki is paid with Tensura's aura, not magicules (`kiUsesAura = false` = old); Saiyans have much aura and few magicules. A base Saiyan has 60 health.
 - **REPLACED:** the panel in the corner shows only while you charge or sense (client `saiyanHud.alwaysShow = true` = old). Saiyan Prodigy has a new mode, Status, that opens a menu.

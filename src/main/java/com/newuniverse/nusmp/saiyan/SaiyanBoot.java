@@ -34,6 +34,8 @@ public final class SaiyanBoot {
         com.newuniverse.nusmp.skill.SaiyanTraitSkills.init();          // the 13 race skills, registered before the registry opens
         SaiyanTraitEvents.register(NeoForge.EVENT_BUS);
         modBus.addListener(SaiyanNet::registerPayloads);
+        modBus.addListener(SaiyanTail::registerPayloads);
+        SaiyanTail.register(NeoForge.EVENT_BUS);
         SaiyanEvents.register(NeoForge.EVENT_BUS);
         SaiyanCommands.register(NeoForge.EVENT_BUS);
         SaiyanBlood.register(NeoForge.EVENT_BUS);                 // the deeds of the Saiyan-blooded evolution (Human to Saiyan)
