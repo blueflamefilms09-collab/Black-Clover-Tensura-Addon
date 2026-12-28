@@ -9,7 +9,7 @@
 | Apprentice Birch Wand | the mod's own | Petal Spark: 5 dmg, 20 s, 1% | a petal-shaped spark with a petal trail |
 | Hedge Wizard's Oak Staff | the mod's own | Hedge Spark: 6 dmg, 25 s, 1% | staff strikes the ground, a green crack runs out |
 | Staff of the Apprentice | your tabletop card | 16 spells in 8 schools, 5 charges | one look per school |
-| Paradox | your tabletop card | 9 time powers, 20 charges | clock faces, stopped dust, rewinding trails |
+| Paradox | your tabletop card | 8 time powers, 20 charges | clock faces, stopped dust, rewinding trails |
 | Catstaff | your tabletop card | Jump, Speak with Cats, Feline Form | paw prints, a ghost cat leaping |
 | Stormcaller Staff | Fairy Tail, Storm Magic | 8 storm spells | none, they are already new |
 | Black Sword Greed: Staff | Berserk of Gluttony | Black Flames; Twilight Healing (heal 20 + 2 x power, 8 blocks, cleanse) | the staff turns monstrous while healing, as in the novel |

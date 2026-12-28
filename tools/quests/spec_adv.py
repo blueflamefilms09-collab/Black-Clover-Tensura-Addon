@@ -264,6 +264,10 @@ add(bo + "veldanava_great", bo + "nameless_lich", "He Stayed to Watch", "\"You d
     "minecraft:dragon_head", ev("nameless.great"), frame="challenge", xp=300)
 add(bo + "nameless_sceptre", bo + "nameless_lich", "The Hollow Sovereign's Sceptre", "\"A sceptre of bone and violet fire... it hums with every soul it ever took.\" - Jean du Vix. Take the Hollow Sovereign's Sceptre from the fallen lich.",
     "anime_multiverse:nameless_sceptre", have("anime_multiverse:nameless_sceptre"), frame="challenge", xp=400)
+add(bo + "soul_thrown", bo + "nameless_sceptre", "One More Errand", "\"Every soul I keep owes me one more errand.\" - Nameless. Throw a harvested soul from the Hollow Sovereign's Sceptre.",
+    "anime_multiverse:nameless_sceptre", ev("staff.soul"), xp=60)
+add(bo + "grave_call", bo + "nameless_ascend", "Better Listeners", "\"The dead are better listeners than the living.\" - Jean du Vix. Call the spectres with the Staff of the Dark Master.",
+    "anime_multiverse:dark_master_staff", ev("staff.spectre"), xp=60)
 add(bo + "triad", bo + "dante_zogratis", "The Dark Triad Falls", "\"Three heads, one fall. The Dark Triad is no more.\" - the Wizard King. Defeat Dante, Vanica and Zenon.", "anime_multiverse:charter_grimoire_dante",
     AND(boss_kill("dante_zogratis"), boss_kill("vanica_zogratis"), boss_kill("zenon_zogratis")), frame="challenge", xp=400)
 add(bo + "count_3", bo + "first", "Bounty Hunter", "\"Three down. The guild has a name for you now.\" - the guildmaster. Defeat three bosses.", "minecraft:crossbow", ev("boss.defeated", 3), xp=60)
@@ -313,6 +317,8 @@ SEALS_LATER = ["agares", "alloces", "amdusias", "andrealphus", "andromalius", "b
                "dantalion", "decarabia", "furcas", "glasya_labolas", "gusion", "haagenti", "kimaris", "murmur", "seere", "shax", "valefor", "vepar"]
 add(re_ + "djinn_seals_all", re_ + "djinn_seals", "Every Voice Answers", "Hold every one of the thirty-six Djinn seals. They need not be together.", "anime_multiverse:djinn_seal_agares",
     have(*["anime_multiverse:djinn_seal_" + x for x in sorted(SEALS + SEALS_LATER)], mode="all"), frame="challenge")
+add(re_ + "magi_staff", re_ + "djinn", "The Rukh Are With Me", "\"Rukh, lend me your strength!\" - Aladdin. Cast a spell with the Staff of the Magi.",
+    "anime_multiverse:staff_of_the_magi", ev("staff.magi"), frame="goal", xp=120)
 add(re_ + "pedestal", re_ + "first", "On a Pedestal", "Carry a Relic Pedestal.", "anime_multiverse:relic_pedestal", have("anime_multiverse:relic_pedestal"), xp=15)
 add(re_ + "ledger", re_ + "first", "In the Ledger", "Be entered in the Unique Ledger of the God of Order.", "anime_multiverse:notice_of_order",
     ev("relic.unique_ledger"), xp=40)

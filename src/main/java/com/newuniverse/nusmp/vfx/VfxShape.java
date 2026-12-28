@@ -639,7 +639,10 @@ public enum VfxShape {
 
     // ---- Dragon Ball rework (docs/owner/handoff/dragonball.md): the 3D ki aura of Goku and the Saiyans, drawn by vfx.client.layer.KiSolidLayer. from = the feet (follows), power = 1 + flags (1 lightning, 2 calm and
     // tall like Ultra Instinct, 4 the red flames of Kaio-ken outside). Re-sent every 20 ticks, 26 ticks long; the newest one of a creature replaces the one before.
-    KI3_AURA;
+    KI3_AURA,
+
+    // ---- the staff moves (docs/owner/handoff/staff_abilities_table.md), drawn by vfx.client.layer.StaffLayer: the seed is staffs.StaffFx.Kind, power its size. Looks only.
+    STAFF_MOVE;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

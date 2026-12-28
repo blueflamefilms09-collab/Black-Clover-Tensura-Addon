@@ -45,6 +45,8 @@ public class NamelessSceptreItem extends SwordItem {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        var r = com.newuniverse.nusmp.staffs.StaffMoves.use(level, player, hand, "nameless_sceptre");   // null while a Veldanava pick waits: the menu comes first
+        if (r != null) return r;
         if (!level.isClientSide && player instanceof ServerPlayer sp) NamelessReward.offer(sp);
         return super.use(level, player, hand);
     }
@@ -53,5 +55,6 @@ public class NamelessSceptreItem extends SwordItem {
     public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.translatable("item.anime_multiverse.nameless_sceptre.desc").withStyle(ChatFormatting.LIGHT_PURPLE));
         tip.add(Component.translatable("item.anime_multiverse.nameless_sceptre.buffs").withStyle(ChatFormatting.DARK_PURPLE));
+        com.newuniverse.nusmp.staffs.StaffMoves.tooltip("nameless_sceptre", stack, tip);
     }
 }

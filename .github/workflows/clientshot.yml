@@ -134,6 +134,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-shields]"* ]]; then export CLIENTSHOT_SCENE=shields; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-bows]"* ]]; then export CLIENTSHOT_SCENE=bows; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-staffs]"* ]]; then export CLIENTSHOT_SCENE=staffs; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-staffmoves]"* ]]; then export CLIENTSHOT_SCENE=staffmoves; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-cattail]"* ]]; then export CLIENTSHOT_SCENE=cattail; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-grimoires]"* ]]; then export CLIENTSHOT_SCENE=grimoires; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-forge]"* ]]; then export CLIENTSHOT_SCENE=forge; fi
