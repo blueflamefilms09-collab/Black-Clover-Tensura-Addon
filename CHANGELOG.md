@@ -1,13 +1,5 @@
 # Changelog
 
-## Next release (in the tree, not built yet)
-
-### Djinns
-- **REPLACED:** all 36 dark Djinn weapons, and the dark Belial scythe has a real model for the first time. Each has the shape of its light weapon in black metal and gold, burning in the Djinn's own colour. Damage, price, reach and cooldowns are the same.
-- **REPLACED:** 74 inventory icons of the Djinn weapons, drawn from the models, twice as fine.
-- **CHANGED:** ten dark weapons have names that fit their new shape; Djinn weapons no longer shimmer purple from engravings (the engravings still work).
-- **KEPT:** the old dark weapons and icons are in the Classic Looks add-on, which makes the main jar about 16 MB smaller.
-
 ## 7.82.1: a relic the Order takes off you is gone on your own screen too
 
 ### Relics
@@ -17,13 +9,19 @@
 ### Tools
 - **FIXED:** the in-game recorder closes menus instead of only hiding them, so its pictures and clips no longer show old armour or items. Debug tool only; nothing changes for players.
 
-## 7.82.0: the armours of 46 followers, sounds for the sword bond, a smaller jar
+## 7.82.0: the armours of 46 followers, new dark Djinn weapons and icons, sword bond sounds
 
 ### Follower armours
 - **NEW:** 39 armour sets, each the exact clothes of a Gacha follower, capes and wings moving as they do on the follower. A follower gives you its armour as it trusts you more: boots at Acquaintance, leggings at Friend, helmet at Close, chest piece at Bonded, each once. One set bonus for SR to SSSR, two for UR and SUR: the smaller version with two pieces, all of it with four.
 - **REPLACED (look and icons only):** Cinder Regalia, Frost Hunter, Starweaver Vestments, Bastion Plate, Crimson King, Imperial Veil and Fenrir Bindings look like what their followers wear now and have set bonuses too; their followers give them as well. Setting `followers.newArmour` off = the look of before. Recipes, boss drops and protection stay.
 - **NEW:** 39 advancements ("Dressed: ..."), engravings for every set.
 - Admins: `/classarmour give <player> <set|all|followers>`, `/gacha trust <player> <card> <0-99>`.
+
+### Djinns
+- **REPLACED:** all 36 dark Djinn weapons, and the dark Belial scythe has a real model for the first time. Each has the shape of its light weapon in black metal and gold, burning in the Djinn's own colour. Damage, price, reach and cooldowns are the same.
+- **REPLACED:** 74 inventory icons of the Djinn weapons, drawn from the models, twice as fine.
+- **CHANGED:** ten dark weapons have names that fit their new shape; Djinn weapons no longer shimmer purple from engravings (the engravings still work).
+- **KEPT:** the old dark weapons and icons are in the Classic Looks add-on, which makes the main jar about 16 MB smaller.
 
 ### Smaller jar
 - **MOVED:** the upgraded looks of 29 remade weapons that nothing draws any more went to the Classic Looks add-on (`vassalForms.classicKatanas` shows them when the add-on is there, as before).
