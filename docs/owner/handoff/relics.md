@@ -191,3 +191,9 @@
 - Half done: 169 to 174 and 176 are previews waiting for the owner's yes; HangMath is written and tested but nothing calls it.
 - Next: send the owner the game pictures of 162 to 167 (run 52146587976, artifact client-shots, relics_used_<id>_1/2/3.png; look at each first), then port the seven after the yes.
 - Resumed the same day on the owner's word ("keep going"). Run 52146587976 had hung in GitHub's checkout for an hour; started again.
+
+### PREVIEW 2026-12-28 (owner: "Preview the shields"), waiting for the owner's yes: 243 to 256, shields
+- Recipes: `tools/weaponkit/shields.py` (look: `maces.py <dir> <png> --shields [--hand]`). Pictures: `docs/owner/art/relics_hammers/shields_new.jpg`, `shields_in_hand.jpg`.
+- Each is a curved face with a raised rim, straps and a grip behind, the old original's picture built on the front. 256 stays a hand mirror (glass both sides); only its base model, the other mirror forms keep their look.
+- Sizes now 1.1 to 1.7 blocks (before 0.8 to 2.2). 249 is still Zelda's shield design, as the old one was.
+- Nothing is in the mod. Not checked: first person, blocking pose, in game. Built by the Python weaponkit, not Blender or Blockbench.
