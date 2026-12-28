@@ -2,7 +2,7 @@
 python -B staffs.py <model dir> <sheet.jpg>     NOW next to NEW, named"""
 import math, os, sys
 from arms import *
-from all_magic import two
+from all_magic import two, st, CAT
 from poles2 import S as N
 
 V3 = lambda x, y, z=0: np.array((x, y, z), float)
@@ -58,184 +58,215 @@ def wisp():                                                               # a li
     return w, 196
 
 
-def cinder():                                                             # the chanter's staff: a charred pole holding an open book that burns, its pages drifting
+def old_prongs(w, pts, k, c, glow, **kw):
+    for s in (1, -1): curve(w, [(s * x, y) for x, y in pts], k, c, "taper", glow, 4, 12, **kw)
+
+
+def cinder():                                                             # middle ground: the old black claws and floating orb, the open book under it, the old loose pages
     w = N(317); C_ = "3A2420"
     shaft(w, [(0, 3.6, 0), (2, 4.4, 0), (148, 4, 0)], C_, "bark")
     for y in (58, 96, 128): w.path([V3(x, y + d, 4.2) for x, d in ((-1.5, -7), (1, 0), (-.5, 4), (1.5, 9))], .5, .5, "FF7A28", "plain", "crack", 4, 230)
     for y in (4, 146): ring_(w, y, 5.2, "8A8A96", 1.6)
     w.rod(V3(0, 148), V3(0, 160), 4, 6.5, "6A6A78", "steel", "seat", 6)
     for s in (1, -1):
-        for f in (1, -1):                                                   # both faces of the open book
-            for d, k, c, up in ((1.6, 1, "5A1E18", 0), (3.2, .9, "E8D8B0", 2)):
-                Q = [V3(s * 1, 160 + up, f * d), V3(s * 30 * k, 170 + up, f * d), V3(s * 31 * k, 170 + 27 * k, f * d), V3(s * 1, 184, f * d)]
-                w.face_(Q if f == s else Q[::-1], 24, 30, c, "plain", (0, 0, f), "book", 0, 2)
-            for y in (172, 177, 182, 187): w.rod(V3(s * 6, y - 4, f * 4), V3(s * 24, y + 1.5, f * 4), .6, .6, "8A2A18", "plain", "script", 4, 200)
-    for x, y, a in ((-30, 205, .5), (24, 210, -.4), (36, 158, .9), (-36, 150, -.8)):
-        u, v = V3(math.cos(a), math.sin(a)) * 5, V3(-math.sin(a), math.cos(a)) * 6.5
-        w.face_([V3(x, y) - u - v, V3(x, y) + u - v, V3(x, y) + u + v, V3(x, y) - u + v], 12, 10, "C8B48A", "plain", (0, 0, 1), "page", 0, 1)
-        spr(w, x, y - 8, "flame", "FF9A30", 1.2, 220)
-    for x, h in ((-8, 20), (0, 30), (9, 18)): curve(w, [(x, 186), (x + 3, 186 + h * .5), (x - 1, 186 + h)], 3.6, "FF8A20", "horn", "FFC040", 2.4, 6)
+        for f in (1, -1):
+            for d, k, c, up in ((1.6, 1, "5A1E18", 0), (3.2, .9, "E8D8B0", 1.5)):
+                Q = [V3(s, 160 + up, f * d), V3(s * 24 * k, 167 + up, f * d), V3(s * 25 * k, 167 + 19 * k, f * d), V3(s, 179, f * d)]
+                w.face_(Q if f == s else Q[::-1], 18, 24, c, "plain", (0, 0, f), "book", 0, 2)
+            for y in (169, 173, 177): w.rod(V3(s * 5, y - 3, f * 4), V3(s * 19, y + 1, f * 4), .55, .55, "8A2A18", "plain", "script", 4, 200)
+    old_prongs(w, ((3, 150), (31, 165), (33, 198), (9, 224)), 4.6, "3A2A28", "FF8A30", lore=spots("FF7A20", .06))
+    orb(w, 201, 10.5, "FFC030")
+    with turning(w, speed=.8, at=(0, 190, 0)):
+        for x, y, a in ((-43, 204, .5), (42, 214, -.4), (46, 172, .9), (-44, 165, -.8)):
+            u, v = V3(math.cos(a), math.sin(a)) * 5, V3(-math.sin(a), math.cos(a)) * 6.5
+            for f in (1, -1):
+                Q = [V3(x, y, f * .4) - u - v, V3(x, y, f * .4) + u - v, V3(x, y, f * .4) + u + v, V3(x, y, f * .4) - u + v]
+                w.face_(Q if f > 0 else Q[::-1], 12, 10, "C8B48A", "plain", (0, 0, f), "page", 0, 1)
+    about(w, 196, 30, 26, "flame", "FF9A30", 5, 1)
     wrap(w, 30, 62, "8A2A1C", 10)
-    return w, 214
+    return w, 224
 
 
-def emberwake():                                                          # a brazier on a pole: a gold bowl, the ember burning in it, flames standing over it
+def emberwake():                                                          # middle ground: the new fire bowl, the old gold claws and floating orange orb over it, the old red ribbon
     w = N(319); D, G = "4A2A1C", GOLDC
     shaft(w, [(0, 3.4, 0), (6, 3, 0), (140, 3.8, 0)], D)
     w.ball((0, 3, 0), 5, G, "steel", "pommel")
     for y in (50, 112, 138): ring_(w, y, 4.6, G, 1.5)
     w.coil(70, 132, 4.6, 3, .8, G, "steel", "wire")
-    w.rod(V3(0, 140), V3(0, 150), 4.5, 7, G, "steel", "cup", 8); w.rod(V3(0, 150), V3(0, 166), 9, 20, G, "steel", "cup", 8, caps=False); ring_(w, 166, 20, lt(G, .3), 2.2, "rim")
-    w.ball((0, 170, 0), 12, "FF7A18", "steel", "ember", 235)
-    for x, h, c in ((-13, 20, "FF5A10"), (-6, 34, "FF8A20"), (2, 44, "FFB030"), (10, 30, "FF8A20"), (15, 16, "FF5A10")): curve(w, [(x, 172), (x * 1.25, 172 + h * .45), (x * .55, 172 + h)], 5, c, "horn", "FFD060", 2.6, 7)
-    wrap(w, 26, 50, "8A3A20", 9.5); about(w, 184, 26, 12, "spark", "FFA030", 6, .9)
+    w.rod(V3(0, 140), V3(0, 148), 4.5, 6.5, G, "steel", "cup", 8); w.rod(V3(0, 148), V3(0, 160), 8, 16, G, "steel", "cup", 8, caps=False); ring_(w, 160, 16, lt(G, .3), 1.8, "rim")
+    w.ball((0, 160, 0), 9, "FF7A18", "steel", "ember", 235, rows=3)
+    old_prongs(w, ((14, 160), (24, 176), (21, 196), (6, 209)), 3.2, G, None)
+    orb(w, 184, 11.5, "F07018")
+    for x, h in ((-10, 15), (-4, 9), (5, 11), (11, 16)): curve(w, [(x, 160), (x * 1.3, 160 + h * .6), (x * .8, 160 + h)], 4, "FF8A20", "horn", "FFD060", 2.2, 6)
+    curve(w, [(0, 196), (3, 207), (-1, 218)], 4.4, "FF8A20", "horn", "FFD060", 2, 6)
+    curve(w, [(3, 128), (16, 122), (22, 108), (16, 98)], 2.8, "B02028", "petal", None, .8, 8)
+    wrap(w, 26, 50, "8A3A20", 9.5); about(w, 184, 33, 16, "spark", "FFA030", 6, .9)
+    return w, 220
+
+
+def skull3d(w, x, y, r, z=0, part="wisp"):                                # a little skull, the same face on both sides
+    w.ball((x, y, z), r, "D8D0BC", "bark", part, rows=3); w.rod(V3(x, y - r * .7, z), V3(x, y - r * 1.35, z), r * .62, r * .45, "D8D0BC", "bark", part, 6)
+    for f in (1, -1):
+        for s in (1, -1): w.ball((x + s * r * .4, y - r * .05, z + f * r * .86), r * .28, "B050FF", "steel", part, 235, rows=2)
+
+
+def dark_master():                                                        # the new cane, the old violet crystal floating in the hand, the old shards and skulls circling
+    w = N(318); D, K = "2A2028", "16101A"
+    w.limb([(0, 2), (-3, 40), (2.5, 74), (-2, 108), (2, 138), (0, 150)], [3.2, 4.6, 3.8, 4.8, 4.2, 6], D, "bark")
+    for y, x in ((40, -3), (108, -2)): w.ball((x, y, 0), 5.6, D, "bark", "knot", rows=3)
+    w.ball((0, 152, 0), 8, D, "bark", "palm", rows=3)
+    for k in range(6):
+        a = 2 * math.pi * k / 6 + .25; e = V3(math.cos(a), 0, math.sin(a)); P = [V3(0, 154) + e * r + V3(0, h) for r, h in ((5, 0), (17, 8), (20, 22), (16, 34))]
+        for i, (p, q) in enumerate(zip(P, P[1:])): w.rod(p, q, 3.4 - i * .9, 2.7 - i * .9, K if i else D, "steel" if i else "bark", "claw", 6, caps=i == 2)
+    blade(w, 164, 210, 8.5, "8A2AE0", "diamond", glow="E0A0FF", aura="5A10B0", th=5)
+    with turning(w, speed=1.6, at=(0, 186, 0)):
+        for q, y in ((-32, 162), (32, 168), (-28, 196), (29, 200)): blade(w, y, y + 13, 2.4, "C060FF", "spindle", x=q, glow="E0A0FF", seg=4)
+    with turning(w, speed=-1.1, at=(0, 186, 0)):
+        for x, y, z in ((30, 188, 8), (-24, 180, 20), (-8, 214, -24)): skull3d(w, x, y, 5.4, z)
+    wrap(w, 48, 72, "3A1E4A", 10)
     return w, 218
 
 
-def dark_master():                                                        # a gnarled black pole that ends in a dead hand: six clawed fingers round a soul crystal
-    w = N(318); D, K = "2A2028", "16101A"
-    w.limb([(0, 2), (-3, 40), (2.5, 74), (-2, 108), (2, 138), (0, 150)], [3.2, 4.6, 3.8, 4.8, 4.2, 6], D, "bark")
-    for y, x in ((40, -3), (108, -2)): w.ball((x, y, 0), 5.6, D, "bark", "knot")
-    w.ball((0, 152, 0), 8, D, "bark", "palm")
-    for k in range(6):
-        a = 2 * math.pi * k / 6 + .25; e = V3(math.cos(a), 0, math.sin(a)); P = [V3(0, 154) + e * r + V3(0, h) for r, h in ((5, 0), (19, 10), (21, 26), (13, 38), (5, 37))]
-        for i, (p, q) in enumerate(zip(P, P[1:])):
-            w.rod(p, q, 3.6 - i * .7, 3 - i * .7, K if i > 1 else D, "bark" if i < 2 else "steel", "claw", 6)
-            if i < 2: w.ball(tuple(q), 3.4 - i * .6, D, "bark", "knuckle", rows=3)
-    shard(w, (0, 164, 0), (0, 202, 0), 8.5, "9A40FF", True); shard(w, (0, 182, 0), (0, 160, 0), 7, "7A28D8", True)
-    wrap(w, 48, 72, "3A1E4A", 10); about(w, 178, 27, 12, "skull", "B080FF", 3, .9)
-    return w, 204
-
-
-def apprentice():                                                         # a plain stick that crystals are growing out of
+def apprentice():                                                         # the new one, tidied: a straighter stick, wooden fingers gripping the crystals, clean cords, a stone in the foot
     w = N(334); B = "6A4A30"
-    w.limb([(0, 2), (1.5, 52), (-1.5, 104), (0, 150)], [3.4, 3.8, 4.2, 6], B, "bark")
-    for (x, y), (tx, ty), k, c in (((0, 146), (0, 204), 8, "6A50E8"), ((-3, 148), (-20, 188), 6, "4A78F0"), ((3, 150), (19, 184), 6.5, "9060E8"), ((-4, 142), (-22, 160), 4.4, "7A48D8"), ((4, 140), (20, 156), 4, "5A90FF"), ((1, 150), (9, 194), 5, "4A78F0")):
+    w.limb([(0, 6), (1, 52), (-1, 104), (0, 148)], [3.4, 3.8, 4.2, 5.4], B, "bark")
+    w.ball((0, 4, 0), 4.6, "6A50E8", "steel", "stone", 170, rows=3); ring_(w, 8, 4.4, "C8B080", 1.2)
+    for (x, y), (tx, ty), k, c in (((0, 150), (0, 214), 8.5, "7A68F8"), ((-4, 152), (-19, 193), 5.6, "4A78F0"), ((4, 153), (18, 189), 5.8, "9060E8"), ((-2, 150), (-8, 196), 4.6, "9A70F0"), ((3, 150), (9, 200), 4.4, "5A90FF")):
         shard(w, (x, y, 0), (tx, ty, 0), k, c, True)
-    for s, y, k in ((1, 118, 3.4), (-1, 96, 2.8), (1, 72, 2.2)): shard(w, (s * 2, y, 2), (s * 13, y + 12, 4), k, "6A50E8", True, "sprout")
-    for y in (138, 144): w.coil(y, y + 4, 6.4, 1.2, 1, "C8B080", "plain", "cord")
-    wrap(w, 24, 52, "3A3A7A", 9.5); about(w, 178, 27, 14, "shard", "A890FF", 4, 1.2)
-    return w, 208
+    for k in range(5):
+        a = 2 * math.pi * k / 5 + .9; e = V3(math.cos(a), 0, math.sin(a)); w.path([V3(0, y) + e * r for r, y in ((3, 140), (9, 150), (10.5, 160), (7.5, 169))], 2.7, .8, B, "bark", "root", 5)
+    for y in (134, 138, 142): ring_(w, y, 5.8, "C8B080", 1.1, "cord")
+    wrap(w, 24, 54, "3A3A7A", 9.5)
+    with turning(w, speed=1, at=(0, 176, 0)):
+        for x, y, z in ((-26, 172, 6), (27, 182, -6), (4, 160, 26)): shard(w, (x, y, z), (x, y + 13, z), 2.8, "8A78F8", True, "mote")
+    return w, 214
 
 
-def magi():                                                               # two violet woods twisted together, opening into a great curl that keeps a crystal afloat
-    w = N(335); V, G = "5A2A9A", GOLDC
-    for s, c in ((1, V), (-1, "7A3AB8")):
-        w.path([V3(3.2 * s * math.cos(y / 13), y, 3.2 * s * math.sin(y / 13)) for y in range(4, 137, 6)], 2.7, 2.7, c, "wood", "strand", 6)
-    w.path([V3(x, y) for x, y in ((0, 134), (-6, 154), (-22, 170), (-27, 192), (-16, 212), (6, 218), (24, 206), (28, 186), (17, 174), (7, 180), (10, 189))], 5.4, 1.6, V, "wood", "crook", 8)
-    w.ball((0, 2, 0), 5.4, G, "steel", "pommel")
-    for y, r in ((10, 6), (66, 6), (134, 6.8)): ring_(w, y, r, G, 2)
-    shard(w, (0, 190, 0), (0, 208, 0), 7.5, "C890FF", True); shard(w, (0, 191, 0), (0, 172, 0), 7.5, "A060F0", True)
-    for x, y in ((-24, 182), (22, 196)): w.gem(y, 6, "FFD060", "FFF4C0", x=x)
-    wrap(w, 34, 62, "3A1A6A", 11); about(w, 190, 15, 7, "star", "E0B0FF", 4, .8)
-    return w, 222
+def magi_a():                                                             # Aladdin's staff from the anime: golden wood, slim, ending in a big knotted root
+    w = N(335); G, D = "D89420", "8A4A12"
+    w.limb([(0, 4), (0, 60), (0, 112), (.5, 140), (1.5, 156), (3, 166)], [3, 3.4, 3.9, 4.8, 7.2, 9.4], G, "wood")
+    w.ball((0, 3, 0), 4.2, G, "wood", "knob", rows=3)
+    w.ball((2, 171, 0), 13.5, G, "wood", "knot")
+    w.path([V3(x, y) for x, y in ((6, 171), (18, 174), (26, 184))], 9.6, 6.4, G, "wood", "root", 8); w.ball((26, 185, 0), 6.8, G, "wood", "tip", rows=4)
+    w.path([V3(x, y) for x, y in ((-1, 176), (-7, 188), (-6, 196))], 8.6, 5.4, G, "wood", "toe", 8); w.ball((-6, 197, 0), 5.8, G, "wood", "tip", rows=4)
+    w.ball((-8, 166, 0), 5.4, G, "wood", "lump", rows=3)
+    for z in (1, -1):
+        for P in (((0, 132), (2, 150), (-2, 164), (-10, 176)), ((3, 146), (8, 166), (16, 180), (18, 196))):
+            w.path([V3(x, y, z * (10.4 if y > 160 else 6.2)) for x, y in P], .6, .6, D, "plain", "grain", 4)
+    w.hold(40, 70)
+    return w, 210
 
 
-def paradox():                                                            # one twisted thorn of violet crystal, ringed like a clock that cannot agree
+def magi_b():                                                             # the headmaster's staff Aladdin is later given: a flat spiral head with a thorn vine
+    w = N(335); B, V_ = "7A5634", "4A6A2A"
+    w.limb([(0, 4), (0, 80), (0, 128), (0, 162)], [2.8, 3.2, 3.6, 4], B, "wood")
+    w.ball((0, 3, 0), 4, "C8A050", "steel", "foot", rows=3)
+    for y, r in ((10, 4.2), (96, 4.4), (104, 4.4), (150, 5)): ring_(w, y, r, "C8A050", 1.5)
+    n = 46; P = []
+    for k in range(n + 1):
+        t = k / n; a = -math.pi / 2 + t * 2 * math.pi * 2.25; r = 20 * (1 - .82 * t); P.append(V3(r * math.cos(a), 182 + r * math.sin(a)))
+    w.path(P, 4, 2.2, B, "wood", "spiral", 6); w.ball(tuple(P[-1]), 3.4, "C8A050", "steel", "heart", 90, rows=3)
+    vine = [V3(5.6 * math.cos(k * .8), 118 + k * 2.4, 5.6 * math.sin(k * .8)) for k in range(19)] + [V3(x, y, 3) for x, y in ((9, 164), (22, 172), (26, 188), (19, 204), (23, 216), (31, 220))]
+    w.path(vine, 1.3, .5, V_, "bark", "vine", 5)
+    for i in range(2, len(vine) - 1, 3):
+        p = vine[i]; o = V3(p[0], 0, p[2]); o = o / (np.linalg.norm(o) or 1); w.rod(p, p + o * 4.5 + V3(0, 2), 1, .1, "D8C8A0", "plain", "thorn", 4)
+    wrap(w, 40, 68, "5A3A22", 8)
+    return w, 224
+
+
+def paradox():                                                            # more of a staff: a straight violet shaft with a twisted ridge and gold collars; the thorn and clock dials stay on top
     w = N(336); V = "8A3AF0"
-    P = [V3(x, y, z) for x, y, z in ((0, 0, 0), (2.5, 30, 1.5), (-2.5, 62, -1.5), (2.5, 94, 1.5), (-3, 126, -1.5), (1, 150, 0))]
-    w.path(P, 1.2, 6.4, "4A1E8A", "steel", "thorn", 5)
-    w.path([V3(1, 150), V3(9, 166, 3), V3(1, 182, 6), V3(-9, 196, 2), V3(-3, 216, -2), V3(6, 232, 0)], 6.4, .3, V, "steel", "tip", 5, 140)
-    for y, x, L, k in ((44, 0, 13, 2.6), (78, -1, -15, 3), (112, 1, 17, 3.4), (144, -1, -20, 4), (172, 4, 18, 3.4)): shard(w, (x, y, 0), (x + L, y + 14, 0), k, V, True, "barb")
-    for tilt, r in ((.45, 30), (-.6, 24)):
-        u = V3(math.cos(tilt), math.sin(tilt)); w.ring3((0, 178, 0), tuple(u), (0, 0, 1), r, r, 1.1, GOLDC, "dial", 14)
-        for k in range(8):
-            t = 2 * math.pi * k / 8; p = V3(0, 178) + u * r * math.cos(t) + V3(0, 0, r * math.sin(t)); w.ball(tuple(p), 1.8, "FFE8A0", "steel", "hour", 220, rows=3)
-    wrap(w, 26, 52, "2E1A50", 9)
+    shaft(w, [(0, 3, 0), (60, 3.6, 0), (150, 4.4, 0)], "3A1A70", "steel", 6)
+    for o in (0, math.pi): w.path([V3((4.2 + y / 150) * math.cos(y / 11 + o), y, (4.2 + y / 150) * math.sin(y / 11 + o)) for y in range(66, 143, 5)], 1.1, 1.1, V, "steel", "ridge", 4, 110)
+    shard(w, (0, 8, 0), (0, -16, 0), 4.6, V, True, "butt")
+    for y in (10, 60, 146): ring_(w, y, 5.4, GOLDC, 1.8)
+    w.rod(V3(0, 150), V3(0, 160), 4.4, 7, GOLDC, "steel", "seat", 6)
+    w.path([V3(x, y, z) for x, y, z in ((0, 160, 0), (8, 174, 3), (0, 188, 5), (-8, 201, 1), (-2, 219, -2), (5, 236, 0))], 6, .3, V, "steel", "tip", 5, 140)
+    for tilt, r in ((.45, 29), (-.6, 23)):
+        u = V3(math.cos(tilt), math.sin(tilt))
+        with turning(w, speed=1.2 if tilt > 0 else -.8, at=(0, 186, 0)):
+            w.ring3((0, 186, 0), tuple(u), (0, 0, 1), r, r, 1.1, GOLDC, "dial", 14)
+            for k in range(6):
+                t = 2 * math.pi * k / 6; p = V3(0, 186) + u * r * math.cos(t) + V3(0, 0, r * math.sin(t)); w.ball(tuple(p), 1.8, "FFE8A0", "steel", "hour", 220, rows=2)
+    for s in (1, -1): shard(w, (s * 4, 156, 0), (s * 14, 172, 0), 3, V, True, "barb")
+    wrap(w, 24, 52, "2E1A50", 9)
+    return w, 238
+
+
+def greed_head(w):                                                        # another take on the old one: the black horns curl into a jaw round one greedy eye, with black splinters circling
+    P = "FF5AA8"; w.__class__ = N
+    for s in (1, -1):
+        curve(w, [(s * 2, 150), (s * 22, 160), (s * 28, 184), (s * 17, 204), (s * 4, 207)], 5, "2A2030", "horn", P, 3.4, 14)
+        curve(w, [(s * 2, 152), (s * 12, 160), (s * 17, 172), (s * 14, 182)], 3, "3A2A40", "horn", P, 2.4, 9)
+    w.ball((0, 184, 0), 12, "F4E0EC", "steel", "eye", 110)
+    for f in (1, -1):
+        w.ball((0, 184, f * 9), 6.6, P, "steel", "iris", 235, rows=4); w.rod(V3(0, 179, f * 15.8), V3(0, 189, f * 15.8), 1.5, 1.5, "200812", "plain", "pupil", 6)
+    two(w, 0, 150, "eye", P, 1.2, 200, 5.4)
+    with turning(w, speed=1.3, at=(0, 184, 0)):
+        for x, y in ((-37, 170), (37, 178), (-33, 204), (34, 208)): blade(w, y, y + 14, 2.6, "2A2030", "spindle", x=x, glow=P, seg=4)
+    about(w, 184, 30, 24, "spark", P, 4, 1)
+
+
+def cat_head(w):                                                          # the old catstaff, without the tail
+    vox(w, CAT, {"b": "A8855A", "g": "8FFF60", "p": "E88A9A", "w": "F0E0C8"}, 158, 5, 20, glow="g"); w.gem(152, 6, "FFD040", "FFF4C0", x=0.1); coil(w, 96, 148, 6, "A8855A", 2, 1, 1.8)
+    vox(w, [".b.b.", "bbbbb", ".bbb."], {"b": "A8855A"}, -6, 4, 12); about(w, 172, 32, 24, "paw", "FFD8A0", 4, 1.1)
+
+
+def sovereign_head(w):                                                    # the old bone staff, chain and horns; the new 3D skull and crown on it
+    B, P = "D8D0B8", "B060FF"; w.__class__ = N                        # the old staff is built plain; the round shapes need the bigger builder
+    w.ball((0, 168, 0), 15, B, "bark", "skull"); w.rod(V3(0, 156), V3(0, 149), 9, 6, B, "bark", "jaw", 6)
+    for s in (1, -1):
+        for f in (1, -1):
+            w.ball((s * 6, 168, f * 12.6), 5, "181020", "plain", "socket", rows=3); w.ball((s * 6, 168, f * 16), 2.6, P, "steel", "glare", 240, rows=3)
+            for x in (1.8, 5): w.rod(V3(s * x, 157, f * 9), V3(s * x, 152.5, f * 9), 1.1, .7, "F4ECD8", "plain", "tooth", 4)
+        curve(w, [(s * 15, 162), (s * 32, 168), (s * 32, 192)], 4.6, "C8BC98", "horn", None, 3, 9)
+    for f in (1, -1): w.rod(V3(0, 164, f * 14.6), V3(0, 159.5, f * 14), .4, 1.8, "181020", "plain", "nose", 3)
+    ring_(w, 179, 13.5, GOLDC, 2.6, "crown")
+    for k in range(7):
+        a = 2 * math.pi * k / 7 + math.pi / 2; w.rod(V3(13.5 * math.cos(a), 179, 13.5 * math.sin(a)), V3(17 * math.cos(a), 193, 17 * math.sin(a)), 2.6, .3, GOLDC, "steel", "point", 4)
+    shard(w, (0, 198, 0), (0, 220, 0), 5.4, P, True); shard(w, (0, 204, 0), (0, 193, 0), 4.6, "7A30D0", True)
+    chain(w, [(5, 144), (18, 132), (14, 112)], "8A8498", 5); about(w, 176, 40, 30, "flame", "D080FF", 6, 1.2)
+
+
+def storm():                                                              # after the D&D staff of thunder and lightning: twisted storm-metal, jagged lightning branches round a charged orb
+    w = N(337); M_, A_ = "C4D0E6", "5FD4FF"
+    shaft(w, [(0, 2.6, 0), (90, 3, 0), (150, 3.8, 0)], "3A4258", "steel", 6)
+    for o in (0, math.pi): w.path([V3((3.6 + y / 90) * math.cos(y / 9 + o), y, (3.6 + y / 90) * math.sin(y / 9 + o)) for y in range(62, 151, 4)], 1.3, 1.3, M_, "steel", "twist", 4)
+    shard(w, (0, 6, 0), (0, -18, 0), 4, M_, False, "butt")
+    for y in (8, 58, 150): ring_(w, y, 4.8, M_, 1.8)
+    for k in range(4):
+        a = math.pi / 2 * k + .35; e = V3(math.cos(a), 0, math.sin(a)); Q = lambda r, y: V3(0, y) + e * r
+        w.path([Q(r, y) for r, y in ((3, 150), (17, 164), (13, 172), (23, 186), (17, 192), (21, 214 if k % 2 else 204))], 4.6, 1, M_, "steel", "branch", 5)
+        w.path([Q(r, y) for r, y in ((23, 186), (31, 192), (29, 198), (35, 204))], 2.4, .5, M_, "steel", "twig", 4)
+        w.path([Q(r, y) for r, y in ((19, 194), (11, 196), (15, 191), (8, 188))], 1.3, 1, A_, "plain", "arc", 4, 245)
+    orb(w, 184, 12, "2A90FF", hi="E8FBFF")
+    w.path([V3(x, y) for x, y in ((0, 194), (-3, 204), (3, 210), (-1, 222), (1, 232))], 2.4, .4, A_, "plain", "arc", 4, 245)
+    wrap(w, 26, 54, "24345E", 9); about(w, 190, 36, 24, "bolt", A_, 5, 1)
     return w, 236
 
 
-def greed():                                                              # the greed set's black sword, hilted on a pole, the watching eye in its guard
-    w = N(316); K, P = "221A28", "FF5AA8"
-    shaft(w, [(0, 3.2, 0), (150, 3.6, 0)], "2E2434", "steel")
-    shard(w, (0, 8, 0), (0, -14, 0), 5, "3A2A40", False, "butt")
-    for y in (60, 118, 136): ring_(w, y, 4.6, "6A5A78", 1.5)
-    w.blade([(0, 156), (0, 186), (0, 214), (0, 240)], pts((0, 11), (.55, 9), (.8, 12), (1, 0)), pts((0, 11), (.55, 9), (.8, 12), (1, 0)), th=3.4, seg=14, pal=C(K), edge="ab", glow=P, hamon=1.4, lore=veins(P, n_=1), part="blade")
-    for s in (1, -1):
-        curve(w, [(0, 152), (s * 16, 150), (s * 30, 156), (s * 33, 172)], 5.4, "4A3A58", "taper", P, 5)
-        w.gem(172, 5, P, "FFD0E8", x=s * 33)
-    w.ball((0, 153, 0), 9.5, "4A3A58", "steel", "boss")
-    two(w, 9, 153, "eye", P, 2, 235, 10)
-    wrap(w, 28, 58, "4A1C28", 10); about(w, 196, 24, 26, "spark", P, 5, 1)
-    return w, 244
-
-
-def cats():                                                               # a carved cat's head, whiskers and all, and a tail that curls round the foot
-    w = N(318 + 100); F, D, C_ = "B07838", "6A4420", "E8D0A8"
-    shaft(w, [(0, 3.6, 0), (146, 4.2, 0)], "8A3A24")
-    w.path([V3(x, y) for x, y in ((0, 12), (12, 6), (22, 14), (21, 28), (12, 30), (11, 22))], 3.6, 1.6, F, "bark", "tail", 8)
-    for y in (58, 100, 138): ring_(w, y, 5, GOLDC, 1.5)
-    ring_(w, 150, 7, "C03048", 2.4, "collar"); w.ball((0, 146, 8), 4, "FFD040", "steel", "bell", 120)
-    w.ball((0, 170, 0), 19, F, "bark", "head")
-    for s in (1, -1):
-        base = V3(s * 11, 182, 0); tip = V3(s * 20, 204, 0)
-        w.rod(base, tip, 8, .3, F, "bark", "ear", 4); w.rod(base + (0, 1, 3.6), tip + (-s * 2, -5, 2), 4.4, .2, "E89098", "plain", "ear", 4)
-        for f in (1, -1):                                                   # a face on both sides, so it is a cat from anywhere
-            w.ball((s * 7.6, 175, f * 16), 4.6, "8AFF50", "steel", "eye", 235); w.rod(V3(s * 7.6, 171.5, f * 20.2), V3(s * 7.6, 178.5, f * 20.2), .9, .9, "101808", "plain", "pupil", 5)
-            w.ball((s * 4.4, 163, f * 17.5), 5, C_, "bark", "muzzle")
-            for d in (-4, 0, 4): w.rod(V3(s * 7, 163 + d * .3, f * 21), V3(s * 29, 163 + d * 1.6, f * 17), .45, .2, "FFF8E8", "plain", "whisker", 4)
-    for f in (1, -1): w.ball((0, 167, f * 21.5), 2.6, "D86070", "steel", "nose")
-    for x in (-5, 0, 5): w.rod(V3(x, 186, 11), V3(x * 1.2, 190.5, 7), 1.2, .5, D, "plain", "stripe", 4)
-    wrap(w, 34, 64, "6A2418", 10); about(w, 172, 30, 14, "paw", "FFD890", 4, 1)
-    return w, 208
-
-
-def sovereign():                                                          # the dead king's: a spine for a shaft, a crowned skull, the chain still on it
-    w = N(326); B, D, P = "D8D0B8", "8A8068", "B060FF"
-    shaft(w, [(0, 2.4, 0), (148, 2.4, 0)], D, "steel")
-    for k, y in enumerate(range(6, 142, 10)):
-        r = 3.6 + 1.4 * k / 13; w.rod(V3(0, y), V3(0, y + 6.5), r, r * .82, B, "bark", "vertebra", 8)
-        for s in (1, -1): w.rod(V3(s * r * .7, y + 4), V3(s * (r + 4.5), y + 1), 1.5, .5, B, "bark", "process", 4)
-    w.ball((0, 166, 0), 15, B, "bark", "skull")
-    w.rod(V3(0, 154), V3(0, 147), 9, 6, B, "bark", "jaw", 6)
-    for s in (1, -1):
-        for f in (1, -1):
-            w.ball((s * 6, 166, f * 12.6), 5, "181020", "plain", "socket"); w.ball((s * 6, 166, f * 16), 2.6, P, "steel", "glare", 240)
-            for x in (1.8, 5): w.rod(V3(s * x, 155, f * 9), V3(s * x, 150.5, f * 9), 1.1, .7, "F4ECD8", "plain", "tooth", 4)
-    for f in (1, -1): w.rod(V3(0, 162, f * 14.6), V3(0, 157.5, f * 14), .4, 1.8, "181020", "plain", "nose", 3)
-    ring_(w, 177, 13.5, GOLDC, 2.6, "crown")
-    for k in range(7):
-        a = 2 * math.pi * k / 7 + math.pi / 2; w.rod(V3(13.5 * math.cos(a), 177, 13.5 * math.sin(a)), V3(17 * math.cos(a), 191, 17 * math.sin(a)), 2.6, .3, GOLDC, "steel", "point", 4)
-    shard(w, (0, 196, 0), (0, 222, 0), 6, P, True); shard(w, (0, 204, 0), (0, 190, 0), 5, "7A30D0", True)
-    for k in range(9):
-        x, y = 16 + 5 * math.sin(k * .5), 152 - k * 6.4; w.ring3((x, y, 0), (1, 0, 0) if k % 2 else (0, 0, 1), (0, 1, 0), 2.8, 4.2, .9, "7A7A88", "chain", 6)
-    w.rod(V3(10, 156), V3(16, 154), 1, 1, "7A7A88", "steel", "hook", 5)
-    wrap(w, 34, 64, "3A2458", 10); about(w, 170, 28, 16, "dot", P, 5, 1.6)
-    return w, 226
-
-
-def storm():                                                              # a storm caught in a ring of lightning: three forked bolts round a dark cloud
-    w = N(337); S_, Y = "8AA0C0", "FFE860"
-    shaft(w, [(0, 3, 0), (6, 3.6, 0), (148, 3.6, 0)], "3A4A6A", "steel")
-    shard(w, (0, 6, 0), (0, -18, 0), 4.6, S_, False, "butt")
-    for y in (58, 110, 146): ring_(w, y, 4.8, S_, 1.6)
-    w.path([V3(x, y, 4.2) for x, y in ((0, 70), (2.5, 84), (-2.5, 90), (2, 108))], .7, .7, Y, "plain", "vein", 4, 230)
-    for c, r, x, y in (("4A5A7A", 13, 0, 172), ("5A6A8A", 9.5, -13, 167), ("5A6A8A", 9.5, 13, 168), ("6A7A9A", 8, 5, 183), ("3A4A68", 8, -7, 181)): w.ball((x, y, 0), r, c, "bark", "cloud")
-    for P, k in ((((0, 150), (-22, 164), (-14, 170), (-34, 192), (-24, 194), (-33, 216)), 3.6), (((0, 150), (23, 161), (15, 168), (35, 188), (26, 191), (32, 212)), 3.6), (((2, 190), (-7, 206), (5, 208), (-3, 238)), 4.6)):
-        w.path([V3(x, y) for x, y in P], k, .4, Y, "steel", "bolt", 4, 235)
-    w.gem(172, 9, "BFE8FF", "FFFFFF", x=0)
-    wrap(w, 26, 54, "24344E", 10); about(w, 180, 40, 20, "bolt", "FFF4A0", 4, 1.2)
-    return w, 240
-
-
 R = dict(apprentice_birch_wand=birch, hedge_wizards_oak_staff=oak, wisp_staff=wisp, cantors_cinderstaff=cinder, emberwake_staff=emberwake, dark_master_staff=dark_master, staff_of_the_apprentice=apprentice,
-         staff_of_the_magi=magi, paradox=paradox, black_sword_greed_staff=greed, catstaff=cats, nameless_sceptre=sovereign, stormcaller_staff=storm)
+         staff_of_the_magi=magi_a, paradox=paradox, black_sword_greed_staff=st(316, "221A28", "3A2A40", "6A2438", greed_head), catstaff=st(318, "A02A28", "D9A93F", "6A1A1A", cat_head, bands=(.55, .9)),
+         nameless_sceptre=st(325, "C8BC98", "8A7444", "4A2A5A", sovereign_head), stormcaller_staff=storm)
 
 if __name__ == "__main__":
     import json, all_run
     from PIL import Image, ImageDraw, ImageFont
     out, dst = sys.argv[1:3]; os.makedirs(out, exist_ok=True)
     lang = json.load(open(os.path.join(V.A, "lang/en_us.json")))
-    W_, H = 240, 620; font = ImageFont.load_default(19); cols = 5; sheet = Image.new("RGB", (cols * (2 * W_ + 12), 3 * (H + 36)), (60, 64, 80)); d = ImageDraw.Draw(sheet)
+    W_, H = 240, 620; font = ImageFont.load_default(19); cols = 4
+    jobs = [(i, lang.get("item.anime_multiverse." + i, i), R[i]) for i in ("cantors_cinderstaff", "emberwake_staff", "dark_master_staff", "staff_of_the_apprentice", "staff_of_the_magi")]
+    jobs[-1] = ("staff_of_the_magi", "Magi A: Aladdin's staff", magi_a)
+    jobs += [("staff_of_the_magi", "Magi B: headmaster's staff", magi_b)] + [(i, lang.get("item.anime_multiverse." + i, i), R[i]) for i in ("paradox", "black_sword_greed_staff", "catstaff", "nameless_sceptre", "stormcaller_staff")]
+    sheet = Image.new("RGB", (cols * (2 * W_ + 12), (len(jobs) + cols - 1) // cols * (H + 36)), (60, 64, 80)); d = ImageDraw.Draw(sheet)
 
     def draw_(m, skin):
         ly, P = m["quads"][0], m["quads"][1]; q = P[ly != 2]
         return A.side(m, skin, .7, H, W_, max(np.ptp(q[..., 1]), np.ptp(q[..., 0]) * H / W_) * m["place"][3] * .7 * 1.06, bg=(.2, .22, .29)).rotate(90, expand=True).convert("RGB")
 
-    most = 0
-    for n, (i, f) in enumerate(R.items()):
-        all_run.RS[i] = f
-        m, q = all_run.build(i, out); most = max(most, q); x, y = n % cols * (2 * W_ + 12), n // cols * (H + 36)
-        for k, (mesh, skin) in enumerate(((V.load(all_run.mesh_of(i)[0]), all_run.mesh_of(i)[1]), (m, os.path.join(out, i)))): sheet.paste(draw_(mesh, skin), (x + k * W_, y))
-        d.text((x + 8, y + H + 6), lang.get("item.anime_multiverse." + i, i), fill="white", font=font); d.text((x + 8, y + 6), "NOW", fill=(200, 200, 200), font=font); d.text((x + W_ + 8, y + 6), "NEW", fill=(255, 214, 110), font=font)
-    sheet.save(dst, quality=90); print(len(R), "staffs, most quads", most)
+    for n, (i, name, f) in enumerate(jobs):
+        all_run.RS[i] = f; o = out + ("_b" if f is magi_b else ""); os.makedirs(o, exist_ok=True)
+        m, q = all_run.build(i, o); x, y = n % cols * (2 * W_ + 12), n // cols * (H + 36); print(i, q, "OVER" if q > 1500 else "")
+        for k, (mesh, skin) in enumerate(((V.load(all_run.mesh_of(i)[0]), all_run.mesh_of(i)[1]), (m, os.path.join(o, i)))): sheet.paste(draw_(mesh, skin), (x + k * W_, y))
+        d.text((x + 8, y + H + 6), name, fill="white", font=font); d.text((x + 8, y + 6), "NOW", fill=(200, 200, 200), font=font); d.text((x + W_ + 8, y + 6), "NEW", fill=(255, 214, 110), font=font)
+    sheet.save(dst, quality=90)
