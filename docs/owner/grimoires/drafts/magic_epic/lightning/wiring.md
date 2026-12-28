@@ -54,7 +54,7 @@ Most faces drawn at one moment in the film (all drawings of the spell together, 
 | apocalypra_astrauza (not touched) | 1300 | 1300 |
 | thunderbird_cavalry (not touched) | 1800 | 1800 |
 | tenjiolia | 941 | 593 |
-| pulsaranta (before the last cut) | 2818 (scene) | not measured again |
+| pulsaranta | 2194 | 752 |
 | judgment_bolt | 1376 | 1376 |
 | rising_salim | 2134 | 1427 |
 | spark_shot | 920 | 920 |
@@ -62,7 +62,7 @@ Most faces drawn at one moment in the film (all drawings of the spell together, 
 | thunder_arrow | 1034 | 1034 |
 | thunder_lance | 1046 | 1046 |
 | volt_step | 1299 | 1299 |
-| volt_barrage | 852 | 186 |
+| volt_barrage | 1592 | 334 |
 | static_aegis | 1346 | 1346 |
 | thunderstorm_field | 1589 | 1589 |
 | ultimate_lightning | 2212 | 2212 |
