@@ -71,7 +71,8 @@ public final class StaffBoot {
         switch (k) {
             case SPECTRE_RISE, BORG, CAT_FORM, TWILIGHT, PARADOX_SLOW, PARADOX_LOCK, PARADOX_SPEED, PARADOX_STOP, PARADOX_FORK, PARADOX_CLOCK, PARADOX_MISSING ->
                     StaffFx.send(p.serverLevel(), k, ground, ground.add(0, 1.8, 0), 4f);
-            case CHILL, EMBER_BURST, INFIGAR, CAT_SPEAK -> StaffFx.send(p.serverLevel(), k, ground, ground.add(0, 1, 0), 4f);
+            case INFIGAR -> StaffFx.send(p.serverLevel(), k, ground, ground.add(0, 1, 0), 2f);        // the move sends the foe's height
+            case CHILL, EMBER_BURST, CAT_SPEAK -> StaffFx.send(p.serverLevel(), k, ground, ground.add(0, 1, 0), 4f);
             default -> StaffFx.send(p.serverLevel(), k, StaffFx.hand(p), ground.add(0, 1, 0), k == StaffFx.Kind.EMBER_THROW ? 14f : 1f);
         }
     }

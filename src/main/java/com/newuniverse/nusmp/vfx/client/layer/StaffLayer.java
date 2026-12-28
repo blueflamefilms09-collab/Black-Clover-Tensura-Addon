@@ -179,7 +179,7 @@ public final class StaffLayer extends AbstractVfxLayer {
                 if (side.lengthSquared() < 1.0e-5f) side.set(1, 0, 0);
                 side.normalize();
                 for (int i = -1; i <= 1; i += 2) {
-                    Vector3f at = new Vector3f(b).add(new Vector3f(side).mul(i * (1.15f + (1 - close) * 2.2f))).add(0, (1 - close) * 2.2f + 0.4f, 0);
+                    Vector3f at = new Vector3f(b).add(new Vector3f(side).mul(i * (tall * 0.8f + (1 - close) * 2.2f))).add(0, (1 - close) * 2.2f + 0.4f, 0);
                     palm(ctx, buf, at, i, tall * 0.66f, age, fade);
                     buf.billboard(ctx, GLOW, VfxBlend.ADD, at, tall * 1.3f, 0, al(col, 0.3f * fade));
                 }
@@ -204,7 +204,6 @@ public final class StaffLayer extends AbstractVfxLayer {
                 Vector3f at = lerp(a, b, p).add(0, 0.7f + Mth.sin(p * Mth.PI) * 1.3f, 0);
                 Vector3f run = dir(a, b);
                 cat(buf, at, (float) Mth.atan2(-run.z, run.x), (0.5f - p) * 0.9f, 1.25f, col, fade);
-                glow(ctx, buf, at, 1.0f, col, 0.5f * fade);
             }
             case CAT_SPEAK -> {
                 for (int i = 0; i < 3; i++) {
@@ -344,7 +343,7 @@ public final class StaffLayer extends AbstractVfxLayer {
         if (toward.lengthSquared() < 1.0e-6f) toward.set(0, 0, 1);
         Vector3f right = new Vector3f(UP).cross(toward.normalize()).mul(half), up = new Vector3f(0, half, 0);
         for (VfxBlend blend : new VfxBlend[]{VfxBlend.ALPHA, VfxBlend.ADD}) {                // a painted body that reads against any sky, then its own light
-            int col = al(0xFFFFFFFF, (blend == VfxBlend.ALPHA ? 1f : 0.6f) * fade);
+            int col = al(0xFFFFFFFF, (blend == VfxBlend.ALPHA ? 0.95f : 0.2f) * fade);
             for (int i = -1; i <= 1; i++) tongue(buf, blend, c, right, up, i * 0.24f, -1.15f, i * 0.2f, 0.5f, 1.15f, col);
             for (int f = 0; f < 4; f++) {
                 float x = -0.42f + f * 0.28f, top = (f == 1 ? 1.45f : f == 2 ? 1.38f : f == 3 ? 1.12f : 1.2f) + Mth.sin(age * 0.7f + f * 1.7f) * 0.07f;
@@ -352,7 +351,7 @@ public final class StaffLayer extends AbstractVfxLayer {
             }
             tongue(buf, blend, c, right, up, 0.1f * thumb, -0.75f, 1.05f * thumb, 0.25f, 0.6f, col);
         }
-        buf.billboard(ctx, CORE, VfxBlend.ADD, new Vector3f(c).sub(0, half * 0.35f, 0), half * 0.6f, 0, al(0xFFFFC860, fade));
+        buf.billboard(ctx, CORE, VfxBlend.ADD, new Vector3f(c).sub(0, half * 0.35f, 0), half * 0.4f, 0, al(0xFFFFC860, 0.7f * fade));
     }
 
     /** One tongue of fire from a base to a tip, both in the hand's own flat plane. */
