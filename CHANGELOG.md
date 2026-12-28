@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.75.0: 57 follower attacks with their own models
+
+### Gacha followers
+- **REPLACED (look and sound only):** 57 attacks of the Ember Archmage (10), Fenrir (19), Grace of the First Dawn (21) and Clockwork (7) have new models, effects and sounds of their own instead of borrowed ones. Damage, names and icons are unchanged. CLIENT `followers.newEffects = false` and SERVER `followerSounds = false` bring the earlier ones back.
+
 ## 7.74.0: Saiyan looks and blasts, and the finished gate of the dungeon's entrance
 
 ### Dungeon
