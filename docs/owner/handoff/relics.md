@@ -220,3 +220,8 @@
 - `tools/weaponkit/bows.py`, picture `docs/owner/art/relics_hammers/bows_new.jpg` (NOW next to NEW). 12 bows, each its own shape; particles kept by element; the Reaver's scissors kept.
 - Not touched (Black Clover): Silver Eagle's Galewing Bow, Spirit of Euros. Legendary Bow and its curse form share one frame on purpose.
 - To port after a yes: add `bows` to `port_all.py`, check the three draw stages (`_pull1..3`).
+
+## PORTED 2026-12-28: the 12 bows (owner: "Put the bows in")
+- `port_all.py` takes `bows.R`; draw poses in `docs/owner/art/relics_hammers/bows_drawn.jpg`. Greed bow and Nightfall's Reach have no pull poses, as before.
+- Classic Looks still shows the ORIGINAL bows; the first redesign is only in git history.
+- In-game pictures: ClientShot scene `bows` (token [shot-bows]), `docs/previews/ingame/relics/relics_bow_*`.
