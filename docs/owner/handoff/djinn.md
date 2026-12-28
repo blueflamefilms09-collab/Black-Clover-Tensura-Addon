@@ -286,3 +286,6 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - **Weapons:** the same nine are block-built too (198 to 522 quads). Baal's lance is a straight sword now (as in Magi), so it swings like a sword (`DJINN_REMADE`) and is called Baal's Thunder Sword; his `kind` stays a lance, so no number changes.
 - **Replaced:** the smooth Blender bakes of the eight armours and the weapons above; their recipes stay in `tools/blender/djinn/`. `djinnBlockyArmour = true` still shows the first sets.
 - `DjinnActBaal` draws his tail (five links and a tip) from the Full Equip on, only near by.
+- **Cost near one wearer:** 1,384 (Vepar) to 3,774 quads (Zagan, 14 petals counted), all less than the smooth sets (up to 4,863); 650 to 1,694 past 24 blocks. Measured in the client with Baal on: mean frame 13.1 to 15.1 ms, with nothing on 12.8 to 14.2. No new entities or packets.
+- **Seen in the real game** (one player, software renderer): `docs/previews/djinn_armour/blocks_in_game_{1,2}.jpg`. Not seen: several players, a real graphics card, a set on a boss; the dark twins and the inventory icons still show the older weapons.
+- Not merged: waits for the owner's word on these pictures.
