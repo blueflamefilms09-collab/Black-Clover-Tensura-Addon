@@ -4,6 +4,6 @@
 # shots: "0:1:1:first person;0:3:1:third person"  = roll of a swing : view 1 or 3 : speed : words
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; M=/tmp/claude-0/s/965077976365/scratchpad/magic; D=$M/work/$1; R=/home/user/Black-Clover-Tensura-Addon; L=/opt/gradle-8.14.3/lib/slf4j-api-1.7.36.jar
 rm -rf $D/cls; mkdir -p $D/cls $D/tex; javac -nowarn -d $D/cls -cp $M/cls:$M/../spells/cls:$L $D/*.java $M/work/epic_ref/*.java 2>&1 | grep -v "^Note" && exit 1
-for i in 1 2 3; do exec 9>$M/lock$i; flock -n 9 && break; [ $i = 3 ] && flock 9; done
+if [ "$6" = still ]; then exec 9>$M/lock4; flock 9; else while :; do for i in 1 2 3; do exec 9>$M/lock$i; flock -n 9 && break 2; done; sleep 2; done; fi
 J="java -Xmx1500m -XX:ActiveProcessorCount=2 -Djava.awt.headless=true -Dday=true -Dpage=$3 $4 -Dpaint=$M/tex/ -cp $D/cls:$D:$M/cls:$M/../spells/cls:$R/src/main/resources:$L EpicFilm $2 $D/tex"
 if [ "$6" = still ]; then $J "$5" still $7 $8; else $J "$5" | ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1600x900 -r 30 -i - -vf scale=1280:720:flags=area -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -movflags +faststart $6; fi
