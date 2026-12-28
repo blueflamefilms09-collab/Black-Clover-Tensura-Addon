@@ -1,5 +1,17 @@
 # Changelog
 
+## 7.79.0: 60 follower attacks, 13 staffs
+
+### Gacha followers
+- **REPLACED (look and sound only):** 60 attacks of the Sovereign of Hollow Stars (18), the World-Tree Guardian (21) and the Eclipse Queen (21) have models, effects and sounds of their own instead of borrowed ones. CLIENT `followers.newEffects = false` and SERVER `followerSounds = false` bring the earlier ones back.
+- **CHANGED:** Undertow of Roots, The Hour Before Sunrise, Fang Storm and Storm and Blizzard are drawn better.
+
+### Relics
+- **REPLACED:** 13 staffs have a shape of their own; the Staff of the Magi follows Aladdin's staff. The original looks stay in the Classic Looks add-on.
+
+### Dragon Ball (already in 7.78.0)
+- **NEW:** Super Shenron understands a wish for a Saiyan branch in any wording. `branchWish = false` turns it off.
+
 ## 7.78.0: Allen's friends' casts have their own sounds
 
 ### Party skills
