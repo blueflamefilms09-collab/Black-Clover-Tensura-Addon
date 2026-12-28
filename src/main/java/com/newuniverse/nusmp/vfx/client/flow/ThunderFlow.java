@@ -410,7 +410,7 @@ public final class ThunderFlow {
     }
 
     private static long heard;
-    private static void sound(ClientLevel level, Vec3 at, String name, float volume, float pitch) { level.playLocalSound(at.x, at.y + 1, at.z, com.newuniverse.nusmp.sound.NUSounds.BLACK_CAT.get(name).value(), SoundSource.PLAYERS, volume, pitch, false); }
+    static void sound(ClientLevel level, Vec3 at, String name, float volume, float pitch) { level.playLocalSound(at.x, at.y + 1, at.z, com.newuniverse.nusmp.sound.NUSounds.BLACK_CAT.get(name).value(), SoundSource.PLAYERS, volume, pitch, false); }
 
     /** Four short looks round the place, once for each awakening: the ground under it, the ceiling (a low one makes all of it smaller) and the wall ahead. */
     private static Stage stage(ClientLevel level, VfxInstance inst) {
