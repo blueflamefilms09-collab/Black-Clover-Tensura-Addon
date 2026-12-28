@@ -9,6 +9,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.magic.PartyMagic.*;
 final class MerleMagic {
     private MerleMagic() {}
 
+
     static final java.util.Set<String> ALL = java.util.Set.of("party_merle_golem_arm", "party_merle_rock_shell", "party_merle_rubble_throw", "party_merle_rocket_arm", "party_merle_vibration_fist", "party_merle_shell_shield", "party_merle_repair_kit", "party_merle_dungeon_master", "party_merle_super_combine", "party_merle_eye_beams", "party_merle_rail_cannon");
 
     static void draw(String move, MagicMesh m, float t) {
@@ -29,6 +30,10 @@ final class MerleMagic {
     }
 
     private static final int CORE = 0xFF50E8FF, COREP = 0xFFDCFCFF, CORED = 0xFF1470C0, DUST = 0xFFC8A878, DUSTD = 0xFF786048, JETH = 0xFFFFE090, JET = 0xFFFF8428, JETD = 0xFFC03008, LASER = 0xFFFF4830, BRASS = 0xFFFFC850;
+    private static final float[] YS_0 = {0.55f, 1.35f, 2.1f};
+    private static final float[] KS_1 = {1f, 0.95f, 0.7f};
+    private static final float[][] G_2 = {{-0.7f, 2.4f, 0.6f}, {0.35f, 2.95f, 0.45f}, {0.8f, 1.9f, 0.3f}};
+    private static final float[][] TO_3 = {{0, 2.4f}, {-1.5f, 1.6f}, {1.5f, 1.6f}, {-0.75f, 0.35f}, {0.75f, 0.35f}, {0, 3.6f}};
 
     private static void dust(MagicMesh m, float t, float x, float z, float r, float age, int n) {
         if (age <= 0 || age >= 1) return;
@@ -80,10 +85,9 @@ final class MerleMagic {
     private static void shell(MagicMesh m, float t, float r, int col, int pale) {
         float on = life(t, 48, 8);
         if (on <= 0.02f) return;
-        float[] ys = {0.55f, 1.35f, 2.1f}, ks = {1f, 0.95f, 0.7f};
         for (int row = 0; row < 3; row++) for (int i = 0; i < 6; i++) {
-            float an = TAU * (i + row * 0.5f) / 6 + t * 0.03f, rr = r * ks[row] * (1 + 1.2f * (1 - ease(t / 7))), dx = cos(an), dz = sin(an), glint = 0.55f + 0.45f * sin(t * 0.3f + i + row * 2);
-            for (int j = 0; j <= 6; j++) { float a = TAU * j / 6, s = cos(a) * 0.4f * on; m.point(dx * rr * 1.02f - dz * s, ys[row] + sin(a) * 0.4f * on, dz * rr * 1.02f + dx * s, 0.085f, alpha(blend(col, pale, glint), on)); }
+            float an = TAU * (i + row * 0.5f) / 6 + t * 0.03f, rr = r * KS_1[row] * (1 + 1.2f * (1 - ease(t / 7))), dx = cos(an), dz = sin(an), glint = 0.55f + 0.45f * sin(t * 0.3f + i + row * 2);
+            for (int j = 0; j <= 6; j++) { float a = TAU * j / 6, s = cos(a) * 0.4f * on; m.point(dx * rr * 1.02f - dz * s, YS_0[row] + sin(a) * 0.4f * on, dz * rr * 1.02f + dx * s, 0.085f, alpha(blend(col, pale, glint), on)); }
             m.ribbon(SOFT, true, 1f, 0);
         }
         m.sigil(SIGIL_CLOCK, 0, 2.95f, 0, 0, 1, 0, 0.75f * on, -t * 0.09f, 0.06f, 1, 0, col, pale); m.halo(0, 2.95f, 0, 0.4f, 1.0f, alpha(col, 0.5f * on));
@@ -99,8 +103,7 @@ final class MerleMagic {
         float on = life(t, 30, 7);
         circle(m, SIGIL_CLOCK, 0, 0, 1.7f, t, 5, 7, 30, CORED, 0xFFA8FFD0);
         for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = TAU * i / n + t * 0.1f, e = frac(t * 0.05f + rnd(i, 1)), x = cos(a), z = sin(a), y = 0.2f + 2.2f * e, k = 0.2f * on * (1 - e * 0.5f); m.streak(STREAK, true, x - k, y, z, 2 * k, 0, 0, k * 0.35f, alpha(0xFFA8FFD0, on * (1 - e)), alpha(COREP, on * (1 - e))); m.streak(STREAK, true, x, y - k, z, 0, 2 * k, 0, k * 0.35f, alpha(COREP, on * (1 - e)), alpha(0xFFA8FFD0, on * (1 - e))); }
-        float[][] g = {{-0.7f, 2.4f, 0.6f}, {0.35f, 2.95f, 0.45f}, {0.8f, 1.9f, 0.3f}};
-        for (float[] c : g) { m.halo(c[0], c[1], 0, c[2] * on, c[2] * 2 * on, alpha(BRASS, 0.6f * on)); for (int k = 0; k < 2; k++) m.sprite(SPARK, true, c[0] + cos(t * 0.7f + k * 3) * c[2], c[1] + sin(t * 0.7f + k * 3) * c[2], 0.05f, 0.35f * on, t * 0.2f, BRASS); }
+        for (float[] c : G_2) { m.halo(c[0], c[1], 0, c[2] * on, c[2] * 2 * on, alpha(BRASS, 0.6f * on)); for (int k = 0; k < 2; k++) m.sprite(SPARK, true, c[0] + cos(t * 0.7f + k * 3) * c[2], c[1] + sin(t * 0.7f + k * 3) * c[2], 0.05f, 0.35f * on, t * 0.2f, BRASS); }
     }
 
     private static void dungeon(MagicMesh m, float t) {
@@ -121,12 +124,11 @@ final class MerleMagic {
     private static void combine(MagicMesh m, float t) {
         float on = life(t, 48, 8);
         circle(m, SIGIL_CLOCK, 0, 0, 3.0f, t, 8, 8, 48, CORED, CORE);
-        float[][] to = {{0, 2.4f}, {-1.5f, 1.6f}, {1.5f, 1.6f}, {-0.75f, 0.35f}, {0.75f, 0.35f}, {0, 3.6f}};
         for (int i = 0; i < 6; i++) {                                              // each golem part rides in on a beam of core light
             float a = (t - i * 1.5f) / 9, dx = cos(TAU * i / 6), dy = 0.5f, dz = sin(TAU * i / 6);
             if (a <= 0 || a >= 1.5f) continue;
             float d = 6 * (1 - ease(a)), fade = 1 - clamp((a - 1) / 0.5f);
-            for (int k = 0; k <= 8; k++) { float f = k / 8f, e = d + 3.5f * (1 - f); m.point(to[i][0] + dx * e, to[i][1] + dy * e, -0.9f + dz * e, 0.22f * f, alpha(blend(CORED, COREP, f), f * fade)); }
+            for (int k = 0; k <= 8; k++) { float f = k / 8f, e = d + 3.5f * (1 - f); m.point(TO_3[i][0] + dx * e, TO_3[i][1] + dy * e, -0.9f + dz * e, 0.22f * f, alpha(blend(CORED, COREP, f), f * fade)); }
             m.ribbon(STREAK, true, 1f, -t * 0.2f);
         }
         float b = (t - 14) / 10;

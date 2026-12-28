@@ -9,6 +9,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.magic.PartyMagic.*;
 final class SophieMagic {
     private SophieMagic() {}
 
+
     static final java.util.Set<String> ALL = java.util.Set.of("party_sophie_spirit_burst", "party_sophie_wisp", "party_sophie_gale_lift", "party_sophie_flame_spirit", "party_sophie_tide_spirit", "party_sophie_wind_spirit", "party_sophie_earth_spirit", "party_sophie_four_spirits", "party_sophie_blessing", "party_sophie_spring_of_life", "party_sophie_prayer_dance");
 
     static void draw(String move, MagicMesh m, float t) {
@@ -29,6 +30,9 @@ final class SophieMagic {
     }
 
     private static final int SPIRITG = 0xFF8CFFC8, SPIRITD = 0xFF28B488, PALEG = 0xFFE8FFF4, FLAMEO = 0xFFFF8A28, FLAMER = 0xFFD8320C, FLAMEY = 0xFFFFD860, AQUAM = 0xFF48D0FF, AQUAD = 0xFF1C62C8, AIR = 0xFFB0FFDC, SOIL = 0xFFD8A860, SOILD = 0xFF8A5A2C, PINKM = 0xFFFF8CC8, GILTM = 0xFFFFD060;
+    private static final int[] C_0 = {SPIRITG, PALEG, AQUAM};
+    private static final int[] C_1 = {FLAMEO, AQUAM, AIR, SOIL};
+    private static final int[] C_2 = {PINKM, SPIRITG, GILTM};
 
     /** A living spirit: a glowing core with two little wings and a tail that trails along its path. */
     private static void spirit(MagicMesh m, float x, float y, float z, float k, float tx, float ty, float tz, int col, float t) {
@@ -65,8 +69,7 @@ final class SophieMagic {
     private static void wisp(MagicMesh m, float t) {
         float on = life(t, 26, 7);
         circle(m, SIGIL_NATURE, 0, 0, 1.5f, t, 5, 7, 26, SPIRITD, PALEG);
-        int[] c = {SPIRITG, PALEG, AQUAM};
-        for (int i = 0; i < 3; i++) circling(m, t, 1.1f, 1.1f + 0.55f * sin(t * 0.15f + i * 2), 0.22f, TAU * i / 3, on, c[i]);
+        for (int i = 0; i < 3; i++) circling(m, t, 1.1f, 1.1f + 0.55f * sin(t * 0.15f + i * 2), 0.22f, TAU * i / 3, on, C_0[i]);
         motes(m, t, 0, 0, 1.6f, 2.6f, PALEG, SPIRITG, 16, 0.11f, 0.03f, on);
     }
 
@@ -113,13 +116,12 @@ final class SophieMagic {
 
     private static void four(MagicMesh m, float t) {
         float on = life(t, 30, 8);
-        int[] c = {FLAMEO, AQUAM, AIR, SOIL};
         circle(m, SIGIL_NATURE, 0, 0, 2.5f, t, 5, 7, 30, SPIRITD, PALEG);
         float r = t > 8 ? 0.8f + 5.4f * ease((t - 8) / 12) : 1.4f;
         for (int i = 0; i < 4; i++) {
             float g = TAU * i / 4 + t * 0.18f, b = g - 1.4f;
-            spirit(m, cos(g) * r, 1.6f + 0.3f * sin(t * 0.3f + i), sin(g) * r, 1.15f * on, (cos(b) * r * 0.7f - cos(g) * r), -0.4f, (sin(b) * r * 0.7f - sin(g) * r), c[i], t);
-            float a = (t - 8 - i) / 16; if (a >= 0 && a < 1) { m.wave(0, 0.15f + i * 0.12f, 0, 0, 1, 0, 12f - i, a, c[i]); sparks(m, cos(g) * r, 1.6f, sin(g) * r, a, 1.8f, PALEG, c[i], 10, 50 + i); }
+            spirit(m, cos(g) * r, 1.6f + 0.3f * sin(t * 0.3f + i), sin(g) * r, 1.15f * on, (cos(b) * r * 0.7f - cos(g) * r), -0.4f, (sin(b) * r * 0.7f - sin(g) * r), C_1[i], t);
+            float a = (t - 8 - i) / 16; if (a >= 0 && a < 1) { m.wave(0, 0.15f + i * 0.12f, 0, 0, 1, 0, 12f - i, a, C_1[i]); sparks(m, cos(g) * r, 1.6f, sin(g) * r, a, 1.8f, PALEG, C_1[i], 10, 50 + i); }
         }
         pillar(m, t, 0, 0, 0, 0.5f, 6f, SPIRITG, PALEG, 0.6f * on);
     }
@@ -128,8 +130,7 @@ final class SophieMagic {
         float on = life(t, 48, 8);
         circle(m, SIGIL_NATURE, 0, 0, 2.8f, t, 8, 8, 48, SPIRITD, GILTM);
         m.sigil(SIGIL_HEAVEN, 0, 3.0f, 0, 0, 1, 0, 1.3f, t * 0.06f, 0.08f, clamp(t / 7), smooth((t - 40) / 8), SPIRITG, PALEG);
-        int[] c = {FLAMEO, AQUAM, AIR, SOIL};
-        for (int i = 0; i < 4; i++) circling(m, t, 2.2f, 1.6f + 0.3f * sin(t * 0.2f + i), 0.09f, TAU * i / 4, 0.8f * on, c[i]);
+        for (int i = 0; i < 4; i++) circling(m, t, 2.2f, 1.6f + 0.3f * sin(t * 0.2f + i), 0.09f, TAU * i / 4, 0.8f * on, C_1[i]);
         for (int k = 0; k < 2; k++) { float a = (t - 4 - k * 8) / 24; if (a >= 0 && a < 1) m.wave(0, 0.2f, 0, 0, 1, 0, 10f, a, k == 0 ? SPIRITG : GILTM); }
         for (int i = 0, n = m.some(30, 16); i < n; i++) { float g = i * 2.4f + t * 0.03f, r = 4.5f * (float) Math.sqrt(rnd(i, 2)), y = 4f * (1 - frac(t * 0.022f + rnd(i, 3))); m.sprite(LEAF, false, cos(g) * r, y, sin(g) * r, 0.15f, t * 0.15f + i, alpha(i % 3 == 0 ? PINKM : i % 3 == 1 ? SPIRITG : PALEG, on)); }
     }
@@ -150,9 +151,8 @@ final class SophieMagic {
     private static void dance(MagicMesh m, float t) {
         float on = life(t, 48, 8);
         circle(m, SIGIL_HEAVEN, 0, 0, 3.0f, t, 8, 8, 48, PINKM, PALEG);
-        int[] c = {PINKM, SPIRITG, GILTM};
         for (int k = 0; k < 3; k++) {
-            for (int q = 0; q <= 26; q++) { float f = q / 26f, g = t * 0.2f + TAU * k / 3 - (1 - f) * 3.4f, r = 2.2f + 0.5f * sin(g * 3 + k); m.point(cos(g) * r, 1.3f + 0.8f * sin(g * 2 + k * 2 + t * 0.1f), sin(g) * r, 0.3f * f * on + 0.01f, alpha(blend(c[k], PALEG, f * f), on * f)); }
+            for (int q = 0; q <= 26; q++) { float f = q / 26f, g = t * 0.2f + TAU * k / 3 - (1 - f) * 3.4f, r = 2.2f + 0.5f * sin(g * 3 + k); m.point(cos(g) * r, 1.3f + 0.8f * sin(g * 2 + k * 2 + t * 0.1f), sin(g) * r, 0.3f * f * on + 0.01f, alpha(blend(C_2[k], PALEG, f * f), on * f)); }
             m.ribbon(RIBBON, true, 2f, -t * 0.09f);
             float g = t * 0.2f + TAU * k / 3, r = 2.2f + 0.5f * sin(g * 3 + k); m.sprite(SPARK, true, cos(g) * r, 1.3f + 0.8f * sin(g * 2 + k * 2 + t * 0.1f), sin(g) * r, 0.55f * on, t * 0.1f, alpha(PALEG, on));
         }

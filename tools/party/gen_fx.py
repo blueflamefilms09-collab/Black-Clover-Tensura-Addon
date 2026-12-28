@@ -1018,6 +1018,7 @@ def aura(m, t, cols, n=60, r=.75, h=2.8, sig=None, pts=5):
 
 
 def notes(m, t, n, r, cols, a, speed=.035):
+    m = getattr(m, "m", m)                                                        # the notes stay solid under the flowing magic
     for i in range(n):
         an = tau * i / n + t * .08; y = .4 + 2.2 * ((t * speed + rnd(i, 1)) % 1); rr = r * (.6 + .4 * rnd(i, 2)); c = V(cos(an) * rr, y, sin(an) * rr); col = cols[i % len(cols)]; k = a * (1 - y / 3.4)
         if k <= .05: continue
@@ -1468,30 +1469,45 @@ def ig_sweep(m, t):
 
 
 # ---------------------------------------------------------------- Shia: beast fists (orange, gold, green claws)
+def block_head(m, c, k, col, ears=1.0):
+    """Shia's beast spirit head, blocky: skull, muzzle, open jaw, fangs, eyes, ears, stripes"""
+    if k <= .05: return
+    m = getattr(m, "m", m); c = V(c)                                               # stays solid under the flowing magic
+    dk = 0xFF000000 | ((col >> 1) & 0x7F7F7F)
+    def box(x, y, z, w, h, d, colour, lit=True): m.box(c + V(x, y, z) * k, (w * k, 0, 0), (0, h * k, 0), (0, 0, d * k), colour, lit)
+    box(0, .1, 0, .55, .42, .36, col); box(0, .48, .1, .4, .07, .34, dk)
+    box(0, -.08, .48, .3, .17, .16, CREAM); box(0, .06, .66, .11, .07, .03, VOID)
+    box(0, -.5, .3, .28, .08, .3, col); box(0, -.3, .2, .24, .12, .16, VOID)
+    for s in (1, -1):
+        box(s * .5, -.1, .06, .14, .24, .26, CREAM)
+        box(s * .42, .62, -.05, .15 * ears, .2 * ears, .09, col); box(s * .42, .6, .05, .07 * ears, .11 * ears, .02, dk)
+        box(s * .27, .22, .38, .13, .06, .02, 0xFFFFF0A0, False); box(s * .27, .22, .4, .03, .06, .02, VOID)
+        box(s * .2, -.3, .55, .04, .1, .04, WHITE, False); box(s * .17, -.4, .55, .035, .07, .035, WHITE, False)
+        for i in range(3): box(s * .57, .28 - .2 * i, -.05, .015, .045, .26 - .04 * i, dk)
+
+
 def sh_claws(m, t):
     for i in range(5):
         k = (t - 1 - i * 2) / 5
         if 0 <= k < 1: claw(m, (0, 1.2, FRONT), k, (MINT, LEAF)[i % 2], (.7, -.8, 1.9, -2.2, .2)[i], 3, .34, 1.7); burst(m, (0, 1.2, FRONT + .3), k, 1.3, (MINT, WHITE), 6, 1.0)
 def sh_tiger(m, t):
-    z = 1.0 + 3.0 * out(t / 6); a = 1 - clamp((t - 10) / 5); beast(m, (0, 1.35, z), 1.6 * a, TIGER, .9)
-    for s in (1, -1):
-        for i in range(3): m.bar((s * (.35 + .08 * i), 1.95 - .4 * i, z + .5), (s * .9, 2.0 - .42 * i, z - .2), .07 * a, VOID, False)
+    z = 1.0 + 3.0 * out(t / 6); a = 1 - clamp((t - 10) / 5); block_head(m, (0, 1.35, z), 1.6 * a, TIGER, .9)
     k = (t - 5) / 8
     if 0 <= k < 1: claw(m, (0, 1.2, 4.6), k, ORANGE, .9, 4, .4, 2.0); burst(m, (0, 1.3, 4.8), k, 2.4, (TIGER, HOT), 12, 1.0); m.glow((0, 1.3, 4.6), 1.8 * (1 - k), ORANGE, 1)
 def sh_panther(m, t):
     front = -14 + 14 * out(t / 7); a = 1 - clamp((t - 9) / 6)
-    beast(m, (0, 1.0, front + .8), 1.2 * a, DEEP, 1.4)
+    block_head(m, (0, 1.0, front + .8), 1.2 * a, DEEP, 1.4)
     for i in range(14): z = front - 8 * rnd(i, 3); z > -14 and m.gem(((rnd(i, 1) - .5) * 1.6, .25 + 1.5 * rnd(i, 2), z), FWD, .07 * a, 2.0 * a, (VIO, DEEP, VOID)[i % 3], i, False)
     for i in range(4): z = front - 1.5 - i * 1.6; z > -14 and paw(m, (.35 if i % 2 else -.35, .35, z), .45 * a * (1 - i / 6), ORCH)
 def sh_bear(m, t):
-    a = life(t, 24, 6); beast(m, (0, 3.1, -.3), 1.3 * a, 0xFF9A5A28, .55)
+    a = life(t, 24, 6); block_head(m, (0, 3.1, -.3), 1.3 * a, 0xFF9A5A28, .55)
     drop_ = clamp((t - 4) / 4) ** 2
     for s in (1, -1): paw(m, (s * 2.0, 3.0 - 2.6 * drop_, 1.2), 1.2 * a, TAN)
     b = (t - 8) / 11
     if 0 <= b < 1: cracks(m, (0, .06, 0), 4.5 * out(b * 2), ORANGE, 10, 5, .16 * (1 - b)); wave(m, t, 8, 11, 5, (TAN, ORANGE)); debris(m, (0, 0, 0), b, 4, 10, 8, .2)
 def sh_wind(m, t):
     a = life(t, 30, 8); swirl(m, t, (0, 0, 0), 2.0, 4.6 * out(t / 10) * a, MINT, 5, 1.5, .55, .3); swirl(m, t, (0, 0, 0), 4.2 * out(t / 9), 1.8 * a, WHITE, 4, .7, -.35, .14)
-    beast(m, (0, 4.4, 0), .9 * a, MINT, 1.2); wave(m, t, 4, 16, 6, (MINT, WHITE))
+    block_head(m, (0, 4.4, 0), .9 * a, MINT, 1.2); wave(m, t, 4, 16, 6, (MINT, WHITE))
 def sh_fists(m, t):
     for i in range(6):
         k = (t - 1 - i * 1.7) / 4
@@ -1501,7 +1517,7 @@ def sh_fists(m, t):
         e = k - .5
         if 0 <= e < 1: burst(m, (x, y, 4), e, 2.0, (HOT, ORANGE, FIRE), 10, 1.0); band(m, (x, y, 4), FWD, .9 * out(e) - .15 * (1 - e), .9 * out(e), ORANGE, 12); m.glow((x, y, 4), 1.3 * (1 - e), HOT, .9)
 def sh_form(m, t):
-    a = aura(m, t, (TIGER, HOT, FIRE), 44, .8, 3.4, ORANGE, 3); beast(m, (0, 3.5, -.2), 1.2 * out((t - 4) / 9) * a, TIGER, 1.2); wave(m, t, 4, 18, 5, (ORANGE, HOT))
+    a = aura(m, t, (TIGER, HOT, FIRE), 44, .8, 3.4, ORANGE, 3); block_head(m, (0, 3.5, -.2), 1.2 * out((t - 4) / 9) * a, TIGER, 1.2); wave(m, t, 4, 18, 5, (ORANGE, HOT))
     if 6 < t < 30:
         for s in (1, -1): claw(m, (s * 1.3, 1.4, .3), (t % 12) / 12, HOT, s * 1.2, 3, .24, .9)
 
@@ -1613,7 +1629,7 @@ class Solid:
     def __getattr__(self, name): return lambda *a, **k: None
 
 
-FLOWING_HEROES = ("dogora", "krena", "keel", "sophie", "formar", "merle", "luke")                       # heroes whose light is drawn by vfx/client/follower/magic
+FLOWING_HEROES = ("dogora", "krena", "keel", "sophie", "formar", "merle", "luke", "rosalina", "igunomas", "shia")                       # heroes whose light is drawn by vfx/client/follower/magic
 
 
 def preview(hero):
