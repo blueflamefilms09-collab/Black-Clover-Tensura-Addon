@@ -453,6 +453,12 @@ final class ArtificerMoves {
         float bx = -0.22f, by = 1.15f, bz = 1.72f;                                 // where the hammer meets it
         if (e < 7) { float f = e / 7, r = 0.7f + 1.7f * ease(f); m.sprite(SOFT, false, bx, by, bz, r * 1.6f, 0, alpha(ORANGE, 0.9f * (1 - f))); m.sprite(SOFT, false, bx, by, bz, r * 0.8f, 0, alpha(PALE, 1 - f)); m.sprite(SPARK, false, bx, by, bz, r * 1.7f, 0.4f, alpha(WHITE, 1 - f));
             for (int i = 0; i < 7; i++) { float w = (i / 6f * 2 - 1) * 1.3f, l = (1.8f + 0.8f * rnd(i, 79)) * ease(f * 1.6f); tongue(m, bx, by, bz, sin(w) * l, 0.35f * l * (1 + rnd(i, 78)), cos(w) * l, 0, 0.3f * l, 0, 0.42f * (1 - 0.6f * f), e * 0.2f + i, 0xFFF0640E, PALE, 1 - f * f); } }
+        float roll = (e - 1.5f) / 14;                                             // and the heat of the blow runs out over the ground as a fan of high flames, right through whoever stands there
+        if (roll > 0 && roll < 1) for (int i = 0, w = m.some(9, 6); i < w; i++) {
+            float at = ((i + 0.5f) / w * 2 - 1) * 0.85f, r = 1.9f + 4.9f * ease(roll) * (0.92f + 0.16f * rnd(i, 81)), high = (1.7f + 0.9f * rnd(i, 82)) * smooth(roll * 5) * (1 - 0.35f * roll), on = 1 - smooth((roll - 0.62f) / 0.38f), s = sin(at), c = cos(at);
+            tongue(m, s * r, -0.35f, c * r, s * 0.75f, high + 0.35f, c * 0.75f, -s * 0.35f, 0.25f * high, -c * 0.35f, 0.75f + 0.55f * roll, e * 0.22f + i, 0xFFF0640E, 0xFFFFB63C, on);
+            if (i % 2 == 0) m.sprite(SOFT, false, s * r, 0.25f, c * r, 1.0f, 0, alpha(ORANGE, 0.55f * on));
+        }
         int k = m.some(15, 10);
         for (int i = 0; i < k; i++) {                                            // the stars: out in a fan, down, one hop, a last small burst
             float side = (i + 0.5f) / k * 2 - 1, way = side * 0.86f + 0.10f * (rnd(i, 71) - 0.5f), far = (i % 2 == 0 ? 7.1f : 5.0f) * (0.86f + 0.24f * rnd(i, 72)), start = 1.9f * rnd(i, 73), life = 10.5f + 3 * rnd(i, 74), f = (e - start) / life; if (f <= 0 || f >= 1.35f) continue;
@@ -463,7 +469,7 @@ final class ArtificerMoves {
                 m.sprite(SOFT, false, x, y, z, size * 1.5f, 0, alpha(ORANGE, 0.55f)); put(m, ArtificerModels.SPARK, x, y, z, size * (1 - 0.25f * q), -99, 99, 0.55f, 0xFFFFE27A, 0);
                 float land = Math.abs(q - 0.56f) / 0.07f; if (land < 1) { m.sprite(SOFT, false, x, 0.12f, z, 0.5f * (1 - land), 0, alpha(ORANGE, 0.8f)); m.sprite(SPARK, false, x, 0.22f, z, 0.45f * (1 - land), i, alpha(PALE, 1)); }
             } else {
-                float b = (f - 1) / 0.35f, x = s * far, z = 0.5f + c * far, on = 1 - b; m.sprite(SOFT, false, x, 0.35f, z, 1.1f * ease(b) + 0.3f, 0, alpha(ORANGE, 0.75f * on)); m.sprite(SPARK, false, x, 0.35f, z, 1.05f * (0.5f + 0.5f * ease(b)), i, alpha(i % 2 == 0 ? WHITE : GOLD, on));
+                float b = (f - 1) / 0.35f, x = s * far, z = 0.5f + c * far, on = 1 - b; m.sprite(SOFT, false, x, 0.45f, z, 1.6f * ease(b) + 0.4f, 0, alpha(ORANGE, 0.8f * on)); m.sprite(SPARK, false, x, 0.45f, z, 1.6f * (0.5f + 0.5f * ease(b)), i, alpha(i % 2 == 0 ? WHITE : GOLD, on));
                 for (int j = 0; j < 4; j++) { float v = j * PI / 2 + i, o = 0.75f * ease(b); m.sprite(SPARK, false, x + cos(v) * o, 0.35f + 0.5f * Math.abs(sin(v)) * o + 0.2f * b, z + sin(v) * o, 0.14f * on, v, alpha(GOLD, on)); }
             }
         }

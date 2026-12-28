@@ -41,7 +41,13 @@
   "vestal_",
   "juggernaut_",
   "ronin_",
-  "artificer_"
+  "artificer_",
+  "templar_",
+  "archon_",
+  "oracle_",
+  "huntress_",
+  "titan_",
+  "lancer_"
  ],
  "skip": [
   "forbidden_magic",

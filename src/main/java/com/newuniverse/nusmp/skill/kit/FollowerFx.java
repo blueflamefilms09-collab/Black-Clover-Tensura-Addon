@@ -81,7 +81,17 @@ public final class FollowerFx {
             + "juggernaut_blown_glass:58 juggernaut_red_river_road:38 juggernaut_thin_crust:50 juggernaut_lava_bomb:56 ronin_one_breath_one_cut:90 ronin_the_shadow_draws_too:84 "
             + "ronin_thousand_gates:64 ronin_half_a_moon:40 ronin_tall_grass:60 ronin_the_shadow_leaves_first:32 ronin_the_mask_mends:52 ronin_five_cuts_one_sound:42 "
             + "ronin_bamboo_waits:46 ronin_lilies_at_the_roadside:50 artificer_a_star_on_the_anvil:98 artificer_the_bull_steps_down:82 artificer_pour_the_night:80 artificer_struck_while_hot:40 "
-            + "artificer_lucky_iron:44 artificer_the_quenching_trough:58 artificer_drawn_wire:44 artificer_pocket_observatory:58 artificer_bellows_jump:36 artificer_big_tongs:50";
+            + "artificer_lucky_iron:44 artificer_the_quenching_trough:58 artificer_drawn_wire:44 artificer_pocket_observatory:58 artificer_bellows_jump:36 artificer_big_tongs:50 "
+            + "templar_the_shoulder_bites_first:44 templar_the_breath_in_the_box:54 templar_trap_for_something_bigger:58 templar_roll_call_of_the_order:64 templar_along_the_backbone:40 templar_one_barrel_of_dragon_oil:52 "
+            + "templar_the_string_breaks:46 templar_last_dragons_fall:110 templar_bolt_for_a_dragon:84 templar_every_scale_they_ever_took:80 archon_eye_of_the_tempest:112 archon_serpent_made_of_weather:86 "
+            + "archon_old_north_wind:80 archon_one_column_then_the_next:56 archon_it_rains_upwards:62 archon_storm_kept_in_jars:48 archon_rainbow_out_of_turn:38 archon_wool_of_the_golden_ram:60 "
+            + "archon_a_windmill_no_hill:64 archon_the_lyre_plays_itself:56 oracle_garden_without_winter:116 oracle_something_hungry_grows_here:84 oracle_the_owl_already_knows:86 oracle_two_leaves_open:58 "
+            + "oracle_an_apple_each:52 oracle_maple_keys:50 oracle_fairy_ring_after_rain:64 oracle_beanstalk_in_a_hurry:50 oracle_one_leaf_carries:38 oracle_under_the_willow:64 "
+            + "huntress_put_out_the_lanterns:46 huntress_a_bat_for_every_hat:46 huntress_snare_with_silver_bells:58 huntress_a_black_cat_crosses:38 huntress_hunters_blind:56 huntress_moon_in_the_well:62 "
+            + "huntress_twelve_arrows_at_midnight:54 huntress_night_without_moon:108 huntress_pull_down_the_sky:86 huntress_the_moon_swings_low:78 titan_the_walls_remember:114 titan_the_aqueduct_comes_down:88 "
+            + "titan_the_buried_head_speaks:84 titan_the_hand_says_no:46 titan_ram_for_the_gate:54 titan_one_foot_of_the_colossus:52 titan_hourglass_of_ash:66 titan_drawbridge_up:58 "
+            + "titan_a_statue_falls_over:50 titan_masks_of_the_old_theatre:52 lancer_comet_charge:104 lancer_the_chandelier_comes_down:86 lancer_last_ride_of_the_carousel:88 lancer_twelve_paces_of_crystal:42 "
+            + "lancer_swan_in_a_paper_crown:40 lancer_handful_of_sugar_stars:44 lancer_the_music_box_opens:62 lancer_kaleidoscope:60 lancer_firework_with_a_heart:54 lancer_first_prize_for_everyone:54";
     public static final int MARKS = 4;
     private static final int BITS = 19, MASK = (1 << BITS) - 1;
 

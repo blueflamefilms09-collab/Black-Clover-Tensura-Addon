@@ -45,6 +45,8 @@ public final class MagicMesh {
     public static final int KIT_PIERCERA = 107, SIGN_PIERCERA = 108, KIT_PIERCERB = 109, SIGN_PIERCERB = 110, KIT_DRAGONA = 111, SIGN_DRAGONA = 112, KIT_DRAGONB = 113, SIGN_DRAGONB = 114, KIT_BULWARKA = 115, SIGN_BULWARKA = 116, KIT_BULWARKB = 117, SIGN_BULWARKB = 118;
     /** The six newer SSSR followers: solid sheet, then the light drawing of their one sigil. */
     public static final int KIT_HARPOONER = 119, SIGN_HARPOONER = 120, KIT_STORMCALLER = 121, SIGN_STORMCALLER = 122, KIT_VESTAL = 123, SIGN_VESTAL = 124, KIT_JUGGERNAUT = 125, SIGN_JUGGERNAUT = 126, KIT_RONIN = 127, SIGN_RONIN = 128, KIT_ARTIFICER = 129, SIGN_ARTIFICER = 130;
+    /** The six newer UR followers: solid sheet, then the light drawing of their one sigil. */
+    public static final int KIT_TEMPLAR = 131, SIGN_TEMPLAR = 132, KIT_ARCHON = 133, SIGN_ARCHON = 134, KIT_ORACLE = 135, SIGN_ORACLE = 136, KIT_HUNTRESS = 137, SIGN_HUNTRESS = 138, KIT_TITAN = 139, SIGN_TITAN = 140, KIT_LANCER = 141, SIGN_LANCER = 142;
     public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face",
         "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora", "magic_milky", "magic_sigil_moon", "magic_chain", "magic_rime", "magic_crown", "magic_silk", "magic_ice", "magic_star_runes",
         "magic_sigil_star", "magic_sigil_thorn", "magic_sigil_clock", "magic_numerals", "magic_sigil_seal", "magic_runes_seal", "magic_props",
@@ -56,7 +58,8 @@ public final class MagicMesh {
         "magic_kit_hollowa", "magic_sign_hollowa", "magic_kit_hollowb", "magic_sign_hollowb", "magic_kit_treea", "magic_spark", "magic_kit_treeb", "magic_sign_treeb", "magic_kit_eclipsea", "magic_spark", "magic_kit_eclipseb", "magic_sign_eclipseb",
         "magic_kit_painting", "magic_paint_splash", "magic_storm_painting", "magic_spark",
         "magic_kit_piercera", "magic_sign_piercera", "magic_kit_piercerb", "magic_sign_piercerb", "magic_kit_dragona", "magic_sign_dragona", "magic_kit_dragonb", "magic_sign_dragonb", "magic_kit_bulwarka", "magic_sign_bulwarka", "magic_kit_bulwarkb", "magic_sign_bulwarkb",
-        "magic_kit_harpooner", "magic_sign_harpooner", "magic_kit_stormcaller", "magic_sign_stormcaller", "magic_kit_vestal", "magic_sign_vestal", "magic_kit_juggernaut", "magic_sign_juggernaut", "magic_kit_ronin", "magic_sign_ronin", "magic_kit_artificer", "magic_sign_artificer"};
+        "magic_kit_harpooner", "magic_sign_harpooner", "magic_kit_stormcaller", "magic_sign_stormcaller", "magic_kit_vestal", "magic_sign_vestal", "magic_kit_juggernaut", "magic_sign_juggernaut", "magic_kit_ronin", "magic_sign_ronin", "magic_kit_artificer", "magic_sign_artificer",
+        "magic_kit_templar", "magic_sign_templar", "magic_kit_archon", "magic_sign_archon", "magic_kit_oracle", "magic_sign_oracle", "magic_kit_huntress", "magic_sign_huntress", "magic_kit_titan", "magic_sign_titan", "magic_kit_lancer", "magic_sign_lancer"};
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
     public static final int EVEN = 0, CORE = 1, RIM = 2, LAMP = 3;
     /** The firm pictures: drawn first, without light, and they hide what is behind them. */

@@ -117,7 +117,7 @@ final class TitanMoves {
         // the plan: a bed of ash that spreads under the pen, the drawing on it
         float bed = smooth((t - 5) / 9), over = smooth((t - 92) / 16), R = 8.1f;
         if (bed > 0 && over < 1) {
-            int n = 16; float r = R * 1.04f * bed;
+            int n = 14; float r = R * 1.04f * bed;
             for (int j = 0; j < 3; j++) for (int i = 0; i <= n; i++) { float a = TAU * i / n, q = r * (j == 0 ? 0.001f : j == 1 ? 0.72f : 1 + 0.035f * sin(i * 2.3f) * sin(i * 0.9f + 1)); m.node(sin(a) * q, j == 2 ? 0.02f : 0.07f, cos(a) * q, (2 + 60 * fold(sin(a) * q * 0.16f + 0.3f)) / 256f, (146 + 44 * fold(cos(a) * q * 0.2f)) / 256f, alpha(j == 2 ? 0xFF8C8078 : 0xFFA89C92, 1 - over)); }
             m.net(KIT_TITAN, false, n + 1);
             float drawn = clamp((t - 7) / 27), hold = 1 - smooth((t - 84) / 12);

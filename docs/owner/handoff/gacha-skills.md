@@ -289,3 +289,10 @@ COST: most faces at once 683 / 799 / 1175 / 646 (limits 800, 800, 1200 for the U
 - In the game seen: Bamboo Waits and Curtain of Fire Fountains are fixed; Five Cuts was still piled up there and is fixed after that picture (not yet seen in the game).
 - `KitRowsUr2` (six UR kits, not in `KitCatalog` yet), `kits_ur6.md`, rows in `bake_fx.py`; the makers' tools in `v3/magic/wip_ur6/`. Previews only until the owner says yes.
 - The six UR are finished as previews: 60 attacks (`v3/magic/wip_ur6/<key>/` magic, fx, paint, times, sheet), 90 icons (`icons/<card>/`, `gallery_10`), 60 sounds (`v3/sounds/ogg_ur6/`, nobody has listened yet). All pass the maker's check; most faces at once: 1252 (carousel) and 1207 (walls), aim 1200, hard stop 2600. Not in the mod until the owner says yes.
+
+## The six UR followers have their skills (owner: "Put all six in")
+- NEW: `KitRowsUr2` in `KitCatalog` (Dragonbane Templar, Tempest Archon, Verdant Oracle, Nightfall Huntress, Titan of Ash, Celestial Lancer: 3 passive Extras, 1 Unique with 7 attacks, 1 Ultimate with 3 each), 60 moves with own models (Blender by script), pictures (`magic_kit_*`, `magic_sign_*`), poses and sounds, 90 icons (72 moving), 6 gift advancements, damage types in `FollowerElement`.
+- CHANGED: Struck While Hot throws a fan of flames through the foe (was a weak hit); Five Cuts, One Sound stands apart round a lone foe. REPLACED: nothing else. KEPT: all older attacks, settings (`followers.newEffects`, `followerSounds`, `skillIcons.newFollowerIcons` bring back the stock effects, sounds and icons), `/skilltest` works from the catalog and covers all twelve new skills and their attacks.
+- Worst case for each cast: up to 1200 faces for an Ultimate, 800 for a Unique attack, one effect packet and one sound packet to those near; no entities, no allocation per frame.
+- Generated strings over about 5000 characters break `CanonGrimoireAssetsTest` (regex stack): `TemplarModels` is cut into pieces of 600.
+- NOT CHECKED: the sounds by ear, movement and multiplayer in the game.

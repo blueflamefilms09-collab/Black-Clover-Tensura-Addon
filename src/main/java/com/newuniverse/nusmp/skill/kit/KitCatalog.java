@@ -28,7 +28,8 @@ public final class KitCatalog {
             KitRowsSur2.worldTreeGuardian(), KitRowsSur2.eclipseQueen(), KitRowsSur2.heavenpiercer(), KitRowsSur2.primordialDragon(), KitRowsSur2.graceOfTheFirstDawn(),
             KitRowsSr2.hearthguard(), KitRowsSr2.thornbow(), KitRowsSr2.duskAcolyte(), KitRowsSr2.ironvine(), KitRowsSr2.sparkwright(), KitRowsSr2.mistwalker(),
             KitRowsSsr2.emberwing(), KitRowsSsr2.frostweaver(), KitRowsSsr2.sunpetal(), KitRowsSsr2.ravenshot(), KitRowsSsr2.graniteWarden(), KitRowsSsr2.tempestDancer(), KitRowsSsr2.runebound(),
-            KitRowsSssr2.abyssHarpooner(), KitRowsSssr2.stormcallerRegent(), KitRowsSssr2.phoenixVestal(), KitRowsSssr2.obsidianJuggernaut(), KitRowsSssr2.shadowRonin(), KitRowsSssr2.starforgeArtificer());
+            KitRowsSssr2.abyssHarpooner(), KitRowsSssr2.stormcallerRegent(), KitRowsSssr2.phoenixVestal(), KitRowsSssr2.obsidianJuggernaut(), KitRowsSssr2.shadowRonin(), KitRowsSssr2.starforgeArtificer(),
+            KitRowsUr2.dragonbaneTemplar(), KitRowsUr2.tempestArchon(), KitRowsUr2.verdantOracle(), KitRowsUr2.nightfallHuntress(), KitRowsUr2.titanOfAsh(), KitRowsUr2.celestialLancer());
 
     private static final Map<String, Kit> BY_CARD = new LinkedHashMap<>();
     static { for (Kit k : ALL) BY_CARD.put(k.card(), k); }

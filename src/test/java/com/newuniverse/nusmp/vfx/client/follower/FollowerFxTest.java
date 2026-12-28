@@ -48,12 +48,12 @@ class FollowerFxTest {
     @Test
     void everyMoveHasItsFileItsLengthAndItsRow() throws IOException {
         Map<String, Integer> table = table();
-        assertEquals(386, table.size());
+        assertEquals(446, table.size());
         Set<String> files = new HashSet<>();
         try (var s = Files.list(DIR)) { s.filter(Files::isRegularFile).map(p -> p.getFileName().toString().replace(".fx.gz", "")).filter(n -> !n.endsWith("_shoot") && !n.endsWith("_idle")).forEach(files::add); }
         assertEquals(table.keySet(), files);
         StringBuilder rows = new StringBuilder();
-        for (String r : List.of("Sr", "Ssr", "Sssr", "Ur", "Sur", "Sur2", "Sr2", "Ssr2", "Sssr2")) rows.append(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/kit/KitRows" + r + ".java")));
+        for (String r : List.of("Sr", "Ssr", "Sssr", "Ur", "Sur", "Sur2", "Sr2", "Ssr2", "Sssr2", "Ur2")) rows.append(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/kit/KitRows" + r + ".java")));
         for (var e : table.entrySet()) {
             assertTrue(rows.indexOf("a(\"" + e.getKey() + "\"") >= 0 || NO_KIT.contains(e.getKey()), "no active " + e.getKey());
             assertEquals(e.getValue(), data(e.getKey()).ticks, e.getKey());
