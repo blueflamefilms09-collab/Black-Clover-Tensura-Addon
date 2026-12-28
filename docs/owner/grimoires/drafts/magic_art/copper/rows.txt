@@ -1,0 +1,15 @@
+copper_strike COPPER_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*1.8:24
+conduction_arc COPPER_FX1=cast:10 COPPER_FX3=burst*3
+red_shine_mace COPPER_FX1=cast:11 COPPER_FX3=frontburst COPPER_FX2=zone
+copper_wire_bind COPPER_FX1=cast:50
+verdigris_blight COPPER_FX2=zone COPPER_FX3=burst
+rail_dash COPPER_FX1=cast:24 COPPER_FX3=burst*1.7
+galvanic_edge COPPER_FX3=burst:30
+copper_plating COPPER_FX3=burst:32
+copper_bulwark COPPER_FX2=front:200 COPPER_FX3=frontburst COPPER_FX1=cast:8
+conduction_field COPPER_FX2=zone COPPER_FX1=cast COPPER_FX3=burst*3
+copper_tempest COPPER_FX2=zone COPPER_FX1=cast COPPER_FX3=burst*2
+plating_restoration COPPER_FX2=zone COPPER_FX1=cast COPPER_FX3=burst:40
+spark_coil COPPER_FX1=cast COPPER_FX3=burst*1.5
+voltaic_pulse COPPER_FX3=burst*1.2:26
+lightning_rod COPPER_FX2=zone*1.6 COPPER_FX3=burst*1.2 MAGIC_CIRCLE_EXPLOSION=hide

@@ -1,0 +1,26 @@
+# page part dur size len
+demon_ice_strike cast 18 0.9 22
+demon_ice_strike burst 22 1.3 10
+demon_ice_shards cast 16 0.6 20
+demon_ice_shards burst 20 1.1 10
+demon_ice_lance cast 18 1.0 26
+demon_ice_lance burst 24 1.0 10
+demon_ice_wave cast 24 1.2 9
+demon_ice_soul cast 14 1.0 14
+demon_ice_soul zone 60 1.2 10
+demon_ice_soul burst 24 1.0 8
+demon_ice_shatter burst 28 1.0 8
+demon_ice_wall zone 200 3.5 5
+demon_ice_slide cast 36 1.0 10
+demon_ice_slide zone 40 2.5 7
+demon_ice_slide burst 24 1.0 7
+demon_ice_body burst 48 1.4 0
+demon_ice_blizzard zone 140 7 14
+demon_ice_zero zone 70 9 0
+demon_ice_zero burst 32 1.5 0
+demon_ice_winter zone 300 14 0
+demon_ice_fangs cast 18 0.6 20
+demon_ice_fangs burst 22 1.05 10
+demon_ice_chains cast 60 1.0 12
+demon_ice_comet zone 30 5 12
+demon_ice_comet burst 24 1.67 10

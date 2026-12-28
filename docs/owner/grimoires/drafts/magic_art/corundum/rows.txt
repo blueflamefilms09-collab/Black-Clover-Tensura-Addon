@@ -1,0 +1,14 @@
+corundum_strike CORUNDUM_FX1=cast MAGIC_CIRCLE_EXPLOSION=frontburst*3
+ruby_shards CORUNDUM_FX1=cast MAGIC_CIRCLE_EXPLOSION=frontburst*4
+sapphire_lance CORUNDUM_FX1=cast
+corundum_fracture CORUNDUM_FX1=cast CORUNDUM_FX3=frontburst*2
+hard_blast CORUNDUM_FX3=zone*3:32
+corundum_rush CORUNDUM_FX1=cast
+gem_wall CORUNDUM_FX3=front:150 EARTH_SPIKES=hide
+gem_armour CORUNDUM_FX3=zone
+corundum_bastion CORUNDUM_FX2=zone CORUNDUM_FX3=zone*4
+ideal_closer CORUNDUM_FX3=front CORUNDUM_FX2=front
+star_corundum CORUNDUM_FX2=zone CORUNDUM_FX3=hide
+ideal_closer_fist CORUNDUM_FX3=frontburst CORUNDUM_FX2=zone CORUNDUM_FX1=cast +frontburst@24:40
+ruby_flare CORUNDUM_FX3=zone*3
+sapphire_salve ELF_CIRCLE=zone*3

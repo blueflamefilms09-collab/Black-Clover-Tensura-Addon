@@ -1,0 +1,15 @@
+demon_beast_strike DEMON_BEAST_FX1=cast MAGIC_CIRCLE_EXPLOSION=frontburst
+chimera_claw_rend DEMON_BEAST_FX1=cast!:20 DEMON_BEAST_FX3=frontburst
+demon_porcupine_stingers DEMON_BEAST_FX1=hide DEMON_BEAST_FX3=frontburst +cast@20:18
+chimeras_roar DEMON_BEAST_FX1=cast:30 DEMON_BEAST_FX3=frontburst
+chimera_fang_lunge DEMON_BEAST_FX1=cast:14 DEMON_BEAST_FX3=frontburst
+terror_howl DEMON_BEAST_FX2=front:40 DEMON_BEAST_FX3=hide
+horned_spirit_rush DEMON_BEAST_FX1=cast:18 DEMON_BEAST_FX3=frontburst
+chimera_hunting_ground DEMON_BEAST_FX2=zone DEMON_BEAST_FX3=frontburst
+demon_beast_mantle DEMON_BEAST_FX3=frontburst:46
+underworld_hide DEMON_BEAST_FX3=frontburst:44
+hydras_many_heads DEMON_BEAST_FX2=zone DEMON_BEAST_FX1=cast DEMON_BEAST_FX3=frontburst
+hydras_regrowth DEMON_BEAST_FX2=hide DEMON_BEAST_FX3=frontburst:50
+chimera_tail_lash DEMON_BEAST_FX1=cast:22
+cerberus_triple_bite DEMON_BEAST_FX1=cast!:18 MAGIC_CIRCLE_EXPLOSION=frontburst
+underworld_stampede DEMON_BEAST_FX2=cast:34

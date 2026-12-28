@@ -1,0 +1,15 @@
+demon_light_strike DEMON_LIGHT_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+light_sword_of_judgment DEMON_LIGHT_FX1=cast DEMON_LIGHT_FX3=burst*1.6
+blinding_flash DEMON_LIGHT_FX3=front*3
+bright_judgment_whip DEMON_LIGHT_FX1=cast DEMON_LIGHT_FX3=burst*2
+prism_breaker DEMON_LIGHT_FX1=cast DEMON_LIGHT_FX3=burst*2
+purging_light DEMON_LIGHT_FX2=zone DEMON_LIGHT_FX3=hide
+light_prison DEMON_LIGHT_FX1=cast DEMON_LIGHT_FX2=zone
+light_step DEMON_LIGHT_FX1=cast DEMON_LIGHT_FX3=frontburst
+veil_of_black_light DEMON_LIGHT_FX3=burst
+eclipse_domain DEMON_LIGHT_FX2=zone
+light_shaft_of_divine_punishment MANA_CHARGE=frontburst DEMON_LIGHT_FX2=zone DEMON_LIGHT_FX1=hide DEMON_LIGHT_FX3=burst
+demon_dawn DEMON_LIGHT_FX2=front DEMON_LIGHT_FX3=frontburst
+black_light_ray DEMON_LIGHT_FX1=cast
+demon_arrows_of_judgment DEMON_LIGHT_FX1=cast! MAGIC_CIRCLE_EXPLOSION=burst*3
+demon_heaven_splitting_flash DEMON_LIGHT_FX3=zone*3

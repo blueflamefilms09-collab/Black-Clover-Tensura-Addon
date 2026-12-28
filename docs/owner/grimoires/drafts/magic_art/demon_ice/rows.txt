@@ -1,0 +1,15 @@
+demon_ice_strike DEMON_ICE_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst*2.6
+demon_ice_shards DEMON_ICE_FX1=cast!:16 MAGIC_CIRCLE_EXPLOSION=burst*3
+demon_ice_lance DEMON_ICE_FX1=cast:18 DEMON_ICE_FX3=burst
+demon_ice_wave DEMON_ICE_FX1=cast:24 DEMON_ICE_FX3=hide
+demon_ice_soul DEMON_ICE_FX1=cast:14 DEMON_ICE_FX2=zone DEMON_ICE_FX3=burst
+demon_ice_shatter DEMON_ICE_FX3=burst:28
+demon_ice_wall DEMON_ICE_FX2=front:200 DEMON_ICE_FX3=hide
+demon_ice_slide DEMON_ICE_FX1=cast:36 DEMON_ICE_FX2=zone*1.4 DEMON_ICE_FX3=burst
+demon_ice_body DEMON_ICE_FX2=burst DEMON_ICE_FX3=hide
+demon_ice_blizzard DEMON_ICE_FX2=front DEMON_ICE_FX3=hide
+demon_ice_zero DEMON_ICE_FX2=zone DEMON_ICE_FX3=burst
+demon_ice_winter DEMON_ICE_FX2=zone DEMON_ICE_FX3=hide
+demon_ice_fangs DEMON_ICE_FX1=cast!:18 MAGIC_CIRCLE_EXPLOSION=burst*3
+demon_ice_chains DEMON_ICE_FX2=cast
+demon_ice_comet DEMON_ICE_FX1=zone*3:30 DEMON_ICE_FX3=burst

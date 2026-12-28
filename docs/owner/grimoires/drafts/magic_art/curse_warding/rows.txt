@@ -1,0 +1,17 @@
+# Curse-Warding Magic (book_curse_warding). ultimate_cursewarding is drawn by another system.
+curse_warding_strike CURSE_WARDING_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst*2
+hex_eater CURSE_WARDING_FX1=cast:18 CURSE_WARDING_FX3=burst*1.5
+curse_cleanse CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst*1.4
+rune_step CURSE_WARDING_FX1=cast:66 CURSE_WARDING_FX2=hide
+malevolent_femcantation CURSE_WARDING_FX1=cast:22 CURSE_WARDING_FX3=burst*1.2:32 CURSE_WARDING_FX2=zone
+curse_transfer CURSE_WARDING_FX1=cast:24 CURSE_WARDING_FX3=burst
+mirror_ward CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst CURSE_WARDING_FX1=cast:18
+unbound_slave CURSE_WARDING_FX1=cast:22 CURSE_WARDING_FX2=zone
+ward_circle CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst
+decaying_world CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst
+exploding_life CURSE_WARDING_FX1=cast:18 MANA_CHARGE=hide CURSE_WARDING_FX3=burst CURSE_WARDING_FX2=zone MAGIC_CIRCLE_EXPLOSION=hide
+undying_curse CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst
+spell_severing_curse CURSE_WARDING_FX1=cast CURSE_WARDING_FX3=burst*2
+quickening_curse CURSE_WARDING_FX3=burst
+detonation_hex CURSE_WARDING_FX3=burst
+rune_field MAGIC_CIRCLE=hide CURSE_WARDING_FX2=zone!*3:105

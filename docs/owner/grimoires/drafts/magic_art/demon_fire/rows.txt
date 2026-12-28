@@ -1,0 +1,15 @@
+demon_fire_strike DEMON_FIRE_FX1=cast:16 MAGIC_CIRCLE_EXPLOSION=burst*2.4
+black_flame_bullets DEMON_FIRE_FX1=cast DEMON_FIRE_FX3=burst
+soul_scorch DEMON_FIRE_FX1=cast:18 DEMON_FIRE_FX3=burst
+ignition_blast DEMON_FIRE_FX1=cast DEMON_FIRE_FX3=burst*1.1
+black_flame_pillar DEMON_FIRE_FX2=zone:44 DEMON_FIRE_FX1=hide DEMON_FIRE_FX3=hide
+hellfire_wave DEMON_FIRE_FX1=cast:24 DEMON_FIRE_FX3=hide
+flame_step DEMON_FIRE_FX1=cast:16 DEMON_FIRE_FX2=zone*1.2
+flame_body DEMON_FIRE_FX3=burst DEMON_FIRE_FX2=zone*1.2
+black_flame_twister DEMON_FIRE_FX2=zone DEMON_FIRE_FX3=hide
+black_flame_veil DEMON_FIRE_FX2=zone
+demon_fire_apocalypse DEMON_FIRE_FX2=zone:80 DEMON_FIRE_FX1=hide DEMON_FIRE_FX3=burst
+cinder_rebirth DEMON_FIRE_FX2=zone:44 DEMON_FIRE_FX3=frontburst:40
+cinder_lash DEMON_FIRE_FX1=cast:18
+soul_brand DEMON_FIRE_FX1=cast DEMON_FIRE_FX3=burst*1.2:26
+inferno_gate DEMON_FIRE_FX2=front*3!:104 MAGIC_CIRCLE=hide
