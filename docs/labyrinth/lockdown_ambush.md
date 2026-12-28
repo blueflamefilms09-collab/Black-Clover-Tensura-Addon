@@ -22,6 +22,26 @@ answers players who bypass a room. Everything lives in `labyrinth/mega/lockdown/
 | REPLACED | nothing. No existing behaviour was swapped out: the trial halls keep their Sealed Archway and Magic Barrier exactly as they were | |
 | KEPT | The trial machinery (`TrialState.step`, `TrialMath`) is reused as it is, not copied. The escape rules (`mega/lock`: release rune, timers, `/dungeon release`, `/dungeon unstuck`) apply to every locked room. The Dungeon Master's table, squads and spawner build the waves. Time Magic VFX untouched. | |
 
+## What opens the doors (7.69.0)
+
+`RoomGoal` is drawn once from the sector's seed and the room's id. 40 % keep the waves; HOLD, CRYSTALS, SURVIVE and HUNT get 15 % each (25 % each and no waves on floors with the rule Sealed Halls). The
+room of the floor's marked elite always keeps the waves. A room without a place for its goal falls back to the waves.
+
+| Goal | Opens when | Numbers |
+|---|---|---|
+| HOLD | somebody stood in the circle long enough (never lost, somebody must stand in it) | 20 s, radius 4 |
+| CRYSTALS | every crystal is broken by hand (left click) | up to 3 crystals, 4 blows each |
+| SURVIVE | the time is over (counts only while somebody is in the room) | 45 s |
+| HUNT | the glowing elite is dead | 1 elite |
+
+While a goal is open, at most three more groups come, each after the last one is dead. When it is reached the monsters that are left are taken away without loot. State is saved in the first barrier.
+Worst case a locked room: one look every 10 ticks (as before), one action-bar line a second to each player inside, one effect packet every 5 s (HOLD), no new entities beyond the groups, at most 6 blocks.
+
+## The rule of every ten floors (7.69.0, `labyrinth/mega/twist`)
+
+Sealed Halls, Restless Key (moves twice as often), Crowned Packs (an elite in every squad, one more gear roll in every chest), Vengeance (a death gives at most six monsters within 8 blocks Strength I
+and Speed I for 4 s), Bloodthirst (a monster heals 30 % of what it deals). Fixed order, again after fifty floors. No tick; one look per hit and death; a sign is looked for once per arrival (81 cells).
+
 ## How a room locks
 
 Twice a second the director reads where every Survival or Adventure player stands (Creative only with `lockdown.forCreative`). A room a party is **well inside** (the

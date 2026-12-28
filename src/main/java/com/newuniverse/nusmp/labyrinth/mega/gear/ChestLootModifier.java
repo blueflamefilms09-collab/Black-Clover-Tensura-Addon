@@ -8,6 +8,8 @@ import com.newuniverse.nusmp.dungeon.sentient.Dice;
 import com.newuniverse.nusmp.labyrinth.mega.MegaDungeon;
 import com.newuniverse.nusmp.labyrinth.mega.path.DungeonPaths;
 import com.newuniverse.nusmp.labyrinth.mega.path.PathRules;
+import com.newuniverse.nusmp.labyrinth.mega.twist.FloorTwist;
+import com.newuniverse.nusmp.labyrinth.mega.twist.FloorTwists;
 import com.newuniverse.nusmp.quests.NusmpEvents;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
@@ -97,7 +99,8 @@ public final class ChestLootModifier extends LootModifier {
         PathRules.Path path = DungeonPaths.on(opener, floor);
         if (path == PathRules.Path.CURSED) kind = ChestRules.Kind.TREASURE;
         int added = 0;
-        for (int i = 0; i <= path.extraRolls(); i++) {
+        int rolls = path.extraRolls() + (FloorTwists.is(FloorTwist.CROWNED, floor) ? 1 : 0);
+        for (int i = 0; i <= rolls; i++) {
             Optional<GearSpec> spec = ChestGear.decide(dice, kind, GearConfig.chestRates(), GearConfig.get(GearConfig.CHEST_TREASURE_FACTOR), tables, floor,
                     ChestGear.luckLevels(context.getLuck()));
             if (spec.isEmpty()) continue;

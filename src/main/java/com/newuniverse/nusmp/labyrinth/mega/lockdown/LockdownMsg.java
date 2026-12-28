@@ -28,6 +28,11 @@ final class LockdownMsg {
         for (ServerPlayer p : ps) tell(p, c);
     }
 
+    /** A line above the hotbar. */
+    static void bar(List<ServerPlayer> ps, Component c) {
+        for (ServerPlayer p : ps) if (SystemSync.hasConnection(p)) p.displayClientMessage(c, true);
+    }
+
     /** The System announcer says a spoken line (audio/voice) to real players; the text is shown as before. */
     static void say(List<ServerPlayer> ps, String voiceLine) {
         for (ServerPlayer p : ps) com.newuniverse.nusmp.audio.voice.Voice.say(p, voiceLine);

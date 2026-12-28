@@ -1,5 +1,21 @@
 # Changelog
 
+## 7.69.0: locked rooms with goals, a rule for every ten floors, nine block-built Djinns
+
+### Dungeon
+- **NEW:** a locked room can ask for something else than beating its waves: hold a golden circle for 20 seconds, break three crystals, survive 45 seconds, or kill the monster that glows. Six locked rooms in ten do. Old way: server setting `lockdown.roomGoals = false`.
+- **NEW:** every ten floors have one extra rule, told by a sign beside the landing, a line in chat and a toast: Sealed Halls (1-10), Restless Key (11-20), Crowned Packs (21-30), Vengeance (31-40), Bloodthirst (41-50), then again from the start. Off: `noSkipping.floorTwists = false`.
+- **NEW (admins):** `/multiverse mega lockdown goal <waves|hold|crystals|survive|hunt>` locks the room you stand in; `/multiverse mega twist [set <rule>|auto]` shows or picks the rule.
+- **NEW:** five advancements.
+- **KEPT:** the waves, the weekly twists (they change monster numbers, the new rules do not), all puzzles.
+
+### Djinns
+- **REPLACED (looks only):** Baal, Amon, Focalor, Zagan, Zepar, Valefor, Vepar, Crocell and Furfur have armour and weapons built from blocks, with moving tails, scales and claws. First sets: client setting `djinnBlockyArmour = true`.
+- **REPLACED:** Baal's five sounds are made from Minecraft's own thunder.
+
+### Black Cat
+- **NEW:** Storm Charge lashes with tails of black lightning. Off: client setting `visual.flowingMagic = false`.
+
 ## 7.68.0: the Saiyan race tree, new Gacha followers, dungeon puzzles
 
 ### Saiyan race

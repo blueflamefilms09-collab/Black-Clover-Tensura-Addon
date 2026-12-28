@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.dungeon.DungeonGuard;
 import com.newuniverse.nusmp.labyrinth.LabyrinthConfig;
 import com.newuniverse.nusmp.labyrinth.mega.enc.Band;
+import com.newuniverse.nusmp.labyrinth.mega.enc.FloorElite;
 import com.newuniverse.nusmp.labyrinth.mega.lock.EscapeRules;
 import com.newuniverse.nusmp.labyrinth.mega.lock.LockBook;
 import com.newuniverse.nusmp.labyrinth.mega.lock.Lockable;
@@ -12,8 +13,11 @@ import com.newuniverse.nusmp.labyrinth.trial.TrialState;
 import com.newuniverse.nusmp.particle.fx.Fx;
 import com.newuniverse.nusmp.particle.fx.FxOld;
 import com.newuniverse.nusmp.particle.fx.FxThemes;
+import com.newuniverse.nusmp.vfx.VfxShape;
+import com.newuniverse.nusmp.vfx.VfxSpawn;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -29,12 +33,15 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
@@ -84,6 +91,15 @@ public final class LockdownBarrierBlockEntity extends BlockEntity implements Loc
     private final List<Spawned> spawned = new ArrayList<>();
     private long lastPlayerTick, activatedTick, lastHostileTick, nextWaveAt;
     private int lastAlive;
+    // ---- what opens the doors (7.69.0)
+    private RoomGoal goal = RoomGoal.WAVES;
+    private int progress;
+    /** The middle of the circle, or the foot of every crystal that still stands. */
+    private final List<BlockPos> spots = new ArrayList<>();
+    /** Blows each standing crystal has taken, in the order of {@link #spots}. */
+    private final List<Integer> blows = new ArrayList<>();
+    private UUID target;
+    private long lastBlow;
 
     public LockdownBarrierBlockEntity(BlockPos pos, BlockState state) { super(LockdownRegistry.LOCKDOWN_BARRIER_BE.get(), pos, state); }
 
@@ -147,6 +163,197 @@ public final class LockdownBarrierBlockEntity extends BlockEntity implements Loc
         if (level instanceof ServerLevel && isMaster() && sectorId >= 0) LockdownDirector.noteLocked(sectorId, roomId, worldPosition);
     }
 
+    // ---------------------------------------------------------------- the goal (7.69.0)
+    RoomGoal goal() { return goal; }
+
+    List<BlockPos> spots() { return List.copyOf(spots); }
+
+    UUID target() { return target; }
+
+    void lastBlowOver() { lastBlow = Long.MIN_VALUE / 2; }
+
+    /** The self-test cannot wait for the circle or the clock. */
+    void skipTo(int ticks) { progress = ticks; }
+
+    /** Gives the freshly locked room its goal; returns the one it really got (the waves when the room has no place for the other). */
+    RoomGoal startGoal(ServerLevel level, RoomGoal want) {
+        spots.clear();
+        blows.clear();
+        progress = 0;
+        target = null;
+        switch (want) {
+            case HOLD -> {
+                BlockPos c = circle(level);
+                if (c != null) spots.add(c);
+            }
+            case CRYSTALS -> {
+                for (BlockPos p : crystalSpots(level)) {
+                    DungeonGuard.internal(() -> {
+                        level.setBlock(p, Blocks.AMETHYST_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+                        level.setBlock(p.above(), Blocks.AMETHYST_CLUSTER.defaultBlockState(), Block.UPDATE_ALL);
+                    });
+                    spots.add(p);
+                    blows.add(0);
+                }
+            }
+            case HUNT -> {
+                List<Mob> group = new ArrayList<>();
+                Mob mark = null;
+                for (Spawned s : spawned) {
+                    if (!(level.getEntity(s.uuid) instanceof Mob m) || !m.isAlive()) continue;
+                    group.add(m);
+                    if (mark == null && m.getTags().contains(FloorElite.TAG)) mark = m;
+                }
+                if (mark == null) mark = FloorElite.promote(group, -1);
+                if (mark != null) {
+                    mark.setGlowingTag(true);
+                    target = mark.getUUID();
+                }
+            }
+            default -> { }
+        }
+        goal = want == RoomGoal.SURVIVE || want == RoomGoal.HUNT && target != null || !spots.isEmpty() ? want : RoomGoal.WAVES;
+        setChanged();
+        return goal;
+    }
+
+    static boolean isCrystal(BlockState s) { return s.is(Blocks.AMETHYST_BLOCK) || s.is(Blocks.AMETHYST_CLUSTER); }
+
+    private int standY() { return Math.max(box[1] + 1, Math.min(box[1] + com.newuniverse.nusmp.labyrinth.mega.MegaGrid.FLOOR_ROW + 1, box[4] - 2)); }
+
+    private static boolean open(ServerLevel level, BlockPos p) {
+        return level.isLoaded(p) && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP) && level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir();
+    }
+
+    /** The free cells of the room's floor, four blocks apart, the ones in front of a doorway last. */
+    private List<BlockPos> floorCells(ServerLevel level) {
+        List<int[]> doors = new ArrayList<>();
+        for (long c : cells) doors.add(new int[] {BlockPos.getX(c), BlockPos.getZ(c)});
+        List<BlockPos> out = new ArrayList<>();
+        for (WaveCells.Cell c : WaveCells.pick(box[0], box[2], box[3], box[5], standY(), List.of(), List.of(), 0.0, RND, doors)) {
+            BlockPos p = new BlockPos(c.x(), c.y(), c.z());
+            if (!WaveCells.nearDoorway(doors, c.x(), c.z()) && open(level, p)) out.add(p);
+        }
+        return out;
+    }
+
+    /** The cell nearest the middle of the room round which at least seven cells in ten can be stood on. */
+    private BlockPos circle(ServerLevel level) {
+        List<BlockPos> free = floorCells(level);
+        BlockPos middle = BlockPos.containing(centre());
+        free.sort(Comparator.comparingDouble(p -> p.distSqr(middle)));
+        for (BlockPos c : free) {
+            int all = 0, good = 0;
+            for (int dx = -RoomGoal.CIRCLE; dx <= RoomGoal.CIRCLE; dx += 2) for (int dz = -RoomGoal.CIRCLE; dz <= RoomGoal.CIRCLE; dz += 2) {
+                if (!RoomGoal.inCircle(0, 0, dx, dz)) continue;
+                all++;
+                if (open(level, c.offset(dx, 0, dz))) good++;
+            }
+            if (good * 10 >= all * 7) return c;
+        }
+        return null;
+    }
+
+    /** Up to three free cells, each as far as it can be from the ones before it, with nobody standing there. */
+    private List<BlockPos> crystalSpots(ServerLevel level) {
+        List<BlockPos> free = floorCells(level), out = new ArrayList<>();
+        free.removeIf(p -> !level.getEntities((Entity) null, new AABB(p).expandTowards(0, 1, 0)).isEmpty());
+        while (!free.isEmpty() && out.size() < RoomGoal.CRYSTALS_MOST) {
+            BlockPos best = free.get(0);
+            double far = -1;
+            for (BlockPos p : free) {
+                double d = Double.MAX_VALUE;
+                for (BlockPos o : out) d = Math.min(d, o.distSqr(p));
+                if (d > far) {
+                    far = d;
+                    best = p;
+                }
+            }
+            out.add(best);
+            free.remove(best);
+        }
+        return out;
+    }
+
+    /** A blow on a crystal of this room; false when the block is not one of them. */
+    boolean strike(ServerLevel level, BlockPos at) {
+        int i = spots.indexOf(at);
+        if (i < 0) i = spots.indexOf(at.below());
+        if (goal != RoomGoal.CRYSTALS || i < 0) return false;
+        long now = level.getGameTime();
+        if (now - lastBlow < 4 && blows.get(i) > 0) return true;
+        lastBlow = now;
+        BlockPos p = spots.get(i);
+        int n = blows.get(i) + 1;
+        blows.set(i, n);
+        Fx.spray(level, FxThemes.DUNGEON_SEAL, FxOld.END_ROD, p.getX() + 0.5, p.getY() + 1.0, p.getZ() + 0.5, 6, 0.4, 0.5, 0.4, 0.05);
+        level.playSound(null, p, n >= RoomGoal.CRYSTAL_HITS ? SoundEvents.AMETHYST_CLUSTER_BREAK : SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.BLOCKS, 1.2f, 0.7f + 0.15f * n);
+        if (n >= RoomGoal.CRYSTAL_HITS) {
+            takeCrystal(level, p);
+            spots.remove(i);
+            blows.remove(i);
+        }
+        setChanged();
+        return true;
+    }
+
+    private static void takeCrystal(ServerLevel level, BlockPos p) {
+        if (!level.isLoaded(p)) return;
+        DungeonGuard.internal(() -> {                                                 // the crystal on top first, or it would drop itself
+            if (level.getBlockState(p.above()).is(Blocks.AMETHYST_CLUSTER)) level.removeBlock(p.above(), false);
+            if (level.getBlockState(p).is(Blocks.AMETHYST_BLOCK)) level.removeBlock(p, false);
+        });
+    }
+
+    /** One look at a room with a goal: count, call the next group, open. Every ten ticks. */
+    private void goalTick(ServerLevel level, List<ServerPlayer> inside, long now) {
+        if (nextWaveAt > 0L && now >= nextWaveAt) {
+            nextWaveAt = 0L;
+            spawnWave(level, inside, now);
+        }
+        int alive = countAlive(level);
+        lastAlive = alive;
+        if (alive > 0) lastHostileTick = now;
+        boolean counts = goal == RoomGoal.SURVIVE && !inside.isEmpty();
+        if (goal == RoomGoal.HOLD) {
+            BlockPos c = spots.get(0);
+            for (ServerPlayer p : inside) counts |= RoomGoal.inCircle(c.getX() + 0.5, c.getZ() + 0.5, p.getX(), p.getZ());
+            long age = (now - activatedTick) / TrialMath.TICK_EVERY;
+            if (age % 10 == 0) VfxSpawn.send(level, VfxShape.DIVINE_SIGIL, Vec3.atBottomCenterOf(c), Vec3.atBottomCenterOf(c).add(0, 1, 0), 0xFFC84A, 115, RoomGoal.CIRCLE);
+        }
+        if (counts) progress += TrialMath.TICK_EVERY;
+        boolean done = switch (goal) {
+            case HOLD, SURVIVE -> progress >= goal.ticks();
+            case CRYSTALS -> spots.isEmpty();
+            case HUNT -> spawned.stream().noneMatch(s -> s.uuid.equals(target));
+            case WAVES -> false;
+        };
+        if (done) {
+            for (Spawned s : spawned) {
+                if (level.getEntity(s.uuid) instanceof Mob m) Fx.spray(level, FxThemes.DUNGEON_SEAL, FxOld.END_ROD, m.getX(), m.getY() + 1, m.getZ(), 6, 0.3, 0.6, 0.3, 0.03);
+            }
+            discardMobs(level);
+            for (ServerPlayer p : inside) com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "mega.room_goal", goal.id());
+            clear(level, inside, now);
+            return;
+        }
+        if (alive == 0 && nextWaveAt == 0L && wave <= RoomGoal.MORE_GROUPS) {
+            wave++;
+            nextWaveAt = now + LockdownConfig.get(LockdownConfig.WAVE_PAUSE_TICKS);
+        }
+        if (now / TrialMath.TICK_EVERY % 2 == 0) LockdownMsg.bar(inside, barLine());
+        setChanged();
+    }
+
+    private Component barLine() {
+        return (switch (goal) {
+            case HOLD -> LockdownMsg.text(LockdownText.BAR_HOLD, progress / 20, goal.ticks() / 20);
+            case SURVIVE -> LockdownMsg.text(LockdownText.BAR_SURVIVE, (goal.ticks() - progress + 19) / 20);
+            case CRYSTALS -> LockdownMsg.text(LockdownText.BAR_CRYSTALS, spots.size());
+            default -> LockdownMsg.text(LockdownText.BAR_HUNT);
+        }).withStyle(ChatFormatting.GOLD);
+    }
+
     // ---------------------------------------------------------------- the ticker
     void serverTick(Level level, BlockPos pos) {
         if (!(level instanceof ServerLevel sl)) return;
@@ -189,6 +396,10 @@ public final class LockdownBarrierBlockEntity extends BlockEntity implements Loc
             return;
         }
         LockBook.keep(this, now);
+        if (goal != RoomGoal.WAVES) {
+            goalTick(level, inside, now);
+            return;
+        }
         if (nextWaveAt > 0L) {                                                       // between two waves: the room waits, the next one comes on time
             if (now >= nextWaveAt) {
                 nextWaveAt = 0L;
@@ -244,6 +455,10 @@ public final class LockdownBarrierBlockEntity extends BlockEntity implements Loc
         lastAlive = countAlive(level);
         lastHostileTick = now;
         if (r.mobs().isEmpty()) LOG.warn("[anime_multiverse] Lockdown of room {} in sector {}: wave {} of {} spawned nothing ({}): it counts as beaten", roomId, sectorId, wave, waves, r.text());
+        if (goal != RoomGoal.WAVES) {
+            LockdownMsg.tellAll(inside, LockdownMsg.text(LockdownText.MORE).withStyle(ChatFormatting.GOLD));
+            return;
+        }
         Component msg = LockdownMsg.text(LockdownText.WAVE, wave, waves).withStyle(ChatFormatting.GOLD);
         LockdownMsg.tellAll(inside, msg);
         LockdownMsg.toast(inside, com.newuniverse.nusmp.labyrinth.mega.system.ToastKind.INFO, LockdownText.TOAST_WAVE, Integer.toString(wave), Integer.toString(waves));
@@ -378,6 +593,8 @@ public final class LockdownBarrierBlockEntity extends BlockEntity implements Loc
     private void dropCells(ServerLevel level) {
         List<Long> all = new ArrayList<>(cells);
         cells.clear();
+        if (goal == RoomGoal.CRYSTALS) for (BlockPos p : spots) takeCrystal(level, p);
+        spots.clear();
         Block barrier = LockdownRegistry.LOCKDOWN_BARRIER.get();
         DungeonGuard.internal(() -> {
             for (long c : all) {
@@ -395,7 +612,7 @@ public final class LockdownBarrierBlockEntity extends BlockEntity implements Loc
     // ---------------------------------------------------------------- operator readout
     public Component describe() {
         String head = isMaster()
-                ? "Lockdown barrier (master): sector " + sectorId + " room " + roomId + ", wave " + wave + " of " + waves + " (" + band.label() + "), " + cells.size() + " cells, "
+                ? "Lockdown barrier (master): sector " + sectorId + " room " + roomId + ", goal " + goal.id() + ", wave " + wave + " of " + waves + " (" + band.label() + "), " + cells.size() + " cells, "
                 + spawned.size() + " mobs tracked, " + lastAlive + " alive at the last count" + (nextWaveAt > 0L ? ", next wave pending" : "")
                 : "Lockdown barrier (slave of " + (masterPos == NO_MASTER ? "nobody" : BlockPos.of(masterPos).toShortString()) + ")";
         return Component.literal(head).withStyle(ChatFormatting.GOLD);
@@ -430,6 +647,12 @@ public final class LockdownBarrierBlockEntity extends BlockEntity implements Loc
         tag.putLong("activatedTick", activatedTick);
         tag.putLong("lastHostileTick", lastHostileTick);
         tag.putLong("nextWaveAt", nextWaveAt);
+        if (goal == RoomGoal.WAVES) return;
+        tag.putString("goal", goal.id());
+        tag.putInt("progress", progress);
+        tag.putLongArray("spots", spots.stream().mapToLong(BlockPos::asLong).toArray());
+        tag.putIntArray("blows", blows);
+        if (target != null) tag.putUUID("target", target);
     }
 
     @Override
@@ -469,5 +692,16 @@ public final class LockdownBarrierBlockEntity extends BlockEntity implements Loc
         activatedTick = tag.getLong("activatedTick");
         lastHostileTick = tag.getLong("lastHostileTick");
         nextWaveAt = tag.getLong("nextWaveAt");
+        goal = RoomGoal.byName(tag.getString("goal"));
+        progress = tag.getInt("progress");
+        spots.clear();
+        blows.clear();
+        int[] bl = tag.getIntArray("blows");
+        for (long c : tag.getLongArray("spots")) {
+            spots.add(BlockPos.of(c));
+            blows.add(blows.size() < bl.length ? bl[blows.size()] : 0);
+        }
+        target = tag.hasUUID("target") ? tag.getUUID("target") : null;
+        if (goal == RoomGoal.HOLD && spots.isEmpty() || goal == RoomGoal.HUNT && target == null) goal = RoomGoal.WAVES;
     }
 }
