@@ -121,10 +121,10 @@
  },
  "aurliels_seraph_halberd": {
   "class": "glaive",
-  "fraction": 0.273,
+  "fraction": 0.306,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 55.455,
+  "y": 76.689,
   "z": 0.0
  },
  "aurora_lantern": {
@@ -905,10 +905,10 @@
  },
  "dead_blade": {
   "class": "glaive",
-  "fraction": 0.231,
+  "fraction": 0.288,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 37.169,
+  "y": 59.872,
   "z": 0.0
  },
  "death_gaze": {
@@ -1673,10 +1673,10 @@
  },
  "dragoons_halberd": {
   "class": "glaive",
-  "fraction": 0.26,
+  "fraction": 0.309,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 53.529,
+  "y": 75.322,
   "z": 0.0
  },
  "drakefang_greatsword": {
@@ -1745,10 +1745,10 @@
  },
  "efreetis_kusarigama": {
   "class": "scythe",
-  "fraction": 0.383,
+  "fraction": 0.513,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 59.456,
+  "y": 79.026,
   "z": 0.0
  },
  "elders_spear": {
@@ -2833,10 +2833,10 @@
  },
  "leviathans_crown_trident": {
   "class": "trident",
-  "fraction": 0.262,
+  "fraction": 0.328,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 54.18,
+  "y": 84.175,
   "z": 0.0
  },
  "lich_dust_pendant": {
@@ -3097,10 +3097,10 @@
  },
  "nekrathuls_pact_scythe": {
   "class": "scythe",
-  "fraction": 0.546,
+  "fraction": 0.434,
   "source": "gripxyz",
   "x": -2.758,
-  "y": 117.667,
+  "y": 93.37,
   "z": -1.553
  },
  "nightfalls_reach": {
@@ -3161,18 +3161,18 @@
  },
  "otherworld_trident": {
   "class": "trident",
-  "fraction": 0.262,
+  "fraction": 0.402,
   "source": "gripxyz",
   "x": 0.0,
-  "y": -34.895,
+  "y": -21.951,
   "z": 0.0
  },
  "overprotective_halberd": {
   "class": "glaive",
-  "fraction": 0.262,
+  "fraction": 0.28,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 51.961,
+  "y": 70.443,
   "z": 1.9
  },
  "palladion": {
@@ -3201,10 +3201,10 @@
  },
  "phoenix_flame": {
   "class": "glaive",
-  "fraction": 0.278,
+  "fraction": 0.284,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 62.24,
+  "y": 76.426,
   "z": 0.0
  },
  "primal_chaos": {
@@ -3257,10 +3257,10 @@
  },
  "ravens_wing": {
   "class": "glaive",
-  "fraction": 0.475,
+  "fraction": 0.362,
   "source": "gripxyz",
   "x": 0.496,
-  "y": 116.258,
+  "y": 99.418,
   "z": 0.791
  },
  "recovery_salve": {
@@ -3425,10 +3425,10 @@
  },
  "seraph_wing_halberd": {
   "class": "glaive",
-  "fraction": 0.242,
+  "fraction": 0.277,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 4.121,
+  "y": -4.236,
   "z": 0.0
  },
  "serpant_head_staff": {
@@ -3561,10 +3561,10 @@
  },
  "silver_wind_mountain_glaive": {
   "class": "glaive",
-  "fraction": 0.362,
+  "fraction": 0.532,
   "source": "gripxyz",
   "x": 1.233,
-  "y": 85.952,
+  "y": 127.777,
   "z": 0.0
  },
  "silvered_shortsword": {
@@ -3793,10 +3793,10 @@
  },
  "sun_gift": {
   "class": "glaive",
-  "fraction": 0.358,
+  "fraction": 0.536,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 70.223,
+  "y": 106.06,
   "z": 0.0
  },
  "sunbrand": {
@@ -3913,10 +3913,10 @@
  },
  "the_last_horseman": {
   "class": "scythe",
-  "fraction": 0.229,
+  "fraction": 0.339,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 38.608,
+  "y": 64.331,
   "z": 0.0
  },
  "the_legacy": {
@@ -6065,10 +6065,10 @@
  },
  "vassal_scythe": {
   "class": "scythe",
-  "fraction": 0.232,
+  "fraction": 0.344,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 57.066,
+  "y": 89.442,
   "z": 0.0
  },
  "vassal_scythe__demon_dragon_scythe": {

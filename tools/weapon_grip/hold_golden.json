@@ -1737,16 +1737,16 @@
  },
  "vassal_scythe": {
   "tp_left": {
-   "arm": 0.262,
+   "arm": 0.245,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.034
   },
   "tp_right": {
-   "arm": 0.262,
+   "arm": 0.245,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.034
   }
  },
  "vassal_scythe__demon_dragon_scythe": {

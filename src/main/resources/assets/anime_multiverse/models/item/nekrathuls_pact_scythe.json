@@ -42,7 +42,7 @@
     "firstperson_righthand": {
       "rotation": [
         0,
-        -90,
+        -66,
         25
       ],
       "translation": [
@@ -51,15 +51,15 @@
         0.97
       ],
       "scale": [
-        0.439,
-        0.439,
-        0.439
+        0.64,
+        0.64,
+        0.64
       ]
     },
     "firstperson_lefthand": {
       "rotation": [
         0,
-        90,
+        114,
         -25
       ],
       "translation": [
@@ -68,9 +68,9 @@
         0.97
       ],
       "scale": [
-        0.439,
-        0.439,
-        0.439
+        0.64,
+        0.64,
+        0.64
       ]
     },
     "ground": {
