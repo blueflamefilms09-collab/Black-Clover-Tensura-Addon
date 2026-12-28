@@ -27,6 +27,9 @@ public class SaiyanTreeConfig extends ManasConfig {
     @Comment("true = each step of the tree gives one skill you press (an existing Saiyan move, without its old training or Son Goku lock). false = the moves stay on the old keys and locks only.")
     public boolean moveSkills = true;
 
+    @Comment("true = a Saiyan's Ki is Tensura AURA (battle aura, not magic): Saiyan moves, forms and Dragon Ball skills are paid in aura and the race has a big aura pool and a small magicule pool. false = Ki is the magicule pool, as before.")
+    public boolean kiUsesAura = true;
+
     public Stats saiyan = new Stats(0);
     public Stats elite_saiyan = new Stats(1);
     public Stats super_saiyan_blood = new Stats(2);
@@ -62,8 +65,9 @@ public class SaiyanTreeConfig extends ManasConfig {
             SaiyanTree.Node n = SaiyanTree.ALL.get(index);
             int t = n.tier();
             epRequirement = n.ep();
-            minAura = maxAura = n.aura();
-            minMagicule = maxMagicule = n.aura() >= 40_000 ? n.aura() : n.aura() / 10;
+            double magic = n.aura() >= 40_000 ? n.aura() : n.aura() / 10;      // the step's old magicule share
+            minMagicule = maxMagicule = n.aura() / 20;                       // a Saiyan is no mage: the rest of that share is aura (same total EP)
+            minAura = maxAura = n.aura() + magic - n.aura() / 20;
             maxHealth = n.health();
             maxSpiritualHealth = n.health() * 6;
             attack = n.attack();

@@ -203,6 +203,11 @@ public abstract class NUSkill extends Skill {
      */
     protected static boolean charge(ManasSkillInstance instance, ServerPlayer player, int mode, double price) {
         if (!(price > 0)) return true;
+        if (instance != null && instance.getSkill() instanceof DbSkill && com.newuniverse.nusmp.saiyan.SaiyanKi.aura() && com.newuniverse.nusmp.saiyan.SaiyanStore.isSaiyan(player)) {      // a Saiyan fights with aura, not magic
+            if (!com.newuniverse.nusmp.saiyan.SaiyanKi.take(player, price)) return false;
+            announceMilestone(instance, player);
+            return true;
+        }
         if (NUConfig.ucFlatCosts() || instance == null || !(instance.getSkill() instanceof NUSkill)) return SkillUtil.spendMagicules(player, price);
         PAYING.set(price);
         boolean paid;

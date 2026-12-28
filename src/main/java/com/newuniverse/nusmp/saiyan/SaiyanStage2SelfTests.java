@@ -98,7 +98,7 @@ public final class SaiyanStage2SelfTests {
             int before = level.getEntities((Entity) null, box, e -> true).size();
             String part;
             if (ex != null && max > 1.0) {
-                ex.setMagicule(max);
+                SaiyanKi.set(p, max);
                 s.stamina = SaiyanManager.staminaMax(s);
                 s.uses.clear();
                 // Ki Flight: gives exactly its own flight, takes it back, never touches a creative flight
@@ -116,14 +116,14 @@ public final class SaiyanStage2SelfTests {
                 s.uses.put("flight", 5400);
                 if (SaiyanFlight.tier(s) != SaiyanFlightRules.Tier.MASTER) return Result.fail("5400 flight seconds are not a Master");
                 if (!r.flying) SaiyanFlight.toggle(p, s, r, now);
-                ex.setMagicule(max);
+                SaiyanKi.set(p, max);
                 s.stamina = SaiyanManager.staminaMax(s);
                 if (own && (!SaiyanFlight.burst(p, s, r, now) || s.ready("burst", now))) return Result.fail("a Master's burst did not work and start its cool-down");
                 SaiyanFlight.stop(p, r, now);
                 if (r.flying || (own && (p.getAbilities().mayfly || p.getPersistentData().getBoolean(SaiyanFlight.MARK)))) return Result.fail("stopping the flight did not take it back");
 
                 // senses and suppression
-                ex.setMagicule(max);
+                SaiyanKi.set(p, max);
                 if (!SaiyanSenses.sense(p, s, r, now) || r.radarLeft <= 0 || s.ready("sense", now)) return Result.fail("the senses did not switch on and start their cool-down");
                 SaiyanSenses.radarTick(p, s, r, now);
                 if (r.lastPing != now) return Result.fail("the radar did not scan");
@@ -248,7 +248,7 @@ public final class SaiyanStage2SelfTests {
             int before = level.getEntities((Entity) null, box, e -> true).size();
             String part;
             if (ex != null && max > 1.0) {
-                ex.setMagicule(max);
+                SaiyanKi.set(p, max);
                 s.stamina = SaiyanManager.staminaMax(s);
                 if (SaiyanFormEngine.activate(p, s, r, SaiyanForms.byId("super_saiyan_blue"), now, true)) return Result.fail("a locked form could be entered");
                 SaiyanAttributes.clear(p);
@@ -260,7 +260,7 @@ public final class SaiyanStage2SelfTests {
                 SaiyanFormEngine.deactivate(p, s, r, now, "form_off");
                 SaiyanAttributes.clear(p);
                 if (!r.form.isEmpty() || SaiyanAttributes.any(p) || now >= r.formReadyAt || !near(SaiyanFormEngine.damageFactor(s, r), 1.0)) return Result.fail("leaving a form left a modifier, a bonus or no cool-down");
-                ex.setMagicule(max);
+                SaiyanKi.set(p, max);
                 r.formReadyAt = 0;
                 if (!SaiyanFormEngine.activate(p, s, r, SaiyanForms.KAIOKEN, now, true)) return Result.fail("Kaio-ken did not start");
                 for (int i = 0; i < 5; i++) SaiyanFormEngine.second(p, s, r, now);
@@ -269,19 +269,19 @@ public final class SaiyanStage2SelfTests {
                 SaiyanAttributes.clear(p);
 
                 // Kamehameha: charge, release, cool-down, mastery, nothing spawned
-                ex.setMagicule(max);
+                SaiyanKi.set(p, max);
                 s.readyAt.clear();
                 if (!GokuAbilities.kameStart(p, s, r, now) || !r.charging) return Result.fail("the Kamehameha did not start charging");
                 if (!GokuAbilities.kameRelease(p, s, r, now + 100) || r.charging || s.ready("kame", now) || s.uses("kame") != 1) return Result.fail("the Kamehameha did not fire and start its cool-down");
                 if (GokuAbilities.kameStart(p, s, r, now)) return Result.fail("the Kamehameha ignored its cool-down");
-                ex.setMagicule(max);
+                SaiyanKi.set(p, max);
                 s.readyAt.clear();
                 GokuAbilities.kameStart(p, s, r, now);
                 GokuAbilities.kameRelease(p, s, r, now + 1);
                 if (s.uses("kame") != 1) return Result.fail("a Kamehameha released too soon fired");
 
                 // Rock, Scissors 'N' Paper
-                ex.setMagicule(max);
+                SaiyanKi.set(p, max);
                 s.stamina = SaiyanManager.staminaMax(s);
                 s.readyAt.clear();
                 r.comboStage = 0;

@@ -154,3 +154,6 @@ Cost: one check per login. Not seen in a game.
 ## Slice 3g: moves you press
 NEW: one intrinsic skill per tree step, each an existing move (`SaiyanMoves`; press and release go through the Ki key entry). Kamehameha, Meteor Rush, Dragon Fist and God Bind no longer need training or Son Goku on their step. Icons `tools/saiyan/gen_move_skill_icons.py`. `moveSkills = false` turns it off. Admin: `/saiyan tree set`, `/skilltest`.
 Cost: the moves' own limits (4-tick gap, their cooldowns). Not seen in a game.
+
+## Slice 4a: aura, not magicules (owner)
+CHANGED: Ki is Tensura aura (`kiUsesAura`, false = magicule as before). Moves, forms and a Saiyan's Dragon Ball skills pay aura. Tree stats: magicule = a twentieth of the old number, the rest of the share moved into aura. Not seen in a game.
