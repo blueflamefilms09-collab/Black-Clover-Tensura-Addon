@@ -115,7 +115,33 @@ def model(n):
         b["name"] = L.get(b["name"], b["name"])
         if b["name"].startswith(("leg_", "hind_")): b.pop("rotation", None)                 # the draft stood in a pose, the game model stands straight
     m.bones = {b["name"]: b for b in m.bones.values()}
+    fill(m)
     return m
+
+
+def fill(m):
+    """A part one unit thick with a painted outline (shield, blade, cloth) is two sheets with a gap between them: put a solid core inside, along the outline."""
+    for b in m.bones.values():
+        for c in list(b["cubes"]):
+            a = np.array(m.img); (w, h, d), o = c["size"], c["origin"]; on = {f: a[y:y + r, x:x + q, 3] > 0 for f, (x, y, q, r) in box_uv(*c["uv"], c["size"]).items()}
+            if d == 1 and w > 1: ax, p, q, rim = 0, on["front"], on["back"][:, ::-1], ("left", "right")
+            elif w == 1 and d > 1: ax, p, q, rim = 2, on["left"], on["right"][:, ::-1], ("front", "back")
+            else: continue
+            if c.get("mirror") or not (p & q).any() or all(on[f].all() for f in rim): continue
+            spans = {}                                                       # (first, end) column -> [first, end) rows
+            boxes = []
+            for r in range(h + 1):
+                row = [] if r == h else list(np.flatnonzero(np.diff(np.concatenate(([0], (p & q)[r].astype(int), [0])))).reshape(-1, 2))
+                now = {(int(i), int(j)) for i, j in row}
+                for k in [k for k in spans if k not in now]: boxes.append((*k, spans.pop(k), r))
+                for k in now: spans.setdefault(k, r)
+            x, y, fw, fh = box_uv(*c["uv"], c["size"])["front" if ax == 0 else "left"]; f = a[y:y + fh, x:x + fw]; e = [tuple(int(z) for z in v) for r in range(fh) for v in f[r][p[r]][[0, -1]] if p[r].any()]
+            col = max(set(e), key=lambda v: (e.count(v), v)); L = max(j - i for i, j, _, _ in boxes); H = max(t - r for _, _, r, t in boxes); need = (H + (1 if ax == 0 else L), 2 * (L + 1))
+            free = next((u, v) for v in range(m.tex - need[0]) for u in range(m.tex - need[1]) if not a[v:v + need[0], u:u + need[1], 3].any() and not any(u < z[0] + z[2] and z[0] < u + need[1] and v < z[1] + z[3] and z[1] < v + need[0] for g in m.bones.values() for k in g["cubes"] for z in [(*k["uv"], 2 * (k["size"][0] + k["size"][2]), k["size"][1] + k["size"][2])]))
+            m.img.paste(col, (*free, free[0] + need[1], free[1] + need[0]))
+            for i, j, r, t in boxes:
+                n = {"origin": [o[0] + (i if ax == 0 else 0), o[1] + h - t, o[2] + (i if ax == 2 else 0)], "size": [j - i, t - r, 1] if ax == 0 else [1, t - r, j - i], "uv": list(free), "inflate": round(c.get("inflate", 0) - .04, 3)}
+                b["cubes"].append({**n, **{k: c[k] for k in ("rotation", "pivot") if k in c}})
 
 
 def flip(v): return [round(-v[0], 3) + 0.0, round(v[1], 3) + 0.0, round(-v[2], 3) + 0.0]

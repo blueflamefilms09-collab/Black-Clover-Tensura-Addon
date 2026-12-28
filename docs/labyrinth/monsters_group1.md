@@ -16,4 +16,4 @@ Six monsters with a body, a texture and moves of their own on floors 1 to 20 (ow
 - **Numbers:** the health, damage, speed and ability numbers of the existing archetypes and abilities; nothing new.
 - **Admin:** `/multiverse mega foundry spawn <id>`. Self-test `foundry.fresh`.
 - **Files:** `tools/dungeon_monsters/group1.py` (looks) and `build_group1.py` (rest-pose model, texture, glow, eight clips, data). Made by script, not in Blockbench.
-- **Cost:** they replace monsters one for one, so not one more entity or packet. At most 42 boxes (252 quads) each, drawn by `FoundryRenderer` like the others. The pack call is one search of 10 blocks when a wolf starts a pounce (at most one per wolf in 110 ticks).
+- **Cost:** they replace monsters one for one, so not one more entity or packet. At most 68 boxes (408 quads) each, drawn by `FoundryRenderer` like the others. The pack call is one search of 10 blocks when a wolf starts a pounce (at most one per wolf in 110 ticks).
