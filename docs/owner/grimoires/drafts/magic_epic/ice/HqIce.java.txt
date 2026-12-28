@@ -6,12 +6,12 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Ice Magic: masses of thin jagged splinters that all lean the way the blow went, cold light in their heart, a white-out of driven frost round them. */
 final class HqIce extends MagicArt {
-    private static final String[] PAGES = {"heavenly_ice_fang", "endless_ice_fangs", "cage_of_infinite_hail", "ice_funeral", "ice_prison", "frost_lance", "frost_ball", "ice_needle", "ice_slicer", "icicle_bridge", "jotunns_ice_floe"};
+    private static final String[] PAGES = {"heavenly_ice_fang", "endless_ice_fangs", "cage_of_infinite_hail", "ice_funeral", "ice_prison", "frost_lance", "frost_ball", "ice_needle", "ice_slicer", "icicle_bridge", "jotunns_ice_floe", "frozen_ground", "blizzard_crown", "dissolve", "crystal_ice_shield", "ultimate_ice"};
     private static final int SNOW = 0xFFFFFFFF, PALE = 0xFFD2EEFB, ICE_ = 0xFF8FD0F2, COLD = 0xFF3E93D2, DEEP = 0xFF0F4FA0, NIGHT = 0xFF061A3E, HEART = 0xFF38B8FF, EARTH = 0xFF4A3524, TURF = 0xFF4C7A34, KIT = NAMES.length - 1;
     private final float[] q = new float[24], n = new float[3];
 
     @Override String[] pages() { return PAGES; }
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { if (spell == 0) fang(m, t, r); else if (spell == 2) cage(m, t, dur, r); else if (spell == 3) funeral(m, t, dur, r); else if (spell == 4) prison(m, t, dur, r); else if (spell == 10) floe(m, t, r); else return false; return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { if (spell == 0) fang(m, t, r); else if (spell == 2) cage(m, t, dur, r); else if (spell == 3) funeral(m, t, dur, r); else if (spell == 4) prison(m, t, dur, r); else if (spell == 10) floe(m, t, r); else if (spell == 11) ground(m, t, dur, r); else if (spell == 12) crown(m, t, r); else if (spell == 13) thaw(m, t, r); else if (spell == 14) shield(m, t, dur, r); else if (spell == 15) coffin(m, t, dur, r); else return false; return true; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { switch (spell) { case 1 -> endless(m, t, len); case 5 -> lance(m, t, len); case 6 -> ball(m, t, len); case 7 -> needles(m, t, len); case 8 -> slicer(m, t, len); case 9 -> bridge(m, t, len); default -> { return false; } } return true; }
 
     // ---------------------------------------------------------------- the splinter
@@ -216,9 +216,9 @@ final class HqIce extends MagicArt {
     }
 
     private void lance(MagicMesh m, float t, float len) {
-        float g = -1.5f, hit = 8, end = 21, fly = clamp((t - 3.5f) / (hit - 3.5f)), head = mix(1.6f, len + 0.5f, fly * fly * 0.5f + fly * 0.5f), grow = ease(t / 3.2f), l = 3.4f, y = 0.05f, held = t < hit ? 0 : 1;
-        if (t < hit + 14) for (int i = 0; i < 7; i++) { float a = 6.2832f * i / 6, off = i == 0 ? 0 : 0.10f + 0.05f * rnd(i, 184), h = l * (i == 0 ? 1.12f : 0.50f + 0.35f * rnd(i, 185)); splinter(m, t, head - l + (i == 0 ? 0 : 0.5f * rnd(i, 186)), y + sin(a) * off, cos(a) * off, 1, i == 0 ? 0 : sin(a) * 0.05f, i == 0 ? 0 : cos(a) * 0.05f, h, i == 0 ? 0.20f : 0.10f, grow, end, g, 200 + i); }
-        heart(m, head - 1.4f, y, 0, 1.1f, grow * (1 - held)); blast(m, t / 6, 1.0f, y - 0.3f, 0, 0.9f, 0.6f, 0.4f, 8, 187); wake(m, t, Math.max(1.5f, head - 7), head - l * 0.6f, y, 0, 0.55f, fly * (1 - smooth((t - hit) / 5)), 26, 188);
+        float g = -1.5f, hit = 8, end = 21, fly = clamp((t - 3.5f) / (hit - 3.5f)), grow = ease(t / 3.2f), l = 3.4f, head = mix(1.7f + l * grow, len + 0.5f, fly * fly * 0.5f + fly * 0.5f), aim = 1 - smooth(fly * 2.2f), y = 0.05f - 0.62f * aim, side = 0.95f * aim, held = t < hit ? 0 : 1;
+        if (t < hit + 14) for (int i = 0; i < 7; i++) { float a = 6.2832f * i / 6, off = i == 0 ? 0 : 0.10f + 0.05f * rnd(i, 184), h = l * (i == 0 ? 1.12f : 0.50f + 0.35f * rnd(i, 185)); splinter(m, t, head - l * grow + (i == 0 ? 0 : 0.5f * rnd(i, 186)), y + sin(a) * off, side + cos(a) * off, 1, i == 0 ? 0 : sin(a) * 0.05f, i == 0 ? 0 : cos(a) * 0.05f, h, i == 0 ? 0.20f : 0.10f, grow, end, g, 200 + i); }
+        heart(m, head - 0.8f, y, side, 0.9f, grow * (1 - held)); blast(m, t / 6, 2.4f, y - 0.3f, side, 0.9f, 0.6f, 0.4f, 8, 187); wake(m, t, Math.max(3.5f, head - 7), head - l * 0.6f, y, 0, 0.55f, fly * (1 - smooth((t - hit) / 5)), 26, 188);
         bush(m, t, hit, len - 0.1f, y, 0, 1.8f, end, g, 9, 210); climb(m, t, hit, len, g, 0, 1.75f, 1.0f, end, 24, 640); heart(m, len, y, 0, 2.2f, t < hit ? 0 : (float) Math.exp(-(t - hit) * 0.20f)); blast(m, (t - hit) / 11, len, g + 0.7f, 0, 1.9f, 1.8f, 1.6f, 26, 195); blast(m, (t - end) / 11, len, g + 0.5f, 0, 1.6f, 1.8f, 0.4f, 22, 200);
         freeze(m, t - hit, len + 0.4f, g, 0, 1.7f, ease((t - hit) / 3), 1 - smooth((t - end - 5) / 7), 1.5f, 5);
     }
@@ -259,11 +259,11 @@ final class HqIce extends MagicArt {
     private void bridge(MagicMesh m, float t, float len) {
         float g = -1.5f, hit = 9, end = 25, grow = clamp((t - 2) / (hit - 2)), reach = mix(0.8f, len + 0.6f, grow * (0.45f + 0.55f * grow)), live = 1 - smooth((t - end - 6) / 7);
         for (int i = 0, c = m.some(74, 44); i < c; i++) {                                   // the beam: long splinters laid over each other, all with the blow, thicker towards the foe
-            float f = (i + 0.5f) / c, x = 1.2f + (len - 1.4f) * f, a = 2.39996f * i, w = (0.16f + 0.42f * f) * (float) Math.sqrt(rnd(i, 320)), h = 1.5f + 1.8f * f * (0.6f + 0.6f * rnd(i, 321)), arch = 0.55f * sin(3.1416f * f); if (x > reach) break;
-            splinter(m, t, x - 0.5f * h, -0.35f + arch + sin(a) * w, cos(a) * w, 1, 0.35f * cos(3.1416f * f) * 0.5f + 0.22f * sin(a), 0.22f * cos(a), h, 0.12f + 0.10f * f + 0.05f * rnd(i, 322), kick((reach - x) / 1.5f), end + 4 * f, g, 380 + i); }
-        for (int i = 0, c = m.some(26, 14); i < c; i++) { float f = (i + rnd(i, 323)) / c, x = 1.6f + (len - 2) * f, h = 0.5f + 1.0f * rnd(i, 324) * rnd(i, 325) * 1.6f, arch = 0.55f * sin(3.1416f * f); if (x > reach) continue; splinter(m, t, x, -0.40f + arch, 0.5f * (rnd(i, 326) - 0.5f), 0.18f, -1, 0.2f * (rnd(i, 327) - 0.5f), h, 0.05f + 0.06f * h, kick((reach - x - 1) / 2), end + 4 * f, g, 460 + i); }   // icicles under it
+            float f = (i + 0.5f) / c, x = 1.2f + (len - 1.4f) * f, a = 2.39996f * i, w = (0.16f + 0.42f * f) * (float) Math.sqrt(rnd(i, 320)), h = 1.5f + 1.8f * f * (0.6f + 0.6f * rnd(i, 321)), arch = 0.25f * sin(3.1416f * f); if (x > reach) break;
+            splinter(m, t, Math.max(1.1f, x - 0.5f * h), -1.05f + 0.75f * f + arch + sin(a) * w, cos(a) * w, 1, 0.35f * cos(3.1416f * f) * 0.5f + 0.22f * sin(a), 0.22f * cos(a), h, 0.12f + 0.10f * f + 0.05f * rnd(i, 322), kick((reach - x) / 1.5f), end + 4 * f, g, 380 + i); }
+        for (int i = 0, c = m.some(26, 14); i < c; i++) { float f = (i + rnd(i, 323)) / c, x = 1.6f + (len - 2) * f, h = 0.5f + 1.0f * rnd(i, 324) * rnd(i, 325) * 1.6f, arch = 0.25f * sin(3.1416f * f); if (x > reach) continue; splinter(m, t, x, -1.05f + 0.75f * f + arch, 0.5f * (rnd(i, 326) - 0.5f), 0.18f, -1, 0.2f * (rnd(i, 327) - 0.5f), h, 0.05f + 0.06f * h, kick((reach - x - 1) / 2), end + 4 * f, g, 460 + i); }   // icicles under it
         for (int s = 0; s < 4; s++) { float f = (s + 0.5f) / 4; freeze(m, (reach - len * f) * 1.2f, len * f + 0.6f, g + 0.002f * s, 0, 0.8f + 0.5f * f, ease((reach - len * f) / 2.5f), live, 1.8f, 2); }
-        if (t < hit) { heart(m, reach, 0, 0, 1.6f, 0.9f); blast(m, frac(t / 3), reach - 0.4f, -0.4f, 0, 1.0f, 0.8f, -0.6f, 12, 330); } wake(m, t, Math.max(1, reach - 6), reach, 0, 0, 0.9f, clamp(grow * 4) * (1 - smooth((t - hit) / 6)), 22, 338);
+        if (t < hit) { heart(m, reach, -0.3f, 0, 1.6f, 0.9f * clamp((reach - 3) / 4)); blast(m, frac(t / 3), Math.max(2.6f, reach - 0.4f), -0.9f, 0, 1.0f, 0.8f, -0.6f, 12, 330); } wake(m, t, Math.max(1, reach - 6), reach, 0, 0, 0.9f, clamp(grow * 4) * (1 - smooth((t - hit) / 6)), 22, 338);
         bush(m, t, hit - 0.5f, len - 0.4f, -0.1f, 0, 2.6f, end + 4, g, 22, 500); heart(m, len, 0, 0, 3.0f, t < hit ? 0 : (float) Math.exp(-(t - hit) * 0.16f)); blast(m, (t - hit) / 13, len, g + 0.6f, 0, 2.7f, 2.4f, 1.5f, 36, 346); blast(m, (t - end - 3) / 12, len * 0.85f, g, 0, 2.4f, 2.4f, 0, 28, 354); vapour(m, t, len * 0.8f, g, 0, 2.4f, smooth((t - hit) / 4) * live, 16);
     }
 
@@ -292,5 +292,68 @@ final class HqIce extends MagicArt {
         freeze(m, t - hit, 0, 0, 0, r * 1.05f, ease((t - hit) / 3), live, 1, 16);
         for (int i = 0, c = m.some(34, 20); i < c && t >= hit; i++) { float a = 6.2832f * (i + 0.6f * rnd(i, 368)) / c, far = r * (0.52f + 0.30f * rnd(i, 369)), h = r * (0.22f + 0.32f * rnd(i, 370)); splinter(m, t, cos(a) * far, -0.05f, sin(a) * far, cos(a) * 1.1f, 0.8f, sin(a) * 1.1f, h, 0.06f + 0.10f * h, kick((t - hit - 0.8f * rnd(i, 371)) / 1.4f), end + 2 + 2 * rnd(i, 372), 0, 600 + i); }
         blast(m, (t - hit) / 14, 0, 0, 0, r * 1.25f, r * 0.7f, 0, 50, 374); blast(m, (t - end) / 14, 0, 0, 0, r, r * 0.9f, 0, 40, 384); vapour(m, t, 0, 0, 0, r, smooth((t - hit - 1) / 4) * live, 22);
+    }
+
+    // ---------------------------------------------------------------- Frozen Ground: the cold runs outward in cracks, blades of ice stand up where it caught, snow drives over it
+
+    private void ground(MagicMesh m, float t, float dur, float r) {
+        float end = dur - 14, live = 1 - smooth((t - end - 3) / 9), grow = ease(t / 7); freeze(m, t, 0, 0, 0, r * 1.05f, grow, live, 1, 8);
+        for (int i = 0; i < 9 && live > 0.02f; i++) {                                        // cracks, dark blue with a cold glow, always the same path
+            float a = 6.2832f * (i + 0.6f * rnd(i, 400)) / 9, x = 0, z = 0; for (int o = 0; o < 2; o++) { x = 0; z = 0; float b = a; for (int j = 0; j <= 7; j++) { float f = j / 7f, k = clamp(grow * 1.2f - f) > 0 ? 1 : 0; m.point(x, 0.035f + 0.004f * o, z, (o == 0 ? 0.10f : 0.035f) * r / 4 * (1.1f - f) * k, alpha(o == 0 ? COLD : NIGHT, live * (o == 0 ? 0.55f : 0.9f))); b = a + 0.9f * (rnd(i * 9 + j, 401) - 0.5f); x += cos(b) * r * 0.125f; z += sin(b) * r * 0.125f; } m.ribbon(SOFT, false, 0, 0.5f); } }
+        for (int i = 0, c = m.some(60, 34); i < c; i++) { float a = 2.39996f * i, f = (float) Math.sqrt((i + 0.5f) / c), far = r * f * 0.98f, h = r * (0.09f + 0.24f * rnd(i, 402) * rnd(i, 403)) * (1 + 0.8f * (i % 7 == 0 ? 1 : 0)); splinter(m, t, cos(a) * far, -0.03f, sin(a) * far, 0.55f + 0.4f * cos(a), 1, 0.4f * sin(a), h, 0.05f + 0.09f * h, kick((t - 7 * f - 1.5f * rnd(i, 404)) / 1.5f), end + 5 * rnd(i, 405), 0, 740 + i); }
+        blast(m, t / 13, 0, 0, 0, r * 1.05f, r * 0.35f, 0, 34, 406); vapour(m, t, 0, 0, 0, r * 0.95f, smooth((t - 4) / 5) * live, 34);
+    }
+
+    // ---------------------------------------------------------------- Blizzard Crown: a ring of blizzard bursts out from the caster and freezes in the air as a crown
+
+    private void crown(MagicMesh m, float t, float r) {
+        float end = 24, wave = ease(t / 8), far = r * (0.25f + 0.68f * wave), live = 1 - smooth((t - end - 4) / 8); freeze(m, t, 0, 0, 0, r * 1.02f, ease(t / 7), live, 1, 14);
+        for (int i = 0, c = m.some(76, 48); i < c; i++) {                                   // the crown: points in unequal groups, all driven outward
+            float a = 6.2832f * (i + 0.7f * rnd(i, 410)) / c, big = 0.45f + 0.75f * Math.abs(sin(a * 3.5f + 0.7f)) * (0.6f + 0.5f * rnd(i, 411)), ring = r * (0.80f + 0.16f * rnd(i, 412)), h = r * 0.42f * big * (i % 2 == 0 ? 1 : 0.6f); splinter(m, t, cos(a) * ring, -0.05f, sin(a) * ring, cos(a) * 0.95f - 0.35f * sin(a), 1, sin(a) * 0.95f + 0.35f * cos(a), h, 0.06f + 0.085f * h, kick((t - 4.2f - 1.3f * rnd(i, 413)) / 1.6f), end + 3 * rnd(i, 414), 0, 810 + i); }
+        for (int l = 0; l < 3; l++) for (int i = 0, c = m.some(30, 18); i < c; i++) {       // the storm itself, turning as it goes
+            float a = 6.2832f * (i + rnd(i + 40 * l, 415)) / c + 0.22f * t * (1 - 0.15f * l), k = smooth(t / 2) * (1 - smooth((t - 9 - 2 * l) / 9)), e = far * (0.92f + 0.22f * rnd(i + 40 * l, 416)), y = r * (0.06f + 0.13f * l + 0.10f * rnd(i + 40 * l, 417)); if (k <= 0.02f) continue;
+            if (l < 2 || i % 2 == 0) m.sprite(CLOUD, false, cos(a) * e, y, sin(a) * e, Math.min(r, 5) * (0.12f + 0.08f * rnd(i, 418)), i + 0.2f * t, alpha(blend(PALE, SNOW, rnd(i, 419)), 0.6f * k));
+            for (int j = 0; j < 4; j++) { float b = a - 0.10f * (3 - j), q = e * (0.90f + 0.035f * j); m.point(cos(b) * q, y + r * 0.10f * (rnd(i + 40 * l, 420) - 0.3f), sin(b) * q, 0.035f * j / 3f, alpha(SNOW, k * j / 3f)); } m.ribbon(SOFT, false, 0, 0.5f); }
+        blast(m, t / 11, 0, 0, 0, r * 1.15f, r * 0.35f, 0, 40, 421); blast(m, (t - end) / 13, 0, 0, 0, r * 1.05f, r * 0.45f, 0, 40, 431); vapour(m, t, 0, 0, 0, r * 0.8f, smooth((t - 8) / 5) * live, 20);
+    }
+
+    // ---------------------------------------------------------------- Dissolve: every piece of ice near the raised hand lets go at once: it sweats, runs down as water and rises as warm mist
+
+    private void thaw(MagicMesh m, float t, float r) {
+        float w = ease((t - 6) / 10) * 1.15f;                                               // the warm edge that runs outward
+        freeze(m, -1, 0, 0, 0, r * 0.95f, 1, 1 - smooth((t - 9) / 10), 1, 0);
+        for (int i = 0, c = m.some(46, 30); i < c; i++) {
+            float a = 2.39996f * i, f = (float) Math.sqrt((i + 1.5f) / (c + 1)), far = r * f * 0.92f, h = r * (0.14f + 0.22f * rnd(i, 440)), melt = clamp((w - f) * 2.8f), up = kick((t + 6) / 2); if (far < 1.1f) continue; float left = 1 - smooth(melt);
+            if (left > 0.03f) splinter(m, t, cos(a) * far, -0.05f, sin(a) * far, 0.3f * cos(a) + 0.5f * melt * (rnd(i, 441) - 0.5f), 1, 0.3f * sin(a), h * (0.12f + 0.88f * left), (0.06f + 0.10f * h) * (0.6f + 0.4f * left + 0.5f * melt * left), up, 99, 0, 900 + i);
+            if (melt > 0) { float k = smooth(melt * 3) * (1 - smooth((t - 24) / 8)); for (int j = 0; j < 3; j++) for (int n = 0; n <= 12; n++) { float b = 6.2832f * n / 12, e = r * 0.115f * (0.85f + 0.16f * sin(2 * b + i) + 0.10f * sin(3 * b + 2.3f * i)) * smooth(melt) * (j == 0 ? 0 : j == 1 ? 0.86f : 1); m.node(cos(a) * far + cos(b) * e, 0.028f, sin(a) * far + sin(b) * e, 0.5f, 0.5f, alpha(j < 2 ? 0xFF2F7FB4 : 0xFFD9F4FF, (j < 2 ? 0.38f : 0.75f) * k)); } m.net(SOFT, false, 13);
+                float g0 = clamp((t - 7 - 9 * f) / 12); if (g0 > 0 && g0 < 1) m.sprite(CLOUD, false, cos(a) * far, 0.3f + h * 0.6f + 1.9f * g0, sin(a) * far, r * (0.07f + 0.09f * g0), i + g0, alpha(SNOW, 0.55f * smooth(g0 * 5) * (1 - g0)));
+                for (int j = 0; j < 2; j++) { float d = frac((t - 6 - 9 * f) / 6 + rnd(i + j, 443)), y = h * left * (1 - d * d); if (left < 0.05f) break; float x = cos(a) * far + 0.12f * (j - 0.5f), z = sin(a) * far; m.point(x, y + 0.14f, z, 0.004f, 0xFFBFE9FF); m.point(x, y, z, 0.028f, 0xFF9ADBFF); m.ribbon(SOFT, false, 0, 0.5f); } } }
+        float k = smooth((t - 4) / 3) * (1 - smooth((t - 18) / 6)); if (k > 0.02f) { float e = r * Math.min(1.05f, w); for (int j = 0; j < 3; j++) for (int i = 0; i <= 40; i++) { float a = 6.2832f * i / 40, q = Math.max(0, e - r * 0.16f * (2 - j) * (0.6f + 0.6f * rnd(i % 40, 444))); m.node(cos(a) * q, 0.05f, sin(a) * q, 0.5f, 0.5f, alpha(0xFFE2FAFF, j == 1 ? 0.65f * k : 0)); } m.net(SOFT, true, 41); }
+        m.sprite(SOFT, true, 0.35f, 2.3f, 0.35f, 1.3f, 0, alpha(0xFFFFF1CF, 0.55f * smooth(t / 4) * (1 - smooth((t - 16) / 6))));   // warmth over the hand
+    }
+
+    // ---------------------------------------------------------------- Crystal Ice Shield: great slabs slam up round the caster, sink again to a low hedge, and the mod's own glass stays, frosted
+
+    private void shield(MagicMesh m, float t, float dur, float r) {
+        float end = dur - 13, cy = r * 0.42f, R = r * 1.02f, shut = ease((t - 3) / 8), left = 1 - smooth((t - end) / 4), heat = (t > 10 ? (float) Math.exp(-(t - 10) * 0.35f) : 0) + 0.8f * smooth((t - end + 5) / 5), foot = (float) Math.sqrt(R * R - cy * cy); boolean in = m.eye(0) * m.eye(0) + (m.eye(1) - cy) * (m.eye(1) - cy) + m.eye(2) * m.eye(2) < R * R;
+        freeze(m, t, 0, 0, 0, r * 1.25f, ease((t + 0.5f) / 5), 1 - smooth((t - end - 5) / 7), 1, 8);
+        for (int i = 0; i < 10; i++) for (int j = 0; j < 3; j++) { int id = i * 3 + j; float a = 6.2832f * (i + 0.5f * (rnd(i, 450) - 0.5f)) / 10 + 0.13f * (j - 1), h = r * (j == 1 ? 1.05f : 0.62f) * (0.75f + 0.45f * rnd(id, 451)), sink = 0.72f * h * smooth((t - 12) / 7), q = foot * (1.05f + 0.05f * rnd(id, 452)); splinter(m, t, cos(a) * q, -0.05f - sink, sin(a) * q, cos(a) * 0.12f, 1, sin(a) * 0.12f, h, 0.10f * r * (j == 1 ? 1.3f : 0.9f), kick((t - 0.35f * i % 2.4f - 0.3f * j) / 1.7f), end + 2 * rnd(id, 453), 0, 950 + id); }
+        Dome.glass(m, cy, R, shut, clamp(heat), left, 0xFF63C1F2, in ? 0x10CDEBFA : 0x38A8DDF6, SNOW);
+        for (int i = 0; i < 11 && left > 0; i++) { float a = 6.2832f * (i + 0.8f * rnd(i, 454)) / 11, g0 = -0.35f, g1 = g0 + (0.35f + 0.6f * rnd(i, 455)) * smooth((t - 6 - 3 * rnd(i, 456)) / 9), w = 0.55f * (g1 - g0); if (g1 - g0 < 0.05f || in && i % 2 == 0) continue; for (int j = 0; j <= 4; j++) for (int k = 0; k <= 2; k++) { float e = mix(g0, g1, j / 4f), b = a + w * (k - 1) / Math.max(0.3f, cos(e)), q = R * 1.005f; m.node(cos(b) * cos(e) * q, Math.max(0.02f, cy + sin(e) * q), sin(b) * cos(e) * q, 0.251f + 0.124f * k, 0.495f - 0.49f * j / 4f, SNOW); } m.net(KIT, false, 3); }
+        if (t > end) for (int i = 0, c = m.some(40, 20); i < c; i++) { float b = 1.35f * rnd(i, 457), a = 2.39996f * i, dx = cos(b) * cos(a), dy = sin(b), dz = cos(b) * sin(a); splinter(m, t, dx * R * 0.96f, cy + dy * R * 0.96f, dz * R * 0.96f, -dz + 0.4f * dx, 0.5f, dx + 0.4f * dz, r * (0.22f + 0.22f * rnd(i, 458)), 0.07f * r, 1, end - 1.5f, 0, 990 + i); }
+        blast(m, t / 10, 0, 0, 0, r * 1.6f, r * 0.5f, 0, 26, 459); blast(m, (t - end) / 13, 0, 0, 0, r * 1.8f, r * 0.9f, 0, 34, 469); vapour(m, t, 0, 0, 0, r * 1.1f, smooth((t - 6) / 5) * left, 14);
+    }
+
+    // ---------------------------------------------------------------- Absolute Zero Coffin: silence, the field turns white, one coffin of ice shuts over everything in it and is beaten open in three blows
+
+    private void coffin(MagicMesh m, float t, float dur, float r) {
+        float shutAt = 24, end = shutAt + 34, live = 1 - smooth((t - end - 7) / 10); freeze(m, 0, 0, 0, 0, r * 1.04f, ease(t / 16), live, 1, 0); float hum = smooth(t / 12) * (1 - smooth((t - shutAt) / 3));
+        for (int i = 0, c = m.some(40, 20); i < c && t < shutAt + 2; i++) { float a = 6.2832f * rnd(i, 470) + 0.05f * t, f = frac(t / 14 + rnd(i, 471)), q = r * (1.15f - 1.05f * f), y = r * (0.05f + 0.35f * rnd(i, 472) * f); for (int j = 0; j < 4; j++) { float b = a - 0.06f * (3 - j), e = q + r * 0.05f * (3 - j); m.point(cos(b) * e, y, sin(b) * e, 0.05f * j / 3f, alpha(SNOW, hum * j / 3f * smooth(f * 5) * smooth((1 - f) * 4))); } m.ribbon(SOFT, false, 0, 0.5f); }   // all cold is drawn in
+        float pulse = 0; for (int n = 0; n < 3; n++) { float d = t - shutAt - 10 - 10 * n; if (d >= 0) pulse += (float) Math.exp(-d * 0.35f); }
+        for (int s = 0; s < 3; s++) { int many = s == 0 ? 22 : s == 1 ? 26 : 20; float ring = r * (s == 0 ? 0.30f : s == 1 ? 0.55f : 0.82f), tall = r * (s == 0 ? 0.92f : s == 1 ? 0.52f : 0.24f), breaks = end - 10 * (2 - s) * 1f;   // three rings lean inward to one ridge; each blow bursts one, the outermost first
+            if (s == 0) breaks = end; else if (s == 1) breaks = end - 10; else breaks = end - 20;
+            for (int i = 0; i < many; i++) { int id = s * 30 + i; float a = 6.2832f * (i + 0.5f * (rnd(id, 473) - 0.5f)) / many, q = ring * (0.9f + 0.2f * rnd(id, 474)), h = tall * (0.75f + 0.45f * rnd(id, 475)), come = kick((t - shutAt + 5 - 2 * (2 - s) - 1.2f * rnd(id, 476)) / 2.2f), lean = s == 0 ? 0.30f : 0.22f; splinter(m, t, cos(a) * q, -0.06f * r, sin(a) * q, -cos(a) * lean + 0.12f * (rnd(id, 477) - 0.5f), 1, -sin(a) * lean, h, r * (s == 0 ? 0.075f : s == 1 ? 0.055f : 0.032f), come, breaks, 0, 1040 + id); } }
+        heart(m, 0, r * 0.35f, 0, r * 0.95f, (0.25f * hum + smooth((t - shutAt + 3) / 4) * (0.45f + 0.8f * pulse)) * (1 - smooth((t - end) / 4)));
+        blast(m, (t - shutAt + 1) / 13, 0, 0, 0, r * 0.9f, r * 0.45f, 0, 40, 480); for (int n = 0; n < 3; n++) blast(m, (t - shutAt - 14 - 10 * n) / 12, 0, 0.05f * r, 0, r * (1.15f - 0.12f * n), r * (0.3f + 0.25f * n), 0, 40, 490 + 10 * n); vapour(m, t, 0, 0, 0, r * 0.85f, smooth((t - 10) / 8) * live, 26);
     }
 }
