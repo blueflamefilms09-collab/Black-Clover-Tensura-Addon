@@ -265,3 +265,9 @@
 - Nothing is in the mod. Built by the weaponkit script, not modelled in Blender.
 - If picked: a second mesh shown while Twilight Healing is cast, then back to today's staff.
 - Owner then asked for the whole staff to be remade (eyes one included): `whole_staffs.jpg` = today, A serpent mouth, B many eyes, C demon arm, new butt to tip. Quads 1279 / 1421 / 1392. Waiting for the pick.
+
+### Demon arm built in (owner picked C)
+
+- NEW: mesh and skins `black_sword_greed_staff_monster` (made by `tools/weaponkit/greed_monster.py --install`, not modelled in Blender), drawn for 3 s after Twilight Healing. KEPT: today's staff, healing numbers, cost, icon.
+- How: server puts the network-only component `greed_monster_until` on the held staff; off with `staffs.newMoves`. Test: hold the staff, `/multiverse staffs show @s twilight`; self-test `staffs.moves`; screenshot scene `staffmoves` (stages 2507-2512).
+- Cost: one mesh of 1392 quads instead of the staff's, one extra component sync per cast. No new packets or entities. No new advancement or sounds.
