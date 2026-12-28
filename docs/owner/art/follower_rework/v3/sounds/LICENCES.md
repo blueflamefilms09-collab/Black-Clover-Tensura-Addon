@@ -157,3 +157,7 @@ No new recording. The 57 files use only recordings of the tables above. New by c
 ## Added for the 60 attacks of round 2 (`recipes_old2.py`, `ogg_old2/`)
 
 No new recording. The 60 files of Hollow Star, World-Tree Guardian and Eclipse Queen use only recordings of the tables above (CC0, and none of the two public domain raven clips), plus low tones, reverb and stretched pads made by calculation. The growl of the grudge seed, of the stag, of the dark corona and of the throne is the CC0 tiger, slowed down. Nothing comes from a game, no AI generator and no paid service was used, nothing was uploaded, nothing was downloaded.
+
+## Added for the 60 attacks of round 3 (`recipes_old3.py`, `ogg_old3/`)
+
+No new recording. The 60 files of Heavenpiercer, Primordial Dragon and Last Bulwark use only recordings of the tables above (all CC0; none of the two public domain raven clips). New by calculation in `recipes_old3.py`: the cry of the eagle (a falling call built from three overtones), the plucked bowstring and the war horn (both as in the earlier groups), plus low tones, reverb and stretched pads. The dragon's roars and the voice of the stone face are the CC0 tiger, slowed down; the torn shadow in Shadow Breaker is the CC0 wolf howl, slowed down. Nothing comes from a game, no AI generator and no paid service was used, nothing was uploaded, nothing was downloaded.

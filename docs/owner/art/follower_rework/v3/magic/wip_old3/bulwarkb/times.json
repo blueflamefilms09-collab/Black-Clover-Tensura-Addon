@@ -1,0 +1,56 @@
+{
+ "bulwark_barricade_line": {
+  "len": 58,
+  "hits": [
+   16
+  ]
+ },
+ "bulwark_guardians_vow": {
+  "len": 60,
+  "hits": [
+   20
+  ]
+ },
+ "bulwark_shatter_ground": {
+  "len": 46,
+  "hits": [
+   16
+  ]
+ },
+ "bulwark_siege_horn": {
+  "len": 52,
+  "hits": [
+   18
+  ]
+ },
+ "bulwark_gate_sigil": {
+  "len": 72,
+  "hits": [
+   22
+  ]
+ },
+ "bulwark_walls_challenge": {
+  "len": 74,
+  "hits": [
+   24
+  ]
+ },
+ "bulwark_tide_pushback": {
+  "len": 76,
+  "hits": [
+   26
+  ]
+ },
+ "bulwark_kneel_and_hold": {
+  "len": 76,
+  "hits": [
+   16
+  ]
+ },
+ "bulwark_shadow_breaker": {
+  "len": 70,
+  "hits": [
+   28
+  ]
+ }
+}
