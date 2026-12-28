@@ -1,5 +1,22 @@
 # Changelog
 
+## 7.67.0: safe, hard and cursed paths in the dungeon
+
+- **NEW:** at the stairs of a floor you choose how to go on. Veldanava's hall opens and shows them; Esc stays on the floor. The paths meet again at every boss floor.
+  - **Safe:** the next floor as before.
+  - **Hard:** an elite leads every squad, and each chest you open rolls once more for gear. Until the next boss floor is behind you, all healing is 25 % weaker.
+  - **Cursed** (1 floor in 4, 1 in 2 on Hell or Heaven): an elite leads every squad, and each chest rolls twice more and as a treasure chest. Until the next boss floor is behind you, you carry one curse, named before you choose: wounds do not close by themselves, magicules come back half as fast, or monsters notice you from further away.
+- **FIXED:** next to the add-on Tensura RPG System nobody could get a grimoire ("a server rule on unique skills says another player already holds it"). That add-on refuses every skill its own shop did not sell; the skills this mod gives (its own, and Tensura's from Veldanava or a dragon wish) now use its permit, whatever its shop mode is. Nobody else held the magic: the message only guessed, and now says what is known.
+- **FIXED:** a new player can no longer be refused a grimoire for having too few magicules, or too little soul energy (Tensura: Mysticism).
+- **NEW:** Veldanava also shows the difficulties: `/multiverse mode` opens his hall with Normal, Extra, Hell and Heaven, and it opens by itself five seconds after the fight when a boss has opened the next one. Closed ones wear a padlock and say why. The rules are the same as before.
+- **NEW:** two advancements, The Long Way Down and Signed in Blood.
+- **REPLACED:** Veldanava himself now waits in every relic vault's hall; Miren, Asta and Noelle no longer take turns with him. `hallGuests = true` in `labyrinth-mega-theme-server.toml` brings them back, and `/multiverse menu hall_miren`, `hall_asta`, `hall_noelle` still show them.
+- **SMALLER:** the pictures new in 7.66.0 are packed tighter (1.8 MB), every pixel the same.
+- **KEPT:** every monster, chest and number of the safe path. The old way: `noSkipping.paths = false` (no paths) or `noSkipping.pathHallScreen = false` (lines in chat and 15 seconds to choose) in `labyrinth-mega-depth-server.toml` (`pathWeakerHealing` and `pathWatchedRange` are there too).
+- **ADMIN:** `/multiverse mega path status|clear <player>`, `/multiverse mega path set <player> safe|hard|cursed [wounds|drained|watched]`; `/multiverse menu hall_paths` and `hall_modes` only show the halls. Difficulties in chat only: `modeLadder.hallScreen = false` in `mode-ladder-server.toml`.
+- **COST:** no new monsters, entities or packets; two small reads a second a player in the dungeon, and one line a second for a player standing on the stairs. The halls: one small packet per opening and per choice, about 2,300 squares a frame for the player who looks.
+- **NOT IN IT YET:** the extra puzzle of a hard path, relics from cursed chests.
+
 ## 7.66.0: living avatars, new Djinn weapons and armours, Cecile's own kit
 
 - **NEW:** avatars live by themselves like players. They have a mind, needs, a personality, a home, a job, potions, enchanting and trips to the Nether, and they can hold a grudge that ends in hunting their maker. Three advancements. Seven effects of their own.

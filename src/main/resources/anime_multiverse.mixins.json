@@ -13,7 +13,8 @@
     "NightmareCosmeticsMixin",
     "HeroWeaponEnchantableMixin",
     "ChunkMapEmptyMixin",
-    "GameRulesOldNamesMixin"
+    "GameRulesOldNamesMixin",
+    "SkillShopPermitMixin"
   ],
   "client": [
     "client.ComingSoonTextMixin",

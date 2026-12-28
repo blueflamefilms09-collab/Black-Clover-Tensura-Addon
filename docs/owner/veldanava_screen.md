@@ -12,6 +12,8 @@ Owner, 2026-12-26: the first pictures looked "too AI made", with no real artwork
 
 Film with sound: `docs/previews/veldanava_menu/veldanava_guests.mp4`.
 
+**7.67.0, on the owner's wish ("stick with it just being the dragon in the menu", 2026-12-27):** the dragon waits in every hall; setting `hallGuests` (default off) brings the guests back. Pictures only, waiting for the owner's yes: the hall for the dungeon paths (`dragon_paths_idea.jpg`) and for the difficulty (`dragon_difficulty_idea.jpg`), with relics of the mod as the options.
+
 **Owner's changes, 2026-12-26 (picked from choices):** a nobler, calmer dragon (mouth closed, small fangs, sharper head, clean eyes); more skills on harder difficulties; the strength comes from both the difficulty and how well you fought.
 
 **Rules.** After the kill the server draws the skills for each paid player from the list of that player's mode-ladder step and saves them, so closing the screen or logging in again shows the same ones. The player still takes one skill per pick.
@@ -31,3 +33,7 @@ All are plain Tensura skills, checked against Tensura's own files on 2026-12-26.
 | Hell | Gravity Domination, Ultraspeed Regeneration, Infinite Regeneration, Reaper |
 
 With the mode ladder switched off, everybody counts as Normal. The five names that do not exist in Tensura (Fear, Darkness Elemental, Magicule Poison, Instant Regeneration, Death Tornado) are never offered. The old list screen stays behind a setting.
+
+## The other halls (7.52.0, 7.67.0)
+
+Grimoires, relics, dungeon paths and difficulties use the same hall with the dragon (`hall/HallServer`, kinds in `hall/HallRules`). Look at them with `/multiverse menu hall_grimoires|hall_relics|hall_paths|hall_modes`; nothing is given there.
