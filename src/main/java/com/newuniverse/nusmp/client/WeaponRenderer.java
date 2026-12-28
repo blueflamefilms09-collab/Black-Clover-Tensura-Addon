@@ -209,6 +209,11 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
         // 1.62.0: a hero weapon in a curse form (its stack says look=curse) is drawn from its <id>_curse mesh and skins; without that mesh it keeps the base look
         if (stack.getItem() instanceof com.newuniverse.nusmp.heroweapon.HeroWeaponItem && "curse".equals(com.newuniverse.nusmp.heroweapon.HeroComponents.look(stack)) && mesh(id + "_curse") != null)
             return id + "_curse";
+        if (id.equals("black_sword_greed_staff")) {                                  // Twilight Healing: the demon arm while the server's mark lasts
+            Long until = stack.get(com.newuniverse.nusmp.greed.GreedComponents.MONSTER_UNTIL.get());
+            var level = Minecraft.getInstance().level;
+            if (until != null && level != null && level.getGameTime() < until && mesh(id + "_monster") != null) return id + "_monster";
+        }
         return GodMeleeBRender.meshFor(id);                                        // 1.102.0: the nine upgraded God melee weapons draw their up/<id> mesh while visual.upgrade is on (the old mesh is the fallback)
     }
 

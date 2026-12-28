@@ -294,6 +294,16 @@ public final class GreedForms {
         sound(p, SoundEvents.GENERIC_EXPLODE.value(), 1.0f, 1.2f);
     }
 
+    /** Ticks the black staff wears its demon arm after Twilight Healing is cast. */
+    private static final int MONSTER_TICKS = 60;
+
+    /** Marks the held black staff; each client draws black_sword_greed_staff_monster while the mark lasts. Looks only, off with staffs.newMoves. */
+    public static void monster(ServerPlayer p) {
+        ItemStack s = GreedService.held(p);
+        if (com.newuniverse.nusmp.staffs.StaffConfig.newMoves() && s.getItem() instanceof GreedItem g && g.form() == GreedRules.Form.STAFF)
+            s.set(GreedComponents.MONSTER_UNTIL.get(), p.serverLevel().getGameTime() + MONSTER_TICKS);
+    }
+
     private static void twilightHealing(ServerPlayer p, double power) {
         ServerLevel level = p.serverLevel();
         List<LivingEntity> near = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8.0), e -> e == p || e.isAlive() && p.isAlliedTo(e)));
@@ -306,6 +316,7 @@ public final class GreedForms {
         }
         GreedFx.send(level, VfxShape.GREED_FLAME, GreedFx.chest(p), GreedFx.chest(p), GreedFx.DUSK, 30, 8.0f);      // Twilight Healing: the ring of black flames (one packet, not one per ally)
         com.newuniverse.nusmp.staffs.StaffFx.aura(p, com.newuniverse.nusmp.staffs.StaffFx.Kind.TWILIGHT, 8f);                                   // the staff turns monstrous while it heals
+        monster(p);
         sound(p, SoundEvents.BEACON_POWER_SELECT, 1.0f, 1.2f);
     }
 

@@ -1,6 +1,6 @@
-"""The black staff while Twilight Healing is cast: three whole monster staffs to pick from (PREVIEW, nothing goes into the mod).
+"""The black staff while Twilight Healing is cast: three whole monster staffs to pick from (C is in the mod; A and B stay here).
 The book: the staff turns into something horrible. Butt to tip is new; the hand keeps its place; the white fire is left to the game effect.
-python -B tools/weaponkit/greed_monster.py <model dir> <sheet.jpg>"""
+python -B tools/weaponkit/greed_monster.py <model dir> <sheet.jpg | --install>"""
 import math, os, sys
 from staffs import *
 import all_run
@@ -115,9 +115,23 @@ def full(body, head):
 
 FORMS = (("A: the serpent mouth", full(serpent, maw)), ("B: the many eyes", full(trunk, brood)), ("C: the demon arm", full(spine, claw)))
 
+def install(out):
+    """C, the demon arm (owner's pick), written into the mod beside today's staff."""
+    import shutil
+    cur = os.path.join(V.A, "weapon_meshes", IID + ".txt")
+    all_run.mesh_of = lambda i: (cur, os.path.join(V.A, "textures/entity/weapon", IID)); all_run.RS[IID] = dict(FORMS)["C: the demon arm"]
+    all_run.build(IID, out)
+    lines = open(os.path.join(out, IID + ".txt")).read().split("\n")
+    lines[0] = "# made by tools/weaponkit/greed_monster.py --install"
+    lines.insert(3, next(l for l in open(cur).read().split("\n") if l.startswith("fpgrip ")))
+    open(os.path.join(V.A, "weapon_meshes", IID + "_monster.txt"), "w").write("\n".join(lines))
+    for n in ("", "_glow"): shutil.copy(os.path.join(out, IID + n + ".png"), os.path.join(V.A, "textures/entity/weapon", IID + "_monster" + n + ".png"))
+
+
 if __name__ == "__main__":
     from PIL import Image, ImageDraw, ImageFont
     out, dst = sys.argv[1:3]
+    if dst == "--install": install(out); sys.exit()
     now = (os.path.join(V.A, "weapon_meshes", IID + ".txt"), os.path.join(V.A, "textures/entity/weapon", IID))
     all_run.mesh_of = lambda i: now                                        # today's staff gives the length, place and grip
     cards = [("Today", V.load(now[0]), now[1])]
