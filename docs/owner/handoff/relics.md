@@ -161,6 +161,15 @@
 - Sources: Gae Bolg is made of a sea monster's bones and barbed (Irish myth, Wikipedia and luminarium.org; the Fate design was not looked up), Gungnir has runes on its point (norse-mythology.org, Wikipedia). The others follow the mod's own item texts and old looks.
 - First person: `FP` in port_all.py and new first-person scales in models/item, chosen so that every head is on a 16:9 screen (GripTableTest). ClientShot holds the twelve first; the ten hammers left its list (already seen).
 
+### PREVIEW, waiting for the owner's yes: 196 to 198, 200 to 207, 211 to 214
+- `tools/weaponkit/poles3.py` (python-built, not Blender); pictures `relics_hammers/poles3_new.jpg`, `poles3_in_hand.jpg`. At most 1381 quads. Not in the game. Left alone: 199, 208 (Black Clover), 209, 210 (Calamity and Belial scythes: 210 is Djinn; 209 the owner liked as the scythe sample).
+- Efreeti's Kusarigama has a separate-link chain with a hang rig (w.rig), add it to HANG when porting.
+
+### ASKED 2026-12-28: abilities (owner)
+- "the abilities do need to be of high quality for the weapons on the par with ... the newer skill designs" and "remake their abilities to actually match either the anime ... manga ... webtoon ... or D&D weapon or whatever they're from."
+- State: relic abilities are mostly shared templates (Wave71Acts.execute / volley / brand ...) drawn with FxRelic rings and bursts. The bar is the baked follower effects (tools/followers/bake_fx.py, FollowerFx).
+- Order: a table (weapon, source, moves, numbers) first; the owner's yes; then build behind a setting that keeps the old effects. Time Magic off limits.
+
 ### PAUSED 2026-12-27 (owner's word, passed on by the main chat)
 - Done: everything above marked as ported, up to the ten hammers and maces (server smoke green on 5c9737363).
 - Half done: 169 to 174 and 176 are previews waiting for the owner's yes; HangMath is written and tested but nothing calls it.
