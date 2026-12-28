@@ -71,8 +71,10 @@ final class DbWishesPlus {
             ResourceLocation id = ResourceLocation.tryParse(e.id());
             ManasRace race = id == null ? null : RaceAPI.getRaceRegistry().get(id);
             if (race == null) return no(set, "race_unknown");
+            String path = e.id().startsWith("anime_multiverse:") ? DbHooks.switchBranch.apply(p, e.id().substring("anime_multiverse:".length())) : null;      // a Saiyan's other branch ("the beast race")
+            if (path != null) return yes(set, "saiyan_path", path);
             if (DbHooks.earnedRace.test(e.id())) return no(set, "race_earned", e.name());
-            if ("anime_multiverse:saiyan".equals(e.id())) return DbWishes.saiyan(p, set);              // the Saiyan is only entered one way (its switch, its Humans-only rule)
+            if ("anime_multiverse:saiyan".equals(e.id())) return DbWishes.saiyan(p, set, text);        // the Saiyan is only entered one way (its switch, its Humans-only rule)
             boolean devilFlag = MultiverseProfile.race(p) == Race.DEVIL;
             var current = RaceAPI.getRaceFrom(p).getRace();
             if (current.isPresent() && current.get().getRaceId().equals(id) && !devilFlag) return no(set, "race_same", e.name());

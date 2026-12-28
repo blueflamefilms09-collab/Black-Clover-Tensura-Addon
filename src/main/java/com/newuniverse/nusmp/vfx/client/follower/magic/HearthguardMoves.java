@@ -334,7 +334,7 @@ final class HearthguardMoves {
         if (run > 0) {
             for (int i = 0, n = m.some(84, 36); i < n; i++) {                       // the fire of the hearth runs back round its edge, thickest over the top: they can still be seen behind it
                 float g = (i + 0.5f) / n, a = i % 4 == 0 ? -0.35f + (PI + 0.70f) * rnd(i, 51) : 0.45f + (PI - 0.90f) * g, f = frac(rnd(i, 3) + t * 0.095f), r = 1 + 0.10f * f, y = sin(a) > 0 ? 1.62f + sin(a) * 1.05f * r : 1.62f + sin(a) * 3.6f;
-                fire(m, i, f, DX + cos(a) * 0.92f * r * DS, Math.max(0.15f, y * DS + (y > 1.7f ? 0.22f + 0.95f * f : 0.35f * f * f)), DZ + 0.02f - (i % 4 == 0 ? 0.45f : 1.9f) * f * run, (0.42f + 0.28f * f) * (i % 4 == 0 ? 0.75f : 1), run);
+                fire(m, i, f, DX + cos(a) * 0.92f * r * DS, Math.max(0.15f, y * DS + (y > 1.7f ? 0.12f + 0.50f * f : 0.35f * f * f)), DZ + 0.02f - (i % 4 == 0 ? 0.45f : 1.9f) * f * run, (0.42f + 0.28f * f) * (i % 4 == 0 ? 0.75f : 1) * (y > 1.7f ? 0.78f : 1), run);
             }
             for (int s = -1; s <= 1; s += 2) blast(m, t + s, DX + s * 0.70f, 0.18f, DZ - 0.1f, 0.05f * s, 0, -1, 2.6f, 0.3f, 0.42f, 0.1f, 0.10f, m.some(14, 7), 1, 0, run);
             for (int i = 0, n = m.some(12, 6); i < n; i++) { float f = frac(t * 0.14f + rnd(i, 53)), x = DX + (rnd(i, 54) * 2 - 1) * 0.8f; m.streak(SPARK, true, x * (1 + 0.6f * f), 0.08f + 0.8f * f * (1 - f) * (1 + rnd(i, 55)), DZ - 2.4f * f, 0, 0.05f, 0.45f, 0.07f, alpha(ORANGE, 0), alpha(GOLD, run * (1 - f))); }

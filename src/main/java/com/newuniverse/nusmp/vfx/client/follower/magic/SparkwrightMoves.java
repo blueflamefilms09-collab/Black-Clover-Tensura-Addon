@@ -440,7 +440,7 @@ final class SparkwrightMoves {
         if (on > 0.01f) {
             for (int s = -1; s <= 1; s += 2) m.halo(s * P, HANG - 0.1f, CZ, 0.4f, 1.0f + 0.1f * sin(t + s), alpha(s < 0 ? SPARK_ : ROYAL, 0.75f * on));
             for (int k = 0; k < 11; k++) {                                          // its field: threads of light from pole to pole, wide ones that comb the ground and tight ones between the poles
-                float a = (k - 5) * 0.30f, deep = k % 2 == 0 ? 2.55f : 1.25f, wide = k % 2 == 0 ? 2.35f : 0.65f, run = smooth((t - 11 - 0.35f * Math.abs(k - 5)) / 5), pull = 1 - 0.10f * frac(t * 0.09f + k * 0.37f);
+                float a = (k - 5) * 0.30f, deep = k % 2 == 0 ? 2.55f : 1.25f, wide = k % 2 == 0 ? 2.35f : 0.65f, run = smooth((t - 11 - 0.35f * Math.abs(k - 5)) / 5), pull = (1 - 0.10f * frac(t * 0.09f + k * 0.37f)) * (1 - 0.92f * smooth((t - 30) / 5.5f));      // at the end the lines are drawn back into the poles
                 for (int c = 0; c < 2; c++) {
                     for (int i = 0; i <= 14; i++) { float f = i / 14f * run, b = sin(PI * f), x = -cos(PI * f) * (P + wide * b * pull), y = HANG - deep * b * cos(a) * pull, z = sin(a) * (deep + 0.9f) * b * pull; m.point(x, Math.max(0.07f, y + 0.05f * drift(f * 6 - t * 0.2f, k + 120)), CZ + z, (c == 0 ? 0.085f : 0.028f) * (0.4f + 0.6f * b), alpha(c == 1 ? WHITE : blend(SPARK_, blend(ROYAL, CYAN, 0.35f), f * 1.6f - 0.3f), on * (c == 0 ? 0.8f : 0.65f))); }
                     m.ribbon(RIBBON, true, 3, -t * 0.09f);

@@ -620,13 +620,13 @@
    "arm": 0.782,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.092
+   "float": 0.077
   },
   "tp_right": {
-   "arm": 0.798,
+   "arm": 0.782,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.091
+   "float": 0.077
   }
  },
  "legendary_shield__chimera_viper_shield": {
@@ -1569,16 +1569,16 @@
  },
  "vassal_mirror": {
   "tp_left": {
-   "arm": 0.259,
+   "arm": 0.257,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.023
+   "float": 0.029
   },
   "tp_right": {
-   "arm": 0.259,
+   "arm": 0.257,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.023
+   "float": 0.029
   }
  },
  "vassal_mirror__envious_glass": {

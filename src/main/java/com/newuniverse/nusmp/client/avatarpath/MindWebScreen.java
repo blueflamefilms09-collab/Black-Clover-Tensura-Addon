@@ -405,6 +405,12 @@ public final class MindWebScreen extends Screen {
         if (!v.getString("quest").isEmpty()) text(g, "Wish: " + v.getString("quest"), px + 8, line + 31, ACC, 0.55f);
     }
 
+    private static final String[] BASES = {"Cabin", "Longhouse", "Tower", "Keep", "Pavilion", "You pick"};
+    /** Choosing which base to ask for. */
+    private boolean basing;
+
+    /** For the picture tool. */
+    public void showBases() { basing = true; }
     private static final String[] NEEDS = {"Food", "Rest", "Fun", "Company"}, DRIVES = {"Bold", "Curious", "Diligent", "Greedy", "Social", "Gentle"};
     private static final int[] NEED_COLORS = {0xFFE09A4A, 0xFF6AA8F0, 0xFF9ADC6A, 0xFFE08AC0};
 
@@ -506,11 +512,23 @@ public final class MindWebScreen extends Screen {
         }
         if (tab == 1) {
             if (v == null) return;
-            text(g, "Order", px + 8, y + 16, DIM, 0.7f);
+            text(g, basing ? "Which base?" : "Order", px + 8, y + 16, DIM, 0.7f);
             String[] orders = {"follow", "hold", "guard", "retreat", "train", "work", "free"};
-            for (int k = 0; k < orders.length; k++) {
+            for (int k = 0; k < orders.length && !basing; k++) {
                 String o = orders[k];
                 button(g, px + 8 + (k % 3) * 45, y + 25 + (k / 3) * 16, 43, 14, o.equals("free") ? "Live free" : nice(o), v.getString("order").equalsIgnoreCase(o), mx, my, () -> ask("order", sel, o));
+            }
+            if (!basing && v.getBoolean("mayBase")) {
+                boolean going = v.contains("base"), now = v.getString("order").equalsIgnoreCase("base");
+                button(g, px + 53, y + 57, 88, 14, now ? "Building your base " + v.getInt("base") + "%" : going ? "Go on with my base" : "Build me a base", now, mx, my, () -> { if (going) ask("base", sel, "-1"); else basing = true; });
+            }
+            if (basing) for (int k = 0; k < BASES.length; k++) {
+                String word = k == BASES.length - 1 ? "-1" : String.valueOf(k);
+                button(g, px + 8 + (k % 3) * 45, y + 25 + (k / 3) * 16, 43, 14, BASES[k], false, mx, my, () -> { basing = false; ask("base", sel, word); });
+            }
+            if (basing) {
+                text(g, "Where you look, 21 x 18 blocks", px + 8, y + 61, DIM, 0.55f);
+                button(g, px + 98, y + 57, 43, 13, "Back", false, mx, my, () -> basing = false);
             }
             text(g, "Persona", px + 8, y + 75, DIM, 0.6f);
             String[] personas = {"calm", "proud", "fierce", "quiet"};

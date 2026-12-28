@@ -134,10 +134,10 @@ final class IronvineMoves {
 
     // ------------------------------------------------------------------ Iron Bloom
     /** Where the rose stands, and the way it looks: up and a little back to the one who made it. */
-    private static final float BX = 0, BY = 1.72f, BZ = 8.05f, NY = 0.90f, NZ = -0.436f;
+    private static final float BX = 0, BY = 2.45f, BZ = 8.05f, NY = 0.90f, NZ = -0.436f;
     /** Its five rings of petals from the heart outward: how many, how far each opens, how large, how far from the middle. */
     private static final int[] PETALS = {3, 4, 5, 5, 6};
-    private static final float[] OPEN = {0.10f, 0.34f, 0.64f, 0.93f, 1.20f}, SIZE = {1.20f, 1.32f, 1.50f, 1.55f, 1.78f}, FROM = {0.10f, 0.15f, 0.20f, 0.24f, 0.27f};
+    private static final float[] OPEN = {0.10f, 0.34f, 0.64f, 0.93f, 1.20f}, SIZE = {1.74f, 1.92f, 2.18f, 2.25f, 2.58f}, FROM = {0.145f, 0.22f, 0.29f, 0.35f, 0.39f};
 
     /** The thrust sends a bud of iron along a line of light; on the spot it opens petal by petal, red-hot at the rims, bursts its heat out as petals of light, cools to steel and comes apart; one leaf stays in the air a little longer. */
     private static void ironBloom(MagicMesh m, float t) {
@@ -146,7 +146,7 @@ final class IronvineMoves {
         thrustLine(m, t);
         m.hold(8);
         float gone = smooth((t - 47) / 12);
-        m.sigil(SIGN_IRONVINE, BX, 0.06f, 8, 0, 1, 0, 3.7f, 0.012f * t, 0.05f, clamp((t - 0.5f) / 11), gone, alpha(MINT, 0.95f), alpha(blend(PALE, GLOWING, 0.75f * span(t, 10, 20, 26, 40)), 0.95f));
+        m.sigil(SIGN_IRONVINE, BX, 0.06f, 8, 0, 1, 0, 4.4f, 0.012f * t, 0.05f, clamp((t - 0.5f) / 11), gone, alpha(MINT, 0.95f), alpha(blend(PALE, GLOWING, 0.75f * span(t, 10, 20, 26, 40)), 0.95f));
         if (t > 9) { stem(m, t); rose(m, t); }
         if (t > 21) heat(m, t);
         if (t > 45) lastLeaf(m, t);
@@ -212,19 +212,19 @@ final class IronvineMoves {
     private static void stem(MagicMesh m, float t) {
         float up = ease((t - 9) / 4.5f), end = smooth((t - 53) / 8), hot = 0.7f * smooth(up) * (1 - smooth((t - 16) / 12));
         if (end >= 1) return;
-        for (int q = 0; q <= 9; q++) { float f = q / 9f * up; link(stemX(f), stemY(f) - 0.05f, stemZ(f), (0.135f - 0.045f * f) * (q == 9 && up < 1 ? 0.3f : 1) * (1 - 0.7f * end)); }
+        for (int q = 0; q <= 9; q++) { float f = q / 9f * up; link(stemX(f), stemY(f) - 0.05f, stemZ(f), (0.20f - 0.065f * f) * (q == 9 && up < 1 ? 0.3f : 1) * (1 - 0.7f * end)); }
         vine(m, 6, hot, 1 - end * end);
         for (int s = 0; s < 2; s++) {                                           // two thinner shoots climb round it
-            for (int q = 0; q <= 14; q++) { float f = q / 14f * clamp(up * 1.1f - 0.1f) * 0.93f, a = f * 9 + s * 3.14f, r = 0.17f + 0.28f * (1 - f) * (1 - f); link(stemX(f) + cos(a) * r, stemY(f) - 0.04f, stemZ(f) + sin(a) * r, 0.045f * (1 - 0.5f * f) * (1 - 0.7f * end)); }
+            for (int q = 0; q <= 14; q++) { float f = q / 14f * clamp(up * 1.1f - 0.1f) * 0.93f, a = f * 9 + s * 3.14f, r = 0.25f + 0.36f * (1 - f) * (1 - f); link(stemX(f) + cos(a) * r, stemY(f) - 0.04f, stemZ(f) + sin(a) * r, 0.062f * (1 - 0.5f * f) * (1 - 0.7f * end)); }
             vine(m, 4, hot, 1 - end * end);
         }
         for (int i = 0; i < 5; i++) {
             float a = TAU * (i + 0.5f) / 5, ox = cos(a), q = sin(a), o = ease((t - 12 - 0.3f * i) / 7);
-            if (t > 11) lean(m, IronvineModels.LEAF, BX + ox * 0.10f, BY - NZ * q * 0.10f - 0.10f, BZ + NY * q * 0.10f + 0.04f, 0, NY, NZ, ox, -NZ * q, NY * q, mix(0.1f, 1.95f, o), 0.95f * mix(0.4f, 1, o), 0, Math.max(hot * 0.5f, end), end > 0 ? PALE : RED, end * end);
+            if (t > 11) lean(m, IronvineModels.LEAF, BX + ox * 0.10f, BY - NZ * q * 0.10f - 0.10f, BZ + NY * q * 0.10f + 0.04f, 0, NY, NZ, ox, -NZ * q, NY * q, mix(0.1f, 1.95f, o), 1.38f * mix(0.4f, 1, o), 0, Math.max(hot * 0.5f, end), end > 0 ? PALE : RED, end * end);
         }
         for (int i = 0; i < 4; i++) {
             float a = 0.6f + i * 1.7f, o = ease((t - 11 - i) / 6), ox = cos(a), oz = sin(a);
-            if (o > 0) lean(m, IronvineModels.LEAF, stemX(0) + ox * 0.15f, 0.04f, stemZ(0) + oz * 0.15f, 0, 1, 0, ox, 0, oz, mix(0.2f, 1.12f + 0.12f * (i % 2), o), (1.05f + 0.25f * (i % 2)) * o, 0, end, PALE, end * end);
+            if (o > 0) lean(m, IronvineModels.LEAF, stemX(0) + ox * 0.15f, 0.04f, stemZ(0) + oz * 0.15f, 0, 1, 0, ox, 0, oz, mix(0.2f, 1.12f + 0.12f * (i % 2), o), (1.50f + 0.35f * (i % 2)) * o, 0, end, PALE, end * end);
         }
     }
     private static float stemX(float f) { return BX + 0.34f * sin(3.1416f * f) * (1 - f) + 0.10f * (1 - f); }
@@ -237,7 +237,7 @@ final class IronvineMoves {
         if (e <= 0 || e >= 1) return;
         float f = (1 - e) * (1 - e), cy = BY + 0.55f, cz = BZ - 0.25f;
         m.halo(BX, cy + 0.4f, cz, 0.8f, 3.4f, alpha(EMBER, 0.55f * f * f)); m.light(BX, cy + 0.35f, cz, 0.9f, GLOWING, 0.8f * f * f);
-        m.wave(BX, 0.10f, 8, 0, 1, 0, 4.3f, clamp(e * 1.25f), EMBER); m.wave(BX, 0.14f, 8, 0, 1, 0, 3.6f, clamp(e * 1.25f - 0.12f), MINT);
+        m.wave(BX, 0.10f, 8, 0, 1, 0, 5.0f, clamp(e * 1.25f), EMBER); m.wave(BX, 0.14f, 8, 0, 1, 0, 3.6f, clamp(e * 1.25f - 0.12f), MINT);
         float fast = clamp(e * 2.4f), thin = (1 - fast) * (1 - fast);
         for (int i = 0, n = m.some(16, 9); i < n && thin > 0; i++) {              // needles of light, all ways at once
             float a = TAU * i / n + 0.3f * rnd(i, 9), up = 0.10f + 1.05f * rnd(i, 10), c = cos(up), ox = cos(a) * c, oy = sin(up), oz = sin(a) * c, r = 0.9f + 3.4f * ease(fast), l = 2.4f * (1 - 0.6f * fast);
@@ -246,7 +246,7 @@ for (int q = 0; q <= 3; q++) { float g = q / 3f, b = r - l * (1 - g); m.point(BX
         }
         float grown = ease(e * 2.8f), out = 1 - smooth((e - 0.25f) / 0.75f);
         for (int ring = 0; ring < 2; ring++) for (int i = 0; i < 7; i++) {         // a second rose, of light alone, opens out of the iron one: seven wide petals low, seven steep ones over them; it grows past it and thins out
-            float a = TAU * (i + 0.5f * ring) / 7 + 0.25f * e * (ring == 0 ? 1 : -1), ox = cos(a), oz = sin(a), up = (ring == 0 ? 0.75f : 1.20f) - 0.45f * grown, l = (ring == 0 ? 2.3f : 2.0f) * (0.35f + 0.65f * grown), r0 = (ring == 0 ? 0.45f : 0.20f) + (ring == 0 ? 1.7f : 1.1f) * grown * grown, y0 = cy - 0.15f + 0.9f * grown * grown, w = (ring == 0 ? 0.62f : 0.50f) * (0.4f + 0.6f * grown);
+            float a = TAU * (i + 0.5f * ring) / 7 + 0.25f * e * (ring == 0 ? 1 : -1), ox = cos(a), oz = sin(a), up = (ring == 0 ? 0.75f : 1.20f) - 0.45f * grown, l = (ring == 0 ? 2.9f : 2.6f) * (0.35f + 0.65f * grown), r0 = (ring == 0 ? 0.45f : 0.20f) + (ring == 0 ? 1.7f : 1.1f) * grown * grown, y0 = cy - 0.15f + 0.9f * grown * grown, w = (ring == 0 ? 0.85f : 0.70f) * (0.4f + 0.6f * grown);
             for (int k = 0; k < 2; k++) {
                 float x = r0, y = y0;
                 for (int q = 0; q <= 6; q++) {
@@ -367,7 +367,7 @@ for (int q = 0; q <= 3; q++) { float g = q / 3f, b = r - l * (1 - g); m.point(BX
             float f = ROW[row - 1] * CROSS, a = cane(0, i, f * (1 - 0.45f * open)), in = clamp((t - 7.4f - 1.6f * (3 - row) - 0.3f * i) / 3), r = wide(f, spring) * tight + 0.05f, c = cos(a), d = sin(a), pop = ease(in) + 0.25f * sin(3.1416f * in) * (1 - in);
             if (in <= 0 || end >= 1) continue;
             float flash = span(t, 11.2f, 12.2f, 12.5f, 17);
-            lean(m, IronvineModels.LEAF, c * r, tall(f, spring) - 0.9f * end * end, d * r, 0, 1, 0, c, 0, d, 0.30f + 0.35f * pop + 0.4f * spring, 0.58f * pop, 0, Math.max(0.75f * flash, end), PALE, end * end);
+            lean(m, IronvineModels.LEAF, c * r, tall(f, spring) - 0.9f * end * end, d * r, 0, 1, 0, c, 0, d, 0.30f + 0.35f * pop + 0.4f * spring, (d > 0.7f && row < 3 ? 0.30f : 0.58f) * pop, 0, Math.max(0.75f * flash, end), PALE, end * end);
             float glint = 1 - Math.abs(frac((t - 13) * 0.045f - i / (float) CANES - row * 0.1f) - 0.5f) * 14;                 // a glint goes round it while it stands
             if (flash > 0.02f || glint > 0) m.sprite(SPARK, true, c * (r + 0.12f), tall(f, spring) + 0.12f, d * (r + 0.12f), 0.22f * Math.max(flash, t > 13 && t < 34 ? glint * 0.8f : 0), 0.2f, alpha(WHITE, 0.95f));
         }

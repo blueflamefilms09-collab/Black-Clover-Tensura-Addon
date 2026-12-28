@@ -61,7 +61,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
 
     /** The bow of the archers who have their own; the others draw and loose like any of them. */
     private void bowSound(String card, String what) {
-        String bow = switch (card) { case "heavenpiercer" -> "bow_feather"; case "void_fletcher" -> "bow_void"; case "veil_empress" -> "bow_veil"; case "thornbow" -> "bow_briar"; case "mistwalker" -> "bow_rain"; default -> "bow"; };
+        String bow = switch (card) { case "heavenpiercer" -> "bow_feather"; case "void_fletcher" -> "bow_void"; case "veil_empress" -> "bow_veil"; case "thornbow" -> "bow_briar"; case "mistwalker" -> "bow_rain"; case "ravenshot" -> "bow_raven"; default -> "bow"; };
         if (level() instanceof net.minecraft.server.level.ServerLevel l) FollowerSounds.play(l, position(), bow + what, 0.6f);
     }
 

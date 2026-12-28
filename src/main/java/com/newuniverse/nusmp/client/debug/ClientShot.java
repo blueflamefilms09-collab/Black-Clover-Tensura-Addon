@@ -183,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "picker".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2100 : "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
+                stage = "picker".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2100 : "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "goals".equals(System.getenv("CLIENTSHOT_SCENE")) ? 2000 : "puzzles".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : "hchhfilm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 950 : "ofafilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "flow".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1300 : "trio".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1350 : "stands".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1320 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "blackcatfilm".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatfang".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstep".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatpounce".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatdomain".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatreflex".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatprowl".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatmark".equals(System.getenv("CLIENTSHOT_SCENE")) || "blackcatstorm".equals(System.getenv("CLIENTSHOT_SCENE")) ? 750 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "gacha".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1000 : "forge".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1100 : "veldanava".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1200 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS || DJINN_ARMS ? 600 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) || "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "party".equals(System.getenv("CLIENTSHOT_SCENE")) ? 810 : "dragonball".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1900 : 7;          // the follower scene alone: commit message token [shot-followers];
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -321,7 +321,7 @@ public final class ClientShot {
                 keepClear(mc);
                 mc.options.hideGui = true;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
-                relicIds = XBOWS || DJINN_ARMS ? List.of() : remadeItems(mc);
+                relicIds = XBOWS || DJINN_ARMS || SHIELDS ? List.of() : remadeItems(mc);
                 for (var it : net.minecraft.core.registries.BuiltInRegistries.ITEM) {                 // an item with a builtin/entity model and nobody to draw it is invisible in the hand
                     var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it);
                     if (id.getNamespace().equals("anime_multiverse") && mc.getItemRenderer().getItemModelShaper().getItemModel(it).isCustomRenderer()
@@ -364,10 +364,11 @@ public final class ClientShot {
             }
             case 604 -> { shot(mc, String.format(java.util.Locale.ROOT, XBOWS ? "relics_xbow_held%02d" : DJINN_ARMS ? "djinn_arms_held%02d" : "relics_held%02d", ++relicPage)); stage = 603; wait = 2; }
             case 605 -> {
-                if (relicPage >= RELIC_USED.length) { if (XBOWS || DJINN_ARMS) System.exit(0); stage = 611; wait = 10; break; }
+                if (relicPage >= RELIC_USED.length) { if (XBOWS || DJINN_ARMS || SHIELDS) System.exit(0); stage = 611; wait = 10; break; }
                 mc.options.keyUse.setDown(false);
                 p.stopUsingItem();
-                if (DJINN_ARMS) p.getInventory().setItem(p.getInventory().selected, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", RELIC_USED[relicPage]))));      // only on the client: the server takes a Djinn's weapon from a player who is not equipped
+                if (SHIELDS) p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", RELIC_USED[relicPage]))));      // client only, so no owner rule takes it away
+                else if (DJINN_ARMS) p.getInventory().setItem(p.getInventory().selected, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", RELIC_USED[relicPage]))));      // only on the client: the server takes a Djinn's weapon from a player who is not equipped
                 else relicRun(mc, p, "item replace entity @s weapon.mainhand with anime_multiverse:" + RELIC_USED[relicPage]);
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
                 mc.options.hideGui = false;                                                      // the hand is not drawn with the screen hidden
@@ -381,7 +382,7 @@ public final class ClientShot {
                 long at = mc.level.getGameTime() % 264;                                         // its first picture is taken while the glass turns over (240 ticks of sand, 24 to turn)
                 if (sand && (at < 249 || at > 253)) { wait = 1; break; }
                 mc.getToasts().clear(); mc.gui.getChat().clearMessages(false);
-                shot(mc, usedName() + "_1"); if (DJINN_ARMS) { relicPage++; stage = 605; wait = 2; break; } boolean use = !sand && (XBOWS || relicPage >= LEAPS) && (!XBOWS || !RELIC_USED[relicPage].endsWith(LOADED)); mc.options.keyUse.setDown(use); if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 607; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
+                shot(mc, usedName() + "_1"); if (DJINN_ARMS) { relicPage++; stage = 605; wait = 2; break; } boolean use = !sand && (XBOWS || relicPage >= LEAPS) && (!XBOWS || !RELIC_USED[relicPage].endsWith(LOADED)); mc.options.keyUse.setDown(use); if (SHIELDS) { mc.options.keyUse.setDown(true); p.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND); } else if (use && mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 607; wait = XBOWS ? 6 : 30; }      // the swift engraving loads three of the crossbows fast
             case 607 -> { shot(mc, usedName() + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 608; wait = 6; if (hangs()) { mc.options.fov().set(60); swings = 0; stage = 690; wait = 20; } }
             case 608 -> {
                 shot(mc, usedName() + "_3");
@@ -857,7 +858,7 @@ public final class ClientShot {
                 stage = 101;
                 wait = 60;
             }
-            case 101 -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = true; p.setXRot(8); stage = "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1600 : 102; wait = 20; }
+            case 101 -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = true; p.setXRot(8); stage = "avatarfx".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1600 : "avatarbase".equals(System.getenv("CLIENTSHOT_SCENE")) ? 1610 : 102; wait = 20; }
             case 1600 -> {                                                                   // the seven avatar effects from the side, then a free avatar at work (commit token [shot-avatarfx])
                 style(mc, p, 0, new int[]{9, 3, 0, 0, 0}, new int[]{4, 9, 0, 0, 0}, new int[]{16, 5, 0, 0, 0}, "HUMAN", "OGRE", "ELF");
                 fx = 0;
@@ -906,6 +907,43 @@ public final class ClientShot {
                 wait = 30;
             }
             case 1606 -> { shot(mc, "avatarlife_" + fxStep); stage = ++fxStep < 6 ? 1605 : 99; wait = 100; }
+            case 1610 -> {                                                                   // "Build me a base": the five homesteads, each asked for in other materials (commit token [shot-avatarbase])
+                fxStep = 0;
+                avatarScene(mc, p, sp -> {
+                    sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "gamemode creative @s");
+                    BASE_AT[0] = sp.position();
+                    askBase(sp, fx);
+                });
+                stage = 1611;
+                wait = fx == 0 ? 500 : 60;                                                    // the first one: 25 seconds of its own work
+            }
+            case 1611 -> {
+                avatarScene(mc, p, sp -> {
+                    if (fxStep > 0) for (int n = 0; n < (fxStep == 1 ? 2 : 8); n++) { bagAgain(sp, fx); sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "avatarpath admin hurry @s 1"); }
+                    say("avatar base " + fx + ": " + com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.lifeOf(SHOWN.get(0)));
+                    var home = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.homeOf(SHOWN.get(0));
+                    if (home == null) return;
+                    var d = net.minecraft.core.Direction.fromYRot(BASE_YAW[0]);
+                    var side = d.getClockWise();
+                    boolean low = fxStep == 3;                                                // the last one from the gate, at eye height
+                    double back = low ? 11 : 17, up = low ? 3 : 13, out = low ? 0 : 13;
+                    sp.getAbilities().flying = true;
+                    sp.onUpdateAbilities();
+                    sp.teleportTo(sp.serverLevel(), home.getX() + 0.5 - d.getStepX() * back + side.getStepX() * out, home.getY() + up, home.getZ() + 0.5 - d.getStepZ() * back + side.getStepZ() * out, d.toYRot() - (low ? 0 : 35), low ? 5 : 32);
+                });
+                stage = 1612;
+                wait = 110;
+            }
+            case 1612 -> {
+                shot(mc, "avatarbase_" + fx + "_" + fxStep);
+                fxStep = fx > 0 && fxStep == 0 ? 2 : fxStep + 1;                             // the first from bare ground on, the others when they stand
+                stage = fxStep <= 3 ? 1611 : ++fx < 5 ? 1610 : 1613;
+                wait = 20;
+            }
+            case 1613 -> { avatarScene(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack(), "avatarpath web")); stage = 1614; wait = 30; }
+            case 1614 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen web) web.showTab(1); stage = 1615; wait = 20; }
+            case 1615 -> { shot(mc, "avatarbase_menu_0"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen web) web.showBases(); stage = 1616; wait = 20; }
+            case 1616 -> { shot(mc, "avatarbase_menu_1"); mc.setScreen(null); stage = 99; wait = 10; }
             case 102 -> { shot(mc, "system_avatars_0_world"); redress(mc, p, "HARPY", "SLIME", "DWARF"); stage = 110; wait = 20; }
             case 110 -> { shot(mc, "system_avatars_8_world"); redress(mc, p, "BEASTFOLK", "DAEMON", "LIZARDMAN"); stage = 111; wait = 20; }
             case 111 -> { shot(mc, "system_avatars_9_world"); redress(mc, p, "GIANT", "WIGHT", "VAMPIRE"); stage = 112; wait = 20; }
@@ -1280,6 +1318,67 @@ public final class ClientShot {
         static void open(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "open", 0, ""); }
     }
 
+    private static final float[] BASE_YAW = {0};
+    private static final net.minecraft.world.phys.Vec3[] BASE_AT = {null};
+
+    /** The first avatar beside its maker on fresh ground, asked for a base. */
+    private static void askBase(net.minecraft.server.level.ServerPlayer sp, int kind) {
+        var cmd = sp.server.getCommands();
+        var src = sp.createCommandSourceStack().withPermission(4).withSuppressedOutput();
+        cmd.performPrefixedCommand(src, "time set 2000");
+        var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), SHOWN.get(0));
+        if (body == null) return;
+        body.setStatic(false);
+        body.setNoAi(false);
+        body.inventory.clearContent();
+        baseBag(sp, kind);
+        for (int tries = 0; tries < 12; tries++) {                                            // until the ground suits it
+            var at = net.minecraft.core.BlockPos.containing(BASE_AT[0].x + 40 * (tries + 1), 0, BASE_AT[0].z + 30 * (tries % 3));
+            sp.serverLevel().getChunk(at);
+            int y = sp.serverLevel().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ());
+            sp.teleportTo(sp.serverLevel(), at.getX() + 0.5, y, at.getZ() + 0.5, 0, 25);
+            body.teleportTo(at.getX() + 2.5, y, at.getZ() + 0.5);
+            BASE_YAW[0] = sp.getDirection().toYRot();
+            cmd.performPrefixedCommand(sp.createCommandSourceStack(), "avatarpath do base 1 " + kind);
+            if (com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.lifeOf(SHOWN.get(0)).contains("homestead")) { BASE_AT[0] = sp.position(); return; }
+        }
+        say("avatar base " + kind + ": no ground suits it");
+    }
+
+    /** A fresh bag before each two minutes: what is left of the last ones filled every slot, and the hoe and the coal found no room. */
+    private static void bagAgain(net.minecraft.server.level.ServerPlayer sp, int kind) {
+        var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), SHOWN.get(0));
+        if (body == null) return;
+        int free = 0;
+        for (int n = 0; n < body.inventory.getContainerSize(); n++) if (body.inventory.getItem(n).isEmpty()) free++;
+        say("avatar base " + kind + " bag: " + free + " of " + body.inventory.getContainerSize() + " slots free, hoe " + body.inventory.countItem(net.minecraft.world.item.Items.IRON_HOE) + ", seeds " + body.inventory.countItem(net.minecraft.world.item.Items.WHEAT_SEEDS)
+                + ", coal " + body.inventory.countItem(net.minecraft.world.item.Items.COAL));
+        body.inventory.clearContent();
+        baseBag(sp, kind);
+    }
+
+    private static void baseBag(net.minecraft.server.level.ServerPlayer sp, int kind) {
+        var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), SHOWN.get(0));
+        if (body == null) return;
+        var i = new Object() { void put(net.minecraft.world.level.ItemLike w, int n) { if (body.inventory.countItem(w.asItem()) < n) body.inventory.addItem(new net.minecraft.world.item.ItemStack(w, Math.min(64, n))); } };
+        net.minecraft.world.item.Item[][] all = {{net.minecraft.world.item.Items.OAK_LOG, net.minecraft.world.item.Items.COBBLESTONE, net.minecraft.world.item.Items.MOSSY_COBBLESTONE},
+                {net.minecraft.world.item.Items.SPRUCE_LOG, net.minecraft.world.item.Items.BRICKS, net.minecraft.world.item.Items.WHITE_TERRACOTTA}, {net.minecraft.world.item.Items.DARK_OAK_LOG, net.minecraft.world.item.Items.STONE_BRICKS, net.minecraft.world.item.Items.CALCITE},
+                {net.minecraft.world.item.Items.SPRUCE_LOG, net.minecraft.world.item.Items.STONE_BRICKS, net.minecraft.world.item.Items.CRACKED_STONE_BRICKS}, {net.minecraft.world.item.Items.CHERRY_LOG, net.minecraft.world.item.Items.DEEPSLATE_TILES, net.minecraft.world.item.Items.CALCITE}};
+        for (int n = 1; n <= 4; n++) for (int k = 0; k < 2; k++) if (body.inventory.countItem(all[kind][k]) < n * 64) i.put(all[kind][k], n * 64);
+        i.put(all[kind][2], 64);
+        if (kind > 0) i.put(all[kind][2], 128);
+        i.put(net.minecraft.world.item.Items.DIRT, 64);
+        i.put(net.minecraft.world.item.Items.GLASS, 24);
+        i.put(net.minecraft.world.item.Items.COAL, 16);
+        i.put(net.minecraft.world.item.Items.WHITE_WOOL, 6);
+        i.put(net.minecraft.world.item.Items.WATER_BUCKET, 1);
+        i.put(net.minecraft.world.item.Items.IRON_HOE, 1);
+        i.put(net.minecraft.world.item.Items.WHEAT, 9);
+        i.put(net.minecraft.world.item.Items.WHEAT_SEEDS, 48);
+        i.put(net.minecraft.world.item.Items.CARROT, 32);
+        i.put(net.minecraft.world.item.Items.BEETROOT_SEEDS, 32);
+    }
+
     private static void avatarScene(Minecraft mc, Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> run) {
         var server = mc.getSingleplayerServer();
         if (server != null) server.execute(() -> {
@@ -1422,11 +1521,12 @@ public final class ClientShot {
     /** The commit token [shot-djinnarms]: the same scene with the 36 Djinn weapons, five a picture in the hands of stands, then each in first person. */
     private static final boolean DJINN_ARMS = "djinnarms".equals(System.getenv("CLIENTSHOT_SCENE"));
     private static String[] djinnArms() { return java.util.Arrays.stream(com.newuniverse.nusmp.relics.djinn.Djinn.values()).map(d -> com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponRules.itemPath(d, false)).toArray(String[]::new); }
+    private static final boolean SHIELDS = "shields".equals(System.getenv("CLIENTSHOT_SCENE"));          // commit token [shot-shields]: each shield in the off hand, lowered, raised, third person
     private static final String LOADED = "[charged_projectiles=[{id:\"minecraft:arrow\"}]]";
 
-    private static String usedName() { return (XBOWS ? "relics_xbow_" : "relics_used_") + RELIC_USED[relicPage].split("\\[")[0] + (XBOWS && RELIC_USED[relicPage].endsWith(LOADED) ? "_loaded" : ""); }
+    private static String usedName() { return (SHIELDS ? "relics_shield_" : XBOWS ? "relics_xbow_" : "relics_used_") + RELIC_USED[relicPage].split("\\[")[0] + (XBOWS && RELIC_USED[relicPage].endsWith(LOADED) ? "_loaded" : ""); }
 
-    private static final String[] RELIC_HELD = DJINN_ARMS ? djinnArms() : XBOWS ? XBOW_IDS : new String[]{"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "zogratis_hourglass", "demon_destroyer_sword", "demon_dweller_sword", "licht_destroyer_sword", "licht_dweller_sword", "elsdocia", "spirit_of_zephyr", "spirit_of_boreas", "spirit_of_euros", "silver_eagles_galewing_bow", "magnas_soul_bat", "crimson_lions_flame_lance", "magic_emperors_black_halberd", "wizard_kings_vow", "apprentices_training_sword", "black_sword_greed", "legendary_sword", "vassal_claw", "vassal_gauntlet", "black_sword_greed_gauntlets", "vassal_book", "giant_jawblade", "noon_cleaver", "minotaur_kings_labrys", "hammer_of_thunderbolts", "mjolnir",
+    private static final String[] RELIC_HELD = SHIELDS ? new String[0] : DJINN_ARMS ? djinnArms() : XBOWS ? XBOW_IDS : new String[]{"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "zogratis_hourglass", "demon_destroyer_sword", "demon_dweller_sword", "licht_destroyer_sword", "licht_dweller_sword", "elsdocia", "spirit_of_zephyr", "spirit_of_boreas", "spirit_of_euros", "silver_eagles_galewing_bow", "magnas_soul_bat", "crimson_lions_flame_lance", "magic_emperors_black_halberd", "wizard_kings_vow", "apprentices_training_sword", "black_sword_greed", "legendary_sword", "vassal_claw", "vassal_gauntlet", "black_sword_greed_gauntlets", "vassal_book", "giant_jawblade", "noon_cleaver", "minotaur_kings_labrys", "hammer_of_thunderbolts", "mjolnir",
             "valkyrie_drill_lance", "leviathans_crown_trident", "staff_of_moonlight", "nekrathuls_pact_scythe", "efreetis_kusarigama", "thorn_princess_stiletto", "brooch_pin", "genin_academy_kunai", "ackerman_twin_blades", "requiem_stand_arrow",
             "vassal_whip", "rems_morning_star", "starlight_whip", "vassal_chain", "vassal_carriage", "beast_will_core", "core_ss_beast", "trophy_ban", "devil_contract", "windwheel_staff",
             "legendary_shield", "timekeepers_bulwark", "hylian_hero_shield", "aegis_of_the_abyss", "calamity_wave_aegis"};
@@ -1438,7 +1538,7 @@ public final class ClientShot {
 
     /** The first ones of RELIC_USED are only held: their powers would carry the player away. */
     private static final int LEAPS = 28;
-    private static final String[] RELIC_USED = DJINN_ARMS ? djinnArms() : XBOWS ? java.util.stream.Stream.of(XBOW_IDS).flatMap(i -> java.util.stream.Stream.of(i, i + LOADED)).toArray(String[]::new) : new String[]{"junglethorn_whip", "vassal_whip", "viper_whip", "anheteps_sunscourge", "brokenbond", "starlight_whip", "vassal_chain", "white_whip_of_welting", "stick_of_youth", "bone_lance", "deepwatch_harpoon", "direwolf_fang_spear", "elders_spear", "gae_bolg_heartseeker", "gungnir_the_unerring", "legendary_spear", "lizardman_scouts_spear", "rift_breaker", "valkarins_stormlance", "zephyrs_sigh", "rems_morning_star", "willbreaker", "aurora_tonic_tray", "axel_frontier_club", "club_of_rot", "demon_shovel", "lightworkers_scepter", "buster_sword", "vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "spirit_of_boreas", "spirit_of_euros", "demon_destroyer_sword", "elsdocia", "silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "needler[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "timekeepers_bulwark", "ea_sword_of_rupture", "zogratis_hourglass"};
+    private static final String[] RELIC_USED = SHIELDS ? new String[]{"aegis_of_the_abyss", "bastion_aegis", "black_sword_greed_shield", "calamity_wave_aegis", "celestial_support", "heros_shield", "hylian_hero_shield", "legendary_shield", "magebane_shield", "monolith_shield", "shishou_shield", "thunder_shield", "timekeepers_bulwark"} : DJINN_ARMS ? djinnArms() : XBOWS ? java.util.stream.Stream.of(XBOW_IDS).flatMap(i -> java.util.stream.Stream.of(i, i + LOADED)).toArray(String[]::new) : new String[]{"junglethorn_whip", "vassal_whip", "viper_whip", "anheteps_sunscourge", "brokenbond", "starlight_whip", "vassal_chain", "white_whip_of_welting", "stick_of_youth", "bone_lance", "deepwatch_harpoon", "direwolf_fang_spear", "elders_spear", "gae_bolg_heartseeker", "gungnir_the_unerring", "legendary_spear", "lizardman_scouts_spear", "rift_breaker", "valkarins_stormlance", "zephyrs_sigh", "rems_morning_star", "willbreaker", "aurora_tonic_tray", "axel_frontier_club", "club_of_rot", "demon_shovel", "lightworkers_scepter", "buster_sword", "vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "spirit_of_boreas", "spirit_of_euros", "demon_destroyer_sword", "elsdocia", "silver_eagles_galewing_bow", "starforged_aeon_bow", "legendary_bow", "dawnpiercer_crossbow[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "needler[charged_projectiles=[{id:\"minecraft:arrow\"}]]", "timekeepers_bulwark", "ea_sword_of_rupture", "zogratis_hourglass"};
 
     /** The remade ids that are items (some are only the mesh of a weapon form). */
     private static List<String> remadeItems(Minecraft mc) {

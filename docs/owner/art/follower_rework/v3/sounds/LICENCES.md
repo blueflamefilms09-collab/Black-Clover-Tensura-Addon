@@ -136,3 +136,16 @@ Notes from the authors' pages: `stones` (567249) is itself a mix of three CC0 so
 | hinge | Grinding Metal Gate #1 | DenisChardonnet | https://bigsoundbank.com/grinding-metal-gate-1-s0303.html | 0, 1.25 |
 | fuse | Sparkling Candle #1 | Joseph SARDIN | https://bigsoundbank.com/sparkling-candle-1-s1278.html | 21.4, 5 |
 | deep | Underwater | Joseph SARDIN & Axeline T. | https://bigsoundbank.com/underwater-s3430.html | 10, 6 |
+
+## Added for the seven SSR kits (`recipes_ssr7.py`, `ogg_ssr7/`)
+
+One new recording, cut into two clips. The 51 new files otherwise use the recordings of the two tables above. Plucked threads and bowstrings, the bees, the quill on parchment and the whistle are made by calculation in `recipes_ssr7.py`; the lion is the CC0 tiger of the first table, slowed down. Nothing comes from a game, no AI generator and no paid service was used, nothing was uploaded.
+
+Licence: **public domain** (template "PD US NPS", read on the file's page on 2026-12-28): a work of the U.S. National Park Service, made as part of official duties, "such work is in the public domain in the United States". This one is not a CC0 dedication; no credit is required, credit is given here. The page lists no restriction for other countries. Trimmed, high- and low-passed.
+
+| clip in src/ | title | author | page | piece used (start s, length s) |
+|---|---|---|---|---|
+| raven_a | Common Raven Grand Teton National Park | National Park Service | https://commons.wikimedia.org/wiki/File:Common_Raven_Grand_Teton_National_Park.ogg | 3.4, .8 |
+| raven_b | Common Raven Grand Teton National Park | National Park Service | https://commons.wikimedia.org/wiki/File:Common_Raven_Grand_Teton_National_Park.ogg | 4.5, .85 |
+
+Note for the next group: on 2026-12-28 freesound.org and bigsoundbank.com both ask automated tools (in robots.txt) not to fetch from them, so nothing was taken from there this time. New clips from there should be downloaded by a person.

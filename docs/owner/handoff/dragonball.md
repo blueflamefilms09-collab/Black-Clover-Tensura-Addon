@@ -166,3 +166,6 @@ NEW: `SaiyanSignatureSkill`, a Unique skill per step (7 reused Dragon Ball moves
 
 ## Slice 4d: monkey tails (owner)
 NEW: `SaiyanTail` (server) + `SaiyanTailClient` (Black Cat's chain and sway), one look per step from `tools/saiyan/gen_tail_parts.py`. Tail on saiyan, elite, super_saiyan_blood, primal_saiyan, primal_king, half_saiyan; other steps lose it (`tailSteps`). Hidden while a form draws its own tail. Script-written cubes (no Blender/Blockbench). Not seen in a game.
+
+## Slice 4e: the branch wish
+NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name ("become a divine saiyan", "ultra ego"); the old branch's moves, signatures and passives are forgotten, forms follow the new branch. `branchWish = false` turns it off. Test with the Dragon Ball admin commands and `/saiyan tree set`. Not seen in a game.

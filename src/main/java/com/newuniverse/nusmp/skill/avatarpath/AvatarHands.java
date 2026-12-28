@@ -113,17 +113,33 @@ final class AvatarHands {
         return true;
     }
 
+    /** Changes the ground without taking anything: hoes a field, treads a path. */
+    static boolean turn(CloneEntity c, ServerLevel level, ServerPlayer maker, BlockPos at, BlockState into, net.minecraft.sounds.SoundEvent sound) {
+        budget(level);
+        if (edits <= 0 || !mayTouch(level, maker, at) || EventHooks.onBlockPlace(maker, BlockSnapshot.create(level.dimension(), level, at), Direction.UP)) return false;
+        edits--;
+        level.setBlockAndUpdate(at, into);
+        level.playSound(null, at, sound, net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
+        c.swing(InteractionHand.MAIN_HAND);
+        return true;
+    }
+
     // ------------------------------------------------------------------ looking for things
     /** A search of the 3 x 3 chunks round a spot, a few sections at a time, nearest sections first. */
     static final class Search {
         private final List<long[]> todo = new ArrayList<>();
         private final Predicate<BlockState> what;
+        private final java.util.function.BiPredicate<ServerLevel, BlockPos> also;
         private final BlockPos from;
         final List<BlockPos> found = new ArrayList<>();
         private int next;
 
-        Search(BlockPos from, int up, int down, Predicate<BlockState> what) {
+        Search(BlockPos from, int up, int down, Predicate<BlockState> what) { this(from, up, down, what, (level, at) -> true); }
+
+        /** @param also asked only of blocks that fit already: what does not count must not fill the list (the posts of its own house hid the trees behind it) */
+        Search(BlockPos from, int up, int down, Predicate<BlockState> what, java.util.function.BiPredicate<ServerLevel, BlockPos> also) {
             this.what = what;
+            this.also = also;
             this.from = from;
             int cx = SectionPos.blockToSectionCoord(from.getX()), cz = SectionPos.blockToSectionCoord(from.getZ()), cy = SectionPos.blockToSectionCoord(from.getY());
             for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) for (int y = -down; y <= up; y++) todo.add(new long[]{cx + x, cy + y, cz + z, x * x + z * z + y * y});
@@ -144,7 +160,10 @@ final class AvatarHands {
                 sections--;
                 next++;
                 for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) for (int x = 0; x < 16; x++)
-                    if (what.test(section.getBlockState(x, y, z)) && found.size() < 256) found.add(new BlockPos((int) (at[0] << 4) + x, (int) (at[1] << 4) + y, (int) (at[2] << 4) + z));
+                    if (found.size() < 256 && what.test(section.getBlockState(x, y, z))) {
+                        BlockPos p = new BlockPos((int) (at[0] << 4) + x, (int) (at[1] << 4) + y, (int) (at[2] << 4) + z);
+                        if (also.test(level, p)) found.add(p);
+                    }
             }
             found.sort(java.util.Comparator.comparingDouble(from::distSqr));
             return true;

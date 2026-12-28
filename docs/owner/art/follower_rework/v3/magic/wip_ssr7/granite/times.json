@@ -1,0 +1,44 @@
+{
+ "granite_quarry_blow": {
+  "len": 36,
+  "hits": [
+   12
+  ]
+ },
+ "granite_runaway_millstone": {
+  "len": 44,
+  "hits": [
+   12
+  ]
+ },
+ "granite_keystone_drop": {
+  "len": 54,
+  "hits": [
+   20
+  ]
+ },
+ "granite_purple_vein": {
+  "len": 44,
+  "hits": [
+   13
+  ]
+ },
+ "granite_lions_greeting": {
+  "len": 50,
+  "hits": [
+   15
+  ]
+ },
+ "granite_the_old_road": {
+  "len": 32,
+  "hits": [
+   8
+  ]
+ },
+ "granite_lion_of_the_mountain": {
+  "len": 82,
+  "hits": [
+   30
+  ]
+ }
+}

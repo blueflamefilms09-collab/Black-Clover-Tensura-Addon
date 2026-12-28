@@ -37,6 +37,9 @@ public final class HubClient {
     static volatile HubNet.BoardSync board = new HubNet.BoardSync(0, List.of());
     static volatile HubNet.ShopSync shop = new HubNet.ShopSync(0, "coins", List.of());
     static volatile boolean trackerShown = true;
+
+    /** Where another window at the right edge can start without covering the quest tracker. */
+    public static int trackerBottom() { return QuestOverlay.bottom(); }
     /** The last dungeon map the server sent (the Multiverse Hub's Quests page can reopen it); forgotten at logout. */
     static volatile HubNet.MapSync lastMap;
 

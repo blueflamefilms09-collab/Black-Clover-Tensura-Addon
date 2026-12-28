@@ -1,0 +1,45 @@
+{
+ "fandance_opening_bow": {
+  "len": 32,
+  "hits": [
+   10
+  ]
+ },
+ "fandance_borrowed_fan": {
+  "len": 40,
+  "hits": [
+   10,
+   24
+  ]
+ },
+ "fandance_peacocks_eyes": {
+  "len": 44,
+  "hits": [
+   14
+  ]
+ },
+ "fandance_sash_draw": {
+  "len": 42,
+  "hits": [
+   13
+  ]
+ },
+ "fandance_behind_the_fan": {
+  "len": 46,
+  "hits": [
+   11
+  ]
+ },
+ "fandance_turn_on_one_foot": {
+  "len": 30,
+  "hits": [
+   7
+  ]
+ },
+ "fandance_nine_fan_waltz": {
+  "len": 78,
+  "hits": [
+   26
+  ]
+ }
+}

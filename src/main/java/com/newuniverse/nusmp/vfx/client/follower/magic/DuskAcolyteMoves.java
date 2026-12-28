@@ -216,7 +216,7 @@ final class DuskAcolyteMoves {
         m.sigil(SIGN_DUSK_ACOLYTE, HX, HY - 0.20f, HZ, 0, 1, 0, 0.78f, t * 0.05f, 0.10f, clamp(t / 8), clamp((t - 17) / 9), GOLD, PALE);
         m.light(HX, HY, HZ, 0.9f * span(t, 0, 5, 14, 24), AMBER, 0.6f);
         for (int i = -1, n = count(m, NEAR); i < n; i++) {
-            float late = i < 0 ? 0 : 0.8f * i, land = i < 0 ? 15 : 16 + 1.4f * i, grow = ease((t - 1.5f - late) / 5), gone = clamp((t - land - 9) / 11), size = (i < 0 ? 0.62f : 0.86f) * grow, sit = smooth((t - land + 2) / 4);
+            float late = i < 0 ? 0 : 0.8f * i, land = i < 0 ? 15 : 16 + 1.4f * i, grow = ease((t - 1.5f - late) / 5), gone = clamp((t - land - 9) / 11), size = (i < 0 ? 0.62f : 1.10f) * grow, sit = smooth((t - land + 2) / 4);
             if (grow <= 0) continue;
             way(m, i, t - 0.4f); float ax = mx, az = mz; way(m, i, t + 0.4f); float bx = mx, bz = mz; way(m, i, t);
             float x = mx, y = my, z = mz, dx = bx - ax, dz = bz - az, l = (float) Math.sqrt(dx * dx + dz * dz), hx = 0, hz = 1;
@@ -228,7 +228,7 @@ final class DuskAcolyteMoves {
             float warm = span(t, land + 5, land + 13, land + 20, 47);
             if (warm > 0) {                                                       // where the dust has sunk in they glow for a while
                 m.sprite(SOFT, true, fx, fy + 1.15f, fz, 0.95f, 0, alpha(AMBER, 0.40f * warm));
-                m.ring(0, 0.1f, alpha(GOLD, 0.4f * warm)); m.ring(0, 0.6f, alpha(AMBER, 0.3f * warm)); m.ring(0, 1.1f, alpha(AMBER, 0)); m.turned(SOFT, true, fx, fy + 0.05f, fz, 0, 1, 0, 12, 0, 0, 0.5f, 0.5f, 0, EVEN);
+                m.ring(0, 0.002f, alpha(GOLD, 0.4f * warm)); m.ring(0, 0.6f, alpha(AMBER, 0.3f * warm)); m.ring(0, 1.1f, alpha(AMBER, 0)); m.turned(SOFT, true, fx, fy + 0.05f, fz, 0, 1, 0, 12, 0, 0, 0.5f, 0.5f, 0, EVEN);
             }
             float hit = (t - land) / 9;
             if (hit > 0 && hit < 1) { ripple(m, x, y - 0.1f, z, 1.3f, hit, GOLD); m.sprite(SPARK, true, x, y, z, 1.3f * (1 - hit) * (1 - hit), 0, alpha(PALE, 1 - hit)); }
@@ -242,8 +242,10 @@ final class DuskAcolyteMoves {
     /** One moth of warm light: two painted wings that beat on their hinges, a furry body, light round it. {@code sit} 0 = it flies steeply, 1 = it lies flat and opens and closes its wings slowly. */
     private static void moth(MagicMesh m, float t, int i, float x, float y, float z, float hx, float hz, float size, float sit, float gone) {
         if (gone >= 1) return;
-        float el = mix(0.95f, 0.30f, sit), c = cos(el), s = sin(el), ux = hx * c, uy = s, uz = hz * c, nx = -hx * s, ny = c, nz = -hz * s, rx = uy * nz - uz * ny, ry = uz * nx - ux * nz, rz = ux * ny - uy * nx;
-        float beat = mix(0.25f + 0.95f * sin(t * 1.25f + i * 1.3f), 0.42f + 0.34f * sin(t * 0.32f + i), sit);
+        float ex = m.eye(0) - x, ez = m.eye(2) - z, el2 = Math.max(0.1f, (float) Math.sqrt(ex * ex + ez * ez)); hx = 0.54f * hx - 0.46f * ex / el2; hz = 0.54f * hz - 0.46f * ez / el2;       // it turns its back a little to who looks on: edge-on it was a bird
+        float hl = (float) Math.sqrt(hx * hx + hz * hz); hx /= hl; hz /= hl;
+        float el = mix(1.12f, 0.80f, sit), c = cos(el), s = sin(el), ux = hx * c, uy = s, uz = hz * c, nx = -hx * s, ny = c, nz = -hz * s, rx = uy * nz - uz * ny, ry = uz * nx - ux * nz, rz = ux * ny - uy * nx;
+        float beat = mix(0.22f + 0.62f * sin(t * 1.25f + i * 1.3f), 0.20f + 0.26f * sin(t * 0.32f + i), sit);
         m.halo(x, y, z, 0.35f, 1.7f * size, alpha(AMBER, 0.42f * (1 - gone))); m.sprite(SOFT, true, x, y, z, 0.6f * size, 0, alpha(GOLD, 0.35f * (1 - gone)));
         for (int k = -1; k <= 1; k += 2) {
             float a = cos(beat) * k, b = sin(beat);
