@@ -22,7 +22,7 @@ final class HallShots {
     private static final String[] DOORS = {"hall_miren", "hall_asta", "hall_noelle", "hall_grimoires", "hall_relics", "hall_paths", "hall_modes", "hall_modes"};
     private static int guests(Minecraft mc, Player p, int s) {
         int d = s / 5; if (d >= DOORS.length) { ClientShot.say("hall: closed after the test gift: " + !(mc.screen instanceof HallScreen)); return 0; }
-        if (s % 5 == 0) { mc.setScreen(null); run(mc, p, N + "clearpicks @s", "multiverse menu " + DOORS[d]); return 64; }
+        if (s % 5 == 0) { ClientShot.closeScreen(mc); run(mc, p, N + "clearpicks @s", "multiverse menu " + DOORS[d]); return 64; }
         if (!(mc.screen instanceof HallScreen m)) { ClientShot.say("hall: " + DOORS[d] + " is not open"); return 0; }
         String name = "hall_1" + d + "_" + DOORS[d].substring(5);
         switch (s % 5) {

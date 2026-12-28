@@ -233,3 +233,26 @@
 - Game pictures 2026-12-28 (docs/previews/ingame/relics/relics_staff_*): all 13 draw. Open: first person cuts most heads off at the right edge (sceptre skull not visible); Staff of the Magi icon is still the old purple sprite. Asked the owner.
 - 2026-12-28 (owner: "Fix view and icon"): 12 staffs got an fpgrip (first_person_fit.py; 4 of them drawn at 0.56), Staff of the Magi got a winged 16x16 icon (tools/weaponkit/magi_icon.py); the old icon is kept as docs/owner/art/relics_hammers/magi_icon_old.png (Classic Looks cannot swap icons). Known tool problem, not fixed: a second port_all run on a ported item resizes it (all_run.mesh_of does not see src/classic).
 - 2026-12-28: checked in game (run for d75368a2b): all staff tops on screen in first person, sizes as ported, new Magi icon.
+
+## Staff abilities (built from staff_abilities_table.md, owner chose "Build it with Aladdin")
+
+- **New:** package `staffs/` (moves, rules, config, effects, admin command, self-test `staffs.moves`), effect shape `STAFF_MOVE` + `vfx/client/layer/StaffLayer`, 16 synthesised sounds (`tools/gen_staff_sounds.py`), blocky 3D skulls, ghost cat and fire palms (`SolidParts`), advancements `bosses/soul_thrown`, `bosses/grave_call`, `relics/magi_staff`, `StaffRulesTest`, screenshot scene `[shot-staffmoves]`.
+- **Replaced (while the switch is on):** Staff of the Magi's Retributive Strike / Spell Turning / Arcane Tempest by Har-Har Rasas / Borg / Har-Har Infigar (same keys, damage, cooldown, cost, uses; the strike's weakness is now 4 s of fire). The sparks of the birch wand and oak staff are drawn anew.
+- **Kept:** every other move and number. Paradox, Catstaff, Apprentice and the Greed staff keep their old effects and get the new shape on top. Stormcaller untouched.
+- **Setting:** `anime_multiverse/staffs-server.toml`, `newMoves` (true). false = old behaviour; the Magi card and move names stay Aladdin's.
+- **Admin:** `/multiverse staffs reset <player>`, `souls <player> <0-5>`, `cast <player> <move>` (free), `show <effect>`.
+- **Worst case:** 16 spectre calls (one 8-block scan each per 2 s, 3 hits), 32 embers in flight, one packet per effect (Rasas and Infigar at most 8), under 100 quads an effect (the Borg shield, 85, is the worst).
+- **Edges:** shared files only appended or one-line hooks (RelicEngine runs `StaffActs.body`); `Fx.foesNear` added; `Wave71Acts` made public.
+- **Not done:** the advancement generator is out of step with the saved files on this branch (running it would delete 13), so only the three new files were written. Its vanilla icon list also lacks nine icons.
+
+### Seen in the real client (scene `[shot-staffmoves]`, side camera)
+
+- All 26 effects and the 6 new moves cast on husks were photographed; husk health dropped on every cast.
+- Fixed after looking: Infigar's box hands (read as boards) are now flame; `soul_skull` is on the flat-props list, so skulls are blocky 3D.
+- Still weak: Greed staff (only an aura of teeth; the staff model does not change, although the table said it would), the ghost cat is plain, soul / cat-speak / school motes are small.
+- Not checked: the caster's own eyes, bright daylight, 7 of the 8 school looks, sound, movement, two players.
+
+### Merged with the main line (owner said yes to the hand-in)
+
+- `claude/new-session-hn036o` merged in. `STAFF_MOVE` is appended after `CAT_SWORD_BOND`; the staff screenshot scene now uses stages 2500-2506 (the picker scene has 2100).
+- All tests passed on the merged tree before this commit.

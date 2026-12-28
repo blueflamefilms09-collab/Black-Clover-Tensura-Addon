@@ -66,11 +66,13 @@ final class Wave30Paradox {
             n++;
         }
         FxRelic.ring(p.serverLevel(), p.position(), 10, 0xB070FF);
+        com.newuniverse.nusmp.staffs.StaffFx.aura(p, com.newuniverse.nusmp.staffs.StaffFx.Kind.PARADOX_SLOW, 10f);
         Wave30Kit.say(p, n == 0 ? "Time thickens round you, but no foe is near." : "Time thickens round " + n + (n == 1 ? " foe." : " foes."));
     }
 
     private static void hold(ServerPlayer p, LivingEntity t, boolean personOnly) {
         int ticks = BalanceLaw.controlTicks(t, Wave30Tune.PARADOX_HOLD_TICKS);
+        com.newuniverse.nusmp.staffs.StaffFx.on(t, com.newuniverse.nusmp.staffs.StaffFx.Kind.PARADOX_LOCK);
         Fx.addEffect(t, "minecraft:slowness", ticks, 6);
         Fx.addEffect(t, "minecraft:weakness", ticks, 1);
         Fx.addEffect(t, "minecraft:glowing", ticks, 0);
@@ -111,6 +113,7 @@ final class Wave30Paradox {
         Fx.addEffect(p, "minecraft:speed", Wave30Tune.PARADOX_HASTE_TICKS, 1);
         Fx.addEffect(p, "minecraft:haste", Wave30Tune.PARADOX_HASTE_TICKS, 1);
         com.newuniverse.nusmp.particle.fx.Fx.aura(p.serverLevel(), FxThemes.RELIC_WAVE_30, p, FxTone.LIGHT);
+        com.newuniverse.nusmp.staffs.StaffFx.aura(p, com.newuniverse.nusmp.staffs.StaffFx.Kind.PARADOX_SPEED, 1.5f);
         Wave30Kit.say(p, "Time runs quick for you.");
     }
 
@@ -128,6 +131,7 @@ final class Wave30Paradox {
         Fx.addEffect(p, "minecraft:speed", Wave30Tune.PARADOX_STOP_TICKS, 2);
         Fx.addEffect(p, "minecraft:haste", Wave30Tune.PARADOX_STOP_TICKS, 2);
         FxRelic.ring(p.serverLevel(), p.position(), 16, 0xD8C8FF);
+        com.newuniverse.nusmp.staffs.StaffFx.aura(p, com.newuniverse.nusmp.staffs.StaffFx.Kind.PARADOX_STOP, 16f);
         Wave30Kit.shout(p, "TIME STOPS: " + n + (n == 1 ? " foe is" : " foes are") + " held in the moment.", net.minecraft.ChatFormatting.LIGHT_PURPLE);
         forced(p);
     }
@@ -144,6 +148,7 @@ final class Wave30Paradox {
             n++;
         }
         FxRelic.ring(p.serverLevel(), p.position(), Wave30Tune.PARADOX_RADIUS, 0xB070FF);
+        com.newuniverse.nusmp.staffs.StaffFx.aura(p, com.newuniverse.nusmp.staffs.StaffFx.Kind.PARADOX_FORK, (float) Wave30Tune.PARADOX_RADIUS);
         Wave30Kit.say(p, "The timeline forks: " + n + (n == 1 ? " foe" : " foes") + " lose the thread.");
     }
 
@@ -157,6 +162,7 @@ final class Wave30Paradox {
         }
         if (!spend(c, Wave30Tune.PARADOX_CLOCK)) return;
         off.setDamageValue(0);
+        com.newuniverse.nusmp.staffs.StaffFx.aura(p, com.newuniverse.nusmp.staffs.StaffFx.Kind.PARADOX_CLOCK, 1.2f);
         com.newuniverse.nusmp.particle.fx.Fx.burst(p.serverLevel(), FxThemes.RELIC_WAVE_30, p.position().add(0, 1, 0), FxTone.LIGHT, 12, 0.5);
         Wave30Kit.say(p, "The clock turns back: your " + off.getHoverName().getString() + " is as new.");
     }
@@ -184,6 +190,7 @@ final class Wave30Paradox {
             changed++;
         }
         FxRelic.ring(level, p.position(), r, 0xFFC8FF);
+        com.newuniverse.nusmp.staffs.StaffFx.aura(p, com.newuniverse.nusmp.staffs.StaffFx.Kind.PARADOX_MISSING, (float) r);
         Wave30Kit.say(p, "Time slips for " + changed + (changed == 1 ? " creature" : " creatures") + " near you: some grow old, some young, for twenty seconds.");
         forced(p);
     }

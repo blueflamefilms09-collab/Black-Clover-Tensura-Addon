@@ -11924,5 +11924,21 @@
   "follower.totality_coronal_throne": {"subtitle": "subtitles.anime_multiverse.follower.totality_coronal_throne", "sounds": [{"name": "anime_multiverse:follower/totality_coronal_throne"}]},
   "follower.totality_diamond_ring": {"subtitle": "subtitles.anime_multiverse.follower.totality_diamond_ring", "sounds": [{"name": "anime_multiverse:follower/totality_diamond_ring"}]},
   "follower.totality_day_given_back": {"subtitle": "subtitles.anime_multiverse.follower.totality_day_given_back", "sounds": [{"name": "anime_multiverse:follower/totality_day_given_back"}]},
-  "follower.totality_two_skies_collide": {"subtitle": "subtitles.anime_multiverse.follower.totality_two_skies_collide", "sounds": [{"name": "anime_multiverse:follower/totality_two_skies_collide"}]}
+  "follower.totality_two_skies_collide": {"subtitle": "subtitles.anime_multiverse.follower.totality_two_skies_collide", "sounds": [{"name": "anime_multiverse:follower/totality_two_skies_collide"}]},
+  "staff.petal": { "subtitle": "subtitles.anime_multiverse.staff.petal", "sounds": [ { "name": "anime_multiverse:staff/petal" } ] },
+  "staff.crack": { "subtitle": "subtitles.anime_multiverse.staff.crack", "sounds": [ { "name": "anime_multiverse:staff/crack" } ] },
+  "staff.wisp": { "subtitle": "subtitles.anime_multiverse.staff.wisp", "sounds": [ { "name": "anime_multiverse:staff/wisp" } ] },
+  "staff.ash": { "subtitle": "subtitles.anime_multiverse.staff.ash", "sounds": [ { "name": "anime_multiverse:staff/ash" } ] },
+  "staff.orb": { "subtitle": "subtitles.anime_multiverse.staff.orb", "sounds": [ { "name": "anime_multiverse:staff/orb" } ] },
+  "staff.burst": { "subtitle": "subtitles.anime_multiverse.staff.burst", "sounds": [ { "name": "anime_multiverse:staff/burst" } ] },
+  "staff.spectre": { "subtitle": "subtitles.anime_multiverse.staff.spectre", "sounds": [ { "name": "anime_multiverse:staff/spectre" } ] },
+  "staff.chill": { "subtitle": "subtitles.anime_multiverse.staff.chill", "sounds": [ { "name": "anime_multiverse:staff/chill" } ] },
+  "staff.soul": { "subtitle": "subtitles.anime_multiverse.staff.soul", "sounds": [ { "name": "anime_multiverse:staff/soul" } ] },
+  "staff.throw": { "subtitle": "subtitles.anime_multiverse.staff.throw", "sounds": [ { "name": "anime_multiverse:staff/throw" } ] },
+  "staff.heat": { "subtitle": "subtitles.anime_multiverse.staff.heat", "sounds": [ { "name": "anime_multiverse:staff/heat" } ] },
+  "staff.borg": { "subtitle": "subtitles.anime_multiverse.staff.borg", "sounds": [ { "name": "anime_multiverse:staff/borg" } ] },
+  "staff.palm": { "subtitle": "subtitles.anime_multiverse.staff.palm", "sounds": [ { "name": "anime_multiverse:staff/palm" } ] },
+  "staff.school": { "subtitle": "subtitles.anime_multiverse.staff.school", "sounds": [ { "name": "anime_multiverse:staff/school" } ] },
+  "staff.time": { "subtitle": "subtitles.anime_multiverse.staff.time", "sounds": [ { "name": "anime_multiverse:staff/time" } ] },
+  "staff.dread": { "subtitle": "subtitles.anime_multiverse.staff.dread", "sounds": [ { "name": "anime_multiverse:staff/dread" } ] }
 }

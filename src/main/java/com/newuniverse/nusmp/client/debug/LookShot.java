@@ -129,7 +129,7 @@ final class LookShot {
             case 2 -> { ClientShot.shot(mc, "icons_new_2"); setting.set(false); return 40; }
             case 3 -> { ClientShot.shot(mc, "icons_old"); setting.set(true); return 40; }
             case 4 -> { ClientShot.shot(mc, "icons_new_again"); return 1; }
-            default -> { mc.setScreen(null); return 10; }
+            default -> { ClientShot.closeScreen(mc); return 10; }
         }
     }
 
@@ -172,7 +172,7 @@ final class LookShot {
         } else if (at - held.size() < keys) {
             int k = at - held.size();
             if (!shown) {
-                mc.setScreen(null);
+                ClientShot.closeScreen(mc);
                 mc.options.hideGui = false;
                 mc.gui.getChat().clearMessages(false);
                 server(mc, sp -> {

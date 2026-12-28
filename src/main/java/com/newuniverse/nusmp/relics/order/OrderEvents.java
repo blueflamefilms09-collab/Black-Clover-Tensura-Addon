@@ -59,6 +59,7 @@ public final class OrderEvents {
         bus.addListener(OrderEvents::onEquipmentChange);
         bus.addListener(OrderEvents::onLogin);
         bus.addListener(OrderEvents::onLogout);
+        OrderSyncSelfTests.register();                                                    // the self-test relic.order.worn_sync
     }
 
     // ================================================================ the server

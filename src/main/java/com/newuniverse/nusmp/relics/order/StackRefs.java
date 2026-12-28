@@ -1,9 +1,12 @@
 package com.newuniverse.nusmp.relics.order;
 
+import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -23,6 +26,26 @@ final class StackRefs {
             @Override public void set(ItemStack s) { if (i < c.getContainerSize()) c.setItem(i, s); }
 
             @Override public void changed() { c.setChanged(); }
+        };
+    }
+
+    /**
+     * A slot of a player's own inventory (main, armour, off hand). While another menu or the creative screen is open the game does not sync these, or its slot packet is ignored by the client, so a
+     * change is written straight into the client's inventory, and noted as known to the client.
+     */
+    static StackRef inventory(ServerPlayer p, int i) {
+        Inventory inv = p.getInventory();
+        return new StackRef() {
+            @Override public ItemStack get() { return inv.getItem(i); }
+
+            @Override public void set(ItemStack s) { inv.setItem(i, s); }
+
+            @Override
+            public void changed() {
+                inv.setChanged();
+                p.connection.send(new ClientboundContainerSetSlotPacket(ClientboundContainerSetSlotPacket.PLAYER_INVENTORY, 0, i, inv.getItem(i)));
+                p.inventoryMenu.findSlot(inv, i).ifPresent(m -> p.inventoryMenu.setRemoteSlot(m, inv.getItem(i)));
+            }
         };
     }
 

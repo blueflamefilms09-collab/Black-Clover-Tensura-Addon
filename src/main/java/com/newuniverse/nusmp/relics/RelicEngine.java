@@ -436,7 +436,7 @@ public final class RelicEngine {
         p.displayClientMessage(Component.literal(act.displayName()).withStyle(def.grade().colour()), true);
         double previousPower = ActPower.begin(Tiers.multiplier(stack, def, TierRules.Stat.ACT_POWER) * RelicPowerEvents.actFactor(stack, p));      // 1.29.0: Fx damage inside this act is scaled by the tier
         try {
-            act.body().run(new ActCtx(p, stack, def, sneaking, chargeTicks));
+            com.newuniverse.nusmp.staffs.StaffActs.body(def, act).run(new ActCtx(p, stack, def, sneaking, chargeTicks));
             com.newuniverse.nusmp.relics.upgrade.UpgradeSignatures.afterAct(p, def, act);               // 1.102.0: the signature effect of an upgraded weapon's act
             com.newuniverse.nusmp.relics.upgrade.UpgradeActFx.after(p, def, act);          // 1.102.0: the act's own visual of an upgraded God relic (visual only)
         } catch (RuntimeException | LinkageError failed) {

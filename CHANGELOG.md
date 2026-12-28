@@ -1,10 +1,32 @@
 # Changelog
 
-## Next release (in the tree, not built yet)
+## 7.84.0: the staffs have moves of their own
+
+### Relics
+- **NEW:** moves for five staffs that had none. Wisp Staff: Wisp Light. Cantor's Cinderstaff: Ash Hymn. Emberwake Staff: Ember Wake. Staff of the Dark Master: Spectre Call, sneaking: Grave Chill. Hollow Sovereign's Sceptre: Soul Harvest (kills store up to 5 souls, use throws one).
+- **REPLACED:** the Staff of the Magi fights like Aladdin: Har-Har Rasas, Borg and Har-Har Infigar take the place of Retributive Strike, Spell Turning and Arcane Tempest, with the same keys, damage, cooldown, cost and uses. The strike sets foes on fire for 4 s and no longer weakens them. The sparks of the birch wand and the oak staff are drawn anew.
+- **NEW:** effects for the moves of the Staff of the Apprentice, Paradox, Catstaff and the Greed staff on top of their old ones, 16 sounds made by us, three advancements.
+- **KEPT:** every other staff move and number. `newMoves` in `anime_multiverse/staffs-server.toml` off brings the old behaviour back.
+- Admins: `/multiverse staffs reset <player>`, `souls <player> <0-5>`, `cast <player> <move>`, `show <effect>`.
+- Cost: at most 16 spectre calls and 32 embers on the whole server, one packet for an effect (Rasas and Infigar at most 8), under 100 quads an effect.
+
+## 7.83.0: six painted legends, a lost Saiyan tail is gone for everyone
 
 ### Grimoires
 - **REPLACED (look only):** six Painting Magic spells are painted as creatures of legend: Souterrain Groundswell, Sirene's Game, Four-Headed Lindworm, Phantom Dragon Vouivre's Shout, Souterrain Giant and Twilight of Valhalla. In God's Game the cloud god's face can be seen now. Damage, cooldowns and timing are the same.
 - **KEPT:** the older looks, with `visual.flowingMagic` off.
+
+### Dragon Ball
+- **FIXED:** a Saiyan who lost their tail while another player was far away still had it on that player's screen.
+
+## 7.82.1: a relic the Order takes off you is gone on your own screen too
+
+### Relics
+- **FIXED:** when the God of Order took a second copy you were wearing while a chest, another menu or the creative inventory was open, your own game went on showing it (after the creative inventory even once it was closed). It now disappears at once.
+- Cost: one small packet to that player for each stack the Order takes or marks; nothing per tick. New self-test `relic.order.worn_sync`.
+
+### Tools
+- **FIXED:** the in-game recorder closes menus instead of only hiding them, so its pictures and clips no longer show old armour or items. Debug tool only; nothing changes for players.
 
 ## 7.82.0: the armours of 46 followers, new dark Djinn weapons and icons, sword bond sounds
 

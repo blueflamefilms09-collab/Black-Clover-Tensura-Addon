@@ -185,7 +185,7 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 - FIXED: a Saiyan can say "make me a primal king" without the word "saiyan"; a refused Saiyan is told which paths can be named (or to reach a branch first), not that only Humans get the blood.
 - NEW: scene `[shot-dragonball] [db-wish]` logs PASS or FAIL per wish. By hand: `/multiverse dragonballs unlock super`, `/saiyan tree set <player> primal_king`, summon, then speak (or `/multiverse dragonballs say <player> <words>`).
 - Cost: a text check per spoken wish; no packet, entity or tick work.
-- Not tested: multiplayer, voice. (Earth's Shenron and survival: slice 7.)
+- Not tested: voice. (Earth's Shenron and survival: slice 7; multiplayer: slice 8.)
 
 ## Slice 7: Earth's Shenron, and what his test found
 - TESTED (survival, typed in the chat): two refusals and three branch changes with his three wishes; race, exact skills and tail right. Picture: `docs/previews/ingame/saiyan_branch_wish_earth.jpg`.
@@ -196,3 +196,11 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 - Cost: one attribute packet and one health packet to that player per race change; nothing per tick.
 - Seen once, not ours: smoke self-test `avatarpath.base` failed on b52706ad (the avatar's cabin was not finished in time) and passed on a re-run of the same commit.
 - TESTED (survival, scene `[shot-dragonball] [db-evolve]`, 37 of 37 checks): the Blood Vial by right-click (used up; a second one is refused and kept), an evolution asked too early (refused), and all 13 steps through the request of Tensura's evolution button. Screen health equals server health, and race and skills are right, after each. Deeds, EP and True Hero were filled in by the script. Picture: `docs/previews/ingame/saiyan_evolutions.jpg`.
+
+## Slice 8: several players on one server
+- TESTED: a dedicated server with three real clients, all in survival (`tools/ci/multiplayer.py`, 312 of 312 checks). After each step it compares every player's race, exact skills, screen health against server health, and the tail each player sees on the others. Picture: `docs/previews/ingame/saiyan_multiplayer.jpg`.
+- Covered: only the summoner's words count; a second player is told the dragon is out and keeps the balls; Shenron and Super Shenron out together with a wish on each at once; vial, evolution and wishes at the same moment; the summoner leaving mid-ritual (the ritual ends, race and skills stay); all three changing step together six times.
+- FIXED: a Saiyan who lost the tail while another player was far away was still drawn with it when that player came back. `SaiyanTail` now also sends "no tail" when a player comes into view.
+- Seen, left alone: two dragons called a few blocks apart overlap in the sky.
+- Cost: one small packet to a viewer each time a player comes into their view (before: only for players with a tail); nothing per tick.
+- Not tested: more than three players, a slow connection, voice wishes, fights between Saiyans. The script runs by hand, not in GitHub CI.

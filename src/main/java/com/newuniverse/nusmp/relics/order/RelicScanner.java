@@ -292,7 +292,7 @@ final class RelicScanner {
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack s = inv.getItem(i);
             if (costOf(s) > 0) have.add(s);
-            j.add(StackRefs.container(inv, i), spot);
+            j.add(StackRefs.inventory(p, i), spot);
         }
         Container ender = p.getEnderChestInventory();
         for (int i = 0; i < ender.getContainerSize(); i++) j.add(StackRefs.container(ender, i), spot);

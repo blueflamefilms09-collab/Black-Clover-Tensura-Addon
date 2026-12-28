@@ -91,7 +91,7 @@ final class DragonBallShots {
             mc.options.chatVisibility().set(ChatVisiblity.HIDDEN);
             mc.options.hideGui = true;
             mc.options.fov().set(60);
-            mc.setScreen(null);
+            ClientShot.closeScreen(mc);
         });
         cmd(100, "difficulty easy", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "gamerule doWeatherCycle false", "gamerule sendCommandFeedback false", "time set noon", "gamemode creative @s", "clear @s",
                 "kill @e[type=!minecraft:player]", "tp @s " + X + " " + Y + " " + Z + " 0 0");
@@ -193,7 +193,7 @@ final class DragonBallShots {
         run(60, mc -> { keepScreen = true; ClientShot.skillPage(mc, SkillType.INTRINSIC, "saiyan_prodigy"); });
         shot("page_saiyan_prodigy", 2);
         for (String step : List.of("saiyan", "true_legendary", "ultra_ego_saiyan", "beast_saiyan")) {      // the race tree: the status menu on four of its steps
-            run(5, mc -> mc.setScreen(null));
+            run(5, mc -> ClientShot.closeScreen(mc));
             cmd(60, "saiyan tree set @s " + step);
             run(60, mc -> ClientShot.onServer(mc, mc.player, com.newuniverse.nusmp.saiyan.SaiyanProdigyHub::status));
             shot("status_" + step, 2);
@@ -206,7 +206,7 @@ final class DragonBallShots {
             mc.setScreen(new InventoryScreen(mc.player));
         });
         shot("items_inventory", 2);
-        run(10, mc -> { keepScreen = false; mc.setScreen(null); mc.options.hideGui = true; });
+        run(10, mc -> { keepScreen = false; ClientShot.closeScreen(mc); mc.options.hideGui = true; });
         cmd(20, "gamemode creative @s", "clear @s");
         for (String step : List.of("saiyan", "elite_saiyan", "super_saiyan_blood", "primal_saiyan", "primal_king", "half_saiyan")) {      // the tails, one look a step
             cmd(50, "saiyan tree set @s " + step);
