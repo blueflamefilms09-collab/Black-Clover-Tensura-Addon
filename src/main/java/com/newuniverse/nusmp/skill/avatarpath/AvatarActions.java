@@ -119,7 +119,8 @@ public final class AvatarActions {
                     case "skill" -> AvatarGrowth.toggle(p, i, word);
                     case "hair", "eyes", "height", "build", "cut", "outfit", "main", "trim", "hat" -> restyle(p, o, i, action, parse(word));
                     case "lend" -> { int from = parse(word); if (from >= 1 && from <= all.size()) AvatarGod.lend(p, instance, i, all.get(from - 1)); }
-                    case "order" -> AvatarPathService.order(p.server, p.getUUID(), i, AvatarRecords.Order.of(word));
+                    case "order" -> { if (AvatarRecords.Order.of(word) != AvatarRecords.Order.BASE) AvatarPathService.order(p.server, p.getUUID(), i, AvatarRecords.Order.of(word)); }
+                    case "base" -> base(p, i, parse(word));
                     case "persona" -> {
                         if (!o.bought.contains(AvatarRules.Unlock.PERSONA)) { AvatarPathService.say(p, "need_step", "That needs a ladder step you have not bought."); break; }
                         i.persona = AvatarRecords.Persona.of(word);
@@ -156,6 +157,15 @@ public final class AvatarActions {
         }
         AvatarRoster.get(p.server).setDirty();
         send(p, false);
+    }
+
+    /** "Build me a base", where its maker looks or stands. {@code style} 0 to 4, anything else is the avatar's taste. */
+    static void base(ServerPlayer p, AvatarRoster.Individual i, int style) {
+        CloneEntity c = AvatarPathService.body(p.server, p.getUUID(), i);
+        if (c == null) { AvatarPathService.say(p, "need_out", "%s must be out beside you.", i.name); return; }
+        var hit = p.pick(40, 1, false);
+        var where = hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK ? net.minecraft.core.BlockPos.containing(hit.getLocation()) : p.blockPosition().relative(p.getDirection(), 12);
+        AvatarPathService.say(p, "base", "%s", AvatarBase.request(p, c, i, style < 0 || style >= AvatarHouse.STYLES ? -1 : style, where));
     }
 
     /** The creation screen's Create button. Every choice is checked here; looks count only once Customize is bought. */
@@ -295,7 +305,9 @@ public final class AvatarActions {
             a.putIntArray("needs", new int[]{(int) m.needs[0], (int) m.needs[1], (int) m.needs[2], (int) m.needs[3]});
             a.putInt("level", m.level());
             a.putString("busy", AvatarLife.doing(i));
-            if (m.hasHome()) a.putString("home", AvatarHouse.NAMES[m.homeStyle] + ", " + net.minecraft.core.BlockPos.of(m.home).toShortString() + (m.built < AvatarHouse.plan(m.homeStyle).size() ? " (" + m.built * 100 / AvatarHouse.plan(m.homeStyle).size() + "%)" : ""));
+            if (m.hasHome()) a.putString("home", AvatarHouse.NAMES[m.homeStyle] + ", " + net.minecraft.core.BlockPos.of(m.home).toShortString() +  (m.built < AvatarHouse.plan(m.homeStyle).size() ? " (" + m.built * 100 / AvatarHouse.plan(m.homeStyle).size() + "%)" : ""));
+            a.putBoolean("mayBase", AvatarPathConfig.bases());
+            if (m.hasHome() && m.wished && m.built < AvatarHouse.plan(m.homeStyle).size()) a.putInt("base", AvatarBase.percent(m));
             AvatarEssence of = AvatarEssence.of(i.essence);
             a.putString("familyName", of == null ? AvatarRaces.name(i.family) : of.title);
             AvatarQuests.Quest q = AvatarQuests.of(i.quest);

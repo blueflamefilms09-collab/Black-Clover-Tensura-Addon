@@ -79,7 +79,15 @@ final class AvatarLife {
         long planAt, lineAt, bookAt;
         int page;
         String doing = "";
-        boolean dry;
+        boolean dry, told;
+        AvatarMind mind;
+        AvatarBase.Kind lack;                                                    // what the house in hand has run out of
+        int step, fails;
+        long fixAt;
+        double way = Double.NaN;                                                 // it keeps its direction while it searches
+        BlockPos opened, by;                                                     // the gate it left open, the way it takes round a fence
+        int turns;
+        Animal beast;
         Search search;
         final Deque<BlockPos> todo = new ArrayDeque<>();
         final Set<Long> bad = new HashSet<>();
@@ -92,19 +100,27 @@ final class AvatarLife {
             at = spot = heading = null;
             search = null;
             dry = false;
+            beast = null;
             todo.clear();
         }
     }
 
     private static final Map<UUID, Job> JOBS = new HashMap<>();
 
-    static Job job(AvatarRoster.Individual i) { return JOBS.computeIfAbsent(i.id, k -> new Job()); }
+    static Job job(AvatarRoster.Individual i) {
+        Job j = JOBS.computeIfAbsent(i.id, k -> new Job());
+        j.mind = i.mind;
+        return j;
+    }
     static void forget(UUID id) { JOBS.remove(id); }
-    static void stop() { JOBS.clear(); AvatarBook.forget(); }
+    static void stop() { JOBS.clear(); AvatarBook.forget(); AvatarBase.forget(); }
+
+    /** Does it look after itself: free, or building what its maker asked for? */
+    static boolean alone(AvatarRecords.Order o) { return o == AvatarRecords.Order.FREE || o == AvatarRecords.Order.BASE; }
 
     static String doing(AvatarRoster.Individual i) {
         Job j = JOBS.get(i.id);
-        return j == null || i.order != AvatarRecords.Order.FREE ? "" : j.doing;
+        return j == null || !alone(i.order) ? "" : j.doing;
     }
 
     // ------------------------------------------------------------------ every 5 s, whatever its order
@@ -132,10 +148,10 @@ final class AvatarLife {
 
     private static void needs(CloneEntity c, AvatarRoster.Individual i, AvatarMind m, ServerPlayer maker, boolean near, boolean busy) {
         m.live(5, i.family, busy, !near);
-        if (!busy && i.order != AvatarRecords.Order.FREE) m.run(Need.REST, 1.5f);                       // standing about is rest enough for one who follows
+        if (!busy && !alone(i.order)) m.run(Need.REST, 1.5f);                       // standing about is rest enough for one who follows
         if (c.getTarget() == null && !c.isSleeping()) {
             boolean hurt = c.getHealth() < c.getMaxHealth() * 0.6f;
-            if ((m.need(Need.FOOD) < 45 || hurt && m.need(Need.FOOD) < 90) && !eat(c, i, m, hurt) && m.need(Need.FOOD) < 20 && i.order != AvatarRecords.Order.FREE) {
+            if ((m.need(Need.FOOD) < 45 || hurt && m.need(Need.FOOD) < 90) && !eat(c, i, m, hurt) && m.need(Need.FOOD) < 20 && !alone(i.order)) {
                 Job j = job(i);
                 if (near && c.level().getGameTime() > j.lineAt) {
                     j.lineAt = c.level().getGameTime() + 6000;
@@ -182,12 +198,17 @@ final class AvatarLife {
 
     static void say(ServerPlayer maker, AvatarRoster.Individual i, String key, String line, Object... args) {
         if (maker == null || !AvatarPathConfig.personaChat() || i.persona == AvatarRecords.Persona.QUIET) return;
+        tell(maker, i, key, line, args);
+    }
+
+    /** What its maker has to know, chatty or not: about work that was asked for. */
+    static void tell(ServerPlayer maker, AvatarRoster.Individual i, String key, String line, Object... args) {
         maker.sendSystemMessage(net.minecraft.network.chat.Component.literal("<" + i.name + "> ").append(com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.life." + key, line, args)));
     }
 
     // ------------------------------------------------------------------ every 10 ticks, when free
     static void think(CloneEntity c, AvatarRoster.Individual i, ServerPlayer maker) {
-        if (i.order != AvatarRecords.Order.FREE || maker == null || c.isStatic() || i.mind.hunting || !AvatarPathConfig.life() || !(c.level() instanceof ServerLevel level)) return;
+        if (!alone(i.order) || maker == null || c.isStatic() || i.mind.hunting || !AvatarPathConfig.life() || !(c.level() instanceof ServerLevel level)) return;
         AvatarMind m = i.mind;
         Job j = job(i);
         if (c.getTarget() != null) {
@@ -204,9 +225,14 @@ final class AvatarLife {
             ServerPlayer giver = AvatarHands.gather(c, maker);
             if (giver != null) { m.please(3); say(giver, i, "gift", "For me? Thank you."); }
         }
+        AvatarBase.shut(c, level, j);
         if (j.goal == null) {
             if (level.getGameTime() < j.planAt) return;
-            plan(c, level, i, m, j, maker);
+            if (i.order == AvatarRecords.Order.BASE) {
+                Goal g = AvatarBase.next(c, level, i, m, j, maker);
+                if (i.order != AvatarRecords.Order.BASE) return;
+                if (g != null) j.start(g); else { j.planAt = Math.max(j.planAt, level.getGameTime() + 40); j.doing = "waiting"; return; }
+            } else plan(c, level, i, m, j, maker);
             if (j.goal == null) { j.planAt = level.getGameTime() + 100; j.doing = "looking around"; return; }
         }
         j.age++;
@@ -216,12 +242,14 @@ final class AvatarLife {
             on = false;
         }
         if (on || j.goal == null) return;
-        if (j.count > 0) m.count(j.goal); else j.tired.put(j.goal, level.getGameTime() + 1200);         // it came to nothing: something else for a minute
+        boolean asked = i.order == AvatarRecords.Order.BASE;
+        if (j.count > 0) { m.count(j.goal); j.fails = 0; }
+        else if (j.goal != Goal.BUILD || j.lack == null) { j.tired.put(j.goal, level.getGameTime() + (asked ? 200 : 1200)); if (asked) j.fails++; }         // it came to nothing: something else for a minute
         if (c.isSleeping()) wake(c, i);
         if (c.fishing != null) { c.fishing.discard(); c.fishing = null; }
         AvatarHands.draw(c);
         j.goal = null;
-        j.planAt = level.getGameTime() + 20 + c.getRandom().nextInt(40);
+        j.planAt = level.getGameTime() + (asked ? 5 : 20 + c.getRandom().nextInt(40));
     }
 
     private static void flee(CloneEntity c, AvatarMind m, Job j) {
@@ -312,17 +340,19 @@ final class AvatarLife {
         boolean night = level.isNight() && level.dimensionType().hasSkyLight();
         float food = m.need(Need.FOOD), rest = m.need(Need.REST);
         if (nether && m.netherPortal != 0) { j.start(Goal.NETHER); j.phase = 3; return; }                // it was away when the world stopped: carry on
-        boolean done = home && m.built >= AvatarHouse.plan(m.homeStyle).size();
+        boolean done = home && m.built >= AvatarHouse.core(m.homeStyle), unfinished = home && m.built < AvatarHouse.plan(m.homeStyle).size();       // a homestead is lived in while its yard is laid out
+        if (j.lack != null && AvatarBase.have(c)[j.lack.ordinal()] >= 96) j.lack = null;
         want.put(Goal.EAT, food < 80 && b.food > 0 ? 0.5 + (100 - food) / 40 : 0);
         want.put(Goal.SLEEP, rest < 25 ? 4.0 : night && rest < 75 ? 2 : 0);
         if (land && b.free > 1 && level.dimensionType().natural()) {
-            want.put(Goal.WOOD, b.wood() < 24 ? 3 : !done && b.wood() < 160 ? 1.6 : b.wood() < 64 ? 0.5 : 0);
-            want.put(Goal.MINE, !b.pick ? 0 : b.cobble < 24 ? 2 : m.need(Need.FOOD) < 40 || c.getHealth() < c.getMaxHealth() * 0.6f ? 0 : home ? 1 : 0.6);
+            want.put(Goal.WOOD, b.wood() < 24 || j.lack == AvatarBase.Kind.WOOD ? 3 : unfinished && b.wood() < 160 ? 1.6 : b.wood() < 64 ? 0.5 : 0);
+            want.put(Goal.MINE, !b.pick ? 0 : j.lack == AvatarBase.Kind.STONE ? 3 : b.cobble < 24 ? 2 : m.need(Need.FOOD) < 40 || c.getHealth() < c.getMaxHealth() * 0.6f ? 0 : home ? 1 : 0.6);
             want.put(Goal.FORAGE, b.seeds < 8 || b.food < 12 ? 1 : 0.1);
             want.put(Goal.FARM, done && (b.hoe || m.garden) && (b.seeds > 0 || m.garden) ? 1.1 : 0);
         }
         if (land && level.dimensionType().natural())
-            want.put(Goal.BUILD, !home && !m.hasHome() ? b.wood() >= 48 ? 2 : 0 : done ? missing(c, level, m, j, book) != null ? 1.2 : 0 : b.wood() >= 12 || b.cobble >= 24 ? 2.2 : 0);
+            want.put(Goal.BUILD, !home && !m.hasHome() ? b.wood() >= 48 ? 2 : 0 : !unfinished ? missing(c, level, m, j, book) != null ? 1.2 : 0 : j.lack != null ? 0 : b.wood() >= 12 || b.cobble >= 24 ? 2.2 : 0);
+        want.put(Goal.HERD, land && done && !unfinished && !night && AvatarBase.wantsHerd(level, m) ? 0.8 : 0);
         want.put(Goal.CRAFT, level.getGameTime() > j.bookAt && (b.wood() >= 8 || b.cobble >= 3 || b.iron >= 1) ? 1.6 : 0);
         want.put(Goal.HUNT, c.getHealth() < c.getMaxHealth() * 0.7f ? 0 : b.food < 24 ? 1.3 : m.aggressive() ? 0.9 : 0.35);
         want.put(Goal.FISH, b.rod ? b.food < 24 ? 1.2 : 0.6 : 0);
@@ -342,9 +372,9 @@ final class AvatarLife {
 
     private static boolean atHome(Goal g) { return switch (g) { case STORE, ENCHANT, BREW, FARM, BUILD, NETHER -> true; default -> false; }; }
 
-    private static boolean has(CloneEntity c, java.util.function.Predicate<ItemStack> what) { return find(c, what) >= 0; }
+    static boolean has(CloneEntity c, java.util.function.Predicate<ItemStack> what) { return find(c, what) >= 0; }
 
-    private static int find(CloneEntity c, java.util.function.Predicate<ItemStack> what) {
+    static int find(CloneEntity c, java.util.function.Predicate<ItemStack> what) {
         for (int n = 0; n < c.inventory.getContainerSize(); n++) if (c.getSlotFromId(n) == null && !c.inventory.getItem(n).isEmpty() && what.test(c.inventory.getItem(n))) return n;
         return -1;
     }
@@ -372,11 +402,14 @@ final class AvatarLife {
     /** One step of the way. True when it stands within {@code reach} of the place. A long way goes in hops over loaded ground; one that is stuck jumps, then climbs past the obstacle. */
     static boolean go(CloneEntity c, ServerLevel level, Job j, BlockPos to, double reach) {
         double d = Math.sqrt(to.distToCenterSqr(c.position()));
-        if (!to.equals(j.heading)) { j.heading = to; j.best = Double.MAX_VALUE; j.stuck = 0; }
+        if (!to.equals(j.heading)) { j.heading = to; j.best = Double.MAX_VALUE; j.stuck = j.turns = 0; j.by = null; }
         if (d <= reach) { j.stuck = 0; return true; }
-        if (d < j.best - 0.5) { j.best = d; j.stuck = 0; } else j.stuck++;
-        BlockPos hop = to;
-        if (d > 24) {
+        BlockPos hop = AvatarBase.gate(c, level, j, to);
+        if (hop != j.by && (hop == null || !hop.equals(j.by))) { j.by = hop; j.best = Double.MAX_VALUE; if (++j.turns > 12) j.stuck = 41; }      // a detour through a gate is progress too, but not for ever
+        double left = hop == null ? d : Math.sqrt(hop.distToCenterSqr(c.position()));
+        if (left < j.best - 0.5) { j.best = left; j.stuck = j.turns > 12 ? 41 : 0; } else j.stuck++;
+        if (hop == null) hop = to;
+        if (d > 24 && hop == to) {
             Vec3 dir = Vec3.atCenterOf(to).subtract(c.position()).multiply(1, 0, 1).normalize().scale(18);
             BlockPos over = AvatarHands.surface(level, Mth(c.getX() + dir.x), Mth(c.getZ() + dir.z));
             if (over != null && !level.dimensionType().hasCeiling()) hop = over;
@@ -389,7 +422,7 @@ final class AvatarLife {
     }
 
     /** shortcut: where the path finder fails (a pit, a cliff, its own half-built wall) it gets itself up to 8 blocks further at once, out of the players' sight when it can; replace when the pathing can climb and bridge. */
-    private static void climb(CloneEntity c, ServerLevel level, BlockPos to) {
+    static void climb(CloneEntity c, ServerLevel level, BlockPos to) {
         Vec3 dir = Vec3.atCenterOf(to).subtract(c.position());
         double far = Math.min(8, dir.length());
         if (AvatarHands.watched(level, c, 24) && far > 4) far = 4;
@@ -405,10 +438,10 @@ final class AvatarLife {
         }
     }
 
-    private static boolean lost(Job j) { return j.stuck > 40; }
+    static boolean lost(Job j) { return j.stuck > 40; }
 
     /** Digs at one block, look by look. 1 = it is gone, 0 = still at it, -1 = it cannot or may not. */
-    private static int dig(CloneEntity c, ServerLevel level, Job j, BlockPos at, ServerPlayer maker) {
+    static int dig(CloneEntity c, ServerLevel level, Job j, BlockPos at, ServerPlayer maker) {
         BlockState s = level.getBlockState(at);
         if (s.isAir() || s.liquid()) return 1;
         int need = AvatarHands.looks(c, level, at, s);
@@ -438,7 +471,7 @@ final class AvatarLife {
         }
     }
 
-    private static boolean tool(CloneEntity c, BlockState s) {
+    static boolean tool(CloneEntity c, BlockState s) {
         return AvatarHands.hold(c, t -> t.getItem() instanceof TieredItem ? t.getDestroySpeed(s) > 1 ? t.getDestroySpeed(s) + (t.isCorrectToolForDrops(s) ? 100 : 0) : 0 : 0);
     }
 
@@ -460,11 +493,14 @@ final class AvatarLife {
         return came;
     }
 
-    /** Admin only: two minutes of building at once (about 0.2 s of server time), so nobody has to wait for a house to look at. */
+    /** Admin only: two minutes of building at once (about 0.3 s of server time), so nobody has to wait for a house to look at. When it stands: the finishing touches and the fields. */
     static int hurry(CloneEntity c, AvatarRoster.Individual i, ServerPlayer maker) {
-        int was = i.mind.built;
-        trial(c, i, maker, Goal.BUILD, 140, () -> i.mind.hasHome() && i.mind.built >= AvatarHouse.plan(i.mind.homeStyle).size());
-        return i.mind.built - was;
+        AvatarMind m = i.mind;
+        int was = m.built;
+        boolean stood = m.hasHome() && was >= AvatarHouse.plan(m.homeStyle).size();
+        trial(c, i, maker, Goal.BUILD, 240, () -> !stood && m.hasHome() && m.built >= AvatarHouse.plan(m.homeStyle).size());
+        if (stood) trial(c, i, maker, Goal.FARM, 240, () -> false);
+        return m.built - was;
     }
 
     /** Where it stands with its work and what it carries, for the self-tests. */
@@ -478,7 +514,7 @@ final class AvatarLife {
     /** What a settler carries after a good week, for the admin command and the self-tests. */
     static void stock(CloneEntity c) {
         for (Object[] s : new Object[][]{{Items.OAK_LOG, 64}, {Items.OAK_LOG, 64}, {Items.OAK_LOG, 64}, {Items.COBBLESTONE, 64}, {Items.COBBLESTONE, 64}, {Items.GLASS, 32}, {Items.WHITE_WOOL, 8}, {Items.COAL, 32},
-                {Items.IRON_INGOT, 24}, {Items.WHEAT_SEEDS, 16}, {Items.COOKED_BEEF, 32}}) AvatarKit.store(c, new ItemStack((Item) s[0], (int) s[1]));
+                {Items.IRON_INGOT, 24}, {Items.WHEAT_SEEDS, 16}, {Items.COOKED_BEEF, 32}, {Items.WATER_BUCKET, 1}, {Items.WATER_BUCKET, 1}, {Items.IRON_HOE, 1}, {Items.BEETROOT_SEEDS, 32}, {Items.HAY_BLOCK, 1}}) AvatarKit.store(c, new ItemStack((Item) s[0], (int) s[1]));
         AvatarPathService.syncGear(c);
     }
 
@@ -501,6 +537,7 @@ final class AvatarLife {
             case EXPLORE -> explore(c, level, m, j);
             case VISIT -> visit(c, level, i, m, j, maker);
             case NETHER -> AvatarNether.go(c, level, i, m, j, maker);
+            case HERD -> AvatarBase.herd(c, level, m, j, maker);
         };
     }
 
@@ -604,9 +641,10 @@ final class AvatarLife {
 
     /** Nothing here: a walk to somewhere else, so the next look sees other ground. */
     private static void stroll(CloneEntity c, ServerLevel level, Job j) {
-        double a = c.getRandom().nextDouble() * Math.PI * 2;
+        if (j.lack == null || Double.isNaN(j.way) || c.getRandom().nextInt(5) == 0) j.way = c.getRandom().nextDouble() * Math.PI * 2;      // one who needs something goes on in one direction
+        double a = j.way;
         BlockPos to = AvatarHands.surface(level, Mth(c.getX() + Math.cos(a) * 20), Mth(c.getZ() + Math.sin(a) * 20));
-        if (to != null && level.getFluidState(to.below()).isEmpty()) walk(c, to, 1);
+        if (to != null && level.getFluidState(to.below()).isEmpty()) walk(c, to, 1); else j.way = Double.NaN;
     }
 
     // ------------------------------------------------------------------ mining
@@ -766,7 +804,7 @@ final class AvatarLife {
         return fits(role, level.getBlockState(at)) ? at : null;
     }
 
-    private static boolean fits(AvatarHouse.Role role, BlockState s) {
+    static boolean fits(AvatarHouse.Role role, BlockState s) {
         return switch (role) {
             case BED -> s.is(BlockTags.BEDS);
             case TABLE -> s.is(Blocks.CRAFTING_TABLE);
@@ -778,15 +816,23 @@ final class AvatarLife {
         };
     }
 
-    private static boolean ground(BlockState s) { return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(Tags.Blocks.STONES) || s.is(Tags.Blocks.GRAVELS) || s.is(BlockTags.TERRACOTTA) || s.is(BlockTags.SNOW); }
+    static boolean ground(BlockState s) { return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(Tags.Blocks.STONES) || s.is(Tags.Blocks.GRAVELS) || s.is(BlockTags.TERRACOTTA) || s.is(BlockTags.SNOW); }
 
-    private static boolean wild(BlockState s) {
+    static boolean wild(BlockState s) {
         return s.isAir() || s.canBeReplaced() || s.is(BlockTags.LEAVES) || s.is(BlockTags.FLOWERS) || s.is(BlockTags.SAPLINGS) || ground(s) || s.is(BlockTags.SNOW) || s.is(BlockTags.LOGS) || s.is(Blocks.MOSS_CARPET);
     }
 
     /** Looks at one spot: nearly level, natural ground, nobody's building on it or beside it. */
     private static boolean settle(CloneEntity c, ServerLevel level, AvatarRoster.Individual i, AvatarMind m, ServerPlayer maker) {
-        int style = m.homeStyle >= 0 ? m.homeStyle : m.taste(i.family, AvatarLooks.OUTFITS[Math.floorMod(i.style.outfit(), AvatarLooks.OUTFITS.length)]);
+        int style = AvatarHouse.house(m.homeStyle >= 0 ? m.homeStyle : m.taste(i.family, AvatarLooks.OUTFITS[Math.floorMod(i.style.outfit(), AvatarLooks.OUTFITS.length)]));
+        if (AvatarPathConfig.homesteads() && job(i).age < 140) {                      // where it finds no room for a homestead it is content with a house
+            int round = c.getRandom().nextInt(4);
+            BlockPos there = AvatarBase.site(level, maker, c.getBlockX() + c.getRandom().nextInt(33) - 16, c.getBlockZ() + c.getRandom().nextInt(33) - 16, round, style + AvatarHouse.HOMESTEAD, 2);
+            if (there == null || there.closerThan(level.getSharedSpawnPos(), 24)) return false;
+            m.wished = false;
+            AvatarBase.claim(c, level, m, there, round, style + AvatarHouse.HOMESTEAD);
+            return true;
+        }
         int turn = c.getRandom().nextInt(4), half = AvatarHouse.half(style) + 1, deep = AvatarHouse.depth(style) + 1;
         BlockPos at = AvatarHands.surface(level, c.getBlockX() + c.getRandom().nextInt(33) - 16, c.getBlockZ() + c.getRandom().nextInt(33) - 16);
         if (at == null) return false;
@@ -853,6 +899,7 @@ final class AvatarLife {
             case BREW -> "minecraft:brewing_stand";
             case ENCHANT -> "minecraft:enchanting_table";
             case BED -> "minecraft:white_bed";
+            default -> "minecraft:air";                                              // the homesteads' own: AvatarBase
         };
         BlockState s = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id)).defaultBlockState();
         Direction f = turned(m, p.face());
@@ -861,7 +908,7 @@ final class AvatarLife {
     }
 
     /** Has it what this part takes, making it when it can? The item to use, null = no, AIR = it costs wood or stone by count. */
-    private static Item material(CloneEntity c, AvatarBook book, BlockState s, boolean table, AvatarHouse.Role role) {
+    static Item material(CloneEntity c, AvatarBook book, BlockState s, boolean table, AvatarHouse.Role role) {
         Item it = role == AvatarHouse.Role.TORCH ? Items.TORCH : s.getBlock().asItem();
         if (role == AvatarHouse.Role.BED) {
             int slot = find(c, x -> x.is(ItemTags.BEDS));
@@ -894,6 +941,7 @@ final class AvatarLife {
 
     /** The first part of a finished house that is not there and could be put there now. */
     private static AvatarHouse.Part missing(CloneEntity c, ServerLevel level, AvatarMind m, Job j, AvatarBook book) {
+        if (m.homeStyle >= AvatarHouse.HOMESTEAD) return AvatarBase.missing(c, level, m, j, book);
         BlockPos home = BlockPos.of(m.home);
         if (!level.isLoaded(home) || !home.closerThan(c.blockPosition(), 200)) return null;
         for (AvatarHouse.Part p : AvatarHouse.plan(m.homeStyle)) {
@@ -910,12 +958,13 @@ final class AvatarLife {
         if (!m.hasHome()) {
             j.doing = "looking for a place to live";
             if (settle(c, level, i, m, maker)) {
-                choose(c, m);
+                if (m.homeStyle < AvatarHouse.HOMESTEAD) choose(c, m);
                 say(maker, i, "settle", "This is a good place. I will build here.");
                 j.count = 1;
             } else if (j.age % 12 == 0) stroll(c, level, j);
             return j.age < 200;
         }
+        if (m.homeStyle >= AvatarHouse.HOMESTEAD) return AvatarBase.build(c, level, i, m, j, maker);
         if (!level.dimension().location().toString().equals(m.homeDim)) return false;
         List<AvatarHouse.Part> plan = AvatarHouse.plan(m.homeStyle);
         boolean fix = m.built >= plan.size();
@@ -1094,7 +1143,7 @@ final class AvatarLife {
         return true;
     }
 
-    private static boolean meat(Mob e) {
+    static boolean meat(Mob e) {
         var t = e.getType();
         return t.is(Tags.EntityTypes.BOSSES) ? false : e instanceof net.minecraft.world.entity.animal.Cow || e instanceof net.minecraft.world.entity.animal.Pig || e instanceof net.minecraft.world.entity.animal.Sheep
                 || e instanceof net.minecraft.world.entity.animal.Chicken || e instanceof net.minecraft.world.entity.animal.Rabbit;
@@ -1103,54 +1152,65 @@ final class AvatarLife {
     // ------------------------------------------------------------------ growing and gathering
     private static final int BED = 2;                                                               // the garden: 5 x 5 round one block of water
 
-    private static BlockPos garden(AvatarMind m) { return world(m, AvatarHouse.half(m.homeStyle) + 5, 0, 3); }
-
+    /** Its fields, cell by cell: water first, then hoe, sow and reap. Every row of a field gets another crop as long as it has seeds of several kinds. */
     private static boolean farm(CloneEntity c, ServerLevel level, AvatarMind m, Job j, ServerPlayer maker) {
-        j.doing = "tending its garden";
-        BlockPos mid = garden(m);
-        if (!go(c, level, j, mid.above(), 5)) return !lost(j);
-        if (j.phase == 0) {
-            if (!level.getFluidState(mid).is(net.minecraft.tags.FluidTags.WATER)) {
-                int slot = find(c, s -> s.is(Items.WATER_BUCKET));
-                if (slot < 0) { j.phase = 10; j.spot = null; return fetch(c, level, j, maker); }
-                BlockState s = level.getBlockState(mid);
-                if (!s.isAir() && !s.canBeReplaced()) {
-                    if (!s.is(BlockTags.DIRT)) return false;
-                    return dig(c, level, j, mid, maker) >= 0;
-                }
-                if (level.getBlockState(mid.below()).canBeReplaced() || !AvatarHands.place(c, level, maker, mid, Blocks.WATER.defaultBlockState())) return ++j.wait < 6;
-                take(c, slot, 1);
-                AvatarKit.store(c, new ItemStack(Items.BUCKET));
+        j.doing = "tending its " + (m.homeStyle >= AvatarHouse.HOMESTEAD ? "fields" : "garden");
+        List<AvatarHouse.Part> cells = AvatarHouse.fields(m.homeStyle);
+        if (j.phase == 10_000) return fetch(c, level, j, maker);
+        for (int k = 0; k < cells.size() && j.phase == 0; k++) {
+            AvatarHouse.Part w = cells.get(k);
+            BlockPos mid = world(m, w.x(), 0, w.z());
+            if (w.role() != AvatarHouse.Role.WATER || level.isLoaded(mid) && level.getFluidState(mid).is(net.minecraft.tags.FluidTags.WATER) || j.bad.contains(mid.asLong())) continue;
+            if (!go(c, level, j, mid.above(), 4)) return !lost(j);
+            int slot = find(c, s -> s.is(Items.WATER_BUCKET));
+            if (slot < 0) {
+                if (AvatarKit.count(c, Items.BUCKET) == 0) { if (m.garden) break; return false; }
+                j.phase = 10_000;
+                j.spot = null;
+                return fetch(c, level, j, maker);
             }
+            BlockState s = level.getBlockState(mid);
+            if (!s.isAir() && !s.canBeReplaced()) {
+                if (!s.is(BlockTags.DIRT) && !s.is(Blocks.FARMLAND)) { j.bad.add(mid.asLong()); return true; }
+                return dig(c, level, j, mid, maker) >= 0;
+            }
+            if (level.getBlockState(mid.below()).canBeReplaced() || !AvatarHands.place(c, level, maker, mid, Blocks.WATER.defaultBlockState())) { if (++j.wait > 6) { j.wait = 0; j.bad.add(mid.asLong()); } return true; }
+            take(c, slot, 1);
+            AvatarKit.store(c, new ItemStack(Items.BUCKET));
             m.garden = true;
-            j.phase = 1;
+            return true;
         }
-        if (j.phase == 10) return fetch(c, level, j, maker);
-        int k = j.phase - 1;
-        for (int looked = 0; looked < 6; looked++, k++) {
-            if (k >= 25) { m.run(Need.FUN, 8); return false; }
-            BlockPos at = mid.offset(k % 5 - BED, 0, k / 5 - BED), top = at.above();
-            j.phase = k + 1;
-            if (at.equals(mid)) continue;
+        if (j.phase == 0) { m.garden = true; j.phase = 1; }
+        List<Item> kinds = new ArrayList<>();
+        for (int n = 0; n < c.inventory.getContainerSize(); n++) if (c.getSlotFromId(n) == null && seed(c.inventory.getItem(n)) && !kinds.contains(c.inventory.getItem(n).getItem())) kinds.add(c.inventory.getItem(n).getItem());
+        kinds.sort(java.util.Comparator.comparing(it -> BuiltInRegistries.ITEM.getKey(it).toString()));
+        for (int looked = 0; looked < 6; looked++) {
+            if (j.phase > cells.size()) { m.run(Need.FUN, 8); return false; }
+            AvatarHouse.Part cell = cells.get(j.phase - 1);
+            BlockPos at = world(m, cell.x(), 0, cell.z()), top = at.above();
+            j.phase++;
+            if (cell.role() == AvatarHouse.Role.WATER || !level.isLoaded(at)) continue;
             BlockState soil = level.getBlockState(at), crop = level.getBlockState(top);
-            if (ripe(crop)) { if (AvatarJobs.harvest(c, level, top, crop, maker)) { j.count++; m.xp += 0.2f; c.swing(InteractionHand.MAIN_HAND); } j.phase++; return true; }
-            if (soil.is(Blocks.DIRT) || soil.is(Blocks.GRASS_BLOCK)) {
-                if (!crop.isAir()) { if (wild(crop) && !crop.is(BlockTags.LOGS)) return dig(c, level, j, top, maker) >= 0; continue; }
-                if (!AvatarHands.hold(c, s -> s.is(ItemTags.HOES) ? 1 : 0) || !AvatarHands.mayTouch(level, maker, at)
-                        || net.neoforged.neoforge.event.EventHooks.onBlockPlace(maker, net.neoforged.neoforge.common.util.BlockSnapshot.create(level.dimension(), level, at), Direction.UP)) continue;
-                level.setBlockAndUpdate(at, Blocks.FARMLAND.defaultBlockState());
-                level.playSound(null, at, net.minecraft.sounds.SoundEvents.HOE_TILL, net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
+            boolean dirt = soil.is(Blocks.DIRT) || soil.is(Blocks.GRASS_BLOCK), sow = soil.is(Blocks.FARMLAND) && crop.isAir() && !kinds.isEmpty();
+            if (!ripe(crop) && !dirt && !sow) continue;
+            if (Math.hypot(at.getX() + 0.5 - c.getX(), at.getZ() + 0.5 - c.getZ()) > 6 && !go(c, level, j, top, 4)) { if (!lost(j)) j.phase--; else j.stuck = 0; return true; }
+            if (ripe(crop)) { if (AvatarJobs.harvest(c, level, top, crop, maker)) { j.count++; m.xp += 0.2f; c.swing(InteractionHand.MAIN_HAND); } return true; }
+            if (dirt) {
+                if (!crop.isAir()) { if (wild(crop) && !crop.is(BlockTags.LOGS)) { j.phase--; if (dig(c, level, j, top, maker) < 0) { j.digging = 0; j.phase++; } return true; } continue; }
+                if (!AvatarHands.hold(c, s -> s.is(ItemTags.HOES) ? 1 : 0)) continue;
+                if (AvatarHands.spent(level)) { j.phase--; return true; }
+                if (!AvatarHands.turn(c, level, maker, at, Blocks.FARMLAND.defaultBlockState(), net.minecraft.sounds.SoundEvents.HOE_TILL)) continue;
                 c.getMainHandItem().hurtAndBreak(1, c, EquipmentSlot.MAINHAND);
                 AvatarPathService.syncGear(c);
-                c.swing(InteractionHand.MAIN_HAND);
+                j.phase--;                                                         // and sown at the next look
                 j.count++;
                 return true;
             }
-            int slot = soil.is(Blocks.FARMLAND) && crop.isAir() ? find(c, AvatarLife::seed) : -1;
-            if (slot < 0) continue;
-            if (AvatarHands.place(c, level, maker, top, block(c.inventory.getItem(slot)))) { take(c, slot, 1); j.count++; return true; }
+            Item want = kinds.get(Math.floorMod(cell.z(), kinds.size()));
+            int slot = find(c, s -> s.is(want));
+            if (AvatarHands.spent(level)) { j.phase--; return true; }
+            if (slot >= 0 && AvatarHands.place(c, level, maker, top, block(c.inventory.getItem(slot)))) { take(c, slot, 1); j.count++; return true; }
         }
-        j.phase = k + 1;
         return true;
     }
 

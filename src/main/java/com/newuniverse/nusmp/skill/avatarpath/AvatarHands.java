@@ -113,6 +113,17 @@ final class AvatarHands {
         return true;
     }
 
+    /** Changes the ground without taking anything: hoes a field, treads a path. */
+    static boolean turn(CloneEntity c, ServerLevel level, ServerPlayer maker, BlockPos at, BlockState into, net.minecraft.sounds.SoundEvent sound) {
+        budget(level);
+        if (edits <= 0 || !mayTouch(level, maker, at) || EventHooks.onBlockPlace(maker, BlockSnapshot.create(level.dimension(), level, at), Direction.UP)) return false;
+        edits--;
+        level.setBlockAndUpdate(at, into);
+        level.playSound(null, at, sound, net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
+        c.swing(InteractionHand.MAIN_HAND);
+        return true;
+    }
+
     // ------------------------------------------------------------------ looking for things
     /** A search of the 3 x 3 chunks round a spot, a few sections at a time, nearest sections first. */
     static final class Search {
