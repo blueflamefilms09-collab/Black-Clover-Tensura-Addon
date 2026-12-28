@@ -161,15 +161,16 @@ public final class BlackCatArts {
             VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_SHADOW_PROWL.ordinal(), t.position(), p.position(), VIOLET, 18, 0, t.getId(), p.getId()));      // power 0 = the first blow
             NusmpEvents.fire(p, "blackcat.prowl_hit");
         }
+        boolean lost = s.marks > 0 && !same;
         s.marks = BlackCatRules.marks(s.marks, same, now - s.markedAt, c.markSeconds * 20L);
         s.marked = t.getUUID();
         s.markedAt = now;
         int stacks = Math.min(s.marks, c.markMax);
         if (stacks > 0 && has(p, BlackCatSkills.PREDATORS_MARK)) {
             amount *= (float) (1 + stacks * c.markPerHit);
-            VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.CAT_PREDATOR_MARK, t, t.position(), VIOLET, 18, Math.min(5, stacks) + Math.min(0.95F, t.getBbHeight() / 10));   // whole part = claw marks, rest = a tenth of its height
+            VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_PREDATOR_MARK.ordinal(), t.position(), t.position(), VIOLET, c.markSeconds * 20 + 14, Math.min(5, stacks) + Math.min(0.95F, t.getBbHeight() / 10), t.getId(), p.getId()));   // whole part = pieces, rest = a tenth of its height; it stays as long as the mark, then 14 ticks of ash
             if (s.marks == c.markMax) NusmpEvents.fire(p, "blackcat.mark");
-        }
+        } else if (lost && has(p, BlackCatSkills.PREDATORS_MARK)) VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.CAT_PREDATOR_MARK.ordinal(), t.position(), t.position(), VIOLET, 1, 0, t.getId(), p.getId()));      // power 0 = the last prey is free
         return amount;
     }
 

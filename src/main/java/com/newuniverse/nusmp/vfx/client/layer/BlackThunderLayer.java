@@ -24,7 +24,7 @@ import java.util.Set;
 public final class BlackThunderLayer extends AbstractVfxLayer {
     public static final int GLOWS = 100, CAP = (OrderMesh.MAX_QUADS + GLOWS) * 4, FULL = 8;
     /** The older awakening and Fang are over sooner than the server times the new ones. */
-    private static final int BURST = 36, FANG = 18, STEP = 12, STRIKE = 14, REFLEX = 14;
+    private static final int BURST = 36, FANG = 18, STEP = 12, STRIKE = 14, REFLEX = 14, MARK = 18;
     private static final ResourceLocation SOLID = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/black_thunder_solid.png");
     private static final int CORE = 0xFF1B1030, RIM = BlackThunderTiger.RIM, HOT = 0xFFE9D4FF, GOLD = 0xFFFFC02E;
     private static final double SIMPLE_BEYOND_SQR = 48 * 48;
@@ -54,7 +54,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (ThunderFlow.render(inst, ctx, buf)) return;
-        if (inst.shape == VfxShape.CAT_SHADOW_PROWL && inst.payload.power() == 0) return;                     // the older look has no first blow
+        if ((inst.shape == VfxShape.CAT_SHADOW_PROWL || inst.shape == VfxShape.CAT_PREDATOR_MARK) && inst.payload.power() == 0) return;      // the older look has no first blow and no prey set free
         int now = System.identityHashCode(ctx);                             // one context per frame
         if (now != frame) { frame = now; full = 0; }
         float age = inst.ageTicks(ctx.partialTick), p = inst.power;
@@ -73,7 +73,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
             case BLACK_THUNDER_ARC -> { float until = p > 1.5f ? 10 : 8; if (age < until) arc(a, b, age, until, p, beat, inst.seed); }
             case CAT_REFLEX -> { if (age < REFLEX) reflex(a, b, age, REFLEX, p, inst.seed); }
             case CAT_SHADOW_PROWL -> prowl(a, facing(inst, ctx, a, b), age, inst.duration, 1, inst.seed);      // its power is the seconds unseen
-            case CAT_PREDATOR_MARK -> mark(a, age, inst.duration, p);
+            case CAT_PREDATOR_MARK -> { if (age < MARK) mark(a, age, MARK, p); else inst.expire(); }        // the new look stays as long as the mark
             case CAT_STORM_CHARGE -> charge(a, facing(inst, ctx, a, b), age, inst.duration, p, beat);
             case CAT_CELESTIAL_ROAR -> roar(a, facing(inst, ctx, a, b), age, inst.duration, p, inst.seed);
             case CAT_SOVEREIGN_DOMAIN -> domain(a, age, inst.duration, p, beat);

@@ -10,22 +10,24 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
  * and the pad opens like the eye of a cat. The edges are lightning, and it jumps between the pieces. It cools between the hits and falls to ash when the time is over. Stage: the foe's feet at 0, she who strikes at -z. No allocation per frame, no Minecraft class.
  */
 final class PredatorMark {
-    static final float ASH = 14;
-    /** Set before {@link #draw}: how tall the foe is (1 = a person), half its width. */
-    static float foe = 1, wide = 0.3f;
+    static final float ASH = 14, MIDDLE = 1.02f;
+    /** Set before {@link #draw}: how tall the foe is (1 = a person), how far in front of its middle the paw stands, how large it is ({@link #size}), and where her hand was. */
+    static float foe = 1, deep = 0.46f, s = 0.8f, handX = -0.35f, handY = 1.25f, handZ = -1.6f;
     private static final float[] V = new float[10];
     /** Where the pieces are, the pad first, then the toes in the order they are won: right, up, half as wide, half as high, leaning. */
     private static final float[][] PIECE = {{0, -0.13f, 0.27f, 0.225f, 0}, {-0.125f, 0.30f, 0.095f, 0.145f, 0.16f}, {0.125f, 0.30f, 0.095f, 0.145f, -0.16f}, {-0.345f, 0.125f, 0.085f, 0.13f, 0.52f}, {0.345f, 0.125f, 0.085f, 0.13f, -0.52f}};
-    private static float x0, y0, z0, s;
+    private static float x0, y0, z0;
     private static int beat;
     private PredatorMark() {}
+    /** How large the paw is for a foe this tall and this wide (half its width). */
+    static float size(float foe, float wide) { return 0.80f * Math.max(foe, Math.min(1.6f * foe, 1.9f * wide)); }
 
     /** {@code n} pieces, the last one won {@code t} ticks ago ({@code fresh}; else it was whole before and only flares); {@code gone} >= 0: that many ticks since it was lost. */
     static void draw(MagicMesh m, int n, boolean fresh, float t, float gone, float clock) {
         if (n < 1 || t < 0 || gone >= ASH) return;
-        beat = (int) (clock / 2); s = 0.80f * Math.max(foe, Math.min(1.6f * foe, 1.9f * wide)); x0 = 0; y0 = 1.02f * foe; z0 = 0;
+        beat = (int) (clock / 2); x0 = 0; y0 = MIDDLE * foe; z0 = 0;
         m.facing(x0, y0, z0, V);
-        float deep = wide + 0.16f; x0 += V[0] * deep; y0 += V[1] * deep; z0 += V[2] * deep;
+        x0 += V[0] * deep; y0 += V[1] * deep; z0 += V[2] * deep;
         boolean whole = n == 5;
         float on = gone < 0 ? 1 : 1 - smooth(gone / 7), slam = whole && fresh ? 1 + 0.45f * (1 - ease((t - 1) / 3)) : 1 + 0.10f * (1 - ease(t / 4));
         float grip = whole ? fresh ? smooth((t - 3) / 2) : 1 : 0;
@@ -36,7 +38,7 @@ final class PredatorMark {
             if (won && age >= 0) piece(m, i, pop * slam, hot, on, whole, gone); else line(m, i, slam, 0.42f * on);
         }
         for (int i = 1; i < 5; i++) if (i < n && rnd(beat + 5 * i, 71) < (now(t) ? 0.95f : 0.45f)) arc(m, i, on * (now(t) ? 1 : 0.8f), clock, whole);
-        if (whole && fresh && t > 1 && t < 10) for (int i = 0; i < 7; i++) crack(m, i, t);
+        if (whole && fresh && t > 1 && t < 10) for (int i = 0, k = m.some(7, 3); i < k; i++) crack(m, i, t);
         if (whole) for (int i = 1; i < 5; i++) claw(m, i, grip, slam, on, t);
         if (fresh && t < 5) spark(m, n - 1, t);
         if (whole) {
@@ -121,7 +123,7 @@ final class PredatorMark {
     /** The piece comes out of her claw: a short bolt from her side into its place. */
     private static void spark(MagicMesh m, int i, float t) {
         float px = PIECE[i][0] * s, py = PIECE[i][1] * s, tx = x0 + V[3] * px + V[6] * py, ty = y0 + V[4] * px + V[7] * py, tz = z0 + V[5] * px + V[8] * py;
-        for (int j = 0; j < 9; j++) { float f = j / 8f; X[j] = mix(0.35f, tx, f); Y[j] = mix(1.25f, ty, f) + 0.25f * sin(PI * f); Z[j] = mix(-wide - 1.3f, tz, f); }
+        for (int j = 0; j < 9; j++) { float f = j / 8f; X[j] = mix(handX, tx, f); Y[j] = mix(handY, ty, f) + 0.25f * sin(PI * f); Z[j] = mix(handZ, tz, f); }
         crook(9, 0.07f, 60 + i, t, true);
         bolt(m, 9, 0.085f, clamp((t - 1.4f) / 2), clamp(t / 1.4f), 1 - smooth((t - 2.5f) / 2), t, HOT);
         for (int k = 0, n = m.some(7, 3); k < n; k++) {

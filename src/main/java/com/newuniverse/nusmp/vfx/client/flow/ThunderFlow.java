@@ -38,7 +38,7 @@ import java.util.Map;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.smooth;
 
 /**
- * Puts {@link ThunderAwakening}, {@link ThunderFang}, {@link ThunderStep}, {@link ThunderPounce}, {@link ThunderDomain}, {@link CatReflex} and {@link ShadowProwl} into the world for {@code BlackThunderLayer}: where it stands, how much room it has, the darkened light, the cat's arms and the sound. {@code visual.flowingMagic} off = the layer draws its older look.
+ * Puts {@link ThunderAwakening}, {@link ThunderFang}, {@link ThunderStep}, {@link ThunderPounce}, {@link ThunderDomain}, {@link CatReflex}, {@link ShadowProwl} and {@link PredatorMark} into the world for {@code BlackThunderLayer}: where it stands, how much room it has, the darkened light, the cat's arms and the sound. {@code visual.flowingMagic} off = the layer draws its older look.
  * Cost: at most 2,600 faces for the first awakening of a frame, half the detail for the next two, a fifth for the rest; about 580 for an aura (the first four), then less; both less with the distance. A bite counts like an awakening for its 31 ticks and is about 60 faces after that; a step counts like one for its 26. A pounce is about 430 faces for 14 ticks (the first three of a frame), then less. A domain is about 1,190 faces for the first of a frame, a strike of it about 650 for 20 ticks. A dodge is about 210 faces for 25 ticks. A prowl is about 600 faces for 24 ticks (the first two of a frame), its first blow about 440 for 18; the dark edge of your own view is 240, for yourself alone. Render thread only.
  */
 public final class ThunderFlow {
@@ -194,6 +194,24 @@ public final class ThunderFlow {
         }
     }
 
+    /** The mark on a foe: how many pieces, whether the last one is new, its size, where her hand was, and since when it is lost (-1 = it holds). */
+    private static final class Mark {
+        final VfxInstance inst; final int pieces; final boolean fresh; final float yaw, foe, wide, handX, handY, handZ; Vec3 at; float lost = -1;
+        Mark(ClientLevel level, VfxInstance inst, Mark old) {
+            this.inst = inst; at = inst.payload.from();
+            int id = inst.payload.followEntity(), cat = (int) inst.seed;
+            Entity e = level.getEntity(id), c = level.getEntity(cat);
+            pieces = Math.clamp((int) inst.payload.power(), 1, 5);
+            fresh = pieces < 5 || old == null || old.pieces < 5 || old.lost >= 0 || old.inst.payload.followEntity() != id;
+            float tall = e == null ? 10 * (inst.payload.power() - (int) inst.payload.power()) : e.getBbHeight();
+            foe = Math.clamp(tall / 1.8f, 0.3f, 2.5f); wide = Math.clamp(e == null ? 0.3f : e.getBbWidth() / 2, 0.15f, 1.5f);
+            Vec3 way = c == null ? new Vec3(0, 0, 1.9) : at.subtract(c.position());
+            yaw = (float) Math.atan2(way.x, way.z);
+            boolean mine = Bite.eyes(cat);
+            handX = mine ? -0.62f : -0.34f; handY = (float) -way.y + (mine ? 0.95f : 1.2f); handZ = (mine ? 0.75f : 0.5f) - (float) way.horizontalDistance();
+        }
+    }
+
     private static final Map<Integer, Stage> STAGES = new HashMap<>();
     private static final Map<Integer, Worn> WORN = new HashMap<>();
     /** By the cat that bites (the payload's seed is its id): it has one bite at a time. */
@@ -210,15 +228,17 @@ public final class ThunderFlow {
     private static final Map<Integer, Prowl> PROWLS = new HashMap<>();
     /** By the cat that struck out of it (the payload's seed is its id). */
     private static final Map<Integer, Ambush> AMBUSHES = new HashMap<>();
+    /** By the cat whose prey it is (the payload's seed is its id): it has one prey at a time. */
+    private static final Map<Integer, Mark> MARKS = new HashMap<>();
     private static final SoundEvent SOUND = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.awaken")), FANG = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.fang")), DASH = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_cat.step"));
     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f(), FLAT = new Matrix4f();
     private static final Vector3f CAT = new Vector3f();
     private static final float OWN_TURN = 2.45f, OWN_BOW = 0.45f, DARK = 0.52f, BITE_DARK = 0.30f;
-    private static int frame, stages, auras, bites, steps, pounces, lands, strikes, dodges, prowls;
+    private static int frame, stages, auras, bites, steps, pounces, lands, strikes, dodges, prowls, marks;
 
-    public static boolean takes(VfxShape s) { return (s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_AURA || s == VfxShape.BLACK_THUNDER_FANG || s == VfxShape.BLACK_THUNDER_STEP || s == VfxShape.BLACK_THUNDER_ARC || s == VfxShape.CAT_SOVEREIGN_DOMAIN || s == VfxShape.CAT_SOVEREIGN_STRIKE || s == VfxShape.CAT_REFLEX || s == VfxShape.CAT_SHADOW_PROWL) && SolidSpells.flowing(); }
-    public static void clear() { STAGES.clear(); WORN.clear(); BITES.clear(); STEPS.clear(); LANDS.clear(); STRIKES.clear(); DODGES.clear(); PROWLS.clear(); AMBUSHES.clear(); hiddenTill = 0; veil = 0; }
-    public static int planCost(VfxInstance inst, double distance) { return inst.shape == VfxShape.BLACK_THUNDER_ARC ? distance > 32 ? 900 : 1800 : inst.shape == VfxShape.CAT_SOVEREIGN_STRIKE ? distance > 32 ? 1400 : 2700 : inst.shape == VfxShape.CAT_REFLEX ? 1000 : inst.shape == VfxShape.CAT_SHADOW_PROWL ? 2600 : inst.shape == VfxShape.BLACK_THUNDER_FANG && inst.age() > ThunderFang.GONE ? 400 : inst.shape != VfxShape.BLACK_THUNDER_AURA ? FlowDraw.planCost(distance) : distance > 48 ? 700 : 2400; }
+    public static boolean takes(VfxShape s) { return (s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_AURA || s == VfxShape.BLACK_THUNDER_FANG || s == VfxShape.BLACK_THUNDER_STEP || s == VfxShape.BLACK_THUNDER_ARC || s == VfxShape.CAT_SOVEREIGN_DOMAIN || s == VfxShape.CAT_SOVEREIGN_STRIKE || s == VfxShape.CAT_REFLEX || s == VfxShape.CAT_SHADOW_PROWL || s == VfxShape.CAT_PREDATOR_MARK) && SolidSpells.flowing(); }
+    public static void clear() { STAGES.clear(); WORN.clear(); BITES.clear(); STEPS.clear(); LANDS.clear(); STRIKES.clear(); DODGES.clear(); PROWLS.clear(); AMBUSHES.clear(); MARKS.clear(); hiddenTill = 0; veil = 0; }
+    public static int planCost(VfxInstance inst, double distance) { return inst.shape == VfxShape.BLACK_THUNDER_ARC ? distance > 32 ? 900 : 1800 : inst.shape == VfxShape.CAT_SOVEREIGN_STRIKE ? distance > 32 ? 1400 : 2700 : inst.shape == VfxShape.CAT_REFLEX ? 1000 : inst.shape == VfxShape.CAT_SHADOW_PROWL ? 2600 : inst.shape == VfxShape.CAT_PREDATOR_MARK ? inst.age() < 12 ? 2800 : 2000 : inst.shape == VfxShape.BLACK_THUNDER_FANG && inst.age() > ThunderFang.GONE ? 400 : inst.shape != VfxShape.BLACK_THUNDER_AURA ? FlowDraw.planCost(distance) : distance > 48 ? 700 : 2400; }
 
     public static void spawn(VfxInstance inst) {
         ClientLevel level = Minecraft.getInstance().level;
@@ -259,6 +279,14 @@ public final class ThunderFlow {
             if (me != null && me.getId() == (int) inst.seed) hiddenTill = 0;
             return;
         }
+        if (inst.shape == VfxShape.CAT_PREDATOR_MARK) {
+            MARKS.values().removeIf(k -> k.inst.done());
+            Mark old = MARKS.get((int) inst.seed);
+            if (inst.payload.power() == 0) { if (old != null && old.lost < 0) old.lost = old.inst.age(); return; }
+            if (old != null) old.inst.expire();                                                     // one running effect for each cat, however fast she strikes
+            MARKS.put((int) inst.seed, new Mark(level, inst, old));
+            return;
+        }
         if (inst.shape == VfxShape.BLACK_THUNDER_FANG) {
             BITES.values().removeIf(b -> b.inst.done());
             Bite b = new Bite(inst, level.getEntity(id));
@@ -296,7 +324,7 @@ public final class ThunderFlow {
     /** Draws the effect and says so, or false = the layer draws its older look. */
     public static boolean render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (!takes(inst.shape)) return false;
-        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); stages = auras = bites = steps = pounces = lands = strikes = dodges = prowls = 0; }
+        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); stages = auras = bites = steps = pounces = lands = strikes = dodges = prowls = marks = 0; }
         if (inst.shape == VfxShape.BLACK_THUNDER_FANG) { bite(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.BLACK_THUNDER_STEP) { step(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.BLACK_THUNDER_ARC) { pounce(inst, ctx, buf); return true; }
@@ -304,6 +332,7 @@ public final class ThunderFlow {
         if (inst.shape == VfxShape.CAT_SOVEREIGN_STRIKE) { strike(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.CAT_REFLEX) { dodge(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.CAT_SHADOW_PROWL) { if (inst.payload.power() > 0) prowl(inst, ctx, buf); else ambush(inst, ctx, buf); return true; }
+        if (inst.shape == VfxShape.CAT_PREDATOR_MARK) { mark(inst, ctx, buf); return true; }
         int id = inst.payload.followEntity();
         Stage s = STAGES.get(id);
         boolean own = FollowerFxLayer.ownEyes(inst);
@@ -464,6 +493,37 @@ public final class ThunderFlow {
         int nth = prowls++;
         FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth < 2 ? 1f : nth < 6 ? 0.5f : 0.2f) * far(a.at.distanceTo(ctx.camPos)));
         ShadowProwl.strike(FlowDraw.MESH, inst.ageTicks(ctx.partialTick));
+        FlowDraw.put(AT, buf);
+    }
+
+    /** The paw on the prey. It looks at whoever looks at it, in front of the foe's arms but never past a wall, and falls to ash when the mark is lost or the foe dies. */
+    private static void mark(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        Mark k = MARKS.get((int) inst.seed);
+        if (k == null || k.inst != inst) return;
+        int id = inst.payload.followEntity();
+        Entity foe = ctx.level.getEntity(id);
+        float t = inst.ageTicks(ctx.partialTick), end = inst.duration - PredatorMark.ASH;
+        if (k.lost < 0 && (t >= end || foe == null || foe instanceof LivingEntity e && e.isDeadOrDying())) k.lost = Math.min(t, end);
+        if (k.lost >= 0 && t - k.lost >= PredatorMark.ASH) { inst.expire(); return; }
+        if (foe != null) {
+            if (foe.isInvisible() || Bite.eyes(id)) return;                                         // it must not give somebody away, nor stand in the prey's own view
+            k.at = foe.getPosition(ctx.partialTick);
+        }
+        Entity me = Minecraft.getInstance().player;
+        int mine = me == null ? -1 : me.getId();
+        if ((int) inst.seed != mine) for (Mark o : MARKS.values())                                  // two cats, one prey: your own mark, else the newest
+            if (o != k && o.lost < 0 && !o.inst.done() && o.inst.payload.followEntity() == id && ((int) o.inst.seed == mine || o.inst.age() < inst.age())) return;
+        Vec3 mid = k.at.add(0, PredatorMark.MIDDLE * k.foe, 0), way = ctx.camPos.subtract(mid);
+        float far = (float) way.length(), want = Math.min(1.4f * k.wide + 0.3f, far - 0.6f);
+        if (far < 0.7f) return;
+        float deep = Math.max(0.05f, Math.min(want, (float) free(ctx.level, mid, way.scale(1 / far), want + 0.15, want + 0.15) - 0.12f));
+        PredatorMark.foe = k.foe; PredatorMark.deep = deep;
+        PredatorMark.s = Math.min(PredatorMark.size(k.foe, k.wide) * Math.clamp((far - deep) / Math.max(0.1f, far - k.wide - 0.16f), 0.4f, 1.2f), 0.5f * (far - deep));      // nearer to you, but not larger; close up it leaves you your view
+        PredatorMark.handX = k.handX; PredatorMark.handY = k.handY; PredatorMark.handZ = k.handZ;
+        AT.translation((float) (k.at.x - ctx.camPos.x), (float) (k.at.y - ctx.camPos.y), (float) (k.at.z - ctx.camPos.z)).rotateY(k.yaw);
+        int nth = marks++;
+        FlowDraw.begin(AT, ctx, 1f, ctx.detail * (nth < 2 ? 1f : nth < 6 ? 0.5f : 0.2f) * far(far));
+        PredatorMark.draw(FlowDraw.MESH, k.pieces, k.fresh, t, k.lost < 0 ? -1 : t - k.lost, ctx.level.getGameTime() % 24000 + ctx.partialTick);
         FlowDraw.put(AT, buf);
     }
 

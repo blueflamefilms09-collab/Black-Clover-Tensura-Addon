@@ -198,5 +198,11 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Admin:** no new command: `/blackcat ready <player>` ends the wait, `/blackcat race <player> 2` gives the rank, a hit shows the great cat.
 - **Not done:** no sound of its own; two real players untested.
 
-## Predator Mark in its new look: PREVIEW only, not in the mod
-Film `docs/owner/fran_race/mark_film.mp4`, draft `tools/fran_race/mark_draft/PredatorMark.java`. A paw of black lightning is burnt into the foe, one piece for every hit that counts (the first hit gives none, as today): the pad, then four toes. The fifth piece makes it whole: gold, four claws, a cat's eye in the pad. It STAYS on the foe until the mark is lost (another foe, or `markSeconds`), then falls to ash; today's slashes last 0.9 s. The rules and numbers stay as they are. At most 662 faces for a moment at the fifth piece.
+## Predator Mark in its new look (film `docs/owner/fran_race/mark_film.mp4`, approved by the owner)
+- **NEW:** a paw of black lightning is burnt into the foe, one piece for every hit that counts (the first hit gives none, as before): the pad, then four toes; empty places are thin outlines. The fifth piece makes it whole: gold, the foe cracks, four claws, a cat's eye in the pad that blinks. Every later hit makes it flare. It stays as long as the mark holds and falls to ash when it is lost (another foe, `markSeconds` over, the foe dies).
+- **REPLACED:** the look of Predator Mark only (the slashes). Rules, numbers and the skill text are unchanged.
+- **KEPT:** the older slashes with `visual.flowingMagic` off, 18 ticks as before.
+- **To know:** it always looks at the viewer, stands in front of the foe's arms but never past a wall, and gets smaller close up so your view stays free. Not drawn on an invisible foe, nor in the marked player's own first-person view. Two cats on one foe: you see your own mark, else the newest. With `markMax` under 5 the paw never becomes whole, as the older ring did not.
+- **Cost, worst case:** one running effect for each cat (a new hit ends the last one). At most 672 faces in the 12 ticks after a hit, 464 while it stays; the first two of a frame in full, the next four with half the detail, the rest a fifth (planned 2,800, then 2,000 vertices). At most one short block look a frame for each drawn mark. One packet a hit as before; the hit that changes prey now sends one tiny packet (it sent none), so never more than one a hit.
+- **Admin:** no new command: `/blackcat race <player> 3` gives the rank, then hit one foe six times.
+- **Not done:** no sound of its own; two real players untested.
