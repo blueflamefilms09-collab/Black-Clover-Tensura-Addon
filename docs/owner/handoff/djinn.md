@@ -304,7 +304,7 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - **Seen in the real game** (one player, software renderer): `docs/previews/djinn_armour/blocks_in_game_{3,4}.jpg`; Barbatos' bow got more metal and leaves after that picture. Not seen: several players, a real graphics card, a set on a boss, the poleaxe swinging; dark twins and inventory icons still show the older weapons.
 - **Light fixed for all nineteen block-built sets and weapons (also the nine already released):** the kit wrote the normal of every box pointing inward, so the game lit each face as if it looked the other way. `RemadeWeaponsTest` found it on Belial's scythe. Shapes and skins did not change. The older `n_` sets (`djinnBlockyArmour = true`) still have the old light.
 
-### The 17 custom Djinns, the same way (2026-12-28; the owner: "Now do the 17 custom Djinns the same way" ... "Continue"; NOT yet approved for the merge)
+### The 17 custom Djinns, the same way (2026-12-28; the owner: "Now do the 17 custom Djinns the same way" ... "Continue"; the yes for the merge: "Merge the 17", 2026-12-28)
 
 - **Sets** (`djinn/b_<id>/`, 384 skins, recipes `tools/relics/djinn_blocky_<id>2.py`, written by a script, not Blender or Blockbench). They are not in Magi; element, name, weapon type and every number stay, only the look is new. Each has a silhouette of its own; only Haagenti has wings, nobody has a ring:
   Marchosias a wolf's head as a hood, ruff, ribs of embers; Sitri a rising half sun, long hair, white robe, leopard pelt; Bifron a second face on the back of the head, forked horns, storm rods; Bael closed crown, beard, ermine and red mantle; Shax a dove's hood, a cloth over the mouth, a cloak of feathers, a bell without a clapper;
@@ -318,7 +318,7 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - Cost: 1,104 (Seere) to 3,276 (Camio) quads close by, 429 to 1,206 far away; the weapons as above. Same limits as before: four wearers in full, the rest light, none beyond 48 blocks. No new entity, packet or particle.
 - Seen in the real game: all 17, Half Equip, Full Equip from the front and the back, and the player's own eyes (`docs/previews/djinn_armour/custom_in_game_1..5.jpg`).
 
-### The 17 custom Djinns: weapons from Blender, a hold you can see, a summoning move each (2026-12-28; the owner: "Add weapons and moves"; NOT yet approved for the merge)
+### The 17 custom Djinns: weapons from Blender, a hold you can see, a summoning move each (2026-12-28; the owner: "Add weapons and moves"; the yes for the merge: "Merge the 17", 2026-12-28)
 
 - **NEW, weapons made in Blender** (`tools/blender/djinn/weapons_all.py`, baked, 512 skins, 791 to 1483 quads; put in with `port_weapons.py <dir> <ids>` run by Blender's Python). They replace the block-built weapons of the paragraph above, which the owner turned down;
   the first looks stay in the Classic Looks add-on (`vassalForms.classicKatanas`). Element, name, weapon type, length, reach, damage and price did not change. Balam keeps the idea of his first Blender weapon.
