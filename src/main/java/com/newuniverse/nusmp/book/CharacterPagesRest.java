@@ -1,6 +1,5 @@
 package com.newuniverse.nusmp.book;
 
-import com.newuniverse.nusmp.book.pages15.Pages15Kit;
 import com.newuniverse.nusmp.vfx.SpellLooks;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -35,14 +34,11 @@ public final class CharacterPagesRest {
             BookPage.mid("scarlet_braided_spear", "Briar Magic: Scarlet-Braided Beautiful Battle Spear", CharacterArtsRest::scarletBraidedSpear).withCooldown(260).withAnim("thrust")));
 
     // ---------------------------------------------------------------- Rill Boismortier (Painting Magic)
-    /** The spell sends a drawing of its own; what it sends through its book is the look before it. */
-    private static BookPage.Cast own(int look, BookPage.Cast c) { return Pages15Kit.looked(look, SpellLooks.HIDE, c); }
-
     private static final List<BookPage> PAINTING = register("book_painting", List.of(
-            BookPage.mid("souterrain_groundswell", "Painting Magic: Souterrain Groundswell", own(SpellLooks.GROUNDSWELL, CharacterArtsRest::souterrainGroundswell)).withCooldown(240).withAnim("sweep"),
-            BookPage.mid("sirenes_game", "Painting Magic: Sirene's Game", own(SpellLooks.SIRENS, CharacterArtsRest::sirenesGame)).withCooldown(240).withAnim("sweep"),
-            BookPage.zone("four_headed_lindworm", "Painting Magic: Four-Headed Lindworm", own(SpellLooks.LINDWORM, CharacterArtsRest::fourHeadedLindworm)).withCooldown(500).withAnim("sweep"),
-            BookPage.zone("vouivres_shout", "Painting Magic: Phantom Dragon Vouivre's Shout", own(SpellLooks.VOUIVRE, CharacterArtsRest::vouivresShout)).withCooldown(500).withAnim("sweep"),
+            BookPage.mid("souterrain_groundswell", "Painting Magic: Souterrain Groundswell", CharacterArtsRest.own(SpellLooks.GROUNDSWELL, CharacterArtsRest::souterrainGroundswell)).withCooldown(240).withAnim("sweep"),
+            BookPage.mid("sirenes_game", "Painting Magic: Sirene's Game", CharacterArtsRest.own(SpellLooks.SIRENS, CharacterArtsRest::sirenesGame)).withCooldown(240).withAnim("sweep"),
+            BookPage.zone("four_headed_lindworm", "Painting Magic: Four-Headed Lindworm", CharacterArtsRest.own(SpellLooks.LINDWORM, CharacterArtsRest::fourHeadedLindworm)).withCooldown(500).withAnim("sweep"),
+            BookPage.zone("vouivres_shout", "Painting Magic: Phantom Dragon Vouivre's Shout", CharacterArtsRest.own(SpellLooks.VOUIVRE, CharacterArtsRest::vouivresShout)).withCooldown(500).withAnim("sweep"),
             BookPage.zone("souterrain_giant", "Painting Magic: Souterrain Giant", CharacterArtsRest::souterrainGiant).withCooldown(600).withAnim("sweep"),
             BookPage.signature("twilight_of_valhalla", "Painting Magic: Twilight of Valhalla", CharacterArtsRest::twilightOfValhalla).withCooldown(1500).withAnim("sweep")));
 

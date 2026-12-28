@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.book;
 
 import com.newuniverse.nusmp.balance.BalanceLaw;
+import com.newuniverse.nusmp.book.pages15.Pages15Kit;
 import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
@@ -49,6 +50,9 @@ public final class CharacterArtsRest {
     private static void hidden(ServerPlayer p, int look, VfxShape shape, Vec3 from, Vec3 to, int color, int ticks, float power) {
         VfxSpawn.look(p.serverLevel(), look, SpellLooks.HIDE, shape, null, from, to, color, ticks, power);
     }
+
+    /** The spell sends a drawing of its own; what it sends through its book is the look before it. */
+    static BookPage.Cast own(int look, BookPage.Cast c) { return Pages15Kit.looked(look, SpellLooks.HIDE, c); }
 
     /** Straight ahead, level, also for one who looks at their feet. */
     private static Vec3 ahead(ServerPlayer p) { return Vec3.directionFromRotation(0, p.getYRot()); }

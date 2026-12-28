@@ -103,7 +103,7 @@ final class PaintLegends {
     // ------------------------------------------------------------------ Phantom Dragon Vouivre's Shout
     /** She hangs in the air ahead and to the side of the one who paints her. */
     static void vouivre(MagicMesh m, float t, float dur, int tint) {
-        float in = clamp(t / 5), gone = smooth((t - dur + 9) / 9), left = 1 - gone, pitch = pitch(tint), ct = cos(pitch), st = sin(pitch), far = Math.max(2, reach(tint)), x = 9.2f, z = -5.4f, flap = sin(t * 0.42f), y = 1.5f + 0.22f * flap - 1.5f * gone, size = 0.084f, shout = smooth(t / 3) * (1 - smooth((t - 15) / 6)), aim = -0.66f;
+        float in = clamp(t / 5), gone = smooth((t - dur + 9) / 9), left = 1 - gone, pitch = pitch(tint), ct = cos(pitch), st = sin(pitch), far = Math.max(2, reach(tint)), x = 9.2f, z = -5.4f, flap = sin(t * 0.42f), y = 1.5f + 0.22f * flap - 1.5f * gone, size = 0.084f, shout = smooth(t / 3) * (1 - smooth((t - 20) / 6)), aim = -0.66f;
         rays(m, x + 1.5f, y + 4, z, 6.0f * ease(t / 6), t, 0xFFC9A0F0, 0.7f * left); m.halo(x + 0.6f, y + 3.6f, z, 1.8f, 4.4f * ease(t / 5), alpha(0xFFB070E8, 0.30f * left));
         for (int i = 0; i < 3; i++) splat(m, x + 0.4f * i, 0.04f + 0.01f * i, z + 0.7f * (i - 1), (2.8f - 0.5f * i) * ease(t / 5), i * 2, i == 1 ? 0xFFF4F2FA : 0xFF3A1E48, 0.9f * left);
         PaintFigure.rest(); PaintFigure.bend(0, 0.16f - 0.35f * pitch + 0.16f * shout, 0, 0.04f * flap); PaintFigure.bend(1, -0.12f - 0.55f * pitch - 0.25f * shout + 0.05f * sin(t * 2.2f) * shout, 0, 0);
@@ -111,7 +111,7 @@ final class PaintLegends {
         PaintFigure.bend(6, 0.30f + 0.1f * flap, 0, 0); PaintFigure.bend(7, 0.55f - 0.1f * flap, 0, 0); for (int i = 0; i < 4; i++) PaintFigure.bend(8 + i, i == 0 ? -0.75f : 0.32f + 0.08f * sin(t * 0.25f - i), 0.18f + 0.16f * sin(t * 0.2f - i * 0.8f), 0);
         PaintFigure.VOUIVRE.draw(m, x, y, z, size, PI / 2 + aim, 0, -9, mix(-1.5f, 9, in), 0.9f, alpha(WHITE, left));
         // the shout: from her mouth to the line the brush points along, then on to where it strikes
-        float mx = x + 1.0f, my = y + 4.9f + 0.5f * st, mz = z + 1.6f, head = Math.min(far, 2.2f * t + 2), tail = Math.max(0, 2.2f * (t - 9)); int c = m.some(14, 8);
+        float mx = x + 1.0f, my = y + 4.9f + 0.5f * st, mz = z + 1.6f, head = Math.min(far, 2.2f * t + 2), tail = Math.max(0, 4.4f * (t - 17)); int c = m.some(14, 8);
         if (tail < head - 0.5f && left > 0.05f) {
             for (int i = 0; i < c; i++) { float f = i / (c - 1f), s = mix(tail, head, f), on = smooth(s / 13), sx = s * ct, sy = 1.62f + s * st; X[i] = mix(mx, Math.max(mx, sx), on); Y[i] = mix(my, sy, on); Z[i] = mix(mz, 0, on); W[i] = (0.22f + 0.75f * smooth(s / 12)) * (1 + 0.10f * sin(s * 1.4f - t * 1.6f)); }
             float ex = X[c - 1], ey = Y[c - 1], ez = Z[c - 1], dx = ex - X[c - 2], dy = ey - Y[c - 2], dz = ez - Z[c - 2], d = Math.max(1e-3f, (float) Math.sqrt(dx * dx + dy * dy + dz * dz));
