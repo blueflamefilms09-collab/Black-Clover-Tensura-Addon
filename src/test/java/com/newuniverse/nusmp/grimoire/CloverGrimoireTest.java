@@ -26,7 +26,7 @@ class CloverGrimoireTest {
         s = s.substring(s.indexOf('{', s.indexOf("enum ")));
         Matcher m = Pattern.compile("(?m)^    ([A-Z][A-Z_0-9]+)\\(").matcher(s);
         List<String> out = new ArrayList<>();
-        while (m.find()) out.add(m.group(1));
+        while (m.find()) if (!com.newuniverse.nusmp.core.magic.profile.MagicKeys.isRemoved(m.group(1))) out.add(m.group(1));
         return out;
     }
 
@@ -37,7 +37,7 @@ class CloverGrimoireTest {
     }
 
     private static byte[] fine(String name) throws Exception {
-        BufferedImage im = ImageIO.read(SHEETS.resolve(name + ".png").toFile());
+        BufferedImage im = ImageIO.read((name.startsWith("old/") ? Path.of(SHEETS.toString().replace("main", "classic")) : SHEETS).resolve(name + ".png").toFile());
         int k = name.startsWith("old/") ? 1 : 2, w = CloverPainter.W * k;
         assertEquals(w, im.getWidth(), name);
         assertEquals(CloverPainter.H * k, im.getHeight(), name);
@@ -53,7 +53,7 @@ class CloverGrimoireTest {
     @Test
     void everyMagicHasItsOwnBook() throws Exception {
         List<String> magics = names("blackclover/MagicType.java");
-        assertTrue(magics.size() >= 105, "found " + magics.size());
+        assertTrue(magics.size() >= 101, "found " + magics.size());
         Set<Integer> seen = new HashSet<>();
         for (String m : magics) {
             CloverDesign d = CloverDesign.ofMagic(m);
@@ -244,7 +244,7 @@ class CloverGrimoireTest {
     @Test
     void theRedrawnCoversKeepTheOnesOfBefore() throws Exception {
         List<CloverDesign> great = CloverDesign.all().values().stream().filter(CloverDesign::great).toList();
-        assertEquals(79, great.size());
+        assertEquals(75, great.size());
         for (CloverDesign d : CloverDesign.all().values()) if (!d.own()) sheet("old/" + d.name());      // the switch back needs them
         for (CanonBook b : CanonBook.values()) if (b != CanonBook.JULIUS) {
             BookLook look = BookLook.resolve(b.cover, b.magic, b.id(), 0);
@@ -276,7 +276,7 @@ class CloverGrimoireTest {
     @Test
     void theOldLookIsOneSettingAway() throws Exception {
         String conf = Files.readString(SRC.resolve("grimoire/GrimoireRevampConfig.java")), model = Files.readString(SRC.resolve("client/grimoire/GrimoireBakedModel.java")), fl = Files.readString(SRC.resolve("client/grimoire/GrimoireFloatClient.java"));
-        assertTrue(conf.contains("define(\"cloverGrimoires\", true)") && conf.contains("defineInRange(\"openGrimoireSize\", 0.5, 0.25, 1.0)"));
+        assertTrue(conf.contains("define(\"cloverGrimoires\", true)") && conf.contains("defineInRange(\"grimoireOpenSize\", 1.0, 0.25, 1.5)") && conf.contains("defineInRange(\"grimoireDistance\", 1.0, 0.6, 3.0)"));
         assertTrue(model.contains("GrimoireRevampConfig.clover()") && model.contains("GrimoireRevampPlan") == false && model.contains("viewFor(GrimoireItem.look(stack).key("), "the model of before is still there");
         assertTrue(fl.contains("GrimoireRevampConfig.clover()") && fl.contains("juliusCylinder(pose"), "Julius keeps his drum");
         assertFalse(Files.readString(SRC.resolve("grimoire/CloverPainter.java")).toLowerCase(Locale.ROOT).contains("net.minecraft"));

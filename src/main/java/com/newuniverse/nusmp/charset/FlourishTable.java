@@ -19,7 +19,7 @@ public final class FlourishTable {
 
     private static final Map<String, List<Layer>> BY_CANON = Map.ofEntries(
             Map.entry("charlotte", List.of(new Layer("BRIAR_FX2", Where.FEET, 0xFF3A6AD8, 26, 1.6f), new Layer("BRIAR_FX3", Where.AIM, 0xFFC8202C, 20, 1.0f))),
-            Map.entry("jack", List.of(new Layer("SLASH_BLADES", Where.FEET, 0xFF30D090, 14, 1.2f), new Layer("SLASH_WAVE", Where.LINE, 0xFF9CFFD8, 14, 1.0f))),
+            Map.entry("jack", List.of(new Layer("SLASH_BLADES", Where.FOLLOW, 0xFF48FF7A, 60, 1f), new Layer("SLASH_WAVE", Where.LINE, 0xFF9CFFD8, 14, 1.0f))),
             Map.entry("rill", List.of(new Layer("PAINT_PALETTE", Where.FEET, 0xFFFFC84A, 24, 1.4f), new Layer("PAINT_SPLAT", Where.AIM, 0xFF3A7BFF, 18, 1.2f))),
             Map.entry("dorothy", List.of(new Layer("DREAM_MANIFEST", Where.FEET, 0xFFE88AA0, 28, 1.4f), new Layer("DREAM_TRANSITION", Where.AIM, 0xFFF0B0D8, 20, 1.0f))),
             Map.entry("zenon", List.of(new Layer("BONE_FX1", Where.AIM, 0xFFE0E0EC, 20, 1.2f), new Layer("SPACE_CRACK", Where.AIM, 0xFF8A5AD0, 18, 1.0f))),

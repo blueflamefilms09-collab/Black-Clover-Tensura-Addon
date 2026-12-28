@@ -21,12 +21,31 @@ public final class MagicMesh {
     public static final int ICE = 34;
     /** A band of star runes, small signs of the sky joined by hairlines between two fine rails. It repeats along {@code u} and is eight times as long as high, for {@link #node}. */
     public static final int STAR_RUNES = 35;
+    /** The named grimoire spells, Time and Sealing Magic (client.flow): three sigils, the clock face, and two bands for {@link #node} that repeat along {@code u} (Roman numerals 16 times as long as high, seal runes 8 times). */
+    public static final int SIGIL_STAR = 36, SIGIL_THORN = 37, SIGIL_CLOCK = 38, NUMERALS = 39, SIGIL_SEAL = 40, RUNES_SEAL = 41;
+    /** The atlas of the solid things: throne sword, rose column, bookcase ({@code magic.Props}). */
+    public static final int PROPS = 42;
+    /** The Black Thunder Awakening (client.flow.ThunderAwakening): its sigil, the tiger's fur (firm) and the stripes over it, a bolt that burns along both edges, a tuft of its mane. */
+    public static final int THUNDER_SIGIL = 43, FUR = 44, STRIPE = 45, BOLT = 46, TUFT = 47;
+    /** The avatar skill (client.avatar): the loom, the twins and the web of selves, and cloth of light that repeats at every edge. */
+    public static final int SIGIL_LOOM = 48, SIGIL_TWINS = 49, SIGIL_SELVES = 50, WEAVE = 51;
+    /** The newer followers (the *Moves classes): a drawing of light (sigil, letters, whatever they need) and one sheet for their solid things each. */
+    public static final int SIGN_HEARTHGUARD = 52, KIT_HEARTHGUARD = 53, SIGN_THORNBOW = 54, KIT_THORNBOW = 55, SIGN_DUSK_ACOLYTE = 56, KIT_DUSK_ACOLYTE = 57, SIGN_IRONVINE = 58, KIT_IRONVINE = 59, SIGN_SPARKWRIGHT = 60, KIT_SPARKWRIGHT = 61, SIGN_MISTWALKER = 62, KIT_MISTWALKER = 63;
+    /** The billows of Half-Cold Half-Hot: eight frames of 32 side by side ({@link #billow}). */
+    public static final int HCHH_FIRE = 64;
+    /** The seven newer SSR followers: the painted sheet of their solid things (an odd number, so it is firm) and their casting sigil. */
+    public static final int KIT_EMBERWING = 65, SIGN_EMBERWING = 66, KIT_FROSTWEAVER = 67, SIGN_FROSTWEAVER = 68, KIT_SUNPETAL = 69, SIGN_SUNPETAL = 70, KIT_RAVENSHOT = 71, SIGN_RAVENSHOT = 72, KIT_GRANITE = 73, SIGN_GRANITE = 74, KIT_FANDANCE = 75, SIGN_FANDANCE = 76, KIT_RUNEBOUND = 77, SIGN_RUNEBOUND = 78;
     public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face",
-        "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora", "magic_milky", "magic_sigil_moon", "magic_chain", "magic_rime", "magic_crown", "magic_silk", "magic_ice", "magic_star_runes"};
+        "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora", "magic_milky", "magic_sigil_moon", "magic_chain", "magic_rime", "magic_crown", "magic_silk", "magic_ice", "magic_star_runes",
+        "magic_sigil_star", "magic_sigil_thorn", "magic_sigil_clock", "magic_numerals", "magic_sigil_seal", "magic_runes_seal", "magic_props",
+        "thunder_sigil", "thunder_fur", "thunder_stripe", "thunder_bolt", "thunder_tuft",
+        "magic_sigil_loom", "magic_sigil_twins", "magic_sigil_selves", "magic_weave",
+        "magic_sign_hearthguard", "magic_kit_hearthguard", "magic_sign_thornbow", "magic_kit_thornbow", "magic_sign_dusk_acolyte", "magic_kit_dusk_acolyte", "magic_sign_ironvine", "magic_kit_ironvine", "magic_sign_sparkwright", "magic_kit_sparkwright", "magic_sign_mistwalker", "magic_kit_mistwalker", "hchh_fire",
+        "magic_kit_emberwing", "magic_sign_emberwing", "magic_kit_frostweaver", "magic_sign_frostweaver", "magic_kit_sunpetal", "magic_sign_sunpetal", "magic_kit_ravenshot", "magic_sign_ravenshot", "magic_kit_granite", "magic_sign_granite", "magic_kit_fandance", "magic_sign_fandance", "magic_kit_runebound", "magic_sign_runebound"};
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
     public static final int EVEN = 0, CORE = 1, RIM = 2, LAMP = 3;
     /** The firm pictures: drawn first, without light, and they hide what is behind them. */
-    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE || tex == ICE; }
+    public static boolean firm(int tex) { return tex == MOON || tex == MOON_FACE || tex == ICE || tex == PROPS || tex == FUR || tex > WEAVE && (tex - WEAVE) % 2 == 0; }
     private static final int POINTS = 65;
     private static final float TAU = (float) (Math.PI * 2);
 
@@ -72,6 +91,7 @@ public final class MagicMesh {
     public float eye(int axis) { return axis == 0 ? ex : axis == 1 ? ey : ez; }
 
     /** Fewer pieces far away, never under {@code least}. */
+    public float detail() { return detail; }
     public int some(int n, int least) { return Math.max(least, Math.round(n * detail)); }
 
     // ------------------------------------------------------------------ shapes
@@ -83,6 +103,17 @@ public final class MagicMesh {
         warp(x, y, z);
         x = w[0]; y = w[1]; z = w[2];
         raw(t, light, x - ax - bx, y - ay - by, z - az - bz, x + ax - bx, y + ay - by, z + az - bz, x + ax + bx, y + ay + by, z + az + bz, x - ax + bx, y - ay + by, z - az + bz, 0, 1, 1, 1, 1, 0, 0, 0, argb, argb, argb, argb);
+    }
+
+    /** One frame of a picture that holds {@code frames} side by side, always facing you: {@code life} 0..1 picks it. */
+    public void billow(int t, boolean light, float x, float y, float z, float half, float turn, int frames, float life, int argb) {
+        if (half <= 0.004f || argb >>> 24 < 3) return;
+        float c = cos(turn) * half, s = sin(turn) * half;
+        float ax = rx * c + ux * s, ay = ry * c + uy * s, az = rz * c + uz * s, bx = ux * c - rx * s, by = uy * c - ry * s, bz = uz * c - rz * s;
+        warp(x, y, z);
+        x = w[0]; y = w[1]; z = w[2];
+        float u = Math.min(frames - 1, (int) (clamp(life) * frames)) / (float) frames, v = u + 1f / frames;
+        raw(t, light, x - ax - bx, y - ay - by, z - az - bz, x + ax - bx, y + ay - by, z + az - bz, x + ax + bx, y + ay + by, z + az + bz, x - ax + bx, y - ay + by, z - az + bz, u, 1, v, 1, v, 0, u, 0, argb, argb, argb, argb);
     }
 
     /** A flame, a spark or a drop drawn out along a direction, still facing you. */
@@ -342,6 +373,9 @@ public final class MagicMesh {
     private void quad(int t, boolean light, float[] a, int i, float[] b, int j, float[] c, int k, float[] d, int l, float u0, float v0, float u1, float v1, float u2, float v2, float u3, float v3, int c0, int c1, int c2, int c3) {
         raw(t, light, a[i], a[i + 1], a[i + 2], b[j], b[j + 1], b[j + 2], c[k], c[k + 1], c[k + 2], d[l], d[l + 1], d[l + 2], u0, v0, u1, v1, u2, v2, u3, v3, c0, c1, c2, c3);
     }
+
+    /** One free face: four corners x, y, z, u, v in {@code q} and their colours. */
+    public void face(int t, boolean light, float[] q, int[] c) { raw(t, light, q[0], q[1], q[2], q[5], q[6], q[7], q[10], q[11], q[12], q[15], q[16], q[17], q[3], q[4], q[8], q[9], q[13], q[14], q[18], q[19], c[0], c[1], c[2], c[3]); }
 
     private void raw(int t, boolean light, float x0, float y0, float z0, float x1, float y1, float z1, float x2, float y2, float z2, float x3, float y3, float z3,
                      float u0, float v0, float u1, float v1, float u2, float v2, float u3, float v3, int c0, int c1, int c2, int c3) {

@@ -141,6 +141,9 @@ public final class GrimoireFloatClient {
 
     private GrimoireFloatClient() {}
 
+    /** This entity's book is out of its holster (and not on its way back). */
+    static boolean isOut(int id) { Entry e = FLOATING.get(id); return e != null && e.vanishAt < 0; }
+
     public static void init() {
         NeoForge.EVENT_BUS.addListener(GrimoireFloatClient::onRender);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());
@@ -201,7 +204,7 @@ public final class GrimoireFloatClient {
 
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
-        boolean great = GrimoireRevampConfig.greatCovers();
+        boolean great = GrimoireRevampConfig.greatCovers() || GrimoireRevampConfig.clover() && !com.newuniverse.nusmp.client.ClassicLooks.on(true);      // the old covers are in the add-on
         if (great != com.newuniverse.nusmp.grimoire.BookPalette.fitted) {            // visual.greatCovers was switched: every picture is painted anew
             com.newuniverse.nusmp.grimoire.BookPalette.fitted = great;
             CloverBooks.clear();
@@ -311,11 +314,11 @@ public final class GrimoireFloatClient {
                 float t = e.vanishAt < 0 || arrived >= 1f ? arrived : 1f - GrimoireCarry.travel(back - close);
                 if (t <= 0.01f) { pose.popPose(); continue; }
                 Vector3f look = camera.getLookVector(), up = camera.getUpVector(), left = camera.getLeftVector();
-                double drop = (1 - t) * 0.9;
+                double drop = (1 - t) * 0.9, far = id == mc.player.getId() ? GrimoireDistance.at(partial) : 1;      // the same spot of the screen, closer or further away
                 // 0.29: the book is 2x bigger, so it sits a little further out, right and down to keep the crosshair clear
-                Vec3 at = cam.add(look.x() * 1.35, look.y() * 1.35, look.z() * 1.35)
-                        .add(-left.x() * 0.75, -left.y() * 0.75, -left.z() * 0.75)
-                        .add(up.x() * (bob - 0.42 - drop), up.y() * (bob - 0.42 - drop), up.z() * (bob - 0.42 - drop));
+                Vec3 at = cam.add(look.x() * 1.35 * far, look.y() * 1.35 * far, look.z() * 1.35 * far)
+                        .add(-left.x() * 0.75 * far, -left.y() * 0.75 * far, -left.z() * 0.75 * far)
+                        .add(up.x() * (bob - 0.42 - drop) * far, up.y() * (bob - 0.42 - drop) * far, up.z() * (bob - 0.42 - drop) * far);
                 pose.translate(at.x - cam.x, at.y - cam.y, at.z - cam.z);
                 pose.mulPose(Axis.YP.rotationDegrees(-camera.getYRot() - 18f + sway));   // covers away from you: you read the pages
                 pose.mulPose(Axis.XP.rotationDegrees(camera.getXRot() * 0.6f + 22f - 40f * (1 - t)));   // 0.36: tilted, pages up at you
@@ -332,7 +335,7 @@ public final class GrimoireFloatClient {
                 pose.mulPose(Axis.YP.rotationDegrees(-(float) Math.toDegrees(yaw) + (julius(stack) ? 0f : p.yaw()) + sway));
                 pose.mulPose(Axis.XP.rotationDegrees(julius(stack) ? 0f : p.pitch()));
                 pose.mulPose(Axis.ZP.rotationDegrees(julius(stack) ? 0f : p.roll()));
-                float s = (julius(stack) ? p.scale() : 0.84f + (p.scale() - 0.84f) * (1.6f * openSize - 0.84f) / 0.76f) * fade;      // 0.84 at the hip .. 1.6 times the setting in front of the owner
+                float s = (npc != null ? p.scale() : GrimoireCarry.seenFromOutside(p.scale(), julius(stack) ? 1f : openSize)) * fade;      // the size it has at the hip, however big it is in your own view
                 if (s <= 0.01f) { pose.popPose(); continue; }
                 pose.scale(s, s, s);
             }
@@ -351,6 +354,11 @@ public final class GrimoireFloatClient {
                 continue;
             }
             CloverBooks.Book clover = cloverOn && tier == GrimoireRevampMath.Tier.FULL ? CloverBooks.get(GrimoireItem.look(stack), GrimoireItem.make(stack)) : null;
+            if (clover == null && cloverOn && tier == GrimoireRevampMath.Tier.FULL && CloverBooks.waiting()) {      // its picture is being painted: nothing for a moment, never the book of before
+                pose.popPose();
+                if (!self && !hipStack.isEmpty()) belt(buffers, owner, partial, cam, sn, null, lightAt(owner, partial));
+                continue;
+            }
             if (arrived >= 1f && clover != null) {
                 // the clover grimoire: every frame its own opening, its pages in the air, its magic round it
                 e.leaves.at(tick, partial, e.start);

@@ -4,7 +4,9 @@ Why: these six chapters follow the systems of the mod rather than the anime plot
 (spec_q_arcs.py) are the story built on top of them. Every advancement task points at an advancement of spec_adv.py.
 """
 from spec_qlib import T, R
-from spec_magic import BRANCHES, MAGICS
+from spec_magic import BRANCHES as ALL_BRANCHES, MAGICS, WITHDRAWN
+
+BRANCHES = [(i, t, ic, bl, [f for f in fs if f not in WITHDRAWN]) for i, t, ic, bl, fs in ALL_BRANCHES]
 
 NAME = {m: n for m, n, _ in MAGICS}
 
@@ -92,8 +94,8 @@ def prologue(reg):
 def mastery(reg):
     c = reg.chapter("magic_mastery", "journey", "Magic Mastery", "minecraft:enchanted_book",
                     "One chain for every family of magic: awaken, cast, sign, master.")
-    c.q("welcome", "The Many Magics", (0, 4), "minecraft:enchanted_book", "intro", "One hundred and five magics",
-        "The Multiverse knows 105 magics, from the flame of a lion to the word of a devil. They are gathered here in nine branches. "
+    c.q("welcome", "The Many Magics", (0, 4), "minecraft:enchanted_book", "intro", "A hundred magics",
+        "The Multiverse knows a hundred magics, from the flame of a lion to the word of a devil. They are gathered here in nine branches. "
         "Each branch is a chain: awaken the first magic, cast every magic of the branch, cast a signature page, and finally master "
         "them all.\nStart wherever your grimoire points you; the branches can be done in any order.",
         tasks=[T.check("Look over the branches")])
@@ -123,8 +125,8 @@ def mastery(reg):
             "Cast %d different magics. Magic you have cast counts once however often you cast it." % n, deps=[prev] if j else ["welcome"],
             tasks=[T.adv("magic/distinct_%d" % n)])
         prev = "distinct_%d" % n
-    c.q("distinct_all", "Every Magic There Is", (10, 4), "minecraft:nether_star", "final", "All 105",
-        "All 105 magics, cast at least once. Nobody has done it. Be the first.\nAs a reward, choose how you want to spend what you have earned.",
+    c.q("distinct_all", "Every Magic There Is", (10, 4), "minecraft:nether_star", "final", "All hundred",
+        "A hundred magics, cast at least once. Nobody has done it. Be the first.\nAs a reward, choose how you want to spend what you have earned.",
         deps=["distinct_50"] + [b[0] + "_master" for b in BRANCHES[:1]], tasks=[T.adv("magic/distinct_105")],
         rewards=[R.xp(1000), R.loot("legend_trophy")])
     c.q("souls", "Know Your Soul", (0, 7), "minecraft:ender_eye", "side", "Eleven soul types",
@@ -200,8 +202,8 @@ def relics(reg):
     c.q("djinn", "A Djinn Answers", (4, 5), "anime_multiverse:djinn_seal_baal", "mile", "Bind a Djinn",
         "A Legend relic, or above, can serve as a metal vessel. Bind a Djinn into one.", deps=["grade_legend"],
         tasks=[T.adv("relics/djinn")])
-    c.q("seals", "Twelve Seals of the Djinn", (5, 5), "anime_multiverse:djinn_seal_paimon", "boss", "All twelve",
-        "Carry all twelve Djinn seals: Amon, Baal, Bifron, Focalor, Furfur, Marchosias, Paimon, Sitri, Vassago, Vinea, Zagan, Zepar.",
+    c.q("seals", "The First Twelve Seals", (5, 5), "anime_multiverse:djinn_seal_paimon", "boss", "The first twelve",
+        "Carry the first twelve Djinn seals: Amon, Baal, Bifron, Focalor, Furfur, Marchosias, Paimon, Sitri, Vassago, Vinea, Zagan, Zepar.",
         deps=["djinn"], tasks=[T.adv("relics/djinn_seals")], rewards=[R.xp(400), R.loot("legend_trophy")], optional=True)
     c.q("pair", "A Matched Pair", (3, 6.5), "anime_multiverse:twin_hook_swords", "mile", "Right hand and left",
         "Pair relics are two weapons that are one relic: they come together, the world holds one pair, and the bonus works only with a half in "

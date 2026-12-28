@@ -263,6 +263,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.summon.grimoire.GrimoireKey.init(modEventBus);                                   // the Summoner grimoire key (B)
             com.newuniverse.nusmp.client.grimoire.GrimoireShelfClient.init(modEventBus);
             com.newuniverse.nusmp.client.grimoire.GrimoireFloatClient.init();
+            com.newuniverse.nusmp.client.grimoire.GrimoireDistance.init(modEventBus);
             com.newuniverse.nusmp.client.mode.ModeArmorClient.init(modEventBus);
             com.newuniverse.nusmp.client.mode.ModeArmorWindV2Config.init(modEventBus, modContainer);                           // Wind Spirit Dive overlay v2 (Yuno): anime_multiverse/modearmor-client.toml (modeArmor.windLook = V2 | CLASSIC)
             com.newuniverse.nusmp.vfx.client.WindMcConfig.init(modEventBus, modContainer);                                      // Wind pixel look (Slash, Emperor, Gale / Gust Lane, Ring): anime_multiverse/wind-mc-client.toml (vfx.element.wind = MC_C | V1)
@@ -285,6 +286,7 @@ public class NUSMP {
             modEventBus.addListener(com.newuniverse.nusmp.client.corpse.CorpseClient::register);
             modEventBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, com.newuniverse.nusmp.client.corpse.CorpseClient::registerLooks);     // after the dungeon player-model kit: the new looks of Jimmy, Alfredo and Carl win
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.OrderLookConfig.SPEC, "anime_multiverse/neworder-client.toml");   // newOrder.swordSize
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.saiyan.SaiyanHudConfig.SPEC, "anime_multiverse/saiyan-hud-client.toml");   // saiyanHud.alwaysShow
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.corpse.CorpseClientConfig.SPEC, "anime_multiverse/corpse-client.toml");   // corpse.classicLooks
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.djinn.DjinnLookConfig.SPEC, "anime_multiverse/djinn-look-client.toml");   // djinnLook.djinnLookClassic: the Djinn designs the design audit reworked (busts, tiny Vepar / Barbatos) as they were
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.tooltip.RankDisplayConfig.SPEC, "anime_multiverse/rank-display-client.toml");   // rankDisplay.rankDisplayClassic: the old text lines for ranks instead of the relic grade card
@@ -606,6 +608,7 @@ public class NUSMP {
         com.newuniverse.nusmp.skill.RemovedSkillsSelfTests.register();
         com.newuniverse.nusmp.skill.DbSkillSelfTests.register();                                  // 3.56.0
         com.newuniverse.nusmp.skill.BeastSkillSelfTests.register();                               // 3.58.0
+        com.newuniverse.nusmp.skill.CecileSelfTests.register();
         com.newuniverse.nusmp.skill.DogoraSelfTests.register();
         com.newuniverse.nusmp.skill.KrenaSelfTests.register();                                    // Krena's own kit
         com.newuniverse.nusmp.skill.WeaponSkills.init();                                          // weapon skills (docs/weapon_skills.md): the grant hooks and the self-test weapon.skills
@@ -725,6 +728,7 @@ public class NUSMP {
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.blackclover.GrimoireSlot::onDimension);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.blackclover.GrimoireSlot::onStartTracking);
         NeoForge.EVENT_BUS.addListener(GrimoireCommand::register);
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.seal.SealColor::register);
         NeoForge.EVENT_BUS.addListener(VfxCommand::register);
         // Grimoire pages & Time magic engine
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.blackclover.TimeStop::onEntityTick);

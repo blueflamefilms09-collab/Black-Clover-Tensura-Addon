@@ -40,6 +40,10 @@ final class DjinnAmbient {
     static void emit(ClientLevel level, LivingEntity p, Djinn d, Snap s, boolean dark) {
         float share = DjinnLook.phaseShare(s.phase());
         if (share <= 0f) return;
+        if (DjinnAct.of(s) != null) {                                                    // it wears its own element (DjinnAct.worn): the Rukh only come to the summoning itself
+            if (level.getGameTime() - s.since() < 40 && level.getGameTime() % 10 == 0) RukhClientFx.gather(level, p, Alignment.LIGHT, 1);
+            return;
+        }
         Ambient a = DjinnLook.ambient(d.ordinal());
         RandomSource rnd = level.getRandom();
         Anchor anchor = DjinnLook.anchorAt(a.anchor(), s.phase());

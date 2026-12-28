@@ -23,6 +23,32 @@ public final class GrimoireSlotSelfTests {
         SelfTests.register("slot.rules", s -> rules());
         SelfTests.register("slot.slot", GrimoireSlotSelfTests::slot);
         SelfTests.register("slot.no_copy", GrimoireSlotSelfTests::noCopy);
+        SelfTests.register("slot.given", GrimoireSlotSelfTests::given);
+    }
+
+    /** 7.67.0: a brand-new survival player with next to no magicules gets the tower's grimoire, also next to mods that sell or price skills (CI: commit token [with-rpg]). */
+    private static Result given(MinecraftServer server) {
+        var sl = server.overworld();
+        var at = sl.getSharedSpawnPos().above(3);
+        var p = SelfTests.standIn(sl, "grimoire_given", at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        var max = p.getAttribute(io.github.manasmods.tensura.registry.attribute.TensuraAttributes.MAX_MAGICULE);
+        if (max != null) max.setBaseValue(1);
+        var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
+        try {
+            if (!GrimoireAcceptance.grantExactChecked(p, Kingdom.CLOVER.coverFor(3), MagicType.EYEBALL, null)) return Result.fail("a new player was refused a grimoire");
+            if (GrimoirePages.grimoireOf(p).isEmpty()) return Result.fail("granted, but the skill is not held");
+            for (var id : java.util.List.of(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tensura", "coercion"), net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "creator_of_avatars"))) {
+                var sk = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry().get(id);
+                if (sk == null || !skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(sk)) || skills.getSkill(id).isEmpty()) return Result.fail("this mod could not give " + id);
+                skills.forgetSkill(id);
+            }
+            return Result.ok("a new player with 1 magicule got Eyeball Magic, Coercion and Creator of Avatars, RPG System " + (net.neoforged.fml.ModList.get().isLoaded("tensurarpg") ? "installed" : "not installed"));
+        } finally {
+            for (var id : com.newuniverse.nusmp.skill.NUSkills.allGrimoireSkillIds()) skills.forgetSkill(id);
+            p.getInventory().clearContent();
+            GrimoireGuard.markLegit(p, false);
+        }
     }
 
     /** 7.55.0: Tensura's own teaching helper (what Predator, Usurper and other mods' copy skills call) cannot teach a grimoire, not even to a mage with a grimoire of their own; this mod still can. */
@@ -33,7 +59,9 @@ public final class GrimoireSlotSelfTests {
         var p = SelfTests.standIn(sl, "grimoire_no_copy", at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
         var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
         var fire = com.newuniverse.nusmp.skill.NUSkills.BOOK_FIRE;
-        var stolen = java.util.List.of(com.newuniverse.nusmp.skill.NUSkills.BOOK_WIND, com.newuniverse.nusmp.skill.NUSkills.PAGE_STOLEN_TIME, com.newuniverse.nusmp.skill.NUSkills.GRIMOIRE);
+        var stolen = java.util.List.of(com.newuniverse.nusmp.skill.NUSkills.BOOK_WIND, com.newuniverse.nusmp.skill.NUSkills.PAGE_STOLEN_TIME, com.newuniverse.nusmp.skill.NUSkills.GRIMOIRE,
+                com.newuniverse.nusmp.skill.BlackCatSkills.BLACK_THUNDER, com.newuniverse.nusmp.skill.BlackCatSkills.SHADOW_PROWL,
+                com.newuniverse.nusmp.skill.NUSkills.ONE_FOR_ALL, com.newuniverse.nusmp.skill.NUSkills.HALF_COLD_HALF_HOT);
         try {
             if (!skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(fire.get()))) return Result.fail("this mod could not teach a grimoire itself");
             GrimoireGuard.markLegit(p, true);
@@ -46,7 +74,7 @@ public final class GrimoireSlotSelfTests {
             io.github.manasmods.tensura.ability.SkillHelper.learnSkill(p, com.newuniverse.nusmp.skill.FreeLearn.of(io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry().get(control)));
             boolean other = skills.getSkill(control).isPresent();
             skills.forgetSkill(control);
-            return other ? Result.ok("three grimoire skills refused, an ordinary skill still learned, the own grimoire kept") : Result.fail("the control skill was not learned, so the refusals prove nothing");
+            return other ? Result.ok("three grimoire skills, two Black Cat skills and two quirks refused, an ordinary skill still learned, the own grimoire kept") : Result.fail("the control skill was not learned, so the refusals prove nothing");
         } finally {
             skills.forgetSkill(fire.getId());
             for (var h : stolen) skills.forgetSkill(h.getId());

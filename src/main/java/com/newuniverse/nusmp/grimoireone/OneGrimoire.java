@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-/** Keeps the one Grimoire skill on whoever holds a book (server), and tells the menus which skills it stands in for. Setting grimoire.oneSkill = false takes it away: the old menu comes back. */
+/** Keeps the one Grimoire skill on whoever holds a book (server), and tells the menus which skills it stands in for. Only with the setting grimoire.singleSkill; without it every grimoire is its own skill with its own icon. */
 public final class OneGrimoire {
     private OneGrimoire() {}
 
@@ -36,7 +36,7 @@ public final class OneGrimoire {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("grimoire");
-        ONE_SKILL = b.comment("Show all of a player's grimoires as ONE Grimoire skill. false = every grimoire is listed as its own skill again (nothing in a save changes either way).").define("oneSkill", true);
+        ONE_SKILL = b.comment("Show all of a player's grimoires as ONE Grimoire skill. false = every grimoire is its own skill with its own name and icon (nothing in a save changes either way). Until 7.67.0 this was called oneSkill and was on.").define("singleSkill", false);
         b.pop();
         SPEC = b.build();
     }
@@ -45,6 +45,7 @@ public final class OneGrimoire {
         container.registerConfig(ModConfig.Type.SERVER, SPEC, "anime_multiverse/grimoire-server.toml");
         NeoForge.EVENT_BUS.addListener(OneGrimoire::onTick);
         SelfTests.register("grimoire.one", OneGrimoire::selfTest);
+        SelfTests.register("grimoire.shop", OneGrimoire::shop);
     }
 
     static boolean enabled() { try { return ONE_SKILL.get(); } catch (IllegalStateException notLoaded) { return false; } }
@@ -53,15 +54,25 @@ public final class OneGrimoire {
     private static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 5 != 2) return;
         Skills skills = SkillAPI.getSkillsFrom(p);
-        if (p.tickCount % 20 == 2) sync(p, skills);
+        if (p.tickCount % 20 == 2) sync(p, skills, enabled());
         ManasSkillInstance front = skills.getSkill(OneGrimoireSkill.self().getRegistryName()).orElse(null);
         ManasSkillInstance book = front == null ? null : OneGrimoireSkill.active(front);
         if (book != null) OneGrimoireSkill.mirror(front, book);
     }
 
-    static void sync(ServerPlayer p, Skills skills) {
+    /** With the add-on "Tensura RPG System": its shops must not offer a grimoire ({@code mixin/SkillShopBlacklistMixin}), and still offer what is not one. */
+    private static SelfTests.Result shop(net.minecraft.server.MinecraftServer server) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("tensurarpg")) return SelfTests.Result.ok("skipped: the RPG System is not installed");
+        try {
+            var blocked = Class.forName("com.japaeditor.tensuraevolution.core.ShopSkillBlacklist").getMethod("blocked", ResourceLocation.class);
+            boolean book = (boolean) blocked.invoke(null, NUSkills.BOOK_FIRE.get().getRegistryName()), other = (boolean) blocked.invoke(null, ResourceLocation.fromNamespaceAndPath("tensura", "coercion"));
+            return book && !other ? SelfTests.Result.ok("the shops refuse a grimoire and still sell Coercion") : SelfTests.Result.fail("blocked: a grimoire " + book + ", Coercion " + other);
+        } catch (ReflectiveOperationException | LinkageError ex) { return SelfTests.Result.fail("the shop's blacklist was not found: " + ex); }
+    }
+
+    static void sync(ServerPlayer p, Skills skills, boolean on) {
         ResourceLocation id = OneGrimoireSkill.self().getRegistryName();
-        List<ManasSkillInstance> books = enabled() ? OneGrimoireSkill.books(skills) : List.of();
+        List<ManasSkillInstance> books = on ? OneGrimoireSkill.books(skills) : List.of();
         ManasSkillInstance front = skills.getSkill(id).orElse(null);
         if (books.isEmpty()) {
             if (front != null) skills.forgetSkill(id);
@@ -113,7 +124,7 @@ public final class OneGrimoire {
         try {
             skills.learnSkill(FreeLearn.of(NUSkills.BOOK_FIRE.get()), Component.empty());
             skills.learnSkill(FreeLearn.of(NUSkills.BOOK_WIND.get()), Component.empty());
-            sync(p, skills);
+            sync(p, skills, true);
             ManasSkillInstance g = skills.getSkill(front).orElse(null);
             if (g == null) return SelfTests.Result.fail("the Grimoire skill was not learned beside two books");
             ManasSkillInstance first = OneGrimoireSkill.active(g);
@@ -123,11 +134,16 @@ public final class OneGrimoire {
             if (second == null || second.getSkillId().equals(first.getSkillId())) return SelfTests.Result.fail("Next Book did not turn the book");
             var shown = visible(skills.getLearnedSkills());
             if (shown.stream().anyMatch(i -> i.getSkillId().equals(fire) || i.getSkillId().equals(wind))) return SelfTests.Result.fail("a book is still listed");
+            sync(p, skills, false);
+            if (skills.getSkill(front).isPresent()) return SelfTests.Result.fail("the Grimoire skill stayed beside books that are their own skills");
+            var own = visible(skills.getLearnedSkills()).stream().map(ManasSkillInstance::getSkillId).toList();
+            if (!own.contains(fire) || !own.contains(wind) || own.size() != 2) return SelfTests.Result.fail("two grimoires should be listed as two skills, but the list is " + own);
+            sync(p, skills, true);
             skills.forgetSkill(fire);
             skills.forgetSkill(wind);
-            sync(p, skills);
+            sync(p, skills, true);
             if (skills.getSkill(front).isPresent()) return SelfTests.Result.fail("the Grimoire skill stayed with no book left");
-            return SelfTests.Result.ok("learned beside two books, turned, hid both, left with them");
+            return SelfTests.Result.ok("two books are two skills; as one skill it turned, hid both and left with them");
         } finally {
             skills.forgetSkill(front);
             skills.forgetSkill(fire);

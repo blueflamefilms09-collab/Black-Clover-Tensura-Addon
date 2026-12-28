@@ -169,6 +169,9 @@ public enum MagicType {
      */
     public boolean restricted() { return profile().restricted(); }
 
+    /** Taken out of the mod by the owner: only the name is left (see {@link MagicKeys#SUCCESSOR}). */
+    public boolean removed() { return MagicKeys.isRemoved(name()); }
+
     /** The particle of this magic; GLOW if the supplier is missing or throws (never null). An override registered in MagicProfiles wins. */
     public ParticleOptions particle() { return profile().particle(); }
     /** The guard effect of this magic; Resistance if the supplier is missing or throws (never null). An override registered in MagicProfiles wins. */
@@ -197,7 +200,7 @@ public enum MagicType {
     public static List<MagicType> forSoul(String soul) {
         List<MagicType> list = new ArrayList<>();
         for (MagicType t : values()) {
-            if (t != ANTI_MAGIC && t != KOTODAMA && t.soulType.equals(soul) && !com.newuniverse.nusmp.fairytail.storm.StormGate.hidden(t)) list.add(t);   // Storm Magic is a Fairy Tail staff magic (config storm.staffOnly)
+            if (t != ANTI_MAGIC && t != KOTODAMA && t != ILLUSION && !t.removed() && t.soulType.equals(soul) && !com.newuniverse.nusmp.fairytail.storm.StormGate.hidden(t)) list.add(t);   // Storm Magic is a Fairy Tail staff magic (config storm.staffOnly)
         }
         if (list.isEmpty()) {
             for (MagicType t : values()) if (!t.restricted() && !com.newuniverse.nusmp.fairytail.storm.StormGate.hidden(t)) list.add(t);
@@ -206,13 +209,13 @@ public enum MagicType {
     }
 
     public static MagicType byName(String name) {
-        try { return valueOf(name); } catch (Exception e) { return FLAME; }
+        try { return valueOf(MagicKeys.successor(name)); } catch (Exception e) { return FLAME; }
     }
 
     /** 1.27.0: like {@link #byName} but null for an unknown name (byName turns it into Flame, which hides a typo or a merged id). */
     public static MagicType lookup(String name) {
         if (name == null) return null;
-        try { return valueOf(MagicKeys.enumKey(name)); } catch (IllegalArgumentException e) { return null; }
+        try { return valueOf(MagicKeys.successor(MagicKeys.enumKey(name))); } catch (IllegalArgumentException e) { return null; }
     }
 
     /** What a spell does to whatever it hits. */

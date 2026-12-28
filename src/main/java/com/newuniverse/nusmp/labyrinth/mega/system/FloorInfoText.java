@@ -31,6 +31,8 @@ public final class FloorInfoText {
     public static final String DIR_UP = put("dir.up", "UP");
     public static final String DIR_DOWN = put("dir.down", "DOWN");
     public static final String ROAD_HOLY = put("road.holy", "HOLY ROAD: the way on climbs UP");
+    public static final String FAMILY_HOLY = put("family.holy", "A HOLY FLOOR: the way on climbs UP");
+    public static final String FAMILY_ABYSSAL = put("family.abyssal", "AN ABYSSAL FLOOR: the way on climbs UP");
     public static final String ROAD_ABYSSAL = put("road.abyssal", "ABYSSAL ROAD: the way on descends DOWN");
     public static final String NOTE_ARRIVE = put("note.arrive", "You arrive on floor %1$s.");
     public static final String NOTE_FORWARD = put("note.forward", "You go %1$s, to floor %2$s.");

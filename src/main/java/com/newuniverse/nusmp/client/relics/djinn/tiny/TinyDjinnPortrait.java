@@ -51,7 +51,7 @@ public final class TinyDjinnPortrait {
         GeoModelData head = head(d);
         if (head == null || head.roots.isEmpty()) return false;
         try {
-            disc(g, cx, cy, d, dark);
+            g.drawManaged(() -> disc(g, cx, cy, d, dark));
             PoseStack ps = g.pose();
             ps.pushPose();
             try {

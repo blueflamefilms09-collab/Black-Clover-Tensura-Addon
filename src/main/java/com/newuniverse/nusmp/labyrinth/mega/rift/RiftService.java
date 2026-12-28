@@ -95,8 +95,16 @@ public final class RiftService {
         if (!RiftConfig.get(RiftConfig.ENABLED) || p.isSpectator() || !p.onGround()) return;
         long now = mega.getGameTime();
         var data = p.getPersistentData();
-        if (now < data.getLong(NEXT_ROLL)) return;
-        data.putLong(NEXT_ROLL, now + RiftConfig.get(RiftConfig.CHECK_SECONDS) * 20L);
+        int minutes = RiftConfig.get(RiftConfig.ROLL_MINUTES);
+        long next = now + (minutes > 0 ? minutes * 1200L : RiftConfig.get(RiftConfig.CHECK_SECONDS) * 20L);
+        boolean first = minutes > 0 && !data.contains(NEXT_ROLL);                       // just arrived, or came back from a death: the wait starts, no free roll
+        if (!first && now < data.getLong(NEXT_ROLL)) return;
+        data.putLong(NEXT_ROLL, next);
+        if (first) return;
+        if (minutes > 0) {
+            Sector s = MegaDungeon.sectorAt(mega, p.blockPosition());
+            for (ServerPlayer o : mega.players()) if (o != p && MegaDungeon.sectorAt(mega, o.blockPosition()) == s) o.getPersistentData().putLong(NEXT_ROLL, next);
+        }
         rollNow(mega, p, null);
     }
 

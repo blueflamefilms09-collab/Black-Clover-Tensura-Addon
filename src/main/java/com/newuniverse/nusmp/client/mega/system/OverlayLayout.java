@@ -413,11 +413,27 @@ public final class OverlayLayout {
      * The pop-up lines: each slides in from the left edge, types itself out, holds and fades. {@code x} and {@code y} are where the first one rests; the next
      * ones stack below it. At most {@link OverlayStyle#TOAST_MAX} are drawn.
      */
-    public List<Op> toasts(List<ToastView> toasts, int x, int y) {
+    public List<Op> toasts(List<ToastView> toasts, int x, int y) { return toasts(toasts, x, y, Integer.MAX_VALUE); }
+
+    /** The line made to fit {@code room}: first without its tag, then cut with three dots. */
+    private ToastView fit(ToastView t, int room) {
+        int free = room - 2 * TOAST_PAD - 4;
+        if (width.applyAsInt(t.prefix() + " " + t.message()) <= free) return t;
+        String m = t.message();
+        if (width.applyAsInt(" " + m) > free) {
+            while (!m.isEmpty() && width.applyAsInt(" " + m + "...") > free) m = m.substring(0, m.length() - 1);
+            m += "...";
+        }
+        return new ToastView("", m, t.kind(), t.age());
+    }
+
+    /** As above, but no line reaches past {@code maxX} (where the window begins). */
+    public List<Op> toasts(List<ToastView> toasts, int x, int y, int maxX) {
         List<Op> out = new ArrayList<>(24);
         int row = 0;
-        for (ToastView t : toasts) {
+        for (ToastView whole : toasts) {
             if (row >= TOAST_MAX) break;
+            ToastView t = fit(whole, maxX - x);
             float alpha = ToastTimeline.alpha(t.age());
             if (alpha <= 0f) continue;
             String full = t.prefix() + " " + t.message();

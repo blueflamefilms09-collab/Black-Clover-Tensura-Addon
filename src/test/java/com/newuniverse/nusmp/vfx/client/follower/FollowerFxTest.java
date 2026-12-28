@@ -20,8 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** The baked follower effects: every move has its file, the game's player draws what the approved pictures drew, and no effect passes the limit of faces. */
 class FollowerFxTest {
     private static final Path DIR = Path.of("src/main/resources/assets/anime_multiverse/follower_fx");
-    /** Their followers have a look and this one move, and no kit yet: take the name out when its kit goes in. */
-    private static final Set<String> NO_KIT = Set.of("wtree_the_tree_still_stands", "totality_path_of_totality", "heavenpiercer_breach_of_heaven", "primordial_first_fire_breath", "firstdawn_lotus_of_first_light", "wtree_the_tree_goes_home");
+    /** The end of another move: played by the tree, in no kit. */
+    private static final Set<String> NO_KIT = Set.of("wtree_the_tree_goes_home");
     private static final Map<String, FollowerFxData> READ = new HashMap<>();
 
     private static FollowerFxData data(String id) {
@@ -48,13 +48,12 @@ class FollowerFxTest {
     @Test
     void everyMoveHasItsFileItsLengthAndItsRow() throws IOException {
         Map<String, Integer> table = table();
-        assertEquals(58, table.size());
-        assertTrue(table.size() <= 64, "the number of the move has 6 bits");
+        assertEquals(149, table.size());
         Set<String> files = new HashSet<>();
         try (var s = Files.list(DIR)) { s.filter(Files::isRegularFile).map(p -> p.getFileName().toString().replace(".fx.gz", "")).filter(n -> !n.endsWith("_shoot") && !n.endsWith("_idle")).forEach(files::add); }
         assertEquals(table.keySet(), files);
         StringBuilder rows = new StringBuilder();
-        for (String r : List.of("Sr", "Ssr", "Sssr", "Ur", "Sur")) rows.append(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/kit/KitRows" + r + ".java")));
+        for (String r : List.of("Sr", "Ssr", "Sssr", "Ur", "Sur", "Sur2", "Sr2", "Ssr2")) rows.append(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/kit/KitRows" + r + ".java")));
         for (var e : table.entrySet()) {
             assertTrue(rows.indexOf("a(\"" + e.getKey() + "\"") >= 0 || NO_KIT.contains(e.getKey()), "no active " + e.getKey());
             assertEquals(e.getValue(), data(e.getKey()).ticks, e.getKey());

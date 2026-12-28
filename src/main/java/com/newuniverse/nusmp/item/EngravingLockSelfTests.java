@@ -24,6 +24,7 @@ public final class EngravingLockSelfTests {
         if (registered) return;
         registered = true;
         SelfTests.register("engraving.lock", EngravingLockSelfTests::lock);
+        SelfTests.register("engraving.home", EngravingLockSelfTests::home);
     }
 
     private static Result lock(MinecraftServer server) {
@@ -41,5 +42,29 @@ public final class EngravingLockSelfTests {
         int after = s.getEnchantments().size();
         if (EngravingLock.on() && (!back || after != before)) return Result.fail("stripped engravings did not come back: " + before + " -> " + after);
         return Result.ok("locked=" + EngravingLock.on() + ", engravings " + before + " -> stripped -> " + after);
+    }
+
+    /** An engraving stays with its item, a movable one may travel, other enchantments are left alone, and both Tensura menus carry the check. */
+    private static Result home(MinecraftServer server) {
+        var ench = server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+        java.util.function.Function<String, net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>> get = id ->
+                ench.getOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT, ResourceLocation.parse(id)));
+        var stranger = get.apply("anime_multiverse:fr_noble_phantasm");
+        var movable = get.apply("anime_multiverse:fr_hunters_whistle");
+        var sharp = get.apply("minecraft:sharpness");
+        ItemStack sword = new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD);
+        for (var h : java.util.List.of(stranger, movable, sharp)) sword.enchant(h, 1);
+        if (!EngravingHome.clean(sword)) return Result.fail("nothing came off a diamond sword");
+        var left = sword.getEnchantments();
+        if (left.getLevel(stranger) != 0 || left.getLevel(movable) != 1 || left.getLevel(sharp) != 1) return Result.fail("wrong engravings left on a diamond sword: " + left);
+        if (EngravingHome.withoutBound(left).size() != 2) return Result.fail("a movable engraving cannot be separated");
+        ItemStack own = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "demon_slayer_sword")));
+        WeaponEngravings.engrave(own, server.registryAccess());
+        com.newuniverse.nusmp.franchise.FranchiseEngravings.engrave(own, server.registryAccess());
+        int before = own.getEnchantments().size();
+        if (before == 0 || EngravingHome.clean(own)) return Result.fail("the Demon-Slayer lost its own engravings (" + before + ")");
+        for (Class<?> menu : new Class<?>[]{io.github.manasmods.tensura.menu.ResearcherEnchantingMenu.class, io.github.manasmods.tensura.menu.SynthesisSeparationMenu.class})
+            if (java.util.Arrays.stream(menu.getDeclaredMethods()).noneMatch(m -> m.getName().contains("anime_multiverse$"))) return Result.fail(menu.getSimpleName() + " has no engraving check");
+        return Result.ok("stranger off, movable and vanilla stay, own " + before + " stay, both menus checked");
     }
 }

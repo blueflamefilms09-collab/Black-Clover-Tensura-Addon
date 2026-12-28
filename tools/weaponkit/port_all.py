@@ -17,10 +17,18 @@ HOLD = {"vassal_book": (4, -24)}                                         # mesh 
 #            small blades: (blade width, thickness, length), or they are a line in the hand (weapon_sizes.json, WeaponSizesTest); the handle keeps its width
 THIN = {"ackerman_twin_blades": (1.5, 3, 1), "brooch_pin": (1.6, 3, 1), "broodqueens_stinger": (1.8, 3, 1), "contingency_plan": (1.5, 3, 1), "dragon_force_twin_fangs": (1.3, 3, 1), "gate_scavengers_knife": (1.9, 3, 1),
         "genin_academy_kunai": (1.6, 3, .96), "primordial_hearth_blade": (1.4, 3, 1), "requiem_stand_arrow": (1.4, 2.6, 1), "the_stabshroom": (2.1, 3, 1), "thorn_princess_stiletto": (2.9, 3, 1), "vassal_projectile": (1.4, 3, 1)}
-RIG = {"vassal_chain": ("chain", 44, (0, 44)), "rems_morning_star": ("chain", 64, (0, 64)), "vassal_whip": ("lash", 46, None), "starlight_whip": ("lash", 46, None), "anheteps_sunscourge": ("lash", 46, None)}
+LIKE = {"spirit_of_boreas": ("magic_emperors_black_halberd", 1.07)}         # a new kind of weapon: placed and held like that one, this many times as long
+FP = {"junglethorn_whip": (66.04, 29.71, 22.82), "vassal_whip": (148.55, 117.39, 65.65), "viper_whip": (54.21, 31.3, 26.86), "anheteps_sunscourge": (95.02, 74.82, 41.36), "brokenbond": (193.36, 156.54, 110.7), "starlight_whip": (113.73, 94.16, 58.67), "vassal_chain": (65.18, 95.54, 47.22), "white_whip_of_welting": (50.51, 32.34, 16.63), "spirit_of_boreas": (0, 82.453, -40), "aurliels_seraph_halberd": (49.14, 123.66, 24.29), "dead_blade": (34.53, 97.15, 22.75), "dragoons_halberd": (44.97, 123.4, 23.46), "overprotective_halberd": (53.11, 120.23, 24.25), "phoenix_flame": (43.96, 117.76, 24.1), "ravens_wing": (65.68, 141.34, 28.95), "seraph_wing_halberd": (27.05, 21.6, 12.64), "silver_wind_mountain_glaive": (65.85, 175.06, 28.49), "sun_gift": (45.29, 128.6, 22.57), "leviathans_crown_trident": (52, 129.75, 25.71), "otherworld_trident": (15.82, -14.38, 7.91), "efreetis_kusarigama": (25.38, 91.42, 5.04), "nekrathuls_pact_scythe": (33.44, 147.86, 38.78), "the_last_horseman": (26.49, 126.17, 79.33), "vassal_scythe": (19.65, 156.33, 63.79), "stick_of_youth": (30.93, 51.38, 8.95), "bone_lance": (50.91, 119.94, 24.19), "deepwatch_harpoon": (51.32, 127.12, 25.38), "direwolf_fang_spear": (46.87, 97.18, 19.49), "elders_spear": (103.13, 141.41, 51.26), "gae_bolg_heartseeker": (57.49, 148.07, 28.18), "gungnir_the_unerring": (53.27, 141.18, 26.2), "legendary_spear": (68.86, 189.28, 34.86), "lizardman_scouts_spear": (39.85, 97.26, 19.55), "rift_breaker": (53.52, 115.36, 24.42), "valkarins_stormlance": (67.8, 137.37, 28.2), "zephyrs_sigh": (26.79, 19.54, 13.34),
+      "willbreaker": (51.18, 27.21, -17.06), "aurora_tonic_tray": (-3.3, -2.59, -4.86), "axel_frontier_club": (0, 18.87, -10.64), "club_of_rot": (5.12, -7.74, -7.87), "demon_shovel": (22.56, 42.45, 0), "lightworkers_scepter": (16.38, 47.01, -24.57), "rems_morning_star": (-19.78, -1.1, 11.81),
+      "buster_sword": (-.003, 22, -32),
+      "doom_hammer": (17.06, -39.59, -17.06), "familia_smiths_mace": (0.0, 20.8, -9.89), "mjolnir": (19.52, 15.39, 0.0), "sage_forge_hammer": (39.72, 32.84, -39.72), "starsplitter_hammer": (108.76, 99.03, 0.0), "the_legacy": (56.22, 33.35, -28.13), "the_librarians_maul": (52.11, 39.08, -8.69), "time_hammer": (61.33, 16.64, -14.94), "vanguard_hammer": (24.2, 27.02, -14.61), "vassal_hammer": (37.24, 36.78, -27.93)}                              # held here in your own view, so the whole weapon head is on the screen
+RIG = {"vassal_chain": ("chain", 55, (0, 55)), "vassal_whip": ("lash", 59, None), "starlight_whip": ("lash", 61, None), "anheteps_sunscourge": ("lash", 70, None)}      # where each lash starts, poles4 units
 from swords_ref import R as REF                                          # remade after the anime
 from clover import R as CLOVER                                           # the Black Clover weapons after the anime (owner's yes, 2026-12-26)
-RS.update(REF); RS.update(CLOVER)
+from maces import R as MACES, LORE                                       # the ten hammers and maces, at their lore sizes (owner's yes, 2026-12-27)
+import maces2, poles2, poles3, poles4, shields                                                        # 169 to 174 and 176 ; twelve spears (poles2). Owner's yes, 2026-12-28
+LORE = {**LORE, **maces2.LORE, **poles2.LORE, **poles3.LORE, **poles4.LORE, **shields.LORE}; RS.update(REF); RS.update(CLOVER); RS.update(MACES); RS.update(maces2.R); RS.update(poles2.R); RS.update(poles3.R); RS.update(poles4.R); RS.update(shields.R)      # poles3: halberds, glaives, tridents, scythes (owner's yes, 2026-12-28)
+HANG = {"rems_morning_star", "efreetis_kusarigama"}                                              # the chain hangs by gravity (client/motion/HangMath.java)
 RS.pop("valkyrie_drill_lance", None)                                     # keeps its original look: the owner's word
 #            made in Blender (tools/blender/relic_redo.py) or repaired (clover_fix.py) and put in by port_blender.py
 BLENDER = {"vassal_book", "vassal_fan", "vassal_gauntlet", "viola_of_moonlit_spirits", "wisp_lantern", "written_consent", "zogratis_hourglass", "elsdocia", "elsdocia_legacy"}
@@ -55,7 +63,7 @@ def recipe(i):
 def groups(w, i):
     """(first, last, point, axis, speed) of the pieces that turn. Sparks circle a straight weapon; on bows, shields, whips and curved blades they stay where they are (they would sweep through the hand)."""
     k = classes[i]
-    if i in RIG: return []
+    if i in RIG or i in HANG: return []
     out = [(a, b, at, (0, 0, 1) if k == "shield" else axis, sp) for a, b, at, axis, sp in getattr(w, "spins", [])]
     if k in ("bow", "crossbow"): out = [(a, b, at, (1, 0, 0) if k == "bow" else axis, sp * .5) for a, b, at, axis, sp in out]
     m = [n for n, q in enumerate(w.q) if q[0] == "motes"]
@@ -106,7 +114,8 @@ def arrow(w):
 
 
 def port(i):
-    old = V.load(mesh_of(i)[0]); cls = classes[i]; w, L, held = recipe(i); ly, P, _, _ = old["quads"]; ys = P[ly == 0][..., 1]; f = np.ptp(ys) / L
+    old = V.load(mesh_of(LIKE.get(i, (i,))[0])[0]); cls = classes[i]; w, L, held = recipe(i); ly, P, _, _ = old["quads"]; ys = P[ly == 0][..., 1]; f = np.ptp(ys) / L
+    if i in LORE: f = LORE[i] / old["place"][3] / V.gl.read_display(A.display(i), "thirdperson_righthand")[2] / L
     grip = np.array(V.grip_of(old, cls), float); px = (grip[1] - ys.min()) / np.ptp(ys) * L
     if held: px = min((min(max(px, a + (b - a) * .3), b - (b - a) * .3) for a, b in held), key=lambda v: abs(v - px))      # the hand stays on the new handle
     spun = {n for a, b, *_ in getattr(w, "spins", []) for n in range(a, b)}; solid = np.array([v[1] for n, q in enumerate(w.q) if q[1] == 0 and n not in spun for v in q[3]])
@@ -132,10 +141,12 @@ def port(i):
         for q in ids: layer_of[id(w.q[q])] = None if w.q[q][1] == 2 and tuple(np.ravel(w.q[q][4])) in solid else 3 + n      # the turning group draws its own glow
     base = [(q[0], layer_of.get(id(q), q[1]), *q[2:]) for q in w.q]; base = [q for q in base if q[1] is not None]
     if i == "valkyrie_drill_lance": base = [q for q in base if not q[0].startswith("drill")] + [q for q in base if q[0].startswith("drill")]
+    if i in LIKE:                                                         # longer about its middle
+        x, y, a, s, b = old["place"]; k = LIKE[i][1]; m = (px * f + shift[1] - b) * s * (k - 1); t = np.radians(a); old["place"] = (x - m * np.cos(t), y - m * np.sin(t), a, s * k, b)
     states = [""] + [s for s in STATES if os.path.exists(os.path.join(OLD_MESH, i + s + ".txt"))]; most = 0
     for st in states:
         w.q = base; qs = ranged(w, i, st) if cls in ("bow", "crossbow") else base
-        out = ["# made by tools/weaponkit/port_all.py", "place %.5f %.5f %.3f %.6f %.3f" % tuple(old["place"]), "gripxyz %.3f %.3f %.3f" % tuple(grip), "orient manual",
+        out = ["# made by tools/weaponkit/port_all.py", "place %.5f %.5f %.3f %.6f %.3f" % tuple(old["place"]), "gripxyz %.3f %.3f %.3f" % tuple(grip), *(["fpgrip %g %g %g" % FP[i]] if i in FP else []), "orient manual",
                "glow FFFFFF " + ("0.20 0.75 1.0" if st == "_charged" else "0.12 0.45 1.0")] + header + ["part grip"] * (i == "valkyrie_drill_lance"); parts, drilled = [], False
         for n, (part, layer, _, p, uv) in enumerate(qs):
             if part.startswith("drill") and not drilled: out.append("part drill"); drilled = True
@@ -143,7 +154,8 @@ def port(i):
             out.append(" ".join(["q", str(layer)] + ["%.3f %.3f %.3f %.3f %.3f" % (*x, u[0] / 2, u[1] / 2) for x, u in zip(v, uv)] + ["%.4f %.4f %.4f" % tuple(k)]))
             if parts and parts[-1][0] == part: parts[-1][2] += 1
             else: parts.append([part, n, 1])
-        if i in RIG: out += ["# part %s %d %d" % tuple(x) for x in parts]
+        if i in HANG: out += maces2.hang_lines(w, tr, qs)
+        if i in RIG or i in HANG: out += ["# part %s %d %d" % tuple(x) for x in parts]
         assert len(qs) <= 1500, (i, len(qs)); most = max(most, len(qs))
         open(os.path.join(MESH, i + st + ".txt"), "w").write("\n".join(out) + "\n")
     w.glow[w.glow[..., 3] == 0] = 0
@@ -159,16 +171,16 @@ def port(i):
 
 if __name__ == "__main__":
     pick = [a[6:].split(",") for a in sys.argv if a.startswith("--ids=")]; ids = [i for i in (pick[0] if pick else sorted(RS)) if i not in KEPT]
-    for i in ids: move(i)
+    for i in ids:
+        if i not in LIKE: move(i)
     with get_context("fork").Pool(os.cpu_count()) as pool: got = pool.map(port, ids, 2)
     print(len(got), "written, most quads", max(g[1] for g in got), "| with turning pieces", sum(g[3] > 0 for g in got), "| extra draw states", sum(g[2] - 1 for g in got))
-    open(os.path.join(V.A, "remade_weapons.txt"), "w").write("# The items whose new look (tools/weaponkit/port_all.py) replaces every older one, the up / vu upgrades included, unless vassalForms.classicKatanas is on.\n" + "\n".join(sorted(set(RS) | BLENDER)) + "\n") if not pick else None
+    open(os.path.join(V.A, "remade_weapons.txt"), "w").write("# The items whose new look (tools/weaponkit/port_all.py) replaces every older one, the up / vu upgrades included, unless vassalForms.classicKatanas is on.\n" + "\n".join(sorted((set(RS) | BLENDER) - set(LIKE))) + "\n") if not pick else None
     rigs = {g[0]: g[4] for g in got if g[4]}
     if rigs:
         t = open(SPECS).read()
         for i, r in rigs.items():
             line = re.search(r'    "%s": (\{.*?\})(,?)\n' % i, t); s = json.loads(line[1]); s.update(r); s.pop("anchor", None) if "anchor" not in r else None
             if s["kind"] == "chain": s["chain_parts"] = ["chain"]
-            if "rigid_parts" in s: s["rigid_parts"] = ["gem", "gem_glow", "sprite"]
             t = t.replace(line[0], '    "%s": %s%s\n' % (i, json.dumps(s), line[2]))
         open(SPECS, "w").write(t); subprocess.run([sys.executable, "-B", os.path.join(kit_root, "tools/weaponmotion/build_swing.py"), "--only", ",".join(rigs)], check=True)

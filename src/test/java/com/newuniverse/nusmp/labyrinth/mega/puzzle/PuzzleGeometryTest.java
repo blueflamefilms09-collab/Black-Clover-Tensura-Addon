@@ -32,7 +32,8 @@ class PuzzleGeometryTest {
     @Test
     void cellsNeverShareABlockAndPillarsKeepAGapToWalkThrough() {
         for (String id : PuzzleCatalog.ids()) for (int tier = 1; tier <= 5; tier += 2) {
-            PuzzleRule r = PuzzleCatalog.create(id, new Params(17L + tier, 4, tier));
+            for (boolean hidden : new boolean[] {false, true}) {
+            PuzzleRule r = PuzzleCatalog.create(id, new Params(17L + tier, 4, tier, hidden));
             for (boolean alongX : new boolean[] {false, true}) {
                 PuzzleGeometry.Arrangement a = PuzzleGeometry.arrange(r.layout(), 5L, alongX);
                 Set<Long> seen = new HashSet<>();
@@ -43,13 +44,15 @@ class PuzzleGeometryTest {
                 }
                 for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) {
                     Layout.Group gi = r.layout().groupOf(i), gj = r.layout().groupOf(j);
-                    boolean ci = gi.role() == Layout.Role.PILLAR || gi.role() == Layout.Role.CHEST || r.height(i) > 1;
-                    boolean cj = gj.role() == Layout.Role.PILLAR || gj.role() == Layout.Role.CHEST || r.height(j) > 1;
+                    boolean ci = gi.role() == Layout.Role.PILLAR || gi.role() == Layout.Role.CHEST || gi.role() != Layout.Role.PLATE && r.height(i) > 1;
+                    boolean cj = gj.role() == Layout.Role.PILLAR || gj.role() == Layout.Role.CHEST || gj.role() != Layout.Role.PLATE && r.height(j) > 1;
+                    if (r.height(i) > 2 && gi.role() == Layout.Role.PLATE) throw new AssertionError(id + ": a rock in a field must stay low enough to jump over");
                     if (ci && cj) {
                         int dist = Math.max(Math.abs(a.x()[i] - a.x()[j]), Math.abs(a.z()[i] - a.z()[j]));
                         assertTrue(dist >= 2, id + ": solid cells " + i + " and " + j + " are adjacent");
                     }
                 }
+            }
             }
         }
     }

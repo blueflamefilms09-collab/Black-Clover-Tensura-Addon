@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The second voice pass of the Goku and Sinbad bosses (docs/boss_redesign_goku_sinbad.md, "Kokoro voice pass"), checked with no game and no Kokoro: the 117 files are the polished ones (mono Ogg Vorbis, 32 kHz,
- * 0.5 to 12 s), the first-pass files are all still on disk under {@code sounds/voice/<boss>/classic/} (nothing deleted, rule 2) and differ from the new ones, the new profiles are in the profile file next to
+ * 0.5 to 12 s), the first-pass files are all still on disk under {@code sounds/voice/<boss>/classic/} of the add-on Classic Looks (nothing deleted, rule 2) and differ from the new ones, the new profiles are in the profile file next to
  * the old ones, and the polish tool and the measuring tool are in place. {@link BossLinesTest} keeps the registered list, the sound events and the subtitles honest.
  */
 class BossVoicePolishTest {
@@ -42,7 +42,7 @@ class BossVoicePolishTest {
         int checked = 0, regenerated = 0;
         for (String boss : new String[]{BossLines.GOKU, BossLines.SINBAD}) {
             for (String id : BossLines.ids(boss)) {
-                Path now = VOICE.resolve(boss + "/" + id + ".ogg"), old = VOICE.resolve(boss + "/classic/" + id + ".ogg");
+                Path now = VOICE.resolve(boss + "/" + id + ".ogg"), old = Path.of("src/classic/resources/assets/anime_multiverse/sounds/voice/" + boss + "/classic/" + id + ".ogg");
                 if (!Files.exists(old)) bad.add("the first-pass file is gone: " + old);
                 if (!Files.exists(now)) { bad.add("no file " + now); continue; }
                 long[] i = info(Files.readAllBytes(now));

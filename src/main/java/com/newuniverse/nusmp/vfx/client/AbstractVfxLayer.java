@@ -18,6 +18,9 @@ public abstract class AbstractVfxLayer {
     /** Default ticks if the payload/json don't specify one. */
     public int defaultDuration(VfxShape shape) { return 30; }
 
+    /** How long the client shows an effect that was sent with {@code ticks}; a look may burn out more slowly than the spell works. */
+    public int lasts(com.newuniverse.nusmp.vfx.VfxPayload p, int ticks) { return ticks; }
+
     /** Default ARGB tint. */
     public int defaultColor(VfxShape shape) { return 0xFFFFD86B; }
 

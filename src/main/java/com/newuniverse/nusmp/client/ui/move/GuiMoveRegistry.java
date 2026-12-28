@@ -119,7 +119,7 @@ public final class GuiMoveRegistry {
 
     static {
         // ---------------- HUD overlays (in the order they are drawn: edit mode picks the last one under the mouse first)
-        hud("system_hud", "System window", How.SELF, TL, 6, 164, 116, "client/mega/system/SystemClient.java", "client/mega/system/SystemOverlay.java", "client/mega/system/SystemClientConfig.java");
+        hud("system_hud", "System window", How.SELF, new Place(1, false, false, 0, 48), 6, 164, 116, "client/mega/system/SystemClient.java", "client/mega/system/SystemOverlay.java", "client/mega/system/SystemClientConfig.java");
         hud("hero_hud", "Hero weapon HUD", How.BEGIN, BL, 6, 152, 70, "client/heroweapon/HeroClient.java", "client/heroweapon/HeroHud.java");
         hud("curse_bar", "Corruption bar", How.BEGIN, new Place(2, false, false, 0, 114), 6, 92, 26, "client/heroweapon/curse/CurseClient.java", "client/heroweapon/curse/CurseOverlay.java");
         hud("djinn_panel", "Djinn panel", How.BEGIN, BC, 62, 206, 68, "client/relics/djinn/DjinnClient.java", "client/relics/djinn/DjinnScreenFx.java", "client/relics/djinn/gui/DjinnGui.java");
@@ -155,6 +155,7 @@ public final class GuiMoveRegistry {
         panel("shishou_stomach", "Shishou Stomach", 176, 168, "client/shishou/ShishouStomachScreen.java");
 
         // ---------------- custom GUI classes that stay where they are, with the reason
+        fixed("client/saiyan/SaiyanStatusScreen.java", "the Saiyan status menu: a centred window opened by the Saiyan Prodigy, not a HUD");
         fixed("client/ui/move/GuiMove.java", "the framework itself: it moves the others");
         fixed("client/ui/move/GuiMoveScreen.java", "the edit tool, drawn in raw screen pixels");
         fixed("client/summon/grimoire/GrimoireScreen.java", "the Summoner book: a full-screen book that scales to the window, so it is not moved");

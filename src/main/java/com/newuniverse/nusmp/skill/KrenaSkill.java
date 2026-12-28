@@ -48,7 +48,7 @@ public class KrenaSkill extends PartyHeroSkill {
         if (mv.has("mounted") && p.getVehicle() != null) {          // Super Charge from a dragon's back: the dragon carries her further
             Entity v = p.getVehicle();
             double len = mv.num("mounted", mv.range());
-            Vec3 end = DMUtil.lookPoint(p, len);
+            Vec3 end = dashPoint(p, v, len);
             run(this, instance, p, new Move(mv.id(), mv.name(), Kind.LINE, mv.power(), len, mv.hits(), mv.cooldown(), ""));
             v.teleportTo(end.x, end.y, end.z);
             return true;                                              // a charge with no one in the way still moves
@@ -76,11 +76,18 @@ public class KrenaSkill extends PartyHeroSkill {
 
     /** Each move has its own look (shared effect shapes, sent through the VFX budget to nearby players). */
     @Override
-    protected void fx(ServerPlayer p, Move mv) {
-        if (!NUConfig.krenaKit()) { super.fx(p, mv); return; }
+    protected void fx(ServerPlayer p, Move mv, Vec3 spot) {
+        if (!NUConfig.krenaKit()) { super.fx(p, mv, spot); return; }
         com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "party.krena.move", mv.id());   // fx runs only after a move landed: the advancements read this
         Vec3 eye = p.getEyePosition(), look = p.getViewVector(1f), at = p.position().add(0, 1, 0);
         var lvl = p.serverLevel();
+        if (NUConfig.partyMagic()) {
+            boolean placed = mv.id().equals("rider_dive") || mv.id().equals("wyrm_call");
+            Vec3 flat = new Vec3(look.x, 0, look.z).normalize();
+            double reach = mv.id().equals("super_charge") && p.isPassenger() ? 30 : mv.range();
+            PartyFx.send(p, KrenaKit.magic(mv.id(), def.tier()), placed ? spot : p.position().add(flat.scale(reach)));
+            return;
+        }
         switch (mv.id()) {
             case "limit" -> SkillFx.follow(lvl, VfxShape.MANA_CHARGE, p, at, def.tier() == 2 ? 0xFFFFD060 : 0xFFE03030, 30, 0.8f);
             case "slash" -> SkillFx.shape(lvl, VfxShape.SLASH_BLADES, eye, eye.add(look.scale(4)), 0xFFF4F4FF, 10, 0.6f);
@@ -99,7 +106,7 @@ public class KrenaSkill extends PartyHeroSkill {
             case "dimension_cut" -> SkillFx.shape(lvl, VfxShape.DARK_SLASH_DIMENSION, eye, eye.add(look.scale(6)), 0xFF301040, 18, 1.0f);
             case "karma_flight" -> SkillFx.follow(lvl, VfxShape.BUTOH_AFTERIMAGE, p, at, 0xFFFF4060, 20, 0.8f);
             case "wyrm_call" -> { Vec3 t = DMUtil.lookPoint(p, 30); SkillFx.shape(lvl, VfxShape.FIRE_PILLAR, t, t.add(0, 6, 0), 0xFFFF6030, 30, 1.2f); }
-            default -> super.fx(p, mv);
+            default -> super.fx(p, mv, spot);
         }
     }
 }

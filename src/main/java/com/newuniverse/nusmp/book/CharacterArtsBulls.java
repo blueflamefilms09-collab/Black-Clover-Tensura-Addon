@@ -102,7 +102,7 @@ public final class CharacterArtsBulls {
         b.castCircle(p, 1f);
         p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 400, 1));
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 400, 0));
-        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.LIGHTNINGFX_ZONE, p, p.position().add(0, 1, 0), 0, 400, 0.7f);
+        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.THUNDER_GLOVES, p, p.position().add(0, 1, 0), 0, 400, 0.7f);
         fx(p, VfxShape.FX_LIGHTNING_ARC, p.position().add(0, 1.4, 0), p.position().add(0, 2.4, 0), 14, 1.0f);
         SpellRuntime.zone(p.serverLevel(), 400, 20, age -> {
             if (gone(p)) return;

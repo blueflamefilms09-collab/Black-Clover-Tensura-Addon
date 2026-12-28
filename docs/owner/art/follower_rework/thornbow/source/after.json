@@ -1,0 +1,11 @@
+{
+ "name": "Thornbow Scout AFTER (proposal)",
+ "skin": "../model/thornbow.png",
+ "slim": true,
+ "pose": {"arm_r": [67, 0, -34], "arm_l": [-6, 8, 0]},
+ "pieces": [
+  {"geo": "../model/thornbow_parts.geo.json", "tex": "../model/thornbow_parts.png", "glow": "../model/thornbow_parts_glow.png"},
+  {"geo": "../model/thornbow_armour.geo.json", "tex": "../model/thornbow_armour.png", "glow": "../model/thornbow_armour_glow.png"}
+ ],
+ "bow": {"mesh": "../weapon/briarheart", "length": 2.1, "away": [0.12, 0, 0.993], "up": [0, 1, 0]}
+}

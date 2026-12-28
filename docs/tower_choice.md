@@ -27,7 +27,8 @@ The hours count only while you are online. A stronger gift that still runs is no
 ## Settings and admin
 
 - **Server settings** (`anime_multiverse/multiverse-server.toml`, section `tower`): `choice.enabled` (true; false = the wizard only asks his questions, exactly as before) and `fate.gift` (true; false = no gift, and gifts already given rest while it is off).
-- `/multiverse wizard choice <player>`: shows the three roads, no summons, no EP needed.
+- **Which roads are offered (7.57.0):** `choice.full`, `choice.chosen`, `choice.fate` (all true), one, two or three in any mix. In the game: `/multiverse wizard roads` (shows), `roads full|chosen|fate on|off`, `roads only <road>`, `roads all`. The server refuses a shut road; one always stays open; with only the Full Trial open the wizard starts his questions at once.
+- `/multiverse wizard choice <player>`: shows the open roads, no summons, no EP needed.
 - `/multiverse wizard choice <player> full` or `fate`, `/multiverse wizard choice <player> chosen <magic> [3|4]`: walks that road at once.
 - `/multiverse wizard fate <player>`: what the player has; `small`, `medium`, `big` give that gift, `clear` forgets all of them.
 - A player who has a grimoire is refused: `/multiverse ceremony reset <player>` first.

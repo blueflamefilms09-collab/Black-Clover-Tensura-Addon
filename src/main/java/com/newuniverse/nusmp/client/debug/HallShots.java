@@ -19,7 +19,7 @@ final class HallShots {
     private static final String N = "multiverse nameless_boss ";
 
     /** Every guest and every kind of gift once: awake with the second stand chosen, and the first of them also in his wave; the last one gives his (test) gift. */
-    private static final String[] DOORS = {"hall_miren", "hall_asta", "hall_noelle", "hall_grimoires", "hall_relics"};
+    private static final String[] DOORS = {"hall_miren", "hall_asta", "hall_noelle", "hall_grimoires", "hall_relics", "hall_paths", "hall_modes", "hall_modes"};
     private static int guests(Minecraft mc, Player p, int s) {
         int d = s / 5; if (d >= DOORS.length) { ClientShot.say("hall: closed after the test gift: " + !(mc.screen instanceof HallScreen)); return 0; }
         if (s % 5 == 0) { mc.setScreen(null); run(mc, p, N + "clearpicks @s", "multiverse menu " + DOORS[d]); return 64; }
@@ -27,9 +27,9 @@ final class HallShots {
         String name = "hall_1" + d + "_" + DOORS[d].substring(5);
         switch (s % 5) {
             case 1 -> { ClientShot.shot(mc, name + "_wave"); return 40; }
-            case 2 -> { m.keyPressed(262, 0, 0); m.keyPressed(262, 0, 0); return 90; }
-            case 3 -> { ClientShot.shot(mc, name); if (d < 3) return 4; m.keyPressed(257, 0, 0); return 24; }
-            default -> { if (d >= 3) ClientShot.shot(mc, name + "_gift"); return 60; }
+            case 2 -> { for (int i = 0; i < (d == 5 || d == 7 ? 3 : 2); i++) m.keyPressed(262, 0, 0); return 90; }   // the last one stands before a closed difficulty
+            case 3 -> { ClientShot.shot(mc, name); if (d < 3 || d == 7) return 4; m.keyPressed(257, 0, 0); return 24; }
+            default -> { if (d >= 3 && d < 7) ClientShot.shot(mc, name + "_gift"); return 60; }
         }
     }
 

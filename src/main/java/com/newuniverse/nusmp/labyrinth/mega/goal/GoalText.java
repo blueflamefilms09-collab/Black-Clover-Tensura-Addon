@@ -21,6 +21,7 @@ public final class GoalText {
     public static final String SEALED = put("sealed", "Sealed: %1$s (%2$s, %3$s blocks). Opens by itself in %4$s min.");
     public static final String HUNT = put("hunt", "defeat the Marked elite");
     public static final String KEY = put("key", "find the Floor Key");
+    public static final String KEY_MOVED = put("key.moved", "The Floor Key slips away to another room.");
     public static final String HOLD = put("hold", "hold the marked room for %s more seconds");
     public static final String SQUADS = put("squads", "beat monster squads (%1$s of %2$s)");
     public static final String HOLDING = put("holding", "Holding the room: %s seconds left");
@@ -32,6 +33,13 @@ public final class GoalText {
     public static final String MARKED_NAME = put("marked.name", "Marked %s");
     public static final String FLIGHT = put("flight", "The dungeon's weight pulls you down.");
 
+    public static final String PATH_ASK = put("path.ask", "Floor %s: choose your path. Click one, or wait on the stairs for the safe path.");
+    public static final String PATH_WAIT = put("path.wait", "Safe path in %s s");
+    public static final String PATH_NOT_NOW = put("path.not_now", "You can only choose a path while you stand on the stairs.");
+    public static final String PATH_STAY = put("path.stay", "You stay on this floor. Step off the stairs and on again to choose.");
+    public static final String PATH_PENALTY = put("path.penalty", "Until floor %1$s is behind you: %2$s");
+    public static final String PATH_WEAK = put("path.weak", "all healing is weaker.");
+
     static {
         put("dir.n", "north");
         put("dir.ne", "north-east");
@@ -41,9 +49,24 @@ public final class GoalText {
         put("dir.sw", "south-west");
         put("dir.w", "west");
         put("dir.nw", "north-west");
+        put("path.name.safe", "Safe path");
+        put("path.name.hard", "Hard path");
+        put("path.name.cursed", "Cursed path");
+        put("path.sub.safe", "Normal monsters, normal loot.");
+        put("path.sub.hard", "An elite in every squad, better chests.");
+        put("path.sub.cursed", "An elite in every squad, the best chests.");
+        put("path.curse.wounds", "your wounds do not close by themselves.");
+        put("path.curse.drained", "your magicules come back half as fast.");
+        put("path.curse.watched", "monsters notice you from further away.");
     }
 
     static String dir(String d) { return K + "dir." + d; }
+
+    public static String path(String id) { return K + "path.name." + id; }
+
+    public static String pathSub(String id) { return K + "path.sub." + id; }
+
+    public static String curse(String id) { return K + "path.curse." + id; }
 
     public static String english(String key) { return EN.getOrDefault(key, key); }
 

@@ -55,7 +55,7 @@ public final class ShieldStraps {
             Map.entry("thunder_shield", 0x69A9C7), Map.entry("calamity_wave_aegis", 0xEAC157), Map.entry("hylian_hero_shield", 0xE9C259),
             Map.entry("legendary_shield__chimera_viper_shield", 0x7EAD5E), Map.entry("legendary_shield__egg_shield", 0xAE7D3D), Map.entry("legendary_shield__leaf_shield", 0x8B954C),
             Map.entry("legendary_shield__light_metal_shield", 0x61D4E9), Map.entry("legendary_shield__needle_shield", 0x9C7A41), Map.entry("legendary_shield__orange_balloon_shield", 0xDD9051),
-            Map.entry("legendary_shield__slime_shield", 0xAC945A), Map.entry("legendary_shield__soul_eater_shield", 0xB664F0), Map.entry("legendary_shield__zombie_shield", 0x96C244), Map.entry("bastion_aegis", 0xB8863B), Map.entry("monolith_shield", 0x8E9AA3), Map.entry("timekeepers_bulwark", 0xC9A24A), Map.entry("shishou_shield", 0x7FEBFF));
+            Map.entry("legendary_shield__slime_shield", 0xAC945A), Map.entry("legendary_shield__soul_eater_shield", 0xB664F0), Map.entry("legendary_shield__zombie_shield", 0x96C244), Map.entry("bastion_aegis", 0xB8863B), Map.entry("monolith_shield", 0x8E9AA3), Map.entry("timekeepers_bulwark", 0xC9A24A), Map.entry("shishou_shield", 0x7FEBFF), Map.entry("black_sword_greed_shield", 0xFF4FA8));
 
     /** The trim colour of a mesh id (its own entry, else its item's, else {@link #DEFAULT_TRIM_RGB}). */
     public static int trimRgb(String meshId) {
@@ -141,6 +141,13 @@ public final class ShieldStraps {
         double[] hand = mul(mul(rx(-90), ry(180)), trans((left ? -1 : 1) / 16.0, 0.125, -0.625));
         return inverse(mul(mul(hand, display), trans(-0.5, -0.5, -0.5)));
     }
+
+    /** Held by their own grip (owner, 2026-12-28: arm straps are a signature of some shields, not all). By exact mesh id: the Legendary Shield's other forms keep theirs. */
+    private static final java.util.Set<String> GRIP_ONLY = java.util.Set.of("aegis_of_the_abyss", "black_sword_greed_shield", "calamity_wave_aegis", "celestial_support", "legendary_shield",
+            "monolith_shield", "shishou_shield", "thunder_shield", "timekeepers_bulwark");
+
+    /** Whether this shield mesh has arm straps; with the old looks on, every one but Shishou's, as before. */
+    public static boolean wornBy(String meshId, boolean oldLooks) { return oldLooks ? !"shishou_shield".equals(meshId) : !GRIP_ONLY.contains(meshId); }
 
     /** {@code left * 2 + raised}. */
     public static int ctxOf(boolean left, boolean raised) { return (left ? 2 : 0) + (raised ? 1 : 0); }

@@ -1,0 +1,84 @@
+--- a/make_sounds.py
++++ b/make_sounds.py
+@@ -5,6 +5,7 @@
+ import json, os, re, subprocess, sys, zlib
+ import numpy as np
+ SR, HERE = 44100, os.path.dirname(os.path.abspath(__file__))
++SET = "_sr6" if "sr6" in sys.argv else ""                      # python3 -B make_sounds.py sr6 [move ...]: the six SR kits (recipes_sr6.py -> ogg_sr6/, sheets_sr6/, *_sr6 files; "sr6 demo" -> an mp3 of the six big moves)
+ TARGET, CEIL = -16.0, 10 ** (-2.3 / 20)                       # loudness; the limiter stays a little under -1.5 dB because Vorbis adds a little
+ ROOT = os.path.abspath(os.path.join(HERE, "../../../../../.."))
+ S = lambda ticks: int(round(ticks * SR / 20))
+@@ -163,7 +164,7 @@
+ def move(where, tail, marks, text):
+     def f(fn): MOVES[fn.__name__] = (fn, where, tail, marks, text); return fn
+     return f
+-exec(open(HERE + "/recipes.py").read())
++exec(open(f"{HERE}/recipes{SET}.py").read())
+ 
+ # ---------------------------------------------------------------- build, check, deliver
+ def table():
+@@ -171,26 +172,27 @@
+ EXTRA = dict(bow_feather_draw=16, bow_feather_loose=12, bow_void_draw=16, bow_void_loose=12, bow_veil_draw=16, bow_veil_loose=12, tree_grow=36, tree_vanish=28, page_flutter=24)
+ def build(name, ticks):
+     global m, rng
+-    fn, where, tail, marks, _ = MOVES[name]; rng = np.random.default_rng(zlib.crc32(name.encode())); m = Mix(ticks, where, tail); fn(); mix = m.out(); ceil = CEIL; os.makedirs(HERE + "/ogg", exist_ok=True)
++    fn, where, tail, marks, _ = MOVES[name]; rng = np.random.default_rng(zlib.crc32(name.encode())); m = Mix(ticks, where, tail); fn(); mix = m.out(); ceil = CEIL; os.makedirs(f"{HERE}/ogg{SET}", exist_ok=True)
+     for _ in range(4):                                         # Vorbis moves the peaks a little: measured on the finished file, and pressed again when one is over
+         x = master(mix, ceil); raw = (x * 32767 + np.random.default_rng(1).uniform(-.5, .5, len(x))).round().astype("<i2").tobytes()
+-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-c:a", "libvorbis", "-q:a", "3", f"{HERE}/ogg/{name}.ogg"], input=raw, check=True); top = abs(decode(f"{HERE}/ogg/{name}.ogg")).max()
++        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-c:a", "libvorbis", "-q:a", "3", f"{HERE}/ogg{SET}/{name}.ogg"], input=raw, check=True); top = abs(decode(f"{HERE}/ogg{SET}/{name}.ogg")).max()
+         if top <= 10 ** (-1.5 / 20): break
+         ceil *= 10 ** (-1.6 / 20) / top
+ def rise(x, t, near):
+     """where the blow of tick t is heard: (ms off, how steep it is beside the steepest rise within 150 ms or half way to the next moment, 1 = nothing steeper). A move may answer a blow with rubble right after it, so an attack within 40 ms that is at least .7 as steep counts as the blow"""
+     h = 220; y = hp(x, 45); e = np.sqrt(blocks(y ** 2, 441, h) + 1e-9); d = np.log(e[3:] / e[:-3]) * np.sqrt(e[3:]); at = ((np.arange(len(d)) + 3) * h - S(t)) / SR * 1000; far = min(150, near * 25); w, c = np.abs(at) < far, np.abs(at) <= 40
+     top = d[w].max(); own = d[c].max() / top; k = c if own >= .7 else w; return float(at[k][d[k].argmax()]), float(own)
++def loudest(x): return float(np.argmax(blocks(kweight(x) ** 2, int(.15 * SR), 441)) * .01 * 20 + 1.5)      # the tick in the middle of the loudest 150 ms
+ def check(name, ticks):
+-    x = decode(f"{HERE}/ogg/{name}.ogg"); marks = MOVES[name][3]; e = np.sqrt(blocks(x ** 2, 882, 441)); quiet = e < 10 ** (-48 / 20); inner = quiet[:int((ticks / 20) * 100)]; run = best = 0
++    x = decode(f"{HERE}/ogg{SET}/{name}.ogg"); marks = MOVES[name][3]; e = np.sqrt(blocks(x ** 2, 882, 441)); quiet = e < 10 ** (-48 / 20); inner = quiet[:int((ticks / 20) * 100)]; run = best = 0
+     for q in inner: run = run + 1 if q else 0; best = max(best, run)
+-    return dict(name=name, sec=len(x) / SR, move=ticks / 20, lufs=lufs(x), peak=20 * np.log10(abs(x).max()), clip=int((abs(x) >= .999).sum()), dead=best * 10, a=20 * np.log10(abs(x[:44]).max() + 1e-6), b=20 * np.log10(abs(x[-44:]).max() + 1e-6), hits=[(t, rise(x, t, min([abs(t - o) for o in marks if o != t] + [9]))) for t in marks], kb=os.path.getsize(f"{HERE}/ogg/{name}.ogg") / 1024)
+-def problems(r): return [w for w, bad in (("loudness", abs(r["lufs"] - TARGET) > .7), ("peak", r["peak"] > -1.45), ("clipping", r["clip"]), ("dead air", r["dead"] > 120), ("click", max(r["a"], r["b"]) > -36), ("hit", any(abs(e[0]) > 40 for _, e in r["hits"]))) if bad]
++    return dict(name=name, loud=loudest(x), marks=marks, lead=int((~quiet).argmax()) * 10, sec=len(x) / SR, move=ticks / 20, lufs=lufs(x), peak=20 * np.log10(abs(x).max()), clip=int((abs(x) >= .999).sum()), dead=best * 10, a=20 * np.log10(abs(x[:44]).max() + 1e-6), b=20 * np.log10(abs(x[-44:]).max() + 1e-6), hits=[(t, rise(x, t, min([abs(t - o) for o in marks if o != t] + [9]))) for t in marks], kb=os.path.getsize(f"{HERE}/ogg{SET}/{name}.ogg") / 1024)
++def problems(r): return [w for w, bad in (("loudness", abs(r["lufs"] - TARGET) > .7), ("peak", r["peak"] > -1.45), ("clipping", r["clip"]), ("dead air", r["dead"] > 120), ("click", max(r["a"], r["b"]) > -36), ("hit", any(abs(e[0]) > 40 for _, e in r["hits"])), ("late start", SET and r["lead"] > 60), ("loudest elsewhere", SET and r["marks"] and min(abs(r["loud"] - 1.5 - t) for t in r["marks"]) > 2.5)) if bad]
+ def picture(names, out, big=False):
+     from PIL import Image, ImageDraw
+     w, h, cols = (620, 250, 2) if big else (400, 150, 4); H = h + 52; im = Image.new("RGB", (cols * (w + 10), -(-len(names) // cols) * H), (18, 18, 22)); D = ImageDraw.Draw(im); n = 2048; win = np.hanning(n)
+     for k, name in enumerate(names):
+-        x = decode(f"{HERE}/ogg/{name}.ogg"); T = len(x) / SR; X, Y = k % cols * (w + 10), k // cols * H; p = np.pad(x, (n // 2, n)); hop = len(x) / w; A = np.array([np.abs(np.fft.rfft(p[int(i * hop):int(i * hop) + n] * win)) / n * 4 for i in range(w)]); f = np.geomspace(35, 17000, h + 1) * n / SR
++        x = decode(f"{HERE}/ogg{SET}/{name}.ogg"); T = len(x) / SR; X, Y = k % cols * (w + 10), k // cols * H; p = np.pad(x, (n // 2, n)); hop = len(x) / w; A = np.array([np.abs(np.fft.rfft(p[int(i * hop):int(i * hop) + n] * win)) / n * 4 for i in range(w)]); f = np.geomspace(35, 17000, h + 1) * n / SR
+         O = np.array([A[:, int(a):max(int(a) + 1, int(np.ceil(b)))].max(1) for a, b in zip(f, f[1:])])[::-1]; d = np.clip((20 * np.log10(O + 1e-7) + 95) / 80, 0, 1); im.paste(Image.fromarray((np.stack([np.clip(d * 2.4 - .5, 0, 1), np.clip(d * 2.6 - 1.3, 0, 1), np.clip(np.where(d < .45, d * 1.7, 1.53 - d * 1.7) + np.clip(d * 5 - 4, 0, 1), 0, 1)], -1) * 255).astype(np.uint8)), (X, Y + 14))
+         D.text((X + 2, Y + 1), f"{name}  {T:.2f} s", fill=(255, 255, 255))
+         for i in range(w): a = min(1, abs(x[int(i * hop):int((i + 1) * hop) + 1]).max()) * 17; D.line((X + i, Y + h + 32 - a, X + i, Y + h + 32 + a), fill=(120, 220, 160))
+@@ -198,22 +200,25 @@
+     im.save(out)
+ def deliver(names, T):
+     R = [check(n, T[n]) for n in names]; L = [f"{'sound':36}{'move s':>7}{'file s':>7}{'LUFS':>7}{'peak dB':>8}{'quiet ms':>9}{'KB':>6}  hits: tick (ms off)"]
+-    for r in R: bad = problems(r); L.append(f"{r['name']:36}{r['move']:7.2f}{r['sec']:7.2f}{r['lufs']:7.1f}{r['peak']:8.2f}{r['dead']:9d}{r['kb']:6.0f}  " + " ".join(f"{t:g}({e[0]:+.0f}" + (f" {e[1]:.1f}" if e[1] < .99 else "") + ")" for t, e in r["hits"]) + ("   PROBLEM: " + ", ".join(bad) if bad else ""))
++    for r in R: bad = problems(r); L.append(f"{r['name']:36}{r['move']:7.2f}{r['sec']:7.2f}{r['lufs']:7.1f}{r['peak']:8.2f}{r['dead']:9d}{r['kb']:6.0f}  " + " ".join(f"{t:g}({e[0]:+.0f}" + (f" {e[1]:.1f}" if e[1] < .99 else "") + ")" for t, e in r["hits"]) + (f"   loudest at {r['loud']:.1f}, starts {r['lead']} ms" if SET else "") + ("   PROBLEM: " + ", ".join(bad) if bad else ""))
+     L.append(f"{len(R)} files, {sum(r['kb'] for r in R):.0f} KB, problems: {sum(bool(problems(r)) for r in R)}"); print("\n".join(L)); return "\n".join(L) + "\n"
+ CLIPS = (("v3/magic/path_of_totality_v2", 1.4, "totality_path_of_totality", 90), ("magic/first_fire", 1.4, "primordial_first_fire_breath", 84), ("v3/magic/breach_of_heaven", 1, "heavenpiercer_breach_of_heaven", 46), ("magic/tree_still_stands", 1.4, "wtree_the_tree_still_stands", 80), ("magic/lotus_of_first_light", 1.4, "firstdawn_lotus_of_first_light", 70))
++def demo_mp3(out, gap=.7): x = np.concatenate([y for n in BIG for y in (decode(f"{HERE}/ogg{SET}/{n}.ogg"), np.zeros(int(gap * SR)))]); subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-map_metadata", "-1", "-b:a", "160k", out], input=x.astype("<f4").tobytes(), check=True)
+ def demo():
+     """the five clips at the game's speed (2 pictures a tick at 40 a second; those filmed with slow=1.4 are played 1.4 times faster), the first view of each, and the sounds under them untouched"""
+     a, f = [], []; gap = 1.0
+     for i, (clip, slow, snd, ticks) in enumerate(CLIPS):
+-        d = ticks / 20 + gap; a += ["-i", f"{ROOT}/docs/owner/art/follower_rework/{clip}.mp4", "-i", f"{HERE}/ogg/{snd}.ogg"]
++        d = ticks / 20 + gap; a += ["-i", f"{ROOT}/docs/owner/art/follower_rework/{clip}.mp4", "-i", f"{HERE}/ogg{SET}/{snd}.ogg"]
+         f.append(f"[{2 * i}:v]scale=1280:720,setsar=1,setpts=(PTS-STARTPTS)/{slow},fps=60,trim=duration={ticks / 20},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={gap}[v{i}];[{2 * i + 1}:a]aresample=48000,apad,atrim=duration={d},asetpts=PTS-STARTPTS[a{i}]")
+     f.append("".join(f"[v{i}][a{i}]" for i in range(len(CLIPS))) + f"concat=n={len(CLIPS)}:v=1:a=1[v][a]"); subprocess.run(["ffmpeg", "-y", "-v", "error", *a, "-filter_complex", ";".join(f), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", HERE + "/demo.mp4"], check=True)
+ if __name__ == "__main__":
+     if sys.argv[1:] == ["demo"]: demo(); sys.exit()
+-    T = {**table(), **EXTRA}; assert set(T) == set(MOVES), set(T) ^ set(MOVES)
++    if SET: sys.argv.remove("sr6"); CLIPS = [(0, 0, n, 0) for n in BIG]
++    if SET and sys.argv[1:2] == ["demo"]: demo_mp3(sys.argv[2]); sys.exit()
++    T = TICKS if SET else {**table(), **EXTRA}; assert set(T) == set(MOVES), set(T) ^ set(MOVES)
+     names = [a for a in sys.argv[1:] if a != "report"] or list(T)
+     if "report" not in sys.argv: [build(n, T[n]) for n in names]
+     text = deliver(names, T)
+     if len(names) == len(T):
+-        open(HERE + "/report.txt", "w").write(text); os.makedirs(HERE + "/sheets", exist_ok=True); big = [s for *_, s, _ in CLIPS]; rest = [n for n in names if n not in big]; picture(big, HERE + "/sheets/big_five.png", True); [picture(rest[i:i + 16], f"{HERE}/sheets/sheet_{i // 16 + 1}.png") for i in range(0, len(rest), 16)]
+-        json.dump({f"follower.{n}": {"subtitle": f"subtitles.anime_multiverse.follower.{n}", "sounds": [{"name": f"anime_multiverse:follower/{n}"}]} for n in names} | {f"follower.bow_{k}": {"subtitle": f"subtitles.anime_multiverse.follower.bow_{k}", "sounds": [{"name": f"anime_multiverse:follower/bow_{b}_{k}"} for b in ("feather", "void", "veil")]} for k in ("draw", "loose")}, open(HERE + "/sounds_fragment.json", "w"), indent=2); json.dump({f"subtitles.anime_multiverse.follower.{n}": MOVES[n][4] for n in names} | {"subtitles.anime_multiverse.follower.bow_draw": "Bow draws", "subtitles.anime_multiverse.follower.bow_loose": "Arrow flies"}, open(HERE + "/lang_fragment.json", "w"), indent=2)
++        open(f"{HERE}/report{SET}.txt", "w").write(text); os.makedirs(f"{HERE}/sheets{SET}", exist_ok=True); big = [s for *_, s, _ in CLIPS]; rest = [n for n in names if n not in big]; picture(big, f"{HERE}/sheets{SET}/big_{len(big)}.png" if SET else HERE + "/sheets/big_five.png", True); [picture(rest[i:i + 16], f"{HERE}/sheets{SET}/sheet_{i // 16 + 1}.png") for i in range(0, len(rest), 16)]
++        json.dump({f"follower.{n}": {"subtitle": f"subtitles.anime_multiverse.follower.{n}", "sounds": [{"name": f"anime_multiverse:follower/{n}"}]} for n in names} | {f"follower.bow_{k}": {"subtitle": f"subtitles.anime_multiverse.follower.bow_{k}", "sounds": [{"name": f"anime_multiverse:follower/bow_{b}_{k}"} for b in ("feather", "void", "veil")]} for k in ("draw", "loose") if not SET}, open(f"{HERE}/sounds_fragment{SET}.json", "w"), indent=2); json.dump({f"subtitles.anime_multiverse.follower.{n}": MOVES[n][4] for n in names} | ({} if SET else {"subtitles.anime_multiverse.follower.bow_draw": "Bow draws", "subtitles.anime_multiverse.follower.bow_loose": "Arrow flies"}), open(f"{HERE}/lang_fragment{SET}.json", "w"), indent=2)

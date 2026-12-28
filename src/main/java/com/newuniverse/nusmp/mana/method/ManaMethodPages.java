@@ -69,7 +69,7 @@ public final class ManaMethodPages {
      * pages" checks use it to look past them.
      */
     public static int tailCount(List<BookPage> pages) {
-        int n = pages.size();
+        int n = pages.size() - com.newuniverse.nusmp.book.CraftedSpells.tailCount(pages);      // the crafted spells come after them
         for (List<String> ids : List.of(IDS, IDS_36, IDS_35, RUNE_IDS)) {
             int k = ids.size();
             if (n < k) continue;

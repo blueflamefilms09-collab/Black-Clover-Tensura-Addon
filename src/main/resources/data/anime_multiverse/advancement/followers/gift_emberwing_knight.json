@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/emberwing_knight",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.gift_emberwing_knight.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.gift_emberwing_knight.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_gift_emberwing_knight": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.gift",
+        "arg": "emberwing_knight"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_gift_emberwing_knight"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

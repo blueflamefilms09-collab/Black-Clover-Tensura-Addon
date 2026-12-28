@@ -46,6 +46,8 @@ public final class MenuCommand {
             Map.entry("hall_noelle", p -> { NamelessReward.grant(p, 1, 0, true); NamelessReward.offer(p, 3); }),
             Map.entry("hall_grimoires", p -> com.newuniverse.nusmp.hall.HallServer.openGrimoires(p, com.newuniverse.nusmp.hall.HallServer.next(), true)),
             Map.entry("hall_relics", com.newuniverse.nusmp.hall.HallServer::testRelics),
+            Map.entry("hall_paths", p -> com.newuniverse.nusmp.hall.HallServer.paths(p, 25, "wounds", 20, true)),
+            Map.entry("hall_modes", p -> com.newuniverse.nusmp.hall.HallServer.modes(p, List.of("here", "open", "step", "step"), true)),
             Map.entry("gacha", p -> com.newuniverse.nusmp.gacha.GachaService.sendView(p, true)),
             Map.entry("soul_forge", p -> com.newuniverse.nusmp.skill.SoulForgeMenu.open(p, p.blockPosition())),
             Map.entry("meditation", com.newuniverse.nusmp.attune.AttuneService::open),

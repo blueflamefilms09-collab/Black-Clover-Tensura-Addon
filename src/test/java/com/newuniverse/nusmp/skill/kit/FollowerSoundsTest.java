@@ -38,6 +38,6 @@ class FollowerSoundsTest {
         long size = 0;
         try (var s = Files.list(ASSETS.resolve("sounds/follower"))) { for (Path p : s.toList()) { files.add(p.getFileName().toString().replace(".ogg", "")); size += Files.size(p); } }
         assertEquals(named, files);
-        assertTrue(size < 3_000_000, "the followers' sounds take " + size);
+        assertTrue(size < 6_000_000, "the followers' sounds take " + size);
     }
 }

@@ -65,7 +65,6 @@ Time Magic is deliberately absent (owner rule 3). The framework needs no code ch
 | `MIRROR` | Mirror Magic | Ultimate Mirror Magic: Infinite Reflection Hall | a hall of mirrors that reflects the pulses back several times; blindness, nausea |
 | `GRAVITY` | Gravity Magic | Ultimate Gravity Magic: Collapse of the Star | a gravity well pulls and crushes; heavy slowness, pull-in, damage |
 | `SEALING` | Sealing Magic | Ultimate Sealing Magic: Grand Seal of Ages | chains and seals everything in range; heavy slowness, weakness, no damage bias (control) |
-| `REINFORCEMENT` | Reinforcement Magic | Ultimate Reinforcement Magic: Titan's Final Fist | one colossal punch shockwave; knockback, weakness |
 | `BEAST` | Beast Magic | Ultimate Beast Magic: King of the Hunt | a spectral beast pack sweeps the field; bleed-style wither, slowness |
 | `BONE` | Bone Magic | Ultimate Bone Magic: Ossuary Cathedral | bone spires erupt in rings; pierce, slowness |
 | `BLOOD` | Blood Magic | Ultimate Blood Magic: Crimson Sea Reaping | a sea of blood that drains; wither, hunger, small heal for the caster is NOT included (no lifesteal in v1) |
@@ -117,7 +116,6 @@ Time Magic is deliberately absent (owner rule 3). The framework needs no code ch
 | `ICE_WEDGE` | Ice Wedge Magic | Ultimate Ice Wedge Magic: Glacier Spear Barrage | wedge-shaped ice spears; pierce, freeze |
 | `LEGION` | Legion Magic | Ultimate Legion Magic: Army of the Chessboard | the whole chessboard marches; pulses with the board's pieces |
 | `AIR` | Air Magic | Ultimate Air Magic: Pressure Collapse | a vacuum and pressure crush; knockback, weakness |
-| `HAIR` | Hair Magic | Ultimate Hair Magic: Thousand Strand Binding | hair strands bind and cut; slowness |
 | `MEMORY` | Memory Magic | Ultimate Memory Magic: Total Recall Erasure | scrambles targets' memory (mining fatigue, weakness); no damage bias |
 | `MINERAL` | Mineral Magic | Ultimate Mineral Magic: Vein Eruption | mineral spikes; pierce |
 | `MODIFICATION` | Modification Magic | Ultimate Modification Magic: Absolute Adjustment | adjusts the area: heavy slowness and weakness |
@@ -131,7 +129,6 @@ Time Magic is deliberately absent (owner rule 3). The framework needs no code ch
 | `SANDSTONE` | Sandstone Magic | Ultimate Sandstone Magic: Pharaoh's Tomb Collapse | a collapsing tomb; slowness, blindness |
 | `SCALE` | Scale Magic | Ultimate Scale Magic: Judgement Scale | weighs every foe; damage by their weight, weakness |
 | `SHAKUDO` | Shakudo Magic | Ultimate Shakudo Magic: Black Gold Flame | black-gold blades; pierce, burn |
-| `SKIN` | Skin Magic | Ultimate Skin Magic: Second Skin Rend | a rending pulse; weakness, wither |
 | `SMOKE` | Smoke Magic | Ultimate Smoke Magic: Great Burning Veil | a smoke wall; blindness, slowness |
 | `SNOW` | Snow Magic | Ultimate Snow Magic: Whiteout Blizzard | a blizzard; freeze, slowness, blindness |
 | `SONG` | Song Magic | Ultimate Song Magic: Requiem of the World | a song that wounds foes and stills them; slowness, weakness |
@@ -140,7 +137,6 @@ Time Magic is deliberately absent (owner rule 3). The framework needs no code ch
 | `SOUND` | Sound Magic | Ultimate Sound Magic: Resonance Collapse | a sonic boom; knockback, nausea |
 | `SPIKE` | Spike Magic | Ultimate Spike Magic: Forest of Spears | spikes everywhere; pierce |
 | `SWITCHING` | Switching Magic | Ultimate Switching Magic: Total Swap | scrambles positions of foes inside the area (positions of foes only); nausea |
-| `TONGUE` | Tongue Magic | Ultimate Tongue Magic: Great Toad Lash | a gigantic tongue lash; pull-in, damage |
 | `TREE` | Tree Magic | Ultimate Tree Magic: Ancient Grove Wrath | ancient trees strike; slowness, damage |
 | `STONE` | Stone Magic | Ultimate Stone Magic: Monolith Rain | monoliths fall; knockback, slowness |
 | `VINE` | Vine Magic | Ultimate Vine Magic: Jungle Strangle | vines bind; slowness IV, poison |

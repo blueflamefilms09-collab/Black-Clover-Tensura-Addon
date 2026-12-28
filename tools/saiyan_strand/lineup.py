@@ -27,6 +27,11 @@ FORMS = [
     ("ultra_instinct_sign", "Ultra Instinct Sign", "ui", 0x23242C, 0xC8D4F0, 0xB0C8FF, 2.4, None, False),
     ("perfected_ultra_instinct", "Perfected UI", "ui", 0xDCE6F8, 0xF0F6FF, 0xE8F0FF, 2.7, None, False),
     ("true_ultra_instinct", "True Ultra Instinct", "ui", 0xF4F8FF, 0xFFFFFF, 0xFFFFFF, 3.0, None, False),
+    ("legendary_super_saiyan", "Legendary SSJ", "ss2", 0x90E050, 0xE0FFC0, 0x60E040, 2.8, None, False),
+    ("legendary_super_saiyan_full_power", "Legendary Full Power", "ss3", 0xB0F060, 0xFFFFFF, 0x80FF40, 3.0, None, False),
+    ("ultra_ego", "Ultra Ego", "god", 0x9030D0, 0xE060FF, 0xA030E0, 2.8, None, False),
+    ("ultimate_saiyan", "Ultimate", "base", 0x16121A, 0xE8E8FF, 0xE8E8FF, 2.2, None, False),
+    ("beast", "Beast", "ss2", 0xE8ECFF, 0xFF2020, 0xE03070, 3.0, None, False),
 ]
 SKIN, GI, PANTS, BLUE = (214, 168, 128), (232, 112, 28), (36, 56, 140), (36, 56, 140)
 CW, CH, SC = 320, 480, 5.6

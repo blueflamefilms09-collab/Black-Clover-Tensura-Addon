@@ -152,7 +152,7 @@ final class SaiyanTechniques4 {
     }
 
     private static void spark(ServerLevel level, int rgb, double x, double y, double z, int n) {
-        Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.SPARK, rgb & 0xFFFFFF, 1.8f, x, y, z, n, 0.4, 0.5, 0.4, 0.15);
+        Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.SPARK, rgb & 0xFFFFFF, 1.8f, x, y, z, n, 0.4, 0.5, 0.4, 0.15);
     }
 
     private static int color(ServerPlayer p) { return SaiyanKiFx.kiColor(p, SaiyanKiFx.BASE, true); }

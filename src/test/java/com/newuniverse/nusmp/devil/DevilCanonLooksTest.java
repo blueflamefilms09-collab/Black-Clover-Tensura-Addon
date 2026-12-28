@@ -29,6 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class DevilCanonLooksTest {
     private static final File ASSETS = new File("src/main/resources/assets/anime_multiverse");
+    /** 7.67.0: the 4.71.0 files are in the add-on Classic Looks. */
+    private static final File OLD = new File("src/classic/resources/assets/anime_multiverse");
     private static final String ROOT = "src/main/java/com/newuniverse/nusmp/";
 
     private static String read(String path) throws Exception { return Files.readString(Path.of(path), StandardCharsets.UTF_8); }
@@ -274,8 +276,8 @@ class DevilCanonLooksTest {
     void theClassicModelsOfTheFourSeventyOneAreKeptAndEveryPolishedModelStaysInsideItsBudget() throws Exception {
         for (String id : DevilCanonRules.IDS) {
             for (String p : new String[]{DevilCanonRules.classicGeoPath(id), DevilCanonRules.classicAnimationPath(id), DevilCanonRules.classicTexturePath(id), DevilCanonRules.classicGlowPath(id)})
-                assertTrue(new File(ASSETS, p).isFile(), "the 4.71.0 file is kept: " + p);
-            int old = quads(json(new File(ASSETS, DevilCanonRules.classicGeoPath(id))).getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject()), now = quads(geo(id));
+                assertTrue(new File(OLD, p).isFile(), "the 4.71.0 file is kept: " + p);
+            int old = quads(json(new File(OLD, DevilCanonRules.classicGeoPath(id))).getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject()), now = quads(geo(id));
             assertTrue(now <= old * 1.25 + 0.5, id + ": a model may grow by 25 percent at most (" + old + " -> " + now + ")");
             if (!id.equals("ghost_devil")) assertTrue(now <= 882, id + ": the existing budget is 882 quads, only the Ghost Devil (its flowers) may pass it, it has " + now);
             assertTrue(now <= 1100, id);
@@ -299,8 +301,8 @@ class DevilCanonLooksTest {
     @Test
     void thePolishedModelsDifferFromTheClassicOnesAndKeepTheirClipNames() throws Exception {
         for (String id : DevilCanonRules.IDS) {
-            assertTrue(!Files.readString(new File(ASSETS, DevilCanonRules.geoPath(id)).toPath()).equals(Files.readString(new File(ASSETS, DevilCanonRules.classicGeoPath(id)).toPath())), id + ": the polished geometry differs from the classic one");
-            assertTrue(!java.util.Arrays.equals(Files.readAllBytes(new File(ASSETS, DevilCanonRules.texturePath(id)).toPath()), Files.readAllBytes(new File(ASSETS, DevilCanonRules.classicTexturePath(id)).toPath())), id + ": the polished sheet differs from the classic one");
+            assertTrue(!Files.readString(new File(ASSETS, DevilCanonRules.geoPath(id)).toPath()).equals(Files.readString(new File(OLD, DevilCanonRules.classicGeoPath(id)).toPath())), id + ": the polished geometry differs from the classic one");
+            assertTrue(!java.util.Arrays.equals(Files.readAllBytes(new File(ASSETS, DevilCanonRules.texturePath(id)).toPath()), Files.readAllBytes(new File(OLD, DevilCanonRules.classicTexturePath(id)).toPath())), id + ": the polished sheet differs from the classic one");
             JsonObject anims = json(new File(ASSETS, DevilCanonRules.animationPath(id))).getAsJsonObject("animations");
             for (String clip : new String[]{DevilCanonRules.CLIP_IDLE, DevilCanonRules.CLIP_WALK, DevilCanonRules.CLIP_ATTACK, DevilCanonRules.CLIP_RISE, DevilCanonRules.CLIP_ROAR}) assertTrue(anims.has(clip), id + " keeps " + clip);
         }

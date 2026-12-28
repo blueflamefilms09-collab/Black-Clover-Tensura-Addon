@@ -96,8 +96,11 @@ public final class SystemClientConfig {
     public static int anchor() {
         com.newuniverse.nusmp.client.ui.move.GuiMoveLayout.State st = stored();
         if (st != null) return OverlayMath.safeAnchor(st.place.anchor());
-        try { return Math.max(0, Math.min(3, ANCHOR.get())); } catch (IllegalStateException notLoaded) { return 0; }
+        return unplaced() ? 1 : legacyPlace().anchor();
     }
+
+    /** A window nobody moved stands at the top right, under the effect icons and the quest tracker: the top left belongs to Tensura's health, aura and magicule bars. */
+    private static boolean unplaced() { return stored() == null && legacyPlace().equals(OverlayDrag.Place.DEFAULT); }
 
     /** How far the window is moved sideways from its corner (window pixels, inwards), within the config's range. */
     public static int offsetX() {
@@ -108,7 +111,8 @@ public final class SystemClientConfig {
     /** How far the window is moved vertically from its corner (window pixels, inwards). */
     public static int offsetY() {
         com.newuniverse.nusmp.client.ui.move.GuiMoveLayout.State st = stored();
-        return st != null ? OverlayMath.clampOffset(st.place.offY()) : offset(OFFSET_Y);
+        if (st != null) return OverlayMath.clampOffset(st.place.offY());
+        return unplaced() ? Math.round(com.newuniverse.nusmp.client.elite.hub.HubClient.trackerBottom() / (legacyScale() * SystemOverlay.guiSize())) : offset(OFFSET_Y);
     }
 
     /**

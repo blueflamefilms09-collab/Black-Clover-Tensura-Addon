@@ -250,7 +250,7 @@ soul_shatter_blade
 spell_forged_rapier
 spider_sword
 spirit_charm
-spirit_of_boreas
+spirit_of_euros
 spirit_of_zephyr
 spotlight
 staff_of_blood_magic

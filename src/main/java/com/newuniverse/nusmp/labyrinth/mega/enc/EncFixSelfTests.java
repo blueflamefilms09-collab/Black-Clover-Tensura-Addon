@@ -193,13 +193,16 @@ final class EncFixSelfTests {
         BlockPos at = room.center();
         List<SpawnPicker.Eye> eyes = List.of(new SpawnPicker.Eye(at.getX() + 0.5, at.getY() + 0.62, at.getZ() + 0.5));
         FakePlayer p = stand(mega, "enc_spawn_ladder", at);
+        // just past the farthest corner of this floor: out of reach on every layout, while the widened ring (0.6 of it) still lies inside the floor
+        double lo = Math.ceil(Math.hypot(Math.max(at.getX() - s.bounds.minX(), s.bounds.maxX() - at.getX()), Math.max(at.getZ() - s.bounds.minZ(), s.bounds.maxZ() - at.getZ()))) + 8.0, hi = lo + 10.0;
+        String ring = (int) lo + "-" + (int) hi;
         try {
             SpawnSearch.Found tight = SpawnSearch.find(CellSource.layoutOf(s), eyes, 24.0, 48.0, 2, new LevelSight(mega, p), 48, true, 3, new Random(5));
-            SpawnSearch.Found impossible = SpawnSearch.find(CellSource.layoutOf(s), eyes, 150.0, 160.0, 2, new LevelSight(mega, p), 48, true, 3, new Random(5));
-            SpawnSearch.Found refused = SpawnSearch.find(CellSource.layoutOf(s), eyes, 150.0, 160.0, 2, new LevelSight(mega, p), 48, false, 3, new Random(5));
-            if (!refused.cells().isEmpty()) return "FAIL a ring of 150-160 blocks found cells with the ladder switched off: " + refused.trace();
+            SpawnSearch.Found impossible = SpawnSearch.find(CellSource.layoutOf(s), eyes, lo, hi, 2, new LevelSight(mega, p), 48, true, 3, new Random(5));
+            SpawnSearch.Found refused = SpawnSearch.find(CellSource.layoutOf(s), eyes, lo, hi, 2, new LevelSight(mega, p), 48, false, 3, new Random(5));
+            if (!refused.cells().isEmpty()) return "FAIL a ring of " + ring + " blocks found cells with the ladder switched off: " + refused.trace();
             if (!impossible.ok()) return "FAIL a ring nothing satisfies found no place on any rung: " + impossible.trace();
-            return "the ring 24-48 is met on rung " + (tight.ok() ? tight.tier().index() : -1) + ", the impossible ring 150-160 on rung " + impossible.tier().index() + " ('" + impossible.tier().name() + "')";
+            return "the ring 24-48 is met on rung " + (tight.ok() ? tight.tier().index() : -1) + ", the impossible ring " + ring + " on rung " + impossible.tier().index() + " ('" + impossible.tier().name() + "')";
         } finally {
             EncounterDirector.forgetPlayer(p.getUUID());
         }

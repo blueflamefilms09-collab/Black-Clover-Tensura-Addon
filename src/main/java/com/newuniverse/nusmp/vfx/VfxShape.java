@@ -592,8 +592,8 @@ public enum VfxShape {
     BLACK_THUNDER_STEP,
     BLACK_THUNDER_FANG,
     BLACK_THUNDER_ARC,
-    // ---- Black Cat race skills, same layer: CAT_REFLEX the after-image of a dodge (to = the attacker), CAT_SHADOW_PROWL the shadow closing over her, CAT_PREDATOR_MARK (follows the foe; power = claw marks + its height / 10),
-    // CAT_STORM_CHARGE (follows, power = charges), CAT_CELESTIAL_ROAR (power = range / 8), CAT_SOVEREIGN_DOMAIN (follows, power = range / 10), CAT_SOVEREIGN_STRIKE (from = the foe's feet, to = the caster).
+    // ---- Black Cat race skills, same layer: CAT_REFLEX the after-image of a dodge (to = the attacker), CAT_SHADOW_PROWL the shadow closing over her (follows her; power = the seconds unseen; power 0 = her first blow out of it: from = the foe's feet, follows the foe, seed = her id), CAT_PREDATOR_MARK (follows the foe; power = pieces of the paw + its height / 10, seed = the cat's id; it lasts as long as the mark; power 0 = the last prey is free),
+    // CAT_STORM_CHARGE (follows, power = charges; below 0 = so many are let go: to = the middle of the foe, seed = its id), CAT_CELESTIAL_ROAR (power = range / 8), CAT_SOVEREIGN_DOMAIN (follows, power = range / 10), CAT_SOVEREIGN_STRIKE (from = the foe's feet, to = the caster).
     CAT_REFLEX,
     CAT_SHADOW_PROWL,
     CAT_PREDATOR_MARK,
@@ -618,7 +618,28 @@ public enum VfxShape {
     ONE_FOR_ALL,
 
     // ---- Half-Cold Half-Hot (docs/owner/mha/half_cold_half_hot), drawn by vfx.client.layer.HchhLayer: the seed is the phase (skill.hchh.HeatRules.FX_*). Looks only.
-    HALF_COLD_HALF_HOT;
+    HALF_COLD_HALF_HOT,
+
+    // ---- Thunder God's Gloves and Boots worn on the followed body (docs/owner/grimoires/LANE_NOTES.md), appended after HALF_COLD_HALF_HOT, drawn by vfx.client.layer.LightningFxLayer. visual.flowingMagic = false plays LIGHTNINGFX_ZONE for the gloves and nothing for the boots, as before.
+    THUNDER_GLOVES, THUNDER_BOOTS,
+    // ---- Sealing Magic that closes something in, appended after THUNDER_BOOTS, drawn by vfx.client.layer.ArcaneSpellLayer: Trinity Seal as three boxes crushed to a point (the blow at tick 24), the Sealing Barrier as a chained orb
+    // (worn), Seal as an orb, Grand Seal as a box. from = the middle of the target, to = the ground under it; power 1 = as tall as a player; the colour is one of seal.SealTint. visual.flowingMagic = false plays SEAL_TRINITY / SEAL_CHAINS as before.
+    SEAL_STAR, SEAL_WARD, SEAL_ORB, SEAL_BOX,
+    // ---- Sand, Mist, Magma, Explosion and Storm Magic, appended after SEAL_BOX, drawn by vfx.client.layer.ElementFlowLayer: attack (from -> to), area (power = radius), impact, for each. ElementFlow picks them for the
+    // shapes these books borrowed and keeps the borrowed one in the seed for visual.flowingMagic = false. SAND_MAGIC and MIST_MAGIC stay for bosses, weapons and other skills.
+    SAND_FX1, SAND_FX2, SAND_FX3, MIST_FX1, MIST_FX2, MIST_FX3, MAGMA_FX1, MAGMA_FX2, MAGMA_FX3, EXPLOSION_FX1, EXPLOSION_FX2, EXPLOSION_FX3, STORM_FX1, STORM_FX2, STORM_FX3,
+    // ---- The seven effects of Creator of Avatars / God of Avatars (docs/owner/handoff/avatars.md), drawn by vfx.client.layer.AvatarFxLayer; sent with their bodies in AvatarPathNet.Show. Looks only.
+    AVATAR_FX,
+    // ---- party effects in the follower effects' format (skill.PartyFx, tools/party/gen_fx.py), drawn by FollowerFxLayer: the seed is the move. Looks only; server setting partyMagic.
+    PARTY_FX,
+    // ---- Steel Magic, appended after PARTY_FX: like Sand to Storm, in ElementFlowLayer.
+    STEEL_FX1, STEEL_FX2, STEEL_FX3,
+    // ---- Sword Magic, appended after STEEL_FX3: the same.
+    SWORD_FX1, SWORD_FX2, SWORD_FX3,
+
+    // ---- Dragon Ball rework (docs/owner/handoff/dragonball.md): the 3D ki aura of Goku and the Saiyans, drawn by vfx.client.layer.KiSolidLayer. from = the feet (follows), power = 1 + flags (1 lightning, 2 calm and
+    // tall like Ultra Instinct, 4 the red flames of Kaio-ken outside). Re-sent every 20 ticks, 26 ticks long; the newest one of a creature replaces the one before.
+    KI3_AURA;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

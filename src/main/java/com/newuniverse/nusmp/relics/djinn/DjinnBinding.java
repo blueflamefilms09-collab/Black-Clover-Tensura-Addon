@@ -65,7 +65,7 @@ public final class DjinnBinding {
         if (fail) {
             payEp(p, BindingRules.EP_FRACTION / 2);
             takeCrystals(p, BindingRules.failedCrystals());
-            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, BindingRules.FAIL_WEAKNESS_TICKS, 1));
+            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, BindingRules.FAIL_WEAKNESS_TICKS, 1, false, false, true));
             p.getCooldowns().addCooldown(seal.getItem(), BindingRules.RETRY_COOLDOWN);
             level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 2f, 0.6f);
             p.sendSystemMessage(Component.literal(d.displayName() + " tests you and turns away. Half the price is gone; the Seal and the vessel are whole. Try again in a minute.")

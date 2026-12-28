@@ -53,6 +53,9 @@ public final class GreatTowerCommands {
                 .then(Commands.literal("edit")
                         .then(Commands.literal("on").executes(ctx -> { TowerSite.editing(true); return say(ctx.getSource(), "The tower can be changed by everyone until /multiverse tower edit off, or until the server restarts."); }))
                         .then(Commands.literal("off").executes(ctx -> { TowerSite.editing(false); return say(ctx.getSource(), "The tower is held again."); })))
+                .then(Commands.literal("light")
+                        .then(Commands.literal("on").executes(ctx -> light(ctx.getSource(), true)))
+                        .then(Commands.literal("off").executes(ctx -> light(ctx.getSource(), false))))
                 .then(Commands.literal("secret").executes(ctx -> {
                     BlockPos a = near(ctx.getSource());
                     if (a == null) return fail(ctx.getSource(), "No great tower within 160 blocks.");
@@ -66,6 +69,13 @@ public final class GreatTowerCommands {
                     TowerLife.forget(p);
                     return say(ctx.getSource(), "The wizard calls " + p.getName().getString() + " again as soon as they stand in the hall.");
                 })));
+    }
+
+    private static int light(CommandSourceStack s, boolean on) {
+        com.newuniverse.nusmp.multiverse.MultiverseConfig.TOWER_BRIGHT_INSIDE.set(on);
+        com.newuniverse.nusmp.multiverse.MultiverseConfig.TOWER_BRIGHT_INSIDE.save();
+        TowerBuilder.relight();
+        return say(s, on ? "The great tower is bright inside. Its lights come on within a few seconds while somebody is in it." : "The great tower has only its candles again, within a few seconds while somebody is in it.");
     }
 
     private static BlockPos find(CommandSourceStack s) { return TowerSite.find(s.getServer(), BlockPos.containing(s.getPosition())); }

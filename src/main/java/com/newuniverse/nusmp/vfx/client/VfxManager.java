@@ -245,7 +245,6 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.ScaleLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.SpikeLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.NailLayer());
-        register(new com.newuniverse.nusmp.vfx.client.layer.HairLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.SongFxLayer());          // 1.93.0: the rebuilt Song, Sound, Soul, Soul Corpse and Memory effects (FX1 cast, FX2 zone, FX3 impact)
         register(new com.newuniverse.nusmp.vfx.client.layer.SoundFxLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.SoulFxLayer());
@@ -300,6 +299,8 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.HerculesLayer());
         // Dragon Ball Ki look (the Saiyan techniques): its own thirteen shapes (KI_BLAST ... KI_TRANSFER), appended after NEN_DOMAIN; nothing else is touched. saiyan.classicVfx = true draws nothing for them.
         register(new com.newuniverse.nusmp.vfx.client.layer.KiLayer());
+        // Dragon Ball rework: the 3D ki. Registered after KiLayer on purpose: it takes the beam, charge, sphere, shock, blast, dragon and bind over (saiyan.solidKi = false hands them back) and draws KI3_AURA.
+        register(new com.newuniverse.nusmp.vfx.client.layer.KiSolidLayer());
         // Black Sword Greed (Berserk of Gluttony) and the devil hits: their own ten shapes (GREED_SLASH ... DEVIL_HIT), appended after KI_TRANSFER; greed.classicVfx / devil.classicVfx = true draw nothing for them.
         register(new com.newuniverse.nusmp.vfx.client.layer.GreedLayer());
         // VFX wave 3: the Unique / Ultimate skills in their anime look: their own nine shapes (SKILL_GATE ... SKILL_SIGIL), appended after DEVIL_HIT; skills.classicVfx = true draws nothing for them.
@@ -326,6 +327,9 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.OfaLayer());
         register(new com.newuniverse.nusmp.vfx.client.layer.HchhLayer());
+        // Sand, Mist, Magma, Explosion and Storm Magic: SAND_FX1 .. STORM_FX3, appended after SEAL_BOX; visual.flowingMagic = false plays the general shapes their books used before.
+        register(new com.newuniverse.nusmp.vfx.client.layer.ElementFlowLayer());
+        register(new com.newuniverse.nusmp.vfx.client.layer.AvatarFxLayer());
     }
 
     public void register(AbstractVfxLayer layer) { for (VfxShape s : layer.shapes()) layers.put(s, layer); }
@@ -372,12 +376,15 @@ public final class VfxManager {
         int color = p.color() != 0 ? p.color() : def != null && def.color() != 0 ? def.color()
                 : layer != null ? layer.defaultColor(shape) : 0xFFFFFFFF;
 
+        if ((color & 0xFFFFFF) == 0x8BD13C && com.newuniverse.nusmp.vfx.SolidSpells.flowing()) color = 0xFF9A40D0;      // Poison Magic is violet (Gordon); the grimoire keeps its colour
+
         // Minimal particles (or a shape with no layer yet): cheap vanilla dust only.
         if (mc.options.particles().get() == ParticleStatus.MINIMAL || layer == null) {
             dustFallback(p, color);
             return;
         }
         int duration = p.duration() > 0 ? p.duration() : def != null && def.duration() > 0 ? def.duration() : layer.defaultDuration(shape);
+        duration = layer.lasts(p, duration);
         int cap = Math.min(MAX_ACTIVE, PerfSettings.vfxQuality().maxActive);      // 64 on high (as before), fewer on medium and low
         while (active.size() >= cap) active.remove(0).expire();                  // expired: whoever still holds it (a caster's pose) sees that it is over
         VfxInstance inst = new VfxInstance(p, layer, color, duration, mc.level);

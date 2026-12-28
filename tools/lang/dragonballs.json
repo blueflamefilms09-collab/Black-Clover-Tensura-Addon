@@ -50,7 +50,8 @@
  "anime_multiverse.dragonballs.skill_none": "I do not know such a skill.",
  "anime_multiverse.dragonballs.skill_learned": "New skill learned: %s",
  "anime_multiverse.dragonballs.saiyan": "Your blood changes: you are a Saiyan now.",
- "anime_multiverse.dragonballs.saiyan_no": "The change did not take.",
+ "anime_multiverse.dragonballs.saiyan_path": "Your blood takes another path: %s.",
+ "anime_multiverse.dragonballs.saiyan_no": "The change did not take. Only a Human who is not already a Saiyan can receive the blood.",
  "anime_multiverse.dragonballs.saiyan_off": "That wish is switched off on this server.",
  "anime_multiverse.dragonballs.crumble": "The Dragon Ball crumbles to dust in your hand and returns elsewhere in the world.",
  "anime_multiverse.dragonballs.disabled": "The Dragon Balls are disabled on this server.",
@@ -84,5 +85,6 @@
  "anime_multiverse.dragonballs.words.chat.hover": "Fill your chat box with these words. Press Enter to say them.",
  "anime_multiverse.dragonballs.words.none": "You have not found any Dragon Ball yet, so there are no words to learn.",
  "anime_multiverse.dragonballs.words.off": "The words are not taught on this server.",
- "anime_multiverse.dragonballs.words.player_only": "Only a player can learn the words."
+ "anime_multiverse.dragonballs.words.player_only": "Only a player can learn the words.",
+  "anime_multiverse.dragonballs.race_earned": "%s cannot be wished for. It is earned."
 }

@@ -47,9 +47,9 @@ final class AdeptCasting {
                 fx(level, VfxShape.WAVE_LASH, hand, at, 14);
             }
             case TidecallerRules.BARRIER -> {
-                owner.setAbsorptionAmount(Math.max(owner.getAbsorptionAmount(), TidecallerRules.barrierAbsorb(false)));
+                com.newuniverse.nusmp.skill.KitEngine.ward(owner, TidecallerRules.barrierAbsorb(false));
                 owner.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 0, false, true));
-                f.setAbsorptionAmount(Math.max(f.getAbsorptionAmount(), TidecallerRules.barrierAbsorb(false)));
+                com.newuniverse.nusmp.skill.KitEngine.ward(f, TidecallerRules.barrierAbsorb(false));
                 fx(level, VfxShape.WAVE_BARRIER, owner.position(), owner.position(), 40);
             }
             case TidecallerRules.DASH -> {

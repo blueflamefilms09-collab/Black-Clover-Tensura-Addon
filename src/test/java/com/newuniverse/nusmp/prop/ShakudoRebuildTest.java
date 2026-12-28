@@ -22,9 +22,9 @@ import static org.junit.jupiter.api.Assertions.*;
 class ShakudoRebuildTest {
     private static final File ASSETS = new File("src/main/resources/assets/anime_multiverse");
     private static final File AURA_SRC = new File("src/main/java/com/newuniverse/nusmp/client/aura");
-    private static final List<String> KEYS = List.of("shakudo", "scale", "spike", "nail", "hair");
+    private static final List<String> KEYS = List.of("shakudo", "scale", "spike", "nail");
     private static final List<String> PROPS = List.of("shakudo_golem", "shakudo_bulwark", "scale_serpent", "scale_shield", "spike_pillar", "spike_urchin",
-            "nail_bolt", "nail_hammer", "hair_tendril", "hair_cocoon");
+            "nail_bolt", "nail_hammer");
 
     @Test
     void theSyncedWordRoundTrips() {
@@ -94,8 +94,7 @@ class ShakudoRebuildTest {
             for (String s : List.of("sigil", "ring", "flare", "streak", "glow", "crack", "mote"))
                 assertTrue(new File(ASSETS, "textures/particle/" + key + "_" + s + ".png").isFile(), key + "_" + s);
         for (String s : List.of("shakudo_plate", "shakudo_flake", "shakudo_slab", "shakudo_chip", "scale_scale", "scale_ripple", "scale_fin", "scale_gleam",
-                "spike_spike", "spike_spike2", "spike_shard", "spike_burst", "nail_nail", "nail_nail_small", "nail_hammer", "nail_spark",
-                "hair_lock", "hair_lock2", "hair_strand", "hair_tuft"))
+                "spike_spike", "spike_spike2", "spike_shard", "spike_burst", "nail_nail", "nail_nail_small", "nail_hammer", "nail_spark"))
             assertTrue(new File(ASSETS, "textures/particle/" + s + ".png").isFile(), s);
     }
 }

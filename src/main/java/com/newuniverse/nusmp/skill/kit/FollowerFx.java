@@ -31,7 +31,20 @@ public final class FollowerFx {
             + "bulwark_fortress_stands:64 bulwark_tide_breaker:42 eclipse_step:30 lunar_eclipse:52 moonlit_waltz:40 avalanche_fall:46 fault_line:34 monolith_stance:40 veil_palace_garden:100 "
             + "veil_petal_arrow_rain:84 veil_veil_of_light:70 veil_veil_step:40 cosmic_barrage:46 meteor_constellation:76 rift_step:27 annihilation_glaive:58 judgement_lance:44 wing_dive:34 "
             + "winter_hoarfrost_leap:38 winter_maw_bite:46 winter_white_hunt:80 "
-            + "wtree_the_tree_still_stands:80 totality_path_of_totality:90 heavenpiercer_breach_of_heaven:46 primordial_first_fire_breath:84 firstdawn_lotus_of_first_light:66 wtree_the_tree_goes_home:36";
+            + "wtree_the_tree_still_stands:80 totality_path_of_totality:90 heavenpiercer_breach_of_heaven:46 primordial_first_fire_breath:84 firstdawn_lotus_of_first_light:66 wtree_the_tree_goes_home:36 "
+            + "hearthguard_open_grate:36 hearthguard_brick_by_brick:34 hearthguard_coal_scuttle:40 hearthguard_mind_the_door:30 hearthguard_chimney_smoke:60 hearthguard_red_poker:32 hearthguard_fireside_stand:70 "
+            + "thornbow_briar_shot:34 thornbow_three_wild_roses:40 thornbow_snare_root:50 thornbow_hedge_gap:30 thornbow_thistledown:44 thornbow_berry_poultice:46 thornbow_bramble_volley:74 "
+            + "dusk_moth_light:48 dusk_shepherds_hook:44 dusk_nine_candles:44 dusk_long_shadow:40 dusk_lullaby:56 dusk_stole_of_mercy:48 dusk_lantern_of_dusk:76 "
+            + "ironvine_riposte:24 ironvine_basket_guard:44 ironvine_trellis_step:30 ironvine_garden_shears:34 ironvine_creeping_runner:46 ironvine_wreath_of_blades:42 ironvine_iron_bloom:70 "
+            + "sparkwright_test_discharge:28 sparkwright_twin_coils:54 sparkwright_magnet_trick:50 sparkwright_loose_screws:36 sparkwright_short_circuit:40 sparkwright_spring_boots:28 sparkwright_overcharged_orb:74 "
+            + "mistwalker_rain_bolt:32 mistwalker_fog_bank:62 mistwalker_curtain_of_rain:50 mistwalker_reed_step:30 mistwalker_three_drops:40 mistwalker_heron_strike:52 mistwalker_fogline_shot:70 "
+            + "emberwing_trimmed_wick:34 emberwing_feather_fuses:44 emberwing_ember_wake:30 emberwing_flint_and_steel:38 emberwing_lantern_of_wings:50 emberwing_thermal:48 emberwing_falling_embers:76 "
+            + "frostweaver_running_stitch:36 frostweaver_snow_globe:62 frostweaver_cross_stitch:38 frostweaver_frost_shawl:50 frostweaver_skaters_figure:30 frostweaver_warp_and_weft:46 frostweaver_winters_weave:78 "
+            + "sunpetal_sunflower_field:80 sunpetal_golden_pour:48 sunpetal_seed_spitter:36 sunpetal_turning_heads:58 sunpetal_bee_line:38 sunpetal_honeycomb_shelter:54 sunpetal_petal_parasol:48 "
+            + "ravenshot_unkindness_of_ravens:78 ravenshot_black_quill:32 ravenshot_thiefs_errand:46 ravenshot_one_feather_falls:54 ravenshot_dead_tree_roost:60 ravenshot_folded_cloak:30 ravenshot_shiny_thing:52 "
+            + "granite_quarry_blow:36 granite_runaway_millstone:44 granite_keystone_drop:54 granite_purple_vein:44 granite_lions_greeting:50 granite_the_old_road:32 granite_lion_of_the_mountain:82 "
+            + "fandance_opening_bow:32 fandance_borrowed_fan:40 fandance_peacocks_eyes:44 fandance_sash_draw:42 fandance_behind_the_fan:46 fandance_turn_on_one_foot:30 fandance_nine_fan_waltz:78 "
+            + "runebound_underline:34 runebound_ink_blot:52 runebound_bookmark:30 runebound_in_brackets:38 runebound_dust_jacket:50 runebound_pop_up_chapter:56 runebound_unwritten_page:82";
     public static final int MARKS = 4;
     private static final int BITS = 19, MASK = (1 << BITS) - 1;
 
@@ -55,7 +68,9 @@ public final class FollowerFx {
     public static List<Move> moves() { return MOVES; }
     public static Move of(String active) { return BY_ID.get(active); }
     /** The move a packet is about, or null when it names none (a newer server). */
-    public static Move move(VfxPayload p) { int i = (int) (p.seed() & 63); return i < MOVES.size() ? MOVES.get(i) : null; }
+    public static Move move(VfxPayload p) { if (p.shape() == VfxShape.PARTY_FX.ordinal()) return com.newuniverse.nusmp.skill.PartyFx.move(p.seed());
+        int i = (int) (p.seed() & 63) | p.color() >>> BITS << 6;      // the rest of the number sits above mark 0 in the colour
+        return i < MOVES.size() ? MOVES.get(i) : null; }
     /** The low bits of the id of mark {@code n}, 0 = none. */
     public static int mark(VfxPayload p, int n) { return n == 0 ? p.color() & MASK : (int) (p.seed() >>> 6 + (n - 1) * BITS) & MASK; }
     public static boolean is(Entity e, int mark) { return mark != 0 && (e.getId() & MASK) == mark; }
@@ -81,9 +96,9 @@ public final class FollowerFx {
     }
 
     public static VfxPayload pack(int index, Vec3 from, Vec3 to, int ticks, float power, int caster, int[] id) {
-        long seed = index;
+        long seed = index & 63;
         for (int i = 1; i < MARKS; i++) seed |= (long) (id[i] & MASK) << 6 + (i - 1) * BITS;
-        return new VfxPayload(VfxShape.FOLLOWER_FX.ordinal(), from, to, id[0] & MASK, ticks, power, caster, seed);
+        return new VfxPayload(VfxShape.FOLLOWER_FX.ordinal(), from, to, id[0] & MASK | index >> 6 << BITS, ticks, power, caster, seed);
     }
 
     /** What the same cast looked like before: the stock shape of the move in the colour of its card. {@code marks} = where the marked entities stand (the volley drew a line to each),

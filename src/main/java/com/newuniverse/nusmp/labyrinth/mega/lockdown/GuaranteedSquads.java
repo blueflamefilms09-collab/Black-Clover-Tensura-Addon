@@ -9,6 +9,9 @@ import com.newuniverse.nusmp.labyrinth.mega.enc.DepthConfig;
 import com.newuniverse.nusmp.labyrinth.mega.enc.FloorElite;
 import com.newuniverse.nusmp.labyrinth.mega.enc.Sanctuary;
 import com.newuniverse.nusmp.labyrinth.mega.goal.DungeonGoals;
+import com.newuniverse.nusmp.labyrinth.mega.path.DungeonPaths;
+import com.newuniverse.nusmp.labyrinth.mega.twist.FloorTwist;
+import com.newuniverse.nusmp.labyrinth.mega.twist.FloorTwists;
 import com.newuniverse.nusmp.labyrinth.mega.puzzle.PuzzleDirector;
 import net.minecraft.ChatFormatting;
 import net.minecraft.server.MinecraftServer;
@@ -90,9 +93,10 @@ public final class GuaranteedSquads {
     /** The first wave of a room has just appeared: the first rooms of the floor's order get an elite, the very first the marked one. */
     static void onWave(ServerLevel level, Sector s, Room r, List<Mob> mobs) {
         if (!DepthConfig.get(DepthConfig.ELITES)) return;
+        boolean all = DungeonPaths.hardSquad(level, s, r) || FloorTwists.is(FloorTwist.CROWNED, s.firstFloor());                                     // 7.67.0: a hard or cursed path
         int i = 0;
         for (Room x : rooms(s)) {
-            if (i >= SquadRooms.elites(s.firstFloor())) return;
+            if (i >= SquadRooms.elites(s.firstFloor()) && !all) return;
             if (x.id == r.id) {
                 FloorElite.promote(mobs, i == 0 && DungeonGoals.huntOpen(level, s) ? s.id : -1);
                 return;

@@ -129,9 +129,13 @@ final class FxParticle extends TextureSheetParticle {
         return dx * dx + dy * dy + dz * dz;
     }
 
+    private int lit;
+
     @Override
     protected int getLightColor(float partialTick) {
-        return profile.light() == FxProfile.Light.FULL ? 15728880 : super.getLightColor(partialTick);
+        if (profile.light() == FxProfile.Light.FULL) return 15728880;
+        int now = super.getLightColor(partialTick);
+        return now == 0 ? lit : (lit = now);                                   // sunk into the ground it keeps the light it had, instead of turning black
     }
 
     @Override

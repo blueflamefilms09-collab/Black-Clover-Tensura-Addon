@@ -129,6 +129,7 @@ public final class SaiyanClient {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, SaiyanClient::onLayer);
         SaiyanNet.clientSync = SaiyanClient::onSync;
         SaiyanNet.clientPing = SaiyanClient::onPing;
+        SaiyanNet.clientStatus = st -> Minecraft.getInstance().setScreen(new SaiyanStatusScreen(st));
     }
 
     private static void clear() {
@@ -332,6 +333,7 @@ public final class SaiyanClient {
         Lines l = lines;
         if (l == null || now - l.builtAt() >= 10 || now < l.builtAt()) lines = l = build(s, now);
         SaiyanNet.Ping pg = ping;
+        if (!SaiyanHudConfig.ALWAYS.get() && pg == null && l.charge().isEmpty()) return;      // the readout lives in the status menu now
         int h = height(l, pg != null);
         int[] spot = com.newuniverse.nusmp.client.hud.HudDock.take(com.newuniverse.nusmp.client.hud.HudDock.Side.RIGHT, g.guiWidth(), g.guiHeight(), W, h, new int[]{g.guiWidth() - W - 6, g.guiHeight() - h - 6});      // 5.0.0: the shared right column
         int x = spot[0], y = spot[1];
@@ -410,4 +412,12 @@ public final class SaiyanClient {
         UiBar.draw(g, x, y + 10, w, 3, UiMath.clamp01(frac), rgb, time, 1f);
         return y + 15;
     }
+
+    /** The last server numbers as text, for the status menu; null before the first sync. */
+    static Lines current() {
+        Minecraft mc = Minecraft.getInstance();
+        return sync == null || mc.level == null ? null : build(sync, mc.level.getGameTime());
+    }
+
+    static SaiyanNet.Sync latest() { return sync; }
 }

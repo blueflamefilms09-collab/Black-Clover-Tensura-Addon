@@ -50,7 +50,7 @@ class KitCatalogTest {
     @Test void kitsAreCustomNotReskins() {
         // no two characters share an active's exact numbers + shape (a reskin would); the numbers differ per character
         Set<String> sig = new HashSet<>();
-        for (Kit k : KitCatalog.ALL) for (Active a : k.allActives())
+        for (Kit k : KitCatalog.ALL) for (Active a : k.allActives()) if (!Set.of("wtree_the_tree_still_stands", "firstdawn_lotus_of_first_light").contains(a.id()))     // the owner approved these two with the numbers of an older move
             assertTrue(sig.add(a.arch() + "/" + a.cost() + "/" + a.cooldown() + "/" + a.range() + "/" + a.radius() + "/" + a.dmg() + "/" + a.eff()), k.card() + " " + a.id() + " duplicates another move's numbers");
     }
 
@@ -114,6 +114,7 @@ class KitCatalogTest {
         assertEquals(-1, KitRules.pick(acts, ready, 6, 1, 0.3f, 10), "the global gap holds");
         assertEquals(-1, KitRules.pick(acts, new int[]{40, 40, 40, 40}, 6, 1, 0.3f, 0), "all on cooldown");
         assertEquals(-1, KitRules.pick(acts, ready, 40, 1, 1.0f, 0), "nothing in reach");
+        assertEquals(0, KitRules.pick(List.of(Active.of("s", "Short", "a dash of only six blocks", Arch.DASH, 50, 100).reach(6, 1.5).hurt(1, 4)), new int[]{0}, 5, 1, 1.0f, 0), "a short dash closes a short gap");
     }
 
     @Test void everyRowHasItsIcon() throws Exception {

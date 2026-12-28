@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.vfx.client.layer;
 import com.newuniverse.nusmp.vfx.FlatProps;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
@@ -68,6 +69,7 @@ public class MirrorLayer extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = the look below
         switch (inst.shape) {
             case MIRROR_FRAME -> single(inst, ctx, buf);
             case MIRROR_ARRAY -> array(inst, ctx, buf);
@@ -181,4 +183,8 @@ public class MirrorLayer extends AbstractVfxLayer {
         buf.ring(VfxTextures.GLOW, VfxBlend.ADD, VfxPose.ground(new Vector3f(g).add(0, 0.04f, 0)), 0.4f, 1.1f, ctx.seg(14, 8), 1, 0, VfxVertexBuffer.withAlpha(inst.color, 0.6f * fade));
         VfxBloom.glow(ctx, buf, new Vector3f(g).add(0, h * 0.5f, 0), 1.6f, inst.color, 0.6f * fade * (1 - t));
     }
+
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : super.planCost(inst, distance); }
 }

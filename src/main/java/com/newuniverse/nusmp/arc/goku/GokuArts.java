@@ -113,7 +113,8 @@ public final class GokuArts {
         if (spot == null || !inLeash(g, spot)) return 0;
         Vec3 from = g.position();
         if (!g.blinkTo(spot)) return 0;
-        BossFx.column(sl, from, 2.2, 8, col, 1.5f);                                                     // the afterimage he leaves
+        if (GokuFx.solid()) GokuFx.kiAfterimage(sl, from, g.position(), col);
+        else BossFx.column(sl, from, 2.2, 8, col, 1.5f);                                                     // the afterimage he leaves
         BossFx.points(sl, from.add(0, 1.1, 0), lineRel(from, g.position()), 0xFFFFFF, 1.1f);          // the streak between the two
         int hits = 0;
         for (LivingEntity f : g.foesAround(g.position(), CAGE_HIT)) {
@@ -161,6 +162,7 @@ public final class GokuArts {
         if (left >= total - 3) g.announce("Goku raises both hands to his brow. Look away from him!");
         double k = BossShapes.grow(total - left, total);
         Vec3 head = g.getEyePosition();
+        if (GokuFx.solid()) { if (GokuFx.due(total, left, 12)) GokuFx.kiCharge(sl, g, head.add(g.getLookAngle().scale(0.55)), 0xFFF2A0, (float) k * 0.7f); return; }
         BossFx.points(sl, head, BossShapes.spiral(2.4 * (1.0 - k) + 0.15, 0.1, -0.6, 0.0, 20, 2.5, (total - left) * 0.35), 0xFFF2A0, 1.2f);
         BossFx.spark(sl, FxOld.END_ROD, head, 3, 0.2, 0.02);
         if (left <= 9) BossFx.points(sl, head, BossShapes.ring(0.3 + (9 - left) * 0.05, 0.0, 10, 0.0), 0xFFFFFF, 2.0f);
@@ -179,7 +181,8 @@ public final class GokuArts {
                 blinded.add(f);
             }
         }
-        for (int i = 0; i < 3; i++) {
+        GokuFx.flare(sl, head);
+        if (!GokuFx.solid()) for (int i = 0; i < 3; i++) {
             final double r = 4.0 + i * 5.5;
             g.later(i * 2, () -> BossFx.points(sl, head, BossShapes.ring(r, 0.0, 32, 0.0), ((int) r) % 2 == 0 ? 0xFFFFFF : 0xFFF2A0, 2.2f));
         }
@@ -200,7 +203,8 @@ public final class GokuArts {
         if (!(g.level() instanceof ServerLevel sl) || t == null) return;
         int col = rgb(g);
         Vec3 hand = chest(g).add(0, 0.9, 0);
-        BossFx.points(sl, hand, BossShapes.disc(0.35 + (total - left) * 0.02, 0.0, 12, (total - left) * 0.9), col, 1.3f);
+        if (GokuFx.solid()) { if (left >= total - 3) GokuFx.discHeld(sl, g, hand.add(0, 0.55, 0), 0xFFE040, left); }
+        else BossFx.points(sl, hand, BossShapes.disc(0.35 + (total - left) * 0.02, 0.0, 12, (total - left) * 0.9), col, 1.3f);
         if (left % 9 == 0 || left >= total - 3) {
             Vec3 dir = SdsaStrikes.unitFlat(t.position().subtract(g.position()), new Vec3(0, 0, 1));
             BossFx.points(sl, chest(g), lineRel(chest(g), chest(g).add(dir.scale(Math.min(DISC_REACH, 14.0)))), 0xFFFFFF, 0.9f);
@@ -215,6 +219,7 @@ public final class GokuArts {
         double reach = Math.max(4.0, o.distanceTo(end));
         g.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
         sl.playSound(null, g.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.6f, 1.6f);
+        GokuFx.discThrown(sl, o, o.add(dir.scale(reach)), 0xFFE040, DISC_OUT * 2);
         discStep(g, o, dir, reach, 1, new HashSet<>(), new HashSet<>(), rgb(g), null);
     }
 
@@ -224,7 +229,7 @@ public final class GokuArts {
         double d = BossShapes.discDistance(reach, tick, DISC_OUT);
         Vec3 far = o.add(dir.scale(reach));
         Vec3 p = tick <= DISC_OUT ? o.add(dir.scale(d)) : chest(g).lerp(far, d / reach);
-        BossFx.points(sl, p, BossShapes.disc(1.1, 0.0, 12, tick * 0.95), col, 1.3f);
+        if (!GokuFx.solid()) BossFx.points(sl, p, BossShapes.disc(1.1, 0.0, 12, tick * 0.95), col, 1.3f);
         if ((tick & 1) == 0) {
             Set<Integer> seen = tick <= DISC_OUT ? out : back;
             for (LivingEntity f : g.foesAround(p, DISC_HIT)) {

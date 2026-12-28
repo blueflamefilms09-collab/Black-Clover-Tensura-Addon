@@ -114,7 +114,7 @@ final class SaiyanFormEngine {
             msg(p, "form_locked", f, true);
             return false;
         }
-        if (f.goku() && !GokuAbilities.isGoku(s)) {
+        if (f.goku() && !GokuAbilities.isGoku(s) && !SaiyanRaceLink.branchForms(p).contains(f.id())) {
             msg(p, "form_goku", f, true);
             return false;
         }
@@ -138,7 +138,7 @@ final class SaiyanFormEngine {
         r.dirty = true;
         msg(p, "form_on", f, true);
         var level = p.serverLevel();
-        Fx.sprayTinted(level, FxThemes.WORLD, FxSlot.SPARK, f.rgb() & 0xFFFFFF, 1.2f, p.getX(), p.getY() + 1.0, p.getZ(), 14, 0.5, 0.9, 0.5, 0.12);
+        Fx.sprayTinted(level, FxThemes.SKILL_KI, FxSlot.SPARK, f.rgb() & 0xFFFFFF, 1.2f, p.getX(), p.getY() + 1.0, p.getZ(), 14, 0.5, 0.9, 0.5, 0.12);
         level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.6f, 1.3f);
         lookOn(p, f);
         if (p.connection != null) com.newuniverse.nusmp.anim.CastAnim.play(p, com.newuniverse.nusmp.anim.CastAnim.SAIYAN_CHARGE);   // 3.71.0: the power-up body animation (one small packet to the players who can see it)
@@ -225,8 +225,9 @@ final class SaiyanFormEngine {
     /** Every five seconds: forms whose conditions are all met become the Saiyan's for good. */
     static void unlockCheck(ServerPlayer p, SaiyanState s, SaiyanManager.Run r) {
         SaiyanForms.Progress pr = s.progress();
+        java.util.Set<String> branch = SaiyanRaceLink.branchForms(p);
         for (SaiyanForms.Form f : SaiyanForms.ALL) {
-            if (s.unlocked.contains(f.id()) || !SaiyanForms.meets(f, SaiyanConfig.formMinBp(f), pr)) continue;
+            if (s.unlocked.contains(f.id()) || !SaiyanTree.unlocks(branch, f.id(), GokuAbilities.isGoku(s), SaiyanForms.meets(f, SaiyanConfig.formMinBp(f), pr))) continue;
             if (s.unlock(f.id())) {
                 r.dirty = true;
                 msg(p, "form_unlocked", f, false);
@@ -241,8 +242,8 @@ final class SaiyanFormEngine {
         SaiyanForms.Form f = active(r);
         if (f == null) return;
         if ((p.tickCount % 20) == 0) lookOn(p, f);
-        Fx.sprayTinted(p.serverLevel(), FxThemes.WORLD, FxSlot.MOTE, f.rgb() & 0xFFFFFF, 1.0f, p.getX(), p.getY() + 1.0, p.getZ(), 3, 0.35, 0.8, 0.35, 0.02);
-        if (f.aura() == SaiyanForms.Aura.ELECTRIC) Fx.spray(p.serverLevel(), FxThemes.WORLD, FxOld.ELECTRIC_SPARK, p.getX(), p.getY() + 1.0, p.getZ(), 2, 0.4, 0.8, 0.4, 0.05);
+        Fx.sprayTinted(p.serverLevel(), FxThemes.SKILL_KI, FxSlot.MOTE, f.rgb() & 0xFFFFFF, 1.0f, p.getX(), p.getY() + 1.0, p.getZ(), 3, 0.35, 0.8, 0.35, 0.02);
+        if (f.aura() == SaiyanForms.Aura.ELECTRIC) Fx.spray(p.serverLevel(), FxThemes.SKILL_KI, FxOld.ELECTRIC_SPARK, p.getX(), p.getY() + 1.0, p.getZ(), 2, 0.4, 0.8, 0.4, 0.05);
     }
 
     /** The share of the maximum stamina taken by the Kaio-ken strain, as the stamina code reads it. */

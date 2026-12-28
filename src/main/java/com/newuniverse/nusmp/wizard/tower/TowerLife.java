@@ -79,6 +79,7 @@ public final class TowerLife {
         if (p.tickCount % TEND < EVERY) {
             TowerSite.wizard(level, a);
             TowerMage.tend(level, a, MultiverseConfig.get(MultiverseConfig.TOWER_MAGES));
+            if (TowerSite.near(level, p.blockPosition(), 48) != null) TowerBuilder.light(level, a);
         }
         if (p.isSpectator()) return;
         double x = p.getX() - a.getX() - 0.5, y = p.getY() - a.getY(), z = p.getZ() - a.getZ() - 0.5;

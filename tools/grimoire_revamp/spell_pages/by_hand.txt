@@ -132,8 +132,6 @@ SEALING heal Wound Sealing
 SHADOW eagle*winged Gallus: Walgner's Call
 SHADOW cross*framed Atonement Monument
 SHADOW moon*crowned Walpurgis Night
-SKIN snake Cast-Off Skin
-SKIN butterfly Soft Skin
 SONG bell*held Lullaby
 SONG hands Mother Lullaby
 SOUND shield Sound: Echo Plate

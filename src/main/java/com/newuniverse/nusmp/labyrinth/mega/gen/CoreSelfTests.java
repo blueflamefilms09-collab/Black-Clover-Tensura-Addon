@@ -56,7 +56,7 @@ final class CoreSelfTests {
         SelfTests.register("core.travel", CoreSelfTests::travel);
         SelfTests.register("core.expand", CoreSelfTests::expand);
         SelfTests.register("core.roads", CoreSelfTests::roads);
-        SelfTests.register("core.chain_travel", CoreSelfTests::chainTravel);
+        SelfTests.register("core.chain_travel", SelfTests.twoRoads(CoreSelfTests::chainTravel));
     }
 
     private static final long PROBE_SALT = 0x434F52454C41424CL;

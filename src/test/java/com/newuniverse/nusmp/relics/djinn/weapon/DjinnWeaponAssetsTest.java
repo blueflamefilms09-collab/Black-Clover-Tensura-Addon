@@ -50,8 +50,13 @@ class DjinnWeaponAssetsTest {
             double scale = 0, ymin = 0, ymax = -1e9, ylo = 1e9;
             boolean place = false, manual = false, glow = false, remade = false;
             int body = 0, glowQuads = 0;
+            java.util.Set<Integer> turning = new java.util.HashSet<>(), drawn = new java.util.HashSet<>();      // the parts that turn: an `orbit` line names their layer, 3 and up
             for (String line : lines) {
                 String[] v = line.trim().split("\\s+");
+                if (v[0].equals("orbit")) {
+                    assertEquals(11, v.length, id + ": an orbit line is layer, point, axis, speed, phase, glow");
+                    assertTrue(Integer.parseInt(v[1]) >= 3 && turning.add(Integer.parseInt(v[1])), id + ": each turning part has a layer of its own, 3 and up");
+                }
                 if (v[0].equals("place")) {
                     place = true;
                     assertEquals(45.0, Double.parseDouble(v[3]), 1e-6, id + ": the mesh lies on the sprite diagonal");
@@ -66,7 +71,10 @@ class DjinnWeaponAssetsTest {
                     int layer = Integer.parseInt(v[1]);
                     if (layer == 0) body++;
                     else if (layer == 2) glowQuads++;
-                    else fail(id + ": only the body and glow layers are used");
+                    else {
+                        assertTrue(turning.contains(layer), id + ": layer " + layer + " has no orbit line before it");
+                        drawn.add(layer);
+                    }
                     for (int k = 0; k < 4; k++) {
                         int o = 2 + k * (flat ? 5 : 8), at = flat ? 22 : o + 5;
                         double u = Double.parseDouble(v[o + 3]), w = Double.parseDouble(v[o + 4]);
@@ -79,13 +87,14 @@ class DjinnWeaponAssetsTest {
                     }
                 }
             }
+            assertEquals(turning, drawn, id + ": every turning part has quads");
             assertTrue(place && manual && glow, id + ": place, orient manual and glow lines");
             assertTrue(body >= 100 && glowQuads >= 10, id + ": the geometry came across");
             if (!remade) assertEquals(ylo, ymin, 0.01, id + ": the place line's ymin is the mesh's lowest point");
             double apparent = (ymax - ylo) * scale * 0.85;
             Djinn d = DjinnWeaponRules.djinnOfPath(id);
-            double min = d == Djinn.MARCHOSIAS ? 1.5 : 2.2;                                    // the claws are a short weapon; every other one is a long one (the size rule: 2.2 to 3.6)
-            assertTrue(apparent >= min && apparent <= 3.6, id + ": apparent length " + apparent);
+            double min = d == Djinn.MARCHOSIAS || d == Djinn.VALEFOR ? .9 : 1.3;                                         // claws and a dagger; a player stands 1.9 blocks tall (owner, 2026-12-28: no more ginormous weapons)
+            assertTrue(apparent >= min && apparent <= 2.3, id + ": apparent length " + apparent);
         }
     }
 
@@ -95,8 +104,10 @@ class DjinnWeaponAssetsTest {
             BufferedImage skin = png(ASSETS.resolve("textures/entity/weapon").resolve(id + ".png"));
             BufferedImage glow = png(ASSETS.resolve("textures/entity/weapon").resolve(id + "_glow.png"));
             assertEquals(skin.getWidth(), glow.getWidth(), id);
-            assertTrue(opaquePixels(skin) > 2000, id + ": the skin has the weapon's paint");
-            assertTrue(opaquePixels(glow) > 200, id + ": the glow skin has paint");
+            Path mesh = ASSETS.resolve("weapon_meshes").resolve(id + ".txt");
+            boolean blocks = Files.exists(mesh) && Files.readString(mesh).contains("tools/relics/djinn_blocky.py");       // hard pixels: one where a baked skin has dozens
+            assertTrue(opaquePixels(skin) > (blocks ? 800 : 2000), id + ": the skin has the weapon's paint");
+            assertTrue(opaquePixels(glow) > (blocks ? 30 : 200), id + ": the glow skin has paint");
             BufferedImage icon = png(ASSETS.resolve("textures/item").resolve(id + ".png"));
             assertEquals(16, icon.getWidth(), id);
             assertEquals(16, icon.getHeight(), id);

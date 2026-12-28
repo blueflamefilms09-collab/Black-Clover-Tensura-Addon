@@ -21,6 +21,12 @@ final class QuestOverlay {
 
     private static final int MAX_SHOWN = 5, WIDTH = 150, MARGIN = 6, TOP = 46;
 
+    /** The first free row under the tracker at the right edge (under the effect icons when no quest is shown). */
+    static int bottom() {
+        int n = HubClient.trackerShown ? HubClient.hud.size() : 0;
+        return n == 0 ? TOP + 8 : TOP + 14 + Math.min(MAX_SHOWN, n) * 22 + (n > MAX_SHOWN ? 10 : 0);
+    }
+
     static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || mc.options.hideGui || (mc.screen != null && !com.newuniverse.nusmp.client.ui.move.GuiMove.editing()) || !HubClient.trackerShown) return;

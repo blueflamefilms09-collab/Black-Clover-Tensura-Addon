@@ -8,7 +8,10 @@ class AvatarRecordsTest {
     @Test
     void ordersCycleAndReadBack() {
         var o = AvatarRecords.Order.FOLLOW;
-        for (int i = 0; i < AvatarRecords.Order.values().length; i++) o = o.next();
+        for (int i = 0; i < AvatarRecords.Order.values().length - 1; i++) {                 // a base is asked for from the menu, the key does not pass by it
+            o = o.next();
+            org.junit.jupiter.api.Assertions.assertNotEquals(AvatarRecords.Order.BASE, o);
+        }
         org.junit.jupiter.api.Assertions.assertEquals(AvatarRecords.Order.FOLLOW, o);
         org.junit.jupiter.api.Assertions.assertEquals(AvatarRecords.Order.GUARD, AvatarRecords.Order.of("guard"));
         org.junit.jupiter.api.Assertions.assertEquals(AvatarRecords.Order.FOLLOW, AvatarRecords.Order.of(""));

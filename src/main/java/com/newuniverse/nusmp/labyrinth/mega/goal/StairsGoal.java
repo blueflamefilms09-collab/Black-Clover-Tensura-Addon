@@ -43,6 +43,15 @@ public final class StairsGoal {
         return List.copyOf(all.subList(0, Math.min(count(floor), all.size())));
     }
 
+    /** {@link #plan(long, int, Set)}, and with {@code key} the floor key is always one of the goals (the last one, when the draw did not hold it) on a floor that has a place for it. */
+    public static List<Kind> plan(long seed, int floor, Set<Kind> possible, boolean key) {
+        List<Kind> p = plan(seed, floor, possible);
+        if (!key || !possible.contains(Kind.KEY) || p.contains(Kind.KEY)) return p;
+        List<Kind> out = new ArrayList<>(p);
+        out.add(Kind.KEY);
+        return List.copyOf(out);
+    }
+
     /** The first goal that is not done, or null. */
     public static Kind next(List<Kind> plan, int done) {
         for (Kind k : plan) if ((done & k.bit()) == 0) return k;
@@ -51,6 +60,13 @@ public final class StairsGoal {
 
     public static Seal seal(List<Kind> plan, int done, int seconds, int limitSeconds) {
         return next(plan, done) == null ? Seal.EARNED : seconds >= limitSeconds ? Seal.TIME : Seal.CLOSED;
+    }
+
+    /** Which of {@code n} places the floor key is at after {@code hop} moves: the first one to begin with, and never the same one twice in a row. */
+    public static int keyPlace(long seed, int hop, int n) {
+        int at = 0;
+        if (n > 1) for (int h = 1; h <= hop; h++) at = (at + 1 + (int) Math.floorMod(SquadRooms.mix(seed ^ 0x4B4559L, h), (long) (n - 1))) % n;
+        return at;
     }
 
     /** The compass direction of an offset: n, ne, e, se, s, sw, w or nw (north is minus z). */

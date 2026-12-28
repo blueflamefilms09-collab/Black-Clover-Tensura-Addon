@@ -115,16 +115,6 @@ public final class ElementBooks {
                 mid("curse_workers_neighbor", "Curse-Worker's Neighbor", WikiSpells::curseWorkersNeighbor)));
     }
 
-    public static GrimoireBook reinforcement() {
-        return new ElementBook(MagicType.REINFORCEMENT, 0xFFE0A050, TensuraDamageTypes.MAGIC_GENERIC, List.of(
-                starter("iron_fist", "Iron Fist", cone(10, 3.5, 0.6, VfxShape.WIND_SLASH, knock(1.2))),
-                mid("mana_reinforcement", "Mana Reinforcement", empower(240, 4, false, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 240, 0))),
-                signature("full_body", "Full Body Reinforcement", empower(160, 8, false, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 1), () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 1))),
-                // 0.49 (appended)
-                starter("palm_strike", "Palm Strike", cone(12, 3, 0.8, VfxShape.WIND_SLASH, knock(2.0))),
-                zone("titan_stomp", "Titan Stomp", nova(12, 5, false, VfxShape.EARTH_SPIKES, all(lift(0.8), effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2)))))));
-    }
-
     public static GrimoireBook beast() {
         return new ElementBook(MagicType.BEAST, 0xFFC8935A, TensuraDamageTypes.MAGIC_GENERIC, List.of(
                 starter("beast_charge", "Beast Charge", dash(9, 7, false, VfxShape.WIND_SLASH, knock(1.0))),

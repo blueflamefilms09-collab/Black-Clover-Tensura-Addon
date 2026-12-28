@@ -70,10 +70,12 @@ public class PartyHeroSkill extends NUSkill {
         Component lock = locked(instance, p, mv);
         if (lock != null) { SkillUtil.fail(p, lock); return; }
         if (!payFor(instance, p, m)) return;
+        // measured before the hit: a foe this cast kills can no longer be looked up, and its meteor would land far behind it
+        Vec3 spot = mv.num("target", 0) > 0 || mv.kind() == Kind.STRIKE ? PartyFx.strikePoint(p, mv.num("target", mv.range())) : p.position();
         Boolean own = custom(instance, p, mv);
         if (!(own != null ? own : run(this, instance, p, mv))) { SkillUtil.fail(p, SkillMsg.t("party.nothing", "Nothing to use it on.")); return; }
         cooldown(instance, m, Math.max(PartyTable.MIN_COOLDOWN, mv.cooldown()) * 20);
-        fx(p, mv);
+        fx(p, mv, spot);
         grow(instance, p, 0.5 + 0.5 * def.tier());
     }
 
@@ -94,8 +96,11 @@ public class PartyHeroSkill extends NUSkill {
     protected boolean payFor(ManasSkillInstance instance, ServerPlayer p, int mode) { return pay(instance, p, mode, 60.0 + 20.0 * def.tier()); }
     /** A move the shared code does not know: true/false = done/nothing happened, null = run the shared move. */
     protected Boolean custom(ManasSkillInstance instance, ServerPlayer p, Move mv) { return null; }
-    /** The cast look. */
-    protected void fx(ServerPlayer p, Move mv) { SkillUtil.castVfx(p, 0xFF000000 | (def.hero().hashCode() & 0xFFFFFF) | 0x404040); }
+    /** The cast look; {@code spot} = where a move thrown at a place was aimed. */
+    protected void fx(ServerPlayer p, Move mv, Vec3 spot) {
+        if (NUConfig.partyMagic() && PartyFx.sendOwn(p, def.hero(), mv, spot)) return;
+        SkillUtil.castVfx(p, 0xFF000000 | (def.hero().hashCode() & 0xFFFFFF) | 0x404040);
+    }
 
     // ------------------------------------------------------------------------------------------------------- the passives (the skill's toggle in the Tensura menu, like the Veldanava skills)
     @Override public boolean canBeToggled(ManasSkillInstance instance, LivingEntity entity) { return def.passives().length > 0; }
@@ -261,7 +266,7 @@ public class PartyHeroSkill extends NUSkill {
                 }
             }
             case DASH -> {
-                Vec3 end = mv.has("back") ? backPoint(p, mv.range()) : DMUtil.lookPoint(p, mv.range());
+                Vec3 end = mv.has("back") ? backPoint(p, mv.range()) : dashPoint(p, p, mv.range());
                 Vec3 dir = end.subtract(p.position());
                 for (LivingEntity e : SkillTargets.foes(p, p.position().add(dir.scale(0.5)), dir.length() / 2 + 2)) {
                     Vec3 to = e.position().subtract(p.position()); double len = dir.length(); if (len < 0.01) break;
@@ -298,6 +303,7 @@ public class PartyHeroSkill extends NUSkill {
             if (mv.has("poison")) e.addEffect(new MobEffectInstance(MobEffects.POISON, dur + 60, 0));
             if (mv.has("blind")) e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0));
             if (mv.has("freeze")) { int t = e.getMaxHealth() > 200f ? 10 : 40; e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, t, 6)); any = true; }
+            if (mv.has("knock")) { Vec3 away = e.position().subtract(p.position()).normalize().scale(1.2); e.push(away.x, 0.35, away.z); e.hurtMarked = true; }
             if (mv.has("lift")) { e.push(0, 0.7, 0); e.hurtMarked = true; }
             if (mv.has("pull")) { Vec3 to = p.position().subtract(e.position()).normalize().scale(1.1); e.push(to.x, 0.2, to.z); e.hurtMarked = true; }
             if (mv.has("breakshield")) { e.removeEffect(MobEffects.ABSORPTION); e.removeEffect(MobEffects.DAMAGE_RESISTANCE); }
@@ -340,6 +346,12 @@ public class PartyHeroSkill extends NUSkill {
         p.teleportTo(level, f.at().x, f.at().y, f.at().z, p.getYRot(), p.getXRot());
         p.setHealth(p.getMaxHealth() * 0.5f);
         p.displayClientMessage(Component.literal("A prayer brings you back.").withStyle(ChatFormatting.GOLD), true);
+    }
+
+    /** The end of a dash for {@code mover} (the caster, or what they ride) along the caster's look. */
+    static Vec3 dashPoint(ServerPlayer p, net.minecraft.world.entity.Entity mover, double range) {
+        Vec3 hit = DMUtil.lookPoint(p, range);
+        return new Vec3(hit.x, com.newuniverse.nusmp.skill.rules.DashRules.footY(hit.y, p.getEyeY() - mover.getY(), mover.getY()), hit.z);
     }
 
     private static Vec3 backPoint(ServerPlayer p, double dist) {

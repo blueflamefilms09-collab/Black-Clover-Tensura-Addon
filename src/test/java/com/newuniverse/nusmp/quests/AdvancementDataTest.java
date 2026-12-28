@@ -40,7 +40,7 @@ class AdvancementDataTest {
 
     /** The event keys of the contract (docs/quests.md, the "event key" table). A key used in an advancement must be in this set. */
     private static final Set<String> EVENT_KEYS = Set.of(
-            "skill.acquired", "grimoire.received", "grimoire.kingdom", "grimoire.opened", "grimoire.fused", "grimoire.turned", "ceremony.completed", "spell.cast", "spell.cast.signature", "spell.distinct",
+            "skill.acquired", "grimoire.received", "grimoire.kingdom", "grimoire.opened", "grimoire.fused", "grimoire.turned", "ceremony.completed", "spell.cast", "spell.cast.signature", "spell.crafted", "spell.distinct",
             "gacha.summon", "gacha.trust", "summoner.grimoire", "summoner.fuse", "summoner.awaken", "summoner.art", "summoner.verdict", "summoner.echo", "summoner.astrel", "shop.skill_scroll", "follower.gift", "follower.sworn", "page.unlocked", "mastery.max", "wizard.questionnaire", "tower.choice", "tower.fate", "tower.letter", "tower.found", "tower.secret", "relic.obtained", "relic.equipped", "relic.grade", "miren.meet", "miren.trial", "miren.duel", "miren.skin",
             "relic.forged", "relic.socketed", "relic.tier", "relic.djinn_bound", "relic.unique_ledger",
             "labyrinth.entered", "labyrinth.warden_defeated", "labyrinth.vault_opened", "labyrinth.seal_opened", "dungeon.entered",
@@ -50,7 +50,7 @@ class AdvancementDataTest {
             "paladin.converted", "rouge.saved", "thread.trap", "shadow.travel", "unite.mode", "time.stop",
             "mega.entered", "mega.sector_cleared", "mega.rested", "mega.crucible_choice", "mega.wanderer_survived",
             "mega.hub", "mega.aligned", "mega.floor", "mega.gear", "mega.system_quest", "mega.shadow", "mega.vessel",
-            "arc.defeated", "arc.met", "arc.saga_clear", "arc.arena", "party.krena.move", "party.dogora.move", "mode.entered", "mode.hell_level", "mega.stairs_earned", "mega.elite", "mega.overstay_slain", "mega.overstay_escape");
+            "arc.defeated", "arc.met", "arc.saga_clear", "arc.arena", "party.krena.move", "party.dogora.move", "party.cecile.move", "mode.entered", "mode.hell_level", "mega.stairs_earned", "mega.elite", "mega.path", "mega.twist", "mega.room_goal", "mega.puzzle", "mega.clue", "mega.overstay_slain", "mega.overstay_escape");
 
     private static final Set<String> DIMENSIONS = Set.of("anime_multiverse:labyrinth", "anime_multiverse:living_dungeon", "anime_multiverse:zogratis_arena", "anime_multiverse:dream",
             "anime_multiverse:grimoire_library", "anime_multiverse:mega_dungeon", "minecraft:overworld", "minecraft:the_nether", "minecraft:the_end");
@@ -298,6 +298,6 @@ class AdvancementDataTest {
     @Test
     void theMagicBranchHasOneAdvancementPerFamily() throws IOException {
         long casts = files().stream().filter(p -> id(p).startsWith("anime_multiverse:magic/cast_")).count();
-        assertEquals(105, casts, "one cast advancement per magic family (105)");
+        assertEquals(101, casts, "one cast advancement per magic family (101)");
     }
 }

@@ -42,6 +42,7 @@ class SwingMeshFilesTest {
                 }
                 case "bone" -> rig.addBone(v);
                 case "skin" -> rig.addSkin(v);
+                case "hang" -> rig.addHang(v);
                 case "#" -> {
                     if (v.length >= 5 && v[1].equals("part")) parts.add(new int[]{Integer.parseInt(v[3]), Integer.parseInt(v[4])});
                 }
@@ -80,6 +81,14 @@ class SwingMeshFilesTest {
     }
 
     @Test
+    void remsBallHangs() throws IOException {
+        for (String id : new String[]{"rems_morning_star", "efreetis_kusarigama"}) {
+            Parsed p = parse(MESHES.resolve(id + ".txt"));
+            assertTrue(p.rig().valid(p.counts()) && p.rig().heavy > 1f, id + ": a chain of links and a heavy ball (HangMath)");
+        }
+    }
+
+    @Test
     void everySpecMeshHasItsRig() throws IOException {
         String json = Files.readString(SPECS, StandardCharsets.UTF_8);
         Matcher m = Pattern.compile("\"([a-z0-9_]+)\"\\s*:\\s*\\{\"kind\"").matcher(json);
@@ -89,7 +98,7 @@ class SwingMeshFilesTest {
             n++;
             assertTrue(riggedIds.contains(m.group(1)), m.group(1) + " is in motion_specs.json but its mesh has no rig (run tools/weaponmotion/build_swing.py)");
         }
-        assertTrue(n >= 15, "specs read: " + n);
+        assertTrue(n >= 14, "specs read: " + n);                                          // Rem's Morning Star hangs instead (remsBallHangs)
     }
 
     @Test

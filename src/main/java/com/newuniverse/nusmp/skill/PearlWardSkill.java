@@ -28,7 +28,7 @@ public class PearlWardSkill extends NUSkill {
         if (instance.onCoolDown(mode)) { SkillUtil.fail(p, SkillMsg.t("pearl_ward.cooldown", "Pearl Ward is on cooldown.")); return; }
         if (!pay(instance, p, mode, 180.0 * NUConfig.ADEPT_COST_SCALE.get())) return;
         boolean mastered = instance.isMastered(p);
-        p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(), TidecallerRules.wardAbsorb(mastered)));
+        KitEngine.ward(p, TidecallerRules.wardAbsorb(mastered));
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, mastered ? 1 : 0, false, true));
         p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, false, true));
         try {

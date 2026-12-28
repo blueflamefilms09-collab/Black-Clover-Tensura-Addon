@@ -22,6 +22,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -254,8 +257,9 @@ public final class KitEngine {
             }
             case GUARD -> {
                 float ab = KitRules.absorb(a, rankMult);
-                for (LivingEntity w : allies(caster, owner, 0)) {
-                    w.setAbsorptionAmount(Math.max(w.getAbsorptionAmount(), ab));
+                List<LivingEntity> warded = allies(caster, owner, a.range() > a.radius() ? range : 0);      // a guard that reaches farther than it pushes covers the friends within its range
+                for (LivingEntity w : warded) {
+                    ward(w, ab);
                     selfEffect(w, a.self(), a.selfTicks(), a.selfAmp());
                 }
                 int n = 0;
@@ -263,7 +267,7 @@ public final class KitEngine {
                     if (n++ >= KitRules.MAX_HITS) break;
                     shove(foe, foe.position().subtract(pos), Math.max(0.5, a.knock()), 0.15);
                 }
-                if (!own(level, a, caster, aim, look, point, range, allies(caster, owner, 0), (float) Math.max(2.0, radius))) fxFollowing(level, shape(a), caster, rgbc, 40, (float) Math.max(2.0, radius));
+                if (!own(level, a, caster, aim, look, point, range, warded, (float) Math.max(2.0, radius))) fxFollowing(level, shape(a), caster, rgbc, 40, (float) Math.max(2.0, radius));
             }
             case HEAL -> {
                 double share = KitRules.healShare(a, rankMult);
@@ -367,6 +371,7 @@ public final class KitEngine {
             case SPACE -> TensuraDamageTypes.SPACE_ELEMENTAL;
             case GRAVITY -> TensuraDamageTypes.GRAVITY_ELEMENTAL;
             case BLOOD -> TensuraDamageTypes.BLOOD_RAY;
+            case WATER -> TensuraDamageTypes.WATER_ELEMENTAL;
         };
     }
 
@@ -377,6 +382,19 @@ public final class KitEngine {
     }
 
     // ---------------------------------------------------------------- passives
+    private static final ResourceLocation WARD = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "follower_ward");
+
+    /** Gives at least {@code points} of absorption. The most a creature may hold is an attribute that starts at 0, so room is made first; without it no heart ever appeared. */
+    public static void ward(LivingEntity who, float points) {
+        if (who.getAbsorptionAmount() >= points) return;
+        var room = who.getAttribute(Attributes.MAX_ABSORPTION);
+        if (room != null && room.getValue() < points) {
+            var mine = room.getModifier(WARD);
+            room.addOrUpdateTransientModifier(new AttributeModifier(WARD, points - room.getValue() + (mine == null ? 0 : mine.amount()), AttributeModifier.Operation.ADD_VALUE));
+        }
+        who.setAbsorptionAmount(points);
+    }
+
     /**
      * One pass of a row's passives on {@code who} (a player under its toggle, or a follower that holds the skill): plain status effects a little longer than the period, absorption plates that re-form every fifth pass,
      * auras on at most {@link KitRules#SCAN_FOES} foes and on nearby allies. Call it once every {@link KitRules#PASSIVE_PERIOD} ticks. Cost: one entity query only when the row has an aura.
@@ -401,7 +419,7 @@ public final class KitEngine {
                 case GILLS -> who.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, t, 0, true, false));
                 case FIREPROOF -> who.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, t, 0, true, false));
                 case FEATHER -> who.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, t, 0, true, false));
-                case PLATING -> { if ((who.tickCount / KitRules.PASSIVE_PERIOD) % 5 == 0) who.setAbsorptionAmount(Math.max(who.getAbsorptionAmount(), 2.0f * (amp + 1))); }
+                case PLATING -> { if ((who.tickCount / KitRules.PASSIVE_PERIOD) % 5 == 0) ward(who, 2.0f * (amp + 1)); }
                 default -> { /* the auras are applied below, in one pass over the nearby foes */ }
             }
         }

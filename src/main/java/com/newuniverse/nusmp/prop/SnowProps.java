@@ -106,7 +106,7 @@ public final class SnowProps {
                     any = true;
                 }
                 if (any) AirPropKit.setState(e, AirPropKit.ACT);
-                VfxSpawn.send(sl, VfxShape.SNOW_FX2, at.add(0, 0.05, 0), at.add(0, 1, 0), COLOR, 24, 4.5f / 1.5f);
+                if (e.life() % 80 == 20) VfxSpawn.send(sl, VfxShape.SNOW_FX2, at.add(0, 0.05, 0), at.add(0, 1, 0), COLOR, Math.max(20, Math.min(88, e.maxLife() - e.life() + 8)), 4.5f / 1.5f);      // it stands: not again at every pulse
             }
         }
 

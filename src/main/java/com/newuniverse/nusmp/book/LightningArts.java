@@ -4,6 +4,7 @@ import com.newuniverse.nusmp.aura.Aura;
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.prop.LightningProps;
 import com.newuniverse.nusmp.vfx.VfxShape;
+import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -79,6 +80,7 @@ public final class LightningArts {
         p.teleportTo(dest.x, dest.y, dest.z);
         b.vfx(p, VfxShape.LIGHTNINGFX_CAST, from.add(0, 1, 0), dest.add(0, 1, 0), 10, 0.8f);
         b.vfx(p, VfxShape.LIGHTNINGFX_BURST, from.add(0, 0.2, 0), from.add(0, 0.2, 0), 14, 0.6f);
+        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.THUNDER_BOOTS, p, p.position().add(0, 1, 0), 0, 100, 0.6f);      // as long as the charge waits
         i.getOrCreateTag().putLong("ChargeUntil", p.level().getGameTime() + 100);
         return true;
     }

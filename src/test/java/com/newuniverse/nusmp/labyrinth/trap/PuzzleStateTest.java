@@ -142,4 +142,18 @@ class PuzzleStateTest {
         assertEquals("red", PuzzleState.COLOUR_NAMES[0]);
         assertEquals("green", PuzzleState.COLOUR_NAMES[3]);
     }
+
+    @Test
+    void theAnswerPartsMakeTheWholeAnswer() {
+        for (int len = 2; len <= 8; len++) for (int parts = 1; parts <= 2; parts++) {
+            int next = 0;
+            for (int i = 0; i < parts; i++) {
+                int[] c = PuzzleState.slice(len, i, parts);
+                assertEquals(next, c[0]);
+                assertTrue(c[1] > c[0]);
+                next = c[1];
+            }
+            assertEquals(len, next);
+        }
+    }
 }

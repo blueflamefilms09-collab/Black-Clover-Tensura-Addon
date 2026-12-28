@@ -68,7 +68,7 @@ class SquareBugAssetsTest {
         for (Path p : pngs(RES.resolve("particle"))) {
             String name = p.getFileName().toString();
             name = name.substring(0, name.length() - 4);
-            if (!SPRITE_NAME.matcher(name).find() || name.startsWith("wiki_shell_")) continue;           // the wiki shells wrap a sphere, they are not flat sprites
+            if (!SPRITE_NAME.matcher(name).find() || name.startsWith("wiki_shell_") || name.startsWith("magic_kit_")) continue;           // the wiki shells wrap a sphere and the kits are paint for solid models: no flat sprites
             Img i = read(p);
             if (i.w != i.h) continue;                                                                 // a band (wraps a ring or a body) or an atlas, not a square sprite
             checked++;

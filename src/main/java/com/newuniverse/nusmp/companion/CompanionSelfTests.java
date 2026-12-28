@@ -435,6 +435,26 @@ public final class CompanionSelfTests {
             if (near != cap) return Result.fail(near + " followers stand beside the player, expected " + cap);
             if (CompanionTravel.kept() != 0) return Result.fail("the travel record was kept after the crossing");
 
+            // 7.69.0: the dungeon carries tamed creatures too, one that sits stays, and a closing room calls in the ones outside
+            net.minecraft.world.entity.animal.Wolf dog = net.minecraft.world.entity.EntityType.WOLF.create(level);
+            if (dog == null) return Result.fail("no wolf could be made");
+            mess.add(dog);
+            dog.setTame(true, true);
+            dog.setOwnerUUID(p.getUUID());
+            dog.moveTo(p.getX() + 12, p.getY(), p.getZ(), 0f, 0f);
+            level.addFreshEntity(dog);
+            if (CompanionTravel.collect(p) != cap) return Result.fail("an ordinary crossing counts a tamed wolf");
+            CompanionTravel.forget(p.getUUID());
+            int all = CompanionTravel.collectParty(p);
+            CompanionTravel.forget(p.getUUID());
+            dog.setOrderedToSit(true);
+            int without = CompanionTravel.collectParty(p);
+            CompanionTravel.forget(p.getUUID());
+            if (all != without + 1) return Result.fail("the dungeon carries " + all + " with a wolf that follows and " + without + " with one that sits");
+            dog.setOrderedToSit(false);
+            CompanionTravel.callIn(p, pos -> !pos.equals(dog.blockPosition()));
+            if (dog.distanceToSqr(p) > 8.0 * 8.0) return Result.fail("the wolf outside the closed room was not called in");
+
             // and through a real dimension change
             ServerLevel nether = server.getLevel(Level.NETHER);
             if (nether != null) {

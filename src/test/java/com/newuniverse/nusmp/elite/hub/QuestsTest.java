@@ -316,7 +316,7 @@ class QuestsTest {
         assertEquals("Defeat 50 Tier 1 Abyssal monsters", QuestText.title(q));
         assertEquals("Foundry Kills", QuestText.label(kill("m", 50, 0, "", "", "foundry")));
         assertEquals("Defeat 50 Foundry monsters", QuestText.title(kill("m", 50, 0, "", "", "foundry")));
-        assertEquals("Reach Floor -12", QuestText.label(of("r", QuestType.PROGRESSION, ObjectiveKind.REACH_FLOOR, 1, List.of(), -12, 0)));
+        assertEquals("Reach Abyssal Floor 12", QuestText.label(of("r", QuestType.PROGRESSION, ObjectiveKind.REACH_FLOOR, 1, List.of(), -12, 0)));
         assertEquals("Iron Ingot Delivered", QuestText.label(of("d", QuestType.DAILY, ObjectiveKind.DELIVER, 3, List.of(), 0, 0)));
         QuestDef titled = new QuestDef("t", QuestType.DAILY, ObjectiveKind.KILL, "Defeat {n} Corrupted Foundations mobs (Tier {tier})", "", 50, 1, "", "", "foundry", "", 0, 1, 0, List.of(), 10);
         assertEquals("Defeat 50 Corrupted Foundations mobs (Tier 1)", QuestText.title(titled));

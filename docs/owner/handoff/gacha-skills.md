@@ -109,6 +109,75 @@ Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial D
 
 ### PAUSED by the owner on 2026-12-26. To do on return
 1. Read the server check of the pause commit, and the pictures of client run 51978963332 (moved wolf, ice wolves: the owner chose "Keep new ice wolves"). Then a client run with the glass ball; show the pictures.
-2. Finish the props in `docs/owner/art/follower_rework/v3/magic/wip_props/` (README there), show before and after, then put them in.
+2. The props in `docs/owner/art/follower_rework/v3/magic/wip_props/` are finished but not in the mod: show `before_after.png` and the clips, then put them in by the README (all steps together; it also changes one shader line, so look at the moon and ice moves in the client; add a way back to the old props).
 3. Measure the jar (cap 500 MB, about 499 expected), release with `[smoke] [strict]`.
 4. Still waiting for the owner's ears on the follower sounds. Then the five skill kits with the approved numbers.
+
+## The five newer SUR followers can be used (after the pause)
+NEW: five skill kits, 40 skills with their icons (20 of them move) and 110 moves (`KitRowsSur2`); five "gift" advancements. A card opens by itself as soon as it has a kit (`GachaCards.isWip`), so `gachaWipCards` now only holds back the 25 cards without a model.
+FIXED for every kit: guards and "plating" passives gave no absorption hearts at all, because Minecraft caps them at an attribute that starts at 0. `KitEngine.ward` makes room first (also Pearl Ward, the Tidecaller barrier and the Adept). Older texts that said "Damage Resistance" for plating now say what it gives.
+KEPT: every other card, skill and number.
+ADMIN: `/multiverse gacha card <player> <card>`, `/skilltest`, `/multiverse gacha effect <move>`. Self-test `skill.kit.ready`.
+WORST CASE COST: as every kit (one cast in 40 ticks per follower, 8 hits, 5 packets, no entity); no new code runs per tick.
+HONEST LIMITS: only the big move of each follower has an effect of its own; the other moves use effects the mod already has. Heals read higher than the table: the engine multiplies them by the rank (x1.5 for SUR, at most 60 percent), as for all SUR kits.
+Changelog line: "World-Tree Guardian, Eclipse Queen, Heavenpiercer, Primordial Dragon and Grace of the First Dawn can be summoned, each with 8 skills, 22 moves and new icons. Guards and plating now really give absorption hearts."
+
+### PAUSED by the owner on 2026-12-26, evening (said in the relics chat: only the grimoire work goes on). To do on return
+1. Commit `90c422dfa`: read server check 52005921161 and client pictures 52005921158 (glass ball, the five followers), show the pictures. The jar build and its tests were skipped by `[no-build]`, so 15 test classes have not run on it.
+2. The props in `docs/owner/art/follower_rework/v3/magic/wip_props/` are finished but not in the mod: show `before_after.png` and the clips, then put them in by the README (all steps together; it also changes one shader line, so look at the moon and ice moves in the client; add a way back to the old props).
+3. Hand over to the main chat for release.
+4. Open with the owner: the follower sounds; True Shape (Strength IV, 15 s).
+5. Later: own effects for the other moves of the five new kits; the 25 cards without models.
+
+## Swords, columns and bookcases are in (owner: "Put them in", 2026-12-27)
+REPLACED looks only: the grey swords of Sword Rain (Crimson Sovereign), the columns of Palace Garden (Veil Empress) and the bookcases of the Pyre of the Last Library (Cinder Sage). Damage, range and length are the same. `followers.remade` = off brings back the original version of these moves (needs the classic looks add-on).
+Drawn by `vfx/client/follower/magic/Props.java` with one picture, `magic_props` (50 KB, number 42 in `MagicMesh`, not 36 as some preview files say). The shader line for firm bodies now also takes the picture's colours; the other firm pictures are pure white.
+WORST CASE COST (sampled): 1800, 1873 and 1743 faces, no allocation per frame, no packet, no server work.
+MADE WITH: Blender by script (`v3/magic/models/props.py`, `props.blend`).
+Game rule names for the 40 new skills added (server check 52007962644 green).
+Changelog line: "Sword Rain, Palace Garden and the Pyre of the Last Library have real throne swords, rose columns and bookcases."
+
+## All 25 locked followers have their looks (owner: "Put all 18 in", then yes to the seven SSR, 2026-12-27)
+NEW: skin, hair, armour, own weapon and idle stance for Hearthguard, Thornbow, Dusk Acolyte, Ironvine, Sparkwright, Mistwalker (SR), Abyss Harpooner, Stormcaller Regent, Phoenix Vestal, Obsidian Juggernaut, Shadow Ronin, Starforge Artificer (SSSR), Dragonbane Templar, Tempest Archon, Verdant Oracle, Nightfall Huntress, Titan of Ash, Celestial Lancer (UR), Emberwing Knight, Frostweaver, Sunpetal Cleric, Ravenshot, Granite Warden, Tempest Dancer, Runebound Scholar (SSR). Thornbow, Nightfall Huntress, Ravenshot, Mistwalker (crossbow) and Abyss Harpooner have a shot of their own.
+CHANGED after the preview: Mistwalker's crossbow lies flat, Sparkwright's coil towers are slim, the phoenix of the Phoenix Vestal beats its wings.
+REPLACED (what is drawn by default): the plain look of those 25; `followers.newLooks` = false brings it back.
+KEPT: every other look, card and number.
+NOT IN: the kits. The cards stay locked (`gachaWipCards` = true, default) until they have one; there are no new icons, effects or advancements yet.
+ADMIN: `gachaWipCards` = false, then `/multiverse gacha card <player> <card>`.
+WORST CASE COST: the caps of the first 21 (at most 2,700 quads whole, 430 far, 8 whole looks a frame); nothing on the server, no new packet.
+KNOWN: Titan of Ash's keep, the Regent's rod and the Cleric's staff hang a little above the ground at rest; the hood of the Nightfall Huntress touches the string when they look that way; the Ronin's blade is hidden from the front for four seconds on purpose; Mistwalker's string does not bend. If a look with a shot or a planted weapon is baked again, bake its `_idle` and `_shoot` again too.
+MADE WITH: weapons by script in Blender's Python module; skins, hair and armour by script (skin_kit); nothing in Blockbench.
+Changelog line: "Twenty-five more followers have their real looks, weapons and idle stances. They can be summoned once their skills are finished."
+
+## 2026-12-27: six SR kits (hearthguard, thornbow, dusk_acolyte, ironvine, sparkwright, mistwalker), WIP, paused
+- Done: kits in `KitRowsSr2` (not in `KitCatalog.ALL`, cards stay locked), room for more than 64 follower effects, wide guards cover friends, 46 sounds (nobody has listened).
+- Half done, outside the mod: 42 attack effects and the icons, see `docs/owner/art/follower_rework/v3/magic/wip_sr6/README.md`.
+- Next: finish hearthguard and sparkwright effects, harsh check, show the owner clips and icons, then wire in. The code of this stretch has passed local tests only, no CI run yet.
+
+## 2026-12-28: the six SR followers can be used (owner: "Put all six in")
+NEW: Hearthguard Squire, Thornbow Scout, Dusk Acolyte, Ironvine Duelist, Sparkwright Apprentice and Mistwalker Ranger get their kits (`KitRowsSr2`, now in `KitCatalog.ALL`, so their cards open by themselves): 12 skills, 42 moves, every move with an effect, a sound and an icon of its own (42 of the 48 icons move: the Uniques and their attacks), own bow sounds for Thornbow and Mistwalker, six gift advancements in the "New Arrivals" tab. Water is now an element of the followers (`FollowerElement.WATER`, Tensura's water damage).
+REUSED (owner's wish): the fire of Half-Cold Half-Hot (`MagicMesh.HCHH_FIRE`, `billow`), canes, water, stones and lightning of the grimoires (`FlowParts`, `FlowSolids`, `FlowWet`: some methods are public now), in each follower's own colours. Only the big move of each still opens with a drawn sigil (Dusk Acolyte as it was).
+REPLACED: Thornbow's bow (even limbs, 2.1 blocks), the resting stance and idle of Thornbow, Mistwalker (crossbow in both hands) and Hearthguard (shield off the ground, hammer upright), small weapon touches on Ironvine and Sparkwright. The earlier sources lie beside the new ones as `*_before.*`. The cards were locked until now, so nobody has seen the old ones in play.
+KEPT: every other card, move, number, icon and sound. SERVER `followerElements`, `followerSounds` and `gachaWipCards`, and the CLIENT settings for the effects and icons work for the six as for all; a move falls back to a stock shape when the new effects are off.
+ADMIN: `/multiverse gacha card <player> <card>`, `/multiverse gacha effect <move>`, `/skilltest`. Self-tests `skill.kit`, `skill.kit.ready`, `gacha.*`.
+WORST CASE COST: no new code per tick, no new packet type, no entity. One packet per cast (one cast in 40 ticks per follower) plus one sound. Client: at most 800 faces for a small move and 1200 for a big one, for as long as it lasts (at most 76 ticks), far ones thinner or not at all. About 2.5 MB in the jar.
+MADE WITH: bow, shield, gauntlets and solid props by script in Blender's Python module; effects drawn by code; the broken earth clods of Hearthguard are code, not Blender; icons are scripted pixel art; sounds from free recordings, `v3/sounds/LICENCES.md`.
+KNOWN: Fog Bank hides the foes for a second and a half; Mind the Door fills the caster's own view; Snare Root is more spotted than the other briars; Basket Guard is dense across the face; a dash effect is drawn for its full length even when a wall stops the step. Nobody has listened to the sounds.
+Changelog line: "Six more followers can be summoned: Hearthguard Squire, Thornbow Scout, Dusk Acolyte, Ironvine Duelist, Sparkwright Apprentice and Mistwalker Ranger, with 42 new attacks that have their own effects, icons and sounds."
+FIXED 2026-12-28: a follower only dashed at foes more than 8 blocks away, so a dash of 6 blocks (Mind the Door) was never used and the ones of 7 and 8 hardly ever; a short dash closes a short gap now (`KitRules.score`), dashes of 10 blocks and more are unchanged. Seen in the real game: `docs/previews/ingame/followers_sr6/`.
+
+PREVIEWS 2026-12-28, waiting for the owner's yes, nothing of this is in the mod yet:
+1. Eight repairs on the first six (Snare Root, Moth Light, Iron Bloom, Fog Bank, Basket Guard, Magnet Trick, Three Drops, Mind the Door): `docs/owner/art/follower_rework/v3/magic/wip_sr6fix/*Moves.java`, to be copied over `vfx/client/follower/magic/`. FollowerFxTest passes with them; numbers, poses, icons and sounds unchanged.
+2. The seven SSR followers: effects `v3/magic/wip_ssr7/` (reports.md has every mark and weak spot), poses `<card>/effects/`, shapes `<card>/kit/`, icons `icons/<card>/` + `icons/gallery_8.*`, sounds `v3/sounds/*ssr7*`. KitRowsSsr2 is not in KitCatalog. Put in the same way as the SR six (commit 7a9f9e7b5), with names for the 21 on/off game rules.
+
+## 2026-12-28: the seven SSR followers and eight repairs are in (owner: "Put it all in")
+NEW: Emberwing Knight, Frostweaver, Sunpetal Cleric, Ravenshot, Granite Warden, Tempest Dancer, Runebound Scholar can be used (`KitRowsSsr2` is in `KitCatalog.ALL` now, their cards open by themselves): 21 skills (a passive Extra each), 49 moves, each with its own effect, sound and icon (49 of the 63 icons move: the Uniques and their attacks), own bow sounds for Ravenshot, seven gift advancements in the "New Arrivals" tab, names for the 21 on/off game rules.
+REPLACED: the drawing of eight moves of the first six: Snare Root, Moth Light, Iron Bloom, Fog Bank, Basket Guard, Magnet Trick, Three Drops, Mind the Door. Earlier versions: commit 7a9f9e7b5.
+REUSED (owner's wish): the fire of Half-Cold Half-Hot, stems and water of the grimoires (`FlowParts`, `FlowWet`), in each follower's colours. Only the big move opens with a drawn sigil.
+KEPT: every other card, move, number, icon and sound; server and client settings work for the seven as for all.
+ADMIN: `/multiverse gacha card <player> <card>`, `/multiverse gacha effect <move>`, `/skilltest`. Self-tests `skill.kit`, `skill.kit.ready`, `gacha.*`.
+WORST CASE COST: no new code per tick, no new packet type, no entity. One packet per cast (one cast in 40 ticks per follower) plus one sound. Client: at most 800 faces for a small move and 1200 for a big one, for at most 82 ticks; far ones thinner or not at all.
+MADE WITH: solid props by script in Blender's Python module; effects drawn by code; icons scripted pixel art; sounds from free recordings, `v3/sounds/LICENCES.md`.
+KNOWN: Cross-Stitch looks a little like a bow tie from afar; Ink Blot's arms look like thorns; Thermal hides those in it for under a second; in Falling Embers the burning feathers dive, not the knight; Nine-Fan Waltz's icon looks like a flower. Nobody has listened to the sounds. Sunflower Field, Unwritten Page and Underline are at the very edge of their face budget: add nothing to them.
+Changelog line: "Seven more followers can be summoned: Emberwing Knight, Frostweaver, Sunpetal Cleric, Ravenshot, Granite Warden, Tempest Dancer and Runebound Scholar, with 49 new attacks that have their own effects, icons and sounds; eight attacks of the six before them look better."
+CHECKED (commit 91536449e): server smoke test (strict), full gradle build with all unit tests, and pictures of all 49 moves in the real client (`docs/previews/ingame/followers_ssr7/`) are green; no fault of ours in the client log. Seen there: Winter's Weave reads as a tent from the side, Quarry Blow's slabs look like loose boards, Purple Vein's front crystals hide the Warden from some sides.

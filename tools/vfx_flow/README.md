@@ -1,4 +1,6 @@
-# Flowing spells (draft, not in the mod)
+# Flowing spells (the film drafts)
+
+**In the mod since slice 19:** `src/main/java/com/newuniverse/nusmp/vfx/client/flow/`. Change the spells there; the copies here are the drafts the owner approved. Picture numbers in the mod: `SIGIL_STAR` 36, `SIGIL_THORN` 37, `SIGIL_CLOCK` 38, `NUMERALS` 39, `SIGIL_SEAL` 40, `RUNES_SEAL` 41.
 Three named mixed spells redrawn at the quality of the gacha followers' magic. Seen by the owner as a film only; nothing here is compiled into the jar.
 - `spells/`: the drawings (package `com.newuniverse.nusmp.vfx.client.flow`). They need `MagicMesh` and the shader `follower_magic` of branch `claude/lane-gacha-skills`; do not copy those classes, they come with that branch's release. Two more pictures have to be appended to `MagicMesh.NAMES`: `SIGIL_STAR` (34) and `SIGIL_THORN` (35).
 - `film/`: `stage.py` makes the film tool out of that branch's `tools/followers/film/Film.java` (saved as `Film_ref.java`), `sigils.py` paints the two sigils with the pen of its `magic_textures.py`, `shot.sh` = stills, `film.sh` + `join.py` = film. The paths in them point to a scratch folder.

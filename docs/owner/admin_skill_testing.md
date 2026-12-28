@@ -32,4 +32,25 @@ Super-ultra-rare cards (lane KIT-B; Extra / Unique / Ultimate, same commands):
 - Crimson Sovereign: `sovereign_crimson_edge`, `sovereign_blade_crown`, `sovereign_bloody_decree`, `sovereign_sanguine_stride`, `sovereign_throne_of_swords`, `sovereign_crimson_blood_oath`, `sovereign_ten_thousand_swords_crown`, `sovereign_final_decree` (ultimates)
 - Veil-Dancer Empress: `veil_petal_shot`, `veil_pearl_mirror`, `veil_veil_step`, `veil_rosebloom_heal`, `veil_mirror_lake_court`, `veil_empress_of_petals`, `veil_ten_thousand_petal_arrows`, `veil_moonlit_empress` (ultimates)
 - Fenrir: `gleipnir_chain_lash`, `gleipnir_rending_pounce`, `gleipnir_frost_howl`, `gleipnir_storm_fang`, `gleipnir_chain_breakers_rage`, `gleipnir_wolf_of_final_winter`, `gleipnir_gleipnir_breaks`, `gleipnir_ragnarok_howl` (ultimates)
+- World Tree Guardian: `wtree_elderroot_fist`, `wtree_rootbound_hold`, `wtree_moss_mantle`, `wtree_saplings_gift`, `wtree_thousandfold_rings`, `wtree_keeper_of_the_canopy`, `wtree_oath_of_the_world_tree` (ultimate), `wtree_the_river_through_all_years` (ultimate)
+- Eclipse Queen: `totality_falling_phase`, `totality_shadow_dial`, `totality_sliver_shield`, `totality_between_two_lights`, `totality_court_of_the_black_sun`, `totality_keeper_of_the_phases`, `totality_hidden_sun_reign` (ultimate), `totality_the_light_returns` (ultimate)
+- Heavenpiercer: `heavenpiercer_white_shaft`, `heavenpiercer_covey_of_quills`, `heavenpiercer_updraft_vault`, `heavenpiercer_pinion_screen`, `heavenpiercer_high_air`, `heavenpiercer_unbroken_string`, `heavenpiercer_breach` (ultimate), `heavenpiercer_sun_eagle` (ultimate)
+- Primordial Dragon: `primordial_hoard_cleave`, `primordial_wingclap`, `primordial_low_flight`, `primordial_shed_hide`, `primordial_elder_hide`, `primordial_moonbreaker`, `primordial_first_fire` (ultimate), `primordial_before_all_crowns` (ultimate)
+- Grace Of The First Dawn: `firstdawn_dewdrop_mending`, `firstdawn_sepal_shelter`, `firstdawn_ribbon_glide`, `firstdawn_glass_petal_fan`, `firstdawn_garden_before_sunrise`, `firstdawn_hands_that_carry_the_morning`, `firstdawn_every_wound_before_sunrise` (ultimate), `firstdawn_no_night_without_morning` (ultimate)
+The six newer SR cards (Extra / Unique, same commands; every effect alone: `/multiverse gacha effect <move>`):
+- Hearthguard Squire: `hearthguard_open_grate`, `hearthguard_keeper_of_the_hearth`
+- Thornbow Scout: `thornbow_briar_shot`, `thornbow_walker_of_the_hedge`
+- Dusk Acolyte: `dusk_moth_light`, `dusk_last_light_of_evening`
+- Ironvine Duelist: `ironvine_riposte`, `ironvine_the_iron_garden`
+- Sparkwright Apprentice: `sparkwright_test_discharge`, `sparkwright_unlicensed_genius`
+- Mistwalker Ranger: `mistwalker_rain_bolt`, `mistwalker_where_the_fog_goes`
 Gifts at Sworn for SUR: the second unique, both ultimates and extras three and four (decision G-1).
+
+The seven newer SSR cards (Extra / passive Extra / Unique, same commands; every effect alone: `/multiverse gacha effect <move>`; the Tempest Dancer's ids start with `fandance_`):
+- Emberwing Knight: `emberwing_trimmed_wick`, `emberwing_soft_landing`, `emberwing_wings_that_burn_down`
+- Frostweaver: `frostweaver_running_stitch`, `frostweaver_first_snow_fur`, `frostweaver_the_patient_loom`
+- Sunpetal Cleric: `sunpetal_golden_pour`, `sunpetal_sunny_side`, `sunpetal_where_the_sun_leans`
+- Ravenshot: `ravenshot_black_quill`, `ravenshot_night_plumage`, `ravenshot_two_omens`
+- Granite Warden: `granite_quarry_blow`, `granite_mountains_weight`, `granite_old_as_the_mountain`
+- Tempest Dancer: `fandance_opening_bow`, `fandance_hem_in_the_wind`, `fandance_dance_of_nine_winds`
+- Runebound Scholar: `runebound_underline`, `runebound_reading_glass`, `runebound_book_that_reads_back`
