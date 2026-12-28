@@ -55,3 +55,13 @@ Searched again (28 Dec): chapter 305 to 307: "a recurve bow and arrow" pressed o
 Known, taken over: the weapon and what it does. OUR OWN DESIGN: everything else.
 * Euros: autumn storm, bronze, rust, moss black; slim, one heavy bow arm, quills laid back at the temples, long pointed wings, coat cut like the tail of a swallow; the arrow flies as a great swift of wind.
 * Notos: thunderhead, plum grey, ivory, jade; as broad as a gate, domed shoulders, wall round the neck, crown like a tower, six shield plates instead of wings; the great shield of wind on the dome repeats the folded wings of the one on his arm.
+
+## The rest of Yuno, fourth round (public web search; the wikis themselves refuse to be read, so only what the search results quote)
+* Tornado Fang: a tornado laid on its side that drills. Known, taken over.
+* Sylph's Breath: Sylph gathers mana and lets out a massive torrent like a storm. Ours: seven tongues side by side that break like surf.
+* Spirit's Hushed Dance: used in the Mana Zone with Sylph joined to him, helps him to evade, even light. No picture described. Ours: three scarves, still threads, a ripple.
+* Gale White Bow: the grimoire open, right arm pulled back, a large bow of wind and six large arrows which split into smaller ones. Taken over: bow, six, the split. Ours: all shapes.
+* Swift White Hawk: a bird of wind to move and to attack with. Ours: worn on the back, claws cut three furrows.
+* Heavenly Wind Ark: a boat of wind that carries people through the air. Ours: clinker hull, quill prow, two wings for sails.
+* Wind Blades Shower: countless swords of wind rain from above. Ours: the torn hole, the blades that stay in the ground.
+* Saint Spirit of Zephyr: near complete resonance with the spirit, Saint Stage. No description of the looks found. Ours: halo of quills, second wing, both sides plated, over the Zephyr armour.

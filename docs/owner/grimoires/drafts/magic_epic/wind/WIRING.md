@@ -21,3 +21,12 @@ Needs code:
 * spirit_of_notos: the ward closes at ticks 8.6 to 13.6, the server protects from tick 0. It flares at 10, 20, 30, 40, 50, the ticks at which the server clears shots and pushes. The picture must follow the caster (sendFollowing). The caster is not held in place by the drawing.
 * The dome is Dome.glass (work/epic_ref/Dome.java) unchanged, only recoloured; it costs about 600 of the faces.
 * Feathers for Euros are painted at x 256-383, y 397-510 of the sheet.
+
+## Fourth round: the rest of Yuno
+* The kit sheet is now 1024 x 1024 (HqWind divides by 1024). New models from forge.py (Blender): wind_hawk, wind_white_bow, wind_rain_sword, wind_ark, wind_saint_armour (worn over wind_zephyr_armour). sylph.py, wind_sylph.txt and the sheet part x 512-1023, y 332-839 are for the film only: in the game the mod draws its own Sylph; leave them out.
+* Cast (origin 1.5 over the feet, along the view): tornado_fang 40 ticks as a drawing, length 16; sylphs_breath 46, length 14; gale_white_bow 36, length 40; swift_white_hawk 36, length = the way of the dash. Zone (ground): spirits_hushed_dance 200, size .8; heavenly_wind_ark 60; wind_blades_shower 52, r 5; saint_spirit_of_zephyr 76, r 6. The drawings linger after the acting part ends, so the drawing time sent must be the numbers here.
+* Must follow the caster: spirits_hushed_dance, heavenly_wind_ark, saint_spirit_of_zephyr.
+* sylphs_breath starts at the hands of the powered Sylph (+0.95 forward, 3.05 over the feet). If she is not out it starts at the same place in the air.
+* swift_white_hawk: HqWind moves the body itself in the film (column forward of MOVES.md, 16 blocks). In the game the player moves; the drawing stays where the dash began, so the bird must take the real place of the player (send the entity, or follow with forward = 0).
+* heavenly_wind_ark: the deck is at the height of the feet, the hull hangs 0.7 below it; on flat ground it sits in cloud. It is a picture, nobody can be carried that the server does not carry.
+* Server timing, for the owner, nothing changed: fang, breath and saint do their damage at tick 0 and the drawing strikes at tick 2 to 3; white bow bolt flies 3.2 blocks a tick and the drawing uses the same speed, leaving at tick 1.6. Still open from before: Euros' arrow (damage at tick 0, arrow at 21) and Notos (the wall must follow the caster).

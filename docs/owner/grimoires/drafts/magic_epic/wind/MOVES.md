@@ -91,3 +91,124 @@ The shield sits on the LEFT arm, upright, its face forward. Rammed down at tick 
 | 60 | stands | 0 / 0 | 0 / 0 | 0 | 20 / -74 | -20 / -70 | 2 / -2 | 0 / 0 | 0 | 0 | 0.1 | 0.2 |
 
 First person: during the wind-up of Zephyr and Boreas the weapon now stays in the lower right (HqWind.pose); bow at the right, shield at the lower left.
+
+# Fourth round: the rest of Yuno
+
+Angles in degrees as above; the numbers are the ones HqWind draws with.
+
+
+## tornado_fang
+
+the fist is wound back behind the hip, the whole body turns once behind the thrust, he leans on it while it drills
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 / 0 | 0 / 10 | 0 | 40 / -60 | -20 / -60 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 1.8 | -0.06 / -0.12 | 6 / 50 | -4 | 118 / -28 | -4 / -4 | -20 / 24 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 3.4 | -0.08 / 0.26 | 0 / -44 | 17 | -6 / 0 | -122 / -44 | -40 / 42 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 5 | -0.08 / 0.2 | 0 / -38 | 13 | -5 / 1 | -116 / -48 | -38 / 40 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 17 | -0.08 / 0.14 | 0 / -34 | 11 | -4 / 1 | -110 / -52 | -36 / 38 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 27 | 0 / 0 | 0 / 0 | 0 | 20 / -70 | -24 / -72 | 4 / -4 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 40 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+
+## sylphs_breath
+
+he lifts the open hand to her above him, then sweeps it down and forward: there
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 / 0 | 0 / 0 | 0 | 24 / 10 | -30 / -50 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 2.6 | 0 / -0.08 | 0 / 14 | -10 | 34 / 72 | -50 / -34 | -10 / 14 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 5.4 | 0 / 0.14 | 0 / -22 | 9 | 2 / 4 | -66 / -46 | -24 / 26 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 24 | 0 / 0.08 | 0 / -18 | 6 | 3 / 2 | -62 / -50 | -22 / 24 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 33 | 0 / 0 | 0 / 0 | 0 | 20 / -76 | -20 / -78 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 46 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+
+## spirits_hushed_dance
+
+three quiet dance steps, each arm lays the air aside, then he stands easy; after tick 34 the body is his own again
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 6 | 0.1 / 0 | -24 / -26 | -4 | 40 / 34 | -96 / -30 | 12 / -26 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 13 | 0.05 / 0 | 26 / 30 | -4 | 104 / -24 | -34 / 40 | -26 / 12 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 20 | 0.12 / 0 | -10 / -14 | -8 | 64 / 46 | -76 / 30 | 10 / -22 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 27 | 0.03 / 0 | 0 / 0 | 0 | 54 / -30 | -54 / -30 | 6 / -6 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 34 | 0 / 0 | 0 / 0 | 0 | 24 / -72 | -24 / -72 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 200 | 0 / 0 | 0 / 0 | 0 | 22 / -76 | -22 / -76 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+
+## gale_white_bow
+
+the bow stands free before him; one hand lies on nothing in front, the other tears the string of air back and lets go
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 / 0 | 14 / 16 | 0 | 10 / 0 | -4 / 0 | 12 / -12 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 1.5 | 0 / -0.1 | 30 / 48 | -6 | 126 / 2 | 0 / 2 | 24 / -26 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 2.6 | 0.02 / -0.2 | 34 / 56 | -10 | 138 / 14 | -4 / 6 | 26 / -30 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 12 | 0 / -0.16 | 30 / 48 | -7 | 128 / -4 | -4 / 2 | 24 / -26 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 22 | 0 / 0 | 6 / 8 | 0 | 34 / -62 | -14 / -50 | 6 / -6 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 36 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+
+## swift_white_hawk
+
+he drops forward into the wings, is shot 16 blocks ahead lying flat, the wings brake, he lands low and rises
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 / 0 | 0 / 0 | 10 | 60 / -40 | -60 / -40 | -24 / 28 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 1.2 | 0.45 / 1.6 | 0 / 0 | 52 | 140 / -34 | -140 / -34 | -30 / -20 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 5 | 0.75 / 14.4 | 0 / 0 | 62 | 150 / -30 | -150 / -30 | -40 / -34 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 6.6 | 0.6 / 15.9 | 0 / 0 | -12 | 64 / 24 | -64 / 24 | 34 / 20 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 9.5 | -0.14 / 16 | 0 / -14 | 20 | 70 / -40 | -30 / -30 | -44 / 48 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 14 | -0.1 / 16 | 0 / -10 | 15 | 60 / -48 | -26 / -40 | -36 / 40 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 23 | 0 / 16 | 0 / 0 | 0 | 20 / -78 | -20 / -78 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 36 | 0 / 16 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+
+## heavenly_wind_ark
+
+both hands lift the ship out of the wind, then one arm stretched ahead: that way
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 / 0 | 0 / 0 | 8 | 30 / -50 | -30 / -50 | 4 / -4 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 6 | 0 / 0 | 0 / 0 | -9 | 50 / 34 | -50 / 34 | 8 / -10 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 11 | 0 / 0.1 | 0 / -18 | 6 | 0 / 8 | -52 / -52 | -18 / 22 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 44 | 0 / 0.08 | 0 / -14 | 5 | 1 / 5 | -48 / -54 | -18 / 22 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 54 | 0 / 0 | 0 / 0 | 0 | 24 / -72 | -24 / -72 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 60 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+
+## wind_blades_shower
+
+the hand stands high and is struck down once for every volley, at 0, 8, 16 and 24
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 / 0 | 0 / 14 | -8 | 14 / 80 | -24 / -40 | -8 / 10 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 2.6 | 0 / 0.12 | 0 / -16 | 12 | 0 / -2 | -50 / -46 | -22 / 26 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 6.4 | 0 / 0 | 0 / 14 | -8 | 14 / 78 | -24 / -40 | -10 / 12 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 10.6 | 0 / 0.12 | 0 / 20 | 11 | 34 / -10 | -46 / -44 | -22 / 26 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 14.4 | 0 / 0 | 0 / -10 | -8 | 0 / 80 | -30 / -36 | -10 / 12 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 18.6 | 0 / 0.12 | 0 / -34 | 12 | -34 / -8 | -60 / -46 | -22 / 26 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 22 | 0 / -0.04 | 0 / 0 | -13 | 24 / 82 | -24 / 82 | -8 / 10 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 26.6 | -0.08 / 0.22 | 0 / 0 | 20 | 14 / -14 | -14 / -14 | -34 / 38 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 32 | -0.05 / 0.14 | 0 / 0 | 14 | 16 / -22 | -16 / -22 | -28 / 32 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 42 | 0 / 0 | 0 / 0 | 0 | 20 / -78 | -20 / -78 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+| 52 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 | 0 / 0 | 0 | 0 | 0 | 0 |
+
+## saint_spirit_of_zephyr
+
+the wind breaks loose at once and lifts him, both wings open, the sword goes up over his head, then it is lowered slowly until its point rests on the foe
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left | weapon turn / height | roll | left hand on grip | cape | wings open |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 / 0 | 0 / 0 | 6 | 30 / -40 | -30 / -40 | 4 / -4 | 0 / 86 | 0 | 0 | 0 | 0 |
+| 3 | 0.18 / 0 | 0 / 0 | -12 | 80 / -20 | -80 / -20 | 10 / -10 | 0 / 86 | 0 | 0 | 0.8 | 0.1 |
+| 9 | 0.55 / 0 | 0 / 0 | -10 | 24 / 40 | -60 / -20 | 16 / -22 | 0 / 84 | 0 | 0 | 0.9 | 1 |
+| 15 | 0.62 / 0 | 0 / 6 | -12 | 14 / 76 | -70 / 8 | 18 / -26 | 0 / 88 | 0 | 0 | 0.7 | 1 |
+| 25 | 0.56 / 0 | 0 / 4 | -9 | 14 / 74 | -66 / 2 | 16 / -24 | 0 / 88 | 0 | 0 | 0.5 | 1 |
+| 31 | 0.36 / 0.1 | 12 / 26 | 2 | 20 / 2 | -56 / -22 | -14 / 18 | 2 / 6 | 60 | 0 | 0.8 | 0.9 |
+| 50 | 0.3 / 0.08 | 12 / 24 | 1 | 20 / 0 | -54 / -26 | -12 / 16 | 2 / 4 | 60 | 0 | 0.5 | 1 |
+| 62 | 0.08 / 0 | 0 / 0 | 0 | 26 / -54 | -26 / -64 | 6 / -6 | 60 / -20 | 60 | 0 | 0.3 | 0.3 |
+| 76 | 0 / 0 | 0 / 0 | 0 | 20 / -78 | -20 / -78 | 2 / -2 | 70 / -20 | 60 | 0 | 0.1 | 0.1 |
