@@ -53,7 +53,7 @@ public final class EntrancePlan {
                 if (y == BOTTOM) b = SLATE;
                 else if (r >= SHAFT) b = y == -1 ? g[index(x, y, z)] : down % 9 == 0 ? GOLD : r < SHAFT + 1 && (a * 8 / Math.PI + y * .35 + 40) % 2 < .42 && down % 9 > 1 ? STRIP : SLATE;
                 else if (y == FLOOR) b = r < 7 ? x == 0 && z == 0 ? HEART : GATE : r < 8.2 ? GOLD : POLISHED;
-                else b = lamp(x, z) && down % 6 == 3 ? LIGHT : AIR;                    // lights nobody sees or touches, off the stairs
+                else b = lamp(x, z) && down % 6 == 3 && down < 30 ? LIGHT : AIR;       // lights nobody sees or touches, off the stairs and off the floor (BACK is there)
                 g[index(x, y, z)] = b;
             }
             if (r >= 10.5 && r < SHAFT) for (int turn = 0; turn < 2; turn++) {       // two turns of stairs, half a block a step: nobody has to jump

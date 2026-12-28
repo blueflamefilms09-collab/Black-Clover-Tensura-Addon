@@ -30,6 +30,7 @@ class EntrancePlanTest {
         ArrayDeque<Cell> next = new ArrayDeque<>();
         Cell from = new Cell(BACK[0], BACK[1], BACK[2]);
         assertEquals(0, feet(from.x, from.y, from.z), "who comes home stands beside the gate");
+        for (int y = 0; y < 2; y++) assertEquals(AIR, at(from.x, from.y + y, from.z), "plain air where players come home, not even a light");
         assertTrue(Math.hypot(from.x, from.z) > 8.2);
         seen.put(from, 0);
         next.add(from);
