@@ -4,14 +4,14 @@
  "slim": false,
  "pose": {
   "arm_r": [
-   66,
-   20,
-   71
+   68.4,
+   37.6,
+   103.7
   ],
   "arm_l": [
-   54,
-   0,
-   10
+   54.4,
+   10.9,
+   0.0
   ]
  },
  "pieces": [
@@ -34,19 +34,19 @@
    "glow": "../weapon/mistwalker_crossbow_glow.png",
    "length": 1.3,
    "grip": 0.255,
-   "tilt": 170,
+   "tilt": 171.8,
    "at": [
     -6,
     13,
     0
    ],
-   "twist": -8
+   "twist": -13.2
   }
  ],
  "fist": [
-  0.7,
-  18.7,
-  6.2
+  2.4,
+  19.6,
+  4.7
  ],
  "aim": {
   "pose": {

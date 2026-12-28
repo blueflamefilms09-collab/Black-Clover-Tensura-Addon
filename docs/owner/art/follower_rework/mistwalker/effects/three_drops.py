@@ -1,8 +1,8 @@
-"""THREE DROPS: the open left hand lifts the drops, the crossbow points the way; a click, and they are bolts. The water is MistwalkerMoves.threeDrops"""
+"""THREE DROPS: a bow of the head, and the rain that lay on the hat runs to the brim and hangs there in three heavy drops; the head comes up slowly, the crossbow with it, the drops stay in the air; a click, and they are bolts. The water is MistwalkerMoves.threeDrops"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ranger import *
 DURATION = 40; FOES = [(-4., 10.5), (0., 12.), (4., 10.)]
-AIM = lambda q: {**q.aim(nod=0), "turn": -24., "head": V(-6, 0, 24)}
-def lift(left, nod=-8.): return lambda q: (lambda s: {**s, "left": V(*left), "head": V(nod, 0, -s["turn"])})(q.aim())
-pose, turns = play(((0, None), (6, lift((124, 40, 0))), (9, lift((132, 40, 0), -10)), (11, lift((94, 26, 0), 2)), (18, lift((78, 26, 0), 2)), (31, None), (40, None)), DURATION, 11)
+BOW = lambda nod: lambda q: {**q.rest_(), "head": V(-nod, 0, 43), "lift": -.03}
+AIM = lambda q: q.aim(pitch=0, nod=0)
+pose, turns = play(((0, None), (3, BOW(27)), (6.5, BOW(30)), (10, AIM), (18, AIM), (31, None), (40, None)), DURATION, 11)
 def effect(m, t): pass

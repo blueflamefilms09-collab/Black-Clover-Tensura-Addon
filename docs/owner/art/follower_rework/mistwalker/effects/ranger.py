@@ -1,4 +1,4 @@
-"""How the Mistwalker stands in the seven moves: the crossbow at the shoulder with both hands on it (the solver of _archers/throwers.py), or in the right hand alone while the left one does something. Bakes nothing by itself."""
+"""How the Mistwalker stands in the seven moves: the crossbow at the shoulder with both hands on it (the solver of _archers/throwers.py), or in the right hand alone, level beside the hip, while the left one does something. Every move starts and ends at rest: side-on, both hands on it. Bakes nothing by itself."""
 import math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../_archers"))
@@ -21,9 +21,12 @@ class Ranger(T.Crossbow):
         r, h = see(turn); l = lead(h, 1)
         for _ in range(8): l = l + lead(h, 1) - lead(P.turn((l[0], -l[1], 0)) @ V(1, -ARM, 0), 1)
         return dict(right=r, W=rot(1, turn).T @ W, turn=turn, left=l, legs=np.array(legs, float), head=V(nod - 2 * kick, 0, -turn), lift=lift)
-    def hand(self, right=(66, 20, 71), left=(54, 0, 10), legs=((0, 4, 0), (0, 4, 0)), head=(6, 0, 0), turn=0., lift=0.):
-        """the crossbow lies in the right hand as at rest and goes where the arm goes"""
-        return dict(right=V(*right), W=P.turn(right) @ self.seat, turn=turn, left=V(*left), legs=np.array(legs, float), head=V(*head), lift=lift)
+    def hand(self, d=(-.22, -.80, .56), pitch=-16., yaw=4., left=(20, 12, 0), legs=((-4, 6, 0), (4, 6, 0)), head=(-6, 0, 0), turn=-14., lift=0.):
+        """the crossbow in the right hand alone: the arm points along d, the crossbow ahead, `pitch` degrees up and `yaw` to its left (both in the world); the left hand is free"""
+        B = rot(1, turn); return dict(right=lead(B.T @ unit(V(*d)), -1), W=B.T @ rot(1, yaw) @ level(pitch), turn=turn, left=V(*left), legs=np.array(legs, float), head=V(*head), lift=lift)
+    def port(self, turn=-20., legs=((0, 5, 0), (0, 5, 0)), head=None, lift=0.):
+        """both hands on it as at rest"""
+        return dict(self.rest_(), turn=turn, legs=np.array(legs, float), head=V(*(head or (-4, 0, -turn))), lift=lift)
 def play(keys, n, shot=None):
     """keys: (tick, way to stand); None = at rest. shot = the tick the bolt leaves. Gives pose(t) and turns(t)"""
     q = Ranger("mistwalker"); K = [(t, q.rest_() if s is None else s(q)) for t, s in keys]

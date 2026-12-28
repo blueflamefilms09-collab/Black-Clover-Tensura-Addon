@@ -84,7 +84,8 @@ def gauntlet(limb):
     T = Matrix.Translation((s * 5.0, -1.2, 1.6)) @ Matrix.Rotation(math.radians(s * -52), 4, "Z") @ Matrix.Rotation(math.radians(48), 4, "X"); tips.append(finger(k, (0, 0, 0), 0, (0, 14, 12), (3.4, 3.8, 3.4), 2.9, "thumb", T))
     # ---- sparks from three fingertips and the palm to the ball
     for i, (t, seed) in enumerate(((tips[0], 3), (tips[2], 8), (tips[4], 5), ((0, 1.5, 4.3), 11))):
-        t = V(*t); d = t - o; d /= np.linalg.norm(d); bolt(k, t, o + d * R_BALL * .93, .42, BLUE, f"arc{i}", seed + 20 * right, 3 if i < 3 else 2, .8)
+        t = V(*t); d = t - o; d /= np.linalg.norm(d); bolt(k, t, o + d * R_BALL * .93, .42, BLUE, f"arc{i}", seed + 20 * right, 3 if i < 3 else 2, .8, 5)
+    k.orbit(5, tuple(o), (0, 1, 0), 0)                                             # they stand still, but as a group of their own ("weapon_turn"), so that a move which parts the hands can take them away together with the ball
     if right:                                                                       # ---- the spark itself
         prof = [(R_BALL * math.sin(math.radians(q)), max(.02, R_BALL * math.cos(math.radians(q)))) for q in (-90, -58, -24, 24, 58, 90)]
         k.lathe(prof, veins(o), "ball", 8, tuple(o), caps=(False, False), layer=3); k.orbit(3, tuple(o), (.25, .9, .35), 2.0)

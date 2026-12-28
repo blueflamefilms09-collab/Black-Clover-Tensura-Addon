@@ -41,6 +41,8 @@ class Crossbow(Thrower):
     """shot from the right shoulder; the recoil; the left hand hauls the string back while the body turns with it; up again, the left hand under the fore-end. Both hands are always on it: the turn of the body is found from the reach of the left arm"""
     colours = 0xFFC4E6FB, 0xFF6FA8E0, 0xFFF2FBFF; REST, NUT, RAIL = 33.5, 15.6, 6.8        # mesh units: the string at rest and on the nut, height of the bolt (make_crossbow.py)
     # tick, where the right arm points in the world, pitch, where the left hand is on the weapon (mesh x y z), nod of the head
+    SIDE, HEAD = -50., -43.                                                  # they rest side-on, so that the crossbow points ahead (the same two numbers are in _idle/mistwalker.py)
+    def rest_(self): return {**super().rest_(), "turn": self.SIDE, "head": V(-4, 0, -self.HEAD), "legs": V((-4, 11, -6), (6, 12, 30)), "lift": -.004}
     AIM = ((.27, .16, 1.), 0., (-8., 27., 0.), 3.)
     KEYS = ((0, *AIM), (4, *AIM), (8, (.10, -.36, 1.), -16., (9., REST, 0.), 14.), (17, (.02, -.30, 1.), -10., (9., NUT, 0.), 16.), (19, (.02, -.30, 1.), -10., (9., NUT, 0.), 14.), (25, *AIM), (30, *AIM))
     def pose(self, t):

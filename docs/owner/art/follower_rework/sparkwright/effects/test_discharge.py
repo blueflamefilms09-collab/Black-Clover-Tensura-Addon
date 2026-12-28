@@ -2,6 +2,7 @@
 from math import sin
 from stance import *
 DURATION = 28
+HIDE = lambda t: ("weapon_turn",) if 1 <= t <= 27 else ()      # the ball and its sparks: SparkwrightMoves.held draws them alive, between the hands wherever these are
 def effect(m, t): pass
 solids = effect
 def pose(t):

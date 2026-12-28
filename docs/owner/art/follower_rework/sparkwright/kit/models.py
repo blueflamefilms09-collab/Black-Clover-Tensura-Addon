@@ -104,6 +104,16 @@ def spring(high, r, wire):
     for y0, y1 in ((0, .06), (high - .06, high)): hoop(8, ((r + .13, y0), (r + .13, y1)), "copper"); lid(8, r + .13, y1, "iron"); lid(8, r + .13, y0, "iron", -1)
 spring(1.7, .36, .055); done("spring_long"); spring(.52, .42, .05); done("spring_flat")
 
+# ---- one half of the hatch on the back of a gauntlet: it hinges at x = 0 and covers the glove towards -x, outside is -z, the fingers lie along +y
+def slab(x0, x1, y0, y1, z0, z1, tex, cut=0., inside=None):
+    """a plate between z0 (below) and z1 (outside, smaller by cut): its outside in cells, four edges, its inside"""
+    lo_, hi_ = [V(x0, y0, z0), V(x1, y0, z0), V(x1, y1, z0), V(x0, y1, z0)], [V(x0 - cut, y0 + cut, z1), V(x1 + cut, y0 + cut, z1), V(x1 + cut, y1 - cut, z1), V(x0 - cut, y1 - cut, z1)]
+    face(hi_, tex, (0, 0, -1)); face(lo_, inside or tex, (0, 0, 1), METAL, .8)
+    for i in range(4): j = (i + 1) % 4; o = (lo_[i] + lo_[j]) / 2 - (lo_[0] + lo_[2]) / 2; f = [lo_[i], lo_[j], hi_[j], hi_[i]]; f = f if f[0][1] <= f[3][1] + 1e-6 else [f[3], f[2], f[1], f[0]]; face(f, cell(tex, .1, .6, .9, .95), o, METAL, .85)
+slab(-.004, -.196, -.125, .125, 0, -.030, "brass", .012, "wind"); slab(-.036, -.170, -.092, .092, -.028, -.046, "copper", .010); slab(-.085, -.120, -.018, .018, -.045, -.058, "steel", .006)
+for y in (-.085, .085): slab(.018, -.026, y - .026, y + .026, .010, -.040, "iron", .008)
+done("hatch")
+
 # ------------------------------------------------------------------ into Blender: an object each with its unwrapping and picture, the shade of joints baked by casting rays, the scene saved
 bpy.ops.wm.read_factory_settings(use_empty=True); mat = bpy.data.materials.new("kit"); mat.use_nodes = True; nt = mat.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeVertexColor"); at.layer_name = "Col"; mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1
 im = nt.nodes.new("ShaderNodeTexImage"); im.image = bpy.data.images.load(os.path.abspath(sys.argv[2])); im.interpolation = "Closest"; im.image.pack(); nt.links.new(im.outputs["Color"], mx.inputs[7]); nt.links.new(at.outputs["Color"], mx.inputs[6]); nt.links.new(mx.outputs[2], bs.inputs["Base Color"])

@@ -125,6 +125,11 @@ final class SparkwrightModels {
             + "f/BTl8DXS/3WyyKMVKj0/wevtCuGCRFnH7ghtVqLMsipUenyBj7VwWFW1SrPT2Gm2qncuyFOpKsdBbxkJd7VxWUaFOsdJbdYW62rmse9EmxUpvnYw21c5V6jlipVf/a+dSt6VUlDIGn4aXw6/CZ8Ov8A310+BO8E5Pb/V/VbHbipU+ru6R8LJFWoT/SHAnTqcffvjh2rVr8/Pz7PwW3q/4/rKfyOitC5+1SIvw"
             + "1gVdGCdgCFHMpbpKs+GxG1Yj3CW5zGW688wSv7KTnupKcllk1hyWZsPjXfZUl7k0dxbp5grz1sMwbz28ZZW5vWXV8jNvUYqVPtpkr8vNvGVRrPSFOsu43MyHeZtbi5XeXpef+TBv90ixpreMy8+8RSlWeqtu+Zm3LIqV3jq5/Myr5xYrvfq/3Mxb36RUlDK6M+92w6IUK31cnTPzbucti2KlVyfdmc+qK5kN60"
             + "lcY3rmsSxYroo5TGZDnbRXd+bxNzlofolXMofJbFiWONaZeZwA+vLF377+D7KCMPEIKwAA");
+    static final Props.Model HATCH = Props.read(30, 1,
+            "H4sIAAAAAAAC/4WUwWoaURSG76g0MgrJIosuQhfBF5g+RckDdNV1l1mG4AMUjIUWH6ArKUVcBBUqXRQrqYgMrhraQpHQVZ9giEXn9PznvyN2sPXI/bnK+e5/zpk7yp08kpv0NdX9lBu5g1bDIDlMsFxYDV24XC5Xq9V6vdaNC9JLeeCc3FPdb+fSS2glKSblEKsQVpJCGMfxcwvduID5ZOko5l49DxaHLVuR7q"
+            + "PvW5F58XxWSPb/FLvw+cayThAgQYDMU6zK5nBPCu556o1Fs9lsNBpKteWZtNMR1bX1exta0kkcJFiFsKQTka3QvrryRKYypLqhTNMuFARIECAnk8lnC92ol+WTpSPdS+fFxUHLVqT76IPFN4vMi+ezQrJ56pNFRrELn28s6wQBEgRI5n+0yKZBlvmsOU99tehaKHUmv+SlnFDdQ9UzaFnvYSXBcmFZ7+HfM5Qj"
+            + "+SFv5SnV1VSPoCBAggD5aiuUYj5ZOpp7WZ9wpWUr0n00tPhisfGy832FJ/+mbi3QFzNNyVqdIECCAMl8PrXNNMiyL6s5T7G29xYucMfyWK41j1qXa/0FqreJn4LOI38PJZZTd6we1CtlYijyQYIo8l3ehHpZPlk60t3pEy62bEW6x93o9XraGt+v2FNXRtWzavPUO4vBYDAej62vetYRWdYJAiQIkGoxm806nY"
+            + "7dXl8PJ1Dz1OlOausfQLNewMvrHCeY7pmhu8D5XhfoEbpvhsgnS0e675ihNjWdTv0MPbUwap5Vu3uGo9FIx2h9zbOOyLLOHdNQu36/72foq8IEap662DfDP0vw3eZUBgAA");
     static final Props.Model SPRING = Props.read(204, 1,
             "H4sIAAAAAAAC/4WaDWhcdRbF34cf6RSWgmURBEEWBJGWgtBiEVFYcNHgwiLI0gVFkIIgu7C7UJC0iTS2Nm5aTWtnTdJGxGIojRW61GCMCm4l3bXRGpp2MW1MTVPzYWw0aZrOvO6557w3H//3OnngMAzn9p57373/X2aewUf+uuB34W7/Nzei0LfX4El/nT+z4lb/33U5+8/LrbjVy+3ataulpeUfvDw/9L19Xh"
             + "DUe+/4P0mvWIuwSIuwyC+//PLUqVM/8fJ86RUb7ua/0Ou9Ezzh5mpubm7k9corryCKGunlM6BnN+rMmTPffPPN0tJSoVDwfK/LfzhsklIOvR3+w8F8zis7zHle7rXXXkNde/bsYV1y6G33PggWpC93wyItwiIHBweRbm5ujnVJH3eDbr1O74Owyc3V3t6+c+fOV199taOjA1HUSC+f8uxGXbhw4ezZs0Venh9t"

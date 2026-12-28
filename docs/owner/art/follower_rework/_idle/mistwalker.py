@@ -1,8 +1,9 @@
-"""Mistwalker Ranger: feet apart, the crossbow level in both hands, chin low under the wide hat. Something moves in the mist: only the head turns, slowly; the breath stops, then body and muzzle come round after the eyes. Nothing. They breathe out, turn back, and let the hat sink over the eyes for a while."""
+"""Mistwalker Ranger: side-on like a marksman, so that the crossbow points ahead: right fist on the grip, left hand under the fore-end; the head looks back over the left shoulder, chin low under the wide hat. Something moves in the mist: only the head turns, slowly; the breath stops, then body and muzzle come round after the eyes. Nothing. They breathe out, turn back, and let the hat sink over the eyes for a while."""
 import gzip, math, os, struct
 import numpy as np
 TICKS = 440
-LOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5, "src/main/resources/assets/anime_multiverse/follower_look/mistwalker.look.gz")
+LOOK = os.path.join(os.environ.get("FOLLOWER_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5, "src/main/resources/assets/anime_multiverse"), "follower_look/mistwalker.look.gz")
+SIDE, HEAD = -50, -43      # how far the body stands turned to its right, and the head back to its left (the same two numbers are in _archers/throwers.py, Crossbow.rest_)
 REST = np.degrees(struct.unpack(">6f", gzip.open(LOOK).read()[2:26])); RIGHT, LEFT = tuple(REST[:3]), tuple(REST[3:])      # the arms at rest, read from the baked look: bake this again whenever the look changes
 def ease(t, a, b):      # 0 before a, 1 after b, soft at both ends
     x = max(0., min(1., (t - a) / (b - a))); return x * x * x * (x * (6 * x - 15) + 10)
@@ -16,5 +17,5 @@ def idle(t):
     still = hold(t, 66, 100, 214, 240); b = wave(t, 6) * (1 - .85 * still); late = wave(t, 6, 8) * (1 - .85 * still)
     hear, follow = hold(t, 50, 96, 226, 290), hold(t, 104, 158, 232, 300); sigh = hold(t, 216, 232, 236, 268); rest = hold(t, 296, 340, 376, 426)
     up = 1.1 * late + 6 * follow - 3 * sigh - 4 * rest
-    return {"arm_r": both(up, RIGHT), "arm_l": both(up, LEFT), "head": (4 + .8 * b - 5 * hear + 5 * sigh + 9 * rest, 22 * hear - 13 * follow, 3 * hear), "body": (.6 * b + 1.2 * sigh + .8 * rest, 0, 0),
-            "leg_r": (-5, 4, 5), "leg_l": (5, -4, -5), "lift": -.004 - .004 * sigh, "turns": {"root": (0, -22 * follow, 0), "hat_cord": (4 * hold(t, 226, 246, 252, 290), 0, 0), "cloak": (2 * hold(t, 112, 150, 170, 214), 0, 0)}}
+    return {"arm_r": both(up, RIGHT), "arm_l": both(up, LEFT), "head": (4 + .8 * b - 5 * hear + 5 * sigh + 9 * rest, HEAD + 20 * hear - 13 * follow, 3 * hear), "body": (.6 * b + 1.2 * sigh + .8 * rest, 0, 0),
+            "leg_r": (4, 6, 11), "leg_l": (-6, -30, -12), "lift": -.004 - .004 * sigh, "turns": {"root": (0, SIDE - 9 * follow, 0), "hat_cord": (4 * hold(t, 226, 246, 252, 290), 0, 0), "cloak": (2 * hold(t, 112, 150, 170, 214), 0, 0)}}
