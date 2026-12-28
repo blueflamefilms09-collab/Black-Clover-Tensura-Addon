@@ -8,7 +8,7 @@ def build(s):
     B, L = s.box, s.limb; S = pair(B); A, Q = ("crow", "crow", "raven"), ("raven", "crow", "azure")
     f = lambda p, at, ln, w, a, m=A, **k: plume(s, p, at, ln, w, a, m, quill=False, bend=k.pop("bend", 0), **k)
     B("helm", (-4.6, -9, -4.6), (4.6, -7.2, 4.7), "crow"); B("helm", (-3.8, -10.2, -3.6), (3.8, -8.8, 4), "crow"); B("helm", (-4.6, -7.4, 4), (4.6, -.2, 4.9), "crow"); S("helm", (4, -7.4, -4), (4.8, .2, 4.6), "crow")
-    B("crest", (-2.7, -9.8, -6.4), (2.7, -7.6, -4), "jet"); B("crest", (-2, -9.6, -8.6), (2, -7.6, -6), "jet"); B("crest", (-1.3, -9, -10.6), (1.3, -7.2, -8.2), "steel"); B("crest", (-.8, -8.2, -11.8), (.8, -6.2, -10.2), "steel"); B("crest", (-2, -8.4, -8.4), (2, -8.1, -5), "aqua"); S("crest", (2.5, -9.4, -5.8), (3, -8.4, -4.7), "aqua")
+    B("crest", (-2.7, -9.8, -6.4), (2.7, -7.6, -4), "jet"); B("crest", (-2, -9.6, -8.6), (2, -7.6, -6), "jet"); B("crest", (-1.3, -9, -10.6), (1.3, -7.2, -8.2), "silver"); B("crest", (-.8, -8.2, -11.8), (.8, -6.2, -10.2), "silver"); B("crest", (-2, -8.4, -8.4), (2, -8.1, -5), "aqua"); S("crest", (2.5, -9.4, -5.8), (3, -8.4, -4.7), "aqua")
     for k in range(5): f("crest", ((k - 2) * 1.1, -9.6, -2.6 + abs(k - 2) * .6), 5.4 - abs(k - 2) * .7, 1.9, (k - 2) * 15, Q if k % 2 == 0 else A)
     for row in range(3):
         for k in range(5 - row % 2): x = (k - (4 - row % 2) / 2) * 2.1; f("helm", (x, -8 + row * 2.8, 4.9 + (2 - row) * .3 + (k % 2) * .25), 6.6, 2.7, 180 - x * 4, Q if (k + row) % 3 == 0 else A)

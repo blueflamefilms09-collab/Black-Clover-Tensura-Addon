@@ -6,7 +6,7 @@ from djinn_blocky_parts import *
 def build(s):
     B, L, P = s.box, s.limb, s.spire; S = pair(B)
     for k, (w, y, z) in enumerate(((5.1, -8, 5), (4.6, -9.4, 4.6), (3.6, -10.6, 3.8), (2.2, -11.4, 2.6))): B("helm", (-w, y - .2, -z - .2), (w, y + 1.5, z), "crab", trim="straw" if k == 0 else None)
-    B("helm", (-4.5, -7, 3.9), (4.5, .4, 4.9), "crab", trim="straw"); S("helm", (4, -7, -1.6), (4.8, -1, 4.2), "crab"); S("helm", (3.6, -3.4, -4.9), (5, .8, -1.4), "crab", (("z", 6),), trim="straw")
+    B("helm", (-4.5, -7, 3.9), (4.5, -2, 4.9), "crab", trim="straw"); S("helm", (4, -7, -1.6), (4.8, -1, 4.2), "crab"); S("helm", (3.6, -3.4, -4.9), (5, .8, -1.4), "crab", (("z", 6),), trim="straw")
     for k in range(5): a = math.radians(k * 72); P("crest", (math.sin(a) * .5, -8 - math.cos(a) * .5, -5.5), 2.6, 1.3, k * 72, ("straw", "sun"), bend=0, n=2)
     for x, y, z in ((-3, -9.8, 1), (3, -9.8, -1), (-1, -11.2, -1.4), (1.6, -11.2, 1.6)): B("helm", (x - .6, y - .7, z - .6), (x + .6, y + .4, z + .6), "straw")
     L("horn_l", [(2.4, -9.6, -3.4), (3.4, -12.4, -4.2), (3.2, -14.6, -4.6)], [1.1, .9], ["straw"]); B("horn_l", (2.1, -16.8, -5.8), (4.3, -14.4, -3.6), "ermine"); B("horn_l", (2.6, -16.3, -6.1), (3.8, -14.9, -5.6), "jet"); B("horn_l", (3.3, -16.1, -6.3), (3.7, -15.6, -6), "sun")
@@ -15,11 +15,14 @@ def build(s):
     for k in range(5): B("chest", (-4.6 + k * .22, .7 + k * 1.75, -3.2 + k * .12), (4.6 - k * .22, 2.2 + k * 1.75, 2.5), "sand" if k else "crab", trim="straw"); S("chest", (3.6 - k * .15, .6 + k * 1.75, -3 + k * .1), (5 - k * .2, 2.3 + k * 1.75, 2.4), "crab")
     stone(B, "chest", (0, 2.2, -3.8), 1.7, "sun", "straw"); S("chest", (.3, -1.4, -3.4), (4.9, .9, 3), "crab", (("z", 9),), (0, 0, 0), trim="straw")
     # ---- the shell on his back, in steps, with the star
-    for k, (r, z) in enumerate(((7, 2.6), (6.2, 3.7), (4.9, 4.7))):
-        for a in range(0, 90, 30): B("chest", (-r, 4 - r * .58, z), (r, 4 + r * .58, z + 1.2), "crab", (("z", a),), (0, 4, z)); B("chest", (-r * .58, 4 - r, z + .01), (r * .58, 4 + r, z + 1.18), "crab", (("z", a),), (0, 4, z))
-    for k in range(5): a = math.radians(k * 72); P("chest", (math.sin(a) * 1, 4 - math.cos(a) * 1, 6.1), 5.4, 2.6, k * 72, ("straw", "straw", "sun"), bend=0, n=3)
-    B("chest", (-1.3, 2.7, 5.6), (1.3, 5.3, 7), "sun", (("z", 45),))
-    for k in range(10): a = math.radians(k * 36 + 18); P("chest", (math.sin(a) * 6.8, 4 - math.cos(a) * 6.8, 3.2), 2.6, 1.6, k * 36 + 18, ("crab", "straw"), bend=0, n=2)
+    c = 5.6
+    for k, (r, z) in enumerate(((8.6, 3.6), (7.4, 4.9), (5.8, 6.1), (4, 7.2))):      # clean rows, each as wide as the circle is there
+        n = round(r / 1.2)
+        for i in range(n): y = -r + (i + .5) * 2 * r / n; w = math.sqrt(r * r - y * y); B("chest", (-w, c + y - r / n, z), (w, c + y + r / n, z + 1.4), "crab", trim="straw" if k == 0 and i in (0, n - 1) else None)
+    for k in range(5):                                                              # the star, as five broad arms lying on the steps
+        a = k * 72; B("chest", (-1.5, c - 4.4, 8.2), (1.5, c, 9.2), "straw", (("z", a),), (0, c, 8.6)); B("chest", (-1.1, c - 6.4, 7), (1.1, c - 4, 8.2), "straw", (("z", a),), (0, c, 8.6)); B("chest", (-.45, c - 6, 8), (.45, c - .4, 9.5), "sun", (("z", a),), (0, c, 8.6))
+    B("chest", (-1.5, c - 1.5, 8.4), (1.5, c + 1.5, 9.9), "sun", (("z", 45),))
+    for k in range(10): a = math.radians(k * 36 + 18); P("chest", (math.sin(a) * 8, c - math.cos(a) * 8, 4.3), 2.6, 1.8, k * 36 + 18, ("crab", "straw"), bend=0, n=2)
     # ---- hips: small legs, folded; a skirt of plates
     B("belt", (-4.6, 9.3, -2.6), (4.6, 11, 2.6), "crab", trim="straw"); stone(B, "belt", (0, 10.1, -3.1), 1.4, "sun", "straw")
     for k in range(3):
