@@ -24601,5 +24601,9 @@
   "gamerule.animeMultiverseUseFandanceDanceOfNineWinds": "Skill: Dance of Nine Winds",
   "gamerule.animeMultiverseUseRuneboundUnderline": "Skill: Underline",
   "gamerule.animeMultiverseUseRuneboundReadingGlass": "Skill: Reading Glass",
-  "gamerule.animeMultiverseUseRuneboundBookThatReadsBack": "Skill: The Book That Reads Back"
+  "gamerule.animeMultiverseUseRuneboundBookThatReadsBack": "Skill: The Book That Reads Back",
+  "advancement.anime_multiverse.dungeon.mega_new_faces.title": "New Faces Downstairs",
+  "advancement.anime_multiverse.dungeon.mega_new_faces.desc": "\"The goblins got shields. The wolves got masks. I got a new route.\" - an old dungeon explorer. Defeat one of the monsters that moved into floors 1 to 20.",
+  "advancement.anime_multiverse.dungeon.mega_hollow_knight.title": "Nobody Home",
+  "advancement.anime_multiverse.dungeon.mega_hollow_knight.desc": "\"I knocked on the helmet. Something in there knocked back.\" - a dungeon explorer. Defeat a Hollow Knight."
 }

@@ -2,6 +2,20 @@
 
 ## 7.72.0: new dungeon monsters, Keel's own moves, a new recipe for the Sage-Forge Hammer
 
+### Dungeon
+- **NEW:** six monsters with bodies, weapons and moves of their own on floors 1 to 20: Goblin Raider, Grave Guard, Swallower Slime (its last victims float inside it), Bonemask Wolf (the pack pounces together), Stair Cutpurse and Hollow Knight.
+- **REPLACED:** on floors 1 to 20 they come in place of six older look-alikes. The old ones still come from floor 21 on; `foundry.newMonsters = false` brings them back on the first floors too.
+- **NEW:** two advancements: "New Faces Downstairs" and "Nobody Home".
+- **ADMIN:** `/multiverse mega foundry spawn goblin_raider` (or `grave_guard`, `swallower_slime`, `bonemask_wolf`, `stair_cutpurse`, `hollow_knight`).
+
+### Creator of Avatars
+- **FIXED:** Barrage counts the strike of every avatar; before, only one of them hurt.
+- **FIXED:** finished avatar effects kept an old world in memory.
+
+### Gacha followers
+- **NEW:** Keel has moves of their own (4, 6 or 7 by rarity) instead of borrowed ones; `keelKit = false` brings the old ones back. Two advancements.
+- **NEW:** sounds for party casts and summons (`summonSounds`).
+
 ### Soul Forge
 - **REPLACED:** the recipe of the Sage-Forge Hammer: two Blocks of Hihi'Irokane in the top corners with a Genesis Seed between them; Devil Core: Nahamah (fire), a Calling Gem and Devil Core: Lilith (ice) in the middle row; an End Rod at the bottom. The old recipe is gone. The setting `forge.hammerCraftable` still turns crafting on and off.
 
