@@ -197,3 +197,6 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Cost, worst case:** going in 602 faces for the first two of a frame, 360 for the next four, 312 for the rest, 24 ticks; the first blow 441 / 368 / 354 for 18 ticks (planned 2,600 vertices). The edge 240 flat faces, only on the player's own client. One packet at the start as before and ONE NEW packet at the first hit (one per prowl, so at most one in 30 s a player); two or three block looks once each. No new server work a tick.
 - **Admin:** no new command: `/blackcat ready <player>` ends the wait, `/blackcat race <player> 2` gives the rank, a hit shows the great cat.
 - **Not done:** no sound of its own; two real players untested.
+
+## Predator Mark in its new look: PREVIEW only, not in the mod
+Film `docs/owner/fran_race/mark_film.mp4`, draft `tools/fran_race/mark_draft/PredatorMark.java`. A paw of black lightning is burnt into the foe, one piece for every hit that counts (the first hit gives none, as today): the pad, then four toes. The fifth piece makes it whole: gold, four claws, a cat's eye in the pad. It STAYS on the foe until the mark is lost (another foe, or `markSeconds`), then falls to ash; today's slashes last 0.9 s. The rules and numbers stay as they are. At most 662 faces for a moment at the fifth piece.
