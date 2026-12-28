@@ -30,22 +30,22 @@ public final class ShieldPreset {
     public static final Map<String, double[]> SHIELD = Map.of(
             "thirdperson_righthand", row(0, 90, 0, 10, 6, -4, 1.0),
             "thirdperson_lefthand", row(0, 90, 0, 10, 6, 12, 1.0),
-            "firstperson_righthand", row(0, 180, 5, -10, 2, 0, 1.25),
-            "firstperson_lefthand", row(0, 180, 5, 10, 0, 0, 1.25),
+            "firstperson_righthand", row(0, 180, 5, -10, 2, -10, 1.25),
+            "firstperson_lefthand", row(0, 180, 5, 10, 0, -10, 1.25),
             "gui", row(0, 0, 0, 0, 0, 0, 1.0),
-            "fixed", row(0, 180, 0, -2, 4, -5, 0.5),
-            "ground", row(0, 0, 0, 4, 4, 2, 0.25),
+            "fixed", row(0, 180, 0, -4.5, 4.5, -5, 0.55),
+            "ground", row(0, 0, 0, 2, 4, 2, 0.25),
             "head", row(0, 0, 0, 0, 0, 0, 1.0));
 
     /** minecraft:item/shield_blocking: the same, but the four hand contexts hold the shield up. */
     public static final Map<String, double[]> BLOCKING = Map.of(
-            "thirdperson_righthand", row(45, 135, 0, 3.51, 11, -2, 1.0),
-            "thirdperson_lefthand", row(45, 135, 0, 13.51, 3, 5, 1.0),
+            "thirdperson_righthand", row(45, 155, 0, -3.49, 11, -2, 1.0),
+            "thirdperson_lefthand", row(45, 155, 0, 11.51, 7, 2.5, 1.0),
             "firstperson_righthand", row(0, 180, -5, -15, 5, -11, 1.25),
             "firstperson_lefthand", row(0, 180, -5, 5, 5, -11, 1.25),
             "gui", row(0, 0, 0, 0, 0, 0, 1.0),
-            "fixed", row(0, 180, 0, -2, 4, -5, 0.5),
-            "ground", row(0, 0, 0, 4, 4, 2, 0.25),
+            "fixed", row(0, 180, 0, -4.5, 4.5, -5, 0.55),
+            "ground", row(0, 0, 0, 2, 4, 2, 0.25),
             "head", row(0, 0, 0, 0, 0, 0, 1.0));
 
     private static double[] row(double rx, double ry, double rz, double tx, double ty, double tz, double s) {

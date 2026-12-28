@@ -22,7 +22,7 @@ final class SquadAnnounce {
     /** "Squad: N: roles" for the players near the squad's mobs. */
     static void formed(ServerLevel level, Squad squad, V2 at) {
         if (!SquadConfig.get(SquadConfig.ANNOUNCE)) return;
-        tellNear(level, at, KEY_FORMED, squad.describe());
+        tellNear(level, at, KEY_FORMED, squad.describe().replace(" 1 ", " "));      // "5: tank, melee, ...": the number only where there are more
     }
 
     static void broken(ServerLevel level, Squad squad, Cause cause, V2 at) {

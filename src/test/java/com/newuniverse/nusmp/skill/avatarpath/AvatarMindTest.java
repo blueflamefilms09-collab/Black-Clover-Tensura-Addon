@@ -99,6 +99,34 @@ class AvatarMindTest {
     }
 
     @Test
+    void homesteadsAreOneCompactPlot() {
+        for (int s = AvatarHouse.HOMESTEAD; s < AvatarHouse.HOMESTEAD + AvatarHouse.STYLES; s++) {
+            var plan = AvatarHouse.plan(s);
+            String name = AvatarHouse.NAMES[s];
+            assertTrue(plan.size() <= AvatarHouse.MOST_HOMESTEAD, name + " " + plan.size());
+            java.util.Map<List<Integer>, AvatarHouse.Role> at = new java.util.HashMap<>();
+            for (var p : plan) {
+                assertTrue(Math.abs(p.x()) <= AvatarHouse.half(s) && p.z() >= -AvatarHouse.front(s) && p.z() <= AvatarHouse.depth(s) && p.y() >= 0, name + " reaches out of its plot: " + p);
+                if (p.role() != AvatarHouse.Role.CLEAR) assertNull(at.put(List.of(p.x(), p.y(), p.z()), p.role()), name + " two parts in one place " + p);
+            }
+            for (int x = -10; x <= 10; x++) for (int z = -7; z <= 10; z++) assertTrue(at.containsKey(List.of(x, 0, z)), name + " has a hole in the ground at " + x + " " + z);
+            var fields = AvatarHouse.fields(s);
+            var water = fields.stream().filter(p -> p.role() == AvatarHouse.Role.WATER).toList();
+            assertTrue(fields.size() - water.size() >= 55, name + " fields " + fields.size());
+            for (var p : fields) assertTrue(water.stream().anyMatch(w -> Math.abs(w.x() - p.x()) <= 4 && Math.abs(w.z() - p.z()) <= 4), name + " dry field " + p);
+            for (var p : fields) assertNull(at.get(List.of(p.x(), 1, p.z())), name + " something stands on the field " + p);
+            for (int z = -6; z < 0; z++) assertNull(at.get(List.of(0, 1, z)), name + " the way to the door is blocked at " + z);
+            assertEquals(AvatarHouse.Role.GATE, at.get(List.of(0, 1, -7)));
+            assertTrue(plan.stream().limit(AvatarHouse.core(s)).anyMatch(p -> p.role() == AvatarHouse.Role.BED), name + " cannot be lived in when its house stands");
+            for (int x = -9; x <= 9; x++) for (int z = -6; z <= 9; z++) if (Math.abs(x) == 9 || z == -6 || z == 9 || x <= -1 && z <= -1) {      // nothing to step on beside a fence, but under the roof of the store
+                var here = at.get(List.of(x, 1, z));
+                assertTrue(here == null || here == AvatarHouse.Role.RAIL || here == AvatarHouse.Role.GATE || here == AvatarHouse.Role.LAMP || here == AvatarHouse.Role.FENCE || at.get(List.of(x, 2, z)) != null || at.get(List.of(x, 3, z)) != null, name + " a step over the fence at " + x + " " + z + " " + here);
+            }
+            for (var p : plan) if (p.role() == AvatarHouse.Role.LAMP) assertNotNull(at.get(List.of(p.x(), p.y() - 1, p.z())), name + " a lamp in the air " + p);
+        }
+    }
+
+    @Test
     void artsFitTheFighter() {
         UUID id = new UUID(5, 9);
         assertEquals(3, AvatarArts.pick(id, "Knight", "Katana", 1).size());

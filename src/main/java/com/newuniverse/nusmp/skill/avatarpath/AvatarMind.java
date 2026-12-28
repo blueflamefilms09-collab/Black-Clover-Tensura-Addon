@@ -24,7 +24,7 @@ public final class AvatarMind {
     public enum Need { FOOD, REST, FUN, COMPANY }
 
     /** What a free avatar can set out to do. Saved by name, new ones at the end. */
-    public enum Goal { EAT, SLEEP, WOOD, MINE, BUILD, CRAFT, HUNT, FARM, FISH, COOK, ENCHANT, BREW, EXPLORE, NETHER, VISIT, STORE, FORAGE }
+    public enum Goal { EAT, SLEEP, WOOD, MINE, BUILD, CRAFT, HUNT, FARM, FISH, COOK, ENCHANT, BREW, EXPLORE, NETHER, VISIT, STORE, FORAGE, HERD }
 
     /** What it holds against its maker from its first day. */
     public enum Grudge {
@@ -51,6 +51,11 @@ public final class AvatarMind {
     public long home, portal, netherPortal, mine;
     public int homeTurn, homeStyle = -1, built, mineTurn, mineFloor, mineAt = -1;
     public String wall = "", frame = "";
+    /** What a homestead is made of: wood, walls, stone, roof ({@link AvatarBase}); null = not chosen yet. */
+    public String[] palette;
+    /** Its home is the base its maker asked for; {@code then} is the order it goes back to when that stands. */
+    public boolean wished;
+    public AvatarRecords.Order then = AvatarRecords.Order.FOLLOW;
     public boolean garden;
     public float xp;
     public final Map<Goal, Integer> done = new EnumMap<>(Goal.class);
@@ -199,7 +204,7 @@ public final class AvatarMind {
             case HUNT -> bold * 0.8 + (2 - gentle) * 0.4;
             case MINE -> busy * 0.5 + greedy * 0.5;
             case WOOD, BUILD, CRAFT, STORE -> busy;
-            case FARM, FORAGE -> gentle * 0.6 + busy * 0.4;
+            case FARM, FORAGE, HERD -> gentle * 0.6 + busy * 0.4;
             case FISH -> gentle * 0.5 + (2 - busy) * 0.4 + curious * 0.2;
             case COOK -> is(AvatarPersonality.GLUTTONOUS) ? 1.8 : 0.4 + gentle * 0.4;
             case ENCHANT, BREW -> curious * 0.8 + greedy * 0.3;
@@ -314,6 +319,9 @@ public final class AvatarMind {
         t.putInt("built", built);
         t.putString("wall", wall);
         t.putString("frame", frame);
+        if (palette != null) t.putString("palette", String.join("|", palette));
+        t.putBoolean("wished", wished);
+        t.putString("then", then.name());
         t.putBoolean("garden", garden);
         t.putFloat("xp", xp);
         CompoundTag d = new CompoundTag();
@@ -349,6 +357,10 @@ public final class AvatarMind {
         m.built = t.getInt("built");
         m.wall = t.getString("wall");
         m.frame = t.getString("frame");
+        String[] palette = t.getString("palette").split("\\|");
+        if (palette.length == 4 && Arrays.stream(palette).allMatch(p -> net.minecraft.resources.ResourceLocation.tryParse(p) != null)) m.palette = palette;
+        m.wished = t.getBoolean("wished");
+        m.then = AvatarRecords.Order.of(t.getString("then"));
         m.garden = t.getBoolean("garden");
         m.xp = t.getFloat("xp");
         CompoundTag d = t.getCompound("done");

@@ -95,15 +95,16 @@ public final class SystemOverlay {
         long gameTime = mc.level.getGameTime();
         float time = gameTime + partialTick;
         OverlayLayout.View view = view(g, scale, time);
-        int toastY = OverlayStyle.MARGIN + 2;
+        int toastY = OverlayStyle.MARGIN + 2, toastEnd = Integer.MAX_VALUE;
         if (showPanel) {
             OverlayLayout.Frame frame = lay.panel(panel(time, gameTime), view);
             GuiMove.reportDrawn(SystemClientConfig.GUI_MOVE_ID, frame.x() * (double) scale, frame.y() * (double) scale, frame.w(), frame.h(), scale, guiScale);     // GUI Move: where the window really is
             replay(g, font, frame.ops());
             toastY = OverlayMath.toastTop(frame.x(), frame.y(), frame.w(), frame.h(), view.h(), OverlayStyle.TOAST_COLUMN_W, OverlayStyle.MARGIN, 8);
+            if (frame.x() >= OverlayStyle.MARGIN + OverlayStyle.TOAST_COLUMN_W) toastEnd = frame.x() - 4;      // the window stands beside them
         }
         toastY = Math.max(toastY, Math.round(72 / scale));      // never over Tensura's bars, which are 67 pixels high at the top left
-        if (showToasts) replay(g, font, lay.toasts(toastViews(time), OverlayStyle.MARGIN, toastY));
+        if (showToasts) replay(g, font, lay.toasts(toastViews(time), OverlayStyle.MARGIN, toastY, toastEnd));
     }
 
     /**
