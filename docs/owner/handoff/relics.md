@@ -171,6 +171,10 @@
 - REDRAWN 2026-12-28 (owner: "the halberd ones need to actually have a halberd design", same for glaives; scythes "bent ... and twisted way too much"; hilts good): 196, 200, 201 on one real halberd head; 197, 202, 204 real glaive blades; 211 to 214 one smooth scythe arc. 198, 203, 205, 206, 207 unchanged (owner liked them).
 - Efreeti's Kusarigama has a separate-link chain with a hang rig (w.rig), add it to HANG when porting.
 
+### PREVIEW 2026-12-28 (owner: "start on the next weapons"), waiting for the owner's yes: 215 to 222, whips and chains
+- `tools/weaponkit/poles4.py` (python-built, not Blender); pictures `relics_hammers/whips_new.jpg`, `whips_in_hand.jpg`. At most 1500 quads. Not in the game.
+- To port: the chain / lash rigs (port_all RIG: vassal_chain, vassal_whip, starlight_whip, anheteps_sunscourge; its sunscourge now has three strands).
+
 ### ASKED 2026-12-28: abilities (owner)
 - "the abilities do need to be of high quality for the weapons on the par with ... the newer skill designs" and "remake their abilities to actually match either the anime ... manga ... webtoon ... or D&D weapon or whatever they're from."
 - State: relic abilities are mostly shared templates (Wave71Acts.execute / volley / brand ...) drawn with FxRelic rings and bursts. The bar is the baked follower effects (tools/followers/bake_fx.py, FollowerFx).
