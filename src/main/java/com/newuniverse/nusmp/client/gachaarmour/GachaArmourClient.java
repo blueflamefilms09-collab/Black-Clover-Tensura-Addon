@@ -34,6 +34,7 @@ public final class GachaArmourClient {
             @Override
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity wearer, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
                 if (!(stack.getItem() instanceof GachaArmourItems.GearItem g)) return original;
+                if (g.followerLook()) return com.newuniverse.nusmp.client.gacha.FollowerArmourModel.of(g.set().npc(), slot, wearer);
                 HumanoidModel<?> m = model(g.set().npc(), slot);
                 return m == null ? original : m;
             }

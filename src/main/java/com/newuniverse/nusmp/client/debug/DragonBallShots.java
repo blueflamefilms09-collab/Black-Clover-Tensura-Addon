@@ -102,6 +102,7 @@ final class DragonBallShots {
         if (on.contains("skills")) skills();
         if (on.contains("dragon")) dragon();
         if (on.contains("wish")) wish();
+        if (on.contains("evolve")) evolve();
     }
 
     // ---------------------------------------------------------------- Goku
@@ -284,14 +285,10 @@ final class DragonBallShots {
         }
     }
 
-    // ---------------------------------------------------------------- the branch wish, spoken in the chat to Super Shenron (CLIENTSHOT_DB=wish)
+    // ---------------------------------------------------------------- the branch wish, spoken in the chat to both dragons (CLIENTSHOT_DB=wish)
     private static void wish() {
         cmd(60, "gamemode creative @s", "clear @s", "tp @s " + X + " " + Y + " " + Z + " 0 0", "multiverse dragonballs unlock super", "saiyan tree set @s elite_saiyan");
-        run(60, mc -> ClientShot.onServer(mc, mc.player, sp -> {
-            for (int i = 1; i <= 7; i++) sp.getInventory().add(new ItemStack(DbItems.ball(BallSet.SUPER, i)));
-            var no = DbManager.trySummon(sp, BallSet.SUPER);
-            if (no != null) ClientShot.say("wish: no dragon: " + no.getString());
-        }));
+        summon(BallSet.SUPER);
         say("I wish to become a primal saiyan", "0_too_early_refused", "elite_saiyan");
         cmd(100, "saiyan tree set @s primal_king");
         cmd(20, "skilltest refill @s", "skilltest cooldowns @s", "saiyan form super_saiyan_4");
@@ -304,7 +301,84 @@ final class DragonBallShots {
         say("I want to be an ultra instinct saiyan", "6_ultra_instinct", "ultra_instinct_saiyan");
         say("Make me a primal king", "7_back_to_primal_king", "primal_king");
         run(5, mc -> keepChat = false);
-        cmd(20, "multiverse dragonballs end super");
+        cmd(60, "multiverse dragonballs end super");
+        // Earth's Shenron, in survival: three wishes, and two refusals that must not use one up
+        cmd(100, "clear @s", "gamemode survival @s", "multiverse dragonballs unlock earth");
+        for (int i = 1; i <= 10; i++) {          // the stale number came and went with the tick it fell on, so ask often
+            cmd(9 + i % 4, "saiyan tree set @s " + (i % 3 == 0 ? "ultra_ego_saiyan" : "primal_king"));
+            health("race set " + i);
+        }
+        cmd(40, "saiyan tree set @s primal_king");
+        summon(BallSet.EARTH);
+        say("I wish to become a primal king saiyan", "earth_1_same_refused", "primal_king");
+        say("I wish to become a divine saiyan", "earth_2_lower_tier_refused", "primal_king");
+        say("Make me an ultra ego", "earth_3_ultra_ego", "ultra_ego_saiyan");
+        say("Turn me into a beast saiyan", "earth_4_beast", "beast_saiyan");
+        say("Make me a primal king", "earth_5_back_to_primal_king", "primal_king");
+        run(5, mc -> keepChat = false);
+        cmd(20, "multiverse dragonballs end earth", "gamemode creative @s");
+    }
+
+    /** The server's health next to the one on the screen; they must agree. */
+    private static void health(String what) {
+        run(5, mc -> { float seen = mc.player.getHealth(); ClientShot.onServer(mc, mc.player, sp -> ClientShot.say("health " + (Math.abs(sp.getHealth() - seen) <= 1 + sp.getMaxHealth() * 0.02f ? "PASS " : "FAIL ") + what + ": server " + sp.getHealth() + " / " + sp.getMaxHealth() + ", screen " + seen)); });
+    }
+
+    // ---------------------------------------------------------------- the Saiyan Blood Vial and every evolution of the tree, asked as Tensura's menu asks (CLIENTSHOT_DB=evolve)
+    private static void evolve() {
+        cmd(40, "gamemode survival @s", "clear @s", "tp @s " + X + " " + Y + " " + Z + " 0 0");
+        human();
+        for (int i = 1; i <= 2; i++) {          // the second vial finds a Saiyan: refused and kept
+            int want = i - 1;
+            run(20, mc -> ClientShot.onServer(mc, mc.player, sp -> { sp.getInventory().clearContent(); sp.getInventory().setItem(sp.getInventory().selected, new ItemStack(com.newuniverse.nusmp.saiyan.SaiyanItems.BLOOD_VIAL.get())); }));
+            run(40, mc -> mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND));
+            run(5, mc -> ClientShot.onServer(mc, mc.player, sp -> { int left = sp.getMainHandItem().getCount(); ClientShot.say("vial " + (left == want ? "PASS " : "FAIL ") + "use " + (want + 1) + ": " + left + " left"); }));
+            wishShot("vial_" + i, "saiyan");
+        }
+        ask("elite_saiyan", false);
+        wishShot("evolve_too_early", "saiyan");
+        human();
+        for (String step : List.of("saiyan", "elite_saiyan", "super_saiyan_blood", "primal_saiyan", "primal_king")) evolveTo(step);
+        cmd(40, "saiyan tree set @s super_saiyan_blood");
+        for (String step : List.of("legendary_saiyan", "true_legendary")) evolveTo(step);
+        cmd(40, "saiyan tree set @s super_saiyan_blood");
+        for (String step : List.of("divine_saiyan", "ultra_instinct_saiyan")) evolveTo(step);
+        cmd(40, "saiyan tree set @s divine_saiyan");
+        evolveTo("ultra_ego_saiyan");
+        cmd(40, "saiyan tree set @s half_saiyan");
+        human();
+        for (String step : List.of("half_saiyan", "hidden_potential_saiyan", "beast_saiyan")) evolveTo(step);
+        cmd(20, "gamemode creative @s");
+    }
+
+    private static void human() {
+        run(40, mc -> ClientShot.onServer(mc, mc.player, sp -> io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(sp).setRace(net.minecraft.resources.ResourceLocation.parse("tensura:human"), false)));
+        health("human");
+    }
+
+    private static void evolveTo(String step) {
+        ask(step, true);
+        wishShot("evolve_" + step, step);
+    }
+
+    /** The request of the evolution screen's button; {@code ready} first fills the deeds, the EP and True Hero. */
+    private static void ask(String step, boolean ready) {
+        if (ready) {
+            run(20, mc -> ClientShot.onServer(mc, mc.player, sp -> {
+                io.github.manasmods.tensura.util.EnergyHelper.setBaseMaxEP(sp, 5_000_000);
+                io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(sp).setTrueHero(true);
+            }));
+            cmd(20, "saiyan tree fill @s");
+        }
+        run(50, mc -> io.github.manasmods.manascore.race.api.RaceAPI.raceEvolutionPacket(com.newuniverse.nusmp.saiyan.SaiyanRaces.id(step)));
+    }
+
+    private static void summon(BallSet set) {
+        run(60, mc -> ClientShot.onServer(mc, mc.player, sp -> {
+            for (int i = 1; i <= 7; i++) sp.getInventory().add(new ItemStack(DbItems.ball(set, i)));
+            var no = DbManager.trySummon(sp, set);
+            if (no != null) ClientShot.say("wish FAIL: no dragon: " + no.getString());
+        }));
     }
 
     /** The wish scene keeps the dragon's answers on the screen for its pictures. */
@@ -317,6 +391,7 @@ final class DragonBallShots {
 
     /** Logs PASS or FAIL (the race and exactly its own skills), then a picture of the chat and one of the back (the tail). */
     private static void wishShot(String name, String step) {
+        health(name);
         run(5, mc -> ClientShot.onServer(mc, mc.player, sp -> {
             var race = io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(sp).getRace();
             String now = race.isPresent() ? race.get().getRaceId().getPath() : "none";

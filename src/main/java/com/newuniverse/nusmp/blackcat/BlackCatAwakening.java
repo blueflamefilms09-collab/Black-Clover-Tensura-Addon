@@ -186,6 +186,7 @@ public final class BlackCatAwakening {
         BlackCatConfig c = BlackCatConfig.get();
         boolean blade = BlackCatBond.blade(p);
         double hit = blade ? c.thunderBladeHit : c.awakeningHit;
+        if (blade) BlackCatBond.moon(p, target);
         double r = Math.min(8, blade ? c.thunderBladeJump : c.awakeningJump);
         target.level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(r), t -> t != target && foe(p, t) && t.distanceToSqr(target) <= r * r)
                 .stream().sorted(Comparator.comparingDouble(t -> t.distanceToSqr(target))).limit(blade ? Math.min(8, c.thunderBladeTargets) : 1).forEach(t -> {
@@ -236,6 +237,7 @@ public final class BlackCatAwakening {
 
     /** Black arcs that follow the player (a power above 1.5 draws this shape black). */
     private static void arcs(ServerPlayer p) {
+        BlackCatBond.burn(p);
         if (BlackCatConfig.get().awakeningCustomLook) VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.BLACK_THUNDER_AURA, p, p.position(), VIOLET, 24, 1.0F);
         else VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.LIGHTNING_FIEND, p, p.position().add(0, 1, 0), VIOLET, 22, 1.6F);
     }

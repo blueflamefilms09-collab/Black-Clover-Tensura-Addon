@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/dragonbane_templar",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_dragonbane_templar"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_dragonbane_templar.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_dragonbane_templar.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_dragonbane_templar_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_dragonbane_templar_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_dragonbane_templar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_dragonbane_templar"
+          }
+        ]
+      }
+    },
+    "have_follower_dragonbane_templar_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_dragonbane_templar_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_dragonbane_templar_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_dragonbane_templar_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_dragonbane_templar_hood"
+    ],
+    [
+      "have_follower_dragonbane_templar"
+    ],
+    [
+      "have_follower_dragonbane_templar_leggings"
+    ],
+    [
+      "have_follower_dragonbane_templar_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

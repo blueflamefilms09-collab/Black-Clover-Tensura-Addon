@@ -1,6 +1,7 @@
 # made by tools/weaponkit/port_all.py
 place -0.35186 -0.32613 44.096 0.015462 0.873
 gripxyz -0.837 55.716 -0.835
+fpgrip -0.84 55.72 -35.98
 orient manual
 glow FFFFFF 0.12 0.45 1.0
 orbit 3 -0.837 155.397 -0.835 0 1 0 1.4 0 1

@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/cinder_sage",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_cinder_sage"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_cinder_sage.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_cinder_sage.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_cinder_sage_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_cinder_sage_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_cinder_sage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_cinder_sage"
+          }
+        ]
+      }
+    },
+    "have_follower_cinder_sage_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_cinder_sage_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_cinder_sage_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_cinder_sage_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_cinder_sage_hood"
+    ],
+    [
+      "have_follower_cinder_sage"
+    ],
+    [
+      "have_follower_cinder_sage_leggings"
+    ],
+    [
+      "have_follower_cinder_sage_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

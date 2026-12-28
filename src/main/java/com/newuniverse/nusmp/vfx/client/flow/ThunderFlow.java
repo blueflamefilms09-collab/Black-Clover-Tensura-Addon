@@ -305,13 +305,14 @@ public final class ThunderFlow {
     private static final float OWN_TURN = 2.45f, OWN_BOW = 0.45f, OWN_LOOK = (float) Math.PI - 0.42f, DARK = 0.52f, BITE_DARK = 0.30f;
     private static int frame, stages, auras, bites, steps, pounces, lands, strikes, dodges, prowls, marks, storms, shouts, chains;
 
-    public static boolean takes(VfxShape s) { return (s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_AURA || s == VfxShape.BLACK_THUNDER_FANG || s == VfxShape.BLACK_THUNDER_STEP || s == VfxShape.BLACK_THUNDER_ARC || s == VfxShape.CAT_SOVEREIGN_DOMAIN || s == VfxShape.CAT_SOVEREIGN_STRIKE || s == VfxShape.CAT_REFLEX || s == VfxShape.CAT_SHADOW_PROWL || s == VfxShape.CAT_PREDATOR_MARK || s == VfxShape.CAT_STORM_CHARGE || s == VfxShape.CAT_CELESTIAL_ROAR) && SolidSpells.flowing(); }
-    public static void clear() { STAGES.clear(); WORN.clear(); BITES.clear(); STEPS.clear(); LANDS.clear(); STRIKES.clear(); DODGES.clear(); PROWLS.clear(); AMBUSHES.clear(); MARKS.clear(); TAILS.clear(); LASHES.clear(); SHOUTS.clear(); CHAINS.clear(); hiddenTill = 0; veil = 0; }
-    public static int planCost(VfxInstance inst, double distance) { return inst.shape == VfxShape.CAT_CELESTIAL_ROAR && inst.payload.power() < 0 ? distance > 32 ? 400 : inst.age() < 30 ? 780 : 600 : inst.shape == VfxShape.BLACK_THUNDER_ARC ? distance > 32 ? 900 : 1800 : inst.shape == VfxShape.CAT_SOVEREIGN_STRIKE ? distance > 32 ? 1400 : 2700 : inst.shape == VfxShape.CAT_REFLEX ? 1000 : inst.shape == VfxShape.CAT_SHADOW_PROWL ? 2600 : inst.shape == VfxShape.CAT_PREDATOR_MARK ? inst.age() < 12 ? 2800 : 2000 : inst.shape == VfxShape.CAT_STORM_CHARGE ? (int) (inst.payload.power() < 0 ? 1200 - 440 * inst.payload.power() : 500 + 320 * inst.payload.power()) : inst.shape == VfxShape.BLACK_THUNDER_FANG && inst.age() > ThunderFang.GONE ? 400 : inst.shape != VfxShape.BLACK_THUNDER_AURA ? FlowDraw.planCost(distance) : distance > 48 ? 700 : 2400; }
+    public static boolean takes(VfxShape s) { return (s == VfxShape.BLACK_THUNDER_BURST || s == VfxShape.BLACK_THUNDER_AURA || s == VfxShape.BLACK_THUNDER_FANG || s == VfxShape.BLACK_THUNDER_STEP || s == VfxShape.BLACK_THUNDER_ARC || s == VfxShape.CAT_SOVEREIGN_DOMAIN || s == VfxShape.CAT_SOVEREIGN_STRIKE || s == VfxShape.CAT_REFLEX || s == VfxShape.CAT_SHADOW_PROWL || s == VfxShape.CAT_PREDATOR_MARK || s == VfxShape.CAT_STORM_CHARGE || s == VfxShape.CAT_CELESTIAL_ROAR || s == VfxShape.CAT_SWORD_BOND) && SolidSpells.flowing(); }
+    public static void clear() { STAGES.clear(); WORN.clear(); BITES.clear(); STEPS.clear(); LANDS.clear(); STRIKES.clear(); DODGES.clear(); PROWLS.clear(); AMBUSHES.clear(); MARKS.clear(); TAILS.clear(); LASHES.clear(); SHOUTS.clear(); CHAINS.clear(); BondFlow.clear(); hiddenTill = 0; veil = 0; }
+    public static int planCost(VfxInstance inst, double distance) { return inst.shape == VfxShape.CAT_SWORD_BOND ? BondFlow.planCost(inst, distance) : inst.shape == VfxShape.CAT_CELESTIAL_ROAR && inst.payload.power() < 0 ? distance > 32 ? 400 : inst.age() < 30 ? 780 : 600 : inst.shape == VfxShape.BLACK_THUNDER_ARC ? distance > 32 ? 900 : 1800 : inst.shape == VfxShape.CAT_SOVEREIGN_STRIKE ? distance > 32 ? 1400 : 2700 : inst.shape == VfxShape.CAT_REFLEX ? 1000 : inst.shape == VfxShape.CAT_SHADOW_PROWL ? 2600 : inst.shape == VfxShape.CAT_PREDATOR_MARK ? inst.age() < 12 ? 2800 : 2000 : inst.shape == VfxShape.CAT_STORM_CHARGE ? (int) (inst.payload.power() < 0 ? 1200 - 440 * inst.payload.power() : 500 + 320 * inst.payload.power()) : inst.shape == VfxShape.BLACK_THUNDER_FANG && inst.age() > ThunderFang.GONE ? 400 : inst.shape != VfxShape.BLACK_THUNDER_AURA ? FlowDraw.planCost(distance) : distance > 48 ? 700 : 2400; }
 
     public static void spawn(VfxInstance inst) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null || !takes(inst.shape)) return;
+        if (inst.shape == VfxShape.CAT_SWORD_BOND) { BondFlow.spawn(inst); return; }
         if (inst.shape == VfxShape.BLACK_THUNDER_ARC) {                                             // a pounce keeps nothing: several run at once, and one of them is heard; the one of the Storm Charge (1.6) has the lash
             Vec3 to = inst.payload.to();
             if (inst.payload.power() < 1.5f && heard != level.getGameTime() && to.distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()) < 256) { heard = level.getGameTime(); sound(level, to, "pounce", 0.8f, 1); }
@@ -409,7 +410,7 @@ public final class ThunderFlow {
     }
 
     private static long heard;
-    private static void sound(ClientLevel level, Vec3 at, String name, float volume, float pitch) { level.playLocalSound(at.x, at.y + 1, at.z, com.newuniverse.nusmp.sound.NUSounds.BLACK_CAT.get(name).value(), SoundSource.PLAYERS, volume, pitch, false); }
+    static void sound(ClientLevel level, Vec3 at, String name, float volume, float pitch) { level.playLocalSound(at.x, at.y + 1, at.z, com.newuniverse.nusmp.sound.NUSounds.BLACK_CAT.get(name).value(), SoundSource.PLAYERS, volume, pitch, false); }
 
     /** Four short looks round the place, once for each awakening: the ground under it, the ceiling (a low one makes all of it smaller) and the wall ahead. */
     private static Stage stage(ClientLevel level, VfxInstance inst) {
@@ -439,6 +440,7 @@ public final class ThunderFlow {
         if (inst.shape == VfxShape.CAT_STORM_CHARGE) { if (inst.payload.power() < 0) lash(inst, ctx, buf); else tails(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.CAT_CELESTIAL_ROAR) { if (inst.payload.power() < 0) chain(inst, ctx, buf); else shout(inst, ctx, buf); return true; }
         if (inst.shape == VfxShape.CAT_PREDATOR_MARK) { mark(inst, ctx, buf); return true; }
+        if (inst.shape == VfxShape.CAT_SWORD_BOND) { BondFlow.render(inst, ctx, buf); return true; }
         int id = inst.payload.followEntity();
         Stage s = STAGES.get(id);
         boolean own = FollowerFxLayer.ownEyes(inst);
@@ -754,7 +756,10 @@ public final class ThunderFlow {
         Step s = STEPS.isEmpty() ? null : STEPS.get(e.getId());
         return s != null && SolidSpells.flowing() && s.inst.ageTicks(partial) < ThunderStep.LAND - 0.3f;
     }
-    private static float far(double d) { return d < 32 ? 1f : d < 56 ? 0.5f : 0.25f; }
+    static boolean eyes(int id) { return Bite.eyes(id); }
+    /** The tiger of the awakening has not come down yet: what the cat wears waits for it. */
+    static boolean storming(int id, float partial) { Stage s = STAGES.get(id); return s != null && !s.inst.done() && s.inst.ageTicks(partial) < ThunderAwakening.AURA; }
+    static float far(double d) { return d < 32 ? 1f : d < 56 ? 0.5f : 0.25f; }
 
     /** One a second is sent; the clock of the world joins them without a jump, and only the newest is drawn. */
     private static void aura(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf, Worn w, Stage s, boolean own) {

@@ -35,6 +35,8 @@ public final class GachaCommand {
                 .then(Commands.literal("density").then(Commands.argument("value", IntegerArgumentType.integer(0, 6)).executes(GachaCommand::density)))
                 .then(Commands.literal("card").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("card", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(GachaCards.ALL.stream().map(GachaCards.Card::id), b)).executes(GachaCommand::card))))
+                .then(Commands.literal("trust").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("card", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(GachaCards.ALL.stream().map(GachaCards.Card::id), b)).then(Commands.argument("trust", IntegerArgumentType.integer(0, FollowerTrustRules.MAX)).executes(GachaCommand::trust)))))
                 .then(Commands.literal("show").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("rarity", IntegerArgumentType.integer(0, 8)).executes(GachaCommand::show))))
                 .then(Commands.literal("health").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("percent", IntegerArgumentType.integer(1, 100)).executes(GachaCommand::health))))
                 .then(Commands.literal("effect").then(Commands.argument("move", StringArgumentType.word())
@@ -47,6 +49,18 @@ public final class GachaCommand {
         GachaState s = GachaService.adminState(p);
         int today = GachaRules.dayOf(System.currentTimeMillis());
         c.getSource().sendSuccess(() -> Component.literal(p.getName().getString() + ": rolls today " + s.rollsToday(today) + ", Fate Shards " + s.shards() + ", pity UR " + s.pityUr() + " / SUR " + s.pitySur() + ", cards " + s.owned()), false);
+        return 1;
+    }
+
+    /** Sets how much a follower trusts a player and hands over the skills and armour that go with it (each still only once). */
+    private static int trust(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = EntityArgument.getPlayer(c, "player");
+        String card = StringArgumentType.getString(c, "card");
+        int trust = IntegerArgumentType.getInteger(c, "trust");
+        if (GachaCards.index(card) < 0) { c.getSource().sendFailure(Component.literal("No such card.")); return 0; }
+        GachaService.adminState(p).setTrust(card, trust);
+        FollowerTrust.settle(p, card);
+        c.getSource().sendSuccess(() -> Component.literal(card + " now trusts " + p.getName().getString() + " as " + FollowerTrustRules.NAMES[FollowerTrustRules.level(trust)] + " (" + trust + ")."), true);
         return 1;
     }
 

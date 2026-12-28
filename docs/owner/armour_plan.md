@@ -33,3 +33,64 @@ How: the worn model comes from the follower's or outfit's own model file, so it 
 | Storm sorcerer | 20 % more lightning damage |
 | Star sorcerer | 20 % more magic damage at night |
 | Hex sorcerer | who you hit does 10 % less damage for 4 s |
+
+## The 46 follower armours (owner: "Do both", 2026-12-28; built for 7.82.0)
+- Pictures: `docs/previews/armour/followers_sr|ssr|sssr|ur|sur.jpg` (the follower, the armour on a plain player, its back). Drawn by `tools/armour/followers/final.py` from the followers' own files, not from the game. Hair, beards, eyes, ears, bare skin and hand weapons stay off; capes, wings, crowns, floating pieces stay on. Five are whole-head helmets (Fenrir, Winterfang, Primordial Dragon, Clockwork Golem, Obsidian Juggernaut); eleven followers without headgear get a thin circlet (`picks.py`).
+- In the game: the same drawing code and files the followers use, one slot at a time, so the capes and wings move. It shares the followers' limits for how many are drawn whole.
+- The 7 sets that exist keep their items, recipes and boss drops and get the new look; the old look stays behind a setting.
+- How to earn a set: the follower gives it, piece by piece, with trust: boots at Acquaintance (3), leggings at Friend (10), helmet at Close (25), chest piece at Bonded (60). Each piece once per player.
+- Bonuses: the kinds and numbers the class armours use, small with 2 pieces, full with 4. UR and SUR have two.
+- Protection (helmet to boots, toughness): SR and SSR as the class armours (cloth 2 6 5 2, middle 2 7 5 3, plate 3 8 6 3; 1, plate 2); SSSR and UR cloth 3 7 5 2 (2), SSSR middle 3 7 6 3 (2), SSSR plate 3 8 6 3 (2.5), UR middle 3 8 6 3 (2.5), UR plate 3 8 7 3 (3); SUR 3 7 6 3 (2.5), 3 8 6 3 (3), 4 8 7 3 (3.5, as the Bastion Plate). The seven older sets keep their numbers.
+- Files: `gachaarmour/FollowerArmourRules` (table), `client/gacha/FollowerArmourModel`, `vfx/client/follower/FollowerWornData`; `tools/armour/followers/bake.py` writes `follower_worn/<card>.worn.gz`, the cloth pictures, icons, models, tags, texts and advancements. **Run it again after a follower's look is baked again** (`FollowerArmourTest` says so).
+- The followers themselves are untouched: those without a set of their own keep the vanilla armour of their rank.
+- Cost: no packets, no ticks of its own (the bonuses are looked up as before). Drawing: at most two draw calls more a piece; a wearer counts as one follower for the shared limits of 8 whole and 16 simpler a frame, beyond 48 blocks the largest faces only. Whole: at most 1,010 of the look's faces and 70 of cloth. 376 KB of files.
+- Admins: `/classarmour give <player> <set|all|followers>`, `/gacha trust <player> <card> <0-99>`. Setting `followers.newArmour` (client).
+
+| Rank | Set of | All four pieces |
+|---|---|---|
+| SR | Hearthguard Squire | 20 % less damage from the front |
+| SR | Thornbow Scout | 25 % more arrow damage, 60 % less fall damage |
+| SR | Dusk Acolyte | 30 % more healing, 25 % less damage from undead |
+| SR | Ironvine Duelist | who hits you is poisoned for 3 s |
+| SR | Sparkwright Apprentice | 25 % faster digging, gear mends itself |
+| SR | Mistwalker Ranger | 15 % faster, sees in the dark |
+| SR | Moonblade Dancer | 20 % faster attacks |
+| SR | Stonehide Brute | 6 more armour, 30 % less knockback |
+| SSR | Aurora Maid | a song: Speed and Strength for the team within 8 blocks |
+| SSR | Cinder Sage | 1 % magicule back a second |
+| SSR | Gale Lancer | 40 % higher jumps, 12 % chance to dodge |
+| SSR | Emberwing Knight | 20 % more fire damage, no burning |
+| SSR | Frostweaver | 20 % less magic damage taken |
+| SSR | Sunpetal Cleric | 30 % more healing, 25 % less damage from undead |
+| SSR | Ravenshot | critical hits do 25 % more |
+| SSR | Granite Warden | 6 more armour, 30 % less knockback |
+| SSR | Tempest Dancer | every third hit in a row does 50 % more |
+| SSR | Runebound Scholar | skills cost 10 % less magicule |
+| SSSR | Void Fletcher | 25 % more arrow damage, 60 % less fall damage |
+| SSSR | War-Doll Seraph | 15 % less damage taken, 1 % health back every 3 s |
+| SSSR | Clockwork Golem | 25 % faster digging, gear mends itself |
+| SSSR | Abyss Harpooner | 25 % chance of one more plain drop, quieter sneaking |
+| SSSR | Stormcaller Regent | 20 % more lightning damage |
+| SSSR | Phoenix Vestal | 20 % more fire damage, no burning |
+| SSSR | Obsidian Juggernaut | 20 % of the damage goes back, attacker weakened 4 s |
+| SSSR | Shadow Ronin | first hit after 5 quiet seconds does 40 % more |
+| SSSR | Starforge Artificer | 20 % more XP from kills |
+| UR | Dawnbreaker Knight | 15 % less damage taken, 1 % health back every 3 s; 20 % less damage from the front |
+| UR | Archmage of Embers | 20 % more fire damage, no burning; 20 % stronger magic |
+| UR | Winterfang | 15 % faster, sees in the dark; who you hit does 10 % less damage for 4 s |
+| UR | Dragonbane Templar | 6 more armour, 30 % less knockback; 20 % less magic damage taken |
+| UR | Tempest Archon | 20 % more lightning damage; 1 % magicule back a second |
+| UR | Verdant Oracle | 3 % health back every 3 s on grass, moss, leaves; 30 % more healing, 25 % less damage from undead |
+| UR | Nightfall Huntress | 30 % more damage from behind; 25 % more arrow damage, 60 % less fall damage |
+| UR | Titan of Ash | 6 more armour, 30 % less knockback; up to 40 % more damage at low health |
+| UR | Celestial Lancer | every third hit in a row does 50 % more; 40 % higher jumps, 12 % chance to dodge |
+| SUR | Crimson Sovereign | 20 % faster attacks; a kill gives back 15 % health, 5 % magicule |
+| SUR | Eclipse Queen | 20 % more magic damage at night; who you hit does 10 % less damage for 4 s |
+| SUR | Fenrir | up to 40 % more damage at low health; critical hits do 25 % more |
+| SUR | Grace of the First Dawn | 30 % more healing, 25 % less damage from undead; 15 % less damage taken, 1 % health back every 3 s |
+| SUR | Heavenpiercer | 25 % more arrow damage, 60 % less fall damage; first hit after 5 quiet seconds does 40 % more |
+| SUR | Sovereign of Hollow Stars | 20 % more magic damage at night; 1 % magicule back a second |
+| SUR | The Last Bulwark | 20 % less damage from the front; 6 more armour, 30 % less knockback |
+| SUR | Primordial Dragon | 20 % stronger magic; 20 % less magic damage taken |
+| SUR | Veil-Dancer Empress | 40 % higher jumps, 12 % chance to dodge; 30 % more damage from behind |
+| SUR | World-Tree Guardian | 3 % health back every 3 s on grass, moss, leaves; 6 more armour, 30 % less knockback |

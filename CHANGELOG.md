@@ -1,5 +1,39 @@
 # Changelog
 
+## 7.82.0: the armours of 46 followers, sounds for the sword bond, a smaller jar
+
+### Follower armours
+- **NEW:** 39 armour sets, each the exact clothes of a Gacha follower, capes and wings moving as they do on the follower. A follower gives you its armour as it trusts you more: boots at Acquaintance, leggings at Friend, helmet at Close, chest piece at Bonded, each once. One set bonus for SR to SSSR, two for UR and SUR: the smaller version with two pieces, all of it with four.
+- **REPLACED (look and icons only):** Cinder Regalia, Frost Hunter, Starweaver Vestments, Bastion Plate, Crimson King, Imperial Veil and Fenrir Bindings look like what their followers wear now and have set bonuses too; their followers give them as well. Setting `followers.newArmour` off = the look of before. Recipes, boss drops and protection stay.
+- **NEW:** 39 advancements ("Dressed: ..."), engravings for every set.
+- Admins: `/classarmour give <player> <set|all|followers>`, `/gacha trust <player> <card> <0-99>`.
+
+### Smaller jar
+- **MOVED:** the upgraded looks of 29 remade weapons that nothing draws any more went to the Classic Looks add-on (`vassalForms.classicKatanas` shows them when the add-on is there, as before).
+
+### Black Cat
+- **NEW:** the sword bond has its own sounds: nine sound events with subtitles (11 files), one for every picture of the bond. Made by us from nothing. With `visual.flowingMagic` off the bond stays silent, as before.
+
+## 7.81.0: seventeen custom Djinns, the sword bond, staffs in your own view
+
+### Djinns
+- **NEW:** the 17 custom Djinns have armours built of blocks, weapons made in Blender, a fist that closes round the grip in your own view, and a summoning move each for Half and Full Equip.
+- **REPLACED (these 17, light form):** the shared flare and ring on equipping and the sparks over the chest. The older armours (`djinnBlockyArmour`) and weapons (Classic Looks) stay.
+- **FIXED (all 36):** the skin's outer layer no longer shows through a Full Equip.
+
+### Black Cat
+- **NEW:** the sword bond can be seen: light and lightning climb the blade when the sword is taken, a double of light waits for the next blow (Twin Cast), the sword's plates close round her (Sword Armour), thunder and a black moon follow the awakened blade. `visual.flowingMagic` off draws nothing, as before. No rule or number changed.
+- Admins: `/blackcat bond <player> take|twin|cross|armour|blow|moon|blade` shows one picture.
+
+### Relics
+- **CHANGED:** staffs are held further in, so their heads stay on screen in your own view.
+- **REPLACED:** the icon of the Staff of the Magi.
+
+### Dragon Ball
+- **FIXED:** after a Saiyan race change the screen shows the right health (it could stay at 26 while the server had 1,326; no health was lost).
+- **FIXED:** `/saiyan tree set` cleans up the old branch's skills and form, as the wish does. Moving a player to a lower step also takes the higher step's Saiyan skills.
+- **FIXED:** the chat line "the Dragon Balls rise".
+
 ## 7.80.0: thirty outfit armours, a face for every dungeon theme, five painter spells
 
 ### Armour

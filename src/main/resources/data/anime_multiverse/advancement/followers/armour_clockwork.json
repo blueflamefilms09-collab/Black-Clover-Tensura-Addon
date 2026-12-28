@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/clockwork",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_clockwork"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_clockwork.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_clockwork.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_clockwork_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_clockwork_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_clockwork": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_clockwork"
+          }
+        ]
+      }
+    },
+    "have_follower_clockwork_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_clockwork_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_clockwork_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_clockwork_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_clockwork_hood"
+    ],
+    [
+      "have_follower_clockwork"
+    ],
+    [
+      "have_follower_clockwork_leggings"
+    ],
+    [
+      "have_follower_clockwork_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/abyss_harpooner",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_abyss_harpooner"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_abyss_harpooner.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_abyss_harpooner.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_abyss_harpooner_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_abyss_harpooner_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_abyss_harpooner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_abyss_harpooner"
+          }
+        ]
+      }
+    },
+    "have_follower_abyss_harpooner_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_abyss_harpooner_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_abyss_harpooner_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_abyss_harpooner_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_abyss_harpooner_hood"
+    ],
+    [
+      "have_follower_abyss_harpooner"
+    ],
+    [
+      "have_follower_abyss_harpooner_leggings"
+    ],
+    [
+      "have_follower_abyss_harpooner_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -408,7 +408,7 @@ public final class DjinnEngine {
             case DjinnPhaseRules.HALF -> {
                 s.setPhase(DjinnPhaseRules.HALF);
                 s.setSpan(now, s.lent() ? now + DjinnPhaseRules.HOUSEHOLD_HALF_TICKS : 0);
-                if (!DjinnLook.actsItself(d, DarkDjinn.active(s))) DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
+                if (!DjinnLook.ownEntrance(d, DarkDjinn.active(s))) DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
                 if (!actSound(p, s, d, "half")) l.playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1.2f, 1.4f);
                 p.displayClientMessage(Component.literal("Djinn Weapon: " + d.displayName() + "'s " + d.affinity().label.toLowerCase() + " is in your blows. " + d.trait().blurb()).withColor(d.color()), true);
                 if (!s.lent()) com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponService.apply(p);                                                       // the real temporary weapon (relics.djinn.weapon): the displaced item is kept safe (a household member's Half has no weapon, only the element in the blows)
@@ -420,7 +420,7 @@ public final class DjinnEngine {
                 applyMaso(p, s, d);
                 ensureFlight(p, s);
                 com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponService.apply(p);                                                       // the Half Equip's weapon stays: the Full Equip opens its second act
-                if (!DjinnLook.actsItself(d, DarkDjinn.active(s))) {
+                if (!DjinnLook.ownEntrance(d, DarkDjinn.active(s))) {
                     DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
                     DjinnFx.ring(l, p.position(), 3.5, d.glow(), 48, 0.2);
                     DjinnFx.magiEquip(p, d);
@@ -742,9 +742,11 @@ public final class DjinnEngine {
         if (d == null || DjinnLook.actsItself(d, DarkDjinn.active(s))) return;                                                   // its armour carries its own solid element; flat motes would cover it
         ServerLevel l = p.serverLevel();
         boolean full = s.phase() >= DjinnPhaseRules.FULL;
-        Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.8)).add(0, -0.5, 0);
-        DjinnFx.tinted(l, d.glow(), hand.x, hand.y, hand.z, 2, 0.1, 0.1, 0.1, 0.0);
-        DjinnFx.themed(l, d.affinity(), hand.x, hand.y, hand.z, 1, 0.12, 0.12, 0.12, 0.01);
+        if (!DjinnLook.ownEntrance(d, DarkDjinn.active(s))) {                                              // these motes pile up on the chest, over the plates and the weapon
+            Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.8)).add(0, -0.5, 0);
+            DjinnFx.tinted(l, d.glow(), hand.x, hand.y, hand.z, 2, 0.1, 0.1, 0.1, 0.0);
+            DjinnFx.themed(l, d.affinity(), hand.x, hand.y, hand.z, 1, 0.12, 0.12, 0.12, 0.01);
+        }
         if (full) {
             DjinnFx.themed(l, d.affinity(), p.getX(), p.getY() + 1.0, p.getZ(), 3, 0.4, 0.7, 0.4, 0.02);
             DjinnFx.tinted(l, d.color(), p.getX(), p.getY() + 0.2, p.getZ(), 2, 0.3, 0.1, 0.3, 0.0);

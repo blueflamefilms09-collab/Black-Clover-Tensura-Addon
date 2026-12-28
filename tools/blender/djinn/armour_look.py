@@ -13,7 +13,7 @@ body, glow = s.material("b", img(f"_{tag}_armor.png")), s.material("g", img(f"_{
 skin = s.material("skin", rgb=(.42, .23, .14)); hair = s.material("hair", rgb=(.05, .1, .32) if did == "baal" else (.07, .045, .035)); cloth = s.material("cloth", rgb=(.06, .06, .085)); eye = s.material("eye", rgb=(.85, .9, 1)); pupil = s.material("pupil", rgb=(.02, .12, .4))
 
 
-REST = {"valefor": 4, "vepar": 4, "crocell": 0, "furfur": 4, "paimon": 3, "vassago": 6, "agares": 6, "barbatos": 5, "gusion": 0, "belial": 3, "dantalion": 0, "glasya_labolas": 5, "alloces": 4}                      # links of the tail (DjinnLook.Style)
+REST = {"valefor": 4, "vepar": 4, "crocell": 0, "furfur": 4, "paimon": 3, "vassago": 6, "agares": 6, "barbatos": 5, "gusion": 0, "belial": 3, "dantalion": 0, "glasya_labolas": 5, "alloces": 4, "marchosias": 4, "sitri": 0, "bifron": 5, "bael": 0, "shax": 2, "buer": 0, "andrealphus": 5, "kimaris": 6, "amdusias": 3, "decarabia": 3, "seere": 4, "andromalius": 5, "haagenti": 4, "furcas": 0, "balam": 5, "camio": 3, "murmur": 3}                      # links of the tail (DjinnLook.Style)
 
 
 def box(b, mat):

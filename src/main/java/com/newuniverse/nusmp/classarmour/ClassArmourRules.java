@@ -72,6 +72,9 @@ public final class ClassArmourRules {
             new Set("outfit_cleric", MEDIUM, 1, 0, 25, 28, Bonus.CLERIC), new Set("outfit_monk", MEDIUM, 1, 0, 15, 28, Bonus.MONK), new Set("outfit_bard", LIGHT, 1, 0, 20, 25, Bonus.BARD),
             new Set("outfit_necromancer", LIGHT, 1, 0, 25, 25, Bonus.NECROMANCER), new Set("outfit_warlock", MEDIUM, 1, 0, 20, 28, Bonus.WARLOCK), new Set("outfit_artificer", MEDIUM, 1, 0, 10, 28, Bonus.ARTIFICER));
 
+    /** The oldest set with a bonus; its words ({@code tooltip.anime_multiverse.class_armour.<id>}) are the bonus's. */
+    public static Set first(Bonus b) { return SETS.stream().filter(s -> s.bonus() == b).findFirst().orElseThrow(); }
+
     /** How much of the bonus so many pieces give: nothing under two, the smaller version up to three, all of it with four. */
     public static double share(int pieces, double small) { return pieces >= 4 ? 1 : pieces >= 2 ? small : 0; }
 

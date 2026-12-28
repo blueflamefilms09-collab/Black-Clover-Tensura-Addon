@@ -114,8 +114,19 @@ final class SaiyanRaceLink {
         return saiyan(race) && SaiyanTree.forms(race.getPath()).contains("super_saiyan_god");
     }
 
+    /** Once the change is done: the new max health, then the health. ManasCore takes the old race's health off on the client first, and the screen would stay at that cut number. */
+    private static void showHealth(ServerPlayer p) {
+        if (p.connection == null || p.getServer() == null) return;
+        p.getServer().tell(new net.minecraft.server.TickTask(p.getServer().getTickCount(), () -> {
+            if (p.hasDisconnected()) return;
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket(p.getId(), p.getAttributes().getSyncableAttributes()));
+            p.resetSentInfo();          // vanilla sends the health again on its next tick
+        }));
+    }
+
     /** ManasCore's {@code RaceEvents.SET_RACE}: fired BEFORE the race changes ({@code old} may be null). Never cancels. */
     static EventResult onSetRace(ManasRaceInstance old, LivingEntity entity, ManasRaceInstance now, boolean evolution, Changeable<Boolean> teleport, Changeable<MutableComponent> message) {
+        if (entity instanceof ServerPlayer p && enabled() && (old != null && saiyan(old.getRaceId()) || now != null && saiyan(now.getRaceId()))) showHealth(p);
         if (linking || !(entity instanceof ServerPlayer p) || !enabled()) return EventResult.pass();
         try {
             boolean was = old != null && saiyan(old.getRaceId()), is = now != null && saiyan(now.getRaceId());

@@ -104,6 +104,8 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-dragonball]"* ]]; then export CLIENTSHOT_SCENE=dragonball; fi
           if [[ "$COMMIT_MESSAGE" == *"[db-saiyan]"* ]]; then export CLIENTSHOT_DB=saiyan; fi
           if [[ "$COMMIT_MESSAGE" == *"[db-wish]"* ]]; then export CLIENTSHOT_DB=wish; fi
+          if [[ "$COMMIT_MESSAGE" == *"[db-evolve]"* ]]; then export CLIENTSHOT_DB=evolve; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-followerarmour]"* ]]; then export CLIENTSHOT_SCENE=followerarmour; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-pact]"* ]]; then export CLIENTSHOT_SCENE=pact; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-newui]"* ]]; then export CLIENTSHOT_SCENE=newui; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-avatars]"* ]]; then export CLIENTSHOT_SCENE=avatars; fi
@@ -127,6 +129,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-mark]"* ]]; then export CLIENTSHOT_SCENE=blackcatmark; LIMIT=60m; fi      # Predator Mark, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-storm]"* ]]; then export CLIENTSHOT_SCENE=blackcatstorm; LIMIT=60m; fi      # Storm Charge, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-roar]"* ]]; then export CLIENTSHOT_SCENE=blackcatroar; LIMIT=60m; fi      # Celestial Roar, the same way
+          if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-bond]"* ]]; then export CLIENTSHOT_SCENE=blackcatbond; LIMIT=60m; fi      # the sword bond, the same way
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat-sounds]"* ]]; then      # every skill at full speed; the game's own sound goes into a file instead of nowhere
             export CLIENTSHOT_SCENE=blackcatsounds ALSOFT_DRIVERS=wave; mkdir -p run/client/clientshot
             printf 'drivers = wave\n[wave]\nfile = %s\n' "$PWD/run/client/clientshot/heard.wav" > "$HOME/.alsoftrc"

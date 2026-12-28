@@ -70,7 +70,7 @@ def mesh_files():
     out = []
     for d, prefix, kind in (("weapon_meshes", "", "old"), ("weapon_meshes_sz", "sz/", "old"), ("weapon_meshes_vu", "vu/", "vu"), ("weapon_meshes_vu_sz", "vu_sz/", "vu"),
                             ("weapon_meshes/up", "up/", "old"), ("weapon_meshes_sz/up", "sz_up/", "old")):      # up/: the upgraded God melee and dark Djinn meshes (WeaponUpgrade)
-        for f in sorted(glob.glob(os.path.join(gl.ASSETS, d, "*.txt"))):
+        for f in sorted(glob.glob(os.path.join(gl.ASSETS, d, "*.txt")) + glob.glob(os.path.join(gl.ASSETS.replace("main", "classic"), d, "*.txt")), key=os.path.basename):
             i = os.path.basename(f)[:-4]
             out.append((prefix + i, i, f, kind))
     return out

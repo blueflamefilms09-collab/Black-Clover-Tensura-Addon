@@ -44,7 +44,9 @@ public final class DjinnActClient {
     /** After every other animation: the arms of the act. A blow in progress keeps its own swing. */
     public static void pose(PlayerModel<?> m, LivingEntity e) {
         if (ownEyes(e)) return;                                             // the own-view hand borrows this model: it must not keep the turned arm
-        float[] w = swim(e, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
+        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        DjinnMove.pose(m, e, partial);
+        float[] w = swim(e, partial);
         if (w[0] > 0f) {
             DjinnAct f = DjinnAct.of(DjinnClientState.of(e.getId()));
             if (f != null) f.fly(m, w, e.getMainArm() == HumanoidArm.RIGHT);
@@ -87,6 +89,7 @@ public final class DjinnActClient {
 
     /** PlayerRenderer, after its own turns: the whole body lies down round its middle. */
     public static void lean(LivingEntity e, PoseStack pose, float partial) {
+        DjinnMove.lean(e, pose, partial);
         DjinnAct a = playing(e);
         if (a != null) pose.translate(0f, a.rise(CLOCK) / 17f, 0f);
         float[] w = swim(e, partial);
@@ -141,7 +144,19 @@ public final class DjinnActClient {
     public static float heldSize(LivingEntity e, HumanoidArm arm, ItemStack shown) {
         if (arm != e.getMainArm() || !DjinnWeaponItems.isDjinnWeapon(shown)) return 1f;
         DjinnAct a = playing(e);
-        return a == null ? 1f : Math.max(0.01f, a.weapon(CLOCK));
+        return Math.max(0.01f, a == null ? DjinnMove.weapon(DjinnClientState.of(e.getId()), Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false)) : a.weapon(CLOCK));
+    }
+
+    /**
+     * Once a Full Equip of the second look is on, the skin's outer layer (jacket, sleeves, trousers) is not drawn: it is thicker than the bands between the plates and showed through them.
+     * The game sets these flags anew for every player it draws, so nothing has to be put back.
+     */
+    static void underArmour(net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre e) {
+        Snap s = DjinnClientState.of(e.getEntity().getId());
+        if (s.phase() < 3 || s.djinn() == null || DjinnMeshes.setOf(s.djinn(), s.dark()) != DjinnLook.BLENDER) return;
+        if (s.prev() < 3 && e.getEntity().level().getGameTime() - s.since() < 40) return;       // still being put on
+        PlayerModel<?> m = e.getRenderer().getModel();
+        m.jacket.visible = m.leftSleeve.visible = m.rightSleeve.visible = m.leftPants.visible = m.rightPants.visible = false;
     }
 
     /** First person: the game draws no body, so the bolts and the water are drawn round the player's place here. */
@@ -151,8 +166,9 @@ public final class DjinnActClient {
         LocalPlayer p = Minecraft.getInstance().player;
         if (p == null || p.isInvisible() || p.isSpectator() || !ownEyes(p)) return;
         float partial = e.getPartialTick().getGameTimeDeltaPartialTick(false);
+        DjinnMove move = DjinnMove.playing(p, DjinnClientState.of(p.getId()), partial);
         DjinnAct a = playing(p);
-        if (a == null) {                                                    // nothing goes on or comes off: only a blow is seen from here
+        if (a == null && move == null) {                                    // nothing goes on or comes off: only a blow is seen from here
             Snap s = DjinnClientState.of(p.getId());
             a = s.phase() >= 3 && p.getAttackAnim(partial) > 0f ? DjinnAct.of(s) : null;
             if (a == null) return;
@@ -160,7 +176,7 @@ public final class DjinnActClient {
         }
         motion(p, partial);
         Vec3 at = p.getPosition(partial).subtract(e.getCamera().getPosition());
-        DjinnAct.BODY.plain(a, CLOCK, p.getMainArm() == HumanoidArm.RIGHT);
+        if (a != null) DjinnAct.BODY.plain(a, CLOCK, p.getMainArm() == HumanoidArm.RIGHT);
         PoseStack pose = e.getPoseStack();
         MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
         pose.pushPose();                                                    // LivingEntityRenderer's own steps from the feet to the model
@@ -169,7 +185,8 @@ public final class DjinnActClient {
         pose.scale(-0.9375f, -0.9375f, 0.9375f);
         pose.translate(0f, -1.501f, 0f);
         pose.scale(1f / 16f, 1f / 16f, 1f / 16f);
-        a.element(pose, buffers, CLOCK, true, true);
+        if (a != null) a.element(pose, buffers, CLOCK, true, true);
+        else move.element(pose, buffers, true);
         pose.popPose();
         buffers.endLastBatch();
     }
