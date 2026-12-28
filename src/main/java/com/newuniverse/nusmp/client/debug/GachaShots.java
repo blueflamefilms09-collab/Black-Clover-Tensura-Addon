@@ -95,7 +95,7 @@ final class GachaShots {
             case 2 -> { ClientShot.shot(mc, "gacha_31_real_roll"); m.keyPressed(256, 0, 0); return 60; }
             case 3 -> { ClientShot.shot(mc, "gacha_32_real_roll_results"); mc.getWindow().setWindowed(854, 480); m.keyPressed(256, 0, 0); return 40; }
             case 4 -> { ClientShot.shot(mc, "gacha_33_small_window"); mc.getWindow().setWindowed(1280, 900); return 40; }
-            case 5 -> { ClientShot.shot(mc, "gacha_34_tall_window"); mc.getWindow().setWindowed(1280, 720); mc.setScreen(null); return 10; }
+            case 5 -> { ClientShot.shot(mc, "gacha_34_tall_window"); mc.getWindow().setWindowed(1280, 720); ClientShot.closeScreen(mc); return 10; }
             default -> { return 0; }
         }
     }

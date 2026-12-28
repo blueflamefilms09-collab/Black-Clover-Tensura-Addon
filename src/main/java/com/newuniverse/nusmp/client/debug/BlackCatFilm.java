@@ -166,7 +166,7 @@ final class BlackCatFilm {
                 if (!old) net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.sound.PlaySoundEvent s) -> {
                     if (s.getOriginalSound().getLocation().getPath().startsWith("black_cat.")) ClientShot.say("blackcatfilm: sound " + s.getOriginalSound().getLocation().getPath() + " in the game " + SolidSpells.flowing());
                 });
-                mc.setScreen(null);
+                ClientShot.closeScreen(mc);
                 mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
                 SolidSpells.setFlowing(!old);
                 run(mc, p, "gamemode creative @s", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "difficulty normal", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 400 -60 400 0 0", "blackcat race @s 6");
@@ -217,7 +217,7 @@ final class BlackCatFilm {
         if (clip >= CLIPS.length) { SolidSpells.setFlowing(true); mc.setCameraEntity(p); return -1; }
         String[] c = CLIPS[clip];
         if (t == -2) {
-            mc.setScreen(null);
+            ClientShot.closeScreen(mc);
             mc.setCameraEntity(p);
             mc.options.hideGui = !(BOND && c[2].equals("own"));                                        // without the gui the game does not draw the hand
             if (BOND) mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
