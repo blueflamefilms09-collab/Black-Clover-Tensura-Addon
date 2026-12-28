@@ -16,6 +16,7 @@
 
 ### Gacha followers
 - **NEW:** six SR followers can be used: Hearthguard Squire, Thornbow Scout, Dusk Acolyte, Ironvine Duelist, Sparkwright Apprentice, Mistwalker Ranger. Twelve skills and 42 attacks with their own effects, icons and sounds.
+- **FIXED:** followers use their short dashes (6 to 8 blocks) now; before they dashed only at foes more than 8 blocks away.
 - **NEW:** all 25 newer followers have their own body, weapon, stance and shots. Nineteen of them still say "Coming soon": their skills are not made yet.
 
 ### Grimoires, Black Cat, relics
