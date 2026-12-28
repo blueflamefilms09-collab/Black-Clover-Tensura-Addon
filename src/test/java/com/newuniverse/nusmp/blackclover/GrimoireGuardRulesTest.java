@@ -22,9 +22,20 @@ class GrimoireGuardRulesTest {
         assertFalse(given("com.github.other.imitator.ImitatorSkillGrantHelper", "net.minecraft.server.level.ServerPlayer"), "another mod's copy skill");
         assertFalse(given("io.github.manasmods.tensura.ability.SkillHelper", "io.github.manasmods.tensura.ability.skill.unique.UsurperSkill", "com.newuniverse.nusmp.avatar.cast.AvatarCast"),
                 "a copy skill cast through this mod");
+        assertFalse(given("com.japaeditor.tensuraevolution.core.ShopAcquisition", "com.japaeditor.tensuraevolution.network.ShopNetwork"), "a skill shop");
+        assertFalse(given("com.japaeditor.tensuraevolution.core.MobShopAcquisition", "com.newuniverse.nusmp.skillshop.SkillScrollItem"), "a skill shop, whoever stands behind it");
         assertFalse(given());
         assertTrue(GrimoireGuardRules.given(Stream.of("com.newuniverse.nusmp.blackclover.GrimoireGuard", "some.other.eventbus.Carrier", "io.github.manasmods.manascore.skill.impl.SkillStorage", "com.newuniverse.nusmp.blackclover.GrimoireAcceptance")),
                 "7.55.0: a class that only carries the event is not the teacher");
+    }
+
+    /** 7.67.0: next to a mod that sells skills, only what this mod's own code gives passes; not Tensura's commands, races or copy skills. */
+    @Test
+    void whatThisModGives() {
+        String api = "io.github.manasmods.manascore.skill.impl.SkillStorage", permit = "com.newuniverse.nusmp.blackclover.SkillShopPermit";
+        assertTrue(GrimoireGuardRules.taughtHere(Stream.of(permit, api, "com.newuniverse.nusmp.arc.nameless.NamelessReward")));
+        assertFalse(GrimoireGuardRules.taughtHere(Stream.of(permit, api, "io.github.manasmods.tensura.ability.SkillHelper", "com.newuniverse.nusmp.avatar.cast.AvatarCast")));
+        assertFalse(GrimoireGuardRules.taughtHere(Stream.of(permit, api, "io.github.manasmods.tensura.command.AbilityCommand")));
     }
 
     @Test
@@ -32,5 +43,14 @@ class GrimoireGuardRulesTest {
         for (String id : new String[]{"grimoire", "grimoire_magic", "book_fire", "page_stolen_time", "forbidden_magic"}) assertTrue(GrimoireGuardRules.ours("anime_multiverse", id), id);
         assertFalse(GrimoireGuardRules.ours("anime_multiverse", "hercules"));
         assertFalse(GrimoireGuardRules.ours("tensura", "grimoire"));
+        for (String id : new String[]{"one_for_all", "one_for_all_plus_ultra", "last_embers", "half_cold_half_hot"}) assertTrue(GrimoireGuardRules.quirk("anime_multiverse", id), id);
+        assertFalse(GrimoireGuardRules.quirk("anime_multiverse", "new_order"));
+    }
+
+    /** 7.57.0: a Black Cat skill also comes with the race itself, and from nobody else. */
+    @Test
+    void aRaceBringsItsOwnSkills() {
+        assertTrue(GrimoireGuardRules.byRace(Stream.of("io.github.manasmods.manascore.skill.impl.SkillStorage", "io.github.manasmods.tensura.race.RaceHelper")));
+        assertFalse(GrimoireGuardRules.byRace(Stream.of("io.github.manasmods.manascore.skill.impl.SkillStorage", "io.github.manasmods.tensura.ability.SkillHelper", "io.github.manasmods.tensura.entity.magic.beam.PredatorMistProjectile")));
     }
 }

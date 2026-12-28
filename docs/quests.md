@@ -78,6 +78,7 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `ceremony.completed` | - | multiverse/Ceremony after the grimoire is handed over |
 | `spell.cast` | magic id = MagicType name lower case (flame, black_oil, world_tree ...) | GrimoireBook.castPage success path |
 | `spell.cast.signature` | magic id | same, when the page is a signature page |
+| `spell.crafted` | iron / magisteel / adamantite / hihiirokane | a crafted Reinforcement page is written into the grimoire |
 | `spell.distinct` | - | fired once the first time a player casts a magic id never cast before; the counter is the number of distinct magics (extra key) |
 | `page.unlocked` | page id (e.g. thread_trap, paladin_conversion) | multiverse/MasteryPages when a page opens |
 | `mastery.max` | - | mastery bar reaches 100% |
@@ -133,10 +134,14 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `arc.arena` | boss id lower case | a player is carried into a story arena by the Chronicle Sigil: arc/arena/ArcArenaTravel.enter |
 | `party.krena.move` | move id (e.g. `overlord_sword`) | Krena uses one of her own moves: skill/KrenaSkill |
 | `party.dogora.move` | move id (e.g. `peerless_slash`) | Dogora uses one of his own moves: skill/DogoraSkill |
-| `mode.entered` | step name (`trial`, `purgatory`, `abyss`, `hell`) | A player reaches a step of the mode ladder: modeladder/ModeLadder |
+| `party.cecile.move` | move id (e.g. `twin_meteor`) | Cecile uses one of her own moves: skill/CecileSkill |
+| `mode.entered` | step name (`extra`, `hell`, `heaven`; with threeModes off `trial`, `purgatory`, `abyss`, `hell`) | A player reaches a step of the mode ladder: modeladder/ModeLadder |
 | `mode.hell_level` | `100` | A player reaches Hell level 100: modeladder/ModeLadder |
 | `mega.stairs_earned` | (none) | A player opens a dungeon floor's sealed stairs by its goal (not by waiting): labyrinth/mega/goal/DungeonGoals |
 | `mega.elite` | (none) | A player defeats a dungeon elite: labyrinth/mega/enc/FloorElite |
+| `mega.path` | `hard`, `cursed` | A player takes a hard or cursed path at the stairs: labyrinth/mega/path/DungeonPaths |
+| `mega.puzzle` | the puzzle's id (`ice_path`, `number_lock`, ...) | A puzzle room of the Mega-Dungeon is solved, for everybody in it: labyrinth/mega/puzzle/PuzzleInstance |
+| `mega.clue` | the puzzle's id | A player reads a carved clue in another room: labyrinth/mega/puzzle/HiddenClues |
 | `mega.overstay_escape` | (none) | A player takes the stairs while the Juggernaut hunts the floor: labyrinth/mega/overstay/OverstayDirector |
 | `mega.overstay_slain` | (none) | The Juggernaut that hunts a floor falls (everybody who fought it): labyrinth/mega/overstay/OverstayDirector |
 

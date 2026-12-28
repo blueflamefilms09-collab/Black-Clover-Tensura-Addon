@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.book;
 
 import com.newuniverse.nusmp.antimagic.Nullification;
 import com.newuniverse.nusmp.balance.BalanceLaw;
+import com.newuniverse.nusmp.vfx.SolidSpells;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -51,7 +52,7 @@ final class ChainArts {
         LivingEntity t = GrimoireBook.target(p, 18);
         if (t == null) { GrimoireBook.fail(p, "Nothing to hook."); return false; }
         b.castCircle(p, 0.7f);
-        b.vfx(p, CAST, hand(p), mid(t), 10, 1f);
+        b.vfx(p, CAST, b.color, hand(p), mid(t), 10, 1f, SolidSpells.CHAIN_DART);
         SpellRuntime.later(p.serverLevel(), 6, () -> {
             if (!t.isAlive()) return;
             pull(t, p.position(), Math.min(1.7, 0.4 + t.distanceTo(p) * 0.12));
@@ -75,7 +76,7 @@ final class ChainArts {
                 if (!t.isAlive()) return;
                 Vec3 target = mid(t);
                 Vec3 origin = target.add(Math.cos(a) * 3.5, 0.6 + (k % 2) * 1.3, Math.sin(a) * 3.5);
-                b.vfx(p, CAST, origin, target, 8, 0.9f);
+                b.vfx(p, CAST, b.color, origin, target, 8, 0.9f, SolidSpells.CHAIN_VIPER);
                 SpellRuntime.later(p.serverLevel(), 5, () -> {
                     if (!t.isAlive()) return;
                     b.hurt(i, p, t, mode, 5f);
@@ -96,7 +97,7 @@ final class ChainArts {
         Vec3 at = GrimoireBook.aim(p, 20);
         double r = 3.5 * GrimoireBook.size(i, p);
         b.castCircle(p, 0.9f);
-        b.vfx(p, CAST, hand(p), at, 9, 1.2f);
+        b.vfx(p, CAST, b.color, hand(p), at, 9, 1.2f, SolidSpells.CHAIN_BALL);
         SpellRuntime.later(p.serverLevel(), 8, () -> {
             for (LivingEntity t : GrimoireBook.around(p, at, r)) {
                 b.hurt(i, p, t, mode, 13f);

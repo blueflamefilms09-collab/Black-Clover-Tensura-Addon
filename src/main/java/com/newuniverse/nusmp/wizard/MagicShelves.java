@@ -71,7 +71,7 @@ public final class MagicShelves {
     }
 
     /** What the screen is told: the shelves with the magics' names (about 1.5 KB with every magic). */
-    static CompoundTag toTag(List<MagicType> pool, boolean gift, boolean longTrial) {
+    static CompoundTag toTag(List<MagicType> pool, boolean gift, boolean longTrial, int roads) {
         ListTag list = new ListTag();
         for (Shelf s : of(pool)) {
             CompoundTag t = new CompoundTag();
@@ -84,6 +84,7 @@ public final class MagicShelves {
         out.put("S", list);
         out.putBoolean("G", gift);
         out.putBoolean("L", longTrial);
+        out.putInt("R", roads);
         return out;
     }
 }

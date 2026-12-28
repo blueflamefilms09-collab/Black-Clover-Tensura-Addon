@@ -40,7 +40,7 @@ import org.joml.Vector3f;
  *   <li><b>Dark Djinn</b> (flag bit 3 of the synced state): the same Djinn in black metal and gold, a halo of thorns, an eye crest on the brow whose pupil
  *       keeps the Djinn's colour, black rukh feathers on the wings, black veins on the skin, a dark red-violet aura and black rukh streaming off the wings.</li>
  * </ul>
- * Each Djinn is drawn from ONE set of meshes ({@link DjinnMeshes#setOf}): its own look, else (the Dark Djinn first) the shared rig it had first. Pieces
+ * A Djinn with the remade armour assembles and leaves in its own way ({@link DjinnAct}). Each Djinn is drawn from ONE set of meshes ({@link DjinnMeshes#setOf}): its own look, else (the Dark Djinn first) the shared rig it had first. Pieces
  * assemble over about twenty ticks (each flies in from its own side and fades up) and shatter out when the phase ends. Drawing costs nothing but the
  * vertex writes (no allocation per frame), and a player more than 48 blocks away is skipped, one more than 24 away loses the small details.
  */
@@ -85,10 +85,17 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
             draw0(pose, buffers, light, p, m, s, partial);
         } finally {
             hideMask = 0;
+            DjinnDraw.far = false;
         }
     }
 
     private static int hideMask;
+
+    /** Wearers one frame draws in full besides the player's own body (half as many at a low effect quality); the rest get the light version of their pieces, as everyone beyond {@link #DETAIL2} does. */
+    // shortcut: first come, first served, not the nearest first; sort by distance if a crowd ever shows the light version close by
+    static final int FULL_WEARERS = 4;
+    /** Counted since the last frame's entities were done ({@link DjinnActClient#onLevel}). */
+    static int fullWearers;
 
     private static void draw0(PoseStack pose, MultiBufferSource buffers, int light, LivingEntity p, PlayerModel<?> m, Snap s, float partial) {
         Minecraft mc = Minecraft.getInstance();
@@ -99,6 +106,7 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
         double dist2 = mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(p.getX(), p.getY(), p.getZ());
         if (dist2 > FAR2) return;
         boolean detail = dist2 < DETAIL2;
+        DjinnDraw.far = !detail || p != mc.player && ++fullWearers > (int) (FULL_WEARERS * com.newuniverse.nusmp.perf.PerfSettings.vfxQuality().detail);
         boolean dark = s.dark();
         DjinnLook.Style st = DjinnLook.style(d.ordinal());
         long gt = mc.level.getGameTime();
@@ -110,50 +118,59 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
 
         if ((s.phase() == 1 || (s.phase() == 0 && s.prev() == 1 && now - s.since() < 8)) && !com.newuniverse.nusmp.client.relics.djinn.tiny.TinyDjinnClient.replacesBust()) bust(pose, buffers, m, d, dark, s, gt, now, partial);   // 1.105.0: the tiny figure replaces the bust (config djinn.tinyModel false brings it back)
 
-        // the pieces of the Half Equip set belong to the main-hand arm; the rest wait for the Maso
-        boolean mainRight = main == HumanoidArm.RIGHT;
-        Piece pauM = mainRight ? Piece.PAULDRON_R : Piece.PAULDRON_L, pauO = mainRight ? Piece.PAULDRON_L : Piece.PAULDRON_R;
-        Piece vamM = mainRight ? Piece.VAMBRACE_R : Piece.VAMBRACE_L, vamO = mainRight ? Piece.VAMBRACE_L : Piece.VAMBRACE_R;
-        Piece gauM = mainRight ? Piece.GAUNTLET_R : Piece.GAUNTLET_L, gauO = mainRight ? Piece.GAUNTLET_L : Piece.GAUNTLET_R;
-        ModelPart armM = mainRight ? m.rightArm : m.leftArm, armO = mainRight ? m.leftArm : m.rightArm;
-
         // 5.25.0: the gauntlet's fist sat inside the grip of the real Djinn weapon; while that weapon is in the hand the hand shows the weapon (the vambrace stays)
         boolean realWeapon = p.getMainHandItem().getItem() instanceof com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponItem;
-        boolean yieldFist = realWeapon && DjinnFirstPerson.GAUNTLET_YIELDS_TO_WEAPON;
-        // ---- head
-        if (detail) part(pose, buffers, m.head, d, dark, Piece.CREST, s, 2, 0, 0f, -8f, -8f, light, now, glow);
-        if (detail && DjinnLook.drawsEye(dark)) part(pose, buffers, m.head, d, dark, Piece.EYE, s, 2, 1, 0f, -8f, -10f, light, now, glow);
-        part(pose, buffers, m.head, d, dark, Piece.HELM, s, 3, 0, 0f, -16f, 0f, light, now, glow);
-        part(pose, buffers, m.head, d, dark, Piece.HORN_L, s, 3, 3, 6f, -12f, 0f, light, now, glow);
-        part(pose, buffers, m.head, d, dark, Piece.HORN_R, s, 3, 3, -6f, -12f, 0f, light, now, glow);
-        if (detail) part(pose, buffers, m.head, d, dark, Piece.EARS, s, 3, 4, 0f, -5f, 0f, light, now, glow);
-        // ---- body
-        part(pose, buffers, m.body, d, dark, Piece.CHEST, s, 3, 2, 0f, 0f, -14f, light, now, glow);
-        part(pose, buffers, m.body, d, dark, Piece.BELT, s, 3, 5, 0f, 10f, -8f, light, now, glow);
-        part(pose, buffers, m.body, d, dark, Piece.MANTLE, s, 3, 4, 0f, -4f, 8f, light, now, glow);
-        // ---- arms: main hand from the Half Equip, the other from the Maso
-        part(pose, buffers, armM, d, dark, pauM, s, 2, 1, mainRight ? -14f : 14f, -4f, 0f, light, now, glow);
-        part(pose, buffers, armM, d, dark, vamM, s, 2, 2, mainRight ? -12f : 12f, 2f, -6f, light, now, glow);
-        if (!yieldFist) part(pose, buffers, armM, d, dark, gauM, s, 2, 3, mainRight ? -10f : 10f, 8f, -6f, light, now, glow);
-        part(pose, buffers, armO, d, dark, pauO, s, 3, 3, mainRight ? 14f : -14f, -4f, 0f, light, now, glow);
-        part(pose, buffers, armO, d, dark, vamO, s, 3, 4, mainRight ? 12f : -12f, 2f, -6f, light, now, glow);
-        part(pose, buffers, armO, d, dark, gauO, s, 3, 5, mainRight ? 10f : -10f, 8f, -6f, light, now, glow);
-        // ---- the second pair of arms (the bone-dragon set only: other sets have no such piece and draw nothing)
-        arm2(pose, buffers, m, d, dark, Piece.ARM2_L, 1f, s, light, now, glow);
-        arm2(pose, buffers, m, d, dark, Piece.ARM2_R, -1f, s, light, now, glow);
-        // ---- legs
-        part(pose, buffers, m.rightLeg, d, dark, Piece.GREAVE_R, s, 3, 6, -3f, 14f, -6f, light, now, glow);
-        part(pose, buffers, m.leftLeg, d, dark, Piece.GREAVE_L, s, 3, 7, 3f, 14f, -6f, light, now, glow);
-        // ---- the back: wings, tail, halo, the piece behind the back
         float a = assembled(s, 3, 8, now);
-        if (a != 0f) {
-            wings(pose, buffers, p, m, d, dark, st, a, light, now, glow);
-            if (detail) tail(pose, buffers, p, m, d, dark, st, a, light, now, glow);
-            halo(pose, buffers, m, d, dark, st, a, light, now, glow);
-            backdrop(pose, buffers, m, d, dark, st, a, light, now, glow);
+        DjinnAct act = DjinnAct.of(s);
+        boolean weaponLeaves = false;                                       // the act shows the dismissed weapon in the hand itself (DjinnActClient)
+        if (act != null) {
+            DjinnAct.Clock c = DjinnAct.CLOCK.set(s, gt, partial);
+            DjinnActClient.motion(p, partial);
+            act.draw(pose, buffers, light, m, d, c, main == HumanoidArm.RIGHT, detail, glow, hideMask, beat(p, st, now), p.isFallFlying() || p.isSwimming());
+            weaponLeaves = c.halfGoes && !p.getMainHandItem().isEmpty();
+        } else {
+            // the pieces of the Half Equip set belong to the main-hand arm; the rest wait for the Maso
+            boolean mainRight = main == HumanoidArm.RIGHT;
+            Piece pauM = mainRight ? Piece.PAULDRON_R : Piece.PAULDRON_L, pauO = mainRight ? Piece.PAULDRON_L : Piece.PAULDRON_R;
+            Piece vamM = mainRight ? Piece.VAMBRACE_R : Piece.VAMBRACE_L, vamO = mainRight ? Piece.VAMBRACE_L : Piece.VAMBRACE_R;
+            Piece gauM = mainRight ? Piece.GAUNTLET_R : Piece.GAUNTLET_L, gauO = mainRight ? Piece.GAUNTLET_L : Piece.GAUNTLET_R;
+            ModelPart armM = mainRight ? m.rightArm : m.leftArm, armO = mainRight ? m.leftArm : m.rightArm;
+
+            boolean yieldFist = realWeapon && DjinnFirstPerson.GAUNTLET_YIELDS_TO_WEAPON;
+            // ---- head
+            if (detail) part(pose, buffers, m.head, d, dark, Piece.CREST, s, 2, 0, 0f, -8f, -8f, light, now, glow);
+            if (detail && DjinnLook.drawsEye(dark)) part(pose, buffers, m.head, d, dark, Piece.EYE, s, 2, 1, 0f, -8f, -10f, light, now, glow);
+            part(pose, buffers, m.head, d, dark, Piece.HELM, s, 3, 0, 0f, -16f, 0f, light, now, glow);
+            part(pose, buffers, m.head, d, dark, Piece.HORN_L, s, 3, 3, 6f, -12f, 0f, light, now, glow);
+            part(pose, buffers, m.head, d, dark, Piece.HORN_R, s, 3, 3, -6f, -12f, 0f, light, now, glow);
+            if (detail) part(pose, buffers, m.head, d, dark, Piece.EARS, s, 3, 4, 0f, -5f, 0f, light, now, glow);
+            // ---- body
+            part(pose, buffers, m.body, d, dark, Piece.CHEST, s, 3, 2, 0f, 0f, -14f, light, now, glow);
+            part(pose, buffers, m.body, d, dark, Piece.BELT, s, 3, 5, 0f, 10f, -8f, light, now, glow);
+            part(pose, buffers, m.body, d, dark, Piece.MANTLE, s, 3, 4, 0f, -4f, 8f, light, now, glow);
+            // ---- arms: main hand from the Half Equip, the other from the Maso
+            part(pose, buffers, armM, d, dark, pauM, s, 2, 1, mainRight ? -14f : 14f, -4f, 0f, light, now, glow);
+            part(pose, buffers, armM, d, dark, vamM, s, 2, 2, mainRight ? -12f : 12f, 2f, -6f, light, now, glow);
+            if (!yieldFist) part(pose, buffers, armM, d, dark, gauM, s, 2, 3, mainRight ? -10f : 10f, 8f, -6f, light, now, glow);
+            part(pose, buffers, armO, d, dark, pauO, s, 3, 3, mainRight ? 14f : -14f, -4f, 0f, light, now, glow);
+            part(pose, buffers, armO, d, dark, vamO, s, 3, 4, mainRight ? 12f : -12f, 2f, -6f, light, now, glow);
+            part(pose, buffers, armO, d, dark, gauO, s, 3, 5, mainRight ? 10f : -10f, 8f, -6f, light, now, glow);
+            // ---- the second pair of arms (the bone-dragon set only: other sets have no such piece and draw nothing)
+            arm2(pose, buffers, m, d, dark, Piece.ARM2_L, 1f, s, light, now, glow);
+            arm2(pose, buffers, m, d, dark, Piece.ARM2_R, -1f, s, light, now, glow);
+            // ---- legs
+            part(pose, buffers, m.rightLeg, d, dark, Piece.GREAVE_R, s, 3, 6, -3f, 14f, -6f, light, now, glow);
+            part(pose, buffers, m.leftLeg, d, dark, Piece.GREAVE_L, s, 3, 7, 3f, 14f, -6f, light, now, glow);
+            // ---- the back: wings, tail, halo, the piece behind the back
+            if (a != 0f) {
+                wings(pose, buffers, p, m, d, dark, st, a, light, now, glow);
+                if (detail) tail(pose, buffers, p, m, d, dark, st, a, light, now, glow);
+                halo(pose, buffers, m, d, dark, st, a, light, now, glow);
+                backdrop(pose, buffers, m, d, dark, st, a, light, now, glow);
+            }
         }
         // ---- the weapon in hand (1.34.0: when the real temporary Djinn weapon is in the main hand it is drawn by WeaponRenderer, so the layer's own piece is skipped: no duplicate)
-        if (realWeapon) { /* the item in the hand is the Djinn's weapon */ }
+        if (realWeapon || weaponLeaves) { /* the item in the hand is the Djinn's weapon */ }
         else if (DjinnMeshes.setOf(d, dark) != DjinnLook.BASE) weapon(pose, buffers, p, m, d, dark, st, s, main, light, now, glow);
         else if (detail && !p.getMainHandItem().isEmpty()) sheath(pose, buffers, p, m, d, s, main, now);
         // ---- the body-art and the aura over the whole model
@@ -247,12 +264,17 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
     }
 
     // ================================================================ the back
+    /** The wing beat in degrees: wide and fast in the air, a slow breath on the ground. */
+    private static float beat(LivingEntity p, DjinnLook.Style st, float now) {
+        boolean air = !p.onGround() && !p.isInWater();
+        return Mth.sin(now * (air ? 0.34f : 0.12f) * st.flap()) * (air ? 16f : 7f);
+    }
+
     private static void wings(PoseStack pose, MultiBufferSource buffers, LivingEntity p, PlayerModel<?> m, Djinn d, boolean dark, DjinnLook.Style st, float a,
                        int light, float now, float glow) {
         if (DjinnMeshes.get(d, Piece.WING_IN_L, dark).isEmpty() && DjinnMeshes.get(d, Piece.WING_OUT_L, dark).isEmpty()) return;
-        boolean air = !p.onGround() && !p.isInWater();
         boolean fold = p.isFallFlying() || p.isSwimming();
-        float beat = Mth.sin(now * (air ? 0.34f : 0.12f) * st.flap()) * (air ? 16f : 7f);
+        float beat = beat(p, st, now);
         float lift = fold ? 8f : 36f + beat, sweep = fold ? 62f : 20f - beat * 0.35f, bend = fold ? 120f : 62f - beat * 0.6f;
         float alpha = a > 0 ? a : 1f + a, out = a > 0 ? (1f - a) * (1f - a) : a * a * 1.4f;
         for (int side = 1; side >= -1; side -= 2) {

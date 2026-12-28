@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Why: batch 1 of the "15 spells for every grimoire" project (Flame, Lightning, Star and Thread: ten books, 92 pages, eight character grimoires) cannot be played here, so what can be shown offline is pinned by
+ * Why: batch 1 of the "15 spells for every grimoire" project (Flame, Lightning, Star and Thread: nine books, 82 pages, eight character grimoires) cannot be played here, so what can be shown offline is pinned by
  * reading the real files: the ten books are exactly the plan's batch 1, every page obeys the rules of {@link Pages15Rules} (readable unique id, a tier with its cooldown bounds, at most one signature per book),
  * every page has its lang text, its armour-policy line and its doc row with a valid origin, the mix of tiers is the one the doc promises, every book of the batch SHOWS at least 15 pages in its basic grimoire and
  * every character grimoire of the batch at least 15 (counted by the same script as {@code PageCountsTest}), and the eight character set files parse, only name pages their book has, and every entry's rule is sane.
@@ -40,12 +40,12 @@ class Pages15Batch1Test {
     private static final Path ROOT = Path.of("").toAbsolutePath();
     private static final Path SRC = ROOT.resolve("src/main/java/com/newuniverse/nusmp");
     private static final Path BATCH = SRC.resolve("book/pages15/Batch1.java");
-    private static final List<String> BOOKS = List.of("book_explosion", "book_storm", "book_thread", "book_magma", "book_sword", "book_reinforcement", "book_fire", "book_star", "book_lightning", "book_demon_fire");
+    private static final List<String> BOOKS = List.of("book_explosion", "book_storm", "book_thread", "book_magma", "book_sword", "book_fire", "book_star", "book_lightning", "book_demon_fire");
     /** character -> his book: the eight character grimoires of batch 1 and the number of entries this batch added to each set. */
     private static final Map<String, String> CHARACTERS = Map.of("kaiser", "book_storm", "vanessa", "book_thread", "fuegoleon", "book_fire", "leopold", "book_fire",
             "magna", "book_fire", "mereoleona", "book_fire", "gadjah", "book_lightning", "luck", "book_lightning");
     private static final Map<String, Integer> ADDED = Map.of("kaiser", 12, "vanessa", 6, "fuegoleon", 8, "leopold", 10, "magna", 11, "mereoleona", 9, "gadjah", 11, "luck", 7);
-    private static final Map<String, Integer> NEW_PAGES = Map.of("book_explosion", 11, "book_storm", 11, "book_thread", 11, "book_magma", 10, "book_sword", 10, "book_reinforcement", 10,
+    private static final Map<String, Integer> NEW_PAGES = Map.of("book_explosion", 11, "book_storm", 11, "book_thread", 11, "book_magma", 10, "book_sword", 10,
             "book_fire", 9, "book_star", 9, "book_lightning", 8, "book_demon_fire", 3);
 
     private static String read(Path p) throws IOException { return Files.readString(p, StandardCharsets.UTF_8); }
@@ -99,7 +99,7 @@ class Pages15Batch1Test {
             assertEquals(1, Pages15Plan.batchOf(b), b + " belongs to batch 1");
             assertTrue(per.get(b) >= NEW_PAGES.get(b), b + ": " + per.get(b) + " new pages, the plan asks for at least " + NEW_PAGES.get(b));
         }
-        assertEquals(92, pages().size(), "92 pages in all");
+        assertEquals(82, pages().size(), "82 pages in all");
     }
 
     @Test
@@ -269,6 +269,6 @@ class Pages15Batch1Test {
         assertFalse(c.contains("net.minecraft.client") || c.contains("com.mojang.blaze3d") || c.contains("nusmp.client") || c.contains("Minecraft.getInstance"), "client class in Batch1");
         assertFalse(c.contains("addFreshEntity") || c.contains("setBlock(") || c.contains("tempBlock") || c.contains("getChunk") || c.contains("getEntitiesOfClass"), "Batch1 spawns, places blocks, loads chunks or scans: use the Ctx");
         assertFalse(Pattern.compile("\\bstatic\\s+(?!final\\b)(?!boolean\\b)(?!ElementBook\\b)(?!List\\b)[A-Za-z<>?,\\s]*\\s\\w+\\s*(=|;)").matcher(c.replaceAll("\\(.*", "")).find(), "mutable static state in Batch1");
-        assertTrue(c.contains("Math.min(n, 6)") && c.contains("Math.min(count, 6)"), "the series casts are capped at 6 steps");
+        assertTrue(c.contains("Math.min(n, 6)"), "the series casts are capped at 6 steps");
     }
 }

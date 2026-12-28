@@ -162,7 +162,7 @@ public final class ElsdociaArts {
             if (last != null) tip.add(Component.literal("It will not return to " + last.name()).withStyle(ChatFormatting.DARK_AQUA));
             tip.add(Component.literal("Owners so far: " + l.owners().size()).withStyle(ChatFormatting.DARK_GRAY));
         }
-        tip.add(Component.literal("Legacy of the Wizard Kings: " + l.learned().size() + " of " + MagicType.values().length + " magics").withStyle(ChatFormatting.LIGHT_PURPLE));
+        tip.add(Component.literal("Legacy of the Wizard Kings: " + l.learned().size() + " of " + ElsdociaMath.TOTAL_MAGICS + " magics").withStyle(ChatFormatting.LIGHT_PURPLE));
         List<String> shown = new ArrayList<>();
         for (int i = 0; i < l.learned().size() && i < 10; i++) {
             int slot = ElsdociaRules.BASE_SLOTS + i;

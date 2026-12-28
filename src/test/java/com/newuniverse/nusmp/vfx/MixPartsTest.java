@@ -70,7 +70,7 @@ class MixPartsTest {
             assertNotNull(MixParts.of(MixParts.bits(a, b), 0), a);
             assertEquals(3, java.util.Set.of(MixSpells.name(a, b, 0), MixSpells.name(a, b, 1), MixSpells.name(a, b, 2)).size(), a + b);
         }
-        assertEquals(105, MixSpells.magics().size());
+        assertEquals(101, MixSpells.magics().size());
         String forms = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/vfx/client/layer/BornMagicForms.java"));
         var first = java.util.Set.of("FLAME", "WATER", "ICE", "STAR", "STORM", "LIGHTNING", "SWORD", "GRAVITY", "TIME", "BEAST", "EYE", "CHAIN", "BRIAR", "SOUL_CORPSE");   // drawn in BornMagicSpells itself
         for (String m : MixSpells.magics()) {

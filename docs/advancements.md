@@ -112,6 +112,7 @@ Everything else is the mod's own trigger `anime_multiverse:event` (implemented i
 | `song.sung` | - | 2 | 1 | song/SongTicker first pulse |
 | `spell.cast` | magic id = MagicType name lower case (flame, black_oil, world_tree ...) | 426 | 1, 3, 25, 50, 500 | GrimoireBook.castPage success path |
 | `spell.cast.signature` | magic id | 214 | 1, 10, 50 | same, when the page is a signature page |
+| `spell.crafted` | metal | 2 | iron, hihiirokane | a crafted Reinforcement page is written into the grimoire (`book/CraftedSpells`) |
 | `spell.distinct` | - | 6 | 5, 10, 25, 50, 105 | fired once the first time a player casts a magic id never cast before; the counter is the number of distinct magics (extra key) |
 | `spirit.contract` | - | 2 | 1 | spirit contract signed |
 | `squad.captain` | - | 1 | 1 | multiverse/Squads |

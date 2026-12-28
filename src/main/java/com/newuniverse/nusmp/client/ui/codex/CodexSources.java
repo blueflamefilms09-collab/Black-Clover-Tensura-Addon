@@ -75,6 +75,7 @@ public final class CodexSources {
     public static List<CodexBlock> magic() {
         List<CodexRow> rows = new ArrayList<>();
         for (MagicType m : MagicType.values()) {
+            if (m.removed()) continue;
             String id = m.name().toLowerCase(Locale.ROOT);
             String soul = CodexData.prettify(m.soulType().toLowerCase(Locale.ROOT)), hit = CodexData.prettify(m.hitEffect().name().toLowerCase(Locale.ROOT));
             String generated = m.displayName() + " belongs to the " + soul + " soul. Its spells hit with " + hit.toLowerCase(Locale.ROOT) + ".";

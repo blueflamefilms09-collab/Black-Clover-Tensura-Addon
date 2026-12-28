@@ -105,7 +105,7 @@ public final class LootVictims {
 
     // ------------------------------------------------------------------ where
     /** The road of the sector the thing stands in, or null outside any sector. */
-    public static Polarity polarityAt(ServerLevel level, LivingEntity dead) { return MegaDungeon.polarityAt(level, dead.blockPosition()); }
+    public static Polarity polarityAt(ServerLevel level, LivingEntity dead) { return MegaDungeon.familyAt(level, dead.blockPosition()); }
 
     /** The signed floor the thing stands on, 0 outside any sector. */
     public static int floorAt(ServerLevel level, LivingEntity dead) { return MegaDungeon.floorAt(level, dead.blockPosition()); }
@@ -120,6 +120,6 @@ public final class LootVictims {
         Sector sector = tag.contains(LabyrinthGuardianEntity.SECTOR_KEY, Tag.TAG_ANY_NUMERIC)
                 ? data.sector(tag.getInt(LabyrinthGuardianEntity.SECTOR_KEY))
                 : data.sectorAt(guardian.blockPosition());
-        return sector == null ? null : new Site(sector.polarity, sector.lastFloor(), sector.theme == null ? "" : sector.theme.id());
+        return sector == null ? null : new Site(sector.family(), sector.familyFloor(), sector.theme == null ? "" : sector.theme.id());
     }
 }

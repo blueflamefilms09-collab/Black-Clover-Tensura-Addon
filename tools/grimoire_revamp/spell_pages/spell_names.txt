@@ -42,6 +42,10 @@ AIR mana_method_dash Dash Rune
 AIR mana_method_body Body Rune
 AIR mana_method_brush Brush Rune
 AIR mana_method_state Rune State
+AIR reinforce_iron Iron Reinforcement
+AIR reinforce_magisteel Magisteel Reinforcement
+AIR reinforce_adamantite Adamantite Reinforcement
+AIR reinforce_hihiirokane Hihi'irokane Reinforcement
 ANTI_MAGIC dispelling_thrust Dispelling Thrust
 ANTI_MAGIC black_sweep Black Sweep
 ANTI_MAGIC black_guard Black Guard
@@ -78,6 +82,10 @@ ANTI_MAGIC mana_method_dash Dash Rune
 ANTI_MAGIC mana_method_body Body Rune
 ANTI_MAGIC mana_method_brush Brush Rune
 ANTI_MAGIC mana_method_state Rune State
+ANTI_MAGIC reinforce_iron Iron Reinforcement
+ANTI_MAGIC reinforce_magisteel Magisteel Reinforcement
+ANTI_MAGIC reinforce_adamantite Adamantite Reinforcement
+ANTI_MAGIC reinforce_hihiirokane Hihi'irokane Reinforcement
 ASH ash_bullets Ash Bullets
 ASH ash_cloud Ash Cloud
 ASH ash_absorbing_formation Ash Absorbing Formation
@@ -126,6 +134,10 @@ ASH mana_method_dash Dash Rune
 ASH mana_method_body Body Rune
 ASH mana_method_brush Brush Rune
 ASH mana_method_state Rune State
+ASH reinforce_iron Iron Reinforcement
+ASH reinforce_magisteel Magisteel Reinforcement
+ASH reinforce_adamantite Adamantite Reinforcement
+ASH reinforce_hihiirokane Hihi'irokane Reinforcement
 BARRIER barrier_strike Barrier Strike
 BARRIER hex_shards Hex Shards
 BARRIER barrier_step Barrier Step
@@ -170,6 +182,10 @@ BARRIER mana_method_dash Dash Rune
 BARRIER mana_method_body Body Rune
 BARRIER mana_method_brush Brush Rune
 BARRIER mana_method_state Rune State
+BARRIER reinforce_iron Iron Reinforcement
+BARRIER reinforce_magisteel Magisteel Reinforcement
+BARRIER reinforce_adamantite Adamantite Reinforcement
+BARRIER reinforce_hihiirokane Hihi'irokane Reinforcement
 BEAST beast_charge Beast Charge
 BEAST lions_roar Lion's Roar
 BEAST beast_form Beast Form
@@ -214,6 +230,10 @@ BEAST mana_method_dash Dash Rune
 BEAST mana_method_body Body Rune
 BEAST mana_method_brush Brush Rune
 BEAST mana_method_state Rune State
+BEAST reinforce_iron Iron Reinforcement
+BEAST reinforce_magisteel Magisteel Reinforcement
+BEAST reinforce_adamantite Adamantite Reinforcement
+BEAST reinforce_hihiirokane Hihi'irokane Reinforcement
 BLACK_OIL black_oil_strike Black Oil Strike
 BLACK_OIL sticky_tar Sticky Tar
 BLACK_OIL curse_filled_nails Black Oil Creation Magic: Curse-Filled Nails
@@ -258,6 +278,10 @@ BLACK_OIL mana_method_dash Dash Rune
 BLACK_OIL mana_method_body Body Rune
 BLACK_OIL mana_method_brush Brush Rune
 BLACK_OIL mana_method_state Rune State
+BLACK_OIL reinforce_iron Iron Reinforcement
+BLACK_OIL reinforce_magisteel Magisteel Reinforcement
+BLACK_OIL reinforce_adamantite Adamantite Reinforcement
+BLACK_OIL reinforce_hihiirokane Hihi'irokane Reinforcement
 BLOOD blood_bullet Blood Bullet
 BLOOD crimson_rain Crimson Rain
 BLOOD blood_pact Blood Pact
@@ -304,6 +328,10 @@ BLOOD mana_method_dash Dash Rune
 BLOOD mana_method_body Body Rune
 BLOOD mana_method_brush Brush Rune
 BLOOD mana_method_state Rune State
+BLOOD reinforce_iron Iron Reinforcement
+BLOOD reinforce_magisteel Magisteel Reinforcement
+BLOOD reinforce_adamantite Adamantite Reinforcement
+BLOOD reinforce_hihiirokane Hihi'irokane Reinforcement
 BODY body_strike Titan Strike
 BODY bullet_fist Bullet Fist
 BODY rapid_barrage Rapid Barrage
@@ -349,6 +377,10 @@ BODY mana_method_dash Dash Rune
 BODY mana_method_body Body Rune
 BODY mana_method_brush Brush Rune
 BODY mana_method_state Rune State
+BODY reinforce_iron Iron Reinforcement
+BODY reinforce_magisteel Magisteel Reinforcement
+BODY reinforce_adamantite Adamantite Reinforcement
+BODY reinforce_hihiirokane Hihi'irokane Reinforcement
 BONE bone_spear Bone Bullets
 BONE bone_armor Bone Armor
 BONE ossuary Eternal Fangs
@@ -396,6 +428,10 @@ BONE mana_method_dash Dash Rune
 BONE mana_method_body Body Rune
 BONE mana_method_brush Brush Rune
 BONE mana_method_state Rune State
+BONE reinforce_iron Iron Reinforcement
+BONE reinforce_magisteel Magisteel Reinforcement
+BONE reinforce_adamantite Adamantite Reinforcement
+BONE reinforce_hihiirokane Hihi'irokane Reinforcement
 BRIAR briar_strike Briar Strike
 BRIAR thorn_lash Thorn Lash
 BRIAR creeping_vines Creeping Vines
@@ -444,6 +480,10 @@ BRIAR mana_method_dash Dash Rune
 BRIAR mana_method_body Body Rune
 BRIAR mana_method_brush Brush Rune
 BRIAR mana_method_state Rune State
+BRIAR reinforce_iron Iron Reinforcement
+BRIAR reinforce_magisteel Magisteel Reinforcement
+BRIAR reinforce_adamantite Adamantite Reinforcement
+BRIAR reinforce_hihiirokane Hihi'irokane Reinforcement
 BRONZE bronze_strike Bronze Strike
 BRONZE verdigris_spit Verdigris Spit
 BRONZE bronze_shrapnel Bronze Shrapnel
@@ -488,6 +528,10 @@ BRONZE mana_method_dash Dash Rune
 BRONZE mana_method_body Body Rune
 BRONZE mana_method_brush Brush Rune
 BRONZE mana_method_state Rune State
+BRONZE reinforce_iron Iron Reinforcement
+BRONZE reinforce_magisteel Magisteel Reinforcement
+BRONZE reinforce_adamantite Adamantite Reinforcement
+BRONZE reinforce_hihiirokane Hihi'irokane Reinforcement
 BUBBLE bubble_strike Bubble Strike
 BUBBLE bubble_barrage Bubble Barrage
 BUBBLE foam_blind Foam Blind
@@ -532,6 +576,10 @@ BUBBLE mana_method_dash Dash Rune
 BUBBLE mana_method_body Body Rune
 BUBBLE mana_method_brush Brush Rune
 BUBBLE mana_method_state Rune State
+BUBBLE reinforce_iron Iron Reinforcement
+BUBBLE reinforce_magisteel Magisteel Reinforcement
+BUBBLE reinforce_adamantite Adamantite Reinforcement
+BUBBLE reinforce_hihiirokane Hihi'irokane Reinforcement
 BUTOH butoh_strike Dance Strike
 BUTOH butoh_flowing_blade Flowing Water Blade
 BUTOH butoh_rhythm_wave Rhythm Wave
@@ -580,6 +628,10 @@ BUTOH mana_method_dash Dash Rune
 BUTOH mana_method_body Body Rune
 BUTOH mana_method_brush Brush Rune
 BUTOH mana_method_state Rune State
+BUTOH reinforce_iron Iron Reinforcement
+BUTOH reinforce_magisteel Magisteel Reinforcement
+BUTOH reinforce_adamantite Adamantite Reinforcement
+BUTOH reinforce_hihiirokane Hihi'irokane Reinforcement
 CHAIN chain_strike Chain Strike
 CHAIN chain_whip Chain Whip
 CHAIN scorpio_chain Scorpio Chain
@@ -624,6 +676,10 @@ CHAIN mana_method_dash Dash Rune
 CHAIN mana_method_body Body Rune
 CHAIN mana_method_brush Brush Rune
 CHAIN mana_method_state Rune State
+CHAIN reinforce_iron Iron Reinforcement
+CHAIN reinforce_magisteel Magisteel Reinforcement
+CHAIN reinforce_adamantite Adamantite Reinforcement
+CHAIN reinforce_hihiirokane Hihi'irokane Reinforcement
 CHERRY_BLOSSOM cherry_blossom_strike Sakura Strike
 CHERRY_BLOSSOM razor_petal_stream Cherry Blossom: Razor Petal Stream
 CHERRY_BLOSSOM petal_fan Cherry Blossom: Petal Fan
@@ -671,6 +727,10 @@ CHERRY_BLOSSOM mana_method_dash Dash Rune
 CHERRY_BLOSSOM mana_method_body Body Rune
 CHERRY_BLOSSOM mana_method_brush Brush Rune
 CHERRY_BLOSSOM mana_method_state Rune State
+CHERRY_BLOSSOM reinforce_iron Iron Reinforcement
+CHERRY_BLOSSOM reinforce_magisteel Magisteel Reinforcement
+CHERRY_BLOSSOM reinforce_adamantite Adamantite Reinforcement
+CHERRY_BLOSSOM reinforce_hihiirokane Hihi'irokane Reinforcement
 COMPASS useless_north Useless North
 COMPASS willful_compass Willful Compass
 COMPASS another_atlas Another Atlas
@@ -716,6 +776,10 @@ COMPASS mana_method_dash Dash Rune
 COMPASS mana_method_body Body Rune
 COMPASS mana_method_brush Brush Rune
 COMPASS mana_method_state Rune State
+COMPASS reinforce_iron Iron Reinforcement
+COMPASS reinforce_magisteel Magisteel Reinforcement
+COMPASS reinforce_adamantite Adamantite Reinforcement
+COMPASS reinforce_hihiirokane Hihi'irokane Reinforcement
 COPPER copper_strike Copper Strike
 COPPER conduction_arc Conduction Arc
 COPPER red_shine_mace Red Shine Mace
@@ -760,6 +824,10 @@ COPPER mana_method_dash Dash Rune
 COPPER mana_method_body Body Rune
 COPPER mana_method_brush Brush Rune
 COPPER mana_method_state Rune State
+COPPER reinforce_iron Iron Reinforcement
+COPPER reinforce_magisteel Magisteel Reinforcement
+COPPER reinforce_adamantite Adamantite Reinforcement
+COPPER reinforce_hihiirokane Hihi'irokane Reinforcement
 COPY echo_bolt Echo Bolt
 COPY copy Copy
 COPY mimic_volley Mimic Volley
@@ -804,6 +872,10 @@ COPY mana_method_dash Dash Rune
 COPY mana_method_body Body Rune
 COPY mana_method_brush Brush Rune
 COPY mana_method_state Rune State
+COPY reinforce_iron Iron Reinforcement
+COPY reinforce_magisteel Magisteel Reinforcement
+COPY reinforce_adamantite Adamantite Reinforcement
+COPY reinforce_hihiirokane Hihi'irokane Reinforcement
 CORUNDUM corundum_strike Corundum Strike
 CORUNDUM ruby_shards Ruby Shards
 CORUNDUM sapphire_lance Sapphire Lance
@@ -848,6 +920,10 @@ CORUNDUM mana_method_dash Dash Rune
 CORUNDUM mana_method_body Body Rune
 CORUNDUM mana_method_brush Brush Rune
 CORUNDUM mana_method_state Rune State
+CORUNDUM reinforce_iron Iron Reinforcement
+CORUNDUM reinforce_magisteel Magisteel Reinforcement
+CORUNDUM reinforce_adamantite Adamantite Reinforcement
+CORUNDUM reinforce_hihiirokane Hihi'irokane Reinforcement
 COTTON sleeping_sheep_strike Sleeping Sheep Strike
 COTTON sheep_cook Sheep Cook
 COTTON sheep_bondage Sheep Bondage
@@ -895,6 +971,10 @@ COTTON mana_method_dash Dash Rune
 COTTON mana_method_body Body Rune
 COTTON mana_method_brush Brush Rune
 COTTON mana_method_state Rune State
+COTTON reinforce_iron Iron Reinforcement
+COTTON reinforce_magisteel Magisteel Reinforcement
+COTTON reinforce_adamantite Adamantite Reinforcement
+COTTON reinforce_hihiirokane Hihi'irokane Reinforcement
 CREATION created_blade Creation: Blade
 CREATION created_wall Creation: Wall
 CREATION arsenal Creation: Arsenal
@@ -940,6 +1020,10 @@ CREATION mana_method_dash Dash Rune
 CREATION mana_method_body Body Rune
 CREATION mana_method_brush Brush Rune
 CREATION mana_method_state Rune State
+CREATION reinforce_iron Iron Reinforcement
+CREATION reinforce_magisteel Magisteel Reinforcement
+CREATION reinforce_adamantite Adamantite Reinforcement
+CREATION reinforce_hihiirokane Hihi'irokane Reinforcement
 CRYSTAL crystal_strike Crystal Strike
 CRYSTAL crystal_shards Crystal Shards
 CRYSTAL prism_beam Prism Beam
@@ -984,6 +1068,10 @@ CRYSTAL mana_method_dash Dash Rune
 CRYSTAL mana_method_body Body Rune
 CRYSTAL mana_method_brush Brush Rune
 CRYSTAL mana_method_state Rune State
+CRYSTAL reinforce_iron Iron Reinforcement
+CRYSTAL reinforce_magisteel Magisteel Reinforcement
+CRYSTAL reinforce_adamantite Adamantite Reinforcement
+CRYSTAL reinforce_hihiirokane Hihi'irokane Reinforcement
 CURSE curse_strike Curse Strike
 CURSE aufwachen_dachs Aufwachen Dachs
 CURSE withering_hex Withering Hex
@@ -1032,6 +1120,10 @@ CURSE mana_method_dash Dash Rune
 CURSE mana_method_body Body Rune
 CURSE mana_method_brush Brush Rune
 CURSE mana_method_state Rune State
+CURSE reinforce_iron Iron Reinforcement
+CURSE reinforce_magisteel Magisteel Reinforcement
+CURSE reinforce_adamantite Adamantite Reinforcement
+CURSE reinforce_hihiirokane Hihi'irokane Reinforcement
 CURSE_WARDING curse_warding_strike Ward Strike
 CURSE_WARDING hex_eater Hex Eater
 CURSE_WARDING curse_cleanse Curse Cleanse
@@ -1077,6 +1169,10 @@ CURSE_WARDING mana_method_dash Dash Rune
 CURSE_WARDING mana_method_body Body Rune
 CURSE_WARDING mana_method_brush Brush Rune
 CURSE_WARDING mana_method_state Rune State
+CURSE_WARDING reinforce_iron Iron Reinforcement
+CURSE_WARDING reinforce_magisteel Magisteel Reinforcement
+CURSE_WARDING reinforce_adamantite Adamantite Reinforcement
+CURSE_WARDING reinforce_hihiirokane Hihi'irokane Reinforcement
 DARK dark_cloaked_afterimage Dark Cloaked Afterimage
 DARK umbral_lance Umbral Lance
 DARK gloom_cloak Gloom Cloak
@@ -1120,6 +1216,10 @@ DARK mana_method_dash Dash Rune
 DARK mana_method_body Body Rune
 DARK mana_method_brush Brush Rune
 DARK mana_method_state Rune State
+DARK reinforce_iron Iron Reinforcement
+DARK reinforce_magisteel Magisteel Reinforcement
+DARK reinforce_adamantite Adamantite Reinforcement
+DARK reinforce_hihiirokane Hihi'irokane Reinforcement
 DEMON_BEAST demon_beast_strike Underworld Beast Strike
 DEMON_BEAST chimera_claw_rend Chimera Claw Rend
 DEMON_BEAST demon_porcupine_stingers Demon Porcupine's Stingers
@@ -1164,6 +1264,10 @@ DEMON_BEAST mana_method_dash Dash Rune
 DEMON_BEAST mana_method_body Body Rune
 DEMON_BEAST mana_method_brush Brush Rune
 DEMON_BEAST mana_method_state Rune State
+DEMON_BEAST reinforce_iron Iron Reinforcement
+DEMON_BEAST reinforce_magisteel Magisteel Reinforcement
+DEMON_BEAST reinforce_adamantite Adamantite Reinforcement
+DEMON_BEAST reinforce_hihiirokane Hihi'irokane Reinforcement
 DEMON_FIRE demon_fire_strike Demon Flame Strike
 DEMON_FIRE black_flame_bullets Black Flame Bullets
 DEMON_FIRE soul_scorch Soul Scorch
@@ -1208,6 +1312,10 @@ DEMON_FIRE mana_method_dash Dash Rune
 DEMON_FIRE mana_method_body Body Rune
 DEMON_FIRE mana_method_brush Brush Rune
 DEMON_FIRE mana_method_state Rune State
+DEMON_FIRE reinforce_iron Iron Reinforcement
+DEMON_FIRE reinforce_magisteel Magisteel Reinforcement
+DEMON_FIRE reinforce_adamantite Adamantite Reinforcement
+DEMON_FIRE reinforce_hihiirokane Hihi'irokane Reinforcement
 DEMON_ICE demon_ice_strike Demon Frost Strike
 DEMON_ICE demon_ice_shards Demon Ice: Frost Shards
 DEMON_ICE demon_ice_lance Demon Ice: Piercing Lance
@@ -1252,6 +1360,10 @@ DEMON_ICE mana_method_dash Dash Rune
 DEMON_ICE mana_method_body Body Rune
 DEMON_ICE mana_method_brush Brush Rune
 DEMON_ICE mana_method_state Rune State
+DEMON_ICE reinforce_iron Iron Reinforcement
+DEMON_ICE reinforce_magisteel Magisteel Reinforcement
+DEMON_ICE reinforce_adamantite Adamantite Reinforcement
+DEMON_ICE reinforce_hihiirokane Hihi'irokane Reinforcement
 DEMON_LIGHT demon_light_strike Demon Light Strike
 DEMON_LIGHT light_sword_of_judgment Demon Light Magic: Light Sword of Judgment
 DEMON_LIGHT blinding_flash Demon Light Magic: Blinding Flash
@@ -1296,6 +1408,10 @@ DEMON_LIGHT mana_method_dash Dash Rune
 DEMON_LIGHT mana_method_body Body Rune
 DEMON_LIGHT mana_method_brush Brush Rune
 DEMON_LIGHT mana_method_state Rune State
+DEMON_LIGHT reinforce_iron Iron Reinforcement
+DEMON_LIGHT reinforce_magisteel Magisteel Reinforcement
+DEMON_LIGHT reinforce_adamantite Adamantite Reinforcement
+DEMON_LIGHT reinforce_hihiirokane Hihi'irokane Reinforcement
 DEMON_WATER demon_water_strike Demon Tide Strike
 DEMON_WATER tidal_push Demon Water Magic: Tidal Push
 DEMON_WATER dark_tide_wave Demon Water Magic: Dark Tide Wave
@@ -1340,6 +1456,10 @@ DEMON_WATER mana_method_dash Dash Rune
 DEMON_WATER mana_method_body Body Rune
 DEMON_WATER mana_method_brush Brush Rune
 DEMON_WATER mana_method_state Rune State
+DEMON_WATER reinforce_iron Iron Reinforcement
+DEMON_WATER reinforce_magisteel Magisteel Reinforcement
+DEMON_WATER reinforce_adamantite Adamantite Reinforcement
+DEMON_WATER reinforce_hihiirokane Hihi'irokane Reinforcement
 DICE elemental_dice Elemental Dice
 DICE fate_die Fate Die
 DICE gamblers_fallacy Gambler's Fallacy
@@ -1384,6 +1504,10 @@ DICE mana_method_dash Dash Rune
 DICE mana_method_body Body Rune
 DICE mana_method_brush Brush Rune
 DICE mana_method_state Rune State
+DICE reinforce_iron Iron Reinforcement
+DICE reinforce_magisteel Magisteel Reinforcement
+DICE reinforce_adamantite Adamantite Reinforcement
+DICE reinforce_hihiirokane Hihi'irokane Reinforcement
 DREAM dream_haze Dream Haze
 DREAM sweet_dream Sweet Dream
 DREAM dream_world Dream World
@@ -1429,6 +1553,10 @@ DREAM mana_method_dash Dash Rune
 DREAM mana_method_body Body Rune
 DREAM mana_method_brush Brush Rune
 DREAM mana_method_state Rune State
+DREAM reinforce_iron Iron Reinforcement
+DREAM reinforce_magisteel Magisteel Reinforcement
+DREAM reinforce_adamantite Adamantite Reinforcement
+DREAM reinforce_hihiirokane Hihi'irokane Reinforcement
 EARTH spike_line Earth Spikes
 EARTH wall Mud Wall Partition
 EARTH mother_earth_split Divided Mother Earth
@@ -1475,6 +1603,10 @@ EARTH mana_method_dash Dash Rune
 EARTH mana_method_body Body Rune
 EARTH mana_method_brush Brush Rune
 EARTH mana_method_state Rune State
+EARTH reinforce_iron Iron Reinforcement
+EARTH reinforce_magisteel Magisteel Reinforcement
+EARTH reinforce_adamantite Adamantite Reinforcement
+EARTH reinforce_hihiirokane Hihi'irokane Reinforcement
 EXPLOSION burst_shot Burst Shot
 EXPLOSION chain_detonation Chain Detonation
 EXPLOSION grand_explosion Grand Explosion
@@ -1519,6 +1651,10 @@ EXPLOSION mana_method_dash Dash Rune
 EXPLOSION mana_method_body Body Rune
 EXPLOSION mana_method_brush Brush Rune
 EXPLOSION mana_method_state Rune State
+EXPLOSION reinforce_iron Iron Reinforcement
+EXPLOSION reinforce_magisteel Magisteel Reinforcement
+EXPLOSION reinforce_adamantite Adamantite Reinforcement
+EXPLOSION reinforce_hihiirokane Hihi'irokane Reinforcement
 EYE eye_strike Eye Strike
 EYE piercing_glance Piercing Glance
 EYE seeker_eyes Seeker Eyes
@@ -1564,6 +1700,10 @@ EYE mana_method_dash Dash Rune
 EYE mana_method_body Body Rune
 EYE mana_method_brush Brush Rune
 EYE mana_method_state Rune State
+EYE reinforce_iron Iron Reinforcement
+EYE reinforce_magisteel Magisteel Reinforcement
+EYE reinforce_adamantite Adamantite Reinforcement
+EYE reinforce_hihiirokane Hihi'irokane Reinforcement
 EYEBALL eyeball_strike Eyeball Strike
 EYEBALL sniper_eye Sniper Eye
 EYEBALL roving_eyes Roving Eyes
@@ -1608,6 +1748,10 @@ EYEBALL mana_method_dash Dash Rune
 EYEBALL mana_method_body Body Rune
 EYEBALL mana_method_brush Brush Rune
 EYEBALL mana_method_state Rune State
+EYEBALL reinforce_iron Iron Reinforcement
+EYEBALL reinforce_magisteel Magisteel Reinforcement
+EYEBALL reinforce_adamantite Adamantite Reinforcement
+EYEBALL reinforce_hihiirokane Hihi'irokane Reinforcement
 FLAME exploding_buckshot Exploding Buckshot
 FLAME grand_slam Grand Slam
 FLAME soul_chain_deathmatch Soul Chain Tag Deathmatch
@@ -1651,6 +1795,10 @@ FLAME mana_method_dash Dash Rune
 FLAME mana_method_body Body Rune
 FLAME mana_method_brush Brush Rune
 FLAME mana_method_state Rune State
+FLAME reinforce_iron Iron Reinforcement
+FLAME reinforce_magisteel Magisteel Reinforcement
+FLAME reinforce_adamantite Adamantite Reinforcement
+FLAME reinforce_hihiirokane Hihi'irokane Reinforcement
 FOOD food_strike Feast Strike
 FOOD fork_skewer Giant Fork
 FOOD carving_cleave Carving Knife
@@ -1696,6 +1844,10 @@ FOOD mana_method_dash Dash Rune
 FOOD mana_method_body Body Rune
 FOOD mana_method_brush Brush Rune
 FOOD mana_method_state Rune State
+FOOD reinforce_iron Iron Reinforcement
+FOOD reinforce_magisteel Magisteel Reinforcement
+FOOD reinforce_adamantite Adamantite Reinforcement
+FOOD reinforce_hihiirokane Hihi'irokane Reinforcement
 FUNGUS fungus_strike Spore Strike
 FUNGUS spore_burst Spore Burst
 FUNGUS mycelium_roots Mycelium Roots
@@ -1740,6 +1892,10 @@ FUNGUS mana_method_dash Dash Rune
 FUNGUS mana_method_body Body Rune
 FUNGUS mana_method_brush Brush Rune
 FUNGUS mana_method_state Rune State
+FUNGUS reinforce_iron Iron Reinforcement
+FUNGUS reinforce_magisteel Magisteel Reinforcement
+FUNGUS reinforce_adamantite Adamantite Reinforcement
+FUNGUS reinforce_hihiirokane Hihi'irokane Reinforcement
 GAME game_board Game Board
 GAME monster_toy Monster Toy
 GAME temple_shuffle Temple Shuffle
@@ -1784,6 +1940,10 @@ GAME mana_method_dash Dash Rune
 GAME mana_method_body Body Rune
 GAME mana_method_brush Brush Rune
 GAME mana_method_state Rune State
+GAME reinforce_iron Iron Reinforcement
+GAME reinforce_magisteel Magisteel Reinforcement
+GAME reinforce_adamantite Adamantite Reinforcement
+GAME reinforce_hihiirokane Hihi'irokane Reinforcement
 GEL gel_strike Gel Strike
 GEL sticky_gel Sticky Gel
 GEL gel_burst Gel Burst
@@ -1828,6 +1988,10 @@ GEL mana_method_dash Dash Rune
 GEL mana_method_body Body Rune
 GEL mana_method_brush Brush Rune
 GEL mana_method_state Rune State
+GEL reinforce_iron Iron Reinforcement
+GEL reinforce_magisteel Magisteel Reinforcement
+GEL reinforce_adamantite Adamantite Reinforcement
+GEL reinforce_hihiirokane Hihi'irokane Reinforcement
 GLASS glass_strike Glass Strike
 GLASS shard_volley Shard Volley
 GLASS glass_lance Glass Lance
@@ -1872,6 +2036,10 @@ GLASS mana_method_dash Dash Rune
 GLASS mana_method_body Body Rune
 GLASS mana_method_brush Brush Rune
 GLASS mana_method_state Rune State
+GLASS reinforce_iron Iron Reinforcement
+GLASS reinforce_magisteel Magisteel Reinforcement
+GLASS reinforce_adamantite Adamantite Reinforcement
+GLASS reinforce_hihiirokane Hihi'irokane Reinforcement
 GRAVITY heavy_infighting Heavy Infighting
 GRAVITY demon_king Presence of the Demon King
 GRAVITY gravity_sphere Gravity Sphere
@@ -1919,50 +2087,10 @@ GRAVITY mana_method_dash Dash Rune
 GRAVITY mana_method_body Body Rune
 GRAVITY mana_method_brush Brush Rune
 GRAVITY mana_method_state Rune State
-HAIR attribute_bolt Hair Bolt
-HAIR attribute_cut Hair Manifestation
-HAIR attribute_field Hair Field
-HAIR attribute_domain Hair Domain
-HAIR attribute_guard Hair Guard
-HAIR hair_lash Hair Lash
-HAIR hair_bind Hair Bind
-HAIR hair_cocoon Hair Cocoon
-HAIR hair_weave Hair Weave
-HAIR hair_mane Mane of a Hundred Strands
-HAIR hair_reach Hair Reach
-HAIR hair_needles Hair Needles
-HAIR hair_wall Hair Wall
-HAIR hair_spear Hair Spear
-HAIR hair_forest Hair Forest
-HAIR ultimate_hair Ultimate Hair Magic: Thousand Strand Binding
-HAIR devil_union Devil Union
-HAIR summon_grimoire Summon Grimoire
-HAIR store_weapon Store Weapon
-HAIR draw_weapon Draw Weapon
-HAIR mana_strike Mana Strike
-HAIR mana_zone Mana Zone
-HAIR signature_spell Signature Spell
-HAIR born_spell_2 Fusion Spell
-HAIR born_spell_3 Born Spell
-HAIR zone_omni_volley Omni Volley
-HAIR zone_pressure_space Pressure Space
-HAIR true_magic_rune_array True Magic
-HAIR spirit_call Summon Spirit
-HAIR spirit_combat Spirit Combat Mode
-HAIR spirit_ability_1 Spirit Ability 1
-HAIR spirit_ability_2 Spirit Ability 2
-HAIR spirit_ability_3 Spirit Ability 3
-HAIR spirit_ability_4 Spirit Ability 4
-HAIR mana_method_fire Flame Rune
-HAIR mana_method_water Water Rune
-HAIR mana_method_wind Wind Rune
-HAIR mana_method_earth Earth Rune
-HAIR mana_method_true True Magic Rune
-HAIR mana_method_air_step Air Step Rune
-HAIR mana_method_dash Dash Rune
-HAIR mana_method_body Body Rune
-HAIR mana_method_brush Brush Rune
-HAIR mana_method_state Rune State
+GRAVITY reinforce_iron Iron Reinforcement
+GRAVITY reinforce_magisteel Magisteel Reinforcement
+GRAVITY reinforce_adamantite Adamantite Reinforcement
+GRAVITY reinforce_hihiirokane Hihi'irokane Reinforcement
 ICE frost_lance Frost Lance
 ICE ice_prison Ice Prison
 ICE frost_ball Frost Ball
@@ -2007,6 +2135,10 @@ ICE mana_method_dash Dash Rune
 ICE mana_method_body Body Rune
 ICE mana_method_brush Brush Rune
 ICE mana_method_state Rune State
+ICE reinforce_iron Iron Reinforcement
+ICE reinforce_magisteel Magisteel Reinforcement
+ICE reinforce_adamantite Adamantite Reinforcement
+ICE reinforce_hihiirokane Hihi'irokane Reinforcement
 ICE_WEDGE ice_wedge_strike Wedge Strike
 ICE_WEDGE wedge_volley Ice Wedge: Wedge Volley
 ICE_WEDGE wedge_driver Ice Wedge: Wedge Driver
@@ -2051,6 +2183,10 @@ ICE_WEDGE mana_method_dash Dash Rune
 ICE_WEDGE mana_method_body Body Rune
 ICE_WEDGE mana_method_brush Brush Rune
 ICE_WEDGE mana_method_state Rune State
+ICE_WEDGE reinforce_iron Iron Reinforcement
+ICE_WEDGE reinforce_magisteel Magisteel Reinforcement
+ICE_WEDGE reinforce_adamantite Adamantite Reinforcement
+ICE_WEDGE reinforce_hihiirokane Hihi'irokane Reinforcement
 ILLUSION phantom_strike Phantom Strike
 ILLUSION decoy Decoy
 ILLUSION mass_illusion Mass Illusion
@@ -2095,6 +2231,10 @@ ILLUSION mana_method_dash Dash Rune
 ILLUSION mana_method_body Body Rune
 ILLUSION mana_method_brush Brush Rune
 ILLUSION mana_method_state Rune State
+ILLUSION reinforce_iron Iron Reinforcement
+ILLUSION reinforce_magisteel Magisteel Reinforcement
+ILLUSION reinforce_adamantite Adamantite Reinforcement
+ILLUSION reinforce_hihiirokane Hihi'irokane Reinforcement
 IRON iron_strike Iron Strike
 IRON iron_bullet Iron Bullet
 IRON iron_shrapnel Iron Shrapnel
@@ -2139,6 +2279,10 @@ IRON mana_method_dash Dash Rune
 IRON mana_method_body Body Rune
 IRON mana_method_brush Brush Rune
 IRON mana_method_state Rune State
+IRON reinforce_iron Iron Reinforcement
+IRON reinforce_magisteel Magisteel Reinforcement
+IRON reinforce_adamantite Adamantite Reinforcement
+IRON reinforce_hihiirokane Hihi'irokane Reinforcement
 KEY key_strike Key Strike
 KEY skeleton_keys Skeleton Keys
 KEY janus_baptism Janus Baptism
@@ -2183,6 +2327,10 @@ KEY mana_method_dash Dash Rune
 KEY mana_method_body Body Rune
 KEY mana_method_brush Brush Rune
 KEY mana_method_state Rune State
+KEY reinforce_iron Iron Reinforcement
+KEY reinforce_magisteel Magisteel Reinforcement
+KEY reinforce_adamantite Adamantite Reinforcement
+KEY reinforce_hihiirokane Hihi'irokane Reinforcement
 KOTODAMA halt Halt
 KOTODAMA shatter Shatter
 KOTODAMA heal Heal
@@ -2228,6 +2376,10 @@ KOTODAMA mana_method_dash Dash Rune
 KOTODAMA mana_method_body Body Rune
 KOTODAMA mana_method_brush Brush Rune
 KOTODAMA mana_method_state Rune State
+KOTODAMA reinforce_iron Iron Reinforcement
+KOTODAMA reinforce_magisteel Magisteel Reinforcement
+KOTODAMA reinforce_adamantite Adamantite Reinforcement
+KOTODAMA reinforce_hihiirokane Hihi'irokane Reinforcement
 LEGION legion_strike Legion Strike
 LEGION pawn_march Pawn March
 LEGION muster_soldiers Muster Soldiers
@@ -2272,6 +2424,10 @@ LEGION mana_method_dash Dash Rune
 LEGION mana_method_body Body Rune
 LEGION mana_method_brush Brush Rune
 LEGION mana_method_state Rune State
+LEGION reinforce_iron Iron Reinforcement
+LEGION reinforce_magisteel Magisteel Reinforcement
+LEGION reinforce_adamantite Adamantite Reinforcement
+LEGION reinforce_hihiirokane Hihi'irokane Reinforcement
 LIGHT judgment Light Sword of Judgment
 LIGHT divine_punishment Light Shaft of Divine Punishment
 LIGHT healing_ray Healing Ray of Light
@@ -2325,6 +2481,10 @@ LIGHT mana_method_dash Dash Rune
 LIGHT mana_method_body Body Rune
 LIGHT mana_method_brush Brush Rune
 LIGHT mana_method_state Rune State
+LIGHT reinforce_iron Iron Reinforcement
+LIGHT reinforce_magisteel Magisteel Reinforcement
+LIGHT reinforce_adamantite Adamantite Reinforcement
+LIGHT reinforce_hihiirokane Hihi'irokane Reinforcement
 LIGHTNING chain Chain Lightning
 LIGHTNING thunder_boots Thunder God's Boots
 LIGHTNING thunder_lance Thunder Lance
@@ -2378,6 +2538,10 @@ LIGHTNING mana_method_dash Dash Rune
 LIGHTNING mana_method_body Body Rune
 LIGHTNING mana_method_brush Brush Rune
 LIGHTNING mana_method_state Rune State
+LIGHTNING reinforce_iron Iron Reinforcement
+LIGHTNING reinforce_magisteel Magisteel Reinforcement
+LIGHTNING reinforce_adamantite Adamantite Reinforcement
+LIGHTNING reinforce_hihiirokane Hihi'irokane Reinforcement
 MAGMA magma_bullet Magma Bullet
 MAGMA magma_pool Magma Pool
 MAGMA eruption Eruption
@@ -2422,6 +2586,10 @@ MAGMA mana_method_dash Dash Rune
 MAGMA mana_method_body Body Rune
 MAGMA mana_method_brush Brush Rune
 MAGMA mana_method_state Rune State
+MAGMA reinforce_iron Iron Reinforcement
+MAGMA reinforce_magisteel Magisteel Reinforcement
+MAGMA reinforce_adamantite Adamantite Reinforcement
+MAGMA reinforce_hihiirokane Hihi'irokane Reinforcement
 MEMORY attribute_bolt Memory: Recollection Bolt
 MEMORY attribute_cut Memory: Replay Line
 MEMORY attribute_field Memory: Forgetting Field
@@ -2466,6 +2634,10 @@ MEMORY mana_method_dash Dash Rune
 MEMORY mana_method_body Body Rune
 MEMORY mana_method_brush Brush Rune
 MEMORY mana_method_state Rune State
+MEMORY reinforce_iron Iron Reinforcement
+MEMORY reinforce_magisteel Magisteel Reinforcement
+MEMORY reinforce_adamantite Adamantite Reinforcement
+MEMORY reinforce_hihiirokane Hihi'irokane Reinforcement
 MERCURY silver_blade Silver Blade
 MERCURY mercury_shield Silver Guardian
 MERCURY mercury_rain Mercury Magic: Silver Rain
@@ -2514,6 +2686,10 @@ MERCURY mana_method_dash Dash Rune
 MERCURY mana_method_body Body Rune
 MERCURY mana_method_brush Brush Rune
 MERCURY mana_method_state Rune State
+MERCURY reinforce_iron Iron Reinforcement
+MERCURY reinforce_magisteel Magisteel Reinforcement
+MERCURY reinforce_adamantite Adamantite Reinforcement
+MERCURY reinforce_hihiirokane Hihi'irokane Reinforcement
 MINERAL attribute_bolt Mineral Bolt
 MINERAL attribute_cut Mineral Manifestation
 MINERAL attribute_field Mineral Field
@@ -2559,6 +2735,10 @@ MINERAL mana_method_dash Dash Rune
 MINERAL mana_method_body Body Rune
 MINERAL mana_method_brush Brush Rune
 MINERAL mana_method_state Rune State
+MINERAL reinforce_iron Iron Reinforcement
+MINERAL reinforce_magisteel Magisteel Reinforcement
+MINERAL reinforce_adamantite Adamantite Reinforcement
+MINERAL reinforce_hihiirokane Hihi'irokane Reinforcement
 MIRROR reflect_refrain Reflect Refrain
 MIRROR real_double Real Double
 MIRROR reflect_ray Reflect Ray
@@ -2608,6 +2788,10 @@ MIRROR mana_method_dash Dash Rune
 MIRROR mana_method_body Body Rune
 MIRROR mana_method_brush Brush Rune
 MIRROR mana_method_state Rune State
+MIRROR reinforce_iron Iron Reinforcement
+MIRROR reinforce_magisteel Magisteel Reinforcement
+MIRROR reinforce_adamantite Adamantite Reinforcement
+MIRROR reinforce_hihiirokane Hihi'irokane Reinforcement
 MIST mist_veil Mist Veil
 MIST mist_step Mist Step
 MIST mist_prison Mist Prison
@@ -2652,6 +2836,10 @@ MIST mana_method_dash Dash Rune
 MIST mana_method_body Body Rune
 MIST mana_method_brush Brush Rune
 MIST mana_method_state Rune State
+MIST reinforce_iron Iron Reinforcement
+MIST reinforce_magisteel Magisteel Reinforcement
+MIST reinforce_adamantite Adamantite Reinforcement
+MIST reinforce_hihiirokane Hihi'irokane Reinforcement
 MODIFICATION attribute_bolt Modification: Dissection Needles
 MODIFICATION attribute_cut Modification: Clawed Tendrils
 MODIFICATION attribute_field Modification: Structural Unravel
@@ -2696,6 +2884,10 @@ MODIFICATION mana_method_dash Dash Rune
 MODIFICATION mana_method_body Body Rune
 MODIFICATION mana_method_brush Brush Rune
 MODIFICATION mana_method_state Rune State
+MODIFICATION reinforce_iron Iron Reinforcement
+MODIFICATION reinforce_magisteel Magisteel Reinforcement
+MODIFICATION reinforce_adamantite Adamantite Reinforcement
+MODIFICATION reinforce_hihiirokane Hihi'irokane Reinforcement
 MUCUS attribute_bolt Mucus Magic: Mucus Shot
 MUCUS attribute_cut Mucus Magic: Mucus Tendril
 MUCUS attribute_field Mucus Magic: Sticky Field
@@ -2740,6 +2932,10 @@ MUCUS mana_method_dash Dash Rune
 MUCUS mana_method_body Body Rune
 MUCUS mana_method_brush Brush Rune
 MUCUS mana_method_state Rune State
+MUCUS reinforce_iron Iron Reinforcement
+MUCUS reinforce_magisteel Magisteel Reinforcement
+MUCUS reinforce_adamantite Adamantite Reinforcement
+MUCUS reinforce_hihiirokane Hihi'irokane Reinforcement
 MUD attribute_bolt Mud Magic: Mud Ball
 MUD attribute_cut Mud Magic: Mud Wave
 MUD attribute_field Mud Magic: Mud Pit
@@ -2784,6 +2980,10 @@ MUD mana_method_dash Dash Rune
 MUD mana_method_body Body Rune
 MUD mana_method_brush Brush Rune
 MUD mana_method_state Rune State
+MUD reinforce_iron Iron Reinforcement
+MUD reinforce_magisteel Magisteel Reinforcement
+MUD reinforce_adamantite Adamantite Reinforcement
+MUD reinforce_hihiirokane Hihi'irokane Reinforcement
 NAIL attribute_bolt Nail Bolt
 NAIL attribute_cut Nail Manifestation
 NAIL attribute_field Nail Field
@@ -2828,6 +3028,10 @@ NAIL mana_method_dash Dash Rune
 NAIL mana_method_body Body Rune
 NAIL mana_method_brush Brush Rune
 NAIL mana_method_state Rune State
+NAIL reinforce_iron Iron Reinforcement
+NAIL reinforce_magisteel Magisteel Reinforcement
+NAIL reinforce_adamantite Adamantite Reinforcement
+NAIL reinforce_hihiirokane Hihi'irokane Reinforcement
 PAINTING brushstroke Brushstroke
 PAINTING spring_of_restriction Spring of Restriction
 PAINTING camouflage Camouflage
@@ -2885,6 +3089,10 @@ PAINTING mana_method_dash Dash Rune
 PAINTING mana_method_body Body Rune
 PAINTING mana_method_brush Brush Rune
 PAINTING mana_method_state Rune State
+PAINTING reinforce_iron Iron Reinforcement
+PAINTING reinforce_magisteel Magisteel Reinforcement
+PAINTING reinforce_adamantite Adamantite Reinforcement
+PAINTING reinforce_hihiirokane Hihi'irokane Reinforcement
 PERMEATION attribute_bolt Permeation Bolt
 PERMEATION attribute_cut Permeation Manifestation
 PERMEATION attribute_field Permeation Field
@@ -2929,6 +3137,10 @@ PERMEATION mana_method_dash Dash Rune
 PERMEATION mana_method_body Body Rune
 PERMEATION mana_method_brush Brush Rune
 PERMEATION mana_method_state Rune State
+PERMEATION reinforce_iron Iron Reinforcement
+PERMEATION reinforce_magisteel Magisteel Reinforcement
+PERMEATION reinforce_adamantite Adamantite Reinforcement
+PERMEATION reinforce_hihiirokane Hihi'irokane Reinforcement
 PLANT guidepost Magic Flower Guidepost
 PLANT hundred_flowers Dream World of a Hundred Flowers
 PLANT yggdrasil World Tree Magic: Yggdrasil
@@ -2979,6 +3191,10 @@ PLANT mana_method_dash Dash Rune
 PLANT mana_method_body Body Rune
 PLANT mana_method_brush Brush Rune
 PLANT mana_method_state Rune State
+PLANT reinforce_iron Iron Reinforcement
+PLANT reinforce_magisteel Magisteel Reinforcement
+PLANT reinforce_adamantite Adamantite Reinforcement
+PLANT reinforce_hihiirokane Hihi'irokane Reinforcement
 POISON venom_bolt Aufwachen Dachs
 POISON toxic_cloud Violett Schirm
 POISON plague_nova Basilisk's Breath
@@ -3026,6 +3242,10 @@ POISON mana_method_dash Dash Rune
 POISON mana_method_body Body Rune
 POISON mana_method_brush Brush Rune
 POISON mana_method_state Rune State
+POISON reinforce_iron Iron Reinforcement
+POISON reinforce_magisteel Magisteel Reinforcement
+POISON reinforce_adamantite Adamantite Reinforcement
+POISON reinforce_hihiirokane Hihi'irokane Reinforcement
 POISON_PLANT attribute_bolt Poison Plant Magic: Venom Thorn
 POISON_PLANT attribute_cut Poison Plant Magic: Burrowing Venom Vine
 POISON_PLANT attribute_field Poison Plant Magic: Miasma Bloom
@@ -3070,6 +3290,10 @@ POISON_PLANT mana_method_dash Dash Rune
 POISON_PLANT mana_method_body Body Rune
 POISON_PLANT mana_method_brush Brush Rune
 POISON_PLANT mana_method_state Rune State
+POISON_PLANT reinforce_iron Iron Reinforcement
+POISON_PLANT reinforce_magisteel Magisteel Reinforcement
+POISON_PLANT reinforce_adamantite Adamantite Reinforcement
+POISON_PLANT reinforce_hihiirokane Hihi'irokane Reinforcement
 RECOMBINATION mana_corkscrew Mana Corkscrew
 RECOMBINATION bulwark Recombination: Bulwark
 RECOMBINATION room_swap Recombination: Room Swap
@@ -3118,6 +3342,10 @@ RECOMBINATION mana_method_dash Dash Rune
 RECOMBINATION mana_method_body Body Rune
 RECOMBINATION mana_method_brush Brush Rune
 RECOMBINATION mana_method_state Rune State
+RECOMBINATION reinforce_iron Iron Reinforcement
+RECOMBINATION reinforce_magisteel Magisteel Reinforcement
+RECOMBINATION reinforce_adamantite Adamantite Reinforcement
+RECOMBINATION reinforce_hihiirokane Hihi'irokane Reinforcement
 RED_OCHRE attribute_bolt Red Ochre Bolt
 RED_OCHRE attribute_cut Red Ochre Manifestation
 RED_OCHRE attribute_field Red Ochre Field
@@ -3162,50 +3390,10 @@ RED_OCHRE mana_method_dash Dash Rune
 RED_OCHRE mana_method_body Body Rune
 RED_OCHRE mana_method_brush Brush Rune
 RED_OCHRE mana_method_state Rune State
-REINFORCEMENT iron_fist Iron Fist
-REINFORCEMENT mana_reinforcement Mana Reinforcement
-REINFORCEMENT full_body Full Body Reinforcement
-REINFORCEMENT palm_strike Palm Strike
-REINFORCEMENT titan_stomp Titan Stomp
-REINFORCEMENT leg_strength_boost Leg Strength Boost
-REINFORCEMENT rushing_fist Rushing Fist
-REINFORCEMENT reinforced_guard Reinforced Guard
-REINFORCEMENT arm_strength_boost Arm Strength Boost
-REINFORCEMENT shoulder_charge Shoulder Charge
-REINFORCEMENT rising_kick Rising Kick
-REINFORCEMENT ironclad_body Ironclad Body
-REINFORCEMENT fist_barrage Hundred-Fist Barrage
-REINFORCEMENT skyfall_smash Skyfall Smash
-REINFORCEMENT titan_body Titan Body
-REINFORCEMENT ultimate_reinforcement Ultimate Reinforcement Magic: Titan's Final Fist
-REINFORCEMENT devil_union Devil Union
-REINFORCEMENT summon_grimoire Summon Grimoire
-REINFORCEMENT store_weapon Store Weapon
-REINFORCEMENT draw_weapon Draw Weapon
-REINFORCEMENT mana_strike Mana Strike
-REINFORCEMENT mana_zone Mana Zone
-REINFORCEMENT signature_spell Signature Spell
-REINFORCEMENT born_spell_2 Fusion Spell
-REINFORCEMENT born_spell_3 Born Spell
-REINFORCEMENT zone_omni_volley Omni Volley
-REINFORCEMENT zone_pressure_space Pressure Space
-REINFORCEMENT true_magic_rune_array True Magic
-REINFORCEMENT spirit_call Summon Spirit
-REINFORCEMENT spirit_combat Spirit Combat Mode
-REINFORCEMENT spirit_ability_1 Spirit Ability 1
-REINFORCEMENT spirit_ability_2 Spirit Ability 2
-REINFORCEMENT spirit_ability_3 Spirit Ability 3
-REINFORCEMENT spirit_ability_4 Spirit Ability 4
-REINFORCEMENT mana_method_fire Flame Rune
-REINFORCEMENT mana_method_water Water Rune
-REINFORCEMENT mana_method_wind Wind Rune
-REINFORCEMENT mana_method_earth Earth Rune
-REINFORCEMENT mana_method_true True Magic Rune
-REINFORCEMENT mana_method_air_step Air Step Rune
-REINFORCEMENT mana_method_dash Dash Rune
-REINFORCEMENT mana_method_body Body Rune
-REINFORCEMENT mana_method_brush Brush Rune
-REINFORCEMENT mana_method_state Rune State
+RED_OCHRE reinforce_iron Iron Reinforcement
+RED_OCHRE reinforce_magisteel Magisteel Reinforcement
+RED_OCHRE reinforce_adamantite Adamantite Reinforcement
+RED_OCHRE reinforce_hihiirokane Hihi'irokane Reinforcement
 ROCK attribute_bolt Rock Bolt
 ROCK attribute_cut Rock Manifestation
 ROCK attribute_field Rock Field
@@ -3250,6 +3438,10 @@ ROCK mana_method_dash Dash Rune
 ROCK mana_method_body Body Rune
 ROCK mana_method_brush Brush Rune
 ROCK mana_method_state Rune State
+ROCK reinforce_iron Iron Reinforcement
+ROCK reinforce_magisteel Magisteel Reinforcement
+ROCK reinforce_adamantite Adamantite Reinforcement
+ROCK reinforce_hihiirokane Hihi'irokane Reinforcement
 SAND sand_spear Sand Spear
 SAND sandstorm Sandstorm
 SAND quicksand_tomb Quicksand Tomb
@@ -3294,6 +3486,10 @@ SAND mana_method_dash Dash Rune
 SAND mana_method_body Body Rune
 SAND mana_method_brush Brush Rune
 SAND mana_method_state Rune State
+SAND reinforce_iron Iron Reinforcement
+SAND reinforce_magisteel Magisteel Reinforcement
+SAND reinforce_adamantite Adamantite Reinforcement
+SAND reinforce_hihiirokane Hihi'irokane Reinforcement
 SANDSTONE attribute_bolt Sandstone Bolt
 SANDSTONE attribute_cut Sandstone Manifestation
 SANDSTONE attribute_field Sandstone Field
@@ -3338,6 +3534,10 @@ SANDSTONE mana_method_dash Dash Rune
 SANDSTONE mana_method_body Body Rune
 SANDSTONE mana_method_brush Brush Rune
 SANDSTONE mana_method_state Rune State
+SANDSTONE reinforce_iron Iron Reinforcement
+SANDSTONE reinforce_magisteel Magisteel Reinforcement
+SANDSTONE reinforce_adamantite Adamantite Reinforcement
+SANDSTONE reinforce_hihiirokane Hihi'irokane Reinforcement
 SCALE attribute_bolt Scale Bolt
 SCALE attribute_cut Scale Manifestation
 SCALE attribute_field Scale Field
@@ -3382,6 +3582,10 @@ SCALE mana_method_dash Dash Rune
 SCALE mana_method_body Body Rune
 SCALE mana_method_brush Brush Rune
 SCALE mana_method_state Rune State
+SCALE reinforce_iron Iron Reinforcement
+SCALE reinforce_magisteel Magisteel Reinforcement
+SCALE reinforce_adamantite Adamantite Reinforcement
+SCALE reinforce_hihiirokane Hihi'irokane Reinforcement
 SEALING seal Seal
 SEALING grand_seal Grand Seal
 SEALING sealing_chains Seal Magic: Sealing Chains
@@ -3432,6 +3636,10 @@ SEALING mana_method_dash Dash Rune
 SEALING mana_method_body Body Rune
 SEALING mana_method_brush Brush Rune
 SEALING mana_method_state Rune State
+SEALING reinforce_iron Iron Reinforcement
+SEALING reinforce_magisteel Magisteel Reinforcement
+SEALING reinforce_adamantite Adamantite Reinforcement
+SEALING reinforce_hihiirokane Hihi'irokane Reinforcement
 SHADOW shadow_step Dark Garden Invitation
 SHADOW shadow_bind Kids' Playground
 SHADOW shadow_realm Shadow Realm
@@ -3486,6 +3694,10 @@ SHADOW mana_method_dash Dash Rune
 SHADOW mana_method_body Body Rune
 SHADOW mana_method_brush Brush Rune
 SHADOW mana_method_state Rune State
+SHADOW reinforce_iron Iron Reinforcement
+SHADOW reinforce_magisteel Magisteel Reinforcement
+SHADOW reinforce_adamantite Adamantite Reinforcement
+SHADOW reinforce_hihiirokane Hihi'irokane Reinforcement
 SHAKUDO attribute_bolt Shakudo Bolt
 SHAKUDO attribute_cut Shakudo Manifestation
 SHAKUDO attribute_field Shakudo Field
@@ -3530,50 +3742,10 @@ SHAKUDO mana_method_dash Dash Rune
 SHAKUDO mana_method_body Body Rune
 SHAKUDO mana_method_brush Brush Rune
 SHAKUDO mana_method_state Rune State
-SKIN attribute_bolt Skin Bolt
-SKIN attribute_cut Skin Manifestation
-SKIN attribute_field Skin Field
-SKIN attribute_domain Skin Domain
-SKIN attribute_guard Skin Guard
-SKIN skin_leather_lash Skin Magic: Leather Lash
-SKIN skin_hardened_hide Skin Magic: Hardened Hide
-SKIN soft_skin Skin Magic: Soft Skin
-SKIN peeling_skin Skin Magic: Peeling Skin
-SKIN skin_bristling_hide Skin Magic: Bristling Hide
-SKIN skin_graft Skin Magic: Skin Graft
-SKIN skin_stretch Skin Magic: Stretching Skin
-SKIN skin_wrap Skin Magic: Skin Wrap
-SKIN skin_blistering_field Skin Magic: Blistering Field
-SKIN skin_cast_off Skin Magic: Cast-Off Skin
-SKIN ultimate_skin Ultimate Skin Magic: Second Skin Rend
-SKIN devil_union Devil Union
-SKIN summon_grimoire Summon Grimoire
-SKIN store_weapon Store Weapon
-SKIN draw_weapon Draw Weapon
-SKIN mana_strike Mana Strike
-SKIN mana_zone Mana Zone
-SKIN signature_spell Signature Spell
-SKIN born_spell_2 Fusion Spell
-SKIN born_spell_3 Born Spell
-SKIN zone_omni_volley Omni Volley
-SKIN zone_pressure_space Pressure Space
-SKIN true_magic_rune_array True Magic
-SKIN spirit_call Summon Spirit
-SKIN spirit_combat Spirit Combat Mode
-SKIN spirit_ability_1 Spirit Ability 1
-SKIN spirit_ability_2 Spirit Ability 2
-SKIN spirit_ability_3 Spirit Ability 3
-SKIN spirit_ability_4 Spirit Ability 4
-SKIN mana_method_fire Flame Rune
-SKIN mana_method_water Water Rune
-SKIN mana_method_wind Wind Rune
-SKIN mana_method_earth Earth Rune
-SKIN mana_method_true True Magic Rune
-SKIN mana_method_air_step Air Step Rune
-SKIN mana_method_dash Dash Rune
-SKIN mana_method_body Body Rune
-SKIN mana_method_brush Brush Rune
-SKIN mana_method_state Rune State
+SHAKUDO reinforce_iron Iron Reinforcement
+SHAKUDO reinforce_magisteel Magisteel Reinforcement
+SHAKUDO reinforce_adamantite Adamantite Reinforcement
+SHAKUDO reinforce_hihiirokane Hihi'irokane Reinforcement
 SLASH slash_wave Slash Wave
 SLASH forearm_blades Forearm Blades
 SLASH ripper_dash Ripper Dash
@@ -3620,6 +3792,10 @@ SLASH mana_method_dash Dash Rune
 SLASH mana_method_body Body Rune
 SLASH mana_method_brush Brush Rune
 SLASH mana_method_state Rune State
+SLASH reinforce_iron Iron Reinforcement
+SLASH reinforce_magisteel Magisteel Reinforcement
+SLASH reinforce_adamantite Adamantite Reinforcement
+SLASH reinforce_hihiirokane Hihi'irokane Reinforcement
 SMOKE attribute_bolt Smoke Bullet
 SMOKE attribute_cut Smoke Serpent
 SMOKE attribute_field Smoke Screen
@@ -3664,6 +3840,10 @@ SMOKE mana_method_dash Dash Rune
 SMOKE mana_method_body Body Rune
 SMOKE mana_method_brush Brush Rune
 SMOKE mana_method_state Rune State
+SMOKE reinforce_iron Iron Reinforcement
+SMOKE reinforce_magisteel Magisteel Reinforcement
+SMOKE reinforce_adamantite Adamantite Reinforcement
+SMOKE reinforce_hihiirokane Hihi'irokane Reinforcement
 SNOW attribute_bolt Snow Bullet
 SNOW attribute_cut Snow Crescent
 SNOW attribute_field Blizzard
@@ -3708,6 +3888,10 @@ SNOW mana_method_dash Dash Rune
 SNOW mana_method_body Body Rune
 SNOW mana_method_brush Brush Rune
 SNOW mana_method_state Rune State
+SNOW reinforce_iron Iron Reinforcement
+SNOW reinforce_magisteel Magisteel Reinforcement
+SNOW reinforce_adamantite Adamantite Reinforcement
+SNOW reinforce_hihiirokane Hihi'irokane Reinforcement
 SONG attribute_bolt Song: Staccato Bolt
 SONG attribute_cut Song: Glissando
 SONG attribute_field Song: Choir Field
@@ -3755,6 +3939,10 @@ SONG mana_method_dash Dash Rune
 SONG mana_method_body Body Rune
 SONG mana_method_brush Brush Rune
 SONG mana_method_state Rune State
+SONG reinforce_iron Iron Reinforcement
+SONG reinforce_magisteel Magisteel Reinforcement
+SONG reinforce_adamantite Adamantite Reinforcement
+SONG reinforce_hihiirokane Hihi'irokane Reinforcement
 SOUL attribute_bolt Soul: Soul Flame Bolt
 SOUL attribute_cut Soul: Soul Sever
 SOUL attribute_field Soul: Soul Vortex
@@ -3801,6 +3989,10 @@ SOUL mana_method_dash Dash Rune
 SOUL mana_method_body Body Rune
 SOUL mana_method_brush Brush Rune
 SOUL mana_method_state Rune State
+SOUL reinforce_iron Iron Reinforcement
+SOUL reinforce_magisteel Magisteel Reinforcement
+SOUL reinforce_adamantite Adamantite Reinforcement
+SOUL reinforce_hihiirokane Hihi'irokane Reinforcement
 SOUL_CORPSE attribute_bolt Soul Corpse: Marionette Thread
 SOUL_CORPSE attribute_cut Soul Corpse: Puppet Strings
 SOUL_CORPSE attribute_field Soul Corpse: Grave Field
@@ -3851,6 +4043,10 @@ SOUL_CORPSE mana_method_dash Dash Rune
 SOUL_CORPSE mana_method_body Body Rune
 SOUL_CORPSE mana_method_brush Brush Rune
 SOUL_CORPSE mana_method_state Rune State
+SOUL_CORPSE reinforce_iron Iron Reinforcement
+SOUL_CORPSE reinforce_magisteel Magisteel Reinforcement
+SOUL_CORPSE reinforce_adamantite Adamantite Reinforcement
+SOUL_CORPSE reinforce_hihiirokane Hihi'irokane Reinforcement
 SOUND attribute_bolt Sound: Sonic Bolt
 SOUND attribute_cut Sound: Sound Wave
 SOUND attribute_field Sound: Resonance Field
@@ -3895,6 +4091,10 @@ SOUND mana_method_dash Dash Rune
 SOUND mana_method_body Body Rune
 SOUND mana_method_brush Brush Rune
 SOUND mana_method_state Rune State
+SOUND reinforce_iron Iron Reinforcement
+SOUND reinforce_magisteel Magisteel Reinforcement
+SOUND reinforce_adamantite Adamantite Reinforcement
+SOUND reinforce_hihiirokane Hihi'irokane Reinforcement
 SPATIAL domination Sacred Mana Domination
 SPATIAL fallen_angel_gate Fallen Angel Gate
 SPATIAL space_cut Spatial Cut
@@ -3945,6 +4145,10 @@ SPATIAL mana_method_dash Dash Rune
 SPATIAL mana_method_body Body Rune
 SPATIAL mana_method_brush Brush Rune
 SPATIAL mana_method_state Rune State
+SPATIAL reinforce_iron Iron Reinforcement
+SPATIAL reinforce_magisteel Magisteel Reinforcement
+SPATIAL reinforce_adamantite Adamantite Reinforcement
+SPATIAL reinforce_hihiirokane Hihi'irokane Reinforcement
 SPIKE attribute_bolt Spike Bolt
 SPIKE attribute_cut Spike Manifestation
 SPIKE attribute_field Spike Field
@@ -3989,6 +4193,10 @@ SPIKE mana_method_dash Dash Rune
 SPIKE mana_method_body Body Rune
 SPIKE mana_method_brush Brush Rune
 SPIKE mana_method_state Rune State
+SPIKE reinforce_iron Iron Reinforcement
+SPIKE reinforce_magisteel Magisteel Reinforcement
+SPIKE reinforce_adamantite Adamantite Reinforcement
+SPIKE reinforce_hihiirokane Hihi'irokane Reinforcement
 STAR star_shot Star Shot
 STAR starfall Starfall
 STAR constellation Constellation
@@ -4040,6 +4248,10 @@ STAR mana_method_dash Dash Rune
 STAR mana_method_body Body Rune
 STAR mana_method_brush Brush Rune
 STAR mana_method_state Rune State
+STAR reinforce_iron Iron Reinforcement
+STAR reinforce_magisteel Magisteel Reinforcement
+STAR reinforce_adamantite Adamantite Reinforcement
+STAR reinforce_hihiirokane Hihi'irokane Reinforcement
 STEEL steel_shot Blazing Steel Shot
 STEEL returning_lance Returning Lance
 STEEL obsidian_shot Steel Cannon
@@ -4088,6 +4300,10 @@ STEEL mana_method_dash Dash Rune
 STEEL mana_method_body Body Rune
 STEEL mana_method_brush Brush Rune
 STEEL mana_method_state Rune State
+STEEL reinforce_iron Iron Reinforcement
+STEEL reinforce_magisteel Magisteel Reinforcement
+STEEL reinforce_adamantite Adamantite Reinforcement
+STEEL reinforce_hihiirokane Hihi'irokane Reinforcement
 STONE attribute_bolt Stone Bolt
 STONE attribute_cut Stone Manifestation
 STONE attribute_field Stone Field
@@ -4132,6 +4348,10 @@ STONE mana_method_dash Dash Rune
 STONE mana_method_body Body Rune
 STONE mana_method_brush Brush Rune
 STONE mana_method_state Rune State
+STONE reinforce_iron Iron Reinforcement
+STONE reinforce_magisteel Magisteel Reinforcement
+STONE reinforce_adamantite Adamantite Reinforcement
+STONE reinforce_hihiirokane Hihi'irokane Reinforcement
 STORM storm_lance Storm Lance
 STORM tempest_ring Tempest Ring
 STORM eye_of_the_storm Eye of the Storm
@@ -4178,6 +4398,10 @@ STORM mana_method_dash Dash Rune
 STORM mana_method_body Body Rune
 STORM mana_method_brush Brush Rune
 STORM mana_method_state Rune State
+STORM reinforce_iron Iron Reinforcement
+STORM reinforce_magisteel Magisteel Reinforcement
+STORM reinforce_adamantite Adamantite Reinforcement
+STORM reinforce_hihiirokane Hihi'irokane Reinforcement
 SWITCHING attribute_bolt Switching Bolt
 SWITCHING attribute_cut Switching Manifestation
 SWITCHING attribute_field Switching Field
@@ -4222,6 +4446,10 @@ SWITCHING mana_method_dash Dash Rune
 SWITCHING mana_method_body Body Rune
 SWITCHING mana_method_brush Brush Rune
 SWITCHING mana_method_state Rune State
+SWITCHING reinforce_iron Iron Reinforcement
+SWITCHING reinforce_magisteel Magisteel Reinforcement
+SWITCHING reinforce_adamantite Adamantite Reinforcement
+SWITCHING reinforce_hihiirokane Hihi'irokane Reinforcement
 SWORD flying_blade Origin Flash
 SWORD thousand_swords Origin Flash Barrage
 SWORD blade_domain Demon-Dweller Sword: Conquering Eon
@@ -4267,6 +4495,10 @@ SWORD mana_method_dash Dash Rune
 SWORD mana_method_body Body Rune
 SWORD mana_method_brush Brush Rune
 SWORD mana_method_state Rune State
+SWORD reinforce_iron Iron Reinforcement
+SWORD reinforce_magisteel Magisteel Reinforcement
+SWORD reinforce_adamantite Adamantite Reinforcement
+SWORD reinforce_hihiirokane Hihi'irokane Reinforcement
 THREAD red_thread Red Thread
 THREAD rouge Red Thread of Fate: Rouge
 THREAD arachnes_web Arachne's Web
@@ -4316,6 +4548,10 @@ THREAD mana_method_dash Dash Rune
 THREAD mana_method_body Body Rune
 THREAD mana_method_brush Brush Rune
 THREAD mana_method_state Rune State
+THREAD reinforce_iron Iron Reinforcement
+THREAD reinforce_magisteel Magisteel Reinforcement
+THREAD reinforce_adamantite Adamantite Reinforcement
+THREAD reinforce_hihiirokane Hihi'irokane Reinforcement
 TIME chrono_stasis Chrono Stasis
 TIME grigora Chrono Stasis Grigora
 TIME acceleration Time Acceleration
@@ -4361,50 +4597,10 @@ TIME mana_method_dash Dash Rune
 TIME mana_method_body Body Rune
 TIME mana_method_brush Brush Rune
 TIME mana_method_state Rune State
-TONGUE attribute_bolt Tongue Bolt
-TONGUE attribute_cut Tongue Manifestation
-TONGUE attribute_field Tongue Field
-TONGUE attribute_domain Tongue Domain
-TONGUE attribute_guard Tongue Guard
-TONGUE tongue_lash Tongue Magic: Tongue Lash
-TONGUE tongue_snatch Tongue Magic: Tongue Snatch
-TONGUE tongue_acid_spit Tongue Magic: Acid Spit
-TONGUE tongue_whip_crack Tongue Magic: Whip Crack
-TONGUE tongue_swing Tongue Magic: Tongue Swing
-TONGUE tongue_savouring_lick Tongue Magic: Savouring Lick
-TONGUE tongue_numbing_saliva Tongue Magic: Numbing Saliva
-TONGUE wrapping_tongue Tongue Magic: Wrapping Tongue
-TONGUE tongue_lashing_barrage Tongue Magic: Lashing Barrage
-TONGUE tongue_great_swallow Tongue Magic: Great Swallow
-TONGUE ultimate_tongue Ultimate Tongue Magic: Great Toad Lash
-TONGUE devil_union Devil Union
-TONGUE summon_grimoire Summon Grimoire
-TONGUE store_weapon Store Weapon
-TONGUE draw_weapon Draw Weapon
-TONGUE mana_strike Mana Strike
-TONGUE mana_zone Mana Zone
-TONGUE signature_spell Signature Spell
-TONGUE born_spell_2 Fusion Spell
-TONGUE born_spell_3 Born Spell
-TONGUE zone_omni_volley Omni Volley
-TONGUE zone_pressure_space Pressure Space
-TONGUE true_magic_rune_array True Magic
-TONGUE spirit_call Summon Spirit
-TONGUE spirit_combat Spirit Combat Mode
-TONGUE spirit_ability_1 Spirit Ability 1
-TONGUE spirit_ability_2 Spirit Ability 2
-TONGUE spirit_ability_3 Spirit Ability 3
-TONGUE spirit_ability_4 Spirit Ability 4
-TONGUE mana_method_fire Flame Rune
-TONGUE mana_method_water Water Rune
-TONGUE mana_method_wind Wind Rune
-TONGUE mana_method_earth Earth Rune
-TONGUE mana_method_true True Magic Rune
-TONGUE mana_method_air_step Air Step Rune
-TONGUE mana_method_dash Dash Rune
-TONGUE mana_method_body Body Rune
-TONGUE mana_method_brush Brush Rune
-TONGUE mana_method_state Rune State
+TIME reinforce_iron Iron Reinforcement
+TIME reinforce_magisteel Magisteel Reinforcement
+TIME reinforce_adamantite Adamantite Reinforcement
+TIME reinforce_hihiirokane Hihi'irokane Reinforcement
 TRANSMUTATION iron_spikes Transmutation: Iron Spikes
 TRANSMUTATION magic_convert Magic Convert
 TRANSMUTATION quagmire Transmutation: Quagmire
@@ -4451,6 +4647,10 @@ TRANSMUTATION mana_method_dash Dash Rune
 TRANSMUTATION mana_method_body Body Rune
 TRANSMUTATION mana_method_brush Brush Rune
 TRANSMUTATION mana_method_state Rune State
+TRANSMUTATION reinforce_iron Iron Reinforcement
+TRANSMUTATION reinforce_magisteel Magisteel Reinforcement
+TRANSMUTATION reinforce_adamantite Adamantite Reinforcement
+TRANSMUTATION reinforce_hihiirokane Hihi'irokane Reinforcement
 TREE attribute_bolt Tree Magic: Splinter Shot
 TREE attribute_cut Tree Magic: Root Lance
 TREE attribute_field Tree Magic: Grove
@@ -4495,6 +4695,10 @@ TREE mana_method_dash Dash Rune
 TREE mana_method_body Body Rune
 TREE mana_method_brush Brush Rune
 TREE mana_method_state Rune State
+TREE reinforce_iron Iron Reinforcement
+TREE reinforce_magisteel Magisteel Reinforcement
+TREE reinforce_adamantite Adamantite Reinforcement
+TREE reinforce_hihiirokane Hihi'irokane Reinforcement
 VINE attribute_bolt Vine Magic: Thorn Dart
 VINE attribute_cut Vine Magic: Vine Whip
 VINE attribute_field Vine Magic: Thicket
@@ -4539,6 +4743,10 @@ VINE mana_method_dash Dash Rune
 VINE mana_method_body Body Rune
 VINE mana_method_brush Brush Rune
 VINE mana_method_state Rune State
+VINE reinforce_iron Iron Reinforcement
+VINE reinforce_magisteel Magisteel Reinforcement
+VINE reinforce_adamantite Adamantite Reinforcement
+VINE reinforce_hihiirokane Hihi'irokane Reinforcement
 VORTEX attribute_bolt Vortex Shot
 VORTEX attribute_cut Spiral Lance
 VORTEX attribute_field Whirlpool
@@ -4583,6 +4791,10 @@ VORTEX mana_method_dash Dash Rune
 VORTEX mana_method_body Body Rune
 VORTEX mana_method_brush Brush Rune
 VORTEX mana_method_state Rune State
+VORTEX reinforce_iron Iron Reinforcement
+VORTEX reinforce_magisteel Magisteel Reinforcement
+VORTEX reinforce_adamantite Adamantite Reinforcement
+VORTEX reinforce_hihiirokane Hihi'irokane Reinforcement
 WATER sea_dragon_god_vortex Sea Dragon God's Vortex
 WATER sea_dragon_god_tail Sea Dragon God's Tail
 WATER riptide_undertow Riptide Undertow
@@ -4619,6 +4831,10 @@ WATER mana_method_dash Dash Rune
 WATER mana_method_body Body Rune
 WATER mana_method_brush Brush Rune
 WATER mana_method_state Rune State
+WATER reinforce_iron Iron Reinforcement
+WATER reinforce_magisteel Magisteel Reinforcement
+WATER reinforce_adamantite Adamantite Reinforcement
+WATER reinforce_hihiirokane Hihi'irokane Reinforcement
 WIND cutting_breeze Cutting Breeze
 WIND thiefs_wind_cloud Thief's Wind Cloud
 WIND wind_veil Wind Veil
@@ -4656,6 +4872,10 @@ WIND mana_method_dash Dash Rune
 WIND mana_method_body Body Rune
 WIND mana_method_brush Brush Rune
 WIND mana_method_state Rune State
+WIND reinforce_iron Iron Reinforcement
+WIND reinforce_magisteel Magisteel Reinforcement
+WIND reinforce_adamantite Adamantite Reinforcement
+WIND reinforce_hihiirokane Hihi'irokane Reinforcement
 WING attribute_bolt Feather Shot
 WING attribute_cut Wing Slash
 WING attribute_field Updraft
@@ -4700,6 +4920,10 @@ WING mana_method_dash Dash Rune
 WING mana_method_body Body Rune
 WING mana_method_brush Brush Rune
 WING mana_method_state Rune State
+WING reinforce_iron Iron Reinforcement
+WING reinforce_magisteel Magisteel Reinforcement
+WING reinforce_adamantite Adamantite Reinforcement
+WING reinforce_hihiirokane Hihi'irokane Reinforcement
 WORLD_TREE mistilteinn_seed Mistilteinn Seed
 WORLD_TREE root_bind Root Bind
 WORLD_TREE magic_tree_descent Magic Tree Descent
@@ -4750,3 +4974,7 @@ WORLD_TREE mana_method_dash Dash Rune
 WORLD_TREE mana_method_body Body Rune
 WORLD_TREE mana_method_brush Brush Rune
 WORLD_TREE mana_method_state Rune State
+WORLD_TREE reinforce_iron Iron Reinforcement
+WORLD_TREE reinforce_magisteel Magisteel Reinforcement
+WORLD_TREE reinforce_adamantite Adamantite Reinforcement
+WORLD_TREE reinforce_hihiirokane Hihi'irokane Reinforcement

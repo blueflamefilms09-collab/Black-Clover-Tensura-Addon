@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/hchh",
+  "display": {
+    "icon": {
+      "id": "minecraft:ice"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.hchh_path.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.hchh_path.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_hchh_deed_ice_path": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "hchh.deed",
+        "arg": "ice_path"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_hchh_deed_ice_path"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

@@ -10,13 +10,15 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class DjinnLookConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue CLASSIC;
+    public static final ModConfigSpec.BooleanValue CLASSIC, BLOCKY_ARMOUR;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("djinnLook");
         CLASSIC = b.comment("true: the Djinn designs that the design audit reworked (the Lesser Summon busts, the tiny Vepar and Barbatos) are drawn as they were before. Applied when the game starts.")
                 .define("djinnLookClassic", false);
+        BLOCKY_ARMOUR = b.comment("true: the Djinn Equips modelled in Blender (Amon, Focalor, Zagan, Zepar) are drawn as the blocky armour they had before. Applied when the game starts.")
+                .define("djinnBlockyArmour", false);
         b.pop();
         SPEC = b.build();
     }
@@ -25,5 +27,9 @@ public final class DjinnLookConfig {
 
     public static boolean classic() {
         try { return CLASSIC.get(); } catch (IllegalStateException unloaded) { return false; }
+    }
+
+    public static boolean blockyArmour() {
+        try { return BLOCKY_ARMOUR.get(); } catch (IllegalStateException unloaded) { return false; }
     }
 }

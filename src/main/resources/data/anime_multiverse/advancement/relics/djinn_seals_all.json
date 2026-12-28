@@ -1,0 +1,490 @@
+{
+  "parent": "anime_multiverse:relics/djinn_seals",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:djinn_seal_agares"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.relics.djinn_seals_all.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.relics.djinn_seals_all.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_djinn_seal_agares": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_agares"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_alloces": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_alloces"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_amdusias": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_amdusias"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_amon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_amon"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_andrealphus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_andrealphus"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_andromalius": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_andromalius"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_baal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_baal"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_bael": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_bael"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_balam": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_balam"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_barbatos": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_barbatos"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_belial": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_belial"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_bifron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_bifron"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_buer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_buer"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_camio": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_camio"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_crocell": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_crocell"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_dantalion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_dantalion"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_decarabia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_decarabia"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_focalor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_focalor"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_furcas": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_furcas"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_furfur": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_furfur"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_glasya_labolas": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_glasya_labolas"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_gusion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_gusion"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_haagenti": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_haagenti"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_kimaris": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_kimaris"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_marchosias": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_marchosias"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_murmur": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_murmur"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_paimon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_paimon"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_seere": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_seere"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_shax": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_shax"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_sitri": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_sitri"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_valefor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_valefor"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_vassago": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_vassago"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_vepar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_vepar"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_vinea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_vinea"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_zagan": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_zagan"
+          }
+        ]
+      }
+    },
+    "have_djinn_seal_zepar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:djinn_seal_zepar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_djinn_seal_agares"
+    ],
+    [
+      "have_djinn_seal_alloces"
+    ],
+    [
+      "have_djinn_seal_amdusias"
+    ],
+    [
+      "have_djinn_seal_amon"
+    ],
+    [
+      "have_djinn_seal_andrealphus"
+    ],
+    [
+      "have_djinn_seal_andromalius"
+    ],
+    [
+      "have_djinn_seal_baal"
+    ],
+    [
+      "have_djinn_seal_bael"
+    ],
+    [
+      "have_djinn_seal_balam"
+    ],
+    [
+      "have_djinn_seal_barbatos"
+    ],
+    [
+      "have_djinn_seal_belial"
+    ],
+    [
+      "have_djinn_seal_bifron"
+    ],
+    [
+      "have_djinn_seal_buer"
+    ],
+    [
+      "have_djinn_seal_camio"
+    ],
+    [
+      "have_djinn_seal_crocell"
+    ],
+    [
+      "have_djinn_seal_dantalion"
+    ],
+    [
+      "have_djinn_seal_decarabia"
+    ],
+    [
+      "have_djinn_seal_focalor"
+    ],
+    [
+      "have_djinn_seal_furcas"
+    ],
+    [
+      "have_djinn_seal_furfur"
+    ],
+    [
+      "have_djinn_seal_glasya_labolas"
+    ],
+    [
+      "have_djinn_seal_gusion"
+    ],
+    [
+      "have_djinn_seal_haagenti"
+    ],
+    [
+      "have_djinn_seal_kimaris"
+    ],
+    [
+      "have_djinn_seal_marchosias"
+    ],
+    [
+      "have_djinn_seal_murmur"
+    ],
+    [
+      "have_djinn_seal_paimon"
+    ],
+    [
+      "have_djinn_seal_seere"
+    ],
+    [
+      "have_djinn_seal_shax"
+    ],
+    [
+      "have_djinn_seal_sitri"
+    ],
+    [
+      "have_djinn_seal_valefor"
+    ],
+    [
+      "have_djinn_seal_vassago"
+    ],
+    [
+      "have_djinn_seal_vepar"
+    ],
+    [
+      "have_djinn_seal_vinea"
+    ],
+    [
+      "have_djinn_seal_zagan"
+    ],
+    [
+      "have_djinn_seal_zepar"
+    ]
+  ]
+}

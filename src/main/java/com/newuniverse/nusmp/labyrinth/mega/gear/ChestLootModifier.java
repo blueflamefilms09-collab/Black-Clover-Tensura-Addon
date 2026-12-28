@@ -6,6 +6,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.newuniverse.nusmp.NUSMP;
 import com.newuniverse.nusmp.dungeon.sentient.Dice;
 import com.newuniverse.nusmp.labyrinth.mega.MegaDungeon;
+import com.newuniverse.nusmp.labyrinth.mega.path.DungeonPaths;
+import com.newuniverse.nusmp.labyrinth.mega.path.PathRules;
 import com.newuniverse.nusmp.quests.NusmpEvents;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
@@ -78,7 +80,7 @@ public final class ChestLootModifier extends LootModifier {
      * The whole decision with the live inputs: in the Mega-Dungeon only, {@code gear.enabled} on, the queried table a chest table that is no relic table, then the
      * pure roll at the floor of the chest with the opener's Luck. Adds the stack to the list.
      *
-     * @return the number of pieces added: 0 or 1, never more
+     * @return the number of pieces added: 0 or 1; up to 2 on a hard path and 3 on a cursed one (7.67.0)
      */
     public static int add(ObjectArrayList<ItemStack> loot, LootContext context) {
         ServerLevel level = context.getLevel();
@@ -91,13 +93,20 @@ public final class ChestLootModifier extends LootModifier {
         Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
         int floor = origin == null ? 0 : MegaDungeon.floorAt(level, BlockPos.containing(origin));
         Dice dice = context.getRandom()::nextDouble;
-        Optional<GearSpec> spec = ChestGear.decide(dice, kind, GearConfig.chestRates(), GearConfig.get(GearConfig.CHEST_TREASURE_FACTOR), tables, floor,
-                ChestGear.luckLevels(context.getLuck()));
-        if (spec.isEmpty()) return 0;
-        ItemStack stack = GearFactory.create(spec.get(), level.registryAccess());
-        if (stack.isEmpty()) return 0;
-        loot.add(stack);
-        if (context.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer opener) NusmpEvents.fireOnce(opener, GearEvents.QUEST_KEY, spec.get().grade().id());
-        return 1;
+        ServerPlayer opener = context.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer sp ? sp : null;
+        PathRules.Path path = DungeonPaths.on(opener, floor);
+        if (path == PathRules.Path.CURSED) kind = ChestRules.Kind.TREASURE;
+        int added = 0;
+        for (int i = 0; i <= path.extraRolls(); i++) {
+            Optional<GearSpec> spec = ChestGear.decide(dice, kind, GearConfig.chestRates(), GearConfig.get(GearConfig.CHEST_TREASURE_FACTOR), tables, floor,
+                    ChestGear.luckLevels(context.getLuck()));
+            if (spec.isEmpty()) continue;
+            ItemStack stack = GearFactory.create(spec.get(), level.registryAccess());
+            if (stack.isEmpty()) continue;
+            loot.add(stack);
+            added++;
+            if (opener != null) NusmpEvents.fireOnce(opener, GearEvents.QUEST_KEY, spec.get().grade().id());
+        }
+        return added;
     }
 }

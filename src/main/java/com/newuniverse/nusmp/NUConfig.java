@@ -7,6 +7,7 @@ import java.util.List;
 /** Server config: world/serverconfig/anime_multiverse/server.toml */
 public final class NUConfig {
     public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> DISABLED_SKILLS;
 
     // Summoner
     public static final ModConfigSpec.IntValue SUMMON_MAX;
@@ -98,6 +99,7 @@ public final class NUConfig {
     public static final ModConfigSpec.BooleanValue STARTER_WIKI, PATH_HINT;                                                                // 4.78.0: new players start with the Wiki book
     public static final ModConfigSpec.BooleanValue GATE_ENABLED, KI_ENABLED, DB_ENABLED;                  // 3.47.0, 3.56.0
     public static final ModConfigSpec.BooleanValue BEAST_SKILLS_ENABLED, BEAST_SKILL_GRANT_ON_MASTERY;   // 3.59.0
+    public static final ModConfigSpec.BooleanValue ENGRAVING_HOME;                                       // this mod's engravings work only on the items they belong to (item.EngravingHome)
     public static final ModConfigSpec.BooleanValue ENGRAVING_LOCK;                                       // engravings are locked to their weapon (item.EngravingLock)
     public static final ModConfigSpec.BooleanValue WEAPON_SKILLS;                                        // weapon skills (docs/weapon_skills.md): SERVER setting weaponSkills
     public static final ModConfigSpec.BooleanValue DB_CHARACTER_SKILLS;                                  // the 15 Dragon Ball character skills are back (CC Goku drops)
@@ -125,7 +127,7 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue MASTERY_GAIN;                                                          // 5.22.0: one multiplier on how fast every mastery grows (skills, Saiyan forms, Lords, hero weapon forms)
     public static final ModConfigSpec.BooleanValue UC_FLAT_COSTS, UC_CLASS_MASTERY, UC_MASTERED_TIER, UC_MILESTONES, UC_CLASS_DAMAGE, SUMMONER_GOD_CLASS;
     public static final ModConfigSpec.DoubleValue UC_LATE_SHARE, UC_PLAIN_COST_PCT, UC_PLAIN_COST_REF;
-    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS, SUMMONER_CARD_LOSS, SUMMONER_HELL_MODE, SUMMONER_TENSURA_MAGIC, SUMMONER_NAMES, SUMMONER_FUSIONS, SUMMONER_ECHO, SUMMONER_MIREN, SUMMONER_MIREN_WANDER, SUMMONER_TRN_SKILLS, PARTY_REWORK, KRENA_KIT, DOGORA_KIT, PARTY_WEAPONS;
+    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS, SUMMONER_CARD_LOSS, SUMMONER_HELL_MODE, SUMMONER_TENSURA_MAGIC, SUMMONER_NAMES, SUMMONER_FUSIONS, SUMMONER_ECHO, SUMMONER_MIREN, SUMMONER_MIREN_WANDER, SUMMONER_TRN_SKILLS, PARTY_REWORK, KRENA_KIT, DOGORA_KIT, CECILE_KIT, PARTY_WEAPONS, PARTY_MAGIC;
     public static final ModConfigSpec.ConfigValue<String> SUMMONER_ECHO_BOSSES;
     public static final ModConfigSpec.ConfigValue<String> SUMMONER_BOOK_VISIBLE;      // 6.76.0: the Summoner pack (docs/owner/summoner_pack)
     public static final ModConfigSpec.DoubleValue SUMMONER_ARMY_POWER;
@@ -154,6 +156,8 @@ public final class NUConfig {
         SUMMONER_MIREN_WANDER = b.comment("Miren may walk up to a Summoner by herself (at most one visit per 5 minutes per player, she leaves after 10 minutes). false = she only comes when an admin runs /multiverse miren spawn.").define("summonerMirenWander", true);
         PARTY_REWORK = b.comment("The reworked move lists of the party hero skills (3 to 5 distinct moves each, see docs/owner/handoff/party_rework_proposal.md). false = the old move lists of before the rework.").define("partyRework", true);
         DOGORA_KIT = b.comment("Dogora's own kit (docs/owner/summoner_pack/party/dogora.md): 4 / 6 / 8 moves with their own looks, mastery unlocks and costs. false = his skills use the shared party moves again (partyRework decides which list).").define("dogoraKit", true);
+        PARTY_MAGIC = b.comment("The new cast effects of the party heroes (all party heroes). false = the simple shapes they had before.").define("partyMagic", true);
+        CECILE_KIT = b.comment("Cecile's own kit (docs/owner/summoner_pack/party/cecile.md): 4 / 7 / 8 moves with their own looks, five elemental bolts, mastery unlocks and costs. false = her skills use the shared party moves again (partyRework decides which list).").define("cecileKit", true);
         PARTY_WEAPONS = b.comment("Party hero moves that are weapon blows or shots need that weapon in hand (sword, axe, staff, bow, trident); buffs, heals and the like never do. false = no weapon is ever needed.").define("partyWeapons", true);
         KRENA_KIT = b.comment("Krena's own kit (docs/owner/summoner_pack/party/krena.md): 4 / 6 / 8 moves with their own looks, Overlord Sword, mounting a dragon follower and the Rider Dive. false = her skills use the shared party moves again (partyRework decides which list).").define("krenaKit", true);
         SUMMONER_ECHO = b.comment("The Blank Card (pack file 4): bosses leave echoes a Blank Card can catch and call as a Rank A follower for 90 s; Astrel is found with them. false = no echoes, no drops.").define("summonerEcho", true);
@@ -196,7 +200,7 @@ public final class NUConfig {
         GACHA_UNIQUE_COST_MULT = b.comment("Multiplier on the roll price at the weak Unique stage (2.0 = double).").defineInRange("gachaUniqueCostMult", 2.0, 0.0, 100.0);
         GACHA_MASTERY_PER_ROLL = b.comment("Mastery the Unlimited Gacha gains per roll (so rolling masters the Unique and unlocks the Ultimate). 0 = rolls give no mastery.").defineInRange("gachaMasteryPerRoll", 5.0, 0.0, 1000.0);
         GACHA_MASTERY_DAILY_PCT = b.comment("The most mastery of the Unlimited Gacha that rolling can give per day, as a percent of the skill's maximum (6.77.3, so it cannot be farmed to the Ultimate in a day). 100 = no limit.").defineInRange("gachaMasteryDailyPct", 5.0, 0.0, 100.0);
-        GACHA_WIP_CARDS = b.comment("6.81.0: the 30 newer Gacha cards cannot be summoned yet (work in progress). false = they summon like the others.").define("gachaWipCards", true);
+        GACHA_WIP_CARDS = b.comment("6.81.0: the newer Gacha cards that have no model and skills of their own yet cannot be summoned (work in progress). false = they summon like the others.").define("gachaWipCards", true);
         b.pop();
 
         b.push("danmachi");
@@ -367,6 +371,7 @@ public final class NUConfig {
         DB_ENABLED = b.comment("The 15 Dragon Ball skills (3.56.0). false = they stay registered but every mode refuses and the passives do nothing.").define("dragonBallEnabled", true);
         BEAST_SKILLS_ENABLED = b.comment("The 54 Beast Will skills (3.59.0, a Unique and an Ultimate for each of the 27 wills). false = they stay registered but every mode refuses, the passives do nothing and they do not evolve.").define("beastSkillsEnabled", true);
         ENGRAVING_LOCK = b.comment("Engravings of this mod's weapons are locked to the weapon: the grindstone and any other stripping cannot take them off (they are put back), and the anvil will not use an engraved weapon to move its enchantments to another item. false = the old behaviour (they can be stripped and moved).").define("engravingLock", true);
+        ENGRAVING_HOME = b.comment("This mod's engravings are built-in passives of the items they belong to: Tensura's Researcher, Godly Craftsman and synthesis menus cannot put them on other items, and one that sits on a wrong item comes off within a second (not for players in creative). The engravings in the tag anime_multiverse:movable_engraving may still be moved. false = the old behaviour (anything goes).").define("engravingsStayOnTheirItem", true);
         BEAST_SKILL_GRANT_ON_MASTERY = b.comment("Mastering a Beast Will to 100 % grants the Unique skill of that beast once (3.59.0). false = the skills come only from the admin command or /tensura edit.").define("beastSkillGrantOnMastery", true);
         DB_LEGACY_SKILLS = b.comment("Dragon Ball rework, phase 1. The 15 old Dragon Ball skills (30 ids, 3.56.0) are REMOVED by default: false = no command, no evolution, no use, and they are taken from players at login (the ids stay registered so old worlds load). true = the old behaviour (dragonBallEnabled still applies).").define("dragonBallLegacySkills", false);
         DB_CHARACTER_SKILLS = b.comment("Dragon Ball character skills (CC Goku drops). true = the 15 character skills (Goku, Vegeta, Gohan, Piccolo, Krillin, ...) work again, are granted by the admin command and can drop from the CC Goku boss. false = they stay removed unless dragonBallLegacySkills is true.").define("dragonBallCharacterSkills", true);
@@ -436,6 +441,12 @@ public final class NUConfig {
                 .define("resetOnDeath", true);
         b.pop();
 
+        b.push("skillSwitches");
+        DISABLED_SKILLS = b.comment("Skills nobody can use on this server; nobody loses them. An entry is a skill id (\"sharingan\") or a whole series: black_clover, dragon_ball, naruto, my_hero_academia, danmachi, hell_mode, tensura,",
+                        "reincarnated_as_a_sword, berserk_of_gluttony, gacha, system, other. In the game: /multiverse skills off|on <skill or series>. The game rules animeMultiverseSkills... switch a series too.")
+                .defineListAllowEmpty("disabledSkills", java.util.List.of(), () -> "", o -> o instanceof String);
+        b.pop();
+
         SPEC = b.build();
     }
 
@@ -477,6 +488,8 @@ public final class NUConfig {
     public static boolean summonerCardLoss() { return live(SUMMONER_CARD_LOSS); }
     public static boolean partyRework() { return live(PARTY_REWORK); }
     public static boolean partyWeapons() { return live(PARTY_WEAPONS); }
+    public static boolean cecileKit() { return live(CECILE_KIT); }
+    public static boolean partyMagic() { return live(PARTY_MAGIC); }
     public static boolean dogoraKit() { return live(DOGORA_KIT); }
     public static boolean krenaKit() { return live(KRENA_KIT); }
     public static boolean summonerEcho() { return live(SUMMONER_ECHO); }

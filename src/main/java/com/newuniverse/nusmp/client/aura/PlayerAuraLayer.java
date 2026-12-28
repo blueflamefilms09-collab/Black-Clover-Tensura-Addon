@@ -30,6 +30,7 @@ public class PlayerAuraLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
     @Override
     public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, float limbSwing, float limbSwingAmount,
                        float partial, float age, float netHeadYaw, float headPitch) {
+        com.newuniverse.nusmp.vfx.client.flow.TimeArms.see(p, getParentModel(), pose);
         var running = PlayerAuraClient.running(p.getId());
         if (running == null || p.isSpectator()) return;
         float now = p.level().getGameTime() + partial;

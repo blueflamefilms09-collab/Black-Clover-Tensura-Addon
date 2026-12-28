@@ -81,7 +81,16 @@ class KiBlastMathTest {
         assertEquals(VfxShape.FOLLOWER_FX.ordinal() + 1, VfxShape.BLUE_ROSE_PARADISE.ordinal(), "the 3D Briar spells follow the follower effects");
         assertEquals(VfxShape.BLUE_ROSE_PARADISE.ordinal() + 23, VfxShape.MIX_BEAM.ordinal(), "the mixed magics follow the 23 Briar shapes");
         assertEquals(VfxShape.MIX_RAIN.ordinal() + 1, VfxShape.GRIMOIRE_ARRIVAL.ordinal(), "the grimoire of light (7.56.0) follows the mixed magics");
-        assertEquals(VfxShape.GRIMOIRE_ARRIVAL, v[v.length - 1], "and it is the last one");
+        assertEquals(VfxShape.GRIMOIRE_ARRIVAL.ordinal() + 1, VfxShape.ONE_FOR_ALL.ordinal(), "One For All follows them");
+        assertEquals(VfxShape.ONE_FOR_ALL.ordinal() + 1, VfxShape.HALF_COLD_HALF_HOT.ordinal(), "Half-Cold Half-Hot follows it");
+        assertEquals(VfxShape.HALF_COLD_HALF_HOT.ordinal() + 1, VfxShape.THUNDER_GLOVES.ordinal(), "the Thunder God's gloves and boots follow it");
+        assertEquals(VfxShape.THUNDER_BOOTS.ordinal() + 4, VfxShape.SEAL_BOX.ordinal(), "the four closed seals follow the gloves and boots");
+        assertEquals(VfxShape.SEAL_BOX.ordinal() + 15, VfxShape.STORM_FX3.ordinal(), "Sand, Mist, Magma, Explosion and Storm Magic follow the seals");
+        assertEquals(VfxShape.STORM_FX3.ordinal() + 1, VfxShape.AVATAR_FX.ordinal(), "the avatar effects follow the five magics");
+        assertEquals(VfxShape.AVATAR_FX.ordinal() + 1, VfxShape.PARTY_FX.ordinal(), "the party effects follow the avatar effects");
+        assertEquals(VfxShape.PARTY_FX.ordinal() + 3, VfxShape.STEEL_FX3.ordinal(), "Steel Magic follows them");
+        assertEquals(VfxShape.STEEL_FX3.ordinal() + 3, VfxShape.SWORD_FX3.ordinal(), "Sword Magic follows Steel");
+        assertEquals(VfxShape.SWORD_FX3, v[v.length - 1], "and it is the last one");
 
         String layer = code("vfx/client/layer/KiLayer.java");
         assertTrue(layer.contains("VfxShape.KI_TRAIL") && layer.contains("KiBlastFx.blast(inst, ctx, buf)") && layer.contains("KiBlastFx.trail(inst, ctx, buf)"));

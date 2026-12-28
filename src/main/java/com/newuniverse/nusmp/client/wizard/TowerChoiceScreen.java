@@ -59,7 +59,7 @@ public final class TowerChoiceScreen extends Screen implements TowerPage.Host {
             List<MagicType> magics = Arrays.stream(s.getString("m").split(",")).map(MagicType::lookup).filter(Objects::nonNull).toList();
             if (!magics.isEmpty() && MagicShelves.TABS.contains(s.getString("t"))) shelves.add(new MagicShelves.Shelf(s.getString("t"), s.getString("g"), magics));
         }
-        page = new TowerPage(shelves, tag.getBoolean("G"), tag.getBoolean("L"), this);
+        page = new TowerPage(shelves, tag.getBoolean("G"), tag.getBoolean("L"), com.newuniverse.nusmp.wizard.TowerChoice.open(tag.getInt("R")), this);
     }
 
     private static ResourceLocation gui(String path) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/" + path + ".png"); }

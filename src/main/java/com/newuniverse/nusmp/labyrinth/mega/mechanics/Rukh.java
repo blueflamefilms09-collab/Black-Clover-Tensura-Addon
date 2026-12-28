@@ -16,7 +16,7 @@ final class Rukh {
     static RukhFx.Alignment align(Instance in, String how) {
         if ("light".equals(how)) return RukhFx.Alignment.LIGHT;
         if ("dark".equals(how)) return RukhFx.Alignment.DARK;
-        return in.floor < 0 ? RukhFx.Alignment.DARK : RukhFx.Alignment.LIGHT;
+        return (in.sector == null ? in.floor < 0 : in.sector.family() == com.newuniverse.nusmp.labyrinth.mega.Polarity.ABYSSAL) ? RukhFx.Alignment.DARK : RukhFx.Alignment.LIGHT;
     }
 
     static void burst(Instance in, String align, String shape, int count) {

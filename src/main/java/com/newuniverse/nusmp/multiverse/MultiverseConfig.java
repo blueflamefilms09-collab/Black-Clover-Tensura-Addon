@@ -53,7 +53,7 @@ public final class MultiverseConfig {
     public static final ModConfigSpec.BooleanValue TOWER_UNBREAKABLE;
     public static final ModConfigSpec.IntValue TOWER_MAGES;
     public static final ModConfigSpec.ConfigValue<String> TOWER_SECRET_ITEM;
-    public static final ModConfigSpec.BooleanValue TOWER_CHOICE, TOWER_FATE_GIFT, TOWER_LIGHT_GRIMOIRE;
+    public static final ModConfigSpec.BooleanValue TOWER_CHOICE, TOWER_FATE_GIFT, TOWER_LIGHT_GRIMOIRE, TOWER_BRIGHT_INSIDE, TOWER_ROAD_FULL, TOWER_ROAD_CHOSEN, TOWER_ROAD_FATE;
     public static final ModConfigSpec.DoubleValue WK_EP_MULT;
     public static final ModConfigSpec.IntValue SUMMONS_MIN_LEVEL, SUMMONS_MIN_MINUTES, WK_MIN_STARS, GRIMOIRE_MIN_EP, ANSWER_LIMIT_MINUTES;
     public static final ModConfigSpec.DoubleValue DUAL_ATTRIBUTE_CHANCE;
@@ -183,10 +183,16 @@ public final class MultiverseConfig {
         b.push("tower");
         TOWER_CHOICE = b.comment("7.25.0: the Tower Wizard first shows three roads to a grimoire: the Full Trial (his questions, as before), the Chosen Path (you pick the magic, the rest is rolled) and Fate (everything is rolled, with a gift). false = only the questions, exactly as before.")
                 .define("choice.enabled", true);
+        TOWER_ROAD_FULL = b.comment("7.57.0: which roads the Tower Wizard offers, one, two or all three (in the game: /multiverse wizard roads). The Full Trial: his questions decide the magic. With all three off the Full Trial stays.")
+                .define("choice.full", true);
+        TOWER_ROAD_CHOSEN = b.comment("The Chosen Path: the player picks the magic.").define("choice.chosen", true);
+        TOWER_ROAD_FATE = b.comment("Fate: everything is rolled.").define("choice.fate", true);
         TOWER_FATE_GIFT = b.comment("Fate pays a gift with the grimoire: 70 in 100 +10 % mastery for 1 hour of play, 25 in 100 +25 % for 3 hours and one more open page, 5 in 100 +5 % EP for good (once per player). false = no gift, and gifts already given stop working while it is off.")
                 .define("fate.gift", true);
-        TOWER_LIGHT_GRIMOIRE = b.comment("7.56.0: the grimoire that comes from the tower's shelf is made of light: an open book of sparks in the colour of your magic. false = the floating book item of before. Looks only.")
-                .define("grimoireOfLight", true);
+        TOWER_LIGHT_GRIMOIRE = b.comment("7.56.0: the grimoire that comes from the tower's shelf is made of light: an open book of sparks in the colour of your magic. false = your own book itself floats to you, as it always did. Looks only. (Until 7.67.0 this was called grimoireOfLight and was on.)")
+                .define("flyAsLight", false);
+        TOWER_BRIGHT_INSIDE = b.comment("The great tower is bright inside: invisible lights in its hall, on its galleries and in the star room, also in a tower that stands already. false = they are taken out again and only its candles shine. (In the game: /multiverse tower light on|off.)")
+                .define("brightInside", true);
         TOWER_MODE = b.comment("7.26.0: where a Grimoire Summons leads. TOWER = to the one great Grimoire Tower of the Overworld (the letter tells the way; where there is none, to a small tower or the library). LIBRARY = exactly as before: the letter carries you to the library and new worlds get no great tower. BOTH = right-click tells the way, sneak and right-click carries you to the library.")
                 .defineEnum("mode", TowerMode.TOWER);
         TOWER_UNBREAKABLE = b.comment("Nobody can break the great tower, build in it or burn it. false = it is an ordinary building. (/multiverse tower edit on lets everyone change it until the server restarts.)")

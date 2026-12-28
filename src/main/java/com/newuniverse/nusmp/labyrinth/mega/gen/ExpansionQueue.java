@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.labyrinth.mega.gen;
 
+import com.newuniverse.nusmp.labyrinth.mega.OneRoad;
 import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.labyrinth.mega.Expander;
 import com.newuniverse.nusmp.labyrinth.mega.FloorMap;
@@ -292,6 +293,7 @@ public final class ExpansionQueue implements Expander {
         s.chainIndex = d.chainIndex();
         s.perRegion = d.perRegion();
         s.theme = d.theme();
+        if (OneRoad.on() && d.road() == Polarity.HOLY) s.family = OneRoad.family(d.theme(), FloorMap.decadeOf(d.chainIndex(), d.perRegion()));
         s.threat = d.threat();
         s.state = Sector.State.GENERATING;
         s.relicCount = d.relicCount();

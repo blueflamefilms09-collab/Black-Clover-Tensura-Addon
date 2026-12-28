@@ -38,7 +38,7 @@ import static com.newuniverse.nusmp.book.pages15.Pages15Kit.volley;
 /**
  * Batch 1 of the "15 spells for every grimoire" project: Flame, Lightning, Star and Thread.
  *
- * <p>Books of this batch (the only books {@link Pages15} asks this class about; see {@link Pages15Plan}): {@code book_explosion}, {@code book_storm}, {@code book_thread}, {@code book_magma}, {@code book_sword}, {@code book_reinforcement}, {@code book_fire}, {@code book_star}, {@code book_lightning}, {@code book_demon_fire}.
+ * <p>Books of this batch (the only books {@link Pages15} asks this class about; see {@link Pages15Plan}): {@code book_explosion}, {@code book_storm}, {@code book_thread}, {@code book_magma}, {@code book_sword}, {@code book_fire}, {@code book_star}, {@code book_lightning}, {@code book_demon_fire}.
  *
  * <p>Every page is built from the kit ({@link Pages15Kit}): the standard casts with the tier's damage, and a few custom casts (the helpers at the end of this file) that only use the bounded {@link Ctx}.
  * Pages are appended AFTER every old page of the book, in the order written here; never reorder or rename one once released (page ids are save keys).
@@ -171,28 +171,6 @@ public final class Batch1 {
                         cast(Tier.ZONE, c -> strikes(c, 5, 4, 3.0, false, 2.2, VfxShape.KOTO_SWORDS, NONE))).withCooldown(420).withAnim("up"),
                 Pages15Kit.signature("sovereign_blade", "Sovereign Blade",
                         line(Tier.SIGNATURE, 20, 2.5, VfxShape.LIGHT_BLADE, knock(1.0))).withCooldown(900).withAnim("thrust")));
-
-    private static final List<BookPage> REINFORCEMENT = register("book_reinforcement", List.of(
-                Pages15Kit.starter("leg_strength_boost", "Leg Strength Boost",
-                        empower(Tier.STARTER, 160, false, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 1), () -> new MobEffectInstance(MobEffects.JUMP, 160, 1))).withCooldown(200),
-                Pages15Kit.starter("rushing_fist", "Rushing Fist",
-                        dash(Tier.STARTER, true, 5, false, VfxShape.WIND_SLASH, knock(0.9))).withCooldown(100).withAnim("thrust"),
-                Pages15Kit.starter("reinforced_guard", "Reinforced Guard",
-                        empower(Tier.STARTER, 100, false, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 1))).withCooldown(240),
-                Pages15Kit.mid("arm_strength_boost", "Arm Strength Boost",
-                        empower(Tier.MID, 200, false, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, 1))).withCooldown(360),
-                Pages15Kit.mid("shoulder_charge", "Shoulder Charge",
-                        dash(Tier.MID, true, 8, false, VfxShape.WIND_SLASH, knock(1.4))).withCooldown(200).withAnim("thrust"),
-                Pages15Kit.mid("rising_kick", "Rising Kick",
-                        cone(Tier.MID, 3.5, 0.7, VfxShape.WIND_SLASH, lift(0.8))).withCooldown(190).withAnim("up"),
-                Pages15Kit.mid("ironclad_body", "Ironclad Body",
-                        empower(Tier.MID, 220, true, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 220, 0), () -> new MobEffectInstance(MobEffects.ABSORPTION, 220, 0))).withCooldown(400),
-                Pages15Kit.zone("fist_barrage", "Hundred-Fist Barrage",
-                        cast(Tier.ZONE, c -> barrage(c, 5.0, 6, 4))).withCooldown(380).withAnim("thrust"),
-                Pages15Kit.zone("skyfall_smash", "Skyfall Smash",
-                        cast(Tier.ZONE, c -> skySmash(c))).withCooldown(420).withAnim("slam"),
-                Pages15Kit.signature("titan_body", "Titan Body",
-                        empower(Tier.SIGNATURE, 280, false, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 280, 1), () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 280, 1), () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 280, 0))).withCooldown(1200).withAnim("up")));
 
     private static final List<BookPage> FIRE = register("book_fire", List.of(
                 Pages15Kit.starter("flame_rope_binding_formation", "Flame Rope Binding Formation",
@@ -387,45 +365,6 @@ public final class Batch1 {
         p.hurtMarked = true;
         p.fallDistance = 0;
         p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 40, 0));
-        return true;
-    }
-
-    /** {@code count} (2..6) quick blows on one foe within {@code range} blocks, {@code gap} ticks apart; together about 1.5 hits of the tier, the last one shoves. */
-    private static boolean barrage(Ctx c, double range, int count, int gap) {
-        LivingEntity t = c.target(range);
-        if (notFoe(c, t)) return c.fail("No one in reach.");
-        int n = Math.max(2, Math.min(count, 6));
-        float raw = c.tier.hit * 1.5f / n;
-        c.circle(0.9f);
-        for (int k = 0; k < n; k++) {
-            boolean last = k == n - 1;
-            c.later(1 + k * Math.max(2, gap), () -> {
-                if (!t.isAlive()) return;
-                c.hit(t, raw);
-                if (last) knock(1.2).apply(t, c.caster);
-                c.impact(t.position().add(0, t.getBbHeight() / 2, 0), 0.4f);
-            });
-        }
-        return true;
-    }
-
-    /** Jump high, drive yourself down ten ticks later and shatter the ground under you: foes within 5.5 blocks are hurt and thrown back. Slow falling for 3 seconds covers the landing. */
-    private static boolean skySmash(Ctx c) {
-        ServerPlayer p = c.caster;
-        c.circle(1f);
-        p.setDeltaMovement(p.getDeltaMovement().x, 0.95, p.getDeltaMovement().z);
-        p.hurtMarked = true;
-        p.fallDistance = 0;
-        p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 60, 0));
-        c.later(10, () -> {
-            p.setDeltaMovement(0, -1.8, 0);
-            p.hurtMarked = true;
-        });
-        c.later(16, () -> {
-            p.fallDistance = 0;
-            for (LivingEntity t : c.foes(p.position(), 5.5 * c.size())) { c.hit(t); knock(1.3).apply(t, p); }
-            c.fx(VfxShape.EARTH_SPIKES, p.position(), p.position().add(0, 1, 0), 20, 1.8f);
-        });
         return true;
     }
 

@@ -219,7 +219,7 @@ public final class Batch7 {
             });
             if (!ok) return false;
             c.circle(1f);
-            c.fx(shape, centre, centre.add(0, 1, 0), ticks, (float) Math.max(0.8, r / 3));
+            c.fx(shape, centre, centre.add(0, 1, 0), ticks, com.newuniverse.nusmp.vfx.SolidSpells.stands(shape) ? com.newuniverse.nusmp.vfx.SolidSpells.wide(shape, r) : (float) Math.max(0.8, r / 3));
             return true;
         });
     }

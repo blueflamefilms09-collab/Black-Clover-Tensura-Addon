@@ -39,13 +39,18 @@ public final class HallScreen extends Screen {
     private float s = 1, ox, oy;
     private double askedAt = -9;
     private int over;
+    private boolean answered;               // a choice was given: closing says nothing more
+    private boolean over() { return answered || minecraft.getConnection() == null; }
 
     public HallScreen(NamelessNet.Offer o) { this(o.host(), HallModel.SKILLS); take(o); }
     /** Grimoires or relics: the ids of {@link HallNet.Offer}, shown as the real items. */
     public HallScreen(HallNet.Offer o) {
         this(o.host(), o.kind()); List<HallModel.Skill> l = new ArrayList<>();
-        for (int i = 0; i < o.ids().size(); i++) { HallModel.Skill s = o.kind() == HallModel.RELICS ? relic(i, o.ids().get(i), o.sides().get(i)) : grimoire(i, o.ids().get(i), o.sides().get(i)); if (s != null) l.add(s); }
+        for (int i = 0; i < o.ids().size(); i++) { HallModel.Skill s = o.kind() >= HallModel.PATHS ? m.way(i, o.ids().get(i), o.sides().get(i), way(o.kind(), i)) : o.kind() == HallModel.RELICS ? relic(i, o.ids().get(i), o.sides().get(i)) : grimoire(i, o.ids().get(i), o.sides().get(i)); if (s != null) l.add(s); }
         m.skills = List.copyOf(l);
+    }
+    private static Object way(int kind, int i) {
+        String[] n = kind == HallModel.PATHS ? HallModel.PATH_ITEM : HallModel.MODE_ITEM; return new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("anime_multiverse", n[Math.min(i, n.length - 1)])));
     }
     private static HallModel.Skill relic(int i, String id, String side) { RelicDef d = Relics.byId(id); return d == null ? null : new HallModel.Skill(i, d.cardName(), d.grade().label() + ". " + d.desc(), "", false, RelicCatalog.newStack(d), side.isEmpty() ? null : side); }
     private static HallModel.Skill grimoire(int i, String id, String side) {
@@ -89,7 +94,9 @@ public final class HallScreen extends Screen {
     private static final List<Toast> HELD = new ArrayList<>();
     private static boolean holding;
     private static void onToast(ToastAddEvent e) { if (holding) { HELD.add(e.getToast()); e.setCanceled(true); } }
-    @Override public void removed() { holding = false; HELD.forEach(minecraft.getToasts()::addToast); HELD.clear(); super.removed(); }
+    /** Set when another hall takes this one's place: that is not a goodbye. */
+    public boolean replaced;
+    @Override public void removed() { if (m.kind >= HallModel.PATHS && pages.given < 0 && !replaced && !over()) PacketDistributor.sendToServer(new HallNet.Pick(HallRules.LEFT)); holding = false; HELD.forEach(minecraft.getToasts()::addToast); HELD.clear(); super.removed(); }
 
     @Override protected void init() {
         holding = true;
@@ -100,7 +107,7 @@ public final class HallScreen extends Screen {
     @Override public boolean isPauseScreen() { return false; }
     @Override public void tick() {
         if (minecraft.player == null || !minecraft.player.isAlive()) { onClose(); return; }
-        if (pages.done(now())) { pages.given = -1; if (next == null || next.pending() <= 0 || next.skills().length == 0) onClose(); else take(next); next = null; }
+        if (pages.done(now())) { pages.given = -1; answered = true; if (next == null || next.pending() <= 0 || next.skills().length == 0) onClose(); else take(next); next = null; }
     }
 
     @Override public void render(GuiGraphics g, int mx, int my, float p) {
@@ -126,5 +133,5 @@ public final class HallScreen extends Screen {
     }
     private void choose(int i) { if (pages.given < 0 && i != m.pick) { m.pick = i; m.refused = false; cue("choose", 1); } }
     /** One ask at a time: the next one waits for the answer, or a second. */
-    private void ask() { if (pages.given < 0 && m.chosen() != null && now() - askedAt > 1) { askedAt = now(); PacketDistributor.sendToServer(m.kind == HallModel.SKILLS ? new NamelessNet.Pick(m.chosen().index()) : new HallNet.Pick(m.chosen().index())); } }
+    private void ask() { if (pages.given < 0 && m.open() != null && now() - askedAt > 1) { askedAt = now(); PacketDistributor.sendToServer(m.kind == HallModel.SKILLS ? new NamelessNet.Pick(m.chosen().index()) : new HallNet.Pick(m.chosen().index())); } }
 }

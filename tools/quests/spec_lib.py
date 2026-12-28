@@ -210,6 +210,7 @@ VANILLA_ICONS = {
     "fire_charge", "magma_cream", "slime_ball", "gunpowder", "leather", "rabbit_foot", "phantom_membrane", "turtle_helmet", "elytra",
     "chain", "iron_chestplate", "diamond_chestplate", "netherite_chestplate", "diamond_helmet", "golden_helmet", "chainmail_chestplate",
     "dirt", "grass_block", "oak_log", "crafting_table", "chest", "ender_chest", "shulker_box", "respawn_anchor", "lodestone",
+    "arrow", "black_dye", "blue_ice", "bookshelf", "coal", "golden_sword", "iron_helmet", "leather_boots", "lightning_rod", "milk_bucket", "paper", "purple_dye", "white_wool",
 }
 
 

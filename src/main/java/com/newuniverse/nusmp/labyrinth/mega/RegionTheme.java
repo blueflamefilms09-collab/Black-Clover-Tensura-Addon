@@ -136,13 +136,14 @@ public enum RegionTheme {
      */
     public static RegionTheme pick(long dungeonSeed, int chainIndex, RegionTheme previous, Polarity polarity) {
         if (polarity == null) return pick(dungeonSeed, chainIndex, previous);
+        boolean one = OneRoad.on() && polarity == Polarity.HOLY;                // one road: the themes of both sides, drawn evenly
         if (chainIndex <= 0) return polarity == Polarity.HOLY ? RADIANT : ABYSS;
         List<RegionTheme> pool = new ArrayList<>();
         for (RegionTheme t : values()) {
             if (t == previous) continue;
             boolean mine = polarity == Polarity.HOLY ? t.favoursHoly() : t.favoursAbyss();
-            if (t.exclusive() && !mine) continue;                          // a good-route theme never shows up on the Abyssal road, and the other way round
-            int w = mine ? 3 : 1;
+            if (t.exclusive() && !mine && !one) continue;                          // a good-route theme never shows up on the Abyssal road, and the other way round
+            int w = mine && !one ? 3 : 1;
             for (int i = 0; i < w; i++) pool.add(t);
         }
         if (pool.isEmpty()) return GRAVITY;

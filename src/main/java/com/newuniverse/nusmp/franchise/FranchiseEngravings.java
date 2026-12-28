@@ -75,6 +75,13 @@ public final class FranchiseEngravings {
         return def == null ? 1 : FranchiseRules.levelForGrade(def.grade().ordinal());
     }
 
+    /** The level this stack's own franchise gives an engraving; 0 = it is not one of this item's. */
+    public static int levelOn(ItemStack stack, String engraving) {
+        String fid = franchiseOf(stack);
+        FranchiseData.Engraving e = fid == null ? null : FranchiseData.engraving(engraving);
+        return e != null && fid.equals(e.franchise()) ? levelOf(stack) : 0;
+    }
+
     /** Engraves the stack with its franchise's engravings if it has a franchise and has not been done yet; true if it changed. */
     public static boolean engrave(ItemStack stack, HolderLookup.Provider registries) {
         String fid = franchiseOf(stack);

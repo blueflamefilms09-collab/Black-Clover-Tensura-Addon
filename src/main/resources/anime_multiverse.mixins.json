@@ -13,15 +13,21 @@
     "NightmareCosmeticsMixin",
     "HeroWeaponEnchantableMixin",
     "ChunkMapEmptyMixin",
-    "GameRulesOldNamesMixin"
+    "GameRulesOldNamesMixin",
+    "SkillShopPermitMixin",
+    "ResearcherEngravingMixin",
+    "SynthesisEngravingMixin",
+    "SkillShopBlacklistMixin"
   ],
   "client": [
     "client.ComingSoonTextMixin",
     "client.ComingSoonTooltipMixin",
     "client.FourKingdomsSlotMixin",
-    "client.PlayerModelMixin",
+    "client.PlayerModelMixin", "client.PlayerRendererMixin", "client.ItemInHandLayerMixin",
     "client.OneGrimoireListMixin",
-    "client.AttackIconMixin"
+    "client.AttackIconMixin",
+    "client.StormCloudMixin",
+    "client.StormFogMixin"
   ],
   "injectors": {
     "defaultRequire": 0

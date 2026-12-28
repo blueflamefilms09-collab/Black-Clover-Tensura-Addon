@@ -80,8 +80,7 @@ public final class ManaZonePlayer {
         try {
             var g = GrimoirePages.grimoireOf(p);
             if (g.isPresent() && g.get().getSkill() instanceof GrimoireBook b) grimoire = b.masteryFrac(g.get());
-            var r = SkillAPI.getSkillsFrom(p).getSkill(NUSkills.BOOK_REINFORCEMENT.getId());
-            if (r.isPresent() && r.get().getSkill() instanceof GrimoireBook rb) reinforcement = rb.masteryFrac(r.get());
+            reinforcement = com.newuniverse.nusmp.book.CraftedSpells.count(p) / 4.0;      // each of the four crafted Reinforcement spells is a quarter
         } catch (RuntimeException | LinkageError ignored) { /* no skills: no mastery */ }
         int kills = 0, floor = 0;
         try { kills = NusmpEvents.count(p, "boss.defeated", null); } catch (RuntimeException | LinkageError ignored) { /* the quest counters are optional */ }

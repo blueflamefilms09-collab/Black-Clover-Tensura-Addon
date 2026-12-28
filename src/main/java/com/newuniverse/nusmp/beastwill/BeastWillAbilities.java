@@ -158,10 +158,10 @@ public final class BeastWillAbilities {
 
     private static float ringPower(double radius) { return (float) Math.max(0.6, Math.min(4.0, radius / 3.0)); }
 
-    /** One big picture, if the shape is not null. Duration 0 = the picture's own length; the colour 0 = the picture's own colours (the lightning spear takes one). */
+    /** One big picture, if the shape is not null. Duration 0 = the picture's own length; the colour 0 = the picture's own colours (the lightning spear takes one; the shapes shared with a grimoire name theirs, so a beast never shows the book's new look). */
     private static void shape(ServerLevel level, VfxShape s, Vec3 from, Vec3 to, float power) {
         if (s == null || level == null || from == null || to == null) return;
-        VfxSpawn.send(level, s, from, to, s == VfxShape.LIGHTNING_SPEAR ? 0xFFB8E4FF : 0, 0, power);
+        VfxSpawn.send(level, s, from, to, s == VfxShape.LIGHTNING_SPEAR ? 0xFFB8E4FF : s == VfxShape.SHADOW_POOL ? 0xFF2A2440 : s == VfxShape.POISON_BREATH ? 0xFFB050E0 : s == VfxShape.EARTH_RAMPAGE || s == VfxShape.EARTH_CLAWS ? 0xFFFFB45A : 0, 0, power);
     }
 
     /** A puff of the will's own colour (the skill theme's mote, dyed with the tint), at most 12 per call. */

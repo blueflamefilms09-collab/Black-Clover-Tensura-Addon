@@ -20,6 +20,7 @@ public final class GrimoireRevampConfig {
     private static final ModConfigSpec.BooleanValue SPELL_PAGES;
     private static final ModConfigSpec.BooleanValue SOLID;
     private static final ModConfigSpec.BooleanValue MIXES;
+    private static final ModConfigSpec.BooleanValue FLOWING;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -53,6 +54,9 @@ public final class GrimoireRevampConfig {
         MIXES = b.comment("A wizard's own spells and the spells of a grimoire with two magics are built from 3D shapes of both magics (eyes that grow on briars, flames round ice). "
                 + "Off (the default until the owner has approved the look) = the two-coloured sparks and rings of before. Takes effect with the next spell, no restart.")
                 .define("solidMixes", false);
+        FLOWING = b.comment("Time Magic (Chrono Stasis, Chrono Anastasis, Time Reversal, Time Acceleration), Sealing Magic (its chains and the Trinity Seal), Chain, Dark, Lightning, Mercury, Crystal, Memory, Soul, Soul Corpse, Song, Sound, Transmutation, Modification, Mud, Nail, Shakudo, Scale, Spike, Gravity, Slash, Spatial, Blood, Air, Black Oil, Briar, Bubble, Copper, Painting, Sand, Mist, Magma, Explosion, Storm, Ice, Plant, Steel, Smoke, Snow, Glass, Fungus, Key, Gel, Iron, Sword, Mirror, Earth, Poison and Shadow Magic and the mixed spells Burning Starfall, Watching Garden and Heavy Front "
+                + "are drawn as flowing magic. Off = their looks from before. Damage, cost and range are the same. Takes effect at once, no restart.")
+                .define("flowingMagic", true);
         b.pop();
         SPEC = b.build();
     }
@@ -84,10 +88,11 @@ public final class GrimoireRevampConfig {
         try { return clover() && SPELL_PAGES.get(); } catch (IllegalStateException notLoaded) { return true; }
     }
 
-    /** {@code visual.solidSpells} and {@code visual.solidMixes} to where the effects read them; called when the file is loaded or changed. */
+    /** {@code visual.solidSpells}, {@code visual.solidMixes} and {@code visual.flowingMagic} to where the effects read them; called when the file is loaded or changed. */
     public static void apply() {
         try { com.newuniverse.nusmp.vfx.SolidSpells.set(SOLID.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.vfx.SolidSpells.set(true); }
         try { com.newuniverse.nusmp.vfx.SolidSpells.setMixes(MIXES.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.vfx.SolidSpells.setMixes(false); }
+        try { com.newuniverse.nusmp.vfx.SolidSpells.setFlowing(FLOWING.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.vfx.SolidSpells.setFlowing(true); }
     }
 
     /** The CI screenshots show both looks; not saved to the file. */

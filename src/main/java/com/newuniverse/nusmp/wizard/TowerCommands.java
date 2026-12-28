@@ -7,6 +7,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.newuniverse.nusmp.blackclover.GrimoirePages;
 import com.newuniverse.nusmp.blackclover.MagicType;
+import com.newuniverse.nusmp.multiverse.MultiverseConfig;
 import com.newuniverse.nusmp.wizard.TowerChoice.Gift;
 import com.newuniverse.nusmp.wizard.TowerChoice.Road;
 import net.minecraft.commands.CommandSourceStack;
@@ -40,6 +41,34 @@ public final class TowerCommands {
         return Commands.literal("choice").then(player);
     }
 
+    /** 7.57.0 {@code /multiverse wizard roads}: which of the three roads the wizard offers on this server; {@code <road> on|off}, {@code only <road>}, {@code all}. Saved in the server config. */
+    public static LiteralArgumentBuilder<CommandSourceStack> roads() {
+        var root = Commands.literal("roads").executes(TowerCommands::tellRoads).then(Commands.literal("all").executes(ctx -> setRoads(ctx, 7)));
+        var only = Commands.literal("only");
+        for (Road r : Road.values()) {
+            int bit = 1 << r.ordinal();
+            only.then(Commands.literal(r.id()).executes(ctx -> setRoads(ctx, bit)));
+            root.then(Commands.literal(r.id()).then(Commands.literal("on").executes(ctx -> setRoads(ctx, WizardSystem.roads() | bit))).then(Commands.literal("off").executes(ctx -> setRoads(ctx, WizardSystem.roads() & ~bit))));
+        }
+        return root.then(only);
+    }
+
+    private static int setRoads(CommandContext<CommandSourceStack> ctx, int mask) {
+        if (mask == 0) { ctx.getSource().sendFailure(Component.literal("One road has to stay open. Open another one first.")); return 0; }
+        MultiverseConfig.TOWER_ROAD_FULL.set((mask & 1) != 0);
+        MultiverseConfig.TOWER_ROAD_CHOSEN.set((mask & 2) != 0);
+        MultiverseConfig.TOWER_ROAD_FATE.set((mask & 4) != 0);
+        MultiverseConfig.TOWER_ROAD_FATE.save();
+        return tellRoads(ctx);
+    }
+
+    private static int tellRoads(CommandContext<CommandSourceStack> ctx) {
+        String open = String.join(", ", TowerChoice.open(WizardSystem.roads()).stream().map(Road::id).toList());
+        boolean on = MultiverseConfig.get(MultiverseConfig.TOWER_CHOICE);
+        ctx.getSource().sendSuccess(() -> Component.literal("Roads to a grimoire: " + open + (on ? "." : ". They rest: tower.choice.enabled is false, so the wizard only asks his questions.")), true);
+        return 1;
+    }
+
     public static LiteralArgumentBuilder<CommandSourceStack> fate() {
         var player = Commands.argument("player", EntityArgument.player()).executes(ctx -> {
             ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
@@ -62,8 +91,10 @@ public final class TowerCommands {
 
     /** {@code /multiverse wizard arrival <player> [magic] [cover]}: only the picture of the grimoire coming from the shelf; nothing is given. */
     public static LiteralArgumentBuilder<CommandSourceStack> arrival() {
-        return Commands.literal("arrival").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> show(ctx, "FIRE", "FOUR_LEAF"))
-                .then(Commands.argument("magic", StringArgumentType.word()).executes(ctx -> show(ctx, StringArgumentType.getString(ctx, "magic"), "FOUR_LEAF"))
+        return Commands.literal("arrival").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> show(ctx, "FLAME", "FOUR_LEAF"))
+                .then(Commands.argument("magic", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(MagicFlavors.pool().stream().map(m -> m.name().toLowerCase(java.util.Locale.ROOT)), b))
+                        .executes(ctx -> show(ctx, StringArgumentType.getString(ctx, "magic"), "FOUR_LEAF"))
                         .then(Commands.argument("cover", StringArgumentType.word())
                                 .suggests((c, b) -> { for (var v : com.newuniverse.nusmp.blackclover.GrimoireCover.values()) b.suggest(v.name().toLowerCase(java.util.Locale.ROOT)); return b.buildFuture(); })
                                 .executes(ctx -> show(ctx, StringArgumentType.getString(ctx, "magic"), StringArgumentType.getString(ctx, "cover"))))));

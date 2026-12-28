@@ -46,7 +46,6 @@ GAME glint bricks pawn dice cards
 GEL drip dots swamp drop jelly
 GLASS shard facets shards mirror gem
 GRAVITY ray rings press singularity ball
-HAIR fur fur hair needle threads
 ICE frost facets snowflake crystal shards
 ICE_WEDGE shard lines nail spikes snowflake
 ILLUSION curl swirl mask eye mirror
@@ -73,7 +72,6 @@ POISON puff scales skull vial snake
 POISON_PLANT thorn dots flower vial vines
 RECOMBINATION stitch bricks tower bull gate
 RED_OCHRE blot marble palm brush mountain
-REINFORCEMENT ray hex fist arm knight
 ROCK chip cracks boulder mountain golem
 SAND grit waves hourglass tornado mountain
 SANDSTONE grit bricks tower boulder pillar
@@ -81,7 +79,6 @@ SCALE scale scales scales snake dragon
 SEALING rune net seal chain lock
 SHADOW curl marble twin cloak moon
 SHAKUDO glint swirl coin shield bell
-SKIN fur veins skin arm cloak
 SLASH ray lines claw scythe sword
 SMOKE puff swirl smoke snake cloud
 SNOW frost dots snowflake cloud mountain
@@ -99,7 +96,6 @@ SWITCHING glint net swap dice twin
 SWORD glint lines sword blade slash
 THREAD stitch weave threads needle puppet
 TIME petal rings hourglass compass moon
-TONGUE drop dots mouth whip drop
 TRANSMUTATION rune hex vial swap pot
 TREE leaf wood tree pine leaf
 VINE thorn veins vines whip leaf
@@ -323,7 +319,11 @@ mana_method_air_step feather*framed
 mana_method_dash runner*framed
 mana_method_body knight*framed
 mana_method_brush brush
-mana_method_state compass*framed'''.splitlines())
+mana_method_state compass*framed
+reinforce_iron boot*framed
+reinforce_magisteel fist*framed
+reinforce_adamantite shield*framed
+reinforce_hihiirokane knight*crowned'''.splitlines())
 HAND={}
 if os.path.exists(D+'/by_hand.txt'):
     for l in open(D+'/by_hand.txt',encoding='utf8'):

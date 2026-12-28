@@ -149,7 +149,7 @@ public class GrimoireItem extends Item {
         Object[] memo = LAST_LOOK.get();
         Boolean fitted = com.newuniverse.nusmp.grimoire.BookPalette.fitted;
         if (memo[0] == d && fitted.equals(memo[4])) return (BookLook) memo[1];
-        CompoundTag t = d.copyTag();
+        CompoundTag t = data(stack);                                                                     // not the raw tag: a removed magic has no pictures any more
         int seed = t.contains("LookSeed") ? t.getInt("LookSeed")
                 : t.hasUUID("Owner") ? (int) (t.getUUID("Owner").getMostSignificantBits() ^ t.getUUID("Owner").getLeastSignificantBits()) | 1 : 0;
         BookLook look = BookLook.resolve(cover(stack).name(), t.getString("Magic"), t.getString("Canon"), seed, t.getString("Fusion"));
@@ -283,7 +283,11 @@ public class GrimoireItem extends Item {
 
     public static CompoundTag data(ItemStack stack) {
         CustomData d = stack.get(DataComponents.CUSTOM_DATA);
-        return d == null ? new CompoundTag() : d.copyTag();
+        if (d == null) return new CompoundTag();
+        CompoundTag t = d.copyTag();
+        if (t.contains("Magic")) t.putString("Magic", com.newuniverse.nusmp.core.magic.profile.MagicKeys.successor(t.getString("Magic")));               // a book of a removed magic reads as the one that took over
+        if (t.contains("Fusion")) t.putString("Fusion", com.newuniverse.nusmp.core.magic.profile.MagicKeys.successorPair(t.getString("Fusion")));
+        return t;
     }
 
     public static boolean isOwnedBy(ItemStack stack, UUID id) {

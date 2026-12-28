@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.vfx.client.layer;
 
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
+import com.newuniverse.nusmp.vfx.client.flow.TimeArms;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
 import net.minecraft.resources.ResourceLocation;
@@ -27,23 +29,30 @@ public class LightningFxLayer extends AbstractVfxLayer {
     private static final ResourceLocation BOLT = t("lightningfx_bolt"), ARC = t("lightningfx_arc"), RING = t("lightningfx_ring"), FLASH = t("lightningfx_flash"),
             SIGIL = t("lightningfx_sigil"), SPARK = t("lightningfx_spark");
 
-    @Override public Set<VfxShape> shapes() { return EnumSet.of(VfxShape.LIGHTNINGFX_CAST, VfxShape.LIGHTNINGFX_ZONE, VfxShape.LIGHTNINGFX_BURST); }
+    @Override public Set<VfxShape> shapes() { return EnumSet.of(VfxShape.LIGHTNINGFX_CAST, VfxShape.LIGHTNINGFX_ZONE, VfxShape.LIGHTNINGFX_BURST, VfxShape.THUNDER_GLOVES, VfxShape.THUNDER_BOOTS); }
 
     @Override
-    public int defaultDuration(VfxShape s) { return s == VfxShape.LIGHTNINGFX_ZONE ? 80 : s == VfxShape.LIGHTNINGFX_BURST ? 24 : 16; }
+    public int defaultDuration(VfxShape s) { return worn(s) ? 100 : s == VfxShape.LIGHTNINGFX_ZONE ? 80 : s == VfxShape.LIGHTNINGFX_BURST ? 24 : 16; }
 
     @Override public int defaultColor(VfxShape s) { return 0xFF6AB4FF; }
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : Math.min(400, super.planCost(inst, distance)); }
+
+    private static boolean worn(VfxShape s) { return s == VfxShape.THUNDER_GLOVES || s == VfxShape.THUNDER_BOOTS; }
 
     @Override
     public void onSpawn(VfxInstance inst) {
-        if (inst.shape != VfxShape.LIGHTNINGFX_ZONE && inst.power >= 1.0f) VfxShake.add(inst.payload.from(), 0.8f * inst.power, 8);
+        if (worn(inst.shape)) TimeArms.start(inst);
+        else if (inst.shape != VfxShape.LIGHTNINGFX_ZONE && inst.power >= 1.0f) VfxShake.add(inst.payload.from(), 0.8f * inst.power, 8);
     }
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = what follows
         switch (inst.shape) {
             case LIGHTNINGFX_CAST -> cast(inst, ctx, buf);
-            case LIGHTNINGFX_ZONE -> zone(inst, ctx, buf);
+            case LIGHTNINGFX_ZONE, THUNDER_GLOVES -> zone(inst, ctx, buf);
             case LIGHTNINGFX_BURST -> burst(inst, ctx, buf);
             default -> { }
         }

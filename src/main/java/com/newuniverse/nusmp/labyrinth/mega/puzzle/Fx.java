@@ -33,7 +33,9 @@ public record Fx(Kind kind, int actor, int cell, int n, String key, List<String>
         /** The actor is put back at the puzzle's starting row (never a trap: it is a walk back). */
         RETURN,
         /** The chest was a mimic: the world lets a weak monster out of it. */
-        MIMIC;
+        MIMIC,
+        /** The actor glides over the cells named in {@code more} to {@code cell} (ice), or is put there at once when {@code more} is empty (a portal). */
+        SLIDE;
     }
 
     public static Fx tone(int cell, int note, String instrument) { return new Fx(Kind.TONE, -1, cell, note, instrument, List.of()); }
@@ -57,6 +59,8 @@ public record Fx(Kind kind, int actor, int cell, int n, String key, List<String>
     public static Fx pit(int cell) { return new Fx(Kind.PIT, -1, cell, 120, "", List.of()); }
 
     public static Fx back(int actor) { return new Fx(Kind.RETURN, actor, -1, 0, "", List.of()); }
+
+    public static Fx slide(int actor, int cell, List<Integer> way) { return new Fx(Kind.SLIDE, actor, cell, 0, "", way.stream().map(String::valueOf).toList()); }
 
     public static Fx mimic(int actor, int cell) { return new Fx(Kind.MIMIC, actor, cell, 0, "", List.of()); }
 }

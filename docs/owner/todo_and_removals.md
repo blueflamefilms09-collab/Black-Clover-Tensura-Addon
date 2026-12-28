@@ -1,7 +1,9 @@
 # Owner lists (read this at the start of every new session or chat about skills)
 
 ## Removed / being reworked / to finish
-- (nothing removed so far)
+- **Removed (grimoire chat, owner 2026-12-27: "But do fully remove them"): Tongue, Hair and Skin Magic.** Books, spells, ultimates, effects, icons, models, quests and advancements are gone. Only the empty names and book ids stay, so old worlds load: at login a Tongue or Skin book becomes Body, a Hair book Thread (cover, opened pages and mastery kept), and its owner gets a Sigil of Affinity to pick another magic for free.
+- **Removed as a grimoire, back as crafted spells (same day): Reinforcement Magic.** Four pages crafted at a table (Iron, Magisteel, Adamantite, Hihi'irokane), each writes one buff spell into the player's own grimoire. A former Reinforcement book becomes Beast and its owner gets all four.
+- **Out of circulation, not removed: Illusion Magic.** No new books, quests or tower choice; existing books keep working. To do: the owner picks an illusion magic of another anime that takes over, outside the Black Clover grimoires.
 - Folded in (6.24.1, owner asked): the Ultimate skill "Shishou, the Teacher" (`shishou`) is no longer handed out; its modes live in the Shinso System (Unique). The id stays registered so old saves load.
 - Reworking (6.25.0, owner): The System Lady becomes the GOD-class Ultimate of the design (Authority bar, 9 modes, 10 passives, 7 screens); stage 1 (Authority, GOD class) is in, stages 2-5 follow.
 - Reworking: quest-line and sigil bosses (too much EP, some too weak, magic does not match the boss, models below the new NPC quality); same model upgrade for every NPC.
@@ -18,6 +20,7 @@
 7. Quest-line and sigil bosses rework + model upgrade for all NPCs; Tensura armour study; Blender rebuild of all armours with before/after.
 
 ## May remove, ask first (nothing is removed until the owner answers yes)
+- **14 engravings that no item has** (asked 2026-12-28, open): Bankai, Soul Burial, Nen Vow, Gyo, Heavy Plate Discipline, Game the System, Zenkai, Ki Control, Stand Rush, Life Giver, Chakra Control, Substitution Jutsu, Armament Haki, Observation Haki. Their series (Bleach, Hunter x Hunter, Exiled Heavy Knight, Dragon Ball, JoJo, Naruto, One Piece) have no item in `relics/franchise_map.json`. They work, but only creative players can get them. Yes = 78 becomes 64.
 - Skill audit 2026-12-22: see `docs/owner/skill_audit.md` (sections A and B). Proposals only; the owner decides item by item.
 - `weapon_meshes/flat_parts_old/` (~42 MB raw): old weapon part files kept by the keep-the-old rule. Needs a yes.
 - Old/legacy sprite folders (`textures/skill_old`, any `*_old`): needs a check that nothing still references them, then a yes.
@@ -46,5 +49,10 @@
 ## Moved out of the main jar (owner, 2026-12-26: "Move old looks out")
 The old weapon, relic and follower looks (every `classic*` folder of `weapon_meshes*` and `textures/entity/weapon`, and the followers' `first` folders) live in `src/classic` and are built as the optional add-on
 `anime-classic-looks-<version>.jar` (7.54.0, `client/ClassicLooks.java`). Nothing is deleted. New old-look copies go there too, never into `src/main` (`ClassicLooksTest` fails the build otherwise); scripts in
-`tools/blender` that still name the old folders wrote their copies long ago. Still in the main jar, could follow later: the upgraded looks from before the big redesign (`up`, `weapon_vu`: about 13 MB of skins; server tests read them),
-the old skill icons, the old devil bodies and the old voices of Sinbad and Goku.
+`tools/blender` that still name the old folders wrote their copies long ago. 7.67.0: the old skill icons (`skill_old`, `skill/classic`, `skill/avatars_path/classic`), the old book covers (`grimoire_clover/old`), the old devil bodies (`classic_devil_canon`) and the first voice takes of Sinbad and Goku followed (8 MB).
+Still in the main jar, could follow later: the upgraded looks of 29 remade weapons (18 ids in `up`, 11 in `weapon_meshes_vu` / `weapon_vu`: 13 MB of skins and 43 MB of text meshes before packing), which nothing draws unless `vassalForms.classicKatanas` is on;
+server tests (`visual.god_melee_a`, `VuSelfTests`, `MeshPackSelfTests`) and about ten test classes read them. The dark Djinn weapons, both Hellblaze looks, Kusanagi, Hammer of Thunderbolts, Demon Slayer, Starsplitter and Void Origin in the same folders are drawn today and stay.
+
+## Player ideas (2026-12-27, not approved, nothing built)
+- **Weak links first:** list the most famous Black Clover moves that still feel weak (damage, look, sound) and propose new numbers for the owner's yes. The 7.53 to 7.61 reworks changed the look only.
+- **MHA quirks:** quirk sigils with a Veldanava-type menu; at 20,000 EP a choice "grimoire or quirk" (not a dice roll) with a game rule. Needs about six to eight quirks first; fits the separate MHA add-on.

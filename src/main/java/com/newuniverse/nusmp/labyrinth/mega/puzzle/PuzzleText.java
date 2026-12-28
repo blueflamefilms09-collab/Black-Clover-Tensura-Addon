@@ -82,6 +82,57 @@ public final class PuzzleText {
         p("chain_reaction.name", "The Chain of Crystals");
         p("chain_reaction.hint", "A right click adds a charge to a crystal. A crystal with as much charge as it has neighbours bursts and charges them in turn. Burst the golden core crystal before the clicks run out.");
 
+        // 7.68.0: five new kinds, and what the lectern says when the answer is carved in other rooms
+        p("ice_path.name", "The Ice Path");
+        p("ice_path.hint", "Start on the snow. On the ice you slide until a rock or the rim stops you. Find the slides that end on the gold tile; the snow tile always starts you over.");
+        p("ice_path.start", "The ice carries you back to the snow. Start there.");
+        p("ice_path.cold", "Too many slides: the cold gets into your bones.");
+        p("boulder_room.name", "The Boulder Room");
+        p("boulder_room.hint", "Walk from the green row to the gold tile. Right-click a boulder in front of you to push it one tile on. Jumping over does not count, and the lever stone puts every boulder back.");
+        p("boulder_room.again", "The boulders roll back to where they were.");
+        p("boulder_room.stuck", "Something is in the way: it will not move.");
+        p("boulder_room.standBefore", "Stand right in front of the boulder to push it.");
+        p("boulder_room.fromGreen", "Walk it tile by tile, starting on the green row.");
+        p("portal_maze.name", "The Portal Maze");
+        p("portal_maze.hint", "Every chamber has four portals, and only one leads on. A portal always leads to the same place. Reach the gold floor.");
+        p("portal_maze.away", "Every chamber has four portals, and only one leads on. Which one is carved in other rooms of this floor. Reach the gold floor.");
+        p("portal_maze.start", "The maze takes you in.");
+        p("portal_maze.back", "A wrong portal: you have been here before.");
+        p("portal_maze.clue", "From the %s floor, take the %s portal.");
+        String[] floors = {"amethyst", "lapis", "emerald", "quartz", "copper", "prismarine"};
+        for (String f : floors) p("portal_maze.floor." + f, f);
+        p("water_board.name", "The Water Board");
+        p("water_board.hint", "A lever flips every gate of its colour. A shut gate turns the water one channel aside: east in the first row, west in the second, and so on. Set the levers, then touch the white spring to send water into the gold drain.");
+        p("water_board.wrongDrain", "The water runs into the wrong drain.");
+        p("water_board.nextDrain", "The drain fills. %s to go.");
+        p("three_spirits.name", "The Three Spirits");
+        p("three_spirits.hint", "Right-click a spirit to hear it. Exactly one of the three tells the truth, and only one chest is real. Chest 1 is on the red spirit's side. Open a chest with a crouching right click.");
+        p("three_spirits.clue.0", "The %s spirit: \"The treasure is in chest %s.\"");
+        p("three_spirits.clue.1", "The %s spirit: \"The treasure is not in chest %s.\"");
+        p("three_spirits.clue.2", "The %s spirit: \"The %s spirit lies.\"");
+        p("three_spirits.clue.3", "The %s spirit: \"The %s spirit tells the truth.\"");
+        p("three_spirits.chest", "Chest %s. Crouch and right-click to open it.");
+        p("three_spirits.bite", "The chest bites. The spirits laugh.");
+        p("three_spirits.newRiddle", "The spirits think of something new.");
+        p("three_spirits.more", "The right chest. %s more.");
+        p("plate_sequence.away", "Step on the coloured plates in the right order. The order is carved in other rooms of this floor. A wrong plate puts the lights out.");
+        p("plate_sequence.clue", "Step %s: %s.");
+        p("rune_copy.away", "The master runes are worn away here, but they are carved in other rooms of this floor. Right-click your stones to change their runes (crouch to go back), then touch the seal stone. Rune 1 is at the west end.");
+        p("rune_copy.clue", "Rune %s: %s.");
+        String[] runes = {"gold", "lapis", "emerald", "redstone", "amethyst", "diamond"};
+        for (int i = 0; i < runes.length; i++) p("rune_copy.rune." + i, runes[i]);
+        p("torch_order.away", "Light the braziers in the right order, or they all go out. The rules of the flames were torn from the lectern and are carved in other rooms of this floor.");
+        p("torch_order.torn", "The pages are torn out. The rules must be somewhere else on this floor.");
+        p("pit_jump.away", "Every row has one safe colour; any other tile gives way. The safe colours are carved in other rooms of this floor. Row 1 is the one beside the gold stone.");
+        p("pit_jump.clue", "Row %s: %s.");
+        p("number_lock.away", "Set the dials (crouch to turn back) and touch the lock stone. What is known about the code is carved in other rooms of this floor. Digit 1 is at the west end.");
+        p("common.carvings", "%s things in other rooms of this floor carry the answer. Look for a faint glimmer.");
+        p("common.carved", "Carved here, part %s of %s: %s");
+        p("common.whisper", "You feel a carving you have not read yet: %s, about %s blocks away.");
+        p("common.allRead", "You have found every carving of this puzzle.");
+        String[] dirs = {"south", "south-west", "west", "north-west", "north", "north-east", "east", "south-east"};
+        for (int i = 0; i < dirs.length; i++) p("common.dir." + i, dirs[i]);
+
         // ---------------------------------------------------------------- the lines the puzzles say
         p("plate_sequence.wrong", "A wrong plate: the lights go out.");
         p("common.fade", "The pattern fades from the floor.");
@@ -163,6 +214,7 @@ public final class PuzzleText {
 
         // ---------------------------------------------------------------- the admin command
         p("cmd.clear", "Ended %s live puzzles.");
+        p("cmd.clues.none", "No puzzle has carvings in other rooms right now.");
         p("cmd.reset", "Cleared and given-up puzzles may start again.");
         p("cmd.list.head", "Puzzle rooms: %s puzzles, at most %s a floor, switched %s.");
         p("cmd.list.line", "  %s (%s): weight %s, tiers %s to %s");

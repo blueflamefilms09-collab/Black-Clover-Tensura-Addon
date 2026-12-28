@@ -612,7 +612,30 @@ public enum VfxShape {
     // ---- a wizard's own spells and mixed magics as 3D bodies, appended after BLOOM_LAND, drawn by vfx.client.layer.BornMagicLayer: like BORN_BEAM .. BORN_RAIN, and the seed also carries both magics (MixParts). Looks only.
     MIX_BEAM, MIX_NOVA, MIX_WAVE, MIX_RAIN,
     // ---- 7.56.0: the grimoire that comes from the tower's shelf, made of light, appended after MIX_RAIN, drawn by vfx.client.layer.GrimoireArrivalLayer. followEntity = the player, to = the shelf, power = 1 + the cover's place.
-    GRIMOIRE_ARRIVAL;
+    GRIMOIRE_ARRIVAL,
+
+    // ---- One For All (docs/owner/mha/one_for_all), appended after NEW_ORDER, drawn by vfx.client.layer.OfaLayer: the seed is the phase (skill.ofa.OfaRules.FX_*). Looks only.
+    ONE_FOR_ALL,
+
+    // ---- Half-Cold Half-Hot (docs/owner/mha/half_cold_half_hot), drawn by vfx.client.layer.HchhLayer: the seed is the phase (skill.hchh.HeatRules.FX_*). Looks only.
+    HALF_COLD_HALF_HOT,
+
+    // ---- Thunder God's Gloves and Boots worn on the followed body (docs/owner/grimoires/LANE_NOTES.md), appended after HALF_COLD_HALF_HOT, drawn by vfx.client.layer.LightningFxLayer. visual.flowingMagic = false plays LIGHTNINGFX_ZONE for the gloves and nothing for the boots, as before.
+    THUNDER_GLOVES, THUNDER_BOOTS,
+    // ---- Sealing Magic that closes something in, appended after THUNDER_BOOTS, drawn by vfx.client.layer.ArcaneSpellLayer: Trinity Seal as three boxes crushed to a point (the blow at tick 24), the Sealing Barrier as a chained orb
+    // (worn), Seal as an orb, Grand Seal as a box. from = the middle of the target, to = the ground under it; power 1 = as tall as a player; the colour is one of seal.SealTint. visual.flowingMagic = false plays SEAL_TRINITY / SEAL_CHAINS as before.
+    SEAL_STAR, SEAL_WARD, SEAL_ORB, SEAL_BOX,
+    // ---- Sand, Mist, Magma, Explosion and Storm Magic, appended after SEAL_BOX, drawn by vfx.client.layer.ElementFlowLayer: attack (from -> to), area (power = radius), impact, for each. ElementFlow picks them for the
+    // shapes these books borrowed and keeps the borrowed one in the seed for visual.flowingMagic = false. SAND_MAGIC and MIST_MAGIC stay for bosses, weapons and other skills.
+    SAND_FX1, SAND_FX2, SAND_FX3, MIST_FX1, MIST_FX2, MIST_FX3, MAGMA_FX1, MAGMA_FX2, MAGMA_FX3, EXPLOSION_FX1, EXPLOSION_FX2, EXPLOSION_FX3, STORM_FX1, STORM_FX2, STORM_FX3,
+    // ---- The seven effects of Creator of Avatars / God of Avatars (docs/owner/handoff/avatars.md), drawn by vfx.client.layer.AvatarFxLayer; sent with their bodies in AvatarPathNet.Show. Looks only.
+    AVATAR_FX,
+    // ---- party effects in the follower effects' format (skill.PartyFx, tools/party/gen_fx.py), drawn by FollowerFxLayer: the seed is the move. Looks only; server setting partyMagic.
+    PARTY_FX,
+    // ---- Steel Magic, appended after PARTY_FX: like Sand to Storm, in ElementFlowLayer.
+    STEEL_FX1, STEEL_FX2, STEEL_FX3,
+    // ---- Sword Magic, appended after STEEL_FX3: the same.
+    SWORD_FX1, SWORD_FX2, SWORD_FX3;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

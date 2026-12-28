@@ -48,4 +48,18 @@ class EngravingLockSourceScanTest {
         assertTrue(n.contains("EngravingLock::onAnvil") && n.contains("EngravingLock::onGrindstone") && n.contains("EngravingLockSelfTests.register()"));
         assertTrue(read("item/EngravingLockSelfTests.java").contains("\"engraving.lock\""));
     }
+
+    /** docs/engraving_lock.md, "stay on their item": both menu mixins are registered, the setting exists, and every movable engraving is a real one. */
+    @Test
+    void engravingsStayOnTheirItem() throws IOException {
+        String mixins = Files.readString(Path.of("src/main/resources/anime_multiverse.mixins.json"));
+        assertTrue(mixins.contains("ResearcherEngravingMixin") && mixins.contains("SynthesisEngravingMixin"));
+        assertTrue(read("NUConfig.java").contains("define(\"engravingsStayOnTheirItem\", true)"));
+        assertTrue(read("item/WeaponEngravings.java").contains("EngravingHome.sweep("));
+        String data = "src/main/resources/data/anime_multiverse/";
+        var ids = java.util.regex.Pattern.compile("anime_multiverse:(\\w+)").matcher(Files.readString(Path.of(data + "tags/enchantment/movable_engraving.json")));
+        int n = 0;
+        for (; ids.find(); n++) assertTrue(Files.exists(Path.of(data + "enchantment/" + ids.group(1) + ".json")), ids.group(1));
+        assertTrue(n == 5, "movable engravings: " + n);
+    }
 }

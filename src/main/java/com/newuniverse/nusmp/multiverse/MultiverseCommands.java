@@ -397,7 +397,7 @@ public final class MultiverseCommands {
                     com.newuniverse.nusmp.wizard.WizardSystem.summon(p);
                     return ok(ctx, "A summons for " + p.getName().getString() + ".");
                 })))
-                .then(com.newuniverse.nusmp.wizard.TowerCommands.choice()).then(com.newuniverse.nusmp.wizard.TowerCommands.fate()).then(com.newuniverse.nusmp.wizard.TowerCommands.arrival())      // 7.25.0: the three roads and Fate's gift
+                .then(com.newuniverse.nusmp.wizard.TowerCommands.choice()).then(com.newuniverse.nusmp.wizard.TowerCommands.fate()).then(com.newuniverse.nusmp.wizard.TowerCommands.arrival()).then(com.newuniverse.nusmp.wizard.TowerCommands.roads())      // 7.25.0: the three roads and Fate's gift
                 .then(Commands.literal("spawn").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     var w = com.newuniverse.nusmp.entity.NUEntities.TOWER_WIZARD.get().create(p.serverLevel());

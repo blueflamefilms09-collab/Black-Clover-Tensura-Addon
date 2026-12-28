@@ -1,10 +1,13 @@
 {
-  "_why": "The weights of the Mega-Dungeon puzzle rooms (labyrinth/mega/puzzle/PuzzlePlanner). A room that could hold a puzzle rolls roomChance[kind]; if it wins, ONE entry is drawn among the new puzzles (types) and the old ones (legacy[kind] is the weight kept for the library's puzzle mechanics: drawing it leaves the room to them). A puzzle's weight is weight x road factor x likeBoost if the theme has a flavour tag it likes (x dislikeCut for one it dislikes) x rooms[kind] x repeatDecay^(copies on the floor) x familyDecay^(puzzles of its family on the floor), and 0 outside its tiers (1 = floors 1-200 ... 5 = floors 801-1000). A datapack may replace this file; keys starting with _ are comments.",
+  "_why": "The weights of the Mega-Dungeon puzzle rooms (labyrinth/mega/puzzle/PuzzlePlanner). A room that could hold a puzzle rolls roomChance[kind]; if it wins, ONE entry is drawn among the new puzzles (types) and the old ones (legacy[kind] is the weight kept for the library's puzzle mechanics: drawing it leaves the room to them). A puzzle's weight is weight x road factor x likeBoost if the theme has a flavour tag it likes (x dislikeCut for one it dislikes) x rooms[kind] x repeatDecay^(copies on the floor) x familyDecay^(puzzles of its family on the floor), and 0 outside its tiers (1 = the first floorsPerTier floors ... 5 = the last). rotateFloors: a kind returns only every so many floors (1 = any floor). hardPathExtra: more puzzles on a floor walked by a hard or cursed path. A datapack may replace this file; keys starting with _ are comments.",
   "enabled": true,
   "maxPerFloor": 3,
   "minSpan": 13,
   "bypassSeconds": 420,
-  "repeatDecay": 0.3,
+  "rotateFloors": 4,
+  "floorsPerTier": 40,
+  "hardPathExtra": 1,
+  "repeatDecay": 0.0,
   "familyDecay": 0.6,
   "likeBoost": 2.5,
   "dislikeCut": 0.4,
@@ -673,6 +676,100 @@
       ],
       "dislikes": [],
       "rooms": {}
+    },
+    "ice_path": {
+      "weight": 12,
+      "tiers": [
+        1,
+        5
+      ],
+      "road": {
+        "holy": 1.0,
+        "abyssal": 1.0
+      },
+      "likes": [
+        "frost",
+        "sky"
+      ],
+      "dislikes": [
+        "fire"
+      ],
+      "rooms": {}
+    },
+    "boulder_room": {
+      "weight": 12,
+      "tiers": [
+        1,
+        5
+      ],
+      "road": {
+        "holy": 1.0,
+        "abyssal": 1.0
+      },
+      "likes": [
+        "machine",
+        "nature",
+        "grave"
+      ],
+      "dislikes": [],
+      "rooms": {}
+    },
+    "portal_maze": {
+      "weight": 12,
+      "tiers": [
+        1,
+        5
+      ],
+      "road": {
+        "holy": 1.0,
+        "abyssal": 1.0
+      },
+      "likes": [
+        "mind",
+        "arcane",
+        "shadow"
+      ],
+      "dislikes": [],
+      "rooms": {}
+    },
+    "water_board": {
+      "weight": 11,
+      "tiers": [
+        1,
+        5
+      ],
+      "road": {
+        "holy": 1.0,
+        "abyssal": 1.0
+      },
+      "likes": [
+        "water",
+        "machine"
+      ],
+      "dislikes": [
+        "fire"
+      ],
+      "rooms": {}
+    },
+    "three_spirits": {
+      "weight": 11,
+      "tiers": [
+        1,
+        5
+      ],
+      "road": {
+        "holy": 1.0,
+        "abyssal": 1.0
+      },
+      "likes": [
+        "grave",
+        "holy",
+        "shadow"
+      ],
+      "dislikes": [],
+      "rooms": {
+        "treasure": 1.4
+      }
     }
   }
 }

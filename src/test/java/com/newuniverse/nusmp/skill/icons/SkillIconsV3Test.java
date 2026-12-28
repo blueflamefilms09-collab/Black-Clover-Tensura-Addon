@@ -51,7 +51,11 @@ class SkillIconsV3Test {
             // Black Thunder (docs/owner/fran_race): painted by tools/fran_race/gen_awakening_preview.py, outside the repaint manifest
             "black_thunder_awakening",
             // the race skills of the Black Cat line, painted by tools/fran_race/gen_skill_icons.py
-            "cat_instinct", "cat_reflex", "shadow_prowl", "tiger_instinct", "predators_mark", "storm_charge", "celestial_instinct", "celestial_roar", "sovereigns_domain");
+            "cat_instinct", "cat_reflex", "shadow_prowl", "tiger_instinct", "predators_mark", "storm_charge", "celestial_instinct", "celestial_roar", "sovereigns_domain",
+            // One For All: the owner's own icons (docs/owner/mha/one_for_all/pictures/approved/icons)
+            "one_for_all", "one_for_all_plus_ultra", "last_embers",
+            // Half-Cold Half-Hot: the owner's approved icons (docs/owner/mha/half_cold_half_hot)
+            "half_cold_half_hot");
 
     private static Map<String, String[]> manifest() throws Exception {
         Map<String, String[]> m = new LinkedHashMap<>();
@@ -100,7 +104,7 @@ class SkillIconsV3Test {
     @Test
     void everyIconIs32pxOpaqueWithRoundedCornersAndTheOldOneIsKept() throws Exception {
         for (String id : manifest().keySet()) {
-            BufferedImage now = png(TEX.resolve(id + ".png")), old = png(TEX.resolve("classic/v440/" + id + ".png"));
+            BufferedImage now = png(TEX.resolve(id + ".png")), old = png(Path.of("src/classic/resources/assets/anime_multiverse/textures/skill/classic/v440/" + id + ".png"));
             assertEquals(32, now.getWidth(), id);
             assertEquals(32, now.getHeight(), id);
             assertEquals(0, now.getRGB(0, 0) >>> 24, id + ": the corner pixel is transparent like Tensura's frames");

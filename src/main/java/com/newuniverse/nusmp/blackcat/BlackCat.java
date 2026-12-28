@@ -64,6 +64,8 @@ public final class BlackCat {
     }
 
     /** The screenshot run ({@code client/debug/ClientShot}): what {@code /blackcat ready} does. */
+    /** For the CI recorder: the awakening of the clip before is over. */
+    public static void calmForShot(ServerPlayer p) { if (BlackCatAwakening.active(p)) BlackCatAwakening.end(p, false); }
     public static void readyForShot(ServerPlayer p) { BlackCatAwakening.ready(p); BlackCatArts.ready(p); }
 
     /** True when the server forbids this player a grimoire (asked by {@code GrimoireAcceptance}). */
@@ -108,6 +110,12 @@ public final class BlackCat {
                     BlackCatBond.ready(EntityArgument.getPlayer(c, "player"));
                     BlackCatArts.ready(EntityArgument.getPlayer(c, "player"));
                     return say(c, "Hunter's Nose, Death's Edge, Black Thunder, the race skills and the sword bond are ready again; Storm Charge is full");
+                })))
+                .then(Commands.literal("reflex").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
+                    ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                    var foe = p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(6)).stream().min(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(p)));
+                    BlackCatArts.reflexLook(p, foe.map(net.minecraft.world.entity.Entity::position).orElseGet(() -> p.position().add(net.minecraft.world.phys.Vec3.directionFromRotation(0, p.getYRot()).scale(2.2))));
+                    return say(c, "The look of a Cat Reflex dodge (no luck, no wait; it protects from nothing)");
                 })))
                 .then(Commands.literal("evolve").then(Commands.argument("player", EntityArgument.player()).executes(BlackCat::evolve))));
     }

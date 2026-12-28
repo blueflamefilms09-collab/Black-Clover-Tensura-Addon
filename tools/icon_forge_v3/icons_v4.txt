@@ -217,7 +217,6 @@ grimoire/game.png
 grimoire/gel.png
 grimoire/glass.png
 grimoire/gravity.png
-grimoire/hair.png
 grimoire/ice.png
 grimoire/ice_wedge.png
 grimoire/illusion.png
@@ -244,7 +243,6 @@ grimoire/poison.png
 grimoire/poison_plant.png
 grimoire/recombination.png
 grimoire/red_ochre.png
-grimoire/reinforcement.png
 grimoire/rock.png
 grimoire/sand.png
 grimoire/sandstone.png
@@ -252,7 +250,6 @@ grimoire/scale.png
 grimoire/sealing.png
 grimoire/shadow.png
 grimoire/shakudo.png
-grimoire/skin.png
 grimoire/slash.png
 grimoire/smoke.png
 grimoire/snow.png
@@ -269,7 +266,6 @@ grimoire/storm.png
 grimoire/switching.png
 grimoire/sword.png
 grimoire/thread.png
-grimoire/tongue.png
 grimoire/transmutation.png
 grimoire/tree.png
 grimoire/vine.png
@@ -405,8 +401,6 @@ icons/poison_buff.png
 icons/poison_ultimate.png
 icons/recombination_buff.png
 icons/recombination_ultimate.png
-icons/reinforcement_buff.png
-icons/reinforcement_ultimate.png
 icons/sand_buff.png
 icons/sand_ultimate.png
 icons/sealing_buff.png

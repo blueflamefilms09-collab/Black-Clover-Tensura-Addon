@@ -1,6 +1,8 @@
 package com.newuniverse.nusmp.hall;
 
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
+import com.newuniverse.nusmp.modeladder.LadderRules;
+import com.newuniverse.nusmp.modeladder.ModeLadder;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -10,7 +12,20 @@ import java.util.List;
 /** The hall on a real server (key hall.offer): three different grimoires, a test hall gives nothing, a strange answer changes nothing, and a hall is used once. The relic vault's own test is theme.hall_relic. */
 final class HallSelfTests {
     private HallSelfTests() {}
-    static void register() { SelfTests.register("hall.offer", HallSelfTests::offer); }
+    static void register() { SelfTests.register("hall.offer", HallSelfTests::offer); SelfTests.register("hall.ways", HallSelfTests::ways); }
+
+    /** 7.67.0: the hall obeys the ladder: no step without a beaten boss, one step at a time, down again only once a day; and a path only counts on the stairs. */
+    private static SelfTests.Result ways(MinecraftServer server) {
+        var level = server.overworld(); var at = level.getSharedSpawnPos(); ServerPlayer p = SelfTests.standIn(level, "hall_ways", at.getX() + .5, at.getY() + 1, at.getZ() + .5);
+        if (!com.newuniverse.nusmp.modeladder.ModeLadderConfig.three() || !com.newuniverse.nusmp.NUGameRules.modes(level)) return SelfTests.Result.ok("the difficulties are off");
+        if (ModeLadder.fromHall(p, "extra")) return SelfTests.Result.fail("Extra opened without a beaten boss");
+        ModeLadder.giveSeal(p); if (ModeLadder.fromHall(p, "hell") || ModeLadder.fromHall(p, "nonsense")) return SelfTests.Result.fail("a step was skipped");
+        if (!ModeLadder.fromHall(p, "extra") || ModeLadder.state(p).step() != LadderRules.EXTRA) return SelfTests.Result.fail("Extra did not open after a boss");
+        if (!ModeLadder.fromHall(p, "normal") || ModeLadder.state(p).step() != LadderRules.NORMAL) return SelfTests.Result.fail("the way back to Normal is closed");
+        ModeLadder.giveSeal(p); ModeLadder.fromHall(p, "extra"); if (ModeLadder.fromHall(p, "extra")) return SelfTests.Result.fail("the difficulty they are on opened again");
+        if (com.newuniverse.nusmp.labyrinth.mega.path.DungeonPaths.fromHall(p, "hard")) return SelfTests.Result.fail("a path counted away from the stairs");
+        return SelfTests.Result.ok("Extra after a boss, back to Normal, no path away from the stairs");
+    }
 
     private static SelfTests.Result offer(MinecraftServer server) {
         var level = server.overworld(); var at = level.getSharedSpawnPos(); ServerPlayer p = SelfTests.player(level, "hall_test", at.getX() + .5, at.getY() + 1, at.getZ() + .5);

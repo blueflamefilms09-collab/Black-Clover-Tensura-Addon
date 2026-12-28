@@ -16,7 +16,12 @@ public final class PuzzleEvents {
     private PuzzleEvents() {}
 
     public static void onRightBlock(PlayerInteractEvent.RightClickBlock e) {
-        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || PuzzleDirector.ACTIVE.isEmpty() || !MegaDungeon.in(p.level())) return;
+        if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || PuzzleDirector.ACTIVE.isEmpty() && HiddenClues.LIVE.isEmpty() || !MegaDungeon.in(p.level())) return;
+        if (HiddenClues.click(p, e.getPos())) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            return;
+        }
         long now = p.level().getGameTime();
         for (PuzzleInstance in : PuzzleDirector.active()) {
             if (in.state == PuzzleInstance.State.ENDED || p.level() != in.level || !in.area.contains(e.getPos())) continue;

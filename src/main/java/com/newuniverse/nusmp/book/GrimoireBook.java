@@ -95,6 +95,9 @@ public abstract class GrimoireBook extends Skill {
     /** The glow colour of this book's chant circle (a merged book blends its parents'). */
     public int colorNow() { return color; }
 
+    /** The colour this player's spells of the book are sent in (Sealing Magic: the one they picked). */
+    protected int colorFor(ServerPlayer p) { return color; }
+
     /** 1.27.0: changes whenever the book's family pages change (a merged book whose definition changed); fixed for every other book, so their page list is built once. */
     protected int pagesVersion() { return 0; }
 
@@ -144,6 +147,7 @@ public abstract class GrimoireBook extends Skill {
                 l.add(com.newuniverse.nusmp.mana.zone.TrueMagic.page());                 // 1.99.0: True Magic (Mana Method): the real element from a rune array, natural attributes only, same late-game gate
                 l.addAll(com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.pages());   // 3.0.0: the spirit control pages (Summon / Release, Combat Mode, the spirit's abilities), appended after everything; hidden unless a spirit of this magic answers the player
                 l.addAll(com.newuniverse.nusmp.mana.method.ManaMethodPages.pages());       // Mana Method: the Mana Method pages (Flame, Water, Wind, Earth and True Magic Rune), appended after the spirit pages; late-game gate, see usable
+                l.addAll(CraftedSpells.pages());                                          // the four crafted Reinforcement spells, last; hidden until the player wrote them
             }
             c = new PageCache(version, fifteen, ultimate, l);
             cache = c;
@@ -238,6 +242,7 @@ public abstract class GrimoireBook extends Skill {
         if (isSpiritPage(mode)) return com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.usable(this, i, e, page(mode).id());      // 3.0.0: shown only while a spirit of this book's magic answers the player (asked after the Mana Zone gate)
         if (isStore(mode)) return com.newuniverse.nusmp.anim.WeaponStore.allowed(this);      // 5.86.0: only Sword Magic and Anti-Magic store weapons
         if (isDrawWeapon(mode)) return com.newuniverse.nusmp.anim.WeaponStore.allowed(this) || com.newuniverse.nusmp.anim.WeaponStore.hasStored(i);
+        if (page(mode) != null && CraftedSpells.isPage(page(mode).id())) return CraftedSpells.usable(i, e, page(mode).id());
         if (instant(mode)) return true;
         if (page(mode) != null && page(mode).id().equals(STRIKE_ID)) return true;      // 1.5.0: Mana Strike, in every grimoire
         if (page(mode) != null && SignatureSpell.isSig(page(mode).id()))                // 1.16.0: the Signature Spell for every wizard, the born spells for a fused book
@@ -570,22 +575,25 @@ public abstract class GrimoireBook extends Skill {
 
     // ---------------------------------------------------------------- VFX helpers
     public void vfx(ServerPlayer p, VfxShape shape, Vec3 from, Vec3 to, int ticks, float power) {
-        if (shape != null) vfx(p, shape, color, from, to, ticks, power);              // null = the spell brings its own picture (BriarArts.with)
+        if (shape != null) vfx(p, shape, colorFor(p), from, to, ticks, power);              // null = the spell brings its own picture (BriarArts.with)
     }
 
     /** The same in another colour than the book's. */
-    public void vfx(ServerPlayer p, VfxShape shape, int color, Vec3 from, Vec3 to, int ticks, float power) {
-        VfxSpawn.send(p.serverLevel(), shape, com.newuniverse.nusmp.mana.zone.ZoneCast.fromOverride(p, com.newuniverse.nusmp.sylph.SylphCasting.origin(p, com.newuniverse.nusmp.undine.UndineCasting.origin(p, com.newuniverse.nusmp.firecast.FireCasting.origin(p, from)))), to, color, ticks, power);      // fire casting: a spell's own start moves to the emitter (the ball, the fist, the Salamander's mouth)
+    public void vfx(ServerPlayer p, VfxShape shape, int color, Vec3 from, Vec3 to, int ticks, float power) { vfx(p, shape, color, from, to, ticks, power, p.serverLevel().random.nextLong()); }
+
+    /** The same with a seed that says something (SolidSpells.CHAIN_VIPER). */
+    public void vfx(ServerPlayer p, VfxShape shape, int color, Vec3 from, Vec3 to, int ticks, float power, long seed) {
+        VfxSpawn.send(p.serverLevel(), new com.newuniverse.nusmp.vfx.VfxPayload(shape.ordinal(), com.newuniverse.nusmp.mana.zone.ZoneCast.fromOverride(p, com.newuniverse.nusmp.sylph.SylphCasting.origin(p, com.newuniverse.nusmp.undine.UndineCasting.origin(p, com.newuniverse.nusmp.firecast.FireCasting.origin(p, from)))), to, color, ticks, power, -1, seed));      // fire casting: a spell's own start moves to the emitter (the ball, the fist, the Salamander's mouth)
     }
 
     /** Spinning magic circle under the caster in this book's color (every cast). */
     public void castCircle(ServerPlayer p, float power) {
-        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.MAGIC_CIRCLE, p, p.position().add(0, 1, 0), color, 24, power);
+        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.MAGIC_CIRCLE, p, p.position().add(0, 1, 0), colorFor(p), 24, power);
     }
 
     /** Circle burst on impact. */
     public void impact(ServerPlayer p, Vec3 at, float power) {
-        VfxSpawn.send(p.serverLevel(), VfxShape.MAGIC_CIRCLE_EXPLOSION, at, at.add(0, 1, 0), color, 20, power);
+        VfxSpawn.send(p.serverLevel(), VfxShape.MAGIC_CIRCLE_EXPLOSION, at, at.add(0, 1, 0), colorFor(p), 20, power);
     }
 
     /** Element index for the spirit effects: 0 fire, 1 water, 2 wind, 3 earth. */
@@ -767,6 +775,7 @@ public abstract class GrimoireBook extends Skill {
         }
         manaSense(p);
         com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.sync(this, i, p);      // 3.0.0: the SpiritUi tag that names the spirit pages (only a change is written)
+        CraftedSpells.sync(i, p);
         tickBook(i, p);
     }
 
