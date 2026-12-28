@@ -30,6 +30,12 @@ model('mirror_tile'); b = bone('rim', -1, 0, 0, 0)
 for s in (-1, 1):
     box(b, s*9.5, -10, 0, 1.0, 20, 2.2, 'ebon'); box(b, 0, s*9.5-.5, 0, 18, 1.0, 2.2, 'ebon')
     for q in (-1, 1): box(b, s*9.3, q*9.3-1.2, .5, 2.4, 2.4, 3, 'silver', art='plate')
+# the same pane hung on its corner, with a board, for the mirror that turns over between two rays
+model('mirror_diamond'); b = bone('rim', -1, 0, 0, 0); R2 = dict(rot=(0,0,45), at=(0,0,0))
+for s in (-1, 1):
+    box(b, s*9.9, -10, 0, 1.8, 20, 3, 'ebon', art='bands', **R2); box(b, 0, s*9.9-.9, 0, 18, 1.8, 3, 'ebon', art='bands', **R2)
+    for k in (-1, 1): box(b, s*9.7, k*9.7-2, .4, 4, 4, 4, 'silver', art='plate', **R2)
+box(b, 0, -9, -.9, 18, 18, .8, 'board', art='flow', **R2); box(b, 0, -3, -1.7, 6, 6, 1, 'silver', art='plate'); box(b, 0, -1.5, -2.2, 3, 3, 1, 'gem')
 # the great frame round nine panes: 64 x 64 inside, its middle at 0,0,0
 model('mirror_gate'); T, Bo, L, Ri = (bone(n, -1, 0, 0, 0) for n in ('top', 'bottom', 'left', 'right')); W = 33
 for s, j in ((-1, L), (1, Ri)):

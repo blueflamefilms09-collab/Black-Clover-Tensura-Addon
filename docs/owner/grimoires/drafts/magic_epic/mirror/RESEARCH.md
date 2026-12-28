@@ -27,6 +27,8 @@ Fits together with others: light is thrown back (good against light magic), gel 
 | shard_shot, glint_flash, silver_backing, prism_split, hall_of_mirrors, mirror_array, ultimate_mirror | basic | original to the mod |
 None is out of place.
 
+Drawn since: reflect_ray, large_reflect_ray, reflect_refrain, double_reflect_refrain, mirrors_brigade (the wall of the mod with the army of the original: a copy of him in every mirror), mirror_step, reflect_iris (gold and violet; that the eye stands in a mirror over the caster and that three mirrors close round the foe is ours).
+
 ## (c) Not known
 No moving picture or manga page of a mirror itself could be opened: the frame, its shape and the exact colour of the rays are therefore **our own**, not copied and not checked. fandom, animenewsnetwork, namu.wiki and tvtropes refuse; ja.wikipedia and renote have no spell list for him. Whether Drowa has mirror spells of his own besides the shared one is open.
 
