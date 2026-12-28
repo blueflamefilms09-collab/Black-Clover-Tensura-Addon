@@ -54,7 +54,7 @@ final class DragonBallShots {
     static int next(Minecraft mc, Player p) {
         if (at < 0) plan(p);
         if (++at >= PLAN.size()) return 0;
-        mc.gui.getChat().clearMessages(false);
+        if (!keepChat) mc.gui.getChat().clearMessages(false);
         PLAN.get(at).run().accept(mc);
         return Math.max(1, PLAN.get(at).ticks());
     }
@@ -101,6 +101,7 @@ final class DragonBallShots {
         if (on.contains("saiyan")) saiyan();
         if (on.contains("skills")) skills();
         if (on.contains("dragon")) dragon();
+        if (on.contains("wish")) wish();
     }
 
     // ---------------------------------------------------------------- Goku
@@ -281,6 +282,57 @@ final class DragonBallShots {
             shot(n + "7_leaving", 20);
             shot(n + "8_gone", 40);
         }
+    }
+
+    // ---------------------------------------------------------------- the branch wish, spoken in the chat to Super Shenron (CLIENTSHOT_DB=wish)
+    private static void wish() {
+        cmd(60, "gamemode creative @s", "clear @s", "tp @s " + X + " " + Y + " " + Z + " 0 0", "multiverse dragonballs unlock super", "saiyan tree set @s primal_king");
+        cmd(10, "saiyan form super_saiyan_4");
+        op(60, SaiyanNet.OP_FORM_TOGGLE);
+        wishShot("0_before", "primal_king");
+        run(60, mc -> ClientShot.onServer(mc, mc.player, sp -> {
+            for (int i = 1; i <= 7; i++) sp.getInventory().add(new ItemStack(DbItems.ball(BallSet.SUPER, i)));
+            var no = DbManager.trySummon(sp, BallSet.SUPER);
+            if (no != null) ClientShot.say("wish: no dragon: " + no.getString());
+        }));
+        say("I wish to become a primal king saiyan", "1_same_refused", "primal_king");
+        say("I wish to become a divine saiyan", "2_lower_tier_refused", "primal_king");
+        say("I wish to become an ultra ego saiyan", "3_ultra_ego", "ultra_ego_saiyan");
+        say("Make me a true legendary saiyan", "4_true_legendary", "true_legendary");
+        say("Turn me into a beast saiyan", "5_beast", "beast_saiyan");
+        say("I want to be an ultra instinct saiyan", "6_ultra_instinct", "ultra_instinct_saiyan");
+        say("Make me a primal king", "7_back_to_primal_king", "primal_king");
+        run(5, mc -> keepChat = false);
+        cmd(20, "multiverse dragonballs end super");
+    }
+
+    /** The wish scene keeps the dragon's answers on the screen for its pictures. */
+    private static boolean keepChat;
+
+    private static void say(String words, String shot, String step) {
+        run(50, mc -> { mc.gui.getChat().clearMessages(false); keepChat = true; mc.player.connection.sendChat(words); });
+        wishShot(shot, step);
+    }
+
+    /** Logs PASS or FAIL (the race and exactly its own skills), then a picture of the chat and one of the back (the tail). */
+    private static void wishShot(String name, String step) {
+        run(5, mc -> ClientShot.onServer(mc, mc.player, sp -> {
+            var race = io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(sp).getRace();
+            String now = race.isPresent() ? race.get().getRaceId().getPath() : "none";
+            var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp);
+            var want = new java.util.TreeSet<String>();
+            for (var l : List.of(com.newuniverse.nusmp.skill.SaiyanMoveSkill.upTo(step), com.newuniverse.nusmp.skill.SaiyanSignatureSkill.upTo(step), com.newuniverse.nusmp.skill.SaiyanTraitSkills.upTo(step)))
+                for (var k : l) want.add(k.getRegistryName().getPath());
+            var have = new java.util.TreeSet<String>();
+            for (var m : List.of(com.newuniverse.nusmp.skill.SaiyanMoveSkill.ALL, com.newuniverse.nusmp.skill.SaiyanSignatureSkill.ALL, com.newuniverse.nusmp.skill.SaiyanTraitSkills.ALL))
+                for (var h : m.values()) if (skills.getSkill(h.getId()).isPresent()) have.add(h.getId().getPath());
+            ClientShot.say("wish " + (now.equals(step) && have.equals(want) ? "PASS " : "FAIL ") + name + ": race " + now + " (want " + step + "), skills " + have + (have.equals(want) ? "" : " WANT " + want));
+        }));
+        run(15, mc -> { mc.setCameraEntity(mc.player); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.options.chatVisibility().set(ChatVisiblity.FULL); });
+        shot("wish_" + name + "_chat", 2);
+        run(2, mc -> { mc.options.hideGui = true; mc.options.chatVisibility().set(ChatVisiblity.HIDDEN); });
+        cam(15, -2.4, 1.8, -3.4, 0, 1.0, 0);
+        shot("wish_" + name + "_back", 2);
     }
 
     private static String two(int i) { return i < 10 ? "0" + i : "" + i; }
