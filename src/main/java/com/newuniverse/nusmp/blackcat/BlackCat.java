@@ -66,7 +66,7 @@ public final class BlackCat {
     /** The screenshot run ({@code client/debug/ClientShot}): what {@code /blackcat ready} does. */
     /** For the CI recorder: the awakening of the clip before is over. */
     public static void calmForShot(ServerPlayer p) { if (BlackCatAwakening.active(p)) BlackCatAwakening.end(p, false); BlackCatArts.calm(p); }
-    public static void readyForShot(ServerPlayer p) { BlackCatAwakening.ready(p); BlackCatArts.ready(p); }
+    public static void readyForShot(ServerPlayer p) { BlackCatAwakening.ready(p); BlackCatArts.ready(p); BlackCatBond.ready(p); }
 
     /** True when the server forbids this player a grimoire (asked by {@code GrimoireAcceptance}). */
     public static boolean grimoireForbidden(ServerPlayer p) { return !BlackCatConfig.get().allowGrimoire && stepOf(p) > 0; }
@@ -117,8 +117,18 @@ public final class BlackCat {
                     BlackCatArts.reflexLook(p, foe.map(net.minecraft.world.entity.Entity::position).orElseGet(() -> p.position().add(net.minecraft.world.phys.Vec3.directionFromRotation(0, p.getYRot()).scale(2.2))));
                     return say(c, "The look of a Cat Reflex dodge (no luck, no wait; it protects from nothing)");
                 })))
+                .then(Commands.literal("bond").then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("look", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(BOND_LOOKS, b)).executes(c -> {
+                            int look = BOND_LOOKS.indexOf(StringArgumentType.getString(c, "look")) + 1;
+                            if (look == 0) return no(c, "Use one of " + String.join(", ", BOND_LOOKS));
+                            BlackCatBond.show(EntityArgument.getPlayer(c, "player"), look);
+                            return say(c, "Only the picture, nothing else happens. Take the Shinso sword in the hand to see it");
+                        }))))
                 .then(Commands.literal("evolve").then(Commands.argument("player", EntityArgument.player()).executes(BlackCat::evolve))));
     }
+
+    /** The pictures of the sword bond, in the order of {@link BlackCatBond#MEET} and on. */
+    private static final List<String> BOND_LOOKS = List.of("take", "twin", "cross", "armour", "blow", "moon", "blade");
 
     private static int say(CommandContext<CommandSourceStack> c, String s) {
         c.getSource().sendSuccess(() -> Component.literal(s), true);

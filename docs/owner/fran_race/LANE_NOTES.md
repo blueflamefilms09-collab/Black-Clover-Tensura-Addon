@@ -238,10 +238,16 @@ The owner heard them in `skill_sounds_film.mp4` (laid over recordings of the rea
 - **Admin:** nothing new: `/blackcat race <player> 5`, `/blackcat ready <player>`, `/blackcat reflex <player>`.
 - **Not done:** Thunder Domain's ring has no opening sound (the Awakening's sound plays there); two real players at once are untested.
 
-## PREVIEW: the sword bond gets its first look (not in the mod yet)
-Film: `docs/owner/fran_race/bond_film.mp4`, draft in `tools/fran_race/bond_draft/`. Waits for the owner's yes. The bond has no picture at all today, only one line of text, so nothing is replaced.
-- **She takes the sword:** its blue light and her violet lightning meet in her hand and climb the blade together.
-- **Twin Cast:** the sword leaves a double of light at her shoulder (for herself: in the free hand); her next blow is answered by it, two cuts make one cross, the double goes home into the blade as light.
-- **Sword Armour:** the plates of the sword's own armour fly out of the blade and close round her, without the helmet; a blow lights up a shield in the shape of the blade; at the end the plates fly back.
-- **Black Thunder Blade:** the black thunder makes the blade longer, each blow leaves a black moon. The jumps stay the panthers.
-- Rules and numbers unchanged. At most 387 faces at once for the effect, plus the sword (722) for the double and about 20 boxes for the armour.
+## The sword bond gets its first look (built in)
+The owner saw `docs/owner/fran_race/bond_film.mp4` and said "Build this Bond". Draft: `tools/fran_race/bond_draft/`.
+- **NEW:** `vfx/client/flow/SwordBond.java` (the pictures) and `BondFlow.java` (where they stand), effect shape `CAT_SWORD_BOND`, `SwordBondTest`, recording token `[shot-blackcat-bond]`.
+  - **She takes the sword:** its blue light and her violet lightning meet in her hand and climb the blade together. At most once in 30 seconds.
+  - **Twin Cast:** the sword leaves a double of light at her shoulder (for herself: in the free hand). Her next blow is answered by it: two cuts make one cross, and the double goes home into the blade as light. Not used in time, or the sword put away: it is called back.
+  - **Sword Armour:** the plates of the sword's own armour fly out of the blade and close round her, without the helmet. A blow lights up a shield in the shape of the blade. At the end the plates fly back.
+  - **Black Thunder Blade:** awakened, the black thunder makes the blade longer and each blow leaves a black moon. The jumps stay the panthers.
+- **REPLACED:** nothing. The bond had no picture, only one line of text (it stays).
+- **KEPT:** all rules, numbers and texts. With the client setting `visual.flowingMagic` off nothing is drawn, as before.
+- **To know:** the light sits on the sword as it is really drawn, so it goes with every swing, in either hand and in every form of the sword (the shield uses the usual place). In the sword's own Armour form the plates are not drawn a second time. Nobody sees any of it on somebody invisible.
+- **Cost:** the server sends one small packet when something begins, at most one in 8 ticks for blows on the armour, at most one a tick for the moon (a sweep leaves one), one a second while the awakened blade burns; to players nearby, inside the packet budget of a tick. No entities, no world scans, nothing ticks. Per frame at most 400 faces of light for one picture, 836 for the second in which the plates fly; the double adds the mesh of the sword (about 720 faces, the first three of a frame, within 48 blocks), the armour 21 boxes drawn twice (within 48 blocks). There is one such sword in a world.
+- **Admin (new):** `/blackcat bond <player> take|twin|cross|armour|blow|moon|blade` shows one picture without its rule. As before `/blackcat race <player> <rank>` and `/blackcat ready <player>` (ends the waits).
+- **Not done:** no sounds of its own; two real players at once are untested.
