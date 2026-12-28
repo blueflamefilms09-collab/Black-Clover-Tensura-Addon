@@ -172,7 +172,7 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 
 ## Slice 5: flaws from the game pictures
 - REPLACED: Ultimate hair is black (its white glow is gone), Beast hair is silver-white (the red glow made it pink). A single Ki Blast is bigger and flies 4 to 7 ticks.
-- REPLACED: the status menu (painted gi frame `tools/saiyan/gen_status_frame.py`, the player's own model, a dragon ball for the tier). Waits for the owner's yes on the look.
+- REPLACED: the status menu (painted gi frame `tools/saiyan/gen_status_frame.py`, the player's own model, a dragon ball for the tier). The owner approved the look (this chat, 2026-12-28).
 - REPLACED: tail brushes taper instead of ending in one cube.
 - FIXED: a thrown blast (Big Bang, Eraser Cannon, Gigantic Meteor, Light Grenade, Finish Buster, ...) lands on the foe under the crosshair; before, it flew on to the end of its range and missed. These moves now show a flying orb; Masenko is a beam.
 - Dragon Fist was never broken: the picture script's player had not unlocked it. The script now uses the Primal King step.
