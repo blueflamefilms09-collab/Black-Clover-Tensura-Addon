@@ -31,7 +31,13 @@ public final class FollowerFx {
             + "bulwark_fortress_stands:64 bulwark_tide_breaker:42 eclipse_step:30 lunar_eclipse:52 moonlit_waltz:40 avalanche_fall:46 fault_line:34 monolith_stance:40 veil_palace_garden:100 "
             + "veil_petal_arrow_rain:84 veil_veil_of_light:70 veil_veil_step:40 cosmic_barrage:46 meteor_constellation:76 rift_step:27 annihilation_glaive:58 judgement_lance:44 wing_dive:34 "
             + "winter_hoarfrost_leap:38 winter_maw_bite:46 winter_white_hunt:80 "
-            + "wtree_the_tree_still_stands:80 totality_path_of_totality:90 heavenpiercer_breach_of_heaven:46 primordial_first_fire_breath:84 firstdawn_lotus_of_first_light:66 wtree_the_tree_goes_home:36";
+            + "wtree_the_tree_still_stands:80 totality_path_of_totality:90 heavenpiercer_breach_of_heaven:46 primordial_first_fire_breath:84 firstdawn_lotus_of_first_light:66 wtree_the_tree_goes_home:36 "
+            + "hearthguard_open_grate:36 hearthguard_brick_by_brick:34 hearthguard_coal_scuttle:40 hearthguard_mind_the_door:30 hearthguard_chimney_smoke:60 hearthguard_red_poker:32 hearthguard_fireside_stand:70 "
+            + "thornbow_briar_shot:34 thornbow_three_wild_roses:40 thornbow_snare_root:50 thornbow_hedge_gap:30 thornbow_thistledown:44 thornbow_berry_poultice:46 thornbow_bramble_volley:74 "
+            + "dusk_moth_light:48 dusk_shepherds_hook:44 dusk_nine_candles:44 dusk_long_shadow:40 dusk_lullaby:56 dusk_stole_of_mercy:48 dusk_lantern_of_dusk:76 "
+            + "ironvine_riposte:24 ironvine_basket_guard:44 ironvine_trellis_step:30 ironvine_garden_shears:34 ironvine_creeping_runner:46 ironvine_wreath_of_blades:42 ironvine_iron_bloom:70 "
+            + "sparkwright_test_discharge:28 sparkwright_twin_coils:54 sparkwright_magnet_trick:50 sparkwright_loose_screws:36 sparkwright_short_circuit:40 sparkwright_spring_boots:28 sparkwright_overcharged_orb:74 "
+            + "mistwalker_rain_bolt:32 mistwalker_fog_bank:62 mistwalker_curtain_of_rain:50 mistwalker_reed_step:30 mistwalker_three_drops:40 mistwalker_heron_strike:52 mistwalker_fogline_shot:70";
     public static final int MARKS = 4;
     private static final int BITS = 19, MASK = (1 << BITS) - 1;
 

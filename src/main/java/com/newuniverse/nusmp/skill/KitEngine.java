@@ -371,6 +371,7 @@ public final class KitEngine {
             case SPACE -> TensuraDamageTypes.SPACE_ELEMENTAL;
             case GRAVITY -> TensuraDamageTypes.GRAVITY_ELEMENTAL;
             case BLOOD -> TensuraDamageTypes.BLOOD_RAY;
+            case WATER -> TensuraDamageTypes.WATER_ELEMENTAL;
         };
     }
 

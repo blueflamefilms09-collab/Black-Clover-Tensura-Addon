@@ -55,7 +55,7 @@ public class Film {
                 // the game draws one batch per texture, see-through before light, in the order of their first face
                 LinkedHashMap<Integer, List<Q>> batch = new LinkedHashMap<>();
                 for (int i = 0; i < flow.quads(); i++) { int x = flow.tex[i]; boolean add = flow.add[i]; float[] v = new float[20]; int[] c = new int[4]; for (int k = 0; k < 4; k++) { c[k] = flow.col[i * 4 + k]; v[k * 5 + 3] = flow.uv[i * 8 + k * 2]; v[k * 5 + 4] = flow.uv[i * 8 + k * 2 + 1]; for (int j = 0; j < 3; j++) v[k * 5 + j] = flow.pos[i * 12 + k * 3 + j] + (j == 0 ? hx : j == 2 ? hz : 0); }
-                    batch.computeIfAbsent(x * 2 + (add ? 1 : 0), z -> new ArrayList<>()).add(new Q(v, c, magic[x], x == MagicMesh.SOFT ? Mode.SOFT : Mode.MAGIC, add, true, 1)); }
+                    batch.computeIfAbsent(x * 2 + (add ? 1 : 0), z -> new ArrayList<>()).add(new Q(v, c, magic[x], x == MagicMesh.SOFT || x == MagicMesh.HCHH_FIRE ? Mode.SOFT : Mode.MAGIC, add, true, 1)); }
                 for (int f = 0; f < magic.length; f++) if (MagicMesh.firm(f)) { List<Q> firm = batch.remove(f * 2); if (firm != null) for (Q z : firm) q.add(new Q(z.p, z.c, z.t, Mode.FIRM, false, true, 1)); }
                 for (var e : batch.entrySet()) if (e.getKey() % 2 == 0) q.addAll(e.getValue()); q.addAll(late); for (var e : batch.entrySet()) if (e.getKey() % 2 == 1) q.addAll(e.getValue());
                 draw(q); write(out);
@@ -82,7 +82,7 @@ public class Film {
         for (float[] s : body) { int b = (int) s[0]; FollowerLookPose.euler(r, l[b * 3], l[b * 3 + 1], l[b * 3 + 2]); float[] v = new float[20];
             for (int k = 0; k < 4; k++) { float x = s[1 + k * 5] - piv[b][0] / 16, y = (1.5f - s[2 + k * 5]) - piv[b][1] / 16, z = -s[3 + k * 5]; place(v, k, r, x, y, z, piv[b], lift); v[k * 5 + 3] = s[4 + k * 5]; v[k * 5 + 4] = s[5 + k * 5]; } q.add(lit(v, skin, false, false)); }
         List<Q> late = new ArrayList<>();
-        for (FollowerLookData.Run u : d.runs) for (int n = 0; n < u.count; n++) { int g = u.group[n], b = d.limb(g), o = g * 12; if (d.bow && !arrow && d.name(g).equals("arrow")) continue; FollowerLookPose.euler(r, l[b * 3], l[b * 3 + 1], l[b * 3 + 2]); float[] v = new float[20];
+        for (FollowerLookData.Run u : d.runs) for (int n = 0; n < u.count; n++) { int g = u.group[n], b = d.limb(g), o = g * 12; if (d.bow && !arrow && d.name(g).equals("arrow")) continue; if (away(fx, d.name(g), t)) continue; FollowerLookPose.euler(r, l[b * 3], l[b * 3 + 1], l[b * 3 + 2]); float[] v = new float[20];
             for (int k = 0; k < 4; k++) { int i = n * 20 + k * 5; float x = u.vertex[i], y = u.vertex[i + 1], z = u.vertex[i + 2]; if (u.pulled != null && u.pulled[n] != null) { float[] to = u.pulled[n]; x += pulled * to[k * 3]; y += pulled * to[k * 3 + 1]; z += pulled * to[k * 3 + 2]; } place(v, k, r, p.m[o] * x + p.m[o + 1] * y + p.m[o + 2] * z + p.m[o + 3], p.m[o + 4] * x + p.m[o + 5] * y + p.m[o + 6] * z + p.m[o + 7], p.m[o + 8] * x + p.m[o + 9] * y + p.m[o + 10] * z + p.m[o + 11], piv[b], lift); v[k * 5 + 3] = u.vertex[i + 3]; v[k * 5 + 4] = u.vertex[i + 4]; }
             (u.add ? late : q).add(lit(v, sheet, u.bright[n], u.add)); }
         q.addAll(late);
