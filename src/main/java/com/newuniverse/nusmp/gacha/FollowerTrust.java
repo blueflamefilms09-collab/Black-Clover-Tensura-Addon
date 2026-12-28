@@ -78,9 +78,24 @@ public final class FollowerTrust {
         settle(p, card);
     }
 
+    /** 7.82.0: the follower's own armour, a piece a level from Acquaintance to Bonded, each once. */
+    private static void armour(ServerPlayer p, GachaState s, String card) {
+        var worn = com.newuniverse.nusmp.gachaarmour.FollowerArmourRules.of(card);
+        if (worn == null) return;
+        int level = FollowerTrustRules.level(s.trust(card));
+        for (int k = 3; k >= 0; k--) {
+            if (level < com.newuniverse.nusmp.gachaarmour.FollowerArmourRules.TRUST[k] || s.gifted(card, "armour." + k)) continue;
+            s.markGifted(card, "armour." + k);
+            ItemStack piece = com.newuniverse.nusmp.gachaarmour.GachaArmourItems.stack(worn.set(), k);
+            p.sendSystemMessage(Component.translatable("message.anime_multiverse.follower_armour", GachaCards.ALL.get(GachaCards.index(card)).name(), piece.getHoverName()).withStyle(ChatFormatting.GOLD));
+            p.getInventory().placeItemBackInInventory(piece);
+        }
+    }
+
     /** Hands over every skill copy the trust has reached and the owner has not been given yet (safe to call any time). */
     public static void settle(ServerPlayer p, String card) {
         GachaState s = st(p);
+        armour(p, s, card);
         for (FollowerTrustRules.Gift g : FollowerTrustRules.due(card, s.trust(card))) {
             if (s.gifted(card, g.skillId())) continue;
             ManasSkill sk = SkillAPI.getSkillRegistry().get(ResourceLocation.parse(g.skillId()));

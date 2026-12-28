@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/nightfall_huntress",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_nightfall_huntress"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_nightfall_huntress.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_nightfall_huntress.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_nightfall_huntress_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_nightfall_huntress_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_nightfall_huntress": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_nightfall_huntress"
+          }
+        ]
+      }
+    },
+    "have_follower_nightfall_huntress_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_nightfall_huntress_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_nightfall_huntress_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_nightfall_huntress_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_nightfall_huntress_hood"
+    ],
+    [
+      "have_follower_nightfall_huntress"
+    ],
+    [
+      "have_follower_nightfall_huntress_leggings"
+    ],
+    [
+      "have_follower_nightfall_huntress_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

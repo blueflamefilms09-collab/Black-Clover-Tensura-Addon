@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/starforge_artificer",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_starforge_artificer"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_starforge_artificer.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_starforge_artificer.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_starforge_artificer_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_starforge_artificer_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_starforge_artificer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_starforge_artificer"
+          }
+        ]
+      }
+    },
+    "have_follower_starforge_artificer_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_starforge_artificer_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_starforge_artificer_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_starforge_artificer_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_starforge_artificer_hood"
+    ],
+    [
+      "have_follower_starforge_artificer"
+    ],
+    [
+      "have_follower_starforge_artificer_leggings"
+    ],
+    [
+      "have_follower_starforge_artificer_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

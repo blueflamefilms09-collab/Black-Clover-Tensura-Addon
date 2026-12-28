@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/tempest_archon",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_tempest_archon"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_tempest_archon.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_tempest_archon.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_tempest_archon_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_tempest_archon_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_tempest_archon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_tempest_archon"
+          }
+        ]
+      }
+    },
+    "have_follower_tempest_archon_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_tempest_archon_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_tempest_archon_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_tempest_archon_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_tempest_archon_hood"
+    ],
+    [
+      "have_follower_tempest_archon"
+    ],
+    [
+      "have_follower_tempest_archon_leggings"
+    ],
+    [
+      "have_follower_tempest_archon_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

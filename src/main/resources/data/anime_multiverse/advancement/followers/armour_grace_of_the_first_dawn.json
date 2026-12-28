@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/gift_grace_of_the_first_dawn",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_grace_of_the_first_dawn"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_grace_of_the_first_dawn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_grace_of_the_first_dawn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_grace_of_the_first_dawn_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_grace_of_the_first_dawn_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_grace_of_the_first_dawn": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_grace_of_the_first_dawn"
+          }
+        ]
+      }
+    },
+    "have_follower_grace_of_the_first_dawn_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_grace_of_the_first_dawn_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_grace_of_the_first_dawn_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_grace_of_the_first_dawn_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_grace_of_the_first_dawn_hood"
+    ],
+    [
+      "have_follower_grace_of_the_first_dawn"
+    ],
+    [
+      "have_follower_grace_of_the_first_dawn_leggings"
+    ],
+    [
+      "have_follower_grace_of_the_first_dawn_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -4,10 +4,13 @@ import com.newuniverse.nusmp.NUSMP;
 import com.newuniverse.nusmp.antimagic.AntiMagic;
 import com.newuniverse.nusmp.avatar.FtbTeamHelper;
 import com.newuniverse.nusmp.classarmour.ClassArmourRules.Bonus;
+import com.newuniverse.nusmp.gachaarmour.GachaArmourItems;
 import io.github.manasmods.tensura.storage.TensuraStorages;
 import io.github.manasmods.tensura.util.EnergyHelper;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
@@ -91,12 +94,25 @@ public final class ClassArmourBonus {
         });
     }
 
-    private static boolean piece(ItemStack s) { return s.getItem() instanceof ClassArmourItems.Piece; }
+    private static boolean piece(ItemStack s) { return s.getItem() instanceof GachaArmourItems.GearItem; }
+
+    /** The tooltip lines of a set: what four pieces do and, if the server gives anything for them, what two do. */
+    public static void words(java.util.List<Bonus> bonuses, java.util.List<Component> tip) {
+        if (ClassArmourConfig.strength() <= 0) return;
+        for (Bonus b : bonuses) tip.add(Component.translatable("tooltip.anime_multiverse.class_armour.full", words(b, 1)).withStyle(ChatFormatting.GOLD));
+        if (ClassArmourConfig.small() > 0) for (Bonus b : bonuses) tip.add(Component.translatable("tooltip.anime_multiverse.class_armour.two", words(b, ClassArmourConfig.small())).withStyle(ChatFormatting.DARK_AQUA));
+    }
+
+    private static Component words(Bonus b, double share) {
+        Object[] n = new Object[b.count()];
+        for (int k = 0; k < n.length; k++) n[k] = new java.text.DecimalFormat("0.#", java.text.DecimalFormatSymbols.getInstance(java.util.Locale.ROOT)).format(b.full(k) * share * ClassArmourConfig.strength());
+        return Component.translatable("tooltip.anime_multiverse.class_armour." + ClassArmourRules.first(b).id(), n);
+    }
 
     /** Number {@code n} of a bonus as this wearer has it now; 0 without two pieces of that set. */
     static double value(LivingEntity e, Bonus b, int n) {
         int worn = 0;
-        for (EquipmentSlot s : ARMOUR) if (e.getItemBySlot(s).getItem() instanceof ClassArmourItems.Piece p && p.kind.bonus() == b) worn++;
+        for (EquipmentSlot s : ARMOUR) if (e.getItemBySlot(s).getItem() instanceof GachaArmourItems.GearItem p && p.bonuses().contains(b)) worn++;
         return worn < 2 ? 0 : b.full(n) * ClassArmourRules.share(worn, ClassArmourConfig.small()) * ClassArmourConfig.strength();
     }
 

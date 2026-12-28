@@ -34,12 +34,17 @@ How: the worn model comes from the follower's or outfit's own model file, so it 
 | Star sorcerer | 20 % more magic damage at night |
 | Hex sorcerer | who you hit does 10 % less damage for 4 s |
 
-## The 46 follower armours (pictures drawn, waits for the owner's yes)
+## The 46 follower armours (owner: "Do both", 2026-12-28; built for 7.82.0)
 - Pictures: `docs/previews/armour/followers_sr|ssr|sssr|ur|sur.jpg` (the follower, the armour on a plain player, its back). Drawn by `tools/armour/followers/final.py` from the followers' own files, not from the game. Hair, beards, eyes, ears, bare skin and hand weapons stay off; capes, wings, crowns, floating pieces stay on. Five are whole-head helmets (Fenrir, Winterfang, Primordial Dragon, Clockwork Golem, Obsidian Juggernaut); eleven followers without headgear get a thin circlet (`picks.py`).
 - In the game: the same drawing code and files the followers use, one slot at a time, so the capes and wings move. It shares the followers' limits for how many are drawn whole.
 - The 7 sets that exist keep their items, recipes and boss drops and get the new look; the old look stays behind a setting.
-- How to earn a set (proposal): the follower gives it, piece by piece, with trust: boots at Acquaintance (3), leggings at Friend (10), helmet at Close (25), chest piece at Bonded (60). Each piece once per player.
-- Bonuses (proposal): the kinds and numbers the class armours use, small with 2 pieces, full with 4. UR and SUR have two.
+- How to earn a set: the follower gives it, piece by piece, with trust: boots at Acquaintance (3), leggings at Friend (10), helmet at Close (25), chest piece at Bonded (60). Each piece once per player.
+- Bonuses: the kinds and numbers the class armours use, small with 2 pieces, full with 4. UR and SUR have two.
+- Protection (helmet to boots, toughness): SR and SSR as the class armours (cloth 2 6 5 2, middle 2 7 5 3, plate 3 8 6 3; 1, plate 2); SSSR and UR cloth 3 7 5 2 (2), SSSR middle 3 7 6 3 (2), SSSR plate 3 8 6 3 (2.5), UR middle 3 8 6 3 (2.5), UR plate 3 8 7 3 (3); SUR 3 7 6 3 (2.5), 3 8 6 3 (3), 4 8 7 3 (3.5, as the Bastion Plate). The seven older sets keep their numbers.
+- Files: `gachaarmour/FollowerArmourRules` (table), `client/gacha/FollowerArmourModel`, `vfx/client/follower/FollowerWornData`; `tools/armour/followers/bake.py` writes `follower_worn/<card>.worn.gz`, the cloth pictures, icons, models, tags, texts and advancements. **Run it again after a follower's look is baked again** (`FollowerArmourTest` says so).
+- The followers themselves are untouched: those without a set of their own keep the vanilla armour of their rank.
+- Cost: no packets, no ticks of its own (the bonuses are looked up as before). Drawing: at most two draw calls more a piece; a wearer counts as one follower for the shared limits of 8 whole and 16 simpler a frame, beyond 48 blocks the largest faces only. Whole: at most 1,010 of the look's faces and 70 of cloth. 376 KB of files.
+- Admins: `/classarmour give <player> <set|all|followers>`, `/gacha trust <player> <card> <0-99>`. Setting `followers.newArmour` (client).
 
 | Rank | Set of | All four pieces |
 |---|---|---|

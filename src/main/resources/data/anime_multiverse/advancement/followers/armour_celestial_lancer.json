@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/celestial_lancer",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_celestial_lancer"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_celestial_lancer.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_celestial_lancer.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_celestial_lancer_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_celestial_lancer_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_celestial_lancer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_celestial_lancer"
+          }
+        ]
+      }
+    },
+    "have_follower_celestial_lancer_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_celestial_lancer_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_celestial_lancer_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_celestial_lancer_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_celestial_lancer_hood"
+    ],
+    [
+      "have_follower_celestial_lancer"
+    ],
+    [
+      "have_follower_celestial_lancer_leggings"
+    ],
+    [
+      "have_follower_celestial_lancer_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}
