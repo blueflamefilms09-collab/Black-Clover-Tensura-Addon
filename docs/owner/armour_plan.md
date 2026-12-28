@@ -36,6 +36,7 @@ How: the worn model comes from the follower's or outfit's own model file, so it 
 
 ## The 46 follower armours (owner: "Do both", 2026-12-28; built for 7.82.0)
 - Pictures: `docs/previews/armour/followers_sr|ssr|sssr|ur|sur.jpg` (the follower, the armour on a plain player, its back). Drawn by `tools/armour/followers/final.py` from the followers' own files, not from the game. Hair, beards, eyes, ears, bare skin and hand weapons stay off; capes, wings, crowns, floating pieces stay on. Five are whole-head helmets (Fenrir, Winterfang, Primordial Dragon, Clockwork Golem, Obsidian Juggernaut); eleven followers without headgear get a thin circlet (`picks.py`).
+- In the game (test scene `[shot-followerarmour]`, 2026-12-28): `docs/previews/ingame/follower_armours.jpg`, all 46 front and back. Weak spot: the wolves' tails read as a stack of plates, on the followers too.
 - In the game: the same drawing code and files the followers use, one slot at a time, so the capes and wings move. It shares the followers' limits for how many are drawn whole.
 - The 7 sets that exist keep their items, recipes and boss drops and get the new look; the old look stays behind a setting.
 - How to earn a set: the follower gives it, piece by piece, with trust: boots at Acquaintance (3), leggings at Friend (10), helmet at Close (25), chest piece at Bonded (60). Each piece once per player.
