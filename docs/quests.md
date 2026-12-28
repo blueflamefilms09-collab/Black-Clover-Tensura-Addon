@@ -142,6 +142,7 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `mega.elite` | (none) | A player defeats a dungeon elite: labyrinth/mega/enc/FloorElite |
 | `mega.path` | `hard`, `cursed` | A player takes a hard or cursed path at the stairs: labyrinth/mega/path/DungeonPaths |
 | `mega.twist` | `sealed`, `restless`, `crowned`, `vengeful`, `bloodthirst` | A player comes into another ten floors of the dungeon: labyrinth/mega/twist/FloorTwists |
+| `mega.new_monster` | `goblin_raider`, `grave_guard`, `swallower_slime`, `bonemask_wolf`, `stair_cutpurse`, `hollow_knight` | A player defeats one of the six monsters of floors 1 to 20: labyrinth/mega/foundry/FoundryMobEntity |
 | `mega.room_goal` | `hold`, `crystals`, `survive`, `hunt` | A locked room opens because its goal was reached, for everybody in it: labyrinth/mega/lockdown/LockdownBarrierBlockEntity |
 | `mega.puzzle` | the puzzle's id (`ice_path`, `number_lock`, ...) | A puzzle room of the Mega-Dungeon is solved, for everybody in it: labyrinth/mega/puzzle/PuzzleInstance |
 | `mega.clue` | the puzzle's id | A player reads a carved clue in another room: labyrinth/mega/puzzle/HiddenClues |

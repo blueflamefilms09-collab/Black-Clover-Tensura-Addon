@@ -62,7 +62,16 @@ public class FoundryRosterTest {
         assertEquals(List.of(), FoundryVerify.check(roster, lib, true));
         assertEquals(200, roster.count(Polarity.HOLY));
         assertEquals(200, roster.count(Polarity.ABYSSAL));
-        assertEquals(400, roster.size());
+        assertEquals(400 + FoundryRoster.FRESH.size(), roster.size());
+        for (var e : FoundryRoster.FRESH.entrySet()) {               // 7.72.0: the six new ones are never drawn themselves, they take a look-alike's place on the first floors
+            FoundryDef old = roster.byId(e.getKey()), now = roster.byId(e.getValue());
+            assertTrue(old != null && now != null && old.tier() == 1 && now.tier() == 1 && old.road() == now.road() && old.faction().equals(now.faction()), e.toString());
+            assertTrue(roster.of(old.road(), 1).contains(old) && !roster.of(now.road(), 1).contains(now), e.toString());
+            assertEquals(now, roster.fresh(old, 20, true));
+            assertEquals(now, roster.fresh(old, -1, true));
+            assertEquals(old, roster.fresh(old, 21, true));
+            assertEquals(old, roster.fresh(old, 5, false));
+        }
         for (Polarity p : Polarity.values()) for (int t = 1; t <= 5; t++) assertEquals(40, roster.of(p, t).size(), p.id() + " tier " + t);
     }
 

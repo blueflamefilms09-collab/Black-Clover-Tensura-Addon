@@ -111,7 +111,8 @@ DJINN_KIND_CLASS.update({"claymore": "greatsword", "harpoon": "trident", "dagger
                          "pincers": "fist", "sabre": "sabre", "spear": "spear", "cleaver": "cleaver", "halberd": "glaive", "longsword": "longsword", "mace": "club"})
 # 2026-12-28: these Djinn weapons were remade after Magi (a lance and an anchor became swords, a staff and a horn became sabers). They swing like what they look like, with the reach they had; the kind in DjinnWeaponRules
 # stays, because the damage hangs on it. The dark twins still have the old models, so they keep the old swings. id -> (class, range_bonus)
-DJINN_REMADE = {"djinn_weapon_baal": ("longsword", 0.0), "djinn_weapon_vepar": ("longsword", 0.2), "djinn_weapon_crocell": ("katana", 0.25), "djinn_weapon_furfur": ("sabre", 0.0)}
+DJINN_REMADE = {"djinn_weapon_baal": ("longsword", 0.0), "djinn_weapon_vepar": ("longsword", 0.2), "djinn_weapon_crocell": ("katana", 0.25), "djinn_weapon_furfur": ("sabre", 0.0),
+                "djinn_weapon_vinea": ("longsword", 0.2), "djinn_weapon_vassago": ("greatsword", 0.2), "djinn_weapon_agares": ("longsword", 0.01), "djinn_weapon_glasya_labolas": ("glaive", 0.01)}
 # Classes that are not melee at all: no profile.
 NON_MELEE_CLASSES = ("handitem", "crossbow", "bow", "shield", "item")
 

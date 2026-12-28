@@ -23,11 +23,16 @@ PAL.update({"fur": ("a9a0c4", "cbc3de", "e3ddf0", "f4f1fb", "ffffff"), "dusk": (
             "ice": ("2a6a9c", "4a9ace", "82cbec", "bfeafb", "ffffff"), "steel": ("14304e", "1e4a74", "2e6a9c", "4c90c4", "84c0e6"), "mane": ("9a7430", "c49c4c", "e6c878", "f8e6ae", "fffbe4"), "pelt": ("9cb0c8", "c4d2e2", "e4ecf4", "f8fbff", "ffffff"),
             "dread": ("08060e", "120e1c", "1e182e", "302844", "4a4066"), "bat": ("1e1038", "301a56", "46287a", "6440a4", "8c68cc"), "knell": ("a040ff", "c88aff", "ecd0ff", "ffffff", "ffffff"),
             "raven": ("070a12", "0e1522", "182436", "28384e", "42586e"), "rust": ("4a140a", "70220e", "9a3616", "c65426", "ea844a")})
+PAL.update({"plum": ("1c0f22", "2e1a36", "44284c", "5e3c66", "84588a"), "ochre": ("6a4410", "96661c", "c08a2c", "dcae4c", "f4d488"), "snow": ("8fb0c8", "b8d2e4", "dcecf6", "f6fcff", "ffffff"), "chrome": ("1c3a44", "3a6470", "6e9ca6", "a8ced2", "e4fafa"),
+            "mulb": ("2a0a24", "45123a", "641c50", "862e6c", "b0548e"), "lilac": ("5a4e6e", "7c6e92", "a294b6", "c6bad4", "e6def0"), "jet": ("0a0a0e", "15151c", "24242e", "3a3a48", "5c5c70"), "sky": ("14606e", "2488a0", "4cb4c8", "8cdce4", "d0f8fa"),
+            "moss": ("0e3a26", "1a5c3a", "2c8454", "4cb07a", "8ce0ac"), "glass": ("2a5874", "4a86a6", "82bcd4", "c2e8f4", "ffffff"), "skull": ("8a8074", "b4aa9a", "d8d0c0", "f0eade", "ffffff"), "azure": ("141c4c", "1e2c74", "2f45a8", "5470d8", "90a8f4"),
+            "ember": ("ff7a18", "ffa838", "ffd878", "fff6d8", "ffffff"), "sun": ("ffb828", "ffd858", "fff0a8", "ffffff", "ffffff"), "swamp": ("18c888", "58ecb4", "b8ffe0", "ffffff", "ffffff"), "abyss": ("3c5cff", "7c98ff", "c4d2ff", "ffffff", "ffffff"),
+            "gore": ("a80010", "d41020", "f83038", "ff6c64", "ffd0c8"), "lure": ("b070ff", "d8acff", "f4e4ff", "ffffff", "ffffff"), "hollow": ("2a88b0", "4ab4d8", "8cdcf4", "e0f8ff", "ffffff")})
 PAL.update({k: tuple(tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) if isinstance(c, str) else c for c in v) for k, v in PAL.items()})
 STRIPED = {"pelt": "steel"}                                                       # a tiger's stripes: broken bars of the second colour
-LOCKS = {"hair", "mane", "rust", "raven"}                                  # painted as long strands
+LOCKS = {"hair", "mane", "rust", "raven", "snow", "mulb"}                                  # painted as long strands
 SCALY = {"scale", "deep", "belly"}                                               # painted as rows of overlapping scales, 4 by 3 pixels each
-GLOWS = {"fox", "knell", "bolt", "aqua", "fire", "gale", "life", "boom"}
+GLOWS = {"ember", "sun", "swamp", "abyss", "gore", "lure", "hollow", "fox", "knell", "bolt", "aqua", "fire", "gale", "life", "boom"}
 
 
 def rot(p, pivot, r):
@@ -89,7 +94,7 @@ class Set:
             pts = [rot(c, pivot, r) for c in corners]
             uv = ((u, v), (u + fw, v), (u + fw, v + fh), (u, v + fh))
             e1, e2 = ([pts[k][i] - pts[0][i] for i in range(3)] for k in (1, 3))
-            nn = (e1[2] * e2[1] - e1[1] * e2[2], e1[0] * e2[2] - e1[2] * e2[0], e1[1] * e2[0] - e1[0] * e2[1])
+            nn = (e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0])                  # outward, with the winding: the game lights by it
             ln = math.sqrt(sum(q * q for q in nn)) or 1
             self.pieces.setdefault(piece, []).append((2 if glow else 0, [(*p, tu * 128 / SIZE, tv * 128 / SIZE, *(q / ln for q in nn)) for p, (tu, tv) in zip(pts, uv)]))
 

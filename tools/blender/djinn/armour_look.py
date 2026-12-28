@@ -13,7 +13,7 @@ body, glow = s.material("b", img(f"_{tag}_armor.png")), s.material("g", img(f"_{
 skin = s.material("skin", rgb=(.42, .23, .14)); hair = s.material("hair", rgb=(.05, .1, .32) if did == "baal" else (.07, .045, .035)); cloth = s.material("cloth", rgb=(.06, .06, .085)); eye = s.material("eye", rgb=(.85, .9, 1)); pupil = s.material("pupil", rgb=(.02, .12, .4))
 
 
-REST = {"valefor": 4, "vepar": 4, "crocell": 0, "furfur": 4}                      # links of the tail (DjinnLook.Style)
+REST = {"valefor": 4, "vepar": 4, "crocell": 0, "furfur": 4, "paimon": 3, "vassago": 6, "agares": 6, "barbatos": 5, "gusion": 0, "belial": 3, "dantalion": 0, "glasya_labolas": 5, "alloces": 4}                      # links of the tail (DjinnLook.Style)
 
 
 def box(b, mat):
@@ -52,6 +52,7 @@ def wear(half):
     if did in REST:                                                             # a Djinn without an act of its own: placed as DjinnArmorLayer does (wings, tail, back piece)
         more = [("backdrop", s.T(0, -2, 5.5)), ("mantle", s.T(0, 0, 0)), ("halo", s.T(0, -12.5, 0) @ s.R("X", 180))]
         for q, c in ((1, "l"), (-1, "r")): m = s.T(q * 1.8, 3, 2.6) @ s.R("Y", -q * 20) @ s.R("Z", -q * 36); more += [("wing_in_" + c, m), ("wing_out_" + c, m @ s.T(q * 11, 0, 0) @ s.R("Z", q * 62))]
+        more += [("arm2_" + c, s.T(4.2 * q, 6.5, -.8) @ s.R("Z", -22 * q) @ s.R("X", -14)) for q, c in ((1, "l"), (-1, "r"))]
         m = s.T(0, 10.5, 2.2) @ s.R("X", -18)
         for i in range(REST[did]): k = 1 - i * .1; m = m @ s.R("Y", 9 * (-1) ** (i // 2)) @ s.R("X", 5); more.append(("tail_seg", m @ s.S(k))); m = m @ s.T(0, 0, 6 * k)
         more.append(("tail_tip", m @ s.S(.55)))

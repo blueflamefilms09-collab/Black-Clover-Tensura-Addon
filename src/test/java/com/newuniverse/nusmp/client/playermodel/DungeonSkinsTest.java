@@ -153,7 +153,7 @@ class DungeonSkinsTest {
         }
         int creatures = legacy.getAsJsonObject("creatures").size(), people = legacy.get("people").getAsInt();
         assertEquals(index.getAsJsonObject("mobs").size(), creatures + people, "every foundry mob is a person or a creature");
-        assertEquals(400, creatures + people);
+        assertEquals(406, creatures + people);      // the roster of 400 and the six of monster group 1
         assertFalse(legacy.getAsJsonObject("creatures").has("torch_raid_goblin"), "a goblin is a person");
         assertTrue(legacy.getAsJsonObject("creatures").has("gloom_gel_cube"), "a gelatinous cube is not");
         for (String slime : legacy.getAsJsonObject("creatures").keySet()) assertFalse(new File(ASSETS + "textures/entity/playermodel/foundry_" + slime + ".png").isFile(), slime + " has no skin");
