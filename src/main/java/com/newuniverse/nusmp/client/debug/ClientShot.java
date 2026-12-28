@@ -624,7 +624,7 @@ public final class ClientShot {
                 mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
                 stage = 2508; wait = 30;
             }
-            case 2508 -> { shot(mc, "staffmonster_0_before"); mc.player.connection.sendCommand("multiverse staffs show @s twilight"); stage = 2509; wait = 15; }
+            case 2508 -> { shot(mc, "staffmonster_0_before"); mc.player.connection.sendCommand("multiverse staffs show twilight"); stage = 2509; wait = 15; }
             case 2509 -> { shot(mc, "staffmonster_1_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 2510; wait = 8; }
             case 2510 -> { shot(mc, "staffmonster_2_back"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(true); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 2511; wait = 8; }
             case 2511 -> { shot(mc, "staffmonster_3_first_person"); stage = 2512; wait = 60; }
