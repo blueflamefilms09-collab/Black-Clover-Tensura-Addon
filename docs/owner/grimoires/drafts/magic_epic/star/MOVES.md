@@ -1,0 +1,39 @@
+# Star Magic: body movement, tick by tick
+Yuno's way: upright, calm, two fingers (index and middle) stretched, the rest of the hand closed. Only the right arm works hard. All in and out with soft easing.
+
+## quartile_hasta (30 ticks, shot at 9, hit at about 10)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-3 | from the side up to eye height, two fingers up, slightly across | hangs, elbow a little bent | turns 15 degrees right, looks at the target | right foot half a step back |
+| 3-5 | fingers draw the square: small clockwise circle | opens the grimoire hand at the hip | still | weight goes on the back leg |
+| 5-8.4 | drawn back beside the cheek like a bowstring | stretched forward, palm open, as if it held the bow | turned 35 degrees right, leans back 5 degrees | knees bend a little |
+| 8.4-9 | held, trembles | held | held: the one moment of silence | held |
+| 9-9.6 | thrust straight at the crosshair, two fingers in front | pulled back to the hip | snaps to the front, leans forward 10 degrees | weight on the front leg, back heel up |
+| 9.6-14 | stays stretched, a short kick up 8 degrees and back | at the hip | kick back 4 degrees | front knee springs |
+| 14-28 | sinks to the side | sinks | upright | feet together |
+
+## quartile_flagellum (27 ticks, hits at 4, 8, 12, crack at 11.5)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-3.4 | up and behind the right shoulder, elbow high | forward and across, for balance | turns 45 degrees right, head stays on the target | right foot back |
+| 3.4-4.6 | deepest point behind, wrist folds back | the same | leans back 8 degrees | weight on the back leg |
+| 4.6-8 | swings flat across at shoulder height, elbow first, then hand, then wrist | swings back to the left | hips lead, shoulders follow 1 tick later, 45 degrees right to 20 left | step forward with the right foot |
+| 8-10.2 | across the body to the left, low | behind the back | turned 40 degrees left, leans forward 12 | front knee bent |
+| 10.2-12 | wrist snaps up and stops dead: that makes the tip crack | the same | stops dead | planted |
+| 12-15 | shakes twice, small | sinks | springs back 5 degrees | the same |
+| 15-24 | lets go, opens the fingers, sinks | sinks | upright | feet together |
+
+First person: the whip leaves the hand at the lower right and must cross the picture from right to left.
+
+## never_never_land (opening 15 ticks, holds, closing 18 ticks)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-3 | two fingers from the ground straight up over the head | palm to the ground | bends forward, then rises with the arm | both knees bend, then stretch |
+| 3-15 | stays up, turns slowly at the wrist with the sky | goes out to the side, palm up | looks up after the stars | floats 0.2 blocks if possible, else still |
+| 15 to the end | sinks to the side: he is free to fight | sinks | normal | normal |
+| last 18 | hand closes to a fist at chest height, opens at 4 ticks: the sky breaks | hangs | looks up for a moment | normal |
+
+# What the game has to send (not wired yet)
+- hasta: one effect at the start of the charge (30 ticks, length = distance to the hit, shot at 9), instead of one effect at the shot.
+- flagellum: one effect of 27 ticks, length 8 to 9, with the place of the hand each frame in `HqStar.hand` (from the drawing's zero).
+- never_never_land: a zone round the caster with radius 8 that lasts as long as its effect (200 ticks); today the picture lasts 40. Opening and closing keep their length.
