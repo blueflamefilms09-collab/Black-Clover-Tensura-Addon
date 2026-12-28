@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.70.1: pop-up lines stop at the System window
+
+- **FIXED:** in the dungeon a long pop-up line ("Squad: ...") ran into the System window at its new place. Lines now stop before the window, and the Squad line is shorter.
+
 ## 7.70.0: seven more Gacha followers, a wish for another Saiyan branch, the System window off your health bars
 
 ### Gacha followers

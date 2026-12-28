@@ -301,6 +301,15 @@ class OverlayLayoutTest {
         assertEquals(List.of(20, 20 + OverlayStyle.TOAST_H + OverlayStyle.TOAST_GAP, 20 + 2 * (OverlayStyle.TOAST_H + OverlayStyle.TOAST_GAP)), tops);
     }
 
+    @Test void noToastReachesIntoTheWindowBesideIt() {
+        OverlayLayout lay = new OverlayLayout(SIX);
+        for (String said : List.of("Hi", "Squad: 5: tank, melee, ranged, flanker, support", "x".repeat(90))) for (int end : new int[]{241, 330})
+            for (Op op : lay.toasts(List.of(new OverlayLayout.ToastView("[SYSTEM]", said, 1, 60f)), 6, 20, end)) {
+                if (op instanceof Op.Fill f) assertTrue(f.x2() <= end, said + " " + f);
+                if (op instanceof Op.Text t) assertTrue(t.x() + 6 * t.text().length() <= end, said + " " + t);
+            }
+    }
+
     @Test void eachKindOfToastHasItsOwnAccent() {
         java.util.Set<Integer> accents = new java.util.HashSet<>();
         for (int k = 0; k <= 4; k++) accents.add(OverlayStyle.toastAccent(k));
