@@ -514,7 +514,7 @@ final class AvatarPathSelfTests {
                 if (!c.isAlive()) return Result.fail("it died of " + g);
             }
             String idle = work(c, i, p);
-            if (!idle.isEmpty()) return Result.fail("nothing came of: " + idle + "(" + AvatarLife.stuck(c, i) + ")");
+            if (!idle.isEmpty()) return Result.fail("nothing came of: " + idle);
             i.name = "Free";
             return Result.ok(AvatarHouse.NAMES[m.homeStyle] + " of " + plan.size() + " parts, " + stands + "/" + walls + " standing; every job came to something; in " + (System.nanoTime() - t0) / 1_000_000 + " ms");
         });
@@ -534,7 +534,8 @@ final class AvatarPathSelfTests {
         StringBuilder idle = new StringBuilder();
         java.util.function.BiConsumer<AvatarMind.Goal, java.util.function.BooleanSupplier> job = (g, done) -> {
             AvatarLife.trial(c, i, p, g, 260, done);
-            if (!done.getAsBoolean()) idle.append(g).append(' ');
+            if (!done.getAsBoolean()) idle.append(g).append(" [").append(c.isAlive() ? "alive" : "dead").append(", last hurt by ").append(c.getLastDamageSource()).append(", house ").append(home.subtract(mid).toShortString()).append(" turned ").append(m.homeTurn)
+                    .append(", mine ").append(net.minecraft.core.BlockPos.of(m.mine).subtract(mid).toShortString()).append(", stands ").append(c.blockPosition().subtract(mid).toShortString()).append(' ').append(AvatarLife.stuck(c, i).replaceAll("0 minecraft:air, ", "")).append("] ");
         };
         java.util.function.Consumer<Object[]> bag = all -> {
             for (int n = 0; n < c.inventory.getContainerSize(); n++) if (c.getSlotFromId(n) == null) c.inventory.setItem(n, ItemStack.EMPTY);
