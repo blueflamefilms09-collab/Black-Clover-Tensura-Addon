@@ -1,0 +1,19 @@
+# page part dur size len
+magma_bullet cast 14 1 20
+magma_pool zone 100 3.5 9
+eruption zone 30 1.2 0
+lava_lance cast 14 1 24
+volcanic_bomb cast 30 0.9 24
+volcanic_bomb burst 28 1.33 9
+ember_splash zone 18 1.25 0
+lava_whip cast 20 1.2 9
+molten_stride cast 40 1 6
+obsidian_crust zone 200 1 0
+magma_geyser burst 34 1.33 10
+slag_shower cast 14 0.6 20
+slag_shower burst 20 0.7 9
+molten_fist cast 18 0.875 3.5
+molten_fist burst 16 1 3.5
+lava_flow zone 60 1.2 0
+pyroclastic_surge zone 34 2.25 0
+supervolcano zone 50 8 0

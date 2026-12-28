@@ -1,0 +1,16 @@
+halt KOTO_WORDS=cast KOTO_AURA=zone*6:40 KOTO_SHATTER=burst
+shatter KOTO_WORDS=cast KOTO_SHATTER=cast*0.5 +zone*6:36
+heal KOTO_WORDS=cast KOTO_AURA=zone*2:36
+underworld KOTO_WORDS=cast KOTO_SLUDGE=zone*4:300 KOTO_SHATTER=burst
+trident KOTO_WORDS=cast KOTO_TRIDENT=front:40
+demon_swords KOTO_WORDS=cast KOTO_SWORDS=cast*0.5:30 KOTO_SHATTER=burst +zone@32*7:60
+seal KOTO_WORDS=cast KOTO_AURA=zone*6:40 KOTO_SHATTER=burst*2
+reject KOTO_WORDS=cast KOTO_AURA=zone*6:40
+fall KOTO_WORDS=cast KOTO_AURA=zone*6:40
+reveal KOTO_WORDS=cast KOTO_AURA=front*6:50
+sleep KOTO_WORDS=cast KOTO_AURA=zone*6:60 KOTO_SHATTER=burst
+petrify KOTO_WORDS=cast KOTO_AURA=zone*6:50 KOTO_SHATTER=burst
+cower KOTO_WORDS=cast KOTO_AURA=zone*6:50
+banish KOTO_WORDS=cast KOTO_AURA=zone*6:36 KOTO_SHATTER=burst*2
+reverse KOTO_WORDS=cast KOTO_AURA=zone*6:180
+drain KOTO_WORDS=cast KOTO_SHATTER=cast*0.5:28 +zone*4:36

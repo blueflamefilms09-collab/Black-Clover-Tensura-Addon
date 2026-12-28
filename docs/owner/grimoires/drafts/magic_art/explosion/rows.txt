@@ -1,0 +1,15 @@
+burst_shot +cast@24:34
+chain_detonation EXPLOSION_FX2=zone:50
+grand_explosion EXPLOSION_FX1=cast EXPLOSION_FX3=burst*1.2:50
+heat_sphere +cast@28:38
+blast_step EXPLOSION_FX1=cast:20
+flash_bang EXPLOSION_FX3=burst*1.2
+powder_burst EXPLOSION_FX1=cast:22
+delayed_charge EXPLOSION_FX3=burst*1.2:34 +zone@24*4.5:40
+shockwave_ring EXPLOSION_FX3=burst*1.2:30
+cluster_bomb EXPLOSION_FX1=cast:11 MAGIC_CIRCLE_EXPLOSION=burst*3.5:24
+blast_ward SPIRIT_AURA=zone
+blast_leap EXPLOSION_FX3=burst*1.2:30
+carpet_blast EXPLOSION_FX3=burst*1.4:28 +front@0.1:40
+volatile_ground EXPLOSION_FX2=zone:110
+megaton_crater EXPLOSION_FX3=burst*1.2:60

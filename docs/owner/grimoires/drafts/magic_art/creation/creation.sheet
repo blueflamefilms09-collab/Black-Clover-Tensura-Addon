@@ -1,0 +1,19 @@
+# page part dur size len [tint]
+created_blade cast 22 1 20
+created_wall cast 60 0.8 4
+arsenal zone 160 4 0
+painted_menagerie zone 40 2 0
+created_crystal_armor zone 50 1 0
+wind_hawk cast 20 0.6 12
+wind_hawk burst 20 1.05 8
+climbing_coelacanth cast 24 1.2 10
+created_spear cast 20 1.2 14
+created_shield zone 200 1.35 0
+created_arrows cast 22 0.6 12
+created_arrows burst 20 1.05 8
+created_chains cast 60 1 10
+created_hammer zone 36 4 12
+created_steed cast 20 1 11
+created_cage zone 80 4 10
+created_repairs zone 40 8 0
+created_colossus zone 44 7 0

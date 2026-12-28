@@ -1,0 +1,16 @@
+dream_haze ELF_CIRCLE=cast
+sweet_dream ELF_CIRCLE=front*3:40
+dream_world DREAM_TRANSITION=front DREAM_DOME=zone DREAM_MANIFEST=burst DREAM_SHATTER=burst
+glamour_world DREAM_TRANSITION=front DREAM_DOME=zone DREAM_MANIFEST=burst DREAM_SHATTER=burst
+imagination_manifestation DREAM_MANIFEST=zone
+drowsy_mist DREAM_TRANSITION=cast:24
+counting_sheep DREAM_MANIFEST=cast:18! MAGIC_CIRCLE_EXPLOSION=burst*2.8
+pillow_burst DREAM_MANIFEST=zone*3
+lucid_step DREAM_TRANSITION=cast:24
+dreamcatcher_ward DREAM_DOME=front*7:60
+mind_read DREAM_TRANSITION=front*4.8:40
+dream_nightmare_seed DREAM_MANIFEST=cast DREAM_SHATTER=burst*2
+slumber_field DREAM_TRANSITION=zone*3:80!
+pastel_garden DREAM_DOME=zone*3.125
+sleepwalker DREAM_MANIFEST=front:40
+eternal_slumber DREAM_DOME=front*3:70

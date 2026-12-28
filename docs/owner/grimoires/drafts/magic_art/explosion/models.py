@@ -1,0 +1,102 @@
+import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
+
+def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
+R['iron'] = ramp('14121A 221F2A 34303C 4C4654 6E6672 9A929C')     # blued black iron of the charges
+R['brass'] = ramp('3E1C06 6E360C A85A18 DE8A2A FFBC50 FFE6A0')
+R['red'] = ramp('36040A 66080E 9E1212 D42A14 FF5A22 FF9C4A')      # the powder paint
+R['olive'] = ramp('1C1C12 30321E 4A4E2C 6C7040 959A5C')
+R['pale'] = ramp('5A5A66 868692 B4B4BE DCDCE2 F4F4F8 FFFFFF')
+R['ember'] = ramp('F0520C FF8414 FFB424 FFDC54 FFF4B0 FFFFFF')
+
+def fuse(b, x, y, z):
+    box(b, x, y, z, 1.4, 2.6, 1.4, 'leather'); box(b, x + .8, y + 2, z, 1.4, 2.4, 1.4, 'leather', rot=(0, 0, -30), at=(x, y + 2, z))
+    box(b, x + 1.4, y + 4, z, 2.4, 2.4, 2.4, 'ember', rot=(0, 0, 45))
+
+# cluster bomb: a black iron ball built from cubes, a brass cap and a burning fuse (middle at 0)
+model('explosion_bomb')
+b = bone('body', -1, 0, 0, 0)
+box(b, 0, -5, 0, 10, 10, 10, 'iron', art='plate')
+box(b, 0, -3.5, 0, 12, 7, 7, 'iron')
+box(b, 0, -3.5, 0, 7, 7, 12, 'iron')
+box(b, 0, -6, 0, 7, 12, 7, 'iron')
+box(b, 0, -1.2, 0, 12.4, 2.4, 7.4, 'red', art='belt')
+box(b, 0, -1.2, 0, 7.4, 2.4, 12.4, 'red', art='belt')
+box(b, 0, 6, 0, 4.4, 1.8, 4.4, 'brass', art='plate')
+fuse(b, 0, 7.4, 0)
+
+# powder keg of the chain: staves, two iron hoops, a red mark, a fuse (foot at 0)
+model('explosion_keg')
+b = bone('body', -1, 0, 0, 0)
+box(b, 0, 0, 0, 10, 14, 8, 'timber', art='wall')
+box(b, 0, 0, 0, 8, 14, 10, 'timber', art='wall')
+for s in (-1, 0, 1): box(b, s * 2.6, .5, 0, .6, 13, 10.3, 'leather')
+for y in (1.6, 10.6): box(b, 0, y, 0, 11, 1.8, 9, 'iron', art='plate'); box(b, 0, y, 0, 9, 1.8, 11, 'iron', art='plate')
+box(b, 0, 5, 0, 5.4, 4.4, 10.8, 'red', art='plate'); box(b, 0, 5, 0, 10.8, 4.4, 5.4, 'red', art='plate')
+box(b, 0, 14, 0, 7, .8, 7, 'iron')
+fuse(b, 0, 14.6, 0)
+
+# delayed charge: three red sticks strapped round, a brass timer on the front (foot at 0)
+model('explosion_charge')
+b = bone('body', -1, 0, 0, 0)
+for x, z in ((-3.4, 0), (3.4, 0), (0, -3), (0, 2.4)):
+    box(b, x, 0, z, 3.6, 15, 3.6, 'red', art='flow'); box(b, x, 15, z, 2.4, 1.2, 2.4, 'brass')
+for y in (2.4, 11): box(b, 0, y, 0, 11.4, 2.4, 9.4, 'iron', art='belt')
+box(b, 0, 4.4, 4.8, 7, 7, 2, 'brass', art='plate')
+box(b, 0, 5.6, 5.9, 4.6, 4.6, .6, 'pale')
+box(b, 0, 7.8, 6.4, .8, 2.2, .4, 'iron'); box(b, 1, 7.6, 6.4, 2.2, .8, .4, 'iron')
+for x, a in ((-2.4, 34), (2.4, -34)): box(b, x, 15.6, 0, 1, 5, 1, 'leather', rot=(0, 0, a))
+box(b, 0, 19, 0, 3.2, 3.2, 3.2, 'ember', rot=(0, 45, 45))
+
+# megaton: the great warhead, nose down (nose at 0)
+model('explosion_shell')
+b = bone('body', -1, 0, 0, 0)
+box(b, 0, 0, 0, 3, 3, 3, 'brass')
+box(b, 0, 2.6, 0, 7, 3.4, 7, 'red')
+box(b, 0, 5.6, 0, 11, 3.6, 11, 'red', art='plate')
+box(b, 0, 9, 0, 15, 15, 11, 'iron', art='plate'); box(b, 0, 9, 0, 11, 15, 15, 'iron', art='plate')
+box(b, 0, 12.4, 0, 16, 2.6, 12, 'brass', art='belt'); box(b, 0, 12.4, 0, 12, 2.6, 16, 'brass', art='belt')
+box(b, 0, 19, 0, 16, 2, 12, 'red', art='belt'); box(b, 0, 19, 0, 12, 2, 16, 'red', art='belt')
+box(b, 0, 24, 0, 10, 4, 10, 'iron'); box(b, 0, 28, 0, 7, 4, 7, 'iron')
+for s in (-1, 1):
+    box(b, s * 7.4, 25, 0, 6, 10, 1.6, 'red', art='plate'); box(b, 0, 25, s * 7.4, 1.6, 10, 6, 'red', art='plate')
+    box(b, s * 7.6, 34, 0, 6.4, 1.6, 2.4, 'brass'); box(b, 0, 34, s * 7.6, 2.4, 1.6, 6.4, 'brass')
+    box(b, s * 7.9, 15.6, 0, 1, 2.6, 2.6, 'ember', rot=(45, 0, 0)); box(b, 0, 15.6, s * 7.9, 2.6, 2.6, 1, 'ember', rot=(0, 0, 45))
+
+# carpet blast: a small finned bomb, nose down (nose at 0)
+model('explosion_drop')
+b = bone('body', -1, 0, 0, 0)
+box(b, 0, 0, 0, 2.4, 2, 2.4, 'brass')
+box(b, 0, 1.8, 0, 5, 2.4, 5, 'olive')
+box(b, 0, 4, 0, 7, 9, 7, 'olive', art='plate')
+box(b, 0, 6.4, 0, 7.4, 1.8, 7.4, 'red', art='belt')
+box(b, 0, 13, 0, 4, 3, 4, 'olive')
+for s in (-1, 1):
+    box(b, s * 3.4, 13.4, 0, 3, 5, .8, 'iron'); box(b, 0, 13.4, s * 3.4, .8, 5, 3, 'iron')
+
+# flash bang: a pale canister with a brass cap, a lever and a pull ring (middle at 0)
+model('explosion_canister')
+b = bone('body', -1, 0, 0, 0)
+box(b, 0, -5, 0, 7, 10, 5, 'pale', art='plate'); box(b, 0, -5, 0, 5, 10, 7, 'pale', art='plate')
+for y in (-4.4, 2.8): box(b, 0, y, 0, 7.6, 1.6, 5.6, 'iron'); box(b, 0, y, 0, 5.6, 1.6, 7.6, 'iron')
+box(b, 0, -1.4, 0, 7.8, 2.6, 5.8, 'ember'); box(b, 0, -1.4, 0, 5.8, 2.6, 7.8, 'ember')
+box(b, 0, 5, 0, 4, 2.4, 4, 'brass', art='plate')
+box(b, 2.8, 3.4, 0, 1.2, 5, 2, 'iron', rot=(0, 0, 24), at=(2, 7, 0))
+for x, y, w, h in ((-2.4, 7.4, 3.6, .9), (-2.4, 10, 3.6, .9), (-4, 8.2, .9, 2), (-.9, 8.2, .9, 2)): box(b, x, y, 0, w, h, .9, 'brass')
+
+# blast ward: a reactive plate, charge bricks on its face (middle at 0, face +z)
+model('explosion_plate')
+b = bone('body', -1, 0, 0, 0)
+box(b, 0, -7, 0, 11, 14, 1.8, 'iron', art='plate')
+box(b, 0, -8.6, -.2, 7, 2, 1.6, 'iron'); box(b, 0, 6.8, -.2, 7, 2, 1.6, 'iron')
+for x in (-2.6, 2.6):
+    for y in (-5.4, .6): box(b, x, y, 1.6, 4.4, 4.8, 1.8, 'red', art='plate'); box(b, x, y + 1.9, 2.7, 1.2, 1.2, .5, 'brass')
+box(b, 0, -1, 1.2, 9.4, 1.2, 1.2, 'ember')
+
+# a torn block of ground (middle at 0)
+model('explosion_clod')
+b = bone('body', -1, 0, 0, 0)
+box(b, 0, -4, 0, 8, 6, 8, 'mud', art='dirt')
+box(b, 0, 2, 0, 8.4, 2, 8.4, 'moss', art='dirt')
+box(b, 3, -6, 2, 4, 3, 4, 'mud', art='dirt'); box(b, -3.4, -5.4, -2, 3, 3, 3, 'rock', art='chip'); box(b, 4.4, -1.6, -3, 2, 3, 3, 'rock', art='chip')
+
+finish(sys.argv[1], 'magic_kit_draft', 512)
