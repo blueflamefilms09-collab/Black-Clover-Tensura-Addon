@@ -356,3 +356,34 @@ Damage, costs, cooldowns, every id and every saved avatar. Old saved weapons rea
 - Other mods (Farmer's Delight, Tide, Apotheosis, Better Combat) were read, not run together with this build.
 - Avatars rest while their maker is offline.
 - Not tried with two real players, nor for hours in one world.
+
+## Homesteads, "Build me a base", any materials (2026-12-28)
+
+### NEW
+- **"Build me a base"** (menu: Mind Web, Orders; or `/avatarpath do base <number> [0-4]`): an avatar beside you plans a base where you look, five designs (cabin, longhouse, tower, stone keep, pavilion) or its own taste, and places it block by block. It levels the ground, tells you what it needs, and goes back to its former order when it is done. Asked again, it goes on with an unfinished one.
+- **Homesteads**: one compact plan of 21 x 18 blocks: house on a stone footing with porch and chimney, two watered fields with a crop per row, animal pen, store shed with barrels, paths, a fence with gates, lamps.
+- **Any materials**: wood, walls, stone and roof are chosen from what it carries, blocks of other mods too; when one runs out the nearest in colour takes over; a sixth of the stonework is mixed.
+- **Fetching**: when it runs out of wood or stone it fells trees or mines, comes back and goes on. After ten searches without result it asks you and waits a minute.
+- **The pen**: it leads wild cows, sheep, pigs and chickens home on a leash. It breeds none.
+- Advancement (Skills tab): "You said a base. I heard a home."
+
+### REPLACED
+- An avatar that settles by itself builds a homestead where there is room (`avatarHomesteads` false = the small houses). Small houses that stand or are being built stay as they are.
+- The garden is hoed, sown and reaped cell by cell in several crops (was: one crop).
+
+### FIXED
+- A fishing line that fell on the bank was never cast again; a home could be founded where its garden did not fit; a builder on top of its own wall went round in circles. These, and two faults of the test itself, made `avatarpath.free` fail at random.
+
+### ADMIN AND SETTINGS
+- `/avatarpath admin base <player> <n> <0-5>` (0 = its taste), `stock`, `hurry` (when the house stands: the finishing touches and the fields).
+- SERVER `avatars-server.toml`: avatarHomesteads (true), avatarBases (true), avatarBuildSpeed (3 blocks per half second), avatarPenAnimals (4, 0 = none).
+
+### COST (worst case)
+- One avatar places at most 8 blocks per half second (3 by default) and reads about 200; all avatars together stay under the old cap of 8 changes per server tick, and stop when a tick takes over 45 ms. A request looks at no more than 600 spots, once. At most 1,250 parts a plan, 4 animals a pen. No new entities, packets or redstone.
+
+### TESTS
+`AvatarMindTest.homesteadsAreOneCompactPlot`; smoke `avatarpath.base` (all five designs on uneven ground in two sets of materials, fields sown, a sheep in the pen, saved and read back) and `avatarpath.free`; pictures `[shot-avatarbase]`.
+
+### CAVEATS
+- The designs were drawn by code (block plans), not in Blockbench.
+- A furnace needs cobblestone; bricks do not do. Glass, wool, a bucket and torches it makes only from what it has or finds.

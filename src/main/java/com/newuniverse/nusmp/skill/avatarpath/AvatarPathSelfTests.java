@@ -543,7 +543,7 @@ final class AvatarPathSelfTests {
         StringBuilder all = new StringBuilder();
         for (int style = 0; style < AvatarHouse.STYLES; style++) {
             int kind = style;
-            Result one = meadow(s, "avatar_base", 30, (p, i) -> {
+            Result one = meadow(s, "avatar_base", kind == 0 ? 48 : 30, (p, i) -> {
                 var level = s.overworld();
                 CloneEntity c = AvatarPathService.body(s, p.getUUID(), i);
                 if (c == null) return Result.fail("no body");
@@ -561,16 +561,46 @@ final class AvatarPathSelfTests {
                 var j = AvatarLife.job(i);
                 boolean wood = false, stone = false;
                 long t0 = System.nanoTime();
+                if (kind == 0) {                                                       // the first one goes and gets it all by itself, for a while: trees round about, stone below
+                    for (int x = -26; x <= 26; x += 13) for (int z : new int[]{-26, 26}) {
+                        int y = AvatarHands.surface(level, mid.getX() + x, mid.getZ() + z).getY() - mid.getY();
+                        for (var b : net.minecraft.core.BlockPos.betweenClosed(mid.offset(x - 1, y + 3, z - 1), mid.offset(x + 1, y + 5, z + 1))) level.setBlock(b, net.minecraft.world.level.block.Blocks.OAK_LEAVES.defaultBlockState(), 2);
+                        for (int up = 0; up < 5; up++) level.setBlock(mid.offset(x, y + up, z), net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState(), 2);
+                    }
+                    for (var b : net.minecraft.core.BlockPos.betweenClosed(mid.offset(-48, -40, -48), mid.offset(48, -11, 48))) level.setBlock(b, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+                    int[] came = new int[2];
+                    int after = 0;
+                    var did = new StringBuilder();
+                    for (int n = 0; n < 60 && (came[0] < 16 || came[1] < 16 || after == 0); n++) {
+                        j.tired.clear();                                                // the clock of the world stands still here
+                        j.planAt = 0;
+                        var g = AvatarBase.next(c, level, i, m, j, p);
+                        if (g == null) continue;
+                        int[] had = AvatarBase.have(c);
+                        var lack = j.lack;
+                        int was = m.built;
+                        AvatarLife.trial(c, i, p, g, 400, () -> g == AvatarMind.Goal.BUILD && j.lack != null);
+                        int[] got = AvatarBase.have(c);
+                        did.append(g).append(' ').append(got[0] - had[0]).append('/').append(got[1] - had[1]).append(' ').append(m.built).append(", ");
+                        if (g == AvatarMind.Goal.WOOD) came[0] += Math.max(0, got[0] - had[0]);
+                        if (g == AvatarMind.Goal.MINE) came[1] += Math.max(0, got[1] - had[1]);
+                        if (g == AvatarMind.Goal.BUILD && lack == null && came[0] + came[1] > 0) after += m.built - was;
+                    }
+                    for (var b : net.minecraft.core.BlockPos.betweenClosed(mid.offset(-50, -42, -50), mid.offset(50, -13, 50))) if (!level.getBlockState(b).isAir()) level.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                    if (came[0] < 16 || came[1] < 16 || after == 0) return Result.fail("it fetched only " + came[0] + " planks of wood and " + came[1] + " stone, then built " + after + " parts: " + did + AvatarLife.stuck(c, i));
+                    all.append("fetched ").append(came[0]).append(" wood, ").append(came[1]).append(" stone by itself and went on; ");
+                    j.lack = null;
+                }
                 for (int n = 0; n < 60 && m.built < plan.size(); n++) {
                     var g = AvatarBase.next(c, level, i, m, j, p);
                     if (j.lack == AvatarBase.Kind.WOOD) wood |= g == AvatarMind.Goal.WOOD || g == AvatarMind.Goal.CRAFT;
                     if (j.lack == AvatarBase.Kind.STONE) stone |= g == AvatarMind.Goal.MINE || g == AvatarMind.Goal.CRAFT || g == AvatarMind.Goal.WOOD;
                     if (j.lack == null) AvatarLife.trial(c, i, p, AvatarMind.Goal.BUILD, 400, () -> j.lack != null || m.built >= plan.size());
-                    else for (net.minecraft.world.item.Item it : with) AvatarKit.store(c, new ItemStack(it, 64));                    // as if it had been out for it (the self-test avatarpath.free does that part)
+                    else for (net.minecraft.world.item.Item it : with) AvatarKit.store(c, new ItemStack(it, 64));                    // as if it had been out for it
                 }
                 String name = AvatarHouse.NAMES[m.homeStyle];
                 if (m.built < plan.size()) return Result.fail("the " + name + " stopped at " + m.built + " of " + plan.size() + " at " + plan.get(m.built) + " lacking " + j.lack + ", " + AvatarLife.stuck(c, i));
-                if (!wood && !stone) return Result.fail("it never went for what it lacked");
+                if (kind > 0 && !wood && !stone) return Result.fail("it never went for what it lacked");
                 for (Object[] x : new Object[][]{{Items.WATER_BUCKET, 1}, {Items.WATER_BUCKET, 1}, {Items.GLASS, 24}, {Items.WHITE_WOOL, 3}, {Items.COAL, 16}, {Items.IRON_HOE, 1}, {Items.WHEAT_SEEDS, 64}, {Items.BEETROOT_SEEDS, 32}, {Items.HAY_BLOCK, 1}}) AvatarKit.store(c, new ItemStack((net.minecraft.world.item.Item) x[0], (int) x[1]));
                 AvatarLife.trial(c, i, p, AvatarMind.Goal.BUILD, 700, () -> plan.stream().noneMatch(x -> x.role() == AvatarHouse.Role.LAMP && !AvatarBase.right(x.role(), level.getBlockState(AvatarLife.world(m, x.x(), x.y(), x.z())))));
                 AvatarLife.trial(c, i, p, AvatarMind.Goal.FARM, 500, () -> false);
