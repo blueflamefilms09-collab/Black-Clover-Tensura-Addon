@@ -450,6 +450,11 @@ add(du + "mega_stairs_earned_10", du + "mega_stairs_earned", "Ten Honest Floors"
     "minecraft:ominous_trial_key", ev("mega.stairs_earned", 10), frame="goal", xp=100)
 add(du + "mega_elite", du + "mega", "Bigger Than the Rest", "\"That one is not like the others... good. I was getting bored.\" - a dungeon explorer. Defeat an elite of the Mega-Dungeon.",
     "minecraft:golden_sword", ev("mega.elite"), xp=30)
+# 7.67.0: safe, hard and cursed paths (labyrinth.mega.path)
+add(du + "mega_path_hard", du + "mega", "The Long Way Down", "\"Left is safe. Right is worth telling people about.\" - an old dungeon explorer. Take a hard path in the Mega-Dungeon.",
+    "minecraft:iron_boots", ev("mega.path", arg="hard"), xp=30)
+add(du + "mega_path_cursed", du + "mega_path_hard", "Signed in Blood", "\"The dungeon always pays. It also always collects.\" - an old dungeon explorer. Take a cursed path in the Mega-Dungeon.",
+    "minecraft:crying_obsidian", ev("mega.path", arg="cursed"), frame="goal", xp=80)
 # 7.36.0: the Overstay Boss (labyrinth.mega.overstay)
 add(du + "mega_overstay_escape", du + "mega", "Run, Adventurer", "\"Do not look back. If you can hear its claws, you are still alive.\" - Ryu Lion. Take the stairs while the Juggernaut hunts your floor.",
     "minecraft:leather_boots", ev("mega.overstay_escape"), frame="goal", xp=80, chat=True)

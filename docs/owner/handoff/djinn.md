@@ -213,6 +213,14 @@ The owner said yes to "Film and previews". **Nothing here is in the mod or in a 
 - Test: `DjinnActTest.theBlenderArmourFitsTheActsAndHasALightVersion`. Pictures: `[shot-djinn]` now also takes `system_djinn_far_<id>_0/1` (the light version from 26 blocks).
 - Sources: Amon, Focalor and Zepar from `docs/sinbad_boss_lore.md` (Magi); Zagan has no written look there, his builds on the set the owner liked.
 
+## 2026-12-27: PAUSED (owner, through the main chat: push what there is, then pause)
+- Done: the 36 little summons, the 36 player weapons and the staffs' turning parts; main 7.64.0 merged in, the old weapon looks moved to `src/classic`; the Blender armours of Amon, Focalor, Zagan and Zepar wired in.
+- Half done: the real-game picture run of the four armours was stopped for the pause. Seen: Amon, Focalor and Zagan from the front, from behind and in the acts (`docs/previews/djinn_armour/in_game_amon_focalor_zagan.jpg`). NOT seen: Zepar in the game, the flights with the new sets, the light version from far away, the set on a boss; no frame time measured.
+- Next step: run the scene for `CLIENTSHOT_DJINNS=zepar,amon,focalor,zagan` (it ends with the flights, `system_djinn_far_*` and the frame-time part), look at it, then Baal's own Blender armour (preview shown, no answer yet) and the other 31 armours in batches, previews first.
+
+## 2026-12-27: the four sets seen in the game (main chat, 7.66.0)
+- `[shot-djinn]` on the merged code: Zepar, the flights, first person and the light far version of all four look right (`docs/previews/djinn_armour/in_game_four_sets_7_66.jpg`). Mean frame 9.5 to 9.9 ms in the first two steps of the speed part, 11.5 to 12.9 in the third, 13.6 to 17.6 in the fourth. Still not seen: a set on a boss.
+
 ## 2026-12-27: going on (owner: "keep going")
 - **The four armours in the mod, checks finished** with the pictures and the log of main's own client run (7.66.0): Zepar front, back and Half Equip, the flights of all four and their light version from 26 blocks look right. Mean frame in that run (a test server, not a player's PC): nothing worn 9 to 10 ms, step 3 11.5 to 12.9 ms (Baal's older set 11.3), step 4 13.6 to 17.6 ms. Still NOT seen: the sets on the Sinbad boss, several players at once.
 - **Next four, previews only, nothing in the mod yet**: Valefor (4,641 quads), Vepar (4,530), Crocell (5,232), Furfur (5,507); recipes `tools/blender/djinn/armour_<id>.py`, sheets `docs/previews/djinn_armour/<id>_blender.jpg`. Skins 768. The limit in `DjinnActTest` is 6,000.
