@@ -136,7 +136,13 @@ class Chapter:
         self.sub = paragraphs(sub) if sub else []
         self.order = order
         self.quests = []
+        self.images = []
+        self.hide_lines = False
         self._keys = set()
+
+    def image(self, texture, x, y, w, h):
+        """A picture behind the quests: its middle and size in grid cells."""
+        self.images.append((texture, x, y, w, h))
 
     def q(self, key, title, at, icon, kind="step", sub="", desc="", deps=(), tasks=(), rewards=None, optional=None, shape=None,
           size=None, dep_any=False, **extra):

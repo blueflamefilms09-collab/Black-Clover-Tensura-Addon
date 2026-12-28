@@ -260,3 +260,9 @@ The owner heard them in `bond_sounds_film.mp4` (laid over recordings of the real
 - **Admin:** `/blackcat bond <player> take|twin|cross|armour|blow|moon|blade` shows the picture and now plays its sound (`bond_home` and `bond_off` come at the end of `twin` and `armour`).
 - **Checks:** `BlackCatSoundsTest` also reads `BondFlow`; `[shot-blackcat-sounds]` plays the bond after the skills; recorder clip `14_take_blade_awakened`.
 - **Not done:** two real players at once are untested; the sounds were measured, not heard, by the one who made them.
+
+## Quest book pages (PREVIEW, not in the mod yet)
+Pictures from the real FTB Quests book: `quest_page_preview.png` (the page), `quest_page_texts.png` (four opened quests). Waiting for the owner's yes.
+- **Made so far:** `tools/quests/spec_q_blackcat.py` (chapter "The Black Cat", 18 quests, NOT called by `spec_quests.py` yet), `tools/fran_race/gen_quest_page.py` (the background and six rank icons, painted from nothing), and in the generator: icons from the mod's own pictures, a picture behind a chapter, hidden lines.
+- **Fixed:** `gen_quests.py` stopped with 406 errors since the mod's prefix was renamed (it cut 6 letters off every advancement name). It runs again.
+- **For the main chat:** regenerating the pack also changes `chapters/magic_mastery.snbt` and 4 texts in `quest_pack/lang/en_us.snbt` (its spec was changed, the pack was never made again). Not touched here.
