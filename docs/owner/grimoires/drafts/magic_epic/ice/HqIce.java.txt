@@ -1,0 +1,123 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Ice Magic: rough, matt ice under wind-blown rime; snow, cold fog, frozen earth. No facets that shine. */
+final class HqIce extends MagicArt {
+    private static final String[] PAGES = {"heavenly_ice_fang"};
+    private static final int SNOW = 0xFFF4F9FC, PALE = 0xFFC9DDE8, ICE_ = 0xFF86A9C0, COLD = 0xFF48708E, DEEP = 0xFF1E3A54, NIGHT = 0xFF0D1C2E, EARTH = 0xFF3A2A1E, TURF = 0xFF41562F;
+    private static final float BREAK = 25;
+    private static final int SEG = 6, ROWS = 3, SIDES = 9;
+    private final float[] c = new float[3], d = new float[3];
+
+    @Override String[] pages() { return PAGES; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { fang(m, t, r); return true; }
+
+    /** The middle line of a fang: leans over like a tusk. */
+    private void spine(float f, float h, float bend, float yaw, float x, float z) { float o = bend * h * f * f; c[0] = x + cos(yaw) * o; c[1] = h * (f - 0.10f * f * f); c[2] = z + sin(yaw) * o; }
+
+    /** Cold colour of a spot: snow where it looks up or into the wind, blue where it turns away. */
+    private static int hue(float nx, float ny, float nz, float f, int i, int k) {
+        float l = 0.30f - 0.46f * nx - 0.26f * nz + 0.42f * ny + 0.62f * (rnd(i * 31 + k, 3) - 0.5f) + 0.12f * f;
+        return l > 0.78f ? blend(PALE, SNOW, (l - 0.78f) * 4) : l > 0.45f ? blend(ICE_, PALE, (l - 0.45f) * 3) : l > 0.18f ? blend(COLD, ICE_, (l - 0.18f) * 3.7f) : blend(DEEP, COLD, clamp(l * 5));
+    }
+
+    /** One fang out of the ground, {@code up} 0..1 how far it stands; in pieces after its break. */
+    private void tusk(MagicMesh m, float t, float x, float z, float h, float rad, float bend, float yaw, float up, float brk, int id, int sides, float show) {
+        float sink = -h * (1 - up) * 1.05f, turn = yaw;
+        for (int s = 0; s < SEG; s++) {
+            float q = t - brk - (SEG - 1 - s) * 0.30f - 0.5f * rnd(id * 9 + s, 5), fall = Math.max(0, q);
+            float f0 = s / (float) SEG, f1 = (s + 1) / (float) SEG; spine((f0 + f1) / 2, h, bend, yaw, x, z);
+            float mx = c[0], my = c[1] + sink, mz = c[2], half = 0.5f * h / SEG, drop = 0.045f * fall * fall, land = Math.max(0, my - half * 0.5f), y = Math.min(drop, land), hit = drop >= land && q > 0 ? 1 : 0;
+            float roll = q > 0 ? Math.min(1.9f, 0.05f * fall + 0.016f * fall * fall) * (rnd(id * 7 + s, 6) > 0.5f ? 1 : -1) : 0, side = 0.17f * (0.4f + 0.6f * (s + 1f) / SEG) * Math.min(fall, 9) * (rnd(id * 5 + s, 7) + 0.4f) * Math.min(1.2f, rad), melt = 1 - smooth((q - 7 - 5 * rnd(id + s, 8)) / 4);
+            if (melt <= 0) continue; float cr = cos(roll), sr = sin(roll);
+            for (int j = 0; j <= ROWS; j++) {
+                float f = mix(f0, f1, j / (float) ROWS), crack = q > 0 && (j == 0 || j == ROWS) ? 1 : 0; spine(f, h, bend, yaw, x, z);
+                float wide = rad * (float) Math.pow(1 - f, 0.72f) * (1 + 0.18f * (1 - smooth(f * 6))) + 0.02f; int row = Math.round(f * SEG * ROWS);
+                for (int k = 0; k <= sides; k++) {
+                    int kk = k % sides; float a = turn + 6.2832f * (kk + 0.3f * (rnd(id * 13 + kk, 9) - 0.5f)) / sides, rid = (kk % 2 == 0 ? 1.13f : 0.84f) + 0.34f * (rnd(row / 2 * 17 + kk + id * 101, 10) - 0.5f) + (row % 3 == 0 ? 0.10f : 0), rr = wide * rid * melt, nx = cos(a), nz = sin(a);
+                    float px = c[0] + nx * rr, py = c[1] + sink + 0.55f * (rnd(row * 5 + kk + id, 11) - 0.5f) * h / SEG * (j == 0 || j == ROWS ? 0 : 1) - bend * nx * rr * 0.9f * f + crack * 0.16f * (rnd(kk + s * 7, 12) - 0.5f), pz = c[2] + nz * rr;
+                    if (q > 0) { float ax = px - mx, ay = py - my; px = mx + (ax * cr - ay * sr) + side * (roll > 0 ? -1 : 1); py = my + ax * sr + ay * cr - y; pz += side * 0.5f * (rnd(s + id, 13) - 0.5f); }
+                    float u = 0.03f + 0.44f * Math.abs(frac(k / (float) sides * 1.5f + 0.13f * id) * 2 - 1), v = 0.97f - 0.90f * f;
+                    m.node(px, Math.max(0.01f, py), pz, u, v, alpha(hue(nx, (kk % 2 == 0 ? 0.42f : -0.42f) - 0.5f * bend * nx, nz, f, row + id * 40, kk), show));
+                }
+            }
+            m.net(ICE, false, sides + 1);
+            if (q > 0) for (int e = 0; e <= 1; e++) {                                           // the broken faces: pale, with a dark heart
+                float f = e == 0 ? f0 : f1; if (f >= 1) continue; spine(f, h, bend, yaw, x, z); float wide = rad * (float) Math.pow(1 - f, 0.72f) * melt;
+                for (int j = 0; j < 2; j++) for (int k = 0; k <= sides; k++) { float a = turn + 6.2832f * (k % sides) / sides, rr = j == 0 ? 0 : wide * (k % 2 == 0 ? 1.1f : 0.86f), px = c[0] + cos(a) * rr, py = c[1] + sink, pz = c[2] + sin(a) * rr, ax = px - mx, ay = py - my; m.node(mx + ax * cr - ay * sr + side * (roll > 0 ? -1 : 1), Math.max(0.01f, my + ax * sr + ay * cr - y), pz, 0.88f, 0.4f, alpha(j == 0 ? COLD : SNOW, show)); }
+                m.net(ICE, false, sides + 1);
+            }
+            if (hit > 0) for (int i = 0; i < (id == 0 ? 5 : 2); i++) { float g = clamp((fall - (float) Math.sqrt(land / 0.045f)) / (8 + 4 * rnd(i, 15))); if (g > 0 && g < 1) m.sprite(CLOUD, false, mx + side * (roll > 0 ? -1 : 1) + 2.6f * (rnd(i + s * 3, 16) - 0.5f) * ease(g), 0.25f + 0.5f * g, mz + 1.2f * (rnd(s * 3 + i + id, 14) - 0.5f), (0.4f + 1.1f * ease(g)) * (0.5f + rad), i * 2 + s, alpha(blend(SNOW, ICE_, g), 0.75f * (1 - g))); }
+        }
+    }
+
+    /** Rime: flat white plumes that grew into the wind, shingled one over the other. */
+    private void rime(MagicMesh m, float t, float h, float rad, float bend, float yaw, float up, float grow, int n) {
+        float sink = -h * (1 - up) * 1.05f;
+        for (int i = 0; i < n; i++) {
+            float f = 0.10f + 0.84f * (i + rnd(i, 20)) / n, q = t - BREAK - (1 - f) * SEG * 0.5f, g = smooth((grow * 1.5f - 0.5f * rnd(i, 21))) * (1 - smooth(q / 2)); if (g <= 0.02f) continue;
+            spine(f, h, bend, yaw, 0, 0); float a = yaw + 3.1416f + 1.9f * (rnd(i, 22) - 0.5f), wide = rad * (float) Math.pow(1 - f, 0.72f), l = (0.22f + 0.85f * rnd(i, 23) * rnd(i, 26)) * (0.45f + 0.8f * wide) * g, w = l * (0.22f + 0.16f * rnd(i, 24)), nx = cos(a), nz = sin(a), y = c[1] + sink;
+            float bx = c[0] + nx * wide * 0.92f, bz = c[2] + nz * wide * 0.92f, dy = 0.10f + 0.45f * rnd(i, 25);
+            for (int j = 0; j <= 3; j++) { float e = j / 3f, half = w * (j == 0 ? 0.7f : j == 1 ? 1 : j == 2 ? 0.55f : 0.03f); for (int b = -1; b <= 1; b += 2) m.node(bx + nx * l * e - nz * half * b * 0.4f, Math.max(0.01f, y + l * dy * e * e + half * b), bz + nz * l * e + nx * half * b * 0.4f, 0.80f + 0.05f * e, 0.32f + 0.04f * b, blend(b > 0 ? PALE : ICE_, SNOW, 0.25f + 0.75f * e)); }
+            m.net(ICE, false, 2);
+        }
+    }
+
+    private void fang(MagicMesh m, float t, float r) {
+        float up = ease((t + 0.6f) / 2.6f) + 0.05f * sin(3.1416f * clamp((t - 1.4f) / 3)), h = 6.4f * r, rad = 0.95f * r, yaw = 0.5f, gone = 1 - smooth((t - 38) / 8), white = ease((t + 0.5f) / 6);
+        ground(m, t, r, white, gone);
+        for (int i = 0; i < 9; i++) {                                                       // the lesser teeth lean away from it, never two alike
+            float a = 6.2832f * (i + 0.7f * rnd(i, 30)) / 9, far = (1.15f + 0.95f * rnd(i, 31)) * r, hh = (0.7f + 1.9f * rnd(i, 32) * rnd(i, 33) + 0.4f) * r, u = ease((t - 0.5f - 1.6f * rnd(i, 34)) / 2.2f); if (u <= 0) continue;
+            tusk(m, t, cos(a) * far, sin(a) * far, hh, (0.20f + 0.16f * hh / r) * r, 0.30f + 0.30f * rnd(i, 35), a, u, BREAK + 2 + 4 * rnd(i, 36), i + 1, 5, 1);
+        }
+        tusk(m, t, 0, 0, h, rad, 0.34f, yaw, Math.min(1.05f, up), BREAK, 0, SIDES, 1);
+        rime(m, t, h, rad, 0.34f, yaw, Math.min(1, up), smooth((t - 2) / 9), m.some(96, 36)); drift(m, t, r);
+        float b = (t - BREAK) / 12; if (b > 0 && b < 1) for (int i = 0, n = m.some(34, 16); i < n; i++) {   // it comes down as snow: powder shot out along the whole length
+            spine(rnd(i, 17), h, 0.34f, yaw, 0, 0); float a = 6.2832f * rnd(i, 18), go = ease(b * 1.4f) * (0.8f + 1.3f * rnd(i, 19)) * r, q = b * b * 5.5f * rnd(i, 27); m.sprite(CLOUD, false, c[0] + cos(a) * go, Math.max(0.25f, c[1] - q), c[2] + sin(a) * go, (0.35f + 1.0f * ease(b)) * r, i * 1.3f, alpha(blend(SNOW, ICE_, 0.6f * b), 0.72f * (1 - b) * smooth(b * 9)));
+        }
+        air(m, t, r, h);
+    }
+
+    /** Snow lies up against the foot. */
+    private void drift(MagicMesh m, float t, float r) {
+        float k = smooth((t - 1.5f) / 5) * (1 - smooth((t - 37) / 7)); if (k <= 0) return; int n = 22;
+        for (int j = 0; j <= 3; j++) for (int i = 0; i <= n; i++) { int ii = i % n; float a = 6.2832f * ii / n, f = j / 3f, far = (0.75f + (0.55f + 0.8f * rnd(ii, 48)) * f) * r, y = (0.42f + 0.5f * rnd(ii, 49)) * r * (1 - f) * (1 - 0.5f * f) * k; m.node(cos(a) * far, y + 0.02f, sin(a) * far, 0.8f + 0.15f * frac(i * 0.37f), 0.28f + 0.18f * f, blend(rnd(ii * 3 + j, 47) > 0.55f ? PALE : SNOW, COLD, clamp(0.35f * cos(a) + 0.1f))); }
+        m.net(ICE, false, n + 1);
+    }
+
+    /** Frost runs out over the earth in fingers, the earth is torn up round the foot. */
+    private void ground(MagicMesh m, float t, float r, float white, float gone) {
+        for (int o = 0; o < 2; o++) for (int i = 0, n = m.some(o == 0 ? 40 : 105, 28); i < n; i++) {        // hoarfrost shoots over the ground in ragged blades, dark cold below, white above
+            float a = 6.2832f * frac(i * 0.618f + 0.1f * rnd(i, 40)), from = (o == 0 ? 0.25f : 0.5f + 2.1f * rnd(i, 39)) * r * white, l = (o == 0 ? 2.2f + 1.2f * rnd(i, 41) : 0.5f + 2.0f * rnd(i, 41) * rnd(i, 42)) * r * ease((white - 0.15f * rnd(i, 43)) * 1.15f), w = (o == 0 ? 0.30f : 0.05f + 0.11f * rnd(i, 44)) * r, bend = 0.9f * (rnd(i, 45) - 0.5f);
+            for (int j = 0; j <= 4; j++) { float f = j / 4f, d1 = from + l * f * (o == 0 ? 1.05f : 0.93f), aa = a + bend * f * f, half = w * (1.4f - f) * (0.55f + 0.9f * rnd(i * 5 + j, 46)) * (j == 4 ? 0.05f : 1), x = cos(aa) * d1, z = sin(aa) * d1; int col = alpha(o == 0 ? blend(DEEP, COLD, f) : blend(SNOW, rnd(i, 47) > 0.5f ? PALE : ICE_, f * 0.8f), gone * (o == 0 ? 0.50f * (1 - f) : 0.95f)); for (int q = -1; q <= 1; q += 2) m.node(x - sin(aa) * half * q, 0.012f + 0.010f * o + 0.0006f * (i % 9), z + cos(aa) * half * q, 0.78f + 0.18f * f, 0.38f + 0.09f * q, col); }
+            m.net(ICE, false, 2);
+        }
+        for (int i = 0, k = m.some(30, 14); i < k; i++) {                                   // clods of frozen earth
+            float a = 6.2832f * rnd(i, 50), v = (0.10f + 0.20f * rnd(i, 51)) * r, up = 0.26f + 0.34f * rnd(i, 52), q = t - 0.2f, s = (0.07f + 0.15f * rnd(i, 53)) * r, y = Math.max(s * 0.6f, up * q - 0.034f * q * q), fly = Math.min(q, up / 0.034f), x = cos(a) * (0.8f * r + v * fly), z = sin(a) * (0.8f * r + v * fly), sp = y > s * 0.7f ? q * 0.4f + i : i * 1.3f;
+            if (q > 0 && gone > 0) cube(m, x, y, z, s * gone, sp, i % 3 == 0 ? TURF : i % 3 == 1 ? EARTH : ICE_);
+        }
+    }
+
+    private static void cube(MagicMesh m, float x, float y, float z, float s, float turn, int argb) {
+        float a = cos(turn), b = sin(turn), e = cos(turn * 0.7f), g = sin(turn * 0.7f);
+        for (int f = 0; f < 6; f++) { int ax = f / 2; float sg = f % 2 == 0 ? 1 : -1; for (int j = 0; j < 4; j++) { float p = j < 2 ? -1 : 1, q = j % 2 == 0 ? -1 : 1, lx = ax == 0 ? sg : p, ly = ax == 1 ? sg : ax == 0 ? p : q, lz = ax == 2 ? sg : q, yy = ly * a - lz * b, zz = ly * b + lz * a, xx = lx * e + zz * g; zz = zz * e - lx * g; m.node(x + s * xx, Math.max(0.01f, y + s * yy), z + s * zz, 0.5f, 0.5f, blend(argb, ax == 1 && sg > 0 ? SNOW : NIGHT, ax == 1 ? sg > 0 ? 0.65f : 0.5f : ax == 0 ? 0.08f : 0.3f)); } m.net(SOFT, false, 2); }
+    }
+
+    /** Snow thrown up by the thrust, then falling; cold fog that crawls away over the ground. */
+    private void air(MagicMesh m, float t, float r, float h) {
+        for (int i = 0, n = m.some(30, 14); i < n; i++) {
+            float q = (t - 0.8f * rnd(i, 60)) / (9 + 8 * rnd(i, 61)); if (q <= 0 || q >= 1) continue; float a = 6.2832f * rnd(i, 62), far = (0.7f + 2.6f * ease(q) * (0.4f + rnd(i, 63))) * r, y = (0.3f + 3.4f * rnd(i, 64) * ease(q * 1.5f) - 1.3f * q * q) * r;
+            m.sprite(CLOUD, false, cos(a) * far, Math.max(0.2f, y), sin(a) * far, (0.35f + 0.9f * ease(q)) * r, i * 1.7f, alpha(blend(SNOW, ICE_, 0.7f * q), 0.62f * (1 - q) * smooth(q * 8)));
+        }
+        for (int i = 0, n = m.some(26, 12); i < n; i++) {
+            float a = 6.2832f * (i + rnd(i, 70)) / n, q = frac(t / 34 + rnd(i, 71)), far = (0.9f + 3.4f * q) * r, k = smooth(t / 5) * (1 - smooth((t - 36) / 8)) * smooth(q * 5) * (1 - q);
+            m.sprite(CLOUD, false, cos(a) * far, 0.22f * r, sin(a) * far, (0.5f + 0.5f * q) * r, i * 2.1f + q, alpha(PALE, 0.42f * k));
+        }
+        for (int i = 0, n = m.some(90, 36); i < n; i++) {                                   // snow in the wind, single pixels
+            float q = t * (0.022f + 0.012f * rnd(i, 80)) + rnd(i, 81), f = frac(q), k = smooth((t - 1) / 4) * (1 - smooth((t - 38) / 7)), y = h * 1.05f * (1 - f), a = 6.2832f * rnd(i, 82), far = (0.6f + 2.8f * rnd(i, 83)) * r, x = cos(a) * far + 1.6f * f * r, z = sin(a) * far + 0.3f * sin(q * 20); float s = (0.022f + 0.035f * rnd(i, 84)) * k; if (s > 0.004f) m.sprite(SOFT, false, x, y, z, s * 1.5f, 0, SNOW);
+        }
+    }
+}

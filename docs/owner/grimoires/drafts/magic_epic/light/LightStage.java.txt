@@ -1,0 +1,6 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+/** For the film only: the arms follow the king's sword. */
+public class LightStage {
+    public static float[] grip(float t, boolean first) { HqLight.eyes = first; HqLight.hold(t); return new float[]{HqLight.gx, HqLight.gy + 1.5f, HqLight.gz, HqLight.tx, HqLight.ty}; }
+    public static final float FREE = HqLight.FREE;
+}

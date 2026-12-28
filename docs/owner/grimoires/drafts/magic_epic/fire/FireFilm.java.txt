@@ -1,0 +1,46 @@
+import com.newuniverse.nusmp.vfx.client.follower.*;
+import com.newuniverse.nusmp.vfx.client.flow.*;
+import java.awt.*; import java.awt.image.BufferedImage; import java.io.*; import java.util.*; import java.util.List;
+
+/** EpicFilm with the bodies of the fire mages: -Dpose=lion|punch|pitch, -Dlen=<blocks to the target>, -Dhide=<tick the target is gone>. Same words on the line as EpicFilm. */
+public class FireFilm extends EpicFilm {
+    static final float len = Float.parseFloat(System.getProperty("len", "16")), hide = Float.parseFloat(System.getProperty("hide", "22")), cx = Float.parseFloat(System.getProperty("cam", ".34"));
+    /** Smooth way through the pairs time, value. */
+    static float key(float t, float... k) { if (t <= k[0]) return k[1]; for (int i = 2; i < k.length; i += 2) if (t <= k[i]) return k[i - 1] + (k[i + 1] - k[i - 1]) * sm((t - k[i - 2]) / (k[i] - k[i - 2])); return k[k.length - 1]; }
+    static float[] way(float t, float... k) { float[] a = {k[1], k[2], k[3]}; for (int i = 4; i < k.length; i += 4) { if (t <= k[i]) { float[] b = {k[i + 1], k[i + 2], k[i + 3]}; if (t <= k[i - 4]) return n(a[0], a[1], a[2]); return lerp(n(a[0], a[1], a[2]), n(b[0], b[1], b[2]), sm((t - k[i - 4]) / (k[i] - k[i - 4]))); } a = new float[]{k[i + 1], k[i + 2], k[i + 3]}; } return n(a[0], a[1], a[2]); }
+    static void film(MagicStage st, float t, boolean first, int[] words) throws Exception {
+        float cut = t - seen, shake = cut > 0 && cut < 9 ? (float) Math.pow(1 - cut / 9, 2) : 0, sx = shake * .13f * (float) Math.sin(t * 9.1), sy = shake * .13f * (float) Math.cos(t * 7.7), punch = cut > 0 ? 1 - ease2(cut / 7) : 0;
+        if (first) { set(eye, 0, 1.62f + sy * .5f, sx * .5f); set(fw, 1, sy * .3f, sx * .3f); } else { float d = back - .8f * punch; set(eye, -d * .93f, 3.0f + sy, d * cx + 1.0f + sx); set(fw, 7f - eye[0], 1.35f - eye[1], -.2f - eye[2]); }
+        unit(fw); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw); focal = (first ? .72f : .80f) * W * (1 + .05f * punch);
+        sky(); float dim = sm(t / 2.2f) * (1 - sm((t - last * .62f) / (last * .28f))) * weight;
+        List<Q> q = new ArrayList<>(); float L = len;
+        if (!gone || t < hide) { box(q, L - .25f, 1.5f, -.25f, L + .25f, 2, .25f, 0xFFC9A66B); box(q, L - .12f, .75f, -.25f, L + .12f, 1.5f, .25f, 0xFF9A7B4C); box(q, L - .12f, .8f, -.5f, L + .12f, 1.5f, -.25f, 0xFF9A7B4C); box(q, L - .12f, .8f, .25f, L + .12f, 1.5f, .5f, 0xFF9A7B4C); box(q, L - .12f, 0, -.24f, L + .12f, .75f, -.01f, 0xFF7A6040); box(q, L - .12f, 0, .01f, L + .12f, .75f, .24f, 0xFF7A6040); }
+        float[] r, l, lr = n(.12f, -1, .05f), ll = n(-.12f, -1, -.05f); float yaw = 0, drop = 0, lean = 0, step = 0;
+        if (pose.equals("punch")) { r = way(t, 0, .1f, -1, .2f, 2.6f, -.8f, -.42f, .45f, 4.6f, 1, .10f, -.32f, 13, 1, .06f, -.3f, 20, .2f, -1, .12f); l = way(t, 0, .1f, -1, -.2f, 2.6f, .85f, -.15f, -.1f, 4.6f, -.6f, -.7f, -.4f, 20, .1f, -1, -.2f); yaw = key(t, 0, 0, 2.6f, .75f, 4.4f, -.62f, 13, -.55f, 20, 0); drop = key(t, 0, 0, 2.6f, .10f, 4.6f, .16f, 14, .14f, 20, 0); step = key(t, 0, 0, 2.6f, -.12f, 4.4f, .34f, 14, .3f, 20, 0); lean = key(t, 0, 0, 2.6f, -.10f, 4.6f, .24f, 14, .2f, 20, 0); lr = way(t, 0, .05f, -1, .02f, 2.6f, -.35f, -1, .1f, 4.6f, -.62f, -1, .1f, 20, 0, -1, 0); ll = way(t, 0, -.05f, -1, 0, 2.6f, .4f, -1, -.05f, 4.6f, .55f, -1, -.05f, 20, 0, -1, 0); }
+        else if (pose.equals("pitch")) { r = way(t, 0, .5f, .1f, -.5f, 1.6f, -.7f, -.4f, .5f, 3, -.55f, .85f, .35f, 4.2f, .9f, .55f, -.05f, 5.6f, .5f, -.8f, -.7f, 11, .3f, -.9f, -.5f, 16, .1f, -1, .1f); l = way(t, 0, .6f, .1f, .4f, 1.6f, .95f, .25f, 0, 3, .8f, .1f, -.3f, 4.4f, -.4f, -.8f, -.4f, 16, .1f, -1, -.1f); yaw = key(t, 0, .2f, 1.8f, .95f, 3, .7f, 4.4f, -.55f, 6, -.75f, 16, 0); lean = key(t, 0, 0, 1.8f, -.16f, 4.2f, .2f, 6, .38f, 16, 0); step = key(t, 0, 0, 1.8f, -.08f, 4.2f, .36f, 10, .34f, 16, 0); drop = key(t, 0, 0, 3, .02f, 4.4f, .16f, 10, .12f, 16, 0); ll = way(t, 0, 0, -1, -.05f, 1.8f, .85f, -.35f, .1f, 4, .7f, -1, 0, 10, .5f, -1, 0, 16, 0, -1, 0); lr = way(t, 0, 0, -1, .05f, 1.8f, 0, -1, .05f, 4, -.7f, -1, .1f, 7, -.9f, -.5f, .25f, 12, -.3f, -1, .1f, 16, 0, -1, 0); }
+        else { r = way(t, 0, .1f, -1, .1f, 5, .15f, 1, .35f, 9, .1f, 1, .3f, 11, 1, .12f, -.1f, 30, 1, .05f, -.1f, 38, .1f, -1, .1f); l = way(t, 0, .1f, -1, -.1f, 6, .45f, -.7f, -.6f, 11, -.3f, -.9f, -.4f, 38, .1f, -1, -.1f); yaw = key(t, 0, 0, 7, .25f, 11, -.35f, 30, -.3f, 38, 0); step = key(t, 0, 0, 9, 0, 11, .2f, 38, 0); lean = key(t, 0, 0, 9, -.05f, 11, .12f, 30, .1f, 38, 0); lr = way(t, 0, -.05f, -1, .06f, 9, -.1f, -1, .08f, 11, -.4f, -1, .1f, 38, 0, -1, 0); ll = way(t, 0, .05f, -1, -.06f, 9, .1f, -1, -.08f, 11, .4f, -1, -.05f, 38, 0, -1, 0); }
+        float[] hand;
+        if (first) { hand = new float[]{.62f + .25f * r[0], 1.62f - .30f + .30f * r[1], .30f + .32f * r[2]}; if (r[0] > -.3f) limb(q, hand, n(-.55f - r[0] * .2f, -.75f, .35f), n(.3f, .2f, 1), .17f, .7f, .17f, 0xFFD9A87E, 0xFF1C1B22); }
+        else {
+            float[] body = n(-lean, -1, 0), bs = n(-(float) Math.sin(yaw), 0, (float) Math.cos(yaw)); float hx = step, hy = .75f - drop, tx = hx - body[0] * .75f, ty = hy - body[1] * .75f; float[] sh = {tx + bs[0] * .37f, ty - .08f, bs[2] * .37f}, sl = {tx - bs[0] * .37f, ty - .08f, -bs[2] * .37f};
+            limb(q, new float[]{tx - body[0] * .5f, ty - body[1] * .5f, 0}, body, n(-(float) Math.sin(yaw * .3f), 0, 1), .5f, .5f, .5f, 0xFF7A2A14, 0xFFD9A87E); limb(q, new float[]{tx, ty, 0}, body, bs, .5f, .75f, .26f, 0xFF6E1512, 0xFF2A1216); limb(q, sl, l, bs, .24f, .72f, .24f, 0xFF3A1418, 0xFFD9A87E); limb(q, sh, r, bs, .24f, .72f, .24f, 0xFF3A1418, 0xFFD9A87E);
+            float[] sd = n(0, 0, 1); limb(q, new float[]{hx, hy, -.13f}, ll, sd, .24f, .78f, .24f, 0xFF1B1720, 0xFF0C0B10); limb(q, new float[]{hx, hy, .13f}, lr, sd, .24f, .78f, .24f, 0xFF1B1720, 0xFF0C0B10); hand = new float[]{sh[0] + r[0] * .72f, sh[1] + r[1] * .72f, sh[2] + r[2] * .72f}; }
+        draw(q); float glow = cut > 0 && cut < 5 ? (1 - cut / 5) * weight : 0;
+        if (dim > 0) for (int i = 0; i < rgb.length; i += 3) { float g = rgb[i] * .3f + rgb[i + 1] * .55f + rgb[i + 2] * .15f, k = dim * .82f, s = 1 - .60f * dim; for (int c = 0; c < 3; c++) rgb[i + c] = (rgb[i + c] + (g * (c == 0 ? 1.08f + .5f * glow : c == 1 ? .82f + .1f * glow : .80f - .3f * glow) - rgb[i + c]) * k) * (s + .25f * glow); }
+        HqStage.hand(hand[0], hand[1] - 1.5f, hand[2]);
+        m.begin(eye[0] - at, eye[1] - lift, eye[2], rt[0], rt[1], rt[2], up[0], up[1], up[2], 1, 1); st.draw(m, page, part, t, last, EpicFilm.size, L, 0); if (m.quads() > most) { most = m.quads(); when = t; }
+        for (int i = 0; i < m.quads() * 12; i += 3) { m.pos[i] += at; m.pos[i + 1] += lift; } draw(quads(false)); vignette(dim); if (words != null) lay(words);
+    }
+    static float when;
+    public static void main(String[] a) throws Exception {
+        PrintStream log = System.err; W = a.length > 3 && a[4].indexOf(44) > 0 ? 960 : 1600; int D = a.length > 3 && a[4].indexOf(44) > 0 ? 2 : 1; H = W * 9 / 16; rgb = new float[W * H * 3]; depth = new float[W * H];
+        magic = new Tex[MagicMesh.NAMES.length]; for (int i = 0; i < magic.length; i++) { String n = MagicMesh.NAMES[i] + ".png"; magic[i] = new File(a[1] + "/" + n).exists() ? load(a[1] + "/" + n) : any(System.getProperty("paint") + n); }
+        MagicStage st = MagicStage.of(a[0]); String[] shots = a[2].split(";");
+        if (a.length > 3) { String[] ts = a[4].split(","); int cols = Math.min(4, ts.length), rows = (ts.length + cols - 1) / cols; BufferedImage all = new BufferedImage(W * cols / D, H * shots.length * rows / D, BufferedImage.TYPE_INT_RGB); Graphics2D g = all.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            for (int r = 0; r < shots.length; r++) { String[] s = shots[r].split(":"); for (int c = 0; c < ts.length; c++) { film(st, f(ts[c]), s[1].equals("1"), null); BufferedImage b = new BufferedImage(W, H, 1); for (int i = 0; i < W * H; i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c % cols * W / D, (c / cols * shots.length + r) * H / D, W / D, H / D, null); g.setColor(Color.WHITE); g.drawString("t " + ts[c], c % cols * W / D + 6, (c / cols * shots.length + r) * H / D + 14); } }
+            javax.imageio.ImageIO.write(all, "png", new File(a[5])); log.println("most faces " + most + " at " + when); return; }
+        OutputStream out = new BufferedOutputStream(new FileOutputStream(FileDescriptor.out), 1 << 22); System.setOut(log); byte[] b = new byte[W * H * 3];
+        for (String x : shots) { String[] s = x.split(":"); int[] w = words(s[3]); float st1 = 20f / 30 * f(s[2]); for (float t = -6 * f(s[2]) - 2; t < last + 4 * f(s[2]); t += st1) { film(st, Math.max(0, t), s[1].equals("1"), w); for (int i = 0; i < b.length; i++) b[i] = (byte) (int) Math.max(0, Math.min(255, rgb[i])); out.write(b); } }
+        out.flush(); log.println("most faces " + most + " at " + when);
+    }
+}
