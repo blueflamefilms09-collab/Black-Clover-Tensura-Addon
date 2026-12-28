@@ -58,9 +58,9 @@ class GodMeleeBBudgetTest {
     void everyWeaponHasALevelOfDetailMeshWithinTheBudget() throws IOException {
         for (String id : IDS) {
             UpgradeSpec s = UpgradeSpec.parse(UpgradeSpecTest.read(id));
-            MeshStat full = stat(RES.resolve("weapon_meshes/" + s.mesh() + ".txt"));
-            MeshStat lod = stat(RES.resolve("weapon_meshes/" + s.lodMesh() + ".txt"));
-            MeshStat orbit = stat(RES.resolve("weapon_meshes/" + s.orbitMesh() + ".txt"));
+            MeshStat full = stat(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("weapon_meshes/" + s.mesh() + ".txt")));
+            MeshStat lod = stat(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("weapon_meshes/" + s.lodMesh() + ".txt")));
+            MeshStat orbit = stat(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("weapon_meshes/" + s.orbitMesh() + ".txt")));
             assertTrue(full.body() >= GOD_QUAD_FLOOR, id + ": " + full.body() + " quads, the floor of a God hand weapon is " + GOD_QUAD_FLOOR);
             assertTrue(lod.body() > 0, id + ": the level-of-detail mesh is empty");
             assertTrue(lod.body() * 4 <= 0.15 * full.body() * 4, id + ": the level-of-detail mesh has " + lod.body() + " of " + full.body() + " quads (limit 15%)");
@@ -76,13 +76,13 @@ class GodMeleeBBudgetTest {
         for (String id : IDS) {
             UpgradeSpec s = UpgradeSpec.parse(UpgradeSpecTest.read(id));
             Path tex = RES.resolve("textures/entity/weapon");
-            Path skin = tex.resolve(s.mesh() + ".png");
-            assertTrue(Files.exists(skin) && Files.exists(tex.resolve(s.mesh() + "_glow.png")) && Files.exists(tex.resolve(s.mesh() + "_glow2.png")), id + ": skin, core glow and vein glow");
+            Path skin = com.newuniverse.nusmp.client.ClassicFiles.at(tex.resolve(s.mesh() + ".png"));
+            assertTrue(Files.exists(skin) && Files.exists(com.newuniverse.nusmp.client.ClassicFiles.at(tex.resolve(s.mesh() + "_glow.png"))) && Files.exists(com.newuniverse.nusmp.client.ClassicFiles.at(tex.resolve(s.mesh() + "_glow2.png"))), id + ": skin, core glow and vein glow");
             assertTrue(Files.exists(RES.resolve("weapon_meshes/" + id + ".txt")) && Files.exists(tex.resolve(id + ".png")), id + ": the old mesh and skin are kept (add the new, keep the old)");
             BufferedImage im = ImageIO.read(skin.toFile());
             assertTrue(im.getWidth() >= 1024 && im.getWidth() == im.getHeight(), id + ": the skin is " + im.getWidth() + " px");
             long before = painted(tex.resolve(id + ".png")) + painted(tex.resolve(id + "_glow.png"));
-            long after = painted(skin) + painted(tex.resolve(s.mesh() + "_glow.png")) + painted(tex.resolve(s.mesh() + "_glow2.png"));
+            long after = painted(skin) + painted(com.newuniverse.nusmp.client.ClassicFiles.at(tex.resolve(s.mesh() + "_glow.png"))) + painted(com.newuniverse.nusmp.client.ClassicFiles.at(tex.resolve(s.mesh() + "_glow2.png")));
             assertTrue(after >= 4 * before, id + ": painted texels " + before + " -> " + after + " (target 4x)");
         }
     }
@@ -91,14 +91,14 @@ class GodMeleeBBudgetTest {
     void theMeshesCarryTheDirectivesTheRendererNeeds() throws IOException {
         for (String id : IDS) {
             for (String suffix : new String[]{"", "_lod"}) {
-                List<String> lines = Files.readAllLines(RES.resolve("weapon_meshes/up/" + id + suffix + ".txt"));
+                List<String> lines = Files.readAllLines(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("weapon_meshes/up/" + id + suffix + ".txt")));
                 assertTrue(lines.stream().anyMatch(l -> l.startsWith("place ")), id + suffix + ": place line");
                 assertTrue(lines.stream().anyMatch(l -> l.trim().equals("orient manual")), id + suffix + ": orient manual (the runtime normaliser never touches it, WeaponMeshesTest skips it)");
                 assertTrue(lines.stream().anyMatch(l -> l.startsWith("glow ")), id + suffix + ": glow line");
             }
             // the full mesh sits in the hand exactly like the old one
             String oldPlace = Files.readAllLines(RES.resolve("weapon_meshes/" + id + ".txt")).stream().filter(l -> l.startsWith("place ")).findFirst().orElseThrow();
-            String newPlace = Files.readAllLines(RES.resolve("weapon_meshes/up/" + id + ".txt")).stream().filter(l -> l.startsWith("place ")).findFirst().orElseThrow();
+            String newPlace = Files.readAllLines(com.newuniverse.nusmp.client.ClassicFiles.at(RES.resolve("weapon_meshes/up/" + id + ".txt"))).stream().filter(l -> l.startsWith("place ")).findFirst().orElseThrow();
             assertEquals(oldPlace, newPlace, id + ": the placement in the hand is the old one");
         }
     }

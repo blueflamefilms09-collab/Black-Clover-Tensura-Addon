@@ -55,13 +55,13 @@ public final class SafeAdditiveSelfTests {
         if (borderMax > 6) return SelfTests.Result.fail("halo.png has a visible card border (alpha " + borderMax + ")");
         if (solidCells != 0) return SelfTests.Result.fail("halo.png has a solid white card");
         VuMesh m;
-        try (InputStream in = SafeAdditiveSelfTests.class.getResourceAsStream("/assets/anime_multiverse/weapon_meshes_vu/elsdocia.txt")) {
-            if (in == null) return SelfTests.Result.fail("the Elsdocia mesh is missing");
+        try (InputStream in = SafeAdditiveSelfTests.class.getResourceAsStream("/assets/anime_multiverse/weapon_meshes_vu/void_origin_katana.txt")) {
+            if (in == null) return SelfTests.Result.fail("the Void Origin mesh is missing");
             m = VuMesh.parse(MeshText.reader(in));
         }
         float h = VuCardLimits.bodyHeight(m);
-        if (!SafeAdditiveMath.cardEdgeOk(VuCardLimits.longestCard(m), h)) return SelfTests.Result.fail("an Elsdocia card is taller than the cap");
-        if (!SafeAdditiveMath.flareOk(VuCardLimits.largestFlare(m), h)) return SelfTests.Result.fail("an Elsdocia flare is over the cap");
-        return SelfTests.Result.ok("halo sheet clean (borders <= " + borderMax + "), Elsdocia longest card " + Math.round(VuCardLimits.longestCard(m)) + " of body " + Math.round(h));
+        if (!SafeAdditiveMath.cardEdgeOk(VuCardLimits.longestCard(m), h)) return SelfTests.Result.fail("a Void Origin card is taller than the cap");
+        if (!SafeAdditiveMath.flareOk(VuCardLimits.largestFlare(m), h)) return SelfTests.Result.fail("a Void Origin flare is over the cap");
+        return SelfTests.Result.ok("halo sheet clean (borders <= " + borderMax + "), Void Origin longest card " + Math.round(VuCardLimits.longestCard(m)) + " of body " + Math.round(h));
     }
 }

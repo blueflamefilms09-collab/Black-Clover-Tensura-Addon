@@ -40,7 +40,7 @@ class SafeAdditiveTextureScanTest {
         for (String[] d : SCOPE) {
             Path dir = TEX.resolve(d[0]);
             if (!Files.isDirectory(dir)) continue;
-            try (Stream<Path> s = Files.list(dir)) {
+            try (Stream<Path> s = com.newuniverse.nusmp.client.ClassicFiles.list(dir)) {
                 s.filter(p -> wanted(p.getFileName().toString(), d[1])).sorted().forEach(out::add);
             }
         }
@@ -96,7 +96,7 @@ class SafeAdditiveTextureScanTest {
     void elsdociasAdditivePassTexturesAndTheSharedCardSheetAreClean() throws IOException {
         for (String f : new String[]{"elsdocia_glow.png", "elsdocia_veins.png", "elsdocia_lod_glow.png", "elsdocia_lod_veins.png", "halo.png"}) {
             int[] sz = new int[2];
-            int[] px = argb(TEX.resolve("entity/weapon_vu/" + f), sz);
+            int[] px = argb(com.newuniverse.nusmp.client.ClassicFiles.at(TEX.resolve("entity/weapon_vu/" + f)), sz);
             int bad = 0;
             for (int v : px) if ((v >>> 24) == 0 && (v & 0xFFFFFF) != 0) bad++;
             assertEquals(0, bad, f);
