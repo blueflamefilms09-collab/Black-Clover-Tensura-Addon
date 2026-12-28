@@ -122,7 +122,8 @@ final class BlackCatFilm {
             {"10_blade_and_moons_side", "noon", "4.4 2.3 -1.6", RESET, SWORD, NEAR},
             {"11_blade_and_moons_own_eyes", "noon", "own", RESET, SWORD, NEAR},
             {"12_blade_and_moons_night", "midnight", "3 2.2 4.4", RESET, SWORD, NEAR},
-            {"13_older_look", "noon", "4.4 2.3 -1.6", RESET, SWORD, NEAR}};
+            {"13_older_look", "noon", "4.4 2.3 -1.6", RESET, SWORD, NEAR},
+            {"14_take_blade_awakened", "noon", "-3 1.9 1.8", RESET, POCKET}};
     private static final String[][] CLIPS = BOND ? BONDS : ROAR ? ROARS : STORM ? STORMS : MARK ? MARKS : PROWL ? PROWLS : DODGE ? DODGES : DOMAIN ? DOMAINS : JUMP ? JUMPS : DASH ? DASHES : BITE ? FANG : new String[][]{
             {"1_front_noon", "noon", "5.5 3.2 11"},
             {"2_behind_dusk", "13000", "4.5 3.4 -10"},
@@ -251,7 +252,7 @@ final class BlackCatFilm {
             }); }
         }
         if (suit && t == 50) run(mc, p, "damage @s 2 minecraft:mob_attack");
-        if (BOND && (c[0].contains("cross") || c[0].endsWith("older_look")) && t == 40 || c[0].contains("blade") && (t == 12 || t == 26 || t == 54)) blow(mc, p);
+        if (BOND && (c[0].contains("cross") || c[0].endsWith("older_look")) && t == 40 || c[0].contains("blade") && !c[0].contains("take") && (t == 12 || t == 26 || t == 54)) blow(mc, p);
         boolean runs = c[0].contains("storm_runs");
         if (runs) { boolean go = t >= BEFORE && t < 124; mc.options.keyUp.setDown(go); mc.options.keySprint.setDown(go); }
         if (c[0].endsWith("swims") && t >= BEFORE) { p.setSprinting(true); p.setSwimming(true); p.setPose(net.minecraft.world.entity.Pose.SWIMMING); p.setDeltaMovement(0, 0, BOND ? 0 : 0.18); }
