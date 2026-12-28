@@ -352,4 +352,6 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - The light under a dark weapon's glow is painted dark, because the game adds the glow on top (twice where the energy runs): painted bright it burned out to white.
 - **Seen in the real game** (one player, software renderer): all 37 dark weapons in the hands of stands and in the own view, all 72 icons in the bar, and the old look with its old icons. Not seen: several players, a real graphics card, the trail of a swing.
 - The dark weapons of the anime Djinns sit as low in the own view as their light ones (the higher hold is only for the 17 customs so far). The Dark Djinns' armour is unchanged.
+- Pictures: `docs/previews/djinn_armour/dark_weapons_1..3.jpg`, `dark_weapons_in_game.jpg`, `icons_new_over_old.jpg`. Jar: about 6.8 MB of dark weapons in the main mod now, about 22.8 MB of old ones moved to the add-on.
+- `visual.djinn_dark_weapons` (server self-test) checks the new files and that the old upgraded meshes stay out of the main jar.
 - Approved by the owner for the merge on 2026-12-28 ("Merge the dark weapons and icons").
