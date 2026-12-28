@@ -681,4 +681,5 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - Lucius Zogratis: his magic and his full-arena boss fight. The four kingdoms in the world, bandits, quest givers to find, start in your kingdom (teleport or coordinates). NPCs of the hub (Black Bulls first) by the NPC skin guide, a quest screen for each with their head, quests only for owners of a character's grimoire. Previews first (rules 18, 25, 26).
 
 ## Status 2026-12-28
+- Build v7.67.0-b2322 (efcecdee8) released; build and server test green. With the RPG System installed the server test fails about twenty checks on the main line too (run of 7f456efe2); not from this lane.
 - NEXT: the owner's answers (leaf table, order of the list above); then Flame, Creation, Dream, Anti-Magic, Thread. Open questions for the owner: the thirteen redrawn magics (slices 30 to 34), Memory, Modification as an item, what replaces Illusion, rounder fireballs and lava, whether the tower becomes the only way to a grimoire.
