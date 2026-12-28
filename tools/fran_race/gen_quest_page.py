@@ -1,6 +1,6 @@
 """The picture behind the Black Cat chapter of the quest book, and the icons of her six ranks. Painted from nothing by this script; the tiger of stars is the one of her Celestial Roar (the same points as vfx/client/flow/CelestialRoar.java).
 The places of the quests (in cells of the book) come from tools/quests/spec_q_blackcat.py, so the bolt always runs through the ranks and the sword under the bond.
-usage: python tools/fran_race/gen_quest_page.py OUT_DIR   (writes page.png and rank_1..6.png)"""
+usage: python tools/fran_race/gen_quest_page.py [OUT_DIR]   (writes black_cat.png and black_cat_1..6.png; default: the textures of the mod)"""
 import math, os, sys
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -171,6 +171,6 @@ def rank(i):                                                                    
     im = ImageChops.add(im.convert("RGB"), g.filter(ImageFilter.GaussianBlur(1.2))).convert("RGBA"); im.putalpha(a); return im
 
 if __name__ == "__main__":
-    out = sys.argv[1]; os.makedirs(out, exist_ok=True)
-    for i in range(1, 7): rank(i).save(os.path.join(out, f"rank_{i}.png"), optimize=True)
-    if "--icons" not in sys.argv: page().save(os.path.join(out, "page.png"), optimize=True)
+    args = [a for a in sys.argv[1:] if a != "--icons"]; out = args[0] if args else os.path.join(HERE, "..", "..", "src", "main", "resources", "assets", "anime_multiverse", "textures", "gui", "quests"); os.makedirs(out, exist_ok=True)
+    for i in range(1, 7): rank(i).save(os.path.join(out, f"black_cat_{i}.png"), optimize=True)
+    if "--icons" not in sys.argv: page().save(os.path.join(out, "black_cat.png"), optimize=True)

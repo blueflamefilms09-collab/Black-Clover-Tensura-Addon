@@ -261,8 +261,18 @@ The owner heard them in `bond_sounds_film.mp4` (laid over recordings of the real
 - **Checks:** `BlackCatSoundsTest` also reads `BondFlow`; `[shot-blackcat-sounds]` plays the bond after the skills; recorder clip `14_take_blade_awakened`.
 - **Not done:** two real players at once are untested; the sounds were measured, not heard, by the one who made them.
 
-## Quest book pages (PREVIEW, not in the mod yet)
-Pictures from the real FTB Quests book: `quest_page_preview.png` (the page), `quest_page_texts.png` (four opened quests). Waiting for the owner's yes.
-- **Made so far:** `tools/quests/spec_q_blackcat.py` (chapter "The Black Cat", 18 quests, NOT called by `spec_quests.py` yet), `tools/fran_race/gen_quest_page.py` (the background and six rank icons, painted from nothing), and in the generator: icons from the mod's own pictures, a picture behind a chapter, hidden lines.
-- **Fixed:** `gen_quests.py` stopped with 406 errors since the mod's prefix was renamed (it cut 6 letters off every advancement name). It runs again.
-- **For the main chat:** regenerating the pack also changes `chapters/magic_mastery.snbt` and 4 texts in `quest_pack/lang/en_us.snbt` (its spec was changed, the pack was never made again). Not touched here.
+## Quest book pages (built in)
+The owner saw `quest_page_preview.png` and `quest_page_texts.png` (the real FTB Quests book) with the reward table and said "Yes".
+- **NEW:** chapter "The Black Cat" in the quest book, the last one of The Journey: 18 quests (start, six ranks with their needs, six race skills, Black Thunder, Death's Edge, three sword bond quests). Its own painted page (`textures/gui/quests/black_cat.png`, 2 MB) and six rank icons (`black_cat_1..6.png`), painted from nothing by `tools/fran_race/gen_quest_page.py`. The texts are in `tools/quests/spec_q_blackcat.py`; the painter reads the places of the quests from there.
+- **NEW in the generator:** icons from the mod's own pictures (`tex:...`), a picture behind a chapter (`c.image`), hidden lines (`c.hide_lines`). Used by this chapter only.
+- **REPLACED:** nothing. **KEPT:** all other chapters, ids and progress; no new advancements (the 17 of the `sword/` tab are used).
+- **Rewards (approved):** start 25 XP; ranks 1 and 2 20 XP each; ranks 3 to 5, Black Thunder and the bond 50 XP and a Journey Cache each; Thunder Sovereign 100 XP and a boon to choose; the other nine, optional, 15 XP each.
+- **Fixed:** `gen_quests.py` stopped with 406 errors since the mod's prefix was renamed (it cut 6 letters off every advancement name).
+- **Fixed (found in the game test):** a rank passed within 2 seconds, set by an admin, or left behind before the middle ranks existed never got its advancement, so the quests after it would have stayed locked. Being at a rank now also counts every rank below it, once (`BlackCatTraits.upkeep`; at most 9 small looks per Black Cat every 2 seconds).
+- **For servers:** a book that is already installed gets the chapter with `/anime_multiverse quests update`, then `/ftbquests reload`.
+- **Cost:** none on the server beyond FTB's own quests; one picture is drawn while the page is open.
+- **Admin:** `/anime_multiverse quests install|update|status`, `/blackcat race <player> <rank>`, `/ftbquests change_progress <player> complete|reset <id>` (to finish the start quest use the id of its tick, `4036784C40FDF991`: finishing the quest itself by command does not wake the quests after it, that is how FTB works; a player's click does).
+- **Seen in the game** (`quest_page_ingame.jpg`): installed with the mod's own command, set to rank 6, start ticked: all six ranks completed and their rewards were ready.
+- **Checks:** `QuestPackTest` (new: every picture the pack names exists), `validate_snbt.py`.
+- **For the main chat:** `gen_quests.py --check` still names `chapters/magic_mastery.snbt` and `lang/en_us.snbt`: the spec of Magic Mastery was changed and its pack never made again (5 texts, task ids and xp of the Mirror branch). Left as it is; a plain run of the generator would bring it in.
+- **Not done:** two real players and a team are untested.
