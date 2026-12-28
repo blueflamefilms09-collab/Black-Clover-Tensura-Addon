@@ -264,3 +264,4 @@
 - Second sheet `three_shapes_2.jpg`: today, A, C, D (the hand inside the jaws). Quads: A 1044, C 1438, D 1390 (limit 1500).
 - Nothing is in the mod. Built by the weaponkit script, not modelled in Blender.
 - If picked: a second mesh shown while Twilight Healing is cast, then back to today's staff.
+- Owner then asked for the whole staff to be remade (eyes one included): `whole_staffs.jpg` = today, A serpent mouth, B many eyes, C demon arm, new butt to tip. Quads 1279 / 1421 / 1392. Waiting for the pick.
