@@ -40,7 +40,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
 
     @Override public Set<VfxShape> shapes() {
         return EnumSet.of(VfxShape.BLACK_THUNDER_AURA, VfxShape.BLACK_THUNDER_BURST, VfxShape.BLACK_THUNDER_STEP, VfxShape.BLACK_THUNDER_FANG, VfxShape.BLACK_THUNDER_ARC,
-                VfxShape.CAT_REFLEX, VfxShape.CAT_SHADOW_PROWL, VfxShape.CAT_PREDATOR_MARK, VfxShape.CAT_STORM_CHARGE, VfxShape.CAT_CELESTIAL_ROAR, VfxShape.CAT_SOVEREIGN_DOMAIN, VfxShape.CAT_SOVEREIGN_STRIKE);
+                VfxShape.CAT_REFLEX, VfxShape.CAT_SHADOW_PROWL, VfxShape.CAT_PREDATOR_MARK, VfxShape.CAT_STORM_CHARGE, VfxShape.CAT_CELESTIAL_ROAR, VfxShape.CAT_SOVEREIGN_DOMAIN, VfxShape.CAT_SOVEREIGN_STRIKE, VfxShape.CAT_SWORD_BOND);
     }
 
     @Override public int hardVertexCap(VfxShape shape) { return ThunderFlow.takes(shape) ? FlowDraw.CAP : CAP; }
@@ -53,7 +53,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
-        if (ThunderFlow.render(inst, ctx, buf)) return;
+        if (ThunderFlow.render(inst, ctx, buf) || inst.shape == VfxShape.CAT_SWORD_BOND) return;      // the sword bond had no look before
         if ((inst.shape == VfxShape.CAT_SHADOW_PROWL || inst.shape == VfxShape.CAT_PREDATOR_MARK) && inst.payload.power() == 0) return;      // the older look has no first blow and no prey set free
         if ((inst.shape == VfxShape.CAT_STORM_CHARGE || inst.shape == VfxShape.CAT_CELESTIAL_ROAR) && inst.payload.power() < 0) return;      // nor charges that lash out, nor chains
         int now = System.identityHashCode(ctx);                             // one context per frame
