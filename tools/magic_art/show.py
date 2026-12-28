@@ -18,7 +18,9 @@ out=Image.new('RGB',(C*2+30,90+n*(h+L+10)),(20,22,30)); g=ImageDraw.Draw(out)
 g.text((14,14),f'{title}  -  first drafts (left: from behind the caster, right: from the side)',font=f(38),fill=(255,226,150))
 for i,r in enumerate(rows):
     x,y=10+(i//n)*(C+10),80+(i%n)*(h+L+10)
-    g.text((x+4,y+3),names.get(r[0],r[0]),font=f(30),fill='white')
+    n0=names.get(r[0],r[0]); n0=n0 if n0!=r[0] else r[0].replace('_',' ').title(); q=30
+    while g.textlength(n0,font=f(q))>C-230: q-=1
+    g.text((x+4,y+3),n0,font=f(q),fill='white')
     g.text((x+C-6,y+9),part[r[1]],font=f(22),fill=(160,170,190),anchor='ra')
     p=im.crop((0,i*h,2000,i*h+h)); w=im.width//5
     b=p.crop((w,18,2*w,h)); s=p.crop((3*w,18,4*w,h))

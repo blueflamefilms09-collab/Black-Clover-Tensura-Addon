@@ -1,0 +1,21 @@
+# page part dur size len
+flying_blade cast 20 2.0 16
+thousand_swords cast 10 1.3 18
+thousand_swords zone 26 3 0
+blade_domain cast 20 2.6 28
+blade_domain burst 26 1.5 9
+summon_demon_dweller zone 36 1.5 0
+summon_demon_destroyer zone 36 1.5 0
+ripper_cut cast 10 1.2 7
+blade_flurry cast 14 1.0 4
+sword_step cast 12 1.0 6
+light_edge cast 12 0.9 19.2
+light_edge burst 20 0.5 8
+crescent_wave cast 12 0.9 19.2
+crescent_wave burst 20 0.83 7
+light_thrust cast 18 1.2 9
+blade_ward zone 200 1.0 0
+rising_cleave cast 14 1.125 4.5
+sword_storm zone 100 5 0
+skyfall_blades burst 20 0.73 8
+sovereign_blade cast 18 1.2 20
