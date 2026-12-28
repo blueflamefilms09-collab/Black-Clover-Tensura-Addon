@@ -742,7 +742,7 @@ public final class DjinnEngine {
         if (d == null || DjinnLook.actsItself(d, DarkDjinn.active(s))) return;                                                   // its armour carries its own solid element; flat motes would cover it
         ServerLevel l = p.serverLevel();
         boolean full = s.phase() >= DjinnPhaseRules.FULL;
-        if (!DjinnLook.ownEntrance(d, false)) {                                              // these motes pile up on the chest, over the plates and the weapon: neither the light nor the dark set has them
+        if (!DarkDjinn.active(s) && !DjinnLook.ownEntrance(d, false)) {                 // these motes pile up on the chest, over the plates and the weapon
             Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.8)).add(0, -0.5, 0);
             DjinnFx.tinted(l, d.glow(), hand.x, hand.y, hand.z, 2, 0.1, 0.1, 0.1, 0.0);
             DjinnFx.themed(l, d.affinity(), hand.x, hand.y, hand.z, 1, 0.12, 0.12, 0.12, 0.01);
