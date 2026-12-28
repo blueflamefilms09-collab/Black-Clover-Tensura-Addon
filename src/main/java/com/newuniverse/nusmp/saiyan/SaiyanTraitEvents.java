@@ -25,6 +25,7 @@ final class SaiyanTraitEvents {
 
     static void register(IEventBus bus) {
         bus.addListener(SaiyanTraitEvents::onDamage);
+        bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, SaiyanCombat::onFinal);
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> FIGHTS.remove(e.getEntity().getUUID()));
     }
 

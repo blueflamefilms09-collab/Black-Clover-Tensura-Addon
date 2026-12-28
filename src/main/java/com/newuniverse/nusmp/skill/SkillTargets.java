@@ -46,7 +46,7 @@ final class SkillTargets {
         if (isSummon(e)) return false;
         if (e instanceof OwnableEntity own && own.getOwnerUUID() != null) return false;   // a tamed animal is nobody's target
         if (e instanceof Enemy || e.getType().getCategory() == MobCategory.MONSTER) return true;
-        return e instanceof Mob m && m.getTarget() == p;
+        return e instanceof Mob m && m.getTarget() == p || com.newuniverse.nusmp.saiyan.SaiyanDamage.castingAtCalm();
     }
 
     /** Anything this player may hurt by a deliberate aimed single-target skill (also non-hostile creatures the player points at). */

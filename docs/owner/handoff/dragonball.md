@@ -212,7 +212,18 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 - FIXED: Meteor Rush is eight blows, each with its own limit, and killed a healthy player with one press. The whole rush now shares one hit's limit against players (20% measured).
 - FIXED: `/skilltest cooldowns` also clears the Saiyan moves' own waits, and `/skilltest refill` also fills stamina.
 - Measured, share of the foe's health per use: signature moves 19 to 40%, Ki moves 11 to 27%, bare fists 1 to 3%. The duel lasted 4 to 5 seconds of both sides using their strongest moves with no waits.
-- For the owner to decide, not changed: between two Saiyans of the same step a form adds almost nothing to the numbers, because the balance law and the limit come first, and bare fists are weak at high steps (health grows, fists do not).
+- CORRECTED: the "best form" part of this slice had only selected the form, not entered it. Slice 10 measured it with the form really on.
 - Cost: no new packet, entity or tick work.
 - Unit tests after merging the newest main-chat version: 13,871 pass, 0 failed. The fight itself ran before that merge.
 - Not tested: more than two fighting at once, a slow connection, fights in protected land.
+
+## Slice 10: Ki is its own damage, and forms hit harder (owner)
+- NEW: damage type `anime_multiverse:saiyan_ki` for every Ki attack and signature move (ignores armour, is not magic, own death message). Blows (Meteor Rush, Dragon Fist, Breaker, Rush) stay the Saiyan's own physical attack. Setting `kiDamageType`.
+- FIXED, reasons an ability did nothing: calm creatures (animals, villagers, golems, target dummies) were skipped (`hitCalm`; pets, summons and team mates stay safe); a Saiyan whose Ki had never woken could not use the moves, now the first press wakes it (`moveAwakens`); a signature move could cost more than the whole aura of its own step, now at most 25% (`signatureAuraCap`). Players: slice 9.
+- FIXED: Ki moves looked only at Battle Power, so a Beast Saiyan with little of it did 10 damage. Each tier now gives at least a fifth of full strength (`stepStrength`).
+- FIXED: Silver Kamehameha, Hakai and Special Beam Cannon got no strength or form bonus.
+- NEW: forms count between players. A hit the PvP limit had cut gets the form's factor back after armour, never past the limit (`formsInPvp`). A strike of a rush keeps its share, and a whole held Ki Wave can take at most 52% (it took 80% in two beats in Beast before that). Forms work on creatures as before.
+- NEW: admin `/saiyan transform <player> <form|base>` (skips conditions, wait and cost). All settings are in `config/anime_multiverse/saiyan_races.toml`; false (100 for the aura cap) = as before.
+- TESTED on a real server: `tools/ci/multiplayer.py fight` (@FIGHT@) and `mobs` (@MOBS@: every damaging move of a fresh Saiyan on a cow, villager, iron golem, zombie and an own wolf).
+@NUM@- Cost: one check per hit on a player; no packet, entity or tick work.
+- Not tested: bosses, Tensura monsters with their own resistances, other mods' target dummies.

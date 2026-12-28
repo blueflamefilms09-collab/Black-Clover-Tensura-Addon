@@ -178,4 +178,22 @@ class SaiyanStage2RulesTest {
         assertEquals(0.5, SaiyanTraining.mastery01("barrage", 50), 1e-9);
         assertEquals(1.0, SaiyanTraining.mastery01("barrage", 5000), 1e-9);
     }
+
+    @Test
+    void aFormGivesBackWhatTheLimitCutAndStopsAtTheLimit() {
+        assertEquals(35f, SaiyanCombatRules.formInPvp(20f, 40f, 1.75, 100f, 0.4), 1e-3);      // cut at 40, armour left 20
+        assertEquals(40f, SaiyanCombatRules.formInPvp(20f, 40f, 3.5, 100f, 0.4), 1e-3);       // never past the limit
+        assertEquals(5f, SaiyanCombatRules.formInPvp(5f, 10f, 3.5, 100f, 0.4), 1e-3);         // not cut: the form was in it already
+        assertEquals(20f, SaiyanCombatRules.formInPvp(20f, 40f, 1.0, 100f, 0.4), 1e-3);       // base form
+        assertEquals(5f, SaiyanCombatRules.formInPvp(4f, 5f, 3.5, 100f, 0.4 / 8), 1e-3);      // a strike of a rush keeps its share
+    }
+
+    @Test
+    void aHeldKiWaveCanNotKillWithOnePress() {
+        for (long ticks = 1; ticks <= 100; ticks++) {
+            int beats = 0;
+            for (long at = 1; at < ticks; at++) if (SaiyanPhaseRules.waveBeat(at, 0)) beats++;
+            assertTrue(beats * SaiyanPhaseRules.waveShare(ticks) * 0.4 <= 0.521, ticks + " ticks");
+        }
+    }
 }

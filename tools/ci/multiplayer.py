@@ -5,6 +5,7 @@ Starts runClient and runServer once through Gradle only to copy their launch com
 folder under run/mp. The server is driven over RCON; a client acts on "MP|word|argument" messages and logs what its player sees (client/debug/MultiShots.java). Needs a display and about 12 GB of memory:
   xvfb-run -a -s "-screen 0 1280x720x24" python3 tools/ci/multiplayer.py          (wishes, evolving, tails)
   the same with the word "fight" at the end                                              (Saiyan against Saiyan)
+  the same with the word "mobs" at the end                                               (every move on calm, neutral and hostile creatures and a pet)
 TerraBlender (LIBRARIES.md, "Dev client note") must lie in run/client/mods and run/server/mods.
 Exit code 1 when a check fails. Pictures: run/mp/<name>/clientshot/.
 """
@@ -326,12 +327,12 @@ def fight(g):
 
     # every damaging move of every step, base form and best form, against a Saiyan of the same step
     for step, moves in MOVES.items():
+        base = {}
         for form in ("", FORMS[step]):
             for n in ("Ana", "Ben"):
                 become(g, n, step)
             if form:
-                g.cmd("saiyan unlock Ana " + form)
-                g.cmd("execute as Ana run saiyan form " + form)
+                check("is now " + form in g.cmd("saiyan transform Ana " + form), "%s: Ana is in %s" % (step, form))
                 time.sleep(1)
             for move in moves + ["hit"]:
                 lost = []
@@ -345,8 +346,13 @@ def fight(g):
                 check(bool(lost), what + " hurts the other Saiyan", "no damage in 6 tries")
                 check(not lost or max(lost) <= CAP + 0.01, what + " takes at most 40% in one hit", "%.0f%%" % (100 * max(lost or [0])))
                 check(sum(lost) <= CAP * 1.25, what + " is no kill with one press", "%.0f%%" % (100 * sum(lost)))
+                if form and lost and base.get(move):
+                    a, b = max(base[move]), max(lost)
+                    check(b >= min(1.25 * a, 0.36), what + " hits harder than in base", "%.1f%% in base, %.1f%% in the form" % (100 * a, 100 * b))
+                elif not form:
+                    base[move] = lost
             if form:
-                g.cmd("execute as Ana run saiyan form base")
+                g.cmd("saiyan transform Ana base")
 
     # team mates
     become(g, "Ana", "primal_king")
@@ -360,12 +366,15 @@ def fight(g):
     # the defensive moves
     become(g, "Ana", "ultra_ego_saiyan")
     become(g, "Ben", "ultra_ego_saiyan")
-    ready(g)
-    t = g.mark()
-    g.tell("Ben", "press", "saiyan_counter")
-    time.sleep(0.3)
-    g.tell("Ana", "hit", "Ben")
-    time.sleep(1.5)
+    for _ in range(5):                                  # either may dodge the other's blow: try again
+        ready(g)
+        t = g.mark()
+        g.tell("Ben", "press", "saiyan_counter")
+        time.sleep(0.3)
+        g.tell("Ana", "hit", "Ben")
+        time.sleep(1.5)
+        if hurts(g, "Ana", t["Ana"]):
+            break
     check(bool(hurts(g, "Ana", t["Ana"])), "Counter answers a player's blow", hurts(g, "Ben", t["Ben"]))
     become(g, "Ana", "elite_saiyan")
     become(g, "Ben", "half_saiyan")
@@ -437,7 +446,41 @@ def fight(g):
     print("MP server ticks: " + g.cmd("tick query").replace("\n", " "), flush=True)
 
 
+def mobs(g):
+    """Every damaging move of a fresh Saiyan (Ki never woken, the step's own aura) on a calm, a neutral and a hostile creature, and a pet."""
+    g.cmd("gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set midnight", "difficulty easy", "gamemode survival Ana", "clear Ana")
+    big = "{NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:[\"foe\"],Health:1000000f,attributes:[{id:\"minecraft:generic.max_health\",base:1000000d}]%s}"
+    owned = ",Tame:1b,Owner:[I;%s]" % re.search(r"\[I; ?([-\d, ]+)\]", g.cmd("data get entity Ana UUID"))[1].replace(" ", "")
+    g.cmd("tp Ana 150.5 -60 150.5 0 5")
+    time.sleep(6)                                           # the ground there loads
+
+    def left():
+        m = re.search(r"data: ([\d.E+]+)f", g.cmd("data get entity @e[tag=foe,limit=1] Health"))
+        return float(m[1]) if m else 0.0                    # gone = killed
+
+    for step, moves in MOVES.items():
+        g.cmd("saiyan race Ana off", "saiyan tree set Ana " + step)
+        time.sleep(1.5)
+        for move in moves:
+            for mob in ("cow", "villager", "iron_golem", "zombie", "wolf"):
+                g.cmd("tp @e[tag=foe] 150.5 -300 150.5", "kill @e[tag=foe]", "tp Ana 150.5 -60 150.5 0 5", "summon minecraft:%s 150.5 -60 153.5 %s" % (mob, big % (owned if mob == "wolf" else "")), "skilltest cooldowns Ana", "skilltest refill Ana", "tensura edit stat Ana aura current set max")
+                time.sleep(0.5)
+                before = left()
+                check(before > 0, "a %s stands there" % mob) if before <= 0 else None
+                g.tell("Ana", "press", move)
+                if move in HOLD:
+                    time.sleep(2.2)
+                    g.tell("Ana", "release", move)
+                time.sleep(1.3)
+                lost = before - left()
+                print("MP DATA %s, %s on %s: %.1f" % (step, move, mob, lost), flush=True)
+                check(lost == 0 if mob == "wolf" else lost > 0, "%s, %s %s a %s" % (step, move, "leaves alone" if mob == "wolf" else "hurts", "pet wolf" if mob == "wolf" else mob), "%.1f" % lost)
+
+
 def main():
+    global NAMES
+    if "mobs" in sys.argv:
+        NAMES = ("Ana",)
     shutil.rmtree(MP, ignore_errors=True)
     os.makedirs(MP)
     client_cmd, client_env = capture("runClient", ["-Pclientshot"], os.path.join(ROOT, "run", "client"))
@@ -448,7 +491,7 @@ def main():
     open(os.path.join(sdir, "eula.txt"), "w").write("eula=true\n")
     open(os.path.join(sdir, "server.properties"), "w").write(
         "online-mode=false\nenforce-secure-profile=false\nserver-ip=127.0.0.1\nenable-rcon=true\nrcon.port=%d\nrcon.password=%s\nbroadcast-rcon-to-ops=false\nspawn-protection=0\nview-distance=4\nsimulation-distance=4\n"
-        "max-tick-time=-1\nspawn-monsters=false\nspawn-animals=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nallow-flight=true\n" % (RCON_PORT, PASSWORD))
+        "max-tick-time=-1\nspawn-monsters=false\nspawn-animals=true\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nallow-flight=true\n" % (RCON_PORT, PASSWORD))
     log = open(os.path.join(sdir, "out.log"), "w")
     server = subprocess.Popen([server_cmd[0], "-Xmx3g"] + server_cmd[1:], cwd=sdir, env=server_env, stdin=subprocess.PIPE, stdout=log, stderr=log)
     clients = {}
@@ -469,7 +512,7 @@ def main():
                 raise SystemExit("%s did not join, see %s" % (n, clients[n].log))
             print("MP %s joined" % n, flush=True)
         time.sleep(8)
-        (fight if "fight" in sys.argv else play)(g)
+        (fight if "fight" in sys.argv else mobs if "mobs" in sys.argv else play)(g)
     finally:
         for c in clients.values():
             c.proc.kill()

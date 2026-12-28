@@ -65,4 +65,10 @@ public final class SaiyanCombatRules {
     public static double zenkaiGain(double bp, double fraction, int received, double decay) {
         return Math.max(0.0, bp) * SaiyanRules.clamp(fraction, 0.0, 1.0) / (1.0 + Math.max(0, received) * Math.max(0.0, decay));
     }
+
+    /** A hit on a player after armour: raised by the form only if the limit ({@code share} of the health) had cut it ({@code dealt} = what was sent), never past the limit, never lowered. */
+    public static float formInPvp(float now, float dealt, double factor, float maxHealth, double share) {
+        if (dealt < maxHealth * share * 0.99) return now;          // not cut: the form is in it already
+        return com.newuniverse.nusmp.power.PowerRules.dealt(now, factor, true, maxHealth, share);
+    }
 }
