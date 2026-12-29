@@ -805,3 +805,20 @@ lance_downpour STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MA
 steel_blade_storm STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTHFAM_BURST=hide +cast@9:24
 thousand_lances STEEL_FX1=cast:26 STEEL_FX3=hide EARTHFAM_CAST=cast:26 MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide
 ultimate_steel SEAL_CUBE=hide EARTH_CLAWS=hide WEAPON_CONSTRUCTS=hide STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-170:252
+@ iron book_iron
+iron_strike IRON_FX1=cast MAGIC_CIRCLE_EXPLOSION=frontburst:22
+iron_bullet IRON_FX1=cast IRON_FX3=burst:22
+iron_shrapnel IRON_FX1=cast
+iron_sword_rain IRON_FX2=zone IRON_FX1=cast IRON_FX3=burst:44
+iron_shackles IRON_FX1=cast IRON_FX2=zone
+iron_charge IRON_FX1=cast
+iron_fist IRON_FX3=frontburst
+iron_wall IRON_FX2=front:170 IRON_FX3=hide
+immovable_guardian_deity IRON_FX2=zone IRON_FX3=hide
+rust_field IRON_FX2=zone IRON_FX3=burst
+iron_god_of_war IRON_FX2=front IRON_FX3=burst
+iron_anvil IRON_FX2=zone IRON_FX1=cast IRON_FX3=burst:70
+iron_filings IRON_FX3=cast
+magnetic_pull IRON_FX2=zone*2.5
+iron_curtain IRON_FX2=hide +zone*1.8:160
+ultimate_iron IRON_FX2=hide IRON_FX3=hide +front~s:240
