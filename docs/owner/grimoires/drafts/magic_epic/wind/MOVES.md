@@ -282,3 +282,72 @@ the sword goes once round over his head and points at the foe; he holds it there
 | 4.6 | -0.08 / 0.16 | 0 / -28 | 8 | 4 / 10 | -44 / -6 | -32 / 34 | -354 / 10 | 0 | 0 | 0 | 0 |
 | 50 | -0.08 / 0.12 | 0 / -24 | 6 | 6 / 14 | -40 / 0 | -30 / 32 | -352 / 16 | 0 | 0 | 0 | 0 |
 | 60 | 0 / 0 | 0 / 0 | 0 | 20 / -70 | -20 / -76 | 4 / -4 | -320 / -50 | 0 | 0 | 0 | 0 |
+
+# Sixth round: the pages of everybody (no weapon)
+
+thiefs_wind_cloud: the ticks below are stretched so that the last row falls near the end of the drawing (12 ticks as sent today).
+
+## kamaitachi
+
+the open hand comes up from beside the knee, edge first, and stays up
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left |
+|---|---|---|---|---|---|---|
+| 0 | -0.06 / -0.04 | 0 / -26 | 10 | -18 / -64 | -24 / -50 | -16 / 20 |
+| 1 | -0.04 / 0.14 | 0 / -2 | 4 | 0 / -4 | -40 / -50 | -24 / 28 |
+| 1.8 | 0 / 0.2 | 0 / 18 | -7 | 8 / 66 | -58 / -50 | -28 / 30 |
+| 6 | 0 / 0.14 | 0 / 12 | -5 | 12 / 52 | -52 / -54 | -24 / 26 |
+| 14 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 |
+| 24 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 |
+
+## towering_tornado
+
+he reaches down, pulls it up out of the ground with both arms, then one hand turns it and keeps it there
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left |
+|---|---|---|---|---|---|---|
+| 0 | -0.12 / 0 | 0 / 0 | 24 | 30 / -58 | -30 / -58 | 12 / -14 |
+| 5 | 0 / 0 | 0 / 0 | -13 | 26 / 66 | -26 / 66 | 4 / -6 |
+| 9 | 0 / 0.08 | 0 / -18 | 4 | 2 / 24 | -58 / -44 | -16 / 20 |
+| 30 | 0 / 0.08 | 0 / -10 | 3 | 14 / 34 | -52 / -48 | -16 / 20 |
+| 55 | 0 / 0.08 | 0 / -20 | 4 | -6 / 26 | -56 / -44 | -16 / 20 |
+| 80 | 0 / 0.06 | 0 / -12 | 3 | 10 / 32 | -50 / -50 | -14 / 18 |
+| 94 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 |
+| 100 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 |
+
+## gust_lane
+
+both palms are thrust out, pressed apart as if he opened a door, then he lets them fall
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left |
+|---|---|---|---|---|---|---|
+| 0 | 0 / -0.1 | 0 / 0 | -6 | 50 / -24 | -50 / -24 | -12 / 16 |
+| 1.4 | -0.06 / 0.24 | 0 / 0 | 15 | 5 / 0 | -5 / 0 | -32 / 34 |
+| 5 | -0.06 / 0.2 | 0 / 0 | 11 | 34 / 2 | -34 / 2 | -30 / 32 |
+| 14 | -0.04 / 0.14 | 0 / 0 | 7 | 30 / -4 | -30 / -4 | -24 / 26 |
+| 23 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 |
+| 30 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 |
+
+## cutting_breeze
+
+a flick of the hand from the left side outward, light, he hardly moves
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left |
+|---|---|---|---|---|---|---|
+| 0 | 0 / 0 | 0 / -28 | 0 | -74 / -6 | -24 / -66 | -4 / 6 |
+| 1.2 | 0 / 0.06 | 0 / 20 | 2 | 58 / 6 | -30 / -62 | -12 / 14 |
+| 3 | 0 / 0.06 | 0 / 24 | 0 | 74 / 14 | -32 / -60 | -12 / 14 |
+| 11 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 |
+| 16 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 |
+
+## thiefs_wind_cloud
+
+sideways on the cloud like on a board, arms out, then it goes from under him and he steps down
+
+| tick | up, forward (blocks) | body, chest turn | lean | right arm | left arm | leg right, left |
+|---|---|---|---|---|---|---|
+| 0 | 0.42 / -0.1 | 62 / -24 | 14 | 64 / -8 | -96 / 14 | -34 / 38 |
+| 4 | 0.4 / 0.04 | 60 / -20 | 10 | 70 / 6 | -90 / 2 | -32 / 36 |
+| 10 | 0.24 / 0 | 40 / -10 | 4 | 50 / -30 | -60 / -30 | -20 / 24 |
+| 17 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 |
+| 20 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 |

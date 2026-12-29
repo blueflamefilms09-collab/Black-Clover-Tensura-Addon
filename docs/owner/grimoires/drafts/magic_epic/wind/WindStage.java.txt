@@ -5,10 +5,10 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 /** For the film only: the man who casts, in the pose the drawing asks for. */
 public class WindStage {
     private static final PaintFigure MAN = new PaintFigure("wind_man", MagicMesh.NAMES.length - 1), SYLPH = new PaintFigure("wind_sylph", MagicMesh.NAMES.length - 1);
-    public static float ride(String page, float t) { if (page.endsWith("_gale")) return 9; HqWind.pose(java.util.Arrays.asList(new HqWind().pages()).indexOf(page), t); return HqWind.ride(); }
+    public static float ride(String page, float t) { if (page.endsWith("_gale")) return 9; if (page.endsWith("wind_cloud")) return 12; HqWind.pose(java.util.Arrays.asList(new HqWind().pages()).indexOf(page), t); return HqWind.ride(); }
     public static float held(float t) { return HqWind.held(t); }
     /** The model sheet: 1 Zephyr, 2 Boreas; the whole form with the man in it, or the weapon alone. */
-    public static void sheet(MagicMesh m, int move, float t, float wings, boolean arms) { if (arms) { HqWind.see(false); HqWind.pose(move, t); HqWind.bend(t, wings); HqWind.figure(m, MAN, -9, 9, .1f); } HqWind.show(m, move, t, wings, arms); }
+    public static void sheet(MagicMesh m, int move, float t, float wings, boolean arms) { if (move < 0) { SYLPH.draw(m, 0, 0, 0, .0625f, (float) Math.PI / 2, 0, -99, 99, .1f, 0xFFFFFFFF); return; } if (arms) { HqWind.see(false); HqWind.pose(move, t); HqWind.bend(t, wings); HqWind.figure(m, MAN, -9, 9, .1f); } HqWind.show(m, move, t, wings, arms); }
     public static void man(MagicMesh m, String page, float t, boolean eyes) {
         int k = java.util.Arrays.asList(new HqWind().pages()).indexOf(page); HqWind.see(eyes); HqWind.pose(k, t);
         if (eyes) { HqWind.sleeve(m, MAN, true); HqWind.sleeve(m, MAN, false); } else { if (page.equals("sylphs_breath")) SYLPH.draw(m, -.10f, 1.68f + .05f * (float) Math.sin(t * .2f), -1.0f, .027f, (float) Math.PI / 2, 0, -99, 99, .1f, 0xFFFFFFFF); HqWind.bend(t, 1); HqWind.figure(m, MAN, -9, 9, .1f); }

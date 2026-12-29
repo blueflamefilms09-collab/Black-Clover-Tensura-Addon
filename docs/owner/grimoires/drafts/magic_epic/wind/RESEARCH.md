@@ -69,3 +69,6 @@ Known, taken over: the weapon and what it does. OUR OWN DESIGN: everything else.
 ## Fanzell, fifth round
 * Taken over from the canon (sources above): a former commander, a swordsman and teacher; wind wound round a blade that cuts near and far; Whirlwind binds the limbs and holds in the air; Mountain Retreat blows away; Gale is a plunge.
 * Ours: the plain ground-down sword with iron bar and square ends, the steel, chalk and ink colours, the shape of every cut, the shovel stroke with the flat of the blade, the four ropes. No spirit, no crown, no green.
+
+## Sixth round
+No new page was read. The three sickles in a row of kamaitachi come from the well-known folk tale of the sickle weasels; swallows (cutting_breeze), corridor walls (gust_lane) and the raft (thiefs_wind_cloud) are our own ideas on top of the texts in the book.

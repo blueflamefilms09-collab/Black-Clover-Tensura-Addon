@@ -38,3 +38,12 @@ Needs code:
 * ..._gale: 12 ticks, origin one block over the ground where he STOOD, end one block over where he stands now (as ElementBook.dash sends it). He himself is drawn at the END of the line.
 * ..._whirlwind: send it from the eye to the middle of the target, 60 ticks (bind time). Today bind() sends the place of the target instead when the shape "stands": for this page it needs the cast line. HqWind.held(t) guesses how high the target floats (levitation I for 30 ticks); better follow the real entity.
 * wintry_wind: the server's four bolts are drawn as entities too; hide their old look when this drawing plays.
+
+## Sixth round: two repairs, the first five pages of everybody
+* Pages appended at the end: kamaitachi 18, towering_tornado 19, gust_lane 20, cutting_breeze 21, thiefs_wind_cloud 22. No new model, no change to the sheet for the game.
+* Sylph's Breath: show the SMALL form (geo sylph_small, clip "cast") for this page, at -0.10 forward, 1.68 up, 1.0 left of the feet, scale .027 a unit (0.43 of its size). All six clips of the powered form keep the hair upright, so no pose of hers helps. Hair proposal for the powered form: sylph_hair.png, made by sylph_hair.py (rotations only, for the owner to decide; the mod's files are untouched).
+* kamaitachi: today a projectile of the Tensura kind (speed 2 a tick) without a drawing. Send one cast from the eye along the view, length = way to what the cross hits, size 1, 20 ticks, and hide the look of the projectile. The sickle flies 2 blocks a tick and leaves at tick 1.
+* towering_tornado: zone at the place the server sends, r = 3.5 * size, 100 ticks, as today. It leans up to about 1.2 r to the side at the top; the server's space (1.6 r wide, 2.8 r high) stays. The film moves the dummies itself; in the game the server lifts the foes.
+* gust_lane: cast, 24 ticks, size 1, origin one block over the feet, 10 blocks, as today; for everybody it must start at the player, not at SylphCasting.origin.
+* cutting_breeze: the drawing holds all three cuts (fan of 0.12, 1.8 blocks a tick): send it ONCE along the view, 14 ticks, size .6, length 20, not once per bolt; hide the bolts' look.
+* thiefs_wind_cloud: as the dash is sent today: from where he stood to where he stands, one block over the ground, 12 ticks, size 1. He is drawn at the END of the line.
