@@ -1607,6 +1607,22 @@ world_end_church ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone MAGIC_CIRCLE=hide
 wedge_anchor ICE_WEDGE_FX3=cast MAGIC_CIRCLE=hide
 wedge_spiral ICE_WEDGE_FX1=cast MAGIC_CIRCLE=hide
 wedge_cataclysm ICE_WEDGE_FX1=zone*3:16 ICE_WEDGE_FX3=zone MAGIC_CIRCLE=hide
+@ spike book_spike
+attribute_bolt SPIKE_FX1=cast SPIKE_FX3=burst*2
+attribute_cut SPIKE_FX1=cast
+attribute_field SPIKE_FX2=zone! MAGIC_CIRCLE=hide SPIKE_FX1=hide
+attribute_domain SPIKE_FX3=zone*3:36 SPIKE_FX1=hide
+attribute_guard SPIKE_FX3=zone SPIKE_FX1=hide
+spike_eruption SPIKE_FX1=front:36 SPIKE_FX3=burst*2 !prop
+spike_wall SPIKE_FX2=front!:170 SPIKE_FX3=hide SPIKE_FX1=hide !prop
+spike_urchin SPIKE_FX1=cast SPIKE_FX3=burst*.75:24
+spike_armor SPIKE_FX3=zone:400 SPIKE_FX1=hide
+spike_impaling_field SPIKE_FX2=zone!:100 SPIKE_FX3=burst*2 SPIKE_FX1=hide
+spike_jab SPIKE_FX1=cast
+spike_vault SPIKE_FX2=front!:22 SPIKE_FX1=hide
+spike_lance SPIKE_FX1=cast
+spike_snare SPIKE_FX2=zone! SPIKE_FX1=hide
+spike_garden SPIKE_FX2=zone! MAGIC_CIRCLE=hide SPIKE_FX1=hide
 @ curse_warding book_curse_warding
 curse_warding_strike CURSE_WARDING_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst*2
 hex_eater CURSE_WARDING_FX1=cast:18 CURSE_WARDING_FX3=burst*1.5
@@ -1625,19 +1641,3 @@ quickening_curse CURSE_WARDING_FX3=burst
 detonation_hex CURSE_WARDING_FX3=burst
 rune_field MAGIC_CIRCLE=hide CURSE_WARDING_FX2=zone!*3:105
 ultimate_cursewarding CURSE_WARDING_FX2=hide CURSE_WARDING_FX3=hide +front~s:282
-@ spike book_spike
-attribute_bolt SPIKE_FX1=cast SPIKE_FX3=burst*2
-attribute_cut SPIKE_FX1=cast
-attribute_field SPIKE_FX2=zone! MAGIC_CIRCLE=hide SPIKE_FX1=hide
-attribute_domain SPIKE_FX3=zone*3:36 SPIKE_FX1=hide
-attribute_guard SPIKE_FX3=zone SPIKE_FX1=hide
-spike_eruption SPIKE_FX1=front:36 SPIKE_FX3=burst*2 !prop
-spike_wall SPIKE_FX2=front!:170 SPIKE_FX3=hide SPIKE_FX1=hide !prop
-spike_urchin SPIKE_FX1=cast SPIKE_FX3=burst*.75:24
-spike_armor SPIKE_FX3=zone:400 SPIKE_FX1=hide
-spike_impaling_field SPIKE_FX2=zone!:100 SPIKE_FX3=burst*2 SPIKE_FX1=hide
-spike_jab SPIKE_FX1=cast
-spike_vault SPIKE_FX2=front!:22 SPIKE_FX1=hide
-spike_lance SPIKE_FX1=cast
-spike_snare SPIKE_FX2=zone! SPIKE_FX1=hide
-spike_garden SPIKE_FX2=zone! MAGIC_CIRCLE=hide SPIKE_FX1=hide
