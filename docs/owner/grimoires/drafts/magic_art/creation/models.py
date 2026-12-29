@@ -182,3 +182,14 @@ r = one('creation_pauldron'); c(r, 0, 0, 0, 6, 4.6, 7.4, 'crystal'); c(r, .6, 4,
 r = one('creation_greave'); c(r, 0, 0, 0, 5, 9, 5.6, 'crystal'); c(r, 0, 6, 2.8, 3, 4, 1.4, 'crystal2'); c(r, 0, 0, 0, 5.6, 1.6, 6.2, 'gold')
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+
+import numpy as np
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from sheet import Sheet, metal
+def silk(u, e, R):
+    q = e + .10 * np.sin(u * 5 + 1) + .04 * np.sin(u * 11); o = np.zeros(e.shape + (3,)); o[:] = R[2]
+    for lo, k in ((-.6, 3), (.05, 4), (.62, 5)): o[q > lo] = R[k]
+    o[np.abs(q + .2) < .07] = R[1]; o[np.abs(q - .42) < .05] = R[5]; o[np.abs(u) > .88] = R[1]; return o
+s = Sheet(sys.argv[1] + '/magic_kit_draft.png')
+s.env(0, silk, '4E6A86 7E9AB4 B4C8DA D8E6F0 F0F8FC FFFFFF'); s.env(1, metal, '0E3A3C 17665E 2AB498 6CE0C0 C8FFF0 FFFFFF'); s.env(2, metal, '3A2206 7A4A0C C08618 F0BE3C FFE68A FFFFF0'); s.env(3, silk, '12322E 1C5A52 2AB498 6CE0C0 B8FCE0 FFFFFF')
+own = np.full((32, 32, 4), 255.); H = lambda h: np.array([int(h[i:i+2], 16) for i in (0, 2, 4)], float); own[..., :3] = H('17A09A'); own[2:30, 2:30, :3] = H('9CF0D0'); own[4:28, 4:28, :3] = H('F0ECE4'); own[4:8, 4:28, :3] = H('FFFFFF')
+s.tiles(own); s.smear('17665E 2AB498 9CF0D0 E8FFF8 FFFFFF'); s.save()

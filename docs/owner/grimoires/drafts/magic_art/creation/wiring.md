@@ -1,25 +1,22 @@
-# Creation Magic: wiring
+# Creation Magic: wiring (nothing here is done; no damage, timing or text was changed)
+Class HqCreation. Figures creation_* (the models of the draft, models.py), one sheet, tex/magic_kit_draft.png (nearest, whole; new painted slots: mana silk, mana metal, gold, own tile). rows.txt is ready to use.
+painted_menagerie is not drawn here: it is Rill's painting and the finished Painting set (painterown) has its row.
 
-Code: CreationSpells.java (16 pages; own `Made` loader, because a made thing is cut at the height it has been filled to and draws its own edges as a plan). Rows: rows.txt.
-Figures: assets/anime_multiverse/paint_figures/creation_*.txt, built by models.py (bash build.sh), modelled in Blender through spell_lib.
-Sheet: tex/magic_kit_draft.png (first 248 of 512 rows); has to be merged with the other folders' sheets, the figure UVs point into it.
-Test: test/RowsCheck.java, 16 rows, 0 bad (largest: cage 2147 faces at size 6; 1865 at its own size).
+| page | rows.txt | what the server could do better |
+|---|---|---|
+| created_blade, climbing_coelacanth, created_spear, created_steed, created_chains | one cast | the drawing does not follow a foe that moves or dies; Tensura's aura slash still draws beside the blade |
+| created_wall | cast | the real blocks stay 160 ticks, the drawing 44 |
+| arsenal, created_shield, created_cage, created_repairs | zone | |
+| created_crystal_armor | front, 50 ticks | the buff lasts 200 ticks: a worn layer is needed for the plates to stay on |
+| wind_hawk, created_arrows | cast + burst | a bolt number and its target would let each hawk and arrow go its own way |
+| created_hammer, created_colossus | front | |
+| ultimate_creation | one zone, 220 ticks | still from 100, the armoury rains at 130 (drawn only) |
 
-## Needs code
-- created_crystal_armor: the buff lasts 200 ticks, the drawing 50; a worn layer is needed for the plates to stay on the body and follow it.
-- created_blade: the Tensura aura slash entity is still drawn beside the crescent; hide its renderer for this page.
-- wind_hawk, created_arrows: only the first bolt's effect is drawn, so all hawks / arrows go to its target; a bolt number (and each bolt's target) would let each go its own way.
-- painted_menagerie: the leaping wolves are drawn at 0 / 120 / 240 degrees at radius 1.5 (where the server spawns them, if the zone is not turned); the real wolves are not painted.
-- created_chains: the drawing stays where it was sent if the bound foe moves or dies.
-- created_wall: the real quartz blocks stay 160 ticks, the drawing 44; unmaking cubes when the blocks go would need an effect from the block removal.
-- created_cage: MAGIC_CIRCLE=hide may hide the cast circle too.
+## Cost at most
+Under 2300 faces for every drawing (checked). No memory taken while drawing, no new entities.
 
 ## Sources
-- English Black Clover wiki, search summaries only (File:Climbing_Coelacanth page: general Creation Magic text, crystal armour, hawk of wind streams). No page text for the coelacanth spell; a Japanese search found nothing on it.
-- docs/magic/pages15_batch2.md, page descriptions and the book code. The other 13 pages are the mod's own, looks are original.
+The draft's notes (English Black Clover wiki, search summaries only) and docs/magic/pages15_batch2.md. Most pages are the mod's own; the white-silver and teal colours are our choice.
 
-## Not happy with
-- Straight behind, at 10 blocks and more, hawks, arrows and chains get small or go behind the caster once they are away.
-- The hawk is pale and reads as stacked blocks from the side.
-- The colossus stands close round the caster: the middle of the view is free, the sides are full for two seconds.
-- Not seen in the game: movement, first person, blocks under the wall, following effects.
+## Not seen
+Nothing was seen in the real game: only stills in the film tool (first person, from behind, from the front). Repo tests not run.
