@@ -1241,3 +1241,20 @@ degenerate_kings_smoke_prison SMOKE_FX2=zone*1.6
 billowing_wall SMOKE_FX2=zone*1.5 MAGIC_CIRCLE=hide
 smoke_garden_of_usurpation SMOKE_FX2=zone*1.5 MAGIC_CIRCLE=hide
 ultimate_smoke SMOKE_FX2=hide SMOKE_FX3=hide +front~s:232
+@ snow book_snow
+attribute_bolt SNOW_FX1=cast SNOW_FX3=burst
+attribute_cut SNOW_FX1=cast
+attribute_field SNOW_FX2=zone*1.5
+attribute_domain SNOW_FX3=zone*3:34
+attribute_guard SNOW_FX3=burst:180
+snow_drift SNOW_FX1=cast:24
+frost_crystal +zone@20*4.5:200
+whiteout SNOW_FX2=zone*1.5:50 SNOW_FX3=hide
+miniature_snow_garden SNOW_FX2=zone*1.5 MAGIC_CIRCLE=hide
+snow_barrier SNOW_FX2=zone*1.5 MAGIC_CIRCLE=hide
+snow_binding SNOW_FX3=zone:60
+snow_powder_burst SNOW_FX3=zone*3
+snowball_barrage SNOW_FX1=cast SNOW_FX3=burst
+frostbite_wind SNOW_FX1=cast:22
+snow_avalanche SNOW_FX3=front*3:44
+ultimate_snow SNOW_FX2=hide SNOW_FX3=hide +front~s:262
