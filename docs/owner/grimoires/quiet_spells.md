@@ -12,7 +12,7 @@ How it was made: all 1,801 spell texts and the code behind them were searched fo
 | `book_sealing.seal_ward_mark` | Breaks a seal on you at once | A sealed grimoire cannot cast anything, so also not this page. The shield part works | **Counter spell:** the mark is set before, waits 60 s, and eats the next seal |
 | `book_sealing.inverse_release` | Frees you and allies from a sealed grimoire | Works for allies, never for yourself | Let this one page be cast while sealed |
 | `book_key.unlock` | The same | The same | The same |
-| `book_modification.modification_regeneration` | Undoes a broken seal on you | Never possible while sealed. The healing works | Take the promise out of the text |
+| `book_modification.modification_regeneration` | Undoes a broken seal on you | Never possible while sealed. The healing works | Done: the promise is out of the text |
 | Every spell with **Magic Jamming** (for example `book_sealing.sealing_needles`, `book_slash.adaptive_edge`, `book_butoh.butoh_crescendo`) | Stops the target's magic | It only stops Tensura's own spells that need a chant. It does **not** stop a grimoire. Damage and slowness in these spells do work | Decide what it should do to a grimoire: see question 1 |
 | `book_dice.lucky_seven` | Speed and luck | The luck only changes loot, not your dice | **Effect:** the next dice roll counts at least 7 |
 
