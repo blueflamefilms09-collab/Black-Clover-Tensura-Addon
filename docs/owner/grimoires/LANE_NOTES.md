@@ -1154,3 +1154,9 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - `previews/salamander_big.jpg`, `salamander_small.jpg`, `salamander_moves.mp4`; sources and finished game files in `drafts/salamander/` (`all.sh` rebuilds, `out/` = files for the mod). Cubes placed and shadows baked by a script running in Blender, on the parts of Veldanava's dragon; not modelled by hand.
 - Faces near, with fire: big 638 -> 980, small 502 -> 693. Files smaller than today's.
 - To wire: face counts in FireCastLod and its tests, FRAME_QUADS with several dragons, the mouth point (new mouth 0.6 block higher idle, 0.5 lower mid-breath), call `look_round`, swap the five mood plates, setting for the old look. The Great Spirit entity (`spirit_salamander*`) keeps its old look for now.
+
+## Yami's Black Blade Shadow Strike redone, Curse with bandages (29 Dec; drawings, wait for the owner's yes)
+- `previews/epic_yami_shadow_strike.mp4`, draft `drafts/magic_epic/yami2/` (2,227 faces): sinks into the shadow, rises behind the foes, draws and cuts, the picture blinks in two colours and splits, the wound closes with the click of the sheath. Only the name is known from the story.
+- `previews/epic_curse_bandages.mp4`, draft `drafts/magic_epic/curse2/` (2,226 faces): bandages with black and red runes, marked hand, no cape.
+- To wire: the server turns the player round at about tick 6 of the dash; darkening, blink, split and the closing ground as screen effects, each with a client off switch; foes are not really cut in the game.
+- Which Yami pages cut space: Dimension Slash (as approved), Equinox (full), Shadow Strike (.6), Iai (.5). Black Hole and Black Moon only bend the picture. No proof in the story for the armour of Dark Cloak and the mantle of Gloom Cloak (for the owner).
