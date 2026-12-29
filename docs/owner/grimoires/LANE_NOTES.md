@@ -1307,3 +1307,12 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - KNOWN: Closing Gate hurts at tick 0, the cube shuts at tick 10, and it runs its whole line through walls; Sealing Stamp's cube stays 40 ticks on a boss whose seal lasts 20; in first person the sealed player does not see the cracks on their own body; in Inverse Release the caster counts as one of the three friends shown.
 - ADMIN: `/anime_multiverse grimoire show <player> sealing <page>` with the switch on; `/multiverse ultimatetest ultimate_sealing 210`; `/sealcolor`. Pictures: `[shot-trio] [trio:cast:sealing|back:sealing]`. Tests `MagicArtsTest`, `SealCracksTest`, self-test `magic.ultimate.art`. Not seen in a game; `SealCracks` was not compiled against Minecraft here.
 - VORTEX (owner, 2026-12-29: don't touch): no line, no file and no number of it was changed; shared drawing code changed only for pages that have a line in `spell_arts.txt`.
+
+## The colour switch (owner: great cuts turn the screen to other colours for about a second and back)
+- NEW, shared: `ScreenColours` (the rules, tested without the game), `ColourSwitch` (draws it), shader `colour_switch`, `MagicArt.colours(spell, dur)`. No drawing asks for it yet; the slashes, Yami, Dimension Slash and Anti-Magic get their line when they are installed.
+- RULES: fast in (2 ticks), soft out, at most 22 ticks, once in 3 seconds for a player, never two at once, within 24 blocks of the caster or the foe. While it plays, and for a drawing that has it, `MagicScreen`'s short dim stays away, so the light changes only once.
+- OFF: `newLooks.colourSwitch` (default on, looks only) and the game's own "Hide Lightning Flashes". If the shader cannot be built or a draw fails once, the screen keeps its colours.
+- COST: only while it plays: one copy of the picture and one face a frame, about 8 MB of graphics memory at 1080p, given back at the end. No packet, no server work.
+- ADMIN / TEST: `/anime_multiverse colourswitch` (own screen only). `MagicArtsTest.theScreenTurnsOnceAndBack`.
+- The hand and the menus keep their colours. With a shader pack (Iris) it has not been looked at.
+- SEEDS: with a magic's new look off, an effect gets back what its seed said (roots, dice, words) and the older shape of Sand, Mist, Magma, Explosion, Storm, Steel and Sword (`SpellArts.plain`).

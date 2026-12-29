@@ -24,7 +24,7 @@ import java.util.function.Consumer;
 public final class NUShaders {
     private NUShaders() {}
 
-    private static ShaderInstance demonVoid, zagredAura, dimensionSlash, spatialPortal, gachaInk;
+    private static ShaderInstance demonVoid, zagredAura, dimensionSlash, spatialPortal, gachaInk, colourSwitch;
 
     public static ShaderInstance demonVoid() { return demonVoid; }
     public static ShaderInstance zagredAura() { return zagredAura; }
@@ -35,12 +35,16 @@ public final class NUShaders {
     /** 7.46.0: the Gacha menu's glass and light: colour times alpha, nothing cut away (null = the vanilla shader is used). */
     public static ShaderInstance gachaInk() { return gachaInk; }
 
+    /** The screen in two colours, {@link com.newuniverse.nusmp.vfx.client.flow.ColourSwitch} (null = it does not play). */
+    public static ShaderInstance colourSwitch() { return colourSwitch; }
+
     public static void register(RegisterShadersEvent e) {
         load(e, "rendertype_demon_void", DefaultVertexFormat.POSITION, s -> demonVoid = s);
         load(e, "rendertype_zagred_aura", DefaultVertexFormat.NEW_ENTITY, s -> zagredAura = s);
         load(e, "rendertype_dimension_slash", DefaultVertexFormat.POSITION_TEX_COLOR, s -> dimensionSlash = s);
         load(e, "spatial_portal", DefaultVertexFormat.POSITION_TEX_COLOR, s -> spatialPortal = s);
         load(e, "gacha_ink", DefaultVertexFormat.POSITION_TEX_COLOR, s -> gachaInk = s);
+        load(e, "colour_switch", DefaultVertexFormat.POSITION_TEX, s -> colourSwitch = s);
         com.newuniverse.nusmp.vfx.client.portal.PortalClient.install();                                  // 1.43.0: sounds, Rukh and the shader draw for the 3D gate
         com.newuniverse.nusmp.vfx.client.layer.DarkSlashShaderPass.drawer = NURenderTypes::drawDimensionSlash;      // the Dark Slash layer draws its tear through it
     }

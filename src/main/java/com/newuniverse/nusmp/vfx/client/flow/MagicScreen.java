@@ -23,13 +23,17 @@ public final class MagicScreen {
     public static void set(boolean value) { on = value; }
 
     public static void tick(VfxInstance inst) {
-        if (!on || SpellArts.row(inst.payload.seed()) == null) return;
-        float blow = MagicArts.blow(SpellLooks.look(inst.payload.seed()) - SpellLooks.COUNT, inst.duration);
+        if (SpellArts.row(inst.payload.seed()) == null) return;
+        int row = SpellLooks.look(inst.payload.seed()) - SpellLooks.COUNT;
+        ScreenColours two = ColourSwitch.on() ? MagicArts.colours(row, inst.duration) : null;
+        if (two != null && inst.age() == Math.max(1, Math.round(two.at()))) ColourSwitch.start(two, inst.payload.from(), inst.payload.to());
+        float blow = on ? MagicArts.blow(row, inst.duration) : -1;
         if (blow < 0) return;
         var mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return;
         int hit = Math.max(1, Math.round(blow));
         if (inst.age() == hit) VfxShake.add(inst.payload.to(), 0.6f, TICKS);
+        if (two != null || ColourSwitch.playing()) return;                                // one change of the light at a time: no flicker
         long now = mc.level.getGameTime();
         if (inst.age() != Math.max(1, hit - TICKS / 2) || now >= since && now - since < PAUSE) return;
         float k = 1 - (float) mc.player.position().distanceTo(inst.payload.to()) / REACH;

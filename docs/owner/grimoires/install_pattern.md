@@ -7,13 +7,14 @@ Ice was the first, Wind the second. Both are built in and **switched off**: ever
 |---|---|---|
 | `newLooks.ice` | false | Ice in its new look. Works with the next spell, no restart. Every art in the table gets its own line by itself |
 | `newLooks.screenEffects` | true | With a new look: the screen darkens by at most a quarter for 8 ticks before the blow and shakes a little. Never brighter, at most once a second, only within 24 blocks |
+| `newLooks.colourSwitch` | true | The world in two colours for about a second and back when a great cut lands: at most 22 ticks, once in 3 seconds, within 24 blocks of the caster or the foe. The game's own "Hide Lightning Flashes" turns it off too |
 
 `visual.flowingMagic` off still brings back the oldest looks of everything. Damage, cost, range and timing on the server are the same with either look. To make a new look the standard later: change the default in `NewLooks` (one word for each magic).
 
 ## Steps for the next magic
 1. A folder with the approved class (`*.java` or `*.java.txt`, `extends MagicArt`), its picture (`magic_kit_draft.png` = solid things, `magic_own_draft.png` = drawings of light; one sheet each) and `rows.txt`.
 2. `python3 -I tools/magic_art/take.py <repo> <folder> <art>=book_<book>`. It copies the class as `<Art>Spells`, the picture as `magic_kit_<art>.png`, and adds the lines to `MagicMesh.NAMES`, `MagicArts.ALL` and `spell_arts.txt`. After that the class in the mod is the one to edit; taking the folder again overwrites it.
-3. In the class: nothing is made anew while drawing (no `new`, no `{...}` lists inside a drawing; keep them as fields), and `blow(spell, dur)` gives the tick of the hit, -1 = no screen effect.
+3. In the class: nothing is made anew while drawing (no `new`, no `{...}` lists inside a drawing; keep them as fields), and `blow(spell, dur)` gives the tick of the hit, -1 = no screen effect. Only for the great cuts the owner named (slashes, Yami, Dimension Slash, Anti-Magic): `colours(spell, dur)` returns `new ScreenColours(startTick, ticks, darkTone, lightTone)` and the world turns to these two colours for about a second (`ColourSwitch`); the short dim is left out then. To look at the effect alone: `/anime_multiverse colourswitch`.
 4. Run `MagicArtsTest`. It checks every line of the table by itself: the page exists, under 2300 faces, no memory taken per frame.
 5. Pictures from the game: commit token `[shot-trio] [trio:new_|was_]`. Every page of the table is cast for real: `new_cast` from the eyes, `new_back` from behind, `was_back` the old look beside it.
 
@@ -53,4 +54,4 @@ A drawing of an Ultimate is sent in blocks (its radius, up to 24). A `burst` sta
 ## Known, still to do
 - **Hits can come before the picture.** Lines and rings hurt at tick 0, the picture strikes at tick 2 to 10. A bolt may reach a near foe before the drawn one does. Changing that means changing the timing of the spell: a question for the owner.
 - `follower_magic.fsh`, line 20 (`if (d <= 0.0) discard;`) should be `d <= 0.004`: rounding leaves thin specks of pieces that are already gone. It is the shader of all magic, so it is not changed here.
-- Magics whose shared look carries a number in the seed of its effects (Sand, Mist, Magma, Explosion, Storm, Steel, Sword, and the mixed signature spells) lose it when their page gets a line and the player keeps the old look. Check these before giving them a line. Ice and Wind have none.
+- An effect of a mixed signature spell (MIX_*) or one whose seed is the number of a body (black cat, Black Thunder) loses that mark in the tag: do not name these in a line. Everything else keeps its low 16 bits, and Sand, Mist, Magma, Explosion, Storm, Steel and Sword get their older shape back (`SpellArts.plain`).

@@ -27,6 +27,9 @@ final class MagicArts {
     /** The tick of the spell's blow ({@link MagicArt#blow}), or -1. */
     static float blow(int row, float dur) { ready(row); return SPELL[row] < 0 ? -1 : ART[row].blow(SPELL[row], dur); }
 
+    /** {@link MagicArt#colours} of a row. */
+    static ScreenColours colours(int row, float dur) { ready(row); return SPELL[row] < 0 ? null : ART[row].colours(SPELL[row], dur); }
+
     /** {@link MagicArt#lift} of a row. */
     static float lift(int row) { ready(row); return SPELL[row] < 0 ? 1 : ART[row].lift(SPELL[row]); }
 
