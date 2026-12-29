@@ -13,14 +13,14 @@ final class SnowSpells extends MagicArt {
     @Override String[] pages() { return PAGES; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -1.5f; if (len < 0.6f) { flurry(m, HX, HY, HZ, 0.35f, t, dur, 10, 3); return true; }
-        switch (spell) { case BOLT -> bullet(m, t, dur, len, 0.040f); case BARRAGE -> bullet(m, t, dur, len, 0.028f); case CUT -> crescent(m, t, dur, len); case DRIFT -> { drift(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); } case WIND -> wind(m, t, dur, len); default -> { return false; } } return true;
+        switch (spell) { case BOLT -> bullet(m, t, dur, len, 0.040f); case BARRAGE -> bullet(m, t, dur, len, 0.028f); case CUT -> crescent(m, t, dur, len); case DRIFT -> { G = -0.98f; drift(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); } case WIND -> wind(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0.02f; if (r < 2 && (spell == BLIZZARD || spell == WHITEOUT || spell == GARDEN || spell == BARRIER)) { flurry(m, 0, G + 0.5f, 0, 0.8f, t, Math.min(dur, 22), 12, 5); return true; }      // the small circle of the cast
         switch (spell) { case BLIZZARD -> blizzard(m, t, dur, r); case GOLEM -> golem(m, t, dur); case CRYSTAL -> crystal(m, t, dur); case WHITEOUT -> whiteout(m, t, dur, r); case GARDEN -> garden(m, t, dur, r); case BARRIER -> barrier(m, t, dur, r); case BINDING -> binding(m, t, dur); case POWDER -> powderBurst(m, t, dur); case AVALANCHE -> avalanche(m, t, dur, r); case ULTIMATE -> requiem(m, t, dur); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
-        G = -0.97f; switch (spell) { case BOLT -> splat(m, t, dur, 1.5f); case BARRAGE -> splat(m, t, dur, 1.0f); case ARMOUR -> armour(m, t, dur); default -> { return false; } } return true;
+        G = -0.97f; switch (spell) { case BOLT -> splat(m, t, dur, 1.5f); case BARRAGE -> splat(m, t, dur, 1.0f); case ARMOUR -> { armour(m, t, dur); OwnEye.calm(m, t, dur); } default -> { return false; } } return true;
     }
     @Override float blow(int spell, float dur) { return switch (spell) { case AVALANCHE -> 12; case ULTIMATE -> dur > 200 ? 170 : -1; default -> -1; }; }
     static final int WHITE = 0xFFFFFFFF, DUST = 0xFF8E7F70, MUD = 0xFF5A4238, SOIL = 0xFF6B4A32, TURF = 0xFF5C8A3A;
@@ -172,10 +172,10 @@ final class SnowSpells extends MagicArt {
     }
     /** A frosted layer: packed snow hugs the shoulders and waist, clumps circle the legs, flakes settle. */
     private static void armour(MagicMesh m, float t, float dur) {
-        float in = ease(t / 8), left = 1 - smooth((t - dur + 14) / 14), on = in * left;
-        for (int i = 0; i < 9; i++) { float a = i * TAU / 9 + t * 0.06f, d = 0.72f + 1.4f * (1 - in); lump(m, cos(a) * d, G + 0.16f + 0.05f * sin(t * 0.12f + i), sin(a) * d, (0.13f + 0.05f * (i % 2)) * on, a, 0.1f); }
-        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 - t * 0.09f, d = 0.62f + 1.5f * (1 - in), y = -0.25f + 0.1f * sin(t * 0.1f + i * 2); float x = cos(a) * d, z = sin(a) * d; ball(m, x, y, z, 0.11f * on * clear(m, x, y, z, 0.8f), a); spike(m, x, y - 0.14f, z, x * 1.15f, y + 0.3f, z * 1.15f, 0.045f * on * clear(m, x, y, z, 0.8f)); }
-        for (int i = 0, k = m.some(22, 12); i < k; i++) { float q = frac(t * 0.022f + rnd(i, 2)), a = TAU * rnd(i, 3) + t * 0.05f, d = 0.55f + 0.5f * rnd(i, 4); flake(m, cos(a) * d, G + 2.3f * (1 - q), sin(a) * d, 0.055f * on, t * 0.2f + i); }
+        float in = ease(t / 8), left = 1 - smooth((t - dur + 14) / 14), on = in * left; boolean me = own(m, 0, 0); float far = me ? 1.75f : 0;      // its wearer sees it turn at the lower edge of the view
+        for (int i = 0; i < 9; i++) { float a = i * TAU / 9 + t * 0.06f, d = far + 0.72f + 1.4f * (1 - in); lump(m, cos(a) * d, G + (me ? 0.62f : 0.16f) + 0.05f * sin(t * 0.12f + i), sin(a) * d, (0.13f + 0.05f * (i % 2)) * on, a, 0.1f); }
+        for (int i = 0; i < 5; i++) { float a = i * TAU / 5 - t * 0.09f, d = far + 0.62f + 1.5f * (1 - in), y = -0.25f + 0.1f * sin(t * 0.1f + i * 2); float x = cos(a) * d, z = sin(a) * d; ball(m, x, y, z, 0.11f * on * clear(m, x, y, z, 0.8f), a); spike(m, x, y - 0.14f, z, x * 1.15f, y + 0.3f, z * 1.15f, 0.045f * on * clear(m, x, y, z, 0.8f)); }
+        for (int i = 0, k = m.some(22, 12); i < k; i++) { float q = frac(t * 0.022f + rnd(i, 2)), a = TAU * rnd(i, 3) + t * 0.05f, d = far + 0.55f + 0.5f * rnd(i, 4); flake(m, cos(a) * d, G + 2.3f * (1 - q), sin(a) * d, 0.055f * on, t * 0.2f + i); }
         patch(m, 0, 0, 1.3f * in, 3, left);
         if (t < 16) powder(m, 0, 0, 1.6f, t, 16, 12, 0.45f, 8);
     }

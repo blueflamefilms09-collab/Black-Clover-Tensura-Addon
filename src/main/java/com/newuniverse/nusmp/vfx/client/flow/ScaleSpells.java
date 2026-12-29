@@ -18,7 +18,7 @@ final class ScaleSpells extends MagicArt {
     @Override boolean turns(int spell) { return spell == GUARD || spell == MAIL; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -1.5f; if (len < 0.6f) { small(m, HX, HY, HZ, t, dur); return true; }
-        switch (spell) { case BOLT -> bolt(m, t, dur, len); case CUT -> cut(m, t, dur, len); case VOLLEY -> volley(m, t, dur, len); case DART -> dart(m, t, dur, len); case SLIDE -> { slide(m, t, dur); OwnEye.ahead(m, 0, len, 1.6f); } case TAIL -> tail(m, t, dur, len); default -> { return false; } } return true;
+        switch (spell) { case BOLT -> bolt(m, t, dur, len); case CUT -> cut(m, t, dur, len); case VOLLEY -> volley(m, t, dur, len); case DART -> dart(m, t, dur, len); case SLIDE -> { G = -0.98f; slide(m, t, dur); OwnEye.ahead(m, 0, len, 1.6f); } case TAIL -> tail(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0.02f;
