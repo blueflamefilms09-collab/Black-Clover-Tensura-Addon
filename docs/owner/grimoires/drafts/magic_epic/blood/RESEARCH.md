@@ -24,4 +24,4 @@
 | basic, nothing found | blood_bullet, crimson_rain, blood_pact, blood_whip, hemorrhage, blood_surge, blood_frenzy, sanguine_eruption, ultimate_blood |
 
 ## Kept / changed on purpose
-Kept: upper body only, joined to the user, raking claws, the thrown crescent, several foes held at once, the cocoon that heals, the great scythe swung by hand. Changed: no crosses and nobody hangs: leaning thorny frames, the foe stands and is held by the wrists; nothing ever leaves a body.
+Kept: upper body only, joined to the user, raking claws, the thrown crescent, several foes held at once, the cocoon that heals, the great scythe swung by hand. Herd of Red Beasts: whole bodies on legs, several, as described; ours are four-legged, low, three kinds. Puppet Bloodflow: only that it steers people is described; the threads from the fingers and the cuffs are ours. All other new pages: nothing found that describes a look, so they are ours. Changed: no crosses and nobody hangs: leaning thorny frames, the foe stands and is held by the wrists; nothing ever leaves a body.
