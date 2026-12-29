@@ -153,3 +153,12 @@ for j, row in enumerate(LEAFBIT):
     for i, ch in enumerate(row):
         if ch != '.': im[448 + j * 4:452 + j * 4, 320 + i * 4:324 + i * 4] = (*R['leaf'][{'A': 2, 'B': 3, 'C': 4, 'S': 5}[ch]].astype(int), 255)
 Image.fromarray(im).save(out, optimize=True)
+
+# a torn-earth scar (384,448, 64) and the plain white spot (448,448)
+im = np.array(Image.open(out)); g = seed('scar'); y, x = np.mgrid[0:64, 0:64]; a = np.arctan2(y - 31.5, x - 31.5); d = np.hypot(x - 31.5, y - 31.5)
+edge = 22 + 5 * np.sin(a * 5 + 1) + 3 * np.sin(a * 11) + (noise(g, 64, 64, 5) - .5) * 12
+for k in range(9):
+    b = k * .698 + .2 * math.sin(k * 3); edge = edge + 10 * np.exp(-((np.angle(np.exp(1j * (a - b)))) / .07) ** 2)
+soil = ramp('140C06 251708 38240F 4E341A 65462A'); im[448:, 384:448, :3] = soil[(np.clip(.45 + (g.random((64, 64)) - .5) * .7 - .35 * (d < 9), 0, .999) * len(soil)).astype(int)]
+im[448:, 384:448, 3] = np.where(d < edge, 255, 0); im[448:464, 448:464] = 255
+Image.fromarray(im).save(out, optimize=True)

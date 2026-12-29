@@ -1,23 +1,20 @@
-# Tree Magic wiring (book_tree; class TreeSpells)
+# Tree Magic drawings, wiring
 
-Rows: `rows.txt`. Sheet lines used to film: `tree.sheet`.
+Class: `HqTree.java` (package vfx.client.flow, all 16 pages of book_tree, the Ultimate included). Rows: `rows.txt`.
+It replaces the earlier 15-page `TreeSpells.java` hand-over.
 
-## Figures and pictures
-- `assets/anime_multiverse/paint_figures/tree_{shaft,splinter,chip,acorn,cap,seed,lance,sprout,plate,fist,branch}.txt` (built in Blender by `models.py`; `splinter` is built but not drawn).
-- `tex/magic_kit_draft.png`: their atlas, plus flat swatches in the bottom 64 rows (bark, pale wood, leaves, sap, growth rings, one leaf) for the blocks drawn in Java. Keep the swatches when renaming the picture.
+Figures (made in Blender from `models.py`): `assets/anime_multiverse/paint_figures/`. Picture: `tex/magic_kit_draft.png`
+(figure atlas plus bark, wood, leaf, amber and growth-ring swatches used by the blocks drawn in Java).
 
-## Needs code
-- Root Lance: each lance prop sends its own TREE_FX3 burst from its tick, outside the cast, so it keeps the old look.
-- Heartwood Guardian: the treant model, its slam and its end burst are other systems (props) and keep the old look.
-- Sap Trap: the sap stays where the target stood; following the target needs the effect to carry its entity.
-- Bark Armor: the drawing ends by time, not when the empower is used up.
+Needs code (nothing done, looks only):
+- attribute_cut: each lance prop sends its own untagged TREE_FX3 burst, so it keeps the shared look.
+- heartwood_guardian: the treant, its slam and its end burst are other systems.
+- sap_trap: the hold stays where the target stood.
+- attribute_guard: the bark ends by time, not when the empower is used up.
 
-## Sources
-- `.github/wiki/world_tree_magic.txt` (only mentions a similar "Tree Magic" used by an Eye of the Midnight Sun member), `docs/magic/pages15_batch7.md` (the five new pages are marked original), `docs/attributes/tree_rebuild.md`, `book/TreeArts.java`, `book/pages15/Batch7.java`, the page descriptions in en_us.json.
-- The English fandom Tree_Magic page answered 402; no English or Japanese spell list was found by search. All 15 looks are designed from the name and what the server does.
+Sources: `.github/wiki/world_tree_magic.txt` (only mentions a "Tree Magic" used by an Eye of the Midnight Sun member),
+`docs/magic/pages15_batch7.md`, `docs/attributes/tree_rebuild.md`, `book/TreeArts.java`, `book/pages15/Batch7.java`.
+The fandom Tree_Magic page answered 402 and search found no spell list, so the looks follow the names and what the server does.
 
-## Not happy with
-- Shots seen from straight behind read mostly by their wake (splinters, leaves, acorn caps); the projectile itself is hidden by the body until it has flown a little.
-- The heartwood fist looks most like a fist from the side; from behind it is mainly forearm and knuckles.
-- The small hits (acorn, seed) are thin from 10 blocks next to the big ones.
-- Seen only in the film tool, not in game: eye-level clearance in first person, the turn of Timber Wall with the look, the real logs standing inside its crown and roots, and the ground height under casts.
+Not happy with: the small hits (acorn, seedling) are thin from 10 blocks; Heartwood Fist from behind is mostly arm and
+knuckles; Leaf Storm reads light and even from far off. Movement, sound, feel and multiplayer were not checked (stills only).
