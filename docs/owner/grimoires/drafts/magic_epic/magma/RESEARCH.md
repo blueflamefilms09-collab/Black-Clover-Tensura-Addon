@@ -18,3 +18,5 @@ The volcano itself could later give a place (a scene, a zone), not a spell of a 
 
 Sources: animenewsnetwork.com reviews of episodes 71 and 132; bubbleblabber.com review "The Uncrowned, Undefeated Lioness"; nps.gov (lava flow forms); usgs.gov Volcano Watch (pahoehoe and aa); pubs.usgs.gov/gip/hawaii.
 Not fetched: Black Clover fandom wiki (refuses automatic reading), full text of the Japanese Wikipedia (refused). No reference pictures. Not finding a user is not proof that none exists: a minor or late character may be missing.
+
+**The seven smaller pages, one idea each:** bullet: a shell that shuts and bursts, a gun; lance: hot glass drawn long; bomb: a weight that cannot hold its skin; splash: water off wet fingers, but molten; whip: a rope too heavy for a whip; stride: a skater on his own lava; crust: the sharp skin of a cold flow. The black glass follows the real thing: shell-shaped breaks, bright only along the edge. No new sources were read for these seven.

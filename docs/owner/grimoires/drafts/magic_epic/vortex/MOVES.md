@@ -12,8 +12,8 @@ Row: tick | lift, forward | body turn, chest turn, lean | right arm turn, height
 - **Spiral Gale** (18): 0-1.6 he draws the air in past his ears with both hands; 3 a double palm strike; 9 the arms open; down by 18.
 - **Eddy Bolt** (24): 0-1.4 hand at the hip; 2.8 underhand throw; 11-13.4 he tears the hand back to the hip; down by 24.
 - **Swirl Kick** (14): one full turning kick: he coils over the standing leg, the right leg swings round once at hip height, he lands facing forward again.
-- **Centrifuge** (24): pulls both arms in, two turns on the heel, then lets go: arms fly open and stay out while he stops.
+- **Centrifuge** (28): 0-1.2 arms pulled in, body wound back; 2.4-8.6 two full turns on the heel, the arms rising with the speed; 9.6 a dead stop, arms flung wide, knees give; holds to 15; down by 28.
 - **Undertow** (24): hauls inwards three times with both arms, hand over hand, like a net out of the water, the body leaning back.
-- **Whirlpool Snare** (26): the open hand goes up and comes down flat, as if it put a cover on something; then the fist twists shut and holds.
+- **Whirlpool Snare** (60): the open hand goes up, comes down and turns shut as if driving a screw in; the fist stays closed and the body low to 30; from 44 he stands freely while the funnel holds by itself.
 - **Cyclone Lance** (18): two hands drive a corkscrew in with the whole body behind it, then wind it back hand over hand.
 - **Maelstrom Ring** (first part of 80): the hands turn over each other in front of the chest like winding wool, then open; after that the body is his own.

@@ -37,13 +37,14 @@
 | page | method | origin | ticks | r / len | hit | camera shake | world |
 |---|---|---|---|---|---|---|---|
 | swirl_kick | cast | hand line, x forward | 14 | len 4 * size | server at once; the foot is through at about 3 | small, from the kick | weak |
-| vortex_centrifuge | zone, follows the caster | under his feet, y 0 | 24 | r 3.5 * size | server at once | from the letting go | a quarter, 8 ticks |
+| vortex_centrifuge | zone, follows the caster | under his feet, y 0 | 28 | r 3.5 * size | server at once | from tick 8.8, the letting go | a quarter, 8 ticks |
 | vortex_undertow | zone, follows the caster | under his feet, y 0 | 24 | r 6 * size | server at once | small | weak |
-| vortex_whirlpool_snare | cast | from the eye to the middle of the target | 26 drawn | len = TRUE distance (9 in the film) | server at once | small, as the tent comes down | weak |
+| vortex_whirlpool_snare | cast | from the eye to the middle of the target | THE REAL HOLD in ticks (60 in the film) | len = TRUE distance (9 in the film) | server at once | small, from 6 | weak |
 | vortex_cyclone_lance | cast | hand line | 18 | len 14 | server at once | from the thrust | a quarter, 8 ticks |
 | vortex_maelstrom_ring | zone, follows the caster | under his feet, y 0 | 80 | r 5 * size | server every 10 ticks | none after the start | weak |
 
-- vortex_whirlpool_snare: the server holds the target up to 60 ticks (less on players), the drawing lasts 26. To show the whole hold, pass the real length as dur. The tent has the size of a man: scale it for big targets.
+- vortex_whirlpool_snare: pass the hold the server really gives as dur: 60 for players and mobs, 20 for bosses, half of it on repeats, never under 5. Opening and end shrink with it. The server does not sink the target; the earth is heaped up round its legs instead. The funnel is made for a man-sized target: scale it for big ones.
+- vortex_centrifuge: the server hits at once, the rags fly off at tick 8.8. If the push should fit the picture, that is a timing decision for the owner; nothing was changed.
 - vortex_maelstrom_ring, vortex_centrifuge, vortex_undertow: hang them on the caster, not on the spot of the cast.
 - The exact shake values of the film are in s.sh (-Dshake, -Dshakefor, -Dweight), one line per page.
 - Hide the old props and VORTEX_FX for all six. Damage, reach and timing of the server are unchanged.

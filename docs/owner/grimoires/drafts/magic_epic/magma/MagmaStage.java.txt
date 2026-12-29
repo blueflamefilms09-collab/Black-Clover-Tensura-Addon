@@ -6,7 +6,7 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 public class MagmaStage {
     private static final PaintFigure MAN = new PaintFigure("storm_man", MagicMesh.NAMES.length - 1);
     static float c(float x) { return Math.max(0, Math.min(1, x)); }
-    public static float ride(String page, float t) { return 0; }
+    public static float ride(String page, float t) { return page.equals("molten_stride") ? 6 * HqMagma.stride(t) : 0; }
     public static float held(float t) { return 0; }
     public static float follow(String page, float t) { return 0; }
     /** p: x, y, z of target i; at = where the page stands. */
@@ -14,6 +14,12 @@ public class MagmaStage {
         switch (page) {
             case "eruption" -> { float u = t - 2.4f - 0.30f * p[0]; if (u < 0) return; p[1] = Math.max(0, 0.42f * u - 0.032f * u * u); p[2] += (p[2] > 0 ? 0.6f : -0.6f) * c(u / 12); }
             case "ultimate_magma" -> { float u = t - 190; if (u < 0) return; float d = (float) Math.hypot(p[0], p[2]), w = Math.max(0, u - d / 1.6f), k = c(w / 14); p[0] *= 1 + 0.25f * k; p[2] *= 1 + 0.25f * k; p[1] = Math.max(0, 0.55f * w - 0.030f * w * w); }
+            case "magma_bullet" -> { float u = t - 2 - 11 / 1.4f; if (u < 0) return; float k = 1 - c(u / 8); p[0] += 1.0f * (1 - k * k); p[1] = Math.max(0, 0.12f * u - 0.025f * u * u); }
+            case "lava_lance" -> { float u = t - 8.1f; if (u < 0) return; float k = 1 - c(u / 8); p[0] += 0.5f * (1 - k * k); }
+            case "volcanic_bomb" -> { float u = t - 12; if (u < 0) return; float dx = p[0] - 10, d = (float) Math.hypot(dx, p[2]), k = 1 - c(u / 12); k = 3 * (1 - k * k); p[0] += dx / d * k; p[2] += p[2] / d * k; p[1] = Math.max(0, 0.42f * u - 0.035f * u * u); }
+            case "ember_splash" -> { float u = t - 2 - p[0] * .4f; if (u < 0) return; p[0] += 0.35f * c(u / 5); }
+            case "lava_whip" -> { float u = t - 4.2f; if (u < 0) return; p[0] += 0.3f * c(u / 4); p[1] = -0.0f; }
+            case "molten_stride" -> { float u = t - 1.6f - p[0] * .5f; if (u < 0) return; p[2] += (p[2] > 0 ? 0.7f : -0.7f) * c(u / 6); p[1] = Math.max(0, 0.18f * u - 0.03f * u * u); }
             default -> { }
         }
     }

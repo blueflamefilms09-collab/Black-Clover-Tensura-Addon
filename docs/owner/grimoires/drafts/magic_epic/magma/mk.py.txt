@@ -8,12 +8,13 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Magma Magic: heavy, slow, never a flame. Every body is melt with a crust of basalt over it; where the crust is thin or torn the red shows, and what lies still turns to stone. */
 final class HqMagma extends MagicArt {
-    private static final String[] PAGES = {"magma_pool", "eruption", "ultimate_magma"};
+    private static final String[] PAGES = {"magma_pool", "eruption", "ultimate_magma", "magma_bullet", "lava_lance", "volcanic_bomb", "ember_splash", "lava_whip", "molten_stride", "obsidian_crust"};
     private static final float TAU = 6.2832f, PI = 3.1416f, G = -1.48f, WIND_UP = 190;
     /** Three painted firm pictures (they hide what is behind them): plates of basalt, ropes of melt, and the sheet with the six blocks. For the preview CRUST and MELT borrow the places of two other firm pictures; in the game each gets its own name (magic_kit_...) at the end. */
     private static final int CRUST = STORM_PAINTING, MELT = KIT_PAINTING_TWO;
     private static final int SOOT = 0xFF2A2422, SMOG = 0xFF4A4441, EMBER = 0xFFFF6A22, BURNT = 0xFF120D0A;
-    private static final PaintFigure ROCK = new PaintFigure("magma_rocks", NAMES.length - 1);
+    private static final int BASALT = NAMES.length - 1;
+    private static final PaintFigure ROCK = new PaintFigure("magma_rocks", NAMES.length - 1), GLASS = new PaintFigure("obsidian_skin", NAMES.length - 1);
     @Override String[] pages() { return PAGES; }
 
     // ------------------------------------------------------------------ the movement of the body
@@ -26,5 +27,19 @@ final class HqMagma extends MagicArt {
         {   // Planet's Core: he sinks on one knee, both hands on the ground, and pulls at it; the pull comes back three times, each deeper; at the release he tears the arms up, and stands with them open until the stone has set
             {0, 0, 0, 0, 0, 0, 20, -80, -20, -80, 2, -2}, {14, -.34f, 0, 0, 0, 34, 24, -58, -24, -58, 44, -44}, {50, -.36f, 0, 0, 6, 36, 28, -56, -28, -56, 46, -46}, {62, -.26f, 0, 0, -4, 24, 40, -44, -40, -44, 40, -40}, {74, -.38f, 0, 0, 0, 38, 24, -60, -24, -60, 47, -47}, {104, -.38f, 0, 0, -6, 38, 26, -58, -26, -58, 47, -47}, {116, -.24f, 0, 0, 4, 20, 44, -38, -44, -38, 38, -38}, {128, -.40f, 0, 0, 0, 40, 24, -60, -24, -60, 48, -48}, {166, -.40f, 0, 0, 0, 40, 26, -58, -26, -58, 48, -48}, {186, -.32f, 0, 0, 0, 30, 34, -48, -34, -48, 42, -42},
             {191, .02f, 0, 0, 0, -18, 30, 62, -30, 62, 16, -16}, {198, -.10f, 0, 0, 0, 10, 50, 6, -50, 6, 24, -24}, {201.5f, .02f, 0, 0, 0, -16, 34, 60, -34, 60, 16, -16}, {208, -.10f, 0, 0, 0, 10, 52, 6, -52, 6, 24, -24}, {212, .04f, 0, 0, 0, -22, 40, 74, -40, 74, 14, -14}, {228, .02f, 0, 0, 0, -10, 64, 30, -64, 30, 12, -12}, {246, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}, {400, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Magma Bullet: the right arm is the barrel, the left hand holds it at the wrist; he braces, and the shot kicks both arms up and sets him back on his rear leg
+            {0, -.06f, 0, 0, 16, 6, 0, -30, 30, -30, 20, -24}, {1.2f, -.12f, .04f, 0, 14, 8, 0, 0, 34, -6, 26, -30}, {2.0f, -.12f, .06f, 0, 14, 8, 0, 2, 34, -4, 26, -30}, {3.2f, -.10f, -.14f, 0, 20, -14, 2, 52, 30, 44, 22, -40}, {6, -.08f, -.12f, 0, 16, -6, 2, 30, 26, 20, 20, -36}, {11, -.04f, -.04f, 0, 6, 2, 6, -20, 0, -40, 12, -16}, {18, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}, {200, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Lava Lance: fists together at the chest, he pulls them far apart and the melt is drawn out between them like hot glass; then a javelin throw over the shoulder, the whole body behind it
+            {0, -.06f, 0, 0, 20, 4, -30, 0, 34, 0, 14, -14}, {1.6f, -.04f, -.06f, 0, 50, -8, 118, 14, -14, 14, 10, -24}, {2.2f, -.04f, -.10f, 0, 58, -14, 130, 30, -8, 20, 24, -30}, {3.4f, -.14f, .20f, 0, -30, 26, -14, 6, -70, -40, -30, 40}, {5.5f, -.16f, .22f, 0, -40, 34, -34, -40, -80, -50, -34, 42}, {11, -.06f, .08f, 0, -10, 10, 0, -60, -40, -60, -12, 16}, {18, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}, {200, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Volcanic Bomb: both hands over the head carry a weight that grows, the knees give; then he heaves it away with the whole back, as one throws a sack over a wall
+            {0, -.10f, 0, 0, 0, -4, 10, 60, -10, 60, 14, -14}, {1.4f, -.20f, -.06f, 0, 0, -20, 6, 108, -6, 108, 24, -28}, {2.4f, -.24f, -.08f, 0, 0, -26, 6, 118, -6, 118, 28, -32}, {4, .02f, .16f, 0, 0, 30, 4, 34, -4, 34, 14, -34}, {7, -.12f, .20f, 0, 0, 38, 8, -20, -8, -20, 32, -34}, {13, -.04f, .06f, 0, 0, 12, 14, -60, -14, -60, 14, -14}, {20, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}, {200, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Ember Splash: the right hand dips low across the body and flings what clings to it off, backhand, from left to right, as one flings water from wet fingers
+            {0, -.12f, 0, 0, -30, 14, -70, -40, -30, -50, 16, -16}, {1.2f, -.16f, .02f, 0, -46, 18, -84, -30, -40, -50, 20, -20}, {3.4f, -.08f, .08f, 0, 40, -4, 74, 14, -50, -40, 28, -26}, {6, -.08f, .06f, 0, 52, -8, 96, 24, -46, -40, 26, -26}, {11, -.03f, .02f, 0, 16, 0, 50, -40, -30, -66, 10, -12}, {18, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}, {200, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Lava Whip: arm far back over the head, body bent like a bow; the lash comes straight down in front of him; then he leans back and hauls the rope home along the ground
+            {0, -.02f, -.04f, 0, 26, -14, 20, 100, -40, 0, 10, -20}, {2, .02f, -.10f, 0, 34, -24, 24, 128, -44, 10, 16, -34}, {4.2f, -.20f, .16f, 0, -18, 30, 0, -16, -70, -50, 36, -40}, {7, -.22f, .16f, 0, -20, 30, 0, -26, -70, -50, 38, -40}, {11, -.14f, -.08f, 0, 26, -14, 30, -34, -40, -40, 24, -34}, {15, -.10f, -.08f, 0, 34, -14, 50, -50, -34, -50, 20, -30}, {24, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}, {200, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Molten Stride: a speed skater: deep, chest forward, one long push with the left leg, one with the right, the arms swing against them; he brakes sideways
+            {0, -.20f, 0, 0, 10, 30, 30, -60, -30, -20, 30, -20}, {1.2f, -.30f, 0, 0, -20, 40, 110, -30, 20, -20, 46, -30}, {3, -.28f, 0, -10, 20, 44, 10, -10, -130, -20, 40, -62}, {5, -.28f, 0, 10, -20, 44, 130, -20, -10, -10, -62, 40}, {7, -.26f, 0, 64, 0, 10, 80, -10, -60, 10, 40, -46}, {11, -.16f, 0, 60, 0, 6, 60, -40, -50, -30, 30, -34}, {18, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}, {200, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Obsidian Crust: arms crossed before the chest, he bends and bears it while it runs down him and sets; then he straightens with a jerk, fists down, and what is loose breaks off
+            {0, 0, 0, 0, 0, 0, -20, -20, 20, -20, 4, -4}, {3, -.14f, 0, 0, 0, 22, -50, 6, 50, 0, 18, -18}, {13, -.24f, 0, 0, 0, 32, -54, 0, 54, -6, 26, -26}, {15.5f, .02f, 0, 0, 0, -12, 56, -46, -56, -46, 14, -14}, {22, -.04f, 0, 0, 0, -4, 40, -54, -40, -54, 14, -14}, {34, 0, 0, 0, 0, 0, 24, -70, -24, -70, 4, -4}, {400, 0, 0, 0, 0, 0, 24, -70, -24, -70, 4, -4}},
     };
-'''+pose+open('src/body.txt').read()+"}\n")
+'''+pose+open('src/body.txt').read()+open('src/seven.txt').read()+"}\n")
