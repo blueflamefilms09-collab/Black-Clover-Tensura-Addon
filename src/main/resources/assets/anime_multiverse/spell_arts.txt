@@ -993,3 +993,20 @@ cinder_jab FIRE_BURST=cast
 prison_kill_buckshot FLAME_TRAIL=cast!:36
 flame_lightning_explosive_cannon FIRE_SPEAR=cast:34
 ultimate_fire FLAMEFX_ZONE=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide +zone~s +zone~0:60
+@ soul book_soul
+attribute_bolt SOUL_FX3=burst*2.6 +cast@24:18
+attribute_cut SOUL_FX1=cast
+attribute_field SOUL_FX2=zone
+attribute_domain SOUL_FX3=burst
+attribute_guard SOUL_FX2=hide +front*1.6:50
+soul_wisps SOUL_FX2=hide +zone:34
+soul_bind SOUL_FX1=cast SOUL_FX2=zone
+soul_harvest SOUL_FX2=hide +zone*4.5:200
+soul_ascension SOUL_FX2=hide +zone:70
+soul_chill SOUL_FX1=cast
+soul_spirit_drain SOUL_FX1=cast SOUL_FX3=frontburst*3
+soul_ward SOUL_FX2=hide +zone:40
+soul_mend SOUL_FX2=zone:40
+imprint_of_ideals SOUL_FX2=zone
+grimoire_tower_link SOUL_VORTEX=zone*3:60
+ultimate_soul SOUL_FX2=hide SOUL_FX3=hide +front~s:272
