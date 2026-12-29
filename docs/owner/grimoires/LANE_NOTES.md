@@ -1073,3 +1073,5 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - STATUS EFFECTS: magics give fitting ones, Tensura's own where they exist (space damage that stops healing past a point) and custom ones of ours. Table first, then the owner's yes for the numbers.
 - Curse's lizard renamed "Cursed Lizard" (same page id); Sekke's Poison Lizard belongs to Sekke's grimoire.
 - SLASHES (all magics): real anime slashes drawn along the swing, never a flat picture hanging in the air ("Not like PNGs just pasted in the air").
+- STAY CLOSE to how a magic works and to its character's spells; extra spells may exist but must not stray. No domes without a source. Mirror = Gauche: rays, bounced rays, throwing back, the double. Glass Garb is the mod's own (no source): on the list for the owner, not removed.
+- SPATIAL GATES rejected: real gates that split and bend space and time to open.
