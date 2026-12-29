@@ -1,0 +1,174 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.flow.FlowParts.*;
+import static com.newuniverse.nusmp.vfx.client.flow.HqCherry.*;
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Cherry Blossom Magic as a magic of false sights: banks of pale pink petals close over the field, violet inside, and out of them come doubles who look exactly like the caster and are nothing but petals. */
+final class HqCherryIllusion extends MagicArt {
+    private static final String[] PAGES = {"magic_cherry_blossom_blizzard", "clones_of_the_beautiful_me", "petal_step"};
+    private static final float G = -1.45f, PX = 0.05859f, TAU = 6.2832f, PI = 3.1416f;
+    private static final int LIGHT = 0xFFFBE3EE, PINK = 0xFFF3CBDF, LILAC = 0xFFCDA2D2, DUSK = 0xFF9A78BE, VIOLET = 0xFF54428F, NIGHT = 0xFF2A1C58;
+
+    @Override String[] pages() { return PAGES; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { m.sprite(SOFT, false, 0, -1.6f, 0, 0.02f, 0, 0x10000000); if (t <= 0 || t >= dur) return true; switch (spell) { case 0 -> blizzard(m, t, dur, len); case 1 -> clones(m, t, dur, len); case 2 -> step(m, t, dur, len); default -> { return false; } } return true; }
+
+    // ------------------------------------------------------------------ the likeness
+    /** The caster's pose now, degrees: head, body, right arm, left arm, right leg, left leg, each pitch, yaw, roll. The game hands it over as it does the arms. */
+    static final float[] POSE = new float[18];
+    /** His own vain poses: hand to the brow; one arm to the sky; arms wide, one knee up; diving, one arm out before him; walking. */
+    private static final float[] BROW = {-10, 14, 0, -6, 0, 0, -150, 28, 0, 34, 0, -42, -14, 0, 3, 16, 0, -3}, SKY = {-24, -8, 0, -8, 0, 0, -172, 0, 14, 20, 0, -58, 18, 0, 4, -26, 0, -3}, WIDE = {-14, 0, 0, -6, 0, 0, -8, 0, 84, -8, 0, -84, -46, 0, 3, 14, 0, -3},
+        DIVE = {-62, 0, 0, 0, 0, 0, -168, 0, 8, 38, 0, -24, 10, 0, 4, 26, 0, -4}, THROW = {-4, -10, 0, 10, 24, 0, -92, 0, 4, 40, 0, -30, -24, 0, 3, 22, 0, -3}, STAND = {-6, 12, 0, -3, 0, 0, 6, 0, 8, -34, 26, 0, -6, 0, 3, 8, 0, -3};
+    private static final float[] A = new float[18], R = new float[9], J = new float[3], V = new float[3];
+    private static final int[][] BOX = {{-4, -8, -4, 8, 8, 8, 0, 0}, {-4, 0, -2, 8, 12, 4, 16, 16}, {-3, -2, -2, 4, 12, 4, 40, 16}, {-1, -2, -2, 4, 12, 4, 32, 48}, {-2, 0, -2, 4, 12, 4, 0, 16}, {-2, 0, -2, 4, 12, 4, 16, 48}};
+    private static void pose(float[] a, float[] b, float k) { for (int i = 0; i < 18; i++) A[i] = mix(a[i], b[i], k); }
+    private static float rad(int i) { return A[i] * 0.017453f; }
+    private static void turn(int o) { float cp = cos(rad(o)), sp = sin(rad(o)), cq = cos(rad(o + 1)), sq = sin(rad(o + 1)), cr = cos(rad(o + 2)), sr = sin(rad(o + 2)); R[0] = cq * cr; R[1] = cq * sr; R[2] = -sq; R[3] = sp * sq * cr - cp * sr; R[4] = sp * sq * sr + cp * cr; R[5] = sp * cq; R[6] = cp * sq * cr + sp * sr; R[7] = cp * sq * sr - sp * cr; R[8] = cp * cq; }
+    private static void hang(float x, float y, float z) { J[0] = R[0] * x + R[3] * y + R[6] * z; J[1] = R[1] * x + R[4] * y + R[7] * z; J[2] = R[2] * x + R[5] * y + R[8] * z; }
+    private static float bx, by, bz, cy, sy, cl, sl;
+    /** A point of the part that is turned by R and hangs at jx, jy, jz, as it stands in the world. */
+    private static void place(float jx, float jy, float jz, float x, float y, float z) { float mx = jx + R[0] * x + R[3] * y + R[6] * z, my = jy + R[1] * x + R[4] * y + R[7] * z, mz = jz + R[2] * x + R[5] * y + R[8] * z, f = -mz * PX, u = (12 - my) * PX, s = -mx * PX, f2 = f * cl + u * sl, u2 = u * cl - f * sl; V[0] = bx + f2 * cy - s * sy; V[1] = by + 12 * PX + u2; V[2] = bz + f2 * sy + s * cy; }
+    /** The caster once more, whole and in his own colours: pose A, feet at x, y, z, looking along yaw, leant forward in flight by lean. fall 0 = whole; from 0 to 1.35 he comes apart into petals, square by square from the head down, and they go off along wx, wy, wz. */
+    private static void likeness(MagicMesh m, float x, float y, float z, float yaw, float lean, float fall, float wx, float wy, float wz, float t, int salt) {
+        if (fall >= 1.35f) return; bx = x; by = y; bz = z; cy = cos(yaw); sy = sin(yaw); cl = cos(lean); sl = sin(lean);
+        turn(3); hang(0, -12, 0); float drop = 12 * (1 - Math.max(cos(rad(12)), cos(rad(15)))), nx = J[0], ny = J[1] + 12 + drop, nz = J[2]; hang(-5, 2, 0); float rx = nx + J[0], ry = ny + J[1], rz = nz + J[2]; hang(5, 2, 0); float lx = nx + J[0], ly = ny + J[1], lz = nz + J[2]; hang(-1.9f, 0, 0); float hx = J[0], hz = J[2]; boolean whole = fall <= 0;
+        for (int p = 0; p < 6; p++) {
+            int[] b = BOX[p]; turn(3 * p); float jx = p < 2 ? nx : p == 2 ? rx : p == 3 ? lx : p == 4 ? hx : -hx, jy = p < 2 ? ny : p == 2 ? ry : p == 3 ? ly : 12 + drop, jz = p < 2 ? nz : p == 2 ? rz : p == 3 ? lz : p == 4 ? hz : -hz; int w = b[3], h = b[4], d = b[5];
+            for (int s = 0; s < 6; s++) {
+                boolean cap = s > 3; int uw = s < 2 || cap ? w : d, vh = cap ? d : h; float ox = s == 1 || s == 3 ? b[0] + w : b[0], oy = s == 5 ? b[1] + h : b[1], oz = s == 0 || s == 3 ? b[2] : b[2] + d, ux = s == 0 || cap ? 1 : s == 1 ? -1 : 0, uz = s == 2 ? -1 : s == 3 ? 1 : 0, vy = cap ? 0 : 1, vz = cap ? -1 : 0, tu = b[6] + (s == 0 || s == 4 ? d : s == 1 ? 2 * d + w : s == 2 ? 0 : d + w), tv = b[7] + (cap ? 0 : d); int g = s == 0 ? 235 : s == 1 ? 219 : s < 4 ? 189 : s == 4 ? 255 : 153, c = 0xFF000000 | g << 16 | g << 8 | g;
+                int cu = whole ? 1 : uw / 4, cv = whole ? 1 : vh / 4; for (int i = 0; i < cu; i++) for (int j = 0; j < cv; j++) {
+                    float u0 = i * uw / (float) cu, u1 = (i + 1f) * uw / cu, v0 = j * vh / (float) cv, v1 = (j + 1f) * vh / cv; if (!whole) {
+                        int id = p * 64 + s * 9 + i * 3 + j + salt * 7; place(jx, jy, jz, ox + ux * (u0 + u1) / 2, oy + vy * (v0 + v1) / 2, oz + uz * (u0 + u1) / 2 + vz * (v0 + v1) / 2); float o = 0.62f * clamp(1 - (V[1] - y) / 1.95f) + 0.38f * rnd(id, 11), k = (fall - o) / 0.35f; if (k > 0) { if (k < 1) loose(m, V[0], V[1], V[2], wx, wy, wz, k, 0.30f, id, t); continue; }
+                        if (k > -0.16f) loose(m, V[0], V[1], V[2], wx, wy, wz, 0.03f, 0.26f, id, t); }
+                    for (int q = 0; q < 4; q++) { float a = q % 2 == 0 ? u0 : u1, e = q < 2 ? v0 : v1; place(jx, jy, jz, ox + ux * a, oy + vy * e, oz + uz * a + vz * e); m.node(V[0], V[1], V[2], (tu + a + (q % 2 == 0 ? 0.02f : -0.02f)) / 64, (tv + e + (q < 2 ? 0.02f : -0.02f)) / 64, c); } m.net(KIT, false, 2); } } }
+    }
+    /** One petal that was a piece of him: k 0..1 on its way with the wind. */
+    private static void loose(MagicMesh m, float x, float y, float z, float wx, float wy, float wz, float k, float l, int id, float t) { float a = TAU * rnd(id, 21), go = k * (0.5f + 0.9f * rnd(id, 22)), px = x + wx * go + 0.35f * k * cos(a + 3 * k), py = y + wy * go + 0.45f * k * (rnd(id, 23) - 0.3f), pz = z + wz * go + 0.35f * k * sin(a + 3 * k); leaf(m, px, Math.max(G + 0.02f, py), pz, wx + cos(a), wy + 0.6f * sin(a * 3) - 0.3f, wz + sin(a), 5 * k + a, l * (1 - 0.55f * k * k), id & 7); }
+
+    // ------------------------------------------------------------------ petals, banks, rivers
+    /** One large petal: heart at x, y, z, along d, rolled round itself. */
+    static void leaf(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float roll, float l, int kind) {
+        if (l < 0.02f) return; float d = Math.max(1e-4f, len(dx, dy, dz)); dx /= d; dy /= d; dz /= d; boolean up = Math.abs(dy) > 0.9f; float ux = up ? 0 : -dz, uy = up ? dz : 0, uz = up ? -dy : dx, k = Math.max(1e-4f, len(ux, uy, uz)); ux /= k; uy /= k; uz /= k; float vx = dy * uz - dz * uy, vy = dz * ux - dx * uz, vz = dx * uy - dy * ux, c = cos(roll), s = sin(roll), qx = ux * c + vx * s, qy = uy * c + vy * s, qz = uz * c + vz * s, ny = vy * c - uy * s, h = 0.5f * l, v = (kind & 7) * 0.125f; int col = blend(0xFFDDB2D0, 0xFFFFEAF3, 0.5f + 0.5f * Math.abs(ny)), low = blend(col, 0xFFE59AC0, 0.5f);
+        for (int i = 0; i < 4; i++) { float e = i % 2 == 0 ? -h : h, f = i < 2 ? 0 : l; m.node(x + dx * f + qx * e, y + dy * f + qy * e, z + dz * f + qz * e, i % 2 == 0 ? 0.877f : 0.998f, i < 2 ? v + 0.123f : v + 0.002f, i < 2 ? low : col); } m.net(OWN, false, 2);
+    }
+    /** A petal that lies in the grass. */
+    private static void lies(MagicMesh m, float x, float z, float a, float l) { leaf(m, x, G + 0.012f, z, cos(a), 0, sin(a), 0, l, (int) (a * 7) & 7); }
+    private static final float[] SEE = new float[10];
+    /** One heap of petals turned to the eye, pale above and lilac below; a = how much of it is there: it wears off from its edges. */
+    private static void puff(MagicMesh m, float x, float y, float z, float half, float turn, int cell, int top, int low, float a) {
+        if (a < 0.05f || half < 0.05f) return; m.facing(x, y, z, SEE); a *= smooth((SEE[9] - 1.0f - 0.4f * half) / 1.2f); if (a < 0.05f) return; float c = cos(turn) * half * 1.25f, s = sin(turn) * half * 1.25f, u0 = (cell & 1) * 0.25f, v0 = (cell >> 1 & 3) * 0.25f;
+        for (int i = 0; i < 4; i++) { float p = i % 2 == 0 ? -1 : 1, q = i < 2 ? -1 : 1, r = p * c - q * s, h = p * s + q * c; m.node(x + SEE[3] * r + SEE[6] * h, y + SEE[7] * h, z + SEE[5] * r + SEE[8] * h, p < 0 ? u0 + 0.002f : u0 + 0.248f, q < 0 ? v0 + 0.248f : v0 + 0.002f, alpha(blend(low, top, clamp(0.5f + 0.45f * h / half)), a)); } m.net(OWN, false, 2);
+    }
+    /** A river of petals along the first n points of X, Y, Z. */
+    private static void river(MagicMesh m, int n, float w0, float w1, float rep, float run, int top, int low, float a) {
+        if (a <= 0.05f) return; for (int i = 0; i < n; i++) { int p = Math.max(0, i - 1), q = Math.min(n - 1, i + 1); float f = i / (n - 1f), ax = X[q] - X[p], ay = Y[q] - Y[p], az = Z[q] - Z[p], ex = m.eye(0) - X[i], ey = m.eye(1) - Y[i], ez = m.eye(2) - Z[i], x = ay * ez - az * ey, y = az * ex - ax * ez, z = ax * ey - ay * ex, h = mix(w0, w1, f) * smooth(f * 5 + 0.1f) * smooth((1 - f) * 4 + 0.05f) / Math.max(1e-4f, len(x, y, z)) * (y < 0 ? -1 : 1), k = a * smooth((len(ex, ey, ez) - 0.9f) / 1.2f); m.node(X[i] + x * h, Y[i] + y * h, Z[i] + z * h, 0.7515f, (2.3f * rep * f - run) / 4, alpha(top, k)); m.node(X[i] - x * h, Y[i] - y * h, Z[i] - z * h, 0.8735f, (2.3f * rep * f - run) / 4, alpha(low, k)); } m.net(OWN, false, 2);
+    }
+    /** A burst of petals where a double was. */
+    private static void burst(MagicMesh m, float x, float y, float z, float q, float wide, int many, int few, int salt) { if (q <= 0 || q >= 22) return; for (int i = 0, n = m.some(many, few); i < n; i++) { float a = TAU * rnd(i, salt), v = 0.25f + 0.75f * rnd(i, salt + 1), o = ease(q / 9) * v * wide, py = y + 0.8f * (rnd(i, salt + 2) - 0.35f) * wide * ease(q / 7) - 0.0095f * q * q * (0.6f + 0.6f * rnd(i, salt + 3)); if (py < G + 0.03f) { lies(m, x + cos(a) * o, z + sin(a) * o, a, 0.22f * (1 - smooth((q - 16) / 6))); continue; } leaf(m, x + cos(a) * o, py, z + sin(a) * o, cos(a), 0.6f - 0.09f * q, sin(a), 0.5f * q + a, 0.26f * (1 - smooth((q - 16) / 6)), i); } }
+
+    // ------------------------------------------------------------------ Magic Cherry Blossom Blizzard
+    /** How far the bank stands open at the angle a round its middle: 0 shut, 1 a wide tear. Two tears, they wander against the wind; both shut when the storm closes and once more in its middle. */
+    private static float tear(float a, float eye, float t) { float shut = Math.max(1 - smooth((t - 20) / 9), Math.max(smooth((t - 84) / 6) * (1 - smooth((t - 96) / 7)), smooth((t - 158) / 5))), b = a - eye - 0.32f * sin(0.06f * t); b -= TAU * Math.round(b / TAU); return (1 - smooth((Math.abs(b) - 0.52f - 0.10f * sin(0.11f * t)) / 0.26f)) * (1 - shut); }
+    private static void blizzard(MagicMesh m, float t, float dur, float len) {
+        boolean own = own(m); float w = wind(t), rise = ease((t - 5) / 12), sink = smooth((t - CALM) / 17), Rr = 7.0f, H = 5.2f * rise * (1 - sink), eye = (float) Math.atan2(m.eye(2), m.eye(0) - len), full = clamp((t - 5) / 7) * (1 - smooth((t - CALM - 7) / 13)), gone = 1 - smooth((t - dur + 9) / 8);
+        // the floor of petals, turning like the storm above it
+        if (full > 0.05f) for (int k = 0; k < 9; k++) { float r = 0.9f + 0.75f * k; int n = 13; for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = TAU * rnd(k, 31) - 0.05f * w * (1.4f - 0.09f * k) - 2.7f * f; X[i] = len + cos(a) * r * (1 - 0.14f * f); Z[i] = sin(a) * r * (1 - 0.14f * f); Y[i] = G; } for (int i = 0; i < n; i++) { float f = i / (n - 1f), c = (X[i] - len) / r, s = Z[i] / r; for (int q = 0; q < 2; q++) m.node(X[i] + c * (q == 0 ? -0.55f : 0.55f), G + 0.012f + 0.003f * k, Z[i] + s * (q == 0 ? -0.55f : 0.55f), q == 0 ? 0.7515f : 0.8735f, r * 0.35f * f + 0.1f * k, alpha(k % 3 == 0 ? LILAC : PINK, full * 0.95f * smooth(f * 5) * smooth((1 - f) * 5))); } m.net(OWN, false, 2); }
+        // inside it is violet: a wall of dark wind at the back, dragged into streaks
+        float in = smooth((t - 9) / 7) * (1 - smooth((t - CALM - 1) / 9)); if (in > 0.05f) for (int k = 0; k < 4; k++) { int n = 17; for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = eye + PI + 1.65f * (2 * f - 1), hi = H * (k + 1.25f) / 4, lo = H * k / 4 - 0.1f; for (int q = 0; q < 2; q++) m.node(len + cos(a) * (Rr - 0.7f - 0.1f * k), G + (q == 0 ? lo : hi), sin(a) * (Rr - 0.7f - 0.1f * k), q == 0 ? 0.632f : 0.744f, 0.6f * f + 0.012f * w * (1 + 0.3f * k) + 0.3f * k, alpha(blend(NIGHT, k > 1 ? 0xFF8A72C4 : VIOLET, (k + q) / 4f), in)); } m.net(OWN, false, 2); }
+        int slots = 26; float step = TAU / slots, spin = -0.045f * w; int far = Math.round((eye + PI - spin) / step);
+        // the bank, from the far side to the near one: two courses of heaps and a crest that boils over
+        for (int j = 0; j < slots; j++) {
+            int o = (j + 1) / 2 * (j % 2 == 0 ? -1 : 1), id = Math.floorMod(far + o, slots); float a = spin + (far + o) * step + 0.10f * sin(id * 2.3f), side = Math.abs(o) / (float) (slots / 2), late = clamp((t - 4 - 6 * rnd(id, 41)) / 7), open = tear(a, eye, t), r = Rr + 0.5f * (rnd(id, 42) - 0.5f), bump = 0.8f + 0.4f * rnd(id, 43);
+            if (j == slots * 6 / 10) inside(m, t, w, len, eye, in);
+            for (int c = 0; c < 3; c++) { if (side < 0.45f && c == 0) continue; float h = (c == 0 ? 0.10f : c == 1 ? 0.48f : 0.86f) * H * bump * late * (1 - open * (c == 0 ? 0.6f : 0.95f)), half = (c == 0 ? 1.15f : c == 1 ? 1.45f : 1.25f) * (0.85f + 0.4f * rnd(id, 44 + c)) * (0.4f + 0.6f * late) * (1 - (c > 0 ? 0.6f : 0.45f) * open), full2 = full * (c > 0 ? 1 - smooth(open * 1.5f - 0.3f) : 1); int top = c == 2 ? LIGHT : c == 1 ? PINK : 0xFFE9BBD8, low = c == 2 ? PINK : c == 1 ? LILAC : DUSK;
+                puff(m, len + cos(a) * r, G + (c == 0 ? Math.max(0.35f, 0.66f * half - 0.3f * h) : 0.35f) + h + 0.12f * sin(0.2f * t + id), sin(a) * r, half, 0.5f * (rnd(id, 47 + c) - 0.5f) - 0.02f * w * (c - 1), id * 3 + c, top, low, full2); }
+        }
+        // rivers that run round the bank and shoot off its rim, thin and pale
+        for (int k = 0; k < 7; k++) { int n = 15; boolean out = k > 3; float a0 = TAU * rnd(k, 51) - w * (0.05f + 0.02f * rnd(k, 52)) , y0 = 0.4f + (H - 0.6f) * ((k * 0.62f) % 1), on = full * clamp((t - 10 - 2 * k) / 6); for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = a0 + (out ? 1.5f : 2.0f) * f, r = Rr + 0.75f + (out ? 1.9f * f * f + 0.35f * sin(9 * f + k) : 0.25f * sin(5 * f + k)); X[i] = len + cos(a) * r; Z[i] = sin(a) * r; Y[i] = G + y0 + (out ? 1.7f * f * f : 0.5f * sin(4 * f + k)) + 0.3f * sin(0.15f * t + 3 * f); if (tear(a, eye, t) > 0.3f && !out) on *= 0.80f; } river(m, n, out ? 0.42f : 0.60f, out ? 0.12f : 0.5f, out ? 2.2f : 2.6f, 0.05f * w, LIGHT, PINK, on); }
+        // it comes from him: two rivers leave his hands and run out to both sides of the place
+        float give = clamp(t / 4) * (1 - smooth((t - 17) / 8)); if (give > 0.05f) for (int s = -1; s < 2; s += 2) for (int k = 0; k < 2; k++) { int n = 16; float h = ease(t / 9), l = smooth((t - 9) / 13); for (int i = 0; i < n; i++) { float f = mix(l, h, i / (n - 1f)); X[i] = 0.9f + f * (len - 2.5f); Z[i] = s * ((0.8f + 0.6f * k) + (5.2f - k) * f * f) ; Y[i] = -0.6f + 1.1f * sin(PI * f) * (0.9f - 0.6f * k) + 0.18f * sin(5 * f - 0.4f * t + k); } river(m, n, 0.30f, 0.75f, 3.0f, 0.16f * t + 0.4f * k, k == 0 ? LIGHT : PINK, k == 0 ? PINK : LILAC, give); }
+        // the doubles: they come out of the bank, fly round and over it, dive in, and burst when they are struck
+        for (int k = 0; k < 4; k++) { float per = 46, first = 15 + 11 * k, q = t - first; int turn = (int) Math.floor(q / per); q -= turn * per; if (t < first || first + turn * per > CALM - 24) continue; float f = q / per, side = k % 2 == 0 ? 1 : -1, a = eye + side * (own ? 1.25f : 1.45f) - side * 2.0f * smooth(f * 1.15f) + 0.25f * (k - 1.5f), r = mix(Rr + 1.0f, 2.3f, smooth((f - 0.55f) / 0.35f)), y = G + mix(1.6f + 0.5f * k, 4.2f, smooth(f / 0.35f)) * (1 - smooth((f - 0.55f) / 0.4f)) + 0.5f, z = sin(a) * r, x = len + cos(a) * r, heading = a - side * PI / 2 - side * 0.9f * smooth((f - 0.5f) / 0.3f), come = 1.35f * (1 - smooth(q / 9)), go = 1.35f * smooth((q - 37) / 9); pose(k == 1 ? SKY : k == 3 ? WIDE : DIVE, WIDE, smooth((f - 0.55f) / 0.2f) * (k == 0 ? 0.9f : 0.3f)); float lean = (k == 1 ? 0.45f : k == 3 ? 0.6f : 1.25f) * (1 - 0.4f * smooth((f - 0.6f) / 0.3f));
+            likeness(m, x, y, z, heading, lean, Math.max(come, go), go > 0 ? 1.2f * cos(a) : -1.4f * cos(heading), 0.5f, go > 0 ? 1.2f * sin(a) : -1.4f * sin(heading), t, k * 5 + turn); if (go > 0) burst(m, x, y + 0.9f, z, q - 38, 1.5f, 16, 8, 300 + k * 7); 
+            if (come <= 0 && go < 1) { int n = 9; for (int i = 0; i < n; i++) { float g = 0.55f * (1 - i / (n - 1f)), ff = Math.max(0.02f, f - 0.28f * (1 - i / (n - 1f))), aa = eye + side * (own ? 1.25f : 1.45f) - side * 2.0f * smooth(ff * 1.15f) + 0.25f * (k - 1.5f), rr = mix(Rr + 1.0f, 2.3f, smooth((ff - 0.55f) / 0.35f)); X[i] = len + cos(aa) * rr; Z[i] = sin(aa) * rr; Y[i] = G + mix(1.6f + 0.5f * k, 4.2f, smooth(ff / 0.35f)) * (1 - smooth((ff - 0.55f) / 0.4f)) + 1.1f - 0.3f * g; } river(m, n, 0.06f, 0.34f, 1.3f, 0.06f * t, LIGHT, PINK, 0.95f); } }
+        // large petals: drawn round the bank in front, and past him from behind
+        for (int i = 0, n = m.some(150, 60); i < n; i++) { float per = 30 + 24 * rnd(i, 61), f = (w / per + rnd(i, 62)) % 1, a = TAU * rnd(i, 63) - 0.05f * w - 1.6f * f, r = Rr + 1.0f + 1.9f * rnd(i, 64) - 1.5f * f, l = (0.20f + 0.24f * rnd(i, 65) * rnd(i, 66)) * smooth(f * 7) * smooth((1 - f) * 7) * clamp((t - 6 - 5 * rnd(i, 67)) / 4), y = G + 0.2f + (0.6f + 4.6f * rnd(i, 68)) * (1 - 0.3f * f), q = (t - CALM - 10 * rnd(i, 69)) / (9 + 8 * rnd(i, 70)); if (q > 0) { l = 0.28f; y = mix(y, G, Math.min(1, q * q)); if (q >= 1) { lies(m, len + cos(a) * r, sin(a) * r, i, l * gone); continue; } } leaf(m, len + cos(a) * r, y, sin(a) * r, sin(a), 0.4f * sin(0.2f * t + i), -cos(a), 0.3f * w + i, l, i); }
+        for (int i = 0, n = m.some(44, 24); i < n; i++) { float f = (0.045f * w + rnd(i, 71)) % 1, s = i % 2 == 0 ? 1 : -1, l = 0.24f * smooth(f * 6) * smooth((1 - f) * 5) * clamp(t / 5) * (1 - sink); if (i > 22 && t > 26) continue; leaf(m, -2.5f + 9 * f, -1.0f + 2.5f * rnd(i, 72), s * (1.5f + 1.2f * rnd(i, 73) + 1.2f * f), 1, 0.2f * sin(i + 0.3f * t), 0.2f * s, 0.4f * t + i, l, i); }
+        for (int i = 0; i < 60; i++) { float a = TAU * rnd(i, 81), r = 8.6f * (float) Math.sqrt(rnd(i, 82)); lies(m, len + cos(a) * r, sin(a) * r, 7 * a, 0.26f * smooth((t - 20 - 2 * i) / 4) * gone); }
+    }
+    /** What is to be seen inside: violet and pink wind across the foes, great pale petals, and figures that are only petals. */
+    private static void inside(MagicMesh m, float t, float w, float len, float eye, float in) {
+        if (in <= 0.05f) return;
+        for (int k = 0; k < 3; k++) { float q = (t - 30 - 17 * k) % 51, a = eye + 1.0f * (k - 1) + 0.5f, r = 4.6f - 0.4f * k, form = smooth(q / 10) * (1 - smooth((q - 26) / 10)); if (t < 30 + 17 * k || t > CALM - 4 || form < 0.05f) continue; shape(m, len + cos(a + PI) * r + 0.03f * q * sin(a), sin(a + PI) * r - 0.03f * q * cos(a), a, form, t, k); }
+        for (int k = 0; k < 5; k++) { int n = 14; float a0 = TAU * rnd(k, 91) - 0.10f * w, r0 = 2.6f + 0.75f * k, y0 = G + 0.4f + 0.75f * k; for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = a0 - 2.6f * f; X[i] = len + cos(a) * r0; Z[i] = sin(a) * r0; Y[i] = y0 + 0.5f * sin(a + k) + 0.4f * f; } river(m, n, 0.10f, k % 2 == 0 ? 0.30f : 0.20f, 1.8f, 0.10f * w, k % 2 == 0 ? PINK : 0xFFA98ED6, k % 2 == 0 ? LILAC : VIOLET, in * 0.9f); }
+        for (int i = 0, n = m.some(70, 30); i < n; i++) { float a = TAU * rnd(i, 95) - 0.09f * w * (0.8f + 0.5f * rnd(i, 96)), r = 1.2f + 4.6f * rnd(i, 97), l = (0.18f + 0.22f * rnd(i, 98)) * in; leaf(m, len + cos(a) * r, G + 0.2f + 4.0f * rnd(i, 99) + 0.3f * sin(0.2f * t + i), sin(a) * r, sin(a), 0.3f * sin(i), -cos(a), 0.4f * w + i, l, i); }
+    }
+    /** A figure made of nothing but petals: head, body, arms, legs, loosely heaped; it raises its arms. */
+    private static void shape(MagicMesh m, float x, float z, float a, float form, float t, int salt) {
+        float sx = -sin(a), sz = cos(a), lift = 0.5f + 0.5f * sin(0.12f * t + salt); for (int i = 0, n = m.some(64, 40); i < n; i++) { int p = i % 8; float r1 = rnd(i, 111 + salt) - 0.5f, r2 = rnd(i, 112), s = 0, h; if (p == 0) { h = 1.50f + 0.42f * r2; s = 0.40f * r1; } else if (p < 4) { h = 0.72f + 0.72f * r2; s = 0.44f * r1; } else if (p < 6) { float g = p == 4 ? 1 : -1; s = g * (0.30f + 0.55f * r2 * (0.4f + 0.6f * lift)); h = 1.36f + r2 * (0.75f * lift - 0.45f) + 0.10f * r1; } else { s = (p == 6 ? 0.13f : -0.13f) + 0.18f * r1; h = 0.74f * r2; }
+            float far = 1.6f * (1 - form) * (0.4f + rnd(i, 113)), b = TAU * rnd(i, 114); leaf(m, x + sx * s + far * cos(b), G + 0.1f + h + 0.6f * (1 - form) * rnd(i, 115), z + sz * s + far * sin(b), sx * r1 + 0.2f * cos(b), -1, sz * r1 + 0.2f * sin(b), a + 0.8f * (r2 - 0.5f), 0.30f * smooth(form * 2), i); }
+    }
+
+    // ------------------------------------------------------------------ Clones of the Beautiful Me
+    static final float HIT = 53, HIT2 = 88;
+    static float cx, cyy, cz, ca;
+    /** Where the double k is at t: three places, turning as the server turns them, 0.12 rad a tick; before him they fly higher and further out, over the line of sight. */
+    static void station(int k, float t) { float round = 0.12f * t + TAU * k / 3; ca = round + 0.06f * sin(2 * round); float front = (float) Math.pow(clamp(cos(ca)), 1.5f), out = (3.2f + 1.3f * front) * ease((t - 4) / 8); cx = cos(ca) * out; cz = sin(ca) * out; cyy = G + (0.28f + 1.45f * front + 0.12f * sin(0.2f * t + 2 * k)) * smooth((t - 6) / 8); }
+    /** He crosses his arms, throws them wide, and three of him step out of his own body and take off. Which is he? They pose, each in its own way, circle him and throw petals every half second. One that is struck goes to pieces in petals, and closes again further on. */
+    private static void clones(MagicMesh m, float t, float dur, float len) {
+        boolean own = own(m); float gone = 1 - smooth((t - dur + 6) / 5);
+        for (int o = 0; o < 3; o++) {
+            int k = o; station(k, t); float x = cx, y = cyy, z = cz, a = ca, end = PARTED + 3 * k, hit = k == 0 ? HIT : k == 1 ? HIT2 : 999, broke = hit < 900 ? 1.35f * smooth((t - hit) / 9) * (1 - smooth((t - hit - 13) / 9)) : 0, fall = Math.max(broke, 1.35f * smooth((t - end) / 12)); if (t < 4) continue;
+            float q = t % 10, th = t > 15 && t < PARTED ? smooth(q / 1.5f) * (1 - smooth((q - 3.5f) / 4)) : 0, own1 = smooth((t - 7) / 8), face = (float) Math.atan2(-z, len - x);
+            for (int i = 0; i < 18; i++) A[i] = mix(POSE[i], mix(k == 0 ? SKY[i] : k == 1 ? BROW[i] : WIDE[i], THROW[i], th), own1);
+            float lean = own1 * (0.16f + 0.20f * Math.max(0, cos(ca)));
+            // the petals it draws behind it on its way
+            int n = 12; for (int i = 0; i < n; i++) { station(k, Math.max(4, t - 9.5f * (1 - i / (n - 1f)))); X[i] = cx; Y[i] = cyy + 0.45f + 0.10f * sin(0.9f * i + 0.3f * t); Z[i] = cz; } river(m, n, 0.05f, 0.42f, 1.7f, 0.10f * t, LIGHT, PINK, clamp((t - 6) / 5) * (1 - smooth((t - end) / 6)) * (broke > 0.4f ? 0.5f : 1));
+            if (!own || t > 8.5f) likeness(m, x, y, z, face * own1, lean, fall, t > end ? 0.2f : 1.5f * cos(face), t > end ? -0.5f : 0.3f, t > end ? 0.2f : 1.5f * sin(face), t, k * 9 + 3);
+            if (hit < 900) burst(m, x, y + 1.0f, z, t - hit - 0.5f, 1.7f, 46, 22, 400 + 9 * k); burst(m, x, y + 0.9f, z, t - end - 3, 1.3f, 34, 18, 430 + 9 * k);
+            for (int i = 0, c = m.some(20, 10); i < c; i++) { float f = (t / (13 + 8 * rnd(i, 441)) + rnd(i, 442)) % 1; if (t < 8 || t > end) break; station(k, Math.max(4, t - 11 * f)); float b = TAU * rnd(i, 443); leaf(m, cx + 0.55f * cos(b), Math.max(G + 0.03f, cyy + 1.7f * rnd(i, 444) - 0.8f * f), cz + 0.55f * sin(b), sin(ca), -0.4f, -cos(ca), 0.3f * t + i, 0.21f * smooth(f * 6) * smooth((1 - f) * 5), i); }
+            // what it throws, every half second
+            station(k, t - q); float ax = cx + 0.6f, ay = cyy + 1.3f, az = cz; if (t > 15 && t - q < PARTED && fall < 0.3f) for (int i = 0; i < 7; i++) { float f = (q - 1.2f - 0.3f * (i % 4)) / 5.2f; if (f <= 0 || f >= 1) continue; int v = i + 8 * (k + 3 * ((int) (t / 10) % 7)); float ty = -0.35f + 0.9f * (rnd(v, 451) - 0.5f), tz = 0.6f * (rnd(v, 452) - 0.5f), arc = (rnd(v, 453) - 0.5f) * 1.6f * sin(PI * f) + (cz < 0 ? -0.5f : 0.5f) * sin(PI * f); leaf(m, mix(ax, len, f), mix(ay, ty, f), mix(az, tz, f) + arc, len - ax, ty - ay, tz - az, 1.2f * t + i, 0.36f, i); }
+        }
+        // out of his own body: petals run off him to three sides
+        for (int i = 0, n = m.some(90, 44); i < n; i++) { int k = i % 3; float q = (t - 2.5f - 5 * rnd(i, 461)) / 9; if (q <= 0 || q >= 1) continue; station(k, 13); float b = TAU * rnd(i, 462), h = 1.8f * rnd(i, 463), x = mix(0.3f * cos(b), cx, ease(q)), z = mix(0.3f * sin(b), cz, ease(q)); if (own && x > 0 && Math.abs(z) < 0.45f * x + 0.4f) continue; leaf(m, x + 0.3f * sin(4 * q + b), G + 0.1f + h + 0.4f * sin(PI * q), z + 0.3f * cos(4 * q + b), cx, 0.2f, cz, 5 * q + i, 0.27f * smooth(q * 6) * smooth((1 - q) * 4), i); }
+        for (int i = 0; i < 40; i++) { float a = TAU * rnd(i, 471), r = 1.8f + 2.8f * rnd(i, 472); lies(m, cos(a) * r, sin(a) * r, 5 * a, 0.23f * smooth((t - 12 - 2.2f * i) / 4) * gone); }
+    }
+
+    // ------------------------------------------------------------------ Petal Step
+    static final float STRUCK = 17;
+    static float way(float t) { return 9 * ease((t - 2) / 5); }
+    /** 0 = he is there, 1.35 = he is all petals. */
+    static float apart(float t) { return 1.35f * smooth((t - 1.2f) / 2.0f) * (1 - smooth((t - 5.2f) / 4.5f)); }
+    /** He goes to pieces in petals, the petals pour nine blocks along the ground, and there he closes again. Where he stood, he still stands, whole, and smiles: a false image. Whoever strikes it strikes petals. */
+    private static void step(MagicMesh m, float t, float dur, float len) {
+        boolean own = Math.abs(m.eye(0) - way(t)) < 1 && Math.abs(m.eye(2)) < 1 && Math.abs(m.eye(1)) < 1; float at = way(t), gone = 1 - smooth((t - dur + 7) / 6), dry = smooth((t - 9) / 9), head = Math.min(10.6f, at + 1.0f), tail = Math.max(0.5f, 9.4f * smooth((t - 5) / 11));
+        // what stays behind
+        if (t > 1.2f && t < STRUCK + 13 && (!own || at > 1.7f)) { pose(STAND, STAND, 0); likeness(m, 0, G - 0.03f, 0, 0.10f, 0, t < STRUCK ? 0 : 1.35f * smooth((t - STRUCK) / 11), -1.7f, 0.35f, 0.35f, t, 77); burst(m, 0, -0.55f, 0, t - STRUCK, 1.7f, 60, 26, 500); }
+        // the pour: three rivers low over the ground, one inside the other, ragged at the head
+        if (head - tail > 0.6f && dry < 1) for (int k = 0; k < 5; k++) { int n = 18; float s = k == 0 ? 0 : k % 2 == 0 ? -1 : 1, h = head - 0.5f * k * 0.6f, l = tail + 0.35f * k; if (own && k == 0 || h - l < 0.8f) continue; for (int i = 0; i < n; i++) { float f = i / (n - 1f), e = sin(PI * Math.min(1, f * 1.1f)); X[i] = mix(l, h, f); Z[i] = s * (k > 2 ? 0.95f : 0.50f) * e + 0.18f * sin(6 * f - 0.6f * t + 2 * k); Y[i] = G + (k == 0 ? 0.75f : k > 2 ? 0.35f : 0.95f) + 0.35f * e * (k % 2) + 0.14f * sin(8 * f + k - 0.5f * t); } river(m, n, 0.40f, k == 0 ? 0.95f : 0.62f, 2.6f, 0.20f * t + 0.3f * k, k < 3 ? LIGHT : PINK, k == 0 ? LILAC : PINK, clamp((t - 1.5f) / 1.5f) * (1 - dry)); }
+        for (int i = 0; i < 9; i++) { float born = 2 + 0.55f * i, q = (t - born) / 11, x = way(born) - 0.3f; if (q <= 0 || q >= 1) continue; float s = i % 2 == 0 ? 1 : -1; if (own && i > 4) continue; puff(m, x, G + 0.45f + 0.35f * q, s * (0.55f + 0.9f * ease(q)), (0.55f + 0.35f * rnd(i, 511)) * (0.6f + 0.6f * ease(q)), i + q, i, LIGHT, LILAC, smooth(q * 8) * (1 - q * q)); }
+        // he himself, on the way and closing again
+        float ap = apart(t); if (!own && ap > 0) { for (int i = 0; i < 18; i++) A[i] = POSE[i]; likeness(m, at, G - 0.03f, 0, 0, 0, ap, t < 5 ? 1.8f : -2.2f, 0.25f, 0, t, 55); }
+        for (int i = 0, n = m.some(170, 74); i < n; i++) { float late = 4.5f * rnd(i, 521), q = (t - 8 - late) / (9 + 9 * rnd(i, 522)), s = (rnd(i, 523) - 0.5f) * 2.9f, x = way(Math.max(0, t - 0.3f * late)) + 2.6f * smooth((t - 5) / 7) * rnd(i, 525) - 1.3f * rnd(i, 526), y = G + 0.15f + 1.8f * rnd(i, 524); if (t < 1.4f + 0.5f * late) continue; if (own && Math.abs(s) < 0.75f) s = s < 0 ? s - 0.75f : s + 0.75f; if (q >= 1) { lies(m, x, s, i, 0.24f * gone); continue; } if (q > 0) y = mix(y, G, q * q); leaf(m, x, y, s, 1, 0.2f * sin(t + i) - Math.max(0, q), 0.3f * sin(i), 0.4f * t + i, 0.27f * smooth((t - 1.4f - 0.5f * late) / 2) * (own ? smooth((len(x - at, y, s) - 0.8f) / 1.4f) : 1), i); }
+        // where he comes to a stand the pour splits and runs out to both sides of him
+        float open = ease((t - 6) / 8), ebb = smooth((t - 12) / 11); if (open > 0 && ebb < 1) for (int k = 0; k < 4; k++) { int n = 12; float s = k % 2 == 0 ? 1 : -1, far = 1 + 0.35f * (k / 2); for (int i = 0; i < n; i++) { float f = i / (n - 1f) * open; X[i] = 9.7f + 0.4f * (k / 2) + 2.6f * f * far - 0.7f * f * f; Z[i] = s * (0.45f + 2.5f * f * f * far); Y[i] = G + 0.35f + (0.9f + 0.5f * (k / 2)) * sin(PI * 0.75f * f) * (1 - 0.7f * ebb) + 0.1f * sin(6 * f + k); } river(m, n, 0.42f, 0.24f, 3.2f, 0.14f * t, k < 2 ? LIGHT : PINK, k < 2 ? PINK : LILAC, 1 - ebb); }
+    }
+    // ------------------------------------------------------------------ for the veil
+    /** He goes to pieces where he stands and closes again at the end. */
+    static void vanish(MagicMesh m, float t, float fall) { for (int i = 0; i < 18; i++) A[i] = POSE[i]; likeness(m, 0, G - 0.03f, 0, 0, 0, fall, 0.9f, 0.7f, 0.5f, t, 21); }
+    /** A false image that runs out of the veil at angle a, born at the tick it starts, and bursts five blocks on. */
+    static void decoy(MagicMesh m, float a, float t, int salt) {
+        if (t <= 0 || t > 44) return; float r = 1.6f + 0.21f * Math.min(t, 26), step = 40 * sin(0.75f * t) * (1 - smooth((t - 25) / 3)), fall = Math.max(1.35f * (1 - smooth(t / 7)), 1.35f * smooth((t - 27) / 10)), x = cos(a) * r, z = sin(a) * r;
+        for (int i = 0; i < 18; i++) A[i] = STAND[i]; A[0] = -4; A[3] = 8; A[6] = -step; A[7] = 0; A[9] = step; A[10] = 0; A[12] = step; A[15] = -step; likeness(m, x, G - 0.03f, z, a, 0.06f, fall, t < 20 ? -1.6f * cos(a) : 0.5f, 0.4f, t < 20 ? -1.6f * sin(a) : 0.6f, t, salt); burst(m, x, G + 1, z, t - 28, 1.5f, 24, 12, 540 + salt);
+        int n = 9; for (int i = 0; i < n; i++) { float b = mix(Math.max(1.2f, r - 2.6f), r, i / (n - 1f)); X[i] = cos(a) * b; Z[i] = sin(a) * b; Y[i] = G + 0.35f + 0.1f * sin(2 * b + 0.3f * t); } river(m, n, 0.10f, 0.45f, 1.3f, 0.1f * t, LIGHT, LILAC, clamp(t / 4) * (1 - smooth((t - 24) / 8)));
+    }
+    /** The low bank of petals that rolls round the hidden mage; half of it only, so that the far one is drawn first. Two rivers bind the heaps together. */
+    static void bank(MagicMesh m, float t, float on, boolean near, boolean own) {
+        if (on < 0.05f) return; float eye = (float) Math.atan2(m.eye(2), m.eye(0)), spin = 0.03f * t, step = TAU / 22; int far = Math.round((eye + PI - spin) / step);
+        for (int j = near ? 11 : 0; j < (near ? 22 : 11); j++) { int o = (j + 1) / 2 * (j % 2 == 0 ? -1 : 1), id = Math.floorMod(far + o, 22); float a = spin + (far + o) * step, r = 2.7f + 1.3f * rnd(id, 561), half = (0.55f + 0.75f * rnd(id, 563)) * (0.5f + 0.5f * on) * (own ? 0.75f : 1), h = 0.68f * half + 0.75f * rnd(id, 562) * rnd(id, 565) + 0.10f * sin(0.13f * t + id); puff(m, cos(a) * r, G + h, sin(a) * r, half, 0.4f * (rnd(id, 564) - 0.5f), id, id % 3 == 0 ? PINK : LIGHT, id % 3 == 0 ? DUSK : LILAC, on); }
+        for (int k = 0; k < 2; k++) { int n = 16; for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = eye + (near ? 0 : PI) + (f - 0.5f) * 3.4f, r = 3.5f + 0.5f * k + 0.35f * sin(3 * a + k + 0.05f * t); X[i] = cos(a) * r; Z[i] = sin(a) * r; Y[i] = G + (own ? 0.05f : 0.45f) + (own ? 0.3f : 0.5f) * k + 0.28f * sin(2.6f * a - 0.09f * t + 2 * k); } river(m, n, own ? 0.16f : 0.32f, own ? 0.18f : 0.36f, 3.6f, 0.05f * t + 0.4f * k, k == 0 ? LIGHT : PINK, LILAC, on * 0.95f); }
+    }
+}

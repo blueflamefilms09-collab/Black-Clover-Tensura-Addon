@@ -1128,3 +1128,7 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 ## Star, second try: the star itself (29 Dec; a drawing, waits for the owner's yes)
 - NEW film `previews/epic_star_light_1.mp4`, draft `drafts/magic_epic/star2/`: a ball of 210 needles of light in real depth, Yuno's ice blue and violet, the basic one white and gold. 533 faces at most, 85 in the reduced mode. Next: Stellar Star Rain and the other Star spells with it.
 - Cotton and Food: what each page should do, `cotton_food_functions.md` (proposal).
+
+## New slash and Cherry Blossom illusions (29 Dec; drawings, wait for the owner's yes)
+- `previews/epic_slash_new_1.mp4`, draft `drafts/magic_epic/slash2/` (`HqEdge`, 1,075 faces): white and gold, three directions, hit, glowing cut, furrow. To fix: four-pointed sparkle, seed-like sparks.
+- `previews/epic_cherry_illusions_1.mp4`, draft `drafts/magic_epic/cherry2/`: clones (426 faces), Blizzard (1,158), Petal Step (463), Petal Veil (2,342: too many, to be cut). Lists: `cherry_slash_proposals.md`.

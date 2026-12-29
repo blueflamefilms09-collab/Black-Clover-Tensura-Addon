@@ -1,0 +1,33 @@
+"""Own sheet of the illusion pages, painted from noise of our own (no picture of the show goes in). 1024: x 0-.5 eight puffs of petals (2 x 4) | .5-.625 the earlier loose stream | .625-.75 the earlier dry stroke | .75-.875 a dense river of petals | .875-1 eight single petals. The alpha is the height: low = deep colour, high = pale."""
+import numpy as np, math; from PIL import Image, ImageDraw
+rng = np.random.default_rng(41); S = 1024
+def noise(h, w, cy, cx):
+    a = rng.random((cy, cx)); y = np.arange(h) / h * cy; x = np.arange(w) / w * cx; i, j = y.astype(int), x.astype(int); f, g = y - i, x - j; f = (f * f * (3 - 2 * f))[:, None]; g = g * g * (3 - 2 * g); A = lambda p, q: a[np.ix_(p % cy, q % cx)]
+    return (A(i, j) * (1 - g) + A(i, j + 1) * g) * (1 - f) + (A(i + 1, j) * (1 - g) + A(i + 1, j + 1) * g) * f
+def fbm(h, w, cy, cx, n=4):
+    s = t = 0; k = 1
+    for _ in range(n): s = s + k * noise(h, w, cy, cx); t += k; k *= .55; cy *= 2; cx *= 2
+    return s / t
+def shape(cx, cy, a, l, w): return [(cx + l * x * math.cos(a) - w * y * math.sin(a), cy + l * x * math.sin(a) + w * y * math.cos(a)) for x, y in ((-1, 0), (-.45, .7), (.25, 1), (.85, .55), (.70, 0), (.85, -.55), (.25, -1), (-.45, -.7))]
+def stamp(h, w, full, light, n, l0, l1, flow=None, wrap=False):
+    im = Image.new('L', (w * 2, h * 2)); d = ImageDraw.Draw(im); pts = []
+    while len(pts) < n:
+        x, y = rng.random() * w, rng.random() * h
+        if full[int(y), int(x)] > rng.random(): pts.append((x, y))
+    for i, (x, y) in enumerate(pts):
+        v = light[int(y), int(x)] * (.45 + .55 * i / n) + .22 * (rng.random() - .5); a = rng.random() * 6.3 if flow is None else flow + .9 * (rng.random() - .5); l = l0 + (l1 - l0) * rng.random() ** 2
+        for o in ((0, -h, h) if wrap else (0,)): d.polygon(shape(2 * x, 2 * (y + o), a, 2 * l, l * (.7 + .5 * rng.random())), fill=int(255 * min(1, max(.30, v))))
+    return np.asarray(im.resize((w, h), Image.LANCZOS), float) / 255
+out = np.ones((S, S, 4)); out[..., 3] = 0; P = 256; y, x = np.mgrid[-1:1:P * 1j, -1:1:P * 1j]; R = np.hypot(x, y)
+for k in range(8):
+    n = fbm(P, P, 4, 4); lump = fbm(P, P, 6, 6, 3); gy, gx = np.gradient(lump); full = np.clip((.80 - R + 1.0 * (n - .5)) * 5, 0, 1) * (R < .90) + .05 * (R < .94); light = np.clip(.68 - .22 * y - .08 * x + 7 * gy + .5 * (n - .5), .34, .98); body = np.clip((.74 - R + 1.0 * (n - .5)) * 9, 0, 1) * light * .86
+    s = stamp(P, P, full, light, 2300, 2.6, 5.5); out[k // 2 * P:k // 2 * P + P, k % 2 * P:k % 2 * P + P, 3] = np.maximum(s, body)
+old = np.asarray(Image.open('old_sheet.png').convert('RGBA'), float) / 255; out[:, 512:768] = np.tile(old, (4, 1, 1))
+u = np.linspace(-1, 1, 128)[None, :]; n = noise(S, 128, 26, 2) * .6 + noise(S, 128, 60, 5) * .4; hair = noise(S, 128, 7, 22) * .6 + noise(S, 128, 16, 40) * .4; r = np.abs(u + .25 * (noise(S, 128, 9, 1) - .5)); full = np.clip((.62 - r + .75 * (n - .5)) * 5, 0, 1) + .04; light = np.clip(.62 - .22 * u + .75 * (hair - .5), .32, .98); body = np.clip((.55 - r + .75 * (n - .5)) * 8, 0, 1) * light * .9
+s = stamp(S, 128, full, light, 3600, 2.4, 5.0, math.pi / 2, True); out[:, 768:896, 3] = np.maximum(s, body)
+for k in range(8):
+    y, x = np.mgrid[1:0:128j, -1:1:128j]; f = y; w = [.62, .55, .70, .50][k % 4] * np.clip(np.sin(np.pi * np.clip(f, 0, 1) ** .85), 0, 1) ** .8; notch = np.abs(x) * .55 + (.93 if k < 4 else .99); skew = x + (.18 if k % 2 else -.12) * np.sin(np.pi * f); inside = (np.abs(skew) < w) & (f < np.minimum(1, notch)) & (f > .02)
+    v = .40 + .58 * np.clip(f * 1.15, 0, 1) - .16 * (skew > .12 * (1 + k % 3)) - .10 * (np.abs(skew) < .03) * (f < .6); im = np.where(inside, np.clip(v, .32, 1), 0); out[k * 128:k * 128 + 128, 896:, 3] = im
+Image.fromarray((np.clip(out, 0, 1) * 255).astype('uint8')).save('tex/magic_own_draft.png', optimize=True)
+Image.open('tex/skin_steve.png').convert('RGBA').save('tex/magic_kit_draft.png')
+a = Image.fromarray((out[..., 3] * 255).astype('uint8')); a.save('ref/sheet_alpha.png')
