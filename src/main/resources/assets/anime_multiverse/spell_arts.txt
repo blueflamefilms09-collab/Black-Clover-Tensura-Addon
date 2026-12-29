@@ -1173,3 +1173,20 @@ geode_burst EARTHFAM_CAST=cast EARTHFAM_BURST=burst
 talos_doll_army EARTHFAM_ZONE=hide MAGIC_CIRCLE=hide EARTHFAM_BURST=burst +zone:80
 colossal_ore_fist EARTHFAM_BURST=hide +front@0.1:36
 ultimate_mineral EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:232
+@ stone book_stone
+attribute_bolt EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+attribute_cut EARTHFAM_BURST=front!*15:36
+attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=burst
+attribute_domain EARTHFAM_ZONE=zone*1.25:34 EARTHFAM_BURST=burst
+attribute_guard EARTHFAM_BURST=hide +zone:180
+stone_sentinel EARTHFAM_BURST=burst
+stone_wall EARTHFAM_BURST=front!:200
+pebble_shot EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+stone_fist EARTHFAM_BURST=cast
+stone_skin EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
+granite_lance STONE_SPIKES=front*11.7:30 EARTHFAM_BURST=burst
+pillar_burst STONE_SPIKES=burst:30 EARTHFAM_BURST=burst
+boulder_drop EARTHFAM_ZONE=zone*1.6:22 EARTHFAM_BURST=burst
+quarry_collapse MAGIC_CIRCLE=zone*1.6 STONE_SPIKES=hide EARTHFAM_BURST=burst
+colossus_stampede STONE_SPIKES=front*11.7:40 EARTHFAM_BURST=burst
+ultimate_stone EARTHFAM_ZONE=hide BOSS_STONE_COLUMN=hide EARTHFAM_BURST=hide +front~s:232
