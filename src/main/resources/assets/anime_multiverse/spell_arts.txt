@@ -1377,3 +1377,20 @@ vine_whirl VINE_FX2=zone*3
 sapping_vine VINE_FX1=cast VINE_FX3=frontburst:26 VINE_FX2=hide
 creeping_overgrowth MAGIC_CIRCLE=zone*1.6:100 VINE_FX2=hide
 ultimate_vine VINE_FX2=hide VINE_FX3=hide +front~s:262
+@ scale book_scale
+attribute_bolt SCALE_FX1=cast SCALE_FX3=burst
+attribute_cut SCALE_FX1=cast:26
+attribute_field SCALE_FX2=zone MAGIC_CIRCLE=hide
+attribute_domain SCALE_FX3=zone*6:40
+attribute_guard SCALE_FX3=burst
+scale_volley SCALE_FX1=cast! SCALE_FX3=burst
+scale_serpent SCALE_FX2=front:32
+scale_shield +front:40
+scale_mail SCALE_FX3=burst:400
+scale_tide SCALE_FX2=zone*7:40 SCALE_FX3=hide
+scale_dart SCALE_FX1=cast SCALE_FX3=burst
+scale_slide SCALE_FX1=cast:22
+scale_cyclone SCALE_FX3=zone*5:34
+scale_dragon_tail SCALE_FX1=cast:26
+scale_reef SCALE_FX2=zone MAGIC_CIRCLE=hide
+ultimate_scale SCALE_FX2=hide SCALE_FX3=hide +front~s:252
