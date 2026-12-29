@@ -114,7 +114,7 @@ public final class CloakScreen extends Screen {
         pages.mx = (mx - ox) / s; pages.my = (my - oy) / s;
         canvas.begin(g, s, ox, oy); pages.draw(now()); canvas.end();
         figure(g, 215, 200, 62, yaw); g.flush();
-        if (!pages.gear) { g.enableScissor((int) (ox + 268 * s), (int) (oy + 52 * s), (int) (ox + 312 * s), (int) (oy + 146 * s)); figure(g, 290, 140, 38, yaw + 177); g.disableScissor(); }
+        g.enableScissor((int) (ox + 268 * s), (int) (oy + 52 * s), (int) (ox + 312 * s), (int) (oy + 146 * s)); figure(g, 290, 140, 38, yaw + 177); g.disableScissor();
         super.render(g, mx, my, p);
         if (!pages.tip.isEmpty()) g.renderTooltip(font, pages.tip.stream().flatMap(x -> font.split(Component.literal(x), 200).stream()).toList(), mx, my);
     }
