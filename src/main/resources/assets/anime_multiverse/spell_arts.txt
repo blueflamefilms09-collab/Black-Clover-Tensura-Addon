@@ -538,7 +538,7 @@ grand_transmutation TRANSMUTATION_FX2=zone*1.5:60 TRANSMUTATION_FX3=hide
 alchemic_blades TRANSMUTATION_FX3=burst*1.5:32
 flowering TRANSMUTATION_FX2=zone*2.25:78 TRANSMUTATION_FX3=hide +run@3:30
 transmuted_sentinel TRANSMUTATION_FX2=zone*1.5:50 TRANSMUTATION_FX3=burst*2
-transformation_guise ALCHEMY_CIRCLE=hide TRANSMUTATION_FX1=hide MAGIC_CIRCLE_EXPLOSION=burst:34
+transformation_guise ALCHEMY_CIRCLE=hide TRANSMUTATION_FX1=hide MAGIC_CIRCLE_EXPLOSION=frontburst:34
 alchemic_copper_bolts TRANSMUTATION_FX1=cast*1.5 TRANSMUTATION_FX3=burst*2
 alchemic_sand_shower TRANSMUTATION_FX1=cast:22
 alchemic_rubber_spring TRANSMUTATION_FX2=front*1.8:26
