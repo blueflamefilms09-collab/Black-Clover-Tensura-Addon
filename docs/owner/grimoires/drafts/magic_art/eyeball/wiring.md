@@ -1,19 +1,18 @@
-# Eyeball Magic: class EyeballSpells, 15 spells. Rows in rows.txt.
+# Eyeball Magic drawings, wiring
 
-## Figures and pictures (made in Blender with models.py)
-eyeball_big, eyeball_mid, eyeball_tiny, eyeball_lidded, eyeball_book, eyeball_stone (assets/anime_multiverse/paint_figures/), tex/magic_kit_draft.png
+Class: `HqEyeball.java` (package vfx.client.flow, all 16 pages of book_eyeball, the Ultimate included). Rows: `rows.txt`.
+It replaces the earlier `EyeballSpells.java` hand-over.
 
-## Needs code
-- roving_eyes, eyeball_volley: one figure per bolt that follows its own bolt and target (with "!" only the first bolt's line is drawn).
-- petrifying_gaze, catoblepas_s_evil_eye: the stone and the vein cage stay where hit; a following effect on the target would keep them on a moving boss.
-- scouting_eyes, jamming_gaze_field: the drawing marks the spot only; eyes that turn toward seen foes would need their positions.
+Figures (Blender, `models.py`): the earlier great, mid, tiny and lidded eyes, open grimoire and stone, with the red veins
+taken out (no-gore rule), violet tails of light made thinner, gold rims on the lids.
 
-## Sources
-- .github/wiki/eyeball_magic.txt (Eyeball Magic, free-floating eyes that move and share sight)
-- Black Clover wiki "Catoblepas's Evil Eye" (search summary only: many floating eyes spread over a wide area; the page itself gave HTTP 402)
-- the rest: the mod's descriptions and code; eyeball_volley, optic_beam, eyeball_storm are marked original in docs/magic/pages15_batch2.md
+Needs code (nothing done, looks only):
+- Roving Eyes, Eyeball Volley: `!` keeps only the first bolt's line, so all the eyes of one cast go to that one.
+- Petrifying Gaze, Evil Eye: stone and mark stay where the hit was; following the caught one needs a following effect.
+- Scouting Eyes and Jamming Field mark the spot only.
 
-## Not happy with
-- the lidded great eye still looks helmeted from behind and above (jamming field, evil eye)
-- from 10 blocks behind, the burst of petrify, roving, swarm, guardian and the jam cross reads small
-- swarm and storm are busy in the third-person view near the caster
+Sources: `.github/wiki/eyeball_magic.txt`; "Catoblepas's Evil Eye" from a search summary only (wiki page refused the fetch).
+Japanese wiki not used. Iris colour: canon gives none found, red is the mod's.
+
+Not happy with: the lidded great eye looks like a helmet from behind; small bursts are tiny from ten blocks back;
+Swarm and Storm are busy. Stills only: movement, sound, feel and multiplayer were not checked.

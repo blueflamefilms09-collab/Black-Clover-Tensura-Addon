@@ -6,7 +6,7 @@ L.K = 1.0
 
 def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
 for k, c in {'white': '9A7486 C4A6A8 DECBBE F2E6D6 FFF8EA', 'iris': '4A0008 8E0614 D4141E FF4230 FF8A4C', 'ink': '050205 0C0408 160810 24101C 38202C',
-             'flesh': '3A0A1C 6A1C30 9C3248 C85866 EC8C8A', 'nerve': '46081A 7C162A B02C3C D85254 F48A7C', 'gray': '32323A 505058 74747C 98989E C0C0C2',
+             'flesh': '1A0A30 2E1650 482878 6844A4 9470CC', 'nerve': '24104A 40207C 6436B0 9060E0 C8A0FF', 'gray': '32323A 505058 74747C 98989E C0C0C2',
              'paper': 'B49A78 D4BC94 E8D6B0 F6E9CA FFF8E4', 'cover': '1C040C 3A0A18 5A1224 7C1E32 A03444', 'gold': '4A2A08 8A5510 C98A1C F0BC34 FFE070'}.items():
     R[k] = ramp(c)
 
@@ -21,15 +21,6 @@ def paint(f, light):
         v = .80 + (g.random((h, w)) - .5) * .16
         edge = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)); v -= .08 * (edge < 1)
         out = base(v, .5)
-        if min(h, w) > 2:                      # red veins that creep in from the edges, forking
-            for k in range(max(1, (w + h) // (6 if art == 'back' else 9))):
-                side = g.integers(4); a, b = {0: (0, g.integers(w)), 1: (h - 1, g.integers(w)), 2: (g.integers(h), 0), 3: (g.integers(h), w - 1)}[int(side)]
-                a, b = int(a), int(b); da, db = (h / 2 - a), (w / 2 - b)
-                for s in range(int(max(w, h) * (.55 if art == 'back' else .38))):
-                    if not (0 <= a < h and 0 <= b < w): break
-                    out[a, b] = (176, 26, 40) if s < 3 else (214, 88, 92)
-                    if g.random() < .5: a += int(np.sign(da)) if g.random() < .7 else int(g.integers(-1, 2))
-                    else: b += int(np.sign(db)) if g.random() < .7 else int(g.integers(-1, 2))
     if art == 'iris':
         r = np.maximum(np.abs(x - (w - 1) / 2) / (w / 2), np.abs(y - (h - 1) / 2) / (h / 2)); v = np.where(r > .88, .1, np.where(r > .5, .55, .74)) + (g.random((h, w)) - .5) * .22 + .12 * (y > h / 2) * (r <= .76)
         out = flat(v)
@@ -39,11 +30,7 @@ def paint(f, light):
     if art == 'lid':
         v = .52 + (noise(g, h, w, 3) - .5) * .34 + (g.random((h, w)) - .5) * .12 - .20 * ((y % 3 == 2) & (noise(g, h, w, 5) > .45)) + .12 * (y < 1)
         out = base(v)
-        for k in range(max(1, w // 6)):
-            b = int(g.integers(w))
-            for a in range(int(g.integers(1, h + 1))):
-                out[a, max(0, min(w - 1, b + int(g.integers(-1, 2))))] = (120, 20, 44)
-    if art == 'margin': out = base(.2 + (g.random((h, w)) - .5) * .2)
+    if art == 'margin': out = np.array([236, 188, 68]) * (.85 + .3 * g.random((h, w)))[..., None].clip(0, 1.05); out = np.clip(out, 0, 255)
     if art == 'nerve':
         v = .55 + .26 * np.sin((x * 2.1 + y * .7)) + (g.random((h, w)) - .5) * .18; out = base(v)
     if art == 'stone':
@@ -78,10 +65,9 @@ def iris(gz, z):
 def nerve(body, n, z0):
     p = body; z = z0
     for i in range(n):
-        s = (3.4, 2.5, 1.7)[i]; l = (5.0, 4.6, 4.2)[i]
+        s = (2.2, 1.5, 0.9)[i]; l = (5.0, 4.6, 4.2)[i]
         p = bone('nerve%d' % (i + 1), p, 0, 0, z)
         c(p, 0, 0, z - l / 2, s, s, l, 'nerve', 'nerve')
-        if i == 0: c(p, 1.9, 1.0, z - 2.6, 1.0, 1.0, 3.4, 'nerve', 'nerve', rot=(20, -34, 0))
         z -= l - .5
 
 # the great eye: ball, a gaze that can rove, three lengths of nerve   joints 0 body, 1 gaze, 2 3 4 nerve
@@ -90,7 +76,7 @@ model('eyeball_big'); body = bone('body', -1, 0, 0, 0); ball(body); gz = bone('g
 model('eyeball_mid'); body = bone('body', -1, 0, 0, 0); ball(body, 1); gz = bone('gaze', body, 0, 0, 0); iris(gz, 6.2); nerve(body, 2, -5.8)
 # the tiny eye of the swarm   joints 0 body, 1 nerve
 model('eyeball_tiny'); body = bone('body', -1, 0, 0, 0); c(body, 0, 0, 0, 10, 10, 10, 'white', 'back'); c(body, 0, 0, 5.3, 8, 8, .6, 'iris', 'iris'); c(body, 0, 0, 5.9, 4.8, 5.8, .5, 'ink', 'pupil'); c(body, 1.7, 1.8, 6.3, 1.9, 1.9, .3, 'white', 'glint')
-t = bone('nerve1', body, 0, 0, -5); c(t, 0, 0, -8, 3, 3, 6, 'nerve', 'nerve'); c(t, 0, 0, -13, 1.8, 1.8, 5, 'nerve', 'nerve')
+t = bone('nerve1', body, 0, 0, -5); c(t, 0, 0, -8, 1.8, 1.8, 6, 'nerve', 'nerve'); c(t, 0, 0, -13, 0.9, 0.9, 5, 'nerve', 'nerve')
 
 # an eye with lids that open and close   joints 0 body, 1 gaze, 2 upper lid, 3 lower lid   (turn lid: upper +x closes, lower -x closes)
 model('eyeball_lidded'); body = bone('body', -1, 0, 0, 0); ball(body); gz = bone('gaze', body, 0, 0, 0); iris(gz, 7.0)
@@ -117,3 +103,16 @@ model('eyeball_stone'); s = bone('body', -1, 0, 0, 0)
 c(s, 0, 0, 0, 9, 9, 9, 'gray', 'stone'); c(s, 2.4, 4.4, -1.4, 5, 3, 5, 'gray', 'stone', rot=(0, 18, 6)); c(s, -3.8, -2.2, 2.6, 4.4, 4.4, 4.4, 'gray', 'stone', rot=(10, 30, 0)); c(s, 3.6, -3, 3.2, 3.4, 3, 3.4, 'gray', 'stone', rot=(0, -20, 14))
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+from PIL import Image
+im = np.array(Image.open(sys.argv[1] + '/magic_kit_draft.png').convert('RGBA')); assert not im[448:].any()
+g = np.random.default_rng(3); y, x = np.mgrid[0:32, 0:32].astype(float)
+def put(u, pal, v):
+    p = ramp(pal); o = np.zeros((32, 32, 4), np.uint8); o[..., :3] = p[np.clip((v * len(p)).astype(int), 0, len(p) - 1)]; o[..., 3] = 255; im[448:480, u:u + 32] = o
+v = .62 + (g.random((32, 32)) - .5) * .2 - .22 * (((x + y) % 8) < 2)
+put(0, 'C4B8D0 DCD2E6 F2ECF6 FFFFFF', v)             # white
+put(32, '6A0410 A80E18 DC2428 FF5A40 FF9060', v)       # red
+put(64, '12082A 24104A 40207C 6436B0', v)              # deep violet
+put(96, 'FFE0D0 FFF0E8 FFFFFF', g.random((32, 32)))    # light
+put(128, '4A4A52 68686E 8A8A90 B0B0B4', .5 + (g.random((32, 32)) - .5) * .7)   # stone
+put(192, 'FFFFFF', x * 0)
+Image.fromarray(im).save(sys.argv[1] + '/magic_kit_draft.png', optimize=True)
