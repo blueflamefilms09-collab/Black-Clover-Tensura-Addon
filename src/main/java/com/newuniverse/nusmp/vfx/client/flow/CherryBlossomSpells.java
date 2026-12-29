@@ -59,7 +59,7 @@ final class CherryBlossomSpells extends MagicArt {
             case 8 -> { More.broad = r; Doubles.more(m, 0, t, dur, 0); More.grove(m, t, dur, 0); }
             case 13 -> { Doubles.more(m, 6, t, dur, 0); More.rain(m, t, dur, 0); }
             case 14 -> { Doubles.more(m, 7, t, dur, 0); More.thousand(m, t, dur); }
-            case 15 -> Likeness.clones(m, t, dur);
+            case 15 -> { Likeness.clones(m, t, dur); OwnEye.calm(m, t, dur); }
             case 16 -> Likeness.dance(m, t, dur);
             case 17 -> Likeness.blessing(m, t, dur);
             case 18 -> Likeness.scent(m, t, dur);
