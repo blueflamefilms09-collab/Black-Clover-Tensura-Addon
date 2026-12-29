@@ -1175,3 +1175,6 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - **Without the rule:** the five pages that move to Sword Summoning; the two pages that draw Licht's swords (they are how one gets a sword); Ripper Cut (Jack's own Slash Magic: his blades grow from his limbs).
 - Origin Flash no longer says that a sword appears in the hand.
 - Setting `swordMagicNeedsASword` (`blades-server.toml`, false = the old way). Admin `/multiverse blades check <player>`. Self-test `blades.sword`. Not seen in a game.
+
+## List: which armour pages really dress the player
+- `docs/owner/grimoires/armour_pages.md` (list only, nothing changed): 21 pages, the Spirit Dives and Nacht's Unite modes dress the player; 36 pages promise a suit and draw none; Ideal Closer is the clearest gap. Four proposals wait for the owner.
