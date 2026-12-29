@@ -1,4 +1,4 @@
-# How each custom Djinn is called up: two moves, `half` (the weapon and the weapon arm) and `full` (the whole armour). Read by the game (client DjinnMove) and by tools/blender/djinn/summon_film.py, which films it.
+# How a Djinn is called up: two moves, `half` (the weapon and the weapon arm) and `full` (the whole armour). Read by the game (client DjinnMove) and by tools/blender/djinn/summon_film.py, which films it.
 # <djinn> <sprite> <plates come from: ground sky hand back spin> <half: tick, how its element moves> <full: the same> (rise fall gather burst wave spiral fan)
 # half|full <tick> : lean turn roll rise : weapon arm up in out : other arm up in out : weapon leg, other leg, spread : look up
 # Degrees, against the ground: lean + forward; turn + to the wearer's left; arm up 0 hangs, 90 ahead, 180 overhead, negative behind; in = across the chest; out = away from the side; legs + ahead.
@@ -204,3 +204,165 @@ full 24 : 6 0 0 0 : 150 0 6 : 95 10 0 : 20 -20 10 : 10
 full 27 : 16 0 0 0 : 70 6 0 : 95 10 0 : 22 -22 10 : -8
 full 30 : 4 0 0 0 : 150 0 6 : 95 10 0 : 20 -20 10 : 10
 full 33 : 16 0 0 0 : 70 6 0 : 95 10 0 : 22 -22 10 : -8
+
+# The Djinns of Magi that put their light armour on the shared way: these moves are the Dark Djinn's (every other Dark Djinn uses the light one's move or act).
+
+# the crocodile's jaws snap; then it lies low and rolls up
+agares tooth ground 8 wave 16 burst
+half 5 : 12 0 0 0 : 155 0 8 : 25 0 8 : 30 -30 10 : 8
+half 10 : 22 0 0 0 : 92 12 0 : 78 12 0 : 44 -44 10 : -4
+half 15 : 8 0 0 0 : 150 0 10 : 20 0 10 : 30 -30 10 : 10
+half 22 : 20 0 0 0 : 88 0 6 : 10 0 24 : 40 -40 10 : 0
+full 7 : 78 0 0 0 : 72 0 35 : 72 0 35 : 62 -62 16 : 40
+full 15 : 80 18 0 0 : 72 0 40 : 72 0 40 : 66 -58 16 : 42
+full 20 : -14 0 0 3 : 160 0 30 : 160 0 30 : 4 -20 12 : 26
+full 25 : 26 0 0 0 : 70 0 30 : 70 0 30 : 40 -40 16 : -6
+full 35 : 14 0 0 0 : 50 0 34 : 50 0 34 : 30 -30 14 : 4
+
+# the stag scrapes the ground and throws its head back; wrapped in its wings, then open with a scream
+furfur arc back 17 burst 21 wave
+half 5 : 34 0 0 0 : -30 0 20 : -30 0 20 : 30 -36 6 : -30
+half 9 : 38 0 0 0 : -36 0 20 : -36 0 20 : -4 -36 6 : -34
+half 13 : 34 0 0 0 : -30 0 20 : -30 0 20 : 34 -36 6 : -30
+half 18 : -14 0 0 0 : 120 0 40 : -20 0 30 : 14 -18 6 : 34
+half 26 : -8 0 0 0 : 110 0 36 : -14 0 26 : 10 -14 6 : 24
+full 7 : 26 0 0 0 : 74 78 0 : 74 78 0 : 10 -10 2 : -34
+full 17 : 30 0 0 0 : 78 80 0 : 78 80 0 : 12 -12 2 : -38
+full 22 : 16 0 0 6 : 0 0 118 : 0 0 118 : -10 -26 12 : 40
+full 28 : 20 0 0 5 : 0 0 104 : 0 0 104 : -12 -28 12 : 36
+full 36 : 8 0 0 0 : 0 0 60 : 0 0 60 : 8 -8 8 : 10
+
+# the fan before the face is swept open; a dancer's turn on the toes
+paimon gust spin 14 burst 5 spiral
+half 5 : 0 -30 0 0 : 128 52 0 : -10 0 20 : 4 -22 2 : 4
+half 12 : 0 -36 4 0 : 130 54 0 : -10 0 22 : 4 -24 2 : 4
+half 17 : -6 30 -6 0 : 60 0 85 : 20 40 0 : -10 14 2 : 10
+half 24 : -2 14 -3 0 : 50 0 66 : 14 30 0 : -6 8 2 : 6
+full 5 : 10 -50 0 0 : 40 0 60 : 90 40 0 : 20 -20 3 : 0
+full 13 : -4 130 6 5 : 165 0 24 : 40 0 80 : 2 -30 3 : 14
+full 21 : -6 310 -6 8 : 40 0 84 : 165 0 24 : -30 2 3 : 14
+full 26 : 0 360 0 5 : 100 0 60 : 100 0 60 : 0 -16 3 : 10
+full 36 : 0 360 0 0 : 40 0 50 : 40 0 50 : 4 -12 3 : 4
+
+# the sword is pulled up out of the deep; the body hangs in the water with floating arms, then sinks
+vassago drop sky 5 spiral 6 rise
+half 6 : 58 0 0 0 : 38 0 4 : 10 0 40 : 72 -60 6 : 10
+half 14 : 52 0 0 0 : 40 0 4 : 10 0 44 : 72 -60 6 : 10
+half 22 : 0 10 0 0 : 140 0 20 : 10 0 24 : 14 -14 6 : 14
+half 27 : 0 8 0 0 : 132 0 20 : 8 0 20 : 12 -12 6 : 10
+full 8 : -12 0 6 4 : 60 0 70 : 60 0 70 : -6 -16 6 : 26
+full 16 : -16 0 -6 9 : 110 0 60 : 110 0 60 : -16 -6 6 : 34
+full 23 : -8 0 4 11 : 20 0 110 : 20 0 110 : -8 -18 6 : 20
+full 29 : 22 0 0 0 : 50 40 0 : 50 40 0 : 44 -44 6 : -10
+full 37 : 6 0 0 0 : 30 0 30 : 30 0 30 : 14 -14 6 : 0
+
+# a thief sneaks up, snatches and hides it at the chest; a fox crouches, springs and lands with its claws out
+valefor bolt back 13 gather 18 burst
+half 5 : 44 35 0 0 : -40 0 14 : 60 30 0 : 50 -56 4 : 26
+half 10 : 46 40 0 0 : -46 0 14 : 62 34 0 : 52 -58 4 : 28
+half 14 : 30 -38 0 0 : 108 8 0 : -50 0 20 : 62 -50 4 : 14
+half 20 : 8 -60 0 0 : 70 70 0 : -20 0 30 : 20 -24 4 : 8
+half 26 : 4 -30 0 0 : 84 20 0 : -14 0 24 : 16 -18 4 : 4
+full 6 : 56 0 0 0 : 56 0 16 : 56 0 16 : 62 -66 8 : 40
+full 14 : 60 0 0 0 : 60 0 18 : 60 0 18 : 64 -68 8 : 44
+full 19 : -10 0 0 14 : 130 0 50 : 130 0 50 : 24 -40 6 : 10
+full 24 : 36 0 0 0 : 70 0 40 : -30 0 50 : 56 -54 8 : 24
+full 35 : 26 0 0 0 : 58 0 34 : -24 0 44 : 44 -42 8 : 18
+
+# an archer draws the bow; the hunter feels the ground on one knee, then aims at the sky
+barbatos arrow ground 8 gather 6 rise
+half 5 : 0 45 0 0 : 40 0 10 : 40 50 0 : 12 -16 8 : 0
+half 11 : -4 55 0 0 : 90 -50 0 : 88 62 0 : 18 -20 8 : 0
+half 18 : -6 58 0 0 : 94 -54 0 : 92 -30 0 : 20 -22 8 : 4
+half 26 : 0 30 0 0 : 86 -26 0 : 10 0 26 : 12 -14 8 : 0
+full 7 : 48 20 0 0 : 10 0 30 : 44 0 6 : -62 74 6 : -16
+full 17 : 50 20 0 0 : 10 0 30 : 44 0 6 : -62 74 6 : -18
+full 24 : -18 40 0 0 : 140 -36 0 : 134 30 0 : 20 -24 10 : 34
+full 30 : -20 44 0 0 : 142 -38 0 : 130 -40 10 : 22 -26 10 : 38
+full 37 : -6 20 0 0 : 90 -16 0 : 20 0 40 : 12 -14 10 : 14
+
+# a fencer's salute and lunge; the hands wipe a mirror and part it
+gusion mirror hand 16 wave 22 fan
+half 5 : 0 0 0 0 : 128 34 0 : -20 0 14 : 0 0 1 : 0
+half 13 : 0 0 0 0 : 130 36 0 : -20 0 14 : 0 0 1 : -4
+half 17 : 6 -20 0 0 : 30 0 62 : -20 0 14 : 4 -4 4 : 4
+half 22 : 10 -40 0 0 : 92 26 0 : -20 0 60 : 46 -44 3 : 4
+half 28 : 8 -36 0 0 : 90 24 0 : -16 0 52 : 40 -38 3 : 4
+full 6 : 0 0 0 0 : 140 20 0 : 60 20 0 : 2 -2 3 : 6
+full 12 : 0 0 0 0 : 60 20 0 : 140 20 0 : 2 -2 3 : 0
+full 18 : 0 0 0 0 : 96 30 0 : 96 30 0 : 2 -2 3 : 0
+full 24 : 20 0 0 0 : 94 -30 0 : 94 -30 0 : 44 -40 3 : 4
+full 35 : 4 0 0 0 : 60 0 50 : 60 0 50 : 16 -14 3 : 4
+
+# the siren sings with her hands at her heart; a tail's beat carries her up
+vepar bubble ground 12 burst 4 rise
+half 6 : 10 0 -8 0 : 80 66 0 : 80 66 0 : 10 -20 2 : -14
+half 12 : -8 0 8 0 : 150 0 50 : 78 64 0 : -12 10 2 : 24
+half 18 : -6 0 -8 0 : 110 0 72 : 110 0 72 : 10 -12 2 : 26
+half 26 : -2 0 0 0 : 90 0 40 : 20 0 40 : 6 -8 2 : 10
+full 6 : 40 0 0 4 : 150 0 6 : 150 0 6 : -20 -20 1 : 10
+full 12 : -24 0 0 8 : 165 0 10 : 165 0 10 : 24 24 1 : 30
+full 18 : 26 0 0 10 : 120 0 40 : 120 0 40 : -26 -26 1 : 20
+full 24 : -14 0 0 8 : 0 0 100 : 0 0 100 : 14 14 1 : 24
+full 35 : 0 0 0 0 : 0 0 60 : 0 0 60 : 4 -8 1 : 8
+
+# the reaper's sweep; a mocking bow, then a hand before the face
+belial crescent spin 9 gather 20 burst
+half 5 : 10 40 0 0 : 170 20 0 : 120 40 0 : 14 -16 6 : -6
+half 10 : 14 60 0 0 : 172 24 0 : 126 44 0 : 16 -18 6 : -8
+half 16 : 30 -60 0 0 : 64 0 70 : 40 60 0 : 44 -44 8 : 6
+half 25 : 18 -40 0 0 : 50 0 56 : 26 44 0 : 30 -32 8 : 6
+full 7 : 62 0 0 0 : -36 0 40 : 40 56 0 : 10 -34 3 : -16
+full 16 : 64 0 0 0 : -38 0 44 : 40 58 0 : 10 -36 3 : -18
+full 22 : -10 -14 4 0 : 20 0 70 : 138 44 0 : 8 -10 5 : 8
+full 28 : -14 -16 4 0 : 16 0 78 : 140 46 0 : 8 -10 5 : 12
+full 37 : -4 0 0 0 : 10 0 40 : 30 0 40 : 6 -8 5 : 4
+
+# a key is turned and a door pushed open; the scholar sits in the air, then unfolds
+dantalion gate sky 14 burst 12 spiral
+half 5 : 0 0 0 0 : 90 10 0 : 20 0 10 : 0 0 4 : 0
+half 10 : 0 0 14 0 : 96 8 0 : 22 0 12 : 0 0 4 : 0
+half 16 : 0 -50 0 0 : 90 -20 0 : 0 0 88 : 8 -8 4 : 0
+half 25 : 0 -34 0 0 : 84 -14 0 : 0 0 66 : 6 -6 4 : 0
+full 8 : 4 0 0 7 : 60 0 24 : 60 0 24 : 84 84 14 : -10
+full 18 : 4 0 0 10 : 62 0 26 : 62 0 26 : 86 86 14 : -12
+full 24 : -8 0 0 12 : 124 0 62 : 124 0 62 : 10 -14 5 : 22
+full 30 : -6 0 0 9 : 118 0 66 : 118 0 66 : 8 -14 5 : 20
+full 38 : 0 0 0 0 : 40 0 40 : 40 0 40 : 4 -6 5 : 4
+
+# the axe goes up over one raised knee and comes down; two blows on the ground, then a roar
+glasya_labolas shard ground 15 wave 17 wave
+half 5 : -12 -20 0 0 : 172 0 6 : 40 30 0 : 14 -20 8 : 20
+half 11 : -16 -24 0 0 : 184 0 6 : 40 30 0 : 40 -22 8 : 24
+half 15 : 34 0 0 0 : 60 0 6 : 10 0 40 : 50 -48 10 : -4
+half 24 : 26 0 0 0 : 56 0 8 : 10 0 40 : 42 -40 10 : 0
+full 5 : -14 0 0 2 : 172 0 14 : 172 0 14 : 10 -16 10 : 20
+full 9 : 60 0 0 0 : 50 0 10 : 50 0 10 : 54 -56 14 : 0
+full 13 : 0 0 0 0 : 165 0 16 : 165 0 16 : 24 -26 14 : 14
+full 17 : 66 0 0 0 : 46 0 10 : 46 0 10 : 60 -60 14 : 0
+full 25 : -20 0 0 0 : -30 0 60 : -30 0 60 : 18 -20 16 : 40
+full 36 : -14 0 0 0 : -24 0 52 : -24 0 52 : 14 -16 16 : 32
+
+# drawn from the hip in one cut; frost is blown over the open hand
+crocell icicle sky 17 burst 14 fall
+half 6 : 26 40 0 0 : 36 56 0 : 40 10 0 : 40 -40 3 : 6
+half 12 : 28 46 0 0 : 36 60 0 : 40 10 0 : 42 -42 3 : 8
+half 18 : 14 -46 0 0 : 96 0 72 : -34 0 16 : 46 -40 3 : 2
+half 27 : 8 -36 0 0 : 88 0 60 : -26 0 16 : 34 -30 3 : 2
+full 7 : 10 0 0 0 : 20 0 14 : 108 40 0 : 4 -10 3 : -14
+full 17 : 14 0 0 0 : 20 0 14 : 108 42 0 : 4 -12 3 : -16
+full 23 : 4 -30 0 0 : 20 0 20 : 96 0 56 : 10 -14 4 : 0
+full 29 : 0 10 0 0 : 128 0 10 : 40 0 70 : 8 -12 4 : 12
+full 38 : 0 4 0 0 : 118 0 12 : 30 0 56 : 6 -8 4 : 8
+
+# the knight's thrust; two blows of the paw and the lion's roar
+alloces claw back 14 burst 22 wave
+half 5 : -6 36 0 0 : 10 0 26 : 60 30 0 : -10 16 5 : 4
+half 10 : -8 44 0 0 : 0 0 30 : 64 34 0 : -14 20 5 : 4
+half 15 : 36 -12 0 0 : 92 6 0 : -56 0 16 : 62 -60 4 : 10
+half 24 : 30 -10 0 0 : 90 6 0 : -48 0 16 : 54 -52 4 : 8
+full 5 : 30 -30 0 0 : 140 0 40 : 20 0 30 : 36 -40 10 : 10
+full 10 : 38 34 0 0 : 50 50 0 : 130 0 44 : 44 -44 10 : 12
+full 16 : 38 -34 0 0 : 10 0 40 : 50 50 0 : -44 44 10 : 12
+full 23 : -22 0 0 0 : -40 0 30 : -40 0 30 : 16 -22 12 : 44
+full 36 : -16 0 0 0 : -34 0 26 : -34 0 26 : 12 -18 12 : 36

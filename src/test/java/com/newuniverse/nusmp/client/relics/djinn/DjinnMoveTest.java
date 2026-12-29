@@ -18,7 +18,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** The table of the custom Djinns' summoning moves is whole, every move lets the player go again, and the fist of the own view lies on the grip. */
+/** The table of the Djinns' summoning moves is whole, every move lets the player go again, and the fist of the own view lies on the grip. */
 class DjinnMoveTest {
     private static final Path ASSETS = Path.of("src", "main", "resources", "assets", "anime_multiverse");
 
@@ -30,8 +30,10 @@ class DjinnMoveTest {
     void theServerAndTheTableAgreeWhoMovesAndNoTwoMoveAlike() throws Exception {
         Map<String, DjinnMove> all = moves();
         Set<String> looks = new HashSet<>();
-        for (Djinn d : Djinn.values()) assertEquals(all.containsKey(d.id()), com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(d, false), d.id());
-        assertEquals(17, all.size());
+        for (Djinn d : Djinn.values()) assertEquals(all.containsKey(d.id()), com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(d, true), d.id());
+        for (Djinn d : Djinn.values()) assertTrue(com.newuniverse.nusmp.relics.djinn.DjinnLook.ownEntrance(d, true), d.id() + ": every Dark Djinn has an entrance of its own");
+        assertEquals(30, all.size());
+        assertEquals(17, java.util.Arrays.stream(Djinn.values()).filter(d -> com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(d, false)).count(), "the light armour of Magi's Djinns goes on as before");
         for (var e : all.entrySet()) for (int s = 0; s < 2; s++) assertTrue(looks.add(Arrays.toString(e.getValue().keys[s])), e.getKey() + " copies another move");
     }
 
