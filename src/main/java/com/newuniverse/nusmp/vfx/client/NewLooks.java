@@ -11,7 +11,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Which magics this client draws in their new look: one switch for every art in spell_arts.txt, made from the table, so a new magic needs no line here. Looks only. */
+/** Which magics this client draws in their new look: every art in spell_arts.txt, always; only the unfinished ones ({@link #WAIT}) have a switch and are off. Looks only. */
 public final class NewLooks {
     private NewLooks() {}
 
@@ -26,7 +26,7 @@ public final class NewLooks {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("newLooks");
-        for (String art : SpellArts.arts()) ARTS.put(art, b.comment("The spells of this magic in their new look (" + art + "). Off = the look they had before. Damage, cost and range are the same. Takes effect with the next spell, no restart.").define(art, !WAIT.contains(art)));
+        for (String art : SpellArts.arts()) if (WAIT.contains(art)) ARTS.put(art, b.comment("The spells of this magic in their new look (" + art + "), still being finished. Damage, cost and range are the same. Takes effect with the next spell, no restart.").define(art, false));
         FORMS = b.comment("Yuno's five spirit forms (Zephyr, Boreas, Euros, Notos, Saint) as green armour of wind with crowns and wings, on everybody near you and on your own arms. Off = the older cloth coat. Looks only; the weapons are the same either way.").define("yuno_forms", true);
         SCREEN = b.comment("The screen darkens a little (at most a quarter, less than half a second) and shakes when a spell in its new look strikes near you. Off = the screen stays still.").define("screenEffects", true);
         COLOURS = b.comment("The world turns to two colours for about a second and back when a great cut in its new look lands near you (at most once in 3 seconds). Off = it keeps its colours. The game's own \"Hide Lightning Flashes\" turns it off too.").define("colourSwitch", true);
@@ -43,7 +43,7 @@ public final class NewLooks {
 
     /** The settings to where the effects read them. */
     public static void apply() {
-        var on = new HashSet<String>();
+        var on = new HashSet<String>(SpellArts.arts()); on.removeAll(WAIT);       // the finished looks have no switch back (owner, 29 December)
         ARTS.forEach((art, v) -> { if (v.get()) on.add(art); });
         SpellArts.show(on);
         com.newuniverse.nusmp.vfx.client.flow.SpiritForms.set(FORMS.get());

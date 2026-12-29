@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.93.0: 75 magics redrawn
+
+- **REPLACED:** the spells of 75 magics have a new look, always on: Air, Anti-Magic, Ash, Barrier, Beast, Blood, Bone, Briar, Bubble, Butoh, Chain, Cherry Blossom, Compass, Copper, Cotton, Curse, Dark, Demon Fire, Demon Ice, Demon Water, Dice, Dream, Explosion, Eye, Eyeball, Food, Fungus, Game, Gel, Glass, Gravity, Ice, Iron, Key, Legion, Light, Lightning, Magma, Mercury, Mirror, Mist, Mud, Plant, Poison, Poison Plant, Recombination, Red Ochre, Rock, Sand, Sandstone, Scale, Sealing, Shadow, Shakudo, Slash, Smoke, Snow, Song, Soul, Sound, Spatial, Spike, Star, Steel, Stone, Storm, Sword, Thread, Transmutation, Tree, Vine, Water, Wind, Wing, World Tree.
+- Fixed: skull faces, leftover star circles and bells, four-pointed sparkles, and about 40 spells their caster could hardly see (or that filled the view).
+- Damage, cost and cooldowns are unchanged.
+- Still the old look for now: Time, Body, Curse Warding, Soul Corpse, Switching, Permeation, Kotodama, Creation, Ice Wedge, Fire, Crystal, Corundum, Bronze, Copy, Mineral, Demon Beast, and about 60 single spells inside the finished magics. Not redrawn: Mucus, Black Oil, Demon Light, Nail.
+
 ## 7.92.0: the Entrance Exam, flying wing forms, follower attacks, squad armour at the Cloak Table
 
 ### Grimoires
