@@ -57,7 +57,7 @@ final class IceWedgeSpells extends MagicArt {
             case VOLLEY -> nailed(m, t, dur, p);
             case DRIVER -> lodged(m, t, dur);
             case SPLIT -> split(m, t, dur);
-            case BRAND -> stamped(m, t, dur);
+            case BRAND -> { if (p < 0.75f) pierced(m, t, dur, p); else stamped(m, t, dur); }
             case AEGIS -> { if (p < 0.75f) broken(m, t, dur); else flare(m, t, dur); }
             case WALL -> upheave(m, t, dur);
             default -> { return false; }
@@ -76,6 +76,8 @@ final class IceWedgeSpells extends MagicArt {
         PaintFigure.rest();
         show(f, m, x, y, z, size, (float) Math.atan2(dx, dz), -(float) Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)), left);
     }
+    /** How high what stands at x, z may be: beside whoever looks it stays under the eyes, from twelve blocks on it has its full height. */
+    private static float low(MagicMesh m, float x, float z) { return mix(0.3f, 1, smooth((len(m.eye(0) - x, 0, m.eye(2) - z) - 3) / 9)); }
     /** A wedge standing on its head, edge up, its flat side looking along the ground angle {@code face}; it comes up out of the ground by {@code up} 0..1. */
     private static void rise(MagicMesh m, float x, float z, float size, float up, float lean, float face, float left) {
         if (up < 0.02f) return;
@@ -381,9 +383,9 @@ final class IceWedgeSpells extends MagicArt {
             float size = 0.15f + (q % 2 == 0 ? 0.014f : -0.006f);
             if (up < 0.02f) continue;
             PaintFigure.rest();
-            show(WEDGE, m, x, -2.6f + 4.45f * up * over * size / 0.15f - 0.1f * q, w, size, PI / 2, -PI / 2 + 0.07f, 1);
+            show(WEDGE, m, x, -2.6f + 4.45f * up * over * size / 0.15f - (q < 2 ? 2.6f : 0.1f * q), w, size, PI / 2, -PI / 2 + 0.07f, 1);
             if (w < 3) {                                                                                        // a spur between two, thrust toward the foe
-                float h = 1.9f * ease((t - q * 2 - 4) / 4) * (1 - down), xx = x + (w < 0 ? -0.35f : 0.35f);
+                float h = (w == -1 || w == 0 ? 0.7f : 1.9f) * ease((t - q * 2 - 4) / 4) * (1 - down), xx = x + (w < 0 ? -0.35f : 0.35f);
                 spur(m, xx + 0.45f, -0.1f, w + 0.5f, h * 0.75f, h * (0.8f + 0.5f * rnd(w + 3, 2)), 0, 0.34f, 1);
             }
             cold(m, x + 0.6f, 0.3f, w, 0.9f * up, w + 5, t, 0.7f * (1 - down));
@@ -434,7 +436,7 @@ final class IceWedgeSpells extends MagicArt {
         for (int i = 0, n = m.some(13, 7); i < n; i++) {
             float a = i * 2.39996f + wave * 1.1f, q = r * (float) Math.sqrt((i + 0.6f) / (n + 0.4f)) * 0.93f, late = rnd(i, wave) * 3, up = ease((age - late) / 3) * (1 - smooth((age - late - 11) / 6)) * left;
             float x = cos(a) * q, z = sin(a) * q;
-            rise(m, x, z, 0.11f + 0.04f * rnd(i, wave + 2), up, 0.22f + 0.2f * rnd(i, 5), a, 1);
+            rise(m, x, z, 0.11f + 0.04f * rnd(i, wave + 2), up * low(m, x, z), 0.22f + 0.2f * rnd(i, 5), a, 1);
             if (i % 6 == 0 && age > late) press(m, x, 0.1f, z, 0, 1, 0, 1.3f, (age - late) / 8);
         }
         for (int i = 0, n = m.some(24, 12); i < n; i++) { float a = i * TAU / n, g = ease((t - rnd(i, 9) * 6) / 5) * left, h = (0.45f + 0.5f * rnd(i, 8)) * g; spur(m, cos(a) * r, -0.05f, sin(a) * r, cos(a) * 0.45f * h, h, sin(a) * 0.45f * h, 0.24f * g, 1); }
@@ -442,13 +444,14 @@ final class IceWedgeSpells extends MagicArt {
     }
     /** One of the three thrusts the field sends each second: a great wedge and two small straight up. */
     private void thrust(MagicMesh m, float t, float dur) {
-        float left = 1 - smooth((t - dur + 5) / 5), up = ease(t / 3);
+        float left = 1 - smooth((t - dur + 5) / 5), up = ease(t / 3), low = low(m, 0, 0);
+        left *= low;
         rise(m, 0, 0, 0.13f, up * left, 0.08f, 0.6f, 1);
         rise(m, 0.9f, 0.3f, 0.07f, ease((t - 1) / 3) * left, 0.45f, 0.3f, 1);
         rise(m, -0.6f, -0.8f, 0.07f, ease((t - 2) / 3) * left, 0.45f, 4.1f, 1);
         press(m, 0, 0.15f, 0, 0, 1, 0, 2.2f, t / 8);
         chips(m, 0, 0.4f, 0, 1.9f, t / dur, 8, 0.3f, (int) dur, 0);
-        glint(m, 0, 3.4f * up, 0, 1.2f, 1 - (t - 2) / 6);
+        glint(m, 0, 3.4f * up * low, 0, 1.2f, 1 - (t - 2) / 6);
     }
 
     // ------------------------------------------------------------------ World End Martyr
@@ -589,7 +592,7 @@ final class IceWedgeSpells extends MagicArt {
     private static void giant(MagicMesh m, int i, float high, float left) {
         float a = i * 1.7f, lx = i == 0 ? 0.05f : CX[i] * 0.07f, lz = i == 0 ? 0 : CZ[i] * 0.07f;
         PaintFigure.rest(); PaintFigure.bend(0, 0, 0, a);
-        float size = i == 0 ? 0.23f : 0.16f, l = len(lx, 1, lz);
+        float size = (i == 0 ? 0.23f : 0.16f) * low(m, CX[i], CZ[i]), l = len(lx, 1, lz);
         show(WEDGE, m, CX[i] + lx / l * size * 11, high + size * 11, CZ[i] + lz / l * size * 11, size, (float) Math.atan2(-lx, -lz), (float) Math.asin(1 / l), left);
     }
     private void falling(MagicMesh m, float t, float dur) {
@@ -599,7 +602,7 @@ final class IceWedgeSpells extends MagicArt {
         for (int i = 0; i < 5; i++) {
             float f = clamp((t - i * 0.7f) / (dur - 1 - i * 0.7f)), high = 9.5f * (1 - f * f);
             giant(m, i, high, 1);
-            for (int k = 0; k <= 6; k++) { float q = k / 6f; m.point(CX[i], high + 3 + q * 6 * f, CZ[i], (i == 0 ? 0.6f : 0.4f) * (1 - q), alpha(PALE, (1 - q) * f)); }
+            for (int k = 0; k <= 6; k++) { float q = k / 6f; m.point(CX[i], high + 3 + q * 6 * f, CZ[i], (i == 0 ? 0.6f : 0.4f) * (1 - q), alpha(PALE, (1 - q) * f * smooth(low(m, CX[i], CZ[i]) * 1.6f - 0.6f))); }
             m.ribbon(STREAK, false, 1, t * 0.2f);
             crack(m, CX[i], CZ[i], CX[i] * 1.5f + 0.7f, CZ[i] * 1.5f + 0.5f, 0, 0.14f, smooth((t - 6) / 8), 140 + i, 1);
         }
