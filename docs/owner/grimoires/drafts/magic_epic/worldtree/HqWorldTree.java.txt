@@ -7,16 +7,40 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /** World Tree Magic as William Vangeance uses it: pale old wood of a size nothing else has. It lifts the land, drinks the mana of those it holds and carries it as light in the furrows of its bark. */
 final class HqWorldTree extends MagicArt {
     private static final String[] PAGES = {"mistilteinn_seed", "root_bind", "magic_tree_descent", "budding_of_yggdrasil", "william_magic_warding_ash", "william_great_tree_mistilteinn", "william_mistilteinn_blade", "dracaena_formation", "sapling_lance", "mana_root_sip", "mistilteinn_thorn_barrage", "branch_sweep", "root_spring", "canopy_shelter", "heartroot_mending", "warding_root_net", "living_root_wall", "spirit_light_tree", "root_eruption", "mana_drinking_field", "world_tree_awakening", "ultimate_worldtree"};
-    private static final int DESCENT = 2, BUDDING = 3, GREAT = 5;
+    private static final int SEED = 0, BIND = 1, DESCENT = 2, BUDDING = 3, ASH = 4, GREAT = 5, SWORD = 6, DRACAENA = 7, LANCE = 8, SIP = 9, BARRAGE = 10, SWEEP = 11, SPRING = 12, CANOPY = 13, LIGHT = 17;
     static final int WHITE = 0xFFFFFFFF, INK = 0xFF1C1612, DUST = 0xFFA89A80, MUD = 0xFF5A4630, DEAD = 0xFFA8A49C, GOLD = 0xFFFFE9A0, SAP = 0xFFA8E070, DEEP = 0xFF2E8A50;
     static final float TAU = 6.2832f, PI = 3.1416f;
     static final int KIT = NAMES.length - 1;
     static final float[] hand = {0.6f, -0.2f, 0.35f};
     static float G;
-    private static final PaintFigure PAD = new PaintFigure("wt_pad", KIT), TUFT = new PaintFigure("wt_tuft", KIT), CLOUDS = new PaintFigure("wt_cloud", KIT), LAND = new PaintFigure("wt_land", KIT);
+    /** Young green wood instead of the old bark (the plain pages), and sap that shines white and gold instead of green. */
+    static boolean young, holy;
+    static final PaintFigure PAD = new PaintFigure("wt_pad", KIT), TUFT = new PaintFigure("wt_tuft", KIT), CLOUDS = new PaintFigure("wt_cloud", KIT), LAND = new PaintFigure("wt_land", KIT);
     @Override String[] pages() { return PAGES; }
-    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { G = -0.92f; switch (spell) { case BUDDING -> drink(m, t, dur, len, 0.20f, 1); case GREAT -> drink(m, t, dur, len, 0.30f, 2); case DESCENT -> gift(m, t, dur, len); default -> { return false; } } return true; }
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { G = 0.03f; switch (spell) { case BUDDING -> { if (r < 2) snatch(m, t, r); else yggdrasil(m, t, dur, r); } case GREAT -> mistilteinn(m, t, dur, r); case DESCENT -> descent(m, t, dur, r); default -> { return false; } } return true; }
+    /** The pages everybody has get young wood; Vangeance's own the old one. */
+    private static void wood(int spell) { young = spell == BIND || spell >= LANCE && spell != LIGHT; holy = spell == LIGHT; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
+        G = -0.92f; wood(spell);
+        switch (spell) {
+            case BUDDING -> drink(m, t, dur, len, 0.20f, 1); case GREAT -> drink(m, t, dur, len, 0.30f, 2); case DESCENT, LIGHT -> gift(m, t, dur, len);
+            case SEED -> { if (dur < 13) { G = -1.5f; HqWorldTreeMore.seedShot(m, t, dur, len); } else drink(m, t, dur, len, 0.13f, 0); }
+            case SWORD -> { if (dur > 22) { G = -1.1f; HqWorldTreeMore.blade(m, t, dur, len); } else drink(m, t, dur, len, 0.12f, 0); }
+            case BIND -> drink(m, t, dur, len, 0.10f, 0); case LANCE -> { G = -1.5f; HqWorldTreeMore.lance(m, t, dur, len, p); } case SIP -> HqWorldTreeMore.sip(m, t, dur, len); case BARRAGE -> { G = -1.5f; HqWorldTreeMore.dart(m, t, dur, len); } case SWEEP -> { G = -1.55f; HqWorldTreeMore.sweep(m, t, dur, len); } case SPRING -> HqWorldTreeMore.spring(m, t, dur, len);
+            default -> { return false; }
+        } return true;
+    }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
+        G = 0.03f; wood(spell);
+        switch (spell) {
+            case BUDDING -> { if (r < 2) snatch(m, t, r); else yggdrasil(m, t, dur, r); } case GREAT -> mistilteinn(m, t, dur, r); case DESCENT -> descent(m, t, dur, r);
+            case SEED -> HqWorldTreeMore.seedTree(m, t, dur, r); case ASH -> { if (r < 2) HqWorldTreeMore.caught(m, t, dur); else HqWorldTreeMore.ash(m, t, dur, r); } case DRACAENA -> HqWorldTreeMore.dracaena(m, t, dur, r); case LIGHT -> HqWorldTreeMore.lightTree(m, t, dur, r);
+            case BIND -> HqWorldTreeMore.bind(m, t, dur, r); case CANOPY -> HqWorldTreeMore.canopy(m, t, dur, r);
+            default -> { return false; }
+        } return true;
+    }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
+        G = -0.95f; wood(spell); switch (spell) { case SWORD -> HqWorldTreeMore.wedge(m, t, dur, p); case LANCE -> HqWorldTreeMore.lanceHit(m, t, dur, p); case BARRAGE -> HqWorldTreeMore.dartHit(m, t, dur, p); default -> { return false; } } return true;
+    }
 
     // ------------------------------------------------------------------ the wood
     private static final int MOST = 40, SIDES = 16;
@@ -24,7 +48,7 @@ final class HqWorldTree extends MagicArt {
     private static final float[] V = new float[MOST * SIDES * 3], S = new float[MOST * SIDES * 3], Q = new float[20]; private static final int[] C = new int[4];
     private static final float WU = 443.5f / 512, WV = 451.5f / 512;
     /** One knot of a root: place, half thickness, and how much light runs in it there. */
-    static void to(float x, float y, float z, float w, float light) { if (n < MOST) { PX[n] = x; PY[n] = y; PZ[n] = z; PG[n] = clamp(light); PW[n++] = Math.max(0, w); } }
+    static void to(float x, float y, float z, float w, float light) { if (n < MOST) { PX[n] = x; PY[n] = y; PZ[n] = z; PG[n] = clamp(light) * (young ? 0.4f : 1); PW[n++] = Math.max(0, w); } }
     /**
      * A root, bough or trunk through the knots given: {@code sides} flat planks of bark, every second edge drawn in by {@code lobe}, so that the furrows are real grooves; before it a line of ink.
      * Only planks that look at you are drawn. Where a knot is lit, the sap shows in the furrows.
@@ -50,11 +74,11 @@ final class HqWorldTree extends MagicArt {
                     float ax = V[e] - V[a], ay = V[e + 1] - V[a + 1], az = V[e + 2] - V[a + 2], bx = V[d] - V[b], by = V[d + 1] - V[b + 1], bz = V[d + 2] - V[b + 2], nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, l = (float) Math.sqrt(nx * nx + ny * ny + nz * nz); if (l < 1e-6f) continue; nx /= l; ny /= l; nz /= l;
                     float mx = (V[a] + V[b] + V[d] + V[e]) / 4, my = (V[a + 1] + V[b + 1] + V[d + 1] + V[e + 1]) / 4, mz = (V[a + 2] + V[b + 2] + V[d + 2] + V[e + 2]) / 4; if (nx * (mx - (PX[i] + PX[i + 1]) / 2) + ny * (my - (PY[i] + PY[i + 1]) / 2) + nz * (mz - (PZ[i] + PZ[i + 1]) / 2) < 0) { nx = -nx; ny = -ny; nz = -nz; }
                     if (nx * (m.eye(0) - mx) + ny * (m.eye(1) - my) + nz * (m.eye(2) - mz) <= 0) continue;
-                    float u = ((k * 3 + salt & 7) * 16) + (pass == 0 ? 0 : 128), uA = (k & 1) == 0 ? u + 0.05f : u + 15.95f, uB = (k & 1) == 0 ? u + 15.95f : u + 0.05f; int s0, s1, s2, s3;
-                    if (pass == 0) { float f = 0.66f + 0.42f * clamp(-0.32f * nx + 0.72f * ny + 0.42f * nz + 0.30f); f = 0.07f * Math.round(f / 0.07f); float r = lobe > 0.05f ? f * 0.80f : f; s0 = shade(tone, (k & 1) == 0 ? f : r); s1 = shade(tone, (k & 1) == 0 ? r : f); s2 = s1; s3 = s0; }
+                    boolean moss = !young && !holy && pass == 0 && (ny + 0.30f * (rnd(k + 5 * i, salt) - 0.5f) > 0.34f || (k * 3 + salt & 7) == 2 && nz < -0.2f); float down = pass == 0 ? young || moss ? 64 : 0 : holy ? 64 : 0; float u = ((k * 3 + salt & 7) * 16) + (pass == 0 ? moss ? 128 : 0 : holy ? 256 : 128), uA = (k & 1) == 0 ? u + 0.05f : u + 15.95f, uB = (k & 1) == 0 ? u + 15.95f : u + 0.05f; int s0, s1, s2, s3;
+                    if (pass == 0) { float f = 0.66f + 0.42f * clamp(-0.32f * nx + 0.72f * ny + 0.42f * nz + 0.30f); f = 0.07f * Math.round(f / 0.07f) * (holy ? 1.32f : 1); float r = lobe > 0.05f ? f * 0.80f : f; s0 = shade(tone, (k & 1) == 0 ? f : r); s1 = shade(tone, (k & 1) == 0 ? r : f); s2 = s1; s3 = s0; }
                     else { s0 = s1 = alpha(WHITE, PG[i]); s2 = s3 = alpha(WHITE, PG[i + 1]); }
-                    q(0, P, a, uA, v0, s0); q(1, P, b, uB, v0, s1); q(2, P, e, uB, v1, s2); q(3, P, d, uA, v1, s3); m.face(KIT, false, Q, C); } } }
-        if (lit > 0.04f) { for (int i = 0; i < c; i++) m.point(PX[i], PY[i], PZ[i], PW[i] * 1.9f + 0.10f, alpha(SAP, 0.42f * PG[i])); m.ribbon(RIBBON, true, 1, 0); }
+                    q(0, P, a, uA, v0 + down, s0); q(1, P, b, uB, v0 + down, s1); q(2, P, e, uB, v1 + down, s2); q(3, P, d, uA, v1 + down, s3); m.face(KIT, false, Q, C); } } }
+        if (lit > 0.04f) { for (int i = 0; i < c; i++) m.point(PX[i], PY[i], PZ[i], PW[i] * 1.9f + 0.10f, alpha(holy ? GOLD : SAP, 0.42f * PG[i])); m.ribbon(RIBBON, true, 1, 0); }
     }
     private static void q(int i, float[] p, int a, float u, float v, int c) { i *= 5; Q[i] = p[a]; Q[i + 1] = p[a + 1]; Q[i + 2] = p[a + 2]; Q[i + 3] = u / 512; Q[i + 4] = v / 512; C[i / 5] = c; }
     static int shade(int c, float k) { return c & 0xFF000000 | Math.min(255, (int) ((c >> 16 & 255) * k)) << 16 | Math.min(255, (int) ((c >> 8 & 255) * k)) << 8 | Math.min(255, (int) ((c & 255) * k)); }
@@ -158,7 +182,7 @@ final class HqWorldTree extends MagicArt {
     private static float gulp(float t) { float e = (t - 9) - 20 * (float) Math.floor((t - 9) / 20); return t < 9 || t > 122 ? 0 : (float) Math.exp(-e * 0.28f) * sin(e * 1.1f); }
     private static final float[] FX = new float[3], FY = new float[3], FZ = new float[3];
     /** One fork of the mistletoe: every branch ends in two, always at the same wide angle, and grows on only when more has been drunk. {@code g} how far the whole crown has grown, in branches. */
-    private static void fork(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float l, float w, int depth, int salt, float g, float t, float k, float lit, float ripe, float dead, int tone) {
+    static void fork(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float l, float w, int depth, int salt, float g, float t, float k, float lit, float ripe, float dead, int tone) {
         float own = clamp(g); if (own < 0.03f) return; float e = 1 - (1 - own) * (1 - own), sag = 0.10f * l * sin(t * 0.10f + salt), L = l * e, ex = x + dx * L, ey = y + dy * L - 0.05f * l * (4 - depth) , ez = z + dz * L + sag * 0.3f;
         to(x, y, z, w, lit); to((x + ex) / 2 + 0.05f * l * (rnd(salt, 5) - 0.5f), (y + ey) / 2 + 0.04f * l, (z + ez) / 2, w * 0.72f, lit); to(ex, ey, ez, w * 0.86f * smooth(own * 1.2f), lit); limb(m, 4, 0, salt, tone);
         float hx = -dz, hz = dx, q = (float) Math.sqrt(hx * hx + hz * hz); if (q < 0.05f) { hx = 1; hz = 0; q = 1; } hx /= q; hz /= q; float c = cos(salt * 1.57f + 0.5f), s = sin(salt * 1.57f + 0.5f), ux = hx * c - dx * dy * s, uy = q * q * s, uz = hz * c - dz * dy * s;

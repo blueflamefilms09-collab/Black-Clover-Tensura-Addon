@@ -5,8 +5,8 @@ import spell_lib
 from spell_lib import *
 spell_lib.K = 1
 def ramp(s): return np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in s.split()], float)
-BARK = ramp('33291F 5A4A3A 857462 AA9A85 C9BCA7 E0D6C4 F4EFE2'); LEAF = ramp('1F3A34 35594A 56805E 86A874 BBCB92 E3E6BC FBFAE6'); EARTH = ramp('1C1410 34251A 4E3826 6A4E34 86663F A5834F')
-R['bark'] = BARK; R['leaf'] = LEAF; R['cloud'] = ramp('8C9CB4 AEBBCD CCD6E2 E4EAF1 F6F8FA FFFFFF'); R['earth'] = EARTH; R['turf'] = ramp('2C3A22 40542C 587038 728A48 90A65C'); R['stone'] = ramp('3A3A3C 58585A 7A7A7A 9A9A98 B8B8B4'); R['wood'] = ramp('6A4E30 94703F BC9658 DDBE7E F2E0AE')
+BARK = ramp('34271A 5F4833 8C7255 B2987A CFB999 E6D7BB F7F0DE'); MOSS = ramp('2C361A 46562A 62763A 829650 A6B46E C6CE92'); YOUNG = ramp('3A3F22 5E6B38 7F8C4E 9CA764 B7BE80 CFD3A0 E6E6C4'); LEAF = ramp('1F3A34 35594A 56805E 86A874 BBCB92 E3E6BC FBFAE6'); EARTH = ramp('1C1410 34251A 4E3826 6A4E34 86663F A5834F')
+R['bark'] = BARK; R['pale'] = ramp('5E4426 A07C4C CDAA74 E6CE9C F4E6C2 FFF8E4'); R['young'] = YOUNG; R['leaf'] = LEAF; R['cloud'] = ramp('8C9CB4 AEBBCD CCD6E2 E4EAF1 F6F8FA FFFFFF'); R['earth'] = EARTH; R['turf'] = ramp('2C3A22 40542C 587038 728A48 90A65C'); R['stone'] = ramp('3A3A3C 58585A 7A7A7A 9A9A98 B8B8B4'); R['wood'] = ramp('6A4E30 94703F BC9658 DDBE7E F2E0AE')
 def tree(f, light):
     h, w = light.shape; g = seed(f['id']); y, x = np.mgrid[0:h, 0:w]; side = f['side']; m = f['mat']
     if m == 'leaf':      # tufts of small leaves: each a pale tip over a dark hollow
@@ -14,7 +14,10 @@ def tree(f, light):
         for k in range(n): cx, cy, b = g.random()*w, g.random()*h, .34+.36*k/n; d = np.abs(x+.5-cx)*.9+np.abs(y+.5-cy); v = np.where(d < 1.4, b+.12, np.where((d < 3.0) & (y+.5 > cy-.9), b, np.where((d < 4.0) & (y+.5 > cy), .20, v)))
         v = v+(light-.55)*1.0+(.16 if side == 'top' else .05)
     elif m == 'cloud': v = .62+(noise(g, h, w, 9)-.5)*.30+(light-.55)*.9
+    elif m == 'bark' and f['model'] in ('wt_blade', 'wt_thorn', 'wt_seed'): v = .46+(noise(g, h, w, 4)-.5)*.34+(light-.55)*.9-np.where(y == h-1, .16, 0)
     elif m == 'bark': q = (x+1.2*np.sin(y*.5)) % 4; v = np.where(q < 1, .10, np.where(q < 2.4, .62, .80))+(noise(g, h, w, 4)-.5)*.2+(light-.55)*.5
+    elif m == 'pale': q = x+1.6*np.sin(y*.23+f['id'])+.6*np.sin(y*.6); v = np.where((np.abs(q-w/2) < .8) & (w > 6), .36, .68)+(noise(g, h, w, 6)-.5)*.14+(light-.55)*.7+np.where((x == 0) | (x == w-1), .14, 0)
+    elif m == 'young': q = (x+1.2*np.sin(y*.5)) % 5; v = np.where(q < 1, .34, .62)+(noise(g, h, w, 4)-.5)*.25+(light-.55)*.5
     elif m == 'wood': q = np.hypot(x-w/2+.5, (y-h/2+.5)*w/h); v = .45+.35*((q.astype(int)) % 2)+(g.random((h, w))-.5)*.15
     elif m == 'turf' and side != 'top':
         v = .5+(noise(g, h, w, 3)-.5)*.4; q = R['turf'][(np.clip(v+(light-.55)*.4, 0, .999)*5).astype(int)]; e = EARTH[(np.clip(.42+(noise(g, h, w, 3)-.5)*.5+(light-.55)*.4, 0, .999)*6).astype(int)]; edge = 2+(g.random(w)*3).astype(int); return np.where((y < edge[None, :])[..., None] & (side != 'bottom'), q, e).copy()
@@ -34,6 +37,22 @@ for x, y, z, w, h, d in ((0,0,0,44,12,26),(-15,-4,6,24,10,22),(16,-3,-5,26,11,20
 # lifted land: three clods of turf, each a joint, origin in its middle
 model('wt_land')
 for k, (w, h, d) in enumerate(((22,12,17),(15,9,13),(10,8,9))): b = bone('s%d' % k, -1, 0, 0, 0); bx(b, 0, -h/2, 0, w, h, d, 'turf'); bx(b, w*.18, -h/2-4, -d*.1, w*.55, 5, d*.6, 'earth', rot=(0,18,0)); bx(b, -w*.3, -h/2-1, d*.3, w*.35, h*.6, d*.5, 'stone', rot=(12,30,0))
+# the seed: a split husk with the shoot between, and two wings
+model('wt_seed'); r = bone('root', -1, 0, 0, 0)
+bx(r, -2.2, 0, 0, 4, 9, 7, 'bark', rot=(0,0,10)); bx(r, 2.2, 0, 0, 4, 9, 7, 'bark', rot=(0,0,-10)); bx(r, 0, 1, 0, 3, 11, 4, 'pale'); bx(r, 0, 8, 0, 2, 5, 2, 'young', rot=(0,0,14)); bx(r, 0, -4.8, 0, 4.6, 4.4, 4.6, 'bark')
+# Mistilteinn as a blade: grip up along +y, braid, guard of small branches, blade of one piece of pale heartwood that still has bark on its back
+model('wt_blade'); r = bone('root', -1, 0, 0, 0)
+bx(r, 0, -8, 0, 3, 17, 3, 'pale')
+for i in range(5): bx(r, 0, -14.5+i*3.3, 0, 3.6, 1.6, 3.6, 'bark', rot=(0,0,26 if i % 2 else -26))
+bx(r, 0, -17.5, 0, 3.6, 3, 3.6, 'bark', rot=(0,45,0))
+for x, y, w, h, a in ((4,2.5,9,2,18),(-4,2.5,9,2,-18),(8.4,5.5,1.8,6,-30),(-8.4,5.5,1.8,6,30),(5,-.5,6,1.4,-24),(-5,-.5,6,1.4,24)): bx(r, x, y, 0, w, h, 2, 'bark', rot=(0,0,a))
+bx(r, 0, 2, 0, 7, 3.6, 3.6, 'bark')
+for i, (w, x) in enumerate(((8.5,0),(9.5,.5),(9,.2),(7.6,-.3),(5.4,-.9),(2.8,-1.8))): bx(r, x, 9+i*10, 0, w, 10.4, 2.6-.2*i, 'pale', rot=(0,0,1.5*(i-1)))
+for i in range(4): bx(r, -5+.3*i, 10+i*10, 0, 3, 9, 3.4-.2*i, 'bark', rot=(0,0,3+2*i))
+for x, y, a in ((-7.4,17,38),(-7,34,44),(5.6,23,-40),(4.8,42,-36)): bx(r, x, y, 0, 1.8, 7, 1.8, 'young', rot=(0,0,a))
+# a dart of mistletoe wood
+model('wt_thorn'); r = bone('root', -1, 0, 0, 0)
+bx(r, 0, 0, 0, 3, 12, 3, 'young'); bx(r, 0, 9, 0, 2, 8, 2, 'pale', rot=(0,45,0)); bx(r, 0, 14, 0, 1, 4, 1, 'pale'); bx(r, 0, -4, 0, 4.4, 2, 4.4, 'young', rot=(0,30,0)); bx(r, 2.4, 1, 0, 1.4, 6, 1.4, 'young', rot=(0,0,-34)); bx(r, -2.4, -2, 0, 1.4, 6, 1.4, 'young', rot=(0,0,34))
 finish(sys.argv[1], 'magic_kit_draft', 512)
 # ---------------------------------------------------------------- the sheet again: holes between the leaves, then the painted pictures
 from PIL import Image
@@ -56,13 +75,22 @@ def strips():
         s[:, k*16:k*16+16, :3] = S[i]; s[:, k*16:k*16+16, 3] = a*255
     return b, s
 b, s = strips(); put(b, 0, 384); put(s, 128, 384)
+# the same planks with moss grown over the upper sides (cushions, thicker in the furrows), as young green bark (smooth, only scars across), and the same light in white and gold
+g = np.random.default_rng(77); n1, n2 = noise(g, 64, 128, 6), noise(g, 64, 128, 3); lum = b[..., :3].mean(-1)/255; on = n1*.75+n2*.35+(lum < .35)*.22 > .57; v = .40+(n2-.45)*.62+(lum-.5)*.30; edge = on & ~np.roll(on, -1, 0); mo = b.copy(); mo[on, :3] = MOSS[(np.clip(v, 0, .999)*6).astype(int)][on]; mo[edge, :3] = MOSS[0]; put(mo, 128, 448)
+yb = b.copy(); y, x = np.mgrid[0:64, 0:128]; X = x % 16; v = .56+(noise(g, 64, 128, 9)-.5)*.26+.12*(X < 5)-.12*(X > 11)-.20*(X > 14); yb[..., :3] = YOUNG[(np.clip(v, 0, .999)*7).astype(int)]
+for i in range(44): cx, cy, w = g.integers(0, 128), g.integers(0, 64), g.integers(2, 6); yb[cy, cx:min(cx+w, (cx//16+1)*16), :3] = YOUNG[1]; yb[(cy+1) % 64, cx:min(cx+w, (cx//16+1)*16), :3] = YOUNG[5]
+put(yb, 0, 448)
+gs = s.copy(); T = ramp('8A6A20 C89A3C EFCB6A FFEDB0 FFFDF0 FFFFFF'); old = ramp('1E5A3A 3E8E4A 8CC452 E6DC78 FFF6CC FFFFFF')
+for i in range(6): gs[(np.abs(s[..., :3]-old[i]).sum(-1) < 1), :3] = T[i]
+put(gs, 256, 448)
 INK = np.array((24, 26, 24))
 def shape(n, m, inside, color, ink=True):
     a = np.zeros((m, n, 4)); y, x = np.mgrid[0:m, 0:n]; i = inside(x+.5, y+.5); p = np.pad(i, 1); edge = i & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); a[..., :3] = color(x, y); 
-    if ink: a[edge, :3] = a[edge, :3]*.45
+    if ink is True: a[edge, :3] = a[edge, :3]*.45
+    elif ink is not False: a[edge, :3] = ink
     a[..., 3] = np.where(i, 255, 0); return a
 # leaf 10 x 16 (256), gold leaf (266), mistletoe pair 24 x 16 (280), berry 12 x 12 (304), clod 12 x 12 (316), garland 14 x 64 (330), light leaf (350)
-def ash(rp): return shape(10, 16, lambda x, y: np.abs(x-5) < .4+4.2*np.sin(np.pi*np.clip((y/16)**.85, 0, 1)), lambda x, y: rp[np.clip(np.where(np.abs(x-4.5) < 1, 6, np.where((y+np.abs(x-5)).astype(int) % 4 == 0, 2, np.where(x < 5, 5, 3))), 0, 6)])
+def ash(rp, ink=True): return shape(10, 16, lambda x, y: np.abs(x-5) < .4+4.2*np.sin(np.pi*np.clip((y/16)**.85, 0, 1)), lambda x, y: rp[np.clip(np.where(np.abs(x-4.5) < 1, 6, np.where((y+np.abs(x-5)).astype(int) % 4 == 0, 2, np.where(x < 5, 5, 3))), 0, 6)], ink)
 GOLD = ramp('4E3A14 7E6220 B08C30 D8B84C F0D878 FBF0B4 FFFFF0'); put(ash(LEAF), 256, 384); put(ash(GOLD), 266, 384)
 def pair(x, y):
     o = np.zeros_like(x, bool)
@@ -75,4 +103,16 @@ a = np.zeros((64, 14, 4)); y, x = np.mgrid[0:64, 0:14]; mid = 7+1.4*np.sin(y*.21
 for k in range(19):
     cy = 2+k*3.2; s = 1 if k % 2 else -1; l = 5.6*(1-.55*(k/19)**2); X = (x+.5-(7+1.4*math.sin(cy*.21)))*s; q = np.clip(X/l, 0, 1); i = (X > 0) & (X < l) & (np.abs(y-(cy+3.4*q)) < .5+1.5*np.sin(np.pi*q**.8)); a[i] = np.concatenate([LEAF[np.clip((3+2*(y-cy-3.4*q < 0)+(k*7 % 3 == 0)).astype(int), 0, 6)], np.full((64, 14, 1), 255.)], -1)[i]
 put(a, 330, 384)
-im.paste((255,)*4, (440, 448, 447, 455)); im.save(f); im.crop((0, 384, 440, 448)).resize((1760, 256), 0).save(sys.argv[1]+'/sprites.png'); im.crop((0, 0, 512, 352)).resize((1024, 704), 0).save(sys.argv[1]+'/sheet.png')
+# feather leaf of the ash 20 x 36 (346), fresh leaf (368), dead leaf (378), light leaf (388), splinter 6 x 24 (400), sword leaf 8 x 40 (408), dead feather leaf 20 x 36 (418)
+FRESH = ramp('2C4A20 4A7230 6E9A40 96BC58 BCD67E DEEAA8 F6F8D8'); DRY = ramp('2E2822 4E463C 6E665A 8E8678 AEA698 CAC4B6 E2DED2'); LIGHT = ramp('A87828 D8A844 F4D480 FFF0C0 FFFBEA FFFFFF FFFFFF')
+put(ash(FRESH), 368, 384); put(ash(DRY), 378, 384); put(ash(LIGHT, LIGHT[1]), 388, 384)
+def feather(rp):
+    a = np.zeros((36, 20, 4)); y, x = np.mgrid[0:36, 0:20]; a[(np.abs(x-9.5) < 1) & (y > 3)] = (*rp[1], 255)
+    for k in range(6):
+        cy = 31-k*4.6
+        for s in (-1, 1): X = (x+.5-10)*s; l = 9.4-.55*k; q = np.clip(X/l, 0, 1); i = (X > .4) & (X < l) & (np.abs(y+.5-(cy-3.2*q)) < .5+1.75*np.sin(np.pi*q**.8)); c = np.clip((2+2*(y+.5 < cy-3.2*q)+(k % 2)).astype(int), 0, 6); a[i] = np.concatenate([rp[c], np.full((36, 20, 1), 255.)], -1)[i]
+    i = (np.abs(x+.5-10) < 2.3*np.sin(np.pi*np.clip((y+1)/9, 0, 1))) & (y < 8); a[i] = (*rp[4], 255); a[(np.abs(x-9.5) < 1) & (y < 8) & (y > 1)] = (*rp[5], 255); return a
+put(feather(LEAF), 346, 384); put(feather(DRY), 418, 384)
+PALE = R['pale']; put(shape(6, 24, lambda x, y: np.abs(x-3-.5*np.sin(y)) < .5+2.5*np.sin(np.pi*np.clip(y/24, 0, 1))**.7*np.where(y < 5, y/5, 1), lambda x, y: PALE[np.clip((4-(x > 3)*2-((y*3+x) % 7 == 0)).astype(int), 0, 5)]), 400, 384)
+put(shape(8, 40, lambda x, y: np.abs(x-4) < .3+3.6*np.clip(y/30, 0, 1)**.7*np.where(y > 34, (41-y)/7, 1), lambda x, y: LEAF[np.clip(np.where(np.abs(x-3.5) < 1, 5, np.where(x < 4, 4, 2))-(y > 33), 0, 6)]), 408, 384)
+im.paste((255,)*4, (440, 448, 447, 455)); im.save(f); im.crop((0, 384, 440, 512)).resize((1760, 512), 0).save(sys.argv[1]+'/sprites.png'); im.crop((0, 0, 512, 352)).resize((1024, 704), 0).save(sys.argv[1]+'/sheet.png')
