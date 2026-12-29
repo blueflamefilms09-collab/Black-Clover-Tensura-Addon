@@ -8,10 +8,11 @@ import net.minecraft.world.phys.Vec3;
 public final class SpellExtras {
     private SpellExtras() {}
 
-    /** {@code part} of {@link SpellLooks}. Goes through the budget of {@link VfxSpawn#send(ServerLevel, VfxPayload)} and to nearby players only. */
-    public static void send(ServerLevel level, int part, Vec3 from, Vec3 to, int color, int ticks, float power, Entity follow) {
+    /** {@code part} of {@link SpellLooks}. Goes through the budget of {@link VfxSpawn#send(ServerLevel, VfxPayload)} and to nearby players only. {@code by} cast it: a drawing that shows the caster ({@code MagicArt.caster}) finds them by it. */
+    public static void send(ServerLevel level, int part, Vec3 from, Vec3 to, int color, int ticks, float power, Entity follow) { send(level, part, from, to, color, ticks, power, follow, follow); }
+    public static void send(ServerLevel level, int part, Vec3 from, Vec3 to, int color, int ticks, float power, Entity follow, Entity by) {
         SpellArts.Cast cast = SpellArts.now();
         if (cast == null) return;
-        VfxSpawn.send(level, new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), from, to, color, ticks, power, follow == null ? -1 : follow.getId(), SpellArts.tag(cast, part | SpellLooks.EXTRA, level.random.nextLong())));
+        VfxSpawn.send(level, new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), from, to, color, ticks, power, follow == null ? -1 : follow.getId(), SpellArts.tag(cast, part | SpellLooks.EXTRA, by == null ? level.random.nextLong() : SpellLooks.by(by.getId(), level.random.nextLong()))));
     }
 }

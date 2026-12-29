@@ -212,7 +212,7 @@ public final class MirrorWorks {
             float off = n == 1 ? 0 : (k - (n - 1) / 2f) * 2.2f;
             Vec3 at = p.position().add(fwd.scale(2)).add(side.scale(off));
             mirror(p, at.add(0, 1.1, 0), at.add(0, 1.1, 0).add(fwd.scale(-1)), 30, 1.5f);
-            SpellExtras.send(level, SpellLooks.BURST | SpellLooks.FRONT, at.add(0, 1, 0), at.add(0, 2, 0), VIOLET, 36, 1, null);
+            SpellExtras.send(level, SpellLooks.BURST | SpellLooks.FRONT, at.add(0, 1, 0), at.add(0, 2, 0), VIOLET, 36, 1, null, p);
             int lifeTicks = 1200;
             SpellRuntime.later(level, 10, () -> {
                 VfxSpawn.send(level, VfxShape.MIRROR_STEP, at, at.add(0, 2, 0), VIOLET, 20, 1.9f);
@@ -300,6 +300,7 @@ public final class MirrorWorks {
         b.castCircle(p, 1.2f);
         p.getPersistentData().putLong("nusmp_full_reflect", p.level().getGameTime() + 160);
         MirrorRebuild.followingMirror(p.serverLevel(), p, 160, 1.6f);                                          // 1.93.0: the great mirror stands before you (it follows you)
+        SpellExtras.send(p.serverLevel(), SpellLooks.ZONE, p.position(), p.position().add(0, 1, 0), VIOLET, 160, 1, p);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 1));
         int[] last = {-5};
         SpellRuntime.zone(p.serverLevel(), 160, 1, age -> {
@@ -356,6 +357,7 @@ public final class MirrorWorks {
         b.castCircle(p, 1.6f);
         ServerLevel level = p.serverLevel();
         int n = 6 + 2 * tier(pw);
+        SpellExtras.send(level, SpellLooks.ZONE, c, c.add(0, 1, 0), VIOLET, 4 * n + 16, 4.5f, null);
         var r = p.getRandom();
         for (int k = 0; k < n; k++) {
             Vec3 hit = c.add((r.nextDouble() - 0.5) * 9, 0, (r.nextDouble() - 0.5) * 9);

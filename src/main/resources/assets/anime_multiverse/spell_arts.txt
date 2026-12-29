@@ -149,6 +149,7 @@ mirrors_brigade MIRROR_FRAME=zone*3.57 MIRROR_ARRAY=hide MIRROR_SHATTER=hide
 reflect_iris MIRROR_FX2=hide MIRROR_FX1=cast:60 !prop
 large_reflect_refrain MIRROR_RAY=cast
 real_double MIRROR_STEP=hide !prop
+full_reflection !prop
 mirrors_meteorite MIRROR_FX3=hide !prop
 @ yami book_dark
 death_thrust DARKFX_CAST=cast:36 DARKFX_BURST=hide
