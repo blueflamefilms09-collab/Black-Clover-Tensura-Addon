@@ -352,8 +352,18 @@ public final class VfxManager {
     private void spawnUnguarded(VfxPayload p) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
+        com.newuniverse.nusmp.vfx.SpellArts.Row art = com.newuniverse.nusmp.vfx.SpellArts.row(p.seed());
+        if (art != null) {
+            int part = com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed());
+            if (com.newuniverse.nusmp.vfx.SpellArts.shown(art)) {
+                if ((part & 3) == com.newuniverse.nusmp.vfx.SpellLooks.HIDE) VfxSounds.play(p.shapeType(), p.from(), (p.power() <= 0 ? 1 : p.power()) * VfxInstance.scaleFor(p.shapeType()));      // not seen, still heard
+                else spawnArt(p, art);
+                return;
+            }
+            if ((part & com.newuniverse.nusmp.vfx.SpellLooks.EXTRA) != 0) return;                // the old look: as if the effect had never been tagged
+            p = new VfxPayload(p.shape(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), com.newuniverse.nusmp.vfx.SpellArts.plain(p.seed()));
+        }
         if (SolidSpells.flowing() && com.newuniverse.nusmp.vfx.SpellLooks.look(p.seed()) >= 0 && com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed()) == com.newuniverse.nusmp.vfx.SpellLooks.HIDE) return;
-        if (SolidSpells.flowing() && com.newuniverse.nusmp.vfx.SpellLooks.look(p.seed()) >= com.newuniverse.nusmp.vfx.SpellLooks.COUNT) { spawnArt(p); return; }
         if (p.shapeType() == VfxShape.FOLLOWER_FX && com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.asClassic(p)) {      // setting off, or Minimal particles: the shapes these moves had before
             for (VfxPayload old : com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.classic(p)) spawnUnguarded(old);
             return;
@@ -400,20 +410,35 @@ public final class VfxManager {
     }
 
     /** A spell drawn by its own art ({@code SpellArts}), whatever shape carries it: no layer, model or sprite of that shape is started. */
-    private void spawnArt(VfxPayload p) {
+    private void spawnArt(VfxPayload p, com.newuniverse.nusmp.vfx.SpellArts.Row row) {
         VfxDefinitions.Def def = VfxDefinitions.get(p.shapeType());
-        com.newuniverse.nusmp.vfx.SpellArts.Use use = com.newuniverse.nusmp.vfx.SpellArts.ROWS.get(com.newuniverse.nusmp.vfx.SpellLooks.look(p.seed()) - com.newuniverse.nusmp.vfx.SpellLooks.COUNT).uses()[p.shape()];
+        com.newuniverse.nusmp.vfx.SpellArts.Use use = row.uses()[p.shape()];
         if (use != null && (com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed()) & com.newuniverse.nusmp.vfx.SpellLooks.EXTRA) == 0)
-            p = new VfxPayload(p.shape(), p.from(), p.to(), p.color(), use.ticks() > 0 ? use.ticks() : p.duration(), (p.power() <= 0 ? 1 : p.power()) * use.scale(), p.followEntity(), p.seed());
+            p = new VfxPayload(p.shape(), p.from(), p.to(), p.color(), use.lasts(p.duration()), (p.power() <= 0 ? 1 : p.power()) * use.scale(), p.followEntity(), p.seed());
         AbstractVfxLayer own = layers.get(p.shapeType()), layer = layers.get(VfxShape.PAINT_TRAIL);
         int color = p.color() != 0 ? p.color() : def != null && def.color() != 0 ? def.color() : 0xFFFFFFFF;
         if (Minecraft.getInstance().options.particles().get() == ParticleStatus.MINIMAL) { dustFallback(p, color); return; }
         int duration = p.duration() > 0 ? p.duration() : def != null && def.duration() > 0 ? def.duration() : own != null ? own.defaultDuration(p.shapeType()) : 20;
         int cap = Math.min(MAX_ACTIVE, PerfSettings.vfxQuality().maxActive);
         while (active.size() >= cap) active.remove(0).expire();
+        int arts = 0;
+        VfxInstance far = null;
+        net.minecraft.world.phys.Vec3 eye = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        for (VfxInstance i : active) if (com.newuniverse.nusmp.vfx.SpellArts.row(i.payload.seed()) != null) { arts++; if (far == null || i.payload.to().distanceToSqr(eye) > far.payload.to().distanceToSqr(eye)) far = i; }
+        if (arts >= com.newuniverse.nusmp.vfx.SpellArts.MAX_AT_ONCE) { active.remove(far); far.expire(); }      // the farthest goes, so your own shield does not end with somebody else's cast
+        if (row.shot()) hideShot(p.from());
         VfxInstance inst = new VfxInstance(p, layer, color, duration, Minecraft.getInstance().level);
         active.add(inst);
         VfxSounds.play(p.shapeType(), p.from(), inst.power);
+    }
+
+    /** The Tensura projectile of this cast flies on on the server (its hit counts there), this client shows the drawing in its place. Its packet always comes before the drawing's. */
+    private static void hideShot(net.minecraft.world.phys.Vec3 from) {
+        var level = Minecraft.getInstance().level;
+        net.minecraft.world.entity.Entity near = null;
+        for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class, new net.minecraft.world.phys.AABB(from, from).inflate(5), e -> e.tickCount <= 3 && e instanceof io.github.manasmods.tensura.entity.projectile.TensuraFlyingProjectile))
+            if (near == null || e.distanceToSqr(from) < near.distanceToSqr(from)) near = e;
+        if (near != null) level.removeEntity(near.getId(), net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
     }
 
     public void tick() {
@@ -431,6 +456,7 @@ public final class VfxManager {
                 continue;
             }
             inst.tick();
+            com.newuniverse.nusmp.vfx.client.flow.MagicScreen.tick(inst);
             if (inst.done()) it.remove();
         }
         PerfProbe.end(TICK_SECTION, t0);

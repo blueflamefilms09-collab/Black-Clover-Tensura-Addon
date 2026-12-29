@@ -36,6 +36,7 @@ public final class SignatureSelfTests {
         registered = true;
         SelfTests.register("bossdrops2.tables", s -> tables());
         SelfTests.register("bossdrops2.items", s -> items());
+        SelfTests.register("bossdrops2.devils", SignatureSelfTests::devils);
         SelfTests.register("bossdrops2.pay", SignatureSelfTests::pay);
         SelfTests.register("bossdrops2.unique", SignatureSelfTests::unique);
     }
@@ -97,6 +98,22 @@ public final class SignatureSelfTests {
 
     private static ServerPlayer player(ServerLevel level, String name) {
         return SelfTests.standIn(level, "bossdrops2_" + name, 0.5, level.getMaxBuildHeight() - 40, 0.5);
+    }
+
+    /** What a boss leaves behind is an artifact of its devil and of no other. */
+    private static Result devils(MinecraftServer server) {
+        ServerPlayer p = player(server.overworld(), "devils");
+        try {
+            for (var e : Map.of("lucifero", "dante_zogratis", "megicula", "vanica_zogratis", "beelzebub", "zenon_zogratis", "astaroth", "lucius_zogratis").entrySet()) {
+                p.getInventory().clearContent();
+                p.getInventory().setItem(0, BossSigItems.signature(e.getValue(), BossSigCatalog.tier(e.getValue()), 1));
+                if (!com.newuniverse.nusmp.devil.phase2.Phase2.hasRelic(p, com.newuniverse.nusmp.devil.WorldDevil.byId(e.getKey()))) return Result.fail("what " + e.getValue() + " leaves behind is no artifact of " + e.getKey());
+                if (com.newuniverse.nusmp.devil.phase2.Phase2.hasRelic(p, com.newuniverse.nusmp.devil.WorldDevil.byId("liebe"))) return Result.fail("what " + e.getValue() + " leaves behind counts as an artifact of Liebe");
+            }
+            return Result.ok("the signature drops of four bosses are artifacts of their own devil only");
+        } finally {
+            p.getInventory().clearContent();
+        }
     }
 
     private static Result pay(MinecraftServer server) {

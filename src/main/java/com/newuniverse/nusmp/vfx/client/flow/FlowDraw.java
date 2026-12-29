@@ -35,7 +35,7 @@ public final class FlowDraw {
     private static final Vector3f EYE = new Vector3f(), RIGHT = new Vector3f(), UP = new Vector3f(), V = new Vector3f();
     private static final float[] QUAD = new float[12];
     private static final int[] SEEN = new int[FlowSpells.values().length + FlowTrios.COUNT + (com.newuniverse.nusmp.vfx.SpellLooks.COUNT + com.newuniverse.nusmp.vfx.SpellArts.ROWS.size()) * 3];
-    private static final int TRIOS = FlowSpells.values().length;
+    private static final int TRIOS = FlowSpells.values().length, ARTS = TRIOS + (FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.COUNT) * 3;
     private static int frame;
 
     /** The shapes that have a flowing look. */
@@ -153,7 +153,7 @@ public final class FlowDraw {
         if (!art && !mother && id / 3 > FlowTrios.STEEL && id % 3 == FlowTrios.BURST && !worn && Math.abs(b.x - a.x) + Math.abs(b.z - a.z) > 2.5) id += FlowTrios.CAST - FlowTrios.BURST;      // an impact sent along a line starts in the caster's eye: their attack instead
         if (id % 3 == FlowTrios.CAST) {
             double near = a.distanceTo(cam);
-            if (near < 1.6 && Minecraft.getInstance().options.getCameraType().isFirstPerson()) {      // many pages start in the caster's eye: their own view shows it leaving the hand
+            if (!art && near < 1.6 && Minecraft.getInstance().options.getCameraType().isFirstPerson()) {      // many pages start in the caster's eye: their own view shows it leaving the hand
                 double k = Math.min(1, (1.6 - near) / 0.8);
                 a = a.add((ctx.camRight.x * 0.34 - ctx.camUp.x * 0.32) * k, (ctx.camRight.y * 0.34 - ctx.camUp.y * 0.32) * k, (ctx.camRight.z * 0.34 - ctx.camUp.z * 0.32) * k);
             }
@@ -186,11 +186,11 @@ public final class FlowDraw {
                 AT.rotateY(-god.yBodyRot * ((float) Math.PI / 180));                       // the painted god floats ahead of him, to the side
             else if (!(art && worn) && !ctx.level.getBlockState(BlockPos.containing(a.x, a.y - 0.3, a.z)).isAir()) AT.translate(0, art ? 1 : 0.45f * Math.min(size, 2.5f), 0);      // sent from the ground: not half under it
         }
-        int nth = puff ? 9 : nth(TRIOS + id);
+        int nth = puff ? 9 : nth(art ? ARTS : TRIOS + id);                                         // the drawings of single spells share one count (SpellArts.MAX_AT_ONCE)
         double far = Math.min(a.distanceTo(cam), b.distanceTo(cam)) - 3 * size;
         Entity me = Minecraft.getInstance().getCameraEntity();
         boolean inside = id / 3 >= FlowTrios.ELEMENTS && (id / 3 < FlowTrios.SPELLS || id / 3 == FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.CAMO) && id % 3 == FlowTrios.BURST && (a.distanceToSqr(cam) < 2.25 * size * size || me != null && me.distanceToSqr(a) < Math.max(2.25, size * size));      // the eye stands in the blast (the caster's own, or the camera behind them): they see through it
-        begin(AT, ctx, inside ? Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 0.22f : 0.4f : worn && id / 3 != FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.GODS_GAME && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
+        begin(AT, ctx, inside ? Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 0.22f : 0.4f : !art && worn && id / 3 != FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.GODS_GAME && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
         if (id / 3 >= FlowTrios.SPELLS) {
             kind = inst.payload.color() & 0xFFFFFF;
             if (id / 3 == FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.CAMO) {      // the colours of the world round him

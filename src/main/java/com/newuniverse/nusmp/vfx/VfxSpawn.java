@@ -58,10 +58,18 @@ public final class VfxSpawn {
         for (SpellArts.Use u : SpellArts.ROWS.get(cast.row).more()) {
             Vec3 a = from, b = from.add(0, 1, 0);
             if (u.blocks() >= 0) {
-                Vec3 eye = from.add(0, p.getEyeHeight(), 0);
-                Vec3 hit = p.serverLevel().clip(new net.minecraft.world.level.ClipContext(eye, eye.add(look.scale(u.blocks())), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getLocation();
-                a = (u.part() & 3) == SpellLooks.CAST ? eye : hit;
-                b = (u.part() & 3) == SpellLooks.CAST ? hit : hit.add(0, 1, 0);
+                boolean flies = (u.part() & 3) == SpellLooks.CAST;
+                Vec3 eye = from.add(0, p.getEyeHeight(), 0), way = u.level() && look.horizontalDistanceSqr() > 1e-4 ? new Vec3(look.x, 0, look.z).normalize() : look;
+                Vec3 start = u.level() ? from.add(0, 1, 0) : eye;                              // level: low enough to meet small foes too
+                Vec3 hit = p.serverLevel().clip(new net.minecraft.world.level.ClipContext(start, start.add(way.scale(u.blocks())), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getLocation();
+                double far = hit.distanceTo(start);
+                if (u.body()) {
+                    var met = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(p.serverLevel(), p, start, hit, new net.minecraft.world.phys.AABB(start, hit).inflate(1), e -> e instanceof net.minecraft.world.entity.LivingEntity && !e.isSpectator(), 0.6f);
+                    if (met != null) far = Math.min(far, Math.max(2, met.getEntity().getBoundingBox().getCenter().subtract(start).dot(way)));
+                }
+                Vec3 hand = from.add(0, 1.5, 0);                                               // a cast is drawn from one and a half blocks over the ground
+                a = flies ? hand : hit;
+                b = flies ? u.level() ? hand.add(way.scale(far)) : start.add(way.scale(far)) : hit.add(0, 1, 0);
             }
             send(p.serverLevel(), new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), a, b, color, u.ticks() > 0 ? u.ticks() : 20, u.scale(), u.blocks() < 0 ? p.getId() : -1,
                     SpellArts.tag(cast, u.part() | SpellLooks.EXTRA, p.serverLevel().random.nextLong())));

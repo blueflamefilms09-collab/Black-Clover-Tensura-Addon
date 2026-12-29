@@ -14,7 +14,7 @@ final class TrioShots {
     private TrioShots() {}
 
     /** magic.part[.kind] = the picture alone, seen from the side; cast:magic:page = the real page, seen by its caster ("back" / "front" = from behind / in front). Then the ticks at which a picture is taken. */
-    private static final String[] TAKES = {
+    private static final String[] TAKES = withNewLooks(new String[]{
             "chain.1 6 12", "chain.2 30", "chain.3 6 16", "chain.1.1 4 8", "chain.1.2 6 11", "chain.1.3 5 9",
             "dark.1 6 11", "dark.2 30", "dark.3 3 9", "lightning.1 4 7", "lightning.2 20 31", "lightning.3 4 9",
             "mercury.1 7 11", "mercury.2 30", "mercury.3 5 12", "crystal.1 6 11", "crystal.2 30", "crystal.3 5 14",
@@ -97,8 +97,16 @@ final class TrioShots {
             "cast:earth:spike_line 8 20", "cast:earth:mother_earth_split 8 16", "cast:earth:witch_hunter_claws 5 9 14", "cast:earth:rampaging_mother_earth 10 20 28", "back:earth:sinkhole 40",
             "cast:poison:plague_nova 6 12", "cast:poison:toxic_cloud 40", "cast:poison:poison_fog_bomb 14", "cast:shadow:shadow_eruption 14", "cast:shadow:grasping_hands 20", "back:shadow:walpurgis_night 40",
             // the thirteen redrawn (slice 53; [trio:fresh_])
-            "fresh_light.1 6 11", "fresh_light.2 40", "fresh_light.3 7 14", "fresh_dice.1 6 11", "fresh_dice.2 40", "fresh_dice.3 7 14", "fresh_compass.1 6 11", "fresh_compass.2 40", "fresh_compass.3 7 14", "fresh_cherry_blossom.1 6 11", "fresh_cherry_blossom.2 40", "fresh_cherry_blossom.3 7 14", "fresh_world_tree.1 6 11", "fresh_world_tree.2 40", "fresh_world_tree.3 7 14", "fresh_bone.1 6 11", "fresh_bone.2 40", "fresh_bone.3 7 14", "fresh_barrier.1 6 11", "fresh_barrier.2 40", "fresh_barrier.3 7 14", "fresh_ash.1 6 11", "fresh_ash.2 40", "fresh_ash.3 7 14", "fresh_beast.1 6 11", "fresh_beast.2 40", "fresh_beast.3 7 14", "fresh_bronze.1 6 11", "fresh_bronze.2 40", "fresh_bronze.3 7 14", "fresh_butoh.1 6 11", "fresh_butoh.2 40", "fresh_butoh.3 7 14", "fresh_body.1 6 11", "fresh_body.2 40", "fresh_body.3 7 14", "fresh_imitation.1 6 11", "fresh_imitation.2 40", "fresh_imitation.3 7 14", "fresh_cast:light:judgment 6 12", "fresh_cast:dice:dice_cup_shake 8 16", "fresh_cast:compass:compass_rose 10 30", "fresh_cast:cherry_blossom:magic_cherry_blossom_blizzard 30", "fresh_cast:world_tree:william_great_tree_mistilteinn 12 30", "fresh_cast:bone:bone_rain 40", "fresh_cast:barrier:barrier_cannon 6 12", "fresh_cast:ash:ash_soldiers 30", "fresh_cast:beast:beast_charge 6 12", "fresh_cast:bronze:sekke_magnum_cannonball 8 16", "fresh_cast:butoh:butoh_heel_stamp 8 16", "fresh_cast:body:body_compression 8 16"};
+            "fresh_light.1 6 11", "fresh_light.2 40", "fresh_light.3 7 14", "fresh_dice.1 6 11", "fresh_dice.2 40", "fresh_dice.3 7 14", "fresh_compass.1 6 11", "fresh_compass.2 40", "fresh_compass.3 7 14", "fresh_cherry_blossom.1 6 11", "fresh_cherry_blossom.2 40", "fresh_cherry_blossom.3 7 14", "fresh_world_tree.1 6 11", "fresh_world_tree.2 40", "fresh_world_tree.3 7 14", "fresh_bone.1 6 11", "fresh_bone.2 40", "fresh_bone.3 7 14", "fresh_barrier.1 6 11", "fresh_barrier.2 40", "fresh_barrier.3 7 14", "fresh_ash.1 6 11", "fresh_ash.2 40", "fresh_ash.3 7 14", "fresh_beast.1 6 11", "fresh_beast.2 40", "fresh_beast.3 7 14", "fresh_bronze.1 6 11", "fresh_bronze.2 40", "fresh_bronze.3 7 14", "fresh_butoh.1 6 11", "fresh_butoh.2 40", "fresh_butoh.3 7 14", "fresh_body.1 6 11", "fresh_body.2 40", "fresh_body.3 7 14", "fresh_imitation.1 6 11", "fresh_imitation.2 40", "fresh_imitation.3 7 14", "fresh_cast:light:judgment 6 12", "fresh_cast:dice:dice_cup_shake 8 16", "fresh_cast:compass:compass_rose 10 30", "fresh_cast:cherry_blossom:magic_cherry_blossom_blizzard 30", "fresh_cast:world_tree:william_great_tree_mistilteinn 12 30", "fresh_cast:bone:bone_rain 40", "fresh_cast:barrier:barrier_cannon 6 12", "fresh_cast:ash:ash_soldiers 30", "fresh_cast:beast:beast_charge 6 12", "fresh_cast:bronze:sekke_magnum_cannonball 8 16", "fresh_cast:butoh:butoh_heel_stamp 8 16", "fresh_cast:body:body_compression 8 16"});
     private static int step = -1, take, pic, at;
+
+    /** Every page of spell_arts.txt, cast for real, in its new look, from the eyes and from behind, and the same page in the old look right after it. Only with [trio:new_|was_]. A new magic needs no line here. */
+    private static String[] withNewLooks(String[] all) {
+        var takes = new java.util.ArrayList<>(java.util.Arrays.asList(all));
+        for (var row : com.newuniverse.nusmp.vfx.SpellArts.ROWS)
+            for (String view : new String[]{"new_cast:", "new_back:", "was_back:"}) takes.add(view + row.book().replaceFirst("^book_", "") + ":" + row.page() + (view.startsWith("was_") ? " 8 14 40" : " 3 8 14 26 40 90"));
+        return takes.toArray(String[]::new);
+    }
 
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
 
@@ -141,14 +149,15 @@ final class TrioShots {
         }
         if (s == 0) { target(mc, false); return 40; }
         String only = System.getenv("CLIENTSHOT_ONLY");
-        while (pic == 0 && take < TAKES.length && only != null && !java.util.regex.Pattern.compile(only).matcher(TAKES[take]).find()) take++;
-        if (take >= TAKES.length) { SolidSpells.setFlowing(true); mc.options.setCameraType(CameraType.FIRST_PERSON); return 0; }
+        while (pic == 0 && take < TAKES.length && (only == null ? TAKES[take].startsWith("new_") || TAKES[take].startsWith("was_") : !java.util.regex.Pattern.compile(only).matcher(TAKES[take]).find())) take++;      // the new looks only when asked for: they alone fill the time
+        if (take >= TAKES.length) { SolidSpells.setFlowing(true); com.newuniverse.nusmp.vfx.client.NewLooks.apply(); mc.options.setCameraType(CameraType.FIRST_PERSON); return 0; }
         String[] f = TAKES[take].split(" ");
-        String what = f[0].replace("old_", "").replace("night_", "").replace("fresh_", "");
+        String what = f[0].replace("old_", "").replace("night_", "").replace("fresh_", "").replaceFirst("^(new|was)_", "");
         boolean real = what.contains(":"), zone = !real && what.split("\\.")[1].equals("2");
         if (pic == 0) {                                                                          // set the scene
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
+            com.newuniverse.nusmp.vfx.SpellArts.show(f[0].startsWith("new_") ? com.newuniverse.nusmp.vfx.SpellArts.arts() : java.util.Set.of());
             run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "tp @s " + (real ? "200 -60 200 0 5" : zone ? "200 -58 199.5 0 18" : "202.5 -60 201 0 4"));
             if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room") || what.endsWith(":bubble_trap") || what.endsWith(":quicksand_tomb") || what.endsWith(":mist_prison") || what.endsWith(":ice_prison") || what.endsWith(":steel_coffin") || what.endsWith(":keyhole_prison") || what.endsWith(":grasping_hands") || what.endsWith("_smoke_prison") || what.endsWith(":coiling_serpent"));                                  // a binding is refused on a villager
             mc.options.setCameraType(what.startsWith("back:") ? CameraType.THIRD_PERSON_BACK : what.startsWith("front:") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);

@@ -58,4 +58,74 @@ class MagicArtsTest {
             }
         }
     }
+
+    /** What the server sends with a drawing is undone on a client that keeps the old look: a seed nobody takes for a tag or for a marked one. */
+    @Test void withTheOldLookTheTagIsGone() {
+        for (int low = 0; low < 65536; low++) {
+            long s = SpellArts.plain(SpellLooks.tag(SpellLooks.COUNT, SpellLooks.BURST, SpellLooks.turned(123, low)));
+            assertEquals(-1, SpellLooks.look(s));
+            assertNotEquals(1, s >> 40, "read as a mark of ElementFlow");
+            if (low < 16) assertEquals(low, s); else assertTrue(s < 0 || s >= 65536);
+        }
+        SpellArts.Row r = SpellArts.ROWS.get(0);
+        assertFalse(SpellArts.shown(r), "the old look is the default");
+        SpellArts.show(SpellArts.arts());
+        try { assertTrue(SpellArts.shown(r)); } finally { SpellArts.show(java.util.Set.of()); }
+    }
+
+    @Test void theWordsOfARow() throws Exception {
+        SpellArts.Row lance = row("frost_lance"), prison = row("ice_prison"), fangs = row("endless_ice_fangs");
+        assertTrue(lance.shot() && !prison.shot());
+        assertTrue(lance.more().get(0).body() && !lance.more().get(0).level() && lance.more().get(0).blocks() == 24);
+        assertTrue(fangs.more().get(0).level());
+        SpellArts.Use held = prison.uses()[com.newuniverse.nusmp.vfx.VfxShape.ICE_FX2.ordinal()];
+        assertEquals(74, held.lasts(60)); assertEquals(36, lance.more().get(0).lasts(20)); assertEquals(18, new SpellArts.Use(0, 1, 0, false, -1, false, false).lasts(18));
+    }
+    private static SpellArts.Row row(String page) { return SpellArts.ROWS.stream().filter(r -> r.page().equals(page)).findFirst().orElseThrow(); }
+
+    /** At most 2300 faces for one cast, no memory taken while drawing, and as many at once as are allowed within what one frame may have. */
+    @Test void theCostOfADrawing() {
+        MagicMesh m = new MagicMesh();
+        var memory = (com.sun.management.ThreadMXBean) java.lang.management.ManagementFactory.getThreadMXBean();
+        long me = Thread.currentThread().threadId();
+        int[] full = new int[SpellArts.ROWS.size()], half = new int[full.length], fifth = new int[full.length];
+        for (int row = 0; row < full.length; row++) {
+            for (float detail : new float[]{1, 0.5f, 0.2f}) for (int part = 0; part < 3; part++) {
+                if (!asks(SpellArts.ROWS.get(row), part)) continue;
+                int most = frames(m, row, part, detail);
+                int[] into = detail == 1 ? full : detail == 0.5f ? half : fifth;
+                into[row] = Math.max(into[row], most);
+                long least = Long.MAX_VALUE;                                             // the JVM itself takes a little now and then: the best of three runs of 1440 frames
+                for (int run = 0; run < 3; run++) { long before = memory.getThreadAllocatedBytes(me); frames(m, row, part, detail); least = Math.min(least, memory.getThreadAllocatedBytes(me) - before); }
+                assertTrue(least <= 256, SpellArts.ROWS.get(row).page() + " takes memory for every frame: " + least);
+            }
+            System.out.println("art " + SpellArts.ROWS.get(row).page() + " " + full[row] + " " + half[row] + " " + fifth[row]);
+            assertTrue(full[row] > 0 && full[row] < 2300, SpellArts.ROWS.get(row).page() + ": " + full[row] + " faces");
+        }
+        int f = Arrays.stream(full).max().orElse(0), h = Arrays.stream(half).max().orElse(0);
+        int all = f + (SpellArts.MAX_AT_ONCE - 1) * h;
+        System.out.println("at once: at most " + all + " faces");
+        assertTrue(all <= com.newuniverse.nusmp.perf.VfxQuality.HIGH.frameVertices / 4, "at once: " + all);
+    }
+    private static boolean asks(SpellArts.Row r, int part) {
+        for (SpellArts.Use u : r.uses()) if (u != null && (u.part() & 3) == part) return true;
+        for (SpellArts.Use u : r.more()) if ((u.part() & 3) == part) return true;
+        return false;
+    }
+    private static final float[] LONG = {32, 46, 80, 200}, WIDE = {0.9f, 2.4f, 5, 8}, FAR = {4, 10, 24};
+    private static int frames(MagicMesh m, int row, int part, float detail) {
+        int most = 0;
+        for (float dur : LONG) for (float size : WIDE) for (float len : FAR) for (int k = 0; k < 30; k++) {
+            m.begin(-6, 1.6f, 0.3f, 0, 0, 1, 0, 1, 0, 1, detail);
+            MagicArts.draw(m, row, part, dur * k / 30f, dur, len, size, 0xFF8040);
+            most = Math.max(most, m.quads());
+        }
+        return most;
+    }
+
+    /** The screen darkens, by at most a quarter and for at most eight ticks, and never lights up. */
+    @Test void theScreenOnlyDarkens() {
+        for (float t = -5; t < 30; t += 0.25f) { float d = MagicArts.dark(t, 1); assertTrue(d >= 0 && d <= 0.25f, "at " + t); if (t >= 8) assertEquals(0, d); }
+        for (int row = 0; row < SpellArts.ROWS.size(); row++) { float b = MagicArts.blow(row, 74); assertTrue(b == -1 || b > 0 && b < 74); }
+    }
 }

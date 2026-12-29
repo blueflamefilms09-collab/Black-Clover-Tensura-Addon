@@ -13,6 +13,9 @@ abstract class MagicArt {
     /** The page ids it draws, append only. */
     abstract String[] pages();
 
+    /** The tick the spell strikes: the screen darkens a little before it and shakes with it ({@link MagicScreen}). -1 = neither. */
+    float blow(int spell, float dur) { return -1; }
+
     /** From the hand at 0,0,0 along +x to {@code len},0,0; y up. {@code p} 1 = a plain bolt. False = nothing of its own for this part: the magic's shared drawing is shown. */
     boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { return false; }
 

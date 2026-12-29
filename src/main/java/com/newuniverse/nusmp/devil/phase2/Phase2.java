@@ -1,7 +1,6 @@
 package com.newuniverse.nusmp.devil.phase2;
 
 import com.newuniverse.nusmp.NUGameRules;
-import com.newuniverse.nusmp.bossdrops2.BossSigItems;
 import com.newuniverse.nusmp.devil.DevilConfig;
 import com.newuniverse.nusmp.devil.DevilContract;
 import com.newuniverse.nusmp.devil.DevilContracts;
@@ -108,9 +107,12 @@ public final class Phase2 {
         return false;
     }
 
+    /** Which boss a stack was dropped by, "" for none. The package of the boss drops sets it at boot: nothing outside that package may name it (SignatureSourceScanTest). */
+    public static volatile java.util.function.Function<ItemStack, String> bossOf = s -> "";
+
     private static boolean artifact(ItemStack s, TagKey<Item> tag, WorldDevil d) {
         if (s.isEmpty()) return false;
-        return s.is(tag) || s.is(BossSigItems.SIGNATURE.get()) && Phase2Table.get().devil(d.id()).bosses().contains(BossSigItems.bossOf(s));
+        return s.is(tag) || Phase2Table.get().devil(d.id()).bosses().contains(bossOf.apply(s));
     }
 
     /** May an artifact of this devil take the place of the Infernal Contract? */

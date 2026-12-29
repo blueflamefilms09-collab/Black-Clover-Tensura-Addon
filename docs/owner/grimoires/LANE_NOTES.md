@@ -1238,3 +1238,11 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - LEFT for the new looks: flying pictures that go on after the bolt met a foe, Magna's soul chain between two moving ends, a hit effect for each foe Venom Thorn goes through, the Tensura projectiles of Water, Ice, Fire and Light.
 - Texts whose number was wrong: `fault_numbers.md`.
 - COST: one look for room per half block, at most 3 heights, once per dash (at most about 120 small checks); Grand Slam sends 3 bursts in place of 1. Admin: `/skilltest grant`, then cast. Self-tests `spellfix.dash`, `spellfix.pull`. Test `DashRulesTest`. Not seen in a game.
+
+## Ice in its new look: built in, switched off (`newLooks.ice`, `new-looks-client.toml`, default false)
+- NEW, not shown to anyone yet: `IceSpells` (15 of the 16 pages; the ultimate is sent from outside its page and keeps the old look), its picture `magic_kit_ice.png`, the shared `Dome`, and the first lines in `spell_arts.txt`.
+- KEPT: the old look, exactly as before, for every player who does not switch. The server does the same for both.
+- NEW for every later magic: a switch per magic made from the table, `newLooks.screenEffects`, extra drawings that end at the first body or run over the ground, hidden Tensura projectiles, at most five drawings at once. How the next magic goes in, the table's words, the cost and what is still to do: `install_pattern.md`.
+- COST: one small packet more per cast on 6 pages, also while the look is off; at most 2163 faces for a drawing, 9659 for five; about 41 KB in the jar.
+- ADMIN: `/anime_multiverse grimoire show <player> ice <page>` with the switch on. Pictures in the game: `[shot-trio] [trio:new_|was_]`. Test `MagicArtsTest`. Not seen in a game.
+- FIXED on the way: `SignatureSourceScanTest` was red since the change "a boss artifact calls its devil for certain", because `devil/phase2` named the package of the boss drops. Now that package tells `Phase2` how to read its item (`Phase2.bossOf`); the check of the four bosses moved to the self-test `bossdrops2.devils`.
