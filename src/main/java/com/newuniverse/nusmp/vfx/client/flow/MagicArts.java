@@ -148,6 +148,7 @@ final class MagicArts {
         a.tint = tint;
         int from = m.quads();
         if (part == SpellLooks.CAST) a.cast(m, s, t, dur, len, size); else if (part == SpellLooks.ZONE) a.zone(m, s, t, dur, size); else a.burst(m, s, t, dur, size);
-        InView.fit(m, from, SpellArts.ROWS.get(row).page(), part, t, dur, len);
+        SpellArts.Row r = SpellArts.ROWS.get(row);
+        InView.fit(m, from, r.art(), r.page(), part, t, dur, len);
     }
 }
