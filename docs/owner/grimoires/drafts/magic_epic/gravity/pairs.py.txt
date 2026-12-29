@@ -1,0 +1,6 @@
+import sys
+from PIL import Image
+a=[Image.open(f'st/{p}.png').convert('RGB') for p in sys.argv[2:]]
+im=Image.new('RGB',(sum(x.width for x in a)+10*len(a),max(x.height for x in a)));q=0
+for x in a: im.paste(x,(q,0));q+=x.width+10
+im.save(f'st/pair_{sys.argv[1]}.png');print(im.size)

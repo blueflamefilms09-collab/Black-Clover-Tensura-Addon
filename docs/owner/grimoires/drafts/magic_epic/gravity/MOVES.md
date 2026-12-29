@@ -44,5 +44,29 @@ The numbers are in `WeightFilm.scene`. Plain player figure, six parts. The main 
 | Ground Slam, 0-2.6 | both over the head, on the toes | leans back | heels up |
 | ... 2.6-4 | both down beside the feet | bends deep | wide |
 | ... 4-28 | held, then up | straightens | together |
+| Featherfall, 0-8 | pressed down, then opened to the sides | the weight drops off, head up | stands |
+| ... 8-180 | spread, rise and sink slowly | floats up to 0.45 off the ground | hang loose, sway |
+| Pressure Lane, 0-2 | right hand raised | turns out | step |
+| ... 2-4 | pressed straight down in front, runs ahead with the look | bends in | step |
+| ... 4-30 | held, sinks | straightens | together |
+| Inward Pull, 0-2.5 | both wide open | leans back | wide |
+| ... 2.5-5 | brought together hard | bends in | wide |
+| ... 5-9 | both pressed down together | bends deeper | wide |
+| Anchor Weight, 0-2.4 | right hand high | turns out | step |
+| ... 2.4-4.4 | pulled down | bends in | step |
+| ... 4.4-62 | stays low, holds the chain | still | step |
+| Weightless Burst, 0-2 | both hands low at the ground | crouched | wide |
+| ... 2-4.5 | thrown up | straight, head back | heels up |
+| ... 4.5-16 | held up, nothing falls | still | step |
+| ... 16-18.5 | both down | bends in | wide |
+| Falling Weight, 0-2.2 | both over the head | leans back | heels up |
+| ... 2.2-4.6 | both down in front | bends deep | wide |
+| ... 4.6-32 | stay low, sink | straightens | together |
+| Collapse of the Star, 0-8 | right hand to the sky | head back | stands |
+| ... 8-148 | both held up to the star | leans back a little | wide |
+| ... 150, 166, 182 | the palms come nearer by a jerk each time | still | wide |
+| ... 184-199 | palms almost together: nothing moves | still | wide |
+| ... 200-201.5 | both pulled down | bends deep | very wide |
+| ... 201-254 | stay low, then sink | straightens | together |
 
 The foe: is pressed to the knees in 2.2 ticks, hands on the ground, head down, and gets up again in 8. This is only film; see wiring.md.

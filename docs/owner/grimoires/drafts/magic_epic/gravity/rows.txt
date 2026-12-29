@@ -10,3 +10,10 @@ lightened_step GRAVITY_FX2=front*1.6 MAGIC_CIRCLE=hide
 weighted_blows GRAVITY_FX3=frontburst MAGIC_CIRCLE=hide
 gravity_jab GRAVITY_FX1=cast MAGIC_CIRCLE=hide
 ground_slam GRAVITY_IMPACT=zone*3 MAGIC_CIRCLE=hide
+featherfall GRAVITY_AURA=zone:200 MAGIC_CIRCLE=hide
+pressure_lane GRAVITY_LANES=front:30 MAGIC_CIRCLE=hide
+inward_pull GRAVITY_WELL=zone*3 MAGIC_CIRCLE=hide
+anchor_weight GRAVITY_LANES=cast MAGIC_CIRCLE=hide
+weightless_burst GRAVITY_FX2=zone*3 MAGIC_CIRCLE=hide
+falling_weight GRAVITY_IMPACT=zone*3:30 MAGIC_CIRCLE=hide
+ultimate_gravity GRAVITY_WELL=front!:200 GRAVITY_SINGULARITY=frontburst! GRAVITY_IMPACT=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide
