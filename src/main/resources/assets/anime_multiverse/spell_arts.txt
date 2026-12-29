@@ -1069,3 +1069,20 @@ hall_of_echoes IMITATION_FX3=zone*3:88! MAGIC_CIRCLE=hide
 chorus_of_copies IMITATION_FX3=zone*3:40
 perfect_reproduction IMITATION_FX3=zone*3:48
 ultimate_copy SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ corundum book_corundum
+corundum_strike CORUNDUM_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
+ruby_shards CORUNDUM_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
+sapphire_lance CORUNDUM_FX1=cast:24
+corundum_fracture CORUNDUM_FX1=cast CORUNDUM_FX3=burst
+hard_blast CORUNDUM_FX3=zone*3:32
+corundum_rush CORUNDUM_FX1=cast:24
+gem_wall CORUNDUM_FX3=front:150 EARTH_SPIKES=hide
+gem_armour CORUNDUM_FX3=zone:30
+corundum_bastion CORUNDUM_FX2=zone CORUNDUM_FX3=burst*4
+ideal_closer CORUNDUM_FX3=burst CORUNDUM_FX2=front
+star_corundum CORUNDUM_FX2=zone CORUNDUM_FX3=hide
+ideal_closer_fist CORUNDUM_FX3=burst CORUNDUM_FX2=zone CORUNDUM_FX1=cast +burst@22:40
+ruby_flare CORUNDUM_FX3=zone*3
+sapphire_salve ELF_CIRCLE=zone*3:40
+gem_plate_armour CORUNDUM_FX3=burst
+ultimate_corundum CORUNDUM_FX2=hide CORUNDUM_FX3=hide +front~s:202
