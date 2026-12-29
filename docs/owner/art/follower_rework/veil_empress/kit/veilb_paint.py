@@ -84,18 +84,18 @@ c, u, v = nacre("nacre", 63, 0); put("nacre", c)
 w, h = size("lace"); u, v = grid(w, h); X, Y = (u * w).astype(int), (v * h).astype(int); x = (u * 3) % 1 * 2 - 1; hole = (np.hypot(x, (v - .42) * 5) < .55) | (np.hypot(((u * 3 + .5) % 1) * 2 - 1, (v - .70) * 6) < .45); on = ~hole & (v < .80 + .18 * np.sqrt(np.clip(1 - x * x, 0, 1))); a = 3.6 + (noise(w, h, 3, 71) - .5) * 1.6 - 1.6 * (v > .86); c = ramp(a, "pale"); c[Y < 3] = G[3]; c[Y == 3] = G[1]; put("lace", c, on)
 # ------------------------------------------------------------------ the giant face: open eye, shut lid, lips; a small doll face; the shape of a foe; a wing; a ray of moonlight
 def art(rows, inks, cell, k=2):                                                     # small pixel pictures, each dot k x k
-    c = np.zeros((len(rows), len(rows[0]), 3)); on = np.zeros(c.shape[:2], bool)
+    c = np.full((len(rows), len(rows[0]), 3), 0.) + (244, 222, 206); on = np.zeros(c.shape[:2], bool)
     for y, r in enumerate(rows):
         assert len(r) == len(rows[0]), (y, len(r))
         for x, q in enumerate(r):
             if q != ".": c[y, x] = inks[q]; on[y, x] = True
     put(cell, np.kron(c, np.ones((k, k, 1))), np.kron(on, np.ones((k, k), bool)))
-INK = {"L": (40, 14, 34), "l": (104, 44, 72), "c": (222, 150, 156), "w": (252, 242, 240), "s": (222, 194, 208), "D": (96, 16, 66), "I": (178, 38, 108), "i": (240, 104, 156), "G": (255, 196, 190), "P": (36, 6, 30), "W": (255, 255, 255)}
+INK = {"L": (40, 14, 34), "l": (104, 44, 72), "c": (240, 200, 190), "w": (252, 242, 240), "s": (222, 194, 208), "D": (96, 16, 66), "I": (178, 38, 108), "i": (240, 104, 156), "G": (255, 196, 190), "P": (36, 6, 30), "W": (255, 255, 255)}
 # her eye, half closed: inner corner on the left, the outer lash sweeps up on the right; light stands in the lower iris
-art(("................", "....ccccccc.....", "..ccclllllccc.L.", "..lLLLLLLLLLLLL.", ".LLsDDDDDDsLLL..", "..swIWWPDIwsL...", "...wiWPPiiw.l...", "....sGGGGs.l...."), INK, "eye")
-art(("................", "................", "....ccccccc.....", "..cc.......cc...", ".l............L.", "..LL........LLL.", "...LLLLLLLLLL.L.", ".....l..l..l...."), INK, "lid")
+art(("................", "................", "................", "..............L.", "..LLLLLLLLLLLL..", ".LsDDWWPDDsLLL..", "..wIiWWPIiws.L..", "...sGGGGGGs....."), INK, "eye")
+art(("................", "................", "................", "................", ".l............L.", "..LL........LLL.", "...LLLLLLLLLL.L.", ".....l..l..l...."), INK, "lid")
 w, h = size("mask"); u, v = grid(w, h); x, y = u * 2 - 1, 1 - v; c = ramp(4.15 - .5 * np.abs(x) ** 2.5 - .9 * np.clip(.10 - y, 0, 1) * 6 + (noise(w, h, 12, 83) - .5) * .4, "skin"); X, Y = (u * w).astype(int), (v * h).astype(int)      # the whole face from ear to ear, chin to hair, in plain dots
-for q in (-1, 1): c = over(c, np.clip(1.25 - np.hypot((x - q * .40) / .15, (y - .285) / .062), 0, 1) * .55, (246, 130, 146)); c[(np.abs(y - .575 + .5 * (np.abs(x) - .27) ** 2 * 3) < .010) & (np.abs(x - q * .29) < .15)] = (112, 62, 78)
+for q in (-1, 1): c = over(c, np.clip(1.25 - np.hypot((x - q * .40) / .15, (y - .285) / .062), 0, 1) * .55, (246, 130, 146)); c[(np.abs(y - .560 + .5 * (np.abs(x) - .25) ** 2) < .010) & (np.abs(x - q * .29) < .13)] = (140, 88, 98)
 def dots(cx, y, n, ink): c[y, cx - n // 2:cx - n // 2 + n + (1 - n % 2)] = ink
 dots(36, 57, 7, (150, 40, 74)); c[56, 32] = c[56, 40] = (190, 96, 112); dots(36, 58, 5, (232, 104, 130)); dots(36, 59, 3, (244, 150, 160)); dots(36, 49, 3, (226, 164, 156)); c[48, 36] = (255, 244, 236)      # small closed mouth, a hint of a nose
 for dy, n in ((0, 1), (1, 3), (2, 3), (3, 1)): dots(36, 22 + dy, n, RAMP["rosep"][2])

@@ -107,7 +107,7 @@ loft(rings([(-.08, .112, .118), (.04, .140, .146), (.36, .118, .125), (.66, .118
 loft(rings([(-.06, .10, .11), (.06, .124, .130), (.34, .100, .104), (.60, .02, .024)], 6, turn=0), "skin", W, k=18, caps=(False, False)); face([(-.062, .27, -.112), (.062, .27, -.112), (.034, .58, -.062), (-.034, .58, -.062)], "rosep", W, GEM, k=20, out=(0, 0, -1)); done("fingertip", .3, .78)
 # her wide sleeve: open to the hand (+y), rose brocade with a gold hem, plum lining, its long corner hangs to -z... the end is burnt away while drawing
 R_ = lambda y, a, b, z: [(cos(T * j / 10) * a, y, z + sin(T * j / 10) * b * (1.55 if sin(T * j / 10) < 0 else 1)) for j in range(10)]
-i0 = count(); loft([R_(.10, .74, .62, 0), R_(-.30, .80, .72, -.04), R_(-1.2, .78, .66, -.05), R_(-2.6, .82, .60, 0), R_(-4.2, .9, .62, 0)], "brocade", W, k=12, caps=(False, False)); loft([R_(.16, .78, .66, 0), R_(-.10, .82, .72, 0)], "gold", W, METAL, k=14, caps=(False, False))
+i0 = count(); loft([R_(.10, .74, .62, 0), R_(-.30, .80, .72, -.04), R_(-1.3, .80, .70, -.03)], "brocade", W, k=12, caps=(False, False)); loft([R_(.16, .78, .66, 0), R_(-.10, .82, .72, 0)], "gold", W, METAL, k=14, caps=(False, False))
 def inside(g, h, cell, col):
     for j in range(10): q = [V(g[j]), V(g[(j + 1) % 10]), V(h[(j + 1) % 10]), V(h[j])]; m = sum(q) / 4; face(q, cell, col, k=10, out=(-m[0], 0, -m[2]))
 inside(R_(.14, .72, .60, 0), R_(-.9, .50, .42, 0), "plum", W * 1.1); loft([R_(-.9, .50, .42, 0), R_(-.95, .02, .02, 0)], "plum", W * .5, k=10, caps=(False, False)); done("sleeve", .8, .6)
