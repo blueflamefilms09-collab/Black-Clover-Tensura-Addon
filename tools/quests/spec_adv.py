@@ -512,6 +512,10 @@ add(spi + "devil_contract", "root", "A Devil's Contract", "Carry a devil contrac
     have("anime_multiverse:devil_contract"), xp=30)
 add(spi + "devil_union", spi + "devil_contract", "Devil Union", "Unite with a devil.", "anime_multiverse:devil_horn", ev("devil.union"), frame="challenge",
     xp=300)
+add(spi + "asta_half", spi + "devil_contract", "One Arm for the Devil", "\"My arm went black? So what! It can still hold a sword!\" - Asta. Reach 50% Anti-Magic mastery: the half Devil Union answers you, and your right hand stays black and red.",
+    "anime_multiverse:demon_slayer_sword", ev("asta.union.half"), frame="goal", xp=60)
+add(spi + "asta_full", spi + "asta_half", "Two as One", "\"You two are one now. Do not lose, both of you.\" - Nacht Faust. Beat Liebe, stand a minute against Nacht's Unite Mode and learn the full Devil Union.",
+    "anime_multiverse:devil_core_liebe", ev("asta.union.full"), frame="challenge", xp=300)
 add(spi + "devil_core", spi + "devil_contract", "A Devil's Core", "Carry a devil core.", "anime_multiverse:devils_core",
     have("anime_multiverse:devil_core_zagred", "anime_multiverse:devil_core_megicula", "anime_multiverse:devil_core_lucifero", "anime_multiverse:devil_core_astaroth",
          "anime_multiverse:devil_core_liebe", "anime_multiverse:devil_core_lilith", "anime_multiverse:devil_core_nahamah", "anime_multiverse:devil_core_walgner",

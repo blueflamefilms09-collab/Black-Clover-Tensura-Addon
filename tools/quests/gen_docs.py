@@ -72,6 +72,8 @@ EVENTS = [
     ("boss.phase", "<boss>:<stage>, e.g. lucius:2, lucius:3, zagred:2 (extra format)", "stage change of a boss"),
     ("spirit.contract", "-", "spirit contract signed"),
     ("devil.union", "-", "devil union"),
+    ("asta.union.half", "-", "Black Asta: 50% Anti-Magic mastery, the half Devil Union"),
+    ("asta.union.full", "-", "Black Asta: Nacht Faust's quest done, the full Devil Union"),
     ("squad.created", "-", "multiverse/Squads"),
     ("squad.joined", "-", "multiverse/Squads"),
     ("squad.captain", "-", "multiverse/Squads"),

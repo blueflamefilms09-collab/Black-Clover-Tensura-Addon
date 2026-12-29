@@ -17,6 +17,8 @@ public final class ModeArmorWindV2Config {
     public static final ModConfigSpec SPEC;
     private static final ModConfigSpec.EnumValue<Look> LOOK;
     private static final ModConfigSpec.EnumValue<ArmStyle> ARMS;
+    private static final ModConfigSpec.BooleanValue HAND;
+    private static boolean hand = true;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -26,11 +28,14 @@ public final class ModeArmorWindV2Config {
         ARMS = b.comment("The arms of the V2 overlay: BLOCKY (default: the classic overlay's square box sleeves with the chunky fur cuffs and a square shoulder mantle, in the v2 cloth) or SMOOTH (the rounded sleeves, cuffs and domed mantles of the first v2). Only changes what this client draws; windLook = CLASSIC ignores it.")
                 .defineEnum("windArms", ArmStyle.BLOCKY);
         ModeArmorValkyrieConfig.define(b);                                                              // the Valkyrie Dress options: modeArmor.valkyrieLook / valkyrieForm / valkyrieLance
+        HAND = b.comment("The right hand and forearm of a player with 50% Anti-Magic mastery or more stay black and red, also outside Black Asta. false = not drawn on this client.").define("antiMagicHand", true);
         b.pop();
         SPEC = b.build();
     }
 
     private ModeArmorWindV2Config() {}
+
+    static boolean antiMagicHand() { return hand; }
 
     private static boolean done;
 
@@ -47,10 +52,12 @@ public final class ModeArmorWindV2Config {
         try {
             ModeArmorWindV2.setLook(LOOK.get());
             ModeArmorWindV2.setArms(ARMS.get());
+            hand = HAND.get();
             ModeArmorValkyrieConfig.apply();
         } catch (IllegalStateException notLoaded) {
             ModeArmorWindV2.setLook(Look.V2);
             ModeArmorWindV2.setArms(ArmStyle.BLOCKY);
+            hand = true;
             ModeArmorValkyrieConfig.apply();
         }
     }

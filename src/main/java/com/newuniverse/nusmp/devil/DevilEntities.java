@@ -24,5 +24,9 @@ public final class DevilEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.newuniverse.nusmp.devil.phase2.DevilTrialEntity>> TRIAL = ENTITIES.register("devil_trial",
             () -> EntityType.Builder.<com.newuniverse.nusmp.devil.phase2.DevilTrialEntity>of(com.newuniverse.nusmp.devil.phase2.DevilTrialEntity::new, MobCategory.MISC).sized(0.7f, 1.95f).clientTrackingRange(8).updateInterval(2).fireImmune().noSave().build("devil_trial"));
 
+    /** Nacht Faust in his Unite Mode, the training of the full Devil Union (book.AstaUnion). The same fighter, drawn as Nacht. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.newuniverse.nusmp.devil.phase2.DevilTrialEntity>> NACHT_UNITE = ENTITIES.register("nacht_unite",
+            () -> EntityType.Builder.<com.newuniverse.nusmp.devil.phase2.DevilTrialEntity>of(com.newuniverse.nusmp.devil.phase2.DevilTrialEntity::new, MobCategory.MISC).sized(0.7f, 1.8f).clientTrackingRange(8).updateInterval(2).fireImmune().noSave().build("nacht_unite"));
+
     public static void init(IEventBus modBus) { ENTITIES.register(modBus); }
 }

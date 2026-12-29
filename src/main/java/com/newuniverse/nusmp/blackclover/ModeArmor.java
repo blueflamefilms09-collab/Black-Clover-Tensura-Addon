@@ -33,7 +33,9 @@ public final class ModeArmor {
          */
         WIND_SPIRIT_DIVE_YUNO,
         /** Unite Mode: Canis x Equus: Gimodelo's head and claws on Slotos' plate. A look only (book.DressedPages); the stats of the two modes are not on. */
-        DEVIL_CANIS_EQUUS }
+        DEVIL_CANIS_EQUUS,
+        /** Black Asta in two steps (book.AstaUnion): the half and the full Devil Union. {@link #DEMON} stays the look of the old rule. */
+        DEMON_HALF, DEMON_FULL }
 
     public static final String KEY = "nusmp_mode_armor", UNTIL = "nusmp_mode_armor_until", YUNO = "nusmp_mode_armor_yuno";
 
@@ -79,6 +81,7 @@ public final class ModeArmor {
     public static void onStartTracking(PlayerEvent.StartTracking e) {
         if (!(e.getEntity() instanceof ServerPlayer watcher) || !(e.getTarget() instanceof ServerPlayer target)) return;
         Mode m = active(target);
+        com.newuniverse.nusmp.book.AstaUnion.onStartTracking(watcher, target);
         if (m == Mode.NONE) return;
         int left = (int) (target.getPersistentData().getLong(UNTIL) - target.level().getGameTime());
         PacketDistributor.sendToPlayer(watcher, new ModePayload(target.getId(), wire(m, target.getPersistentData().getBoolean(YUNO)).ordinal(), left));
@@ -86,6 +89,7 @@ public final class ModeArmor {
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        com.newuniverse.nusmp.book.AstaUnion.onLogin(p);
         Mode m = active(p);
         if (m != Mode.NONE) PacketDistributor.sendToPlayer(p, new ModePayload(p.getId(), wire(m, p.getPersistentData().getBoolean(YUNO)).ordinal(),
                 (int) (p.getPersistentData().getLong(UNTIL) - p.level().getGameTime())));
@@ -112,5 +116,6 @@ public final class ModeArmor {
     public static void registerPayloads(RegisterPayloadHandlersEvent event) {
         event.registrar("1").optional().playToClient(ModePayload.TYPE, ModePayload.STREAM_CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> com.newuniverse.nusmp.client.mode.ModeArmorClient.receive(payload.entityId(), payload.mode(), payload.ticks())));
+        com.newuniverse.nusmp.book.AstaUnion.registerPayload(event.registrar("1").optional());
     }
 }

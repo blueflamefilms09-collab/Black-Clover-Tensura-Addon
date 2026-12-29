@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.devil.phase2;
 
+import com.newuniverse.nusmp.book.AstaUnion;
 import com.newuniverse.nusmp.devil.DevilTier;
 import com.newuniverse.nusmp.devil.WorldDevil;
 import net.minecraft.network.chat.Component;
@@ -60,6 +61,10 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private UUID challenger;
     private int result;
+    /** 0 = a trial; else a fight of Nacht Faust's quest (book.AstaUnion). No initialiser: setHealth asks for it from the super constructor. */
+    private int quest;
+    /** The training: ticks since the challenger let go of the half form. */
+    public int outOfForm;
     private final ServerBossEvent bar = new ServerBossEvent(Component.literal("Trial"), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
 
     public DevilTrialEntity(EntityType<? extends Monster> type, Level level) {
@@ -105,6 +110,37 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
         setTarget(caller);
     }
 
+    /** The devil-binding (Liebe himself) or the training (Nacht's Unite Mode) of book.AstaUnion. */
+    public void initQuest(ServerPlayer caller, int fight) {
+        quest = fight;
+        if (fight == AstaUnion.LIEBE) {
+            init(caller, WorldDevil.byId("liebe"), Phase2Config.trialHealthScale());
+            return;
+        }
+        challenger = caller.getUUID();
+        double[] s = stats(DevilTier.HIGH, 1);
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(s[0]);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(s[1]);
+        getAttribute(Attributes.ARMOR).setBaseValue(s[2]);
+        setHealth((float) s[0]);
+        setCustomName(Component.literal(com.newuniverse.nusmp.arc.npc.BlackBullsNpcs.NACHT.name()));
+        setCustomNameVisible(true);
+        bar.setName(Component.translatableWithFallback("anime_multiverse.asta_union.bar", "Nacht Faust: Unite Mode"));
+        bar.addPlayer(caller);
+        setTarget(caller);
+    }
+
+    public int quest() { return quest; }
+
+    /** The training is about standing, not about winning: Nacht does not fall. */
+    @Override
+    public void setHealth(float health) { super.setHealth(quest == AstaUnion.NACHT ? Math.max(1, health) : health); }
+
+    private DevilTier tier() {
+        WorldDevil d = WorldDevil.byId(devilId());
+        return d != null ? d.tier() : quest == AstaUnion.NACHT ? DevilTier.HIGH : DevilTier.LOW;
+    }
+
     public UUID challenger() { return challenger; }
 
     public String devilId() { return entityData.get(DEVIL_ID); }
@@ -146,7 +182,11 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
         super.tick();
         if (level().isClientSide) return;
         if (tickCount % 10 == 0) bar.setProgress(Math.max(0f, Math.min(1f, getHealth() / getMaxHealth())));
-        if (tickCount % 20 == 0) Trials.check(this);
+        if (tickCount % 20 == 0) {
+            if (quest != 0) AstaUnion.check(this);
+            else Trials.check(this);
+            if (isRemoved()) return;
+        }
         if (Phase2Config.hard()) casting();
         if (Phase2Config.buffed() && !enraged && getHealth() < getMaxHealth() * 0.5f) enrage();
     }
@@ -187,7 +227,7 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
      */
     private void casting() {
         if (!(level() instanceof ServerLevel sl) || !(getTarget() instanceof ServerPlayer t) || !t.isAlive() || !t.getUUID().equals(challenger)) return;
-        DevilTier tier = WorldDevil.byId(devilId()) == null ? DevilTier.LOW : WorldDevil.byId(devilId()).tier();
+        DevilTier tier = tier();
         double dmg = getAttributeValue(Attributes.ATTACK_DAMAGE);
         if (doom >= 0 && --doom == 0) {                                                                    // Doom lands
             Fx.spray(sl, FxThemes.WORLD, FxOld.EXPLOSION_EMITTER, doomAt.x, doomAt.y + 0.5, doomAt.z, 1, 0, 0, 0, 0);
@@ -263,7 +303,8 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
         super.die(source);
         if (!wasDead && this.dead && !level().isClientSide && result < Phase2Rules.TRIAL_WON) {
             result = Phase2Rules.TRIAL_WON;
-            Trials.report(this, Phase2Rules.TRIAL_WON);
+            if (quest != 0) AstaUnion.beaten(this);
+            else Trials.report(this, Phase2Rules.TRIAL_WON);
         }
     }
 

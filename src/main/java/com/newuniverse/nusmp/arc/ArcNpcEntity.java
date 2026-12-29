@@ -157,6 +157,7 @@ public class ArcNpcEntity extends PathfinderMob {
         if (player instanceof ServerPlayer climber && com.newuniverse.nusmp.arc.nameless.JeanQuest.tryAscend(climber, this)) {      // Nameless: a sneaking right click on Jean du Vix, once his favour is done, carries the group up to the island (false for every other character)
             return InteractionResult.CONSUME;
         }
+        if (player instanceof ServerPlayer asta && com.newuniverse.nusmp.book.AstaUnion.tryTalk(asta, this)) return InteractionResult.CONSUME;      // Nacht Faust: the full Devil Union
         if (player instanceof ServerPlayer sp && level().getGameTime() >= nextTalkAt) {
             nextTalkAt = level().getGameTime() + ArcConfig.talkCooldown();
             try {
