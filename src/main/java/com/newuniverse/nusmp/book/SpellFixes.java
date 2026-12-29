@@ -72,18 +72,19 @@ public final class SpellFixes {
         }
     }
 
-    /** Switching pulls a foe to the caster, a pushing magic pushes it away. */
+    /** Switching and a hook (a push below 0) pull a foe to the caster, a pushing magic pushes it away. */
     private static SelfTests.Result pullTest(MinecraftServer server) {
         ServerPlayer p = SelfTests.standIn(server.overworld(), "spellfix_pull", 0.5, 250, 0.5);
-        double[] z = new double[2];
-        for (int k = 0; k < 2; k++) {
+        double[] z = new double[3];
+        for (int k = 0; k < 3; k++) {
             Pig pig = EntityType.PIG.create(server.overworld());
             if (pig == null) return SelfTests.Result.fail("no pig");
             pig.setPos(0.5, 250, 4.5);
-            WikiBooks.rider(k == 0 ? MagicType.SWITCHING : MagicType.WATER).apply(pig, p);
+            (k == 2 ? ElementBook.knock(-0.9) : WikiBooks.rider(k == 0 ? MagicType.SWITCHING : MagicType.WATER)).apply(pig, p);
             z[k] = pig.getDeltaMovement().z;
         }
         if (z[1] <= 0) return SelfTests.Result.fail("push moves the foe " + z[1]);
+        if (on() != z[2] < 0) return SelfTests.Result.fail("a hook moves the foe " + z[2]);
         return on() == z[0] < 0 ? SelfTests.Result.ok("Switching moves the foe " + z[0] + ", a push " + z[1]) : SelfTests.Result.fail("Switching moves the foe " + z[0]);
     }
 }

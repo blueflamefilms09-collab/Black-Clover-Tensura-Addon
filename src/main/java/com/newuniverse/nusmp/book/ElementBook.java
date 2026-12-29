@@ -130,7 +130,8 @@ public class ElementBook extends GrimoireBook {
 
     public static Rider effect(Supplier<MobEffectInstance> e) { return (t, p) -> t.addEffect(e.get()); }
     public static Rider ignite(int s) { return (t, p) -> t.igniteForSeconds(s); }
-    public static Rider knock(double k) { return (t, p) -> { Vec3 d = t.position().subtract(p.position()).normalize(); t.knockback(k, -d.x, -d.z); }; }
+    /** Pushes away; a strength below 0 hauls to the caster (vanilla's knockback does nothing below 0, so those pages never pulled). */
+    public static Rider knock(double k) { return (t, p) -> { if (k < 0 && SpellFixes.on()) { TreeKit.pull(t, p.position(), -k); return; } Vec3 d = t.position().subtract(p.position()).normalize(); t.knockback(k, -d.x, -d.z); }; }
     public static Rider lift(double y) { return (t, p) -> { t.setDeltaMovement(t.getDeltaMovement().add(0, y, 0)); t.hurtMarked = true; }; }
     public static Rider leech(float hp) { return (t, p) -> BalanceLaw.heal(p, hp); }
     public static Rider strip() { return (t, p) -> {
