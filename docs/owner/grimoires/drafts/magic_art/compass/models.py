@@ -2,6 +2,7 @@
 Run: bv/bin/python -W ignore models.py out"""
 import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
 import spell_lib as L
+TAU_ = 2 * math.pi
 L.K = 1.25
 
 def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
@@ -149,3 +150,35 @@ for y, w in ((0, .8), (1.6, 1.8), (3.6, 3.2), (6, 5), (8.6, 7.4)): box(b, 0, y, 
 box(b, 0, 11, 0, 9, 4, 9, 'crimson', art='plate'); box(b, 0, 15, 0, 7, 2, 7, 'crimson'); box(b, 0, 11.4, 0, 10, 1.4, 10, 'brass', art='plate'); box(b, 0, 11.6, 4.6, 3.6, 3.6, 1.2, 'jade', art='gem'); box(b, 0, 11.6, -4.6, 3.6, 3.6, 1.2, 'jade', art='gem')
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from sheet import Sheet, metal, noise
+from PIL import Image
+def ferro(u, e, R):
+    """dark magnetic mana: near black, one hard cold window, a jade rim from below"""
+    q = e+.08*np.sin(u*5+.6); o = np.zeros(e.shape+(3,)); o[:] = R[1]; o[q > .05] = R[2]; o[(q > .38) & (np.abs(u+.1) < .7)] = R[3]; o[(q > .60) & (q < .80) & (np.abs(u+.22) < .36)] = R[5]; o[np.abs(q-.02) < .07] = R[0]
+    o[q < -.45] = R[2]; o[(q < -.62) & (np.abs(u) < .8)] = R[4]; o[np.abs(u) > .90] = R[0]; return o
+def pull(u, e, R):
+    """the field: running jade, lines along it"""
+    q = e+.10*np.sin(u*3+.5); o = np.zeros(e.shape+(3,)); o[:] = R[1]
+    for lo, k in ((-.50, 2), (0, 3), (.50, 4), (.84, 5)): o[q > lo] = R[k]
+    o[np.abs(q+.50) < .05] = R[0]; o[np.abs(q-.22) < .05] = R[4]; o[np.abs(q+.22) < .05] = R[1]; return o
+s = Sheet(sys.argv[1] + '/magic_kit_draft.png')
+s.env(0, ferro, '05070E 0E1424 1B2A40 3B5F78 2FA886 D8FFF0'); s.env(1, pull, '05302A 0E6650 1FA47C 5CDCA8 B4FFDC FFFFFF'); s.env(2, metal, '2E0808 6E1410 B02A1A E8502C FF9468 FFE6C8'); s.env(3, metal, '3A2206 7A4A0C C08618 F0BE3C FFE68A FFFFF0')
+a = np.array(s.im); H = lambda h: np.array([int(h[i:i+2], 16) for i in (0, 2, 4)], float)
+# the painted face of a great dial, 128 x 128: night enamel, a sea chart in it, rings of gold
+y, x = np.mgrid[0:64, 0:64]; u, v = (x-31.5)/32, (y-31.5)/32; d = np.hypot(u, v); w = np.arctan2(v, u); g = np.random.default_rng(4); nz = noise(g, 64, 64, 9)
+f = np.full((64, 64, 4), 255.); f[..., :3] = H('0E2030'); f[nz > .55, :3] = H('14303E'); f[np.abs(nz-.55) < .035, :3] = H('2C7A66'); f[(np.abs(np.sin(w*8)) < .10) & (d > .3), :3] = H('3A6C72')
+for r, t in ((.30, 'C08618'), (.62, '7A4A0C'), (.80, 'F0BE3C'), (.83, '7A4A0C')): f[np.abs(d-r) < .018, :3] = H(t)
+k = (np.round((w/TAU_)*72) % 1 == 0); tick = np.abs((w/TAU_*36) % 1-.5) > .36; f[(d > .86) & (d < .95) & tick, :3] = H('FFE68A'); big = np.abs((w/TAU_*8) % 1-.5) > .44; f[(d > .66) & (d < .95) & big, :3] = H('FFF6D8')
+a[104:232, 0:128] = np.kron(f, np.ones((2, 2, 1)))
+# the degree tape, 256 x 32
+f = np.full((16, 128, 4), 255.); f[..., :3] = H('0E2030'); f[4:12, :, :3] = H('14303E')
+for r, t in ((0, '5A3408'), (1, 'F4C440'), (2, 'D09624'), (3, '5A3408'), (12, '5A3408'), (13, 'D09624'), (14, 'F4C440'), (15, '5A3408')): f[r, :, :3] = H(t)
+for q in range(0, 128, 4): f[4:(11 if q % 32 == 0 else 9 if q % 16 == 0 else 6), q:q+(2 if q % 32 == 0 else 1), :3] = H('FFF6D8' if q % 16 == 0 else 'E0B850')
+a[104:136, 128:384] = np.kron(f, np.ones((2, 2, 1)))
+# stuffs for the cut faces: ivory, crimson, night, gold, jade
+for q, t in enumerate(('BCAA80 E2D4AC F6EECE FFFBE8', '6E1410 A62418 D83C24 F86A40', '0A1420 12283A 1C4050 2C6A72', '9A6212 D09624 F4C440 FFE68A', '0E6650 1FA47C 5CDCA8 B4FFDC')):
+    R = np.array([H(h) for h in t.split()]); z = noise(g, 16, 16, 4)*.8+.2*g.random((16, 16)); f = np.full((16, 16, 4), 255.); f[..., :3] = R[np.clip((z*4).astype(int), 0, 3)]; f[0, :, :3] = R[3]; f[-1, :, :3] = R[0]; f[:, 7:9, :3] = R[2]; a[144:176, 128+32*q:160+32*q] = np.kron(f, np.ones((2, 2, 1)))
+s.im = Image.fromarray(a.astype(np.uint8))
+own = np.full((32, 32, 4), 255.); own[..., :3] = H('5A3408'); own[2:30, 2:30, :3] = H('D09624'); own[2:20, 2:28, :3] = H('F4C440'); own[4:8, 4:24, :3] = H('FFE278'); own[4:6, 4:14, :3] = H('FFF8C8')
+s.tiles(own); s.smear('05070E 0E6650 5CDCA8 B4FFDC FFFFFF'); s.save()

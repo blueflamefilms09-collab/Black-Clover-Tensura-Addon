@@ -1,29 +1,29 @@
-# Compass Magic: 16 pages drawn (ultimate_compass skipped)
+# Compass Magic: wiring (nothing here is done; no damage, timing or text was changed)
+Class HqCompass. Figures compass_*.txt (twelve, Blender, models.py, the shapes of the draft) and one sheet, tex/magic_kit_draft.png (nearest, whole). rows.txt is ready to use.
 
-Rows: `rows.txt`. Drawing: `CompassSpells.java` (art name `compass`, `@ compass <compass book id>` in spell_arts.txt, plus its line in `MagicArts.ALL`).
+| page | rows.txt | what the server could do better |
+|---|---|---|
+| useless_north | sphere at the caster (frontburst), mark at the foe, one long needle per shot | the drawn needle is one per send, not tied to the bolt's real hit |
+| willful_compass | guard on the caster, a great dial at every bent shot | guard and bent shot are told apart by their length (over 60 ticks = guard) |
+| another_atlas | sky dial as zone over the foe, small compass as burst | nothing ends it early if the foe dies |
+| compass_rose | the rose on the ground; needles to the foes | the old compasses (COMPASS_ARRAY) are hidden |
+| needle_flick | one extra cast, stops at the first body | |
+| bearing_step, declination_wave, dead_reckoning, meridian_lance | one cast each, longer than the old send | |
+| magnet_draw | the magnet, its lines and the pull in one cast to the foe | drawn lines do not follow a foe that is moved |
+| true_heading | burst following him, the whole 200 ticks | what is turned at the cast stays turned |
+| lodestone_snare | one cast to the foe | the cage does not follow a moved foe |
+| cardinal_volley | one cast of the four needles, a cross at every hit | the four drawn needles go to one place, the server's four seek their own foes |
+| safe_bearing, magnetic_storm, cardinal_burst | zone | nothing |
+| ultimate_compass | one zone for the whole spell, 250 ticks | still from 145, struck at 160, rings of force at 160, 171, 182 (drawn only) |
 
-## Figures and pictures
-- 12 figures made in Blender from `models.py` (`bash build.sh`): compass_dial, compass_mini, compass_needle, compass_lance, compass_magnet, compass_lodestone, compass_bits, compass_letters,
-  compass_map, compass_dividers, compass_star, compass_pin. Ship them to `assets/anime_multiverse/paint_figures/`.
-- One baked sheet: `tex/magic_kit_draft.png` (the figures' texture, `NAMES.length - 1` in the class; give it its real kit slot when wiring). No Blockbench model.
+No page is left out.
+CompassKit's own 3D props (compass, seals, route, turn disc) are a different system and would still draw over these pages: hide them for tagged casts, or the owner keeps them and sees two compasses.
 
-## Needs code
-- CompassKit's 3D props (compass, seals, route, turn disc) from `compass3d` still draw over these drawings: hide them for tagged casts, or the owner keeps them and sees two compasses.
-- needle_flick: the trail is sent at the full 38 blocks, so the drawn needle flies on past a target the bolt stopped at; the server would have to send the hit distance.
-- needle_flick, cardinal_volley: the impact drawing should follow the struck entity (it stands where the bolt ended).
-- lodestone_snare: the snare does not follow a target that is moved while bound.
-- another_atlas and willful_compass guard: nothing ends the drawing early if the target or caster dies (the old effects do not either).
+## Cost at most
+Under 2300 faces for every drawing, half detail under 1950. No memory taken while drawing, no new entities; one extra visual for needle_flick and the Ultimate.
 
 ## Sources
-- `.github/wiki/compass_magic.txt` (repo copy of the English wiki): compasses redirect spells and make attacks lock on like magnetic north; Useless North, Willful Compass, Another Atlas.
-- Search summaries of anibase.net (Willful Compass: turns enemy attacks another way). English and Japanese searches gave nothing more on Useless North or Another Atlas.
-- `CompassFlow.java` (approved look), `CompassBook.java` javadoc and code.
-- compass_rose and the 12 pages of `pages15/Batch6.java` are the mod's own (docs/magic/pages15_batch6.md); drawn from their code.
+The repo's copy of the English wiki (Useless North: a dark sphere with a floating needle that turns and launches; Willful Compass: a large compass that redirects attacks; Another Atlas: a small compass and a great dial over an area). The other thirteen pages are the mod's own. No canon colour was found: brass and jade follow the mod.
 
-## Not happy with
-- From straight behind at 8 blocks and more, the flat hit marks (useless_north lock, small compass_rose, cardinal_volley cross) are mostly hidden by the caster's own body in the test view.
-- Single needles (another_atlas, compass_rose) are small in the last third of a flight seen from the caster.
-- declination_wave reads thinner from behind than from the side.
-- What is turned at the cast stays turned: true_heading's arrows, Useless North's compasses and the atlas at the shoulder keep the cast's bearing when the player turns.
-- willful_compass tells guard from bent shot by duration (over 60 ticks = guard), both arrive as burst.
-- Not seen in the real client: first person view, movement, the near-eye fade.
+## Not seen
+Nothing was seen in the real game: only stills in the film tool (first person, from behind, from the front).
