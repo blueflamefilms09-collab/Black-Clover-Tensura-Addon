@@ -1,0 +1,20 @@
+{
+ "id": "dante_zogratis",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/dante_zogratis.py",
+ "look": {
+  "skin": "dante_zogratis",
+  "slim": false,
+  "scale": 1.0667,
+  "hair": "pompadour",
+  "hair_color": "#181010",
+  "extras": [
+   {
+    "model": "pmx_dante_zogratis",
+    "texture": "pmx_dante_zogratis",
+    "glow": true
+   }
+  ]
+ }
+}

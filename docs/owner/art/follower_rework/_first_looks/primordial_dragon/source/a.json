@@ -1,0 +1,50 @@
+{
+ "name": "VERSION A (proposal): Primordial Dragon on two legs",
+ "skin": "../model/primordial_dragon.png",
+ "skin_glow": "../model/primordial_dragon_glow.png",
+ "pose": {
+  "arm_r": [
+   24,
+   24,
+   -35
+  ],
+  "arm_l": [
+   12,
+   12,
+   0
+  ],
+  "leg_r": [
+   -5,
+   3,
+   0
+  ],
+  "leg_l": [
+   7,
+   3,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/primordial_dragon_parts.geo.json",
+   "tex": "../model/primordial_dragon_parts.png",
+   "glow": "../model/primordial_dragon_parts_glow.png"
+  },
+  {
+   "geo": "../model/primordial_dragon_armour.geo.json",
+   "tex": "../model/primordial_dragon_armour.png",
+   "glow": "../model/primordial_dragon_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/firstfang.txt",
+   "tex": "../weapon/firstfang.png",
+   "glow": "../weapon/firstfang_glow.png",
+   "length": 2.15,
+   "grip": 0.19,
+   "tilt": 88
+  }
+ ]
+}

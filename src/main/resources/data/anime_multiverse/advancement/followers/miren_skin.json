@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:followers/miren_duel",
+  "display": {
+    "icon": {
+      "id": "minecraft:painting"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.miren_skin.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.miren_skin.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_miren_skin": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "miren.skin"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_miren_skin"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

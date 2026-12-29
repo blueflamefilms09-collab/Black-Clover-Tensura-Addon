@@ -1,0 +1,7 @@
+    "tempest_archon": [g("crown", "float_crown", spin=((0, 1, 0), .4, 0), bob=(0, .6, 0), bobT=90), g("hair", "sway_hair_root", (2, 3, 4), 70, walk=(4, (6, 0, 0), 1)), g("hair", "sway_hair_mid", (2, 4, 6), 70, 8, parent=1), g("hair", "sway_hair_low", (4, 0, 2), 84, 10, out=1, walk=(4, (12, 0, 0), 1)),
+                       g("braids", "sway_braids", (0, 0, 3), 58), g("earrings", "sway_earrings", (0, 0, 6), 34), g("mantle", "sway_mantle", (4, 0, 2), 88, out=1, walk=(4, (10, 0, 0), 1)), g("mantle", "sway_mantle_low", (6, 0, 4), 88, 10, out=1, parent=6),
+                       *(g("front", ("armour", "sway_front", i, j), (-3, 0, 0), T, out=1, pivot=(x, 11.8, -2.6), walk=(w, (-1.1, 0, 0), 75)) for i, j, T, x, w in ((0, 0, 64, 0, 3), (1, 2, 70, -3.8, 1), (3, 4, 76, 3.8, 2))),
+                       g("tassels", "sway_tassels", (-3, 0, 6), 44, out=1, walk=(1, (-1.1, 0, 0), 75)), g("train", "sway_train", (4, 0, 0), 80, 6, out=1, walk=(3, (.7, 0, 0), 70)),
+                       g("drums", "float_drums", (0, 0, 2), 120, pivot=(0, 42, 11), bob=(0, .8, 0), bobT=120)],
+# idle stance: feet a little apart, chest up, chin raised; the staff stands upright in the right fist beside them and never leans, the open left palm is held out low as if weighing the wind and lifts 6 degrees with every slow breath (90 ticks); once in a while the eyes narrow and the crown turns faster for a second.
+# the staff's cloud turns by itself (orbit 3 in storm_eye_staff.txt). L: "tempest_archon": ("source/after.json", None, (.3, .6), (0, 0)); add the id to STAFFS.

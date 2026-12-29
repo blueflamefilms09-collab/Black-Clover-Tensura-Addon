@@ -1,0 +1,377 @@
+diff --git a/src/main/java/com/newuniverse/nusmp/book/ArmourCast.java b/src/main/java/com/newuniverse/nusmp/book/ArmourCast.java
+index 0dff7f803..545d6e9a7 100644
+--- a/src/main/java/com/newuniverse/nusmp/book/ArmourCast.java
++++ b/src/main/java/com/newuniverse/nusmp/book/ArmourCast.java
+@@ -72,8 +72,9 @@ public final class ArmourCast {
+     }
+ 
+     private static void shimmer(ServerPlayer p, GrimoireBook b, String shape) {
++        boolean arms = "SLASH_BLADES".equals(shape);                       // Jack cuts with the scythes on his arms: they stay for three seconds after every Slash spell
+         try {
+-            VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.valueOf(shape), p, p.position().add(0, 1, 0), b.color, SHIMMER_TICKS, SHIMMER_POWER);
++            VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.valueOf(shape), p, p.position().add(0, 1, 0), b.color, arms ? 60 : SHIMMER_TICKS, arms ? 1f : SHIMMER_POWER);
+         } catch (IllegalArgumentException ignored) {
+             // an unknown shape name in the data is not worth a crash: no shimmer
+         }
+diff --git a/src/main/java/com/newuniverse/nusmp/client/debug/FlowShots.java b/src/main/java/com/newuniverse/nusmp/client/debug/FlowShots.java
+index fb74ed076..a11864170 100644
+--- a/src/main/java/com/newuniverse/nusmp/client/debug/FlowShots.java
++++ b/src/main/java/com/newuniverse/nusmp/client/debug/FlowShots.java
+@@ -19,6 +19,7 @@ final class FlowShots {
+     /** what; the ticks at which a picture is taken. "old" = visual.flowingMagic off, "night" = at midnight. */
+     private static final String[] TAKES = {
+             "stasis 4 30 66", "clock 9 22 48", "rewind 4 18", "chains 11 21 50", "trinity 14 25 33 36", "starfall 14 30 38", "garden 16 26 34", "front 14 30 38",
++            "scythe_walk 16 24 32", "scythe_front 20 26", "scythe_hand 14 24", "scythe_sword 14 24", "old_scythe_front 20",
+             "accel_walk 16 24 32", "accel_front 20 26", "accel_hand 14 24", "accel_sword 14 24", "barrier 40", "barrier_out 40", "crowd 30",
+             "old_stasis 30", "old_clock 22", "old_rewind 18", "old_accel_front 20", "old_chains 21", "old_trinity 25 32", "old_barrier 40", "old_barrier_out 40",
+             "night_stasis 30", "night_clock 22", "night_chains 21", "night_trinity 32", "night_starfall 30"};
+@@ -43,12 +44,15 @@ final class FlowShots {
+             case "starfall" -> mix(far, "FLAME", "STAR");
+             case "garden" -> mix(far, "EYE", "BRIAR");
+             case "front" -> mix(far, "STORM", "GRAVITY");
++            case "scythe_walk", "scythe_front", "scythe_hand", "scythe_sword" -> play(VfxShape.SLASH_BLADES, p.position(), p.position().add(0, 1, 0), 60, 1, p.getId(), 7);
+             default -> play(VfxShape.TIME_ACCEL, p.position(), p.position().add(0, 1, 0), 60, 1, p.getId(), 7);
+         }
+     }
+ 
+     private static void mix(Vec3 c, String a, String b) { play(VfxShape.MIX_NOVA, c, c.add(0, 1, 0), 46, 4.6f, -1, MixParts.bits(a, b) | MixParts.NAMED | 2); }
+ 
++    private static boolean arms(String what) { return what.startsWith("accel") || what.startsWith("scythe"); }
++
+     /** One step; returns the ticks to wait before the next one, 0 when the scene is done. */
+     static int next(Minecraft mc, Player p) {
+         int s = step++;
+@@ -67,17 +71,17 @@ final class FlowShots {
+         if (pic == 0) {                                                                          // set the scene
+             VfxManager.get().clear();
+             SolidSpells.setFlowing(!f[0].startsWith("old_"));
+-            boolean arms = what.startsWith("accel"), big = "clock crowd".contains(what), wide = "starfall garden front".contains(what);
+-            run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "tp @s 200 -60 " + (what.equals("accel_walk") ? 190 : big ? 194 : wide ? 196 : 201) + " 0 " + (big ? -6 : wide ? -8 : 8),
+-                    "item replace entity @s weapon.mainhand with " + (what.equals("accel_sword") ? "minecraft:iron_sword" : "air"));
+-            mc.options.setCameraType(what.equals("accel_walk") || what.equals("barrier_out") ? CameraType.THIRD_PERSON_BACK : what.equals("accel_front") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
+-            mc.options.hideGui = !arms || what.equals("accel_walk") || what.equals("accel_front");     // the hand is drawn with the screen's own things only
++            boolean arms = arms(what), big = "clock crowd".contains(what), wide = "starfall garden front".contains(what);
++            run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "tp @s 200 -60 " + (what.endsWith("_walk") ? 190 : big ? 194 : wide ? 196 : 201) + " 0 " + (big ? -6 : wide ? -8 : 8),
++                    "item replace entity @s weapon.mainhand with " + (what.endsWith("_sword") ? "minecraft:iron_sword" : "air"));
++            mc.options.setCameraType(what.endsWith("_walk") || what.equals("barrier_out") ? CameraType.THIRD_PERSON_BACK : what.endsWith("_front") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
++            mc.options.hideGui = !arms || what.endsWith("_walk") || what.endsWith("_front");     // the hand is drawn with the screen's own things only
+             pic = 1; at = 0;
+             return 25;
+         }
+         if (at == 0) {
+             cast(mc, p, what);
+-            mc.options.keyUp.setDown(what.equals("accel_walk"));
++            mc.options.keyUp.setDown(what.endsWith("_walk"));
+         } else {
+             ClientShot.shot(mc, "system_flow_" + (take < 10 ? "0" : "") + take + "_" + f[0] + "_t" + at);
+             ClientShot.say("flow: " + f[0] + " at " + at + ", " + mc.getFps() + " frames a second");
+@@ -85,7 +89,7 @@ final class FlowShots {
+         }
+         if (pic >= f.length) { mc.options.keyUp.setDown(false); take++; pic = 0; return 5; }
+         int to = Integer.parseInt(f[pic]), wait = to - at;
+-        if (what.equals("accel_front") || pic == 2 && what.startsWith("accel") && !what.equals("accel_walk")) p.swing(InteractionHand.MAIN_HAND);
++        if (what.endsWith("_front") || pic == 2 && arms(what) && !what.endsWith("_walk")) p.swing(InteractionHand.MAIN_HAND);
+         at = to;
+         return wait;
+     }
+diff --git a/src/main/java/com/newuniverse/nusmp/vfx/client/flow/FlowDraw.java b/src/main/java/com/newuniverse/nusmp/vfx/client/flow/FlowDraw.java
+index 84b992976..0f5fe783f 100644
+--- a/src/main/java/com/newuniverse/nusmp/vfx/client/flow/FlowDraw.java
++++ b/src/main/java/com/newuniverse/nusmp/vfx/client/flow/FlowDraw.java
+@@ -27,7 +27,7 @@ public final class FlowDraw {
+ 
+     public static final int CAP = MagicMesh.MAX_QUADS * 4;
+     /** The yellow of the Time grimoire and the gold of the Sealing one: their spells. The chains and clocks of other skills, in other colours, keep their look. */
+-    private static final int TIME_BOOK = 0xF5D76E, SEAL_BOOK = 0xE8C26A;
++    private static final int TIME_BOOK = 0xF5D76E, SEAL_BOOK = 0xE8C26A, SLASH_BOOK = 0x48FF7A;
+ 
+     private static final MagicMesh MESH = new MagicMesh();
+     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f();
+@@ -39,13 +39,14 @@ public final class FlowDraw {
+ 
+     /** The shapes that have a flowing look. */
+     public static boolean has(VfxShape s) {
+-        return switch (s) { case TIME_STASIS, TIME_CLOCK, TIME_REWIND, TIME_ACCEL, SEAL_CHAINS, SEAL_TRINITY, MIX_NOVA -> SolidSpells.flowing(); default -> FlowTrios.of(s) >= 0 && SolidSpells.flowing(); };
++        return switch (s) { case TIME_STASIS, TIME_CLOCK, TIME_REWIND, TIME_ACCEL, SEAL_CHAINS, SEAL_TRINITY, MIX_NOVA, SLASH_BLADES -> SolidSpells.flowing(); default -> FlowTrios.of(s) >= 0 && SolidSpells.flowing(); };
+     }
+ 
+     /** Is this effect drawn here? */
+     public static boolean takes(VfxInstance inst) {
+         if (!has(inst.shape)) return false;
+         if (inst.shape == VfxShape.MIX_NOVA) return mixed(inst.payload) != null;
++        if (inst.shape == VfxShape.SLASH_BLADES) return inst.payload.followEntity() >= 0 && (inst.color & 0xFFFFFF) == SLASH_BOOK;     // relics and bosses borrow the shape in other colours
+         if (inst.shape == VfxShape.TIME_STASIS && inst.duration < 10) return false;     // the quick trail of small balls behind Lucius: over before the glass could close
+         int trio = FlowTrios.of(inst.shape);
+         if (trio >= 0 && trio % 3 == FlowTrios.CAST && inst.duration > 60 && !FlowTrios.stays(trio, inst.duration)) return false;      // Herd of Red Beasts: a bolt that stands for five seconds is no bolt
+@@ -88,6 +89,7 @@ public final class FlowDraw {
+                 if (inst.payload.followEntity() >= 0) { TimeArms.render(inst, ctx, buf, t); return true; }
+                 spell = FlowSpells.ACCEL; at = a.y == b.y ? a.subtract(0, 1, 0) : at;
+             }
++            case SLASH_BLADES -> { TimeArms.render(inst, ctx, buf, t); return true; }
+             case SEAL_CHAINS -> { spell = FlowSpells.CHAINS; high = inst.payload.followEntity() >= 0 ? 1 : 0; }      // the one that follows is the barrier
+             case SEAL_TRINITY -> spell = FlowSpells.TRINITY;
+             default -> { spell = mixed(inst.payload); at = a; }
+diff --git a/src/main/java/com/newuniverse/nusmp/vfx/client/flow/FlowSpells.java b/src/main/java/com/newuniverse/nusmp/vfx/client/flow/FlowSpells.java
+index 892ffc536..f1ebdc183 100644
+--- a/src/main/java/com/newuniverse/nusmp/vfx/client/flow/FlowSpells.java
++++ b/src/main/java/com/newuniverse/nusmp/vfx/client/flow/FlowSpells.java
+@@ -7,7 +7,7 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+  * No Minecraft class is named: the tests run it.
+  */
+ public enum FlowSpells {
+-    STARFALL, GARDEN, FRONT, STASIS, CLOCK, REWIND, ACCEL, ACCEL_LEFT, ACCEL_RIGHT, CHAINS, TRINITY;
++    STARFALL, GARDEN, FRONT, STASIS, CLOCK, REWIND, ACCEL, ACCEL_LEFT, ACCEL_RIGHT, CHAINS, TRINITY, SCYTHE_LEFT, SCYTHE_RIGHT;
+ 
+     /** Mixed spells burn out for a while after their last hit at tick 32: the server's 46 ticks would cut that off. */
+     public static final int MIXED_TICKS = 60;
+@@ -33,6 +33,8 @@ public enum FlowSpells {
+             case ACCEL_RIGHT -> TimeFlow.accel(m, t, dur, -1);
+             case CHAINS -> { if (high == 0) SealFlow.chains(m, t, dur, size); else SealFlow.ward(m, t, dur, size); }
+             case TRINITY -> SealFlow.trinity(m, t, dur, size);
++            case SCYTHE_LEFT -> SlashArms.draw(m, t, dur, 1);
++            case SCYTHE_RIGHT -> SlashArms.draw(m, t, dur, -1);
+         }
+     }
+ 
+diff --git a/src/main/java/com/newuniverse/nusmp/vfx/client/flow/SlashArms.java b/src/main/java/com/newuniverse/nusmp/vfx/client/flow/SlashArms.java
+new file mode 100644
+index 000000000..4522fbe18
+--- /dev/null
++++ b/src/main/java/com/newuniverse/nusmp/vfx/client/flow/SlashArms.java
+@@ -0,0 +1,59 @@
++package com.newuniverse.nusmp.vfx.client.flow;
++
++import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
++
++import static com.newuniverse.nusmp.vfx.client.flow.FlowParts.*;
++import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
++import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
++
++/** Forearm Blades: a scythe of mana grown out of each forearm. In the frame of an arm: the end of the hand at 0, the shoulder up along y, the front of the arm along z, outwards = side * x. */
++final class SlashArms {
++    private static final int DEEP = 0xFF06381A, GLASS = 0xFF1FA84C, GREEN = 0xFF48FF7A, PALE = 0xFFC8FFD6, WHITE = 0xFFFFFFFF;
++    private SlashArms() {}
++    private static final float[] P = new float[6];
++
++    /** The middle line of the blade at f: 0-2 the place, 3-5 along it. It leaves the forearm under the elbow, runs past the hand and bends back like the blade of a scythe. */
++    private static void line(float f, float grow, float side) {
++        float a = 0.10f + 1.75f * f * f * 0.62f + 0.42f * f, r = 1.70f * grow;                 // the angle it has turned by
++        float y = 0.60f, z = 0.09f; int n = 12; float df = f / n;
++        for (int i = 0; i < n; i++) { float g = (i + 0.5f) * df, b = 0.10f + 1.08f * g * g + 0.42f * g; y -= cos(b) * r * df; z -= sin(b) * r * df; }
++        P[0] = side * (0.160f + 0.08f * f); P[1] = y; P[2] = z; P[3] = 0.05f * side; P[4] = -cos(a); P[5] = -sin(a);
++    }
++
++    private static float wide(float f, float grow) { return 0.34f * grow * (f < 0.14f ? 0.35f + 0.65f * smooth(f / 0.14f) : (float) Math.pow(1 - (f - 0.14f) / 0.86f, 0.78f)); }
++
++    static void draw(MagicMesh m, float t, float dur, int side) {
++        float left = 1 - smooth((t - dur + 8) / 8), grow = ease(t / 7f) * (0.35f + 0.65f * left); if (left < 0.03f) return;
++        int n = m.some(28, 14);
++        // the blade, both sides of it: a dark back with barbs, a hard ridge, then the ground part down to a white edge on the hollow side, as on a scythe
++        for (int part = 0; part < 4; part++) {
++            int way = part < 2 ? 1 : -1; boolean ground = part % 2 == 1;
++            for (int i = 0; i <= n; i++) {
++                float f = i / (float) n, w = wide(f, grow), h = way * 0.030f * (1 - 0.8f * f); line(f, grow, side); float by = -P[5], bz = P[4], rq = 0.10f * w;
++                float barb = f > 0.10f && f < 0.80f ? 0.075f * grow * (1 - (f * 7) % 1) * (1 - 0.6f * f) : 0;
++                float q = ground ? 0.55f * w : -0.45f * w - barb;
++                m.node(P[0] + h, P[1] + by * rq, P[2] + bz * rq, 0.5f, 0.5f, alpha(ground ? blend(GLASS, GREEN, 0.35f + 0.5f * f) : blend(DEEP, GLASS, 0.55f), left * 0.96f));
++                m.node(P[0], P[1] + by * q, P[2] + bz * q, 0.5f, 0.5f, alpha(ground ? WHITE : DEEP, left));
++            }
++            m.net(SOFT, false, 2);
++        }
++        // the ground edge catches the light; a gleam runs down it
++        for (int o = 0; o < 2; o++) {
++            for (int i = 0; i <= n; i++) { float f = i / (float) n; line(f, grow, side); float w = wide(f, grow), run = clamp(1 - Math.abs(f * 1.4f - (t * 0.045f + side * 0.2f) % 1.6f) * 6);
++                m.point(P[0], P[1] - P[5] * 0.56f * w, P[2] + P[4] * 0.56f * w, (o == 0 ? 0.040f : 0.010f) * (1 - 0.6f * f) * (1 + run), alpha(o == 0 ? GREEN : WHITE, left * (o == 0 ? 0.30f + 0.45f * run : 0.8f))); }
++            m.ribbon(STREAK, true, 1, 0);
++        }
++        // it grows out of the arm: a band of the same mana holds it, with a spur back over the elbow and small thorns
++        for (int b = 0; b < 2; b++) {
++            float y = b == 0 ? 0.50f : 0.24f, h = 0.020f, r = 0.136f, on = 0.95f * left * clamp(grow * 2);
++            for (int i = 0; i <= 4; i++) { float x = (i == 0 || i == 3 || i == 4 ? side : -side) * r, z = (i % 4 < 2 ? 1 : -1) * r, w = i == 0 || i == 3 || i == 4 ? 1.7f : 1;
++                m.node(x, y + h * w, z, 0.5f, 0.5f, alpha(GLASS, on)); m.node(x * 1.12f, y, z * 1.12f, 0.5f, 0.5f, alpha(GREEN, on)); m.node(x, y - h * w, z, 0.5f, 0.5f, alpha(DEEP, on)); }
++            m.net(SOFT, false, 3);
++        }
++        for (int i = 0; i < 3; i++) {
++            float y = 0.56f - 0.15f * i, s = grow * (i == 0 ? 0.42f : 0.20f - 0.03f * i), l = i == 0 ? 0.92f : 0.35f, o = i == 0 ? 0.20f : 0.75f, z = i == 0 ? -0.42f : 0.55f;
++            point3(m, side * 0.13f, y, i == 0 ? -0.02f : 0.10f, side * o * s, l * s, z * s, s * 0.17f, s * 0.15f, 0.3f, 0.6f, 5, 0, DEEP, GREEN, left);
++        }
++        m.light(side * 0.16f, 0.45f, 0, 0.30f, GREEN, 0.35f * left * (0.8f + 0.2f * sin(t * 0.35f)));
++    }
++}
+diff --git a/src/main/java/com/newuniverse/nusmp/vfx/client/flow/TimeArms.java b/src/main/java/com/newuniverse/nusmp/vfx/client/flow/TimeArms.java
+index c97a0a6c7..9f24f5320 100644
+--- a/src/main/java/com/newuniverse/nusmp/vfx/client/flow/TimeArms.java
++++ b/src/main/java/com/newuniverse/nusmp/vfx/client/flow/TimeArms.java
+@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.vfx.client.flow;
+ import com.mojang.blaze3d.vertex.PoseStack;
+ import com.mojang.blaze3d.vertex.VertexConsumer;
+ import com.newuniverse.nusmp.client.aura.DiveFirstPerson;
++import com.newuniverse.nusmp.vfx.VfxShape;
+ import com.newuniverse.nusmp.vfx.client.VfxInstance;
+ import com.newuniverse.nusmp.vfx.client.VfxManager;
+ import com.newuniverse.nusmp.vfx.client.VfxRenderContext;
+@@ -19,6 +20,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
+ import net.minecraft.client.renderer.RenderType;
+ import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+ import net.minecraft.client.renderer.texture.OverlayTexture;
++import net.minecraft.resources.ResourceLocation;
+ import net.minecraft.util.Mth;
+ import net.minecraft.world.InteractionHand;
+ import net.minecraft.world.entity.Entity;
+@@ -35,11 +37,12 @@ import java.util.Map;
+ /**
+  * Time Acceleration: a ribbon of numerals round each arm that turns with it. A player's arms are taken from the model as it was posed for this frame, so the ribbons follow every swing; any other body gets
+  * the swing of its walk; in first person the ribbon sits on the arm in the hand's own picture. Two ribbons, 146 faces, for one entity. No allocation per frame but the pose of a hand.
++ * Forearm Blades of Slash Magic ({@link SlashArms}) sit on the arms the same way: 410 faces for one entity.
+  */
+ public final class TimeArms {
+     private TimeArms() {}
+ 
+-    /** Entity id -> its newest acceleration. */
++    /** Entity id -> its acceleration, ~id -> its forearm blades; of two the one that lasts longer. */
+     private static final Map<Integer, Worn> WORN = new HashMap<>();
+     private static final class Worn {
+         final VfxInstance inst;
+@@ -50,17 +53,27 @@ public final class TimeArms {
+     private static final Matrix4f ARM = new Matrix4f();
+     private static final MagicMesh HAND = new MagicMesh();
+     private static final float PIXEL = 1 / 16f;
++    private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
+ 
+     /** A new acceleration began. */
+     public static void start(VfxInstance inst) {
+         WORN.values().removeIf(w -> w.inst.done());
+-        if (inst.payload.followEntity() >= 0 && FlowDraw.takes(inst)) WORN.put(inst.payload.followEntity(), new Worn(inst));
++        if (inst.payload.followEntity() < 0 || !FlowDraw.takes(inst)) return;
++        Worn old = WORN.get(key(inst));
++        if (old == null || old.inst.duration - old.inst.ageTicks(0) <= inst.duration) WORN.put(key(inst), new Worn(inst));
+     }
+ 
++    private static boolean blades(VfxInstance inst) { return inst.shape == VfxShape.SLASH_BLADES; }
++    private static int key(VfxInstance inst) { return blades(inst) ? ~inst.payload.followEntity() : inst.payload.followEntity(); }
++
+     /** Called by the player layer: where the arms are in this frame. */
+     public static void see(AbstractClientPlayer p, PlayerModel<?> model, PoseStack pose) {
+         if (WORN.isEmpty()) return;
+-        Worn w = WORN.get(p.getId());
++        see(WORN.get(p.getId()), model, pose);
++        see(WORN.get(~p.getId()), model, pose);
++    }
++
++    private static void see(Worn w, PlayerModel<?> model, PoseStack pose) {
+         if (w == null || w.inst.done()) return;
+         arm(pose, model.leftArm, 1, w.left);
+         arm(pose, model.rightArm, -1, w.right);
+@@ -76,15 +89,19 @@ public final class TimeArms {
+     }
+ 
+     static void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf, float t) {
+-        int id = inst.payload.followEntity();
+-        Worn w = WORN.get(id);
++        boolean blades = blades(inst);
++        Worn w = WORN.get(key(inst));
+         if (w != null && w.inst != inst || FollowerFxLayer.ownEyes(inst)) return;       // an older one under the newest, or the hand shows it
+         boolean posed = w != null && w.frame == VfxManager.frame() - 1;                  // bodies are drawn before the effects count the frame
+         for (int side = -1; side <= 1; side += 2) {
+-            FlowDraw.draw(side < 0 ? FlowSpells.ACCEL_RIGHT : FlowSpells.ACCEL_LEFT, posed ? side < 0 ? w.right : w.left : walking(inst, ctx, side), ctx, buf, t, inst.duration, 1, 0, 1f);
++            Matrix4f at = posed ? side < 0 ? w.right : w.left : walking(inst, ctx, side);
++            if (blades && posed) at = ARM.set(at).rotateY(Mth.PI);                      // the front of a model's arm is -z
++            FlowDraw.draw(spell(blades, side < 0), at, ctx, buf, t, inst.duration, 1, 0, 1f);
+         }
+     }
+ 
++    private static FlowSpells spell(boolean blades, boolean right) { return blades ? right ? FlowSpells.SCYTHE_RIGHT : FlowSpells.SCYTHE_LEFT : right ? FlowSpells.ACCEL_RIGHT : FlowSpells.ACCEL_LEFT; }
++
+     private static Matrix4f walking(VfxInstance inst, VfxRenderContext ctx, int side) {
+         Vec3 at = inst.from(ctx);
+         Entity e = ctx.level.getEntity(inst.payload.followEntity());
+@@ -102,7 +119,7 @@ public final class TimeArms {
+     /** A hand that holds something shows only that: the ribbon turns where the arm would be. */
+     public static void onRenderHand(RenderHandEvent e) {
+         AbstractClientPlayer p = Minecraft.getInstance().player;
+-        if (p == null || WORN.isEmpty() || e.getItemStack().isEmpty()) return;
++        if (p == null || WORN.isEmpty() || e.getItemStack().isEmpty() && (e.getHand() == InteractionHand.MAIN_HAND || !WORN.containsKey(~p.getId()))) return;      // the empty main hand shows its arm; the other one only its scythe
+         HumanoidArm arm = e.getHand() == InteractionHand.MAIN_HAND ? p.getMainArm() : p.getMainArm().getOpposite();
+         PoseStack pose = e.getPoseStack();
+         pose.pushPose();
+@@ -113,23 +130,29 @@ public final class TimeArms {
+ 
+     /** The hand has its own picture, drawn after the world: the ribbon goes there as an ordinary see-through surface, with the first ribbon's texture (the same tile). */
+     private static void hand(PoseStack pose, MultiBufferSource buffers, AbstractClientPlayer p, HumanoidArm which) {
+-        Worn w = WORN.isEmpty() ? null : WORN.get(p.getId());
++        if (WORN.isEmpty()) return;
++        hand(pose, buffers, p, which, WORN.get(p.getId()));
++        hand(pose, buffers, p, which, WORN.get(~p.getId()));
++    }
++
++    private static void hand(PoseStack pose, MultiBufferSource buffers, AbstractClientPlayer p, HumanoidArm which, Worn w) {
+         Minecraft mc = Minecraft.getInstance();
+         if (w == null || w.inst.done() || !FlowDraw.takes(w.inst) || !(mc.getEntityRenderDispatcher().getRenderer(p) instanceof PlayerRenderer r)) return;
+-        boolean right = which == HumanoidArm.RIGHT;
++        boolean right = which == HumanoidArm.RIGHT, blades = blades(w.inst);
+         ModelPart part = right ? r.getModel().rightArm : r.getModel().leftArm;
+         float ox = part.xRot, oy = part.yRot, oz = part.zRot;
+         part.xRot = part.yRot = part.zRot = 0;
+         arm(pose, part, right ? -1 : 1, ARM);
+         part.xRot = ox; part.yRot = oy; part.zRot = oz;
++        if (blades) ARM.rotateY(Mth.PI);
+         HAND.begin(0, 0, 3, 1, 0, 0, 0, 1, 0, 1, 1);
+-        (right ? FlowSpells.ACCEL_RIGHT : FlowSpells.ACCEL_LEFT).draw(HAND, w.inst.ageTicks(mc.getTimer().getGameTimeDeltaPartialTick(false)), w.inst.duration, 1, 0);
+-        VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(TimeMagicLayer.BAND));
++        spell(blades, right).draw(HAND, w.inst.ageTicks(mc.getTimer().getGameTimeDeltaPartialTick(false)), w.inst.duration, 1, 0);
++        VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(blades ? WHITE : TimeMagicLayer.BAND));
+         for (int i = 0; i < HAND.quads(); i++) {
+-            if (HAND.tex[i] != MagicMesh.NUMERALS) continue;                              // the thin lines of light need the world's own shader
++            if (blades ? HAND.add[i] : HAND.tex[i] != MagicMesh.NUMERALS) continue;                              // the thin lines of light need the world's own shader
+             for (int k = 0; k < 4; k++) {
+                 int v = i * 12 + k * 3;
+-                out.addVertex(ARM, HAND.pos[v], HAND.pos[v + 1], HAND.pos[v + 2]).setColor(HAND.col[i * 4 + k] | 0xFFFFFF).setUv(-HAND.uv[i * 8 + k * 2], 1 - HAND.uv[i * 8 + k * 2 + 1])      // your own arm points away from you: turned round, so that you can read it
++                out.addVertex(ARM, HAND.pos[v], HAND.pos[v + 1], HAND.pos[v + 2]).setColor(blades ? HAND.col[i * 4 + k] : HAND.col[i * 4 + k] | 0xFFFFFF).setUv(-HAND.uv[i * 8 + k * 2], 1 - HAND.uv[i * 8 + k * 2 + 1])      // your own arm points away from you: turned round, so that you can read it
+                        
+                         .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(0, 1, 0);
+             }
+diff --git a/src/main/java/com/newuniverse/nusmp/vfx/client/layer/SlashCompassMercuryLayer.java b/src/main/java/com/newuniverse/nusmp/vfx/client/layer/SlashCompassMercuryLayer.java
+index 1a784bd34..5f555dc81 100644
+--- a/src/main/java/com/newuniverse/nusmp/vfx/client/layer/SlashCompassMercuryLayer.java
++++ b/src/main/java/com/newuniverse/nusmp/vfx/client/layer/SlashCompassMercuryLayer.java
+@@ -2,6 +2,8 @@ package com.newuniverse.nusmp.vfx.client.layer;
+ 
+ import com.newuniverse.nusmp.vfx.VfxShape;
+ import com.newuniverse.nusmp.vfx.client.*;
++import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
++import com.newuniverse.nusmp.vfx.client.flow.TimeArms;
+ import net.minecraft.resources.ResourceLocation;
+ import net.minecraft.util.Mth;
+ import org.joml.Vector3f;
+@@ -64,13 +66,17 @@ public class SlashCompassMercuryLayer extends AbstractVfxLayer {
+         };
+     }
+ 
++    @Override public void onSpawn(VfxInstance inst) { if (inst.shape == VfxShape.SLASH_BLADES) TimeArms.start(inst); }
++    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
++    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
++
+     @Override
+     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+         // 3D Compass Magic (docs/magic/compass_3d.md): with visual.compass3d on (the default) the one 3D compass and its 3D props are the Compass look; the flat effects below are kept and drawn when it is off
+         if ((inst.shape == VfxShape.COMPASS_ARRAY || inst.shape == VfxShape.COMPASS_NEEDLE || inst.shape == VfxShape.COMPASS_LOCK)
+                 && com.newuniverse.nusmp.compass3d.CompassVisualConfig.compass3d()) return;
+         switch (inst.shape) {
+-            case SLASH_BLADES -> blades(inst, ctx, buf);
++            case SLASH_BLADES -> { if (!FlowDraw.render(inst, ctx, buf)) blades(inst, ctx, buf); }
+             case SLASH_WAVE -> wave(inst, ctx, buf);
+             case SLASH_SCYTHE -> scythe(inst, ctx, buf);
+             case COMPASS_ARRAY -> array(inst, ctx, buf);
+diff --git a/src/main/resources/data/anime_multiverse/armour_policy.json b/src/main/resources/data/anime_multiverse/armour_policy.json
+index 3d1cc8960..088bc683c 100644
+--- a/src/main/resources/data/anime_multiverse/armour_policy.json
++++ b/src/main/resources/data/anime_multiverse/armour_policy.json
+@@ -414,7 +414,7 @@
+    "legacy_auras": [
+     "SLASH"
+    ],
+-   "shimmer": "SLASH_FX2",
++   "shimmer": "SLASH_BLADES",
+    "canon": "Slash Magic (Jack the Ripper): jagged slashes of green mana; the forearm blades are a following effect again, not an armour."
+   },
+   "COMPASS": {

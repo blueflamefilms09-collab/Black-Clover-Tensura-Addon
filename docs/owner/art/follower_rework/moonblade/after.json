@@ -1,0 +1,58 @@
+{
+ "name": "AFTER: Moonblade Dancer (proposal; the swords are the approved ones)",
+ "skin": "moonblade.png",
+ "pose": {
+  "arm_r": [
+   18,
+   30,
+   0
+  ],
+  "arm_l": [
+   -10,
+   22,
+   0
+  ],
+  "leg_r": [
+   -8,
+   3,
+   0
+  ],
+  "leg_l": [
+   10,
+   3,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "moonblade_parts.geo.json",
+   "tex": "moonblade_parts.png",
+   "glow": "moonblade_parts_glow.png"
+  },
+  {
+   "geo": "moonblade_armour.geo.json",
+   "tex": "moonblade_armour.png",
+   "glow": "moonblade_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "weapon_snapshot/waxing_moonblade.txt",
+   "tex": "weapon_snapshot/waxing_moonblade.png",
+   "glow": "weapon_snapshot/waxing_moonblade_glow.png",
+   "length": 1.25,
+   "grip": 0.124,
+   "tilt": 100
+  },
+  {
+   "hand": "l",
+   "mesh": "weapon_snapshot/waning_moonblade.txt",
+   "tex": "weapon_snapshot/waning_moonblade.png",
+   "glow": "weapon_snapshot/waning_moonblade_glow.png",
+   "length": 1.11,
+   "grip": 0.14,
+   "tilt": 100
+  }
+ ]
+}

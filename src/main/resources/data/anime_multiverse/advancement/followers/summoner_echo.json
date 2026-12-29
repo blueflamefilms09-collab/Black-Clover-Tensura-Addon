@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:followers/summoner_grimoire",
+  "display": {
+    "icon": {
+      "id": "minecraft:white_banner"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_echo.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_echo.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_summoner_echo": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "summoner.echo"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_summoner_echo"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

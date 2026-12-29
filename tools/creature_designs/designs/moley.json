@@ -1,0 +1,69 @@
+{
+ "id": "moley",
+ "plan": "beast",
+ "material": "fur",
+ "colors": {
+  "main": "#532622",
+  "accent": "#8d4d39",
+  "belly": "#8d4d39",
+  "dark": "#2a1210",
+  "eye": "#ffcd19",
+  "glow": "#ffcd19",
+  "horn": "#f2e8d0",
+  "membrane": "#8d4d39",
+  "shell": "#532622",
+  "leaf": "#4f9a35",
+  "claw": "#faddac",
+  "pink": "#e57c7b"
+ },
+ "options": {
+  "height": 9,
+  "length": 16,
+  "girth": 15,
+  "leg": 5.5,
+  "head": 10,
+  "neck": 0,
+  "muzzle": 0.6,
+  "muzzle_width": 0.45,
+  "teeth": 0,
+  "ears": false,
+  "tail": 3
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    -7,
+    6,
+    -9
+   ],
+   "to": [
+    -10,
+    1,
+    -15
+   ],
+   "w": 6,
+   "d": 3,
+   "color": "claw"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    7,
+    6,
+    -9
+   ],
+   "to": [
+    10,
+    1,
+    -15
+   ],
+   "w": 6,
+   "d": 3,
+   "color": "claw"
+  }
+ ],
+ "scale": 0.655
+}

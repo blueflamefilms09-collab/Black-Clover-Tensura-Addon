@@ -1,0 +1,5 @@
+# Amaterasu and the Sharingan face fix (6.3.0)
+
+NEW: **Amaterasu**, a mode of the Mangekyo Sharingan (mode 8) and of Kamui (mode 17). Needs one awake Mangekyo eye. Black flame on the one creature in your sight (48 blocks): 10 s, 6 raw damage a second through the balance law, re-lit every second so water cannot put it out. Rest 30 s. Caps: 64 burning creatures server-wide; keyed by victim UUID, cleared on death, expiry and server stop. Cost: one ray per cast; once a second one pass, one hit and one effect packet per burning creature (max 64).
+FIXED (needs a game to confirm): the Sharingan on the player's face depended on the skill ticking and on one packet. It now syncs from a player tick once a second, when the eyes open, close or the passive toggles, on login, and to every player who starts to see the owner.
+Not built yet (Naruto list): Tsukuyomi, Genjutsu, Chidori, Shadow Clone (reference: Tensura Body Double), Sasuke and Kakashi kits, Susano'o weapons. Not seen in a game; wiki names not re-checked.

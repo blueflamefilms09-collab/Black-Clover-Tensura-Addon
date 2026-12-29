@@ -1,0 +1,14 @@
+from PIL import Image,ImageDraw,ImageFont
+import glob
+D='/tmp/claude-0/s/965077976365/scratchpad/flow/boxes/'; W,H=720,540; f=ImageFont.truetype(glob.glob('/usr/share/fonts/**/DejaVuSans-Bold.ttf',recursive=True)[0],30)
+def sheet(out,key,rows,cols,title):
+    m=Image.new('RGB',(W*5+30,(H+50)*len(rows)+60),(24,22,30)); d=ImageDraw.Draw(m); d.text((20,14),title,font=f,fill=(255,214,120))
+    for r,name in enumerate(rows):
+        y=60+r*(H+50); d.text((20,y+7),name,font=f,fill=(255,255,255))
+        for c in range(5):
+            i=Image.frombytes('RGB',(W,H),open(f'{D}p/{key}{r}_{c}.rgb','rb').read()[:W*H*3]); m.paste(i,(15+c*W,y+48))
+            if cols: d.text((30+c*W,y+58),cols[c],font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
+    m.save(out,quality=92)
+G='/home/user/Black-Clover-Tensura-Addon/docs/owner/grimoires/previews/'
+sheet(G+'slice40_sealing_colours.jpg','c',['Trinity Seal','Sealing Barrier','Seal','Grand Seal and Forbidden Seal Art'],['NOW IN THE MOD','NEW: gold','NEW: blue','NEW: blue and gold','NEW: blue and silver'],'Sealing Magic: old look and the four new colours')
+sheet(G+'slice40_sealing_steps.jpg','s',['Trinity Seal: now in the mod','Trinity Seal: new','Sealing Barrier: now in the mod','Sealing Barrier: new'],None,'Sealing Magic, step by step (left to right)')

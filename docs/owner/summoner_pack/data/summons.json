@@ -1,0 +1,1868 @@
+[
+ {
+  "id": "denka",
+  "name": "Denka",
+  "type": "insect",
+  "rank": "H",
+  "look": "grasshopper",
+  "story_special": "Hop",
+  "story_awakened": "Swarm",
+  "mc_special": "Jump Scout: leaps onto a foe and taunts it for 3 s",
+  "mc_awakened": "Swarm Jump: 5 copies for 10 s, all taunting",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "speed"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "hopper",
+  "name": "Hopper",
+  "type": "insect",
+  "rank": "G",
+  "look": "hopping insect (wiki) or bullfrog (fan article)",
+  "story_special": "Provoke",
+  "story_awakened": "none listed",
+  "mc_special": "Provoke: foes within 10 blocks attack it for 4 s",
+  "mc_awakened": "Loud Provoke: 20 blocks, 8 s",
+  "source": "W,B",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "speed"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "sucker",
+  "name": "Sucker",
+  "type": "insect",
+  "rank": "F",
+  "look": "blood-sucking bug",
+  "story_special": "Suction",
+  "story_awakened": "none listed",
+  "mc_special": "Drain: 1x hit, heals itself for the damage",
+  "mc_awakened": "Blood Share: the drain also heals the player for half, 15 s",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "speed"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "ageha",
+  "name": "Ageha",
+  "type": "insect",
+  "rank": "E",
+  "look": "swallowtail butterfly, 1 m",
+  "story_special": "Scale Powder (sleep)",
+  "story_awakened": "Butterfly Dance (B)",
+  "mc_special": "Powder cloud 6 blocks: slowness III and blindness 4 s",
+  "mc_awakened": "Sleep: normal mobs cannot act for 8 s, bosses 1.5 s",
+  "source": "W,B",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "speed"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "spidey",
+  "name": "Spidey",
+  "type": "insect",
+  "rank": "D",
+  "look": "large spider",
+  "story_special": "Spider Silk",
+  "story_awakened": "Iron Thread (B)",
+  "mc_special": "Web shot: roots one foe 3 s",
+  "mc_awakened": "Iron Thread: roots 5 foes 5 s, 0.5x damage each second",
+  "source": "W,B",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "speed"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "pion",
+  "name": "Pion",
+  "type": "insect",
+  "rank": "C",
+  "look": "scorpion",
+  "story_special": "Paralyze Needle",
+  "story_awakened": "Vital Stab (B)",
+  "mc_special": "Sting: 1.5x hit, paralysis 2 s",
+  "mc_awakened": "Vital Stab: 6x hit; kills a non-boss under 20% HP",
+  "source": "W,B",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "speed"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "alipon",
+  "name": "Alipon",
+  "type": "insect",
+  "rank": "B",
+  "look": "ant",
+  "story_special": "Acid Attack",
+  "story_awakened": "Oviposition",
+  "mc_special": "Acid: the target's armour -40% for 8 s",
+  "mc_awakened": "Lay Eggs: 4 half-strength young for 60 s",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "speed"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "hatch",
+  "name": "Hatch",
+  "type": "insect",
+  "rank": "A",
+  "look": "armoured queen hornet",
+  "story_special": "Needle Work, Egg Laying",
+  "story_awakened": "Queen's Throne",
+  "mc_special": "Needle: a stung normal mob fights for the player 60 s. Egg Laying: 6 half-size young",
+  "mc_awakened": "Throne: makes a second Hatch for 5 min; as King 1 new young every 10 s up to the swarm limit",
+  "source": "W,A",
+  "model_in_mod": true,
+  "blessing": [
+   "armour",
+   "speed"
+  ],
+  "build_wave": 1
+ },
+ {
+  "id": "mousey",
+  "name": "Mousey",
+  "type": "beast",
+  "rank": "H",
+  "look": "mouse",
+  "story_special": "Scurry",
+  "story_awakened": "Proliferate",
+  "mc_special": "Speed II for 5 s, slips through 1-block gaps",
+  "mc_awakened": "Doubles into 2 for 30 s",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "attack"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "moley",
+  "name": "Moley",
+  "type": "beast",
+  "rank": "G",
+  "look": "mole",
+  "story_special": "Dig",
+  "story_awakened": "none listed",
+  "mc_special": "Digs the ore or soft block the player points at; respects claims and mobGriefing",
+  "mc_awakened": "Pit Trap: foes in 3 blocks are rooted 3 s (no blocks changed)",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "attack"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "pochi",
+  "name": "Pochi",
+  "type": "beast",
+  "rank": "F",
+  "look": "dog",
+  "story_special": "Chomp",
+  "story_awakened": "Loyal Dog",
+  "mc_special": "Chomp: 2x hit",
+  "mc_awakened": "Guard Dog: warns of hidden foes within 24 blocks, 60 s",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "attack"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "tama",
+  "name": "Tama",
+  "type": "beast",
+  "rank": "E",
+  "look": "sabre-toothed cat",
+  "story_special": "Claw",
+  "story_awakened": "Borrowed Cat",
+  "mc_special": "3 claw hits of 0.8x",
+  "mc_awakened": "Hides for 6 s; next hit is 4x",
+  "source": "W,B",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "attack"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "teddy",
+  "name": "Teddy",
+  "type": "beast",
+  "rank": "D",
+  "look": "bear",
+  "story_special": "Crush",
+  "story_awakened": "none listed",
+  "mc_special": "Crush: 2.5x hit that ignores 30% armour",
+  "mc_awakened": "Bear Hug: holds one foe 3 s, 1x per second",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "attack"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "bacon",
+  "name": "Bacon",
+  "type": "beast",
+  "rank": "C",
+  "look": "boar",
+  "story_special": "Charge",
+  "story_awakened": "Headlong Rush (B)",
+  "mc_special": "12-block charge, 2x to all in the path, knocks back",
+  "mc_awakened": "3 charges in a row",
+  "source": "W,B",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "attack"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "cerorin",
+  "name": "Cerorin",
+  "type": "beast",
+  "rank": "B",
+  "look": "three-headed hound",
+  "story_special": "3 Bite Combo",
+  "story_awakened": "9 Bite Combo",
+  "mc_special": "3 bites of 1x in 1 s",
+  "mc_awakened": "9 bites of 1.2x in 2 s on one target",
+  "source": "W,B",
+  "model_in_mod": true,
+  "blessing": [
+   "health",
+   "attack"
+  ],
+  "build_wave": 1
+ },
+ {
+  "id": "hayate",
+  "name": "Hayate",
+  "type": "beast",
+  "rank": "A",
+  "look": "giant wind wolf",
+  "story_special": "Gale Attack, Ground Shrink",
+  "story_awakened": "Instant Wolf Kill",
+  "mc_special": "Ground Shrink: 16-block dash to the target, then Gale: 2x to 5 foes in a line",
+  "mc_awakened": "Instant Kill: 10x hit; finishes a non-boss under 35% HP",
+  "source": "W",
+  "model_in_mod": true,
+  "blessing": [
+   "health",
+   "attack"
+  ],
+  "build_wave": 1
+ },
+ {
+  "id": "luvanka",
+  "name": "Luvanka",
+  "type": "beast",
+  "rank": "S",
+  "look": "giant holy beast king",
+  "story_special": "Samidare Fist, Asura Thrust, Perfect Guard, Crust Tsunami, Beast Blood",
+  "story_awakened": "Phantom Beast form (+30,000 to every stat)",
+  "mc_special": "Rapid fists 8x0.6; Thrust 4x; Guard blocks all damage 2 s; Crust wave 3x to 12 blocks",
+  "mc_awakened": "Phantom Beast 60 s: hit x1.6, HP x1.6, size x1.5",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "attack"
+  ],
+  "build_wave": 2
+ },
+ {
+  "id": "kokko",
+  "name": "Kokko (hen)",
+  "type": "bird",
+  "rank": "H",
+  "look": "white hen, red comb",
+  "story_special": "Morning Wake-up",
+  "story_awakened": "Golden Egg",
+  "mc_special": "Wakes sleeping players and mobs within 64 blocks, clears slow effects",
+  "mc_awakened": "Golden Egg: the owner's team gets +10% HP and damage for 60 s",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "speed",
+   "magicule"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "chappy",
+  "name": "Chappy",
+  "type": "bird",
+  "rank": "G",
+  "look": "parrot",
+  "story_special": "Voice Mimic",
+  "story_awakened": "Warble",
+  "mc_special": "Plays a mob sound that pulls foes away from the player",
+  "mc_awakened": "Warble: 3 decoys",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "speed",
+   "magicule"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "poppo",
+  "name": "Poppo",
+  "type": "bird",
+  "rank": "F",
+  "look": "pigeon",
+  "story_special": "Transmission",
+  "story_awakened": "Messenger",
+  "mc_special": "Sends a chat line to one team-mate at any distance",
+  "mc_awakened": "Shows that team-mate the player's position and HP for 5 min",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "speed",
+   "magicule"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "hawk",
+  "name": "Hawk",
+  "type": "bird",
+  "rank": "E",
+  "look": "hawk",
+  "story_special": "Hawk Eye",
+  "story_awakened": "Farsight",
+  "mc_special": "Marks every foe within 48 blocks for 10 s (day)",
+  "mc_awakened": "96 blocks, also shows structures on the map, 30 s",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "speed",
+   "magicule"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "horo",
+  "name": "Horo",
+  "type": "bird",
+  "rank": "D",
+  "look": "owl",
+  "story_special": "Night Vision",
+  "story_awakened": "White Night",
+  "mc_special": "Night vision for the team, 5 min",
+  "mc_awakened": "Marks every foe within 96 blocks at night, 30 s",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "speed",
+   "magicule"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "fran",
+  "name": "Fran",
+  "type": "bird",
+  "rank": "C",
+  "look": "cassowary",
+  "story_special": "Breakthrough",
+  "story_awakened": "none listed",
+  "mc_special": "Rideable; sprint speed x2 for 10 s",
+  "mc_awakened": "Stampede: run through foes, 2x each",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "speed",
+   "magicule"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "griff",
+  "name": "Griff",
+  "type": "bird",
+  "rank": "B",
+  "look": "griffin",
+  "story_special": "Flight",
+  "story_awakened": "Sky Gallop (B)",
+  "mc_special": "Rideable flyer for 2 players",
+  "mc_awakened": "30 s flight at double speed; landing hits 3x in 5 blocks",
+  "source": "W,B",
+  "model_in_mod": false,
+  "blessing": [
+   "speed",
+   "magicule"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "tsubame",
+  "name": "Tsubame",
+  "type": "bird",
+  "rank": "A",
+  "look": "swallow",
+  "story_special": "Nest Building, Nesting",
+  "story_awakened": "Homing",
+  "mc_special": "Place up to 10 nests; teleport the player to a nest, 20 s cooldown, 2 s cast, not in combat",
+  "mc_awakened": "Homing: teleports the whole team within 32 blocks; works in combat",
+  "source": "W,A",
+  "model_in_mod": true,
+  "blessing": [
+   "speed",
+   "magicule"
+  ],
+  "build_wave": 1
+ },
+ {
+  "id": "quatro",
+  "name": "Quatro",
+  "type": "bird",
+  "rank": "S",
+  "look": "plump four-eyed holy bird, rainbow feathers",
+  "story_special": "Far Eye, Appraisal Eye, Tracking Eye, Floating Feathers, Chick form",
+  "story_awakened": "Phoenix Feather",
+  "mc_special": "Appraisal shows a foe's HP, EP and skills; Tracking follows one foe for 10 min; Feathers: team flight and speed +20%, 60 s",
+  "mc_awakened": "Phoenix Feather: if the player would die, revive at 50% HP and lose every active summon; once per 20 min",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "speed",
+   "magicule"
+  ],
+  "build_wave": 2
+ },
+ {
+  "id": "kabuko",
+  "name": "Kabuko",
+  "type": "grass",
+  "rank": "H",
+  "look": "turnip with arms and legs",
+  "story_special": "Emergency Food",
+  "story_awakened": "Nutrition Meal",
+  "mc_special": "Becomes food that fills the hunger bar",
+  "mc_awakened": "Grows a tree with 16 turnips",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule_regen",
+   "luck"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "kinton",
+  "name": "Kinton",
+  "type": "grass",
+  "rank": "G",
+  "look": "chestnut",
+  "story_special": "Taste of Autumn",
+  "story_awakened": "Seasonal Taste",
+  "mc_special": "Restores 5% magicule to the team",
+  "mc_awakened": "Restores 0.5% per second for 60 s",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule_regen",
+   "luck"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "appo",
+  "name": "Appo",
+  "type": "grass",
+  "rank": "F",
+  "look": "apple",
+  "story_special": "Aroma",
+  "story_awakened": "Herb",
+  "mc_special": "Magicule regen +50% for 60 s within 10 blocks",
+  "mc_awakened": "Magicule regen x2 for 3 min",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule_regen",
+   "luck"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "mametaro",
+  "name": "Mametaro",
+  "type": "grass",
+  "rank": "E",
+  "look": "edamame bean",
+  "story_special": "Leaf of Life",
+  "story_awakened": "Frond of Life",
+  "mc_special": "Heals one ally 15% of max HP",
+  "mc_awakened": "Heals the team within 24 blocks 25%",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule_regen",
+   "luck"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "tater",
+  "name": "Tater",
+  "type": "grass",
+  "rank": "D",
+  "look": "potato",
+  "story_special": "Crop of Magic",
+  "story_awakened": "Seed of Magic",
+  "mc_special": "Restores 10% magicule to one ally",
+  "mc_awakened": "Restores 20% to the team",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule_regen",
+   "luck"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "mapo",
+  "name": "Mapo",
+  "type": "grass",
+  "rank": "C",
+  "look": "eggplant",
+  "story_special": "Garnish",
+  "story_awakened": "Potherb",
+  "mc_special": "Clears one bad effect and blocks it for 30 s",
+  "mc_awakened": "Clears all bad effects from the team, immune 10 s",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule_regen",
+   "luck"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "peachy",
+  "name": "Peachy",
+  "type": "grass",
+  "rank": "B",
+  "look": "peach",
+  "story_special": "Blessing of Earth",
+  "story_awakened": "Blessing of Heaven",
+  "mc_special": "Heals the team 20% within 24 blocks",
+  "mc_awakened": "Fills magicule 50% for the team",
+  "source": "W,B",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule_regen",
+   "luck"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "solarin",
+  "name": "Solarin",
+  "type": "grass",
+  "rank": "A",
+  "look": "broad bean",
+  "story_special": "Silver Beans",
+  "story_awakened": "Golden Beans",
+  "mc_special": "Plants a ward: normal hostile mobs cannot spawn or enter 24 blocks, 10 min",
+  "mc_awakened": "Gold ward: 40 blocks, also pushes elites out; bosses ignore it",
+  "source": "W",
+  "model_in_mod": true,
+  "blessing": [
+   "magicule_regen",
+   "luck"
+  ],
+  "build_wave": 1
+ },
+ {
+  "id": "pectan",
+  "name": "Pectan",
+  "type": "grass",
+  "rank": "S",
+  "look": "huge red and white mushroom",
+  "story_special": "Fungus Bed, Guard, Healing, Revival and Giant Mushroom",
+  "story_awakened": "Invincible Mushroom, God Seed",
+  "mc_special": "Guard spores: team takes half damage 20 s. Healing spores 5% per s for 6 s. Revival: revive one ally, 5 min cooldown. Giant: one follower size x2, hit x1.5, 30 s",
+  "mc_awakened": "Invincible: player and followers take no damage for 5 s (story: Luck / 10,000 seconds)",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule_regen",
+   "luck"
+  ],
+  "build_wave": 2
+ },
+ {
+  "id": "marusu",
+  "name": "Shell Stone",
+  "type": "stone",
+  "rank": "H",
+  "look": "small shell-shaped stone",
+  "story_special": "Shape Memory (B)",
+  "story_awakened": "Wall Merge (B)",
+  "mc_special": "Repairs itself once per fight",
+  "mc_awakened": "Merges into a 5x3 wall for 20 s, then removes itself",
+  "source": "B",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "armour"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "sando",
+  "name": "Sand",
+  "type": "stone",
+  "rank": "G",
+  "look": "hand of sand, 20 cm",
+  "story_special": "Grab",
+  "story_awakened": "Drag Under",
+  "mc_special": "Roots one ground foe 2 s",
+  "mc_awakened": "Buries one non-boss for 10 s",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "armour"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "neba",
+  "name": "Neba",
+  "type": "stone",
+  "rank": "F",
+  "look": "sludge with hands and a face",
+  "story_special": "Sticky",
+  "story_awakened": "Mimic",
+  "mc_special": "Splits when hit and re-forms; 30% less damage",
+  "mc_awakened": "Copies the look and 50% of the stats of a mob the player has already killed, 60 s",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "armour"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "wally",
+  "name": "Wally",
+  "type": "stone",
+  "rank": "E",
+  "look": "living dirt wall",
+  "story_special": "Harden",
+  "story_awakened": "Explode",
+  "mc_special": "Takes half damage 6 s",
+  "mc_awakened": "Mine: arms itself, bursts 6x in 5 blocks; breaks no blocks",
+  "source": "W,B",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "armour"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "bron",
+  "name": "Bron",
+  "type": "stone",
+  "rank": "D",
+  "look": "bronze statue",
+  "story_special": "Defend",
+  "story_awakened": "Protect",
+  "mc_special": "-40% damage taken, 8 s",
+  "mc_awakened": "Cannot drop below 1 HP for 15 s",
+  "source": "W,B",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "armour"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "steely",
+  "name": "Steely",
+  "type": "stone",
+  "rank": "C",
+  "look": "empty plate armour",
+  "story_special": "Substitute",
+  "story_awakened": "Sacrifice",
+  "mc_special": "Takes 50% of one ally's damage, 10 s",
+  "mc_awakened": "Takes 50% of the whole team's damage, 20 s",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "armour"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "mira",
+  "name": "Mira",
+  "type": "stone",
+  "rank": "B",
+  "look": "living mirror stone",
+  "story_special": "Reflect",
+  "story_awakened": "Total Reflect",
+  "mc_special": "Sends back 50% of the next 5 hits",
+  "mc_awakened": "Sends back 100% for 6 s (players hit by it take at most 20% of their HP)",
+  "source": "W,B",
+  "model_in_mod": true,
+  "blessing": [
+   "health",
+   "armour"
+  ],
+  "build_wave": 1
+ },
+ {
+  "id": "rocanel",
+  "name": "Rocanel",
+  "type": "stone",
+  "rank": "A",
+  "look": "rock golem",
+  "story_special": "Absorption, Back from the Dead",
+  "story_awakened": "Convergent Bombardment",
+  "mc_special": "Soaks up magic hits into a store; 10% chance to reset its limit",
+  "mc_awakened": "Fires the whole store as a 24-block beam, at most 15x",
+  "source": "W",
+  "model_in_mod": true,
+  "blessing": [
+   "health",
+   "armour"
+  ],
+  "build_wave": 1
+ },
+ {
+  "id": "onuba",
+  "name": "Onuba",
+  "type": "stone",
+  "rank": "S",
+  "look": "black rock with blood veins",
+  "story_special": "Rock Sword, Rock Armour, Mountain Wall, Blood Repair, Full Burst",
+  "story_awakened": "Rock God's Armour and Sword",
+  "mc_special": "Becomes the player's weapon (+25% damage, +15% crit) or armour (-30% damage). Full Burst: 20-block dash",
+  "mc_awakened": "30 s both at once: +50% damage, +25% crit, -50% damage taken",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "armour"
+  ],
+  "build_wave": 2
+ },
+ {
+  "id": "amaebi",
+  "name": "Amaebi",
+  "type": "fish",
+  "rank": "H",
+  "look": "krill",
+  "story_special": "Multiply (B)",
+  "story_awakened": "Bounty of the Sea (B)",
+  "mc_special": "Splits into 3",
+  "mc_awakened": "Heals the team 5% per second for 5 s",
+  "source": "B",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule",
+   "magicule_regen"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "kanikama",
+  "name": "Kanikama",
+  "type": "fish",
+  "rank": "G",
+  "look": "crab",
+  "story_special": "Bubbles (B)",
+  "story_awakened": "Crab Bomber (B)",
+  "mc_special": "Bubbles: team dodge +10%, 10 s",
+  "mc_awakened": "5 crabs that burst for 1.5x",
+  "source": "B",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule",
+   "magicule_regen"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "kabayaki",
+  "name": "Kabayaki",
+  "type": "fish",
+  "rank": "F",
+  "look": "catfish, 30 cm",
+  "story_special": "Mud Swamp",
+  "story_awakened": "Spring",
+  "mc_special": "Mud: foes in 8 blocks slowness II",
+  "mc_awakened": "Spring: water and fire resistance for the team, 2 min",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule",
+   "magicule_regen"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "shrimp_e",
+  "name": "Fish of Rank E",
+  "type": "fish",
+  "rank": "E",
+  "look": "not found",
+  "story_special": "not found",
+  "story_awakened": "not found",
+  "mc_special": "Own idea: Ripple: next follower ability recharges 25% faster",
+  "mc_awakened": "Tide: all follower cooldowns -5 s",
+  "source": "O",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule",
+   "magicule_regen"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "belly",
+  "name": "Belly",
+  "type": "fish",
+  "rank": "D",
+  "look": "salmon",
+  "story_special": "Splash",
+  "story_awakened": "Disperse",
+  "mc_special": "Team dodge +10%, 30 s",
+  "mc_awakened": "Team dodge +20%, 60 s",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule",
+   "magicule_regen"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "finny",
+  "name": "Finny",
+  "type": "fish",
+  "rank": "C",
+  "look": "shark",
+  "story_special": "Shark Oil",
+  "story_awakened": "Shark Skin",
+  "mc_special": "Crit chance +15%, 60 s",
+  "mc_awakened": "Melee attackers take 1x back, 30 s",
+  "source": "W,B",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule",
+   "magicule_regen"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "genbu",
+  "name": "Genbu",
+  "type": "fish",
+  "rank": "B",
+  "look": "giant sea turtle",
+  "story_special": "Turtle Shield",
+  "story_awakened": "Turtle Barrier",
+  "mc_special": "Team takes 20% less damage within 24 blocks",
+  "mc_awakened": "Dome 8 blocks wide that blocks projectiles for 10 s",
+  "source": "W,B",
+  "model_in_mod": true,
+  "blessing": [
+   "magicule",
+   "magicule_regen"
+  ],
+  "build_wave": 1
+ },
+ {
+  "id": "tacos",
+  "name": "Tacos",
+  "type": "fish",
+  "rank": "A",
+  "look": "octopus",
+  "story_special": "Smoke Bomb, Octopus Laying",
+  "story_awakened": "Camouflage",
+  "mc_special": "Ink cloud: foes miss 50% of hits, 8 s",
+  "mc_awakened": "Whole team unseen by mobs for 15 s or until they attack",
+  "source": "W",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule",
+   "magicule_regen"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "macris",
+  "name": "Macris",
+  "type": "fish",
+  "rank": "S",
+  "look": "white holy whale",
+  "story_special": "Royal Guard, Shooting Star, Whiteout, Freeze Cannon, Flight",
+  "story_awakened": "Royal Aura",
+  "mc_special": "Royal Guard: absorb shield 25% of HP for the team. Shooting Star: next ranged hit homes in. Whiteout: 16-block blizzard, foes -30% damage. Freeze Cannon: 5x cone, freezes 2 s",
+  "mc_awakened": "Royal Aura 60 s: team damage +30%, HP and magicule +10%, cooldowns -50%",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule",
+   "magicule_regen"
+  ],
+  "build_wave": 2
+ },
+ {
+  "id": "obahiko",
+  "name": "Obahiko",
+  "type": "spirit",
+  "rank": "H",
+  "look": "small ghost",
+  "story_special": "Will-o'-Wisp (B)",
+  "story_awakened": "Possess (B)",
+  "mc_special": "Flame 1x, gives light",
+  "mc_awakened": "Raises the last mob killed for 60 s, not bosses",
+  "source": "B",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "magicule"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "deku_doll",
+  "name": "Straw Doll",
+  "type": "spirit",
+  "rank": "G",
+  "look": "straw doll",
+  "story_special": "Curse Ward (B)",
+  "story_awakened": "Return Damage (B)",
+  "mc_special": "Takes the next bad effect instead of the player",
+  "mc_awakened": "Returns 100% of the next hit",
+  "source": "B",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "magicule"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "jack",
+  "name": "Jack",
+  "type": "spirit",
+  "rank": "F",
+  "look": "pumpkin lantern",
+  "story_special": "Light (B)",
+  "story_awakened": "Stew (B)",
+  "mc_special": "Lights 16 blocks and shows invisible foes",
+  "mc_awakened": "Stew: team regeneration II, 30 s",
+  "source": "B",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "magicule"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "dogu",
+  "name": "Dogu",
+  "type": "spirit",
+  "rank": "E",
+  "look": "clay figure, 30 cm",
+  "story_special": "Psychic Force",
+  "story_awakened": "Shape Memory",
+  "mc_special": "Holds one foe still 2 s",
+  "mc_awakened": "Comes back at full HP once",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "magicule"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "matsuhime",
+  "name": "Matsuhime",
+  "type": "spirit",
+  "rank": "D",
+  "look": "Japanese doll",
+  "story_special": "Thousand Needles",
+  "story_awakened": "Grown Hair",
+  "mc_special": "20 needles of 0.2x, 24 blocks",
+  "mc_awakened": "Hair roots and hurts 8 foes, 0.5x per s for 6 s",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "magicule"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "maria",
+  "name": "Maria",
+  "type": "spirit",
+  "rank": "C",
+  "look": "porcelain doll",
+  "story_special": "Psychokinesis",
+  "story_awakened": "Poltergeist (B)",
+  "mc_special": "Throws one foe, 2x, passes through walls",
+  "mc_awakened": "5 thrown blocks of 1x (looks only, nothing is taken)",
+  "source": "W,B",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "magicule"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "ellie",
+  "name": "Ellie",
+  "type": "spirit",
+  "rank": "B",
+  "look": "larger porcelain doll",
+  "story_special": "Gravity",
+  "story_awakened": "Black Hole",
+  "mc_special": "Gravity 5 blocks: 2x, grounds flyers 4 s",
+  "mc_awakened": "Black hole pulls 12 blocks for 4 s, 1x per s",
+  "source": "W,B",
+  "model_in_mod": true,
+  "blessing": [
+   "armour",
+   "magicule"
+  ],
+  "build_wave": 1
+ },
+ {
+  "id": "okiyosan",
+  "name": "Okiyosan",
+  "type": "spirit",
+  "rank": "A",
+  "look": "cursed doll in a kimono",
+  "story_special": "5-Inch Nail, Ghost",
+  "story_awakened": "Curse of the Dead",
+  "mc_special": "Nail: 3x at any range it can see, walls do not stop it",
+  "mc_awakened": "Pins every foe in 16 blocks 4 s (bosses 1 s)",
+  "source": "W",
+  "model_in_mod": true,
+  "blessing": [
+   "armour",
+   "magicule"
+  ],
+  "build_wave": 1
+ },
+ {
+  "id": "gurahan",
+  "name": "Gurahan",
+  "type": "spirit",
+  "rank": "S",
+  "look": "15 m burning skeleton swordsman, red cloak",
+  "story_special": "Spirit Blade, Spirit Curse Flame, Magic Eater, Soul Saber, Warrior's Roar",
+  "story_awakened": "Possession Fusion",
+  "mc_special": "Blade 2.5x; Flame burst 3x in 6 blocks; Magic Eater cancels one spell; Soul Saber ignores armour. Roar: the player gets +20% all stats while under 25% HP",
+  "mc_awakened": "Fusion 60 s: the follower merges into the player: +50% of its damage and HP, its blows get a second hit",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "magicule"
+  ],
+  "build_wave": 2
+ },
+ {
+  "id": "dragon_h",
+  "name": "Dragon of Rank H",
+  "type": "dragon",
+  "rank": "H",
+  "look": "not found",
+  "story_special": "not found",
+  "story_awakened": "not found",
+  "mc_special": "Own idea: Ember hatchling, 1x spark",
+  "mc_awakened": "Tiny Roar: foes hesitate 1 s",
+  "source": "O",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "speed"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "kanahebi",
+  "name": "Kanahebi",
+  "type": "dragon",
+  "rank": "G",
+  "look": "lizard",
+  "story_special": "Tail Decoy (B)",
+  "story_awakened": "Regrow (B)",
+  "mc_special": "Drops a tail that foes attack 4 s",
+  "mc_awakened": "Heals itself to full",
+  "source": "B",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "speed"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "melon",
+  "name": "Melon",
+  "type": "dragon",
+  "rank": "F",
+  "look": "chameleon",
+  "story_special": "Long Tongue (B)",
+  "story_awakened": "Party Camouflage (B)",
+  "mc_special": "Pulls one foe or item 10 blocks",
+  "mc_awakened": "Team invisible 10 s",
+  "source": "B",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "speed"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "upa",
+  "name": "Upa",
+  "type": "dragon",
+  "rank": "E",
+  "look": "giant salamander",
+  "story_special": "Poison Mist",
+  "story_awakened": "Numbing Oil",
+  "mc_special": "Poison II in 5 blocks, 5 s",
+  "mc_awakened": "Touching it paralyses 2 s, for 10 s",
+  "source": "B",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "speed"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "uwabami",
+  "name": "Uwabami",
+  "type": "dragon",
+  "rank": "D",
+  "look": "white snake, 5 m",
+  "story_special": "Constrict",
+  "story_awakened": "Swallow Whole",
+  "mc_special": "Holds one foe 3 s, 0.8x per s",
+  "mc_awakened": "Swallows a smaller non-boss: 1x per s for 8 s",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "speed"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "kodon",
+  "name": "Kodon",
+  "type": "dragon",
+  "rank": "C",
+  "look": "basilisk",
+  "story_special": "Freezing Breath",
+  "story_awakened": "Petrifying Breath",
+  "mc_special": "Cone 8 blocks, 2x, slowness III",
+  "mc_awakened": "Turns normal mobs to stone 6 s, bosses slowed",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "speed"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "dradra",
+  "name": "Dradra",
+  "type": "dragon",
+  "rank": "B",
+  "look": "red winged dragon",
+  "story_special": "Spitting Fire",
+  "story_awakened": "Fire of Rage",
+  "mc_special": "Cone 12 blocks, 2.5x, burns 6 s",
+  "mc_awakened": "5 s of fire, 1.5x per s, 16 blocks, no fire on blocks",
+  "source": "W",
+  "model_in_mod": true,
+  "blessing": [
+   "attack",
+   "speed"
+  ],
+  "build_wave": 1
+ },
+ {
+  "id": "orochi",
+  "name": "Orochi",
+  "type": "dragon",
+  "rank": "A",
+  "look": "five-headed dragon, 100 m (King: 15 heads, 300 m)",
+  "story_special": "Poison Fangs, Super Regeneration",
+  "story_awakened": "Hellfire",
+  "mc_special": "Fangs 3x with poison III; heals 1% per second",
+  "mc_awakened": "5 beams of 4x",
+  "source": "W,A",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "speed"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "magra",
+  "name": "Magra",
+  "type": "dragon",
+  "rank": "S",
+  "look": "100 m dragon god, green and cream, 3 horns",
+  "story_special": "Rend, Flame Extreme Kill, Absolute Zero, Infinite Severance, Dragon Scales",
+  "story_awakened": "Dragon King's Soul",
+  "mc_special": "Rend 3x; Fire breath 4x; Ice breath 3x, freezes 2 s; Severance ignores armour 5x; Scales: team takes 25% less, 10 s",
+  "mc_awakened": "Dragon King's Soul 60 s: all breaths at once, dragons x1.5",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "speed"
+  ],
+  "build_wave": 2
+ },
+ {
+  "id": "ring_d",
+  "name": "Angel Ring",
+  "type": "angel",
+  "rank": "D",
+  "look": "ring worn by Merus",
+  "story_special": "one stat each",
+  "story_awakened": "-",
+  "mc_special": "Item for Merus: 1 stat +20% (regen, dodge, crit...), 2 rings at most",
+  "mc_awakened": "-",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "all"
+  ],
+  "build_wave": 4
+ },
+ {
+  "id": "armor_c",
+  "name": "Angel Armour",
+  "type": "angel",
+  "rank": "C",
+  "look": "hard-heaven armour, evil-breaking robe, wind vest",
+  "story_special": "One Body / All-Knowing / Presence Sense",
+  "story_awakened": "Absolute Defence / Gathered Wisdom / Sure-Hit Combo",
+  "mc_special": "Outfit for Merus or the player: +10% all stats",
+  "mc_awakened": "Armour: no damage 3 s. Robe: next 3 abilities free. Vest: 6 sure hits",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "all"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "weapon_b",
+  "name": "Angel Weapons",
+  "type": "angel",
+  "rank": "B",
+  "look": "sword and shield, whip, staff, maracas",
+  "story_special": "Magic Shield, Peerless Whip, Heaven's Heal, Samba",
+  "story_awakened": "Sparkling Slash, Lightning Whip, Grace of Eden, Happy Carnival",
+  "mc_special": "Merus swaps between them: tank, crowd, healer, buffer",
+  "mc_awakened": "Slash 6x; Whip hits 8 foes; Grace: team cannot die 4 s; Carnival: magicule regen x5, 30 s",
+  "source": "A,B",
+  "model_in_mod": false,
+  "blessing": [
+   "all"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "merus",
+  "name": "Merus",
+  "type": "angel",
+  "rank": "A",
+  "look": "male angel with halo",
+  "story_special": "Attribute Granting, Angel's Halo",
+  "story_awakened": "Thunder of Judgement",
+  "mc_special": "Adds the element the foe is weak to. Halo: he uses card modes by himself when the player is busy",
+  "mc_awakened": "Judgement: 12x to every foe in 16 blocks, paralyses 2 s, uses all his magic",
+  "source": "W,A",
+  "model_in_mod": true,
+  "blessing": [
+   "all"
+  ],
+  "build_wave": 1
+ },
+ {
+  "id": "merus_s",
+  "name": "Merus, First Angel",
+  "type": "angel",
+  "rank": "S",
+  "look": "six wings",
+  "story_special": "Halo, Spirit-Mana Union, Plasma Ball, Song of Blessing",
+  "story_awakened": "Judgement, Angel's Tears",
+  "mc_special": "Plasma 5x ball; Song: team regen 3% per s, 10 s; commands 2 squads at once",
+  "mc_awakened": "Angel's Tears: revives every fallen team-mate and follower, once per 20 min",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "all"
+  ],
+  "build_wave": 2
+ },
+ {
+  "id": "gaisei",
+  "name": "Heaven's Staff",
+  "type": "angel",
+  "rank": "A*",
+  "look": "giant golden monk staff (\"-\" type)",
+  "story_special": "Heaven's Punishment, Staff Arts",
+  "story_awakened": "All Creation",
+  "mc_special": "Weapon for the player: thrust 5x from above",
+  "mc_awakened": "All Creation: 20 s of every element at once",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "all"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "haori",
+  "name": "Heaven God's Haori",
+  "type": "god",
+  "rank": "B",
+  "look": "robe",
+  "story_special": "Repelling Barrier",
+  "story_awakened": "Robe of Guard and Break",
+  "mc_special": "Pushes back foes and shots in 4 blocks",
+  "mc_awakened": "6 s: hits taken are halved, hits dealt +50%",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "all"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "hagun",
+  "name": "Army-Breaking Armour",
+  "type": "god",
+  "rank": "C",
+  "look": "red cloth and iron",
+  "story_special": "Endless Store",
+  "story_awakened": "Endless Repair",
+  "mc_special": "Stores 20% of damage taken as bonus damage",
+  "mc_awakened": "Repairs all worn gear",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "all"
+  ],
+  "build_wave": 3
+ },
+ {
+  "id": "rion",
+  "name": "Rion",
+  "type": "god",
+  "rank": "S",
+  "look": "old god, long white beard, white robe",
+  "story_special": "Grow and Shrink, Sworn Enemy, Infinite Heaven Thrust, Undying Gift, Merge",
+  "story_awakened": "Rebirth, Cause and Effect; body parts sealed",
+  "mc_special": "Size 2 m to 10 m; Thrust 8x; Undying: one follower cannot die 10 s",
+  "mc_awakened": "Rebirth: all dead followers return. Cause and Effect: 10 s, every attacker takes its own damage. Seals: one power per sealed part, won by quests",
+  "source": "A",
+  "model_in_mod": false,
+  "blessing": [
+   "all"
+  ],
+  "build_wave": 2
+ },
+ {
+  "id": "kiriha",
+  "name": "Kiriha",
+  "type": "insect",
+  "rank": "S",
+  "look": "white and violet moth, floating lights",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Silk Field: 8 blocks, foes 60% slower, allies 20% faster",
+  "mc_awakened": "Loom of Fate: ties 6 foes for 8 s, they share 50% of all damage",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "speed"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "cinderjaw",
+  "name": "Cinderjaw",
+  "type": "dragon",
+  "rank": "A",
+  "look": "black salamander with an anvil on its back",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Forge Breath: 3x in a cone, melts 30% armour for 8 s",
+  "mc_awakened": "White Heat: repairs your gear by 20%, fire on all team weapons for 60 s",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "attack"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "tidebell",
+  "name": "Tidebell",
+  "type": "fish",
+  "rank": "A",
+  "look": "glowing jellyfish bell",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Low Toll: heals allies within 12 blocks by 8%",
+  "mc_awakened": "High Toll: removes all bad effects, 5 s of protection",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "health"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "rook",
+  "name": "Rook",
+  "type": "stone",
+  "rank": "A",
+  "look": "white castle golem with 8 pawns",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Castling: swaps places with you at once",
+  "mc_awakened": "Promotion: a pawn that lands a kill is a knight for 30 s",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "armour"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "twinfang",
+  "name": "Twinfang",
+  "type": "beast",
+  "rank": "A",
+  "look": "black and white wolf with two heads",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Two Bites: 2.5x on two foes",
+  "mc_awakened": "Split: two wolves for 45 s, each at 80%",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "attack"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "veyra",
+  "name": "Veyra",
+  "type": "spirit",
+  "rank": "A",
+  "look": "faceless archer in a grey cloak",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Long Shot: 4x at 40 blocks",
+  "mc_awakened": "Rain of Names: one arrow for each foe you marked",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "attack"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "folio",
+  "name": "Folio",
+  "type": "spirit",
+  "rank": "B",
+  "look": "small girl with a floating book",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Sorts your cards and fills empty places by itself",
+  "mc_awakened": "Reprint: brings back the last 5 fallen followers",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "nettle",
+  "name": "Nettle",
+  "type": "grass",
+  "rank": "B",
+  "look": "plump hedgehog with a backpack",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Feeds you from storage when you are hungry",
+  "mc_awakened": "Field Kitchen: team +10% health and attack for 5 min",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "health"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "astrel",
+  "name": "Astrel",
+  "type": "dragon",
+  "rank": "S",
+  "look": "dark blue dragon with golden stars",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Star Fall: 6 stars, 2x each",
+  "mc_awakened": "Open Sky: for 20 s your other skills wait half as long",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "all"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "solenne",
+  "name": "Solenne",
+  "type": "angel",
+  "rank": "S",
+  "look": "white and gold rider of the dawn with a lance and four wings",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Lance of Dawn: 12-block charge, 4x, allies she passes heal 10%",
+  "mc_awakened": "First Light: 20 s of daylight in 24 blocks, team +20% hit, undead burn",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "health",
+   "attack"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "ashkar",
+  "name": "Ashkar",
+  "type": "spirit",
+  "rank": "S",
+  "look": "red oni in broken armour with an iron club",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Iron Verdict: 5x blow that breaks shields",
+  "mc_awakened": "Oni Gate: 15 s in a ring of 12 blocks, foes inside cannot leave",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "armour"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "skarn",
+  "name": "Skarn",
+  "type": "stone",
+  "rank": "S",
+  "look": "giant of dark rock with blue crystals",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Crystal Wall: 5 blocks wide, 10 s, blocks shots",
+  "mc_awakened": "Deep Heart: takes all hits for the team for 8 s, then gives 50% back",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "health"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "vaelith",
+  "name": "Vaelith",
+  "type": "dragon",
+  "rank": "S",
+  "look": "ice-blue winged dragon",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Frost Breath: 4x in a cone, freezes for 2 s",
+  "mc_awakened": "White Silence: 16-block blizzard for 12 s, foes 50% slower",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "magicule"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "zephyrine",
+  "name": "Zephyrine",
+  "type": "bird",
+  "rank": "A",
+  "look": "green storm bird with a great fan tail",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Feather Gale: 10 feathers, 0.5x each, pushes foes back",
+  "mc_awakened": "Eye of the Storm: 10 s without wind, shots miss your team",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "speed"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "gildmantle",
+  "name": "Gildmantle",
+  "type": "fish",
+  "rank": "S",
+  "look": "golden koi with a halo and long fins",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Golden Ripple: team shield of 20% health",
+  "mc_awakened": "Leap over the Gate: 60 s as a water dragon, hit x1.8",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "magicule_regen",
+   "health"
+  ],
+  "build_wave": 5
+ },
+ {
+  "id": "ignivael",
+  "name": "Ignivael",
+  "type": "dragon",
+  "rank": "S",
+  "look": "one half fire, one half ice",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Split Breath: fire 3x and ice 3x side by side",
+  "mc_awakened": "Frozen Sun: ball of both, 10x in 10 blocks, burns and freezes",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "magicule"
+  ],
+  "build_wave": 5,
+  "fusion_of": [
+   "dradra",
+   "vaelith"
+  ]
+ },
+ {
+  "id": "lilien",
+  "name": "Lilien",
+  "type": "spirit",
+  "rank": "A",
+  "look": "doll of two halves, blue and red, two candles",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Pin and Press: pins one foe, gravity crushes it, 4x",
+  "mc_awakened": "Midnight Tea: a black hole pulls 14 blocks, every foe is pinned 3 s",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "attack"
+  ],
+  "build_wave": 5,
+  "fusion_of": [
+   "ellie",
+   "okiyosan"
+  ]
+ },
+ {
+  "id": "fenrath",
+  "name": "Fenrath",
+  "type": "beast",
+  "rank": "A",
+  "look": "white wolf with three heads and black stripes",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Triple Gale: 16-block dash, 3 x 2x",
+  "mc_awakened": "Hunt of Three: 3 bites of 5x; ends weak foes under 35% health",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "speed"
+  ],
+  "build_wave": 5,
+  "fusion_of": [
+   "hayate",
+   "cerorin"
+  ]
+ },
+ {
+  "id": "genrochi",
+  "name": "Genrochi",
+  "type": "fish",
+  "rank": "A",
+  "look": "sea turtle with three serpents on its back",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Serpent Guard: dome for 8 s, the serpents bite 1x per s",
+  "mc_awakened": "Eight Gates: bigger dome, 3 beams of 4x",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "armour",
+   "health"
+  ],
+  "build_wave": 5,
+  "fusion_of": [
+   "genbu",
+   "orochi"
+  ]
+ },
+ {
+  "id": "cinder_seraph",
+  "name": "Cinder Seraph",
+  "type": "angel",
+  "rank": "S",
+  "look": "burning bones with black and orange wings",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Ember Judgement: 5x to all foes in 10 blocks",
+  "mc_awakened": "Last Dawn: burns for 30 s, hit x1.6, every kill heals the team 5%",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "health"
+  ],
+  "build_wave": 5,
+  "fusion_of": [
+   "merus",
+   "gurahan"
+  ]
+ },
+ {
+  "id": "miracanel",
+  "name": "Miracanel",
+  "type": "stone",
+  "rank": "A",
+  "look": "mirror giant with a golden shield and sword",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Mirror Guard: sends 50% of the next 8 hits back",
+  "mc_awakened": "Full Return: fires all stored damage as a beam, at most 15x",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "armour"
+  ],
+  "build_wave": 5,
+  "fusion_of": [
+   "rocanel",
+   "mira"
+  ]
+ },
+ {
+  "id": "solwing",
+  "name": "Solwing",
+  "type": "bird",
+  "rank": "S",
+  "look": "red and gold sun bird",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Sun Trail: flies over foes, 3x and fire",
+  "mc_awakened": "Second Sunrise: revives you or one ally at 60%, waits 15 min",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "speed",
+   "magicule_regen"
+  ],
+  "build_wave": 5,
+  "fusion_of": [
+   "quatro",
+   "zephyrine"
+  ]
+ },
+ {
+  "id": "vespergriff",
+  "name": "Vespergriff",
+  "type": "beast",
+  "rank": "A",
+  "look": "black and gold griffin with a stinger",
+  "story_special": null,
+  "story_awakened": null,
+  "mc_special": "Sting Dive: 4x from the air, the foe fights for you 20 s",
+  "mc_awakened": "Royal Swarm: 6 young griffins for 45 s",
+  "source": "own",
+  "model_in_mod": false,
+  "blessing": [
+   "attack",
+   "speed"
+  ],
+  "build_wave": 5,
+  "fusion_of": [
+   "hatch",
+   "griff"
+  ]
+ }
+]

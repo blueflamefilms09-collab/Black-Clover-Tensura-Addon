@@ -1,0 +1,34 @@
+{
+  "_why": "5.43.0: a resident of the design-pack realms; plain wording of my own, not quotes.",
+  "character": "village_samantha",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Caw caw! Oh, you are not a crow. Hello.",
+        "key": "arc.dialogue.village_samantha.1",
+        "first": true
+      },
+      {
+        "text": "Shh, listen. Even the forest has a voice, and I can borrow it.",
+        "key": "arc.dialogue.village_samantha.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "I can call beasts with my voice, and scare them off just as well.",
+        "key": "arc.dialogue.village_samantha.3"
+      },
+      {
+        "text": "The Great Stone Wall keeps outsiders out. The gate on the south road is the only front door.",
+        "key": "arc.dialogue.village_samantha.4"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Goodbye, goodbye. Mind the crows.",
+        "key": "arc.dialogue.village_samantha.5"
+      }
+    ]
+  }
+}

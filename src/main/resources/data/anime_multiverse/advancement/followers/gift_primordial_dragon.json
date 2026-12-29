@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/primordial_dragon",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.gift_primordial_dragon.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.gift_primordial_dragon.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_gift_primordial_dragon": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.gift",
+        "arg": "primordial_dragon"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_gift_primordial_dragon"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

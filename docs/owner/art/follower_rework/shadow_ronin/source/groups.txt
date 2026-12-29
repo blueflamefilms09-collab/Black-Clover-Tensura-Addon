@@ -1,0 +1,7 @@
+# the ready line for GROUPS in tools/followers/bake_looks.py
+    "shadow_ronin": [g("hair", "sway_topknot", (3, 0, 2.5), 58, walk=(4, (8, 0, 0), 1)), g("hair", "sway_topknot_end", (6, 0, 5), 58, 9, parent=0), g("locks", "sway_locks", (0, 0, 3), 50), g("tassel", "sway_tassel", (5, 0, 0), 42, out=1),
+                     g("tassel", "sway_chest_tassel", (-3, 0, 5), 46, out=1), g("sash", "sway_obi", (-4, 0, 0), 66, out=1, walk=(3, (-1.1, 0, 0), 70)), g("coat", "sway_coat", (4, 0, 0), 78, out=1, walk=(3, (.7, 0, 0), 70)), g("coat", "sway_coat_end", (7, 0, 0), 78, 9, out=1, parent=6),
+                     g("shadow", "sway_shadow", (0, 7, 5), 90, walk=(4, (0, 6, 0), 1)), g("shadow", "sway_shadow_end", (0, 12, 9), 90, 14, parent=8), g("cord", "sway_sageo", (4, 0, 2), 40, out=1), g("sleeve", "sway_sleeve_r", (1.5, 0, -2), 70, out=1)],
+# and its line in L (the left hand stays on the sheath, so that arm does not swing with the steps):
+    "shadow_ronin": ("source/after.json", None, (.3, 0), (0, 0)),
+# idle stance: weight on the back foot, the drawn katana held low and outward in the right hand, the left hand resting on the sheath at the hip; a slow breath (about 80 ticks), the torn black scarf drifts by itself, and now and then the thumb taps the sheath mouth.

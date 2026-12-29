@@ -1,0 +1,66 @@
+{
+ "gleipnir_snap": {
+  "len": 48,
+  "hits": [
+   18
+  ]
+ },
+ "gleipnir_lightning_maw": {
+  "len": 52,
+  "hits": [
+   20
+  ]
+ },
+ "gleipnir_glacial_claw": {
+  "len": 38,
+  "hits": [
+   12,
+   16,
+   20
+  ]
+ },
+ "gleipnir_aurora_howl": {
+  "len": 64,
+  "hits": [
+   22
+  ]
+ },
+ "gleipnir_fang_storm": {
+  "len": 44,
+  "hits": [
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   32
+  ]
+ },
+ "gleipnir_chain_lash": {
+  "len": 30,
+  "hits": [
+   10
+  ]
+ },
+ "gleipnir_rending_pounce": {
+  "len": 32,
+  "hits": [
+   10
+  ]
+ },
+ "gleipnir_frost_howl": {
+  "len": 50,
+  "hits": [
+   16
+  ]
+ },
+ "gleipnir_storm_fang": {
+  "len": 40,
+  "hits": [
+   14,
+   19,
+   24
+  ]
+ }
+}

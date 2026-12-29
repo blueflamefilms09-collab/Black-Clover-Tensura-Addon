@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/sunpetal_cleric",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.gift_sunpetal_cleric.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.gift_sunpetal_cleric.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_gift_sunpetal_cleric": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.gift",
+        "arg": "sunpetal_cleric"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_gift_sunpetal_cleric"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

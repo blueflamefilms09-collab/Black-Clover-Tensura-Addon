@@ -1,0 +1,267 @@
+{
+  "parent": "anime_multiverse:followers/summoner_grimoire",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_party.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_party.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_limit_break": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "limit_break"
+      }
+    },
+    "e_skill_acquired_sword_saint": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "sword_saint"
+      }
+    },
+    "e_skill_acquired_heavenly_rider_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "heavenly_rider_emperor"
+      }
+    },
+    "e_skill_acquired_full_might": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "full_might"
+      }
+    },
+    "e_skill_acquired_berserk_axe": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "berserk_axe"
+      }
+    },
+    "e_skill_acquired_annihilation_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "annihilation_emperor"
+      }
+    },
+    "e_skill_acquired_small_meteor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "small_meteor"
+      }
+    },
+    "e_skill_acquired_great_mage": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "great_mage"
+      }
+    },
+    "e_skill_acquired_magic_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "magic_emperor"
+      }
+    },
+    "e_skill_acquired_drops_of_god": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "drops_of_god"
+      }
+    },
+    "e_skill_acquired_saint": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "saint"
+      }
+    },
+    "e_skill_acquired_holy_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "holy_emperor"
+      }
+    },
+    "e_skill_acquired_great_spirit_manifestation": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "great_spirit_manifestation"
+      }
+    },
+    "e_skill_acquired_spirit_caller": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "spirit_caller"
+      }
+    },
+    "e_skill_acquired_spirit_master": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "spirit_master"
+      }
+    },
+    "e_skill_acquired_arrow_of_light": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "arrow_of_light"
+      }
+    },
+    "e_skill_acquired_eagle_bow": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "eagle_bow"
+      }
+    },
+    "e_skill_acquired_bow_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "bow_emperor"
+      }
+    },
+    "e_skill_acquired_combine": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "combine"
+      }
+    },
+    "e_skill_acquired_golem_pilot": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "golem_pilot"
+      }
+    },
+    "e_skill_acquired_magic_rock_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "magic_rock_emperor"
+      }
+    },
+    "e_skill_acquired_hell_of_hunger": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "hell_of_hunger"
+      }
+    },
+    "e_skill_acquired_curse_spirit_user": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "curse_spirit_user"
+      }
+    },
+    "e_skill_acquired_onmyoji": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "onmyoji"
+      }
+    },
+    "e_skill_acquired_mermaid_songstress": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "mermaid_songstress"
+      }
+    },
+    "e_skill_acquired_song_princess": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "song_princess"
+      }
+    },
+    "e_skill_acquired_song_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "song_emperor"
+      }
+    },
+    "e_skill_acquired_overlords_fierce_slash": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "overlords_fierce_slash"
+      }
+    },
+    "e_skill_acquired_fish_world_king": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "fish_world_king"
+      }
+    },
+    "e_skill_acquired_beast_god_fist": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "beast_god_fist"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_limit_break",
+      "e_skill_acquired_sword_saint",
+      "e_skill_acquired_heavenly_rider_emperor",
+      "e_skill_acquired_full_might",
+      "e_skill_acquired_berserk_axe",
+      "e_skill_acquired_annihilation_emperor",
+      "e_skill_acquired_small_meteor",
+      "e_skill_acquired_great_mage",
+      "e_skill_acquired_magic_emperor",
+      "e_skill_acquired_drops_of_god",
+      "e_skill_acquired_saint",
+      "e_skill_acquired_holy_emperor",
+      "e_skill_acquired_great_spirit_manifestation",
+      "e_skill_acquired_spirit_caller",
+      "e_skill_acquired_spirit_master",
+      "e_skill_acquired_arrow_of_light",
+      "e_skill_acquired_eagle_bow",
+      "e_skill_acquired_bow_emperor",
+      "e_skill_acquired_combine",
+      "e_skill_acquired_golem_pilot",
+      "e_skill_acquired_magic_rock_emperor",
+      "e_skill_acquired_hell_of_hunger",
+      "e_skill_acquired_curse_spirit_user",
+      "e_skill_acquired_onmyoji",
+      "e_skill_acquired_mermaid_songstress",
+      "e_skill_acquired_song_princess",
+      "e_skill_acquired_song_emperor",
+      "e_skill_acquired_overlords_fierce_slash",
+      "e_skill_acquired_fish_world_king",
+      "e_skill_acquired_beast_god_fist"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

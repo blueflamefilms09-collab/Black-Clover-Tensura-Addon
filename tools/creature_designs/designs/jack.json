@@ -1,0 +1,152 @@
+{
+ "id": "jack",
+ "plan": "person",
+ "material": "cloth",
+ "colors": {
+  "main": "#3a1e42",
+  "accent": "#5a3265",
+  "dark": "#1e0f24",
+  "eye": "#78ffcf",
+  "glow": "#78ffcf",
+  "skin": "#f1661b",
+  "hair": "#62a03a",
+  "brow": "#62a03a",
+  "cloth": "#3a1e42",
+  "gold": "#e2ba4d",
+  "metal": "#c5c9d3",
+  "belly": "#5a3265",
+  "horn": "#d3a33d",
+  "paper": "#f4ecd8",
+  "steel": "#c5c9d3",
+  "stone": "#8d8e9d",
+  "white": "#f3f1f4",
+  "sash": "#e2ba4d",
+  "cape": "#3a1e42",
+  "pants": "#1e0f24",
+  "chest": "#3a1e42",
+  "ribbon": "#5a3265",
+  "lip": "#a33a3a",
+  "bone": "#e8dfc8",
+  "lace": "#f3f1f4",
+  "red": "#a41d22",
+  "obi": "#ab8eca",
+  "hem": "#e2ba4d",
+  "wax": "#f4ecd8",
+  "joint": "#1e0f24"
+ },
+ "options": {
+  "outfit": "custom",
+  "face": "grin",
+  "hair": "none",
+  "hat": false,
+  "cape": true
+ },
+ "extras": [
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -3.2,
+    28.4,
+    0
+   ],
+   "box": [
+    5.4,
+    9.6,
+    10
+   ],
+   "color": "skin"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    3.2,
+    28.4,
+    0
+   ],
+   "box": [
+    5.4,
+    9.6,
+    10
+   ],
+   "color": "skin"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    28.4,
+    0
+   ],
+   "box": [
+    8.4,
+    10.6,
+    11.2
+   ],
+   "color": "skin"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -2.4,
+    30,
+    -5.8
+   ],
+   "box": [
+    2.4,
+    1.92,
+    0.5
+   ],
+   "color": "eye"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    2.4,
+    30,
+    -5.8
+   ],
+   "box": [
+    2.4,
+    1.92,
+    0.5
+   ],
+   "color": "eye"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    25.8,
+    -5.8
+   ],
+   "box": [
+    6,
+    1.5,
+    0.5
+   ],
+   "color": "eye"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    34.8,
+    0
+   ],
+   "box": [
+    2,
+    3,
+    2
+   ],
+   "color": "hair"
+  }
+ ],
+ "scale": 0.441
+}

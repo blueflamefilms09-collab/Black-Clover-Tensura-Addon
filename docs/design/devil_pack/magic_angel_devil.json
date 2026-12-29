@@ -1,0 +1,73 @@
+{
+  "devil": "angel_devil",
+  "magic_name": "Lifespan Magic",
+  "theme": "Steal years with a touch, store them, and spend them as weapons pulled from a halo.",
+  "colours": {"primary": "#F7F4EC", "secondary": "#B8312F", "accent": "#F3D36B"},
+  "own_magic_buff": {"stat": "spell power while holding stored Years", "percent": 0.12, "why": "Stolen lifespan fuels whatever magic the holder already has."},
+  "arts": [
+    {
+      "id": "lifespan_touch",
+      "name": "Painless Touch",
+      "type": "cone",
+      "canon_basis": "Lifespan Absorption: the Angel Devil drains lifespan through direct skin contact.",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 4,
+      "range_blocks": 2,
+      "max_targets": 1,
+      "effect": "A bare-hand touch on one target: light damage, heals the caster 1 health and stores 1 Year (max 10 Years, lost on death).",
+      "status_effects": ["wither I 3s"],
+      "counter": "Armour breaks skin contact: targets wearing a chestplate give no Year and no heal (canon: cloth blocks it).",
+      "chant": "",
+      "worst_case_cost": "One melee hit check and one counter on the caster."
+    },
+    {
+      "id": "wing_guard",
+      "name": "Wing Guard",
+      "type": "shield",
+      "canon_basis": "Angelic Wings: tough enough to deflect gunfire, used as a shield.",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 12,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "White wings fold in front for 3 s: blocks all projectiles from the front and halves frontal melee damage. The caster can glide while it is up.",
+      "status_effects": ["slow falling 3s"],
+      "counter": "Attack from behind or above; the caster still feels pain (takes 1 damage per 3 blocked projectiles).",
+      "chant": "",
+      "worst_case_cost": "One 3 s flag and a frontal angle check per incoming hit."
+    },
+    {
+      "id": "halo_spears",
+      "name": "Halo Spears",
+      "type": "projectile",
+      "canon_basis": "The Angel Devil creates two throwing spears (one dark and barbed, one light javelin) to impale Reze.",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 9,
+      "range_blocks": 24,
+      "max_targets": 2,
+      "effect": "Throws two spears in quick succession: the dark barbed one slows, the light one pierces through one extra target. Spending 1 stored Year doubles the damage of both. With 0 Years the halo takes from the caster: 2 health.",
+      "status_effects": ["slowness II 3s (dark spear)"],
+      "counter": "Shields, cover; the spears fly straight with no homing.",
+      "chant": "",
+      "worst_case_cost": "Two projectiles for up to 2 s each."
+    },
+    {
+      "id": "usage_years",
+      "name": "Usage: Five Years / Ten Years",
+      "type": "buff",
+      "canon_basis": "Lifespan Weapons: spending 5 or 10 collected years makes a sword come out of the halo.",
+      "damage_scale": "high",
+      "mana_cost": "high",
+      "cooldown_s": 40,
+      "range_blocks": 3,
+      "max_targets": 3,
+      "effect": "Spend 5 Years for a gold-handled sword (10 s, +40% melee damage) or 10 Years for a cross-guard sword (10 s, +80% melee damage, hits cut intangible targets like ghosts). The sword sweeps up to 3 targets per swing. Afterwards the caster has nightmares: nausea 2s.",
+      "status_effects": ["nausea 2s on caster after"],
+      "counter": "Deny Years (armour), kite the caster for 10 s.",
+      "chant": "Usage: ten years.",
+      "worst_case_cost": "A 10 s weapon flag; each swing is one sweep check over 3 targets."
+    }
+  ]
+}

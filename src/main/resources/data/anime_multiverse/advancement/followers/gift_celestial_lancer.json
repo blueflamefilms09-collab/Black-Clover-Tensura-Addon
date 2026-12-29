@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/celestial_lancer",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.gift_celestial_lancer.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.gift_celestial_lancer.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_gift_celestial_lancer": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.gift",
+        "arg": "celestial_lancer"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_gift_celestial_lancer"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

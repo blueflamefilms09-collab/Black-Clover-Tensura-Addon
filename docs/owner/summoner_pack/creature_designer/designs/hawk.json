@@ -1,0 +1,25 @@
+{
+ "id": "hawk",
+ "plan": "bird",
+ "material": "feather",
+ "colors": {
+  "main": "#7d5a38",
+  "accent": "#b48a58",
+  "belly": "#f0e4cc",
+  "dark": "#3f2a18",
+  "horn": "#f0b63c",
+  "eye": "#ffb52a"
+ },
+ "options": {
+  "height": 12,
+  "girth": 9,
+  "length": 18,
+  "neck": 2.5,
+  "head": 7,
+  "beak": 4,
+  "span": 32,
+  "feather_length": 15,
+  "tail": 12,
+  "tail_feathers": 5
+ }
+}

@@ -1,0 +1,4118 @@
+{
+ "_note": "All 43 bosses of the first set. Part-1 bosses: full sheet in 04_BOSSES_part1.md. Numbers are proposals.",
+ "bosses": [
+  {
+   "id": "illfang",
+   "name": "Illfang, the Kobold Lord",
+   "series": "Sword Art Online",
+   "kind": "floor",
+   "where": "Holy 10",
+   "sheet": "04_BOSSES_part1.md#1",
+   "moves": "see sheet"
+  },
+  {
+   "id": "erza",
+   "name": "Erza Scarlet, Titania",
+   "series": "Fairy Tail",
+   "kind": "floor",
+   "where": "Holy 20",
+   "sheet": "04_BOSSES_part1.md#2",
+   "moves": "see sheet"
+  },
+  {
+   "id": "gray",
+   "name": "Gray Fullbuster",
+   "series": "Fairy Tail",
+   "kind": "mini",
+   "where": "puzzle door, 11-60",
+   "sheet": "04_BOSSES_part1.md#3",
+   "moves": "see sheet"
+  },
+  {
+   "id": "juggernaut",
+   "name": "The Juggernaut",
+   "series": "DanMachi",
+   "kind": "overstay",
+   "where": "floors 1-100",
+   "sheet": "04_BOSSES_part1.md#4",
+   "moves": "see sheet"
+  },
+  {
+   "id": "statue_of_god",
+   "name": "The Statue of God",
+   "series": "Solo Leveling",
+   "kind": "hidden",
+   "where": "Temple of Commandments",
+   "sheet": "04_BOSSES_part1.md#5",
+   "moves": "see sheet"
+  },
+  {
+   "id": "igris",
+   "name": "Igris, the Blood-Red Commander",
+   "series": "Solo Leveling",
+   "kind": "hidden",
+   "where": "Knight's Hall",
+   "sheet": "04_BOSSES_part1.md#6",
+   "moves": "see sheet"
+  },
+  {
+   "id": "natsu",
+   "name": "Natsu Dragneel, Fire Dragon Slayer",
+   "series": "Fairy Tail",
+   "kind": "floor",
+   "where": "Holy 30",
+   "why": "Echo",
+   "line": "I'm all fired up! Come on!",
+   "src": [
+    "https://fairytail.fandom.com/wiki/Natsu_Dragneel"
+   ],
+   "look": "Spiky salmon hair (3-tone pink), white scale scarf (a cloth layer), open black vest. Fire on fists and feet is a glow-mask texture plus Fx, never real fire blocks.",
+   "arena": "A ruined guild hall on fire, 33x33; burning pillars are effects; lava cracks in the floor are marked damage tiles (no real lava).",
+   "hp": 2.4,
+   "hit": 1.0,
+   "phases": [
+    [
+     "100-60 %",
+     "Fire Dragon's fists and roar"
+    ],
+    [
+     "60-25 %",
+     "Lightning Flame Dragon Mode: faster, lightning on every 3rd hit"
+    ],
+    [
+     "25-0 %",
+     "Dragon Force: scales on his skin, he flies short hops, bigger moves"
+    ]
+   ],
+   "ai": "Charges the nearest player; never retreats. Party: Wing Attack and Brilliant Flame punish clumps. Runner: Roar and Sword Horn. Flyer: Dragon Leap.",
+   "drops": "Crucible; 25 % Salamander Scarf (Fairy Tail cosmetic, +fire resistance only); first clear title 'All Fired Up'.",
+   "worst": "1 boss; fire is Fx only (no blocks); at most 30 particles a move.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Iron Fist",
+     "phases": "1-3",
+     "tell_ticks": 8,
+     "you_see": "fist bursts into flame",
+     "it_does": "fast flaming punch, 0.9 H",
+     "counter": "block or step aside",
+     "cooldown_s": 3,
+     "tags": []
+    },
+    {
+     "name": "Wing Attack",
+     "phases": "1-3",
+     "tell_ticks": 10,
+     "you_see": "arms swing back, two fire trails",
+     "it_does": "two fire arcs at his sides, 0.8 H",
+     "counter": "stand in front-centre or back off",
+     "cooldown_s": 6,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Roar",
+     "phases": "1-3",
+     "tell_ticks": 18,
+     "you_see": "cheeks swell, fire gathers at the mouth",
+     "it_does": "fire cone 10 blocks, 1.2 H",
+     "counter": "get behind a pillar",
+     "cooldown_s": 10,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Sword Horn",
+     "phases": "2-3",
+     "tell_ticks": 12,
+     "you_see": "head down, flames around his body",
+     "it_does": "rocket charge 14 blocks, 1.1 H",
+     "counter": "side step late",
+     "cooldown_s": 8,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Lightning Flame Roar",
+     "phases": "2-3",
+     "tell_ticks": 22,
+     "you_see": "fire and gold sparks swirl",
+     "it_does": "beam that leaves burning ground for 4 s",
+     "counter": "leave the line, avoid the burning trail",
+     "cooldown_s": 14,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Brilliant Flame",
+     "phases": "3",
+     "tell_ticks": 24,
+     "you_see": "a fire ball grows above his hands",
+     "it_does": "huge fire ball, 5-block blast, 1.4 H",
+     "counter": "run out of the red circle",
+     "cooldown_s": 16,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Crimson Lotus",
+     "phases": "3, below 15 %",
+     "tell_ticks": 30,
+     "you_see": "he stops, flames go white, his name shows",
+     "it_does": "a spinning flame slash all around, then 3 s worn out",
+     "counter": "hide behind cover, then punish",
+     "cooldown_s": 99,
+     "tags": [
+      "PUNISH"
+     ]
+    },
+    {
+     "name": "Dragon Leap",
+     "phases": "3",
+     "tell_ticks": 10,
+     "you_see": "he crouches, fire under his feet",
+     "it_does": "jumps at a player in the air, 1.0 H",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lucy",
+   "name": "Lucy Heartfilia, Celestial Spirit Mage",
+   "series": "Fairy Tail",
+   "kind": "floor",
+   "where": "Holy 40",
+   "why": "Echo",
+   "line": "Open, Gate of the... no, I'll do this my way!",
+   "src": [
+    "https://fairytail.fandom.com/wiki/Lucy_Heartfilia"
+   ],
+   "look": "Blonde side pony tail, blue and white outfit, a key ring on her hip with 6 glowing keys; Star Dress phase recolours her outfit per spirit.",
+   "arena": "A star-chart hall 35x35, 6 gate circles on the floor (one per spirit).",
+   "hp": 2.0,
+   "hit": 0.8,
+   "phases": [
+    [
+     "100-60 %",
+     "Whip and key calls; 1 spirit at a time"
+    ],
+    [
+     "60-30 %",
+     "Star Dress (Taurus, then Scorpio): her own moves change"
+    ],
+    [
+     "30-0 %",
+     "Urano Metria charge; 2 spirits at once"
+    ]
+   ],
+   "ai": "Keeps 8-12 blocks away; calls spirits when cornered. Party: the spirits split the party. Runner: Scorpio and Sagittarius. Flyer: Sagittarius. She never heals (rule from 03_COMBAT_AI.md).",
+   "drops": "Crucible; 20 % Celestial Key (Fairy Tail item family: calls a spirit helper for 30 s, once a day); title 'Stars Answered'.",
+   "worst": "1 boss + at most 2 spirits = 3 entities; star rain is Fx with server-side hit circles.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Fleuve d'Etoiles",
+     "phases": "1-3",
+     "tell_ticks": 8,
+     "you_see": "whip of light uncoils",
+     "it_does": "whip line 7 blocks, pulls you 2 blocks",
+     "counter": "side step",
+     "cooldown_s": 4,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Open: Taurus",
+     "phases": "1-3",
+     "tell_ticks": 20,
+     "you_see": "a gold gate opens on a circle",
+     "it_does": "Taurus (0.25 G) appears for 20 s and swings an axe",
+     "counter": "kill him or keep away",
+     "cooldown_s": 25,
+     "tags": []
+    },
+    {
+     "name": "Open: Aquarius",
+     "phases": "1-3",
+     "tell_ticks": 20,
+     "you_see": "a blue gate opens, water swirls",
+     "it_does": "a wave across the hall, pushes everyone 6 blocks",
+     "counter": "jump onto a raised circle",
+     "cooldown_s": 25,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Open: Virgo",
+     "phases": "1-3",
+     "tell_ticks": 16,
+     "you_see": "the floor under you cracks",
+     "it_does": "Virgo digs up under the target, 1.0 H",
+     "counter": "move when the cracks show",
+     "cooldown_s": 18,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Star Dress: Scorpio",
+     "phases": "2",
+     "tell_ticks": 14,
+     "you_see": "sand swirls round her",
+     "it_does": "sand tornado follows the furthest player",
+     "counter": "close in on her",
+     "cooldown_s": 12,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Lucy Kick",
+     "phases": "1-3",
+     "tell_ticks": 8,
+     "you_see": "she hops",
+     "it_does": "a flying kick, 0.9 H, knocks back",
+     "counter": "block",
+     "cooldown_s": 5,
+     "tags": [
+      "PUNISH"
+     ]
+    },
+    {
+     "name": "Urano Metria",
+     "phases": "3",
+     "tell_ticks": 40,
+     "you_see": "the hall goes dark, 88 stars light up, her name shows",
+     "it_does": "stars fall on all players for 4 s",
+     "counter": "stand on a gate circle that is not lit, or break her chant with heavy hits (poise)",
+     "cooldown_s": 40,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Open: Sagittarius",
+     "phases": "1-3",
+     "tell_ticks": 16,
+     "you_see": "a green gate, a bow drawn",
+     "it_does": "arrows at any player in the air or far away",
+     "counter": "cover",
+     "cooldown_s": 14,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gleam_eyes",
+   "name": "The Gleam Eyes",
+   "series": "Sword Art Online",
+   "kind": "floor",
+   "where": "Holy 50",
+   "why": "Memory",
+   "line": "(no words; a goat's roar)",
+   "src": [
+    "https://swordartonline.fandom.com/wiki/The_Gleam_Eyes"
+   ],
+   "look": "A huge blue goat-headed demon 4 blocks tall, blue skin in a 4-tone ramp, glowing blue eyes, a giant curved sword, a snake tail.",
+   "arena": "A long blue-lit hall 25x45 with fire bowls; the far end is a throne.",
+   "hp": 2.8,
+   "hit": 1.2,
+   "phases": [
+    [
+     "100-50 %",
+     "sword"
+    ],
+    [
+     "50-0 %",
+     "breathes blue fire; the tail strikes"
+    ]
+   ],
+   "ai": "A brute: targets whoever is in front, turns slowly (a big punish window behind it). Party: Horizontal Reap. Runner: Goat Charge, Blue Breath. Flyer: Skyward Swipe.",
+   "drops": "Crucible; 15 % Gleaming Horn (crafting part for a dual-blade relic upgrade); title 'Two Swords'.",
+   "worst": "1 big entity; no helpers.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Demon Cleave",
+     "phases": "1-2",
+     "tell_ticks": 14,
+     "you_see": "sword raised over its head",
+     "it_does": "huge vertical cut, 1.3 H",
+     "counter": "side step",
+     "cooldown_s": 5,
+     "tags": []
+    },
+    {
+     "name": "Horizontal Reap",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "sword pulled back low",
+     "it_does": "wide sweep, 1.0 H, 180 degrees",
+     "counter": "jump or get behind",
+     "cooldown_s": 7,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Goat Charge",
+     "phases": "1-2",
+     "tell_ticks": 16,
+     "you_see": "head lowered, hooves scrape",
+     "it_does": "charges 20 blocks down the hall",
+     "counter": "step out of the line",
+     "cooldown_s": 9,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Blue Breath",
+     "phases": "2",
+     "tell_ticks": 20,
+     "you_see": "blue light in the throat",
+     "it_does": "a cone of blue fire, 1.1 H, burns 3 s",
+     "counter": "get behind it",
+     "cooldown_s": 12,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Tail Snap",
+     "phases": "2",
+     "tell_ticks": 8,
+     "you_see": "the snake tail rises",
+     "it_does": "fast bite behind it, poison 4 s",
+     "counter": "do not stand behind for long",
+     "cooldown_s": 6,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Ground Stab",
+     "phases": "1-2",
+     "tell_ticks": 18,
+     "you_see": "sword turned down",
+     "it_does": "stabs, rocks burst out in a ring",
+     "counter": "move out of the ring",
+     "cooldown_s": 10,
+     "tags": [
+      "GUARD_BREAK"
+     ]
+    },
+    {
+     "name": "Skyward Swipe",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "it looks up",
+     "it_does": "upward cut that hits players 4 blocks up",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laxus",
+   "name": "Laxus Dreyar, Lightning Dragon Slayer",
+   "series": "Fairy Tail",
+   "kind": "floor",
+   "where": "Holy 60",
+   "why": "Trial",
+   "line": "Fairy Tail's strongest? Prove it.",
+   "src": [
+    "https://fairytail.fandom.com/wiki/Laxus_Dreyar"
+   ],
+   "look": "Tall, blond spiky hair, a lightning-shaped scar over one eye, a fur-trimmed coat worn on the shoulders (a cape layer), headphones; lightning is glow mask and Fx.",
+   "arena": "A cathedral 31x41 with 8 lightning rods (non-moving); during Fairy Law the rods matter.",
+   "hp": 2.6,
+   "hit": 1.1,
+   "phases": [
+    [
+     "100-60 %",
+     "fists and bolts"
+    ],
+    [
+     "60-25 %",
+     "Lightning Body: he turns into lightning to move"
+    ],
+    [
+     "25-0 %",
+     "Fairy Law threat"
+    ]
+   ],
+   "ai": "Duellist: picks the player with the highest damage. Party: Lightning Fist chains. Runner: Halberd. Flyer: Sky Bolt.",
+   "drops": "Crucible; 15 % Thunder Headphones (cosmetic); title 'Thunder God's Equal'.",
+   "worst": "1 boss; rods are blocks of the arena, never placed or broken.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Lightning Fist",
+     "phases": "1-3",
+     "tell_ticks": 8,
+     "you_see": "sparks on his fist",
+     "it_does": "punch, 0.9 H, chains to one player within 4 blocks",
+     "counter": "spread out",
+     "cooldown_s": 3,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Breakdown Fist",
+     "phases": "1-3",
+     "tell_ticks": 14,
+     "you_see": "two fists crackle",
+     "it_does": "slam that stuns for 1 s",
+     "counter": "dodge back",
+     "cooldown_s": 8,
+     "tags": [
+      "GUARD_BREAK"
+     ]
+    },
+    {
+     "name": "Lightning Body",
+     "phases": "2-3",
+     "tell_ticks": 10,
+     "you_see": "he flickers",
+     "it_does": "he blinks to a lightning rod near a player",
+     "counter": "watch the rods",
+     "cooldown_s": 6,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Roar",
+     "phases": "1-3",
+     "tell_ticks": 18,
+     "you_see": "lightning gathers in his mouth",
+     "it_does": "lightning beam, 1.2 H",
+     "counter": "leave the line",
+     "cooldown_s": 10,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Heavenward Halberd",
+     "phases": "2-3",
+     "tell_ticks": 16,
+     "you_see": "a spear of lightning forms",
+     "it_does": "thrown spear at the farthest player",
+     "counter": "cover",
+     "cooldown_s": 9,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Rod Storm",
+     "phases": "2-3",
+     "tell_ticks": 20,
+     "you_see": "rods glow one by one",
+     "it_does": "bolts strike the rods in order, arcs between them",
+     "counter": "do not stand between two glowing rods",
+     "cooldown_s": 15,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Sky Bolt",
+     "phases": "1-3",
+     "tell_ticks": 10,
+     "you_see": "a cloud over a player",
+     "it_does": "bolt on anyone over 2 blocks up",
+     "counter": "stay low",
+     "cooldown_s": 5,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Fairy Law",
+     "phases": "3, once",
+     "tell_ticks": 60,
+     "you_see": "he raises his hands, the hall goes white, a 3 s count",
+     "it_does": "deals 60 % max health to anyone he sees as an enemy, unless they stand in the shadow of a rod",
+     "counter": "hide in a rod's shadow (marked)",
+     "cooldown_s": 99,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "ozen",
+   "name": "Ozen the Immovable",
+   "series": "Made in Abyss",
+   "kind": "floor",
+   "where": "Holy 70",
+   "why": "Trial",
+   "line": "So you want to go down? Show me you won't die on the way.",
+   "src": [
+    "https://madeinabyss.fandom.com/wiki/Ozen"
+   ],
+   "look": "Very tall (2.4 blocks), black long coat, short white hair, round glasses, a White Whistle on her chest; arms like iron. Blocky but tall frame.",
+   "arena": "The Seeker Camp: a cliff ledge 35x35 with a drop on one side (a fall = back to the ledge, 20 % damage).",
+   "hp": 3.0,
+   "hit": 1.3,
+   "phases": [
+    [
+     "100-50 %",
+     "testing: she only uses grabs and throws"
+    ],
+    [
+     "50-0 %",
+     "serious: Thousand-Man Pinion strength, she punches through walls (effect)"
+    ]
+   ],
+   "ai": "Slow, deliberate, does not chase; she waits and punishes. Party: Whistle Call. Runner: Pinion Punch. Flyer: Rope Snare.",
+   "drops": "Crucible; 10 % White Whistle (cosmetic, 'you may descend'); title 'Not Yet Dead'.",
+   "worst": "1 boss + 2 helpers.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Iron Grip",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "one hand reaches out, fingers spread",
+     "it_does": "grabs and throws you 8 blocks",
+     "counter": "roll through her hand",
+     "cooldown_s": 6,
+     "tags": [
+      "GUARD_BREAK"
+     ]
+    },
+    {
+     "name": "Immovable Stance",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "she plants her feet, dust rises",
+     "it_does": "4 s: no knockback, hits on her do 50 %",
+     "counter": "attack her back or wait",
+     "cooldown_s": 14,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Ledge Toss",
+     "phases": "1-2",
+     "tell_ticks": 16,
+     "you_see": "she looks at the cliff",
+     "it_does": "throws the target toward the drop",
+     "counter": "stand away from the edge",
+     "cooldown_s": 12,
+     "tags": []
+    },
+    {
+     "name": "Pinion Punch",
+     "phases": "2",
+     "tell_ticks": 14,
+     "you_see": "her arm swells, the ground cracks",
+     "it_does": "punch with a 6-block shock line, 1.4 H",
+     "counter": "side step",
+     "cooldown_s": 8,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Whistle Call",
+     "phases": "2",
+     "tell_ticks": 20,
+     "you_see": "she blows the whistle",
+     "it_does": "2 Seeker Camp apprentices (0.1 G) come",
+     "counter": "kill them",
+     "cooldown_s": 30,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Rope Snare",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "a rope flies up",
+     "it_does": "ropes pull a flying player to the ground, 0.8 H",
+     "counter": "stay low",
+     "cooldown_s": 7,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Test of Will",
+     "phases": "2, below 10 %",
+     "tell_ticks": 30,
+     "you_see": "she stops and stares",
+     "it_does": "if you keep attacking she smiles and yields; if you back off she lands a 1.5 H punch",
+     "counter": "keep pressing",
+     "cooldown_s": 99,
+     "tags": [
+      "PUNISH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heathcliff",
+   "name": "Heathcliff, the Paladin",
+   "series": "Sword Art Online",
+   "kind": "floor",
+   "where": "Holy 80",
+   "why": "Memory",
+   "line": "Show me whether your swords can reach the top.",
+   "src": [
+    "https://swordartonline.fandom.com/wiki/Heathcliff"
+   ],
+   "look": "Silver-grey hair, red and white knight armour of the Knights of the Blood, a big cross-shaped shield and a long sword that fits into it.",
+   "arena": "A round 'Floor 75 boss room' style hall, 31 across, clean white stone.",
+   "hp": 3.0,
+   "hit": 1.0,
+   "phases": [
+    [
+     "100-60 %",
+     "Holy Sword: perfect guard"
+    ],
+    [
+     "60-20 %",
+     "Shield attacks"
+    ],
+    [
+     "20-0 %",
+     "'Immortal Object' sign shows above him for 5 s; then the guard drops for good"
+    ]
+   ],
+   "ai": "The hardest guard in the set: punishes button mashing. Party: he faces the strongest hitter; others must flank. Runner: Paladin's Rush. Flyer: Upward Parry.",
+   "drops": "Crucible; 15 % Cross Shield (shield relic, Rare, no EP lift); title 'The Shield Fell'.",
+   "worst": "1 boss.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Holy Guard",
+     "phases": "1-3",
+     "tell_ticks": 8,
+     "you_see": "shield raised, a white line",
+     "it_does": "blocks all hits from the front for 3 s",
+     "counter": "flank him",
+     "cooldown_s": 9,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Shield Bash",
+     "phases": "1-3",
+     "tell_ticks": 10,
+     "you_see": "shield pulled in",
+     "it_does": "bash, stuns 1 s",
+     "counter": "step aside",
+     "cooldown_s": 6,
+     "tags": [
+      "GUARD_BREAK"
+     ]
+    },
+    {
+     "name": "Counter Thrust",
+     "phases": "1-3",
+     "tell_ticks": 8,
+     "you_see": "blade glows behind the shield",
+     "it_does": "after a blocked hit: instant thrust, 1.0 H",
+     "counter": "do not hit his shield twice in a row",
+     "cooldown_s": 4,
+     "tags": [
+      "PUNISH"
+     ]
+    },
+    {
+     "name": "Sword Skill: Vorpal Strike",
+     "phases": "2-3",
+     "tell_ticks": 14,
+     "you_see": "the blade glows red",
+     "it_does": "long thrust 8 blocks",
+     "counter": "side step",
+     "cooldown_s": 8,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Cross Sweep",
+     "phases": "2-3",
+     "tell_ticks": 12,
+     "you_see": "he turns sideways",
+     "it_does": "shield and sword sweep 360 degrees",
+     "counter": "jump back",
+     "cooldown_s": 9,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Paladin's Rush",
+     "phases": "2-3",
+     "tell_ticks": 16,
+     "you_see": "he lowers the shield like a ram",
+     "it_does": "charge at the farthest player",
+     "counter": "step aside",
+     "cooldown_s": 10,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Upward Parry",
+     "phases": "1-3",
+     "tell_ticks": 10,
+     "you_see": "shield tilted up",
+     "it_does": "knocks a player in the air back down, 0.8 H",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jellal",
+   "name": "Jellal Fernandes, Heavenly Body Mage",
+   "series": "Fairy Tail",
+   "kind": "floor",
+   "where": "Holy 90",
+   "why": "Echo",
+   "line": "The stars will judge you.",
+   "src": [
+    "https://fairytail.fandom.com/wiki/Jellal_Fernandes"
+   ],
+   "look": "Blue hair, a red tattoo over his right eye, a dark cloak with a hood (cape layer); star magic is gold-white Fx.",
+   "arena": "An open star dome 37 across; the sky shows constellations.",
+   "hp": 3.2,
+   "hit": 1.1,
+   "phases": [
+    [
+     "100-60 %",
+     "Meteor speed"
+    ],
+    [
+     "60-25 %",
+     "Heavenly Body magic"
+    ],
+    [
+     "25-0 %",
+     "Grand Chariot and Sema"
+    ]
+   ],
+   "ai": "Fast, mobile caster. Party: Altairis. Runner: Heavenly Arrows. Flyer: Star Step.",
+   "drops": "Crucible; 15 % Star Tattoo (cosmetic face layer); title 'Under the Stars'.",
+   "worst": "1 boss; beams are server lines.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Meteor",
+     "phases": "1-3",
+     "tell_ticks": 8,
+     "you_see": "gold light wraps him",
+     "it_does": "he flies to a player and strikes, 0.9 H",
+     "counter": "side step",
+     "cooldown_s": 5,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Heavenly Arrows",
+     "phases": "1-3",
+     "tell_ticks": 12,
+     "you_see": "gold arrows form behind him",
+     "it_does": "8 arrows at the farthest player",
+     "counter": "cover",
+     "cooldown_s": 8,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Altairis",
+     "phases": "2-3",
+     "tell_ticks": 20,
+     "you_see": "a black sphere grows between his hands",
+     "it_does": "a black orb that pulls players in, then bursts, 1.2 H",
+     "counter": "run out of the pull",
+     "cooldown_s": 14,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Grand Chariot",
+     "phases": "3",
+     "tell_ticks": 26,
+     "you_see": "7 star circles light over the hall",
+     "it_does": "7 beams fall on the circles in order",
+     "counter": "stand off the lit circles",
+     "cooldown_s": 16,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Sema",
+     "phases": "3, once",
+     "tell_ticks": 50,
+     "you_see": "a huge meteor in the sky, his name shows",
+     "it_does": "a meteor hits the whole hall: 70 % max health except inside the safe ring that forms (marked)",
+     "counter": "stand in the ring",
+     "cooldown_s": 99,
+     "tags": []
+    },
+    {
+     "name": "Star Step",
+     "phases": "1-3",
+     "tell_ticks": 10,
+     "you_see": "he blinks",
+     "it_does": "teleports behind a player who flies",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Seven Star Sword",
+     "phases": "2-3",
+     "tell_ticks": 14,
+     "you_see": "a sword of light",
+     "it_does": "3-hit sword string",
+     "counter": "block",
+     "cooldown_s": 7,
+     "tags": [
+      "GUARD_BREAK"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jinwoo",
+   "name": "Sung Jinwoo, the Shadow Monarch",
+   "series": "Solo Leveling",
+   "kind": "floor",
+   "where": "Holy 100",
+   "why": "Echo",
+   "line": "Arise.",
+   "src": [
+    "https://solo-leveling.fandom.com/wiki/Sung_Jinwoo"
+   ],
+   "look": "Black hair, a long black coat, purple glowing eyes, two daggers (Kamish's Wrath); shadow soldiers are dark purple silhouettes.",
+   "arena": "A dark round hall 41 across, purple mist on the floor (Fx), 4 shadow pools.",
+   "hp": 3.5,
+   "hit": 1.2,
+   "phases": [
+    [
+     "100-70 %",
+     "daggers alone"
+    ],
+    [
+     "70-35 %",
+     "Arise: shadow soldiers"
+    ],
+    [
+     "35-0 %",
+     "Monarch's Domain: his shadows hit harder; Ruler's Authority"
+    ]
+   ],
+   "ai": "Assassin: picks the lowest health player. Party: Arise and Domain. Runner: Dagger Throw. Flyer: Ruler's Authority.",
+   "drops": "Crucible; 10 % Shadow Monarch's Coat (cosmetic); 2 Shadow Cores; title 'Arise'.",
+   "worst": "1 boss + at most 3 shadows.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Dagger Rush",
+     "phases": "1-3",
+     "tell_ticks": 8,
+     "you_see": "daggers flash",
+     "it_does": "4 fast cuts, 0.5 H each",
+     "counter": "block, then punish",
+     "cooldown_s": 3,
+     "tags": []
+    },
+    {
+     "name": "Shadow Step",
+     "phases": "1-3",
+     "tell_ticks": 10,
+     "you_see": "he sinks into his shadow",
+     "it_does": "appears behind the target",
+     "counter": "turn and guard",
+     "cooldown_s": 7,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Arise",
+     "phases": "2-3",
+     "tell_ticks": 24,
+     "you_see": "purple light from the shadow pools",
+     "it_does": "3 shadow knights (0.1 G) rise",
+     "counter": "kill them; they come back only from the pools",
+     "cooldown_s": 30,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Ruler's Authority",
+     "phases": "2-3",
+     "tell_ticks": 16,
+     "you_see": "his hand reaches out, an invisible grip",
+     "it_does": "lifts and slams a player, 1.1 H",
+     "counter": "break line of sight",
+     "cooldown_s": 12,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Dagger Throw",
+     "phases": "1-3",
+     "tell_ticks": 12,
+     "you_see": "he flips a dagger",
+     "it_does": "throws at the farthest player, then pulls it back",
+     "counter": "cover",
+     "cooldown_s": 8,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Monarch's Domain",
+     "phases": "3",
+     "tell_ticks": 20,
+     "you_see": "purple mist covers the floor",
+     "it_does": "his shadows deal +30 % for 15 s",
+     "counter": "stand on the 4 bright tiles (marked) to weaken it",
+     "cooldown_s": 30,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Stealth",
+     "phases": "1-3",
+     "tell_ticks": 10,
+     "you_see": "he fades",
+     "it_does": "invisible 2 s, next hit 1.4 H",
+     "counter": "listen for steps, keep moving",
+     "cooldown_s": 14,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goblin_champion",
+   "name": "The Goblin Champion",
+   "series": "Goblin Slayer",
+   "kind": "floor",
+   "where": "Abyssal 10",
+   "why": "Memory",
+   "line": "(a goblin war cry)",
+   "src": [
+    "https://goblin-slayer.fandom.com/wiki/Goblin_Champion"
+   ],
+   "look": "A goblin 3 blocks tall, scarred green skin, a crude crown, a huge iron club; goblins around it are small (0.6 scale).",
+   "arena": "A goblin cave 31x31 with rubble heaps and 3 tunnels for the goblins.",
+   "hp": 1.6,
+   "hit": 1.0,
+   "phases": [
+    [
+     "100-50 %",
+     "club and goblin swarm"
+    ],
+    [
+     "50-0 %",
+     "it tears off its armour, faster"
+    ]
+   ],
+   "ai": "Brute with a mob: stays in the middle and lets goblins flank. Party: Swarm Call. Runner: Rock Throw. Flyer: Leap Crush.",
+   "drops": "Crucible; 20 % Goblin Crown (cosmetic); title 'Goblin Slayer'.",
+   "worst": "1 boss + at most 10 goblins alive, 25 per fight.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Club Smash",
+     "phases": "1-2",
+     "tell_ticks": 14,
+     "you_see": "club lifted high",
+     "it_does": "smash, 1.2 H, 3-block crater",
+     "counter": "side step",
+     "cooldown_s": 5,
+     "tags": [
+      "GUARD_BREAK"
+     ]
+    },
+    {
+     "name": "Swarm Call",
+     "phases": "1-2",
+     "tell_ticks": 20,
+     "you_see": "it beats its chest",
+     "it_does": "5 goblins (0.03 G) run from the tunnels",
+     "counter": "kill them",
+     "cooldown_s": 25,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Shove",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "it leans in",
+     "it_does": "shove, 3 blocks",
+     "counter": "roll",
+     "cooldown_s": 5,
+     "tags": []
+    },
+    {
+     "name": "Rock Throw",
+     "phases": "1-2",
+     "tell_ticks": 14,
+     "you_see": "it picks up a rock",
+     "it_does": "throws at the farthest player",
+     "counter": "cover",
+     "cooldown_s": 8,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Goblin Shield",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "it grabs a goblin",
+     "it_does": "holds a goblin as a shield for 3 s",
+     "counter": "hit from the side",
+     "cooldown_s": 14,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Leap Crush",
+     "phases": "2",
+     "tell_ticks": 16,
+     "you_see": "it crouches",
+     "it_does": "jumps onto a player, 1.1 H",
+     "counter": "move out of the shadow",
+     "cooldown_s": 9,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gozul_mezul",
+   "name": "Gozul and Mezul, the Twin Guardians",
+   "series": "Tensura",
+   "kind": "floor",
+   "where": "Abyssal 20",
+   "why": "Echo",
+   "line": "Gozul: 'This floor is mine!' Mezul: 'Ours, fool.'",
+   "src": [
+    "https://breezewiki.discard.no/tensura/wiki/Dungeon"
+   ],
+   "look": "Gozul: a bull-headed giant with a great axe. Mezul: a horse-headed giant with a halberd. Both 3 blocks tall, red and blue armour.",
+   "arena": "A 39x31 arena with two halves; each brother guards one.",
+   "hp": 1.1,
+   "hit": 0.9,
+   "phases": [
+    [
+     "both alive",
+     "they take turns"
+    ],
+    [
+     "one falls",
+     "the other enrages; the fallen one rises again after 20 s unless both die within 20 s"
+    ]
+   ],
+   "ai": "Twin-linked (the research doc's affix): both must die within 20 s. Party: split them. Runner: Twin Charge. Flyer: Halberd Throw.",
+   "drops": "Crucible; title 'Both at Once'.",
+   "worst": "2 bosses.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Bull Cleave (Gozul)",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "axe behind his back",
+     "it_does": "big cleave, 1.1 H",
+     "counter": "side step",
+     "cooldown_s": 5,
+     "tags": []
+    },
+    {
+     "name": "Halberd Sweep (Mezul)",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "halberd held level",
+     "it_does": "long sweep, 1.0 H, reach 6",
+     "counter": "jump",
+     "cooldown_s": 6,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Twin Charge",
+     "phases": "1-2",
+     "tell_ticks": 18,
+     "you_see": "both lower their heads",
+     "it_does": "they charge in a cross; the crossing point is marked",
+     "counter": "leave the cross lines",
+     "cooldown_s": 14,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Brother's Shield",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "one steps in front of the other",
+     "it_does": "the front one blocks for 3 s",
+     "counter": "hit the back one from the side",
+     "cooldown_s": 12,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Horn Toss (Gozul)",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "head lowered",
+     "it_does": "tosses a player up, then Mezul spears in the air",
+     "counter": "roll before the toss",
+     "cooldown_s": 9,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Halberd Throw (Mezul)",
+     "phases": "1-2",
+     "tell_ticks": 14,
+     "you_see": "he looks up",
+     "it_does": "throws the halberd at a flying player",
+     "counter": "stay low",
+     "cooldown_s": 8,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goblin_ogre",
+   "name": "The Ogre General",
+   "series": "Goblin Slayer",
+   "kind": "floor",
+   "where": "Abyssal 30",
+   "why": "Memory",
+   "line": "Do you not know who I am?!",
+   "src": [
+    "https://goblin-slayer.fandom.com/wiki/Ogre"
+   ],
+   "look": "A blue-skinned ogre 3.5 blocks tall, a horned helmet, a huge war hammer; casts fire balls.",
+   "arena": "A ruined fort 33x33 with stone walls (cover) and goblin archers on a ledge.",
+   "hp": 2.0,
+   "hit": 1.1,
+   "phases": [
+    [
+     "100-50 %",
+     "hammer and fire"
+    ],
+    [
+     "50-0 %",
+     "it regenerates unless hit by fire or a holy hit every 10 s (the canon weakness, kept gentle)"
+    ]
+   ],
+   "ai": "Proud: always targets whoever hit it last. Party: archers. Runner: Fire Ball. Flyer: Hurl. Note: 'bosses never heal' (03_COMBAT_AI) is broken here on purpose; Regrow is its weakness puzzle, and fire stops it.",
+   "drops": "Crucible; title 'Who Are You Again?'.",
+   "worst": "1 boss + 4 archers.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Hammer Fall",
+     "phases": "1-2",
+     "tell_ticks": 14,
+     "you_see": "hammer high",
+     "it_does": "slam, 1.3 H",
+     "counter": "side step",
+     "cooldown_s": 6,
+     "tags": [
+      "GUARD_BREAK"
+     ]
+    },
+    {
+     "name": "Fire Ball",
+     "phases": "1-2",
+     "tell_ticks": 18,
+     "you_see": "fire grows in its palm",
+     "it_does": "a fire ball, 4-block blast",
+     "counter": "cover",
+     "cooldown_s": 9,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Boast",
+     "phases": "1-2",
+     "tell_ticks": 20,
+     "you_see": "it shouts its name",
+     "it_does": "archers on the ledge fire a volley",
+     "counter": "hide behind the walls",
+     "cooldown_s": 20,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Sweep",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "hammer to the side",
+     "it_does": "wide sweep, 1.0 H",
+     "counter": "jump back",
+     "cooldown_s": 7,
+     "tags": []
+    },
+    {
+     "name": "Regrow",
+     "phases": "2",
+     "tell_ticks": 8,
+     "you_see": "its wounds bubble",
+     "it_does": "heals 2 % a second until hit by fire/holy",
+     "counter": "use fire or a holy hit",
+     "cooldown_s": 10,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Hurl",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "it grabs a rock from the wall",
+     "it_does": "throws at a player in the air",
+     "counter": "stay low",
+     "cooldown_s": 7,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "apito",
+   "name": "Apito, Queen of the Wasps",
+   "series": "Tensura",
+   "kind": "floor",
+   "where": "Abyssal 40",
+   "why": "Echo",
+   "line": "My children will sting you to sleep.",
+   "src": [
+    "https://breezewiki.discard.no/tensura/wiki/Dungeon"
+   ],
+   "look": "A slim insect woman with wasp wings (a 4-frame wing animation), yellow and black armour plates, a stinger lance; army wasps are 0.5-scale.",
+   "arena": "A hive 35x35 with honeycomb walls and 4 hive holes.",
+   "hp": 2.2,
+   "hit": 1.0,
+   "phases": [
+    [
+     "100-60 %",
+     "lance"
+    ],
+    [
+     "60-25 %",
+     "flies; wasps"
+    ],
+    [
+     "25-0 %",
+     "Queen's Poison: a stacking poison"
+    ]
+   ],
+   "ai": "Hit and run, flies in and out. Party: Army Wasps. Runner: Dive Sting. Flyer: Air Duel.",
+   "drops": "Crucible; 15 % Queen's Stinger (lance part); title 'Hive Breaker'.",
+   "worst": "1 boss + at most 6 wasps alive, 24 per fight.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Sting Lance",
+     "phases": "1-3",
+     "tell_ticks": 10,
+     "you_see": "lance drawn back, it glows green",
+     "it_does": "thrust, poison 4 s",
+     "counter": "block",
+     "cooldown_s": 4,
+     "tags": [
+      "PUNISH"
+     ]
+    },
+    {
+     "name": "Wing Dash",
+     "phases": "2-3",
+     "tell_ticks": 12,
+     "you_see": "wings blur",
+     "it_does": "flies through the target, 0.9 H",
+     "counter": "side step",
+     "cooldown_s": 7,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Army Wasps",
+     "phases": "2-3",
+     "tell_ticks": 20,
+     "you_see": "the hive holes buzz",
+     "it_does": "6 wasps (0.02 G) swarm a player",
+     "counter": "area attacks",
+     "cooldown_s": 25,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Honey Trap",
+     "phases": "1-3",
+     "tell_ticks": 14,
+     "you_see": "she spits amber",
+     "it_does": "sticky floor, slow 60 % for 4 s",
+     "counter": "jump over",
+     "cooldown_s": 10,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Dive Sting",
+     "phases": "2-3",
+     "tell_ticks": 16,
+     "you_see": "she flies high, her shadow marks a player",
+     "it_does": "dives, 1.2 H",
+     "counter": "move out of the shadow",
+     "cooldown_s": 9,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Air Duel",
+     "phases": "2-3",
+     "tell_ticks": 8,
+     "you_see": "she turns to a flyer",
+     "it_does": "fast hits on a player in the air",
+     "counter": "come down",
+     "cooldown_s": 5,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Queen's Poison",
+     "phases": "3",
+     "tell_ticks": 18,
+     "you_see": "green mist",
+     "it_does": "poison stacks on every hit for 10 s",
+     "counter": "drink milk / a cure skill, or keep away",
+     "cooldown_s": 20,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "shalltear",
+   "name": "Shalltear Bloodfallen",
+   "series": "Overlord",
+   "kind": "floor",
+   "where": "Abyssal 50",
+   "why": "Echo (the dungeon copied a floor guardian of a great tomb)",
+   "line": "How unpleasant. You may die now.",
+   "src": [
+    "https://overlordmaruyama.fandom.com/wiki/Shalltear_Bloodfallen"
+   ],
+   "look": "A small pale vampire girl with silver hair, a black ball gown, a huge lance (Spuit Lance); her true form (phase 3) has a lamprey mouth hidden by a mask texture.",
+   "arena": "A crypt ballroom 35x35, coffins on the sides.",
+   "hp": 2.6,
+   "hit": 1.1,
+   "phases": [
+    [
+     "100-60 %",
+     "lance and grace"
+    ],
+    [
+     "60-30 %",
+     "Blood Frenzy"
+    ],
+    [
+     "30-0 %",
+     "Einherjar: a copy of herself fights too"
+    ]
+   ],
+   "ai": "She toys with the strongest player first. Party: Einherjar. Runner: Bat Swarm. Flyer: Wing Stab. Spuit Lance's heal is a small leech, not a heal spell.",
+   "drops": "Crucible; Shalltear's relic from Wave 37 if the mod has one (check `Wave37.java`); title 'True Vampire'.",
+   "worst": "1 boss + 1 copy; bats are Fx.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Spuit Lance",
+     "phases": "1-3",
+     "tell_ticks": 10,
+     "you_see": "the lance pulls back",
+     "it_does": "thrust; she heals 2 % of the damage",
+     "counter": "block",
+     "cooldown_s": 4,
+     "tags": []
+    },
+    {
+     "name": "Pierce Charge",
+     "phases": "1-3",
+     "tell_ticks": 14,
+     "you_see": "she crouches, red trail",
+     "it_does": "charge 14 blocks",
+     "counter": "side step",
+     "cooldown_s": 8,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Vermilion Nova",
+     "phases": "2-3",
+     "tell_ticks": 18,
+     "you_see": "a red ring forms at a player's feet",
+     "it_does": "a pillar of red light, 1.2 H",
+     "counter": "leave the ring",
+     "cooldown_s": 10,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Bat Swarm",
+     "phases": "1-3",
+     "tell_ticks": 16,
+     "you_see": "she bursts into bats",
+     "it_does": "bats chase the farthest player",
+     "counter": "cover or kill bats",
+     "cooldown_s": 12,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Blood Frenzy",
+     "phases": "2",
+     "tell_ticks": 12,
+     "you_see": "her eyes turn red",
+     "it_does": "attacks get faster for 8 s",
+     "counter": "keep distance",
+     "cooldown_s": 20,
+     "tags": []
+    },
+    {
+     "name": "Einherjar",
+     "phases": "3",
+     "tell_ticks": 24,
+     "you_see": "a white copy steps out of her",
+     "it_does": "a copy (0.4 G) with her moves for 30 s",
+     "counter": "kill the copy or keep away from it",
+     "cooldown_s": 40,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Wing Stab",
+     "phases": "1-3",
+     "tell_ticks": 10,
+     "you_see": "she looks up",
+     "it_does": "jumps at a player in the air",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bondrewd",
+   "name": "Bondrewd the Novel",
+   "series": "Made in Abyss",
+   "kind": "floor",
+   "where": "Abyssal 60",
+   "why": "Echo",
+   "line": "Wonderful. Simply wonderful.",
+   "src": [
+    "https://madeinabyss.fandom.com/wiki/Bondrewd"
+   ],
+   "look": "A tall figure in a black armoured suit with a smooth helmet with one purple light line, a long coat, cartridge cases on the belt.",
+   "arena": "A lab 33x33 (Idofront style), glass tubes along the walls (non-moving models).",
+   "hp": 2.8,
+   "hit": 1.1,
+   "phases": [
+    [
+     "100-60 %",
+     "Sparacia (light beams)"
+    ],
+    [
+     "60-25 %",
+     "Gyabure (flying)"
+    ],
+    [
+     "25-0 %",
+     "he 'returns' once: at 1 health he drops a body and comes back at 20 %"
+    ]
+   ],
+   "ai": "Calm, keeps distance, studies you (the Souls brain learns faster for him: profile LEGEND). Party: Prushka Hum. Runner: Sparacia. Flyer: Air Lance.",
+   "drops": "Crucible; 15 % Cartridge Necklace (cosmetic only); title 'Dawn Breaker'.",
+   "worst": "1 boss; the second body replaces the first.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Sparacia",
+     "phases": "1-3",
+     "tell_ticks": 14,
+     "you_see": "purple lines glow on his arms",
+     "it_does": "beams from both arms, 1.0 H",
+     "counter": "side step",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Mono Sparacia",
+     "phases": "1-3",
+     "tell_ticks": 20,
+     "you_see": "one arm raised, a long charge sound",
+     "it_does": "one long beam that follows slowly",
+     "counter": "outrun its turn",
+     "cooldown_s": 12,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Gyabure",
+     "phases": "2-3",
+     "tell_ticks": 12,
+     "you_see": "his back plates open",
+     "it_does": "he flies and dives",
+     "counter": "move out of the marked line",
+     "cooldown_s": 9,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Prushka Hum",
+     "phases": "1-3",
+     "tell_ticks": 18,
+     "you_see": "a soft hum",
+     "it_does": "a sound ring stuns players near him for 1 s",
+     "counter": "keep 5 blocks away",
+     "cooldown_s": 14,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Umbra Hands",
+     "phases": "2-3",
+     "tell_ticks": 16,
+     "you_see": "dark hands reach from the floor",
+     "it_does": "grab a player for 2 s",
+     "counter": "keep moving",
+     "cooldown_s": 12,
+     "tags": []
+    },
+    {
+     "name": "Air Lance",
+     "phases": "2-3",
+     "tell_ticks": 10,
+     "you_see": "he turns his helmet up",
+     "it_does": "a beam at a player in the air",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Second Body",
+     "phases": "3, once",
+     "tell_ticks": 30,
+     "you_see": "his body falls, a new one steps out of a tube",
+     "it_does": "comes back at 20 % health",
+     "counter": "be ready for the second round",
+     "cooldown_s": 99,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "zegion",
+   "name": "Zegion, the Labyrinth Guardian",
+   "series": "Tensura",
+   "kind": "floor",
+   "where": "Abyssal 70",
+   "why": "Echo",
+   "line": "Master's labyrinth will not fall.",
+   "src": [
+    "https://breezewiki.discard.no/tensura/wiki/WN:Zegion"
+   ],
+   "look": "A slim insect warrior in shining green-black armour, a calm face, no weapon (he fights with his hands); 2.2 blocks tall.",
+   "arena": "A bare white square 33x33, the 80th floor's 'nothing but a fight' room.",
+   "hp": 3.0,
+   "hit": 1.2,
+   "phases": [
+    [
+     "100-50 %",
+     "pure martial art"
+    ],
+    [
+     "50-0 %",
+     "Dimensional Prison: parts of the arena close"
+    ]
+   ],
+   "ai": "The best martial artist of the set; reads guard and rolls (profile LEGEND). Party: Insect Swarm. Runner: Dimension Step. Flyer: Sky Grab.",
+   "drops": "Crucible; title 'Through the Labyrinth'.",
+   "worst": "1 boss; the prison squares are a server-side zone (no blocks).",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Palm Strike",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "a short step",
+     "it_does": "palm hit, 1.0 H, pushes 4 blocks",
+     "counter": "block",
+     "cooldown_s": 3,
+     "tags": []
+    },
+    {
+     "name": "Counter Stance",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "he stands still, arms open",
+     "it_does": "any hit on him in 2 s is answered by a throw",
+     "counter": "do not hit; wait it out",
+     "cooldown_s": 10,
+     "tags": [
+      "PUNISH"
+     ]
+    },
+    {
+     "name": "Shatter Kick",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "a leg raised high",
+     "it_does": "axe kick, breaks guard",
+     "counter": "side step",
+     "cooldown_s": 7,
+     "tags": [
+      "GUARD_BREAK"
+     ]
+    },
+    {
+     "name": "Dimension Step",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "the air bends",
+     "it_does": "steps behind the farthest player",
+     "counter": "watch the bend",
+     "cooldown_s": 8,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Dimensional Prison",
+     "phases": "2",
+     "tell_ticks": 20,
+     "you_see": "lines cut the floor into squares",
+     "it_does": "4 squares close (blocked for 10 s); anyone inside takes 1.0 H",
+     "counter": "leave the lined squares",
+     "cooldown_s": 18,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Insect Swarm",
+     "phases": "2",
+     "tell_ticks": 18,
+     "you_see": "a buzz",
+     "it_does": "a swarm of small insects (Fx) blinds and slows players near him",
+     "counter": "back off",
+     "cooldown_s": 15,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Sky Grab",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "he looks up",
+     "it_does": "grabs a flying player and slams",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cocytus",
+   "name": "Cocytus, Lord of Frost",
+   "series": "Overlord",
+   "kind": "floor",
+   "where": "Abyssal 80",
+   "why": "Echo",
+   "line": "Warrior. Show me your strength.",
+   "src": [
+    "https://overlordmaruyama.fandom.com/wiki/Cocytus"
+   ],
+   "look": "A huge pale-blue insect warrior, 2.5 blocks, four arms each with a different weapon (sword, halberd, mace, katana), ice breath.",
+   "arena": "A frozen hall 35x35, ice pillars.",
+   "hp": 3.3,
+   "hit": 1.2,
+   "phases": [
+    [
+     "100-60 %",
+     "two arms"
+    ],
+    [
+     "60-25 %",
+     "four arms"
+    ],
+    [
+     "25-0 %",
+     "Frost Aura: the hall freezes"
+    ]
+   ],
+   "ai": "An honourable warrior: fights the strongest melee player face to face. Party: Four-Arm Flurry. Runner: Halberd Reach. Flyer: Ice Pillar.",
+   "drops": "Crucible; Cocytus's relic from Wave 37 if it exists; title 'A Worthy Warrior'.",
+   "worst": "1 boss.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Twin Cut",
+     "phases": "1-3",
+     "tell_ticks": 8,
+     "you_see": "two arms swing",
+     "it_does": "two cuts",
+     "counter": "block",
+     "cooldown_s": 3,
+     "tags": []
+    },
+    {
+     "name": "Halberd Reach",
+     "phases": "1-3",
+     "tell_ticks": 12,
+     "you_see": "halberd level",
+     "it_does": "long thrust 7 blocks",
+     "counter": "side step",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Four-Arm Flurry",
+     "phases": "2-3",
+     "tell_ticks": 14,
+     "you_see": "all four arms lift",
+     "it_does": "4 hits from 4 weapons, 0.5 H each",
+     "counter": "back off",
+     "cooldown_s": 9,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Mace Crush",
+     "phases": "2-3",
+     "tell_ticks": 16,
+     "you_see": "the mace rises",
+     "it_does": "crush, breaks guard",
+     "counter": "side step",
+     "cooldown_s": 9,
+     "tags": [
+      "GUARD_BREAK"
+     ]
+    },
+    {
+     "name": "Frost Breath",
+     "phases": "1-3",
+     "tell_ticks": 18,
+     "you_see": "white breath",
+     "it_does": "cone, slow 4 s",
+     "counter": "get behind",
+     "cooldown_s": 12,
+     "tags": []
+    },
+    {
+     "name": "Iai Katana",
+     "phases": "2-3",
+     "tell_ticks": 10,
+     "you_see": "katana hand on hilt",
+     "it_does": "fast draw at a player who rolls early",
+     "counter": "roll late",
+     "cooldown_s": 8,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Ice Pillar",
+     "phases": "1-3",
+     "tell_ticks": 10,
+     "you_see": "the ice under a flyer glows",
+     "it_does": "an ice spike at anyone 2+ blocks up",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Frost Aura",
+     "phases": "3",
+     "tell_ticks": 20,
+     "you_see": "ice spreads from him",
+     "it_does": "everyone within 10 blocks slowed 30 % for 15 s",
+     "counter": "fight from range",
+     "cooldown_s": 30,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "albedo",
+   "name": "Albedo, Overseer of the Guardians",
+   "series": "Overlord",
+   "kind": "floor",
+   "where": "Abyssal 90",
+   "why": "Echo",
+   "line": "Lower beings, you stand before the overseer.",
+   "src": [
+    "https://overlordmaruyama.fandom.com/wiki/Albedo"
+   ],
+   "look": "Long black hair, white horns, black feathered wings, a white dress over black full armour in phase 2, a halberd (Ginnungagap).",
+   "arena": "A throne approach 31x45 with red banners.",
+   "hp": 3.5,
+   "hit": 1.2,
+   "phases": [
+    [
+     "100-50 %",
+     "dress, halberd, grace"
+    ],
+    [
+     "50-0 %",
+     "Hermes Trismegistus armour: heavy, shield of absorption"
+    ]
+   ],
+   "ai": "A wall: the tank boss of the set. Party: Command and Sweep. Runner: Void Thrust. Flyer: Feather Rain.",
+   "drops": "Crucible; Albedo's relic from Wave 37 if it exists; title 'Overseen'.",
+   "worst": "1 boss + 2 knights.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Ginnungagap Sweep",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "halberd behind her",
+     "it_does": "huge sweep, 1.1 H",
+     "counter": "jump",
+     "cooldown_s": 6,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Wing Rush",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "black wings spread",
+     "it_does": "flies in, 1.0 H",
+     "counter": "side step",
+     "cooldown_s": 8,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Overseer's Command",
+     "phases": "1-2",
+     "tell_ticks": 20,
+     "you_see": "she points",
+     "it_does": "2 death knights (0.15 G) appear",
+     "counter": "kill them",
+     "cooldown_s": 30,
+     "tags": []
+    },
+    {
+     "name": "Absorb Shield",
+     "phases": "2",
+     "tell_ticks": 10,
+     "you_see": "armour glows black",
+     "it_does": "the next 3 hits heal her shield instead",
+     "counter": "wait 3 s",
+     "cooldown_s": 12,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Void Thrust",
+     "phases": "2",
+     "tell_ticks": 16,
+     "you_see": "halberd tip goes black",
+     "it_does": "piercing line 10 blocks",
+     "counter": "leave the line",
+     "cooldown_s": 9,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Guard Breaker",
+     "phases": "1-2",
+     "tell_ticks": 14,
+     "you_see": "she spins the halberd",
+     "it_does": "breaks shields",
+     "counter": "do not block",
+     "cooldown_s": 9,
+     "tags": [
+      "GUARD_BREAK"
+     ]
+    },
+    {
+     "name": "Feather Rain",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "she rises",
+     "it_does": "black feathers fall on flyers",
+     "counter": "stay low",
+     "cooldown_s": 7,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ainz",
+   "name": "Ainz Ooal Gown, the Sorcerer King",
+   "series": "Overlord",
+   "kind": "floor",
+   "where": "Abyssal 100",
+   "why": "Echo (the throne room of a tomb the dungeon dreamed)",
+   "line": "Welcome to the Great Tomb. Your stay will be brief.",
+   "src": [
+    "https://overlordmaruyama.fandom.com/wiki/Ainz_Ooal_Gown"
+   ],
+   "look": "A skeleton lich in a dark robe with gold trim, a red orb in his ribs, a staff with 7 snakes holding 7 gems; red eye lights.",
+   "arena": "A throne room 41x51 with 41 banners; a red carpet; the throne at the back.",
+   "hp": 4.0,
+   "hit": 1.3,
+   "phases": [
+    [
+     "100-70 %",
+     "tier-magic duel"
+    ],
+    [
+     "70-35 %",
+     "summons"
+    ],
+    [
+     "35-0 %",
+     "The Goal of All Life is Death: a 12-second clock"
+    ]
+   ],
+   "ai": "A careful caster who uses the right spell for the player (profile LEGEND). Party: Negative Burst, Lightning. Runner: Reality Slash. Flyer: his own Fly plus Lightning.",
+   "drops": "Crucible; Ainz's relic from Wave 37 if it exists; 2 Shadow Cores; title 'Supreme One'.",
+   "worst": "1 boss + 2 knights.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Grasp Heart",
+     "phases": "1-3",
+     "tell_ticks": 20,
+     "you_see": "his hand closes slowly, a heart icon over a player",
+     "it_does": "1.4 H to that player (hit cap applies)",
+     "counter": "break line of sight before the hand closes",
+     "cooldown_s": 14,
+     "tags": []
+    },
+    {
+     "name": "Reality Slash",
+     "phases": "1-3",
+     "tell_ticks": 14,
+     "you_see": "a line appears in the air",
+     "it_does": "a cut along the line, 1.2 H",
+     "counter": "leave the line",
+     "cooldown_s": 9,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Negative Burst",
+     "phases": "1-3",
+     "tell_ticks": 12,
+     "you_see": "black light at his feet",
+     "it_does": "pushes everyone away, 0.8 H",
+     "counter": "stay back",
+     "cooldown_s": 10,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Create Undead",
+     "phases": "2-3",
+     "tell_ticks": 20,
+     "you_see": "the floor cracks",
+     "it_does": "2 death knights (0.15 G)",
+     "counter": "kill them",
+     "cooldown_s": 30,
+     "tags": []
+    },
+    {
+     "name": "Fly",
+     "phases": "1-3",
+     "tell_ticks": 10,
+     "you_see": "he rises",
+     "it_does": "he hovers 4 blocks up for 6 s; only ranged/jump hits reach",
+     "counter": "use ranged or wait",
+     "cooldown_s": 18,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Triplet Maximize Lightning",
+     "phases": "2-3",
+     "tell_ticks": 16,
+     "you_see": "three lightning circles",
+     "it_does": "3 bolts on 3 players, one always on the highest player",
+     "counter": "move; stay low",
+     "cooldown_s": 10,
+     "tags": [
+      "ROLL_CATCH",
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Shooting Star (once)",
+     "phases": "3",
+     "tell_ticks": 30,
+     "you_see": "a star ring, his staff glows",
+     "it_does": "his next spell hits 3 times",
+     "counter": "interrupt with a heavy hit (poise)",
+     "cooldown_s": 99,
+     "tags": []
+    },
+    {
+     "name": "The Goal of All Life is Death",
+     "phases": "3, once",
+     "tell_ticks": 240,
+     "you_see": "a clock with 12 marks appears over him",
+     "it_does": "when it ends, everyone not inside a lit circle (4 circles appear) takes 90 % max health",
+     "counter": "stand in a lit circle; or kill him first",
+     "cooldown_s": 99,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "gajeel",
+   "name": "Gajeel Redfox, Iron Dragon Slayer",
+   "series": "Fairy Tail",
+   "kind": "mini",
+   "where": "puzzle door, 11-60",
+   "why": "Echo",
+   "line": "Gihi. You've got guts.",
+   "src": [
+    "https://fairytail.fandom.com/wiki/Gajeel_Redfox"
+   ],
+   "look": "Long black wild hair, iron studs on his face, a tunic, arm turns into an iron sword or club.",
+   "arena": "A smithy 21x21.",
+   "hp": 0.8,
+   "hit": 0.8,
+   "phases": [
+    [
+     "100-50 %",
+     "iron club"
+    ],
+    [
+     "50-0 %",
+     "Iron Dragon scales: 30 % less damage taken until hit by lightning or a heavy hit"
+    ]
+   ],
+   "ai": "A brawler. Party: Iron Sword. Runner: Iron Club. Flyer: Iron Pillar.",
+   "drops": "Fairy Tail family drop or chest; 35 % Djinn Seal only if he is the floor's hidden mini boss.",
+   "worst": "1 entity.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Iron Club",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "arm turns into a club",
+     "it_does": "long punch 6 blocks",
+     "counter": "side step",
+     "cooldown_s": 4,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Iron Sword",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "arm turns into a saw sword",
+     "it_does": "sweep",
+     "counter": "jump",
+     "cooldown_s": 6,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Iron Shadow",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "he melts into shadow",
+     "it_does": "appears behind",
+     "counter": "turn",
+     "cooldown_s": 8,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Karma Demon",
+     "phases": "2",
+     "tell_ticks": 18,
+     "you_see": "iron spears behind him",
+     "it_does": "spears rain on a zone",
+     "counter": "leave the zone",
+     "cooldown_s": 12,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Scale Up",
+     "phases": "2",
+     "tell_ticks": 8,
+     "you_see": "grey scales",
+     "it_does": "takes less damage",
+     "counter": "use lightning or heavy hits",
+     "cooldown_s": 15,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Iron Pillar",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "he looks up",
+     "it_does": "iron club at a flyer",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "juvia",
+   "name": "Juvia Lockser, Rain Woman",
+   "series": "Fairy Tail",
+   "kind": "mini",
+   "where": "puzzle door, 11-60",
+   "why": "Echo",
+   "line": "Drip, drip, drop.",
+   "src": [
+    "https://fairytail.fandom.com/wiki/Juvia_Lockser"
+   ],
+   "look": "Wavy blue hair, a long blue coat, a fur hat, a little umbrella; her body turns to water (a see-through layer).",
+   "arena": "A flooded chapel 21x21 (water is Fx on the floor, not real water).",
+   "hp": 0.7,
+   "hit": 0.7,
+   "phases": [
+    [
+     "100-50 %",
+     "Water Body: plain hits pass through her 30 % of the time"
+    ],
+    [
+     "50-0 %",
+     "Rain: the room rains; her moves are stronger"
+    ]
+   ],
+   "ai": "Keeps away and traps. Party: Water Nebula. Runner: Slicer. Flyer: Geyser.",
+   "drops": "Fairy Tail family drop or chest.",
+   "worst": "1 entity.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Water Slicer",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "a water blade arcs",
+     "it_does": "3 water blades",
+     "counter": "side step",
+     "cooldown_s": 5,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Water Lock",
+     "phases": "1-2",
+     "tell_ticks": 16,
+     "you_see": "a water sphere forms on a player",
+     "it_does": "traps them 3 s, they take damage over time",
+     "counter": "a friend hits the sphere, or wait",
+     "cooldown_s": 14,
+     "tags": []
+    },
+    {
+     "name": "Water Body",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "she ripples",
+     "it_does": "hits pass through 30 % for 4 s",
+     "counter": "use lightning or heat",
+     "cooldown_s": 12,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Water Nebula",
+     "phases": "2",
+     "tell_ticks": 18,
+     "you_see": "two water spouts",
+     "it_does": "two spirals cross the room",
+     "counter": "leave the crossing",
+     "cooldown_s": 12,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Raging Torrent",
+     "phases": "2",
+     "tell_ticks": 14,
+     "you_see": "a wave rises",
+     "it_does": "pushes everyone to a wall",
+     "counter": "jump",
+     "cooldown_s": 12,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Geyser",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "bubbles under a flyer",
+     "it_does": "a water spout knocks flyers down",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mirajane",
+   "name": "Mirajane Strauss, Satan Soul",
+   "series": "Fairy Tail",
+   "kind": "mini",
+   "where": "puzzle door, 31-100",
+   "why": "Echo",
+   "line": "Oh my. Let's play.",
+   "src": [
+    "https://fairytail.fandom.com/wiki/Mirajane_Strauss"
+   ],
+   "look": "Long white hair; Satan Soul form: dark wings, a tail, purple scales on arms and legs, a dark leotard. (The mod has `UltSatanCoreLayer` VFX: reuse it.)",
+   "arena": "A ruined cathedral 23x23.",
+   "hp": 0.9,
+   "hit": 0.9,
+   "phases": [
+    [
+     "100-50 %",
+     "smile and Satan Soul"
+    ],
+    [
+     "50-0 %",
+     "Sitri form: faster and fiery"
+    ]
+   ],
+   "ai": "A teasing caster who turns brutal under 50 %. Party: Evil Explosion. Runner: Demon Blast. Flyer: Sky Chase.",
+   "drops": "Fairy Tail family drop or chest; 35 % Djinn Seal if hidden.",
+   "worst": "1 entity.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Evil Explosion",
+     "phases": "1-2",
+     "tell_ticks": 16,
+     "you_see": "a dark ball in her hands",
+     "it_does": "a dark blast, 4 blocks",
+     "counter": "leave the circle",
+     "cooldown_s": 9,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Demon Blast",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "she aims a palm",
+     "it_does": "a beam at the farthest player",
+     "counter": "cover",
+     "cooldown_s": 8,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Soul Extinction",
+     "phases": "2",
+     "tell_ticks": 26,
+     "you_see": "a huge dark orb grows",
+     "it_does": "a huge orb, 1.3 H, 6-block blast",
+     "counter": "out of the ring or interrupt (poise)",
+     "cooldown_s": 18,
+     "tags": []
+    },
+    {
+     "name": "Wing Strike",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "wings snap",
+     "it_does": "flying slash",
+     "counter": "side step",
+     "cooldown_s": 6,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Tail Whip",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "the tail rises",
+     "it_does": "hits behind her",
+     "counter": "do not stand behind long",
+     "cooldown_s": 5,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Sky Chase",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "she looks up",
+     "it_does": "flies at a flyer",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tusk",
+   "name": "Tusk, the High Orc Shaman",
+   "series": "Solo Leveling",
+   "kind": "mini",
+   "where": "puzzle door, 21-80",
+   "why": "Echo",
+   "line": "(orc words) Burn.",
+   "src": [
+    "https://solo-leveling.fandom.com/wiki/Tusk"
+   ],
+   "look": "A huge green-grey orc with tusks, a bone staff, ritual paint; floating fire orbs.",
+   "arena": "An orc shrine 21x21 with 3 fire braziers.",
+   "hp": 0.8,
+   "hit": 0.8,
+   "phases": [
+    [
+     "100-50 %",
+     "fire and buffs"
+    ],
+    [
+     "50-0 %",
+     "Gravity: he can slow and press players down"
+    ]
+   ],
+   "ai": "A caster who hides behind orcs. Party: Orc Rally. Runner: Fire Orb. Flyer: Gravity Press.",
+   "drops": "Shadow Core 25 %; chest.",
+   "worst": "1 + 2 orcs.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Fire Orb",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "orbs circle him",
+     "it_does": "3 fire orbs at one player",
+     "counter": "cover",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Flame Ring",
+     "phases": "1-2",
+     "tell_ticks": 16,
+     "you_see": "fire runs around a player",
+     "it_does": "a ring of fire closes",
+     "counter": "jump out early",
+     "cooldown_s": 12,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Orc Rally",
+     "phases": "1-2",
+     "tell_ticks": 20,
+     "you_see": "he slams the staff",
+     "it_does": "2 orcs (0.08 G) come",
+     "counter": "kill them",
+     "cooldown_s": 25,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Gravity Press",
+     "phases": "2",
+     "tell_ticks": 14,
+     "you_see": "the air goes heavy, purple",
+     "it_does": "slows and presses a player 3 s",
+     "counter": "move out of the purple ring",
+     "cooldown_s": 12,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Staff Swing",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "staff back",
+     "it_does": "melee swing",
+     "counter": "block",
+     "cooldown_s": 4,
+     "tags": []
+    },
+    {
+     "name": "Brazier Burst",
+     "phases": "1-2",
+     "tell_ticks": 18,
+     "you_see": "a brazier flares",
+     "it_does": "fire bursts from all braziers",
+     "counter": "stay away from braziers",
+     "cooldown_s": 14,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "baruka",
+   "name": "Baruka, the Ice Elf Chief",
+   "series": "Solo Leveling",
+   "kind": "mini",
+   "where": "puzzle door, 21-80",
+   "why": "Echo",
+   "line": "You'll never leave this snow alive.",
+   "src": [
+    "https://solo-leveling.fandom.com/wiki/Baruka"
+   ],
+   "look": "A lean ice elf with pale blue skin, white fur armour, twin ice daggers.",
+   "arena": "A snow forest room 23x23 (white fog).",
+   "hp": 0.7,
+   "hit": 0.9,
+   "phases": [
+    [
+     "100-50 %",
+     "daggers"
+    ],
+    [
+     "50-0 %",
+     "Blizzard: fog, he hides"
+    ]
+   ],
+   "ai": "Assassin; picks the weakest. Party: Blizzard. Runner: Ice Spear. Flyer: Leap Slash.",
+   "drops": "Shadow Core 25 %; chest.",
+   "worst": "1 entity.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Dagger Flurry",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "daggers glint",
+     "it_does": "fast cuts",
+     "counter": "block",
+     "cooldown_s": 3,
+     "tags": []
+    },
+    {
+     "name": "Ice Spear",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "a spear of ice forms",
+     "it_does": "thrown spear",
+     "counter": "side step",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Vanish",
+     "phases": "2",
+     "tell_ticks": 10,
+     "you_see": "snow swirls",
+     "it_does": "invisible 3 s",
+     "counter": "watch footprints in the snow",
+     "cooldown_s": 12,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Frost Bite",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "a blue flash",
+     "it_does": "a cut that slows 3 s",
+     "counter": "keep moving",
+     "cooldown_s": 7,
+     "tags": [
+      "PUNISH"
+     ]
+    },
+    {
+     "name": "Blizzard",
+     "phases": "2",
+     "tell_ticks": 20,
+     "you_see": "the fog thickens",
+     "it_does": "fog for 10 s; only footprints show",
+     "counter": "stay together",
+     "cooldown_s": 25,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Leap Slash",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "he crouches",
+     "it_does": "jumps at a flyer",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beru",
+   "name": "Beru, the Ant King",
+   "series": "Solo Leveling",
+   "kind": "mini",
+   "where": "puzzle door, 51-150",
+   "why": "Echo",
+   "line": "(a shriek)",
+   "src": [
+    "https://solo-leveling.fandom.com/wiki/Beru"
+   ],
+   "look": "A black-purple ant humanoid with a long tail, sharp claws, wings that fold. (The mod uses Beru as a Beast Will core look: reuse that art direction, not the core item.)",
+   "arena": "An ant tunnel room 23x23 with 3 holes.",
+   "hp": 0.9,
+   "hit": 1.0,
+   "phases": [
+    [
+     "100-50 %",
+     "claws"
+    ],
+    [
+     "50-0 %",
+     "he eats a fallen ant to heal once, then is faster"
+    ]
+   ],
+   "ai": "Very fast and relentless. Party: Shriek. Runner: Acid Spray. Flyer: Wing Burst.",
+   "drops": "35 % Djinn Seal if hidden; chest. Never a Beast Will core (Beast Will keeps its own sources).",
+   "worst": "1 entity.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Claw Rend",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "claws spread",
+     "it_does": "fast slashes",
+     "counter": "block",
+     "cooldown_s": 3,
+     "tags": []
+    },
+    {
+     "name": "Lunge",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "he coils",
+     "it_does": "fast lunge 10 blocks",
+     "counter": "side step",
+     "cooldown_s": 6,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Shriek",
+     "phases": "1-2",
+     "tell_ticks": 16,
+     "you_see": "head thrown back",
+     "it_does": "stuns players within 5 blocks for 1 s",
+     "counter": "keep distance",
+     "cooldown_s": 14,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Acid Spray",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "jaws open, green",
+     "it_does": "acid cone; armour weakened 4 s",
+     "counter": "get behind",
+     "cooldown_s": 9,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Burrow",
+     "phases": "1-2",
+     "tell_ticks": 14,
+     "you_see": "he digs",
+     "it_does": "comes up under a player",
+     "counter": "move when the ground shakes",
+     "cooldown_s": 12,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Wing Burst",
+     "phases": "2",
+     "tell_ticks": 10,
+     "you_see": "wings open",
+     "it_does": "flies at a flyer",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "judar",
+   "name": "Judar, the Black Magi",
+   "series": "Magi",
+   "kind": "mini",
+   "where": "puzzle door, 31-150",
+   "why": "Trial (a Magi who hunts Djinn)",
+   "line": "You want a Djinn? Beat me first, idiot.",
+   "src": [
+    "https://magi.fandom.com/wiki/Judar"
+   ],
+   "look": "Long black braided hair, red eyes, a white top and baggy pants, a wand; black Rukh (black butterflies, Fx).",
+   "arena": "A desert ruin 23x23.",
+   "hp": 0.9,
+   "hit": 0.9,
+   "phases": [
+    [
+     "100-50 %",
+     "ice and gravity"
+    ],
+    [
+     "50-0 %",
+     "Black Rukh: his spells leave black pools"
+    ]
+   ],
+   "ai": "A bratty caster. Party: Black Rukh Swarm. Runner: Thalg al-Salos. Flyer: Gravity Press.",
+   "drops": "The canon pick for the hidden Djinn mini boss: 35 % Djinn Seal when hidden.",
+   "worst": "1 entity.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Thalg al-Salos",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "ice spears gather",
+     "it_does": "ice spears at a player",
+     "counter": "cover",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Gravity Press",
+     "phases": "1-2",
+     "tell_ticks": 14,
+     "you_see": "a purple ring",
+     "it_does": "slows and pulls down a player",
+     "counter": "leave the ring",
+     "cooldown_s": 10,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Borg",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "a shimmering ball around him",
+     "it_does": "his shield blocks the next 3 hits",
+     "counter": "break it with 3 fast hits",
+     "cooldown_s": 12,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Ice Hammer",
+     "phases": "1-2",
+     "tell_ticks": 18,
+     "you_see": "a huge ice block above",
+     "it_does": "drops on a zone",
+     "counter": "leave the shadow",
+     "cooldown_s": 12,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Black Rukh Swarm",
+     "phases": "2",
+     "tell_ticks": 16,
+     "you_see": "black butterflies",
+     "it_does": "swarm that drains magicules",
+     "counter": "keep away",
+     "cooldown_s": 14,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Flight Taunt",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "he floats up",
+     "it_does": "hovers 3 s and fires",
+     "counter": "ranged",
+     "cooldown_s": 10,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "adalman",
+   "name": "Adalman, the Lich Priest",
+   "series": "Tensura",
+   "kind": "mini",
+   "where": "puzzle door, 41-150",
+   "why": "Echo",
+   "line": "By the light of my faith, rest.",
+   "src": [
+    "https://breezewiki.discard.no/tensura/wiki/Dungeon"
+   ],
+   "look": "A skeleton priest in white and gold robes, a holy staff, a dragon zombie pet (stays in the background as a statue).",
+   "arena": "A bone chapel 23x23.",
+   "hp": 0.8,
+   "hit": 0.8,
+   "phases": [
+    [
+     "100-50 %",
+     "holy magic"
+    ],
+    [
+     "50-0 %",
+     "Holy Field: undead helpers"
+    ]
+   ],
+   "ai": "Support caster. Party: Raise Dead. Runner: Holy Lance. Flyer: Light Wing.",
+   "drops": "Chest; 35 % Djinn Seal if hidden.",
+   "worst": "1 + 3 skeletons.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Holy Lance",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "a lance of light forms",
+     "it_does": "light lance at a player",
+     "counter": "side step",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Disintegration",
+     "phases": "1-2",
+     "tell_ticks": 22,
+     "you_see": "a white circle at a player's feet",
+     "it_does": "a pillar of light, 1.2 H",
+     "counter": "leave the circle",
+     "cooldown_s": 14,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Raise Dead",
+     "phases": "1-2",
+     "tell_ticks": 18,
+     "you_see": "bones rattle",
+     "it_does": "3 skeletons (0.04 G)",
+     "counter": "kill them",
+     "cooldown_s": 25,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Holy Field",
+     "phases": "2",
+     "tell_ticks": 16,
+     "you_see": "gold light on the floor",
+     "it_does": "players in it are slowed, skeletons heal",
+     "counter": "leave the field",
+     "cooldown_s": 20,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Staff Strike",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "staff swung",
+     "it_does": "melee",
+     "counter": "block",
+     "cooldown_s": 4,
+     "tags": []
+    },
+    {
+     "name": "Light Wing",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "light gathers above",
+     "it_does": "light at a flyer",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goblin_paladin",
+   "name": "The Goblin Paladin",
+   "series": "Goblin Slayer",
+   "kind": "mini",
+   "where": "puzzle door, 11-60",
+   "why": "Memory",
+   "line": "(a goblin preaching)",
+   "src": [
+    "https://goblin-slayer.fandom.com/wiki/Goblin_Paladin"
+   ],
+   "look": "A goblin in stolen holy armour (too big), a crooked sword and a church shield.",
+   "arena": "A defiled chapel 21x21.",
+   "hp": 0.6,
+   "hit": 0.7,
+   "phases": [
+    [
+     "100-50 %",
+     "shield and sword"
+    ],
+    [
+     "50-0 %",
+     "it throws the shield and fights dirty"
+    ]
+   ],
+   "ai": "Cowardly: retreats behind goblins under 30 %. Party: Call the Flock. Runner: Shield Throw. Flyer: Jump Stab.",
+   "drops": "Chest.",
+   "worst": "1 + 4 goblins.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Shield Wall",
+     "phases": "1",
+     "tell_ticks": 8,
+     "you_see": "shield up",
+     "it_does": "blocks front 3 s",
+     "counter": "flank",
+     "cooldown_s": 8,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    },
+    {
+     "name": "Dirty Cut",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "a sneer",
+     "it_does": "cut, bleed 3 s",
+     "counter": "block",
+     "cooldown_s": 4,
+     "tags": []
+    },
+    {
+     "name": "Shield Throw",
+     "phases": "2",
+     "tell_ticks": 14,
+     "you_see": "it spins the shield",
+     "it_does": "throws it at the farthest player",
+     "counter": "cover",
+     "cooldown_s": 8,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Sand Throw",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "it grabs dirt",
+     "it_does": "blinds 2 s",
+     "counter": "turn away",
+     "cooldown_s": 12,
+     "tags": [
+      "PUNISH"
+     ]
+    },
+    {
+     "name": "Call the Flock",
+     "phases": "1-2",
+     "tell_ticks": 20,
+     "you_see": "it raises the sword",
+     "it_does": "4 goblins",
+     "counter": "kill them",
+     "cooldown_s": 25,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Jump Stab",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "it crouches",
+     "it_does": "jumps at a flyer",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skull_reaper",
+   "name": "The Skull Reaper",
+   "series": "Sword Art Online",
+   "kind": "mini",
+   "where": "puzzle door, 61-200",
+   "why": "Memory",
+   "line": "(bone rattling)",
+   "src": [
+    "https://swordartonline.fandom.com/wiki/The_Skull_Reaper"
+   ],
+   "look": "A huge bone centipede with a skull head and two scythe arms, 6 blocks long (segments).",
+   "arena": "A round bone room 25 across.",
+   "hp": 1.0,
+   "hit": 1.2,
+   "phases": [
+    [
+     "100-50 %",
+     "scythes"
+    ],
+    [
+     "50-0 %",
+     "it climbs the walls"
+    ]
+   ],
+   "ai": "A party check: the scythes are meant to be blocked by two people. Party: Double Reap. Runner: Coil. Flyer: Bone Spit.",
+   "drops": "Chest; 35 % Djinn Seal if hidden.",
+   "worst": "1 entity (segments are model parts, not entities).",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Scythe Reap",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "a scythe lifts",
+     "it_does": "a huge cut, 1.3 H",
+     "counter": "block with two players, or dodge",
+     "cooldown_s": 5,
+     "tags": [
+      "GUARD_BREAK"
+     ]
+    },
+    {
+     "name": "Double Reap",
+     "phases": "1-2",
+     "tell_ticks": 16,
+     "you_see": "both scythes lift",
+     "it_does": "cross cut",
+     "counter": "back off",
+     "cooldown_s": 8,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Coil",
+     "phases": "1-2",
+     "tell_ticks": 14,
+     "you_see": "its body curls",
+     "it_does": "its body sweeps the room's edge",
+     "counter": "stand in the middle",
+     "cooldown_s": 10,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Wall Crawl",
+     "phases": "2",
+     "tell_ticks": 12,
+     "you_see": "it climbs",
+     "it_does": "drops on a player",
+     "counter": "move out of the shadow",
+     "cooldown_s": 10,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Bone Spit",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "skull jaw opens",
+     "it_does": "bone shards at a flyer",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Tail Lash",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "the tail end lifts",
+     "it_does": "hits behind",
+     "counter": "do not stand at its tail",
+     "cooldown_s": 5,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "id": "mimic_sovereign",
+   "name": "The Mimic Sovereign",
+   "series": "Original (D&D-inspired)",
+   "kind": "mini",
+   "where": "puzzle door, any",
+   "why": "Trial",
+   "line": "(a chest laughs)",
+   "src": [
+    "https://forgottenrealms.fandom.com/wiki/Mimic"
+   ],
+   "look": "A big treasure chest 2 blocks wide with a long tongue and teeth; 5 smaller chests around it, some fake.",
+   "arena": "A treasure room 21x21 with 6 chests.",
+   "hp": 0.7,
+   "hit": 0.8,
+   "phases": [
+    [
+     "100-50 %",
+     "chests shuffle"
+    ],
+    [
+     "50-0 %",
+     "it opens and bites"
+    ]
+   ],
+   "ai": "A trick fight. Party: fake chests bite those who open them. Runner: Coin Spray. Flyer: Lid Snap.",
+   "drops": "A treasure chest (it was a chest after all).",
+   "worst": "1 + 5 chest props.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Shuffle",
+     "phases": "1",
+     "tell_ticks": 20,
+     "you_see": "the chests rattle and slide",
+     "it_does": "the chests swap places; the real one hides",
+     "counter": "watch which one has a scratch mark",
+     "cooldown_s": 15,
+     "tags": []
+    },
+    {
+     "name": "Tongue Grab",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "a tongue flicks",
+     "it_does": "pulls a player in",
+     "counter": "side step",
+     "cooldown_s": 8,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Bite",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "lid opens",
+     "it_does": "bite, 1.0 H",
+     "counter": "block",
+     "cooldown_s": 4,
+     "tags": [
+      "PUNISH"
+     ]
+    },
+    {
+     "name": "Coin Spray",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "it coughs gold",
+     "it_does": "coins fly at the farthest player",
+     "counter": "cover",
+     "cooldown_s": 8,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Glue",
+     "phases": "1-2",
+     "tell_ticks": 14,
+     "you_see": "it drools",
+     "it_does": "sticky floor",
+     "counter": "jump",
+     "cooldown_s": 10,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Lid Snap",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "it jumps",
+     "it_does": "snaps at a flyer",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kamish",
+   "name": "Kamish, the Dragon of Ruin",
+   "series": "Solo Leveling",
+   "kind": "hidden",
+   "where": "Hidden world 'The Dragon's Nest'",
+   "why": "Trial",
+   "line": "(a voice in your head) Kneel, insects.",
+   "src": [
+    "https://solo-leveling.fandom.com/wiki/Kamish"
+   ],
+   "look": "A dragon 12 blocks long with dark red scales, horns, glowing yellow eyes. Huge but low-poly-blocky.",
+   "arena": "A volcanic nest 61x61 in a pocket cell; 4 stone shelters.",
+   "rules": "Rule 1: 'Do not look at the dragon when it sleeps' (facing it while its eyes are closed = 40 % damage). Rule 2: 'Hide when it breathes' (outside a shelter during Dragon Fear = 95 %). Rule 3: 'Take nothing from the nest' (picking up gold before it dies = it wakes in rage).",
+   "hp": 4.0,
+   "hit": 1.4,
+   "phases": [
+    [
+     "100-60 %",
+     "it sleeps and wakes"
+    ],
+    [
+     "60-25 %",
+     "flies around the nest"
+    ],
+    [
+     "25-0 %",
+     "Dragon Fear every 30 s"
+    ]
+   ],
+   "ai": "A giant: big punish windows. Party: Tail Sweep. Runner: Breath. Flyer: Sky Catch.",
+   "drops": "Kamish's Wrath dagger relic (Legend, check if the mod has it), 35 % Djinn Seal, 5 Shadow Cores; title 'Dragon Slayer'.",
+   "worst": "1 entity in a pocket cell; built in slices like the pocket tombs.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Claw",
+     "phases": "1-3",
+     "tell_ticks": 12,
+     "you_see": "a claw raised",
+     "it_does": "1.3 H",
+     "counter": "side step",
+     "cooldown_s": 5,
+     "tags": []
+    },
+    {
+     "name": "Tail Sweep",
+     "phases": "1-3",
+     "tell_ticks": 14,
+     "you_see": "tail lifts",
+     "it_does": "sweeps the back half",
+     "counter": "jump",
+     "cooldown_s": 8,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Breath",
+     "phases": "1-3",
+     "tell_ticks": 24,
+     "you_see": "throat glows red",
+     "it_does": "a fire cone across the nest",
+     "counter": "get behind a shelter",
+     "cooldown_s": 14,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Wing Gust",
+     "phases": "2-3",
+     "tell_ticks": 16,
+     "you_see": "wings lift",
+     "it_does": "pushes everyone 8 blocks",
+     "counter": "hold behind a shelter",
+     "cooldown_s": 12,
+     "tags": []
+    },
+    {
+     "name": "Dragon Fear",
+     "phases": "3",
+     "tell_ticks": 40,
+     "you_see": "a roar, the screen shakes, a 3 s count",
+     "it_does": "95 % max health to anyone outside a shelter",
+     "counter": "hide (rule 2)",
+     "cooldown_s": 30,
+     "tags": []
+    },
+    {
+     "name": "Sky Catch",
+     "phases": "2-3",
+     "tell_ticks": 12,
+     "you_see": "it turns its head up",
+     "it_does": "bites a flyer",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Stomp",
+     "phases": "1-3",
+     "tell_ticks": 14,
+     "you_see": "a foot lifted",
+     "it_does": "stomp, a 6-block ring",
+     "counter": "move",
+     "cooldown_s": 9,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zeref",
+   "name": "Zeref, the Black Wizard",
+   "series": "Fairy Tail",
+   "kind": "hidden",
+   "where": "Hidden world 'The Island of the Cursed'",
+   "why": "Trial",
+   "line": "Please... do not value your life here.",
+   "src": [
+    "https://fairytail.fandom.com/wiki/Zeref_Dragneel"
+   ],
+   "look": "Black hair, a black and gold robe with a white sash, a calm sad face; black death waves (Fx).",
+   "arena": "A quiet island glade 51x51 in a pocket cell; dead trees.",
+   "rules": "The Ankhseram curse: the more you care for life, the more he kills. Rule 1: 'Do not heal near him' (healing within 12 blocks of him = a death wave at you). Rule 2: 'Do not stand together' (3+ players within 4 blocks = a death wave on all). Rule 3: 'Do not run' (sprinting = slowness 6 s).",
+   "hp": 3.5,
+   "hit": 1.2,
+   "phases": [
+    [
+     "100-50 %",
+     "the curse"
+    ],
+    [
+     "50-0 %",
+     "Black magic: he attacks back"
+    ]
+   ],
+   "ai": "He does not want to fight; he is the curse. Party: punished for clumping. Runner: Black Arrows. Flyer: Shadow Grip.",
+   "drops": "Book of Zeref page (a lore item), 35 % Djinn Seal; title 'Uncursed'.",
+   "worst": "1 entity in a pocket cell.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Death Wave",
+     "phases": "1-2",
+     "tell_ticks": 16,
+     "you_see": "a black ring grows round him",
+     "it_does": "a ring of death, 1.2 H",
+     "counter": "jump over or be far",
+     "cooldown_s": 10,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Curse Pulse",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "black lines on the ground to a player",
+     "it_does": "punishes a broken rule, 95 % max health",
+     "counter": "keep the rules",
+     "cooldown_s": 4,
+     "tags": []
+    },
+    {
+     "name": "Black Arrows",
+     "phases": "2",
+     "tell_ticks": 14,
+     "you_see": "black arrows form",
+     "it_does": "arrows at the farthest player",
+     "counter": "cover",
+     "cooldown_s": 8,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Time Arc",
+     "phases": "2",
+     "tell_ticks": 18,
+     "you_see": "a clock symbol",
+     "it_does": "slows a player 50 % for 4 s",
+     "counter": "keep moving",
+     "cooldown_s": 12,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Shadow Grip",
+     "phases": "2",
+     "tell_ticks": 12,
+     "you_see": "shadows reach up",
+     "it_does": "grabs a flyer",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Sorrow",
+     "phases": "1-2",
+     "tell_ticks": 20,
+     "you_see": "he stops and looks away",
+     "it_does": "he cannot be hurt for 3 s",
+     "counter": "use it to reposition",
+     "cooldown_s": 20,
+     "tags": [
+      "DEFENSIVE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bell_wraith",
+   "name": "The Bell-Wraith of Silence",
+   "series": "Original",
+   "kind": "hidden",
+   "where": "Hidden world 'The Silent Belfry'",
+   "why": "Trial",
+   "line": "(a bell, once)",
+   "src": [],
+   "look": "A tall veiled wraith in grey robes with a bronze bell for a head; 8 bells hang from the ceiling.",
+   "arena": "A tall belfry 31x31x40 in a pocket cell, spiral stairs.",
+   "rules": "Rule 1: 'Make no sound' (sprinting, hitting a bell, breaking a pot or attacking within 6 blocks of a hanging bell rings it; each ring = 30 % damage to all). Rule 2: 'Ring the last bell yourself' (the fight ends only when a player rings the top bell with the Wraith under 10 %).",
+   "hp": 3.0,
+   "hit": 1.1,
+   "phases": [
+    [
+     "100-50 %",
+     "hunts by sound"
+    ],
+    [
+     "50-0 %",
+     "bells start to swing by themselves; quiet zones shrink"
+    ]
+   ],
+   "ai": "Deaf to quiet players, deadly to loud ones. Party: Toll. Runner: Shriek. Flyer: Rope Lash.",
+   "drops": "Silent Bell (a Unique charm: muffles your footsteps), 35 % Djinn Seal; title 'Silence'.",
+   "worst": "1 entity; bells are blocks with a state, rung by the server.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Toll",
+     "phases": "1-2",
+     "tell_ticks": 16,
+     "you_see": "its head-bell swings",
+     "it_does": "a sound wave ring, 1.0 H",
+     "counter": "jump or be far",
+     "cooldown_s": 9,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Hunt by Sound",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "it turns to the last noise",
+     "it_does": "dashes to the noisiest player",
+     "counter": "stay quiet",
+     "cooldown_s": 6,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Veil Grab",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "its sleeves reach",
+     "it_does": "pulls a player in",
+     "counter": "side step",
+     "cooldown_s": 8,
+     "tags": []
+    },
+    {
+     "name": "Echo",
+     "phases": "1-2",
+     "tell_ticks": 14,
+     "you_see": "a bell echoes",
+     "it_does": "repeats the last ring's damage",
+     "counter": "do not ring twice",
+     "cooldown_s": 12,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Rope Lash",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "bell ropes snap",
+     "it_does": "ropes hit flyers",
+     "counter": "stay on the stairs",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Shriek of Bronze",
+     "phases": "2",
+     "tell_ticks": 18,
+     "you_see": "it rises, a high hum",
+     "it_does": "silence: no spells 3 s",
+     "counter": "melee it",
+     "cooldown_s": 15,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mirror_court",
+   "name": "The Mirror Court",
+   "series": "Original",
+   "kind": "hidden",
+   "where": "Hidden world 'The Hall of Reflections'",
+   "why": "Trial",
+   "line": "Which of you is real?",
+   "src": [],
+   "look": "A hall of tall mirrors; the boss is a mirror knight made of glass shards (the model reflects colours of the player, a tint).",
+   "arena": "A 41x41 hall of 12 mirrors in a pocket cell.",
+   "rules": "Rule 1: 'Never strike your own reflection' (hitting a mirror copy of yourself = that hit comes back at you). Rule 2: 'Break the mirror that does not move with you' (one mirror is wrong each phase; breaking it hurts the boss 25 %).",
+   "hp": 2.8,
+   "hit": 1.0,
+   "phases": [
+    [
+     "100-75 %",
+     "1 wrong mirror"
+    ],
+    [
+     "75-50 %",
+     "2"
+    ],
+    [
+     "50-25 %",
+     "3"
+    ],
+    [
+     "25-0 %",
+     "the knight fights alone"
+    ]
+   ],
+   "ai": "A thinking fight. Party: Reflection. Runner: Shatter Burst. Flyer: Glare.",
+   "drops": "Mirror Shard (Unique), 35 % Djinn Seal; title 'The Real One'.",
+   "worst": "1 boss + at most 4 copies in a pocket cell.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Shard Slash",
+     "phases": "1-4",
+     "tell_ticks": 10,
+     "you_see": "glass sword glints",
+     "it_does": "slash",
+     "counter": "block",
+     "cooldown_s": 4,
+     "tags": []
+    },
+    {
+     "name": "Reflection",
+     "phases": "1-3",
+     "tell_ticks": 16,
+     "you_see": "a mirror shimmers",
+     "it_does": "a copy of a player steps out and fights (0.1 G)",
+     "counter": "fight the copy, never yourself",
+     "cooldown_s": 20,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Mirror Step",
+     "phases": "1-4",
+     "tell_ticks": 10,
+     "you_see": "it walks into a mirror",
+     "it_does": "comes out of another one behind a player",
+     "counter": "watch the mirrors",
+     "cooldown_s": 8,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Shatter Burst",
+     "phases": "4",
+     "tell_ticks": 18,
+     "you_see": "cracks spread over it",
+     "it_does": "shards fly all around",
+     "counter": "back off",
+     "cooldown_s": 12,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Glare",
+     "phases": "1-4",
+     "tell_ticks": 12,
+     "you_see": "a mirror flashes",
+     "it_does": "a light beam at a flyer",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    },
+    {
+     "name": "Swap",
+     "phases": "1-3",
+     "tell_ticks": 14,
+     "you_see": "two players glow",
+     "it_does": "two players swap places",
+     "counter": "be ready",
+     "cooldown_s": 16,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beretta",
+   "name": "Beretta, the Labyrinth's Doll",
+   "series": "Tensura",
+   "kind": "overstay",
+   "where": "floors 101-200",
+   "why": "The dungeon itself (Ramiris's guardian doll)",
+   "line": "Lady Ramiris says you have stayed long enough.",
+   "src": [
+    "https://breezewiki.discard.no/tensura/wiki/Dungeon"
+   ],
+   "look": "A tall doll knight of black and silver metal, ball joints, a mask face with a slit; 2.5 blocks.",
+   "arena": "Any floor (it hunts).",
+   "hp": 3.0,
+   "hit": 1.3,
+   "phases": [
+    [
+     "100-50 %",
+     "puppet strikes"
+    ],
+    [
+     "50-0 %",
+     "it splits into 3 small dolls (each 0.4 G) for 20 s, then rejoins"
+    ]
+   ],
+   "ai": "Hunts the player who stayed longest. Escape: stairs or skip gate.",
+   "drops": "Doll Core (crafting); the floor's overstay timer stops for the party.",
+   "worst": "At most 6 alive server-wide (overstayMaxAlive); split = 3 for 20 s.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Doll Punch",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "joints click",
+     "it_does": "fast punches",
+     "counter": "block",
+     "cooldown_s": 3,
+     "tags": []
+    },
+    {
+     "name": "String Pull",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "silver strings shine",
+     "it_does": "pulls a far player to it",
+     "counter": "break line of sight",
+     "cooldown_s": 9,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Joint Spin",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "its torso turns",
+     "it_does": "a 360 spin",
+     "counter": "back off",
+     "cooldown_s": 8,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Wall Run",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "it jumps to a wall",
+     "it_does": "drops behind",
+     "counter": "turn",
+     "cooldown_s": 10,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Split",
+     "phases": "2",
+     "tell_ticks": 20,
+     "you_see": "its body cracks into 3",
+     "it_does": "3 dolls",
+     "counter": "kill one to weaken the others",
+     "cooldown_s": 30,
+     "tags": []
+    },
+    {
+     "name": "String Snare",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "strings rise",
+     "it_does": "pulls a flyer down",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crimson_splitjaw",
+   "name": "The Crimson Splitjaw",
+   "series": "Made in Abyss",
+   "kind": "overstay",
+   "where": "floors 201-400",
+   "why": "The dungeon itself (a predator of the deep)",
+   "line": "(a hiss)",
+   "src": [
+    "https://madeinabyss.fandom.com/wiki/Crimson_Splitjaw"
+   ],
+   "look": "A red long-necked predator with a split jaw, 4 legs, blades on its tail; low and fast.",
+   "arena": "Any floor.",
+   "hp": 3.0,
+   "hit": 1.3,
+   "phases": [
+    [
+     "100-50 %",
+     "stalks"
+    ],
+    [
+     "50-0 %",
+     "it hides and strikes"
+    ]
+   ],
+   "ai": "A predator: picks the slowest. Escape: stairs or skip gate.",
+   "drops": "Splitjaw Fang; the overstay timer stops.",
+   "worst": "At most 6 alive server-wide.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Split Bite",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "the jaw opens in four",
+     "it_does": "bite, bleed 4 s",
+     "counter": "block",
+     "cooldown_s": 4,
+     "tags": [
+      "PUNISH"
+     ]
+    },
+    {
+     "name": "Pounce",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "it crouches",
+     "it_does": "pounces 12 blocks",
+     "counter": "side step",
+     "cooldown_s": 7,
+     "tags": [
+      "GAP_CLOSE"
+     ]
+    },
+    {
+     "name": "Tail Blade",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "tail lifts",
+     "it_does": "sweep",
+     "counter": "jump",
+     "cooldown_s": 8,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Neck Lash",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "its neck pulls back",
+     "it_does": "long bite 6 blocks",
+     "counter": "back off further",
+     "cooldown_s": 5,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Ambush",
+     "phases": "2",
+     "tell_ticks": 16,
+     "you_see": "it vanishes into shadow",
+     "it_does": "next bite 1.5 H",
+     "counter": "stay in light",
+     "cooldown_s": 14,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Leap Snap",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "it looks up",
+     "it_does": "jumps at a flyer",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the_patient_eye",
+   "name": "The Patient Eye",
+   "series": "Original (beholder-inspired)",
+   "kind": "overstay",
+   "where": "floors 401-700",
+   "why": "The dungeon itself (it watches; then it acts)",
+   "line": "(silence, then a blink)",
+   "src": [
+    "https://forgottenrealms.fandom.com/wiki/Beholder"
+   ],
+   "look": "A floating eye 3 blocks wide with 6 small eye stalks, grey-purple; its stare is a cone Fx.",
+   "arena": "Any floor.",
+   "hp": 3.0,
+   "hit": 1.2,
+   "phases": [
+    [
+     "100-50 %",
+     "stares"
+    ],
+    [
+     "50-0 %",
+     "it closes its main eye: anti-magic cone"
+    ]
+   ],
+   "ai": "It hovers and keeps distance. Escape: stairs or skip gate.",
+   "drops": "Eye Lens; the overstay timer stops.",
+   "worst": "At most 6 alive server-wide.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Stare Beam",
+     "phases": "1-2",
+     "tell_ticks": 14,
+     "you_see": "a stalk turns to you",
+     "it_does": "beam, 1.0 H",
+     "counter": "leave the line",
+     "cooldown_s": 5,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Slow Ray",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "a blue stalk",
+     "it_does": "slow 4 s",
+     "counter": "cover",
+     "cooldown_s": 8,
+     "tags": [
+      "ROLL_CATCH"
+     ]
+    },
+    {
+     "name": "Anti-Magic Cone",
+     "phases": "2",
+     "tell_ticks": 16,
+     "you_see": "the big eye opens wide",
+     "it_does": "no spells in its cone for 4 s",
+     "counter": "get behind it",
+     "cooldown_s": 14,
+     "tags": []
+    },
+    {
+     "name": "Eye Slam",
+     "phases": "1-2",
+     "tell_ticks": 12,
+     "you_see": "it drops",
+     "it_does": "slams the ground",
+     "counter": "move",
+     "cooldown_s": 9,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Levitate Ray",
+     "phases": "1-2",
+     "tell_ticks": 10,
+     "you_see": "a green stalk",
+     "it_does": "lifts a player and drops them",
+     "counter": "break line of sight",
+     "cooldown_s": 10,
+     "tags": []
+    },
+    {
+     "name": "Up-Gaze",
+     "phases": "1-2",
+     "tell_ticks": 8,
+     "you_see": "a stalk turns up",
+     "it_does": "beam at a flyer",
+     "counter": "stay low",
+     "cooldown_s": 5,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the_second_party",
+   "name": "The Second Party",
+   "series": "Original",
+   "kind": "overstay",
+   "where": "floors 701-1000",
+   "why": "The dungeon itself (it copies those who stay too long)",
+   "line": "(your own voice) We could stay here forever.",
+   "src": [],
+   "look": "Dark copies of each party member, in their skin but black and see-through, with their held weapon's shape.",
+   "arena": "Any floor.",
+   "hp": 3.0,
+   "hit": 1.2,
+   "phases": [
+    [
+     "all",
+     "one copy per player (health split: 3.0 G total)"
+    ]
+   ],
+   "ai": "Each copy hunts its own player; kill yours, then help. Escape: stairs or skip gate.",
+   "drops": "Echo Shard; the overstay timer stops.",
+   "worst": "1 copy per player, at most 8 per party, at most 6 parties hunted at once = 48 copies.",
+   "sheet": "04_BOSSES_part2.md",
+   "moves": [
+    {
+     "name": "Your Strike",
+     "phases": "all",
+     "tell_ticks": 10,
+     "you_see": "the copy mirrors your stance",
+     "it_does": "a copy of the player's basic weapon hit",
+     "counter": "block",
+     "cooldown_s": 3,
+     "tags": []
+    },
+    {
+     "name": "Your Skill",
+     "phases": "all",
+     "tell_ticks": 16,
+     "you_see": "the copy glows your skill colour",
+     "it_does": "a weaker copy of the player's last used skill (shape only, fixed damage 1.0 H)",
+     "counter": "dodge it like your own",
+     "cooldown_s": 12,
+     "tags": [
+      "PUNISH"
+     ]
+    },
+    {
+     "name": "Shadow Swap",
+     "phases": "all",
+     "tell_ticks": 12,
+     "you_see": "two copies flicker",
+     "it_does": "two copies swap targets",
+     "counter": "watch",
+     "cooldown_s": 14,
+     "tags": []
+    },
+    {
+     "name": "Ring Up",
+     "phases": "all",
+     "tell_ticks": 14,
+     "you_see": "copies gather",
+     "it_does": "they surround the lowest-health player",
+     "counter": "regroup",
+     "cooldown_s": 18,
+     "tags": [
+      "PARTY"
+     ]
+    },
+    {
+     "name": "Chase",
+     "phases": "all",
+     "tell_ticks": 8,
+     "you_see": "the copy runs",
+     "it_does": "fast chase",
+     "counter": "head for the stairs",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_RUN"
+     ]
+    },
+    {
+     "name": "Pull Down",
+     "phases": "all",
+     "tell_ticks": 10,
+     "you_see": "the copy looks up",
+     "it_does": "pulls a flyer down",
+     "counter": "stay low",
+     "cooldown_s": 6,
+     "tags": [
+      "ANTI_FLY"
+     ]
+    }
+   ]
+  }
+ ]
+}

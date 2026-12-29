@@ -1,0 +1,62 @@
+sound                                move s file s   LUFS peak dB quiet ms    KB  hits: tick (ms off)
+hollow_dead_star_bolt                  1.90   2.90  -15.9   -1.62        0    15  14(-2)   loudest at 15.3, starts 0 ms
+hollow_constellation_snare             2.80   3.90  -15.9   -1.52        0    18  18(-2)   loudest at 19.5, starts 0 ms
+hollow_void_step                       1.60   2.50  -16.0   -1.54        0    13  8(+4)   loudest at 9.5, starts 0 ms
+hollow_black_hole                      3.20   4.50  -15.9   -2.00       30    21  20(-2)   loudest at 21.5, starts 30 ms
+hollow_meteor_swarm                    3.30   4.40  -16.1   -1.56       50    20  22(-2) 25(-3) 28(+2) 31(+1) 34(+1) 37(+1) 40(+0) 43(+0) 46(-0)   loudest at 47.5, starts 50 ms
+hollow_singularity_lance               2.10   3.10  -16.0   -1.61        0    15  16(-17)   loudest at 17.3, starts 0 ms
+hollow_star_tether                     2.30   3.30  -16.0   -1.65        0    16  16(-2)   loudest at 17.5, starts 0 ms
+hollow_eclipse                         3.70   5.00  -15.9   -1.53        0    19  24(-3)   loudest at 25.5, starts 0 ms
+hollow_nova_collapse                   2.80   3.90  -16.0   -1.69       40    18  26(+2)   loudest at 27.5, starts 40 ms
+hollow_starfall_beam                   2.90   4.00  -15.7   -1.70       40    18  18(+3) 24(+2) 30(+2)   loudest at 31.5, starts 40 ms
+hollow_rift_gate                       3.00   4.10  -16.0   -1.80       60    18  16(-2)   loudest at 17.5, starts 60 ms
+hollow_lens_ring                       2.70   3.80  -16.0   -1.61       40    18  14(-2)   loudest at 15.5, starts 40 ms
+hollow_gravity_mine                    3.10   4.20  -16.0   -1.80        0    18  30(+2)   loudest at 31.5, starts 0 ms
+hollow_constellation_seal              2.90   4.10  -16.0   -1.50       30    19  24(+2)   loudest at 25.5, starts 30 ms
+hollow_sun_nova                        3.80   5.30  -16.0   -1.63       10    22  30(-3)   loudest at 31.5, starts 10 ms
+hollow_dark_corona                     4.00   5.40  -15.9   -1.76        0    24  26(-3)   loudest at 27.5, starts 0 ms
+hollow_galactic_mending                3.60   5.10  -16.0   -1.82        0    19  24(+2)   loudest at 25.5, starts 0 ms
+hollow_crack_of_stars                  3.20   4.60  -16.0   -1.67       10    20  22(+2)   loudest at 23.5, starts 10 ms
+wtree_elderroot_fist                   2.00   2.90  -16.0   -1.58       10    16  14(-2)   loudest at 15.3, starts 10 ms
+wtree_rootbound_hold                   2.90   3.90  -16.1   -2.32       20    22  16(-2)   loudest at 17.5, starts 20 ms
+wtree_moss_mantle                      2.70   3.70  -15.9   -1.70       40    18  14(+3)   loudest at 15.5, starts 40 ms
+wtree_saplings_gift                    2.90   4.00  -15.8   -1.77        0    18  20(-2)   loudest at 21.5, starts 0 ms
+wtree_year_ring_wall                   3.30   4.40  -16.0   -2.20        0    19  18(+3)   loudest at 19.5, starts 0 ms
+wtree_river_cleave                     2.40   3.40  -16.1   -1.52        0    18  16(-2)   loudest at 17.5, starts 0 ms
+wtree_skipping_slice                   2.10   2.90  -16.0   -1.83       40    16  14(-2) 18(-2) 22(+2) 26(+2)   loudest at 15.3, starts 40 ms
+wtree_felling_blow                     2.90   4.00  -16.0   -1.74        0    21  24(-3)   loudest at 25.3, starts 0 ms
+wtree_root_drag                        2.80   3.80  -16.1   -1.98       30    20  18(-2)   loudest at 19.5, starts 30 ms
+wtree_canopy_rest                      3.30   4.50  -15.7   -2.03        0    21  18(-2)   loudest at 19.5, starts 0 ms
+wtree_grove_without_axes               4.50   5.90  -15.9   -1.95        0    28  28(+2)   loudest at 29.5, starts 0 ms
+wtree_antler_charge                    1.90   2.80  -15.9   -1.66        0    16  8(-1)   loudest at 9.5, starts 0 ms
+wtree_falling_bough                    2.30   3.30  -15.8   -1.87       10    17  18(-2)   loudest at 19.3, starts 10 ms
+wtree_thornwood_volley                 2.40   3.20  -15.8   -1.57       20    17  16(-2) 20(-2) 24(-3) 28(-3)   loudest at 17.3, starts 20 ms
+wtree_shoulder_falls                   3.30   4.50  -16.0   -1.54       30    20  20(-2)   loudest at 21.5, starts 30 ms
+wtree_grudge_seed                      2.90   4.00  -15.9   -1.60        0    19  22(+2)   loudest at 23.5, starts 0 ms
+wtree_taproot_eruption                 3.90   5.20  -16.0   -1.50        0    27  28(-3)   loudest at 29.5, starts 0 ms
+wtree_crownfall                        4.20   5.70  -16.0   -1.60        0    26  34(-9)   loudest at 35.5, starts 0 ms
+wtree_flood_of_ages                    3.90   5.20  -16.0   -1.62        0    23  26(+2)   loudest at 27.5, starts 0 ms
+wtree_first_rain                       4.20   5.60  -16.0   -1.81        0    25  24(+2)   loudest at 25.5, starts 0 ms
+wtree_ring_of_winter                   4.20   5.60  -16.0   -1.68        0    27  26(+2)   loudest at 27.5, starts 0 ms
+totality_falling_phase                 2.40   3.50  -16.0   -2.68        0    17  20(-2)   loudest at 21.5, starts 0 ms
+totality_shadow_dial                   3.10   4.30  -15.9   -1.54        0    18  20(-2)   loudest at 21.5, starts 0 ms
+totality_sliver_shield                 2.50   3.70  -16.0   -1.68        0    15  12(-1)   loudest at 13.5, starts 0 ms
+totality_between_two_lights            1.80   2.70  -16.0   -1.73       20    13  8(-1)   loudest at 9.5, starts 20 ms
+totality_corona_lash                   2.10   3.10  -15.9   -1.54       10    16  14(+3)   loudest at 15.5, starts 10 ms
+totality_black_noon                    2.80   4.10  -16.0   -1.77        0    18  22(-7)   loudest at 23.5, starts 0 ms
+totality_shard_rosary                  2.50   3.40  -15.9   -1.50        0    16  16(+3) 20(+3) 24(+2) 28(+2)   loudest at 17.5, starts 0 ms
+totality_tide_tug                      2.80   3.90  -16.0   -1.60        0    18  20(-2)   loudest at 21.5, starts 0 ms
+totality_bracelet_of_dusk              3.00   4.10  -15.9   -1.97        0    17  16(-2)   loudest at 17.5, starts 0 ms
+totality_sunspot_bloom                 2.70   3.80  -16.0   -1.82        0    18  22(-7)   loudest at 23.5, starts 0 ms
+totality_noon_without_sun              4.50   6.00  -16.1   -1.93       40    23  28(-13)   loudest at 30.3, starts 40 ms
+totality_halfway_mirror                2.70   3.90  -16.0   -1.78       30    16  14(-2)   loudest at 15.5, starts 30 ms
+totality_moonrise_steps                2.90   4.00  -16.0   -1.53        0    18  16(-2)   loudest at 17.5, starts 0 ms
+totality_pale_tide_mending             3.30   4.60  -16.1   -2.05        0    19  20(+3)   loudest at 21.5, starts 0 ms
+totality_gilded_orrery                 3.10   4.20  -15.8   -2.21       10    20  20(-2) 24.7(+2) 29.3(+2) 34(+1)   loudest at 30.7, starts 10 ms
+totality_the_moon_comes_down           3.70   5.20  -16.1   -1.52        0    21  34(+1)   loudest at 35.5, starts 0 ms
+totality_crownlight_sentence           3.80   5.20  -16.0   -1.66       10    21  26(+2)   loudest at 27.5, starts 10 ms
+totality_coronal_throne                4.20   5.70  -16.0   -1.65       40    23  22(+2)   loudest at 23.5, starts 40 ms
+totality_diamond_ring                  3.50   5.00  -16.1   -2.25       10    19  30(-3)   loudest at 31.5, starts 10 ms
+totality_day_given_back                3.90   5.40  -16.1   -1.55       40    20  26(+2)   loudest at 27.5, starts 40 ms
+totality_two_skies_collide             4.20   5.70  -16.0   -2.02       30    23  34(+1)   loudest at 36.3, starts 30 ms
+60 files, 1157 KB, problems: 0

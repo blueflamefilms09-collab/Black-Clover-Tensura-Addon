@@ -1,0 +1,32 @@
+{
+ "dante_zogratis": {
+  "rock_swords": ["punish", ">weighted_leap"], "titan_fist": ["punish", "guard_break", ">crushing_stomp"], "crushing_stomp": ["roll_catch"],
+  "gravity_domain": ["zone", "roll_catch", ">rock_swords"], "gravity_pull": ["guard_break", ">titan_fist"], "weighted_leap": ["gap_close", "punish", ">titan_fist"],
+  "stone_spikes": ["roll_catch"], "lucifero_weight": ["zone", "guard_break"], "body_surge": ["buff"], "call_disciples": ["summon"], "tensura_gravity": ["zone"],
+  "singularity": ["zone"], "twin_wells": ["zone", "roll_catch"], "titan_quake": ["roll_catch"]
+ },
+ "vanica_zogratis": {
+  "blood_lances": ["punish"], "blood_scythe": ["punish", ">blood_burst"], "blood_whip": ["guard_break", ">blood_scythe"], "crimson_dash": ["gap_close", "punish", ">blood_scythe"],
+  "blood_burst": ["roll_catch"], "crimson_rain": ["zone", "roll_catch"], "rot_field": ["zone"], "decay_curse": ["guard_break"], "blood_beasts": ["summon"], "blood_frenzy": ["buff"],
+  "call_disciples": ["summon"], "tensura_hex": ["zone"], "crimson_crown": ["zone"], "reaper_dance": ["roll_catch", "guard_break"], "blood_storm": ["zone"]
+ },
+ "zenon_zogratis": {
+  "bone_spears": ["punish"], "bone_blades": ["roll_catch"], "bone_garden": ["zone", "roll_catch"], "rift_backstab": ["gap_close", "punish", "guard_break", ">bone_blades"],
+  "portal_link": ["zone"], "bone_lance": ["guard_break"], "bone_armor": ["defensive"], "warp_barrage": ["roll_catch"], "tensura_space": ["punish"], "call_disciples": ["summon"],
+  "spatial_domination": ["zone"], "rift_cuts": ["zone", "roll_catch"], "gate_storm": ["zone"]
+ },
+ "lucius_zogratis": {
+  "soul_motes": ["roll_catch"], "soul_drain": ["punish"], "light_step": ["gap_close", "punish", ">light_combo"], "tower_spell": ["zone"], "bone_arsenal": ["punish"],
+  "mirror_court": ["roll_catch"], "blood_tide": ["zone"], "gravity_crush": ["guard_break", ">light_step"], "swap_strike": ["gap_close", "guard_break", ">light_combo"],
+  "memory_scramble": ["guard_break"], "time_halt": ["guard_break", "zone"], "accelerate": ["buff"], "paladin_call": ["summon"], "time_reversal": ["defensive"], "resurrection": ["summon"],
+  "light_combo": ["punish", "roll_catch"], "soul_purge": ["zone"], "siblings_assimilation": ["buff"], "time_stop": ["zone"], "tower_storm": ["zone"]
+ },
+ "kakashi_hatake": {
+  "kunai_barrage": ["punish", ">raikiri"], "raikiri": ["gap_close", "punish"], "sharingan_copy": ["buff"], "beast_fang": ["roll_catch"], "water_dragon": ["roll_catch"],
+  "ninken_pursuit": ["roll_catch", ">raikiri"], "clone_ambush": ["guard_break"], "hidden_mist": ["defensive"], "earth_wall": ["defensive"], "kamui_step": ["escape"],
+  "kamui_raikiri": ["gap_close", "guard_break", "punish"], "kamui_shuriken": ["guard_break"], "kamui_vortex": ["zone", "guard_break"], "perfect_susanoo": ["buff"],
+  "purple_lightning": ["punish", "roll_catch"], "lightning_cutter": ["gap_close", "punish"], "lightning_clone": ["summon"], "purple_strike": ["gap_close", "punish"],
+  "purple_burst": ["roll_catch"], "purple_chain": ["zone"], "kamui_warp": ["guard_break"], "earth_fang": ["zone", ">raikiri"], "eight_gates": ["buff"], "kubikiribocho": ["guard_break"],
+  "chakra_sabre": ["punish", ">kunai_wire"], "kunai_wire": ["roll_catch", ">great_fireball"], "thunder_god": ["gap_close", "guard_break"], "great_fireball": ["zone"], "six_paths": ["buff"]
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "anime_multiverse:followers/gear",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:bastion_aegis"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.weapon_last_bulwark.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.weapon_last_bulwark.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "have_bastion_aegis": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:bastion_aegis"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_bastion_aegis"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

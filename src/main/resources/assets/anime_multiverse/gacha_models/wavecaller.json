@@ -1,0 +1,707 @@
+{
+ "texture_size": [
+  128,
+  128
+ ],
+ "cubes": [
+  {
+   "name": "head",
+   "bone": "head",
+   "uv": [
+    0,
+    0
+   ],
+   "from": [
+    -4,
+    24,
+    -4
+   ],
+   "to": [
+    4,
+    32,
+    4
+   ],
+   "inflate": 0,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "body",
+   "bone": "body",
+   "uv": [
+    16,
+    16
+   ],
+   "from": [
+    -4,
+    12,
+    -2
+   ],
+   "to": [
+    4,
+    24,
+    2
+   ],
+   "inflate": 0,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "jacket",
+   "bone": "body",
+   "uv": [
+    16,
+    32
+   ],
+   "from": [
+    -4,
+    12,
+    -2
+   ],
+   "to": [
+    4,
+    24,
+    2
+   ],
+   "inflate": 0.25,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "right_arm",
+   "bone": "right_arm",
+   "uv": [
+    40,
+    16
+   ],
+   "from": [
+    -8,
+    12,
+    -2
+   ],
+   "to": [
+    -4,
+    24,
+    2
+   ],
+   "inflate": 0,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "right_sleeve",
+   "bone": "right_arm",
+   "uv": [
+    40,
+    32
+   ],
+   "from": [
+    -8,
+    12,
+    -2
+   ],
+   "to": [
+    -4,
+    24,
+    2
+   ],
+   "inflate": 0.25,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "left_arm",
+   "bone": "left_arm",
+   "uv": [
+    32,
+    48
+   ],
+   "from": [
+    4,
+    12,
+    -2
+   ],
+   "to": [
+    8,
+    24,
+    2
+   ],
+   "inflate": 0,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "left_sleeve",
+   "bone": "left_arm",
+   "uv": [
+    48,
+    48
+   ],
+   "from": [
+    4,
+    12,
+    -2
+   ],
+   "to": [
+    8,
+    24,
+    2
+   ],
+   "inflate": 0.25,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "right_leg",
+   "bone": "right_leg",
+   "uv": [
+    0,
+    16
+   ],
+   "from": [
+    -4,
+    0,
+    -2
+   ],
+   "to": [
+    0,
+    12,
+    2
+   ],
+   "inflate": 0,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "right_pants",
+   "bone": "right_leg",
+   "uv": [
+    0,
+    32
+   ],
+   "from": [
+    -4,
+    0,
+    -2
+   ],
+   "to": [
+    0,
+    12,
+    2
+   ],
+   "inflate": 0.25,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "left_leg",
+   "bone": "left_leg",
+   "uv": [
+    16,
+    48
+   ],
+   "from": [
+    0,
+    0,
+    -2
+   ],
+   "to": [
+    4,
+    12,
+    2
+   ],
+   "inflate": 0,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "left_pants",
+   "bone": "left_leg",
+   "uv": [
+    0,
+    48
+   ],
+   "from": [
+    0,
+    0,
+    -2
+   ],
+   "to": [
+    4,
+    12,
+    2
+   ],
+   "inflate": 0.25,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "x9_brim",
+   "bone": "head",
+   "uv": [
+    64,
+    0
+   ],
+   "from": [
+    -8,
+    29,
+    -8
+   ],
+   "to": [
+    8,
+    30,
+    8
+   ],
+   "inflate": 0,
+   "rotation": [
+    5,
+    0,
+    0
+   ],
+   "origin": [
+    0,
+    29.6,
+    0
+   ]
+  },
+  {
+   "name": "x9_crown",
+   "bone": "head",
+   "uv": [
+    64,
+    17
+   ],
+   "from": [
+    -4.5,
+    29.5,
+    -4.5
+   ],
+   "to": [
+    4.5,
+    34.5,
+    4.5
+   ],
+   "inflate": 0.25,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "x9_cone",
+   "bone": "head",
+   "uv": [
+    100,
+    17
+   ],
+   "from": [
+    -2.5,
+    34.5,
+    -2.5
+   ],
+   "to": [
+    2.5,
+    42.5,
+    2.5
+   ],
+   "inflate": 0.25,
+   "rotation": [
+    -17.5,
+    0,
+    0
+   ],
+   "origin": [
+    0,
+    34.5,
+    -2
+   ]
+  },
+  {
+   "name": "x9_inner",
+   "bone": "body",
+   "uv": [
+    64,
+    31
+   ],
+   "from": [
+    -4,
+    12,
+    -2
+   ],
+   "to": [
+    4,
+    24,
+    2
+   ],
+   "inflate": 0.51,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "x9_chest",
+   "bone": "body",
+   "uv": [
+    88,
+    31
+   ],
+   "from": [
+    -5,
+    13,
+    -3
+   ],
+   "to": [
+    5,
+    25,
+    3
+   ],
+   "inflate": 0,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "x9_tabard",
+   "bone": "body",
+   "uv": [
+    64,
+    49
+   ],
+   "from": [
+    -2.5,
+    2,
+    -3.2
+   ],
+   "to": [
+    2.5,
+    23,
+    -3.2
+   ],
+   "inflate": 0,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "x9_sleeve_r",
+   "bone": "right_arm",
+   "uv": [
+    74,
+    49
+   ],
+   "from": [
+    -8,
+    12,
+    -2
+   ],
+   "to": [
+    -4,
+    24,
+    2
+   ],
+   "inflate": 0.4,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "x9_sleeve_l",
+   "bone": "left_arm",
+   "uv": [
+    90,
+    49
+   ],
+   "from": [
+    4,
+    12,
+    -2
+   ],
+   "to": [
+    8,
+    24,
+    2
+   ],
+   "inflate": 0.4,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "x9_wing_r2",
+   "bone": "right_arm",
+   "uv": [
+    64,
+    70
+   ],
+   "from": [
+    -11.75,
+    21,
+    -2.5
+   ],
+   "to": [
+    -4.75,
+    24,
+    2.5
+   ],
+   "inflate": 0,
+   "rotation": [
+    0,
+    0,
+    -27.5
+   ],
+   "origin": [
+    -4.75,
+    23,
+    0.5
+   ]
+  },
+  {
+   "name": "x9_wing_l2",
+   "bone": "left_arm",
+   "uv": [
+    88,
+    70
+   ],
+   "from": [
+    4.75,
+    21,
+    -2.5
+   ],
+   "to": [
+    11.75,
+    24,
+    2.5
+   ],
+   "inflate": 0,
+   "rotation": [
+    0,
+    0,
+    27.5
+   ],
+   "origin": [
+    4.75,
+    23,
+    0.5
+   ]
+  },
+  {
+   "name": "x9_leg_r",
+   "bone": "right_leg",
+   "uv": [
+    112,
+    70
+   ],
+   "from": [
+    -4,
+    0,
+    -2
+   ],
+   "to": [
+    0,
+    12,
+    2
+   ],
+   "inflate": 0.25,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "x9_leg_l",
+   "bone": "left_leg",
+   "uv": [
+    0,
+    86
+   ],
+   "from": [
+    0,
+    0,
+    -2
+   ],
+   "to": [
+    4,
+    12,
+    2
+   ],
+   "inflate": 0.25,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "x9_skirt_r",
+   "bone": "right_leg",
+   "uv": [
+    16,
+    86
+   ],
+   "from": [
+    -4.5,
+    2,
+    -2.5
+   ],
+   "to": [
+    0.5,
+    14,
+    2.5
+   ],
+   "inflate": 0.05,
+   "rotation": [
+    0,
+    0,
+    -9
+   ],
+   "origin": [
+    -0.5,
+    14,
+    0.5
+   ]
+  },
+  {
+   "name": "x9_skirt_l",
+   "bone": "left_leg",
+   "uv": [
+    36,
+    86
+   ],
+   "from": [
+    -0.5,
+    2,
+    -2.5
+   ],
+   "to": [
+    4.5,
+    14,
+    2.5
+   ],
+   "inflate": 0.05,
+   "rotation": [
+    0,
+    0,
+    9
+   ],
+   "origin": [
+    0.5,
+    14,
+    0.5
+   ]
+  },
+  {
+   "name": "x9_boot_r",
+   "bone": "right_leg",
+   "uv": [
+    56,
+    86
+   ],
+   "from": [
+    -4,
+    0,
+    -2
+   ],
+   "to": [
+    0,
+    7,
+    2
+   ],
+   "inflate": 0.6,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "x9_boot_l",
+   "bone": "left_leg",
+   "uv": [
+    72,
+    86
+   ],
+   "from": [
+    0,
+    0,
+    -2
+   ],
+   "to": [
+    4,
+    7,
+    2
+   ],
+   "inflate": 0.6,
+   "rotation": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

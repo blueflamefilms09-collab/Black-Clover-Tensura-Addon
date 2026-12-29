@@ -1,0 +1,48 @@
+{
+ "id": "dragon_h",
+ "plan": "beast",
+ "material": "scale",
+ "colors": {
+  "main": "#22bba3",
+  "accent": "#0a5344",
+  "belly": "#3ce2b5",
+  "dark": "#0a5344",
+  "eye": "#c3ff35",
+  "glow": "#c3ff35",
+  "horn": "#f2e8d0",
+  "membrane": "#3ce2b5",
+  "shell": "#22bba3",
+  "leaf": "#4f9a35",
+  "shellw": "#feeecb"
+ },
+ "options": {
+  "height": 13,
+  "length": 12,
+  "girth": 9,
+  "head": 11,
+  "neck": 4,
+  "neck_up": 0.9,
+  "muzzle": 0.45,
+  "horns": "back",
+  "teeth": 1,
+  "tail": 10
+ },
+ "extras": [
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    0,
+    8,
+    0
+   ],
+   "box": [
+    15,
+    8,
+    16
+   ],
+   "color": "shellw"
+  }
+ ],
+ "scale": 0.313
+}

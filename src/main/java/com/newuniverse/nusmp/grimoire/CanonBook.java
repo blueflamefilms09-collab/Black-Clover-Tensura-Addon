@@ -26,7 +26,7 @@ public enum CanonBook {
     MAGNA("Magna Swing", "THREE_LEAF", "FLAME", 0xA02010, 0x302020, 0, null),
     ZORA("Zora Ideale", "THREE_LEAF", "ASH", 0xC8C8C8, 0x707070, 0, null),                    // Ash Magic (0.34)
     KLAUS("Klaus Lunettes", "THREE_LEAF", "STEEL", 0x9AB0C0, 0xD8E0E8, 0, null),
-    KIRSCH("Kirsch Vermillion", "THREE_LEAF", "PLANT", 0xE88AB8, 0xF8D0E0, 0, null),            // Cherry Blossom Magic
+    KIRSCH("Kirsch Vermillion", "THREE_LEAF", "CHERRY_BLOSSOM", 0xE88AB8, 0xF8D0E0, 0, null),            // Cherry Blossom Magic (builder gold: was PLANT, the series' magic is Cherry Blossom and the book exists)
     KARNA("Karna Freese", "THREE_LEAF", "LIGHT", 0x2A3E8E, 0xC0303A, 0, BookMotif.STRAPS),                 // Moonlight Magic
     WILLIAM("William Vangeance", "THREE_LEAF", "WORLD_TREE", 0xE0D0A0, 0xC8A050, 0, null),     // World Tree Magic (0.45; was PLANT)
     LANGRIS("Langris Vaude", "THREE_LEAF", "SPATIAL", 0x5AA8B8, 0xC8E0E8, 0, null),
@@ -35,15 +35,15 @@ public enum CanonBook {
     ZENON("Zenon Zogratis", "SPADE", "BONE", 0x8C8C94, 0x2A2A30, 0xD8D8E0, null),
     VANICA("Vanica Zogratis", "SPADE", "BLOOD", 0x6A0A14, 0x2A0A10, 0xE0182C, null),
     DANTE("Dante Zogratis", "SPADE", "GRAVITY", 0x6A4A8A, 0x3A2A4A, 0, null),                  // Body Magic
-    LUCIUS("Lucius Zogratis", "SPADE", "DARK", 0xE8E8E8, 0x202020, 0x202020, null),            // Soul Magic
+    LUCIUS("Lucius Zogratis", "SPADE", "SOUL", 0xE8E8E8, 0x202020, 0x202020, null),            // Soul Magic
     // Heart Kingdom
     FLOGA("Floga", "HEART", "FLAME", 0xC0301C, 0xE8B850, 0, null),
     GADJAH("Gadjah", "HEART", "LIGHTNING", 0xC8A040, 0x6A4A20, 0, null),
     LOLOPECHKA("Lolopechka", "HEART", "WATER", 0x4A8AD8, 0xD8E8F8, 0, null),
     // Diamond Kingdom
-    MARS("Mars", "DIAMOND", "EARTH", 0xD8D8E0, 0xB04030, 0, null),                            // Mineral Magic
+    MARS("Mars", "DIAMOND", "MINERAL", 0xD8D8E0, 0xB04030, 0, null),                            // Mineral Magic
     // 0.34: the remaining squad captains (wiki: Magic Knights) and the Black Bulls with the new attributes; appended
-    CHARLOTTE("Charlotte Roselei", "THREE_LEAF", "PLANT", 0x2A6A9A, 0xC8D8E8, 0, null),        // Blue Rose captain; Briar Magic
+    CHARLOTTE("Charlotte Roselei", "THREE_LEAF", "BRIAR", 0x2A6A9A, 0xC8D8E8, 0, null),        // Blue Rose captain; Briar Magic
     JACK("Jack the Ripper", "THREE_LEAF", "SLASH", 0x2E8A5A, 0xC8E0C8, 0, null),               // Green Mantis captain; Slash Magic (0.45; was SWORD)
     RILL("Rill Boismortier", "THREE_LEAF", "PAINTING", 0x9AD0C0, 0xE8F0E8, 0, null),          // Aqua Deer captain; Painting Magic (0.41; was CREATION)
     DOROTHY("Dorothy Unsworth", "THREE_LEAF", "DREAM", 0xE88AA0, 0xF0D8E0, 0, null),          // Coral Peacock captain; Dream Magic
@@ -56,7 +56,11 @@ public enum CanonBook {
     LETOILE("Letoile Becquerel", "THREE_LEAF", "COMPASS", 0x3A6A4A, 0xD8B860, 0, null),       // Golden Dawn; Compass Magic
     // 0.47: appended. Zagred's corrupted five-leaf grimoire: indigo cover, black clover, Word Soul
     ZAGRED("Zagred", "FIVE_LEAF", "KOTODAMA", 0x1E1640, 0x6A5AB0, 0x0A0610, null),              // the five-leaf art design, black clover
-    SECRE("Secre Swallowtail", "THREE_LEAF", "SEALING", 0x1E4E7A, 0x8AE8FF, 0, null);           // 0.56: the swallowtail grimoire of Seal Magic, cyan neon
+    SECRE("Secre Swallowtail", "THREE_LEAF", "SEALING", 0x1E4E7A, 0x8AE8FF, 0, null),           // 0.56: the swallowtail grimoire of Seal Magic, cyan neon
+    // 1.43.0: appended. The three exclusive casters whose magic had no grimoire of its own
+    RADES("Rades Spirito", "THREE_LEAF", "SOUL_CORPSE", 0x2A2E3A, 0x9AA6C8, 0, null),          // Clover Kingdom / Soul Corpse Magic
+    KAHONO("Kahono", "THREE_LEAF", "SONG", 0xE8D8F0, 0xC890D8, 0, null),                       // Song Magic
+    KIATO("Kiato", "THREE_LEAF", "BUTOH", 0x18506A, 0x78D0E8, 0, null);                        // Butoh (Dance) Magic
 
     public final String owner, cover, magic;
     public final int coverColor, trimColor, emblemColor;

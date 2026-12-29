@@ -1,0 +1,38 @@
+{
+ "id": "cinder_seraph",
+ "plan": "person",
+ "scale": 1.4,
+ "patterns": {
+  "main": "feather"
+ },
+ "colors": {
+  "main": "#2b2430",
+  "accent": "#4a3a42",
+  "dark": "#ff9a3c",
+  "bone": "#f0e6cc",
+  "cloth": "#e9e4da",
+  "steel": "#f3d27a",
+  "gold": "#e8b23c",
+  "hair": "#d9caa5",
+  "glow": "#ffc04a",
+  "eye": "#ffcf4a"
+ },
+ "options": {
+  "outfit": "skeleton",
+  "wings": 28
+ },
+ "extras": [
+  {
+   "kind": "halo",
+   "bone": "head",
+   "at": [
+    0,
+    42,
+    1
+   ],
+   "radius": 7,
+   "size": 2,
+   "color": "glow"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "minecraft:gray_wool"
+    },
+    "T": {
+      "item": "minecraft:book"
+    }
+  },
+  "pattern": [
+    "M M",
+    "MTM",
+    "MMM"
+  ],
+  "result": {
+    "id": "anime_multiverse:magic_knight_robe_junior",
+    "count": 1
+  }
+}

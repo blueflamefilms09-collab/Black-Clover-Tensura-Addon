@@ -1,0 +1,6 @@
+"""Blown Glass: the hands come up beside the mouth like round a glassblower's pipe, he draws a deep breath and blows, leaning back while the bubble grows and the arms are pushed apart by it; he holds it up with open hands, and at the end taps it once with the great fist. The magic is JuggernautMoves.blown."""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from jg import *
+DURATION = 58
+W_ = dict(leg_r=(-12, 12, 0), leg_l=(12, 12, 0), root=(-.04,)); UP = dict(arm_r=(112, 44, 0), arm_l=(108, 48, 0), head=(12, 0, 0), body=(4, 0, 0), **W_)
+pose, turns = move(58, (4, smooth, dict(arm_r=(84, -8, 0), arm_l=(92, -20, 0), head=(12, 0, 0), body=(6, 0, 0), spines=(-7, 0, 0), **W_)), (6.5, snap, dict(arm_r=(80, -6, 0), arm_l=(88, -16, 0), head=(-10, 0, 0), body=(-7, 0, 0), spines=(4, 0, 0), **W_)), (12, smooth, dict(arm_r=(88, 22, 0), arm_l=(92, 18, 0), head=(0, 0, 0), body=(-4, 0, 0), **W_)), (18, smooth, UP), (40, smooth, {**UP, "arm_r": (106, 40, 0), "arm_l": (102, 44, 0)}), (45, smooth, dict(arm_r=(60, 40, 0), arm_l=(60, 30, 0), **W_)), (47, snap, dict(arm_r=(112, 32, 0), arm_l=(40, 30, 0), body=(-4, 0, 0), **W_)), (51, smooth, dict(arm_r=(100, 34, 0), arm_l=(36, 30, 0), **W_)))

@@ -1,0 +1,1082 @@
+[
+ {
+  "id": "pact_gent_awaken",
+  "event": "awaken",
+  "when": "skill learned",
+  "voice": "gent",
+  "en": "Welcome to my table. Every wish has a price, and I am very good at prices.",
+  "ja": "私のテーブルへようこそ。どんな願いにも値段がある。値付けは得意でね。"
+ },
+ {
+  "id": "pact_lady_awaken",
+  "event": "awaken",
+  "when": "skill learned",
+  "voice": "lady",
+  "en": "Oh my. A new master who wants everything. I do love greedy people.",
+  "ja": "あらあら。何でも欲しがる新しいご主人様。欲張りな人、大好きよ。"
+ },
+ {
+  "id": "pact_elder_awaken",
+  "event": "awaken",
+  "when": "skill learned",
+  "voice": "elder",
+  "en": "A long road begins with one step. You tripped on it. I saw. Everyone saw. Anyway, welcome, I am your teacher now.",
+  "ja": "長い旅も一歩から始まる。お前はその一歩で転んだ。見たぞ。皆も見た。まあいい、今日から私が師匠だ。"
+ },
+ {
+  "id": "pact_gent_how_1",
+  "event": "how_1",
+  "when": "explains itself, part 1",
+  "voice": "gent",
+  "en": "It is simple. You name what you want, you name what you give, and the other one signs.",
+  "ja": "簡単な話だ。欲しい物と渡す物を決める。あとは相手が署名するだけ。"
+ },
+ {
+  "id": "pact_lady_how_1",
+  "event": "how_1",
+  "when": "explains itself, part 1",
+  "voice": "lady",
+  "en": "Listen closely. You choose what they give and what they get. Then they sign, all by themselves.",
+  "ja": "よく聞いてね。相手が渡す物と受け取る物を決めるの。あとは自分から署名してくれるわ。"
+ },
+ {
+  "id": "pact_elder_how_1",
+  "event": "how_1",
+  "when": "explains itself, part 1",
+  "voice": "elder",
+  "en": "You want a thing. They want a thing. You write it down, they sign. A goat could do it. A goat did do it. Nice goat, terrible lawyer.",
+  "ja": "お前は物が欲しい。相手も物が欲しい。書いて、署名させる。ヤギにもできる。いや、実際にやった。良いヤギだが、弁護士としては最低だ。"
+ },
+ {
+  "id": "pact_gent_how_2",
+  "event": "how_2",
+  "when": "explains itself, part 2",
+  "voice": "gent",
+  "en": "Skills, strength, energy, items, even a name. Put them on the scale and see who is being robbed.",
+  "ja": "スキル、力、エネルギー、品物、名前さえも。天秤に載せれば、誰が損をするか分かる。"
+ },
+ {
+  "id": "pact_lady_how_2",
+  "event": "how_2",
+  "when": "explains itself, part 2",
+  "voice": "lady",
+  "en": "Skills, strength, items, energy. Put it on my scale, and it will show you who gets hurt.",
+  "ja": "スキル、力、品物、エネルギー。天秤に載せれば、誰が痛い目を見るか分かるわ。"
+ },
+ {
+  "id": "pact_elder_how_2",
+  "event": "how_2",
+  "when": "explains itself, part 2",
+  "voice": "elder",
+  "en": "Skills, strength, items, energy, all on the scale. If it goes red, somebody is being robbed. If you cannot tell who, it is you.",
+  "ja": "スキル、力、品物、エネルギー、全部天秤に載せろ。赤くなれば誰かが損をしている。誰だか分からないなら、お前だ。"
+ },
+ {
+  "id": "pact_gent_how_3",
+  "event": "how_3",
+  "when": "explains itself, part 3",
+  "voice": "gent",
+  "en": "One warning. You can never break your own deal. If they break it, you keep everything.",
+  "ja": "一つ忠告を。君は自分の契約を破れない。相手が破れば、すべて君の物だ。"
+ },
+ {
+  "id": "pact_lady_how_3",
+  "event": "how_3",
+  "when": "explains itself, part 3",
+  "voice": "lady",
+  "en": "You can never break your own promise, dear. But if they break theirs, you keep it all.",
+  "ja": "自分の約束は絶対に破れないのよ。でも相手が破ったら、全部あなたの物。"
+ },
+ {
+  "id": "pact_elder_how_3",
+  "event": "how_3",
+  "when": "explains itself, part 3",
+  "voice": "elder",
+  "en": "You can never break your own deal. They can, and then you keep everything. Is that fair? No. Did I write the rules? Also no. Maybe. Next question.",
+  "ja": "お前は自分の契約を破れん。相手が破れば全部お前の物だ。公平か?違う。私が決めた規則か?違う。たぶんな。はい次の質問。"
+ },
+ {
+  "id": "pact_gent_draft_open",
+  "event": "draft_open",
+  "when": "deal desk opens",
+  "voice": "gent",
+  "en": "Clean paper. My favourite kind of danger.",
+  "ja": "白紙の契約書。一番好きな危険だ。"
+ },
+ {
+  "id": "pact_lady_draft_open",
+  "event": "draft_open",
+  "when": "deal desk opens",
+  "voice": "lady",
+  "en": "A blank page. Whom shall we tempt today?",
+  "ja": "真っ白な紙ね。今日は誰を誘惑しましょうか。"
+ },
+ {
+  "id": "pact_elder_draft_open",
+  "event": "draft_open",
+  "when": "deal desk opens",
+  "voice": "elder",
+  "en": "The wise man thinks before he writes. So this will be new for you. No pressure. I am only standing right behind you.",
+  "ja": "賢者は書く前に考える。お前には初めての体験だな。気楽にやれ。真後ろに立っているだけだ。"
+ },
+ {
+  "id": "pact_gent_fair",
+  "event": "fair",
+  "when": "scale is even",
+  "voice": "gent",
+  "en": "A fair deal. How unusual.",
+  "ja": "公平な取引だ。珍しいこともある。"
+ },
+ {
+  "id": "pact_lady_fair",
+  "event": "fair",
+  "when": "scale is even",
+  "voice": "lady",
+  "en": "Perfectly fair. How sweet. How boring.",
+  "ja": "完璧に公平ね。優しいこと。つまらないわ。"
+ },
+ {
+  "id": "pact_elder_fair",
+  "event": "fair",
+  "when": "scale is even",
+  "voice": "elder",
+  "en": "Balance is the root of all peace. And look, you did it! By accident. I am still counting it.",
+  "ja": "均衡こそ平和の根だ。おお、できたじゃないか!偶然だがな。一応数えてやろう。"
+ },
+ {
+  "id": "pact_gent_unfair_target",
+  "event": "unfair_target",
+  "when": "scale is red for the other one",
+  "voice": "gent",
+  "en": "They lose badly here. I will have to warn them, house rules.",
+  "ja": "相手が大損だ。決まりなので警告はさせてもらう。"
+ },
+ {
+  "id": "pact_lady_unfair_target",
+  "event": "unfair_target",
+  "when": "scale is red for the other one",
+  "voice": "lady",
+  "en": "So cruel. I have to warn them, you know. Pity.",
+  "ja": "なんて残酷。でも警告はしないといけないの。残念ね。"
+ },
+ {
+  "id": "pact_elder_unfair_target",
+  "event": "unfair_target",
+  "when": "scale is red for the other one",
+  "voice": "elder",
+  "en": "He who takes everything stands alone. Very rich, but alone. Fine, it does sound good. I still have to warn them.",
+  "ja": "すべてを奪う者は孤独だ。大金持ちだが孤独だ。まあ、悪くない響きだな。だが相手には警告するぞ。"
+ },
+ {
+  "id": "pact_gent_unfair_you",
+  "event": "unfair_you",
+  "when": "scale is red for you",
+  "voice": "gent",
+  "en": "Careful. At this table, you are the one being robbed.",
+  "ja": "気をつけたまえ。このテーブルでは、君が奪われる側だ。"
+ },
+ {
+  "id": "pact_lady_unfair_you",
+  "event": "unfair_you",
+  "when": "scale is red for you",
+  "voice": "lady",
+  "en": "You are giving far too much. Do you enjoy losing?",
+  "ja": "あげすぎよ。負けるのがお好きなの?"
+ },
+ {
+  "id": "pact_elder_unfair_you",
+  "event": "unfair_you",
+  "when": "scale is red for you",
+  "voice": "elder",
+  "en": "Generosity is a virtue. This is not generosity. This is a mountain for a spoon. Is it at least a good spoon?",
+  "ja": "気前の良さは美徳だ。だがこれは違う。山をやってスプーンをもらうのだ。せめて良いスプーンなのか?"
+ },
+ {
+  "id": "pact_gent_offer_sent",
+  "event": "offer_sent",
+  "when": "offer sent",
+  "voice": "gent",
+  "en": "The cards are on the table. Now we wait.",
+  "ja": "カードは配られた。あとは待つだけだ。"
+ },
+ {
+  "id": "pact_lady_offer_sent",
+  "event": "offer_sent",
+  "when": "offer sent",
+  "voice": "lady",
+  "en": "It is sent. Watch their hands. Hands never lie.",
+  "ja": "送ったわ。相手の手を見て。手は嘘をつかないの。"
+ },
+ {
+  "id": "pact_elder_offer_sent",
+  "event": "offer_sent",
+  "when": "offer sent",
+  "voice": "elder",
+  "en": "Patience is a quiet river. So now we wait. Quietly. Did they answer? No? What about now?",
+  "ja": "忍耐は静かな川だ。だから待つ。静かにな。返事は来たか?まだか?今はどうだ?"
+ },
+ {
+  "id": "pact_gent_offer_received",
+  "event": "offer_received",
+  "when": "you get an offer",
+  "voice": "gent",
+  "en": "Someone wants something from you. Read every line before you sign.",
+  "ja": "誰かが君の物を欲しがっている。署名の前に全部読みたまえ。"
+ },
+ {
+  "id": "pact_lady_offer_received",
+  "event": "offer_received",
+  "when": "you get an offer",
+  "voice": "lady",
+  "en": "An offer, just for you. Read it all, dear. I bite when you skip lines.",
+  "ja": "あなたへの申し出よ。全部読んでね。飛ばすと噛みつくわよ。"
+ },
+ {
+  "id": "pact_elder_offer_received",
+  "event": "offer_received",
+  "when": "you get an offer",
+  "voice": "elder",
+  "en": "A wise student reads before signing. Every line. Yes, the small ones too. Especially the small ones. Why do you think they are small?",
+  "ja": "賢い弟子は署名の前に読む。全部の行をだ。小さい字もだ。特に小さい字をだ。なぜ小さいと思う?"
+ },
+ {
+  "id": "pact_gent_signed",
+  "event": "signed",
+  "when": "deal signed",
+  "voice": "gent",
+  "en": "Signed. The game has begun.",
+  "ja": "署名完了。ゲーム開始だ。"
+ },
+ {
+  "id": "pact_lady_signed",
+  "event": "signed",
+  "when": "deal signed",
+  "voice": "lady",
+  "en": "Signed and sealed. Now you belong to your word.",
+  "ja": "署名も封印も済んだわ。もう約束からは逃げられない。"
+ },
+ {
+  "id": "pact_elder_signed",
+  "event": "signed",
+  "when": "deal signed",
+  "voice": "elder",
+  "en": "Two hands, one promise. Beautiful. I give it a week. No, no, I believe in you. Four days.",
+  "ja": "二つの手、一つの約束。美しい。一週間もつだろう。いやいや、信じているとも。四日だな。"
+ },
+ {
+  "id": "pact_gent_refused",
+  "event": "refused",
+  "when": "deal refused",
+  "voice": "gent",
+  "en": "They fold. A wise player, perhaps.",
+  "ja": "相手は降りた。賢い打ち手かもしれん。"
+ },
+ {
+  "id": "pact_lady_refused",
+  "event": "refused",
+  "when": "deal refused",
+  "voice": "lady",
+  "en": "Rejected. Oh, your face. I will treasure it.",
+  "ja": "断られちゃった。その顔、宝物にするわ。"
+ },
+ {
+  "id": "pact_elder_refused",
+  "event": "refused",
+  "when": "deal refused",
+  "voice": "elder",
+  "en": "When one door closes, another one opens. This one closed on your face. Loudly. I am not laughing, that is a cough.",
+  "ja": "一つの扉が閉じれば、別の扉が開く。今のは顔の前で閉まったな。派手に。笑っていない、これは咳だ。"
+ },
+ {
+  "id": "pact_gent_task_done",
+  "event": "task_done",
+  "when": "one condition is met",
+  "voice": "gent",
+  "en": "One promise kept. Keep going.",
+  "ja": "約束が一つ果たされた。続けたまえ。"
+ },
+ {
+  "id": "pact_lady_task_done",
+  "event": "task_done",
+  "when": "one condition is met",
+  "voice": "lady",
+  "en": "Good. You can obey after all.",
+  "ja": "いい子。ちゃんと約束を守れるのね。"
+ },
+ {
+  "id": "pact_elder_task_done",
+  "event": "task_done",
+  "when": "one condition is met",
+  "voice": "elder",
+  "en": "Great things are built from small steps. That was a very small step. But it was a step! I am so proud. Mildly.",
+  "ja": "偉業は小さな一歩の積み重ねだ。今のは本当に小さかった。だが一歩だ!誇らしいぞ。ほんの少しな。"
+ },
+ {
+  "id": "pact_gent_payment_due",
+  "event": "payment_due",
+  "when": "a payment is due soon",
+  "voice": "gent",
+  "en": "Your payment is due. The house remembers.",
+  "ja": "支払いの時間だ。胴元は忘れない。"
+ },
+ {
+  "id": "pact_lady_payment_due",
+  "event": "payment_due",
+  "when": "a payment is due soon",
+  "voice": "lady",
+  "en": "Payment time. Do not make me come and ask.",
+  "ja": "お支払いの時間よ。取りに行かせないでね。"
+ },
+ {
+  "id": "pact_elder_payment_due",
+  "event": "payment_due",
+  "when": "a payment is due soon",
+  "voice": "elder",
+  "en": "A debt is like a stone in your shoe. Take it out. Pay. It is not a deep saying. Just pay.",
+  "ja": "借りは靴の中の小石と同じだ。取り出せ。払え。深い言葉ではない。いいから払え。"
+ },
+ {
+  "id": "pact_gent_warning",
+  "event": "warning",
+  "when": "first fault",
+  "voice": "gent",
+  "en": "That was close to cheating. You have one chance to repair it.",
+  "ja": "今のは不正に近い。直す機会は一度だけだ。"
+ },
+ {
+  "id": "pact_lady_warning",
+  "event": "warning",
+  "when": "first fault",
+  "voice": "lady",
+  "en": "Naughty. Fix it quickly, or I get to enjoy myself.",
+  "ja": "悪い子ね。早く直さないと、私が楽しんじゃうわよ。"
+ },
+ {
+  "id": "pact_elder_warning",
+  "event": "warning",
+  "when": "first fault",
+  "voice": "elder",
+  "en": "Everybody makes mistakes. I never did, but I heard about it. Fix this one quickly, the clock is not as nice as I am.",
+  "ja": "誰にでも間違いはある。私には無いが、話には聞く。早く直せ。時計は私ほど優しくないぞ。"
+ },
+ {
+  "id": "pact_gent_broken_by_target",
+  "event": "broken_by_target",
+  "when": "the other one broke it",
+  "voice": "gent",
+  "en": "They cheated. Everything on the table is yours.",
+  "ja": "相手がイカサマをした。テーブルの物はすべて君の物だ。"
+ },
+ {
+  "id": "pact_lady_broken_by_target",
+  "event": "broken_by_target",
+  "when": "the other one broke it",
+  "voice": "lady",
+  "en": "They broke their word. Take everything. I will watch.",
+  "ja": "約束を破ったわね。全部もらっておしまい。見ててあげる。"
+ },
+ {
+  "id": "pact_elder_broken_by_target",
+  "event": "broken_by_target",
+  "when": "the other one broke it",
+  "voice": "elder",
+  "en": "Trust is a glass cup. They dropped it. On purpose. Good news, you keep all the cups. And the table. And their stuff.",
+  "ja": "信頼はガラスの杯だ。相手が落とした。わざとな。良い知らせだ、杯は全部お前の物だ。机もだ。相手の荷物もだ。"
+ },
+ {
+  "id": "pact_gent_cannot_break",
+  "event": "cannot_break",
+  "when": "you try to break your deal",
+  "voice": "gent",
+  "en": "No. You wrote it, you keep it. That is the whole game.",
+  "ja": "駄目だ。書いたのは君だ、守りたまえ。それがこのゲームだ。"
+ },
+ {
+  "id": "pact_lady_cannot_break",
+  "event": "cannot_break",
+  "when": "you try to break your deal",
+  "voice": "lady",
+  "en": "Running away? No, no. You wrote this yourself.",
+  "ja": "逃げるの?だめよ。自分で書いたんでしょう。"
+ },
+ {
+  "id": "pact_elder_cannot_break",
+  "event": "cannot_break",
+  "when": "you try to break your deal",
+  "voice": "elder",
+  "en": "The river cannot flow backwards, and you cannot leave this deal. I told you. Twice. You nodded! I remember the nodding.",
+  "ja": "川は逆には流れん。お前も契約から抜けられん。言ったぞ。二回もだ。頷いていたよな!しっかり覚えているぞ。"
+ },
+ {
+  "id": "pact_gent_ended_agreed",
+  "event": "ended_agreed",
+  "when": "ended by both",
+  "voice": "gent",
+  "en": "Both sides stand up from the table. Clean.",
+  "ja": "両者ともテーブルを立つ。きれいな幕引きだ。"
+ },
+ {
+  "id": "pact_lady_ended_agreed",
+  "event": "ended_agreed",
+  "when": "ended by both",
+  "voice": "lady",
+  "en": "You both let go. How grown up.",
+  "ja": "二人とも手を離すのね。大人だこと。"
+ },
+ {
+  "id": "pact_elder_ended_agreed",
+  "event": "ended_agreed",
+  "when": "ended by both",
+  "voice": "elder",
+  "en": "To let go is also strength. Look at you two, talking like adults. I do not like it. It is weird.",
+  "ja": "手放すこともまた強さだ。大人のように話し合うとはな。気に入らん。気味が悪い。"
+ },
+ {
+  "id": "pact_gent_done",
+  "event": "done",
+  "when": "deal fulfilled",
+  "voice": "gent",
+  "en": "A promise fulfilled to the last letter. Beautiful.",
+  "ja": "最後の一文字まで果たされた約束。美しい。"
+ },
+ {
+  "id": "pact_lady_done",
+  "event": "done",
+  "when": "deal fulfilled",
+  "voice": "lady",
+  "en": "All promises kept. I am almost disappointed.",
+  "ja": "約束は全部守られたわ。少しがっかりね。"
+ },
+ {
+  "id": "pact_elder_done",
+  "event": "done",
+  "when": "deal fulfilled",
+  "voice": "elder",
+  "en": "A promise kept is worth more than gold. Not to the shop, I tried. But still, well done.",
+  "ja": "守られた約束は金より価値がある。店では使えなかったがな。試したのだ。それでも、よくやった。"
+ },
+ {
+  "id": "pact_gent_bounty_open",
+  "event": "bounty_open",
+  "when": "bounty posted",
+  "voice": "gent",
+  "en": "A price on a name. Let us see who is hungry.",
+  "ja": "名前に値が付いた。腹を空かせた者は誰かな。"
+ },
+ {
+  "id": "pact_lady_bounty_open",
+  "event": "bounty_open",
+  "when": "bounty posted",
+  "voice": "lady",
+  "en": "A hunt? Now I am awake.",
+  "ja": "狩りなの?目が覚めちゃった。"
+ },
+ {
+  "id": "pact_elder_bounty_open",
+  "event": "bounty_open",
+  "when": "bounty posted",
+  "voice": "elder",
+  "en": "He who hunts alone learns much. He who pays others to hunt gets to sit down. Honestly? Best idea you ever had.",
+  "ja": "一人で狩る者は多くを学ぶ。人に払って狩らせる者は座っていられる。正直、お前の一番の名案だ。"
+ },
+ {
+  "id": "pact_gent_bounty_paid",
+  "event": "bounty_paid",
+  "when": "bounty paid out",
+  "voice": "gent",
+  "en": "The job is done. The house pays.",
+  "ja": "仕事は済んだ。胴元が支払おう。"
+ },
+ {
+  "id": "pact_lady_bounty_paid",
+  "event": "bounty_paid",
+  "when": "bounty paid out",
+  "voice": "lady",
+  "en": "A clean kill, a full purse. Lovely.",
+  "ja": "見事な仕留め方、いっぱいの財布。素敵ね。"
+ },
+ {
+  "id": "pact_elder_bounty_paid",
+  "event": "bounty_paid",
+  "when": "bounty paid out",
+  "voice": "elder",
+  "en": "Money does not make you happy. Here is your money. Why are you smiling? You were not listening at all.",
+  "ja": "金で幸せにはなれん。ほら、金だ。なぜ笑っている?全然聞いていなかったな。"
+ },
+ {
+  "id": "pact_gent_table_open",
+  "event": "table_open",
+  "when": "Wager Table opens",
+  "voice": "gent",
+  "en": "The odds are written down. The house wins a little. Sit, if you dare.",
+  "ja": "確率は書いてある。胴元が少し有利だ。度胸があるなら座りたまえ。"
+ },
+ {
+  "id": "pact_lady_table_open",
+  "event": "table_open",
+  "when": "Wager Table opens",
+  "voice": "lady",
+  "en": "The table is open. Show me how you lose.",
+  "ja": "テーブルが開いたわ。負けっぷりを見せて。"
+ },
+ {
+  "id": "pact_elder_table_open",
+  "event": "table_open",
+  "when": "Wager Table opens",
+  "voice": "elder",
+  "en": "The house wins a little more than half the time. It is written right there. Nobody reads it. I made the letters bigger. Still nobody.",
+  "ja": "胴元は半分より少し多く勝つ。そこに書いてある。誰も読まん。字を大きくしたのだ。それでも誰も読まん。"
+ },
+ {
+  "id": "pact_gent_win",
+  "event": "win",
+  "when": "you win a wager",
+  "voice": "gent",
+  "en": "Well played. Will you stop now? No. They never do.",
+  "ja": "見事だ。ここでやめるかね。いや、誰もやめない。"
+ },
+ {
+  "id": "pact_lady_win",
+  "event": "win",
+  "when": "you win a wager",
+  "voice": "lady",
+  "en": "You won. Your heart is racing. I can hear it.",
+  "ja": "勝ったわね。胸がどきどきしてる。聞こえるわよ。"
+ },
+ {
+  "id": "pact_elder_win",
+  "event": "win",
+  "when": "you win a wager",
+  "voice": "elder",
+  "en": "Victory teaches us nothing. But wow! Did you see that? I mean, hm. Stay humble. That was pure luck.",
+  "ja": "勝利は何も教えてくれん。だが、おお!今の見たか?いや、その。謙虚でいろ。ただの運だ。"
+ },
+ {
+  "id": "pact_gent_lose",
+  "event": "lose",
+  "when": "you lose a wager",
+  "voice": "gent",
+  "en": "The cards do not hate you. They simply do not care.",
+  "ja": "カードは君を憎んではいない。興味が無いだけだ。"
+ },
+ {
+  "id": "pact_lady_lose",
+  "event": "lose",
+  "when": "you lose a wager",
+  "voice": "lady",
+  "en": "Gone. Do that sad face again for me.",
+  "ja": "なくなっちゃった。その悲しい顔、もう一回見せて。"
+ },
+ {
+  "id": "pact_elder_lose",
+  "event": "lose",
+  "when": "you lose a wager",
+  "voice": "elder",
+  "en": "Defeat is the best teacher. You must be a genius by now.",
+  "ja": "敗北は最高の師だ。お前はもう天才に違いない。"
+ },
+ {
+  "id": "pact_gent_table_limit",
+  "event": "table_limit",
+  "when": "daily limit reached",
+  "voice": "gent",
+  "en": "Enough for today. A good player knows when to stand up.",
+  "ja": "今日はここまで。良い打ち手は席を立つ時を知る。"
+ },
+ {
+  "id": "pact_lady_table_limit",
+  "event": "table_limit",
+  "when": "daily limit reached",
+  "voice": "lady",
+  "en": "No more today. I want you to come back with something left.",
+  "ja": "今日はもうおしまい。何か残して、また来てほしいの。"
+ },
+ {
+  "id": "pact_elder_table_limit",
+  "event": "table_limit",
+  "when": "daily limit reached",
+  "voice": "elder",
+  "en": "To stop is also a skill. You do not have it, so I am doing it for you. Out. Go look at a tree.",
+  "ja": "やめることも技のうちだ。お前には無いから、私が代わりにやる。出ろ。木でも眺めてこい。"
+ },
+ {
+  "id": "pact_gent_evolve",
+  "event": "evolve",
+  "when": "becomes Mephisto, Maestro of Bargains",
+  "voice": "gent",
+  "en": "The table is yours now. So are the rules, and so is the house.",
+  "ja": "テーブルは君の物だ。規則も、この館もな。"
+ },
+ {
+  "id": "pact_lady_evolve",
+  "event": "evolve",
+  "when": "becomes Mephisto, Maestro of Bargains",
+  "voice": "lady",
+  "en": "The whole house kneels. Good. So shall the world.",
+  "ja": "館中がひざまずいたわ。次は世界の番ね。"
+ },
+ {
+  "id": "pact_elder_evolve",
+  "event": "evolve",
+  "when": "becomes Mephisto, Maestro of Bargains",
+  "voice": "elder",
+  "en": "The student has become the master. I always knew. Fine, I did not. I had a bet on the goat.",
+  "ja": "弟子がついに主となった。ずっと分かっていた。いや、嘘だ。ヤギの方に賭けていた。"
+ },
+ {
+  "id": "pact_gent_low_health",
+  "event": "low_health",
+  "when": "health low",
+  "voice": "gent",
+  "en": "You are bleeding on my contract.",
+  "ja": "私の契約書に血が垂れているぞ。"
+ },
+ {
+  "id": "pact_lady_low_health",
+  "event": "low_health",
+  "when": "health low",
+  "voice": "lady",
+  "en": "Do not die yet. You still owe people things.",
+  "ja": "まだ死なないで。借りが残ってるでしょう。"
+ },
+ {
+  "id": "pact_elder_low_health",
+  "event": "low_health",
+  "when": "health low",
+  "voice": "elder",
+  "en": "Pain is only a visitor. This one brought luggage. Eat something! Run! Why are you listening to me?",
+  "ja": "痛みはただの客だ。だが今日の客は荷物が多い。何か食え!逃げろ!なぜ私の話を聞いている?"
+ },
+ {
+  "id": "pact_gent_idle",
+  "event": "idle",
+  "when": "rarely, in a quiet moment",
+  "voice": "gent",
+  "en": "Silence is also an offer.",
+  "ja": "沈黙もまた、一つの申し出だ。"
+ },
+ {
+  "id": "pact_lady_idle",
+  "event": "idle",
+  "when": "rarely, in a quiet moment",
+  "voice": "lady",
+  "en": "So quiet. Shall we ruin somebody?",
+  "ja": "静かね。誰か破滅させましょうか。"
+ },
+ {
+  "id": "pact_elder_idle",
+  "event": "idle",
+  "when": "rarely, in a quiet moment",
+  "voice": "elder",
+  "en": "Silence is the voice of wisdom. I like silence. I could talk about silence all day. One time, I was silent for a whole minute.",
+  "ja": "沈黙は知恵の声だ。私は沈黙が好きだ。沈黙について一日中話せる。一度など、丸一分も黙っていたぞ。"
+ },
+ {
+  "id": "pact_gent_chosen",
+  "event": "chosen",
+  "when": "this voice is picked",
+  "voice": "gent",
+  "en": "A good choice. I would have bet on it.",
+  "ja": "良い選択だ。私もそれに賭けていた。"
+ },
+ {
+  "id": "pact_lady_chosen",
+  "event": "chosen",
+  "when": "this voice is picked",
+  "voice": "lady",
+  "en": "You picked me. Of course you did.",
+  "ja": "私を選んだのね。当然よ。"
+ },
+ {
+  "id": "pact_elder_chosen",
+  "event": "chosen",
+  "when": "this voice is picked",
+  "voice": "elder",
+  "en": "You could have had the pretty one, and you picked the old man. Wise. Or your finger slipped. I am staying either way.",
+  "ja": "美人も選べたのに、年寄りを選んだか。賢い。指が滑ったのかもしれんな。どちらにせよ居座るぞ。"
+ },
+ {
+  "id": "pact_gent_power_court",
+  "event": "power_court",
+  "when": "The Court opens",
+  "voice": "gent",
+  "en": "The court is in session. I wrote the law this morning.",
+  "ja": "開廷する。法律は今朝、私が書いた。"
+ },
+ {
+  "id": "pact_lady_power_court",
+  "event": "power_court",
+  "when": "The Court opens",
+  "voice": "lady",
+  "en": "All rise. Well, you may stay on your knees.",
+  "ja": "全員起立。ああ、あなたは跪いたままでいいわ。"
+ },
+ {
+  "id": "pact_elder_power_court",
+  "event": "power_court",
+  "when": "The Court opens",
+  "voice": "elder",
+  "en": "Order in the court! I always wanted to say that. Three laws. Read them. Nobody ever reads them.",
+  "ja": "静粛に!一度言ってみたかった。法は三つだ。読め。誰も読まんのだ。"
+ },
+ {
+  "id": "pact_gent_power_default",
+  "event": "power_default",
+  "when": "Default, the marks come due",
+  "voice": "gent",
+  "en": "Your debt is due. All of it.",
+  "ja": "返済の時だ。全額な。"
+ },
+ {
+  "id": "pact_lady_power_default",
+  "event": "power_default",
+  "when": "Default, the marks come due",
+  "voice": "lady",
+  "en": "Time to pay, dear. I counted every little mark.",
+  "ja": "お支払いの時間よ。印は全部数えておいたわ。"
+ },
+ {
+  "id": "pact_elder_power_default",
+  "event": "power_default",
+  "when": "Default, the marks come due",
+  "voice": "elder",
+  "en": "Patience, said the master. Time is up, said the bill. I am with the bill.",
+  "ja": "忍耐だ、と師は言った。時間切れだ、と請求書は言った。私は請求書の味方だ。"
+ },
+ {
+  "id": "pact_gent_power_collector",
+  "event": "power_collector",
+  "when": "the Debt Collector comes",
+  "voice": "gent",
+  "en": "Allow me to introduce my collector. He does not accept excuses.",
+  "ja": "取り立て人を紹介しよう。言い訳は受け取らない男だ。"
+ },
+ {
+  "id": "pact_lady_power_collector",
+  "event": "power_collector",
+  "when": "the Debt Collector comes",
+  "voice": "lady",
+  "en": "Run, if you like. He enjoys that part.",
+  "ja": "逃げてもいいのよ。彼、そこが一番好きなの。"
+ },
+ {
+  "id": "pact_elder_power_collector",
+  "event": "power_collector",
+  "when": "the Debt Collector comes",
+  "voice": "elder",
+  "en": "This is Gerald. Gerald collects. Do not look him in the eyes. He has none. It is awkward.",
+  "ja": "こちらはジェラルド。取り立て役だ。目を見るな。無いんだ。気まずいぞ。"
+ },
+ {
+  "id": "pact_gent_power_freeze",
+  "event": "power_freeze",
+  "when": "Asset Freeze",
+  "voice": "gent",
+  "en": "Your account has been frozen.",
+  "ja": "君の口座は凍結された。"
+ },
+ {
+  "id": "pact_lady_power_freeze",
+  "event": "power_freeze",
+  "when": "Asset Freeze",
+  "voice": "lady",
+  "en": "No more magic for you. How sad.",
+  "ja": "もう魔法は使えないわね。かわいそうに。"
+ },
+ {
+  "id": "pact_elder_power_freeze",
+  "event": "power_freeze",
+  "when": "Asset Freeze",
+  "voice": "elder",
+  "en": "A still lake has no waves. And you have no magic. See? That one worked.",
+  "ja": "静かな湖に波は無い。お前には魔力が無い。どうだ、うまくいったぞ。"
+ },
+ {
+  "id": "pact_gent_power_takeover",
+  "event": "power_takeover",
+  "when": "Hostile Takeover",
+  "voice": "gent",
+  "en": "Your company works for me now.",
+  "ja": "君の部下は今から私の部下だ。"
+ },
+ {
+  "id": "pact_lady_power_takeover",
+  "event": "power_takeover",
+  "when": "Hostile Takeover",
+  "voice": "lady",
+  "en": "They like me better. Can you blame them?",
+  "ja": "みんな私の方が好きみたい。無理もないわ。"
+ },
+ {
+  "id": "pact_elder_power_takeover",
+  "event": "power_takeover",
+  "when": "Hostile Takeover",
+  "voice": "elder",
+  "en": "Loyalty is a tree with deep roots. These had wheels. Hello, new friends!",
+  "ja": "忠誠とは根の深い木だ。こいつらのには車輪が付いていた。よろしくな、新しい友よ!"
+ },
+ {
+  "id": "pact_gent_power_blackmail",
+  "event": "power_blackmail",
+  "when": "Blackmail",
+  "voice": "gent",
+  "en": "It would be a shame if that letter were read aloud.",
+  "ja": "その手紙が読み上げられたら、残念なことになるな。"
+ },
+ {
+  "id": "pact_lady_power_blackmail",
+  "event": "power_blackmail",
+  "when": "Blackmail",
+  "voice": "lady",
+  "en": "I know what you did. Hit me, and everybody will.",
+  "ja": "あなたのしたこと、知ってるわ。殴れば皆に知れ渡るわよ。"
+ },
+ {
+  "id": "pact_elder_power_blackmail",
+  "event": "power_blackmail",
+  "when": "Blackmail",
+  "voice": "elder",
+  "en": "I have a letter about you. I have not read it. Fine, I read it. Twice. Wow.",
+  "ja": "お前についての手紙がある。読んではいない。いや、読んだ。二回。すごいな。"
+ },
+ {
+  "id": "pact_gent_power_marionette",
+  "event": "power_marionette",
+  "when": "Marionette",
+  "voice": "gent",
+  "en": "You move when I move. It is in the contract.",
+  "ja": "私が動けば君も動く。契約書にある。"
+ },
+ {
+  "id": "pact_lady_power_marionette",
+  "event": "power_marionette",
+  "when": "Marionette",
+  "voice": "lady",
+  "en": "Dance for me. No, not like that. Better.",
+  "ja": "踊ってちょうだい。違うわ、そうじゃない。そう、それ。"
+ },
+ {
+  "id": "pact_elder_power_marionette",
+  "event": "power_marionette",
+  "when": "Marionette",
+  "voice": "elder",
+  "en": "Be like water, I always say. Today, be like me. Left foot. Your other left!",
+  "ja": "水のようになれ、といつも言う。今日は私のようになれ。左足だ。そっちじゃない方の左!"
+ },
+ {
+  "id": "pact_gent_power_wall",
+  "event": "power_wall",
+  "when": "Ironclad",
+  "voice": "gent",
+  "en": "This agreement is ironclad.",
+  "ja": "この契約は鉄壁だ。"
+ },
+ {
+  "id": "pact_lady_power_wall",
+  "event": "power_wall",
+  "when": "Ironclad",
+  "voice": "lady",
+  "en": "You cannot even tear the paper. How cute.",
+  "ja": "紙一枚も破れないのね。可愛い。"
+ },
+ {
+  "id": "pact_elder_power_wall",
+  "event": "power_wall",
+  "when": "Ironclad",
+  "voice": "elder",
+  "en": "A wall of paper. Yes, paper. Laugh. Now hit it. Who is laughing now? Me.",
+  "ja": "紙の壁だ。そう、紙だ。笑え。さあ殴ってみろ。笑っているのは誰だ?私だ。"
+ },
+ {
+  "id": "pact_gent_power_void",
+  "event": "power_void",
+  "when": "Null and Void",
+  "voice": "gent",
+  "en": "I declare that null and void.",
+  "ja": "それは無効とする。"
+ },
+ {
+  "id": "pact_lady_power_void",
+  "event": "power_void",
+  "when": "Null and Void",
+  "voice": "lady",
+  "en": "Crossed out. As if it never happened.",
+  "ja": "消しておいたわ。最初から無かったみたいに。"
+ },
+ {
+  "id": "pact_elder_power_void",
+  "event": "power_void",
+  "when": "Null and Void",
+  "voice": "elder",
+  "en": "What is, is. What was, was. And what you just did, is not. I had an eraser.",
+  "ja": "在るものは在る。在ったものは在った。今のお前の技は、無い。消しゴムがあったのだ。"
+ },
+ {
+  "id": "pact_gent_power_counter",
+  "event": "power_counter",
+  "when": "Counteroffer lands",
+  "voice": "gent",
+  "en": "I have a counteroffer.",
+  "ja": "対案がある。"
+ },
+ {
+  "id": "pact_lady_power_counter",
+  "event": "power_counter",
+  "when": "Counteroffer lands",
+  "voice": "lady",
+  "en": "Was that your offer? Here is mine.",
+  "ja": "それがあなたの提示?これが私のよ。"
+ },
+ {
+  "id": "pact_elder_power_counter",
+  "event": "power_counter",
+  "when": "Counteroffer lands",
+  "voice": "elder",
+  "en": "Return to sender! I mean, the arrow returns to the bow. No, return to sender is better.",
+  "ja": "差出人に返送!いや、矢は弓に帰る、だ。いや、返送の方がいいな。"
+ },
+ {
+  "id": "pact_gent_power_insurance",
+  "event": "power_insurance",
+  "when": "Insurance is signed or pays out",
+  "voice": "gent",
+  "en": "You are covered. Read the small letters later.",
+  "ja": "君は保障される。細かい字は後で読むといい。"
+ },
+ {
+  "id": "pact_lady_power_insurance",
+  "event": "power_insurance",
+  "when": "Insurance is signed or pays out",
+  "voice": "lady",
+  "en": "Nobody breaks my things. And you are mine, on paper.",
+  "ja": "私の物は誰にも壊させない。書類上、あなたは私の物よ。"
+ },
+ {
+  "id": "pact_elder_power_insurance",
+  "event": "power_insurance",
+  "when": "Insurance is signed or pays out",
+  "voice": "elder",
+  "en": "The wise man carries an umbrella. The lucky man knows a man with an umbrella. That is me.",
+  "ja": "賢者は傘を持つ。幸運な者は傘を持つ者を知っている。それが私だ。"
+ },
+ {
+  "id": "pact_gent_power_rewrite",
+  "event": "power_rewrite",
+  "when": "Rewrite",
+  "voice": "gent",
+  "en": "Let us strike that last page.",
+  "ja": "最後のページは削除しよう。"
+ },
+ {
+  "id": "pact_lady_power_rewrite",
+  "event": "power_rewrite",
+  "when": "Rewrite",
+  "voice": "lady",
+  "en": "That did not happen. Say it with me.",
+  "ja": "今のは無かったこと。一緒に言って。"
+ },
+ {
+  "id": "pact_elder_power_rewrite",
+  "event": "power_rewrite",
+  "when": "Rewrite",
+  "voice": "elder",
+  "en": "The past cannot be changed. I changed it. Do not tell the other masters.",
+  "ja": "過去は変えられん。変えたがな。他の師匠には言うな。"
+ },
+ {
+  "id": "pact_gent_power_surrender",
+  "event": "power_surrender",
+  "when": "Surrender is offered",
+  "voice": "gent",
+  "en": "You may still sign. I would hurry.",
+  "ja": "まだ署名できるぞ。急いだ方がいい。"
+ },
+ {
+  "id": "pact_lady_power_surrender",
+  "event": "power_surrender",
+  "when": "Surrender is offered",
+  "voice": "lady",
+  "en": "Say please, and I let you live.",
+  "ja": "お願いします、と言えば生かしてあげる。"
+ },
+ {
+  "id": "pact_elder_power_surrender",
+  "event": "power_surrender",
+  "when": "Surrender is offered",
+  "voice": "elder",
+  "en": "To give up is also strength. Mostly mine. Sign here.",
+  "ja": "諦めるのも強さだ。主に私の強さだがな。ここに署名だ。"
+ },
+ {
+  "id": "pact_gent_power_finale",
+  "event": "power_finale",
+  "when": "Grand Finale",
+  "voice": "gent",
+  "en": "Ladies and gentlemen. The last note.",
+  "ja": "紳士淑女の皆様。最後の一音だ。"
+ },
+ {
+  "id": "pact_lady_power_finale",
+  "event": "power_finale",
+  "when": "Grand Finale",
+  "voice": "lady",
+  "en": "Listen. They are playing your song.",
+  "ja": "聞いて。あなたの曲よ。"
+ },
+ {
+  "id": "pact_elder_power_finale",
+  "event": "power_finale",
+  "when": "Grand Finale",
+  "voice": "elder",
+  "en": "Every song ends in silence. But first, very, very loud!",
+  "ja": "どんな歌も静寂で終わる。だがその前に、とんでもなくうるさいぞ!"
+ },
+ {
+  "id": "pact_gent_power_luck",
+  "event": "power_luck",
+  "when": "House Always Wins",
+  "voice": "gent",
+  "en": "The house always wins.",
+  "ja": "胴元は必ず勝つ。"
+ },
+ {
+  "id": "pact_lady_power_luck",
+  "event": "power_luck",
+  "when": "House Always Wins",
+  "voice": "lady",
+  "en": "Feeling lucky? Such a pity.",
+  "ja": "ツイてる気がする?残念ね。"
+ },
+ {
+  "id": "pact_elder_power_luck",
+  "event": "power_luck",
+  "when": "House Always Wins",
+  "voice": "elder",
+  "en": "Luck favours the prepared. I prepared the dice.",
+  "ja": "幸運は備えた者に味方する。私はサイコロに備えをした。"
+ },
+ {
+  "id": "pact_gent_power_trueform",
+  "event": "power_trueform",
+  "when": "True Form",
+  "voice": "gent",
+  "en": "You wished to see the owner. Here I am.",
+  "ja": "責任者に会いたいと言ったな。私だ。"
+ },
+ {
+  "id": "pact_lady_power_trueform",
+  "event": "power_trueform",
+  "when": "True Form",
+  "voice": "lady",
+  "en": "You wanted to see the real me. Too late to look away.",
+  "ja": "本当の私が見たかったのね。もう目はそらせないわ。"
+ },
+ {
+  "id": "pact_elder_power_trueform",
+  "event": "power_trueform",
+  "when": "True Form",
+  "voice": "elder",
+  "en": "I took off the robe! There was a robe under it. And horns. Behold!",
+  "ja": "衣を脱いだ!下にも衣があった。あと角だ。見よ!"
+ }
+]

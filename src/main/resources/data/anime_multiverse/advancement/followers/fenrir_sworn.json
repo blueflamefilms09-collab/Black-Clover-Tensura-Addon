@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/fenrir",
+  "display": {
+    "icon": {
+      "id": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.fenrir_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.fenrir_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_fenrir_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "fenrir:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_fenrir_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

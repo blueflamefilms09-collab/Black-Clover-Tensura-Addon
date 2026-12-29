@@ -1,0 +1,7 @@
+file,size,mode,rgb_colors,visible_pixels,luminance_range,source,review
+teacher_ultimate.png,16,scene,21,256,240,override,
+teacher_ultimate.png,32,scene,28,1024,243,automatic,
+teacher_ultimate.png,64,scene,42,4096,252,automatic,
+teacher_unique.png,16,cutout,17,140,240,override,
+teacher_unique.png,32,cutout,18,474,240,override,
+teacher_unique.png,64,cutout,42,1749,250,automatic,

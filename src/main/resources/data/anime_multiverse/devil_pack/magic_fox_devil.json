@@ -1,0 +1,73 @@
+{
+  "devil": "fox_devil",
+  "magic_name": "Kon Magic",
+  "theme": "Summon pieces of a giant many-eyed fox from far away: a hand sign, a word, a bite, a puff of smoke.",
+  "colours": {"primary": "#F2EEE6", "secondary": "#E0792B", "accent": "#FF5A1F"},
+  "own_magic_buff": {"stat": "summon and melee damage", "percent": 0.12, "why": "The Fox lends raw bulk and jaw strength; it fights for you rather than through you."},
+  "arts": [
+    {
+      "id": "kon_bite",
+      "name": "Kon!",
+      "type": "summon",
+      "canon_basis": "Kon: the contractor makes the fox hand sign and says Kon, and the Fox Devil's giant head appears to bite (Aki vs Katana Man).",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 12,
+      "range_blocks": 6,
+      "max_targets": 3,
+      "effect": "A 0.5 s smoke puff telegraphs, then a giant fox head bursts out and bites a 3-block cone in front. +50% damage against devils and summoned entities; -50% against targets that have Speed active (canon: hybrids dodge it). The Fox takes its fee: the caster loses 1 health on cast (NOT CANON price, design guess).",
+      "status_effects": [],
+      "counter": "Step out of the smoke puff during the 0.5 s telegraph; Speed halves the damage.",
+      "chant": "Kon!",
+      "worst_case_cost": "One cone hit check over 3 targets and one temporary head model for 1.5 s."
+    },
+    {
+      "id": "fox_paw_slam",
+      "name": "Fox Paw",
+      "type": "cone",
+      "canon_basis": "The Fox Devil's eye-covered paw is summoned and swats down several of Santa Claus's dolls.",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 8,
+      "range_blocks": 5,
+      "max_targets": 6,
+      "effect": "A huge clawed paw covered in eyes drops from a smoke cloud and slams a 5-block, 90-degree cone in front, knocking targets back 2 blocks.",
+      "status_effects": ["slowness I 2s"],
+      "counter": "Distance; the paw only reaches 5 blocks and has a 0.4 s wind-up.",
+      "chant": "Kon - paw!",
+      "worst_case_cost": "One cone check over 6 targets and one paw model for 1 s."
+    },
+    {
+      "id": "kyoto_smoke_step",
+      "name": "Kyoto Smoke Step",
+      "type": "teleport",
+      "canon_basis": "Partly canon: the Fox travels from Kyoto to its contractors and vanishes in a puff of smoke. The player teleport is NOT CANON, design guess.",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 10,
+      "range_blocks": 8,
+      "max_targets": 4,
+      "effect": "The caster vanishes in white smoke and reappears up to 8 blocks forward on a safe block. The smoke left behind blinds anyone standing in it.",
+      "status_effects": ["blindness 1s"],
+      "counter": "Cannot pass through walls; needs a safe landing block or it fails with no cooldown spent.",
+      "chant": "",
+      "worst_case_cost": "One line-of-sight raycast, one safe-block check, one 2-block smoke check over 4 targets."
+    },
+    {
+      "id": "blood_meal",
+      "name": "Blood Meal",
+      "type": "buff",
+      "canon_basis": "Blood consumption: the Fox regenerates fully after Katana Man slashes through its head.",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 30,
+      "range_blocks": 0,
+      "max_targets": 1,
+      "effect": "For 10 s, each hit from Kon! or Fox Paw heals the caster 2 health (max 3 heals). The Fox will not feed on a target that has Speed active (it hates the taste of hybrids).",
+      "status_effects": ["regeneration I 3s on the first heal"],
+      "counter": "Anti-heal, wither, or simply keeping Speed up.",
+      "chant": "",
+      "worst_case_cost": "A 10 s flag on the caster and up to 3 heal events."
+    }
+  ]
+}

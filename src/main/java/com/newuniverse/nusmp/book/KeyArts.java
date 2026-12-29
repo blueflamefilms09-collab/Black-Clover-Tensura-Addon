@@ -59,30 +59,11 @@ final class KeyArts {
         t.addEffect(slow(ticks, 1));
         t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 0));
         EnergyBridge.drain(t, p, 0.06);
-        ItemStack key = new ItemStack(com.newuniverse.nusmp.item.NUItems.MAGIC_KEY.get());   // 0.99: the physical key is back
+        ItemStack key = new ItemStack(com.newuniverse.nusmp.item.NUItems.MAGIC_KEY.get());
         if (!p.getInventory().add(key)) p.drop(key, false);
         int stored = Math.min(4, Math.min(4, i.getOrCreateTag().getInt(STOLEN)) + keyCount(p));
         p.displayClientMessage(net.minecraft.network.chat.Component.literal("Magic keys collected: " + stored + "/4"), true);
         return true;
-    }
-
-    /** 0.99 (restored): how many Magic Keys the player holds. */
-    private static int keyCount(ServerPlayer player) {
-        int count = 0;
-        for (ItemStack stack : player.getInventory().items)
-            if (stack.is(com.newuniverse.nusmp.item.NUItems.MAGIC_KEY.get())) count += stack.getCount();
-        return count;
-    }
-
-    /** 0.99 (restored): consumes up to count Magic Keys from the player's inventory. */
-    private static void consumeKeys(ServerPlayer player, int count) {
-        for (ItemStack stack : player.getInventory().items) {
-            if (count <= 0) return;
-            if (!stack.is(com.newuniverse.nusmp.item.NUItems.MAGIC_KEY.get())) continue;
-            int consumed = Math.min(count, stack.getCount());
-            stack.shrink(consumed);
-            count -= consumed;
-        }
     }
 
     // ================================================================ Keyhole Prison
@@ -235,12 +216,11 @@ final class KeyArts {
     }
 
     // ================================================================ Janus Abigail
-    /** Janus Abigail: the magical space opens: 6 doors (+1 per stolen charge or held Magic Key, up to 10) appear around you and each looses a different stolen spell. */
+    /** Janus Abigail: the magical space opens: 6 doors (+1 per stolen charge, up to 10) appear around you and each looses a different stolen spell. */
     static boolean janusAbigail(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         LivingEntity first = GrimoireBook.target(p, 40);
         Vec3 aim = first != null ? centre(first) : GrimoireBook.aim(p, 40);
         var tag = i.getOrCreateTag();
-        // 0.99 (restored): the physical Magic Keys the player holds add doors and are spent
         int collected = keyCount(p);
         int legacyCharges = Math.min(4, tag.getInt(STOLEN));
         int usedKeys = Math.min(4 - legacyCharges, collected);
@@ -258,7 +238,7 @@ final class KeyArts {
             double ang = Math.PI * (k + 0.5) / doors;                       // a half ring from left to right, above and around
             Vec3 pos = p.position().add(side.scale(-Math.cos(ang) * 3.2)).add(dir.scale(Math.sin(ang) * 1.5 - 0.5)).add(0, 2.2 + 0.5 * Math.sin(ang), 0);
             final int kind = k % 4;
-            b.vfx(p, VfxShape.KEY_FX2, pos, pos.add(0, 0.5, 0), 36, 0.8f);
+            b.vfx(p, VfxShape.KEY_FX2, pos, pos.add(dir.scale(0.5)), 36, 0.8f);
             SpellRuntime.later(level, 6 + k * 3, () -> {
                 if (!p.isAlive()) return;
                 Vec3 v = aim.subtract(pos).normalize().scale(1.6);
@@ -277,6 +257,23 @@ final class KeyArts {
         return true;
     }
 
+    private static int keyCount(ServerPlayer player) {
+        int count = 0;
+        for (ItemStack stack : player.getInventory().items)
+            if (stack.is(com.newuniverse.nusmp.item.NUItems.MAGIC_KEY.get())) count += stack.getCount();
+        return count;
+    }
+
+    private static void consumeKeys(ServerPlayer player, int count) {
+        for (ItemStack stack : player.getInventory().items) {
+            if (count <= 0) return;
+            if (!stack.is(com.newuniverse.nusmp.item.NUItems.MAGIC_KEY.get())) continue;
+            int consumed = Math.min(count, stack.getCount());
+            stack.shrink(consumed);
+            count -= consumed;
+        }
+    }
+
     // ================================================================ Doom's Gate
     /** Doom's Gate: pays most of your remaining life and a quarter of your magic; after 2.5 s a great door looses one gargantuan beam. */
     static boolean doomsGate(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
@@ -290,7 +287,7 @@ final class KeyArts {
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 1));
         ServerLevel level = p.serverLevel();
         b.castCircle(p, 2f);
-        b.vfx(p, VfxShape.KEY_FX2, door, door, 70, 3.2f);
+        b.vfx(p, VfxShape.KEY_FX2, door, door.add(dir.scale(0.5)), 70, 3.2f);
         SpellRuntime.later(level, 50, () -> {
             if (!p.isAlive()) return;
             b.vfx(p, VfxShape.KEY_FX1, door, end, 24, 1.8f);

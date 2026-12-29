@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:followers/summoner_echo",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_astrel.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_astrel.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_summoner_astrel": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "summoner.astrel"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_summoner_astrel"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "devil": "mard_geer",
+  "magic_name": "Thorn Curse",
+  "theme": "Underworld King's rose-thorn Curse: binding vines, rose bombs and the erasing mist of Memento Mori.",
+  "colours": {
+    "primary": "#2A0F2E",
+    "secondary": "#6B1B3A",
+    "accent": "#E0306A"
+  },
+  "own_magic_buff": {
+    "stat": "spell power",
+    "percent": 0.3,
+    "why": "Leader of Tartaros and keeper of the Book of E.N.D.; his Curse Power is called immense, enough to grow plants the size of the Celestial Spirit King."
+  },
+  "arts": [
+    {
+      "id": "thorns",
+      "name": "Thorns",
+      "type": "zone",
+      "canon_basis": "Thorns (Ibara)",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 8,
+      "range_blocks": 16,
+      "max_targets": 3,
+      "effect": "Vines burst from the ground under up to 3 targets and wrap them, rooting them in place with light piercing damage.",
+      "status_effects": [
+        "slowness V 2s"
+      ],
+      "counter": "Fire burns the vines early (root ends on fire damage); Anti-Magic; staying airborne.",
+      "chant": "Be bound.",
+      "worst_case_cost": "3 vine models, 1 root check per target, 2s."
+    },
+    {
+      "id": "thorn_garden",
+      "name": "Thorn Garden",
+      "type": "zone",
+      "canon_basis": "Thorn Garden (Ibara no Sono)",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 16,
+      "range_blocks": 20,
+      "max_targets": 6,
+      "effect": "Six huge thorned tendrils erupt in a ring of radius 4 around a chosen point and stab inward once, then hold for 2s as a fence.",
+      "status_effects": [
+        "slowness III 3s"
+      ],
+      "counter": "Leave the ring during the 0.6s telegraph; flight; Anti-Magic.",
+      "worst_case_cost": "6 tendril models, one hit check each, 3s lifetime."
+    },
+    {
+      "id": "rose_explosion",
+      "name": "Explosion",
+      "type": "projectile",
+      "canon_basis": "Explosion (Bakuha)",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 10,
+      "range_blocks": 24,
+      "max_targets": 4,
+      "effect": "Flicks a rose of Curse Power onto a target; it sticks and blooms into a 3-block blast after 1s.",
+      "status_effects": [
+        "nausea 2s"
+      ],
+      "counter": "Removing it with a cleanse; shields; Mard Geer's own Thorn Shield is not a counter.",
+      "worst_case_cost": "1 homing projectile, 1 delayed area hit (radius 3, 4 targets)."
+    },
+    {
+      "id": "dea_yggdrasil",
+      "name": "Dea Yggdrasil",
+      "type": "beam",
+      "canon_basis": "Dea Yggdrasil",
+      "damage_scale": "extreme",
+      "mana_cost": "high",
+      "cooldown_s": 28,
+      "range_blocks": 30,
+      "max_targets": 3,
+      "effect": "A spinning sphere forms on the palm and fires a thick wooden beam that bends once toward the nearest target, piercing up to 3 in a line.",
+      "status_effects": [
+        "slowness II 3s"
+      ],
+      "counter": "Breaking line of sight before the bend; Devil Slayer magic halves it; massive shields.",
+      "worst_case_cost": "1 beam raycast (30 blocks, 1 bend), 3 hits."
+    },
+    {
+      "id": "thorn_shield",
+      "name": "Thorn Shield",
+      "type": "shield",
+      "canon_basis": "Thorn-imbued shield repelling attacks (unnamed)",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 18,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "A dome of interlaced thorns surrounds the holder for 3s, blocking projectiles and dealing light damage to melee attackers.",
+      "status_effects": [
+        "resistance II 3s"
+      ],
+      "counter": "Fire damage breaks it after 2 hits; piercing beams.",
+      "worst_case_cost": "1 shield entity, 3s."
+    },
+    {
+      "id": "curse_shockwave",
+      "name": "Curse Shockwave",
+      "type": "aura",
+      "canon_basis": "Omnidirectional Curse Power shockwave (unnamed)",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 12,
+      "range_blocks": 6,
+      "max_targets": 8,
+      "effect": "A burst of combustible Curse Power throws everyone within 6 blocks far back.",
+      "status_effects": [
+        "slowness I 2s"
+      ],
+      "counter": "Knockback resistance; being out of range.",
+      "worst_case_cost": "1 area check radius 6, up to 8 knockbacks."
+    },
+    {
+      "id": "absorption_mard",
+      "name": "Absorption",
+      "type": "shield",
+      "canon_basis": "Absorption Curse (borrowed from Franmalth)",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 22,
+      "range_blocks": 4,
+      "max_targets": 1,
+      "effect": "For 1.5s the open palm swallows the next magic projectile or beam that hits the holder and turns it into healing.",
+      "status_effects": [
+        "regeneration II 3s"
+      ],
+      "counter": "Melee and non-magic arrows; timing it wrong.",
+      "worst_case_cost": "1 projectile intercept, 1.5s window."
+    },
+    {
+      "id": "etherious_form_mard",
+      "name": "Etherious Form: Underworld King",
+      "type": "buff",
+      "canon_basis": "Etherious Form (bat wings, horns, claws)",
+      "damage_scale": "mid",
+      "mana_cost": "high",
+      "cooldown_s": 60,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "For 15s the holder gains wings (short glide dashes), claws and greater strength and toughness.",
+      "status_effects": [
+        "strength II 15s",
+        "resistance I 15s",
+        "speed I 15s"
+      ],
+      "counter": "Devil Slayer magic; Anti-Magic ends it early.",
+      "worst_case_cost": "1 buff, 15s."
+    }
+  ],
+  "ultimate": {
+    "id": "memento_mori",
+    "name": "Memento Mori",
+    "type": "ultimate",
+    "canon_basis": "Memento Mori, the Curse made to erase Zeref",
+    "damage_scale": "extreme",
+    "mana_cost": "high",
+    "cooldown_s": 300,
+    "range_blocks": 16,
+    "max_targets": 1,
+    "effect": "Paralyzing mist wraps one target for 1.5s, then a pillar of dark spirits rises. Non-boss mobs with 100 max health or less are erased (removed, no drops, no XP). Players and bigger mobs take damage capped at 50% of max health (bosses 20%). Never a guaranteed kill on players.",
+    "status_effects": [
+      "slowness VI 1.5s",
+      "darkness 4s"
+    ],
+    "counter": "Devil Slayer magic holders are immune; leave the mist during the 1.5s wind-up; Anti-Magic cancels the cast.",
+    "worst_case_cost": "1 target, 1 pillar effect, 4s total."
+  }
+}

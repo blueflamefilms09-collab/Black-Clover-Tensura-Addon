@@ -1,0 +1,157 @@
+{
+ "id": "haori",
+ "plan": "person",
+ "material": "cloth",
+ "colors": {
+  "main": "#261e3c",
+  "accent": "#e1bb55",
+  "dark": "#140f22",
+  "eye": "#ff4adc",
+  "glow": "#ff4adc",
+  "skin": "#eee4e5",
+  "hair": "#eee4e5",
+  "brow": "#eee4e5",
+  "cloth": "#261e3c",
+  "gold": "#e2ba4d",
+  "metal": "#c5c9d3",
+  "belly": "#e1bb55",
+  "horn": "#d3a33d",
+  "paper": "#f4ecd8",
+  "steel": "#c5c9d3",
+  "stone": "#8d8e9d",
+  "white": "#f3f1f4",
+  "sash": "#e2ba4d",
+  "cape": "#3b3155",
+  "pants": "#140f22",
+  "chest": "#261e3c",
+  "ribbon": "#e1bb55",
+  "lip": "#a33a3a",
+  "bone": "#e8dfc8",
+  "lace": "#f3f1f4",
+  "red": "#a41d22",
+  "obi": "#ab8eca",
+  "hem": "#e2ba4d",
+  "wax": "#f4ecd8",
+  "joint": "#140f22"
+ },
+ "options": {
+  "outfit": "custom",
+  "face": "grin",
+  "hair": "short",
+  "cape": true,
+  "skirt": 9,
+  "horns": "curved"
+ },
+ "extras": [
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    28.4,
+    -4.6
+   ],
+   "box": [
+    8.4,
+    7.6,
+    0.8
+   ],
+   "color": "skin"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -2,
+    29,
+    -5.2
+   ],
+   "box": [
+    1.6,
+    1.2800000000000002,
+    0.5
+   ],
+   "color": "eye"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    2,
+    29,
+    -5.2
+   ],
+   "box": [
+    1.6,
+    1.2800000000000002,
+    0.5
+   ],
+   "color": "eye"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    27,
+    -5.2
+   ],
+   "box": [
+    1,
+    2.6,
+    0.5
+   ],
+   "color": "accent"
+  },
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    0,
+    14.6,
+    -3.4
+   ],
+   "box": [
+    6,
+    3,
+    1
+   ],
+   "color": "accent"
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    -2.6,
+    31.6,
+    -4.4
+   ],
+   "to": [
+    -4,
+    36,
+    -4.4
+   ],
+   "w": 2.6,
+   "d": 1,
+   "color": "skin"
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    2.6,
+    31.6,
+    -4.4
+   ],
+   "to": [
+    4,
+    36,
+    -4.4
+   ],
+   "w": 2.6,
+   "d": 1,
+   "color": "skin"
+  }
+ ],
+ "scale": 1.008
+}

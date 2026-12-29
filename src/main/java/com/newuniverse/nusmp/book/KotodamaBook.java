@@ -49,12 +49,13 @@ public class KotodamaBook extends GrimoireBook {
 
     @Override protected List<BookPage> familyPages() { return pages; }
 
-    /** Every word is open from the start (no mastery gate): the cost and the creative / Zagred gate are the limit. */
+    /** Every word is open from the start (no mastery gate), but the Ultimate opens with its own gate: the cost and the creative / Zagred gate are the limit. */
     @Override
     public boolean usable(ManasSkillInstance i, LivingEntity e, int mode) {
         if (mode < familyCount()) {
-            if (!isUnlocked(i, mode) && e instanceof ServerPlayer) unlock(i, mode);
-            return true;
+            boolean ultimate = com.newuniverse.nusmp.ultimate.UltimateRegistry.isUltimatePage(page(mode).id());
+            if (!isUnlocked(i, mode) && e instanceof ServerPlayer p && (!ultimate || com.newuniverse.nusmp.ultimate.UltimatePages.block(this, page(mode), p, i) == null)) unlock(i, mode);
+            return !ultimate || isUnlocked(i, mode);
         }
         return super.usable(i, e, mode);
     }

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/m25",
+  "display": {
+    "icon": {
+      "id": "minecraft:mace"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.big_friend.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.big_friend.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_neworder_deed_big_friend": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "neworder.deed",
+        "arg": "big_friend"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_neworder_deed_big_friend"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

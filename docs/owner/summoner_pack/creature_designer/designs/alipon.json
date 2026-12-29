@@ -1,0 +1,22 @@
+{
+ "id": "alipon",
+ "plan": "insect",
+ "material": "chitin",
+ "colors": {
+  "main": "#7a2f22",
+  "accent": "#3c1712",
+  "belly": "#a5523a",
+  "dark": "#2a100d",
+  "horn": "#1d0c0a",
+  "eye": "#1f1a18"
+ },
+ "options": {
+  "height": 10,
+  "abdomen": 8,
+  "length": 13,
+  "wings": false,
+  "stinger": false,
+  "reach": 10,
+  "head": 7.5
+ }
+}

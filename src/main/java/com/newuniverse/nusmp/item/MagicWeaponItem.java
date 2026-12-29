@@ -13,7 +13,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -28,11 +27,14 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,8 +60,29 @@ public class MagicWeaponItem extends SwordItem {
         RIMEHEART(Tiers.NETHERITE, 5, -2.4f, "Glacial Matrix Burst", "Vents the blade's stored mana as a frost shockwave: erases spells within 5 blocks, freezes and slows everything caught. Critical hits shatter a smaller burst around the target; paired with a second magic sword the burst recharges 40% faster.", 200, false),
         // 0.52: Zagred's quill-blade (docs/zagred_boss_gdd.md 3.1)
         LAST_WORD(Tiers.NETHERITE, 5, -1.8f, "Sentence", "Writes a short sentence of glyph letters along your line of sight that detonates in reading order. Every hit leaves a struck-out mark: three marks within 5 s strip a buff and one layer of a barrier (20 s cooldown).", 400, false),
-        // 0.99: the first Wizard King's legacy sword (Lemiel Silvamillion Clover's Elsdocia)
-        ELSDOCIA(Tiers.NETHERITE, 6, -2.8f, "Legacy Release", "Absorbs magic from struck foes, stores the charge, and releases it as a broad arcane rift. The stored souls lend their strength; Key Magic opens the rift farther.", 360, false);
+        ELSDOCIA(Tiers.NETHERITE, 6, -2.8f, "Legacy Release", "Absorbs magic from struck foes, stores the charge, and releases it as a broad arcane rift. The stored souls lend their strength; Key Magic opens the rift farther.", 360, false),
+        // 0.100: the weapons of the "Custom weapon i want added" reference sheets (logic in ReferenceWeapons)
+        QUICKLINGS_IVY(Tiers.DIAMOND, 2, -1.6f, "Ensnaring Ivy", "Ivy lashes out 12 blocks: everything it catches is rooted and poisoned. Critical hits ensnare for free.", 160, false),
+        MAGEBANE_LONGSWORD(Tiers.NETHERITE, 4, -2.4f, "Dispel Surge", "A turquoise surge strips a buff from foes ahead, jams their casting, erases spells around you and hardens you for 5 s.", 200, false),
+        PRISM_BLADE(Tiers.NETHERITE, 4, -2.4f, "Blinding Flash", "The blade flares through the whole spectrum: every foe within 10 blocks is burned, blinded and lit up.", 240, false),
+        THUNDERCLEAVE(Tiers.NETHERITE, 7, -3.2f, "Thunder Arc", "A thunderous arc 8 blocks wide hurls foes back, slows and deafens them. Every hit arcs to a second foe.", 260, false),
+        BLOODBOUND_KATANA(Tiers.NETHERITE, 5, -2.1f, "Bloodflare", "Hits store Blood Charges (max 10) that bite on every blow. Bloodflare spends them all in a 14-block crimson slash and heals you.", 100, false),
+        PERMAFROST_SABRE(Tiers.NETHERITE, 4, -2.0f, "Whirlwind Frost", "A freezing spin hits everything within 5 blocks. Held with the Cyclone Rapier in the other hand: Boreal Fusion, 8 blocks and lifting.", 180, false),
+        CYCLONE_RAPIER(Tiers.DIAMOND, 2, -1.6f, "Cyclone Thrust", "Spin through up to 5 blocks, flinging foes into the air. With the Permafrost Sabre in the other hand: Boreal Fusion.", 160, false),
+        // the two crossbows of the "Magic Item Compendium I" sheet (logic in BoltArts, reached through ReferenceWeapons)
+        BOLT_THROWER(Tiers.DIAMOND, 1, -2.0f, "Force Bolt", "Looses a bolt of pure force up to 48 blocks: no ammunition, and armour does not turn it. Every bolt leaves a Thrower's Mark on the foe.", 24, false),
+        CROSSBOW_OF_SWIFT_DEATH(Tiers.DIAMOND, 2, -2.2f, "Notched Bolt", "Looses a bolt that may crit, likelier the more wounded the foe. A crit is Swift Death: it executes a foe under 15% health and frightens the rest.", 40, false),
+        // the Club of Rot and the Doom Hammer of the same sheet (logic in RotDoomArts, reached through ReferenceWeapons)
+        CLUB_OF_ROT(Tiers.DIAMOND, 6, -3.0f, "Putrid Slam", "A green shockwave rots everything within 5 blocks (two Rot stacks) and withers the plants and crops under it. Every hit inflicts Rot: Poison, Weakness and a rotting maximum health, spreading to nearby foes.", 180, false),
+        DOOM_HAMMER(Tiers.NETHERITE, 8, -3.3f, "Doom Slam", "Leap and slam down: a ring of cracks and a shockwave 6 blocks wide throws foes up and stuns them briefly (bosses are only staggered). Used in mid-air it dives instead, and the longer the fall the harder it lands.", 240, false),
+        // the Magebane Shield and the Weapon of Resurgence (logic in MagebaneShieldArts / ResurgenceArts, reached through ReferenceWeapons)
+        MAGEBANE_SHIELD(Tiers.IRON, 0, -2.4f, "Spellbreak Parry", "Raises the shield for 2 s: projectiles are turned back at their caster, spell bolts are erased and returned, and magic or missile damage is cancelled and thrown back. Held in either hand, magic damage you take is cut by a third.", 360, false),
+        WEAPON_OF_RESURGENCE(Tiers.DIAMOND, 3, -2.4f, "Resurgent Smite", "A radiant burst 7 blocks wide mends you and your allies (more the fuller your Lay on Hands pool) and cleanses an affliction; undead and demons are burned, everyone else is dazzled. Every hit mends you and a wounded ally.", 220, false),
+        // the Brooch Pin and the Hand of Providence (logic in BroochPinArts / HandOfProvidenceArts, reached through ReferenceWeapons; the first stopgap, PinProvidenceArts, is kept but no longer wired)
+        BROOCH_PIN(Tiers.DIAMOND, 0, -0.8f, "Piercing Pin", "A quick lunge of up to 7 blocks: every foe on the line is run through (armour does not stop the pin) and slowed, and the first is struck from behind as you land past it.", 100, false),
+        HAND_OF_PROVIDENCE(Tiers.NETHERITE, 2, -1.8f, "Laying On of Hands", "Lays the gauntlet on the ally you are looking at within 6 blocks, or on yourself: a big mend, Regeneration, and every curse and poison cleansed.", 200, false),
+        // 1.19.0: the cook's tool of the dungeon (logic in ButcherArts; the carcass cuts went with the Living Dungeon in 1.58.0)
+        BUTCHER_CLEAVER(Tiers.IRON, 4, -2.4f, "Anatomical Cut", "A precise cut at the weak point: armour does not stop it and the wound bleeds.", 160, false);
 
         final Tier tier; final int damage; final float speed; final String ability, desc; final int cooldown; final boolean demon;
         Kind(Tier t, int d, float s, String a, String desc, int cd, boolean demon) {
@@ -71,7 +94,7 @@ public class MagicWeaponItem extends SwordItem {
 
     public MagicWeaponItem(Kind kind) {
         super(kind.tier, new Item.Properties().attributes(attributes(kind))
-                .rarity(kind.demon || kind == Kind.RIMEHEART || kind == Kind.ELSDOCIA ? Rarity.EPIC : Rarity.RARE).fireResistant());
+                .rarity(kind.demon || kind == Kind.RIMEHEART || kind == Kind.ELSDOCIA || kind == Kind.PRISM_BLADE || kind == Kind.THUNDERCLEAVE || kind == Kind.BLOODBOUND_KATANA ? Rarity.EPIC : Rarity.RARE).fireResistant());
         this.kind = kind;
     }
 
@@ -82,11 +105,13 @@ public class MagicWeaponItem extends SwordItem {
     }
 
     private static final net.minecraft.resources.ResourceLocation RIMEHEART_STANCE =
-            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("nusmp", "rimeheart_stance");
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "rimeheart_stance");
 
     /** Sword attributes; the Rimeheart also roots its wielder a little (knockback resistance while held). */
     private static net.minecraft.world.item.component.ItemAttributeModifiers attributes(Kind kind) {
-        var a = SwordItem.createAttributes(kind.tier, kind.damage, kind.speed);
+        // 1.97.0: the base damage is the grade range of the weapon type (relics/GradeDamage via WeaponGrades); Elsdocia is not listed and keeps its own number
+        float dmg = (float) (com.newuniverse.nusmp.relics.WeaponGrades.damageOr(kind.name(), kind.damage + 1.0 + kind.tier.getAttackDamageBonus()) - 1.0 - kind.tier.getAttackDamageBonus());
+        var a = SwordItem.createAttributes(kind.tier, dmg, kind.speed);
         if (kind == Kind.RIMEHEART)
             a = a.withModifierAdded(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE,
                     new net.minecraft.world.entity.ai.attributes.AttributeModifier(RIMEHEART_STANCE, 0.25,
@@ -132,6 +157,13 @@ public class MagicWeaponItem extends SwordItem {
         return s;
     }
 
+    /** 1.97.0: Elsdocia is Genesis grade: its name wears the Genesis colour. */
+    @Override
+    public Component getName(ItemStack stack) {
+        Component n = super.getName(stack);
+        return kind == Kind.ELSDOCIA ? n.copy().withStyle(com.newuniverse.nusmp.relics.Grade.GENESIS.colour()) : n;
+    }
+
     @Override
     public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity holder, int slot, boolean selected) {
         if (level.isClientSide || level.getGameTime() % 20 != 0) return;
@@ -151,14 +183,38 @@ public class MagicWeaponItem extends SwordItem {
         return o.equals(p.getUUID());
     }
 
+    // ---------------------------------------------------------------- the shield: a real shield (1.15.0)
+    /** The Magebane Shield blocks like a vanilla shield: hold right-click; LivingEntity#isBlocking reads these three. */
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) { return kind == Kind.MAGEBANE_SHIELD ? UseAnim.BLOCK : super.getUseAnimation(stack); }
+
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity user) { return kind == Kind.MAGEBANE_SHIELD ? 72000 : super.getUseDuration(stack, user); }
+
+    @Override
+    public boolean canPerformAction(ItemStack stack, ItemAbility ability) {
+        if (kind == Kind.MAGEBANE_SHIELD && ability == ItemAbilities.SHIELD_BLOCK) return true;
+        return super.canPerformAction(stack, ability);
+    }
+
     // ---------------------------------------------------------------- technique
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (kind == Kind.MAGEBANE_SHIELD) {                                           // hold to block; the parry and the surge are extras on top
+            if (!level.isClientSide && player instanceof ServerPlayer p) {
+                if (!usableBy(stack, p)) { GrimoireBook.fail(p, "This shield answers only to its owner."); return InteractionResultHolder.fail(stack); }
+                if (p.isShiftKeyDown() && MagebaneShieldArts.surge(p)) return InteractionResultHolder.success(stack);
+                MagebaneShieldArts.raised(p);
+            }
+            player.startUsingItem(hand);
+            return InteractionResultHolder.consume(stack);
+        }
         if (level.isClientSide || !(player instanceof ServerPlayer p)) return InteractionResultHolder.pass(stack);
         if (!usableBy(stack, p)) { GrimoireBook.fail(p, "This sword answers only to its owner."); return InteractionResultHolder.fail(stack); }
+        if (kind == Kind.ELSDOCIA && ElsdociaArts.use(p, stack, this)) return InteractionResultHolder.success(stack);   // 1.97.0: lineage claim, learned magics (shift cycles, click casts)
         if (p.isShiftKeyDown() && WeaponArts.alt(kind) != null) {                    // 0.52: the second technique (sneak + right-click)
-            WeaponArts.tryAlt(p, kind, stack);
+            WeaponArts.tryAlt(p, kind);
             return InteractionResultHolder.success(stack);
         }
         if (!technique(p, stack)) return InteractionResultHolder.fail(stack);
@@ -180,8 +236,7 @@ public class MagicWeaponItem extends SwordItem {
         for (Projectile pr : p.serverLevel().getEntitiesOfClass(Projectile.class, box)) if (pr.getOwner() != p) pr.discard();
     }
 
-    /** 0.99: the stack being used (Elsdocia reads/writes its stored charge in it). */
-    private boolean technique(ServerPlayer p, ItemStack stack) {
+    boolean technique(ServerPlayer p, ItemStack stack) {
         Vec3 eye = p.getEyePosition(), look = p.getViewVector(1f);
         switch (kind) {
             case DEMON_SLASHER_KATANA -> {
@@ -243,10 +298,13 @@ public class MagicWeaponItem extends SwordItem {
             case DEMON_DWELLER -> {
                 Vec3 end = eye.add(look.scale(16));
                 eraseProjectiles(p, new AABB(eye, end).inflate(1.2));
+                CustomData storedData = stack.get(DataComponents.CUSTOM_DATA);
+                int stored = storedData == null ? 0 : Math.min(5, storedData.copyTag().getInt("DwellerCharge"));
+                if (stored > 0) CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.putInt("DwellerCharge", 0));
                 SpellRuntime.bolt(p, eye, look.scale(1.8), 1.0, 9, true, null, (b, t) -> {
-                    hit(p, t, 10);
+                    hit(p, t, 10 + stored * 2);
                     stripOne(t);
-                    t.knockback(1.0, p.getX() - t.getX(), p.getZ() - t.getZ());
+                    t.knockback(1.0 + stored * 0.1, p.getX() - t.getX(), p.getZ() - t.getZ());
                 }, null);
                 VfxSpawn.send(p.serverLevel(), VfxShape.ANTI_MAGIC_SLASH, eye, end, 0xFF2A0A30, 16, 1.4f);
             }
@@ -287,7 +345,7 @@ public class MagicWeaponItem extends SwordItem {
             }
             case ELSDOCIA -> {
                 CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-                int charge = data == null ? 0 : Mth.clamp(data.copyTag().getInt("ElsdociaCharge"), 0, ELSDOCIA_MAX);
+                int charge = data == null ? 0 : Mth.clamp(data.copyTag().getInt("ElsdociaCharge"), 0, 1000);
                 if (charge <= 0) {
                     GrimoireBook.fail(p, "Elsdocia has not absorbed enough magic to release.");
                     return false;
@@ -315,6 +373,7 @@ public class MagicWeaponItem extends SwordItem {
                 }
                 VfxSpawn.send(p.serverLevel(), VfxShape.WIND_SLASH, eye, eye.add(look.scale(5)), 0xFFF4F8FF, 16, 1.6f);
             }
+            default -> { if (!ReferenceWeapons.technique(p, kind, stack)) return false; }          // 0.100
         }
         return true;
     }
@@ -333,6 +392,7 @@ public class MagicWeaponItem extends SwordItem {
             p.getPersistentData().putLong("nusmp_redact_cd", now + 400);
             stripOne(target);
             if (target instanceof com.newuniverse.nusmp.entity.ZagredBossEntity z) z.breakBarrierLayer();
+            else if (target instanceof com.newuniverse.nusmp.arc.zagred.ZagredBoss zb) zb.breakWardLayer();      // 1.60.0: the remade Zagred
             VfxSpawn.send(p.serverLevel(), VfxShape.KOTO_SHATTER, target.getBoundingBox().getCenter(), target.position(), 0xFFFFFFFF, 20, 1.6f);
             p.displayClientMessage(Component.literal("Struck out!").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
             n = 0;
@@ -351,11 +411,12 @@ public class MagicWeaponItem extends SwordItem {
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         boolean r = super.hurtEnemy(stack, target, attacker);
-        if (attacker instanceof ServerPlayer p) {
+        if (attacker instanceof ServerPlayer p && usableBy(stack, p)) {
             switch (kind) {
                 case MIASMA_KATANA -> target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
-                case DEMON_SLAYER, DEMON_DWELLER, DEMON_SLASHER_KATANA -> stripOne(target);
-                case DEMON_DESTROYER, LICHT_DESTROYER -> { for (int k = 0; k < 3; k++) stripOne(target); }
+                case DEMON_SLAYER, DEMON_DWELLER, DEMON_SLASHER_KATANA -> { if (AntiMagic.isUser(p)) stripOne(target); }
+                case DEMON_DESTROYER -> { if (AntiMagic.isUser(p)) for (int k = 0; k < 3; k++) stripOne(target); }
+                case LICHT_DESTROYER -> { for (int k = 0; k < 3; k++) stripOne(target); }
                 case RIMEHEART -> {
                     target.setTicksFrozen(Math.min(target.getTicksRequiredToFreeze() + 100, target.getTicksFrozen() + (pairedBlade(p) ? 80 : 50)));
                     target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0));
@@ -367,45 +428,58 @@ public class MagicWeaponItem extends SwordItem {
                 case LAST_WORD -> redactMark(p, target);
                 default -> {}
             }
-            if (kind == Kind.ELSDOCIA) absorbElsdocia(stack, target);   // 0.99: the legacy blade drinks the magic it cuts
+            if (ReferenceWeapons.isReference(kind)) ReferenceWeapons.onHit(p, stack, target, kind);   // 0.100
+            if (kind == Kind.ELSDOCIA) absorbElsdocia(stack, target);
+            if (kind == Kind.DEMON_DWELLER && AntiMagic.isUser(p)) absorbDweller(stack, target, p);
             WeaponArts.fullSwing(p, target, kind);                                 // 0.52: the weapon's signature strike on a full swing
-            if (kind.demon) AntiMagic.addAmp(p, 10);
+            if (kind.demon && AntiMagic.isUser(p)) AntiMagic.addAmp(p, 10);
         }
         return r;
     }
 
-    /** 0.99: Elsdocia's stored charge cap (the CustomData tag "ElsdociaCharge"). */
-    public static final int ELSDOCIA_MAX = 1000;
-
-    /** 0.99: absorbs a fraction of the struck foe's magicule pool into the sword's charge (Elsdocia).
-     *  Quantized: the drain and the charge use the same conversion (energy per charge point = maxMagicule / ELSDOCIA_MAX,
-     *  so a full drain = ELSDOCIA_MAX points), capped at 20 points (2% of maxMagicule) per hit. */
-    private static void absorbElsdocia(ItemStack stack, LivingEntity target) {
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        int current = data == null ? 0 : Math.max(0, Math.min(ELSDOCIA_MAX, data.copyTag().getInt("ElsdociaCharge")));
-        int headroom = ELSDOCIA_MAX - current;
-        if (headroom <= 0) return;
+    private static void absorbDweller(ItemStack stack, LivingEntity target, ServerPlayer wielder) {
+        CustomData currentData = stack.get(DataComponents.CUSTOM_DATA);
+        if (currentData != null && currentData.copyTag().getInt("DwellerCharge") >= 5) return;
         var existence = TensuraStorages.getExistenceFrom(target);
         if (existence == null) return;
-        double max = EnergyHelper.getMaxMagicule(target), currentMagic = existence.getMagicule();
-        if (max <= 0 || currentMagic <= 0) return;
-        double perPoint = max / ELSDOCIA_MAX;                                      // the energy one charge point represents
-        int available = (int) Math.floor(currentMagic / perPoint);               // whole points the target can give
-        int gained = Math.min(Math.min(available, headroom), 20);                 // cap per-hit absorption at 20 points (2% of max)
-        if (gained <= 0) return;                                                  // too little to charge anything: don't drain
-        double drain = gained * perPoint;
-        if (drain > currentMagic) { gained = (int) Math.floor(currentMagic / perPoint); if (gained <= 0) return; drain = gained * perPoint; }
-        existence.setMagicule(currentMagic - drain);
-        existence.markDirty();
-        final int add = gained;
+        double max = EnergyHelper.getMaxMagicule(target), current = existence.getMagicule();
+        if (max <= 0 || current <= 0) return;
+        double absorbed = Math.min(current, Math.max(1, max * 0.015));
+        if (com.newuniverse.nusmp.NUConfig.WEAPON_DRAINS_TARGET.get()) {                  // 1.113.0: off by default, the weapon only charges and takes nothing from the target
+            existence.setMagicule(current - absorbed);
+            existence.markDirty();
+        }
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.putInt("DwellerCharge", Math.min(5, t.getInt("DwellerCharge") + 1)));
+        AntiMagic.addAmp(wielder, Math.max(1, (int) (absorbed / Math.max(1, max) * 100)));
+    }
+
+    private static void absorbElsdocia(ItemStack stack, LivingEntity target) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        if (data != null && data.copyTag().getInt("ElsdociaCharge") >= 1000) return;
+        var existence = TensuraStorages.getExistenceFrom(target);
+        if (existence == null) return;
+        double max = EnergyHelper.getMaxMagicule(target), current = existence.getMagicule();
+        if (max <= 0 || current <= 0) return;
+        double absorbed = Math.min(current, Math.max(1, max * 0.02));
+        if (com.newuniverse.nusmp.NUConfig.WEAPON_DRAINS_TARGET.get()) {                  // 1.113.0: off by default, Elsdocia only charges and takes nothing from the target
+            existence.setMagicule(current - absorbed);
+            existence.markDirty();
+        }
+        int gained = Math.max(1, (int) Math.ceil(absorbed / max * 1000));
         CustomData.update(DataComponents.CUSTOM_DATA, stack,
-                tag -> tag.putInt("ElsdociaCharge", Math.min(ELSDOCIA_MAX, Math.max(0, Math.min(ELSDOCIA_MAX, tag.getInt("ElsdociaCharge"))) + add)));
+                tag -> tag.putInt("ElsdociaCharge", Math.min(1000, tag.getInt("ElsdociaCharge") + gained)));
     }
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
-        tip.add(Component.literal("Right-click: " + kind.ability).withStyle(ChatFormatting.GOLD));
-        tip.add(Component.literal("  " + kind.desc).withStyle(ChatFormatting.GRAY));
+        int firstLine = tip.size();
+        if (kind == Kind.MAGEBANE_SHIELD) {
+            tip.add(Component.literal("Hold right-click: block like a shield (an axe knocks it down)").withStyle(ChatFormatting.GOLD));
+            tip.add(Component.literal("  Raising it also opens " + kind.ability + " when it is ready: " + kind.desc).withStyle(ChatFormatting.GRAY));
+        } else {
+            tip.add(Component.literal("Right-click: " + kind.ability).withStyle(ChatFormatting.GOLD));
+            tip.add(Component.literal("  " + kind.desc).withStyle(ChatFormatting.GRAY));
+        }
         tip.add(Component.literal("  Cooldown: " + Math.round(kind.cooldown * com.newuniverse.nusmp.NUGameRules.cooldownShown() / 20) + " s").withStyle(ChatFormatting.DARK_GRAY));
         WeaponArts.Alt alt = WeaponArts.alt(kind);
         if (alt != null) {                                                          // 0.52
@@ -415,27 +489,55 @@ public class MagicWeaponItem extends SwordItem {
             tip.add(Component.literal("Full swing: the weapon's signature strike lands too").withStyle(ChatFormatting.DARK_AQUA));
         }
         CustomData d = stack.get(DataComponents.CUSTOM_DATA);
+        if (kind == Kind.BLOODBOUND_KATANA) tip.add(Component.literal("  Blood Charges: " + ReferenceWeapons.blood(stack) + "/" + ReferenceWeapons.BLOOD_MAX).withStyle(ChatFormatting.DARK_RED));
+        if (kind == Kind.PERMAFROST_SABRE || kind == Kind.CYCLONE_RAPIER) tip.add(Component.literal("  The Boreal Blades: hold both, one in each hand, for Boreal Fusion").withStyle(ChatFormatting.AQUA));
+        if (BoltArts.isBolt(kind)) BoltArts.tooltip(stack, kind, tip);                  // the two crossbows
+        if (RotDoomArts.isMine(kind)) RotDoomArts.tooltip(stack, kind, tip);            // the Club of Rot and the Doom Hammer
+        if (kind == Kind.BUTCHER_CLEAVER) ButcherArts.tooltip(tip);                       // 1.19.0
+        if (kind == Kind.MAGEBANE_SHIELD) MagebaneShieldArts.tooltip(tip);               // the Magebane Shield
+        if (kind == Kind.WEAPON_OF_RESURGENCE) ResurgenceArts.tooltip(stack, ctx, tip);  // the Weapon of Resurgence
+        if (BroochPinArts.isMine(kind)) BroochPinArts.tooltip(stack, tip);               // the Brooch Pin
+        if (HandOfProvidenceArts.isMine(kind)) HandOfProvidenceArts.tooltip(stack, tip); // the Hand of Providence
+        CuriosLink.tooltip(kind, tip);                                                   // 1.15.0: worn in a Curios slot
         if (kind == Kind.RIMEHEART) tip.add(Component.literal("  Off-hand magic sword: burst recharges 40% faster, hits freeze longer").withStyle(ChatFormatting.AQUA));
-        if (kind == Kind.ELSDOCIA) {                                                  // 0.99: the legacy sword's lore and charge
+        if (kind == Kind.DEMON_DWELLER) {
+            int charge = d == null ? 0 : Math.min(5, d.copyTag().getInt("DwellerCharge"));
+            tip.add(Component.literal("Anti-Magic users absorb magic on hit; Black Slash releases up to 5 charges (" + charge + "/5)").withStyle(ChatFormatting.DARK_RED));
+        }
+        if (kind == Kind.ELSDOCIA) {
+            int charge = d == null ? 0 : Mth.clamp(d.copyTag().getInt("ElsdociaCharge"), 0, 1000);
+            ElsdociaArts.tooltip(stack, tip);                                                // 1.97.0: Genesis grade, damage, owner, learned magics
             tip.add(Component.literal("Legacy engraving: Legacy of the Wizard Kings").withStyle(ChatFormatting.LIGHT_PURPLE));
-            tip.add(Component.translatable("item.nusmp.elsdocia.lore.description").withStyle(ChatFormatting.GRAY));
-            tip.add(Component.translatable("item.nusmp.elsdocia.lore.history").withStyle(ChatFormatting.DARK_GRAY));
-            tip.add(Component.translatable("item.nusmp.elsdocia.lore.history2").withStyle(ChatFormatting.DARK_GRAY));
-            tip.add(Component.translatable("item.nusmp.elsdocia.lore.history3").withStyle(ChatFormatting.DARK_GRAY));
-            tip.add(Component.translatable("item.nusmp.elsdocia.lore.history4").withStyle(ChatFormatting.DARK_GRAY));
-            tip.add(Component.translatable("item.nusmp.elsdocia.lore.history5").withStyle(ChatFormatting.DARK_GRAY));
-            tip.add(Component.translatable("item.nusmp.elsdocia.lore.abilities").withStyle(ChatFormatting.DARK_AQUA));
-            tip.add(Component.translatable("item.nusmp.elsdocia.lore.abilities2").withStyle(ChatFormatting.DARK_AQUA));
-            tip.add(Component.translatable("item.nusmp.elsdocia.lore.souls").withStyle(ChatFormatting.LIGHT_PURPLE));
-            tip.add(Component.translatable("item.nusmp.elsdocia.lore.souls2").withStyle(ChatFormatting.LIGHT_PURPLE));
-            tip.add(Component.translatable("item.nusmp.elsdocia.lore.key_magic").withStyle(ChatFormatting.GOLD));
-            tip.add(Component.translatable("item.nusmp.elsdocia.lore.scale").withStyle(ChatFormatting.DARK_PURPLE));
-            int charge = d == null ? 0 : Mth.clamp(d.copyTag().getInt("ElsdociaCharge"), 0, ELSDOCIA_MAX);
-            tip.add(Component.literal("Stored magic: " + charge + "/" + ELSDOCIA_MAX).withStyle(ChatFormatting.AQUA));
+            tip.add(Component.literal("Stored magic: " + charge + "/1000").withStyle(ChatFormatting.AQUA));
+            tip.add(Component.literal("Key Magic grimoire summoned: extended rift").withStyle(ChatFormatting.GOLD));
+            tip.add(Component.literal("The first Wizard King's legacy: a broad crystal blade with a clover emblem, crafted by Lemiel Silvamillion Clover. It holds a piece of the past Wizard Kings' souls and was used by Asta to defeat Conrad.").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
         }
         if (d != null && d.copyTag().contains("ExpiresAt"))
             tip.add(Component.literal("Drawn from a grimoire: fades after a minute").withStyle(ChatFormatting.AQUA));
         if (kind.demon && d != null && d.copyTag().contains("OwnerName"))
             tip.add(Component.literal("Bound to " + d.copyTag().getString("OwnerName")).withStyle(ChatFormatting.DARK_PURPLE));
+        wrapTooltip(tip, firstLine);
+    }
+
+    /** 1.2.0: tooltip lines do not wrap by themselves: long lines (Elsdocia's description ran off the screen) are split at word breaks, continuation lines indented. */
+    static void wrapTooltip(List<Component> tip, int from) {
+        final int width = 44;
+        for (int i = from; i < tip.size(); i++) {
+            Component c = tip.get(i);
+            String text = c.getString();
+            if (text.length() <= width) continue;
+            String indent = text.startsWith("  ") ? "  " : "";
+            List<Component> lines = new java.util.ArrayList<>();
+            StringBuilder line = new StringBuilder();
+            for (String word : text.trim().split(" +")) {
+                if (line.length() > 0 && line.length() + 1 + word.length() > width) { lines.add(Component.literal((lines.isEmpty() ? indent : indent + "  ") + line).withStyle(c.getStyle())); line.setLength(0); }
+                if (line.length() > 0) line.append(' ');
+                line.append(word);
+            }
+            if (line.length() > 0) lines.add(Component.literal((lines.isEmpty() ? indent : indent + "  ") + line).withStyle(c.getStyle()));
+            tip.remove(i);
+            tip.addAll(i, lines);
+            i += lines.size() - 1;
+        }
     }
 }

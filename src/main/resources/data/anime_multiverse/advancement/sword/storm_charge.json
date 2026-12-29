@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:sword/storm_tiger",
+  "display": {
+    "icon": {
+      "id": "minecraft:lightning_rod"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.sword.storm_charge.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.sword.storm_charge.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_blackcat_charge": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "blackcat.charge"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_blackcat_charge"
+    ]
+  ],
+  "rewards": {
+    "experience": 80
+  }
+}

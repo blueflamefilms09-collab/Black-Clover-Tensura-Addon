@@ -1,0 +1,42 @@
+{
+ "id": "maria",
+ "plan": "person",
+ "material": "cloth",
+ "colors": {
+  "main": "#4c2542",
+  "accent": "#cc9ad6",
+  "dark": "#2a1226",
+  "eye": "#78ffcf",
+  "glow": "#78ffcf",
+  "skin": "#f9ece2",
+  "hair": "#cc9ad6",
+  "brow": "#cc9ad6",
+  "cloth": "#4c2542",
+  "gold": "#e2ba4d",
+  "metal": "#c5c9d3",
+  "belly": "#cc9ad6",
+  "horn": "#d3a33d",
+  "paper": "#f4ecd8",
+  "steel": "#c5c9d3",
+  "stone": "#8d8e9d",
+  "white": "#f3f1f4",
+  "sash": "#e2ba4d",
+  "cape": "#4c2542",
+  "pants": "#2a1226",
+  "chest": "#4c2542",
+  "ribbon": "#cc9ad6",
+  "lip": "#a33a3a",
+  "bone": "#e8dfc8",
+  "lace": "#f3f1f4",
+  "red": "#a41d22",
+  "obi": "#ab8eca",
+  "hem": "#e2ba4d",
+  "wax": "#f4ecd8",
+  "joint": "#2a1226"
+ },
+ "options": {
+  "outfit": "doll"
+ },
+ "extras": [],
+ "scale": 0.899
+}

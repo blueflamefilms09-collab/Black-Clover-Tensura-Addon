@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/gift_runebound_scholar",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_runebound_scholar"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_runebound_scholar.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_runebound_scholar.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_runebound_scholar_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_runebound_scholar_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_runebound_scholar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_runebound_scholar"
+          }
+        ]
+      }
+    },
+    "have_follower_runebound_scholar_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_runebound_scholar_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_runebound_scholar_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_runebound_scholar_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_runebound_scholar_hood"
+    ],
+    [
+      "have_follower_runebound_scholar"
+    ],
+    [
+      "have_follower_runebound_scholar_leggings"
+    ],
+    [
+      "have_follower_runebound_scholar_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

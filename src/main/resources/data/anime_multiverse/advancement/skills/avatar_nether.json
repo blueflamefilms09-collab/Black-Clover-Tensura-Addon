@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:skills/learn_creator_of_avatars",
+  "display": {
+    "icon": {
+      "id": "minecraft:obsidian"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.avatar_nether.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.avatar_nether.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_avatar_nether": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "avatarpath.nether"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_avatar_nether"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_outfit_rune_sorcerer",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:outfit_cleric"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_cleric.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_cleric.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_outfit_cleric_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_cleric_hood"
+          }
+        ]
+      }
+    },
+    "have_outfit_cleric": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_cleric"
+          }
+        ]
+      }
+    },
+    "have_outfit_cleric_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_cleric_leggings"
+          }
+        ]
+      }
+    },
+    "have_outfit_cleric_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_cleric_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_outfit_cleric_hood"
+    ],
+    [
+      "have_outfit_cleric"
+    ],
+    [
+      "have_outfit_cleric_leggings"
+    ],
+    [
+      "have_outfit_cleric_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

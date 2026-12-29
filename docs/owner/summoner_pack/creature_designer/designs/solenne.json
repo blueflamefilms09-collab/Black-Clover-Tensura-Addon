@@ -1,0 +1,31 @@
+{
+ "id": "solenne",
+ "plan": "person",
+ "scale": 1.2,
+ "patterns": {
+  "main": "feather"
+ },
+ "colors": {
+  "main": "#f4f1ea",
+  "accent": "#e8a63c",
+  "cloth": "#f1ede6",
+  "cape": "#c8432f",
+  "metal": "#dfe2ea",
+  "pants": "#4a4f66",
+  "skin": "#f0c7a4",
+  "hair": "#f0a04a",
+  "brow": "#b8692a",
+  "eye": "#e8902a",
+  "dark": "#f3cf86",
+  "glow": "#ffd75e"
+ },
+ "options": {
+  "outfit": "custom",
+  "face": "calm",
+  "hair": "long",
+  "armour": true,
+  "cape": true,
+  "wings": 24,
+  "weapon": "lance"
+ }
+}

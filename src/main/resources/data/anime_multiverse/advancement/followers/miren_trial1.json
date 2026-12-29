@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/miren_meet",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.miren_trial1.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.miren_trial1.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_miren_trial_1": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "miren.trial",
+        "arg": "1"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_miren_trial_1"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

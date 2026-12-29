@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:wildstalker"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_wildstalker.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_wildstalker.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_wildstalker_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:wildstalker_hood"
+          }
+        ]
+      }
+    },
+    "have_wildstalker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:wildstalker"
+          }
+        ]
+      }
+    },
+    "have_wildstalker_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:wildstalker_leggings"
+          }
+        ]
+      }
+    },
+    "have_wildstalker_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:wildstalker_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_wildstalker_hood"
+    ],
+    [
+      "have_wildstalker"
+    ],
+    [
+      "have_wildstalker_leggings"
+    ],
+    [
+      "have_wildstalker_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

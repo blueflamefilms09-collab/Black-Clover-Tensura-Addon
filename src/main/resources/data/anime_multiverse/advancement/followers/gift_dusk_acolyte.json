@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/dusk_acolyte",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.gift_dusk_acolyte.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.gift_dusk_acolyte.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_gift_dusk_acolyte": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.gift",
+        "arg": "dusk_acolyte"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_gift_dusk_acolyte"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

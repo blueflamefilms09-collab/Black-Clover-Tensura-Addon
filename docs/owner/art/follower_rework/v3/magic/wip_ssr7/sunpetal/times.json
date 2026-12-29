@@ -1,0 +1,44 @@
+{
+ "sunpetal_sunflower_field": {
+  "len": 80,
+  "hits": [
+   30
+  ]
+ },
+ "sunpetal_golden_pour": {
+  "len": 48,
+  "hits": [
+   15
+  ]
+ },
+ "sunpetal_seed_spitter": {
+  "len": 36,
+  "hits": [
+   11
+  ]
+ },
+ "sunpetal_turning_heads": {
+  "len": 58,
+  "hits": [
+   17
+  ]
+ },
+ "sunpetal_bee_line": {
+  "len": 38,
+  "hits": [
+   11
+  ]
+ },
+ "sunpetal_honeycomb_shelter": {
+  "len": 54,
+  "hits": [
+   14
+  ]
+ },
+ "sunpetal_petal_parasol": {
+  "len": 48,
+  "hits": [
+   13
+  ]
+ }
+}

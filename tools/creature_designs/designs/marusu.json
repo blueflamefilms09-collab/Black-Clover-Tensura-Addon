@@ -1,0 +1,43 @@
+{
+ "id": "marusu",
+ "plan": "golem",
+ "material": "stone",
+ "colors": {
+  "main": "#3d527d",
+  "accent": "#8d8e9d",
+  "belly": "#627baa",
+  "dark": "#2a395a",
+  "eye": "#12efff",
+  "glow": "#12efff",
+  "horn": "#f2e8d0",
+  "membrane": "#627baa",
+  "shell": "#3d527d",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "hip": 6,
+  "width": 22,
+  "tall": 15,
+  "head": 6,
+  "arm": 4,
+  "leg": 6
+ },
+ "extras": [
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    0,
+    27,
+    -5.7
+   ],
+   "box": [
+    3,
+    14,
+    0.5
+   ],
+   "color": "belly"
+  }
+ ],
+ "scale": 0.233
+}

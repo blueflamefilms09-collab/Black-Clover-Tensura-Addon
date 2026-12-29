@@ -1,0 +1,71 @@
+{
+ "oracle_garden_without_winter": {
+  "len": 116,
+  "hits": [
+   56
+  ]
+ },
+ "oracle_something_hungry_grows_here": {
+  "len": 84,
+  "hits": [
+   44
+  ]
+ },
+ "oracle_the_owl_already_knows": {
+  "len": 86,
+  "hits": [
+   36
+  ]
+ },
+ "oracle_two_leaves_open": {
+  "len": 58,
+  "hits": [
+   20
+  ]
+ },
+ "oracle_an_apple_each": {
+  "len": 52,
+  "hits": [
+   22
+  ]
+ },
+ "oracle_maple_keys": {
+  "len": 50,
+  "hits": [
+   20,
+   22,
+   24,
+   26,
+   28
+  ]
+ },
+ "oracle_fairy_ring_after_rain": {
+  "len": 64,
+  "hits": [
+   18
+  ]
+ },
+ "oracle_beanstalk_in_a_hurry": {
+  "len": 50,
+  "hits": [
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ]
+ },
+ "oracle_one_leaf_carries": {
+  "len": 38,
+  "hits": [
+   8
+  ]
+ },
+ "oracle_under_the_willow": {
+  "len": 64,
+  "hits": [
+   18
+  ]
+ }
+}

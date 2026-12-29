@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:magic/awakening",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:reinforcement_page_iron"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.magic.crafted_iron.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.magic.crafted_iron.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_spell_crafted_iron": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "spell.crafted",
+        "arg": "iron"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_spell_crafted_iron"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

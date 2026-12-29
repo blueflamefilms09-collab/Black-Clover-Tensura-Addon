@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/learn_creator_of_avatars",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.avatar_projected.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.avatar_projected.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_avatar_projected": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "avatarpath.unlock",
+        "arg": "projected"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_avatar_projected"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}

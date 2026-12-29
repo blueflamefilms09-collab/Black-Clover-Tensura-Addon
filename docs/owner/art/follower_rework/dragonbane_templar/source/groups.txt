@@ -1,0 +1,5 @@
+# ready line for GROUPS in tools/followers/bake_looks.py (cube order as in ../model/*.geo.json)
+    "dragonbane_templar": [g("cloak", "sway_cloak", (4, 0, 0), 84, out=1, walk=(3, (.6, 0, 0), 70)), g("cloak", "sway_cloak_end", (6, 0, 1.5), 84, 9, out=1, parent=0), g("sail", "sway_sail_r", (0, -5, -3), 96, out=1), g("sail", "sway_sail_l", (0, 5, 3), 96, 6, out=1), g("hair", "sway_hair", (4, 0, -2), 66, out=1, walk=(4, (9, 0, 0), 1)), g("beard", "sway_beard", (-2, 0, 0), 60, out=1), *(g("tabard", ("armour", "sway_tabard", i, i), (-3, 0, 0), T, out=1, pivot=(x, 11, -3), walk=(w, (-1.15, 0, 0), 75)) for i, T, x, w in ((0, 70, 0, 3), (1, 76, -3.9, 1), (2, 80, 3.9, 2))), g("strap", "sway_strap", (-3, 0, 4), 48, out=1, walk=(2, (-1.15, 0, 0), 75))],
+# ready line for L in the same file
+    "dragonbane_templar": ("source/after.json", None, (.4, 1), (0, 0)),
+# idle stance: feet wide, chin up, weight on the left leg; the greatsword held out low at their right side with the point raised, the free fist at the belt; every few seconds the sword is lifted a hand's width and set back, slow and heavy, like someone who has done this for forty years.

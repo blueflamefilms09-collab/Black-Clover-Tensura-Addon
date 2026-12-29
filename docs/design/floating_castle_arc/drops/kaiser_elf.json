@@ -1,0 +1,91 @@
+{
+  "boss": "kaiser_elf",
+  "tier": "high",
+  "signature": {
+    "item": "anime_multiverse:purple_orca_captain_pin",
+    "chance": 1.0,
+    "min": 1,
+    "max": 1,
+    "boon": [
+      {
+        "effect": "minecraft:resistance",
+        "seconds": 900,
+        "amplifier": 0
+      }
+    ]
+  },
+  "extras": [
+    {
+      "item": "anime_multiverse:vortex_mana_wisp",
+      "chance": 1.0,
+      "min": 2,
+      "max": 4
+    },
+    {
+      "item": "anime_multiverse:vortex_barrier_shard",
+      "chance": 0.8,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:magic_stone",
+      "chance": 0.6,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:vortex_ward_tonic",
+      "chance": 0.4,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:whirlpool_pull_charm",
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:kaiser_captain_cloak",
+      "chance": 0.13,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:vortex_gauntlet",
+      "chance": 0.15,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:vortex_aegis",
+      "chance": 0.06,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:kaiser_elf_grimoire_page_vortex_wall",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:kaiser_elf_cheek_tattoo",
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:kaiser_elf_memory_fragment",
+      "chance": 0.2,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:bulwark_of_the_kingdom",
+      "chance": 0.02,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

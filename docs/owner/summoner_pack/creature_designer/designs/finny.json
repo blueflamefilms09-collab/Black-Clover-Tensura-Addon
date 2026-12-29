@@ -1,0 +1,23 @@
+{
+ "id": "finny",
+ "plan": "fish",
+ "material": "scale",
+ "colors": {
+  "main": "#5b7890",
+  "accent": "#8fb0c4",
+  "belly": "#e9eff2",
+  "dark": "#2d3c4a",
+  "horn": "#f5f2ea",
+  "eye": "#ffd23d"
+ },
+ "options": {
+  "height": 12,
+  "length": 46,
+  "width": 12,
+  "tall": 12,
+  "blunt": 0.35,
+  "fluke": 12,
+  "fin": 12,
+  "dorsal": 11
+ }
+}

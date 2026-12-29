@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dragonball/kaioken",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dragonball.kaioken_20.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dragonball.kaioken_20.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_goku_cc_form_super_saiyan_blue_kaioken_20": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "goku.cc.form",
+        "arg": "super_saiyan_blue_kaioken_20"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_goku_cc_form_super_saiyan_blue_kaioken_20"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -1,0 +1,21 @@
+--- a/src/main/java/com/newuniverse/nusmp/vfx/client/follower/magic/PalaceGarden.java
++++ b/src/main/java/com/newuniverse/nusmp/vfx/client/follower/magic/PalaceGarden.java
+@@ -6,8 +6,8 @@
+ 
+ /**
+  * Palace Garden of Veils: her petal arrow goes up and a soft crescent moon opens where it flew. Its light lays a court of lace on the ground, sheer silk with a lace hem flies from column to column and hangs down beside them,
+- * moving with every gust, blossoms drift through it; at the end the silk lets go and streams home into the moon. The columns with their crowns stay solid
+- * (docs/owner/art/follower_rework/v3/magic/solids/veil_palace_garden_solids.py).
++ * moving with every gust, blossoms drift through it; at the end the silk lets go and streams home into the moon. The columns with their crowns are those
++ * of {@link Props}; the baked file holds only the pose.
+  */
+ final class PalaceGarden {
+     private static final int WHITE = 0xFFFFFAFC, PEARL = 0xFFEDE6F8, SILVER = 0xFFBFC8EE, BLUE = 0xFF6F7CC8, BLUSH = 0xFFFFC4D6, PINK = 0xFFFF92B6, ROSE = 0xFFE85C88, GOLD = 0xFFFFDC96, NIGHT = 0xFF5D5A84;
+@@ -22,6 +22,7 @@
+         if (t >= 100) return;
+         float end = clamp((t - 78) / 22), wind = 0;
+         for (float g : GUST) wind += smooth((t - g + 4) / 5) * (1 - smooth((t - g - 1) / 9));
++        for (int k = 0; k < 6; k++) Props.column(m, t, k, R);
+         moon(m, t);
+         for (int k = 0; k < 3; k++) shade(m, t, k, end);                         // before the lace: the see-through pictures are drawn in the order of their first use
+         floor(m, t);

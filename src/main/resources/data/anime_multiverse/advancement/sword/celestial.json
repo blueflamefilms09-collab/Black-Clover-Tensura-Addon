@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:sword/black_tiger",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.sword.celestial.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.sword.celestial.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_blackcat_step_3": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "blackcat.step",
+        "arg": "3"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_blackcat_step_3"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

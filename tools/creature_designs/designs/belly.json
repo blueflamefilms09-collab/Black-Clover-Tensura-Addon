@@ -1,0 +1,29 @@
+{
+ "id": "belly",
+ "plan": "fish",
+ "material": "scale",
+ "colors": {
+  "main": "#616e93",
+  "accent": "#424c74",
+  "belly": "#b5b4c2",
+  "dark": "#1b1a2a",
+  "eye": "#27f8ff",
+  "glow": "#27f8ff",
+  "horn": "#f2e8d0",
+  "membrane": "#b5b4c2",
+  "shell": "#616e93",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 12,
+  "length": 36,
+  "width": 15,
+  "tall": 13,
+  "dorsal": 11,
+  "fin": 11,
+  "fluke": 12,
+  "blunt": 0.7
+ },
+ "extras": [],
+ "scale": 0.894
+}

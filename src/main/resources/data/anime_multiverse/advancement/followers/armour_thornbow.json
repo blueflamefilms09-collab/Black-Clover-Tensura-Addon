@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/gift_thornbow",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_thornbow"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_thornbow.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_thornbow.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_thornbow_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_thornbow_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_thornbow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_thornbow"
+          }
+        ]
+      }
+    },
+    "have_follower_thornbow_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_thornbow_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_thornbow_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_thornbow_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_thornbow_hood"
+    ],
+    [
+      "have_follower_thornbow"
+    ],
+    [
+      "have_follower_thornbow_leggings"
+    ],
+    [
+      "have_follower_thornbow_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

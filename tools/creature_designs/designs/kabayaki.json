@@ -1,0 +1,64 @@
+{
+ "id": "kabayaki",
+ "plan": "fish",
+ "material": "scale",
+ "colors": {
+  "main": "#273153",
+  "accent": "#f47b6b",
+  "belly": "#f1e6c4",
+  "dark": "#1a2240",
+  "eye": "#27f8ff",
+  "glow": "#27f8ff",
+  "horn": "#f2e8d0",
+  "membrane": "#f1e6c4",
+  "shell": "#273153",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 10,
+  "length": 30,
+  "width": 17,
+  "tall": 12,
+  "dorsal": 7,
+  "fin": 9,
+  "fluke": 10,
+  "blunt": 0.9
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    -5,
+    8,
+    -13
+   ],
+   "to": [
+    -12,
+    3,
+    -18
+   ],
+   "w": 0.9,
+   "d": 0.9,
+   "color": "accent"
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    5,
+    8,
+    -13
+   ],
+   "to": [
+    12,
+    3,
+    -18
+   ],
+   "w": 0.9,
+   "d": 0.9,
+   "color": "accent"
+  }
+ ],
+ "scale": 0.704
+}

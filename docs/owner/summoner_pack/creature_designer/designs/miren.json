@@ -1,0 +1,28 @@
+{
+ "id": "miren",
+ "plan": "person",
+ "scale": 1,
+ "colors": {
+  "main": "#3d2a4f",
+  "cloth": "#3d2a4f",
+  "cape": "#2c1e3c",
+  "accent": "#d06a8c",
+  "skin": "#eec7a8",
+  "hair": "#efe9f2",
+  "brow": "#b9adc4",
+  "eye": "#d94f7c",
+  "dark": "#1f1729",
+  "paper": "#f4efe2",
+  "glow": "#ff8fc0",
+  "pants": "#2c1e3c"
+ },
+ "options": {
+  "outfit": "custom",
+  "face": "calm",
+  "hair": "long",
+  "hat": true,
+  "cape": true,
+  "skirt": 8,
+  "weapon": "cards"
+ }
+}

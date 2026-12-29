@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:heart_of_the_sea"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.tidecaller.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.tidecaller.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_tidecaller": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "tidecaller"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_tidecaller"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

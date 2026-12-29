@@ -1,0 +1,24 @@
+{
+ "id": "obahiko",
+ "plan": "jelly",
+ "material": "cloth",
+ "colors": {
+  "main": "#fcf4f6",
+  "accent": "#d4baf4",
+  "belly": "#a19dfc",
+  "dark": "#6144a2",
+  "eye": "#78ffcf",
+  "glow": "#78ffcf",
+  "horn": "#f2e8d0",
+  "membrane": "#a19dfc",
+  "shell": "#fcf4f6",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 16,
+  "bell": 15,
+  "arms": 5
+ },
+ "extras": [],
+ "scale": 0.404
+}

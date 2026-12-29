@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shinso_library",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.shinso_library_8.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.shinso_library_8.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_shinso_library_8": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "shinso.library",
+        "count": 8
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_shinso_library_8"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

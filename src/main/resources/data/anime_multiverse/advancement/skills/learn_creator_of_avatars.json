@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_5",
+  "display": {
+    "icon": {
+      "id": "minecraft:armor_stand"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_creator_of_avatars.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_creator_of_avatars.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_creator_of_avatars": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "creator_of_avatars"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_creator_of_avatars"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}

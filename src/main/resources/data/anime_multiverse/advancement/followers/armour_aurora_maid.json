@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/aurora_maid",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_aurora_maid"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_aurora_maid.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_aurora_maid.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_aurora_maid_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_aurora_maid_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_aurora_maid": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_aurora_maid"
+          }
+        ]
+      }
+    },
+    "have_follower_aurora_maid_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_aurora_maid_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_aurora_maid_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_aurora_maid_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_aurora_maid_hood"
+    ],
+    [
+      "have_follower_aurora_maid"
+    ],
+    [
+      "have_follower_aurora_maid_leggings"
+    ],
+    [
+      "have_follower_aurora_maid_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

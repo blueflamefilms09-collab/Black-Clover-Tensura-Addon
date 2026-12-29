@@ -1,0 +1,12 @@
+diff --git a/.github/workflows/clientshot.yml b/.github/workflows/clientshot.yml
+index 0b5cf4e07..6ad91457a 100644
+--- a/.github/workflows/clientshot.yml
++++ b/.github/workflows/clientshot.yml
+@@ -92,6 +92,7 @@ jobs:
+           set -o pipefail
+           # lane KIT-A: the commit token [shot-followers] runs the follower scene only (ClientShot stage 12), skipping the undead and the hero weapons
+           if [[ "$COMMIT_MESSAGE" == *"[shot-followers]"* ]]; then export CLIENTSHOT_SCENE=followers; fi
++          if [[ "$COMMIT_MESSAGE" == *"[shot-dragonball]"* ]]; then export CLIENTSHOT_SCENE=dragonball; fi
+           if [[ "$COMMIT_MESSAGE" == *"[shot-pact]"* ]]; then export CLIENTSHOT_SCENE=pact; fi
+           if [[ "$COMMIT_MESSAGE" == *"[shot-newui]"* ]]; then export CLIENTSHOT_SCENE=newui; fi
+           if [[ "$COMMIT_MESSAGE" == *"[shot-avatars]"* ]]; then export CLIENTSHOT_SCENE=avatars; fi

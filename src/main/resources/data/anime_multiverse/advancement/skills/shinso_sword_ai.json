@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:skills/learn_shishou",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.shinso_sword_ai.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.shinso_sword_ai.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_shinso_ai": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "shinso.ai"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_shinso_ai"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

@@ -116,11 +116,13 @@ public final class SpiritBond {
         d.putInt("nusmp_spirit_trust", 30);
         save(p, d);
         p.sendSystemMessage(Component.literal(spirit + " has chosen you. Its nature: " + t.name() + " (" + t.category() + ").").withStyle(ChatFormatting.AQUA));
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "spirit.contract", "spirit");
         p.sendSystemMessage(Component.literal("It warms to: " + String.join(", ", t.likes()).replace('_', ' ')).withStyle(ChatFormatting.GREEN));
         p.sendSystemMessage(Component.literal("It resents: " + String.join(", ", t.dislikes()).replace('_', ' ')).withStyle(ChatFormatting.RED));
     }
 
     public static void addTrust(ServerPlayer p, int amount, String why) {
+        if (amount > 0) amount = com.newuniverse.nusmp.relics.djinn.Bonds.scaleTrustGain(p, amount);   // 1.24.0: each extra bond halves the trust a bond gains
         CompoundTag d = data(p);
         int before = d.getInt("nusmp_spirit_trust"), after = Math.max(0, Math.min(100, before + amount));
         if (after == before) return;
@@ -150,7 +152,7 @@ public final class SpiritBond {
     }
 
     /** Can the spirit be called? (bonded spirits below 10 Trust refuse) */
-    public static boolean willAnswer(Player p) { return !bonded(p) || trust(p) >= 10; }
+    public static boolean willAnswer(Player p) { return !com.newuniverse.nusmp.relics.Severance.isSevered(p) && (!bonded(p) || trust(p) >= 10); }   // 1.45.0: severed = does not answer, nothing is lost
 
     // ---------------------------------------------------------------- Over-Pull strain
     /** A heavy spirit use (Spirit Dive / Spirit Channeling). Returns false if the spirit has dissolved. */

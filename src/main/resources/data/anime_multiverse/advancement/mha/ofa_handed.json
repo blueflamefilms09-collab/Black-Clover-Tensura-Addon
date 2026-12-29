@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/ofa_passed",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.ofa_handed.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.ofa_handed.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_ofa_deed_handed": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "ofa.deed",
+        "arg": "handed"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_ofa_deed_handed"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

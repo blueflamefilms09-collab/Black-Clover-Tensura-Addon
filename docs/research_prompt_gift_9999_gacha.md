@@ -1,0 +1,17 @@
+# Research prompt: the "Gift Level 9999 / Unlimited Gacha" skill (paste into a fresh Claude session)
+
+You are a research assistant for a Minecraft 1.21.1 NeoForge anime-crossover mod (Tensura, Black Clover, Naruto, Reincarnated as a Sword and more). I want to build a custom, inspired-by version of the main character's skill from the anime/light novel known as **"My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I Got the Ultimate Gift"** (Japanese: ギフト《無限ガチャ》LV9999; confirm the exact English and Japanese titles first and tell me if my title is wrong). Do massive, well-sourced research and write ONE markdown dossier I can drop into the mod repo. Do not copy copyrighted text beyond short quotes; paraphrase.
+
+## Sources (in this order)
+1. English wiki / fandom / MyAnimeList / AniList / official site for the anime (both seasons if any), then the light-novel and web-novel summaries.
+2. If English is blocked or thin, the Japanese wiki (ja fandom, ja.wikipedia, the novel site, Pixiv/Novelpia summaries). State which source each fact came from and list what you could not fetch.
+
+## What I need
+1. **The Gift itself**: its exact name, how it works in the story (Gift system of the world, what "Level 9999" means, what "Unlimited Gacha" does, cost, currency, cooldown, limits, rarity tiers and their names, drop rates if stated, duplicates, pity if any). Every tier name from lowest to highest (ranks like S, SS, SSS and beyond), with examples of each.
+2. **Everything the gacha gives**: summoned characters / NPCs (name, rank, race, abilities, personality, how they are summoned, how long they stay, whether they level up, whether they can be killed), items, weapons, skills, and any "triple S rank" examples. Make a table: item or character | rank | what it does | episode or chapter.
+3. **Feats and scale**: the strongest things the protagonist's gacha produced, power-scaling hints (what an SSS summon can do), notable fights, and how the Gift grows with the protagonist's level.
+4. **Visual and audio reference for VFX**: for each major use, describe exactly what it looks like: the summon circle or UI (colours as hex, shapes, particles, light beams, rarity colours, the reveal animation, text on screen, sound cues, the screen effects). I will make a custom, inspired-by version, not a copy. List the best clips, screenshots, official art and key-visual links with timestamps so I can send them for reference. Give me 6 to 8 ready-to-paste image-generation prompts (for Gemini or ChatGPT) of the gacha UI, the summon circle, a rarity reveal, an SSS-rank character arrival, and the protagonist using it.
+5. **Game-design mapping**: how this would best become a Minecraft skill: an Ultimate-level skill with modes (Roll, Summon, Collection/Inventory, Rank-up, Gift Level), what a roll should cost in a multiplayer server (so it cannot lag or be abused), how rank tiers could map to summon strength, how summoned NPCs should behave (follow, fight, stay time, cap per player, despawn on logout), and which of the mod's existing systems (Tensura skills, evolution points, Shishou's System Lady UI) can be reused. Mark anything canon vs your own suggestion.
+6. **Open questions** I should decide, and a list of everything you could not verify.
+
+Output: one dossier with sections 1 to 6, a source list, and a "confidence" note per section. Keep names exactly as the anime's English release uses them and give the Japanese beside them.

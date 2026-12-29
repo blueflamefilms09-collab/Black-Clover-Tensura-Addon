@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:followers/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.skill_scroll.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.skill_scroll.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_shop_skill_scroll": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "shop.skill_scroll"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_shop_skill_scroll"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

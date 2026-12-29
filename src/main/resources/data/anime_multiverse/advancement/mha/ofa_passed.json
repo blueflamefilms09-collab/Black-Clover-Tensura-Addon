@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/ofa_gear",
+  "display": {
+    "icon": {
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.ofa_passed.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.ofa_passed.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_ofa_deed_passed": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "ofa.deed",
+        "arg": "passed"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_ofa_deed_passed"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

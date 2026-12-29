@@ -256,7 +256,7 @@ How the party beats it (designed in, not an accident):
 ### 4.4 Persistence and sync
 - Barrier layers (hp, grain), tokens, rule stones and the current act are saved in `addAdditionalSaveData`.
 - A sync payload (like `ZagredStatePayload`) carries layers, tokens and the current rule to the renderer and the boss bar.
-- All new knobs go into gamerules or config (`nusmpZagredBoss` stays the master switch).
+- All new knobs go into gamerules or config (`animeMultiverseZagredBoss` stays the master switch).
 
 ## 5. Supporting design
 

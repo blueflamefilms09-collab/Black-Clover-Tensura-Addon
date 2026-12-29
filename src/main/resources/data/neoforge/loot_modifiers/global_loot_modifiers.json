@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "entries": [
+    "anime_multiverse:relic_chests",
+    "anime_multiverse:gear_chests",
+    "anime_multiverse:hub_coins",
+    "anime_multiverse:anime_loot",
+    "anime_multiverse:luck_loot"
+  ]
+}

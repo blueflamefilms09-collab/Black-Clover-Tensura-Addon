@@ -1,0 +1,7 @@
+# the ready line for GROUPS in tools/followers/bake_looks.py
+    "abyss_harpooner": [g("lure", "sway_lure", (3, 0, 5), 84, walk=(4, (6, 0, 0), 1)), g("lure", "sway_lure_tip", (7, 0, 9), 84, 12, parent=0), g("beard", "sway_beard", (-2.5, 0, 1.5), 66, out=1), g("braid", "sway_braid_r", (-4, 0, -4), 54, out=1), g("braid", "sway_braid_l", (-4, 0, 4), 58, 9, out=1),
+                        g("cape", "sway_cape_top", (2.5, 0, 0), 88, out=1, walk=(4, (6, 0, 0), 1)), g("cape", "sway_cape_mid", (3, 0, 1.5), 88, 8, out=1, walk=(4, (10, 0, 0), 1)), g("cape", "sway_cape_low", (6, 0, 2), 88, 18, out=1, parent=6), g("front", "sway_front", (-3, 0, 0), 70, out=1, walk=(3, (-.9, 0, 0), 70)),
+                        g("net", "sway_net", (-3, 0, -5), 48, out=1, walk=(1, (-.9, 0, 0), 70)), g("chain", "sway_chain", (-4, 0, 0), 44, out=1, walk=(3, (-1, 0, 0), 75))],
+# and its line in L (where the look is; the harpoon arm swings little, the weapon is heavy):
+    "abyss_harpooner": ("source/after.json", None, (.25, 1), (0, 0)),
+# idle stance: feet wide and heavy, shoulders slightly forward, the harpoon low at the right hip with its point up and out; a slow deep breath (about 80 ticks), the head turns after the lure now and then, once in a while the left hand tugs at the loose chain.

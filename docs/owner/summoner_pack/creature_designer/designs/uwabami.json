@@ -1,0 +1,23 @@
+{
+ "id": "uwabami",
+ "plan": "serpent",
+ "material": "scale",
+ "colors": {
+  "main": "#eef0f4",
+  "accent": "#c9d2e6",
+  "belly": "#ffffff",
+  "dark": "#8a93a8",
+  "horn": "#fff8ea",
+  "eye": "#e03a4a"
+ },
+ "options": {
+  "height": 18,
+  "girth": 7,
+  "segments": 13,
+  "step": 5,
+  "turns": 1.8,
+  "head": 7,
+  "teeth": 1,
+  "marks": "rim"
+ }
+}

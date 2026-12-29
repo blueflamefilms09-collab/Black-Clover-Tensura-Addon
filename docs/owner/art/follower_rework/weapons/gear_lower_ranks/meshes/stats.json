@@ -1,0 +1,102 @@
+{
+ "cantors_cinderstaff": {
+  "id": "cantors_cinderstaff",
+  "quads": 1550,
+  "layers": {
+   "0": 817,
+   "2": 693,
+   "3": 40
+  },
+  "atlas": 256,
+  "length_blocks": 2.44
+ },
+ "aurora_crook": {
+  "id": "aurora_crook",
+  "quads": 1928,
+  "layers": {
+   "0": 1225,
+   "2": 631,
+   "3": 52,
+   "4": 20
+  },
+  "atlas": 256,
+  "length_blocks": 2.21
+ },
+ "zephyrs_sigh": {
+  "id": "zephyrs_sigh",
+  "quads": 926,
+  "layers": {
+   "0": 668,
+   "2": 178,
+   "4": 24,
+   "3": 56
+  },
+  "atlas": 256,
+  "length_blocks": 3.1
+ },
+ "seraph_wing_halberd": {
+  "id": "seraph_wing_halberd",
+  "quads": 2244,
+  "layers": {
+   "0": 1119,
+   "2": 805,
+   "3": 320
+  },
+  "atlas": 256,
+  "length_blocks": 3.38
+ },
+ "sunbrand": {
+  "id": "sunbrand",
+  "quads": 1806,
+  "layers": {
+   "0": 940,
+   "2": 826,
+   "3": 40
+  },
+  "atlas": 256,
+  "length_blocks": 1.73
+ },
+ "nightfalls_reach": {
+  "id": "nightfalls_reach",
+  "quads": 1456,
+  "layers": {
+   "0": 793,
+   "2": 631,
+   "3": 32
+  },
+  "atlas": 256,
+  "length_blocks": 1.58
+ },
+ "cairnbreaker_maul": {
+  "id": "cairnbreaker_maul",
+  "quads": 948,
+  "layers": {
+   "0": 814,
+   "2": 134
+  },
+  "atlas": 256,
+  "length_blocks": 1.74
+ },
+ "monolith_shield": {
+  "id": "monolith_shield",
+  "quads": 1107,
+  "layers": {
+   "0": 1096,
+   "2": 11
+  },
+  "atlas": 256,
+  "length_blocks": 1.16
+ },
+ "timekeepers_bulwark": {
+  "id": "timekeepers_bulwark",
+  "quads": 2528,
+  "layers": {
+   "0": 2141,
+   "2": 302,
+   "3": 49,
+   "4": 36
+  },
+  "atlas": 256,
+  "length_blocks": 1.17
+ }
+}

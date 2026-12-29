@@ -1,0 +1,6 @@
+{
+  "values": [
+    {"id": "tensura:clone", "required": false},
+    {"id": "tensura:ifrit_clone", "required": false}
+  ]
+}

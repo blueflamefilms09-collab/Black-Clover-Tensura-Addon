@@ -1,0 +1,161 @@
+{
+ "id": "amaebi",
+ "plan": "insect",
+ "material": "chitin",
+ "colors": {
+  "main": "#f96b65",
+  "accent": "#aa2d49",
+  "belly": "#f9b5b9",
+  "dark": "#2b334b",
+  "eye": "#27f8ff",
+  "glow": "#27f8ff",
+  "horn": "#f2e8d0",
+  "membrane": "#f9b5b9",
+  "shell": "#f96b65",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 8,
+  "abdomen": 8,
+  "length": 3,
+  "head": 11,
+  "wings": false,
+  "reach": 12,
+  "stinger": false
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    -6,
+    9,
+    -6
+   ],
+   "to": [
+    -12,
+    14,
+    -10
+   ],
+   "w": 2,
+   "d": 2,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    6,
+    9,
+    -6
+   ],
+   "to": [
+    12,
+    14,
+    -10
+   ],
+   "w": 2,
+   "d": 2,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    -12,
+    13,
+    -10
+   ],
+   "to": [
+    -12,
+    21,
+    -11
+   ],
+   "w": 4,
+   "d": 2.8,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    12,
+    13,
+    -10
+   ],
+   "to": [
+    12,
+    21,
+    -11
+   ],
+   "w": 4,
+   "d": 2.8,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    -3,
+    11,
+    -12
+   ],
+   "to": [
+    -3.5,
+    19,
+    -13
+   ],
+   "w": 1.2,
+   "d": 1.2,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    3,
+    11,
+    -12
+   ],
+   "to": [
+    3.5,
+    19,
+    -13
+   ],
+   "w": 1.2,
+   "d": 1.2,
+   "color": "main"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -3.5,
+    20,
+    -13
+   ],
+   "box": [
+    3.4,
+    3.4,
+    3
+   ],
+   "color": "eye"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    3.5,
+    20,
+    -13
+   ],
+   "box": [
+    3.4,
+    3.4,
+    3
+   ],
+   "color": "eye"
+  }
+ ],
+ "scale": 0.461
+}

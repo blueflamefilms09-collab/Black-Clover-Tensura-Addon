@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:challenges/mode_extra",
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.challenges.mode_heaven.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.challenges.mode_heaven.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_mode_entered_heaven": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mode.entered",
+        "arg": "heaven"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_mode_entered_heaven"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

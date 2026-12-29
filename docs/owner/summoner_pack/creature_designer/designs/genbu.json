@@ -1,0 +1,21 @@
+{
+ "id": "genbu",
+ "plan": "turtle",
+ "material": "scale",
+ "colors": {
+  "main": "#2f7f74",
+  "accent": "#c9d84a",
+  "belly": "#d9dc8e",
+  "dark": "#173c3c",
+  "shell": "#1f4f4b",
+  "horn": "#efe9cf",
+  "eye": "#ffe066",
+  "glow": "#b7ff5a"
+ },
+ "options": {
+  "height": 9,
+  "width": 34,
+  "head": 9,
+  "flipper": 26
+ }
+}

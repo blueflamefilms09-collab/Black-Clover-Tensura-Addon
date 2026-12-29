@@ -1,0 +1,44 @@
+{
+  "parent": "anime_multiverse:tab/dungeon",
+  "display": {
+    "icon": {
+      "id": "minecraft:crying_obsidian"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_entrance.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_entrance.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "anime_multiverse:mega_gateway"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "found"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

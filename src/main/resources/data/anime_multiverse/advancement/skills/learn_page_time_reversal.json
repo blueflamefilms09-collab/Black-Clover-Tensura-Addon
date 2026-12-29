@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_4",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_page_time_reversal.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_page_time_reversal.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_page_time_reversal": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "page_time_reversal"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_page_time_reversal"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

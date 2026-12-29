@@ -1,0 +1,8 @@
+{
+ "name": "BEFORE: the shared SSR mage skin the Runebound Scholar wears today (no cubes, no weapon of their own)",
+ "skin": "assets:textures/entity/gacha/ssr_1.png",
+ "slim": false,
+ "pose": {"arm_r": [18, 6, 0], "arm_l": [18, 6, 0]},
+ "pieces": [],
+ "weapons": []
+}
