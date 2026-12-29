@@ -91,24 +91,101 @@ mirror(lambda s:horn(b,s,2.4,1,-2,((3.4,2.2,-34,8),(3.6,1.9,-54,14),(3.4,1.5,-34
 [box(b,0,1.0-.9*k,-3.4-1.7*k,1,3.6,1.8,P,rot=(-58-10*k,0,0)) for k in range(3)]
 model('cn_chest'); b=bone('root',-1,0,0,0)              # the lower jaw is the collar, teeth up; the back is all spikes
 box(b,0,-1.6,3.6,9.6,2.4,2.6,P); mirror(lambda s:[box(b,5.0*s,-1.6,.6,2.2,2.4,7.6,P),box(b,3.7*s,.6,4.2,1.1,2.6,1.1,'toothu'),box(b,1.5*s,.6,4.6,.8,1.7,.8,'toothu'),box(b,5.3*s,.6,2.2,.8,1.8,.8,'toothu')])
-box(b,0,-7.2,2.5,8.6,5.8,1.2,P); box(b,0,-11.8,2.3,6.6,4.8,1,'plain',art='rib'); box(b,0,-12,-2.5,8.6,11.6,1.2,P); mirror(lambda s:box(b,4.3*s,-11.6,0,.9,9,4.4,'plain',art='rib'))
+box(b,0,-7.2,2.5,8.6,5.8,1.2,P); mirror(lambda s:[box(b,2.5*s,-5.6,3.0,3.6,3.4,.8,'sign',rot=(0,0,10*s)),box(b,2.3*s,-8.8-.1,2.9,3.2,2.8,.8,'sign',rot=(0,0,14*s)),box(b,2.0*s,-11.4,2.8,2.6,2.2,.7,'sign',rot=(0,0,18*s))]); box(b,0,-11.6,3.0,.9,9.4,.9,P); box(b,0,-11.8,2.3,6.6,4.8,1,'plain',art='rib'); box(b,0,-12,-2.5,8.6,11.6,1.2,P); mirror(lambda s:box(b,4.3*s,-11.6,0,.9,9,4.4,'plain',art='rib'))
 [box(b,x,y,-3.2,2.0,l,1.5,P,rot=(-a,0,-x*7)) for x,y,l,a in ((-3,-2.6,6,48),(0,-1.6,8,40),(3,-2.6,6.6,52),(-2,-6.4,5.4,70),(2,-6.4,6.4,66),(0,-9.6,5,84))]
 mirror(lambda s:[box(b,3.0*s,-17,-2.7,3,6,.9,P,rot=(-6,0,-6*s)),box(b,3.6*s,-20.6,-3.2,1.7,5,.8,P,rot=(-10,0,-8*s))]); box(b,0,-15.6,2.4,3.4,4.4,.8,P); box(b,0,-18,2.5,1.8,3.4,.7,P)
 def arm(name,s):
     model(name); b=bone('root',-1,0,0,0); box(b,.5*s,-1.4,0,5.4,2.8,5.4,P); [box(b,(2.4+.5*k)*s,-.6-2.4*k,-.4,1.6,5.2-.6*k,2,P,rot=(-14,0,(-38-14*k)*s)) for k in range(3)]
     box(b,0,-6.6,0,4.5,5.4,4.5,'plain',art='rib'); box(b,0,-10.6,0,5.1,4.4,5.1,P); box(b,.8*s,-8.6,-2.8,1.6,5.6,1.4,P,rot=(26,0,0))
-    for k,z in enumerate((-1.9,-.3,1.3)): c=bone('c%d'%k,b,.8*s,-11.6,z); box(c,1.0*s,-14.4,z,1.5,3.6,1.4,P); box(c,.8*s,-16.4,z+.1,1.0,2.6,1.0,'plain'); box(c,.6*s,-18.4-(k==1),z+.2,.6,2.6+(k==1),.6,'tooth',rot=(0,0,-8*s))
+    for k,z in enumerate((-1.9,-.3,1.3)): c=bone('c%d'%k,b,.8*s,-11.6,z); box(c,1.0*s,-13.2,z,1.6,2.4,1.4,P); box(c,1.3*s,-14.1,z,1.7,1.5,1.5,'sign',rot=(0,0,45)); box(c,1.1*s,-16.2,z+.1,1.1,2.8,1.1,P,rot=(0,0,-10*s)); box(c,.55*s,-18.4-(k==1),z+.1,.8,2.6+(k==1),.8,'tooth',rot=(0,0,-20*s)); box(c,-.15*s,-19.4-(k==1),z+.1,.45,1.6,.45,'tooth',rot=(0,0,-34*s))
     c=bone('t',b,-1.6*s,-10.6,1.8); box(c,-2*s,-13.6,2.2,1.3,3.4,1.3,P); box(c,-1.8*s,-15.8,2.4,.6,2.6,.6,'tooth',rot=(0,0,10*s))
 arm('cn_arm_l',1); arm('cn_arm_r',-1)
 model('cn_leg'); b=bone('root',-1,0,0,0); box(b,0,-4.6,0,4.8,4.4,4.8,P); box(b,0,-8,2.3,3.4,3.4,1.4,P,rot=(-12,0,0)); box(b,0,-10.8,0,4.6,3.6,4.6,'plain',art='rib'); box(b,0,-9.6,-2.8,1.6,5.4,1.4,P,rot=(30,0,0)); box(b,0,-12.05,.9,4.8,1.9,6,P); [box(b,x,-12.05,4.5,1,1.2,2.2,'tooth') for x in (-1.6,0,1.6)]
 model('cn_tail'); p=-1; z=0                             # hangs back (-z) from the hip, eight joints, an arrow head at its end
 for k in range(8): p=bone('t%d'%k,p,0,0,z); w=1.9-.13*k; box(p,0,-w/2,z-2.1,w,w,4.8,P); z-=4.4
 box(p,0,-.5,z-1.6,2.2,1,3.4,P); mirror(lambda s:box(p,2.0*s,-.45,z-.2,2,.9,5.4,P,rot=(0,38*s,0))); box(p,0,-.4,z-4.6,1.2,.8,4,P)
+
+# ---- Equus: a chess knight. The horse's neck stands over the head, plates like barding, hooves for fists
+model('eq_helm'); b=bone('root',-1,0,0,0); box(b,0,-2.6,-.4,10.4,3.4,10.2,P); mirror(lambda s:[box(b,5.1*s,-7.6,-.6,1.2,6,7.4,P),box(b,4.3*s,-8.2,4.4,1.6,5.4,1.2,'sign')]); box(b,0,-8,-5.2,10,7,1.4,P); box(b,0,-3.6,4.9,2,3.6,1,'sign')
+box(b,0,0,-1.6,5.6,8,6.4,P,rot=(10,0,0)); box(b,0,6.2,1.2,5.2,5.6,8,P,rot=(20,0,0)); box(b,0,3.4,6.4,3.8,4.2,7,P,rot=(34,0,0)); box(b,0,2.6,9.0,3.4,2.0,.9,'plain'); mirror(lambda s:[box(b,1.7*s,10.6,-.6,1.4,4,1.2,P,rot=(-12,0,-8*s)),box(b,2.5*s,8.2,3.4,.7,1.6,2.4,'e_horse',rot=(30,0,0)),box(b,2.2*s,-.2,3.4,.8,5,1.2,'sign',rot=(20,0,0))])
+[box(b,0,12.2-3.1*k,-3.4-.75*k+.10*k*k,1.6,5.2,(3.2,4.2,5.0,5.2,4.8,4.0,3.0)[k],P,rot=(-34-4*k,0,0)) for k in range(7)]
+model('eq_chest'); b=bone('root',-1,0,0,0); box(b,0,-7.4,2.9,9.4,7.2,1.8,P); box(b,0,-7.0,3.9,3.4,6.6,1,'sign'); box(b,0,-2.6,3.4,10.4,2,2,'sign'); [box(b,0,-9.6-2.2*k,2.7,8.8-.3*k,2.4,1.3,P) for k in range(2)]; box(b,0,-12,-2.8,9.6,12,1.8,P); [box(b,0,-3.4-3.1*k,-4.0,7.4-.5*k,2.8,1.1,'sign') for k in range(3)]
+box(b,0,-13,0,9.6,1.8,5.8,P)
+for q,n in ((1,'l'),(-1,'r')): g=bone('skirt_'+n,b,4.8*q,-12,0); [box(g,(5.0+.5*k)*q,-15.2-2.8*k,0,1,3.4,6.4+.4*k,P,rot=(0,0,8*q)) for k in range(3)]
+g=bone('tail',b,0,-12,-3); [box(g,x,-12-l,-3.8-.5*(k%2),w,l,1.0,P,rot=(-10,0,-4*x)) for k,(x,l,w) in enumerate(((-2.1,9,1.6),(-.7,11,1.8),(.8,10,1.7),(2.2,8.4,1.4)))]; box(g,0,-13.4,-4,5,1.6,2,'sign')
+def eqarm(name,s):
+    model(name); b=bone('root',-1,0,0,0); box(b,1.2*s,.6,0,8.4,2.4,8.6,P); box(b,1.7*s,-2.0,0,9.2,2.8,8.0,P,rot=(0,0,-10*s)); box(b,2.1*s,-4.6,0,8.0,2.8,7.2,P,rot=(0,0,-16*s)); box(b,2.8*s,2.8,0,2.2,3.2,2.2,'sign',rot=(0,0,-24*s)); box(b,5.6*s,-1.6,0,1,4.2,4.2,'sign',rot=(45,0,0))
+    box(b,0,-9.4,0,4.9,4.4,4.9,P); box(b,2.4*s,-9,0,1.1,3.6,3.4,'sign'); h=bone('hoof',b,0,-10,0); box(h,0,-11,0,5.6,1.8,5.6,'sign'); box(h,0,-15,0,6.6,4.4,6.8,P); box(h,0,-15.4,.2,5.6,.6,5.8,'toothu'); box(h,0,-14.6,3.3,1.2,3.4,.8,'plain'); box(h,0,-13.4,0,7.1,.9,7.3,'sign'); [box(h,x*s,-15.6,z,1.1,2.8,1.1,'sign') for x in (-3.1,3.1) for z in (-3.2,3.2)]; box(h,3.2*s,-15,0,.8,3.4,1.2,'plain')
+eqarm('eq_arm_l',1); eqarm('eq_arm_r',-1)
+model('eq_leg'); b=bone('root',-1,0,0,0); box(b,0,-5.4,0,5.2,5,5.2,P); box(b,0,-7.6,2.7,4,3.4,1.2,'sign'); box(b,0,-10,0,5.8,3.6,5.8,P); box(b,0,-12.1,.4,6.4,2.8,7.0,P); box(b,0,-12.1,3.8,1.2,2.4,.7,'plain'); [box(b,x,-10.6,-3.2,1.2,3.4,1.2,P,rot=(12,0,-6*x)) for x in (-1.6,0,1.6)]
+
+# ---- Felis: close-fitting, ears, a scarf over the mouth, two tails, three sickles on each hand
+model('fe_helm'); b=bone('root',-1,0,0,0); box(b,0,-1.4,-.2,9.2,1.9,9.4,P); mirror(lambda s:box(b,4.4*s,-8.4,-.8,.9,7.4,7.4,P)); box(b,0,-8.4,-4.6,9,7.4,1,P); box(b,0,-8.6,4.4,9.2,3.4,1.1,P); box(b,0,-6.0,4.9,5.4,.7,.6,'sign'); box(b,0,-2.4,4.4,9,1.6,.9,'sign')
+mirror(lambda s:[box(b,2.3*s,-1.3,5.0,2.9,1.0,.6,'e_cat',rot=(0,0,16*s)),box(b,3.6*s,.2,-.6,4.4,3.2,2.0,P,rot=(0,0,-12*s)),box(b,4.4*s,3.0,-.6,3.2,3.4,1.7,P,rot=(0,0,-16*s)),box(b,5.3*s,6.0,-.6,1.8,3.4,1.3,P,rot=(0,0,-20*s)),box(b,3.7*s,.6,.6,2.4,3.4,.7,'sign',rot=(0,0,-14*s)),box(b,5.6*s,-6.4,4.4,4.4,.4,.5,'tooth',rot=(0,0,10*s)),box(b,5.6*s,-7.6,4.4,4.0,.4,.5,'tooth',rot=(0,0,-6*s))])
+model('fe_chest'); b=bone('root',-1,0,0,0); box(b,0,-1.8,0,9.4,2.8,6.4,P); [box(b,0,-4.6-2.6*k,2.35,8.4-.7*k,2.1,.8,'sign') for k in range(3)]; box(b,0,-12,-2.4,8.3,10.4,.9,P); [box(b,0,-4.4-2.4*k,-3.2,1.8,2.6,1.4,P,rot=(-46,0,0)) for k in range(3)]; box(b,0,-12.2,0,8.6,1.6,4.8,P); mirror(lambda s:box(b,4.15*s,-7.4,0,.6,8.6,4.6,P))
+for k,(x,l) in enumerate(((-1.6,11),(1.8,14))): g=bone('scarf%d'%k,b,x,0,-3); box(g,x,-l*.55,-3.6,2.6,l*.55+.6,.8,P,rot=(0,0,(-8,6)[k])); box(g,x+(-1.2,1.3)[k],-l,-3.7,2.0,l*.5,.7,P,rot=(0,0,(-12,10)[k]))
+def fearm(name,s):
+    model(name); b=bone('root',-1,0,0,0); box(b,.3*s,-1.2,0,4.7,2.6,4.7,P); box(b,0,-10.4,0,4.5,6.6,4.5,P); [box(b,0,-5.4-1.9*k,0,4.8,.7,4.8,'sign') for k in range(3)]; box(b,1.4*s,-6.8,-3.2,1.2,6.4,1.6,P,rot=(24,0,0)); box(b,2.5*s,-11.4,0,.9,3.4,4.2,'sign')
+    for k,z in enumerate((-1.6,0,1.6)): c=bone('c%d'%k,b,2.2*s,-11,z); box(c,2.5*s,-14.6,z,1.0,4.2,.9,P); box(c,2.2*s,-18.4,z,.9,4.2,.7,'tooth',rot=(0,0,-10*s)); box(c,1.1*s,-21.0-(k==1),z,.6,3.2+(k==1),.6,'tooth',rot=(0,0,-28*s))
+fearm('fe_arm_l',1); fearm('fe_arm_r',-1)
+model('fe_leg'); b=bone('root',-1,0,0,0); box(b,0,-2.9,0,4.4,5.6,4.4,P); box(b,0,-10.6,0,4.5,6.2,4.5,P); [box(b,0,-6-2*k,0,4.8,.7,4.8,'sign') for k in range(3)]; box(b,0,-7.2,-2.8,1.2,4.8,1.2,P,rot=(28,0,0)); box(b,0,-12.05,.8,4.7,1.7,5.6,P); [box(b,x,-12.05,3.9,.8,1,1.6,'tooth') for x in (-1.4,0,1.4)]
+model('fe_tail'); p=-1; z=0
+for k in range(8): p=bone('t%d'%k,p,0,0,z); w=1.4+.10*k if k<6 else 1.5-.4*(k-6); box(p,0,-w/2,z-2.4,w,w,5.2,P); z-=4.8
+
+# ---- Gallus: a comb like a crown, two wings of long blades, sickles for a tail
+model('ga_helm'); b=bone('root',-1,0,0,0); box(b,0,-2.2,-.3,9.6,3,9.8,P); mirror(lambda s:box(b,4.7*s,-6.8,-1.4,1.1,5.2,6.4,P)); box(b,0,-7,-5,9.4,6,1.2,P); box(b,0,-2.6,6,5.4,2.6,4,'sign',rot=(12,0,0)); box(b,0,-4.4,8.2,3.2,3,2.4,'tooth',rot=(22,0,0)); mirror(lambda s:[box(b,3.4*s,-1.4,4.9,2.6,1.3,.7,'e_cock',rot=(0,0,24*s)),box(b,2.0*s,-11.2,4.4,1.8,4.4,1,P,rot=(0,0,4*s))])
+[box(b,0,.2,4.2-2.7*k,1.6,l,3.0,P,rot=(18-16*k,0,0)) for k,l in enumerate((6.4,9.4,11.4,9.8,7.0))]
+model('ga_chest'); b=bone('root',-1,0,0,0); [box(b,x,-3.4,2.8,2.6,5,1.2,P,rot=(8,0,-x*4)) for x in (-3.4,-1.1,1.2,3.5)]; [box(b,x,-6.6,2.4,2.4,4.4,1,'sign',rot=(6,0,-x*3)) for x in (-2.2,0,2.2)]; box(b,0,-11.6,2.2,5.2,5,.8,P); box(b,0,-12,-2.5,8.4,12,1.1,P); box(b,0,-3.6,-3.4,5,4,1.6,'sign')
+for s,n in ((1,'L'),(-1,'R')):                          # each wing: three joints, blades hang from them, the longest at the tip
+    a=bone('w1'+n,b,s*3,-2,-3.4); box(a,s*7.6,-2.6,-3.8,10,2.6,1.6,P); q=bone('w2'+n,a,s*12.4,-1.6,-3.8); box(q,s*17,-2.4,-3.8,10,2.2,1.4,P); u=bone('w3'+n,q,s*21.6,-1.4,-3.8); box(u,s*24.4,-2,-3.8,6,1.8,1.2,P)
+    for k,(x,l) in enumerate(((5.4,10),(8.6,12.6),(11.6,14.6))): box(a,s*x,-1.8-l,-4.1-.12*k,3.4,l,.5,P,rot=(0,0,3*s*(k+1)),at=(s*x,-1.8,-4.1))
+    for k,(x,l) in enumerate(((14.6,17),(17.4,19),(20.2,21))): box(q,s*x,-1.6-l,-4.0-.12*k,3.2,l,.5,P,rot=(0,0,s*(9+5*k)),at=(s*x,-1.6,-4))
+    for k,(x,l,g) in enumerate(((23,22,28),(25.4,22,44),(27.2,20,62))): box(u,s*x,-1.4-l,-3.9-.12*k,2.8,l,.5,P,rot=(0,0,s*g),at=(s*x,-1.4,-3.9))
+def gaarm(name,s):
+    model(name); b=bone('root',-1,0,0,0); [box(b,(.6+.5*k)*s,-2.6-2.4*k,0,5.2-.2*k,3.4,5.2-.2*k,P,rot=(0,0,-8*s)) for k in range(3)]; box(b,0,-10.4,0,4.6,3.4,4.6,'sign')
+    for k,z in enumerate((-1.6,0,1.6)): c=bone('c%d'%k,b,.8*s,-11.6,z); box(c,1.0*s,-13.8,z,1.4,3.2,1.3,P); box(c,.7*s,-15.8,z,.8,2.4,.8,'tooth',rot=(0,0,-16*s))
+gaarm('ga_arm_l',1); gaarm('ga_arm_r',-1)
+model('ga_leg'); b=bone('root',-1,0,0,0); [box(b,0,-4.4-2.2*k,0,5.4-.4*k,3,5.4-.4*k,P) for k in range(2)]; box(b,0,-11.4,0,4.5,4.8,4.5,'sign'); [box(b,x*1.5,-12.05,4.0,1.4,1.4,4.6,P,rot=(0,x*16,0)) for x in (-1,0,1)]; [box(b,x*2.4,-12.05,7,.8,1.1,1.8,'tooth',rot=(0,x*16,0)) for x in (-1,0,1)]; box(b,0,-9.4,-4,1.1,1.1,4.2,'tooth',rot=(24,0,0))
+model('ga_tail'); b=bone('root',-1,0,0,0)
+for k,(x,l,g) in enumerate(((-3,15,-34),(-1.5,20,-15),(0,23,0),(1.5,20,15),(3,15,34))):
+    a=bone('f%d'%k,b,x*.4,0,0); p=V((x*.4,0,0))
+    for j,(f,w,t) in enumerate(((.42,2.2,-46),(.34,2.8,-74),(.34,2.0,-118))): box(a,p.x,p.y-.3,p.z,w,l*f+.6,.6,P,rot=(t,0,-g*(1-.2*j)),at=tuple(p)); p=p+Euler((math.radians(t),0,math.radians(-g*(1-.2*j)))).to_matrix()@V((0,l*f,0))
+
+# ---- Canis x Felis: the hound's head sits on the right shoulder.   Canis x Equus: the shadow gives the wearer a horse's body behind
+model('cf_dog'); b=bone('root',-1,-5.4,1,0); box(b,-7.0,-1.2,0,6.6,6,7.6,P); box(b,-7.4,-.6,5.6,4.6,3.4,5.4,P); box(b,-7.4,-3.2,4.4,4,1.6,6.6,'sign',rot=(14,0,0)); [box(b,-7.4+q*1.7,-1.6,7.4,.8,1.6,.8,'tooth') for q in (-1,1)]; mirror(lambda s:[box(b,-7.0+s*2.6,4.2,-1.4,2,4.4,1.4,P,rot=(-16,0,-10*s)),box(b,-7.2+s*2.7,2.4,3.4,1.2,1.4,1.2,'e_dog',rot=(0,0,10*s))]); box(b,-7,-6,0,7.6,5,7,P); [box(b,-7-1.6*k,4-1.6*k,-3.6-.6*k,1.4,4.4,1.6,P,rot=(-46,0,16)) for k in range(3)]
+model('ce_hind'); b=bone('root',-1,0,-9.6,-2); box(b,0,-15.4,-6,7.4,7.4,8.4,P); box(b,0,-16.4,-13.6,8.4,9,8.4,P); [box(b,0,-8.2-.2*k,-3.6-3.6*k,7.8+.4*(k>1),1.6,3.2,'sign') for k in range(4)]; mirror(lambda s:[box(b,s*4.1,-14.4,-6,1,5.4,6.6,'sign'),box(b,s*4.6,-14.6,-13.8,1,6,6.4,'sign')]); [box(b,0,-7.2,-4-3.2*k,1.2,3.4,1.8,P,rot=(-38,0,0)) for k in range(4)]
+for s,n in ((1,'L'),(-1,'R')): a=bone('h'+n,b,s*3,-14.6,-14.4); box(a,s*3.2,-18.6,-14.2,3.6,6,4.6,P); q=bone('k'+n,a,s*3,-18.4,-14.6); box(q,s*3.1,-22.4,-15.4,2.6,5,2.8,P); box(q,s*3.1,-24,-15,4.0,2.4,4.2,P); box(q,s*3.1,-22,-12.8,1,1.6,.6,'plain')
+g=bone('tail',b,0,-9,-17.6); [box(g,x,-9-l,-18.6,1.6,l,1.0,P,rot=(-20,0,-5*x)) for x,l in ((-1.6,11),(0,13.4),(1.6,10.4))]
+
+# ---- the four devils themselves, giants of flat paper: mantle, head, jaw, two arms of two pieces. 1 unit = 1/64 of their height
+def giant(name,kind,half):
+    model(name); b=bone('root',-1,0,0,0); P2=P
+    [box(b,0,y,.1*k,w,h,1.6,P) for k,(y,w,h) in enumerate(((0,half*2+8,9),(8,half*2+3,11),(18,half*2-2,11),(28,half*1.5,8)))]; [box(b,x,-3,0,3.4,8,1.2,P,rot=(0,0,x*.6)) for x in range(-half,half+1,7)]; mirror(lambda s:box(b,s*half*.42,6,1.2,1,24,.6,'plain',rot=(0,0,s*6)))
+    h=bone('head',b,0,34,0); j=bone('jaw',h,0,41,1)
+    for s,n in ((-1,'R'),(1,'L')):
+        a=bone('arm'+n,b,s*(half-1),29,1); u=bone('fore'+n,a,s*(half+5),17,1); q=lambda x:s*x
+        if kind=='dog': box(a,q(half+2),16,1,6.4,15,1.6,P,rot=(0,0,-s*12)); box(u,q(half+7),4,1,5,14,1.6,P,rot=(0,0,-s*14)); [box(u,q(half+6+3*k),-3.4-(k==1),1.2,1.5,8,1.2,'tooth',rot=(0,0,s*(8-9*k))) for k in range(3)]
+        if kind=='horse': box(a,q(half+2),16,1,8.6,15,1.8,P,rot=(0,0,-s*12)); box(u,q(half+6),5,1,6,13,1.6,P); box(u,q(half+6),-4,1.2,10,9.4,2,P); box(u,q(half+6),-4,2.3,1.6,6,.6,'plain'); box(u,q(half+6),3,2.2,8,2.4,.8,'sign')
+        if kind=='cat': box(a,q(half+2),16,1,4.4,15,1.4,P,rot=(0,0,-s*14)); box(u,q(half+7),5,1,3.8,13,1.4,P,rot=(0,0,-s*10)); [(box(u,q(half+6+2.4*k),-3,1.2,1.1,8.6,1,'tooth',rot=(0,0,s*(4-7*k))),box(u,q(half+4+2.0*k),-8.4,1.2,.8,7,.9,'tooth',rot=(0,0,-s*(22+4*k)))) for k in range(3)]
+        if kind=='cock': box(a,q(half+3),19,1,4.6,11,1.4,P,rot=(0,0,-s*28)); [box(a,q(half-1+3.4*k),8-3*k,.8,4.2,16+k,1,P,rot=(0,0,-s*(4+6*k))) for k in range(3)]; box(u,q(half+9),8,1,4,11,1.4,P,rot=(0,0,-s*34)); [box(u,q(half+8+3.6*k),-6+1.4*k,.8,3.8,19,1,P,rot=(0,0,-s*(22+9*k))) for k in range(4)]
+    if kind=='dog':
+        box(h,0,33,.6,13,14,1.8,P); box(h,0,41,1.8,11,6.4,1.4,'sign'); box(h,0,35.4,2.2,6.6,8,2.4,'sign'); box(h,0,40.6,3.4,3.6,2.4,1,'plain'); [box(h,x,33,2.8,1.2,3.4,1,'tooth') for x in (-2.4,2.4)]; box(j,0,30.6,1.6,6,4.4,1.8,P); [box(j,x,33.6,2.4,1,2.6,1,'toothu') for x in (-1.6,1.6)]
+        mirror(lambda s:[box(h,s*6.2,45,.6,4,9,1.4,P,rot=(0,0,-s*20)),box(h,s*3.3,43,2.6,3.8,1.6,1,'e_dog',rot=(0,0,s*16)),box(h,s*3.2,47,0,2.8,8,1.4,P,rot=(0,0,-s*8)),box(h,s*4.6,54,0,2.2,8,1.2,P,rot=(0,0,-s*14)),box(h,s*6.2,61,0,1.4,6,1,P,rot=(0,0,s*10))])
+    if kind=='horse':
+        box(h,0,32,.4,10,20,1.8,P); box(h,0,43,1.6,8,9,1.4,'sign'); box(h,0,31,2,5.6,14,2,'sign'); mirror(lambda s:[box(h,s*1.6,32.4,3.1,1.2,2.4,.6,'plain'),box(h,s*3.4,51,.8,2.4,9,1.4,P,rot=(0,0,-s*8)),box(h,s*3.4,45.4,2.2,1.7,4.6,1,'e_horse',rot=(0,0,-s*8)),box(h,s*7.4,42,-.6,4,14,1,P,rot=(0,0,s*10)),box(h,s*8.4,32,-.7,3.6,12,1,P,rot=(0,0,-s*6))]); box(h,0,49,1.8,3,11,1.4,P); box(j,0,28.4,1.6,5,3.4,1.6,P)
+    if kind=='cat':
+        box(h,0,34,.4,17,14,1.8,P); box(h,0,38,1.7,14.4,8,1.2,'sign'); mirror(lambda s:[box(h,s*5.6,46.6,.4,7,5,1.5,P,rot=(0,0,-s*14)),box(h,s*7.0,51,.4,4.4,5,1.3,P,rot=(0,0,-s*18)),box(h,s*8.3,55.4,.4,2,4.4,1.1,P,rot=(0,0,-s*22)),box(h,s*4.0,41,2.6,5,2.6,1,'e_cat',rot=(0,0,s*20)),box(h,s*3.9,40.8,3.4,.9,3.2,.6,'plain'),box(h,s*10,37,2,8,.6,.6,'tooth',rot=(0,0,s*10)),box(h,s*10,35,2,7.4,.6,.6,'tooth',rot=(0,0,-s*8))]); box(j,0,31.6,1.6,9,3.6,1.4,P); [box(h,x,34,2.6,1,3,.8,'tooth') for x in (-3,3)]
+    if kind=='cock':
+        box(h,0,33,.4,12,15,1.8,P); box(h,0,41,1.7,10,6.4,1.2,'sign'); box(h,0,35,2.8,4.2,7,2.6,'sign'); box(h,0,31.6,3.4,2.4,4.4,2,'tooth'); mirror(lambda s:[box(h,s*3.2,43,2.6,3.6,1.8,1,'e_cock',rot=(0,0,s*24)),box(j,s*2.2,27,1,2.8,8,1.2,P,rot=(0,0,s*6))]); [box(h,x,46,0,3.4,l,1.3,P,rot=(0,0,-x*4.4)) for x,l in ((-6,8),(-3,12),(0,15),(3,12),(6,8))]
+giant('wg_dog','dog',14); giant('wg_horse','horse',17); giant('wg_cat','cat',11); giant('wg_cock','cock',12)
 model('cn_jaw'); b=bone('root',-1,0,0,0); box(b,0,-2.4,3,9.4,2.6,12,P); box(b,0,-2.2,10.4,6.4,2.2,4,P); mirror(lambda s:[box(b,4.2*s,-1,1,1.4,3,9,P),box(b,2.6*s,0,11,1,2.8,1,'toothu'),box(b,3.6*s,0,7.4,.9,2,.9,'toothu'),box(b,3.9*s,0,4.4,.8,1.5,.8,'toothu')]); box(b,0,-.2,4,3.4,.7,10,'plain')
 # faces nobody sees: the backs of the signs, the joints between flat pieces, the thin sides of scratches
 def keep(f):
     m,s,t=f['model'],f['side'],f['mat']
     if m.startswith('sh_slab') and f['id'] not in FIRST[m]: return s!='back' and (t not in ('plain','tooth','toothu') or s=='front')
+    if m.startswith('wg_'): return s=='front' if t!='shade' else s!='bottom'
+    if t=='sign' and m[:2] in ('eq','fe','ga','ce','cf'): return s!='bottom'
+    if m in ('ga_tail','ga_chest') and f['size'][0]>1 and f['size'][1]>1 and min(f['size'])<2: return False
     if m in ('sh_hand','sh_lord'): return s!='bottom' and not (t=='tooth' and s!='front')
     if m=='sh_hound': return s!='bottom' and not (t=='tooth' and s not in ('left','right')) and not (t.startswith('e_') and s in ('front','back','top'))
     return True
