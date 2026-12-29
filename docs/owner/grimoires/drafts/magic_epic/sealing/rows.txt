@@ -1,0 +1,4 @@
+inverse_release SEAL_BASIC=zone*5 SEAL_ORBIT=burst SEAL_BRANCH=hide
+seal_gate_closing SEALING_FX1=cast:28
+seal_stamp SEALING_FX1=cast SEALING_FX3=frontburst*1.6667:40
+ultimate_sealing SEALING_FX2=zone:210! SEALING_FX3=burst*2.3333:60 SEAL_ORBIT=hide

@@ -1,0 +1,14 @@
+"""shape.py model [yaw tip] ... : quick look at the models, straight from their text files -> ref/shapes.png"""
+import sys, numpy as np, math; from PIL import Image
+T = np.asarray(Image.open('tex/magic_kit_draft.png' if '-t' in sys.argv else 'out/magic_kit_draft.png').convert('RGB')); N = [a for a in sys.argv[1:] if a[0] != '-']; W = 640
+S = Image.new('RGB', (W*3, W*len(N)))
+for r, n in enumerate(N):
+    q = [list(map(float, l.split()[2:])) for l in open('out/%s.txt' % n) if l[0] == 'q']; Q = np.array(q).reshape(-1, 4, 5); c = (Q[:, :, :3].min((0,1))+Q[:, :, :3].max((0,1)))/2; k = W*.72/np.ptp(Q[:, :, :3].reshape(-1,3), 0).max()
+    for v, (yaw, tip) in enumerate(((0, 0), (.7, .35), (2.6, .2))):
+        im = np.full((W, W, 3), 200, np.uint8); z = np.full((W, W), -1e9)
+        P = Q[:, :, :3]-c; a = P[..., 0]*math.cos(yaw)+P[..., 2]*math.sin(yaw); d = -P[..., 0]*math.sin(yaw)+P[..., 2]*math.cos(yaw); b = P[..., 1]*math.cos(tip)-d*math.sin(tip); d = P[..., 1]*math.sin(tip)+d*math.cos(tip)
+        for f in range(len(Q)):
+            m = int(max(np.hypot(a[f,1]-a[f,0], b[f,1]-b[f,0]), 1)*k*1.5)+2; h = int(max(np.hypot(a[f,2]-a[f,1], b[f,2]-b[f,1]), 1)*k*1.5)+2; u, w = np.meshgrid(np.linspace(0,1,m), np.linspace(0,1,h)); g = [(1-u)*(1-w), u*(1-w), u*w, (1-u)*w]; I = lambda e: sum(e[i]*g[i] for i in range(4))
+            X = (W/2+I(a[f])*k).astype(int); Y = (W/2-I(b[f])*k).astype(int); D = I(d[f]); t = T[np.clip((I(Q[f,:,4])*T.shape[0]).astype(int), 0, T.shape[0]-1), np.clip((I(Q[f,:,3])*T.shape[1]).astype(int), 0, T.shape[1]-1)]; o = (X >= 0) & (X < W) & (Y >= 0) & (Y < W); X, Y, D, t = X[o], Y[o], D[o], t[o]; s = np.argsort(D); X, Y, D, t = X[s], Y[s], D[s], t[s]; ok = D > z[Y, X]; im[Y[ok], X[ok]] = t[ok]; z[Y[ok], X[ok]] = D[ok]
+        S.paste(Image.fromarray(im), (v*W, r*W))
+S.save('ref/shapes.png')

@@ -1,0 +1,217 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Sealing Magic, two hands that are never mixed on one page. Secre Swallowtail's: blue metal, clear walls, chains, locks and lines that branch at right angles; it shuts what is open and opens what is shut. The paper seals: brush strokes on slips, rope and red stamping ink. */
+final class HqSealing extends MagicArt {
+    private static final String[] PAGES = {"inverse_release", "seal_gate_closing", "seal_stamp", "ultimate_sealing"};
+    static final int KIT = NAMES.length - 1, OWN = NAMES.length - 2;
+    static final int WHITE = 0xFFFFFFFF, PALE = 0xFFCDE8FF, LIGHT = 0xFF4A9CFF, GLOW = 0xFF1F5CE8, DEEP = 0xFF0C2466, NIGHT = 0xFF060C26, DUST = 0xFFCFC6B4, INK = 0xFFB01E22;
+    static final float TAU = 6.2832f, PI = 3.1416f, PX = 1f / 1024;
+    private static final PaintFigure GATE = new PaintFigure("sealing_gate", KIT), BEAM = new PaintFigure("sealing_beam", KIT), BOOK = new PaintFigure("sealing_book", KIT), TOME = new PaintFigure("sealing_tome", KIT), CLASP = new PaintFigure("sealing_clasp", KIT), LOCK = new PaintFigure("sealing_lock", KIT), SKIN = new PaintFigure("sealing_skin", KIT), STAMP = new PaintFigure("sealing_stamp", KIT);
+    private static final float[] Q = new float[20], F = new float[10], T = new float[3 * 64];
+    private static final int[] C = new int[4];
+    /** The hand in first person; null in the game until the limbs are handed over. */
+    static float[] hand;
+    @Override String[] pages() { return PAGES; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { switch (spell) { case 0 -> box(m, t, dur, r); case 3 -> { if (dur > 85) ages(m, t, dur, r); } default -> { return false; } } return true; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { switch (spell) { case 1 -> gate(m, t, dur, len, p); case 2 -> thrown(m, t, dur, len, p); default -> { return false; } } return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { switch (spell) { case 0 -> freed(m, t, dur, p); case 2 -> pressed(m, t, dur, p); case 3 -> shut(m, t, dur, p); default -> { return false; } } return true; }
+
+    // ------------------------------------------------------------------ what everything is made of
+    static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
+    private static float fold(float x) { x = Math.abs(x) % 2; return x > 1 ? 2 - x : x; }
+    private static float off(MagicMesh m, float x, float y, float z, float from, float to) { return smooth((len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z) - from) / (to - from)); }
+    /** How hard something still shakes after a blow at tick `at`. */
+    private static float jolt(float t, float at, float over) { return t < at ? 0 : clamp(1 - (t - at) / over) * clamp(1 - (t - at) / over); }
+    /** A flat piece of a sheet: middle, half width and half height as vectors, its place in the sheet in pixels. */
+    private static void pane(MagicMesh m, int tex, boolean light, float x, float y, float z, float ax, float ay, float az, float bx, float by, float bz, float u, float v, float w, float h, int col, float left) {
+        if (left < 0.02f) return;
+        for (int i = 0; i < 4; i++) { float a = i == 0 || i == 3 ? -1 : 1, b = i < 2 ? -1 : 1; Q[i * 5] = x + ax * a + bx * b; Q[i * 5 + 1] = y + ay * a + by * b; Q[i * 5 + 2] = z + az * a + bz * b; Q[i * 5 + 3] = (a < 0 ? u + 0.3f : u + w - 0.3f) * PX; Q[i * 5 + 4] = (b < 0 ? v + h - 0.3f : v + 0.3f) * PX; C[i] = alpha(col, left); } m.face(tex, light, Q, C);
+    }
+    /** A piece of the kit sheet that faces the eye, rolled by turn. */
+    private static void card(MagicMesh m, float x, float y, float z, float half, float turn, float u, float v, float w, int col, float left) {
+        left *= off(m, x, y, z, 0.7f, 1.4f); if (left < 0.04f || half < 0.004f) return; m.facing(x, y, z, F); float c = cos(turn) * half, s = sin(turn) * half;
+        pane(m, KIT, false, x, y, z, F[3] * c + F[6] * s, F[7] * s, F[5] * c + F[8] * s, F[6] * c - F[3] * s, F[7] * c, F[8] * c - F[5] * s, u, v, w, w, col, left);
+    }
+    private static void puff(MagicMesh m, float x, float y, float z, float half, int col, float left) { left *= off(m, x, y, z, 0.8f + half * 0.5f, 1.5f + half); if (left > 0.02f) m.sprite(SOFT, false, x, y, z, half, 0, alpha(col, left)); }
+    /** A square bar of metal (or of light) from one point to another; only the sides you see. */
+    private static void bar(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, float half, boolean lit, int col, float left) {
+        float dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, l = len(dx, dy, dz); if (l < 0.01f || left < 0.03f) return; dx /= l; dy /= l; dz /= l; float ax = Math.abs(dy) > 0.9f ? 1 : dz, az = Math.abs(dy) > 0.9f ? 0 : -dx, n = len(ax, 0, az); ax /= n; az /= n; float bx = dy * az, by = dz * ax - dx * az, bz = -dy * ax, X = (x0 + x1) / 2, Y = (y0 + y1) / 2, Z = (z0 + z1) / 2, h = l / 2 + half;
+        for (int k = 0; k < 2; k++) { float nx = k == 0 ? ax : bx, ny = k == 0 ? 0 : by, nz = k == 0 ? az : bz, ox = k == 0 ? bx : ax, oy = k == 0 ? by : 0, oz = k == 0 ? bz : az, s = (m.eye(0) - X) * nx + (m.eye(1) - Y) * ny + (m.eye(2) - Z) * nz > 0 ? half : -half; int tone = lit ? col : blend(col, NIGHT, ny * s > 0 ? 0 : Math.abs(ny) > 0.5f ? 0.45f : 0.16f);
+            pane(m, KIT, lit, X + nx * s, Y + ny * s, Z + nz * s, dx * h, dy * h, dz * h, ox * half, oy * half, oz * half, 256, lit ? 336 : 320, Math.min(256, 256 * l / 6), 16, tone, left); }
+    }
+    /** A chain through the first n points of T: two strips that cross, links w half wide, 8 links to a strip of w * 16; `from` 0..1 leaves its beginning out. */
+    private static void chain(MagicMesh m, int n, float w, float run, int col, float left) {
+        for (int k = 0; k < 2; k++) { float u = run;
+            for (int i = 0; i + 1 < n; i++) { int o = i * 3; float dx = T[o + 3] - T[o], dy = T[o + 4] - T[o + 1], dz = T[o + 5] - T[o + 2], l = len(dx, dy, dz); if (l < 1e-4f) continue; dx /= l; dy /= l; dz /= l; float ax = dz, az = -dx, q = len(ax, 0, az); if (q < 0.05f) { ax = 1; az = 0; q = 1; } ax /= q; az /= q; float bx = dy * az, by = dz * ax - dx * az, bz = -dy * ax, sx = (k == 0 ? ax : bx) * w, sy = (k == 0 ? 0 : by) * w, sz = (k == 0 ? az : bz) * w, uw = l / w * 16, us = u % 128; u += uw; if (us + uw > 256) us = 0; float keep = left * off(m, T[o] + dx * l / 2, T[o + 1] + dy * l / 2, T[o + 2] + dz * l / 2, 0.7f, 1.3f);
+                pane(m, KIT, false, T[o] + dx * l / 2, T[o + 1] + dy * l / 2, T[o + 2] + dz * l / 2, dx * l / 2, dy * l / 2, dz * l / 2, sx, sy, sz, us, 320 + 32 * k, Math.min(256, uw), 32, col, keep); } }
+    }
+    /** A line of Secre's: runs from a point along a direction, branching at right angles; `go` 0..1 how far it has run, lies in the plane of the direction and `s`. */
+    private static void line(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float sx, float sy, float sz, float l, float w, float go, int col, float left) {
+        go = clamp(go); if (go < 0.02f || left < 0.02f) return; float h = l * go / 2; pane(m, OWN, true, x + dx * h, y + dy * h, z + dz * h, dx * h, dy * h, dz * h, sx * w, sy * w, sz * w, 512, 256, 508 * go, 128, col, left); if (go < 0.98f) m.light(x + dx * h * 2, y + dy * h * 2, z + dz * h * 2, w * 0.7f, PALE, left);
+    }
+    /** The seal circle with the keyhole, lying on the ground or standing; `turn` rolls it. */
+    private static void seal(MagicMesh m, float x, float y, float z, float r, float turn, int col, float left) { float c = cos(turn) * r, s = sin(turn) * r; pane(m, OWN, true, x, y, z, c, 0, s, s, 0, -c, 0, 0, 512, 512, col, left); }
+    /** A ring that runs out over the ground. */
+    private static void ring(MagicMesh m, float x, float y, float z, float r, float wide, int col, float left) {
+        if (left < 0.02f || r < 0.02f) return; int n = m.some(48, 24); for (int i = 0; i <= n; i++) for (int j = 0; j < 3; j++) { float a = TAU * i / n, q = Math.max(0, r + (j - 1.4f) * wide); m.node(x + cos(a) * q, y, z + sin(a) * q, (j == 1 ? 800 : 769) * PX, 96 * PX, alpha(col, j == 1 ? left : 0)); } m.net(OWN, true, 3);
+    }
+    /** What was drawn since `from` moves together towards a point: 1 as it is, 0 gone into it. */
+    private static void press(MagicMesh m, int from, float x, float y, float z, float sx, float sy, float sz) { for (int i = from * 12, e = m.quads() * 12; i < e; i += 3) { m.pos[i] = x + (m.pos[i] - x) * sx; m.pos[i + 1] = y + (m.pos[i + 1] - y) * sy; m.pos[i + 2] = z + (m.pos[i + 2] - z) * sz; } }
+    /** Bits thrown out of a place, tumbling: u, v = the first of four little pictures. k 0..1 their whole flight. */
+    private static void bits(MagicMesh m, float x, float y, float z, float gy, int n, float size, float far, float high, float k, int salt, float u, float v, int col) {
+        if (k <= 0 || k >= 1) return; for (int i = 0; i < n; i++) { float a = i * 2.4f + salt, q = far * ease(k) * (0.35f + 0.65f * rnd(i, salt)), s = size * (0.5f + 0.9f * rnd(i, salt + 1)); card(m, x + cos(a) * q, Math.max(gy + s * 0.5f, y + high * (0.4f + 0.6f * rnd(i, salt + 2)) * 4 * k * (1 - k) - (y - gy) * k * k), z + sin(a) * q, s * (1 - smooth(k * 4 - 3)), i + k * 9 * (i % 2 == 0 ? 1 : -1), u + 16 * (i & 3), v, 16, col, 1); }
+    }
+
+    // ------------------------------------------------------------------ Inverse Release
+    /** Everybody near stands in one great shut box. The open hand turns the seal the wrong way round; the chains burst, the lid flies off and the four walls fall outwards, flat on the ground. Then the lines that held it run out and are gone. r = how far it reaches: where the fallen walls end. */
+    private static void box(MagicMesh m, float t, float dur, float r) {
+        float h = r * 0.45f, up = r * 0.53f, back = ease((t - 1.5f) / 4), snap = 6.5f, fall = clamp((t - snap - 0.5f) / 6.5f); fall = fall * fall; float hit = snap + 7, bounce = t > hit ? 0.10f * Math.abs(sin((t - hit) * 1.1f)) * clamp(1 - (t - hit) / 5) : 0, ang = (PI / 2 - 0.015f) * fall - bounce, out = smooth((t - 19) / (dur - 20)), left = 1 - smooth((t - 23) / (dur - 24)), rattle = 0.06f * jolt(t, snap - 0.5f, 3) * sin(t * 9);
+        // the seal under the caster, turned back by a quarter, then opened
+        seal(m, 0, 0.04f, 0, h * 0.94f * (1 + 0.55f * ease((t - snap) / 8)), 0.35f - back * PI / 2 - 0.05f * t, blend(LIGHT, PALE, 0.4f + 0.6f * jolt(t, snap, 6)), 1.0f * (1 - smooth((t - 15) / 9)));
+        for (int k = 0; k < 4; k++) {
+            float a = k * PI / 2, nx = cos(a), nz = sin(a), sx = -nz, sz = nx, c = cos(ang), s = sin(ang), fx = nx * h, fz = nz * h, ux = nx * s, uy = c, uz = nz * s, H = up / 2, X = fx + ux * H + sx * rattle, Y = 0.05f + uy * H, Z = fz + uz * H + sz * rattle, w = h * (1 - out), heat = Math.max(jolt(t, snap - 0.5f, 5), jolt(t, hit, 5));
+            if (w > 0.05f) {
+                pane(m, SOFT, false, X, Y, Z, sx * w, 0, sz * w, ux * H, uy * H, uz * H, 511, 511, 2, 2, blend(GLOW, PALE, 0.3f + 0.4f * heat), 0.16f + 0.08f * heat);
+                pane(m, OWN, true, X, Y + 0.01f, Z, sx * w, 0, sz * w, ux * H, uy * H, uz * H, 512, 0, 256, 256, blend(LIGHT, PALE, 0.35f + 0.6f * heat), 0.85f * left);
+                for (int q = 0; q < 2; q++) { float g = q == 0 ? -w : w; bar(m, fx + sx * g, 0.05f, fz + sz * g, fx + sx * g + ux * up, 0.05f + uy * up, fz + sz * g + uz * up, 0.075f, false, WHITE, left); float e = q * up; bar(m, fx - sx * w + ux * e, 0.06f + uy * e, fz - sz * w + uz * e, fx + sx * w + ux * e, 0.06f + uy * e, fz + sz * w + uz * e, 0.075f, false, WHITE, left); }
+            }
+            // where a wall lands: dust along its edge, and its line runs on
+            if (t > hit) { float d = clamp((t - hit) / 9); for (int i = 0, n = m.some(6, 3); i < n; i++) { float g = (i + 0.5f) / n * 2 - 1; puff(m, nx * (h + up + d * 1.2f) + sx * g * h, 0.2f + 0.7f * d, nz * (h + up + d * 1.2f) + sz * g * h, 0.35f + 0.75f * d, DUST, 0.42f * (1 - d)); }
+                line(m, nx * h * 0.9f, 0.07f, nz * h * 0.9f, nx, 0, nz, sx, 0, sz, r * 0.75f, 0.9f, (t - hit) / 6, PALE, left); }
+            // two chains across every wall until they burst
+            for (int q = 0; q < 2; q++) { float b = q == 0 ? -1 : 1, burst = clamp((t - snap) / 8); if (burst >= 1) continue; int n = 6; for (int half = 0; half < 2; half++) { float sg = half == 0 ? -1 : 1; for (int i = 0; i < n; i++) { float f = i / (n - 1f), g = sg * (1 - f * (1 - 0.0f)), o = 0.14f + burst * (2.2f * f + 0.6f) , drop = burst * burst * (2.6f + 2 * f); T[i * 3] = nx * (h + o) + sx * g * h * (1 + burst * 0.4f); T[i * 3 + 1] = Math.max(0.12f, up * 0.5f - b * g * up * 0.44f - drop); T[i * 3 + 2] = nz * (h + o) + sz * g * h * (1 + burst * 0.4f); } chain(m, n, 0.15f * (1 - smooth(burst * 3 - 2)), 0, WHITE, 1); } }
+            if (t > snap - 1 && t < snap + 5) { float d = (t - snap + 1) / 6; m.light(nx * (h + 0.2f), up * 0.5f, nz * (h + 0.2f), 1.5f * (1 - d), PALE, 1 - d); bits(m, nx * h, up * 0.5f, nz * h, 0.05f, m.some(6, 3), 0.16f, 2.6f, 1.2f, d, 7 + k, 608, 512, WHITE); }
+        }
+        // the lid: thrown up, turning over, and it breaks
+        float lift = clamp((t - snap) / 9), y = up + 0.05f + 5.2f * ease(lift), tilt = 1.9f * lift, w = h * (1 - smooth((lift - 0.62f) / 0.38f)), c = cos(tilt), s = sin(tilt), dx = 1.6f * lift;
+        if (lift < 1) { pane(m, SOFT, false, dx, y, 0, w * c, w * s, 0, 0, 0, w, 511, 511, 2, 2, GLOW, 0.18f); pane(m, OWN, true, dx, y, 0, w * c, w * s, 0, 0, 0, w, 512, 0, 256, 256, PALE, 0.95f); for (int k = -1; k <= 1; k += 2) { bar(m, dx - w * c, y - w * s, w * k, dx + w * c, y + w * s, w * k, 0.075f, false, WHITE, 1); bar(m, dx + w * c * k, y + w * s * k, -w, dx + w * c * k, y + w * s * k, w, 0.075f, false, WHITE, 1); } }
+        bits(m, 1.4f, up + 4.6f, 0, 0.05f, m.some(20, 10), 0.24f, r * 0.7f, 1.5f, (t - snap - 5) / 15, 3, 608, 512, WHITE);
+        ring(m, 0, 0.09f, 0, r * 1.05f * ease((t - snap) / 9), 0.7f, PALE, t < snap ? 0 : 1 - smooth((t - snap) / 10));
+    }
+
+    /** On everybody who is freed: a body turned to stone, a chain round it with a padlock, and a shut grimoire over its head. The lock springs, the chain drops, the stone cracks off in pieces and the book falls open. For the one inside only what flies away at the edge of the view. */
+    private static void freed(MagicMesh m, float t, float dur, float p) {
+        boolean me = len(m.eye(0), m.eye(1) - 0.6f, m.eye(2)) < 0.9f; float g = -1, open = 4.5f, burst = 7.5f, k = clamp((t - burst) / 13), left = 1 - smooth((t - dur + 6) / 6);
+        if (k < 1) stone(m, g, t, burst, k, me);
+        // light in the cracks before they give
+        if (!me && t > open && t < burst + 3) { float a = 1 - Math.abs(t - burst) / 3; m.light(0, 0.1f, 0, 1.5f * p, LIGHT, 0.7f * clamp(a)); }
+        // the chain, twice round the body; it is cut where the lock hangs and falls
+        float drop = clamp((t - open) / 7); if (drop < 1) for (int c = 0; c < 2; c++) { int n = 13; float y = (me ? -0.35f : 0.38f) - 0.62f * c; for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = PI / 2 * -1 + 0.2f + (TAU - 0.4f) * f + c * 0.3f, q = 0.62f + drop * (0.5f + 1.3f * (1 - Math.abs(f * 2 - 1))) + (me ? 0.4f : 0); T[i * 3] = sin(a) * q; T[i * 3 + 1] = Math.max(g + 0.07f, y + 0.10f * sin(a * 2 + c) - drop * drop * 2.6f); T[i * 3 + 2] = cos(a) * q; } chain(m, n, 0.085f, 0, WHITE, me ? smooth(drop * 5) : 1); }
+        if (!me) { float fl = clamp((t - open - 1) / 6), sp = ease((t - open) / 1.5f); for (int c = 0; c < 2; c++) { PaintFigure.rest(); PaintFigure.bend(1, 0, 0.6f * sp, -0.9f * sp); if (fl < 1) CLASP.draw(m, (c == 0 ? -1 : 1) * (0.74f + 0.7f * fl), Math.max(g, -0.20f + 0.8f * fl * (1 - fl) * 2 - 1.3f * fl * fl), 0, 0.030f, (c == 0 ? -PI / 2 : PI / 2) + fl * 2, fl * 1.4f, -99, 99, 1, WHITE); } }
+        // the grimoire: shut with a chain, then it opens
+        float by = 1.75f + 0.05f * sin(t * 0.5f), o = t < burst + 1 ? 0 : 1 - (float) Math.exp(-(t - burst - 1) * 0.6f) * cos((t - burst - 1) * 1.1f), yaw = me ? 0 : (float) Math.atan2(m.eye(0), m.eye(2)); int from = m.quads();
+        if (!me) { PaintFigure.rest(); PaintFigure.bend(1, 0, (1 - o) * 1.5f + 0.25f * o, 0); PaintFigure.bend(2, 0, -(1 - o) * 1.5f - 0.25f * o, 0); BOOK.draw(m, 0, by, 0, 0.042f, yaw, -0.25f * o, -99, 99, 1, WHITE); press(m, from, 0, by, 0, left, left, left);
+            if (t > burst) { m.light(0, by + 0.2f, 0, 1.0f * left, PALE, 0.8f * jolt(t, burst + 1, 12)); for (int i = 0, n = m.some(7, 3); i < n; i++) { float u = frac((t - burst) * 0.07f + rnd(i, 4)), a = i * 2.4f; m.streak(SPARK, true, cos(a) * 0.35f * (1 + u), by + 0.2f + 1.1f * u, sin(a) * 0.35f * (1 + u), 0, 0.2f, 0, 0.04f, alpha(LIGHT, 0), alpha(PALE, left * (1 - u))); } } }
+        ring(m, 0, g + 0.05f, 0, 2.2f * p * ease((t - burst) / 6), 0.35f, PALE, t < burst ? 0 : 1 - smooth((t - burst) / 8));
+        bits(m, 0, 0.3f, 0, g, m.some(18, 8), 0.09f, 2.2f, 1.0f, k, 5, 608, 496, WHITE); puff(m, 0.9f, g + 0.2f + 0.5f * k, 0.4f, 0.6f + 0.5f * k, 0xFFB9BFC6, 0.35f * smooth(k * 8) * (1 - k)); puff(m, -0.8f, g + 0.2f + 0.4f * k, -0.5f, 0.6f + 0.6f * k, 0xFFB9BFC6, 0.35f * smooth(k * 8) * (1 - k));
+    }
+    /** The stone skin: whole, or its fourteen pieces on their way; it is drawn, then every piece is pushed out from the middle by its own place. */
+    private static void stone(MagicMesh m, float g, float t, float burst, float k, boolean me) {
+        PaintFigure.rest(); if (k > 0) for (int j = 0; j < 14; j++) PaintFigure.bend(j, (rnd(j, 1) - 0.5f) * 7 * k, (rnd(j, 2) - 0.5f) * 5 * k, (rnd(j, 3) - 0.5f) * 7 * k);
+        int from = m.quads(); float shake = t < burst ? 0.02f * smooth((t - 4) / 3) * sin(t * 11) : 0; if (me && k <= 0) return; SKIN.draw(m, shake, g, 0, 0.0615f, PI / 2, 0, -99, 99, 1, WHITE); if (k <= 0) return;
+        for (int q = from; q < m.quads(); q++) { int j = (q - from) / 6; float a = me ? (j % 2 == 0 ? 1 : -1) * (0.95f + 1.7f * rnd(j, 8)) : j * 2.4f + 0.4f, d = ease(k) * (0.7f + 0.8f * rnd(j, 5)) + (me ? 0.9f : 0), dy = 1.7f * k * (0.5f + rnd(j, 6)) - 3.4f * k * k; for (int c = 0; c < 4; c++) { int o = q * 12 + c * 3; m.pos[o] += cos(a) * d; m.pos[o + 1] = Math.max(g + 0.02f, m.pos[o + 1] + dy); m.pos[o + 2] += sin(a) * d; } }
+        if (k > 0.72f) { float s = 1 - (k - 0.72f) / 0.28f; for (int i = from * 12, e = m.quads() * 12; i < e; i += 3) m.pos[i + 1] = g + (m.pos[i + 1] - g) * s; }
+    }
+
+    // ------------------------------------------------------------------ Closing Gate
+    /** A gate as high as a house races down the line with both leaves thrown open, driving the foes before it. At the end the leaves slam, two beams drop across, chains fly over them and the lock snaps; the open grimoire that hangs in the gateway claps shut with them. In the end the gate shuts itself: into one upright line. */
+    private static void gate(MagicMesh m, float t, float dur, float len, float p) {
+        float g = -1.5f, end = len - 1.0f, k = clamp(t / 7), x = mix(2.4f, end, k * k * (1.5f - 0.5f * k)), s = 0.084f * p, slam = 7.4f, sh = clamp((t - slam + 1.6f) / 1.6f), lean = t < slam ? 0.10f * k : 0.10f * jolt(t, slam, 4) * cos((t - slam) * 1.5f), fold = 1 - smooth((t - dur + 6) / 4.5f), lock = slam + 5.6f;
+        float kick = 0.05f * jolt(t, slam, 6) * sin(t * 8), a = -(1.75f - 0.35f * sin(t * 0.9f) * (1 - k)) * (1 - sh * sh); if (t > slam) a = -0.14f * jolt(t, slam, 3) * Math.abs(sin((t - slam) * 1.6f)); int from = m.quads(); if (dur - t < 1.2f) return;
+        PaintFigure.rest(); PaintFigure.bend(1, 0, a, 0); PaintFigure.bend(2, 0, -a, 0);
+        GATE.draw(m, x + kick, g + (t < slam ? 0.05f * Math.abs(sin(t * 3)) : 0), 0, s * smooth(0.45f + t / 1.6f), -PI / 2, -lean, -99, 99, 1, WHITE);
+        // the grimoire in the gateway, turned to the caster; it is carried along open, then clapped shut
+        float bs = 0.090f * p, by = g + 42 * s, bx = x - 1.0f * p, cl = clamp((t - slam + 0.8f) / 1.6f); cl *= cl; PaintFigure.rest(); float fl = 0.12f * sin(t * 2.1f) * (1 - cl); PaintFigure.bend(1, 0, mix(0.35f + fl, 1.5f, cl), 0); PaintFigure.bend(2, 0, -mix(0.35f - fl, 1.5f, cl), 0); float tu = smooth((t - slam - 0.6f) / 2); BOOK.draw(m, bx, by, -0.42f * p * tu, bs * smooth(t / 2), -PI / 2 + 1.45f * tu, 0.12f * (1 - tu), -99, 99, 1, WHITE);
+        for (int b = 0; b < 2; b++) { float in = clamp((t - slam - 0.8f - 0.9f * b) / 1.8f), w = (1 - in * in) * 5 * (b == 0 ? 1 : -1); if (in <= 0) continue; PaintFigure.rest(); BEAM.draw(m, x - 4.2f * s, g + (b == 0 ? 33 : 13) * s, w + 0.10f * jolt(t, slam + 2.6f + 0.9f * b, 3) * sin(t * 7), s * smooth(in * 4), -PI / 2, 0, -99, 99, 1, WHITE); }
+        // four chains fly in from the posts and cross over book and beams, then the lock
+        float y0 = g + 27 * s, zz = 25 * s; for (int c = 0; c < 4; c++) { float sy = c < 2 ? 1 : -1, sz = c % 2 == 0 ? 1 : -1, go = clamp((t - slam - 2.4f - 0.5f * c) / 2.4f), tight = 1 - jolt(t, lock, 4) * 0.5f; if (go <= 0) continue; int n = 7; for (int i = 0; i < n; i++) { float f = i / (n - 1f) * go; T[i * 3] = x - 7.5f * s - (0.3f + 0.35f * 4 * f * (1 - f) * (1 - smooth((t - lock) / 1.5f))) * p; T[i * 3 + 1] = mix(y0 + sy * 19 * s, y0, f) - 0.4f * 4 * f * (1 - f) * (1 - smooth((t - lock) / 1.5f)); T[i * 3 + 2] = mix(sz * zz, 0, f); } chain(m, n, 0.17f * p, 0, WHITE, 1); }
+        float li = clamp((t - slam - 3.6f) / 2); if (li > 0) { PaintFigure.rest(); float snap = clamp((t - lock) / 0.8f); PaintFigure.bend(1, 0, 0, -0.65f * (1 - snap)); LOCK.draw(m, x - 0.95f * p - 2.6f * (1 - li) * (1 - li), y0 - 17 * s, 0, 0.050f * p * smooth(li * 1.5f), -PI / 2 + 0.12f * jolt(t, lock, 6) * sin(t * 5), 0, -99, 99, 1, WHITE); }
+        if (fold < 1) { press(m, from, x, g, 0, mix(0.1f, 1, fold), 1, fold); float u = g + 30 * s; pane(m, OWN, true, x - 0.1f, u, 0, 0, 34 * s * (1 - smooth((t - dur + 3) / 2)), 0, 0, 0, 0.55f * (1 - fold), 768, 0, 256, 32, WHITE, 1); m.light(x - 0.2f, u, 0, 3 * (1 - fold) * clamp((dur - 1.2f - t) / 2), LIGHT, 0.7f); }
+        // on its way: two furrows of light along the ground, dust and chips off its feet, air dragged behind the leaves
+        for (int z = -1; z <= 1; z += 2) { float tail = Math.max(1.6f, x - 6.5f * (1 - smooth((t - slam) / 6))); if (x - tail > 0.2f) { line(m, tail, g + 0.05f, z * 28 * s, 1, 0, 0, 0, 0, 1, x - tail, 0.55f, 1, LIGHT, 0.95f * (1 - smooth((t - slam - 3) / 5))); }
+            for (int i = 0, n = m.some(9, 5); i < n; i++) { float w = i * 0.75f, q = (t - w) / 7; if (q <= 0 || q >= 1 || w > slam) continue; float wk = clamp(w / 7), wx = mix(2.4f, end, wk * wk * (1.5f - 0.5f * wk)); puff(m, wx - 0.5f * q, g + 0.2f + 0.6f * q, z * (28 * s + 0.6f * q), 0.35f + 0.75f * q, DUST, 0.45f * (1 - q)); }
+            for (int i = 0, n = m.some(4, 2); i < n && t < slam; i++) { float y = g + (0.6f + 3.4f * rnd(i, 3)) * p, q = 1.6f + rnd(i, 4) * 1.4f; m.streak(SPARK, true, x - 1.2f - i, y, z * (26 * s + 0.3f * rnd(i, 5)), q, 0, 0, 0.05f, alpha(LIGHT, 0), alpha(PALE, 0.8f)); } }
+        // the slam: the wind of it goes on down the line, a ring stands in the air, chips
+        float e = (t - slam) / 7; if (e > 0 && e < 1) { m.light(x - 0.6f, y0, 0, 3.4f * p * (1 - e), PALE, 0.9f * (1 - e) * (1 - e)); m.wave(x + 0.5f, y0, 0, 1, 0, 0, 4.6f * p, ease(e), alpha(PALE, 0.85f * (1 - e))); ring(m, x, g + 0.06f, 0, 5 * ease(e), 0.6f, LIGHT, 1 - e); for (int i = 0, n = m.some(12, 6); i < n; i++) { float an = i * 2.4f, q = 0.5f + 2.2f * rnd(i, 8); m.streak(SPARK, true, x + 0.6f + 4.5f * ease(e), y0 + sin(an) * q, cos(an) * q, -2.2f * (1 - e), 0, 0, 0.07f, alpha(LIGHT, 0), alpha(PALE, 0.9f * (1 - e))); } }
+        bits(m, x, g + 0.2f, 0, g, m.some(16, 8), 0.13f, 3.6f, 1.3f, (t - slam) / 12, 9, 608, 512, WHITE);
+        float d = (t - lock) / 5; if (d > 0 && d < 1) { m.light(x - 1.6f * p, y0 - 0.2f, 0, 1.8f * (1 - d), WHITE, 1 - d); bits(m, x - 1.4f * p, y0, 0, g, m.some(8, 4), 0.09f, 1.6f, 0.6f, d, 17, 608, 512, WHITE); }
+    }
+
+    // ------------------------------------------------------------------ Sealing Stamp
+    /** The hand stamp is thrown: carved face first, tassel streaming, a wet pull of red ink behind it. */
+    private static void thrown(MagicMesh m, float t, float dur, float len, float p) {
+        float x = 1.0f + len * t / dur, in = smooth(t / 5), y = mix(-0.42f, 0, in), z = mix(0.5f, 0, in), s = 0.050f * p * smooth(0.3f + t / 1.5f); if (x > len + 0.2f) return;
+        PaintFigure.rest(); PaintFigure.bend(0, 0, 0, 0.35f * sin(t * 1.3f)); PaintFigure.bend(1, 1.35f + 0.2f * sin(t * 2.2f), 0, 0); PaintFigure.bend(2, 0.25f * sin(t * 2.7f + 1), 0, 0); STAMP.draw(m, x, y, z, s, PI / 2, 0.10f * sin(t * 1.1f), -99, 99, 1, WHITE);
+        float l = Math.min(4.2f, x - 1.3f); if (l > 0.2f) for (int k = 0; k < 2; k++) { float c = k == 0 ? 0 : 0.30f, w = 0.34f * p; pane(m, KIT, false, x - 0.6f - l / 2, y + mix(-0.10f, 0, in), z, l / 2, 0, 0, 0, k == 0 ? w : 0, k == 0 ? 0 : w, 352, 480, 256, 48, k == 0 ? WHITE : 0xFFD8D0D0, smooth(l)); }
+        // slips of paper that its flight tears along, left and right of the caster
+        for (int i = 0; i < 6; i++) { float q = (t - i * 0.6f) / 13; if (q <= 0 || q >= 1) continue; float a = i * 1.7f + q * 7, w = 0.15f * smooth(q * 6) * (1 - smooth(q * 4 - 3)), X = 1.7f + 5.5f * q + 0.5f * (i / 2), Z = (i % 2 == 0 ? 1 : -1) * (1.15f + 0.25f * (i / 2) + 0.5f * q), Y = 0.55f - 0.45f * (i / 2) + 0.5f * sin(q * 5 + i) - 0.5f * q; pane(m, KIT, false, X, Y, Z, sin(a) * w * 0.5f, 0.3f * w * cos(a), cos(a) * w, 0.8f * w * cos(a + 1), 2.2f * w, 0.8f * w * sin(a), 48 * (i & 3), 400, 48, 112, WHITE, 1); }
+        for (int i = 0, n = m.some(8, 4); i < n; i++) { float q = frac(i * 0.37f + t * 0.11f), bx = x - 0.8f - 3.6f * q; if (bx > 1.6f) card(m, bx, y - 1.3f * q * q + 0.25f * (rnd(i, 1) - 0.5f), z + 0.5f * (rnd(i, 2) - 0.5f), 0.075f * (1 - q), i, 384, 440, 10, WHITE, 1); }
+    }
+    /** It strikes the chest and presses; ink squirts out square. It draws back, and the red print stands in the air before the foe. Two bands of paper whip out of the print, round the body and round the foe's grimoire, which is slapped shut and stamped too. The stamp drops on its face beside them. When the seal is over the bands tear and the print flakes off. */
+    private static void pressed(MagicMesh m, float t, float dur, float p) {
+        float g = -1, s = mix(0.085f, 0.062f, smooth((t - 3) / 6)), f = -0.62f, press = clamp(1 - Math.abs(t - 0.6f) / 1.6f), away = clamp((t - 2) / 9), end = clamp((t - dur + 9) / 8); boolean me = len(m.eye(0), m.eye(1) - 0.6f, m.eye(2)) < 0.9f; if (me) return;
+        // the stamp: pressed flat, drawn back, over in the air and down on its face
+        float sx = f - 0.06f + 0.10f * press - 1.5f * ease(away) , arc = away < 1 ? 1.0f * 4 * away * (1 - away) : 0, sy = mix(0.25f, g + 0.10f, away * away) + arc, sz = 1.25f * smooth(away), gone = 1 - smooth((t - dur + 7) / 5), fall = smooth(away * 1.1f - 0.1f), bump = t > 11 ? 0.10f * jolt(t, 11, 4) * Math.abs(sin((t - 11) * 1.8f)) : 0;
+        if (gone > 0.03f) { int from = m.quads(); PaintFigure.rest(); PaintFigure.bend(1, 1.2f * clamp(1 - t / 3) + (away > 0 ? -1.5f * fall + 0.5f * sin(t) * (1 - away) : 0), 0, 0); STAMP.draw(m, sx, sy + bump, sz, s * (1 + 0.14f * press), PI / 2, PI / 2 * fall + TAU * 0 * away, -99, 99, 1, WHITE); press(m, from, sx, g, sz, 1, gone, 1); }
+        // the print: wet and bright, then dry; at the end it comes off from below
+        float dry = smooth((t - 4) / 16), h = 0.70f * p * (1 + 0.10f * press), on = t < 0.4f ? 0 : 1; int red = blend(WHITE, 0xFFB89890, dry); int N = 4; if (on > 0) for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) { float w = clamp(end * 2.2f - 0.9f * (i + rnd(i * 5 + j, 3)) / N), q = 2 * h / N, y = 0.25f + h - q * (i + 0.5f), z = -h + q * (j + 0.5f), e = 1 - w; if (e < 0.05f) continue; pane(m, KIT, false, f + 0.012f - 0.5f * w * rnd(j, i), Math.max(g + 0.02f, 0.25f + (y - 0.25f) * 1.12f - 1.6f * w * w), z * 1.12f + 0.6f * w * (rnd(j, i + 9) - 0.5f), 0, q * 0.56f * w * 0.6f, q * 0.56f * e, q * 0.56f * w * 0.5f, q * 0.56f * e, 0, 128 + 32 * j, 592 + 32 * i, 32, 32, WHITE, 1); pane(m, KIT, false, f - 0.5f * w * rnd(j, i), Math.max(g + 0.03f, y - 1.6f * w * w), z + 0.6f * w * (rnd(j, i + 9) - 0.5f), 0, q / 2 * w * 0.6f, q / 2 * e, q / 2 * w * 0.5f, q / 2 * e, 0, 192 + 40 * j, 416 + 40 * i, 40, 40, red, 1); }
+        float sq = t / 6; if (sq < 1) { for (int i = 0, n = m.some(4, 4); i < n; i++) { float a = 0.5f + i * 1.75f, q = 0.85f + (0.3f + 0.7f * rnd(i, 5)) * ease(sq), w = (0.22f + 0.38f * rnd(i, 6)) * p, c = cos(i * 2.1f) * w, d = sin(i * 2.1f) * w; pane(m, KIT, false, f - 0.08f - 0.3f * sq * rnd(i, 7), 0.25f + sin(a) * q - 0.8f * sq * sq, cos(a) * q, 0, d, c, 0, c, -d, 352 + 64 * i, 416, 64, 64, WHITE, 1 - smooth(sq * 2 - 1)); } }
+        for (int i = 0, n = m.some(22, 10); i < n; i++) { float k = t / (9 + 4 * rnd(i, 2)), a = (i & 3) * PI / 2 + (rnd(i, 1) - 0.5f) * 1.2f, q = (0.7f + 1.7f * rnd(i, 3)) * ease(k); if (k < 1) card(m, f - 0.3f - 0.8f * k * rnd(i, 6), Math.max(g + 0.04f, 0.25f + sin(a) * q - 1.6f * k * k), cos(a) * q, 0.10f * (0.5f + rnd(i, 4)) * (1 - k), i, 384, 440, 10, WHITE, 1); }
+        // the two bands, out of the edges of the print and round the body
+        for (int b = 0; b < 2; b++) { float go = ease((t - 1.5f - b) / 6), tear = clamp(end * 1.5f - 0.3f * b); if (go > 0.02f && tear < 1) band(m, 0, (b == 0 ? 0.52f : -0.12f) - 1.3f * tear * tear, 0, 0.60f + 0.7f * tear, 0.13f, PI + (b == 0 ? 0.3f : -0.3f), (b == 0 ? 1 : -1) * TAU * 1.05f * go * (1 - 0.35f * tear), 0.10f * (b == 0 ? 1 : -1), 1 - smooth(tear * 3 - 2)); }
+        // the foe's grimoire
+        float cl = clamp((t - 3) / 2); cl *= cl; float yaw = -PI / 2 + 0.35f, tu = smooth((t - 4.6f) / 1.6f), bx = -0.35f, by = 0.45f - 0.10f * jolt(t, 5, 4), bz = -1.35f, off = 1 - smooth((t - dur + 5) / 4); int from = m.quads();
+        PaintFigure.rest(); PaintFigure.bend(1, 0, mix(0.30f, 1.5f, cl), 0); PaintFigure.bend(2, 0, -mix(0.30f, 1.5f, cl), 0); TOME.draw(m, bx, by, bz - 0.28f * tu, 0.05f, yaw + 1.5f * tu, 0, -99, 99, 1, WHITE);
+        if (t > 5.5f) { float go = ease((t - 5.5f) / 4), ny = cos(yaw), nx = sin(yaw), cx = bx + nx * 0.16f, cz = bz + ny * 0.16f; pane(m, KIT, false, cx, by, cz, 0.0f, 0.34f * go, 0, ny * 0.10f, 0, -nx * 0.10f, 256, 368, 256, 40, WHITE, 1); if (t > 9) { float in = 1 + 1.5f * clamp(1 - (t - 9) / 1.5f); pane(m, KIT, false, cx + nx * 0.03f, by, cz + ny * 0.03f, ny * 0.17f * in, 0, -nx * 0.17f * in, 0, 0.17f * in, 0, 192, 416, 160, 160, red, 1); } }
+        press(m, from, bx, by, bz, off, off, off);
+        bits(m, f, 0.2f, 0, g, m.some(14, 7), 0.10f, 1.6f, 0.5f, (t - dur + 9) / 9, 21, 608, 480, WHITE);
+        if (t < 5) m.light(f - 0.3f, 0.25f, 0, 1.3f * p * (1 - t / 5), 0xFFFF5040, 0.5f * (1 - t / 5));
+    }
+    /** A band of paper with brush signs, bent round an upright line: from angle a0 over `turn`, climbing by `rise`. */
+    private static void band(MagicMesh m, float x, float y, float z, float r, float half, float a0, float turn, float rise, float left) {
+        int n = 16; for (int i = 0; i <= n; i++) { float f = i / (float) n, a = a0 + turn * f, w = r * (1 + 0.05f * sin(a * 3)); for (int j = -1; j <= 1; j += 2) m.node(x + cos(a) * w, Math.max(-0.97f, y + rise * sin(a) + half * j), z + sin(a) * w, (256.5f + 511 * fold(f * Math.abs(turn) * r / half / 12.8f)) * PX, (388 - 19.5f * j) * PX, alpha(blend(WHITE, 0xFF8C7C60, 0.30f * (0.5f - 0.5f * sin(a + 0.8f))), left)); } m.net(KIT, false, 2);
+    }
+
+    // ------------------------------------------------------------------ Grand Seal of Ages
+    private static final int CHAINS = 8;
+    /** Where chain k stands on the ground and how it climbs: on the ball that will close, from the rim to the lock above. */
+    private static void arch(MagicMesh m, int k, float r, float go, float slack, float w, float left) {
+        float a = TAU * (k + 0.5f) / CHAINS, top = 0.93f; int n = 12; for (int i = 0; i < n; i++) { float f = i / (n - 1f) * go, e = PI / 2 * top * f, sag = slack * 4 * f * (1 - f); T[i * 3] = cos(a) * cos(e) * (r + 0.25f - sag * 0.5f); T[i * 3 + 1] = Math.max(0.2f, sin(e) * (r + 0.25f) - sag); T[i * 3 + 2] = sin(a) * cos(e) * (r + 0.25f - sag * 0.5f); } chain(m, n, w, 0, WHITE, left);
+    }
+    private static void clasp(MagicMesh m, int k, float r, float size, float open, float jolt) { float a = TAU * (k + 0.5f) / CHAINS; PaintFigure.rest(); PaintFigure.bend(1, 0, 0, -0.75f * open); CLASP.draw(m, cos(a) * (r + 0.1f), 0.12f * jolt, sin(a) * (r + 0.1f), size, PI / 2 - a + PI, 0, -99, 99, 1, WHITE); }
+    /** Ten seconds: the seal is drawn over the ground, eight chains climb out of its rim, each made fast by its own padlock, and meet high overhead; there the great lock comes down with its shackle open, while the clear ball closes under the chains. Light climbs the chains into the keyhole. */
+    private static void ages(MagicMesh m, float t, float dur, float r) {
+        float draw = ease(t / 34), full = smooth((t - dur + 30) / 28), pulse = 0.5f + 0.5f * sin(t * (0.15f + 0.2f * full));
+        seal(m, 0, 0.05f, 0, r * draw, 0.6f * (1 - draw) + 0.002f * t, blend(LIGHT, PALE, 0.25f + 0.35f * full * pulse), 0.95f); if (t < 40) ring(m, 0, 0.08f, 0, r * draw, 0.9f, PALE, 1 - smooth((t - 26) / 14));
+        for (int k = 0; k < CHAINS; k++) { float a = TAU * (k + 0.5f) / CHAINS, at = 22 + 10.5f * ((k * 3) % CHAINS), go = smooth((t - at) / 14), taut = smooth((t - at - 14) / 3), j = jolt(t, at + 17, 7); line(m, cos(a) * r * 0.40f, 0.09f, sin(a) * r * 0.40f, cos(a), 0, sin(a), -sin(a), 0, cos(a), r * 0.6f, 1.3f, (t - at + 12) / 14, PALE, 0.9f);
+            if (go > 0) { arch(m, k, r, go, 2.6f * (1 - taut) + 0.5f * j * sin(t * 5), 0.40f, 1); clasp(m, k, r, 0.115f * smooth((t - at + 3) / 5), 1 - taut, j); if (go < 1) { float e = PI / 2 * 0.93f * go; m.light(cos(a) * cos(e) * r, sin(e) * r, sin(a) * cos(e) * r, 1.4f, PALE, 0.9f); } if (j > 0) { m.light(cos(a) * r, 1.2f, sin(a) * r, 2.2f * j, PALE, 0.9f); } }
+            float run = frac(t * 0.035f + k * 0.37f); if (full > 0) for (int q = 0; q < 2; q++) { float e = PI / 2 * 0.93f * frac(run + 0.5f * q); m.light(cos(a) * cos(e) * (r + 0.3f), sin(e) * (r + 0.3f), sin(a) * cos(e) * (r + 0.3f), 1.0f, LIGHT, 0.9f * full); } }
+        Dome.glass(m, 0, r, smooth((t - 112) / 62), 0.15f * full * pulse, 1, LIGHT, 0x2C2E6CD8, PALE);
+        float in = smooth((t - 96) / 40); if (in > 0) great(m, r, 9 * (1 - in), 1, 0, 0.5f * PI * smooth((t - 158) / 34), in, 0.8f * full);
+    }
+    /** The great lock on the crown of the ball. lift = how high above its place, open 0..1 its shackle, turn = the plate with the keyhole. */
+    private static void great(MagicMesh m, float r, float lift, float open, float jolt, float turn, float size, float heat) {
+        float s = 0.0160f * r * size, y = r * 0.90f + lift - 0.35f * jolt, yaw = (float) Math.atan2(-1, 0) + 0.18f * jolt; PaintFigure.rest(); PaintFigure.bend(1, 0, 0, -0.55f * open); PaintFigure.bend(2, 0, 0, -turn); int from = m.quads(); LOCK.draw(m, 0, y, 0, s, yaw, 0, -99, 99, 1, WHITE);
+        if (heat > 0) { m.light(-7.4f * s, y + 14 * s, 0, 8 * s * (0.6f + 0.4f * heat), LIGHT, 0.8f * heat); m.light(-7.6f * s, y + 14 * s, 0, 3 * s, WHITE, heat); }
+    }
+    /** The lock falls shut. Three blows, ten ticks apart: with each the chains jerk tight, the ball is squeezed, and the ground inside turns to stone a third further, as a sealed body does. Then the chains sink into the ground, the ball closes upwards into the keyhole and the lock goes with it. */
+    private static void shut(MagicMesh m, float t, float dur, float r) {
+        float g = -1; int first = m.quads(); float j = Math.max(jolt(t, 0, 7), Math.max(jolt(t, 10, 7), jolt(t, 20, 7))), off = smooth((t - dur + 16) / 14), left = 1 - off, beat = t < 10 ? 0 : t < 20 ? 1 : 2, u = (t - 10 * beat) / 10, stone = r * (beat + ease(u)) / 3;
+        // ground turned to stone
+        float crust = 1 - smooth((t - dur + 13) / 12); int n = (int) Math.ceil(r / 2); if (crust > 0.02f) for (int i = -n; i < n; i++) for (int k = -n; k < n; k++) {      // slab by slab, each two blocks wide, thrown up a little as the wave goes through it
+            float x = 2 * i + 1, z = 2 * k + 1, d = len(x, 0, z); if (d > r - 0.6f || d > stone + 0.6f) continue; float since = (stone - d) / r * 3, up = 0.09f + 0.05f * rnd(i * 31 + k, 2) + 0.45f * clamp(1 - since * 2.2f) * rnd(i * 17 + k, 3), w = 0.985f * clamp(1.4f * crust + 0.8f * (rnd(i * 13 + k, 4) - 0.5f) * (1 - crust)), tilt = 0.10f * (rnd(i * 7 + k, 5) - 0.5f); if (w < 0.05f) continue; int q = (i * 7 + k * 3) & 3;
+            pane(m, KIT, false, x, up, z, w, tilt, 0, 0, -tilt, w * ((k & 1) == 0 ? 1 : -1), 64 * (q & 1), 544 + 64 * (q >> 1), 64, 64, blend(WHITE, 0xFF9FB4DC, 0.20f + 0.35f * rnd(i * 5 + k, 6)), 1); }
+        if (u < 1) { ring(m, 0, 0.14f, 0, stone, 1.1f, PALE, 1 - u * 0.7f); for (int i = 0, c = m.some(22, 10); i < c; i++) { float a = TAU * i / c + beat, k = u; card(m, cos(a) * stone, 0.2f + 2.2f * k * (1 - k) * (0.5f + rnd(i, 3)), sin(a) * stone, 0.30f * (0.5f + rnd(i, 4)) * (1 - k * 0.6f), i + 3 * k, 608 + 16 * (i & 3), 496, 16, WHITE, 1); } }
+        seal(m, 0, 0.21f, 0, r * (1 - 0.97f * off), 0.42f + 1.2f * off, blend(LIGHT, WHITE, 0.3f + 0.7f * j), 0.95f * left);
+        for (int k = 0; k < CHAINS; k++) { arch(m, k, r * (1 - 0.035f * j), 1 - off, -0.5f * j * sin(t * 6 + k) * 0.6f, 0.40f, 1); if (off < 0.9f) { int from = m.quads(); clasp(m, k, r, 0.115f, 0, j); press(m, from, 0, 0, 0, 1, 1 - off, 1); } }
+        Dome.glass(m, 0, r * (1 - 0.035f * j) * mix(1, 0.6f, off * off), 1, j, left, LIGHT, blend(0x342E6CD8, 0x607FB4FF, j), PALE);
+        float drop = clamp(t / 1.6f); int from = m.quads(); great(m, r, 0, 1 - drop * drop, j, 0.5f * PI, 1 - 0.0f * off, 0.5f + 0.5f * j); if (off > 0) press(m, from, 0, r * 1.16f, 0, left, left, left);
+        if (t < 8) { float q = t / 8; m.light(0, r * 1.2f, 0, r * 0.9f * (1 - q), PALE, 0.8f * (1 - q)); m.wave(0, r * 1.15f, 0, 0, 1, 0, r * 1.1f, ease(q), alpha(PALE, 0.8f * (1 - q))); }
+        if (off > 0.6f) m.light(0, r * 1.16f, 0, r * 0.35f * clamp((dur - t) / 5), WHITE, 0.9f);
+        for (int i = first * 12, e = m.quads() * 12; i < e; i += 3) m.pos[i + 1] += g;
+    }
+}

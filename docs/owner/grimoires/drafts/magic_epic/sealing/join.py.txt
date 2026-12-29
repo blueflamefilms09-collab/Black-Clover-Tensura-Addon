@@ -1,0 +1,1 @@
+open('HqSealing.java','w').write(open('base.part').read()+open('seal.part').read()+'}\n')

@@ -1,0 +1,37 @@
+"""The brush of the paper seals. Every sign is made of our own strokes: no letters of any script, nothing that crosses, no star, no wheel. python signs.py look : all of them large in ref/signs.png"""
+import math, sys, numpy as np
+from PIL import Image, ImageDraw
+def stroke(d, P, w0, w1, g, S, dry=.35, col=255):
+    """one pull of the brush through the points P (0..1): set down heavy, drawn out, the end dry and split into hairs"""
+    n = 260; pts = []
+    for i in range(n+1):
+        t = i/n*(len(P)-1); k = min(int(t), len(P)-2); f = t-k; p = [P[max(0, k-1)], P[k], P[k+1], P[min(len(P)-1, k+2)]]
+        pts.append([.5*(2*p[1][c]+(p[2][c]-p[0][c])*f+(2*p[0][c]-5*p[1][c]+4*p[2][c]-p[3][c])*f*f+(3*p[1][c]-p[0][c]-3*p[2][c]+p[3][c])*f**3) for c in (0, 1)])
+    hairs = [(g.random()*2-1, g.random()) for _ in range(26)]
+    for i in range(n+1):
+        t = i/n; x, y = pts[i]; j = min(n-1, i); dx, dy = pts[j+1][0]-pts[j][0], pts[j+1][1]-pts[j][1]; l = math.hypot(dx, dy) or 1; nx, ny = -dy/l, dx/l; w = (w0+(w1-w0)*t)*(1+.16*math.exp(-(t/.05)**2)+.12*math.sin(t*9+w0*40))
+        if t < 1-dry: d.polygon([((x+u*w*.60*.80-v*w*.24*.60+.10*w*(g.random()-.5)*.5)*S, (y+u*w*.60*.60+v*w*.24*.80)*S) for u, v in ((-1,-1),(.9,-1),(1,1),(-.8,1))], fill=col)
+        else:
+            q = (t-1+dry)/dry
+            for o, e in hairs:
+                if e > q*.95: r = w*.085*(1.3-q*.5); X, Y = x+nx*o*w*.46, y+ny*o*w*.46; d.ellipse([(X-r)*S, (Y-r)*S, (X+r)*S, (Y+r)*S], fill=col)
+SIGNS = [      # each: list of (points, width at the start, at the end)
+ [([(.12,.30),(.34,.17),(.50,.10),(.68,.18),(.90,.33)], .10, .05), ([(.26,.42),(.25,.62),(.27,.82),(.52,.84),(.76,.80),(.77,.62),(.75,.45),(.58,.44),(.44,.47),(.45,.64),(.60,.66)], .09, .05)],
+ [([(.22,.13),(.50,.14),(.74,.17),(.54,.30),(.32,.42),(.56,.45),(.78,.49),(.56,.62),(.30,.76),(.48,.84),(.74,.92)], .10, .05), ([(.88,.26),(.93,.36)], .11, .06), ([(.90,.62),(.95,.74)], .11, .06), ([(.10,.54),(.13,.68)], .10, .05)],
+ [([(.13,.26),(.15,.52),(.22,.76),(.46,.90),(.72,.80),(.85,.56),(.88,.18)], .11, .05), ([(.34,.12),(.56,.14),(.66,.24),(.60,.44),(.40,.58)], .10, .05)],
+ [([(.16,.12),(.46,.17),(.72,.30),(.80,.50),(.74,.62),(.54,.54),(.32,.44),(.20,.58),(.26,.78),(.52,.90),(.86,.86)], .10, .05), ([(.76,.08),(.88,.17)], .11, .06), ([(.44,.70),(.54,.74)], .09, .06)],
+ [([(.14,.14),(.32,.28),(.50,.36),(.68,.28),(.88,.12)], .11, .06), ([(.20,.42),(.36,.54),(.50,.60),(.66,.53),(.82,.40)], .10, .05), ([(.32,.74),(.52,.71),(.62,.82),(.46,.93),(.26,.92)], .09, .04), ([(.80,.70),(.86,.84)], .09, .05)]]
+def sign(k, S, sd=0, dry=.35):
+    im = Image.new('L', (S*4, S*4)); d = ImageDraw.Draw(im); g = np.random.default_rng(40+k*7+sd)
+    for P, a, b in SIGNS[k % len(SIGNS)]: stroke(d, P, a, b, g, S*4, dry)
+    return np.asarray(im.resize((S, S), Image.BOX))/255.
+def fat(a): return np.maximum.reduce([np.roll(a, (i, j), (0, 1)) for i in (-1, 0, 1) for j in (-1, 0, 1)])
+def mark(n):
+    """the print of the stamp: a frame, thick and worn, and four signs two by two; 1 = ink"""
+    a = np.zeros((n, n)); y, x = np.mgrid[0:n, 0:n]; e = np.minimum(np.minimum(x, n-1-x), np.minimum(y, n-1-y))/n; a[(e < .085)] = 1; s = int(n*.40)
+    for i in range(4): X, Y = int(n*(.105+.40*(i%2))), int(n*(.105+.40*(i//2))); a[Y:Y+s, X:X+s] = np.maximum(a[Y:Y+s, X:X+s], fat(sign(i, s, dry=.10)) > .30)
+    return a
+if __name__ == '__main__':
+    S = Image.new('L', (5*320, 700), 255)
+    for k in range(5): S.paste(Image.fromarray((255-sign(k, 300)*255).astype(np.uint8)), (k*320+10, 10))
+    S.paste(Image.fromarray((255-mark(320)*255).astype(np.uint8)), (10, 350)); S.save('ref/signs.png')
