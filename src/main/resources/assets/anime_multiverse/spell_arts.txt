@@ -402,3 +402,19 @@ shadow_realm SHADOW_POOL=zone
 endless_night DARKFX_ZONE=zone MAGIC_CIRCLE=hide +burst:20
 shadow_prison SHADOW_POOL=zone +burst:20
 ultimate_shadow SHADOW_POOL=hide SHADOW_UNITE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~-40:110
+@ poison_plant book_poison_plant
+attribute_cut POISON_PLANT_FX1=cast:38 POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide
+attribute_field !prop POISON_PLANT_FX1=cast:26 POISON_PLANT_FX2=zone POISON_PLANT_FX3=hide
+pitcher_swallow POISON_PLANT_FX1=cast POISON_PLANT_FX2=zone
+attribute_bolt POISON_PLANT_FX1=cast:26 POISON_PLANT_FX3=burst:22 POISON_PLANT_FX2=hide
+attribute_domain !prop POISON_PLANT_FX2=zone POISON_PLANT_FX3=hide
+attribute_guard POISON_PLANT_FX3=frontburst:34 POISON_PLANT_FX2=hide
+spore_burst POISON_PLANT_FX1=cast:36 POISON_PLANT_FX3=hide POISON_PLANT_FX2=hide
+antivenom_graft POISON_PLANT_FX2=zone:46
+thorn_volley POISON_PLANT_FX1=cast:18 POISON_PLANT_FX3=burst*1.7:22 POISON_PLANT_FX2=hide +cast@14*1.2:28
+nightshade_dart POISON_PLANT_FX1=cast:26 POISON_PLANT_FX3=burst:22 POISON_PLANT_FX2=hide
+stinging_nettle_whip POISON_PLANT_FX1=cast:20 POISON_PLANT_FX2=hide
+venom_pod_burst POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide +cast@24:26
+foxglove_seize POISON_PLANT_FX2=zone:+2 +cast@14:28
+hemlock_haze MAGIC_CIRCLE=zone*1.6:100 POISON_PLANT_FX2=hide +cast@24:30
+ultimate_poisonplant POISON_PLANT_FX2=hide POISON_PLANT_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:262
