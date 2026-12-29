@@ -362,7 +362,7 @@ public final class VfxManager {
                 return;
             }
             if ((part & com.newuniverse.nusmp.vfx.SpellLooks.EXTRA) != 0) return;                // the old look: as if the effect had never been tagged
-            p = new VfxPayload(p.shape(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), com.newuniverse.nusmp.vfx.SpellArts.plain(p.seed()));
+            p = new VfxPayload(p.shape(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), com.newuniverse.nusmp.vfx.SpellArts.plain(p.shape(), p.seed()));
         }
         if (SolidSpells.flowing() && com.newuniverse.nusmp.vfx.SpellLooks.look(p.seed()) >= 0 && com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed()) == com.newuniverse.nusmp.vfx.SpellLooks.HIDE) return;
         if (p.shapeType() == VfxShape.FOLLOWER_FX && com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.asClassic(p)) {      // setting off, or Minimal particles: the shapes these moves had before

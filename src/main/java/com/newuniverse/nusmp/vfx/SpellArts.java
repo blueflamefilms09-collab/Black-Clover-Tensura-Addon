@@ -65,8 +65,22 @@ public final class SpellArts {
 
     public static boolean shown(Row r) { return SolidSpells.flowing() && shown.contains(r.art); }
 
-    /** The seed as an untagged effect would have it. Small numbers say something ({@link SolidSpells#CHAIN_VIPER}) and stay; larger marks (ElementFlow, MixParts) are lost with the tag. */
-    public static long plain(long seed) { long low = seed & 0xFFFF; return low < 16 ? low : low * 0x9E3779B97F4A7C15L; }
+    /**
+     * The seed as an untagged effect would have it, for a client that keeps the old look. Its low 16 bits are the ones it was sent with, because many effects say something in them (how many roots, the face of a
+     * die, {@link SolidSpells#CHAIN_VIPER}); an effect of {@link ElementFlow} gets back which older shape it stands for and how often that is played again. Larger marks (MixParts, an entity's number over 65535) are
+     * lost with the tag: such an effect is not named in the table.
+     */
+    public static long plain(int shape, long seed) {
+        long low = seed & 0xFFFF;
+        if (ElementFlow.owns(VfxShape.byId(shape))) return ElementFlow.seed(VfxShape.byId((int) low & 1023), (int) low >> 10);
+        return low < 16 ? low : low * 0x9E3779B97F4A7C15L & ~0xFFFFL | low;
+    }
+
+    /** The 16 bits of a seed that travel in its tag; {@link #plain} reads them. The older shape takes ten, how often it is played six. */
+    public static long bits(int shape, long seed) {
+        VfxShape s = VfxShape.byId(shape);
+        return ElementFlow.owns(s) ? ElementFlow.before(s, seed).ordinal() | (long) Math.min(63, ElementFlow.every(seed)) << 10 : seed & 0xFFFF;
+    }
 
     /** The cast whose page (or whose bolt, field or delayed blow) runs right now, or null. Server thread only. */
     private static Cast now;
@@ -107,7 +121,7 @@ public final class SpellArts {
         if (u == null) return seed;
         boolean again = u.once && now.sent.get(shape);
         now.sent.set(shape);
-        return tag(now, again ? SpellLooks.HIDE : u.part, seed);
+        return tag(now, again ? SpellLooks.HIDE : u.part, bits(shape, seed));
     }
 
     /** Ends what is drawn of a cast that broke off: sent like an effect, never drawn. */

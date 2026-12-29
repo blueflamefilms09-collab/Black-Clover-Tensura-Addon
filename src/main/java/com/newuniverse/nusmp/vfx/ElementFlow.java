@@ -27,6 +27,9 @@ public final class ElementFlow {
     private static int index(String magic) { for (int i = 0; i < MAGICS.length; i++) if (MAGICS[i].equals(magic)) return i; return -1; }
     private static int index(VfxShape s) { for (int i = 0; i < OWN.length; i++) if (OWN[i] == s) return i; return -1; }
 
+    /** One of the shapes that play an older one with the setting off ({@link #before}). */
+    public static boolean owns(VfxShape s) { return index(s) >= 0; }
+
     /** The attack, area or impact of a magic; null for every magic but the seven. */
     public static VfxShape of(String magic, int part) { int i = index(magic); return i < 0 ? null : OWN[i * 3 + part]; }
 

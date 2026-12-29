@@ -3,7 +3,9 @@ package com.newuniverse.nusmp.vfx.client.flow;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.ElementFlow;
 import com.newuniverse.nusmp.vfx.SpellLooks;
+import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -62,15 +64,30 @@ class MagicArtsTest {
     /** What the server sends with a drawing is undone on a client that keeps the old look: a seed nobody takes for a tag or for a marked one. */
     @Test void withTheOldLookTheTagIsGone() {
         for (int low = 0; low < 65536; low++) {
-            long s = SpellArts.plain(SpellLooks.tag(SpellLooks.COUNT, SpellLooks.BURST, SpellLooks.turned(123, low)));
+            long s = SpellArts.plain(VfxShape.TREE_ROOTS.ordinal(), SpellLooks.tag(SpellLooks.COUNT, SpellLooks.BURST, SpellLooks.turned(123, low)));
             assertEquals(-1, SpellLooks.look(s));
             assertNotEquals(1, s >> 40, "read as a mark of ElementFlow");
+            assertEquals(low, s & 0xFFFF, "what a seed says in its low bits (roots, dice, words) stays");
             if (low < 16) assertEquals(low, s); else assertTrue(s < 0 || s >= 65536);
         }
         SpellArts.Row r = SpellArts.ROWS.get(0);
         assertFalse(SpellArts.shown(r), "the old look is the default");
         SpellArts.show(SpellArts.arts());
         try { assertTrue(SpellArts.shown(r)); } finally { SpellArts.show(java.util.Set.of()); }
+    }
+
+    /** A tagged effect of ElementFlow plays the very same older shape, as often as before, on a client that keeps the old look. */
+    @Test void theOlderShapeComesBack() {
+        assertTrue(VfxShape.values().length <= 1024, "ten bits for the older shape in SpellArts.bits");
+        for (VfxShape own : VfxShape.values()) {
+            if (!ElementFlow.owns(own)) continue;
+            long[] sent = {ElementFlow.seed(VfxShape.FLAME_TRAIL, 0), ElementFlow.seed(VfxShape.values()[VfxShape.values().length - 1], 25), 0x123456789ABCDEFL};      // an attack, a field every 25 ticks, a command that names the new shape
+            for (long seed : sent) {
+                long back = SpellArts.plain(own.ordinal(), SpellLooks.tag(SpellLooks.COUNT, SpellLooks.ZONE, SpellLooks.turned(123, SpellArts.bits(own.ordinal(), seed))));
+                assertEquals(ElementFlow.before(own, seed), ElementFlow.before(own, back), own.name());
+                assertEquals(ElementFlow.every(seed), ElementFlow.every(back), own.name());
+            }
+        }
     }
 
     @Test void theWordsOfARow() throws Exception {
