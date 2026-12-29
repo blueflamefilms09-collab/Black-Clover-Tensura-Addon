@@ -1168,3 +1168,10 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 
 - **Until the owner picks a chance, full mastery still brings the three swords**, otherwise nobody could get the Dweller and the Destroyer. As soon as `antiMagicSwordChance` is above 0, mastery no longer does.
 - Settings `antiMagicPagesNeedTheirSword`, `antiMagicSwordChance` (`blades-server.toml`). Admin `/multiverse blades check|roll <player>`, `give <player> <sword>`. Self-test `blades.asta`. Not seen in a game.
+
+## Sword Magic needs a real sword in the hand (`book/BladeNeeds`)
+- **NEW:** Origin Flash, Origin Flash Barrage, Conquering Eon, Blade Flurry, Sword Step, Crescent Wave, Light Thrust, Rising Cleave and Sovereign Blade are cast only with a sword in either hand. Without one: a message, no cost, no recharge; the spell text says it.
+- **Counts as a sword:** everything in the game's sword tag (also from other mods), this mod's sword and greatsword tags, and this mod's own blades (katanas, rapiers, daggers, relic swords). Not: staffs, spears, halberds, clubs, axes, bows, shields; and not a sword bound to someone else.
+- **Without the rule:** the five pages that move to Sword Summoning; the two pages that draw Licht's swords (they are how one gets a sword); Ripper Cut (Jack's own Slash Magic: his blades grow from his limbs).
+- Origin Flash no longer says that a sword appears in the hand.
+- Setting `swordMagicNeedsASword` (`blades-server.toml`, false = the old way). Admin `/multiverse blades check <player>`. Self-test `blades.sword`. Not seen in a game.

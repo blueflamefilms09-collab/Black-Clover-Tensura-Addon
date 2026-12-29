@@ -20,6 +20,25 @@ public final class BladeRules {
     /** The page a new Anti-Magic holder starts with besides the first one: the first page belongs to the Demon-Dweller, and without a usable page the grimoire could never be mastered. */
     public static final String FIRST_PAGE = "black_divider";
 
+    /**
+     * Sword Magic is cast with a real sword in the hand. Not on the list: the five pages that move to Sword Summoning (sword_storm, skyfall_blades, blade_ward, light_edge, ultimate_sword),
+     * the two pages that draw Licht's swords out of the book (they are how a holder gets one), and Jack's Ripper Cut, whose blades grow from his own limbs.
+     */
+    static final java.util.Set<String> SWORD_IN_HAND = java.util.Set.of("flying_blade", "thousand_swords", "blade_domain", "blade_flurry", "sword_step", "crescent_wave", "light_thrust",
+            "rising_cleave", "sovereign_blade");
+
+    public static boolean swordInHand(String book, String page) { return "book_sword".equals(book) && SWORD_IN_HAND.contains(page); }
+
+    /** Words in the registry name of an item of this mod that say it is no sword, although it is built on the game's sword class. */
+    private static final java.util.Set<String> NO_SWORD = java.util.Set.of("staff", "cinderstaff", "maul", "sceptre", "scepter", "wand", "spear", "lance", "trident", "halberd", "glaive", "boreas", "sigh", "scythe", "shield",
+            "club", "hammer", "mace", "bat", "axe", "bow", "gauntlet", "gauntlets", "gloves", "tome", "orb", "whip", "chain");
+
+    /** Is an item of this mod, built on the sword class and not declared as anything else, a real blade by its name? */
+    public static boolean ownBlade(String path) {
+        for (String w : path.split("_")) if (NO_SWORD.contains(w)) return false;
+        return true;
+    }
+
     /** Null = the page waits for no blade. */
     public static Need of(String book, String page) { return "book_anti_magic".equals(book) ? ANTI_MAGIC.get(page) : null; }
 

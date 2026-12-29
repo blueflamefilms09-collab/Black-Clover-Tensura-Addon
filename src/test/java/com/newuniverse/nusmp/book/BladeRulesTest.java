@@ -37,4 +37,18 @@ class BladeRulesTest {
         assertFalse(BladeRules.byMastery(true, 0.15));
         assertTrue(BladeRules.byMastery(false, 0.15), "rule off = the old way");
     }
+
+    @Test
+    void swordMagicAsksForASwordExceptWhereItMakesOne() {
+        for (String page : BladeRules.SWORD_IN_HAND) assertTrue(BladeRules.swordInHand("book_sword", page));
+        for (String free : new String[]{"sword_storm", "skyfall_blades", "blade_ward", "light_edge", "ultimate_sword", "summon_demon_dweller", "summon_demon_destroyer", "ripper_cut", "store_weapon"})
+            assertFalse(BladeRules.swordInHand("book_sword", free), free);
+        assertFalse(BladeRules.swordInHand("book_light", "light_thrust"), "only in Sword Magic");
+    }
+
+    @Test
+    void ownBladesAreToldFromStaffsAndClubs() {
+        for (String yes : new String[]{"elsdocia", "last_word", "miasma_infused_katana", "waxing_moonblade", "spirit_of_zephyr", "rimefang_dagger"}) assertTrue(BladeRules.ownBlade(yes), yes);
+        for (String no : new String[]{"wavecaller_staff", "nameless_sceptre", "elders_spear", "spirit_of_boreas", "club_of_rot", "seraph_wing_halberd"}) assertFalse(BladeRules.ownBlade(no), no);
+    }
 }

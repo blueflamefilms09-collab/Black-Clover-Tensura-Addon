@@ -6,11 +6,16 @@ import com.newuniverse.nusmp.NUSMP;
 import com.newuniverse.nusmp.anim.SwordDraw;
 import com.newuniverse.nusmp.antimagic.AntiMagic;
 import com.newuniverse.nusmp.book.BladeRules.Need;
+import com.newuniverse.nusmp.heroweapon.rules.HeroRules;
+import com.newuniverse.nusmp.heroweapon.rules.WeaponClass;
 import com.newuniverse.nusmp.item.CuriosLink;
 import com.newuniverse.nusmp.item.MagicWeaponItem;
 import com.newuniverse.nusmp.item.NUItems;
+import com.newuniverse.nusmp.item.WeaponMagicHelper;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
+import com.newuniverse.nusmp.relics.Look;
+import com.newuniverse.nusmp.relics.RelicBearer;
 import com.newuniverse.nusmp.skill.NUSkills;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
@@ -45,7 +50,7 @@ public final class BladeNeeds {
 
     private static final double PROPOSED = 0.15;                // docs/owner/grimoires/LANE_NOTES.md, waits for the owner
     private static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue ASTA;
+    private static final ModConfigSpec.BooleanValue ASTA, SWORD;
     private static final ModConfigSpec.DoubleValue CHANCE;
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -54,6 +59,8 @@ public final class BladeNeeds {
                 "false = the old way: the pages work without the swords, and full mastery brings all three.").define("antiMagicPagesNeedTheirSword", true);
         CHANCE = b.comment("The chance, per cleared dungeon and per Anti-Magic holder near the altar, to win the next missing sword (Demon-Dweller, Demon-Destroyer, Demon-Slasher). 0 = off (shipped; "
                 + PROPOSED + " is proposed). While it is 0 full mastery still brings the three swords; above 0 it no longer does.").defineInRange("antiMagicSwordChance", 0.0, 0.0, 1.0);
+        SWORD = b.comment("Sword Magic is cast with a real sword in either hand (any item in the minecraft:swords tag, and this mod's own blades). Without one the page says so and costs nothing.",
+                "false = the old way: no sword needed.").define("swordMagicNeedsASword", true);
         b.pop();
         SPEC = b.build();
     }
@@ -66,6 +73,7 @@ public final class BladeNeeds {
     public static void init(ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, SPEC, "anime_multiverse/blades-server.toml");
         SelfTests.register("blades.asta", BladeNeeds::selfTest);
+        SelfTests.register("blades.sword", BladeNeeds::swordTest);
     }
 
     static Item item(Need n) {
@@ -89,9 +97,25 @@ public final class BladeNeeds {
         return false;
     }
 
+    /** A sword for Sword Magic: the game's sword tag, this mod's sword tags, and this mod's own blades. */
+    public static boolean isSword(ItemStack s) {
+        if (s.isEmpty()) return false;
+        if (s.is(net.minecraft.tags.ItemTags.SWORDS) || s.is(WeaponMagicHelper.SWORDS) || s.is(WeaponMagicHelper.GREATSWORDS)) return true;
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(s.getItem());
+        if (!NUSMP.MODID.equals(id.getNamespace()) || HeroRules.classOf(s) != WeaponClass.SWORD) return false;
+        if (s.getItem() instanceof RelicBearer r) return r.relic().look() == Look.SWORD || r.relic().look() == Look.RAPIER;      // a relic says itself what it looks like
+        return BladeRules.ownBlade(id.getPath());
+    }
+
+    private static boolean holdsSword(Player p) {
+        for (ItemStack s : new ItemStack[]{p.getMainHandItem(), p.getOffhandItem()}) if (isSword(s) && MagicWeaponItem.usableBy(s, p)) return true;
+        return false;
+    }
+
     /** Why this page cannot be cast now, or null. Asked before anything is paid. */
     static String refuse(GrimoireBook book, ManasSkillInstance i, Player p, BookPage page) {
         if (book.getRegistryName() == null) return null;
+        if (BladeRules.swordInHand(book.getRegistryName().getPath(), page.id())) return !read(SWORD) || holdsSword(p) ? null : "Sword Magic needs a real sword in your hand. Hold one to cast " + page.name() + ".";
         Need n = asta() ? BladeRules.of(book.getRegistryName().getPath(), page.id()) : null;
         return n == null || has(p, i, n) ? null : "You do not have the " + n.title + ". " + page.name() + " waits for it.";
     }
@@ -100,6 +124,7 @@ public final class BladeNeeds {
     public static Component line(Player p, String key) {
         String[] part = key.split("\\.");
         if (p == null || part.length != 4) return null;
+        if (BladeRules.swordInHand(part[2], part[3])) return read(SWORD) ? Component.translatableWithFallback("anime_multiverse.blades.sword", "Needs a real sword in your hand.").withStyle(ChatFormatting.GOLD) : null;
         Need n = asta() ? BladeRules.of(part[2], part[3]) : null;
         if (n == null) return null;
         ManasSkillInstance i = SkillAPI.getSkillsFrom(p).getSkill(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, part[2])).orElse(null);
@@ -146,6 +171,7 @@ public final class BladeNeeds {
                     ManasSkillInstance i = AntiMagic.book(p).orElse(null);
                     StringBuilder s = new StringBuilder("Anti-Magic grimoire: ").append(i != null);
                     for (Need n : Need.values()) s.append("; ").append(n.title).append(": ").append(has(p, i, n) ? "yes" : "no");
+                    s.append("; sword in hand for Sword Magic: ").append(holdsSword(p));
                     s.append("; dungeon chance ").append(Math.round(read(CHANCE) * 100)).append("%; swords by mastery: ").append(byMastery());
                     ctx.getSource().sendSuccess(() -> Component.literal(s.toString()), false);
                     return 1;
@@ -169,6 +195,29 @@ public final class BladeNeeds {
     }
 
     // ---------------------------------------------------------------- self-test
+    private static Result swordTest(MinecraftServer server) {
+        if (!read(SWORD)) return Result.fail("swordMagicNeedsASword does not default to true");
+        for (Item yes : new Item[]{net.minecraft.world.item.Items.WOODEN_SWORD, net.minecraft.world.item.Items.NETHERITE_SWORD, NUItems.LICHT_DWELLER.get(), NUItems.LICHT_DESTROYER.get(),
+                NUItems.DEMON_SLAYER.get(), NUItems.MIASMA_KATANA.get(), NUItems.SPELL_FORGED_RAPIER.get(), NUItems.ELSDOCIA.get()})
+            if (!isSword(new ItemStack(yes))) return Result.fail(yes + " does not count as a sword");
+        for (Item no : new Item[]{net.minecraft.world.item.Items.DIAMOND_AXE, net.minecraft.world.item.Items.TRIDENT, net.minecraft.world.item.Items.STICK, NUItems.CLUB_OF_ROT.get(), NUItems.DOOM_HAMMER.get()})
+            if (isSword(new ItemStack(no))) return Result.fail(no + " counts as a sword");
+        GrimoireBook b = NUSkills.BOOK_SWORD.get();
+        ServerPlayer p = SelfTests.player(server.overworld(), "blades_sword", 0.5, 100, 0.5);
+        ManasSkillInstance i = b.createDefaultInstance();
+        try {
+            p.getInventory().clearContent();
+            int ruled = 0;
+            for (int m = 0; m < b.familyCount(); m++) if (refuse(b, i, p, b.page(m)) != null) ruled++;
+            if (ruled != BladeRules.SWORD_IN_HAND.size()) return Result.fail(ruled + " pages ask for a sword, not " + BladeRules.SWORD_IN_HAND.size());
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+            for (int m = 0; m < b.familyCount(); m++) if (refuse(b, i, p, b.page(m)) != null) return Result.fail(b.page(m).id() + " is shut with a sword in the hand");
+            return Result.ok(ruled + " pages need a sword in the hand");
+        } finally {
+            p.getInventory().clearContent();
+        }
+    }
+
     private static Result selfTest(MinecraftServer server) {
         if (!asta() || read(CHANCE) != 0) return Result.fail("the shipped settings are not: rule on, dungeon chance off");
         GrimoireBook b = NUSkills.BOOK_ANTI_MAGIC.get();
