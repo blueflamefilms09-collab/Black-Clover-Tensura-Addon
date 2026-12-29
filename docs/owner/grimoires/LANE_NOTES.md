@@ -1072,3 +1072,4 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - AUTO-GUARD spells: below mastery only when in the slot and cast; mastered: 50% chance to go up by themselves when an attack lands. Every such page says in its text what it does at which mastery. (in work)
 - STATUS EFFECTS: magics give fitting ones, Tensura's own where they exist (space damage that stops healing past a point) and custom ones of ours. Table first, then the owner's yes for the numbers.
 - Curse's lizard renamed "Cursed Lizard" (same page id); Sekke's Poison Lizard belongs to Sekke's grimoire.
+- SLASHES (all magics): real anime slashes drawn along the swing, never a flat picture hanging in the air ("Not like PNGs just pasted in the air").
