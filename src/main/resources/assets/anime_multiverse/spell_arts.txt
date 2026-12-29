@@ -727,3 +727,22 @@ bass_drop SOUND_FX1=hide SOUND_FX3=zone*3
 subsonic_lance SOUND_FX1=cast
 sound_barrier SOUND_FX1=hide SOUND_FX3=hide +zone*4.5:60
 ultimate_sound SOUND_FX2=hide SOUND_FX3=hide +zone~s:200
+@ water book_water
+sea_dragons_nest WATERFX_ZONE=zone
+waterball +cast@24>:45 !shot
+cradle WATERFX_ZONE=zone
+torrent WATERFX_CAST=hide WATERFX_BURST=hide +run@9*1.1:30
+point_blank_roar WATER_DRAGON=cast FX_WATER_CRASH=hide WATER_BURST=burst:+8
+sea_dragon_god_vortex WATERFX_ZONE=zone*3
+sea_dragon_god_tail WATER_BURST=hide +run@7*1.1:30
+holy_water_assassination_bullet WATER_JAVELIN=cast*1.4:16 WATER_BURST=burst:20
+cascade_destroyer WATER_JAVELIN=cast*1.6:26 WATER_SPLASH=burst*1.6
+aqua_curtain WATER_CRADLE=hide WATER_RING=hide +zone*3.5:80
+riptide_undertow WATERFX_CAST=hide +run@16>:60
+riptide_dash WATERFX_CAST=cast:26
+tidal_geyser WATERFX_BURST=burst
+ultimate_water MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide WATERFX_ZONE=hide WATER_BURST=hide WATERFX_BURST=burst +zone~s +burst~0*0.3333:60
+roar WATERFX_CAST=cast WATERFX_BURST=burst !prop
+sea_dragons_wrath WATERFX_CAST=cast WATERFX_BURST=burst !prop
+tide_lance WATERFX_CAST=cast:30 WATERFX_BURST=burst !prop
+aqua_javelin WATERFX_CAST=cast:22 WATERFX_BURST=burst !prop
