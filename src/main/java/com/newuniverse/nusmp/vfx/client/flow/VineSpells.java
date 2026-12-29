@@ -383,10 +383,10 @@ final class VineSpells extends MagicArt {
     /** Thicket Wall: trunks burst up in a row and braid across each other into a wall with flowers on it. */
     private static void wall(MagicMesh m, float t, float dur) {
         float left = out(t, dur, 8);
-        for (int i = 0; i < 9; i++) { float z = (i - 4) * 0.85f, e = t - Math.abs(i - 4) * 0.8f; if (e < 0) continue; float up = pop(e / 7), side = i % 2 == 0 ? 1 : -1;
-            int n = path(0.12f * side, G, z, -0.12f * side, G + (2.7f + 0.6f * rnd(i, 3)) * up * left, z + side * 1.5f, 0.2f, 0.16f, 0.2f * left, 0.07f * left, 1, t * 0.3f, 16, i); stem(m, n, 0.62f * left, i % 2 == 0 ? 0.17f * left : 0, t, i, i % 3 == 0 ? LIGHT : WHITE);
+        for (int i = 0; i < 9; i++) { float z = (i - 4) * 0.5f, e = t - Math.abs(i - 4) * 0.8f; if (e < 0) continue; float up = pop(e / 7), side = i % 2 == 0 ? 1 : -1;
+            int n = path(0.12f * side, G, z, -0.12f * side, G + (2.7f + 0.6f * rnd(i, 3)) * up * left, z + side * 0.9f, 0.2f, 0.16f, 0.2f * left, 0.07f * left, 1, t * 0.3f, 16, i); stem(m, n, 0.62f * left, i % 2 == 0 ? 0.17f * left : 0, t, i, i % 3 == 0 ? LIGHT : WHITE);
             if (i % 2 == 0) burstSoil(m, 0, z, 0.7f, e, dur - 4, i + 60); if (i % 2 == 1) flower(m, -0.4f, G + (1.2f + rnd(i, 7)) * up, z, -1, 0.2f, 0, 0.34f * up * left, pop((e - 6) / 8), i, i % 4 == 1 ? PINK : CORAL); }
-        for (int k = 0; k < 3; k++) { float up = pop((t - 4 - k * 2) / 7); if (up <= 0) continue; int n = path(0, G + 0.5f + k * 0.8f, -3.8f, 0, G + 0.6f + k * 0.75f, 3.8f, 0.1f, 0.3f, 0.11f * left, 0.11f * left, clamp(up), t * 0.3f, 22, k + 3); stem(m, n, 0.5f * left, 0.14f * left, t, k, WHITE); }
+        for (int k = 0; k < 3; k++) { float up = pop((t - 4 - k * 2) / 7); if (up <= 0) continue; int n = path(0, G + 0.5f + k * 0.8f, -2.3f, 0, G + 0.6f + k * 0.75f, 2.3f, 0.1f, 0.3f, 0.11f * left, 0.11f * left, clamp(up), t * 0.3f, 22, k + 3); stem(m, n, 0.5f * left, 0.14f * left, t, k, WHITE); }
     }
     /** Vine Swing, round the thrower: whip roots flick out of the ground in a ring. */
     private static void anchor(MagicMesh m, float t, float dur, float r) {
