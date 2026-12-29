@@ -325,7 +325,7 @@ final class SongSpells extends MagicArt {
     }
     /** What it does to each of them: the same braid round the body, and the chord of three over the head. */
     private static void chord(MagicMesh m, float t, float dur, float p) {
-        float in = ease(t / 9), end = clamp((t - dur + 12) / 12); for (int k = 0; k < 3; k++) { int c = m.some(20, 12); for (int i = 0; i <= c; i++) { float f = i / (float) c, a = TAU * (1.05f * f * in + k / 3f) + t * 0.09f; to(cos(a) * (0.72f + 0.12f * sin(f * 9)) * p, (-0.85f + 1.6f * f * in + 1.1f * end * f) * p, sin(a) * (0.72f + 0.12f * sin(f * 9)) * p, 0.13f * p * hem(f, end)); } silk(m, k, 0, 0, k * 3 + t * 0.07f, 1); }
+        boolean me = own(m, 0, 0); float R = me ? 2.2f : p, H = me ? 0.62f : 1, in = ease(t / 9), end = clamp((t - dur + 12) / 12); for (int k = 0; k < 3; k++) { int c = m.some(20, 12); for (int i = 0; i <= c; i++) { float f = i / (float) c, a = TAU * (1.05f * f * in + k / 3f) + t * 0.09f; to(cos(a) * (me ? 1 : 0.72f + 0.12f * sin(f * 9)) * R, (-0.85f + (1.6f * f * in + 1.1f * end * f) * H) * p, sin(a) * (me ? 1 : 0.72f + 0.12f * sin(f * 9)) * R, 0.13f * p * hem(f, end)); } silk(m, k, 0, 0, k * 3 + t * 0.07f, 1); }
         for (int k = 0; k < 3; k++) { float s = 0.55f * p * ease((t - 4 - 3 * k) / 5) * (1 - ease((t - dur + 10 - 2 * k) / 6)); tune(m, k == 0 ? 0 : k == 1 ? 3 : 2, 0, (1.15f + 0.16f * k + 0.05f * sin(t * 0.2f + k)) * p, (k - 1) * 0.46f * p, PI, 0.12f * sin(t * 0.18f + k), s); } petals(m, 0, 0, 0, t - 2, 12, 12, 0.18f * p, 0.7f, 5);
     }
     // ------------------------------------------------------------------ Grand Finale: the whole score is let go at once
