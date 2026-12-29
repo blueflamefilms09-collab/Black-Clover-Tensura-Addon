@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 # x, y, wide, high. rose, silver, night: bands that repeat every 32 rows; petals repeats both ways (64 x 32)
 AT = {"rose": (0, 0, 32, 64), "silver": (32, 0, 32, 64), "petals": (64, 0, 64, 64), "moon": (128, 0, 64, 64), "night": (192, 0, 32, 64), "lamp": (224, 0, 32, 64),
       "panel0": (0, 64, 24, 56), "panel1": (24, 64, 24, 56), "panel2": (48, 64, 24, 56), "petal0": (72, 64, 32, 32), "petal1": (104, 64, 32, 32), "petal2": (136, 64, 32, 32), "gong": (168, 64, 32, 32), "shell": (200, 64, 32, 32), "lace": (232, 64, 24, 32),
-      "eye": (72, 96, 32, 16), "lid": (104, 96, 32, 16), "lips": (136, 96, 24, 12), "face": (160, 96, 24, 24), "figure": (184, 96, 16, 24), "wing": (200, 96, 32, 24), "ray": (232, 96, 24, 24),
+      "eye": (72, 96, 32, 16), "lid": (104, 96, 32, 16), "mask": (128, 184, 72, 72), "face": (160, 96, 24, 24), "figure": (184, 96, 16, 24), "wing": (200, 96, 32, 24), "ray": (232, 96, 24, 24),
       "lacquer": (0, 120, 32, 32), "gold": (32, 120, 32, 32), "steel": (64, 120, 32, 32), "pearl": (96, 120, 32, 32), "bark": (128, 120, 32, 32), "stone": (160, 120, 32, 32), "rosep": (192, 120, 32, 32), "rosed": (224, 120, 32, 32),
       "pale": (0, 152, 32, 32), "skin": (32, 152, 32, 32), "hair": (64, 152, 32, 32), "copper": (96, 152, 32, 32), "plum": (128, 152, 32, 32), "brocade": (160, 152, 32, 32), "feather": (192, 152, 32, 32), "wood": (224, 152, 32, 32),
       "cloud": (0, 184, 32, 32), "bride": (32, 184, 32, 32), "nacre": (64, 184, 32, 32), "peony": (96, 184, 32, 32), "tide": (224, 184, 32, 64)}
@@ -55,16 +55,15 @@ for j in range(-1, 9):
                 val = 3.7 - 2.4 * np.clip(-y / 6 + .2, 0, 1) + .6 * np.cos(x * .9) - 2.8 * (r > .84); K_ = ramp(val, tone); c[k] = K_[k]
 put("petals", np.tile(c, (2, 1, 1)))
 # ------------------------------------------------------------------ the moon: along x from its back pole to its front pole, along y from its crown (top) down one side to its foot. A palace stands on it in relief
-w, h = size("moon"); u, v = grid(w, h); a = 3.45 + (noise(w, h, 13, 21) - .5) * 2.0 + (noise(w, h, 5, 22) - .5) * .8 - .9 * np.abs(u * 2 - 1) ** 5 - 3 * np.clip(v - .55, 0, 1) * np.sin(u * math.pi) ** .7
-for cx, cy, r in ((.20, .03, 4.6), (.34, .93, 3.4), (.77, .02, 5.4), (.88, .97, 3.0),): d = np.hypot((u - cx) * w, (v - cy) * h); a -= 1.2 * (d < r); a += 1.0 * ((d >= r) & (d < r + 1.3))
-c = ramp(a, "pearl"); im = Image.new("L", (w * 4, h * 4)); d = ImageDraw.Draw(im); P = lambda *q: d.polygon([(x * 4, y * 4) for x, y in q], fill=255); O = lambda *q: d.polygon([(x * 4, y * 4) for x, y in q], fill=0)
+w, h = size("moon"); u, v = grid(w, h); a = 4.0 + (noise(w, h, 9, 22) - .5) * .7 - .7 * np.abs(u * 2 - 1) ** 5; sea = noise(w, h, 17, 28) * .65 + noise(w, h, 8, 29) * .35
+c = over(ramp(a, "pearl"), np.clip((sea - .47) * 4.5, 0, 1) * .62, (178, 152, 172)); im = Image.new("L", (w * 4, h * 4)); d = ImageDraw.Draw(im); P = lambda *q: d.polygon([(x * 4, y * 4) for x, y in q], fill=255); O = lambda *q: d.polygon([(x * 4, y * 4) for x, y in q], fill=0)
 for cx, y0, b, hh in ((32, 47, 15, 8), (32, 37, 10.5, 7), (32, 28.5, 7, 6)):                       # three roofs over each other
     P((cx - b * .62, y0), (cx + b * .62, y0), (cx + b * .62, y0 - 4), (cx - b * .62, y0 - 4)); P((cx - b - 1.5, y0 - 5), (cx - b * .72, y0 - 3.2), (cx + b * .72, y0 - 3.2), (cx + b + 1.5, y0 - 5), (cx + b * .55, y0 - hh), (cx - b * .55, y0 - hh))
 P((31, 21), (33, 21), (32.4, 14), (31.6, 14)); P((17, 47), (47, 47), (51, 52), (13, 52)); O((30.4, 47), (33.6, 47), (33.6, 43.4), (30.4, 43.4))
 for x in (25, 39): O((x - 1, 47), (x + 1, 47), (x + 1, 43.6), (x - 1, 43.6))
-m = np.asarray(im.resize((w, h), Image.BOX), float) / 255; edge = np.clip(m - np.roll(m, 1, 0), 0, 1); foot = np.clip(np.roll(m, 1, 0) - m, 0, 1); c = over(c, m * .92, RAMP["rosed"][3]); c = c + (m * (.45 - v) * 60)[..., None]; c = over(c, edge * .9, (255, 236, 214)); c = over(c, foot * .6, RAMP["plum"][2]); put("moon", c)
-# the bow wave: moonlit silk that is half water: deep violet at its foot (left), silver flow lines, a rose shimmer and a torn bright crest (right)
-w, h = size("tide"); u, v = grid(w, 32); X = (u * w).astype(int); q = noise(w, 32, 8, 25, True); l = np.sin((u * 4.2 + v * 1. + q * 1.1) * math.tau); a = .3 + 4.1 * u ** .8 + .95 * l * (.4 + .6 * u) + (q - .5) * 1.2; c = ramp(a, hx("40306e 6a68a0 959cc2 bec6dc e2e6f2 ffffff")); c = over(c, np.clip(l * .6, 0, 1) * np.clip(1 - np.abs(u - .55) * 3, 0, 1) * .75, (240, 130, 170)); foam = u > .84 + .05 * np.sin(v * math.tau * 3) + .06 * (noise(w, 32, 4, 26, True) - .5); c[foam] = (255, 246, 244); e = (u > .80 + .05 * np.sin(v * math.tau * 3)) & ~foam; c[e] = (176, 72, 122); torn = u < .955 + .05 * np.sin(v * math.tau * 6 + 1); x, y, W_, H_ = AT["tide"]; c = np.tile(c, (2, 1, 1)); put("tide", c, np.tile(torn, (2, 1)))
+big = im.filter(ImageFilter.MaxFilter(3)); m = (np.asarray(big, float) - np.asarray(big.filter(ImageFilter.MinFilter(5)), float)).reshape(h, 4, w, 4).mean((1, 3)) / 255; put("moon", over(c, np.clip(m * 1.5, 0, 1) * .8, (150, 74, 112)))
+# the parted sea: smooth moonlit silk, violet at its foot (left), long soft folds, pale at the crest (right) with a fine plain gold hem
+w, h = size("tide"); u, v = grid(w, 32); X = (u * w).astype(int); l = np.sin((v * 2 + .22 * np.sin(u * 2.6 + .5)) * math.tau) + .35 * np.sin((v * 5 + .3 * np.sin(u * 3)) * math.tau); a = .5 + 3.5 * u ** .9 + .55 * l + (noise(w, 32, 8, 25, True) - .5) * .5; c = ramp(a, hx("4a3478 7670ac a29ecb c6c6e2 e4dcee fbf0f4")); c = over(c, np.clip(1 - np.abs(u - .62) * 3.2, 0, 1) * .30, (244, 150, 184)); c[X == w - 4] = RAMP["rosed"][2]; c[X == w - 3] = G[2]; c[X == w - 2] = G[4]; c[X == w - 1] = G[3]; put("tide", np.tile(c, (2, 1, 1)))
 # the dark behind a tear: night with stars
 w, h = size("night"); u, v = grid(w, 32); c = ramp(1.2 + (noise(w, 32, 7, 31, True) - .4) * 3.0, "night"); r = np.random.default_rng(5); s = r.random((32, w)); c[s > .975] = (232, 220, 255); c[(s > .955) & (s <= .975)] = RAMP["night"][4]; put("night", np.tile(c, (2, 1, 1)))
 # ------------------------------------------------------------------ single petals (base below, cut out), three tones
@@ -84,9 +83,23 @@ c, u, v = nacre("nacre", 63, 0); put("nacre", c)
 # lace with holes: a hem
 w, h = size("lace"); u, v = grid(w, h); X, Y = (u * w).astype(int), (v * h).astype(int); x = (u * 3) % 1 * 2 - 1; hole = (np.hypot(x, (v - .42) * 5) < .55) | (np.hypot(((u * 3 + .5) % 1) * 2 - 1, (v - .70) * 6) < .45); on = ~hole & (v < .80 + .18 * np.sqrt(np.clip(1 - x * x, 0, 1))); a = 3.6 + (noise(w, h, 3, 71) - .5) * 1.6 - 1.6 * (v > .86); c = ramp(a, "pale"); c[Y < 3] = G[3]; c[Y == 3] = G[1]; put("lace", c, on)
 # ------------------------------------------------------------------ the giant face: open eye, shut lid, lips; a small doll face; the shape of a foe; a wing; a ray of moonlight
-w, h = size("eye"); u, v = grid(w, h); x, y = (u - .5) * w, (v - .54) * h; c = ramp(3.6 + 0 * u, "skin"); up = 6.2 * np.sqrt(np.clip(1 - (x / 15) ** 2, 0, 1)); lo = 5.6 * np.sqrt(np.clip(1 - (x / 14) ** 2, 0, 1)); white = (y > -up) & (y < lo); c[white] = (250, 240, 236); ir = np.hypot(x, y * 1.05); k = white & (ir < 5.8); c[k] = ramp(4.6 - ir[k] * .62, hx("ffe6a0 ffb8c8 f0689a c02a72 7a104e 3a0628")[::-1]); c[white & (ir < 2.3)] = (30, 4, 24); c[white & (np.hypot(x + 2, y + 2.4) < 1.5)] = (255, 255, 255); c[(y <= -up + .4) & (y > -up - 2.4) & (np.abs(x) < 15.4)] = (34, 10, 26); c[white & (y < -up + 2.2)] = np.where((ir < 5.8)[..., None], c, (206, 176, 190))[white & (y < -up + 2.2)]; c[(y >= lo - .7) & (y < lo + .5) & (np.abs(x) < 13)] = (156, 52, 88); put("eye", c, (y > -up - 2.4) & (y < lo + .5) & (np.abs(x) < 15.4) & ((np.abs(x) < 13.6) | (np.abs(y) < 2.4)))
-w, h = size("lid"); u, v = grid(w, h); x, y = (u - .5) * w, (v - .5) * h; c = ramp(3.9 - .8 * v + 0 * u, "skin"); c = over(c, np.clip(1 - np.hypot(x / 15, (y + 1) / 6.5), 0, 1) * .75, (226, 96, 128)); b = 4.6 * np.sqrt(np.clip(1 - (x / 15) ** 2, 0, 1)); k = (y > b - 1.2) & (y < b + 1.2) & (np.abs(x) < 15); c[k] = (38, 10, 28); k = (y >= b + 1.0) & (y < b + 3.6) & ((np.abs(x).astype(int)) % 3 == 0) & (np.abs(x) < 14); c[k] = (60, 18, 42); put("lid", c, np.hypot(x / 15.6, (y - .4) / 7.4) < 1)
-w, h = size("lips"); u, v = grid(w, h); x, y = (u - .5) * 2, (v - .5) * 2; top = -.66 * (1 - np.abs(x) ** 1.4) ** .9 * (1 - .28 * np.exp(-(x * 6) ** 2)) ; bot = .84 * np.sqrt(np.clip(1 - x * x * 1.02, 0, 1)) - .10; mid = .02 - .16 * np.abs(x) ** 2 + .07 * np.cos(x * 9); c = ramp(3.4 + 0 * u, "skin"); k = (y > top) & (y < bot) & (np.abs(x) < .92); c[k] = ramp(2.5 + 1.3 * (np.hypot(x[k] * 1.1, (y[k] - .36) * 2.2) < .5) - .5 * (y[k] < 0), "rosep"); k2 = k & (np.abs(y - mid) < .10); c[k2] = (112, 18, 52); put("lips", c, k)
+def art(rows, inks, cell, k=2):                                                     # small pixel pictures, each dot k x k
+    c = np.zeros((len(rows), len(rows[0]), 3)); on = np.zeros(c.shape[:2], bool)
+    for y, r in enumerate(rows):
+        assert len(r) == len(rows[0]), (y, len(r))
+        for x, q in enumerate(r):
+            if q != ".": c[y, x] = inks[q]; on[y, x] = True
+    put(cell, np.kron(c, np.ones((k, k, 1))), np.kron(on, np.ones((k, k), bool)))
+INK = {"L": (40, 14, 34), "l": (104, 44, 72), "c": (222, 150, 156), "w": (252, 242, 240), "s": (222, 194, 208), "D": (96, 16, 66), "I": (178, 38, 108), "i": (240, 104, 156), "G": (255, 196, 190), "P": (36, 6, 30), "W": (255, 255, 255)}
+# her eye, half closed: inner corner on the left, the outer lash sweeps up on the right; light stands in the lower iris
+art(("................", "....ccccccc.....", "..ccclllllccc.L.", "..lLLLLLLLLLLLL.", ".LLsDDDDDDsLLL..", "..swIWWPDIwsL...", "...wiWPPiiw.l...", "....sGGGGs.l...."), INK, "eye")
+art(("................", "................", "....ccccccc.....", "..cc.......cc...", ".l............L.", "..LL........LLL.", "...LLLLLLLLLL.L.", ".....l..l..l...."), INK, "lid")
+w, h = size("mask"); u, v = grid(w, h); x, y = u * 2 - 1, 1 - v; c = ramp(4.15 - .5 * np.abs(x) ** 2.5 - .9 * np.clip(.10 - y, 0, 1) * 6 + (noise(w, h, 12, 83) - .5) * .4, "skin"); X, Y = (u * w).astype(int), (v * h).astype(int)      # the whole face from ear to ear, chin to hair, in plain dots
+for q in (-1, 1): c = over(c, np.clip(1.25 - np.hypot((x - q * .40) / .15, (y - .285) / .062), 0, 1) * .55, (246, 130, 146)); c[(np.abs(y - .575 + .5 * (np.abs(x) - .27) ** 2 * 3) < .010) & (np.abs(x - q * .29) < .15)] = (112, 62, 78)
+def dots(cx, y, n, ink): c[y, cx - n // 2:cx - n // 2 + n + (1 - n % 2)] = ink
+dots(36, 57, 7, (150, 40, 74)); c[56, 32] = c[56, 40] = (190, 96, 112); dots(36, 58, 5, (232, 104, 130)); dots(36, 59, 3, (244, 150, 160)); dots(36, 49, 3, (226, 164, 156)); c[48, 36] = (255, 244, 236)      # small closed mouth, a hint of a nose
+for dy, n in ((0, 1), (1, 3), (2, 3), (3, 1)): dots(36, 22 + dy, n, RAMP["rosep"][2])
+put("mask", c)
 w, h = size("face"); u, v = grid(w, h); X, Y = (u * w).astype(int), (v * h).astype(int); c = ramp(4.2 - 1.0 * v + (noise(w, h, 6, 81) - .5) * .6, "skin"); hair = (Y < 5) | (Y < 9 - np.abs(X - 11.5) * -.35) & (np.abs(X - 11.5) > 7.5); c[hair] = RAMP["hair"][2]
 for s in (0, 1):
     q = lambda a, b: (slice(a[1], b[1]), slice(a[0], b[0]) if s == 0 else slice(w - b[0], w - a[0])); c[q((4, 11), (10, 12))] = (30, 8, 22); c[q((5, 12), (9, 15))] = (252, 240, 238); c[q((6, 12), (8, 15))] = (150, 26, 84); c[q((4, 8), (9, 9))] = (70, 30, 44); c[q((3, 16), (7, 18))] = (244, 156, 156)

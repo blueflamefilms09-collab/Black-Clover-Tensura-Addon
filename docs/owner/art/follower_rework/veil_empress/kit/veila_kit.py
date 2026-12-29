@@ -178,10 +178,14 @@ def valve(up, H, frill, name):
     if not up: hull([(S(T * k / 9) * (1.9 - .3 * h), -.36 + .34 * h + .06 * (k % 2), 1.75 + C(T * k / 9) * (1.35 - .3 * h)) for k in range(9) for h in (0, 1)], "nacre", col=V(1.05, .78, .86), k=10.)
     done(name, .9, .74)
 valve(True, 1.35, .26, "oyster"); valve(False, .95, .20, "oysterlow"); ball((0, 0, 0), .5, n=9, m=6); done("pearl", .1, 1.)
-pl = lambda i, r: (lambda a, k: V(C(a) * r * k, S(a) * r * k, -.20 * r * r - .07 * r * (i % 2)))(pi * i / 14, 1 if i % 2 else .90)          # one half of the plate of mother-of-pearl a pearl beats out of the ground: seven ribs, a plum rim; hinge at its foot
-for i in range(14):
-    for r0, r1 in ((.04, .52), (.52, .93)): leafy([pl(i, r0), pl(i + 1, r0), pl(i + 1, r1), pl(i, r1)], [spot("nacre", .5 + .5 * C(pi * j / 14) * r, 1 - r * S(pi * j / 14) * .97) for j, r in ((i, r0), (i + 1, r0), (i + 1, r1), (i, r1))], W * (1.12 if i % 2 else .92))
-    leafy([pl(i, .93), pl(i + 1, .93), pl(i + 1, 1.04), pl(i, 1.04)], [spot("dark", *z) for z in ((.4, .5), (.6, .5), (.6, .4), (.4, .4))], V(1.1, .8, 1.3))
+def pl(i, r):                                                                  # one half of the plate of mother-of-pearl a pearl beats out of the ground: seven shallow round scallops, a thin pale gold rim; hinge at its foot
+    if r <= .5 and i % 3: return pl(i - i % 3, r) * (1 - i % 3 / 3) + pl(i - i % 3 + 3, r) * (i % 3 / 3)
+    a, b = pi * i / 21, S(pi * (i % 3) / 3); return V(C(a) * r * (.955 + .05 * b * r), S(a) * r * (.955 + .05 * b * r), -.20 * r * r + .03 * r * b)
+nac = lambda i, r: spot("nacre", .5 + .5 * C(pi * i / 21) * r, 1 - r * S(pi * i / 21) * .97)
+for i in range(0, 21, 3): leafy([pl(i, .04), pl(i + 3, .04), pl(i + 3, .5), pl(i, .5)], [nac(i, .04), nac(i + 3, .04), nac(i + 3, .5), nac(i, .5)], W * (1.1 if i % 2 else .98))
+for i in range(21):
+    leafy([pl(i, .5), pl(i + 1, .5), pl(i + 1, .97), pl(i, .97)], [nac(i, .5), nac(i + 1, .5), nac(i + 1, .97), nac(i, .97)], W * (1.1 if i // 3 % 2 else .98))
+    leafy([pl(i, .97), pl(i + 1, .97), pl(i + 1, 1.005), pl(i, 1.005)], [spot("pearl", .45, .4)] * 4, V(1.08, .93, .76))
 done("plate", 0, 1.)
 
 # ================================================================== Mirror Lake: a small open pavilion, 5.4 high (its plinth is the origin), a black swan boat 3.6 long (it looks along +z), stones for the bank

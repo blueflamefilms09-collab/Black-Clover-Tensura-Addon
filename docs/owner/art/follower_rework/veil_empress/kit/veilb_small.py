@@ -31,11 +31,6 @@ done("bough", 1.2, .6)
 # one blossom as big as a plate, lies flat, looks up: five thick petals with gold edges over five darker ones; its heart
 for i in range(5): a = T * i / 5; d = V(cos(a), 0, sin(a)); cup(d * .05 + V(0, .05, 0), d + V(0, .18, 0), (0, 1, 0), .62, .66, "petal2", W, bend=.22, n=1); a += T / 10; d = V(cos(a), 0, sin(a)); leaf(d * .05, d - V(0, .05, 0), (0, 1, 0), .56, .56, "petal1", W * .8)
 pic(((-.2, .16, .2), (.2, .16, .2), (.2, .16, -.2), (-.2, .16, -.2)), "peony"); done("blossom", .3, .7)
-# a thick cloud: a few big lumps, rose shadow below
-for c, r in (((0, 0, 0), (1.5, 1.05, 1.2)), ((1.4, .25, .2), (1.3, 1.2, 1.1)), ((-1.1, -.15, .35), (1.0, .75, .85)), ((.5, .85, -.1), (1.1, .85, .9)), ((2.5, -.05, -.1), (1.0, .8, .9))): lump(c, r, "cloud", 24, W, GEM, wild=.0, k=2, tint=0)
-x0, y0, a_, b_ = AT["pearl"]                                                         # its colour is a smooth light of its own: cream above, rose to plum below, no facets
-for i in range(count()): p, uv, c, a, k = L_.Q[i]; L_.Q[i] = (p, [(x0 + 12 + j % 2, y0 + 12 + j // 2) for j in range(4)], [mix(V(.62, .34, .52), V(1.0, .93, .92), min(1, max(0, (x[1] + .95 + .10 * sin(x[0] * 5)) / 1.7)) ** .8) for x in p], a, k)
-done("cloudbank", 1.2, .6)
 # ------------------------------------------------------------------ Dancing Arrow: the court dancer of wood. Hips at y 0, head up to 1.35; arm and leg hang along -y from 0; the foot is an arrow head
 loft(rings([(-.10, .13, .11), (.05, .17, .13), (.22, .10, .085), (.42, .155, .115), (.56, .17, .105), (.63, .06, .06), (.74, .05, .05)], 8), "wood", W, k=20); loft(rings([(.18, .125, .11), (.28, .125, .11)], 8), "gold", W, METAL, k=20, caps=(False, False)); loft(rings([(.40, .165, .125), (.57, .18, .115)], 8), "rosed", W, k=20, caps=(False, False))
 lump((0, .92, 0), (.165, .20, .17), "pale", 16, W, wild=0, k=20); pic(((-.135, .78, .172), (.135, .78, .172), (.135, 1.06, .172), (-.135, 1.06, .172)), "face"); hull([(x * .19, .93 + y * .20, -.05 + z * .17) for x, y, z in ((1, 0, .3), (-1, 0, .3), (0, 1, .2), (.7, .7, .4), (-.7, .7, .4), (0, 0, -1), (.7, -.4, -.5), (-.7, -.4, -.5), (0, .6, -.8))], "hair", W, k=20); lump((0, 1.20, -.07), (.12, .12, .12), "hair", 12, W * 1.1, wild=0, k=20)

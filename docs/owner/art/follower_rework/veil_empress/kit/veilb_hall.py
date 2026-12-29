@@ -1,31 +1,21 @@
 # part of veilb_kit.py: Empress Stun, the audience hall and the sleeping empress
 # ------------------------------------------------------------------ her face: a carved sheet, chin at y 0, hairline at 2.7, half as wide as 1; the front looks along +z
 import numpy as _n
-_v = [0, .08, .20, .35, .50, .70, .85, 1]; W_ = lambda v: _n.interp(v, _v, [.26, .50, .76, .93, 1.0, 1.0, .93, .76]); D_ = lambda v: _n.interp(v, _v, [.60, .78, .88, .92, .93, .96, .90, .68]); G_ = lambda x, s: math.exp(-(x / s) ** 2)
-def skull(u, v, out=0.):
+_v = [0, .07, .18, .32, .50, .70, .85, 1]; W_ = lambda v: _n.interp(v, _v, [.30, .60, .88, 1.02, 1.07, 1.04, .95, .76]); D_ = lambda v: _n.interp(v, _v, [.66, .84, .94, .98, .97, .97, .92, .68]); G_ = lambda x, s: math.exp(-(x / s) ** 2)
+def skull(u, v, out=0.):                                                         # round and soft: full cheeks, a small chin, only a hint of a nose
     a = u * math.radians(84); x = W_(v) * sin(a); z = D_(v) * max(0, cos(a)) ** .72 - .10; y = 2.7 * v
-    tip = _n.interp(v, [.355, .385, .41, .50, .60, .68], [0, .22, .30, .19, .09, .02]); z += tip * G_(x, .11 + .05 * G_(v - .39, .03)) + .05 * G_(abs(x) - .13, .06) * G_(v - .385, .025)
-    z += .05 * G_(x, .30) * G_(v - .245, .06) + .075 * G_(x, .20) * G_(v - .07, .06) - .05 * G_(x, .3) * G_(v - .15, .025)
-    z -= .13 * G_(abs(x) - .43, .23) * G_(v - .555, .05); z += .045 * G_(abs(x) - .42, .30) * G_(v - .655, .028) + .045 * G_(abs(x) - .52, .24) * G_(v - .42, .09)
+    z += .10 * G_(x, .10) * G_(v - .315, .035) + .035 * G_(x, .22) * G_(v - .205, .03) - .035 * G_(abs(x) - .44, .22) * G_(v - .43, .06)
     n = unit(V(sin(a) * .9, 0, cos(a) + .2)); return V(x, y, z) + n * out
-US = [-1, -.80, -.60, -.42, -.27, -.15, -.07, .0, .07, .15, .27, .42, .60, .80, 1]; VS = [0, .08, .15, .192, .215, .238, .270, .300, .355, .385, .41, .50, .555, .61, .66, .80, 1]
-i0 = count(); carve(skull, 0, 0, "skin", us=US, vs=VS, deep=1.3)
-for i in range(i0, count()):                                                     # painted lips, warm cheeks, shade under the chin
-    p, uv, c, a, k = L_.Q[i]; cc = []
-    for x, y in zip(p, c):
-        v, X = x[1] / 2.7, x[0]; lip = G_(X, .27) ** 2 * (1 if .188 < v < .303 else 0) * min(1, max(0, (.34 - abs(X)) * 9)); y = y * mix(W, V(1, .74, .76), .8 * G_(abs(X) - .56, .24) * G_(v - .42, .09)); cc.append(y * (.80 + .20 * min(1, v * 5)))
-    L_.Q[i] = (p, uv, cc, a, k)
-tube([((0, -1.1, -.35), .40), ((0, -.2, -.25), .36), ((0, .5, -.1), .40)], "skin", W * .82, n=9, k=12, caps=(False, False))
-for a_, b_ in ((-.31, -.155), (-.155, 0), (0, .155), (.155, .31)): [pic([skull(a_, l_, .045), skull(b_, l_, .045), skull(b_, l_ + .064, .045), skull(a_, l_ + .064, .045)], "lips", ((a_ + .31) / .62, t_, .25, .5), kind=GEM) for l_, t_ in ((.182, .5), (.246, 0))]
-def brow(s): rows = [(skull(s * u, v - .010, .03), skull(s * u, v + .014 * (1 - k / 4), .03)) for k, (u, v) in enumerate(((.13, .640), (.24, .662), (.38, .668), (.52, .652), (.62, .630)))]; [face([a, c, d, b], "hair", W, k=12, out=(0, 0, 1)) for (a, b), (c, d) in zip(rows, rows[1:])]
-brow(1); brow(-1); hull([(x * .07, 2.7 * .755 + y * .10, skull(0, .755)[2] + z * .06) for x, y, z in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1))], "rosep", W, GEM, k=20)
+US = [-1, -.78, -.56, -.36, -.18, -.06, .06, .18, .36, .56, .78, 1]; VS = [0, .06, .14, .22, .285, .315, .35, .50, .66, .80, 1]
+carve(skull, 0, 0, "mask", kind=GEM, us=US, vs=VS, deep=.35)
+tube([((0, -1.25, -.30), .52), ((0, -.75, -.26), .36), ((0, -.2, -.20), .33), ((0, .35, -.12), .38)], "skin", W * .90, n=10, k=12, caps=(False, False))
 done("empress", 1.0, .62)
 for name, cell in (("eyeopen", "eye"), ("eyeshut", "lid")):
     for s in (1, -1):
-        us = [.115, .22, .33, .44, .56, .68]; vs = [.488, .556, .618]
+        us = [.10, .19, .28, .37, .46, .56]; vs = [.345, .425, .505]
         for j in range(2):
             for i in range(5):
-                a, b = (us[i], us[i + 1]) if s > 0 else (-us[i + 1], -us[i]); P = [skull(a, vs[j], .035), skull(b, vs[j], .035), skull(b, vs[j + 1], .035), skull(a, vs[j + 1], .035)]; k = i / 5 if s > 0 else (4 - i) / 5; pic(P, cell, (k, .5 * (1 - j), .2, .5), kind=GEM)
+                a, b = (us[i], us[i + 1]) if s > 0 else (-us[i + 1], -us[i]); P = [skull(a, vs[j], .035), skull(b, vs[j], .035), skull(b, vs[j + 1], .035), skull(a, vs[j + 1], .035)]; pic(P, cell, (i / 5, .5 * (1 - j), .2, .5), kind=GEM); L_.Q[-1] = L_.Q[-1] if s > 0 else (L_.Q[-1][0], [L_.Q[-1][1][q] for q in (1, 0, 3, 2)], *L_.Q[-1][2:])
     MODELS[name] = (list(L_.Q), .3, 1.); L_.Q.clear()
 # hair: a dark fall round the back of the head, parted over the brow, two great buns with rose bands, two locks before the shoulders
 def back_(u, v): a = math.radians(74 + 212 * (u + 1) / 2); y = mix(-1.5, 2.95, v); r = _n.interp(v, [0, .35, .7, .9, 1], [1.30, 1.22, 1.16, .98, .55]); w = 1 + .05 * cos(a * 9); return V(sin(a) * r * w, y, cos(a) * r * 1.05 * w - .22)
@@ -36,6 +26,8 @@ for s in (1, -1):
     tube([((s * .98, 1.9, .30), .20), ((s * 1.10, .9, .42), .24), ((s * 1.02, -.3, .52), .22), ((s * .98, -1.7, .55), .10)], "hair", W, n=5, k=12); tube([((s * 1.02, -.28, .52), .27), ((s * 1.01, -.55, .53), .25)], "gold", W, METAL, n=6, k=14)
     tube([((s * .35, 3.3, -.5), .05), ((s * 1.9, 3.55, -.1), .05)], "gold", W, METAL, n=4, k=14); lump((s * 2.0, 3.56, -.08), (.17, .17, .17), "pearl", 7, W, GEM, wild=.0, k=14)
     for q in range(2): lump((s * (1.92 + .02 * q), 3.24 - .28 * q, -.08), (.09, .11, .09), "pearl", 6, W, GEM, wild=0, k=14)
+for s in (1, -1):                                                                 # two soft wings of hair from the parting down to the temples
+    low = lambda u: .86 - .40 * u ** 1.5; carve(lambda u, v: skull(s * mix(.0, 1.06, u), mix(low(u), 1.0, v), .06 + .10 * sin(v * pi * .8)), 5, 3, "hair", W * 1.25, u=(0, 1) if s > 0 else (1, 0), deep=.5)
 done("empresshair", 1.0, .5)
 # crown: a gold band, five leaf spikes with pearls, a rose jewel
 arc = lambda a, r, y: V(sin(a) * r, y, cos(a) * r - .12)
@@ -46,10 +38,16 @@ for i, h in enumerate((.75, 1.15, 1.75, 1.15, .75)):
     hull([c + n * (.13 + .10 * z) + t * x * .12 + V(0, h * .36 + y * .17, 0) for x, y, z in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1))], "rosep" if i % 2 == 0 else "nacre", W, GEM, k=20)
 done("empresscrown", .5, .7)
 # shoulders and robe, the crossed collar; its lower end fades into the hall
-sh = lambda y, a, b, z: [(cos(T * j / 10) * a * (1 + .10 * abs(cos(T * j / 10))), y, z + sin(T * j / 10) * b) for j in range(10)]
-loft([sh(-3.4, 2.1, 1.25, -.3), sh(-2.3, 2.15, 1.2, -.3), sh(-1.55, 1.85, 1.0, -.32), sh(-1.0, 1.0, .74, -.32), sh(-.72, .55, .52, -.30)], "brocade", W, k=11, caps=(False, True))
+sh = lambda y, a, b, z: [(cos(T * j / 14) * a, y, z + sin(T * j / 14) * b) for j in range(14)]
+loft([sh(-4.4, 2.0, 1.35, -.3), sh(-3.0, 2.15, 1.30, -.3), sh(-2.1, 2.12, 1.18, -.3), sh(-1.55, 1.85, 1.02, -.30), sh(-1.18, 1.35, .84, -.28), sh(-.92, .80, .62, -.28)], "brocade", W, k=11, caps=(False, False))
 for s in (1, -1):
-    for off, w, cell in ((0, .30, "pale"), (.24, .20, "gold")): q = [V(s * (.52 + off), -.62 - off * .3, .10), V(s * (.36 + off * .8), -1.0, .52 + .02 * s), V(-s * (.12 - off), -1.9, .88 + .02 * s), V(-s * (.45 - off), -3.2, .98 + .02 * s)]; [face([a - V(s * w * .5, 0, -.03), a + V(s * w * .5, 0, .03), b + V(s * w * .5, 0, .03), b - V(s * w * .5, 0, -.03)], cell, W, k=14, out=(0, .2, 1)) for a, b in zip(q, q[1:])]
+    for off, w, cell in ((0, .34, "pale"), (.27, .22, "gold")): q = [V(s * (.46 + off), -.74 - off * .5, .22), V(s * (.36 + off * .8), -1.12, .60 + .02 * s), V(-s * (.12 - off), -1.95, .98 + .02 * s), V(-s * (.45 - off), -3.2, 1.08 + .02 * s)]; [face([a - V(s * w * .5, 0, -.03), a + V(s * w * .5, 0, .03), b + V(s * w * .5, 0, .03), b - V(s * w * .5, 0, -.03)], cell, W, k=14, out=(0, .2, 1)) for a, b in zip(q, q[1:])]
+    tube([((s * 1.75, -1.75, -.2), .62), ((s * 2.25, -2.7, .25), .70), ((s * 1.75, -3.5, .95), .72), ((s * .6, -3.75, 1.35), .60)], "rosed", W, n=8, k=11, caps=(False, False)); tube([((s * .72, -3.72, 1.32), .66), ((s * .50, -3.77, 1.38), .64)], "gold", W, METAL, n=8, k=14, caps=(False, False))
+fan_ = lambda r, y0, y1: (lambda u, v: (lambda a: V(sin(a) * mix(.62, r, v), mix(y0, y1 - .55 * abs(u) ** 2, v), -.28 + cos(a) * mix(.55, r * .8, v)))(math.radians(180 + 112 * u)))      # a high collar stands round the nape
+G1 = [[V(fan_(1.62, -1.02, .55)(-1 + i / 5, j / 2)) for i in range(11)] for j in range(3)]
+for j in range(2):
+    for i in range(10): P = [G1[j][i], G1[j][i + 1], G1[j + 1][i + 1], G1[j + 1][i]]; m = sum(P) / 4; [face([p + V(o_[0], 0, o_[2]) * .03 for p in P], cell, W, k=11, out=o_) for cell, o_ in (("rosed", V(m[0], .3, m[2])), ("pale", -V(m[0], .3, m[2])))]
+for i in range(10): a, b = G1[2][i], G1[2][i + 1]; [face([a, b, b + V(0, .13, 0), a + V(0, .13, 0)], "gold", W, METAL, k=14, out=V(a[0], 0, a[2]) * o_) for o_ in (1, -1)]
 done("empressrobe", 1.0, .55)
 # ------------------------------------------------------------------ the wide stair, z 0 (first step) to -3.6, 8.4 wide, 2.1 high; a rose carpet, lacquer cheeks with gold caps
 ST = 6
