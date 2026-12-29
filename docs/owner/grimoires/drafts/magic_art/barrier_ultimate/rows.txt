@@ -1,0 +1,1 @@
+ultimate_barrier BARRIER_FX2=hide BARRIER_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s:280
