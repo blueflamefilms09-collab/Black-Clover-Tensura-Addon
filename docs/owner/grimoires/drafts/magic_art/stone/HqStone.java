@@ -7,9 +7,9 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Stone Magic: hewn and carved stone. Cut bricks, chiselled reliefs, moss in the joints, pale blue runes, granite lances, statues. */
-final class StoneSpells extends MagicArt {
+final class HqStone extends MagicArt {
     private static final String[] PAGES = {"attribute_bolt", "attribute_cut", "attribute_field", "attribute_domain", "attribute_guard", "stone_sentinel", "stone_wall",
-        "pebble_shot", "stone_fist", "stone_skin", "granite_lance", "pillar_burst", "boulder_drop", "quarry_collapse", "colossus_stampede"};
+        "pebble_shot", "stone_fist", "stone_skin", "granite_lance", "pillar_burst", "boulder_drop", "quarry_collapse", "colossus_stampede", "ultimate_stone"};
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure BRICK = fig("brick"), MOSSB = fig("mossblock"), CARVED = fig("carved"), RUNEB = fig("runeblock"), CHIP = fig("chip"), PEBBLE = fig("pebble"), PANEL = fig("panel"),
         BOLT = fig("bolt"), SLAB = fig("slab"), FLAG = fig("flag"), FIST = fig("fist"), TABLET = fig("tablet"), CHEST = fig("chest"), PAULDRON = fig("pauldron"), TASSET = fig("tasset"),
@@ -21,6 +21,8 @@ final class StoneSpells extends MagicArt {
         DUSTD = 0xFF6C6E76, DUSTL = 0xFFC6C8CE, GRAN = 0xFFB49288;
 
     @Override String[] pages() { return PAGES; }
+    @Override float blow(int spell, float dur) { return spell == 15 && dur > 190 ? 170 : -1; }
+    static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 
     // ------------------------------------------------------------------ parts
     /** A figure with its foot (the loose blocks: their middle) at x y z; {@code s} blocks for 16 pixels; {@code left} below 1 crumbles it pixel by pixel. */
@@ -198,6 +200,7 @@ final class StoneSpells extends MagicArt {
             case 12 -> drop(m, t, dur, r);
             case 13 -> quarry(m, t, dur, r);
             case 14 -> stampede(m, t, dur, r);
+            case 15 -> monoliths(m, t, dur, r);
             default -> { return false; }
         }
         return true;
@@ -590,5 +593,21 @@ final class StoneSpells extends MagicArt {
         crack(m, 0, -0.97f, 0, reach * 1.35f, 12, 21, ease(t / 3), left);
         square(m, 0, -0.95f, 0, reach * 1.3f * o, 0.22f * (1 - h), PALE, PI / 4, 1 - smooth(h * 2)); square(m, 0, -0.93f, 0, reach * 1.1f * o, 0.14f * (1 - h), RUNE, 0, 1 - smooth(h * 1.6f));
         rubble(m, 0, -0.5f, 0, reach * 1.25f, 2.6f, 0.55f, t / 18f, 14, 29, -1);
+    }
+    /** Ultimate, Monolith Rain: every place is marked with a mason's square and cut blocks gather high above (0..160); the monoliths drop and strike at 170, stand, then break. */
+    private void monoliths(MagicMesh m, float t, float dur, float r) {
+        float end = clamp((t - 196) / (dur - 198)), left = 1 - smooth((end - 0.55f) / 0.45f), mark = 1 - smooth((t - 176) / 20);
+        square(m, 0, 0.03f, 0, r * 0.75f * ease(t / 30), 0.16f, PALE, t * 0.006f, mark); square(m, 0, 0.05f, 0, r * 0.62f * ease(t / 30), 0.09f, RUNE, -t * 0.01f, mark);
+        for (int i = 0; i < 11; i++) {
+            boolean outer = i >= 4; float a = outer ? (i - 4) * 2 * PI / 7 + 0.45f : i * PI / 2 + PI / 4, d = r * (outer ? 0.86f : 0.42f), x = cos(a) * d, z = sin(a) * d, s = outer ? 1.6f : 2.3f;
+            float born = 8 + i * 9, g = ease((t - born) / 10), at = 162 + (outer ? 3 : 0) + i % 3, drop = clamp((t - at) / 6), y = 0.0f + 26 * (1 - drop * drop), hit = t - at - 6;
+            square(m, x, 0.06f + i * 0.001f, z, 1.5f * g, 0.14f, INK, a, mark); square(m, x, 0.09f + i * 0.001f, z, 1.1f * g, 0.07f, RUNE, a + t * 0.05f, mark);
+            if (t < at) { float high = 9 + 2 * sin(i * 2.1f + t * 0.05f); toss(m, i % 2 == 0 ? CARVED : RUNEB, x, high * g, z, 2.2f * g * (1 + 0.4f * smooth((t - 120) / 40)), t * 0.04f + i, t * 0.06f, i, 1); toss(m, BRICK, x + cos(t * 0.12f + i) * 1.4f, high * g - 0.8f, z + sin(t * 0.12f + i) * 1.4f, 1.1f * g, t * 0.1f, i, t * 0.07f, 1);
+                rune(m, x, 0.1f, z, x, 1.5f + 2.5f * smooth((t - 100) / 60), z, 0.05f, g * 0.8f); }
+            if (t < at || left < 0.03f) continue;
+            if (hit <= 0) put(m, PILLAR, x, y - 0.6f, z, s, a, (rnd(i, 7) - 0.5f) * 0.18f, 1); else rise(m, PILLAR, x, 0, z, s, a, (rnd(i, 7) - 0.5f) * 0.18f, (rnd(i, 4) - 0.5f) * 0.14f, 1 - smooth(end * 1.2f - rnd(i, 8) * 0.2f), 67, 1);
+            if (hit > 0) { crack(m, x, 0.04f, z, 3.2f, 7, i, ease(hit / 4), left); dust(m, x, 0.4f, z, 1.0f + hit * 0.12f, clamp(1 - hit / 22), i + 40, t, 0); rubble(m, x, 0.3f, z, 3.0f, 2.0f, 0.55f, hit / 22, 5, i * 3, 0); }
+            if (end > 0) rubble(m, x, 1.5f * s * (1 - end), z, 2.6f, 1.4f, 1.0f, end, 5, i + 60, 0);
+        }
     }
 }

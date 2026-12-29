@@ -13,3 +13,4 @@ pillar_burst STONE_SPIKES=burst:30 EARTHFAM_BURST=burst
 boulder_drop EARTHFAM_ZONE=zone*1.6:22 EARTHFAM_BURST=burst
 quarry_collapse MAGIC_CIRCLE=zone*1.6 STONE_SPIKES=hide EARTHFAM_BURST=burst
 colossus_stampede STONE_SPIKES=front*11.7:40 EARTHFAM_BURST=burst
+ultimate_stone EARTHFAM_ZONE=hide BOSS_STONE_COLUMN=hide EARTHFAM_BURST=hide +front~s:232
