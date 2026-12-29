@@ -389,7 +389,7 @@ The owner: "Sure" to "Should I start on the Dark Djinns' entrances?" (each one i
   - Baal, Vinea, Amon, Focalor, Zagan and Zepar play their light act (`DjinnAct.equip`), putting on and taking off, with the dark plates; its solid parts are black and its light has the Djinn's dark glow (`DjinnSolid.dark`). They also have that act's sounds.
   - The 17 customs play their light move (`DjinnMove`), its little pictures black with the glow round them.
 - **NEW:** 13 moves in `djinn/summon_moves.txt` and 13 little pictures in `summon.png` (its free cells) for the Djinns of Magi whose light armour goes on the shared way: Agares, Furfur, Paimon, Vassago, Valefor, Barbatos, Gusion, Vepar, Belial, Dantalion, Glasya-Labolas, Crocell, Alloces. Only the Dark Djinn uses them; the light ones are unchanged.
-- **Fixed:** the few white rukh round a summoned dark weapon are black now.
+- **Fixed:** the few white rukh round a summoned dark weapon are black now. The flash and the motes round a Dark Djinn are its element's shadowed ones. A rukh (light or black, every rukh in the mod) fades out when it flies closer than two blocks to the camera.
 - **KEPT:** the black rukh that gathers, the dark way to fly, the dark Extreme Magics, all numbers. With `djinnBlockyArmour` or `djinnLookClassic` the plates fly in as before.
 - Cost: the light entrances' (at most 34 pictures of two quads for three seconds, or the act's own bound in `DjinnActTest.noMomentOfAnActIsHeavy`); no entities, no packets, fewer particles than before.
 - Test: `/multiverse djinn dark on`, then `/multiverse djinn phase 1`, `2`, `3` and `0`; pictures: scene `djinn` with `CLIENTSHOT_VIDEO=darkmoves` and `CLIENTSHOT_DJINNS=<id,...>`; offline: `tools/blender/djinn/summon_film.py`.
