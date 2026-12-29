@@ -1,0 +1,18 @@
+s=open('HqGravity.java').read()
+def rep(a,b):
+    global s; assert s.count(a)>=1,a[:70]; s=s.replace(a,b)
+rep("{ float k = through(m, y); m.node(mix(m.eye(0), x, k), shown(y) + base, mix(m.eye(2), z, k), (grain",'''{
+        if (y < 0) { float k = through(m, y); x = mix(m.eye(0), x, k); z = mix(m.eye(2), z, k); if (pit > 0) { float r = (float) Math.sqrt(x * x + z * z); if (r > pit) { x *= pit / r; z *= pit / r; } } else { x = Math.max(0.1f, x); z = Math.max(-0.8f, Math.min(0.8f, z)); } }     // never beyond the near edge of the pit
+        m.node(x, shown(y) + base, z, (grain''')
+rep("    private static float deep = 0.7f;","    private static float deep = 0.7f, pit = 1;                                 // how deep a full blow goes; how wide the pit is (0 = a furrow along +x)")
+rep("int n = R > 4 ? 5 : 3; float s = R / (n + 0.2f);","int n = R > 4 ? 5 : 3; float s = R / (n + 0.2f); pit = R * 1.02f;")
+rep("d == 0 || w > 0.45f, w < 0.2f ? CLAY : w < 0.32f ? ROCK : LOAM","d < deep * down * (0.45f + 0.4f * w), w < 0.2f ? CLAY : w < 0.28f ? ROCK : LOAM")
+rep("mix(13, 6.9f, come) - drop","mix(13, 7.2f, come) - drop"); rep("0.55f * (hitNo - 1 + ease(beat / 1.5f))","0.40f * (hitNo - 1 + ease(beat / 1.5f))")
+rep("b, Z + u, 0.045f, WINE, HOT, 1)","b, Z + u, 0.035f, WINE, i % 2 == 0 ? HOT : WINE, 1)"); rep("X + u, b, Z - u, 0.045f, WINE, HOT, 1)","X + u, b, Z - u, 0.035f, WINE, k % 2 == 0 ? HOT : WINE, 1)")
+rep("float y0 = -0.36f * smooth(t / 5); if (1.6f","base = -1.98f; pit = 0; float y0 = 1.98f - 0.36f * smooth(t / 5); if (1.6f")
+rep("        base = -1.98f; for (int i = 0, n = Math.min(14","        for (int i = 0, n = Math.min(14")
+rep("d = out * (float) Math.pow(1 - f, 2.6f)","d = 1.7f * out * (float) Math.pow(1 - f, 1.6f)")
+rep("w = r * (0.05f + 0.10f * rnd(k, 45)) * strong","w = r * (0.025f + 0.055f * rnd(k, 45)) * strong")
+rep("blend(k % 3 == 0 ? bright(sky, 1.12f) : bright(sky, 0.80f), k % 3 == 0 ? ASH : PIT, f * f * 0.9f","blend(bright(sky, k % 3 == 0 ? 0.85f : 0.60f), PIT, f * 0.95f")
+rep("smooth(f * 4)); for","smooth(f * 2.5f)); for")
+open('HqGravity.java','w').write(s)

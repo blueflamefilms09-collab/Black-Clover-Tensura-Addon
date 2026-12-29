@@ -51,6 +51,9 @@ class Phase2TableTest {
         Phase2Table t = shipped();
         assertTrue(t.devil("liebe").trial(), "Liebe fought Asta before the contract");
         assertTrue(t.devil("lucifero").betray() > 0, "Lucifero turned on the circle in the anime");
+        for (var e : root.getAsJsonObject("devils").entrySet()) for (String boss : t.devil(e.getKey()).bosses())
+            assertTrue(com.newuniverse.nusmp.bossdrops2.BossSigCatalog.BOSSES.contains(boss), e.getKey() + " names a boss without a signature drop: " + boss);
+        assertTrue(t.devil("lucifero").bosses().contains("lucifero"));
         assertFalse(t.devil("sebastian").trial());
         assertFalse(t.devil("not_a_devil").trial());
         assertEquals(0.0, t.devil("not_a_devil").betray(), 0);

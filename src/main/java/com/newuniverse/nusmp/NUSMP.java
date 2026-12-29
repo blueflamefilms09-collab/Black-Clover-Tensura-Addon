@@ -58,6 +58,16 @@ public class NUSMP {
         com.newuniverse.nusmp.admin.GameRuleList.register(NeoForge.EVENT_BUS);                                  // 6.36.0 (rule 23): /multiverse rules lists every nusmp game rule
         com.newuniverse.nusmp.devil.dual.LawGuard.register(NeoForge.EVENT_BUS);                                  // 6.93.0: Tensura Law Manipulation cannot strip this mod's effects
         com.newuniverse.nusmp.skill.admin.SkillAdminSelfTests.register();
+        com.newuniverse.nusmp.spirithold.SpiritScrolls.init(modEventBus, modContainer);                       // spirit pages and summons need the spirit; the four Spirit Scrolls (self-tests spirithold.*)
+        com.newuniverse.nusmp.item.WeaponClicks.init(modContainer);                                            // right click and sneak + right click of the magic weapons always reach them (self-test weaponclick.rules)
+        com.newuniverse.nusmp.book.BladeNeeds.init(modContainer);                                              // pages that wait for a sword (self-tests blades.*)
+        com.newuniverse.nusmp.book.AstaUnion.init(modContainer);                                               // Black Asta, half and full, and Nacht's quest (self-tests astaunion.*)
+        com.newuniverse.nusmp.book.SpellFixes.init(modContainer);                                              // repaired spells: magic.spellFixes (self-tests spellfix.*)
+        com.newuniverse.nusmp.book.AshTraps.init(modContainer);                                                // ash traps wait by themselves for five minutes (self-test ashtrap.waiting)
+        com.newuniverse.nusmp.flight.Flight.init(modEventBus, modContainer);                                  // spirit wings and the Flying Broom (self-tests windflight.*, broom.*)
+        com.newuniverse.nusmp.book.TimeGifts.init(modContainer);                                              // Time Magic: gifts that stay, the ward of Chrono Anastasis, stolen seconds (self-tests timemagic.*)
+        com.newuniverse.nusmp.book.ArmourTimes.init(modContainer);                                             // spell armours last 3 minutes, 15 with a mastered grimoire (self-test armourtime.forms)
+        com.newuniverse.nusmp.book.guard.AutoGuards.init(modContainer);                                      // mastered guard spells go up by themselves (self-test autoguard.list)
         com.newuniverse.nusmp.grimoireone.OneGrimoire.init(modEventBus, modContainer);                          // the one Grimoire skill (server setting grimoire.oneSkill, self-test grimoire.one)
         com.newuniverse.nusmp.multiverse.sections.SectionService.register(NeoForge.EVENT_BUS);                  // 6.30.0: the anime sections of the Sanctuary (Black Clover first)
         com.newuniverse.nusmp.multiverse.sections.SectionSelfTests.register();
@@ -313,6 +323,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.greed.GreedClient.init(modEventBus);      // 3.85.0 Black Sword Greed: the form key, the starvation vignette and the HUD
             com.newuniverse.nusmp.client.avatarpath.AvatarPathClient.init(modEventBus);   // Creator of Avatars: focus input and the Return key
             com.newuniverse.nusmp.client.neworder.OrderClient.init(modEventBus);      // New Order / Themis: the rule wheel, its key and the seals on the screen
+            com.newuniverse.nusmp.client.exam.ExamClient.init(modEventBus);                                        // the exam's line, cards, rings, wall, marks and pot
             com.newuniverse.nusmp.client.ofa.OfaClient.init(modEventBus);
             com.newuniverse.nusmp.client.hchh.HchhClient.init(modEventBus);
             com.newuniverse.nusmp.client.weaponpage.WeaponPageClient.init();      // the Weapon page of the Codex: keeps the one page the server sends, sends the clicks
@@ -376,6 +387,7 @@ public class NUSMP {
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.item.vu.VuOptions.SPEC, "anime_multiverse/visual-upgrade-client.toml");     // 1.102.0: visual.upgrade and the other switches of the upgraded Genesis weapons
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.prop.RecombAnimeOptions.SPEC, "anime_multiverse/recomb-anime-client.toml");     // Recombination Magic anime look: visual.recombAnime (default on), visual.recombAnimeParticles
             com.newuniverse.nusmp.client.ElsdociaGlitterClient.init();
+            com.newuniverse.nusmp.client.WeaponClickKeeper.init();                                                                 // a right click dropped by Better Combat during a swing is offered again
             com.newuniverse.nusmp.client.gui.bossbar.ModBossBarOverlay.init();                                                      // 1.25.0: animated boss bar
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.gui.bossbar.BossBarOptions.SPEC, "anime_multiverse/bossbar-client.toml");
             com.newuniverse.nusmp.client.gui.bossbar.CustomBarClient.init(modEventBus);                                          // 1.106.0: the custom boss bars (styles from assets/anime_multiverse/boss_bars, overlay, /anime_multiverse bossbar)
@@ -385,6 +397,7 @@ public class NUSMP {
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.SPEC, "anime_multiverse/grimoire-client.toml");      // grimoire revamp: visual.classicGrimoires (the old book model and look when on)
             modEventBus.addListener((net.neoforged.fml.event.config.ModConfigEvent.Loading e) -> { if (e.getConfig().getSpec() == com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.SPEC) com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.apply(); });
             modEventBus.addListener((net.neoforged.fml.event.config.ModConfigEvent.Reloading e) -> { if (e.getConfig().getSpec() == com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.SPEC) com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.apply(); });      // visual.solidSpells
+            com.newuniverse.nusmp.vfx.client.NewLooks.init(modEventBus, modContainer);                                              // the redrawn magics: newLooks.<magic> (off until the owner says yes), newLooks.screenEffects
             com.newuniverse.nusmp.client.scalecast.ScaleHud.init(modEventBus, modContainer);                                  // Scale casting: the weight readout (anime_multiverse/scale-casting-client.toml: visual.scale3d, visual.scaleReadout)
             // 0.102: the Tensura-style Spirit Lords are small floating orbs (SpiritLordEntity); the exclusive Black Clover ones have bodies (below)
             modEventBus.addListener(com.newuniverse.nusmp.client.SpiritOrbRenderer::register);
@@ -412,6 +425,7 @@ public class NUSMP {
             NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.client.nexus.RelicKeys::onClientTick);
             modEventBus.addListener(com.newuniverse.nusmp.client.CottonSheepRenderer::register);        // 0.52: Cotton Magic's sheep and cloud
             modEventBus.addListener(com.newuniverse.nusmp.client.CottonSheepRenderer::layers);
+            modEventBus.addListener(com.newuniverse.nusmp.client.BroomRenderer::register);              // the Flying Broom
             modEventBus.addListener(com.newuniverse.nusmp.client.WindSpiritLordRenderer::register);          // 0.53: Sylph, the Wind Spirit Lord boss
             com.newuniverse.nusmp.client.DemonSlayerRenderer.init(modEventBus);
             com.newuniverse.nusmp.client.aura.PlayerAuraClient.init(modEventBus);                             // 0.53: player render layers
@@ -425,6 +439,7 @@ public class NUSMP {
             modEventBus.addListener(com.newuniverse.nusmp.client.RougeCatLayer::addLayers);                            // 0.48: the Genesis Demon-Slayer's 3D model and shaders
             com.newuniverse.nusmp.client.remodel.RemodelRenderers.init(modEventBus);                       // the art-kit renderers of every remodelled mob (lowest priority: they replace the old renderers above, which stay as legacy)
             com.newuniverse.nusmp.client.playermodel.PlayerModelRegistry.init(modEventBus);                  // 1.94.0: the player-model kit: every person of the arcs, the Zogratis family, the Avatars and the Hub on the vanilla player model (registered after the remodel's, so it is the last renderer of those types)
+            com.newuniverse.nusmp.client.playermodel.PlayerModelRegistry.extend(com.newuniverse.nusmp.client.exam.ExamPersonBody::register);      // the people of the exam
             com.newuniverse.nusmp.client.playermodel.PlayerModelRegistry.extend(com.newuniverse.nusmp.client.corpse.CorpseClient::registerLooks);      // 3.7.1: the new looks of Jimmy, Alfredo and Carl are registered INSIDE the kit's own listener, after its dungeon puppets (the two LOWEST listeners ran in constructor order and the kit's won: docs/magic/rades_cast_fix.md)
             com.newuniverse.nusmp.client.perf.PerfClient.init(modEventBus, modContainer);                       // 1.99.0: performance pass: anime_multiverse/performance-client.toml, /anime_multiverse perf, the client probe
             com.newuniverse.nusmp.client.vupgrade.godb.GodBUpgrade.init(modEventBus, modContainer);              // 1.102.0: visual upgrade of the God melee weapons (slice god_melee_b): anime_multiverse/visualupgrade-god_melee_b-client.toml, ambient particles
@@ -473,6 +488,8 @@ public class NUSMP {
         com.newuniverse.nusmp.multiverse.KnightSystemSelfTests.register();
         com.newuniverse.nusmp.multiverse.ClassRulesBoot.register();                                              // 7.24.0: the social class numbers
         com.newuniverse.nusmp.wizard.tower.TowerLife.register(NeoForge.EVENT_BUS);                               // 7.26.0: the great Grimoire Tower
+        com.newuniverse.nusmp.book.MagicWork.init(modContainer);                                                 // what Cotton, Food and Blood Magic do, each behind its switch
+        com.newuniverse.nusmp.exam.ExamBoot.init(modEventBus, modContainer);                                     // the Magic Knights Entrance Exam
         com.newuniverse.nusmp.wizard.TowerBoot.register();                                                       // 7.25.0: the shelves of the Chosen Path
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.wizard.WizardLibrary::onServerTick);             // 1.11.0: the flying books
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.wizard.WizardLibrary::onBreak);
@@ -522,6 +539,7 @@ public class NUSMP {
         com.newuniverse.nusmp.thread.ThreadEffects.init();
         com.newuniverse.nusmp.thread.ThreadEffects.EFFECTS.register(modEventBus);
         modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.thread.ThreadConfig.SPEC, "anime_multiverse/thread-server.toml");
+        com.newuniverse.nusmp.charter.CanonLockSelfTests.register();                                          // self-tests canonlock.* (one-of-one character grimoires, Rouge from the Witch Queen)
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.thread.RougeFateEvents::onIncoming);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.thread.RougeFateEvents::onProjectile);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.thread.RougeFateEvents::onDeath);

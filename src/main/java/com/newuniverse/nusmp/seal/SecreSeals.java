@@ -110,7 +110,7 @@ public final class SecreSeals {
             int ticks = BalanceLaw.isBoss(t) ? 20 : 100;
             t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 1));
             t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 1));
-            if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", level.getGameTime() + ticks);
+            if (t instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(t, level.getGameTime() + ticks);
         }
         b.castCircle(p, 1.2f);
         VfxSpawn.send(level, VfxShape.SEAL_BRANCH, hands(p), p.position().add(0, 1, 0), CYAN, 36, 8f);
@@ -164,7 +164,7 @@ public final class SecreSeals {
         } else if (t instanceof ServerPlayer sp) {
             sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 9, false, false));
             sp.addEffect(new MobEffectInstance(MobEffects.JUMP, ticks, 128, false, false));
-            d.putLong("nusmp_sealed_until", now + ticks);
+            com.newuniverse.nusmp.mana.ManaLaw.seal(t, now + ticks);
         }
         SpellRuntime.zone(level, ticks, 1, age -> {
             if (!t.isAlive()) return;

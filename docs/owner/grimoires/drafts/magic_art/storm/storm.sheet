@@ -1,0 +1,21 @@
+# page part dur size len [tint]
+storm_lance cast 24 1 24 96D7FF
+thunder_sphere cast 34 1 22 96D7FF
+gust_jab cast 14 1.25 5 96D7FF
+static_snap cast 24 0.9 30 96D7FF
+static_snap burst 20 1 9 96D7FF
+squall_step cast 18 1 8 96D7FF
+hailstone_volley cast 18 0.6 20 96D7FF
+hailstone_volley burst 20 0.84 9 96D7FF
+squall_front cast 26 1.2 14 96D7FF
+thunderhead_strike burst 28 1 14 96D7FF
+tempest_barrage cast 18 1 14 96D7FF
+tempest_barrage zone 44 4 0 96D7FF
+tempest_ring zone 34 5 0 96D7FF
+eye_of_the_storm zone 100 5 0 96D7FF
+rain_curtain zone 200 2.4 0 96D7FF
+vortex_shield zone 200 3.25 0 B090E0
+kaiser_area_helix zone 170 8 18 B090E0
+downburst zone 30 5 12 96D7FF
+thundercloud zone 100 6 0 96D7FF
+storm_maelstrom zone 50 8 18 96D7FF

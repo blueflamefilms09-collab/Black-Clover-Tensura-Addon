@@ -137,6 +137,7 @@ public final class GuiMoveRegistry {
         hud("hchh_hud", "Half-Cold Half-Hot heat bar", How.BEGIN, BL, 44, 120, 63, "client/hchh/HchhClient.java");
         hud("saiyan_hud", "Saiyan HUD", How.LAYER, BR, 6, 150, 64, "client/saiyan/SaiyanClient.java");
         hud("doubles_stack", "Real Double stack", How.LAYER, new Place(0, false, false, 0, 124), 6, 116, 82, "client/doublesui/DoublesClient.java", "client/doublesui/DoublesOverlay.java");
+        hud("exam_line", "Entrance exam line", How.BEGIN, TC, 22, 176, 34, "client/exam/ExamClient.java");
         // ---------------- panels of screens (centred by default)
         panel("four_kingdoms", "Four Kingdoms menu", 340, 236, "client/multiverse/FourKingdomsScreen.java");
         panel("codex", "Codex", 480, 300, "client/ui/CodexScreen.java");
@@ -202,6 +203,8 @@ public final class GuiMoveRegistry {
         fixed("client/hub/MultiverseHubScreen.java", "the Multiverse Hub: a full-window stage that scales itself to the window (HubLayout), so there is nothing to move");
         fixed("client/heroweapon/WeaponTrackerScreen.java", "the Weapon Tracker window: a modal list that opens centred and is scaled by the GUI Size framework; it is closed once the player has looked, so there is nothing to move");
         fixed("client/shishou/system/SystemTakeover.java", "the System Lady takeover banner: a full-width designed panel across the top of the screen while her Authority acts (a few seconds); nothing to move or size");
+        fixed("client/exam/ExamCardScreen.java", "the card before each test of the entrance exam: one notice in the middle of the screen, closed with its button");
+        fixed("client/exam/ExamResultScreen.java", "the nine squads and the results of the entrance exam: a full-screen page scaled to the window, not a HUD");
         // GUI Size entries that GUI Move leaves alone (by id)
         fixed("gui_scale:weapon_tracker", "a modal list that opens centred: nothing to move");
         fixed("gui_scale:multiverse_status", "a full-window status book: nothing to move");

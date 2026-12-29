@@ -1,0 +1,18 @@
+judgment LIGHT_BLADE=cast*1.1:24! LIGHT_FLARE=hide
+divine_punishment ELF_CIRCLE=zone*3.25:40 LIGHT_BLADE=hide LIGHT_FLARE=hide
+healing_ray LIGHT_BLADE=cast*1.67 LIGHT_FLARE=burst:46!
+lamp_of_avior LIGHT_FLARE=hide +zone*14:44
+light_speed LIGHT_BLADE=cast*0.625:14 LIGHT_FLARE=hide
+bright_judgment_whip LIGHT_BLADE=hide +cast@13:20
+heaven_splitting_flash LIGHT_BLADE=hide LIGHT_FLARE=hide +cast@30:24
+arrows_of_judgment ELF_CIRCLE=zone*6.67:40 LIGHT_FLARE=hide
+avior_lamp LIGHT_BLADE=hide LIGHT_FLARE=burst*1.1:18 +cast@18:15
+absolute_monarch LIGHT_BLADE=cast*0.625:12 LIGHT_FLARE=hide +front*9:240
+karna_crescent_cut LIGHT_BLADE=hide LIGHT_FLARE=hide LIGHT_FX1=hide +cast@14:18
+karna_bewitching_moonlight LIGHT_BLADE=cast*2 LIGHT_FX2=burst*0.77 SPIRIT_AURA=hide
+karna_full_moon_shell SPIRIT_AURA=zone*2.53 MAGIC_CIRCLE_HOLD=hide LIGHT_FX3=hide
+karna_crescent_cut_full_moon MAGIC_CIRCLE_HOLD=zone*1.73:44 LIGHT_BLADE=cast*1.11:12 LIGHT_FX3=hide
+karna_lunatic_crisis LIGHT_BLADE=hide LIGHT_FLARE=hide LIGHT_FX2=hide +cast@40:54
+karna_gibbous_ray DIVINE_RAY=cast LIGHT_FLARE=burst*1.2
+quintet_sword_of_judgment LIGHT_BLADE=cast*0.83:30
+storm_of_light_imperial_swords LIGHT_BLADE=cast*1.67 MAGIC_CIRCLE_EXPLOSION=burst*2.86

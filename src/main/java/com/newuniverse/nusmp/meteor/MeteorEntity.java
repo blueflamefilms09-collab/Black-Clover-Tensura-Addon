@@ -34,9 +34,12 @@ public class MeteorEntity extends Entity {
     private static final EntityDataAccessor<Integer> FALL = SynchedEntityData.defineId(MeteorEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> STYLE = SynchedEntityData.defineId(MeteorEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> SIZE = SynchedEntityData.defineId(MeteorEntity.class, EntityDataSerializers.FLOAT);
+    /** The row of spell_arts.txt whose drawing takes its place on clients that show it, -1 = none. */
+    private static final EntityDataAccessor<Integer> ART = SynchedEntityData.defineId(MeteorEntity.class, EntityDataSerializers.INT);
 
     // server only
     private MeteorSpec spec;
+    private com.newuniverse.nusmp.vfx.SpellArts.Cast cast;                                               // the page it was dropped by: its landing belongs to it
     private UUID caster;
     private Vec3 impact = Vec3.ZERO;
 
@@ -53,6 +56,7 @@ public class MeteorEntity extends Entity {
         b.define(FALL, 24);
         b.define(STYLE, 0);
         b.define(SIZE, 1.0f);
+        b.define(ART, -1);
     }
 
     /** Server: sets the meteor up (already clamped spec) and puts it at its start. {@code impact} is the point on the ground, {@code start} the centre of the rock at the first tick. */
@@ -66,6 +70,8 @@ public class MeteorEntity extends Entity {
         entityData.set(FALL, s.fallTicks());
         entityData.set(STYLE, s.style().ordinal());
         entityData.set(SIZE, s.size());
+        entityData.set(ART, com.newuniverse.nusmp.vfx.SpellArts.propRow());
+        this.cast = com.newuniverse.nusmp.vfx.SpellArts.now();
         placeAt(startCentre);
         this.xo = this.xOld = getX();
         this.yo = this.yOld = getY();
@@ -79,6 +85,9 @@ public class MeteorEntity extends Entity {
     Vec3 impact() { return impact; }
 
     public MeteorStyle style() { return MeteorStyle.of(entityData.get(STYLE)); }
+
+    /** Client: is it not shown, because the spell's own drawing takes its place? */
+    public boolean hidden() { return com.newuniverse.nusmp.vfx.SpellArts.hidesProp(entityData.get(ART)); }
 
     public float size() { return entityData.get(SIZE); }
 
@@ -95,13 +104,13 @@ public class MeteorEntity extends Entity {
         double[] p = MeteorRules.position(new double[]{a.x, a.y, a.z}, new double[]{b.x, b.y, b.z}, tickCount, total);
         placeAt(new Vec3(p[0], p[1], p[2]));
         if (level().isClientSide) {
-            trail();
+            if (!hidden()) trail();
             return;
         }
         if (spec == null) {                                              // never saved, so this is a stray (a plugin or a command made one): it has nothing to do
             discard();
         } else if (tickCount >= total) {
-            MeteorFall.land(this);
+            com.newuniverse.nusmp.vfx.SpellArts.during(cast, () -> { MeteorFall.land(this); return true; });
         } else if (MeteorRules.expired(tickCount, total)) {
             discard();
         }

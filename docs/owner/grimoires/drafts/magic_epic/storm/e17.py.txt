@@ -1,0 +1,97 @@
+import re
+p='look/HqStorm.java'; h=open(p).read()
+def rep(a,b,n=1):
+    global h
+    assert a in h,a[:90]; h=h.replace(a,b,n)
+# ---- Rain Curtain
+i=h.index("    /** Shots of the picture without a game"); j=h.index("    // ------------------------------------------------------------------ Thundercloud")
+h=h[:i]+'''    private static float lag, lookA;
+    /** Which way the eye looks, level: read off a picture nobody sees, since the mesh turns every sprite to the eye. */
+    private static void gaze(MagicMesh m) { m.sprite(SOFT, false, 0, 1, 0, 0.01f, 0, 0x04000000); int k = (m.quads() - 1) * 12; lookA = (float) Math.atan2(m.pos[k] - m.pos[k + 3], m.pos[k + 5] - m.pos[k + 2]); }
+    /** In his own eyes the middle of the view stays free: 0 there, 1 from its edge on. */
+    private static float edgeOf(float x, float z) { float d = (float) Math.atan2(z, x) - lookA; return smooth((Math.abs((float) Math.atan2(sin(d), cos(d))) - 0.24f) / 0.24f); }
+    /** The gusts that go round him: 0 = hardly a drop, 1 = it pours. Every depth has its own. */
+    private static float gust(float a, float t, int deep) { float w = 0.5f + 0.5f * sin(2 * a - t * (0.17f - 0.02f * deep) + 1.9f * deep) * (0.6f + 0.4f * sin(3 * a + t * 0.06f + deep)), beat = 0.62f + 0.38f * sin(t * 0.115f + 1.3f * deep); return smooth(1.55f * w * beat - 0.14f); }
+    /** A torn strip of cloud over his head lets rain down round him: thin sheets of it at four depths, slanted by the wind, thick in the gusts and nearly gone between them. r = 1. */
+    private static void curtains(MagicMesh m, float t, float dur, float r) {
+        eyes(m, 0); gaze(m); float drawn = (0.35f * clamp(t / 3) + 0.65f * smooth((t - 2) / 11)) * 1.10f, end = clamp((t - (dur - 12)) / 11), high = 3.25f * r, head = mix(high, 0.4f, end * end), on = 1 - smooth((end - 0.55f) / 0.45f); lag = clamp(swing * 0.06f + 0.5f) - 0.5f; lag *= 1.8f;
+        for (int j = 0; j < 4; j++) for (int i = 0; i <= 24; i++) { float a = i % 24 * TAU / 24, q = (j == 0 ? 0.9f : j == 1 ? 1.45f : j == 2 ? 1.95f : 2.7f) * (1 + 0.08f * sin(a * 5) + 0.05f * sin(a * 9)) * r; m.node(q * cos(a), 0.015f, q * sin(a), 0.5f, 0.5f, alpha(INK, (j == 0 || j == 3 ? 0 : 0.62f) * smooth(t / 8) * on)); } m.net(SOFT, false, 25);
+        for (int deep = 3; deep >= 0; deep--) for (int i = 0, c = m.some(17, 8); i < c; i++) {      // the sheets: each falls a little, is torn, and hangs somewhere else the next time
+            int id = i + 40 * deep; float born = t * (0.085f + 0.03f * rnd(id, 300)) + rnd(id, 301), life = frac(born); int turn = (int) born; float w = frac(rnd(id + 7 * turn, 302) + i * 0.618034f), a = PI * 0.75f + TAU * w + (0.030f + 0.012f * deep) * life * 10, g = gust(a, t, deep), q = r * (1.10f + 0.40f * deep + 0.22f * rnd(id + 7 * turn, 303)); if (g < 0.06f) continue;
+            float lean = 0.30f + 0.28f * g + 0.9f * lag, wide = r * (0.36f + 0.42f * rnd(id + turn, 304)) * (1 + 0.16f * deep), tall = head * (0.52f + 0.16f * rnd(id + turn, 305)), y = mix(head - 0.30f * tall, 0.42f * tall, 0.25f + 0.6f * life) + 0.15f, b = a - lag * 0.5f, x = q * cos(b), z = q * sin(b), tx = -sin(b), tz = cos(b), out = 0.10f + 0.10f * deep, front = first ? edgeOf(x, z) : see(m, x, z);
+            float e = on * smooth((drawn - w) * 12) * smooth(life * 5) * (1 - smooth((life - 0.70f) / 0.30f)) * (0.30f + 0.70f * g) * front; if (e < 0.05f) continue; int tint = blend(deep == 0 ? 0xFF7C95AE : deep == 1 ? 0xFF5D7893 : 0xFF3F5872, RAIN, 0.45f * rnd(id, 306) * (0.4f + g));
+            cell(m, 0, 3, 1, 1, x, y, z, tx * wide, 0, tz * wide, (tx * lean - cos(b) * out) * tall, tall, (tz * lean - sin(b) * out) * tall, (id & 1) == 0, there(tint, e), there(tint, e));
+        }
+        for (int i = 0, c = m.some(300, 100); i < c; i++) {                       // single drops in front of and behind the sheets, with the same wind
+            float w = frac(i * 0.618034f), a = PI * 0.75f + TAU * w, life = frac(t * (0.15f + 0.05f * rnd(i, 307)) + rnd(i, 308)), g = gust(a, t, i & 3), q = r * (1.0f + 1.5f * rnd(i, 309)), lean = 0.30f + 0.28f * g + 0.9f * lag, b = a - lag * 0.5f + lean * (1 - life) * head * 0.35f / q, y = head * (1 - life), l = 0.30f + 0.55f * rnd(i, 310), x = q * cos(b), z = q * sin(b), e = on * smooth((drawn - w) * 12) * (0.10f + 0.90f * g) * (first ? edgeOf(x, z) : see(m, x, z)) * near2(m, x, y, z);
+            m.streak(SOFT, false, x, y, z, -sin(b) * lean * l, l, cos(b) * lean * l, 0.007f + 0.011f * rnd(i, 311), alpha(i % 4 == 0 ? STEEL : i % 4 == 1 ? RAIN : WHITE, e), alpha(FOG, 0));
+        }
+        for (int i = 0, c = m.some(46, 20); i < c; i++) {                         // the ground: low fine spray where the gust stands
+            float w = frac(i * 0.7549f), a = PI * 0.75f + TAU * w, life = frac(t * 0.19f + rnd(i, 312)), g = gust(a, t, i & 3), q = r * (1.10f + 1.30f * rnd(i, 313)), h = (0.07f + 0.13f * g) * (0.6f + 0.7f * rnd(i, 314)) * sin(PI * Math.min(1, life * 1.1f + 0.1f)); splash(m, q * cos(a), 0, q * sin(a), 0.20f + 0.22f * g, h, (i & 1) == 0, alpha(i % 3 == 0 ? STEEL : FOG, on * smooth((drawn - w) * 12) * (0.15f + 0.85f * g) * (1 - smooth((life - 0.6f) / 0.4f))));
+        }
+        for (int i = 0, c = m.some(90, 34); i < c; i++) { float w = frac(i * 0.5698f), a = PI * 0.75f + TAU * w, life = frac(t * 0.17f + rnd(i, 315)), q = r * (1.05f + 1.5f * rnd(i, 316)) + 0.2f * life, h = (0.12f + 0.22f * rnd(i, 317)) * 4 * life * (1 - life), e = on * smooth((drawn - w) * 12) * (1 - life) * (0.2f + 0.8f * gust(a, t, i & 3)); m.streak(SOFT, false, q * cos(a), 0.03f + h, q * sin(a), -0.05f * cos(a), -0.09f * (1 - 2 * life), -0.05f * sin(a), 0.013f, alpha(WHITE, e), alpha(FOG, 0)); }
+        if (!first) for (int i = 0, c = m.some(76, 34); i < c; i++) {             // the strip of cloud: a torn collar, thick and thin
+            float w = rnd(i, 305), a = PI * 0.75f + TAU * w, thick = 0.55f + 0.45f * sin(a * 2 + 1) * sin(a * 3), out = r * (1.15f + 0.62f * (rnd(i, 306) - 0.4f) * (0.6f + thick)), s = r * (0.13f + 0.32f * rnd(i, 307) * rnd(i, 308) + 0.12f * thick) * smooth((drawn - w) * 12) * (1 + 0.5f * end), b = a + 0.012f * t - 0.5f * lag, h = rnd(i, 309); drag(-sin(b), cos(b)); head(m, out * cos(b), mix(high, 0.9f * r, end * end) + (0.38f * thick * h - 0.05f) * r, out * sin(b), s, 0.10f + 0.38f * h + 0.08f * (cos(b) * 0.6f - sin(b) * 0.8f), 1 - smooth(end * 1.7f - 0.6f * rnd(i, 310)), i + 1000, t);
+        }
+    }
+    private static float near2(MagicMesh m, float x, float y, float z) { return clamp((len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z) - 0.7f) * 1.2f); }
+    /** Rain on your side of him is thinner, so that you see who stands in it. */
+    private static float see(MagicMesh m, float x, float z) { float ex = m.eye(0), ez = m.eye(2), side = (x * ex + z * ez) / Math.max(0.1f, len(ex, 0, ez) * len(x, 0, z)); return 1 - 0.55f * smooth((side - 0.35f) / 0.5f); }
+
+'''+h[j:]
+# ---- Gust Jab
+i=h.index("    private static void jab(MagicMesh m"); i0=h.rindex("    // ---",0,i); j=h.index("    // ------------------------------------------------------------------ Static Snap")
+h=h[:i0]+'''    // ------------------------------------------------------------------ Gust Jab
+    private static final float[] BODY = {0, .28f, .72f, .28f, .74f, .52f, 1.42f, .52f, 1.42f, .26f, 1.88f, .26f, 1.88f, -.26f, 1.42f, -.26f, 1.42f, -.52f, .74f, -.52f, .72f, -.28f, 0, -.28f}, STRUCK = {4.6f, 0.5f, 4, -1.3f};
+    /** A place on the fist of air: g round it, j from the middle of its face (0) over the knuckles (3) to the wrist (8). Left in hx (0 = its face), hy, hz. */
+    private static void fist(float g, int j) {
+        float c = cos(g), s = sin(g), z = 0.60f * Math.signum(c) * (float) Math.sqrt(Math.abs(c)), y = 0.47f * Math.signum(s) * (float) Math.sqrt(Math.abs(s)), q = j == 0 ? 0.04f : j == 1 ? 0.50f : j == 2 ? 0.86f : j == 3 ? 1 : j == 4 ? 1.02f : j == 5 ? 0.94f : j == 6 ? 0.66f : j == 7 ? 0.56f : 0.62f; hz = z * q; hy = y * q;
+        float bump = Math.abs(sin((hz / 0.60f + 1) * 2 * PI)); hx = (j == 0 ? 0.04f : j == 1 ? 0.04f : j == 2 ? 0 : j == 3 ? -0.10f : j == 4 ? -0.36f : j == 5 ? -0.66f : j == 6 ? -0.95f : j == 7 ? -1.45f : -2.3f) + (j < 4 ? 0.15f * bump * (0.55f + 0.45f * s) : 0); if (j == 3 || j == 4) hy += 0.07f * bump * Math.max(0, s);
+    }
+    /** A jab that hits with the air alone: the air is dented in the shape of a fist, only spray and bent streaks show it. The outline of whoever it hits is shoved out of its place, and the water is torn off them sideways. */
+    private static void jab(MagicMesh m, float t, float dur, float len) {
+        float u = t - 1.2f; if (u < 0) { for (int i = 0; i < 24; i++) { float a = i * 2.39996f, q = 0.9f * (1 - t / 1.2f) * rnd(i, 440); m.streak(SOFT, false, 0.8f, q * cos(a), q * sin(a), -0.2f, 0.4f * q * cos(a), 0.4f * q * sin(a), 0.016f, alpha(FOG, first ? 0.3f : 0.8f), alpha(FOG, 0)); } return; }
+        float run = ease(u / 3.2f), front = mix(1.2f, len, run), hit = u - 1.7f, gone = smooth((u - 3.4f) / 3.6f), on = 1 - gone, big = (0.62f + 0.50f * smooth(u / 2.6f)) * (1 + 0.40f * gone), roll = 0.55f - 0.55f * smooth(u / 2.4f), cr = cos(roll), sr = sin(roll), mid = -0.05f; int n = 28;
+        for (int pass = 0; pass < 2; pass++) {                                    // the fist: a breath of slate, and a net of spray lying on it
+            for (int j = 0; j <= 8; j++) for (int i = 0; i <= n; i++) {
+                float g = i % n * TAU / n; fist(g, j); float crease = 1 - Math.abs(sin((hz / 0.60f + 1) * 2 * PI)), y = (hy * cr - hz * sr) * big, z = (hy * sr + hz * cr) * big, x = front + hx * big, lit = clamp(0.35f + 0.55f * sin(g) - 0.15f * cos(g)), e = on * (first ? 0.75f * smooth((x - 1.6f) / 1.6f) : 1) * (j == 8 ? 0 : j == 7 ? 0.45f : 1), v = j / 8f; if (j < 4) lit -= 0.35f * crease * crease;
+                m.node(x, Math.max(DOWN + 0.05f, mid + y), z, pass == 0 ? 0.5f : 0.77f + 0.21f * Math.abs(2 * frac(i * 2f / n) - 1), pass == 0 ? 0.5f : 0.77f + 0.21f * Math.abs(2 * frac(v * 1.3f - 0.06f * t) - 1), pass == 0 ? alpha(blend(0xFF2B4058, 0xFF9DB5CB, clamp(lit)), (0.50f - 0.20f * v) * e) : alpha(blend(0xFF6D8AA6, WHITE, clamp(lit + 0.15f)), (0.98f - 0.18f * v) * e));
+            }
+            m.net(pass == 0 ? SOFT : SHEET, false, n + 1);
+        }
+        for (int k = 0; k < 4; k++) for (int p = 0; p < 2; p++) {                 // the four knuckles: a bright bow over each, dark under it
+            for (int i = 0; i < 7; i++) { float f = i / 6f, z0 = -0.44f + 0.293f * k, y0 = 0.50f - 0.95f * f, bow = 0.16f * sin(PI * Math.min(1, f * 1.15f + 0.1f)), y = (y0 * cr - (z0 + (p == 0 ? 0.13f : 0)) * sr) * big, z = (y0 * sr + (z0 + (p == 0 ? 0.13f : 0)) * cr) * big, x = front + (0.05f + (p == 0 ? 0 : bow)) * big; m.point(x, mid + y, z, (p == 0 ? 0.030f : 0.040f) * big * sin(PI * (0.12f + 0.8f * f)), alpha(p == 0 ? 0xFF22344A : i < 3 ? WHITE : FOG, on * (first ? 0.7f * smooth((x - 1.6f) / 1.6f) : 0.95f))); } m.ribbon(SOFT, false, 0.02f, 0.5f);
+        }
+        for (int i = 0, c = m.some(38, 18); i < c; i++) {                         // the air has to go round it: streaks that come from the front, bend over the shoulder of the fist and are drawn out behind
+            float a = i * 2.39996f, far = 0.10f + 0.55f * rnd(i, 441), stop = 0.55f + 0.45f * rnd(i, 442), slide = 0.10f * frac(t * 0.4f + rnd(i, 443)); int tint = i % 4 == 0 ? NIGHT : i % 4 == 1 ? STEEL : i % 4 == 2 ? RAIN : WHITE;
+            for (int j = 0; j < 9; j++) { float f = j / 8f * stop + slide, q = (0.12f + (0.62f + far) * smooth(f * 3.2f) - 0.25f * f * f) * big, x = front + (0.62f - 3.6f * (float) Math.pow(f, 1.25f)) * big, b = a + 0.5f * f, y = Math.max(DOWN + 0.05f, mid + 0.86f * q * sin(b)), z = 1.12f * q * cos(b); m.point(x, y, z, (0.014f + 0.030f * rnd(i, 444)) * sin(PI * (0.10f + 0.86f * j / 8f)), alpha(tint, x < 0.8f ? 0 : on * (1 - 0.5f * f) * (first ? smooth((x - 1.5f) / 1.5f) : 1))); } m.ribbon(SOFT, false, 0.02f, 0.5f);
+        }
+        for (int i = 0, c = m.some(110, 40); i < c; i++) {                        // spray that flies with it and off its edges
+            float a = i * 2.39996f, back = 2.4f * rnd(i, 445) * rnd(i, 446), q = (0.45f + 0.45f * rnd(i, 447) + 0.5f * gone) * big, x = front - back * big, y = mid + 0.85f * q * sin(a) - 0.012f * u * u, z = 1.15f * q * cos(a), l = 0.25f + 0.5f * rnd(i, 448); if (x > 0.8f && y > DOWN) m.streak(SOFT, false, x, y, z, -l, 0.10f * l * sin(a), 0.10f * l * cos(a), 0.010f + 0.020f * rnd(i, 449), alpha(i % 4 == 0 ? STEEL : WHITE, on * (first ? 0.8f * smooth((x - 1.5f) / 1.5f) : 1)), alpha(FOG, 0));
+        }
+        if (hit > 0) for (int k = 0, c = m.places < 0 ? 2 : Math.min(3, m.places); k < c; k++) { float x = m.places < 0 ? STRUCK[k * 2] : m.place[k * 3], z = m.places < 0 ? STRUCK[k * 2 + 1] : m.place[k * 3 + 2]; if (x > 0.5f && x < len + 1.5f) shoved(m, hit, x, z, k); }
+        if (first && u < 6) {                                                     // his own fist, and the ring of spray that jumps off it
+            float q0 = 0.13f + 0.30f * ease((u - 0.6f) / 4), e0 = smooth((u - 0.5f) / 0.6f) * (1 - smooth((u - 2.5f) / 3)); for (int i = 0; i < 46; i++) { float a = i * 2.39996f, q = q0 * (0.90f + 0.35f * rnd(i, 455)), l = 0.05f + 0.10f * rnd(i, 456); m.streak(SOFT, false, 1.0f, -0.02f + q * sin(a), -0.27f + q * cos(a), -0.10f, l * sin(a + 0.5f), l * cos(a + 0.5f), 0.0035f + 0.006f * rnd(i, 457), alpha(i % 4 == 0 ? STEEL : WHITE, e0), alpha(FOG, 0)); }
+            for (int i = 0; i <= 20; i++) { float a = i * TAU / 20; m.point(1.0f, -0.02f + q0 * (1 + 0.06f * sin(a * 5 + t)) * sin(a), -0.27f + q0 * cos(a), 0.007f + 0.006f * sin(a * 3 + t), alpha(RAIN, 0.8f * e0)); } m.ribbon(SOFT, false, 0.02f, 0.5f);
+        }
+        for (int i = 0, c = m.some(120, 40); i < c; i++) { float a = (rnd(i, 450) - 0.5f) * 1.2f, f = 0.8f + (len - 0.6f) * rnd(i, 451), lies = smooth((front - f) * 2) * (1 - smooth((t - dur * 0.62f) / (dur * 0.34f))), l = 0.6f * lies; if (lies > 0.03f) m.streak(SOFT, false, f * cos(a), DOWN + 0.03f, f * sin(a), l * cos(a), 0.02f, l * sin(a), 0.05f, alpha(i % 3 == 0 ? 0xFFC6DA8E : i % 3 == 1 ? 0xFF1F3413 : 0xFF8FB35A, 0.9f * lies), alpha(0xFF8FB35A, 0)); }
+    }
+    /** Whoever stands at x, z: their outline jumps back out of them, twice, and the water flies off to both sides. */
+    private static void shoved(MagicMesh m, float u, float x, float z, int k) {
+        float v = u / 8.5f; if (v >= 1) return; int n = BODY.length / 2;
+        for (int e = 0; e < 3; e++) { float go = (0.22f + 0.36f * e) * ease(u / 2.5f) * (1 - 0.8f * smooth((u - 4) / 4)), on = (1 - smooth((v - 0.35f - 0.1f * (2 - e)) / 0.4f)) * (1 - 0.28f * e); for (int i = 0; i <= n; i++) { int b = i % n * 2; m.point(x + 0.27f + go, DOWN + BODY[b] + 0.02f, z + BODY[b + 1] * (1 + 0.10f * e), 0.030f - 0.006f * e, alpha(e == 0 ? WHITE : e == 1 ? FOG : STEEL, on)); } m.ribbon(SOFT, false, 0.02f, 0.5f); }
+        for (int s0 = -1; s0 <= 1; s0 += 2) {
+            for (int i = 0; i < 3; i++) { float o = 0.35f + (0.25f + 0.10f * i) * u, y = DOWN + 0.55f + 0.45f * i - 0.012f * u * u, w = 0.45f + 0.09f * u; cell(m, 2, 3, 1, 1, x - 0.25f + 0.05f * u, y, z + s0 * o, 0, 0.30f + 0.05f * u, 0, 0.10f * w, 0.12f * w * (i - 1), s0 * w, (i & 1) == 0, there(i == 1 ? RAIN : FOG, 0.95f * (1 - smooth(v * 1.5f))), there(STEEL, 0.75f * (1 - smooth(v * 1.5f)))); }
+            for (int i = 0; i < 34; i++) { float a = rnd(i + 40 * k, 452), f = (0.20f + 0.36f * rnd(i, 453)) * u, y = DOWN + 0.35f + 1.35f * a + 0.10f * u * (a - 0.3f) - 0.016f * u * u; if (y > DOWN) m.streak(SOFT, false, x - 0.2f + 0.25f * f, y, z + s0 * (0.25f + f), -0.10f, 0.03f * u, -s0 * (0.35f + 0.35f * rnd(i, 454)), 0.014f + 0.028f * rnd(i, 458), alpha(i % 4 == 0 ? STEEL : WHITE, 1 - v), alpha(FOG, 0)); }
+        }
+    }
+
+'''+h[j:]
+rep("{2.2f, -.08f, .24f, 0, 34, 12, 60, -30, 0, 2, 26, -30}, {4.4f, -.05f, .14f, 0, 10, 7, 40, -10, 4, -6, 20, -22}","{2.2f, -.08f, .24f, 0, 34, 12, 60, -30, 18, 13, 26, -30}, {4.6f, -.06f, .18f, 0, 22, 9, 46, -16, 17, 10, 22, -25}")
+open(p,'w').write(h)
+# ---- the rain picture
+q='paint/cloud_sheet.py'; s=open(q).read()
+s=s.replace("Image.fromarray(np.clip","""# a gust of rain: thin short strokes in uneven clumps over a breath of haze, soft on every side
+H=N*S; Y,X=np.mgrid[0:H,0:H].astype(float)/H; f=.6*fbm(H,H,74,5,301,2)+.4*fbm(H,H,38,4,302,2); clump=st(.34,.66,.6*fbm(H,H,4,2.4,303,3)+.4*fbm(H,H,9,3,304,2)); soft=st(0,.22,X)*st(1,.78,X)*st(0,.20,Y)*st(1,.74,Y+.18*(fbm(H,H,10,2,305,2)-.5))
+g=clump*soft*(.11+.17*st(.50,.60,f)+.34*st(.60,.72,f)); sheet[3*N:,:N,3]=255*g.reshape(N,S,N,S).mean((1,3))
+Image.fromarray(np.clip""",1); open(q,'w').write(s)

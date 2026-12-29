@@ -5,6 +5,7 @@
     python make_buildings.py draw <1.21.1 client jar> out  # the pictures (needs numpy, scipy, Pillow; a few minutes per picture on 6 cores)
     python make_buildings.py nbt out                       # structure pieces, 48 blocks at most (run next to tools/labyrinth/nbt.py and template.py)
     python make_buildings.py game out.bin                  # 7.26.0: the tower as the mod reads it (src/main/resources/data/anime_multiverse/wizard_tower/tower.bin, class wizard.tower.TowerPlan)
+    python make_buildings.py game out.bin coliseum        # the exam coliseum in the same form (coliseum.bin, class exam.ExamPlace)
 
 The tower is what the game builds (7.26.0); the coliseum is still a first plan: full blocks and slabs only.
 Axes: x east, z south, y up; y = 0 is the ground outside. The jar is only read for its textures and never copied into the pack."""
@@ -390,7 +391,7 @@ def stats():
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "stats": stats()
-    elif cmd == "game": game(tower(), sys.argv[2])
+    elif cmd == "game": game(coliseum() if sys.argv[3:] == ["coliseum"] else tower(), sys.argv[2])
     elif cmd == "nbt":
         from template import Template
         back = {v[0]: v[5] for v in T.values()}

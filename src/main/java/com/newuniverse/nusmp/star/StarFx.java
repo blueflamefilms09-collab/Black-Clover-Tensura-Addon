@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.star;
 
+import com.newuniverse.nusmp.vfx.SpellArts;
 import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
@@ -35,6 +36,17 @@ public final class StarFx {
     /** Sends one effect outside a cast budget (a pane hit): still through the per-tick server budget. */
     public static void send(ServerLevel level, VfxShape shape, Vec3 from, Vec3 to, int flag, int ticks, float power) {
         VfxSpawn.send(level, new VfxPayload(shape.ordinal(), from, to, COLOR, Math.max(4, Math.min(ticks, 120)), Math.max(0.2f, Math.min(power, 4f)), -1, flag));
+    }
+
+    /** The page's own drawing of a pane, at the pane's place and turn; its height rides in the blue of the colour, in 1/32 blocks. One packet, none while the page has no such drawing. */
+    public static void pane(ServerLevel level, String page, StarMath.Pane geom, int ticks) {
+        VfxSpawn.moment(level, SpellArts.of("book_star", page, StarRules.entityYawDeg(geom.normalYaw())), new java.util.BitSet(), 0, ticks, StarGame.v(geom.center()), null, (float) geom.width() / 2,
+                0xFFFFF000 | Math.min(255, (int) Math.round(geom.height() * 32)));
+    }
+
+    /** That pane is gone before its time: its drawing ends with it. */
+    static void paneGone(ServerLevel level, StarMath.Pane geom) {
+        for (String page : new String[]{StarRules.SCUTUM, StarRules.QUINTILE_SCUTUM}) VfxSpawn.stop(level, SpellArts.of("book_star", page, 0), StarGame.v(geom.center()), null, COLOR);
     }
 
     /** Sends one effect of a cast; false when the cast's ten packets are spent. */

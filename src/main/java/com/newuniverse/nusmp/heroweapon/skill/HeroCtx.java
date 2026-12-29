@@ -100,7 +100,7 @@ public final class HeroCtx {
     }
 
     /** The point under the crosshair within {@code range} (a block hit, or the far end). */
-    public Vec3 aim(double range) { return GrimoireBook.aim(player, range); }
+    public Vec3 aim(double range) { return GrimoireBook.spot(player, range); }
 
     // ------------------------------------------------------------------ effects on others
     /**

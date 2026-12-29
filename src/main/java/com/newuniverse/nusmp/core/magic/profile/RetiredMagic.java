@@ -69,6 +69,7 @@ public final class RetiredMagic {
             if (old.isEmpty()) old = skills.getSkill(com.newuniverse.nusmp.skill.NUSkills.grimoireSkill(was).getRegistryName());
             if (old.isEmpty()) continue;
             var from = old.get();
+            com.newuniverse.nusmp.anim.WeaponStore.giveBack(p, from);                          // before its data is copied, or the weapons would exist twice
             List<MagicType> next = new ArrayList<>(List.of(MagicType.byName(was0)));
             next.addAll(com.newuniverse.nusmp.wizard.MagicFlavors.pool());                 // only when a server's unique-skill rule refuses the first one
             for (MagicType m : next) if (takeOver(skills, from, m)) { now = m; break; }

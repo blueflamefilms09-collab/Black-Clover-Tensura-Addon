@@ -170,18 +170,15 @@ public final class CanonSpells {
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0));
         if (uses == 2) p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 1200, 0));
         SpellRuntime.zone(p.serverLevel(), 600, 10, age -> cutSpells(p, p.getBoundingBox().inflate(2.5)));   // magic near you erodes
-        com.newuniverse.nusmp.blackclover.ModeArmor.start(p, com.newuniverse.nusmp.blackclover.ModeArmor.Mode.DEMON, 600);              // 0.38: Asta's Anti-Magic Demon Mode armour
+        com.newuniverse.nusmp.blackclover.ModeArmor.start(p, AstaUnion.look(p, i), 600);              // 0.38: Asta's Anti-Magic Demon Mode armour
         b.vfx(p, VfxShape.ANTI_MAGIC_SLASH, p.position().add(0, 1, 0), p.position().add(0, 2, 0), 30, 2f);
         return true;
     }
 
     /** Bull Thrust - both swords pointed ahead, hurled forward: every spell in front is dispelled on contact. */
     public static boolean bullThrust(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0, 1).normalize(), dest = null;
-        for (double d = 14; d >= 1; d -= 0.5) {
-            Vec3 c = from.add(dir.scale(d));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0, 1).normalize();
+        Vec3 dest = SpellFixes.dashEnd(p, dir, 14, 1);
         if (dest == null) { GrimoireBook.fail(p, "No room to charge."); return false; }
         cutSpells(p, new AABB(from, dest).inflate(2));
         for (LivingEntity t : GrimoireBook.along(p, from.add(0, 1, 0), dest.add(0, 1, 0), 1.5)) {

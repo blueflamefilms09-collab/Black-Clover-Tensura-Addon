@@ -35,6 +35,8 @@ public class CottonSheepEntity extends PathfinderMob {
     public static final int IDLE = 0, LEAP = 1, HUG = 2, COOKING = 3;
     private static final EntityDataAccessor<Integer> ROLE = SynchedEntityData.defineId(CottonSheepEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ANIM = SynchedEntityData.defineId(CottonSheepEntity.class, EntityDataSerializers.INT);
+    /** The row of spell_arts.txt whose drawing takes its place on clients that show it, -1 = none. */
+    private static final EntityDataAccessor<Integer> ART = SynchedEntityData.defineId(CottonSheepEntity.class, EntityDataSerializers.INT);
 
     private int life, maxLife = 100, flightAt = 8, flightLen = 14;
     private Vec3 from = Vec3.ZERO, to = Vec3.ZERO;
@@ -57,15 +59,20 @@ public class CottonSheepEntity extends PathfinderMob {
         super.defineSynchedData(b);
         b.define(ROLE, STRIKER);
         b.define(ANIM, IDLE);
+        b.define(ART, -1);
     }
 
     public int role() { return entityData == null ? STRIKER : entityData.get(ROLE); }
     public int anim() { return entityData == null ? IDLE : entityData.get(ANIM); }
 
+    /** Client: is it not shown, because the spell's own drawing takes its place? */
+    public boolean hidden() { return com.newuniverse.nusmp.vfx.SpellArts.hidesProp(entityData.get(ART)); }
+
     private static CottonSheepEntity make(ServerLevel sl, int role, Vec3 at, float yaw) {
         CottonSheepEntity s = NUEntities.COTTON_SHEEP.get().create(sl);
         if (s == null) return null;
         s.entityData.set(ROLE, role);
+        s.entityData.set(ART, com.newuniverse.nusmp.vfx.SpellArts.propRow());
         s.moveTo(at.x, at.y, at.z, yaw, 0);
         s.facing = yaw;
         return s;
@@ -77,7 +84,7 @@ public class CottonSheepEntity extends PathfinderMob {
     public static CottonSheepEntity strike(ServerLevel sl, Vec3 from, Vec3 to, Runnable onArrive) {
         CottonSheepEntity s = make(sl, STRIKER, from, yawTo(from, to));
         if (s == null) return null;
-        s.from = from; s.to = to; s.arrive = onArrive; s.maxLife = 60;
+        s.from = from; s.to = to; s.arrive = com.newuniverse.nusmp.vfx.SpellArts.kept(onArrive); s.maxLife = 60;
         sl.addFreshEntity(s);
         return s;
     }
@@ -86,7 +93,17 @@ public class CottonSheepEntity extends PathfinderMob {
     public static CottonSheepEntity bind(ServerLevel sl, Vec3 from, Vec3 to, int hold, Runnable onArrive) {
         CottonSheepEntity s = make(sl, BINDER, from, yawTo(from, to));
         if (s == null) return null;
-        s.from = from; s.to = to; s.arrive = onArrive; s.maxLife = 8 + 14 + hold;
+        s.from = from; s.to = to; s.arrive = com.newuniverse.nusmp.vfx.SpellArts.kept(onArrive); s.maxLife = 8 + 14 + hold;
+        sl.addFreshEntity(s);
+        return s;
+    }
+
+    /** Sheep Cook that serves: a cook leaps to a friend with a plate and runs 'onArrive' there. It stays a sheep also where the kitchen is a drawing: the drawing shows nobody walking. */
+    public static CottonSheepEntity serve(ServerLevel sl, Vec3 from, Vec3 to, Runnable onArrive) {
+        CottonSheepEntity s = make(sl, COOK, from, yawTo(from, to));
+        if (s == null) return null;
+        s.entityData.set(ART, -1);
+        s.from = from; s.to = to; s.arrive = com.newuniverse.nusmp.vfx.SpellArts.kept(onArrive); s.maxLife = 50;
         sl.addFreshEntity(s);
         return s;
     }
@@ -109,11 +126,11 @@ public class CottonSheepEntity extends PathfinderMob {
     public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel sl)) {
-            if (tickCount % 4 == 0 && anim() == COOKING) Fx.add(level(), FxThemes.MAGIC_COTTON, FxOld.CAMPFIRE_COSY_SMOKE, getX(), getY() + 2.2, getZ(), 0, 0.04, 0);
+            if (tickCount % 4 == 0 && anim() == COOKING && !hidden()) Fx.add(level(), FxThemes.MAGIC_COTTON, FxOld.CAMPFIRE_COSY_SMOKE, getX(), getY() + 2.2, getZ(), 0, 0.04, 0);
             return;
         }
         life++;
-        if (role() != COOK) fly(sl);
+        if (role() != COOK || arrive != null) fly(sl);
         else { setYRot(facing); yBodyRot = facing; yHeadRot = facing; }
         if (life >= maxLife) {
             Fx.spray(sl, FxThemes.MAGIC_COTTON, FxOld.CLOUD, getX(), getY() + 1, getZ(), 14, 0.5, 0.7, 0.5, 0.04);
@@ -144,7 +161,7 @@ public class CottonSheepEntity extends PathfinderMob {
         entityData.set(ANIM, LEAP);
         if (t >= 1) {
             arrived = true;
-            if (role() == STRIKER) life = Math.max(life, maxLife - 10);                                     // lands, then pops
+            if (role() != BINDER) life = Math.max(life, maxLife - 10);                                     // lands, then pops
             else entityData.set(ANIM, HUG);
             sl.playSound(null, blockPosition(), SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 1.5f, 0.8f);
             Fx.spray(sl, FxThemes.MAGIC_COTTON, FxOld.CLOUD, to.x, to.y + 0.6, to.z, 12, 0.5, 0.4, 0.5, 0.05);

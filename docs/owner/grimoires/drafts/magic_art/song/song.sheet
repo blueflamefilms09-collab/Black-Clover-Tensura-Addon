@@ -1,0 +1,23 @@
+# page part dur size len [tint]
+attribute_bolt cast 22 1 36
+attribute_bolt burst 20 1 8
+attribute_cut cast 30 1.4 18
+attribute_cut cast 30 0.5 1.62
+attribute_field zone 100 5 12
+attribute_domain zone 36 7 0
+attribute_guard zone 180 1.2 0
+song_choir zone 40 3.5 0
+song_metronome zone 200 6 13
+song_harmony zone 34 12 0
+song_harmony burst 60 0.9 6
+song_finale burst 50 4 10
+song_finale zone 45 14 0
+heal_lullaby burst 70 1.4 0
+heal_lullaby zone 60 8 0
+mother_lullaby zone 80 1.6 9
+mother_lullaby burst 40 1.2 0
+song_forte_bubbles cast 24 0.9 38
+song_forte_bubbles burst 24 1.25 9
+song_silver_spiral cast 30 1.2 14
+song_forte_bubbles cast 12 0.5 1.62
+song_silver_spiral cast 12 0.5 1.62

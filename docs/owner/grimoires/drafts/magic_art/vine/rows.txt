@@ -1,0 +1,15 @@
+attribute_bolt VINE_FX1=cast VINE_FX3=burst*2.5 VINE_FX2=hide
+attribute_cut VINE_FX1=cast:22 VINE_FX3=front:20 VINE_FX2=hide
+attribute_field VINE_FX1=cast VINE_FX2=zone
+attribute_domain VINE_FX2=zone VINE_FX3=zone:52
+attribute_guard VINE_FX3=burst:200 VINE_FX2=hide
+vine_serpent VINE_FX3=front:36 VINE_FX2=hide
+vine_wall VINE_FX3=front:34 VINE_FX2=hide
+vine_swing VINE_FX1=cast:24 VINE_FX3=zone*3.2 VINE_FX2=hide
+strangling_bloom VINE_FX1=cast VINE_FX2=zone
+lash_barrage VINE_FX2=zone
+hooking_vine VINE_FX1=cast:24 VINE_FX2=hide
+thrashing_vines VINE_FX3=cast:24 VINE_FX2=hide
+vine_whirl VINE_FX2=zone*3
+sapping_vine VINE_FX1=cast VINE_FX3=frontburst:26*1.5 VINE_FX2=hide
+creeping_overgrowth MAGIC_CIRCLE=zone*1.6:100 VINE_FX2=hide

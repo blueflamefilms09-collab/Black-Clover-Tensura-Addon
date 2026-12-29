@@ -1,0 +1,20 @@
+# Needs code / to check in the game
+- mist_prison: the server's grip effect stands at the foe's feet for the held time (60 ticks, shorter on bosses). The drawing takes any length; the grip is always shut at tick 10. The foe should not be hidden: the drawing leaves its middle free.
+- mist_doubles: the page sends MIRROR_PANE for 30 ticks; the drawing wants 60 ticks at the caster's feet (the time the caster is unseen). The doubles are only a drawing, mobs cannot hit them.
+- sea_of_fog: the field follows the caster, so the trees move along with them. Better: leave the drawing where it was cast, or accept it. The radius is the server's (8 at rest, grows with the player).
+- HqMist.hand: the hand in first person, only used to keep the doubles out of the caster's view.
+- rows.txt is written after the brief's form, not tried out.
+- mist_prison: the great hand now stands upright behind the foe (seen from the caster) and is 2.5 times the grip radius; loose=1 in its beat means its fingers come apart. The grip is still shut at tick 10.
+- concealing_fog: the field follows the caster; the shadows stand on its ring, so they move along. Needs the length of the field (100 ticks) as the drawing's length.
+- mist_bullets, dew_needles: drawn at 1.8 blocks a tick, the hit is at len / 1.8 ticks as on the server; the drawing makes its own burst at the end, so the old explosion shape is hidden. They fly straight; the homing curve is not drawn.
+- mist_ambush, mist_step: the cast is sent from 1 above the feet (ground at -1). The claws stand 2 blocks before the end of the dash, where the foe is when the dash ends behind it. If there is no foe, they still show.
+- ultimate_mist: the wind-up is sent again every 40 ticks (SOUL_VORTEX); the drawing wants ONE run of 140 ticks. The giant stands towards +x of the zone: rows.txt uses front and frontburst for that, both must be turned the same way or the giant jumps at the release (fix the direction at the cast). The burst of power 10 is the slam (60 ticks), the two of power 6 are the later swells (40 ticks).
+- tex/magic_own_draft.png is now 2048x256: left half as before, right half a painted hand, a standing figure, a feather of rime, the end of a fog roll, a wound-up shell.
+- ultimate_mist: the giant now stands 1.32 times the radius away, beyond the edge of the field, so that its hood fits into the view. Check that the drawing is not cut off at that distance.
+- mist_step: the fog figure stands where the dash began for about 3.5 ticks; it has the caster's outline, not their skin. In the film the caster vanishes at the start only by the dash itself.
+- morning_mist, mist_cloak: need the direction the caster looks in (front). The torn rim of the hood stays where it was cast: if the caster turns while it closes, they look out of its side.
+- mist_cloak: drawn for 44 ticks at radius 1.6. The caster should fade from the feet up between ticks 8 and 22 (the film shows it so). The server makes them invisible at once (60 ticks): without a fade in the game only the cloak is seen, standing empty.
+- morning_mist: filmed with radius 6.
+- chilling_haze: the drawing wants 28 ticks. The breath at the foes' mouths is its own small effect (burst, 25 ticks, one for each foe hit, +x = where the foe looks): the server sends nothing there today, it has to be added.
+- steam_ball: a Tensura projectile that sends no shape. The row draws it along the crosshair at 1.4 blocks a tick; if the real ball curves or hits earlier, the two part. The original ball would have to be hidden in the game.
+- mist_bullets, dew_needles: the whole volley is now ONE drawing (shared gathering, shells of different size and winding). The server sends one shape for each projectile: these must be hidden and one sent along the crosshair (rows.txt: hide +cast). Drawn: mist_bullets leave at 0, 1.5, 3, 4.5 ticks and all strike the point on the crosshair; the real ones leave together in a narrow fan and home on several foes, so drawing and hit can part by up to 4 ticks or by some blocks. dew_needles follow the server's fan (0.12 to the side for each block).

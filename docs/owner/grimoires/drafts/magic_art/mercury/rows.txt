@@ -1,0 +1,19 @@
+silver_blade MERCURY_FX1=cast:22! MERCURY_FX3=burst*3
+mercury_shield MERCURY_FX2=zone*1.5 MERCURY_FX3=burst MERCURY_FX1=cast
+mercury_rain MERCURY_FX2=zone*1.5:70 MERCURY_DOME=hide MERCURY_FX1=cast MERCURY_FX3=burst*3
+silver_eagle MERCURY_FX3=burst +cast@28:34
+silver_bullet MERCURY_FX1=hide MERCURY_FX3=burst*5 +cast@22:18
+silver_spear MERCURY_FX1=cast:16 MERCURY_FX3=burst*3
+silver_shining_regal_spear MERCURY_FX1=cast:8 MERCURY_FX3=burst +burst*3:44
+silver_star_of_execution MERCURY_FX2=zone*1.5 MERCURY_FX3=burst MERCURY_FX1=cast
+quicksilver_pool MAGIC_CIRCLE=hide MERCURY_FX2=zone*1.5
+silver_needles MERCURY_FX1=hide MAGIC_CIRCLE_EXPLOSION=burst*3 +cast@20:14
+mercury_whip MERCURY_FX1=cast:16
+silver_skate MERCURY_FX1=cast
+silver_dome MERCURY_DOME=zone*1.83:120
+silver_shackles MERCURY_FX1=cast
+silver_wave MERCURY_FX3=cast:18
+toxic_quicksilver MERCURY_FX1=cast MERCURY_FX3=burst*2
+liquid_metal_tide MERCURY_FX1=cast:26
+mercury_vortex MERCURY_FX2=zone*2.5:30
+silver_wing_barrage MERCURY_SPEAR=cast:18! MAGIC_CIRCLE_EXPLOSION=burst*3

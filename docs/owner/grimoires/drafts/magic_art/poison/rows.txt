@@ -1,0 +1,18 @@
+venom_bolt POISON_BREATH=cast:20
+toxic_cloud POISON_CURTAIN=cast
+plague_nova POISON_BREATH=cast:36
+acid_ball +cast@20:16
+curse_workers_neighbor ALCHEMY_CIRCLE=zone*2.5:40
+verbotenes_obst POISON_BREATH=cast:20! POISON_CURTAIN=burst:30
+poison_clouds_abode POISON_CURTAIN=front POISON_BREATH=hide CURSE_FX1=hide
+venom_needle_volley POISON_PLANT_FX1=cast:16 MAGIC_CIRCLE_EXPLOSION=burst*3
+blight_spit POISON_BREATH=cast POISON_CURTAIN=burst
+badger_burrow POISON_BREATH=cast:30
+withering_touch POISON_BREATH=cast:24
+miasma_mantle POISON_CURTAIN=zone
+antidote_draught POISON_CURTAIN=front*3:40
+paralytic_sting POISON_CURTAIN=front
+poison_fog_bomb POISON_CURTAIN=front:50
+venom_rain POISON_CURTAIN=zone
+pestilence_stream POISON_BREATH=cast:30
+deluge_of_venom POISON_CURTAIN=front

@@ -1,0 +1,19 @@
+# page part dur size len
+attribute_bolt cast 10 1 24
+attribute_bolt burst 20 1.05 9
+attribute_cut cast 16 1.5 20
+attribute_field zone 100 5 0
+attribute_domain burst 26 3.47 0
+attribute_guard zone 180 1 0
+sound_speaker burst 20 0.9 0
+sound_silence zone 40 9 0
+sound_resonance burst 18 1.0 9
+sound_boom cast 12 1 9
+sound_boom burst 22 1.1 0
+tuning_fork_strike cast 24 0.9 38
+tuning_fork_strike burst 20 0.96 9
+piercing_shriek cast 14 1.5 6
+sonic_echolocation zone 40 14 0
+bass_drop burst 24 2 0
+subsonic_lance cast 18 1.2 16
+sound_barrier zone 60 4.5 0

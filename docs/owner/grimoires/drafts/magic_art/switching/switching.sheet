@@ -1,0 +1,24 @@
+# page part dur size len
+attribute_bolt cast 11 0.9 20
+attribute_bolt burst 20 1.8 9
+attribute_bolt cast 22 1.0 1.6
+attribute_cut cast 24 1.2 9
+attribute_field cast 22 1.0 1.6
+attribute_field zone 84 4.5 9
+attribute_domain zone 44 7 12
+attribute_guard zone 180 1.6 0
+switching_place_swap burst 32 1 8
+switching_place_swap burst 32 2 0
+blink_switch cast 22 1.0 7
+switching_inversion_pulse zone 30 4.5 0
+ailment_swap cast 26 1.0 9
+aggro_switch burst 40 1.1 8
+aggro_switch zone 30 3 0
+foe_swap zone 28 3.5 11
+foe_swap burst 34 1.6 9
+up_down_switch zone 40 4 9
+switching_tangle_field zone 84 5 9
+shuffling_barrage cast 20 0.6 12
+shuffling_barrage burst 18 1.4 9
+grand_reversal zone 60 7.8 0
+grand_reversal burst 36 1.6 9

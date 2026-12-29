@@ -1,0 +1,87 @@
+import re
+s=open('HqGravity.java').read()
+def cut(a,b,new):
+    global s; i=s.index(a); j=s.index(b,i); s=s[:i]+new+s[j:]
+def rep(a,b,n=1):
+    global s; assert s.count(a)>=1,a[:60]; s=s.replace(a,b)
+# points under the ground are shown through it
+rep('''    private static void flat(MagicMesh m, float x, float y, float z, int c) { m.node(x, y + base, z, 0.5f, 0.5f, c); }''','''    private static void flat(MagicMesh m, float x, float y, float z, int c) { m.node(x, y + base, z, 0.5f, 0.5f, c); }
+    /** How far a point under the ground has to be moved along the line of sight until it lies on the ground: so a pit is seen in a floor nobody has dug. */
+    private static float through(MagicMesh m, float y) { float h = Math.max(0.4f, m.eye(1) - base); return y >= 0 ? 1 : h / (h - y); }
+    /** The height it is drawn at then: what lies less deep covers what lies deeper. */
+    private static float shown(float y) { return y >= 0 ? Math.max(y, 0.10f) : 0.10f - 0.085f * Math.min(1, -y / 2); }''')
+rep('''float u, float v, int c) { m.node(x, y + base, z, (grain''','''float u, float v, int c) { float k = through(m, y); m.node(mix(m.eye(0), x, k), shown(y) + base, mix(m.eye(2), z, k), (grain''')
+rep("if (y + ny * e < 0.01f && ny < 0 || dot(","if (y + ny * e < 0.01f && ny < -0.5f || dot(")
+rep("Math.max(0.012f, y - st * X + ct * Y)","y - st * X + ct * Y")
+rep("soil(c, light * (a != 1 && q > 1 ? 1.12f : 0.92f))","soil(c, light * (a != 1 && q > 1 ? 1.12f : 0.92f) * (a != 1 ? clamp(1 + 0.55f * Math.min(0, y - st * X + ct * Y)) : 1))")
+cut("    private static float jag(","    /** Grass laid flat",'''    private static float deep = 0.7f;
+    /** How far down the piece of ground (i, k) is pressed: rough steps, nothing at the rim and at the untouched spot in the middle. */
+    private static float pressedTo(int i, int k, float s, float R, float from, float down, int seed) {
+        float r = s * (float) Math.sqrt(i * i + k * k), torn = R * (0.86f + 0.22f * rnd(i * 7 + k * 31 + 300, seed + 1)); if (r > torn || r < from) return 0;
+        float d = deep * down * (0.30f + 0.80f * rnd(i * 13 + k * 29 + 400, seed)) * clamp(0.35f + 1.9f * (1 - r / R)); return Math.max(0.06f, Math.round(d * 9) / 9f);
+    }
+    /**
+     * Ground under a weight: it is pressed down in rough square pieces, each to its own depth, so one looks at its layers; round it the earth that had nowhere to go is squeezed up and tipped.
+     * {@code from} = the untouched spot in the middle, {@code down} = how far it has gone, {@code out} = 1 the rim leans away, -1 it leans in.
+     */
+    private static void crushed(MagicMesh m, float R, float from, float down, float out, float lit, int seed) {
+        if (down < 0.03f) return; int n = R > 4 ? 5 : 3; float s = R / (n + 0.2f);
+        for (int i = -n - 1; i <= n + 1; i++) for (int k = -n - 1; k <= n + 1; k++) {
+            float d = pressedTo(i, k, s, R, from, down, seed); if (d == 0 && pressedTo(i - 1, k, s, R, from, down, seed) + pressedTo(i + 1, k, s, R, from, down, seed) + pressedTo(i, k - 1, s, R, from, down, seed) + pressedTo(i, k + 1, s, R, from, down, seed) == 0) continue;
+            float end = deep * 1.25f + 0.3f; block(m, i * s, -(d + end) / 2, k * s, s / 2, (end - d) / 2, s / 2, 0, 0, true, rnd(i + 20 * k + 500, seed) < 0.4f ? CLAY : LOAM, lit * (d == 0 ? 1 : 0.92f - 0.30f * d / (deep + 0.01f)), i * 3 + k * 5 + 60); }
+        int e = Math.round(R * 1.7f + 3); for (int i = 0; i < e; i++) { float w = rnd(i, seed + 3), a = TAU * (i + 0.8f * w) / e, r = R * (0.98f + 0.20f * rnd(i, seed + 6)), b = Math.min(0.75f, R * 0.12f) * (0.55f + 0.8f * w), high = (0.15f + 0.75f * rnd(i, seed + 4) * w) * down * Math.min(1.3f, R / 5); if (w < 0.18f) continue; block(m, cos(a) * r, high - b * 0.75f, sin(a) * r, b, b, b * (0.7f + 0.8f * rnd(i, seed + 5)), a, out * (0.12f + 0.50f * rnd(i, seed + 7)) * down, true, i % 3 == 0 ? CLAY : LOAM, 1.02f, i + seed); }
+    }
+''')
+# strokes: lead, hardly any red
+rep("w * 0.22f, WINE, seed % 3 == 0 ? HOT : ASH, 3)","w * 0.16f, IRON, seed % 4 == 0 ? HOT : ASH, 3)")
+# bent light: torn arcs
+cut("        for (int k = 0; k < 6; k++) { for (int i = 0; i <= n; i++) { float a = TAU * i / n;","    }\n\n    // ---",'''        for (int k = 0; k < 11; k++) {                                         // pieces of the picture, dragged round the middle: sky where ground is, ground where sky is
+            float a0 = TAU * (k + 0.7f * rnd(k, 41)) / 11 + 0.03f * t * (1 + rnd(k, 43)), l = 0.7f + 0.9f * rnd(k, 42), R = r * (0.50f + 0.50f * rnd(k, 44)), w = r * (0.05f + 0.11f * rnd(k, 45)) * strong; int c0 = 0;
+            for (int o = 0; o < 2; o++) { float f0 = o == 0 ? 0 : 0.55f; for (int i = 0; i <= 8; i++) { float f = i / 8f, a = a0 + l * f, q = R * (1.12f - 0.34f * f * f), h = w * sin(PI * clamp(0.02f + 0.96f * f)) * (0.7f + 0.6f * rnd(i + 9 * k, 46)), up = y + SEE[7] * sin(a) * q; int c = o == 1 ? PIT : bright(up > m.eye(1) ? bright(ground, 1.15f) : bright(sky, 1.04f), 1 - 0.35f * f); for (int e = 0; e < 2; e++) { float z0 = q + h * (o == 0 ? 2 * e - 1 : e == 0 ? -1.35f : -0.75f); flat(m, x + SEE[3] * cos(a) * z0 + SEE[6] * sin(a) * z0, Math.max(0.05f - base, y + SEE[7] * sin(a) * z0), z + SEE[5] * cos(a) * z0 + SEE[8] * sin(a) * z0, c); } } m.net(SOFT, false, 2); } }
+''')
+s=s.replace(" int n = m.some(28, 18);\n"," \n").replace("float ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, dist = (float) Math.sqrt(ex * ex + ey * ey + ez * ez); \n","\n").replace(" int c0 = 0;\n","\n").replace("{ float f0 = o == 0 ? 0 : 0.55f; for","{ for")
+i=s.index("    /** What a point of the picture shows"); j=s.index("    /** Light bent round",i); s=s[:i]+s[j:]
+# presence
+rep("crushed(m, R, 1.1f, down, 1, 1 - 0.12f * jolt, 60);","deep = 0.75f; crushed(m, R, 1.3f, down, 1, 1 - 0.10f * jolt, 60);")
+rep("shade(m, R, t, ease((t + 0.5f) / 9) * left);","shade(m, R, t, t < 11.5f ? ease((t + 0.5f) / 8) : 1 - smooth((t - 11.5f) / 2.5f)); lid(m, R * 0.80f, t, hitNo, beat, left);")
+i=s.index("        for (int k = 0; k < 9; k++) {                                          // the weight itself"); j=s.index("    }\n\n    // ---",i); s=s[:i]+s[j:]
+rep("    /** Presence of the Demon King:",'''    /** The weight itself: a black, torn mass that hangs over the field with its points down, and with every blow it drops a piece lower. */
+    private static void lid(MagicMesh m, float R, float t, float hitNo, float beat, float left) {
+        float come = ease((t - 1) / 10), drop = t < 12 ? 0 : 0.55f * (hitNo - 1 + ease(beat / 1.5f)) + 0.5f * (1 - clamp(beat / 6)) * clamp(beat), y = mix(13, 6.9f, come) - drop + 9 * (1 - left) * (1 - left); int n = 4; float s = R / (n + 0.1f);
+        for (int i = -n; i <= n; i++) for (int k = -n; k <= n; k++) { float q = (float) Math.sqrt(i * i + k * k) / n, w = rnd(i * 11 + k * 23 + 200, 87); if (q > 0.72f + 0.42f * rnd(i * 5 + k * 17 + 200, 88)) continue; float part = come * left; if (part < 0.06f || w > part * 1.7f) continue;
+            float hang = 0.25f + 2.3f * w * w * (1 - 0.6f * q), top = 1.5f * (1 - q * q) + 0.35f + 0.5f * rnd(i * 3 + k * 19 + 200, 89), h = (top + hang) / 2 * part, X = i * s, Z = k * s, Y = y + (top - hang) / 2 + 0.7f * q * q; int c = w > 0.6f ? 0xFF2B242A : w > 0.3f ? 0xFF1D181C : 0xFF3B333A;
+            block(m, X, Y, Z, s * 0.5f, h, s * 0.5f, 0, 0, false, c, 1.1f, i * 3 + k * 5 + 50); if (w > 0.55f) { float b = Y - h - 0.01f, u = s * 0.5f; pull(m, X - u, b, Z - u, X - u, b, Z + u, 0.045f, WINE, HOT, 1); pull(m, X - u, b, Z - u, X + u, b, Z - u, 0.045f, WINE, HOT, 1); block(m, X, b - 0.45f * w, Z, s * 0.27f, 0.5f * w * part, s * 0.27f, 0, 0, false, 0xFF141013, 1, i + k + 40); } }
+    }
+    /** Presence of the Demon King:''')
+# sword
+rep("ax = k < 0.02f ? 1 : -dz / k, az = k < 0.02f ? 0 : dx / k","ax = k < 0.02f ? 0 : -dz / k, az = k < 0.02f ? 1 : dx / k")
+rep("1.2f * (1 - turn) + PI / 2 * turn, s, big","PI / 2 * turn, s, big")
+rep("PI / 2 + 0.35f * t, 1, big, 0.7f","PI / 2, 1, big, 0.7f")
+rep("{0.045f, 0.040f, 0.045f, 0.27f, 0.150f, 0.185f, 0.165f, 0.190f, 0.165f, 0.150f, 0.105f, 0.004f}","{0.060f, 0.035f, 0.040f, 0.300f, 0.300f, 0.165f, 0.215f, 0.185f, 0.220f, 0.180f, 0.150f, 0.004f}")
+rep("at = mix((f * 2 - 1) * big * 0.52f, (f * 2 - 1) * big, s)","at = mix((f * 2 - 1) * big * 0.52f, big * AT[i], s)")
+rep("    private static final float[] WIDE =","    private static final float[] AT = {-1, -0.92f, -0.66f, -0.64f, -0.52f, -0.50f, -0.30f, -0.05f, 0.20f, 0.42f, 0.66f, 1};\n    private static final float[] WIDE =")
+rep("{ // placeholder","{") if "{ // placeholder" in s else None
+rep("pressing(m, shake, y, shake * 0.5f, dx","pressing(m, shake, y, shake * 0.5f + (first ? 1.15f * (1 - turn) : 0), dx")
+rep("crushed(m, 1.05f * r, 0.35f, (0.45f","deep = 0.8f; crushed(m, 1.05f * r, 0, (0.45f")
+rep("cos(a) * d1, h, sin(a) * d1, 0.085f * (b","cos(a) * d1, h, sin(a) * d1, (first ? 0 : 0.085f) * (b"); rep("cos(a) * d1, h, sin(a) * d1, 0.022f, WINE","cos(a) * d1, h, sin(a) * d1, first ? 0 : 0.022f, WINE")
+# flight: work from the ground
+rep("floor = -1.98f; if (x > len","floor = 0; if (x > len")
+rep("        for (int i = 0, n = Math.min(14, (int) (x * 1.1f))","        base = -1.98f; for (int i = 0, n = Math.min(14, (int) (x * 1.1f))")
+rep("d * (0.62f + 0.25f * rnd(i, 107)), 0.42f, w, w, 0, 0, true","d * (0.70f + 0.30f * rnd(i, 107)), 0.25f + 0.25f * rnd(i, 111), w, w * 0.8f, 0.5f * (rnd(i, 112) - 0.5f), d * 0.35f * (rnd(i, 113) - 0.2f), true")
+i=s.index("        for (int i = 0; i < 2; i++) { float x0 = 0.4f"); j=s.index("        for (int i = 0, n = m.some(9, 5)",i)
+s=s[:i]+'''        for (int i = 0, n = Math.min(12, (int) (x / 1.05f)); i < n; i++) { float age = t - i * 1.05f / 1.6f, d = Math.round((0.25f + 0.45f * rnd(i, 108)) * ease(age / 1.3f) * gone * 8) / 8f, w = 0.42f + 0.16f * rnd(i, 114); if (d < 0.05f) continue; for (int e = -1; e < 2; e++) block(m, 0.6f + i * 1.05f, e == 0 ? -(d + 1) / 2 : -0.5f, e * (w + 0.12f), 0.525f, e == 0 ? (1 - d) / 2 : 0.5f, e == 0 ? w : 0.12f, 0, 0, true, i % 2 == 0 ? LOAM : CLAY, e == 0 ? 0.75f : 1, i + 3 * e + 5); }
+'''+s[j:]
+rep("0.5f, 7, i + 110); }\n","0.5f, 7, i + 110); } base = 0;\n")
+rep("m.sprite(SMOKE, false, x, floor + r * 0.4f,","m.sprite(SMOKE, false, x, base + r * 0.4f,")
+rep("crushed(m, 1.9f * p, 0.25f, 0.85f","deep = 0.55f; crushed(m, 2.1f * p, 0, 0.85f")
+rep("crushed(m, 3.3f * p, 0.4f, (0.55f","deep = 1.0f; crushed(m, 3.3f * p, 0, (0.55f")
+# singularity
+rep("crushed(m, R * mix(1.25f, 1.05f, dead), 0.4f, t < 43.4f ? 0.55f * smooth(t / 22)","deep = 1.7f; crushed(m, R * 1.1f, 0, t < 43.4f ? 0.40f * smooth(t / 22)")
+i=s.index("            m.facing(0, 0, 0, SEE); float c = 0.27f"); j=s.index("        for (int i = 0, n = m.some(30, 14)",i)
+s=s[:i]+'''            float full = smooth((t - 4) / 30), c = (0.30f + 0.85f * full) * p / 2 * on * (1 + pulse) * (1 - 0.62f * hold), sinkBy = t > 43 ? -1.2f * clamp((t - 43) / 0.6f) : 0;
+            block(m, 0, sinkBy, 0, c * 0.45f, c * 0.45f, c * 0.45f, 0.5f, 0.4f, false, 0xFF060405, 1, 3);                                  // the point itself, and what is already pressed onto it: a lump of the place, crushed together
+            for (int i = 0, n = 5 + (int) (17 * full); i < n; i++) { float v = 1 - 2 * (i + 0.5f) / 22, h = (float) Math.sqrt(1 - v * v), a = 2.4f * i + 0.02f * t, q = c * (0.62f + 0.22f * rnd(i, 152)), b = c * (0.26f + 0.20f * rnd(i, 170)); block(m, cos(a) * h * q, v * q + sinkBy, sin(a) * h * q, b * 1.25f, b, b * 1.1f, a, 1.2f * v + 0.4f, i % 5 == 0, i % 4 == 0 ? LOAM : i % 4 == 1 ? 0xFF3A3238 : i % 4 == 2 ? ROCK : 0xFF282227, mix(1, 0.6f, hold), i); if (i % 3 == 0) pull(m, cos(a) * h * q * 1.4f, v * q * 1.4f + sinkBy, sin(a) * h * q * 1.4f, cos(a + 0.7f) * h * q * 1.35f, v * q * 1.2f + sinkBy, sin(a + 0.7f) * h * q * 1.35f, 0.05f * (0.4f + hold), WINE, HOT, 2); } }
+'''+s[j:]
+rep("i == 0 ? 0.85f : 0.12f + 0.30f * rnd(i, 164)","i == 0 ? 0.55f : 0.10f + 0.25f * rnd(i, 164)")
+rep("s = 0.15f + 0.20f * rnd(i, 157), l = 1 + 5.5f * f","s = 0.20f + 0.30f * rnd(i, 157), l = 1 + 5 * f")
+open('HqGravity.java','w').write(s)

@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.book;
 
+import com.newuniverse.nusmp.vfx.SpellExtras;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -121,12 +123,9 @@ public final class CharacterArtsBulls {
 
     /** Keraunos (anime): the true lightning of the Heart Kingdom training. The caster is fired as a bolt of lightning up to 20 blocks, striking everyone on the line. Needs room. */
     public static boolean keraunos(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0.25, 1).normalize(), dest = null;
+        Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0.25, 1).normalize();
         float s = GrimoireBook.size(i, p);
-        for (double d = 20 * s; d >= 3; d -= 1) {
-            Vec3 c = from.add(dir.scale(d));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 dest = SpellFixes.dashEnd(p, dir, 20 * s, 3);
         if (dest == null) { GrimoireBook.fail(p, "No room for the lightning to run."); return false; }
         b.castCircle(p, 1.2f);
         int n = 0;
@@ -179,6 +178,7 @@ public final class CharacterArtsBulls {
             Vec3 dir = look.add(side.scale(0.12 * k)).normalize();
             SpellRuntime.bolt(p, eye, dir.scale(2.0), 0.8 * s, 14, false, null, (bolt, t) -> { }, (bolt, at) -> {
                 if (gone(p)) return;
+                fx(p, VfxShape.FLAMEFX_BURST, at, at.add(0, 1, 0), 18, 1.4f * s);
                 int n = 0;
                 for (LivingEntity t : GrimoireBook.around(p, at, 2.6 * s)) {
                     if (n++ >= MAX_HITS) break;
@@ -188,7 +188,6 @@ public final class CharacterArtsBulls {
             });
         }
         fx(p, VfxShape.FLAME_TRAIL, eye, eye.add(look.scale(18)), 14, 1.0f * s);
-        fx(p, VfxShape.FLAMEFX_BURST, eye.add(look.scale(18)), eye.add(look.scale(18)).add(0, 1, 0), 18, 1.4f * s);
         return true;
     }
 
@@ -253,6 +252,7 @@ public final class CharacterArtsBulls {
                 if (pr.getOwner() == p || (pr.getOwner() instanceof LivingEntity o && o.isAlliedTo(p))) continue;
                 n++;
                 pr.setDeltaMovement(pr.getDeltaMovement().scale(-1.0));
+                if (n == 1) MirrorWorks.thrownBack(p.serverLevel(), p.position().add(0, 1.5, 0), pr, r);
                 pr.setOwner(p);
                 pr.hurtMarked = true;
             }
@@ -310,6 +310,15 @@ public final class CharacterArtsBulls {
         b.castCircle(p, 0.9f);
         fx(p, VfxShape.ASH_FORMATION, c, c.add(0, 0.2, 0), 160, r);
         fx(p, VfxShape.ASH_FX2, c, c.add(0, 1, 0), 30, r * 0.6f);
+        if (AshTraps.on()) return AshTraps.lay(b, i, p, c, new AshTraps.Kind("Ash Snare Trap", 1f, r, 0, 1, (o, inst, at, by, count) -> {
+            int n = 0;
+            for (LivingEntity t : GrimoireBook.around(o, at, r)) {
+                if (!AshTraps.foe(o, t)) continue;
+                if (n++ >= MAX_HITS) break;
+                snare(b, inst, o, t, mode);
+            }
+            fx(o, VfxShape.ASH_FX3, at, at.add(0, 1, 0), 24, r);
+        }));
         boolean[] sprung = {false};
         SpellRuntime.zone(p.serverLevel(), 160, 5, age -> {
             if (sprung[0] || gone(p)) return;
@@ -317,19 +326,40 @@ public final class CharacterArtsBulls {
             for (LivingEntity t : GrimoireBook.around(p, c, r)) {
                 if (n++ >= MAX_HITS) break;
                 sprung[0] = true;
-                b.hurt(i, p, t, mode, 6f);
-                t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 6));
-                t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
+                snare(b, i, p, t, mode);
             }
             if (sprung[0]) fx(p, VfxShape.ASH_FX3, c, c.add(0, 1, 0), 24, r);
         });
         return true;
     }
 
+    private static void snare(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, LivingEntity t, int mode) {
+        b.hurt(i, p, t, mode, 6f);
+        t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 6));
+        t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
+    }
+
     /** Counter Trap Magic (anime, Zora's best trap): for 10 s a circle under your feet swallows the spells that enter it; each one comes back at the nearest foe, doubled. */
     public static boolean counterTrapMagic(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         float r = 4.5f * GrimoireBook.size(i, p);
         b.castCircle(p, 1.5f);
+        if (AshTraps.on()) {
+            Vec3 c = p.position().add(0, 0.1, 0);
+            fx(p, VfxShape.ASH_FORMATION, c, c.add(0, 0.2, 0), 200, r * 0.45f);
+            fx(p, VfxShape.ASH_FX2, c, c.add(0, 1, 0), 40, r * 0.5f);
+            return AshTraps.lay(b, i, p, c, new AshTraps.Kind("Counter Trap Magic", 1.4f, 1.8, r, 3, (o, inst, at, by, count) -> {
+                LivingEntity foe = by;                              // who stepped on it or struck it; a spell that flew in goes back at the nearest foe
+                double best = 18 * 18;
+                if (foe == null) for (LivingEntity t : GrimoireBook.around(o, at, 18)) {
+                    double d = t.distanceToSqr(at);
+                    if (d < best && AshTraps.foe(o, t)) { best = d; foe = t; }
+                }
+                if (foe == null || !foe.isAlive() || foe.level() != o.level()) return;
+                b.hurt(inst, o, foe, mode, 14f * count);
+                fx(o, VfxShape.ASH_FX3, foe.position(), foe.position().add(0, 1, 0), 22, 1.2f);
+                fx(o, VfxShape.FX_SPIRIT_NOVA, at.add(0, 1, 0), foe.getBoundingBox().getCenter(), 14, 0.8f);
+            }));
+        }
         VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.ASH_FORMATION, p, p.position().add(0, 0.1, 0), 0, 200, r * 0.45f);
         fx(p, VfxShape.ASH_FX2, p.position(), p.position().add(0, 1, 0), 40, r * 0.5f);
         int[] left = {3};
@@ -387,10 +417,16 @@ public final class CharacterArtsBulls {
         b.castCircle(p, 1.2f);
         b.vfx(p, VfxShape.RECOMBINE_CONSTRUCT, eye, eye.add(dir.scale(24)), 16, 1.3f * s);
         fx(p, VfxShape.RECOMBINATION_FX1, eye, eye.add(dir.scale(24)), 16, 1.0f * s);
+        // new look only: the fist flies to the wall that stops the bolt, or as far as the bolt goes (at least 3 blocks, shorter ones are drawn as the hit)
+        double far = p.serverLevel().clip(new net.minecraft.world.level.ClipContext(eye, eye.add(dir.scale(2.2 * 14)), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getLocation().distanceTo(eye);
+        SpellExtras.send(p.serverLevel(), SpellLooks.CAST, eye, eye.add(dir.scale(Math.max(3, far))), b.color, 26, 1.0f * s, null, p);
         SpellRuntime.bolt(p, eye, dir.scale(2.2), 1.5 * s, 14, true, null, (bolt, t) -> {
             b.hurt(i, p, t, mode, 14f);
             t.knockback(1.4, -bolt.vel.x, -bolt.vel.z);
-        }, (bolt, at) -> fx(p, VfxShape.RECOMBINATION_FX1, at, at.add(0, 1, 0), 18, 1.4f * s));
+        }, (bolt, at) -> {
+            fx(p, VfxShape.RECOMBINATION_FX1, at, at.add(0, 1, 0), 18, 1.4f * s);
+            SpellExtras.send(p.serverLevel(), SpellLooks.CAST, at, at.add(0, 1, 0), b.color, 18, 1.4f * s, null, p);
+        });
         return true;
     }
 
@@ -494,7 +530,9 @@ public final class CharacterArtsBulls {
             e.removeEffect(MobEffects.LEVITATION);
             e.removeEffect(MobEffects.CONFUSION);
             e.getPersistentData().putLong("nusmp_sealed_until", 0L);
-            if (shown++ < 3) fx(p, VfxShape.SEAL_ORBIT, e.position(), e.position().add(0, 1, 0), 26, 1.0f);
+            if (shown++ >= 3) continue;
+            fx(p, VfxShape.SEAL_ORBIT, e.position(), e.position().add(0, 1, 0), 26, 1.0f);
+            if (e != p) VfxSpawn.body(e, com.newuniverse.nusmp.seal.SealColor.of(p).argb(), 26);      // the caster would stand in a cube of their own
         }
         b.vfx(p, VfxShape.SEAL_BRANCH, p.getEyePosition(), c.add(0, 1, 0), 20, 1.4f);
         fx(p, VfxShape.SEAL_BASIC, c, c.add(0, 1, 0), 30, 1.6f);

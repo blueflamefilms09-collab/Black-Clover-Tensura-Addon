@@ -226,7 +226,7 @@ public final class CurseArts {
         return true;
     }
 
-    // ------------------------------------------------------------------ Sekke Poison Lizard: a bronze lizard that hunts one foe
+    // ------------------------------------------------------------------ Cursed Lizard (page id sekke_poison_lizard kept for saves; Sekke's own lizard is in the Bronze book)
     static boolean lizard(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         LivingEntity t = GrimoireBook.target(p, 22);
         if (t == null) { GrimoireBook.fail(p, "No one for the lizard to hunt."); return false; }
@@ -341,12 +341,9 @@ public final class CurseArts {
     // ------------------------------------------------------------------ Cursed Step: a dash that leaves a cursed trail
     static boolean cursedStep(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         float s = scale(i, p);
-        Vec3 from = p.position(), dir = flat(p.getViewVector(1f)), dest = null;
+        Vec3 from = p.position(), dir = flat(p.getViewVector(1f));
         if (dir.lengthSqr() < 1e-4) { GrimoireBook.fail(p, "Look ahead to step."); return false; }
-        for (double d = 9; d >= 2; d -= 0.5) {
-            Vec3 c = from.add(dir.scale(d));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 dest = SpellFixes.dashEnd(p, dir, 9, 2);
         if (dest == null) { GrimoireBook.fail(p, "No room to step."); return false; }
         Vec3 end = dest;
         b.castCircle(p, 0.7f);

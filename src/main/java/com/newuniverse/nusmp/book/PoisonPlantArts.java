@@ -165,7 +165,7 @@ public final class PoisonPlantArts {
         if (t == null) { GrimoireBook.fail(p, "No target."); return false; }
         if (!GrimoireBook.control(p)) return false;
         int hold = BalanceLaw.controlTicks(t, 70);
-        Vec3 maw = p.position().add(TreeKit.forward(p).scale(2.2));
+        Vec3 step = SpellFixes.dashEnd(p, TreeKit.forward(p), 2.2, 0.5), maw = step == null ? p.position() : step;      // in front of a wall, not in it
         b.castCircle(p, 0.9f);
         b.vfx(p, VfxShape.POISON_PLANT_FX1, p.getEyePosition(), t.getBoundingBox().getCenter(), 12, 1.0f);
         b.vfx(p, VfxShape.POISON_PLANT_FX2, maw, maw.add(0, 1, 0), hold, 1.6f);

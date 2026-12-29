@@ -1,0 +1,15 @@
+attribute_bolt WING_FX1=cast! WING_FX3=burst*7
+attribute_cut WING_FX1=cast
+attribute_field WING_FX2=zone*1.5
+attribute_domain WING_FX3=front*6:40
+attribute_guard WING_FX3=frontburst*2:180
+wing_dash WING_FX1=cast
+feather_storm WING_FX3=zone*6:40
+hawk_strike +cast@24*1:24 +burst@24*1:26
+feather_flick WING_FX1=cast WING_FX3=burst*2
+wing_downbeat WING_FX3=front*3
+glide_grace WING_FX2=front*7:40
+wing_soaring_leap WING_FX3=front*3:30
+wing_talon_rake WING_FX1=cast
+feather_mantle WING_FX2=frontburst:200
+skyward_gale WING_FX2=front*3 MAGIC_CIRCLE=hide

@@ -1,0 +1,21 @@
+s=open('body.txt').read()
+def one(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
+one("    private static void star(","    /** Pale dust: flatter and lighter than smoke; what would hang right before the eye stays small. */\n    private static void dust(MagicMesh m, float x, float y, float z, float half, int seed, int c, float al) { float ex = m.eye(0) - x, ez = m.eye(2) - z, k = 0.25f + 0.75f * clamp(((float) Math.sqrt(ex * ex + ez * ez) - 1.5f) / 5); card(m, x, y * k, z, (seed % 4 < 2 ? 1.55f : -1.55f) * half * k, half * k, 0.3f * (rnd(seed, 3) - 0.5f), 448, 128 + 56 * (seed & 1), 64, 56, c, al); }\n    private static void star(")
+one("clamp((0.88f - f) * 1.5f + 0.12f * (j % 2))","clamp((1.06f - f) * 1.45f - 0.14f * (j % 2))")
+one("smoke(m, x + cos(a) * r, 0.15f + 0.05f * d, z + sin(a) * r, s * (1.0f + 0.5f * ease(d / 5)), i + seed, 0xFFE8D8C0,","dust(m, x + cos(a) * r, 0.12f + 0.04f * d, z + sin(a) * r, s * (0.9f + 0.6f * ease(d / 5)), i + seed, WHITE,")
+i=s.index("card(m, cos(a) * o, half * 0.55f"); j=s.index("al); if (low)",i)
+s=s[:i]+"dust(m, cos(a) * o, half * 0.70f, sin(a) * o, half, i, low ? WHITE : 0xFFD8C4AC, "+s[j:]
+one("alpha(0xFFB79A72, 0.45f * al * k)","alpha(0xFFC9AE84, 0.50f * al * k)")
+one("half = r * (0.07f + 0.10f * w * rnd(i, 603))","half = r * (0.07f + 0.09f * rnd(i, 603))")
+one("0.62f * r, 1.2f, m.some(13, 7), 17, 593)","0.74f * r, 1.2f, m.some(17, 9), 17, 593)")
+one("1.85f * r, 0.16f, m.some(13, 7), 596)","1.85f * r, 0.20f, m.some(9, 6), 596)")
+open('body.txt','w').write(s)
+p=open('paint.py').read()
+p=p.replace("np.where((k<.70)[...,None],[255,253,244],np.where((k<.88)","np.where((k<.86)[...,None],[255,253,244],np.where((k<.95)").replace("e=np.maximum(e,.30+.05*","e=np.maximum(e,.20+.16*")
+p=p.replace("def cloud(size,fire):","DUST=np.array([[128,100,70],[164,132,94],[196,164,120],[222,196,152],[243,226,190]],float)\ndef cloud(size,fire):").replace("def polar(w):","""rgb,A,o=cloud(112,0); keep=SMOKE.copy()
+for y in (128,184):
+    SMOKE[:]=DUST; rgb,A,o=cloud(112,0); SMOKE[:]=keep; f=lambda q,mode=Image.BOX:np.array(Image.fromarray(q.astype(np.float32),'F').resize((64,56),mode)); A2=f(A); put(448,y,np.dstack([f(rgb[...,k]*A)/np.maximum(A2,1e-3) for k in range(3)]),A2,f(o))
+def polar(w):""",1)
+open('paint.py','w').write(p)

@@ -4,7 +4,10 @@ import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.prop.EarthConstruct;
 import com.newuniverse.nusmp.prop.EarthConstructProps;
 import com.newuniverse.nusmp.prop.MagicPropEntity;
+import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
+import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -40,6 +43,7 @@ final class EarthFamilyArts {
         cage.setTarget(t);
         t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 14 + hold, 9));
         b.castCircle(p, 1.2f);
+        VfxSpawn.extra(level, SpellArts.now(), SpellLooks.ZONE, null, cage.position(), 14 + hold + 18, s);      // the new look of the cell: its size, its time
         EarthKit.fx(b, level, VfxShape.EARTHFAM_CAST, p.getEyePosition(), t.getBoundingBox().getCenter(), 14, 1.3f);       // the block leaves the grimoire and dissolves into sand
         EarthKit.flash(b, p);
         return true;
@@ -72,6 +76,7 @@ final class EarthFamilyArts {
         if (made == 0) { GrimoireBook.fail(p, "The crystals would not grow."); return false; }
         b.castCircle(p, 1f);
         EarthKit.fx(b, level, VfxShape.EARTHFAM_ZONE, c.add(0, 0.05, 0), c.add(0, 1, 0), 60, 3.2f);
+        VfxSpawn.extra(level, SpellArts.now(), SpellLooks.ZONE, null, c, life, 4.8f);                  // the new look stands as long as the spires
         return true;
     }
 
@@ -87,6 +92,7 @@ final class EarthFamilyArts {
         }
         b.castCircle(p, 1.3f);
         EarthKit.fx(b, p.serverLevel(), VfxShape.EARTHFAM_ZONE, p.position(), p.position().add(0, 1, 0), 30, 3.5f);
+        VfxSpawn.extra(p.serverLevel(), SpellArts.now(), SpellLooks.ZONE, p, p.position(), ticks, 1);      // the new look is worn as long as the paint
         return true;
     }
 

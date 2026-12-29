@@ -7,7 +7,7 @@ package com.newuniverse.nusmp.devil;
  */
 public enum DevilWorld {
     BLACK_CLOVER("Black Clover", "Devil-Binding Ritual", 200, 0xC81E2D,
-            "Bring a relic tied to the devil (an Infernal Contract in your inventory, it is spent). The devil is called into a circle and tries to take your body: stand your ground inside the circle through four blows.",
+            "Bring a relic tied to the devil: an Infernal Contract (it is spent), or what its boss left behind (it is kept, and the devil comes for certain). Dark and Shadow mages may call with nothing, and are answered one time in four. The devil is called into a circle and tries to take your body: stand your ground inside the circle through four blows.",
             "No lasting price: the two of you are bound as equals."),
     CHAINSAW_MAN("Chainsaw Man", "A bargain of flesh", 80, 0xB01020,
             "Nothing to prepare: call the devil's name and it comes. It names its price and takes it from your body.",

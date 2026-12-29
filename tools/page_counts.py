@@ -79,7 +79,8 @@ def read(path):
 
 
 CLASS_FILE = {}
-for p in glob.glob(SRC + '/**/*.java', recursive=True):
+for p in sorted(glob.glob(SRC + '/**/*.java', recursive=True)):
+    if '/vfx/client/' in p.replace(os.sep, '/'): continue      # drawings: some share a class name with a book's own file (ScaleSpells, ShakudoSpells, ...)
     CLASS_FILE.setdefault(os.path.basename(p)[:-5], p)
 
 
@@ -326,7 +327,7 @@ def appenders():
 def used_by_book(cls):
     """Which appender classes does the book source (or ElementBook for the magic-keyed ones) call?  Returns the set of books whose class calls `cls.<fn>(`."""
     calls = {}
-    for f in glob.glob(SRC + '/book/*.java'):
+    for f in sorted(glob.glob(SRC + '/book/*.java')):
         n = os.path.basename(f)[:-5]
         if n.startswith('CharacterPages') or n == 'BasicPages':
             continue

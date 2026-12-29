@@ -1,0 +1,15 @@
+attribute_bolt SHAKUDO_FX1=cast SHAKUDO_FX3=burst*3
+attribute_cut SHAKUDO_FX1=cast
+attribute_field SHAKUDO_FX2=zone MAGIC_CIRCLE=hide
+attribute_domain SHAKUDO_FX3=burst:44
+attribute_guard SHAKUDO_FX3=zone
+shakudo_lance SHAKUDO_FX1=cast:22 SHAKUDO_FX3=burst*3
+shakudo_golem SHAKUDO_FX2=front:40
+shakudo_bulwark SHAKUDO_FX2=front:36
+shakudo_plate_armor SHAKUDO_FX3=zone:56
+shakudo_colossus SHAKUDO_FX2=front:48
+gilded_darts SHAKUDO_FX1=cast SHAKUDO_FX3=burst*5
+patina_step SHAKUDO_FX1=cast:22
+inlay_snare SHAKUDO_FX2=zone
+black_gold_wave SHAKUDO_FX3=front*4:24
+gilded_kiln SHAKUDO_FX2=zone MAGIC_CIRCLE=hide

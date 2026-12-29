@@ -41,11 +41,11 @@ class AdvancementDataTest {
     /** The event keys of the contract (docs/quests.md, the "event key" table). A key used in an advancement must be in this set. */
     private static final Set<String> EVENT_KEYS = Set.of(
             "npcquest.done", "skill.acquired", "grimoire.received", "grimoire.kingdom", "grimoire.opened", "grimoire.fused", "grimoire.turned", "ceremony.completed", "spell.cast", "spell.cast.signature", "spell.crafted", "spell.distinct",
-            "gacha.summon", "gacha.trust", "summoner.grimoire", "summoner.fuse", "summoner.awaken", "summoner.art", "summoner.verdict", "summoner.echo", "summoner.astrel", "shop.skill_scroll", "follower.gift", "follower.sworn", "page.unlocked", "mastery.max", "wizard.questionnaire", "tower.choice", "tower.fate", "tower.letter", "tower.found", "tower.secret", "relic.obtained", "relic.equipped", "relic.grade", "miren.meet", "miren.trial", "miren.duel", "miren.skin",
+            "exam.started", "exam.passed", "exam.hands", "exam.last", "exam.gift", "exam.empty_road", "gacha.summon", "gacha.trust", "summoner.grimoire", "summoner.fuse", "summoner.awaken", "summoner.art", "summoner.verdict", "summoner.echo", "summoner.astrel", "shop.skill_scroll", "follower.gift", "follower.sworn", "page.unlocked", "mastery.max", "wizard.questionnaire", "tower.choice", "tower.fate", "tower.letter", "tower.found", "tower.secret", "relic.obtained", "relic.equipped", "relic.grade", "miren.meet", "miren.trial", "miren.duel", "miren.skin",
             "relic.forged", "relic.socketed", "relic.tier", "relic.djinn_bound", "relic.unique_ledger",
             "labyrinth.entered", "labyrinth.warden_defeated", "labyrinth.vault_opened", "labyrinth.seal_opened", "dungeon.entered",
             "dungeon.floor_boss", "arena.entered", "arena.hourglass_used", "arena.victory", "boss.defeated", "boss.phase",
-            "spirit.contract", "devil.union", "grimoire.despair", "grimoire.pick", "squad.created", "squad.joined", "squad.captain", "squad.vice", "convergence.stage",
+            "spirit.contract", "devil.union", "asta.union.half", "asta.union.full", "grimoire.despair", "grimoire.pick", "squad.created", "squad.joined", "squad.captain", "squad.vice", "convergence.stage",
             "convergence.anomaly", "magic.merged", "weapon.engraved", "weapon.genesis", "butoh.dance", "song.sung", "corpse.raised", "nameless.ascend", "nameless.great", "hall.relic",
             "paladin.converted", "rouge.saved", "thread.trap", "shadow.travel", "unite.mode", "time.stop",
             "mega.entered", "mega.sector_cleared", "mega.rested", "mega.crucible_choice", "mega.wanderer_survived",

@@ -15,6 +15,8 @@ import static com.newuniverse.nusmp.vfx.client.layer.SkillAnime2Layer.*;
  */
 final class SkillAnime2Grim {
     private SkillAnime2Grim() {}
+    /** The arts of spell_arts.txt that take over from these, in the order of SkillAnime2Vfx.GRIMOIRE_STYLES. */
+    private static final String[] ART = {"cotton", "mirror", "plant", "sealing", "thread"};
 
     static void draw(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         float age = inst.ageTicks(ctx.partialTick);
@@ -22,6 +24,7 @@ final class SkillAnime2Grim {
         float s = 0.7f + 0.35f * SkillAnime2Vfx.grimoireScale(inst.power), fade = life(inst, age, 1, 7);
         boolean hit = SkillAnime2Vfx.grimoirePhase(inst.power) == 1;
         if (SkillAnime2Vfx.grimoireStyle(inst.power) == 2 && com.newuniverse.nusmp.vfx.SolidSpells.flowing()) return;      // Plant's own cast ring and flower bring their leaves; these flat ones belong to the look of before
+        if (com.newuniverse.nusmp.vfx.SpellArts.shown(ART[SkillAnime2Vfx.grimoireStyle(inst.power)])) return;      // the new look brings its own; seen from the caster's eye these flat strands and puffs were two blurry pillars
         switch (SkillAnime2Vfx.grimoireStyle(inst.power)) {
             case 1 -> mirror(inst, ctx, buf, age, at, s, fade, hit);
             case 2 -> plant(inst, ctx, buf, age, at, s, fade, hit);

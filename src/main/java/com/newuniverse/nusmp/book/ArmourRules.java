@@ -77,7 +77,7 @@ public final class ArmourRules {
     public static boolean secondDue(long now) { return now % SECOND == 0; }
 
     // ------------------------------------------------------------------ why an armour ends
-    public enum Drop { NONE, DEATH, KNOCKED_OUT, NO_MANA, UNKNOWN_MAGIC }
+    public enum Drop { NONE, DEATH, KNOCKED_OUT, NO_MANA, UNKNOWN_MAGIC, TIME }
 
     /**
      * Whether a worn armour must come off this tick. {@code frozen}: held in stopped time or stunned (knocked out); {@code mana}: the magicules the wearer has; {@code upkeepDue}: this

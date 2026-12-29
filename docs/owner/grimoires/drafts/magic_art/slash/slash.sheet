@@ -1,0 +1,25 @@
+# page part dur size len [tint]
+slash_wave cast 18 1.1 12
+forearm_blades burst 26 0.9 0
+ripper_dash cast 18 1.4 10
+ripper_dash zone 14 2.8 0
+death_scythe zone 26 7 0
+death_scythe burst 18 2.33 0
+lunatic_slash cast 30 0.8 7.8
+lunatic_slash zone 26 3.2 0
+adaptive_edge cast 16 1 12
+adaptive_edge burst 30 1.4 9
+rending_cut cast 16 1 4
+cross_slash cast 22 0.6 20
+cross_slash burst 20 1.4 9
+razor_flurry zone 24 3 0
+edge_guard burst 120 1 0
+crescent_salvo cast 14 0.6 20
+crescent_salvo burst 20 1.4 9
+severing_line cast 22 1.2 14
+blade_cyclone zone 30 5 0
+hamstring_cut cast 24 0.9 38
+hamstring_cut burst 20 1.5 9
+parrying_blades zone 60 3 0
+final_slash cast 30 1.2 20
+reaper_field zone 60 4 0

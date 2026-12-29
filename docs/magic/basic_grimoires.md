@@ -817,7 +817,7 @@ The VFX is deliberately one layer short of the character tier (2 to 3 layers aga
 | `curse_strike` | Curse Strike | starter | mod's own page, no anime spell of that name (kept) | kept (mode 0, never hidden) |
 | `aufwachen_dachs` | Aufwachen Dachs | starter | Poison Curse Magic: Aufwachen Dachs, Gordon's (also mode 0 of the Poison book) | hidden: reserved for gordon |
 | `withering_hex` | Withering Hex | starter | mod's own page, no anime spell of that name (kept) | kept |
-| `sekke_poison_lizard` | Sekke Poison Lizard | mid | wiki-named: Sekke Bronazza | kept |
+| `sekke_poison_lizard` | Cursed Lizard | mid | renamed 2026-12-29 (owner: the Poison Lizard is Sekke's, in the Bronze book); same page id | kept |
 | `ash_absorbing_formation` | Ash Absorbing Formation | mid | Ash Curse Magic: Ash Absorbing Formation, Zora's | hidden: reserved for zora |
 | `joyful_destructive_ash` | Joyful Destructive Ash | mid | wiki-named: Catherine | kept |
 | `curse_workers_neighbor` | Curse-Worker's Neighbor | mid | Curse-Worker's Neighbor, Gordon's | hidden: reserved for gordon |

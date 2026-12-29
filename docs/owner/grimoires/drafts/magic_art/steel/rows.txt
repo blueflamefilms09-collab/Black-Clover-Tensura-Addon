@@ -1,0 +1,19 @@
+steel_shot STEEL_FX1=cast
+returning_lance STEEL_FX1=cast
+obsidian_shot +cast@28:24
+steel_spikes STEEL_FX1=cast
+iron_maiden STEEL_FX3=front
+klaus_piercing_lance STEEL_FX1=cast WEAPON_CONSTRUCTS=hide MAGIC_CIRCLE_EXPLOSION=burst
+klaus_castle_wall STEEL_FX2=zone
+klaus_spiral_lance STEEL_FX1=cast WEAPON_CONSTRUCTS=hide WIND_GALE=hide EARTH_SPIKES=burst MAGIC_CIRCLE_EXPLOSION=hide
+klaus_thunder_arrow STEEL_FX1=cast LIGHTNING_SPEAR=hide FX_LIGHTNING_ARC=hide LIGHTNINGFX_BURST=burst*1.6
+steel_needle STEEL_FX1=cast
+steel_strike STEEL_FX1=cast
+lance_vault STEEL_FX2=front +cast@8:16
+steel_chariot STEEL_FX1=cast
+steel_coffin STEEL_FX3=front
+restraining_steel STEEL_FX2=zone
+steel_plating STEEL_FX2=hide +zone:60
+lance_downpour STEEL_FX2=zone
+steel_blade_storm STEEL_FX1=cast
+thousand_lances STEEL_FX1=cast

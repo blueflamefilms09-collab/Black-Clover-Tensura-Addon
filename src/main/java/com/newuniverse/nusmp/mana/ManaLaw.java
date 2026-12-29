@@ -47,6 +47,12 @@ public final class ManaLaw {
     private static final String KEY = "nusmp_mana";
     public static final String SEALED = "nusmp_sealed_until";
 
+    /** The one place where a grimoire is sealed: a seal that runs longer already stays (undoing a seal writes 0 to {@link #SEALED}). */
+    public static void seal(net.minecraft.world.entity.LivingEntity t, long until) {
+        CompoundTag d = t.getPersistentData();
+        d.putLong(SEALED, SealTime.end(d.getLong(SEALED), until));
+    }
+
     // ---------------------------------------------------------------- storage
     private static CompoundTag data(Player p) {
         CompoundTag pd = p.getPersistentData();
@@ -250,7 +256,10 @@ public final class ManaLaw {
     }
 
     /** Spending your mana to nothing: the shock, then the collapse. Mana is life force. */
-    public static void exhaust(ServerPlayer p) {
+    public static void exhaust(ServerPlayer p) { exhaust(p, 0); }
+
+    /** The same, but the eyes go dark {@code sight} ticks later: after an Ultimate the caster still sees it land. Everything else comes at once. */
+    public static void exhaust(ServerPlayer p, int sight) {
         var ex = TensuraStorages.getExistenceFrom(p);
         if (ex == null || p.isCreative() || com.newuniverse.nusmp.multiverse.WizardKing.isKing(p)) return;        // the Wizard King never collapses
         double frac = ex.getMagicule() / Math.max(1.0, EnergyHelper.getMaxMagicule(p));
@@ -260,17 +269,22 @@ public final class ManaLaw {
             p.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 100, 1));
             p.displayClientMessage(Component.literal("Your mana is spent. Exhaustion takes you.").withStyle(ChatFormatting.GRAY), true);
         }
-        if (frac < 0.005) collapse(p);
+        if (frac < 0.005) collapse(p, sight);
     }
 
-    private static void collapse(ServerPlayer p) {
+    private static void blackout(ServerPlayer p) {
+        p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 120, 0));
+        p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 160, 0));
+    }
+
+    private static void collapse(ServerPlayer p, int sight) {
         long now = p.level().getGameTime();
         CompoundTag d = data(p);
         if (now - d.getLong("LastCollapse") < 200) return;                          // one faint at a time
         d.putLong("LastCollapse", now);
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 160, 4));
-        p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 120, 0));
-        p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 160, 0));
+        if (sight <= 0) blackout(p);
+        else com.newuniverse.nusmp.book.SpellRuntime.later(p.serverLevel(), sight, () -> { if (p.isAlive() && !p.isRemoved()) blackout(p); });
         float shock = p.getMaxHealth() * 0.3f;
         boolean lethal = MultiverseConfig.get(MultiverseConfig.LETHAL_EXHAUSTION);
         float dmg = lethal ? shock : Math.min(shock, Math.max(0f, p.getHealth() - 1f));    // by default exhaustion alone never kills
@@ -313,7 +327,7 @@ public final class ManaLaw {
             if (!negativeActive(p)) c = Math.max(0, c - 0.5f);
             d.putFloat("Corruption", c);
             if (c >= 100) {
-                p.getPersistentData().putLong(SEALED, now + 1200);                  // the grimoire shuts itself against you
+                seal(p, now + 1200);                  // the grimoire shuts itself against you
                 p.hurt(p.damageSources().magic(), 6f);
                 d.putFloat("Corruption", 60f);
                 p.displayClientMessage(Component.literal("Negative mana corrupts you. Your grimoire seals itself.").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);

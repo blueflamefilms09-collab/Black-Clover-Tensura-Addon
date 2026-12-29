@@ -1,0 +1,32 @@
+s=open('HqGravity.java').read()
+def rep(a,b):
+    global s; assert s.count(a)>=1,a[:70]; s=s.replace(a,b)
+rep("    /** A tumbling stone. */","    private static int hide;                                                   // sides of a block that touch solid ground and are not drawn: 1 +x, 2 -x, 4 +z, 8 -z\n    /** A tumbling stone. */")
+rep("n = f % 2 == 0 ? 1 : -1, nx = n","n = f % 2 == 0 ? 1 : -1; if ((hide >> (f < 2 ? f : f > 3 ? f - 2 : 9) & 1) != 0) continue; float nx = n")
+i=s.index("            float d = pressedTo(i, k, s, R, from, down, seed); if (d == 0"); j=s.index("        int e = Math.round(R * 1.7f + 3)",i)
+s=s[:i]+'''            float d = pressedTo(i, k, s, R, from, down, seed), px = pressedTo(i + 1, k, s, R, from, down, seed), nx = pressedTo(i - 1, k, s, R, from, down, seed), pz = pressedTo(i, k + 1, s, R, from, down, seed), nz = pressedTo(i, k - 1, s, R, from, down, seed); if (d + px + nx + pz + nz == 0) continue;
+            float end = deep * 1.25f + 0.3f, w = rnd(i + 20 * k + 500, seed); hide = (px <= d ? 1 : 0) | (nx <= d ? 2 : 0) | (pz <= d ? 4 : 0) | (nz <= d ? 8 : 0);
+            block(m, i * s, -(d + end) / 2, k * s, s / 2, (end - d) / 2, s / 2, 0, 0, d == 0 || w > 0.45f, w < 0.2f ? CLAY : w < 0.32f ? ROCK : LOAM, lit * (d == 0 ? 1.08f : 0.90f - 0.34f * d / (deep + 0.01f)), i * 3 + k * 5 + 60); }
+        hide = 0;
+'''+s[j:]
+# lid like a crown with its points down
+rep("+ 0.7f * q * q; int c = w > 0.6f ? 0xFF2B242A : w > 0.3f ? 0xFF1D181C : 0xFF3B333A;","- 1.9f * q * q; int c = w > 0.6f ? 0xFF332A31 : w > 0.3f ? 0xFF221C21 : 0xFF4A4048;")
+rep("m.sprite(SMOKE, false, x + cos(a) * out * r * 1.6f, y + base, z + sin(a) * out * r * 1.6f, r * (0.5f + 0.7f * out)","m.sprite(SMOKE, false, x + cos(a) * out * r * 1.6f, y + base, z + sin(a) * out * r * 1.6f, r * (0.9f + 1.0f * out)")
+rep("(first ? 0 : 0.085f)","(first ? 0 : 0.12f)")
+# flight
+rep("if (1.6f * t < len) pressing(m, x, 0, 0,","float y0 = -0.36f * smooth(t / 5); if (1.6f * t < len) pressing(m, x, y0, 0,")
+rep("x - l, sin(a) * r * 1.6f, cos(a) * r * 1.6f, x - 0.2f, sin(a) * r, cos(a) * r, (0.05f + 0.06f * rnd(i, 104)) * gone, alpha(LEAD, 0.4f), i % 3 == 0 ? BONE : PIT, 3)","Math.max(first ? 3 : 0.5f, x - l), y0 + sin(a) * r * 1.3f, cos(a) * r * 1.3f, x - 0.2f, y0 + sin(a) * r, cos(a) * r, (0.02f + 0.04f * rnd(i, 104)) * gone, IRON, i % 3 == 0 ? ASH : PIT, 3)")
+rep("if (l > 0.3f) pull(","if (l > 0.3f && (!first || x > 5)) pull(")
+# singularity
+i=s.index("            float a0 = TAU * (k + 0.7f * rnd(k, 41)) / 11"); j=s.index("    }\n\n    // ---",i)
+s=s[:i]+'''            float a = TAU * (k + 0.7f * rnd(k, 41)) / 11, out = r * (0.5f + 1.3f * rnd(k, 42)), high = r * (2.6f + 2.2f * rnd(k, 44)), w = r * (0.05f + 0.10f * rnd(k, 45)) * strong, fall = frac(0.045f * t + rnd(k, 43));
+            for (int i = 0; i <= 9; i++) { float f = i / 9f, d = out * (float) Math.pow(1 - f, 2.6f), px = x + cos(a + 0.8f * f) * d, pz = z + sin(a + 0.8f * f) * d, py = y + high * (1 - f), h = w * (float) Math.pow(sin(PI * clamp(0.04f + 0.93f * f)), 0.6f) * (0.7f + 0.6f * rnd(i + 9 * k, 46)); int c = alpha(blend(k % 3 == 0 ? bright(sky, 1.12f) : bright(sky, 0.80f), k % 3 == 0 ? ASH : PIT, f * f * 0.9f + 0.5f * Math.max(0, 1 - 6 * Math.abs(f - fall))), smooth(f * 4)); for (int o = -1; o < 2; o += 2) flat(m, px + SEE[3] * h * o, py, pz + SEE[5] * h * o, c); } m.net(SOFT, false, 2); }
+'''+s[j:]
+rep("    /** Light bent round a heavy point: close to it the picture stands on its head, farther out it is only pushed aside. Uneven all round. */","    /** Even light is too heavy here: strips of the sky are dragged down out of it, straight into the middle. */")
+rep("pieces of the picture, dragged round the middle: sky where ground is, ground where sky is","each strip has its own height and its own bend")
+rep("c = (0.30f + 0.85f * full) * p / 2","c = (0.38f + 1.10f * full) * p / 2")
+rep("0.10f + 0.25f * rnd(i, 164), i); base = 0;","0.10f + 0.25f * rnd(i, 164), i * 4 + 1); base = 0;")
+open('HqGravity.java','w').write(s)
+f=open('WeightFilm.java').read()
+f=f.replace("set(eye, -8.4f, 5.4f + sy, 3.6f + sx); set(fw, 12, -4.4f, -3.9f);","set(eye, -9.5f, 3.2f + sy, 4.0f + sx); set(fw, 12, -1.3f, -4.2f);").replace('page.equals("demon_king") ? 8.5f : 4.6f + sy, d)','page.equals("demon_king") ? 5.2f + sy : 4.6f + sy, d)').replace('page.equals("demon_king") ? -7.0f : -3.0f, -d)','page.equals("demon_king") ? -2.8f : -3.0f, -d)')
+open('WeightFilm.java','w').write(f)

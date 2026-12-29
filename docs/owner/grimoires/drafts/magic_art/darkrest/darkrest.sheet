@@ -1,0 +1,13 @@
+# page part dur size len [tint]
+shadow_embrace zone 80 7 10
+dark_cloaked_afterimage cast 12 1 6
+umbral_lance cast 24 0.9 38.4
+umbral_lance burst 20 0.6 8
+gloom_cloak burst 200 0.9 0
+void_snare cast 60 1 9
+dark_cloaked_crossing_slash cast 14 1.25 5
+midnight_wave cast 18 1.2 14
+devouring_shade cast 14 1.5 6
+crescent_barrage cast 14 0.6 12
+abyssal_pit zone 80 5 9
+eclipse_fall zone 24 6 10

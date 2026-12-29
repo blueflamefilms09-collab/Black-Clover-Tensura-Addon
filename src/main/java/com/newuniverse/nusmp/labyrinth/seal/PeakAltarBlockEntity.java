@@ -137,6 +137,8 @@ public class PeakAltarBlockEntity extends BlockEntity {
         openBossDoors(sl);
         sl.playSound(null, worldPosition, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1.5f, 1.0f);
         Fx.spray(sl, FxThemes.DUNGEON_SEAL, FxOld.END_ROD, worldPosition.getX() + 0.5, worldPosition.getY() + 1.5, worldPosition.getZ() + 0.5, 60, 0.8, 1.2, 0.8, 0.08);
+        com.newuniverse.nusmp.spirithold.SpiritScrolls.onCleared(sl, worldPosition);      // a cleared dungeon: one roll for a Spirit Scroll
+        com.newuniverse.nusmp.book.BladeNeeds.onCleared(sl, worldPosition);      // Asta's other swords (off until a chance is set)
         broadcast(sl, ANNOUNCE_RANGE, Component.translatable("message.anime_multiverse.peak_altar.unseals").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
         setChanged();
     }

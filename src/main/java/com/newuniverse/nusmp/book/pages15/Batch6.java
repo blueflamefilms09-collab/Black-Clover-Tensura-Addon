@@ -294,7 +294,7 @@ public final class Batch6 {
                 List<LivingEntity> foes = c.foes(at, 6);
                 if (foes.isEmpty()) return c.fail("No one wandered into the encounter.");
                 c.circle(0.9f);
-                c.fx(VfxShape.GAME_BOARD, at.add(0, 0.05, 0), at, 40, 6f);
+                c.book.vfx(c.caster, VfxShape.GAME_BOARD, at.add(0, 0.05, 0), at, 40, 6f);      // past the size limit of fx(): as wide as it hurts
                 // every foe on the board rolls its own d20: a low roll for the foe is a hard hit, a high roll nearly dodges it
                 int worst = 20;
                 for (LivingEntity t : foes) {
@@ -316,7 +316,7 @@ public final class Batch6 {
                     Pages15Kit.line(Tier.MID, 16, 1.2, VfxShape.SPATIAL_FX1, Pages15Kit.effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1)))).withCooldown(220).withAnim("thrust"),
             Pages15Kit.mid("blackout", "Blackout", Pages15Kit.cast(Tier.MID, c -> {
                 ServerPlayer p = c.caster;
-                Vec3 dest = c.aim(20), from = p.position();
+                Vec3 dest = com.newuniverse.nusmp.book.GrimoireBook.spot(p, 20), from = p.position();
                 List<ServerPlayer> who = new ArrayList<>();
                 who.add(p);
                 for (ServerPlayer a : p.serverLevel().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(5), x -> x != p && x.isAlive() && !x.isSpectator() && x.isAlliedTo(p))) {
@@ -389,6 +389,7 @@ public final class Batch6 {
                 return true;
             })).withCooldown(100).withAnim("thrust"),
             Pages15Kit.starter("borrowed_second", "Borrowed Second", Pages15Kit.cast(Tier.STARTER, c -> {
+                if (com.newuniverse.nusmp.book.TimeGifts.borrowedSecond(c.book, c.inst, c.caster)) return true;
                 Pages15Kit.leech(3f).apply(c.caster, c.caster);
                 c.caster.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0));
                 c.circle(0.7f);

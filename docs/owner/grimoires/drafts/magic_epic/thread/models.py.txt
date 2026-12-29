@@ -1,0 +1,33 @@
+"""Rouge, the cat of red thread: big head, tall ears, a tail that ends as a thread. Built and baked in Blender through spell_lib: python -W ignore models.py out
+Front +z, up +y, one unit = 2 texture pixels."""
+import sys; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender')
+import spell_lib; from spell_lib import *
+def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
+R['yarn'] = ramp('32040C 5A0814 860F1E B01A2A D23A40 F06A62'); R['deep'] = ramp('1E0308 3A0610 580A18 7A1220'); R['blush'] = ramp('7A1624 B03440 DC6A68 F6A098')
+old = spell_lib.paint
+def paint(f, light):
+    im = old(f, light); h, w = light.shape; g = seed(f['id'], 7)
+    if f['mat'] in ('yarn', 'deep'):                      # rows of wound thread: every other row lighter, a slant, a few loose stitches
+        y, x = np.mgrid[0:h, 0:w]; row = (y + (x + int(g.integers(0, 4))) // 4) % 2; r = R[f['mat']]; v = .13 + .17 * row + .40 * light + (g.random((h, w)) - .5) * .07 + .18 * ((g.random((h, w)) > .95) & (row == 1)); im[..., :3] = r[np.clip((v * len(r)).astype(int), 0, len(r) - 1)]
+    if f['art'] == 'face' and f['side'] == 'front':       # two big slanted eyes, a small nose
+        c = w // 2
+        for s in (-1, 1):
+            for a in range(4):
+                for b in range(3):
+                    q = c + (2 + b if s > 0 else -3 - b); k = 3 + a - (b == 2)
+                    im[k, q, :3] = (30, 4, 8) if a == 0 else (255, 226, 120) if b != 1 else (52, 10, 10) if a > 0 else (255, 190, 70)
+        pass
+    if f['art'] == 'lid' and f['side'] == 'front': im[..., :3] = R['yarn'][2]; im[2, 1:-1, :3] = (26, 3, 6); im[3, 0, :3] = im[3, -1, :3] = (26, 3, 6)
+    return im
+spell_lib.paint = paint
+model('thread_cat')
+b = bone('body', -1, 0, 0, -1); box(b, 0, 0, -1.4, 6, 3.4, 6, 'yarn'); box(b, 0, 2.6, -1.0, 5, 3, 4.6, 'yarn'); box(b, 0, 4.6, -.4, 4.2, 2.4, 3.6, 'yarn'); mirror(lambda s: box(b, 2.75 * s, .05, .1, 1.7, 2.7, 4.2, 'yarn')); mirror(lambda s: box(b, 2.6 * s, 0, 2.6, 1.6, 1, 1.4, 'deep'))
+h = bone('head', b, 0, 6.6, -.2); box(h, 0, 6.2, .2, 8, 6, 6, 'yarn', art='face'); box(h, 0, 6.4, 3.4, 3, 1.7, .8, 'yarn'); box(h, 0, 7.55, 3.75, 1, .7, .5, 'blush')
+l = bone('lid', h, 0, 9.4, 2.5); mirror(lambda s: box(l, 1.75 * s, 8.2, 3.28, 2.1, 2.6, .2, 'yarn', art='lid'))
+for s, n in ((1, 'r'), (-1, 'l')):
+    p = bone('paw' + n, b, 1.1 * s, 4.8, 1.2); box(p, 1.1 * s, .4, 1.5, 1.6, 4.8, 1.7, 'yarn'); box(p, 1.1 * s, 0, 1.8, 1.8, 1.1, 2.3, 'deep')
+for s, n in ((1, 'r'), (-1, 'l')):
+    e = bone('ear' + n, h, 2.4 * s, 12, 0); box(e, 2.4 * s, 11.8, 0, 2.6, 1.8, 1.4, 'yarn'); box(e, 2.6 * s, 13.4, 0, 1.8, 1.6, 1.2, 'yarn'); box(e, 2.8 * s, 14.8, 0, 1, 1.4, 1, 'deep'); box(e, 2.35 * s, 12, .72, 1.2, 1.8, .15, 'blush')
+q = b; y, z = 1, -4.4
+for k, (n, w) in enumerate((('ta', 1.5), ('tb', 1.4), ('tc', 1.2))): q = bone(n, q, 0, y, z); box(q, 0, y - w / 2, z - 1.9, w, w, 4.2, 'yarn' if k < 2 else 'deep'); z -= 3.8
+finish(sys.argv[1], 'magic_kit_draft', 256)

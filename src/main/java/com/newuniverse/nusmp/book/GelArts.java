@@ -235,6 +235,7 @@ public final class GelArts {
         p.addEffect(new MobEffectInstance(MobEffects.JUMP, ticks, 1));
         b.castCircle(p, 1f);
         VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.GEL_FX3, p, p.position().add(0, 1, 0), COLOR, 30, 1.2f);
+        VfxSpawn.extra(p.serverLevel(), com.newuniverse.nusmp.vfx.SpellArts.now(), com.newuniverse.nusmp.vfx.SpellLooks.ZONE, p, p.position(), ticks, 1.2f);      // the new look is worn as long as the skin holds
         return true;
     }
 
@@ -287,7 +288,7 @@ public final class GelArts {
             LivingEntity goal = null;
             double best = 1e9;
             for (LivingEntity t : foes) { double d = t.distanceToSqr(old); if (d < best) { best = d; goal = t; } }
-            Vec3 want = goal != null ? goal.position() : GrimoireBook.aim(p, 18);
+            Vec3 want = goal != null ? goal.position() : GrimoireBook.spot(p, 18);
             if (goal == null && want.distanceTo(p.position()) > 20) want = p.position();
             Vec3 step = want.subtract(old).multiply(1, 0, 1);
             if (step.length() > 0.6) old = old.add(step.normalize().scale(huge ? 1.5 : 1.3));

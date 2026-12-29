@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    { "id": "anime_multiverse:devil_core_lucifero", "required": false }
+    {
+      "id": "anime_multiverse:devil_core_lucifero",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:trophy_lucifero",
+      "required": false
+    }
   ]
 }

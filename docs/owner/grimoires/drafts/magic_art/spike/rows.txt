@@ -1,0 +1,15 @@
+attribute_bolt SPIKE_FX1=cast SPIKE_FX3=burst*2
+attribute_cut SPIKE_FX1=cast
+attribute_field SPIKE_FX2=zone! MAGIC_CIRCLE=hide
+attribute_domain SPIKE_FX3=zone*3:36
+attribute_guard SPIKE_FX3=zone
+spike_eruption SPIKE_FX1=front:36 SPIKE_FX3=burst*2
+spike_wall SPIKE_FX2=front!:170 SPIKE_FX3=hide
+spike_urchin SPIKE_FX1=cast SPIKE_FX3=burst*.75:24
+spike_armor SPIKE_FX3=zone:400
+spike_impaling_field SPIKE_FX2=zone!:100 SPIKE_FX3=burst*2
+spike_jab SPIKE_FX1=cast
+spike_vault SPIKE_FX2=front!:22
+spike_lance SPIKE_FX1=cast
+spike_snare SPIKE_FX2=zone!
+spike_garden SPIKE_FX2=zone! MAGIC_CIRCLE=hide

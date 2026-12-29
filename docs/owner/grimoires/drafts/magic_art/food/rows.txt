@@ -1,0 +1,16 @@
+food_strike FOOD_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*4
+fork_skewer FOOD_FX1=cast FOOD_FX3=burst
+carving_cleave FOOD_FX1=hide FOOD_FX3=hide +front:14
+pie_barrage FOOD_FX1=cast FOOD_FX3=burst*3
+rotten_feast FOOD_FX1=cast FOOD_FX3=burst FOOD_FX2=zone
+starving_rush FOOD_FX1=cast:24
+hearty_meal FOOD_FX3=burst FOOD_FX2=zone
+full_stomach FOOD_FX3=zone:40
+silver_platter FOOD_FX2=front:100 FOOD_FX3=burst*2
+banquet_table FOOD_FX3=hide FOOD_FX2=front:160
+glutton_s_banquet FOOD_MAW=hide FOOD_FX2=front:60 FOOD_FX3=burst
+midnight_feast FOOD_FX2=front:100 FOOD_FX3=burst
+mana_munch FOOD_FX1=cast FOOD_FX3=burst*3
+restoring_plate ELF_CIRCLE=front:40
+spice_burst FOOD_FX3=zone*3:24
+syrup_flood FOOD_FX2=zone*3:80!

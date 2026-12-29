@@ -1,0 +1,15 @@
+magma_bullet +cast@20:14
+magma_pool MAGMA_FX2=zone MAGIC_CIRCLE=hide
+eruption MAGMA_FX3=front:30
+lava_lance +cast@28:14
+volcanic_bomb MAGMA_FX1=cast MAGMA_FX3=burst:28
+ember_splash MAGMA_FX1=front:18
+lava_whip MAGMA_FX1=cast:20
+molten_stride MAGMA_FX1=cast:40
+obsidian_crust SPIRIT_AURA=zone:200
+magma_geyser MAGMA_FX3=burst:34
+slag_shower MAGMA_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+molten_fist MAGMA_FX1=cast:18 +burst@3.5:16
+lava_flow MAGMA_FX3=front:60
+pyroclastic_surge MAGMA_FX1=front:34
+supervolcano MAGMA_FX3=zone*3:50

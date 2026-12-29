@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class UltimateConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, SNEAK_CANCEL, EXHAUST_AFTER, HIT_PLAYERS, KINGDOM_ANIMATIONS, SHOW_IN_CHARACTER_GRIMOIRES;
+    public static final ModConfigSpec.BooleanValue ENABLED, SNEAK_CANCEL, EXHAUST_AFTER, HIT_PLAYERS, KINGDOM_ANIMATIONS, SHOW_IN_CHARACTER_GRIMOIRES, SEALING_CRUSH;
     public static final ModConfigSpec.IntValue MAX_SIMULTANEOUS, COOLDOWN_TICKS;
     public static final ModConfigSpec.DoubleValue WINDUP_SCALE, RADIUS_SCALE, DAMAGE_SCALE, INTERRUPT_FRACTION, GATE_STRICTNESS;
 
@@ -44,6 +44,9 @@ public final class UltimateConfig {
         SHOW_IN_CHARACTER_GRIMOIRES = b.comment("A grimoire bound to a character (Yuno, Noelle, Asta ...) whose spell set does not list the Ultimate page used to hide it. true = it shows the Ultimate of the character's OWN attribute(s)",
                 "(his book or books); the Ultimates of other attributes stay hidden there. false = the old behaviour (hidden in every character grimoire that has a spell set). Plain and basic grimoires always show it.")
                 .define("showInCharacterGrimoires", true);
+        SEALING_CRUSH = b.comment("The Ultimate of Sealing Magic (Grand Seal of Ages) closes round the foe the caster faces and crushes it three times (8, 14, 32 raw, one second apart; under 20 percent health it kills, never a boss or a player).",
+                "false = the old control spell: 14 blocks round the caster, 14 raw in all.")
+                .define("sealingCrush", true);
         b.pop();
         SPEC = b.build();
     }
@@ -92,6 +95,10 @@ public final class UltimateConfig {
 
     public static boolean showInCharacterGrimoires() {
         try { return SHOW_IN_CHARACTER_GRIMOIRES.get(); } catch (RuntimeException notLoaded) { return true; }
+    }
+
+    public static boolean sealingCrush() {
+        try { return SEALING_CRUSH.get(); } catch (RuntimeException notLoaded) { return true; }
     }
 
     public static double gateStrictness() {

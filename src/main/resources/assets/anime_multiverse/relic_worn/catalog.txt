@@ -864,6 +864,7 @@ fx anime:spade_war_coat spark
 fx anime:devil_bound_coat_hood ember
 fx anime:devil_bound_coat ember
 fx mode_wind_spirit_dive leaf
+fx mode_wind_zephyr leaf
 fx mode_fire_spirit_dive ember
 fx mode_demon wisp
 fx mode_lightning_god spark
@@ -957,6 +958,7 @@ item anime:devil_bound_coat anime_cloak_devil
 item anime:devil_bound_coat_leggings none
 item anime:devil_bound_coat_boots none
 item mode_wind_spirit_dive wings_wind crown_starblades
+item mode_wind_zephyr wings_wind_left crown_starblades_left
 item mode_fire_spirit_dive wings_dragon flame_hair
 item mode_demon horn_demon wing_demon
 item mode_lightning_god crown_bolts
@@ -1063,6 +1065,7 @@ ipal anime:devil_bound_coat 0C0C0C CC0C24 FF2038
 ipal anime:devil_bound_coat_leggings 0C0C0C CC0C24 FF2038
 ipal anime:devil_bound_coat_boots 0C0C0C CC0C24 FF2038
 ipal mode_wind_spirit_dive 7FD8B0 F0FFF4 B8FFE0
+ipal mode_wind_zephyr 7FD8B0 F0FFF4 B8FFE0
 ipal mode_fire_spirit_dive 8A2A10 FF9A30 FF5A18
 ipal mode_demon 0C0C10 3A0A12 E02030
 ipal mode_lightning_god D8D060 FFF8B0 FFF060
@@ -1169,6 +1172,7 @@ itier anime:devil_bound_coat 6
 itier anime:devil_bound_coat_leggings 6
 itier anime:devil_bound_coat_boots 6
 itier mode_wind_spirit_dive 5
+itier mode_wind_zephyr 5
 itier mode_fire_spirit_dive 5
 itier mode_demon 6
 itier mode_lightning_god 5

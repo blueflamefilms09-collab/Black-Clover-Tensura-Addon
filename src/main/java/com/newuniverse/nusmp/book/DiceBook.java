@@ -181,7 +181,7 @@ public class DiceBook extends GrimoireBook {
         for (int k = 0; k < 3; k++) {
             int kk = k;
             SpellRuntime.later(p.serverLevel(), k * 20, () -> {
-                if (!t.isAlive() || !p.isAlive()) return;
+                if (!t.isAlive() || !p.isAlive() || bonus[0] < 0 && SpellFixes.on()) return;      // a 1 ended the streak: no more dice
                 int roll = d20(p), total = roll + mod + bonus[0];
                 showD20(p, t.position().add(0, 0.6 + kk * 0.3, 0), roll, 0.9f);
                 p.displayClientMessage(Component.literal("🎲 #" + (kk + 1) + ": " + roll + " +" + (mod + bonus[0]) + " = " + total

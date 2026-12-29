@@ -43,7 +43,7 @@ public final class MultiverseProfile {
 
     public static int step(Player p) { return KnightRank.step(rank(p), rankClass(p)); }
 
-    public static String describeRank(Player p) { return KnightRank.describe(rank(p), rankClass(p)); }
+    public static String describeRank(Player p) { return com.newuniverse.nusmp.exam.ExamBook.applicant(p) ? "Applicant" : KnightRank.describe(rank(p), rankClass(p)); }
 
     public static void setRank(ServerPlayer p, KnightRank rank, int cls) {
         if (rank == KnightRank.WIZARD_KING && !WizardKing.appointing) { WizardKing.appoint(p.getServer(), p); return; }   // 1.6.0: one Wizard King on the server

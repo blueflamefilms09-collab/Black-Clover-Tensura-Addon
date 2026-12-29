@@ -1,0 +1,8 @@
+p='look/HqStorm.java'; h=open(p).read()
+def rep(a,b,n=1):
+    global h
+    assert a in h,a[:90]; h=h.replace(a,b,n)
+rep("- 0.24f) / 0.24f)","- 0.36f) / 0.20f)")
+rep("float o = 0.35f + (0.25f + 0.10f * i) * u","float o = 0.80f + (0.22f + 0.10f * i) * u")
+rep("there(WHITE, 0.98f * (1 - smooth(v * 1.5f))), there(RAIN, 0.95f","there(RAIN, 0.95f * (1 - smooth(v * 1.5f))), there(FOG, 0.9f")
+open(p,'w').write(h)

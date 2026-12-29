@@ -1,0 +1,14 @@
+h=open('HqStorm.java').read()
+def rep(a,b):
+    global h
+    assert a in h,a[:80]; h=h.replace(a,b)
+i=h.index("        for (int j = 0; j < 5; j++) for (int i = 0; i <= n; i++) {               // the body of the blade"); j=h.index("        m.net(SOFT, false, n + 1);\n        for (int k = 0; k < 3; k++) {",i)
+h=h[:i]+"""        int fine = m.some(96, 48);
+        for (int j = 0; j < 5; j++) for (int i = 0; i <= fine; i++) {            // the body of the blade: a hard jagged edge in front, thinning out behind
+            float a = i % fine * TAU / fine, f = j == 1 ? 0.045f : j * j / 16f, mid = 0.5f + 0.5f * cos(a - FAST), tooth = 0.30f * rnd(i % fine, 366) * (0.4f + mid) * (j < 2 ? 1 : 0) * (u < 0 ? 0.3f : 1), tear = 0.65f + 0.35f * sin(a * 9 + 3 * f + spin); leaf(0, a, f + tooth / Math.max(0.3f, len), out, len * 1.05f, 1.0f, 0.75f * (0.6f + 0.6f * mid) * (1 - 0.55f * end), spin);
+            m.node(FACE[0], FACE[1], FACE[2], 0.5f, 0.5f, alpha(blend(j == 0 ? 0xFFDDE8F0 : 0xFF5F7B98, 0xFF2A3B52, smooth(f * 1.4f)), on * gone * (j == 0 ? 0.55f + 0.4f * mid : 0.82f * (1 - f) * tear) * near(m, FACE[0], FACE[1], FACE[2])));
+        }
+        m.net(SOFT, false, fine + 1);
+"""+h[j+len("        m.net(SOFT, false, n + 1);\n"):]
+rep("(1 - smooth((g - 0.40f) / 0.60f)) * near(m, ox","(1 - smooth((g - 0.25f) / 0.50f)) * near(m, ox")
+open('HqStorm.java','w').write(h)

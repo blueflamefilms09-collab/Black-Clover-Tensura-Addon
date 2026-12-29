@@ -185,9 +185,20 @@ public final class SpiritBond {
     }
 
     /** Stage 3: the spirit dissolves. The bond, trust and slot are lost. */
+    private static void clear(CompoundTag d) {
+        for (String k : new String[]{"nusmp_spirit_trait", "nusmp_spirit_trust", "nusmp_spirit_incarnate", "nusmp_spirit_name", "nusmp_spirit_fatigue", "nusmp_spirit_kind"}) d.remove(k);
+    }
+
+    /** Admin: the bond on record is gone (the slot is the caller's business). */
+    public static void forget(ServerPlayer p) {
+        CompoundTag d = data(p);
+        clear(d);
+        save(p, d);
+    }
+
     private static void dissolve(ServerPlayer p, CompoundTag d) {
         String spirit = d.getString("nusmp_spirit_kind");
-        for (String k : new String[]{"nusmp_spirit_trait", "nusmp_spirit_trust", "nusmp_spirit_incarnate", "nusmp_spirit_name", "nusmp_spirit_fatigue", "nusmp_spirit_kind"}) d.remove(k);
+        clear(d);
         SpiritSlots slots = SpiritSlots.get(p.getServer());
         if (p.getUUID().equals(slots.owner(spirit))) slots.release(spirit);
         p.getServer().getPlayerList().broadcastSystemMessage(Component.literal(spirit + " has dissolved from over-pulling. It is free to choose another mage.").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);

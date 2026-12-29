@@ -98,6 +98,12 @@ public final class DreamWorld {
         long lastManifest = -100;
         int nextManifest;
         boolean over;
+        /** The page that opened it: what is sent later belongs to it too. */
+        final com.newuniverse.nusmp.vfx.SpellArts.Cast art = com.newuniverse.nusmp.vfx.SpellArts.now();
+
+        void send(ServerLevel level, VfxShape shape, Vec3 from, Vec3 to, int color, int ticks, float power) {
+            com.newuniverse.nusmp.vfx.SpellArts.during(art, () -> { VfxSpawn.send(level, shape, from, to, color, ticks, power); return true; });
+        }
 
         Session(UUID caster, GrimoireBook book, ManasSkillInstance inst, int mode, int slot, int radius, boolean grand, long end) {
             this.caster = caster; this.book = book; this.inst = inst; this.mode = mode; this.slot = slot; this.radius = radius;
@@ -338,7 +344,7 @@ public final class DreamWorld {
                 Vec3 c = Vec3.atBottomCenterOf(s.center.above());
                 RandomSource r = dream.getRandom();
                 Vec3 at = c.add((r.nextDouble() - 0.5) * s.radius * 1.4, 0, (r.nextDouble() - 0.5) * s.radius * 1.4);
-                VfxSpawn.send(dream, VfxShape.DREAM_MANIFEST, at, at.add(0, 1, 0), 0xFFB8E0FF, 20, 0.6f);
+                s.send(dream, VfxShape.DREAM_MANIFEST, at, at.add(0, 1, 0), 0xFFB8E0FF, 20, 0.6f);
             }
         }
     }
@@ -373,7 +379,7 @@ public final class DreamWorld {
         t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 2));
         WikiSpells.drainMana(t, 0.1);
         s.book.hurt(s.inst, caster, t, s.mode, 4f + t.getMaxHealth() * 0.05f);
-        VfxSpawn.send((ServerLevel) t.level(), VfxShape.DREAM_MANIFEST, t.position(), t.position().add(0, 2, 0), 0xFFFF7AC8, 24, 1.4f);
+        s.send((ServerLevel) t.level(), VfxShape.DREAM_MANIFEST, t.position(), t.position().add(0, 2, 0), 0xFFFF7AC8, 24, 1.4f);
         if (t instanceof ServerPlayer sp) sp.displayClientMessage(Component.literal("Your mind cracks under the dream.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD), false);
     }
 
@@ -462,12 +468,13 @@ public final class DreamWorld {
         ServerLevel dream = server.getLevel(DIMENSION);
         Vec3 c = Vec3.atBottomCenterOf(s.center.above());
         if (dream != null) {
+            VfxSpawn.stop(dream, s.art, c, null, PASTEL);                  // its sky goes with it
             if (why == Ending.SHATTERED || why == Ending.TORN) {
-                VfxSpawn.send(dream, VfxShape.DREAM_SHATTER, c, c.add(0, s.radius, 0), PASTEL, 30, s.radius);
+                s.send(dream, VfxShape.DREAM_SHATTER, c, c.add(0, s.radius, 0), PASTEL, 30, s.radius);
                 dream.playSound(null, s.center, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 3f, 0.6f);
                 dream.playSound(null, s.center, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 3f, 0.8f);
             } else {
-                VfxSpawn.send(dream, VfxShape.DREAM_TRANSITION, c, c.add(0, 1, 0), PASTEL, 30, s.radius * 0.8f);
+                s.send(dream, VfxShape.DREAM_TRANSITION, c, c.add(0, 1, 0), PASTEL, 30, s.radius * 0.8f);
             }
         }
         ServerPlayer caster = server.getPlayerList().getPlayer(s.caster);
@@ -555,7 +562,7 @@ public final class DreamWorld {
         if (caster == null) return;
         p.getServer().execute(() -> {
             if (own == null) caster.displayClientMessage(Component.literal("You read " + p.getName().getString() + "'s thoughts...").withStyle(ChatFormatting.LIGHT_PURPLE), false);
-            manifest(caster, s, m, false);
+            com.newuniverse.nusmp.vfx.SpellArts.during(com.newuniverse.nusmp.vfx.SpellArts.of("book_dream", "imagination_manifestation", caster.getYRot()), () -> manifest(caster, s, m, false));      // said or cast, it looks the same
         });
     }
 
@@ -580,7 +587,8 @@ public final class DreamWorld {
         Vec3 at = focus != null ? focus.position() : GrimoireBook.aim(p, 20);
         for (ServerPlayer w : level.getEntitiesOfClass(ServerPlayer.class, new AABB(s.center).inflate(s.radius + 4)))
             w.displayClientMessage(Component.literal("✦ " + p.getName().getString() + " imagines " + m.what + "!").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC), true);
-        VfxSpawn.send(level, VfxShape.DREAM_MANIFEST, at, at.add(0, 2, 0), m.color, 24, m == Manifest.TEDDY || m == Manifest.WALL ? 2.4f : 1.6f);
+        Vec3 before = p.getLookAngle().multiply(1, 0, 1), show = m == Manifest.FEAST ? p.position().add(before.scale(2)) : m == Manifest.WALL ? p.position().add(before.normalize().scale(3)) : at;      // where its blocks will stand
+        VfxSpawn.send(level, VfxShape.DREAM_MANIFEST, show, show.add(0, 2, 0), m.color, 24, m == Manifest.TEDDY || m == Manifest.WALL ? 2.4f : 1.6f);
         level.playSound(null, BlockPos.containing(at), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.5f, 1.4f);
         int keep = 160;
         switch (m) {

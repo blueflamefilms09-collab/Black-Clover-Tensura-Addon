@@ -1,0 +1,15 @@
+/** What the picture does when something heavy lands: it is not cut, it is dented. The middle is pressed in and springs back, and one ring of bent air runs outwards. Same place in the frame as SpaceCut, no Minecraft in it. */
+public final class SpaceDent {
+    private SpaceDent() {}
+    private static float[] copy = new float[0];
+    /** c = ticks since the blow (nothing after 9), (cx, cy) = the blow on the screen, R = its size in picture points, power 0..1. */
+    public static void dent(float[] rgb, int W, int H, float cx, float cy, float R, float c, float power) {
+        if (c < 0 || c > 9 || power <= 0) return; if (copy.length != rgb.length) copy = new float[rgb.length]; System.arraycopy(rgb, 0, copy, 0, rgb.length);
+        float in = power * .85f * (float) (Math.exp(-c * .42) * Math.cos(c * 1.05)), ring = R * (.45f + .62f * c), wide = R * .24f, wave = power * .16f * R * (float) Math.exp(-c * .38), flash = c < .5f && power >= .7f ? power : 0;
+        for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { float X = x - cx, Y = y - cy, d = (float) Math.sqrt(X * X + Y * Y) + 1e-3f, g = (float) Math.exp(-d * d / (R * R * 1.3f)), e = (d - ring) / wide, w = (float) Math.exp(-e * e), z = 1 + in * g - wave * e * w * 1.6f / d; int o = (y * W + x) * 3, s = (fold(Math.round(cy + Y * z), H) * W + fold(Math.round(cx + X * z), W)) * 3;
+            float shade = 1 - .55f * Math.max(0, in) * g, light = wave / R * 260 * w * (Y < 0 ? 1 : .35f) * (e > 0 ? 1 : .3f);
+            for (int k = 0; k < 3; k++) rgb[o + k] = Math.min(255, copy[s + k] * shade + light * (k == 0 ? .62f : k == 1 ? .34f : 1));
+            if (flash > 0) { float lum = (copy[s] * .3f + copy[s + 1] * .55f + copy[s + 2] * .15f), v = Math.max(0, 1 - lum / 26) * 1.5f; for (int k = 0; k < 3; k++) { float f = Math.min(1, v) * (k == 0 ? 214 : k == 1 ? 176 : 255); rgb[o + k] += (f - rgb[o + k]) * flash * .95f * g; } } }     // for half a tick light and dark change places round the blow
+    }
+    private static int fold(int v, int n) { v = v < 0 ? -v : v >= n ? 2 * n - 2 - v : v; return Math.max(0, Math.min(n - 1, v)); }
+}

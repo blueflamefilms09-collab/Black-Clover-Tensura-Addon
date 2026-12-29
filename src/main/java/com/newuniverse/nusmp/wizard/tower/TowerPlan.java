@@ -26,7 +26,7 @@ public final class TowerPlan {
     /** One cell of a column: how high, and the number of its block in {@link #names} (0 = leave the world alone). */
     public interface Cell { void at(int y, int id); }
 
-    private static final class Holder { static final TowerPlan PLAN = load(); }
+    private static final class Holder { static final TowerPlan PLAN = read(FILE); }
 
     public static TowerPlan get() { return Holder.PLAN; }
 
@@ -50,8 +50,9 @@ public final class TowerPlan {
         }
     }
 
-    private static TowerPlan load() {
-        try (InputStream raw = TowerPlan.class.getResourceAsStream(FILE)) {
+    /** Any building written by the script in this form (the exam's coliseum too). */
+    public static TowerPlan read(String file) {
+        try (InputStream raw = TowerPlan.class.getResourceAsStream(file)) {
             if (raw == null) throw new IOException("not in the build");
             DataInputStream in = new DataInputStream(new GZIPInputStream(raw));
             int[] h = new int[6];
@@ -60,7 +61,7 @@ public final class TowerPlan {
             for (int n = in.readUnsignedByte(); n > 0; n--) names.add(new String(in.readNBytes(in.readUnsignedShort()), StandardCharsets.UTF_8));
             return new TowerPlan(h[0], h[1], h[2], h[3], h[4], h[5], names, in.readAllBytes());
         } catch (IOException e) {
-            throw new IllegalStateException("The Grimoire Tower's plan " + FILE + " cannot be read", e);
+            throw new IllegalStateException("The building plan " + file + " cannot be read", e);
         }
     }
 

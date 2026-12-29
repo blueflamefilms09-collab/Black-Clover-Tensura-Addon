@@ -1,0 +1,15 @@
+chain_strike CHAIN_FX1=cast:24 MAGIC_CIRCLE_EXPLOSION=burst*2.4
+chain_whip CHAIN_FX1=cast:20
+scorpio_chain CHAIN_FX1=cast:20 CHAIN_FX3=burst*1.5:24
+pitless_viper CHAIN_FX1=cast:14 CHAIN_FX3=burst*1.3:26
+kunai_chains CHAIN_FX1=cast:24! MAGIC_CIRCLE_EXPLOSION=burst*2.8:18
+heavy_chain CHAIN_FX1=cast:12 CHAIN_FX3=zone*2.7:30
+grapple_chain CHAIN_FX1=cast:16 CHAIN_FX3=burst*1.5:18
+chain_aegis CHAIN_FX2=zone
+chain_armament CHAIN_FX3=zone
+chain_cage CHAIN_FX2=zone
+iron_chain_formation CHAIN_FX1=cast:18! CHAIN_FX2=zone CHAIN_FX3=burst
+chain_reckoning CHAIN_FX2=zone CHAIN_FX1=cast:20 CHAIN_FX3=burst*1.5:24
+chain_hook_throw CHAIN_FX1=cast CHAIN_FX3=frontburst*1.7:20
+chain_whirl CHAIN_FX3=zone*3
+chain_downpour CHAIN_FX2=zone MAGIC_CIRCLE=hide

@@ -116,7 +116,7 @@ public final class WikiSpells {
         }
         SpellRuntime.zone(p.serverLevel(), ticks, 1, age -> {
             if (!t.isAlive()) return;
-            Vec3 want = GrimoireBook.aim(p, 12), d = want.subtract(t.position()).multiply(1, 0, 1);
+            Vec3 want = GrimoireBook.spot(p, 12), d = want.subtract(t.position()).multiply(1, 0, 1);
             if (d.lengthSqr() > 0.5) { Vec3 v = d.normalize().scale(0.18); t.setDeltaMovement(v.x, t.getDeltaMovement().y, v.z); t.hurtMarked = true; }
             if (age % 20 == 0) b.vfx(p, VfxShape.THREAD_STRINGS, p.getEyePosition().add(p.getViewVector(1f).scale(0.6)).add(0, -0.3, 0), t.position().add(0, t.getBbHeight() / 2, 0), 22, 1f);
         });
@@ -144,7 +144,7 @@ public final class WikiSpells {
         if (!GrimoireBook.control(p)) return false;
         int ticks = BalanceLaw.controlTicks(t, 70);
         root(t, 70);
-        if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", t.level().getGameTime() + ticks);
+        if (t instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(t, t.level().getGameTime() + ticks);
         b.hurt(i, p, t, mode, 5f);
         b.castCircle(p, 0.8f);
         b.vfx(p, VfxShape.SEAL_CHAINS, com.newuniverse.nusmp.seal.SealColor.of(p).argb(), t.position().add(0, t.getBbHeight() / 2, 0), t.position(), ticks, Math.max(0.8f, t.getBbHeight() / 1.8f));
@@ -160,7 +160,7 @@ public final class WikiSpells {
         SpellRuntime.later(p.serverLevel(), 24, () -> {
             if (!t.isAlive()) return;
             drainMana(t, BalanceLaw.isBoss(t) ? 0.1 : 0.3);
-            if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", t.level().getGameTime() + (BalanceLaw.isBoss(t) ? 20 : 120));
+            if (t instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(t, t.level().getGameTime() + (BalanceLaw.isBoss(t) ? 20 : 120));
             t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 1));
             b.hurt(i, p, t, mode, 14f);
         });
@@ -523,7 +523,7 @@ public final class WikiSpells {
     // ================================================================ Shadow Magic (Nacht)
     /** Dark Garden Invitation: you sink into your shadow and rise from the shadow where you aim (allies at your side come along). */
     public static boolean darkGardenInvitation(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        Vec3 from = p.position(), to = GrimoireBook.aim(p, 24);
+        Vec3 from = p.position(), to = GrimoireBook.spot(p, 24);
         if (!p.level().noCollision(p, p.getBoundingBox().move(to.subtract(from)))) to = to.add(0, 1, 0);
         if (!p.level().noCollision(p, p.getBoundingBox().move(to.subtract(from)))) { GrimoireBook.fail(p, "No shadow there to rise from."); return false; }
         b.vfx(p, VfxShape.SHADOW_POOL, from, from.add(0, 1, 0), 30, 1.4f);
@@ -613,7 +613,9 @@ public final class WikiSpells {
             CottonCloudEntity.spawn(sl, CottonCloudEntity.BURST, to.add(0, 0.2, 0), 1.0f, 24);
             for (LivingEntity e : GrimoireBook.around(p, to, 2.2)) {
                 b.hurt(i, p, e, mode, 6f);
-                int ticks = BalanceLaw.controlTicks(e, 60);
+                int ticks = CottonWork.on() ? CottonWork.sleep(e, MagicWorkRules.sleep("sleeping_sheep_strike"), true) : 0;
+                if (ticks > 0) continue;
+                ticks = BalanceLaw.controlTicks(e, 60);
                 e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 4));
                 e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, ticks, 0));
                 e.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, ticks, 2));
@@ -629,12 +631,17 @@ public final class WikiSpells {
         Vec3 base = p.position().add(0, -0.05, 0);
         CottonCloudEntity.spawn(sl, CottonCloudEntity.PLATFORM, base, 1.5f, 110);
         CottonSheepEntity.cooks(sl, base.add(0, 0.4, 0), 3, 1.5, 110);
-        for (Player a : p.serverLevel().getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(7), x -> x == p || x.isAlliedTo(p))) {
-            BalanceLaw.heal(a, a.getMaxHealth() * 0.2f);
-            a.getFoodData().eat(8, 0.8f);
-            a.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
-        }
+        com.newuniverse.nusmp.vfx.VfxSpawn.moment(sl, com.newuniverse.nusmp.vfx.SpellArts.now(), new java.util.BitSet(), 0, 110, p.position(), null, 1.5f, 0xFFF4E6);   // its own drawing stands where it was cooked
+        List<Player> friends = p.serverLevel().getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(7), x -> x == p || x.isAlliedTo(p));
+        if (CottonWork.on()) CottonWork.serve(sl, base.add(0, 0.4, 0), friends, f -> { meal((Player) f); CottonWork.refresh(f, MagicWorkRules.PLATE_MANA); });
+        else friends.forEach(WikiSpells::meal);
         return true;
+    }
+
+    private static void meal(Player a) {
+        BalanceLaw.heal(a, a.getMaxHealth() * 0.2f);
+        a.getFoodData().eat(8, 0.8f);
+        a.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
     }
 
     /** Sheep Bondage: a cotton sheep leaps at the foe, hugs it, and a cocoon of cotton holds it. */
@@ -664,6 +671,7 @@ public final class WikiSpells {
         CottonCloudEntity cloud = CottonCloudEntity.spawn(sl, CottonCloudEntity.RIDE, p.position().add(0, -0.1, 0), 1.2f, 300);
         if (cloud == null) return false;
         p.startRiding(cloud, true);
+        com.newuniverse.nusmp.vfx.VfxSpawn.moment(sl, com.newuniverse.nusmp.vfx.SpellArts.now(), new java.util.BitSet(), 0, 300, cloud.position().add(0, 0.65, 0), cloud, 1.2f, 0xFFF4E6);   // its own drawing hangs on the cloud, 0 = the seat
         int seats = 1;
         for (Player a : sl.getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(5), x -> x != p && x.isAlliedTo(p))) {
             if (seats >= 4) break;
@@ -679,11 +687,14 @@ public final class WikiSpells {
         b.castCircle(p, 1.3f);
         b.vfx(p, VfxShape.FOOD_MAW, c, c.add(look), 40, 1.2f);
         SpellRuntime.zone(p.serverLevel(), 30, 1, age -> {
+            int n = 0;
             for (Projectile pr : enemyShots(p, new AABB(c, c).inflate(4))) {
                 pr.discard();
                 giveManaFrac(p, 0.06);
                 BalanceLaw.heal(p, 2f);
+                n++;
             }
+            if (FoodWork.on()) FoodWork.swallow(p, c, 4, 6 - n, MagicWorkRules.BANQUET_MANA, n);
             if (age == 26) for (LivingEntity t : GrimoireBook.around(p, c, 3.5)) {
                 b.hurt(i, p, t, mode, 12f);
                 giveMana(p, drainMana(t, 0.1));

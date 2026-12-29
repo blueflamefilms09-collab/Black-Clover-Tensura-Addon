@@ -82,7 +82,7 @@ public class SpatialBook extends GrimoireBook {
     static boolean gate(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         var tag = i.getOrCreateTag();
         long now = p.level().getGameTime();
-        Vec3 at = aim(p, 24).add(0, 0.1, 0);
+        Vec3 at = spot(p, 24).add(0, 0.1, 0);
         double face = PortalMomentum.facing(at.x, at.z, p.getX(), p.getZ());
         if (now > tag.getLong("GateAUntil")) {
             tag.putDouble("GAX", at.x); tag.putDouble("GAY", at.y); tag.putDouble("GAZ", at.z);

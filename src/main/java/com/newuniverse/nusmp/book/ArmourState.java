@@ -57,9 +57,9 @@ public final class ArmourState {
         AttributeEvents.playerTick(ArmourState::tick);
         AttributeEvents.death(e -> { if (e.getEntity() instanceof ServerPlayer p) end(p, ArmourRules.Drop.DEATH); });
         AttributeEvents.logout(ArmourState::onLogout);
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) onLogin(p); });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { onLogin(p); DressedPages.sync(p); } });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) onRespawn(p, e.isEndConquered()); });
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) sync(p, held(p)); });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { sync(p, held(p)); DressedPages.sync(p); } });
     }
 
     // ------------------------------------------------------------------ reading the state
@@ -102,6 +102,7 @@ public final class ArmourState {
     public static void putOn(ServerPlayer p, ArmourPolicy.Entry e, int style, boolean form, float stage) {
         ArmourRules.Held old = held(p);
         if (old != null) removeBonus(p);
+        DressedPages.clear(p);                                                // one suit at a time: the one put on now is the one that shows
         boolean look = !e.aura().isEmpty() && (!form || e.formAura());
         CompoundTag a = new CompoundTag();
         a.putString("M", e.magic());
@@ -109,11 +110,19 @@ public final class ArmourState {
         a.putBoolean("F", form);
         a.putString("A", look ? e.aura() : "");
         a.putFloat("G", stage);
-        a.putLong("T", p.level().getGameTime());
+        boolean grows = form && old != null && old.form() && old.magic().equals(e.magic());      // a dive that grows into its next stage is still the same dive: its time runs on
+        a.putLong("T", grows ? p.getPersistentData().getCompound(KEY).getLong("T") : p.level().getGameTime());
+        a.putInt(ArmourTimes.LIMIT, ArmourTimes.limit(p, e, style, form));
         p.getPersistentData().put(KEY, a);
         applyBonus(p, e, form, stage);
         sync(p, held(p));
-        say(p, form ? "anime_multiverse.armour.form_on" : "anime_multiverse.armour.on", form ? "%s." : "%s forged.", form ? e.shownFormName() : e.name().isEmpty() ? e.magic() : e.name());
+        say(p, form ? "anime_multiverse.armour.form_on" : "anime_multiverse.armour.on", form ? "%s." : "%s forged.", name(e, e.magic(), style, form));
+    }
+
+    private static String name(ArmourPolicy.Entry e, String magic, int style, boolean form) {
+        if (e == null) return magic;
+        if (!form && WindForms.MAGIC.equals(magic)) return WindForms.name(style);
+        return form ? e.shownFormName() : e.name().isEmpty() ? magic : e.name();
     }
 
     /** Takes the player's armour off (the pieces shatter out); no-op when nothing is worn. */
@@ -127,6 +136,7 @@ public final class ArmourState {
         removeBonus(p);
         clearSenses(p, h);
         if (h.form()) SpiritDiveForm.stop(p, h.magic());                                    // a form that ends takes its dive with it
+        if (windForm(h)) mode(p, 0, 0);
         if (!h.aura().isEmpty()) {
             Aura a = aura(h.aura());
             if (a != null) {
@@ -136,8 +146,9 @@ public final class ArmourState {
         }
         if (why == ArmourRules.Drop.DEATH) return;
         ArmourPolicy.Entry e = ArmourPolicy.get().entry(h.magic());
-        String name = e == null ? h.magic() : h.form() ? e.shownFormName() : e.name().isEmpty() ? h.magic() : e.name();
+        String name = name(e, h.magic(), h.style(), h.form());
         switch (why) {
+            case TIME -> say(p, "anime_multiverse.armour.time", "The %s has held as long as it can and falls away.", name);
             case NO_MANA -> say(p, "anime_multiverse.armour.dry", "Your mana gives out. The %s falls away.", name);
             case KNOCKED_OUT -> say(p, "anime_multiverse.armour.knocked", "Knocked out. The %s shatters.", name);
             case UNKNOWN_MAGIC -> say(p, "anime_multiverse.armour.lost", "The %s answers to nothing and falls away.", name);
@@ -163,17 +174,38 @@ public final class ArmourState {
 
     /** Tells the clients that see the player what the player wears (a fresh lease; the clients keep the start of an armour they already show). */
     public static void sync(ServerPlayer p, ArmourRules.Held h) {
+        if (h != null && windForm(h)) mode(p, ArmourRules.LEASE_TICKS, h.style() + 1);
         if (h == null || h.aura().isEmpty()) return;
         Aura a = aura(h.aura());
         if (a != null) auraSet(p, a, ArmourRules.LEASE_TICKS, h.style());
     }
 
+    private static boolean windForm(ArmourRules.Held h) { return !h.form() && WindForms.MAGIC.equals(h.magic()); }
+
+    /** The Wind forms are drawn by the older overlay (blackclover.ModeArmor), which goes over the worn armour too; 0 ticks = off. {@code form}: which of the five ({@link WindForms#NAMES}, from 1). */
+    private static void mode(ServerPlayer p, int ticks, int form) {
+        var overlay = com.newuniverse.nusmp.blackclover.ModeArmor.Mode.WIND_SPIRIT_DIVE;
+        try {
+            var shown = com.newuniverse.nusmp.blackclover.ModeArmor.active(p);
+            if (ticks > 0 && shown != com.newuniverse.nusmp.blackclover.ModeArmor.Mode.NONE && shown != overlay) return;      // a devil's form that shows stays in sight
+            if (ticks > 0) com.newuniverse.nusmp.blackclover.ModeArmor.start(p, overlay, ticks, form);
+            else com.newuniverse.nusmp.blackclover.ModeArmor.stop(p, overlay);
+        } catch (NullPointerException noConnection) { /* a stand-in player: the table is already written */ }
+    }
+
+    /** Only the look of an armour page, for the admin's dress command: no bonus, no upkeep, and nobody has to know the magic. */
+    static void preview(ServerPlayer p, ArmourPolicy.Entry e, int style, int ticks) {
+        Aura a = aura(e.aura());
+        if (a != null) auraSet(p, a, ticks, style);
+        if (WindForms.MAGIC.equals(e.magic())) mode(p, ticks, style + 1);
+    }
+
     /** The render layer of the player changes; a fake player (self-tests, other mods) has no connection: the server table is written, there is nothing to send. */
-    private static void auraSet(ServerPlayer p, Aura a, int ticks, int style) {
+    static void auraSet(ServerPlayer p, Aura a, int ticks, int style) {
         try { PlayerAuras.set(p, a, ticks, style); } catch (NullPointerException noConnection) { /* see above */ }
     }
 
-    private static void auraClear(ServerPlayer p, Aura a) {
+    static void auraClear(ServerPlayer p, Aura a) {
         try { PlayerAuras.clear(p, a); } catch (NullPointerException noConnection) { /* see above */ }
     }
 
@@ -221,7 +253,10 @@ public final class ArmourState {
             }
         }
         ArmourRules.Drop d = ArmourRules.drop(p.isAlive(), TimeStop.isFrozen(p), e != null && known, p.isCreative(), second && cost > 0.0, mana, cost);
+        if (d == ArmourRules.Drop.NONE && second && ArmourTimes.over(p, e, h, now)) d = ArmourRules.Drop.TIME;
+        if (d == ArmourRules.Drop.NONE && second && windForm(h) && !com.newuniverse.nusmp.spirithold.SpiritHold.open(p, com.newuniverse.nusmp.spirithold.SpiritHoldRules.Spirit.SYLPH)) d = ArmourRules.Drop.UNKNOWN_MAGIC;
         if (d != ArmourRules.Drop.NONE) { end(p, d); return; }
+        if (windForm(h)) WindForms.tick(p, h.style(), now);
         if (second && cost > 0.0) {
             var ex = TensuraStorages.getExistenceFrom(p);
             if (ex != null) { ex.setMagicule(ArmourRules.manaAfterSecond(mana, max, cost, 0.0)); ex.markDirty(); }

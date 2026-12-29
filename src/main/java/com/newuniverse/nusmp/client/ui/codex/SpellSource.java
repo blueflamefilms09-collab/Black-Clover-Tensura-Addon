@@ -39,7 +39,7 @@ public final class SpellSource {
         for (SpellModel.Group g : groups) {
             List<CodexRow> rows = new ArrayList<>();
             for (SpellModel.Spell s : g.spells()) {
-                String text = s.descKey() != null && I18n.exists(s.descKey()) ? I18n.get(s.descKey()) : SpellModel.generatedLine(s);
+                String text = s.descKey() != null && I18n.exists(s.descKey()) ? com.newuniverse.nusmp.book.guard.AutoGuards.describe(Minecraft.getInstance().player, s.descKey()).getString() : SpellModel.generatedLine(s);
                 rows.add(new CodexRow(s.name(), text, "", null, SpellModel.statsLine(s)));
             }
             if (g.sealed() > 0)
@@ -79,7 +79,7 @@ public final class SpellSource {
             BookPage page = book.page(m);
             if (page == null) continue;
             if (com.newuniverse.nusmp.charset.CharacterSets.hidden(inst, m)) continue;      // character spell sets: not a page of this grimoire, so not "still sealed" either
-            if (!GrimoireBook.isUnlocked(inst, m)) { sealed.merge(magicId, 1, Integer::sum); continue; }
+            if (!GrimoireBook.isUnlocked(inst, m) && !com.newuniverse.nusmp.spirithold.SpiritHold.shut(inst, book, m)) { sealed.merge(magicId, 1, Integer::sum); continue; }
             int mastery = m == 0 ? 0 : (int) Math.round(MasteryPages.needed(book, page, m, n) * 100.0);
             spells.add(new SpellModel.Spell(magicId, label, page.id(), page.name(), m, (int) Math.round(page.costPercent()), page.cooldown() / 20, mastery,
                     "anime_multiverse.page." + bookPath + "." + page.id()));

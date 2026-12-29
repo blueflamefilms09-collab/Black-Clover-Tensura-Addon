@@ -228,8 +228,9 @@ public final class SoundBook extends ElementBook {
 
     private static boolean machStep(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         BookPage.Cast dash = ElementBook.dash(12f, 9, false, VfxShape.SOUND_FX1, (t, pl) -> mark(t));
+        Vec3 start = p.position();
         boolean ok = dash.cast(b, i, p, mode);
-        if (ok) VfxSpawn.send(p.serverLevel(), VfxShape.SOUND_FX3, p.position(), p.position().add(0, 1, 0), CYAN, 22, 1.1f);
+        if (ok) VfxSpawn.send(p.serverLevel(), VfxShape.SOUND_FX3, start, start.add(0, 1, 0), CYAN, 22, 1.1f);
         return ok;
     }
 }

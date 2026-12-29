@@ -1,0 +1,15 @@
+crystal_strike CRYSTAL_FX1=cast*1.5 MAGIC_CIRCLE_EXPLOSION=burst*3
+crystal_shards CRYSTAL_FX1=cast*1.5 MAGIC_CIRCLE_EXPLOSION=burst*3
+prism_beam CRYSTAL_FX1=cast*1.5 CRYSTAL_FX3=burst*2
+shatter_burst CRYSTAL_FX1=cast CRYSTAL_FX3=burst*1.7
+crystal_cage CRYSTAL_FX1=cast CRYSTAL_FX2=zone
+prism_step CRYSTAL_FX1=cast
+crystal_scope CRYSTAL_FX3=front:40
+crystal_armor CRYSTAL_FX3=zone
+crystal_garden CRYSTAL_FX2=zone CRYSTAL_FX3=burst*2.9
+prism_dome CRYSTAL_FX2=zone CRYSTAL_FX3=burst*4
+grand_prism CRYSTAL_FX2=front CRYSTAL_FX3=burst CRYSTAL_FX1=cast
+crystal_resonance CRYSTAL_FX2=zone CRYSTAL_FX3=burst*1.6
+refraction_veil MIRROR_PANE=zone
+geode_trap CRYSTAL_FX2=zone CRYSTAL_FX3=burst*1.2 MAGIC_CIRCLE_EXPLOSION=hide
+crystal_tide CRYSTAL_FX1=front*14:34

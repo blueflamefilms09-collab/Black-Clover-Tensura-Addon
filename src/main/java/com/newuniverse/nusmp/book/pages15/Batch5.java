@@ -1,9 +1,11 @@
 package com.newuniverse.nusmp.book.pages15;
 
 import com.newuniverse.nusmp.balance.BalanceLaw;
+import com.newuniverse.nusmp.book.AshTraps;
 import com.newuniverse.nusmp.book.BookPage;
 import com.newuniverse.nusmp.book.ElementBook;
 import com.newuniverse.nusmp.book.ForbiddenMagic;
+import com.newuniverse.nusmp.book.GrimoireBook;
 import com.newuniverse.nusmp.book.pages15.Pages15Rules.Tier;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import net.minecraft.core.Holder;
@@ -122,6 +124,23 @@ public final class Batch5 {
     private static BookPage.Cast trap(Tier t, double triggerRadius, double blastRadius, VfxShape armed, VfxShape sprung, ElementBook.Rider rider) {
         return cast(t, c -> {
             Vec3 at = c.aim(18).add(0, 0.1, 0);
+            if (armed == VfxShape.ASH_FX2 && AshTraps.on()) {      // Zora's traps wait by themselves; the moon trap keeps its five seconds
+                boolean lies = AshTraps.lay(c.book, c.inst, c.caster, at, new AshTraps.Kind(blastRadius > 3 ? "Mine Trap" : "Pitfall Trap", 0.9f, triggerRadius, 0, 1, (o, inst, spot, by, count) -> {
+                    int n = 0;
+                    for (LivingEntity f : GrimoireBook.around(o, spot, blastRadius)) {
+                        if (!AshTraps.foe(o, f)) continue;
+                        if (n++ >= t.maxTargets) break;
+                        c.book.hurt(inst, o, f, c.mode, t.hit);
+                        rider.apply(f, o);
+                    }
+                    c.book.vfx(o, sprung, spot, spot.add(0, 1, 0), 24, 1.4f);
+                    c.book.impact(o, spot, 0.8f);
+                }));
+                if (!lies) return false;
+                c.circle(0.7f);
+                c.fx(armed, at, at.add(0, 1, 0), 100, 1.1f);
+                return true;
+            }
             AtomicBoolean done = new AtomicBoolean();
             boolean laid = c.zone(100, 4, age -> {
                 if (done.get() || c.foes(at, triggerRadius).isEmpty()) return;
@@ -222,6 +241,7 @@ public final class Batch5 {
             p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 0));
             c.circle(1f);
             c.fx(VfxShape.NIHILITY_ZONE, p.position(), p.position().add(0, 1, 0), 80, 1.7f);
+            com.newuniverse.nusmp.vfx.SpellExtras.send(p.serverLevel(), com.newuniverse.nusmp.vfx.SpellLooks.ZONE, p.position(), p.position().add(0, 1, 0), 0xCE1422, 80, 5, p);      // the ring goes with them, as wide as it cuts
             return true;
         });
     }
@@ -356,7 +376,7 @@ public final class Batch5 {
             mid("puppet_bloodflow", "Puppet Bloodflow",
                     bind(Tier.MID, 16, false, VfxShape.THREAD_LINE, NONE)).withCooldown(300),
             mid("curse_breaking_blood_cocoon", "Curse-Breaking Blood Cocoon",
-                    selfHeal(Tier.MID, 0.25f, true, VfxShape.WATER_SPLASH, 1.4f)).withCooldown(400).withAnim("up"),
+                    com.newuniverse.nusmp.book.BloodWork.cocoon(selfHeal(Tier.MID, 0.25f, true, VfxShape.WATER_SPLASH, 1.4f))).withCooldown(400).withAnim("up"),
             mid("lifeblood_scythe", "Lifeblood Scythe",
                     cone(Tier.MID, 5, 0.1, VfxShape.WIND_RING, leech(1))).withAnim("sweep"),
             mid("blood_frenzy", "Blood Frenzy",

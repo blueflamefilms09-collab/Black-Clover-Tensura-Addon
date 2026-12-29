@@ -226,7 +226,7 @@ public final class BriarArts {
 
     // ------------------------------------------------------------------ Briar Leap: a vine thrown at the aim point that hauls you there
     static boolean leap(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        Vec3 from = p.position(), to = GrimoireBook.aim(p, 22);
+        Vec3 from = p.position(), to = GrimoireBook.spot(p, 22);
         Vec3 d = to.subtract(from);
         double dist = d.length();
         if (dist < 3) { GrimoireBook.fail(p, "Too close to throw a vine."); return false; }

@@ -221,6 +221,7 @@ public class GrimoireItem extends Item {
             sp.displayClientMessage(Component.literal("The Word Soul answers only in creative, or to one who has defeated Zagred.").withStyle(ChatFormatting.DARK_PURPLE), true);
             return InteractionResultHolder.fail(stack);
         }
+        if (com.newuniverse.nusmp.charter.CanonLock.refuses(sp, CanonBook.byId(tag.getString("Canon")))) return InteractionResultHolder.fail(stack);      // one of one: it already has a master
         // A grimoire chooses one mage. Someone who already has one keeps it (pages, mastery and all) and keeps this
         // unbound copy too: binding would otherwise wipe their own grimoire. Admins reset first: /multiverse ceremony reset <player>.
         var existing = GrimoirePages.grimoireOf(sp);
@@ -246,7 +247,7 @@ public class GrimoireItem extends Item {
 
     /** Gives the player's own grimoire of this magic a canon book's look (after binding a canon copy). */
     public static void applyCanon(ServerPlayer p, MagicType magic, String canon) {
-        applyCanonLook(p, magic, canon);
+        if (applyCanonLook(p, magic, canon)) com.newuniverse.nusmp.charter.CanonLock.bound(p, CanonBook.byId(canon));
         if ("magna".equals(canon)) com.newuniverse.nusmp.firecast.FireCastBoot.grantBat(p);                      // fire casting: Magna's grimoire comes with Magna's Soul Bat (once per player; the creative tab has it too)
         if ("yami".equals(canon)) {                                                      // 0.54: Yami's grimoire comes with Yami's weapon, drawn out of the book
             com.newuniverse.nusmp.anim.SwordDraw.draw(p, com.newuniverse.nusmp.anim.SwordDraw.YAMI,
@@ -254,14 +255,15 @@ public class GrimoireItem extends Item {
         }
     }
 
-    private static void applyCanonLook(ServerPlayer p, MagicType magic, String canon) {
+    /** False when the player carries no own grimoire of this magic. */
+    private static boolean applyCanonLook(ServerPlayer p, MagicType magic, String canon) {
         if (GrimoireSlot.holdsOwn(p, magic)) {
             ItemStack copy = GrimoireSlot.get(p).copy();
             setCanon(copy, canon);
             CanonBook b = CanonBook.byId(canon);
             if (b != null) copy.set(DataComponents.CUSTOM_NAME, Component.literal(b.owner + "'s Grimoire").withStyle(ChatFormatting.GOLD));
             GrimoireSlot.set(p, copy);
-            return;
+            return true;
         }
         var inv = p.getInventory();
         for (int slot = 0; slot < inv.getContainerSize(); slot++) {
@@ -272,9 +274,10 @@ public class GrimoireItem extends Item {
                 CanonBook b = CanonBook.byId(canon);
                 if (b != null) copy.set(DataComponents.CUSTOM_NAME, Component.literal(b.owner + "'s Grimoire").withStyle(ChatFormatting.GOLD));
                 inv.setItem(slot, copy);
-                return;
+                return true;
             }
         }
+        return false;
     }
 
     public static String leafName(int leaves) {

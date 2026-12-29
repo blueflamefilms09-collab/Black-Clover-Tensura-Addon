@@ -34,8 +34,8 @@ public final class FlowDraw {
     private static final Matrix4f AT = new Matrix4f(), BACK = new Matrix4f();
     private static final Vector3f EYE = new Vector3f(), RIGHT = new Vector3f(), UP = new Vector3f(), V = new Vector3f();
     private static final float[] QUAD = new float[12];
-    private static final int[] SEEN = new int[FlowSpells.values().length + FlowTrios.COUNT + com.newuniverse.nusmp.vfx.SpellLooks.COUNT * 3];
-    private static final int TRIOS = FlowSpells.values().length;
+    private static final int[] SEEN = new int[FlowSpells.values().length + FlowTrios.COUNT + (com.newuniverse.nusmp.vfx.SpellLooks.COUNT + com.newuniverse.nusmp.vfx.SpellArts.ROWS.size()) * 3];
+    private static final int TRIOS = FlowSpells.values().length, ARTS = TRIOS + (FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.COUNT) * 3;
     private static int frame;
 
     /** The shapes that have a flowing look. */
@@ -146,14 +146,14 @@ public final class FlowDraw {
         float t = inst.ageTicks(ctx.partialTick), len = 0, dur = inst.duration, turn = 0;
         boolean worn = inst.payload.followEntity() >= 0;
         if (id == FlowTrios.MAGMA * 3 + FlowTrios.BURST && Math.abs(b.x - a.x) + Math.abs(b.z - a.z) > 2.5) a = b = a.add(b).scale(0.5);      // Eruption, Lava Flow: the volcano stands on the middle of the line
-        boolean other = look >= FlowTrios.OTHER, mother = inst.shape == VfxShape.EARTH_RAMPAGE && !other;
-        if (inst.shape == VfxShape.EARTH_CLAWS) { Vec3 hand = b; b = a.add(0, 1, 0); a = hand; dur = Math.min(dur, 22); }      // sent from the target (the older claws rise there) with the caster's eye as its end; closed at tick 9, when it hurts
+        boolean other = look >= FlowTrios.OTHER, art = id / 3 >= FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.COUNT, mother = !art && inst.shape == VfxShape.EARTH_RAMPAGE && !other;
+        if (!art && inst.shape == VfxShape.EARTH_CLAWS) { Vec3 hand = b; b = a.add(0, 1, 0); a = hand; dur = Math.min(dur, 22); }      // sent from the target (the older claws rise there) with the caster's eye as its end; closed at tick 9, when it hurts
         if (other || mother) { turn = (float) Math.atan2(a.z - b.z, b.x - a.x); len = (float) Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.z - a.z) * (b.z - a.z)); }
         if (mother) { a = b = a.lerp(b, 0.8); dur = Math.min(dur, 32); }                          // her fists come down when the wave gets there
-        if (!mother && id / 3 > FlowTrios.STEEL && id % 3 == FlowTrios.BURST && !worn && Math.abs(b.x - a.x) + Math.abs(b.z - a.z) > 2.5) id += FlowTrios.CAST - FlowTrios.BURST;      // an impact sent along a line starts in the caster's eye: their attack instead
+        if (!art && !mother && id / 3 > FlowTrios.STEEL && id % 3 == FlowTrios.BURST && !worn && Math.abs(b.x - a.x) + Math.abs(b.z - a.z) > 2.5) id += FlowTrios.CAST - FlowTrios.BURST;      // an impact sent along a line starts in the caster's eye: their attack instead
         if (id % 3 == FlowTrios.CAST) {
             double near = a.distanceTo(cam);
-            if (near < 1.6 && Minecraft.getInstance().options.getCameraType().isFirstPerson()) {      // many pages start in the caster's eye: their own view shows it leaving the hand
+            if (!art && near < 1.6 && Minecraft.getInstance().options.getCameraType().isFirstPerson()) {      // many pages start in the caster's eye: their own view shows it leaving the hand
                 double k = Math.min(1, (1.6 - near) / 0.8);
                 a = a.add((ctx.camRight.x * 0.34 - ctx.camUp.x * 0.32) * k, (ctx.camRight.y * 0.34 - ctx.camUp.y * 0.32) * k, (ctx.camRight.z * 0.34 - ctx.camUp.z * 0.32) * k);
             }
@@ -161,14 +161,27 @@ public final class FlowDraw {
             len = (float) Math.sqrt(x * x + y * y + z * z);
             if (len < 0.3f) { x = 0; y = 1; z = flat = 0; len = 1.5f; } else { x /= len; y /= len; z /= len; flat /= len; }
             float sx = flat < 0.02f ? 1 : -z / flat, sz = flat < 0.02f ? 0 : x / flat;               // sideways, level; up = sideways x forward
-            AT.set(x, y, z, 0, -sz * y, sz * x - sx * z, sx * y, 0, sx, 0, sz, 0, (float) (a.x - cam.x), (float) (a.y - cam.y), (float) (a.z - cam.z), 1);
+            float ux = -sz * y, uy = sz * x - sx * z, uz = sx * y;
+            if (art && (com.newuniverse.nusmp.vfx.SpellLooks.part(inst.payload.seed()) & com.newuniverse.nusmp.vfx.SpellLooks.FRONT) != 0) {      // slope: what stands in it stays upright, up to 60 degrees
+                float k = Math.min(1, flat * 2), l;
+                ux *= 1 - k; uy = uy * (1 - k) + k; uz *= 1 - k;
+                l = (float) Math.sqrt(ux * ux + uy * uy + uz * uz); ux /= l; uy /= l; uz /= l;
+            }
+            AT.set(x, y, z, 0, ux, uy, uz, 0, sx, 0, sz, 0, (float) (a.x - cam.x), (float) (a.y - cam.y), (float) (a.z - cam.z), 1);
         } else {
             double y = other && id / 3 == FlowTrios.KEY ? Math.max(a.y, floor(ctx, a, 99) + 0.5 * KeyFlow.high(inst.payload.power())) : id % 3 != FlowTrios.ZONE ? worn ? a.y + 1 : a.y : worn ? Math.min(a.y, b.y) : floor(ctx, b.y < a.y ? b : a, 0);      // a bolt may open an area at the height of a chest: it stands on the ground under it
+            Entity on = art && worn && id % 3 == FlowTrios.BURST ? ctx.level.getEntity(inst.payload.followEntity()) : null;
+            if (on != null) y = on.getPosition(ctx.partialTick).y + 1;                            // a drawing on a body: always one block over the feet, from wherever it was sent
             AT.translation((float) (a.x - cam.x), (float) (y - cam.y), (float) (a.z - cam.z));
         }
+        int row = id / 3 - FlowTrios.SPELLS - com.newuniverse.nusmp.vfx.SpellLooks.COUNT;
+        if (art && worn && id % 3 != FlowTrios.CAST && MagicArts.turns(row)) {
+            if (!(ctx.level.getEntity(inst.payload.followEntity()) instanceof net.minecraft.world.entity.LivingEntity wearer) || wearer.isDeadOrDying()) return;      // nobody wears it any more
+            turn = CastSites.turn(net.minecraft.util.Mth.rotLerp(ctx.partialTick, wearer.yBodyRotO, wearer.yBodyRot));
+        } else if (art && id % 3 != FlowTrios.CAST && (com.newuniverse.nusmp.vfx.SpellLooks.part(inst.payload.seed()) & com.newuniverse.nusmp.vfx.SpellLooks.FRONT) != 0) turn = com.newuniverse.nusmp.vfx.SpellLooks.turn(inst.payload.seed());
         if (turn != 0) AT.rotateY(turn);
         int kind = look != 0 ? look : FlowTrios.kind(id, inst.payload.color(), inst.seed, worn);
-        float power = (inst.payload.power() <= 0 ? 1 : inst.payload.power()) * FlowTrios.factor(inst.shape, id);
+        float power = (inst.payload.power() <= 0 ? 1 : inst.payload.power()) * (art ? 1 : FlowTrios.factor(inst.shape, id));
         boolean puff = worn && FlowTrios.puff(id);
         boolean ring = puff && FlowTrios.ringed(id);
         if (puff) { id += ring ? FlowTrios.ZONE : FlowTrios.BURST; len = 0; AT.translation((float) (a.x - cam.x), (float) (a.y + (ring ? 0 : 1) - cam.y), (float) (a.z - cam.z)); }
@@ -181,13 +194,13 @@ public final class FlowDraw {
             else if (worn && id / 3 < FlowTrios.SPELLS) AT.rotateY(t * 0.03f);
             else if (id / 3 == FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.GODS_GAME && ctx.level.getEntity(inst.payload.followEntity()) instanceof net.minecraft.world.entity.LivingEntity god)
                 AT.rotateY(-god.yBodyRot * ((float) Math.PI / 180));                       // the painted god floats ahead of him, to the side
-            else if (!ctx.level.getBlockState(BlockPos.containing(a.x, a.y - 0.3, a.z)).isAir()) AT.translate(0, 0.45f * Math.min(size, 2.5f), 0);      // sent from the ground: not half under it
+            else if (!(art && worn) && !ctx.level.getBlockState(BlockPos.containing(a.x, a.y - 0.3, a.z)).isAir()) AT.translate(0, art ? MagicArts.lift(id / 3 - FlowTrios.SPELLS - com.newuniverse.nusmp.vfx.SpellLooks.COUNT) : 0.45f * Math.min(size, 2.5f), 0);      // sent from the ground: not half under it
         }
-        int nth = puff ? 9 : nth(TRIOS + id);
+        int nth = puff ? 9 : nth(art ? ARTS : TRIOS + id);                                         // the drawings of single spells share one count (SpellArts.MAX_AT_ONCE)
         double far = Math.min(a.distanceTo(cam), b.distanceTo(cam)) - 3 * size;
         Entity me = Minecraft.getInstance().getCameraEntity();
         boolean inside = id / 3 >= FlowTrios.ELEMENTS && (id / 3 < FlowTrios.SPELLS || id / 3 == FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.CAMO) && id % 3 == FlowTrios.BURST && (a.distanceToSqr(cam) < 2.25 * size * size || me != null && me.distanceToSqr(a) < Math.max(2.25, size * size));      // the eye stands in the blast (the caster's own, or the camera behind them): they see through it
-        begin(AT, ctx, inside ? Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 0.22f : 0.4f : worn && id / 3 != FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.GODS_GAME && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
+        begin(AT, ctx, inside ? Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 0.22f : 0.4f : !art && worn && id / 3 != FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.GODS_GAME && FollowerFxLayer.ownEyes(inst) ? 0.35f : 1f, ctx.detail * (nth == 0 ? 1f : nth < (id % 3 == FlowTrios.CAST ? 5 : 3) ? 0.5f : 0.2f) * (far < 32 ? 1f : far < 64 ? 0.4f : 0.2f));
         if (id / 3 >= FlowTrios.SPELLS) {
             kind = inst.payload.color() & 0xFFFFFF;
             if (id / 3 == FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.CAMO) {      // the colours of the world round him
@@ -197,8 +210,10 @@ public final class FlowDraw {
             }
         }
         float pace = ring ? 1.6f : 1;                                                           // a whole field, opened and closed within a cast
+        if (art) CastSites.fill(inst, ctx, row, id % 3, size, id % 3 == FlowTrios.CAST ? b : a, AT, BACK);
         if (t < dur) FlowTrios.draw(MESH, id, t * pace, dur * pace, len, size, kind);
         put(AT, buf, !inside, 1);
+        if (art) MagicArt.SITE.clear();
     }
 
     /** The ground under a point, at most two blocks down; without any, {@code none} blocks under it. */
@@ -235,7 +250,7 @@ public final class FlowDraw {
             if (near < 0.02f) continue;
             if (near < 1) for (int k = i * 4; k < i * 4 + 4; k++) MESH.col[k] = MESH.col[k] & 0xFFFFFF | (int) ((MESH.col[k] >>> 24) * near) << 24;
             int p = MESH.tex[i];
-            buf.quad(FollowerFxLayer.picture(p), MESH.add[i] ? VfxBlend.ADD : hides && MagicMesh.firm(p) ? VfxBlend.SOLID : VfxBlend.ALPHA, p != MagicMesh.SOFT, QUAD, MESH.uv, i * 8, MESH.col, i * 4);
+            buf.quad(p == CasterDouble.SKIN && CastSites.skin != null ? CastSites.skin : FollowerFxLayer.picture(p), MESH.add[i] ? VfxBlend.ADD : hides && MagicMesh.firm(p) ? VfxBlend.SOLID : VfxBlend.ALPHA, p != MagicMesh.SOFT, QUAD, MESH.uv, i * 8, MESH.col, i * 4);
         }
     }
 }

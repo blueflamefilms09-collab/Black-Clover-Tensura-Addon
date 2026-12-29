@@ -1,0 +1,1 @@
+s=open('HqMist.tmpl').read(); s=s.replace('@@BULLET@@\n',open('bullet.part').read()+'\n').replace('@@PLAIN@@',open('plain.part').read()); open('HqMist.java','w').write(s)

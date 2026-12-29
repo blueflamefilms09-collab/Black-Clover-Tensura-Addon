@@ -17,7 +17,8 @@ REAL = ["book/SpiritDiveDjinnPieces.java", "book/SpiritDivePieces.java", "book/S
         "book/SpiritDiveWind3Rules.java", "book/SpiritDiveWind3Geometry.java", "book/SpiritDiveWind3Mesh.java", "book/SpiritDiveWind4Rules.java", "book/SpiritDiveMergeRules.java", "book/SpiritDiveMergeMesh.java", "book/SpiritDiveMerge2Rules.java",
         "book/FuegoleonArmRules.java", "book/FuegoleonArmDjinnRules.java", "perf/PerfBudget.java", "client/aura/FuegoleonArmAura.java", "client/aura/FuegoleonArmFx.java",
         "client/aura/FuegoleonArmDjinn.java", "client/aura/FuegoleonArmDjinnFx.java", "client/aura/FuegoleonArmLook.java",
-        "book/ModeArmorWindV2Rules.java", "book/ModeArmorWindV2Mesh.java", "client/mode/ModeArmorLayer.java", "client/mode/ModeArmorWindV2.java"]
+        "book/ModeArmorWindV2Rules.java", "book/ModeArmorWindV2Mesh.java", "client/mode/ModeArmorLayer.java", "client/mode/ModeArmorWindV2.java",
+        "book/ModeArmorValkyrieRules.java", "book/ModeArmorValkyrieMesh.java", "book/ModeArmorValkyrieBudget.java", "book/ModeArmorValkyrieSpin.java", "client/mode/ModeArmorValkyrieV2.java"]
 Y = 1.0
 
 
@@ -54,6 +55,9 @@ def main():
         out["mwv2_%s_dive_entry" % tag] = scene(ex, combined=True, ages=(2, 6, 10, 14, 18, 22, 30, 50), vs=views(4.6, (0, Y, 0.1), ("front 3/4",)), tile=(300, 520))
         out["mwv2_%s_arms" % tag] = scene(ex, vs=views(1.9, (0, 1.2, 0.1), ("front", "front 3/4", "side", "back 3/4")), tile=(420, 520))
         out["mwv2_%s_dive_big" % tag] = scene(ex, combined=True, vs=views(3.6, (0, 1.05, 0.15), ("front 3/4", "back 3/4")), tile=(560, 760))
+    for tag, ex in (("half", "MwV2Half"), ("half_plain", "MwV2HalfPlain")):                       # Spirit of Zephyr, the first form
+        out["mwv2_%s_full" % tag] = scene(ex, vs=views(3.6, (0, 1.05, 0.15)), tile=(480, 700))
+        out["mwv2_%s_crown" % tag] = scene(ex, vs=views(1.8, (0, 2.0, 0.0), ("front", "front 3/4", "side", "back")), tile=(420, 420))
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1)
         fh.write("\n")

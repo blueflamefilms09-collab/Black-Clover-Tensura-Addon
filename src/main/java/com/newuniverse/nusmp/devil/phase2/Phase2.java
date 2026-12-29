@@ -99,12 +99,29 @@ public final class Phase2 {
 
     private static final String RELICS = "devil_relics/";
 
-    /** Does the player carry an item of this devil (the item tag anime_multiverse:devil_relics/&lt;id&gt;, main inventory and off hand)? */
+    /** Does the player carry an artifact of this devil: an item of the tag anime_multiverse:devil_relics/&lt;id&gt;, or the signature drop of one of its bosses (devil_phase2.json, bosses)? Main inventory and off hand. */
     public static boolean hasRelic(ServerPlayer p, WorldDevil d) {
         TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("anime_multiverse", RELICS + d.id()));
-        for (ItemStack s : p.getInventory().items) if (!s.isEmpty() && s.is(tag)) return true;
-        for (ItemStack s : p.getInventory().offhand) if (!s.isEmpty() && s.is(tag)) return true;
+        for (ItemStack s : p.getInventory().items) if (artifact(s, tag, d)) return true;
+        for (ItemStack s : p.getInventory().offhand) if (artifact(s, tag, d)) return true;
         return false;
+    }
+
+    /** Which boss a stack was dropped by, "" for none. The package of the boss drops sets it at boot: nothing outside that package may name it (SignatureSourceScanTest). */
+    public static volatile java.util.function.Function<ItemStack, String> bossOf = s -> "";
+
+    private static boolean artifact(ItemStack s, TagKey<Item> tag, WorldDevil d) {
+        if (s.isEmpty()) return false;
+        return s.is(tag) || Phase2Table.get().devil(d.id()).bosses().contains(bossOf.apply(s));
+    }
+
+    /** May an artifact of this devil take the place of the Infernal Contract? */
+    public static boolean artifactCalls(ServerPlayer p, WorldDevil d) { return Phase2Config.artifactCertain() && hasRelic(p, d); }
+
+    /** The chance that this devil answers this caller. */
+    public static double callChance(ServerPlayer p, WorldDevil d, boolean withoutContract) {
+        Phase2Table t = Phase2Table.get();
+        return Phase2Rules.callChance(t.tierChance(d.tier()), hasRelic(p, d), Phase2Config.artifactCertain(), withoutContract, DevilConfig.darkCallChance(), t.relicBonus(), t.minChance());
     }
 
     private static String fmt(double v) {
@@ -182,9 +199,10 @@ public final class Phase2 {
         }
         if (Phase2Config.summon() && !p.isCreative()) {
             boolean relic = hasRelic(p, d);
-            double chance = Phase2Table.get().summonChance(d.tier(), relic);
+            double chance = callChance(p, d, r.withoutContract);
             if (!Phase2Rules.roll(chance, p.getRandom().nextDouble())) {
-                Phase2Text.say(p, ChatFormatting.GRAY, Phase2Text.t("summon.fail", "%s does not answer. The circle goes cold. (It answers about one call in %s. Carrying something of it raises the odds.)", name(d), Math.max(1, Math.round(1.0 / Math.max(0.01, chance)))));
+                if (Phase2Config.artifactCertain()) Phase2Text.say(p, ChatFormatting.GRAY, Phase2Text.t("summon.fail_artifact", "%s does not answer. The circle goes cold. (It answers %s percent of such calls. Who carries what its boss left behind is always answered.)", name(d), Phase2Rules.percent(chance)));
+                else Phase2Text.say(p, ChatFormatting.GRAY, Phase2Text.t("summon.fail", "%s does not answer. The circle goes cold. (It answers about one call in %s. Carrying something of it raises the odds.)", name(d), Math.max(1, Math.round(1.0 / Math.max(0.01, chance)))));
                 return Answer.FAIL;
             }
             Phase2Text.say(p, ChatFormatting.DARK_PURPLE, relic

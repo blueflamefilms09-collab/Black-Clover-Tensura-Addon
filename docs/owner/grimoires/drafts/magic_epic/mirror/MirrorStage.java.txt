@@ -1,0 +1,3 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+/** For the film only. */
+public class MirrorStage { public static final float FREE = 1; public static float[] grip(float t, boolean first) { return new float[5]; } }

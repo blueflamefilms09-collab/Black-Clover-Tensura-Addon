@@ -1,0 +1,17 @@
+slash_wave SLASH_FX1=cast:18
+forearm_blades SLASH_FX3=frontburst:26
+ripper_dash SLASH_FX1=cast:18 +front*2.8:14
+death_scythe SLASH_FX2=zone:26 SLASH_FX3=burst
+lunatic_slash SLASH_FX2=front:26 SLASH_FX1=cast:30!
+adaptive_edge SLASH_FX1=cast:16 SLASH_FX3=burst*1.2:30
+rending_cut SLASH_WAVE=cast:16
+cross_slash SLASH_WAVE=cast:22! MAGIC_CIRCLE_EXPLOSION=burst*4
+razor_flurry SLASH_FX2=zone
+edge_guard +burst:120
+crescent_salvo SLASH_WAVE=cast:14! MAGIC_CIRCLE_EXPLOSION=burst*4
+severing_line SLASH_WAVE=cast:22
+blade_cyclone SLASH_FX3=zone*3:30
+hamstring_cut SLASH_WAVE=cast SLASH_FX1=burst*2.5
+parrying_blades SLASH_FX2=zone*2.5
+final_slash SLASH_WAVE=cast:30
+reaper_field SLASH_FX2=zone MAGIC_CIRCLE=hide

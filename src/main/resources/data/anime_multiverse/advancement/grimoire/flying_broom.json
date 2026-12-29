@@ -1,0 +1,38 @@
+{
+  "parent": "anime_multiverse:arc/met_village_broomwright",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:flying_broom"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.grimoire.flying_broom.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.grimoire.flying_broom.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "broom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:flying_broom"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "broom"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

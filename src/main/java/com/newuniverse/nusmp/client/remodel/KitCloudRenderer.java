@@ -30,6 +30,7 @@ public class KitCloudRenderer extends EntityRenderer<CottonCloudEntity> {
 
     @Override
     public void render(CottonCloudEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (e.hidden()) return;
         float age = e.tickCount + partial, s = e.cloudScale();
         int mode = e.mode();
         float alpha = 1f;

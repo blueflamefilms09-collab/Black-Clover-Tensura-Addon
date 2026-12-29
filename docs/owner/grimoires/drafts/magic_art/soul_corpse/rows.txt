@@ -1,0 +1,21 @@
+attribute_bolt SOUL_CORPSE_FX1=hide +cast@28:24
+attribute_cut SOUL_CORPSE_FX1=cast
+attribute_field SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX1=hide
+attribute_domain SOUL_CORPSE_FX3=zone! SOUL_CORPSE_FX1=hide
+attribute_guard SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX1=hide
+corpse_reanimate SOUL_CORPSE_FX1=burst:24 CORPSE_RAISE=zone
+corpse_marionette SOUL_CORPSE_FX3=zone! SOUL_CORPSE_FX1=hide
+corpse_swap SOUL_CORPSE_FX3=zone*1.4! SOUL_CORPSE_FX1=hide
+corpse_legion SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX3=hide SOUL_CORPSE_FX1=hide
+corpse_jimmy CORPSE_RAISE=zone
+corpse_david CORPSE_RAISE=zone
+corpse_alfredo CORPSE_RAISE=zone
+corpse_carl CORPSE_RAISE=zone
+corpse_michael_caesal CORPSE_RAISE=zone
+true_soul_corpse CORPSE_PACT=zone SOUL_CORPSE_FX1=hide
+grasping_dead SOUL_CORPSE_FX3=zone*1.2!
+corpse_bone_rattle SOUL_CORPSE_FX1=cast*1.7
+corpse_puppet_strings SOUL_CORPSE_FX1=cast
+corpse_death_rattle SOUL_CORPSE_FX3=zone*1.2! SOUL_CORPSE_FX1=hide
+corpse_revenant_rush SOUL_CORPSE_FX1=cast
+soul_abductor SOUL_CORPSE_FX2=zone*3 SOUL_CORPSE_FX1=hide

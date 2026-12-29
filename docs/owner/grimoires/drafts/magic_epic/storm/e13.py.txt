@@ -1,0 +1,13 @@
+p='look/HqStorm.java'; h=open(p).read()
+def rep(a,b,n=1):
+    global h
+    assert a in h,a[:90]; h=h.replace(a,b,n)
+rep("i = 0, c = first ? 4 : 9; i < c; i++) { float a = i * 2.39996f - 0.12f * t, s = 1.7f + 1.5f * rnd(i, 400)","i = 0, c = first ? 3 : 7; i < c; i++) { float a = i * 2.39996f - 0.12f * t, s = 2.6f + 2.2f * rnd(i, 400)")
+rep("q = 0.34f, x = tip - s, y = q * cos(a), z = q * sin(a); if (l > 0.1f) rag(m, x, y, z, -1.4f * l, 0.13f * l * cos(a), 0.13f * l * sin(a), (first ? 0.16f : 0.24f) + 0.22f * rnd(i, 402)","q = 0.22f, x = tip - s, y = q * cos(a), z = q * sin(a); if (l > 0.1f) rag(m, x, y, z, -1.9f * l, 0.05f * l * cos(a), 0.05f * l * sin(a), 0.10f + 0.12f * rnd(i, 402)")
+rep("e = on * (first ? 0.75f * smooth((f - 1.5f) / 2) : 1);","e = on * (first ? 0.55f * smooth((f - 1.5f) / 2) : 1);")
+rep("            cell(m, 2, 3, 1, 1, x, y - 0.10f, z, -s * wide * 1.25f","            if (!first) cell(m, 2, 3, 1, 1, x, y - 0.10f, z, -s * wide * 1.25f")
+rep("(first ? 0.10f : 0.26f) * (1 - smooth((u - 4) / 3))","(first ? 0.06f : 0.13f) * (1 - smooth((u - 4) / 3))")
+rep("q = 0.62f * (v < 0.3f ?","q = (0.50f + 0.07f * sin(a * 3 + v * 9 - t * 2)) * (v < 0.3f ?")
+rep("y0 - 0.5f + 4.2f * v * v + 0.6f * v)","y0 - 0.5f + 6.0f * v * v + 0.7f * v)")
+rep("pass == 0 ? 0.5f : 2f * i / n, pass == 0 ? 0.5f : v - 0.3f * t,","pass == 0 ? 0.5f : v * 0.9f - 0.3f * t, pass == 0 ? 0.5f : (float) i / n + 0.7f * v,")
+open(p,'w').write(h)

@@ -223,7 +223,7 @@ public final class FoodArts {
         b.vfx(p, VfxShape.FOOD_FX2, g, g.add(0, 1, 0), 60, (float) r);
         SpellRuntime.zone(p.serverLevel(), 56, 2, age -> {
             if (!p.isAlive()) return;
-            int n = 0;
+            int n = 0, before = eaten[0];
             for (Projectile pr : WikiSpells.enemyShots(p, new AABB(c, c).inflate(r))) {
                 if (n++ >= 6) break;
                 b.vfx(p, VfxShape.FOOD_FX3, pr.position(), c, 14, 0.5f);
@@ -232,6 +232,7 @@ public final class FoodArts {
                 WikiSpells.giveManaFrac(p, 0.05);
                 BalanceLaw.heal(p, 2f);
             }
+            if (FoodWork.on()) eaten[0] += FoodWork.swallow(p, c, r, 6 - (eaten[0] - before), MagicWorkRules.BANQUET_MANA, eaten[0] - before);
             if (age % 10 == 0) {
                 int broke = Nullification.shatterBarriers(p.serverLevel(), c, r, p);
                 if (broke > 0) { eaten[0] += broke; WikiSpells.giveManaFrac(p, 0.04 * Math.min(broke, 3)); }

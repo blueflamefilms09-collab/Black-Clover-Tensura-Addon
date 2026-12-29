@@ -1,0 +1,9 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+/** Film only: who comes near sets off the core that hangs nearest, as the game would do it. */
+public final class HqWard {
+    public static void set(float[][] foes, float t) {
+        java.util.Arrays.fill(HqExplosion.off, 999);
+        for (float[] o : foes) { int best = 0; float least = 9; for (int i = 0; i < HqExplosion.off.length; i++) { if (HqExplosion.off[i] < 999) continue; float d = (float) Math.abs(Math.IEEEremainder(HqExplosion.wardWay(i, o[3]) - Math.atan2(o[1], o[0]), 2 * Math.PI)); if (d < least) { least = d; best = i; } } HqExplosion.off[best] = o[3]; }
+    }
+}

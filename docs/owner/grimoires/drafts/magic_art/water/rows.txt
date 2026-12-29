@@ -1,0 +1,18 @@
+waterball +cast@16:16
+roar WATERFX_CAST=cast WATERFX_BURST=burst
+cradle WATERFX_ZONE=zone
+aqua_javelin WATERFX_CAST=cast WATERFX_BURST=burst*2
+sea_dragons_nest WATERFX_ZONE=zone
+sea_dragons_wrath WATERFX_CAST=cast WATERFX_BURST=burst
+tide_lance WATERFX_CAST=cast WATERFX_BURST=burst
+scale_mail WATERFX_ZONE=hide +zone*2.4:60
+torrent WATERFX_CAST=cast WATERFX_BURST=burst
+aqua_curtain WATER_CRADLE=hide WATER_RING=hide +zone*3.5:80
+cascade_destroyer WATER_JAVELIN=cast*1.3:20 WATER_SPLASH=burst*1.6
+holy_water_assassination_bullet WATER_JAVELIN=cast*1.3 WATER_BURST=burst*1.2
+point_blank_roar WATER_DRAGON=cast FX_WATER_CRASH=hide WATER_BURST=burst
+sea_dragon_god_vortex WATERFX_ZONE=zone*3
+sea_dragon_god_tail WATER_BURST=cast
+riptide_undertow WATERFX_CAST=cast
+riptide_dash WATERFX_CAST=cast
+tidal_geyser WATERFX_BURST=burst

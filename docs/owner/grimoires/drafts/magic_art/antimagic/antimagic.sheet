@@ -1,0 +1,16 @@
+# page part dur size len [tint]
+demon_slayer_slash cast 12 1.3 19 2A0A30
+black_divider cast 18 2.4 9 2A0A30
+black_meteorite cast 16 1.8 12 2A0A30
+black_hurricane zone 40 4 0 2A0A30
+bull_thrust cast 14 1.4 14 2A0A30
+infinite_slash cast 20 1.6 24 2A0A30
+infinite_slash_equinox cast 20 2.5 48 2A0A30
+dispelling_thrust cast 14 0.9 3.5 2A0A30
+black_sweep cast 14 1.25 5 2A0A30
+black_guard cast 16 1.2 2 2A0A30
+causality_break cast 16 1.4 6 2A0A30
+black_slash_barrage cast 14 0.6 20 2A0A30
+black_slash_barrage burst 20 1.0 6 2A0A30
+dweller_flight cast 12 1.0 12 2A0A30
+magic_negating_barrier zone 80 5 0 2A0A30

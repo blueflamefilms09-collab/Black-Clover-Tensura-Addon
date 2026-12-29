@@ -1,0 +1,71 @@
+{
+  "parent": "anime_multiverse:spirits/contract",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:spirit_scroll_sylph"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.spirits.scroll.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.spirits.scroll.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "spirit_scroll_salamander": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:spirit_scroll_salamander"
+          }
+        ]
+      }
+    },
+    "spirit_scroll_undine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:spirit_scroll_undine"
+          }
+        ]
+      }
+    },
+    "spirit_scroll_sylph": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:spirit_scroll_sylph"
+          }
+        ]
+      }
+    },
+    "spirit_scroll_gnome": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:spirit_scroll_gnome"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "spirit_scroll_salamander",
+      "spirit_scroll_undine",
+      "spirit_scroll_sylph",
+      "spirit_scroll_gnome"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

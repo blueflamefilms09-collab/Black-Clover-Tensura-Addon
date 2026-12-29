@@ -38,7 +38,7 @@ class ModeArmorWindV2Test {
         String body = m.group(1).replaceAll("/\\*.*?\\*/", "").replaceAll("//[^\\n]*", "");
         java.util.List<String> names = new java.util.ArrayList<>();
         for (String t : body.split(",")) { String n = t.trim(); if (!n.isEmpty()) names.add(n); }
-        assertEquals("[NONE, WIND_SPIRIT_DIVE, FIRE_SPIRIT_DIVE, DEMON, LIGHTNING_GOD, VALKYRIE, DEVIL_EQUUS, DEVIL_CANIS, DEVIL_FELIS, DEVIL_GALLUS, WIND_SPIRIT_DIVE_YUNO]", names.toString(),
+        assertEquals("[NONE, WIND_SPIRIT_DIVE, FIRE_SPIRIT_DIVE, DEMON, LIGHTNING_GOD, VALKYRIE, DEVIL_EQUUS, DEVIL_CANIS, DEVIL_FELIS, DEVIL_GALLUS, WIND_SPIRIT_DIVE_YUNO, DEVIL_CANIS_EQUUS, WIND_ZEPHYR, WIND_ZEPHYR_YUNO, DEMON_HALF, DEMON_FULL]", names.toString(),
                 "the mode ordinal goes over the network: append only");
     }
 
@@ -49,6 +49,29 @@ class ModeArmorWindV2Test {
         for (String m : new String[]{"NONE", "FIRE_SPIRIT_DIVE", "DEMON", "LIGHTNING_GOD", "VALKYRIE", "DEVIL_EQUUS", "WIND_SPIRIT_DIVE_YUNO"}) {
             assertEquals(m, ModeArmorWindV2Rules.wireName(m, true), m + " is never turned into the Yuno variant");
             assertEquals(m, ModeArmorWindV2Rules.wireName(m, false));
+        }
+    }
+
+    @Test
+    void spiritOfZephyrIsTheLeftHalfAndNothingElseChanges() {
+        assertEquals("WIND_ZEPHYR_YUNO", ModeArmorWindV2Rules.wireName("WIND_SPIRIT_DIVE", true, true));
+        assertEquals("WIND_ZEPHYR", ModeArmorWindV2Rules.wireName("WIND_SPIRIT_DIVE", false, true));
+        assertEquals("WIND_SPIRIT_DIVE_YUNO", ModeArmorWindV2Rules.wireName("WIND_SPIRIT_DIVE", true, false), "Boreas, Euros, Notos and Saint stay whole");
+        assertEquals("DEMON", ModeArmorWindV2Rules.wireName("DEMON", true, true));
+        for (Lod lod : new Lod[]{Lod.FULL, Lod.MID, Lod.FAR}) for (ModeArmorWindV2Rules.ArmStyle arms : ModeArmorWindV2Rules.ArmStyle.values()) {
+            int half = 0;
+            for (Entry e : ModeArmorWindV2Rules.entries(lod, arms)) {
+                ModeArmorWindV2Mesh whole = ModeArmorWindV2Mesh.get(e.piece(), e.detail()), m = ModeArmorWindV2Mesh.half(e.piece(), e.detail());
+                half += m.verts;
+                assertTrue(m.verts > 0 && m.verts % 4 == 0 && m.verts <= whole.verts, e + " " + m.verts + " of " + whole.verts);
+                boolean arm = ModeArmorWindV2Rules.partOf(e.piece()) == ModeArmorWindV2Rules.Part.ARM_L || ModeArmorWindV2Rules.partOf(e.piece()) == ModeArmorWindV2Rules.Part.LEG_L;   // limbs have their own middle
+                for (int i = 0; i < m.verts; i++) {
+                    float l = (float) Math.sqrt(m.nrm[i * 3] * m.nrm[i * 3] + m.nrm[i * 3 + 1] * m.nrm[i * 3 + 1] + m.nrm[i * 3 + 2] * m.nrm[i * 3 + 2]);
+                    assertTrue(Float.isFinite(m.pos[i * 3]) && l > 0.97f && l < 1.03f, e + " vertex " + i);
+                    if (!arm) assertTrue(m.pos[i * 3] >= -0.6f, e + " reaches over to the right side: " + m.pos[i * 3]);
+                }
+            }
+            assertTrue(half < ModeArmorWindV2Rules.vertices(lod, arms) * (lod == Lod.FAR ? 1 : 0.62f), lod + ": half a coat, " + half);      // far away the coat is a few wide faces, and half of a face is still one face
         }
     }
 
@@ -148,7 +171,7 @@ class ModeArmorWindV2Test {
         assertTrue(cfg.contains("defineEnum(\"windLook\", Look.V2)"), "modeArmor.windLook still defaults to V2");
         assertTrue(cfg.contains("setArms(ARMS.get())"), "the value is mirrored into the painter");
         String v2 = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/client/mode/ModeArmorWindV2.java"));
-        assertTrue(v2.contains("mode == ModeArmor.Mode.WIND_SPIRIT_DIVE_YUNO && look == Look.V2"), "CLASSIC (windLook) is never drawn by v2, so the classic 73-quad overlay of ModeArmorLayer.wind draws");
+        assertTrue(v2.contains("(mode == ModeArmor.Mode.WIND_SPIRIT_DIVE_YUNO || mode == ModeArmor.Mode.WIND_ZEPHYR_YUNO) && look == Look.V2"), "CLASSIC (windLook) is never drawn by v2, so the classic 73-quad overlay of ModeArmorLayer.wind draws");
         assertTrue(v2.contains("ModeArmorWindV2Rules.entries(lod, arms)"), "the painter draws the arms of the option");
         String layer = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/client/mode/ModeArmorLayer.java"));
         assertTrue(layer.contains("case WIND_SPIRIT_DIVE, WIND_SPIRIT_DIVE_YUNO -> wind(c, m);"), "the classic overlay is still wired");

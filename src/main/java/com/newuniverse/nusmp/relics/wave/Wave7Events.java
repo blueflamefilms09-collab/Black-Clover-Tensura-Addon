@@ -565,7 +565,7 @@ public final class Wave7Events {
         int mode = d.getInt(K_ARCANE);
         if (mode == Wave7Math.MODE_FORTIFIED) quiet(p, "minecraft:slowness", 30, 1);
         if (mode == Wave7Math.MODE_STEALTH) {                                              // "you cannot cast spells in this mode"
-            if (d.getLong(ManaLaw.SEALED) < now + 30) d.putLong(ManaLaw.SEALED, now + 30);  // the grimoire shuts (its own sealing flag)
+            ManaLaw.seal(p, now + 30);  // the grimoire shuts (its own sealing flag)
             quiet(p, "tensura:silence", 30, 0);                                            // Tensura skills and magic are jammed (magic jamming)
             if (p.isCrouching()) quiet(p, "tensura:presence_concealment", 30, 0);          // the Hide action
         }

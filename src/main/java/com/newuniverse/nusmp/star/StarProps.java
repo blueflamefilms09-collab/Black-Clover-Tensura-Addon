@@ -76,7 +76,7 @@ public final class StarProps {
         boolean broken = StarGame.PANES.damage(e.getUUID(), amount);
         e.setParam(StarRules.packPane(pane.percent(), pane.geom.width(), pane.geom.height()));
         StarFx.send(sl, VfxShape.STAR_PANE, at, StarGame.v(pane.geom.center()), broken ? 1 : 0, 14, 1f);
-        if (broken) { e.expire(); return true; }
+        if (broken) { e.expire(); StarFx.paneGone(sl, pane.geom); return true; }
         return false;
     }
 

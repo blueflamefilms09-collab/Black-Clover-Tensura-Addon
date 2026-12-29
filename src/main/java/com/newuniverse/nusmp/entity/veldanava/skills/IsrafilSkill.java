@@ -178,7 +178,7 @@ public class IsrafilSkill extends VeldanavaSkillBase {
     private static boolean collapse(ManasSkillInstance i, ServerPlayer p) {
         ServerLevel l = p.serverLevel();
         LivingEntity t = JudgmentState.first(p, IsrafilRules.COLLAPSE_RANGE, 1.0);
-        Vec3 center = t != null ? t.position().add(0.0, 0.1, 0.0) : GrimoireBook.aim(p, IsrafilRules.COLLAPSE_RANGE);
+        Vec3 center = t != null ? t.position().add(0.0, 0.1, 0.0) : GrimoireBook.spot(p, IsrafilRules.COLLAPSE_RANGE);
         if (!JudgmentFields.add(p, l, null, center, IsrafilRules.NIHILITY_RADIUS, IsrafilRules.NIHILITY_TICKS, NIHILITY, "nihility")) {
             fail(p, "Too many fields stand on this server.");
             return false;

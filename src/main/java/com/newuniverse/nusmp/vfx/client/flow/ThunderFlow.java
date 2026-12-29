@@ -806,6 +806,13 @@ public final class ThunderFlow {
         sheetDone(b);
         fog(dark);
     }
+    /** One see-through dark sheet over the world, for MagicScreen. */
+    static void veil(float dark) {
+        int c = (int) (dark * 255) << 24 | 0x05030B;
+        var b = sheet();
+        b.addVertex(-1, -1, 0).setColor(c); b.addVertex(1, -1, 0).setColor(c); b.addVertex(1, 1, 0).setColor(c); b.addVertex(-1, 1, 0).setColor(c);
+        sheetDone(b);
+    }
     /** Coloured faces straight on the screen, -1..1 each way, over all that is drawn so far. */
     private static com.mojang.blaze3d.vertex.BufferBuilder sheet() {
         RenderSystem.backupProjectionMatrix();

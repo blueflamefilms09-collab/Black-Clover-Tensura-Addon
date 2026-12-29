@@ -520,6 +520,10 @@ add(spi + "devil_contract", "root", "A Devil's Contract", "Carry a devil contrac
     have("anime_multiverse:devil_contract"), xp=30)
 add(spi + "devil_union", spi + "devil_contract", "Devil Union", "Unite with a devil.", "anime_multiverse:devil_horn", ev("devil.union"), frame="challenge",
     xp=300)
+add(spi + "asta_half", spi + "devil_contract", "One Arm for the Devil", "\"My arm went black? So what! It can still hold a sword!\" - Asta. Reach 50% Anti-Magic mastery: the half Devil Union answers you, and your right hand stays black and red.",
+    "anime_multiverse:demon_slayer_sword", ev("asta.union.half"), frame="goal", xp=60)
+add(spi + "asta_full", spi + "asta_half", "Two as One", "\"You two are one now. Do not lose, both of you.\" - Nacht Faust. Beat Liebe, stand a minute against Nacht's Unite Mode and learn the full Devil Union.",
+    "anime_multiverse:devil_core_liebe", ev("asta.union.full"), frame="challenge", xp=300)
 add(spi + "devil_core", spi + "devil_contract", "A Devil's Core", "Carry a devil core.", "anime_multiverse:devils_core",
     have("anime_multiverse:devil_core_zagred", "anime_multiverse:devil_core_megicula", "anime_multiverse:devil_core_lucifero", "anime_multiverse:devil_core_astaroth",
          "anime_multiverse:devil_core_liebe", "anime_multiverse:devil_core_lilith", "anime_multiverse:devil_core_nahamah", "anime_multiverse:devil_core_walgner",
@@ -1025,6 +1029,17 @@ for _p, _from, _title, _desc, _icon, _crit_, _frame in [
     ("hchh_rebound", "hchh", "The Other Side Too", "\"It's your power, isn't it?\" Land a Rebound.", "minecraft:fire_charge", ev("hchh.deed", 1, "rebound"), "goal"),
 ]:
     add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60}[_frame])
+
+# The Magic Knights Entrance Exam (package exam): "exam.started", "exam.passed", "exam.hands|<how many>", "exam.last", "exam.empty_road", "exam.gift".
+for _p, _from, _title, _desc, _icon, _crit_, _frame, _xp in [
+    ("exam_entered", "entrance_exam", "The Birds Do Not Like Me", "\"If they peck you, just get louder!\" - Asta. Enter the exam ground.", "minecraft:feather", ev("exam.started"), "task", 10),
+    ("exam_passed", "exam_entered", "A Hand Goes Up", "\"One hand is enough. I had one.\" - Asta. Pass the exam.", "minecraft:white_banner", ev("exam.passed"), "goal", 75),
+    ("exam_nine", "exam_last", "Nine Hands", "\"I will choose the road that leads to the top.\" - Yuno. Make all nine captains raise a hand.", "minecraft:nether_star", ev("exam.hands", 1, "9"), "challenge", 150),
+    ("squad_gift", "exam_passed", "The Robe Fits", "\"Wear it out. That is what it is for.\" - Yami. Use the gift of your squad for the first time.", "minecraft:iron_chestplate", ev("exam.gift"), "task", 15),
+    ("exam_last", "squad_gift", "Still Standing", "\"Good. Now surpass that.\" - Yami. Pass by the last question.", "minecraft:black_banner", ev("exam.last"), "challenge", 100),
+    ("exam_empty_road", "exam_nine", "Not Even a Sprout", "\"No mana? Great! Then nobody sees you coming!\" - Asta. Take the empty road.", "minecraft:clay_ball", ev("exam.empty_road"), "challenge", 50),
+]:
+    add(ar + _p, ar + _from, _title, _desc, _icon, _crit_, frame=_frame, xp=_xp, hidden=_p == "exam_empty_road")
 
 import adv_layout  # noqa: E402  4.101.0: split the one tall tree over themed tabs (ADV_LAYOUT=classic keeps the old single tree)
 import spec_blackcat  # noqa: E402  Black Cat lane: the Reincarnated as a Sword tab

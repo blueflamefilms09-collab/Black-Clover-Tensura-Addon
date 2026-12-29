@@ -101,7 +101,8 @@ class SylphSourceScanTest {
     void theStyleAppliesOnlyToTheWindBookAndItsFamilyPagesForYuno() throws IOException {
         String sc = code(SRC.resolve("sylph/SylphCasting.java"));
         assertTrue(sc.contains("!(book instanceof WindBook)") && sc.contains("mode >= book.familyCount()"), "only the Wind family pages, never Summon / Store / Mana Strike");
-        assertTrue(sc.contains("static boolean applies(ServerPlayer p) { return SylphConfig.enabled() && CharacterSpells.characterOf(p) == CanonBook.YUNO; }"));
+        assertTrue(sc.contains("static boolean yuno(ServerPlayer p) { return SylphConfig.enabled() && CharacterSpells.characterOf(p) == CanonBook.YUNO; }"));
+        assertTrue(sc.contains("static boolean applies(ServerPlayer p) { return yuno(p) && com.newuniverse.nusmp.spirithold.SpiritHold.open(p,"), "and only while Sylph really answers the player");
     }
 
     @Test

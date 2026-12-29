@@ -1,0 +1,8 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+/** Film only, not for the mod: one figure at rest, a quarter turn every 10 ticks. -Dfig=name -Dfs=size -Dfy=height -Djoint=i -Dopen=angle */
+final class WaterTurn extends MagicArt {
+    private static final PaintFigure F = new PaintFigure(System.getProperty("fig"), HqWater.KIT);
+    @Override String[] pages() { return new String[]{"turn"}; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { PaintFigure.rest(); PaintFigure.bend(Integer.getInteger("joint", 1), Float.parseFloat(System.getProperty("open", "0")), 0, 0); F.draw(m, 0, Float.parseFloat(System.getProperty("fy", "1.5")), 0, Float.parseFloat(System.getProperty("fs", "0.06")), 1.5708f * (int) (t / 10) + 0.5f, 0, -99, 99, 0.1f, 0xFFFFFFFF); return true; }
+}

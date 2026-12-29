@@ -1,0 +1,58 @@
+import re
+S=open('../hq_sword/HqSword.java').read(); F=open('../hq_sword/SwordFilm.java').read()
+def meth(sig):
+    a=S.index(sig); a=S.rindex('\n',0,a)+1; i=S.index('{',a); d=0
+    while True:
+        d+={'{':1,'}':-1}.get(S[i],0); i+=1
+        if d==0: break
+    return S[a:S.index('\n',i)+1]
+kit=''.join(meth(x) for x in ('static void plain(','static void lick(','static float wander(','static float torn(int i','static float gape(','static void ground(','static void gash(','static float clampIn(','static void flung(','static void brush(','static void clod(','static void splinter(','static void mown(','static void swept(','static void burst(','static boolean own('))
+a=kit.index("        if (!bare) for (int j"); b=kit.index("        for (int i = 0; i < 6; i++) {",a); kit=kit[:a]+kit[b:]
+kit=kit.replace("(bare ? 0.04f + 0.96f * smooth(f * 5) : 0.30f + 0.70f * smooth(f * 5))","(0.04f + 0.96f * smooth(f * 5))").replace("(bare ? 0.15f + 0.85f * smooth(f * 5) : 1)","(0.15f + 0.85f * smooth(f * 5))")
+kit=kit.replace("m.node(x * yc - z * ys, y, x * ys + z * yc, u, v, c)","m.node(x, y, z, u, v, c)").replace("ez = m.eye(2) * yc - m.eye(0) * ys","ez = m.eye(2)")
+assert 'bare' not in kit, re.findall('.{40}bare.{40}',kit)
+open('kit.txt','w').write(kit)
+# the film: both arms, the worn blades of the mod, a turn of the whole body
+def r(a,b,n=1):
+    global F
+    assert F.count(a)==n,(F.count(a),a[:80]); F=F.replace(a,b)
+r('public class SwordFilm','public class SlashFilm'); r("/** Licht's cuts and the sword summoner:","/** Jack's slashes with both arms:")
+F=F.replace('SwordFilm.size','SlashFilm.size')
+r('static String moveName() { return','static String moveName() { return page; }\n    static String moveNameOld() { return')
+r('static float[] world(float[] p) { return new float[]{go - p[2] * PX, (24 - p[1]) * PX, -p[0] * PX}; }','''static float whirl;      // the turn of the whole body
+    static float[] turned(float x, float y, float z) { float c = (float) Math.cos(whirl), s = (float) Math.sin(whirl); return new float[]{x * c + z * s, y, z * c - x * s}; }
+    static float[] world(float[] p) { float[] w = turned(-p[2] * PX, (24 - p[1]) * PX, -p[0] * PX); w[0] += go; return w; }''')
+r('static float[] way(float[] p) { return n(-p[2], -p[1], -p[0]); }','static float[] way(float[] p) { float[] w = turned(-p[2], -p[1], -p[0]); return n(w[0], w[1], w[2]); }')
+a=F.index('        hand = h[0]; blade = h[1]; float[] w = h[2];'); b=F.index('    static void turnEdge(',a)
+F=F[:a]+'''        for (int i = 0; i < 2; i++) { int o = 6 + 3 * i; float[] e = spin(a, o, i == 0 ? -1 : 1, 10, 0), at = world(plus(j[2 + i], e[0], e[1], e[2])); ARM[i] = new float[][]{at, way(spin(a, o, 1, 0, 0)), way(spin(a, o, 0, -1, 0)), way(spin(a, o, 0, 0, -1))}; }
+    }
+    /** End of the arm, his left, up the arm, the front of the arm; for the right and the left one. */
+    static final float[][][] ARM = new float[2][][];
+    static float in(float[] a, float[] b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    /** The blades that the mod already puts on his arms (MagicWear). */
+    static void worn(float t) throws Exception { int sum = 0;
+        for (int i = 0; i < 2; i++) { float[][] A = ARM[i]; float[] e = {eye[0] - A[0][0], eye[1] - A[0][1], eye[2] - A[0][2]}; m.begin(in(e, A[1]), in(e, A[2]), in(e, A[3]), in(rt, A[1]), in(rt, A[2]), in(rt, A[3]), in(up, A[1]), in(up, A[2]), in(up, A[3]), 1, 1); MagicWear.fin(m, t + 1, last + 2, i == 0 ? -1 : 1); sum += m.quads();
+            for (int k = 0; k < m.quads() * 12; k += 3) { float x = m.pos[k], y = m.pos[k + 1], z = m.pos[k + 2]; for (int c = 0; c < 3; c++) m.pos[k + c] = A[0][c] + A[1][c] * x + A[2][c] * y + A[3][c] * z; } draw(quads(false)); }
+        gear = sum; }
+    static int gear;
+'''+F[b:]
+r('if (first && own(q, t)) return;','')
+r('if (!first || i == 2)','if (!first || i == 2 || i == 3)')
+r('go = page.equals("sword_step") ? SwordStage.dash(t) : 0;','go = SlashStage.go(page, t); whirl = first ? 0 : SlashStage.whirl(page, t);')
+F=re.sub(r'if \(pose\.equals\("barrage"\)[^;]*;[^;]*;','',F,count=1) if False else F
+a=F.index(' if (pose.equals("barrage") && cut < 0)'); b=F.index(' float shake',a); F=F[:a]+' for (float h : SlashStage.hits(page)) if (t >= h && h > seen - 40) cut = Math.max(0, t - h) + (page.equals("lunatic_slash") && h < 20 ? 3 : 0);'+F[b:]
+r('page.equals("sword_step") ? .6f * SwordStage.dash(t * .6f) : 0','.6f * go')
+a=F.index('        m.begin(eye[0], eye[1], eye[2], rt[0]'); b=F.index('        m.begin(eye[0] - at',a)
+F=F[:a]+'        worn(t); SlashStage.arms(ARM, at, lift, go);\n'+F[b:]
+r('most = Math.max(most, m.quads());','most = Math.max(most, m.quads() + gear);')
+r('(pose.equals("cut") || BOOK) && cut > -1.2f','cut > -1.2f'); r('-(float) Math.cos(roll), ca','SlashStage.tip(page, t), ca')
+r('float[] d = blade; draw(q);','draw(q);')
+r('CALLER ? new float[]{.92f, .99f, 1.10f} : new float[]{1.03f, 1f, .95f}','{.93f, 1.02f, .97f}')
+F=F.replace('return page; }\n','return FIRST && new File(HERE + "/poses/" + page + "_first.json").exists() ? page + "_first" : page; }\n',1)
+F=F.replace('    static int gear;','    static int gear; static boolean FIRST;',1)
+r('static void one(MagicStage st, float t, boolean first, int[] words) throws Exception {','static void one(MagicStage st, float t, boolean first, int[] words) throws Exception { FIRST = first;')
+open('SlashFilm.java','w').write(F)
+P=open('../hq_sword/poses.py').read(); a=P.index('# ---- held poses used by all'); P=P[:a]
+x="pl = arm(L, None, pl)"; assert x in P; P=P.replace(x,"pl = arm(*(L if isinstance(L[0], tuple) else (L, None)), pl)")
+open('poses.py','w').write(P+"exec(open('moves.py').read())\n")
+g=open('../hq_sword/spell.sh').read().replace('SwordFilm','SlashFilm'); open('spell.sh','w').write(g)

@@ -1,0 +1,15 @@
+gel_strike GEL_FX1=cast GEL_FX3=burst*1.6
+sticky_gel GEL_FX1=cast GEL_FX3=burst*1.3 GEL_FX2=zone
+gel_burst GEL_FX2=zone GEL_FX3=hide
+bouncy_gel_pad GEL_FX2=zone GEL_FX3=burst*2
+gel_smother GEL_FX1=cast GEL_FX2=zone
+gel_antidote GEL_FX2=zone GEL_FX3=burst*2
+absorbing_gel GEL_FX2=zone GEL_FX3=burst
+gel_skin GEL_FX3=zone:60
+gel_mire GEL_FX2=zone
+sticky_salamander GEL_FX1=cast GEL_FX3=burst GEL_FX2=zone
+huge_sticky_salamander GEL_FX1=cast GEL_FX3=burst GEL_FX2=zone
+jelly_cocoon GEL_FX2=zone GEL_FX3=burst
+gel_whip GEL_FX1=cast
+gel_mortar GEL_FX1=cast GEL_FX3=burst*1.2
+gel_flood GEL_FX2=zone MAGIC_CIRCLE=hide

@@ -29,7 +29,7 @@ final class PaintFigure {
     private final int sheet;
 
     private PaintFigure(String name) { this(name, KIT_PAINTING); }
-    private PaintFigure(String name, int sheet) {
+    PaintFigure(String name, int sheet) {
         this.sheet = sheet;
         List<float[]> f = new ArrayList<>(), b = new ArrayList<>();
         try (InputStream in = PaintFigure.class.getResourceAsStream("/assets/anime_multiverse/paint_figures/" + name + ".txt")) {

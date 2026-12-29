@@ -393,7 +393,9 @@ public final class Batch8 {
     private static Rider seal(int ticks) {
         int tk = Math.min(ticks, 160);
         return (t, p) -> {
-            if (t instanceof Player) t.getPersistentData().putLong(ManaLaw.SEALED, t.level().getGameTime() + (BalanceLaw.isBoss(t) ? 20 : tk));
+            int dur = BalanceLaw.isBoss(t) ? 20 : tk;
+            if (t instanceof Player) ManaLaw.seal(t, t.level().getGameTime() + dur);
+            VfxSpawn.body(t, com.newuniverse.nusmp.seal.SealColor.of(p).argb(), dur);
         };
     }
 

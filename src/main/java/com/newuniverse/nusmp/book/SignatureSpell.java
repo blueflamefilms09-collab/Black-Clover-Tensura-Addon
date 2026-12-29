@@ -221,7 +221,10 @@ public final class SignatureSpell {
             }
             case ORB -> {
                 Vec3 start = eye.add(look.scale(1.2)), vel = look.scale(0.7);
-                VfxSpawn.send(sl, fx(VfxShape.MIX_BEAM, start, start.add(vel.scale(30)), a, b, 30, 2.4f, st | 8, p));
+                Vec3 end = start.add(vel.scale(30));
+                var wall = sl.clip(new net.minecraft.world.level.ClipContext(start, end, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+                int fly = Math.max(4, (int) Math.ceil(wall.getLocation().distanceTo(start) / 0.7));      // the picture ends at a wall like the orb (at a foe it still flies on)
+                VfxSpawn.send(sl, fx(VfxShape.MIX_BEAM, start, start.add(vel.scale(fly)), a, b, fly, 2.4f, st | 8, p));
                 SpellRuntime.bolt(p, start, vel, 1.0, 30, false, null, (bolt, t) -> { }, (bolt, at) -> {
                     VfxSpawn.send(sl, fx(VfxShape.MIX_NOVA, at, at.add(0, 1, 0), a, b, 20, 4f, st, p));
                     for (LivingEntity t : GrimoireBook.around(p, at, 4)) strike(p, t, raw, a, b);

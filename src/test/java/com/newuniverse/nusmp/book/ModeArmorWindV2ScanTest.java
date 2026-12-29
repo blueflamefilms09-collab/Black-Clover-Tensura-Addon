@@ -51,7 +51,7 @@ class ModeArmorWindV2ScanTest {
             assertFalse(code(read(f)).contains("net.minecraft"), f + " stays pure");
         String mode = code(read("blackclover/ModeArmor.java"));
         for (String m : new String[]{"start", "wire", "yunoTier", "onStartTracking", "onLogin"}) assertFalse(CLIENT.matcher(method(mode, m)).find(), "ModeArmor." + m + " names a client class");
-        assertTrue(mode.contains("putBoolean(YUNO, yuno)") && mode.contains("wire(mode, yuno).ordinal()"), "the Yuno variant rides in the existing mode packet");
+        assertTrue(mode.contains("putBoolean(YUNO, yuno)") && mode.contains("wire(m, p.getPersistentData().getBoolean(YUNO), form == 1).ordinal() | form << FORM_BITS"), "the Yuno variant rides in the existing mode packet");
         assertFalse(mode.contains("UUID") || mode.contains("static ServerPlayer"), "no per-player static state");
         assertTrue(mode.contains("catch (RuntimeException | LinkageError"), "a failing grimoire read never breaks a mode start");
     }

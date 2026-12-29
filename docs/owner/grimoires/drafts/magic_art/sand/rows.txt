@@ -1,0 +1,15 @@
+sand_spear +cast@24*1:24
+sandstorm SAND_FX2=zone MAGIC_CIRCLE=hide
+quicksand_tomb SAND_FX3=zone
+sand_blast SAND_FX1=cast:18
+desert_coffin SAND_FX3=front*3:70
+sand_bullets SAND_FX1=cast!*1.67:16 MAGIC_CIRCLE_EXPLOSION=burst*3
+dust_veil SAND_FX2=zone
+dune_step SAND_FX1=cast:26
+sand_whip SAND_FX1=cast:24
+sand_wall SAND_FX2=front:190
+sand_mirage SAND_FX2=frontburst*0.333:62
+scouring_sand SAND_FX1=cast:24
+sinking_dune SAND_FX2=zone MAGIC_CIRCLE=hide
+sand_cyclone SAND_FX2=zone:60
+dune_collapse SAND_FX3=zone*3:50

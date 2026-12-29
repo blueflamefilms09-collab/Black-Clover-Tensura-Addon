@@ -167,6 +167,8 @@ public class GuardianAltarBlockEntity extends BlockEntity {
         bossDied = false;
         if (sector != null) {
             forge(sl, sector, now);
+            com.newuniverse.nusmp.spirithold.SpiritScrolls.onCleared(sl, worldPosition);  // a cleared dungeon: one roll for a Spirit Scroll
+            com.newuniverse.nusmp.book.BladeNeeds.onCleared(sl, worldPosition);      // Asta's other swords (off until a chance is set)
             MegaDungeon.guardianDefeated(sl, sector.id);                                   // ACTIVE -> GUARDIAN_DEAD (a no-op for any other state)
             broadcast(sl, 48, Component.translatable("message.anime_multiverse.mega.mgd.altar.core_forged", sector.id).withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
         } else {

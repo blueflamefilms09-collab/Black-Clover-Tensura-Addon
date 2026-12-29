@@ -1,0 +1,29 @@
+# Needs code / to check in the game
+- Nothing here was seen in the game; rows.txt follows the brief's form and was not tried out.
+- glutton_s_banquet: the server's own maw (FOOD_MAW) is hidden, the whole spell is the 60 tick zone 4 blocks ahead. The three stabs (ticks 15, 26, 37) are fixed; a shot really eaten in the game additionally gets the small stab drawing where it was (burst, p 0.5). The bite is at tick 48 as on the server and reaches 4.5 blocks round the middle. The zone must keep the direction it was cast in (wolf at the left) and not turn with the view.
+- glutton_s_banquet: burst with p under 0.9 is the stab, from 0.9 on the bite. The server sends the bite with 1.3.
+- ultimate_food: the server renews the wind-up picture as pieces of at most 80 ticks; the pot (now with its own iron floor) needs ONE zone of 190 ticks at radius 16, sent once. Release: FOOD_MAW once, 60 ticks, power 5 (radius = power * 3.2); the two echo pictures (FOOD_FX3) are hidden because the three bites are inside the one release drawing (0, 10, 20). Look whether the server's pulses fall on the same beats.
+- ultimate_food: if the wind-up is broken off, stop the zone. The broth is about knee-high and is drawn over uneven ground as a flat sheet: on slopes it will cut through the ground.
+- fork_skewer: 1.8 blocks a tick like the shot; stop the cast at the hit and start the burst there. The planted fork stands 1 block below the hit point (ground y = -1): a hit in the air leaves it floating, then better leave the burst's fork out.
+- A small stab for each eaten shot costs about 135 faces; the server's own limit on eaten shots per beat is the only cap.
+- Models: twenty Blender models (food_*.txt), sheet tex/magic_kit_draft.png 1024 x 1024; loose pictures (cloth, broth, iron, splash, scraps, shreds) painted by pantry.py. The soft steam is the see-through picture tex/magic_own_draft.png (512 x 256, four plumes).
+- gluttons_banquet and gourmets_bite belong to the COTTON book but are drawn by HqFood: the page map must send them to this class.
+- mana_munch: the server's hit power is about 0.6, the row multiplies it by 1.7 so that the head keeps its size from flight to bite. Look at the number once in the game.
+- mana_munch and fork_skewer: the flight picture ends at len by itself; on an early hit the cast must be cut to the real way.
+- midnight_feast, silver_platter, hearty_meal: `front`, because wolf, cook and moon have their places left and right of the view; keep the direction of the cast, do not turn with the view. silver_platter follows the caster (as on the server); the food moves along with them.
+- midnight_feast: the second helping is fixed at tick 60 as on the server. The table is at 0.47 of the radius and is drawn on flat ground: on slopes it floats or sinks in.
+- silver_platter: the server hangs the following zone one block above the feet; the drawing takes that block off itself (ground y = -1).
+- silver_platter: the head on the platter snaps every 14 ticks as a show; a shot really eaten gets the small burst (plate and crumbs) where it was.
+- hearty_meal: one plate drawing (about 180 faces) for each healed friend; the server's cap on friends is the cap.
+- gluttons_banquet: bite fixed at tick 26 as on the server; for about 4 ticks the snout crosses the middle of the view.
+- gourmets_bite: damage falls at tick 0, the fork is in at once, the swallowing at tick 8 is only looks.
+- food_strike: at the hit the server sends only the general explosion circle (power 0.5); the row turns it into the gravy burst, times two.
+- carving_cleave: the slash runs from high right to low left whatever the hand does; the caster's own swing should be played the same way. The ham slices (frontburst) lie 1.6 blocks below the middle point: when the look goes up or down they float or sink.
+- pie_barrage: five casts and five bursts, two ticks apart, may lie over each other (about 250 faces together).
+- rotten_feast: the lasting zone is sent at the hit point, body height; the drawing puts its ground one block lower.
+- starving_rush: the cast runs from the old place to the new one; the caster already stands at its end. In first person the sandwich that has been eaten lies behind; the last corner at the front right is what the caster sees.
+- full_stomach: follows the caster; ground one block under the point.
+- banquet_table: `front`, table always stands across, 2.4 blocks beyond the middle; helpings every 20 ticks as on the server. The general burst at the start is hidden.
+- restoring_plate: the server sends an elf circle, power 2; the row makes a radius of 6 of it.
+- spice_burst, syrup_flood: the row multiplies the power by 3 to get the radius back. syrup_flood is renewed by the server every 10 ticks: only the first one is drawn, 80 ticks long. Look at both numbers once in the game.
+- Fourteen more Blender models for these pages; syrup, powder, cut and cream splats are painted by pantry.py.

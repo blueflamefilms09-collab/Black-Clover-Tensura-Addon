@@ -44,6 +44,7 @@ public final class DevilCommands {
 
     private static void onRegister(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("devil")
+                .then(com.newuniverse.nusmp.book.AstaUnion.node())                                                                       // Black Asta: /devil union ...
                 .then(Commands.literal("status").executes(c -> status(c, c.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player()).requires(s -> s.hasPermission(2)).executes(c -> status(c, EntityArgument.getPlayer(c, "player")))))
                 .then(Commands.literal("switch").executes(c -> DevilSwitch.to(c.getSource().getPlayerOrException(), null) ? 1 : 0)                          // 5.65.0: change the active devil among the contracts you hold
@@ -53,6 +54,8 @@ public final class DevilCommands {
                         .then(Commands.argument("devil", StringArgumentType.word()).executes(c -> pack(c, StringArgumentType.getString(c, "devil")))))
                 .then(Commands.literal("world").then(Commands.argument("world", StringArgumentType.word()).suggests(WORLDS).executes(c -> world(c, StringArgumentType.getString(c, "world")))))
                 .then(Commands.literal("call").then(Commands.argument("devil", StringArgumentType.word()).suggests(DEVILS).executes(c -> call(c, StringArgumentType.getString(c, "devil")))))
+                .then(Commands.literal("odds").requires(s -> s.hasPermission(2)).then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("devil", StringArgumentType.word()).suggests(DEVILS)
+                        .executes(c -> odds(c, EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "devil"))))))
                 .then(Commands.literal("duel").then(Commands.argument("holder", EntityArgument.player())
                         .executes(c -> com.newuniverse.nusmp.devil.dual.DevilOwnership.duel(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "holder")) ? 1 : 0)))
                 .then(Commands.literal("holders").executes(c -> holders(c)))
@@ -214,6 +217,11 @@ public final class DevilCommands {
         return DevilRituals.begin(p, d) == DevilRitualRules.Denial.NONE ? 1 : 0;
     }
 
+    private static int odds(CommandContext<CommandSourceStack> c, ServerPlayer p, String id) {
+        WorldDevil d = WorldDevil.byId(id);
+        return d == null ? fail(c, "No devil answers to that name. Try /devil worlds.") : say(c, DevilRituals.odds(p, d));
+    }
+
     /** Who holds which devil (one line each; the table is at most 256 rows). */
     private static int holders(CommandContext<CommandSourceStack> c) {
         net.minecraft.server.MinecraftServer server = c.getSource().getServer();
@@ -252,7 +260,8 @@ public final class DevilCommands {
 
     private static int cooldownReset(CommandContext<CommandSourceStack> c, ServerPlayer p) {
         DevilContract d = DevilStore.peek(p);
-        if (d == null || !d.hasContract()) return fail(c, p.getName().getString() + " has no devil contract.");
+        if (d != null) d.lastRitual = -1;                                                    // the minute between two rituals too
+        if (d == null || !d.hasContract()) return say(c, p.getName().getString() + " may call a devil again at once (there is no contract, so no union to reset).");
         d.unionReadyAt = 0;
         DevilContracts.syncNow(p, d);
         return say(c, "The union of " + p.getName().getString() + " is ready again.");

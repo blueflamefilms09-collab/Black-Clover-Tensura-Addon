@@ -264,8 +264,7 @@ public final class SpellSeal {
                 }
                 sl.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.5f, 0.5f);
             }
-            long cur = p.getPersistentData().getLong(SEALED_FLAG);
-            if (cur < now + FLAG_TICKS) p.getPersistentData().putLong(SEALED_FLAG, now + FLAG_TICKS);
+            com.newuniverse.nusmp.mana.ManaLaw.seal(p, now + FLAG_TICKS);
             if (note) {
                 p.displayClientMessage(Component.literal("Mana severed: " + Math.max(1, (c.clock.sealLeft(age) + 19) / 20) + " s. Way out: " + exitOf(c, p) + ". Hurt its caster to break it.")
                         .withStyle(ChatFormatting.AQUA), true);

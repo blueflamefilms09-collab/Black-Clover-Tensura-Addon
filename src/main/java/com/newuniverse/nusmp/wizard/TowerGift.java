@@ -22,9 +22,10 @@ public final class TowerGift {
 
     private static final String SECTION = "tower", BIG = "fate_big", PERCENT = "boost_percent", UNTIL = "boost_until";
 
-    /** More mastery (0.1 = +10 %) while the gift runs. */
+    /** More mastery (0.1 = +10 %) while the gift runs, and the gift of the Crimson Lions (exam.SquadGifts). */
     public static double mastery(Player p) {
-        return p instanceof ServerPlayer sp && MultiverseConfig.get(MultiverseConfig.TOWER_FATE_GIFT) ? running(sp, MultiverseProfile.section(p, SECTION)) / 100.0 : 0;
+        if (!(p instanceof ServerPlayer sp)) return 0;
+        return com.newuniverse.nusmp.exam.SquadGifts.mastery(sp) + (MultiverseConfig.get(MultiverseConfig.TOWER_FATE_GIFT) ? running(sp, MultiverseProfile.section(p, SECTION)) / 100.0 : 0);
     }
 
     /** More EP gained, for good. */

@@ -1,0 +1,102 @@
+"""Mist's two sheets, painted pixel by pixel. kit = firm silhouettes (dead trees, white: the drawing tints them); own = four see-through strips of 64x256 that run on along v. Run: python cards.py"""
+import numpy as np
+from PIL import Image, ImageDraw
+g = np.random.default_rng(5)
+# ---- kit 512x256: four trees of 128x256, root at the bottom
+S = Image.new('L', (512, 256), 0); d = ImageDraw.Draw(S)
+def path(x, y, a, l, w0, w1, lo, hi, wild):
+    """a branch that thins out; gives its points"""
+    n = max(4, int(l / 5)); out = [(x, y, a, w0)]
+    for i in range(1, n + 1):
+        a += (g.random() - .5) * wild; x2, y2 = x + np.sin(a) * l / n, y - np.cos(a) * l / n; w = w0 + (w1 - w0) * i / n
+        if x2 < lo + 3 or x2 > hi - 4 or y2 < 2: break
+        d.line([(x, y), (x2, y2)], fill=255, width=max(1, int(round(w))))
+        if w > 2: d.ellipse([x2 - w / 2 + .5, y2 - w / 2 + .5, x2 + w / 2 - .5, y2 + w / 2 - .5], fill=255)
+        x, y = x2, y2; out.append((x, y, a, w))
+    return out
+for k in range(4):
+    lo, hi = k * 128, k * 128 + 128; P = path(lo + 64, 256, 0, 225, 13 + 3 * (k % 2), 2, lo, hi, .20 + .05 * k)
+    P = [p for p in P]; s = 1 if k % 2 else -1
+    for i in range(int(len(P) * (.30 + .06 * k)), len(P) - 2, 3):
+        x, y, a, w = P[i]; f = i / len(P); s = -s; Q = path(x, y, s * (.75 + .5 * g.random()), 74 * (1.25 - f), max(1.4, w * .55), 1, lo, hi, .42)
+        for j in range(2, len(Q) - 1, 3): qx, qy, qa, qw = Q[j]; path(qx, qy, qa + (1 if g.random() < .5 else -1) * (.5 + .5 * g.random()), 26 * (1.2 - f), max(1, qw * .6), 1, lo, hi, .5)
+    for s in (-1, 1): d.polygon([(lo + 64 + s * 4, 232), (lo + 64 + s * (13 + 8 * g.random()), 256), (lo + 64 - s * 4, 256)], fill=255)
+a = np.where(np.array(S) > 0, 255, 0).astype(np.uint8)
+def grain(k, kx, n=512, h=256):
+    a_ = g.random((k, kx)); y, x = np.mgrid[0:h, 0:n].astype(float); fy, fx = y * k / h, x * kx / n; i, j = fy.astype(int), fx.astype(int); u, v = fx - j, fy - i; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (a_[i % k, j % kx] * (1 - u) + a_[i % k, (j + 1) % kx] * u) * (1 - v) + (a_[(i + 1) % k, j % kx] * (1 - u) + a_[(i + 1) % k, (j + 1) % kx] * u) * v
+skin = np.clip(.62 + .50 * (grain(34, 6) * .5 + grain(16, 4) * .3 + grain(70, 12) * .2), 0, 1)      # the lower half: condensed mist in level layers, it comes apart along them
+kit = np.dstack([np.full((512, 512, 3), 255, np.uint8), np.concatenate([a, (skin * 255).astype(np.uint8)])]); Image.fromarray(kit).save('tex/magic_kit_draft.png', optimize=True)
+# ---- own: BANK (u: foot to torn top), WISP (long thin layers), VEIL (even, soft), TATTER (dense line that hangs out in threads)
+N, W = 256, 64
+def wrap(k, kx):
+    a_ = g.random((k, kx)); y, x = np.mgrid[0:N, 0:W].astype(float); fy, fx = y * k / N, x * kx / W; i, j = fy.astype(int), fx.astype(int); u, v = fx - j, fy - i; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (a_[i % k, j % kx] * (1 - u) + a_[i % k, (j + 1) % kx] * u) * (1 - v) + (a_[(i + 1) % k, j % kx] * (1 - u) + a_[(i + 1) % k, (j + 1) % kx] * u) * v
+def smooth(f): f = np.clip(f, 0, 1); return f * f * (3 - 2 * f)
+y, x = np.mgrid[0:N, 0:W].astype(float); u = x / (W - 1)
+low = wrap(4, 2) * .6 + wrap(9, 3) * .4; lay = wrap(3, 7) * .65 + wrap(6, 14) * .35
+top = .45 + .75 * (wrap(5, 1) * .65 + wrap(13, 1) * .35); bank = smooth((top - u) * 2.4 + (lay - .5) * .9) * (.72 + .28 * lay) ; bank *= smooth((1 - u) * 5)
+wisp = smooth((lay - .30) * 1.9) * smooth(np.minimum(u, 1 - u) * 6) * (.45 + .55 * smooth(low * 1.7 - .3))
+veil = .42 + .42 * smooth(low * 1.8 - .4) + .22 * (lay - .5)
+th = wrap(26, 2) * .6 + wrap(52, 2) * .4; tat = smooth((.25 + .95 * th - u) * 3.2) * (.8 + .2 * lay) * smooth((1 - u) * 6)
+# ---- right half of own: four torn puffs of 128x128, a dense heart whose rim frays into threads that are all dragged round it one way
+def noise(k, s): r = np.random.default_rng(s).random((k + 1, k + 1)); yy, xx = np.mgrid[0:128, 0:128] * k / 128; i, j = yy.astype(int), xx.astype(int); u, v = xx - j, yy - i; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (r[i, j] * (1 - u) + r[i, j + 1] * u) * (1 - v) + (r[i + 1, j] * (1 - u) + r[i + 1, j + 1] * u) * v
+def fine(s, sx=1, sy=1, wx=0, wy=0, n=128):
+    """cloudy noise 0..1 on n x n, stretched by sx, sy and pushed about by wx, wy"""
+    from numpy import floor; yy, xx = np.mgrid[0:n, 0:n] / n; o = 0
+    for k, (f, a) in enumerate(((4, .56), (8, .28), (16, .12), (32, .04))):
+        r = np.random.default_rng(s + 31 * k).random((97, 97)); X_, Y_ = (xx + wx) * f * sx + 40, (yy + wy) * f * sy + 40; i, j = floor(Y_).astype(int), floor(X_).astype(int); u, v = X_ - j, Y_ - i; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); i, j = i % 96, j % 96
+        o = o + a * ((r[i, j] * (1 - u) + r[i, j + 1] * u) * (1 - v) + (r[i + 1, j] * (1 - u) + r[i + 1, j + 1] * u) * v)
+    return np.clip((o - .5) * 1.9 + .5, 0, 1)
+def puff(s):      # a small cloud: billows pushed about by other billows, torn at its rim
+    yy, xx = (np.mgrid[0:128, 0:128] - 63.5) / 63.5; q = np.hypot(xx, yy); f = fine(s, 1, 1, .12 * (fine(s + 5) - .5), .12 * (fine(s + 6) - .5))
+    return smooth((.74 - q) * 1.15 + .12 + (f - .5) * .75) * smooth((1 - q) * 4) * (.70 + .30 * f)
+P = np.concatenate([np.concatenate([puff(3), puff(7)], 1), np.concatenate([puff(12), puff(17)], 1)], 0)
+# ---- the hooded one, 256x256, foot at the bottom: thick on the folds, thin between them, nothing inside the hood
+from PIL import ImageFilter
+yy, xx = np.mgrid[0:256, 0:256] / 255.; xx = xx - .5; n1 = fine(41, 1, 1, n=256); n2 = fine(42, 2, 2, n=256); fan = xx / (.16 + .9 * np.clip(yy - .22, 0, 1)); fold_ = fine(43, 1, .001, wx=0, n=256)
+r = np.random.default_rng(9); L_ = np.interp((fan * (1 + .15 * (n1 - .5)) + 1.5) / 3 * 60, np.arange(61), r.random(61)); L2 = np.interp((fan + .10 * (n1 - .5) + 1.5) / 3 * 26, np.arange(27), r.random(27)); folds = .55 * L2 + .45 * L_
+hw = np.interp(yy, [0, .02, .05, .10, .17, .23, .27, .31, .37, .46, .70, 1], [0, .030, .058, .080, .098, .120, .170, .235, .285, .305, .345, .440])
+out = hw - np.abs(xx) + (n2 - .5) * np.interp(yy, [0, .3, .6, 1], [.02, .05, .09, .20]); fig = smooth(out * np.interp(yy, [0, .3, 1], [22, 14, 7])) * (.30 + .34 * np.where(yy < .27, .55 + .45 * n2, folds))
+cowl = np.hypot(xx / (.050 - .10 * (yy - .17)), (yy - .165) / .080); fig = fig * smooth((cowl - .70) * 2.4) + .10 * smooth(1.6 - np.abs(cowl - 1.14) * 6) * (yy < .28); fig *= smooth((1.35 - yy - .45 * (1 - folds)) * 3.4)      # a pale rim round the hollow; the hem hangs out in rags
+# ---- a sleeve, 128x256, hangs from its upper edge
+yy, xx = np.mgrid[0:256, 0:128] / 255.; xx = xx * 2; r = np.random.default_rng(12); n3 = fine(51, 1, 1, n=256)[:, ::2]; s1 = np.interp((xx + .06 * (n3 - .5)) * 22, np.arange(24), r.random(24)); s2 = np.interp((xx + .10 * (n3 - .5)) * 9, np.arange(12), r.random(12)); slv = smooth((.52 + .55 * (.5 * s1 + .5 * s2) + .25 * (n3 - .5) - yy) * 3.2) * (.30 + .22 * s2 + .14 * s1) * smooth(np.minimum(xx, 1 - xx) * 9)
+# ---- the caster's shadow, 64x256 each, 1.9 blocks wide and 2.1 high: striding; striding with an arm thrown out
+def shadow(arm):
+    k = 240; I = Image.new('L', (int(1.9 * k), int(2.1 * k)), 0); e = ImageDraw.Draw(I)
+    def bar(x0, y0, x1, y1, w):
+        l = np.hypot(x1 - x0, y1 - y0); p, q = (x1 - x0) / l * w, (y1 - y0) / l * w; e.polygon([((x + .95) * k, (2.05 - y) * k) for x, y in ((x0 - q, y0 + p), (x0 + q, y0 - p), (x1 + q, y1 - p), (x1 - q, y1 + p))], fill=255)
+    bar(0, 1.5, 0, 1.99, .245); bar(0, .72, 0, 1.51, .25); bar(-.10, .76, -.36, .02, .115); bar(.10, .76, .34, .02, .115); bar(-.35, 1.49, -.42, .74, .115)
+    if arm: bar(.24, 1.40, .93, 1.62, .115)
+    else: bar(.35, 1.49, .44, .74, .115)
+    a = np.array(I.filter(ImageFilter.GaussianBlur(13)).resize((64, 256), Image.LANCZOS)) / 255.; return a * .46 * (.86 + .14 * fine(61 + arm, 1, 3, n=256)[:, ::4])
+# ---- the right half: a hand, a standing figure, a feather of rime, the end of a roll of fog, a round blast with a hollow
+def folded(n, s): r = np.random.default_rng(s).random(n + 2); return lambda q: np.interp(np.clip(q, 0, 1) * n, np.arange(n + 2), r)
+yy, xx = np.mgrid[0:512, 0:512] / 511.; h1 = np.kron(fine(71, 1, 1, n=256), np.ones((2, 2))); h2 = np.kron(fine(72, 2, 2, n=256), np.ones((2, 2))); px, py = xx + .030 * (h1 - .5), yy + .030 * (fine(73, 1, 1, n=512) - .5)
+# a right hand seen from its palm, wrist below: foot x, y, tip x, y, half width at the foot and at the tip
+rays = [(.335, .56, .185, .200, .050, .024), (.440, .53, .385, .060, .054, .024), (.545, .53, .580, .035, .055, .024), (.640, .56, .770, .130, .050, .022), (.660, .76, .925, .455, .062, .026)]
+best = np.full((512, 512), -9.); fold2 = np.full((512, 512), .5); shade_ = np.zeros((512, 512))
+for k, (x0, y0, x1, y1, w0, w1) in enumerate(rays):
+    dx, dy = x1 - x0, y1 - y0; l = np.hypot(dx, dy); q = ((px - x0) * dx + (py - y0) * dy) / l / l; cr = ((px - x0) * dy - (py - y0) * dx) / l; bow = .022 * np.sin(np.pi * np.clip(q, 0, 1)) * (1 if k < 2 else -1); cr = cr + bow; q1 = np.clip(q, -.35, 1); w = 1.62 * np.interp(q1, [-.35, 0, .30, .36, .62, .68, 1], [w0 * .9, w0, w0 * .90, w0 * 1.0, w0 * .76, w0 * .82, w1]); d_ = np.where(q > 1, w1 - np.hypot(cr, (q - 1) * l), w - np.abs(cr)) - 9 * np.clip(-.35 - q, 0, 1); f_ = folded(9, 80 + k); m_ = d_ > best; best = np.maximum(best, d_); fold2 = np.where(m_, .30 + .35 * f_(cr / (2 * w) + .5) + .30 * np.clip(1 - (cr / w) ** 2, 0, 1), fold2)
+palm = np.interp(py, [.44, .50, .60, .74, .86, 1.0], [-.05, .13, .175, .180, .125, .100]) - np.abs(px - .492 + .03 * (py - .7)); pf = folded(17, 95); pfold = .30 + .55 * pf((px - .5 + .25 * (py - .5) * (px - .5) + .10 * (h1 - .5)) / .5 + .5) - .30 * np.exp(-((px - .47) ** 2 + (py - .67) ** 2) / .006)      # its hollow is thin
+wt = smooth((palm - best) * 26 + .5); handf = np.maximum(best, palm) + .012 * smooth(1 - np.abs(palm - best) * 18); hfold = fold2 * (1 - wt) + pfold * wt
+fray = (h2 - .5) * np.interp(yy, [0, .5, .8, 1], [.030, .020, .05, .16]); hnd = smooth((handf + fray) * 34) * (.24 + .46 * hfold + .10 * (h1 - .5)) * smooth((1.0 - yy) * 5); hnd = hnd.reshape(256, 2, 256, 2).mean((1, 3))
+# a person standing, 2.1 high and 1.05 wide, seen from the front; thick where the limbs lie, thin between them
+k = 256 / 2.1; I = Image.new('L', (128 * 4, 256 * 4), 0); e = ImageDraw.Draw(I)
+for x0, x1, y0, y1 in ((-.25, .25, 1.5, 2.0), (-.25, .25, .75, 1.5), (-.49, -.265, .75, 1.49), (.265, .49, .75, 1.49), (-.24, -.012, 0, .75), (.012, .24, 0, .75)): e.rectangle([(x0 * k + 64) * 4, (256 - y1 * k) * 4, (x1 * k + 64) * 4, (256 - y0 * k) * 4], fill=255)
+man = np.array(I.filter(ImageFilter.GaussianBlur(17)).resize((128, 256), Image.LANCZOS)) / 255.; n4 = fine(66, 1, 2, n=256)[:, ::2]; man = smooth((man - .5 + .46 * (n4 - .5)) * 2.1 + .5) * (.34 + .30 * fine(67, .6, 5, n=256)[:, ::2])
+# rime: a feather of needles, 128x256, root below
+I = Image.new('L', (512, 1024), 0); e = ImageDraw.Draw(I); r = np.random.default_rng(31)
+def needle(x, y, a, l, w, deep_):
+    x2, y2 = x + np.sin(a) * l, y - np.cos(a) * l; e.polygon([(x - np.cos(a) * w, y - np.sin(a) * w), (x2, y2), (x + np.cos(a) * w, y + np.sin(a) * w)], fill=255)
+    if deep_ > 0:
+        for i in range(3, 17):
+            f = i / 17; s = 1 if i % 2 else -1; needle(x + (x2 - x) * f, y + (y2 - y) * f, a + s * (.80 + .12 * r.random()), l * (.30 if deep_ == 2 else .22) * (1.15 - f) * (.7 + .5 * r.random()), w * .72, deep_ - 1)
+needle(256, 1020, 0, 990, 20, 2); rime = np.array(I.filter(ImageFilter.GaussianBlur(3)).resize((128, 256), Image.LANCZOS)) / 255. * .85
+# the end of a roll of fog: layers wound round each other, 256x256
+yy, xx = (np.mgrid[0:256, 0:256] - 127.5) / 127.5; q = np.hypot(xx, yy); an = np.arctan2(yy, xx); n5 = fine(76, 1, 1, n=256); wind = (q * 3.4 - an / 6.2832 + .22 * (n5 - .5)) % 1; roll = smooth((.93 - q + .16 * (n5 - .5)) * 9) * (.20 + .50 * smooth(1 - np.abs(wind - .45) * 2.3) + .12 * n5) * (.75 + .25 * smooth(q * 3))
+# a shell of twisted fog seen from the front: arms wound round a deep eye, its rim torn off backwards along the turn
+n6 = fine(77, 1, 1, n=256); n7 = fine(79, 1, 1, n=256); blast = 0 * q
+for arm, (sh, w_) in enumerate(((0, .30), (.37, .20), (.68, .26))):
+    d5 = ((an / 6.2832 + sh - 1.15 * np.sqrt(q) + .10 * (n6 - .5)) % 1); long = np.clip(d5 / w_, 0, 1); blast = np.maximum(blast, smooth(1 - np.abs(long * 2 - 1.0) ** 1.6) * (.34 + .34 * smooth(1 - long * 1.5)) * smooth((.98 - .22 * long - q + .22 * (n7 - .5)) * 8))
+blast = np.maximum(blast, .26 * smooth((.70 - q + .12 * (n6 - .5)) * 9)) * smooth((q - .10) * 7) * (.8 + .3 * n7)
+im = np.clip(np.concatenate([bank, wisp, veil, tat, P, fig, slv, shadow(0), shadow(1), hnd, man, rime, roll, np.clip(blast, 0, .8)], 1), 0, 1); Image.fromarray(np.dstack([np.full((N, 2048, 3), 255, np.uint8), (im * 255).astype(np.uint8)])).save('tex/magic_own_draft.png', optimize=True)
+Image.fromarray((im[:, 1024:] * 255).astype(np.uint8)).resize((2048, 512)).save('ref/cards.png')

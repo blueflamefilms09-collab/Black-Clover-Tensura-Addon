@@ -64,16 +64,20 @@ public final class ArmourPolicy {
      * @param styleBy     "none", "sneak" (style 1 while sneaking) or "mastery" (style 1 from three quarters mastery or in a devil state): how the page's base style is raised
      * @param legacyAuras the render layers (aura.Aura names) this magic's casts used to put on automatically before 1.99.0; the policy maps them back to the magic
      * @param shimmer     for a NONE magic that lost its armour: the VfxShape name of the light effect that carries its look now ("" = none)
+     * @param lookPages   page id -> the suit the page draws for exactly as long as its own protection lasts (book.DressedPages); no stats, no upkeep, and any kind of magic may have one
      * @param newPages    page ids this release appended to the magic's book (empty: every armour page is an old page)
      */
     public record Entry(String magic, Kind kind, String name, String formName, String aura, boolean formAura, Map<String, Integer> armourPages, List<String> formPages, List<String> externalPages,
-                        String styleBy, Bonus bonus, Bonus formBonus, List<String> legacyAuras, String shimmer, List<String> newPages, String canon) {
+                        String styleBy, Bonus bonus, Bonus formBonus, List<String> legacyAuras, String shimmer, List<String> newPages, String canon, Map<String, Look> lookPages) {
         public boolean armoured() { return kind != Kind.NONE; }
         /** The name shown when the form (not the armour page) is entered or left. */
         public String shownFormName() { return formName.isEmpty() ? name : formName; }
         /** True when the policy engine (ArmourState) owns the armour layer of this magic. */
         public boolean engine() { return kind != Kind.NONE && (!aura.isEmpty() || !formPages.isEmpty()); }
     }
+
+    /** The suit of a {@code look_pages} page: a render layer (aura.Aura) and its style, or an older overlay (blackclover.ModeArmor.Mode); "" = the page's own spell effect draws it; {@code off}: built, but not shown for now. */
+    public record Look(String aura, int style, String overlay, boolean off) {}
 
     private final Map<String, Entry> entries;
     private final Map<String, String> auraOwner;
@@ -138,11 +142,16 @@ public final class ArmourPolicy {
             Map<String, Integer> pages = new LinkedHashMap<>();
             JsonObject ap = obj(o, "armour_pages");
             for (Map.Entry<String, JsonElement> pe : ap.entrySet()) pages.put(pe.getKey(), pe.getValue().getAsInt());
+            Map<String, Look> looks = new LinkedHashMap<>();
+            for (Map.Entry<String, JsonElement> le : obj(o, "look_pages").entrySet()) {
+                JsonObject l = le.getValue().getAsJsonObject();
+                looks.put(le.getKey(), new Look(str(l, "aura", ""), l.has("style") ? l.get("style").getAsInt() : 0, str(l, "overlay", ""), l.has("off") && l.get("off").getAsBoolean()));
+            }
             Bonus bonus = o.has("bonus") ? bonus(obj(o, "bonus"), defToggle) : (kind == Kind.NONE ? Bonus.NONE : defToggle);
             Bonus formBonus = o.has("form_bonus") ? bonus(obj(o, "form_bonus"), defForm) : (o.has("form_pages") ? defForm : Bonus.NONE);
             Entry e = new Entry(key, kind, str(o, "name", ""), str(o, "form_name", ""), str(o, "aura", ""), o.has("form_aura") && o.get("form_aura").getAsBoolean(), Collections.unmodifiableMap(pages),
                     strings(o, "form_pages"), strings(o, "external_pages"), str(o, "style_by", "none"), bonus, formBonus, strings(o, "legacy_auras"), str(o, "shimmer", ""),
-                    strings(o, "new_pages"), str(o, "canon", ""));
+                    strings(o, "new_pages"), str(o, "canon", ""), Collections.unmodifiableMap(looks));
             if (out.put(key, e) != null) problems.add(key + ": listed twice");
             problems.addAll(check(e));
         }
@@ -170,6 +179,10 @@ public final class ArmourPolicy {
         }
         for (String id : e.armourPages().keySet()) if (e.formPages().contains(id)) p.add(e.magic() + ": page " + id + " is both an armour page and a form page");
         for (int s : e.armourPages().values()) if (s < 0 || s > 120) p.add(e.magic() + ": style " + s + " does not fit the aura payload");
+        for (var l : e.lookPages().entrySet()) {
+            if (l.getValue().style() < 0 || l.getValue().style() > 120) p.add(e.magic() + ": style " + l.getValue().style() + " of " + l.getKey() + " does not fit the aura payload");
+            if (e.armourPages().containsKey(l.getKey()) || e.formPages().contains(l.getKey()) || e.externalPages().contains(l.getKey())) p.add(e.magic() + ": page " + l.getKey() + " already has an armour of its own");
+        }
         if (!List.of("none", "sneak", "mastery", "character").contains(e.styleBy())) p.add(e.magic() + ": unknown style_by '" + e.styleBy() + "'");
         if (!e.shimmer().isEmpty() && e.kind() != Kind.NONE) p.add(e.magic() + ": only a NONE magic has a shimmer");
         return p;
@@ -213,6 +226,19 @@ public final class ArmourPolicy {
         int n = 0;
         for (Entry e : entries.values()) if (e.kind() == k) n++;
         return n;
+    }
+
+    /** The suit a finished cast of this page shows while its protection lasts, or null. */
+    public Look look(String magic, String pageId) {
+        Entry e = entry(magic);
+        Look l = e == null || pageId == null ? null : e.lookPages().get(pageId);
+        return l == null || l.off() ? null : l;
+    }
+
+    /** Does any system draw something worn when this page is cast? Only then may its text promise a suit. */
+    public boolean dresses(String magic, String pageId) {
+        Entry e = entry(magic);
+        return e != null && (e.armourPages().containsKey(pageId) || e.formPages().contains(pageId) || e.externalPages().contains(pageId) || look(magic, pageId) != null);
     }
 
     /** The magic whose armour layer (or former auto-armour layer) is this aura name, or null. */

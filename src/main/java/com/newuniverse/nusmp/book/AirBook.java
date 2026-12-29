@@ -144,6 +144,7 @@ public final class AirBook extends ElementBook {
             MagicProps.spawn(p.serverLevel(), PropKind.AIR_1, p.position().add(Math.cos(a) * 1.8, 1.3, Math.sin(a) * 1.8), p.getYRot(), 1.0f, life, AirPropKit.pack(2, 0, 0), p);
         }
         b.vfx(p, VfxShape.AIR_FX3, p.position(), p.position().add(0, 1, 0), 26, 0.6f);
+        com.newuniverse.nusmp.vfx.SpellExtras.send(p.serverLevel(), com.newuniverse.nusmp.vfx.SpellLooks.ZONE, p.position(), p.position().add(0, 1, 0), COLOR, life, 1f, p);
         return true;
     }
 
@@ -208,7 +209,8 @@ public final class AirBook extends ElementBook {
         EnergyBridge.effect(t, "silence", ticks, 0);
         t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 2));
         b.hurt(i, p, t, mode, 6f);
-        b.vfx(p, VfxShape.AIR_FX2, t.position().add(0, 0.05, 0), t.position().add(0, 1, 0), ticks, 1.3f);
+        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.AIR_FX2, t, t.position().add(0, 1, 0), COLOR, ticks, 1.3f);      // stays on the foe that is drawn in
+        com.newuniverse.nusmp.vfx.SpellExtras.send(p.serverLevel(), com.newuniverse.nusmp.vfx.SpellLooks.ZONE, t.position(), t.position().add(0, 1, 0), COLOR, ticks, 1.3f, t);
         return true;
     }
 }

@@ -52,6 +52,11 @@ final class Salamander {
         return true;
     }
 
+    /** Fuegoleon's grimoire, and the Salamander really answers the player. */
+    static boolean mayLink(ServerPlayer p) {
+        return FireCastConfig.enabled() && CharacterSpells.characterOf(p) == CanonBook.FUEGOLEON && com.newuniverse.nusmp.spirithold.SpiritHold.open(p, com.newuniverse.nusmp.spirithold.SpiritHoldRules.Spirit.SALAMANDER);
+    }
+
     static void unlink(ServerPlayer p, FireCasting.State s, boolean say) {
         ServerLevel sl = p.serverLevel();
         MagicPropEntity e = FireCasting.prop(sl, s.spirit);
@@ -64,6 +69,7 @@ final class Salamander {
 
     /** The cast of one of Fuegoleon's Fire pages: the spell leaves the Salamander's mouth (the big form's, for the big pages). */
     static boolean cast(GrimoireBook book, BookPage page, ManasSkillInstance inst, ServerPlayer p, int mode) {
+        if (!mayLink(p)) return page.cast().cast(book, inst, p, mode);                                       // no Salamander: the plain spell, from Fuegoleon's own hand
         ServerLevel sl = p.serverLevel();
         FireCasting.State s = FireCasting.stateOf(p);
         long now = sl.getGameTime();
@@ -108,7 +114,7 @@ final class Salamander {
         if (s.dragon != null && FireCasting.prop(sl, s.dragon) == null) { s.dragon = null; FireCasting.DRAGONS.release(p.getUUID()); }
         if (s.spirit == null) return;
         if (FireCasting.prop(sl, s.spirit) == null) { s.spirit = null; FireCasting.SPIRITS.release(p.getUUID()); return; }
-        if (p.tickCount % 20 == 0 && (!FireCastConfig.enabled() || CharacterSpells.characterOf(p) != CanonBook.FUEGOLEON)) { unlink(p, s, false); return; }
+        if (p.tickCount % 20 == 0 && !mayLink(p)) { unlink(p, s, false); return; }
         if (p.tickCount % 60 == 0) VfxSpawn.sendFollowing(sl, VfxShape.SPIRIT_AURA, p, p.position().add(0, 1, 0), FIRE_COLOR, 80, 0.7f);     // the spirit armour's glow while linked, one small effect every three seconds
     }
 }

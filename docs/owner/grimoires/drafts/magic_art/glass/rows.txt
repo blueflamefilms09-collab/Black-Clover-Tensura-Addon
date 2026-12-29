@@ -1,0 +1,15 @@
+glass_strike GLASS_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst
+shard_volley GLASS_FX1=cast GLASS_FX3=burst
+glass_lance GLASS_FX1=cast GLASS_FX3=burst
+verre_epee GLASS_FX3=frontburst GLASS_FX2=zone
+pane_step GLASS_FX1=cast GLASS_FX3=burst
+verre_detection GLASS_FX2=zone GLASS_FX1=cast GLASS_FX3=burst
+prism_barrier GLASS_FX2=zone GLASS_FX3=burst
+glass_shatter GLASS_FX2=zone GLASS_FX3=burst
+shard_rain GLASS_FX2=zone GLASS_FX1=cast GLASS_FX3=burst
+verre_fleur GLASS_FX2=zone GLASS_FX3=burst
+le_chateau_de_verre GLASS_FX2=front GLASS_FX3=burst
+crystal_carapace GLASS_FX2=zone GLASS_FX3=burst
+lens_flare GLASS_FX3=burst
+glass_wall EARTH_SPIKES=cast:160
+stained_glass_field GLASS_FX2=zone MAGIC_CIRCLE=hide

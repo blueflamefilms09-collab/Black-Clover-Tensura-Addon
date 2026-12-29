@@ -1,0 +1,16 @@
+useless_north COMPASS_ARRAY=frontburst*0.5 COMPASS_LOCK=zone*1.6 COMPASS_NEEDLE=cast
+willful_compass COMPASS_ARRAY=burst*0.8 COMPASS_LOCK=burst*4
+another_atlas COMPASS_LOCK=zone*2 COMPASS_ARRAY=frontburst COMPASS_NEEDLE=cast
+compass_rose COMPASS_LOCK=zone*2 COMPASS_ARRAY=burst COMPASS_NEEDLE=cast
+needle_flick COMPASS_NEEDLE=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+bearing_step COMPASS_LOCK=cast:20
+magnet_draw COMPASS_NEEDLE=cast COMPASS_LOCK=front*2
+true_heading COMPASS_FX2=frontburst
+lodestone_snare COMPASS_NEEDLE=cast
+cardinal_volley COMPASS_NEEDLE=cast! MAGIC_CIRCLE_EXPLOSION=burst*4!
+declination_wave COMPASS_FX1=cast
+dead_reckoning COMPASS_NEEDLE=cast
+safe_bearing ELF_CIRCLE=zone*3
+magnetic_storm COMPASS_FX3=zone*3:80! MAGIC_CIRCLE=hide
+meridian_lance COMPASS_NEEDLE=cast
+cardinal_burst COMPASS_FX2=zone*3

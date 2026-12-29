@@ -114,6 +114,8 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `boss.phase` | <boss>:<stage>, e.g. lucius:2, lucius:3, zagred:2 (extra format) | stage change of a boss |
 | `spirit.contract` | - | spirit contract signed |
 | `devil.union` | - | devil union |
+| `asta.union.half` | - | Black Asta: 50% Anti-Magic mastery, the half Devil Union |
+| `asta.union.full` | - | Black Asta: Nacht Faust's quest done, the full Devil Union |
 | `grimoire.despair` | - | a grimoire darkens through despair |
 | `grimoire.pick` | - | a spell is picked from the spell book or wheel |
 | `squad.created` | - | multiverse/Squads |

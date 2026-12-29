@@ -1,0 +1,4 @@
+"""a plain grey stand-in for a player, to show the size"""
+import json,os; from PIL import Image; O=os.path.dirname(os.path.abspath(__file__)); I=Image.new('RGBA',(8,8)); [I.putpixel((x,y),((104,108,116,255),(62,66,78,255),(150,132,118,255),(44,46,54,255))[x//2]) for x in range(8) for y in range(8)]; I.save(O+'/shots/man.png')
+S='north south east west up down'.split(); B=lambda o,s,c:dict(origin=o,size=s,uv={k:dict(uv=[c*2+.5,1],uv_size=[1,1]) for k in S})
+json.dump({'minecraft:geometry':[dict(description=dict(texture_width=8,texture_height=8),bones=[dict(name='root',pivot=[0,0,0],cubes=[B([-4,24,-4],[8,8,8],2),B([-4.3,29,-4.3],[8.6,3.4,8.6],3),B([-4.3,24,-1],[8.6,5,5.3],3),B([-4,12,-2],[8,12,4],0),B([-8,12,-2],[4,12,4],1),B([4,12,-2],[4,12,4],1),B([-4,0,-2],[4,12,4],3),B([0,0,-2],[4,12,4],3)])])]},open(O+'/shots/man.geo.json','w'))

@@ -1,0 +1,15 @@
+eyeball_strike EYEBALL_FX1=cast EYEBALL_FX3=burst*2.4
+sniper_eye EYEBALL_FX1=cast:22 EYEBALL_FX3=burst*1.3:22
+roving_eyes EYEBALL_FX1=cast:24! MAGIC_CIRCLE_EXPLOSION=burst*3.5
+petrifying_gaze EYEBALL_FX1=cast:18 EYEBALL_FX3=burst
+magicule_scan EYEBALL_FX2=zone EYEBALL_FX1=cast:16
+eye_swap EYEBALL_FX1=cast:16 EYEBALL_FX3=burst*1.5
+sight_share EYEBALL_FX3=burst*1.25
+guardian_eyes EYEBALL_FX2=zone EYEBALL_FX1=cast:10 EYEBALL_FX3=burst*2
+scouting_eyes EYEBALL_FX1=cast:20 EYEBALL_FX2=zone
+jamming_gaze_field EYEBALL_FX2=zone EYEBALL_FX1=cast:10
+catoblepas_s_evil_eye EYEBALL_FX2=zone EYEBALL_FX1=cast:10 EYEBALL_FX3=burst*2
+swarm_of_eyes EYEBALL_FX2=zone EYEBALL_FX1=cast:10 EYEBALL_FX3=burst*3.4
+eyeball_volley EYEBALL_FX1=cast! MAGIC_CIRCLE_EXPLOSION=burst*3.5
+optic_beam EYEBALL_FX1=cast
+eyeball_storm MAGIC_CIRCLE=hide EYEBALL_FX2=hide +zone*6:100

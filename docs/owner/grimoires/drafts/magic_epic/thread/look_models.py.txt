@@ -1,0 +1,33 @@
+"""look at the models: python look.py out.png name[:joint=x,y,z...] ..."""
+import sys,math,numpy as np
+from PIL import Image
+D='/tmp/claude-0/s/965077976365/scratchpad/magic/work/hq_thread/out/'; T=np.array(Image.open(D+'magic_kit_draft.png').convert('RGB')); S=T.shape[0]; N=430
+def rot(x,y,z):
+    a,b,c,d,e,f=math.cos(x),math.sin(x),math.cos(y),math.sin(y),math.cos(z),math.sin(z); return np.array([[e*c,e*d*b-f*a,e*d*a+f*b],[f*c,f*d*b+e*a,f*d*a-e*b],[-d,c*b,c*a]])
+def load(s):
+    n,*p=s.split(':'); B=[];F=[]
+    for r in open(D+n+'.txt'):
+        r=r.split()
+        if r[0]=='b': B.append((r[1],int(r[2]),np.array(list(map(float,r[3:6])))))
+        else: F.append((int(r[1]),np.array(list(map(float,r[2:]))).reshape(4,5)))
+    ang={q.split('=')[0]:tuple(map(float,q.split('=')[1].split(','))) for q in p}; M=[]
+    for nm,pa,pv in B:
+        R=rot(*ang.get(nm,(0,0,0))); t=pv-R@pv
+        if pa>=0: PR,pt=M[pa]; t=PR@t+pt; R=PR@R
+        M.append((R,t))
+    return [(np.c_[f[:,:3]@M[j][0].T+M[j][1],f[:,3:]]) for j,f in F]
+def view(F,yaw,pit):
+    R=rot(pit,0,0)@rot(0,yaw,0); P=[np.c_[f[:,:3]@R.T,f[:,3:]] for f in F]; A=np.concatenate(P)[:,:3]; c=(A.min(0)+A.max(0))/2; k=N*.92/max(A[:,0].max()-A[:,0].min(),A[:,1].max()-A[:,1].min())
+    im=np.full((N,N,3),(150,158,166),np.uint8); zb=np.full((N,N),-1e9)
+    for f in P:
+        q=f.copy(); q[:,0]=(f[:,0]-c[0])*k+N/2; q[:,1]=N/2-(f[:,1]-c[1])*k
+        for tri in ((0,1,2),(0,2,3)):
+            a,b,d=q[list(tri)]; x0,x1=int(max(0,min(a[0],b[0],d[0]))),int(min(N-1,max(a[0],b[0],d[0])+1)); y0,y1=int(max(0,min(a[1],b[1],d[1]))),int(min(N-1,max(a[1],b[1],d[1])+1))
+            den=(b[1]-d[1])*(a[0]-d[0])+(d[0]-b[0])*(a[1]-d[1])
+            if abs(den)<1e-6 or x1<x0 or y1<y0: continue
+            Y,X=np.mgrid[y0:y1+1,x0:x1+1]; X=X+.5;Y=Y+.5; u=((b[1]-d[1])*(X-d[0])+(d[0]-b[0])*(Y-d[1]))/den; v=((d[1]-a[1])*(X-d[0])+(a[0]-d[0])*(Y-d[1]))/den; w=1-u-v
+            z=u*a[2]+v*b[2]+w*d[2]; ok=(u>=-1e-4)&(v>=-1e-4)&(w>=-1e-4)&(z>zb[y0:y1+1,x0:x1+1])
+            U=np.clip(((u*a[3]+v*b[3]+w*d[3])*S).astype(int),0,S-1); V=np.clip(((u*a[4]+v*b[4]+w*d[4])*S).astype(int),0,S-1)
+            im[y0:y1+1,x0:x1+1][ok]=T[V,U][ok]; zb[y0:y1+1,x0:x1+1][ok]=z[ok]
+    return im
+Image.fromarray(np.concatenate([np.concatenate([view(load(s),y,p) for y,p in ((0,.15),(-.75,.3),(-1.57,.1))],1) for s in sys.argv[2:]],0)).save(sys.argv[1])

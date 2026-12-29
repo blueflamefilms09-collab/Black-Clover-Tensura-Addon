@@ -19,6 +19,19 @@ OUT_JSON = os.path.join(ROOT, 'src/main/resources/data/anime_multiverse/armour_p
 OUT_MD = os.path.join(ROOT, 'docs/rebuild/armour_policy.md')
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------
+# Pages that show a suit for exactly as long as their own protection lasts (book.DressedPages): the anime shows it, but it gives nothing extra. aura + style = the render
+# off = built but not shown (Rhinoceros Armor waits for a proper model: take it out here and in the page text). layer, overlay = an older blackclover.ModeArmor look, neither = the spell's own effect draws it.
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+LOOK_PAGES = {
+    'CORUNDUM': {'ideal_closer': dict(aura='CORUNDUM', style=0)},
+    'MINERAL': {'attribute_guard': dict(aura='WIKI', style=3)},
+    'BEAST': {'rhinoceros_armor': dict(aura='BEAST', style=2, off=True)},
+    'SHADOW': {'unite_canis_equus': dict(overlay='DEVIL_CANIS_EQUUS')},
+    'BRIAR': {'queen_of_briars': dict()},
+    'SLASH': {'forearm_blades': dict()},
+}
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
 # The magics that HAVE an armour or a form. Everything else is NONE.
 # bonus = what the armour gives while it is on (ArmourPolicy.Bonus): cut, attack, speed (multipliers added to the base), knockback (resistance),
 #         ward ("fire" / "lightning"), senses, upkeep (share of the magicule pool per second), absorb (ambient intake per second), hp_upkeep.
@@ -37,10 +50,12 @@ ARMOURED = {
         canon="Noelle Silva's Valkyrie Armor / Valkyrie Dress (water armour of the Sea Dragon) and, with the water spirit Undine, the Saint Valkyrie Dress "
               "(feathered wing-like parts and a halo). Spirit Dive is the form; Valkyrie Dress and Sea Dragon's Scale Mail are the explicit armour pages."),
     'WIND': dict(
-        kind='FORM', name='Spirit of Zephyr', form_name='Spirit Dive: Sylph', aura='', armour_pages={}, form_pages=['spirit_dive'], external_pages=['spirit_of_zephyr'],
+        kind='FORM', name='Spirit of Zephyr', form_name='Spirit Dive: Sylph', aura='', armour_pages={'spirit_of_zephyr': 0, 'spirit_of_boreas': 1, 'spirit_of_euros': 2, 'spirit_of_notos': 3, 'saint_spirit_of_zephyr': 4}, form_pages=['spirit_dive'],
+        bonus=dict(upkeep=0.004),
         form_bonus=dict(cut=0.10, attack=0.15, speed=0.30, senses=True, absorb=0.012),
         canon="Yuno's Spirit Dive with the wind spirit Sylph (Spirit of Zephyr): the first dive transforms only the left half (one wing, half a crown, a ring "
-              "round the wrist), the full dive has two wings and a full crown. Spirit Dive is the form; the Zephyr page is the older overlay (blackclover.ModeArmor)."),
+              "round the wrist), the full dive has two wings and a full crown. Spirit Dive is the form; the five Spirit of ... pages are worn forms (book.WindForms), "
+              "drawn by the older overlay (blackclover.ModeArmor)."),
     'EARTH': dict(
         kind='FORM', name='Gnome Plate', form_name='Spirit Dive: the earth spirit', aura='WIKI', form_aura=True, armour_pages={'earth_armor': 100}, form_pages=['spirit_dive'],
         bonus=dict(cut=0.16, attack=0.04, knockback=0.4, upkeep=0.004),
@@ -124,7 +139,7 @@ NONE_NOTES = {
     'BRONZE': "Bronze Magic (repo wiki: the Sekke spells) is shots and cannonballs of bronze; Bronze Armour keeps its resistance and thorns but is no render layer.",
     'COPPER': GENERIC, 'IRON': GENERIC, 'BLACK_OIL': GENERIC, 'GEL': GENERIC, 'GLASS': GENERIC, 'BUBBLE': GENERIC, 'ICE_WEDGE': GENERIC, 'LEGION': "Legion Magic makes chess-piece soldiers that look like suits of armour; they are summons, nothing is worn by the caster.",
     'AIR': "Air Magic compresses and cuts air; the Air Cushion keeps its fall protection and deflection but is no render layer.",
-    'HAIR': GENERIC, 'MEMORY': GENERIC, 'MINERAL': GENERIC, 'MODIFICATION': GENERIC, 'MUCUS': GENERIC, 'MUD': GENERIC, 'NAIL': GENERIC,
+    'HAIR': GENERIC, 'MEMORY': GENERIC, 'MINERAL': "Mineral Magic makes ore shapes; only Mars's Nemean Armor (the guard page) is worn, for as long as it protects.", 'MODIFICATION': GENERIC, 'MUCUS': GENERIC, 'MUD': GENERIC, 'NAIL': GENERIC,
     'PERMEATION': GENERIC, 'POISON_PLANT': GENERIC, 'RED_OCHRE': GENERIC, 'ROCK': GENERIC, 'SANDSTONE': GENERIC,
     'SCALE': GENERIC, 'SHAKUDO': "Shakudo Magic (the wiki: the magic of Cesc): shakudo constructs; the guard keeps its damage cut and answers but is no render layer.",
     'SKIN': GENERIC, 'SMOKE': GENERIC, 'SNOW': GENERIC, 'SONG': GENERIC, 'SOUL_CORPSE': GENERIC, 'SOUL': GENERIC, 'SOUND': GENERIC, 'SPIKE': GENERIC,
@@ -145,7 +160,7 @@ LEGACY = {
 
 # The light effect that carries the look of a NONE magic that lost its armour (a VfxShape name: the magic's own zone effect, drawn small and short).
 SHIMMER_EARTH = 'EARTHFAM_ZONE'
-SHIMMER_SPECIAL = {'SANDSTONE': SHIMMER_EARTH, 'ROCK': SHIMMER_EARTH, 'RED_OCHRE': SHIMMER_EARTH, 'STONE': SHIMMER_EARTH, 'MINERAL': SHIMMER_EARTH,
+SHIMMER_SPECIAL = {'SLASH': 'SLASH_BLADES', 'SLASH': 'SLASH_BLADES', 'SANDSTONE': SHIMMER_EARTH, 'ROCK': SHIMMER_EARTH, 'RED_OCHRE': SHIMMER_EARTH, 'STONE': SHIMMER_EARTH, 'MINERAL': SHIMMER_EARTH,
                    'SWITCHING': 'WIKI_MAGIC_FIELD', 'SKIN': 'WIKI_MAGIC_FIELD', 'TONGUE': 'WIKI_MAGIC_FIELD'}
 
 DEFAULTS = {
@@ -200,6 +215,8 @@ def build():
                 assert shim in shapes, 'no VfxShape ' + shim
                 e['shimmer'] = shim
             e['canon'] = NONE_NOTES.get(key, GENERIC)
+        if key in LOOK_PAGES:
+            e['look_pages'] = LOOK_PAGES[key]
         out[key] = e
     return {'version': '1.99.0', 'defaults': DEFAULTS, 'magics': out}
 
@@ -208,7 +225,7 @@ def table_md(policy):
     names = {n[0]: n[1] for n in magic_names()}
     rows = ['| Magic | Kind | Armour / form | Explicit page(s) | Canon |', '|---|---|---|---|---|']
     for key, e in policy['magics'].items():
-        pages = list(e.get('armour_pages', {}).keys()) + [p + ' (form)' for p in e.get('form_pages', [])] + [p + ' (older system)' for p in e.get('external_pages', [])]
+        pages = list(e.get('armour_pages', {}).keys()) + [p + ' (form)' for p in e.get('form_pages', [])] + [p + ' (older system)' for p in e.get('external_pages', [])] + [p + (' (suit switched off)' if l.get('off') else ' (only while its protection lasts)') for p, l in e.get('look_pages', {}).items()]
         rows.append('| %s (`%s`) | %s | %s | %s | %s |' % (names[key], key, e['kind'], e.get('name', 'none'), ', '.join('`%s`' % p for p in pages) or '-', e['canon'].replace('|', '/')))
     return '\n'.join(rows) + '\n'
 
@@ -279,15 +296,36 @@ def append_notes(policy):
     print('notes appended to', n, 'docs')
 
 
+def keep_hand_added(policy):
+    """new_pages is written by hand into the json (the pages later releases appended to a book): it stays, and so does the key order of an entry."""
+    if not os.path.exists(OUT_JSON):
+        return
+    old = json.load(open(OUT_JSON, encoding='utf-8'))['magics']
+    for key, e in policy['magics'].items():
+        was = old.get(key, {})
+        if 'new_pages' in was:
+            e['new_pages'] = was['new_pages']
+        policy['magics'][key] = {k: e[k] for k in [k for k in was if k in e] + [k for k in e if k not in was]}
+
+
+def text(policy):
+    s = json.dumps(policy, indent=1, ensure_ascii=False) + '\n'
+    return re.sub(r'"new_pages": \[[^\]]*\]', lambda m: re.sub(r'\s*\n\s*', ' ', m.group()).replace('[ ', '[').replace(' ]', ']'), s)
+
+
 def main():
     policy = build()
+    keep_hand_added(policy)
+    if '--check' in sys.argv:       # nothing is written; 1 = the json is not what the tables above give
+        same = open(OUT_JSON, encoding='utf-8').read() == text(policy)
+        print('up to date' if same else 'out of date: run tools/gen_armour_policy.py')
+        return 0 if same else 1
     if '--notes' in sys.argv:
         append_notes(policy)
         return 0
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, 'w', encoding='utf-8') as f:
-        json.dump(policy, f, indent=1, ensure_ascii=False)
-        f.write('\n')
+        f.write(text(policy))
     write_table(table_md(policy))
     kinds = {}
     for e in policy['magics'].values():

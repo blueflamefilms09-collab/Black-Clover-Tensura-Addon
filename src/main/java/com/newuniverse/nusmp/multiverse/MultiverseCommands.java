@@ -74,6 +74,7 @@ public final class MultiverseCommands {
             return ok(ctx, "Gave " + p.getName().getString() + " an unbound copy of " + book.owner + "'s grimoire.");
         }
         if (GrimoirePages.grimoireOf(p).isPresent()) return fail(ctx, p.getName().getString() + " already has a grimoire. /multiverse ceremony reset first, or add 'copy'.");
+        if (com.newuniverse.nusmp.charter.CanonLock.refuses(p, book)) return fail(ctx, book.owner + "'s grimoire was not bound: it already has a master (/multiverse canon master show, release, hand) or the player's inventory is full.");
         MagicType magic = MagicType.byName(book.magic);
         GrimoireCover cover = GrimoireCover.byName(book.cover, 3);
         GrimoireAcceptance.grantExact(p, cover, magic, cover.isForbidden()
@@ -92,6 +93,13 @@ public final class MultiverseCommands {
         root.then(com.newuniverse.nusmp.guide.GuideBook.node());                                                            // 7.9.0: /multiverse guidebook give|reset (admin)
         root.then(com.newuniverse.nusmp.hall.HallServer.admin());                                                            // 7.52.0: /multiverse hall_grimoires
         root.then(com.newuniverse.nusmp.realm.RealmCommand.node());                                                          // 5.33.0: /multiverse realm status|enter|home|tear|boss
+        root.then(com.newuniverse.nusmp.item.WeaponClicks.node());   // /multiverse weaponclick check|reset <player> (admin)
+        root.then(com.newuniverse.nusmp.book.BladeNeeds.node());   // /multiverse blades check|roll <player>, give <player> <sword> (admin)
+        root.then(com.newuniverse.nusmp.book.AshTraps.node());   // /multiverse ashtraps list | clear <player> | age <player> <seconds> (admin)
+        root.then(com.newuniverse.nusmp.book.TimeGifts.node());   // /multiverse timemagic gifts|ward|blows|steal <player> (admin)
+        root.then(com.newuniverse.nusmp.book.ArmourTimes.node());   // /multiverse armour left <player> | set <player> <seconds> (admin)
+        root.then(com.newuniverse.nusmp.book.guard.AutoGuards.node());   // /multiverse autoguard force|test <player> (admin)
+        root.then(com.newuniverse.nusmp.thread.RougeCommand.node());   // /multiverse rouge open|close|roll <player> (admin)
         root.then(com.newuniverse.nusmp.elf.ElfCommand.node());   // 5.47.0: /multiverse elves status|join|decline|bond|release|start|stop
         d.register(com.newuniverse.nusmp.relics.RelicCommands.unattuneNode("unattune"));                                   // 5.32.0: /unattune [all|powers] for every player
 
@@ -186,6 +194,7 @@ public final class MultiverseCommands {
         spirit.then(Commands.literal("info").executes(ctx -> spiritInfo(ctx, false))
                 .then(Commands.argument("player", EntityArgument.player()).requires(MultiverseCommands::admin).executes(ctx -> spiritInfo(ctx, true))));
         com.newuniverse.nusmp.spiritcontrol.SpiritControlCommand.addTo(spirit);      // 3.0.0: summon, release, status, combat on|off, ability <name> (the spirit control plane; also /spirit)
+        com.newuniverse.nusmp.spirithold.SpiritScrolls.addTo(spirit);      // /multiverse spirit holders | scroll | take | droproll (admin)
         root.then(spirit);
 
         // ---------------------------------------------------------------- anti-magic
@@ -391,6 +400,8 @@ public final class MultiverseCommands {
         com.newuniverse.nusmp.dungeon.nexus.relic.RelicCommand.addTo(dungeonNode);                           // /multiverse dungeon relic give | attune | release | status
         root.then(dungeonNode);
         root.then(com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceCommands.node());                      // 7.73.0: the way into the dungeon
+        root.then(com.newuniverse.nusmp.book.MagicWork.node());                                                // what Cotton, Food and Blood Magic do
+        root.then(com.newuniverse.nusmp.exam.ExamCommands.node());                                             // the Magic Knights Entrance Exam
         root.then(com.newuniverse.nusmp.wizard.tower.GreatTowerCommands.node());                               // 7.26.0: the great tower
         root.then(Commands.literal("wizard").requires(MultiverseCommands::admin)                              // 1.6.0: the Tower Wizard
                 .then(Commands.literal("summon").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {

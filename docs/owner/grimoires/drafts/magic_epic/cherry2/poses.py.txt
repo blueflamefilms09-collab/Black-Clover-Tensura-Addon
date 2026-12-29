@@ -1,0 +1,45 @@
+"""The moves as key frames for the plain Minecraft player: only head, torso, two arms, two legs are turned (degrees, vanilla ModelPart pitch / yaw / roll), at whole ticks.
+A pose is written with directions (forward, up, right): A = where the right arm points, B = where the blade points (a held sword always stands 80 degrees off the arm). The angles come out of that.
+Writes poses/<name>.txt for the film, poses/<name>.json in the player_animation form of the mod, poses/<name>.md with the table."""
+import json, math, sys
+import numpy as np
+D = math.degrees; OUT = 'poses/'
+def m(v): v = np.array([-v[2], -v[1], -v[0]], float); return v / np.linalg.norm(v)      # to the model: x left, y down, z back
+def near(e, p):
+    best = None
+    for c in (e, (e[0] + 180, 180 - e[1], e[2] + 180)):
+        c = [a + 360 * round((b - a) / 360) for a, b in zip(c, p)]; d = sum((a - b) ** 2 for a, b in zip(c, p))
+        if best is None or d < best[0]: best = (d, c)
+    return best[1]
+def euler(R, p): return near((D(math.atan2(R[2, 1], R[2, 2])), D(math.asin(max(-1, min(1, -R[2, 0])))), D(math.atan2(R[1, 0], R[0, 0]))), p)
+def arm(A, B, p):
+    y = m(A)
+    if B is None: return (D(math.asin(y[2])), 0, D(math.atan2(-y[0], y[1]))) if y[1] > .75 or y[2] > -.05 and y[1] > 0 else (-D(math.acos(y[1])), D(math.atan2(-y[0], -y[2])), 0) if y[2] < -.05 else (-180 - D(math.asin(y[2])), 0, D(math.atan2(y[0], -y[1])))
+    z = .174 * y - m(B); z -= y * (z @ y); z /= np.linalg.norm(z); return euler(np.stack([np.cross(y, z), y, z], 1), p)
+def v(k, roll): return (math.cos(k), math.sin(k) * math.sin(roll), math.sin(k) * math.cos(roll))
+def add(a, b): return tuple(x + y for x, y in zip(a, b))
+IO, IN, OUTC, LIN = 'EASEINOUTSINE', 'EASEINQUAD', 'EASEOUTCUBIC', 'LINEAR'
+NAMES = ('head', 'torso', 'rightArm', 'leftArm', 'rightLeg', 'leftLeg')
+def make(name, keys, words):
+    """keys: tick, ease to the next key, A, B, L, (lean, turn), (head pitch, head turn), (right leg, left leg) pitch"""
+    pr, pl = (0, 0, 0), (0, 0, 0); rows = []
+    for t, ease, A, B, L, tor, head, legs in keys:
+        pr = arm(A, B, pr); pl = arm(*(L if isinstance(L[0], tuple) else (L, None)), pl); rows.append((t, ease, [head[0], head[1], 0, tor[0], tor[1], 0, *pr, *pl, legs[0], 0, 3, legs[1], 0, -3]))
+    open(OUT + name + '.txt', 'w').write('\n'.join('%d %s %s' % (t, e, ' '.join('%.2f' % x for x in r)) for t, e, r in rows))
+    moves = []
+    for t, e, r in rows:
+        px = rig(r)
+        for i, n in enumerate(NAMES):
+            d = {a: round(math.radians(r[i * 3 + j]), 4) for j, a in enumerate(('pitch', 'yaw', 'roll'))}; d.update({a: round(float(px[i][j]), 3) for j, a in enumerate('xyz')}); moves.append({'tick': t, 'easing': e, 'turn': 0, n: d})
+    end = rows[-1][0]; json.dump({'name': name, 'author': 'Multiverse of Anime', 'description': words, 'emote': {'isLoop': 'false', 'returnTick': 0, 'beginTick': 0, 'endTick': end, 'stopTick': end + 4, 'degrees': False, 'moves': moves}}, open(OUT + name + '.json', 'w'), indent=1)
+    with open(OUT + name + '.md', 'w') as f:
+        f.write('| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |\n|---|---|---|---|---|---|---|---|\n')
+        for t, e, r in rows: q = ['%.0f' % x for x in r]; f.write('| %d | %s | %s/%s | %s/%s | %s | %s | %s | %s |\n' % (t, e, q[0], q[1], q[3], q[4], '/'.join(q[6:9]), '/'.join(q[9:12]), q[12], q[15]))
+def rot(p, y, r):
+    p, y, r = map(math.radians, (p, y, r)); c, s = math.cos, math.sin
+    X = np.array([[1, 0, 0], [0, c(p), -s(p)], [0, s(p), c(p)]]); Y = np.array([[c(y), 0, s(y)], [0, 1, 0], [-s(y), 0, c(y)]]); Z = np.array([[c(r), -s(r), 0], [s(r), c(r), 0], [0, 0, 1]]); return Z @ Y @ X
+def rig(r):
+    """how far each part is moved from its own place (pixels): the torso turns round the hips, arms and head go with it, the hips sink when the legs are apart"""
+    drop = 12 * (1 - max(math.cos(math.radians(r[12])), math.cos(math.radians(r[15])))); T = rot(*r[3:6]); hip = np.array([0, 12 + drop, 0]); neck = hip + T @ [0, -12, 0]
+    return [neck, neck, neck + T @ [-5, 2, 0] - [-5, 2, 0], neck + T @ [5, 2, 0] - [5, 2, 0], T @ [-1.9, 0, 0] * [1, 0, 1] + [1.9, drop, 0], T @ [1.9, 0, 0] * [1, 0, 1] + [-1.9, drop, 0]]
+exec(open('moves.py').read())

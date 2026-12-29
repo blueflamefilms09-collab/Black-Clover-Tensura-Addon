@@ -145,11 +145,7 @@ public final class GlassArts {
     // ------------------------------------------------------------------ Pane Step: dash through a line of panes
     static boolean paneStep(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         Vec3 from = p.position(), dir = flat(p.getViewVector(1f));
-        Vec3 dest = null;
-        for (double d = 9 * GrimoireBook.size(i, p); d >= 1; d -= 0.5) {
-            Vec3 c = from.add(dir.scale(d));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 dest = SpellFixes.dashEnd(p, dir, 9 * GrimoireBook.size(i, p), 1);
         if (dest == null) { GrimoireBook.fail(p, "No room to step."); return false; }
         for (LivingEntity t : GrimoireBook.along(p, from.add(0, 1, 0), dest.add(0, 1, 0), 1.3)) {
             hit(b, i, p, mode, t, 5f);

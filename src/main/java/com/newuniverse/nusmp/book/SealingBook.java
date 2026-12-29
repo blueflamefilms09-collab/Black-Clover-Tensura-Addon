@@ -45,10 +45,11 @@ public class SealingBook extends GrimoireBook {
     /** Seals a mage's grimoire for 5 s (bosses: 1 s); on monsters it seals the wound shut with a sealing cut. */
     static void apply(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, LivingEntity t, int mode, int ticks, VfxShape shape) {
         int dur = BalanceLaw.isBoss(t) ? 20 : ticks;
-        if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", t.level().getGameTime() + dur);
+        if (t instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(t, t.level().getGameTime() + dur);
         b.hurt(i, p, t, mode, 6f);
         t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, dur, 1));
         b.vfx(p, shape, SealColor.of(p).argb(), t.position().add(0, t.getBbHeight() / 2, 0), t.position(), dur, Math.max(0.8f, t.getBbHeight() / 1.8f));   // 0.34
+        VfxSpawn.body(t, SealColor.of(p).argb(), dur);
     }
 
     private static int orbit(ServerPlayer p) { return SealColor.of(p) == SealTint.GOLD ? 0xFFFFD580 : SealColor.of(p).argb(); }

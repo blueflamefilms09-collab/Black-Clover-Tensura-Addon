@@ -55,7 +55,9 @@ public final class UltimateSelfTests {
         SelfTests.register("magic.ultimate.rules", UltimateSelfTests::rules);
         SelfTests.register("magic.ultimate.cast", UltimateSelfTests::cast);
         SelfTests.register("magic.ultimate.anim", UltimateSelfTests::anim);
+        SelfTests.register("magic.ultimate.sealcrush", UltimateSelfTests::sealCrush);
         SelfTests.register("magic.ultimate.charbook", UltimateSelfTests::charBook);
+        SelfTests.register("magic.ultimate.art", UltimateSelfTests::art);
     }
 
     private static GrimoireBook book(String path) {
@@ -206,6 +208,107 @@ public final class UltimateSelfTests {
             }
         }
         return Result.ok(own + " own-attribute checks shown, " + other + " other-attribute checks hidden, over " + UltimateRegistry.all().size() + " Ultimates and " + CharacterSets.registry().all().size() + " character grimoires; plain and file-less grimoires show all");
+    }
+
+    /** The crushing Grand Seal of Ages: it locks on the foe in front, hurts and shrinks what is near that foe (not near the caster), ends a nearly dead one, spares a boss, and gives every size back. */
+    /** The pages send their effects tagged for their own drawings (spell_arts.txt): one ordinary page, one Ultimate with its lead and its end when it breaks off, and one without a line, which must go on as ever. */
+    private static Result art(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        UltimateManager.clearAll();
+        FakePlayer p = SelfTests.standIn(level, "ultimate_art", 8.5, 120, 168.5);
+        List<com.newuniverse.nusmp.vfx.VfxPayload> heard = new ArrayList<>();
+        com.newuniverse.nusmp.vfx.VfxSpawn.heard = heard::add;
+        try {
+            GrimoireBook ice = book("book_ice"), fire = book("book_fire");
+            for (int m = 0; m < ice.pages().size(); m++)
+                if (ice.page(m).id().equals("blizzard_crown")) ice.page(m).cast().cast(ice, ice.createDefaultInstance(), p, m);
+            if (heard.stream().noneMatch(v -> tagged(v, "blizzard_crown"))) return Result.fail("Blizzard Crown sent " + heard.size() + " effects and none is tagged with its line");
+
+            UltimateDef coffin = UltimateRegistry.byId("ultimate_ice");
+            var row = com.newuniverse.nusmp.vfx.SpellArts.ROWS.stream().filter(r -> r.page().equals("ultimate_ice")).findFirst().orElse(null);
+            if (row == null) return Result.fail("Ultimate Ice has no line in spell_arts.txt");
+            heard.clear();
+            if (!UltimateManager.startForTest(p, coffin, ice, ice.createDefaultInstance(), 100)) return Result.fail("the test cast did not start");
+            UltimateManager.forceRelease(p);
+            if (heard.stream().noneMatch(v -> v.shapeType() == com.newuniverse.nusmp.vfx.VfxShape.ICE_FX3) || heard.stream().anyMatch(v -> row.uses()[v.shape()] != null && !tagged(v, "ultimate_ice"))) return Result.fail("the release of Ultimate Ice is not tagged");
+            if (heard.stream().filter(v -> tagged(v, "ultimate_ice") && v.shapeType() == com.newuniverse.nusmp.vfx.VfxShape.PAINT_TRAIL).count() != row.more().size()) return Result.fail("the drawing of Ultimate Ice was not sent once");
+            heard.clear();
+            UltimateManager.clearAll();
+            if (heard.size() != 1 || !com.newuniverse.nusmp.vfx.SpellArts.stops(heard.get(0).seed())) return Result.fail("a cast that broke off did not end its drawing: " + heard.size() + " effects");
+
+            heard.clear();
+            UltimateManager.startForTest(p, UltimateRegistry.byId("ultimate_fire"), fire, fire.createDefaultInstance(), 100);
+            UltimateManager.forceRelease(p);
+            UltimateManager.forcePulses(p);
+            boolean lined = com.newuniverse.nusmp.vfx.SpellArts.of("book_fire", "ultimate_fire", 0) != null;
+            if (heard.size() < 5 || !lined && heard.stream().anyMatch(v -> com.newuniverse.nusmp.vfx.SpellArts.row(v.seed()) != null)) return Result.fail("Ultimate Fire, which has no line, sent " + heard.size() + " effects or tagged ones");
+            heard.clear();
+            for (String page : new String[]{"seal", "grand_seal"}) com.newuniverse.nusmp.vfx.SpellArts.during(com.newuniverse.nusmp.vfx.SpellArts.of("book_sealing", page, 0), () -> { com.newuniverse.nusmp.vfx.VfxSpawn.body(p, 0xFFE8C26A, 100); return true; });
+            if (heard.size() != 1 || heard.get(0).followEntity() != p.getId() || heard.get(0).duration() != 100 || com.newuniverse.nusmp.vfx.SpellLooks.part(heard.get(0).seed()) != com.newuniverse.nusmp.vfx.SpellLooks.MARK_BODY) return Result.fail("Seal must mark its target once and Grand Seal nobody: " + heard);
+            return Result.ok("a page and an Ultimate send their effects tagged, the drawing goes out once and ends with a broken cast, a page without a line sends what it always did");
+        } finally {
+            com.newuniverse.nusmp.vfx.VfxSpawn.heard = null;
+            UltimateManager.clearAll();
+            UltimatePlayer.setCooldownUntil(p, 0);
+            UltimatePlayer.setLockUntil(p, 0);
+        }
+    }
+
+    private static boolean tagged(com.newuniverse.nusmp.vfx.VfxPayload v, String page) {
+        var row = com.newuniverse.nusmp.vfx.SpellArts.row(v.seed());
+        return row != null && row.page().equals(page);
+    }
+
+    private static Result sealCrush(MinecraftServer server) {
+        if (!UltimateConfig.sealingCrush()) return Result.fail("ultimate.sealingCrush does not default to true");
+        ServerLevel level = server.overworld();
+        UltimateManager.clearAll();
+        UltimateDef def = UltimateRegistry.byId(SealCrushRules.PAGE);
+        GrimoireBook sealing = book(def.bookPath());
+        FakePlayer p = SelfTests.standIn(level, "ultimate_seal", 8.5, 120, 136.5);
+        p.setYRot(-90f);        // looks along +x
+        p.setYHeadRot(-90f);
+        p.setXRot(0f);
+        double x = p.getX(), y = p.getY(), z = p.getZ();
+        // the foe in front, one beside it, one nearly dead beside it, a boss-sized one beside it, one next to the caster
+        double[][] at = {{x + 10, 0, 100}, {x + 10, 2, 100}, {x + 10, -2, 100}, {x + 12, 0, 2000}, {x, 3, 100}};
+        List<Pig> pigs = new ArrayList<>();
+        try {
+            for (double[] a : at) {
+                Pig g = EntityType.PIG.create(level);
+                if (g == null) return Result.fail("could not create a test pig");
+                g.getAttribute(Attributes.MAX_HEALTH).setBaseValue(a[2]);
+                g.setHealth((float) a[2]);
+                g.setNoAi(true);
+                g.setNoGravity(true);
+                g.moveTo(a[0], y + 0.8, z + a[1]);
+                level.addFreshEntity(g);
+                pigs.add(g);
+            }
+            pigs.get(2).setHealth(5f);
+            pigs.get(3).setHealth(300f);
+            if (!UltimateManager.startForTest(p, def, sealing, sealing.createDefaultInstance(), 100)) return Result.fail("the test cast did not start");
+            var s = UltimateManager.session(p);
+            if (s.crush == null || s.crush.target != pigs.get(0)) return Result.fail("the seal did not lock on the foe in front: " + (s.crush == null ? "no crush" : s.crush.target));
+            UltimateManager.forceRelease(p);
+            List<net.minecraft.world.entity.LivingEntity> held = s.crush.held(p, s.radius);
+            if (held.size() != 4 || held.contains(pigs.get(4))) return Result.fail("the cube caught " + held.size() + " foes, not the 4 near the target");
+            s.crush.press(p, pigs.get(1), 0);
+            double small = pigs.get(1).getAttributeValue(Attributes.SCALE);
+            if (Math.abs(small - 0.8) > 1e-6) return Result.fail("after the first crush the size is " + small);
+            UltimateManager.forcePulses(p);
+            if (pigs.get(0).getHealth() >= 100f || pigs.get(1).getHealth() >= 100f) return Result.fail("a caught foe was not hurt");
+            if (pigs.get(2).isAlive()) return Result.fail("a foe under 20 percent health survived the last crush");
+            if (!pigs.get(3).isAlive()) return Result.fail("the finish killed a boss");
+            if (pigs.get(4).getHealth() < 100f) return Result.fail("a foe beside the caster was hurt: the seal must close round the target");
+            for (Pig g : pigs) if (g.isAlive() && Math.abs(g.getAttributeValue(Attributes.SCALE) - 1.0) > 1e-6) return Result.fail("a foe kept the size " + g.getAttributeValue(Attributes.SCALE));
+            return Result.ok("locks on the foe in front, 4 caught, shrunk and hurt, the nearly dead one ended, the boss spared, the one beside the caster untouched, every size given back");
+        } finally {
+            for (Pig g : pigs) g.discard();
+            UltimateManager.clearAll();
+            UltimatePlayer.setCooldownUntil(p, 0);
+            UltimatePlayer.setLockUntil(p, 0);
+        }
     }
 
     private static Result cast(MinecraftServer server) {

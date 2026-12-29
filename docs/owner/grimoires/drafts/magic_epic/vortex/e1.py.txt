@@ -1,0 +1,46 @@
+h=open('look/HqVortex.java').read()
+def rep(a,b,n=1):
+    global h
+    assert a in h,a[:90]; h=h.replace(a,b,n)
+rep("INK = 0xFF05141A, DEEP = 0xFF0C303C, TEAL = 0xFF1B6070, SEA = 0xFF3F9DB0, FOAM = 0xFF9CDADF, PALE = 0xFFE4F8F5","INK = 0xFF081216, DEEP = 0xFF163038, TEAL = 0xFF2C6069, SEA = 0xFF5DA6B1, FOAM = 0xFFAFD3D1, PALE = 0xFFF1F6EC")
+rep("private static final int WIND = NAMES.length - 2;","private static final int WIND = NAMES.length - 2, LINE = STREAK;")
+rep("0.01f, 0x0C000000, 0x0C000000); }\n    private static float hx","0.01f, 0x0C000000, 0x0C000000); m.streak(LINE, false, 0, 0.05f, 0, 0.01f, 0.01f, 0, 0.01f, 0x0C000000, 0x0C000000); }\n    private static float hx")
+rep("dark ground under the strands of wind","dark skin, then the peels of wind, then loose threads")
+rep("v = v0 + f * gap * 1.45f","v = v0 + f * gap * 0.86f"); rep("j == 1 ? 0.10f : j == 2 ? 0.55f : 1,","j == 1 ? 0.12f : j == 2 ? 0.55f : 1,")
+rep("(j == 0 ? 0.98f : j == 1 ? 0.72f : j == 2 ? 0.34f : 0.03f)","(j == 0 ? 1.0f : j == 1 ? 0.86f : j == 2 ? 0.42f : 0.05f)"); rep("e * (j == 3 ? 0.9f : 1)","e * (j == 3 ? 0.25f : 1)")
+rep("j == 0 ? 1.30f + torn : j == 1 ? 1.20f : j == 2 ? 1.02f : 0.88f","j == 0 ? 1.34f + torn : j == 1 ? 1.22f : j == 2 ? 1.02f : 0.90f")
+# racing core on the skin
+rep("        } m.net(SOFT, false, n + 1);\n    }\n\n    // ------------------------------------------------------------------ Great Vortex","""        } m.net(SOFT, false, n + 1);
+    }
+    /** The core: the same screw, close wound and racing, seen in the grooves between the heavy peels. */
+    private static void core(MagicMesh m, float spin, float twist, float on, float fat) {
+        int n = 18, rows = 8; for (int j = 0; j <= rows; j++) for (int i = 0; i <= n; i++) {
+            float v = 0.02f + 0.95f * j / rows, a = i % n * TAU / n; on(v, a, fat); float w = clamp(v), px = shape == 0 ? sx + axisX(w) : hx, pz = shape == 0 ? sz + axisZ(w) : sz, py = shape == 0 ? hy : sy, ex = m.eye(0) - px, ey = shape == 0 ? 0 : m.eye(1) - py, ez = m.eye(2) - pz, k = Math.max(0.001f, len(hx - px, hy - py, hz - pz)), face = ((hx - px) * ex + (hy - py) * ey + (hz - pz) * ez) / (k * Math.max(0.1f, len(ex, ey, ez)));
+            m.node(hx, hy, hz, 2f * i / n - spin * 2 / TAU - v * twist * 2 / TAU, v * 0.9f + 0.4f, alpha(blend(TEAL, FOAM, clamp(0.25f + 0.6f * face)), on * smooth(face * 2.5f) * (j == 0 || j == rows ? 0 : 0.85f) * (first ? 0.4f * smooth((hx - 1.7f) / 2) : near(m, hx, hy, hz))));
+        } m.net(WIND, false, n + 1);
+    }
+
+    // ------------------------------------------------------------------ Great Vortex""")
+i=h.index("        for (int k = 0; k < 3; k++) { for (int j = 0; j <= 20; j++)"); j=h.index("        screw(m, 3, 7.5f, -spin, m.some(34, 22), 1,"); h=h[:i]+"        core(m, 3.2f * -spin, 9, left, 0.90f);\n"+h[j:]
+i=h.index("        for (int k = 0; k < 2; k++) { for (int j = 0; j <= 22; j++)"); j=h.index("        screw(m, 3, 9.5f, -spin, m.some(38, 24), 1,"); h=h[:i]+"        core(m, -2.6f * spin, 14, on, 0.88f);\n"+h[j:]
+rep("-1, 0, 1.02f, left, 1)","-1, 0.74f, 1.02f, left, 1)"); rep("-1, 0, 1, on, 1)","-1, 0.70f, 1, on, 1)"); h=h.replace("screw(m, 3, 7.5f, -spin, m.some(34, 22)","screw(m, 3, 8.5f, -spin, m.some(44, 26)").replace("screw(m, 3, 9.5f, -spin, m.some(38, 24)","screw(m, 3, 11f, -spin, m.some(48, 28)")
+rep("sLong = 9.5f * up","sLong = 8.6f * up")
+# thread curves finer, over everything
+rep("for (int j = 0; j < 4; j++) { on(v + 0.02f * j, a + 0.30f * j, q);","for (int j = 0; j < 7; j++) { on(v + 0.01f * j, a + 0.20f * j, q);"); rep("(1 - j / 3f) * near(m, hx, hy, hz))); } m.ribbon(SOFT, false, 0.02f, 0.5f);\n        }\n    }","(1 - j / 6f) * near(m, hx, hy, hz))); } m.ribbon(LINE, false, 1, 0);\n        }\n    }")
+rep("0.02f + 0.035f * rnd(i, 21)","0.05f + 0.07f * rnd(i, 21)")
+rep("for (int j = 0; j < 4; j++) { on(v + 0.055f * j + 0.25f * life, a + 0.42f * j, q);","for (int j = 0; j < 8; j++) { on(v + 0.022f * j + 0.25f * life, a + 0.21f * j, q);"); rep("0.014f + 0.030f * rnd(i, 34)","0.035f + 0.06f * rnd(i, 34)"); rep("(1 - j / 3f) * (first ? smooth((hx - 1.7f) / 2) : 1))); } m.ribbon(SOFT, false, 0.02f, 0.5f);","(1 - j / 7f) * (first ? smooth((hx - 1.7f) / 2) : 1))); } m.ribbon(LINE, false, 1, 0);")
+rep("c = m.some(70, 30); i < c; i++) {                         // the air it takes","c = m.some(44, 20); i < c; i++) {                         // the air it takes")
+rep("for (int j = 0; j < 4; j++) { float f = j / 3f, q = q0 + 0.9f * f","for (int j = 0; j < 7; j++) { float f = j / 6f, q = q0 + 0.9f * f")
+rep("if (s > 0.05f) block(m, hx + o","if (s > 0.05f && near(m, hx, hy, hz) > 0.9f) block(m, hx + o"); rep("(0.42f + 0.55f * rnd(i, 16))","(0.32f + 0.45f * rnd(i, 16) * rnd(i, 22))")
+rep("alpha(blend(DUST, SOIL, f * 0.7f), (j == 5 ? 0 : 0.92f - 0.35f * f)","alpha(blend(0xFFA98D62, SOIL, f), (j == 5 ? 0 : 0.86f - 0.35f * f)")
+rep("(first ? 0.55f * smooth((hx - 1.7f) / 2) : near(m, hx, hy, hz));\n                    if (side","(first ? 0.80f * smooth((hx - 1.7f) / 2) : near(m, hx, hy, hz));\n                    if (side")
+# abyss
+rep("""q = j == 0 ? ISLE * 1.02f : j == 1 ? ISLE * 1.25f :""","""q = j == 0 ? ISLE : j == 1 ? ISLE * 1.3f :"""); rep("(j == 0 || j == 4 ? 0 : j == 3 ? 0.55f : 1)","(j == 4 ? 0 : j == 3 ? 0.9f : 1)")
+rep("- ISLE) / 0.35f)","- ISLE) / 0.15f)")
+rep("c = m.some(110, 44); i < c; i++) {                        // torn water of the air: threads","c = m.some(70, 32); i < c; i++) {                         // threads of air"); rep("threads of air that run","threads of air that run")
+rep("(0.03f + 0.05f * rnd(i, 53)) * (0.5f + q0 / r)","(0.06f + 0.08f * rnd(i, 53)) * (0.5f + q0 / r)"); rep("(1 - f) * near(m, hx, hy, hz))); } m.ribbon(SOFT, false, 0.02f, 0.5f);\n        }\n        for (int i = 0, c = m.some(40, 16)","(1 - f) * near(m, hx, hy, hz))); } m.ribbon(LINE, false, 1, 0);\n        }\n        for (int i = 0, c = m.some(40, 16)")
+rep("alpha(blend(tone(l * 0.45f), INK, 0.35f + 0.6f * deep)","alpha(blend(part == 2 ? blend(0xFF20170E, SOIL, l) : tone(l * 0.45f), INK, (part == 2 ? 0.1f : 0.35f) + 0.6f * deep)")
+rep("alpha(part == 2 ? blend(tone(l), DUST, 0.22f * (1 - ridge)) : tone(l),","alpha(part == 2 ? blend(blend(SOIL, DUST, l * 1.2f), PALE, clamp(l * 2 - 1.1f)) : part == 1 ? blend(tone(l), DUST, 0.45f * f * f) : tone(l),")
+rep("        for (int part = 2; part >= 0; part--) {","""        for (int j = 0; j < 3; j++) for (int i = 0; i <= 40; i++) { float a = i % 40 * TAU / 40, q = ISLE + (j == 0 ? -0.55f : j == 1 ? -0.10f : 0.02f) + 0.16f * (rnd(i % 40, 58) - 0.5f) * (j == 0 ? 2 : 1); m.node(q * cos(a), 0.035f, q * sin(a), 0.5f, 0.5f, alpha(j == 0 ? SOIL : 0xFF2A1C10, (j == 0 ? 0 : 0.95f) * Math.max(come * 0.6f, open) * left)); } m.net(SOFT, false, 41);
+        for (int part = 2; part >= 0; part--) {""")
+open('look/HqVortex.java','w').write(h)

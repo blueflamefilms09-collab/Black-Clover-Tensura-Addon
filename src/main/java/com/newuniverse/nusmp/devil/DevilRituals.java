@@ -84,13 +84,13 @@ public final class DevilRituals {
     /** Phase 2: is the offer of this contract still open (the trial fight asks, once a second, whether it should go on)? */
     public static boolean offerIsOpen(DevilContract c, long now) { return offerOpen(c, now); }
 
-    static DevilRitualRules.Facts facts(ServerPlayer p, DevilContract c, long now) {
+    static DevilRitualRules.Facts facts(ServerPlayer p, DevilContract c, long now, boolean relic) {
         boolean holds = c != null && c.hasContract();
         boolean bond = holds ? !Phase2.stacking() : !Bonds.canBind(p, Bonds.Kind.DEVIL);                  // phase 2: a holder may call another devil when stacking is on (the caps are the gate's)
         boolean busy = c != null && (c.ritual != null || offerOpen(c, now) || Trials.running(p.getServer(), c));
         long since = c == null || c.lastRitual < 0 ? -1 : now - c.lastRitual;
         float max = Math.max(1f, p.getMaxHealth());
-        return new DevilRitualRules.Facts(on(), bond, busy, since, p.getHealth() / max, p.getHealth(), has(p, NUItems.DEVIL_CONTRACT.get(), 1), has(p, Items.PAPER, 1), has(p, Items.BOOK, 1),
+        return new DevilRitualRules.Facts(on(), bond, busy, since, p.getHealth() / max, p.getHealth(), relic, has(p, Items.PAPER, 1), has(p, Items.BOOK, 1),
                 p.isCreative() ? DevilRitualRules.OFFERING_FLESH : p.getInventory().countItem(Items.ROTTEN_FLESH), p.isCreative() ? 999 : p.experienceLevel, magiculeShare(p),
                 p.level().canSeeSky(p.blockPosition().above()));
     }
@@ -135,12 +135,34 @@ public final class DevilRituals {
                 l.getMaxLocalRawBrightness(p.blockPosition()), DevilConfig.darkMaxLight());
     }
 
+    /** Is one of this player's own grimoires a Dark or a Shadow Magic one? */
+    static boolean commandsDark(ServerPlayer p) {
+        for (var i : com.newuniverse.nusmp.rebirth.GrimoireErasure.owned(p)) {
+            var m = GrimoirePages.magicOf(i);
+            if (m == com.newuniverse.nusmp.blackclover.MagicType.DARK || m == com.newuniverse.nusmp.blackclover.MagicType.SHADOW) return true;
+        }
+        return false;
+    }
+
+    /** May a Dark or Shadow mage call without a contract? Only while the devil's answer is rolled at all: a call that costs nothing must be able to fail. */
+    private static boolean darkCall(ServerPlayer p) { return DevilConfig.darkMagesCall() && Phase2Config.summon() && commandsDark(p); }
+
+    /** Admin ({@code /devil odds <player> <devil>}): what this player brings to a call of this devil and how likely it answers. */
+    static String odds(ServerPlayer p, WorldDevil d) {
+        boolean contract = has(p, NUItems.DEVIL_CONTRACT.get(), 1), artifact = Phase2.artifactCalls(p, d), clover = d.world() == DevilWorld.BLACK_CLOVER;
+        double chance = Phase2Config.summon() && !p.isCreative() ? Phase2.callChance(p, d, clover && !contract) : 1.0;
+        boolean may = !clover || contract || artifact || darkCall(p);
+        return p.getName().getString() + " and " + d.name() + ": artifact " + Phase2.hasRelic(p, d) + ", Infernal Contract " + contract + ", Dark or Shadow mage " + commandsDark(p)
+                + (may ? ". It answers " + Phase2Rules.percent(chance) + " percent of the calls" + (p.isCreative() ? " (creative: always)" : "") + "." : ". The ritual does not begin: nothing ties the player to it.");
+    }
+
     // ---------------------------------------------------------------- begin
     /** Starts the ritual that calls this devil, or tells the caller the first thing that is wrong. */
     static DevilRitualRules.Denial begin(ServerPlayer p, WorldDevil d) {
         long now = DevilContracts.time(p);
         DevilContract c = DevilStore.peek(p);
-        DevilRitualRules.Denial no = DevilRitualRules.check(d.world(), facts(p, c, now));
+        boolean contract = has(p, NUItems.DEVIL_CONTRACT.get(), 1), artifact = Phase2.artifactCalls(p, d);
+        DevilRitualRules.Denial no = DevilRitualRules.check(d.world(), facts(p, c, now, contract || artifact || darkCall(p)));
         if (no != DevilRitualRules.Denial.NONE) {
             say(p, no.text, ChatFormatting.RED);
             return no;
@@ -154,7 +176,7 @@ public final class DevilRituals {
         }
         c = DevilStore.of(p);
         switch (d.world()) {                                                                 // what the ritual itself costs, paid when it begins (a broken ritual does not give it back)
-            case BLACK_CLOVER -> take(p, NUItems.DEVIL_CONTRACT.get(), 1);
+            case BLACK_CLOVER -> { if (contract && !artifact) take(p, NUItems.DEVIL_CONTRACT.get(), 1); }
             case BLUE_EXORCIST -> {
                 take(p, Items.PAPER, 1);
                 if (!p.isCreative()) p.hurt(p.damageSources().magic(), DevilRitualRules.EXORCIST_BLOOD);
@@ -173,6 +195,7 @@ public final class DevilRituals {
         double len = Math.hypot(look.x, look.z);
         double fx = len < 1.0E-4 ? 0 : look.x / len, fz = len < 1.0E-4 ? 1 : look.z / len;
         c.ritual = new DevilRitualRun(d.id(), now, p.getX(), p.getY(), p.getZ(), fx, fz, p.level().dimension().location().toString());
+        c.ritual.withoutContract = d.world() == DevilWorld.BLACK_CLOVER && (artifact || !contract);
         c.ritual.lightBound = DarkRitualRules.needsLightCheck(dark);
         c.lastRitual = now;
         c.offer = "";
@@ -255,7 +278,7 @@ public final class DevilRituals {
         if (t % 10 == 5) Fx.spray(l, THEMES[w.ordinal()], w == DevilWorld.BLACK_BUTLER ? FxTone.DARK : FxTone.LIGHT, a.x, a.y + (w == DevilWorld.BLACK_BUTLER ? 3.2 : 1.0), a.z, 6, 1.4, 0.5, 1.4, 0.01);
         switch (w) {
             case BLACK_CLOVER -> {
-                if (t == 0) { shape(p, VfxShape.DEVIL_CIRCLE, a, up, wc, 220, 3.5); shape(p, VfxShape.DARKFX_ZONE, a, up, wc, 200, 3.5); sound(p, SoundEvents.WITHER_SPAWN, 0.8f, 0.6f); say(p, "The relic burns to nothing. A devil is called into the circle.", ChatFormatting.GRAY); }
+                if (t == 0) { shape(p, VfxShape.DEVIL_CIRCLE, a, up, wc, 220, 3.5); shape(p, VfxShape.DARKFX_ZONE, a, up, wc, 200, 3.5); sound(p, SoundEvents.WITHER_SPAWN, 0.8f, 0.6f); say(p, r.withoutContract ? "The circle opens. A devil is called into it." : "The relic burns to nothing. A devil is called into the circle.", ChatFormatting.GRAY); }
                 if (t == 40) chant(p, d.name() + " stands in the circle. It wants your body.");
                 if (DevilRitualRules.blowAt(t)) {
                     shape(p, VfxShape.DARKFX_BURST, up, up.add(0, 1, 0), dc, 24, 1.5);
@@ -419,6 +442,7 @@ public final class DevilRituals {
         for (Sacrifice s : Sacrifice.values()) if ((mask & s.bit()) != 0) c.sacrifices.add(s);
         if (!stacking) c.resetLive();
         DevilContracts.applySacrifices(p, c);
+        com.newuniverse.nusmp.exam.EmptyRoad.signed(p, c, d.id());                                    // the empty road starts higher; a won trial adds to it below
         if (Phase2.on() && kind != null) Phase2.joined(p, c, d, kind);                        // phase 2: the ledger, the other holders' shares, the trial's end (before the stats, which read the share)
         DevilContracts.applyStats(p, c);
         DevilContracts.syncNow(p, c);

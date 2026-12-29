@@ -101,12 +101,12 @@ public class AntiMagicBook extends ElementBook {
         i.getOrCreateTag().putBoolean(K_LORD, true);
         i.markDirty();
         List<ItemStack> drawn = new java.util.ArrayList<>();
-        for (Item sword : List.of(NUItems.DEMON_DWELLER.get(), NUItems.DEMON_DESTROYER.get(), NUItems.DEMON_SLASHER_KATANA.get()))
-            if (!owns(p, sword)) drawn.add(MagicWeaponItem.bound(sword, p));
+        if (!announce || BladeNeeds.byMastery()) for (Item sword : List.of(NUItems.DEMON_DWELLER.get(), NUItems.DEMON_DESTROYER.get(), NUItems.DEMON_SLASHER_KATANA.get()))
+            if (!owns(p, sword) && !BladeNeeds.stored(i, sword)) drawn.add(MagicWeaponItem.bound(sword, p));
         if (!drawn.isEmpty()) com.newuniverse.nusmp.anim.SwordDraw.draw(p, com.newuniverse.nusmp.anim.SwordDraw.ANTI_MAGIC, drawn.toArray(new ItemStack[0]));   // 0.52
         if (announce) {
             p.sendSystemMessage(Component.literal("Your grimoire's devil stirs: you have become the Anti-Magic Lord.").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.BOLD));
-            p.sendSystemMessage(Component.literal("Demon-Dweller, Demon-Destroyer and Demon-Slasher answer you. Black Asta is now your Black Form.").withStyle(ChatFormatting.GRAY));
+            p.sendSystemMessage(Component.literal((BladeNeeds.byMastery() ? "Demon-Dweller, Demon-Destroyer and Demon-Slasher answer you. " : "") + "Black Asta is now your Black Form.").withStyle(ChatFormatting.GRAY));
         }
     }
 
@@ -119,6 +119,7 @@ public class AntiMagicBook extends ElementBook {
     @Override
     public void onLearnSkill(ManasSkillInstance i, LivingEntity e) {
         super.onLearnSkill(i, e);
+        BladeNeeds.openFirst(this, i);
         if (e instanceof ServerPlayer p && !owns(p, NUItems.DEMON_SLAYER.get())) {
             com.newuniverse.nusmp.anim.SwordDraw.draw(p, com.newuniverse.nusmp.anim.SwordDraw.ANTI_MAGIC, MagicWeaponItem.bound(NUItems.DEMON_SLAYER.get(), p));   // 0.52
             p.sendSystemMessage(Component.literal("Your grimoire opens - a demon's sword falls into your hand.").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.BOLD));
@@ -136,7 +137,8 @@ public class AntiMagicBook extends ElementBook {
         super.onForgetSkill(i, e);
         physique(e, false);
         modifier(e, Attributes.ATTACK_DAMAGE, FORM_DMG, 0, false);
-        if (e instanceof ServerPlayer p && inBlackForm(i)) ModeArmor.stop(p, ModeArmor.Mode.DEMON);
+        if (e instanceof ServerPlayer p && inBlackForm(i)) AstaUnion.stopLook(p);
+        if (e instanceof ServerPlayer p) AstaUnion.onForget(p);
     }
 
     // ---------------------------------------------------------------- Black Asta / Black Form
@@ -145,6 +147,7 @@ public class AntiMagicBook extends ElementBook {
      * paid in Aura (a start price, then a price every second); recast to end it. No Anti-Magic Power is needed any more.
      */
     static boolean blackForm(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
+        if (!inBlackForm(i) && AstaUnion.refuse(p, i)) return false;
         if (!isLord(i)) {
             double[] before = AntiMagicAura.snapshot(p);
             if (!AntiMagicAura.pay(p, AntiMagicCosts.page("black_form"), "take Black Asta")) return false;
@@ -166,13 +169,13 @@ public class AntiMagicBook extends ElementBook {
         if (on) {
             DevilFormLimit.begin(p);                                                    // 1.99.0: the union has a strict time limit (book.DevilFormLimit)
             p.displayClientMessage(Component.literal("Black Form.").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.BOLD), true);
-            ModeArmor.start(p, ModeArmor.Mode.DEMON, 45);
+            ModeArmor.start(p, AstaUnion.look(p, i), 45);
             VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.SPIRIT_AURA, p, p.position().add(0, 1, 0), 0xFF1A1018, 60, 1.4f);
             VfxSpawn.send(p.serverLevel(), VfxShape.ANTI_MAGIC_SLASH, p.getEyePosition(), p.getEyePosition().add(p.getViewVector(1f).scale(3)), 0xFF2A0A30, 18, 2.0f);
         } else {
             DevilFormLimit.clear(p);
             modifier(p, Attributes.ATTACK_DAMAGE, FORM_DMG, 0, false);
-            ModeArmor.stop(p, ModeArmor.Mode.DEMON);
+            AstaUnion.stopLook(p);
         }
     }
 
@@ -194,8 +197,10 @@ public class AntiMagicBook extends ElementBook {
     protected void tickBook(ManasSkillInstance i, ServerPlayer p) {
         super.tickBook(i, p);
         migrate(i, false);
+        BladeNeeds.openFirst(this, i);
         boolean lord = isLord(i);
         physique(p, lord);
+        AstaUnion.tick(p, i);
         upkeepForm(i, p, lord);
     }
 
@@ -236,8 +241,8 @@ public class AntiMagicBook extends ElementBook {
             DevilFormLimit.shatter(p);
             return false;
         }
-        if (ModeArmor.active(p) == ModeArmor.Mode.DEMON || ModeArmor.active(p) == ModeArmor.Mode.NONE) ModeArmor.start(p, ModeArmor.Mode.DEMON, 45);
-        modifier(p, Attributes.ATTACK_DAMAGE, FORM_DMG, 0.25, true);
+        if (AstaUnion.isLook(ModeArmor.active(p)) || ModeArmor.active(p) == ModeArmor.Mode.NONE) ModeArmor.start(p, AstaUnion.look(p, i), 45);
+        modifier(p, Attributes.ATTACK_DAMAGE, FORM_DMG, 0.25 * AstaUnion.damage(p, i), true);
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 1, false, false));
         if (p.tickCount % 60 < 20) VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.SPIRIT_AURA, p, p.position().add(0, 1, 0), 0xFF1A1018, 62, 1.4f);
         p.displayClientMessage(Component.literal("Black Form - Aura " + Math.round(AntiMagicAura.share(p) * 100) + "%").withStyle(ChatFormatting.DARK_GRAY), true);

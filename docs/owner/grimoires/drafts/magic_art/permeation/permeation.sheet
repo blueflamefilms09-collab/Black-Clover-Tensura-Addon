@@ -1,0 +1,21 @@
+# page part dur size len [tint]
+attribute_bolt cast 24 0.9 34
+attribute_bolt burst 20 1.2 8
+attribute_cut cast 22 1.2 9
+attribute_field zone 80 4.5 9
+attribute_domain zone 44 7 13
+attribute_guard zone 180 1.6 0
+phase_step zone 60 1.2 0
+phase_step burst 22 1 0
+phase_step burst 12 0.5 7
+phase_through burst 22 1 0
+permeating_strike cast 14 1.2 7
+permeating_strike burst 22 1.2 8
+ghost_zone zone 160 5 0
+magic_slip burst 36 1.1 0
+seeping_touch cast 24 0.8 3
+vanish_from_sight zone 40 1 0
+unseen_creation cast 16 0.6 16
+unseen_creation burst 20 1.2 9
+seepage_trap cast 60 1 11
+permeation_hollow_beam cast 26 1.2 18

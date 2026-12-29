@@ -1,0 +1,21 @@
+# page part dur size len [tint]
+blood_bullet cast 20 1 14
+blood_bullet burst 20 1.2 10
+crimson_rain zone 80 4 9
+blood_pact zone 36 5 0
+blood_whip cast 18 1.2 9
+hemorrhage zone 40 5 10
+red_beast burst 160 1.8 0
+red_beast cast 14 1.2 5
+herd_of_red_beasts zone 100 7 12
+herd_of_red_beasts cast 12 1.1 5
+jets_of_blood cast 18 1.2 9
+blood_spikes cast 18 1.2 7
+blood_surge cast 18 1 7
+scaffold_of_fresh_blood zone 100 4 9
+puppet_bloodflow cast 60 1 9
+curse_breaking_blood_cocoon zone 50 1.4 0
+lifeblood_scythe cast 18 1.25 5
+blood_frenzy burst 240 1 0
+thorn_sigil zone 80 5 11
+sanguine_eruption zone 36 5 11

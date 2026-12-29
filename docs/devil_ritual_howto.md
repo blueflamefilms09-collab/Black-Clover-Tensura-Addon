@@ -24,7 +24,7 @@ DEVIL CONTRACT RITUAL: HOW TO SET IT UP
    The circle is 3.5 blocks around the place you began. Leave it and the ritual breaks. The devil rises 3 blocks in front of you, facing you.
 
 4. WHAT EACH WORLD'S RITUAL ASKS
-   Black Clover - Devil-Binding Ritual (10 s): Bring a relic tied to the devil (an Infernal Contract in your inventory, it is spent). The devil is called into a circle and tries to take your body: stand your ground inside the circle through four blows.
+   Black Clover - Devil-Binding Ritual (10 s): Bring a relic tied to the devil: an Infernal Contract (it is spent), or what its boss left behind (it is kept, and the devil comes for certain). Dark and Shadow mages may call with nothing, and are answered one time in four. The devil is called into a circle and tries to take your body: stand your ground inside the circle through four blows.
    Chainsaw Man - A bargain of flesh (4 s): Nothing to prepare: call the devil's name and it comes. It names its price and takes it from your body.
    Black Butler - Faustian contract (7 s): A demon answers only despair: your health must be at half or lower.
    Blue Exorcist - Tamer's summoning circle (8 s): A sheet of paper for the circle (it is spent) and a drop of your blood (two hearts now). Keep your will: stay in the circle and above a third of your health, or the demon turns on you.

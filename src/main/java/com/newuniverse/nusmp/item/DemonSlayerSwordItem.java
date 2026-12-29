@@ -294,8 +294,9 @@ public class DemonSlayerSwordItem extends MagicWeaponItem {
                 growBlade(p, stack);
             return result;
         }
-        if (level.isClientSide || !(player instanceof ServerPlayer p)) return InteractionResultHolder.pass(stack);
+        if (level.isClientSide || !(player instanceof ServerPlayer p)) return WeaponClicks.mainKeeps(player, hand, kind) ? InteractionResultHolder.consume(stack) : InteractionResultHolder.pass(stack);
         if (!usableBy(stack, p)) { GrimoireBook.fail(p, "This sword answers only to its owner."); return InteractionResultHolder.fail(stack); }
+        WeaponClicks.answered(p, hand, kind);
         return blackMeteorite(p, stack) ? InteractionResultHolder.success(stack) : InteractionResultHolder.fail(stack);
     }
 

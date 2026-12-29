@@ -1,0 +1,123 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Star Magic, made of light only: a ball of very many needles round a white heart, glow in layers, dust that circles it, a trail of threads. No ink, no paper. */
+final class HqStarLight extends MagicArt {
+    private static final String[] PAGES = {"star_yuno", "star_basic"};
+    static final int OWN = NAMES.length - 2, WHITE = 0xFFFFFFFF;
+    /** heart, needle, needle deeper, rim, wide halo, the dusk behind it */
+    static final int[] YUNO = {WHITE, 0xFFEAFAFF, 0xFFA4DEFF, 0xFF5C98FF, 0xFF6A4CFF, 0xFF0B1038}, GOLD = {WHITE, 0xFFFFFBEA, 0xFFFFEBA8, 0xFFFFC95C, 0xFF4058E0, 0xFF0A1036};
+    static final float TAU = 6.2832f;
+    static final float[] hand = {0.6f, -0.2f, 0.35f};
+    private static final float[] Q = new float[20], P = new float[3], B = new float[3], S = new float[3];
+    private static final int[] C = new int[4];
+    @Override String[] pages() { return PAGES; }
+
+    // ------------------------------------------------------------------ pieces
+    /** One cell of the sheet (in 1/1024) on the four corners in Q. */
+    private static void cell(MagicMesh m, float u, float v, float w, float h, int a, int b, int c, int d) {
+        u = (u + 1) / 1024; v = (v + 1) / 1024; w = (w - 2) / 1024; h = (h - 2) / 1024;
+        Q[3] = u; Q[4] = v; Q[8] = u + w; Q[9] = v; Q[13] = u + w; Q[14] = v + h; Q[18] = u; Q[19] = v + h; C[0] = a; C[1] = b; C[2] = c; C[3] = d; m.face(OWN, true, Q, C);
+    }
+    /** A cell that faces the eye. */
+    private static void card(MagicMesh m, float x, float y, float z, float r, float turn, float u, float v, float w, int argb) {
+        if (r < 0.004f || argb >>> 24 < 3) return;
+        float ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, d = (float) Math.sqrt(ex * ex + ey * ey + ez * ez) + 1e-4f, h = (float) Math.sqrt(ex * ex + ez * ez) + 1e-4f, ax = ez / h, az = -ex / h, bx = -ey / d * ex / h, by = h / d, bz = -ey / d * ez / h;
+        for (int k = 0; k < 4; k++) { float g = turn + TAU * (k + 0.5f) / 4, c = cos(g) * r * 1.4142f, s = sin(g) * r * 1.4142f; Q[k * 5] = x + ax * c + bx * s; Q[k * 5 + 1] = y + by * s; Q[k * 5 + 2] = z + az * c + bz * s; }
+        cell(m, u, v, w, w, argb, argb, argb, argb);
+    }
+    /** A cell that lies on the ground. */
+    static void floor(MagicMesh m, float x, float y, float z, float r, float turn, float u, float v, float w, int argb) {
+        if (r < 0.01f || argb >>> 24 < 3) return;
+        for (int k = 0; k < 4; k++) { float g = turn + TAU * (k + 0.5f) / 4; Q[k * 5] = x + cos(g) * r * 1.4142f; Q[k * 5 + 1] = y; Q[k * 5 + 2] = z + sin(g) * r * 1.4142f; }
+        cell(m, u, v, w, w, argb, argb, argb, argb);
+    }
+    /** One needle of light from a root along d (length 1), always turned to the eye. */
+    static void needle(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float l, float w, int root, int tip) {
+        float vx = m.eye(0) - x, vy = m.eye(1) - y, vz = m.eye(2) - z, sx = dy * vz - dz * vy, sy = dz * vx - dx * vz, sz = dx * vy - dy * vx, n = (float) Math.sqrt(sx * sx + sy * sy + sz * sz); if (n < 1e-4f) return;
+        n = w / n; sx *= n; sy *= n; sz *= n; float ex = x + dx * l, ey = y + dy * l, ez = z + dz * l;
+        Q[0] = x - sx; Q[1] = y - sy; Q[2] = z - sz; Q[5] = x + sx; Q[6] = y + sy; Q[7] = z + sz; Q[10] = ex + sx; Q[11] = ey + sy; Q[12] = ez + sz; Q[15] = ex - sx; Q[16] = ey - sy; Q[17] = ez - sz;
+        cell(m, 0, 512, 64, 512, root, root, tip, tip);
+    }
+    static void mote(MagicMesh m, float x, float y, float z, float r, int argb) { card(m, x, y, z, r, 0, 832, 512, 192, argb); }
+
+    /** The star. r = the ball of needles, power 0..1 how much it burns, n needles (120 near, 24 in a crowd). Faces: n + 11 + grains. */
+    static void star(MagicMesh m, float x, float y, float z, float r, float t, int seed, int[] c, float power, float ground, int n, int grains) {
+        if (r < 0.01f || power <= 0) return;
+        float ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, d = (float) Math.sqrt(ex * ex + ey * ey + ez * ez) + 1e-3f; ex /= d; ey /= d; ez /= d;
+        float room = Math.max(r, (y - ground) * 1.25f), breath = 1 + 0.05f * sin(t * 0.21f + seed) + 0.03f * sin(t * 0.53f + seed * 2), far = 1 + Math.min(1.2f, d * 0.03f), a = t * 0.028f + seed, b = t * 0.017f + seed * 1.7f, ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b);
+        m.sprite(SOFT, false, x - ex * r, y - ey * r, z - ez * r, Math.min(room, r * 4.6f * far), 0, alpha(c[5], 0.62f * power));                      // a breath of night behind it, so that light is light by day too
+        m.sprite(SOFT, true, x, y, z, Math.min(room * 1.15f, r * 6.0f * far * breath), 0, alpha(c[4], 0.36f * power)); m.sprite(SOFT, true, x, y + r * 0.35f, z, Math.min(room, r * 4.4f * far), 0, alpha(0xFFB048FF, 0.22f * power)); m.sprite(SOFT, true, x, y - r * 0.25f, z, Math.min(room * 0.8f, r * 3.6f * far), 0, alpha(c[2], 0.20f * power));   // the halo bends apart: violet above, the pale colour below
+        m.sprite(SOFT, true, x, y, z, Math.min(room, r * 3.3f * far), 0, alpha(blend(c[4], c[3], 0.6f), 0.50f * power));
+        m.sprite(SOFT, true, x, y, z, r * 1.75f * breath, 0, alpha(c[2], 0.55f * power));
+        card(m, x, y, z, r * 2.5f * breath, -t * 0.011f + seed, 512, 0, 512, alpha(c[3], power));                                         // long hairs, then a whole wreath of fine ones, against each other
+        card(m, x, y, z, r * 1.45f / breath, t * 0.016f + seed, 0, 0, 512, alpha(c[2], power));
+        for (int i = 0; i < n; i++) {
+            float h = 1 - 2 * (i + 0.5f) / n, q = (float) Math.sqrt(1 - h * h), g = i * 2.39996f + 0.25f * rnd(i, seed + 9), X = cos(g) * q, Z = sin(g) * q, Y = h * cb - Z * sb; Z = h * sb + Z * cb; float s = X * ca - Z * sa; Z = X * sa + Z * ca; X = s;
+            float to = X * ex + Y * ey + Z * ez, k = rnd(i, seed + 3), l = r * (0.84f + 0.22f * k + (i % 11 == 0 ? 0.42f : 0)) * (1 + 0.10f * sin(t * (0.25f + 0.35f * rnd(i, seed + 5)) + i * 2.1f)), lit = (to > 0 ? 1 : 0.80f + 0.2f * to) * power;   // those behind are deeper: that gives the ball its depth
+            int root = to < -0.25f ? c[3] : i % 3 == 0 ? c[1] : c[2], tip = to < -0.25f ? c[4] : i % 3 == 0 ? c[2] : c[3];
+            needle(m, x + X * r * 0.10f, y + Y * r * 0.10f, z + Z * r * 0.10f, X, Y, Z, l, r * (0.040f + 0.034f * rnd(i, seed + 7)), alpha(root, lit), alpha(tip, lit));
+        }
+        m.sprite(SOFT, true, x + ex * r * 0.2f, y + ey * r * 0.2f, z + ez * r * 0.2f, r * 0.62f * breath, 0, alpha(c[1], 0.85f * power));
+        mote(m, x + ex * r * 0.25f, y + ey * r * 0.25f, z + ez * r * 0.25f, r * 0.62f * breath, alpha(c[0], power));
+        m.sprite(SOFT, true, x + ex * r * 0.3f, y + ey * r * 0.3f, z + ez * r * 0.3f, r * 0.26f, 0, alpha(WHITE, power));
+        for (int i = 0; i < grains; i++) {                                                                                               // dust on three leaning rings, each grain with its own pace
+            float lean = 0.5f + 1.05f * (i % 3), R = r * (1.5f + 1.3f * rnd(i, seed + 11)), g = t * (0.10f - 0.018f * R / r) * (i % 2 == 0 ? 1 : 0.8f) + i * 2.39996f, X = cos(g) * R, s = sin(g) * R, Y = s * sin(lean) + r * 0.25f * sin(t * 0.13f + i), Z = s * cos(lean);
+            mote(m, x + X, y + Y, z + Z, r * (0.05f + 0.10f * rnd(i, seed + 13)) * (0.75f + 0.25f * sin(t * 0.6f + i * 1.9f)) * far, alpha(i % 4 == 0 ? c[0] : i % 4 == 1 ? c[3] : c[2], power * (0.6f + 0.4f * rnd(i, seed + 15))));
+        }
+    }
+    /** What a star throws on the ground below it. */
+    static void shine(MagicMesh m, float x, float y, float z, float r, float ground, int[] c, float power, float t) {
+        float h = Math.max(0.1f, y - ground), k = power / (1 + 0.22f * h * h), R = r * 3 + h * 1.25f;
+        m.sign(SOFT, true, x, ground + 0.03f, z, 0, 1, 0, R * 1.5f, 0, alpha(c[4], 0.50f * k)); m.sign(SOFT, true, x, ground + 0.035f, z, 0, 1, 0, R * 0.8f, 0, alpha(c[2], 0.60f * k)); floor(m, x, ground + 0.04f, z, R * 1.3f, t * 0.01f, 320, 512, 512, alpha(c[2], Math.min(1, 1.3f * k)));
+    }
+
+    // ------------------------------------------------------------------ the showing: one star is called, hangs, flies once round the foe and goes out
+    static final float FLY = 46, HOME = 88, END = 110;
+    static void path(float t, float[] o) {
+        float u = smooth((t - FLY) / (HOME - FLY)), g = TAU * u, in = sin(3.1416f * u); in *= in;
+        o[0] = 2.3f + 3.9f * (1 - cos(g)); o[1] = 0.80f - 1.60f * in + 0.45f * sin(2 * g) * (1 - in) + 0.06f * sin(t * 0.17f); o[2] = 0.55f - 3.4f * sin(g) + 0.04f * sin(t * 0.11f);
+    }
+    /** How far the day gives way (0..1), for whoever paints the sky. */
+    static float dusk(float t) { return smooth((t - 1) / 7) * (1 - smooth((t - END + 2) / 10)); }
+    static float burn(float t) { return t < 4 ? 0 : t < 9 ? smooth((t - 4) / 2) : t > END ? 1 - smooth((t - END) / 3) : 1; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
+        int[] c = spell == 0 ? YUNO : GOLD; float ground = -1.5f, r = 0.78f * p, on = burn(t); path(t, P); float x = P[0], y = P[1], z = P[2];
+        if (t < 9) for (int i = 0; i < 30; i++) {                                                                                         // gather: dust of light is drawn in along bent lines
+            float late = rnd(i, 1) * 3, q = clamp((t - late + 1.2f) / 4.2f); if (q <= 0 || q >= 1) continue; float g = i * 2.4f + q * 2.6f, R = (1 - q * q) * (1.3f + 1.3f * rnd(i, 2)), up = (1 - q) * (rnd(i, 3) * 2.2f - 1.1f), k = 1.45f * R, tx = -sin(g), tz = cos(g);
+            needle(m, x + cos(g) * R, y + up, z + sin(g) * R, tx * 0.7f - cos(g) * 0.7f, -up * 0.3f, tz * 0.7f - sin(g) * 0.7f, -(0.15f + 0.5f * q), 0.03f, alpha(c[1], q), alpha(c[4], q * 0.6f)); mote(m, x + cos(g) * R, y + up, z + sin(g) * R, 0.09f, alpha(c[2], q));
+        }
+        float pop = t > 4 && t < 12 ? 1 - ease((t - 4) / 8) : 0, size = r * (0.25f + 0.75f * ease((t - 4) / 5)) * (1 + 0.55f * pop);
+        if (pop > 0) { float o = ease((t - 4) / 8); card(m, x, y, z, 0.4f + 2.3f * o, 0, 832, 704, 192, alpha(c[2], pop)); m.sprite(SOFT, true, x, y, z, 2.6f * pop + 0.5f, 0, alpha(c[1], pop)); }
+        if (on > 0) {
+            if (t > END) size *= 1 - 0.85f * smooth((t - END) / 3);
+            float flown = clamp((t - FLY) / 6) * (1 - smooth((t - HOME + 10) / 9)); if (flown > 0) trail(m, t, r, c, flown);
+            shine(m, x, y, z, r, ground, c, on, t); star(m, x, y, z, size, t, 3, c, on, ground, m.some(210, 60), m.some(40, 12));
+        }
+        if (t > END) { float q = ease((t - END) / 12), left = 1 - smooth((t - END - 3) / 11); for (int i = 0; i < 80; i++) {                // it goes out: one last flash, the needles let go and sink as dust
+            float h = 2 * rnd(i, 24) - 1, s = (float) Math.sqrt(1 - h * h), g = TAU * rnd(i, 25), R = r * (0.4f + 3.2f * q * (0.25f + rnd(i, 21))), X = x + cos(g) * s * R, Y = y + h * R - 0.010f * (t - END) * (t - END) * (0.4f + rnd(i, 22)), Z = z + sin(g) * s * R;
+            if (q < 0.45f) needle(m, X, Y, Z, cos(g) * s, h, sin(g) * s, 0.55f * (1 - q), 0.022f, alpha(c[1], left), alpha(c[3], left)); mote(m, X, Y, Z, (0.03f + 0.07f * rnd(i, 26)) * smooth(q * 3), alpha(i % 3 == 0 ? c[1] : c[2], left)); }
+            float f = clamp(1 - Math.abs(t - END - 2) / 2.5f); m.sprite(SOFT, true, x, y, z, 2.4f * f, 0, alpha(c[1], f)); card(m, x, y, z, 0.3f + 2 * q, 0, 832, 704, 192, alpha(c[3], left * (1 - q))); }
+        return true;
+    }
+    /** The way it has come: a wide glow, threads of light that run apart, a white line near the star, dust that is left hanging and sinks. */
+    private static void trail(MagicMesh m, float t, float r, int[] c, float k) {
+        final int n = 30; final float step = 0.38f;
+        for (int o = 0; o < 2; o++) { for (int i = 0; i <= n; i++) { path(Math.max(FLY, t - i * step), B); float f = i / (float) n; m.point(B[0], B[1], B[2], r * (o == 0 ? 1.7f - 0.9f * f : 0.42f * (1 - f)), alpha(o == 0 ? blend(c[3], c[4], f * f) : blend(c[2], c[3], Math.min(1, f * 4)), k * (1 - f) * (o == 0 ? 0.5f : 0.9f))); } m.ribbon(SOFT, true, 0, 0.5f); }
+        for (int o = 0; o < 11; o++) {                                                                                                     // the threads: each winds round the way and runs apart from the others, no two alike
+            float run = 0.45f + 0.55f * rnd(o, 41), open = 0.5f + 1.1f * rnd(o, 42), w = 0.018f + 0.030f * rnd(o, 43), twist = (o % 2 == 0 ? 1 : -1) * (0.10f + 0.10f * rnd(o, 44));
+            for (int i = 0; i <= 16; i++) {
+                float f = i / 16f, at = Math.max(FLY, t - f * run * n * step), g = o * 2.4f + (HOME - at) * twist, R = r * (0.16f + open * f); path(at, B); path(at + 0.5f, S); float dx = S[0] - B[0], dz = S[2] - B[2], l = (float) Math.sqrt(dx * dx + dz * dz) + 1e-4f;
+                m.point(B[0] - dz / l * cos(g) * R, B[1] + sin(g) * R, B[2] + dx / l * cos(g) * R, w * (1 - 0.7f * f), alpha(blend(c[2], o % 4 == 0 ? c[4] : c[3], f), k * (1 - f) * (0.6f + 0.4f * sin(o * 3 + t * 0.7f - f * 9))));
+            }
+            m.ribbon(SOFT, true, 0, 0.5f);
+        }
+        for (int i = 0; i < 34; i++) {
+            float born = FLY + (i + 0.5f + 34 * (float) Math.floor((t - FLY) / 34 / 0.8f - i / 34f)) * 0.8f, age = t - born; if (born < FLY || born > HOME || age < 0 || age > 26) continue; path(born, B);
+            float left = 1 - age / 26; mote(m, B[0] + (rnd(i, 31) - 0.5f) * r * (1.2f + age * 0.09f), B[1] + (rnd(i, 32) - 0.5f) * r * (1.2f + age * 0.09f) - 0.0012f * age * age, B[2] + (rnd(i, 33) - 0.5f) * r * (1.2f + age * 0.09f), 0.05f + 0.10f * rnd(i, 34) * left, alpha(i % 3 == 0 ? c[1] : c[2], left * k));
+        }
+    }
+}

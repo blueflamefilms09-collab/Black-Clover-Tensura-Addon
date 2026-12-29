@@ -144,7 +144,7 @@ public class RevchiSalikBoss extends EarlyBoss {
                 }
                 if (!binds.bound(id, now)) continue;
                 EarlyMoves.slow(e, 12, 2);
-                if (e instanceof Player && e.getPersistentData().getLong(SEALED) < binds.until(id)) e.getPersistentData().putLong(SEALED, binds.until(id));
+                if (e instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(e, binds.until(id));
             }
         } catch (RuntimeException ex) {
             LogUtils.getLogger().warn("[anime_multiverse] Revchi's chains failed: {}", ex.toString());
@@ -212,7 +212,7 @@ public class RevchiSalikBoss extends EarlyBoss {
         int ticks = BalanceLaw.controlTicks(victim, baseTicks);
         if (!binds.bind(victim.getUUID(), sl.getGameTime(), ticks)) return false;
         long until = binds.until(victim.getUUID());
-        if (victim instanceof Player) victim.getPersistentData().putLong(SEALED, until);
+        if (victim instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(victim, until);
         EarlyMoves.slow(victim, ticks, 2);
         VfxSpawn.sendFollowing(sl, VfxShape.SEAL_CHAINS, victim, victim.position(), ARGB, ticks, 1.0f);
         EarlyMoves.tell(victim, "message.anime_multiverse.arc.early.revchi.bound", String.valueOf(Math.max(1, ticks / 20)));

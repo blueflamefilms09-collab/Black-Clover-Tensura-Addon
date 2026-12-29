@@ -1,0 +1,4 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+/** For the film only: where the fist is. In the game a cast starts in front of the eye and the drawing uses its own place for the hand. */
+public class HqStage { public static void hand(float x, float y, float z) { HqFire.hx = x; HqFire.hy = y; HqFire.hz = z; } }

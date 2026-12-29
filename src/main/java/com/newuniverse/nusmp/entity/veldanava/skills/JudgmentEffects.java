@@ -67,8 +67,7 @@ public final class JudgmentEffects {
     public static void silence(LivingEntity e, int ticks) {
         if (e.level().isClientSide) return;
         e.addEffect(new MobEffectInstance(EVENT_SILENCE, ticks, 0, false, true, true));
-        long until = e.level().getGameTime() + ticks;
-        if (e.getPersistentData().getLong("nusmp_sealed_until") < until) e.getPersistentData().putLong("nusmp_sealed_until", until);
+        com.newuniverse.nusmp.mana.ManaLaw.seal(e, e.level().getGameTime() + ticks);
     }
 
     /** An effect with no behaviour of its own (MobEffect's constructor is protected); the events read it. */

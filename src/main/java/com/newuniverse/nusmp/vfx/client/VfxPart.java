@@ -37,7 +37,7 @@ public interface VfxPart {
             for (int i = 0; i < n; i++) {
                 float a = VfxAnim.runeOrbit(i, n, age, speed);
                 Vector3f p = pose.lift(0.15f).point(Mth.cos(a) * radius * scale, Mth.sin(a) * radius * scale);
-                buf.billboard(ctx, VfxTextures.SPARK, VfxBlend.ADD, p, size * scale, age * 0.1f, VfxVertexBuffer.withAlpha(color, alpha));
+                buf.billboard(ctx, VfxTextures.MANA_MOTE, VfxBlend.ADD, p, size * scale, age * 0.1f, VfxVertexBuffer.withAlpha(color, alpha));
             }
         };
     }

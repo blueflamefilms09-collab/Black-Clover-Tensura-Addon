@@ -1,0 +1,35 @@
+s=open('body.txt').read()
+def one(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
+# flash in front of everything, alone for the first moment
+one("star(m, x, y + 0.35f * r * up, z, r * (0.85f + 0.55f * b) * mix(0.6f, 1, k), seed, 1 - 0.5f * clamp(b - 0.9f));",
+    "float ex = m.eye(0) - x, ez = m.eye(2) - z, l = 0.8f * r / Math.max(r, (float) Math.sqrt(ex * ex + ez * ez)); star(m, x + ex * l, y + 0.35f * r * up, z + ez * l, r * (0.95f + 0.45f * b) * mix(0.6f, 1, k), seed, 1 - 0.55f * clamp((b - 0.8f) / 0.9f));")
+one("float open = ease(b / 2.8f); for","if (b < 0.7f && flash) return; float open = ease(b / 2.8f); for")
+# lumps of many sizes, some stay low
+one("h = y + r * (0.18f + up * (0.25f + 0.85f * v) * (1 - 0.45f * e)) * open + (0.035f + 0.05f * v) * up * Math.max(0, b - 2) * r * 0.45f, half = r * (0.30f + 0.20f * w)",
+    "h = y + r * (0.14f + up * 1.15f * v * v * (1 - 0.40f * e)) * open + (0.010f + 0.075f * v * v) * up * Math.max(0, b - 2) * r * 0.45f, half = r * (0.17f + 0.31f * rnd(i, seed + 5) * (0.4f + 0.6f * v))")
+one("            if (b > 1.2f) smoke(","            if (i % 2 == 0 && b > 2) m.sprite(SMOKE, false, X * 1.02f - 0.02f * x, h * 0.75f + base, Z * 1.02f - 0.02f * z, half * (1.3f + 0.05f * b), i, alpha(0xFF9C8262, 0.42f * smooth((b - 2) / 4) * (1 - smooth((b - stay * 0.8f) / (stay * 0.9f)))));      // the soft dust between the hard lumps\n            if (b > 1.2f) smoke(")
+# no neat ring
+one("0.97f + 0.06f * rnd(i % c, seed)","ragged(TAU * (i % c) / c, seed)")
+one("k = front * (0.95f + 0.08f * rnd(i, seed + 2))","k = front * ragged(a0, seed) * (0.96f + 0.08f * rnd(i, seed + 2))")
+one("    /** Earth thrown up in fingers:","    private static float ragged(float a, int seed) { return 0.94f + 0.07f * sin(2 * a + seed) + 0.05f * sin(5 * a + 2 * seed) + 0.03f * sin(11 * a); }\n"
+'''    /** The push of air as it goes past the one who watches: dust and torn grass at the edges of the view, never in its middle. */
+    private static void gust(MagicMesh m, float b, float reach, int seed) {
+        float X = m.eye(0), Z = m.eye(2), l = (float) Math.sqrt(X * X + Z * Z), q0 = b - l / 2.2f; if (l < 2 || l > reach || q0 < -1 || q0 > 9) return; X /= l; Z /= l;
+        for (int i = 0, n = m.some(26, 12); i < n; i++) { float w = rnd(i, seed), q = (q0 - 5 * w) / 3; if (q <= 0 || q >= 1) continue; float a = l - 4.5f + 5 * q, o = (i % 2 == 0 ? 1 : -1) * (1.25f + 1.1f * rnd(i, seed + 1)), y = m.eye(1) - base - 1.1f + 2.0f * rnd(i, seed + 2), k = 0.55f + 0.5f * w; pull(m, X * a - Z * o, y, Z * a + X * o, X * (a - k) - Z * o * 0.97f, y - 0.05f, Z * (a - k) + X * o * 0.97f, 0.022f + 0.02f * w, i % 3 == 0 ? bright(ground, 1.3f) : 0xFFD9BE8C, i % 3 == 0 ? bright(ground, 0.7f) : 0xFF8A6844, 1); }
+    }
+    /** Earth thrown up in fingers:''')
+# soot deeper up the wall of the bowl
+one("clamp((0.62f - f) * 2.2f)","clamp((0.88f - f) * 1.5f + 0.12f * (j % 2))")
+# fuse smoke is soft
+one("smoke(m, tx, 0.15f + 1.0f * f, tz, 0.12f + 0.28f * f, i, WHITE, 1 - smooth((f - 0.35f) / 0.65f));","m.sprite(SMOKE, false, tx + 0.15f * sin(4 * f + i), 0.2f + 1.3f * f + base, tz, 0.14f + 0.34f * f, i, alpha(0xFF6E645C, 0.75f * (1 - f)));")
+one("        clods(m, t - 0.3f, 0, 0, 0.3f * r,","        gust(m, t, 15, 549); clods(m, t - 0.3f, 0, 0, 0.3f * r,")
+one("    private static void chain(MagicMesh m, float t, float dur, float R) {\n","    private static void chain(MagicMesh m, float t, float dur, float R) {\n        gust(m, t - 40, 14, 549);\n")
+# the cloud along the ground: two rows of flat rolls that hang together
+i=s.index("        if (b > 1) for (int i = 0, n = m.some(24, 12)"); j=s.index("\n",i)
+s=s[:i]+'''        gust(m, b, 22, 615); if (b > 1) for (int i = 0, n = m.some(58, 26); i < n; i++) { float w = rnd(i, 602), a = TAU * (i + 0.9f * w) / n, q = b - 1 - 0.8f * w, k = ease(q / 14); if (q < 0) continue; boolean low = i % 2 == 0; float o = r * mix(0.60f, (low ? 1.45f : 1.12f) * ragged(a, 604), k), half = r * (0.07f + 0.10f * w * rnd(i, 603)) * (0.55f + 0.85f * k) * (low ? 0.85f : 1.15f), al = 1 - smooth((q - 8 - 9 * w) / 9); card(m, cos(a) * o, half * 0.55f, sin(a) * o, (i % 3 == 0 ? -1.75f : 1.75f) * half, half, 0.25f * (w - 0.5f), 224 + 112 * (i % 2), 128, 112, 112, low ? 0xFFFFF0DC : 0xFFE0CDB8, al); if (low) m.sprite(SMOKE, false, cos(a) * o, half * 0.7f, sin(a) * o, half * 2.1f, i, alpha(0xFFB79A72, 0.45f * al * k)); }      // the cloud that rolls out along the ground'''+s[j:]
+one("if (hx < 0.02f ||","if (hy < 0.02f ||")
+# embers in the throat of the crater
+one("        scorched(m, 0, 0, r * 1.15f","        if (b > 2 && b < 24) for (int i = 0; i < 14; i++) { float a = 2.4f * i, w = rnd(i, 617), o = r * (0.12f + 0.34f * w), k = (1 - smooth((b - 8 - 12 * w) / 5)) * (0.7f + 0.3f * sin(0.9f * b + i)); pull(m, cos(a) * o, 0.12f, sin(a) * o, cos(a + 0.25f) * (o + 0.5f), 0.12f, sin(a + 0.25f) * (o + 0.5f), 0.06f * k, HOT, EMBER, 1); }\n        scorched(m, 0, 0, r * 1.15f")
+open('body.txt','w').write(s)
