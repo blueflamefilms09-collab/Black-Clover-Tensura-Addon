@@ -431,3 +431,26 @@ orbit_barrage STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
 stardust_field STAR_MAGIC=zone*3
 ultimate_star BORN_NOVA=hide STAR_MAGIC=hide LIGHT_FLARE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:60
 meteor_swarm !prop STAR_MAGIC=hide MAGIC_CIRCLE_EXPLOSION=hide +zone@24*2.6:70
+@ world_tree book_world_tree
+mistilteinn_seed TREE_ROOTS=zone*1.5:60 TREE_DRAIN=cast
+root_bind TREE_ROOTS=front*1.5 TREE_DRAIN=cast
+magic_tree_descent TREE_ROOTS=front TREE_DRAIN=cast
+budding_of_yggdrasil TREE_ROOTS=front:140 TREE_DRAIN=cast
+william_magic_warding_ash TREE_CANOPY=zone*1.5 WORLD_TREE_FX2=hide TREE_ROOTS=hide
+william_great_tree_mistilteinn TREE_ROOTS=front:150 TREE_CANOPY=hide WORLD_TREE_FX1=hide TREE_DRAIN=cast
+william_mistilteinn_blade WORLD_TREE_FX1=cast:26 TREE_FX3=burst TREE_DRAIN=cast
+dracaena_formation WORLD_TREE_FX3=zone*3:60
+sapling_lance WORLD_TREE_FX1=cast WORLD_TREE_FX3=burst*2
+mana_root_sip TREE_DRAIN=cast
+mistilteinn_thorn_barrage WORLD_TREE_FX1=cast:24 MAGIC_CIRCLE_EXPLOSION=burst*4:24
+branch_sweep TREE_CANOPY=cast:22
+root_spring TREE_ROOTS=cast:30
+canopy_shelter TREE_CANOPY=zone*3:160
+heartroot_mending ELF_CIRCLE=front*3:56
+warding_root_net TREE_ROOTS=front*3:80
+living_root_wall EARTH_SPIKES=cast:160
+spirit_light_tree WORLD_TREE_FX2=front*3
+root_eruption TREE_ROOTS=zone*3:40
+mana_drinking_field TREE_DRAIN=zone*3:92
+world_tree_awakening WORLD_TREE_FX2=front*3:124
+ultimate_worldtree TREE_ROOTS=hide TREE_CANOPY=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:90
