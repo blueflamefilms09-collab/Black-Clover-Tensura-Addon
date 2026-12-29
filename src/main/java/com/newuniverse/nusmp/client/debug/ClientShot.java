@@ -880,12 +880,12 @@ public final class ClientShot {
             case 2060 -> { shot(mc, "entrance_08_down"); towerCmd(mc, p, "time set midnight"); entranceView(mc, p, -21, 6, 51, -157.5f, -12); stage = 2061; wait = 80; }
             case 2061 -> { shot(mc, "entrance_09_night"); stage = 99; wait = 20; }
             case 2800 -> {      // the contract window of 7.91.0 (commit token [shot-npcquest])
-                closeScreen(mc); mc.options.hideGui = false;
+                closeScreen(mc); mc.options.hideGui = false; mc.options.setCameraType(CameraType.FIRST_PERSON);
                 towerCmd(mc, p, "gamemode creative @s", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "kill @e[type=!minecraft:player]", "clear @s", "multiverse npcquest reset asta", "tp @s ~ ~ ~ 0 0");
                 stage = 2801; wait = 60;
             }
             case 2801 -> { contractWindow(mc, p); stage = 2802; wait = 40; }
-            case 2802 -> { shot(mc, "npcquest_01_locked"); closeScreen(mc); towerCmd(mc, p, "give @s anime_multiverse:demon_slayer_sword"); stage = 2803; wait = 30; }
+            case 2802 -> { say("screen at the shot: " + mc.screen); shot(mc, "npcquest_01_locked"); closeScreen(mc); towerCmd(mc, p, "give @s anime_multiverse:demon_slayer_sword"); stage = 2803; wait = 30; }
             case 2803 -> { contractWindow(mc, p); stage = 2804; wait = 40; }
             case 2804 -> { shot(mc, "npcquest_02_one_met"); closeScreen(mc); towerCmd(mc, p, "multiverse npcquest complete asta"); stage = 2805; wait = 30; }
             case 2805 -> { contractWindow(mc, p); stage = 2806; wait = 40; }
@@ -1806,7 +1806,7 @@ public final class ClientShot {
         if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
-                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder") && !mc.screen.getClass().getPackageName().endsWith(".client.cloak") && !mc.screen.getClass().getPackageName().endsWith(".client.ofa") && !(mc.screen instanceof com.newuniverse.nusmp.client.gacha.menu.GachaMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.soulforge.ForgeMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.nameless.hall.HallScreen)
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder") && !mc.screen.getClass().getPackageName().endsWith(".client.cloak") && !mc.screen.getClass().getPackageName().endsWith(".client.npcquest") && !mc.screen.getClass().getPackageName().endsWith(".client.ofa") && !(mc.screen instanceof com.newuniverse.nusmp.client.gacha.menu.GachaMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.soulforge.ForgeMenuScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.nameless.hall.HallScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.wizard.TowerChoiceScreen)
                 && !mc.screen.getClass().getPackageName().endsWith(".client.grimoire") && !LookShot.keeps(mc.screen) && !DragonBallShots.keepScreen) closeScreen(mc);
     }
