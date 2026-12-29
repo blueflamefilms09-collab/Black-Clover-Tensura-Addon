@@ -62,9 +62,9 @@ final class BoneCuts {
         float e = t; ground = MagicArt.SITE.ground(3, -1.5f, 0, 0xFF5C8A38);
         if (MagicArt.SITE.shot == 0 && e < 3) { where(2.0f, 0.07f, 0, WAY[0], 0.8f, 1.7f, 0); line(m, -1.1f + 1.8f * smooth((e - 0.4f) / 1.6f), -1.1f + 2.3f * ease((e + 0.6f) / 0.9f), 0.07f); }
         if (e < 0) return; float shut = smooth((e - 10.5f) / 3.5f);
-        { int k = MagicArt.SITE.shot % 3; float a = 0, c = 1, s = 0, d = Math.min(len, 1.6f + 1.9f * e), l = (k == 0 ? 1.55f : 1.25f) * p, open = ease((e + 0.6f) / 1.5f) * (1 - shut), way = k == 0 ? -0.95f : k == 1 ? -1.25f : -0.65f;
+        { int k = MagicArt.SITE.shot % 3; float a = 0, c = 1, s = 0, d = Math.min(len, 1.6f + 1.9f * e), l = (k == 0 ? 2.25f : 1.7f) * p, open = ease((e + 0.6f) / 1.5f) * (1 - shut), way = k == 0 ? -0.95f : k == 1 ? -1.25f : -0.65f;
             where(c * d, 0.02f, s * d, way, 0.5f, l, a); rend(m, 0.34f * l * open, -0.98f, 0.10f + 0.05f * sin(t * 1.3f + k), 0.7f * (1 - shut), 180 + 7 * k);
-            for (int j = 1; j < 3; j++) { float b = d - 1.7f * j; if (b < 3 || shut > 0.6f) continue; where(c * b, 0.02f, s * b, way + 0.12f * j, 0.4f, l * (1 - 0.2f * j), a); line(m, -0.95f, 0.95f, 0.05f / j); }
+            for (int j = 1; j < 5; j++) { float b = d - 1.7f * j; if (b < 3 || shut > 0.6f) continue; where(c * b, 0.02f, s * b, way + 0.12f * j, 0.4f, l * (1 - 0.13f * j), a); line(m, -0.95f, 0.95f, 0.10f / (1 + 0.5f * j)); }
             float g0 = 1.6f + Math.max(0, 1.9f * (e - 6)), side = 0.35f; if (d - g0 > 0.5f) furrow(m, c * g0 - s * side, s * g0 + c * side, c * d - s * side, s * d + c * side, 0.17f, 1 - shut, 190 + k);
             for (int i = 0, n = m.some(6, 3); i < n; i++) { float at = 2.5f + (len - 3) * (i + rnd(i, 195 + k)) / n, q = e - (at - 1.6f) / 1.9f; if (q <= 0) continue; clods(m, c * at - s * side, s * at + c * side, 0.35f, 0.8f, 0.09f, q, 1 - shut, 2, 196 + i); if (q < 7) dust(m, c * at - s * side, G + 0.2f + 0.04f * q, s * at + c * side, 0.16f + 0.05f * q, i, 0.6f * (1 - q / 7)); }
         }
