@@ -1211,3 +1211,6 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - **FIXED:** dying in the half second while a weapon was drawn out could lose it; now it stays in the book. A stored weapon whose mod is no longer installed was deleted on drawing; now it stays, and the next one comes out. Full mastery no longer brings a sword that lies in the book.
 - Stored swords live in the grimoire's own data: death and logout do not touch them. **Known gap, as before:** a player who gets another grimoire, or loses the magic, loses what was stored in the old one.
 - Setting `antiMagicStoresEverySword` (`blades-server.toml`, false = only the Demon-Slayer; swords already inside can always be drawn). Admin `/multiverse blades give <player> <sword>`, `check <player>`. Self-test `blades.asta` stores and draws each sword. Not seen in a game.
+
+## Proposal: techniques for Spirit of Zephyr, Spirit of Boreas and Magna's bat
+- Only a table with numbers, at the end of `docs/owner/grimoires/weapon_clicks.md`. Nothing built. Found on the way: their plain hits (8, 10, 7) never got a grade, while comparable weapons hit for 60 to 175.
