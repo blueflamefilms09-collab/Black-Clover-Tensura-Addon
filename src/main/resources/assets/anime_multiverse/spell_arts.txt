@@ -311,19 +311,6 @@ mist_ambush MIST_FX1=cast:22
 mist_cloak MIST_FX2=hide +front*1.6:44
 sea_of_fog MIST_FX2=zone
 ultimate_mist SOUL_VORTEX=hide MIST_MAGIC=hide +front~s*0.9 +frontburst~0*0.5:60 +frontburst~10*0.3:40 +frontburst~20*0.3:40
-@ shadow book_shadow
-shadow_needles THREAD_LINE=hide +cast@20>:14
-grasping_hands SHADOW_POOL=zone +burst:20
-shadow_slip SHADOW_UNITE=cast:16
-umbral_shroud SHADOW_UNITE=zone
-doppelganger SHADOW_POOL=cast:20
-shadow_eruption SHADOW_POOL=zone
-veil_of_night DARKFX_BURST=cast:26
-shadow_double MIRROR_PANE=burst
-shadow_realm SHADOW_POOL=zone
-endless_night DARKFX_ZONE=zone MAGIC_CIRCLE=hide +burst:20
-shadow_prison SHADOW_POOL=zone +burst:20
-ultimate_shadow SHADOW_POOL=hide SHADOW_UNITE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~-40:110
 @ poison_plant book_poison_plant
 attribute_cut POISON_PLANT_FX1=cast:38 POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide
 attribute_field !prop POISON_PLANT_FX1=cast:26 POISON_PLANT_FX2=zone POISON_PLANT_FX3=hide
@@ -561,3 +548,30 @@ quartile_flagellum STAR_WHIP=cast:22 STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=hide
 quintile_atrum_flagellum STAR_WHIP=cast:22 MAGIC_CIRCLE_EXPLOSION=hide
 never_never_land STAR_MAGIC=zone*3.1:100
 black_neverland STAR_DOME=zone*2
+@ shadow book_shadow
+shadow_needles THREAD_LINE=hide +cast@20>:14
+grasping_hands SHADOW_POOL=zone +burst:20
+shadow_slip SHADOW_UNITE=cast:16
+umbral_shroud SHADOW_UNITE=zone
+doppelganger SHADOW_POOL=cast:20
+shadow_eruption SHADOW_POOL=zone
+veil_of_night DARKFX_BURST=cast:26
+shadow_double MIRROR_PANE=burst
+shadow_realm SHADOW_POOL=zone
+endless_night DARKFX_ZONE=zone MAGIC_CIRCLE=hide +burst:20
+shadow_prison SHADOW_POOL=zone +burst:20
+ultimate_shadow SHADOW_POOL=hide SHADOW_UNITE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~-40:110
+shadow_step SHADOW_POOL=zone
+shadow_travel SHADOW_POOL=zone
+shadow_bind SHADOW_POOL=zone
+heavens_shadow_second_sight SHADOW_POOL=zone*3:60
+walpurgis_night MAGIC_CIRCLE=hide SHADOW_UNITE=hide +zone*8:100
+dark_hunting_ground SHADOW_POOL=zone DARKFX_ZONE=hide SHADOW_UNITE=hide
+atonement_monument SHADOW_POOL=zone DARKFX_BURST=hide SHADOW_UNITE=burst
+unite_canis SHADOW_UNITE=zone:118
+unite_equus SHADOW_UNITE=zone:118
+unite_felis SHADOW_UNITE=zone:118
+unite_gallus SHADOW_UNITE=zone:118
+unite_canis_felis SHADOW_UNITE=zone:118
+unite_canis_equus SHADOW_UNITE=zone:118
+unite_gallus_call SHADOW_UNITE=burst*2 SHADOW_POOL=zone
