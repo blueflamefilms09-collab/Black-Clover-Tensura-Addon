@@ -33,3 +33,55 @@ The numbers are in `SpaceFilm.scene`. Plain player figure; every movement is a t
 | 42-44 | CLAP straight in front | drops 0.22, bends in | deep |
 | 44-54 | hands stay together | stays low | deep |
 | 54-70 | sink | rises | together |
+
+## Fallen Angel Wingbeat (Finral) - the foe is gone at tick 1
+| tick | right arm | left arm | body and head | legs |
+|---|---|---|---|---|
+| 0-1.3 | open palm pushed straight out from the side | hangs back | turns in, leans 8 degrees | long step |
+| 1.3-4 | lifts a little: the wings go up | hangs | stays | stands |
+| 4-8 | sweeps down with the beat | hangs | stays | stands |
+| 8-26 | sinks | hangs | straight | together |
+
+## Door of Fate (Finral, with Vanessa's thread) - open 80 ticks, everybody goes home at 60
+| tick | both arms | body and head | legs |
+|---|---|---|---|
+| 0-4 | come up, palms together in front | straight | small step |
+| 4-12 | both palms on the closed slit | leans in | step |
+| 12-24 | pushed apart to both sides, as if opening two doors | leans back | wide |
+| 24-40 | held wide | upright | wide |
+| 40-54 | sink, the right one waves the friends in | leans to the door | one step |
+| 60 | gone | - | - |
+
+## Archangel's Annihilation (Langris) - strokes at 0, 6, 12, star at 14
+| tick | right arm | body and head | legs |
+|---|---|---|---|
+| 0-1.5 | flat wipe left to right | turns with it, chin up | apart |
+| 6-7.2 | flat wipe back, right to left | turns back | apart |
+| 7.2-11.6 | lifted over the head | leans back | apart |
+| 12-13 | cut from above, straight down | drops in 8 degrees | deep |
+| 13-24 | stays low | still | deep |
+| 24-38 | sinks | straight | together |
+The left arm hangs still in all of Langris' spells.
+
+## Spatial Auto-Guard (Langris) - 240 ticks, the film shows 100
+| tick | right arm | body and head | legs |
+|---|---|---|---|
+| 0-4 | small wave outward, low | chin up | stands |
+| 4-14 | drops | bored, head turned aside | stands |
+| 14-end | hangs; shots vanish and Langris does not look | slow sway | stands |
+
+## Archangel Shootdown (Langris) - hit when the shot arrives (1.6 blocks a tick)
+| tick | right arm | body and head | legs |
+|---|---|---|---|
+| 0 | bent up beside the head | turned right | apart |
+| 0-1.4 | flicked straight out, two fingers | turns in | step |
+| 1.4-9 | stays out | still | stands |
+| 9-18 | drops as the last piece shuts | straight | together |
+
+## Archangel Destruction (Langris) - five pieces, 1.8 blocks a tick
+| tick | right arm | body and head | legs |
+|---|---|---|---|
+| 0-3 | straight up over the head | leans back, looks up | apart |
+| 3-5 | thrown down and forward | drops in 7 degrees | deep step |
+| 5-14 | stays pointed at them | still | deep |
+| 14-28 | sinks | straight | together |

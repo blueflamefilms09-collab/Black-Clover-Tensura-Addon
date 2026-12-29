@@ -6,5 +6,6 @@ public final class SpaceStage {
     private static final float[] LIMB = new float[72], PAST = new float[48];
     public static float[] limbs() { return LIMB; }
     public static float[] past() { return PAST; }
+    public static void place(int sky, int ground) { HqSpatial.sky = sky; HqSpatial.ground = ground; }
     public static void first(boolean yes) { HqSpatial.first = yes; }
 }

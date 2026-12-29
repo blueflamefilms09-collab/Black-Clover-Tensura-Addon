@@ -1,4 +1,4 @@
-"""our own sheet for spatial magic, 512 x 512, pixel painted: the place seen through a gate in eight layers (each stands at its own distance), the walls of a hole, the two sides of a sheet of space"""
+"""our own sheet for spatial magic, 512 x 512, pixel painted: grass and plain white to be tinted by the drawing with the colours of the place, the walls of a hole, the dark outside of space"""
 import numpy as np
 from PIL import Image
 g = np.random.default_rng(11); S = 512
@@ -10,44 +10,8 @@ def noise(h, w, ky, kx):
     a = g.random((h // ky + 3, w // kx + 3)); y, x = np.mgrid[0:h, 0:w].astype(float); y /= ky; x /= kx; i, j = y.astype(int), x.astype(int); fy, fx = y - i, x - j
     return (a[i, j] * (1 - fy) + a[i + 1, j] * fy) * (1 - fx) + (a[i, j + 1] * (1 - fy) + a[i + 1, j + 1] * fy) * fx
 def grain(h, w, base, amp): return base + (np.floor(g.random((h, w)) * 4) / 3 - .5)[..., None] * amp
-# 0..96 evening sky: gold low, blue-green high, flat pixel clouds lit from below; its lower edge is the horizon
-h, w = 96, 512; y = np.linspace(0, 1, h)[:, None]; f = np.floor(y * 14 + (np.indices((h, w)).sum(0) % 2) * .5) / 14
-stops = [(0, 0x3E7FA8), (.45, 0x86BDBE), (.72, 0xF3D9A0), (.9, 0xFFC27A), (1.05, 0xFFA45C)]
-sky = np.stack([np.interp(f, [s[0] for s in stops], [hx(s[1])[c] for s in stops]) for c in range(3)], -1)
-cl = np.kron(noise(h // 3, w // 4, 3, 14), np.ones((3, 4))); cl = np.pad(cl, ((0, h - cl.shape[0]), (0, 0)), mode='edge'); lo = np.roll(cl, -3, 0); up = (y > .12) & (y < .74)
-sky[(cl > .66) & up] = hx(0xFFF1D2); sky[(cl > .66) & (lo <= .66) & up] = hx(0xF2A772)
-d = np.hypot(np.indices((h, w))[0] - 70, np.indices((h, w))[1] - 300); sky[d < 9] = hx(0xFFF8D8); put(0, h, 0, w, sky)
-# 96..144 mountains
-h = 48; top = 8 + 26 * noise(1, w, 1, 46)[0] + 8 * noise(1, w, 1, 11)[0]; top = np.repeat(np.round(top[::4] / 2) * 2, 4); yy = np.arange(h)[:, None]; m = yy >= top; r = grain(h, w, hx(0x7E9DA6), 9); r[(yy < top + 5 + 3 * (np.arange(w) // 4 % 3)) & m] = hx(0xF6E3C4); r[(np.arange(w) // 4 * 4 + yy) % 24 < 9] *= .90; put(96, 144, 0, w, r, m)
-# 144..208 forest, 6.4 px a block: rows of blocky crowns, warm on the left where the sun stands
-h = 64; r = grain(h, w, hx(0x2F5B45), 16); m = np.zeros((h, w), bool); m[44:] = True
-for k in range(90):
-    x = int(g.integers(0, 500)); t = int(g.integers(10, 30)); W = int(g.integers(5, 12)); c = hx(int(g.choice([0x2C5A44, 0x38694A, 0x467A4C, 0x234A3C])))
-    for s in range(3): a, b = max(0, x - W + s * 2), min(w, x + W - s * 2); u = t + (2 - s) * 6; r[u:50, a:b] = grain(max(0, 50 - u), b - a, c * (.86 + .1 * s), 14); r[u:u + 2, a:b] = c * 1.35; r[u:50, a:a + 2] = c * 1.25; m[u:50, a:b] = True
-r[44:] = grain(20, w, hx(0x5E9150), 14); put(144, 208, 0, w, r, m)
-# 208..336 a hut and a tree at 16 px a block, ground line at row 96 of 128
-h = 128; r = np.zeros((h, w, 3)); m = np.zeros((h, w), bool)
-def blk(y0, y1, x0, x1, c, amp=14): r[y0:y1, x0:x1] = grain(y1 - y0, x1 - x0, hx(c), amp); m[y0:y1, x0:x1] = True
-blk(96, 128, 0, 512, 0x6EA24E); r[96:99] = grain(3, w, hx(0x8FC25E), 12)
-X = 268                                                                       # the hut: plank walls, beams, a stepped roof, light in the window and through the door
-blk(48, 96, X, X + 80, 0xA9824F); r[48:96:8, X:X + 80] = hx(0x7C5C36)
-for b in (X, X + 72): blk(48, 96, b, b + 8, 0x5B3F26)
-blk(8, 48, X + 60, X + 68, 0x77706A)
-for s in range(6): blk(48 - 8 * s, 56 - 8 * s, X - 12 + 10 * s, X + 92 - 10 * s, 0x8A3E33 if s % 2 else 0x9A4A3A); r[48 - 8 * s, X - 12 + 10 * s:X + 92 - 10 * s] = hx(0xC9745A)
-blk(62, 96, X + 14, X + 32, 0x3A2817); blk(64, 96, X + 17, X + 32, 0xFFD27A, 20); blk(60, 78, X + 46, X + 64, 0x4A331E); blk(62, 76, X + 48, X + 62, 0xFFE3A0, 10); r[62:76, X + 54:X + 56] = hx(0x4A331E); r[68:70, X + 48:X + 62] = hx(0x4A331E)
-T = 214; hut, hm = r.copy(), m.copy(); blk(44, 96, T, T + 12, 0x6B4A2B)                                      # the tree
-for y0, y1, a, b, c in ((0, 16, -10, 26, 0x5FA84E), (12, 32, -26, 40, 0x4C9445), (28, 48, -34, 48, 0x3E8240)): blk(y0, y1, T + a, T + b, c, 26); r[y0, T + a:T + b] = hx(0x93D46A)
-for k in range(40): a, b = int(g.integers(-34, 46)), int(g.integers(26, 50)); r[b:b + 3, T + a:T + a + 3] = hx(0xFFC9D6 if k % 2 else 0x7CC25A); m[b:b + 3, T + a:T + a + 3] = True
-r[hm] = hut[hm]
-for F in list(range(0, 130, 16)) + list(range(366, 494, 16)): blk(80, 96, F + 5, F + 10, 0x7A5A38); blk(84, 87, F, F + 16, 0x8E6B44)     # fences run on to both sides
-for b in range(96, 128): a = (b - 96) // 3; r[b, X + 12 - a - 6:X + 34 + a - 6] = grain(1, 22 + 2 * a, hx(0xD8BC86), 18)[0]
-put(208, 336, 0, w, r, m)
-# 336..432 three bands of meadow with a path, tufts and flowers on their upper edge
-for k, (y0, c, p) in enumerate(((336, 0x639A48, 22), (368, 0x568C42, 40), (400, 0x477A3A, 0))):
-    h = 32; r = grain(h, w, hx(c), 20); t = 10 - np.round(9 * g.random(w // 3 + 1) ** (2.5 - .5 * k)).repeat(3)[:w]; m = np.arange(h)[:, None] >= t; r[(np.arange(h)[:, None] < t + 2) & m] = hx(c) * 1.4
-    if p: r[8:, 256 - p:256 + p] = grain(h - 8, 2 * p, hx(0xD0B27A), 18); m[:8, 256 - p:256 + p] = False; m[8:, 256 - p:256 + p] = True
-    for _ in range(26): a, b = int(g.integers(4, 500)), int(g.integers(1, 9)); q = hx(int(g.choice([0xFFF6DC, 0xFFC2D2, 0xFFE27A]))); r[b:b + 3 + k, a:a + 3 + k] = q; m[b:b + 3 + k, a:a + 3 + k] = True
-    put(y0, y0 + h, 0, w, r, m)
+# 0..128: grass as light and dark only, 16 px a block; beside it plain white
+r = np.kron(.80 + .20 * np.floor(g.random((128, 128)) * 5) / 4, np.ones((1, 1))); r *= np.where((np.indices((128, 128)) // 16).sum(0) % 2, 1, .955); put(0, 128, 0, 128, r[..., None] * 255 * np.ones(3)); put(0, 128, 128, 256, np.full((128, 128, 3), 255.))
 # 432..512: earth in clean layers, stone, outside of a sheet of space (blocks drawn in ink), its night side
 h = 80; r = grain(h, 128, hx(0x6E4E32), 26); r[:10] = grain(10, 128, hx(0x5C9440), 22); r[34:] = grain(46, 128, hx(0x55565C), 20); r[34:37] = hx(0x3A3B42); put(432, 512, 0, 128, r)
 yy, xx = np.mgrid[0:h, 0:128]; P = g.random((26, 2)) * [h, 128]; D = np.stack([np.hypot((yy - p[0]), (xx - p[1] + 64) % 128 - 64) for p in P]); o = np.argsort(D, 0); near = np.sort(D, 0); crease = near[1] - near[0] < 1.3; tone = g.random(26)[o[0]]; slope = (xx * .5 + yy) % 9 < 1

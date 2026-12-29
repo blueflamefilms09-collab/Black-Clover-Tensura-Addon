@@ -20,7 +20,7 @@ The fandom wiki, animenewsnetwork and fandomwire refuse reading; wiki facts belo
 | archangel_shootdown | Langris | yes, 大天使の撃墜 | SAME spell as archangel_crash, two translations: two pages for one spell |
 | archangel_destruction | Langris (against Zenon) | yes | fairly sure; look unknown |
 | blackout | Valtos | yes | sure |
-| myriad_black | Valtos, probably | yes | NOT sure: one summary names Beelzebub |
+| myriad_black | Valtos, probably | yes | counts as Valtos for now; one summary names Beelzebub |
 | domination | Zenon / Beelzebub, Lily | yes | two versions; which one the page means is open. Book's first page, open to all |
 | unopening_red_room | unknown | yes (listed as supplementary) | user NOT found |
 | crevice_men | unknown | yes (listed as offensive) | user NOT found |
@@ -35,6 +35,8 @@ The fandom wiki, animenewsnetwork and fandomwire refuse reading; wiki facts belo
 | ultimate_spatial | basic | no, original | - |
 
 The mod's own list (docs/magic/basic_grimoires.md) calls Unopening Red Room and Myriad Black "no anime spell of that name". The wiki's list of spatial spells does name them.
+
+Until the owner answers: Archangel's Crash and Archangel Shootdown keep two different looks; the three pages without a known user get the basic look.
 
 ## Sources
 Read: epicdope.com (Langris against Zenon), criticalhits.com.br (five spatial users), gameleap.com (Finral), bubbleblabber.com (two episode reviews), yualexius.com, en.wikipedia (episode lists), ibtimes (ch. 277, 308), sportskeeda (ch. 335, 363-365).
