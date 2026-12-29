@@ -21,10 +21,7 @@ public final class CharterMagic {
 
     /** The character's canon book (its cover and look), or null. */
     public static CanonBook canonOf(CharterTable.Boss b) {
-        if (b == null) return null;
-        CanonBook c = CanonBook.byId(b.id());
-        if (c == null) c = CanonBook.byId(b.entityPath());
-        return c;
+        return b == null ? null : CanonBook.ofCharacter(b.id(), b.entityPath(), b.name());
     }
 
     /** The magic the grimoire gives, or null when the character has none (the grimoire then keeps the old skill lending). */

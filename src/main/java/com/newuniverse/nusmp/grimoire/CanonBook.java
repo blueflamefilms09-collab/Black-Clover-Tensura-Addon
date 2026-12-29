@@ -79,4 +79,12 @@ public enum CanonBook {
         for (CanonBook b : values()) if (b.id().equalsIgnoreCase(id)) return b;
         return null;
     }
+
+    /** The book of a character known by other ids (the boss {@code rades_spirito}, this book {@code rades}): by one of the ids, else by the character's name, which both sides write the same. */
+    public static CanonBook ofCharacter(String id, String entityPath, String name) {
+        CanonBook c = byId(id);
+        if (c == null) c = byId(entityPath);
+        if (c == null) for (CanonBook b : values()) if (b.owner.equalsIgnoreCase(name)) return b;
+        return c;
+    }
 }

@@ -16,3 +16,4 @@
 No entities, no particles, no quads. Binding: one map read, one world-data save. Login: one pass over the player's inventory. Rouge: at most 8 rolls and 8 chat lines per victory, one tag read per second for a player with the Thread book. Network: the existing charter sync packet once when a claim changes.
 
 Self-tests: `canonlock.world`, `canonlock.rouge`.
+- **Fixed:** Rades (boss id `rades_spirito`, book id `rades`) dropped a basic Soul Corpse grimoire. A boss now finds his book by id, or by the character's name when the ids differ, so he drops his own one of one grimoire. A book already bound the old way stays basic; `/multiverse canon hand rades <player>` gives the real one.
