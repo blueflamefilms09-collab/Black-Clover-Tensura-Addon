@@ -1,0 +1,4 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+/** For the film only: tells the drawing where the hand is. */
+public class HqStage { public static void hand(float x, float y, float z) { HqBone.hand[0] = x; HqBone.hand[1] = y; HqBone.hand[2] = z; } }

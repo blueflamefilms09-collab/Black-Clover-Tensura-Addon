@@ -66,3 +66,9 @@ In game (CI server smoke, key prefix `magic.ultimate`): `magic.ultimate.rules` (
 ## Not verified
 
 Nothing was played: no cast in a real client, no check of how the grimoire UI shows the page or the key flow feels, no multiplayer run, no look at the effects inside the game (only the software-render previews of the real layers, which have no world, lighting or depth). The charge pose is now one animation set per kingdom (`docs/magic/ultimate_animations.md`); for a caster without a kingdom, or with `kingdomAnimations` off, it is still the Mana Zone's clip. The Light and Space ground pictures are the Zogratis layers (boss look).
+
+## Grand Seal of Ages crushes its target (2026-12-29, owner)
+Locks on the foe the caster faces (14 blocks; without one the spot in front), walks with it during the wind-up, closes on everything within 4 blocks of it at the release. Three crushes, 20 ticks apart, 8 / 14 / 32 raw
+through the balance law; each makes the caught foes smaller (80, 60, 40 percent; a boss half as much), sizes go back when the cast ends. After the last one a foe under 20 percent health dies, never a boss or a player.
+Setting `ultimate.sealingCrush` (server), false = the old control spell. Admin: `/multiverse ultimatetest <page id> [wind-up ticks]` casts any Ultimate without gate, mana or cooldown.
+Cost: one ray per 40 ticks while nobody is locked, one area query at the release, at most 24 foes three times, no packet more than before. Numbers: `SealCrushRules`, test `SealCrushRulesTest`, self-test `magic.ultimate.sealcrush`.

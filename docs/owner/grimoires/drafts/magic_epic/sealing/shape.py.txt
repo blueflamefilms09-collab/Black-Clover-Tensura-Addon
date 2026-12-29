@@ -1,9 +1,9 @@
 """shape.py model [yaw tip] ... : quick look at the models, straight from their text files -> ref/shapes.png"""
 import sys, numpy as np, math; from PIL import Image
-T = np.asarray(Image.open('tex/magic_kit_draft.png' if '-t' in sys.argv else 'out/magic_kit_draft.png').convert('RGB')); N = [a for a in sys.argv[1:] if a[0] != '-']; W = 640
+T = np.asarray(Image.open('tex/magic_kit_%s.png' % (sys.argv[-1][2:] or 'draft') if '-t' in sys.argv[-1] else 'out/magic_kit_draft.png').convert('RGB')); N = [a for a in sys.argv[1:] if a[0] != '-']; W = 640
 S = Image.new('RGB', (W*3, W*len(N)))
 for r, n in enumerate(N):
-    q = [list(map(float, l.split()[2:])) for l in open('out/%s.txt' % n) if l[0] == 'q']; Q = np.array(q).reshape(-1, 4, 5); c = (Q[:, :, :3].min((0,1))+Q[:, :, :3].max((0,1)))/2; k = W*.72/np.ptp(Q[:, :, :3].reshape(-1,3), 0).max()
+    q = [list(map(float, l.split()[2:])) for l in open('assets/anime_multiverse/paint_figures/%s.txt' % n) if l[0] == 'q']; Q = np.array(q).reshape(-1, 4, 5); c = (Q[:, :, :3].min((0,1))+Q[:, :, :3].max((0,1)))/2; k = W*.72/np.ptp(Q[:, :, :3].reshape(-1,3), 0).max()
     for v, (yaw, tip) in enumerate(((0, 0), (.7, .35), (2.6, .2))):
         im = np.full((W, W, 3), 200, np.uint8); z = np.full((W, W), -1e9)
         P = Q[:, :, :3]-c; a = P[..., 0]*math.cos(yaw)+P[..., 2]*math.sin(yaw); d = -P[..., 0]*math.sin(yaw)+P[..., 2]*math.cos(yaw); b = P[..., 1]*math.cos(tip)-d*math.sin(tip); d = P[..., 1]*math.sin(tip)+d*math.cos(tip)

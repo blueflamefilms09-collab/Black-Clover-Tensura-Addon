@@ -22,6 +22,7 @@ public final class UltimateBoot {
         NeoForge.EVENT_BUS.addListener(UltimateManager::onDimension);
         NeoForge.EVENT_BUS.addListener(UltimateManager::onLogout);
         NeoForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> UltimateManager.onServerStopping());
+        NeoForge.EVENT_BUS.addListener(UltimateTestCommand::register);
         UltimateSelfTests.register();
     }
 }

@@ -1,5 +1,5 @@
 # Body movements (plain player model; ticks from the cast)
-- inverse_release: 0-2 right fist closed before the chest; 2-5 arm up, hand turns outwards as if turning a big key back; 6 fingers open wide (the chains burst); 6-14 both arms sink outwards with the falling walls; 14-20 back.
-- seal_gate_closing: 0-2 both arms wide open, palms forward; 2-7 arms held apart, one step forward; 7 palms clapped together (the leaves slam); 9 and 10 right fist drawn left, then right (the beams); 13 fist turned (the lock); 13-18 back.
-- seal_stamp: 0-2 right hand back beside the ear, stamp in it; 2-3 thrown overhand; 3-6 palm stays pressed forward at the foe; at the hit a short push of the palm; back.
-- ultimate_sealing: 0-20 kneels, both palms on the ground; 20-105 stands, with every chain one arm pulls down, left and right in turn (every 10 ticks); 110-175 arms rise slowly to the sides and meet overhead; 175-208 both hands turn a key overhead; 210 both fists pulled down to the chest; 220 and 230 pulled down once more; 246-260 arms sink.
+- seal_stamp: 0-1 both arms forward, right hand high, left hand low, palms out: a picture frame round the foe; 1-9 held, a short push at 4; 9-15 back.
+- seal_gate_closing: 0-1 the same frame, wider; 1-3 both palms push forward; held to 11 (the cube shuts at 10.4: the hands come a little closer together); 11-17 back.
+- inverse_release: 0-1 both palms forward at chest height, fingers spread, a ball of light between them; 8 the hands spring apart by a hand's breadth (the cubes open); 15-21 back.
+- ultimate_sealing: 0-1 the frame, held through the whole wind-up; 210, 220, 230 with each blow the hands come closer together, until they almost touch; 236-242 back.

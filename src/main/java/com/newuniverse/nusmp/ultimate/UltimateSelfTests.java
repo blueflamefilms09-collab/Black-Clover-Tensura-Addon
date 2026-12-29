@@ -55,6 +55,7 @@ public final class UltimateSelfTests {
         SelfTests.register("magic.ultimate.rules", UltimateSelfTests::rules);
         SelfTests.register("magic.ultimate.cast", UltimateSelfTests::cast);
         SelfTests.register("magic.ultimate.anim", UltimateSelfTests::anim);
+        SelfTests.register("magic.ultimate.sealcrush", UltimateSelfTests::sealCrush);
         SelfTests.register("magic.ultimate.charbook", UltimateSelfTests::charBook);
     }
 
@@ -206,6 +207,59 @@ public final class UltimateSelfTests {
             }
         }
         return Result.ok(own + " own-attribute checks shown, " + other + " other-attribute checks hidden, over " + UltimateRegistry.all().size() + " Ultimates and " + CharacterSets.registry().all().size() + " character grimoires; plain and file-less grimoires show all");
+    }
+
+    /** The crushing Grand Seal of Ages: it locks on the foe in front, hurts and shrinks what is near that foe (not near the caster), ends a nearly dead one, spares a boss, and gives every size back. */
+    private static Result sealCrush(MinecraftServer server) {
+        if (!UltimateConfig.sealingCrush()) return Result.fail("ultimate.sealingCrush does not default to true");
+        ServerLevel level = server.overworld();
+        UltimateManager.clearAll();
+        UltimateDef def = UltimateRegistry.byId(SealCrushRules.PAGE);
+        GrimoireBook sealing = book(def.bookPath());
+        FakePlayer p = SelfTests.standIn(level, "ultimate_seal", 8.5, 120, 136.5);
+        p.setYRot(-90f);        // looks along +x
+        p.setYHeadRot(-90f);
+        p.setXRot(0f);
+        double x = p.getX(), y = p.getY(), z = p.getZ();
+        // the foe in front, one beside it, one nearly dead beside it, a boss-sized one beside it, one next to the caster
+        double[][] at = {{x + 10, 0, 100}, {x + 10, 2, 100}, {x + 10, -2, 100}, {x + 12, 0, 2000}, {x, 3, 100}};
+        List<Pig> pigs = new ArrayList<>();
+        try {
+            for (double[] a : at) {
+                Pig g = EntityType.PIG.create(level);
+                if (g == null) return Result.fail("could not create a test pig");
+                g.getAttribute(Attributes.MAX_HEALTH).setBaseValue(a[2]);
+                g.setHealth((float) a[2]);
+                g.setNoAi(true);
+                g.setNoGravity(true);
+                g.moveTo(a[0], y + 0.8, z + a[1]);
+                level.addFreshEntity(g);
+                pigs.add(g);
+            }
+            pigs.get(2).setHealth(5f);
+            pigs.get(3).setHealth(300f);
+            if (!UltimateManager.startForTest(p, def, sealing, sealing.createDefaultInstance(), 100)) return Result.fail("the test cast did not start");
+            var s = UltimateManager.session(p);
+            if (s.crush == null || s.crush.target != pigs.get(0)) return Result.fail("the seal did not lock on the foe in front: " + (s.crush == null ? "no crush" : s.crush.target));
+            UltimateManager.forceRelease(p);
+            List<net.minecraft.world.entity.LivingEntity> held = s.crush.held(p, s.radius);
+            if (held.size() != 4 || held.contains(pigs.get(4))) return Result.fail("the cube caught " + held.size() + " foes, not the 4 near the target");
+            s.crush.press(p, pigs.get(1), 0);
+            double small = pigs.get(1).getAttributeValue(Attributes.SCALE);
+            if (Math.abs(small - 0.8) > 1e-6) return Result.fail("after the first crush the size is " + small);
+            UltimateManager.forcePulses(p);
+            if (pigs.get(0).getHealth() >= 100f || pigs.get(1).getHealth() >= 100f) return Result.fail("a caught foe was not hurt");
+            if (pigs.get(2).isAlive()) return Result.fail("a foe under 20 percent health survived the last crush");
+            if (!pigs.get(3).isAlive()) return Result.fail("the finish killed a boss");
+            if (pigs.get(4).getHealth() < 100f) return Result.fail("a foe beside the caster was hurt: the seal must close round the target");
+            for (Pig g : pigs) if (g.isAlive() && Math.abs(g.getAttributeValue(Attributes.SCALE) - 1.0) > 1e-6) return Result.fail("a foe kept the size " + g.getAttributeValue(Attributes.SCALE));
+            return Result.ok("locks on the foe in front, 4 caught, shrunk and hurt, the nearly dead one ended, the boss spared, the one beside the caster untouched, every size given back");
+        } finally {
+            for (Pig g : pigs) g.discard();
+            UltimateManager.clearAll();
+            UltimatePlayer.setCooldownUntil(p, 0);
+            UltimatePlayer.setLockUntil(p, 0);
+        }
     }
 
     private static Result cast(MinecraftServer server) {

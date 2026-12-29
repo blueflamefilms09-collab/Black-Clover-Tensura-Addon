@@ -226,7 +226,7 @@ public final class CurseArts {
         return true;
     }
 
-    // ------------------------------------------------------------------ Sekke Poison Lizard: a bronze lizard that hunts one foe
+    // ------------------------------------------------------------------ Cursed Lizard (page id sekke_poison_lizard kept for saves; Sekke's own lizard is in the Bronze book)
     static boolean lizard(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         LivingEntity t = GrimoireBook.target(p, 22);
         if (t == null) { GrimoireBook.fail(p, "No one for the lizard to hunt."); return false; }
