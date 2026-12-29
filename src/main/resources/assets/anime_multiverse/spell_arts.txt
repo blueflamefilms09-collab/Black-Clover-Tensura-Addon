@@ -510,3 +510,19 @@ thousand_threads THREAD_LINE=hide +slope@20>:64
 thread_cage THREAD_COCOON=hide +slope@24:94
 crimson_loom THREAD_WEB=hide +slope@24:100
 ultimate_thread THREAD_WEB=hide THREAD_COCOON=hide ROUGE_CAT=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:216
+@ magma book_magma
+magma_bullet +cast@28>:26 !shot
+magma_pool MAGMA_FX2=zone
+eruption MAGMA_FX3=hide +run@10:36
+lava_lance +cast@40>:28 !shot
+volcanic_bomb MAGMA_FX1=hide MAGMA_FX3=hide +cast@28>:40
+ember_splash MAGMA_FX1=cast:26
+lava_whip MAGMA_FX1=cast:28
+molten_stride MAGMA_FX1=cast:26
+magma_geyser MAGMA_FX3=zone*3:42
+slag_shower MAGMA_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@24>*0.6:28
+molten_fist MAGMA_FX1=cast:26
+lava_flow MAGMA_FX3=hide +run@14:46
+pyroclastic_surge MAGMA_FX1=hide +run@9:32
+supervolcano MAGMA_FX3=zone*3:46
+ultimate_magma EARTHFAM_ZONE=hide FIRE_PILLAR=hide FLAME_EXPLOSION=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:60
