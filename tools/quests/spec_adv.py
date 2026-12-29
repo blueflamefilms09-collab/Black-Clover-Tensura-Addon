@@ -481,10 +481,14 @@ add(du + "mega_three_spirits", du + "mega_clue", "Two of Them Lied", "\"One of u
 # 7.69.0: the goals of locked rooms and the rule of every ten floors (labyrinth.mega.lockdown, labyrinth.mega.twist)
 add(du + "mega_twist", du + "mega", "House Rules", "\"Read the sign first. The last party did not.\" - an old dungeon explorer. Come into ten floors of the Mega-Dungeon that have their own rule.",
     "minecraft:warped_sign", ev("mega.twist"), xp=20)
-add(du + "mega_new_faces", du + "mega", "New Faces Downstairs", "\"The goblins got shields. The wolves got masks. I got a new route.\" - an old dungeon explorer. Defeat one of the monsters that moved into floors 1 to 20.",
+add(du + "mega_new_faces", du + "mega", "New Faces Downstairs", "\"The goblins got shields. The wolves got masks. I got a new route.\" - an old dungeon explorer. Defeat one of the monsters that moved into floors 1 to 50.",
     "minecraft:bone", ev("mega.new_monster"), xp=20)
 add(du + "mega_hollow_knight", du + "mega_new_faces", "Nobody Home", "\"I knocked on the helmet. Something in there knocked back.\" - a dungeon explorer. Defeat a Hollow Knight.",
     "minecraft:iron_helmet", ev("mega.new_monster", arg="hollow_knight"), xp=30)
+add(du + "mega_oathless_knight", du + "mega_new_faces", "An Oath Outlived", "\"He is still guarding something. I did not stay to ask what.\" - a dungeon explorer. Defeat an Oathless Knight.",
+    "minecraft:netherite_sword", ev("mega.new_monster", arg="oathless_knight"), xp=30)
+add(du + "mega_runestone_golem", du + "mega_new_faces", "The Wall Stood Up", "\"I rested my back on it. It had opinions.\" - a dungeon explorer. Defeat a Runestone Golem.",
+    "minecraft:mossy_stone_bricks", ev("mega.new_monster", arg="runestone_golem"), xp=30)
 add(du + "mega_goal_hold", du + "mega", "Stand Your Ground", "\"Everyone runs from the light. Try standing in it.\" - an old dungeon explorer. Open a locked room by holding its circle.",
     "minecraft:glowstone", ev("mega.room_goal", arg="hold"), xp=30)
 add(du + "mega_goal_crystals", du + "mega", "Bad for Business", "\"The crystals pay for the lock. So break the bank.\" - an old dungeon explorer. Open a locked room by breaking its crystals.",
@@ -1027,3 +1031,8 @@ import spec_blackcat  # noqa: E402  Black Cat lane: the Reincarnated as a Sword 
 spec_blackcat.build(S)
 
 adv_layout.apply(S)
+
+# 7.91.0: one contract per story character (npcquest.NpcContracts); the files are written by contracts.py
+import contracts as _contracts
+for _cid, _title, _quote, _task in _contracts.table():
+    add("arc/contract_" + _cid, "arc/met_" + _cid, _title, "\"%s\"" % _quote, "minecraft:writable_book", ev("npcquest.done", 1, _cid), frame="goal", xp=30)

@@ -23,7 +23,7 @@ public final class FoundryConfig {
         b.push("foundry");
         ENABLED = b.comment("The Dungeon Master may spawn foundry mobs. false = only the old encounter tables spawn (the foundry mobs that exist keep working, and /multiverse mega foundry spawn still makes them).")
                 .define("enabled", true);
-        NEW_MONSTERS = b.comment("7.72.0: on floors 1 to 20 the six monsters with bodies and moves of their own (Goblin Raider, Grave Guard, Swallower Slime, Bonemask Wolf, Stair Cutpurse, Hollow Knight) come in place of six of the older look-alikes. false = the older ones come as before.")
+        NEW_MONSTERS = b.comment("7.72.0: on floors 1 to 20 the six monsters with bodies and moves of their own (Goblin Raider, Grave Guard, Swallower Slime, Bonemask Wolf, Stair Cutpurse, Hollow Knight) come in place of six of the older look-alikes. 7.91.0: and on floors 21 to 50 six more (Warcamp Orc, Marsh Lizardman, Oathless Knight, Censer Cultist, Runestone Golem, Lantern Bat). false = the older ones come as before.")
                 .define("newMonsters", true);
         WEIGHT = b.comment("Percent of the Dungeon Master's spawned monsters that are replaced by a foundry mob of the floor's tier and road (0 = none, 100 = all). The rest come from the existing tables.")
                 .defineInRange("weight", 60, 0, 100);

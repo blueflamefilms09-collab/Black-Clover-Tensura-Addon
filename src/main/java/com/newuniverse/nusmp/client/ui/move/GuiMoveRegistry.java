@@ -156,6 +156,7 @@ public final class GuiMoveRegistry {
         // ---------------- custom GUI classes that stay where they are, with the reason
         fixed("client/mega/system/SystemClient.java", "the dungeon's pop-up lines: short lines at the top left, drawn under Tensura's bars");
         fixed("client/mega/system/SystemOverlay.java", "the dungeon's pop-up lines: short lines at the top left, drawn under Tensura's bars");
+        fixed("client/npcquest/NpcContractScreen.java", "the contract window: one notice in the middle of the screen, scaled to fit, closed with Esc");
         fixed("gui_scale:system_hud", "the dungeon's pop-up lines: short lines at the top left, drawn under Tensura's bars");
         fixed("client/saiyan/SaiyanStatusScreen.java", "the Saiyan status menu: a centred window opened by the Saiyan Prodigy, not a HUD");
         fixed("client/ui/move/GuiMove.java", "the framework itself: it moves the others");

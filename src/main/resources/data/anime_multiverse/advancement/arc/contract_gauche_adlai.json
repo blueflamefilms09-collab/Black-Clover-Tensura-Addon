@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:arc/met_gauche_adlai",
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.arc.contract_gauche_adlai.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.arc.contract_gauche_adlai.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "npcquest.done",
+        "arg": "gauche_adlai"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

@@ -158,6 +158,8 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-entrance]"* ]]; then export CLIENTSHOT_SCENE=entrance; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-themes]"* ]]; then export CLIENTSHOT_SCENE=themes; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-monsters]"* ]]; then export CLIENTSHOT_SCENE=monsters; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-monsters2]"* ]]; then export CLIENTSHOT_SCENE=monsters2; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-npcquest]"* ]]; then export CLIENTSHOT_SCENE=npcquest; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-stands]"* ]]; then export CLIENTSHOT_SCENE=stands; LIMIT=30m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-flow]"* ]]; then export CLIENTSHOT_SCENE=flow; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-trio]"* ]]; then export CLIENTSHOT_SCENE=trio; LIMIT=30m; fi

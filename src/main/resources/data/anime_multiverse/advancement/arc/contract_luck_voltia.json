@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:arc/met_luck_voltia",
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.arc.contract_luck_voltia.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.arc.contract_luck_voltia.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "npcquest.done",
+        "arg": "luck_voltia"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

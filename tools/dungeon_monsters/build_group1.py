@@ -135,7 +135,7 @@ def fill(m):
                 now = {(int(i), int(j)) for i, j in row}
                 for k in [k for k in spans if k not in now]: boxes.append((*k, spans.pop(k), r))
                 for k in now: spans.setdefault(k, r)
-            x, y, fw, fh = box_uv(*c["uv"], c["size"])["front" if ax == 0 else "left"]; f = a[y:y + fh, x:x + fw]; e = [tuple(int(z) for z in v) for r in range(fh) for v in f[r][p[r]][[0, -1]] if p[r].any()]
+            x, y, fw, fh = box_uv(*c["uv"], c["size"])["front" if ax == 0 else "left"]; f = a[y:y + fh, x:x + fw]; e = [tuple(int(z) for z in v) for r in range(fh) if p[r].any() for v in f[r][p[r]][[0, -1]]]
             col = max(set(e), key=lambda v: (e.count(v), v)); L = max(j - i for i, j, _, _ in boxes); H = max(t - r for _, _, r, t in boxes); need = (H + (1 if ax == 0 else L), 2 * (L + 1))
             free = next((u, v) for v in range(m.tex - need[0]) for u in range(m.tex - need[1]) if not a[v:v + need[0], u:u + need[1], 3].any() and not any(u < z[0] + z[2] and z[0] < u + need[1] and v < z[1] + z[3] and z[1] < v + need[0] for g in m.bones.values() for k in g["cubes"] for z in [(*k["uv"], 2 * (k["size"][0] + k["size"][2]), k["size"][1] + k["size"][2])]))
             m.img.paste(col, (*free, free[0] + need[1], free[1] + need[0]))

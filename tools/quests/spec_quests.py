@@ -9,6 +9,7 @@ import spec_q_journey
 import spec_q_arcs
 import spec_q_bosses
 import spec_q_blackcat
+import spec_q_contracts
 import backgrounds
 from spec_q_blackcat import RANK
 
@@ -26,6 +27,7 @@ def build_registry():
     spec_q_arcs.build(reg)
     spec_q_bosses.build(reg)
     spec_q_blackcat.build(reg)       # last, so the order of the chapters before it stays
+    spec_q_contracts.build(reg)
     for c in reg.chapters:           # the painted picture behind each chapter (backgrounds.py); the Black Cat has her own
         if not c.images:
             c.image("anime_multiverse:textures/gui/quests/%s.png" % c.key, *backgrounds.cells(c))

@@ -1,0 +1,961 @@
+{
+	id: "00D50ABC9EEF3A60"
+	group: "5D0FDBAA39C60882"
+	order_index: 23
+	filename: "contracts"
+	icon: {
+		id: "minecraft:writable_book"
+	}
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "2EF7C8BE19648482"
+			x: 0.0d
+			y: 0.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "66A2A496E432790E"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_asta"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "264F85C5F991B8D9"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "20BA8A6F4AB78633"
+			x: 1.5d
+			y: 0.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "2EB852BE6A6C4EEB"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_noelle_silva"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "62FCEDA6A7A9D263"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "5A28A818766D66A0"
+			x: 3.0d
+			y: 0.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "0B18FC5CB376FA13"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_yami_sukehiro"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "606E0AC2E6E3ADB2"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "68048CDBADF65F72"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "1318D646EBB64421"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_finral_roulacase"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "426B9A3657D394CE"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "3E583C505400549C"
+			x: 6.0d
+			y: 0.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "1E70D4ACEC6BD37B"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_magna_swing"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "5E2B4CF5A4956992"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "32EDEDFC99E19FDA"
+			x: 7.5d
+			y: 0.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "616D0994C780951D"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_luck_voltia"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "60D6D3461E2725E4"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "6CBB452F5917843D"
+			x: 0.0d
+			y: 1.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "33AB05205098E3C3"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_charmy_pappitson"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "0699F0E18B2F6BF3"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "64104EE2FE80AF58"
+			x: 1.5d
+			y: 1.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "2B61CBB9B05C0D5C"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_vanessa_enoteca"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "64E94548BC2674A9"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "0CF66FA5E8436C71"
+			x: 3.0d
+			y: 1.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "6F708FB4152A4A79"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_gordon_agrippa"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "73678AD4E6363F9D"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "469B4C586EFEF881"
+			x: 4.5d
+			y: 1.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "39A0D22FFB21F925"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_zora_ideale"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "0E8756A512C051C2"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "5F68AA5795631AAA"
+			x: 6.0d
+			y: 1.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "04B657530006BA54"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_gauche_adlai"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "0A2820AB338A5F90"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "05999516C551EEB6"
+			x: 7.5d
+			y: 1.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "7B387E37C290668E"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_grey"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "1D97EFB54DD0C9F2"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "502F0BB25BA6FF63"
+			x: 0.0d
+			y: 3.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "02212DC4F6A71422"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_secre_swallowtail"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "5D9B489F6838F23E"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "10E29DE4CC73598D"
+			x: 1.5d
+			y: 3.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "60FFB3220A4CB03A"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_nacht_faust"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "044C2EB75CD5517B"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "79502DFE256F2654"
+			x: 3.0d
+			y: 3.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "15E6E9AB09C18AF3"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_julius_novachrono"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "3CD28D9A2B1E477E"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "07967553F7E36526"
+			x: 4.5d
+			y: 3.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "38C9CDB36823E450"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_marx_francois"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "5EEFE25AA52C77A3"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "19EF5B31283A19D0"
+			x: 6.0d
+			y: 3.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "68485CF12A3EA9FF"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_yuno"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "47D1DD6BFDEAFBA9"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "58A3FE5FCFD5A91F"
+			x: 7.5d
+			y: 3.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "4D4E99A4F8D04842"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_mimosa_vermillion"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "4FF171DA455F9BE3"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "65667CF24FD8E220"
+			x: 0.0d
+			y: 4.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "75F94CF08B62B90D"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_klaus_lunettes"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "6778C94B03C0BC53"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "02E631C450ABD411"
+			x: 1.5d
+			y: 4.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "605E9E5DF24EE746"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_william_vangeance"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "6F22EC2939564F3B"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "7E87049F0DDB3A89"
+			x: 3.0d
+			y: 4.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "76A1204F4388BBFB"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_fuegoleon_vermillion"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "0E918441160501B2"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "10B732EA689B6A73"
+			x: 4.5d
+			y: 4.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "4E38C6D738693DE3"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_leopold_vermillion"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "789B17AC043C3B9D"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "5F4DC0FECC04FACA"
+			x: 6.0d
+			y: 4.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "0D07DE6BF7D97D44"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_mereoleona_vermillion"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "507D8EEDFC919F46"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "7816A17C6E63A78B"
+			x: 7.5d
+			y: 4.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "2151D77C929FB53B"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_nozel_silva"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "121B0D09DDF51DB5"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "0F748F6960E0079D"
+			x: 0.0d
+			y: 6.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "010ADF445AC25A4B"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_solid_silva"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "02856BDA19FF8F91"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "72F9A2256259A188"
+			x: 1.5d
+			y: 6.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "2B96AE62DAF12312"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_charlotte_roselei"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "4FB4FA8CF2B29C73"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "2E306ACDA0DCE25F"
+			x: 3.0d
+			y: 6.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "15BAA6CBDFE08424"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_jack_the_ripper"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "35345DF51A7DC017"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "3A1259DFB9AD9713"
+			x: 4.5d
+			y: 6.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "2C84D1CDACC65EF8"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_dorothy_unsworth"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "1E67BBF3670D9275"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "0C1260D899FD0516"
+			x: 6.0d
+			y: 6.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "25FA1EAD49448C92"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_kahono"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "2E979FC38EED1A3A"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "23DDA91610D10B45"
+			x: 7.5d
+			y: 6.0d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "3E5413A5BDA3CF77"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_kiato"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "22B2B221FCB12224"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "010B051803A5319D"
+			x: 0.0d
+			y: 7.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "7F54C26A6F7B5008"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_hestia"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "09B1FE1E5817908E"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "57835B2F24FE1956"
+			x: 1.5d
+			y: 7.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "7975DB42BEC6A6D9"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_bell_cranel"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "566A02BFF644D181"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "7F4F68E03305017F"
+			x: 3.0d
+			y: 7.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "5E645220B263E47B"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_ais_wallenstein"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "163A350881104DBD"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "6CCB885F1EDCA145"
+			x: 4.5d
+			y: 7.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "66E4A416ACF6442E"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_eina_tulle"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "1BC76A35344FF933"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "03F80DE8FCE0482A"
+			x: 6.0d
+			y: 7.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "18C1FD0F35DAEF87"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_liliruca_arde"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "66285B177A482354"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+		{
+			id: "65144F1C5E8C50AB"
+			x: 7.5d
+			y: 7.5d
+			shape: "square"
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "63FB89BD1266BCCD"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/contract_welf_crozzo"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "65F808221BAF38EE"
+					type: "xp"
+					xp: 15
+					auto: "enabled"
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+	images: [
+		{
+			x: 3.75d
+			y: 3.75d
+			width: 13.299999999999999d
+			height: 13.299999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/contracts.png"
+			order: -1
+			position_locked: true
+		}
+	]
+}
