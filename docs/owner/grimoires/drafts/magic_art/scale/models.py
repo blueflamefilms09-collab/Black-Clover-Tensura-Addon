@@ -90,4 +90,38 @@ cube(s, 0, -3, 2.2, 3, 34, 1.6, 'gold', 'plate'); cube(s, 0, 13, 2.6, 28, 2.6, 1
 for a in (-1, 1): cube(s, a * 13, 8.5, 2.8, .9, 7, .9, 'gold'); cube(s, a * 13, 4, 3, 9, 3, 2, 'gold', 'plate')
 cube(s, 0, 13, 3.4, 6, 6, 1.6, 'ink', rot=(0, 0, 45)); cube(s, 0, 13, 4.4, 3, 3, 1, 'light', rot=(0, 0, 45))
 
+# ---------------------------------------------------------------- the balance: a post (foot at 0, pivot at 56), a beam (middle at 0, ends at x +-30), a pan hanging from 0
+model('scale_post'); s = bone('post', -1, 0, 0, 0)
+box(s, 0, 0, 0, 22, 4, 22, 'wood', art='plate'); box(s, 0, 4, 0, 16, 3, 16, 'gold', art='plate'); box(s, 0, 7, 0, 7, 40, 7, 'gold', art='plate'); box(s, 0, 47, 0, 10, 3, 10, 'gold'); box(s, 0, 50, 0, 4, 8, 4, 'gold', art='plate')
+cube(s, 0, 62, 0, 9, 9, 3, 'gold', 'plate', rot=(0, 0, 45), at=(0, 62, 0)); cube(s, 0, 62, 0, 3.4, 3.4, 4, 'light', rot=(0, 0, 45), at=(0, 62, 0))
+model('scale_beam'); s = bone('beam', -1, 0, 0, 0)
+cube(s, 0, 0, 0, 58, 3.6, 3.6, 'gold', 'plate'); cube(s, 0, 0, 0, 30, 5, 4.4, 'gold', 'plate'); cube(s, 0, 0, 0, 9, 9, 6, 'gold', 'plate', rot=(0, 0, 45))
+cube(s, 0, 0, 3.4, 4, 4, 1, 'light', rot=(0, 0, 45))
+for a in (-1, 1): cube(s, a * 30, 0, 0, 5, 7, 5, 'gold', 'plate'); cube(s, a * 30, 5.5, 0, 2.2, 4, 2.2, 'gold')
+model('scale_pan'); s = bone('pan', -1, 0, 0, 0)
+cube(s, 0, -1, 0, 4, 3, 4, 'gold', 'plate')
+for a, b in ((-1, 0), (1, 0), (0, 1), (0, -1)):
+    cube(s, a * 6.2, -15.5, b * 6.2, 1.3, 30, 1.3, 'gold', rot=(-22.5 * b, 0, 22.5 * a), at=(a * 6.2, -15.5, b * 6.2))
+    for k in range(3): cube(s, a * (2.6 + k * 3.8), -6.4 - k * 9.1, b * (2.6 + k * 3.8), 2.4, 2.4, 2.4, 'gold')
+cube(s, 0, -31.5, 0, 26, 2.4, 26, 'gold', 'plate'); cube(s, 0, -34, 0, 18, 2.6, 18, 'gold', 'plate'); cube(s, 0, -36.4, 0, 8, 2.2, 8, 'wood', 'plate')
+for a in (-1, 1): cube(s, a * 13, -29.6, 0, 2, 2.4, 28, 'gold', 'plate'); cube(s, 0, -29.6, a * 13, 28, 2.4, 2, 'gold', 'plate')
+
 finish(sys.argv[1], 'magic_kit_draft', 512)
+
+# swatches for the parts drawn in Java, bottom 64 rows
+from PIL import Image
+im = np.array(Image.open(sys.argv[1] + '/magic_kit_draft.png').convert('RGBA')); assert not im[448:].any()
+g = np.random.default_rng(3)
+y, x = np.mgrid[0:32, 0:32].astype(float)
+def put(u, pal, v):
+    p = ramp(pal); o = np.zeros((32, 32, 4), np.uint8); o[..., :3] = p[np.clip((v * len(p)).astype(int), 0, len(p) - 1)]; o[..., 3] = 255; im[448:480, u:u + 32] = o
+edge = (x < 2) | (y < 2) | (x > 29) | (y > 29)
+base = .55 + (g.random((32, 32)) - .5) * .2 + .25 * (((x + y) % 16) < 3) - .3 * edge
+put(0, '5A3406 8A5A0E B8841C E0B030 F8D860 FFF4B0', base)                                    # gold plate
+put(32, '2A1804 4A2C08 6E460E 96661A BC8A28', base)                                          # dark gold
+put(64, '8A8CA0 B4B6C8 D6D8E4 ECEEF6 FFFFFF', .7 - .5 * (np.abs(((x * 2 + y + (g.random((32, 32)) * 3)) % 23) - 3) < 1.2) + (g.random((32, 32)) - .5) * .15)   # marble
+put(96, 'F8E8A0 FFF4C0 FFFBE0 FFFFFF', g.random((32, 32)))                                   # pale light
+put(128, '1C0830 341060 521C90 7430C0 A060E8 D0A8FF', base)                                  # foreign magic (violet)
+put(160, '0E3A38 1C6660 2E968A 52C4B4 90EEDC', base)                                         # teal seal
+put(192, 'FFFFFF', x * 0)
+Image.fromarray(im).save(sys.argv[1] + '/magic_kit_draft.png', optimize=True)
