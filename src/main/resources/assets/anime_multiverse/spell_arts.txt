@@ -1081,7 +1081,7 @@ gem_armour CORUNDUM_FX3=zone:30
 corundum_bastion CORUNDUM_FX2=zone CORUNDUM_FX3=burst*4
 ideal_closer CORUNDUM_FX3=burst CORUNDUM_FX2=front
 star_corundum CORUNDUM_FX2=zone CORUNDUM_FX3=hide
-ideal_closer_fist CORUNDUM_FX3=burst CORUNDUM_FX2=zone CORUNDUM_FX1=cast +burst@22:40
+ideal_closer_fist !prop CORUNDUM_FX3=burst CORUNDUM_FX2=zone CORUNDUM_FX1=cast +burst@22:40
 ruby_flare CORUNDUM_FX3=zone*3
 sapphire_salve ELF_CIRCLE=zone*3:40
 gem_plate_armour CORUNDUM_FX3=burst
