@@ -18,11 +18,9 @@ public final class DjinnLook {
 
     private static final java.util.Set<Djinn> ACTING = java.util.EnumSet.of(Djinn.BAAL, Djinn.VINEA, Djinn.AMON, Djinn.FOCALOR, Djinn.ZAGAN, Djinn.ZEPAR);
 
-    /** The custom Djinns that are called up with a move of their own (client DjinnMove, assets djinn/summon_moves.txt): the shared flare, ring and forging would hide it. As a Dark Djinn so are the 13 of Magi without an act. */
-    public static boolean movesItself(Djinn d, boolean dark) { return d != null && (dark ? !ACTING.contains(d) : MOVING.contains(d)); }
-
-    private static final java.util.Set<Djinn> MOVING = java.util.EnumSet.of(Djinn.MARCHOSIAS, Djinn.SITRI, Djinn.BIFRON, Djinn.BAEL, Djinn.SHAX, Djinn.BUER, Djinn.ANDREALPHUS, Djinn.KIMARIS, Djinn.AMDUSIAS,
-            Djinn.DECARABIA, Djinn.SEERE, Djinn.ANDROMALIUS, Djinn.HAAGENTI, Djinn.FURCAS, Djinn.BALAM, Djinn.CAMIO, Djinn.MURMUR);
+    /** The Djinns that are called up with a move of their own (client DjinnMove, assets djinn/summon_moves.txt): the shared flare, ring and forging would hide it. All but the six acting ones of Magi;
+     * those six get one only as a Dark Djinn's armour is put on, which their act does (client DjinnAct.equip). */
+    public static boolean movesItself(Djinn d, boolean dark) { return d != null && !ACTING.contains(d); }
 
     /** The Half and the Full Equip of this Djinn show what it is by themselves. */
     public static boolean ownEntrance(Djinn d, boolean dark) { return actsItself(d, false) || movesItself(d, dark); }

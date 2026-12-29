@@ -33,7 +33,7 @@ import java.util.Map;
 /**
  * Why: each of the 17 custom Djinns is called up with a move of its own (the owner's rule: where the hands go, whether they crouch), not with one shared fly-in, and so is every Dark Djinn. All stand in one table,
  * {@code assets/anime_multiverse/djinn/summon_moves.txt}, which {@code tools/blender/djinn/summon_film.py} films offline; its maths is this class's, line by line. Six Djinns of Magi have an act instead
- * ({@link DjinnAct}), dark too; the light armour of the other 13, a boss and the older looks keep {@link DjinnArmorLayer}'s shared assembling, and so does taking the armour off.
+ * ({@link DjinnAct}), dark too; a boss and the older looks keep {@link DjinnArmorLayer}'s shared assembling, and so does taking the armour off.
  *
  * <p>Numbers are ticks, degrees and model pixels (y down, -z the front). Bounded: at most {@link #COUNT} little pictures of two quads each round one wearer, for {@link #OVER} ticks. Render thread only.
  */
@@ -110,7 +110,7 @@ final class DjinnMove {
         return table.get(d.id());
     }
 
-    /** The move this state is put on with, or null: only the second look has one, and the light armour of 13 Djinns of Magi has none. */
+    /** The move this state is put on with, or null: only the second look has one, and a light Djinn of the six acting ones has its act instead. */
     static DjinnMove of(Snap s) {
         Djinn d = s.djinn();
         return d == null || !com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(d, s.dark()) || !DjinnLook.blender(DjinnMeshes.setOf(d, s.dark())) ? null : of(d);
