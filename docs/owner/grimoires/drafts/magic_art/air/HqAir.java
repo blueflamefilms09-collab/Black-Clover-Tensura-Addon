@@ -230,7 +230,7 @@ final class HqAir extends MagicArt {
     private static void step(MagicMesh m, float t, float dur, float len) { float L = Math.max(5, len), out = fade(t, dur, 6);
         halo(m, 1.8f, G + 0.5f, 0, 0.3f + 0.45f * ease(clamp(t / 6)), 0.16f * (1 - clamp(t / 12)), 1, t); dust(m, 1.6f, G + 0.1f, 0, t, 14, 10, 1.7f, 0.16f, 1);
         for (int i = 0; i < 4; i++) { float at = 2.4f + (L - 2.4f) * i / 3, e = t - i * 2; if (e <= 0) continue; float in = ease(clamp(e / 3)), y = G + 0.35f + 0.12f * (i % 2), z = (i % 2 - 0.5f) * 0.7f, k = out * (1 - clamp((e - 14) / 8));
-            MAT = 1; hoop(m, at, y, z, 0, 1, 0, 0.75f * in, 0, 6, 0.5f, 0.14f * k); MAT = 0; MAT = 2; hoop(m, at, y, z, 0, 1, 0, 0.45f * in, 0, 6, 0.5f, 0.07f * k); MAT = 0; if (e < 10) ring(m, at, y - 0.1f, z, 0.8f + 0.7f * clamp(e / 10), 0.1f * (1 - clamp(e / 10)), 0); }
+            MAT = 1; six(m, at, y, z, 0, 1, 0, 0.75f * in, 0.14f * k); MAT = 0; MAT = 2; six(m, at, y, z, 0, 1, 0, 0.45f * in, 0.07f * k); MAT = 0; if (e < 10) ring(m, at, y - 0.1f, z, 0.8f + 0.7f * clamp(e / 10), 0.1f * (1 - clamp(e / 10)), 0); }
         for (int k = -1; k <= 1; k += 2) line(m, 1.6f, G + 0.5f, k * 0.5f, L, G + 0.8f, k * 0.35f, 0, ease(clamp(t / 6)), 0.07f * out, 0, t, k + 2); }
     /** Gust Jab: a blunt fist of air punched out, rings widening behind its face like a cone. */
     private static void jab(MagicMesh m, float t, float dur, float len) { float L = Math.max(3.5f, Math.min(6, len)), out = fade(t, dur, 5), x = mix(1.5f, L, ease(clamp(t / 4))), y = -0.45f;
@@ -268,9 +268,9 @@ final class HqAir extends MagicArt {
     /** Air Cushion Armour, while it lasts: a cushion of air to stand on and three small panes circling the hips. */
     private static void cushion(MagicMesh m, float t, float dur) { float out = fade(t, dur, 12), in = ease(clamp(t / 8)); boolean own = own(m, 0, 0);
         ring(m, 0, 0.12f, 0, 0.75f * in, 0.2f * out, 1); ring(m, 0, 0.1f, 0, (1.0f + 0.12f * sin(t * 0.25f)) * in, 0.09f * out, 0);
-        for (int i = 0; i < 3; i++) { float a = t * 0.11f + TAU * i / 3, q = own ? 1.9f : 0.95f, x = cos(a) * q, z = sin(a) * q; MAT = 1; hoop(m, x, 0.85f + 0.1f * sin(t * 0.2f + i), z, cos(a), 0, sin(a), 0.3f * in, 0, 6, 0.5f, 0.085f * out * near(m, x, z)); MAT = 0; sweep(m, 0, 0.85f, 0, 1, 0, 0, 0, 0, 1, q, a - 0.9f, a - 0.25f, 0.06f * out, 0, t); } }
+        for (int i = 0; i < 3; i++) { float a = t * 0.11f + TAU * i / 3, q = own ? 1.9f : 0.95f, x = cos(a) * q, z = sin(a) * q; MAT = 1; six(m, x, 0.85f + 0.1f * sin(t * 0.2f + i), z, cos(a), 0, sin(a), 0.3f * in, 0.085f * out * near(m, x, z)); MAT = 0; sweep(m, 0, 0.85f, 0, 1, 0, 0, 0, 0, 1, q, a - 0.9f, a - 0.25f, 0.06f * out, 0, t); } }
     private static void forge(MagicMesh m, float t, float dur) { float out = fade(t, dur, 8);
-        for (int i = 0; i < 9; i++) { float e = t - i * 0.7f; if (e <= 0) continue; float o = ease(clamp(e / 5)), a = i * 2.4f, q = mix(2.6f, 0.62f, o), y = -0.55f + (i % 3) * 0.5f; float x = cos(a) * q, z = sin(a) * q; MAT = i % 2; hoop(m, x, y, z, cos(a), 0, sin(a), 0.33f, 0, 6, 0.5f, 0.09f * out * near(m, x, z)); MAT = 0; if (e < 5) line(m, cos(a) * (q + 1), y, sin(a) * (q + 1), x, y, z, 0, 1, 0.05f, 0, t, i); }
+        for (int i = 0; i < 9; i++) { float e = t - i * 0.7f; if (e <= 0) continue; float o = ease(clamp(e / 5)), a = i * 2.4f, q = mix(2.6f, 0.62f, o), y = -0.55f + (i % 3) * 0.5f; float x = cos(a) * q, z = sin(a) * q; MAT = i % 2; six(m, x, y, z, cos(a), 0, sin(a), 0.33f, 0.09f * out * near(m, x, z)); MAT = 0; if (e < 5) line(m, cos(a) * (q + 1), y, sin(a) * (q + 1), x, y, z, 0, 1, 0.05f, 0, t, i); }
         ring(m, 0, -0.5f, 0, 0.5f + 2.0f * ease(clamp((t - 8) / 8)), t > 8 ? 0.17f * (1 - clamp((t - 8) / 10)) : 0, 1); facing(m, 1.6f * ease(clamp((t - 8) / 8)), t > 8 ? 0.11f * (1 - clamp((t - 8) / 10)) : 0, 2); }
     /** Pressure Burst, the second before: the orb swells and trembles, pulling streaks and dust into it. */
     private static void swell(MagicMesh m, float t, float dur) { float e = clamp(t / dur), in = ease(clamp(t / 5)), x = own(m, 0, 0) ? 3.4f : 0, y = 1.5f, R = (0.35f + 0.5f * e) * in * (1 + 0.06f * sin(t * 2.2f));
@@ -312,4 +312,5 @@ final class HqAir extends MagicArt {
         ring(m, 0, 0.15f, 0, R, 0.26f * out, 1); ring(m, 0, 0.55f, 0, R * 0.99f, 0.11f * out, 0); ring(m, 0, 0.1f, 0, R * (1 + 0.3f * beat), 0.16f * out * (1 - beat), 2);
         for (int i = 0; i < 12; i++) { float a = TAU * i / 12 + t * 0.035f, x = cos(a) * R, z = sin(a) * R, w = 0.2f, h = (1.25f + 0.2f * (1 - beat)) * in, k = out * near(m, x, z); if (k < 0.03f) continue; float x1 = cos(a + w) * R, z1 = sin(a + w) * R; line(m, x, 0.15f, z, x, h, z, 0, 1, 0.11f * k, 1, t, i); line(m, x1, 0.15f, z1, x1, h, z1, 0, 1, 0.11f * k, 1, t, i + 20); line(m, x, h, z, x1, h, z1, 0, 1, 0.13f * k, 0, t, i + 40); }
         dust(m, 0, 0.1f, 0, t % 20, 20, 10, R * 1.15f, 0.12f, 15); }
+    private static void six(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float R, float w) { if (w < 0.008f || R < 0.06f) return; axes(nx, ny, nz); n = 0; for (int i = 0; i <= 6; i++) { float a = 0.5f + TAU * i / 6, u = cos(a) * R, v = sin(a) * R; to(x + AAX * u + BBX * v, y + AAY * u + BBY * v, z + AAZ * u + BBZ * v, w); } rope(m, 2, 0, 0, 1, 0xFFFFFFFF, true); }
 }
