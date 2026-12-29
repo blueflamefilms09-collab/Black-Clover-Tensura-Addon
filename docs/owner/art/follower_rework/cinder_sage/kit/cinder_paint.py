@@ -1,5 +1,5 @@
 """Paints the two pictures of the Cinder Sage's four newer attacks: the sheet of the solid things (magic_kit_cinder.png, 256 x 256, pixel art; its alpha is a height map: 0 = cut out, the rest is the order in which a thing falls to ash)
-and his slow fire (magic_sign_cinder.png, white on clear: strips of 64 x 256 that repeat downwards: fire that flows, folds of ash, embers that creep, and four single pictures).      python3 -B cinder_paint.py <folder of the two pictures>"""
+and his slow fire (magic_sign_cinder.png, white on clear: strips that repeat downwards: fire that flows, folds of ash, embers that creep; then four frames of a licking flame, 48 x 64, and four single pictures).      python3 -B cinder_paint.py <folder of the two pictures>"""
 import math, os, sys
 import numpy as np
 from PIL import Image
@@ -46,22 +46,35 @@ if __name__ == "__main__":
     y, x = grid("log"); s = noise(64, 32, 16, 20); n = 2.3 + 1.7 * np.sin(y * 1.1 + 4 * s) + (noise(64, 32, 8, 21) - .5) * 1.8; put("log", n, (0x1A0F0B, 0x301C13, 0x4C2F1F, 0x6B4630, 0x8A6246, 0xB08A68)); w = view("log"); g = np.clip((x - 38) / 26, 0, 1) + .8 * (noise(64, 32, 16, 22) - .5); w[g > .22] = H(0x1A1010); w[(g > .46) & (np.sin(y * 1.6 + 7 * s) > .3)] = H(HEAT[2]); w[(g > .62) & (np.sin(y * 1.6 + 7 * s) > .6)] = H(HEAT[4])
     y, x = grid("logend"); d = np.hypot(x - 15.5, y - 15.5); put("logend", 3.6 + 1.1 * np.sin(d * 1.9) - 2.8 * (d > 13.5), WOOD)
     y, x = grid("stone"); put("stone", 2.2 + (blobs("stone", 8, 23) - .5) * 2.6 + .8 * (y < 6), STONE)
-    # old skin of ash: soft wrinkles, embers deep in the folds; the beard: long strands that part, tips cut out at the bottom; a tired eye under its lid
-    y, x = grid("ashskin"); wr = np.sin(y * .75 + 3.0 * noise(64, 64, 32, 24) * 2); put("ashskin", 4.0 + .8 * wr + (noise(64, 64, 8, 25) - .5) * 1.5, ASH); w = view("ashskin"); w[(wr < -.90) & (noise(64, 64, 16, 26) > .5)] = H(HEAT[2])
-    y, x = grid("beard"); st = noise(64, 128, 32, 27); a = np.sin((x + 5 * np.sin(y * .05 + 6 * st)) * .95); n = 3.7 + 1.7 * a + (noise(64, 128, 8, 28) - .5) * 1.2 + .5 * (y < 20); put("beard", n, ASH); w = view("beard"); w[(a < -.86) & (noise(64, 128, 16, 29) > .45)] = H(HEAT[2]); w[(a < -.95) & (noise(64, 128, 16, 29) > .6)] = H(HEAT[4]); tip = 127 - 26 * np.abs(np.sin(x * .29 + 1)) ; high("beard")[y > tip] = 0
+    # old skin of ash: soft wrinkles, embers deep in the folds; the beard: long soft strands; a tired eye under its lid
+    y, x = grid("ashskin"); put("ashskin", 4.1 + .35 * np.sin(y * .5 + 5 * noise(64, 64, 32, 24)) + (noise(64, 64, 8, 25) - .5) * .9, ASH)
+    y, x = grid("beard"); st = noise(64, 128, 32, 27); a = np.sin((x + 5 * np.sin(y * .05 + 6 * st)) * .8); n = 4.4 + .55 * a + .4 * (y < 20); put("beard", n, ASH); w = view("beard"); w[(a < -.985) & (noise(64, 128, 16, 29) > .72)] = H(HEAT[2])
     y, x = grid("eye"); w = view("eye"); put("eye", 4.4 - 1.6 * (y > 20) + (blobs("eye", 8, 30) - .5), ASH); d = np.hypot((x - 15.5) / 13, (y - 18) / 7.5); w[d < 1.12] = H(ASH[0]); w[d < .95] = H(0xFFE9A8); q = np.hypot(x - 15.5, y - 19); w[(q < 6) & (d < .95)] = H(HEAT[3]); w[(q < 3) & (d < .95)] = H(0x2A0C08); lid = y < 14 + .5 * np.abs(x - 15.5) * .5; w[lid & (d < 1.12)] = H(ASH[2]); w[(y == 14) & (d < 1.1)] = H(ASH[0])
     view("hole")[:] = H(0x120A0A); view("plain")[:] = 255; view("mouth")[:] = H(0x3A0E08); y, x = grid("mouth"); view("mouth")[y > 8] = H(HEAT[2])
     y, x = grid("rope"); put("rope", 2.4 + 1.8 * (((x + y * 2) % 8) < 4), (0x3A2716, 0x5E4226, 0x8A6638, 0xB48E54, 0xD8B97E)); y, x = grid("ash"); put("ash", 3.6 + (blobs("ash", 8, 31) - .5) * 2.6, ASH)
     y, x = grid("print"); high("print")[:] = 0; heel = np.hypot((x - 15.5) / 6.2, (y - 38) / 7); ball = np.hypot((x - 15.5) / 8.2, (y - 17) / 12); s = np.minimum(heel, ball); put("print", 6.5 - 5.5 * s, HEAT); view("print")[s > .72] = H(0x2A1210); high("print")[s < 1] = 250
     Image.fromarray(P).save(os.path.join(OUT, "magic_kit_cinder.png"))
-    # ------------------------------------------------------------------ his fire: tongues that flow up the strip and close; ash: wide soft folds; embers: glowing threads that branch
-    S = np.zeros((256, 256)); yy, xx = np.mgrid[0:256, 0:64]; tau = math.tau; u = xx / 63; v = yy / 256; rim = np.clip(np.sin(math.pi * u) * 1.7, 0, 1)
-    n1, n2 = noise(64, 256, 32, 41), noise(64, 256, 64, 42); f = u * 3.0 + .5 * np.sin(tau * v) + 1.1 * (n2 - .5) * 2; l = .5 + .5 * np.cos(tau * f); S[:, 0:64] = np.clip((.30 + .52 * l ** 1.6 + .34 * (n1 - .5)) * rim, 0, 1)
+    # ------------------------------------------------------------------ his fire: a strip of tongues that flows and closes on all sides; ash: wide soft folds; embers: glowing threads that branch; four frames of a licking flame; five single pictures
+    S = np.zeros((256, 256)); yy, xx = np.mgrid[0:256, 0:64]; tau = math.tau; u = xx / 64; v = yy / 256
+    def at(n, x, y): h, w = n.shape; x, y = np.mod(x, w), np.mod(y, h); a, b = np.floor(x).astype(int), np.floor(y).astype(int); p, q = x - a, y - b; g = lambda i, j: n[(b + i) % h, (a + j) % w]; return (g(0, 0) * (1 - p) + g(0, 1) * p) * (1 - q) + (g(1, 0) * (1 - p) + g(1, 1) * p) * q
+    bend = noise(64, 256, 32, 41); long = noise(64, 256, 16, 42); X = xx + 15 * (bend - .5) + 3 * np.sin(tau * v * 2); f1 = at(noise(64, 64, 16, 43), X, yy / 4); f2 = at(noise(64, 128, 8, 49), X + 9 * (long - .5), yy / 2); S[:, 0:64] = np.clip(.10 + .62 * f1 ** 1.3 + .34 * (f2 - .35), .02, .74)
+    xx = np.mgrid[0:256, 0:64][1]; u = xx / 63
     f = v * 6 + .9 * np.sin(tau * u + tau * v) * .5 + 1.4 * (noise(64, 256, 64, 43) - .5); l = .5 + .5 * np.cos(tau * f); S[:, 64:128] = np.clip(.24 + .24 * l * (.5 + noise(64, 256, 32, 44)) + .26 * (noise(64, 256, 16, 45) - .5), .08, .60)
-    n = noise(64, 256, 64, 46); m = noise(64, 256, 32, 47); r = 1 - np.abs(n - .5) * 13; r2 = 1 - np.abs(m - .55) * 16; S[:, 128:192] = np.clip(np.maximum(r, r2 * .8), 0, 1) * np.clip(np.sin(math.pi * u) * 3, 0, 1)
-    b = np.zeros((256, 64)); y, x = np.mgrid[0:64, 0:64]
-    t = 1 - y / 63; sway = 5.5 * np.sin(t * 4.2) * t; wd = 21 * np.clip(np.sin(np.clip(t * 1.0 + .16, 0, 1) ** .72 * math.pi), 0, 1) ** .85 * (1 - .45 * t); d = np.abs(x - 31.5 - sway) / np.maximum(wd, .3); d2 = np.hypot((x - 44 - 2 * t) / 7, (y - 34) / 15); b[0:64] = np.where((d < 1) & (wd > 1.6) & (y < 62), np.clip(1.15 * (1 - d ** 1.6) * (1 - .5 * t) + .12, 0, 1), 0); b[0:64] = np.maximum(b[0:64], np.clip(.62 * (1 - d2 ** 2), 0, 1))      # a small flame
-    q = np.arctan2(y - 31.5, x - 31.5); d = np.hypot(x - 31.5, y - 31.5) / (24 + 3.5 * np.sin(q * 3 + .6) + 2.5 * np.sin(q * 5 + 2)); b[64:128] = np.clip((np.clip(1.05 - d, 0, 1) ** .8) * .62 + .62 * (noise(64, 64, 32, 48) - .56), 0, .50) * np.clip((31 - np.hypot(x - 31.5, y - 31.5)) / 6, 0, 1)      # a cloudlet of ash, torn at its rim
-    d = np.hypot(x - 31.5, y - 31.5) / 31; b[128:192] = np.clip((1 - d) * 1.6, 0, 1) ** 1.3                                                                 # a spark
-    d = np.hypot(x - 31.5, y - 31.5) / 31; q = np.arctan2(y - 31.5, x - 31.5); e = np.hypot((x - 31.5) / 27, (y - 31.5 - 5 * np.sin(x * .09)) / 15) / (1 + .16 * np.sin(q * 3 + 1) + .12 * np.sin(q * 7)); b[192:256] = np.where(e < 1, .5 + .45 * (1 - e) - .15 * ((x * 2 + y) % 13 < 2), 0)      # a flake of ash
-    S[:, 192:256] = b; o = np.full((256, 256, 4), 255, np.uint8); o[..., 3] = np.round(S * 255); Image.fromarray(o).save(os.path.join(OUT, "magic_sign_cinder.png"))
+    n = noise(64, 256, 64, 46); m = noise(64, 256, 32, 47); r = 1 - np.abs(n - .5) * 13; r2 = 1 - np.abs(m - .55) * 16; e = np.clip(np.maximum(r, r2 * .8), 0, 1) * np.clip(np.sin(math.pi * u) * 3, 0, 1); S[:, 128:160] = (e[:, ::2] + e[:, 1::2]) / 2
+    def tongues(W_, H_, frame, L_, seed):
+        """a flame of several tongues (foot, height, width, lean), each an S that thins out into a torn tip; painted four times too large"""
+        g = np.random.RandomState(seed * 31 + frame); k_ = 4; y, x = np.mgrid[0:H_ * k_, 0:W_ * k_]; X0 = (x + .5) / k_ / W_ * 2 - 1; up = 1 - (y + .5) / k_ / H_; X = X0 + (at(noise(128, 128, 32, seed), X0 * 26 + frame * 37, up * 60 - frame * 31) - .5) * .42 * up; o = np.zeros_like(X)
+        for bx, hi, w0, lean in L_:
+            bx += g.uniform(-.07, .07); hi *= g.uniform(.86, 1.06); lean += g.uniform(-.16, .16); p = g.uniform(0, 6.28); a = g.uniform(.10, .20); q = up / hi; r = np.clip(q, 0, 1)
+            c = bx * (1 - .25 * r) + lean * r ** 1.6 + a * np.sin(p + r * 4.6) * r; w = w0 * np.clip((r + .10) / .30, 0, 1) ** .55 * (1 - r) ** .80 * (1 + .12 * np.sin(p * 2 + r * 9)); z = np.where(q < 1, np.clip(1 - np.abs(X - c) / np.maximum(w, .004), 0, 1) ** 1.05 * (1 - .60 * r ** 1.2), 0); o = np.maximum(o, z) + .30 * np.minimum(o, z)
+        n = at(noise(64, 256, 16, seed + 1), X * 22 + frame * 19, up * 70 - frame * 40); o = o * (.72 + .58 * n) - .34 * up ** 1.2 * (1 - n)
+        for _ in range(4): cx, cy, r = g.uniform(-.55, .55), g.uniform(.74, .95), g.uniform(.03, .07); o = np.maximum(o, .40 * np.clip(1 - np.hypot((X - cx) / r, (up - cy) / (r * 1.5)), 0, 1) ** .7)
+        o = o * np.clip((1 - np.abs(X0)) / .10, 0, 1) * np.clip(up / .20 + .04, 0, 1) * np.clip((1 - up) / .05, 0, 1); return (.70 * np.tanh(1.25 * np.clip(o, 0, 2))).reshape(H_, k_, W_, k_).mean((1, 3))
+    WIDE = [(-.42, .62, .30, -.18), (.40, .56, .30, .20), (-.12, .98, .40, .05), (.20, .80, .34, -.10), (-.62, .36, .20, -.12), (.62, .34, .20, .10)]
+    for k in range(4): S[k * 64:k * 64 + 64, 160:208] = tongues(48, 64, k, WIDE, 5)
+    b = np.zeros((256, 48)); y, x = np.mgrid[0:64, 0:48]
+    q = np.arctan2(y - 31.5, x - 23.5); d = np.hypot((x - 23.5) * 1.3, y - 31.5) / (24 + 3.5 * np.sin(q * 3 + .6) + 2.5 * np.sin(q * 5 + 2)); b[0:64] = np.clip((np.clip(1.05 - d, 0, 1) ** .8) * .62 + .62 * (noise(64, 64, 32, 48)[:, 8:56] - .56), 0, .50) * np.clip((31 - np.hypot((x - 23.5) * 1.3, y - 31.5)) / 6, 0, 1)      # a cloudlet of ash, torn at its rim
+    y, x = np.mgrid[0:48, 0:48]; b[64:112] = np.clip((1 - np.hypot(x - 23.5, y - 23.5) / 23) * 1.6, 0, 1) ** 1.3                                             # a spark
+    y, x = np.mgrid[0:32, 0:48]; q = np.arctan2(y - 15.5, x - 23.5); e = np.hypot((x - 23.5) / 21, (y - 15.5 - 3 * np.sin(x * .12)) / 12) / (1 + .16 * np.sin(q * 3 + 1) + .12 * np.sin(q * 7)); b[112:144] = np.where(e < 1, .5 + .45 * (1 - e) - .15 * ((x * 2 + y) % 13 < 2), 0)      # a flake of ash
+    b[144:256] = tongues(48, 112, 1, [(-.10, 1.0, .50, .10), (.34, .70, .34, .22), (-.42, .60, .32, -.26), (.12, .84, .34, -.20)], 8)      # one long lick that tears off
+    S[:, 208:256] = b; o = np.full((256, 256, 4), 255, np.uint8); o[..., 3] = np.round(S * 255); Image.fromarray(o).save(os.path.join(OUT, "magic_sign_cinder.png"))

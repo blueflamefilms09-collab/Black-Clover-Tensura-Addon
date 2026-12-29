@@ -24,7 +24,7 @@ final class CinderMoves {
     }
 
     private static final float PI = (float) Math.PI, TAU = PI * 2;
-    private static final int KIT = KIT_CINDER, SIGN = SIGN_CINDER, WHITE = 0xFFFFFFFF, BLOOD = 0xFF7A1408, EMBER = 0xFFE4500C, FLAMING = 0xFFFF8A1E, AMBER = 0xFFFFC23C, HOT = 0xFFFFF0A8, SOOT = 0xFF2A2220, ASH = 0xFF8E827C, PALE = 0xFFD8CEC6, DUSK = 0xFF4A3E3A;
+    private static final int KIT = KIT_CINDER, SIGN = SIGN_CINDER, WHITE = 0xFFFFFFFF, BLOOD = 0xFF7A1408, CRIMSON = 0xFFC02408, EMBER = 0xFFF2580E, FLAMING = 0xFFFF8A1E, AMBER = 0xFFFFC23C, HOT = 0xFFFFF0A8, SOOT = 0xFF2A2220, ASH = 0xFF8E827C, PALE = 0xFFD8CEC6, DUSK = 0xFF4A3E3A;
 
     // ------------------------------------------------------------------ tools: solid things
     /** The way the next thing is turned: its side, up and front, set by {@link #turn}, {@link #along} or {@link #stand}. */
@@ -95,18 +95,21 @@ final class CinderMoves {
     /** A band through the knots, the same on both sides: {@code strip} 0 fire that flows, 1 folds of ash, 2 embers that creep. {@code size} of its width; the knots stay for another band inside it when {@code more}. */
     private static void band(MagicMesh m, int strip, float repeat, float scroll, float size, int edge, int core, boolean more) {
         int n = knots; if (!more) knots = 0; if (n < 2) return; boolean any = false; for (int i = 0; i < n; i++) any |= bw[i] > 0.01f && ba[i] > 0.02f; if (!any) return;
-        float u0 = (strip * 64 + 1.5f) / 256, u1 = (strip * 64 + 62.5f) / 256;
+        float u0 = (strip * 64 + 1.5f) / 256, u1 = (strip == 2 ? 158.5f : strip * 64 + 62.5f) / 256, rag = strip == 0 ? 0.30f : 1;
         for (int i = 0; i < n; i++) {
             float x = wx[i], y = wy[i], z = wz[i];
             if (x == 0 && y == 0 && z == 0) { int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); float dx = bx[b] - bx[a], dy = by[b] - by[a], dz = bz[b] - bz[a], vx = m.eye(0) - bx[i], vy = m.eye(1) - by[i], vz = m.eye(2) - bz[i]; x = dy * vz - dz * vy; y = dz * vx - dx * vz; z = dx * vy - dy * vx; }
             float k = size * bw[i] / Math.max(1e-5f, len(x, y, z)), v = scroll + repeat * i / (n - 1), on = clamp(ba[i]); x *= k; y *= k; z *= k;
-            m.node(bx[i] - x, by[i] - y, bz[i] - z, u0, v, alpha(edge, on)); m.node(bx[i], by[i], bz[i], (u0 + u1) / 2, v, alpha(core, on)); m.node(bx[i] + x, by[i] + y, bz[i] + z, u1, v, alpha(edge, on));
+            m.node(bx[i] - x, by[i] - y, bz[i] - z, u0, v, alpha(edge, on * rag)); m.node(bx[i], by[i], bz[i], (u0 + u1) / 2, v, alpha(core, on)); m.node(bx[i] + x, by[i] + y, bz[i] + z, u1, v, alpha(edge, on * rag));
         }
         m.net(SIGN, false, 3);
     }
-    /** One small picture of the sheet: 0 flame, 1 cloudlet of ash, 2 spark, 3 flake; from its middle, {@code ax..} half its width and {@code dx..} half its height. */
+    /** Where the small pictures lie on the sheet, u0 v0 u1 v1: 0-3 a licking flame, 4 cloudlet of ash, 5 spark, 6 flake, 7 one long lick. */
+    private static final int[] PICTURES = {160, 0, 208, 64,  160, 64, 208, 128,  160, 128, 208, 192,  160, 192, 208, 256,  208, 0, 256, 64,  208, 64, 256, 112,  208, 112, 256, 144,  208, 144, 256, 256};
+    private static final int CLOUDLET = 4, GLINT = 5, FLAKE = 6, TONGUE = 7;
+    /** One of them from its middle, {@code ax..} half its width and {@code dx..} half its height. */
     private static void picture(MagicMesh m, int n, float x, float y, float z, float ax, float ay, float az, float dx, float dy, float dz, int col) {
-        if (col >>> 24 < 6) return; float u0 = 192.5f / 256, u1 = 255.5f / 256, v0 = (n * 64 + 0.5f) / 256, v1 = (n * 64 + 63.5f) / 256;
+        if (col >>> 24 < 6) return; float u0 = (PICTURES[n * 4] + 0.5f) / 256, u1 = (PICTURES[n * 4 + 2] - 0.5f) / 256, v0 = (PICTURES[n * 4 + 1] + 0.5f) / 256, v1 = (PICTURES[n * 4 + 3] - 0.5f) / 256;
         m.node(x - ax - dx, y - ay - dy, z - az - dz, u0, v1, col); m.node(x + ax - dx, y + ay - dy, z + az - dz, u1, v1, col); m.node(x - ax + dx, y - ay + dy, z - az + dz, u0, v0, col); m.node(x + ax + dx, y + ay + dy, z + az + dz, u1, v0, col); m.net(SIGN, false, 2);
     }
     /** ... facing you. */
@@ -114,21 +117,29 @@ final class CinderMoves {
         if (half < 0.01f) return; m.facing(x, y, z, see); float c = cos(turn) * half, s = sin(turn) * half;
         picture(m, n, x, y, z, see[3] * c + see[6] * s, see[4] * c + see[7] * s, see[5] * c + see[8] * s, see[6] * c - see[3] * s, see[7] * c - see[4] * s, see[8] * c - see[5] * s, col);
     }
-    private static void puff(MagicMesh m, float x, float y, float z, float half, int col, float on) { if (on > 0.02f) card(m, 1, x, Math.max(y, 0.6f * half), z, half * 1.25f, x * 3 + z, alpha(col, 0.56f + 0.44f * clamp(on))); }      // the picture is thin: a little of it eaten away is already much
+    private static void puff(MagicMesh m, float x, float y, float z, float half, int col, float on) { if (on > 0.02f) card(m, CLOUDLET, x, Math.max(y, 0.6f * half), z, half * 1.25f, x * 3 + z, alpha(col, 0.56f + 0.44f * clamp(on))); }      // the picture is thin: a little of it eaten away is already much
     /** ... long along a way, its broad side to you. */
     private static void dash(MagicMesh m, int n, float x, float y, float z, float dx, float dy, float dz, float half, int col) {
         float vx = m.eye(0) - x, vy = m.eye(1) - y, vz = m.eye(2) - z, a = dy * vz - dz * vy, b = dz * vx - dx * vz, c = dx * vy - dy * vx, k = half / Math.max(1e-5f, len(a, b, c)); picture(m, n, x, y, z, a * k, b * k, c * k, dx, dy, dz, col);
     }
     /** A spark that flies: a red-golden streak with a hot middle. */
-    private static void spark(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, float on) { on = clamp(on); if (y < 0.03f || on < 0.03f) return; dash(m, 2, x, y, z, dx * 1.25f, dy * 1.25f, dz * 1.25f, half * 1.9f, alpha(EMBER, on)); dash(m, 2, x, y, z, dx * 0.8f, dy * 0.8f, dz * 0.8f, half, alpha(HOT, on)); }
-    /** A standing tongue of fire with its foot at x y z: dark red, orange, yellow, each a little later in the draught. */
+    private static void spark(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, float on) { on = clamp(on); if (y < 0.03f || on < 0.03f) return; dash(m, GLINT, x, y, z, dx * 1.4f, dy * 1.4f, dz * 1.4f, half * 1.35f, alpha(EMBER, 0.85f * on)); dash(m, GLINT, x, y, z, dx * 0.9f, dy * 0.9f, dz * 0.9f, half * 0.6f, alpha(AMBER, 0.8f * on)); }
+    /** A flame with its foot at x y z: dark red behind, two orange ones that lick up one after the other, a yellow heart. Each layer is born low, climbs, thins out and starts again as another picture. */
     private static void flame(MagicMesh m, float x, float y, float z, float high, float t, float seed, float leanX, float leanZ, float on) {
         on = clamp(on); if (high < 0.04f || on < 0.03f) return;
-        for (int k = 0; k < 3; k++) {
-            float beat = t * 0.55f + seed * 2.4f - k * 0.6f, h = high * (k == 0 ? 1.16f : k == 1 ? 0.88f : 0.50f) * (1 + 0.13f * sin(beat * 1.7f)), w = high * (k == 0 ? 0.40f : k == 1 ? 0.30f : 0.17f) * (1 + 0.10f * sin(beat * 2.3f + 1)) * (sin(seed * 9) > 0 ? 1 : -1), a = (leanX + 0.16f * sin(beat)) * h, b = (leanZ + 0.16f * cos(beat * 0.9f)) * h;
-            float vx = m.eye(0) - x, vz = m.eye(2) - z, l = w / Math.max(1e-4f, len(vx, 0, vz)); picture(m, 0, x + a * 0.5f, y + h * 0.5f - 0.02f, z + b * 0.5f, vz * l, 0, -vx * l, a * 0.5f, h * 0.5f, b * 0.5f, alpha(k == 0 ? BLOOD : k == 1 ? EMBER : AMBER, on));
+        float vx = m.eye(0) - x, vz = m.eye(2) - z, l = 1 / Math.max(1e-4f, len(vx, 0, vz));
+        for (int k = 0; k < 4; k++) {
+            float c = t * (k == 0 ? 0.13f : 0.17f) + seed * 1.37f + (k == 0 ? 0.25f : k * 0.5f), life = frac(c), h = high * (k == 0 ? 1.20f : k == 3 ? 0.62f : 1) * (0.80f + 0.34f * life), w = high * (k == 0 ? 0.58f : k == 3 ? 0.30f : 0.50f) * (1.04f - 0.14f * life) * ((int) (c * 7) % 2 == 0 ? 1 : -1);
+            float a = (leanX + 0.10f * sin(c * 5)) * h, b = (leanZ + 0.10f * cos(c * 4)) * h, there = on * (k == 0 ? 0.86f : 1) * (0.42f + 0.58f * smooth(Math.min(life * 4, (1 - life) * 3)));
+            picture(m, (int) (c + seed * 3 + k) & 3, x + a * 0.5f, y + h * 0.5f - 0.05f * h, z + b * 0.5f, vz * l * w, 0, -vx * l * w, a * 0.5f, h * 0.5f, b * 0.5f, alpha(k == 0 ? CRIMSON : k == 3 ? AMBER : EMBER, there));
         }
     }
+    /** A long lick of fire from x y z along a way, two layers, that tears off as {@code on} falls. */
+    private static void lick(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, float on) {
+        if (on < 0.03f) return; dash(m, TONGUE, x + dx * 0.5f, y + dy * 0.5f, z + dz * 0.5f, dx * 0.5f, dy * 0.5f, dz * 0.5f, half, alpha(CRIMSON, on)); dash(m, TONGUE, x + dx * 0.40f, y + dy * 0.40f, z + dz * 0.40f, dx * 0.40f, dy * 0.40f, dz * 0.40f, half * 0.72f, alpha(FLAMING, on));
+    }
+    /** Fire round an axis that lies along z: rings (z, radius, how much of it) were given with {@link MagicMesh#ring}; the picture closes round it and streams towards -z. */
+    private static void sheath(MagicMesh m, float x, float y, float z, int sides, float repeat, float scroll) { m.turned(SIGN, false, x, y, z, 0, 0, 1, sides, 0.25f, repeat, scroll, 0, 0, CORE); }
     /** A value between the rows of a table (tick, then numbers): smooth from row to row. */
     private static float key(float[] rows, int wide, int n, float t) {
         int last = rows.length / wide - 1; if (t <= rows[0]) return rows[n]; for (int i = 0; i < last; i++) if (t < rows[(i + 1) * wide]) return mix(rows[i * wide + n], rows[(i + 1) * wide + n], smooth((t - rows[i * wide]) / (rows[(i + 1) * wide] - rows[i * wide]))); return rows[last * wide + n];
@@ -143,46 +154,50 @@ final class CinderMoves {
         float hx = key(TONGS, 7, 1, t), hy = key(TONGS, 7, 2, t), hz = key(TONGS, 7, 3, t), jx = key(TONGS, 7, 4, t), jy = key(TONGS, 7, 5, t), jz = key(TONGS, 7, 6, t), have = smooth((t - 0.5f) / 1.5f) * (1 - smooth((t - 33) / 5)), heat = smooth((t - 7.4f) / 1.6f);
         if (have > 0) { along(jx - hx, jy - hy, jz - hz, 0.4f); gone = 1 - have; float s = 0.80f * len(jx - hx, jy - hy, jz - hz) / 0.55f * 0.86f; s = Math.min(s, 0.95f); show(m, CinderModels.TONGS, jx, jy, jz, s); }
         if (t < OFF) {                                                                                                               // the coal: in the staff, in the tongs, bright after one breath
-            float s = (0.13f + 0.05f * smooth((t - 3) / 2) + 0.12f * heat) * smooth(t / 1.5f), cx = t < 3.6f ? -0.40f : jx, cy = t < 3.6f ? 1.93f : jy, cz = t < 3.6f ? 0.82f : jz + 0.05f;
-            card(m, 2, cx, cy, cz, s * (1.7f + 0.5f * heat), 0, alpha(blend(BLOOD, EMBER, heat), 0.55f));
-            turn(t * 0.12f, 0.4f, 0.3f); hot = 0.55f * heat; lum = 0.42f + 0.72f * heat; tone = AMBER; show(m, CinderModels.COAL, cx, cy, cz, s);
-            if (heat > 0) for (int k = 0; k < 3; k++) flame(m, cx + (k - 1) * 0.13f, cy - 0.08f, cz, 0.62f * heat * (k == 1 ? 1.25f : 0.8f), t, k * 0.7f, 0, 0.25f, 1);
+            float s = (0.18f + 0.10f * smooth((t - 3) / 2) + 0.27f * heat) * smooth(t / 1.5f), cx = t < 3.6f ? -0.40f : jx, cy = t < 3.6f ? 1.93f : jy, cz = t < 3.6f ? 0.82f : jz + 0.05f;
+            m.halo(cx, cy, cz, 0.3f, s * 2.4f, alpha(FLAMING, 0.55f * heat));
+            turn(t * 0.12f, 0.4f, 0.3f); hot = 0.30f * heat; lum = 0.50f + 0.60f * heat; tone = AMBER; show(m, CinderModels.COAL, cx, cy, cz, s);
+            if (heat > 0) for (int k = 0; k < 3; k++) flame(m, cx + (k - 1) * 0.12f, cy - 0.05f, cz, 0.72f * heat * (k == 1 ? 1.3f : 0.85f), t, k * 0.7f, 0, 0.35f, 1);
             float breath = span(t, 6.8f, 7.6f, 8.8f, 10);
             if (breath > 0) { for (int i = 0; i < 6; i++) { float f = i / 5f; knot(0.01f, 1.45f + 0.06f * f + 0.05f * sin(f * 7 - t * 1.4f), 0.34f + 1.5f * f, 0.05f + 0.20f * f, breath * (1 - 0.8f * f)); } band(m, 0, 0.5f, -t * 0.16f, 1, PALE, WHITE, false); for (int k = 0; k < 9; k++) { float f = frac(t * 0.17f + k * 0.377f), a = k * 2.4f; spark(m, cx + cos(a) * 0.55f * f, cy + 0.15f + (0.2f + 0.45f * sin(a)) * f, cz + 1.7f * f, cos(a) * 0.05f, 0.03f, 0.14f, 0.025f, breath * (1 - f)); } }
             m.light(cx, cy, cz, 0.9f, AMBER, 0.35f * heat);
             return;
         }
         float z = ahead(t), age = t - OFF, y = 1.30f + 0.75f * (float) Math.exp(-age * 1.1f), x = 0.34f * (float) Math.exp(-age * 0.9f), end = clamp((t - 15.4f) / 5), fly = 1 - end;
-        int marks = 14;                                                                                                              // where it passed: burnt footmarks with a small fire on each, that go out one by one
+        int marks = 14;                                                                                                              // where it passed: burnt footmarks with a fire on each; one after the other flares up and goes out
         for (int i = 0; i < marks; i++) {
-            float pz = 2.2f + i, px = (i & 1) == 0 ? 0.26f : -0.26f, born = OFF + (pz - 1.0f) / 3.1f + 0.4f, dies = 21.5f + i * 1.05f, on = smooth((t - born) / 1.2f), off = smooth((t - dies) / 2.6f); if (on <= 0 || t > dies + 6) continue;
-            print(m, px, pz, 0.36f, on * (1 - smooth((t - dies - 1) / 4)), off);
-            flame(m, px, 0.02f, pz, (0.85f + 0.40f * rnd(i, 3) + 1.0f * (float) Math.exp(-(t - born) * 0.45f)) * on * (1 - off), t, i * 0.61f, 0, -0.10f - 0.5f * (float) Math.exp(-(t - born) * 0.5f), 1);
-            if (off > 0) { float f = clamp((t - dies) / 6); puff(m, px + 0.1f * sin(t * 0.3f + i), 0.3f + 1.4f * f, pz, 0.14f + 0.28f * f, DUSK, 0.95f * (1 - f)); }
+            float pz = 2.2f + i, px = (i & 1) == 0 ? 0.30f : -0.30f, born = OFF + (pz - 1.0f) / 3.1f + 0.4f, dies = 24.5f + i * 0.85f, on = smooth((t - born) / 1.6f), off = smooth((t - dies) / 2.4f); if (on <= 0 || t > dies + 6) continue;
+            print(m, px, pz, 0.40f, on * (1 - smooth((t - dies - 1.5f) / 4)), off);
+            float up = 1.05f + 0.45f * rnd(i, 3) + 0.7f * (float) Math.exp(-(t - born) * 0.35f) + 0.75f * smooth((t - dies + 2.5f) / 2.5f);
+            flame(m, px, 0.02f, pz, up * on * (1 - 0.45f * off), t, i * 0.61f, 0, -0.10f - 0.45f * (float) Math.exp(-(t - born) * 0.5f), 1 - off);
+            if (off > 0) { float f = clamp((t - dies) / 6); puff(m, px + 0.1f * sin(t * 0.3f + i), 0.4f + 1.7f * f, pz, 0.22f + 0.42f * f, 0xFF7A6E6A, 0.9f * (1 - f)); spark(m, px, 0.5f + 1.9f * f, pz + 0.2f * sin(i * 3f), 0, 0.12f, 0, 0.04f, 1 - f); }
         }
-        if (fly > 0) {
-            float len = Math.min(5.8f, 0.9f + z * 0.62f) * (0.35f + 0.65f * fly), tail = Math.max(0.7f, z - len), L = z - tail, w = 0.62f * smooth(age / 1.2f) * (0.4f + 0.6f * fly);
-            float g = w / 0.62f, tip = z + 1.25f * g;
-            for (int s = 0; s < 4; s++) for (int k = 0; k < 2; k++) {                                                                // the head: four blades of flame from the point, swept back; the feathers at the end
-                float a = TAU * s / 4 + (k == 0 ? 0 : 0.0f), c = cos(a), d = sin(a);
-                if (k == 0) for (int i = 0; i < 7; i++) { float f = i / 6f, e = 0.98f * g * f + 0.04f * sin(t * 1.3f + i * 1.4f + s) * f; knot(x + c * e, y + d * e, tip - 2.35f * g * f, (0.02f + 0.30f * smooth(f * 2.2f)) * g * (1 - smooth((f - 0.66f) / 0.36f)) + 0.02f, fly); }
-                else for (int i = 0; i < 5; i++) { float f = i / 4f, e = 0.10f + 0.62f * g * f; knot(x + c * e, y + d * e, tail + 1.35f - 1.5f * f, 0.24f * g * (1 - 0.8f * f) + 0.02f, fly * smooth(L - 1.5f)); }
-                band(m, 0, 0.5f, t * 0.17f + s * 0.3f, 1.35f, BLOOD, EMBER, true); band(m, 0, 0.4f, t * 0.21f + s * 0.3f, 0.7f, FLAMING, AMBER, false);
+        if (fly > 0) {                                                                                                               // the coal, bare in front, and the fire that streams off it
+            float g = smooth(age / 1.4f + 0.3f), len = Math.min(6.2f, 0.8f + z * 0.62f) * (0.35f + 0.65f * fly), beat = 1 + 0.06f * sin(t * 2.3f);
+            for (int k = 0; k < 3; k++) {
+                float L = len * (k == 0 ? 1 : k == 1 ? 0.86f : 0.58f), R = g * beat * (k == 0 ? 0.98f : k == 1 ? 0.76f : 0.46f); int c = k == 0 ? CRIMSON : k == 1 ? EMBER : AMBER, n = k == 2 ? 6 : 8;
+                for (int i = 0; i <= n; i++) { float f = i / (float) n, r = R * (0.70f + 0.30f * smooth(f * 5)) * (1 - 0.80f * smooth((f - 0.12f) / 0.88f)) * (1 + 0.10f * sin(f * 11 - t * 1.7f + k)); m.ring(0.12f * g - L * f, Math.max(0.02f, r), alpha(c, fly * (0.98f - 0.62f * f) * (i == 0 ? 0.35f : 1))); }
+                sheath(m, x, y, z, k == 2 ? 8 : 10, 0.9f, t * (0.15f + 0.04f * k) + k * 0.37f);
             }
-            for (int i = 0; i < 14; i++) { float f = i / 13f; knot(x * (1 - f) + 0.05f * f * sin(f * 9 - t * 0.9f), y + 0.06f * f * sin(f * 11 - t * 1.1f), tip - 0.5f * g - (L + 0.75f * g) * f, g * (f < 0.12f ? 0.08f + 2.3f * f : 0.23f + 0.13f * (1 - smooth((f - 0.12f) / 0.15f)) - 0.12f * smooth((f - 0.8f) / 0.2f)), fly); }
-            band(m, 0, 1.5f, t * 0.19f, 1.35f, BLOOD, BLOOD, true); band(m, 0, 1.3f, t * 0.23f, 0.95f, EMBER, FLAMING, true); band(m, 0, 1.0f, t * 0.27f, 0.45f, AMBER, HOT, false);
-            turn(t * 0.35f, t * 0.6f, 0.4f); hot = 0.30f; tone = AMBER; gone = end; show(m, CinderModels.COAL, x, y, z, 0.50f * smooth(age / 0.8f + 0.5f));
-            m.light(x, y, z, 1.6f, FLAMING, 0.35f * fly);
+            for (int k = 0; k < 9; k++) {                                                                                            // tongues that tear off its rim
+                float q = frac(t * 0.21f + k * 0.377f), a = TAU * k / 9 + 0.4f * (int) (t * 0.21f + k * 0.377f), c = cos(a), d = sin(a), r = g * (0.52f + 0.42f * q), l = (1.1f + 1.1f * q) * g; lick(m, x + c * r, y + d * r, z - 0.2f - 2.4f * q * g, c * 0.42f * l, d * 0.42f * l + 0.1f, -l, 0.34f * g, fly * (1 - 0.75f * q));
+            }
+            turn(t * 0.35f, t * 0.6f, 0.4f); hot = 0.14f; tone = AMBER; gone = end; show(m, CinderModels.COAL, x, y, z, 1.22f * g);
+            m.halo(x, y, z, 0.7f, 1.5f * g, alpha(FLAMING, 0.5f * fly)); for (int k = 0; k < 6; k++) { float q = frac(t * 0.3f + k * 0.29f), a = k * 2.2f; spark(m, x + cos(a) * (0.6f + 0.5f * q), y + sin(a) * (0.6f + 0.5f * q), z - 0.4f - 3 * q, 0, 0.02f, -0.22f, 0.045f, fly * (1 - q)); }
         }
-        for (int k = 0; k < 9; k++) { float pz = 1.6f + 1.55f * k, s = (t - OFF - (pz - 1) / 3.1f - 1.0f) / 13; if (s > 0 && s < 1) puff(m, 0.25f * sin(k * 2.1f + t * 0.1f), 1.35f + 1.5f * s, pz - 0.4f * s, 0.30f + 0.55f * s, k % 2 == 0 ? SOOT : DUSK, 0.95f * smooth(s * 8) * (1 - smooth((s - 0.35f) / 0.65f))); }      // soot
-        float hit = (t - 11.1f) / 7.5f;                                                                                                 // where it strikes the first: the fire parts like water at a bow
+        for (int k = 0; k < 9; k++) { float pz = 1.6f + 1.55f * k, s = (t - OFF - (pz - 1) / 3.1f - 1.6f) / 15; if (s > 0 && s < 1) puff(m, 0.25f * sin(k * 2.1f + t * 0.1f), 1.75f + 1.5f * s, pz - 0.4f * s, 0.45f + 0.95f * s, k % 2 == 0 ? 0xFF6E625E : ASH, 0.80f * smooth(s * 6) * (1 - smooth((s - 0.15f) / 0.85f))); }      // soot
+        float hit = (t - 11.1f) / 9f;                                                                                                   // where it strikes the first: the fire bursts round it
         if (hit > 0 && hit < 1) {
-            float o = ease(hit * 1.5f), on = 1 - smooth((hit - 0.45f) / 0.55f), cz = 5;
-            for (int k = 0; k < 9; k++) { float a = TAU * k / 9 + 0.35f, c = cos(a), d = sin(a), r = 2.05f * o * (0.8f + 0.3f * rnd(k, 8)); for (int i = 0; i < 5; i++) { float f = i / 4f, e = r * (0.28f + 0.72f * f); knot(c * e, Math.max(0.08f, 1.35f + d * e + 0.35f * f * f * o), cz + 0.7f * o * (1 - f) - 0.9f * f * f * o, 0.42f * (1 - hit) * sin(PI * mix(0.16f, 1, f)) + 0.02f, on); } band(m, 0, 0.5f, -t * 0.12f + k * 0.2f, 1.25f, BLOOD, EMBER, true); band(m, 0, 0.4f, -t * 0.15f + k * 0.2f, 0.6f, FLAMING, AMBER, false); }
-            for (int k = 0; k < 14; k++) { float a = TAU * rnd(k, 9), r = (1.0f + 2.0f * rnd(k, 10)) * o, h = 1.35f + sin(a) * r - 1.6f * hit * hit; spark(m, cos(a) * r, h, cz + (rnd(k, 11) - 0.3f) * 2.4f * o, cos(a) * 0.20f, sin(a) * 0.20f - 0.12f * hit, 0.05f, 0.045f, on); }
-            m.light(0, 1.4f, cz, 2.2f, FLAMING, 0.4f * on);
+            float o = ease(hit * 1.7f), on = 1 - smooth((hit - 0.35f) / 0.65f), cz = 5;
+            for (int k = 0; k < 11; k++) { float a = TAU * (k + 0.7f * rnd(k, 6)) / 11, c = cos(a), d = sin(a), r = 0.25f + 0.35f * o, l = 2.9f * o * (0.55f + 0.6f * rnd(k, 8)); float w = k % 3 - 1, q = w == 0 ? 1 : 0.62f; lick(m, c * r * q, Math.max(0.15f, 1.35f + d * r * q), cz + 0.35f * w, c * l * q, Math.max(-0.7f, d * l * q) + 0.5f * hit, 0.80f * l * w, 0.62f * o, on); }
+            for (int k = 0; k < 2; k++) { float r = (k == 0 ? 1.5f : 1.0f) * (0.35f + 0.65f * o); for (int i = 0; i <= 5; i++) { float g = PI * i / 5; m.ring(-cos(g) * r, Math.max(0.02f, sin(g) * r), alpha(k == 0 ? EMBER : AMBER, on * 0.95f)); } sheath(m, 0, 1.4f + 0.3f * hit, cz, 10, 0.7f, t * 0.09f + k * 0.4f); }      // a ball of fire that tears open
+            for (int k = 0; k < 14; k++) { float a = TAU * rnd(k, 9), r = (1.0f + 2.2f * rnd(k, 10)) * o, h = 1.35f + sin(a) * r - 1.6f * hit * hit; spark(m, cos(a) * r, h, cz + (rnd(k, 11) - 0.3f) * 2.4f * o, cos(a) * 0.20f, sin(a) * 0.20f - 0.12f * hit, 0.05f, 0.055f, on); }
+            m.light(0, 1.4f, cz, 2.4f, FLAMING, 0.4f * on);
         }
-        if (end > 0) { float e = clamp((t - 15.4f) / 9); for (int k = 0; k < 7 && e < 1; k++) { float a = TAU * k / 7, r = 1.6f * ease(e * 1.4f) * (0.5f + 0.6f * rnd(k, 12)); turn(a + e * 6, e * 9, 0); lum = 1 - 0.6f * e; gone = clamp(e * 3 - 2); show(m, CinderModels.BIT, cos(a) * r, Math.max(0.12f, 1.3f + 2.2f * e * (1 - 2.1f * e)), 16 + sin(a) * r * 0.7f + 0.8f * e, 1.0f); } }
+        if (end > 0) {                                                                                                               // at the end the coal bursts: chips roll away, a last fire where it lay
+            float e = clamp((t - 15.4f) / 9); for (int k = 0; k < 7 && e < 1; k++) { float a = TAU * k / 7, r = 1.6f * ease(e * 1.4f) * (0.5f + 0.6f * rnd(k, 12)); turn(a + e * 6, e * 9, 0); lum = 1 - 0.6f * e; gone = clamp(e * 3 - 2); show(m, CinderModels.BIT, cos(a) * r, Math.max(0.12f, 1.3f + 2.2f * e * (1 - 2.1f * e)), 16 + sin(a) * r * 0.7f + 0.8f * e, 1.6f); }
+            float b = clamp((t - 15.6f) / 7), q = 1 - smooth((b - 0.4f) / 0.6f); for (int k = 0; k < 8 && b < 1; k++) { float a = TAU * k / 8, l = 2.0f * ease(b * 1.8f); lick(m, 0.3f * cos(a), 1.2f + 0.3f * sin(a), 16, cos(a) * l, sin(a) * l + 0.3f, 0.3f, 0.5f, q); }
+        }
     }
     private static void print(MagicMesh m, float x, float z, float half, float on, float cold) {
         if (on < 0.03f) return; int c = 0x96 << 24 | shade(blend(WHITE, 0xFF5A4A46, cold), 1 - 0.7f * cold) & 0xFFFFFF; if (on < 1) c = c & 0xFFFFFF | (int) (0x4C * on) << 24; float a = half * 0.67f, u0 = 128.5f / 256, u1 = 159.5f / 256, v0 = 128.5f / 256, v1 = 175.5f / 256;
@@ -216,8 +231,8 @@ final class CinderMoves {
             float a = TAU * (i * 0.382f + 0.1f * rnd(i, 4)), far = 0.7f + 2.9f * (float) Math.sqrt(rnd(i, 5)), size = i % 4 == 0 ? 0.40f : 1.3f + 0.7f * rnd(i, 6), rest = i % 4 == 0 ? 0.16f : 0.13f * size, x, y, z, r, roll;
             if (s < 5.4f) { float q = s / 5.4f; x = lx + (rnd(i, 7) - 0.5f) * 0.9f; y = ly - (ly - rest) * q * q; z = lz - 1.15f * q; roll = s; }
             else { float b = s - 5.4f, h1 = clamp(b / 5.5f), h2 = clamp((b - 5.5f) / 4); r = far * (0.55f * h1 + 0.28f * h2 + 0.17f * ease((b - 9.5f) / 7)); y = rest + 4 * (1.05f + 0.8f * rnd(i, 8)) * h1 * (1 - h1) + 4 * 0.38f * h2 * (1 - h2); x = (rnd(i, 7) - 0.5f) * 0.9f + cos(a) * r; z = mz + sin(a) * r; roll = 5.4f + 6 * (1 - (float) Math.exp(-b * 0.13f)); }
-            turn(a, roll * 0.9f, roll * 0.5f); hot = 0.25f * (1 - cold); lum = 1.08f - 0.72f * cold; gone = clamp((t - 46 - 3 * rnd(i, 9)) / 3); show(m, i % 4 == 0 ? CinderModels.COAL : CinderModels.BIT, x, y, z, size);
-            if (s > 15 && i % 3 == 0) flame(m, x, y + 0.05f, z, 0.75f * smooth((s - 15) / 3) * (1 - cold), t, i, 0, 0, 1);
+            turn(a, roll * 0.9f, roll * 0.5f); hot = 0.10f * (1 - cold); lum = 0.92f - 0.62f * cold; gone = clamp((t - 46 - 3 * rnd(i, 9)) / 3); show(m, i % 4 == 0 ? CinderModels.COAL : CinderModels.BIT, x, y, z, size);
+            if (s > 9 && i % 2 == 0) flame(m, x, y - 0.05f, z, (0.8f + 0.5f * rnd(i, 13)) * smooth((s - 9) / 3) * (1 - cold), t, i, 0, 0, 1);
             if (s > 5.4f && s < 9 && i % 2 == 0) flame(m, x, y - 0.1f, z, 0.6f * (1 - (s - 5.4f) / 3.6f), t, i, -0.8f * cos(a), -0.8f * sin(a), 1);
         }
         float hit = (t - 18.3f) / 10.5f;                                                                                                 // the first heap strikes: a crown of fire and golden sparks
@@ -243,7 +258,7 @@ final class CinderMoves {
 
     // ------------------------------------------------------------------ Ash Storm: 60 ticks, lands at 18. The urn, the wall of ash and the two old men in it
     private static final float[] URN = {0, .40f, .80f, .35f, 0,  5, .48f, 1.25f, .52f, .1f,  10, .47f, 1.42f, .52f, 2.55f,  22, .47f, 1.38f, .52f, 2.75f,  30, .30f, 1.48f, .52f, 2.6f};
-    private static final int AROUND = 19, UPWARD = 6;
+    private static final int AROUND = 17, UPWARD = 5;
     private static float wallR(float a, float h, float t) { return 4.05f + 0.10f * h + 0.42f * sin(a * 5 + h * 0.55f - t * 0.085f) + 0.20f * sin(a * 9 - h * 0.9f + t * 0.05f); }
     private static void storm(MagicMesh m, float t) {
         float hx = key(URN, 5, 1, t), hy = key(URN, 5, 2, t), hz = key(URN, 5, 3, t), lean = key(URN, 5, 4, t), have = smooth((t - 0.5f) / 3) * (1 - smooth((t - 30) / 6)), s = 0.80f;
@@ -262,8 +277,8 @@ final class CinderMoves {
         for (int layer = 0; layer < 2; layer++) {
             for (int j = 0; j < UPWARD; j++) for (int i = 0; i <= AROUND; i++) {
                 float a0 = TAU * i / AROUND, a = a0, back = 0.5f - 0.5f * sin(a), near = clamp(-sin(a)), up = spring((rise * 1.5f - 0.5f * back) / 1.0f) * (1 - 0.86f * smooth(fall * 1.1f)), v = j / (UPWARD - 1f), h = v * up * ((6.0f + 0.5f * sin(a * 3 + t * 0.04f)) * (1 - 0.55f * near * near)), r = wallR(a, h, t) * (0.72f + 0.28f * Math.min(1, up + fall)) + 1.1f * fall * (1 - v) + 0.05f * layer - 0.35f * near;
-                float ridge = 0.5f + 0.5f * sin(a * 5 + h * 0.55f - t * 0.085f), on = here * smooth(rise * 6) * (v > 0.9f ? 0.40f : v > 0.7f ? 0.78f : v > 0.1f ? 1 : 0.7f); a += 0.13f * h; int c = layer == 0 ? blend(0xFF5C504B, 0xFFBDB0A7, clamp(ridge * 0.85f + 0.22f * v)) : blend(FLAMING, EMBER, ridge);
-                m.node(cos(a) * r, 0.02f + h, SPOT + sin(a) * r, ((layer == 0 ? 64 : 128) + 1.5f + 61 * v) / 256, a0 / TAU * 2 - t * 0.006f + h * 0.03f, alpha(c, layer == 0 ? on : on * 0.85f * smooth(1.25f - 1.5f * ridge) * (0.75f + 0.25f * sin(t * 0.25f + a * 4))));
+                float ridge = 0.5f + 0.5f * sin(a * 5 + h * 0.55f - t * 0.085f), on = here * smooth(rise * 6) * (v > 0.9f ? 0.36f : v > 0.7f ? 0.76f : v > 0.1f ? 1 : 0.7f); a += 0.13f * h; { float vx = m.eye(0) - cos(a) * r, vz = m.eye(2) - SPOT - sin(a) * r; on *= 0.40f + 0.60f * smooth(2.2f * Math.abs(vx * cos(a) + vz * sin(a)) / Math.max(0.1f, len(vx, 0, vz))); } int c = layer == 0 ? blend(0xFF5C504B, 0xFFBDB0A7, clamp(ridge * 0.85f + 0.22f * v)) : blend(FLAMING, EMBER, ridge);
+                m.node(cos(a) * r, 0.02f + h, SPOT + sin(a) * r, (layer == 0 ? 65.5f + 61 * v : 129.5f + 29 * v) / 256, a0 / TAU * 2 - t * 0.006f + h * 0.03f, alpha(c, layer == 0 ? on : on * 0.85f * smooth(1.25f - 1.5f * ridge) * (0.75f + 0.25f * sin(t * 0.25f + a * 4))));
             }
             m.net(SIGN, false, AROUND + 1);
         }
@@ -271,15 +286,16 @@ final class CinderMoves {
         for (int k = 0; k < 2; k++) {                                                                                                // the two old men
             float come = spring((t - 12.5f - 1.2f * k) / 5.5f), a = k * PI - 0.62f + 0.028f * (t - 12), r = 4.65f, sad = 0.10f + 0.05f * sin(t * 0.11f + k), blink = span(frac(t / 23 + 0.4f * k) * 23, 9, 10.5f, 11.5f, 13), mouth = 0.5f + 0.5f * sin(t * 0.16f + k * 2), out = smooth((t - 42 - 2 * k) / 11); if (come <= 0 || out >= 1) continue;
             float x = cos(a) * r, y = 3.35f * come - 1.2f * (1 - come) - 1.6f * out + 0.10f * sin(t * 0.13f + k * 2), z = SPOT + sin(a) * r;
-            for (int part = 0; part < 4; part++) { along(cos(a), -sad, sin(a), 0.05f * sin(t * 0.09f + k)); gone = Math.max(1 - clamp(come), out); swing = part == 1 ? 0.55f * sin(t * 0.13f - 0.9f + k) : 0; float down = part == 2 ? -0.16f * mouth : part == 3 ? 0.30f - 0.40f * blink : part == 1 ? -0.05f * mouth : 0; only = part; show(m, CinderModels.FACE, x + ux * down, y + uy * down, z + uz * down, 1.06f); }
+            for (int part = 0; part < 4; part++) { along(cos(a), -sad, sin(a), 0.05f * sin(t * 0.09f + k)); gone = Math.max(1 - clamp(come), out); swing = part == 1 ? 0.55f * sin(t * 0.13f - 0.9f + k) : 0; tone = PALE; hot = part == 1 ? 0.62f : 0.42f; lum = 0.92f; float down = part == 2 ? -0.16f * mouth : part == 3 ? 0.30f - 0.40f * blink : part == 1 ? -0.05f * mouth : 0; only = part; show(m, CinderModels.FACE, x + ux * down, y + uy * down, z + uz * down, 1.06f); }
+            for (int j = 0; j < 7; j++) { float b = TAU * j / 7 + 0.3f, c = cos(b), d = sin(b), f = frac(t * 0.03f + j * 0.37f); puff(m, x - sin(a) * c * 1.35f + cos(a) * 0.15f, y - 0.5f + d * 1.75f + 0.5f * f, z + cos(a) * c * 1.35f + sin(a) * 0.15f, 0.55f + 0.25f * f, j % 2 == 0 ? 0xFFB3A69E : ASH, 0.8f * clamp(come) * (1 - out) * sin(PI * f)); }      // he is made of it: loose ash keeps rising off his rim
         }
         float hit = (t - 17.2f) / 9;                                                                                                 // it closes: ash bursts out along the ground and embers fly up
         if (hit > 0 && hit < 1) {
             float o = ease(hit * 1.4f), on = 1 - smooth((hit - 0.35f) / 0.65f); for (int k = 0; k < 13; k++) { float a = TAU * k / 13 + 0.1f, near = clamp(-sin(a)), r = 4.2f + (1.9f - 1.2f * near) * o; puff(m, cos(a) * r, 0.45f + 1.1f * o * (0.6f + 0.6f * rnd(k, 5)), SPOT + sin(a) * r, (0.95f + 0.75f * o) * (1 - 0.35f * near), k % 3 == 0 ? 0xFF6E625D : 0xFFB3A69E, on); }
             for (int k = 0; k < 12; k++) { float a = TAU * k / 12, r = 4.3f + 1.2f * o * rnd(k, 6), h = 0.6f + 5.4f * o * (0.5f + 0.6f * rnd(k, 7)); spark(m, cos(a) * r, h, SPOT + sin(a) * r, -sin(a) * 0.08f, 0.24f * (1 - hit), cos(a) * 0.08f, 0.05f, on); }
         }
-        int n = m.some(26, 12); float snow = span(t, 19, 26, 52, 59);                                                                // and it comes down like snow
-        for (int i = 0; i < n; i++) { float f = frac(rnd(i, 20) + t * (0.018f + 0.010f * rnd(i, 21))), a = TAU * rnd(i, 22) + 0.02f * t, r = 5.2f * (float) Math.sqrt(rnd(i, 23)); card(m, 3, cos(a) * r + 0.25f * sin(t * 0.16f + i), 5.4f * (1 - f) + 0.05f, SPOT + sin(a) * r * (sin(a) < 0 ? 0.8f : 1), 0.13f + 0.09f * rnd(i, 24), t * 0.07f * (rnd(i, 25) - 0.5f) + i, alpha(i % 5 == 0 ? EMBER : i % 2 == 0 ? PALE : DUSK, snow * smooth(f * 6) * smooth((1 - f) * 8))); }
+        int n = m.some(22, 12); float snow = span(t, 19, 26, 52, 59);                                                                // and it comes down like snow
+        for (int i = 0; i < n; i++) { float f = frac(rnd(i, 20) + t * (0.018f + 0.010f * rnd(i, 21))), a = TAU * rnd(i, 22) + 0.02f * t, r = 5.2f * (float) Math.sqrt(rnd(i, 23)); card(m, FLAKE, cos(a) * r + 0.25f * sin(t * 0.16f + i), 5.4f * (1 - f) + 0.05f, SPOT + sin(a) * r * (sin(a) < 0 ? 0.8f : 1), 0.13f + 0.09f * rnd(i, 24), t * 0.07f * (rnd(i, 25) - 0.5f) + i, alpha(i % 5 == 0 ? EMBER : i % 2 == 0 ? PALE : DUSK, snow * smooth(f * 6) * smooth((1 - f) * 8))); }
     }
 
     // ------------------------------------------------------------------ Rekindle: 60 ticks, lands at 20. Bellows, three breaths, a homely fire for everybody
@@ -297,33 +313,33 @@ final class CinderMoves {
             float hy = 1.12f * BS * (0.3f + 0.7f * Math.min(1.04f, there)), hz = BZ + 0.78f * BS * Math.min(1.04f, there); turn(0, -a, 0); deep = Math.min(1.04f, there); gone = out; spot(BX, hy, hz, 0, 0, -0.78f * BS * deep); show(m, CinderModels.LID, p[0], p[1], p[2], BS);
             if (blow > 0.02f) { for (int j = 0; j < 2; j++) { for (int i = 0; i < 6; i++) { float f = i / 5f; knot(BX + (j - 0.5f) * 0.24f * f, 0.77f - 0.30f * f + 0.07f * sin(f * 8 - t * 1.3f + j * 2), 2.66f + 1.45f * f, 0.07f + 0.30f * f, blow * smooth((1 - f) * 3)); } band(m, 0, 0.7f, -t * 0.17f + j * 0.4f, 1.15f, ASH, PALE, true); band(m, 0, 0.6f, -t * 0.2f + j * 0.4f, 0.6f, AMBER, WHITE, false); } }
         }
-        fire(m, t, BX, 0, 4.35f, 1.30f, 0.4f, true); int n = m.places < 0 ? 3 : m.places;
+        fire(m, t, BX, 0, 4.35f, 1.30f, 0.4f, true, true); int n = m.places < 0 ? 3 : m.places;
         for (int i = 0; i < n; i++) {
             float x = m.places < 0 ? i == 0 ? -2.6f : i == 1 ? 2.9f : -1.0f : m.place[i * 3], y = m.places < 0 ? 0 : m.place[i * 3 + 1], z = m.places < 0 ? i == 0 ? 1.8f : i == 1 ? 1.0f : 4.4f : m.place[i * 3 + 2], l = len(x, 0, z); if (len(x, y, z) < 0.6f) continue;
-            float fx0 = x + 0.98f * x / l, fz0 = z + 0.98f * z / l; fire(m, t, fx0, y, fz0, 0.86f, 1.1f + i * 1.7f, false); warmth(m, t, x, y, z, i);
-            if (blow > 0.02f && t > 8) for (int k = 0; k < 3; k++) { float f = frac(t * 0.16f + k * 0.33f), g = 1 - f; spark(m, BX * g + fx0 * f, 0.5f * g + (y + 0.3f) * f + 5.2f * f * g, 4.35f * g + fz0 * f, (fx0 - BX) * 0.05f, 0.45f * (0.5f - f), (fz0 - 4.35f) * 0.05f, 0.05f, blow * smooth(f * 8) * smooth(g * 8)); }
+            float fx0 = x + 0.98f * x / l, fz0 = z + 0.98f * z / l; fire(m, t, fx0, y, fz0, 0.86f, 1.1f + i * 1.7f, false, i < 2); warmth(m, t, x, y, z, i, i < 2 ? 3 : 2);
+            if (blow > 0.02f && t > 8) for (int k = 0; k < (i < 2 ? 3 : 1); k++) { float f = frac(t * 0.16f + k * 0.33f), g = 1 - f; spark(m, BX * g + fx0 * f, 0.5f * g + (y + 0.3f) * f + 5.2f * f * g, 4.35f * g + fz0 * f, (fx0 - BX) * 0.05f, 0.45f * (0.5f - f), (fz0 - 4.35f) * 0.05f, 0.05f, blow * smooth(f * 8) * smooth(g * 8)); }
         }
     }
-    /** A hearth of its own: a heap of embers in a ring of stones, logs, tripod, kettle. */
-    private static void fire(MagicMesh m, float t, float x, float y, float z, float s, float yaw, boolean big) {
+    /** A hearth of its own: a heap of embers in a ring of stones, logs, tripod, kettle (from the third ally on without the last two, so that four of them stay cheap). */
+    private static void fire(MagicMesh m, float t, float x, float y, float z, float s, float yaw, boolean big, boolean kettle) {
         float out = smooth((t - 49) / 9), come = spring((t - 3.5f) / 4), grow = grown(t), blow = breath(t), heat = clamp(0.15f + grow * 0.7f + 0.4f * blow) * (1 - smooth((t - 45) / 8)); if (come <= 0 || out >= 1) return;
         turn(yaw, 0, 0); gone = out; show(m, CinderModels.RING, x, y - 0.35f * s * (1 - Math.min(1, come)), z, s, 0);
         lum = 0.38f + 0.75f * heat; hot = 0.35f * heat; show(m, CinderModels.RING, x, y - 0.25f * s * (1 - Math.min(1, come)), z, s, 2);
         float log = clamp((t - 10.5f) / 3.5f), pot = clamp((t - 15) / 3.6f), boil = span(t, 25, 29, 46, 51), shake = boil * 0.05f * sin(t * 2.9f);
         if (log > 0) { turn(yaw, 0, 0); gone = out; hot = 0.12f * heat; show(m, CinderModels.LOGS, x, y + 1.6f * (1 - log) * (1 - log) + 0.06f, z, s * (0.6f + 0.4f * log)); }
-        if (pot > 0) { float h = 1.9f * (1 - pot) * (1 - pot) + 0.10f * sin(PI * clamp((t - 18.6f) / 3)); turn(yaw, 0, 0); gone = out; show(m, CinderModels.TRIPOD, x, y + h, z, s); turn(yaw + (big ? 0.9f : 0.3f), shake, shake); gone = out; tone = FLAMING; hot = 0.10f * heat; show(m, CinderModels.KETTLE, x, y + h + 0.86f * s + Math.abs(shake) * 0.4f, z, s); }
-        float die = 1 - smooth((t - 45) / 8), h = (0.25f * smooth((t - 6) / 3) + 0.70f * grow + 0.35f * blow + 0.50f * (float) Math.exp(-Math.max(0, t - 20) * 0.33f) * smooth((t - 18.4f) / 1.6f)) * die * s; int n = big ? 6 : 4;
+        if (pot > 0 && kettle) { float h = 1.9f * (1 - pot) * (1 - pot) + 0.10f * sin(PI * clamp((t - 18.6f) / 3)); turn(yaw, 0, 0); gone = out; show(m, CinderModels.TRIPOD, x, y + h, z, s); turn(yaw + (big ? 0.9f : 0.3f), shake, shake); gone = out; tone = FLAMING; hot = 0.10f * heat; show(m, CinderModels.KETTLE, x, y + h + 0.86f * s + Math.abs(shake) * 0.4f, z, s); }
+        float die = 1 - smooth((t - 45) / 8), h = (0.25f * smooth((t - 6) / 3) + 0.70f * grow + 0.35f * blow + 0.50f * (float) Math.exp(-Math.max(0, t - 20) * 0.33f) * smooth((t - 18.4f) / 1.6f)) * die * s; int n = big ? 5 : kettle ? 4 : 2;
         for (int k = 0; k < n; k++) { float a = TAU * k / n + yaw, r = k == 0 ? 0.05f : 0.36f; flame(m, x + cos(a) * r * s, y + 0.12f * s, z + sin(a) * r * s, h * (k == 0 ? 1.25f : 0.95f), t, k * 0.8f + yaw, -0.25f * cos(a), -0.25f * sin(a), 1); }
-        float hit = (t - 19.2f) / 8; if (hit > 0 && hit < 1) for (int k = 0; k < (big ? 10 : 6); k++) { float a = TAU * k / (big ? 10 : 6) + yaw, o = ease(hit * 1.5f), r = 1.35f * s * o * (0.5f + 0.6f * rnd(k, 31)); spark(m, x + cos(a) * r, y + 0.4f + 3.0f * s * o * (0.55f + 0.5f * rnd(k, 32)) - 1.2f * hit * hit, z + sin(a) * r, cos(a) * 0.10f, 0.22f - 0.3f * hit, sin(a) * 0.10f, 0.05f, 1 - smooth((hit - 0.5f) / 0.5f)); }
+        float hit = (t - 19.2f) / 8; if (hit > 0 && hit < 1) for (int k = 0; k < (big ? 9 : kettle ? 5 : 3); k++) { float a = TAU * k / (big ? 9 : kettle ? 5 : 3) + yaw, o = ease(hit * 1.5f), r = 1.35f * s * o * (0.5f + 0.6f * rnd(k, 31)); spark(m, x + cos(a) * r, y + 0.4f + 3.0f * s * o * (0.55f + 0.5f * rnd(k, 32)) - 1.2f * hit * hit, z + sin(a) * r, cos(a) * 0.10f, 0.22f - 0.3f * hit, sin(a) * 0.10f, 0.036f, 1 - smooth((hit - 0.5f) / 0.5f)); }
         m.light(x, y + 0.5f, z, 1.3f * s, FLAMING, 0.35f * heat * (1 - out));
-        if (boil > 0) {                                                                                                              // the kettle whistles: a jet from its spout that opens into steam
+        if (boil > 0 && kettle) {                                                                                                              // the kettle whistles: a jet from its spout that opens into steam
             float a = yaw + (big ? 0.9f : 0.3f), c = sin(a), d = cos(a), x0 = x + c * 0.66f * s, y0 = y + 1.10f * s, z0 = z + d * 0.66f * s;
             for (int k = 0; k < (big ? 6 : 4); k++) { float f = frac(t * 0.06f + k / (big ? 6f : 4f)), r = 1.0f * s * ease(f * 1.3f); puff(m, x0 + c * r, y0 + (0.75f * r + 0.9f * f * f) * 1.1f, z0 + d * r, (0.07f + 0.36f * f) * s, k % 2 == 0 ? 0xFFF4F0EC : 0xFFC9C4C4, boil * smooth(f * 10) * (1 - smooth((f - 0.45f) / 0.55f)) * 1.3f); }
         }
     }
     /** Warm light that runs up somebody from the feet. */
-    private static void warmth(MagicMesh m, float t, float x, float y, float z, int i) {
+    private static void warmth(MagicMesh m, float t, float x, float y, float z, int i, int bands) {
         float run = clamp((t - 19) / 7), on = 1 - smooth((t - 30) / 9); if (run <= 0 || on <= 0) return; float top = 2.5f * smooth(run), foot = 1.5f * smooth((t - 25) / 12);
-        for (int k = 0; k < 3; k++) { float a = TAU * k / 3 + i * 0.7f + 0.5f; for (int j = 0; j < 5; j++) { float f = j / 4f, h = mix(foot, top, f), r = 0.56f - 0.10f * f + 0.05f * sin(h * 4 - t * 0.5f + k); knot(x + cos(a) * r + 0.10f * sin(h * 2.6f - t * 0.35f + k), y + 0.05f + h, z + sin(a) * r, 0.24f * sin(PI * mix(0.12f, 1, f)) + 0.01f, on * 0.95f); } band(m, 0, 0.8f, -t * 0.09f + k * 0.3f, 1.2f, EMBER, AMBER, false); }
+        for (int k = 0; k < bands; k++) { float a = TAU * k / bands + i * 0.7f + 0.5f; for (int j = 0; j < 5; j++) { float f = j / 4f, h = mix(foot, top, f), r = 0.56f - 0.10f * f + 0.05f * sin(h * 4 - t * 0.5f + k); knot(x + cos(a) * r + 0.10f * sin(h * 2.6f - t * 0.35f + k), y + 0.05f + h, z + sin(a) * r, 0.24f * sin(PI * mix(0.12f, 1, f)) + 0.01f, on * 0.95f); } band(m, 0, 0.8f, -t * 0.09f + k * 0.3f, 1.2f, EMBER, AMBER, false); }
     }
 }
