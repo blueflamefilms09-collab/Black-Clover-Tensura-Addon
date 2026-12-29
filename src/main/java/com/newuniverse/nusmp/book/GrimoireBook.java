@@ -553,6 +553,7 @@ public abstract class GrimoireBook extends Skill {
 
     public static List<LivingEntity> around(ServerPlayer p, Vec3 c, double r0) {
         final double r = com.newuniverse.nusmp.devil.DevilM1.radius(p, r0);      // 5.99.0: a devil let in widens the spell
+        AshTraps.area(p, c, r);
         return p.serverLevel().getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r),
                 e -> e != p && e.isAlive() && !e.isSpectator() && !e.isAlliedTo(p) && e.distanceToSqr(c) <= r * r);
     }
@@ -561,6 +562,7 @@ public abstract class GrimoireBook extends Skill {
     public static List<LivingEntity> along(ServerPlayer p, Vec3 a, Vec3 b, double width) {
         width = com.newuniverse.nusmp.devil.DevilM1.radius(p, width);      // 5.99.0: a devil let in widens the beam
         a = com.newuniverse.nusmp.mana.zone.ZoneCast.fromOverride(p, a);      // Mana Zone upgrade: a beam that starts at the hand starts at the zone-cast origin
+        AshTraps.beam(p, a, b, width);
         List<LivingEntity> out = new ArrayList<>();
         Vec3 ab = b.subtract(a);
         double len2 = Math.max(1e-6, ab.lengthSqr());
