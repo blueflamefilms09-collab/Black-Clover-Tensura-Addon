@@ -66,4 +66,4 @@ A drawing of an Ultimate is sent in blocks (its radius, up to 24). A `burst` sta
 ## Known, still to do
 - **Hits can come before the picture.** Lines and rings hurt at tick 0, the picture strikes at tick 2 to 10. A bolt may reach a near foe before the drawn one does. Changing that means changing the timing of the spell: a question for the owner.
 - `follower_magic.fsh`, line 20 (`if (d <= 0.0) discard;`) should be `d <= 0.004`: rounding leaves thin specks of pieces that are already gone. It is the shader of all magic, so it is not changed here.
-- Magics whose shared look carries a number in the seed of its effects (Sand, Mist, Magma, Explosion, Storm, Steel, Sword, and the mixed signature spells) lose it when their page gets a line and the player keeps the old look. Check these before giving them a line. Ice and Wind have none.
+- An effect of a mixed signature spell (MIX_*) or one whose seed is the number of a body (black cat, Black Thunder) loses that mark in the tag: do not name these in a line. Everything else keeps its low 16 bits, and Sand, Mist, Magma, Explosion, Storm, Steel and Sword get their older shape back (`SpellArts.plain`).

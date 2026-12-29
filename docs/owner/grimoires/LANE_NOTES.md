@@ -1334,3 +1334,23 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - KNOWN: Closing Gate hurts at tick 0, the cube shuts at tick 10, and it runs its whole line through walls; Sealing Stamp's cube stays 40 ticks on a boss whose seal lasts 20; in first person the sealed player does not see the cracks on their own body; in Inverse Release the caster counts as one of the three friends shown.
 - ADMIN: `/anime_multiverse grimoire show <player> sealing <page>` with the switch on; `/multiverse ultimatetest ultimate_sealing 210`; `/sealcolor`. Pictures: `[shot-trio] [trio:cast:sealing|back:sealing]`. Tests `MagicArtsTest`, `SealCracksTest`, self-test `magic.ultimate.art`. Not seen in a game; `SealCracks` was not compiled against Minecraft here.
 - VORTEX (owner, 2026-12-29: don't touch): no line, no file and no number of it was changed; shared drawing code changed only for pages that have a line in `spell_arts.txt`.
+
+## The colour switch (owner: great cuts turn the screen to other colours for about a second and back)
+- NEW, shared: `ScreenColours` (the rules, tested without the game), `ColourSwitch` (draws it), shader `colour_switch`, `MagicArt.colours(spell, dur)`. No drawing asks for it yet; the slashes, Yami, Dimension Slash and Anti-Magic get their line when they are installed.
+- RULES: fast in (2 ticks), soft out, at most 22 ticks, once in 3 seconds for a player, never two at once, within 24 blocks of the caster or the foe. While it plays, and for a drawing that has it, `MagicScreen`'s short dim stays away, so the light changes only once.
+- OFF: `newLooks.colourSwitch` (default on, looks only) and the game's own "Hide Lightning Flashes". If the shader cannot be built or a draw fails once, the screen keeps its colours.
+- COST: only while it plays: one copy of the picture and one face a frame, about 8 MB of graphics memory at 1080p, given back at the end. No packet, no server work.
+- ADMIN / TEST: `/anime_multiverse colourswitch` (own screen only). `MagicArtsTest.theScreenTurnsOnceAndBack`.
+- The hand and the menus keep their colours. With a shader pack (Iris) it has not been looked at.
+- SEEDS: with a magic's new look off, an effect gets back what its seed said (roots, dice, words) and the older shape of Sand, Mist, Magma, Explosion, Storm, Steel and Sword (`SpellArts.plain`).
+
+## Magic Knights Entrance Exam, slice 5a and 5b (package `exam/`; plan: `docs/owner/wizard_tower_pack/04_EXAM.md`)
+- NEW: `/multiverse exam` opens the exam in one of four copies of the coliseum in the arena dimension (built once, 2,000 blocks a tick at most, from `coliseum.bin`). The duel: one of seven rivals (Sekke, Salim, Klaus, Leopold, Magna, Luck, Yuno; never the same twice), as strong as the player, casts the real pages of a real grimoire. Whoever is at one point of health first has lost; nobody dies.
+- NEW: the nine captains on their balcony, their hands, the result screen, one squad to choose, the stars once, and Yami's last question (a minute on your feet) when no hand goes up. Until the four small tests exist (slice 5c), the duel is the whole exam: it alone gives up to 40 of 100 points and the hand of the Black Bull at a win.
+- KEPT: health, magicule, effects and tools are given back after the duel. Items cannot be dropped in the coliseum. Leaving, a restart or a death ends it without a penalty and brings the player home.
+- SETTINGS: `anime_multiverse/exam-server.toml` (`exam.enabled` false = no exam, no "Applicant" label, nothing built). Players who had a grimoire before count as knights.
+- ADMIN: `/multiverse exam start <player> [test] | skip <player> | score <5 numbers> | pass <player> <squad> | squad <player> <squad or none> | reset <player> | rival <player> <name> | stopall | coliseum rebuild <1-4>`.
+- COST: at most 4 exams of 8 players; for each player one rival, for each exam nine still captains (at most 17 people in one place). Damage events ask one hash map. One packet per player and exam (the result). The screen: under 400 quads.
+- STAND-INS until their own looks are made: Sekke wears Finral's, Salim Gauche's, Rill Kiato's, Kaiser Marx's.
+- Self-tests: `exam.rules`, `exam.session`, `exam.build`. Pure: `ExamRulesTest`.
+- LIMITS: a healing spell or a push from a friend beside the ring is not blocked. A tool that breaks through something else than a blow (a bow at its last shot) is not given back.

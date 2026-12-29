@@ -1714,5 +1714,13 @@
   "advancement.anime_multiverse.followers.gift_tempest_dancer.title": "Tempest Dancer's Gift",
   "advancement.anime_multiverse.followers.gift_tempest_dancer.desc": "\"One step of mine for you. Do not count, listen.\" - the Tempest Dancer. Be given a skill by the Tempest Dancer.",
   "advancement.anime_multiverse.followers.gift_runebound_scholar.title": "Runebound Scholar's Gift",
-  "advancement.anime_multiverse.followers.gift_runebound_scholar.desc": "\"I have copied it out for you. Please, no fingerprints.\" - the Runebound Scholar. Be given a skill by the Runebound Scholar."
+  "advancement.anime_multiverse.followers.gift_runebound_scholar.desc": "\"I have copied it out for you. Please, no fingerprints.\" - the Runebound Scholar. Be given a skill by the Runebound Scholar.",
+  "advancement.anime_multiverse.arcs.exam_entered.title": "The Birds Do Not Like Me",
+  "advancement.anime_multiverse.arcs.exam_entered.desc": "\"If they peck you, just get louder!\" - Asta. Enter the exam ground.",
+  "advancement.anime_multiverse.arcs.exam_passed.title": "A Hand Goes Up",
+  "advancement.anime_multiverse.arcs.exam_passed.desc": "\"One hand is enough. I had one.\" - Asta. Pass the exam.",
+  "advancement.anime_multiverse.arcs.exam_nine.title": "Nine Hands",
+  "advancement.anime_multiverse.arcs.exam_nine.desc": "\"I will choose the road that leads to the top.\" - Yuno. Make all nine captains raise a hand.",
+  "advancement.anime_multiverse.arcs.exam_last.title": "Still Standing",
+  "advancement.anime_multiverse.arcs.exam_last.desc": "\"Good. Now surpass that.\" - Yami. Pass by the last question."
 }
