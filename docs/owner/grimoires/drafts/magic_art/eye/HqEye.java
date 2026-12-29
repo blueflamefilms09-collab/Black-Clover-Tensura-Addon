@@ -322,7 +322,7 @@ final class HqEye extends MagicArt {
     private static void field(MagicMesh m, float t, float dur, float r) {
         float left = out(t, dur, 10);
         flat(m, 0, G + 0.02f, 0, r * ease(t / 8), 0.14f, 44, S_ROSE, t * 0.01f, left); flat(m, 0, G + 0.025f, 0, r * 0.93f * ease(t / 9), 0.06f, 36, S_GOLD, -t * 0.015f, left);
-        for (int i = 0, k = m.some(17, 12); i < k; i++) { float a = i * 2.39996f, d = r * 0.88f * (float) Math.sqrt((i + 0.5f) / 17f), e = t - 2 - i * 0.6f; if (e < 0) continue; float x = cos(a) * d, z = sin(a) * d;
+        for (int i = 0, k = m.some(16, 12); i < k; i++) { float a = i * 2.39996f, d = r * 0.88f * (float) Math.sqrt((i + 0.5f) / 16f), e = t - 2 - i * 0.6f; if (e < 0) continue; float x = cos(a) * d, z = sin(a) * d;
             boolean shut = (t + i * 7) % 33 < 3; if (i % 5 == 0) eye(m, x, G + 0.07f, z, 1.7f * pop(e / 5) * left, a, -PI / 2, shut ? 0 : ease(e / 5)); else mini(m, x, G + 0.07f, z, 1.15f * pop(e / 5) * left, a, -PI / 2, shut || e < 3 ? 0 : 1); }
         for (int i = 0; i < 4; i++) { float a = i * PI / 2 + t * 0.025f, d = r * 0.55f, rise = sin(PI * clamp(frac(t / 60 + i * 0.25f))); mini(m, cos(a) * d, G + 0.3f + 1.5f * rise, sin(a) * d, 0.7f * rise * left, PI / 2 - a + 0.6f * sin(t * 0.2f + i), 0, 1); }
     }
