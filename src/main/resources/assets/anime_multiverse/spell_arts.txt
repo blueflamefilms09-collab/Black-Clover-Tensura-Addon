@@ -589,7 +589,7 @@ princess_healing_flower_garden PLANT_FX2=zone
 hundred_flowers PLANT_FX2=zone
 seed_bloom PLANT_FX1=hide PLANT_FX3=burst:30 PLANT_FX2=hide +cast@40>*0.9:28
 healing_bloom !prop PLANT_FX1=cast:22 PLANT_FX2=zone
-flower_sprite !prop PLANT_FX3=burst PLANT_FX2=hide +zone:600
+flower_sprite !prop PLANT_FX3=frontburst PLANT_FX2=hide +zone:600
 ivy_barrier PLANT_FX2=front:240
 petal_storm PLANT_FX2=zone
 magic_flower_bullet PLANT_FX1=hide PLANT_FX3=burst:32 PLANT_FX2=hide +cast@38>*0.9:28
