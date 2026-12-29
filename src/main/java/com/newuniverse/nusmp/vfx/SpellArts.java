@@ -17,9 +17,10 @@ import java.util.function.BooleanSupplier;
  * {@code :} other ticks, {@code !} only the first of the cast, the rest is hidden. {@code +part[@blocks][*power][:ticks]}: one effect more, sent when the page is cast; a cast flies that far from the eye,
  * a zone or burst stands where the caster looks, at most that far away; without {@code @} it follows the caster.
  * {@code run} = a cast that goes level over the ground, whatever the look's height. {@code >} (after the blocks): it ends at the first body on its way. {@code :+n}: n ticks longer than it is sent.
- * The word {@code !shot}: the page fires a Tensura projectile, which is not shown beside the drawing.
+ * The word {@code !shot}: the page fires a Tensura projectile, which is not shown beside the drawing. {@code !prop}: the same for the props it puts into the world ({@code prop.MagicPropEntity}).
  * {@code ~} is for the Ultimates ({@code ultimate.UltimateManager} sends these, the page's cast does not): {@code +zone~s} from the start of the wind-up, as long as it lasts; {@code +zone~-34:80} 34 ticks before the
  * release, {@code ~0} with it. They stand at the middle of the cast (on the foe it follows), and the power they are sent with is its radius in blocks.
+ * A page written {@code page/character} is the look only that character's grimoire gives it ({@link #of(String, String, String, float)}).
  * An effect that is not named keeps its look. Each client picks the look for each art ({@link #show}, new-looks-client.toml); not picked, or {@code visual.flowingMagic} off = the old look, nothing hidden and nothing added.
  * Looks only: damage and timing stay.
  */
@@ -35,11 +36,13 @@ public final class SpellArts {
         public int lasts(int sent) { return ticks > 0 ? ticks : sent - ticks; }
     }
     /** One page: {@code uses} by the ordinal of the shape (null = left alone), {@code more} = sent in addition. */
-    public record Row(String art, String book, String page, Use[] uses, List<Use> more, boolean shot) {}
+    public record Row(String art, String book, String page, Use[] uses, List<Use> more, boolean shot, boolean prop) {}
     /** One cast of a page, for as long as anything of it still runs. */
     public static final class Cast {
         final int row; final float yaw; final java.util.BitSet sent = new java.util.BitSet();
         Cast(int row, float yaw) { this.row = row; this.yaw = yaw; }
+        /** The page as the table writes it. */
+        public String page() { return ROWS.get(row).page; }
     }
 
     public static final List<Row> ROWS = read();
@@ -70,6 +73,12 @@ public final class SpellArts {
 
     public static Cast now() { return now; }
 
+    /** The same for somebody who holds the grimoire of that character (null = of nobody): a line {@code <page>/<character>} is that character's own look of the page, everybody else gets the plain line. */
+    public static Cast of(String book, String page, String who, float yaw) {
+        Cast own = who == null ? null : of(book, page + "/" + who, yaw);
+        return own != null ? own : of(book, page, yaw);
+    }
+
     /** A cast of this page by somebody who looks along {@code yaw}, or null if it has no drawing of its own. */
     public static Cast of(String book, String page, float yaw) { Integer row = BY_PAGE.get(book + "/" + page); return row == null ? null : new Cast(row, yaw); }
 
@@ -84,6 +93,12 @@ public final class SpellArts {
         Cast cast = now;
         return cast == null ? run : () -> during(cast, () -> { run.run(); return true; });
     }
+
+    /** For a prop that is spawned now: the row whose drawing takes its place, or -1. */
+    public static int propRow() { return now != null && ROWS.get(now.row).prop ? now.row : -1; }
+
+    /** Does this client draw that row, so that its props are not shown? */
+    public static boolean hidesProp(int row) { return row >= 0 && row < ROWS.size() && shown(ROWS.get(row)); }
 
     /** The seed of an effect sent now: tagged with the spell that sends it, or as it was. */
     static long seed(int shape, long seed) {
@@ -127,14 +142,15 @@ public final class SpellArts {
                 if (w[0].equals("@")) { art = w[1]; book = w[2]; continue; }
                 Use[] uses = new Use[VfxShape.values().length];
                 List<Use> more = new ArrayList<>();
-                boolean shot = false;
+                boolean shot = false, prop = false;
                 for (int i = 1; i < w.length; i++) {
                     if (w[i].equals("!shot")) { shot = true; continue; }
+                    if (w[i].equals("!prop")) { prop = true; continue; }
                     if (w[i].startsWith("+")) { more.add(use(w[i].substring(1))); continue; }
                     int eq = w[i].indexOf('=');
                     uses[VfxShape.valueOf(w[i].substring(0, eq)).ordinal()] = use(w[i].substring(eq + 1));
                 }
-                rows.add(new Row(art, book, w[0], uses, List.copyOf(more), shot));
+                rows.add(new Row(art, book, w[0], uses, List.copyOf(more), shot, prop));
             }
         } catch (Exception e) {
             org.slf4j.LoggerFactory.getLogger(SpellArts.class).error("spell_arts.txt could not be read, the spells keep their shared looks", e);

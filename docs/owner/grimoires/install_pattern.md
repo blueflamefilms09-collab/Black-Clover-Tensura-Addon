@@ -33,6 +33,8 @@ Ice was the first, Wind the second. Both are built in and **switched off**: ever
 | `+zone~s` | only for an Ultimate: from the start of the wind-up, as long as it lasts |
 | `+zone~-34:80` / `~0` | only for an Ultimate: 34 ticks before the release / with it. Its size is the radius of the spell in blocks |
 | `!shot` | the Tensura projectile of this page is not shown beside the drawing; it still flies and hits on the server |
+| `!prop` | the model this page puts into the world (swords, whip, lamp, bird) is not shown beside the drawing, on clients that show the drawing |
+| `<page>/<character>` instead of the page | the look only that character's grimoire gives this page (Luck: `lightning_surge/luck`); everybody else gets the plain line. The drawing lists the name in its `pages()` too |
 
 ## Ultimates
 `UltimateManager` keeps the cast of the page and sends its pictures under it. Drawings of a closing seal follow the foe; if the wind-up breaks off, one packet ends them. At most 10 packets more for one cast, usually 1 or 2. Self-test `magic.ultimate.art`; in the game `/multiverse ultimatetest <id> <ticks>`.

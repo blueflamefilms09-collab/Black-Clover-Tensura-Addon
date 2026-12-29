@@ -78,6 +78,15 @@ class MagicArtsTest {
         assertTrue(lance.shot() && !prison.shot());
         assertTrue(lance.more().get(0).body() && !lance.more().get(0).level() && lance.more().get(0).blocks() == 24);
         assertTrue(fangs.more().get(0).level());
+        SpellArts.Row blades = row("judgment"), speed = row("light_speed");                    // !prop: the drawing takes the place of what the page puts into the world, on clients that show it
+        assertTrue(blades.prop() && !speed.prop());
+        int at = SpellArts.ROWS.indexOf(blades);
+        SpellArts.during(SpellArts.of("book_light", "judgment", 0), () -> { assertEquals(at, SpellArts.propRow()); return true; });
+        SpellArts.during(SpellArts.of("book_light", "light_speed", 0), () -> { assertEquals(-1, SpellArts.propRow()); return true; });
+        assertEquals(-1, SpellArts.propRow());
+        assertFalse(SpellArts.hidesProp(at) || SpellArts.hidesProp(-1) || SpellArts.hidesProp(9999));
+        SpellArts.show(SpellArts.arts());
+        try { assertTrue(SpellArts.hidesProp(at)); } finally { SpellArts.show(java.util.Set.of()); }
         SpellArts.Use held = prison.uses()[com.newuniverse.nusmp.vfx.VfxShape.ICE_FX2.ordinal()];
         assertEquals(74, held.lasts(60)); assertEquals(45, lance.more().get(0).lasts(20)); assertEquals(18, new SpellArts.Use(0, 1, 0, false, -1, false, false, SpellArts.Use.CAST).lasts(18));
         SpellArts.Use coffin = row("ultimate_ice").more().get(0);
@@ -85,6 +94,14 @@ class MagicArtsTest {
         assertTrue(!lance.more().get(0).due(500, 100), "sent with the cast of its page, never by a wind-up");
         assertTrue(new SpellArts.Use(0, 1, 0, false, -1, false, false, SpellArts.Use.START).due(0, 170));
         assertTrue(SpellArts.stops(SpellLooks.tag(SpellLooks.COUNT, SpellLooks.HIDE | SpellLooks.EXTRA, 5)) && !SpellArts.stops(SpellLooks.tag(SpellLooks.COUNT, SpellLooks.HIDE, 5)));
+    }
+
+    /** Luck's look of a shared page comes with his grimoire only; a page without a look of his is the same for everybody. */
+    @Test void aCharactersOwnLook() {
+        assertEquals("lightning_surge/luck", SpellArts.of("book_lightning", "lightning_surge", "luck", 0).page());
+        for (String who : new String[]{null, "gadjah", "noelle"}) assertEquals("lightning_surge", SpellArts.of("book_lightning", "lightning_surge", who, 0).page());
+        assertEquals("chain", SpellArts.of("book_lightning", "chain", "luck", 0).page());
+        assertNull(SpellArts.of("book_lightning", "thunder_fiend", "luck", 0));
     }
     private static SpellArts.Row row(String page) { return SpellArts.ROWS.stream().filter(r -> r.page().equals(page)).findFirst().orElseThrow(); }
 
@@ -140,7 +157,7 @@ class MagicArtsTest {
             int id = (FlowTrios.SPELLS + SpellLooks.COUNT + row) * 3;
             for (int part : new int[]{SpellLooks.ZONE, SpellLooks.BURST}) assertEquals(20, FlowTrios.size(id + part, 20, 100, 1));
             assertEquals(4, FlowTrios.size(id + SpellLooks.CAST, 20, 100, 24));
-            assertEquals(SpellArts.ROWS.get(row).page().equals("ultimate_wind") ? 0 : 1, MagicArts.lift(row));
+            assertEquals(SpellArts.ROWS.get(row).page().equals("ultimate_wind") || SpellArts.ROWS.get(row).page().equals("ultimate_lightning") ? 0 : 1, MagicArts.lift(row));
         }
     }
 }
