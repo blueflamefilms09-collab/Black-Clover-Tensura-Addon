@@ -14,4 +14,4 @@ hypnotic_gaze EYE_FX2=cast:30
 dazzle_sweep EYE_FX1=cast:22
 silencing_gaze EYE_FX1=cast:26
 watchful_circle EYE_FX2=zone*3:80!
-ultimate_eye EYE_FX2=hide EYE_FX3=hide VORTEX=hide +front~s:252
+ultimate_eye EYE_FX2=hide EYE_FX3=hide +front~s:252

@@ -12,9 +12,10 @@ final class HqPoison extends MagicArt {
     private static final float W0 = 456, W1 = 456;
     @Override String[] pages() { return PAGES; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
+        int from = m.quads();
         G = -1.5f; if (len < 0.6f) { wisp(m, HX, HY, HZ, 0.28f, t, dur, 8, 3, VIOL); return true; }
         switch (spell) { case BOLT -> badgers(m, t, dur, len); case CURTAIN -> curtain(m, t, dur); case NOVA -> basilisk(m, t, dur, len); case ACID -> acid(m, t, dur, len); case FRUIT -> fruit(m, t, dur, len); case NEEDLE -> needles(m, t, dur, len);
-            case SPIT -> spit(m, t, dur, len); case BURROW -> burrow(m, t, dur, len); case WITHER -> wither(m, t, dur, len); case STREAM -> stream(m, t, dur, len); default -> { return false; } } return true;
+            case SPIT -> spit(m, t, dur, len); case BURROW -> burrow(m, t, dur, len); case WITHER -> wither(m, t, dur, len); case STREAM -> stream(m, t, dur, len); default -> { return false; } } if (spell == CURTAIN) part(m, from); return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0.02f;
@@ -71,6 +72,12 @@ final class HqPoison extends MagicArt {
     private static void lit(MagicMesh m, int from) {
         for (int i = from; i < m.quads(); i++) { int p = i * 12; float ax = m.pos[p + 3] - m.pos[p], ay = m.pos[p + 4] - m.pos[p + 1], az = m.pos[p + 5] - m.pos[p + 2], bx = m.pos[p + 9] - m.pos[p], by = m.pos[p + 10] - m.pos[p + 1], bz = m.pos[p + 11] - m.pos[p + 2], nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, l = 1 / Math.max(1e-9f, (float) Math.sqrt(nx * nx + ny * ny + nz * nz)); if (nx * (m.eye(0) - m.pos[p]) + ny * (m.eye(1) - m.pos[p + 1]) + nz * (m.eye(2) - m.pos[p + 2]) < 0) l = -l;
             float k = 0.60f + 0.50f * clamp(0.42f - 0.30f * nx * l + 0.66f * ny * l + 0.28f * nz * l); for (int c = i * 4; c < i * 4 + 4; c++) m.col[c] = shade(m.col[c], k); }
+    }
+    /** In the caster's own view a wall or cloud parts ahead of them: faces in the middle of the view are folded away. */
+    private static void part(MagicMesh m, int from) {
+        if (!own(m, 0, 0)) return;
+        for (int q = from; q < m.quads(); q++) { int i = q * 12; float x = (m.pos[i] + m.pos[i + 3] + m.pos[i + 6] + m.pos[i + 9]) / 4, z = (m.pos[i + 2] + m.pos[i + 5] + m.pos[i + 8] + m.pos[i + 11]) / 4;
+            if (x > 0 && Math.abs(z) < x * 0.45f) for (int k = 3; k < 12; k++) m.pos[i + k] = m.pos[i + k % 3]; }
     }
     private static final PaintFigure BADGER = fg("badger"), BASILISK = fg("basilisk"), TOAD = fg("toad"), STINGT = fg("sting"), CLAW = fg("claw"), HOUSE = fg("house"), DOLL = fg("doll"), HAND = fg("hand"),
         MASK = fg("mask"), BOTTLE = fg("bottle"), CAULDRON = fg("cauldron"), BOMBF = fg("bomb"), NEEDLEF = fg("needle");

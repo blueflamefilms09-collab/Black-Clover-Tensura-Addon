@@ -16,14 +16,16 @@ final class HqFungus extends MagicArt {
         switch (spell) { case STRIKE -> strikeFly(m, t, dur, len); case SPORE -> podFly(m, t, dur, len); case HEAVYP -> heavyFly(m, t, dur, len); case RUN -> runFly(m, t, dur, len); case CLOUD -> cloudFly(m, t, dur, len); case TOWER -> towerFly(m, t, dur, len); case BARRAGE -> puffFly(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
+        int from = m.quads();
         G = 0.02f;
         switch (spell) { case SPORE -> patch(m, t, dur, Math.max(2, r)); case ROOTS -> roots(m, t, dur, Math.max(6, r)); case HEAVYP -> pinned(m, t, dur); case RUN -> troop(m, t, dur); case TALKP -> talking(m, t, dur, Math.max(4, Math.min(14, r))); case ARMOUR -> armourRing(m, t, dur);
-            case WALL -> wall(m, t, dur); case MEND -> mend(m, t, dur, Math.max(2.5f, r)); case CLOUD -> morels(m, t, dur, Math.max(2.5f, r)); case TOWER -> tower(m, t, dur); case BLOOM -> bloom(m, t, dur, Math.max(4, r)); case DEATHG -> deathGarden(m, t, dur, Math.max(3, r)); case ULTIMATE -> apocalypse(m, t, dur); default -> { return false; } } return true;
+            case WALL -> wall(m, t, dur); case MEND -> mend(m, t, dur, Math.max(2.5f, r)); case CLOUD -> morels(m, t, dur, Math.max(2.5f, r)); case TOWER -> tower(m, t, dur); case BLOOM -> bloom(m, t, dur, Math.max(4, r)); case DEATHG -> deathGarden(m, t, dur, Math.max(3, r)); case ULTIMATE -> apocalypse(m, t, dur); default -> { return false; } } if (spell == WALL) part(m, from); return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
+        int from = m.quads();
         G = -0.97f;
         switch (spell) { case STRIKE -> strikeHit(m, t, dur); case SPORE -> sporeBoom(m, t, dur); case HEAVYP -> heavyHit(m, t, dur); case RUN -> runHit(m, t, dur); case TALKP -> shout(m, t, dur); case ARMOUR -> armourUp(m, t, dur); case WALL -> wallUp(m, t, dur);
-            case MEND -> mendUp(m, t, dur); case CLOUD -> cloudBoom(m, t, dur); case TOWER -> towerHit(m, t, dur); case BLOOM -> bloomUp(m, t, dur); case BOUNCE -> bounce(m, t, dur); case BARRAGE -> puffPop(m, t, dur); default -> { return false; } } return true;
+            case MEND -> mendUp(m, t, dur); case CLOUD -> cloudBoom(m, t, dur); case TOWER -> towerHit(m, t, dur); case BLOOM -> bloomUp(m, t, dur); case BOUNCE -> bounce(m, t, dur); case BARRAGE -> puffPop(m, t, dur); default -> { return false; } } if (spell == WALL) part(m, from); return true;
     }
     @Override float blow(int spell, float dur) { return switch (spell) { case ULTIMATE -> dur > 200 ? 180 : -1; default -> -1; }; }
     static final int WHITE = 0xFFFFFFFF, DUST = 0xFF8E7F70, MUD = 0xFF5A4238, SOIL = 0xFF6B4A32, TURF = 0xFF5C8A3A;
@@ -71,6 +73,12 @@ final class HqFungus extends MagicArt {
     private static void lit(MagicMesh m, int from) {
         for (int i = from; i < m.quads(); i++) { int p = i * 12; float ax = m.pos[p + 3] - m.pos[p], ay = m.pos[p + 4] - m.pos[p + 1], az = m.pos[p + 5] - m.pos[p + 2], bx = m.pos[p + 9] - m.pos[p], by = m.pos[p + 10] - m.pos[p + 1], bz = m.pos[p + 11] - m.pos[p + 2], nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, l = 1 / Math.max(1e-9f, (float) Math.sqrt(nx * nx + ny * ny + nz * nz)); if (nx * (m.eye(0) - m.pos[p]) + ny * (m.eye(1) - m.pos[p + 1]) + nz * (m.eye(2) - m.pos[p + 2]) < 0) l = -l;
             float k = 0.60f + 0.50f * clamp(0.42f - 0.30f * nx * l + 0.66f * ny * l + 0.28f * nz * l); for (int c = i * 4; c < i * 4 + 4; c++) m.col[c] = shade(m.col[c], k); }
+    }
+    /** In the caster's own view a wall or cloud parts ahead of them: faces in the middle of the view are folded away. */
+    private static void part(MagicMesh m, int from) {
+        if (!own(m, 0, 0)) return;
+        for (int q = from; q < m.quads(); q++) { int i = q * 12; float x = (m.pos[i] + m.pos[i + 3] + m.pos[i + 6] + m.pos[i + 9]) / 4, z = (m.pos[i + 2] + m.pos[i + 5] + m.pos[i + 8] + m.pos[i + 11]) / 4;
+            if (x > 0 && Math.abs(z) < x * 0.28f) for (int k = 3; k < 12; k++) m.pos[i + k] = m.pos[i + k % 3]; }
     }
     private static final PaintFigure RED = fg("red"), BROWN = fg("brown"), TAN = fg("tan"), GLOW = fg("glow"), DEATH = fg("death"), HEAVY = fg("heavy"), TALK = fg("talk"), RUNNER = fg("runner"),
         GIANT = fg("giant"), PUFF = fg("puff"), FLAP = fg("flap"), POD = fg("pod"), SHELF = fg("shelf"), SKULL = fg("skull"), MOREL = fg("morel");

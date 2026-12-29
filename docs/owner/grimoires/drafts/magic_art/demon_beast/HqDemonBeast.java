@@ -203,7 +203,7 @@ final class HqDemonBeast extends MagicArt {
     // ------------------------------------------------------------------ Demon Porcupine's Stingers: the back bristles, the quills fly
     /** Seven quills in a fan, as the server sends them. */
     private static void stingers(MagicMesh m, float t, float dur, float len) {
-        float left = 1 - smooth((t - dur + 2) / 2); for (int k = 0; k < 7; k++) { float off = (k - 3) * 0.09f, l = 1 / (float) Math.sqrt(1 + off * off), d = 1.0f + 1.5f * t, x = d * l, z = d * off * l, y = -0.10f - 0.10f * (k % 2); if (d > len) continue; float b = ease(t / 1.2f);
+        float left = 1 - smooth((t - dur + 2) / 2); for (int k = 0; k < 7; k++) { float off = (k - 3) * 0.09f, l = 1 / (float) Math.sqrt(1 + off * off), d = (own(m, 0, 0) ? 2.9f : 1.0f) + 1.5f * t, x = d * l, z = d * off * l, y = -0.10f - 0.10f * (k % 2); if (d > len) continue; float b = ease(t / 1.2f);
             quill(m, x - 1.15f * l, y, z - 1.15f * off * l, 1, 0.02f * (k % 3 - 1), off, 1.7f * b, 0.115f * (0.4f + 0.6f * clamp(t / 3)), left); lock(m, x - 1.0f, y, z - off, -1, 0.10f * (k % 3 - 1), -off, (0.3f + Math.min(0.4f, 0.15f * t)) * b, 0.07f, 0, k, left); m.light(x + 0.15f, y, z, 0.20f, VIOLET, 0.5f * left); }
     }
     /** What stands behind the caster while they fly: the porcupine itself, all quills up. */

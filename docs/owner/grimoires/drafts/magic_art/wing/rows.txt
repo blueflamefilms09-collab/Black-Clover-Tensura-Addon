@@ -13,4 +13,4 @@ wing_soaring_leap WING_FX3=front*3:30
 wing_talon_rake WING_FX1=cast:26
 feather_mantle WING_FX2=frontburst:200
 skyward_gale WING_FX2=front*3:38 MAGIC_CIRCLE=hide
-ultimate_wing WING_FX2=hide WING_FX3=hide VORTEX=hide +front~s:222
+ultimate_wing WING_FX2=hide WING_FX3=hide +front~s:222

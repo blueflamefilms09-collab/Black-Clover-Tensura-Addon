@@ -13,4 +13,4 @@ scale_slide SCALE_FX1=cast:22
 scale_cyclone SCALE_FX3=zone*5:34
 scale_dragon_tail SCALE_FX1=cast:26
 scale_reef SCALE_FX2=zone MAGIC_CIRCLE=hide
-ultimate_scale SCALE_FX2=hide SCALE_FX3=hide VORTEX=hide +front~s:252
+ultimate_scale SCALE_FX2=hide SCALE_FX3=hide +front~s:252

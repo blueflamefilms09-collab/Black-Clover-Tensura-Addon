@@ -13,4 +13,4 @@ thrashing_vines VINE_FX3=cast:24 VINE_FX2=hide
 vine_whirl VINE_FX2=zone*3
 sapping_vine VINE_FX1=cast VINE_FX3=frontburst:26 VINE_FX2=hide
 creeping_overgrowth MAGIC_CIRCLE=zone*1.6:100 VINE_FX2=hide
-ultimate_vine VINE_FX2=hide VINE_FX3=hide VORTEX=hide +front~s:262
+ultimate_vine VINE_FX2=hide VINE_FX3=hide +front~s:262
