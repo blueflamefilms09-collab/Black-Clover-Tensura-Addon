@@ -393,3 +393,8 @@ The owner: "Sure" to "Should I start on the Dark Djinns' entrances?" (each one i
 - **KEPT:** the black rukh that gathers, the dark way to fly, the dark Extreme Magics, all numbers. With `djinnBlockyArmour` or `djinnLookClassic` the plates fly in as before.
 - Cost: the light entrances' (at most 34 pictures of two quads for three seconds, or the act's own bound in `DjinnActTest.noMomentOfAnActIsHeavy`); no entities, no packets, fewer particles than before.
 - Test: `/multiverse djinn dark on`, then `/multiverse djinn phase 1`, `2`, `3` and `0`; pictures: scene `djinn` with `CLIENTSHOT_VIDEO=darkmoves` and `CLIENTSHOT_DJINNS=<id,...>`; offline: `tools/blender/djinn/summon_film.py`.
+
+**Seen in the real client:** half and full equip of all 36, front view and own view (`docs/previews/djinn_armour/dark_entrances_1..6.jpg`); the last film has every change in it.
+**Not seen:** several players at once, taking the dark armour off, the sounds, a real graphics card.
+**Tests:** the targeted sweep (Djinn, visual upgrade, particle, ServerSafetyTest, PerfSourceScanTest) is green: 438 tests, 0 failed.
+**Not merged:** waits for the owner's yes.
