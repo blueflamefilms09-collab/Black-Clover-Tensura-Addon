@@ -1,6 +1,6 @@
 import re
 k=open('kit.py').read()
-if 'wood' not in k:
+if 'lacquered' not in k:
     k=k.replace("Image.fromarray(A)","""# 256..384: old lacquered planks as light and dark only (32 px a plank, chips, nail heads); 384..512: forged iron with rivets, below it chain links seen flat
 r = np.kron(noise(16, 128, 5, 2), np.ones((8, 1))) * .30 + .62 + .10 * np.floor(g.random((128, 128)) * 3) / 2; x = np.arange(128); r *= np.array([.92, 1.05, .86, 1.0])[x // 32]; r[:, x % 32 < 2] *= .28; r[:, x % 32 == 2] *= 1.25; r[noise(128, 128, 5, 3) > .80] *= .45; r[8:11, x % 32 == 16] = .2; r[116:119, x % 32 == 16] = .2; put(0, 128, 256, 384, np.clip(r, 0, 1)[..., None] * 255 * np.ones(3))
 r = .55 + .30 * noise(64, 128, 4, 4) + .12 * g.random((64, 128)); y, x = np.mgrid[0:64, 0:128]; q = np.hypot(x % 16 - 8, y % 16 - 8); r[q < 3] = 1; r[(q >= 3) & (q < 4.2)] = .25; put(0, 64, 384, 512, np.clip(r, 0, 1)[..., None] * 255 * np.ones(3))
@@ -42,4 +42,7 @@ r("snap(m, 0, -0.17f * p + h * 0.7f, 0, 0.5f * p","snap(m, 0, -0.05f * p + h * 0
 r('case 13 -> gash(m, 0, 0.05f, 0, 1.25f * p * ease((t + 0.4f) / 1.4f) * (1 - 0.6f * smooth((t - 12) / 9)), ease((t + 0.3f) / 2) * (1 - smooth((t - 9) / 9)), 0.55f, 3);','case 13 -> stabbed(m, t, dur, p);')
 a=s.index("    // ------------------------------------------------------------------ everybody, the plain spells")
 s=s[:a]+open('plain.txt').read()
+r('"unopening_red_room", "crevice_men"}','"unopening_red_room", "crevice_men", "different_dimension_sphere", "ultimate_spatial"}')
+r('case 17 -> redRoom(m, t, dur, r);','case 17 -> redRoom(m, t, dur, r); case 19 -> sphere(m, t, dur, r); case 20 -> edgeRises(m, t, dur, r);')
+r('case 16 -> punched(m, t, dur, p);','case 16 -> punched(m, t, dur, p); case 20 -> collapse(m, t, dur, p);')
 open('HqSpatial.java','w').write(s)

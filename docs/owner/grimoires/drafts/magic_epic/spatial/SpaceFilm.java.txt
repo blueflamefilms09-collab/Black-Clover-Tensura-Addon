@@ -14,7 +14,7 @@ public class SpaceFilm extends EpicFilm {
     static Ev burst(float t0, float x, float y, float z, float size, float dur) { return new Ev("burst", t0, x, y, z, false, false, 1, size, dur); }
     static Ev worn(float dur, float size) { return new Ev("zone", 0, 0, 0, 0, false, true, 1, size, dur); }
     static int own;
-    static boolean first1;
+    static boolean first1, near;
     static float[] guard(float[] a, int s) { return new float[]{Math.max(.25f, a[0]), Math.max(-.55f, a[1]), s * Math.max(-.2f, Math.min(.45f, s * a[2]))}; }
     static Tex STEVE;
     /** One part of the plain player: a box with its piece of the skin (u, v and its size in pixels). */
@@ -68,6 +68,10 @@ public class SpaceFilm extends EpicFilm {
                 STILL, new Ev[]{new Ev("zone", 0, 8.5f, 0, .5f, false, false, 1, 1.5f, 66, .35f)}, new float[][]{{3, .3f}}, new float[]{}, foes(8.5f, .5f, 999));
             case "crevice_men" -> new Scene("Crevice Men", PLAIN, 30, 6, false, new float[][]{STAND, {.01f, .05f, .06f, 0, .15f, .45f, -.80f, .15f, .1f, -.95f, -.25f, .12f, .18f, -.14f, -.18f, 0, 0}, {2.5f, .06f, .02f, -.1f, 0, .80f, .30f, .10f, .1f, -.95f, -.25f, .18f, .20f, -.18f, -.18f, 0, 0}, {11, .05f, .02f, -.1f, 0, .80f, .20f, .10f, .1f, -.95f, -.25f, .18f, .20f, -.18f, -.18f, 0, 0}, {14, .04f, .05f, 0, .1f, .55f, -.75f, .15f, .1f, -.95f, -.25f, .14f, .18f, -.14f, -.18f, 0, 0}, at(26, STAND)},
                 STILL, new Ev[]{cast(0, 0, 1.6f, 0, 16, 1.2f, 18)}, new float[][]{}, new float[]{}, foes(9.6f, 0, 999));
+            case "different_dimension_sphere" -> new Scene("Different Dimension Sphere", PLAIN, 68, 6, false, new float[][]{STAND, {.01f, .02f, 0, .1f, 0, .80f, .05f, .40f, .1f, -.95f, -.25f, .08f, .18f, -.10f, -.18f, 0, 0}, {2.5f, .05f, .05f, -.15f, 0, .95f, .10f, -.02f, .1f, -.95f, -.25f, .16f, .20f, -.16f, -.18f, 0, 0}, {12, .03f, .02f, -.1f, 0, .85f, .05f, .05f, .1f, -.95f, -.25f, .14f, .20f, -.14f, -.18f, 0, 0}, {50, .03f, .02f, -.1f, 0, .85f, .05f, .05f, .1f, -.95f, -.25f, .14f, .20f, -.14f, -.18f, 0, 0}, {55, .06f, .06f, .1f, .1f, .70f, -.55f, .10f, .1f, -.95f, -.25f, .16f, .20f, -.16f, -.18f, 0, 0}, at(64, STAND)},
+                STILL, new Ev[]{new Ev("zone", 0, 8.5f, 0, .5f, false, false, 1, 1.5f, 60, 0)}, new float[][]{{57, .4f}}, new float[]{}, foes(8.5f, .5f, 999));
+            case "ultimate_spatial" -> new Scene("World's Edge Collapse", PLAIN, 232, 7, false, new float[][]{STAND, {6, .06f, .10f, 0, .2f, .35f, -.90f, .10f, .35f, -.90f, -.10f, .10f, .22f, -.12f, -.22f, 0, 0}, {18, .10f, .06f, 0, .1f, .45f, -.75f, .30f, .45f, -.75f, -.30f, .12f, .26f, -.12f, -.26f, 0, 0}, {95, .04f, -.05f, 0, -.1f, .55f, .30f, .75f, .55f, .30f, -.75f, .12f, .26f, -.12f, -.26f, 0, 0}, {150, .02f, -.12f, 0, -.25f, .30f, .92f, .30f, .30f, .92f, -.30f, .12f, .26f, -.12f, -.26f, 0, 0}, {168, .02f, -.14f, 0, -.25f, .10f, .98f, .12f, .10f, .98f, -.12f, .12f, .26f, -.12f, -.26f, 0, 0}, {171, .22f, .22f, 0, .2f, .55f, -.80f, .20f, .55f, -.80f, -.20f, .16f, .28f, -.16f, -.28f, 0, 0}, {195, .16f, .14f, 0, .1f, .50f, -.80f, .25f, .50f, -.80f, -.25f, .16f, .28f, -.16f, -.28f, 0, 0}, at(226, STAND)},
+                STILL, new Ev[]{new Ev("zone", 0, 0, 0, 0, false, false, 1, 12, 170, 0), burst(170, 0, 0, 0, 18, 60)}, new float[][]{{171.5f, 1f}, {180, .5f}, {190, .35f}}, new float[]{}, new float[][]{{7, 1.5f, 999}, {5.5f, -4, 999}, {11, 4, 999}, {-6, 3, 999}, {-4, -7, 999}});
             default -> throw new IllegalArgumentException(p);
         };
     }
@@ -95,7 +99,7 @@ public class SpaceFilm extends EpicFilm {
     /** A colour of the place as it looks now, darkened like the picture. */
     static int tone(float r, float g, float b, float dim) { float y = r * .3f + g * .55f + b * .15f, k = dim * .85f, l = 1 - .66f * dim, c = 0; int o = 0xFF; float[] v = {r, g, b}; for (int i = 0; i < 3; i++) o = o << 8 | (int) Math.min(255, (v[i] + (y * TONE[sc.who][i] - v[i]) * k) * l); return o; }
     /** The light rule: a quarter darker at the most, only round the hit and for eight ticks, then it is day again. */
-    static float dark(float t) { float h = sc.hits.length > 0 ? sc.hits[0][0] : sc.inks.length > 0 ? sc.inks[0] : 999; if (h == 999) for (float[] o : sc.foes) if (o[2] < 900) h = Math.min(h, o[2]); if (h == 999) h = 1; return .21f * sm((t - h + 1) / 1.5f) * (1 - sm((t - h - 3) / 4)); }
+    static float dark(float t) { if (page.startsWith("ultimate")) return .27f * sm((t - 90) / 60) * (1 - sm((t - 173) / 5)); float h = sc.hits.length > 0 ? sc.hits[0][0] : sc.inks.length > 0 ? sc.inks[0] : 999; if (h == 999) for (float[] o : sc.foes) if (o[2] < 900) h = Math.min(h, o[2]); if (h == 999) h = 1; return .21f * sm((t - h + 1) / 1.5f) * (1 - sm((t - h - 3) / 4)); }
     static float ink;                                                          // how much of the picture is turned to ink
     static void one(MagicStage st, float t, boolean first, int[] words) throws Exception {
         first1 = first; move(t); float X = rootX(t), Z = rootZ(t), shake = 0, punch = 0; ink = 0;
@@ -108,6 +112,9 @@ public class SpaceFilm extends EpicFilm {
         if (!first && (page.equals("gate_swap") || page.equals("rift_step"))) { set(eye, -1.8f, 3.2f, 9.5f); set(fw, 8.2f, -2.5f, -9.8f); }
         if (!first && page.equals("rift_burst")) { set(eye, -5.0f, 6.6f + sy, 5.8f + sx); set(fw, 13.0f, -5.9f, -5.2f); }                  // from above, to see into the shaft
         if (!first && page.equals("crevice_men")) { set(eye, -4.0f, 3.9f, 7.2f); set(fw, 10.6f, -3.1f, -7.0f); }
+        if (!first && page.equals("ultimate_spatial")) { if (near) { set(eye, -5.6f, 3.0f + sy, 2.4f + sx); set(fw, 13, -.35f + 3.2f * sm((t - 60) / 60) * (1 - sm((t - 169) / 3)), -3.2f); } else { set(eye, -27, 17 + sy, 21 + sx); set(fw, 28, -13.5f, -20.5f); } }
+        if (first && page.equals("ultimate_spatial")) fw[1] += .75f * sm((t - 105) / 45) * (1 - sm((t - 169.5f) / 2.5f));                          // he looks up as they close over him
+        if (!first && page.equals("different_dimension_sphere")) { set(eye, -.4f, 2.7f, 5.6f); set(fw, 8.9f, -.9f, -5.1f); }
         if (!first && page.equals("blackout")) { set(eye, -2.0f, 4.4f, 12.5f); set(fw, 9.2f, -3.6f, -12.5f); }
         if (!first && page.startsWith("door")) { set(eye, -4.6f, 2.6f, 4.2f); set(fw, 6.6f, -.75f, -4.3f); }
         if (!first && (page.endsWith("wingbeat") || page.endsWith("destruction"))) { set(eye, -5.6f, 3.4f, 3.6f); set(fw, 15, -1.7f, -5.6f); }
@@ -166,10 +173,10 @@ public class SpaceFilm extends EpicFilm {
         magic = new Tex[MagicMesh.NAMES.length]; for (int i = 0; i < magic.length; i++) { String n = MagicMesh.NAMES[i] + ".png"; magic[i] = new File(a[1] + "/" + n).exists() ? load(a[1] + "/" + n) : any(System.getProperty("paint") + n); }
         MagicStage st = MagicStage.of(a[0]); String[] shots = a[2].split(";");
         if (a.length > 3) { String[] ts = a[4].split(","); int cols = Integer.getInteger("cols", ts.length), rows = (ts.length + cols - 1) / cols; BufferedImage all = new BufferedImage(W * cols / 2, H * shots.length * rows / 2, BufferedImage.TYPE_INT_RGB); Graphics2D g = all.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            for (int r = 0; r < shots.length; r++) { String[] s = shots[r].split(":"); for (int c = 0; c < ts.length; c++) { one(st, f(ts[c]), s[1].equals("1"), null); BufferedImage b = new BufferedImage(W, H, 1); for (int i = 0; i < W * H; i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c % cols * W / 2, (c / cols * shots.length + r) * H / 2, W / 2, H / 2, null); } }
+            for (int r = 0; r < shots.length; r++) { String[] s = shots[r].split(":"); for (int c = 0; c < ts.length; c++) { near = s[1].equals("2"); one(st, f(ts[c]), s[1].equals("1"), null); BufferedImage b = new BufferedImage(W, H, 1); for (int i = 0; i < W * H; i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c % cols * W / 2, (c / cols * shots.length + r) * H / 2, W / 2, H / 2, null); } }
             javax.imageio.ImageIO.write(all, "png", new File(a[5])); log.println("most faces " + most + " at " + mostAt + ", one drawing " + one + " at " + oneAt); return; }
         OutputStream out = new BufferedOutputStream(new FileOutputStream(FileDescriptor.out), 1 << 22); System.setOut(log); byte[] b = new byte[W * H * 3];
-        for (String x : shots) { String[] s = x.split(":"); int[] w = words(s[3].replace("%", sc.name)); float st1 = 20f / 30 * f(s[2]); for (float t = -6 * f(s[2]) - 2; t < last + 4 * f(s[2]); t += st1) { one(st, Math.max(0, t), s[1].equals("1"), w); for (int i = 0; i < b.length; i++) b[i] = (byte) (int) Math.max(0, Math.min(255, rgb[i])); out.write(b); } }
+        for (String x : shots) { String[] s = x.split(":"); int[] w = words(s[3].replace("%", sc.name)); near = s[1].equals("2"); float st1 = 20f / 30 * f(s[2]); for (float t = s.length > 4 ? f(s[4]) : -6 * f(s[2]) - 2; t < (s.length > 5 ? f(s[5]) : last + 4 * f(s[2])); t += st1) { one(st, Math.max(0, t), s[1].equals("1"), w); for (int i = 0; i < b.length; i++) b[i] = (byte) (int) Math.max(0, Math.min(255, rgb[i])); out.write(b); } }
         out.flush(); log.println("most faces " + most + " at " + mostAt + ", one drawing " + one + " at " + oneAt);
     }
 }

@@ -1,0 +1,143 @@
+import com.newuniverse.nusmp.vfx.client.follower.*;
+import com.newuniverse.nusmp.vfx.client.flow.*;
+import java.awt.*; import java.awt.image.BufferedImage; import java.io.*; import java.util.*; import java.util.List;
+
+/** The spatial spells with the movement of the body: EpicFilm's stage with a whole jointed body. Args as EpicFilm. */
+public class WeightFilm extends EpicFilm {
+    static final int MAIN = 0, PLAIN = 1;
+    /** One drawing the server sends: which part, when, where (down = it falls from above), how long, how strong; follow = it goes with him. */
+    record Ev(String part, float t0, float x, float y, float z, boolean down, boolean follow, float len, float size, float dur, float yaw) { Ev(String part, float t0, float x, float y, float z, boolean down, boolean follow, float len, float size, float dur) { this(part, t0, x, y, z, down, follow, len, size, dur, 0); } }
+    /** One page as it is played: who, how long, camera, his movement, his way, the drawings, the hits (tick, weight), the ticks of ink, the foes (x, z, struck at). */
+    record Scene(String name, int who, float dur, float back, boolean near, float[][] moves, float[][] way, Ev[] ev, float[][] hits, float[] inks, float[][] foes) {}
+    static Ev cast(float t0, float x, float y, float z, float len, float size, float dur) { return new Ev("cast", t0, x, y, z, false, false, len, size, dur); }
+    static Ev fall(float t0, float x, float y, float z, float len, float size, float dur) { return new Ev("cast", t0, x, y, z, true, false, len, size, dur); }
+    static Ev burst(float t0, float x, float y, float z, float size, float dur) { return new Ev("burst", t0, x, y, z, false, false, 1, size, dur); }
+    static Ev worn(float dur, float size) { return new Ev("zone", 0, 0, 0, 0, false, true, 1, size, dur); }
+    static int own;
+    static boolean first1; static int view;
+    static float[] guard(float[] a, int s) { return new float[]{Math.max(.25f, a[0]), Math.max(-.55f, a[1]), s * Math.max(-.2f, Math.min(.45f, s * a[2]))}; }
+    static Tex STEVE;
+    /** One part of the plain player: a box with its piece of the skin (u, v and its size in pixels). */
+    static void skin(List<Q> q, float[] at, float[] down, float[] side, float w, float l, float d, int u, int v, int pw, int ph, int pd) {
+        float[] D = n(down[0], down[1], down[2]), f = cr(side, D), s = cr(D, f); float[][] c = new float[8][3];      // f looks where he looks, s is his right
+        for (int i = 0; i < 8; i++) for (int k = 0; k < 3; k++) c[i][k] = at[k] + s[k] * w * ((i & 1) == 0 ? .5f : -.5f) + D[k] * l * ((i & 2) == 0 ? 0 : 1) + f[k] * d * ((i & 4) == 0 ? .5f : -.5f);
+        int[][] F = {{0, 1, 3, 2, pd, pd, pw, ph}, {4, 0, 2, 6, 0, pd, pd, ph}, {1, 5, 7, 3, pd + pw, pd, pd, ph}, {5, 4, 6, 7, 2 * pd + pw, pd, pw, ph}, {4, 5, 1, 0, pd, 0, pw, pd}, {2, 3, 7, 6, pd + pw, 0, pw, pd}}; float[] g = {.95f, .72f, .72f, .85f, 1, .5f};
+        for (int j = 0; j < 6; j++) { float[] p = new float[20]; for (int k = 0; k < 4; k++) { System.arraycopy(c[F[j][k]], 0, p, k * 5, 3); p[k * 5 + 3] = (u + F[j][4] + (k == 1 || k == 2 ? F[j][6] - .02f : .02f)) / 64; p[k * 5 + 4] = (v + F[j][5] + (k > 1 ? F[j][7] - .02f : .02f)) / 64; } q.add(new Q(p, new int[]{-1, -1, -1, -1}, STEVE, Mode.SOLID, false, false, g[j])); }
+    }
+    static final float[][] STILL = {{0, 0, 0}, {1, 0, 0}};
+    static Scene sc;
+    static Scene scene(String p) {
+        return switch (p) {
+            case "demon_king" -> new Scene("Presence of the Demon King", MAIN, 132, 6.5f, false, new float[][]{STAND, {4, 0, -.03f, 0, -.12f, .45f, .35f, .35f, .05f, -.98f, -.18f, .02f, .18f, -.02f, -.18f, 0, 0}, {10.5f, 0, -.05f, 0, -.15f, .75f, .50f, .15f, .05f, -.98f, -.18f, .02f, .18f, -.02f, -.18f, 0, 0}, {12.5f, .03f, .06f, 0, .10f, .80f, -.55f, .10f, .05f, -.98f, -.18f, .06f, .20f, -.06f, -.20f, 0, 0}, {44, .02f, .02f, 0, .05f, .75f, -.35f, .12f, .05f, -.98f, -.18f, .05f, .20f, -.05f, -.20f, 0, 0}, {50, .02f, .04f, 0, .08f, .80f, -.58f, .10f, .05f, -.98f, -.18f, .06f, .20f, -.06f, -.20f, 0, 0}, {112, .02f, .02f, 0, .05f, .70f, -.50f, .12f, .05f, -.98f, -.18f, .05f, .20f, -.05f, -.20f, 0, 0}, at(126, STAND)},
+                STILL, new Ev[]{new Ev("zone", 0, 0, 0, 0, false, true, 1, 8, 120, 0)}, new float[][]{{13, .8f}, {51, .5f}, {89, .5f}}, new float[]{}, new float[][]{{6.2f, .8f, 999, 12.5f, 118}, {4.6f, -2.6f, 999, 13, 120}, {6.8f, 3.4f, 999, 13.5f, 116}});
+            case "evil_gods_pressure_craft" -> new Scene("Evil God's Pressure Craft", MAIN, 66, 6.5f, false, new float[][]{STAND, {1, .10f, .10f, 0, .15f, .75f, -.65f, .10f, .1f, -.98f, -.2f, .10f, .20f, -.12f, -.20f, 0, 0}, {7, .02f, -.08f, 0, -.15f, .75f, .60f, .10f, .1f, -.98f, -.2f, .08f, .20f, -.10f, -.20f, 0, 0}, {19, .03f, -.02f, 0, -.12f, .85f, .45f, .05f, .15f, -.95f, -.25f, .08f, .20f, -.10f, -.20f, 0, 0}, {29, .06f, -.10f, .35f, -.05f, -.05f, .85f, .50f, .55f, -.35f, -.15f, .20f, .20f, -.20f, -.20f, 0, 0}, {32, .08f, .14f, -.30f, 0, .98f, .02f, -.05f, .1f, -.85f, -.4f, .28f, .20f, -.24f, -.20f, 0, 0}, {40, .06f, .10f, -.25f, 0, .92f, -.15f, -.05f, .1f, -.9f, -.35f, .26f, .20f, -.22f, -.20f, 0, 0}, at(56, STAND)},
+                STILL, new Ev[]{new Ev("zone", 0, 2.6f, 0, 0, false, false, 1, 2.4f, 36, 0), new Ev("cast", 32, 2.6f, 1.98f, 0, false, false, 11.6f, 1, 20, 0), burst(38, 11.5f, 0, 0, .9f, 22), burst(39.4f, 14.6f, 0, 0, 1.1f, 26)}, new float[][]{{38, .5f}, {39.6f, .8f}, {8.6f, .25f}, {12.2f, .25f}, {15.8f, .25f}, {19.4f, .3f}}, new float[]{38}, new float[][]{{11.5f, 0, 999, 38, 999}});
+            case "gravity_singularity" -> new Scene("Gravity Singularity", MAIN, 70, 6.5f, false, new float[][]{STAND, {1.5f, .03f, .05f, -.1f, 0, .95f, .05f, .02f, .1f, -.98f, -.2f, .16f, .20f, -.14f, -.20f, 0, 0}, {8, .03f, .03f, -.1f, 0, .92f, .02f, .02f, .1f, -.98f, -.2f, .14f, .20f, -.12f, -.20f, 0, 0}, {38, .03f, .0f, -.05f, -.05f, .85f, .25f, .02f, .1f, -.98f, -.2f, .12f, .20f, -.12f, -.20f, 0, 0}, {42, .02f, -.08f, 0, -.12f, .60f, .70f, .05f, .1f, -.98f, -.2f, .12f, .20f, -.12f, -.20f, 0, 0}, {44, .12f, .16f, 0, .12f, .80f, -.60f, .02f, .1f, -.98f, -.2f, .16f, .22f, -.16f, -.22f, 0, 0}, {54, .06f, .06f, 0, .05f, .70f, -.60f, .02f, .1f, -.98f, -.2f, .14f, .20f, -.14f, -.20f, 0, 0}, at(66, STAND)},
+                STILL, new Ev[]{burst(0, 12, 1.2f, 0, 2, 60)}, new float[][]{{44, 1}}, new float[]{}, new float[][]{{13.8f, 2.6f, 999, 44, 999, 12.5f, 1.0f}, {15.4f, -3.4f, 999, 44, 999, 13.0f, -1.3f}});
+            default -> throw new IllegalArgumentException(p);
+        };
+    }
+    static Ev ray(float t0, float yaw) { return new Ev("cast", t0, 0, 1.46f, 0, false, false, 20, 1.6f, 14, yaw); }
+    static Ev at(float x, float z) { return new Ev("cast", 0, 0, 1.46f, 0, false, false, (float) Math.sqrt(x * x + z * z), .6f, 14, (float) Math.atan2(z, x)); }
+    static Ev end(float x, float z) { return burst((float) Math.sqrt(x * x + z * z) / 1.8f, x, 1, z, .35f, 20); }
+    static Ev dark(int k) { return new Ev("cast", 3 * k, 0, 1.37f, 0, false, false, 4 + 2 * k, .9f, 10, 0); }
+    static float[][] foes(float x, float z, float at) { return new float[][]{{x, z, at}}; }
+    static Ev door(float t0, float x, float z, float dur) { return new Ev("cast", t0, x, .1f, z, false, false, (float) Math.sqrt(x * x + z * z), 1, dur, (float) Math.atan2(-z, -x)); }
+    static Ev line(float t0, float x, float z, float X, float Z, float size, float dur) { float dx = X - x, dz = Z - z; return new Ev("cast", t0, x, 1.35f, z, false, false, (float) Math.sqrt(dx * dx + dz * dz), size, dur, (float) Math.atan2(dz, dx)); }
+    static Ev line(float t0, float x, float z, float X, float Z) { return line(t0, x, z, X, Z, .7f, 12); }
+    static Ev surge(float t0, float x, float z, float X, float Z) { float dx = X - x, dz = Z - z; return new Ev("cast", t0, x, 1, z, false, false, (float) Math.sqrt(dx * dx + dz * dz), .7f, 16, (float) Math.atan2(dz, dx)); }
+    /** t, crouch, lean, twist, head | arm right xyz | arm left xyz | foot right xz | foot left xz, foot heights */
+    static final float[] STAND = {0, 0, 0, 0, 0, .1f, -1, .15f, .1f, -1, -.15f, 0, .16f, 0, -.16f, 0, 0};
+    static float[] at(float t, float[] k) { float[] c = k.clone(); c[0] = t; return c; }
+    static final float[] P = new float[17];
+    static void move(float t) { float[][] k = sc.moves; int i = 0; while (i + 2 < k.length && k[i + 1][0] <= t) i++; float gap = k[i + 1][0] - k[i][0], f = gap < 2 ? ease2((t - k[i][0]) / gap) : sm((t - k[i][0]) / gap); for (int j = 1; j < 17; j++) P[j] = k[i][j] + (k[i + 1][j] - k[i][j]) * f; }
+    /** Where he stands: from place to place in short bursts. */
+    static float root(float t, int c) { float[][] k = sc.way; int i = 0; while (i + 2 < k.length && k[i + 1][0] <= t) i++; return k[i][c] + (k[i + 1][c] - k[i][c]) * ease2((t - k[i][0]) / (k[i + 1][0] - k[i][0])); }
+    static float rootX(float t) { return root(t, 1); } static float rootZ(float t) { return root(t, 2); }
+
+    static void put(float[] L, int i, float[] at, float[] down, float[] side) { for (int k = 0; k < 3; k++) { L[i * 9 + k] = at[k]; L[i * 9 + 3 + k] = down[k]; L[i * 9 + 6 + k] = side[k]; } }
+    static float[] plus(float[] a, float[] b, float k) { return new float[]{a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k}; }
+    static float[] cr(float[] a, float[] b) { return n(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]); }
+    /** A colour of the place as it looks now, darkened like the picture. */
+    static int tone(float r, float g, float b, float dim) { float y = r * .3f + g * .55f + b * .15f, k = dim * .85f, l = 1 - .66f * dim, c = 0; int o = 0xFF; float[] v = {r, g, b}; for (int i = 0; i < 3; i++) o = o << 8 | (int) Math.min(255, (v[i] + (y * TONE[sc.who][i] - v[i]) * k) * l); return o; }
+    /** The light rule: a quarter darker at the most, only round the hit and for eight ticks, then it is day again. */
+    static float dark(float t) { float h = sc.hits.length > 0 ? sc.hits[0][0] : sc.inks.length > 0 ? sc.inks[0] : 999; if (page.equals("evil_gods_pressure_craft")) h = 38.5f; return .21f * sm((t - h + 1) / 1.5f) * (1 - sm((t - h - 3) / 4)); }
+    static float ink;                                                          // how much of the picture is turned to ink
+    static void one(MagicStage st, float t, boolean first, int[] words) throws Exception {
+        first1 = first; move(t); float X = rootX(t), Z = rootZ(t), shake = 0, punch = 0; ink = 0;
+        for (float[] h : sc.hits) { float c = t - h[0], big = h[1]; if (c > 0 && c < 9) { shake = Math.max(shake, big * (float) Math.pow(1 - c / 9, 2)); punch = Math.max(punch, big * (1 - ease2(c / 7))); } }
+        
+        float sx = shake * .12f * (float) Math.sin(t * 9.1), sy = shake * .12f * (float) Math.cos(t * 7.7), eh = 1.62f - P[1] * .7f;
+        if (first) { set(eye, X, eh + sy * .5f, Z * .5f + sx * .5f); set(fw, 1, -.02f + sy * .3f + (sc.near && sc.way == STILL ? -.12f : 0), sx * .3f); } else { float a = .34f, d = sc.back - .8f * punch, fx = X * .72f; set(eye, fx - d * .93f, 3.0f + sy - (sc.near ? .6f : 0), d * a + 1.0f + sx + Z * .2f); set(fw, fx + (sc.near ? 3.2f : 7f) - eye[0], (sc.near ? 1.2f : 1.35f) - eye[1], (sc.near ? .1f : -.2f) - eye[2] + Z * .2f); }
+        if (!first) switch (view) {                                             // 0 behind him, 2 from the front, 3 from the side
+            case 2 -> { float far = page.equals("demon_king") ? 11.5f : page.equals("gravity_singularity") ? 20.5f : 19; set(eye, far, page.equals("demon_king") ? 3.6f : 3.4f + sy, 4.8f + sx); set(fw, -far, page.equals("demon_king") ? -2.3f : -1.6f, -4.8f); }
+            case 3 -> { float mid = page.equals("demon_king") ? 1.5f : page.equals("gravity_singularity") ? 11.2f : 7.5f, d = page.equals("demon_king") ? 17 : page.equals("gravity_singularity") ? 11.5f : 12; set(eye, mid - 3, page.equals("demon_king") ? 5.2f + sy : 4.6f + sy, d); set(fw, 3, page.equals("demon_king") ? -2.8f : -3.0f, -d); }
+            default -> { if (page.equals("demon_king")) { set(eye, -9.5f, 3.2f + sy, 4.0f + sx); set(fw, 12, -1.3f, -4.2f); } }
+        }
+        unit(fw); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw); focal = (first ? .72f : .80f) * W * (1 + .05f * punch);
+        sky(); float dim = dark(t);
+        List<Q> q = new ArrayList<>(); for (float[] o : sc.foes) if (t < o[2]) { float d = o.length < 7 ? 0 : sm((t - 2) / 40); kneel(q, o[0] + (d > 0 ? (o[5] - o[0]) * d * d : 0), o[1] + (d > 0 ? (o[6] - o[1]) * d * d : 0), o.length < 4 ? 0 : sm((t - o[3]) / 2.2f) * (1 - sm((t - o[4]) / 8)), d); }
+        float[] L = WeightStage.limbs(); float lean = P[2], yaw = P[3]; float[] S = n(-(float) Math.sin(yaw), 0, (float) Math.cos(yaw)), U = n((float) Math.sin(lean), (float) Math.cos(lean), 0), F = cr(U, S); S = cr(F, U);
+        float[] hip = {X, .75f - P[1], Z}, neck = plus(hip, U, .75f), aR = n(P[5], P[6], P[7]), aL = n(P[8], P[9], P[10]), sR = plus(plus(hip, U, .67f), S, .375f), sL = plus(plus(hip, U, .67f), S, -.375f), D = {-U[0], -U[1], -U[2]};
+        float[] hu = n(U[0] - P[4] * F[0] * -1f, U[1], U[2]), side = n(0, .02f, 1);
+        float[] fR = {X + P[11], P[15], Z + P[12]}, fL = {X + P[13], P[16], Z + P[14]}, hR = plus(hip, S, .125f), hL = plus(hip, S, -.125f), lR = n(fR[0] - hR[0], fR[1] - hR[1], fR[2] - hR[2]), lL = n(fL[0] - hL[0], fL[1] - hL[1], fL[2] - hL[2]);
+        float dR = dist(fR, hR), dL = dist(fL, hL);
+        if (first) { float[] a = {X + .56f + .25f * aR[0], eh - .30f + .30f * aR[1], Z * .5f + .30f + .30f * aR[2]}, b = n(-.55f - aR[0] * .2f, -.75f, .35f), c = {X + .56f + .25f * aL[0], eh - .30f + .30f * aL[1], Z * .5f - .30f + .30f * aL[2]}, e = n(-.55f - aL[0] * .2f, -.75f, -.35f);
+            float[] hR1 = plus(a, b, .72f), hL1 = plus(c, e, .72f), dR1 = n(-b[0], -b[1], -b[2]), dL1 = n(-e[0], -e[1], -e[2]); skin(q, hR1, dR1, n(.3f, .2f, 1), .15f, .72f, .15f, 40, 16, 4, 12, 4); skin(q, hL1, dL1, n(-.3f, -.2f, 1), .15f, .72f, .15f, 32, 48, 4, 12, 4);
+
+            
+            put(L, 0, a, n(-b[0], -b[1], -b[2]), n(.3f, .2f, 1)); put(L, 1, c, n(-e[0], -e[1], -e[2]), n(-.3f, -.2f, 1)); }
+        if (first) { if (P[15] > .3f) { skin(q, hR, lR, side, .25f, dR, .25f, 0, 16, 4, 12, 4); } }
+        else { skin(q, plus(neck, hu, .5f), n(-hu[0], -hu[1], -hu[2]), S, .5f, .5f, .5f, 0, 0, 8, 8, 8); skin(q, neck, D, S, .5f, .75f, .25f, 16, 16, 8, 12, 4); skin(q, sL, aL, S, .25f, .75f, .25f, 32, 48, 4, 12, 4); skin(q, sR, aR, S, .25f, .75f, .25f, 40, 16, 4, 12, 4); skin(q, hR, lR, side, .25f, dR, .25f, 0, 16, 4, 12, 4); skin(q, hL, lL, side, .25f, dL, .25f, 16, 48, 4, 12, 4);
+
+            
+            put(L, 0, plus(sR, aR, .72f), aR, S); put(L, 1, plus(sL, aL, .72f), aL, S); }
+
+            
+        put(L, 2, fR, lR, side); put(L, 3, fL, lL, side); put(L, 4, sR, D, S); put(L, 5, sL, D, S); put(L, 6, plus(hip, U, .45f), D, S); put(L, 7, plus(neck, hu, .25f), n(-hu[0], -hu[1], -hu[2]), S);
+        for (int i = 0; i < 8; i++) { L[i * 9] -= X; L[i * 9 + 2] -= Z; }
+        float[] past = WeightStage.past(); for (int i = 0; i < past.length / 2; i++) { past[i * 2] = rootX(t - i * .45f) - X; past[i * 2 + 1] = rootZ(t - i * .45f) - Z; }
+        WeightStage.first(first); WeightStage.place(tone(171, 201, 255, dim), tone(92, 138, 56, dim));
+        draw(q); if (dim > 0) for (int i = 0; i < rgb.length; i += 3) { float g = (rgb[i] * .3f + rgb[i + 1] * .55f + rgb[i + 2] * .15f), k = dim * .85f, l = 1 - .66f * dim; for (int c = 0; c < 3; c++) rgb[i + c] = (rgb[i + c] + (g * TONE[sc.who][c] - rgb[i + c]) * k) * l; }
+        draw(q0(m, st, t, X, Z)); if (ink > 0) inked(false); vignette(dim * .4f); if (words != null) lay(words);
+    }
+    static float[] in(float[] v, Ev e, float yaw) { float c = (float) Math.cos(yaw), s = (float) Math.sin(yaw), x = v[0] * c + v[2] * s, z = v[2] * c - v[0] * s; return e.down ? new float[]{-v[1], x, z} : new float[]{x, v[1], z}; }
+    /** All drawings that run now, each in its own frame, brought back into the world. */
+    static List<Q> q0(MagicMesh m, MagicStage st, float t, float X, float Z) {
+        List<Q> all = new ArrayList<>(); int sum = 0;
+        for (Ev e : sc.ev) {
+            float a = t - e.t0; if (a < 0 || a > e.dur) continue; float yaw = e.yaw, z = e.z;
+            float ox = e.follow ? X : e.x, oz = e.follow ? Z : z; float[] E = in(new float[]{eye[0] - ox, eye[1] - e.y, eye[2] - oz}, e, yaw), Rr = in(rt, e, yaw), Uu = in(up, e, yaw);
+            m.begin(E[0], E[1], E[2], Rr[0], Rr[1], Rr[2], Uu[0], Uu[1], Uu[2], 1, 1); st.draw(m, page, e.part, a, e.dur, e.size, e.len, 0); sum += m.quads(); own = sum; if (m.quads() > one) { one = m.quads(); oneAt = t; }
+            float c = (float) Math.cos(yaw), s = (float) Math.sin(yaw);
+            for (int i = 0; i < m.quads() * 12; i += 3) { float x = m.pos[i], y = m.pos[i + 1], w = m.pos[i + 2]; if (e.down) { float k = x; x = y; y = -k; } m.pos[i] = x * c - w * s + ox; m.pos[i + 1] = y + e.y; m.pos[i + 2] = x * s + w * c + oz; }
+            all.addAll(quads(false));
+        }
+        if (sum > most) { most = sum; mostAt = t; } return all;
+    }
+    static int one; static float oneAt;
+    /** The foe: a plain jointed body; k = 1 it has been pressed to its knees, hands on the ground. */
+    static void kneel(List<Q> q, float x, float z, float k, float pull) {
+        float l = 1.25f * k, y = .75f - .37f * k; float[] S = {0, 0, 1}, U = n(-(float) Math.sin(l * .72f), (float) Math.cos(l * .72f), 0), D = {-U[0], -U[1], -U[2]}, hip = {x + .12f * k, y, z}, neck = plus(hip, U, .75f), sR = plus(plus(hip, U, .67f), S, .375f), sL = plus(plus(hip, U, .67f), S, -.375f), A = n(-.25f * k, -1, .05f), h = n(U[0] - .9f * k, U[1], 0);
+        for (int d = -1; d < 2; d += 2) { float[] a = plus(hip, S, .125f * d), kn = {a[0] - .22f * k, a[1] - .375f + .12f * k, a[2] + .05f * d * k}, thigh = n(kn[0] - a[0], kn[1] - a[1], kn[2] - a[2]), shin = n(k, -1 + .98f * k, 0); part(q, a, thigh, S, .25f, .40f, .25f, 0xFF7A6040); part(q, plus(kn, thigh, .02f), shin, S, .25f, .38f, .25f, 0xFF6B5436); }
+        part(q, neck, D, S, .5f, .75f, .25f, 0xFF9A7B4C); part(q, plus(neck, h, .5f), n(-h[0], -h[1], 0), S, .5f, .5f, .5f, 0xFFC9A66B); part(q, sR, A, S, .25f, .75f - .1f * k, .25f, 0xFF8A6E44); part(q, sL, A, S, .25f, .75f - .1f * k, .25f, 0xFF8A6E44);
+    }
+    static void part(List<Q> q, float[] at, float[] down, float[] side, float w, float l, float d, int c) { int n = q.size(); skin(q, at, down, side, w, l, d, 0, 16, 4, 12, 4); while (q.size() > n) { Q o = q.remove(q.size() - 1); PARTS.add(o); } for (Q o : PARTS) q.add(new Q(o.p(), new int[]{c, c, c, c}, null, Mode.SOLID, false, false, o.shade())); PARTS.clear(); }
+    static final List<Q> PARTS = new ArrayList<>();
+    static float mostAt; static final float[][] TONE = {{1.02f, .94f, .94f}, {.98f, .98f, 1.02f}};
+    static float dist(float[] a, float[] b) { return (float) Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])); }
+    /** One frame of ink at the hit: the picture is pushed to black and paper, only a breath of colour is left. */
+    static void inked(boolean soft) { for (int i = 0; i < rgb.length; i += 3) { float g = (rgb[i] * .3f + rgb[i + 1] * .5f + rgb[i + 2] * .2f) / 255, v = (1 - step(.30f, .50f, g)) * 236 + 8; for (int c = 0; c < 3; c++) rgb[i + c] = rgb[i + c] * .16f + v * .84f; } }
+
+    public static void main(String[] a) throws Exception {
+        PrintStream log = System.err; W = a.length > 3 ? 960 : 1600; H = W * 9 / 16; rgb = new float[W * H * 3]; depth = new float[W * H]; sc = scene(page); last = sc.dur; STEVE = load(System.getProperty("skin"));
+        magic = new Tex[MagicMesh.NAMES.length]; for (int i = 0; i < magic.length; i++) { String n = MagicMesh.NAMES[i] + ".png"; magic[i] = new File(a[1] + "/" + n).exists() ? load(a[1] + "/" + n) : any(System.getProperty("paint") + n); }
+        MagicStage st = MagicStage.of(a[0]); String[] shots = a[2].split(";");
+        if (a.length > 3) { String[] ts = a[4].split(","); int cols = Integer.getInteger("cols", ts.length), rows = (ts.length + cols - 1) / cols; BufferedImage all = new BufferedImage(W * cols / 2, H * shots.length * rows / 2, BufferedImage.TYPE_INT_RGB); Graphics2D g = all.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            for (int r = 0; r < shots.length; r++) { String[] s = shots[r].split(":"); for (int c = 0; c < ts.length; c++) { view = s[1].equals("1") ? 0 : (int) f(s[1]); one(st, f(ts[c]), s[1].equals("1"), null); BufferedImage b = new BufferedImage(W, H, 1); for (int i = 0; i < W * H; i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c % cols * W / 2, (c / cols * shots.length + r) * H / 2, W / 2, H / 2, null); } }
+            javax.imageio.ImageIO.write(all, "png", new File(a[5])); log.println("most faces " + most + " at " + mostAt + ", one drawing " + one + " at " + oneAt); return; }
+        OutputStream out = new BufferedOutputStream(new FileOutputStream(FileDescriptor.out), 1 << 22); System.setOut(log); byte[] b = new byte[W * H * 3];
+        for (String x : shots) { String[] s = x.split(":"); int[] w = words(s[3].replace("%", sc.name)); view = s[1].equals("1") ? 0 : (int) f(s[1]); float st1 = 20f / 30 * f(s[2]); for (float t = s.length > 4 ? f(s[4]) : -6 * f(s[2]) - 2; t < (s.length > 5 ? f(s[5]) : last + 4 * f(s[2])); t += st1) { one(st, Math.max(0, t), s[1].equals("1"), w); for (int i = 0; i < b.length; i++) b[i] = (byte) (int) Math.max(0, Math.min(255, rgb[i])); out.write(b); } }
+        out.flush(); log.println("most faces " + most + " at " + mostAt + ", one drawing " + one + " at " + oneAt);
+    }
+}

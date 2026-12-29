@@ -52,3 +52,9 @@ Dimensional Armour gets its own effect. (`SpatialArmourCast.on()` does nothing o
 | rift_burst | 1233 | 1233 |
 | unopening_red_room | 1230 | 1230 |
 | crevice_men | 374 | 374 |
+| different_dimension_sphere | 1190 | 1190 |
+| ultimate_spatial | 1924 | 1924 |
+
+## Needs code: the last two
+- **ultimate_spatial**: the wind-up picture runs 170 ticks from the FIRST SPACE_CRACK; the repeats every 40 ticks must not be drawn. If the cast is cancelled, the picture has to be stopped. SPACE_CRACK sends power 12 for a radius of 18, the drawing multiplies by 1.5. The two echoes (SPACE_SHATTER power 10, ticks +10 and +20) are already in the picture as the second and third ground wave and must stay hidden.
+- **different_dimension_sphere**: stays 60 ticks; if the foe is freed earlier, the picture has to be stopped.

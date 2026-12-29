@@ -1,0 +1,3 @@
+demon_king GRAVITY_FX2=front:120 MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide
+evil_gods_pressure_craft GRAVITY_FX2=front:36 GRAVITY_FX1=cast:20 GRAVITY_FX3=burst
+gravity_singularity GRAVITY_SINGULARITY=burst:60 MAGIC_CIRCLE_EXPLOSION=hide

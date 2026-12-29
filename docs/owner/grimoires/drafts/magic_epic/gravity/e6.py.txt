@@ -1,0 +1,11 @@
+s=open('HqGravity.java').read()
+def rep(a,b):
+    global s; assert s.count(a)>=1,a[:70]; s=s.replace(a,b)
+rep("w * 0.16f, IRON, seed % 4 == 0 ? HOT : ASH, 3)","w * 0.13f, IRON, seed % 5 == 0 ? HOT : LEAD, 3)")
+rep("for (int j = 0; j < 2; j++) { for (int q = 0; q < 4; q++) { int w = 3 * (o + (4 * j + (q == 0 ? 0 : q == 1 ? 1 : q == 2 ? 3 : 2)) % SIDES); px(m, V[w], V[w + 1], V[w + 2], true, 9 * q, 7 * q, 0xFF3A3238); } m.net(KIT, false, 2); } }","for (int q = 0; q < 8; q++) { int w = 3 * (o + (q % 2 == 0 ? 9 - q / 2 : 2 + q / 2) % SIDES); px(m, V[w], V[w + 1], V[w + 2], true, 9 * (q % 2), 7 * (q / 2), 0xFF3A3238); } m.net(KIT, false, 2); }")
+rep("pressing(m, shake, y,","pressing(m, shake + (first ? 2.3f * turn : 0), y,")
+rep("pressing(m, x, y0, 0,","pressing(m, x + (first ? 2.3f * Math.max(0, 1 - t / 5) : 0), y0, 0,")
+rep("dx, dy, 0, 0.95f + 0.02f","dx, dy, 0, 0.40f + 0.02f")
+rep("0.4f + 2 * rnd(i, 134) * q, 0.42f * (1 - q) + 1.4f","2 * rnd(i, 134) * q, -0.43f * (1 - q) + 1.4f")
+rep("fall + 1.1f, cos(a) * r, sin(a) * r, i == 0 ? 16","i % 2 == 1 ? -1 : fall + 1.1f, cos(a) * r, sin(a) * r, i == 0 ? 16")
+open('HqGravity.java','w').write(s)

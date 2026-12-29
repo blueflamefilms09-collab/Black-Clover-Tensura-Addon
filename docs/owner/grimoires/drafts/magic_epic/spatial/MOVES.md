@@ -129,3 +129,16 @@ A shot is caught with the left hand: up in 1.5 ticks, closed, down by tick 18.
 | ... 12-24 | sink | straight | together |
 | Crevice Men, 0-2.5 | right hand low, palm up, drawn up | stoops, then rises | step |
 | ... 11-14 | hand turned over and pressed down: the men go | nods | step |
+| Different Dimension Sphere, 0-2.5 | right hand held up as if round a ball, then pushed out at the foe, palm open | turns in | step |
+| ... 2.5-50 | stays out, holds | still | apart |
+| ... 50-55 | hand turned over and pressed down: the lid falls | leans in | apart |
+| ... 55-64 | sinks | straight | together |
+
+## World's Edge Collapse (ultimate, everybody) - wind-up 170 ticks
+| tick | both arms | body, head | legs |
+|---|---|---|---|
+| 0-18 | low, palms down, as if taking hold of the edge of a cloth | stoops | wide |
+| 18-95 | drawn up slowly at both sides to shoulder height | straightens | wide |
+| 95-168 | raised until the hands meet above the head | leans back, looks up | wide |
+| 168-171 | torn down to both sides | bends down hard | wider |
+| 171-226 | held, then sink | straightens | together |

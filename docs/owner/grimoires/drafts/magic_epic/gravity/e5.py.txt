@@ -1,0 +1,18 @@
+s=open('HqGravity.java').read()
+def rep(a,b):
+    global s; assert s.count(a)>=1,a[:70]; s=s.replace(a,b)
+rep("Math.max(0.012f + (base < 0 ? base : under), y + base)","Math.max(0.012f, y) + base")
+rep("    private static float under;                                                // where the ground lies while {@code base} is not in use\n","")
+i=s.index("    private static void singularity("); h,b=s[:i],s[i:]
+s=b
+rep("under = -g; { float full","{ float full"); rep(" * left, fell = clamp"," * left, fell = clamp") 
+rep("sinkBy = -(g - 0.32f) * fell * fell;","at = g - (g - 0.32f) * fell * fell;"); s=s.replace("sinkBy","at")
+rep("base = -g; block(m, x, y + g,","block(m, x, y + g,"); rep("base = 0; } else long3(m, x, y, z,","} else long3(m, x, y + g, z,")
+rep("cos(w) * r, -g + y - (1 - left)","cos(w) * r, y - (1 - left)")
+rep("base = -g; plumb(","plumb("); s=s.replace(" base = 0; under = -g;","").replace("i * 4 + 1); base = 0;","i * 4 + 1);")
+rep("-g + 0.12f","0.12f")
+s=s.replace(" base = 0;","")
+k=s.index("\n    }\n"); s=s[:k]+"\n        base = 0;"+s[k:]
+s=h+s
+s=s.replace("        float gone = 1 - dead;\n        base = -g;","        base = -g;")
+open('HqGravity.java','w').write(s)
