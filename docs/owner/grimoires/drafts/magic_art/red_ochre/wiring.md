@@ -16,4 +16,4 @@ Not happy with
 - Red Ochre Magic. The chant circle of this book is EARTHFAM_BURST too: burst() knows it by its 16 ticks and draws a small painted mark.
 
 ## This round
-The earlier drawings are kept unchanged; class renamed to HqRedOchre. New: ultimate_red_ochre: painted strokes, handprints, totems and clay slabs over the field, erupting at about 180. One 8-tick darkening at the strike. Earlier counts in the notes above (pages, 'all but the ultimate') are from before.
+The earlier drawings are kept unchanged; class renamed to HqRedOchre. New: ultimate_redochre: painted strokes, handprints, totems and clay slabs over the field, erupting at about 180. One 8-tick darkening at the strike. Earlier counts in the notes above (pages, 'all but the ultimate') are from before.

@@ -13,4 +13,4 @@ ochre_spear EARTHFAM_CAST=cast EARTHFAM_BURST=burst
 ochre_wall EARTHFAM_BURST=burst EARTH_SPIKES=front:170
 ochre_mire EARTHFAM_BURST=burst EARTHFAM_ZONE=zone*3:80! MAGIC_CIRCLE=hide
 red_earth_rite EARTHFAM_BURST=burst EARTHFAM_ZONE=zone*3:70
-ultimate_red_ochre EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:242
+ultimate_redochre EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:242

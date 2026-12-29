@@ -8,7 +8,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /** Red Ochre Magic: cave paintings drawn flat in the air and on the ground, next to solid blocks of painted clay: boars, totems, plates, a spear, a great wet hand. */
 final class HqRedOchre extends MagicArt {
     private static final String[] PAGES = {"attribute_bolt", "attribute_cut", "attribute_field", "attribute_domain", "attribute_guard", "ochre_totem", "war_paint", "ochre_dust", "pigment_darts", "red_handprint",
-        "ancestral_dance", "ochre_spear", "ochre_wall", "ochre_mire", "red_earth_rite", "ultimate_red_ochre"};
+        "ancestral_dance", "ochre_spear", "ochre_wall", "ochre_mire", "red_earth_rite", "ultimate_redochre"};
     private static final int KIT = NAMES.length - 1, ART = NAMES.length - 2;
     private static final PaintFigure BOAR = new PaintFigure("red_ochre_boar", KIT), TOTEM = new PaintFigure("red_ochre_totem", KIT), HAND = new PaintFigure("red_ochre_hand", KIT), BREAST = new PaintFigure("red_ochre_breast", KIT),
         PAULDRON = new PaintFigure("red_ochre_pauldron", KIT), GREAVE = new PaintFigure("red_ochre_greave", KIT), SPEAR = new PaintFigure("red_ochre_spear", KIT), DART = new PaintFigure("red_ochre_dart", KIT),

@@ -14,4 +14,4 @@
 **ochre_wall** (`raise`)
 **ochre_mire** (`raise`)
 **red_earth_rite** (`raise`)
-**ultimate_red_ochre** (`raise`)
+**ultimate_redochre** (`raise`)
