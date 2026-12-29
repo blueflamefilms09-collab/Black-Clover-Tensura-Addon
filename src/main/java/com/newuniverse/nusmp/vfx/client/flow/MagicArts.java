@@ -16,7 +16,8 @@ final class MagicArts {
     static final Map<String, Supplier<MagicArt>> ALL = Map.ofEntries(Map.entry("ice", IceSpells::new),
         Map.entry("wind", WindSpells::new),
         Map.entry("light", LightSpells::new),
-        Map.entry("lightning", LightningSpells::new));
+        Map.entry("lightning", LightningSpells::new),
+        Map.entry("fire", FireSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];
