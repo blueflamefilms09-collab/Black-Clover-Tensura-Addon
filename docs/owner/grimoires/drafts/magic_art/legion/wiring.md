@@ -1,11 +1,20 @@
-# Legion Magic drawing: LegionSpells
+# Legion Magic: wiring (nothing here is done; no damage, timing or text was changed)
+Class HqLegion. Figures legion_* (the draft's Blender models: soldiers, rider, lance, banner, rook blocks, colossus, shield, chess knight; texels at 0.62; the king and square props are not all used), one sheet, tex/magic_kit_draft.png (nearest, whole). rows.txt is the draft's, unchanged.
 
-Figures (Blender, models.py with spell_lib; copy out/*.txt to assets/anime_multiverse/paint_figures/, out/magic_kit_draft.png to tex/):
-legion_pawn, legion_rook, legion_bishop, legion_queen, legion_rider, legion_lance, legion_banner, legion_brick, legion_merlon, legion_colossus, legion_shield,
-legion_sp/sr/sn/sb/sq/sk (small ranks for groups), legion_sqw/sqr/sqb (board squares as blocks). legion_knight and legion_king are built but not drawn.
-The picture sheet is 472 of 512 rows. No own picture, no sigil.
+| page | rows.txt | what the server could do better |
+|---|---|---|
+| legion_strike, pawn_march, knight_gambit | a cast and a burst | |
+| muster_soldiers, commanders_banner, rook_barricade | one front drawing | |
+| blink_castling | a cast and a zone | |
+| soldier_snare, gehenna_game, checkmate_field | one zone | see Needs code |
+| endless_domination | a cast and a zone | |
+| end_empress | a cast and a front drawing | |
+| bishops_reach, queens_charge | a cast | |
 
-Not drawn: legion_chessboard (toggle, has its own modelled board), ultimate_legion.
+No page is left out.
+
+## Cost at most
+Under 2000 faces for every drawing (checked). No memory taken while drawing, no new entities.
 
 ## Needs code
 - The soldier props (MagicPropEntity LEGION_1) are smooth ivory chess shapes, not blocky: draw them with the legion_* figures, or these drawings and the props will look like two different armies.
@@ -22,7 +31,8 @@ Not drawn: legion_chessboard (toggle, has its own modelled board), ultimate_legi
 - Looks of the lesser pages: the mod's own code (LegionArts, LegionBook, Batch6, ElementBook).
 
 ## Not happy with
-- From straight behind, legion_strike's lance and pawn_march's middle pawn sit mostly behind the caster; the squares, streamers and the other four pawns carry them.
-- muster_soldiers and soldier_snare are modest at 10 blocks.
-- end_empress seen from the side is a tall narrow column.
-- legion_strike's thrower breaks into specks as he leaves.
+- First person: the area pages drawn round the caster in the film tool (snare, checkmate, End Empress) put figures close to the eye; in the game they stand on the foe or ahead.
+- From straight behind, the lance and the middle pawn sit mostly behind the caster.
+
+## Not seen
+Nothing was seen in the real game: only stills in the film tool (first person, from behind, from the front). The first-person fixes of the last round were not looked at again. Repo tests not run.

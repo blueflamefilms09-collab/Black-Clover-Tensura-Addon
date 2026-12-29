@@ -2,7 +2,7 @@
 the rook's stone blocks and the merged colossus. Run: bv/bin/python -W ignore models.py out"""
 import sys; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
 import spell_lib as L
-L.K = 1.18
+L.K = 0.62
 def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
 R['ivory'] = ramp('5E4A58 8E7684 C0AAB4 E4D4D6 F8EEEA FFFFFF')
 R['ebony'] = ramp('100810 1E101E 301C30 482C46 684460 8A6480')
@@ -219,3 +219,13 @@ for y, z, h in ((52, -6, 10), (43, -10, 11), (33, -11, 11), (23, -13, 9)): cube(
 cube(s, 0, 52.6, 8, 14, 2.2, 5, 'gold')
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+import numpy as np
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from sheet import Sheet, metal
+def silk(u, e, R):
+    q = e + .10 * np.sin(u * 5 + 1) + .04 * np.sin(u * 11); o = np.zeros(e.shape + (3,)); o[:] = R[2]
+    for lo, k in ((-.6, 3), (.05, 4), (.62, 5)): o[q > lo] = R[k]
+    o[np.abs(q + .2) < .07] = R[1]; o[np.abs(q - .42) < .05] = R[5]; o[np.abs(u) > .88] = R[1]; return o
+s = Sheet(sys.argv[1] + '/magic_kit_draft.png')
+s.env(0, silk, '400410 74082A B01438 DC2A4A FF5468 FF98A0'); s.env(1, metal, '5A3A02 946202 D09204 E8B848 FFE8A0 FFFCE6'); s.env(2, silk, '100810 2C1C30 4A0C22 6E0620 8A1430 B02848'); s.env(3, silk, '8E7684 C0AAB4 E4D4D6 F2E6E2 FFF8F4 FFFFFF')
+own = np.full((32, 32, 4), 255.); own[..., :3] = (170, 170, 170); own[2:30, 2:30, :3] = (236, 236, 236); own[5:27, 5:27, :3] = (255, 255, 255); own[13:19, 13:19, :3] = (214, 214, 214)
+s.tiles(own); s.smear('74082A B01438 DC2A4A FF98A0 FFFFFF'); s.save()
