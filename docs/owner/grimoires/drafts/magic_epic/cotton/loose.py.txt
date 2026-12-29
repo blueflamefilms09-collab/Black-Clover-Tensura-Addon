@@ -1,0 +1,83 @@
+"""The loose cotton: every boll, lock and thread drawn hair by hair, then pressed into hard pixels in the lower part of the kit sheet. The alpha is the order in which it burns away: hairs at the rim first, the thick middle last.
+python loose.py tex/magic_kit_draft.png"""
+import sys, math, numpy as np
+from PIL import Image, ImageDraw
+Z = 4; W = np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in '7A6052 9A7F6C BDA48C D8C4AC EADBC6 F6ECDC FDF7EC FFFFFF'.split()], float)
+def tone(v): v = min(6.99, max(0, v*7)); i = int(v); return tuple(int(c) for c in W[i]+(W[i+1]-W[i])*(v-i))
+class Page:
+    def __init__(s, w, h): s.w, s.h = w, h; s.c = Image.new('RGB', (w*Z, h*Z), (126,100,83)); s.a = Image.new('L', (w*Z, h*Z), 0); s.dc = ImageDraw.Draw(s.c); s.da = ImageDraw.Draw(s.a)
+    def hair(s, P, v, wide, a):
+        P = [(x*Z, y*Z) for x, y in P]; s.dc.line(P, fill=tone(v), width=max(1, round(wide*Z)), joint='curve'); s.da.line(P, fill=int(a*255), width=max(1, round(wide*Z)), joint='curve')
+    def disc(s, x, y, r, v, a): b = [(x-r)*Z, (y-r)*Z, (x+r)*Z, (y+r)*Z]; s.dc.ellipse(b, fill=tone(v)); s.da.ellipse(b, fill=int(a*255))
+    def done(s):
+        c = np.asarray(s.c.resize((s.w, s.h), Image.BOX)).astype(np.uint8); a = np.asarray(s.a).astype(float).reshape(s.h, Z, s.w, Z); cover = (a > 0).mean((1,3)); mean = a.sum((1,3))/np.maximum(1, (a > 0).sum((1,3))); o = np.zeros((s.h, s.w, 4), np.uint8); k = 150+mean*105/255; o[..., :3] = np.clip(c/(.35+.65*k/255)[..., None], 0, 255); o[..., 3] = np.where(cover > .42, k, 0); return o
+def curl(g, x, y, ang, l, bend, n=7):
+    P = [(x, y)]
+    for i in range(n): ang += bend/n*(1+.5*(g.random()-.5)); x += math.cos(ang)*l/n; y += math.sin(ang)*l/n; P.append((x, y))
+    return P
+def lobe(p, g, x, y, r, base, a, n=None):
+    """one round lock: a dark bed, then hairs that run round its middle, light from above left"""
+    p.disc(x, y+r*.06, r*.93, base-.34, a)
+    for i in range(int(n or 26+r*7)):
+        t = g.random()*2*math.pi; q = r*math.sqrt(g.random())*.96; hx, hy = math.cos(t)*q, math.sin(t)*q; lit = base-.30*(hx*.55+hy)/r+.10*(g.random()-.5)-.10*(q > r*.86); p.hair(curl(g, x+hx, y+hy, t+1.4+.7*(g.random()-.5), r*(.35+.5*g.random()), 1.1+1.2*g.random()), lit, .8+.5*g.random(), a-.10*q/r)
+def rim(p, g, x, y, r, n, l, a, base=.72):
+    for i in range(n): t = g.random()*2*math.pi; q = r*(.72+.25*g.random()); p.hair(curl(g, x+math.cos(t)*q, y+math.sin(t)*q, t+.9*(g.random()-.5), l*(.4+.8*g.random()), 2.4*(g.random()-.5)), base-.22*math.sin(t)+.14*(g.random()-.5), .85, a)
+def boll(s, n=192):
+    g = np.random.default_rng(s); p = Page(n, n); c = n/2; R = n*.335; rim(p, g, c, c, R, 150, n*.15, .30); L = []
+    for i in range(15): t = i*2.4+g.random(); q = R*.74*math.sqrt((i+.5)/15)*(.9+.2*g.random()); L.append((c+math.cos(t)*q*1.05, c+math.sin(t)*q*.95, R*(.34+.16*g.random())))
+    for x, y, r in sorted(L, key=lambda k: -math.hypot(k[0]-c, k[1]-c)): lobe(p, g, x, y, r, .74-.22*(y-c)/R-.08*(x-c)/R, 1-.42*math.hypot(x-c, y-c)/R)
+    rim(p, g, c, c, R*.9, 46, n*.10, .52, .86)
+    for i in range(110): t = g.random()*6.3; q = R*.8*math.sqrt(g.random()); p.hair(curl(g, c+math.cos(t)*q, c+math.sin(t)*q, g.random()*6.3, R*(.4+.5*g.random()), 3*(g.random()-.5)), .84-.26*math.sin(t)*q/R+.12*(g.random()-.5), .7, .8)      # hairs that bridge the locks
+    return p.done()
+def fleece(n=256):
+    g = np.random.default_rng(8); p = Page(n, n); p.disc(n/2, n/2, n, .42, .9); L = [(((i+.5*(j%2)+.5*g.random())*n/8)%n, (j+.4*g.random())*n/8, n/8*(.62+.2*g.random()), g.random()) for j in range(8) for i in range(8)]; g.shuffle(L)
+    for x, y, r, k in L:
+        st = g.bit_generator.state
+        for dx in (-n, 0, n):
+            for dy in (-n, 0, n):
+                if -r*2 < x+dx < n+r*2 and -r*2 < y+dy < n+r*2: g.bit_generator.state = st; lobe(p, g, x+dx, y+dy, r, .64+.12*k, .80+.18*k)
+    for i in range(260):
+        x, y = g.random(2)*n; P = curl(g, x, y, g.random()*6.3, n*(.06+.08*g.random()), 3*(g.random()-.5)); v = .66+.2*g.random()
+        for dx in (-n, 0, n):
+            for dy in (-n, 0, n): p.hair([(a+dx, b+dy) for a, b in P], v, .8, .9)
+    return p.done()
+def wisp(s, w, h):
+    """a lock pulled out long: thick and combed in its middle, both ends drawn to single hairs"""
+    g = np.random.default_rng(s); p = Page(w, h); c = h/2
+    for i in range(420):
+        u = .5+(g.random()-.5)*(g.random()**.4); v = (g.random()-.5)*2; body = max(.05, math.sin(math.pi*u))**1.2; x = w*(.10+.80*u); y = c+v*h*.30*body+h*.07*math.sin(u*5+s); l = w*(.10+.16*g.random()); P = [(x+l*(k/6-.5), y+h*.05*math.sin(k*.9+i)-(y-c)*abs(k/6-.5)*.7) for k in range(7)]; p.hair(P, .78-.30*v+.16*(g.random()-.5), .9+.5*body, .32+.62*body*(1-.45*abs(v)))
+    return p.done()
+def yarn(w=96, h=48):
+    """one length of three-ply thread, runs on along x"""
+    g = np.random.default_rng(3); p = Page(w*3, h); p.dc.rectangle([0, h*.12*Z, w*3*Z, h*.88*Z], fill=tone(.22)); p.da.rectangle([0, h*.12*Z, w*3*Z, h*.88*Z], fill=235)
+    for k in range(-3, 13):
+        x0 = k*w/3
+        for i in range(90):
+            q = (g.random()-.5); lit = .80-.62*abs(q)**1.2*1.3-.05*q; P = []
+            for j in range(9): f = j/8; yy = h*(.12+.76*f); P.append((x0+q*w*.30+(f-.5)*w*.52, yy))
+            rngless = lit; p.hair(P, rngless+.10*(((i*37)%17)/17-.5), 1.0, .95-.2*abs(q))
+    a = p.done()[:, w:2*w].copy(); y = np.abs((np.arange(h)+.5)/h-.5)*2; a[..., :3] = np.clip(a[..., :3]*(1.06-.42*np.clip(y-.25, 0, 1)**1.5)[:, None, None]*(1-.16*((np.arange(h)+.5)/h-.5))[:, None, None], 0, 255); g = np.random.default_rng(5)
+    for i in range(34): x = int(g.random()*w); top = g.random() < .5; l = 1+int(g.random()*4); s = int(h*.12)-l if top else int(h*.88); a[max(0,s):s+l, x] = (*tone(.8), 170)
+    return a
+def fringe(w=512, h=128):
+    """a bank of torn wool, round locks below and curls that stand off above, runs on along x"""
+    g = np.random.default_rng(21); p = Page(w, h); L = [((i+.5+.5*(g.random()-.5))*w/11, h*(.60+.10*g.random()), h*(.20+.13*g.random())) for i in range(11)]+[((i+.5*g.random())*w/14, h*(.84+.06*g.random()), h*(.17+.07*g.random())) for i in range(14)]
+    for k, (x, y, r) in enumerate(L):
+        for q in range(2):
+            st = g.bit_generator.state
+            for d in (-w, 0, w):
+                g.bit_generator.state = st
+                if q == 0:
+                    for i in range(46): t = -math.pi/2+(g.random()-.5)*2.4; p.hair(curl(g, x+d+math.cos(t)*r*.8, y+math.sin(t)*r*.8, t+.6*(g.random()-.5), r*(.4+.8*g.random()), 5*(g.random()-.5), 10), .80+.16*g.random(), 1.0, .25)
+                else: lobe(p, g, x+d, y, r, .80-.22*(k > 10), .95 if k > 10 else .7)
+    return p.done()
+def hairs(s, n=128):
+    g = np.random.default_rng(s); p = Page(n, n)
+    for i in range(9): p.hair(curl(g, n*(.3+.4*g.random()), n*(.3+.4*g.random()), g.random()*6.3, n*(.25+.4*g.random()), 5*(g.random()-.5), 12), .72+.25*g.random(), 1.1, .5+.4*g.random())
+    return p.done()
+if __name__ == '__main__':
+    f = sys.argv[1]; im = Image.open(f).convert('RGBA'); assert im.crop((0, 448, 1024, 1024)).getbbox() is None
+    put = lambda a, x, y: im.paste(Image.fromarray(a), (x, y))
+    for k in range(4): put(boll(31+k), 192*k, 448)
+    put(fleece(), 768, 448); put(wisp(1, 320, 96), 0, 640); put(wisp(2, 320, 96), 320, 640); put(yarn(), 648, 656); put(fringe(), 0, 736); put(hairs(4), 512, 736); put(hairs(9), 640, 736)
+    im.paste((255,255,255,255), (768, 720, 784, 736)); im.save(f, optimize=True)

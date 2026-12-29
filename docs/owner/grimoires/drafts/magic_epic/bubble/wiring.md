@@ -16,3 +16,7 @@
 - bubble_burst: FX2 (16 ticks) and FX3 (26 ticks) start together; the FX3 of 16 ticks is the second pop. The first FX3 is sent at ground height, the drawing takes a burst's ground as 1 below its middle: send it 1 higher. The hit is at tick 0 on the server, the bubble tears at 3.6.
 - bubble_ride: the zone of 60 ticks must follow the caster at the feet and be turned with them (front). FX1 is sent 1 above the feet. BUBBLE_FX3 is taken as sent at ground height + 1.
 - bubble_barrier: front, because the pearly rim for the caster's own eyes lies before them. The drawing always shows four pearls; it is not told how many skins are left. The small burst (16 ticks) comes from the damage hook outside a cast: it needs the page name, else the old look stays.
+- bubble_mines: each mine is drawn for the 200 ticks the server gives it. When one goes off, ITS drawing must be stopped, else the mine is still there under its own pop. Five mines at once: about 705 faces.
+- rainbow_cocoon: the closed space is the finished dome; up to 2006 faces alone, so do not start a second one beside it.
+- bubble_whirl, bubble_bath: *3 is guessed from the server's sizes (size sent / 3 = radius in the drawing's measure); check the width in the game.
+- soap_slide: drawn behind the caster as they run; in the film the eye moves along, in the game the caster's own dash does that.

@@ -8,3 +8,9 @@ bubble_trap BUBBLE_FX1=cast:12 BUBBLE_FX2=zone BUBBLE_FX3=burst:22
 bubble_burst BUBBLE_FX2=zone:16 BUBBLE_FX3=burst
 bubble_ride BUBBLE_FX3=burst:22 BUBBLE_FX1=cast:16 +front:60
 bubble_barrier BUBBLE_FX2=front:200 BUBBLE_FX3=burst
+bubble_skin BUBBLE_FX3=burst:30
+bubble_mines BUBBLE_FX2=zone BUBBLE_FX3=burst
+rainbow_cocoon BUBBLE_FX2=zone BUBBLE_FX3=burst
+soap_slide BUBBLE_FX1=cast:30
+bubble_whirl BUBBLE_FX2=zone*3
+bubble_bath ELF_CIRCLE=zone*3:40

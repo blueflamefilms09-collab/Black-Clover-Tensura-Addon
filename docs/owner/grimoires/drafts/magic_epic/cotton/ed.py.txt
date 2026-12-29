@@ -1,0 +1,8 @@
+import sys
+def edit(f,rs):
+    s=open(f).read()
+    for a,b in rs:
+        assert s.count(a)==1,(f,s.count(a),a[:110]); s=s.replace(a,b)
+    open(f,'w').write(s)
+def cut(f,a,b,new):
+    s=open(f).read(); i=s.index(a); j=s.index(b,i); open(f,'w').write(s[:i]+new+s[j:])

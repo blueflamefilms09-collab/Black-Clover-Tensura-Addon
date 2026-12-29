@@ -1,0 +1,3 @@
+sleeping_sheep_strike +cast:60
+sheep_cook +zone:110
+sheep_bondage +cast:100
