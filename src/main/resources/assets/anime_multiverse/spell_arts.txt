@@ -167,3 +167,16 @@ double_reflect_refrain MIRROR_ARRAY=hide MIRROR_RAY=hide MIRROR_SHATTER=hide +ca
 mirrors_brigade MIRROR_FRAME=zone*3.57 MIRROR_ARRAY=hide MIRROR_SHATTER=hide
 reflect_iris MIRROR_FX2=hide MIRROR_FX1=cast:60 !prop
 large_reflect_refrain MIRROR_RAY=cast
+@ star book_star
+star_shot STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+starfall STAR_MAGIC=zone*3
+constellation STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+comet STAR_MAGIC=cast!
+star_shield SPIRIT_AURA=hide +zone:200
+supernova STAR_MAGIC=zone*3
+twinkle_dart STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+star_beam STAR_MAGIC=cast
+star_chain STAR_MAGIC=cast
+orbit_barrage STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+stardust_field STAR_MAGIC=zone*3
+ultimate_star BORN_NOVA=hide STAR_MAGIC=hide LIGHT_FLARE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:60
