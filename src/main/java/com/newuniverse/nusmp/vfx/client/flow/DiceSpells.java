@@ -353,7 +353,7 @@ final class DiceSpells extends MagicArt {
     // ---------------------------------------------------------------- zone
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         switch (spell) {
-            case 3 -> loaded(m, t, dur, r);
+            case 3 -> { loaded(m, t, dur, r); OwnEye.calm(m, t, dur); }
             case 6 -> lucky(m, t, dur, r);
             case 13 -> craps(m, t, dur, r);
             default -> { return false; }
