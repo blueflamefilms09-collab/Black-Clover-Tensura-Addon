@@ -1,0 +1,18 @@
+import com.newuniverse.nusmp.vfx.client.follower.*;
+import com.newuniverse.nusmp.vfx.client.flow.*;
+import java.awt.*; import java.awt.image.BufferedImage; import java.io.*;
+
+/** The model sheet: rows of "form:tick:wings:whole or weapon:distance:height", seen from the front, the side, the back. args: - tex rows out */
+public class WindSheet extends EpicFilm {
+    public static void main(String[] a) throws Exception {
+        W = 960; H = 960; rgb = new float[W * H * 3]; depth = new float[W * H]; magic = new Tex[MagicMesh.NAMES.length];
+        for (int i = 0; i < magic.length; i++) { String n = MagicMesh.NAMES[i] + ".png"; magic[i] = new File(a[1] + "/" + n).exists() ? load(a[1] + "/" + n) : any(System.getProperty("paint") + n); }
+        String[] rows = a[2].split(";"); float[] turns = {180, 270, 0, 215}; int u = 640; BufferedImage all = new BufferedImage(u * turns.length, u * rows.length, 1); Graphics2D g = all.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        for (int r = 0; r < rows.length; r++) { String[] s = rows[r].split(":"); boolean whole = s[3].equals("1"); float d = Float.parseFloat(s[4]), h = Float.parseFloat(s[5]);
+            for (int c = 0; c < turns.length; c++) { double t = Math.toRadians(turns[c]); set(eye, -d * (float) Math.cos(t), h + d * .10f, d * (float) Math.sin(t)); set(fw, -eye[0], h - eye[1], -eye[2]); unit(fw); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw); focal = 1.1f * W;
+                sky(); for (int i = 0; i < W * H; i++) { float k = 1 - (float) (i / W) / H; rgb[i * 3] = 104 + 40 * k; rgb[i * 3 + 1] = 108 + 40 * k; rgb[i * 3 + 2] = 116 + 42 * k; }
+                m.begin(eye[0], eye[1], eye[2], rt[0], rt[1], rt[2], up[0], up[1], up[2], 1, 1); WindStage.sheet(m, Integer.parseInt(s[0]), Float.parseFloat(s[1]), Float.parseFloat(s[2]), whole); draw(quads(false)); if (c == 0) System.err.println(rows[r] + " faces " + m.quads());
+                BufferedImage b = new BufferedImage(W, H, 1); for (int i = 0; i < W * H; i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c * u, r * u, u, u, null); } }
+        javax.imageio.ImageIO.write(all, "png", new File(a[3]));
+    }
+}
