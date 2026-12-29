@@ -746,3 +746,23 @@ roar WATERFX_CAST=cast WATERFX_BURST=burst !prop
 sea_dragons_wrath WATERFX_CAST=cast WATERFX_BURST=burst !prop
 tide_lance WATERFX_CAST=cast:30 WATERFX_BURST=burst !prop
 aqua_javelin WATERFX_CAST=cast:22 WATERFX_BURST=burst !prop
+@ spatial book_spatial
+fallen_angel_gate SPACE_PORTAL=cast !prop
+langris_archangel_crash SPACE_CRACK=cast SPACE_TEAR=hide SPATIAL_FX1=hide
+fallen_angel_wingbeat SPACE_PORTAL=cast SPACE_RINGGATE=burst SPACE_CRACK=hide
+door_of_fate SPACE_PORTAL=cast !prop
+langris_archangel_annihilation SPACE_CRACK=cast SPACE_SHATTER=burst SPACE_RINGGATE=hide
+langris_spatial_auto_guard SPATIAL_FX2=zone SPACE_RINGGATE=hide SPACE_CUBE=hide
+archangel_shootdown SPATIAL_FX1=hide +cast@38>*0.9:24 SPATIAL_FX2=burst
+archangel_destruction SPATIAL_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst
+blackout SPATIAL_RIFT=cast!
+myriad_black SPATIAL_FX1=cast !shot !prop
+domination SPATIAL_RIFT=burst
+gate_strike SPATIAL_FX1=cast SPATIAL_FX3=burst !prop
+gate_swap SPATIAL_FX3=cast! !prop
+rift_step SPATIAL_RIFT=cast:26
+rift_burst SPATIAL_FX3=burst
+unopening_red_room SPACE_CUBE=zone SPATIAL_FX2=hide !prop
+crevice_men SPATIAL_FX1=cast
+different_dimension_sphere SPATIAL_FX2=zone
+ultimate_spatial SPACE_CRACK=hide SPACE_SHATTER=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide +zone~s*0.6667 +zone~0:60
