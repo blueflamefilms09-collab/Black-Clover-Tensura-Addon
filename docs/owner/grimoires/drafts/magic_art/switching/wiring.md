@@ -1,21 +1,20 @@
-# Switching Magic wiring
+# Switching Magic: wiring (nothing here is done; no damage, timing or text was changed)
+Class HqSwitching. Figures switching_card, switching_cube, switching_ghost_gold, switching_ghost_blue, switching_block, switching_anger (the draft's Blender models), one sheet, tex/magic_kit_draft.png (nearest, whole). rows.txt is ready to use (the draft's rows, plus the Ultimate).
 
-Table of effects: rows.txt. Class: SwitchingSpells (15 pages; ultimate_switching is drawn by the ultimate system, not here).
-Look: gold is one side, blue the other, and each drawing shows the two changing ends.
+| page | rows.txt | what the server could do better |
+|---|---|---|
+| attribute_bolt, attribute_cut, shuffling_barrage | a flying cast and a burst | the drag cards stay where the hit was |
+| attribute_field, attribute_domain, up_down_switch, switching_tangle_field | a short cast flourish and a zone | the replacing zone has a fixed size |
+| attribute_guard, switching_inversion_pulse | a zone at the caster | |
+| switching_place_swap | two bursts, told apart by power (0.1 the caster's end, 2 the foe's) | nothing links the two ends; a from-to effect would show one crossing |
+| blink_switch, ailment_swap | a cast | |
+| aggro_switch, foe_swap, grand_reversal | a burst on each creature and a zone | the arrows cannot point at the next creature |
+| ultimate_switching | one zone, 220 ticks | still from 100, the turn at 130 is drawn only (the server only throws and dizzies) |
 
-## Figures and pictures used
-- Paint figures (models.py, built in Blender by build.sh): switching_card, switching_tile, switching_cube, switching_duo, switching_ghost_gold, switching_ghost_blue, switching_block, switching_anger.
-  Copy assets/anime_multiverse/paint_figures/switching_* and merge the kit sheet tex/magic_kit_draft.png as for the other magics.
-- Kit textures MOON and SOFT. The arrows and the chasing rings are faces built in the class.
+No page is left out.
 
-## One shape, several drawings
-- WIKI_MAGIC_CAST: under 2 blocks long it is castCircle and draws a ground switch ring; longer it is the attack. A player with eyes over 2 blocks up would get the attack drawn upward instead.
-- switching_place_swap: burst size below 1.5 = the old spot (+frontburst@0.1), else the caster (+frontburst*2). Keep those numbers.
-
-## Needs code
-- place_swap / foe_swap: nothing links the two ends; a shot from one spot to the other needs a from->to effect from the server.
-- aggro_switch: the arrows cannot point at the next creature (the server sends only each creature's own spot).
-- shuffling_barrage: the drag cards stay where the hit was and do not follow the dragged foe.
+## Cost at most
+Under 1500 faces for every drawing (checked). No memory taken while drawing, no new entities.
 
 ## Server code faults seen
 - likely bug (server, not run in a game): vanilla knockback ignores a strength of 0 or less, so Pages15Kit.knock(-0.9 / -0.4) never pulls. Inversion Pulse, Tangle Field and Shuffling Barrage do not drag foes; the drawings show the drag the pages describe.
@@ -25,11 +24,5 @@ Look: gold is one side, blue the other, and each drawing shows the two changing 
 - blackclover.fandom.com/wiki/Ronne (page blocked, search summaries only), TV Tropes character page (search summary)
 - docs/design/floating_castle_arc/CANON_LOOKS_AND_MAGIC.md, docs/magic/pages15_batch8.md (all pages are the mod's own, no canon spell names), pages15/Batch8.java
 
-## Not happy with
-- place_swap: each end is a separate drawing, so the trade is told by colour and leaving ghosts, not by one visible crossing.
-- blink_switch: from the caster's own view most of it is behind them; they see mainly the ring underfoot.
-- bolt and barrage: the flying part is small once far off; the start ring and the trails carry it.
-- foe_swap (each spot) and the barrage hit read small from 9 blocks behind.
-
-## Later repair
-- Also uses the STREAK, SPARK, SIGIL_VOID and RUNES_SEAL pictures; models.py and the painted figures were rebuilt (copy the assets and tex again).
+## Not seen
+Nothing was seen in the real game: only stills in the film tool (first person, from behind, from the front), which draws every zone centred on the caster, so zones laid on a foe or a far point were judged from behind. Repo tests not run.

@@ -3,7 +3,7 @@ Run: bv/bin/python -W ignore models.py out"""
 import sys; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
 import spell_lib as L
 import numpy as np
-L.K = 2.0
+L.K = 1.5
 
 def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
 R['sun'] = ramp('5A3400 9A6204 D89A0A FFC820 FFE462 FFF8C0')
@@ -120,3 +120,13 @@ model('switching_anger'); b = bone('card', -1, 0, 0, 0)
 cube(b, 0, 0, .8, 18, 18, 1.6, 'anger', art='angry'); cube(b, 0, 0, -.8, 18, 18, 1.6, 'sun', art='swap')
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+import numpy as np
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from sheet import Sheet, metal
+def silk(u, e, R):
+    q = e + .10 * np.sin(u * 5 + 1) + .04 * np.sin(u * 11); o = np.zeros(e.shape + (3,)); o[:] = R[2]
+    for lo, k in ((-.6, 3), (.05, 4), (.62, 5)): o[q > lo] = R[k]
+    o[np.abs(q + .2) < .07] = R[1]; o[np.abs(q - .42) < .05] = R[5]; o[np.abs(u) > .88] = R[1]; return o
+s = Sheet(sys.argv[1] + '/magic_kit_draft.png')
+s.env(0, silk, '2A1800 8A5600 D89A0A FFC820 FFE462 FFF8C0'); s.env(1, metal, '2A1800 5A3400 9A6204 D89A0A FFE462 FFFFFF'); s.env(2, silk, '040C3A 0A1E78 123CBE 2A66F0 5A9CFF D4ECFF'); s.env(3, metal, '020824 040C3A 0A1E78 123CBE 5A9CFF FFFFFF')
+own = np.full((32, 32, 4), 255.); own[..., :3] = (255, 255, 255); own[2:30, 2:30, :3] = (170, 170, 170); own[4:28, 4:28, :3] = (232, 232, 232); own[9:23, 9:23, :3] = (196, 196, 196); own[11:21, 11:21, :3] = (255, 255, 255)
+s.tiles(own); s.smear('0A1E78 2A66F0 FFC820 FFE462 FFFFFF'); s.save()

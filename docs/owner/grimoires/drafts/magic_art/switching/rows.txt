@@ -13,3 +13,4 @@ up_down_switch WIKI_MAGIC_BURST=zone*3:40 WIKI_MAGIC_CAST=cast
 switching_tangle_field WIKI_MAGIC_FIELD=hide MAGIC_CIRCLE=hide WIKI_MAGIC_CAST=cast +front@24*5:84
 shuffling_barrage WIKI_MAGIC_CAST=cast:20 WIKI_MAGIC_BURST=frontburst*4:18
 grand_reversal WIKI_MAGIC_BURST=burst*1.6:36 WIKI_MAGIC_FIELD=zone*3:60 WIKI_MAGIC_CAST=hide
+ultimate_switching SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
