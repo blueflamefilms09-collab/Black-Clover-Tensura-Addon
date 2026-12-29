@@ -81,6 +81,14 @@ class ExamRulesTest {
 
     /** Nothing of the coliseum stands in the way of the flight, the wall and the marks. */
     @Test
+    void yamiTakesWhoWonWithoutASprout() {
+        double[] won = {0, 0, 0, 0, 100}, lost = {100, 100, 100, 0, 40};
+        assertEquals(1, ExamRules.hands(won, true) >> ExamRules.BLACK_BULL & 1);
+        assertEquals(ExamRules.hands(lost), ExamRules.hands(lost, true));
+        assertEquals(ExamRules.hands(won), ExamRules.hands(won, false));
+    }
+
+    @Test
     void theTestsHaveRoom() {
         TowerPlan t = TowerPlan.read(ExamRules.PLACE);
         double[] was = null;

@@ -27,7 +27,7 @@ final class ExamSession {
         final UUID id;
         final int ring;
         final double[] percent = new double[Test.values().length];
-        boolean ready, done, last, graded;
+        boolean ready, done, last, graded, dry;
         int away, hands;
         ExamDuel duel;
         ExamTask task;
@@ -162,6 +162,7 @@ final class ExamSession {
             if (test() == Test.DUEL) { duel(s, p); continue; }
             s.mana = TensuraBridge.magicule(p);
             s.task = ExamTask.of(test(), level, copy, middle(s), s.ring, p);
+            if (s.task instanceof ExamTask.Growing g) g.dry = s.dry = EmptyRoad.dry(p, !trial);
             s.task.start(p);
         }
     }
@@ -199,6 +200,7 @@ final class ExamSession {
     private void endTask(Seat s, ServerPlayer p) {
         s.percent[test().ordinal()] = s.task.percent();
         s.done = true;
+        if (p != null && s.task instanceof ExamTask.Growing g && g.dry) p.sendSystemMessage(Component.literal("Nothing. Not even a sprout. The captains whisper.").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         closeTask(s, p);
         if (p != null) p.sendSystemMessage(Component.literal(test().title + ": " + Math.round(test().max * s.percent[test().ordinal()] / 100) + " of " + test().max + " points.").withStyle(ChatFormatting.GREEN));
     }
@@ -255,7 +257,7 @@ final class ExamSession {
         }
         boolean question = false;
         for (Seat s : seats.values()) {
-            s.hands = ExamRules.hands(s.percent);
+            s.hands = ExamRules.hands(s.percent, s.dry);
             s.done = true;
             ServerPlayer p = player(s);
             if (s.hands != 0 || p == null) continue;

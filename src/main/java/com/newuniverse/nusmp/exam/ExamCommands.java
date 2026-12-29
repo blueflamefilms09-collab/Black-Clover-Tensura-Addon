@@ -79,6 +79,10 @@ public final class ExamCommands {
                     return say(c, String.format(java.util.Locale.ROOT, "A practice hit of %s counts for at least %.1f damage.", p.getName().getString(), least)
                             + (ExamDirector.task(p.getUUID()) instanceof ExamTask.Wall w ? String.format(java.util.Locale.ROOT, " This one: %.1f; best try: %.1f, %d rings.", w.par(), w.best(), w.b) : ""));
                 })))
+                .then(Commands.literal("emptyroad")
+                        .then(Commands.literal("yes").executes(c -> EmptyRoad.answer(c.getSource().getPlayerOrException(), true) ? 1 : 0))
+                        .then(Commands.literal("no").executes(c -> EmptyRoad.answer(c.getSource().getPlayerOrException(), false) ? 1 : 0))
+                        .then(road("give", EmptyRoad.TAKEN)).then(road("offer", EmptyRoad.DRY)).then(road("clear", "")))
                 .then(op("stopall").executes(c -> { ExamDirector.stopAll(); return say(c, "Every exam is ended, everybody is home."); }))
                 .then(op("coliseum").then(Commands.literal("rebuild").then(Commands.argument("copy", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, ExamPlace.COPIES)).executes(c -> {
                     int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "copy") - 1;
@@ -86,6 +90,14 @@ public final class ExamCommands {
                     ExamPlace.rebuild(n);
                     return say(c, "Copy " + (n + 1) + " is built again before its next exam.");
                 }))));
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> road(String word, String road) {
+        return op(word).then(Commands.argument("player", EntityArgument.player()).executes(c -> {
+            EmptyRoad.set(who(c), road);
+            EmptyRoad.ask(who(c));
+            return say(c, "The empty road of " + who(c).getName().getString() + ": " + (road.isEmpty() ? "not rolled yet" : road) + ".");
+        }));
     }
 
     private static int start(CommandContext<CommandSourceStack> c, List<Test> tests) throws CommandSyntaxException {

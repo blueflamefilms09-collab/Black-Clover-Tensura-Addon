@@ -1722,5 +1722,7 @@
   "advancement.anime_multiverse.arcs.exam_nine.title": "Nine Hands",
   "advancement.anime_multiverse.arcs.exam_nine.desc": "\"I will choose the road that leads to the top.\" - Yuno. Make all nine captains raise a hand.",
   "advancement.anime_multiverse.arcs.exam_last.title": "Still Standing",
-  "advancement.anime_multiverse.arcs.exam_last.desc": "\"Good. Now surpass that.\" - Yami. Pass by the last question."
+  "advancement.anime_multiverse.arcs.exam_last.desc": "\"Good. Now surpass that.\" - Yami. Pass by the last question.",
+  "advancement.anime_multiverse.arcs.exam_empty_road.title": "Not Even a Sprout",
+  "advancement.anime_multiverse.arcs.exam_empty_road.desc": "\"No mana? Great! Then nobody sees you coming!\" - Asta. Take the empty road."
 }

@@ -1363,3 +1363,8 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - LOOKS: ring, wall, mark and pot are the Modeler's scripted cube models (not made in Blender or Blockbench). Only the player who takes the test sees their own.
 - COST: at most ten models a frame for one player (the wall: about 1,070 faces), nothing outside the exam. One packet of eight small numbers when one of them changes (about one a second, at most four). The pot is one invisible block that is taken away again.
 - KEPT: magicules. LIMIT: a weapon used on the wall wears as usual.
+
+### Slice 5d: the empty road
+- NEW: of 100 players 3 have no feeling for mana (`exam.emptyRoadPercent`, 0 = off). Rolled once, at the seed test of the first exam a player takes themselves (not one an admin starts), and kept. Their seed never moves; if they win the duel or pass the last question, Yami's hand goes up in any case.
+- After the exam they are asked, and nothing changes until they say yes (`/multiverse exam emptyroad yes` or `no`, also as buttons in the chat). Yes: a new devil contract starts at 25 percent mastery (one that is held already is not touched), the bond grows twice as fast (the daily cap stays), Devil Awakening lasts a quarter longer, devils call three times as often, own spells cost 10 percent more. No magic is taken away, no anti-magic is given.
+- Admin: `/multiverse exam emptyroad give|offer|clear <player>`. Self-test `exam.empty`. Advancement "Not Even a Sprout" (hidden).

@@ -90,7 +90,7 @@ public final class Mastery {
         double e = Math.min(eff, MasteryRules.capLeft(c.masteryUsed, DevilConfig.masteryDailyMinutes()));
         if (e <= 0) return;
         c.masteryUsed += (float) e;
-        float before = of(c), after = MasteryRules.gain(before, e, DevilConfig.masteryRateEffective() * com.newuniverse.nusmp.skill.MasteryBoost.classMult(p), DevilConfig.masteryMax());
+        float before = of(c), after = MasteryRules.gain(before, e, DevilConfig.masteryRateEffective() * com.newuniverse.nusmp.skill.MasteryBoost.classMult(p) * com.newuniverse.nusmp.exam.EmptyRoad.gain(p), DevilConfig.masteryMax());
         if (after <= before) return;
         c.mastery = after;
         int t0 = MasteryRules.tier(before), t1 = MasteryRules.tier(after);
@@ -108,7 +108,7 @@ public final class Mastery {
         if (!on() || result <= 0) return;
         float bonus = (float) (result >= 2 ? MasteryRules.TRIAL_WON : MasteryRules.TRIAL_IMPRESSED);
         if (d.id().equals(c.devil)) c.mastery = MasteryRules.clamp(of(c) + bonus);
-        else c.masteryStash.put(d.id(), MasteryRules.clamp(DevilConfig.masteryStart() + bonus));
+        else c.masteryStash.put(d.id(), MasteryRules.clamp(c.masteryStash.getOrDefault(d.id(), DevilConfig.masteryStart()) + bonus));
     }
 
     /** A different devil becomes the active one: the mastery of the old one is kept for later, the new one's (or the start value) is taken. */
@@ -136,7 +136,7 @@ public final class Mastery {
     /** The devil was let in: the clock of this awakening starts. */
     public static void began(ServerPlayer p, DevilContract c, long now) {
         if (!timed()) { c.awakenUntil = 0; return; }
-        c.awakenUntil = now + MasteryRules.durationSeconds(of(c)) * 20L;
+        c.awakenUntil = now + Math.round(MasteryRules.durationSeconds(of(c)) * com.newuniverse.nusmp.exam.EmptyRoad.awakening(p) * 20);
         c.lastAct = now;
         c.lastX = p.getX();
         c.lastZ = p.getZ();
@@ -322,7 +322,7 @@ public final class Mastery {
     }
 
     /** The line the Read mode of the skill prints: mastery, tier, the next opening and the awakening's numbers. */
-    public static Component readout(DevilContract c, long now) {
+    public static Component readout(ServerPlayer p, DevilContract c, long now) {
         float m = of(c);
         float next = MasteryRules.nextAt(m);
         int rest = DevilRules.secondsLeft(c.awakenReadyAt, now);
@@ -330,6 +330,6 @@ public final class Mastery {
                 "Mastery %s%% (step %s of %s). %s Awakening: %s s, then rest %s s%s.",
                 String.format(java.util.Locale.ROOT, "%.1f", m), MasteryRules.tier(m) + 1, MasteryRules.TIERS,
                 next < 0 ? "Everything is open." : "Next opening at " + Math.round(next) + "%.",
-                MasteryRules.durationSeconds(m), MasteryRules.cooldownSeconds(m), rest > 0 ? " (resting " + rest + " s)" : "");
+                Math.round(MasteryRules.durationSeconds(m) * com.newuniverse.nusmp.exam.EmptyRoad.awakening(p)), MasteryRules.cooldownSeconds(m), rest > 0 ? " (resting " + rest + " s)" : "");
     }
 }

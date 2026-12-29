@@ -104,6 +104,9 @@ public final class ExamRules {
         return bits;
     }
 
+    /** The empty road: Yami takes who won the duel without a sprout, in any case. */
+    public static int hands(double[] percent, boolean dry) { return hands(percent) | (dry && percent[Test.DUEL.ordinal()] >= 100 ? 1 << BLACK_BULL : 0); }
+
     public static int stars(int hands) { return hands <= 0 ? 0 : hands <= 2 ? 1 : hands <= 5 ? 2 : hands <= 8 ? 3 : 5; }
 
     /** The middle of a duel ring, from the middle of the arena: ring 0 is the middle one, the other seven stand round it. */
