@@ -36,7 +36,7 @@ final class ThreadSpells extends MagicArt {
     private static final float[] WX = new float[4], WY = new float[4], WZ = new float[4];
     private static int sewn() { int n = 1; if (SITE.foes < 0) for (; n < 4; n++) { WX[n] = ALLY[n * 2 - 2]; WY[n] = 0; WZ[n] = ALLY[n * 2 - 1]; } for (int i = 0; i < SITE.foes && n < 4; i++) if (SITE.friend[i] && Math.hypot(SITE.x[i], SITE.z[i]) < 7) { WX[n] = SITE.x[i]; WY[n] = SITE.y[i]; WZ[n++] = SITE.z[i]; } return n; }
     @Override float seek(int spell, int part, float size) { return spell == 16 && part == 1 ? 8 : 0; }
-    @Override boolean turns(int spell) { return spell == 6; }
+    @Override boolean turns(int spell) { return spell == 6 || spell == 8; }
     @Override boolean caster(int spell) { return spell == 6 || spell == 16; }
     /** Reinforcement lies on the arms and legs as the wearer holds them now ({@link CasterDouble}); in the own eyes, and without a game, both arms are held forward. */
     private static void limbs(boolean own) {
