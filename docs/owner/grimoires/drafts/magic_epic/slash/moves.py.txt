@@ -21,18 +21,60 @@ held = (sw(-.75, 1.45), sw(PI + .75, 1.45), (30, 0), (-22, 0), (-40, 34))
 go('lunatic_slash', [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0))] + keys + [(23, IO, *held), (34, IO, *held), (44, LIN, R0, L0, (0, 0), (0, 0), (0, 0))],
    'Lunatic Slash: both arms by turns, ten cuts in twenty ticks, every one another way; the last two cross, and he stays bent forward with the blades down')
 
-def seen(name, keys):
+def seen(name, keys, top=.04, near=-.30):
     """his own view: the same swings held higher and further in front, so that the arms are seen"""
-    def lift(r, s): (p, b) = r; z = p[2] * .85; return ((max(p[0], .60), min(.04, p[1] + .08), max(z, -.30) if s > 0 else min(z, .30)), b)
+    def lift(r, s): (p, b) = r; z = p[2] * .85; return ((max(p[0], .60), min(top, p[1] + .08), max(z, near) if s > 0 else min(z, -near)), b)
     make(name + '_first', [(t, e, *lift(r, 1), lift(l, -1), (0, 0), (0, 0), (0, 0)) for t, e, r, l, *_ in keys], 'the same, his own view')
 low = ((.75, -.55, -.15), (1, .5, 0)); rest = ((.45, -.95, -.1), (1, 0, 0)); restr = ((.45, -.95, .1), (1, 0, 0))
 seen('slash_wave', [(0, IO, restr, rest), (2, IN, sw(W, -1.35), low), (3, LIN, sw(W, -.9), low), (4, LIN, sw(W, .2), low), (5, OUTC, sw(W, .85), rest), (7, IO, sw(W, 1.05), rest), (14, IO, sw(W, 1.0), rest), (24, LIN, restr, rest)])
-sm = lambda x: (lambda x: x * x * (3 - 2 * x))(max(0, min(1, x))); turn = lambda t: -.6 * sm(t / 2.5) + (2 * PI + .6) * sm((t - 2.5) / 7) - PI / 2
+sm = lambda x: (lambda x: x * x * (3 - 2 * x))(max(0, min(1, x))); turn = lambda t: -1.4 + 2.8 * max(0, min(1, (t - 3.4) / 3.4))
 rows = [(0, IO, restr, rest)]
-for t in (2, 3, 4, 5): q = turn(t); rows.append((t, LIN, ((C(q), .06, -SN(q)), (-SN(q), 0, -C(q))), rest))
+for t in (2, 3, 4, 5, 6): q = turn(t); rows.append((t, LIN, ((C(q), .06, -SN(q)), (-SN(q), 0, -C(q))), rest))
 under = ((.65, -.95, -.30), (0, 0, -1)); side = ((.60, -.30, .80), (.5, 0, -.8))
-seen('death_scythe', rows + [(6, IO, under, rest), (8, IO, ((.6, -.95, .6), (.5, 0, -.8)), rest), (10, IO, side, rest), (19, IO, side, rest), (30, LIN, restr, rest)])
+seen('death_scythe', rows + [(7, IO, under, rest), (9, IO, ((.6, -.95, .6), (.5, 0, -.8)), rest), (10, IO, side, rest), (19, IO, side, rest), (30, LIN, restr, rest)])
 kk = []
 for t in range(1, 22): kk.append((t, LIN, limb(t, 0), limb(t, 1)))
 hr, hl = ((.85, -.10, .20), (.3, .9, -.3)), ((.85, -.10, -.20), (.3, .9, .3))
-seen('lunatic_slash', [(0, IO, restr, rest)] + kk + [(24, IO, hr, hl), (34, IO, hr, hl), (44, LIN, restr, rest)])
+seen('lunatic_slash', [(0, IO, restr, rest)] + kk + [(24, IO, hr, hl), (34, IO, hr, hl), (44, LIN, restr, rest)], -.24, .06)
+
+# ---- Jack's other pages
+crr, crl = ((.80, .15, -.55), (.4, .9, 0)), ((.80, .15, .55), (.4, .9, 0)); hang = ((.25, -.85, .50), (1, 0, 0)), ((.25, -.85, -.50), (1, 0, 0))
+A1, A2 = .42, PI - .42
+fb = [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0)), (2, IO, crr, crl, (10, 0), (12, 0), (-8, 8)), (5, IN, ((.80, .05, -.65), (.4, .9, 0)), ((.80, .05, .65), (.4, .9, 0)), (26, 0), (-14, 0), (-22, 20)), (6, LIN, sw(A1, -.1), sw(A2, -.1), (10, 0), (-6, 0), (-28, 24)), (7, OUTC, sw(A1, 1.35), sw(A2, 1.35), (-10, 0), (14, 0), (-32, 28)), (12, IO, sw(A1, 1.45), sw(A2, 1.45), (-8, 0), (12, 0), (-32, 28)), (20, IO, *hang, (18, 0), (-14, 12), (-26, 24)), (40, IO, *hang, (16, 0), (-12, 10), (-24, 22)), (52, LIN, R0, L0, (0, 0), (0, 0), (0, 0))]
+go('forearm_blades', fb, 'Forearm Blades: forearms crossed, blade scraped on blade, then torn apart to both sides; he stays bent forward with hanging arms, head to one side')
+seen('forearm_blades', [(0, IO, restr, rest)] + [(k[0], k[1], k[2], k[3]) for k in fb[1:4]] + [(7, OUTC, sw(A1, .85), sw(A2, .85)), (13, IO, sw(A1, .8), sw(A2, .8)), (22, IO, ((.9, -.28, .25), (.3, .9, -.2)), ((.9, -.28, -.25), (.3, .9, .2))), (40, IO, ((.9, -.30, .25), (.3, .9, -.2)), ((.9, -.30, -.25), (.3, .9, .2))), (52, LIN, restr, rest)])
+RW = [.50, PI - .42, -1.05]; rd = [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0))]
+ready = ((.55, -.55, .35), (1, .5, 0)), ((.55, -.55, -.35), (1, .5, 0))
+for i, w in enumerate(RW):
+    t = 3 + 5 * i; s = C(w); one = lambda a: (sw(w, a), ready[1]) if i != 1 else (ready[0], sw(w, a))
+    rd += [(t - 1, LIN, *one(-1.25), (16, -24 * s), (-10, 18 * s), (-22, 20)), (t, LIN, *one(0), (10, 0), (-6, 0), (-26 - 3 * i, 24)), (t + 1, OUTC, *one(1.25), (4, 24 * s), (0, -18 * s), (-28 - 3 * i, 26))]
+rd += [(22, IO, sw(RW[2], 1.4), ((.75, -.10, -.35), (.3, .9, 0)), (20, 16), (-14, -12), (-32, 28)), (36, LIN, R0, L0, (0, 0), (0, 0), (0, 0))]
+go('adaptive_edge', rd, 'Adaptive Edge: right, left, right, each cut five ticks after the last and wider than the one before; then he points with the left arm at what he has learned')
+seen('adaptive_edge', rd, -.12, .02)
+br, bl = ((-.70, -.45, .75), (1, 0, 0)), ((-.70, -.45, -.75), (1, 0, 0)); wr, wl = ((.10, -.05, 1), (1, 0, 0)), ((.10, -.05, -1), (1, 0, 0))
+rp = [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0)), (2, IO, br, bl, (34, 0), (-28, 0), (-44, 30)), (3, IN, br, bl, (40, 0), (-34, 0), (-20, 50)), (4, LIN, wr, wl, (44, 0), (-36, 0), (40, -40)), (5, LIN, ((.45, -.05, .9), (1, 0, 0)), ((.45, -.05, -.9), (1, 0, 0)), (40, 0), (-34, 0), (-50, 40)), (6, OUTC, ((.95, -.10, -.25), (0, 0, -1)), ((.95, -.10, .25), (0, 0, 1)), (30, 0), (-24, 0), (-52, 42)), (9, IO, br, bl, (24, 0), (-18, 0), (-50, 44)), (18, IO, br, bl, (18, 0), (-12, 0), (-40, 36)), (32, LIN, R0, L0, (0, 0), (0, 0), (0, 0))]
+go('ripper_dash', rp, 'Ripper Dash: low, arms thrown back; he runs flat over the ground with both blades out to the sides, crosses them as he passes the foe and skids to a halt with the arms behind him')
+seen('ripper_dash', [(0, IO, restr, rest), (2, IO, ((.7, -.3, .7), (1, 0, 0)), ((.7, -.3, -.7), (1, 0, 0))), (4, LIN, ((.7, -.15, .7), (1, 0, 0)), ((.7, -.15, -.7), (1, 0, 0))), (5, LIN, ((.95, -.2, .15), (0, 0, -1)), ((.95, -.2, -.15), (0, 0, 1))), (6, IO, ((.8, -.5, .1), (0, 0, -1)), ((.8, -.5, -.1), (0, 0, 1))), (12, IO, restr, rest), (32, LIN, restr, rest)])
+ow, ol = ((-.35, .15, .95), (.9, 0, .4)), ((-.35, .15, -.95), (.9, 0, -.4)); sr, sl = PI + .2, -.2
+fs = [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0)), (4, IN, ow, ol, (-16, 0), (14, 0), (-14, 22)), (5, LIN, sw(sr, -1.25), sw(sl, -1.25), (-8, 0), (8, 0), (-26, 24)), (6, LIN, sw(sr, -.2), sw(sl, -.2), (14, 0), (-10, 0), (-36, 26)), (7, OUTC, sw(sr, .75), sw(sl, .75), (30, 0), (-22, 0), (-46, 32)), (18, IO, sw(sr, .8), sw(sl, .8), (28, 0), (-20, 0), (-44, 32)), (26, IO, *hang, (18, 0), (-12, 0), (-30, 26)), (40, LIN, R0, L0, (0, 0), (0, 0), (0, 0))]
+go('final_slash', fs, 'Final Slash: both arms spread wide and back, then shut before the chest like the legs of a mantis; he sinks into it')
+seen('final_slash', fs, -.30, -.10)
+# ---- the basic pages
+dn = PI + .85
+b = [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0)), (2, IN, sw(dn, -1.3), L0, (-4, 20), (2, -14), (-8, 10)), (3, LIN, sw(dn, 0), L0, (6, 0), (-4, 0), (-16, 14)), (4, OUTC, sw(dn, 1.25), L0, (12, -22), (-8, 16), (-20, 16)), (9, IO, sw(dn, 1.3), L0, (10, -18), (-6, 14), (-18, 16)), (18, LIN, R0, L0, (0, 0), (0, 0), (0, 0))]
+go('rending_cut', b, 'Rending Cut: one short blow with the right forearm, from the upper right down to the left'); seen('rending_cut', b)
+b = [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0)), (2, IN, sw(.62, -1.3), L0, (10, -24), (-6, 18), (-10, 12)), (3, LIN, sw(.62, 0), L0, (6, 0), (-4, 0), (-18, 16)), (4, LIN, sw(.62, 1.25), ready[1], (0, 24), (0, -18), (-20, 18)), (5, IN, sw(.62, 1.35), sw(PI - .62, -1.3), (8, 26), (-4, -20), (-20, 18)), (6, LIN, sw(.62, 1.4), sw(PI - .62, 0), (6, 0), (-4, 0), (-24, 20)), (7, OUTC, sw(.62, 1.4), sw(PI - .62, 1.25), (0, -22), (0, 16), (-26, 22)), (14, IO, sw(.62, 1.4), sw(PI - .62, 1.35), (0, -8), (0, 6), (-24, 20)), (26, LIN, R0, L0, (0, 0), (0, 0), (0, 0))]
+go('cross_slash', b, 'Cross Slash: right forearm up to the right, three ticks later the left one up to the left'); seen('cross_slash', b)
+b = [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0)), (2, IN, ((.75, -.15, -.5), (0, 0, 1)), ((.55, -.25, .6), (0, 0, -1)), (12, -10), (-8, 8), (-10, 10)), (3, LIN, wr, ((-.10, -.35, -1), (-1, 0, 0)), (6, 0), (-4, 0), (-22, 18)), (11, IO, wr, ((-.10, -.35, -1), (-1, 0, 0)), (6, 0), (-4, 0), (-24, 22)), (16, IO, *hang, (10, 0), (-6, 0), (-22, 20)), (26, LIN, R0, L0, (0, 0), (0, 0), (0, 0))]
+go('razor_flurry', b, 'Razor Flurry: arms wrapped round himself, then two quick turns with both blades out')
+seen('razor_flurry', [(0, IO, restr, rest), (3, LIN, ((.7, -.15, .7), (1, 0, 0)), ((.7, -.2, .3), (0, 0, 1))), (5, LIN, ((.8, -.1, -.3), (0, 0, -1)), ((.7, -.2, -.7), (0, 0, 1))), (7, LIN, ((.7, -.2, .8), (1, 0, -.5)), ((.8, -.15, .2), (0, 0, 1))), (9, LIN, ((.8, -.1, -.25), (0, 0, -1)), ((.7, -.2, -.7), (0, 0, 1))), (13, IO, restr, rest), (26, LIN, restr, rest)])
+gr, gl = ((.72, .52, -.42), (.7, -.7, .2)), ((.72, .40, .42), (.7, -.7, -.2)); pr, pl2 = ((.70, .35, .55), (0, .3, 1)), ((.70, .30, -.55), (0, .3, -1))
+b = [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0)), (3, OUTC, gr, gl, (8, 0), (-4, 0), (-16, 16)), (15, LIN, gr, gl, (10, 0), (-6, 0), (-18, 18)), (16, LIN, gr, gl, (-4, 0), (4, 0), (-10, 26)), (17, LIN, pr, pl2, (4, 0), (0, 0), (-22, 24)), (20, IO, pr, pl2, (8, 0), (-4, 0), (-26, 22)), (28, IO, gr, gl, (10, 0), (-6, 0), (-18, 18)), (40, IO, gr, gl, (10, 0), (-6, 0), (-18, 18)), (50, LIN, R0, L0, (0, 0), (0, 0), (0, 0))]
+go('edge_guard', b, 'Edge Guard: both forearms crossed before the face; a blow pushes him back half a step, the arms open and go back into guard')
+lowr, lowl = ((.80, .06, -.30), (.5, .8, .2)), ((.80, -.02, .30), (.5, .8, -.2)); openr, openl = ((.70, -.05, .55), (0, .3, 1)), ((.70, -.08, -.55), (0, .3, -1))
+seen('edge_guard', [(0, IO, restr, rest), (3, OUTC, lowr, lowl), (15, LIN, lowr, lowl), (17, IO, openr, openl), (20, IO, openr, openl), (28, IO, lowr, lowl), (40, IO, lowr, lowl), (50, LIN, restr, rest)], .22)
+b = [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0)), (2, IN, sw(.08, -1.45), L0, (12, -36), (-8, 28), (-10, 14)), (4, LIN, sw(.08, 0), L0, (6, 0), (-4, 0), (-20, 18)), (6, OUTC, sw(.08, 1.35), fling, (-2, 32), (0, -24), (-24, 22)), (14, IO, sw(.08, 1.4), fling, (-2, 28), (0, -22), (-22, 20)), (24, LIN, R0, L0, (0, 0), (0, 0), (0, 0))]
+go('crescent_salvo', b, 'Crescent Salvo: one wide flat swing of the right arm from the left to the right'); seen('crescent_salvo', b)
+b = [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0)), (3, IN, ((.15, 1, .05), (1, -.2, 0)), ((.35, -.7, -.6), (1, 0, 0)), (-10, 0), (6, 0), (-8, 14)), (4, LIN, ((1, .05, 0), (0, -1, 0)), ((-.2, -.8, -.5), (1, 0, 0)), (8, 0), (-6, 0), (-24, 18)), (5, OUTC, ((.45, -.9, 0), (-.9, -.45, 0)), ((-.5, -.7, -.4), (1, 0, 0)), (24, 0), (-18, 0), (-34, 26)), (13, IO, ((.45, -.9, 0), (-.9, -.45, 0)), ((-.5, -.7, -.4), (1, 0, 0)), (22, 0), (-16, 0), (-32, 26)), (24, LIN, R0, L0, (0, 0), (0, 0), (0, 0))]
+go('severing_line', b, 'Severing Line: the right arm straight up, then straight down in one blow, knees bent')
+seen('severing_line', [(0, IO, restr, rest), (3, IN, ((.75, .5, .15), (0, -1, 0)), rest), (4, LIN, ((.95, -.05, .02), (0, -1, 0)), rest), (5, OUTC, ((.85, -.5, .0), (0, -1, 0)), rest), (13, IO, ((.85, -.55, .0), (0, -1, 0)), rest), (24, LIN, restr, rest)], .15)

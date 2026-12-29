@@ -2,11 +2,14 @@ package com.newuniverse.nusmp.vfx.client.flow;
 
 /** For the film only: hands the drawing his two arms, and the film the way he goes and turns. */
 public class SlashStage {
-    private static final float[] WAVE = {3.5f, 9}, SCYTHE = {5}, FLURRY = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20}, NONE = {999};
-    public static float[] hits(String page) { return switch (page) { case "slash_wave" -> WAVE; case "death_scythe" -> SCYTHE; case "lunatic_slash" -> FLURRY; default -> NONE; }; }
-    public static float go(String page, float t) { return 0; }
-    public static float whirl(String page, float t) { return page.equals("death_scythe") ? HqSlash.whirl(t) : 0; }
+    private static final float[] FLURRY = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20};
+    private static float[] at(float... h) { return h; }
+    public static float[] hits(String page) { return switch (page) { case "slash_wave" -> at(3.5f, 9); case "death_scythe" -> at(5); case "lunatic_slash" -> FLURRY; case "forearm_blades" -> at(6); case "adaptive_edge" -> at(5.6f, 10.6f, 15.6f); case "ripper_dash" -> at(4.4f, 6); case "final_slash" -> at(6, 11.2f);
+        case "rending_cut" -> at(3.4f); case "cross_slash" -> at(11); case "razor_flurry" -> at(4); case "edge_guard" -> at(16); case "crescent_salvo" -> at(4, 11); case "severing_line" -> at(5); default -> at(999); }; }
+    public static float go(String page, float t) { return page.equals("ripper_dash") ? HqSlash.dash(t) : page.equals("edge_guard") ? -0.25f * Math.max(0, Math.min(1, t - 15.5f)) : 0; }
+    public static float whirl(String page, float t) { return page.equals("death_scythe") ? HqSlash.whirl(t) : page.equals("razor_flurry") ? HqSlash.flurry(t) : 0; }
+    public static float shade(String page, float t) { float[] h = hits(page); return HqSlash.shade(t, page.equals("lunatic_slash") ? 19 : page.equals("adaptive_edge") ? h[2] : page.equals("final_slash") ? h[1] : h[0], page.startsWith("ultimate")); }
     /** How the picture tips with the blow. */
-    public static float tip(String page, float t) { return page.equals("lunatic_slash") ? (HqSlash.nearest(t) % 2 == 0 ? 0.6f : -0.6f) : -0.9f; }
+    public static float tip(String page, float t) { return switch (page) { case "lunatic_slash" -> HqSlash.nearest(t) % 2 == 0 ? 0.6f : -0.6f; case "adaptive_edge" -> t > 8 && t < 13 ? 0.7f : -0.7f; case "forearm_blades", "final_slash", "edge_guard", "severing_line", "ripper_dash" -> 0; case "rending_cut" -> 0.5f; case "cross_slash", "crescent_salvo", "razor_flurry" -> -0.4f; default -> -0.9f; }; }
     public static void arms(float[][][] a, float at, float lift, float go) { for (int i = 0; i < 2; i++) for (int j = 0; j < 4; j++) for (int c = 0; c < 3; c++) HqSlash.ARM[i][j][c] = a[i][j][c] - (j > 0 ? 0 : c == 0 ? at : c == 1 ? lift : 0); }
 }
