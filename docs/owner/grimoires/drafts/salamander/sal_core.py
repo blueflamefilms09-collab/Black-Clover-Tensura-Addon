@@ -7,12 +7,12 @@ import dragon as D
 from mathutils import Matrix, Vector
 from PIL import Image
 hx=D.hx; E3=D.E3; V=lambda *a:Vector(a)
-RAMP={'big':{ 'skin':hx('7c260e a94210 d6691a f28b2c fdb053 ffd488'),'plate':hx('2c0608 560d0e 8a1814 b82a1a d94a26 f37a40'),'belly':hx('9a4a18 c98032 e8b058 f7d083 fde4a6 fff2cc'),
+RAMP={'big':{ 'skin':hx('7c260e a94210 d6691a f28b2c fdb053 ffd488'),'gold':hx('4a2406 7d4a0e b87a18 e6ae30 ffd45c fff0a8'),'antler':hx('140608 32100e 6e2e12 b8761c ecb83a ffe58c'),'plate':hx('1c0407 3a080b 610d10 861412 a82216 cc3e1e'),'belly':hx('9a4a18 c98032 e8b058 f7d083 fde4a6 fff2cc'),
   'claw':hx('16060a 2a0a0c 45120f 6b1d14 97331c c4582c'),'horn':hx('3a0a0a 6b1612 a5361a d9682a f5a04a ffd488'),'bone':hx('4a1008 7a1f10 ab3816 cf5a20 e98236 ffae5c'),'web':hx('5a120a 8e2a0e c04c14 e2701e f49836 ffc868'),'fang':hx('8c6a4c c0a27a e4d0a8 f4e8cc fdf6e4 ffffff'),'mouth':hx('1e0406 38080a 5a0f0e 801a14 a62c1c c8462a')},
- 'small':{'skin':hx('470b0c 74140f a02217 c4371f e05a30 f78a50'),'plate':hx('1e0508 3a090c 5e1110 861c15 ae301c d8522c'),'belly':hx('8a3410 bd6420 e2943a f5b75c fdd488 ffebb8'),
+ 'small':{'skin':hx('470b0c 74140f 9c1c12 ba2c16 d2441f e8662e'),'gold':hx('4a2406 7d4a0e b87a18 e6ae30 ffd45c fff0a8'),'antler':hx('140608 32100e 6e2e12 b8761c ecb83a ffe58c'),'plate':hx('16050a 2c070b 4a0b0d 6a1210 8c1f15 b4381e'),'belly':hx('8a3410 bd6420 e2943a f5b75c fdd488 ffebb8'),
   'claw':hx('16060a 2a0a0c 45120f 6b1d14 97331c c4582c'),'horn':hx('3a0a0a 6b1612 a5361a d9682a f5a04a ffd488'),'bone':hx('3a090a 63120e 8e2013 b6351b d95a2a f5894a'),'web':hx('5a120a 8e2a0e c04c14 e2701e f49836 ffc868'),'fang':hx('8c6a4c c0a27a e4d0a8 f4e8cc fdf6e4 ffffff'),'mouth':hx('1e0406 38080a 5a0f0e 801a14 a62c1c c8462a')}}
 EY=38          # the eyes sit across the corner of the skull: seen from the front and from the side
-EMBER=hx('b0300c e2560e ff8a1e ffb93c ffe07a fff6c4')          # the light in the cracks
+EMBER=hx('a82404 dc4604 ff7808 ffa81c ffd650 fff2a8')          # the light in the cracks
 def ramp(r,a): a=np.clip(a,0,5); lo=np.floor(a).astype(int); f=(a-lo)[...,None]; return r[lo]*(1-f)+r[np.minimum(lo+1,5)]*f
 SW=Matrix(((1,0,0),(0,0,1),(0,1,0)))
 class Model:
@@ -86,7 +86,7 @@ def paint(c,w,h,side,m,rng):
         st=6
         for y in range(3,h-2,st):                                                          # overlapping rows
             for x in range((y//st%2)*4,w,8): a[y,x:x+7]-=.7; a[min(y+1,h-1),x:x+7]+=.45
-    elif c.mat=='horn': 
+    elif c.mat in('horn','antler'): 
         t=np.linspace(*c.k.get('ht',(2,3)),h if h>=w else w); a=a-3+(t[:,None] if h>=w else t[None,:]); a=a+np.where((np.arange(h)[:,None] if h>=w else np.arange(w)[None,:])%5==4,-.7,0)
     elif c.mat=='bone' and max(w,h)>10: a=a+np.where((np.arange(h)[:,None] if h>=w else np.arange(w)[None,:])%9==8,-.8,0)
     if c.tag=='cheek' and side in('left','right'):                                           # the dark flame mark behind the eye
@@ -101,7 +101,10 @@ def paint(c,w,h,side,m,rng):
         for x0 in(round(w*.14),w-round(w*.14)-q): a[y0:y0+hh,x0:x0+q]=0; g[y0+hh-1,x0:x0+q]=1.
     if c.tag=='ash' and side in('top','front','left','right'): a-=np.linspace(0,2.2,h)[:,None]
     a+=(rng.random((h,w))<.03)*-.45
-    rgb=ramp(r,a); L=np.zeros((h,w,3)); on=g>0; lit=ramp(EMBER,np.clip(g,0,5)); rgb[on]=lit[on]; L[on]=lit[on]
+    rgb=ramp(r,a)
+    if c.k.get('trim') and side!='under' and min(w,h)>5:                                     # a gold band along the edges of the great plates, with a dark seam inside
+        t=max(1,round(m.dens*(1.3 if m.form=='big' else .5))); yy,xx=np.mgrid[0:h,0:w]; e=np.minimum(np.minimum(xx,w-1-xx) if side in('top','front') else 99,h-1-yy); gd=ramp(RAMP[m.form]['gold'],3.4-e*(1.2/t)+(rng.random((h,w))<.06)*-.8); rgb[e<t]=gd[e<t]; rgb[e==t]*=.45
+    L=np.zeros((h,w,3)); on=g>0; lit=ramp(EMBER,np.clip(g,0,5)); rgb[on]=lit[on]; L[on]=lit[on]
     return np.dstack([rgb,np.full((h,w),255.)]),L
 def eye(mood,w,h,side,sx=1):
     """a yellow slit eye with a light of its own"""
@@ -147,16 +150,16 @@ def web(P,scal,m,veins,edge=True,seed=1):
         for k in veins: v=np.where(np.abs(f_-k)*d*np.linalg.norm(Cc-B)<.8,v-.8,v)
         v+=(rng.random((h,w))<.05)*-.35; v=np.round(v*2)/2; rgb=ramp(r,v); g=np.zeros((h,w))-1
         if edge:
-            n=rng.random((h//3+1,w//3+1)).repeat(3,0).repeat(3,1)[:h,:w]; W=5.5 if m.form=='big' else 2.2; k=(W*(.55+.9*n)-e)/W; g=np.where(k>0,1.2+k*3.4,-1)
+            z=3 if m.form=='big' else 2; n=rng.random((h//z+1,w//z+1)).repeat(z,0).repeat(z,1)[:h,:w]; W=4.2 if m.form=='big' else 1.35; k=(W*(.55+.9*n)-e)/W; g=np.where(k>0,.5+k*3.3,-1)
         L=np.zeros((h,w,3)); on=(g>0)&ins; lit=ramp(EMBER,np.clip(g,0,5)); rgb[on]=lit[on]; L[on]=lit[on]
         al=np.where(ins,255.,0); return np.dstack([rgb,al]),L
     return f
-FIRE=hx('5a0800 a82400 ee5200 ff8a00 ffc224 fff2a0')
+FIRE=hx('6a0a00 b01e00 e64000 ff6e00 ffae10 fff0a0')
 def flameskin(w,h,hot,rng):
     """fire has no outline: tongues of different height, a white-gold root, orange, then red that thins out to nothing"""
     st=max(1,round(w/7)); n=(w+st-1)//st; x=np.linspace(-1,1,n); t=.5+.5*np.sqrt(np.clip(1-x**2,0,1)); t*=.62+.38*rng.random(n); t[np.argmax(1-abs(x-(rng.random()-.5)*.8))]=1.; top=np.repeat(t,st)[:w]
-    y=1-(np.arange(h)[:,None]+.5)/h; f=y/top[None,:]; ins=(f<=1)&~((f<.16)&(np.abs(np.repeat(x,st)[:w])>.7)[None,:]); k=rng.random((h//st+1,w//st+1)).repeat(st,0).repeat(st,1)[:h,:w]; v=(4.7 if hot else 3.6)-f*(3. if hot else 3.4)+(k-.5)*1.; c=ramp(FIRE,np.round(v*2)/2)
-    al=ins*np.clip(1.15-f*.85,0,1)*(1 if hot else .8); return np.dstack([c,al*255])
+    y=1-(np.arange(h)[:,None]+.5)/h; f=y/top[None,:]; ins=(f<=1)&~((f<.16)&(np.abs(np.repeat(x,st)[:w])>.7)[None,:]); k=rng.random((h//st+1,w//st+1)).repeat(st,0).repeat(st,1)[:h,:w]; v=(5.6-np.abs(np.repeat(x,st)[:w])[None,:]*2.1 if hot else 3.2)-f*(3.8 if hot else 2.6)+(k-.5)*.9; c=ramp(FIRE,np.round(v*2)/2)
+    al=ins*np.clip(1.15-f*.85,0,1) if hot else ins*(f>=.26)*(k*.4+f<1.2)*(np.abs(np.repeat(x,st)[:w])[None,:]+f>.5); return np.dstack([c,al*255])
 # ------------------------------------------------------------------ wings: the same for both ages
 def wing(m,s,S,E,W,T,B,rot,wd,parent,cupw,lodfinger=1):
     """s: side; S shoulder, E elbow, W wrist, T four finger tips, B where the skin meets the body; all for the left wing, laid flat"""
@@ -206,7 +209,7 @@ def build(m,lod,out,fx=False,seed=5):
             if not c.only and min(c.s)>0 and c.mat!='heart' and hidden(q,c,[k for k in pool if lod in k.lv and fam(k)==fam(c)] if c.mat not in('fire','heart') else []): continue
             W,Hh=max(1,round(w*dens)),max(1,round(h*dens))
             if fx: 
-                if c.k.get('throat'): v=np.full((Hh,W),2.4)+rng.random((Hh,W))*.7; v-=np.abs(np.linspace(-1,1,W))[None,:]*1.6; r=ramp(EMBER,v); A=np.clip(1.1-np.abs(np.linspace(-1,1,W))[None,:]**2*.8,0,1).repeat(Hh,0) if n in('under','front') else np.linspace(.75,.1,Hh)[:,None].repeat(W,1); im,L=np.dstack([r*np.array((1,.64,.25)),A*255]),None
+                if c.k.get('throat'): v=np.full((Hh,W),2.4)+rng.random((Hh,W))*.7; v-=np.abs(np.linspace(-1,1,W))[None,:]*1.6; r=ramp(EMBER,v); A=np.clip(1.1-np.abs(np.linspace(-1,1,W))[None,:]**2*.8,0,1).repeat(Hh,0) if n in('under','front') else np.linspace(.75,.1,Hh)[:,None].repeat(W,1); im,L=np.dstack([r*np.array((1,.72,.3)),A*255]),None
                 else: im,L=flameskin(W,Hh,c.k['hot'],rng),None
             else: im,L=paint(c,W,Hh,n,m,rng)
             keep.append((c,q,n,im,L))

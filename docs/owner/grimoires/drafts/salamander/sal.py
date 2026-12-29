@@ -7,12 +7,12 @@ import dragon as D
 from mathutils import Matrix, Vector
 from PIL import Image
 hx=D.hx; E3=D.E3; V=lambda *a:Vector(a)
-RAMP={'big':{ 'skin':hx('7c260e a94210 d6691a f28b2c fdb053 ffd488'),'plate':hx('2c0608 560d0e 8a1814 b82a1a d94a26 f37a40'),'belly':hx('9a4a18 c98032 e8b058 f7d083 fde4a6 fff2cc'),
+RAMP={'big':{ 'skin':hx('7c260e a94210 d6691a f28b2c fdb053 ffd488'),'gold':hx('4a2406 7d4a0e b87a18 e6ae30 ffd45c fff0a8'),'antler':hx('140608 32100e 6e2e12 b8761c ecb83a ffe58c'),'plate':hx('1c0407 3a080b 610d10 861412 a82216 cc3e1e'),'belly':hx('9a4a18 c98032 e8b058 f7d083 fde4a6 fff2cc'),
   'claw':hx('16060a 2a0a0c 45120f 6b1d14 97331c c4582c'),'horn':hx('3a0a0a 6b1612 a5361a d9682a f5a04a ffd488'),'bone':hx('4a1008 7a1f10 ab3816 cf5a20 e98236 ffae5c'),'web':hx('5a120a 8e2a0e c04c14 e2701e f49836 ffc868'),'fang':hx('8c6a4c c0a27a e4d0a8 f4e8cc fdf6e4 ffffff'),'mouth':hx('1e0406 38080a 5a0f0e 801a14 a62c1c c8462a')},
- 'small':{'skin':hx('470b0c 74140f a02217 c4371f e05a30 f78a50'),'plate':hx('1e0508 3a090c 5e1110 861c15 ae301c d8522c'),'belly':hx('8a3410 bd6420 e2943a f5b75c fdd488 ffebb8'),
+ 'small':{'skin':hx('470b0c 74140f 9c1c12 ba2c16 d2441f e8662e'),'gold':hx('4a2406 7d4a0e b87a18 e6ae30 ffd45c fff0a8'),'antler':hx('140608 32100e 6e2e12 b8761c ecb83a ffe58c'),'plate':hx('16050a 2c070b 4a0b0d 6a1210 8c1f15 b4381e'),'belly':hx('8a3410 bd6420 e2943a f5b75c fdd488 ffebb8'),
   'claw':hx('16060a 2a0a0c 45120f 6b1d14 97331c c4582c'),'horn':hx('3a0a0a 6b1612 a5361a d9682a f5a04a ffd488'),'bone':hx('3a090a 63120e 8e2013 b6351b d95a2a f5894a'),'web':hx('5a120a 8e2a0e c04c14 e2701e f49836 ffc868'),'fang':hx('8c6a4c c0a27a e4d0a8 f4e8cc fdf6e4 ffffff'),'mouth':hx('1e0406 38080a 5a0f0e 801a14 a62c1c c8462a')}}
 EY=38          # the eyes sit across the corner of the skull: seen from the front and from the side
-EMBER=hx('b0300c e2560e ff8a1e ffb93c ffe07a fff6c4')          # the light in the cracks
+EMBER=hx('a82404 dc4604 ff7808 ffa81c ffd650 fff2a8')          # the light in the cracks
 def ramp(r,a): a=np.clip(a,0,5); lo=np.floor(a).astype(int); f=(a-lo)[...,None]; return r[lo]*(1-f)+r[np.minimum(lo+1,5)]*f
 SW=Matrix(((1,0,0),(0,0,1),(0,1,0)))
 class Model:
@@ -86,7 +86,7 @@ def paint(c,w,h,side,m,rng):
         st=6
         for y in range(3,h-2,st):                                                          # overlapping rows
             for x in range((y//st%2)*4,w,8): a[y,x:x+7]-=.7; a[min(y+1,h-1),x:x+7]+=.45
-    elif c.mat=='horn': 
+    elif c.mat in('horn','antler'): 
         t=np.linspace(*c.k.get('ht',(2,3)),h if h>=w else w); a=a-3+(t[:,None] if h>=w else t[None,:]); a=a+np.where((np.arange(h)[:,None] if h>=w else np.arange(w)[None,:])%5==4,-.7,0)
     elif c.mat=='bone' and max(w,h)>10: a=a+np.where((np.arange(h)[:,None] if h>=w else np.arange(w)[None,:])%9==8,-.8,0)
     if c.tag=='cheek' and side in('left','right'):                                           # the dark flame mark behind the eye
@@ -101,7 +101,10 @@ def paint(c,w,h,side,m,rng):
         for x0 in(round(w*.14),w-round(w*.14)-q): a[y0:y0+hh,x0:x0+q]=0; g[y0+hh-1,x0:x0+q]=1.
     if c.tag=='ash' and side in('top','front','left','right'): a-=np.linspace(0,2.2,h)[:,None]
     a+=(rng.random((h,w))<.03)*-.45
-    rgb=ramp(r,a); L=np.zeros((h,w,3)); on=g>0; lit=ramp(EMBER,np.clip(g,0,5)); rgb[on]=lit[on]; L[on]=lit[on]
+    rgb=ramp(r,a)
+    if c.k.get('trim') and side!='under' and min(w,h)>5:                                     # a gold band along the edges of the great plates, with a dark seam inside
+        t=max(1,round(m.dens*(1.3 if m.form=='big' else .5))); yy,xx=np.mgrid[0:h,0:w]; e=np.minimum(np.minimum(xx,w-1-xx) if side in('top','front') else 99,h-1-yy); gd=ramp(RAMP[m.form]['gold'],3.4-e*(1.2/t)+(rng.random((h,w))<.06)*-.8); rgb[e<t]=gd[e<t]; rgb[e==t]*=.45
+    L=np.zeros((h,w,3)); on=g>0; lit=ramp(EMBER,np.clip(g,0,5)); rgb[on]=lit[on]; L[on]=lit[on]
     return np.dstack([rgb,np.full((h,w),255.)]),L
 def eye(mood,w,h,side,sx=1):
     """a yellow slit eye with a light of its own"""
@@ -147,16 +150,16 @@ def web(P,scal,m,veins,edge=True,seed=1):
         for k in veins: v=np.where(np.abs(f_-k)*d*np.linalg.norm(Cc-B)<.8,v-.8,v)
         v+=(rng.random((h,w))<.05)*-.35; v=np.round(v*2)/2; rgb=ramp(r,v); g=np.zeros((h,w))-1
         if edge:
-            n=rng.random((h//3+1,w//3+1)).repeat(3,0).repeat(3,1)[:h,:w]; W=5.5 if m.form=='big' else 2.2; k=(W*(.55+.9*n)-e)/W; g=np.where(k>0,1.2+k*3.4,-1)
+            z=3 if m.form=='big' else 2; n=rng.random((h//z+1,w//z+1)).repeat(z,0).repeat(z,1)[:h,:w]; W=4.2 if m.form=='big' else 1.35; k=(W*(.55+.9*n)-e)/W; g=np.where(k>0,.5+k*3.3,-1)
         L=np.zeros((h,w,3)); on=(g>0)&ins; lit=ramp(EMBER,np.clip(g,0,5)); rgb[on]=lit[on]; L[on]=lit[on]
         al=np.where(ins,255.,0); return np.dstack([rgb,al]),L
     return f
-FIRE=hx('5a0800 a82400 ee5200 ff8a00 ffc224 fff2a0')
+FIRE=hx('6a0a00 b01e00 e64000 ff6e00 ffae10 fff0a0')
 def flameskin(w,h,hot,rng):
     """fire has no outline: tongues of different height, a white-gold root, orange, then red that thins out to nothing"""
     st=max(1,round(w/7)); n=(w+st-1)//st; x=np.linspace(-1,1,n); t=.5+.5*np.sqrt(np.clip(1-x**2,0,1)); t*=.62+.38*rng.random(n); t[np.argmax(1-abs(x-(rng.random()-.5)*.8))]=1.; top=np.repeat(t,st)[:w]
-    y=1-(np.arange(h)[:,None]+.5)/h; f=y/top[None,:]; ins=(f<=1)&~((f<.16)&(np.abs(np.repeat(x,st)[:w])>.7)[None,:]); k=rng.random((h//st+1,w//st+1)).repeat(st,0).repeat(st,1)[:h,:w]; v=(4.7 if hot else 3.6)-f*(3. if hot else 3.4)+(k-.5)*1.; c=ramp(FIRE,np.round(v*2)/2)
-    al=ins*np.clip(1.15-f*.85,0,1)*(1 if hot else .8); return np.dstack([c,al*255])
+    y=1-(np.arange(h)[:,None]+.5)/h; f=y/top[None,:]; ins=(f<=1)&~((f<.16)&(np.abs(np.repeat(x,st)[:w])>.7)[None,:]); k=rng.random((h//st+1,w//st+1)).repeat(st,0).repeat(st,1)[:h,:w]; v=(5.6-np.abs(np.repeat(x,st)[:w])[None,:]*2.1 if hot else 3.2)-f*(3.8 if hot else 2.6)+(k-.5)*.9; c=ramp(FIRE,np.round(v*2)/2)
+    al=ins*np.clip(1.15-f*.85,0,1) if hot else ins*(f>=.26)*(k*.4+f<1.2)*(np.abs(np.repeat(x,st)[:w])[None,:]+f>.5); return np.dstack([c,al*255])
 # ------------------------------------------------------------------ wings: the same for both ages
 def wing(m,s,S,E,W,T,B,rot,wd,parent,cupw,lodfinger=1):
     """s: side; S shoulder, E elbow, W wrist, T four finger tips, B where the skin meets the body; all for the left wing, laid flat"""
@@ -203,16 +206,19 @@ def big():
     # head
     def Hd(mat,c,z,R=None,part='head',**k): return C(part,mat,h+K*Vector(c),[K*v for v in z],R,**k)
     Hd('skin',(0,-7.5,3),(26.5,25,20),tag='cheek'); Hd('skin',(0,-26.5,.2),(18.6,17,12.6),n=.9,lod=1); Hd('skin',(0,-38.8,-.8),(16.6,11,11),tag='nose',n=.6,lod=1); Hd('skin',(0,-31,-.4),(17.6,27,11.6),tag='nose',lod='2')
-    Hd('plate',(0,-9,14),(15,24,4),lod=1); Hd('plate',(0,-24,7.6),(10,16,3.6),lod=0); Hd('plate',(0,-36.5,5.9),(7,12,2.6),lod=0,plain=True); Hd('mouth',(0,-26,-6.7),(15,34,1.6),lod=0,plain=True,faces=('under','left','right','front'))
+    Hd('plate',(0,-9,14),(15,24,4),lod=1,trim=1); Hd('plate',(0,-24,7.6),(10,16,3.6),lod=0); Hd('plate',(0,-36.5,5.9),(7,12,2.6),lod=0,plain=True); Hd('mouth',(0,-26,-6.7),(15,34,1.6),lod=0,plain=True,faces=('under','left','right','front'))
     for s in(-1,1):
         o='right' if s>0 else 'left'
-        Hd('eye',(s*12.2,-18.9,4.6),(8.6,4.6,7),E3(0,0,s*EY),lod=2,sx=s,faces=('front',)); Hd('plate',(s*11.7,-18.3,4.6),(9.8,4.6,8.2),E3(0,0,s*EY),lod=0,plain=True,faces=('front','left','right','under')); Hd('plate',(s*11.4,-16.8,10.8),(10.4,18.6,4.6),E3(15,-s*15,s*9),lod=1)
+        Hd('eye',(s*12.2,-18.9,4.6),(8.6,4.6,7),E3(0,0,s*EY),lod=2,sx=s,faces=('front',)); Hd('plate',(s*11.7,-18.3,4.6),(9.8,4.6,8.2),E3(0,0,s*EY),lod=0,plain=True,faces=('front','left','right','under')); Hd('plate',(s*11.4,-16.8,10.8),(10.4,18.6,4.6),E3(15,-s*15,s*9),lod=1,trim=1)
         for k,(y,z,l,rx) in enumerate(((3,10,23,22),(5,3,20,3),(4,-5,16,-14))):                       # webbed fins behind the cheek
             R=E3(rx,0,-s*34); d=R@V(0,1,0); Hd('horn',V(s*11.6,y,z)+d*(l*.5),(2.6,l,8.4-k),R,lod=1 if k<1 else 0,ht=(1.4,3.6),faces=SK if k else SK+('back',))
-        q=D.spline([(s*7.6,-1,12),(s*11,11,20),(s*16.5,27,27),(s*18.5,41,41)],3)                                    # horns, swept back
-        for i in range(3): r=8.4-2.1*i; m.limb('head','horn',h+K*q[i],h+K*q[i+1],r*K,r*K,1.16,lod=1,ht=(1.+i*1.3,2.4+i*1.3),faces=('top','under','left','right')+(('front',) if i==2 else ()))
+        q=D.spline([(s*7.6,-1,12),(s*12,12,21),(s*20,28,32),(s*22,40,48),(s*17,45,64)],4)                                    # horns, swept back
+        for i in range(4): r=10-2.*i; m.limb('head','antler',h+K*q[i],h+K*q[i+1],r*K,r*K,1.14,lod='0',ht=(.4+i*1.1,1.6+i*1.1),faces=SK+(('front',) if i==3 else ()))
+        for i in range(2): r=7.6-2.6*i; m.limb('head','antler',h+K*q[i*2],h+K*q[i*2+2],r*K,r*K,1.1,lod='1',ht=(.6+i*2.2,2.6+i*2.2),faces=SK)
+        t1,t2=V(s*30,31,40),V(s*33,34,53); m.limb('head','antler',h+K*q[2],h+K*t1,5.8*K,5.8*K,1.14,lod='0',ht=(2.2,3.4),faces=SK); m.limb('head','antler',h+K*t1,h+K*t2,3.8*K,3.8*K,1.1,lod='0',ht=(3.4,4.8),faces=SK+('front',)); m.limb('head','antler',h+K*q[2],h+K*t2,3.8*K,3.8*K,1.,lod='1',ht=(2.4,4.8),faces=SK)
+        m.limb('head','gold',h+K*q[0].lerp(q[1],.62),h+K*q[0].lerp(q[1],.86),11.6*K,11.6*K,1.,lod='0',plain=True,faces=SK+('front',))
         for y,z,l in((-41.4,-8.8,7.4),(-34,-8.2,4.6),(-27,-8.2,6),(-20.5,-8,4.4)): Hd('fang',(s*(7.4 if y<-35 else 8.4),y,z-l*.25+.4),(2.2,2.6,l),lod=0,plain=True,faces=ALL if y<-40 else ('front',o,'back'))
-        Hd('teeth',(s*6.7,-25,-5.4),(0,32,4.8),part='jaw',lod=0,up=False,faces=('right',)); R=E3(-10,0,-s*30); Hd('horn',V(s*8.6,-6,-10)+R@V(0,8,0),(2.4,16,6.4),R,part='jaw',lod=0,ht=(1.6,3.4),faces=('top','under','left','right','back'))
+        Hd('teeth',(s*6.7,-25,-5.4),(0,32,4.8),part='jaw',lod=0,up=False,faces=('right',))
     Hd('skin',(0,-24.5,-10.6),(15.4,34,5.4),part='jaw',n=.6); Hd('skin',(0,-41.6,-10),(11.6,4,6),part='jaw',lod=0,plain=True); Hd('belly',(0,-23,-13.7),(11,30,1.6),part='jaw',lod=0,band='y',tag='hot',faces=('under','left','right','front')); Hd('mouth',(0,-24,-7.3),(8,26,1.6),part='jaw',lod=0,plain=True,faces=('top','front'))
     for y,z,w,l in((-37.5,-15.6,5,5),(-35.5,-19.6,3.2,5)): Hd('plate',(0,y,z),(w,w,l),part='jaw',lod=0,plain=True,faces=ALL)
     Hd('teeth',(0,-42.4,-5.2),(11.4,0,4.2),part='jaw',lod=0,up=False,faces=('front',))
@@ -220,13 +226,14 @@ def big():
     for p,y,z,l,rx in(('body',29,2,15,-48),('body',21,20,18,-40),('chest',18,38,20,-34),('chest',13,56,19,-26)): C(p,'plate',(0,y,z),(5,8.5,l),E3(rx,0,0),lod=1 if y==18 else 0,plain=True,faces=('top','left','right','back'))
     for s in(-1,1):
         N='L' if s>0 else 'R'; o='right' if s>0 else 'left'; a,e,w=V(s*32,-3,46),V(s*41,-7,20),V(s*33,-31,8); B('arm_'+N,'chest',a); B('fore_'+N,'arm_'+N,e); B('hand_'+N,'fore_'+N,w)
-        C('arm_'+N,'skin',(s*33.5,-3,45),(21,24,22),n=.8,lod=1,ember=1); limb('arm_'+N,'skin',a+V(s*2,0,-6),e,15,16,1.1,(0,1,0),n=.8,lod=1); limb('arm_'+N,'skin',a,e,20,22,1.2,(0,1,0),lod='2',faces=SK); C('arm_'+N,'plate',(s*35,-3,57),(24,27,4.8),E3(0,s*13,0),lod=1,faces=('front','top','left','right')); C('arm_'+N,'plate',(s*45,-3,48.5),(4,20,13),E3(0,s*8,0),lod=0,faces=(o,'under','front','back'))
-        limb('fore_'+N,'skin',e+V(0,3,1),w,14,14,1.08,n=.8,lod=1); limb('fore_'+N,'skin',e+V(0,3,1),w+V(0,-9,-2),14,13,1.,lod='2',faces=SK); limb('fore_'+N,'plate',e+V(s*2,1,8.5),w+V(s*2,3,7.5),9,3.4,.92,lod=0,faces=('top','left','right','front')); C('fore_'+N,'horn',e+V(s*1.5,11,2),(4.6,12,4.6),E3(24,0,-s*6),lod=0,ht=(3.6,1.6),faces=SK+('back',))
+        C('arm_'+N,'skin',(s*33.5,-3,45),(21,24,22),n=.8,lod=1,ember=1); limb('arm_'+N,'skin',a+V(s*2,0,-6),e,15,16,1.1,(0,1,0),n=.8,lod=1); limb('arm_'+N,'skin',a,e,20,22,1.2,(0,1,0),lod='2',faces=SK); C('arm_'+N,'plate',(s*35,-3,57),(24,27,4.8),E3(0,s*13,0),lod=1,trim=1,faces=('front','top','left','right')); C('arm_'+N,'plate',(s*45,-3,48.5),(4,20,13),E3(0,s*8,0),lod=0,trim=1,faces=(o,'under','front','back'))
+        limb('fore_'+N,'skin',e+V(0,3,1),w,14,14,1.08,n=.8,lod=1); limb('fore_'+N,'skin',e+V(0,3,1),w+V(0,-9,-2),14,13,1.,lod='2',faces=SK); limb('fore_'+N,'plate',e+V(s*2,1,8.5),w+V(s*2,3,7.5),9,3.4,.92,lod=0,trim=1,faces=('top','left','right','front'))
         C('hand_'+N,'skin',w+V(0,-6,-1.5),(14.5,12,7.6),lod=0,plain=True,faces=('top','under','left','right')); C('hand_'+N,'skin',w+V(0,-9,-1.5),(14.5,17,7),lod='1',plain=True,faces=('top','front','left','right','under'))
-        for k in range(3): x=w.x+(k-1)*4.9; C('hand_'+N,'skin',(x,-46,6),(4,9,4.8),E3(16,0,0),lod=0,plain=True,faces=('top','left','right','front')); C('hand_'+N,'claw',(x,-51.6,1.4),(2.8,4,8),E3(20,0,0),lod=0,plain=True,faces=ALL)
+        for k in range(3): x=w.x+(k-1)*4.9; C('hand_'+N,'skin',(x,-46,6),(4,9,4.8),E3(16,0,0),lod=0,plain=True,faces=('top','front')+(('left','right') if k!=1 else ())); C('hand_'+N,'claw',(x,-51.6,1.4),(2.8,4,8),E3(20,0,0),lod=0,plain=True,faces=ALL)
         C('hand_'+N,'claw',(w.x-s*8.6,-37,3),(3,4,8),E3(14,s*18,0),lod=0,plain=True,faces=ALL)
         hip,kn,an=V(s*15,9,-2),V(s*25,-9,-20),V(s*22,9,-37); B('leg_'+N,'body',hip); B('shin_'+N,'leg_'+N,kn); B('foot_'+N,'shin_'+N,an)
-        limb('leg_'+N,'skin',hip+V(s*2,2,2),kn,20,23,1.16,n=.9,ember=1,lod=1); limb('leg_'+N,'skin',hip+V(s*2,2,2),an+V(0,0,3),18,20,1.,lod='2',faces=SK); limb('shin_'+N,'skin',kn+V(0,-1,2),an,12.5,13.5,1.14,(0,-1,0),lod=1,n=.6,faces=SK)
+        p=hip+V(s*2,2,2); limb('leg_'+N,'skin',p,kn,20,23,1.16,n=.9,ember=1,lod='1'); limb('leg_'+N,'skin',p+V(0,0,2),p.lerp(kn,.6),22,26,1.1,n=.9,ember=1,lod='0'); limb('leg_'+N,'skin',p.lerp(kn,.45),kn+V(0,-1,-1),16.5,18,1.1,n=.6,lod='0',faces=SK); C('leg_'+N,'plate',kn+V(s*1,-8.5,1),(13,4.4,15),E3(-24,0,s*14),lod='0',trim=1,faces=('front','top','left','right'))
+        kc=kn+V(0,-1,2); limb('shin_'+N,'skin',kc,kc.lerp(an,.62)+V(0,1.6,0),15,16.5,1.06,(0,-1,0),lod='0',n=.6); limb('shin_'+N,'skin',kc.lerp(an,.5),an,10.4,11,1.16,(0,-1,0),lod='0',n=.3,faces=SK); limb('leg_'+N,'skin',hip+V(s*2,2,2),an+V(0,0,3),18,20,1.,lod='2',faces=SK); limb('shin_'+N,'skin',kc,an,12.5,13.5,1.14,(0,-1,0),lod='1',n=.6,faces=SK)
         C('foot_'+N,'skin',an+V(0,-9,-6.6),(16,25,8.4),n=.5,faces=('front','top','left','right','back'),lod=1); C('foot_'+N,'skin',an+V(0,-9,-6.6),(16,25,8.4),lod='2',faces=('front','top','left','right'))
         for k in range(3): C('foot_'+N,'claw',an+V((k-1)*5.4,-23.6,-8),(3.8,8,5.6),lod=0,plain=True,faces=('front','top','left','right'))
     # tail: down behind it, along the ground to its left, the tip up
@@ -242,10 +249,10 @@ def big():
     WT=[(188,-18,52),(186,36,47),(158,76,41),(114,94,38)]
     for s in(-1,1): wing(m,s,(17,11,52),(62,18,52),(98,-8,52),WT,(15,42,50),(58,-16,34),10.5,'chest',0)
     F=lambda *a,**k:flame(m,*a,**k)
-    for i,(k,z) in enumerate(((7,17),(5,20),(3,21),(1,19))): c=(nk[k]+nk[k+1])/2; R=D.frame(nk[k+1]-nk[k],(0,1,.35)); F(f'mane{i}',f'neck{k//2+1}',c+R@V(0,0,(32-13*(k+.5)/8)*.46+1),z,(-(28,38,52,40)[i],0,0),lod=i%2)
+    for i,(k,z) in enumerate(((7,17),(5,20),(3,21),(1,19))): c=(nk[k]+nk[k+1])/2; R=D.frame(nk[k+1]-nk[k],(0,1,.35)); F(f'mane{i}',f'neck{k//2+1}',c+R@V(0,0,(32-13*(k+.5)/8)*.46+1),z,(-(28,38,52,40)[i],0,0),lod=i%2,big=i%2==1)
     F('crown','head',h+K*V(0,2,13),18,(-36,0,0)); F('nose','head',h+K*V(0,-41,6),8,(-18,0,0),lod=0,big=False)
     for s in(-1,1):
-        N='L' if s>0 else 'R'; F('sh'+N,'arm_'+N,(s*37,3,58.5),15,(-22,s*10,0)); F('el'+N,'fore_'+N,V(s*41,-3,27),10,(-20,0,0),lod=0,big=False)
+        N='L' if s>0 else 'R'; F('sh'+N,'arm_'+N,(s*37,3,58.5),15,(-22,s*10,0),big=False); F('el'+N,'fore_'+N,V(s*41,-3,27),10,(-20,0,0),lod=0,big=False)
         for k,z in((1,12),(2,11)): t=WT[k-1]; F(f'w{k}{N}',f'wf{k}_{N}',(s*(t[0]-3),t[1],t[2]),z,UPR((58,-16,34),s)@E3(-24,s*12,0),lod=0,big=False)
     for i,(k,z) in enumerate(((14,17),(9,12))): F(f'tail{i}',f't{k}' if k<14 else 'tail_tip',(tp[k]+tp[k+1])/2+V(0,0,wd(k)*.4),z,(-14,0,0),big=k==14,lod=1 if k==14 else 0)
     # the throat: shells of light that rise before the breath (scaled to nothing otherwise)
@@ -262,27 +269,27 @@ def small():
     C('neck1','skin',(0,-8.6,14),(10.4,5.4,8.6),plain=True); C('neck2','skin',(0,-11.4,15),(9.4,4.4,8),lod=0,plain=True); C('neck1','belly',(0,-9.6,10),(6.4,4,1.4),lod=1,band='y',tag='hot')
     for y,z,l,r in((-6,19.4,5.8,-30),(0,19.4,6.4,-34),(6,18.4,5.8,-38),(11.4,16,4.6,-44)): C('body','plate',(0,y,z),(2,3.6,l),E3(r,0,0),lod=1 if y in(-6,6) else 0,plain=True)
     Hd=lambda mat,c,z,R=None,part='head',**k:C(part,mat,h+Vector(c),z,R,**k)
-    Hd('skin',(0,-6,2.4),(17,12.4,12.4),tag='cheek',n=.7); Hd('skin',(0,-15,-1),(9.4,7.6,5.2),tag='nose',n=.5); Hd('plate',(0,-6,9),(10,12.6,2),lod=1); Hd('plate',(0,-13.6,2.1),(5.2,8.4,2),E3(14,0,0),lod=1,plain=True)
+    Hd('skin',(0,-6,2.4),(17,12.4,12.4),tag='cheek',n=.7); Hd('skin',(0,-15,-1),(9.4,7.6,5.2),tag='nose',n=.5); Hd('plate',(0,-6,9),(10,12.6,2),lod=1,trim=1); Hd('plate',(0,-13.6,2.1),(5.2,8.4,2),E3(14,0,0),lod=1,plain=True)
     Hd('mouth',(0,-11,-3.8),(9,15,.8),lod=0,plain=True,faces=('under','left','right','front')); Hd('skin',(0,1.6,1.6),(12,4,9),lod=0,plain=True)
     for s in(-1,1):
-        o='right' if s>0 else 'left'; Hd('eye',(s*7.2,-11.3,1.9),(6.6,3,5.4),E3(0,0,s*EY),lod=2,sx=s,faces=('front',)); Hd('plate',(s*6.9,-10.9,1.9),(7.6,3,6.4),E3(0,0,s*EY),lod=0,plain=True,faces=('front','left','right','under')); Hd('plate',(s*6.2,-9.9,6.2),(7.6,9.8,2.1),E3(12,-s*11,s*8),lod=1)
+        o='right' if s>0 else 'left'; Hd('eye',(s*7.2,-11.3,1.9),(6.6,3,5.4),E3(0,0,s*EY),lod=2,sx=s,faces=('front',)); Hd('plate',(s*6.9,-10.9,1.9),(7.6,3,6.4),E3(0,0,s*EY),lod=0,plain=True,faces=('front','left','right','under')); Hd('plate',(s*6.2,-9.9,6.2),(7.6,9.8,2.1),E3(12,-s*11,s*8),lod=1,trim=1)
         for k,(y,z,l,rx) in enumerate(((-.6,5.8,10.4,22),(.4,1.8,9,3),(0,-2.2,7,-14))): R=E3(rx,0,-s*40); Hd('horn',V(s*7.8,y,z)+R@V(0,l*.5,0),(1.4,l,4-k*.4),R,lod=1 if k<1 else 0,ht=(1.4,3.6),faces=SK+('back',))
         q=[V(s*4.6,-1.6,8.4),V(s*6.4,4,12),V(s*7.2,8,17)]
-        for i in range(2): r=3.8-1.2*i; limb('head','horn',h+q[i],h+q[i+1],r,r,1.16,lod=1,ht=(1.2+i*1.7,3+i*1.7),faces=SK+(('front',) if i else ()))
+        for i in range(2): r=3.8-1.2*i; limb('head','antler',h+q[i],h+q[i+1],r,r,1.16,lod=1,ht=(.8+i*2,2.8+i*2),faces=SK+(('front',) if i else ()))
         for y,l in((-18,2.8),(-14.2,1.9)): Hd('fang',(s*4.1,y,-4.4),(1.2,1.2,l),lod=0,plain=True,faces=ALL if y<-17 else ('front',o,'back'))
         Hd('teeth',(s*3.9,-12.6,-3.4),(0,11,1.8),part='jaw',lod=0,up=False,faces=('right',))
         Hd('skin',(s*6.6,-7.4,-4.4),(4,8,3.4),lod=0,plain=True)
     C('jaw','belly',h+V(0,-10.6,-5.4),(8.6,14.6,2.6),band='y',lod=1); C('jaw','mouth',h+V(0,-11,-3.9),(5,10,.8),lod=0,plain=True,faces=('top','front'))
     for s in(-1,1):
         N='L' if s>0 else 'R'; o='right' if s>0 else 'left'; a,e,w=V(s*6.4,-5.4,11.6),V(s*10.6,-6.4,7.6),V(s*10,-11.4,4); B('arm_'+N,'body',a); B('fore_'+N,'arm_'+N,e); B('hand_'+N,'fore_'+N,w)
-        C('arm_'+N,'skin',(s*7.9,-5.4,11),(6,7.4,7),lod=1,n=.8); limb('arm_'+N,'skin',a+V(s*1.4,0,0),e,4.8,5.4,1.2,plain=True,lod=0); C('arm_'+N,'plate',(s*9,-5.4,14.8),(6.4,8,1.8),E3(0,s*20,0),lod=1); limb('fore_'+N,'skin',e,w,4.4,4.6,1.2,plain=True,faces=SK)
+        C('arm_'+N,'skin',(s*7.9,-5.4,11),(6,7.4,7),lod=1,n=.8); limb('arm_'+N,'skin',a+V(s*1.4,0,0),e,4.8,5.4,1.2,plain=True,lod=0); C('arm_'+N,'plate',(s*9,-5.4,14.8),(6.4,8,1.8),E3(0,s*20,0),lod=1,trim=1); limb('fore_'+N,'skin',e,w,4.4,4.6,1.2,plain=True,faces=SK)
         C('hand_'+N,'skin',w+V(0,-1.4,-1),(5.6,4.4,2.8),plain=True,lod=1)
         for k in range(3): C('hand_'+N,'claw',w+V((k-1)*1.9,-4.4,-1.5),(1.4,2.6,2),lod=0,plain=True,faces=('front','top','left','right'))
         hip,kn,an=V(s*5.4,8.4,10.6),V(s*10.4,5.4,8),V(s*9.6,9.4,4); B('leg_'+N,'body',hip); B('shin_'+N,'leg_'+N,kn); B('foot_'+N,'shin_'+N,an)
         limb('leg_'+N,'skin',hip,kn+V(0,0,-.4),7,7.4,1.3,lod=1,n=.8,ember=1); limb('shin_'+N,'skin',kn,an,4.2,4.4,1.2,plain=True,lod=0); C('foot_'+N,'skin',an+V(0,-2.4,-1),(5,6.4,2.8),plain=True,faces=('front','top','left','right','back'))
         for k in range(3): C('foot_'+N,'claw',an+V((k-1)*1.8,-6.2,-1.4),(1.3,2.2,2),lod=0,plain=True,faces=('front','top','left','right'))
     # the tail curls up over the back, plated on the outside, and ends in a hook that burns
-    tp=D.spline([(0,12.4,10.4),(0,19.6,9.6),(0,27,13.6),(0,31,22),(0,29.6,31.4),(0,22.6,38),(0,13.6,39.4),(0,7.4,35.6)],13); par='body'; mid=V(0,18,24); wd=lambda i:8.4*(1-i/13)**.7+1.8
+    tp=D.spline([(0,12.4,10.4),(0,19.6,9.6),(0,27,13.6),(0,31,22),(0,29.6,31.4),(0,22.6,38),(0,13.6,39.4),(0,7.4,35.6)],13); par='body'; mid=V(0,18,24); wd=lambda i:8.6*(1-i/13)**1.05+1.5
     for i in range(13): p=f't{i}' if i<12 else 'tail_tip'; B(p,par,tp[i]); par=p
     for lv,g in(('0',1),('1',2),('2',3)):
         for i in range(0,13,g):
@@ -290,7 +297,8 @@ def small():
             C(p,'skin',c,(w,(b-a).length*(1.24 if i>9 else 1.6 if g==1 else 1.35),w*.9),f,lod=lv,n=.8,faces=SK+(('front',) if j>11 else ())+(('back',) if lv=='0' and i<7 else ()))
             if i<12 and lv!='2': C(p,'plate',c+up*(w*.45),(w*.72,(b-a).length*1.3,1.6),f@E3(9,0,0),lod=lv,plain=True,faces=('top','left','right','back'))
             if lv=='0' and i%3==1 and 3<i<11: C(p,'plate',c+up*(w*.5+1.6),(1.6,2.6,4.4-i*.1),f@E3(-34,0,0),lod=0,plain=True,faces=('top','front','left','right','back'))
-    e=tp[-1]; f=D.frame(tp[-1]-tp[-2],e-mid); C('tail_tip','horn',e+f@V(0,-1.8,0),(1.9,5,1.9),f,lod=1,ht=(3.4,1.6)); C('tail_tip','horn',e+f@V(0,1,1.6),(1.6,4.6,1.6),f@E3(-40,0,0),lod=0,ht=(3.4,1.6))
+    e=tp[-1]; f=D.frame(tp[-1]-tp[-2],e-mid); hk=[e+f@V(*p) for p in((0,-1.6,0),(0,3.2,.5),(0,6,3.4),(0,4.6,6.8),(0,1.8,7.6))]
+    for i in range(4): r=2.4-.42*i; limb('tail_tip','antler',hk[i],hk[i+1],r,r,1.2,lod=1 if i==0 else 0,ht=(.8+i,2.+i),faces=SK+(('front',) if i==3 else ()))
     WT=[(36,-5,16.4),(36.6,5,15.6),(31.4,13.4,14.6),(22.6,17,14)]
     for s in(-1,1): wing(m,s,(4.6,-.6,16.4),(13.6,1.6,16.4),(20.4,-3.4,16.4),WT,(4,8.4,16),(56,-16,42),2.7,'body',0)
     F=lambda *a,**k:flame(m,*a,**k)
@@ -320,7 +328,7 @@ def build(m,lod,out,fx=False,seed=5):
             if not c.only and min(c.s)>0 and c.mat!='heart' and hidden(q,c,[k for k in pool if lod in k.lv and fam(k)==fam(c)] if c.mat not in('fire','heart') else []): continue
             W,Hh=max(1,round(w*dens)),max(1,round(h*dens))
             if fx: 
-                if c.k.get('throat'): v=np.full((Hh,W),2.4)+rng.random((Hh,W))*.7; v-=np.abs(np.linspace(-1,1,W))[None,:]*1.6; r=ramp(EMBER,v); A=np.clip(1.1-np.abs(np.linspace(-1,1,W))[None,:]**2*.8,0,1).repeat(Hh,0) if n in('under','front') else np.linspace(.75,.1,Hh)[:,None].repeat(W,1); im,L=np.dstack([r*np.array((1,.64,.25)),A*255]),None
+                if c.k.get('throat'): v=np.full((Hh,W),2.4)+rng.random((Hh,W))*.7; v-=np.abs(np.linspace(-1,1,W))[None,:]*1.6; r=ramp(EMBER,v); A=np.clip(1.1-np.abs(np.linspace(-1,1,W))[None,:]**2*.8,0,1).repeat(Hh,0) if n in('under','front') else np.linspace(.75,.1,Hh)[:,None].repeat(W,1); im,L=np.dstack([r*np.array((1,.72,.3)),A*255]),None
                 else: im,L=flameskin(W,Hh,c.k['hot'],rng),None
             else: im,L=paint(c,W,Hh,n,m,rng)
             keep.append((c,q,n,im,L))

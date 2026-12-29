@@ -6,7 +6,7 @@ def model(n,turn=0,clip='idle',t=0,new=True,k=None,at=None,lod='',face=None,fx=T
     if new: d=dict(geo=f'{O}/out/firecast_{n}{lod}.geo.json',tex=f'{O}/out/firecast_{n}{lod}.png',glow=f'{O}/out/firecast_{n}{lod}_glow.png',anim=f'{O}/out/firecast_{n}.animation.json'); f=f'{O}/out/firecast_{n}_fx'; fg,ft=f+'.geo.json',f+'.png'
     else: g=A+'%s/entity/firecast_'+n; d=dict(geo=g%'geo'+lod+'.geo.json',tex=g%'textures'+lod+'.png',anim=g%'animations'+'.animation.json'); fg,ft=g%'geo'+'_fx.geo.json',g%'textures'+'_fx.png'
     if not os.path.exists(d['anim']): d['anim']=A+f'animations/entity/firecast_{n}.animation.json'
-    if fx: d.update(fx=fg,fxtex=ft)
+    if fx: d.update(fx=fg,fxtex=ft,**(dict(add='flat') if new else {}))
     if face: d.update(face=f'{O}/out/firecast_{n}_fx_face_{face}.geo.json',facetex=f'{O}/out/firecast_{n}_fx_face_{face}.png')
     return dict(d,clip=clip,t=t,scale=s,at=z,turn=turn)
 def run(jobs,name):
