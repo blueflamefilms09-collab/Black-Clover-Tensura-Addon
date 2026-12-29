@@ -30,10 +30,15 @@ final class SaiyanSenses {
 
     static SaiyanSenseRules.Tier tier(SaiyanState s) { return SaiyanSenseRules.tierOf(s.uses("sense"), SaiyanConfig.senseScans()); }
 
-    /** A fighting spirit to feel: players, villagers and this mod's characters. */
+    /** Tensura's people (its named humans, dwarves, goblins, lizardmen and orcs); its beasts are not. */
+    private static final java.util.Set<String> TENSURA_PEOPLE = java.util.Set.of("dwarf", "falmuth_knight", "folgen", "gazel_dwargo", "hinata_sakaguchi", "kirara_mizutani",
+            "kyoya_tachibana", "mai_furuki", "mark_lauren", "otherworlder", "shin_ryusei", "shinji_tanimura", "shizu", "shogo_taguchi", "goblin", "lizardman", "orc", "orc_lord", "orc_disaster");
+
+    /** A fighting spirit to feel: players, villagers, Tensura's people and this mod's characters. */
     private static boolean hasBattleWill(LivingEntity e) {
-        return !SaiyanTreeConfig.get().kiSenseBattleWill || e instanceof Player || e instanceof net.minecraft.world.entity.npc.AbstractVillager
-                || "anime_multiverse".equals(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getNamespace());
+        if (!SaiyanTreeConfig.get().kiSenseBattleWill || e instanceof Player || e instanceof net.minecraft.world.entity.npc.AbstractVillager) return true;
+        var id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
+        return "anime_multiverse".equals(id.getNamespace()) || "tensura".equals(id.getNamespace()) && TENSURA_PEOPLE.contains(id.getPath());
     }
 
     private static boolean budget(long now) {

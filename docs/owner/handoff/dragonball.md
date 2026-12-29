@@ -261,4 +261,4 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 - Waits (seconds): barrage 10, Kamehameha 20, Ki Wave 25, burst 10, sense 20, barrier 45, IT 20, meteor 30, dragon 60, bind 60, deflect 40, energy 90, Spirit Bomb 120, strike 8, vanish 12,
   rush 25, counter 20, breaker 40, instinct 60, sphere 30, avatar 120. Ki Blast unchanged. `longCooldowns=false` = old.
 - Ki Sense outlines players, villagers and this mod's characters (colour = strength), only on the sensing player's screen, up to 32, no radar (`kiSenseBattleWill=false` = every creature).
-  Ping entries now carry the entity id (+1 to 3 bytes each, one ping per 2 s). Tensura's humanoid NPCs are not counted.
+  Ping entries now carry the entity id (+1 to 3 bytes each, one ping per 2 s). Added later (owner): Tensura's named humans, dwarves, goblins, lizardmen and orcs count too.
