@@ -10,5 +10,5 @@
 | Lantern Bat | Pit Bat Swarmlord | flier | swarm call, vampiric bite |
 
 - Setting `foundry.newMonsters` (server; false = the older ones). Admin: `/multiverse mega foundry spawn <id>`. Self test: `foundry.fresh` covers both groups.
-- Models, textures and eight clips each: `python3 -B tools/dungeon_monsters/build_group2.py` (made by script, not in Blockbench). Key frames: `docs/previews/monsters/group2_frames.jpg`.
+- Models, textures and eight clips each: `python3 -B tools/dungeon_monsters/build_group2.py` (made by script, not in Blockbench). Key frames: `docs/previews/monsters/group2_frames.jpg`. Seen in the real client: `docs/previews/monsters/group2_ingame.jpg` (movement and sound not judged).
 - Worst-case cost: no more monsters than before (they replace others, same caps). The models are 8 to 11 bones of plain boxes, like group 1.
