@@ -32,6 +32,7 @@ public final class ScalePropPainter {
     }
 
     private static void serpent(MagicPropEntity e, float partial, float age, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (age < 26 && com.newuniverse.nusmp.vfx.SpellArts.shown("scale")) return;      // in the new look the drawing of the page comes first; the living one takes over where it ends
         float s = Math.max(0.3f, e.scale()) * 0.75f * grow(age, 10f) * fade(e, age, 12f);
         if (s <= 0.02f) return;
         boolean strike = state(e) == ShakudoPropState.ACT && since(e, partial) < 18f;
@@ -42,6 +43,7 @@ public final class ScalePropPainter {
     }
 
     private static void shield(MagicPropEntity e, float partial, float age, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (age < 34 && com.newuniverse.nusmp.vfx.SpellArts.shown("scale")) return;
         float s = Math.max(0.3f, e.scale()) * 0.8f * grow(age, 8f) * fade(e, age, 10f);
         if (s <= 0.02f) return;
         boolean block = state(e) == ShakudoPropState.ACT && since(e, partial) < 10f;
