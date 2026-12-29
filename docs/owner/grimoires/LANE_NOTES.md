@@ -1423,3 +1423,4 @@ Every magic has its switch in `anime_multiverse/magic-functions-server.toml`, al
 - REPLACED: the clean four-pointed stars that circled the casting circle (and flew out of its burst) are soft motes of light now, for every magic (owner: no clean four-pointed sparkles).
 - 567 spells looked at in real game pictures (run 52568855346); faults go back to their drawings before a magic is switched on.
 - NEW, off: `functions.aim` (`/multiverse functions aim true`): a spell that falls on the point you look at falls on the creature you look at. Today the aim goes through bodies and the spell lands on the ground far behind (18 blocks when looking down 5 degrees). Waits for the owner's yes. Self-test `works.aim`. The photo run switches it on.
+- FIXED: after an Ultimate the caster's blackout and dizziness (the exhaustion for burning all mana) come 3 seconds later, so the caster sees the Ultimate land. The shock, slowness, weakness, cost and cooldown come at once as before.

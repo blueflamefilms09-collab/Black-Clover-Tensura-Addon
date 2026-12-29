@@ -433,7 +433,7 @@ public final class UltimateManager {
         sl.playSound(null, p.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 5.0f, 0.5f);
         p.displayClientMessage(Component.literal(s.def.name()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), true);
         if (UltimateConfig.exhaustAfter() && !s.creative) {
-            try { ManaLaw.exhaust(p); } catch (RuntimeException | LinkageError ignored) { /* the mana law is optional for a stand-in */ }
+            try { ManaLaw.exhaust(p, 60); } catch (RuntimeException | LinkageError ignored) { /* the mana law is optional for a stand-in */ }
         }
     }
 
