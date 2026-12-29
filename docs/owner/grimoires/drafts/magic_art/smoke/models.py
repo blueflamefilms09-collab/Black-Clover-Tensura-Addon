@@ -100,3 +100,30 @@ model('smoke_plate'); b = bone('body', -1, 0, 0, 0)
 box(b, 0, -5, 0, 9, 10, 2.4, 'iron', art='plate'); box(b, 0, -6.6, 0, 5.4, 2, 2, 'iron'); box(b, 0, 4.6, 0, 11.4, 2.4, 3.4, 'cloud'); box(b, -.3, -3.6, 1.4, 1, 7.4, .6, 'ember', rot=(0, 0, -16)); box(b, 2, -1, 1.4, .8, 3.6, .6, 'ember', rot=(0, 0, 40))
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+
+# painted swatches below the figures: four pixel clouds (64x64 at y 384), a wisp band (256), an ember (320), the white spot (448,448)
+import numpy as np
+from PIL import Image
+out = sys.argv[1] + '/magic_kit_draft.png'; im = np.array(Image.open(out).convert('RGBA')); assert not im[384:, :, 3].any()
+g = np.random.default_rng(11); pal = ramp('4A4358 5E566E 726A83 888098 A19AAF BCB6C8 D6D2DF')
+def cloud(k):
+    # one soft body: a few broad lobes merged, lit from above, edges torn into pixels and short tongues
+    y, x = np.mgrid[0:32, 0:32] + .5
+    def noise(c): return np.kron(g.random((32 // c, 32 // c)), np.ones((c, c)))
+    wx = x + (noise(4) - .5) * 5 + np.sin(y * .45 + k) * 1.6; wy = y + (noise(4) - .5) * 4 + np.sin(x * .38 + 2 * k) * 1.4
+    f = np.zeros((32, 32))
+    for cx, cy, r in [(16, 17, 9.5), (10.5, 19, 6.5), (21.5, 18, 6.8), (13, 11.5, 6), (20, 11, 5.2)]:
+        cx += g.uniform(-1.5, 1.5); cy += g.uniform(-1.5, 1.5); f += np.clip(1 - np.hypot(wx - cx, wy - cy) / (r * 1.25), 0, 1) ** 1.5
+    above = np.roll(f, 3, 0); v = .50 + (f - above) * .55 - (y - 16) / 55 + (noise(2) - .5) * .22 + (noise(4) - .5) * .18
+    c = pal[(np.clip(v, 0, .999) * len(pal)).astype(int)]
+    h = np.clip((f - .10) / .45 + (noise(2) - .5) * .7, 0, 1); a = np.where(h > .06, 70 + 185 * h, 0)
+    a[[0, -1]] = 0; a[:, [0, -1]] = 0
+    up = lambda q: np.kron(q, np.ones((2, 2) + (1,) * (q.ndim - 2)))
+    im[384:448, k * 64:k * 64 + 64, :3] = up(c); im[384:448, k * 64:k * 64 + 64, 3] = up(a)
+for k in range(4): cloud(k)
+y, x = np.mgrid[0:64, 0:64]; n = np.kron(g.random((16, 8)), np.ones((4, 8)))
+im[384:448, 256:320, :3] = pal[(np.clip(.62 + (n - .5) * .5 - (y - 32) / 90, 0, .999) * len(pal)).astype(int)]
+im[384:448, 256:320, 3] = 130 + 125 * np.clip(1 - np.abs(y - 31.5) / 32 + (n - .5) * .5, 0, 1)
+im[384:400, 320:336] = 0; im[386:398, 324:332] = (255, 150, 40, 255); im[390:394, 320:336] = (255, 150, 40, 255); im[389:395, 325:331] = (255, 232, 150, 255)
+im[448:464, 448:464] = 255
+Image.fromarray(im).save(out, optimize=True)
