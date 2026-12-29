@@ -25424,5 +25424,18 @@
   "advancement.anime_multiverse.grimoire.rouge_chosen.title": "Red Thread of Fate",
   "advancement.anime_multiverse.grimoire.rouge_chosen.desc": "\"I looked for a way out all my life. It was tied to my finger the whole time.\"",
   "anime_multiverse.autoguard.line": "Your mastery: %3$s%%. From %1$s%% on this guard has a %2$s%% chance to go up by itself when a blow or a hostile spell is about to land on you, even out of your slot, for its normal mana and recharge. Below that it works only when you cast it.",
-  "message.anime_multiverse.autoguard.up": "%s goes up by itself!"
+  "message.anime_multiverse.autoguard.up": "%s goes up by itself!",
+  "anime_multiverse.spirit_hold.how": "Needs the spirit %s. Win a contract with a spirit of its element the Tensura way, or find its Spirit Scroll: clearing a dungeon has a small chance to leave one behind.",
+  "anime_multiverse.spirit_hold.scroll": "Use it to be chosen by %s. It is not used up if %s already has a mage.",
+  "message.anime_multiverse.spirit_hold.silent": "%s does not answer you. ",
+  "message.anime_multiverse.spirit_hold.mine": "%s already answers you.",
+  "message.anime_multiverse.spirit_hold.taken": "%s has already chosen another mage.",
+  "message.anime_multiverse.spirit_hold.other": "Another spirit is bound to you; %s stays away.",
+  "message.anime_multiverse.spirit_hold.dropped": "Something was left behind in the silence: the %s.",
+  "item.anime_multiverse.spirit_scroll_sylph": "Feather of the First Breeze",
+  "item.anime_multiverse.spirit_scroll_salamander": "Ember Vow of the Salamander",
+  "item.anime_multiverse.spirit_scroll_undine": "Tidebound Letter of Undine",
+  "item.anime_multiverse.spirit_scroll_gnome": "Stone Tablet of the Gnome",
+  "advancement.anime_multiverse.spirits.scroll.title": "Chosen by Luck",
+  "advancement.anime_multiverse.spirits.scroll.desc": "\"Spirits choose the ones loved by mana. Or the ones too stubborn to leave a dungeon.\" Find a Spirit Scroll."
 }

@@ -60,8 +60,13 @@ public final class UndineCasting {
     // ================================================================================================ who casts how
     /** Does the Undine apply to this caster and book: the switch is on, the book is the Water grimoire and its bound canon book is Noelle's. */
     public static boolean applies(GrimoireBook book, ServerPlayer p) {
-        return book instanceof WaterBook && UndineConfig.enabled() && CharacterSpells.characterOf(p) == CanonBook.NOELLE;
+        return book instanceof WaterBook && mayLink(p);
     }
+
+    private static boolean noelle(ServerPlayer p) { return UndineConfig.enabled() && CharacterSpells.characterOf(p) == CanonBook.NOELLE; }
+
+    /** Noelle's grimoire, and Undine really answers the player. */
+    static boolean mayLink(ServerPlayer p) { return noelle(p) && com.newuniverse.nusmp.spirithold.SpiritHold.open(p, com.newuniverse.nusmp.spirithold.SpiritHoldRules.Spirit.UNDINE); }
 
     /** A page of the Water book's own family (a spell), not the universal pages (Summon, Store, Mana Strike, ...). */
     private static boolean family(GrimoireBook book, int mode) { return mode >= 0 && mode < book.familyCount(); }
@@ -161,7 +166,8 @@ public final class UndineCasting {
         long now = p.level().getGameTime();
         if (!UndineRules.gapOk(now, s.lastPacket, UndineRules.PACKET_GAP)) return;
         s.lastPacket = now;
-        if (!UndineConfig.enabled() || CharacterSpells.characterOf(p) != CanonBook.NOELLE) {
+        if (!mayLink(p)) {
+            if (noelle(p)) com.newuniverse.nusmp.spirithold.SpiritHold.explain(p, com.newuniverse.nusmp.spirithold.SpiritHoldRules.Spirit.UNDINE);
             STATES.remove(p.getUUID(), s);
             return;
         }
@@ -258,7 +264,7 @@ public final class UndineCasting {
         if (s.full != null && prop(sl, s.full) == null) { s.full = null; FULLS.release(p.getUUID()); }
         if (s.spirit != null) {
             if (prop(sl, s.spirit) == null) { s.spirit = null; SPIRITS.release(p.getUUID()); }
-            else if (p.tickCount % 20 == 0 && (!UndineConfig.enabled() || CharacterSpells.characterOf(p) != CanonBook.NOELLE)) unlink(p, s, false);
+            else if (p.tickCount % 20 == 0 && !mayLink(p)) unlink(p, s, false);
             else if (now >= s.nextAmbient) {
                 s.nextAmbient = now + 240 + (long) (sl.random.nextInt(240));
                 MagicPropEntity e = prop(sl, s.spirit);

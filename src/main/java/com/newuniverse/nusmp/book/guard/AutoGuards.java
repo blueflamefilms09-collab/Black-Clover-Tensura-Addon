@@ -126,6 +126,8 @@ public final class AutoGuards {
     /** The page's text, and for a guard page the line that says what mastery changes, with this player's own mastery. The one builder for every screen and message (server and client). */
     public static Component describe(Player p, String key) {
         MutableComponent text = Component.translatable(key);
+        Component shut = com.newuniverse.nusmp.spirithold.SpiritHold.line(p, key);
+        if (shut != null) return shut.copy().append(" ").append(text);      // a spirit's page without the spirit: first how to get it
         String path = AutoGuardRules.bookOfKey(key);
         if (path == null || p == null || !enabled()) return text;
         ManasSkillInstance i = SkillAPI.getSkillsFrom(p).getSkill(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, path)).orElse(null);

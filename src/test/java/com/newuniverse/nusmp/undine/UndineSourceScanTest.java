@@ -82,7 +82,9 @@ class UndineSourceScanTest {
     void theKeyPacketIsValidatedOnTheServer() throws IOException {
         assertFalse(java.nio.file.Files.exists(COMMON.resolve("UndineNet.java")), "3.0.0: the key packet is gone (the spirit control plane calls her; spiritcontrol validates every ask)");
         String toggle = body(read(COMMON.resolve("UndineCasting.java")), "toggle");
-        assertTrue(toggle.contains("PACKET_GAP") && toggle.contains("UndineConfig.enabled()") && toggle.contains("CanonBook.NOELLE"), "rate, switch and canon book are checked");
+        assertTrue(toggle.contains("PACKET_GAP") && toggle.contains("!mayLink(p)"), "rate, and the one rule");
+        String casting = code(read(COMMON.resolve("UndineCasting.java")));
+        assertTrue(casting.contains("UndineConfig.enabled() && CharacterSpells.characterOf(p) == CanonBook.NOELLE") && casting.contains("return noelle(p) && com.newuniverse.nusmp.spirithold.SpiritHold.open(p,"), "switch, canon book and the spirit are checked");
     }
 
     @Test
