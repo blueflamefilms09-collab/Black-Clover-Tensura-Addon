@@ -2,11 +2,13 @@ package com.newuniverse.nusmp.vfx.client.flow;
 
 /** For the film only: hands the drawing both arms, and the film the way the foe moves. */
 public class CherryStage {
-    public static float hit(String page) { return switch (page) { case "magic_cherry_blossom_blizzard" -> 12; case "dance_of_100_million_cherry_blossoms" -> 7; case "clones_of_the_beautiful_me" -> 17; default -> 999; }; }
+    public static float hit(String page) { return switch (page) { case "magic_cherry_blossom_blizzard" -> 12; case "dance_of_100_million_cherry_blossoms" -> 7; case "clones_of_the_beautiful_me" -> 17; case "cherry_blossom_strike" -> 6.2f; case "razor_petal_stream" -> 7; case "petal_fan" -> 6; case "blossom_snare" -> 10; case "petal_step" -> 3.5f; case "blossom_blessing" -> 26; default -> 999; }; }
     public static float shade(String page, float t) { return HqCherry.shade(t, hit(page)); }
-    public static float go(String page, float t) { return 0; }
+    public static float go(String page, float t) { return page.equals("petal_step") ? HqCherryBasic.way(t) : 0; }
+    /** The veil makes him invisible. */
+    public static boolean gone(String page, float t) { return page.equals("petal_veil") && t > 13.5f && t < 108; }
     public static float rise(String page, float t) { return 0; }
-    public static float[] crowd(String page, float t, float len) { return page.startsWith("magic") ? new float[]{-2.6f, 3.2f, 1.8f, -3.0f} : page.startsWith("dance") ? new float[]{1.5f, 3.6f, 2.5f, -4.0f} : new float[0]; }
+    public static float[] crowd(String page, float t, float len) { return page.startsWith("magic") ? new float[]{-2.6f, 3.2f, 1.8f, -3.0f} : page.equals("petal_fan") ? new float[]{1.6f, 3.0f, 0.6f, -3.4f} : page.equals("petal_step") ? new float[]{-26f, -1.15f, -23.2f, -1.25f} : page.equals("petal_veil") ? new float[]{-1.5f, 4.2f} : page.startsWith("dance") ? new float[]{1.5f, 3.6f, 2.5f, -4.0f} : new float[0]; }
     public static float look(String page, float t) { return 0; }
     public static float walked(String page, float t) { return 0; }
     public static void arms(float[][][] a, float at, float lift, float turn) { limbs(a, HqCherry.ARM, at, lift); }
@@ -17,7 +19,10 @@ public class CherryStage {
     private static float s(float x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
     /** Arms to the side (part of a half turn), lift, lean, knees: the foe ducks behind its arms and is shaken by every blow. */
     public static float[] doll(String page, float t) {
+        switch (page) { case "beautifying_bloom" -> { return calm(t); } case "cherry_blossom_strike" -> { return blow(t, 6, 24, 99); } case "razor_petal_stream" -> { return blow(t, 6.5f, 28, 3); } case "petal_fan" -> { return blow(t, 5.5f, 26, 99); } case "blossom_snare" -> { return blow(t, 5, 92, 10); } case "petal_veil" -> { return blow(t, 14, 100, 14); } case "petal_step" -> { return blow(t, 3.5f, 26, 99); } case "blossom_blessing" -> { return blow(t, 26, 60, 10); } default -> { } }
         boolean storm = page.startsWith("magic"), dance = page.startsWith("dance"); float a = storm ? 9 : dance ? 6 : 16, z = storm ? 160 : dance ? 88 : 112, step = dance ? 4 : 10, on = s((t - a) / 4) * (1 - s((t - z) / 10)), q = t > a ? (t - a) % step : 9, jolt = on * (1 - s(q / 4));
         HANG[0] = on * 0.24f + 0.10f * jolt; HANG[1] = on * 0.18f + 0.12f * jolt; HANG[2] = 0; HANG[3] = on * (0.05f * (float) Math.sin(t * 0.7f) + 0.07f * jolt); HANG[4] = on * 0.20f; HANG[5] = on * 0.10f; return HANG; }
+    private static float[] calm(float t) { java.util.Arrays.fill(HANG, 0); HANG[0] = HANG[1] = 0.10f * s((t - 10) / 10) * (1 - s((t - 60) / 10)); return HANG; }
+    private static float[] blow(float t, float a, float z, float step) { float on = s((t - a) / 2.5f) * (1 - s((t - z) / 9)), q = t > a ? (t - a) % step : 9, jolt = on * (1 - s(q / 4)); HANG[0] = on * 0.20f + 0.12f * jolt; HANG[1] = on * 0.14f + 0.12f * jolt; HANG[2] = 0; HANG[3] = on * (0.04f * (float) Math.sin(t * 0.6f) + 0.08f * jolt); HANG[4] = on * 0.18f; HANG[5] = on * 0.08f; return HANG; }
     public static float moved(String page, float t, float len) { return 0; }
 }

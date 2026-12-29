@@ -85,7 +85,7 @@ CherryStage.shade(page, t); go = CherryStage.go(page, t); rise = CherryStage.ris
         if (bare) dim = 0; List<Q> q = new ArrayList<>();
         doll(q, t, MARK + (bare ? 0 : CherryStage.moved(page, t, LEN)), 0, !bare); float[] cr = CherryStage.crowd(page, t, LEN); for (int i = 0; i < cr.length; i += 2) doll(q, t, MARK + cr[i] + (bare ? 0 : CherryStage.moved(page, t, LEN)), cr[i + 1], !bare); for (Q x : q) for (int k = 0; k < 4; k++) swung(x.p(), k * 5, walk);
         float size = .030f; draw(q); if (dim > 0) for (int i = 0; i < rgb.length; i++) rgb[i] *= 1 - dim * (page.equals("rouge") ? i % 3 == 0 ? .25f : 1.35f : 1);
-        q.clear(); if (page.equals("rouge") && !bare) arrow(q, t); figure(q, t, first); draw(q); // he himself keeps his colours
+        q.clear(); if (page.equals("rouge") && !bare) arrow(q, t); figure(q, t, first); if (CherryStage.gone(page, t) && !bare) q.clear(); draw(q); // he himself keeps his colours
         CherryStage.arms(ARM, at, lift, walk); CherryStage.legs(LEGS, at, lift, walk);
         float[] E = eye.clone(), A = rt.clone(), B = up.clone(); swung(E, 0, -walk); swung(A, 0, -walk); swung(B, 0, -walk); m.begin(E[0] - at, E[1] - lift, E[2], A[0], A[1], A[2], B[0], B[1], B[2], 1, 1); if (!bare) st.draw(m, page, part, t, last, CherryFilm.size, LEN, 0); most = Math.max(most, m.quads() + gear);
         for (int i = 0; i < m.quads() * 12; i += 3) { m.pos[i] += at; m.pos[i + 1] += lift; swung(m.pos, i, walk); } draw(quads(false)); if (!bare) flashFrame(t - seen);  if (words != null) lay(words);

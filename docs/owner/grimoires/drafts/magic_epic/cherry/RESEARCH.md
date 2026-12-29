@@ -34,7 +34,15 @@ Next to other magics: Plant is sunny, orange and gold; Briar is thorns; this one
 |---|---|---|
 | blizzard | aim up to 22, radius 7, 160 ticks, a blow every 10, pull to the middle | ink ring 2 to 11, storm full at 15, a cut every 10 ticks, wind dies at 160, last petals gone at 188 |
 | dance | 80 ticks, five streams every 4 ticks, 0.16 rad apart, swung by 0.45 sin(0.2 age), 1.5 blocks a tick for 14 ticks | the streams stand exactly where the server's petals are; fan shut at 86; 106 ticks |
-| clones | 240 ticks, three places 2.6 blocks round him, 0.12 rad a tick, a throw every 10 | same circle and same throws; 134 ticks in the film, in the game the middle part runs on to 240 |
+| clones | 240 ticks, three places 2.6 blocks round him, 0.12 rad a tick, a throw every 10 | same time per round and same throws, but drawn 3.2 blocks out, and they hurry past the places straight before and behind him (angle + 0.32 sin(2 angle)); so a drawn clone can stand up to about 1.2 blocks from the place the server throws from. 134 ticks in the film, in the game the middle part runs on to 240 |
+| cherry_blossom_strike | bolt 1.6 blocks a tick, 14 ticks, goes through everyone | the petal's tip is where the bolt is, the line ends at 22.4 blocks; 36 ticks with the falling petals |
+| razor_petal_stream | six homing bolts, 1.5 blocks a tick, 30 ticks at most | six blades, each 0.35 tick after the last, all at the foe after distance / 1.5; the arcs are wider than the server's fan; 42 ticks |
+| petal_fan | one sweep at once, 9 blocks, about 70 degrees to each side, pushes 0.6 | the surf runs out in 11 ticks from left to right, so far foes see it up to 11 ticks after the hit; 50 ticks |
+| blossom_snare | one foe up to 18, held 80 ticks (bosses 20), a bite every 10 | bud closed at 9, draws tight every 10 ticks, opens at 80; 116 ticks |
+| petal_veil | 200 ticks, radius 4.5, he is invisible | twigs 3.1 to 4.6 blocks out, closed at 12; in the film they let go at 104, in the game at 200; tail 22 |
+| petal_step | up to 9 blocks at once, cuts what stands in the line | the ride is drawn over 5 ticks (2 to 7); 42 ticks |
+| beautifying_bloom | heals friends within 8 blocks | pool of 8 blocks; 74 ticks (server's picture 50 and 26) |
+| blossom_blessing | 400 ticks on himself | 84 ticks in the film; in the game the middle runs on, the blossom opens with each real blow |
 
 ## Not known
 - No picture of any of the three spells could be opened (the wiki, fandomwire, anibase and Anime News Network refuse reading; the one still found, episode 78, shows no petals). Colour and shape of his petals, whether he opens a fan, and how he moves while casting are therefore not confirmed. The great fan comes from the mod's own page text.
