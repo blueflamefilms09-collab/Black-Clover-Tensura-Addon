@@ -103,7 +103,7 @@ final class TrioShots {
     /** Every page of spell_arts.txt, cast for real, in its new look, from the eyes and from behind, and the same page in the old look right after it. Only with [trio:new_|was_]. A new magic needs no line here. */
     private static String[] withNewLooks(String[] all) {
         var takes = new java.util.ArrayList<>(java.util.Arrays.asList(all));
-        takes.add("front:wind:spirit_of_zephyr 40"); takes.add("back:wind:spirit_of_zephyr 40");      // the half form of the first spirit: [trio:spirit_of_zephyr]
+        for (String form : new String[]{"spirit_of_zephyr", "spirit_of_boreas", "spirit_of_euros", "spirit_of_notos", "saint_spirit_of_zephyr"}) for (String view : new String[]{"front:", "back:", "cast:"}) takes.add(view + "wind:" + form + " 40");      // the five worn forms of the wind spirit, and the arms before your own eyes: [trio:spirit_of]
         for (var row : com.newuniverse.nusmp.vfx.SpellArts.ROWS) if (row.page().indexOf('/') < 0)              // the look of one character needs that grimoire in the hand
             for (String view : new String[]{"new_cast:", "new_back:", "was_back:"}) takes.add(view + row.book().replaceFirst("^book_", "") + ":" + row.page() + (row.page().startsWith("ultimate_") ? " 40 74 92 101 112 122 135" : view.startsWith("was_") ? " 8 14 40" : " 3 8 14 26 40 90"));
         return takes.toArray(String[]::new);
@@ -121,7 +121,7 @@ final class TrioShots {
     private static void target(Minecraft mc, boolean foe) { run(mc, "kill @e[type=!minecraft:player]", "summon minecraft:" + (foe ? "husk" : "villager") + " 200 -60 207 {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}"); }
 
     private static void cast(Minecraft mc, String what) {
-        if (what.contains(":")) { String[] w = what.split(":"); run(mc, w[2].equals("spirit_of_zephyr") ? "multiverse armour dress @s spirit_of_zephyr 30" : w[2].startsWith("ultimate_") ? "multiverse ultimatetest " + w[2] + " 100" : "anime_multiverse grimoire show @s " + w[1] + " " + w[2]); return; }
+        if (what.contains(":")) { String[] w = what.split(":"); run(mc, w[2].contains("spirit_of_") ? "multiverse armour dress @s " + w[2] + " 5" : w[2].startsWith("ultimate_") ? "multiverse ultimatetest " + w[2] + " 100" : "anime_multiverse grimoire show @s " + w[1] + " " + w[2]); return; }
         String[] w = what.split("\\.");
         int part = w[1].charAt(0) - '0';
         VfxShape s = VfxShape.valueOf(switch (w[0]) { case "dark", "lightning" -> w[0].toUpperCase() + "FX_" + (part == 1 ? "CAST" : part == 2 ? "ZONE" : "BURST"); 
