@@ -1481,7 +1481,7 @@ feather_mantle WING_FX2=frontburst
 skyward_gale WING_FX2=front*3:38 MAGIC_CIRCLE=hide
 ultimate_wing WING_FX2=hide WING_FX3=hide +front~s:222
 @ game book_game
-game_board GAME_BOARD=zone MAGIC_CIRCLE=hide
+game_board GAME_BOARD=zone +burst~b MAGIC_CIRCLE=hide
 monster_toy +zone@16*3:40 MAGIC_CIRCLE=hide
 temple_shuffle SPATIAL_RIFT=zone*2.6:18 +zone*6:36 MAGIC_CIRCLE=hide
 initiative KOTO_SHATTER=zone*3:32 +zone*5:36 MAGIC_CIRCLE=hide

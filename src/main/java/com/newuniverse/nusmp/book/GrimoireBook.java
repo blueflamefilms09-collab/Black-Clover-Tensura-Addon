@@ -617,6 +617,9 @@ public abstract class GrimoireBook extends Skill {
         VfxSpawn.send(p.serverLevel(), new com.newuniverse.nusmp.vfx.VfxPayload(shape.ordinal(), com.newuniverse.nusmp.mana.zone.ZoneCast.fromOverride(p, com.newuniverse.nusmp.sylph.SylphCasting.origin(p, com.newuniverse.nusmp.undine.UndineCasting.origin(p, com.newuniverse.nusmp.firecast.FireCasting.origin(p, from)))), to, color, ticks, power, -1, seed));      // fire casting: a spell's own start moves to the emitter (the ball, the fist, the Salamander's mouth)
     }
 
+    /** The same in the book's own colour. */
+    public void vfx(ServerPlayer p, VfxShape shape, Vec3 from, Vec3 to, int ticks, float power, long seed) { vfx(p, shape, colorFor(p), from, to, ticks, power, seed); }
+
     /** Spinning magic circle under the caster in this book's color (every cast). */
     public void castCircle(ServerPlayer p, float power) {
         VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.MAGIC_CIRCLE, p, p.position().add(0, 1, 0), colorFor(p), 24, power);

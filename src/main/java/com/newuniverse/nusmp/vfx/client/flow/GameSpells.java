@@ -633,7 +633,22 @@ final class GameSpells extends MagicArt {
     }
 
     // ------------------------------------------------------------------ the hit of a shot
+    /** Game Board: a piece's saving throw. The number that was rolled stands over it, its square lights up gold and blocks climb (a blessing), or red and they sink (a curse). */
+    private static void thrown(MagicMesh m, float t, float dur, float p) {
+        boolean good = p > 0.8f; int roll = SITE.said & 31, dark = good ? GOLDD : CRIMD, light = good ? GOLD : CRIM; if (roll < 1 || roll > 20) roll = good ? 17 : 4;
+        float g = ease(t / 6), on = 1 - smooth((t - dur + 8) / 8), f = clamp(t / dur);
+        tile(m, 0, -0.93f, 0, 1.0f * g * on, 1.0f * g * on, 0, 0, light, true); square(m, 0, -0.88f, 0, 1.05f * g * on, 0.07f, 0.06f, 0, dark, light);
+        if (t < 14) square(m, 0, -0.86f, 0, 1.05f + 1.0f * ease(t / 14), 0.07f * (1 - t / 14), 0.05f, 0, dark, light);
+        frame(m, 0, 1.75f, 0, 0.62f * g * on, 0.05f * on, 0, light);
+        number(m, roll, 0, 1.75f + 0.5f * (1 - g), 0, 0.105f * g * on, good ? SUN : IVORY);
+        for (int i = 0, n = m.some(10, 6); i < n; i++) {
+            float a = i * TAU / n + 0.3f, q = frac(f * 1.6f + i * 0.37f), y = good ? -0.85f + 2.1f * q : 1.25f - 2.1f * q, h = 0.1f * sin(PI * q) * on;
+            block(m, cos(a) * 0.95f, y, sin(a) * 0.95f, h, h * (good ? 1.6f : 1), h, a, dark, light);
+        }
+    }
+
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
+        if (spell == 0) { thrown(m, t, dur, p); return true; }
         if (spell != 8) return false;
         // Button Mash: the press lands: square waves ring out, the four colours fly and a white star stands for an instant
         float f = clamp(t / dur), on = 1 - smooth((f - 0.6f) / 0.4f);

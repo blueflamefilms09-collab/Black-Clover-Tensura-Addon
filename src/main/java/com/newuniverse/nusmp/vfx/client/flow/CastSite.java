@@ -26,5 +26,8 @@ final class CastSite {
     /** Which one of a volley this drawing is: 0, 1, ... in the order they were sent. */
     int shot;
 
-    void clear() { foes = -1; shot = 0; caster = false; ground = null; }
+    /** The low 16 bits of the seed it was sent with: some effects say something in them (the face of a die). -1 = nothing was sent: use your own example. Most effects send chance there, so read it only where the server is known to speak. */
+    int said = -1;
+
+    void clear() { foes = -1; shot = 0; said = -1; caster = false; ground = null; }
 }

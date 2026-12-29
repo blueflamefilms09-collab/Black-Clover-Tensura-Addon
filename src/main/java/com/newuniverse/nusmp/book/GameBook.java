@@ -2,6 +2,8 @@ package com.newuniverse.nusmp.book;
 
 import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.entity.PaintedConstructEntity;
+import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
@@ -103,12 +105,14 @@ public class GameBook extends GrimoireBook {
         SpellRuntime.zone(level, 2400, 200, age -> {
             Vec3 bc = board(p);
             if (bc == null || !p.isAlive()) return;
-            int mod = EnergyBridge.modifier(p);
+            int mod = EnergyBridge.modifier(p), shown = 0;
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(bc, bc).inflate(BOARD_R), x -> x.isAlive() && onBoard(bc, x))) {
                 boolean ally = e == p || e.isAlliedTo(p);
                 int roll = 1 + p.getRandom().nextInt(20);
                 if (ally && roll + mod >= 10) bless(e, roll);
                 else if (!ally && roll < 10 + mod) curse(e, roll);
+                else continue;
+                if (shown++ < 3) VfxSpawn.extra(level, SpellArts.now(), SpellLooks.BURST, e, e.position(), 34, ally ? 1 : 0.6f, roll);      // the new look shows the throw over the piece: at most three, or the board itself would have to go
             }
         });
         return true;
