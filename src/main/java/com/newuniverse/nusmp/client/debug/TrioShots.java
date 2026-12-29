@@ -103,7 +103,7 @@ final class TrioShots {
     /** Every page of spell_arts.txt, cast for real, in its new look, from the eyes and from behind, and the same page in the old look right after it. Only with [trio:new_|was_]. A new magic needs no line here. */
     private static String[] withNewLooks(String[] all) {
         var takes = new java.util.ArrayList<>(java.util.Arrays.asList(all));
-        for (var row : com.newuniverse.nusmp.vfx.SpellArts.ROWS)
+        for (var row : com.newuniverse.nusmp.vfx.SpellArts.ROWS) if (row.page().indexOf('/') < 0)              // the look of one character needs that grimoire in the hand
             for (String view : new String[]{"new_cast:", "new_back:", "was_back:"}) takes.add(view + row.book().replaceFirst("^book_", "") + ":" + row.page() + (row.page().startsWith("ultimate_") ? " 40 74 92 101 112 122 135" : view.startsWith("was_") ? " 8 14 40" : " 3 8 14 26 40 90"));
         return takes.toArray(String[]::new);
     }
@@ -158,7 +158,7 @@ final class TrioShots {
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
             com.newuniverse.nusmp.vfx.SpellArts.show(f[0].startsWith("new_") ? com.newuniverse.nusmp.vfx.SpellArts.arts() : java.util.Set.of());
-            run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "tp @s " + (real ? "200 -60 200 0 " + (what.matches(".*:(frozen_ground|cage_of_infinite_hail|jotunns_ice_floe)") ? 13 : 5)      // a field lies at the foe's feet, not behind it
+            run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "tp @s " + (real ? "200 -60 200 0 " + (what.matches(".*:(frozen_ground|cage_of_infinite_hail|jotunns_ice_floe|thunderstorm_field|rising_salim)") ? 13 : 5)      // a field lies at the foe's feet, not behind it
                      : zone ? "200 -58 199.5 0 18" : "202.5 -60 201 0 4"));
             if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room") || what.endsWith(":bubble_trap") || what.endsWith(":quicksand_tomb") || what.endsWith(":mist_prison") || what.endsWith(":ice_prison") || what.endsWith(":steel_coffin") || what.endsWith(":keyhole_prison") || what.endsWith(":grasping_hands") || what.endsWith("_smoke_prison") || what.endsWith(":coiling_serpent"));                                  // a binding is refused on a villager
             mc.options.setCameraType(what.startsWith("back:") ? CameraType.THIRD_PERSON_BACK : what.startsWith("front:") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);

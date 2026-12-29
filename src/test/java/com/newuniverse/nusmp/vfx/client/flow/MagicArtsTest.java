@@ -95,6 +95,14 @@ class MagicArtsTest {
         assertTrue(new SpellArts.Use(0, 1, 0, false, -1, false, false, SpellArts.Use.START).due(0, 170));
         assertTrue(SpellArts.stops(SpellLooks.tag(SpellLooks.COUNT, SpellLooks.HIDE | SpellLooks.EXTRA, 5)) && !SpellArts.stops(SpellLooks.tag(SpellLooks.COUNT, SpellLooks.HIDE, 5)));
     }
+
+    /** Luck's look of a shared page comes with his grimoire only; a page without a look of his is the same for everybody. */
+    @Test void aCharactersOwnLook() {
+        assertEquals("lightning_surge/luck", SpellArts.of("book_lightning", "lightning_surge", "luck", 0).page());
+        for (String who : new String[]{null, "gadjah", "noelle"}) assertEquals("lightning_surge", SpellArts.of("book_lightning", "lightning_surge", who, 0).page());
+        assertEquals("chain", SpellArts.of("book_lightning", "chain", "luck", 0).page());
+        assertNull(SpellArts.of("book_lightning", "thunder_fiend", "luck", 0));
+    }
     private static SpellArts.Row row(String page) { return SpellArts.ROWS.stream().filter(r -> r.page().equals(page)).findFirst().orElseThrow(); }
 
     /** At most 2300 faces for one cast, no memory taken while drawing, and as many at once as are allowed within what one frame may have. */
@@ -149,7 +157,7 @@ class MagicArtsTest {
             int id = (FlowTrios.SPELLS + SpellLooks.COUNT + row) * 3;
             for (int part : new int[]{SpellLooks.ZONE, SpellLooks.BURST}) assertEquals(20, FlowTrios.size(id + part, 20, 100, 1));
             assertEquals(4, FlowTrios.size(id + SpellLooks.CAST, 20, 100, 24));
-            assertEquals(SpellArts.ROWS.get(row).page().equals("ultimate_wind") ? 0 : 1, MagicArts.lift(row));
+            assertEquals(SpellArts.ROWS.get(row).page().equals("ultimate_wind") || SpellArts.ROWS.get(row).page().equals("ultimate_lightning") ? 0 : 1, MagicArts.lift(row));
         }
     }
 }

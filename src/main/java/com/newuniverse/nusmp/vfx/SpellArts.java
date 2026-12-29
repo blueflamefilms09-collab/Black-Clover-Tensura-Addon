@@ -20,6 +20,7 @@ import java.util.function.BooleanSupplier;
  * The word {@code !shot}: the page fires a Tensura projectile, which is not shown beside the drawing. {@code !prop}: the same for the props it puts into the world ({@code prop.MagicPropEntity}).
  * {@code ~} is for the Ultimates ({@code ultimate.UltimateManager} sends these, the page's cast does not): {@code +zone~s} from the start of the wind-up, as long as it lasts; {@code +zone~-34:80} 34 ticks before the
  * release, {@code ~0} with it. They stand at the middle of the cast (on the foe it follows), and the power they are sent with is its radius in blocks.
+ * A page written {@code page/character} is the look only that character's grimoire gives it ({@link #of(String, String, String, float)}).
  * An effect that is not named keeps its look. Each client picks the look for each art ({@link #show}, new-looks-client.toml); not picked, or {@code visual.flowingMagic} off = the old look, nothing hidden and nothing added.
  * Looks only: damage and timing stay.
  */
@@ -40,6 +41,8 @@ public final class SpellArts {
     public static final class Cast {
         final int row; final float yaw; final java.util.BitSet sent = new java.util.BitSet();
         Cast(int row, float yaw) { this.row = row; this.yaw = yaw; }
+        /** The page as the table writes it. */
+        public String page() { return ROWS.get(row).page; }
     }
 
     public static final List<Row> ROWS = read();
@@ -69,6 +72,12 @@ public final class SpellArts {
     private static Cast now;
 
     public static Cast now() { return now; }
+
+    /** The same for somebody who holds the grimoire of that character (null = of nobody): a line {@code <page>/<character>} is that character's own look of the page, everybody else gets the plain line. */
+    public static Cast of(String book, String page, String who, float yaw) {
+        Cast own = who == null ? null : of(book, page + "/" + who, yaw);
+        return own != null ? own : of(book, page, yaw);
+    }
 
     /** A cast of this page by somebody who looks along {@code yaw}, or null if it has no drawing of its own. */
     public static Cast of(String book, String page, float yaw) { Integer row = BY_PAGE.get(book + "/" + page); return row == null ? null : new Cast(row, yaw); }

@@ -8,7 +8,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 |---|---|---|
 | Small faults found while drawing | done in the code, not seen in a game | The six confirmed ones and the reported ones are repaired (`LANE_NOTES.md`, "Repaired spells"). Left: a flying picture is not cut short when the bolt meets a foe, and Magna's chain keeps its first two ends; both come with the new looks. Texts with a wrong number: `fault_numbers.md` |
 | Seal Ward Mark, Inverse Release and Key's Unlock help against a seal on yourself | not done | A sealed player cannot cast them, so the text promises too much (`quiet_spells.md`, part A). Which way to fix it is question 6 below |
-| Every magic its own look at the Wind level | partly | One line per magic in part 4. Ice, Wind and Light are built in, switched off until you say yes; how the next ones follow: `install_pattern.md` |
+| Every magic its own look at the Wind level | partly | One line per magic in part 4. Ice, Wind, Light and Lightning are built in, switched off until you say yes; how the next ones follow: `install_pattern.md` |
 | Space and time split and bend in every space cut; real spatial gates | not done | Only a draft (`drafts/magic_epic/SpaceCut`) |
 | Real slashes along the swing, not flat pictures in the air | not done in the game | New slash drawn, not wired |
 | Nacht's forms, Spirit Dives and all spell armours at the quality of the newer armours | not done | Only how long they last was changed |
@@ -77,7 +77,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 | Thread | older look | pure red, your cat, episode 64; to redo |
 | Mirror | flowing look | Gauche's rays and double; to redo |
 | Dark | flowing look | Dimension Slash approved; Yami's others to redo; the new Shadow Strike waits for your yes |
-| Lightning | flowing look | Luck and Raging Lightning approved; Chain Lightning, Thunder Arrow, Static Aegis to redo |
+| Lightning | flowing look | new look built in for 21 of 25 pages, **switched off** (`newLooks.lightning`), not seen in a game. Luck's style only with his grimoire, thin real lightning for everyone else. Waits for your yes. Still on the old look: Thunder Fiend, Black Lightning Battle Fiend, Thunder God's Boots and Gloves (the bolts must follow the moving arms and legs) |
 | Ice | flowing look | new look built in for all 16 pages, **switched off** (`newLooks.ice`), not seen in a game. Waits for your yes to switch it on |
 | Light | flowing look | new look built in for 17 of 20 pages, **switched off** (`newLooks.light`), not seen in a game. Waits for your yes. Still on the old look: Absolute Monarch, Karna: Gibbous Ray, Karna: Moon Trap (no drawing yet) |
 | Sealing | flowing look, new crush | crack marks and ultimate picture approved, not wired |
