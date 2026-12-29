@@ -136,7 +136,7 @@ public final class ArmourState {
         removeBonus(p);
         clearSenses(p, h);
         if (h.form()) SpiritDiveForm.stop(p, h.magic());                                    // a form that ends takes its dive with it
-        if (windForm(h)) mode(p, 0, false);
+        if (windForm(h)) mode(p, 0, 0);
         if (!h.aura().isEmpty()) {
             Aura a = aura(h.aura());
             if (a != null) {
@@ -174,7 +174,7 @@ public final class ArmourState {
 
     /** Tells the clients that see the player what the player wears (a fresh lease; the clients keep the start of an armour they already show). */
     public static void sync(ServerPlayer p, ArmourRules.Held h) {
-        if (h != null && windForm(h)) mode(p, ArmourRules.LEASE_TICKS, h.style() == 0);
+        if (h != null && windForm(h)) mode(p, ArmourRules.LEASE_TICKS, h.style() + 1);
         if (h == null || h.aura().isEmpty()) return;
         Aura a = aura(h.aura());
         if (a != null) auraSet(p, a, ArmourRules.LEASE_TICKS, h.style());
@@ -182,13 +182,13 @@ public final class ArmourState {
 
     private static boolean windForm(ArmourRules.Held h) { return !h.form() && WindForms.MAGIC.equals(h.magic()); }
 
-    /** The Wind forms are drawn by the older overlay (blackclover.ModeArmor), which goes over the worn armour too; 0 ticks = off. {@code half}: Spirit of Zephyr, the first form, covers the left half. */
-    private static void mode(ServerPlayer p, int ticks, boolean half) {
+    /** The Wind forms are drawn by the older overlay (blackclover.ModeArmor), which goes over the worn armour too; 0 ticks = off. {@code form}: which of the five ({@link WindForms#NAMES}, from 1). */
+    private static void mode(ServerPlayer p, int ticks, int form) {
         var overlay = com.newuniverse.nusmp.blackclover.ModeArmor.Mode.WIND_SPIRIT_DIVE;
         try {
             var shown = com.newuniverse.nusmp.blackclover.ModeArmor.active(p);
             if (ticks > 0 && shown != com.newuniverse.nusmp.blackclover.ModeArmor.Mode.NONE && shown != overlay) return;      // a devil's form that shows stays in sight
-            if (ticks > 0) com.newuniverse.nusmp.blackclover.ModeArmor.start(p, overlay, ticks, half);
+            if (ticks > 0) com.newuniverse.nusmp.blackclover.ModeArmor.start(p, overlay, ticks, form);
             else com.newuniverse.nusmp.blackclover.ModeArmor.stop(p, overlay);
         } catch (NullPointerException noConnection) { /* a stand-in player: the table is already written */ }
     }
@@ -197,7 +197,7 @@ public final class ArmourState {
     static void preview(ServerPlayer p, ArmourPolicy.Entry e, int style, int ticks) {
         Aura a = aura(e.aura());
         if (a != null) auraSet(p, a, ticks, style);
-        if (WindForms.MAGIC.equals(e.magic())) mode(p, ticks, style == 0);
+        if (WindForms.MAGIC.equals(e.magic())) mode(p, ticks, style + 1);
     }
 
     /** The render layer of the player changes; a fake player (self-tests, other mods) has no connection: the server table is written, there is nothing to send. */

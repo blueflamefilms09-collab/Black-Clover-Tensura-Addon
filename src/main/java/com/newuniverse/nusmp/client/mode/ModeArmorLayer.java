@@ -7,6 +7,7 @@ import com.newuniverse.nusmp.blackclover.ModeArmor;
 import com.newuniverse.nusmp.client.relics.fx.RelicFxOptions;
 import com.newuniverse.nusmp.client.relics.worn.lib.WornLibDraw;
 import com.newuniverse.nusmp.client.relics.worn.lib.WornLibrary;
+import com.newuniverse.nusmp.vfx.client.flow.SpiritForms;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -100,6 +101,14 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         float k = grow * fade;
         if (k <= 0.01f) return;
         PlayerModel<AbstractClientPlayer> m = getParentModel();
+        int form = ModeArmorClient.form(player.getId(), gt);
+        if (form >= 0) {                                                                // Yuno's five worn forms, the green armour of wind (client option newLooks.yuno_forms, off = the coat below)
+            double dist = player.distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
+            if (com.newuniverse.nusmp.book.ModeArmorWindV2Rules.lod(dist) == com.newuniverse.nusmp.book.SpiritDiveTier.Lod.CULLED) return;
+            boolean far = dist > SpiritForms.FAR * SpiritForms.FAR || !com.newuniverse.nusmp.client.aura.SpiritDiveFrame.admitModeV2();
+            SpiritForms.draw(pose, buffers, m, form, now, Mth.clamp(ModeArmorClient.age(player.getId(), now) / 11f, 0f, 1f), 1 - fade, limbSwingAmount, ModeArmorClient.air(player, now), far);
+            return;
+        }
         if (ModeArmorWindV2.active(mode)) {                                             // Yuno's Wind Spirit Dive, version 2: the layered coat, the crown and the leaf wings (client option modeArmor.windLook = CLASSIC keeps the cards below)
             float u = com.newuniverse.nusmp.book.SpiritDiveReelRules.clock(ModeArmorClient.age(player.getId(), now), ModeArmorClient.left(player.getId(), now));      // the entry clock of the dive: the wings unfold and the crown ignites on it
             ModeArmorWindV2.draw(pose, buffers, light, m, now, k, u, limbSwingAmount, player.distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()), mode == ModeArmor.Mode.WIND_ZEPHYR_YUNO);
