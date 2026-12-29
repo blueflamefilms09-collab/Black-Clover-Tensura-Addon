@@ -74,7 +74,7 @@ public final class WingProps {
         private void hawk(MagicPropEntity e, ServerLevel sl, LivingEntity owner, long now) {
             int phase = e.life() % 36;
             LivingEntity target = pick(e, sl, owner, 14);
-            boolean diving = target != null && phase < 14 && (e.life() > 8);
+            boolean diving = target != null && (phase < 14 || e.maxLife() < 120 && com.newuniverse.nusmp.book.SpellFixes.on()) && (e.life() > 8);      // Hawk Strike, one dive: it does not turn back before it is there
             if (diving) {
                 Vec3 aim = target.getBoundingBox().getCenter();
                 steer(e, aim, 0.75);

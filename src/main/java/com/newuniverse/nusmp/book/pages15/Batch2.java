@@ -319,7 +319,7 @@ public final class Batch2 {
             List<LivingEntity> foes = c.foes(centre, Math.min(radius, 8.0) * c.size());
             if (foes.isEmpty()) return c.fail("No one in reach.");
             c.circle(1f);
-            c.fx(shape, centre, centre.add(0, 1, 0), 30, (float) radius / 3f);
+            c.fx(shape, centre, centre.add(0, 1, 0), 30, (float) radius * c.size() / 3f);
             for (LivingEntity f : foes) {
                 c.hit(f);
                 rider.apply(f, c.caster);

@@ -6,7 +6,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 
 | Wish | State | What is missing |
 |---|---|---|
-| Small faults found while drawing | not done | **Checked in the code:** Switching Magic's *pull* pushes away like *push*; Beast's Feral Claws needs an aim so exact that it hits almost nothing; Voodoo Kingdom's weapon rain stops for everybody behind a creative or dead player; a dash can go through a wall and hurt foes behind it; Gambler's Fallacy goes on rolling after a 1; Bronze Strike still says "a stub spell". About 20 more in the notes are only reported, not checked |
+| Small faults found while drawing | done in the code, not seen in a game | The six confirmed ones and the reported ones are repaired (`LANE_NOTES.md`, "Repaired spells"). Left: a flying picture is not cut short when the bolt meets a foe, and Magna's chain keeps its first two ends; both come with the new looks. Texts with a wrong number: `fault_numbers.md` |
 | Seal Ward Mark, Inverse Release and Key's Unlock help against a seal on yourself | not done | A sealed player cannot cast them, so the text promises too much (`quiet_spells.md`, part A). Which way to fix it is question 6 below |
 | Every magic its own look at the Wind level | partly | One line per magic in part 4. The table that connects a drawing to a spell (`spell_arts.txt`) is still empty |
 | Space and time split and bend in every space cut; real spatial gates | not done | Only a draft (`drafts/magic_epic/SpaceCut`) |
@@ -38,6 +38,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 | 10. Licht's swords and Sword Summoning as two magics | not done; pages still in one book | Is the split of the pages right? |
 | 11. Cotton and Food act as in the anime; Cherry's illusions; what Ash Shroud does without armour | not done | `cotton_food_functions.md`, `cherry_slash_proposals.md` |
 | 12. Armour times of Nacht's modes and the four guard pages | 9 to 30 seconds | Longer, or leave them? (`armour_pages.md`, part 5) |
+| 13. Page texts and spells that named different numbers | the texts now say what the spells do | `fault_numbers.md`: do you want an old number back? A limit for Grand Seal? |
 | 13. Techniques for Spirit of Zephyr, Spirit of Boreas and Magna's bat | not done; their plain hits (7 to 10) also have no grade, others hit for 60 to 175 | Table at the end of `weapon_clicks.md`; may the plain hits get a grade? |
 | 14. Second grimoire from quests; recipe of its Sigil | the recipe is open to everybody today | After how many quests? |
 | 15. Modification Magic as an item | still a grimoire | Its numbers |

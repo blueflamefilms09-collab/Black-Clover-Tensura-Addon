@@ -375,7 +375,7 @@ public final class CharacterArtsRest {
         }
         b.castCircle(p, 1.2f);
         VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.SONG_NOTES, p, p.position().add(0, 1.5, 0), SONG_ROSE, 60, 1.4f * s);
-        fx(p, VfxShape.SONG_RING, p.position().add(0, 0.2, 0), p.position().add(0, 1, 0), SONG_GOLD, 40, 3.0f * s);
+        fx(p, VfxShape.SONG_RING, p.position().add(0, 0.2, 0), p.position().add(0, 1, 0), SONG_GOLD, 40, 8.0f * s);      // as wide as it heals
         fx(p, VfxShape.ELF_CIRCLE, p.position().add(0, 0.1, 0), p.position().add(0, 1, 0), SONG_ROSE, 40, 2.0f * s);
         return true;
     }

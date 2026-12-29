@@ -58,7 +58,7 @@ final class IceWedgeArts {
         b.castCircle(p, 0.6f);
         Vec3 c = t.getBoundingBox().getCenter();
         send(p, b, VfxShape.ICE_WEDGE_FX1, p.getEyePosition(), c, 8, 1f);
-        send(p, b, VfxShape.ICE_WEDGE_FX3, c, c.subtract(p.position()), 22, 1f);
+        send(p, b, VfxShape.ICE_WEDGE_FX3, c, c.add(c.subtract(p.getEyePosition()).normalize()), 22, 1f);
         return true;
     }
 
@@ -131,7 +131,7 @@ final class IceWedgeArts {
         Vec3 base = p.position().add(dir.scale(2.5));
         int placed = 0;
         for (int w = -3; w <= 3; w++) for (int h = 0; h < 3; h++) {
-            BlockPos pos = BlockPos.containing(base.add(side.scale(w)).add(dir.scale(Math.abs(w) * 0.7)).add(0, h, 0));
+            BlockPos pos = BlockPos.containing(base.add(side.scale(w)).add(dir.scale((SpellFixes.on() ? 3 - Math.abs(w) : Math.abs(w)) * 0.7)).add(0, h, 0));
             if (sl.isLoaded(pos) && SpellRuntime.tempBlock(sl, pos, Blocks.PACKED_ICE.defaultBlockState(), 200)) placed++;
         }
         if (placed == 0) { GrimoireBook.fail(p, "No room for a wall."); return false; }

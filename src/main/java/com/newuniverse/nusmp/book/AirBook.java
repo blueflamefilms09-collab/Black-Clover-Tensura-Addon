@@ -208,7 +208,7 @@ public final class AirBook extends ElementBook {
         EnergyBridge.effect(t, "silence", ticks, 0);
         t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 2));
         b.hurt(i, p, t, mode, 6f);
-        b.vfx(p, VfxShape.AIR_FX2, t.position().add(0, 0.05, 0), t.position().add(0, 1, 0), ticks, 1.3f);
+        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.AIR_FX2, t, t.position().add(0, 1, 0), COLOR, ticks, 1.3f);      // stays on the foe that is drawn in
         return true;
     }
 }

@@ -144,11 +144,8 @@ public final class CharacterArts {
 
     /** Swift White Hawk: a hawk of wind carries you up to 16 blocks in one dive, cutting through everyone on the way. */
     public static boolean swiftWhiteHawk(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0.3, 1).normalize(), dest = null;
-        for (double d = 16; d >= 2; d -= 1) {
-            Vec3 c = from.add(dir.scale(d));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0.3, 1).normalize();
+        Vec3 dest = SpellFixes.dashEnd(p, dir, 16, 2);
         if (dest == null) { GrimoireBook.fail(p, "No room for the hawk to fly."); return false; }
         b.castCircle(p, 0.8f);
         int n = 0;
