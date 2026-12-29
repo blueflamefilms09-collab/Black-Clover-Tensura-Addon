@@ -1,5 +1,5 @@
 {
-  "parent": "anime_multiverse:followers/starforge_artificer",
+  "parent": "anime_multiverse:followers/gift_starforge_artificer",
   "display": {
     "icon": {
       "id": "anime_multiverse:follower_starforge_artificer"

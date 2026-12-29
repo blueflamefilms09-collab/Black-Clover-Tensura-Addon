@@ -35,9 +35,9 @@ final class FenrirBMoves {
 
     // ------------------------------------------------------------------ small parts all of them use
     /** The way a thing is turned: side, up and front, set by {@link #turn} or {@link #along}. */
-    private static float sx, sy, sz, ux, uy, uz, fx, fy, fz;
+    static float sx, sy, sz, ux, uy, uz, fx, fy, fz;
     /** Yaw to its left (+x), pitch = the nose goes up, roll round the way it looks. */
-    private static void turn(float yaw, float pitch, float roll) {
+    static void turn(float yaw, float pitch, float roll) {
         float c = cos(pitch), a = cos(yaw), b = sin(yaw); fx = b * c; fy = sin(pitch); fz = a * c;
         float x = a, z = -b, vx = fy * z, vy = fz * x - fx * z, vz = -fy * x, p = cos(roll), q = sin(roll);
         sx = x * p + vx * q; sy = vy * q; sz = z * p + vz * q; ux = vx * p - x * q; uy = vy * p; uz = vz * p - z * q;
@@ -51,11 +51,11 @@ final class FenrirBMoves {
     }
     private static float len(float x, float y, float z) { return Math.max(1e-5f, (float) Math.sqrt(x * x + y * y + z * z)); }
     /** A place {@code a b c} of the thing that stands at x y z, on one axis. */
-    private static float px(float x, float a, float b, float c) { return x + sx * a + ux * b + fx * c; }
-    private static float py(float y, float a, float b, float c) { return y + sy * a + uy * b + fy * c; }
-    private static float pz(float z, float a, float b, float c) { return z + sz * a + uz * b + fz * c; }
+    static float px(float x, float a, float b, float c) { return x + sx * a + ux * b + fx * c; }
+    static float py(float y, float a, float b, float c) { return y + sy * a + uy * b + fy * c; }
+    static float pz(float z, float a, float b, float c) { return z + sz * a + uz * b + fz * c; }
     /** A solid thing as it is turned now; {@code hot} 0..1 = how far it has turned to {@code light}, {@code gone} 0..1 = burnt away from the top down. What lies under the ground is cut off as far as it stands upright. */
-    private static void put(MagicMesh m, Props.Model d, float x, float y, float z, float scale, float hot, int light, float gone) {
+    static void put(MagicMesh m, Props.Model d, float x, float y, float z, float scale, float hot, int light, float gone) {
         if (gone >= 1 || y + d.high * scale < 0 && uy > 0.8f) return;
         Props.thing(m, KIT_FENRIRB, d, x, y, z, ux, uy, uz, sx, sy, sz, scale, uy > 0.8f ? -y / (scale * uy) : -99, 99, 0.85f, hot, light, gone);
     }
@@ -87,12 +87,12 @@ final class FenrirBMoves {
         on = clamp(on * 1.3f); m.sprite(SMOKE, false, x, y, z, half * (0.35f + 0.65f * on), k * 1.9f + t * (k % 2 == 0 ? 0.03f : -0.025f), alpha(argb, 0.80f + 0.20f * on));      // it shrinks away; a thin one would break into crumbs
     }
     /** Snow that rolls out low over the ground from a place; {@code e} 0..1. */
-    private static void roll(MagicMesh m, float t, int salt, float x, float z, float from, float far, float high, int many, float e, int argb) {
+    static void roll(MagicMesh m, float t, int salt, float x, float z, float from, float far, float high, int many, float e, int argb) {
         if (e <= 0 || e >= 1) return;
         for (int i = 0, n = m.some(many, many / 2); i < n; i++) { float a = TAU * i / n + rnd(i, salt), q = from + (far - from) * ease(e) * (0.7f + 0.4f * rnd(i, salt + 1)); puff(m, i, t, x + cos(a) * q, 0.12f + high * e * rnd(i, salt + 2), z + sin(a) * q, 0.20f + (0.35f + 0.3f * rnd(i, salt + 3)) * high * (0.4f + e), blend(argb, HAZE, 0.5f * rnd(i, salt + 4)), 0.8f * (1 - e) * clamp(e * 9)); }
     }
     /** Sparks that fly off a point and fall. */
-    private static void sparks(MagicMesh m, int n, int salt, float x, float y, float z, float far, float up, float e, int warm) {
+    static void sparks(MagicMesh m, int n, int salt, float x, float y, float z, float far, float up, float e, int warm) {
         if (e <= 0 || e >= 1) return;
         float left = 1 - e;
         for (int i = 0; i < n; i++) {
@@ -101,7 +101,7 @@ final class FenrirBMoves {
         }
     }
     /** Splinters of ice thrown up from a place. */
-    private static void splinters(MagicMesh m, int n, int salt, float x, float y, float z, float far, float up, float size, float e) {
+    static void splinters(MagicMesh m, int n, int salt, float x, float y, float z, float far, float up, float size, float e) {
         if (e <= 0 || e >= 1) return;
         for (int i = 0; i < n; i++) { float a = i * 2.4f + salt, q = 0.4f + 0.6f * rnd(i, salt), d = far * q * ease(e); turn(a + e * 6, e * 9 * (rnd(i, salt + 3) - 0.3f), i); put(m, FenrirBModels.HAIL, x + cos(a) * d, Math.max(0.05f, y * (1 - e * e) + up * (0.5f + 0.5f * rnd(i, salt + 1)) * 4 * e * (1 - e)), z + sin(a) * d, size * (0.6f + 0.6f * rnd(i, salt + 2)) * clamp((1 - e) * 4), 0, 0, 0); }
     }
@@ -139,7 +139,7 @@ final class FenrirBMoves {
         hinge(open); put(m, jaw, jx, jy, jz, scale, hot, light, gone); hinge(-open);
     }
     /** Turns what is turned already nose down, round its own side. */
-    private static void hinge(float a) { float co = cos(a), si = sin(a), x = ux * co + fx * si, y = uy * co + fy * si, z = uz * co + fz * si; fx = fx * co - ux * si; fy = fy * co - uy * si; fz = fz * co - uz * si; ux = x; uy = y; uz = z; }
+    static void hinge(float a) { float co = cos(a), si = sin(a), x = ux * co + fx * si, y = uy * co + fy * si, z = uz * co + fz * si; fx = fx * co - ux * si; fy = fy * co - uy * si; fz = fz * co - uz * si; ux = x; uy = y; uz = z; }
 
     // ------------------------------------------------------------------ Gjallar Howl
     private static final float[] HORN_UP = {0.5f, 0, -4.4f, 8, 0, 0.12f, 9.5f, 0, 0, 43, 0, 0, 52, 1, -4.6f};

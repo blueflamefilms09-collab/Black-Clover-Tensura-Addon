@@ -412,43 +412,63 @@ final class TreeAMoves {
         if (e < 5) m.light(X, 0.4f, 0.9f, 2.0f, 0xFFFFE0A0, 0.55f * (1 - e / 5));
     }
 
-    // ------------------------------------------------------------------ 9. Root Drag: four hooked roots crawl from under his feet to behind the foes, bite, and haul them together, ploughing furrows
-    private static final float[] TA = {0.55f, -0.62f, 1.75f, -1.80f}, TO = {2.3f, -2.2f, 4.5f, -4.6f};
+    // ------------------------------------------------------------------ 9. Root Drag: many roots, middle and thin, run like ropes under the turf from his feet; the turf bulges and cracks over them, only their hooked ends come out behind the foes, bite, and haul them together
+    /** Where each root comes up round the spot (0 = behind it), how far out, how high it rises, and how it winds. The first five are the middle ones, the others are thin. */
+    private static final float[] ENDS = {0.28f, 4.0f, 1.00f, 0.4f, -0.52f, 4.5f, 0.75f, 2.1f, 1.02f, 3.8f, 0.85f, 3.3f, -1.18f, 4.1f, 1.05f, 1.2f, 1.72f, 3.7f, 0.70f, 5.0f, -1.85f, 3.9f, 0.80f, 0.1f,
+        -0.12f, 4.7f, 0.60f, 2.7f, 0.68f, 4.5f, 0.55f, 4.4f, -0.86f, 3.6f, 0.65f, 0.9f, 1.38f, 4.4f, 0.50f, 1.9f, -1.50f, 4.6f, 0.60f, 5.6f, 2.15f, 3.9f, 0.45f, 3.0f, -2.25f, 4.0f, 0.50f, 4.0f};
+    private static final int MIDDLE = 5, ALL = 9;
     private static final float[] kx = new float[6], ky = new float[6], kz = new float[6];
-    /** Where the root {@code k} runs when its claws are {@code r} from the middle of the spot. */
-    private static void root(int k, float t, float r, float claw) {
-        final float Z = 8; float a = TA[k], s = k % 2 == 0 ? 1 : -1, wide = TO[k] * mix(0.55f, 1, clamp(r / 4.2f)); boolean outer = k > 1;
-        kx[0] = s * (outer ? 0.75f : 0.30f); ky[0] = -0.35f; kz[0] = outer ? 0.1f : 0.5f; kx[1] = s * (outer ? 1.7f : 0.9f); ky[1] = 0.10f; kz[1] = outer ? 1.4f : 2.0f; kx[2] = wide * (outer ? 1.0f : 0.42f) + 0.35f * sin(t * 0.25f + k); ky[2] = 0.08f; kz[2] = outer ? 4.4f : 4.9f;
-        kx[3] = wide; ky[3] = 0.08f; kz[3] = outer ? 6.6f : 7.6f; kx[4] = sin(a) * (r + 0.55f) + s * 0.35f; ky[4] = 0.12f; kz[4] = Z + cos(a) * (r + 0.75f) + (outer ? -0.3f : 0.2f); kx[5] = sin(a) * r; ky[5] = 0.35f + claw; kz[5] = Z + cos(a) * r;
+    /** How far the root {@code k} sticks out of the ground at {@code s} of its way: below 0 the turf bulges over it. */
+    private static float bare(int k, float s, float t) { return sin(s * 13 + ENDS[k * 4 + 3] * 2 - t * 0.16f); }
+    /** The way of the root {@code k} when its end is {@code r} times as far out as at first; {@code up} 0..1 its end has risen, {@code bite} 0..1 it has come down on the foes. */
+    private static void root(int k, float t, float r, float up, float bite) {
+        final float Z = 8; float a = ENDS[k * 4], out = ENDS[k * 4 + 1] * r, h = ENDS[k * 4 + 2], w = ENDS[k * 4 + 3], s = a > 0 ? 1 : -1, wide = s * (Math.abs(sin(a)) * ENDS[k * 4 + 1] * 0.75f + 1.3f) * mix(0.60f, 1, clamp(r)), deep = k < MIDDLE ? 0.02f : 0.0f;
+        kx[0] = s * (0.15f + 0.10f * (k % 4)); ky[0] = -0.30f; kz[0] = 0.25f + 0.08f * (k % 3); kx[1] = wide * 0.40f + 0.25f * sin(w); ky[1] = deep; kz[1] = 2.2f; kx[2] = wide * 0.85f + 0.5f * sin(w * 1.7f); ky[2] = deep; kz[2] = 4.4f;
+        kx[3] = mix(wide, sin(a) * (out + 0.6f), 0.55f) + 0.3f * sin(w); ky[3] = deep; kz[3] = Z + Math.min(-1.4f * r, cos(a) * out * 0.5f - 1.2f); kx[4] = sin(a) * (out + 0.75f) + 0.3f * s; ky[4] = deep; kz[4] = Z + cos(a) * (out + 0.75f) - 0.4f; kx[5] = sin(a) * (out + 0.35f); ky[5] = 0.10f; kz[5] = Z + cos(a) * (out + 0.35f);
         way = 0;
-        for (int i = 0; i < 22; i++) {
-            float f = i / 21f * 5, u; int j = Math.min(4, (int) f); u = f - j; int p = Math.max(0, j - 1), q = Math.min(5, j + 2); float u2 = u * u, u3 = u2 * u, A = -0.5f * u3 + u2 - 0.5f * u, B = 1.5f * u3 - 2.5f * u2 + 1, C = -1.5f * u3 + 2 * u2 + 0.5f * u, D = 0.5f * u3 - 0.5f * u2;
-            float hump = i > 1 && i < 19 ? 0.10f * Math.max(0, sin(i * 1.15f - t * 0.55f + k * 1.7f)) : 0, bow = 0.75f * sin(PI * i / 21f) * sin(i * 0.52f - t * 0.10f + k * 1.9f); go(bow * 1.0f + kx[p] * A + kx[j] * B + kx[j + 1] * C + kx[q] * D, ky[p] * A + ky[j] * B + ky[j + 1] * C + ky[q] * D + hump, kz[p] * A + kz[j] * B + kz[j + 1] * C + kz[q] * D);
+        for (int i = 0; i < 19; i++) {
+            float f = i / 18f * 5, u; int j = Math.min(4, (int) f); u = f - j; int p = Math.max(0, j - 1), q = Math.min(5, j + 2); float u2 = u * u, u3 = u2 * u, A = -0.5f * u3 + u2 - 0.5f * u, B = 1.5f * u3 - 2.5f * u2 + 1, C = -1.5f * u3 + 2 * u2 + 0.5f * u, D = 0.5f * u3 - 0.5f * u2;
+            float bow = (k < MIDDLE ? 0.42f : 0.62f) * sin(PI * i / 18f) * sin(i * 0.75f - t * 0.10f + w), g = i / 23f;
+            go(bow + kx[p] * A + kx[j] * B + kx[j + 1] * C + kx[q] * D, ky[p] * A + ky[j] * B + ky[j + 1] * C + ky[q] * D + (i > 1 ? 0.20f * Math.max(-0.7f, bare(k, g, t)) - 0.03f : 0), kz[p] * A + kz[j] * B + kz[j + 1] * C + kz[q] * D);
         }
+        // the end: out of the ground, over, and down on the ankles
+        float dx = -sin(a), dz = -cos(a), x = kx[5], z = kz[5], H = h * up;
+        go(x + dx * 0.10f, 0.45f * H, z + dz * 0.10f); go(x + dx * 0.28f + 0.10f * sin(w), 0.85f * H, z + dz * 0.28f); go(x + dx * 0.58f, H * (1 - 0.12f * bite), z + dz * 0.58f); go(x + dx * 0.88f, H * (0.88f - 0.42f * bite), z + dz * 0.88f - 0.05f * sin(w)); go(x + dx * 1.05f, H * (0.62f - 0.50f * bite), z + dz * 1.05f);
     }
     private static void drag(MagicMesh m, float t) {
         if (t >= 56) return;
-        final float Z = 8, RUN = 5; float haul = smooth((t - 18.5f) / 11f), r = mix(4.3f, 1.15f, haul), end = smooth((t - 42) / 13f), bite = smooth((t - 14.5f) / 3f);
-        for (int k = 0; k < 4; k++) {
-            float g = clamp((t - 0.5f - 0.6f * k) / 15f); g = mix(g, smooth(g), 0.6f) * (1 - end); root(k, t < 18 ? t : 18 + (t - 18) * 0.4f, r, 0.45f * sin(PI * clamp((t - 14) / 5f)) + 0.15f * bite + (haul > 0 && haul < 1 ? 0.06f * sin(t * 3 + k) : 0));
-            bend(m, TreeAModels.HOOK, g, 1.02f, 1.05f, (k % 2 == 0 ? -1.2f : 1.2f) + 0.4f * sin(g * 7), RUN, 0, WHITE, 1);
-            // it pushes earth aside as it comes, and more when it hauls
-            if (g < 0.98f && t < 18) { lay(0, g, 0, 0); m.hold(1 + 0.6f * clamp(w[2] / RUN)); for (int i = 0; i < 3; i++) { turn(i * 2 + t * 0.2f, 0.3f, 0); put(m, TreeAModels.CLOD, w[0] + 0.38f * sin(i * 2.1f + t * 0.7f), 0.12f + 0.12f * Math.abs(sin(t * 0.9f + i)), w[2] + 0.35f * cos(i * 2.1f + t * 0.7f), 0.95f); } m.hold(-1); }
-            for (int i = 0; i < 5; i++) { float at = 0.12f + 0.17f * i, q = t - 0.5f - 0.6f * k - 15 * at; lay(0, at, 0, 0); m.hold(1 + 0.6f * clamp(w[2] / RUN)); puff(m, false, w[0], 0.15f, w[2], 0.55f, q / 11f, DUST, 0.65f); m.hold(-1); }
-            // the furrow from where it bit to where it hauled them
-            if (t > 18 && end < 1) {
-                m.hold(Z); float a = TA[k], x0 = sin(a) * 4.3f, z0 = Z + cos(a) * 4.3f, x1 = sin(a) * r, z1 = Z + cos(a) * r, on = clamp((t - 18) / 2) * (1 - end), px = cos(a), pz = -sin(a);
-                for (int i = 0; i <= 5; i++) { float s = i / 5f, h = 0.42f * (1 + 0.2f * sin(i * 2.7f + k)) * clamp(i * 0.7f + 0.2f); for (int j = -1; j <= 1; j++) m.node(mix(x0, x1, s) + px * h * j, 0.03f, mix(z0, z1, s) + pz * h * j, 0.5f + 0.44f * j, 0.5f, alpha(EARTH, j == 0 ? on : 0.5f * on)); } m.net(SOFT, false, 3);
-                for (int i = 0; i < 6; i++) { float s = (i + 0.5f) / 6; if (haul * 1.05f < s) break; float side = i % 2 == 0 ? 1 : -1; turn(a + i, 0.4f, 0.3f * side); put(m, i % 3 == 0 ? TreeAModels.SOD : TreeAModels.CLOD, sin(a) * mix(4.3f, 1.15f, s) + px * 0.48f * side, 0.04f, Z + cos(a) * mix(4.3f, 1.15f, s) + pz * 0.48f * side, 0.85f * on); }
-                burst(m, TreeAModels.CLOD, 4, 161 + k, x1, 0, z1, 0.3f, 0.05f, 0.18f, 0.7f, frac((t - 18) / 6f) * 6 * (haul < 1 ? 1 : 0), 6); m.hold(-1);
+        final float Z = 8, RUN = 5; float haul = smooth((t - 18.5f) / 11f), r = mix(1, 0.32f, haul), end = smooth((t - 41) / 14f), bite = smooth((t - 15.5f) / 2.5f), calm = t < 18 ? t : 18 + (t - 18) * 0.4f;
+        for (int k = 0; k < ALL; k++) {
+            boolean mid = k < MIDDLE; float late = mid ? 0.35f * k : 0.8f + 0.3f * (k - MIDDLE), g = clamp((t - 0.5f - late) / (14.5f - late)); g = mix(g, smooth(g), 0.5f) * (1 - end); if (g <= 0.02f) continue;
+            float up = smooth((t - 11.5f - late * 0.4f) / 4) * (haul > 0 && haul < 1 ? 1 + 0.05f * sin(t * 3 + k) : 1); root(k, calm, r, up, bite);
+            bend(m, mid ? TreeAModels2.RUNNER : TreeAModels2.THREAD, g, mid ? 1.15f - 0.09f * (k * 2 % 5) : 1, 0.55f, ENDS[k * 4 + 3], RUN, 0, WHITE, 1);
+            // the turf bulges where the root runs below it, and breaks open
+            if (mid) {
+                final int N = 10;
+                for (int i = 0; i < N; i++) {
+                    float s = 0.03f + 0.75f * i / (N - 1), born = smooth((g - s) * 14), high = born * clamp(0.62f - 0.75f * bare(k, s, calm)) * (1 - end) * (i == 0 || i == N - 1 ? 0 : 1), fat = 0.30f + 0.36f * high; lay(0, s, 0, 0); lay(3, s + 0.02f, 0, 0); m.hold(1 + 0.6f * clamp(w[2] / RUN));
+                    float dx = w[3] - w[0], dz = w[5] - w[2], l = Math.max(1e-3f, len(dx, dz, 0)), x = w[0], z = w[2]; dx /= l; dz /= l;
+                    for (int j = 0; j < 4; j++) { float q = j < 2 ? -1 : 1, o = q * (j == 0 || j == 3 ? fat : 0.13f) * (1 + 0.18f * sin(i * 2.7f + j * 1.9f + k)), y = j == 0 || j == 3 ? -0.04f : 0.56f * high * (1 + 0.12f * sin(i * 3.1f + k)) - 0.04f;
+                        m.node(x + dz * o, y, z - dx * o, (64.5f + 47f * (j == 0 ? 0 : j == 1 ? 0.36f : j == 2 ? 0.64f : 1)) / 256f, (204.5f + 47f * (i % 2)) / 256f, j == 0 ? 0xFF8EA07C : j == 3 ? 0xFFC4D0B0 : 0xFFF0F0E8); }
+                }
+                m.net(KIT_TREEA, false, 4); m.hold(-1);
             }
+            if (g < 0.98f && t < 16) { lay(0, g, 0, 0); m.hold(1 + 0.6f * clamp(w[2] / RUN)); for (int i = 0; i < (mid ? 2 : 1); i++) { turn(i * 2 + t * 0.2f, 0.3f, 0); put(m, TreeAModels.CLOD, w[0] + 0.3f * sin(i * 2.1f + t * 0.7f), 0.12f + 0.14f * Math.abs(sin(t * 0.9f + i)), w[2] + 0.3f * cos(i * 2.1f + t * 0.7f), 0.8f); } puff(m, false, w[0], 0.12f, w[2], 0.5f, 0.35f, DUST, 0.7f); m.hold(-1); }
+            // where its end breaks out, and the furrow it hauls
+            m.hold(Z); float a = ENDS[k * 4], o = ENDS[k * 4 + 1] + 0.35f, x1 = sin(a) * (o - ENDS[k * 4 + 1] * (1 - r)), z1 = Z + cos(a) * (o - ENDS[k * 4 + 1] * (1 - r)), q = t - 11.5f - late * 0.4f;
+            puff(m, false, x1, 0.2f, z1, mid ? 0.8f : 0.5f, q / 11, DUST, 0.75f); if (q > 0 && end < 1) for (int i = 0; i < (mid ? 3 : 1); i++) { float b = a + i * 2.1f + k; turn(b, 0.35f, 0.2f); put(m, i == 0 ? TreeAModels.SOD : TreeAModels.CLOD, x1 + sin(b) * 0.30f, 0.02f, z1 + cos(b) * 0.30f, (i == 0 ? 0.62f : 0.95f) * smooth(q / 2) * (1 - end)); }
+            if (mid && t > 18.5f && end < 1) {
+                float x0 = sin(a) * o, z0 = Z + cos(a) * o, on = clamp((t - 18.5f) / 2) * (1 - end), px = cos(a), pz = -sin(a);
+                for (int i = 0; i <= 4; i++) { float s = i / 4f, h = 0.46f * (1 + 0.2f * sin(i * 2.7f + k)) * clamp(i * 0.7f + 0.2f); for (int j = -1; j <= 1; j++) m.node(mix(x0, x1, s) + px * h * j, 0.03f, mix(z0, z1, s) + pz * h * j, 0.5f + 0.44f * j, 0.5f, alpha(EARTH, j == 0 ? 0.75f * on : 0)); } m.net(SOFT, false, 3);
+                burst(m, TreeAModels.CLOD, 1, 161 + k, x1, 0, z1, 0.3f, 0.05f, 0.16f, 0.6f, frac((t - 18) / 6f) * 6 * (t < 26 ? 1 : 0), 6);
+            }
+            m.hold(-1);
         }
         m.hold(Z);
         for (int i = 0; i < 8; i++) { float a = i * TAU / 8, q = t - 27; puff(m, false, sin(a) * (0.7f + 0.8f * ease(q / 9)), 0.35f, Z + cos(a) * (0.7f + 0.8f * ease(q / 9)), 0.95f, q / 14f, DUST, 0.85f); }
-        burst(m, TreeAModels.SOD, 7, 171, 0, 0, Z, 0.8f, 0.07f, 0.22f, 0.8f, t - 27.5f, 14); m.hold(-1);
+        burst(m, TreeAModels.SOD, 4, 171, 0, 0, Z, 0.8f, 0.07f, 0.22f, 0.8f, t - 27.5f, 14); m.hold(-1);
         for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.5f, s = back((t - 0.5f) / 3f) * (1 - end); turn(a, 0.35f, 0); put(m, TreeAModels.SOD, sin(a) * 0.95f, -0.08f, 0.35f + cos(a) * 0.75f, 0.75f * s); }
     }
-
     // ------------------------------------------------------------------ 10. Canopy Rest: two boughs bend over the group and grow a roof of leaves with a swing and a nest; the sun falls through in flecks and leaves sink onto the shoulders
     private static final float[] CL = {0, 0.4f, 5.25f, 1.45f,  2.0f, 1.6f, 4.85f, 1.2f,  -2.0f, 1.8f, 4.95f, 1.25f,  0.2f, 3.1f, 4.75f, 1.2f,  -3.5f, 0.1f, 4.45f, 1.15f,  3.5f, 0.0f, 4.5f, 1.15f,  1.9f, -1.8f, 4.75f, 1.25f,  -1.9f, -1.6f, 4.7f, 1.2f,  0.1f, -2.9f, 4.5f, 1.05f,  3.3f, 3.0f, 4.15f, 1.0f,  -3.4f, 3.0f, 4.2f, 1.05f,  0, 1.2f, 5.85f, 1.05f};
     private static void canopy(MagicMesh m, float t) {

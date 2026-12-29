@@ -101,13 +101,18 @@ public final class KitEngine {
     }
 
     // ---------------------------------------------------------------- targets
-    /** Foes near a point, nearest first. A player follows the shared skill rules (SkillTargets); a mob (a follower) hits only hostile creatures, never players or other followers. */
-    static List<LivingEntity> foesNear(LivingEntity caster, Vec3 centre, double r) {
+    static List<LivingEntity> foesNear(LivingEntity caster, Vec3 centre, double r) { return foesNear(caster, centre, r, null); }
+
+    /**
+     * Foes near a point, nearest first. A player follows the shared skill rules (SkillTargets); a mob (a follower) hits hostile creatures and the one it fights ({@code aim}: its owner may fight a golem or a
+     * Tensura being the game does not count as a monster), never players or other followers.
+     */
+    static List<LivingEntity> foesNear(LivingEntity caster, Vec3 centre, double r, LivingEntity aim) {
         if (caster instanceof ServerPlayer p) return SkillTargets.foes(p, centre, r);
         if (!(caster.level() instanceof ServerLevel level)) return List.of();
         double rr = Math.min(KitRules.MAX_RADIUS + 12, Math.max(0.5, r));
         List<LivingEntity> found = level.getEntitiesOfClass(LivingEntity.class, new AABB(centre, centre).inflate(rr),
-                e -> e != caster && e.isAlive() && e instanceof Enemy && !(e instanceof Player) && e.distanceToSqr(centre) <= rr * rr);
+                e -> e != caster && e.isAlive() && (e == aim || e instanceof Enemy) && !(e instanceof Player) && e.distanceToSqr(centre) <= rr * rr);
         found.sort(Comparator.comparingDouble(e -> e.distanceToSqr(centre)));
         return found.size() > 16 ? new ArrayList<>(found.subList(0, 16)) : found;
     }
@@ -115,13 +120,13 @@ public final class KitEngine {
     /** Foes near a point for code outside the skill package (the follower's choice of move). */
     public static List<LivingEntity> foesNearPublic(LivingEntity caster, Vec3 centre, double r) { return foesNear(caster, centre, r); }
 
-    private static List<LivingEntity> along(LivingEntity caster, Vec3 from, Vec3 to, double width) {
+    private static List<LivingEntity> along(LivingEntity caster, Vec3 from, Vec3 to, double width, LivingEntity aim) {
         Vec3 mid = from.add(to).scale(0.5);
         double half = from.distanceTo(to) * 0.5 + width + 1.0;
         Vec3 seg = to.subtract(from);
         double len2 = Math.max(1.0e-6, seg.lengthSqr());
         List<LivingEntity> out = new ArrayList<>();
-        for (LivingEntity e : foesNear(caster, mid, half)) {
+        for (LivingEntity e : foesNear(caster, mid, half, aim)) {
             Vec3 c = e.getBoundingBox().getCenter();
             double t = Math.max(0.0, Math.min(1.0, c.subtract(from).dot(seg) / len2));
             if (from.add(seg.scale(t)).distanceTo(c) <= width + e.getBbWidth() * 0.5) out.add(e);
@@ -129,7 +134,7 @@ public final class KitEngine {
         return out;
     }
 
-    /** The caster and the players near it (never more than {@link KitRules#MAX_ALLIES} others); a follower also covers its owner. */
+    /** The caster, the players and the owner's other followers near it (never more than {@link KitRules#MAX_ALLIES} others); a follower also covers its owner. */
     private static List<LivingEntity> allies(LivingEntity caster, Player owner, double r) {
         List<LivingEntity> out = new ArrayList<>();
         out.add(caster);
@@ -138,6 +143,11 @@ public final class KitEngine {
             for (Player o : level.getEntitiesOfClass(Player.class, caster.getBoundingBox().inflate(Math.min(r, KitRules.MAX_RADIUS)), x -> x != caster && x != owner && x.isAlive() && !x.isSpectator())) {
                 if (out.size() > KitRules.MAX_ALLIES) break;
                 out.add(o);
+            }
+            java.util.UUID lord = owner != null ? owner.getUUID() : caster.getUUID();                    // the other followers of the same player are friends too
+            for (var f : level.getEntitiesOfClass(com.newuniverse.nusmp.gacha.GachaFollowerEntity.class, caster.getBoundingBox().inflate(Math.min(r, KitRules.MAX_RADIUS)), x -> x != caster && x.isAlive() && lord.equals(x.owner()))) {
+                if (out.size() > KitRules.MAX_ALLIES) break;
+                out.add(f);
             }
         }
         return out;
@@ -155,6 +165,13 @@ public final class KitEngine {
         if (e == Eff.NONE || ticks <= 0) return;
         Holder<MobEffect> h = holder(e);
         if (h != null && e != Eff.BURN) who.addEffect(new MobEffectInstance(h, ticks, Math.max(0, Math.min(3, amp)), false, true));
+    }
+
+    /** Whether a creature still has what a boost gives, at least as strong and for three seconds more. */
+    public static boolean has(LivingEntity who, Active a) {
+        Holder<MobEffect> h = holder(a.self());
+        MobEffectInstance now = h == null ? null : who.getEffect(h);
+        return now != null && now.getAmplifier() >= a.selfAmp() && now.getDuration() > 60;
     }
 
     private static void shove(LivingEntity e, Vec3 dir, double force, double up) {
@@ -216,17 +233,18 @@ public final class KitEngine {
         Vec3 pos = caster.position();
         int rgbc = rgb | 0xFF000000;
         boolean did = true;
+        int boost = NUConfig.FOLLOWER_LONG_BUFFS.get() ? KitRules.buffTicks(a, rankMult) : a.selfTicks();
 
         switch (a.arch()) {
             case LINE -> {
                 Vec3 to = hand.add(look.scale(range));
-                List<LivingEntity> in = along(caster, hand, to, Math.max(0.6, radius));
+                List<LivingEntity> in = along(caster, hand, to, Math.max(0.6, radius), aim);
                 hurtDir(a, caster, in, dmg, masteryFrac, inst, look);
                 if (!own(level, a, caster, aim, look, point, range, in, 1.0f)) fx(level, shape(a), hand, to, rgbc, 14, 1.0f);
             }
             case CONE -> {
                 List<LivingEntity> in = new ArrayList<>();
-                for (LivingEntity e : foesNear(caster, pos, range)) {
+                for (LivingEntity e : foesNear(caster, pos, range, aim)) {
                     Vec3 d = e.getBoundingBox().getCenter().subtract(eye);
                     double len = d.length();
                     if (len < 0.01 || d.scale(1.0 / len).dot(look) >= 0.5) in.add(e);
@@ -235,19 +253,19 @@ public final class KitEngine {
                 if (!own(level, a, caster, aim, look, point, range, in, 1.0f)) fx(level, shape(a), hand, hand.add(look.scale(range)), rgbc, 12, 1.0f);
             }
             case BURST, PULL -> {
-                List<LivingEntity> in = foesNear(caster, point, radius);
+                List<LivingEntity> in = foesNear(caster, point, radius, aim);
                 hurtAll(a, caster, in, dmg, masteryFrac, inst, null, point, a.arch() == Arch.PULL);
                 if (!own(level, a, caster, aim, look, point, range, in, (float) Math.max(1.5, radius))) fx(level, shape(a), point, point, rgbc, 30, (float) Math.max(1.5, radius));
             }
             case NOVA -> {
-                List<LivingEntity> in = foesNear(caster, pos, radius);
+                List<LivingEntity> in = foesNear(caster, pos, radius, aim);
                 hurtAll(a, caster, in, dmg, masteryFrac, inst, null, pos, false);
                 if (!own(level, a, caster, aim, look, point, range, in, (float) Math.max(1.5, radius))) fx(level, shape(a), pos, pos, rgbc, 24, (float) Math.max(1.5, radius));
             }
             case DASH -> {
                 Vec3 flat = new Vec3(look.x, Math.max(-0.2, Math.min(0.3, look.y)), look.z).normalize();
                 Vec3 from = pos.add(0, 1.0, 0), to = from.add(flat.scale(range));
-                List<LivingEntity> in = along(caster, from, to, Math.max(1.2, radius));
+                List<LivingEntity> in = along(caster, from, to, Math.max(1.2, radius), aim);
                 hurtDir(a, caster, in, dmg, masteryFrac, inst, flat);
                 caster.setDeltaMovement(flat.scale(mastered ? 2.0 : 1.6).add(0, 0.15, 0));
                 caster.hurtMarked = true;
@@ -260,10 +278,10 @@ public final class KitEngine {
                 List<LivingEntity> warded = allies(caster, owner, a.range() > a.radius() ? range : 0);      // a guard that reaches farther than it pushes covers the friends within its range
                 for (LivingEntity w : warded) {
                     ward(w, ab);
-                    selfEffect(w, a.self(), a.selfTicks(), a.selfAmp());
+                    selfEffect(w, a.self(), boost, a.selfAmp());
                 }
                 int n = 0;
-                for (LivingEntity foe : foesNear(caster, pos, Math.max(2.5, radius))) {
+                for (LivingEntity foe : foesNear(caster, pos, Math.max(2.5, radius), aim)) {
                     if (n++ >= KitRules.MAX_HITS) break;
                     shove(foe, foe.position().subtract(pos), Math.max(0.5, a.knock()), 0.15);
                 }
@@ -273,32 +291,32 @@ public final class KitEngine {
                 double share = KitRules.healShare(a, rankMult);
                 for (LivingEntity w : allies(caster, owner, radius)) {
                     w.heal((float) (w.getMaxHealth() * share));
-                    selfEffect(w, a.self(), a.selfTicks(), a.selfAmp());
+                    selfEffect(w, a.self(), boost, a.selfAmp());
                 }
                 if (!own(level, a, caster, aim, look, point, range, allies(caster, owner, radius), (float) Math.max(2.0, radius))) fxFollowing(level, shape(a), caster, rgbc, 30, (float) Math.max(2.0, radius));
             }
             case BUFF -> {
-                for (LivingEntity w : allies(caster, owner, radius)) selfEffect(w, a.self(), a.selfTicks(), a.selfAmp());
+                for (LivingEntity w : allies(caster, owner, radius)) selfEffect(w, a.self(), boost, a.selfAmp());
                 if (!own(level, a, caster, aim, look, point, range, allies(caster, owner, radius), 1.0f)) fxFollowing(level, shape(a), caster, rgbc, 40, 1.0f);
             }
             case CONTROL -> {
                 Vec3 centre = a.range() <= 2.0 ? pos : point;
                 int n = 0;
-                List<LivingEntity> in = foesNear(caster, centre, radius);
+                List<LivingEntity> in = foesNear(caster, centre, radius, aim);
                 for (LivingEntity foe : in) {
                     if (n++ >= KitRules.MAX_HITS) break;
                     foeEffect(foe, a.eff(), a.effTicks(), a.effAmp());
                     if (dmg > 0) deal(a, caster, foe, dmg, masteryFrac, inst);
                     shove(foe, foe.position().subtract(centre), a.knock(), 0.1);
                 }
-                selfEffect(caster, a.self(), a.selfTicks(), a.selfAmp());
+                selfEffect(caster, a.self(), boost, a.selfAmp());
                 if (!own(level, a, caster, aim, look, point, range, in, (float) Math.max(1.5, radius))) fx(level, shape(a), centre, centre, rgbc, 30, (float) Math.max(1.5, radius));
             }
             case VOLLEY -> {
                 List<LivingEntity> in = new ArrayList<>();
                 boolean stock = FollowerFx.of(a.id()) == null;
                 int sent = 0, cap = Math.min(KitRules.hits(a), KitRules.MAX_PACKETS - 1);
-                for (LivingEntity foe : foesNear(caster, pos, range)) {
+                for (LivingEntity foe : foesNear(caster, pos, range, aim)) {
                     if (sent >= cap) break;
                     if (!caster.hasLineOfSight(foe)) continue;
                     deal(a, caster, foe, dmg, masteryFrac, inst);
@@ -313,7 +331,7 @@ public final class KitEngine {
             }
         }
         if (did) {
-            if (a.arch() != Arch.GUARD && a.arch() != Arch.HEAL && a.arch() != Arch.BUFF && a.arch() != Arch.CONTROL) selfEffect(caster, a.self(), a.selfTicks(), a.selfAmp());
+            if (a.arch() != Arch.GUARD && a.arch() != Arch.HEAL && a.arch() != Arch.BUFF && a.arch() != Arch.CONTROL) selfEffect(caster, a.self(), boost, a.selfAmp());
             if (!com.newuniverse.nusmp.gacha.FollowerSounds.play(level, caster.position(), a.id(), 1.6F)) SkillFx.sound(level, caster.position(), sound(a.arch()), 1.0F, 0.9F);
             if (a.id().equals("wtree_the_tree_still_stands")) com.newuniverse.nusmp.gacha.FollowerTree.grow(level, caster, Math.max(200, a.selfTicks()));
         }
@@ -353,7 +371,11 @@ public final class KitEngine {
         if (caster instanceof ServerPlayer p) {
             if (type == null) SkillDamage.hit(p, foe, dmg, masteryFrac, SkillDamage.Kind.MAGIC, inst);
             else SkillDamage.hit(p, foe, dmg, masteryFrac, type, inst);
-        } else foe.hurt(type == null ? caster.damageSources().mobAttack(caster) : TensuraDamageTypes.getEntityDamageSource(caster.level(), type, caster), (float) dmg);
+        } else {
+            foe.invulnerableTime = 0;      // a move lands in full right after another hit (the game would swallow it), and does not swallow the owner's next one
+            foe.hurt(type == null ? caster.damageSources().mobAttack(caster) : TensuraDamageTypes.getEntityDamageSource(caster.level(), type, caster), (float) dmg);
+            foe.invulnerableTime = 0;
+        }
     }
 
     /** Tensura's damage type of an element, or null for plain magic (and for everything while SERVER {@code followerElements} is off). */

@@ -157,3 +157,29 @@ No new recording. The 57 files use only recordings of the tables above. New by c
 ## Added for the 60 attacks of round 2 (`recipes_old2.py`, `ogg_old2/`)
 
 No new recording. The 60 files of Hollow Star, World-Tree Guardian and Eclipse Queen use only recordings of the tables above (CC0, and none of the two public domain raven clips), plus low tones, reverb and stretched pads made by calculation. The growl of the grudge seed, of the stag, of the dark corona and of the throne is the CC0 tiger, slowed down. Nothing comes from a game, no AI generator and no paid service was used, nothing was uploaded, nothing was downloaded.
+
+## Added for the 60 attacks of round 3 (`recipes_old3.py`, `ogg_old3/`)
+
+No new recording. The 60 files of Heavenpiercer, Primordial Dragon and Last Bulwark use only recordings of the tables above (all CC0; none of the two public domain raven clips). New by calculation in `recipes_old3.py`: the cry of the eagle (a falling call built from three overtones), the plucked bowstring and the war horn (both as in the earlier groups), plus low tones, reverb and stretched pads. The dragon's roars and the voice of the stone face are the CC0 tiger, slowed down; the torn shadow in Shadow Breaker is the CC0 wolf howl, slowed down. Nothing comes from a game, no AI generator and no paid service was used, nothing was uploaded, nothing was downloaded.
+
+## Added for the 60 attacks of the six newer SSSR kits and the harpoon throw (`recipes_sssr6.py`, `ogg_sssr6/`)
+
+No new recording. The 62 files of Abyss Harpooner, Stormcaller Regent, Phoenix Vestal, Obsidian Juggernaut, Shadow Ronin and Starforge Artificer use only recordings of the tables above (all CC0; none of the two public domain raven clips). New by calculation in `recipes_sssr6.py`: the song of the whale, the harpooner's whistle, the small bird's chirp, the crow of the gilded weathercock, the warm wordless hum, the kettledrums, the great low drum, the temple bells, the wooden clapper, the bamboo knocks, the ring of the anvil, the singing wire and the wet brush strokes, plus low tones, reverb and stretched pads. The jaws of the anglerfish, the furnace doors, the mask and the star bull use the CC0 tiger, slowed down. Nothing comes from a game, no AI generator and no paid service was used, nothing was uploaded. A search on Wikimedia Commons for free whale, anvil and rooster recordings was tried on 2026-12-28 and refused by its rate limit; nothing was downloaded.
+
+## Added for the 60 attacks of the six UR kits (`recipes_ur6.py`, `ogg_ur6/`)
+
+Nine new clips, cut from eight recordings of the Yellowstone Sound Library of the U.S. National Park Service. The library's own page (https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm, read on 2026-12-28) says: "The files available here were recorded in the park and are in the public domain. They may be downloaded and used without limitation; however, please credit the 'National Park Service' where appropriate." So: **public domain** (not a CC0 dedication), credit **National Park Service**, given here. Only recordings credited to the Park Service alone were taken (none of those shared with the MSU Acoustic Atlas). Downloaded without an account as the site's mp3; the site's robots.txt allows it. `src/` holds only the trimmed, levelled, high- and low-passed mono pieces.
+
+| clip in src/ | title | author | page | piece used (start s, length s) |
+|---|---|---|---|---|
+| birds | Dawn Chorus | NPS/Jennifer Jerrett | https://www.nps.gov/yell/learn/photosmultimedia/sounds-dawnchorus.htm | 32.3, 4.5 |
+| vireo | Warbling Vireos | NPS/Jennifer Jerrett | https://www.nps.gov/yell/learn/photosmultimedia/sounds-warblingvireo.htm | 1.7, 1.9 |
+| maw | The Dragon's Mouth (a steam vent in a cave) | NPS/David Restivo | https://www.nps.gov/yell/learn/photosmultimedia/sounds-dragonsmouth.htm | 44.3, 5 |
+| mud | Fountain Paint Pot (a mud pot) | NPS/Jennifer Jerrett | https://www.nps.gov/yell/learn/photosmultimedia/sounds-fountainpaintpots.htm | 44.5, 4.5 |
+| snipe | Wilson's Snipe (its wings and tail) | NPS/Jennifer Jerrett | https://www.nps.gov/yell/learn/photosmultimedia/sounds-wilsonssnip.htm | 11.2, 1.7 |
+| geyser | Old Faithful (mono recording of 11/16/2014) | NPS/Jennifer Jerrett | https://www.nps.gov/yell/learn/photosmultimedia/sounds-oldfaithful.htm | 68.5, 5 |
+| bison_a | Bison (rut) | NPS/Jennifer Jerrett | https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm | 82.9, 1.7 |
+| bison_b | Bison (rut) | NPS/Jennifer Jerrett | https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm | 33, 1.6 |
+| gale | Soundscape - Lower Geyser Basin (Strong Wind) | NPS/Peter Comley | https://www.nps.gov/yell/learn/photosmultimedia/sounds-soundscapes.htm | 116, 6 |
+
+The 60 files of Dragonbane Templar, Tempest Archon, Verdant Oracle, Nightfall Huntress, Titan of Ash and Celestial Lancer otherwise use only recordings of the tables above (CC0; none of the two raven clips). New by calculation in `recipes_ur6.py`: the cry of the dragon, the deep cloud voice, the ram, the word of the buried head, the notes of the masks, the warm choir, the owl, the lyre, the silver bells, the bronze, the marble knocks, the glass chimes, the music box, the barrel organ, the small trumpets, the trickling sand and the crackling stars, plus low tones, reverb and stretched pads. The big cat is the CC0 tiger, slowed down; the old dog on the wall is a scrap of the CC0 wolf howl, played faster. All little melodies were made up for these files; no known tune was used. Nothing comes from a game, no AI generator and no paid service was used, nothing was uploaded. Wikimedia Commons was asked for an owl, fireworks and bats and refused after a few searches (rate limit); nothing was taken from there.

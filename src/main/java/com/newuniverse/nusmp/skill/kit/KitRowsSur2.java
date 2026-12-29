@@ -80,7 +80,7 @@ final class KitRowsSur2 {
                 "Roots run deep. So does the oath. One toggle wakes two passives: Oath of Roots and Everstanding. Three actives wait on the wheel: The Tree Still Stands, Taproot Eruption and Crownfall.",
                 List.of(p("wtree_oath_of_roots", "Oath of Roots", "While the oath holds, little can hurt them: Resistance II.", RESISTANCE, 1, 0),
                         p("wtree_everstanding", "Everstanding", "What is cut today has grown back tomorrow: Regeneration III.", REGENERATE, 2, 0)),
-                List.of(a("wtree_the_tree_still_stands", "The Tree Still Stands", "The World-Tree grows over allies within twelve blocks: Resistance IV for fifteen seconds.", BUFF, 1100, 6000)
+                List.of(a("wtree_the_tree_still_stands", "The Tree Still Stands", "The World-Tree grows over allies within twelve blocks: Resistance IV for a good while.", BUFF, 1100, 6000)
                                 .reach(0, 12).own(RESIST, 300, 3).shape("TREE_FX3"),
                         a("wtree_taproot_eruption", "Taproot Eruption", "Giant roots drive up from below and throw the foes around into the air.", NOVA, 850, 4300)
                                 .reach(0, 10).hurt(3.0, 8).foe(LEVITATE, 20, 1).shape("TREE_ROOTS"),
@@ -432,7 +432,7 @@ final class KitRowsSur2 {
                         + "Three actives wait on the wheel: The Dawn Waits for You, Nightfall Undone and Arms of the Morning.",
                 List.of(p("firstdawn_unfading_halo", "Unfading Halo", "While the crown shines, blows spend themselves on its light: absorption hearts that grow back.", PLATING, 2, 0),
                         p("firstdawn_wings_of_the_whole_sky", "Wings of the Whole Sky", "One beat of the wings carries them far: Speed II.", SWIFTNESS, 1, 0)),
-                List.of(a("firstdawn_the_dawn_waits_for_you", "The Dawn Waits for You", "They and the allies near them get Resistance IV for seven seconds.", BUFF, 1000, 5400)
+                List.of(a("firstdawn_the_dawn_waits_for_you", "The Dawn Waits for You", "They and the allies near them get Resistance IV for a good while.", BUFF, 1000, 5400)
                                 .reach(0, 12).own(RESIST, 140, 3).shape("DIVINE_HALO"),
                         a("firstdawn_nightfall_undone", "Nightfall Undone", "The night round them cracks: light strikes the foes near them and leaves them glowing.", NOVA, 800, 4000)
                                 .reach(0, 12).hurt(2.2, 8).foe(GLOW, 160, 0).shape("DREAM_SHATTER"),

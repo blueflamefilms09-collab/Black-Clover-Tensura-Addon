@@ -206,58 +206,67 @@ final class GraniteMoves {
     }
 
     // ------------------------------------------------------------------ Quarry Blow
-    private static final float[] SPLIT = {-1.32f, 0, 0.10f, -0.02f, 1.36f, 0, 1.44f, 1.15f, 1.12f, 2.12f, 0.30f, 2.62f, -0.72f, 2.44f, -1.42f, 1.62f};
-    private static final Props.Model[] WEDGE = {GraniteModels.WEDGE0, GraniteModels.WEDGE1, GraniteModels.WEDGE2, GraniteModels.WEDGE3, GraniteModels.WEDGE4, GraniteModels.WEDGE5, GraniteModels.WEDGE6, GraniteModels.WEDGE7};
-    /** Which place in the fan each wedge flies to (-1 far right .. 1 far left): the left ones go left, the lower ones between them. */
-    private static final float[] FAN = {-0.45f, 0.18f, 0.72f, 1.0f, 0.45f, -0.12f, -0.72f, -1.0f}, FAR = {4.6f, 5.4f, 4.7f, 5.9f, 6.9f, 7.2f, 6.7f, 5.7f};
-    private static final float QX = -0.55f, QZ = 2.35f, CY = 1.35f;
+    private static final Props.Model[] PIECE = {GraniteModels2.PIECE0, GraniteModels2.PIECE1, GraniteModels2.PIECE2, GraniteModels2.PIECE3, GraniteModels2.PIECE4};
+    private static final float QX = -0.55f, QZ = 2.86f, HITX = -0.14f, CY = 1.28f;
+    /** The lines the block breaks along (angle, how far to its edge): the same as RAYS in granite_fix2.py. */
+    private static final float[] RAY = {1.745f, 1.20f, 0.471f, 1.70f, -0.663f, 1.75f, -2.059f, 1.44f, 3.002f, 1.20f};
+    /** Where the five pieces come to lie (x, z), and what springs out of the ground between them: x, z, size. */
+    private static final float[] LIES = {1.8f, 6.2f, 2.3f, 3.9f, 0.1f, 4.4f, -2.4f, 3.8f, -2.0f, 6.6f}, BURST = {-3.9f, 5.6f, 0.92f, 3.9f, 5.7f, 1.0f, -0.1f, 8.2f, 1.28f};
 
-    /** A stamp, and a slab stands up out of the ground; two taps, and gold runs along the lines where the stone wants to break. The blow: it opens like a flower, and eight long wedges fly out point first and bury themselves in a fan. */
+    /** A stamp, and a raw quarry block as big as a cart stands up out of the ground; two taps, and gold runs along the lines where the stone wants to break. The blow: it bursts into five thick pieces that tumble away, thud down and bounce once, and under the blow the ground itself breaks open, boulder after boulder, further out and bigger. */
     private static void quarry(MagicMesh m, float t) {
         if (t >= 36) return;
         float up = t < 2 ? 0 : 1 - (float) Math.pow(1 - clamp((t - 2) / 3), 2.6), oy = -2.75f * (1 - up), gone = smooth((t - 29) / 6);
         if (t > 1.8f && t < 12) {
             float jolt = 0.02f * (span(t, 5.7f, 5.8f, 5.9f, 6.6f) + span(t, 7.7f, 7.8f, 7.9f, 8.6f)) * sin(t * 9);
-            for (int i = 0; i < 8; i++) { turn(0, 0, 0); put(m, WEDGE[i], QX, oy, QZ + jolt, 1, 0, 0); }
+            turn(0, 0, 0); for (Props.Model d : PIECE) put(m, d, QX, oy, QZ + jolt, 1, 0, 0);
             // the lines: the first tap finds the way, the second one opens it
             float a = smooth((t - 6) / 1.7f) * 0.55f, b = smooth((t - 8) / 1.9f), draw = Math.max(a, b), blaze = smooth((t - 9.5f) / 2.4f);
-            if (draw > 0) for (int s = -1; s <= 1; s += 2) for (int i = 0; i < 8; i++) for (int o = 0; o < 2; o++) {
-                for (int q = 0; q <= 4; q++) { float f = q / 4f * draw * 0.96f, w = 0.05f * sin(q * 2.1f + i) * (q % 4 == 0 ? 0 : 1); m.point(QX + SPLIT[i * 2] * f + w, oy + CY + (SPLIT[i * 2 + 1] - CY) * f + w, QZ + s * 0.45f, o == 0 ? 0.11f + 0.12f * blaze : 0.030f + 0.020f * blaze, alpha(o == 0 ? AMBER : GOLD, (o == 0 ? 0.55f : 1) * clamp((draw * 4 - q) + 1))); }
-                m.blade(o == 0 ? SOFT : RIBBON, true, o == 0 ? 0 : 1, 0.5f, sin(i * 0.8f), cos(i * 0.8f), 0);
+            if (draw > 0) for (int s = -1; s <= 1; s += 2) for (int i = 0; i < 5; i++) for (int o = 0; o < 2; o++) {
+                float c = cos(RAY[i * 2]), d = sin(RAY[i * 2]), l = RAY[i * 2 + 1] * draw, off = -0.14f * s * (i % 2 == 0 ? 1 : -1);
+                for (int q = 0; q <= 4; q++) { float f = q / 4f, w = off + 0.035f * sin(q * 2.1f + i) * (q % 4 == 0 ? 0 : 1); m.point(QX + HITX + c * l * f - d * w, oy + CY + d * l * f + c * w, QZ + s * 0.90f, o == 0 ? 0.13f + 0.14f * blaze : 0.040f + 0.030f * blaze, alpha(o == 0 ? AMBER : GOLD, (o == 0 ? 0.55f : 1) * clamp(draw * 4 - q + 1))); }
+                m.blade(o == 0 ? SOFT : RIBBON, o == 0, o == 0 ? 0 : 1, 0.5f, -d, c, 0);
             }
-            if (t > 6) m.light(QX, CY + oy, QZ - 0.4f, 0.45f + 0.8f * blaze, GOLD, 0.7f * draw);
+            if (t > 6) m.light(QX + HITX, CY + oy, QZ - 1, 0.45f + 0.8f * blaze, GOLD, 0.7f * draw);
         }
         // it comes up: turf is pushed aside
-        debris(m, t, 5, QX, 0.2f, QZ, 1.0f, 1.3f, 1.1f, 0.8f, 7, (t - 2) / 8, true);
-        roll(m, t, 6, QX, QZ, 0.9f, 1.9f, 0.6f, 12, (t - 2) / 8, 0.9f);
-        for (int k = 0; k < 2; k++) sparks(m, 6, k * 5, -0.74f, CY, 2.0f, 0.8f, 0.4f, (t - (k == 0 ? 6 : 8)) / 4, GOLD);
+        collar(m, QX, QZ, 1.75f, clamp((t - 2) / 2), clamp((t - 27) / 6));
+        debris(m, t, 5, QX, 0.2f, QZ, 1.2f, 1.3f, 1.1f, 0.9f, 7, (t - 2) / 8, true);
+        roll(m, t, 6, QX, QZ, 1.2f, 2.1f, 0.6f, 12, (t - 2) / 8, 0.9f);
+        for (int k = 0; k < 2; k++) sparks(m, 6, k * 5, -0.74f, CY, 1.95f, 0.8f, 0.4f, (t - (k == 0 ? 6 : 8)) / 4, GOLD);
         if (t < 12) return;
-        for (int i = 0; i < 8; i++) {
-            float mx = (SPLIT[i * 2] + SPLIT[(i * 2 + 2) % 16]) / 2, my = (SPLIT[i * 2 + 1] + SPLIT[(i * 2 + 3) % 16]) / 2, dx = -mx, dy = CY - my, l = (float) Math.sqrt(dx * dx + dy * dy), gx = mx * 0.6f, gy = CY + (my - CY) * 0.6f;
-            dx /= l; dy /= l;
-            float land = 3.0f + 0.32f * FAR[i], e = clamp((t - 12) / land), run = 1 - (1 - e) * (1 - e) * 0.7f - 0.3f * (1 - e), side = FAN[i] * 0.66f, k = smooth(e * 2.4f), dip = mix(-0.25f, 0.75f + 0.25f * rnd(i, 91), e * e);
-            // the point goes first; its flat side stands on edge a little, every one its own way
-            float tx = sin(side) * cos(dip), ty = -sin(dip), tz = cos(side) * cos(dip), roll = (rnd(i, 92) - 0.5f) * 2.4f, hx = cos(side), hz = -sin(side), vx = ty * hz, vy = tz * hx - tx * hz, vz = -ty * hx, ex = hx * cos(roll) + vx * sin(roll), ey = vy * sin(roll), ez = hz * cos(roll) + vz * sin(roll);
-            float Fx = mix(dx, tx, k), Fy = mix(dy, ty, k), Fz = mix(0.05f, tz, k), n = 1 / (float) Math.sqrt(Fx * Fx + Fy * Fy + Fz * Fz); Fx *= n; Fy *= n; Fz *= n;
-            float Ex = mix(-dy, ex, k), Ey = mix(dx, ey, k), Ez = mix(0.02f, ez, k), p = Ex * Fx + Ey * Fy + Ez * Fz; Ex -= p * Fx; Ey -= p * Fy; Ez -= p * Fz; n = 1 / Math.max(0.05f, (float) Math.sqrt(Ex * Ex + Ey * Ey + Ez * Ez)); Ex *= n; Ey *= n; Ez *= n;
-            float L = mix(1, 1.42f, k), W = mix(1, 0.88f, k); Fx *= L; Fy *= L; Fz *= L; Ex *= W; Ey *= W; Ez *= W;                    // longer and narrower than in the slab, and thicker with it: side x up is its depth
-            sx = Fx * dx - Ex * dy; sy = Fy * dx - Ey * dy; sz = Fz * dx - Ez * dy; ux = Fx * dy + Ex * dx; uy = Fy * dy + Ey * dx; uz = Fz * dy + Ez * dx; fx = sy * uz - sz * uy; fy = sz * ux - sx * uz; fz = sx * uy - sy * ux;
-            float size = 1, X = mix(QX + gx, sin(side) * FAR[i], run), Z = mix(QZ, cos(side) * FAR[i], run), Y = mix(gy, 0.42f, e) + (1.0f + 0.5f * rnd(i, 93)) * 4 * e * (1 - e) * 0.55f - 1.5f * gone, shiver = e >= 1 ? 0.10f * sin((t - 12 - land) * 3.5f) * clamp(1 - (t - 12 - land) / 3) : 0;
-            ux += shiver * sx; uy += shiver * sy; uz += shiver * sz;
-            Props.thing(m, KIT_GRANITE, WEDGE[i], X - (sx * gx + ux * gy) * size, Y - (sy * gx + uy * gy) * size, Z - (sz * gx + uz * gy) * size, ux, uy, uz, sx, sy, sz, size, -99, 99, 0.8f, 0.22f * (1 - clamp((t - 12) / 3)), GOLD, 0);
-            // a comb of dust and gold behind it while it flies
-            float air = clamp((t - 12) * 2) * (1 - clamp((t - 12 - land) / 5));
-            if (air > 0) for (int o = 0; o < 2; o++) {
-                for (int q = 0; q <= 6; q++) { float f = q / 6f, r = Math.max(0, run * (1 - f * 0.85f)), g = clamp(e * (1 - f * 0.85f)); m.point(mix(QX + gx, sin(side) * FAR[i], r), mix(gy, 0.42f, g) + (1.0f + 0.5f * rnd(i, 93)) * 2.2f * g * (1 - g), mix(QZ, cos(side) * FAR[i], r), o == 0 ? 0.30f * (1 - 0.6f * f) * (1 + (t - 12) * 0.06f) : 0.09f * (1 - f), alpha(o == 0 ? DUST : GOLD, air * (1 - f) * (o == 0 ? 0.6f : 0.9f * (1 - e * 0.6f)))); }
-                m.ribbon(o == 0 ? SMOKE : RIBBON, o == 1, 1.2f, i * 0.3f);
-            }
-            float b = (t - 12 - land) / 9; roll(m, t, 20 + i, X, Z, 0.1f, 0.9f, 0.6f, 5, b, 0.95f); if (i % 2 == 0) debris(m, t, 30 + i, X, 0, Z, 0.1f, 0.8f, 0.9f, 0.7f, 2, b, true);
-            if (gone > 0) puff(m, i, t, X, 0.25f, Z, 0.35f + 0.4f * gone, DUST, 0.7f * gone * (1 - gone) * 4 * 0.8f);
+        for (int i = 0; i < 5; i++) {                                              // the five pieces: one heavy throw, one short bounce, and they lie
+            float[] mid = PIECE[i].mid; float x1 = LIES[i * 2], z1 = LIES[i * 2 + 1], x0 = QX + mid[0], z0 = QZ + mid[2], air = 2.9f + 0.32f * (z1 - 3.7f), e = clamp((t - 12) / air), hop = clamp((t - 12 - air) / 2.3f), run = 0.86f * e + 0.14f * ease(hop);
+            float X = mix(x0, x1, run), Z = mix(z0, z1, run), Y = mix(mid[1], 0.62f, e) + (0.75f + 0.35f * rnd(i, 93)) * 4 * e * (1 - e) + 0.42f * 4 * hop * (1 - hop) - 0.10f * hop - 1.9f * gone, size = 1 + 0.22f * e, spun = 0.80f * e + 0.20f * smooth(hop);
+            turn((x1 - x0) * 0.16f * spun, -(1.5f + 1.3f * (i % 3)) * spun, (i % 2 == 0 ? 1 : -1) * 0.9f * spun);
+            put(m, PIECE[i], X, Y, Z, -mid[0], -mid[1], -mid[2], size, 0.20f * (1 - clamp((t - 12) / 2)), GOLD);
+            trail(m, x0, mid[1], z0, X, Y, Z, 0.62f, clamp((t - 12) * 2) * (1 - clamp((t - 12 - air) / 4)), i);
+            float b = (t - 12 - air) / 9; roll(m, t, 20 + i, X, Z, 0.5f, 1.5f, 0.6f, 6, b, 0.95f); if (i % 2 == 0) debris(m, t, 30 + i, X, 0, Z, 0.5f, 0.9f, 0.8f, 0.8f, 3, b, true);
+            if (gone > 0) puff(m, i, t, X, 0.25f, Z, 0.5f + 0.4f * gone, DUST, 0.7f * gone * (1 - gone) * 4 * 0.8f);
         }
-        // the blow itself: gold, chips and a bank of dust that rolls out under the wedges
+        for (int i = 0; i < 3; i++) {                                              // the blow runs on under the turf: boulders break out of it, tip forward and drop back into their holes
+            float x = BURST[i * 3], z = BURST[i * 3 + 1], s = BURST[i * 3 + 2], at = 11.9f + 0.30f * (z - 4), g = (t - at) / 3.4f; if (g <= 0) continue;
+            float g1 = clamp(g), rise = 1 - (1 - g1) * (1 - g1), shake = g > 1 ? 0.05f * sin((t - at) * 4) * clamp(1 - (g - 1) * 1.6f) : 0;
+            collar(m, x, z, 1.2f * s, clamp(g * 1.6f), clamp((t - 28.5f) / 6));
+            turn(x * 0.13f + (i % 2 == 0 ? 0.35f : -0.30f), mix(0.50f, -0.24f, smooth(g)) + shake, 0.16f * (i % 2 == 0 ? 1 : -1) * g1);
+            put(m, i % 2 == 0 ? GraniteModels2.BOULDER0 : GraniteModels2.BOULDER1, x, s * (mix(-2.2f, -0.22f, rise) + 1.0f * sin(PI * g1) * g1) - 2.2f * s * gone, z, s, 0, 0);
+            debris(m, t, 60 + i, x, 0.3f, z, 0.7f * s, 1.2f, 1.7f, 1.1f, 4, g * 3.4f / 9, true); roll(m, t, 70 + i, x, z, 0.8f, 1.9f * s, 0.8f, 6, (g - 0.9f) * 3.4f / 9, 0.9f);
+        }
+        // the blow itself: gold, chips and a bank of dust that rolls out under the stones
         float e = (t - 12) / 6;
-        m.light(QX, CY, QZ - 0.3f, 1.7f * (1 - e), GOLD, clamp(1 - e)); sparks(m, 12, 3, QX, CY, QZ, 2.2f, 0.9f, e, GOLD); debris(m, t, 11, QX, CY, QZ, 0.3f, 2.4f, 0.8f, 0.8f, 7, (t - 12) / 9, false);
-        for (int i = 0, n = m.some(34, 14); i < n; i++) { float a = (rnd(i, 95) - 0.5f) * 1.5f, q = rnd(i, 96), g = clamp((t - 12 - 1.5f * q) / 15), r = 2.0f + (1.4f + 3.8f * q) * ease(g); puff(m, i, t, QX * (1 - g) + sin(a) * r, 0.25f + 0.75f * g * rnd(i, 97), cos(a) * r, 0.35f + 0.85f * g, blend(DUST, EARTH, 0.35f * rnd(i, 98)), 0.75f * clamp(g * 8) * (1 - g)); }
+        m.light(QX, CY, QZ - 0.3f, 1.7f * (1 - e), GOLD, clamp(1 - e)); sparks(m, 10, 3, QX, CY, QZ, 2.2f, 0.9f, e, GOLD); debris(m, t, 11, QX, CY, QZ, 0.3f, 2.4f, 0.8f, 0.9f, 8, (t - 12) / 9, false);
+        for (int i = 0, n = m.some(18, 8); i < n; i++) { float a = (rnd(i, 95) - 0.5f) * 1.5f, q = rnd(i, 96), g = clamp((t - 12 - 1.5f * q) / 15), r = 2.4f + (1.4f + 3.8f * q) * ease(g); puff(m, i, t, QX * (1 - g) + sin(a) * r, 0.20f + 0.35f * g * rnd(i, 97), cos(a) * r, 0.30f + 0.65f * g, blend(DUST, EARTH, 0.35f * rnd(i, 98)), 0.60f * clamp(g * 8) * (1 - g)); }
+    }
+    /** The torn earth round a thing that broke through the turf: {@code open} 0..1 it is pushed up, {@code shut} 0..1 it sinks back. */
+    private static void collar(MagicMesh m, float x, float z, float r, float open, float shut) {
+        if (open <= 0 || shut >= 1) return;
+        turn(x + z, 0, 0); put(m, GraniteModels2.COLLAR, x, -0.55f * r * (1 - ease(open)) - 0.5f * r * smooth(shut), z, r * mix(0.7f, 1, ease(open)), 0, 0);
+    }
+    /** Dust that is dragged along behind a thrown stone. */
+    private static void trail(MagicMesh m, float x0, float y0, float z0, float x, float y, float z, float half, float on, int k) {
+        if (on <= 0.02f) return;
+        for (int q = 0; q <= 5; q++) { float f = q / 5f; m.point(mix(x, x0, f), mix(y, y0 * 0.6f, f) + 0.5f * f * (1 - f), mix(z, z0, f), half * (1 - 0.5f * f), alpha(DUST, 0.7f * on * (1 - f) * clamp(f * 5))); }
+        m.ribbon(SMOKE, false, 1.2f, k * 0.3f);
     }
 
     // ------------------------------------------------------------------ Runaway Millstone
@@ -351,50 +360,48 @@ final class GraniteMoves {
     }
 
     // ------------------------------------------------------------------ Purple Vein
-    private static final int BRANCH = 7;
+    private static final int BRANCH = 8;
     private static final float[] SPOT = new float[2];
-    /** A place on a vein: {@code r} blocks from the hammer along branch i; {@code fork} -1/1 = its side arm. Branch 0 is the one that lights up first. */
-    private static void vein(int i, float r, float fork) {
-        float a = i == 0 ? 1.42f : 1.42f + TAU * i / BRANCH + 0.62f * (rnd(i, 161) - 0.5f), bend = 0.30f * sin(r * 1.1f + i * 2.3f) * clamp(r / 1.5f), side = fork == 0 ? 0 : fork * 0.62f * Math.max(0, r - 2.1f) / Math.max(1, r); a += bend * 0.55f + side;
-        SPOT[0] = -0.45f * clamp(1 - r / 3) + cos(a) * r; SPOT[1] = 1.25f * clamp(1 - r / 3) + sin(a) * r;
+    /** How far out a group stands and how big it is, from the hammer outwards: knee-high near them, as tall as they are only at the end. */
+    private static final float[] REACH = {1.7f, 2.65f, 3.6f, 4.75f}, TALL = {0.36f, 0.62f, 0.80f, 1.0f};
+    /** A place on a vein: {@code r} blocks from the hammer along branch i. Branch 0 is the one that lights up first. The branches end between the eight winds, so that from the front, the side, behind and slantwise you look between two of them at whoever kneels in the middle. */
+    private static void vein(int i, float r) {
+        float a = 1.9635f - TAU * i / BRANCH, k = clamp(1 - r / 3); a += 0.20f * sin(r * 1.7f + i * 2.3f) * clamp(r / 1.5f) * clamp((4.6f - r) / 1.5f);
+        SPOT[0] = -0.45f * k + cos(a) * r; SPOT[1] = 1.25f * k + sin(a) * r;
     }
 
-    /** The ear to the ground, one light tap: a single vein lights up and is listened to. Then it runs, branching, out in every direction, and wherever it passes amethyst breaks out of the ground, highest at the ends. It rings, goes dark, and crumbles. */
+    /** The ear to the ground, one light tap: a single vein lights up and is listened to. Then it runs out in every direction, and wherever it passes amethyst breaks out of the ground, small beside them, taller and taller the further it gets. It rings, goes dark, and crumbles. */
     private static void vein(MagicMesh m, float t) {
         if (t >= 44) return;
         float dark = smooth((t - 26) / 7), pulse = 0.75f + 0.25f * sin(t * 1.9f) * clamp((t - 17) / 2) * (1 - dark);
         for (int k = 0; k < 2; k++) { float e = (t - (k == 0 ? 6 : 13)) / 6; if (e > 0 && e < 1) { m.light(-0.77f, 0.1f, 1.44f, (0.7f + 0.6f * k) * (1 - e), VIOLET, 1 - e); sparks(m, 5 + 4 * k, k, -0.77f, 0.08f, 1.44f, 0.9f, 0.5f, e, LILAC); } }
         float hear = span(t, 6, 7.5f, 9.8f, 12.5f);                                      // it glows under the turf while they listen; grit dances on it
         if (hear > 0) {
-            vein(0, 1.2f, 0); m.sign(SOFT, true, SPOT[0], 0.05f, SPOT[1], 0, -1, 0, 1.5f + 0.25f * sin(t * 2), 0, alpha(VIOLET, 0.55f * hear));
-            for (int i = 0; i < 6; i++) { float e = frac(t * 0.24f + i * 0.31f); vein(0, 0.4f + 0.42f * i, 0); turn(i, e * 5, i); put(m, GraniteModels.CHIP, SPOT[0] + 0.22f * (rnd(i, 167) - 0.5f), 0.05f + 1.5f * e * (1 - e), SPOT[1], 0.34f * hear, 0.35f, LILAC); }
-            float e = frac((t - 6) / 2.2f); vein(0, 2.5f * e, 0); m.light(SPOT[0], 0.10f, SPOT[1], 0.55f, VIOLET, hear * (1 - e * 0.5f));
+            vein(0, 1.2f); m.sign(SOFT, true, SPOT[0], 0.05f, SPOT[1], 0, -1, 0, 1.5f + 0.25f * sin(t * 2), 0, alpha(VIOLET, 0.55f * hear));
+            for (int i = 0; i < 6; i++) { float e = frac(t * 0.24f + i * 0.31f); vein(0, 0.4f + 0.42f * i); turn(i, e * 5, i); put(m, GraniteModels.CHIP, SPOT[0] + 0.22f * (rnd(i, 167) - 0.5f), 0.05f + 1.5f * e * (1 - e), SPOT[1], 0.34f * hear, 0.35f, LILAC); }
+            float e = frac((t - 6) / 2.2f); vein(0, 2.5f * e); m.light(SPOT[0], 0.10f, SPOT[1], 0.55f, VIOLET, hear * (1 - e * 0.5f));
         }
         for (int i = 0; i < BRANCH; i++) {
-            float listen = i == 0 ? 2.6f * ease((t - 6) / 4.2f) : 0, len = Math.max(listen, 5.0f * smooth((t - 9.2f - 0.35f * (i % 3)) / 4.6f)), on = 1 - smooth((t - 33) / 7);
-            if (len > 0.05f && on > 0) for (int part = 0; part < 2; part++) {
-                float from = part == 0 ? 0 : 2.1f, to = part == 0 ? len : Math.min(len, 4.1f), fork = part == 0 ? 0 : i % 2 == 0 ? 1 : -1; if (to <= from + 0.05f) continue;
-                for (int o = part; o < 3; o++) {
-                    int n = m.some(part == 0 ? 5 : 4, 3); float dirX = 0, dirZ = 0; vein(i, from, fork); float x0 = SPOT[0], z0 = SPOT[1]; vein(i, to, fork); dirX = SPOT[0] - x0; dirZ = SPOT[1] - z0;
-                    for (int q = 0; q <= n; q++) { float f = q / (float) n, r = mix(from, to, f), beat = 0.55f + 0.45f * sin(r * 2.4f - t * 1.1f); vein(i, r, fork); float w = 1.35f * (i == 0 ? 1.9f - 0.9f * smooth((t - 11) / 4) : 1) * (1 - 0.55f * f) * (part == 0 ? 1 : 0.7f) * clamp(to - r + 0.15f) + 0.03f; m.point(SPOT[0], 0.03f + 0.012f * o, SPOT[1], (o == 0 ? 0.25f : o == 1 ? 0.34f : 0.075f) * w, alpha(o == 0 ? SHADE : o == 1 ? VIOLET : blend(LILAC, CREAM, 0.4f * beat), on * (o == 0 ? 0.9f : (1 - dark) * (o == 1 ? 0.7f : 0.65f + 0.35f * beat)))); }
-                    m.blade(SOFT, o > 0, 0, 0.5f, -dirZ, 0, dirX);
+            float listen = i == 0 ? 2.6f * ease((t - 6) / 4.2f) : 0, late = 0.25f * (i * 3 % 4), len = Math.max(listen, 5.0f * smooth((t - 9.0f - late) / 4.2f)), on = 1 - smooth((t - 33) / 7);
+            if (len > 0.05f && on > 0) {
+                vein(i, len); float dirX = SPOT[0] + 0.45f, dirZ = SPOT[1] - 1.25f; int n = m.some(6, 3);
+                for (int o = 0; o < 3; o++) {
+                    for (int q = 0; q <= n; q++) { float f = q / (float) n, r = len * f, beat = 0.55f + 0.45f * sin(r * 2.4f - t * 1.1f); vein(i, r); float w = 1.35f * (i == 0 ? 1.9f - 0.9f * smooth((t - 11) / 4) : 1) * (1 - 0.45f * f) * clamp(len - r + 0.15f) + 0.03f; m.point(SPOT[0], 0.03f + 0.012f * o, SPOT[1], (o == 0 ? 0.28f : o == 1 ? 0.20f : 0.075f) * w, alpha(o == 0 ? PLUM : o == 1 ? VIOLET : blend(LILAC, CREAM, 0.4f * beat), on * (o == 0 ? 0.95f : (1 - dark) * (o == 1 ? 0.9f : 0.65f + 0.35f * beat)))); }
+                    m.blade(SOFT, o == 2, 0, 0.5f, -dirZ, 0, dirX);
                 }
-                if (len < 4.95f && part == 0 && t < 16) { vein(i, len, 0); m.light(SPOT[0], 0.12f, SPOT[1], 0.42f, LILAC, 0.9f); }
+                if (len < 4.95f && t < 16) { vein(i, len); m.light(SPOT[0], 0.12f, SPOT[1], 0.42f, LILAC, 0.9f); }
             }
-            for (int k = 0; k < 4; k++) {                                          // two fans on the way, a tall group at the end, a small one on the side arm
-                if (k == 0 && i % 2 == 1 || k == 3 && i % 3 != 1) continue;
-                float r = k == 0 ? 1.75f : k == 1 ? 2.9f + 0.7f * rnd(i, 165) : k == 2 ? 4.3f + 0.7f * rnd(i, 166) : 3.9f, fork = k == 3 ? i % 2 == 0 ? 1 : -1 : 0, born = clamp((t - 9.6f - 0.35f * (i % 3) - r * 0.50f) / 2.2f), size = k == 0 ? 0.62f : k == 1 ? 0.95f : k == 2 ? 1.05f + 0.50f * rnd(i, 162) : 0.72f;
-                if (born <= 0) continue;
-                float grow = born < 1 ? 1.14f * smooth(born * 1.1f) : 1 + 0.14f * clamp(1 - (t - 9.6f - 0.35f * (i % 3) - r * 0.50f - 2.2f) / 1.2f), die = 33.5f + 5 * rnd(i * 4 + k, 163), e = clamp((t - die) / 3.6f), ring = 0.035f * sin(t * 5 + i) * span(t, 16, 17, 21, 27);
-                if (e >= 1) continue;
-                vein(i, r, fork); float x = SPOT[0], z = SPOT[1], yaw = (float) Math.atan2(x, z) + (rnd(i * 4 + k, 164) - 0.5f) * 0.9f, flash = clamp(1 - (born * 2.2f) / 3.2f);
-                turn(yaw, -0.10f - ring - 0.5f * e, ring);
-                Props.thing(m, KIT_GRANITE, k == 2 ? GraniteModels.SPIRE : GraniteModels.FAN, x, -0.10f - (1 - smooth(born * 1.4f)) * 0.8f * size - 0.5f * e * size, z, ux, uy, uz, sx, sy, sz, size * grow, -99, 99, 0.55f * (1 - dark) + 0.05f, Math.max(0.45f * flash, 0.62f * dark), dark > 0.02f ? 0xFF2A1B40 : LILAC, 0.98f * e);
-                float glow = (1 - dark) * clamp(born * 3) * pulse; m.sprite(SOFT, true, x, 0.35f * size, z, 0.95f * size, 0, alpha(VIOLET, 0.48f * glow));
-                if (k == 2) { float ping = span(t, 16.5f + 0.7f * (i * 3 % 7), 17.5f + 0.7f * (i * 3 % 7), 18 + 0.7f * (i * 3 % 7), 21 + 0.7f * (i * 3 % 7)); m.sprite(SPARK, true, x + fx * 0.6f * size, 1.65f * size, z + fz * 0.6f * size, 0.55f * ping, t * 0.05f, alpha(CREAM, ping)); }
-                float b = (t - 9.6f - 0.35f * (i % 3) - r * 0.50f) / 7; if (b > 0 && b < 1) for (int q = 0; q < 1; q++) puff(m, k * 2 + 1, t, x + (q - 0.5f) * 0.6f * (0.5f + b), 0.15f + 0.5f * b, z, (0.25f + 0.5f * b) * size, blend(DUST, LILAC, 0.45f), 0.65f * (1 - b));
-                if (k == 2 && i % 2 == 0) debris(m, t, 170 + i * 4 + k, x, 0.2f, z, 0.1f, 0.6f, 0.6f, 0.5f, 1, b * 0.9f, true);
-                if (e > 0) for (int q = 0; q < 2; q++) puff(m, i * 5 + k * 3 + q, t, x + (q - 0.5f) * (0.35f + 0.5f * rnd(i + k * 7, 168)), 0.2f + (0.5f + 0.6f * rnd(i * 3 + q, 169)) * e * size, z + (rnd(i + q * 5 + k, 171) - 0.5f) * 0.6f, (0.25f + 0.45f * e) * size, blend(DUST, VIOLET, 0.40f), 2.4f * e * (1 - e));
+            for (int k = 0; k < 4; k++) {
+                float r = REACH[k] + (k == 3 ? 0.3f * rnd(i, 166) : 0.25f * (rnd(i, 165 + k) - 0.5f)), size = TALL[k] * (k == 3 ? i % 2 == 0 ? 1.10f : 0.86f : 1), at = 9.2f + late + r * 0.52f, born = clamp((t - at) / 2.0f); if (born <= 0) continue;
+                float grow = born < 1 ? 1.14f * smooth(born * 1.1f) : 1 + 0.14f * clamp(1 - (t - at - 2) / 1.2f), die = 33.5f + 5 * rnd(i * 4 + k, 163), e = clamp((t - die) / 3.6f), ring = 0.035f * sin(t * 5 + i) * span(t, 16, 17, 21, 27); if (e >= 1) continue;
+                vein(i, r); float x = SPOT[0], z = SPOT[1], flash = clamp(1 - born * 2.2f / 3.2f);
+                turn((float) Math.atan2(x, z) + (rnd(i * 4 + k, 164) - 0.5f) * 0.5f, -0.10f - ring - 0.5f * e, ring);
+                Props.thing(m, KIT_GRANITE, k == 3 ? GraniteModels2.SPIRE : k == 2 ? GraniteModels2.CLUSTER : GraniteModels2.SPROUT, x, -0.04f - (1 - smooth(born * 1.4f)) * 0.8f * size - 0.5f * e * size, z, ux, uy, uz, sx, sy, sz, size * grow, -99, 99, 0.55f * (1 - dark) + 0.05f, Math.max(0.40f * flash, 0.62f * dark), dark > 0.02f ? 0xFF2A1B40 : LILAC, 0.98f * e);
+                if (k > 1) m.sprite(SOFT, true, x, 0.35f * size, z, 0.8f * size, 0, alpha(VIOLET, 0.40f * (1 - dark) * clamp(born * 3) * pulse));
+                if (k == 3) { float p = 16.5f + 0.7f * (i * 3 % 8), ping = span(t, p, p + 1, p + 1.5f, p + 4.5f); m.sprite(SPARK, true, x + fx * 0.6f * size, 1.95f * size, z + fz * 0.6f * size, 0.55f * ping, t * 0.05f, alpha(CREAM, ping)); }
+                float b = (t - at) / 7; if (k > 0 && b > 0 && b < 1) puff(m, k * 2 + 1, t, x, 0.15f + 0.4f * b, z, (0.25f + 0.4f * b) * size, blend(DUST, LILAC, 0.45f), 0.6f * (1 - b));
+                if (k == 3 && i % 2 == 0) debris(m, t, 170 + i * 4, x, 0.2f, z, 0.1f, 0.6f, 0.6f, 0.5f, 1, b * 0.9f, true);
+                if (e > 0) for (int q = 0; q < (k < 2 ? 1 : 2); q++) puff(m, i * 5 + k * 3 + q, t, x + (q - 0.5f) * 0.6f * size, 0.2f + (0.5f + 0.6f * rnd(i * 3 + q, 169)) * e * size, z + (rnd(i + q * 5 + k, 171) - 0.5f) * 0.6f, (0.25f + 0.45f * e) * size, blend(DUST, VIOLET, 0.40f), 2.4f * e * (1 - e));
             }
         }
     }

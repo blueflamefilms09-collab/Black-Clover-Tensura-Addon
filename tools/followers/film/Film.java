@@ -24,7 +24,7 @@ public class Film {
     record Q(float[] p, int[] c, Tex t, Mode mode, boolean add, boolean smooth, float shade) {}
 
     public static void main(String[] a) throws Exception {
-        STANDS = a[2].equals("stand");
+        STANDS = a[2].equals("stand"); MOVE = a[2];
         W = Integer.parseInt(a[4]) * SS; H = Integer.parseInt(a[5]) * SS; rgb = new float[W * H * 3]; depth = new float[W * H];
         float yaw = f(a[6]), pitch = f(a[7]), across = f(a[8]), cx = f(a[9]), cy = f(a[10]), cz = f(a[11]), orbit = f(a[12]), from = f(a[13]), to = f(a[14]), step = f(a[15]);
         FollowerLookData look; try (var in = new FileInputStream(L + "follower_look/" + a[0] + ".look.gz")) { look = FollowerLookData.read(in); }
@@ -36,12 +36,12 @@ public class Film {
         try (var out = new BufferedOutputStream(new FileOutputStream(a[3]), 1 << 20)) {
             for (float t = from; t <= to + 1e-3; t += step) {
                 double y = Math.toRadians(yaw + orbit * ((t - from) / Math.max(1, to - from) - .5f)), p = Math.toRadians(pitch); set(fw, (float) (Math.sin(y) * Math.cos(p)), (float) -Math.sin(p), (float) (-Math.cos(y) * Math.cos(p))); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw);
-                float d = across * 1.25f; focal = W / across * d; set(eye, cx - fw[0] * d, cy - fw[1] * d, cz - fw[2] * d); sky();
+                float d = across * 1.25f; focal = W / across * d; set(eye, cx - fw[0] * d, cy - fw[1] * d, cz - fw[2] * d); if (MOTION != null) motion(look, t); sky();
                 List<Q> q = new ArrayList<>(); dummies(q, a.length > 16 ? a[16] : "", skin); if (tree) BlockTree.draw(q, t, home); look(q, look, pose, fx, t, body, skin, sheet); draw(q);
                 q.clear(); List<Q> late = new ArrayList<>();
-                float hx = home ? BlockTree.X : 0, hz = home ? BlockTree.Z : 0; flow.begin(eye[0] - hx, eye[1], eye[2] - hz, rt[0], rt[1], rt[2], up[0], up[1], up[2], 1f, 1f); if (fx != null) flow.reach(fx.target, fx.rigid, Math.max(1f, fx.target), 0f); MagicMoves.draw(a[2], flow, t);      // before the solids: it may say where they hang
+                float hx = home ? BlockTree.X : 0, hz = home ? BlockTree.Z : 0; flow.begin(eye[0] - hx, eye[1], eye[2] - hz, rt[0], rt[1], rt[2], up[0], up[1], up[2], 1f, 1f); if (fx != null) flow.reach(fx.target, fx.rigid, Math.max(1f, fx.target), 0f); if (System.getProperty("foe") != null) { flow.places = fx != null && (fx.flags & FollowerFxData.SHARE) != 0 ? 4 : 1; for (int i = 0; i < flow.places; i++) { flow.place[i * 3] = 0; flow.place[i * 3 + 1] = 0; flow.place[i * 3 + 2] = f(System.getProperty("foe")); } } MagicMoves.draw(a[2], flow, t);      // before the solids: it may say where they hang
                 if (fx != null && t < fx.ticks + 1) {
-                    for (int i = 0; i < 4; i++) { solid.has[i] = i < fx.places.length / 2; if (solid.has[i]) { solid.foe[i * 3] = fx.places[i * 2]; solid.foe[i * 3 + 1] = 0; solid.foe[i * 3 + 2] = fx.places[i * 2 + 1]; } }
+                    for (int i = 0; i < 4; i++) { solid.has[i] = i < fx.places.length / 2; if (solid.has[i]) { String lone = System.getProperty("foe"); solid.foe[i * 3] = lone != null ? 0 : fx.places[i * 2]; solid.foe[i * 3 + 1] = 0; solid.foe[i * 3 + 2] = lone != null ? f(lone) : fx.places[i * 2 + 1]; } }
                     solid.begin(eye[0], eye[1], eye[2], 1f); MagicMoves.hang(a[2], solid); solid.play(fx, t, Math.max(1f, fx.target), 0f); solid.sort();
                     for (int pass = 0; pass < 2; pass++) for (int n = 0; n < solid.quads(); n++) { int i = solid.nth(n); boolean full = true; int[] c = new int[4]; float[] v = new float[20]; for (int k = 0; k < 4; k++) { c[k] = solid.col[i * 4 + k]; full &= c[k] >>> 24 >= 250; for (int j = 0; j < 3; j++) v[k * 5 + j] = solid.pos[i * 12 + k * 3 + j]; }
                         if (full == (pass == 0)) q.add(new Q(v, c, null, full ? Mode.SOLID : Mode.SOFT, false, false, 1)); }
@@ -61,7 +61,7 @@ public class Film {
                 draw(q); write(out);
             }
         }
-        System.out.println("most faces at once: " + most);
+        System.out.println("most faces at once: " + most + (System.getProperty("foe") != null && flow.places > 1 ? " | one foe: the game fills all " + flow.places + " places with it (not places == 1); m.foes() says 1, spread the pieces round it with that" : ""));
     }
     static float f(String s) { return Float.parseFloat(s); }
     static Q spot(Tex t, float x, float y, float z, float h, int c) { float[] v = new float[20]; float[][] s = {{-1, -1, 0, 1}, {1, -1, 1, 1}, {1, 1, 1, 0}, {-1, 1, 0, 0}}; for (int k = 0; k < 4; k++) { for (int j = 0; j < 3; j++) v[k * 5 + j] = (j == 0 ? x : j == 1 ? y : z) + (rt[j] * s[k][0] + up[j] * s[k][1]) * h; v[k * 5 + 3] = s[k][2]; v[k * 5 + 4] = s[k][3]; } return new Q(v, new int[]{c, c, c, c}, t, Mode.SOFT, true, true, 1); }
@@ -71,18 +71,30 @@ public class Film {
         float s = bright || add ? 1 : Math.min(1, .4f + .6f * (Math.max(0, dot(n, SUNS[0])) + Math.max(0, dot(n, SUNS[1])))) * .74f; if (bright || add) for (int i = 0; i < 20; i++) if (i % 5 < 3) v[i] += n[i % 5] * .002f; return new Q(v, null, t, add ? Mode.SOFT : Mode.SOLID, add, false, s); }
 
     /** A <card>_idle file (move "stand"): its angles come on top of the way the follower rests. */
-    static boolean STANDS;
+    static boolean STANDS; static String MOVE;
+    /** -Dmotion=walk:60,run:60,stand:40,look,bite ...: an animal moves by BeastMotion over ground that passes under it. */
+    static final String MOTION = System.getProperty("motion"); static BeastMotion beast; static int beastAt; static float GROUND, step0, step1, lift0, lift1;
+    static void motion(FollowerLookData d, float t) {
+        if (beast == null) beast = new BeastMotion(d, 7);
+        for (; beastAt <= (int) t; beastAt++) {
+            int at = beastAt, from = 0; String what = "stand"; boolean first = false; for (String s : MOTION.split(",")) { String[] n = s.split(":"); int len = Integer.parseInt(n[1]); if (at < from + len) { what = n[0]; first = at == from; break; } from += len; }
+            float x = (at - from) / 14f, v = switch (what) { case "walk" -> .1f; case "stroll" -> .06f; case "run", "leap", "runbite" -> .27f; case "trot" -> .2f; case "swim" -> .08f; default -> 0; }; lift0 = lift1; if (what.equals("leap")) lift1 = Math.max(0, 1.3f * 4 * x * (1 - x)); else if (what.equals("fly")) lift1 = Math.min(2.5f, lift1 + .15f); else lift1 = Math.max(0, lift1 - .3f);
+            if (first) switch (what) { case "look" -> beast.play(1); case "sniff" -> beast.play(2); case "shake" -> beast.play(3); case "stretch" -> beast.play(4); case "paw" -> beast.play(5); case "howl" -> beast.play(6); case "wings" -> beast.play(7); case "sweep" -> beast.play(8); case "sit" -> beast.rested(331); case "lie" -> beast.rested(901); case "hurt" -> beast.flinch(); default -> {} }
+            if (what.equals("bite") && (at - from) % 20 == 0) beast.strike(); beast.tick(v, lift1 - lift0, what.equals("turn") ? .1f : 0, lift1 <= 0, what.equals("swim"), !what.equals("bite") && !what.equals("hurt")); step0 = step1; step1 += v;
+        }
+        GROUND = step0 + (step1 - step0) * (t - (int) t);
+    }
     /** Poses the skin and the worn pieces as the follower renderer does. */
     static void look(List<Q> q, FollowerLookData d, FollowerLookPose p, FollowerFxData fx, float t, List<float[]> body, Tex skin, Tex sheet) {
         float[] l = d.rest.clone(); Arrays.fill(p.cast, 0);
         if (fx != null && t < fx.ticks + 1) { for (int i = 0; i < 6; i++) if (fx.limb[i] != null) for (int k = 0; k < 3; k++) l[i * 3 + k] = (STANDS ? l[i * 3 + k] : 0) + fx.angle(i, k, t); for (int g = 0; g < d.groups(); g++) { float[] r = fx.turns.get(d.name(g)); if (r != null) for (int k = 0; k < 3; k++) p.cast[g * 3 + k] = fx.slide(r, k, t); } }
         { float[] b = fx == null || t >= fx.ticks + 1 ? null : fx.turns.get("root"), w = fx == null || t >= fx.ticks + 1 ? null : fx.turns.get("draw"); bodyTurn = b == null ? 0 : fx.slide(b, 1, t); pulled = w == null ? 0 : fx.slide(w, 0, t); arrow = w != null && fx.slide(w, 1, t) > .5f; }
-        if (WALK > 0) { float s = (float) Math.sin(t * .6662f * .9f) * WALK; l[6] = s; l[9] = -s; l[0] += s * d.swing[0] * .7f * -1; l[3] += s * d.swing[1] * .7f; } p.set(d, l, t, WALK, true); float lift = fx != null && t < fx.ticks + 1 ? fx.lift(t) : 0;
+        if (WALK > 0) { float s = (float) Math.sin(t * .6662f * .9f) * WALK; l[6] = s; l[9] = -s; l[0] += s * d.swing[0] * .7f * -1; l[3] += s * d.swing[1] * .7f; } float free = 1; if (MOTION != null) { Arrays.fill(p.shift, 0); free = fx == null || t >= fx.ticks + 1 ? 1 : 1 - Math.max(0, Math.min(1, Math.min(t, fx.ticks - t) / 3)); boolean on = fx != null && t < fx.ticks + 1; beast.cast(on ? MOVE : null, t, on ? fx.lift(t) : 0); if (beast.acts()) for (int g = 0; g < d.groups(); g++) if (BeastMotion.owns(d.name(g))) for (int k = 0; k < 3; k++) p.cast[g * 3 + k] = 0; beast.apply(p, t - (int) t, free); l[6] = l[7] = l[8] = l[9] = l[10] = l[11] = 0; } p.set(d, l, t, WALK, true); float lift = (fx != null && t < fx.ticks + 1 ? fx.lift(t) : 0) + (MOTION == null ? 0 : lift0 + (lift1 - lift0) * (t - (int) t));
         float arm = d.slim ? 2.5f : 2; float[][] piv = {{-5, arm, 0}, {5, arm, 0}, {-1.9f, 12, 0}, {1.9f, 12, 0}, {0, 0, 0}, {0, 0, 0}}; float[] r = new float[9];
         for (float[] s : body) { int b = (int) s[0]; FollowerLookPose.euler(r, l[b * 3], l[b * 3 + 1], l[b * 3 + 2]); float[] v = new float[20];
             for (int k = 0; k < 4; k++) { float x = s[1 + k * 5] - piv[b][0] / 16, y = (1.5f - s[2 + k * 5]) - piv[b][1] / 16, z = -s[3 + k * 5]; place(v, k, r, x, y, z, piv[b], lift); v[k * 5 + 3] = s[4 + k * 5]; v[k * 5 + 4] = s[5 + k * 5]; } q.add(lit(v, skin, false, false)); }
         List<Q> late = new ArrayList<>();
-        for (FollowerLookData.Run u : d.runs) for (int n = 0; n < u.count; n++) { int g = u.group[n], b = d.limb(g), o = g * 12; if (d.bow && !arrow && d.name(g).equals("arrow")) continue; if (away(fx, d.name(g), t)) continue; FollowerLookPose.euler(r, l[b * 3], l[b * 3 + 1], l[b * 3 + 2]); float[] v = new float[20];
+        for (FollowerLookData.Run u : d.runs) for (int n = 0; n < u.count; n++) { int g = u.group[n], b = d.limb(g), o = g * 12; if (d.bow && !arrow && d.name(g).equals("arrow")) continue; if (away(fx, d.name(g), t) || beast != null && beast.mouth() > .3f && d.name(g).equals("jaw_blade")) continue; FollowerLookPose.euler(r, l[b * 3], l[b * 3 + 1], l[b * 3 + 2]); float[] v = new float[20];
             for (int k = 0; k < 4; k++) { int i = n * 20 + k * 5; float x = u.vertex[i], y = u.vertex[i + 1], z = u.vertex[i + 2]; if (u.pulled != null && u.pulled[n] != null) { float[] to = u.pulled[n]; x += pulled * to[k * 3]; y += pulled * to[k * 3 + 1]; z += pulled * to[k * 3 + 2]; } place(v, k, r, p.m[o] * x + p.m[o + 1] * y + p.m[o + 2] * z + p.m[o + 3], p.m[o + 4] * x + p.m[o + 5] * y + p.m[o + 6] * z + p.m[o + 7], p.m[o + 8] * x + p.m[o + 9] * y + p.m[o + 10] * z + p.m[o + 11], piv[b], lift); v[k * 5 + 3] = u.vertex[i + 3]; v[k * 5 + 4] = u.vertex[i + 4]; }
             (u.add ? late : q).add(lit(v, sheet, u.bright[n], u.add)); }
         q.addAll(late);
@@ -101,9 +113,11 @@ public class Film {
     static void box(List<Q> q, float a, float b, float c, float d, float e, float g, int col) { float[][] f = {{a, b, c, d, b, c, d, e, c, a, e, c}, {a, b, g, d, b, g, d, e, g, a, e, g}, {a, b, c, a, b, g, a, e, g, a, e, c}, {d, b, c, d, b, g, d, e, g, d, e, c}, {a, e, c, d, e, c, d, e, g, a, e, g}}; float[] s = {.62f, .55f, .48f, .48f, .74f}; for (int i = 0; i < 5; i++) { float[] v = new float[20]; for (int k = 0; k < 4; k++) System.arraycopy(f[i], k * 3, v, k * 5, 3); q.add(new Q(v, new int[]{col, col, col, col}, null, Mode.SOLID, false, false, s[i])); } }
 
     // ------------------------------------------------------------------ the renderer
+    /** FILM_DAY=1 in the environment: the plain blue sky and grass of the game's test pictures, where weak light gets lost. */
+    static final boolean DAY = "1".equals(System.getenv("FILM_DAY"));
     static void sky() {
-        IntStream.range(0, H).parallel().forEach(y -> { for (int x = 0; x < W; x++) { float a = (x + .5f - W / 2f) / focal, b = (y + .5f - H / 2f) / focal, dx = fw[0] + rt[0] * a - up[0] * b, dy = fw[1] + rt[1] * a - up[1] * b, dz = fw[2] + rt[2] * a - up[2] * b; int i = y * W + x; float k = Math.max(0, Math.min(1, dy * 2.2f + .12f)), r = 60 + (18 - 60) * k, g = 56 + (20 - 56) * k, c = 86 + (40 - 86) * k; depth[i] = Float.MAX_VALUE;
-            if (dy < -1e-3f) { float s = -eye[1] / dy, X = eye[0] + dx * s, Z = eye[2] + dz * s, fog = Math.min(1, s / 70); int px = (int) Math.floor(X * 16), pz = (int) Math.floor(Z * 16), h = px * 374761393 + pz * 668265263; h = (h ^ h >>> 13) * 1274126177; float n = .82f + ((h >>> 16 & 255) / 255f) * .3f, e = ((int) Math.floor(X) + (int) Math.floor(Z) & 1) == 0 ? 1 : .955f; r += (44 * n * e - r) * (1 - fog); g += (62 * n * e - g) * (1 - fog); c += (48 * n * e - c) * (1 - fog); depth[i] = s; }
+        IntStream.range(0, H).parallel().forEach(y -> { for (int x = 0; x < W; x++) { float a = (x + .5f - W / 2f) / focal, b = (y + .5f - H / 2f) / focal, dx = fw[0] + rt[0] * a - up[0] * b, dy = fw[1] + rt[1] * a - up[1] * b, dz = fw[2] + rt[2] * a - up[2] * b; int i = y * W + x; float k = Math.max(0, Math.min(1, dy * 2.2f + .12f)), r = DAY ? 176 - 40 * k : 60 - 42 * k, g = DAY ? 206 - 28 * k : 56 - 36 * k, c = DAY ? 255 : 86 - 46 * k; depth[i] = Float.MAX_VALUE;
+            if (dy < -1e-3f) { float s = -eye[1] / dy, X = eye[0] + dx * s, Z = eye[2] + dz * s + GROUND, fog = Math.min(1, s / 70); int px = (int) Math.floor(X * 16), pz = (int) Math.floor(Z * 16), h = px * 374761393 + pz * 668265263; h = (h ^ h >>> 13) * 1274126177; float n = .82f + ((h >>> 16 & 255) / 255f) * .3f, e = ((int) Math.floor(X) + (int) Math.floor(Z) & 1) == 0 ? 1 : .955f; r += ((DAY ? 76 : 44) * n * e - r) * (1 - fog); g += ((DAY ? 100 : 62) * n * e - g) * (1 - fog); c += (48 * n * e - c) * (1 - fog); depth[i] = s; }
             rgb[i * 3] = r; rgb[i * 3 + 1] = g; rgb[i * 3 + 2] = c; } });
     }
     /** Faces in order; every thread draws its own stripes of the picture. */

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/stormcaller_regent",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.gift_stormcaller_regent.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.gift_stormcaller_regent.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_gift_stormcaller_regent": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.gift",
+        "arg": "stormcaller_regent"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_gift_stormcaller_regent"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

@@ -42,7 +42,7 @@ if __name__ == "__main__":
                 for oy in (-h, 0, h): d = np.hypot(x - cx - ox, (y - cy - oy) * 1.15) / s; t = np.sqrt(np.maximum(0, 1 - d * d)) * s * .2 + i * .012; m = (d < 1) & (t > z); z[m] = t[m]; e = -(y - cy - oy) / s; n[m] = (2.2 + lift + 2.5 * e + .7 * -(x - cx - ox) / s + 1.0 * (d > .84) * (e > 0))[m]
         n = sum(np.roll(n, (i, j), (0, 1)) for i in (-1, 0, 1) for j in (-1, 0, 1)) / 9      # soft creases: heaps of vapour, not boulders
         return .9 + n * .9 + (blobs(w, h, 6, seed + 1) - .5) * .9
-    put("cloud", heaps(96, 80, 31, 46, 14), CLD); put("horse", heaps(80, 48, 41, 40, 9, .1), CLD); put("pale", heaps(64, 48, 51, 24, 11, 2.0), CLD)
+    put("cloud", heaps(96, 80, 31, 46, 14), CLD); put("horse", heaps(80, 48, 41, 40, 9, .1), CLD); put("pale", heaps(64, 48, 51, 26, 12, 1.2), (0x9AA2B4, 0xACB3C3, 0xBEC4D1, 0xCFD4DE, 0xDFE3EA, 0xEDF0F4, 0xF8F9FB, 0xFFFFFF))      # a cloud gets its colours from the game, here are only its curls
     x, y = grid(32, 48); put("wisp", 5.6 - y / 48 * 4.2 + (blobs(32, 48, 12, 61) - .5) * 2.4, CLD)
     x, y = grid(64, 48); n = 1.3 + (blobs(64, 48, 14, 71) - .5) * 1.4; n[:, ::16] = 3; put("lacq", n, INK); m = np.zeros((48, 64), bool)
     for c in range(2):
@@ -69,6 +69,7 @@ if __name__ == "__main__":
     for i, s in enumerate(L): m = mask(48, 24, lambda D, k: [D.line([(12 * i + .6 + q[0]) * k, (1 + q[1]) * k, (12 * i + .6 + q[2]) * k, (1 + q[3]) * k], 255, int(1.9 * k)) for q in s]); dot("letters", m, 0x3E0814)
     x, y = grid(48, 40); n = 3 + (blobs(48, 40, 10, 161) - .5) * 1.2; d = np.minimum((x + y) % 16, (x - y) % 16); n[d == 0] = 1; n[d == 1] = 4.6; put("cushion", n, RED); dot("cushion", ((x + y) % 16 < 2) & ((x - y) % 16 < 2), 0xF6D674)
     put("inner", 1.2 + (blobs(64, 32, 8, 171) - .5) * 1.4, AU); put("sand", 2.4 + (blobs(64, 32, 4, 181) - .5) * 3, (0x6A5A34, 0x8E7A48, 0xB49E62, 0xD4C084, 0xEADCA8)); x, y = grid(64, 16); put("rope", 2.5 + 1.6 * np.sin((x + y * 1.4) * .8), RED)
+    X0, Y0, w, h = AT["pale"]; P[Y0:Y0 + h, X0:X0 + w, 3] = (150 + 105 * blobs(w, h, 12, 57)).astype(np.uint8)      # how long each speck of cloud stays while it thins out
     Image.fromarray(P).save(os.path.join(OUT, "magic_kit_stormcaller.png"))
 
     # ------------------------------------------------------------ the royal seal, all of it straight-edged: a double frame with letters of its own, notched corners with a drop in each; the crown on top, the cloud under it, and the fork of lightning out of the cloud

@@ -50,7 +50,7 @@ class KitCatalogTest {
     @Test void kitsAreCustomNotReskins() {
         // no two characters share an active's exact numbers + shape (a reskin would); the numbers differ per character
         Set<String> sig = new HashSet<>();
-        for (Kit k : KitCatalog.ALL) for (Active a : k.allActives()) if (!Set.of("wtree_the_tree_still_stands", "firstdawn_lotus_of_first_light").contains(a.id()))     // the owner approved these two with the numbers of an older move
+        for (Kit k : KitCatalog.ALL) for (Active a : k.allActives()) if (!Set.of("wtree_the_tree_still_stands", "firstdawn_lotus_of_first_light", "oracle_garden_without_winter").contains(a.id()))     // the owner approved these three with the numbers of an older move
             assertTrue(sig.add(a.arch() + "/" + a.cost() + "/" + a.cooldown() + "/" + a.range() + "/" + a.radius() + "/" + a.dmg() + "/" + a.eff()), k.card() + " " + a.id() + " duplicates another move's numbers");
     }
 

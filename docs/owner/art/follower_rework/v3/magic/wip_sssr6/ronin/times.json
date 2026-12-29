@@ -1,0 +1,66 @@
+{
+ "ronin_one_breath_one_cut": {
+  "len": 90,
+  "hits": [
+   44
+  ]
+ },
+ "ronin_the_shadow_draws_too": {
+  "len": 84,
+  "hits": [
+   36
+  ]
+ },
+ "ronin_thousand_gates": {
+  "len": 64,
+  "hits": [
+   16,
+   20,
+   25,
+   30,
+   34
+  ]
+ },
+ "ronin_half_a_moon": {
+  "len": 40,
+  "hits": [
+   14
+  ]
+ },
+ "ronin_tall_grass": {
+  "len": 60,
+  "hits": [
+   16
+  ]
+ },
+ "ronin_the_shadow_leaves_first": {
+  "len": 32,
+  "hits": [
+   7
+  ]
+ },
+ "ronin_the_mask_mends": {
+  "len": 52,
+  "hits": [
+   14
+  ]
+ },
+ "ronin_five_cuts_one_sound": {
+  "len": 42,
+  "hits": [
+   20
+  ]
+ },
+ "ronin_bamboo_waits": {
+  "len": 46,
+  "hits": [
+   19
+  ]
+ },
+ "ronin_lilies_at_the_roadside": {
+  "len": 50,
+  "hits": [
+   15
+  ]
+ }
+}

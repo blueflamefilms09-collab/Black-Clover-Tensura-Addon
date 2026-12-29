@@ -1,0 +1,62 @@
+sound                                move s file s   LUFS peak dB quiet ms    KB  hits: tick (ms off)
+heavenpiercer_white_shaft              1.90   2.90  -16.0   -1.57        0    15  14(-2)   loudest at 15.5, starts 0 ms
+heavenpiercer_covey_of_quills          2.20   3.10  -15.9   -1.57        0    16  16(-2) 19.33(+1) 22.67(-1) 26(-3)   loudest at 27.5, starts 0 ms
+heavenpiercer_updraft_vault            1.80   2.70  -16.1   -2.34        0    14  8(-1)   loudest at 9.5, starts 0 ms
+heavenpiercer_pinion_screen            2.70   3.70  -16.0   -1.51        0    18  14(-2)   loudest at 15.5, starts 0 ms
+heavenpiercer_stooping_talon           2.50   3.50  -16.0   -1.58       40    16  20(+3)   loudest at 21.5, starts 40 ms
+heavenpiercer_moulting_gale            2.20   3.20  -16.1   -1.65        0    15  14(-2)   loudest at 15.5, starts 0 ms
+heavenpiercer_jesses_of_light          2.60   3.60  -16.0   -1.78        0    16  16(-2)   loudest at 17.5, starts 0 ms
+heavenpiercer_circling_hunt            2.50   3.50  -16.0   -2.37        0    15  18(-2)   loudest at 19.5, starts 0 ms
+heavenpiercer_pinned_shadow            2.90   3.90  -16.0   -1.50        0    19  18(+3)   loudest at 19.5, starts 0 ms
+heavenpiercer_preening_calm            3.10   4.40  -16.1   -2.09        0    19  20(+3)   loudest at 21.5, starts 0 ms
+heavenpiercer_highest_perch            4.50   5.90  -16.1   -2.18       20    24  28(+2)   loudest at 29.5, starts 20 ms
+heavenpiercer_plucked_note             2.30   3.60  -16.0   -1.68       20    13  16(-2)   loudest at 17.7, starts 20 ms
+heavenpiercer_two_headed_shot          2.30   3.30  -15.9   -1.79        0    16  16(+3) 20(-2)   loudest at 21.3, starts 0 ms
+heavenpiercer_ground_the_sky           3.00   4.20  -16.0   -1.57        0    18  30(+2)   loudest at 31.5, starts 0 ms
+heavenpiercer_red_banner               3.10   4.30  -16.1   -1.53       30    18  18(+3)   loudest at 19.5, starts 30 ms
+heavenpiercer_threaded_needle          2.40   3.40  -16.0   -2.30        0    18  18(-2) 22(+2)   loudest at 23.5, starts 0 ms
+heavenpiercer_hail_of_panes            3.50   4.80  -15.8   -2.18       30    22  30(+2) 33(+1) 36(+6) 39(+1) 42(+0) 45(-0) 48(-0)   loudest at 49.5, starts 30 ms
+heavenpiercer_hole_in_the_blue         3.70   5.00  -16.1   -1.56       20    23  28(-3)   loudest at 29.5, starts 20 ms
+heavenpiercer_mantling_wings           3.80   5.10  -16.0   -1.83        0    22  18(-2)   loudest at 19.5, starts 0 ms
+heavenpiercer_sun_in_the_claws         4.10   5.40  -16.1   -1.93       40    26  34(-4)   loudest at 35.5, starts 40 ms
+heavenpiercer_thousand_quill_dawn      3.60   4.80  -16.2   -1.93       50    23  26(-3)   loudest at 27.5, starts 50 ms
+primordial_hoard_cleave                2.10   3.10  -15.9   -1.76       20    14  14(-2)   loudest at 15.5, starts 20 ms
+primordial_wingclap                    2.30   3.30  -16.0   -2.16        0    17  14(-2)   loudest at 15.5, starts 0 ms
+primordial_low_flight                  1.80   2.70  -16.0   -1.72        0    15  8(-1)   loudest at 9.5, starts 0 ms
+primordial_shed_hide                   2.80   3.80  -16.1   -1.52       60    22  14(-2)   loudest at 15.5, starts 60 ms
+primordial_tail_reaper                 2.50   3.50  -16.1   -1.59        0    18  20(+3)   loudest at 21.5, starts 0 ms
+primordial_crossed_claws               2.00   2.90  -15.9   -1.64        0    16  14(-2)   loudest at 15.5, starts 0 ms
+primordial_coal_spit                   2.30   3.20  -16.0   -1.66       20    17  16(-2) 21(+3) 26(+2)   loudest at 27.5, starts 20 ms
+primordial_jaw_snare                   2.60   3.60  -16.0   -2.21       20    18  18(+3)   loudest at 19.5, starts 20 ms
+primordial_king_silencer               2.90   4.10  -16.1   -1.61       30    18  18(-2)   loudest at 19.5, starts 30 ms
+primordial_hoard_warmth                3.30   4.60  -16.0   -1.77        0    19  20(+3)   loudest at 21.5, starts 0 ms
+primordial_nest_of_dusk                4.50   5.90  -16.1   -2.03        0    28  28(-3 1.0)   loudest at 29.5, starts 0 ms
+primordial_moonfall_bite               2.90   4.10  -16.1   -1.53        0    20  26(-3)   loudest at 27.5, starts 0 ms
+primordial_shard_flock                 2.50   3.50  -16.0   -1.79       10    19  16(+3) 20(+3) 24(-3) 28(-3)   loudest at 25.3, starts 10 ms
+primordial_tidal_grip                  2.80   4.00  -16.3   -2.69       60    20  20(+3)   loudest at 21.5, starts 60 ms
+primordial_crescent_guard              2.70   3.70  -15.9   -1.71       10    17  12(-1)   loudest at 13.5, starts 10 ms
+primordial_pearl_fang                  2.10   3.10  -16.0   -2.13       10    16  14(-2)   loudest at 15.3, starts 10 ms
+primordial_kindle_the_age              3.10   4.40  -16.0   -2.29        0    23  20(-2)   loudest at 21.5, starts 0 ms
+primordial_last_ember                  3.70   5.00  -16.2   -1.50        0    26  30(-3)   loudest at 31.5, starts 0 ms
+primordial_true_shape                  4.20   5.60  -16.1   -1.67       10    27  26(+2)   loudest at 27.5, starts 10 ms
+primordial_dead_crowns                 3.80   5.00  -16.0   -1.63        0    21  28(-3) 30.22(-4) 32.44(+4) 34.67(+3) 36.89(+1) 39.11(+0) 41.33(-1) 43.56(+7) 45.78(+1) 48(+5)   loudest at 49.5, starts 0 ms
+primordial_age_coil                    4.20   5.50  -16.1   -2.02       20    24  28(-3)   loudest at 29.5, starts 20 ms
+bulwark_gate_slam                      2.00   2.90  -15.9   -1.81       30    14  12(+4)   loudest at 13.5, starts 30 ms
+bulwark_bannerfall                     2.90   4.10  -16.0   -2.49       30    18  16(+3)   loudest at 17.5, starts 30 ms
+bulwark_sigil_wall                     2.70   3.70  -15.9   -1.95        0    17  12(-1)   loudest at 13.9, starts 0 ms
+bulwark_rubble_quake                   2.50   3.50  -16.1   -1.77        0    18  16(-2)   loudest at 17.5, starts 0 ms
+bulwark_bash                           1.90   2.80  -16.1   -1.71        0    15  8(-1)   loudest at 9.5, starts 0 ms
+bulwark_bannerstorm                    3.10   4.20  -16.1   -1.81        0    20  20(+3)   loudest at 21.5, starts 0 ms
+bulwark_siege_breaker                  2.70   3.70  -16.1   -1.95       20    19  22(+2)   loudest at 23.5, starts 20 ms
+bulwark_rampart                        3.10   4.30  -16.0   -1.88        0    19  18(-2)   loudest at 19.5, starts 0 ms
+bulwark_retaliation_pulse              2.50   3.50  -15.9   -1.66        0    17  18(-2)   loudest at 19.5, starts 0 ms
+bulwark_barricade_line                 2.90   3.90  -15.9   -1.54       10    18  16(+3)   loudest at 17.5, starts 10 ms
+bulwark_guardians_vow                  3.00   4.30  -16.1   -1.51        0    17  20(+3)   loudest at 21.5, starts 0 ms
+bulwark_shatter_ground                 2.30   3.30  -15.9   -1.58        0    17  16(+3)   loudest at 17.5, starts 0 ms
+bulwark_siege_horn                     2.60   3.90  -16.1   -1.93        0    16  18(-2)   loudest at 19.5, starts 0 ms
+bulwark_gate_sigil                     3.60   5.00  -16.0   -1.59       10    21  22(-2)   loudest at 23.5, starts 10 ms
+bulwark_walls_challenge                3.70   5.10  -16.2   -1.54       10    21  24(-3)   loudest at 25.7, starts 10 ms
+bulwark_tide_pushback                  3.80   5.20  -16.0   -1.94        0    24  26(-3)   loudest at 27.5, starts 0 ms
+bulwark_kneel_and_hold                 3.80   5.10  -16.0   -2.26        0    23  16(-2)   loudest at 17.5, starts 0 ms
+bulwark_shadow_breaker                 3.50   4.90  -16.1   -1.61       10    22  28(+2)   loudest at 29.5, starts 10 ms
+60 files, 1132 KB, problems: 0

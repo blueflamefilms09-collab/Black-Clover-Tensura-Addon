@@ -1,0 +1,71 @@
+{
+ "templar_the_shoulder_bites_first": {
+  "len": 44,
+  "hits": [
+   15
+  ]
+ },
+ "templar_the_breath_in_the_box": {
+  "len": 54,
+  "hits": [
+   18
+  ]
+ },
+ "templar_trap_for_something_bigger": {
+  "len": 58,
+  "hits": [
+   18
+  ]
+ },
+ "templar_roll_call_of_the_order": {
+  "len": 64,
+  "hits": [
+   16
+  ]
+ },
+ "templar_along_the_backbone": {
+  "len": 40,
+  "hits": [
+   8,
+   11,
+   14,
+   18
+  ]
+ },
+ "templar_one_barrel_of_dragon_oil": {
+  "len": 52,
+  "hits": [
+   20
+  ]
+ },
+ "templar_the_string_breaks": {
+  "len": 46,
+  "hits": [
+   18,
+   20,
+   22,
+   24,
+   26
+  ]
+ },
+ "templar_last_dragons_fall": {
+  "len": 110,
+  "hits": [
+   62
+  ]
+ },
+ "templar_bolt_for_a_dragon": {
+  "len": 84,
+  "hits": [
+   40
+  ]
+ },
+ "templar_every_scale_they_ever_took": {
+  "len": 80,
+  "hits": [
+   26,
+   38,
+   50
+  ]
+ }
+}

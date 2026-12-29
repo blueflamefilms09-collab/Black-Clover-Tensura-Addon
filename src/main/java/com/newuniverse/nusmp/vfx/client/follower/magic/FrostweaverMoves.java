@@ -114,35 +114,42 @@ final class FrostweaverMoves {
     }
 
     // ------------------------------------------------------------------ Winter's Weave
-    private static final float WZ = 8, WR = 6.4f, WY = 6.0f;
+    private static final float WZ = 8, WR = 6.4f, WY = 6.0f, SNUG = 1.15f;
     private static final float[] ROUND = {1.35f, 2.55f, 3.75f, 4.95f, 6.0f}, FOE = new float[8 * 2];
     private static int foes;
+    /** The wound body (height, half width, half depth): the same rows as in frostweaver_fix2.py. */
+    private static final float[] BODY = {0f, 0.46f, 0.42f, 0.14f, 0.34f, 0.31f, 0.5f, 0.41f, 0.36f, 0.96f, 0.54f, 0.42f, 1.2f, 0.53f, 0.38f, 1.46f, 0.74f, 0.46f, 1.62f, 0.66f, 0.42f, 1.76f, 0.32f, 0.31f, 1.94f, 0.42f, 0.41f, 2.18f, 0.4f, 0.4f, 2.34f, 0.22f, 0.22f, 2.38f, 0.03f, 0.03f};
+    private static float girth(float y, int k) { int i = 0; while (i < BODY.length - 6 && y > BODY[i + 3]) i += 3; return mix(BODY[i + k], BODY[i + 3 + k], clamp((y - BODY[i]) / (BODY[i + 3] - BODY[i]))); }
+    /** How high the net hangs before it falls, at the distance r from its middle. */
+    private static float hangs(float r) { return WY - 0.10f * r - 0.25f * sin(PI * r / WR); }
+    private static int near(float x, float z) { int best = 0; float d = 1e9f; for (int i = 0; i < foes; i++) { float a = x - FOE[i * 2], b = z - FOE[i * 2 + 1], q = a * a + b * b; if (q < d) { d = q; best = i; } } return best; }
 
-    /** Where a thread of the net is now: it hangs in the sky, then its rim comes down first and its middle last, and it lies over whoever stands there. Height at the distance r in the direction (c, d). */
-    private static float lies(float x, float z, float r, float t) {
-        float up = WY - 0.10f * r - 0.25f * sin(PI * r / WR), k = (t - 20.5f - 2.2f * (1 - r / WR)) / 5.3f; if (k <= 0) return up;
-        float down = 0.07f + 2.35f * (float) Math.pow(clamp(1 - r / WR), 1.25);
-        for (int i = 0; i < foes; i++) { float ex = x - FOE[i * 2], ez = z - FOE[i * 2 + 1], q = ex * ex + ez * ez; if (q < 2.9f) down = Math.max(down, mix(down, 2.12f, smooth(1.35f - 0.8f * (float) Math.sqrt(q)))); }
-        k = clamp(k); return mix(up, down, k * k * (1.6f - 0.6f * k));
+    private static final float[] N = new float[3];
+    /** Where a knot of the net is now (its place in the sky: x, z, at the distance r). It hangs under the flake; then it is let go, sinks as one loose sheet that ripples, and every knot is drawn to the nearest foe and lies down on their body: the middle of the net on the head, its rim round the ankles. */
+    private static void net(float x, float z, float r, int foe, float t) {
+        float k = clamp((t - 20.3f) / 5.4f), in = clamp((t - 23.0f) / 4.7f), wave = 0.30f * sin(x * 1.3f + t * 0.9f) * sin(z * 1.1f - t * 0.7f) * 4 * k * (1 - k); k = k * k * (1.5f - 0.5f * k); in = in * in * (1.6f - 0.6f * in);
+        float dx = x - FOE[foe * 2], dz = z - FOE[foe * 2 + 1], d = (float) Math.sqrt(dx * dx + dz * dz), y = 2.34f * (1 - clamp(d / (foes == 1 ? 5.6f : 4.6f))) + 0.06f, a = d < 0.01f ? 0 : (float) Math.atan2(dz, dx) + 1.2f * in, w = 1.09f * SNUG;
+        N[0] = FOE[foe * 2] + mix(dx, cos(a) * girth(y, 1) * w, in); N[2] = FOE[foe * 2 + 1] + mix(dz, sin(a) * girth(y, 2) * w, in); N[1] = mix(mix(hangs(r), 2.55f, k), y * SNUG, in) + wave;
     }
 
     private static void weave(MagicMesh m, float t) {
         if (t >= 78) return;
         spot(m, WZ); m.hold(-1);
+        foes = 0;
+        if (m.places < 0) { foes = 2; FOE[0] = -1.7f; FOE[1] = 0.9f; FOE[2] = 1.9f; FOE[3] = -1.1f; } else for (int i = 0; i < m.places && foes < 8; i++) { float x = m.place[i * 3], z = m.place[i * 3 + 2] - shift - WZ; if (x * x + z * z > 52) continue; FOE[foes * 2] = x; FOE[foes++ * 2 + 1] = z; }
+        if (foes == 0) { foes = 1; FOE[0] = FOE[1] = 0; }                            // nobody there: the net closes on itself
         // the loom leaves the hands: it is light for a moment, then turns to a flying flake that lies down in the air over the spot
         if (t < 3) { loomAt(-7 * smooth(t / 3)); m.light(H[0], H[1], H[2], 0.8f, VIOLET, smooth(t / 3)); }
         float fly = smooth((t - 3) / 6.5f), back = (t - 64) / 8;
         links(m, t);
         if (back > 0 && back < 1) { between(m, 0, smooth(back), 2.5f); for (int s = -1; s <= 1; s += 2) for (int k = 0; k < 2; k++) { hand(s, 72, 12, 0); float u = clamp(back * 1.4f - 0.2f * k); hang(m, H[0], H[1] + 0.1f * k, H[2], 0.02f + s * 0.18f, 0.95f + 0.25f * k, 0.8f, 0.10f * (1 - u), 0.018f * sin(PI * clamp(back)), 6, u, t * 0.1f); } }
         m.hold(WZ);
-        foes = 0;
-        if (m.places < 0) { foes = 2; FOE[0] = -1.7f; FOE[1] = 0.9f; FOE[2] = 1.9f; FOE[3] = -1.1f; } else for (int i = 0; i < m.places && i < 8; i++) { float x = m.place[i * 3], z = m.place[i * 3 + 2] - shift - WZ; if (x * x + z * z > 30) continue; FOE[foes * 2] = x; FOE[foes++ * 2 + 1] = z; }
-        float turn = 0.012f * Math.min(t, 28) + 0.5f, soft = clamp((t - 54) / 18), hub = lies(0, 0, 0, t);
+        float turn = 0.012f * Math.min(t, 28) + 0.5f, hub = hangs(0);
         // on the ground: the cold runs out under the net, a skin of frost with veins
         float cold = smooth((t - 12) / 14) * (1 - smooth((t - 62) / 13));
         if (cold > 0.01f) { m.ring(0, 0.02f, alpha(DEEP, 0.40f * cold)); m.ring(0, 4.6f, alpha(DEEP, 0.34f * cold)); m.ring(0, 7.3f, alpha(DEEP, 0)); m.turned(SOFT, false, 0, 0.025f, WZ, 0, 1, 0, 20, 0, 0, 0.5f, 0.5f, 0, EVEN); }
-        float froze = smooth((t - 26.5f) / 4) * (1 - smooth((t - 58) / 14));
-        if (froze > 0.01f) { m.ring(0, 0.05f, alpha(PALE, 0.62f * froze)); m.ring(0, 0.3f + 3.6f * ease((t - 26.5f) / 5), alpha(ICE_, 0.50f * froze)); m.ring(0, 0.4f + 7.0f * ease((t - 26.5f) / 7), alpha(VIOLET, 0)); m.turned(SOFT, false, 0, 0.04f, WZ, 0, 1, 0, 20, 0, 0, 0.5f, 0.5f, 0, EVEN); ferns(m, turn + 0.26f, 0.06f, 7.2f, 12, froze * 0.95f, t, false); }
+        float froze = smooth((t - 25.5f) / 3) * (1 - smooth((t - 58) / 14));
+        if (froze > 0.01f) { m.ring(0, 0.05f, alpha(PALE, 0.62f * froze)); m.ring(0, 0.3f + 3.6f * ease((t - 25.5f) / 5), alpha(ICE_, 0.50f * froze)); m.ring(0, 0.4f + 7.0f * ease((t - 25.5f) / 7), alpha(VIOLET, 0)); m.turned(SOFT, false, 0, 0.04f, WZ, 0, 1, 0, 20, 0, 0, 0.5f, 0.5f, 0, EVEN); ferns(m, turn + 0.26f, 0.06f, 7.2f, 12, froze * 0.95f, t, false); }
         // the sigil: lace of light that writes itself round the flake while its arms grow
         if (t > 7 && t < 29) m.sigil(SIGN_FROSTWEAVER, 0, WY + 0.25f, WZ, 0, 1, 0, WR * 1.13f, -turn, -0.35f, clamp((t - 7) / 13.5f), clamp((t - 21) / 7.5f), alpha(PALE, 0.95f), alpha(VIOLET, 0.95f));
         if (fly > 0 && t < 11) {
@@ -154,53 +161,69 @@ final class FrostweaverMoves {
             }
             m.light(x, y, z, 1.1f, VIOLET, 0.7f);
         }
-        // the six arms, one after another
+        // the six arms, one after another; when the net is let go they stay up there and burn away to snow from their points inwards
         for (int k = 0; k < 6; k++) {
-            float g = ease((t - 8.5f - 1.75f * k) / 4.2f), a = turn + TAU * k / 6, c = cos(a), d = sin(a), rim = lies(c * WR, d * WR, WR, t), dy = (rim - hub) / WR, l = (float) Math.sqrt(1 + dy * dy), gone = clamp((t - 57 - 0.8f * (k * 5 % 6 + rnd(k, 3))) / 11);
-            if (g < 0.02f) continue;
+            float g = ease((t - 8.5f - 1.75f * k) / 4.2f), a = turn + TAU * k / 6, c = cos(a), d = sin(a), dy = (hangs(WR) - hub) / WR, l = (float) Math.sqrt(1 + dy * dy), gone = clamp((t - 20.6f - 0.4f * (k * 5 % 6)) / 4.8f);
+            if (g < 0.02f || gone >= 1) continue;
             Props.thing(m, KIT, FrostweaverModels.ARM, 0, hub, WZ, c / l, dy / l, d / l, -d, 0, c, WR * l, 0.0f, g, 1, 0.45f * (1 - smooth((t - 9 - 1.75f * k) / 9)) + 0.5f * gone, SNOW, gone);
-            if (g < 1) { m.sprite(SPARK, true, c * WR * g, hub + (rim - hub) * g, WZ + d * WR * g, 1.0f * (1 - g) + 0.3f, t * 0.2f, SNOW); m.light(c * WR * g, hub + (rim - hub) * g, WZ + d * WR * g, 0.7f, VIOLET, 1 - g); }
-            if (gone > 0 && gone < 1) dust(m, c * WR * (1 - gone), Math.max(0.1f, hub + (rim - hub) * (1 - gone)), WZ + d * WR * (1 - gone), 0.7f, 0.4f, 0.4f, gone, 9, 60 + k, 0.06f);
+            if (g < 1) { m.sprite(SPARK, true, c * WR * g, hub + dy * WR * g, WZ + d * WR * g, 1.0f * (1 - g) + 0.3f, t * 0.2f, SNOW); m.light(c * WR * g, hub + dy * WR * g, WZ + d * WR * g, 0.7f, VIOLET, 1 - g); }
+            if (gone > 0) dust(m, c * WR * (1 - gone), hub + dy * WR * (1 - gone), WZ + d * WR * (1 - gone), 0.7f, 0.4f, 1.6f, gone, 8, 60 + k, 0.07f);
         }
-        float heart = smooth((t - 9) / 4) * (1 - smooth((t - 66) / 6));
+        float heart = smooth((t - 9) / 4) * (1 - smooth((t - 25) / 3));
         Props.thing(m, KIT, FrostweaverModels.HEART, 0, hub + 0.05f, WZ, sin(-turn), 0, cos(turn), cos(turn), 0, sin(turn), WR * 0.5f * heart, -9, 9, 1, 0f, SNOW, 0);
-        // the threads: six thin spokes between the arms, then five rounds that run from arm to arm, sagging between them like a spider's web
-        float half = 0.052f;
-        for (int k = 0; k < 6; k++) {
-            float a = turn + TAU * (k + 0.5f) / 6, c = cos(a), d = sin(a), g = clamp((t - 12.5f - 0.8f * k) / 4); if (g <= 0 || soft >= 1) continue;
-            for (int i = 0; i <= 8; i++) { float r = 0.4f + 5.3f * g * i / 8; at(i, c * r, lies(c * r, d * r, r, t) - fell(i + 9 * k, soft), WZ + d * r, half * 0.8f * (1 - piece(i + 9 * k, soft))); }
+        // the threads: six thin spokes between the arms, then five rounds that run from arm to arm; between two foes the net tears
+        float half = 0.052f * (1 - smooth((t - 26.8f) / 1.8f)), torn = clamp((t - 22.5f) / 2.5f);
+        for (int k = 0; k < 6 && t < 28.6f; k++) {
+            float a = turn + TAU * (k + 0.5f) / 6, c = cos(a), d = sin(a), g = clamp((t - 12.5f - 0.8f * k) / 4); if (g <= 0) continue;
+            int foe = near(c * 3.4f, d * 3.4f);
+            for (int i = 0; i <= 8; i++) { float r = 0.4f + 5.3f * g * i / 8; net(c * r, d * r, r, foe, t); at(i, N[0], Math.max(0.04f, N[1]), WZ + N[2], half * 0.8f); }
             thread(m, 9, false, 0, WHITE);
         }
         for (int q = 0; q < 5; q++) {
-            float g = clamp((t - 14.5f - 1.15f * q) / 4.6f) * 12; if (g <= 0 || soft >= 1) continue;
+            float g = clamp((t - 14.5f - 1.15f * q) / 4.6f) * 12; if (g <= 0 || t >= 28.6f) continue;
             float r0 = ROUND[q], ph = turn + TAU * q / 6;
-            for (int s = 0; s < 12 && s < g; s++) {                              // twelve bows, each a thread of its own, so it can break off
-                float part = clamp(g - s), sunk = fell(100 + 12 * q + s, soft), w = half * (1 - piece(100 + 12 * q + s, soft)); if (w < 0.004f) continue;
+            for (int s = 0; s < 12 && s < g; s++) {                              // twelve bows
+                float part = clamp(g - s), b0 = ph + TAU * s / 12, b1 = b0 + TAU / 12; int foe = near(cos(b0) * r0, sin(b0) * r0);
+                float w = half * (foe == near(cos(b1) * r0, sin(b1) * r0) ? 1 : 1 - torn); if (w < 0.004f) continue;
                 int n = q < 2 ? 2 : 3;
-                for (int i = 0; i <= n; i++) { float f = part * i / n, b = ph + TAU * (s + f) / 12, r = r0 * (1 - 0.10f * sin(PI * f)), x = cos(b) * r, z = sin(b) * r; at(i, x, lies(x, z, r, t) - sunk - 0.10f * sin(PI * f) * (t < 24 ? 1 : 0.3f), WZ + z, w); if (Y[i] < 0.05f) Y[i] = 0.05f; }
+                for (int i = 0; i <= n; i++) { float f = part * i / n, b = ph + TAU * (s + f) / 12, r = r0 * (1 - 0.10f * sin(PI * f)); net(cos(b) * r, sin(b) * r, r, foe, t); at(i, N[0], Math.max(0.05f, N[1] - 0.10f * sin(PI * f) * (1 - torn)), WZ + N[2], w); }
                 thread(m, n + 1, false, s * 0.3f, WHITE);
                 if (part < 1) { shine(m, n + 1, 5, VIOLET, 0.7f); m.sprite(SPARK, true, X[n], Y[n], Z[n], 0.55f, t * 0.3f, SNOW); }
             }
         }
-        // it freezes: clear ice between the threads, and a wave of cold light
-        float glass = smooth((t - 27) / 4) * (1 - smooth((t - 54) / 8));
-        if (glass > 0.01f) {
-            for (int i = 0; i <= 12; i++) { float a = turn + TAU * i / 12, c = cos(a), d = sin(a); for (int q = -1; q < 5; q++) { float r = q < 0 ? 0.05f : ROUND[q] * (i % 2 == 0 ? 1 : 0.985f); m.node(c * r, lies(c * r, d * r, r, t) - 0.03f, WZ + d * r, 0.5f, 0.5f, alpha((i + q) % 2 == 0 ? PALE : ICE_, glass * (0.26f + 0.20f * ((i + q + 1) % 2)))); } }
-            m.net(SOFT, false, 6);
+        for (int i = 0; i < foes; i++) cocoon(m, t, i, FOE[i * 2], WZ + FOE[i * 2 + 1]);
+        for (int i = 0, n = 7 - Math.min(foes, 5); i < n; i++) {                       // the ground freezes with them: ice stands up round the spot
+            float a = turn + i * TAU / n + 0.4f, r = 3.3f + 1.6f * rnd(i, 41), x = cos(a) * r, z = sin(a) * r, g = ease((t - 25.6f - 0.35f * r) / 4), gone = smooth((t - 57 - 5 * rnd(i, 42)) / 7); int f = near(x, z); if (g <= 0 || gone >= 1 || len(x - FOE[f * 2], 0, z - FOE[f * 2 + 1]) < 1.6f) continue;
+            float s = 0.9f + 0.7f * rnd(i, 43); Props.thing(m, KIT, FrostweaverModels2.ICEFOOT, x, -s * (1 - g) - 1.1f * s * gone, WZ + z, 0, 1, 0, cos(i * 2.1f), 0, sin(i * 2.1f), s, 1 - g + 1.1f * gone, 9, 1, 0.5f * (1 - g), SNOW, 0);
         }
-        if (t > 27 && t < 36) { float u = (t - 27) / 9; m.light(0, 1.6f, WZ, 3.2f * (1 - u), VIOLET, 0.5f * (1 - u)); }
-        // frost flowers open on the knots, from the middle outwards, and close into dust
-        for (int k = 0; k < 13; k++) {
-            int q = k == 0 ? 0 : k < 7 ? 1 : 3; float a = turn + TAU * (k < 7 ? k : k + 0.5f) / 6, r = k == 0 ? 0 : ROUND[q], x = cos(a) * r, z = sin(a) * r, g = ease((t - 28.5f - 1.1f * q - 0.4f * (k % 3)) / 6), gone = clamp((t - 53 - 1.0f * (k * 5 % 13)) / 6), s = (k == 0 ? 2.8f : k < 7 ? 1.6f : 1.5f) * g * (1 - gone * gone);
-            if (s < 0.03f) continue;
-            float y = lies(x, z, r, t), lean = k == 0 ? 0 : 0.30f, l = (float) Math.sqrt(1 + lean * lean), b = a + (1 - g) * 2.2f, c0 = cos(b), d0 = sin(b), ux = cos(a) * lean / l, uy = 1 / l, uz = sin(a) * lean / l, dot = c0 * ux + d0 * uz, sx = c0 - ux * dot, sy = -uy * dot, sz = d0 - uz * dot, sl = len(sx, sy, sz);
-            Props.thing(m, KIT, FrostweaverModels.FLOWER, x, y, WZ + z, ux, uy, uz, sx / sl, sy / sl, sz / sl, s, 0, 9, 1, 0.75f * (1 - g) + gone * 0.6f, WHITE, 0);
-            if (g < 1) m.sprite(SPARK, true, x, y + 0.25f, WZ + z, 0.9f * (1 - g) + 0.2f, a, SNOW);
-            if (gone > 0) dust(m, x, y, WZ + z, 0.55f * s + 0.3f, 0.5f, 0.6f, gone, 8, 80 + k, 0.06f);
-        }
-        dust(m, 0, 0.6f, WZ, 6.2f, 2.0f, 1.6f, (t - 28) / 24, 24, 5, 0.075f);
-        dust(m, 0, 0.5f, WZ, 6.0f, 2.2f, 1.8f, (t - 55) / 22, 44, 25, 0.085f);
+        dust(m, 0, 0.6f, WZ, 6.2f, 4.6f, 3.6f, (t - 24) / 26, 34, 5, 0.075f);
+        dust(m, 0, 0.5f, WZ, 6.0f, 2.2f, 1.8f, (t - 57) / 20, 30, 25, 0.085f);
         m.hold(-1);
+    }
+    /** One foe, wound up: the bands run round them from the feet to the crown while the threads close, they are jerked tight at the landing, ice grows up round the feet and frost flowers open; at the end it cracks, and falls as snow. */
+    private static void cocoon(MagicMesh m, float t, int i, float x, float z) {
+        float wound = clamp((t - 24.2f) / 3.6f), gone = clamp((t - 57 - 0.5f * (i % 4)) / 9), jerk = t > 27.6f && t < 32 ? 0.05f * sin((t - 27.6f) * 3.2f) * (1 - (t - 27.6f) / 4.4f) : 0, k = SNUG * (1.10f - 0.10f * smooth((t - 25.5f) / 2.3f) - jerk), yaw = 0.25f * (i % 3 - 1) + 3.2f * (1 - ease(wound));
+        if (wound > 0 && gone < 1) {
+            Props.thing(m, KIT, FrostweaverModels2.COCOON, x, 0.01f, z, 0, 1, 0, cos(yaw), 0, sin(yaw), k, 0, 2.4f * smooth(wound), 1, 0.45f * clamp(1 - (t - 27.5f) / 3) + 0.5f * smooth((t - 55) / 4), SNOW, gone);
+            float ice = ease((t - 26.4f) / 4);
+            if (ice > 0) Props.thing(m, KIT, FrostweaverModels2.ICEFOOT, x, -1.0f * (1 - ice) - 1.1f * gone * gone, z, 0, 1, 0, cos(i * 1.7f), 0, sin(i * 1.7f), 1.6f, 0.8f * (1 - ice) + 0.88f * gone * gone, 9, 1, 0.5f * (1 - ice), SNOW, 0);
+        }
+        // the cords: the threads of the net, wound round the body from both sides, crossing in diamonds; when it cracks they come off and fall
+        float soft = clamp((t - 56 - 0.5f * (i % 4)) / 11); int many = foes < 4 ? 3 : foes < 6 ? 2 : 1, n = m.some(10, 6);
+        if (wound > 0.15f && soft < 1) for (int c = 0; c < 2 * many; c++) {
+            float s = c < many ? 1 : -1, last = clamp((wound - 0.15f) / 0.85f);
+            for (int q = 0; q <= n; q++) { float f = last * q / n, y = 0.10f + 2.18f * f, a = s * (4.4f * f + 1.1f * (1 - ease(wound))) + TAU * (c % many + 0.25f * (1 - s)) / many, w = (c < many ? 1.10f : 1.14f) * k + 0.5f * piece(q + 11 * c + 40 * i, soft); at(q, x + cos(a) * girth(y, 1) * w, Math.max(0.05f, y * k - fell(q + 11 * c + 40 * i, soft)), z + sin(a) * girth(y, 2) * w, 0.050f * (1 - piece(q + 11 * c + 40 * i, soft))); }
+            thread(m, n + 1, false, 0, WHITE);
+        }
+        if (wound > 0 && wound < 1) { float a = t * 2.6f + i, y = 2.4f * smooth(wound); m.sprite(SPARK, true, x + cos(a) * 0.7f, y, z + sin(a) * 0.6f, 0.6f, t * 0.3f, SNOW); }
+        if (t > 27 && t < 35) { float u = (t - 27) / 8; m.light(x, 1.25f, z, 1.9f * (1 - 0.4f * u), VIOLET, 0.55f * (1 - u)); }
+        for (int f = 0, buds = foes < 3 ? 3 : foes < 5 ? 2 : foes < 7 ? 1 : 0; f < buds; f++) {                        // frost flowers where the threads are knotted: at the heart, on the shoulder, at the hip
+            float a = f == 0 ? -1.75f : f == 1 ? 0.35f : 2.3f, y = f == 0 ? 1.34f : f == 1 ? 1.62f : 0.86f, g = ease((t - 29.0f - 1.6f * f - 0.4f * i) / 5), shut = clamp((t - 54 - 0.8f * f) / 5), s = (f == 0 ? 0.80f : 0.62f) * g * (1 - shut * shut); if (s < 0.03f) continue;
+            float c = cos(a), d = sin(a), l = 0.94f, px = x + c * girth(y, 1) * SNUG * 1.10f, pz = z + d * girth(y, 2) * SNUG * 1.10f, b = (1 - g) * 2.2f, sx = -d, sz = c, tx = -0.34f * c, ty = l, tz = -0.34f * d;
+            Props.thing(m, KIT, FrostweaverModels.FLOWER, px, y * SNUG, pz, c * l, 0.34f, d * l, sx * cos(b) + tx * sin(b), ty * sin(b), sz * cos(b) + tz * sin(b), s, 0, 9, 1, 0.75f * (1 - g) + shut * 0.6f, WHITE, 0);
+            if (g < 1) m.sprite(SPARK, true, px + c * 0.2f, y * SNUG, pz + d * 0.2f, 0.8f * (1 - g) + 0.15f, a, SNOW);
+        }
+        if (gone > 0) dust(m, x, 1.9f * (1 - gone) + 0.2f, z, 0.9f, 0.6f, 0.9f, gone, foes < 4 ? 14 : 7, 80 + i, 0.08f);
     }
     /** Ferns of frost on the ground, each in its own slice of the circle; they grow out of the middle with {@code on}. */
     private static void ferns(MagicMesh m, float turn, float y, float r, int many, float on, float t, boolean light) {
@@ -215,23 +238,23 @@ final class FrostweaverMoves {
     private static float piece(int i, float soft) { return smooth((soft - 0.55f * rnd(i, 7)) / 0.4f); }
 
     private static final float[][] ARMS = {{0, 78, 6, 2, 46, 4, -4}, {3, 71, 6, 2, 39, 4, -4}, {9, 138, 20, 0, 138, 20, 0}, {21, 146, 30, 0, 146, 30, 0}, {28, 58, 26, 8, 58, 26, 8}, {33, 52, 24, 8, 52, 24, 8}, {52, 48, 26, 8, 48, 26, 8}, {58, 66, 34, 0, 66, 34, 0}, {70, 78, 6, 2, 46, 4, -4}};
-    /** Two long threads from each hand hold the flake in the sky and draw it down: the pose of winters_weave.py. */
+    /** Two long threads from each hand hold the flake in the sky and draw the net down and tight; from then on they run to the bound foes: the pose of winters_weave.py. */
     private static void links(MagicMesh m, float t) {
         float on = smooth((t - 4) / 4) * (1 - smooth((t - 50) / 6)); if (on < 0.03f) return;
         int k = 0; while (k < ARMS.length - 2 && t > ARMS[k + 1][0]) k++;
         float[] a = ARMS[k], b = ARMS[k + 1]; float f = clamp((t - a[0]) / (b[0] - a[0])); f = b[0] == 28 ? (float) Math.pow(f, 2.2) : smooth(f);
-        float fly = smooth((t - 3) / 6.5f), out = smooth((t - 9) / 6);
+        float fly = smooth((t - 3) / 6.5f), out = smooth((t - 9) / 6), taut = smooth((t - 21) / 7);
         for (int s = -1; s <= 1; s += 2) {
             int o = s < 0 ? 1 : 4; hand(s, mix(a[o], b[o], f), mix(a[o + 1], b[o + 1], f), mix(a[o + 2], b[o + 2], f)); float hx = H[0], hy = H[1], hz = H[2];
             for (int j = 0; j < 2; j++) {
-                float r = WR * (j == 0 ? 0.55f : 0.86f) * out, g = -PI / 2 + s * (0.55f + 0.35f * j), x = cos(g) * r, z = sin(g) * r, y = t < 9.5f ? above(fly) : rise + (t < 20 ? WY - 0.10f * r : lies2(x, z, r, t));
-                float ex = x, ey = y, ez = t < 9.5f ? mix(0.8f, WZ + shift, fly) : WZ + shift + z; int n = 12;
-                for (int i = 0; i <= n; i++) { float e = i / (float) n; at(i, mix(hx, ex, e), mix(hy, ey, e) - (0.35f + 0.12f * j) * 4 * e * (1 - e) * (t < 21 ? 1 : 0.4f), mix(hz, ez, e), 0.030f * on); }
+                float r = WR * (j == 0 ? 0.55f : 0.86f) * out, g = -PI / 2 + s * (0.55f + 0.35f * j), x = cos(g) * r, z = sin(g) * r, y = t < 9.5f ? above(fly) : rise + hangs(r); int foe = foes == 1 ? 0 : ((s < 0 ? 0 : 1) + 2 * j) % foes;
+                if (taut > 0) { float to = j == 0 ? 1.50f : 0.95f; x = mix(x, FOE[foe * 2] + s * 0.30f, taut); z = mix(z, FOE[foe * 2 + 1] - 0.42f, taut); y = mix(y, rise + to, taut); }
+                float ez = t < 9.5f ? mix(0.8f, WZ + shift, fly) : WZ + shift + z; int n = 12;
+                for (int i = 0; i <= n; i++) { float e = i / (float) n; at(i, mix(hx, x, e), mix(hy, y, e) - (0.35f + 0.12f * j) * 4 * e * (1 - e) * (1 - 0.9f * taut), mix(hz, ez, e), 0.034f * on); }
                 real = true; thread(m, n + 1, false, t * 0.15f, WHITE); real = false;
             }
         }
     }
-    private static float lies2(float x, float z, float r, float t) { foes = 0; return lies(x, z, r, t); }
     /** The height of the loom on its way from the hands to the sky over the spot. */
     private static float above(float f) { return mix(0.92f, WY + rise, f) + 1.6f * sin(PI * f) * (1 - f); }
 
@@ -404,41 +427,65 @@ final class FrostweaverMoves {
         for (int i = 0; i < n; i++) {
             float x, y, z;
             if (m.places < 0) { x = EX[i * 2]; y = 0; z = EX[i * 2 + 1]; } else if (m.places == 0) { x = 0; y = 0; z = 8; } else { x = m.place[i * 3]; y = m.place[i * 3 + 1]; z = m.place[i * 3 + 2]; }
-            sewn(m, t - 0.35f * i, i, x, y, z);
+            sewn(m, t, i, x, y, z);
         }
     }
-    /** Two plaited bands of ice thread over one foe, a cross from wherever you look: they fly in as threads, wrap round, are pulled tight, crack and fall as frost. */
-    private static void sewn(MagicMesh m, float t, int salt, float px, float py, float pz) {
-        m.facing(px, py + 1, pz, F10); float rx = F10[3], rz = F10[5], fx = -rz, fz = rx;                         // your right there, and the level way to you
-        if (fx * F10[0] + fz * F10[2] < 0) { fx = -fx; fz = -fz; }
-        float pull = smooth((t - 18) / 2.2f), size = 1.0f - 0.20f * pull + (t > 20 && t < 24 ? 0.02f * sin(t * 5) : 0), crack = clamp((t - 23) / 11), wide = mix(0.15f, 0.105f, pull);
-        for (int b = 0; b < 2; b++) {
-            float s = b == 0 ? 1 : -1, g = clamp((t - 11.0f - 0.8f * b) / 2.2f), on = clamp((t - 9.0f - 0.8f * b) / 2.3f);
-            if (on > 0 && t < 16.5f) {                                             // the thread on its way
-                hand((int) s, 82, 6, 4); float hx = H[0], hy = H[1], hz = H[2], tx = px - s * rx * 1.05f, ty = py + 0.1f, tz = pz - s * rz * 1.05f, tail = smooth((t - 12.3f - 0.8f * b) / 2);
-                if (tail < 1) { for (int i = 0; i <= 12; i++) { float f = mix(tail, on, i / 12f); at(i, mix(hx, tx, f) + s * 0.5f * sin(PI * f), mix(hy, ty, f) + 1.5f * sin(PI * f), mix(hz, tz, f), 0.034f * sin(PI * (0.05f + 0.9f * i / 12f))); } thread(m, 13, false, -t * 0.4f, WHITE); shine(m, 13, 4, VIOLET, 0.6f); if (on < 1) m.sprite(SPARK, true, X[12], Y[12], Z[12], 0.5f, t * 0.3f, SNOW); }
-            }
-            if (g <= 0 || crack >= 1) continue;
-            // round the body once, a slanted ring that lies close: three threads that pass over and under each other; when it breaks every thread snaps into short curls that fall
-            int seg = 15, piece = 3; float ux = s * rx * 0.56f, uz = s * rz * 0.56f, wx = -s * rx * 0.66f, wz = -s * rz * 0.66f, h = size * (1 + 0.10f * (1 - g));         // along the band, and across it
-            if (crack < 0.3f) { for (int i = 0; i <= seg; i++) { float th = -1.9f + TAU * g * i / seg, c = sin(th), d = cos(th); m.point(px + ux * c * h + fx * d * 0.40f, py + 1.06f + 0.46f * c * h, pz + uz * c * h + fz * d * 0.40f, wide * 1.7f, alpha(0xFF5A50B0, 0.7f * (1 - crack / 0.3f))); } m.ribbon(SOFT, false, 0, 0.5f); }
-            for (int j = 0; j < 3; j++) for (int part = 0; part < (crack > 0 ? seg / piece : 1); part++) {
-                float e = crack > 0 ? clamp((crack - 0.35f * rnd(part + 7 * j + 40 * b, 31 + salt)) / 0.6f) : 0; if (e >= 1) continue;
-                int from = crack > 0 ? part * piece : 0, k = crack > 0 ? piece : seg; float drop = 1.5f * e * e, fling = 0.45f * ease(e), left = 1 - smooth(e);
-                for (int i = 0; i <= k; i++) {
-                    float f = (from + i) / (float) seg, th = -1.9f + TAU * g * f, c = sin(th), d = cos(th), w = g * f * TAU * 3 + j * TAU / 3, o = wide * 0.95f * sin(w), out = 1 + 0.10f * cos(w) + fling, curl = 0.16f * e * sin(i * 1.9f + j);
-                    at(i, px + (ux * c * h + fx * d * 0.40f) * out + wx * o, Math.max(py + 0.05f, py + 1.06f + 0.46f * c * h + 0.69f * o - drop + curl), pz + (uz * c * h + fz * d * 0.40f) * out + wz * o, 0.060f * left * (e > 0 && (i == 0 || i == k) ? 0.35f : 1));
-                }
-                thread(m, k + 1, false, 0, j % 2 == 0 ? WHITE : 0xFFC6CCFF);
-            }
-            if (g < 1) { float th = -1.9f + TAU * g, c = sin(th), d = cos(th); m.sprite(SPARK, true, px + ux * c * h + fx * d * 0.5f, py + 1.06f + 0.46f * c * h, pz + uz * c * h + fz * d * 0.5f, 0.75f, t * 0.4f, SNOW); }
+    /** The way of the needle over one foe (your right, up, towards you): up through the air low on the left, slantwise over them, in again high on the right, down behind them, out low on the right, slantwise over the first thread, in high on the left and away. */
+    private static final float[] SEW = {-1.22f, 0.02f, -0.55f, -1.25f, 0.10f, 0.28f, -0.62f, 0.68f, 0.62f, 0.02f, 1.24f, 0.70f, 0.66f, 1.80f, 0.60f, 1.25f, 2.36f, 0.24f, 1.32f, 2.36f, -0.46f, 1.36f, 1.24f, -0.72f, 1.30f, 0.12f, -0.46f, 1.25f, 0.10f, 0.28f, 0.62f, 0.68f, 0.68f, -0.02f, 1.24f, 0.80f, -0.66f, 1.80f, 0.66f, -1.25f, 2.36f, 0.24f, -1.36f, 2.42f, -0.40f, -1.75f, 2.75f, -0.50f};
+    private static final int LAST = SEW.length / 3 - 1;
+    private static float qx, qz, wx, wz, bx, by, bz, wide, slack;
+    /** A place on that way, {@code u} 0..LAST: a round curve through the points. While it is slack the slants hang down and away from the body. */
+    private static void sew(float u) {
+        int i = Math.max(0, Math.min(LAST - 1, (int) u)); float f = u - i, a = 0, b = 0, c = 0;
+        for (int k = -1; k < 3; k++) {
+            float w = k == -1 ? f * (-0.5f + f * (1 - 0.5f * f)) : k == 0 ? 1 + f * f * (-2.5f + 1.5f * f) : k == 1 ? f * (0.5f + f * (2 - 1.5f * f)) : f * f * (-0.5f + 0.5f * f); int p = Math.max(0, Math.min(LAST, i + k)) * 3;
+            a += w * SEW[p]; b += w * SEW[p + 1]; c += w * SEW[p + 2];
         }
-        float gold = smooth((t - 16.5f) / 1.5f) * (1 - smooth((t - 23) / 3));      // one gold stitch holds them together
-        if (gold > 0.02f) for (int k = 0; k < 2; k++) { float s = k == 0 ? 1 : -1, q = 0.24f * (1 - 0.15f * pull), o = 0.52f; at(0, px - rx * q + fx * o, py + 1.06f - s * q, pz - rz * q + fz * o, 0.055f * gold); at(1, px + fx * (o + 0.05f), py + 1.06f, pz + fz * (o + 0.05f), 0.065f * gold); at(2, px + rx * q + fx * o, py + 1.06f + s * q, pz + rz * q + fz * o, 0.055f * gold); thread(m, 3, true, 0, WHITE); }
-        if (t > 12.5f && t < 18) m.light(px + fx * 0.6f, py + 1.05f, pz + fz * 0.6f, 1.1f, VIOLET, 0.6f * (1 - Math.abs(t - 14.5f) / 3.5f));
-        if (t > 19.4f && t < 24) m.light(px + fx * 0.6f, py + 1.05f, pz + fz * 0.6f, 1.2f, ICE_, 0.7f * (1 - Math.abs(t - 21.5f) / 2.5f));
-        dust(m, px, py + 0.5f, pz, 0.9f, 1.7f, 1.5f, (t - 22.5f) / 15, 26, 50 + salt, 0.07f);
-        for (int i = 0; i < 5 && t > 22.5f && t < 32; i++) { float u = (t - 22.5f) / 9.5f, a = i * 1.257f; puff(m, px + cos(a) * (0.4f + 0.5f * u), py + 1.3f - 0.9f * u + 0.2f * sin(i * 2), pz + sin(a) * (0.4f + 0.5f * u), 0.4f + 0.4f * u, i % 2 == 0 ? SNOW : ICE_, 0.55f * (1 - u)); }
+        float loose = slack * Math.max(sin(PI * clamp((u - 1) / 4)), sin(PI * clamp((u - 9) / 4)));
+        a *= wide; b = 1.22f + (b - 1.22f) * wide - 0.40f * loose; c += 0.55f * loose;
+        H[0] = bx + qx * a + wx * c; H[1] = Math.max(by + 0.03f, by + b); H[2] = bz + qz * a + wz * c;
+    }
+    /** One foe, sewn to the air with one running thread: the needle takes it from a finger over to them, stitches the cross and is gone; at the landing the thread is jerked tight, at the closing of the fists once more, and it cracks and falls as frost. */
+    private static void sewn(MagicMesh m, float t, int salt, float px, float py, float pz) {
+        m.facing(px, py + 1, pz, F10); qx = F10[3]; qz = F10[5]; wx = -qz; wz = qx;                              // your right there, and the level way to you
+        if (wx * F10[0] + wz * F10[2] < 0) { wx = -wx; wz = -wz; }
+        float come = smooth((t - 5.4f) / 3.2f), head = LAST * clamp((t - 8.4f) / 4.4f), tight = smooth((t - 11.8f) / 1.4f), pull = smooth((t - 18) / 2.2f), crack = clamp((t - 23) / 11), shiver = 0.03f * (span(t, 13, 13.4f, 13.6f, 16) + span(t, 20, 20.4f, 20.6f, 23)) * sin(t * 5);
+        if (come <= 0) return;
+        bx = px; by = py; bz = pz; slack = 1 - tight; wide = 1.12f - 0.12f * tight - 0.14f * pull + shiver;
+        float half = 0.044f;
+        // the long thread from the hand to the first stitch: it swings over in an arc, and is straight as a string once it is pulled
+        float gone = smooth((t - 21.5f) / 2);
+        if (gone < 1) {
+            finger(salt % 2 == 0 ? -1 : 1, salt < 2 ? 1 : 2, 1, t); float hx = H[0], hy = H[1], hz = H[2]; sew(0); float tx = H[0], ty = H[1], tz = H[2], high = 1.3f * (1 - 0.94f * smooth((t - 9.5f) / 3.5f)); int n = m.some(12, 6);
+            for (int i = 0; i <= n; i++) { float f = mix(gone, come, i / (float) n); at(i, mix(hx, tx, f), mix(hy, ty, f) + high * sin(PI * f), mix(hz, tz, f), half * 0.62f); }
+            thread(m, n + 1, false, -t * 0.4f, WHITE); if (t < 13) shine(m, n + 1, 4, VIOLET, 0.5f);
+            if (head <= 0) pin(m, X[n], Y[n], Z[n], X[n - 1], Y[n - 1], Z[n - 1], t);
+        }
+        if (head <= 0 || crack >= 1) return;
+        // where it goes through the air: a dark eye with a breath of frost in each of the four corners
+        for (int k = 0; k < 4; k++) { float u = k == 0 ? 0.6f : k == 1 ? 5.5f : k == 2 ? 8.6f : 13.5f, on = clamp((head - u) * 2) * (1 - smooth(crack * 2)); if (on <= 0) continue; sew(u); m.sprite(SOFT, false, H[0], H[1], H[2], 0.27f, 0, alpha(DEEP, 0.95f * on)); float e = (t - 8.4f - u * 4.4f / LAST) / 4; if (e < 1) m.sprite(SPARK, true, H[0], H[1], H[2], 0.75f * (1 - e), t * 0.2f + k, SNOW); }
+        int seg = m.some(30, 16);
+        if (crack < 0.3f) { for (int s = 0; s < 2; s++) { float from = s == 0 ? 1 : 9, to = Math.min(head, from + 4); if (to <= from) continue; for (int i = 0; i <= 5; i++) { sew(mix(from, to, i / 5f)); m.point(H[0] - wx * 0.05f, H[1], H[2] - wz * 0.05f, 0.17f, alpha(DEEP, 0.62f * (1 - crack / 0.3f))); } m.ribbon(SOFT, false, 0, 0.5f); } }
+        float flash = Math.max(span(t, 12, 13, 13.4f, 17), span(t, 19.4f, 20.2f, 20.6f, 23));
+        for (int j = 0; j < 2; j++) for (int part = 0; part < (crack > 0 ? seg / 3 : 1); part++) {               // two plies side by side; when it breaks, short ends that curl and fall
+            float e = crack > 0 ? clamp((crack - 0.35f * rnd(part + 11 * j, 31 + salt)) / 0.6f) : 0; if (e >= 1) continue;
+            int from = part * 3, k = crack > 0 ? 3 : seg; float drop = 1.6f * e * e, off = (j == 0 ? -1 : 1) * 0.040f;
+            for (int i = 0; i <= k; i++) {
+                float u = head * (from + i) / seg, slant = u > 9 ? -1 : 1; sew(u); float w = off * (u > 5.4f && u < 8.7f ? 0.3f : 1), curl = 0.16f * e * sin(i * 1.9f + j + part);
+                at(i, H[0] - qx * w * 0.7f * slant + wx * 0.35f * e, Math.max(py + 0.04f, H[1] + w * 0.7f - drop + curl), H[2] - qz * w * 0.7f * slant + wz * 0.35f * e, half * (u > 5.4f && u < 8.7f ? 0.55f : 1) * (1 - smooth(e)) * (e > 0 && (i == 0 || i == k) ? 0.35f : 1));
+            }
+            thread(m, k + 1, false, 0, j == 0 ? WHITE : 0xFFC6CCFF); if (crack <= 0 && j == 0) shine(m, k + 1, 4, ICE_, 0.35f + 0.5f * flash);
+        }
+        if (head < LAST) { sew(head); float x = H[0], y = H[1], z = H[2]; sew(Math.max(0, head - 0.5f)); pin(m, x, y, z, H[0], H[1], H[2], t); }
+        else { float away = smooth((t - 16) / 3); if (away < 1) { sew(LAST); float x = H[0], y = H[1], z = H[2]; sew(LAST - 0.6f); float dx = x - H[0], dy = y - H[1], dz = z - H[2]; pinned(m, x, y, z, dx, dy, dz, away); } }
+        dust(m, px, py + 0.5f, pz, 0.9f, 1.7f, 1.5f, (t - 22.5f) / 15, 22, 50 + salt, 0.07f);
+        for (int i = 0; i < 4 && t > 22.5f && t < 32; i++) { float u = (t - 22.5f) / 9.5f, a = i * 1.571f; puff(m, px + cos(a) * (0.5f + 0.5f * u), py + 1.3f - 0.9f * u + 0.3f * sin(i * 2), pz + sin(a) * (0.5f + 0.5f * u), 0.35f + 0.4f * u, i % 2 == 0 ? SNOW : ICE_, 0.45f * (1 - u)); }
+    }
+    /** The needle with its point ahead of x y z, coming from the other place. */
+    private static void pin(MagicMesh m, float x, float y, float z, float fromX, float fromY, float fromZ, float t) { pinned(m, x, y, z, x - fromX, y - fromY, z - fromZ, 0); m.sprite(SPARK, true, x, y, z, 0.34f, t * 0.4f, SNOW); }
+    private static void pinned(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float gone) {
+        float l = Math.max(1e-4f, len(dx, dy, dz)); dx /= l; dy /= l; dz /= l; float h = Math.max(1e-3f, (float) Math.sqrt(dx * dx + dz * dz)), size = 1.25f;
+        Props.thing(m, KIT, FrostweaverModels2.NEEDLE, x + dx * size, y + dy * size, z + dz * size, -dx, -dy, -dz, dz / h, 0, -dx / h, size, -1, 2, 1, 0.8f * gone, SNOW, gone);
     }
 
     // ------------------------------------------------------------------ Frost Shawl

@@ -44,7 +44,8 @@ public final class GachaCardInfo {
                 l.add(new Line(2, r.name() + "  [" + r.kind().name().toLowerCase(java.util.Locale.ROOT) + "]"));
                 l.add(new Line(3, r.text()));
             }
-        } else for (String s : FollowerStatRules.ownSkills(c.id())) l.add(new Line(2, pretty(s)));
+        } else if (FollowerStatRules.ownSkills(c.id()).isEmpty()) l.add(new Line(1, "Its own skills are still being made; until then it fights with its weapon."));
+        else for (String s : FollowerStatRules.ownSkills(c.id())) l.add(new Line(2, pretty(s)));
         l.add(new Line(0, RANK_WORD[Math.max(0, Math.min(4, tier))] + " rank skills (always on)"));
         StringBuilder row = new StringBuilder();
         for (String s : FollowerStatRules.skills(tier)) { if (row.length() > 0) row.append(", "); row.append(pretty(s)); }

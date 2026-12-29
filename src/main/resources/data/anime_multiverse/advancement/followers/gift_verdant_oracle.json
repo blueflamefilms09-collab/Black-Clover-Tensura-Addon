@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/verdant_oracle",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.gift_verdant_oracle.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.gift_verdant_oracle.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_gift_verdant_oracle": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.gift",
+        "arg": "verdant_oracle"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_gift_verdant_oracle"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

@@ -11,6 +11,8 @@ public final class FollowerLookPose {
     public final float[] m = new float[MAX * 12];
     /** What the move that is being cast adds to the turn of every group; whoever fills it empties it again. */
     public final float[] cast = new float[MAX * 3];
+    /** ... and what an animal's own movement adds to the place of every group, in blocks ({@link BeastMotion}); emptied the same way. */
+    public final float[] shift = new float[MAX * 3];
     private final float[] r = new float[9], s = new float[9], t = new float[9];
 
     /**
@@ -29,6 +31,8 @@ public final class FollowerLookPose {
                 case 3 -> Math.max(Math.abs(right), Math.abs(left));
                 case 4 -> Math.max(0f, speed);
                 case 5 -> right;
+                case 6 -> -limb[FollowerFxData.HEAD * 3 + 1];     // where the head looks: an animal's neck shares the turn (the bake turns a yaw round)
+                case 7 -> limb[FollowerFxData.HEAD * 3];
                 default -> 0f;
             };
             walk = Math.max(-g.cap, Math.min(g.cap, walk));
@@ -55,7 +59,7 @@ public final class FollowerLookPose {
                 m[o + a * 4] = x;
                 m[o + a * 4 + 1] = y;
                 m[o + a * 4 + 2] = z;
-                m[o + a * 4 + 3] = g.pivot[a] + g.bob[a] * bob - x * g.pivot[0] - y * g.pivot[1] - z * g.pivot[2];
+                m[o + a * 4 + 3] = g.pivot[a] + g.bob[a] * bob + shift[i * 3 + a] - x * g.pivot[0] - y * g.pivot[1] - z * g.pivot[2];
             }
             if (g.parent >= 0) under(g.parent * 12, o);
         }

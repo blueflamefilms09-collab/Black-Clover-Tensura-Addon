@@ -72,6 +72,9 @@ def sheet():
     for _ in range(46): a, q = g.rand() * 6.28, 20 * math.sqrt(g.rand()); x, y, z = 32 + math.cos(a) * q, 32 + math.sin(a) * q, g.uniform(4, 9) * (1.25 - q / 30); r = np.hypot(X - x, Y - y); m = r < z; al[m] = 1; sh[m] = (1 - r[m] / z) * .7 + .3 * (1 - (Y[m] - y) / z) * .5 + .2
     sh = np.clip(sh, 0, 1)[..., None]; soft("foam", H(0x6FB8AC) * (1 - sh) + H(0xF4FFFA) * sh, al)
     v = np.abs(blobs(64, 64, 10, 46) - .5) + 0; v2 = np.abs(blobs(64, 64, 14, 47) - .5); al = np.clip(1.15 - np.minimum(v, v2) * 13, 0, 1) * np.clip((32 - np.hypot(*(np.mgrid[0:64, 0:64] - 31.5))) / 8, 0, 1); x, y, *_ = AT["ripple"]; P[y:y + 64, x:x + 64, :3] = 255; P[y:y + 64, x:x + 64, 3] = al * 255
+    # the reef gone white: the sea fan and a patch of polyps, over the corner of the light net (HarpoonerMoves.show, bleach)
+    P[192:256, 192:256] = 0; x, y, *_ = AT["fan"]; c = P[y:y + 48, x:x + 48].copy(); g = c[..., :3].mean(-1, keepdims=True); c[..., :3] = np.clip(H(0xF6EFDF) * (.72 + g / 700) + 14, 0, 255); P[192:240, 192:240] = c
+    x, y, *_ = AT["red"]; c = P[y:y + 16, x:x + 16].copy(); g = c[..., :3].mean(-1, keepdims=True); c[..., :3] = np.clip(H(0xF4ECDA) * (.74 + g / 520), 0, 255); P[192:208, 240:256] = c
     x, y, *_ = AT["mist"]; r = np.hypot(*(np.mgrid[0:32, 0:32] - 15.5)) / 15.5; P[y:y + 32, x:x + 32, :3] = 255; P[y:y + 32, x:x + 32, 3] = 255 * np.clip(1 - r, 0, 1) ** 1.2; put("plain", np.zeros((32, 32)), (0xFFFFFF,))
     Image.fromarray(P.clip(0, 255).astype(np.uint8), "RGBA").save(os.path.join(OUT, "magic_kit_harpooner.png"))
 

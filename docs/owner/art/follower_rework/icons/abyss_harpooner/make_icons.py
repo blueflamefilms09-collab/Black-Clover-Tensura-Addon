@@ -53,16 +53,25 @@ MINI = ["T..hHHH..T", ".FhEHHEdF.", "..BHBHBb..", "..kSSSSk..", "..kYSSYk..", ".
 
 
 # ---------------------------------------------------------------- Extra: still
-def fathomtooth(f):                                      # the barbed head comes at us out of a sleeve of dark water, the chain runs back up to the hand
-    s = sea("Extra", mid=(24, 6), hi=(66, 160, 156)); p = Pen(); P = at(5, 27.4, pi * .75)
-    p.poly([P(13, -5.6), P(20, -7.4), P(36, -9), P(36, 9), P(20, 7.4), P(13, 5.6), P(16, 0)], (14, 58, 78)); p.poly([P(17, -4), P(24, -5.4), P(36, -6), P(36, 1), P(20, 0)], (30, 104, 118)); s.put(p); p = Pen(); [p.oval(*P(v, u), r, (206, 246, 236)) for v, u, r in ((14, -5.6, 1.4), (17.4, -7, 1.6), (14, 5.6, 1.4), (17.4, 7, 1.6), (22, -8, 1), (22, 8, 1))]; s.put(p, False)
-    p = Pen(); chain(p, [P(17 + i * .5, 1.6 * sin(i * .35)) for i in range(40)], IRON, 2.1); s.put(p); p = Pen()
-    for v0, L in ((14.4, 6.4), (9.6, 8)): [p.poly([P(v0 - 2.4, 0), P(v0 + 2.6, w * L), P(v0 + 1.6, 0)], SEA if w > 0 else LIGHT) for w in (-1, 1)]
-    p.poly([P(0), P(9, -4.8), P(12, -1.8), P(17, -1.6), P(17, 1.6), P(12, 1.8), P(9, 4.8)], SEA); p.poly([P(0), P(9, -4.8), P(12, -1.8), P(17, -1.6), P(17, 0)], LIGHT); p.poly([P(4, 0), P(9, -2.4), P(9.6, 0)], W); p.poly([P(4, .4), P(9, 2.6), P(9.6, .4)], DEEP); s.put(p); p = Pen(); p.line([P(16.4, -2.4), P(16.4, 2.4)], BRASS, 2); s.put(p); return finish(s)
+def fathomtooth(f):                                      # the barbed head shoots out of a sleeve of dark water on its chain (1-4), bites (5), the chain snaps straight (6-9) and winds it back
+    o = (30, 21, 12, 4, -3, -4, 0, 0, .6, 0, 1.4, 5, 11, 18, 26, 33)[f]; m = (0, .3, .7, 1, 1, 1, 1, 1, 1, 1, 1, 1, .9, .7, .4, .1)[f]; w = (0, 2, 2.6, 2.4, 2, 1, .2, .7, .2, .5, .3, .2, .2, .2, .2, .2)[f]
+    s = sea("Unique", f, mid=(24, 6), hi=(66, 160, 156)); p = Pen(); P0 = at(5, 27.4, pi * .75); P = at(5 + .707 * o, 27.4 - .707 * o, pi * .75); S = lambda v, u: P0(v + 14 * (1 - m), u * (.35 + .65 * m)); r_ = lambda i: .3 * sin(tau * s.t * 2 + i)
+    p.poly([S(13, -5.6), S(20, -7.4), S(36, -9), S(36, 9), S(20, 7.4), S(13, 5.6), S(16, 0)], (14, 58, 78)); p.poly([S(17, -4), S(24, -5.4), S(36, -6), S(36, 1), S(20, 0)], (30, 104, 118)); s.put(p); p = Pen(); [p.oval(*S(v + r_(i), u + r_(i + 2)), r, (206, 246, 236)) for i, (v, u, r) in enumerate(((14, -5.6, 1.4), (17.4, -7, 1.6), (14, 5.6, 1.4), (17.4, 7, 1.6), (22, -8, 1), (22, 8, 1)))]; s.put(p, False)
+    p = Pen(); chain(p, [P(17 + i * .5, w * sin(i * .35 + f)) for i in range(44)], IRON, 2.1); s.put(p); p = Pen()
+    for v0, L in ((14.4, 6.4), (9.6, 8)): [p.poly([P(v0 - 2.4, 0), P(v0 + 2.6, k * L), P(v0 + 1.6, 0)], SEA if k > 0 else LIGHT) for k in (-1, 1)]
+    p.poly([P(0), P(9, -4.8), P(12, -1.8), P(17, -1.6), P(17, 1.6), P(12, 1.8), P(9, 4.8)], SEA); p.poly([P(0), P(9, -4.8), P(12, -1.8), P(17, -1.6), P(17, 0)], LIGHT); p.poly([P(4, 0), P(9, -2.4), P(9.6, 0)], W); p.poly([P(4, .4), P(9, 2.6), P(9.6, .4)], DEEP); s.put(p); p = Pen(); p.line([P(16.4, -2.4), P(16.4, 2.4)], BRASS, 2); s.put(p)
+    if f in (5, 6, 7): u = f - 4; [bubble(s, 7 + dx * u, 25 + dy * u, 2.2 - u * .4) for dx, dy in ((-1.2, -3.4), (3.6, .4), (1.6, -3.6), (4.4, -1.6))]; f == 5 and glow(s, 6, 26, 6, (60, 110, 100))
+    return finish(s)
 def old_salt(f):                                         # the glass float from their hip, knotted in rope: a lungful of air that has been down for years; a small fish swims in it
     s = sea("Extra", hi=(60, 150, 146)); p = Pen(); p.oval(16, 16.6, 10.8, (24, 112, 108)); p.oval(15.4, 16, 10, (62, 178, 156)); p.oval(14.4, 14.8, 7.6, (112, 222, 194)); p.oval(13.2, 13.2, 4.4, (176, 250, 224)); s.put(p); p = Pen()
     for q in (bez((6, 12.6), (16, 6), (26, 12.6)), bez((6, 20.6), (16, 28.6), (26, 20.6)), bez((14, 6), (3.6, 16), (13, 27)), bez((18, 6), (28.4, 16), (19, 27))): p.line(q, (222, 178, 108), 1)
     s.put(p, False); p = Pen(); p.oval(15.4, 17, 5, (246, 140, 56), 3.4); p.oval(14.8, 16, 3.4, (255, 190, 96), 1.6); p.poly([(19, 17), (23.4, 13.2), (23.4, 20.8)], (220, 92, 44)); s.put(p); dots(s, [(12, 16)], K); dots(s, [(9, 13), (9, 12), (10, 11)], W); p = Pen(); p.oval(16, 5.8, 2.6, (232, 196, 132)); p.cut(16, 5.6, 1.1); s.put(p); [bubble(s, *v) for v in ((26, 7, 1.6), (5.6, 7, 1), (6, 25, 1.3))]; return finish(s)
+def dark_water(f):                                       # black water, and in it the hood itself looks at you: two great round eyes that see down there, fins spread, bone teeth
+    s = sea("Extra", hi=(26, 86, 104), lo=(4, 12, 32), mid=(16, 14), R=18); p = Pen()
+    for v in (-1, 1): p.poly([(16 + v * 9, 9), (16 + v * 14.6, 3.6), (16 + v * 13.4, 9), (16 + v * 15.4, 13), (16 + v * 12.6, 15), (16 + v * 14, 20), (16 + v * 9, 18)], (38, 130, 118)); [p.line([(16 + v * 9, 13), (16 + v * x, y)], LIGHT, .8) for x, y in ((14, 4.4), (14.6, 13), (13.2, 19))]
+    s.put(p); p = Pen(); p.oval(16, 15.4, 11.4, (20, 74, 80), 10.8); p.oval(16, 14, 10.4, HOOD, 9); p.poly([(13, 6), (16, 2.4), (19, 6)], (74, 164, 150)); s.put(p)
+    for x in (10.8, 21.2): p = Pen(); p.oval(x, 13.4, 5, (10, 40, 50)); p.oval(x, 13.4, 4.4, (96, 230, 190)); p.oval(x - .3, 12.9, 3.4, (206, 255, 214)); p.oval(x, 13.4, .95, (8, 24, 36), 3.7); s.put(p); dots(s, [(x - 2.4, 11), (x - 1.4, 11)], W)
+    p = Pen(); p.poly([(6.4, 20.4), (16, 22), (25.6, 20.4), (22, 27.4), (10, 27.4)], (10, 14, 26)); [p.poly([(x - 1.3, y), (x + 1.3, y), (x, y + 4.4)], SHELL) for x, y in ((8.6, 20.6), (12.2, 21.4), (16, 21.8), (19.8, 21.4), (23.4, 20.6))]; s.put(p); [glow(s, x, 13.4, 5.6, (10, 44, 36)) for x in (10.8, 21.2)]; return finish(s)
 
 
 # ---------------------------------------------------------------- Unique row
@@ -166,9 +175,10 @@ def wreck(f):                                            # the bow of a drowned 
 
 
 ICONS = [
-    ("harpooner_fathomtooth", "Fathomtooth", "Extra", "Attack. The barbed head comes out of a sleeve of dark water on its chain.", fathomtooth),
     ("harpooner_old_salt", "Old Salt", "Extra", "Passive. Their glass float: a lungful of air, long under water.", old_salt),
-    ("harpooner_what_the_deep_keeps", "What the Deep Keeps", "Unique", "The hunter under the fish hood; the lure swings past the face. Wakes five passives and holds six attacks.", deep_keeps),
+    ("harpooner_eyes_for_the_dark_water", "Eyes for the Dark Water", "Extra", "Passive. The hood looks at you out of black water; it sees down there.", dark_water),
+    ("harpooner_what_the_deep_keeps", "What the Deep Keeps", "Unique", "The hunter under the fish hood; the lure swings past the face. Wakes five passives and holds seven attacks.", deep_keeps),
+    ("harpooner_fathomtooth", "Fathomtooth", "Unique", "Attack. The barbed head shoots out of a sleeve of dark water on its chain, bites and is wound back.", fathomtooth),
     ("harpooner_anglers_lamp", "Angler's Lamp", "Unique", "Attack. A small light, and then what it is hanging from.", anglers_lamp),
     ("harpooner_drift_net", "Drift Net", "Unique", "Attack. A net with cork floats falls over a foe, closes and is hauled in.", drift_net),
     ("harpooner_diving_bell", "Diving Bell", "Unique", "Attack. The brass bell is let down, the hunter looks out through the glass.", diving_bell),
