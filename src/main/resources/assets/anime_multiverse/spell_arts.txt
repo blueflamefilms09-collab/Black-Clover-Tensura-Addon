@@ -148,29 +148,6 @@ black_moon DARKFX_ZONE=zone:200 !prop
 dimension_slash DARKFX_CAST=hide DARKFX_BURST=hide +slope@18*1.5:46 !prop
 dimension_slash_equinox DARKFX_CAST=hide DARKFX_BURST=hide +slope@48*2.4:46 !prop
 crescent_barrage DARK_SLASH_BLADE=hide DARKFX_BURST=hide +run@9:36
-@ fire book_fire
-exploding_fireball +cast@30>*1.5:33 !shot
-sol_linea +cast@20*1.5:24 !shot
-leo_rugiens FLAMEFX_CAST=hide FLAMEFX_BURST=hide +run@20>:50 !prop
-crimson_lion_king FLAMEFX_CAST=cast:52 FLAMEFX_BURST=hide FLAMEFX_ZONE=hide !prop
-ignis_columna FLAMEFX_ZONE=zone FLAMEFX_BURST=hide
-exploding_fireball/magna +cast@16*1.5:36 !shot
-spiral_flame FLAMEFX_CAST=cast*1.5:24 FLAMEFX_BURST=burst
-wild_bursting_flame FLAMEFX_ZONE=zone:40 FLAMEFX_BURST=hide
-flame_armour FLAMEFX_BURST=hide FLAMEFX_ZONE=hide +frontburst:42
-calderos FLAMEFX_ZONE=zone!:34 FLAMEFX_BURST=hide
-mereoleona_brachium_barrage FLAMEFX_ZONE=burst:42 FLAME_TRAIL=hide FIRE_BURST=hide
-leopold_deep_spiral_flame FIRE_SPIRAL=cast*1.5 FIRE_BURST=zone*1.33:24
-leopold_crimson_eruption FLAMEFX_ZONE=zone:62 FX_FIRE_ERUPTION=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide
-exploding_buckshot FLAMEFX_CAST=cast:30 FLAME_TRAIL=hide FLAMEFX_BURST=hide
-grand_slam FLAMEFX_CAST=cast:24 FLAME_TRAIL=hide FLAMEFX_BURST=burst:26
-shining_flame_cross FIRE_BURST=front*2.286:44 FLAME_TRAIL=hide
-combo_eruption FLAME_TRAIL=hide FIRE_BURST=hide +cast@20>*1.5:34
-gamblers_base_run FLAME_TRAIL=cast*1.5:24
-cinder_jab FIRE_BURST=cast
-prison_kill_buckshot FLAME_TRAIL=cast!:36
-flame_lightning_explosive_cannon FIRE_SPEAR=cast:34
-ultimate_fire FLAMEFX_ZONE=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide +zone~s +zone~0:60
 @ food book_food
 glutton_s_banquet FOOD_MAW=hide FOOD_FX2=front:60 FOOD_FX3=burst
 fork_skewer FOOD_FX1=cast FOOD_FX3=burst
@@ -974,3 +951,30 @@ chimera_tail_lash DEMON_BEAST_FX1=cast:22
 cerberus_triple_bite DEMON_BEAST_FX1=cast!:18 MAGIC_CIRCLE_EXPLOSION=frontburst
 underworld_stampede DEMON_BEAST_FX2=cast:34
 ultimate_demonbeast DEMON_BEAST_FX2=hide DEMON_BEAST_FX3=hide +front~s:262
+@ fire book_fire
+exploding_fireball +cast@30>*1.5:33 !shot
+sol_linea +cast@20*1.5:24 !shot
+leo_rugiens FLAMEFX_CAST=hide FLAMEFX_BURST=hide +run@20>:50 !prop
+crimson_lion_king FLAMEFX_CAST=cast:52 FLAMEFX_BURST=hide FLAMEFX_ZONE=hide !prop
+ignis_columna FLAMEFX_ZONE=zone FLAMEFX_BURST=hide
+ignis_columna/fuegoleon FLAMEFX_ZONE=zone FLAMEFX_BURST=hide
+leo_parma FIRE_PILLAR=zone:62 FIRE_LION=hide FIRE_BURST=hide
+calidos_brachium +cast@8*1.5:34 FLAMEFX_CAST=hide FLAMEFX_BURST=hide
+phoenix_flare FLAMEFX_CAST=cast:24 FLAMEFX_BURST=burst:30 !prop
+exploding_fireball/magna +cast@16*1.5:36 !shot
+spiral_flame FLAMEFX_CAST=cast*1.5:24 FLAMEFX_BURST=burst
+wild_bursting_flame FLAMEFX_ZONE=zone:40 FLAMEFX_BURST=hide
+flame_armour FLAMEFX_BURST=hide FLAMEFX_ZONE=hide +frontburst:42
+calderos FLAMEFX_ZONE=zone!:34 FLAMEFX_BURST=hide
+mereoleona_brachium_barrage FLAMEFX_ZONE=burst:42 FLAME_TRAIL=hide FIRE_BURST=hide
+leopold_deep_spiral_flame FIRE_SPIRAL=cast*1.5 FIRE_BURST=zone*1.33:24
+leopold_crimson_eruption FLAMEFX_ZONE=zone:62 FX_FIRE_ERUPTION=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide
+exploding_buckshot FLAMEFX_CAST=cast:30 FLAME_TRAIL=hide FLAMEFX_BURST=hide
+grand_slam FLAMEFX_CAST=cast:24 FLAME_TRAIL=hide FLAMEFX_BURST=burst:26
+shining_flame_cross FIRE_BURST=front*2.286:44 FLAME_TRAIL=hide
+combo_eruption FLAME_TRAIL=hide FIRE_BURST=hide +cast@20>*1.5:34
+gamblers_base_run FLAME_TRAIL=cast*1.5:24
+cinder_jab FIRE_BURST=cast
+prison_kill_buckshot FLAME_TRAIL=cast!:36
+flame_lightning_explosive_cannon FIRE_SPEAR=cast:34
+ultimate_fire FLAMEFX_ZONE=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide +zone~s +zone~0:60
