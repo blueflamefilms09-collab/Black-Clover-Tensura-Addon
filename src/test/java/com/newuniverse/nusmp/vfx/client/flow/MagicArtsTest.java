@@ -168,6 +168,27 @@ class MagicArtsTest {
         for (int row = 0; row < SpellArts.ROWS.size(); row++) { float b = MagicArts.blow(row, 74); assertTrue(b == -1 || b > 0 && b < 74); }
     }
 
+    /** The colour switch: up once and down once, at most 22 ticks, never two within three seconds, only near; and what the drawings ask for fits in them. */
+    @Test void theScreenTurnsOnceAndBack() {
+        for (int ticks = 0; ticks <= 40; ticks++) {
+            var c = new ScreenColours(0, ticks, 0, 0xFFFFFF);
+            assertTrue(c.ticks() <= ScreenColours.MOST && ScreenColours.MOST < ScreenColours.PAUSE);
+            float before = 0, step = 0; int turns = 0; boolean up = true;
+            for (float t = -1; t < 30; t += 0.1f) {
+                float k = c.strength(t), d = k - before;
+                assertTrue(k >= 0 && k <= 1 && (t < c.ticks() || k == 0), ticks + " at " + t);
+                if (d != 0 && d > 0 != up) { up = !up; turns++; }
+                if (d < 0) step = Math.max(step, -d);
+                before = k;
+            }
+            assertEquals(1, turns, "one wave, no flicker: " + ticks);
+            assertEquals(1, c.strength(ScreenColours.IN), 1e-6);
+            assertTrue(step < 0.06f, "soft out: " + ticks + " " + step);
+        }
+        assertTrue(ScreenColours.may(40, 24, 60) && ScreenColours.may(3, 40, 60) && !ScreenColours.may(25, 25, 60) && !ScreenColours.may(3, 3, 59));
+        for (int row = 0; row < SpellArts.ROWS.size(); row++) { var c = MagicArts.colours(row, 74); assertTrue(c == null || c.at() >= 0 && c.at() < 74, SpellArts.ROWS.get(row).page()); }
+    }
+
     /** An Ultimate is drawn as wide as it hits: its radius in blocks is not cut, and one that rises from the ground is not lifted off it. */
     @Test void anUltimateKeepsItsRadius() {
         for (int row = 0; row < SpellArts.ROWS.size(); row++) {

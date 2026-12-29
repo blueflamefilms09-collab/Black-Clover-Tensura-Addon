@@ -17,13 +17,14 @@ public final class NewLooks {
 
     public static final ModConfigSpec SPEC;
     private static final Map<String, ModConfigSpec.BooleanValue> ARTS = new LinkedHashMap<>();
-    private static final ModConfigSpec.BooleanValue SCREEN;
+    private static final ModConfigSpec.BooleanValue SCREEN, COLOURS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("newLooks");
         for (String art : SpellArts.arts()) ARTS.put(art, b.comment("The spells of this magic in their new look (" + art + "). Off (the default until the owner has said yes) = the look they had before. Damage, cost and range are the same. Takes effect with the next spell, no restart.").define(art, false));
         SCREEN = b.comment("The screen darkens a little (at most a quarter, less than half a second) and shakes when a spell in its new look strikes near you. Off = the screen stays still.").define("screenEffects", true);
+        COLOURS = b.comment("The world turns to two colours for about a second and back when a great cut in its new look lands near you (at most once in 3 seconds). Off = it keeps its colours. The game's own \"Hide Lightning Flashes\" turns it off too.").define("colourSwitch", true);
         b.pop();
         SPEC = b.build();
     }
@@ -40,5 +41,6 @@ public final class NewLooks {
         ARTS.forEach((art, v) -> { if (v.get()) on.add(art); });
         SpellArts.show(on);
         MagicScreen.set(SCREEN.get());
+        com.newuniverse.nusmp.vfx.client.flow.ColourSwitch.set(COLOURS.get());
     }
 }
