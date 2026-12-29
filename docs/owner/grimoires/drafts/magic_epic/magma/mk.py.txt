@@ -1,0 +1,30 @@
+S=open('../hq_vortex/look/HqVortex.java').read()
+pose=S[S.index("    private static final float[] P = new float[11]"):S.index("    // ------------------------------------------------------------------ frames")]
+open('HqMagma.java','w').write('''package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Magma Magic: heavy, slow, never a flame. Every body is melt with a crust of basalt over it; where the crust is thin or torn the red shows, and what lies still turns to stone. */
+final class HqMagma extends MagicArt {
+    private static final String[] PAGES = {"magma_pool", "eruption", "ultimate_magma"};
+    private static final float TAU = 6.2832f, PI = 3.1416f, G = -1.48f, WIND_UP = 190;
+    /** Three painted firm pictures (they hide what is behind them): plates of basalt, ropes of melt, and the sheet with the six blocks. For the preview CRUST and MELT borrow the places of two other firm pictures; in the game each gets its own name (magic_kit_...) at the end. */
+    private static final int CRUST = STORM_PAINTING, MELT = KIT_PAINTING_TWO;
+    private static final int SOOT = 0xFF2A2422, SMOG = 0xFF4A4441, EMBER = 0xFFFF6A22, BURNT = 0xFF120D0A;
+    private static final PaintFigure ROCK = new PaintFigure("magma_rocks", NAMES.length - 1);
+    @Override String[] pages() { return PAGES; }
+
+    // ------------------------------------------------------------------ the movement of the body
+    /** Angles in degrees. A row: tick | lift (blocks), forward (blocks) | body turn (+ = to the right), chest turn, chest lean | right arm: turn, height | left arm: turn, height | legs: right, left (+ = forward). An arm at 0, 0 points straight ahead, height -90 hangs down. */
+    static final float[][][] MOVES = {
+        {   // Magma Pool: the flat right hand presses something heavy down, slowly, the knees go with it; then he turns the palm up and lifts it a little, and it wells up
+            {0, 0, 0, 0, 14, -4, 10, 40, -30, -60, 6, -6}, {3, -.02f, 0, 0, 18, -6, 6, 52, -34, -56, 8, -10}, {8, -.22f, .04f, 0, -4, 20, 0, -34, -30, -60, 30, -28}, {14, -.24f, .04f, 0, -4, 22, 0, -40, -30, -60, 32, -30}, {22, -.10f, 0, 0, 6, 4, 4, -6, -24, -66, 20, -18}, {32, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}, {200, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Eruption: he lifts the right knee high and stamps; both fists go down with the foot, and then he heaves them up in front of him as if the ground hung on them
+            {0, .02f, -.04f, 0, 10, -8, 20, 20, -20, 20, 50, -6}, {1.4f, .06f, 0, 0, 14, -12, 16, 50, -16, 50, 78, -8}, {2.6f, -.26f, .14f, 0, -4, 30, 16, -50, -16, -50, 40, -38}, {5, -.26f, .14f, 0, 0, 26, 14, -44, -14, -44, 40, -38}, {10, -.10f, .06f, 0, 0, -8, 12, 34, -12, 34, 26, -26}, {17, -.08f, .04f, 0, 0, -10, 16, 42, -16, 42, 22, -22}, {28, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}, {200, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Planet's Core: he sinks on one knee, both hands on the ground, and pulls at it; the pull comes back three times, each deeper; at the release he tears the arms up, and stands with them open until the stone has set
+            {0, 0, 0, 0, 0, 0, 20, -80, -20, -80, 2, -2}, {14, -.34f, 0, 0, 0, 34, 24, -58, -24, -58, 44, -44}, {50, -.36f, 0, 0, 6, 36, 28, -56, -28, -56, 46, -46}, {62, -.26f, 0, 0, -4, 24, 40, -44, -40, -44, 40, -40}, {74, -.38f, 0, 0, 0, 38, 24, -60, -24, -60, 47, -47}, {104, -.38f, 0, 0, -6, 38, 26, -58, -26, -58, 47, -47}, {116, -.24f, 0, 0, 4, 20, 44, -38, -44, -38, 38, -38}, {128, -.40f, 0, 0, 0, 40, 24, -60, -24, -60, 48, -48}, {166, -.40f, 0, 0, 0, 40, 26, -58, -26, -58, 48, -48}, {186, -.32f, 0, 0, 0, 30, 34, -48, -34, -48, 42, -42},
+            {191, .02f, 0, 0, 0, -18, 30, 62, -30, 62, 16, -16}, {198, -.10f, 0, 0, 0, 10, 50, 6, -50, 6, 24, -24}, {201.5f, .02f, 0, 0, 0, -16, 34, 60, -34, 60, 16, -16}, {208, -.10f, 0, 0, 0, 10, 52, 6, -52, 6, 24, -24}, {212, .04f, 0, 0, 0, -22, 40, 74, -40, 74, 14, -14}, {228, .02f, 0, 0, 0, -10, 64, 30, -64, 30, 12, -12}, {246, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}, {400, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+    };
+'''+pose+open('src/body.txt').read()+"}\n")

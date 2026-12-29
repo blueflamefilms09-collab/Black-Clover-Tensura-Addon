@@ -1,4 +1,4 @@
-# Wiring (class HqVortex, ten pages so far)
+# Wiring (class HqVortex, all 16 pages)
 | page | method | origin | ticks | r / len | hit | camera shake | world |
 |---|---|---|---|---|---|---|---|
 | attribute_domain (Great Vortex) | zone | the ground 3 blocks before the caster, y 0, x along his level look | 160 (up to 240 with EP: pass the real life) | r 3.5 * size | server every half second | from 11 for 8 | at most a quarter, 8 ticks |
@@ -32,3 +32,18 @@
 - eddy_bolt: the cord starts at `hand`, which `pose` fills: call `pose(9, t)` for THIS caster before the drawing, else it starts at a fixed place.
 - attribute_cut: the drill now lies slanted; only its point is on the line of sight, its rear end stands 1.6 blocks to the left. The server's line is unchanged.
 - All drawing state is static: render thread only. `layers()` resets it for every effect.
+
+## The last six pages
+| page | method | origin | ticks | r / len | hit | camera shake | world |
+|---|---|---|---|---|---|---|---|
+| swirl_kick | cast | hand line, x forward | 14 | len 4 * size | server at once; the foot is through at about 3 | small, from the kick | weak |
+| vortex_centrifuge | zone, follows the caster | under his feet, y 0 | 24 | r 3.5 * size | server at once | from the letting go | a quarter, 8 ticks |
+| vortex_undertow | zone, follows the caster | under his feet, y 0 | 24 | r 6 * size | server at once | small | weak |
+| vortex_whirlpool_snare | cast | from the eye to the middle of the target | 26 drawn | len = TRUE distance (9 in the film) | server at once | small, as the tent comes down | weak |
+| vortex_cyclone_lance | cast | hand line | 18 | len 14 | server at once | from the thrust | a quarter, 8 ticks |
+| vortex_maelstrom_ring | zone, follows the caster | under his feet, y 0 | 80 | r 5 * size | server every 10 ticks | none after the start | weak |
+
+- vortex_whirlpool_snare: the server holds the target up to 60 ticks (less on players), the drawing lasts 26. To show the whole hold, pass the real length as dur. The tent has the size of a man: scale it for big targets.
+- vortex_maelstrom_ring, vortex_centrifuge, vortex_undertow: hang them on the caster, not on the spot of the cast.
+- The exact shake values of the film are in s.sh (-Dshake, -Dshakefor, -Dweight), one line per page.
+- Hide the old props and VORTEX_FX for all six. Damage, reach and timing of the server are unchanged.
