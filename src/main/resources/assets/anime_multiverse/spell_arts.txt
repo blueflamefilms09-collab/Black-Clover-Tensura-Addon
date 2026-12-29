@@ -1480,3 +1480,19 @@ wing_talon_rake WING_FX1=cast:26
 feather_mantle WING_FX2=frontburst
 skyward_gale WING_FX2=front*3:38 MAGIC_CIRCLE=hide
 ultimate_wing WING_FX2=hide WING_FX3=hide +front~s:222
+@ game book_game
+game_board GAME_BOARD=zone MAGIC_CIRCLE=hide
+monster_toy +zone@16*3:40 MAGIC_CIRCLE=hide
+temple_shuffle SPATIAL_RIFT=zone*2.6:18 +zone*6:36 MAGIC_CIRCLE=hide
+initiative KOTO_SHATTER=zone*3:32 +zone*5:36 MAGIC_CIRCLE=hide
+dm_verdict LIGHTNING_SPEAR=zone*2.5:26 +zone*6:36 MAGIC_CIRCLE=hide
+trap_squares GAME_BOARD=zone*2:30 +zone*4:34 MAGIC_CIRCLE=hide
+health_potion ELF_CIRCLE=zone*3:40 MAGIC_CIRCLE=hide
+warp_tile GAME_BOARD=cast:22 MAGIC_CIRCLE=hide
+button_mash DICE_D20=cast*2:16 MAGIC_CIRCLE_EXPLOSION=burst*4:18 MAGIC_CIRCLE=hide
+skip_turn WIKI_MAGIC_CAST=cast MAGIC_CIRCLE=hide
+fog_of_war WIKI_MAGIC_BURST=zone*3:50 MAGIC_CIRCLE=hide
+combo_chain WIKI_MAGIC_CAST=cast:26 MAGIC_CIRCLE=hide
+loot_drop WIKI_MAGIC_BURST=zone*3:36 MAGIC_CIRCLE=hide
+boss_arena WIKI_MAGIC_FIELD=zone*3:104! MAGIC_CIRCLE=hide
+random_encounter GAME_BOARD=zone:40 MAGIC_CIRCLE=hide
