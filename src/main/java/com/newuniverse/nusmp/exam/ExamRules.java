@@ -130,6 +130,27 @@ public final class ExamRules {
         return out;
     }
 
+    // ---------------------------------------------------------------- the coliseum in the world
+    /** How far round its anchor the ground belongs to the coliseum. */
+    public static final int HELD = 74;
+
+    public static boolean held(int x, int z) { return x * x + z * z <= HELD * HELD; }
+
+    /** In the dark of the south gate, from the anchor's middle. */
+    public static boolean inGate(double x, double y, double z) { return Math.abs(x) <= 5.5 && y >= FLOOR - 1 && y <= FLOOR + 14 && z >= 48 && z <= 61; }
+
+    // ---------------------------------------------------------------- the squads' gifts
+    /** What the {@code nth} kill of a mission counts. {@code strong}: a beast of rank A or better; {@code strength}: 1 = as written, 0 = no gift. */
+    public static int giftKills(String squad, int nth, boolean strong, double health, double strength) {
+        int n = switch (squad) {
+            case "silver_eagle" -> strong ? 3 : 1;
+            case "black_bull" -> health < 0.5 ? 2 : 1;
+            case "green_praying_mantis" -> nth % 4 == 0 ? 2 : 1;
+            default -> 1;
+        };
+        return 1 + (int) Math.round((n - 1) * strength);
+    }
+
     // ---------------------------------------------------------------- test 1: the flight
     public static final int RINGS = 8;
     public static final double RING_OPEN = 2.4, COURSE = 30;

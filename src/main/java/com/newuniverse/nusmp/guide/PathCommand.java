@@ -24,7 +24,8 @@ public final class PathCommand {
             show(p);
             return 1;
         }).then(Commands.literal("gateway").executes(ctx -> { gateway(ctx.getSource().getPlayerOrException()); return 1; }))
-                .then(Commands.literal("tower").executes(ctx -> { tower(ctx.getSource().getPlayerOrException()); return 1; }));
+                .then(Commands.literal("tower").executes(ctx -> { tower(ctx.getSource().getPlayerOrException()); return 1; }))
+                .then(Commands.literal("coliseum").executes(ctx -> { com.newuniverse.nusmp.exam.ColiseumSite.hint(ctx.getSource().getPlayerOrException()); return 1; }));
     }
 
     /** Cost bound (rule 11): one structure search per player per 60 s, and at most one per server tick-second overall. The search is the engine's own /locate, radius 64 chunks. */

@@ -27,4 +27,8 @@ public final class NUWorldgen {
     /** 7.73.0: the way into the dungeon (its id stays anime_multiverse:mega_gateway). */
     public static final DeferredHolder<StructureType<?>, StructureType<EntranceStructure>> ENTRANCE = STRUCTURE_TYPES.register("dungeon_entrance", () -> () -> EntranceStructure.CODEC);
     public static final DeferredHolder<StructurePieceType, StructurePieceType> ENTRANCE_PIECE = STRUCTURE_PIECES.register("dungeon_entrance", () -> (StructurePieceType.ContextlessType) EntranceStructure.Piece::new);
+
+    /** The coliseum of the Magic Knights Entrance Exam. */
+    public static final DeferredHolder<StructureType<?>, StructureType<com.newuniverse.nusmp.exam.ColiseumStructure>> COLISEUM = STRUCTURE_TYPES.register("exam_coliseum", () -> () -> com.newuniverse.nusmp.exam.ColiseumStructure.CODEC);
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> COLISEUM_PIECE = STRUCTURE_PIECES.register("exam_coliseum", () -> (StructurePieceType.ContextlessType) com.newuniverse.nusmp.exam.ColiseumStructure.Piece::new);
 }

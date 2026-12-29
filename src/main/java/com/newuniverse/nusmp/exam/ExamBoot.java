@@ -21,11 +21,12 @@ public final class ExamBoot {
         container.registerConfig(ModConfig.Type.SERVER, ExamConfig.SPEC, "anime_multiverse/exam-server.toml");
         IEventBus bus = NeoForge.EVENT_BUS;
         ExamGuard.register(bus);
-        bus.addListener((ServerTickEvent.Post e) -> ExamDirector.tick(e.getServer()));
+        bus.addListener((ServerTickEvent.Post e) -> { ExamDirector.tick(e.getServer()); ColiseumSite.tick(e.getServer()); });
+        bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> ColiseumSite.forget(e.getEntity().getUUID()));
         bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) ExamDirector.onJoin(p); });
         bus.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) ExamDirector.onDimension(p); });
         bus.addListener((ServerStoppingEvent e) -> ExamDirector.stopAll());                                       // everybody home before the players are saved
-        bus.addListener((ServerStoppedEvent e) -> ExamDirector.onStopped());
+        bus.addListener((ServerStoppedEvent e) -> { ExamDirector.onStopped(); ColiseumSite.onStopped(); });
         bus.addListener((GrimoireCastEvent.Post e) -> ExamDirector.onCast(e.player()));
         ExamSelfTests.register();
     }

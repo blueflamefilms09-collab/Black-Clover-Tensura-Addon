@@ -1001,12 +1001,13 @@ for _p, _from, _title, _desc, _icon, _crit_, _frame in [
 ]:
     add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60}[_frame])
 
-# The Magic Knights Entrance Exam (package exam): "exam.started", "exam.passed", "exam.hands|<how many>", "exam.last", "exam.empty_road".
+# The Magic Knights Entrance Exam (package exam): "exam.started", "exam.passed", "exam.hands|<how many>", "exam.last", "exam.empty_road", "exam.gift".
 for _p, _from, _title, _desc, _icon, _crit_, _frame, _xp in [
     ("exam_entered", "entrance_exam", "The Birds Do Not Like Me", "\"If they peck you, just get louder!\" - Asta. Enter the exam ground.", "minecraft:feather", ev("exam.started"), "task", 10),
     ("exam_passed", "exam_entered", "A Hand Goes Up", "\"One hand is enough. I had one.\" - Asta. Pass the exam.", "minecraft:white_banner", ev("exam.passed"), "goal", 75),
     ("exam_nine", "exam_last", "Nine Hands", "\"I will choose the road that leads to the top.\" - Yuno. Make all nine captains raise a hand.", "minecraft:nether_star", ev("exam.hands", 1, "9"), "challenge", 150),
-    ("exam_last", "exam_passed", "Still Standing", "\"Good. Now surpass that.\" - Yami. Pass by the last question.", "minecraft:black_banner", ev("exam.last"), "challenge", 100),
+    ("squad_gift", "exam_passed", "The Robe Fits", "\"Wear it out. That is what it is for.\" - Yami. Use the gift of your squad for the first time.", "minecraft:iron_chestplate", ev("exam.gift"), "task", 15),
+    ("exam_last", "squad_gift", "Still Standing", "\"Good. Now surpass that.\" - Yami. Pass by the last question.", "minecraft:black_banner", ev("exam.last"), "challenge", 100),
     ("exam_empty_road", "exam_nine", "Not Even a Sprout", "\"No mana? Great! Then nobody sees you coming!\" - Asta. Take the empty road.", "minecraft:clay_ball", ev("exam.empty_road"), "challenge", 50),
 ]:
     add(ar + _p, ar + _from, _title, _desc, _icon, _crit_, frame=_frame, xp=_xp, hidden=_p == "exam_empty_road")

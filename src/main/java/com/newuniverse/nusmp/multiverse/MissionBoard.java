@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 
+import com.newuniverse.nusmp.exam.SquadGifts;
 import com.newuniverse.nusmp.multiverse.MissionBoardRules.Kind;
 
 /**
@@ -89,7 +90,8 @@ public final class MissionBoard {
         n.putInt("Need", pick.need);
         n.putInt("Have", 0);
         n.putInt("Reward", pick.reward);
-        n.putLong("Until", now + 1200L * MultiverseConfig.get(MultiverseConfig.BOARD_MINUTES));
+        n.putLong("From", now);
+        n.putLong("Until", now + Math.round(1200L * MultiverseConfig.get(MultiverseConfig.BOARD_MINUTES) * SquadGifts.time(p)));
         n.putInt("Day", MissionBoardRules.day(now));
         n.putInt("Done", doneToday(t, now));
         MultiverseProfile.putSection(p, SEC, n);
@@ -118,21 +120,24 @@ public final class MissionBoard {
     }
 
     /** One kill that counts for these kinds. Returns the stars paid when this finished the mission, else 0. */
-    public static int credit(ServerPlayer p, EnumSet<Kind> kinds) {
+    public static int credit(ServerPlayer p, EnumSet<Kind> kinds) { return credit(p, kinds, null); }
+
+    private static int credit(ServerPlayer p, EnumSet<Kind> kinds, LivingEntity victim) {
         if (kinds.isEmpty()) return 0;
         long now = now(p);
         CompoundTag t = MultiverseProfile.section(p, SEC);
         if (!active(t, now)) return 0;
         Kind k = kindOf(t.getString("Kind"));
         if (k == null || !kinds.contains(k)) return 0;
-        int have = t.getInt("Have") + 1, need = t.getInt("Need");
+        int nth = t.getInt("Kills") + 1, had = t.getInt("Have"), have = had + SquadGifts.kills(p, victim, nth), need = t.getInt("Need");
         if (have < need) {
             t.putInt("Have", have);
+            t.putInt("Kills", nth);
             MultiverseProfile.putSection(p, SEC, t);
-            if (have % 5 == 0) p.displayClientMessage(Component.literal("Mission " + have + "/" + need).withStyle(ChatFormatting.YELLOW), true);
+            if (have / 5 > had / 5) p.displayClientMessage(Component.literal("Mission " + have + "/" + need).withStyle(ChatFormatting.YELLOW), true);
             return 0;
         }
-        int reward = t.getInt("Reward");
+        int reward = t.getInt("Reward") + (t.contains("From") ? SquadGifts.stars(p, now - t.getLong("From"), t.getLong("Until") - t.getLong("From")) : 0);
         CompoundTag n = new CompoundTag();
         n.putInt("Day", MissionBoardRules.day(now));
         n.putInt("Done", doneToday(t, now) + 1);
@@ -141,6 +146,7 @@ public final class MissionBoard {
         MultiverseProfile.addStars(p, reward);
         int got = MultiverseProfile.goldStars(p) - before;
         p.sendSystemMessage(Component.literal("Mission complete: " + k.title + "  +" + got + " gold star" + (got == 1 ? "" : "s")).withStyle(ChatFormatting.GOLD));
+        SquadGifts.missionDone(p);
         com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "board.mission", k.name().toLowerCase(java.util.Locale.ROOT));
         return got;
     }
@@ -148,7 +154,7 @@ public final class MissionBoard {
     public static void onDeath(LivingDeathEvent e) {
         try {
             if (!(e.getSource().getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || !MultiverseConfig.get(MultiverseConfig.BOARD_ENABLED)) return;
-            credit(p, kindsOf(e.getEntity()));
+            credit(p, kindsOf(e.getEntity()), e.getEntity());
         } catch (Throwable t) {
             com.mojang.logging.LogUtils.getLogger().warn("[anime_multiverse] mission board failed", t);
         }
