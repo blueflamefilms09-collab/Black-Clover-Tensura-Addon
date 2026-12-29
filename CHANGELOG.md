@@ -1,6 +1,15 @@
 # Changelog
 
-## 7.92.0: follower attacks, squad armour at the Cloak Table, Goku's Instant Transmission
+## 7.92.0: the Entrance Exam, flying wing forms, follower attacks, squad armour at the Cloak Table
+
+### Grimoires
+- **NEW:** the Magic Knights Entrance Exam (all tests, the empty road, a coliseum in the Overworld, gifts for seven of the nine squads). Players: `/multiverse exam`. Settings `exam-server.toml`.
+- **NEW:** Black Asta in two steps with Nacht's quest; Yuno's spirit forms in green; wing forms fly, and the Flying Broom; Time Magic passives, a 15% time steal and Chrono Anastasis; a spell that falls where you look now falls on the creature you look at.
+- **NEW, switched off:** redrawn looks for many magics (only Ice is on; `new-looks-client.toml`), and new functions for Cotton, Food and Blood Magic (`magic-functions-server.toml`).
+- **REPLACED:** Ice's old look (`newLooks.ice=false`), the cloth coat of Spirit of Zephyr, the four-pointed stars round the casting circle.
+- Fixed: five spells that promised a pull and pushed; the blackout after an Ultimate now comes 3 seconds later.
+- Admins: `/multiverse exam`, `/devil union`, `/multiverse functions`, `/multiverse timemagic`, `/multiverse armour dress`, `/anime_multiverse grimoire show`.
+- Not yet: the gifts of Aqua Deer and Coral Peacock, the robes of eight squads at the exam.
 
 ### Followers
 - **NEW:** 90 older follower attacks get their own models, effects and sounds: no follower attack plays a borrowed effect any more. Off: client setting `followers.newEffects=false` (old effects), server setting `followerSounds=false`.
