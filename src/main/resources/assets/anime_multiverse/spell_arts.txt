@@ -1411,3 +1411,20 @@ wing_talon_rake WING_FX1=cast:26
 feather_mantle WING_FX2=frontburst:200
 skyward_gale WING_FX2=front*3:38 MAGIC_CIRCLE=hide
 ultimate_wing WING_FX2=hide WING_FX3=hide +front~s:222
+@ eyeball book_eyeball
+eyeball_strike EYEBALL_FX1=cast EYEBALL_FX3=burst
+sniper_eye EYEBALL_FX1=cast:24 EYEBALL_FX3=burst:22
+roving_eyes EYEBALL_FX1=cast:24! MAGIC_CIRCLE_EXPLOSION=burst*3.5
+petrifying_gaze EYEBALL_FX1=cast:24 EYEBALL_FX3=burst
+magicule_scan EYEBALL_FX2=zone EYEBALL_FX1=cast:16
+eye_swap EYEBALL_FX1=cast:16 EYEBALL_FX3=burst
+sight_share EYEBALL_FX3=burst:32
+guardian_eyes EYEBALL_FX2=zone EYEBALL_FX1=cast:10 EYEBALL_FX3=burst
+scouting_eyes EYEBALL_FX1=cast:20 EYEBALL_FX2=zone
+jamming_gaze_field EYEBALL_FX2=zone EYEBALL_FX1=cast:10
+catoblepas_s_evil_eye EYEBALL_FX2=zone EYEBALL_FX1=cast:10 EYEBALL_FX3=burst
+swarm_of_eyes EYEBALL_FX2=zone EYEBALL_FX1=cast:10 EYEBALL_FX3=burst
+eyeball_volley EYEBALL_FX1=cast! MAGIC_CIRCLE_EXPLOSION=burst*3.5
+optic_beam EYEBALL_FX1=cast:26
+eyeball_storm MAGIC_CIRCLE=hide EYEBALL_FX2=hide +zone*6:100
+ultimate_eyeball EYEBALL_FX2=hide EYEBALL_FX3=hide +front~s:272
