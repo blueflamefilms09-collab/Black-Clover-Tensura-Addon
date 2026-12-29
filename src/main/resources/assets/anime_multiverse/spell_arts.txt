@@ -1394,3 +1394,20 @@ scale_cyclone SCALE_FX3=zone*5:34
 scale_dragon_tail SCALE_FX1=cast:26
 scale_reef SCALE_FX2=zone MAGIC_CIRCLE=hide
 ultimate_scale SCALE_FX2=hide SCALE_FX3=hide +front~s:252
+@ wing book_wing
+attribute_bolt WING_FX1=cast! WING_FX3=burst
+attribute_cut WING_FX1=cast:26
+attribute_field WING_FX2=zone*4
+attribute_domain WING_FX3=front*6:40
+attribute_guard WING_FX3=frontburst:180
+wing_dash WING_FX1=cast:22
+feather_storm WING_FX3=zone*5:40
+hawk_strike +cast@24*1:24 +burst@24*1:26
+feather_flick WING_FX1=cast WING_FX3=burst
+wing_downbeat WING_FX3=front*3:36
+glide_grace WING_FX2=front*7:42
+wing_soaring_leap WING_FX3=front*3:30
+wing_talon_rake WING_FX1=cast:26
+feather_mantle WING_FX2=frontburst:200
+skyward_gale WING_FX2=front*3:38 MAGIC_CIRCLE=hide
+ultimate_wing WING_FX2=hide WING_FX3=hide +front~s:222
