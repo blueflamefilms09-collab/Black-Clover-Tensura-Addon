@@ -398,3 +398,12 @@ The owner: "Sure" to "Should I start on the Dark Djinns' entrances?" (each one i
 **Not seen:** several players at once, taking the dark armour off, the sounds, a real graphics card.
 **Tests:** the targeted sweep (Djinn, visual upgrade, particle, ServerSafetyTest, PerfSourceScanTest) is green: 438 tests, 0 failed.
 **Not merged:** waits for the owner's yes.
+
+## The 13 light entrances (2026-12-29)
+
+Agares, Furfur, Paimon, Vassago, Valefor, Barbatos, Gusion, Vepar, Belial, Dantalion, Glasya Labolas, Crocell and Alloces (light) now use the moves their Dark versions got, in their own colours.
+**REPLACED:** the shared assembling, flare and forging for those 13 (the "classic look" client setting still shows the old look). **NEW:** nothing else. **KEPT:** the other 23, all numbers.
+**Cost:** the same per player as the 17 that already moved. **Test:** `/multiverse djinn grant @s <id> bind`, then the Half and Full Equip.
+**Seen in the real client:** half and full equip of all 13 by day, the own view of 6 (`docs/previews/djinn_armour/light_entrances_1..2.jpg`). **Not seen:** sounds, taking off, several players.
+**Tests:** Djinn, ServerSafetyTest and PerfSourceScanTest green. The full sweep and server smoke test were not run here.
+**Not merged:** waits for the owner's yes.
