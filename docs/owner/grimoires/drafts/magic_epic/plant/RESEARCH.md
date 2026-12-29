@@ -43,3 +43,7 @@ Nothing was moved or renamed. If the owner wants it: guidepost and princess_heal
 - Robe: ja.wikipedia says no more than "a robe woven of plants that heals the wearer". Cut, colours, wreath and shoulder flower are ours.
 - Garden: roots over the floor and flowers that open for everybody in range are canon; the breathing cups and their pollen fountains are ours.
 - The seven plain pages have no model in canon; ideas from real plants (maple seed, lily of the valley, ivy, dandelion).
+
+## e) Third round, the last seven
+- No model in canon was found for pollen_puff, bloom_leap, sunflower_beam, wisteria_ward, lullaby_blossom and ultimate_plant; magic_flower_bullet is only known by name from a game. All ideas come from real plants: lily bud, hazel catkins, tendril, sunflower, wisteria arbour, angel's trumpet, tree fern.
+- The ultimate was kept away from Utopia on purpose: no blossoms, no roses, no healing light; ferns only, small white and yellow flowers at the end.

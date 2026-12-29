@@ -1,0 +1,12 @@
+s=open('HqGravity.java').read()
+def one(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:70]); s=s.replace(a,b)
+one("(0.10f + 0.34f * f * f) * air)","(0.16f + 0.30f * f) * smooth((1 - f) * 2.6f) * air)")
+one("for (int k = 0; k < 4; k++) { for (int i = 0; i <= c; i++) for (int o = 0; o < 2; o++) { float f = (k + o) / 4f, a = TAU * i / c, r = R * 0.96f * f; flat","for (int k = 0; k < 5; k++) { for (int i = 0; i <= c; i++) for (int o = 0; o < 2; o++) { float f = (k + o) / 5f, a = TAU * i / c, r = R * 1.04f * f; flat")
+one("r = R * (0.97f - 0.03f * i), a0 = 1.65f * i + 0.5f * w;","r = R * (0.94f - 0.17f * i), a0 = 2.1f * i + 0.8f * w;")
+one("line(j, cos(a) * r, high + 0.03f * i, sin(a) * r); } stroke(m, k, 0.10f + 0.06f * w, 0, 0.9f * air);","line(j, cos(a) * r, high + 0.85f * (1 - r * r / R / R) * (i % 2 == 0 ? 1 : -0.35f), sin(a) * r); } stroke(m, k, 0.05f + 0.03f * w, 0, 0.8f * air);")
+one("if (top - foot < 0.15f ||","if (top - foot < 2.5f ||")
+one("clamp((top - foot) / 5)","clamp((top - foot - 2.5f) / 3)")
+one("c = blend(c, 0xFF15100F, clamp((0.30f - r) * 5) * D);","c = blend(c, 0xFF15100F, clamp((0.30f - r) * 5) * clamp(1.6f * D - 0.5f));")
+open('HqGravity.java','w').write(s)

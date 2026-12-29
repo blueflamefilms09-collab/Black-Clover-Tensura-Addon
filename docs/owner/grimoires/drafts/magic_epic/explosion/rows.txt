@@ -1,0 +1,3 @@
+delayed_charge EXPLOSION_FX3=burst*3:38 MAGIC_CIRCLE=zone*1.6:40
+chain_detonation EXPLOSION_FX2=zone:58 MAGIC_CIRCLE=hide
+megaton_crater EXPLOSION_FX3=burst*3:60 MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide

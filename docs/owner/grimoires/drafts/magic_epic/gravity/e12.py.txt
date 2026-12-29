@@ -1,0 +1,45 @@
+s=open('HqGravity.java').read()
+def one(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:70]); s=s.replace(a,b)
+# holes close up as soft earth
+one("gloom = 0.35f; hole(m, x, z, s, d * up, seed); gloom = 1;","gloom = mix(2.1f, 0.5f, up); hole(m, x, z, s * mix(0.35f, 1, up), d * up, seed); gloom = 1;")
+# strokes that are thin above and heavy below
+one("float turn = 1; for (int j = -1; j < n; j++)","float turn = 1, full = half; for (int j = -1; j < n; j++)")
+one("if (j < 0) { turn = Y > 0 ? -1 : 1; continue; } k *= turn;","if (j < 0) { turn = Y > 0 ? -1 : 1; continue; } k *= turn * (heavy ? 0.12f + 0.88f * i * i / ((n - 1f) * (n - 1)) : 1);")
+s=s.replace(", full = half; for (int j",";  for (int j".replace(";  ","; "))
+one("    private static final float[] LINE = new float[60];","    private static final float[] LINE = new float[60];\n    private static boolean heavy;                                              // a stroke that begins thin and ends broad")
+a=s.index("    /** Crushing Weight: a dark slab"); b=s.index("    // ------------------------------------------------------------------ Lightened Step")
+s=s[:a]+'''    /** Crushing Weight: a few long strokes fall from high above and the whole round place drops in one jerk, like a plate knocked out of the ground; the grass on it lies flat, the air over it is bent into a low lens. */
+    private static void rain(MagicMesh m, float t, float dur, float R) {
+        float left = 1 - smooth((t - dur + 9) / 8.5f), b = t - 1.5f, jerk = ease(b / 0.55f), down = jerk * left * (1 + 0.16f * sin(4.2f * b) * clamp(1 - b / 3)); int n = 26;
+        if (down > 0.02f) { dug = true; pit = R * 1.02f;                                               // the plate, its cut edge, the ground round it that stayed up
+            for (int k = 0; k < 4; k++) { for (int i = 0; i <= n; i++) for (int o = 0; o < 2; o++) { float f = k == 0 && o == 0 ? 0 : (k + o) / 4f, a = TAU * i / n, r = cut(i % n, R) * f; px(m, cos(a) * r, -0.24f * down, sin(a) * r, true, 110 * Math.abs(frac(2 * i / (float) n) * 2 - 1), 110 * f, blend(ground, bright(ground, (k + o) % 2 == 0 ? 0.70f : 0.98f), down)); } m.net(KIT, false, 2); }
+            dug = false;
+            for (int i = 0; i < n; i++) { float a0 = TAU * i / n, a1 = TAU * (i + 1) / n, r0 = cut(i, R), r1 = cut((i + 1) % n, R), h = lifted(i, down), next = lifted((i + 1) % n, down), w = 0.9f + 0.8f * rnd(i, 503), am = (a0 + a1) / 2;
+                if (cos(am) * (m.eye(0) - cos(am) * r0) + sin(am) * (m.eye(2) - sin(am) * r0) < 0) { for (int q = 0; q < 4; q++) { float a = q % 2 == 0 ? a0 : a1, r = q % 2 == 0 ? r0 : r1; px(m, cos(a) * r, q < 2 ? 0.011f : h, sin(a) * r, true, 20 * (q % 2) + 9 * (i % 9), 30 * h * (q / 2), soil(q < 2 ? LOAM : CLAY, q < 2 ? 0.42f : 1.05f)); } m.net(KIT, false, 2); }
+                for (int q = 0; q < 4; q++) { float a = q % 2 == 0 ? a0 : a1, r = (q % 2 == 0 ? r0 : r1) + (q < 2 ? 0 : w); px(m, cos(a) * r, q < 2 ? h : 0.012f, sin(a) * r, true, 24 * (q % 2) + 8 * (i % 10), 20 * (q / 2) * w, bright(ground, q < 2 ? 1 + 0.26f * down : 1)); } m.net(KIT, false, 2);
+                if (Math.abs(h - next) > 0.04f) { for (int q = 0; q < 4; q++) { float r = r1 + (q % 2) * w; px(m, cos(a1) * r, q % 2 == 1 ? 0.012f : q < 2 ? h : next, sin(a1) * r, true, 16 * (q % 2), 8 * (q / 2), soil(LOAM, 0.75f)); } m.net(KIT, false, 2); } } }
+        for (int i = 0; i < 7; i++) { float w = rnd(i, 504), a = 2.4f * i + 0.6f, r = R * (0.25f + 0.66f * rnd(i, 505)), late = 0.35f * w, q = clamp((t + 0.4f - late) / 1.9f), foot = mix(12, 0.12f, q * q), top = Math.max(foot, mix(16, 0.1f, smooth((t - 3.0f - late) / 4.5f)) * (0.8f + 0.25f * w)); if (top - foot < 0.15f || first && r * cos(a) < -R * 0.45f) continue;      // the few long strokes
+            for (int k = 0; k < 4; k++) line(k, cos(a) * r, mix(top, foot, k / 3f), sin(a) * r); heavy = true; stroke(m, 4, 0.34f + 0.22f * w, i % 2, 0.95f); heavy = false; }
+        float air = ease((b + 0.3f) / 1.2f) * left; if (air > 0.03f) for (int i = 0; i < 6; i++) { float w = rnd(i, 506), r = R * (0.98f - 0.13f * i), a0 = 2.4f * i + 0.10f * t * (i % 2 == 0 ? 0.3f : -0.3f), y = 1.75f + 0.75f * (1 - r * r / R / R) * (i % 2 == 0 ? 1 : -0.6f) + 1.4f * (1 - ease(b / 1.4f)); int k = 10; for (int j = 0; j < k; j++) { float a = a0 + (1.5f + 0.9f * w) * j / (k - 1f); line(j, cos(a) * r, y, sin(a) * r); } stroke(m, k, 0.07f + 0.05f * w, 0, 0.9f * air); }      // the bent air
+        combed(m, R * 0.12f, R * 0.90f, jerk * left, 1, m.some(150, 60), 507); combed(m, R * 1.14f, R * 1.50f, ease((b - 0.3f) / 1.6f) * left, 1, m.some(70, 28), 289);
+        if (b > 0) for (int i = 0, k = m.some(20, 10); i < k; i++) { float w = rnd(i, 288), a = TAU * (i + 0.7f * w) / k, q = b / (8 + 6 * w); if (q >= 1) continue; float out = R * (1.04f + (0.30f + 0.25f * w) * ease(q)); m.sprite(SMOKE, false, cos(a) * out, 0.30f + 0.25f * q, sin(a) * out, 0.40f + 0.75f * ease(q), i, alpha(blend(ASH, soil(LOAM, 0.85f), 0.65f), 0.75f * (1 - q * q))); if (i % 2 == 0) { float g = clamp(b / 3.4f), s = 0.08f + 0.10f * w; stone(m, cos(a) * R * (1 + 0.35f * g), 4 * (0.5f + 0.5f * w) * g * (1 - g) + s * 0.5f, sin(a) * R * (1 + 0.35f * g), s * left, 0.6f * Math.min(b, 3.4f), i); } }
+    }
+    private static float cut(int i, float R) { return R * (0.93f + 0.09f * rnd(i, 501)); }
+    private static float lifted(int i, float down) { return 0.02f + (0.20f + 0.26f * rnd(i, 502)) * down; }
+'''+s[b:]
+# second tug of the inward pull
+one("float left = 1 - smooth((t - dur + 9) / 8.5f), q = clamp((t + 0.3f) / 4.6f), in = mix(1.02f, 0.15f, q * q * (1.6f - 0.6f * q)), b = t - 4.4f, dent = ease(b / 2.2f) * left;",
+    "float left = 1 - smooth((t - dur + 9) / 8.5f), q = clamp((t + 0.3f) / 4.6f), in = mix(1.02f, 0.15f, q * q * (1.6f - 0.6f * q)), b = t - 4.4f, c = t - 18, more = ease((c - 2.2f) / 1.6f), dent = ease(b / 2.2f) * (0.82f + 0.18f * more) * left;")
+one("        press(m, b - 0.5f, 0, 0, 0.30f * R, first ? 3.2f : 4.8f, 14, 459);",
+'''        press(m, b - 0.5f, 0, 0, 0.30f * R, first ? 3.2f : 4.8f, 14, 459);
+        if (c > 0 && c < 3.2f) for (int i = 0; i < 3; i++) { float w = rnd(i, 466), a = TAU * i / 3 + 1.3f, g = clamp(c / 2.6f), r = R * mix(0.72f, 0.16f, g * g); curtain(m, 0, 0, r * 0.8f, r, (0.9f + 0.4f * w) * ease(c / 0.8f) * (1 - 0.8f * clamp((c - 2.4f) / 0.8f)), 0.12f, a - 0.45f, a + 0.45f, 0.95f, 467 + i); }      // it catches once more, smaller
+        press(m, c - 2.6f, 0, 0, 0.17f * R, 2.0f, 9, 470);''')
+one("Math.min(R * (0.35f + 0.7f * rnd(i, 462)), R * in * (0.92f - 0.2f * w)))","Math.min(R * (0.35f + 0.7f * rnd(i, 462)), R * in * (0.92f - 0.2f * w))) * (1 - 0.24f * ease((c - 0.5f * w) / 2.2f))")
+one("hop = b < 0 ? 0.35f * Math.abs(sin(2.1f * t + 3 * w)) : 0;","hop = b < 0 ? 0.35f * Math.abs(sin(2.1f * t + 3 * w)) : 0.22f * sin(PI * clamp((c - 0.5f * w) / 2.2f));")
+open('HqGravity.java','w').write(s)
+f=open('WeightFilm.java').read()
+a="if (page.equals(\"weightless_burst\")) {"; assert f.count(a)==1
+f=f.replace(a,"if (page.equals(\"crushing_weight\")) for (Q b : q) for (int i = 1; i < 20; i += 5) b.p()[i] -= .2f * sm((t - 4.4f) / .6f) * (1 - sm((t - 22) / 8)); "+a)
+open('WeightFilm.java','w').write(f)

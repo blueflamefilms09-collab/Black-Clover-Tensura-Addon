@@ -1,0 +1,176 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Explosion magic: a hard flash, a push of air that runs over the grass, black and ochre smoke, earth with weight, then silence and falling dust. */
+final class HqExplosion extends MagicArt {
+    private static final String[] PAGES = {"delayed_charge", "chain_detonation", "megaton_crater"};
+    private static final int KIT = NAMES.length - 1, WHITE = 0xFFFFFFFF;
+    private static final int LOAM = 0xFF80553A, CLAY = 0xFF9A7650, ROCK = 0xFF6C6A74, SOOT = 0xFF1A1412, EMBER = 0xFFF08A1E, HOT = 0xFFFFF2CE;
+    private static final float TAU = 6.2832f, PI = 3.1416f;
+    private static boolean dug;                                                // now a pit is drawn: what lies under the ground shows through it
+    private static float base, pit = 1, cx, cz;                                // how high the ground lies under the drawing's own zero; how wide the pit is
+    /** Seen through the caster's own eyes. */
+    static boolean first;
+    /** The flash at the moment of the blast: off with the setting for screen effects. */
+    static boolean flash = true;
+    /** The two colours of the place: the sky above the horizon and the ground. The game fills them in before it draws. */
+    static int sky = 0xFFABC9FF, ground = 0xFF5C8A38;
+    @Override String[] pages() { return PAGES; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { base = 0; if (spell == 0) fuse(m, t, dur, r); else chain(m, t, dur, r); return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { base = 0; if (spell == 0) goes(m, t, dur, p); else crater(m, t, dur, p); return true; }
+
+    // ------------------------------------------------------------------ tools
+    private static int bright(int c, float k) { return c & 0xFF000000 | Math.min(255, (int) ((c >> 16 & 255) * k)) << 16 | Math.min(255, (int) ((c >> 8 & 255) * k)) << 8 | Math.min(255, (int) ((c & 255) * k)); }
+    private static int soil(int c, float k) { return bright(c, k * ((ground >> 8 & 255) / 138f)); }
+    private static float dot(MagicMesh m, float x, float y, float z, float nx, float ny, float nz) { return (m.eye(0) - x) * nx + (m.eye(1) - base - y) * ny + (m.eye(2) - z) * nz; }
+    private static void flat(MagicMesh m, float x, float y, float z, int c) { m.node(x, y + base, z, 0.5f, 0.5f, c); }
+    /** How far a point under the ground has to be moved along the line of sight until it lies on the ground: so a pit is seen in a floor nobody has dug. */
+    private static float through(MagicMesh m, float y) { float h = Math.max(0.4f, m.eye(1) - base); return y >= 0 ? 1 : h / (h - y); }
+    /** The height it is drawn at then: what lies less deep covers what lies deeper. */
+    private static float shown(float y) { return y >= 0 ? Math.max(y, 0.10f) : 0.10f - 0.085f * Math.min(1, -y / 2); }
+    /** One point of the painted sheet: {@code grain} = the grainy field, otherwise plain; u, v in pixels. */
+    private static void px(MagicMesh m, float x, float y, float z, boolean grain, float u, float v, int c) {
+        if (!dug) { m.node(x, Math.max(0.012f, y) + base, z, (grain ? u : 190) / 512, (grain ? v : 64) / 512, c); return; }
+        if (y < 0) { float k = through(m, y); x = mix(m.eye(0), x, k); z = mix(m.eye(2), z, k); if (pit > 0) { float r = (float) Math.sqrt(x * x + z * z); if (r > pit) { x *= pit / r; z *= pit / r; } } else if (pit < 0) { x = Math.max(cx + pit, Math.min(cx - pit, x)); z = Math.max(cz + pit, Math.min(cz - pit, z)); } else { x = Math.max(0.1f, x); z = Math.max(-0.8f, Math.min(0.8f, z)); } }     // never beyond the near edge of the pit
+        m.node(x, shown(y) + base, z, (grain ? u : 190) / 512, (grain ? v : 64) / 512, c); }
+    /** One hard pull of the pen, turned to the eye, thick in its middle. */
+    private static void pull(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, float half, int c0, int c1, int n) {
+        if (half < 0.003f) return;
+        for (int i = 0; i <= n; i++) {
+            float f = i / (float) n, x = mix(x0, x1, f), y = mix(y0, y1, f), z = mix(z0, z1, f), dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, ex = m.eye(0) - x, ey = m.eye(1) - base - y, ez = m.eye(2) - z;
+            float X = dy * ez - dz * ey, Y = dz * ex - dx * ez, Z = dx * ey - dy * ex, k = half * (float) Math.pow(sin(PI * clamp(0.04f + 0.92f * f)), 0.7f) / Math.max(1e-4f, (float) Math.sqrt(X * X + Y * Y + Z * Z)); int c = blend(c0, c1, f);
+            flat(m, x - X * k, y - Y * k, z - Z * k, c); flat(m, x + X * k, y + Y * k, z + Z * k, c);
+        }
+        m.net(SOFT, false, 2);
+    }
+    /**
+     * A block of the place, or a stone: middle x, y, z; half sizes along its own three ways; turned by {@code yaw}, tipped by {@code tip} away from there.
+     * {@code turf} = grass on top and a strip of it on the sides; {@code c} = what it is made of.
+     */
+    private static void block(MagicMesh m, float x, float y, float z, float hx, float hy, float hz, float yaw, float tip, boolean turf, int c, float lit, int seed) {
+        if (hy < 0.01f || hx < 0.01f) return; float ca = cos(yaw), sa = sin(yaw), ct = cos(tip), st = sin(tip); if (!dug && y + hy * Math.abs(ct) + hx * Math.abs(st) < 0.03f) return;      // what has sunk away leaves no flat tile
+        for (int f = 0; f < 6; f++) { int a = f / 2; float n = f % 2 == 0 ? 1 : -1; if ((hide >> (f < 2 ? f : f > 3 ? f - 2 : 9) & 1) != 0) continue; float nx = n * (a == 0 ? ca * ct : a == 1 ? ca * st : -sa), ny = n * (a == 0 ? -st : a == 1 ? ct : 0), nz = n * (a == 0 ? sa * ct : a == 1 ? sa * st : ca), e = a == 0 ? hx : a == 1 ? hy : hz;
+            if (y + ny * e < 0.01f && ny < -0.5f || dot(m, x + nx * e, y + ny * e, z + nz * e, nx, ny, nz) <= 0) continue; float light = lit * (0.80f + 0.32f * ny + 0.14f * nx - 0.08f * nz); boolean top = a == 1 && n > 0; int parts = turf && a != 1 ? 2 : 1; float cut = 1 - 0.42f / Math.max(0.42f, 2 * hy);
+            for (int s = 0; s < parts; s++) { for (int q = 0; q < 4; q++) { float u = q % 2 == 0 ? -1 : 1, v = q < 2 ? -1 : 1, up = parts == 2 ? s == 0 ? q < 2 ? -1 : cut * 2 - 1 : q < 2 ? cut * 2 - 1 : 1 : v, X = a == 0 ? n * hx : u * hx, Y = a == 1 ? n * hy : up * hy, Z = a == 2 ? n * hz : a == 0 ? u * hz : v * hz; int col = turf && (top || s == 1) ? bright(ground, (top ? 1.0f : 0.74f) * light) : soil(c, light * (a != 1 && q > 1 ? 1.12f : 0.92f) * (a != 1 ? clamp(1 + 0.55f * Math.min(0, y - st * X + ct * Y)) : 1));
+                px(m, x + ca * (ct * X + st * Y) - sa * Z, y - st * X + ct * Y, z + sa * (ct * X + st * Y) + ca * Z, true, 7 * (seed % 9) + 16 * hz * (u + 1), 5 * (seed % 11) + 16 * (a == 1 ? hx * (v + 1) : hy * (up + 1)), col); } m.net(KIT, false, 2); } }
+    }
+    private static int hide;                                                   // sides of a block that touch solid ground and are not drawn: 1 +x, 2 -x, 4 +z, 8 -z
+    // ------------------------------------------------------------------ painted pieces, all from the middle of the kit
+    /** A painted picture turned to the eye: middle, half size, tipped by {@code turn}; u, v, w, h its place on the sheet; {@code al} below 1 = it tears away from its edges. */
+    private static void card(MagicMesh m, float x, float y, float z, float hx, float hy, float turn, float u, float v, float w, float h, int c, float al) {
+        if (hy < 0.02f || al < 0.02f) return; float ex = m.eye(0) - x, ey = m.eye(1) - base - y, ez = m.eye(2) - z, l = Math.max(1e-4f, (float) Math.sqrt(ex * ex + ez * ez)), rx = ez / l, rz = -ex / l, L = Math.max(1e-4f, (float) Math.sqrt(l * l + ey * ey)), ux = -ey / L * ex / l, uy = l / L, uz = -ey / L * ez / l, s = sin(turn), k = cos(turn);
+        for (int q = 0; q < 4; q++) { float a = q % 2 == 0 ? -hx : hx, b = q < 2 ? -hy : hy, A = a * k - b * s, B = a * s + b * k; m.node(x + rx * A + ux * B, Math.max(0.03f, y + uy * B) + base, z + rz * A + uz * B, (u + (q % 2 == 0 ? 0.5f : w - 0.5f)) / 512, (v + (q < 2 ? h - 0.5f : 0.5f)) / 512, alpha(c, al)); } m.net(KIT, false, 2);
+    }
+    private static void fire(MagicMesh m, float x, float y, float z, float half, int seed, int c, float al) { card(m, x, y, z, half, half, 6 * rnd(seed, 1), 112 * (seed & 1), 128, 112, 112, c, al); }
+    private static void smoke(MagicMesh m, float x, float y, float z, float half, int seed, int c, float al) { card(m, x, y, z, seed % 4 < 2 ? half : -half, half, 0.7f * (rnd(seed, 2) - 0.5f), 224 + 112 * (seed & 1), 128, 112, 112, c, al); }
+    /** Pale dust: flatter and lighter than smoke; what would hang right before the eye stays small. */
+    private static void dust(MagicMesh m, float x, float y, float z, float half, int seed, int c, float al) { float ex = m.eye(0) - x, ez = m.eye(2) - z, k = 0.18f + 0.82f * clamp(((float) Math.sqrt(ex * ex + ez * ez) - 1.5f) / 8); card(m, x, y * k, z, (seed % 4 < 2 ? 1.55f : -1.55f) * half * k, half * k, 0.3f * (rnd(seed, 3) - 0.5f), 448, 128 + 56 * (seed & 1), 64, 56, c, al); }
+    private static void star(MagicMesh m, float x, float y, float z, float half, float turn, float al) { card(m, x, y, z, half, half, turn, 190, 240, 150, 150, WHITE, al); }
+    private static void scorched(MagicMesh m, float x, float z, float r, float turn, float al) { if (r < 0.05f || al < 0.02f) return; for (int q = 0; q < 4; q++) { float a = turn + PI / 4 + PI / 2 * (q < 2 ? q : 5 - q), h = 1.4142f * r; m.node(x + cos(a) * h, 0.035f + base, z + sin(a) * h, (0.5f + 189 * (q % 2)) / 512, (240.5f + 189 * (q / 2)) / 512, alpha(WHITE, al)); } m.net(KIT, false, 2); }
+    /** A finger of thrown earth: foot, the way it points, how long, how broad. */
+    private static void finger(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, int kind, float al) {
+        if (al < 0.02f || half < 0.02f) return; float ex = m.eye(0) - x, ey = m.eye(1) - base - y, ez = m.eye(2) - z, X = dy * ez - dz * ey, Y = dz * ex - dx * ez, Z = dx * ey - dy * ex, k = half / Math.max(1e-4f, (float) Math.sqrt(X * X + Y * Y + Z * Z));
+        for (int q = 0; q < 4; q++) { float s = q % 2 == 0 ? k : -k, f = q / 2; m.node(x + dx * f + X * s, Math.max(0.03f, y + dy * f + Y * s) + base, z + dz * f + Z * s, (344.5f + 52 * kind + 51 * (q % 2)) / 512, (429.5f - 189 * f) / 512, alpha(WHITE, al)); } m.net(KIT, false, 2);
+    }
+    // ------------------------------------------------------------------ what every blast is made of; {@code b} = ticks since it went off
+    /** The flash, then lumps of fire that go black from the outside, then the smoke of them, which hangs, tears and is gone. {@code up} = how much of it goes upwards. */
+    private static void boom(MagicMesh m, float b, float x, float y, float z, float r, float up, int n, float stay, int seed) {
+        if (b < 0) return; if (b < 1.7f) { float k = flash ? 1 : 0.35f; float ex = m.eye(0) - x, ez = m.eye(2) - z, l = 0.8f * r / Math.max(r, (float) Math.sqrt(ex * ex + ez * ez)); star(m, x + ex * l, y + 0.35f * r * up, z + ez * l, r * (0.95f + 0.45f * b) * mix(0.6f, 1, k), seed, 1 - 0.55f * clamp((b - 0.8f) / 0.9f)); m.light(x, y + 0.35f * r * up, z, r * 1.3f, HOT, k * (1 - b / 1.7f)); }
+        if (b < 0.7f && flash) return; float open = ease(b / 2.8f); for (int i = 0; i < n; i++) { float w = rnd(i, seed), v = rnd(i, seed + 1), a = 2.4f * i + seed, e = (float) Math.sqrt((i + 0.4f) / n), out = r * 0.66f * e * open * (1 + 0.012f * b), h = y + r * (0.14f + up * 1.15f * v * v * (1 - 0.40f * e)) * open + (0.010f + 0.075f * v * v) * up * Math.max(0, b - 2) * r * 0.45f, half = r * (0.17f + 0.31f * rnd(i, seed + 5) * (0.4f + 0.6f * v)) * (0.30f + 0.70f * open) * (1 + 0.018f * b), X = x + cos(a) * out, Z = z + sin(a) * out, turn = 1.6f + 3.6f * v * (1.2f - e), fade = 1 - smooth((b - stay * (0.95f - 0.50f * v + 0.15f * w)) / (stay * 0.55f));
+            if (i % 2 == 0 && b > 2) m.sprite(SMOKE, false, X * 1.02f - 0.02f * x, h * 0.75f + base, Z * 1.02f - 0.02f * z, half * (1.3f + 0.05f * b), i, alpha(0xFF9C8262, 0.42f * smooth((b - 2) / 4) * (1 - smooth((b - stay * 0.8f) / (stay * 0.9f)))));      // the soft dust between the hard lumps
+            if (b > 1.2f) smoke(m, X, h, Z, half, i + seed, blend(0xFFFFB870, WHITE, clamp((b - 2) / 5)), fade);
+            float hot = 1 - smooth((b - turn) / 2.6f); if (hot > 0.03f) { float ex = m.eye(0) - X, ez = m.eye(2) - Z, l = 0.10f * r / Math.max(0.1f, (float) Math.sqrt(ex * ex + ez * ez)); fire(m, X + ex * l, h, Z + ez * l, half * 1.03f, i + seed, WHITE, hot); } }
+    }
+    /** The push of air: a low roll of dust runs out, the grass goes down behind it and gets up again. */
+    private static void sweep(MagicMesh m, float b, float x, float z, float r0, float r1, int n, float left, int seed) {
+        if (b < 0) return; float run = ease(b / 6.5f), front = mix(r0, r1, run), roll = 1 - smooth((b - 2.5f) / 4.5f); int c = 26;
+        if (roll > 0.03f) { for (int i = 0; i <= c; i++) { float a = TAU * i / c, w = front * (ragged(TAU * (i % c) / c, seed)); m.node(x + cos(a) * w * 0.80f, 0.04f + base, z + sin(a) * w * 0.80f, 0.5f, 0.5f, alpha(0xFFE9D9A8, 0)); m.node(x + cos(a) * w, 0.04f + base, z + sin(a) * w, 0.5f, 0.5f, alpha(0xFFF4E8C0, 0.55f * roll)); } m.net(SOFT, false, 2);
+            for (int i = 0; i < 16; i++) { float w = rnd(i, seed + 1), a0 = TAU * (i + 0.5f * w) / 16, a1 = a0 + TAU / 16 * (0.75f + 0.55f * w), k = front * ragged(a0, seed) * (0.96f + 0.08f * rnd(i, seed + 2)), h = (0.35f + 0.45f * w) * (0.4f + 0.6f * roll) * Math.min(1.4f, r1 / 5); if (w < 0.16f) continue; for (int q = 0; q < 4; q++) { float a = q % 2 == 0 ? a0 : a1, l = k + (q < 2 ? 0 : 0.35f * h); m.node(x + cos(a) * l, (q < 2 ? 0.02f : h) + base, z + sin(a) * l, (190.5f + 149 * (q % 2)) / 512, (q < 2 ? 431.5f : 390.5f) / 512, alpha(WHITE, roll)); } m.net(KIT, false, 2); } }
+        for (int i = 0; i < n; i++) { float w = rnd(i, seed + 3), r = mix(r0, r1, (float) Math.sqrt(rnd(i, seed + 4))), a = 2.4f * i + w, bend = clamp((front - r) / (r1 * 0.10f) + 0.2f) * (1 - smooth((b - 6 - 7 * w) / 7)) * left, l = (0.45f + 0.50f * w) * Math.min(1.3f, r1 / 6); if (bend < 0.06f || front < r) continue; float s = 0.04f + 0.25f * l * (1 - bend); pull(m, x + cos(a) * r, 0.04f, z + sin(a) * r, x + cos(a) * (r + l * bend), s, z + sin(a) * (r + l * bend), 0.045f, bright(ground, 0.50f), bright(ground, 1.75f), 1); }
+    }
+    private static float ragged(float a, int seed) { return 0.94f + 0.07f * sin(2 * a + seed) + 0.05f * sin(5 * a + 2 * seed) + 0.03f * sin(11 * a); }
+    /** The push of air as it goes past the one who watches: dust and torn grass at the edges of the view, never in its middle. */
+    private static void gust(MagicMesh m, float b, float reach, int seed) {
+        float X = m.eye(0), Z = m.eye(2), l = (float) Math.sqrt(X * X + Z * Z), q0 = b - l / 2.2f; if (l < 2 || l > reach || q0 < -1 || q0 > 9) return; X /= l; Z /= l;
+        for (int i = 0, n = m.some(26, 12); i < n; i++) { float w = rnd(i, seed), q = (q0 - 5 * w) / 3; if (q <= 0 || q >= 1) continue; float a = l - 4.5f + 5 * q, o = (i % 2 == 0 ? 1 : -1) * (1.25f + 1.1f * rnd(i, seed + 1)), y = m.eye(1) - base - 1.1f + 2.0f * rnd(i, seed + 2), k = 0.55f + 0.5f * w; pull(m, X * a - Z * o, y, Z * a + X * o, X * (a - k) - Z * o * 0.97f, y - 0.05f, Z * (a - k) + X * o * 0.97f, 0.022f + 0.02f * w, i % 3 == 0 ? bright(ground, 1.3f) : 0xFFD9BE8C, i % 3 == 0 ? bright(ground, 0.7f) : 0xFF8A6844, 1); }
+    }
+    /** Earth thrown up in fingers: they shoot out, stand, and come down in rags. {@code lean} = how far they point outwards. */
+    private static void thrown(MagicMesh m, float b, float x, float z, float foot, float high, float lean, int n, int seed) {
+        if (b < 0 || b > 22) return; for (int i = 0; i < n; i++) { float w = rnd(i, seed), a = TAU * (i + 0.8f * rnd(i, seed + 1)) / n, top = high * (0.45f + 0.65f * w * w + 0.1f * w), life = 3.0f + 0.30f * (float) Math.sqrt(top) * 3, h = top * ease(b / life), g = Math.max(0, b - life), o = lean * (0.5f + 0.8f * rnd(i, seed + 2)); h -= 0.045f * g * g; if (h < 0.2f) continue;
+            finger(m, x + cos(a) * foot, 0, z + sin(a) * foot, cos(a) * h * o, h, sin(a) * h * o, 0.20f * top * (0.55f + 0.5f * w) * (0.7f + 0.03f * b), i % 3, 1 - smooth((b - life - 1) / 7)); }
+    }
+    /** Clods and splinters with weight: up, over, down, and they lie where they fell. */
+    private static void clods(MagicMesh m, float b, float x, float z, float r0, float r1, float high, float big, int n, float left, int seed) {
+        if (b < 0) return; for (int i = 0; i < n; i++) { float w = rnd(i, seed), a = 2.4f * i + w, top = high * (0.25f + 0.75f * rnd(i, seed + 1)), T = 2 * (float) Math.sqrt(2 * top / 0.16f), q = Math.min(1, b / T), r = mix(r0 * (0.3f + 0.7f * w), mix(r0, r1, 0.25f + 0.75f * rnd(i, seed + 2)), q), s = big * (0.35f + 0.65f * w * rnd(i, seed + 3)) * left, y = 4 * top * q * (1 - q) + s * 0.45f; block(m, x + cos(a) * r, y, z + sin(a) * r, s, s * (0.6f + 0.4f * w), s * (0.7f + 0.5f * rnd(i, seed + 4)), a + (q < 1 ? 0.35f * b : 0.35f * T), q < 1 ? 0.45f * b : 0.3f * w, i % 3 == 0, i % 4 == 1 ? ROCK : i % 2 == 0 ? LOAM : CLAY, 1, i);
+            float d = b - T; if (d > 0 && d < 7 && s > big * 0.5f) dust(m, x + cos(a) * r, 0.12f + 0.04f * d, z + sin(a) * r, s * (0.9f + 0.6f * ease(d / 5)), i + seed, WHITE, 1 - smooth((d - 1) / 6)); }
+    }
+    /** What is left in the air: fine dust that comes down slowly, when everything else is still. */
+    private static void motes(MagicMesh m, float b, float x, float z, float r, float high, int n, float left, int seed) {
+        if (b < 4) return; for (int i = 0; i < n; i++) { float w = rnd(i, seed), q = (b - 4 - 6 * w) / (22 + 14 * rnd(i, seed + 1)), a = 2.4f * i, k = r * (float) Math.sqrt(rnd(i, seed + 2)); if (q <= 0 || q >= 1) continue; float s = (0.022f + 0.03f * w) * left; card(m, x + cos(a) * k + 0.25f * sin(0.13f * b + i), high * (0.3f + 0.7f * w) * (1 - q), z + sin(a) * k + 0.25f * cos(0.11f * b + i), s, s, 0, 180, 54, 8, 8, i % 3 == 0 ? 0xFFE3C48C : i % 3 == 1 ? 0xFF8A6844 : 0xFF3A2C22, 1); }
+    }
+    /** The crater: a torn bowl round 0, 0; its rim swells, its middle is burnt. */
+    private static void bowl(MagicMesh m, float R, float D, int seed) {
+        if (D < 0.03f) return; int n = 24, rows = 6; dug = true; pit = R; float full = clamp(D * 1.5f);
+        for (int k = 0; k < rows; k++) { for (int i = 0; i <= n; i++) { float a = TAU * i / n; for (int o = 0; o < 2; o++) { int j = k + o; float f = j / (float) rows, e = j == 0 ? 1 : 0.93f + 0.14f * rnd(i % n + 30 * j, seed), y = -D * step(f) * (0.85f + 0.3f * rnd(i % n + 30 * j, seed + 1)), side = cos(a) * (m.eye(0) > 0 ? 1 : -1), lit = 0.95f - 0.40f * (1 - f) - 0.20f * side * (f > 0.3f ? 1 : 0); int c = blend(soil(j % 2 == 0 ? LOAM : CLAY, lit), SOOT, clamp((1.06f - f) * 1.45f - 0.14f * (j % 2))); px(m, cos(a) * r1(f, R) * e, j == rows ? 0 : y, sin(a) * r1(f, R) * e, true, 200 * a / TAU % 110, 100 * f, blend(ground, c, full * (j == rows ? 0.55f : 1))); } } m.net(KIT, false, 2); } dug = false;
+    }
+    private static float r1(float f, float R) { return R * f; }
+    private static float step(float f) { return f < 0.45f ? 1 : f < 0.75f ? 0.62f : f < 0.95f ? 0.26f : 0; }
+    /** The slabs that stand round the crater. */
+    private static void rim(MagicMesh m, float R, float up, float big, int n, int seed) {
+        if (up < 0.03f) return; for (int i = 0; i < n; i++) { float w = rnd(i, seed), a = TAU * (i + 0.7f * w) / n, s = big * (0.5f + 0.7f * rnd(i, seed + 1)); if (w < 0.22f) continue; block(m, cos(a) * R * (1.02f + 0.12f * w), s * (0.75f * up - 0.55f), sin(a) * R * (1.02f + 0.12f * w), s * 0.55f, s * 0.75f, s * (0.7f + 0.5f * w), a, (0.35f + 0.45f * rnd(i, seed + 2)) * up, true, i % 3 == 0 ? CLAY : LOAM, 1, i + seed); }
+    }
+    // ------------------------------------------------------------------ Delayed Charge
+    private static final float[] BEATS = {0, 11, 20, 27, 32, 35.5f, 38};
+    private static float beat(float t) { float k = 0; for (int i = 0; i < BEATS.length; i++) if (t >= BEATS[i]) k = 1 - smooth((t - BEATS[i]) / 3); return k; }
+    private static float tx, tz;
+    /** The powder trail: arm {@code d} runs half round the rim, then crooked to the middle; {@code s} 0..1 along it. */
+    private static void trail(float s, int d, float R) { float a, r; if (s < 0.68f) { a = -0.6f + d * PI * s / 0.68f; r = R * (0.95f + 0.035f * sin(3 * a + 1) + 0.03f * sin(7 * a)); } else { float k = (s - 0.68f) / 0.32f; a = -0.6f + PI + d * (0.30f * sin(PI * k) + 0.10f * sin(9 * k) * (1 - k)); r = R * 0.95f * (1 - k) + 0.30f * k; } tx = cos(a) * r; tz = sin(a) * r; }
+    /** Delayed Charge, the waiting (40 ticks): a lump of black powder pressed into the ground at the aimed spot; round the place it will take runs a trail of powder that burns from both ends, comes in and says how long there is left. */
+    private static void fuse(MagicMesh m, float t, float dur, float R) {
+        float k = beat(t), burnt = (float) Math.pow(clamp((t - 1) / (dur - 1.5f)), 1.12f), poured = ease((t + 0.6f) / 4), end = smooth((t - dur + 4) / 3.5f), s = 0.46f * ease((t + 1) / 2) * (1 + 0.16f * k - 0.30f * end);
+        scorched(m, 0, 0, 1.15f + 0.25f * k, 0.4f, 0.8f); for (int i = 0; i < 6; i++) { float w = rnd(i, 520), a = TAU * (i + 0.6f * w) / 6, up = ease(t / 2) * (0.5f + 0.5f * k); block(m, cos(a) * 0.66f, 0.22f * up - 0.10f, sin(a) * 0.66f, 0.13f, 0.20f, 0.20f + 0.12f * w, a, 0.5f * up, true, i % 2 == 0 ? LOAM : CLAY, 1, i); }
+        smoke(m, 0, 0.36f, 0, s * 1.15f, 2, 0xFF8A7A78, 1); float ex = m.eye(0), ez = m.eye(2), l = 0.12f / Math.max(0.1f, (float) Math.sqrt(ex * ex + ez * ez)); fire(m, ex * l, 0.36f, ez * l, s, 3, WHITE, 0.22f + 0.45f * k + 0.25f * burnt); if (k > 0.3f) m.light(0, 0.4f, 0, 1.1f, EMBER, 0.55f * k);
+        for (int d = -1; d < 2; d += 2) { int n = 34; for (int part = 0; part < 2; part++) { for (int i = 0; i <= n; i++) { float f = part == 0 ? mix(burnt, 1, i / (float) n) : mix(0, burnt, i / (float) n); trail(f, d, R); float x = tx, z = tz; trail(Math.min(1, f + 0.01f), d, R); float dx = tx - x, dz = tz - z, q = (part == 0 ? 0.11f : 0.06f) * (0.75f + 0.5f * rnd(i, 521 + d)) / Math.max(1e-4f, (float) Math.sqrt(dx * dx + dz * dz)); int c = part == 0 ? alpha(0xFF15110F, f < poured ? 1 : 0) : alpha(i % 3 == 0 ? 0xFF9A9088 : 0xFF4A413A, 0.8f); m.node(x - dz * q, 0.05f + base, z + dx * q, 0.5f, 0.5f, c); m.node(x + dz * q, 0.05f + base, z - dx * q, 0.5f, 0.5f, c); } m.net(SOFT, false, 2); }
+            trail(burnt, d, R); float x = tx, z = tz; star(m, x, 0.16f, z, 0.34f + 0.10f * sin(5 * t), 1.3f * t, 1); m.light(x, 0.15f, z, 0.6f, EMBER, 0.7f);
+            for (int i = 0; i < 5; i++) { float f = frac(t / 5 + rnd(i, 523)), a = TAU * rnd(i + 7 * (int) (t / 5 + rnd(i, 523)), 524), g = 0.7f * f; pull(m, x + cos(a) * g, 0.15f + 1.6f * f * (1 - f), z + sin(a) * g, x + cos(a) * (g + 0.16f), 0.15f + 1.6f * f * (1 - f) - 0.10f * (2 * f - 0.6f), z + sin(a) * (g + 0.16f), 0.028f * (1 - f), HOT, EMBER, 1); }
+            for (int i = 0; i < 4; i++) { float f = frac(t / 14 + 0.25f * i), at = Math.max(0, burnt - 0.10f * f); trail(at, d, R); m.sprite(SMOKE, false, tx + 0.15f * sin(4 * f + i), 0.2f + 1.3f * f + base, tz, 0.14f + 0.34f * f, i, alpha(0xFF6E645C, 0.75f * (1 - f))); } }
+        if (end > 0.03f) for (int i = 0, n = m.some(60, 26); i < n; i++) { float a = 2.4f * i, r = R * (0.25f + 0.9f * rnd(i, 525)), q = 0.75f * end * (0.6f + 0.6f * rnd(i, 526)); pull(m, cos(a) * r, 0.04f, sin(a) * r, cos(a) * (r - q), 0.12f, sin(a) * (r - q), 0.045f, bright(ground, 0.55f), bright(ground, 1.5f), 1); }          // everything leans in: it takes a breath
+    }
+    /** Delayed Charge goes off: straight up out of its hole, a ball that turns black, a push of air over the whole place. */
+    private static void goes(MagicMesh m, float t, float dur, float r) {
+        float left = 1 - smooth((t - dur + 8) / 7.5f); bowl(m, 0.40f * r, 0.95f * ease(t / 1.4f) * left, 530); rim(m, 0.42f * r, ease(t / 1.6f) * left, 0.62f, 11, 531); scorched(m, 0, 0, r * 0.95f * ease(t / 1.5f), 0.9f, smooth(left * 1.2f));
+        sweep(m, t - 0.3f, 0, 0, 0.4f * r, 1.45f * r, m.some(170, 70), left, 535); thrown(m, t - 0.4f, 0, 0, 0.22f * r, 1.15f * r, 0.75f, m.some(13, 8), 540); boom(m, t, 0, 0.2f, 0, 0.72f * r, 1.25f, m.some(15, 8), 20, 542);
+        gust(m, t, 15, 549); clods(m, t - 0.3f, 0, 0, 0.3f * r, 1.35f * r, 0.95f * r, 0.24f, m.some(30, 14), left, 545); motes(m, t, 0, 0, 1.1f * r, 0.9f * r, m.some(60, 24), left, 548);
+    }
+    // ------------------------------------------------------------------ Chain Detonation
+    private static float sx, sz;
+    private static void spot(int k, float R) { float a = 2.15f * k + 0.9f, d = k == 4 ? 0 : R * (0.60f + 0.08f * (k % 2)); sx = cos(a) * d; sz = sin(a) * d; }
+    /** Chain Detonation (a blast every 10 ticks, five of them): one charge sets off the next. A spark runs through the powder from blast to blast; the last one, in the middle, is the great one. */
+    private static void chain(MagicMesh m, float t, float dur, float R) {
+        gust(m, t - 40, 14, 549);
+        float left = 1 - smooth((t - dur + 6) / 5.5f);
+        for (int k = 0; k < 5; k++) { float b = t - 10 * k - 0.2f, big = k == 4 ? 1.65f : 1; spot(k, R); float x = sx, z = sz;
+            if (b < 0) { float in = ease((t + 0.5f - 0.5f * k) / 2), near = clamp((b + 10) / 10), beat = 0.5f + 0.5f * sin(0.25f * b * (2 + 5 * near)); smoke(m, x, 0.26f, z, 0.34f * big * in, 2 * k, 0xFF8A7A78, 1); float ex = m.eye(0) - x, ez = m.eye(2) - z, l = 0.10f / Math.max(0.1f, (float) Math.sqrt(ex * ex + ez * ez)); fire(m, x + ex * l, 0.26f, z + ez * l, 0.30f * big * in, k, WHITE, 0.20f + 0.65f * near * beat); }
+            else { scorched(m, x, z, 0.52f * R * big * ease(b / 1.5f), 1.7f * k, smooth(left * 1.2f)); if (b < 22) { sweep(m, b, x, z, 0.3f, R * 1.05f * big, m.some(k == 4 ? 120 : 60, 26), left, 550 + 9 * k); boom(m, b, x, 0.15f, z, 0.47f * R * big, k == 4 ? 1.3f : 0.95f, m.some(k == 4 ? 14 : 9, 5), k == 4 ? 9.5f : 11, 553 + 7 * k); thrown(m, b - 0.3f, x, z, 0.12f * R * big, 0.62f * R * big, 0.9f, m.some(k == 4 ? 11 : 7, 4), 557 + 5 * k); }
+                clods(m, b - 0.2f, x, z, 0.2f * R, 0.75f * R * big, 0.55f * R * big, 0.19f, m.some(k == 4 ? 18 : 9, 5), left, 560 + 5 * k); motes(m, b, x, z, 0.6f * R * big, 0.6f * R * big, m.some(k == 4 ? 30 : 12, 6), left, 566 + k); }
+            if (k == 4) continue; spot(k + 1, R); float X = sx, Z = sz, go = smooth((b - 1.5f) / 8.3f); if (go >= 1) continue; int n = 12; float in = ease((t - 0.4f * k) / 3); for (int i = 0; i <= n; i++) { float f = mix(go, 1, i / (float) n), w = 0.35f * sin(PI * f) * sin(5 * f + k), dx = X - x, dz = Z - z, l = Math.max(0.1f, (float) Math.sqrt(dx * dx + dz * dz)), px = mix(x, X, f) - dz / l * w, pz = mix(z, Z, f) + dx / l * w, q = 0.10f * (0.7f + 0.6f * rnd(i, 570 + k)) / l; int c = alpha(0xFF15110F, f <= in ? 1 : 0); m.node(px - dz * q, 0.05f + base, pz + dx * q, 0.5f, 0.5f, c); m.node(px + dz * q, 0.05f + base, pz - dx * q, 0.5f, 0.5f, c); if (i == 0) { tx = px; tz = pz; } } m.net(SOFT, false, 2);
+            if (b > 1.5f) { star(m, tx, 0.18f, tz, 0.42f + 0.1f * sin(5 * t), 1.7f * t, 1); m.light(tx, 0.2f, tz, 0.8f, EMBER, 0.8f); for (int i = 0; i < 6; i++) { float f = frac(t / 4 + rnd(i, 573)), a = TAU * rnd(i + 7 * (int) (t / 4 + rnd(i, 573)), 574), g = 0.8f * f; pull(m, tx + cos(a) * g, 0.15f + 1.8f * f * (1 - f), tz + sin(a) * g, tx + cos(a) * (g + 0.18f), 0.12f + 1.8f * f * (1 - f), tz + sin(a) * (g + 0.18f), 0.03f * (1 - f), HOT, EMBER, 1); } } }
+    }
+    // ------------------------------------------------------------------ Megaton Crater
+    /** Megaton Crater: it goes off deep under the ground. The turf swells for a moment, light breaks through its cracks, then the earth stands up as a wall of fingers, a cloud rolls out low, clods rain down, and a crater is left in silence. */
+    private static void crater(MagicMesh m, float t, float dur, float r) {
+        float left = 1 - smooth((t - dur + 10) / 9.5f), b = t - 1.9f, up = ease(t / 1.9f);
+        if (b < 0) { int n = 22, rows = 5; float H = 1.55f * up; for (int k = 0; k < rows; k++) { for (int i = 0; i <= n; i++) for (int o = 0; o < 2; o++) { float f = (k + o) / (float) rows, a = TAU * i / n, e = f > 0.9f ? 0.93f + 0.14f * rnd(i % n, 580) : 1; px(m, cos(a) * r * 0.72f * f * e, 0.02f + H * (1 - f * f) * (0.85f + 0.3f * rnd(i % n + 30 * (k + o), 581)), sin(a) * r * 0.72f * f * e, true, 110 * Math.abs(frac(2 * i / (float) n) * 2 - 1), 110 * f, bright(ground, 1.12f - 0.25f * f + 0.14f * cos(a - 2))); } m.net(KIT, false, 2); }
+            for (int i = 0; i < 9; i++) { float a = TAU * (i + 0.6f * rnd(i, 582)) / 9, f0 = 0.05f; for (int k = 0; k < 3; k++) { float f1 = f0 + 0.24f * up, a1 = a + 0.5f * (rnd(i + 9 * k, 583) - 0.5f); pull(m, cos(a) * r * 0.72f * f0, 0.10f + H * (1 - f0 * f0) * 1.05f, sin(a) * r * 0.72f * f0, cos(a1) * r * 0.72f * f1, 0.10f + H * (1 - f1 * f1) * 1.05f, sin(a1) * r * 0.72f * f1, 0.10f * up * (1 - 0.25f * k), HOT, EMBER, 1); f0 = f1; a = a1; } } m.light(0, 1.2f, 0, 2.6f, EMBER, up); }
+        else { bowl(m, 0.66f * r, 2.1f * ease(b / 1.6f) * left, 585); rim(m, 0.70f * r, ease(b / 2) * left, 1.15f, 17, 586); }
+        if (b > 2 && b < 24) for (int i = 0; i < 14; i++) { float a = 2.4f * i, w = rnd(i, 617), o = r * (0.12f + 0.34f * w), k = (1 - smooth((b - 8 - 12 * w) / 5)) * (0.7f + 0.3f * sin(0.9f * b + i)); pull(m, cos(a) * o, 0.12f, sin(a) * o, cos(a + 0.25f) * (o + 0.5f), 0.12f, sin(a + 0.25f) * (o + 0.5f), 0.06f * k, HOT, EMBER, 1); }
+        scorched(m, 0, 0, r * 1.15f * ease(b / 1.5f), 0.2f, smooth(left * 1.2f)); sweep(m, b, 0, 0, 0.7f * r, 1.85f * r, m.some(230, 90), left, 590); boom(m, b, 0, 0.3f, 0, 0.74f * r, 1.2f, m.some(17, 9), 17, 593);
+        thrown(m, b, 0, 0, 0.20f * r, 1.85f * r, 0.20f, m.some(9, 6), 596); thrown(m, b - 0.3f, 0, 0, 0.45f * r, 1.05f * r, 0.62f, m.some(17, 9), 599);
+        gust(m, b, 22, 615); if (b > 1) for (int i = 0, n = m.some(90, 34); i < n; i++) { float w = rnd(i, 602), a = TAU * (i + 0.9f * w) / n, q = b - 1 - 0.8f * w, k = ease(q / 14); if (q < 0) continue; boolean low = i % 2 == 0; float o = r * mix(0.60f, (low ? 1.55f : 1.18f) * ragged(a, 604) * (0.86f + 0.2f * rnd(i, 607)), k), half = r * (0.045f + 0.085f * rnd(i, 603) * rnd(i, 606)) * (0.55f + 0.85f * k) * (low ? 0.85f : 1.15f), al = 1 - smooth((q - 8 - 9 * w) / 9); dust(m, cos(a) * o, half * 0.70f, sin(a) * o, half, i, low ? WHITE : 0xFFD8C4AC, al); if (low) m.sprite(SMOKE, false, cos(a) * o, half * 0.7f, sin(a) * o, half * 2.1f, i, alpha(0xFFC9AE84, 0.50f * al * k)); }      // the cloud that rolls out along the ground
+        if (b > 2) for (int i = 0, n = m.some(9, 5); i < n; i++) { float w = rnd(i, 605), a = 2.4f * i, q = b - 2 - 0.5f * w, h = r * (0.55f + 0.75f * w) * ease(q / 7) + 0.03f * q; if (q < 0) continue; smoke(m, cos(a) * r * 0.24f * (0.5f + w), 1 + h, sin(a) * r * 0.24f * (0.5f + w), r * (0.16f + 0.07f * w) * (0.7f + 0.03f * q), i + 5, WHITE, 1 - smooth((q - 15 + 7 * w) / 10)); }
+        clods(m, b, 0, 0, 0.35f * r, 1.75f * r, 1.55f * r, 0.42f, m.some(46, 20), left, 608); motes(m, b, 0, 0, 1.3f * r, 1.1f * r, m.some(110, 40), left, 612);
+    }
+}

@@ -153,6 +153,24 @@ put(shape(6, 16, lambda x, y: np.abs(x-3) < 2.8*np.sin(np.pi*np.clip(y/16, 0, 1)
 a = petal(CREAM, 1, .22); i = a[..., 3] > 0; p = np.pad(i, 1); e = i & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); a[e, :3] = CREAM[2]; put(a, 136, 288)      # the soft petal: its edge only a shade deeper
 PUFF = ramp('D2CCBE DED8CA ECE8DC F6F4EC FFFEF8 FFFFFF'); BL = ((5, 10, 3.6), (10.5, 10.5, 3.9), (7.5, 6, 3.9), (12, 6.5, 2.6), (3.2, 6.4, 2.2))
 put(shape(16, 16, lambda x, y: np.min([np.hypot(x-a, y-b)/c for a, b, c in BL], 0) < 1, lambda x, y: PUFF[np.clip((4.6-np.min([np.hypot(x-a+.8, y-b+1.2)/c for a, b, c in BL], 0)*2.6).astype(int), 1, 5)], PUFF[0]), 160, 288)     # a puff of smoke, painted: lumps, no dark rim
+# ---------------------------------------------------------------- rows 32 to 160: raceme, ray of the sunflower and its heart, sunlight, catkin, seed, leaflet, scale
+assert im.crop((0, 30, 512, 200)).getbbox() is None
+WIST = ramp('6C6488 9C94BC C8C4E0 E8E6F4 FAFAFF FFFFFF'); RAY = ramp('7A5C08 B88C10 E8BC1C FCDC38 FFF07C FFFCD0'); SEEDS = ramp('241408 402410 643C18 8C5C24 C89838 F0D060')
+g = np.random.default_rng(41); a = np.zeros((96, 24, 4))      # a raceme, hanging: small blossoms in whorls, wide above, a few green buds at the tip
+for r in range(23):
+    y0 = 3+r*4; w = 10.5*min(1, (r+2)/5)*(1-(r/23)**1.7*.86); c = max(1, int(round(w/2.3)))
+    for i in range(c):
+        x0 = 12+(i-(c-1)/2)*(2*w/max(c, 1))*.92+(1.2 if r % 2 else -1.0)*(c > 1); R = 2.9 if r < 19 else 1.9; y, x = np.mgrid[0:96, 0:24]; d = np.hypot(x+.5-x0, (y+.5-y0)*1.05); k = d < R; v = np.clip(4.7-(y+.5-y0)*.75-(d > R-.95)*1.7+(g.random()-.5), 0, 5).astype(int); q = WIST if r < 20 else WILD; a[k, :3] = q[v][k]; a[k, 3] = 255; m2 = k & (np.abs(x+.5-x0) < .6) & (np.abs(y-y0+.6) < .8); a[m2, :3] = YELL[3] if r < 19 else WILD[4]
+put(a, 0, 32)
+put(shape(12, 40, lambda x, y: np.abs(x-6) < 5.8*np.sin(np.pi*np.clip((1-y/40)*.88+.09, 0, 1))**.55, lambda x, y: RAY[np.clip((1.5+(1-y/39)*2.6+(np.abs(x-5.5) < 1)*.9-(np.abs(np.abs(x-5.5)-3) < .6)*.9-(x > 7)*.5).astype(int), 1, 5)], RAY[0]), 24, 32)
+y, x = np.mgrid[0:48, 0:48]; d = np.hypot(x-23.5, y-23.5); g = np.random.default_rng(42); a = np.zeros((48, 48, 4)); ck = ((x//3+y//3) % 2)*1.0; v = np.where(d < 9, 2.2+ck*1.2, np.where(d < 17, .5+ck*1.3, 2.6+ck*1.6))+(np.kron(g.random((16, 16)), np.ones((3, 3)))-.5)*1.1; a[..., :3] = SEEDS[np.clip(v, 0, 5).astype(int)]; a[..., 3] = np.where(d < 23.9, 255, 0); put(a, 40, 32)
+g = np.random.default_rng(43); y, x = np.mgrid[0:32, 0:128]; n = sum(np.sin(x*math.tau/128*k+o)*w for k, o, w in ((2, .5, .45), (5, 2., .3), (11, 4., .25))); side = np.where(y < 16, 1, -1); n2 = sum(np.sin(x*math.tau/128*k*1.0+o*side)*w for k, o, w in ((3, 1.1, .5), (7, .4, .4), (13, 2.2, .3))); dash = np.kron(g.random((16, 16)), np.ones((2, 8))); e = np.abs(y-15.5)/16+n2*.10+(dash-.5)*.30
+S2 = ramp('FFFFFF FFFCDC FFF29C FFDC40 F0B418 A87808'); a = np.zeros((32, 128, 4)); a[..., :3] = S2[np.clip(np.digitize(e, (.20, .40, .58, .74, .85)), 0, 5)]; a[..., 3] = np.where(e < .93, 255, 0); put(a, 88, 32)
+put(shape(10, 40, lambda x, y: np.abs(x-5) < np.where(y < 3, 1.0, 3.0+1.5*((y.astype(int)//2) % 2))*np.clip((41-y)/7, .3, 1), lambda x, y: YELL[np.clip((1.6+((x+y) % 3 == 0)*1.6+(x < 4)*1.0+((y//2) % 2)*.7).astype(int), 0, 4)], YELL[0]), 220, 32)
+put(shape(6, 10, lambda x, y: np.abs(x-3) < 2.9*np.clip(y/6, .15, 1)*np.clip((11-y)/3, .3, 1), lambda x, y: np.where(((x % 3) == 1)[..., None], np.array([236, 226, 200.]), np.array([44, 34, 30.])), (24, 18, 16)), 232, 32)
+put(shape(16, 48, lambda x, y: np.abs(x-8) < (7.9-1.7*((y.astype(int) % 6) > 3))*np.sin(np.pi*np.clip((1-y/48)*.90+.08, 0, 1))**.7, lambda x, y: WILD[np.clip((2.2+(1-y/47)*1.7+(np.abs(x-7.5) < 1)*1.6-((y+np.abs(x-7.5)) % 6 < 1)*.9-(x > 8)*.6).astype(int), 1, 5)], WILD[0]), 240, 32)
+def scale(x, y): return np.abs(x-8) < np.where(y > 9, 7.9, 7.9*np.clip(y/9, 0, 1)**.62)
+put(shape(16, 24, scale, lambda x, y: WILD[np.clip((3.5-(y/23)*2.0+(np.abs(x-7.5) < 1)*1.3-(x > 8)*.8+(np.abs(x-7.5) > 4)*(y < 12)*.6).astype(int), 1, 5)], WILD[0]), 260, 32)      # a scale: broad and square above, one point, a keel
 # earth-brown of a dead leaf is only a tone; the plain player and a white field for ink
 im.paste(Image.open(sys.argv[1]+'/../tex/skin_steve.png').convert('RGBA'), (448, 448)); im.paste((255,)*4, (440, 448, 447, 455)); im.save(f)
-im.crop((0, 384, 440, 512)).resize((1760, 512), 0).save(sys.argv[1]+'/sprites.png'); im.crop((0, 256, 424, 344)).resize((1696, 352), 0).save(sys.argv[1]+'/wild.png'); im.crop((0, 0, 512, 352)).resize((1024, 704), 0).save(sys.argv[1]+'/sheet.png')
+im.crop((0, 384, 440, 512)).resize((1760, 512), 0).save(sys.argv[1]+'/sprites.png'); im.crop((0, 256, 424, 344)).resize((1696, 352), 0).save(sys.argv[1]+'/wild.png'); im.crop((0, 0, 300, 140)).resize((1800, 840), 0).save(sys.argv[1]+'/new.png'); im.crop((0, 0, 512, 352)).resize((1024, 704), 0).save(sys.argv[1]+'/sheet.png')

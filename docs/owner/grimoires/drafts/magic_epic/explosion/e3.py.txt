@@ -1,0 +1,11 @@
+s=open('body.txt').read()
+def one(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
+one("k = 0.25f + 0.75f * clamp(((float) Math.sqrt(ex * ex + ez * ez) - 1.5f) / 5)","k = 0.18f + 0.82f * clamp(((float) Math.sqrt(ex * ex + ez * ez) - 1.5f) / 8)")
+one("n = m.some(58, 26); i < n; i++) { float w = rnd(i, 602)","n = m.some(90, 34); i < n; i++) { float w = rnd(i, 602)")
+one("half = r * (0.07f + 0.09f * rnd(i, 603))","half = r * (0.045f + 0.085f * rnd(i, 603) * rnd(i, 606))")
+one("0.60f, (low ? 1.45f : 1.12f) * ragged(a, 604), k)","0.60f, (low ? 1.55f : 1.18f) * ragged(a, 604) * (0.86f + 0.2f * rnd(i, 607)), k)")
+one("fade = 1 - smooth((b - stay * (0.45f + 0.55f * w)) / (stay * 0.55f));","fade = 1 - smooth((b - stay * (0.95f - 0.50f * v + 0.15f * w)) / (stay * 0.55f));")
+one("1 - smooth((q - 11 - 8 * w) / 11)","1 - smooth((q - 15 + 7 * w) / 10)")
+open('body.txt','w').write(s)

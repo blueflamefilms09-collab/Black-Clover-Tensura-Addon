@@ -1,0 +1,32 @@
+# puts the shared tools of the gravity drawing and the blasts together
+g=open('../hq_gravity/HqGravity.java').read()
+def cut(a,b): i=g.index(a); return g[i:g.index(b,i)]
+tools=cut("    private static int bright(","    /** A tumbling stone. */").replace("private static int hide;","private static int hide;")
+head='''package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Explosion magic: a hard flash, a push of air that runs over the grass, black and ochre smoke, earth with weight, then silence and falling dust. */
+final class HqExplosion extends MagicArt {
+    private static final String[] PAGES = {"delayed_charge", "chain_detonation", "megaton_crater"};
+    private static final int KIT = NAMES.length - 1, WHITE = 0xFFFFFFFF;
+    private static final int LOAM = 0xFF80553A, CLAY = 0xFF9A7650, ROCK = 0xFF6C6A74, SOOT = 0xFF1A1412, EMBER = 0xFFF08A1E, HOT = 0xFFFFF2CE;
+    private static final float TAU = 6.2832f, PI = 3.1416f;
+    private static boolean dug;                                                // now a pit is drawn: what lies under the ground shows through it
+    private static float base, pit = 1, cx, cz;                                // how high the ground lies under the drawing's own zero; how wide the pit is
+    /** Seen through the caster's own eyes. */
+    static boolean first;
+    /** The flash at the moment of the blast: off with the setting for screen effects. */
+    static boolean flash = true;
+    /** The two colours of the place: the sky above the horizon and the ground. The game fills them in before it draws. */
+    static int sky = 0xFFABC9FF, ground = 0xFF5C8A38;
+    @Override String[] pages() { return PAGES; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { base = 0; if (spell == 0) fuse(m, t, dur, r); else chain(m, t, dur, r); return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { base = 0; if (spell == 0) goes(m, t, dur, p); else crater(m, t, dur, p); return true; }
+
+    // ------------------------------------------------------------------ tools
+'''
+body=open('body.txt').read()
+open('HqExplosion.java','w').write(head+tools+body)

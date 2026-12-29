@@ -30,7 +30,7 @@
 | heavy_infighting_gladiator | 651 |
 | gravity_sphere | 352 |
 | gravity_well | 315 |
-| crushing_weight | 433 |
+| crushing_weight | 764 |
 | lightened_step | 275 |
 | weighted_blows | 274 |
 | gravity_jab | 152 |
@@ -42,3 +42,8 @@
 | weightless_burst | 514 |
 | falling_weight | 182 |
 | ultimate_gravity | 777 |
+
+## Last changes
+- crushing_weight: the server hits once, at tick 0; there is no second beat, so the ground drops once. The plate is painted: turf lowered by about a quarter with its broken rim standing up a quarter, together half a block. The foes sink with it only in the film; in the game they stand on the real ground.
+- inward_pull: the second, smaller tug at tick 18 is only a picture; the server pulls once.
+- Stones that have sunk away are no longer drawn as flat tiles; holes close as soft earth. This reaches every page that uses them.
