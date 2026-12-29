@@ -92,4 +92,24 @@ plates([(-.62, -.26, .40, .42), (-.24, .06, .44, .40)], 4, -1.35, 1.35); done("b
 lump((0, 0, 0), (.50, .40, .46), "rock", 11, wild=.2); done("stone0", .3, .8)
 hull(slab(.46, .26, .38, .3, .16), "strata", k=20, tint=.08); done("stone1", .3, .8)
 hull([(-.5, -.2, -.2), (-.45, .22, -.2), (-.5, -.1, .26), (-.3, .28, .2), (.42, -.24, -.16), (.6, .1, -.06), (.3, .24, .16), (.5, -.12, .2)], "pale", tint=.08); done("stone2", .3, .8)
+# ================================================================== Club Quake again: ONE fist that breaks out of the ground in front of him (the five loose knuckles above are not written any more; they stay in the list so that the dice for everything after them fall the same)
+del MODELS["knuckle"]
+# a finger, folded: the big knuckle over the origin, the first bone goes out (+z) to the second joint, the second bone goes down into the ground
+FINGER = [(.95, -.75, .56, .50, .55), (1.62, -.42, .66, .62, .85), (2.02, .06, .70, .66, 1.45), (1.92, .52, .60, .54, 1.80), (1.74, .98, .56, .50, 1.85), (1.55, 1.42, .65, .56, 2.25), (1.08, 1.62, .60, .48, 2.95), (.40, 1.52, .55, .42, 3.25), (-.60, 1.36, .50, .40, 3.25)]
+bone(FINGER, "rock", col=W * 1.12, caps=(True, False), k=12, sq=.45)
+for z, y, w in ((-.16, 2.50, .40), (.16, 2.56, .44), (.42, 2.44, .36)): hull([(-w, y, z - .05), (w, y, z - .05), (-w * .8, y + .10, z), (w * .8, y + .10, z), (-w, y - .06, z + .06), (w, y - .06, z + .06)], "dark")        # wrinkles over the knuckle
+for d in (-.13, .13): hull([(-.36, 1.86 + d * -.6, 1.56 + d), (.36, 1.86 + d * -.6, 1.56 + d), (-.36, 1.96 + d * -.6, 1.72 + d), (.36, 1.96 + d * -.6, 1.72 + d), (0, 1.80 - d * .6, 1.70 + d)], "dark")
+done("finger", 1.0, .42)
+# the back of the hand: it comes out of the ground behind the knuckles, with four cords that run to them; the knuckles stand at z 0, x +-.68 and +-2.04
+g = []
+for z, y, w, h in ((-2.0, -.55, 2.1, .5), (-1.35, .40, 2.45, .75), (-.70, 1.02, 2.66, .85), (.10, 1.25, 2.66, .80)): g.append([(w * u * R.uniform(.97, 1.03), y + h * v * R.uniform(.94, 1.06), z) for u, v in ((-1, -1), (-1.04, 0), (-.86, .62), (-.35, .82), (.35, .86), (.88, .66), (1.05, 0), (1, -1))])
+loft(g, "rock", col=W * 1.0, k=12, caps=(False, True))
+for x in (-2.04, -.68, .68, 2.04): hull([(x * .82 + d, y + e, z) for d, y, z in ((-.13, .92, -1.5), (.13, .92, -1.5), (-.20, 1.84, -.55), (.20, 1.84, -.55)) for e in (0, -.3)] + [(x * .82, 1.12, -1.45), (x * .9, 2.02, -.6)], "rock", W * 1.18, k=12)
+lump((-1.35, 1.30, -1.15), (.42, .20, .34), "turf", 9, wild=.2); lump((1.7, .85, -1.45), (.34, .20, .28), "turf", 8, wild=.2); done("hand", 1.4, .42)
+# the thumb on his left (+x): out of the ground beside the hand, one joint, and its last bone lies across the first two fingers, with a pale nail
+P = [((2.75, -.9, -1.3), .54), ((3.02, -.05, -.75), .58), ((3.18, .42, .10), .52), ((3.12, .60, 1.05), .50), ((2.95, .72, 1.80), .62), ((2.30, .80, 2.36), .54), ((1.40, .80, 2.62), .47), ((.86, .78, 2.66), .28)]
+tube(P, "rock", W * 1.15, n=8, k=12)
+hull([(x, y - .16, z - .08) for x, y, z in ((1.70, 1.28, 3.10), (1.70, .72, 3.12), (.98, .74, 3.06), (.98, 1.14, 3.04), (1.62, 1.18, 3.22), (1.62, .82, 3.22), (1.04, .84, 3.16), (1.04, 1.06, 3.16))], "pale", W * 1.1, k=16)
+for d in (0, .26): hull([(2.95 - d, 1.29, 1.62 + d * .6), (2.62 - d, 1.21, 2.02 + d * .6), (3.02 - d, 1.29, 1.70 + d * .6), (2.70 - d, 1.21, 2.10 + d * .6), (2.84 - d, 1.40, 1.84 + d * .6)], "dark")
+done("thumb", 1.0, .42)
 write(*sys.argv[1:3], "The Stonehide Brute's solid things")
