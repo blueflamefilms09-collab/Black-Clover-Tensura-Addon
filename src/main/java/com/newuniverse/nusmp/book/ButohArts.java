@@ -144,11 +144,7 @@ final class ButohArts {
         Vec3 back = p.getViewVector(1f).multiply(1, 0, 1);
         if (back.lengthSqr() < 1e-4) back = new Vec3(0, 0, 1);
         back = back.normalize().scale(-1);
-        Vec3 dest = null;
-        for (double d = 7; d >= 2; d -= 0.5) {
-            Vec3 c = from.add(back.scale(d));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 dest = SpellFixes.dashEnd(p, back, 7, 2);
         if (dest == null) { GrimoireBook.fail(p, "No room to slip away."); return false; }
         for (LivingEntity t : GrimoireBook.around(p, from, 2.8)) { slow(t, 40, 1); knock(from, t, 0.7); }
         for (Mob m : p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16))) if (m.getTarget() == p) m.setTarget(null);

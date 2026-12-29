@@ -243,6 +243,7 @@ final class BarrierArts {
             if (kingdom && age % 20 == 0) {                                                 // barrier weapons fall on the prisoners
                 int hit = 0;
                 for (LivingEntity t : GrimoireBook.around(p, c, r)) {
+                    if (skip(t) && SpellFixes.on()) continue;
                     if (skip(t) || hit++ >= 3) break;
                     Vec3 top = new Vec3(t.getX(), c.y + Math.min(r, 8), t.getZ());
                     b.hurt(i, p, t, mode, 6f);

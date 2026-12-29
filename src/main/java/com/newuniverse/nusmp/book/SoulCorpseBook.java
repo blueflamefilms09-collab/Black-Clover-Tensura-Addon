@@ -197,11 +197,7 @@ public final class SoulCorpseBook extends ElementBook {
         Vec3 from = p.position();
         Vec3 back = p.getViewVector(1f).multiply(1, 0, 1);
         back = back.lengthSqr() < 1e-4 ? new Vec3(0, 0, -1) : back.normalize().scale(-1);
-        Vec3 dest = null;
-        for (double d = 6; d >= 2 && dest == null; d -= 1) {
-            Vec3 c = from.add(back.scale(d));
-            if (level.noCollision(p, p.getBoundingBox().move(c.subtract(from)))) dest = c;
-        }
+        Vec3 dest = SpellFixes.dashEnd(p, back, 6, 2);
         if (dest == null) { GrimoireBook.fail(p, "No room to step back."); return false; }
         SongRebuildKit.dismiss(p, PropKind.SOUL_CORPSE_1, SoulCorpseRebuildProps.DECOY, 0);
         SongRebuildKit.spawn(p, PropKind.SOUL_CORPSE_1, from, p.getYRot(), 0.95f, 60, SoulCorpseRebuildProps.DECOY, b, i, mode);

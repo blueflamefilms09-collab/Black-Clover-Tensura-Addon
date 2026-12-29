@@ -121,7 +121,7 @@ public final class ElementBooks {
                 mid("lions_roar", "Lion's Roar", cone(7, 6, 0.4, VfxShape.WIND_RING, knock(1.6))),
                 signature("beast_form", "Beast Form", empower(160, 6, false, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 1), () -> new MobEffectInstance(MobEffects.JUMP, 160, 1))),
                 // 0.49 (appended)
-                mid("feral_claws", "Feral Claws", cone(13, 4, 1.0, VfxShape.WIND_SLASH, effect(() -> new MobEffectInstance(MobEffects.WEAKNESS, 60, 0)))),
+                mid("feral_claws", "Feral Claws", (b, i, p, mode) -> cone(13, 4, SpellFixes.on() ? 0.5 : 1.0, VfxShape.WIND_SLASH, effect(() -> new MobEffectInstance(MobEffects.WEAKNESS, 60, 0))).cast(b, i, p, mode)),      // 60 degrees to each side; 1.0 was a line without width
                 zone("pack_hunt", "Pack Hunt", constructs(6, 4, 160)))).plus(com.newuniverse.nusmp.book.ext.BeastExt.pages());
     }
 

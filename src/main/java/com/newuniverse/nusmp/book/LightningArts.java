@@ -70,11 +70,7 @@ public final class LightningArts {
 
     static boolean boots(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0, 1).normalize();
-        Vec3 dest = null;
-        for (double d = 6; d >= 1; d -= 0.5) {
-            Vec3 c = from.add(dir.scale(d));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 dest = SpellFixes.dashEnd(p, dir, 6, 1);
         if (dest == null) { GrimoireBook.fail(p, "No room to dash."); return false; }
         b.castCircle(p, 0.6f);
         p.teleportTo(dest.x, dest.y, dest.z);

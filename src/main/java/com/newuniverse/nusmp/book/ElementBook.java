@@ -232,8 +232,9 @@ public class ElementBook extends GrimoireBook {
     /** An instant line (beams, spike rows). */
     public static BookPage.Cast line(float dmg, double length, double width, VfxShape shape, Rider rider) {
         return (b, i, p, mode) -> {
-            Vec3 a = shape == VfxShape.EARTH_SPIKES ? p.position() : p.getEyePosition();
-            Vec3 dir = shape == VfxShape.EARTH_SPIKES ? p.getViewVector(1f).multiply(1, 0, 1).normalize() : p.getViewVector(1f);
+            boolean ground = shape == VfxShape.EARTH_SPIKES || (shape == VfxShape.STONE_SPIKES || shape == VfxShape.EARTH_RAMPAGE) && SpellFixes.on();
+            Vec3 a = ground ? p.position() : p.getEyePosition();
+            Vec3 dir = ground ? p.getViewVector(1f).multiply(1, 0, 1).normalize() : p.getViewVector(1f);
             Vec3 end = a.add(dir.scale(length * size(i, p)));
             for (LivingEntity t : along(p, a, end, width)) { b.hurt(i, p, t, mode, dmg); rider.apply(t, p); }
             b.castCircle(p, 0.8f);
@@ -252,11 +253,7 @@ public class ElementBook extends GrimoireBook {
                 Vec3 back = t.position().subtract(t.getLookAngle().multiply(1, 0, 1).normalize().scale(1.5));
                 if (p.level().noCollision(p, p.getBoundingBox().move(back.subtract(from)))) dest = back;
             } else {
-                Vec3 dir = p.getViewVector(1f).multiply(1, 0, 1).normalize();
-                for (double d = dist; d >= 1; d -= 0.5) {
-                    Vec3 c = from.add(dir.scale(d));
-                    if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-                }
+                dest = SpellFixes.dashEnd(p, p.getViewVector(1f).multiply(1, 0, 1).normalize(), dist, 1);
             }
             if (dest == null) { fail(p, "No room to move."); return false; }
             if (dmg > 0) for (LivingEntity t : along(p, from.add(0, 1, 0), dest.add(0, 1, 0), 1.3)) { b.hurt(i, p, t, mode, dmg); rider.apply(t, p); }
@@ -267,6 +264,10 @@ public class ElementBook extends GrimoireBook {
             return true;
         };
     }
+
+    /** Areas on the ground that {@link SolidSpells#stands} does not name: also drawn under the one they hold, not under the caster's eye. */
+    private static final java.util.Set<VfxShape> HOLDS = java.util.EnumSet.of(VfxShape.EYE_FX2, VfxShape.DEMON_ICE_FX2, VfxShape.DEMON_WATER_FX2, VfxShape.POISON_PLANT_FX2, VfxShape.TREE_FX2,
+            VfxShape.VORTEX_FX2, VfxShape.PERMEATION_FX2);
 
     /** Hard control on one target (shares the 12 s lock). */
     public static BookPage.Cast bind(float dmg, double range, boolean freeze, VfxShape shape, Rider rider) {
@@ -283,7 +284,7 @@ public class ElementBook extends GrimoireBook {
             VfxShape grip = ElementFlow.of(b.magic.name(), ElementFlow.IMPACT);
             if (grip == null && shape == VfxShape.SNOW_FX3) grip = shape;                                                                         // Snow Lime Rock packs in the one it holds
             if (grip != null) b.vfx(p, grip, t.position(), t.position(), ticks, 1f);                                                              // hands of sand or mist close on the one they hold
-            else if (stands(b, shape)) b.vfx(p, shape, t.position(), t.position().add(0, 1, 0), ticks, SolidSpells.wide(drawn(b, shape), 0.9 + t.getBbWidth()));      // an area holds the one it binds, not its caster
+            else if (stands(b, shape) || HOLDS.contains(shape)) b.vfx(p, shape, t.position(), t.position().add(0, 1, 0), ticks, SolidSpells.wide(drawn(b, shape), 0.9 + t.getBbWidth()));      // an area holds the one it binds, not its caster
             else b.vfx(p, shape, p.getEyePosition(), t.getBoundingBox().getCenter(), ticks, 1f);
             return true;
         };

@@ -106,15 +106,16 @@ public final class WikiBooks {
             case LEVITATE -> ElementBook.effect(() -> new MobEffectInstance(MobEffects.LEVITATION, 35, 0));
             case WEAKEN -> ElementBook.effect(() -> new MobEffectInstance(MobEffects.WEAKNESS, 70, 0));
             case DRAIN -> ElementBook.leech(1.5f);
-            case PUSH, PULL -> WikiBooks::displace;
+            case PUSH -> (t, p) -> displace(t, p, 1);
+            case PULL -> (t, p) -> displace(t, p, SpellFixes.on() ? -1 : 1);
             case PIERCE, NULLIFY -> ElementBook.NONE;
         };
     }
 
-    private static void displace(LivingEntity target, ServerPlayer caster) {
+    private static void displace(LivingEntity target, ServerPlayer caster, int away) {
         Vec3 direction = target.position().subtract(caster.position()).normalize();
         double amount = target.position().distanceToSqr(caster.position()) < 36 ? 1.0 : 0.6;
-        target.knockback(amount, -direction.x, -direction.z);
+        target.knockback(amount, -direction.x * away, -direction.z * away);
     }
 
     public static GrimoireBook transmutation() {

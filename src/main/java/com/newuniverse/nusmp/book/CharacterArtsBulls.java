@@ -121,12 +121,9 @@ public final class CharacterArtsBulls {
 
     /** Keraunos (anime): the true lightning of the Heart Kingdom training. The caster is fired as a bolt of lightning up to 20 blocks, striking everyone on the line. Needs room. */
     public static boolean keraunos(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0.25, 1).normalize(), dest = null;
+        Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0.25, 1).normalize();
         float s = GrimoireBook.size(i, p);
-        for (double d = 20 * s; d >= 3; d -= 1) {
-            Vec3 c = from.add(dir.scale(d));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 dest = SpellFixes.dashEnd(p, dir, 20 * s, 3);
         if (dest == null) { GrimoireBook.fail(p, "No room for the lightning to run."); return false; }
         b.castCircle(p, 1.2f);
         int n = 0;
@@ -179,6 +176,7 @@ public final class CharacterArtsBulls {
             Vec3 dir = look.add(side.scale(0.12 * k)).normalize();
             SpellRuntime.bolt(p, eye, dir.scale(2.0), 0.8 * s, 14, false, null, (bolt, t) -> { }, (bolt, at) -> {
                 if (gone(p)) return;
+                fx(p, VfxShape.FLAMEFX_BURST, at, at.add(0, 1, 0), 18, 1.4f * s);
                 int n = 0;
                 for (LivingEntity t : GrimoireBook.around(p, at, 2.6 * s)) {
                     if (n++ >= MAX_HITS) break;
@@ -188,7 +186,6 @@ public final class CharacterArtsBulls {
             });
         }
         fx(p, VfxShape.FLAME_TRAIL, eye, eye.add(look.scale(18)), 14, 1.0f * s);
-        fx(p, VfxShape.FLAMEFX_BURST, eye.add(look.scale(18)), eye.add(look.scale(18)).add(0, 1, 0), 18, 1.4f * s);
         return true;
     }
 

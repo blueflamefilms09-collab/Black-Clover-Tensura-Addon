@@ -294,7 +294,7 @@ public final class Batch6 {
                 List<LivingEntity> foes = c.foes(at, 6);
                 if (foes.isEmpty()) return c.fail("No one wandered into the encounter.");
                 c.circle(0.9f);
-                c.fx(VfxShape.GAME_BOARD, at.add(0, 0.05, 0), at, 40, 6f);
+                c.book.vfx(c.caster, VfxShape.GAME_BOARD, at.add(0, 0.05, 0), at, 40, 6f);      // past the size limit of fx(): as wide as it hurts
                 // every foe on the board rolls its own d20: a low roll for the foe is a hard hit, a high roll nearly dodges it
                 int worst = 20;
                 for (LivingEntity t : foes) {

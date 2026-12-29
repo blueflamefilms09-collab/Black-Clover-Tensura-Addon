@@ -177,11 +177,8 @@ public final class CanonSpells {
 
     /** Bull Thrust - both swords pointed ahead, hurled forward: every spell in front is dispelled on contact. */
     public static boolean bullThrust(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0, 1).normalize(), dest = null;
-        for (double d = 14; d >= 1; d -= 0.5) {
-            Vec3 c = from.add(dir.scale(d));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0, 1).normalize();
+        Vec3 dest = SpellFixes.dashEnd(p, dir, 14, 1);
         if (dest == null) { GrimoireBook.fail(p, "No room to charge."); return false; }
         cutSpells(p, new AABB(from, dest).inflate(2));
         for (LivingEntity t : GrimoireBook.along(p, from.add(0, 1, 0), dest.add(0, 1, 0), 1.5)) {

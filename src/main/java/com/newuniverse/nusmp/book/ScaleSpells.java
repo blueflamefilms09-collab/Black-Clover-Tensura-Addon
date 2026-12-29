@@ -61,7 +61,7 @@ public final class ScaleSpells {
         side = side.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : side.normalize();
         for (int n = -2; n <= 2; n++) {
             Vec3 dir = look.add(side.scale(n * 0.14)).normalize();
-            b.vfx(p, VfxShape.SCALE_FX1, start, start.add(dir.scale(16)), 14, 0.7f);
+            b.vfx(p, VfxShape.SCALE_FX1, start, start.add(dir.scale(1.6 * 14)), 14, 0.7f);
             SpellRuntime.bolt(p, start, dir.scale(1.6), 0.5, 14, false, null, (bolt, t) -> {
                 b.hurt(i, p, t, mode, 5f * k);
                 t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, BalanceLaw.isBoss(t) ? 30 : 70, 0));
