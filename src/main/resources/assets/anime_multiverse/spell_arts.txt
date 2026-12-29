@@ -555,7 +555,7 @@ room_swap RECOMBINATION_FX3=zone*2 !prop
 raging_black_bull RECOMBINATION_FX2=front*1.5 RECOMBINATION_FX3=burst
 room_rebuild RECOMBINATION_FX2=zone*1.5:90 RECOMBINATION_FX3=burst !prop
 plank_snare RECOMBINATION_FX2=zone RECOMBINATION_FX3=burst !prop
-mana_rocket_punch RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=cast:26 !prop
+mana_rocket_punch RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=hide !prop
 mini_bull RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=cast:30 EARTH_SPIKES=hide !prop
 house_door_slam RECOMBINATION_FX3=cast
 house_plank_volley RECOMBINATION_FX1=cast
