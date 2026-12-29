@@ -59,3 +59,25 @@ The model sheet is now 1024 x 1024 (was 512). New models: ash_soldier_a, ash_sol
 
 Cost, most faces at one time (whole films): bullets 416, cloud 446, heap 466, shroud 308, both soldiers 601, cursed 422, lash 643, step 667.
 With the new back of the jaws: snare 1283, mine about 1175, formation about 1270 (stills); Revelation unchanged (its three mouths have no back lump), counter unchanged.
+
+## The last seven, and the two that came back
+The painted sheet is now 1024 x 1024 (was 512): the cell "bank" holds three long torn banks and one row of glowing seams. New models on the same model sheet: ash_curse, ash_glove, ash_wall, ash_guard_a, ash_guard_b, ash_colossus; ash_clod got a sixth piece "plate".
+Ash Cloud and Cursed Ash: same calls, sizes and ticks as above. Cursed Ash pulls at ticks 1, 5 and 9; the damage stays where it is.
+| page | call | instead of | ticks |
+|---|---|---|---|
+| smothering_ash | ONE cast from the eyes along the view, len 6*s, size r/4, 20 | ASH_FX1 (14) | at the cast; 6 ticks longer than now so that it can sink, nothing else changes |
+| ash_barricade | ONE zone in the middle of the 4 x 3 blocks, on the ground, turned like the wall, size s, 160 | EARTH_SPIKES; the 12 smooth basalt blocks stay as they are, inside it | whole life of the blocks; its last 20 ticks are the falling in |
+| cinder_rain | ONE cast for the whole volley, from the eyes, len 14, size .6*s, 26 | the five ASH_FX1 and the look of the five bolts | at the cast |
+| cinder_rain_hit | ONE burst per hit, size .14, 20 | ASH_FX3 of the hit | at each hit |
+| smoldering_ground | ONE zone at the aim, size 5*s, 100 | MAGIC_CIRCLE and all ASH_FX2 pulses | whole time; it breathes every 10 ticks from its start, like the server's pulse |
+| ash_sentinels | ONE zone that follows the caster's feet, size 3.5*s, 100 | MAGIC_CIRCLE and all ASH_FX3 pulses | whole time; a blow every 10 ticks from its start |
+| ash_storm | ONE zone at the caster's feet, size 6*s, 24 | ASH_FX3 | at the cast |
+| ultimate_ash | ONE zone at the caster's feet, facing his view, size 19, 190 | MAGIC_CIRCLE and all charge ASH_FX2 | ONCE for the whole wind-up. The packets now come with 80 ticks and are sent again every 40: with those it would start over. Send it once with 190, or keep the first start time |
+| ultimate_ash_release | ONE zone there, size 19, 60 | MAGIC_CIRCLE_EXPLOSION, burst and echo ASH_FX3 | at the release; the three waves start at 0, 10 and 20 like the server's pulses |
+
+- ash_barricade: the drawing is 4.9 wide, 1.9 thick and 3.6 high, so the 4 x 1 x 3 blocks disappear in it. On a view that is not square to the blocks the server lays them in steps: turn the drawing to the nearest quarter.
+- ash_sentinels: the four stand 2.15 blocks from the caster and glide along with him, without steps. They are a drawing, nothing can hit them.
+- ultimate_ash: the giant stands 5.2 blocks BEHIND the caster (13 high). In a cave it sticks in the ceiling. It is not drawn in the caster's own view after the first half tick of the blow.
+- cinder_rain: drawn as straight tracks; each bolt is drawn where the server sends it when nobody's shot is altered.
+
+Cost, most faces at one time (whole films): cloud 509, heap 466, cursed 668, smothering 193, barricade 820, cinder rain 461 (with one hit), smoldering 857, sentinels 1272, storm 430, Cinder Apocalypse 1250. One call per event, no extra packets, no entities.

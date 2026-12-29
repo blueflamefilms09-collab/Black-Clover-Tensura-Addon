@@ -39,3 +39,6 @@ Six pages of Zora's, fourteen basic ones.
 
 ## Basic pages, first seven
 ash_bullets: the name is known from the mobile game only, picture original. ash_cloud, ash_shroud, ash_soldiers, cursed_ash, ash_lash, ash_step: no source, all original. Common picture: what a fire leaves. Cinders, banks of ash, burnt-out shells that keep their shape for a moment and fall in.
+
+## Basic pages, last seven
+No source for any of them, all original. smothering_ash: the cloud of a falling house. ash_barricade: the wall of a burnt house, beams and packed ash. cinder_rain: cinders falling out of ash clouds. smoldering_ground: a fire that goes on under the crust. ash_sentinels: robes of ash with nobody in them, pale and standing, against the black walking soldiers. ash_storm: three arms of torn banks. ultimate_ash: everything that ever burnt here gets up once more, a giant of charred beams with a hearth behind its ribs; no seal, no grin, so that it stays apart from Zora's Revelation.

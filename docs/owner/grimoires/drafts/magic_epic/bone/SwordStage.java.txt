@@ -1,0 +1,11 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+/** For the film only: tells the drawing where the hand is and how the blade is held. */
+public class SwordStage {
+    public static float lean(float t) { return 0; } public static float when(int i) { return i < 3 ? HqBoneSpace.AT[i] : 99; } public static float dash(float t) { return 0; } public static float shelf(int a, boolean own) { return -99; }
+    public static void sword(MagicMesh m, float[] h, float[] d, float size, float edge, float lift, float roll, boolean seen, float from) { HqBone.edge = edge; HqBone.hand[0] = h[0]; HqBone.hand[1] = h[1] - lift; HqBone.hand[2] = h[2]; System.arraycopy(d, 0, HqBone.dir, 0, 3); }
+    /** at most a quarter darker, for eight ticks round the blow */
+    public static float shade(float t, float hit, boolean ultimate) { float k = t - hit; return k < -1 || k > 7 ? 0 : 0.22f * MagicMesh.smooth((k + 1) / 1.5f) * (1 - MagicMesh.smooth((k - 2) / 5)); }
+}

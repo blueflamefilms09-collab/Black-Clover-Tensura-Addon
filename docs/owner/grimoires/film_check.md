@@ -18,3 +18,9 @@ Ten frames of each of the 143 preview films were looked at side by side. Frames 
 | Explosion, last film; Mercury, Slash, Light and Dark basics | small spells nearly invisible (check) | too small and too short, most of the frame is empty meadow |
 
 Rule from this: a small spell may be small, but it has a clear build-up, a hit and a trace, and it changes the light round it.
+
+## Added: Bone (7 films) and basic Ash (9 films), still frames only
+| Magic | Holds | Goes back |
+|---|---|---|
+| Bone | Eternal Fangs, Rib Cage, Demon Sword Dainsleif | Bone Rain (reads as a wooden scaffold), Bone Bullets (far too small), Spatial Rupture (small, gets the space cut), Bone Armor (loose sticks, no real armour) |
+| Ash, basic | Barricade, Sentinels, the giant of Cinder Apocalypse | Ash Storm, Ash Cloud, Cinder Rain, Smothering Ash (hard torn sheets, not drifting ash and dust), Smoldering Ground and Cursed Ash (flat, small) |
