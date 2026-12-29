@@ -52,13 +52,12 @@ for k in range(2):                                                              
     hull([unit(V(cos(T * j / 5), .0, sin(T * j / 5))) * g_.uniform(.30, .48) * V(1, 1, .5) + V(0, g_.uniform(-.14, .10), 0) for j in range(5)] + [V(.05, .62 + .2 * k, .02), V(-.04, -.40, 0)], "glass", W * 1.15, GEM); done(f"chip{k}", .2, .9)
 
 # ================================================================== the crown: a high gold band that opens upwards, ermine round its foot, four rubies, four lilies between four sockets; its daggers, point down
-lathe(12, [(.93, .10), (1.0, .62)], "frieze", 4, W * 1.1, METAL); lathe(12, [(.86, .10), (.92, .62)], "velvet", 2, W * .8, MATTE, -1); lathe(12, [(1.0, .62), (1.06, .66), (1.05, .73), (.92, .73), (.92, .62)], "gold", 4, W * 1.08, METAL)
-lathe(12, [(.86, .12), (.84, .0), (.95, -.05), (1.04, .04), (1.03, .14), (.93, .19)], "ermine", 2, W * 1.05)
+lathe(12, [(.93, .10), (1.0, .62)], "frieze", 4, W * 1.1, METAL); lathe(12, [(.86, .10), (.92, .62)], "velvet", 2, W * .8, MATTE, -1); lathe(12, [(1.0, .62), (1.06, .70), (.92, .74)], "gold", 4, W * 1.08, METAL)
+lathe(12, [(.86, .06), (.95, -.05), (1.05, .06), (.95, .19)], "ermine", 2, W * 1.05)
 for i in range(4):
     a = T * i / 4; d = V(sin(a), 0, cos(a)); x = V(cos(a), 0, -sin(a)); c = d * 1.0; octa(c + V(0, .40, 0), .17, "ruby", W * 1.1, GEM, (1, 1.2, 1)); q = lambda u, y, o=0.: c * 1.02 + x * u + V(0, y, 0) + d * o
     hull([q(-.10, .70, -.05), q(.10, .70, -.05), q(-.10, .70, .05), q(.10, .70, .05), q(-.17, .95, .06), q(.17, .95, .06), q(0, 1.36, .10), q(0, 1.0, .14), q(0, 1.0, 0)], "gold", W * 1.12, METAL)          # the middle leaf of a lily
-    for s in (1, -1): tub([(q(s * .05, .74), .06), (q(s * .22, .93, .04), .075), (q(s * .36, .99, .05), .06), (q(s * .40, .86, .06), .015)], "gold", 4, kind=METAL, col=W * 1.0)
-    b_ = a + T / 8; d = V(sin(b_), 0, cos(b_)); box_ = [d * r + V(cos(b_), 0, -sin(b_)) * s * .13 + V(0, y, 0) for r in (.95, 1.13) for s in (1, -1) for y in (.22, .86)]; hull(box_, "gold", W * .95, METAL)
+    for s in (1, -1): tub([(q(s * .05, .74), .06), (q(s * .27, .98, .04), .08), (q(s * .42, .86, .06), .015)], "gold", 3, kind=METAL, col=W * 1.0)
 done("crown", .35, .72)
 def grip(y, r, n=3, cell="leather"): lathe(6, [(r, y), (r * 1.12, y + .18), (r * .92, y + .42)], cell, 1, W * 1.5)
 # sun: a waved blade
@@ -109,12 +108,14 @@ for j in range(14):
         if j % 2 == 0: f = [V(s * 1.5, 0, 0)] + [q(T * (j + i) / 14, s * 1.5) for i in range(3)]; face(f, [spot("roll", .5 + p[2] * .54, .5 - p[1] * .54) for p in f], (s, 0, 0), W * 1.1)
 for s in (1, -1): octa((s * 1.62, 0, 0), .20, "gold", W * 1.1, METAL, (1.5, 1, 1))
 done("roll", .3, .85)
-for k in range(3): a = T * k / 3 + .5; tub([((0, .42, 0), .09), ((sin(a) * .28, .30, cos(a) * .28), .08), ((sin(a) * .46, .06, cos(a) * .46), .07), ((sin(a) * .58, .05, cos(a) * .58), .03)], "gold", 4, kind=METAL)
-lathe(5, [(.06, .30), (.14, .42), (.06, .56), (.055, 1.14), (.14, 1.24), (.055, 1.36), (.05, 2.6)], "gold", 2, W * 1.05, METAL)
-def candle(x, y, z, h=.34): lathe(5, [(.03, y - .06), (.17, y + .03)], "gold", 1, W * 1.1, METAL, c=(x, 0, z)); lathe(4, [(.075, y + .0), (.07, y + h)], "ivory", 1, W, c=(x, 0, z))
-for s in (1, -1): tub([((0, 1.95, 0), .04), ((s * .34, 1.86, 0), .042), ((s * .60, 2.06, 0), .04), ((s * .60, 2.30, 0), .035)], "gold", 4, kind=METAL); candle(s * .60, 2.32, 0)
-candle(0, 2.62, 0, .40); octa((0, 1.72, 0), .12, "ruby"); done("candel", .3, .8)
-hull([V(cos(T * j / 5) * r, y, sin(T * j / 5) * r) for r, y in ((.05, 0), (.10, .10), (.06, .24)) for j in range(5)] + [V(.01, .42, 0)], "flame", W, GLOW + 0 if False else MATTE, k=30.); Q[:] = [(f, [spot("flame", .5, max(0, .95 - p[1] * 1.7)) for p in f], [W] * 4, 0, MATTE) for f, *_ in Q]; done("flame", .01, 1.)
+def candel(n, plain):
+    """three feet, a stem with knops, two arms, three candles; `plain` for the pairs that stand further off"""
+    for k in range(3): a = T * k / 3 + .5; tub([((0, .42, 0), .09), ((sin(a) * .46, .06, cos(a) * .46), .07), ((sin(a) * .58, .05, cos(a) * .58), .03)][:2 if plain else 3], "gold", 3, kind=METAL)
+    lathe(n, [(.06, .30), (.13, .46), (.055, .62), (.05, 2.6)] if plain else [(.06, .30), (.14, .42), (.06, .56), (.055, 1.14), (.14, 1.24), (.055, 1.36), (.05, 2.6)], "gold", 2, W * 1.05, METAL)
+    for x, y, h in ((-.6, 2.32, .34), (.6, 2.32, .34), (0, 2.62, .40)): lathe(n, [(.03, y - .06), (.17, y + .03)], "gold", 1, W * 1.1, METAL, c=(x, 0, 0)); lathe(3, [(.08, y), (.075, y + h)], "ivory", 1, W, c=(x, 0, 0))
+    for s in (1, -1): tub([((0, 1.95, 0), .045), ((s * .34, 1.86, 0), .045), ((s * .60, 2.06, 0), .045), ((s * .60, 2.30, 0), .035)][::1], "gold", 3, kind=METAL)
+candel(4, 0); octa((0, 1.72, 0), .12, "ruby"); done("candel", .3, .8); candel(3, 1); done("candelfar", .3, .8)
+hull([V(cos(T * j / 4) * r, y, sin(T * j / 4) * r) for r, y in ((.05, 0), (.10, .12)) for j in range(4)] + [V(.01, .42, 0)], "flame", W, GLOW + 0 if False else MATTE, k=30.); Q[:] = [(f, [spot("flame", .5, max(0, .95 - p[1] * 1.7)) for p in f], [W] * 4, 0, MATTE) for f, *_ in Q]; done("flame", .01, 1.)
 
 # ================================================================== the palace stair: seven blades that come out of the ground, none like the other (u runs along z: their flat looks to the side), a tread, the great sword that stands on top
 SHAPES = [(1.55, "b4", [(1, 1), (1, 1), (.98, .98), (.62, 1.0)], (0, .35, .72, 1), 0), (2.05, "b2", [(1, 1), (.9, .9), (1.12, 1.12), (.05, .05)], (0, .5, .78, 1), 0), (2.55, "b3", [(1, 1), (.98, .98), (1.05, .8), (.06, .9)], (0, .5, .8, 1), 0), (3.10, "b1", [(1, 1), (.92, .92), (.86, .86), (.05, .05)], (0, .5, .86, 1), 0), (3.65, "b4", [(1, 1), (.84, .84), (.98, .98), (.5, .5), (.04, .04)], (0, .4, .72, .9, 1), 0), (4.25, "b2", [(1, 1), (1, .9), (1.1, .74), (.05, .5)], (0, .55, .85, 1), 0), (4.9, "b3", [(1, 1), (.88, .88), (1.08, 1.08), (.62, .62), (.04, .04)], (0, .5, .74, .9, 1), 0)]
@@ -131,19 +132,33 @@ for k in range(2):                                                              
     for j in range(7): i = (j + 1) % 7; face([top[j], top[i], c, c], [spot("turf", .5 + .5 * p[0], .5 + .5 * p[2]) for p in (top[j], top[i], c, c)], (0, 1, 0), W * 1.2); face([low[j], low[i], top[i], top[j]], [spot("dirt", *z) for z in ((j % 2 * .5, 1), (j % 2 * .5 + .5, 1), (j % 2 * .5 + .5, 0), (j % 2 * .5, 0))], top[j] + top[i], W * 1.1); face([foot, foot, low[i], low[j]], [spot("dirt", *z) for z in ((.5, 1), (.5, 1), (1, .4), (0, .4))], low[j] + low[i] - V(0, .6, 0), W * .8)
     done(f"clod{k}", .2, .8)
 
-# ================================================================== the red sky in glass: one curved pane of eight (45 degrees of a ring of 3.4), the half that falls (0 to 2.9) and the half that stays (its foot at 0), the cut between them slants. On the FX sheet
-RUB, LIT, DEEP = V(.86, .07, .13), V(1., .42, .22), V(.42, .02, .07)
-def pane(name, low, high):
-    n = 4; R0 = 3.4; q = lambda a, y, r: V(sin(a) * r, y, cos(a) * r); As = [-T / 16 * .97 + T / 8 * .97 * i / n for i in range(n + 1)]
-    for r, s in ((R0, 1), (R0 - .20, -1)):
-        for a0, a1, i in zip(As, As[1:], range(n)):
-            ys = [low(i / n), low((i + 1) / n), high((i + 1) / n), high(i / n)]; m = [(ys[0] + ys[3]) / 2, (ys[1] + ys[2]) / 2]
-            for f, vs, cs in (([q(a0, ys[0], r), q(a1, ys[1], r), q(a1, m[1], r), q(a0, m[0], r)], (1, .5), (DEEP, RUB)), ([q(a0, m[0], r), q(a1, m[1], r), q(a1, ys[2], r), q(a0, ys[3], r)], (.5, 0), (RUB, LIT))): face(f, [spot("fx_sky", *z) for z in ((i / n, vs[0]), ((i + 1) / n, vs[0]), ((i + 1) / n, vs[1]), (i / n, vs[1]))], q((a0 + a1) / 2, 0, 1) * s, [cs[0], cs[0], cs[1], cs[1]] if s > 0 else [c * .8 for c in (cs[0], cs[0], cs[1], cs[1])], GEM)
-    for a0, a1, i in zip(As, As[1:], range(n)):
-        for h, w in ((low, -1), (high, 1)): face([q(a0, h(i / n), R0), q(a1, h((i + 1) / n), R0), q(a1, h((i + 1) / n), R0 - .2), q(a0, h(i / n), R0 - .2)], [spot("fx_sheet", *z) for z in ((.3, .4), (.7, .4), (.7, .7), (.3, .7))], (0, w, 0), LIT, GEM)
-    for i, w in ((0, -1), (n, 1)): a = As[i]; face([q(a, low(i / n), R0), q(a, high(i / n), R0), q(a, high(i / n), R0 - .2), q(a, low(i / n), R0 - .2)], [spot("fx_sheet", *z) for z in ((.3, .4), (.7, .4), (.7, .7), (.3, .7))], V(cos(a), 0, -sin(a)) * w, RUB * .75, GEM)
-    done(name, .2, 1.)
-pane("panelow", lambda f: .12 * abs(sin(f * 7)), lambda f: 2.75 + .30 * f); pane("paneup", lambda f: .0 + .30 * f, lambda f: 2.1 + .45 * sin(f * pi) + .15 * sin(f * 9))
+# ================================================================== the red sky in glass: one bowl, 4.6 round a middle that lies 1.7 above the ground (the origin of all its pieces), cut along one leaning line. Above the cut the whole cap, below it five broad shards with
+# curved flanks, each turned so that its middle looks along +z. One thin skin (CrimsonAMoves.glass shades it round and sees through it) with a thick dark lip along every broken edge
+RUB, LIT, DEEP = V(.86, .07, .13), V(1., .42, .22), V(.42, .02, .07); BOWL, MIDY = 4.6, 1.7
+line = lambda a: 2.05 + .38 * sin(a + .5)                                                        # how high the cut lies over the middle
+def on(a, y): r = math.sqrt(max(0, BOWL ** 2 - y ** 2)); return V(sin(a) * r, y, cos(a) * r)
+def skin_(q, col, spin=0.):
+    c, k = cos(spin), sin(spin); turned = [V(p[0] * c - p[2] * k, p[1], p[0] * k + p[2] * c) for p in q]; face(turned, [spot("fx_sky", 1 - abs(p[0] * .12 % 2 - 1), min(1, max(0, .5 - p[1] / 9))) for p in q], sum(turned) / 4, col, GEM)
+def lip(p0, p1, inward, spin=0.):                                                                 # a broken edge: a strip that stands inwards
+    c, k = cos(spin), sin(spin); q = [p0, p1, p1 * .955 + V(inward) * .02, p0 * .955 + V(inward) * .02]; q = [V(p[0] * c - p[2] * k, p[1], p[0] * k + p[2] * c) for p in q]; face(q, [spot("fx_sky", *z) for z in ((.2, .2), (.4, .2), (.4, .4), (.2, .4))], inward, [LIT * 1.2, LIT * 1.2, DEEP, DEEP], GEM)
+N = 20
+for i in range(N):
+    a0, a1 = T * i / N, T * (i + 1) / N; rows = [(line, 0.), (lambda a: 3.1 + .20 * sin(a + .5), .4), (lambda a: 4.0, .75), (lambda a: 4.52, .95), (lambda a: BOWL, 1.)]
+    for (f0, w0), (f1, w1) in zip(rows, rows[1:]): t0, t1 = (mix(RUB, LIT, .55 - .5 * w) for w in (w0, w1)); skin_([on(a0, f0(a0)), on(a1, f0(a1)), on(a1, f1(a1)), on(a0, f1(a0))], [t0, t0, t1, t1])
+    lip(on(a0, line(a0)), on(a1, line(a1)), (0, -1, 0))
+done("skycap", .01, 1.)
+CRACK = [(-2.62, .16, 1.3), (-1.30, -.20, 2.1), (-.28, .22, .4), (1.02, -.15, 3.0), (2.36, .20, 5.0)]          # five cracks from the ring to the cut: where, how far they lean, how they bend
+crack = lambda i, h: CRACK[i % 5][0] + (T if i >= 5 else 0) + CRACK[i % 5][1] * (h - .5) + .10 * sin(h * 4 + CRACK[i % 5][2])
+SKYMID = [(crack(i, .5) + crack(i + 1, .5)) / 2 for i in range(5)]
+for i in range(5):
+    n, rows = 5, 4; P_ = lambda j, k: (lambda h: (lambda a: on(a, mix(-MIDY, line(a), h)))(mix(crack(i, h), crack(i + 1, h), j / n)))(k / rows); tone = lambda k: mix(DEEP * 1.25, mix(RUB, LIT, .55), k / rows)
+    for j in range(n):
+        for k in range(rows): skin_([P_(j, k), P_(j + 1, k), P_(j + 1, k + 1), P_(j, k + 1)], [tone(k), tone(k), tone(k + 1), tone(k + 1)], SKYMID[i])
+        lip(P_(j, rows), P_(j + 1, rows), (0, 1, 0), SKYMID[i])
+    for j, w in ((0, -1), (n, 1)):
+        for k in range(rows): lip(P_(j, k), P_(j, k + 1), (w * cos(SKYMID[i] * 0), 0, 0), SKYMID[i])
+    done(f"shard{i}", .01, 1.)
+print("SKYMID", [round(a, 3) for a in SKYMID])
 
 # ================================================================== the armoury behind the seam, 6.6 wide, 4.2 high, 1.9 deep, open to +z; the curtain that hides it (its left half from the middle, x -3.6 to 0)
 rx, ry, rz = 3.3, 4.2, -1.9
@@ -152,10 +167,9 @@ for s in (1, -1): face([V(s * rx, 0, 0), V(s * rx, 0, rz), V(s * rx, ry, rz), V(
 face([V(-rx, 0, 0), V(rx, 0, 0), V(rx, 0, rz), V(-rx, 0, rz)], [spot("oak", *z) for z in ((0, 0), (1, 0), (1, 1), (0, 1))], (0, 1, 0), W * 1.5); face([V(-rx, ry, 0), V(rx, ry, 0), V(rx, ry, rz), V(-rx, ry, rz)], [spot("oak", *z) for z in ((0, 0), (1, 0), (1, 1), (0, 1))], (0, -1, 0), W * .7)
 for y in (1.35, 3.0): box(-rx, rx, y, y + .14, rz, rz + .26, "gold", W * .95, METAL)                 # the racks
 for x in (-1.65, 0, 1.65): box(x - .11, x + .11, 0, ry, rz, rz + .20, "oak", W * 1.6)
-for j, (x, c, h) in enumerate(((-2.85, "b1", 2.7), (-2.2, "b4", 3.0), (-1.05, "b2", 2.5), (1.0, "b3", 3.0), (2.2, "b1", 2.9), (2.85, "b2", 2.6))):          # what stays on them
-    blade([(0, .01, .01, .01), (.3, .13, .13, .04), (h * .74, .15, .15, .05)], c, c=(x, .35, rz + .36), hilt=0., tip=1.); y = .35 + h * .74; box(x - .30, x + .30, y, y + .12, rz + .29, rz + .43, "gold", W * 1.1, METAL); box(x - .05, x + .05, y + .1, y + .55, rz + .31, rz + .41, "leather", W * 1.6)
-for x in (-.55, .55): lathe(6, [(0, 1.62), (.46, 1.72), (.46, 1.9), (0, 2.3)], "steel", 1, W * 1.6, METAL, c=(x, .35, rz + .32), sz=.5)          # two helmets between
-for x in (-2.55, -.6, .6, 2.55): lathe(5, [(.10, 0), (.10, .5)], "ivory", 1, W * 1.1, c=(x, 0, -.35)); hull([V(x + cos(T * j / 4) * .08, .54 + y, -.35 + sin(T * j / 4) * .08) for j in range(4) for y in (0, .12)] + [V(x, .92, -.35)], "flame", W * 1.1)
+for x, c, h in ((-2.6, "b4", 3.0), (-1.05, "b2", 2.6), (.75, "b3", 3.0), (2.45, "b1", 2.8)):          # what stays on them
+    blade([(0, .01, .01, .01), (h * .74, .17, .17, .05)], c, c=(x, .35, rz + .36), hilt=0., tip=1.); y = .35 + h * .74; box(x - .32, x + .32, y, y + .13, rz + .29, rz + .43, "gold", W * 1.1, METAL); lathe(3, [(.06, y + .1), (.05, y + .55)], "leather", 1, W * 1.6, c=(x, 0, rz + .36))
+for x in (-2.55, -.6, .6, 2.55): lathe(4, [(.10, 0), (.10, .5)], "ivory", 1, W * 1.1, c=(x, 0, -.35)); spike((x, .54, -.35), (0, 1, 0), .40, .09, "flame", W * 1.1, MATTE)
 done("room", .9, .55)
 NF = 9                                                                                           # the curtain: folds, a gold fringe, heavier at the hem
 def cur(f, y): x = -3.6 * (1 - f); return V(x, y, .20 * sin(f * NF * pi) * (.75 + .5 * (1 - y / 5.4)) + .05)

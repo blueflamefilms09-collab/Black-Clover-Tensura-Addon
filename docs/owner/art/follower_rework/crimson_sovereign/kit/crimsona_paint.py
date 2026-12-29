@@ -7,7 +7,7 @@ AT = {"velvet": (0, 0, 64, 64), "carpet": (64, 0, 64, 64), "steel": (128, 0, 48,
       "gold": (0, 64, 48, 48), "frieze": (48, 64, 64, 32), "ember": (128, 48, 48, 16), "oak": (112, 64, 48, 48), "seal": (160, 64, 64, 64), "ruby": (224, 64, 32, 32), "leather": (224, 96, 32, 32),
       "wax": (0, 112, 48, 48), "parch": (48, 96, 64, 96), "ermine": (112, 112, 48, 32), "black": (112, 144, 48, 48), "glass": (160, 128, 64, 48), "iron": (224, 128, 32, 48), "feather": (160, 176, 32, 48), "ivory": (192, 176, 16, 32), "dark": (208, 176, 16, 16), "flame": (224, 176, 32, 32),
       "turf": (0, 160, 48, 32), "dirt": (0, 192, 48, 32), "panel": (112, 192, 48, 64), "roll": (48, 192, 64, 64), "cord": (192, 208, 64, 16), "robe": (192, 224, 64, 32), "mask": (0, 224, 48, 32), "white": (208, 192, 16, 16), "tile": (160, 224, 32, 32)}
-FX = {"band": (0, 0, 256, 32), "mist": (0, 32, 96, 96), "puff": (96, 32, 64, 64), "sheet": (160, 32, 64, 96), "streak": (224, 32, 32, 96), "mark": (0, 128, 64, 64), "name": (64, 128, 128, 40), "glassy": (64, 168, 64, 64), "burst": (128, 168, 64, 64), "sky": (192, 128, 64, 64), "bust": (0, 192, 64, 64), "veil": (192, 192, 64, 64)}
+FX = {"band": (0, 0, 256, 32), "bank1": (0, 32, 96, 48), "bank2": (0, 80, 96, 48), "puff": (96, 32, 64, 64), "sheet": (160, 32, 64, 96), "streak": (224, 32, 32, 96), "mark": (0, 128, 64, 64), "name": (64, 128, 128, 40), "glassy": (64, 168, 64, 64), "wave": (128, 168, 64, 64), "bead": (64, 232, 24, 24), "sky": (192, 128, 64, 64), "bust": (0, 192, 64, 64), "veil": (192, 192, 64, 64)}
 RED = (0x1E0208, 0x3E0410, 0x640A1A, 0x8E1022, 0xB81A2C, 0xDC3440, 0xF46A66, 0xFFC0B4); AU = (0x3A1E0A, 0x6A4014, 0xA06C20, 0xD09A36, 0xF0C862, 0xFFEDB4); ST = (0x0C0C12, 0x1A1A22, 0x2C2D38, 0x464856, 0x6C7080, 0x9CA2B2, 0xD4DAE4, 0xFFFFFF)
 def noise(w, h, size, seed):
     """soft pixels that repeat at every edge"""
@@ -86,13 +86,24 @@ if __name__ == "__main__":
 
     # ------------------------------------------------------------ the flowing things: only a height each. Up to .3 it is see-through, .45 is deep colour, over .65 it turns to light
     F = np.zeros((256, 256)); lay = lambda n, a: F.__setitem__((slice(FX[n][1], FX[n][1] + FX[n][3]), slice(FX[n][0], FX[n][0] + FX[n][2])), np.clip(a, 0, 1)); edge = lambda w, h, k=6.: np.clip(np.minimum.reduce([grid(w, h)[0] + 1, w - grid(w, h)[0], grid(w, h)[1] + 1, h - grid(w, h)[1]]) / k, 0, 1)
-    x, y = grid(256, 32); v = np.abs(y - 15.5) / 16; body = np.clip((1 - v) * 5, 0, 1) * (.40 + .16 * (noise(256, 32, 16, 81) - .5)); vein = np.exp(-((y - 15.5 - 6 * np.sin(x / 256 * math.tau * 3) - 3 * np.sin(x / 256 * math.tau * 7 + 1)) / 1.8) ** 2) * .34 + np.exp(-((y - 6 - 1.5 * np.sin(x / 256 * math.tau * 5)) / 1.2) ** 2) * .30; lay("band", body + vein * np.clip((1 - v) * 4, 0, 1))
+    # ruby liquid, thick as molten glass: a see-through rim, a dark edge, a deep body, one broad pale highlight that swells and thins along it
+    slow = lambda w, seed: noise(w, 32, 32, seed)[8]
+    x, y = grid(256, 32); v = (y - 15.5) / 16; e = 1 - np.abs(v); hl = .12 + .10 * slow(256, 81); lay("band", np.clip(e * 4.2, 0, 1) ** 1.3 * (.36 + .10 * np.clip(e * 1.6 - .3, 0, 1) + .05 * np.sin(x / 256 * math.tau * 3 + v * 2)) + (.18 + .30 * slow(256, 83)) * np.exp(-((v + .34 + .10 * np.sin(x / 256 * math.tau * 2)) / hl) ** 2))
+    # ... as a wall of it: v 0 the rolled rim, 1 the foot
+    x, y = grid(64, 64); v = y / 63; fl = np.sin(x / 64 * math.tau * 2 + 1.6 * np.sin(v * 4)) * .5 + np.sin(x / 64 * math.tau * 3 + 2 - v * 3) * .35; lay("wave", np.clip(v * 14, 0, 1) * np.clip((1 - v) * 9, 0, 1) * (.42 - .14 * np.exp(-((v - .30) / .09) ** 2) + .06 * fl * np.clip(v * 3 - .6, 0, 1) + (.26 + .10 * np.sin(x / 64 * math.tau + 1)) * np.exp(-((v - .15) / .055) ** 2) + .13 * np.exp(-((v - .62 - .05 * fl) / .10) ** 2)))
+    x, y = grid(24, 24); d = np.hypot(x - 11.5, y - 11.5) / 11.8; lay("bead", np.clip((1 - d) * 3.6, 0, 1) * (.34 + .16 * np.clip(1 - d, 0, 1) + .50 * np.exp(-(np.hypot(x - 8, y - 8) / 3.) ** 2) + .10 * np.exp(-(np.hypot(x - 15, y - 16) / 3.5) ** 2)))
     def haze(w, seed):
         """a bank of mist: a soft round body, torn into wisps by noise that is pushed about by other noise, thicker above, never a hard edge"""
         x, y = grid(w, w); c = w / 2 - .5; big, wx, wy, fine = (noise(w, w, k, seed + i) - .5 for i, k in enumerate((w // 3, w // 4, w // 4, w // 8))); i, j = np.clip(y + wy * w * .30, 0, w - 1).astype(int), np.clip(x + wx * w * .30, 0, w - 1).astype(int); f = (big[i, j] + .55 * fine[i, j]); d = np.hypot(x - c, (y - c) * 1.12) / (w * .5) + f * .34
         body = np.clip(1 - d, 0, 1); body = body * body * (3 - 2 * body); o = body * (.50 + .46 * f + .10 * (c - y) / c); return np.array(Image.fromarray((np.clip(o, 0, 1) * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(1.2)), float) / 255 * np.clip((w * .49 - np.hypot(x - c, y - c)) / (w * .10), 0, 1)
-    lay("mist", haze(96, 5)); lay("puff", haze(64, 31))
-    x, y = grid(64, 96); s = noise(64, 96, 8, 85)[4]; s = np.tile(s, (96, 1)); u = np.abs(x - 31.5) / 32; lay("sheet", np.clip((1 - u) * 3.4, 0, 1) * (.34 + .28 * s + .30 * np.exp(-(u / .16) ** 2)) * np.clip(y / 14, 0, 1))
+    lay("puff", haze(64, 31))
+    def bank(n, seed):
+        """a long bank of mist, wider than high: its top is torn into wisps, its body lies in layers, every side runs out to nothing"""
+        w, h = 96, 48; x, y = grid(w, h); q = lambda a, b, k, sd: noise(w * 2, h * 2, k, sd)[(y * a).astype(int) % (h * 2), (x * b).astype(int) % (w * 2)]; wx = (q(1, 1, 24, seed) - .5) * 14; wy = (q(1, 1, 16, seed + 1) - .5) * 9; X, Y = x + wx, y + wy; f = noise(w * 2, h * 2, 32, seed + 2)[(np.clip(Y, 0, 47) * 2).astype(int), (np.clip(X, 0, 95) * .9).astype(int)]
+        top = 12 + 9 * (noise(w, 48, 24, seed + 3)[5] - .5) * 1.6; body = 1 / (1 + np.exp(-(Y - top) / 3.2)); ends = np.clip(1 - ((X - 47.5) / 45) ** 2, 0, 1) ** .7; low = np.clip((46 - y) / 13, 0, 1); a = body * ends * low; o = a * (.42 + .34 * (f - .4)) + .03 * a * np.sin(Y * .55 + X * .06)
+        return np.array(Image.fromarray((np.clip(o, 0, 1) * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(.9)), float) / 255 * np.clip(np.minimum.reduce([x, 95 - x, y, 47 - y]) / 5, 0, 1)
+    lay("bank1", bank(1, 21)); lay("bank2", bank(2, 57))
+    x, y = grid(64, 96); u = np.abs(x - 31.5) / 32; lay("sheet", np.clip((1 - u) * 2.2, 0, 1) ** 1.4 * (.40 + .07 * np.sin(y / 96 * math.tau * 2 + 3 * u) + .30 * np.exp(-(u / .30) ** 2)) * np.clip(y / 40, 0, 1) ** .7)
     x, y = grid(32, 96); u, v = np.abs(x - 15.5) / 16, y / 95; w = np.sin(np.clip(v, 0, 1) * math.pi) ** .7; lay("streak", np.clip((w - u) * 2.4, 0, .62) + .4 * np.clip((w * .35 - u) * 4, 0, 1))
     im = Image.new("L", (512, 512)); D = ImageDraw.Draw(im); house(1, lambda a, b: (256 + a * 236, 262 - b * 236), D, 1.25); lay("mark", np.array(im.filter(ImageFilter.GaussianBlur(3)).resize((64, 64), Image.LANCZOS), float) / 255 * .62)
     # the name on the decree: a broad quill, thick and thin, no letters of any real script
@@ -103,13 +114,8 @@ if __name__ == "__main__":
     pen(wv(lambda q: (800 + 130 * math.sin(q * 4.4), 70 + 170 * q)), 14); pen(wv(lambda q: (960 - 820 * q, 285 + 14 * math.sin(q * 9))), 6); lay("name", np.array(im.filter(ImageFilter.GaussianBlur(2)).resize((128, 40), Image.LANCZOS), float) / 255 * .55)
     # ruby glass you can see through: a thin body, brighter facets, light along the edge of the picture
     x, y = grid(64, 64); d = np.minimum.reduce([x, 63 - x, y, 63 - y]); g_ = .22 + .10 * (noise(64, 64, 24, 91) - .5) + .30 * np.exp(-(d / 2.4) ** 2) + .16 * ((x * .7 + y) % 30 < 3) + .10 * ((x * .7 + y - 5) % 30 < 2); lay("glassy", g_)
-    # the splash of a blow: seventeen tongues of unequal length and width, bent a little, torn at their ends, with ridges running out of the middle
-    x, y = grid(64, 64); r, a = np.hypot(x - 31.5, y - 31.5) / 32, np.arctan2(y - 31.5, x - 31.5); g = np.random.RandomState(8); out = np.full_like(r, .30 + .0); ridge = np.zeros_like(r)
-    for k in range(17):
-        c, l, w, b = math.tau * (k + g.uniform(-.35, .35)) / 17, g.uniform(.48, .98), g.uniform(.10, .21), g.uniform(-.35, .35); d = np.abs((a - c - b * r + math.pi) % math.tau - math.pi); reach = l * np.clip(1 - (d / w) ** 1.6, 0, 1) ** .55; out = np.maximum(out, reach); ridge = np.maximum(ridge, np.clip(1 - d / (w * .38), 0, 1) * np.clip(1.15 - r / l, 0, 1))
-    lay("burst", np.clip((out - r) * 3.2, 0, .34) + .20 * ridge * (out > r) + .55 * np.clip(.36 - r, 0, 1) * 1.6)
-    # a piece of evening sky in glass: long bands of cloud, a thin bright rim
-    x, y = grid(64, 64); c = noise(64, 64, 32, 93); c = np.roll(c, 9, 0) * .5 + np.array([noise(64, 64, 16, 94)[(i * 3) % 64] for i in range(64)]) * .5; d = np.minimum.reduce([x, 63 - x, y, 63 - y]); lay("sky", .30 + .30 * np.clip((c - .45) * 3, 0, 1) + .30 * np.exp(-(d / 1.8) ** 2))
+    # evening sky blown in glass: broad soft bands of cloud, nothing hard
+    x, y = grid(64, 64); c = noise(64, 64, 32, 93); lay("sky", .56 + .16 * np.sin(y / 64 * math.tau * 2.2 + 4 * (c - .5) + .5 * np.sin(x / 64 * math.tau)) * (.4 + .6 * c))
     x, y = grid(64, 64); lay("bust", (.34 + .18 * (noise(64, 64, 16, 95) - .3)) + .07 * np.sin(y * .5 + 3 * noise(64, 64, 32, 96)))
     x, y = grid(64, 64); lay("veil", (.24 + .20 * np.abs(np.sin(x / 64 * math.tau * 2.5 + .6 * np.sin(y * .12)))) * edge(64, 64, 9))
     o = np.full((256, 256, 4), 255, np.uint8); o[..., 3] = np.round(F * 255); Image.fromarray(o).save(os.path.join(OUT, "magic_sign_crimsona.png"))
