@@ -46,7 +46,7 @@ Does not belong: none. The other way round, `ripper_cut` in the Sword book is Ja
 | hamstring_cut | bolt, 1.6 blocks a tick, range 24, slow for 80 ticks | the cut runs a hand over the grass at 1.6 and opens at the shins |
 | parrying_blades | 60 ticks, looks every 4 ticks, takes away up to 3 shots within 3.5 blocks | six arrows in the film at ticks 8, 16, 23, 33, 42, 51, only as an example (the server takes 3 at most). In the game the flick must be started by a shot that is really taken away; the two halves of the arrow are props of the film |
 | reaper_field | radius 4, 60 ticks, a hit every 10 | one low cut every 10 ticks |
-| ultimate_slash | wind-up 140, radius 17, up to 24 foes, three blows at 0, 10 and 20 ticks | cuts stay hanging in the air for 140 ticks, then open in an inner, middle and outer ring on the three blows |
+| ultimate_slash | wind-up 140, radius 17, up to 24 foes, three blows at 0, 10 and 20 ticks | cuts stay hanging in the air for 140 ticks, then a hair line runs across the whole sky (ticks 140 to 142) and everything opens in the same instant: sky and hanging cuts. A jolt on the second blow (10), pulled shut on the third (20 to 23). The furrows in the turf stay to the end |
 
 ## Wiring, when the owner says yes
 - `HqSlash.ARM` must be filled every frame from the posed arms (the mod has this in `TimeArms`, which already gives the frame of the arm for the worn blades): the end of the hand, his left, up the arm, the front of the arm, in the frame of the spell. It is one shared buffer: fill it right before each caster is drawn.
@@ -54,3 +54,4 @@ Does not belong: none. The other way round, `ripper_cut` in the Sword book is Ja
 - "Learned" (longer barbs, acid green) runs on the time of the spell. It could follow the real adaptation marks (0 to 10).
 - Light rule: `HqSlash.shade(t, hit, ultimate)` says how much the screen may darken (a quarter, eight ticks round the hit; a last page a third while it winds up). The drawings themselves never darken the picture.
 - Razor Flurry turns the whole body by `HqSlash.flurry(t)`, Ripper Dash moves it by `HqSlash.dash(t)`.
+- Dimension-Cleaving Heaven: the sky's rift is drawn 56 blocks round the caster, so hills or a very short view distance can cover its ends. The foes the long cuts go through come from `m.places`.

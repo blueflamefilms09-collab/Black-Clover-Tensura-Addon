@@ -34,6 +34,13 @@ Does not belong: none. Close to each other: puppet_strings and dancing_doll, sti
 | arachnes_web | aim up to 18, radius 4, 120 ticks, roots every 5 ticks, damage every 20 | radius 4; wheel on the ground from tick 6, pulled up at tick 14, a jerk every 20 ticks from there, comes apart from tick 122; 140 ticks in all. Today the damage counts from the cast, so the jerk comes 14 ticks late: set `PULL` to the real beat when it is wired |
 | dancing_doll | target up to 16, 60 ticks, walks where she looks, a monster turns on its own side, strings drawn again every 20 ticks | strings reach the foe at tick 6.5, taut at 11, snap at 66; 80 ticks. ONE drawing in place of the redrawing every 20 ticks |
 | rouge | a cat that is an entity on the shoulder for a long time (tap 6 ticks, knit again 12, unravel 16), the tap drawn for 24 ticks | the film shows all of it in 118 ticks. The parts are separate: calling, tap (`fated`), coming undone |
+| arresting_dark_weave | aim up to 18, holds for `arrestSeconds` (4 s), 20 ticks of strings, the cocoon 6 ticks longer than the hold | strips shut at tick 13, tied until 68, off by 82; 86 ticks in all. Another hold time only makes the still middle (20 to 68) longer |
+| dancing_doll_recall | aim up to 24, eight steps of one tick, foe to 3 blocks before her, friend to her side | strings taut at 7.5, pull 8 to 16, lands 3 blocks before her, strings off by 36; 60 ticks. The server pulls from the cast: start the steps at tick 8, or the drawing 8 ticks into its run |
+| thread_trap | up to `trapMax` (8) posts 1.6 apart, across or as a ring, lasts `trapSeconds` (90 s) | the line of eight. Set by tick 16, sinks to a faint line from 24, somebody walks in at 58 (example), apart from 95. In the game: setting, waiting and catching are three parts |
+| reinforcement | a toggle, drawn again every second | wound on by tick 17, faint from 24, off in the last 9 ticks. In the game the faint part runs as long as the toggle is on |
+| red_thread | aim up to 16, 60 ticks held, 3 damage | loops pulled tight at 14, held 60 ticks, loose at 74; 84 in all |
+| thread_mending | self and allies within 8, 15 % healed at once, poison and wither taken off, 30 ticks of strings | one friend shown. Wound shut at tick 36, poison thrown at 34; 62 ticks. The healing itself comes at once today |
+| thread_whip | line 8 by 1, pull 0.7 | hits at tick 8, hauled in until 14, loose at 18; 34 ticks |
 
 ## Wiring, when the owner says yes
 - `HqThread.ARM` as with the Slash blades: filled each frame from the posed arms; the ten finger tips are taken from it.
@@ -41,3 +48,7 @@ Does not belong: none. Close to each other: puppet_strings and dancing_doll, sti
 - Arachne's Web stays where it was cast. It is drawn for flat ground.
 - Rouge: the mod has a cat already (`client/RougeCatModel.java`, with its entity). The new cat is a proposal beside it; the owner chooses. The arrow and its new way belong to the film: in the game the thread should run along what was really turned aside.
 - Light rule: `HqThread.shade(t, hit)`, at most 0.24, eight ticks round the hit. The red tint at Rouge's tap comes on top of it for the same short moment.
+- The new pages: `HqThread.hang` and `moved` say how the film's foe hangs and is dragged. In the game the foe is where the server puts it, so `at` must come from its real place; the bends of its limbs are the film's only.
+- Mending: the wound, the bow of a friend and the ball of poison are drawn on whoever is healed; the ball only when poison or wither was really taken off.
+- Reinforcement: the turns lie on the plain player's boxes (4 pixels thick arms). Slim arms and worn armour need their own measure. They are drawn on the body and the legs as they stand; walking legs need the pose handed over as the arms are.
+- Red Thread uses a dull rose red, not the red of fate, and no cat.

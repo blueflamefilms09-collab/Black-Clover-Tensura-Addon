@@ -415,28 +415,70 @@ final class HqSlash extends MagicArt {
     /** When the ultimate is let go; the three blows of the server come 0, 10 and 20 ticks later. */
     static final float WINDUP = 140; private static final int STILL = 27;
     static float drawn(int i) { return 12 + 116 * (float) Math.pow(i / (STILL - 1f), 0.62f); }
-    /** The slit in the sky: its white is torn open between two ragged dark lips. */
-    private static void slit(MagicMesh m, float ax, float ay, float az, float bx, float by, float bz, float w, int cols, int salt) {
-        if (w < 0.004f) return; float dx = bx - ax, dy = by - ay, dz = bz - az;
-        for (int i = 0; i <= cols; i++) { float f = i / (float) cols, x = ax + dx * f, y = ay + dy * f, z = az + dz * f, ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, nx = dy * ez - dz * ey, ny = dz * ex - dx * ez, nz = dx * ey - dy * ex, l = Math.max(1e-3f, (float) Math.sqrt(nx * nx + ny * ny + nz * nz)), g = w * (float) Math.pow(sin(PI * clamp(0.01f + 0.98f * f)), 0.9f) * (0.7f + 0.5f * f);
-            for (int c = 0; c < 6; c++) { float o = (c < 3 ? -1 : 1) * (c == 0 || c == 5 ? 1.12f + (rnd(i, salt + 9 + c) > 0.82f ? 0.6f : 0.16f) * rnd(i, salt + c) : c == 1 || c == 4 ? 0.95f : 0.66f + 0.12f * rnd(i, salt + c)) * g / l; m.node(x + nx * o, y + ny * o, z + nz * o, .5f, .5f, c == 0 || c == 5 ? 0xFF24483A : c == 1 || c == 4 ? 0xFFA6D2B2 : WHITE); } }
-        m.net(SOFT, false, 6);
+    // the sky cut lies on a great circle round him: SKY[0] where it leaves the ground, SKY[1] a quarter turn on, SKY[2] across it
+    private static final float FAR = 56, LEAN = 0.33f, FROM = -0.74f;
+    private static final float[] SKY = {cos(FROM), 0, sin(FROM), -sin(FROM) * cos(LEAN), sin(LEAN), cos(FROM) * cos(LEAN), sin(FROM) * sin(LEAN), cos(LEAN), -cos(FROM) * sin(LEAN)};
+    /** A corner on the sky: along the cut a, across it w (both as angles), at the distance d. */
+    private static void high(MagicMesh m, float a, float w, float d, int c) { float p = cos(a) * cos(w) * d, q = sin(a) * cos(w) * d, s = sin(w) * d; m.node(SKY[0] * p + SKY[3] * q + SKY[6] * s, 1.6f + SKY[1] * p + SKY[4] * q + SKY[7] * s, SKY[2] * p + SKY[5] * q + SKY[8] * s, .5f, .5f, c); }
+    /** The line the sky tears along: long straight runs with a step now and then. The same for both lips, so that one can see how far they have slipped. */
+    private static float tear(float x, int salt) { int i = (int) Math.floor(x); return mix(rnd(i & 1023, salt), rnd(i + 1 & 1023, salt), smooth((x - i) * 1.25f)) - 0.5f; }
+    /** Where the lip of that side runs: gap g there, tick marks of the tear at. */
+    private static float edge(int side, float a, float g, float slip) { float at = a * 6 + side * slip * 6; return side * g * (0.55f + 0.16f * tear(a * 2.3f, 2003)) + g * (0.50f * tear(at, 2001) + 0.16f * tear(at * 3.7f, 2002)); }
+    /** One lip of the torn sky, side 1 above, -1 below: from the clear sky through the lit edge and the thickness of the sky into the dark, in ledges, each torn for itself. */
+    private static void lip(MagicMesh m, int side, float on, float gap, float slip, int n, int part) {
+        for (int i = 0; i <= n; i++) {
+            float f = i / (float) n, a = -0.03f + 3.2f * f * on, end = (float) Math.sqrt(Math.max(0, sin(PI * clamp(0.004f + 0.992f * f)))), g = gap * end, at = a * 9 + side * (slip * 9 + 40), e = edge(side, a, g, slip), in = -side * g;
+            if (part == 0) { high(m, a, e + in * 0.44f * (1 + 0.5f * tear(at * 1.3f + 7, 2005)), FAR * 1.03f, 0xFF122A32); high(m, a, e + in * 0.22f, FAR * 1.02f, 0xFF040B10); }                                  // the lowest ledge
+            else if (part == 1) { high(m, a, e + in * 0.27f * (1 + 0.6f * tear(at * 1.7f + 3, 2006)), FAR * 1.02f, 0xFF2C5860); high(m, a, e + in * 0.10f, FAR * 1.01f, 0xFF0C1C24); }
+            else if (part == 2) { float thick = (side > 0 ? 0.22f : 0.15f) * (1 + 0.7f * tear(at * 1.1f + 1, 2007)); high(m, a, e + in * thick, FAR * 1.01f, side > 0 ? 0xFF2C4A6E : 0xFF4F7FA8); high(m, a, e, FAR, side > 0 ? 0xFF4F79AE : 0xFFA9CDE8); }      // how thick the sky is: in the shade above, lit below
+            else if (part == 3) { float w = (0.0018f + (side > 0 ? 0.008f : 0.016f) * g) * (0.6f + 0.9f * rnd(i, 2008)) * (0.25f + 0.75f * end); high(m, a, e + in * 0.02f - side * w * 0.6f, FAR, 0xFFD4F5DC); high(m, a, e + side * w * 0.6f, FAR, WHITE); }      // light only on the edge
+            else { high(m, a, e, FAR, side > 0 ? 0x50203A66 : 0x70FFFFFF); high(m, a, e + side * (0.22f * g + 0.004f), FAR, side > 0 ? 0x00203A66 : 0x00FFFFFF); }      // the sky bends towards the tear
+        }
+        m.net(SOFT, false, 2);
     }
-    /** Dimension-Cleaving Heaven: for seven seconds he draws cut after cut into the air, and each one just stays there, thin as a hair: the world has not noticed yet. Then he tears his arms apart, and they all open at once, the last one across the whole sky. */
+    /** The sky is cut from horizon to horizon: a hair first, then it gapes. */
+    private static void sky(MagicMesh m, float k) {
+        float on = ease(k / 1.1f), shut = smooth((k - 20) / 3.5f), open = k < 1.8f ? 0 : over(clamp((k - 1.8f) / 3.2f)) * (1 + 0.16f * ease((k - 10) / 1.5f)) * (1 - shut), gap = 0.20f * open, slip = 0.05f * ease((k - 1.8f) / 2.5f) * (1 - 0.4f * shut), gone = smooth((k - 23) / 6); int n = m.some(47, 24);
+        if (gone >= 1) return;
+        if (gap > 0.004f) {
+            for (int s = -1; s < 2; s += 2) lip(m, s, on, gap, slip, n, 4);
+            for (int i = 0; i <= n; i++) { float f = i / (float) n, a = -0.03f + 3.2f * f, g = gap * (float) Math.sqrt(Math.max(0, sin(PI * clamp(0.004f + 0.992f * f)))); for (int s = 1; s > -2; s -= 2) high(m, a, edge(s, a, g, slip), FAR * 1.04f, 0xFF010405); } m.net(SOFT, false, 2);      // nothing
+            for (int j = 0; j < 4; j++) { float a0 = 0.25f + 0.55f * j + 0.3f * rnd(j, 2010), l = 0.5f + 0.4f * rnd(j, 2011), w0 = gap * (0.28f * (rnd(j, 2012) - 0.5f)); for (int i = 0; i < 6; i++) { float f = i / 5f, w = 0.012f * gap * sin(PI * f) + 0.0002f; high(m, a0 + l * f, w0 + 0.10f * gap * (f - 0.5f) - w, FAR * 1.03f, 0xFF3F7A66); high(m, a0 + l * f, w0 + 0.10f * gap * (f - 0.5f) + w, FAR * 1.03f, 0xFF3F7A66); } m.net(SOFT, false, 2); }      // far down there are more cuts
+            for (int p = 0; p < 3; p++) for (int s = -1; s < 2; s += 2) lip(m, s, 1, gap, slip, n, p);
+            for (int j = 0; j < 7; j++) for (int s = -1; s < 2; s += 2) {              // cracks that went straight across: the halves no longer meet
+                float a = 0.22f + 0.42f * j + 0.12f * rnd(j, 2020) - s * slip, g = gap * (float) Math.sqrt(sin(a)), w = edge(s, a, g, slip), l = (0.08f + 0.10f * rnd(j, 2021)) * Math.min(1, open), b = 1.1f + 0.5f * rnd(j, 2022);
+                for (int i = 0; i < 4; i++) { float f = i / 3f, h = 0.011f * (1 - f) * (1 - f) + 0.0004f, x = a + s * b * l * f + 0.010f * (rnd(j * 4 + i, 2023) - 0.5f) * (i == 0 ? 0 : 1); high(m, x - h, w + s * l * f, FAR * 0.99f, 0xFF0D1D26); high(m, x + h, w + s * l * f, FAR * 0.99f, s > 0 ? 0xFF4F79AE : 0xFFD4F5DC); } m.net(SOFT, false, 2); }
+        }
+        if (gap > 0.004f) for (int s = -1; s < 2; s += 2) lip(m, s, on, gap, slip, n, 3);
+        else for (int i = 0; i <= n; i++) { float f = i / (float) n, a = -0.03f + 3.2f * mix(gone, on, f), h = (k < 2 ? 0.0028f : 0.0022f) * (1 - gone); high(m, a, -h, FAR, WHITE); high(m, a, h, FAR, WHITE); if (i == n) m.net(SOFT, false, 2); }
+    }
+    /** Past the mark and back. */
+    private static float over(float k) { return k <= 0 ? 0 : k >= 1 ? 1 : 1 - (1 - k) * (1 - k) * cos(k * 5); }
+    /** A long thin cut in the turf: brown edges, loam in it. */
+    private static void furrow(MagicMesh m, float x, float z, float a, float l, float w, float on, int salt) {
+        if (on <= 0) return; float c = cos(a), s = sin(a); for (int i = 0; i <= 5; i++) { float f = i / 5f, d = (f - 0.5f) * l, h = w * (0.12f + 0.88f * (float) Math.sqrt(sin(PI * clamp(0.02f + 0.96f * f)))) * on, b = 0.05f * (rnd(i, salt) - 0.5f); for (int q = 0; q < 4; q++) { float o = b + (q == 0 ? -1 : q == 1 ? -0.55f : q == 2 ? 0.45f : 1) * h; m.node(x + c * d - s * o, 0.02f, z + s * d + c * o, .5f, .5f, q == 0 || q == 3 ? 0xFF8A6844 : 0xFF3B2718); } } m.net(SOFT, false, 4);
+    }
+    /** One of the hanging cuts, open: a lit edge, dark behind it. */
+    private static void gaping(MagicMesh m, float ax, float ay, float az, float bx, float by, float bz, float bow, float w, int cols, int salt) {
+        if (w < 0.004f) return; float dx = bx - ax, dy = by - ay, dz = bz - az;
+        for (int o = 0; o < 3; o++) { for (int i = 0; i <= cols; i++) { float f = i / (float) cols, x = ax + dx * f, y = ay + dy * f + bow * 4 * f * (1 - f), z = az + dz * f, ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, x1 = dy * ez - dz * ey, y1 = dz * ex - dx * ez, z1 = dx * ey - dy * ex, l = Math.max(1e-3f, len(x1, y1, z1)), end = (float) Math.sqrt(Math.max(0, sin(PI * clamp(f)))), g = (w * end + 0.012f) / l, u = 0.35f * (rnd(i, salt) - 0.5f); if (y1 < 0) g = -g;
+            for (int c = 0; c < 2; c++) { float q = o == 0 ? c == 0 ? -1.12f + u : 1.06f + u : o == 1 ? c == 0 ? -0.92f + u : 0.98f + u : (c == 0 ? -0.70f : 0.45f) + u + 0.3f * (rnd(i, salt + 1 + c) - 0.5f); m.node(x + x1 * g * q, y + y1 * g * q, z + z1 * g * q, .5f, .5f, o == 0 ? c == 0 ? WHITE : 0xFFD4F5DC : o == 1 ? c == 0 ? 0xFF33626A : 0xFF4F79AE : 0xFF050D12); } } m.net(SOFT, false, 2); }
+    }
+    /** Dimension-Cleaving Heaven: for seven seconds he draws cut after cut into the air, and each one just stays there, thin as a hair: the world has not noticed yet. Then he tears his arms apart: one line runs across the whole sky, and the sky opens along it, and with it every cut that hangs there. It stands, it is pulled shut, and only the ground keeps the marks. */
     private static void heaven(MagicMesh m, float t, float dur, float r) {
-        plainly(0.05f); float shut = smooth((t - dur + 14) / 12), k = t - WINDUP;
+        plainly(0.05f); float shut = smooth((t - dur + 14) / 12), k = t - WINDUP, wide = k < 1.8f ? 0 : over(clamp((k - 1.8f) / 2.5f)) * (1 + 0.15f * ease((k - 10) / 1.5f)) * (1 - smooth((k - 20) / 3));
+        if (k > 0) sky(m, k);
         for (int i = 0; i < STILL; i++) {
             float q = t - drawn(i); if (q <= 0) continue; float a = 2.4f * i + 0.7f * rnd(i, 1850), d = r * (0.20f + 0.72f * (float) Math.sqrt((i + 0.5f) / STILL)), half = 1.5f + 2.6f * rnd(i, 1852) * (0.4f + d / r), up = 1.4f * (rnd(i, 1853) - 0.5f), y = Math.max(0.7f + 4.4f * rnd(i, 1851) * (0.4f + d / r), Math.abs(sin(up)) * half + 0.12f), side = a + PI / 2 + 0.9f * (rnd(i, 1854) - 0.5f), cx0 = cos(a) * d, cz0 = -sin(a) * d, ux0 = cos(side) * cos(up), uy0 = sin(up), uz0 = -sin(side) * cos(up);
-            int beat = d < r * 0.52f ? 0 : d < r * 0.76f ? 1 : 2; float open = k - 10 * beat, gap = open <= 0 ? 0 : ease(open / 1.2f) * (1 - smooth((open - 2.5f) / 6)), on = ease(q / 1.6f), left = open > 8.5f ? 0 : 1; if (left == 0) continue; float hair = 0.022f + 0.0045f * d + (q < 3 ? 0.05f * (1 - q / 3) : 0) + 0.02f * smooth((k + 9) / 9) * sin(t * 2.1f + i) * (open < 0 ? 1 : 0), w = hair * (open > 0 ? 1 - smooth((open - 5) / 3.5f) : 1) * (gap > 0 ? 1 - 0.8f * gap : 1);
-            for (int o = 0; o < 3; o++) { for (int c = 0; c < 6; c++) { float u = (c / 5f) * 2 * on - 1; X[c] = cx0 + ux0 * u * half; Y[c] = Math.max(0.06f, y + uy0 * u * half + 0.10f * half * (1 - u * u)); Z[c] = cz0 + uz0 * u * half; } lick(m, 6, w * (o == 0 ? 1.7f : o == 1 ? 1 : 0.45f), 0, o == 0 ? 0xFF3A6650 : o == 1 ? 0xFFC2E6CB : WHITE, o == 0 ? 0xFF3A6650 : o == 1 ? 0xFFA6D2B2 : WHITE); }
-            if (gap > 0.02f) { float g = half * (1 + 0.55f * ease(open / 1.5f)), h = Math.min(g, 1.6f * (y - 0.1f) / Math.max(0.05f, Math.abs(uy0))); slit(m, cx0 - ux0 * h, y - uy0 * h, cz0 - uz0 * h, cx0 + ux0 * g, y + uy0 * g, cz0 + uz0 * g, gap * (0.06f + 0.035f * half), m.some(11, 7), 1880 + 40 * i); }
-            if (open > 0) { scratch(m, cx0, 0.02f, cz0, side, 1.6f * half, 0.08f, ease(open / 1.5f) * (1 - shut), 1870 + i); if (i % 3 == 0) flung(m, cx0, 0.03f, cz0, cos(a), -sin(a), 2.4f, 1.3f + 1.4f * rnd(i, 1856), 0.55f, open / 15, SOIL, DUST); }
+            float on = ease(q / 1.6f), hair = (0.022f + 0.0045f * d + (q < 3 ? 0.05f * (1 - q / 3) : 0) + 0.02f * smooth((k + 9) / 9) * sin(t * 2.1f + i) * (k < 0 ? 1 : 0)) * (1 - smooth((k - 23) / 4));
+            if (wide > 0.02f) { float g = half * (1 + 0.45f * ease((k - 1.8f) / 1.5f)), h = Math.min(g, 1.6f * (y - 0.1f) / Math.max(0.05f, Math.abs(uy0))); gaping(m, cx0 - ux0 * h, y - uy0 * h, cz0 - uz0 * h, cx0 + ux0 * g, y + uy0 * g, cz0 + uz0 * g, 0.12f * half, wide * (0.05f + 0.036f * half), m.some(7, 5), 1880 + 40 * i); }
+            else if (hair > 0.002f) for (int o = 0; o < 3; o++) { for (int c = 0; c < 6; c++) { float u = (c / 5f) * 2 * on - 1; X[c] = cx0 + ux0 * u * half; Y[c] = Math.max(0.06f, y + uy0 * u * half + 0.10f * half * (1 - u * u)); Z[c] = cz0 + uz0 * u * half; } lick(m, 6, hair * (o == 0 ? 1.7f : o == 1 ? 1 : 0.45f), 0, o == 0 ? 0xFF3A6650 : o == 1 ? 0xFFC2E6CB : WHITE, o == 0 ? 0xFF3A6650 : o == 1 ? 0xFFA6D2B2 : WHITE); }
+            if (k > 1.8f && i % 2 == 0) { float way = -side, l = 2.6f * half + 2; furrow(m, cx0, cz0, way, l, 0.13f, ease((k - 1.8f) / 1.5f) * (1 - shut), 1870 + i); float u = 0.7f * (rnd(i, 1857) - 0.5f) * l; flung(m, cx0 + cos(way) * u, 0.03f, cz0 + sin(way) * u, cos(a), -sin(a), 1.8f, 2.0f + 1.6f * rnd(i, 1856), 0.5f, (k - 2 - 2 * rnd(i, 1858)) / 17, SOIL, DUST);
+                for (int c = 0; c < 2; c++) { float kk = k - 2 - 1.5f * rnd(i * 2 + c, 1859), v = 0.30f + 0.22f * rnd(i * 2 + c, 1860), yy = v * kk - 0.03f * kk * kk, e = l * (rnd(i * 2 + c, 1861) - 0.5f); if (kk > 0 && yy > -0.2f) clod(m, c == 0 ? 0 : 2, cx0 + cos(way) * e + cos(a) * 0.05f * kk, yy, cz0 + sin(way) * e - sin(a) * 0.05f * kk, 0.22f + 0.26f * rnd(i * 2 + c, 1862), kk * 0.2f, i, kk * 0.13f); } }
         }
-        for (int i = 0; i < STILL; i++) { float a = 2.4f * i + 0.7f * rnd(i, 1850), d = r * (0.20f + 0.72f * (float) Math.sqrt((i + 0.5f) / STILL)); int beat = d < r * 0.52f ? 0 : d < r * 0.76f ? 1 : 2; float open = k - 10 * beat; if (open > 8.5f) scratch(m, cos(a) * d, 0.02f, -sin(a) * d, a + PI / 2 + 0.9f * (rnd(i, 1854) - 0.5f), 1.6f * (1.5f + 2.6f * rnd(i, 1852) * (0.4f + d / r)), 0.08f, 1 - shut, 1870 + i); }
-        float sky = ease((k + 0.2f) / 2.4f), over = smooth((k - 17) / 7); if (k > 0 && over < 1) slit(m, 23, 3.0f + 0.4f * over, -25, mix(23, 27, sky), mix(3, 17.5f, sky), mix(-25, 27, sky), 0.95f * ease(k / 5) * (1 + 0.5f * ease((k - 10) / 2)) * (1 - over), m.some(60, 24), 1900);
-        if (k > 1 && over < 1) for (int j = 0; j < 3; j++) { float o = (j == 1 ? 1.9f : -1.5f - 0.5f * j) * (1 + 0.4f * over); for (int i = 0; i < 14; i++) { float f = 0.12f + 0.2f * rnd(j, 1890) + 0.55f * sky * i / 13f; X[i] = 23 + 4 * f; Y[i] = 3 + 14.5f * f + o * 0.9f; Z[i] = -25 + 52 * f - o * 0.25f; } brush(m, 14, 0.30f * (1 - over) * ease(k / 4), 0.6f, 0xFFFFFFFF, 0xFFA6D2B2); }      // and the sky itself
-        for (int i = 0; i < 2; i++) { float q = k + 0.6f, s = i == 0 ? 1 : -1, end = smooth((q - 1.6f) / 3); if (q > 0 && end < 1) { plane(0, 1.25f, 0.2f * s, 1, 0, 0, 0, 0.42f, 0.907f * s); reap(m, 2.6f, mix(-1.2f, 1.2f, end), mix(-1.2f, 1.2f, ease(q / 1.4f)), 1.5f * (1 - end), 0, 0, m.some(14, 8), 0, 1920 + i); } }
-        for (int j = 0; j < 3; j++) chaff(m, k - 10 * j, 0, 3, r * (0.45f + 0.24f * j), 1.6f, 0, 22, 9, 1930 + 9 * j);
+        if (wide > 0.02f) for (int f = 0, n = m.places < 0 ? 1 : Math.min(8, m.places); f < n; f++) { float x = m.places < 0 ? 8 : m.place[f * 3], y = (m.places < 0 ? 0 : m.place[f * 3 + 1]) + 1.05f, z = m.places < 0 ? 0 : m.place[f * 3 + 2]; for (int i = 0; i < 2; i++) { float b = i == 0 ? 0.24f : 1.95f, l = 4.2f - 1.4f * i, px = -z, pz = x, pl = Math.max(0.01f, len(px, 0, pz)), h = Math.min(l, 0.95f / Math.max(0.05f, sin(b))); px /= pl; pz /= pl; gaping(m, x - px * cos(b) * h, y - sin(b) * h, z - pz * cos(b) * h, x + px * cos(b) * l, y + sin(b) * l, z + pz * cos(b) * l, 0.15f, wide * 0.24f, 8, 2050 + 3 * i); } }      // the foe stands where they cross
+        for (int i = 0; i < 2; i++) { float q = k + 0.6f, s = i == 0 ? 1 : -1, end = smooth((q - 1.6f) / 3); if (q > 0 && end < 1) { plane(0, 1.25f, 0.2f * s, 1, 0, 0, 0, 0.42f, 0.907f * s); reap(m, 2.6f, mix(-1.2f, 1.2f, end), mix(-1.2f, 1.2f, ease(q / 1.4f)), 1.5f * (1 - end), 0, 0, m.some(10, 7), 0, 1920 + i); } }
+        for (int j = 0; j < 2; j++) chaff(m, k - 2 - 18 * j, 0, 3, r * 0.7f, 1.9f, 0, 20, 9, 1930 + 9 * j);
         if (k < 0) chaff(m, t, 10, 125, 5, 0.25f, 0, 40, 18, 1960);
     }
 }

@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.vfx.client.flow;
 
 /** For the film only: hands the drawing both arms, and the film the way the foe and the shot move. */
 public class ThreadStage {
-    public static float hit(String page) { return switch (page) { case "rouge" -> HqThread.TAP; case "dancing_doll" -> HqThread.TAUT; case "arachnes_web" -> HqThread.PULL; default -> 999; }; }
+    public static float hit(String page) { return switch (page) { case "rouge" -> HqThread.TAP; case "dancing_doll" -> HqThread.TAUT; case "arachnes_web" -> HqThread.PULL; case "arresting_dark_weave" -> 13; case "dancing_doll_recall" -> 8; case "thread_trap" -> HqThread.CAUGHT; case "reinforcement" -> 17; case "red_thread" -> 14; case "thread_whip" -> 8; default -> 999; }; }
     public static float shade(String page, float t) { return HqThread.shade(t, hit(page)); }
     /** Dancing Doll: where the caster looks, and the foe that is walked there behind the look (radians to the right). */
     public static float look(String page, float t) { return page.equals("dancing_doll") ? 0.62f * s((t - 14) / 12) - 1.05f * s((t - 32) / 20) : 0; }
@@ -10,5 +10,6 @@ public class ThreadStage {
     private static float s(float x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
     public static void arms(float[][][] a, float at, float lift, float turn) { float c = (float) Math.cos(turn), s = (float) Math.sin(turn); for (int i = 0; i < 2; i++) for (int j = 0; j < 4; j++) { float x = a[i][j][0], z = a[i][j][2]; float[] o = HqThread.ARM[i][j]; o[0] = x * c + z * s - (j == 0 ? at : 0); o[1] = a[i][j][1] - (j == 0 ? lift : 0); o[2] = z * c - x * s; } }
     public static void shot(float t, float len, float[] o) { HqThread.shot(t, len, o); }
-    public static float[] doll(float t) { return new float[]{HqThread.lift(0, t), HqThread.lift(1, t), HqThread.hop(t), HqThread.rock(t), HqThread.knee(0, t), HqThread.knee(1, t)}; }
+    public static float[] doll(String page, float t) { HqThread.hang(page, t); return HqThread.HANG; }
+    public static float moved(String page, float t, float len) { return HqThread.moved(page, t, len); }
 }

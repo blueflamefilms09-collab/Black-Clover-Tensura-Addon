@@ -82,7 +82,7 @@ go = 0; float look = ThreadStage.look(page, t), walk = ThreadStage.walked(page, 
         unit(fw); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw); if (!bare && cut > -1.2f) { float r0 = (first ? .07f : .03f) * (cut < .5f ? sm((cut + 1.2f) / 1.7f) : 1 - sm((cut - .5f) / 8)) * .4f, ca = (float) Math.cos(r0), sa = (float) Math.sin(r0); for (int i = 0; i < 3; i++) { float R = rt[i], U = up[i]; rt[i] = R * ca + U * sa; up[i] = U * ca - R * sa; } } focal = (bare ? 1.15f : first ? LENS * .9f : LENS) * W * (1 + .05f * punch);
         sky(); float dim = bare ? 0 : ThreadStage.shade(page, t);      // the light rule: at most a quarter, eight ticks
         if (bare) dim = 0; List<Q> q = new ArrayList<>();
-        doll(q, t, MARK, 0, page.equals("dancing_doll") && !bare); for (Q x : q) for (int k = 0; k < 4; k++) swung(x.p(), k * 5, walk);
+        doll(q, t, MARK + (bare ? 0 : ThreadStage.moved(page, t, LEN)), 0, !bare); for (Q x : q) for (int k = 0; k < 4; k++) swung(x.p(), k * 5, walk);
         float size = .030f; draw(q); if (dim > 0) for (int i = 0; i < rgb.length; i++) rgb[i] *= 1 - dim * (page.equals("rouge") ? i % 3 == 0 ? .25f : 1.35f : 1);
         q.clear(); if (page.equals("rouge") && !bare) arrow(q, t); figure(q, t, first); draw(q); // he himself keeps his colours
         ThreadStage.arms(ARM, at, lift, walk);
@@ -111,7 +111,7 @@ go = 0; float look = ThreadStage.look(page, t), walk = ThreadStage.walked(page, 
     static int pix(int i) { return q(rgb[i * 3]) << 16 | q(rgb[i * 3 + 1]) << 8 | q(rgb[i * 3 + 2]); } static int q(float v) { return (int) Math.max(0, Math.min(255, v)); }
     /** The foe of the film: a wooden man whose limbs can be pulled. */
     static void doll(List<Q> q, float t, float x, float z, boolean pulled) {
-        float[] d = pulled ? ThreadStage.doll(t) : new float[6]; float y = d[2], k = d[3]; float[] w = {0, k, 1}, u = {0, 1, -k}, f = {1, 0, 0};
+        float[] d = pulled ? ThreadStage.doll(page, t) : new float[6]; float y = d[2], k = d[3]; float[] w = {0, k, 1}, u = {0, 1, -k}, f = {1, 0, 0};
         case1(q, new float[]{x, y + .75f, z}, u, w, f, 0, .75f, .27f, .13f, 0xFF9A7B4C); case1(q, new float[]{x, y + .75f, z}, u, w, f, .77f, 1.25f, .25f, .25f, 0xFFC9A66B);
         for (int s = 0; s < 2; s++) { float e = s == 0 ? 1 : -1, a = (float) Math.PI * d[s], c = (float) Math.cos(a), n = (float) Math.sin(a) * e; case1(q, new float[]{x, y + 1.40f, z + .38f * e - 1.4f * k + .0f}, new float[]{0, -c, n}, new float[]{0, n, c}, f, -.08f, .66f, .11f, .12f, 0xFF8E7043);
             float b = 1.1f * d[4 + s]; float[] g = {-(float) Math.sin(b), -(float) Math.cos(b), 0}; case1(q, new float[]{x, y + .75f, z + .13f * e}, g, new float[]{0, 0, 1}, new float[]{(float) Math.cos(b), -(float) Math.sin(b), 0}, 0, .74f, .12f, .12f, 0xFF7A6040); } }
