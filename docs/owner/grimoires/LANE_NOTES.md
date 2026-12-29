@@ -1199,3 +1199,8 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - The rhinoceros is the summoned one of the mod; a model of its own can replace it later.
 - Setting `dressCanonPages` (`armour-times-server.toml`, false = the old flash). Admin `/multiverse armour dress <player> <page> <seconds>`. Self-test `armourtime.dressed`.
 - **Cost:** one small packet per cast to nearby players; one suit per player, the rhinoceros is 89 cubes. Seen only in a drawing outside the game (`docs/previews/dressed_pages.png`), not in a game.
+
+## Spell texts no longer promise a suit that is not drawn
+- **REPLACED (words only):** 52 page texts and 19 book descriptions of invented armours (Glass Garb, House Armour, Dimensional Armour, the elemental guards and domains, ...) now say what the spell does: the magic guards or hardens the body for so many seconds. Copper Plating was found on the way and is fixed too. Names, numbers and effects are unchanged.
+- The descriptions of Song, Soul, Sound, Memory and Transmutation said that every cast dresses you; that ended with 1.99.0.
+- A test (`GrimoirePageTextTest`) now fails when a page text promises a suit and the page has none in `armour_policy.json`.
