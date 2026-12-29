@@ -12,7 +12,7 @@ final class CompassSpells extends MagicArt {
     private static final float HX = 0.70f, HY = -0.34f, HZ = 0.36f;
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         clear(); G = -1.55f; switch (spell) {
-            case NORTH, ATLAS, ROSE -> hunt(m, spell, t, dur, len); case FLICK -> flick(m, t, dur, len); case STEP -> step(m, t, dur, len); case DRAW -> draw(m, t, dur, len); case SNARE -> snare(m, t, dur, len); case VOLLEY -> volley(m, t, dur, len); case WAVE -> wave(m, t, dur, p); case RECKON -> reckon(m, t, dur, len); case LANCE -> lance(m, t, dur, len); default -> { return false; }
+            case NORTH, ATLAS, ROSE -> hunt(m, spell, t, dur, len); case FLICK -> flick(m, t, dur, len); case STEP -> { int q = m.quads(); step(m, t, dur, len); OwnEye.ahead(m, q, len, 1.6f); } case DRAW -> draw(m, t, dur, len); case SNARE -> snare(m, t, dur, len); case VOLLEY -> volley(m, t, dur, len); case WAVE -> wave(m, t, dur, p); case RECKON -> reckon(m, t, dur, len); case LANCE -> lance(m, t, dur, len); default -> { return false; }
         } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
@@ -285,7 +285,8 @@ final class CompassSpells extends MagicArt {
     // ------------------------------------------------------------------ the three spells of the wiki and the rose
     /** Useless North: a sphere of dark mana hangs over his shoulder, a long needle in it; the needle swings to the one he chose, the sphere opens, and it is loosed again and again. */
     private static void sphere(MagicMesh m, float t, float dur) {
-        float in = ease(clamp(t / 5)), out = clamp((t - dur + 8) / 8), swing = smooth(clamp((t - 1) / 5)), a = 2.4f * (1 - swing) + 0.10f * sin(t * 1.4f) * (1 - out), x = -0.35f, y = 1.55f, z = 1.15f, beat = (t - 6) / 3, kick = t > 6 && t < 20 ? (float) Math.exp(-((beat % 1) + 0) * 3) : 0, r = 0.62f * in * (1 + 0.10f * kick) * (1 - 0.75f * out);
+        float in = ease(clamp(t / 5)), out = clamp((t - dur + 8) / 8), swing = smooth(clamp((t - 1) / 5)), a = 2.4f * (1 - swing) + 0.10f * sin(t * 1.4f) * (1 - out); boolean me = own(m, 0, 0);      // for his own eyes it hangs ahead to the right, not over his shoulder
+        float x = me ? 3.0f : -0.35f, y = me ? 0.95f : 1.55f, z = me ? 2.5f : 1.15f, beat = (t - 6) / 3, kick = t > 6 && t < 20 ? (float) Math.exp(-((beat % 1) + 0) * 3) : 0, r = 0.62f * in * (1 + 0.10f * kick) * (1 - 0.75f * out);
         if (out < 1) { orb(m, x, y, z, cos(a), -0.12f, sin(a), r, smooth(clamp((t - 2) / 4)) * (1 - out), t, 3); float L = 1.55f * in * (1 - out), b = t > 6 ? 0.55f * (1 - kick) + 0.05f : 0.3f; dart(m, x + cos(a) * b, y - 0.05f, z + sin(a) * b, cos(a), -0.12f, sin(a), L, 0.13f, t * 0.12f); }
         gauge(m, x, y, z, cos(a) * 0.35f, 1, sin(a) * 0.35f, t * 0.05f, 0.98f * in, 0.15f, 0.07f, clamp(t / 5), t > dur - 14 ? t - dur + 14 : -1, 5); loop(m, x, y, z, cos(a), -0.12f, sin(a), 1.0f, 1.5f * in * (1 - out), 0.035f, t * 0.7f, 1); loop(m, x, y, z, cos(a), -0.12f, sin(a), 3.6f, 1.3f * in * (1 - out), 0.035f, t * 0.7f + 2, 1);
         if (kick > 0.4f) sparks(m, x + 0.7f, y - 0.1f, z, 1, 0, 0, (beat % 1) * 3, 6, 6, 0.10f, 0.7f, (int) beat);

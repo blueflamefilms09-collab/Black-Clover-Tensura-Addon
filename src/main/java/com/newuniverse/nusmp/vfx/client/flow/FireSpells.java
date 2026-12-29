@@ -60,7 +60,7 @@ final class FireSpells extends MagicArt {
         start(spell == 4 || spell == 5 ? 1 : spell == 8 ? 2 : 0, -1, spell == 3 || spell == 8 || spell == 12 || spell == 20 || spell == 29 ? -99 : 0.6f); gas = spell >= 4 && spell <= 7 || spell == 29;
         float lx = m.eye(0), ly = m.eye(1) - 0.6f, lz = m.eye(2); boolean own = (spell >= 4 && spell <= 7 || spell == 16 || spell == 17 || spell == 31) && lx * lx + ly * ly + lz * lz < 0.6f;
         mine = own; if (own) NEAR = spell == 7 ? 0.6f : spell == 17 ? 0.9f : spell == 5 ? 2.4f : 1.7f; else if (gas) NEAR = -9;
-        switch (spell) { case 3 -> barrage(m, t, dur, p / 1.4f); case 4 -> purgatory(m, t, dur, p / 1.1f); case 5 -> abyss(m, t, dur, p / 1.4f); case 6 -> hellfire(m, t, dur, p / 1.8f); case 7 -> burial(m, t, dur, p); case 8 -> bore(m, t, dur, p); case 12 -> pierced(m, t, dur, p); case 16 -> dive(m, t, dur, p); case 17 -> forge(m, t, dur, p); case 20 -> homer(m, t, dur, p); case 29 -> landing(m, t, dur, p / 1.8f * 1.5f); case 31 -> veil(m, t, dur, p); default -> { return false; } }
+        switch (spell) { case 3 -> barrage(m, t, dur, p / 1.4f); case 4 -> purgatory(m, t, dur, p / 1.1f); case 5 -> abyss(m, t, dur, p / 1.4f); case 6 -> hellfire(m, t, dur, p / 1.8f); case 7 -> burial(m, t, dur, p); case 8 -> bore(m, t, dur, p); case 12 -> pierced(m, t, dur, p); case 16 -> dive(m, t, dur, p); case 17 -> forge(m, t, dur, p); case 20 -> homer(m, t, dur, p); case 29 -> landing(m, t, dur, p / 1.8f * 1.5f); case 31 -> { veil(m, t, dur, p); OwnEye.calm(m, t, dur); } default -> { return false; } }
         return true;
     }
 

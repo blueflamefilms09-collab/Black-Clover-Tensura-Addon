@@ -589,7 +589,7 @@ princess_healing_flower_garden PLANT_FX2=zone
 hundred_flowers PLANT_FX2=zone
 seed_bloom PLANT_FX1=hide PLANT_FX3=burst:30 PLANT_FX2=hide +cast@40>*0.9:28
 healing_bloom !prop PLANT_FX1=cast:22 PLANT_FX2=zone
-flower_sprite !prop PLANT_FX3=burst PLANT_FX2=hide +zone:600
+flower_sprite !prop PLANT_FX3=frontburst PLANT_FX2=hide +zone:600
 ivy_barrier PLANT_FX2=front:240
 petal_storm PLANT_FX2=zone
 magic_flower_bullet PLANT_FX1=hide PLANT_FX3=burst:32 PLANT_FX2=hide +cast@38>*0.9:28
@@ -1118,7 +1118,7 @@ whirling_leaf_storm TREE_FX2=hide MAGIC_CIRCLE=hide +zone*6:100
 ultimate_tree TREE_FX2=hide TREE_FX3=hide +front~s:292
 @ creation book_creation
 created_blade +cast@24:22
-created_wall EARTH_SPIKES=cast:44
+created_wall EARTH_SPIKES=cast:160
 arsenal WEAPON_CONSTRUCTS=zone*3:160
 created_crystal_armor WIKI_MAGIC_FIELD=front:50
 wind_hawk WIKI_MAGIC_CAST=cast:20! MAGIC_CIRCLE_EXPLOSION=burst*3
@@ -1591,3 +1591,70 @@ gel_whip GEL_FX1=cast
 gel_mortar GEL_FX1=cast GEL_FX3=burst*1.2
 gel_flood GEL_FX2=zone MAGIC_CIRCLE=hide
 ultimate_gel GEL_FX2=hide GEL_FX3=hide +front~s:212
+@ ice_wedge book_ice_wedge
+ice_wedge_strike ICE_WEDGE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2.4 MAGIC_CIRCLE=hide
+wedge_volley ICE_WEDGE_FX1=cast! MAGIC_CIRCLE_EXPLOSION=burst*3 MAGIC_CIRCLE=hide
+wedge_driver ICE_WEDGE_FX1=cast:10 ICE_WEDGE_FX3=burst MAGIC_CIRCLE=hide
+wedge_fan ICE_WEDGE_FX1=cast:18 MAGIC_CIRCLE=hide
+splitting_wedge ICE_WEDGE_FX1=cast ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=burst MAGIC_CIRCLE=hide
+frost_brand ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=burst MAGIC_CIRCLE=hide
+wedge_aegis ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=burst MAGIC_CIRCLE=hide
+wedge_wall ICE_WEDGE_FX2=front:200 ICE_WEDGE_FX3=frontburst MAGIC_CIRCLE=hide
+wedge_step ICE_WEDGE_FX1=cast:16 MAGIC_CIRCLE=hide
+wedge_field ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone MAGIC_CIRCLE=hide
+world_end_martyr ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone ICE_WEDGE_FX1=cast MAGIC_CIRCLE=hide
+world_end_church ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone MAGIC_CIRCLE=hide
+wedge_anchor ICE_WEDGE_FX3=cast MAGIC_CIRCLE=hide
+wedge_spiral ICE_WEDGE_FX1=cast MAGIC_CIRCLE=hide
+wedge_cataclysm ICE_WEDGE_FX1=zone*3:16 ICE_WEDGE_FX3=zone MAGIC_CIRCLE=hide
+@ spike book_spike
+attribute_bolt SPIKE_FX1=cast SPIKE_FX3=burst*2
+attribute_cut SPIKE_FX1=cast
+attribute_field SPIKE_FX2=zone! MAGIC_CIRCLE=hide SPIKE_FX1=hide
+attribute_domain SPIKE_FX3=zone*3:36 SPIKE_FX1=hide
+attribute_guard SPIKE_FX3=zone SPIKE_FX1=hide
+spike_eruption SPIKE_FX1=front:36 SPIKE_FX3=burst*2 !prop
+spike_wall SPIKE_FX2=front!:170 SPIKE_FX3=hide SPIKE_FX1=hide !prop
+spike_urchin SPIKE_FX1=cast SPIKE_FX3=burst*.75:24
+spike_armor SPIKE_FX3=zone:400 SPIKE_FX1=hide
+spike_impaling_field SPIKE_FX2=zone!:100 SPIKE_FX3=burst*2 SPIKE_FX1=hide
+spike_jab SPIKE_FX1=cast
+spike_vault SPIKE_FX2=front!:22 SPIKE_FX1=hide
+spike_lance SPIKE_FX1=cast
+spike_snare SPIKE_FX2=zone! SPIKE_FX1=hide
+spike_garden SPIKE_FX2=zone! MAGIC_CIRCLE=hide SPIKE_FX1=hide
+@ curse_warding book_curse_warding
+curse_warding_strike CURSE_WARDING_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst*2
+hex_eater CURSE_WARDING_FX1=cast:18 CURSE_WARDING_FX3=burst*1.5
+curse_cleanse CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst*1.4
+rune_step CURSE_WARDING_FX1=cast:66 CURSE_WARDING_FX2=hide
+malevolent_femcantation CURSE_WARDING_FX1=cast:22 CURSE_WARDING_FX3=burst*1.2:32 CURSE_WARDING_FX2=zone
+curse_transfer CURSE_WARDING_FX1=cast:24 CURSE_WARDING_FX3=burst
+mirror_ward CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst CURSE_WARDING_FX1=cast:18
+unbound_slave CURSE_WARDING_FX1=cast:22 CURSE_WARDING_FX2=zone
+ward_circle CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst
+decaying_world CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst
+exploding_life CURSE_WARDING_FX1=cast:18 MANA_CHARGE=hide CURSE_WARDING_FX3=burst CURSE_WARDING_FX2=zone MAGIC_CIRCLE_EXPLOSION=hide
+undying_curse CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst
+spell_severing_curse CURSE_WARDING_FX1=cast CURSE_WARDING_FX3=burst*2
+quickening_curse CURSE_WARDING_FX3=burst
+detonation_hex CURSE_WARDING_FX3=burst
+rune_field MAGIC_CIRCLE=hide CURSE_WARDING_FX2=zone!*3:105
+ultimate_cursewarding CURSE_WARDING_FX2=hide CURSE_WARDING_FX3=hide +front~s:282
+@ mud book_mud
+attribute_bolt MUD_FX1=cast MUD_FX3=burst*2
+attribute_cut MUD_FX1=cast
+attribute_field MUD_FX1=cast MUD_FX2=zone
+attribute_domain MUD_FX2=zone MUD_FX3=burst*2:34
+attribute_guard MUD_FX3=burst*1.43:200
+mud_golem MUD_FX3=burst
+mud_spout MUD_FX3=burst*2.5 !prop
+mud_wall MUD_FX2=hide MUD_FX3=front*3:160 +front@2.5*3:24
+mud_shackle MUD_FX1=cast MUD_FX2=zone
+mud_barrage MUD_FX2=zone MUD_FX3=burst*2.5:18
+mud_splash MUD_FX3=burst*1.2:26
+mud_slide MUD_FX1=cast:30
+grasping_mud MUD_FX1=cast:24
+mud_armor MUD_FX2=burst:240!
+quagmire MUD_FX2=zone MAGIC_CIRCLE=hide
+ultimate_mud MUD_FX2=hide MUD_FX3=hide +front~s:242

@@ -21,6 +21,7 @@ final class StoneSpells extends MagicArt {
         DUSTD = 0xFF6C6E76, DUSTL = 0xFFC6C8CE, GRAN = 0xFFB49288;
 
     @Override String[] pages() { return PAGES; }
+    @Override boolean turns(int spell) { return spell == 4 || spell == 9; }
     @Override float blow(int spell, float dur) { return spell == 15 && dur > 190 ? 170 : -1; }
     static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 

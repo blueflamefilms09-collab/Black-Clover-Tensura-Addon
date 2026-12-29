@@ -19,7 +19,7 @@ final class PermeationSpells extends MagicArt {
         n = 0; switch (spell) { case BOLT -> bolt(m, t, dur, len); case CUT -> cut(m, t, dur, len); case STRIKE -> strike(m, t, dur, len); case TOUCH -> touch(m, t, dur, len); case UNSEEN -> soldier(m, t, dur, len); case TRAP -> trap(m, t, dur, len); case BEAM -> beam(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
-        n = 0; switch (spell) { case FIELD -> field(m, t, dur, r); case DOMAIN -> domain(m, t, dur, r); case GUARD -> guard(m, t, dur); case STEP -> step(m, t, dur); case GHOST -> ghosts(m, t, dur, r); case VANISH -> vanish(m, t, dur); case ULTIMATE -> all(m, t, dur, r); default -> { return false; } } return true;
+        n = 0; switch (spell) { case FIELD -> field(m, t, dur, r); case DOMAIN -> domain(m, t, dur, r); case GUARD -> { guard(m, t, dur); OwnEye.calm(m, t, dur); } case STEP -> { step(m, t, dur); OwnEye.calm(m, t, dur); } case GHOST -> ghosts(m, t, dur, r); case VANISH -> vanish(m, t, dur); case ULTIMATE -> all(m, t, dur, r); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         n = 0; switch (spell) { case BOLT -> knockedOut(m, t, dur, p, false); case STRIKE -> knockedOut(m, t, dur, p, true); case STEP -> through(m, t, dur, p); case THROUGH -> wall(m, t, dur, p); case SLIP -> slip(m, t, dur, p); case UNSEEN -> slashes(m, t, dur, p); default -> { return false; } } return true;

@@ -19,7 +19,7 @@ final class KeySpells extends MagicArt {
         clear(); G = 0.03f; switch (spell) { case PRISON -> prison(m, t, dur, r); case DOORS -> door(m, t, dur, r); case MASTER -> mastery(m, t, dur, r); case BOLTED -> bolted(m, t, dur, r); case UNLOCK -> unlocked(m, t, dur, r); case DOMAIN -> domain(m, t, dur, r); case ARMORY -> crown(m, t, dur, r); case ULTIMATE -> lastLock(m, t, dur, r); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
-        clear(); G = -0.95f; switch (spell) { case STRIKE -> pierced(m, t, dur, p); case SKULLS -> bitten(m, t, dur, p); case BAPTISM -> petrified(m, t, dur, p); case PRISON -> thrown(m, t, dur, p); case MASTER -> raise(m, t, dur, p); case UNLOCK -> freed(m, t, dur, p); case DOMAIN -> shut(m, t, dur, p); case ARMORY -> nailed(m, t, dur, p); case ABIGAIL -> { if (dur > 34) magicDoor(m, t, dur, p); else element(m, t, dur, p); } case DOOM -> { if (dur > 55) doomGate(m, t, dur, p); else doomHit(m, t, dur, p); } case GATE -> gateRise(m, t, dur, p); case GUARD -> guard(m, t, dur); case PICK -> sprung(m, t, dur, p); default -> { return false; } } return true;
+        clear(); G = -0.95f; switch (spell) { case STRIKE -> pierced(m, t, dur, p); case SKULLS -> bitten(m, t, dur, p); case BAPTISM -> petrified(m, t, dur, p); case PRISON -> thrown(m, t, dur, p); case MASTER -> raise(m, t, dur, p); case UNLOCK -> freed(m, t, dur, p); case DOMAIN -> shut(m, t, dur, p); case ARMORY -> nailed(m, t, dur, p); case ABIGAIL -> { if (dur > 34) magicDoor(m, t, dur, p); else element(m, t, dur, p); } case DOOM -> { if (dur > 55) doomGate(m, t, dur, p); else doomHit(m, t, dur, p); } case GATE -> gateRise(m, t, dur, p); case GUARD -> { guard(m, t, dur); OwnEye.calm(m, t, dur); } case PICK -> sprung(m, t, dur, p); default -> { return false; } } return true;
     }
     @Override float blow(int spell, float dur) { return switch (spell) { case DOOM -> 0.5f; case ULTIMATE -> dur > 180 ? 130 : -1; default -> -1; }; }
 
@@ -305,7 +305,7 @@ final class KeySpells extends MagicArt {
     }
     private static void door(MagicMesh m, float t, float dur, float r) {
         float up = ease(clamp(t / 4)), open = ease(clamp((t - 3) / 5)) * (1 - smooth(clamp((t - dur + 10) / 6))), sink = smooth(clamp((t - dur + 5) / 5)), s = 0.078f, y = G - 2.7f * (1 - up) - 2.7f * sink; boolean own = own(m, 0.2f, 0);
-        float x = own ? 1.5f : 0.35f; DOOR.bend(1, 0, open * 105, 0); DOOR.bend(2, 0, -open * 105, 0); place(m, DOOR, x, Math.max(G - 2.6f, y), 0, 0, 0, -1, 0, 1, 0, s, WHITE);
+        float x = own ? 2.4f : 0.35f; DOOR.bend(1, 0, open * 105, 0); DOOR.bend(2, 0, -open * 105, 0); place(m, DOOR, x, Math.max(G - 2.6f, y), 0, 0, 0, -1, 0, 1, 0, s, WHITE);
         if (open > 0.05f && !own) { keyhole(m, x + 0.06f, G + 1.0f, 0, -1, 0, 0.9f * open, 1, t * 0.4f, 0, -1); pool(m, x + 0.12f, G + 1.1f, 0, -1, 0, 0, 0.72f * open, t * 0.3f, 0, WHITE); }
         twist(m, x, G + 0.05f, 0, 0, 1, 0, 1.15f, t * 0.3f, 4.5f * up * (1 - sink), 0.05f, 1); ringDust(m, x, 0, 1.0f, t, 10, 8, 3); if (t < dur - 6) grains(m, x - 0.1f, G + 0.2f, -0.6f, x - 0.1f, G + 2.0f, 0.6f, t, 10, 0.09f, 9); scar(m, x, 0, 0.9f, t, 1 - sink, 5, 4);
     }
@@ -342,7 +342,8 @@ final class KeySpells extends MagicArt {
     }
     private static void loopLink(MagicMesh m, float x, float y, float z, float a, float r) { if (r < 0.02f) return; n = 0; for (int i = 0; i <= 10; i++) { float w = TAU * (i % 10) / 10; to(x + cos(w) * r * cos(a), y + sin(w) * r * 0.7f, z + cos(w) * r * sin(a), r * 0.28f); } rope(m, 2, 0, 0, 1, 0xFFB8B0A8, true); }
     private static void freed(MagicMesh m, float t, float dur, float p) {
-        float out = clamp((t - dur + 8) / 8); for (int i = 0; i < 2; i++) twist(m, 0, -0.85f + 0.07f * t + 0.5f * i, 0, 0, 1, 0, 0.55f, (i == 0 ? 1 : -1) * t * 0.4f + i * 3, 5f * (1 - out), 0.06f, i); keyhole(m, 0, 1.2f, 0, m.eye(0), m.eye(2), 0.30f * (1 - out), ease(clamp(t / 5)), -t * 0.3f, 0, -1); sparks(m, 0, 0.1f, 0, 0, 0.5f, 0, t, 12, 10, 0.12f, 0.7f, 2);
+        float out = clamp((t - dur + 8) / 8); boolean me = own(m, 0, 0); if (me) for (int i = 0; i < 6; i++) { float a = TAU * i / 6 + 0.5f; keyhole(m, cos(a) * 2.6f, -0.35f + 0.03f * t, sin(a) * 2.6f, -cos(a), -sin(a), 0.22f * (1 - out), ease(clamp((t - i % 3) / 5)), -t * 0.3f, 0, -1); }
+        for (int i = 0; i < 2; i++) twist(m, 0, -0.85f + (me ? 0.04f : 0.07f) * t + (me ? 0.3f : 0.5f) * i, 0, 0, 1, 0, me ? 2.2f : 0.55f, (i == 0 ? 1 : -1) * t * 0.4f + i * 3, 5f * (1 - out), 0.06f, i); keyhole(m, 0, 1.2f, 0, m.eye(0), m.eye(2), 0.30f * (1 - out), ease(clamp(t / 5)), -t * 0.3f, 0, -1); sparks(m, 0, 0.1f, 0, 0, 0.5f, 0, t, 12, 10, 0.12f, 0.7f, 2);
     }
     /** Locked Domain: a room with no door: walls of black stone, each with a great keyhole facing inward, rise round the spot; keys hang over the middle and point down. */
     private static void domain(MagicMesh m, float t, float dur, float r) {
@@ -371,11 +372,12 @@ final class KeySpells extends MagicArt {
     }
     /** Janus Abigail: doors of the other space open in a ring overhead, one by one ... */
     private static void magicDoor(MagicMesh m, float t, float dur, float p) {
-        float open = ease(clamp((t - 4) / 7)), out = clamp((t - dur + 9) / 9), grow = ease(clamp(t / 6)), s = (p > 1.5f ? 0.085f : 0.052f) * grow * (1 - smooth(out)); if (s < 0.004f) return;
-        DOOR.bend(1, 0, open * 112, 0); DOOR.bend(2, 0, -open * 112, 0); place(m, DOOR, 0, -s * 17, 0, 0, 0, -1, 0, 1, 0, s, WHITE);
-        if (open > 0.05f) { int w = p > 1.5f ? 1 : (int) (Math.abs(m.eye(0) * 7 + m.eye(2) * 3)) % 3; pool(m, 0.08f, -s * 2, 0, 1, 0, 0, s * 9.5f * open, t * 0.35f, 1, WHITE); pool(m, -0.08f, -s * 2, 0, -1, 0, 0, s * 9.5f * open, -t * 0.35f, 1, WHITE); }
-        if (p > 1.5f) { twist(m, 0, 0, 0, 1, 0, 0, s * 22, t * 0.1f, 6.2f * grow * (1 - out), 0.06f, 2); twist(m, 0, 0, 0, 1, 0, 0, s * 27, -t * 0.14f, 4.0f * grow * (1 - out), 0.04f, 0); }
-        sparks(m, 0.1f, -s * 2, 0, 1, 0, 0, t - 5, 12, 8, 0.12f, 0.8f, 3);
+        boolean me = p > 1.5f && own(m, 0, 0); float X = me ? mix(3.6f, 0.4f, smooth((t - 12) / 14)) : 0; if (me && t > 27) return;      // whoever opens it sees it open ahead and goes through
+        float open = ease(clamp(me ? t / 5 : (t - 4) / 7)), out = clamp((t - dur + 9) / 9), grow = ease(clamp(t / (me ? 3 : 6))), s = (p > 1.5f ? 0.085f : 0.052f) * grow * (1 - smooth(out)); if (s < 0.004f) return;
+        DOOR.bend(1, 0, open * 112, 0); DOOR.bend(2, 0, -open * 112, 0); place(m, DOOR, X, -s * 17, 0, 0, 0, -1, 0, 1, 0, s, WHITE);
+        if (open > 0.05f && !me) { int w = p > 1.5f ? 1 : (int) (Math.abs(m.eye(0) * 7 + m.eye(2) * 3)) % 3; pool(m, 0.08f, -s * 2, 0, 1, 0, 0, s * 9.5f * open, t * 0.35f, 1, WHITE); pool(m, -0.08f, -s * 2, 0, -1, 0, 0, s * 9.5f * open, -t * 0.35f, 1, WHITE); }
+        if (p > 1.5f) { twist(m, X, 0, 0, 1, 0, 0, s * 22, t * 0.1f, 6.2f * grow * (1 - out), 0.06f, 2); twist(m, X, 0, 0, 1, 0, 0, s * 27, -t * 0.14f, 4.0f * grow * (1 - out), 0.04f, 0); }
+        sparks(m, X + 0.1f, -s * 2, 0, 1, 0, 0, t - 5, 12, 8, 0.12f, 0.8f, 3);
     }
     /** ... and each pours out another's magic: fire, ice, lightning and wind, braided. */
     private static void venting(MagicMesh m, float t, float dur, float len) {
