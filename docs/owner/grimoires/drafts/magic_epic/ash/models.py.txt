@@ -1,51 +1,66 @@
 import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
 import spell_lib as L
 def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
-R['caked'] = ramp('464442 6A6865 868480 9E9B97 B3B0AC C6C3BF DAD7D3')      # grey ash, caked, soot in the cracks
-R['fang'] = ramp('8E8983 B9B4AC D9D5CD ECE9E2 F7F5F0 FFFFFC')              # teeth: the palest there is
-R['gum'] = ramp('35302D 4C4642 645D57 7E766F'); R['glow'] = ramp('6E1804 B8340A F0661C FF9A3C FFC978')
-_paint = L.paint
+L.K = 3                                  # finer pixels: ash is powder
+R['caked'] = ramp('5E5A56 76726D 8B8782 9D9994 ADA9A4 BCB9B4 CAC7C3')      # burnt to powder: soft greys close to each other
+R['fang'] = ramp('B0A89C D2CBBF E6E1D7 F3F0E8 FBF9F4 FFFFFF')              # teeth: the palest there is
+R['gum'] = ramp('120D0C 1E1614 2C211E 3C2F2A'); R['glow'] = ramp('1C0A07 3A1009 701C08 C84410 FF9438')
+_paint = L.paint; HOLE = (255, 0, 255)
 def ashen(f, light):
     if f['mat'] not in ('caked', 'fang', 'gum', 'glow'): return _paint(f, light)
-    h, w = light.shape; g = seed('ash', f['id']); y, x = np.mgrid[0:h, 0:w].astype(float)
-    def soft(k): a = g.random((int(h / k) + 3, int(w / k) + 3)); i, j = (y / k).astype(int), (x / k).astype(int); p, q = y / k - i, x / k - j; return (a[i, j] * (1 - p) + a[i + 1, j] * p) * (1 - q) + (a[i, j + 1] * (1 - p) + a[i + 1, j + 1] * p) * q
-    n = .55 * soft(3.3) + .30 * soft(1.7) + .15 * g.random((h, w)); c = np.abs(soft(4.1) - .5) < .022; ramp = R[f['mat']]
-    k = .12 + .80 * n + (light - .5) * .95 - .14 * (h - 1 - y < 1.2)
-    if f['mat'] == 'fang': k = k * .75 + .30 - .035 * y * (y > h * .55)
-    out = ramp[(np.clip(k, 0, .999) * len(ramp)).astype(int)].copy()
-    if f['mat'] == 'caked': out[c] = R['caked'][0]; hot = c & (soft(5) > .74); out[hot] = R['glow'][1 + (g.random() > .5)]
-    return out
+    h, w = light.shape; g = seed('ash', f['id']); y, x = np.mgrid[0:h, 0:w].astype(float); up = h - 1 - y
+    def soft(k, g=g): a = g.random((int(h / k) + 3, int(w / k) + 3)); i, j = (y / k).astype(int), (x / k).astype(int); p, q = y / k - i, x / k - j; return (a[i, j] * (1 - p) + a[i + 1, j] * p) * (1 - q) + (a[i, j + 1] * (1 - p) + a[i + 1, j + 1] * p) * q
+    ramp = R[f['mat']]; m = f['mat']
+    if m == 'caked':
+        k = .30 + .34 * soft(9) + .12 * soft(3) + .10 * g.random((h, w)) + (light - .55) * .95; out = ramp[(np.clip(k, 0, .999) * len(ramp)).astype(int)].copy()
+        r = np.abs(soft(12) + .22 * (soft(2.6) - .5) - .5); crack = (r < .013) & (soft(9) > .36); out[(r < .05) & ~crack & (light > .3)] *= .90; out[crack] = (92, 85, 80); hot = crack & (soft(13) > .56); out[hot] = R['glow'][3 + (g.random() > .6)]
+        rim = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, up)); out[(rim < 1 + 2.2 * soft(4)) & (soft(3) > .60)] = HOLE      # the edges have crumbled off
+        return out
+    if m == 'fang': k = .62 + .20 * (soft(5) - .5) + .10 * (g.random((h, w)) - .5) + (light - .62) * .6 - .30 * (np.abs(soft(8) - .5) < .02) - .12 * ((x < 1) | (x >= w - 1))
+    elif m == 'gum': k = .35 + .5 * (soft(4) - .5) + (light - .5) * .8 + .1 * g.random((h, w))
+    else: k = .38 + 1.1 * (soft(4) - .5) + .3 * (.5 - np.abs(x / max(1, w - 1) - .5))
+    return ramp[(np.clip(k, 0, .999) * len(ramp)).astype(int)].copy()
 L.paint = ashen
 
-# ---------------- the grin: two bows of caked ash, hinge along z, lying open with the teeth up; radius 16. 1 = the jaw at +x, 2 = at -x
-g = np.random.default_rng(11)
-model('ash_jaws'); r = bone('root', -1, 0, 0, 0)
-for s in (1, -1):
-    j = bone('jaw' + ('a' if s > 0 else 'b'), r, 0, 0, 0)
-    for i in range(8):
-        b = math.radians(12 + 156 * (i + .5) / 8); wide, high, out = 5 + 2.4 * g.random(), 3.6 + 2 * g.random(), 15.6 + 1.6 * g.random(); X, Z = s * out * math.sin(b), out * math.cos(b); turn = math.degrees(math.atan2(math.cos(b), s * math.sin(b)))
-        box(j, X, -1.5 - g.random(), Z, wide, high, 7.4, 'caked', rot=(0, -turn, 0), art='chip')
-        if i % 2 == s % 2: box(j, X * 1.17, -2.2, Z * 1.17, 3 + 2 * g.random(), 2.6, 4 + 2 * g.random(), 'gum', rot=(0, -turn + 14, 0), art='chip')
-    for i in range(6):
-        if i == (4 if s > 0 else 1): continue      # one is missing
-        f = (i + (.72 if s > 0 else .28) + .16 * (g.random() - .5)) / 6; b = math.radians(16 + 148 * f); X, Z = s * 15 * math.sin(b), 15 * math.cos(b); turn = -math.degrees(math.atan2(math.cos(b), s * math.sin(b))); l = (5.4 + 6.0 * math.sin(math.pi * f)) * (.8 + .4 * g.random()); q = 14 * (g.random() - .5)
-        box(j, X, 1.6, Z, 5.0, 1.8, 5.2, 'gum', rot=(0, turn, q)); box(j, X, 2.4, Z, 4.0, l * .45, 4.4, 'fang', rot=(0, turn, q)); box(j, X * .985, 2.4 + l * .42, Z * .985, 2.8, l * .36, 3.0, 'fang', rot=(0, turn, q)); box(j, X * .96, 2.4 + l * .75, Z * .96, 1.5, l * .28, 1.6, 'fang', rot=(0, turn, q))
-    for i in range(4): b = math.radians(30 + 40 * i); box(j, s * 13.4 * math.sin(b), 1.3, 13.4 * math.cos(b), 1.6, 1, 5.4, 'glow', rot=(0, -math.degrees(math.atan2(math.cos(b), s * math.sin(b))), 0))
+# ---------------- the grin. Shut as it stands here; hinge = z axis through 0,0,0 at the corners of the mouth, which opens towards +x. Joint 1 = lower jaw (sits in the ground), 2 = upper jaw. The bite line hangs in the middle and is pulled up at the corners
+g = np.random.default_rng(23)
+def bow(b, rad=16): return rad * math.sin(b), rad * 1.12 * math.cos(b), -math.degrees(math.atan2(math.cos(b), math.sin(b)))
+def bite(b): return 6 * abs(math.cos(b)) ** 2.4
+model('ash_jaws'); r = bone('root', -1, 0, 0, 0); lo = bone('low', r, 0, 0, 0); hi = bone('high', r, 0, 0, 0)
+N = 8
+for j, s in ((lo, -1), (hi, 1)):
+    for i in range(N):                    # lip of caked ash, uneven, and dark gums inside it that hang out towards the teeth
+        b = math.radians(6 + 168 * (i + .5) / N); X, Z, turn = bow(b, 16.4 + 1.2 * g.random()); y = bite(b); thick = (7.5 + 2 * g.random()) if s < 0 else (.9 + 5.4 * math.sin(b) ** 1.5 + 1.2 * g.random()); w = 6.6 + 1.2 * g.random(); d = 5.6 + 1.6 * g.random(); q = 6 * (g.random() - .5) + 20 * math.cos(b) * (1 if s > 0 else 1)
+        box(j, X, y * (.7 if s > 0 else 1) + (6.2 if s > 0 else -5.4 - thick), Z, d, thick, w, 'caked', rot=(q, turn, 0)); X, Z, turn = bow(b, 15.2); box(j, X, y + (4.4 if s > 0 else -5.8), Z, 4.6, 2.4, 6.8, 'gum', rot=(q, turn, 0))
+    n = 8 if s > 0 else 7
+    for i in range(n):                    # long, crooked, no two alike; the upper ones stand in the gaps of the lower ones
+        if s < 0 and i == 5: b0 = .35     # one is broken off
+        else: b0 = 1
+        f = (i + (.5 if s > 0 else 1.0)) / 8; b = math.radians(12 + 156 * f); X, Z, turn = bow(b, 16.2); y = bite(b); l = (7.6 + 4.2 * math.sin(math.pi * f)) * (.76 + .40 * g.random()) * b0; q = 24 * (g.random() - .5) + 12 * math.cos(b); c = math.radians(q); root = y + 4.6 * s; at = (X, root, Z)
+        for k, (wd, dp, u0, u1) in enumerate(((3.5, 3.2, -.08, .36), (2.4, 2.4, .32, .68), (1.2, 1.3, .62, 1.0)) if b0 == 1 else ((3.9, 3.4, -.1, 1),)):
+            lo_, up_ = (root - s * u1 * l, root - s * u0 * l) if s > 0 else (root - s * u0 * l, root - s * u1 * l); box(j, X - .5 * k, min(lo_, up_), Z, dp, abs(up_ - lo_), wd, 'fang', rot=(q, turn, 0), at=at)
+for z in (-1, 1): box(hi, -.6, 7, z * 17, 4.6, 2.8, 4.4, 'caked', rot=(z * 24, 0, 0)); box(lo, 0, -1.6, z * 17.4, 5.4, 6.4, 4.6, 'caked', rot=(z * 24, 0, 0))      # corners, pulled up
+
+# ---------------- what closes it behind and above when it has come out of the ground: a lump of caked ash, falling to pieces. Same joints
+model('ash_brow'); r = bone('root', -1, 0, 0, 0); lo = bone('low', r, 0, 0, 0); hi = bone('high', r, 0, 0, 0)
+for i in range(6): b = math.radians(24 + 26.4 * i); X, Z, turn = bow(b, 10.5); box(lo, X, bite(b) - 5, Z, 1.4, 7 + 2 * g.random(), 5.4, 'glow', rot=(0, turn, 0))      # the throat
+for i in range(8): b = math.radians(-6 - 168 * (i + .5) / 8); X, Z, turn = bow(b, 14.6 + 1.6 * g.random()); high = 11 + 6 * g.random(); box(hi, X, -8, Z, 5 + 1.5 * g.random(), high, 7 + 1.6 * g.random(), 'caked', rot=(0, turn, 0))
+for x, z, y, w, h_, d in ((9.0, -6, 10.4, 9, 4.6, 12), (9.4, 6.5, 11.2, 8.4, 4.4, 11), (1.5, -9, 9.4, 10, 5.4, 12), (2, 1, 13.4, 11, 4.6, 12), (2, 11, 9.8, 9, 5, 9), (-7.5, -5, 8.6, 9, 5, 12), (-7, 6.5, 9.4, 9.6, 4.6, 11.4), (9, 0, 14.6, 8, 3.4, 13), (3, -3, 17.4, 7, 2.6, 8)): box(hi, x, y, z, w, h_, d, 'caked', rot=(6 * (g.random() - .5), 24 * (g.random() - .5), 10 * (g.random() - .5)))
 
 # ---------------- ash caked round a body of 8 x 32 x 4 pixels, in three storeys that arrive one after another
 model('ash_crust')
 for n, y0, bs in (('low', 0, ((-3.4, 0, 1.6, 7, 9, 7), (3.8, 0, -1.4, 7, 7.4, 7.4), (0, 0, 4, 6, 5, 5), (.6, 0, -4.4, 7, 5.6, 4.6))), ('mid', 8, ((3.2, 7, 2.2, 6, 8.4, 5.6), (-3.8, 6, -1.8, 6, 9.4, 6), (.4, 8, -3.6, 5.6, 6, 3.4))), ('high', 15, ((-4.4, 14, 1.6, 5.4, 6.4, 6), (4.8, 14.4, -.6, 4.6, 7.6, 5.6), (1.4, 13, 3.2, 5.6, 5, 2.6)))):
     k = bone(n, -1, 0, y0, 0)
-    for i, (x, y, z, w, h, d) in enumerate(bs): box(k, x, y, z, w, h, d, 'caked', rot=(5 * (i % 3 - 1), 16 * (i - 1), 6 * (i % 2) - 3), art='chip')
+    for i, (x, y, z, w, h, d) in enumerate(bs): box(k, x, y, z, w, h, d, 'caked', rot=(5 * (i % 3 - 1), 16 * (i - 1), 6 * (i % 2) - 3))
 
 # ---------------- clods that fly, each on its own joint, middle at 0
 model('ash_clod')
 for n, bs in (('a', ((0, 0, 0, 6, 4, 5), (1.8, 1.4, .8, 3.4, 3, 3.6))), ('b', ((0, 0, 0, 3.4, 6, 4),)), ('c', ((0, 0, 0, 5, 1.8, 4.4),)), ('d', ((0, -1.6, 0, 3, 3.4, 2.6), (.2, 1.4, 0, 1.8, 3, 1.6)))):
     k = bone(n, -1, 0, 0, 0)
-    for x, y, z, w, q, d in bs: box(k, x, y - q / 2, z, w, q, d, 'fang' if n == 'd' else 'caked', art=None if n == 'd' else 'chip')
+    for x, y, z, w, q, d in bs: box(k, x, y - q / 2, z, w, q, d, 'fang' if n == 'd' else 'caked')
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
 # it falls apart in patches, not all at once: the alpha says which pixels go first
 from PIL import Image
 p = sys.argv[1] + '/magic_kit_draft.png'; im = np.array(Image.open(p)); g = np.random.default_rng(5); n = sum(np.kron(g.random((512 // k, 512 // k)), np.ones((k, k))) * w for k, w in ((8, .45), (4, .35), (2, .2)))
-im[..., 3] = np.where(im[..., 3] > 0, 150 + 105 * np.clip((n - .2) / .6, 0, 1), 0); Image.fromarray(im).save(p)
+im[..., 3] = np.where(im[..., 3] > 0, 150 + 105 * np.clip((n - .2) / .6, 0, 1), 0); im[(im[..., 0] == 255) & (im[..., 1] == 0) & (im[..., 2] == 255)] = 0; Image.fromarray(im).save(p)

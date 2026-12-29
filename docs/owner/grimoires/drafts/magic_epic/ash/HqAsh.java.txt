@@ -6,15 +6,15 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Ash Magic. Dry grey-white ash that lies, creeps and gets up again, embers under it. Zora's traps are scrawled seals nobody sees, and what comes out of them is a grin: two jaws of caked ash that snap shut. */
 final class HqAsh extends MagicArt {
-    private static final String[] PAGES = {"ash_snare_trap", "ash_snare_sprung", "counter_trap_magic", "counter_trap_answer", "revelation_of_the_cowardly", "revelation_sprung"};
+    private static final String[] PAGES = {"ash_snare_trap", "ash_snare_sprung", "counter_trap_magic", "counter_trap_answer", "revelation_of_the_cowardly", "revelation_sprung", "pitfall_trap", "pitfall_sprung", "mine_trap", "mine_sprung", "ash_absorbing_formation"};
     private static final int BONE = 0xFFF4EFE6, PALE = 0xFFC9C2B8, GREY = 0xFF8D867D, DARK = 0xFF4B4641, SOOT = 0xFF1F1C1B, HOT = 0xFFFFC070, EMBER = 0xFFFF6A1C, COAL = 0xFFB02A08;
-    private static final float TAU = 6.2832f, SHUT = 1.12f;      // SHUT: the teeth mesh, none comes out on the far side
+    private static final float TAU = 6.2832f;
     /** The sheet of this magic: crust, drift, stroke (upright strips), and on the right puff, chips, tooth, grains. */
     private static final int ASH = NAMES.length - 2, PUFF = 0, GRAINS = 3, CHIPS = 10;
     private static float G, wx, wy, wz;
     static float hx = 0.8f, hy = -0.15f, hz = 0.3f;
     private static final float[] face = new float[10], q4 = new float[20];
-    private static final PaintFigure JAWS = new PaintFigure("ash_jaws", NAMES.length - 1), CRUST = new PaintFigure("ash_crust", NAMES.length - 1), CLOD = new PaintFigure("ash_clod", NAMES.length - 1);
+    private static final PaintFigure JAWS = new PaintFigure("ash_jaws", NAMES.length - 1), BROW = new PaintFigure("ash_brow", NAMES.length - 1), CRUST = new PaintFigure("ash_crust", NAMES.length - 1), CLOD = new PaintFigure("ash_clod", NAMES.length - 1);
     private static final int[] c4 = new int[4], CHIP = {70, 66, 44, 178, 52, 28, 128, 138, 34, 208, 132, 36, 52, 176, 30, 150, 210, 40};      // where the six chips lie in their picture
     @Override String[] pages() { return PAGES; }
 
@@ -23,7 +23,7 @@ final class HqAsh extends MagicArt {
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0;
-        switch (spell) { case 0 -> snare(m, t, dur, r / 2.6f); case 1 -> sprung(m, t, dur, r / 2.6f, true); case 2 -> counter(m, t, dur, r / 4.5f); case 4 -> reveal(m, t, dur, r); case 5 -> sprung(m, t, dur, r, false); default -> { return false; } }
+        switch (spell) { case 0 -> snare(m, t, dur, r / 2.6f); case 6 -> { snare(m, t, dur, r / 2.3f); trickle(m, t, dur, r / 2); } case 7 -> pit(m, t, dur, r / 2.5f); case 8 -> { snare(m, t, dur, r / 2.6f); mound(m, t, dur, r / 1.8f); } case 9 -> mine(m, t, dur, r / 3.5f); case 10 -> formation(m, t, dur, r / 4); case 1 -> sprung(m, t, dur, r / 2.6f, true); case 2 -> counter(m, t, dur, r / 4.5f); case 4 -> reveal(m, t, dur, r); case 5 -> sprung(m, t, dur, r, false); default -> { return false; } }
         return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { return false; }
@@ -66,11 +66,12 @@ final class HqAsh extends MagicArt {
     /** What hangs in the air near the one who looks on: chips and grains of ash at both sides of the view and low at its corners, nothing in the middle. {@code x, y, z} is where the magic is. */
     private static void air(MagicMesh m, float t, float x, float y, float z, float on, int salt) {
         if (on < 0.03f) return; m.facing(x, y, z, face); float fx = -face[0], fy = -face[1], fz = -face[2], sx = face[3], sz = face[5], ex = m.eye(0), ey = m.eye(1), ez = m.eye(2); if (face[9] < 0.8f) { fx = 1; fy = 0; fz = 0; sx = 0; sz = 1; }
-        for (int i = 0; i < 12; i++) {
-            float q = frac(t * (0.012f + 0.012f * rnd(i, salt)) + rnd(i, salt + 1)), d = i % 2 * 2 - 1, b = 2.0f + 0.8f * rnd(i, salt + 2), r = d * b * (0.62f + 0.24f * rnd(i, salt + 3)) + 0.12f * sin(t * 0.12f + i), u = 0.40f * b * (1 - 2 * q), a = on * smooth(q * 6) * smooth((1 - q) * 6);
-            card(m, i % 5 == 0 ? GRAINS : CHIPS + i, ex + fx * b + sx * r, ey + fy * b + u, ez + fz * b + sz * r, i % 5 == 0 ? 0.20f : 0.07f + 0.09f * rnd(i, salt + 6), i + t * 0.05f, alpha(ash(0.15f + 0.6f * rnd(i, salt + 5)), 0.9f * a));
+        for (int i = 0; i < 5; i++) {                                            // single flakes, sinking
+            float q = frac(t * (0.012f + 0.012f * rnd(i, salt)) + rnd(i, salt + 1)), d = i % 2 * 2 - 1, b = 2.0f + 0.8f * rnd(i, salt + 2), r = d * b * (0.70f + 0.18f * rnd(i, salt + 3)) + 0.12f * sin(t * 0.12f + i), u = 0.40f * b * (1 - 2 * q), a = on * smooth(q * 6) * smooth((1 - q) * 6);
+            card(m, CHIPS + i, ex + fx * b + sx * r, ey + fy * b + u, ez + fz * b + sz * r, 0.08f + 0.08f * rnd(i, salt + 6), i + t * 0.05f, alpha(ash(0.15f + 0.4f * rnd(i, salt + 5)), 0.9f * a));
         }
-        for (int i = 0; i < 6; i++) { float d = i % 2 * 2 - 1, b = 1.7f, r = d * (1.15f + 0.22f * (i / 2)), u = -0.58f - 0.06f * (i / 2) + 0.06f * sin(t * 0.07f + i); card(m, PUFF, ex + fx * b + sx * r, ey + fy * b + u, ez + fz * b + sz * r, 0.17f, i * 2 + t * 0.012f * d, alpha(ash(0.30f + 0.07f * i), 0.62f * on)); }
+        float near = 1 - smooth((Math.abs(ey - G - 1.55f) - 0.2f) / 0.15f);      // the low drift only for somebody who stands there, not for a camera above or below
+        for (int i = 0; i < 6; i++) { float d = i % 2 * 2 - 1, b = 1.7f, r = d * (1.15f + 0.22f * (i / 2)), u = -0.58f - 0.06f * (i / 2) + 0.06f * sin(t * 0.07f + i); card(m, PUFF, ex + fx * b + sx * r, ey + fy * b + u, ez + fz * b + sz * r, 0.17f, i * 2 + t * 0.012f * d, alpha(ash(0.30f + 0.07f * i), 0.62f * on * near)); }
     }
 
     /** Ash that lies: a low, uneven heap with an open edge. */
@@ -108,12 +109,13 @@ final class HqAsh extends MagicArt {
         }
     }
 
-    /** The grin: two bows of caked ash with uneven teeth. {@code th} how far it has shut (0 lies open, 1.5 shut). On the ground it is turned by {@code yaw}; {@code upright} it stands and gapes along +x. */
-    private static void jaws(MagicMesh m, float x, float y, float z, float r, float th, float yaw, boolean upright, float burn, float on) {
+    /** The grin. {@code open} 0 = shut, teeth in teeth, 1 = as wide as it goes; {@code y} is the height of its corners. It opens towards +x, turned by {@code yaw}. {@code lump}: with the back of the head, for a mouth that comes out of the ground round somebody. */
+    private static void jaws(MagicMesh m, float x, float y, float z, float r, float open, float yaw, boolean lump, float burn, float on) {
         if (on < 0.03f || r < 0.05f) return;
-        PaintFigure.rest(); if (upright) PaintFigure.bend(0, 0, 0, -1.5708f); PaintFigure.bend(1, 0, 0, th); PaintFigure.bend(2, 0, 0, -th);
-        JAWS.draw(m, x, y, z, r / 16, yaw, 0, G - y, 99, 0.12f, alpha(blend(0xFFFFFFFF, 0xFFFFD8C0, 0.3f * burn), on > 0.97f ? 1 : 0.9f * on * on));
-        m.light(x + (upright ? 0.15f * r : 0), y + (upright ? 0 : 0.35f * r), z, 0.75f * r, EMBER, 0.40f * burn * on);
+        PaintFigure.rest(); PaintFigure.bend(1, 0, 0, -0.75f * open); PaintFigure.bend(2, 0, 0, (lump ? 1.9f : 1.40f) * open);
+        int tone = alpha(blend(0xFFFFFFFF, 0xFFFFE4D4, 0.3f * burn), on > 0.97f ? 1 : 0.9f * on * on);
+        if (lump) BROW.draw(m, x, y, z, r / 16, yaw, 0, G - y, 99, 0.12f, tone); JAWS.draw(m, x, y, z, r / 16, yaw, 0, G - y, 99, 0.12f, tone);
+        for (int i = 0; i < 3; i++) if (lump || open < 0.5f) m.light(x + 0.45f * r * cos(yaw), y + 0.1f * r, z - 0.45f * r * sin(yaw) + (i - 1) * 0.55f * r, 0.6f * r, EMBER, 0.55f * burn * on * (lump ? 1 : 1 - 2 * open));      // the throat
     }
 
     /** Ash that climbs up whatever stands there and cakes on it, storey by storey; embers in the cracks. */
@@ -156,11 +158,11 @@ final class HqAsh extends MagicArt {
 
     /** Somebody has stepped on it. The lines flare, two jaws of ash come up out of the ground and shut on them within two ticks, and ash climbs up and cakes. {@code hold}: it holds on and bites again; without it, one bite and gone (Revelation of the Cowardly). */
     private static void sprung(MagicMesh m, float t, float dur, float p, boolean hold) {
-        float shut = ease(clamp((t - 0.5f) / 1.5f)), end = clamp((t - dur + 9) / 9), chew = 0; if (hold) for (int k = 1; k < 4; k++) { float d = t - 19 * k; if (d > -3 && d < 6 && t < dur - 10) chew = d < 0 ? 0.30f * smooth((d + 3) / 3) : 0.30f * (1 - ease(d / 1.2f)); }
+        float shut = ease(clamp((t - 0.5f) / 1.5f)), end = clamp((t - dur + 9) / 9), chew = 0; if (hold) for (int k = 1; k < 4; k++) { float d = t - 19 * k; if (d > -3 && d < 6 && t < dur - 10) chew = d < 0 ? 0.22f * smooth((d + 3) / 3) : 0.22f * (1 - ease(d / 1.2f)); }
         float r = (hold ? 2.15f : 1.7f) * p, e = t - 1.9f, burn = Math.max(clamp(1.3f - e / 14), hold ? 0.45f + 0.2f * sin(t * 0.25f) + chew : 0) * (1 - end), sink = end * end;
         heap(m, 0, 0, 2.5f * p, 0.10f * p, 0.25f, 1 - end, 61); seal(m, 0, 0, 1.75f * p, 1, clamp(1.4f - t / 9), 1 - smooth((t - 10) / 14), 31); m.sign(SOFT, true, 0, G + 0.045f, 0, 0, 1, 0, 3.0f * p, 0, alpha(COAL, 0.9f * clamp(1.2f - t / 8)));
         cake(m, 0, 0, 1.12f * p, hold ? smooth((t - 1.5f) / 7) : 0.7f * smooth((t - 2) / 4), burn, 1 - smooth(end * 1.3f));
-        jaws(m, 0, G + 0.03f * r - 0.9f * r * (1 - smooth(t / 1.1f)) - 1.1f * r * sink, 0, r, 0.90f * SHUT * shut - chew + 0.05f * sin(t * 2.4f) * (1 - clamp(e / 6)) * shut - 0.5f * end, 0.62f, false, burn, 1 - smooth((end - 0.55f) / 0.4f));      // turned so that whoever laid it sees the teeth meet
+        jaws(m, 0, G + 0.62f * r - 1.5f * r * (1 - smooth(t / 1.1f)) - 1.6f * r * sink, 0, r, Math.min(1, 1 - shut + chew + 0.35f * end), 2.90f, true, burn, 1 - smooth((end - 0.55f) / 0.4f));      // it grins at the one who laid it
         if (e > 0) {
             dust(m, 0, 0, e / 15, 3.9f * p, 0.7f * p, m.some(20, 9), 91); chips(m, t, 0, G + 1.2f * p, 0, e / 26, 2.6f * p, 1.7f * p, 0.20f * p, m.some(26, 11), 95); crown(m, 0, G, 0, 1.1f * p, (1.6f + 1.8f * ease(e / 7)) * p, 1.0f * p, e / 9, 15, 99);
             for (int k = 1; k < 4 && hold; k++) { float d = t - 19 * k; if (t < dur - 10) { dust(m, 0, 0, d / 9, 1.9f * p, 0.3f * p, m.some(7, 4), 101 + k * 6); chips(m, t, 0, G + 1.4f * p, 0, d / 16, 1.6f * p, 0.7f * p, 0.13f * p, m.some(4, 2), 103 + k * 6); } }
@@ -168,6 +170,81 @@ final class HqAsh extends MagicArt {
         clods(m, 0, G + 0.3f * p, 0, e / 16, 2.9f * p, 1.1f * p, 0.030f * p, m.some(12, 6), 111); clods(m, 0, G + 1.3f * p, 0, end, 1.5f * p, 0.4f * p, 0.034f * p, m.some(9, 4), 113);
         if (end > 0) { dust(m, 0, 0, end * 0.8f, 2.6f * p, 0.8f * p, m.some(12, 6), 131); chips(m, t, 0, G + 1.0f * p, 0, end, 1.6f * p, 0.8f * p, 0.18f * p, m.some(8, 4), 133); }
         if (e < 5) m.light(0, G + 0.6f * p, 0, 1.7f * p, EMBER, 0.8f * (1 - clamp(e / 5))); air(m, t, 0, 1, 0, smooth(t / 3) * (1 - end), 141);
+    }
+
+    // ------------------------------------------------------------------ Pitfall Trap
+    /** While it waits: the ash lid does not quite hold, in three places it trickles away into the ground. */
+    private static void trickle(MagicMesh m, float t, float dur, float p) {
+        float on = smooth((t - 12) / 5) * (1 - smooth((t - dur + 10) / 10));
+        for (int i = 0; i < 3 && on > 0.03f; i++) {
+            float a = i * 2.2f + 0.5f, x = 0.95f * p * cos(a), z = 0.95f * p * sin(a), q = frac(t * 0.05f + i * 0.37f); heap(m, x, z, 0.34f * p, 0, 0.95f, 0.75f * on, 501 + i);
+            for (int k = 0; k < 4; k++) { float b = k * 1.7f + i, r = 0.55f * p * (1 - frac(q + k * 0.25f)); card(m, CHIPS + k, x + cos(b) * r, G + 0.05f, z + sin(b) * r, 0.05f * p, b + t * 0.1f, alpha(ash(0.2f), on * smooth(r * 6))); }
+        }
+    }
+
+    /** The lid breaks in. Slabs tip over the edge into a black hole, the ash of the whole place runs after them, and all round the rim teeth come up and lean in over whoever sits in it: a mouth that lies in the ground. {@code dur} long it holds them by the legs; then it boils up and is level again. */
+    private static void pit(MagicMesh m, float t, float dur, float p) {
+        float open = ease(t / 2.2f), end = clamp((t - dur + 10) / 10), wide = open * (1 - smooth(end)), R = 2.35f * p * wide, on = 1 - smooth((end - 0.6f) / 0.4f);
+        heap(m, 0, 0, 2.9f * p * open, 0, 0.30f, on, 511); heap(m, 0, 0, 1.22f * R, 0.01f, 0.80f, on, 513); heap(m, 0, 0, 1.12f * R, 0.02f, 1, on, 515); m.sign(SOFT, true, 0, G + 0.05f, 0, 0, 1, 0, 0.75f * R, 0, alpha(COAL, (0.55f + 0.2f * sin(t * 0.3f)) * on * wide));
+        for (int i = 0, n = m.some(20, 9); i < n; i++) {                         // the ash runs in from outside, faster towards the edge, and over it
+            float q = frac(t * 0.045f + rnd(i, 521)), a = i * 2.4f + 0.5f * q, r = mix(3.0f, 0.75f, q * q) * p, b = a + 0.10f, l = (0.4f + 1.1f * q) * p, v = smooth(q * 5) * smooth((1 - q) * 5) * wide;
+            drawn(m, cos(a) * (r + l), sin(a) * (r + l), cos(b) * r, sin(b) * r, 0.16f * p, 0.1f, 1, 0.055f, ASH, false, alpha(ash(0.05f + 0.35f * rnd(i, 522)), 0.9f * v), i * 5 + 523);
+        }
+        for (int i = 0; i < 9; i++) {                                            // slabs of the lid, still hanging in it
+            float a = TAU * (i + 0.5f * rnd(i, 531)) / 9, k = clamp((t - 0.35f * rnd(i, 532)) / (2 + 3 * rnd(i, 533))), r = mix(1.5f, 0.9f + 0.7f * rnd(i, 534), k) * p, th = (1.1f + 0.4f * rnd(i, 535)) * ease(k);
+            PaintFigure.rest(); PaintFigure.bend(2, th, (float) Math.atan2(-cos(a), -sin(a)), 0); CLOD.part(m, 2, cos(a) * r, G + (0.10f - 0.32f * k * k - 0.8f * end) * p, sin(a) * r, 0.16f * p * (0.8f + 0.5f * rnd(i, 536)));
+        }
+        for (int i = 0; i < 13; i++) {                                           // the teeth round the rim, one is missing
+            if (i == 4) continue; float a = TAU * (i + 0.45f * rnd(i, 541)) / 13, up = ease((t - 1.2f - 1.3f * rnd(i, 542)) / 1.8f) * (1 - smooth(end * 1.6f)), bite = 0.95f + 0.22f * smooth(sin(t * 0.33f) * 2), k = (0.11f + 0.08f * rnd(i, 543)) * p * (1.15f - 0.25f * cos(a + 3.14f)); if (up < 0.03f) continue;
+            PaintFigure.rest(); PaintFigure.bend(3, bite * up + 0.25f * (rnd(i, 544) - 0.5f), (float) Math.atan2(-cos(a), -sin(a)), 0.3f * (rnd(i, 545) - 0.5f)); CLOD.part(m, 3, cos(a) * 2.25f * p, G + k * (1.5f * up - 2.6f * (1 - up)), sin(a) * 2.25f * p, k);
+        }
+        cake(m, 0, 0, 1.12f * p, 0.38f * smooth((t - 1) / 4), 0.5f, 1 - smooth(end * 1.3f));
+        dust(m, 0, 0, t / 15, 3.6f * p, 0.8f * p, m.some(16, 8), 551); chips(m, t, 0, G + 0.3f, 0, t / 22, 2.4f * p, 1.4f * p, 0.18f * p, m.some(14, 7), 553); clods(m, 0, G + 0.2f, 0, t / 14, 2.6f * p, 0.8f * p, 0.05f * p, m.some(8, 4), 555);
+        if (end > 0) { dust(m, 0, 0, end, 2.4f * p, 0.5f * p, m.some(12, 6), 561); chips(m, t, 0, G + 0.1f, 0, end, 1.6f * p, 0.6f * p, 0.14f * p, m.some(6, 3), 563); }
+        air(m, t, 0, 1, 0, smooth(t / 3) * (1 - end), 571);
+    }
+
+    // ------------------------------------------------------------------ Mine Trap
+    /** While it waits: a hump no higher than a molehill that breathes and smokes from its top. */
+    private static void mound(MagicMesh m, float t, float dur, float p) {
+        float on = smooth((t - 9) / 6) * (1 - smooth((t - dur + 10) / 10)), b = 0.5f + 0.5f * sin(t * 0.22f);
+        heap(m, 0, 0, 1.0f * p, (0.20f + 0.05f * b) * p, 0.12f, on, 601); m.light(0, G + 0.2f * p, 0, 0.30f * p, COAL, 0.8f * b * on);
+        for (int i = 0; i < 3; i++) { float q = frac(t * 0.022f + i / 3f); card(m, PUFF, 0.12f * sin(t * 0.06f + i * 2), G + (0.3f + 0.9f * q) * p, 0.10f * cos(t * 0.05f + i), (0.08f + 0.16f * q) * p, i * 2 + t * 0.03f, alpha(ash(0.15f + 0.3f * q), 0.7f * smooth(q * 5) * (1 - q) * on)); }
+    }
+
+    /** Stepped on: the grin comes up out of the hump, too big for its hole, laughs with its mouth wide open and bursts. Its teeth and lips fly over the whole place, a stalk of dirty ash with fire in it stands up and falls over itself. */
+    private static void mine(MagicMesh m, float t, float dur, float p) {
+        float bang = 1.8f, up = ease((t + 0.5f) / 1.2f), e = t - bang, b = clamp(e / (dur - bang)), r = 1.6f * p * (0.4f + 0.6f * up) * (1 + 0.35f * clamp(e / 0.7f)), late = 1 - smooth((b - 0.6f) / 0.4f);
+        if (e < 1) jaws(m, 0, G + 0.55f * r - 1.4f * r * (1 - up), 0, r, 0.55f + 0.35f * clamp(e + 1), 2.90f, true, 1, 1 - 0.75f * clamp(e / 0.9f));
+        if (e <= 0) return;
+        heap(m, 0, 0, 3.3f * p * ease(e / 4), 0.03f, 0.75f, late, 611); m.sign(SOFT, true, 0, G + 0.05f, 0, 0, 1, 0, 2.6f * p, 0, alpha(COAL, 1 - smooth(b * 1.5f)));
+        for (int i = 0; i < 11; i++) { float a = i * 2.4f + 0.3f, l = (2.2f + 1.7f * rnd(i, 621)) * p; stroke(m, 0.5f * cos(a), 0.5f * sin(a), l * cos(a + 0.12f), l * sin(a + 0.12f), 0.17f * p, 0.1f, ease(e / 3), clamp(1.3f - b * 1.8f), late, 622 + i * 7); }
+        for (int o = 0; o < 3 && e < 17; o++) {                                  // the stalk: torn rags of ash that go up, spread and hang over
+            float f0 = e / (13 + 2 * o), h = (5.2f - 1.0f * o) * p * ease(e / 5) * (1 - 0.35f * f0 * f0), on = 1 - smooth((f0 - 0.45f) / 0.55f);
+            for (int j = 0; j <= 5; j++) for (int i = 0; i <= 10; i++) { int c = i % 10; float f = j / 5f, a = TAU * i / 10 + 0.25f * o + 0.5f * f * (rnd(c, 631) - 0.5f), R = p * (o == 2 ? 0.55f : 1) * (0.55f + 0.35f * (1 - f) + (0.4f + 1.9f * ease(e / 9)) * f * f * (0.6f + 0.7f * rnd(c, 632 + o))), y = h * (f - 0.42f * f * f * f * (0.4f + rnd(c, 635 + o)) * ease(e / 8)); m.node(cos(a) * R, G + 0.03f + y, sin(a) * R, strip(1, i * 0.45f + 0.2f * o), f * 0.9f - t * 0.06f + 0.3f * o, alpha(o == 2 ? blend(HOT, COAL, clamp(f + e / 7)) : ash((o == 0 ? 0.42f : 0.08f) + 0.4f * rnd(c * 5 + j, 638 + o)), on * (j == 5 ? 0 : 1 - 0.55f * f * rnd(c, 641)) * (o == 2 ? 1 - smooth(e / 7) : 1))); }
+            m.net(o == 2 ? FLAME : ASH, o == 2, 11);
+        }
+        clods(m, 0, G + 0.6f * p, 0, e / 22, 4.4f * p, 2.6f * p, 0.085f * p, m.some(18, 9), 651); dust(m, 0, 0, e / 17, 5.0f * p, 1.1f * p, m.some(22, 10), 653); chips(m, t, 0, G + 1, 0, e / 24, 3.8f * p, 2.6f * p, 0.22f * p, m.some(22, 10), 655);
+        m.light(0, G + 0.9f * p, 0, 2.6f * p, EMBER, 1 - clamp(e / 5)); air(m, t, 0, 1, 0, smooth(t / 3) * late, 657);
+    }
+
+    // ------------------------------------------------------------------ Ash Absorbing Formation
+    /** A grin sits in the middle of a great seal and eats. All ash inside the ring crawls towards it in bent lanes, faster and faster; every {@code 20} ticks, when the server drains, it snaps shut, swallows and glows. Low rags of ash go round the rim: shots that come in are caught there. At the end it chokes on itself and falls in. */
+    private static void formation(MagicMesh m, float t, float dur, float p) {
+        float in = smooth(t / 9), end = clamp((t - dur + 12) / 12), on = 1 - smooth((end - 0.4f) / 0.6f), beat = t % 20, gulp = beat < 1 ? ease(beat) : 1 - smooth((beat - 3) / 6), r = 1.35f * p, live = in * (1 - end);
+        heap(m, 0, 0, 4.1f * p * in, 0.05f, 0.48f, 0.8f * on, 701); seal(m, 0, 0, 3.4f * p, smooth(t / 8), (0.25f + 0.75f * gulp) * (1 - end), on, 703);
+        for (int i = 0, n = m.some(26, 12); i < n; i++) {                        // the lanes: they all end in the mouth
+            float v = 0.028f + 0.012f * rnd(i, 711), q = frac(t * v + rnd(i, 712)), a = i * 2.4f + 1.5f * q, d = mix(4.2f, 0.7f, q * q) * p, l = (0.5f + 1.3f * q) * p, b = a - 0.22f - 0.2f * q, a1 = smooth(q * 5) * smooth((1 - q) * 6) * live;
+            drawn(m, cos(b) * (d + l), sin(b) * (d + l), cos(a) * d, sin(a) * d, 0.17f * p, 0.12f, 1, 0.06f + 0.10f * q, ASH, false, alpha(ash(0.05f + 0.35f * rnd(i, 713)), 0.95f * a1), i * 5 + 714); if (i % 3 == 0) m.streak(SOFT, true, cos(a) * d, G + 0.16f, sin(a) * d, -0.5f * cos(a), 0, -0.5f * sin(a), 0.05f, alpha(COAL, 0), alpha(EMBER, a1));
+        }
+        for (int o = 0; o < 2; o++) {                                            // the rim: rags, with gaps, that go round
+            for (int j = 0; j <= 3; j++) for (int i = 0; i <= 26; i++) { int c = i % 26; float f = j / 3f, a = TAU * i / 26 - t * (0.030f + 0.012f * o), h = (0.45f + 1.0f * rnd(c, 721 + o)) * p * live, R = (4.05f - 0.25f * o - 0.35f * f * f) * p; m.node(cos(a + 0.12f * f) * R, G + 0.02f + h * f, sin(a + 0.12f * f) * R, strip(1, i * 0.5f), f * 0.5f + o * 0.3f - t * 0.02f, alpha(ash((o == 0 ? 0.50f : 0.12f) + 0.3f * rnd(c * 3 + j, 723)), live * (rnd(c, 725 + o) < 0.22f ? 0.12f : 1) * (j == 3 ? 0 : 1 - 0.3f * f))); }
+            m.net(ASH, false, 27);
+        }
+        jaws(m, -0.35f * r, G + 0.60f * r - 1.5f * r * (1 - smooth((t - 3) / 5)) - 1.7f * r * end * end, 0, r * (1 + 0.10f * gulp), 0.62f * (1 - gulp) * (1 - 0.3f * end) + 0.05f * sin(t * 0.7f), 2.90f, true, 0.35f + 0.65f * gulp, on);
+        if (t > 19 && end == 0) { dust(m, 0, 0, beat / 9, 1.9f * p, 0.4f * p, m.some(6, 3), 731); m.light(0, G + 0.9f * p, 0, 1.5f * p, EMBER, 0.7f * gulp); chips(m, t, -0.6f * p, G + 1.0f * p, 0, beat / 15, 1.5f * p, 0.7f * p, 0.12f * p, m.some(5, 3), 733); }
+        dust(m, 0, 0, t / 14, 3.8f * p, 0.5f * p, m.some(14, 7), 741); if (end > 0) { dust(m, 0, 0, end, 3.2f * p, 0.9f * p, m.some(14, 7), 743); clods(m, 0, G + 0.9f * p, 0, end, 1.9f * p, 0.7f * p, 0.05f * p, m.some(10, 5), 745); }
+        air(m, t, 0, 1, 0, live, 751);
     }
 
     // ------------------------------------------------------------------ Counter Trap Magic
@@ -192,11 +269,11 @@ final class HqAsh extends MagicArt {
 
     /** The answer. The grin comes up before him, bites the spell off that was meant for him, swells, and spits it back twice as big, wrapped in ash. Then it falls to dust. */
     private static void answer(MagicMesh m, float t, float dur, float len, float p) {
-        float x0 = 2.6f, y0 = -0.50f, open = 3.6f, gone = clamp((t - 6.5f) / 6), th = t < 1.3f ? 0.30f : t < open ? SHUT * ease((t - 1.3f) / 0.7f) + 0.02f : mix(SHUT, -0.15f, ease((t - open) / 0.8f)), swell = smooth((t - 2) / 1.4f) * (1 - smooth((t - open) / 1.2f)), up = ease((t + 0.4f) / 1.3f), burn = clamp(0.35f + swell - 0.4f * gone), r = 1.45f * p * (0.35f + 0.65f * up) * (1 + 0.20f * swell + 0.03f * sin(t * 9) * swell);
+        float x0 = 2.6f, y0 = -1.05f, open = 3.6f, gone = clamp((t - 6.5f) / 6), th = t < 1.3f ? 1 : t < open ? (1 - ease((t - 1.3f) / 0.7f)) : ease((t - open) / 0.8f), swell = smooth((t - 2) / 1.4f) * (1 - smooth((t - open) / 1.2f)), up = ease((t + 0.4f) / 1.3f), burn = clamp(0.35f + swell - 0.4f * gone), r = 1.30f * p * (0.35f + 0.65f * up) * (1 + 0.12f * swell + 0.03f * sin(t * 9) * swell);
         // the stolen spell goes in
         if (t < 1.8f) { float x = mix(4.6f, x0 + 0.3f, t / 1.8f); m.streak(SOFT, true, x, y0 * t / 1.8f, 0, -0.8f, 0, 0, 0.42f * p, alpha(0xFF8A78C8, 0), alpha(0xFFE8E0FF, 1)); m.light(x, y0 * t / 1.8f, 0, 0.9f * p, 0xFFB8A8F0, 1); }
-        float whole = 1 - smooth((gone - 0.35f) / 0.45f), my = y0 - 1.6f * p * (1 - up) - 1.6f * gone * gone;
-        jaws(m, x0 - 0.35f * swell, my, 0, r, th, 0, true, burn, whole);
+        float whole = 1 - smooth((gone - 0.05f) / 0.35f), my = y0 + 0.50f * p * th * th - 1.6f * p * (1 - up);      // shut it sits low, so that the middle of the view stays free
+        jaws(m, x0 - 0.45f * r, my, 0, r, th, 0, false, burn, whole);
         if (swell > 0) for (int i = 0; i < 12; i++) { float a = i * 2.4f, q = frac(t * 0.5f + rnd(i, 303)), R = r * (0.45f + 0.75f * q); m.streak(SOFT, true, x0 + 0.3f, my + sin(a) * R, cos(a) * R, 0.1f, 0.30f * r * sin(a), 0.30f * r * cos(a), 0.035f * p, alpha(EMBER, 0), alpha(i % 3 == 0 ? 0xFFE8E0FF : HOT, swell * (1 - q))); }      // it hardly fits: light squeezes out between the teeth
         clods(m, x0, y0, 0, gone, 1.7f * p, 0.5f * p, 0.036f * p, m.some(10, 5), 305); clods(m, x0, G, 0, t / 12, 1.8f * p, 0.7f * p, 0.028f * p, m.some(6, 3), 307);
         dust(m, x0, 0, t / 9, 2.4f * p, 0.4f * p, m.some(9, 5), 321); if (gone > 0) { dust(m, x0, 0, gone, 2.6f * p, 1.2f * p, m.some(11, 5), 323); chips(m, t, x0, y0, 0, gone, 1.8f * p, 0.7f * p, 0.17f * p, m.some(9, 5), 325); }
@@ -234,7 +311,7 @@ final class HqAsh extends MagicArt {
             float a = (i - 1) * 0.62f + 0.12f, d = (0.30f + 0.11f * ((i * 2) % 3)) * r, seen = t - 15 * (1 - (float) Math.cbrt(Math.max(0, 1 - d / r))) - 1, home = smooth((t - 21 - 1.6f * i) / 9), l = mix(d, 0.2f, home * home), x = cos(a) * l, z = sin(a) * l, k = clamp(seen / 3), size = mix(1.25f, 0.42f, home);
             if (seen <= 0 || home >= 1) continue; heap(m, x, z, size * 1.6f, 0.08f, 0.45f, 0.8f * k, 431 + i); seal(m, x, z, size, 1, 1.0f - 0.2f * home, k, 441 + i * 40); m.sign(SOFT, true, x, G + 0.05f, z, 0, 1, 0, size * 2, 0, alpha(COAL, 0.75f * k)); if (seen < 8) chips(m, t, x, G + 0.1f, z, seen / 14, 0.9f, 0.9f, 0.13f, m.some(5, 3), 445 + i);
             float up = ease((t - 12.5f - 2.0f * i) / 2.2f) * (1 - smooth((t - 20 - 1.6f * i) / 3)), snap = ease((t - 16.2f - 2.0f * i) / 0.9f);      // and each one shows its teeth once, one after the other
-            if (up > 0.03f) jaws(m, x, G - 1.15f * size * (1 - up), z, 1.25f * size, 0.42f + 0.50f * snap, 0.55f - a, false, 1, 1);
+            if (up > 0.03f) jaws(m, x, G + 0.70f * size - 1.7f * size * (1 - up), z, 1.1f * size, 0.75f * (1 - snap), 3.1416f - a, false, 1, 1);
             if (home > 0) for (int g = 0; g < 4; g++) { float q = l + 0.5f + 0.45f * g; if (q < d) card(m, PUFF, cos(a) * q, G + 0.16f, sin(a) * q, 0.24f + 0.05f * g, g + t * 0.1f, alpha(ash(0.1f + 0.12f * g), 0.8f - 0.18f * g)); }
             for (int g = 0; g < 4; g++) { float q = frac(t * 0.06f + 0.25f * g + i * 0.3f); m.streak(SOFT, true, x + 0.6f * size * cos(g * 2.1f), G + 1.3f * q, z + 0.6f * size * sin(g * 2.1f), 0.02f, 0.18f, 0, 0.025f, alpha(COAL, 0), alpha(EMBER, k * (1 - q))); }
         }

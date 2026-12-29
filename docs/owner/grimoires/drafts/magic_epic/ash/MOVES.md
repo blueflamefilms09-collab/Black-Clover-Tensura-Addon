@@ -8,3 +8,8 @@
 | counter_trap_answer | end of grin | 0.5 tick the hand flips up; at 2 it closes with the jaws; at 4 thrown forward on a small step, body turns after it; held 10, down over 8 |
 | revelation_of_the_cowardly | sweep | 0-2 arm far out to the right, body wound up; 2-8 one flat sweep in front of the body to the left; 15 rest |
 | revelation_sprung | end of sweep | 2 ticks before the bite the right hand is lifted, palm up, leaning back; held 10, down over 10 |
+| pitfall_trap | scuff | 0-11 the right foot scrapes the ground twice, back and forth, arms loose; 12 stands again |
+| pitfall_sprung | end of scuff | 2 ticks before it fires the caster bends forward, looks into the hole and points down; held 14 ticks, up over 10 |
+| mine_trap | flick | 0-2.5 the hand goes back low; 4.5 a pinch of ash is flicked underhand; 14 down |
+| mine_sprung | end of flick | the body turns away and leans back, left arm before the face; held 13 ticks, down over 8 |
+| ash_absorbing_formation | draw | 0-3 crouch, both hands on the ground; 11 up, both arms held out low; every 20 ticks both hands pull in to the hips for 3 ticks, with the bite; down in the last 10 |

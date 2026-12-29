@@ -25,7 +25,7 @@ final class HqFire extends MagicArt {
     /** The casting hand, from the drawing's own zero. */
     static float hx = 0.8f, hy = -0.15f, hz = 0.3f;
     private static final int KIT = NAMES.length - 1;
-    private static final PaintFigure LEO = new PaintFigure("fire_leo", KIT), FIST = new PaintFigure("fire_fist", KIT), PITCH = new PaintFigure("fire_pitch", KIT), ROCK = new PaintFigure("fire_rock", KIT), COLD = new PaintFigure("fire_fist_blue", KIT), RAW = new PaintFigure("fire_fist_red", KIT), PAW = new PaintFigure("fire_paw", KIT), STRAY = new PaintFigure("fire_stray", KIT), SHOT = new PaintFigure("fire_shot", KIT), LINK = new PaintFigure("fire_link", KIT);
+    private static final PaintFigure LEO = new PaintFigure("fire_leo", KIT), FIST = new PaintFigure("fire_fist", KIT), PITCH = new PaintFigure("fire_pitch", KIT), ROCK = new PaintFigure("fire_rock", KIT), COLD = new PaintFigure("fire_fist_blue", KIT), RAW = new PaintFigure("fire_fist_red", KIT), PAW = new PaintFigure("fire_paw", KIT), STRAY = new PaintFigure("fire_stray", KIT), KING = new PaintFigure("fire_king", NAMES.length - 1), SHOT = new PaintFigure("fire_shot", KIT), LINK = new PaintFigure("fire_link", KIT);
     @Override String[] pages() { return PAGES; }
 
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
@@ -1225,25 +1225,25 @@ for (int j = 0; j <= 6; j++) { float f = Math.max(0, q - 0.30f * (1 - j / 6f)); 
     }
 
     // ------------------------------------------------------------------ everybody's lions
-    /** Puts the plain lion down and draws it. {@code gait} runs with the ground it covers, {@code jump} stretches it to the leap, {@code maw} opens it; the scruff is a short torn collar of real fire. */
-    private static void stray(MagicMesh m, float t, float x, float y, float z, float s, float yaw, float tip, float gait, float run, float jump, float maw, float nod, float gone, float p, int salt) {
+    /** Puts the plain lion down and draws it. {@code gait} runs with the ground it covers, {@code jump} stretches it to the leap, {@code maw} opens it; the king burns only on mane and tail; the scruff is a short torn collar of real fire. */
+    private static void stray(MagicMesh m, PaintFigure lion, float t, float x, float y, float z, float s, float yaw, float tip, float gait, float run, float jump, float maw, float nod, float gone, float p, int salt) {
         size = s; bx = x; by = y; bz = z; yawS = sin(yaw); yawC = cos(yaw); tip += 0.13f * run * sin(gait); tipS = sin(tip); tipC = cos(tip); hrx = nod - 0.10f * run * sin(gait); hry = 0; float on = 1 - gone;
         PaintFigure.rest(); PaintFigure.bend(1, 0.22f * run * sin(gait + 0.6f), 0, 0); PaintFigure.bend(2, hrx, 0, 0); PaintFigure.bend(3, 0.08f + 0.62f * maw, 0, 0);
         for (int k = 0; k < 2; k++) {
-            float a = sin(gait + 0.5f * k), b = sin(gait + 2.7f + 0.5f * k); int o = k * 2;
-            PaintFigure.bend(4 + o, mix(-0.95f * a * run, -1.35f + 0.3f * k, jump), 0, 0); PaintFigure.bend(5 + o, mix(0.75f * run * clamp(-cos(gait + 0.5f * k)), 0.25f, jump), 0, 0);
-            PaintFigure.bend(8 + o, mix(-0.95f * b * run, 1.1f - 0.25f * k, jump), 0, 0); PaintFigure.bend(9 + o, mix(0.8f * run * clamp(cos(gait + 2.7f + 0.5f * k)), 0.4f, jump), 0, 0);
+            float two = lion == KING ? 1.35f * k : 0.5f * k, a = sin(gait + two), b = sin(gait + 2.7f + two); int o = k * 2;
+            PaintFigure.bend(4 + o, mix(-0.95f * a * run, -1.35f + 0.3f * k, jump), 0, 0); PaintFigure.bend(5 + o, mix(0.75f * run * clamp(-cos(gait + two)), 0.25f, jump), 0, 0);
+            PaintFigure.bend(8 + o, mix(-0.95f * b * run, 1.1f - 0.25f * k, jump), 0, 0); PaintFigure.bend(9 + o, mix(0.8f * run * clamp(cos(gait + 2.7f + two)), 0.4f, jump), 0, 0);
         }
         PaintFigure.bend(12, 0.25f + 0.25f * sin(gait), 0.3f * sin(t * 0.5f + salt), 0); PaintFigure.bend(13, 0.4f, 0.3f * sin(t * 0.5f - 1 + salt), 0);
-        STRAY.draw(m, bx, by, bz, size, yaw, tip, G - by, 99, 0.25f, alpha(blend(0xFFFFFFFF, 0xFFC04418, gone * 1.4f), gone > 0 ? 0.9f * on * on : 1));
+        lion.draw(m, bx, by, bz, size, yaw, tip, G - by, 99, 0.25f, alpha(blend(0xFFFFFFFF, 0xFFC04418, gone * 1.4f), gone > 0 ? 0.9f * on * on : 1));
         for (int o = 0; o < 2; o++) {                                            // the scruff: uneven, short, dark at the tips
             for (int j = 0; j <= 3; j++) for (int i = 0; i <= 11; i++) {
-                int c = i % 11; float f = j / 3f, a = TAU * i / 11, l = (o == 0 ? 17 : 10) * (0.35f + 1.0f * rnd(c, salt + o)) * (0.85f + 0.2f * sin(t * 1.2f + c * 2.3f)), r = 5.6f + (o == 0 ? 11 : 7) * (float) Math.pow(f, 0.6f) * (0.45f + 0.8f * rnd(c, salt + 3 + o));
-                head(sin(a) * r, 20.4f + cos(a) * r, 20 - 2.5f * o - l * f); m.node(wx, Math.max(G + 0.03f, wy), wz, i * 0.2f + o * 0.31f, f * 0.7f - t * 0.13f, alpha(heat((o == 0 ? 0.62f : 0.30f) + 0.30f * f), on * (j == 0 ? 0.9f : 1 - 0.88f * f * f)));
+                int c = i % 11; float f = j / 3f, a = TAU * i / 11, l = (o == 0 ? 17 : 10) * (0.35f + 1.0f * rnd(c, salt + o)) * (0.85f + 0.2f * sin(t * 1.2f + c * 2.3f)), r = (lion == KING ? 8.5f : 5.6f) + (lion == KING ? 5 : o == 0 ? 11 : 7) * (float) Math.pow(f, 0.6f) * (0.45f + 0.8f * rnd(c, salt + 3 + o));
+                head(sin(a) * r, 20.4f + cos(a) * r, (lion == KING ? 11 - 4.0f * o : 20 - 2.5f * o) - l * f); m.node(wx, Math.max(G + 0.03f, wy), wz, i * 0.2f + o * 0.31f, f * 0.7f - t * 0.13f, alpha(heat((o == 0 ? 0.62f : 0.30f) + 0.30f * f), on * (j == 0 ? 0.9f : 1 - 0.88f * f * f)));
             }
             m.net(FLAME, false, 12);
         }
-        for (int i = 0, n = m.some(p > 1.5f ? 7 : 5, 3); i < n; i++) {             // what the running tears off back, heels and tail
+        for (int i = lion == KING ? 4 : 0, n = lion == KING ? 7 : m.some(5, 3); i < n; i++) {             // what the running tears off back, heels and tail
             if (i < 4) on((i % 2 - 0.5f) * 5, 21.5f, 2 - 5 * i); else if (i == 4) on(0, 21, -33); else on(i == 5 ? 4 : -4, 4, i == 5 ? 7 : -13);
             float w = i == 4 ? 0.45f : 0.75f; tongue(m, t, wx, wy, wz, -yawS * (0.9f + 0.7f * run) * p * w * (0.7f + 0.6f * rnd(i, salt)), (0.55f + 0.4f * rnd(i, salt + 1)) * p * w, -yawC * (0.9f + 0.7f * run) * p * w, 0.24f * p, 0.30f, 0.2f, on, i + salt);
         }
@@ -1255,7 +1255,7 @@ for (int j = 0; j <= 6; j++) { float f = Math.max(0, q - 0.30f * (1 - j / 6f)); 
         float v = 1.8f, hit = Math.max(1.5f, (len - 1.1f) / v), x = Math.min(1.4f + v * t * (len - 2.5f) / Math.max(1, len - 1.1f), len - 1.1f), s = 0.070f * p, e = t - hit, look = smooth((e - 3) / 3.5f), up = smooth((t + 0.6f) / 1.8f), leap = smooth((t - hit + 3) / 1.4f) * (1 - smooth(e / 2)), go = clamp((e - 9) / 8);
         float y = G - 0.9f * p * (1 - up) + 0.75f * p * sin(3.1416f * clamp((t - hit + 3) / 4.2f)) + 0.30f * p * clamp(sin(t * 1.55f)) * (e < -3 ? 1 : 0);
         for (int i = 0, n = m.some(6, 3); i < n; i++) { float f = (i + 0.2f) / n, q = (t - f * hit) / (5 + 6 * rnd(i, 2001)); if (q > 0 && q < 1) tongue(m, t, mix(0.8f, len - 1.5f, f), G + 0.02f, (i % 2 * 2 - 1) * (0.3f + 0.3f * rnd(i, 2002)) * p, -0.25f * p, (0.6f + 0.5f * rnd(i, 2003)) * p * ease(q * 5) * (1 - 0.6f * q), 0.1f * p, 0.30f * p, 0.10f + 0.4f * q, 0, 1 - q * q, i + 2004); }      // where its feet struck
-        if (go < 1) stray(m, t, x - 0.35f * p * look, y, 0.3f * p * look, s, 1.5708f + 2.5f * look, e > 0 ? 0.10f * (1 - go) : -0.22f * leap, t * 1.55f, e < 0 ? 1 : 0, leap, e < 0 ? 0.25f + 0.75f * leap : 1 - smooth((e - 1) / 2) + 0.8f * smooth((e - 7) / 2), e > 0 ? 0.55f * (1 - smooth((e - 2) / 2)) - 0.35f * smooth((e - 7) / 2) : 0, go, p, 2011);
+        if (go < 1) stray(m, STRAY, t, x - 0.35f * p * look, y, 0.3f * p * look, s, 1.5708f + 2.5f * look, e > 0 ? 0.10f * (1 - go) : -0.22f * leap, t * 1.55f, e < 0 ? 1 : 0, leap, e < 0 ? 0.25f + 0.75f * leap : 1 - smooth((e - 1) / 2) + 0.8f * smooth((e - 7) / 2), e > 0 ? 0.55f * (1 - smooth((e - 2) / 2)) - 0.35f * smooth((e - 7) / 2) : 0, go, p, 2011);
         if (e > 0) {
             along(1, -0.3f, 0); if (e < 6) { float q = e / 6; crown(m, t, len - 0.3f, 0.1f, 0, 0.3f * p, (0.8f + 1.4f * ease(q)) * p, -0.8f * p, 0.3f, 0.1f + 0.4f * q, 1 - q * q, 8, 2021); }
             float b = e / (dur - hit); for (int k = 0; k < 2; k++) m.sign(k == 0 ? SMOKE : CRACK, k == 1, len, G + 0.02f + 0.02f * k, 0, 0, 1, 0, (1.5f - 0.4f * k) * p * ease(e / 2), k, alpha(k == 0 ? SMUT : AMBER, k == 0 ? 1 - smooth((b - 0.7f) / 0.3f) : 1 - smooth(b * 1.3f))); dust(m, len, 0, e / 9, 1.8f * p, m.some(6, 3), 2025); stones(m, len, 0, e / 10, 1.4f * p, 1.0f * p, 0.03f * p, m.some(2, 1), 2027);
@@ -1265,11 +1265,13 @@ for (int j = 0; j <= 6; j++) { float f = Math.max(0, q - 0.30f * (1 - j / 6f)); 
 
     /** Crimson Lion King: one rough lion as high as a house runs down the lane, slower and slower, rears where it ends and stamps the ground in: the print of its paw stays, burning. {@code run} ticks and the same slowing as on the server. */
     private static void king(MagicMesh m, float t, float dur, float len, float p) {
-        float run = 26, k = clamp(t / run), left = (1 - k) * (1 - k) * (1 - k), x = mix(len - 2.4f * p, 0.4f, left), slow = left > 0 ? (1 - k) * (1 - k) : 0, rear = smooth((t - 17.5f) / 5) * (1 - smooth((t - 24.2f) / 1.7f)), e = t - run, fall = clamp((e - 1.5f) / 7), s = 0.125f * p, gait = 1.0f + 5.6f * (1 - left), up = smooth((t + 1) / 2.5f), go = smooth(slow * 4) * (1 - smooth((t - 16) / 3));
-        if (fall < 1) stray(m, t, x, G + 0.55f * p * clamp(sin(gait * 1.0f)) * go - 1.6f * p * (1 - up) - 1.1f * fall * p, 0, s, 1.5708f - 1.0f * smooth((t - 15) / 7), -0.75f * rear + 0.10f * smooth(e), gait, go, 0.35f * rear, 0.3f + 0.7f * rear, -0.25f * rear + 0.35f * smooth(e), fall, 2 * p, 2111);
+        float run = 26, k = clamp(t / run), left = (1 - k) * (1 - k) * (1 - k), x = mix(len - 2.4f * p, 0.4f, left), slow = left > 0 ? (1 - k) * (1 - k) : 0, rear = smooth((t - 17.5f) / 5) * (1 - smooth((t - 24.2f) / 1.7f)), e = t - run, fall = clamp((e - 1.5f) / 7), s = 0.125f * p, gait = 1.0f + 5.6f * (1 - left), go = smooth(slow * 4) * (1 - smooth((t - 16) / 3));
+        // it comes over the caster's shoulder: out of the fire behind them, paws above their head, and touches the ground well in front
+        float fly = clamp(t / 6), over = 1 - fly * fly; x -= 5.2f * (1 - smooth(t / 3));
+        if (fall < 1) stray(m, KING, t, x, G + 3.3f * over + 0.55f * p * clamp(sin(gait * 1.0f)) * go * fly - 1.1f * fall * p, 1.5f * over, s, 1.5708f - 1.45f * smooth((t - 7) / 8), -0.75f * rear + 0.10f * smooth(e) + 0.16f * sin(3.1416f * fly) * (1 - fly), gait, go, Math.max(0.35f * rear, over * 0.9f), 0.45f + 0.55f * rear, -0.25f * rear + 0.35f * smooth(e), Math.max(fall, 1 - smooth((t + 1) / 1.6f)), 2 * p, 2111);
         drift(m, t, smooth((t - 8) / 6) * (1 - smooth((t - dur + 9) / 8)), 1, 2239);
         // both sides of the lane burn behind it
-        for (int i = 0, n = m.some(12, 7); i < n; i++) { float f = (i + 0.2f) / n, at = t - run * (1 - (float) Math.cbrt(1 - f)), q = at / (12 + 10 * rnd(i, 2121)); if (q <= 0 || q >= 1) continue; blaze(m, t, mix(1.2f, len - 2, f), (i % 2 * 2 - 1) * (1.15f + 0.7f * rnd(i, 2122)) * p, 0.55f * p, (0.9f + 1.3f * rnd(i, 2123)) * p * ease(q * 5) * (1 - smooth((q - 0.45f) / 0.5f)), 1, i * 5 + 2124); }
+        for (int i = 0, n = m.some(12, 7); i < n; i++) { float f = (i + 0.2f) / n, at = t - run * (1 - (float) Math.cbrt(1 - f)), q = at / (12 + 10 * rnd(i, 2121)); if (q <= 0 || q >= 1) continue; blaze(m, t, mix(1.2f, len - 2, f), (i % 2 * 2 - 1) * (1.15f + 0.7f * rnd(i, 2122)) * p, 0.55f * p, (0.9f + 1.3f * rnd(i, 2123)) * (1 - 0.6f * f) * p * ease(q * 5) * (1 - smooth((q - 0.45f) / 0.5f)), 1, i * 5 + 2124); }
         dust(m, 1, 0, t / 11, 3 * p, m.some(10, 5), 2131); for (int i = 0; i < 3; i++) dust(m, len * (0.35f + 0.22f * i), 0, (t - 4 - 3.5f * i) / 9, 2.4f * p, m.some(6, 3), 2132 + i);
         embers(m, t, len * 0.5f, G, 0, len, 3.4f * p, 4 * p, m.some(20, 9), smooth(t / 5) * (1 - smooth((t - dur + 9) / 8)), 2136);
         if (e <= 0) return;

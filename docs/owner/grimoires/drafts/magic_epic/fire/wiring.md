@@ -125,6 +125,7 @@ Points for the owner / server (nothing changed here):
 | basic_ignis_columna | ONE zone at the aim, size 2.64*s, 50 ticks. For everybody except Fuegoleon; his page ignis_columna keeps the whirl | FLAMEFX_ZONE, FLAMEFX_BURST | 50 |
 
 - excelitius_leonum: the real shots all start at one point, fly 1.8 a tick and curve to their foe; the drawn lions start up to 2.2 blocks to the side and run straight. The time of the hit is the same (distance / 1.8) within a tick. If two lions have the same foe they stand in each other: give the second one a turn of .3 round the foe. If there is no foe the server sends them 20 blocks ahead: draw them with len 20.
+- crimson_lion_king starts 5 blocks behind and 3.3 blocks above the start point and comes down over the caster's right shoulder within 6 ticks; from then on it is where the damage is. New model out/fire_king (302 faces, same joints as fire_stray). It turns broadside between tick 7 and 15 and rears there.
 - crimson_lion_king: the drawn lion follows the same slowing as the damage (1 - (1 - t/26)^3).
 - New model: out/fire_stray (194 faces, 30 boxes, own sheet rows), made by the same script as the others, not in Blender or Blockbench.
 

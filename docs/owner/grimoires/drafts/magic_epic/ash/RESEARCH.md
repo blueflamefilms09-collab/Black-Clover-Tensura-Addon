@@ -32,3 +32,7 @@ Six pages of Zora's, fourteen basic ones.
 - Zora's sign: a scrawled seal with crooked, overshooting lines; under every line embers. Nothing round, nothing clean. What comes out is always the grin: two jaws of caked ash (after the teeth on his mask), never a spike, never a pillar.
 - Basic pages: no seal and no jaws. Only ash that lies, creeps, gets up and falls.
 - Apart from Mist (wet, soft, white-blue), Smoke (round, rising) and Fire: ash is dry and grainy, close to the ground, sinks instead of rising, and embers are only seen through cracks.
+
+## Zora's other three pages
+- pitfall_trap: the pit is confirmed for Zora (traps laid the night before); the mouth in the ground is our own picture. mine_trap: no source for a mine by name, drawn as one more of Zora's laid traps, original. ash_absorbing_formation: unconfirmed, drawn after the mod's own text (drinks mana, catches shots), original.
+- The grin on all six pages is our own sign, after the teeth of Zora's black mask.
