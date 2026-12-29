@@ -96,7 +96,8 @@ final class MagicArts {
         Map.entry("shakudo", ShakudoSpells::new),
         Map.entry("eye", EyeSpells::new),
         Map.entry("game", GameSpells::new),
-        Map.entry("dice", DiceSpells::new));
+        Map.entry("dice", DiceSpells::new),
+        Map.entry("legion", LegionSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];

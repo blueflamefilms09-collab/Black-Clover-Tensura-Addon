@@ -1512,3 +1512,18 @@ snare_roll DICE_D20=cast MAGIC_CIRCLE=hide
 reroll DICE_FX1=burst:34 MAGIC_CIRCLE=hide
 craps_table DICE_FX2=zone*3:80! MAGIC_CIRCLE=hide
 rain_of_dice DICE_D6=cast:22 MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
+@ legion book_legion
+legion_strike LEGION_FX1=cast:18 LEGION_FX3=burst MAGIC_CIRCLE=hide
+pawn_march LEGION_FX1=cast:24 LEGION_FX3=burst MAGIC_CIRCLE=hide
+muster_soldiers LEGION_FX2=front:34 MAGIC_CIRCLE=hide
+knight_gambit LEGION_FX1=cast:20! LEGION_FX3=burst:24 MAGIC_CIRCLE=hide
+soldier_snare LEGION_FX1=hide LEGION_FX2=zone MAGIC_CIRCLE=hide
+commanders_banner LEGION_FX2=front:80 LEGION_FX3=hide MAGIC_CIRCLE=hide
+rook_barricade LEGION_FX2=front:44 LEGION_FX3=hide MAGIC_CIRCLE=hide
+blink_castling LEGION_FX1=cast:18 LEGION_FX3=zone*3:22 MAGIC_CIRCLE=hide
+gehenna_game LEGION_FX2=zone LEGION_FX3=hide !prop MAGIC_CIRCLE=hide
+endless_domination LEGION_FX1=cast LEGION_FX2=hide LEGION_FX3=hide +zone*4:300 MAGIC_CIRCLE=hide
+end_empress LEGION_FX1=cast:30 LEGION_FX2=hide LEGION_FX3=hide +front@28*8:196 MAGIC_CIRCLE_EXPLOSION=hide !prop MAGIC_CIRCLE=hide
+bishops_reach LEGION_FX1=cast:22 MAGIC_CIRCLE=hide
+queens_charge LEGION_FX2=cast:26 MAGIC_CIRCLE=hide
+checkmate_field LEGION_FX3=zone*3:80! MAGIC_CIRCLE=hide
