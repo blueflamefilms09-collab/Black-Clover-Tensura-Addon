@@ -42,6 +42,11 @@ Does not belong: none. The other way round, `ripper_cut` in the Sword book is Ja
 | edge_guard | 120 ticks, hits back | the arms go up; one blow that is thrown back at tick 16 as an example. The parry (`BLOW`) should start when he is really hit |
 | crescent_salvo | five bolts at 1.8 | five cuts in a fan at 1.8, the fan is the drawing's own |
 | severing_line | line 14 x 1.2 | cut at ticks 4 to 6, 34 ticks |
+| blade_cyclone | everyone within 5, thrown up a little, at the cast | three turns, the cuts run on round him and climb |
+| hamstring_cut | bolt, 1.6 blocks a tick, range 24, slow for 80 ticks | the cut runs a hand over the grass at 1.6 and opens at the shins |
+| parrying_blades | 60 ticks, looks every 4 ticks, takes away up to 3 shots within 3.5 blocks | six arrows in the film at ticks 8, 16, 23, 33, 42, 51, only as an example (the server takes 3 at most). In the game the flick must be started by a shot that is really taken away; the two halves of the arrow are props of the film |
+| reaper_field | radius 4, 60 ticks, a hit every 10 | one low cut every 10 ticks |
+| ultimate_slash | wind-up 140, radius 17, up to 24 foes, three blows at 0, 10 and 20 ticks | cuts stay hanging in the air for 140 ticks, then open in an inner, middle and outer ring on the three blows |
 
 ## Wiring, when the owner says yes
 - `HqSlash.ARM` must be filled every frame from the posed arms (the mod has this in `TimeArms`, which already gives the frame of the arm for the worn blades): the end of the hand, his left, up the arm, the front of the arm, in the frame of the spell. It is one shared buffer: fill it right before each caster is drawn.

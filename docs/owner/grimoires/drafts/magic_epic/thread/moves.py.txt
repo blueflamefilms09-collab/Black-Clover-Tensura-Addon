@@ -1,0 +1,23 @@
+C, SN, PI = math.cos, math.sin, math.pi
+R0, L0 = ((.05, -1, .10), (1, 0, 0)), ((.05, -1, -.10), (1, 0, 0)); restr, rest = ((.45, -.95, .1), (1, 0, 0)), ((.45, -.95, -.1), (1, 0, 0))
+def go(name, keys, words): make(name, [(t, e, *r, l, tor, head, legs) for t, e, r, l, tor, head, legs in keys], words)
+def seen(name, keys, top=.04, near=-.30):
+    """his own view: the same moves held higher and further in front, so that the arms are seen"""
+    def lift(r, s): (p, b) = r; z = p[2] * .85; return ((max(p[0], .60), min(top, p[1] + .08), max(z, near) if s > 0 else min(z, -near)), b)
+    make(name + '_first', [(t, e, *lift(r, 1), lift(l, -1), (0, 0), (0, 0), (0, 0)) for t, e, r, l, *_ in keys], 'the same, his own view')
+def two(f, u, r, b=(.3, .9, 0)): return ((f, u, r), b), ((f, u, -r), b)            # both arms alike
+N = (0, 0)
+b = [(0, IO, R0, L0, N, N, N), (2, IN, *two(.62, -.42, -.30), (18, 0), (-10, 0), (-8, 8)), (5, OUTC, *two(.92, .22, .42), (2, 0), (-4, 0), (-20, 18)), (12, IO, *two(.95, .02, .36), (6, 0), (-6, 0), (-22, 20)), (14, IN, *two(.97, .02, .30), (12, 0), (-8, 0), (-24, 22)), (16, OUTC, *two(.42, -.42, .80), (-16, 0), (10, 0), (-34, 30)), (24, IO, *two(.45, -.45, .75), (-12, 0), (8, 0), (-32, 28)), (30, IO, *two(.80, -.30, .40), (4, 0), (-4, 0), (-20, 18)), (42, LIN, R0, L0, N, N, N)]
+go('arachnes_web', b, "Arachne's Web: both hands crossed low, thrown open with spread fingers; when the wheel lies, both fists pull back to the hips and she leans against it"); seen('arachnes_web', b, .10)
+up, dn = (.72, .62, .42), (.88, -.02, .40); st = [(0, IO, R0, L0, N, N, N), (2, IN, *two(.58, -.50, .16), (12, 0), (-8, 0), (-8, 8)), (4, OUTC, *two(.95, .05, .34), (4, 0), (-4, 0), (-16, 14)), (10, IN, *two(.95, -.02, .30), (8, 0), (-6, 0), (-18, 16)), (12, OUTC, *two(.62, .70, .42), (-8, 0), (-4, 0), (-20, 18))]
+dance = []
+for k in range(2, 10):
+    t = 7 * k; r = k % 2 == 0; a, c = (up, dn) if r else (dn, up); s = 1 if r else -1; A = ((a, (.3, .5, 0)), ((c[0], c[1], -c[2]), (.3, .5, 0)))
+    dance += [(t + 2, IO, *A, (0, 7 * s), (-6, -5 * s), (-16, 14)), (t + 7, IO, *A, (2, 5 * s), (-6, -4 * s), (-16, 14))]
+dance = [k for k in dance if k[0] < 64]
+b = st + dance + [(64, IN, *two(.70, .55, .30), (6, 0), (-8, 0), (-16, 14)), (66, OUTC, *two(.35, -.50, .85), (14, 0), (-10, 0), (-24, 20)), (70, IO, *two(.35, -.55, .80), (10, 0), (-8, 0), (-22, 18)), (78, LIN, R0, L0, N, N, N)]
+go('dancing_doll', b, 'Dancing Doll: both hands thrown forward, then lifted like a puppet player: right and left hand rise by turns, every seven ticks, and the doll does the same; at the end both hands are torn apart and down'); seen('dancing_doll', b, .30)
+hold = two(.82, -.52, .26, (.3, .8, 0)); ease_ = two(.25, -.95, .16)
+b = [(0, IO, R0, L0, N, N, N), (2, IN, *two(.60, -.45, .10), (10, 0), (0, 0), (-6, 6)), (5, OUTC, *two(.62, .28, .74), (-8, 0), (-8, 0), (-14, 12)), (12, IO, *two(.60, .30, .76), (-8, 0), (-8, 0), (-14, 12)), (18, IO, *hold, (6, 0), (8, 0), (-10, 10)), (38, IO, *hold, (8, 0), (16, 0), (-10, 10)), (41, IO, *hold, (4, 0), (4, 14), (-10, 10)), (48, IO, *ease_, (0, 0), (0, 16), (-8, 8)), (60, IO, *ease_, (0, 0), (0, 0), (-8, 8)), (68, IO, ((.30, -.90, .25), (1, 0, 0)), ((.70, -.50, -.30), (.3, .8, 0)), (-4, 0), (0, 0), (-14, 12)), (72, IN, ((.35, -.80, .45), (1, 0, 0)), ((.85, .05, -.30), (.3, .8, 0)), (-10, 8), (4, -4), (-22, 16)), (75, OUTC, ((.35, -.80, .50), (1, 0, 0)), ((.85, .30, -.45), (.3, .8, 0)), (-8, -10), (0, 8), (-22, 18)), (86, IO, ((.30, -.85, .30), (1, 0, 0)), ((.80, .10, -.40), (.3, .8, 0)), (-2, -6), (0, 10), (-14, 12)), (90, IO, *ease_, (0, 0), (0, 18), (-6, 6)), (98, IO, ((.25, -.95, .16), (1, 0, 0)), ((.70, -.55, -.10), (.3, .8, 0)), (4, 0), (10, 6), (-6, 6)), (110, IO, ((.25, -.95, .16), (1, 0, 0)), ((.70, -.55, -.10), (.3, .8, 0)), (4, 0), (14, 0), (-6, 6)), (117, LIN, R0, L0, N, N, N)]
+go('rouge', b, "Rouge: both arms spread and all fingers open, then the hands come together before the chest and hold the cat's cradle, the eyes on it; the cat goes to the right shoulder, the arms sink; at the blow only the left hand is lifted, with the red thread on the little finger")
+seen('rouge', [k if k[0] not in (18, 38, 41) else (k[0], k[1], *two(.86, -.36, .34, (.3, .8, 0)), *k[4:]) for k in b], .10)

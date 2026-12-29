@@ -1,0 +1,195 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.flow.FlowParts.*;
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Thread Magic: many single fine threads that come out of the fingers, stand taut in the air and catch the light one after the other. Rose silk with a plum shadow; the thread of fate is red. */
+final class HqThread extends MagicArt {
+    private static final String[] PAGES = {"rouge", "dancing_doll", "arachnes_web"};
+    private static final int PLUM = 0xFF4A1C3C, SILK = 0xFFE7A6C6, PEARL = 0xFFFFF6FB, DARKRED = 0xFF2E040C, RED = 0xFFB0152A, HOT = 0xFFFF7A70, SOIL = 0xFF4A3524, DUST = 0xFFB5A68E, PALEDUST = 0xFFD9CEB8;
+    private static final float TAU = 6.2832f, PI = 3.1416f;
+    /** The dry brush (own sheet, left half), the box models. */
+    private static final int OWN = NAMES.length - 2, KIT = NAMES.length - 1;
+    private static final PaintFigure CAT = new PaintFigure("thread_cat", KIT);
+    /** Both arms, right and left: the end of the hand, the caster's left, up the arm, the front of the arm. */
+    static final float[][][] ARM = {{{0.7f, -0.1f, 0.3f}, {0, 0, -1}, {-1, 0, 0}, {0, 1, 0}}, {{0.7f, -0.1f, -0.3f}, {0, 0, -1}, {-1, 0, 0}, {0, 1, 0}}};
+
+    @Override String[] pages() { return PAGES; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { plain(m); if (t <= 0 || t >= dur) return true; switch (spell) { case 0 -> rouge(m, t, dur, len); case 1 -> doll(m, t, dur, len); case 2 -> web(m, t, dur, len); default -> { return false; } } return true; }
+    /** How much darker the screen goes: a quarter at most, eight ticks at the hit. */
+    static float shade(float t, float hit) { return 0.24f * smooth((t - hit + 1) / 1.5f) * (1 - smooth((t - hit - 2) / 5)); }
+
+    private static void plain(MagicMesh m) { m.sprite(SOFT, false, 0, -1.6f, 0, 0.02f, 0, 0x10000000); }
+    private static void flung(MagicMesh m, float x, float y, float z, float ax, float az, float l, float up, float half, float k, int c0, int c1) {
+        if (k <= 0 || k >= 1) return; int salt = (int) (x * 31 + z * 57 + l * 91) & 511; float head = ease(k * 1.7f), foot = smooth((k - 0.25f) / 0.75f) * 0.8f;
+        for (int q = 0; q < 5; q++) {
+            float f = mix(foot * head, head, (q + 0.8f * rnd(q, salt + 1)) / 4.6f), w = rnd(q, salt + 2), px = x + ax * l * f - az * half * 1.3f * (w - 0.5f), pz = z + az * l * f + ax * half * 1.3f * (w - 0.5f), py = y + up * f * (1.6f - f) - 0.8f * up * k * k * f;
+            if (q < 3) m.sprite(q == 0 ? CLOUD : SMOKE, false, px, py + 0.9f * half * (1 + k), pz, half * (q == 0 ? 0.55f + 0.6f * w : 1.1f + 1.3f * w) * (0.5f + 1.1f * head), salt + q * 2 + (w - 0.5f) * 2 * k, alpha(blend(PALEDUST, DUST, rnd(q, salt + 3)), (q == 0 ? 0.50f : 0.95f) * smooth(k * 7) * (1 - k * k)));
+            else splinter(m, px + ax * half, Math.max(y + 0.03f, py + half * w), pz + az * half, 0.05f + 0.10f * w * half * 3, salt + 6 * k, q, alpha(c0, 1 - k * k), alpha(c1, 1 - k * k));
+        }
+    }
+    private static void splinter(MagicMesh m, float x, float y, float z, float s, float a, int i, int c0, int c1) {
+        float ux = 0.6f * sin(a), uy = cos(a * 0.8f + i), uz = sin(a * 0.7f + i), vx = cos(a), vy = 0.5f * sin(a + i), vz = 0.7f * cos(a * 0.6f + i);
+        m.node(x - ux * s, y - uy * s, z - uz * s, .5f, .5f, c0); m.node(x + vx * s * .32f, y + vy * s * .32f, z + vz * s * .32f, .5f, .5f, c0); m.node(x - vx * s * .24f, y - vy * s * .24f, z - vz * s * .24f, .5f, .5f, c1); m.node(x + ux * s * 1.2f, y + uy * s * 1.2f, z + uz * s * 1.2f, .5f, .5f, c0); m.net(SOFT, false, 2);
+    }
+    private static boolean own(MagicMesh m) { return Math.abs(m.eye(0)) < 1 && Math.abs(m.eye(2)) < 1 && Math.abs(m.eye(1)) < 1; }
+
+    // ---- the thread itself
+    private static float gx, gy, gz, pluck, swing;                                  // a finger tip; how far the next threads swing, and where in the swing they are
+    private static void tip(int hand, int finger) { float[][] a = ARM[hand]; float o = (finger - 2) * 0.052f, d = finger == 0 ? 0 : 0.05f; gx = a[0][0] + a[1][0] * o - a[2][0] * d; gy = a[0][1] + a[1][1] * o - a[2][1] * d; gz = a[0][2] + a[1][2] * o - a[2][2] * d; }
+    /** A line through X, Y, Z: as fine at eight blocks as at one, a dark lower lip, and one or more places where it catches the light. */
+    private static void strand(MagicMesh m, int n, float w, float glints, float run, int dark, int body, int bright, boolean lip) {
+        for (int i = 0; i < n; i++) {
+            int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); float ax = X[b] - X[a], ay = Y[b] - Y[a], az = Z[b] - Z[a], ex = m.eye(0) - X[i], ey = m.eye(1) - Y[i], ez = m.eye(2) - Z[i], x = ay * ez - az * ey, y = az * ex - ax * ez, z = ax * ey - ay * ex, l = Math.max(1e-4f, (float) Math.sqrt(x * x + y * y + z * z)), d = (float) Math.sqrt(ex * ex + ey * ey + ez * ez), h = w * (0.0014f * Math.min(1, 0.6f * d) + 0.00125f * d) / l * (y < 0 ? -1 : 1);
+            float g = 0.5f + 0.5f * cos(TAU * (glints * i / (n - 1f) - run)); g *= g; g *= g; int c = blend(body, bright, g);
+            if (lip) m.node(X[i] - x * h * 1.5f, Y[i] - y * h * 1.5f, Z[i] - z * h * 1.5f, .5f, .5f, dark); m.node(X[i] - x * h * (lip ? 0.35f : 1), Y[i] - y * h * (lip ? 0.35f : 1), Z[i] - z * h * (lip ? 0.35f : 1), .5f, .5f, lip ? blend(dark, c, 0.7f) : c); m.node(X[i] + x * h, Y[i] + y * h, Z[i] + z * h, .5f, .5f, c);
+        }
+        m.net(SOFT, false, lip ? 3 : 2);
+    }
+    /** From one point to another: taut, or hanging by `sag`, or trembling as it was plucked. */
+    private static void span(int n, float ax, float ay, float az, float bx, float by, float bz, float sag, int salt) {
+        float px = -(bz - az), pz = bx - ax, l = Math.max(0.01f, (float) Math.sqrt(px * px + pz * pz)), s = pluck * sin(swing + salt * 1.7f); px *= s / l; pz *= s / l;
+        for (int i = 0; i < n; i++) { float f = i / (n - 1f), o = sin(PI * f); X[i] = mix(ax, bx, f) + px * o * 0.5f; Y[i] = Math.max(Math.min(-1.46f, Math.min(ay, by)), mix(ay, by, f) - sag * o + s * o); Z[i] = mix(az, bz, f) + pz * o * 0.5f; }
+    }
+    private static void silk(MagicMesh m, int n, float w, float glints, float run) { strand(m, n, w, glints, run, PLUM, SILK, PEARL, true); }
+    private static void fine(MagicMesh m, int n, float w, float glints, float run) { strand(m, n, w, glints, run, PLUM, 0xFFC884A8, PEARL, false); }
+    private static void fate(MagicMesh m, int n, float w, float glints, float run) { strand(m, n, w, glints, run, DARKRED, RED, HOT, true); }
+    /** A thread that has been cut: it springs back to where it is held and curls up. */
+    private static void sprung(int n, float ax, float ay, float az, float bx, float by, float bz, float k, int salt) {
+        float left = 1 - smooth(k), r = 0.16f * smooth(k * 3) * (1 - 0.5f * k), lx = bx - ax, lz = bz - az, l = Math.max(0.01f, (float) Math.sqrt(lx * lx + lz * lz));
+        for (int i = 0; i < n; i++) { float f = i / (n - 1f), o = 9 * f * smooth(k * 2) + salt, q = r * f; X[i] = mix(ax, bx, f * left) - lz / l * q * sin(o); Y[i] = mix(ay, by, f * left) + q * cos(o) - 0.5f * f * k * k; Z[i] = mix(az, bz, f * left) + lx / l * q * sin(o); }
+    }
+    /** Loops wound round an upright middle. */
+    private static void wound(MagicMesh m, float x, float y, float z, float rx, float rz, float high, float on, int loops, int n, int salt, float run, boolean red) {
+        for (int j = 0; j < loops; j++) { float k = clamp(on * loops - j); if (k <= 0) return; float a0 = TAU * rnd(j, salt), h = y + high * (j + 0.7f * rnd(j, salt + 1)) / loops, ta = 0.10f * (rnd(j, salt + 2) - 0.5f), tb = 0.26f * (rnd(j, salt + 3) - 0.5f), g = 1 + 0.10f * rnd(j, salt + 4);
+            for (int i = 0; i < n; i++) { float a = a0 + TAU * 1.03f * k * i / (n - 1f), c = cos(a), s = sin(a); X[i] = x + rx * g * c; Z[i] = z + rz * g * s; Y[i] = h + ta * c + tb * s; } if (red) fate(m, n, 1, 1, run + rnd(j, salt + 5)); else silk(m, n, 1, 1, run + rnd(j, salt + 5)); }
+    }
+    private static void glow(MagicMesh m, float x, float y, float z, float r, int c, float a) { if (a > 0.01f) m.sprite(SOFT, true, x, y, z, r, 0, alpha(c, a)); }
+
+    // ---- Arachne's Web
+    static final float R = 4; private static final int SPOKES = 15, RINGS = 10; static final float PULL = 14;
+    private static float ang(int i) { return TAU * (i + 0.36f * (rnd(i, 11) - 0.5f)) / SPOKES; }
+    /** A place in the web: spoke a (may lie between two), 0 middle .. 1 rim; flat on the ground at first, then pulled up into a bowl that is highest behind the foe. */
+    private static void knot(float a, float f, float len, float up, float t) {
+        float far = 0.5f + 0.5f * cos(a), r = R * (0.92f + 0.07f * sin(a * 3 + 1)), h = (0.45f + 2.7f * (float) Math.pow(far, 1.4f)) * (0.96f + 0.05f * sin(a * 7)), beat = (t - PULL) % 20, wave = t > PULL + 2 ? 0.10f * sin(9 * f + t * 2.2f) * (1 - smooth(beat / 9)) * sin(PI * f) : 0;
+        gx = len + cos(a) * f * r * (1 - 0.10f * up); gz = sin(a) * f * r * (1 - 0.10f * up); gy = -1.45f + h * f * f * up + wave + 0.02f * f;
+    }
+    /** Arachne's Web: ten threads fly from the fingers, lie down round the foe as a wheel, the spiral runs itself in between, and then both fists pull: the rim comes up and the foe hangs in the middle of a bowl of threads. Every second a jerk runs through it. */
+    private static void web(MagicMesh m, float t, float dur, float len) {
+        float up = over(clamp((t - PULL) / 4)), run = t * 0.05f, end = dur - 18, beat = (t - PULL) % 20, lit = t > PULL ? 1 - smooth(beat / 10) : 0; boolean own = own(m);
+        for (int h = 0; h < 2; h++) for (int j = 0; j < 5; j++) {                    // from the ten fingers to the rim
+            float on = ease((t - 2.5f - 0.25f * j) / 4.5f), k = (t - 24 - 1.2f * j - 0.6f * h) / 9; if (on <= 0 || k >= 1) continue; int s = h == 0 ? 2 + j : 13 - j; tip(h, j); float ax = gx, ay = gy, az = gz; knot(ang(s % SPOKES) + (s >= SPOKES ? TAU : 0), 0.99f, len, up, t); float bx = mix(ax, gx, on), by = mix(ay, gy, on) + 1.5f * sin(PI * on) * (1 - on), bz = mix(az, gz, on);
+            pluck = 0.07f * (1 - smooth((t - PULL) / 8)) * smooth((t - PULL + 1) / 1); swing = t * 2.4f; if (k > 0) sprung(14, bx, by, bz, ax, ay, az, k, j); else span(9, ax, ay, az, bx, by, bz, 0.42f * (1 - smooth((t - PULL + 3) / 4)) * on, j); silk(m, k > 0 ? 14 : 9, 1.2f, 1.3f, run * 3 + 0.19f * j + 0.5f * h);
+            if (k <= 0) { knot(ang((s + 7 * h + 1) % SPOKES) + 0.2f, 0.55f + 0.08f * j, len, up, t); span(7, ax, ay, az, mix(ax, gx, on), mix(ay, gy, on) + 0.8f * sin(PI * on) * (1 - on), mix(az, gz, on), 0.30f * (1 - smooth((t - PULL + 3) / 4)) * on, j + 5); fine(m, 7, 1, 1.7f, run * 3 + 0.31f * j); }
+        }
+        pluck = 0;
+        for (int i = 0; i < SPOKES; i++) {                                           // the wheel
+            float on = ease((t - 6 - 1.5f * rnd(i, 21)) / 4), cut = clamp((t - end - 7 * rnd(i, 22)) / 8); if (on <= 0 || cut >= 1) continue; float a = ang(i), g = 1 - cut * cut; int n = m.some(9, 6);
+            for (int q = 0; q < n; q++) { float f = q / (n - 1f) * on * g; knot(a + 0.5f * cut * f * f * sin(6 * f + i), f, len, up * (1 - 0.6f * cut), t); X[q] = gx; Y[q] = gy + 0.35f * cut * f * sin(9 * f); Z[q] = gz; } silk(m, n, 1.25f, 1, -0.05f * (t - PULL) * (lit > 0 ? 1 : 0.3f) + 0.13f * i);
+            if (on >= 1 && cut <= 0) { knot(a, 1, len, up, t); float rx = gx, ry = gy, rz = gz, o = 1.0f + 0.5f * rnd(i, 23), bx = len + cos(a) * (R + o), bz = sin(a) * (R + o); pluck = 0.05f * lit; swing = t * 2.6f; span(4, rx, ry, rz, bx, -1.46f, bz, 0, i); fine(m, 4, 1.1f, 1, run + 0.2f * i); pluck = 0;          // stitched into the ground
+                for (int c = 0; c < 2; c++) { float d = 0.10f * (c == 0 ? 1 : -1); X[0] = bx - 0.10f; Y[0] = -1.475f; Z[0] = bz - d; X[1] = bx + 0.10f; Y[1] = -1.475f; Z[1] = bz + d; strand(m, 2, 1.4f, 1, 0, PLUM, 0xFF3A1A2C, SILK, false); } }
+            if (i % 2 == 0) { float o = R + 1.1f; flung(m, len + cos(a) * o, -1.47f, sin(a) * o, cos(a), sin(a), 0.6f, 0.25f, 0.20f, (t - PULL - rnd(i, 24)) / 12, SOIL, DUST); }
+        }
+        int rings = m.some(RINGS, 5); float whole = rings * SPOKES, at = whole * smooth((t - 7) / 8);      // the spiral that runs itself in
+        for (int i = 0; i < Math.min(whole, at); i++) {
+            int s = i % SPOKES; float cut = clamp((t - end + 3 - 9 * rnd(i, 25)) / 4); if (cut >= 1 || rnd(i, 26) > 0.955f) continue; float f0 = level(i, rings), f1 = level(i + 1, rings), a0 = ang(s), a1 = ang((s + 1) % SPOKES) + (s == SPOKES - 1 ? TAU : 0), on = Math.min(1, at - i);
+            for (int q = 0; q < 3; q++) { float g = q * 0.5f * on; knot(mix(a0, a1, g), mix(f0, f1, g) * (1 - 0.055f * sin(PI * g)), len, up, t); X[q] = gx; Y[q] = gy - 0.03f * sin(PI * g) - cut * cut * 0.8f; Z[q] = gz; } if (i % 2 == 0) silk(m, 3, 0.9f * (1 - cut), 0.5f, 0.08f * t + 0.31f * i); else fine(m, 3, 1.0f * (1 - cut), 0.5f, 0.08f * t + 0.31f * i);
+            if (i >= at - 1.2f && at < whole) glow(m, gx, gy, gz, 0.30f, 0xFFFFC8E4, 0.9f);
+        }
+        float rim = ease((t - PULL + 1) / 3); if (rim > 0) for (int s = 0; s < SPOKES; s++) {               // and a doubled edge that closes it
+            float cut = clamp((t - end - 6 * rnd(s, 27)) / 4), a0 = ang(s), a1 = ang((s + 1) % SPOKES) + (s == SPOKES - 1 ? TAU : 0); if (cut >= 1) continue; for (int q = 0; q < 4; q++) { float g = q / 3f * rim; knot(mix(a0, a1, g), 0.985f - 0.035f * sin(PI * g), len, up, t); X[q] = gx; Y[q] = gy - 0.05f * sin(PI * g) - cut * cut * 0.8f; Z[q] = gz; } silk(m, 4, 1.3f * (1 - cut), 1, 0.08f * t + 0.27f * s); }
+        float hold = ease((t - PULL + 2) / 3) * (1 - smooth((t - end - 3) / 7)); wound(m, len, -1.40f, 0, 0.42f, 0.44f, 1.15f, hold, 7, 11, 31, run * 2, false);                       // round the foe's legs and body
+        if (hold > 0) for (int i = 0; i < 9; i++) { float a = TAU * (i + rnd(i, 41)) / 9; knot(a, 0.42f + 0.2f * rnd(i, 42), len, up, t); float bx = gx, by = gy, bz = gz; pluck = 0.05f * lit; swing = t * 2.6f; span(5, len + 0.42f * cos(a), -1.1f + 0.8f * rnd(i, 43), 0.42f * sin(a), mix(len, bx, hold), mix(-0.8f, by, hold), bz * hold, 0, i); fine(m, 5, 1.1f, 1, run * 2 + 0.3f * i); } pluck = 0;
+        for (int i = 0, n = m.some(16, 8); i < n && lit > 0 && t < end; i++) { float f = 0.2f + 0.8f * rnd(i, 51), w = 1 - Math.min(1, Math.abs(f - beat / 8f) * 4); if (w > 0) { knot(ang(i * 5 % SPOKES), f, len, up, t); glow(m, gx, gy, gz, 0.16f, PEARL, w); } }
+    }
+    private static float level(int i, int rings) { return 0.13f + 0.86f * (float) Math.pow(i / (rings * (float) SPOKES), 0.85f); }
+    /** Past the mark and back: the way a thread is pulled tight. */
+    private static float over(float k) { return k <= 0 ? 0 : k >= 1 ? 1 : 1 - (1 - k) * (1 - k) * cos(k * 5); }
+
+    // ---- Dancing Doll
+    static final float TAUT = 11, LET = 66;
+    /** The joints of the doll as the film's foe has them: head, hands, knees, shoulders (x ahead of the foe, y over its feet, z to the right). In the game: the same places on the hit box. */
+    static final float[][] J = new float[7][3];
+    static float jerk(float x) { x -= (float) Math.floor(x); return x < 0.16f ? smooth(x / 0.16f) : x < 0.5f ? 1 : x < 0.66f ? 1 - smooth((x - 0.5f) / 0.16f) : 0; }
+    /** How far each arm is lifted (0 hangs .. 1 straight up), how high the feet are, how the body rocks. */
+    static float lift(int side, float t) { float on = smooth((t - TAUT) / 2) * (1 - smooth((t - LET) / 3)); return on * (0.42f + 0.50f * jerk(t / 14 + 0.5f * side) - 0.05f * sin(t)); }
+    static float hop(float t) { float on = smooth((t - TAUT) / 2) * (1 - smooth((t - LET - 1) / 3)); return on * (0.16f + 0.16f * Math.abs(sin(PI * t / 7))); }
+    static float rock(float t) { return smooth((t - TAUT) / 2) * (1 - smooth((t - LET) / 4)) * 0.16f * (2 * jerk(t / 14) - 1); }
+    static float knee(int side, float t) { return smooth((t - TAUT) / 2) * (1 - smooth((t - LET) / 3)) * jerk(t / 14 + 0.5f * side + 0.08f); }
+    static void joints(float t) {
+        float y = hop(t), k = rock(t); set(J[0], 0, 1.95f + y, -1.9f * k); for (int s = 0; s < 2; s++) { float e = s == 0 ? 1 : -1, a = PI * lift(s, t); set(J[3 + s], -0.20f - 0.25f * knee(s, t), 0.42f + y + 0.22f * knee(s, t), 0.13f * e - 0.4f * k); set(J[5 + s], 0, 1.45f + y, 0.38f * e - 1.4f * k); set(J[1 + s], -0.10f, 1.40f + y - 0.62f * cos(a), 0.38f * e - 1.4f * k + 0.62f * sin(a) * e); }
+    }
+    private static void set(float[] a, float x, float y, float z) { a[0] = x; a[1] = y; a[2] = z; }
+    /** One beam of the cross over the doll: thread wound tight round nothing, in rows. */
+    private static void beam(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, float w, float on, int rows, int salt) {
+        for (int i = 0; i < rows; i++) {
+            float q = clamp(on * (rows + 4) - i) , c = -half + 2 * half * i / rows, d = -half + 2 * half * (i + 1.02f) / rows, r = w * (0.86f + 0.22f * rnd(i, salt) + (i < 2 || i > rows - 3 ? 0.35f : 0)); if (q <= 0) return; int hi = blend(SILK, PEARL, rnd(i, salt + 1)), lo = i % 2 == 0 ? 0xFF8E3F6C : PLUM;
+            float ux = -dz, uz = dx; for (int k = 0; k <= 4; k++) { float a = TAU * (k * q + 0.5f) / 4, s = sin(a) * r, o = cos(a) * r; int col = k == 0 || k == 4 ? i % 2 == 0 ? hi : SILK : k == 1 ? i % 2 == 0 ? hi : SILK : lo; m.node(x + dx * c + ux * o, y + dy * c + s, z + dz * c + uz * o, .5f, .5f, col); m.node(x + dx * d + ux * o, y + dy * d + s, z + dz * d + uz * o, .5f, .5f, col); } m.net(SOFT, false, 2);
+        }
+    }
+    /** Dancing Doll: ten threads leave the fingers and bite into the foe's joints; over it a cross winds itself out of thread, and from then on it hangs there: when the fingers move, the arms and knees of the foe jerk up. */
+    private static void doll(MagicMesh m, float t, float dur, float len) {
+        joints(t); float over = ease((t - 6) / 6), let = (t - LET) / 11, y0 = -1.5f, high = 3.25f + 0.5f * hop(t) + 0.6f * ease((t - TAUT + 1) / 2), tilt = 1.5f * rock(t), nod = 0.10f * sin(t * 0.45f), gone = clamp((t - LET - 1) / 10);
+        float cx = len, cy = y0 + high, cz = -0.6f * rock(t), run = t * 0.09f; pluck = t < TAUT ? 0 : 0.09f * (1 - smooth((t - TAUT) / 7)) + 0.030f * jerk(t / 7); swing = t * 2.3f;
+        for (int h = 0; h < 2; h++) for (int j = 0; j < 5; j++) {                    // fingers to the cross
+            float on = ease((t - 2 - 0.35f * j - 0.2f * h) / 4.5f); if (on <= 0 || let - 0.03f * j >= 1) continue; tip(h, j); float ax = gx, ay = gy, az = gz, e = h == 0 ? 1 : -1, bx, by, bz; if (j < 3) { float o = e * (1.0f - 0.12f * j); bx = cx; by = cy + o * tilt; bz = cz + o; } else { float o = j == 3 ? 0.7f : -0.7f; bx = cx + o; by = cy + o * nod; bz = cz + 0.1f * e; }
+            int first = h * 5 + j; if (t < TAUT) { float w = smooth((t - 7.5f) / 3.5f); joint(first % 7); bx = mix(len + gx, bx, w); by = mix(y0 + gy, by, w); bz = mix(gz, bz, w); }      // first straight to the foe, then lifted over it
+            bx = mix(ax, bx, on); by = mix(ay, by, on); bz = mix(az, bz, on); if (let > 0.03f * j) sprung(16, ax, ay, az, bx, by, bz, let - 0.03f * j, first); else span(10, ax, ay, az, bx, by, bz, 0.35f * (1 - smooth((t - 9) / 2)), first); silk(m, let > 0.03f * j ? 16 : 10, 1.35f, 1.6f, run * 1.6f + 0.23f * first);
+            if (let <= 0) { span(7, ax, ay, az, mix(bx, cx, 0.35f), by + 0.02f, mix(bz, cz, 0.35f), 0.5f * (1 - smooth((t - 9) / 2)), first + 11); fine(m, 7, 1, 2.1f, run * 2 + 0.37f * first); } }
+        if (over > 0 && gone < 1) { float w = 0.085f * (1 - gone); beam(m, cx, cy - 1.6f * gone * gone, cz, 0, tilt, 1, 1.05f, w, ease((t - 8) / 5) * (1 - gone), m.some(26, 14), 61); beam(m, cx, cy + 0.02f - 1.6f * gone * gone, cz, 1, nod, 0, 0.72f, w * 0.9f, ease((t - 9.5f) / 4) * (1 - gone), m.some(18, 10), 65); }
+        for (int k = 0; k < 7; k++) for (int c = 0; c < (k == 1 || k == 2 ? 2 : 1); c++) {      // the cross to the joints
+            float on = ease((t - 8.5f) / 2.5f); if (on <= 0 || let >= 0.55f) continue; joint(k); float o = k == 0 ? 0 : (k % 2 == 1 ? 1 : -1) * (k < 3 ? 0.98f - 0.05f * c : k < 5 ? 0.45f : 0.62f), ax = cx + (k == 0 ? 0.05f : 0), ay = cy + o * tilt - 0.06f, az = cz + o; if (k > 2 && k < 5) { ax = cx - 0.62f; ay = cy - 0.62f * nod; az = cz + 0.03f * o; }
+            float jx = len + gx + 0.03f * c, jy = y0 + gy, jz = gz + 0.05f * c; if (let > 0) sprung(12, ax, ay - 1.6f * gone * gone, az, jx, jy, jz, let * 1.8f, k); else span(6, mix(jx, ax, on), mix(jy, ay, on), mix(jz, az, on), jx, jy, jz, 0, 20 + k); silk(m, let > 0 ? 12 : 6, 1.25f, 1.1f, run * 2 + 0.4f * k); }
+        pluck = 0; if (t > 6 && let < 0.3f) for (int k = 0; k < 7; k++) { joint(k); float g = 1 - smooth((t - 6.5f - 0.3f * k) / 6); glow(m, len + gx, y0 + gy, gz, 0.10f + 0.20f * g, 0xFFFFD0E6, 0.35f + 0.6f * g); if (k > 0 && k < 5) wound(m, len + gx, y0 + gy - 0.05f, gz, 0.13f, 0.13f, 0.10f, ease((t - 7) / 3), 2, 7, 70 + k, run, false); }
+        for (int i = 0; i < 6; i++) { float beat = TAUT + 7 * i + 3.5f; joint(3 + i % 2); flung(m, len + gx, -1.47f, gz, i % 2 == 0 ? 0.3f : -0.3f, i % 2 == 0 ? 0.9f : -0.9f, 0.7f, 0.2f, 0.20f, (t - beat) / 10, SOIL, DUST); } flung(m, len, -1.47f, 0.2f, -0.4f, 0.9f, 1.0f, 0.3f, 0.26f, (t - LET - 3) / 11, SOIL, DUST); flung(m, len, -1.47f, -0.2f, -0.4f, -0.9f, 1.0f, 0.3f, 0.26f, (t - LET - 3.5f) / 11, SOIL, DUST);
+    }
+    private static void joint(int k) { gx = J[k][0]; gy = J[k][1]; gz = J[k][2]; }
+
+    // ---- Rouge
+    static final float TAP = 73; private static final float PX = 0.034f, CX = 1.15f, CY = -0.42f, SX = -0.10f, SY = -0.10f, SZ = 0.41f;
+    /** The shot of the film's foe: where it is and which way it looks. It would hit; the cat taps it; it is drawn back a little and given another way. */
+    static void shot(float t, float len, float[] o) {
+        float k = t - TAP; if (k <= 0) { set3(o, 1.95f - 1.55f * k, -0.12f, 0.02f, -1, 0, 0); return; }
+        if (k < 6) { float q = smooth(k / 5); set3(o, 1.95f + 2.4f * q, -0.12f + 0.25f * q, 0.02f - 0.3f * q, -1, 0.25f * q, -0.55f * q); return; }
+        float q = Math.min(1, (k - 6) / 9), g = 1 - q, a = g * g * g, b = 3 * g * g * q, c = 3 * g * q * q, d = q * q * q; set3(o, a * 4.35f + b * 1.8f + c * -0.5f + d * -5.5f, a * 0.13f + b * 1.0f + c * 1.2f + d * -1.30f, a * -0.28f + b * -2.2f + c * -2.8f + d * -2.4f, g * g * -2.55f + 2 * g * q * -2.3f + q * q * -5, g * g * 0.87f + 2 * g * q * 0.2f + q * q * -2.5f, g * g * -1.92f + 2 * g * q * -0.6f + q * q * 0.4f);
+    }
+    private static void set3(float[] o, float x, float y, float z, float dx, float dy, float dz) { float l = (float) Math.sqrt(dx * dx + dy * dy + dz * dz); o[0] = x; o[1] = y; o[2] = z; o[3] = dx / l; o[4] = dy / l; o[5] = dz / l; }
+    private static float catX, catY, catZ, catYaw, tailX, tailY, tailZ;
+    /** Where the cat is: on the threads between the hands, on the right shoulder, in the leap. */
+    private static void where(float t, boolean own) {
+        float a = smooth((t - 41) / 6), b = smooth((t - TAP + 5) / 5) * (1 - smooth((t - TAP - 5) / 7)); catX = mix(mix(CX, SX, a), 1.62f, b); catY = mix(mix(CY, SY, a), -0.34f, b) + 0.45f * sin(PI * a) + (b > 0 ? 0.30f * sin(PI * b) : 0); catZ = mix(mix(0, SZ, a), 0.42f, b) + 0.45f * sin(PI * a) + 0.35f * sin(PI * b); catYaw = mix(-PI / 2, PI / 2, smooth((t - 37) / 5)) + (own ? 2.5f : -2.75f) * smooth((t - TAP - 13) / 3);
+    }
+    /** Rouge, the cat of the red thread of fate: she lets red threads run out into the world, pulls them back between her hands, and on that cat's cradle a small red cat is knitted, row by row, from the paws up. When a blow comes that would hit, the cat leaps up and just taps it. For a moment every thread of fate can be seen; the blow is drawn back and goes another way. */
+    private static void rouge(MagicMesh m, float t, float dur, float len) {
+        float run = t * 0.06f, back = smooth((t - 13) / 8), end = dur - 22, un = smooth((t - end) / 15);
+        for (int i = 0, n = m.some(46, 22); i < n; i++) {                            // out into the world and back again
+            float on = ease((t - 2 - 2 * rnd(i, 101)) / 6); if (on <= 0 || t > 22) continue; tip(i % 2, i / 2 % 5); float a = 2.4f * i, e = 0.15f + 1.0f * rnd(i, 102), l = (7 + 6 * rnd(i, 103)) * on * (1 - back), dx = cos(e) * (0.35f + cos(a)) * 0.9f, dy = 0.10f + 0.95f * sin(e) * rnd(i, 104), dz = cos(e) * sin(a) + (i % 2 == 0 ? 0.35f : -0.35f); float hx = mix(gx, CX, back), hy = mix(gy, CY + 0.2f, back), hz = mix(gz, 0, back);
+            pluck = 0.05f; swing = 2 * t + i; span(7, hx, hy, hz, hx + dx * l, Math.max(-1.45f, hy + dy * l), hz + dz * l, 0, i); fate(m, 7, 1.15f, 1.5f, -run * 3 + 0.17f * i); if (i % 3 == 0) glow(m, hx + dx * l * 0.7f, hy + dy * l * 0.7f, hz + dz * l * 0.7f, 0.16f, 0xFFFF4A48, 0.5f * on * (1 - back)); }
+        pluck = 0; float cradle = ease((t - 12) / 5) * (1 - smooth((t - 42) / 5)); if (cradle > 0.02f) for (int j = 0; j < 7; j++) { tip(0, j % 5); float ax = gx, ay = gy, az = gz; tip(1, (4 - j + (j > 4 ? 3 : 0)) % 5); float f = cradle; X[0] = ax; Y[0] = ay; Z[0] = az; X[4] = mix(ax, gx, f); Y[4] = mix(ay, gy, f); Z[4] = mix(az, gz, f); X[2] = mix(X[0], X[4], 0.5f) + (CX - 0.12f + 0.05f * j - mix(ax, gx, 0.5f)) * f; Y[2] = mix(mix(ay, gy, 0.5f), CY - 0.01f, f); Z[2] = mix(Z[0], Z[4], 0.5f); for (int i = 1; i < 4; i += 2) { X[i] = (X[i - 1] + X[i + 1]) / 2; Y[i] = (Y[i - 1] + Y[i + 1]) / 2; Z[i] = (Z[i - 1] + Z[i + 1]) / 2; } fate(m, 5, 1.1f, 1, run * 2 + 0.2f * j); }
+        where(t, own(m)); float knit = smooth((t - 21) / 13) * (1 - un), ball = ease((t - 14) / 6) * (1 - smooth((t - 21) / 11));
+        if (ball > 0.02f) for (int j = 0, n = m.some(15, 9); j < n; j++) { float a = 2.4f * j + 0.25f * t, b = 1.3f * j, r = 0.19f * ball * (0.9f + 0.12f * rnd(j, 111)), ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b); for (int i = 0; i < 11; i++) { float q = TAU * i / 10, u = r * cos(q), v = r * sin(q); X[i] = CX + u * ca - v * sa * cb; Y[i] = CY + 0.20f * ball + 0.62f * knit + v * sb; Z[i] = u * sa + v * ca * cb; } strand(m, 11, 1.7f, 1, run + 0.3f * j, DARKRED, j % 3 == 0 ? 0xFFD2323A : RED, HOT, true); }      // the ball it is knitted from
+        if (knit > 0.01f) {
+            float look = 0.45f * sin(t * 0.13f) * (t > 36 ? 1 : 0), leap = smooth((t - TAP + 5) / 3) * (1 - smooth((t - TAP - 6) / 6)), pat = smooth((t - TAP + 2) / 2) * (1 - smooth((t - TAP - 3) / 4)), glad = smooth((t - TAP - 12) / 2), blink = t % 23 < 1.6f || glad > 0.5f ? 0 : PI;
+            PaintFigure.rest(); PaintFigure.bend(0, -0.45f * leap, 0, 0); PaintFigure.bend(1, 0.10f * sin(t * 0.21f) - 0.2f * glad + 0.25f * leap, look * (1 - leap), 0.16f * glad * sin(t * 0.3f)); PaintFigure.bend(2, blink, 0, 0); PaintFigure.bend(3, -1.75f * Math.max(pat, 0.6f * leap) - 0.5f * smooth((t - 34) / 2) * (1 - smooth((t - 38) / 2)), 0, 0); PaintFigure.bend(4, -0.7f * leap, 0, 0); PaintFigure.bend(5, 0, 0, 0.12f * sin(t * 0.5f)); PaintFigure.bend(6, 0, 0, -0.12f * sin(t * 0.5f)); float w = 0.5f + 0.12f * sin(t * 0.18f); for (int j = 7; j < 10; j++) PaintFigure.bend(j, w, 0.34f * sin(t * 0.15f + j), 0);
+            CAT.draw(m, catX, catY, catZ, PX * (1 + 0.10f * sin(PI * clamp((t - 33) / 5))), catYaw, 0, -1, 17.5f * PX * knit, 0.02f, 0xFFFFFFFF);
+            float row = 17.5f * PX * knit; if (knit < 0.99f && row > 0.02f) { wound(m, catX, catY + row - 0.02f, catZ, 0.17f + 0.05f * sin(row * 9), 0.17f + 0.05f * sin(row * 9), 0.05f, 1, 3, 11, (int) (t * 0.7f) * 3, t * 0.4f, true); float a = t * 2.1f; glow(m, catX + 0.2f * cos(a), catY + row, catZ + 0.2f * sin(a), 0.10f, 0xFFFF8A70, 0.9f); }
+            tailX = catX - 0.42f * sin(catYaw); tailY = catY + 0.30f; tailZ = catZ - 0.42f * cos(catYaw); tip(1, 4); float ty = tailY * (1 - un) + (catY + row) * un; span(12, mix(tailX, catX, un), ty, mix(tailZ, catZ, un), gx, gy, gz, 0.40f * (1 - leap) * (1 - un) + 0.02f, 5); fate(m, 12, 1.3f, 2, run * 3);      // the thread that ties it to her finger
+        }
+        fated(m, t - TAP, len);
+    }
+    /** The tap: for a moment all the threads that hold this moment are seen, right across the world, and one of them is laid another way. */
+    private static void fated(MagicMesh m, float k, float len) {
+        float bound = ease((k + 26) / 6) * (1 - smooth(k / 1.5f)); if (bound > 0.02f) { span(12, len, -0.15f, 0, mix(len, 0.45f, bound), -0.12f, 0.02f, 0, 3); fate(m, 12, 0.8f, 3, k * 0.2f); }      // the way it would have gone
+        if (k <= -0.2f || k > 30) return; float on = ease((k + 0.2f) / 1.6f), off = smooth((k - 9) / 8), run = k * 0.12f;
+        if (off < 1) for (int i = 0, n = m.some(64, 30); i < n; i++) {
+            float a = TAU * rnd(i, 201), e = 1.5f * (rnd(i, 202) - 0.42f), x = 2.5f + 9 * rnd(i, 203) - 3, y = -0.6f + 5.5f * rnd(i, 204) * rnd(i, 205), z = (i % 2 == 0 ? 1 : -1) * (0.9f + 6 * rnd(i, 206)), l = 15 * on * (1 - off * 0.5f), dx = cos(a) * cos(e), dy = 0.6f * sin(e), dz = sin(a) * cos(e), fall = 2.2f * off * off, ox = x - m.eye(0), oy = y - m.eye(1), oz = z - m.eye(2), s = dx * ox + dy * oy + dz * oz, clear = smooth((len(ox - s * dx, oy - s * dy, oz - s * dz) - 0.5f) / 0.9f); if (clear < 0.05f) continue; pluck = 0.10f * (1 - off); swing = k * 2.5f + i;
+            span(7, x - dx * l, Math.max(-1.45f, y - dy * l), z - dz * l, x + dx * l, Math.max(-1.45f, y + dy * l), z + dz * l, fall, i); strand(m, 7, (i % 5 == 0 ? 1.9f : 1.1f) * clear * (1 - off), 2.5f, run * 2 + rnd(i, 207), DARKRED, i % 4 == 0 ? 0xFFD8303A : RED, HOT, i % 3 == 0); if (i % 3 == 0) glow(m, x, y, z, 0.13f + 0.10f * rnd(i, 208), 0xFFFF4A48, 0.8f * on * (1 - off)); }
+        pluck = 0; float lay = ease((k - 2) / 4), gone = smooth((k - 14) / 7); if (lay > 0 && gone < 1) { for (int i = 0; i < 20; i++) { float q = mix(gone, 1, i / 19f) * lay; shot(TAP + 6 + 9 * q, len, PATH); X[i] = PATH[0]; Y[i] = PATH[1]; Z[i] = PATH[2]; } fate(m, 20, 1.5f, 3, run * 3); }      // the way it goes now
+        float ring = k / 7; if (ring > 0 && ring < 1) for (int j = 0; j < 1; j++) { float r = (0.25f + 1.3f * ease(ring)) * (1 - 0.35f * j); for (int i = 0; i < 31; i++) { float a = TAU * i / 30, w = r * (1 + 0.05f * sin(3 * a + 5 * ring)); X[i] = 1.95f + 0.2f * j; Y[i] = -0.12f + w * sin(a); Z[i] = 0.02f + w * cos(a); } fate(m, 31, 1.6f * (1 - ring), 3, k * 0.3f); }
+        glow(m, 1.95f, -0.12f, 0.02f, 0.5f, 0xFFFF6A5A, 1 - smooth(k / 5));
+        shot(TAP + k, len, PATH); if (k < 22) wound(m, PATH[0], PATH[1] - 0.05f, PATH[2], 0.10f, 0.10f, 0.10f, ease(k / 2) * (1 - smooth((k - 14) / 5)), 4, 8, 221, k * 0.2f, true); flung(m, -5.4f, -1.47f, -2.4f, -0.9f, 0.1f, 0.9f, 0.3f, 0.22f, (k - 15) / 11, SOIL, DUST);
+    }
+    static final float[] PATH = new float[6];
+}

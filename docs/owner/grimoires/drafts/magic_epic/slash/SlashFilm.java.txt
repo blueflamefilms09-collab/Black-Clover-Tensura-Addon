@@ -89,7 +89,7 @@ public class SlashFilm extends MagicFilm {
         if (bare) dim = 0; List<Q> q = new ArrayList<>();
         if (t < GONE) { box(q, MARK - .25f, 1.5f, -.25f, MARK + .25f, 2, .25f, 0xFFC9A66B); box(q, MARK - .12f, .75f, -.25f, MARK + .12f, 1.5f, .25f, 0xFF9A7B4C); box(q, MARK - .12f, .8f, -.5f, MARK + .12f, 1.5f, -.25f, 0xFF9A7B4C); box(q, MARK - .12f, .8f, .25f, MARK + .12f, 1.5f, .5f, 0xFF9A7B4C); box(q, MARK - .12f, 0, -.24f, MARK + .12f, .75f, -.01f, 0xFF7A6040); box(q, MARK - .12f, 0, .01f, MARK + .12f, .75f, .24f, 0xFF7A6040); }
         float size = .030f; draw(q); if (dim > 0) for (int i = 0; i < rgb.length; i++) rgb[i] *= 1 - dim;
-        q.clear(); figure(q, t, first); draw(q); // he himself keeps his colours
+        q.clear(); if (page.equals("parrying_blades") && !bare) arrows(q, t); figure(q, t, first); draw(q); // he himself keeps his colours
         worn(t); SlashStage.arms(ARM, at, lift, go);
         m.begin(eye[0] - at, eye[1] - lift, eye[2], rt[0], rt[1], rt[2], up[0], up[1], up[2], 1, 1); if (!bare) st.draw(m, page, part, t, last, SlashFilm.size, LEN, 0); most = Math.max(most, m.quads() + gear);
         for (int i = 0; i < m.quads() * 12; i += 3) { m.pos[i] += at; m.pos[i + 1] += lift; } draw(quads(false)); if (!bare) flashFrame(t - seen);  if (words != null) lay(words);
@@ -114,4 +114,12 @@ public class SlashFilm extends MagicFilm {
         out.flush(); log.println("most faces " + most);
     }
     static int pix(int i) { return q(rgb[i * 3]) << 16 | q(rgb[i * 3 + 1]) << 8 | q(rgb[i * 3 + 2]); } static int q(float v) { return (int) Math.max(0, Math.min(255, v)); }
+    /** The arrows of the film of Parrying Blades: they fly in, are cut in two and fall. */
+    static void arrows(java.util.List q, float t) {
+        for (float[] p : SlashStage.shots()) { float k = t - p[0], c = (float) Math.cos(p[1]), s = -(float) Math.sin(p[1]); if (k < -14) continue;
+            for (int h = 0; h < (k < 0 ? 1 : 2); h++) { float e = Math.max(0, k), fall = Math.max(0.05f - p[2] + 0.02f, 0.10f * e * (h == 0 ? 1 : 0.6f) - 0.05f * e * e), lie = Math.min(e, (float) (1 + Math.sqrt(1 + 20 * p[2]))), d = SlashStage.reach() + 1.7f * Math.max(0, -k) - (h == 0 ? 0.03f : -0.05f) * lie, turn = k < 0 ? 0 : (h == 0 ? 0.35f : -0.28f) * lie, side = (h == 0 ? 0.05f : -0.06f) * lie, ct = (float) Math.cos(turn), st = (float) Math.sin(turn);
+                float[] at = {c * d - s * side, p[2] + fall, s * d + c * side}, dir = {-c * ct, st, -s * ct}, u = {c * st, ct, s * st}, w = {-s, 0, c};
+                if (k < 0 || h == 0) case1(q, at, dir, w, u, k < 0 ? -.40f : -.05f, .40f, .022f, .022f, 0xFF8A6A42); if (k < 0 || h == 0) case1(q, at, dir, w, u, .40f, .50f, .030f, .030f, 0xFFC9CED6);
+                if (k < 0 || h == 1) { case1(q, at, dir, w, u, -.45f, .0f, .022f, .022f, 0xFF8A6A42); case1(q, at, dir, w, u, -.50f, -.28f, .012f, .085f, 0xFFF0F0F0); } } }
+    }
 }
