@@ -78,6 +78,15 @@ class MagicArtsTest {
         assertTrue(lance.shot() && !prison.shot());
         assertTrue(lance.more().get(0).body() && !lance.more().get(0).level() && lance.more().get(0).blocks() == 24);
         assertTrue(fangs.more().get(0).level());
+        SpellArts.Row blades = row("judgment"), speed = row("light_speed");                    // !prop: the drawing takes the place of what the page puts into the world, on clients that show it
+        assertTrue(blades.prop() && !speed.prop());
+        int at = SpellArts.ROWS.indexOf(blades);
+        SpellArts.during(SpellArts.of("book_light", "judgment", 0), () -> { assertEquals(at, SpellArts.propRow()); return true; });
+        SpellArts.during(SpellArts.of("book_light", "light_speed", 0), () -> { assertEquals(-1, SpellArts.propRow()); return true; });
+        assertEquals(-1, SpellArts.propRow());
+        assertFalse(SpellArts.hidesProp(at) || SpellArts.hidesProp(-1) || SpellArts.hidesProp(9999));
+        SpellArts.show(SpellArts.arts());
+        try { assertTrue(SpellArts.hidesProp(at)); } finally { SpellArts.show(java.util.Set.of()); }
         SpellArts.Use held = prison.uses()[com.newuniverse.nusmp.vfx.VfxShape.ICE_FX2.ordinal()];
         assertEquals(74, held.lasts(60)); assertEquals(45, lance.more().get(0).lasts(20)); assertEquals(18, new SpellArts.Use(0, 1, 0, false, -1, false, false, SpellArts.Use.CAST).lasts(18));
         SpellArts.Use coffin = row("ultimate_ice").more().get(0);

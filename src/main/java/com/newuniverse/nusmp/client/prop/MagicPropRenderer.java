@@ -34,7 +34,7 @@ public class MagicPropRenderer extends EntityRenderer<MagicPropEntity> {
     @Override
     public void render(MagicPropEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         PropPainter painter = PropPainters.get(e.kind());
-        if (painter == null) return;
+        if (painter == null || com.newuniverse.nusmp.vfx.SpellArts.hidesProp(e.art())) return;
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial, e.yRotO, e.getYRot())));
         try {
