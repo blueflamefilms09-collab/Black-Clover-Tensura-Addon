@@ -13,3 +13,4 @@ copycat_pounce IMITATION_FX1=cast:26
 hall_of_echoes IMITATION_FX3=zone*3:88! MAGIC_CIRCLE=hide
 chorus_of_copies IMITATION_FX3=zone*3:40
 perfect_reproduction IMITATION_FX3=zone*3:48
+ultimate_copy SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
