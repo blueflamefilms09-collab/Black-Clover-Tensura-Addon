@@ -17,6 +17,9 @@
 - **CHANGED:** forms count in fights between players, never past 40 % of the other's health with one press. A whole held Ki Wave keeps to that limit too. As before: `formsInPvp = false`.
 - Admins: `/saiyan transform <player> <form|base>`. All settings: `config/anime_multiverse/saiyan_races.toml`.
 
+### Djinns
+- **FIXED:** the last 13 light Djinns no longer have hand sparks piling up over the chest. Their other effects stay.
+
 ## 7.88.0: the kingdoms' and Lucifero's armours, dark Djinn armour, fair Saiyan fights
 
 ### Armour

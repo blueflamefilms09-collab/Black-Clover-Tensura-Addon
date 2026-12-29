@@ -739,18 +739,10 @@ public final class DjinnEngine {
     // ================================================================ trail
     private static void trail(ServerPlayer p, DjinnState s) {
         Djinn d = s.djinn();
-        if (d == null || DjinnLook.actsItself(d, DarkDjinn.active(s))) return;                                                   // its armour carries its own solid element; flat motes would cover it
+        if (d == null || s.phase() < DjinnPhaseRules.FULL || DjinnLook.actsItself(d, DarkDjinn.active(s))) return;               // its armour carries its own solid element; flat motes would cover it
         ServerLevel l = p.serverLevel();
-        boolean full = s.phase() >= DjinnPhaseRules.FULL;
-        if (!DarkDjinn.active(s) && !DjinnLook.ownEntrance(d, false)) {                 // these motes pile up on the chest, over the plates and the weapon
-            Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.8)).add(0, -0.5, 0);
-            DjinnFx.tinted(l, d.glow(), hand.x, hand.y, hand.z, 2, 0.1, 0.1, 0.1, 0.0);
-            DjinnFx.themed(l, d.affinity(), hand.x, hand.y, hand.z, 1, 0.12, 0.12, 0.12, 0.01);
-        }
-        if (full) {
-            DjinnFx.themed(l, d.affinity(), p.getX(), p.getY() + 1.0, p.getZ(), 3, 0.4, 0.7, 0.4, 0.02);
-            DjinnFx.tinted(l, d.color(), p.getX(), p.getY() + 0.2, p.getZ(), 2, 0.3, 0.1, 0.3, 0.0);
-        }
+        DjinnFx.themed(l, d.affinity(), p.getX(), p.getY() + 1.0, p.getZ(), 3, 0.4, 0.7, 0.4, 0.02);
+        DjinnFx.tinted(l, d.color(), p.getX(), p.getY() + 0.2, p.getZ(), 2, 0.3, 0.1, 0.3, 0.0);
     }
 
     // ================================================================ Extreme Magic
