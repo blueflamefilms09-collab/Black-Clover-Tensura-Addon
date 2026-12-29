@@ -1,4 +1,5 @@
 import sys; sys.path.insert(0,'/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
+import spell_lib; spell_lib.K = 1.55
 def ramp(k, s): R[k] = np.array([[int(h[i:i+2], 16) for i in (0, 2, 4)] for h in s.split()], float)
 ramp('pfur', '1A0828 34104A 521E72 723494 9654B8')
 ramp('pale', '6E5A86 A08AB8 CCBCE0 ECE2F8 FFFFFF')
@@ -190,3 +191,42 @@ for s in (-1, 1):
     box(n, s * 2.8, -.5, 2.4, 2.2, 1, 3, 'mask', rot=(0, s * 40, 0))
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+
+# painted swatches below the figures: four pixel clouds (64x64 at y 384), a liquid band (256), a drop (320), a pool (0,448), white (448,448)
+import numpy as np
+from PIL import Image
+out = sys.argv[1] + '/magic_kit_draft.png'; im = np.array(Image.open(out).convert('RGBA')); assert not im[384:, :, 3].any()
+g = np.random.default_rng(31)
+pal = np.array([[int(h[i:i+2], 16) for i in (0, 2, 4)] for h in '6C6874 87838E A29EAA BEBAC4 D6D2DC EAE7EF FBFAFD'.split()], np.uint8)
+def noise(n, c): return np.kron(g.random((n // c + 1, n // c + 1)), np.ones((c, c)))[:n, :n]
+up = lambda q: np.kron(q, np.ones((2, 2) + (1,) * (q.ndim - 2)))
+def cloud(k):
+    y, x = np.mgrid[0:32, 0:32] + .5
+    wx = x + (noise(32, 4) - .5) * 5 + np.sin(y * .45 + k) * 1.6; wy = y + (noise(32, 4) - .5) * 4 + np.sin(x * .38 + 2 * k) * 1.4
+    f = np.zeros((32, 32))
+    for cx, cy, r in [(16, 17, 9.5), (10.5, 19, 6.5), (21.5, 18, 6.8), (13, 11.5, 6), (20, 11, 5.2)]:
+        cx += g.uniform(-1.5, 1.5); cy += g.uniform(-1.5, 1.5); f += np.clip(1 - np.hypot(wx - cx, wy - cy) / (r * 1.25), 0, 1) ** 1.5
+    v = .50 + (f - np.roll(f, 3, 0)) * .55 - (y - 16) / 55 + (noise(32, 2) - .5) * .22 + (noise(32, 4) - .5) * .18
+    h = np.clip((f - .10) / .45 + (noise(32, 2) - .5) * .7, 0, 1); a = np.where(h > .06, 70 + 185 * h, 0); a[[0, -1]] = 0; a[:, [0, -1]] = 0
+    im[384:448, k * 64:k * 64 + 64, :3] = up(pal[(np.clip(v, 0, .999) * 7).astype(int)]); im[384:448, k * 64:k * 64 + 64, 3] = up(a)
+for k in range(4): cloud(k)
+# liquid: a wet band (u along the flow): ragged dark rim, a bright streak, dark bubbles with a glint
+v = .62 + .0 * np.zeros((32, 32)); y, x = np.mgrid[0:32, 0:32] + .5
+v = .58 + .14 * np.sin(x * .5 + np.sin(y * .4) * 2) + (noise(32, 2) - .5) * .16 - .26 * (np.abs(y - 16) > 10)
+v[(np.abs(y - 10 - 1.5 * np.sin(x * .4)) < 1.4)] = .98
+a = np.where(np.abs(y - 16 - 1.2 * np.sin(x * .7)) < 14 - 3 * noise(32, 2), 255, 0)
+for bx, by, r in [(7, 18, 3), (19, 21, 4), (26, 14, 2.2), (13, 24, 2)]:
+    d = np.hypot(x - bx, y - by); v[d < r] = .16; v[(d < r) & (d > r - 1.1)] = .42; v[np.hypot(x - bx + r * .4, y - by + r * .4) < .9] = .99
+im[384:448, 256:320, :3] = up(pal[(np.clip(v, 0, .999) * 7).astype(int)]); im[384:448, 256:320, 3] = up(a)
+y, x = np.mgrid[0:16, 0:16] + .5; d = np.hypot(x - 8, y - 8)
+sp = np.zeros((16, 16, 4), np.uint8); sp[d < 7] = (110, 106, 120, 255); sp[d < 5.4] = (222, 218, 228, 255); sp[np.hypot(x - 6, y - 6) < 2.2] = (255, 255, 255, 255)
+im[384:400, 320:336] = sp
+# pool: an uneven puddle, darker rim, bubbles
+y, x = np.mgrid[0:32, 0:32] + .5; an = np.arctan2(y - 16, x - 16); d = np.hypot(x - 16, y - 16)
+edge = 12.5 + 2 * np.sin(an * 3 + 1) + 1.3 * np.sin(an * 7) + (noise(32, 2) - .5) * 2.5
+v = .55 + (noise(32, 4) - .5) * .28 + (noise(32, 2) - .5) * .14; v[d > edge - 2.2] = .24
+for k in range(9):
+    bx, by = g.uniform(8, 24, 2); r = g.uniform(1.1, 2.6); q = np.hypot(x - bx, y - by); v[q < r] = .80; v[q < r - 1] = .34; v[np.hypot(x - bx + r * .35, y - by + r * .35) < .8] = .99
+im[448:512, 0:64, :3] = up(pal[(np.clip(v, 0, .999) * 7).astype(int)]); im[448:512, 0:64, 3] = up(np.where(d < edge, 255, 0))
+im[448:464, 448:464] = 255
+Image.fromarray(im).save(out, optimize=True)
