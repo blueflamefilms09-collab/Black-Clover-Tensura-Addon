@@ -1,11 +1,11 @@
 """Blocky figures of Curse-Warding Magic, built, lit and baked in Blender through spell_lib (front +z, up +y)."""
 import sys; sys.path.insert(0,'/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
 def ramp(k, s): R[k] = np.array([[int(h[i:i+2], 16) for i in (0, 2, 4)] for h in s.split()], float)
-ramp('ink', '08030A 120710 1E0C18 2C1422 3E1E30')
-ramp('wine', '22040E 3E0818 5E0E24 821832 A82A44')
-ramp('blood', '4A0012 8A0424 C40C36 F02A52 FF6E88')
-ramp('bone', '6A5C4A 948468 BEAE90 E2D6BC F6EEDC FFFCF2')
-ramp('glow', 'F02050 FF5074 FF8CA4 FFC4D0 FFF0F4')
+ramp('ink', '08030A 120A1C 1C1030 2A1A44 3A2860')
+ramp('wine', '1E0C3A 2E1458 46207A 62309C 8448BE')
+ramp('blood', '40208A 6A3CC0 9460E8 B68CF6 D4B8FF')
+ramp('bone', '6A6478 948CA4 BEB6CE DCD6E8 EEEAF6 FCFAFF')
+ramp('glow', 'A070F0 BC94FA D4B8FF E8DAFF F8F4FF')
 ramp('slate', '1A141C 2A222E 3E3444 564A5C 726478')
 ramp('skin', '8A7A80 B4A4A8 D8CACC F0E6E6 FFF8F6')
 
@@ -123,3 +123,39 @@ for s in (-1, 1):
 box(f0, 0, 10.6, 0, 6, 2, 2, 'ink'); box(f0, 0, 12.6, 0, 2.4, 3, 1.6, 'bone'); box(f0, 0, 10.8, 1.2, 2, 2, .8, 'glow', rot=(0, 0, 45)); box(f0, 0, -12.8, 0, 3, 2.4, 1.6, 'ink')
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+from PIL import Image, ImageDraw
+im = np.array(Image.open(sys.argv[1] + '/magic_kit_draft.png').convert('RGBA')); assert not im[352:].any(), 'sheet rows taken'
+g = np.random.default_rng(3); y, x = np.mgrid[0:32, 0:32].astype(float)
+def put(u, pal, v):
+    p = ramp_(pal); o = np.zeros((32, 32, 4), np.uint8); o[..., :3] = p[np.clip((v * len(p)).astype(int), 0, len(p) - 1)]; o[..., 3] = 255; im[448:480, u:u + 32] = o
+def ramp_(s): return np.array([[int(h[i:i+2], 16) for i in (0, 2, 4)] for h in s.split()])
+v = .62 + (g.random((32, 32)) - .5) * .2 - .22 * (((x + y) % 8) < 2)
+put(0, '9460E8 B68CF6 D4B8FF F8F4FF', v)              # lilac
+put(32, '46207A 6A3CC0 9460E8 B68CF6', v)             # violet
+put(64, '0C0618 1C1030 2A1A44', v)                    # deep
+put(96, 'E8DAFF F8F4FF FFFFFF', g.random((32, 32)))   # light
+put(128, '08030A 120A1C 1C1030', v)                   # ink
+put(160, 'BEB6CE DCD6E8 EEEAF6 FCFAFF', v)            # pale
+put(192, 'FFFFFF', x * 0)
+# two tapes of 16 invented glyphs, 32 px each: bare light writing (y 352) and writing on an ink band with violet edges (y 384)
+def glyphs(seed):
+    r = np.random.default_rng(seed); out = []
+    while len(out) < 16:
+        a = np.zeros((7, 5), bool)
+        for _ in range(int(r.integers(3, 6))):
+            if r.random() < .5: c = int(r.integers(0, 5)); p, q = sorted(r.integers(0, 7, 2)); a[p:q + 1, c] = True
+            else: row = int(r.integers(0, 7)); p, q = sorted(r.integers(0, 5, 2)); a[row, p:q + 1] = True
+        if r.random() < .4: d = int(r.integers(0, 3)); [a.__setitem__((d + i, i), True) for i in range(5)]
+        if 9 <= a.sum() <= 19: out.append(a)
+    return out
+for k, a in enumerate(glyphs(11)):
+    big = np.kron(a, np.ones((4, 4))).astype(bool)          # 28 x 20
+    big = np.pad(big, ((2, 2), (6, 6)))
+    halo = big.copy()
+    for ax in (0, 1):
+        for s in (-2, 2): halo |= np.roll(big, s, ax)
+    cell = np.zeros((32, 32, 4), np.uint8); cell[halo] = (106, 60, 192, 210); cell[big] = (244, 236, 255, 255)
+    im[352:384, k * 32:k * 32 + 32] = cell
+    band = np.zeros((32, 32, 4), np.uint8); band[2:30] = (24, 12, 44, 215); band[2:5] = (148, 96, 232, 255); band[27:30] = (148, 96, 232, 255); band[big] = (232, 218, 255, 255)
+    im[384:416, k * 32:k * 32 + 32] = band
+Image.fromarray(im).save(sys.argv[1] + '/magic_kit_draft.png', optimize=True)

@@ -14,3 +14,4 @@ spell_severing_curse CURSE_WARDING_FX1=cast CURSE_WARDING_FX3=burst*2
 quickening_curse CURSE_WARDING_FX3=burst
 detonation_hex CURSE_WARDING_FX3=burst
 rune_field MAGIC_CIRCLE=hide CURSE_WARDING_FX2=zone!*3:105
+ultimate_cursewarding CURSE_WARDING_FX2=hide CURSE_WARDING_FX3=hide VORTEX=hide +front~s:282
