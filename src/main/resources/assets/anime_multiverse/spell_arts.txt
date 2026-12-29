@@ -594,6 +594,7 @@ briar_whirl BLOOM_WHIRL=burst
 healing_rose BLOOM_HEAL=zone
 wild_rose_thicket BLOOM_THICKET=zone +run@24:40
 queen_of_briars BLOOM_QUEEN=burst:1200 BLOOM_LASH=cast
+ultimate_briar BRIAR_FX2=hide BRIAR_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:262
 @ demon_ice book_demon_ice
 demon_ice_strike DEMON_ICE_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst*2.6
 demon_ice_shards DEMON_ICE_FX1=cast!:16 MAGIC_CIRCLE_EXPLOSION=burst*3
