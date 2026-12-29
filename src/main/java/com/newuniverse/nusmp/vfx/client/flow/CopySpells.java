@@ -12,7 +12,7 @@ final class CopySpells extends MagicArt {
     private static final float HX = 0.70f, HY = -0.34f, HZ = 0.36f;
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         clear(); G = -1.55f; switch (spell) {
-            case BOLT -> bolt(m, t, dur, len); case VOLLEY -> volley(m, t, dur, len); case STRIKE -> strike(m, t, dur, len); case STEP -> { int q = m.quads(); step(m, t, dur, len); OwnEye.ahead(m, q, len, 1.8f); } case DELAYED -> punch(m, t, dur, len); case FAN -> fan(m, t, dur, len); case FETTERS -> fetters(m, t, dur, len); case POUNCE -> pounce(m, t, dur, len); default -> { return false; }
+            case BOLT -> bolt(m, t, dur, len); case VOLLEY -> volley(m, t, dur, len); case STRIKE -> strike(m, t, dur, len); case STEP -> { G = -0.98f; int q = m.quads(); step(m, t, dur, len); OwnEye.ahead(m, q, len, 1.8f); } case DELAYED -> punch(m, t, dur, len); case FAN -> fan(m, t, dur, len); case FETTERS -> fetters(m, t, dur, len); case POUNCE -> pounce(m, t, dur, len); default -> { return false; }
         } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
