@@ -56,7 +56,7 @@ In first person show the right forearm and the weapon, the left forearm only whi
 | 90 | stands | 0 / 0 | 0 / 0 | 0 | 22 / -70 | -20 / -78 | 2 / -2 | -2 / 0 | 88 | 0 | 0.1 |
 
 Zephyr lasts 600 ticks in the game: after tick 80 hold the row of tick 80; the last 18 ticks are the end of the form.
-Camera: storm shakes from tick 9.5 for about 22 ticks, getting weaker; zephyr one hard shake at 32.6 (9 ticks); boreas a small one at 21.6 and the big one at 40.6 (14 ticks). Colour: everything loses colour towards green-grey while the blow lands, back within 14 ticks. No shake or colour change for other players far away.
+Camera: storm shakes from tick 9.5 for about 22 ticks, getting weaker; zephyr one hard shake at 32.6 (9 ticks); boreas a small one at 21.6 and the big one at 40.6 (14 ticks). Colour (light rule): full daylight, except at the hit: a quarter darker at most, for 8 ticks. Only the ultimate darkens during its wind-up, by a third at most, and is bright again when it lets go.
 
 ## spirit_of_euros
 
