@@ -1,0 +1,5 @@
+# Charmy: what the pictures show (addresses of the stills: ref/addresses.txt)
+- Ep. 105, 16.50-18.59: head sheep chef (curled horns, beard, toque, blue neckerchief) chops with a cleaver; five sheep chefs round ONE table (stew on a glowing stove, steak, tomatoes, dough); sheep stand behind each friend, hold them and feed them; the eater then blazes in the aura of their OWN magic: magic power is back.
+- Ep. 114, 08.40-08.43: small chefs carry plates through the crowd. 12.25: giant sheep, brown horns, glowing white eyes, Charmy sits in its wool. 13.33: grimoire half white cotton, half brown fur with crossed fork and knife. 14.30-16.15: giant wolf, grey-white shaggy fur, yellow eyes, scar, red napkin, silver fork and knife in its claws, sucks whole painted creatures and landscapes into its mouth; grown Charmy in an orange aura strikes with fists.
+- Texts (Wikipedia, season pages): 25 and 45 giant sheep strikes / crushes, 48 sheep chef makes a smoke screen, 53 cotton as a springboard, 113 and 137 food brings mana back, 164 hair magic is cooked and eaten.
+- Fetched, not yet looked at: 25, 45, 48, 82, 113, 137.

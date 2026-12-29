@@ -1124,3 +1124,7 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - **Left out:** the 94 magics that wear no armour in the anime (`armour_policy.json`, NONE), the guard pages of basic grimoires, Unite Canis x Equus (a 15 second burst). Already in the mod but not from the anime: Gnome Plate, Mermaid Form's land tail, Black Dragon Form, Primal Beast Form as an armour.
 - **Settings** (`armour-times-server.toml`): `timed` (false = the old way for all of it), `seconds`, `secondsMastered`. **Admin:** `/multiverse armour left <player> | set <player> <seconds>`. Self-test `armourtime.forms`.
 - **Cost:** one number compared per wearer per second. A worn Zephyr: one small box search for shots every 4 ticks and one effect packet per 5 seconds, as before while it ran.
+
+## Star, second try: the star itself (29 Dec; a drawing, waits for the owner's yes)
+- NEW film `previews/epic_star_light_1.mp4`, draft `drafts/magic_epic/star2/`: a ball of 210 needles of light in real depth, Yuno's ice blue and violet, the basic one white and gold. 533 faces at most, 85 in the reduced mode. Next: Stellar Star Rain and the other Star spells with it.
+- Cotton and Food: what each page should do, `cotton_food_functions.md` (proposal).

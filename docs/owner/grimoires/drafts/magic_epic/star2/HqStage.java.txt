@@ -1,0 +1,9 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+/** For the film only: tells the drawing where the hand is. */
+public class HqStage { public static void hand(float x, float y, float z) { HqStarLight.hand[0] = x; HqStarLight.hand[1] = y; HqStarLight.hand[2] = z; }
+    public static float[] star(float t) { float[] o = new float[3]; HqStarLight.path(t, o); return o; }
+    public static float dusk(float t) { return HqStarLight.dusk(t); }
+    public static float burn(float t) { return HqStarLight.burn(t); }
+    public static int[] tone(String page) { return page.contains("basic") ? new int[]{255, 214, 140} : new int[]{150, 205, 255}; }
+}
