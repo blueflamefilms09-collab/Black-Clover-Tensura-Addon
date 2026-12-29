@@ -3,6 +3,8 @@ package com.newuniverse.nusmp.prop;
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.book.SpellRuntime;
 import com.newuniverse.nusmp.vfx.EarthFxStyle;
+import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.tensura.damage.TensuraDamageTypes;
@@ -25,6 +27,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -129,8 +132,12 @@ public final class EarthConstructProps {
 
     // ------------------------------------------------------------------ the behaviour
     private static final class Behavior implements MagicProps.Behavior {
+        /** The page that made a construct, so that its blows and its end show that page's look. Weak: one that is unloaded never ends. Server thread only. */
+        private final Map<MagicPropEntity, SpellArts.Cast> page = new WeakHashMap<>();
+
         @Override
         public void init(MagicPropEntity e, ServerLevel sl) {
+            if (SpellArts.now() != null) page.put(e, SpellArts.now());
             float s = e.scale();
             int type = EarthConstruct.type(e.param());
             switch (type) {
@@ -155,7 +162,9 @@ public final class EarthConstructProps {
         }
 
         @Override
-        public void tick(MagicPropEntity e, ServerLevel sl) {
+        public void tick(MagicPropEntity e, ServerLevel sl) { SpellArts.during(page.get(e), () -> { act(e, sl); return true; }); }
+
+        private void act(MagicPropEntity e, ServerLevel sl) {
             LivingEntity owner = e.owner();
             int type = EarthConstruct.type(e.param());
             if (owner == null || !owner.isAlive()) { e.expire(); return; }
@@ -178,7 +187,12 @@ public final class EarthConstructProps {
             int type = EarthConstruct.type(e.param());
             float s = e.scale();
             PIERCED.remove(e.getId());
-            fx(sl, EarthConstruct.style(type), VfxShape.EARTHFAM_BURST, e.position().add(0, 0.4, 0), e.position().add(0, 1.6, 0), 26, type >= EarthConstruct.BOULDER ? 0.9f * s : 1.3f * s);
+            SpellArts.Cast cast = page.remove(e);
+            SpellArts.during(cast, () -> { fx(sl, EarthConstruct.style(type), VfxShape.EARTHFAM_BURST, e.position().add(0, 0.4, 0), e.position().add(0, 1.6, 0), 26, type >= EarthConstruct.BOULDER ? 0.9f * s : 1.3f * s); return true; });
+            if (type == EarthConstruct.CAGE && e.maxLife() - e.life() > 18) {                         // opened early: its drawing falls apart now, not when it would have
+                VfxSpawn.stop(sl, cast, e.position(), null, 0);
+                VfxSpawn.extra(sl, cast, SpellLooks.BURST, null, e.position().add(0, 1, 0), 16, s);
+            }
         }
 
         // ---------------------------------------------------------------- golem, titan, sentinel, sphinx
