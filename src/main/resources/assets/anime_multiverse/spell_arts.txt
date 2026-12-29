@@ -389,3 +389,16 @@ mist_ambush MIST_FX1=cast:22
 mist_cloak MIST_FX2=hide +front*1.6:44
 sea_of_fog MIST_FX2=zone
 ultimate_mist SOUL_VORTEX=hide MIST_MAGIC=hide +front~s*0.9 +frontburst~0*0.5:60 +frontburst~10*0.3:40 +frontburst~20*0.3:40
+@ shadow book_shadow
+shadow_needles THREAD_LINE=hide +cast@20>:14
+grasping_hands SHADOW_POOL=zone +burst:20
+shadow_slip SHADOW_UNITE=cast:16
+umbral_shroud SHADOW_UNITE=zone
+doppelganger SHADOW_POOL=cast:20
+shadow_eruption SHADOW_POOL=zone
+veil_of_night DARKFX_BURST=cast:26
+shadow_double MIRROR_PANE=burst
+shadow_realm SHADOW_POOL=zone
+endless_night DARKFX_ZONE=zone MAGIC_CIRCLE=hide +burst:20
+shadow_prison SHADOW_POOL=zone +burst:20
+ultimate_shadow SHADOW_POOL=hide SHADOW_UNITE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~-40:110
