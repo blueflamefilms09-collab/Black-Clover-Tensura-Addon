@@ -18,6 +18,7 @@ final class GelSpells extends MagicArt {
     private static final float[] E = new float[9];                                  // the way a lump is turned: ahead, up, side
 
     @Override String[] pages() { return PAGES; }
+    @Override boolean turns(int spell) { return spell == 7; }
     @Override float blow(int spell, float dur) { return spell == 15 && dur > 150 + 20 ? 150 : -1; }
     static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 
