@@ -36,7 +36,7 @@ public final class LockConfig {
                 .defineInRange("runeAfterSeconds", 60, 5, 3600);
         IDLE_RUNE_SECONDS = b.comment("Seconds before the rune appears when the room is idle (no hostile creature of the fight is alive) or the seal cannot be beaten by the party present.")
                 .defineInRange("idleRuneSeconds", 15, 1, 3600);
-        RESCUE_MINUTES = b.comment("Minutes a party may sit in a sealed room with no hostile alive before the System opens the seal by itself (the automatic rescue).")
+        RESCUE_MINUTES = b.comment("Minutes a party may sit in a sealed room with no hostile alive before the dungeon opens the seal by itself (the automatic rescue).")
                 .defineInRange("rescueMinutes", 5, 1, 120);
         MAX_SEAL_SECONDS = b.comment("The longest any seal (trial chamber or mechanic) may stay closed, in seconds. Then it opens whatever is happening.")
                 .defineInRange("maxSealSeconds", 600, 30, 7200);

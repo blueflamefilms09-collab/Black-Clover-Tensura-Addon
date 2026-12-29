@@ -144,6 +144,7 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `mega.stairs_earned` | (none) | A player opens a dungeon floor's sealed stairs by its goal (not by waiting): labyrinth/mega/goal/DungeonGoals |
 | `mega.elite` | (none) | A player defeats a dungeon elite: labyrinth/mega/enc/FloorElite |
 | `mega.path` | `hard`, `cursed` | A player takes a hard or cursed path at the stairs: labyrinth/mega/path/DungeonPaths |
+| `wings.fly` | level `0` to `3` | A player flies with armour that has wings: wings/WingFlight |
 | `mega.twist` | `sealed`, `restless`, `crowned`, `vengeful`, `bloodthirst` | A player comes into another ten floors of the dungeon: labyrinth/mega/twist/FloorTwists |
 | `mega.new_monster` | `goblin_raider`, `grave_guard`, `swallower_slime`, `bonemask_wolf`, `stair_cutpurse`, `hollow_knight` | A player defeats one of the six monsters of floors 1 to 20: labyrinth/mega/foundry/FoundryMobEntity |
 | `mega.room_goal` | `hold`, `crystals`, `survive`, `hunt` | A locked room opens because its goal was reached, for everybody in it: labyrinth/mega/lockdown/LockdownBarrierBlockEntity |

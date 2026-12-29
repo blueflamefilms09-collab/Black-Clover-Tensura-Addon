@@ -60,7 +60,6 @@ class FloorInfoTextTest {
     @Test void noKeyClashesWithAnOlderOne() {
         for (String k : all().keySet()) {
             assertFalse(SystemText.all().containsKey(k), "already in SystemText: " + k);
-            assertNull(PointsText.englishOrNull(k), "already in PointsText: " + k);
         }
         for (String k : FloorInfoText.all().keySet()) assertNull(LockText.englishOrNull(k), "in both maps: " + k);
     }

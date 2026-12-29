@@ -46,7 +46,7 @@ Line numbers are those of the code as it was at the start of 1.94.0 (commit 6748
 
 ## The discovery path (hidden is not invisible)
 
-* **Announcement** (`RiftService.announce`), to every delver within 48 blocks of a new rift: the action-bar line, a chat line "[SYSTEM] A rift opened N blocks to the north-east. Walk into the tear, or right-click it,
+* **Announcement** (`RiftService.announce`), to every delver within 48 blocks of a new rift: the action-bar line, a chat line "[DUNGEON] A rift opened N blocks to the north-east. Walk into the tear, or right-click it,
   to step through; it closes in a few minutes.", the System's pop-up ("A RIFT HAS OPENED NEARBY", `SystemText.TOAST_RIFT_NEAR`), and the map mods' waypoint line (`MapShare.rift`, opt-in, rate limited, as before).
 * **Beacon** (`RiftService.beacon`, every 2 seconds per open rift, only when a delver is near): a faint amethyst chime (heard within about 20 blocks; deeper for a pocket) and a rising wisp of Light/Dark Rukh
   particles sent to delvers up to 64 blocks away (a normal particle packet stops at 32), so a tear can be followed in the dark.

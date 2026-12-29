@@ -1,6 +1,5 @@
 package com.newuniverse.nusmp.client.ui.move;
 
-import com.newuniverse.nusmp.client.mega.system.OverlayDrag;
 import com.newuniverse.nusmp.client.ui.move.GuiMoveMath.Place;
 import com.newuniverse.nusmp.client.ui.move.GuiMoveMath.Rect;
 import org.junit.jupiter.api.Test;
@@ -11,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Why: the layout arithmetic of GUI Move cannot be seen until the game runs, so it is pinned to the pixel here: anchors, the 24-pixel clamp, snapping, scale limits and the
- * order of the two sizes, the migration of the System window's old offsets, the stability of a saved place when the window or the GUI scale changes, and the mouse
+ * order of the two sizes, the stability of a saved place when the window or the GUI scale changes, and the mouse
  * transform of a moved element.
  */
 class GuiMoveMathTest {
@@ -225,34 +224,6 @@ class GuiMoveMathTest {
     }
 
     // ---------------------------------------------------------------- the System window's old offsets
-    @Test
-    void theOldSystemPlaceLandsOnExactlyTheSameSpot() {
-        int panelW = 164, panelH = 90, margin = 6;
-        int[][] screens = {{427, 240}, {854, 480}, {960, 540}};
-        float[] scales = {0.75f, 1f, 1.5f, 2f};
-        for (int anchor = 0; anchor < 4; anchor++) for (boolean cx : new boolean[]{false, true}) for (boolean cy : new boolean[]{false, true}) for (int ox : new int[]{0, 5, 40}) for (int oy : new int[]{0, 7, 30}) {
-            OverlayDrag.Place old = new OverlayDrag.Place(anchor, cx, cy, ox, oy);
-            Place nw = GuiMoveMath.fromLegacy(old.anchor(), old.centerX(), old.centerY(), old.offX(), old.offY());
-            assertEquals(old.anchor(), nw.anchor());
-            for (int[] s : screens) for (float scale : scales) {
-                double oldLeft = OverlayDrag.leftGui(old, s[0], scale, panelW, margin), oldTop = OverlayDrag.topGui(old, s[1], scale, panelH, margin);
-                // the old layout keeps the panel fully inside; compare where that holds
-                if (oldLeft <= scale || oldTop <= scale || oldLeft + panelW * scale >= s[0] - scale || oldTop + panelH * scale >= s[1] - scale) continue;
-                assertEquals(oldLeft, GuiMoveMath.leftGui(nw, s[0], scale, panelW, margin), 1e-9, "left " + old + " " + s[0] + " " + scale);
-                assertEquals(oldTop, GuiMoveMath.topGui(nw, s[1], scale, panelH, margin), 1e-9, "top " + old + " " + s[1] + " " + scale);
-            }
-        }
-    }
-
-    @Test
-    void aLegacyPlaceFromAHandEditedFileIsForcedIntoRange() {
-        Place p = GuiMoveMath.fromLegacy(9, true, false, 999999, -999999);
-        assertEquals(0, p.anchor());
-        assertEquals(GuiMoveMath.MAX_OFFSET, p.offX());
-        assertEquals(-GuiMoveMath.MAX_OFFSET, p.offY());
-        assertEquals(Place.DEFAULT, GuiMoveMath.sanitize(null));
-    }
-
     // ---------------------------------------------------------------- a moved element's mouse
     @Test
     void theMouseOfAMovedElementFollowsIt() {

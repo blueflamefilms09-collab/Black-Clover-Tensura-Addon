@@ -446,9 +446,7 @@ add(du + "mega_one_road", du + "mega_abyssal", "Two Roads, One Stair", "\"Holy, 
     "minecraft:compass", _crit("all", ev("mega.aligned", 1, "holy", name="holy")["list"] + ev("mega.aligned", 1, "abyssal", name="abyssal")["list"]), frame="goal", xp=150)
 add(du + "mega_decennial", du + "mega_hub", "Ten Floors", "Reach floor +10 or floor -10 of the Mega-Dungeon.",
     "minecraft:nether_star", _crit("any", ev("mega.floor", 1, "+10", name="floor_up_10")["list"] + ev("mega.floor", 1, "-10", name="floor_down_10")["list"]), frame="goal", xp=100)
-add(du + "mega_system", du + "mega_holy", "The System", "Finish a quest that the System gives you on a Holy floor.",
-    "minecraft:written_book", ev("mega.system_quest"), xp=40)
-add(du + "mega_shadow", du + "mega_system", "Arise", "Extract the shadow of a defeated Holy enemy with a Shadow Core.",
+add(du + "mega_shadow", du + "mega_holy", "Arise", "Extract the shadow of a defeated Holy enemy with a Shadow Core.",
     "minecraft:wither_skeleton_skull", ev("mega.shadow"), frame="goal", xp=80)
 add(du + "mega_gear", du + "mega", "Standard Issue", "Find a graded piece of standard gear in the Mega-Dungeon.",
     "minecraft:iron_sword", ev("mega.gear"), xp=20)
@@ -917,6 +915,11 @@ for card, nm, wid, wnm, sid, snm, line in GACHA_GEAR:
     add(fo + "weapon_" + card, fo + "gear", "Armed: " + wnm, line + " Hold the " + wnm + ", the weapon of " + nm + ".", "anime_multiverse:" + wid, have("anime_multiverse:" + wid), xp=30)
     pieces = ["anime_multiverse:" + sid + sfx for sfx in ("_hood", "", "_leggings", "_boots")]
     add(fo + "armour_" + card, fo + "weapon_" + card, "Dressed: " + snm, "Gather all four pieces of the " + snm + ", the armour of " + nm + ".", "anime_multiverse:" + sid, have(*pieces), frame="goal", xp=60)
+# 7.90.0: armour with wings (wings.WingFlight)
+add(fo + "wings_fly", fo + "armour_emberwing_knight", "Borrowed Wings", "\"They are not yours. So hold them as if someone will ask for them back.\" - Emberwing Knight. Fly with armour that has wings.",
+    "anime_multiverse:follower_emberwing_knight", ev("wings.fly"), xp=30)
+add(fo + "wings_top", fo + "wings_fly", "Older Than the Sky", "\"NOW THEY REMEMBER HOW.\" - Primordial Dragon. Fly with wings of the third level.",
+    "minecraft:elytra", ev("wings.fly", arg="3"), frame="goal", xp=80)
 add(fo + "arsenal", fo + "gear", "Arsenal of the Gacha", "\"Seven masters, seven weapons, and not one of them would lend you theirs.\" Hold the weapon of every UR and SUR follower.",
     "anime_multiverse:emberwake_staff", have(*["anime_multiverse:" + g[2] for g in GACHA_GEAR]), frame="challenge", xp=200)
 

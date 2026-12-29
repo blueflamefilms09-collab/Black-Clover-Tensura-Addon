@@ -115,7 +115,7 @@ generated only after the Crucible is resolved or the player reaches the Way Onwa
 Ids fixed by the contract: dimension `anime_multiverse:sanctuary` (type `anime_multiverse:sanctuary`), biome `anime_multiverse:sanctuary_plains`, chunk generator codec `anime_multiverse:sanctuary`, attachments `anime_multiverse:dungeon_alignment` and
 `anime_multiverse:system_state`, data component `anime_multiverse:gear_grade`, item `anime_multiverse:shadow_core`, payloads `anime_multiverse:alignment_sync`, `anime_multiverse:system_sync`, `anime_multiverse:system_toast`, entity tags `nusmp_servant` (minions).
 Quest keys (call `NusmpEvents.fire(player, key, args...)`): `mega.hub` (arrived in Floor 0), `mega.aligned` (arg: polarity id, when the lock closes), `mega.floor` (arg: signed floor, first time),
-`mega.system_quest` (arg: quest id, on success), `mega.shadow` (a minion was extracted), `mega.vessel` (arg: relic id, the decennial Metal Vessel), `mega.gear` (arg: grade, first drop of a grade).
+`mega.shadow` (a minion was extracted), `mega.vessel` (arg: relic id, the decennial Metal Vessel), `mega.gear` (arg: grade, first drop of a grade).
 Config files: `anime_multiverse/labyrinth-mega-{floors,hub,macro,system,flow,gear}-server.toml` (section = the key), the System overlay also `anime_multiverse/labyrinth-mega-system-client.toml`.
 Lang prefixes: `message.anime_multiverse.mega.<key>.*`. Commands: each module offers `public static LiteralArgumentBuilder<CommandSourceStack> command()` (permission 2) that the lead attaches under `/multiverse mega`.
 

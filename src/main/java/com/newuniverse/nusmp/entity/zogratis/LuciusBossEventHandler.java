@@ -250,6 +250,9 @@ public final class LuciusBossEventHandler {
         }
     }
 
+    /** Is flight forbidden here because this player fights Lucius? */
+    public static boolean noFlight(ServerPlayer p) { return LuciusGod.anyActive() && LuciusGodConfig.antiFlight() && LuciusCapabilities.arenaBoss(p) != null; }
+
     private static double heightAboveGround(ServerPlayer p) {
         var pos = p.blockPosition();
         for (int i = 0; i <= 14; i++) if (!p.level().getBlockState(pos.below(i)).isAir()) return p.getY() - pos.below(i).getY() - 1.0;

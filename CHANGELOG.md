@@ -1,5 +1,17 @@
 # Changelog
 
+## 7.90.0: no more point system, one question per boss, wings that fly
+
+### Dungeon
+- **REMOVED (owner):** the System: its window, floor quests, stat points, both screens and its three keys. The floor report, the pop-up lines and the Shadow Cores players own stay. Old worlds load.
+- **CHANGED:** the path question no longer comes on every floor. It comes once, on the stairs down after a boss, when you have your reward: "Would you like to add a modification?" It lasts up to the next boss. On every floor as before: `pathsEveryFloor = true`.
+- **NEW:** a hard path also gives +1 luck, +10 % melee damage and +2 armour; a cursed one +2 luck, +20 % and +4. The penalties stay as they were.
+
+### Armour
+- **NEW:** armour with wings flies: Lucifero's, Emberwing, First Dawn and Primordial Dragon. At first at 40 % speed for 10 seconds; three upgrades at an anvil (Phantom Membranes, Breeze Rods, an Elytra) end at 90 % without a limit. Real flying races stay faster. Off: `wing-flight-server.toml`.
+- **NEW:** two advancements, "Borrowed Wings" and "Older Than the Sky".
+- Admins: `/multiverse wings status | level <0-3> | rest`, `/multiverse mega path status | set | clear`, `/multiverse mega system floor | core give | minions clear`.
+
 ## 7.89.0: all 47 Gacha cards can be called, stronger Saiyans
 
 ### Gacha followers
