@@ -1,0 +1,18 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** The door from the film to the drawing, and the enemy's spell that comes flying (a prop of the film). */
+public final class AntiStage {
+    public static void hand(float[] h, float[] d, float[] e, boolean first) { System.arraycopy(h, 0, HqAntiMagic.hand, 0, 3); System.arraycopy(d, 0, HqAntiMagic.dir, 0, 3); System.arraycopy(e, 0, HqAntiMagic.edge, 0, 3); HqAntiMagic.first = first; }
+    public static float sweep(float t) { return HqAntiMagic.sweep(t); }
+    public static float turned(float t) { return HqAntiMagic.turned(t); }
+    public static float lean(float g) { return HqAntiMagic.lean(g); }
+    public static float fall(float t) { return HqAntiMagic.fall(t); }
+    public static void orb(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float r, float t) {
+        for (int i = 0; i < 6; i++) { float a = i * 1.05f + 0.5f * t; for (int q = 0; q <= 6; q++) { float f = q / 6f, R = r * (0.9f - 0.6f * f); m.point(x - dx * 4 * r * f, y - dy * 4 * r * f + sin(a + 3 * f) * R, z - dz * 4 * r * f + cos(a + 3 * f) * R, 0.35f * r * (1 - f), alpha(blend(0xFFE8F6FF, 0xFF3E8CF0, f * 1.4f), 1 - f)); } m.ribbon(SOFT, false, 0, 0.5f); }
+        m.sprite(SOFT, false, x, y, z, 1.7f * r, 0, 0xFF3E8CF0); m.sprite(SOFT, false, x, y, z, 0.95f * r, 0, 0xFFF4FBFF); m.sprite(SOFT, true, x, y, z, 2.4f * r, 0, 0x803E8CF0);
+    }
+}

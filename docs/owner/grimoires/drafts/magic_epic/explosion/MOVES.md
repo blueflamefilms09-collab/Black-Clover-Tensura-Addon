@@ -29,7 +29,7 @@
 | 1 to 10 | stretched, rises | right arm up | legs trail |
 | 11 to 38 | upright, sinks slowly | arms wide for balance | hang |
 | 39 to 48 | bends on landing | arms forward | stand |
-| Blast Ward 0 to 15 | upright | arms wide, let the belts close, sink | still |
+| Blast Ward 0 to 15 | upright | palms open, arms wide, sink; the cores rise round him | still |
 | 192 to 196 | hunches | arms pressed out | wide |
 | Dawn Detonation 0 to 98 | turns slowly with the blasts | right hand points at each one, from left to right | still |
 | 104 to 146 | leans in | both hands close round something small | wide |
@@ -47,12 +47,12 @@ What the pictures do:
 - Heat Sphere: 0 to 11 a crusted ball swells and shows more light; the grass under its way is scorched in patches, drops burn. Hit: the crust flies off in plates, fire, then embers lie and die.
 - Grand Explosion: iron shell with a torn trail. At the hit three blasts, each on top of the last, about 0, 3 and 6 ticks: a tower. 26 to 45 it stands as smoke, tears, the ground stays black.
 - Cluster Bomb: four small shells side by side, unevenly far. Each opens in one bang, five little ones hop out and pop at different times until about tick 14.
-- Powder Burst: 0 black powder lies in a fan over the ground, 1 to 4 fire runs through it to the tip, 5 to 9 a low roll of smoke, 10 to 20 it tears.
+- Powder Burst: 0 to 1 black powder hangs in the air as a thin fan at chest height. 1.5 to 3.5 one flash runs through it from left to right, fire only right behind the flash. 3 to 6 the fire tears, thin grey smoke drifts outwards. From 6 the view is open; small patches of soot stay on the grass to the end.
 - Flash Bang: 0 white for a tick, no fire. The light burns an uneven print of pale and dark strokes into the grass, broken off beside the feet; it goes from the inside out until 28.
 - Shockwave Ring: 0 to 8 the turf itself rises as one wave and runs out, slabs ride on it, dust before it. 8 to 12 it sinks, air flows back in, clods lie.
 - Blast Step: 0 blast where the feet were, two small ones under the way, dust overtakes the caster at both edges of the view.
 - Blast Leap: 0 flat blast under the soles, plates of turf stand up; 1 to 9 an arm of smoke follows the caster up; it tears from below. Air strokes at the edges of the view while rising.
-- Blast Ward: 0 to 8 two belts of black charges close round the body, a spark walks on the cord. 192 to 196 they go off outwards one after the other.
+- Blast Ward: nothing is worn. 0 to 12 seven glowing cores in black crust rise one after the other and hover loosely 1.2 to 1.6 blocks round him, no two alike, each with its own drift, smoke and drops. One that something comes near goes off outwards (14 ticks). 184 to 200 the rest go cold, sink and crumble.
 - Carpet Blast: a line of powder runs out; every blast tears up a wall of earth ACROSS the way and leaves a furrow. Five of them, 3 blocks apart.
 - Volatile Ground: green blisters swell before every beat, light in their top; they pop, throw a slanting jet of earth, new ones swell in other places. Five times.
 - Dawn Detonation: 8, 30, 50, 68, 84, 98 six blasts, each larger, walk over the field to one place. 104 to 146 all dust and light are drawn back into one black grain; a thin line of first light lies on the ground. 150 the grain goes: white sun, the caster's long shadow. 150, 160, 170 three waves. 152 to 175 a cloud of fire climbs on its stem, a ring of vapour opens round it. 175 to 230 it stands dark, still glowing inside at first, golden ash falls. 230 to 258 it tears from the edges.

@@ -1,0 +1,42 @@
+# Paints Asta's anti-magic: dry black brush strokes with one thin red lip, the great blade, licks, frayed scraps, the cut in the ground. python3 paint.py -> tex/magic_kit_draft.png
+import numpy as np
+from PIL import Image
+from scipy.ndimage import gaussian_filter as G
+rs=np.random.RandomState(7); S=3
+def noise(h,w,sy,sx): n=G(rs.rand(h,w),(sy,sx),mode='reflect'); return (n-n.min())/(n.max()-n.min())
+def rank(n): o=np.empty(n.size); o[np.argsort(n.ravel())]=np.linspace(0,1,n.size); return o.reshape(n.shape)
+kit=np.zeros((512,512,4))
+BLACK,SOOT,ASH=np.array([6,4,5.]),np.array([30,23,25.]),np.array([74,64,67.]); WINE,RED,HOT=np.array([86,8,18.]),np.array([206,20,34.]),np.array([255,96,66.])
+def put(x,y,rgb,a,order):                          # order 0..1: what has the lowest tears away first
+    h,w=a.shape; f=lambda q:np.array(Image.fromarray(q.astype(np.float32),'F').resize((w//S,h//S),Image.BOX)); A=f(a); O=f(order); c=np.dstack([f(rgb[...,k]*a)/np.maximum(A,1e-3) for k in range(3)]); on=A>.45
+    kit[y:y+h//S,x:x+w//S,:3]=np.where(on[...,None],c,0); kit[y:y+h//S,x:x+w//S,3]=np.where(on,255*(.42+.58*np.clip(O,0,1)),0)
+def grid(w,h): return np.meshgrid((np.arange(w*S)+.5)/(w*S),(np.arange(h*S)+.5)/(h*S))
+def paint(shape,dist,lip,hairs,extra=None):        # dist = px from the lip edge inwards
+    rgb=np.where((hairs>.80)[...,None],SOOT,BLACK); rgb=np.where((hairs>.955)[...,None],ASH,rgb)
+    rgb=np.where((dist<lip*2.1)[...,None],WINE,rgb); rgb=np.where((dist<lip*1.25)[...,None],RED,rgb); return np.where((dist<lip*.45)[...,None],HOT,rgb)
+def stroke(x,y,w,h,body,dry,lip,wob):              # a stroke of the brush from left (its tail) to right (its head); the lip lies on top
+    U,V=grid(w,h); H=h*S; n=rank(noise(H,w*S,.8*S,46*S)*.75+noise(H,w*S,.5*S,12*S)*.35); rag=noise(1*S,w*S,1,9*S)[0]*.6+noise(1*S,w*S,1,2.2*S)[0]*.5
+    top=.05+wob*(rag-.5)*.16+.05*(1-U[0]); swell=np.clip(U[0]*5,0,1)**.6*np.clip((1-U[0])*9,0,1)**.55; low=top+(body+(.95-body)*n.mean(0)*.6)*swell
+    v=(V-top)/np.maximum(low-top,1e-3); keep=n>(dry*np.clip((v-.35)/.65,0,1)**.8+dry*.9*np.clip(.45-U,0,1)*2*(v>.12)-.12)
+    a=((v>0)&(v<1.25)&keep&(swell>.02)).astype(float); d=(V-top)*h; put(x,y,paint(a,np.where(U>.10,d,99),lip,rank(noise(H,w*S,.7*S,30*S))),a,.62*U+.30*(1-v)+.24*(n-.5)+np.where(d<lip*1.3,.12,0))
+stroke(0,0,512,96,.62,.72,1.7,1)                   # the great sweep
+stroke(0,100,512,36,.40,.80,1.5,.7)                # the fine cut of the katana
+stroke(0,140,512,72,.55,.98,1.5,1.2)               # the whirl: drier
+# the blade of anti-magic: a broad slab, guard on the left, square torn tip on the right; its cutting edge on top
+w,h=256,96; U,V=grid(w,h); n=rank(noise(h*S,w*S,1.0*S,26*S)); rag=noise(S,w*S,1,3*S)[0]; bite=np.zeros(w*S)
+for i in range(15): c=rs.uniform(.08,.97); b=rs.uniform(.006,.020); bite=np.maximum(bite,rs.uniform(.03,.13)*np.clip(1-np.abs(np.linspace(0,1,w*S)-c)/b,0,1))
+wide=.52+.40*np.clip(U[0]*2.6,0,1)**.7; top=.5-wide/2+bite+.03*rag; bot=.5+wide/2-.05*noise(S,w*S,1,2*S)[0]-.09*rank(noise(S,w*S,1,1.2*S))[0]**5; end=.985-.10*V-.05*rank(noise(h*S,S,2*S,1))[:,:1]
+a=((V>top)&(V<bot)&(U<end)&~((n>.93)&(U>.5))).astype(float); d=(V-top)*h; d=np.minimum(d,np.where(U>.80,(end-U)*w,99)); put(0,216,paint(a,d,2.0,n),a,.55*(1-U)+.35*n+np.where(d<2.6,.10,0))
+# licks of anti-magic: a foot, a bent neck, a torn tip; the lip on one side
+for i in range(4):
+    w,h=60,96; U,V=grid(w,h); Y=1-V; mid=.5+.20*np.sin(2.6*Y+i*1.7)*Y; wide=(.40*(1-Y)**.75*(.55+1.6*Y*(1-Y)*2)+.01)*(1+.25*(noise(h*S,w*S,3*S,30*S)-.5)); d=(U-mid)/wide; n=rank(noise(h*S,w*S,9*S,1*S)); a=((np.abs(d)<1)&~((n>.86)&(Y>.25))).astype(float); e=(d+1)*wide*w; put(256+62*i,216,paint(a,np.where(Y>.06,e,99),1.6,rank(noise(h*S,w*S,12*S,.8*S))),a,.9*(1-Y)+.25*(n-.5)+.05)
+# frayed scraps: what is left of a spell that goes out: a few torn slivers; white, so that it takes any colour
+for i in range(6):
+    w,h=80,80; U,V=grid(w,h); X,Y=U*2-1,V*2-1; a=np.zeros((h*S,w*S)); o=np.zeros_like(a); k=np.zeros_like(a); n=rank(noise(h*S,w*S,.8*S,7*S)); r=noise(h*S,w*S,1.5*S,2.5*S)
+    for j in range(5):
+        y0=-.62+.31*j+rs.uniform(-.06,.06); c=rs.uniform(-.25,.25); l=rs.uniform(.35,.72); b=rs.uniform(.04,.11); w0=rs.uniform(-.75,.75); cc,ss=np.cos(w0),np.sin(w0); q=((X-c)*cc+(Y-y0)*ss)/l; d=np.abs((Y-y0)*cc-(X-c)*ss-.16*rs.uniform(-1,1)*q*q)/(b*np.sqrt(np.clip(1-q*q,1e-6,1))*(.55+.9*r)); on=(np.abs(q)<1)&(d<1)&~((n>.72)&(np.abs(q)>.25)); a=np.where(on,1,a); o=np.where(on,1-.75*np.abs(q)+.3*(n-.5),o); k=np.where(on,1-d+.5*n,k)
+    rgb=np.array([[120,120,126],[186,186,192],[255,255,255.]])[np.digitize(k,[.35,.85])]; put(80*i,320,rgb,a,np.clip(o,0,1))
+# the cut in the ground, seen from above: a black slit, thin red on both lips, splinters of thrown soil
+w,h=512,56; U,V=grid(w,h); mid=.5+.05*(noise(S,w*S,1,20*S)[0]-.5); r1=noise(S,w*S,1,3*S)[0]; e=np.clip(U[0]*14,0,1)*np.clip((1-U[0])*5,0,1); half=(.10+.11*r1)*e; d=np.abs(V-mid); sp=rank(noise(S,w*S,1,.9*S))[0]; soil=half+(.02+.36*sp**6)*e; a=((d<soil)&(e>.02)).astype(float)
+rgb=np.where((d<half)[...,None],BLACK,np.array([58,40,28.])); rgb=np.where((np.abs(d-half)*h<1.1)[...,None],RED,rgb); put(0,404,rgb,a,.45*(1-d*2)+.4*noise(h*S,w*S,3*S,8*S)+.15)
+im=Image.fromarray(kit.clip(0,255).astype(np.uint8),'RGBA'); im.save('tex/magic_kit_draft.png'); hard=im.copy(); hard.putalpha(im.getchannel('A').point(lambda q:255 if q>0 else 0)); v=Image.new('RGB',(1024,1024),(150,185,235)); v.paste((92,138,56),(0,800,1024,1024)); b=hard.resize((1024,1024),Image.NEAREST); v.paste(b,(0,0),b); v.save('st/paint.png')

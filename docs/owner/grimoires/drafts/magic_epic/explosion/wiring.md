@@ -17,7 +17,7 @@ Rows: `rows.txt`. Drawing: `HqExplosion.java` (made by `build.py` from `body.txt
 - **flash_bang**: only the pale print and the burst at the edges are seen by the caster; the short white in the eyes of those who are hit is the server's blindness, not drawn here.
 - **blast_step**: the picture starts where the caster stood, one block above the ground; the caster is already 7 further on.
 - **blast_leap**: the arm of smoke follows the reckoned way of the leap (up .85, forward 1.1, slow falling), not the real player. A wall or a ceiling is not noticed. Needs the caster's facing (frontburst).
-- **blast_ward**: worn, 200 ticks, `follow`. The charges go off outwards in the last ticks only for show. The thorns (hit the caster, get a blast back) send nothing: a hit should send one small burst (the ward has no drawing for a single charge yet). The flow drawing may lift a worn picture by a block: look at it once in the game.
+- **blast_ward**: hovers round him, 200 ticks, `follow`. The seven cores read `HqExplosion.off[i]`, the tick each one went off (999 = still there). Needs code: when the ward answers a blow, the server names the attacker, the client takes the core whose `wardWay(i, t)` lies nearest to them and writes the tick (HqWard.java shows it in 6 lines). The array has to be kept per caster and set before each drawing. Without that code the cores only hover and burn out.
 - **carpet_blast**: the powder line has to start with the cast (`+front`), then five frontbursts at 3, 6, 9, 12, 15.
 - **ultimate_explosion**: ONE run of 150 ticks for the wind-up although the server sends FIRE_WILD again and again. It must stop if the wind-up is broken off. The cloud stands 13 blocks in FRONT of the caster while the server's middle is the caster: keep the direction of the first tick for the burst. Waves two and three sit in the one burst drawing (ticks 10 and 20), so FIRE_BURST is hidden. The burst needs 108 ticks and about 40 blocks of sky.
 - **Drawing distance**: grand_explosion is about 9 blocks high, the ultimate about 27: they must not be thrown away when their foot is out of the picture.
@@ -26,7 +26,7 @@ Rows: `rows.txt`. Drawing: `HqExplosion.java` (made by `build.py` from `body.txt
 ## Differences from the server
 - volatile_ground: the server hits at 0, 25, 50, 75, 100; the blisters burst on the same ticks. The first ones stand already half swollen at tick 0.
 - ultimate_explosion: the six walking blasts of the wind-up do no damage; the server hits at release, +10 and +20.
-- powder_burst: damage at tick 0, the fire needs about 4 ticks to the tip.
+- powder_burst: damage at tick 0, the flash needs until tick 3.5 to cross the fan.
 - megaton_crater: the damage falls at tick 0, the picture goes off at 1.9. To match exactly the server would have to wait two ticks; timing was left alone.
 - The other two match: 40, and 0 / 10 / 20 / 30 / 40.
 
@@ -40,12 +40,12 @@ Rows: `rows.txt`. Drawing: `HqExplosion.java` (made by `build.py` from `body.txt
 | heat_sphere | 180 |
 | grand_explosion | 564 |
 | cluster_bomb | 528 |
-| powder_burst | 122 |
+| powder_burst | 283 |
 | flash_bang | 418 |
 | shockwave_ring | 684 |
 | blast_step | 198 |
 | blast_leap | 484 |
-| blast_ward | 180 |
+| blast_ward | 204 |
 | carpet_blast | 862 |
 | volatile_ground | 472 |
 | ultimate_explosion | 878 |

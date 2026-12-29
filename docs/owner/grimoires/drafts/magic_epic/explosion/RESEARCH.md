@@ -32,7 +32,7 @@ Fire burns on, flows, is red and gold. Explosion is over at once: white flash (1
 | heat_sphere | thrown, slow | shot 12 | crusted ball that swells and scorches the grass, throws off its crust |
 | grand_explosion | thrown, great | bolt 18, area 5 | iron shell; three blasts on top of each other: a tower |
 | cluster_bomb | thrown, splitting | volley of 4 | four shells, five little ones hop out of each and pop |
-| powder_burst | shaped, forward | cone 6 | black powder in a fan, the fire runs through it |
+| powder_burst | shaped, forward | cone 6 | black powder hangs in the air as a fan, one flash runs through it |
 | flash_bang | shaped, light only | nova 4, blinds | no fire: the light burns a print into the grass |
 | **chain_detonation** | chained | field 4, every 10 ticks, 5 times | flagship |
 | carpet_blast | chained in a line | 5 strikes, 5 ticks apart | a powder line; each blast tears up a wall of earth across the way |
@@ -42,7 +42,7 @@ Fire burns on, flows, is red and gold. Explosion is over at once: white flash (1
 | shockwave_ring | pressure only | nova 6, lifts | no fire: the turf itself runs out as a wave |
 | blast_step | at the body | dash 7 | blast where the feet were, dust overtakes the caster |
 | blast_leap | at the body, down | 3.5, slow fall | flat blast under the soles, an arm of smoke follows the caster up |
-| blast_ward | at the body, armour | strengthens 200 ticks | two belts of charges round the body, a spark on the cord |
+| blast_ward | at the body, armour | strengthens 200 ticks | seven loose glowing cores hovering round him; nothing worn, no belt, no cord |
 | ultimate_explosion | all of them | wind-up 150, radius 17 | six growing blasts walk together, all light is drawn into one grain, then a second sunrise and a cloud on a stem |
 
 blast_ward's answer to a blow sends no picture today; that would need code.
