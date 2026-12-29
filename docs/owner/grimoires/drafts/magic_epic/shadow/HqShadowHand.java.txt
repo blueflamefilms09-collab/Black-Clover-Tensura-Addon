@@ -1,0 +1,24 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** What the united wear, each piece hung on a part of the player: now Canis, the hound whose open mouth is the helmet. */
+public class HqShadowHand {
+    private static final int KIT = NAMES.length - 1;
+    /** head, body, right arm, left arm, right leg, left leg, tail (on the body) */
+    private static final PaintFigure[] CANIS = {new PaintFigure("cn_helm", KIT), new PaintFigure("cn_chest", KIT), new PaintFigure("cn_arm_r", KIT), new PaintFigure("cn_arm_l", KIT), new PaintFigure("cn_leg", KIT), new PaintFigure("cn_leg", KIT), new PaintFigure("cn_tail", KIT)};
+    /** The jaws are shut: everything sits. */
+    static final float SHUT = 22.5f;
+    /** One piece: a = the joint of that part of the player, d = the way the part hangs, s = its right side. It is pressed on from far too big; at the end it comes loose, folds flat and sinks into the ground. */
+    public static void plate(MagicMesh m, int part, float t, float dur, float[] a, float[] d, float[] s) {
+        float on = clamp((t - SHUT) / 3f), off = Math.max(0, t - (dur - 14) - 0.6f * part); if (t < SHUT || off > 11) return;
+        float big = 0.0645f * (1 + 1.5f * (1 - on) * (1 - on) * (1 - on)), fx = d[1] * s[2] - d[2] * s[1], fy = d[2] * s[0] - d[0] * s[2], fz = d[0] * s[1] - d[1] * s[0], gone = 0.10f * off * off, thin = 1 - 0.9f * smooth(off / 5), dy = part == 6 ? -0.70f : 0, dz = part == 6 ? -0.14f : 0; int first = m.quads();
+        PaintFigure.rest();
+        if (part == 2 || part == 3) for (int k = 1; k <= 4; k++) PaintFigure.bend(k, (k == 4 ? -0.25f : 0.10f) + 0.12f * sin(t * 0.23f + k), 0, 0);
+        if (part == 6) for (int k = 0; k < 8; k++) PaintFigure.bend(k, (k < 3 ? -0.16f : 0.30f) + 0.10f * sin(t * 0.21f - k * 0.7f), 0.20f * sin(t * 0.16f - k * 0.55f), 0);
+        CANIS[part].draw(m, 0, 0, 0, big, 0, 0, -99, 99, 0.1f, 0xFFFFFFFF);
+        for (int i = first; i < m.quads(); i++) { boolean over = false; for (int k = i * 12; k < i * 12 + 12; k += 3) { float x = m.pos[k], y = m.pos[k + 1] + dy, z = (m.pos[k + 2]) * thin + dz; m.pos[k] = a[0] - s[0] * x - d[0] * y - fx * z; m.pos[k + 1] = a[1] - s[1] * x - d[1] * y - fy * z - gone; m.pos[k + 2] = a[2] - s[2] * x - d[2] * y - fz * z; over |= m.pos[k + 1] > 0; } if (!over) for (int k = 0; k < 4; k++) m.col[i * 4 + k] &= 0xFFFFFF; }
+    }
+}

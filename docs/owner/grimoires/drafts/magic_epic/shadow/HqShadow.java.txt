@@ -1,0 +1,150 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Shadow Magic: cut-outs of black paper. A shadow lies flat on the ground, belongs to a body, and stands up; crisp edges with one pale side towards the light, no smoke. The only colour is in the eyes, one for each devil. */
+final class HqShadow extends MagicArt {
+    private static final String[] PAGES = {"atonement_monument", "shadow_travel", "unite_canis"};
+    private static final int KIT = NAMES.length - 1;
+    private static final int INK = 0xFF060507, PALE = 0xFFCEC6B6;
+    private static final float TAU = 6.2832f, UP = 1.5708f;
+    private static final PaintFigure[] SLAB = {new PaintFigure("sh_slab0", KIT), new PaintFigure("sh_slab1", KIT), new PaintFigure("sh_slab2", KIT), new PaintFigure("sh_slab3", KIT)};
+    private static final PaintFigure BITS = new PaintFigure("sh_bits", KIT), MAN = new PaintFigure("sh_man", KIT), LORD = new PaintFigure("sh_lord", KIT), HAND = new PaintFigure("sh_hand", KIT), HOUND = new PaintFigure("sh_hound", KIT), HELM = new PaintFigure("cn_helm", KIT), JAW = new PaintFigure("cn_jaw", KIT);
+    @Override String[] pages() { return PAGES; }
+
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { switch (spell) { case 0 -> tomb(m, t, dur, r); case 2 -> canis(m, t, dur); default -> { return false; } } return true; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { if (spell != 1) return false; travel(m, t, dur, len); return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { if (spell != 0) return false; call(m, t, dur, 2.5f * p); return true; }
+
+    // ------------------------------------------------------------------ the hand of this magic
+    private static final float[] SX = new float[16], SZ = new float[16], SW = new float[16];
+    private static int dots;
+    private static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
+    private static void dot(float x, float z, float w) { SX[dots] = x; SZ[dots] = z; SW[dots++] = w; }
+    /** The dots as one flat cut-out on the ground; the pale edge looks out on the side of the light only. */
+    private static void floor(MagicMesh m, float y, float edge) {
+        for (int o = 0; o < 2; o++) {
+            for (int i = 0; i < dots; i++) { int a = Math.max(0, i - 1), b = Math.min(dots - 1, i + 1); float dx = SX[b] - SX[a], dz = SZ[b] - SZ[a], k = SW[i] / Math.max(1e-4f, len(dx, 0, dz)), ox = o == 0 ? -edge : 0, oz = o == 0 ? -edge * 0.8f : 0; int c = o == 0 ? PALE : INK;
+                m.node(SX[i] + ox - dz * k, y + o * 0.006f, SZ[i] + oz + dx * k, 0.5f, 0.5f, c); m.node(SX[i] + ox + dz * k, y + o * 0.006f, SZ[i] + oz - dx * k, 0.5f, 0.5f, c); }
+            m.net(SOFT, false, 2);
+        }
+        dots = 0;
+    }
+    /** A long knife of shadow on the ground, from d0 to d1 in the direction a. */
+    private static void knife(MagicMesh m, float x, float y, float z, float a, float d0, float d1, float w, float bow) { if (d1 - d0 < 0.05f || w < 0.01f) return; for (int k = 0; k <= 4; k++) { float f = k / 4f, D = mix(d0, d1, f), b = a + bow * f * f; dot(x + cos(b) * D, z + sin(b) * D, w * (k == 0 ? 0.55f : k == 1 ? 1 : k == 4 ? 0 : 0.85f - 0.25f * k + 0.25f)); } floor(m, y, 0.035f); }
+    /** The pool under a body: straight cuts, no two alike. */
+    private static void patch(MagicMesh m, float x, float y, float z, float R, int salt) {
+        if (R < 0.05f) return;
+        for (int o = 0; o < 2; o++) { for (int i = 0; i <= 15; i++) { int j = i % 15; float a = TAU * (j + 0.55f * rnd(j, salt)) / 15, w = R * (0.62f + 0.42f * rnd(j, salt + 1)) * (j % 4 == 0 ? 1.18f : 1), e = o == 0 ? 0.045f : 0; int c = o == 0 ? PALE : INK; m.node(x, y + o * 0.006f, z, 0.5f, 0.5f, c); m.node(x + cos(a) * w - e, y + o * 0.006f, z + sin(a) * w - e * 0.8f, 0.5f, 0.5f, c); } m.net(SOFT, false, 2); }
+    }
+    /** One loose scrap of shadow in the air: a sharp triangle with one pale side. */
+    private static void scrap(MagicMesh m, float x, float y, float z, float s, float a, float b) {
+        if (s < 0.02f) return; float c = cos(a), d = sin(a), e = cos(b), f = sin(b), ux = c * e, uy = f, uz = d * e, vx = -c * f, vy = e, vz = -d * f;
+        for (int o = 0; o < 2; o++) { float g = o == 0 ? 1.14f : 1, h = o == 0 ? 0.5f * s * 0.14f : 0, k = o * 0.004f; int q = o == 0 ? PALE : INK;
+            m.node(x + (ux * 1.1f * g) * s - vx * h, y + uy * 1.1f * g * s - vy * h, z + uz * 1.1f * g * s - vz * h, 0.5f, 0.5f, q); m.node(x + (vx * 0.45f) * s, y + k + vy * 0.45f * s, z + vz * 0.45f * s, 0.5f, 0.5f, q);
+            m.node(x - (ux * 0.2f + vx * 0.5f) * s * g, y - (uy * 0.2f + vy * 0.5f) * s * g, z - (uz * 0.2f + vz * 0.5f) * s * g, 0.5f, 0.5f, q); m.node(x - ux * 0.7f * s, y + k - uy * 0.7f * s, z - uz * 0.7f * s, 0.5f, 0.5f, q); m.net(SOFT, false, 2); }
+    }
+    private static void bit(MagicMesh m, int kind, float x, float y, float z, float s, float a, float b) { if (s < 0.02f) return; PaintFigure.bend(kind, a, b, a * 0.6f); BITS.part(m, kind, x, y, z, s * 0.125f); }
+    /** The turf hops up in a ring. */
+    private static void hop(MagicMesh m, float q, float x, float y, float z, float far, float high, int n, int salt) {
+        float out = ease(q / 9), left = 1 - smooth((q - 4) / 6); if (q < 0 || left <= 0) return;
+        for (int i = 0; i < n; i++) { float a = TAU * (i + 0.7f * rnd(i, salt)) / n, D = far * (0.35f + 0.65f * out) * (0.85f + 0.3f * rnd(i, salt + 1)), up = high * (0.3f + 0.8f * rnd(i, salt + 2)) * left * smooth(q); bit(m, rnd(i, salt + 3) < 0.65f ? 0 : 1, x + cos(a) * D, y - 0.22f + up, z + sin(a) * D, 0.5f, 0.9f * up * sin(a), i - 0.5f * up); }
+    }
+    /** What lies under the ground is not drawn. */
+    private static void under(MagicMesh m, int first, float y) { for (int i = first; i < m.quads(); i++) { boolean over = false; for (int k = 0; k < 4; k++) over |= m.pos[i * 12 + k * 3 + 1] > y; if (!over) for (int k = 0; k < 4; k++) m.col[i * 4 + k] &= 0xFFFFFF; } }
+
+    // ------------------------------------------------------------------ Atonement Monument
+    private static final float SLAM = 20, FREE = 50;
+    /** How deep the tomb has been driven in: three blows, each time it lifts a little first; then it is thrown out again. */
+    private static float deep(float t) { float d = 0.18f * clamp(t - SLAM); for (int i = 0; i < 3; i++) { float q = t - 28 - 8 * i; d += 0.62f * clamp(q / 1.3f + 1) * clamp(q / 1.3f + 1) - 0.14f * smooth((q + 5) / 3) * (1 - smooth(q + 1.3f)); } return d * (1 - ease((t - FREE + 1) / 2)); }
+
+    /** On one foe: a paper-flat cross lies down round its feet, hands hold it, the four arms of the cross fold up and slam shut into a horned tomb, one devil's sign on each side. Three blows drive it into the ground; then the seal breaks and it falls apart into scraps. */
+    private static void tomb(MagicMesh m, float t, float dur, float r) {
+        float S = 0.075f * r / 1.1f * 1.25f, half = 8.2f * S, down = deep(t), open = t - FREE, spill = t - FREE - 3.4f; int first = m.quads();
+        if (spill < 0) for (int k = 0; k < 4; k++) {
+            float grow = ease((t - 1.5f - 0.6f * k) / 5), s0 = 10.5f + 0.7f * k, u = clamp((t - s0) / (SLAM - 0.2f * (3 - k) - s0)), up = u * u * u * 0.94f + 0.06f * smooth((t - s0) / 2) * (1 - 0.0f * u) + (u < 0.6f && u > 0 ? 0.012f * sin(t * 5 + k) : 0), o = clamp((open - 0.4f * k) / 3); if (grow <= 0) continue;
+            if (t > SLAM) up = 1.035f - 0.05f * (float) Math.exp(-(t - SLAM) * 0.8f) * Math.abs(cos((t - SLAM) * 1.6f)); if (open > 0) up *= 1 - o * o;
+            float yaw = k * UP + 0.22f, tip = (1 - up) * UP; PaintFigure.rest(); PaintFigure.bend(1, 0, t < SLAM + 1.2f * k || open > 1.5f ? 3.1416f : 0, 0);
+            SLAB[(k + 1) % 4].draw(m, sin(yaw) * half, 0.03f + 0.004f * k - down, cos(yaw) * half, S * grow, yaw, tip, -99, 99, 0.1f, 0xFFFFFFFF);
+        }
+        under(m, first, 0);
+        // its own shadow, long over the grass; it grows as the slabs rise
+        float tall = smooth((t - 14) / 6) * (1 - smooth(open / 3)), L = (40 * S - down) * 1.25f * tall; if (L > 0.3f) { float ux = 0.45f, uz = 0.89f; dot(0, 0, 9 * S); dot(ux * L * 0.5f, uz * L * 0.5f, 8.4f * S); dot(ux * L, uz * L, 7 * S); floor(m, 0.012f, 0.05f); for (int s = -1; s <= 1; s += 2) { float bx = ux * L - uz * s * 4.6f * S, bz = uz * L + ux * s * 4.6f * S, h = 0.30f * L; dot(bx - ux * 0.1f, bz - uz * 0.1f, 2 * S); dot(bx + ux * h * 0.6f - uz * s * 0.2f, bz + uz * h * 0.6f + ux * s * 0.2f, 1.4f * S); dot(bx + ux * h, bz + uz * h - 0.1f * s, 0); floor(m, 0.012f, 0.05f); } }
+        if (t < SLAM - 1) for (int k = 0; k < 3; k++) {                                // hands out of the shadow hold it down
+            float u = ease((t - 5.5f - 0.8f * k) / 3), a = 0.22f + UP * k * 1.33f + 0.78f, grip = smooth((t - 9 - 0.5f * k) / 3), sink = 1.6f * smooth((t - 14) / 5); if (u <= 0) continue; first = m.quads(); PaintFigure.rest(); PaintFigure.bend(0, 0.28f * grip, 0, 0); PaintFigure.bend(1, 0.5f * grip + 0.05f * sin(t * 2 + k), 0, 0); for (int f = 0; f < 4; f++) { PaintFigure.bend(2 + 2 * f, -0.3f + 1.0f * grip, 0, (1.5f - f) * 0.14f * (1 - grip)); PaintFigure.bend(3 + 2 * f, 0.2f + 0.9f * grip, 0, 0); } PaintFigure.bend(10, 0.7f * grip, 0, -0.3f * (1 - grip));
+            HAND.draw(m, sin(a) * 1.05f * r, 0.03f - sink, cos(a) * 1.05f * r, 0.075f * r, a + 3.1416f, -(1 - u) * UP, -99, 99, 0.1f, 0xFFFFFFFF); under(m, first, 0); }
+        for (int b = 0; b < 4; b++) {                                                   // the slam and the three blows
+            float q = t - (b == 0 ? SLAM : 20 + 8 * b), k = b == 0 ? 1 : 0.7f; if (q < 0 || q > 9) continue;
+            hop(m, q, 0, 0, 0, 2.0f * r * (0.8f + 0.2f * k), 0.75f * k, m.some(b == 0 ? 10 : 6, 4), 11 + b); float far = ease(q / 3), back = smooth((q - 3) / 5);
+            for (int i = 0, n = m.some(b == 0 ? 11 : 7, 5); i < n; i++) knife(m, 0, 0.018f, 0, TAU * (i + 0.8f * rnd(i, 21 + b)) / n, mix(0.6f, 0.9f, far) * r, (0.8f + (1.0f + 1.9f * rnd(i, 25 + b)) * k * far * (1 - back)) * r, 0.17f * k * (1 - 0.6f * back), 0.25f * (rnd(i, 29) - 0.5f));
+        }
+        if (spill >= 0) {                                                               // the seal is broken: scraps fly up, land flat and are drawn back into the ground
+            hop(m, spill, 0, 0, 0, 2.0f * r, 0.5f, m.some(7, 4), 41); float in = smooth((spill - 3) / 3.4f);
+            for (int i = 0, n = m.some(34, 16); i < n; i++) { float a = 0.22f + UP * (i % 4) + 0.5f * (rnd(i, 42) - 0.5f), D = (0.7f + 2.6f * rnd(i, 43)) * r * (1 + 0.25f * ease(spill / 4)) * (1 - in), hi = Math.max(0.03f, (0.5f + 1.5f * rnd(i, 44)) * sin(3.1416f * clamp(spill / (3 + 1.5f * rnd(i, 45))))), flat = hi < 0.05f ? 0 : 1; scrap(m, sin(a) * D, hi, cos(a) * D, (0.22f + 0.40f * rnd(i, 46)) * r * (1 - in), i + spill * 0.4f * flat, flat * (spill * 0.8f + i)); }
+            patch(m, 0, 0.016f, 0, 1.3f * r * (1 - in), 47); }
+    }
+    /** At the caster: their own shadow runs out in long blades to everyone round, and comes back. */
+    private static void call(MagicMesh m, float t, float dur, float r) {
+        float out = ease((t - 3) / 5), back = smooth((t - 17) / 9), y = -0.965f; patch(m, 0, y, 0, 1.25f * smooth(t / 4) * (1 - smooth((t - 22) / 7)), 51); if (t < 3) return;
+        for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = TAU * (i + 0.7f * rnd(i, 52)) / n; knife(m, 0, y + 0.002f, 0, a, 0.5f, 0.6f + (0.45f + 0.5f * rnd(i, 53)) * r * out * (1 - back), (0.10f + 0.16f * rnd(i, 54)) * (1 - 0.5f * back), 0.35f * (rnd(i, 55) - 0.5f)); }
+        hop(m, t - 5, 0, y, 0, 1.4f, 0.4f, m.some(6, 3), 56);
+    }
+
+    // ------------------------------------------------------------------ Shadow Travel
+    /** The one who travels turns into their own shadow, falls flat and races over the ground; at the other end it stands up, twice as tall and horned, and opens like a coat: there they are. */
+    private static void travel(MagicMesh m, float t, float dur, float len) {
+        float G = -1.47f, X = len + 0.62f; boolean own = len(m.eye(0) - len, m.eye(1) - 0.12f, m.eye(2)) < 0.8f; int first = m.quads();
+        float fall = clamp((t - 0.8f) / 2.6f), run = smooth((t - 2.6f) / 7), x = mix(0, X - 2.6f, run); fall *= fall;
+        patch(m, 0, G + 0.012f, 0, 1.15f * smooth(t / 2) * (1 - smooth((t - 8) / 6)), 61);
+        if (t < 10.2f) {                                                                // the flat runner
+            float w = sin(t * 2.3f), S = 0.0625f * (1 + 0.45f * smooth((t - 3) / 3)); PaintFigure.rest(); float g = smooth((t - 2.5f) / 1.5f); PaintFigure.bend(2, 0, 0, g * (0.9f + 0.6f * w)); PaintFigure.bend(3, 0, 0, -g * (0.9f - 0.6f * w)); PaintFigure.bend(4, 0, 0, g * (0.28f + 0.42f * w)); PaintFigure.bend(5, 0, 0, -g * (0.28f - 0.42f * w));
+            MAN.draw(m, x, G + 0.035f, 0.10f * g * sin(t * 1.1f), S, UP, fall * UP, -99, 99, 0.1f, 0xFFFFFFFF);
+            if (run > 0.02f) { float a = Math.max(0, x - 5.5f); for (int k = 0; k <= 6; k++) { float f = k / 6f; dot(mix(a, x - 0.05f, f), 0.16f * sin(f * 7 + t) * (1 - f), 0.20f * f * f); } floor(m, G + 0.012f, 0.05f); for (int i = 0, n = m.some(12, 6); i < n; i++) { float at = len * (i + rnd(i, 62)) / n, q = (x - at) / 4.5f; if (q <= 0 || q >= 1) continue; int s = i % 2 == 0 ? 1 : -1; knife(m, at, G + 0.014f, s * 0.12f, s * (2.45f - 0.5f * q), 0.1f, 0.3f + (0.7f + 0.9f * rnd(i, 63)) * sin(3.1416f * smooth(q * 1.1f)), 0.15f * (1 - q), 0); } }
+        }
+        patch(m, len, G + 0.013f, 0, 1.5f * smooth((t - 6) / 4) * (1 - smooth((t - 24) / 6)), 64);
+        float up = clamp((t - 9.2f) / 3.4f), door = ease((t - (own ? 6.5f : 15)) / (own ? 5 : 2.6f)), lie = clamp((t - 19.5f) / 4.5f), gone = smooth((t - 25.5f) / 4.5f); if (own) up = 1; up = 1 - (1 - up) * (1 - up) * (1 - up) * cos(up * 4.2f); lie *= lie;
+        if (t > (own ? 2 : 9.2f) && gone < 1 && !(own && t > 13 && lie < 0.9f)) {                                // the tall one stands up, opens, and lies down behind the traveller as a plain long shadow
+            float S = 0.066f * (1 - gone) * (own && lie == 0 ? 1 + 5 * smooth((t - 8.5f) / 5) : 1); PaintFigure.rest(); PaintFigure.bend(2, 0, -1.75f * door * (1 - lie), 0); PaintFigure.bend(3, 0, 1.75f * door * (1 - lie), 0); PaintFigure.bend(1, 0.12f * sin(t * 0.9f) * (1 - lie), 0, 0);
+            LORD.draw(m, mix(X + (own ? 0.5f : 0), len, lie), G + 0.04f, 0, S, UP, (1 - up) * UP * (t < 13 && !own ? 1 : 0) - lie * UP, -99, 99, 0.1f, 0xFFFFFFFF); under(m, first, G); }
+        hop(m, t - 11.5f, len, G, 0, 1.9f, 0.45f, m.some(8, 4), 65);
+        float q = t - 15; if (q > 0 && q < 11) for (int i = 0, n = m.some(26, 12); i < n; i++) {    // the coat tears open: scraps fly to both sides
+            int s = i % 2 == 0 ? 1 : -1; float o = ease(q / 6), a = (rnd(i, 66) - 0.4f) * 1.6f, D = 0.8f + (0.6f + 2.4f * rnd(i, 67)) * o, y = Math.max(G + 0.03f, G + 0.4f + 2.6f * rnd(i, 68) + 0.12f * q - 0.05f * q * q); if (own && D < 1.5f) continue; scrap(m, len + 0.3f + sin(a) * D, y, s * cos(a) * D, (0.14f + 0.26f * rnd(i, 69)) * (1 - smooth((q - 6) / 5)), i + q * 0.3f, i + q * 0.5f); }
+        if (own && t < 7) {                                                          // in your own eyes: you come up out of the ground, its torn edge sinks past you
+            float y = mix(1.0f, G - 0.2f, smooth((t - 0.5f) / 5.5f)); for (int o = 0; o < 2; o++) { for (int i = 0; i <= 14; i++) { float a = TAU * i / 14, c = len + cos(a) * 0.7f, z = sin(a) * 0.7f, e = y + 0.35f * rnd(i % 14, 70) * (i % 2 == 0 ? 1 : 0.3f) + (o == 0 ? 0.035f : 0); m.node(c, G - 1, z, 0.5f, 0.5f, o == 0 ? PALE : INK); m.node(c, e, z, 0.5f, 0.5f, o == 0 ? PALE : INK); } m.net(SOFT, false, 2); } }
+    }
+
+    // ------------------------------------------------------------------ Unite Mode: Canis
+    /** One hound of the pack: flat 1 = lies on the ground as a shadow, 0 = stands. */
+    private static void hound(MagicMesh m, float x, float z, float S, float yaw, float flat, float step, float jaw) {
+        PaintFigure.rest(); float w = sin(step), v = sin(step + 1.3f); PaintFigure.bend(0, 0.06f * w, 0, flat * UP); PaintFigure.bend(1, -0.1f * w, 0, 0); PaintFigure.bend(2, jaw, 0, 0); PaintFigure.bend(3, -0.75f * w, 0, 0); PaintFigure.bend(4, 0.5f + 0.4f * w, 0, 0); PaintFigure.bend(5, -0.75f * v, 0, 0); PaintFigure.bend(6, 0.5f + 0.4f * v, 0, 0); PaintFigure.bend(7, 0.75f * v, 0, 0); PaintFigure.bend(8, 0.45f - 0.4f * v, 0, 0); PaintFigure.bend(9, 0.75f * w, 0, 0); PaintFigure.bend(10, 0.45f - 0.4f * w, 0, 0); PaintFigure.bend(11, 0.2f * v, 0.25f * w * (1 - flat), 0);
+        HOUND.draw(m, x, 0.04f + 0.05f * Math.abs(w) * (1 - flat) - 14 * S * flat, z, S, yaw, 0, -99, 99, 0.1f, 0xFFFFFFFF);
+    }
+    /** The caster's shadow grows a muzzle and horns, stands up behind them as Gimodelo, and shuts its jaws over them. What is left when the jaws are closed is worn; the pack breaks out and stays near. */
+    private static void canis(MagicMesh m, float t, float dur) {
+        float end = t - (dur - 14), bite = HqShadowHand.SHUT, q = t - bite; boolean own = len(m.eye(0), m.eye(1) - 1.6f, m.eye(2)) < 0.7f; int first;
+        patch(m, 0, 0.012f, 0, (0.75f + 0.55f * smooth((t - 3) / 6) * (1 - 0.8f * smooth((q - 3) / 8)) + 0.6f * smooth((t - 10) / 5) * (1 - smooth(q / 4))) * smooth(t / 3) * (1 - smooth((end - 4) / 9)), 81);
+        float lie = smooth((t - 3) / 6) * (1 - smooth((t - 11) / 4)), stay = smooth((q - 6) / 6) * (1 - smooth(end / 6));
+        if (lie > 0.02f || stay > 0.02f) { float k = Math.max(lie, stay), S = lie > stay ? 0.17f : 0.10f, a = lie > stay ? 3.45f : 3.3f + 0.1f * sin(t * 0.1f); hound(m, cos(a) * 20 * S * k, sin(a) * 20 * S * k, S * k, UP - a, 1, lie > stay ? 0.4f * sin(t * 0.9f) : 0.5f * sin(t * 0.2f), 0.2f + 0.2f * sin(t * 0.7f)); }
+        float cast = smooth((t - 10) / 7) * (1 - smooth((t - bite + 2) / 2.2f));    // what rises behind throws its horned head far over the grass in front
+        if (cast > 0.02f) { float L = 6.2f * cast, z = 0.35f; dot(0.4f, 0.1f, 0.9f); dot(0.45f * L, z, 1.25f); dot(0.62f * L, z, 1.35f); floor(m, 0.016f, 0.05f); for (int s = -1; s <= 1; s += 2) { dot(0.58f * L, z + s * 0.95f, 0.40f); dot(0.72f * L, z + s * 1.30f, 0.30f); dot(0.80f * L, z + s * 1.45f, 0); floor(m, 0.016f, 0.05f); dot(0.60f * L, z + s * 0.45f, 0.26f); dot(0.80f * L, z + s * 0.85f, 0.22f); dot(0.98f * L, z + s * 0.80f, 0.13f); dot(1.10f * L, z + s * 0.45f, 0); floor(m, 0.016f, 0.05f); } }
+        // the devil itself
+        float rise = ease((t - 11) / 6), snap = clamp((t - bite + 2.6f) / 2.6f), left = q > 0 ? 1 - smooth(q / 1.6f) : 1; snap *= snap;
+        if (rise > 0 && left > 0.02f && !(own && (snap > 0.6f || t < 15.5f))) {
+            float S = 0.235f * left, hx = mix(-1.75f, -0.30f, snap), hy = mix(-3.2f, 3.0f, rise) - 1.35f * snap + 0.05f * sin(t * 0.8f), gape = (0.55f + 0.08f * sin(t * 1.7f)) * smooth((t - 14) / 4) * (1 - snap), nod = mix(-0.15f, 0.30f, snap); first = m.quads();
+            PaintFigure.rest(); HELM.draw(m, hx, hy, 0, S, UP, nod - gape * 0.8f, -99, 99, 0.1f, 0xFFFFFFFF); PaintFigure.rest(); JAW.draw(m, hx - 0.15f, hy - 1.05f * left, 0, S, UP, nod + gape * 0.9f, -99, 99, 0.1f, 0xFFFFFFFF); under(m, first, 0);
+            for (int k = 0; k < 5; k++) for (int s = -1; s <= 1; s += 2) { if (q > 0) break; float f = (k + 0.5f) / 5, y0 = f * (hy - 0.5f); scrap(m, hx - 0.75f - 0.3f * sin(f * 3), y0, s * (0.85f + 0.55f * (1 - f)), 1.05f * rise, 1.57f, s * (1.9f - 0.5f * f)); }
+            for (int k = 0; k <= 5; k++) { float f = k / 5f, y0 = Math.max(0.02f, f * (hy - 0.2f)), w = (1.55f - 0.55f * f) * rise * left; m.node(hx - 0.55f - 0.35f * sin(f * 3.1f), y0, -w, 0.5f, 0.5f, INK); m.node(hx - 0.55f - 0.35f * sin(f * 3.1f), y0, w, 0.5f, 0.5f, INK); } m.net(SOFT, false, 2);
+        }
+        if (q > 0 && q < 12) {                                                          // shut: the ground jumps, blades run out, scraps fly
+            hop(m, q, 0, 0, 0, 2.6f, 0.8f, m.some(12, 6), 82); float o = ease(q / 3), back = smooth((q - 3) / 6);
+            for (int i = 0, n = m.some(12, 6); i < n; i++) knife(m, 0, 0.02f, 0, TAU * (i + 0.8f * rnd(i, 83)) / n, 0.7f, 0.8f + (1.4f + 2.2f * rnd(i, 84)) * o * (1 - back), 0.2f * (1 - 0.6f * back), 0.3f * (rnd(i, 85) - 0.5f));
+            for (int i = 0, n = m.some(22, 10); i < n; i++) { float a = TAU * rnd(i, 86), D = 0.7f + 2.2f * ease(q / 7) * rnd(i, 87), y = Math.max(0.03f, 0.6f + 1.6f * rnd(i, 88) + 0.15f * q - 0.03f * q * q); if (own && D < 1.5f) continue; scrap(m, cos(a) * D, y, sin(a) * D, (0.14f + 0.28f * rnd(i, 89)) * (1 - smooth((q - 5) / 6)), i + 0.3f * q, i + 0.4f * q); } }
+        for (int i = 0; i < 4 && q > 0; i++) {                                          // the pack: out of the feet, once round, then down again as shadows; one after the other stands up for a while
+            float s = q - 1 - 1.2f * i, out = ease(s / 7), in = smooth(end / 8), a0 = TAU * i / 4 + 0.7f; if (s <= 0 || in >= 1) continue;
+            float a = a0 + 0.085f * Math.min(s, 34) + 0.030f * Math.max(0, s - 34), D = (0.6f + (2.35f + 0.35f * (i % 2)) * out) * (1 - in), turn = (t * 0.0125f + i * 0.25f) % 1, up = s < 26 ? smooth((s - 1) / 3) : Math.max(1 - smooth((s - 26) / 4), smooth(turn / 0.06f) * (1 - smooth((turn - 0.30f) / 0.06f)) * smooth((s - 40) / 6)); up *= 1 - smooth(end / 3);
+            if (i > 1 && s > 34 && up < 0.02f) continue; float fast = s < 34 ? 1.15f * s : 39 + 0.42f * (s - 34); hound(m, cos(a) * D, sin(a) * D, 0.058f * smooth(s / 2) * (1 - 0.6f * in), out < 0.9f && s < 7 ? UP - a : -a, 1 - up, fast + i, 0.25f + 0.2f * sin(t * 0.9f + i)); }
+        if (end > 4 && end < 14) for (int i = 0, n = m.some(16, 8); i < n; i++) { float a = TAU * rnd(i, 91), k = (end - 4) / 10, D = (0.4f + 0.9f * rnd(i, 92)) * (1 - 0.6f * k); scrap(m, cos(a) * D, Math.max(0.03f, 1.7f * rnd(i, 93) * (1 - k * k * 1.6f)), sin(a) * D, 0.22f * (1 - smooth(k)), i + end * 0.2f, i + end * 0.3f); }
+    }
+}
