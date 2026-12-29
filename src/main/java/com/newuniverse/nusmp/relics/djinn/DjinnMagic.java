@@ -557,8 +557,9 @@ final class DjinnMagic {
     /** A bolt-shaped decoration for the cast's first moment: the caster flares. */
     static void flare(ServerPlayer p, Djinn d, ParticleOptions extra) {
         ServerLevel l = p.serverLevel();
-        DjinnFx.themed(l, d.affinity(), DarkDjinn.active(DjinnState.of(p)), p.getX(), p.getY() + 1, p.getZ(), 24, 0.5, 0.9, 0.5, 0.05);                         // 3.75.0: was a Rukh whatever the element ('extra' is kept for the callers)
+        boolean dark = DarkDjinn.active(DjinnState.of(p));
+        DjinnFx.themed(l, d.affinity(), dark, p.getX(), p.getY() + 1, p.getZ(), 24, 0.5, 0.9, 0.5, 0.05);                         // 3.75.0: was a Rukh whatever the element ('extra' is kept for the callers)
         DjinnFx.mesh(l, d, DjinnLook.Moment.IMPACT, p.position().add(0, 1.0, 0), null, 1.6);
-        DjinnFx.tinted(l, d.glow(), p.getX(), p.getY() + 1, p.getZ(), 24, 0.5, 0.9, 0.5, 0.0);
+        DjinnFx.tinted(l, dark ? d.color() : d.glow(), p.getX(), p.getY() + 1, p.getZ(), 24, 0.5, 0.9, 0.5, 0.0);
     }
 }
