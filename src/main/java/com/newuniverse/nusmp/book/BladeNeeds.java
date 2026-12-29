@@ -77,6 +77,7 @@ public final class BladeNeeds {
         container.registerConfig(ModConfig.Type.SERVER, SPEC, "anime_multiverse/blades-server.toml");
         SelfTests.register("blades.asta", BladeNeeds::selfTest);
         SelfTests.register("blades.sword", BladeNeeds::swordTest);
+        SelfTests.register("blades.returned", BladeNeeds::returnTest);
     }
 
     static Item item(Need n) {
@@ -227,6 +228,36 @@ public final class BladeNeeds {
             for (int m = 0; m < b.familyCount(); m++) if (refuse(b, i, p, b.page(m)) != null) return Result.fail(b.page(m).id() + " is shut with a sword in the hand");
             return Result.ok(ruled + " pages need a sword in the hand");
         } finally {
+            p.getInventory().clearContent();
+        }
+    }
+
+    /** A grimoire that is lost gives its weapons back once, and a grimoire that comes back does not hold them again. */
+    private static Result returnTest(MinecraftServer server) {
+        ServerPlayer p = SelfTests.player(server.overworld(), "blades_returned", 0.5, 100, 0.5);
+        var skills = SkillAPI.getSkillsFrom(p);
+        ResourceLocation id = NUSkills.BOOK_SWORD.getId();
+        net.minecraft.world.entity.item.ItemEntity drop = null;
+        try {
+            skills.forgetSkill(id);
+            if (!skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(NUSkills.BOOK_SWORD.get()))) return Result.fail("the stand-in could not learn Sword Magic");
+            ManasSkillInstance i = skills.getSkill(id).orElseThrow();
+            p.getInventory().clearContent();
+            ItemStack mine = new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD), other = new ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+            mine.setDamageValue(7);
+            if (!WeaponStore.put(p, i, mine.copy()) || !WeaponStore.put(p, i, other.copy())) return Result.fail("the weapons could not be stored");
+            skills.forgetSkill(id);
+            int same = 0;
+            for (ItemStack s : p.getInventory().items) if (ItemStack.matches(s, mine) || ItemStack.matches(s, other)) same++;
+            if (same != 2) return Result.fail(same + " of 2 weapons came back when the grimoire was lost");
+            if (WeaponStore.hasStored(i)) return Result.fail("the lost grimoire still holds the weapons: they would exist twice when it is learned again");
+            drop = WeaponStore.dropFor(p, mine.copy());
+            var saved = drop.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            if (!saved.hasUUID("Owner") || !saved.getUUID("Owner").equals(p.getUUID())) return Result.fail("a weapon that does not fit lies on the ground for everybody");
+            return Result.ok("two weapons came back once; one that does not fit lies there for its owner only");
+        } finally {
+            if (drop != null) drop.discard();
+            skills.forgetSkill(id);
             p.getInventory().clearContent();
         }
     }

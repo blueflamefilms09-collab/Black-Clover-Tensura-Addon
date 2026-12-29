@@ -1209,8 +1209,14 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - **NEW:** Store Weapon of the Anti-Magic grimoire takes the Demon-Dweller, Demon-Destroyer and Demon-Slasher like the Demon-Slayer. The first weapon stored is the first drawn; the book holds eight. A stored sword still counts for its pages.
 - **KEPT:** Sword Magic stores its own Demon-Dweller and Demon-Destroyer as before.
 - **FIXED:** dying in the half second while a weapon was drawn out could lose it; now it stays in the book. A stored weapon whose mod is no longer installed was deleted on drawing; now it stays, and the next one comes out. Full mastery no longer brings a sword that lies in the book.
-- Stored swords live in the grimoire's own data: death and logout do not touch them. **Known gap, as before:** a player who gets another grimoire, or loses the magic, loses what was stored in the old one.
+- Stored swords live in the grimoire's own data: death and logout do not touch them. Losing the grimoire gives them back (next section).
 - Setting `antiMagicStoresEverySword` (`blades-server.toml`, false = only the Demon-Slayer; swords already inside can always be drawn). Admin `/multiverse blades give <player> <sword>`, `check <player>`. Self-test `blades.asta` stores and draws each sword. Not seen in a game.
 
 ## Proposal: techniques for Spirit of Zephyr, Spirit of Boreas and Magna's bat
 - Only a table with numbers, at the end of `docs/owner/grimoires/weapon_clicks.md`. Nothing built. Found on the way: their plain hits (8, 10, 7) never got a grade, while comparable weapons hit for 60 to 175.
+
+## Stored weapons are never lost with the grimoire
+- FIXED: a grimoire that is replaced, taken, released, reset, or slips away gives the weapons in it back: into the inventory, else at the feet, where only their owner can pick them up and they do not fade. One hook for every way (`GrimoireBook.onForgetSkill` -> `WeaponStore.giveBack`); a grimoire whose magic was removed from the mod gives them back before its data moves to the new book.
+- A grimoire that is refused and comes back does not hold them a second time; a weapon being stored in the same moment stays in the hand.
+- Limit: a weapon whose own mod is no longer installed cannot be read and is written to the server log instead. No setting: the old behaviour was data loss.
+- Try it: store a sword, then `/skilltest revoke`. Self-test `blades.returned`. Not seen in a game.
