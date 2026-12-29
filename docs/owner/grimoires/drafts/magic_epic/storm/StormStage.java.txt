@@ -1,0 +1,14 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+/** For the film only: the man who casts, in the pose the drawing asks for. */
+public class StormStage {
+    private static final PaintFigure MAN = new PaintFigure("storm_man", MagicMesh.NAMES.length - 1);
+    public static float ride(String page, float t) { return 0; }
+    public static float held(float t) { return 0; }
+    public static void man(MagicMesh m, String page, float t, boolean eyes) {
+        int k = java.util.Arrays.asList(new HqStorm().pages()).indexOf(page); HqStorm.see(eyes); HqStorm.pose(k, t);
+        if (eyes) { HqStorm.sleeve(m, MAN, true); HqStorm.sleeve(m, MAN, false); } else { HqStorm.bend(); HqStorm.figure(m, MAN, -9, 9, .1f); }
+    }
+}
