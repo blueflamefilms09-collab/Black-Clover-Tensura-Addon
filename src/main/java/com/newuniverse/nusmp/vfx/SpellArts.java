@@ -19,7 +19,7 @@ import java.util.function.BooleanSupplier;
  * {@code run} = a cast that goes level over the ground, whatever the look's height. {@code >} (after the blocks): it ends at the first body on its way. {@code :+n}: n ticks longer than it is sent.
  * {@code slope} = a {@code run} that climbs or falls to the foe it meets (or to the block) if the caster aims up or down; trees and walls in it stay upright. {@code feet} (turned: {@code frontfeet}) = a zone at the feet of the one it
  * is sent to: the end of the effect it stands for, or with {@code @n>} the first body the caster looks at.
- * The word {@code !shot}: the page fires a Tensura projectile, which is not shown beside the drawing. {@code !prop}: the same for the props it puts into the world ({@code prop.MagicPropEntity}).
+ * The word {@code !shot}: the page fires a Tensura projectile, which is not shown beside the drawing. {@code !prop}: the same for the props it puts into the world ({@code prop.MagicPropEntity}); {@code !prop:30} only for the prop's first 30 ticks, {@code !prop:-40} until 40 before its end.
  * {@code ~} is for the Ultimates ({@code ultimate.UltimateManager} sends these, the page's cast does not): {@code +zone~s} from the start of the wind-up, as long as it lasts; {@code +zone~-34:80} 34 ticks before the
  * release, {@code ~0} with it. They stand at the middle of the cast (on the foe it follows), and the power they are sent with is its radius in blocks.
  * {@code ~b}: sent by the page's own code for every body it names ({@link VfxSpawn#body}), round the middle of that body; the part {@code mark} = cracks of light on the body itself. {@code :/n}: a cast that flies
@@ -45,7 +45,7 @@ public final class SpellArts {
         public int lasts(int sent) { return ticks > 0 ? ticks : sent - ticks; }
     }
     /** One page: {@code uses} by the ordinal of the shape (null = left alone), {@code more} = sent in addition. */
-    public record Row(String art, String book, String page, Use[] uses, List<Use> more, boolean shot, boolean prop) {}
+    public record Row(String art, String book, String page, Use[] uses, List<Use> more, boolean shot, boolean prop, int propTicks) {}
     /** One cast of a page, for as long as anything of it still runs. */
     public static final class Cast {
         final int row; final float yaw; final java.util.BitSet sent = new java.util.BitSet();
@@ -129,6 +129,13 @@ public final class SpellArts {
     /** Does this client draw that row, so that its props are not shown? */
     public static boolean hidesProp(int row) { return row >= 0 && row < ROWS.size() && shown(ROWS.get(row)); }
 
+    /** The same for a prop that has lived {@code life} of its {@code most} ticks: {@code !prop:30} hides it for its first 30 ticks, {@code !prop:-40} until 40 before its end, so that it stands there again when the drawing is over. */
+    public static boolean hidesProp(int row, int life, int most) {
+        if (!hidesProp(row)) return false;
+        int n = ROWS.get(row).propTicks;
+        return n == 0 || life < (n > 0 ? n : most + n);
+    }
+
     /** The seed of an effect sent now: tagged with the spell that sends it, or as it was. */
     static long seed(int shape, long seed) {
         if (now == null || SpellLooks.look(seed) >= 0) return seed;
@@ -172,15 +179,15 @@ public final class SpellArts {
                 if (w[0].equals("@")) { art = w[1]; book = w[2]; continue; }
                 Use[] uses = new Use[VfxShape.values().length];
                 List<Use> more = new ArrayList<>();
-                boolean shot = false, prop = false;
+                boolean shot = false, prop = false; int propTicks = 0;
                 for (int i = 1; i < w.length; i++) {
                     if (w[i].equals("!shot")) { shot = true; continue; }
-                    if (w[i].equals("!prop")) { prop = true; continue; }
+                    if (w[i].startsWith("!prop")) { prop = true; if (w[i].length() > 6) propTicks = Integer.parseInt(w[i].substring(6)); continue; }
                     if (w[i].startsWith("+")) { more.add(use(w[i].substring(1))); continue; }
                     int eq = w[i].indexOf('=');
                     uses[VfxShape.valueOf(w[i].substring(0, eq)).ordinal()] = use(w[i].substring(eq + 1));
                 }
-                rows.add(new Row(art, book, w[0], uses, List.copyOf(more), shot, prop));
+                rows.add(new Row(art, book, w[0], uses, List.copyOf(more), shot, prop, propTicks));
             }
         } catch (Exception e) {
             org.slf4j.LoggerFactory.getLogger(SpellArts.class).error("spell_arts.txt could not be read, the spells keep their shared looks", e);

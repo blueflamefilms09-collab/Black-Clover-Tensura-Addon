@@ -283,7 +283,7 @@ final class ButohSpells extends MagicArt {
             case METRONOME: metronome(m, t, dur, r); return true;
             case DESCENT: if (r < 4) godFalls(m, t, dur, r); else godComes(m, t, dur, r); return true;
             case HYMN: hymn(m, t, dur, r); return true;
-            case DANCE: dance(m, t, dur, r); return true;
+            case DANCE: if (r < 2) step(m, t, dur, r); else dance(m, t, dur, r); return true;
             case STAMP: stamp(m, t, dur, r); return true;
             case ECHO: echo(m, t, dur, r); return true;
             case CRESCENDO: crescendo(m, t, dur, r); return true;
@@ -317,16 +317,16 @@ final class ButohSpells extends MagicArt {
 
     /** Trance Dance: his own after-images dance round him, never wholly there, over a slow spiral on the floor. */
     private void trance(MagicMesh m, float t, float dur, float r) {
-        float g = out(t / 10), left = 1 - smooth((t - dur + 14) / 14), show = g * left, R = r * 0.86f;
-        for (int k = 0; k < 3; k++) {
+        float g = out(t / 10), left = 1 - smooth((t - dur + 14) / 14), full = 1 - smooth((t - 18) / 10), show = g * left * full, R = r * 0.86f;      // loud for a second, then only the floor tells that it holds
+        if (full > 0.02f) for (int k = 0; k < 3; k++) {
             float a = t * 0.045f + k * TAU / 3, here = 0.5f + 0.5f * sin(t * 0.11f + k * 2.1f), x = cos(a) * R, z = sin(a) * R;
             float near = smooth((len(m.eye(0) - x, m.eye(1) - 1, m.eye(2) - z) - 2.2f) / 2.2f);
             if (near > 0.05f) dancer(m, x, 0.1f + 0.1f * sin(t * 0.13f + k), z, 0.045f, -a, t * 0.14f + k * 2, alpha(k == 0 ? 0xFF8CF0FF : k == 1 ? 0xFFC8B0FF : 0xFFFFC0E8, show * near * (0.3f + 0.45f * here)), -99, 99);
             sweep(m, 0, 0.95f + 0.25f * sin(t * 0.1f + k * 2), 0, 1, 0, 0, 0, 0, 1, R, a - 1.55f, a - 0.15f, 0.3f, 0.85f, k * 0.33f + t * 0.01f, k == 0 ? AQUA : k == 1 ? VIOLET : ROSE, show);
             ring(m, x, 0.04f, z, 0.45f + 0.5f * frac(t * 0.05f + k * 0.33f), 0.07f, PALE, show * (1 - frac(t * 0.05f + k * 0.33f)));
         }
-        for (int s = 0; s < 3; s++) { int n = m.some(30, 16); for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = s * TAU / 3 + f * 4.4f - t * 0.06f, q = r * (0.18f + 0.82f * f) * g; X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = 0.035f + 0.004f * s; W[i] = 0.17f * sin(PI * clamp(0.08f + 0.86f * f)); A[i] = cos(a); B[i] = 0; C[i] = sin(a); } silk(m, n, s * 0.33f + t * 0.008f, s == 1 ? VIOLET : AQUA, 0.75f * left); }
-        ring(m, 0, 0.03f, 0, r * g, 0.09f, PALE, left);
+        for (int s = 0; s < 3; s++) { int n = m.some(30, 16); for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = s * TAU / 3 + f * 4.4f - t * 0.06f, q = r * (0.18f + 0.82f * f) * g; X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = 0.035f + 0.004f * s; W[i] = 0.17f * sin(PI * clamp(0.08f + 0.86f * f)); A[i] = cos(a); B[i] = 0; C[i] = sin(a); } silk(m, n, s * 0.33f + t * 0.008f, s == 1 ? VIOLET : AQUA, (0.3f + 0.45f * full) * left); }
+        ring(m, 0, 0.03f, 0, r * g, 0.09f, PALE, left * (0.5f + 0.5f * full));
     }
 
     /** Tidal Veil: two curtains of falling water swing round him like the sleeves of the dance. */
@@ -452,6 +452,14 @@ final class ButohSpells extends MagicArt {
         }
         for (int s = 0; s < 2; s++) { int n = m.some(26, 14); float head = out(t / (dur * 0.6f)); for (int i = 0; i < n; i++) { float f = i / (n - 1f) * head, a = s * PI + f * 8.5f + t * 0.16f, q = R * (1.3f - 0.13f * f); X[i] = cos(a) * q; Z[i] = sin(a) * q; Y[i] = 0.12f + 1.05f * f + 0.12f * sin(f * 14 - t * 0.3f); W[i] = 0.28f * sin(PI * clamp(0.05f + 0.9f * i / (n - 1f))); A[i] = 0.25f * cos(a); B[i] = 0.95f; C[i] = 0.25f * sin(a); } silk(m, n, s * 0.5f + t * 0.015f, s == 0 ? AQUA : VIOLET, left); }
         ring(m, 0, 0.03f, 0, r * out(t / 8), 0.09f, PALE, left);
+    }
+
+    /** The dance goes on: at each new move two footprints, a ring that opens and one low sleeve of water; it may run for minutes, so it stays at his feet. */
+    private void step(MagicMesh m, float t, float dur, float r) {
+        float left = 1 - smooth((t - dur + 7) / 7), g = out(t / 6);
+        for (int k = 0; k < 2; k++) { float e = clamp((t - 5 * k) / 14); if (e > 0 && e < 1) ring(m, 0, 0.03f + 0.01f * k, 0, r * (0.35f + 1.1f * out(e)), 0.1f, k == 0 ? PALE : AQUA, 1 - e); }
+        for (int s = -1; s < 2; s += 2) print(m, 0.35f * s * r, 0.3f * s, cos(r * 9), sin(r * 9), 0.75f * g, 0.03f, s < 0 ? AQUA : VIOLET, left * (1 - smooth((t - 6) / 14)));
+        sweep(m, 0, 0.22f, 0, 1, 0, 0, 0, 0, 1, r * 0.95f, t * 0.12f, t * 0.12f + 2.1f * g, 0.13f, 0.6f, 0.2f, AQUA, left * 0.8f);
     }
 
     /** One foot of the dance printed on the floor in blocks: ball, heel and toes, going the way c, s. */
@@ -580,8 +588,9 @@ final class ButohSpells extends MagicArt {
     /** A blow finds nobody: ink figures of him slide off both ways and a ripple stays behind. */
     private void dodge(MagicMesh m, float t, float dur, float p) {
         float e = clamp(t / dur), o = out(e * 1.6f), yaw = (float) Math.atan2(m.eye(0), m.eye(2)), rx = cos(yaw), rz = -sin(yaw);
-        dancer(m, 0, -1, 0, 0.06f, PI / 2, 0.6f, alpha(0xFF2A3A68, 0.9f * (1 - smooth(e * 1.2f))), -99, 2.4f * (1 - 0.6f * e));
-        for (int s = -1; s < 2; s += 2) dancer(m, rx * s * 1.3f * o, -1, rz * s * 1.3f * o, 0.06f, PI / 2, 0.6f + s * 1.4f * o, alpha(s < 0 ? AQUA : PALE, 0.6f * (1 - e)), -99, 99);
+        float off = smooth((len(m.eye(0), 0, m.eye(2)) - 1.4f) / 1.2f);                            // he himself stands beside it: nothing before his own eyes
+        if (off > 0.05f) dancer(m, 0, -1, 0, 0.06f, PI / 2, 0.6f, alpha(0xFF2A3A68, 0.9f * off * (1 - smooth(e * 1.2f))), -99, 2.4f * (1 - 0.6f * e));
+        for (int s = -1; s < 2; s += 2) dancer(m, rx * s * 1.3f * o, -1, rz * s * 1.3f * o, 0.06f, PI / 2, 0.6f + s * 1.4f * o, alpha(s < 0 ? AQUA : PALE, 0.6f * off * (1 - e)), -99, 99);
         ring(m, 0, -0.95f, 0, 2.6f * p * o, 0.15f, PALE, 1 - e);
         sweep(m, 0, 0.1f, 0, 1, 0, 0, 0, 0, 1, 1.4f * p, e * 5, e * 5 + 4.2f * (1 - e), 0.25f * p, 0.55f, 0.2f, AQUA, 1 - e);
     }

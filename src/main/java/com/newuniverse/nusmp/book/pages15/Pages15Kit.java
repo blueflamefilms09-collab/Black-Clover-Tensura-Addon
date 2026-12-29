@@ -209,6 +209,14 @@ public final class Pages15Kit {
             return true;
         }
 
+        /** The same with a number its drawing shows (0 to 63), in the low six bits of the seed. */
+        public boolean fx(VfxShape shape, Vec3 from, Vec3 to, int ticks, float power, int said) {
+            if (packets >= Pages15Rules.MAX_PACKETS) return false;
+            packets++;
+            book.vfx(caster, shape, from, to, ticks, power, caster.serverLevel().random.nextLong() & ~63L | said);
+            return true;
+        }
+
         /** The impact flash at a point (counts as a packet). */
         public boolean impact(Vec3 at, float power) {
             if (packets >= Pages15Rules.MAX_PACKETS) return false;

@@ -245,6 +245,14 @@ public final class UltimateSelfTests {
             heard.clear();
             for (String page : new String[]{"seal", "grand_seal"}) com.newuniverse.nusmp.vfx.SpellArts.during(com.newuniverse.nusmp.vfx.SpellArts.of("book_sealing", page, 0), () -> { com.newuniverse.nusmp.vfx.VfxSpawn.body(p, 0xFFE8C26A, 100); return true; });
             if (heard.size() != 1 || heard.get(0).followEntity() != p.getId() || heard.get(0).duration() != 100 || com.newuniverse.nusmp.vfx.SpellLooks.part(heard.get(0).seed()) != com.newuniverse.nusmp.vfx.SpellLooks.MARK_BODY) return Result.fail("Seal must mark its target once and Grand Seal nobody: " + heard);
+            heard.clear();
+            com.newuniverse.nusmp.vfx.SpellArts.during(com.newuniverse.nusmp.vfx.SpellArts.of("book_spike", "spike_jab", 0), () -> {
+                com.newuniverse.nusmp.vfx.VfxSpawn.sendFollowing(level, com.newuniverse.nusmp.vfx.VfxShape.SPIKE_FX1, p, p.getEyePosition(), 0, 22, 1);
+                com.newuniverse.nusmp.vfx.VfxSpawn.send(level, com.newuniverse.nusmp.vfx.VfxShape.SPIKE_FX1, p.getEyePosition(), p.getEyePosition().add(9, 0, 0), 0, 14, 1);
+                return true;
+            });
+            if (heard.size() != 2 || com.newuniverse.nusmp.vfx.SpellLooks.part(heard.get(0).seed()) != com.newuniverse.nusmp.vfx.SpellLooks.HIDE || com.newuniverse.nusmp.vfx.SpellLooks.part(heard.get(1).seed()) != com.newuniverse.nusmp.vfx.SpellLooks.CAST)
+                return Result.fail("Spike Jab must hide its cast circle and draw its thrust: " + heard);
             return Result.ok("a page and an Ultimate send their effects tagged, the drawing goes out once and ends with a broken cast, a page without a line sends what it always did");
         } finally {
             com.newuniverse.nusmp.vfx.VfxSpawn.heard = null;

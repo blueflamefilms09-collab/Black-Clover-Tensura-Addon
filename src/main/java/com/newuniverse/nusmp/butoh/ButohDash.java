@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.butoh;
 
 import com.newuniverse.nusmp.book.GrimoireBook;
+import com.newuniverse.nusmp.vfx.SpellArts;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -92,6 +93,7 @@ public final class ButohDash {
         pr.setPos(pr.position().add(dir.scale(0.6)));                           // out of the dancer's body, so it flies free
         pr.shoot(dir.x, dir.y, dir.z, (float) speed, (float) DeflectMath.spreadDegrees(dancing));
         pr.hurtMarked = true;
-        VfxSpawn.send(p.serverLevel(), VfxShape.BUTOH_FX3, pr.position(), pr.position().add(dir), 0xFFB8E6FF, 14, 0.5f);
+        Vec3 way = dir;
+        SpellArts.during(SpellArts.of("book_butoh", "butoh_dash_deflect", p.getYRot()), () -> { VfxSpawn.send(p.serverLevel(), VfxShape.BUTOH_FX3, pr.position(), pr.position().add(way), 0xFFB8E6FF, 14, 0.5f); return true; });
     }
 }

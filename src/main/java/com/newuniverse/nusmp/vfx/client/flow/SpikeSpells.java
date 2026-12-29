@@ -19,7 +19,6 @@ final class SpikeSpells extends MagicArt {
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         if (spell == BOLT) bolt(m, t, dur, len);
         else if (spell == MANIFEST) manifest(m, t, dur, len);
-        else if (spell == URCHIN) urchin(m, t, dur, len);
         else if (spell == JAB) jab(m, t, dur, len);
         else if (spell == LANCE) lance(m, t, dur, len);
         else return false;
@@ -32,6 +31,7 @@ final class SpikeSpells extends MagicArt {
         else if (spell == GUARD) guard(m, t, dur);
         else if (spell == ERUPTION) eruption(m, t, dur);
         else if (spell == WALL) wall(m, t, dur);
+        else if (spell == URCHIN) urchin(m, t, dur);
         else if (spell == ARMOR) armor(m, t, dur);
         else if (spell == IMPALE) impale(m, t, dur, r);
         else if (spell == VAULT) vault(m, t, dur);
@@ -340,23 +340,22 @@ final class SpikeSpells extends MagicArt {
     }
 
     // ------------------------------------------------------------------ Spike Urchin
-    /** A dark ball unfolds its spikes before the hand and flies, spinning, at the pace of the server's urchin (0.55 a tick). */
-    private static void urchin(MagicMesh m, float t, float dur, float L) {
-        float left = 1 - smooth((t - dur + 2) / 2), x = Math.min(L, 0.55f * t + 0.7f), g = ease((t + 1) / 7), r = 0.78f * g;
-        ball(m, x, 0.25f, 0, r, 1.55f * g, t * 0.22f, left);
-        for (int o = 0; o < 4; o++) {                                                              // what it winds through the air behind it
-            for (int i = 0; i <= 10; i++) { float f = i / 10f, q = Math.max(1.0f, x - 4.5f * (1 - f)), a = o * TAU / 4 + t * 0.55f - (x - q) * 1.1f, d = (1.7f + 0.12f * (x - q)) * g; m.point(q, cos(a) * d, sin(a) * d, 0.02f + 0.11f * f, alpha(blend(0xFF5C6577, COLD, f * f), left * f)); }
+    /** A dark ball unfolds its spikes out of a whirl of needles; the drawing rides on the server's urchin, so it is where that is. */
+    private static void urchin(MagicMesh m, float t, float dur) {
+        float left = 1 - smooth((t - dur + 5) / 5), g = ease((t + 1) / 7) * left;
+        ball(m, 0, 0, 0, 0.78f * g, 1.55f * g, t * 0.22f, left);
+        for (int o = 0; o < 3; o++) {                                                              // what it winds through the air round it
+            for (int i = 0; i <= 10; i++) { float f = i / 10f, a = o * TAU / 3 + t * 0.55f - (1 - f) * 2.2f, d = (1.75f + 0.5f * (1 - f)) * g, c = cos(a) * d, s = sin(a) * d; m.point(c, s * (o == 0 ? 0.3f : 0.75f), s * (o == 0 ? 0.95f : o == 1 ? 0.66f : -0.66f), 0.02f + 0.1f * f, alpha(blend(0xFF5C6577, COLD, f * f), left * f)); }
             m.ribbon(RIBBON, false, 0, 0.5f);
         }
-        for (int i = 0; i < 9; i++) {                                                              // needles it sheds, left turning in the air
-            float q = 1.6f + i * 0.95f, age = t - (q - 1.2f) / 0.55f; if (age <= 0 || q > L) continue;
-            float a = i * 2.39996f + age * 0.18f, c = cos(a), e = sin(a), d = 0.8f + 1.1f * ease(age / 6), l = 1.25f * (1 - smooth((age - 8) / 7)) * left;
-            spike(m, q, c * d, e * d, l * 0.4f, c * l, e * l, 0.15f * l, a, 1);
+        if (t > 6) for (int i = 0; i < 7; i++) {                                                   // needles it sheds
+            float life = frac(t * 0.06f + i / 7f), a = i * 2.39996f + (int) (t * 0.06f + i / 7f), c = cos(a), e = sin(a), d = 1.0f + 1.5f * life, l = 0.8f * (1 - life) * left;
+            spike(m, c * d, e * 0.7f * d - 0.8f * life * life, e * 0.7f * d, c * l, e * 0.6f * l, e * 0.6f * l, 0.15f * l, a, 1);
         }
         if (t < 10) {                                                                              // needles torn from the hand spiral out round it
             float e = t / 10, q = 0.8f + 2.0f * ease(e), l = 1.15f * (1 - e * e);
-            for (int i = 0; i < 10; i++) { float a = i * TAU / 10 + e * 2.2f, c = cos(a), s = sin(a); spike(m, 2.0f, c * q, s * q, -s * l + c * 0.3f * l, c * l + s * 0.3f * l, 0, 0.14f, a, 1); spike(m, 2.0f, c * q, s * q, 0.2f * l, -s * l * 0.5f, c * l * 0.5f, 0.1f, a, 1); }
-            flash(m, 2.0f, 0, 0, 0.7f, e, 4);
+            for (int i = 0; i < 10; i++) { float a = i * TAU / 10 + e * 2.2f, c = cos(a), s = sin(a); spike(m, c * q, s * q * 0.5f, s * q, -s * l, c * 0.3f * l, c * l, 0.14f, a, 1); }
+            flash(m, 0, 0, 0, 0.7f, e, 4);
         }
     }
 

@@ -152,7 +152,7 @@ public final class Batch6 {
                 c.circle(0.7f);
                 c.hit(t, c.tier.hit * scale);
                 say(c, "d20: " + face + (face == 20 ? "  critical!" : face == 1 ? "  fumble" : ""));
-                c.fx(VfxShape.DICE_FX2, c.caster.getEyePosition(), t.getBoundingBox().getCenter(), 16, 0.8f);
+                c.fx(VfxShape.DICE_FX2, c.caster.getEyePosition(), t.getBoundingBox().getCenter(), 16, 0.8f, face);
                 c.impact(t.getBoundingBox().getCenter(), face == 20 ? 0.9f : 0.5f);
                 return true;
             })).withCooldown(200).withAnim("thrust"),
@@ -163,7 +163,7 @@ public final class Batch6 {
                 float scale = a + b >= 7 ? 1.2f : 0.4f;
                 for (LivingEntity t : c.foes(at, 6)) c.hit(t, c.tier.hit * scale);
                 say(c, "Two dice: " + a + " + " + b + (a + b >= 7 ? "  double!" : "  nothing much"));
-                c.fx(VfxShape.DICE_FX3, at, at.add(0, 1, 0), 24, a + b >= 7 ? 2f : 1f);
+                c.fx(VfxShape.DICE_FX3, at, at.add(0, 1, 0), 24, a + b >= 7 ? 2f : 1f, a | b << 3);
                 return true;
             })).withCooldown(240).withAnim("slam"),
             Pages15Kit.mid("bowling_roll", "Bowling Roll",

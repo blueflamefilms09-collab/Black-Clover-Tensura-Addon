@@ -1481,7 +1481,7 @@ feather_mantle WING_FX2=frontburst
 skyward_gale WING_FX2=front*3:38 MAGIC_CIRCLE=hide
 ultimate_wing WING_FX2=hide WING_FX3=hide +front~s:222
 @ game book_game
-game_board GAME_BOARD=zone MAGIC_CIRCLE=hide
+game_board GAME_BOARD=zone +burst~b MAGIC_CIRCLE=hide
 monster_toy +zone@16*3:40 MAGIC_CIRCLE=hide
 temple_shuffle SPATIAL_RIFT=zone*2.6:18 +zone*6:36 MAGIC_CIRCLE=hide
 initiative KOTO_SHATTER=zone*3:32 +zone*5:36 MAGIC_CIRCLE=hide
@@ -1514,15 +1514,15 @@ craps_table DICE_FX2=zone*3:80! MAGIC_CIRCLE=hide
 rain_of_dice DICE_D6=cast:22 MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
 @ legion book_legion
 legion_strike LEGION_FX1=cast:18 LEGION_FX3=burst MAGIC_CIRCLE=hide
-pawn_march LEGION_FX1=cast:24 LEGION_FX3=burst MAGIC_CIRCLE=hide
-muster_soldiers LEGION_FX2=front:34 MAGIC_CIRCLE=hide
-knight_gambit LEGION_FX1=cast:20! LEGION_FX3=burst:24 MAGIC_CIRCLE=hide
-soldier_snare LEGION_FX1=hide LEGION_FX2=zone MAGIC_CIRCLE=hide
+pawn_march !prop:22 LEGION_FX1=cast:24 LEGION_FX3=burst MAGIC_CIRCLE=hide
+muster_soldiers !prop:29 LEGION_FX2=front:34 MAGIC_CIRCLE=hide
+knight_gambit !prop:29 LEGION_FX1=cast:20! LEGION_FX3=burst:24 MAGIC_CIRCLE=hide
+soldier_snare !prop:-42 LEGION_FX1=hide LEGION_FX2=zone MAGIC_CIRCLE=hide
 commanders_banner LEGION_FX2=front:80 LEGION_FX3=hide MAGIC_CIRCLE=hide
-rook_barricade LEGION_FX2=front:44 LEGION_FX3=hide MAGIC_CIRCLE=hide
+rook_barricade !prop:38 LEGION_FX2=front:44 LEGION_FX3=hide MAGIC_CIRCLE=hide
 blink_castling LEGION_FX1=cast:18 LEGION_FX3=zone*3:22 MAGIC_CIRCLE=hide
 gehenna_game LEGION_FX2=zone LEGION_FX3=hide !prop MAGIC_CIRCLE=hide
-endless_domination LEGION_FX1=cast LEGION_FX2=hide LEGION_FX3=hide +zone*4:300 MAGIC_CIRCLE=hide
+endless_domination LEGION_FX1=cast LEGION_FX2=hide LEGION_FX3=hide +zone*4:300 !prop MAGIC_CIRCLE=hide
 end_empress LEGION_FX1=cast:30 LEGION_FX2=hide LEGION_FX3=hide +front@28*8:196 MAGIC_CIRCLE_EXPLOSION=hide !prop MAGIC_CIRCLE=hide
 bishops_reach LEGION_FX1=cast:22 MAGIC_CIRCLE=hide
 queens_charge LEGION_FX2=cast:26 MAGIC_CIRCLE=hide
@@ -1533,13 +1533,13 @@ butoh_flowing_blade BUTOH_FX1=cast:24! MAGIC_CIRCLE=hide
 butoh_rhythm_wave BUTOH_FX3=zone*5 MAGIC_CIRCLE=hide
 butoh_sea_god_slash BUTOH_FX1=cast:22! BUTOH_FX3=burst*1.4 MAGIC_CIRCLE=hide
 butoh_ebb_step BUTOH_FX1=cast:18 BUTOH_FX3=front:26 MAGIC_CIRCLE=hide
-butoh_trance_dance BUTOH_FX2=zone MAGIC_CIRCLE=hide
+butoh_trance_dance BUTOH_FX2=zone:600 MAGIC_CIRCLE=hide
 butoh_tidal_veil BUTOH_FX2=zone MAGIC_CIRCLE=hide
 butoh_undertow BUTOH_FX2=zone BUTOH_FX3=zone*1.6 MAGIC_CIRCLE=hide
 butoh_metronome_field BUTOH_FX2=zone BUTOH_FX3=hide MAGIC_CIRCLE=hide
 butoh_sea_god_descent BUTOH_FX2=zone BUTOH_FX3=zone*2:44! MAGIC_CIRCLE=hide
 butoh_seabed_hymn BUTOH_FX2=front:80 BUTOH_FX3=hide MAGIC_CIRCLE=hide
-butoh_dance +zone*2.5:40 MAGIC_CIRCLE=hide
+butoh_dance BUTOH_DANCE_RIPPLE=zone BUTOH_AFTERIMAGE=burst +zone*2.5:40 MAGIC_CIRCLE=hide
 butoh_dash_deflect BUTOH_AFTERIMAGE=hide BUTOH_FX1=cast:16 BUTOH_FX3=burst*2 MAGIC_CIRCLE=hide
 butoh_hand_sway BUTOH_FX1=cast:20 MAGIC_CIRCLE=hide
 butoh_heel_stamp BUTOH_FX3=front*3 MAGIC_CIRCLE=hide
@@ -1557,7 +1557,7 @@ attribute_cut SOUL_CORPSE_FX1=cast
 attribute_field SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX1=hide !prop
 attribute_domain SOUL_CORPSE_FX3=zone! SOUL_CORPSE_FX1=hide
 attribute_guard SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX1=hide
-corpse_reanimate SOUL_CORPSE_FX1=burst:24 CORPSE_RAISE=zone
+corpse_reanimate SOUL_CORPSE_FX1=hide +burst:24 CORPSE_RAISE=zone
 corpse_marionette SOUL_CORPSE_FX3=zone! SOUL_CORPSE_FX1=hide
 corpse_swap SOUL_CORPSE_FX3=zone*1.4:60! SOUL_CORPSE_FX1=hide !prop
 corpse_legion SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX3=hide SOUL_CORPSE_FX1=hide
@@ -1613,11 +1613,11 @@ attribute_cut SPIKE_FX1=cast
 attribute_field SPIKE_FX2=zone! MAGIC_CIRCLE=hide SPIKE_FX1=hide
 attribute_domain SPIKE_FX3=zone*3:36 SPIKE_FX1=hide
 attribute_guard SPIKE_FX3=zone SPIKE_FX1=hide
-spike_eruption SPIKE_FX1=front:36 SPIKE_FX3=burst*2 !prop
-spike_wall SPIKE_FX2=front!:170 SPIKE_FX3=hide SPIKE_FX1=hide !prop
-spike_urchin SPIKE_FX1=cast SPIKE_FX3=burst*.75:24
+spike_eruption SPIKE_FX1=front:36 SPIKE_FX3=hide !prop
+spike_wall SPIKE_FX2=hide SPIKE_FX3=hide SPIKE_FX1=hide +front~b !prop
+spike_urchin SPIKE_FX1=hide SPIKE_FX3=burst*.75:24 +zone~b !prop
 spike_armor SPIKE_FX3=zone:400 SPIKE_FX1=hide
-spike_impaling_field SPIKE_FX2=zone!:100 SPIKE_FX3=burst*2 SPIKE_FX1=hide
+spike_impaling_field SPIKE_FX2=zone!:100 SPIKE_FX3=burst*2:9 SPIKE_FX1=hide
 spike_jab SPIKE_FX1=cast
 spike_vault SPIKE_FX2=front!:22 SPIKE_FX1=hide
 spike_lance SPIKE_FX1=cast

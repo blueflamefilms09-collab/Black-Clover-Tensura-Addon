@@ -292,18 +292,21 @@ public final class ShakudoPropKit {
     public static final class Strike implements MagicProps.Behavior {
         private final StrikeCfg c;
         private final String key;
+        /** The page that made one, so that what it sends later and its end show that page's look. Weak: one that is unloaded never ends. Server thread only. */
+        private final Map<MagicPropEntity, SpellArts.Cast> page = new WeakHashMap<>();
 
         public Strike(StrikeCfg c) { this.c = c; this.key = "prop-" + c.name(); }
 
         @Override
         public void init(MagicPropEntity e, ServerLevel sl) {
+            if (SpellArts.now() != null) page.put(e, SpellArts.now());
             float s = e.scale();
             e.setSize(c.w() * s, c.h() * s);
             e.setParam(pack(variant(e.param()), IDLE, sl.getGameTime()));
         }
 
         @Override
-        public void tick(MagicPropEntity e, ServerLevel sl) { SafeCast.tick(key, () -> run(e, sl)); }
+        public void tick(MagicPropEntity e, ServerLevel sl) { SpellArts.during(page.get(e), () -> { SafeCast.tick(key, () -> run(e, sl)); return true; }); }
 
         private void run(MagicPropEntity e, ServerLevel sl) {
             LivingEntity owner = e.owner();
@@ -338,7 +341,7 @@ public final class ShakudoPropKit {
 
         @Override
         public void end(MagicPropEntity e, ServerLevel sl) {
-            VfxSpawn.send(sl, c.fx(), e.position().add(0, 0.2, 0), e.position().add(0, 1.2, 0), c.color(), 18, 0.6f * e.scale());
+            VfxSpawn.old(sl, page.remove(e), c.fx(), e.position().add(0, 0.2, 0), e.position().add(0, 1.2, 0), c.color(), 18, 0.6f * e.scale());      // in the new look it goes with its drawing, not with one more blow
         }
     }
 
@@ -355,18 +358,21 @@ public final class ShakudoPropKit {
     public static final class Missile implements MagicProps.Behavior {
         private final MissileCfg c;
         private final String key;
+        /** The page that made one, so that what it sends later and its end show that page's look. Weak: one that is unloaded never ends. Server thread only. */
+        private final Map<MagicPropEntity, SpellArts.Cast> page = new WeakHashMap<>();
 
         public Missile(MissileCfg c) { this.c = c; this.key = "prop-" + c.name(); }
 
         @Override
         public void init(MagicPropEntity e, ServerLevel sl) {
+            if (SpellArts.now() != null) page.put(e, SpellArts.now());
             float s = e.scale();
             e.setSize(c.w() * s, c.h() * s);
             e.setParam(pack(variant(e.param()), IDLE, sl.getGameTime()));
         }
 
         @Override
-        public void tick(MagicPropEntity e, ServerLevel sl) { SafeCast.tick(key, () -> run(e, sl)); }
+        public void tick(MagicPropEntity e, ServerLevel sl) { SpellArts.during(page.get(e), () -> { SafeCast.tick(key, () -> run(e, sl)); return true; }); }
 
         private void run(MagicPropEntity e, ServerLevel sl) {
             LivingEntity owner = e.owner();
@@ -422,5 +428,9 @@ public final class ShakudoPropKit {
             }
             e.expire();
         }
+
+        /** A drawing that flies along with it ends with it. */
+        @Override
+        public void end(MagicPropEntity e, ServerLevel sl) { VfxSpawn.stop(sl, page.remove(e), e.position(), e, c.color()); }
     }
 }

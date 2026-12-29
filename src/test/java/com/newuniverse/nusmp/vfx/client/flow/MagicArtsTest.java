@@ -103,7 +103,12 @@ class MagicArtsTest {
         assertEquals(-1, SpellArts.propRow());
         assertFalse(SpellArts.hidesProp(at) || SpellArts.hidesProp(-1) || SpellArts.hidesProp(9999));
         SpellArts.show(SpellArts.arts());
-        try { assertTrue(SpellArts.hidesProp(at)); } finally { SpellArts.show(java.util.Set.of()); }
+        try {
+            assertTrue(SpellArts.hidesProp(at) && SpellArts.hidesProp(at, 9999, 100));
+            int march = SpellArts.ROWS.indexOf(row("pawn_march")), snare = SpellArts.ROWS.indexOf(row("soldier_snare"));      // !prop:22 and !prop:-42
+            assertTrue(SpellArts.hidesProp(march, 21, 200) && !SpellArts.hidesProp(march, 22, 200));
+            assertTrue(SpellArts.hidesProp(snare, 157, 200) && !SpellArts.hidesProp(snare, 158, 200));
+        } finally { SpellArts.show(java.util.Set.of()); }
         SpellArts.Use held = prison.uses()[com.newuniverse.nusmp.vfx.VfxShape.ICE_FX2.ordinal()];
         assertEquals(74, held.lasts(60)); assertEquals(45, lance.more().get(0).lasts(20)); assertEquals(18, new SpellArts.Use(0, 1, 0, false, -1, false, false, SpellArts.Use.CAST).lasts(18));
         SpellArts.Use coffin = row("ultimate_ice").more().get(0);
