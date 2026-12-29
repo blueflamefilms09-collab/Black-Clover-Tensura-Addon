@@ -1,5 +1,5 @@
 # Spatial Magic, new drawings: wiring
-Class `HqSpatial`, twelve pages (rows in rows.txt). Replaces the rows of the same pages in work/spatial/rows.txt. No damage or timing changed. Picture sheet: `tex/magic_kit_draft.png` made by `kit.py`; it needs its OWN name when merged, the other magics have a sheet of the same draft name.
+Class `HqSpatial`, nineteen pages (rows in rows.txt). Replaces the rows of the same pages in work/spatial/rows.txt. No damage or timing changed. Picture sheet: `tex/magic_kit_draft.png` made by `kit.py`; it needs its OWN name when merged, the other magics have a sheet of the same draft name.
 
 ## Needs code
 - `HqSpatial.first` must be set before drawing (true for the caster in first person).
@@ -17,8 +17,15 @@ Class `HqSpatial`, twelve pages (rows in rows.txt). Replaces the rows of the sam
 - Blackout takes friends from up to 5 blocks away; the black at the start only covers about 1.4 blocks round the caster, friends farther off vanish without it.
 - Myriad Black: the prop (`riftProp`) and the flying shot (`SPACE_CUT`) still draw over the new drawing; a row cannot hide them.
 - Domination: a caught shot is told from a caught foe only by its size (below .55 = shot). If the server's sizes change, this line must change too.
+- Spatial Cut, Gate Strike, Gate Swap, Unopening Red Room: the server also sets up props (`riftProp`, `gateProp`) and Spatial Cut its flying shot; they still draw over the new drawings, a row cannot hide them. The four gates of the Red Room stand exactly where its four new doors stand.
+- Gate Swap: with a boss nobody changes places, but the drawing is the same.
+- Crevice Men: two of the three men hold a foe who stands at 0.6 of the length (9.6 of 16 blocks). The server sends no place of a foe, so with a foe anywhere else they grab at the air. The game needs the distance to the first foe hit (or a length that is that distance / 0.6).
+- Rift Step, first person: the folds are drawn in the ground AHEAD of the arrival point (up to 5 blocks), other players see them between the start and the arrival.
+- The picture sheet has three new fields (planks, iron, chain links); `kit.py` writes them, everything older on it is unchanged.
+- Rift Step: drawn 26 ticks long (`cast:26`); the server sends 12.
+- Rift Burst: drawn flat on the ground at the aimed point; aimed at a wall it stands out of the wall's block edge.
+- Light rule: the film darkens by at most a quarter for eight ticks at the hit (`SpaceFilm.dark`), for all nineteen pages. The game must keep to the same limit. No drawing asks for more, and the one-tick black and white pictures are gone.
 - Body movements (MOVES.md) have no animation in the mod yet.
-- Darkening of the screen is made by the film, not by the spell.
 
 ## Later
 Dimensional Armour gets its own effect. (`SpatialArmourCast.on()` does nothing on purpose: the armour rule of 1.99.0.)
@@ -33,8 +40,15 @@ Dimensional Armour gets its own effect. (`SpatialArmourCast.on()` does nothing o
 | door_of_fate | 517 | 517 |
 | langris_archangel_annihilation | 518 | 306 |
 | langris_spatial_auto_guard (with one swallowed shot) | 603 | 584 |
-| archangel_shootdown | 561 | 315 |
+| archangel_shootdown (with its hit) | 662 | 618 |
 | archangel_destruction (five pieces, five hits) | 1271 | 238 |
 | blackout | 691 | 691 |
 | myriad_black (five casts) | 924 | 256 |
 | domination (both places) | 1604 | 802 |
+| space_cut | 755 | 755 |
+| gate_strike | 725 | 454 |
+| gate_swap | 1096 | 1096 |
+| rift_step | 1434 | 1434 |
+| rift_burst | 1233 | 1233 |
+| unopening_red_room | 1230 | 1230 |
+| crevice_men | 374 | 374 |

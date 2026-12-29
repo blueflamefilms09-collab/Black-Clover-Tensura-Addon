@@ -110,3 +110,22 @@ The left arm hangs still in all of Langris' spells.
 | 1.5-5 | fist torn back to the chest | leans back 4 degrees | weight on the rear foot |
 | 5-14 | sinks | straight | together |
 A shot is caught with the left hand: up in 1.5 ticks, closed, down by tick 18.
+
+# The plain spells (everybody)
+| page | arms | body, head | legs |
+|---|---|---|---|
+| Spatial Cut, 0-1.6 | right hand raised to the left of the head, then drawn down to the right in one cut | turned right, then in, leans forward | step |
+| ... 7-15 | sinks | straight | together |
+| Gate Strike, 0-1.2 | right hand lifted, then pointed at the foe | turns in | apart |
+| ... 1.2-2.6 | jerked back to the chest: the blade comes the same way | turns back | apart |
+| ... 2.6-10 | sinks | straight | together |
+| Gate Swap, 0-5 | both arms crossed before the chest, then thrown apart sideways | turns a little | apart |
+| ... 5-16 | sink | straight | together |
+| Rift Step, 0-4 | hang back | crouches, leans far forward | one long stride |
+| ... 4-12 | hang | straightens | together |
+| Rift Burst, 0-2 | both hands low, palms up, then thrown up and out | stoops, then leans back | wide |
+| ... 2-18 | held out, then sink | straight | together |
+| Unopening Red Room, 0-2.5 | both arms wide open, then pushed together before the face as one shuts a double door | leans forward | step |
+| ... 12-24 | sink | straight | together |
+| Crevice Men, 0-2.5 | right hand low, palm up, drawn up | stoops, then rises | step |
+| ... 11-14 | hand turned over and pressed down: the men go | nods | step |
