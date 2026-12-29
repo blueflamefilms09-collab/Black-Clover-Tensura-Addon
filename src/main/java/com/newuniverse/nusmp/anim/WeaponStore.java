@@ -73,7 +73,7 @@ public final class WeaponStore {
     /** Does this weapon belong to the book's magic: Anti-Magic = the anti-magic blades; Sword Magic = bladed swords (not the anti-magic ones). */
     public static boolean fits(GrimoireBook book, ItemStack s) {
         if (!allowed(book) || !isWeapon(s)) return false;
-        if (book.magic == com.newuniverse.nusmp.blackclover.MagicType.ANTI_MAGIC) return antiMagicWeapon(s);
+        if (book.magic == com.newuniverse.nusmp.blackclover.MagicType.ANTI_MAGIC) return antiMagicWeapon(s) || com.newuniverse.nusmp.book.BladeNeeds.storable(s);     // Sword Magic keeps its own Dweller and Destroyer below
         if (antiMagicWeapon(s)) return false;
         String id = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
         if (s.getItem() instanceof SwordItem || s.is(ItemTags.SWORDS)) return true;
@@ -114,21 +114,51 @@ public final class WeaponStore {
         String name = held.getHoverName().getString();
         BUSY.put(p.getUUID(), p.level().getGameTime() + SwordDraw.DURATION);
         SwordDraw.store(p, SwordDraw.styleFor(book.magic), () -> {
+            if (gone(p)) return;                                                          // died or left during the motion: the weapon stays with the player
             ItemStack now = p.getItemInHand(hand);
             if (now.isEmpty() || now.getItem() != kind) return;                           // moved away during the motion: nothing is stored
-            if (!temporary) {
-                CompoundTag tag = inst.getOrCreateTag();
-                ListTag list = tag.getList(KEY, Tag.TAG_COMPOUND);
-                if (list.size() >= MAX) return;
-                CompoundTag entry = new CompoundTag();
-                entry.put("Item", now.save(p.registryAccess()));
-                list.add(entry);
-                tag.put(KEY, list);
-                inst.markDirty();
-            }
+            if (!temporary && !put(p, inst, now)) return;
             p.setItemInHand(hand, ItemStack.EMPTY);
             say(p, temporary ? name + " returns to your grimoire." : name + " is stored in your grimoire.", ChatFormatting.AQUA);
         });
+    }
+
+    private static boolean gone(ServerPlayer p) { return !p.isAlive() || p.isRemoved(); }
+
+    /** Takes the first weapon out of the book that can still be read; one that cannot (its mod is gone) stays in the book. */
+    static ItemStack takeFirst(ServerPlayer p, ManasSkillInstance inst) {
+        CompoundTag tag = inst.getOrCreateTag();
+        ListTag list = tag.getList(KEY, Tag.TAG_COMPOUND);
+        for (int k = 0; k < list.size(); k++) {
+            Tag raw = list.getCompound(k).get("Item");
+            ItemStack s = raw == null ? ItemStack.EMPTY : ItemStack.parse(p.registryAccess(), raw).orElse(ItemStack.EMPTY);
+            if (s.isEmpty()) continue;
+            list.remove(k);
+            tag.put(KEY, list);
+            inst.markDirty();
+            return s;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    /** Puts a weapon into the book; false when it is full. */
+    static boolean put(ServerPlayer p, ManasSkillInstance inst, ItemStack s) {
+        CompoundTag tag = inst.getOrCreateTag();
+        ListTag list = tag.getList(KEY, Tag.TAG_COMPOUND);
+        if (list.size() >= MAX) return false;
+        CompoundTag entry = new CompoundTag();
+        entry.put("Item", s.save(p.registryAccess()));
+        list.add(entry);
+        tag.put(KEY, list);
+        inst.markDirty();
+        return true;
+    }
+
+    /** For the self-test: store and draw without the motion. */
+    public static ItemStack roundTrip(ServerPlayer p, ManasSkillInstance inst, ItemStack s, Runnable whileStored) {
+        if (!put(p, inst, s)) return ItemStack.EMPTY;
+        whileStored.run();
+        return takeFirst(p, inst);
     }
 
     /** The page Draw Weapon: the weapon that was stored first comes out into the main hand (or the inventory). */
@@ -140,15 +170,9 @@ public final class WeaponStore {
         }
         BUSY.put(p.getUUID(), p.level().getGameTime() + SwordDraw.DURATION);
         SwordDraw.drawThen(p, SwordDraw.styleFor(book.magic), () -> {
-            CompoundTag tag = inst.getOrCreateTag();
-            ListTag list = tag.getList(KEY, Tag.TAG_COMPOUND);
-            if (list.isEmpty()) return;
-            Tag raw = list.getCompound(0).get("Item");
-            list.remove(0);
-            tag.put(KEY, list);
-            inst.markDirty();
-            ItemStack s = raw == null ? ItemStack.EMPTY : ItemStack.parse(p.registryAccess(), raw).orElse(ItemStack.EMPTY);
-            if (s.isEmpty()) return;
+            if (gone(p)) return;                                                          // died or left during the motion: the weapon stays in the book
+            ItemStack s = takeFirst(p, inst);
+            if (s.isEmpty()) { say(p, "The weapons in your grimoire belong to a mod that is not installed.", ChatFormatting.GRAY); return; }
             SwordDraw.give(p, s, true);
             say(p, s.getHoverName().getString() + " is drawn from your grimoire.", ChatFormatting.AQUA);
         });

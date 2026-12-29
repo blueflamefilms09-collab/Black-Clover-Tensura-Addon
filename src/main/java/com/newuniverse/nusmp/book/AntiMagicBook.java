@@ -102,7 +102,7 @@ public class AntiMagicBook extends ElementBook {
         i.markDirty();
         List<ItemStack> drawn = new java.util.ArrayList<>();
         if (!announce || BladeNeeds.byMastery()) for (Item sword : List.of(NUItems.DEMON_DWELLER.get(), NUItems.DEMON_DESTROYER.get(), NUItems.DEMON_SLASHER_KATANA.get()))
-            if (!owns(p, sword)) drawn.add(MagicWeaponItem.bound(sword, p));
+            if (!owns(p, sword) && !BladeNeeds.stored(i, sword)) drawn.add(MagicWeaponItem.bound(sword, p));
         if (!drawn.isEmpty()) com.newuniverse.nusmp.anim.SwordDraw.draw(p, com.newuniverse.nusmp.anim.SwordDraw.ANTI_MAGIC, drawn.toArray(new ItemStack[0]));   // 0.52
         if (announce) {
             p.sendSystemMessage(Component.literal("Your grimoire's devil stirs: you have become the Anti-Magic Lord.").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.BOLD));

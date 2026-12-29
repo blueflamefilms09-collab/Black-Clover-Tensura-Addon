@@ -1204,3 +1204,10 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - **REPLACED (words only):** 52 page texts and 19 book descriptions of invented armours (Glass Garb, House Armour, Dimensional Armour, the elemental guards and domains, ...) now say what the spell does: the magic guards or hardens the body for so many seconds. Copper Plating was found on the way and is fixed too. Names, numbers and effects are unchanged.
 - The descriptions of Song, Soul, Sound, Memory and Transmutation said that every cast dresses you; that ended with 1.99.0.
 - A test (`GrimoirePageTextTest`) now fails when a page text promises a suit and the page has none in `armour_policy.json`.
+
+## Asta can store all four swords in the grimoire (`anim/WeaponStore`)
+- **NEW:** Store Weapon of the Anti-Magic grimoire takes the Demon-Dweller, Demon-Destroyer and Demon-Slasher like the Demon-Slayer. The first weapon stored is the first drawn; the book holds eight. A stored sword still counts for its pages.
+- **KEPT:** Sword Magic stores its own Demon-Dweller and Demon-Destroyer as before.
+- **FIXED:** dying in the half second while a weapon was drawn out could lose it; now it stays in the book. A stored weapon whose mod is no longer installed was deleted on drawing; now it stays, and the next one comes out. Full mastery no longer brings a sword that lies in the book.
+- Stored swords live in the grimoire's own data: death and logout do not touch them. **Known gap, as before:** a player who gets another grimoire, or loses the magic, loses what was stored in the old one.
+- Setting `antiMagicStoresEverySword` (`blades-server.toml`, false = only the Demon-Slayer; swords already inside can always be drawn). Admin `/multiverse blades give <player> <sword>`, `check <player>`. Self-test `blades.asta` stores and draws each sword. Not seen in a game.
