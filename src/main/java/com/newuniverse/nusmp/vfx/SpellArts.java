@@ -49,6 +49,9 @@ public final class SpellArts {
     /** One cast of a page, for as long as anything of it still runs. */
     public static final class Cast {
         final int row; final float yaw; final java.util.BitSet sent = new java.util.BitSet();
+        /** The entity number of whoever a drawing round the caster is drawn round instead, and where they stand; -1 = the caster. */
+        public int on = -1; public double x, y, z;
+        public void round(int entity, double x, double y, double z) { on = entity; this.x = x; this.y = y; this.z = z; }
         Cast(int row, float yaw) { this.row = row; this.yaw = yaw; }
         /** The page as the table writes it. */
         public String page() { return ROWS.get(row).page; }

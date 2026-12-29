@@ -160,6 +160,7 @@ final class CloakPages {
             for (int j = 0; j < Math.min(3, pc.mats.size()); j++) { Mat m = pc.mats.get(j); k.ink(Math.min(m.have, m.need) + "/" + m.need + " " + m.name, 371, y + 17.5f + j * 7.6f, 6, m.have >= m.need ? 0x2F6B34 : 0xA8342A, -1, 1, 90); }
             if (on) { List<String> tl = new ArrayList<>(); tl.add(pc.name); for (Mat m : pc.mats) tl.add(Math.min(m.have, m.need) + " / " + m.need + "  " + m.name); if (!ready) tl.add(word("missing")); tip = tl; }
         }
+        k.text(word("squad_note"), 123, 250, 7.4f, 0xFAE6C4, 0, 1, 196);
         k.ink(word("squad_hint"), 338, 251, 9.5f, 0x301C18, 0, 1, 150);
     }
 

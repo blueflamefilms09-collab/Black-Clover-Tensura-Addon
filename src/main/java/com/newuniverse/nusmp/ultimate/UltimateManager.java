@@ -433,7 +433,7 @@ public final class UltimateManager {
         sl.playSound(null, p.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 5.0f, 0.5f);
         p.displayClientMessage(Component.literal(s.def.name()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), true);
         if (UltimateConfig.exhaustAfter() && !s.creative) {
-            try { ManaLaw.exhaust(p); } catch (RuntimeException | LinkageError ignored) { /* the mana law is optional for a stand-in */ }
+            try { ManaLaw.exhaust(p, 60); } catch (RuntimeException | LinkageError ignored) { /* the mana law is optional for a stand-in */ }
         }
     }
 
@@ -441,6 +441,7 @@ public final class UltimateManager {
         ServerPlayer p = s.player;
         ServerLevel sl = p.serverLevel();
         Vec3 c = new Vec3(s.cx, s.cy, s.cz);
+        if (s.def.id().equals("ultimate_food")) com.newuniverse.nusmp.book.FoodWork.feast(p, c, s.radius);
         if (index > 0) send(sl, s, shape(s.def.echoShape()), c, c.add(0, 1, 0), 40, s.def.echoPower());
         List<LivingEntity> foes = s.crush != null ? s.crush.held(p, s.radius) : foes(p, c, s.radius);
         double damageScale = UltimateConfig.damageScale();

@@ -125,6 +125,7 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
             case WIND_ZEPHYR, WIND_ZEPHYR_YUNO -> zephyr(c, m);
             case FIRE_SPIRIT_DIVE -> fire(c, m);
             case DEMON -> demon(c, m);
+            case DEMON_HALF, DEMON_FULL -> AstaOverlay.draw(mode == ModeArmor.Mode.DEMON_FULL, pose, buffers, light, player, m, now, ModeArmorClient.age(player.getId(), now), k);
             case LIGHTNING_GOD -> lightning(c, m);
             case VALKYRIE -> valkyrie(c, m);
             // 1.43.0: Nacht Faust's Devil Unite armours are GeoLite models attached to the same bones (client.shadow.DevilOverlay)

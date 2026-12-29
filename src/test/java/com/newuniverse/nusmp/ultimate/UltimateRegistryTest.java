@@ -125,7 +125,7 @@ class UltimateRegistryTest {
         try (Stream<Path> w = Files.walk(SRC)) {
             for (Path p : (Iterable<Path>) w.filter(x -> x.toString().endsWith(".java"))::iterator) {
                 String rel = SRC.relativize(p).toString().replace('\\', '/');
-                if (rel.startsWith("ultimate/") || rel.startsWith("vfx/client/flow/")) continue;      // vfx/client/flow draws the pages by their ids, it defines none
+                if (rel.startsWith("ultimate/") || rel.startsWith("vfx/client/flow/") || rel.equals("book/MagicWorkRules.java")) continue;      // these draw or change the pages by their ids, they define none
                 Matcher m = lit.matcher(Files.readString(p, StandardCharsets.UTF_8));
                 while (m.find()) if (mine.contains(m.group(1))) clashes.add(rel + " " + m.group(1));
             }

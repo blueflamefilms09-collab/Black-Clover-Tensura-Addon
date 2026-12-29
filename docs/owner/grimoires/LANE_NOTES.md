@@ -1378,6 +1378,29 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - COST: the building is written chunk by chunk with the world, once. Standing: one look at each player's place a second, one array look for a block change. No entities. The gifts are read at a kill of a mission, at a price and at the class bonus.
 - Admin: `/multiverse exam coliseum where|jump|place|forget|rebuild`, `/multiverse exam squad <player> <squad>` for a gift. Self-tests `exam.gifts`, `exam.coliseum`. Advancement "The Robe Fits".
 
+## What Cotton, Food and Blood Magic do (2026-12-29; `book/MagicWork*`, `CottonWork`, `FoodWork`, `BloodWork`)
+Every magic has its switch in `anime_multiverse/magic-functions-server.toml`, all OFF until the owner has said yes to the numbers. Off = every page is what it was. The looks stay. Admin: `/multiverse functions` (what is on), `functions <magic> <true|false>`, `functions try <what>` (shows one function without the switch or a cooldown). Texts: a page says one line more while its switch is on (`tools/lang/magic_works.json`). Numbers: `MagicWorkRules`, and the table in `cotton_food_functions.md`. No advancement: nothing new is learned.
+### Cotton
+- NEW: Sheep Cook: a cook sheep carries a plate to each friend; healing and food come with the plate, plus mana, and the friend blazes for 3 seconds in the colour of their own magic. Cotton Candy Snack is handed over the same way.
+- NEW: real sleep (Sleeping Sheep Strike, Drowsy Wool Mist, Sleepy Sheep Parade, the Ultimate): no walking, striking or casting; any damage wakes; ten seconds of rest after it. The shared law of control still cuts it (players 3 s, bosses 1 s, less when repeated).
+- NEW: Cotton Ball Toss and Wool Volley stick and hold, once in about six seconds for one foe.
+- KEPT: Sheep Bondage, Wool Wall and Warm Wool Blanket already hold and shield; every other page.
+- COST: at most 8 sheep of 2.5 seconds for a cast, one cocoon for a sleeper (none for the Ultimate). No scan and no tick of its own; one small task per hit of a sleep page.
+- Self-test `works.cotton`; pure `MagicWorkRulesTest`.
+### Food
+- FOUND: Glutton's Banquet ate projectiles only (arrows, Tensura's shots). Most spells of this mod's grimoires fly as `SpellRuntime.Bolt`, which is no entity: the wolf let them through.
+- NEW: the banquet (both books) swallows those too, for mana and health; an orange aura shows the meal, which lasts 15 seconds and gives mana for six swallowed or speared spells. Feast Strike serves eaten magic back (three pieces at most), pies are heavier while well fed, the fork and the knife spear flying spells, bites take the foe's mana, Restoring Plate gives mana, the Ultimate eats spells with every blow.
+- KEPT: Silver Platter, Full Stomach, Hearty Meal, Midnight Feast, Banquet Table, Mana Munch, Gourmet's Bite. NOT TOUCHED, a question for the owner: Rotten Feast, Spice Burst, Syrup Flood (nothing of the kind is in the anime).
+- COST: no entity. One look through the flying spells (a short list) with each step of a banquet; the fork asks for the shots round its point eight times. At most one aura packet in two seconds.
+- Self-test `works.food`.
+### Blood
+- NEW: Puppet Bloodflow steers the foe's body (up to 3 seconds, a boss 1): it walks where the caster looks and strikes the nearest other foe within 2.5 blocks once a second with a fixed blow, never with its own weapon or spells. A creature also turns on that foe by itself. One puppet for a caster. Free at once: water, Anti-Magic in hand, cover, more than 20 blocks, the caster's fall.
+- NEW: the Scaffold of Fresh Blood stands for 5 seconds as it is drawn and holds whoever steps in, once each, six at most, nobody in water. It uses the shared 12 second lock; without it the page is what it was.
+- NEW: the Curse-Breaking Blood Cocoon closes round the friend the caster looks at; its drawing stands there too (`SpellArts.Cast.round`). KEPT: all other pages, the healing 25 percent, no gore.
+- The Witch Queen's own fight is not changed: it waits for the answers to `witch_queen_fight.md`.
+- COST: no entity. A puppet: one velocity packet a tick for at most 60 ticks and one small foe query a second. A net: one foe query of its own size every half second for five seconds. A cast every 15 seconds or slower.
+- Self-test `works.blood`.
+
 ## 29 December, second delivery: the exam, more new looks, the ward drawing
 
 **NEW**
@@ -1391,3 +1414,13 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 **Cost:** exam at most 4 at once with 8 players each, 2,000 blocks a tick while a copy is built; drawings at most 2,300 faces each and 10,000 for five at once.
 
 **Not done:** the gifts of Aqua Deer and Coral Peacock, the crowd on the stands, robes of eight squads, the looks of Sekke, Salim, Rill and Kaiser (they wait for the owner's word).
+
+## Hand-over to the main chat (owner, 29 December: "can you pull and push everything that you have so far to the main chat?")
+- Main line 7.91.0 (84d3029c8) is merged into this lane, both sides kept. Version and CHANGELOG are the main line's.
+- On top of the second delivery: Black Asta in two steps and Nacht's quest (`asta-union-server.toml`, `/devil union status|half|full|reset|binding|training <player>`); Cotton, Food and Blood functions, OFF until the owner has said yes to the numbers (`magic-functions-server.toml`, `/multiverse functions`).
+- Nacht has a contract in the main line and the quest here: a sneaking right click goes to the quest while it is open, else to the contract.
+- Yuno's five spirit forms wear the green redesign (`newLooks.yuno_forms`, on; off = the old coat). REPLACED: Spirit of Zephyr's halved cloth coat, by a half of that design. Weapons untouched. At most 876 faces near, 201 from 20 blocks.
+- REPLACED: the clean four-pointed stars that circled the casting circle (and flew out of its burst) are soft motes of light now, for every magic (owner: no clean four-pointed sparkles).
+- 567 spells looked at in real game pictures (run 52568855346); faults go back to their drawings before a magic is switched on.
+- NEW, ON (owner, 29 Dec: "Land on the foe"): `functions.aim` (`/multiverse functions aim false` = as before): a spell that falls on the point you look at falls on the creature you look at. Today the aim goes through bodies and the spell lands on the ground far behind (18 blocks when looking down 5 degrees). Travel spells (Mirror Step, vine and briar leaps, Dark Garden Invitation, gates), puppets, weapons and relics keep the old aim (`GrimoireBook.spot`). Cost: one ray per cast. Self-test `works.aim` (in SMOKE_EXPECT).
+- FIXED: after an Ultimate the caster's blackout and dizziness (the exhaustion for burning all mana) come 3 seconds later, so the caster sees the Ultimate land. The shock, slowness, weakness, cost and cooldown come at once as before.

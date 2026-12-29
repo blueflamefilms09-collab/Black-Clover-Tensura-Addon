@@ -18,6 +18,8 @@ public final class ModeArmorWindV2Config {
     private static final ModConfigSpec.EnumValue<Look> LOOK;
     private static final ModConfigSpec.EnumValue<ArmStyle> ARMS;
     private static final ModConfigSpec.BooleanValue ZEPHYR_HALF;
+    private static final ModConfigSpec.BooleanValue HAND;
+    private static boolean hand = true;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -29,11 +31,14 @@ public final class ModeArmorWindV2Config {
         ZEPHYR_HALF = b.comment("Spirit of Zephyr, the first spirit form, covers only the left half of the body, with one wing and half a crown (as in the anime). false: the whole coat, as before. Only changes what you see.")
                 .define("zephyrHalf", true);
         ModeArmorValkyrieConfig.define(b);                                                              // the Valkyrie Dress options: modeArmor.valkyrieLook / valkyrieForm / valkyrieLance
+        HAND = b.comment("The right hand and forearm of a player with 50% Anti-Magic mastery or more stay black and red, also outside Black Asta. false = not drawn on this client.").define("antiMagicHand", true);
         b.pop();
         SPEC = b.build();
     }
 
     private ModeArmorWindV2Config() {}
+
+    static boolean antiMagicHand() { return hand; }
 
     private static boolean done;
 
@@ -51,11 +56,13 @@ public final class ModeArmorWindV2Config {
             ModeArmorWindV2.setLook(LOOK.get());
             ModeArmorWindV2.setArms(ARMS.get());
             ModeArmorWindV2.setZephyrHalf(ZEPHYR_HALF.get());
+            hand = HAND.get();
             ModeArmorValkyrieConfig.apply();
         } catch (IllegalStateException notLoaded) {
             ModeArmorWindV2.setLook(Look.V2);
             ModeArmorWindV2.setArms(ArmStyle.BLOCKY);
             ModeArmorWindV2.setZephyrHalf(true);
+            hand = true;
             ModeArmorValkyrieConfig.apply();
         }
     }

@@ -1,0 +1,26 @@
+{
+ "club_quake": {
+  "len": 44,
+  "hits": [
+   14
+  ]
+ },
+ "boulder_toss": {
+  "len": 46,
+  "hits": [
+   17
+  ]
+ },
+ "shield_bash": {
+  "len": 34,
+  "hits": [
+   8
+  ]
+ },
+ "stonewall_bellow": {
+  "len": 52,
+  "hits": [
+   15
+  ]
+ }
+}

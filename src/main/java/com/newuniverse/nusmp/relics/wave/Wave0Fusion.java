@@ -90,7 +90,7 @@ final class Wave0Fusion {
                 Wave0Util.note(p, "You let the whirlwind die.", ChatFormatting.AQUA);
                 return;
             }
-            Vec3 aim = GrimoireBook.aim(p, 24);
+            Vec3 aim = GrimoireBook.spot(p, 24);
             double[] g = Wave0Rules.clampMove(w.x, w.z, aim.x, aim.z);
             w.tx = g[0];
             w.tz = g[1];

@@ -16,7 +16,8 @@ public final class MagicMoves {
             HollowAMoves.MOVES, HollowBMoves.MOVES, TreeAMoves.MOVES, TreeBMoves.MOVES, EclipseAMoves.MOVES, EclipseBMoves.MOVES,
             PiercerAMoves.MOVES, PiercerBMoves.MOVES, DragonAMoves.MOVES, DragonBMoves.MOVES, BulwarkAMoves.MOVES, BulwarkBMoves.MOVES,
             HarpoonerMoves.MOVES, StormcallerMoves.MOVES, VestalMoves.MOVES, JuggernautMoves.MOVES, RoninMoves.MOVES, ArtificerMoves.MOVES,
-            TemplarMoves.MOVES, ArchonMoves.MOVES, OracleMoves.MOVES, HuntressMoves.MOVES, TitanMoves.MOVES, LancerMoves.MOVES).forEach(ALL::addAll); }
+            TemplarMoves.MOVES, ArchonMoves.MOVES, OracleMoves.MOVES, HuntressMoves.MOVES, TitanMoves.MOVES, LancerMoves.MOVES,
+            StoneMoves.MOVES, MoonbladeMoves.MOVES, GaleMoves.MOVES, CinderMoves.MOVES, MaidMoves.MOVES, FletcherMoves.MOVES, DollMoves.MOVES, DawnKnightMoves.MOVES, WinterMoves.MOVES, CrimsonAMoves.MOVES, CrimsonBMoves.MOVES, VeilAMoves.MOVES, VeilBMoves.MOVES).forEach(ALL::addAll); }
 
     public static boolean has(String move) { return ALL.contains(move) || PartyMagic.has(move); }
     public static java.util.Set<String> all() { return ALL; }
@@ -56,7 +57,8 @@ public final class MagicMoves {
                     || HollowAMoves.draw(move, m, t) || HollowBMoves.draw(move, m, t) || TreeAMoves.draw(move, m, t) || TreeBMoves.draw(move, m, t) || EclipseAMoves.draw(move, m, t) || EclipseBMoves.draw(move, m, t)
                     || PiercerAMoves.draw(move, m, t) || PiercerBMoves.draw(move, m, t) || DragonAMoves.draw(move, m, t) || DragonBMoves.draw(move, m, t) || BulwarkAMoves.draw(move, m, t) || BulwarkBMoves.draw(move, m, t)
                     || HarpoonerMoves.draw(move, m, t) || StormcallerMoves.draw(move, m, t) || VestalMoves.draw(move, m, t) || JuggernautMoves.draw(move, m, t) || RoninMoves.draw(move, m, t) || ArtificerMoves.draw(move, m, t)
-                    || TemplarMoves.draw(move, m, t) || ArchonMoves.draw(move, m, t) || OracleMoves.draw(move, m, t) || HuntressMoves.draw(move, m, t) || TitanMoves.draw(move, m, t) || LancerMoves.draw(move, m, t); }
+                    || TemplarMoves.draw(move, m, t) || ArchonMoves.draw(move, m, t) || OracleMoves.draw(move, m, t) || HuntressMoves.draw(move, m, t) || TitanMoves.draw(move, m, t) || LancerMoves.draw(move, m, t)
+                    || StoneMoves.draw(move, m, t) || MoonbladeMoves.draw(move, m, t) || GaleMoves.draw(move, m, t) || CinderMoves.draw(move, m, t) || MaidMoves.draw(move, m, t) || FletcherMoves.draw(move, m, t) || DollMoves.draw(move, m, t) || DawnKnightMoves.draw(move, m, t) || WinterMoves.draw(move, m, t) || CrimsonAMoves.draw(move, m, t) || CrimsonBMoves.draw(move, m, t) || VeilAMoves.draw(move, m, t) || VeilBMoves.draw(move, m, t); }
         }
         return true;
     }

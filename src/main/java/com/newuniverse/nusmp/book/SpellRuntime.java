@@ -153,6 +153,9 @@ public final class SpellRuntime {
         ZONES.add(new Zone(level, level.getGameTime() + ticks, Math.max(1, interval), art == null ? step : age -> com.newuniverse.nusmp.vfx.SpellArts.during(art, () -> { step.accept(age); return true; }), new long[]{0}));
     }
 
+    /** Tests: how many zones run. */
+    static int zones() { return ZONES.size(); }
+
     public static void later(ServerLevel level, int delay, Runnable run) {
         LATER.add(new Later(level, level.getGameTime() + delay, com.newuniverse.nusmp.vfx.SpellArts.kept(run)));
     }

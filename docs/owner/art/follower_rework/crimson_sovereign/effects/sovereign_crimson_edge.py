@@ -1,0 +1,12 @@
+"""Crimson Edge (line, 42 ticks, lands at 10, 13, 17): the blade is wiped once along the cape and drinks its red; two crossing cuts, then both hands bring it straight down. He stands in the last cut while the mark hangs before him. The magic is CrimsonAMoves.edge."""
+from ca import *
+DURATION = 42
+WIPE = dict(arm_r=(46, -34, 0), tip=(.62, -.10, -.78), edge=(0, -1, 0), arm_l=(-34, 16, 0), body=(6, 20, 0), head=(12, 22, 0), leg_r=(10, 2, 0), leg_l=(-10, 2, 0))
+STEP = dict(leg_r=(-24, 3, 0), leg_l=(26, 3, 0))
+pose, turns = act(DURATION, (4, smooth, WIPE), (7, line, dict(WIPE, arm_r=(24, 14, 0), tip=(.40, .06, -.92), head=(8, 6, 0), body=(4, 4, 0))), (9, smooth, dict(arm_r=(150, 26, 0), tip=(-.45, .72, -.52), edge=(.3, .5, 1), arm_l=(30, 24, 0), body=(-6, -20, 0), leg_r=(20, 2, 0), leg_l=(-16, 2, 0))),
+                  (10, line, dict(arm_r=(78, -14, 0), tip=(.42, -.12, .90), edge=(.6, -.8, 0), arm_l=(-14, 26, 0), body=(8, 14, 0), **STEP)), (11, snap, dict(arm_r=(48, -36, 0), tip=(.86, -.42, .30), edge=(.5, -.8, 0), arm_l=(-22, 28, 0), body=(10, 24, 0), **STEP)), (12, smooth, dict(arm_r=(110, -44, 0), tip=(.80, .56, .10), edge=(-.5, .5, .6), body=(-2, 22, 0), arm_l=(-20, 28, 0), **STEP)),
+                  (13, line, dict(arm_r=(80, 4, 0), tip=(-.36, -.10, .92), edge=(-.6, -.8, 0), body=(8, -10, 0), arm_l=(6, 30, 0), **STEP)), (14, snap, dict(arm_r=(52, 32, 0), tip=(-.84, -.44, .30), edge=(-.5, -.8, 0), body=(10, -22, 0), arm_l=(16, 26, 0), **STEP)), (16, smooth, dict(arm_r=(172, -6, 0), both=1., tip=(.02, .50, -.86), edge=(0, .86, .5), body=(-12, 0, 0), head=(-10, 0, 0), leg_r=(18, 2, 0), leg_l=(-20, 2, 0))),
+                  (17, line, dict(arm_r=(74, -10, 0), both=1., tip=(.0, -.10, 1), edge=(0, -1, -.1), body=(16, 0, 0), head=(4, 0, 0), leg_r=(-34, 3, 0), leg_l=(32, 3, 0), root=-.08)), (18, snap, dict(arm_r=(56, -12, 0), both=1., tip=(.0, -.34, .94), edge=(0, -.94, -.34), body=(20, 0, 0), head=(-2, 0, 0), leg_r=(-36, 3, 0), leg_l=(34, 3, 0), root=-.10)),
+                  (25, line, dict(arm_r=(54, -12, 0), both=1., tip=(.0, -.32, .94), edge=(0, -.94, -.34), body=(18, 0, 0), head=(-8, 0, 0), leg_r=(-34, 3, 0), leg_l=(32, 3, 0), root=-.10)), (38, smooth, {}), more=lambda t: {**cloth(t, 8, 20, -26, 5, .9, 4), "cape": (14 * span(t, 1, 4, 6, 9) - 30 * span(t, 9, 12, 20, 32) - 4 * math.sin(t * .8) * span(t, 9, 12, 26, 34), 0, 0)})
+def effect(m, t): pass
+if __name__ == "__main__": pose.say(4, 7, 10, 13, 17); pose.java("EDGE", *range(0, 27))

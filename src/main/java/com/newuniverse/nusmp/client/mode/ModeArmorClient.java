@@ -30,12 +30,16 @@ public final class ModeArmorClient {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { WORN.clear(); AIR.clear(); });
         SpiritFormHands.init();                                                          // Yuno's spirit forms: the armoured arm before your own eyes
         ModeArmorValkyrieEvents.init();                                                  // the Valkyrie armour v2: first person arm pieces, the Mermaid look's hidden legs
+        AstaHandLayer.init();                                                            // the black and red hand of Anti-Magic
     }
 
     private static void addLayers(EntityRenderersEvent.AddLayers event) {
         for (PlayerSkin.Model skin : event.getSkins()) {
             EntityRenderer<? extends Player> renderer = event.getSkin(skin);
-            if (renderer instanceof PlayerRenderer r) r.addLayer(new ModeArmorLayer(r));
+            if (renderer instanceof PlayerRenderer r) {
+                r.addLayer(new ModeArmorLayer(r));
+                r.addLayer(new AstaHandLayer(r));
+            }
         }
     }
 

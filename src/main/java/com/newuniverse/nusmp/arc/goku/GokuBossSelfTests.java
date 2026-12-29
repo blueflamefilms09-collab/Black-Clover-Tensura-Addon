@@ -83,6 +83,8 @@ public final class GokuBossSelfTests {
             if (m.cooldownTicks() != row.waitTicks()) bad.add(m.id() + " cooldown " + m.cooldownTicks() + " != table " + row.waitTicks());
             if (m.tell() == null) bad.add(m.id() + " has no warning");
         }
+        for (var row : CcGokuMoveTable.ROWS) if (!row.isNew() && GokuMoves.build().stream().noneMatch(m -> m.id().equals(row.id()))) bad.add("the table's " + row.id() + " is no move of his");
+        if (GokuBossConfig.ccGoku()) for (var m : GokuMoves.build()) if (m.id().equals(GokuMoves.TRANSMIT) && m.cooldownTicks() != CcGokuMoveTable.row(m.id()).waitTicks()) bad.add("Instant Transmission does not wait as the table says");
         for (String id : CcGokuMoves.IMPLEMENTED) if (CcGokuMoveTable.row(id) == null || GokuMoves.build().stream().noneMatch(m -> m.id().equals(id))) bad.add(id + " is not in the book");
         ServerLevel level = server.overworld();
         BlockPos at = level.getSharedSpawnPos();

@@ -774,8 +774,8 @@ public class GokuBoss extends ArcBoss {
         float dealt = om ? omega.hit(victim, baseDamage) : bossDamage(victim, baseDamage);       // Omega: no 40% law cap in between, only the Omega cap below
         if (victim instanceof Player || (cc() && victim instanceof net.minecraft.world.entity.OwnableEntity oe && oe.getOwnerUUID() != null)) {     // CC: followers, tamed and summoned creatures of players get the same limit
             double share = GokuBossMath.hitShare(GokuBossConfig.hitShare(), pn, magic, GokuBossConfig.punchShare());
-            if (src.scalesWithDifficulty() && level().getDifficulty() == Difficulty.HARD) share /= 1.5;     // the game multiplies a mob's damage on Hard after the cap
             if (moveShare > 0.0) share = Math.min(share, moveShare);
+            if (src.scalesWithDifficulty() && level().getDifficulty() == Difficulty.HARD) share /= 1.5;     // the game multiplies a mob's damage on Hard after the cap: also over a move's own limit
             dealt = GokuBossMath.capHit(dealt, victim.getMaxHealth(), share);
         }
         boolean landed = deliver(victim, src, dealt);
@@ -1015,7 +1015,8 @@ public class GokuBoss extends ArcBoss {
         later(6, () -> {
             if (target.isAlive() && distanceTo(target) < 6.0) {
                 swing(InteractionHand.MAIN_HAND);
-                strike(target, base() * 1.3f, false);
+                CcGokuMoveTable.Row row = cc() ? CcGokuMoveTable.row(GokuMoves.TRANSMIT) : null;       // the owner's table; the old mode keeps its old blow
+                strike(target, base() * (row == null ? 1.3f : (float) row.hit()), false, row == null ? 0.0 : row.share());
             }
         });
         return true;

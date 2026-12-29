@@ -316,7 +316,7 @@ public final class Batch6 {
                     Pages15Kit.line(Tier.MID, 16, 1.2, VfxShape.SPATIAL_FX1, Pages15Kit.effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1)))).withCooldown(220).withAnim("thrust"),
             Pages15Kit.mid("blackout", "Blackout", Pages15Kit.cast(Tier.MID, c -> {
                 ServerPlayer p = c.caster;
-                Vec3 dest = c.aim(20), from = p.position();
+                Vec3 dest = com.newuniverse.nusmp.book.GrimoireBook.spot(p, 20), from = p.position();
                 List<ServerPlayer> who = new ArrayList<>();
                 who.add(p);
                 for (ServerPlayer a : p.serverLevel().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(5), x -> x != p && x.isAlive() && !x.isSpectator() && x.isAlliedTo(p))) {

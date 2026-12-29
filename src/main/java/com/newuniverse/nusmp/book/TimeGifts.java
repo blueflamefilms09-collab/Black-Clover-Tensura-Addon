@@ -346,7 +346,7 @@ public final class TimeGifts {
 
     // ---------------------------------------------------------------- self-tests
     private static ManasSkillInstance learned(ServerPlayer p) {
-        SkillAPI.getSkillsFrom(p).learnSkill(NUSkills.BOOK_TIME.get().createDefaultInstance(), Component.empty());
+        SkillAPI.getSkillsFrom(p).learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(NUSkills.BOOK_TIME.get()), Component.empty());
         return time(p).orElse(null);
     }
 

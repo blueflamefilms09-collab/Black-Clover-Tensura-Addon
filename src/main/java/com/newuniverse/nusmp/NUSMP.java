@@ -61,6 +61,7 @@ public class NUSMP {
         com.newuniverse.nusmp.spirithold.SpiritScrolls.init(modEventBus, modContainer);                       // spirit pages and summons need the spirit; the four Spirit Scrolls (self-tests spirithold.*)
         com.newuniverse.nusmp.item.WeaponClicks.init(modContainer);                                            // right click and sneak + right click of the magic weapons always reach them (self-test weaponclick.rules)
         com.newuniverse.nusmp.book.BladeNeeds.init(modContainer);                                              // pages that wait for a sword (self-tests blades.*)
+        com.newuniverse.nusmp.book.AstaUnion.init(modContainer);                                               // Black Asta, half and full, and Nacht's quest (self-tests astaunion.*)
         com.newuniverse.nusmp.book.SpellFixes.init(modContainer);                                              // repaired spells: magic.spellFixes (self-tests spellfix.*)
         com.newuniverse.nusmp.book.AshTraps.init(modContainer);                                                // ash traps wait by themselves for five minutes (self-test ashtrap.waiting)
         com.newuniverse.nusmp.flight.Flight.init(modEventBus, modContainer);                                  // spirit wings and the Flying Broom (self-tests windflight.*, broom.*)
@@ -487,6 +488,7 @@ public class NUSMP {
         com.newuniverse.nusmp.multiverse.KnightSystemSelfTests.register();
         com.newuniverse.nusmp.multiverse.ClassRulesBoot.register();                                              // 7.24.0: the social class numbers
         com.newuniverse.nusmp.wizard.tower.TowerLife.register(NeoForge.EVENT_BUS);                               // 7.26.0: the great Grimoire Tower
+        com.newuniverse.nusmp.book.MagicWork.init(modContainer);                                                 // what Cotton, Food and Blood Magic do, each behind its switch
         com.newuniverse.nusmp.exam.ExamBoot.init(modEventBus, modContainer);                                     // the Magic Knights Entrance Exam
         com.newuniverse.nusmp.wizard.TowerBoot.register();                                                       // 7.25.0: the shelves of the Chosen Path
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.wizard.WizardLibrary::onServerTick);             // 1.11.0: the flying books

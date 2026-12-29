@@ -44,6 +44,7 @@ public final class DevilCommands {
 
     private static void onRegister(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("devil")
+                .then(com.newuniverse.nusmp.book.AstaUnion.node())                                                                       // Black Asta: /devil union ...
                 .then(Commands.literal("status").executes(c -> status(c, c.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player()).requires(s -> s.hasPermission(2)).executes(c -> status(c, EntityArgument.getPlayer(c, "player")))))
                 .then(Commands.literal("switch").executes(c -> DevilSwitch.to(c.getSource().getPlayerOrException(), null) ? 1 : 0)                          // 5.65.0: change the active devil among the contracts you hold

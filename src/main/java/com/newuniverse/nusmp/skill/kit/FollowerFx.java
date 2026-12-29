@@ -91,7 +91,22 @@ public final class FollowerFx {
             + "huntress_twelve_arrows_at_midnight:54 huntress_night_without_moon:108 huntress_pull_down_the_sky:86 huntress_the_moon_swings_low:78 titan_the_walls_remember:114 titan_the_aqueduct_comes_down:88 "
             + "titan_the_buried_head_speaks:84 titan_the_hand_says_no:46 titan_ram_for_the_gate:54 titan_one_foot_of_the_colossus:52 titan_hourglass_of_ash:66 titan_drawbridge_up:58 "
             + "titan_a_statue_falls_over:50 titan_masks_of_the_old_theatre:52 lancer_comet_charge:104 lancer_the_chandelier_comes_down:86 lancer_last_ride_of_the_carousel:88 lancer_twelve_paces_of_crystal:42 "
-            + "lancer_swan_in_a_paper_crown:40 lancer_handful_of_sugar_stars:44 lancer_the_music_box_opens:62 lancer_kaleidoscope:60 lancer_firework_with_a_heart:54 lancer_first_prize_for_everyone:54";
+            + "lancer_swan_in_a_paper_crown:40 lancer_handful_of_sugar_stars:44 lancer_the_music_box_opens:62 lancer_kaleidoscope:60 lancer_firework_with_a_heart:54 lancer_first_prize_for_everyone:54 "
+            + "club_quake:44 boulder_toss:46 shield_bash:34 stonewall_bellow:52 crescent_rend:42 waxing_flourish:44 "
+            + "waning_flurry:46 full_moon_reverie:62 gust_thrust:38 leaf_blade_rain:46 cyclone_ring:50 winds_blessing:58 "
+            + "ember_bolt:42 falling_sparks:52 ash_storm:60 rekindle:60 silver_tray_draught:62 healing_draught:48 "
+            + "lantern_flash:50 cleansing_tea:66 dark_star_arrow:44 star_shot:34 triple_constellation:50 void_net:60 "
+            + "singularity_arrow:56 event_horizon:96 star_eater_arrow:88 halo_blade_orbit:46 glaive_sweep:44 halo_ring_throw:50 "
+            + "cathedral_light:58 six_wing_tempest:56 halo_convergence:92 resurrection_core:88 dawn_daybreak_cleave:44 dawn_wingbeat_charge:36 "
+            + "dawn_sunlance_volley:48 dawn_radiant_smite:50 dawn_solar_flare:46 dawn_rally_of_dawn:66 dawn_lightbringers_verdict:48 dawn_morning_star_dive:54 "
+            + "dawn_sunrise_reckoning:92 dawn_solar_crown:88 winter_fang_rend:40 winter_howl_of_the_white:52 winter_glacier_fang_slash:38 winter_frost_barrage:50 "
+            + "winter_blizzard_circle:64 winter_pounce_rend:44 winter_ice_prison:62 winter_pack_call:60 winter_eternal_frost:92 winter_winters_judgement:90 "
+            + "sovereign_crimson_edge:42 sovereign_blade_crown:46 sovereign_bloody_decree:54 sovereign_sanguine_stride:34 sovereign_sword_stair:50 sovereign_crimson_sky_cleave:52 "
+            + "sovereign_throne_rift:58 sovereign_execution_verdict:56 sovereign_veil_of_crimson_mist:62 sovereign_blood_tithe:56 sovereign_thousand_cut:46 sovereign_blood_banner:66 "
+            + "sovereign_red_moon_slash:58 sovereign_subjugation_order:58 sovereign_crown_storm:90 sovereign_blade_throne:94 sovereign_throne_impact:88 sovereign_last_command:90 "
+            + "veil_petal_shot:42 veil_pearl_mirror:56 veil_rosebloom_heal:58 veil_light_woven_volley:58 veil_rose_thorn_snare:52 veil_silver_veil_dance:42 "
+            + "veil_moonbeam_arrow:40 veil_pearl_rain:52 veil_mirror_lake:74 veil_veil_cage:56 veil_rain_of_blossoms:62 veil_dancing_arrow:56 "
+            + "veil_silver_gale:48 veil_crown_mirage:60 veil_full_moon_draw:90 veil_petal_storm:88 veil_moonlit_mending:92 veil_empress_stun:86";
     public static final int MARKS = 4;
     private static final int BITS = 19, MASK = (1 << BITS) - 1;
 

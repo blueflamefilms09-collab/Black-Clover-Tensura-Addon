@@ -400,6 +400,7 @@ public final class MultiverseCommands {
         com.newuniverse.nusmp.dungeon.nexus.relic.RelicCommand.addTo(dungeonNode);                           // /multiverse dungeon relic give | attune | release | status
         root.then(dungeonNode);
         root.then(com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceCommands.node());                      // 7.73.0: the way into the dungeon
+        root.then(com.newuniverse.nusmp.book.MagicWork.node());                                                // what Cotton, Food and Blood Magic do
         root.then(com.newuniverse.nusmp.exam.ExamCommands.node());                                             // the Magic Knights Entrance Exam
         root.then(com.newuniverse.nusmp.wizard.tower.GreatTowerCommands.node());                               // 7.26.0: the great tower
         root.then(Commands.literal("wizard").requires(MultiverseCommands::admin)                              // 1.6.0: the Tower Wizard

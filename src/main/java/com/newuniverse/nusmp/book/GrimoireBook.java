@@ -505,8 +505,9 @@ public abstract class GrimoireBook extends Skill {
     /** 0.45: {@link #hurt} through a chosen Tensura damage type (Dice elements, Light), same multipliers. */
     public void hurtAs(ManasSkillInstance i, ServerPlayer caster, LivingEntity target, int mode, float raw, ResourceKey<DamageType> type) {
         if (target == caster || target.isAlliedTo(caster)) return;
-        float dealt = pageDamage(i, caster, target, mode, raw);
+        float dealt = pageDamage(i, caster, target, mode, MagicWork.raw(this, caster, mode, raw));
         target.hurt(createSource(i, caster, type, mode), dealt);
+        MagicWork.hit(this, i, caster, target, mode);
     }
 
     /**
@@ -552,7 +553,20 @@ public abstract class GrimoireBook extends Skill {
     /** Point under the crosshair (block hit or max range). */
     public static Vec3 aim(ServerPlayer p, double range) {
         Vec3 zoneAim = com.newuniverse.nusmp.mana.zone.ZoneCast.aimOverride(p);      // Mana Zone upgrade: the point aimed at inside the zone
+        if (zoneAim != null) return zoneAim;
+        return MagicWorkConfig.on(MagicWorkConfig.AIM) ? aimAt(p, range) : p.pick(range, 1f, false).getLocation();
+    }
+
+    /** Point under the crosshair that looks past creatures: where the caster travels to, where a held foe is dragged, and everything that is no spell (weapons, relics). */
+    public static Vec3 spot(ServerPlayer p, double range) {
+        Vec3 zoneAim = com.newuniverse.nusmp.mana.zone.ZoneCast.aimOverride(p);
         return zoneAim != null ? zoneAim : p.pick(range, 1f, false).getLocation();
+    }
+
+    /** The feet of the creature under the crosshair, else the point {@link #aim} always gave. */
+    static Vec3 aimAt(ServerPlayer p, double range) {
+        LivingEntity t = target(p, range);
+        return t != null ? t.position() : p.pick(range, 1f, false).getLocation();
     }
 
     public static List<LivingEntity> around(ServerPlayer p, Vec3 c, double r0) {

@@ -37,7 +37,8 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 | 8. The Witch Queen as a cinematic fight | the fight, the 15 / 30% for Rouge: done; the scenes: not | The plan in `witch_queen_fight.md` |
 | 9. Dungeon drop for Asta's later swords | built, switched off | Which chance: 10, 15 or 25%? Until then full mastery brings them |
 | 10. Licht's swords and Sword Summoning as two magics | not done; pages still in one book | Is the split of the pages right? |
-| 11. Cotton and Food act as in the anime; Cherry's illusions; what Ash Shroud does without armour | not done | `cotton_food_functions.md`, `cherry_slash_proposals.md` |
+| 11. Cotton, Food and Blood act as in the anime | built, **switched off**, not seen in a game | Are the numbers right? Table at the end of `cotton_food_functions.md` |
+| 11. Cherry's illusions; what Ash Shroud does without armour | not done | `cotton_food_functions.md`, `cherry_slash_proposals.md` |
 | 12. Armour times of Nacht's modes and the four guard pages | 9 to 30 seconds | Longer, or leave them? (`armour_pages.md`, part 5) |
 | 13. Page texts and spells that named different numbers | the texts now say what the spells do | `fault_numbers.md`: do you want an old number back? A limit for Grand Seal? |
 | 13. Techniques for Spirit of Zephyr, Spirit of Boreas and Magna's bat | not done; their plain hits (7 to 10) also have no grade, others hit for 60 to 175 | Table at the end of `weapon_clicks.md`; may the plain hits get a grade? |
@@ -86,7 +87,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 | Sword, Anti-Magic | Sword flowing, Anti-Magic older | films; Asta only as in the anime |
 | Curse | older look | liked; bandages drawn, wait |
 | Blood, Cherry Blossom, Briar, World Tree, Bone, Ash | flowing look | films; must follow their characters (Ash: Zora's six liked) |
-| Cotton, Food | older look | look liked, functions open (question 11) |
+| Cotton, Food | older look | look liked, functions built, switched off (question 11) |
 | Vortex, Storm, Plant, Poison Plant, Bubble, Mist, Magma, Explosion, Gravity | flowing look, Vortex and Poison Plant older | films |
 | Painting | own pictures for 15 looks | the smaller pages |
 | Time | flowing look, approved | each spell unique, never below today |
@@ -139,3 +140,5 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 ## 29 December, 17:01 (typed by the owner)
 - **Yuno's forms:** the newer all-green redesigns (drafts `hq_spirit`, sent 29 December 13:58) go into the mod for all forms. Spirit of Zephyr is a half of THAT design and has to look finished. The mod's old cloth coat cut in half is wrong ("it looks like it's half cloth") and is only kept behind a setting. Weapons stay as they are.
 - "Can you pull and push everything that you have so far to the main chat?": done the way of slice 46 (main line merged into this lane, tested, pushed, handed to the main chat).
+
+- DONE 29 Dec: spells that fall "where you look" land on the foe you look at (`functions.aim`, the owner said yes).

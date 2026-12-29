@@ -118,6 +118,7 @@ final class ExamSelfTests {
             if (wall.b != 5) return Result.fail("a hit of 140 percent broke " + wall.b + " rings");
         } finally { wall.close(p); }
         if (!wall.wall.isRemoved()) return Result.fail("the wall is still there");
+        p.setPos(mid);                                                                       // back from the ring: a spell only waters a pot within 16 blocks
         ExamTask.Growing seed = new ExamTask.Growing(arena, 3, mid, p);
         try {
             if (arena.getBlockState(seed.pot).isAir()) return Result.fail("no pot");
