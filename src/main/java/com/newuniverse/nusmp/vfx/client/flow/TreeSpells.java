@@ -14,7 +14,7 @@ final class TreeSpells extends MagicArt {
     @Override String[] pages() { return PAGES; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -1.5f; if (len < 0.6f) { flutter(m, HX, HY, HZ, 0.35f, t, dur, 6, 3); return true; }
-        switch (spell) { case BOLT -> shaft(m, t, dur, len); case CUT -> lances(m, t, dur, len); case SEEDS -> seedFly(m, t, dur, len); case FIST -> fist(m, t, dur, len); case ACORN -> acornFly(m, t, dur, len); case SNAP -> snap(m, t, dur, len); default -> { return false; } } return true;
+        switch (spell) { case BOLT -> shaft(m, t, dur, len); case CUT -> lances(m, t, dur, len); case SEEDS -> seedFly(m, t, dur, len); case FIST -> { fist(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); } case ACORN -> acornFly(m, t, dur, len); case SNAP -> snap(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0.02f; switch (spell) { case GROVE -> grove(m, t, dur, r); case TRUNK -> heave(m, t, dur, r); case BARK -> barkGuard(m, t, dur); case WALL -> timber(m, t, dur); case CANOPY -> canopy(m, t, dur, r); case SAP -> sapHold(m, t, dur); case ROOTED -> rooted(m, t, dur); case STORM -> storm(m, t, dur, r); case ULTIMATE -> ancients(m, t, dur); default -> { return false; } } return true;

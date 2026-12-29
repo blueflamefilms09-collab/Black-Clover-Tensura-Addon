@@ -113,7 +113,7 @@ final class LegionSpells extends MagicArt {
             case STRIKE -> strike(m, t, dur, len);
             case MARCH -> march(m, t, dur, len);
             case GAMBIT -> gambit(m, t, dur, len);
-            case CASTLING -> castling(m, t, dur, len);
+            case CASTLING -> { castling(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); }
             case DOMINION -> lunge(m, t, dur, len);
             case EMPRESS -> merge(m, t, dur, len);
             case BISHOP -> bishop(m, t, dur, len);
@@ -131,7 +131,7 @@ final class LegionSpells extends MagicArt {
             case WALL -> wall(m, t, dur, r);
             case CASTLING -> square(m, t, dur, r);
             case GEHENNA -> gehenna(m, t, dur, r);
-            case DOMINION -> domination(m, t, dur, r);
+            case DOMINION -> { domination(m, t, dur, r); OwnEye.calm(m, t, dur); }
             case EMPRESS -> empress(m, t, dur, r);
             case CHECKMATE -> checkmate(m, t, dur, r);
             default -> { return false; }

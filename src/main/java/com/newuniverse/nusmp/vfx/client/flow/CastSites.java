@@ -42,7 +42,7 @@ final class CastSites {
     static void fill(VfxInstance inst, VfxRenderContext ctx, int row, int part, float size, Vec3 round, Matrix4f from, Matrix4f back) {
         CastSite s = MagicArt.SITE;
         s.clear();
-        skin = null; at = from; now = ctx; s.ground = GROUND; s.shot = inst.shot;
+        skin = null; at = from; now = ctx; s.ground = GROUND; s.shot = inst.shot; s.said = (int) (inst.payload.seed() & 0xFFFF);
         float reach = MagicArts.seek(row, part, size);
         boolean who = MagicArts.caster(row);
         if (reach <= 0 && !who) return;

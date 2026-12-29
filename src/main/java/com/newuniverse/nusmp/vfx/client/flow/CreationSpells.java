@@ -13,10 +13,10 @@ final class CreationSpells extends MagicArt {
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         clear(); G = -1.55f; switch (spell) {
             case BLADE -> blade(m, t, dur, len); case WALLP -> wall(m, t, dur, len); case HAWK -> hawks(m, t, dur, len); case FISH -> fish(m, t, dur, len); case SPEARP -> spear(m, t, dur, len); case ARROWS -> arrows(m, t, dur, len); case CHAINS -> chains(m, t, dur, len); case STEED -> steed(m, t, dur, len); default -> { return false; }
-        } return true;
+        } if (spell != WALLP) OwnEye.out(m, 0, G); return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
-        clear(); G = 0.03f; switch (spell) { case ARSENAL -> arsenal(m, t, dur, r); case ARMOR -> armor(m, t, dur, r); case SHIELDP -> shield(m, t, dur, r); case HAMMERP -> hammer(m, t, dur, r); case CAGE -> cage(m, t, dur, r); case REPAIRS -> repairs(m, t, dur, r); case COLOSSUS -> colossus(m, t, dur, r); case ULTIMATE -> genesis(m, t, dur, r); default -> { return false; } } return true;
+        clear(); G = 0.03f; switch (spell) { case ARSENAL -> arsenal(m, t, dur, r); case ARMOR -> { armor(m, t, dur, r); OwnEye.out(m, 0, G); OwnEye.calm(m, t, dur); } case SHIELDP -> shield(m, t, dur, r); case HAMMERP -> hammer(m, t, dur, r); case CAGE -> cage(m, t, dur, r); case REPAIRS -> repairs(m, t, dur, r); case COLOSSUS -> colossus(m, t, dur, r); case ULTIMATE -> genesis(m, t, dur, r); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         clear(); G = -0.95f; switch (spell) { case HAWK -> struck(m, t, dur, p, false); case ARROWS -> struck(m, t, dur, p, true); default -> { return false; } } return true;
@@ -230,10 +230,10 @@ final class CreationSpells extends MagicArt {
         if (t > 7 && out < 1) for (int k = 0; k < 2; k++) { n = 0; int c = m.some(18, 12); for (int i = 0; i <= c; i++) { float a = -1.2f + 2.4f * i / c, w = sin(PI * i / c); to(x - 0.2f - 0.9f * (1 - cos(a)) - 0.5f * k, -0.15f + 0.1f * a, sin(a) * (1.3f - 0.3f * k), (0.16f - 0.07f * k) * w * (1 - out) * clamp(go * 3)); } MAT = k == 0 ? 0 : 1; rope(m, 3, t, 0, k, WHITE, true); MAT = 0; }
         clink(m, len - 0.3f, -0.1f, 0, 1.0f, t - 8 - 8); unmake(m, x - 0.4f, -0.3f, 0, 0.3f, 0.6f, t - 15, 0.09f, 14, dur - 15, 7);
     }
-    /** Created Wall: a plan is ruled on the ground, then course after course of pale stone stands up in it. */
+    /** Created Wall: along the way (its left end at 0 0 0, the caster behind it at +z) a plan is ruled round the blocks of the spell, stone cubes stream into it and a carved gilded footing stands up on both its faces, low enough to be seen over. */
     private static void wall(MagicMesh m, float t, float dur, float len) {
-        float x = Math.max(3.2f, Math.min(len, 6)), out = t - dur + 8, W = 1.65f, H = 2.6f; for (int i = 0; i < 2; i++) { float z = (i * 2 - 1) * 1.5f, q = clamp((t - 2 - i * 3) / 14); if (out < 2) make(m, WALLF, x, G, z, -1, 0, 0.038f, q * 1.001f, 1.4f, 2.25f, i * 7 + 1); else unmake(m, x, G, z, 1.4f, 2.2f, out - 2, 0.2f, 22, 14, i + 2); }
-        sweep(m, HX, HY, HZ, x, G + 0.1f, 0, 0.6f, 0, clamp((t - 2) / 5), ease(clamp(t / 4)), 0.07f, t, 1, 1); frame(m, x, G + 0.03f, 0, 0.45f, 2.9f, 0.035f * clamp(t / 3) * (1 - clamp((t - 16) / 6)), 0); dust(m, x, G + 0.2f, 0, 1.0f, 3, 0.6f * clamp((t - 6) / 4) * (1 - clamp((t - 18) / 12))); rubble(m, x, 0, t - 14, 18, 7, 1.3f, 0.7f, 0.11f, 4);
+        G = 0.03f; float L = Math.max(3, Math.min(len, 6)), mid = L / 2, out = t - dur + 14, w = L / 6, s = w / 37.2f; for (int i = 0; i < 6; i++) { int f = i < 3 ? 1 : -1; float x = L * (i % 3 + 0.5f) / 3, z = f * 1.0f, q = clamp((t - 1 - i % 3 * 2.5f) / 11); if (out < 2) make(m, WALLF, x, G, z, 0, f, s, q * 1.001f, w, s * 58, i * 7 + 1); else unmake(m, x, G, z, w, s * 56, out - 2, 0.13f, 9, 12, i + 2); }
+        gather(m, mid, G, 0, mid, 2.9f, clamp((t + 1) / 9), 0.16f, 18, 40); sweep(m, mid + 0.4f, 1.3f, 2.2f, mid, G + 0.1f, 1.1f, 0.4f, 0, clamp((t - 2) / 5), ease(clamp(t / 4)), 0.05f, t, 1, 1); frame(m, mid, G + 0.02f, 0, mid + 0.25f, 1.45f, 0.04f * clamp(t / 3) * (1 - clamp((t - 16) / 6)), 0); for (int i = 0; i < 4; i++) dust(m, L * (i + 0.5f) / 4, 0.3f, i % 2 * 2.4f - 1.2f, 0.5f + 0.04f * t, i, 0.6f * clamp(t / 3) * (1 - clamp((t - 8) / 12)));
     }
     /** Arsenal: a ring of weapons is made round him, one after another, turning, and goes out in volleys. */
     private static void arsenal(MagicMesh m, float t, float dur, float r) {

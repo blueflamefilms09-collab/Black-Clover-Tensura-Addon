@@ -25,6 +25,7 @@ final class MineralSpells extends MagicArt {
     private static final int[] C = new int[4];
 
     @Override String[] pages() { return PAGES; }
+    @Override boolean turns(int spell) { return spell == GUARD; }
     @Override float blow(int spell, float dur) { return spell == ULTIMATE && dur > 190 ? 170 : -1; }
     static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 

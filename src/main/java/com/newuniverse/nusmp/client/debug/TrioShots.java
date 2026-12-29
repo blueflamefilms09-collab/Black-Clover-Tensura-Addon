@@ -165,9 +165,16 @@ final class TrioShots {
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
             com.newuniverse.nusmp.vfx.SpellArts.show(f[0].startsWith("new_") ? com.newuniverse.nusmp.vfx.SpellArts.arts() : java.util.Set.of());
-            run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "multiverse functions aim true", "tp @s " + (real ? "200 -60 200 0 " + (what.matches(".*:(frozen_ground|cage_of_infinite_hail|jotunns_ice_floe|thunderstorm_field|rising_salim)") ? 13 : 5)      // a field lies at the foe's feet, not behind it
+            if (p.isDeadOrDying()) { p.respawn(); ClientShot.closeScreen(mc); return 30; }                  // the page before killed the camera: back first, then the scene
+            run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "multiverse functions aim true", "execute in minecraft:overworld run tp @s " + (real ? "200 -60 200 0 " + (what.matches(".*:(frozen_ground|cage_of_infinite_hail|jotunns_ice_floe|thunderstorm_field|rising_salim)") ? 13 : 5)      // a field lies at the foe's feet, not behind it
                      : zone ? "200 -58 199.5 0 18" : "202.5 -60 201 0 4"));
             if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room") || what.endsWith(":bubble_trap") || what.endsWith(":quicksand_tomb") || what.endsWith(":mist_prison") || what.endsWith(":ice_prison") || what.endsWith(":steel_coffin") || what.endsWith(":keyhole_prison") || what.endsWith(":grasping_hands") || what.endsWith("_smoke_prison") || what.endsWith(":coiling_serpent"));                                  // a binding is refused on a villager
+            if (what.matches(".*:(permeating_strike|infinite_slash_equinox|demon_ice_shatter|sound_resonance|shadow_travel|imagination_manifestation|unite_gallus_call|curse_breaking_blood_cocoon|bone_regrowth|trap_squares|temple_shuffle|titan_form|rapid_barrage|pressure_point_jab|key_guard|gate_of_keys|door_step|sight_step|curse_transfer|curse_cleanse|grand_reversal|foe_swap|ailment_swap|aggro_switch)|.*cast:kotodama:.*")) {      // these want a foe close by, a full pool, a curse to lift or the board
+                target(mc, true);
+                run(mc, "gamemode creative @s", "skilltest refill @s", "execute as @e[type=minecraft:husk] run tp @s 200 -60 204 180 0", "summon minecraft:husk 203 -60 206 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f]}", "execute in minecraft:overworld run tp @s 200 -60 200 0 " + (what.endsWith("_step") ? -4 : 5));
+                if (what.matches(".*:(curse_transfer|curse_cleanse|ailment_swap|curse_breaking_blood_cocoon)")) run(mc, "effect give @s minecraft:weakness 30", "effect give @s minecraft:slowness 30");
+                if (what.matches(".*:(trap_squares|temple_shuffle)")) run(mc, "anime_multiverse grimoire show @s game game_board");
+            } else if (real) run(mc, "gamemode survival @s");
             mc.options.setCameraType(what.startsWith("back:") ? CameraType.THIRD_PERSON_BACK : what.startsWith("front:") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
             if (zone) { run(mc, "gamemode creative @s"); p.getAbilities().flying = true; p.onUpdateAbilities(); }
             pic = 1; at = 0;

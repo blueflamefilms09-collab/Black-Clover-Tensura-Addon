@@ -17,7 +17,7 @@ final class SoulSpells extends MagicArt {
         switch (spell) { case BOLT -> orb(m, t, dur, len); case CUT -> sever(m, t, dur, len); case BIND -> { if (p >= 0.9f) shackle(m, t, dur, len); else stream(m, t, dur, len); } case CHILL -> chill(m, t, dur, len); case DRAIN -> drain(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
-        G = 0.02f; switch (spell) { case VORTEX -> vortex(m, t, dur, r); case MANTLE -> mantle(m, t, dur); case WISPS -> wisps(m, t, dur); case BIND -> bound(m, t, dur, r); case HARVEST -> harvest(m, t, dur, r); case ASCEND -> ascend(m, t, dur); case WARD -> ward(m, t, dur); case MEND -> mend(m, t, dur); case IMPRINT -> imprint(m, t, dur, r); case TOWER -> towers(m, t, dur, r); case ULTIMATE -> reaper(m, t, dur); default -> { return false; } } return true;
+        G = 0.02f; switch (spell) { case VORTEX -> vortex(m, t, dur, r); case MANTLE -> mantle(m, t, dur); case WISPS -> wisps(m, t, dur); case BIND -> bound(m, t, dur, r); case HARVEST -> { harvest(m, t, dur, r); OwnEye.calm(m, t, dur); } case ASCEND -> { ascend(m, t, dur); OwnEye.calm(m, t, dur); } case WARD -> ward(m, t, dur); case MEND -> mend(m, t, dur); case IMPRINT -> imprint(m, t, dur, r); case TOWER -> towers(m, t, dur, r); case ULTIMATE -> reaper(m, t, dur); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         G = -0.97f; switch (spell) { case BOLT -> boltHit(m, t, dur); case RELEASE -> { if (p > 1.5f) release(m, t, dur, p * 2.3f); else torn(m, t, dur); } case DRAIN -> drainHit(m, t, dur); default -> torn(m, t, dur); } return true;
@@ -208,9 +208,9 @@ final class SoulSpells extends MagicArt {
         embers(m, 0, G, 0, R, 3.2f, t, 30, 0.06f, 31, left);
     }
     private static void mantle(MagicMesh m, float t, float dur) {
-        float in = ease(t / 8), left = 1 - smooth((t - dur + 9) / 9); boolean me = own(m, 0, 0); float X = me ? 3.3f : 0, W = me ? 2.5f : 1;      // his own eyes see the two spirits ahead at both sides, not behind his back
-        for (int s = -1; s < 2; s += 2) { float y = G + 0.5f + 1.25f * in + 0.07f * sin(t * 0.3f + s); spirit(m, X - 0.55f, y, s * 0.85f * W, 0.052f, PI / 2 - s * 0.35f, 0.25f, in, t, 3 + s, left * in);
-            for (int k = 0; k <= 5; k++) { float f = k / 5f; to(X - 0.6f + 0.15f * f, mix(G + 0.05f, y - 0.5f, f), s * W * mix(0.25f, 0.85f, f), 0.10f + 0.10f * f, left * in); } tube(m, 6, t, -0.12f, 2, 0.6f, 4 + s, 0.55f, 0.25f); }
+        float in = ease(t / 8), left = 1 - smooth((t - dur + 9) / 9); boolean me = own(m, 0, 0); float rest = me ? smooth((t - 20) / 9) : 0, go = me ? smooth((t - dur + 9) / 8) : 0, X = me ? 3.3f + 5 * go : 0, W = me ? 2.5f + 0.75f * rest + 1.5f * go : 1, sz = 0.052f * (1 - 0.4f * rest), dim = 1 - 0.5f * rest * (1 - go);      // his own eyes see the two spirits ahead at both sides, not behind his back; after a second they draw back to the edges, small and pale, and at the end they sweep off ahead
+        for (int s = -1; s < 2; s += 2) { float y = G + 0.5f + 1.25f * in + 0.07f * sin(t * 0.3f + s); spirit(m, X - 0.55f, y, s * 0.85f * W, sz, PI / 2 - s * 0.35f, 0.25f, in, t, 3 + s, left * in * dim);
+            for (int k = 0; k <= 5; k++) { float f = k / 5f; to(X - 0.6f + 0.15f * f, mix(G + 0.05f, y - 0.5f, f), s * W * mix(0.25f, 0.85f, f), (0.10f + 0.10f * f) * (1 - 0.4f * rest), left * in * dim); } tube(m, 6, t, -0.12f, 2, 0.6f, 4 + s, 0.55f, 0.25f); }
         circle(m, 0, G + 2.45f + 0.04f * sin(t * 0.2f), 0, 0.55f * in, t * 0.08f, PALE, left); circle(m, 0, G + 0.03f, 0, 1.3f * in, -t * 0.05f, HOT, left);
         for (int i = 0; i < 9; i++) { float g = PI * 0.42f + i * PI * 1.16f / 8; lick(m, cos(g) * 0.75f, G, sin(g) * 0.75f, (0.7f + 0.5f * rnd(i, 2)) * in, t, i, left); }
         wall(m, 0, 0, (0.5f + 1.6f * ease(t / 6)) * (me ? 1.5f : 1), 0.6f * (me ? 1.5f : 1) * (1 - smooth((t - 3) / 8)), t, 0.15f, 1 - smooth((t - 4) / 8), 0.3f, 14, 3, 0.55f); embers(m, 0, G, 0, 0.9f, 2.4f, t, 14, 0.035f, 41, left);

@@ -18,7 +18,7 @@ final class WingSpells extends MagicArt {
     @Override boolean turns(int spell) { return spell == GUARD || spell == CLOAK; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -1.5f; if (len < 0.6f) { small(m, HX, HY, HZ, t, dur); return true; }
-        switch (spell) { case BOLT -> bolt(m, t, dur, len); case CUT -> cut(m, t, dur, len); case DASH -> dash(m, t, dur, len); case HAWKS -> dive(m, t, dur, len); case FLICK -> flick(m, t, dur, len); case RAKE -> rake(m, t, dur, len); default -> { return false; } } return true;
+        switch (spell) { case BOLT -> bolt(m, t, dur, len); case CUT -> cut(m, t, dur, len); case DASH -> { G = -0.98f; dash(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); } case HAWKS -> dive(m, t, dur, len); case FLICK -> flick(m, t, dur, len); case RAKE -> rake(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0.02f;
@@ -230,12 +230,12 @@ final class WingSpells extends MagicArt {
     }
     /** Lifting Wings (the domain): wings snap open under the caster's arms and two hawks spiral up round them. */
     private static void aloft(MagicMesh m, float t, float dur) {
-        float left = out(t, dur, 7), on = pop(t / 6), rise = ease(t / 20), mine = own(m, 0, 0) ? 1 : 0, flap = sin(t * 0.45f);
+        float left = out(t, dur, 7), on = pop(t / 6), rise = ease(t / 20), mine = own(m, 0, 0) || flies(m) ? 1 : 0, flap = sin(t * 0.45f);
         pair(m, WING, -0.3f + 6.0f * mine, G + 1.1f + 1.8f * rise - 0.3f * mine, 0, 0.3f + 1.4f * mine, (3.0f - 1.0f * mine) * on * left, PI / 2, 0.25f, 0.35f * flap, 0.3f * flap);
         for (int k = 0, c = m.some(2, 1); k < c; k++) { float a = t * 0.16f + k * PI, d = 2.6f + 2.0f * mine, x = cos(a) * d + 1.5f * mine, z = sin(a) * d, y = G + 0.7f + (3.6f - 2.2f * mine) * rise + 0.4f * sin(a * 2);
             PaintFigure.rest(); PaintFigure.bend(1, 0, 0, 0.5f * sin(t * 0.8f + k)); PaintFigure.bend(3, 0, 0, -0.5f * sin(t * 0.8f + k)); HAWK.draw(m, x, y, z, 0.032f * on * left, -a, -0.3f, -99, 99, 0.1f, WHITE); PaintFigure.rest();
             sweepArc(m, 1.5f * mine, y - 0.35f, 0, 1, 0, 0, 0, 0, 1, d, a - 1.9f, a - 0.3f, 0.3f, 0.8f * on * left); }
-        gouge(m, 0, 0, t - 2, 2.0f, 3); shed(m, 0, G + 0.3f, 0, t - 2, dur - 4, 9, 0.45f, 0.55f, 8); if (t > 2 && t < 14) m.wave(0, G + 0.1f, 0, 0, 1, 0, 4, (t - 2) / 12, PALE);
+        ride(m); gouge(m, 0, 0, t - 2, 2.0f, 3); shed(m, 0, G + 0.3f, 0, t - 2, dur - 4, 9, 0.45f, 0.55f, 8); if (t > 2 && t < 14) m.wave(0, G + 0.1f, 0, 0, 1, 0, 4, (t - 2) / 12, PALE);
     }
     /** Feather Storm: four long blades wheel round the body, cutting rings into the ground. */
     private static void storm(MagicMesh m, float t, float dur, float r) {
@@ -263,13 +263,17 @@ final class WingSpells extends MagicArt {
             for (int k = 0; k < 3; k++) { float f = frac(e * 0.03f + k / 3f); plume(m, FEATHER, x + 0.3f * sin(f * 8 + k), G + 2.1f * (1 - f), z + 0.3f * cos(f * 7 + i), 0.3f * sin(PI * f) * left, f * 6 + k, 0.2f, sin(f * 9)); } }
         pair(m, TINY, -0.2f, G + 2.5f, 0, 0.15f, 1.2f * pop(t / 6) * left * (own(m, 0, 0) ? 0 : 1), PI / 2, 0.2f, 0.3f * sin(t * 0.35f), 0);
     }
+    /** Is the one who looks up in the air over or past this spot, thrown there by the page? */
+    private static boolean flies(MagicMesh m) { return m.eye(1) > 2.6f && m.eye(0) > -0.9f && m.eye(0) < 16 && Math.abs(m.eye(2)) < 0.9f; }
+    /** The wings go up with who flies, so they stay in their view. */
+    private static void ride(MagicMesh m) { if (flies(m)) for (int i = 0, n = m.quads() * 12; i < n; i += 3) { m.pos[i] += m.eye(0); m.pos[i + 1] += m.eye(1) - 1.62f; } }
     /** Soaring Leap: great wings open at the back and beat once, the ground bursts, and a high arc of feathers shows the way. */
     private static void leap(MagicMesh m, float t, float dur) {
-        float left = out(t, dur, 6), on = pop(t / 4), beat = ease((t - 5) / 4), mine = own(m, 0, 0) ? 1 : 0;
+        float left = out(t, dur, 6), on = pop(t / 4), beat = ease((t - 5) / 4), mine = own(m, 0, 0) || flies(m) ? 1 : 0;
         pair(m, WING, -0.4f + 5.4f * mine, G + 1.3f - 0.1f * mine, 0, 0.3f + 2.0f * mine, (3.3f - 1.1f * mine) * on * left, PI / 2, 0.15f + 0.4f * beat, 1.0f - 1.55f * beat, 0.4f - 0.7f * beat);
         for (int i = 0; i < 12; i++) { float f = i / 11f; if (t < 5 + f * 8) break; plume(m, FEATHER, f * 9, G + 1.0f + 4.6f * sin(PI * f * 0.85f), 0.45f * sin(i * 2.3f) + 0.9f * mine * (i % 2 * 2 - 1), 0.75f * left, PI / 2 + 0.3f * sin(i), -0.9f + 1.8f * f, i + t * 0.1f); }
         if (t > 6) { sweepArc(m, 4.5f, G + 0.6f, mine * 1.4f, 1, 0, 0, 0, 1, 0, 4.6f, 3.0f, 3.0f - 2.2f * ease((t - 6) / 7), 0.45f, 1 - smooth((t - 14) / 7)); m.wave(0, G + 0.1f, 0, 0, 1, 0, 3.4f, (t - 6) / 10, PALE); }
-        gouge(m, 0, 0, t - 6, 1.9f, 4); shed(m, 0, G + 0.3f, 0, t - 6, dur - 6, 18, 0.4f, 0.55f, 11);
+        ride(m); gouge(m, 0, 0, t - 6, 1.9f, 4); shed(m, 0, G + 0.3f, 0, t - 6, dur - 6, 18, 0.4f, 0.55f, 11);
     }
     /** Skyward Gale: five gusts burst up from the ground one after another ahead, each a column of feathers. */
     private static void gale(MagicMesh m, float t, float dur) {

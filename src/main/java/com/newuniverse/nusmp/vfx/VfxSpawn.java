@@ -74,6 +74,17 @@ public final class VfxSpawn {
                 SpellArts.tag(cast, part | SpellLooks.EXTRA, level.random.nextLong())));
     }
 
+    /** The same with a number the drawing reads ({@code CastSite.said}, 0 to 65535). */
+    public static void extra(ServerLevel level, SpellArts.Cast cast, int part, Entity follow, Vec3 at, int ticks, float power, int said) {
+        if (cast != null) send(level, new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), at, at.add(0, 1, 0), 0, ticks, power, follow == null ? -1 : follow.getId(), SpellArts.tag(cast, part | SpellLooks.EXTRA, said)));
+    }
+
+    /** An effect only the old look has; {@code cast}: whose page sends it, null = everybody sees it. */
+    public static void old(ServerLevel level, SpellArts.Cast cast, VfxShape shape, Vec3 from, Vec3 to, int color, int duration, float power) {
+        long seed = level.random.nextLong();
+        send(level, new VfxPayload(shape.ordinal(), from, to, color, duration, power, -1, cast == null ? seed : SpellArts.tag(cast, SpellLooks.HIDE, SpellArts.bits(shape.ordinal(), seed))));
+    }
+
     /** That cast broke off: its drawings at this place (or on this entity) end. */
     public static void stop(ServerLevel level, SpellArts.Cast cast, Vec3 middle, Entity follow, int color) {
         if (cast != null) send(level, new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), middle, middle.add(0, 1, 0), color, 1, 1, follow == null ? -1 : follow.getId(), SpellArts.tag(cast, SpellArts.STOP, 0)));
@@ -99,9 +110,19 @@ public final class VfxSpawn {
     }
 
     private static VfxPayload tagged(VfxPayload p) {
-        long seed = SpellArts.seed(p.shape(), p.seed());
-        if (seed != p.seed() && p.shape() == VfxShape.WIKI_MAGIC_CAST.ordinal() && p.from().x == p.to().x && p.from().z == p.to().z) seed = SpellArts.tag(SpellArts.now(), SpellLooks.HIDE, p.seed() & 0xFFFF);      // the wiki books' cast circle, feet to eyes: not the attack the line means
+        SpellArts.Cast now = SpellArts.now();
+        long seed = now != null && SpellLooks.look(p.seed()) < 0 && castCircle(p, SpellArts.ROWS.get(now.row)) ? SpellArts.tag(now, SpellLooks.HIDE, SpellArts.bits(p.shape(), p.seed())) : SpellArts.seed(p.shape(), p.seed());
         return seed == p.seed() ? p : new VfxPayload(p.shape(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), seed);
+    }
+
+    /**
+     * The circle under whoever casts: a book sends it from foot to eye (or flat on the ground) in the shape its attacks have, so a line would draw it as one more attack. It is worn, stands upright and lasts 12 or 22 ticks
+     * ({@code GrimoireBook.castCircle} of each book); the worn shields of these shapes are one block high or last longer. The wiki books' own is not worn.
+     */
+    private static boolean castCircle(VfxPayload p, SpellArts.Row row) {
+        if (p.from().x != p.to().x || p.from().z != p.to().z) return false;
+        if (p.shape() == VfxShape.WIKI_MAGIC_CAST.ordinal()) return row.uses()[p.shape()] != null;
+        return p.followEntity() >= 0 && (p.duration() == 12 || p.duration() == 22) && Math.abs(p.to().y - p.from().y - 1) > 1e-3;
     }
 
     /** What the drawing of a page needs besides the effects the page sends itself ({@link SpellArts}); {@code from} and {@code look}: where the caster stood and looked. At most a few for each cast. */

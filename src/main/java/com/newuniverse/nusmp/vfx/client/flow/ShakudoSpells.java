@@ -327,13 +327,17 @@ final class ShakudoSpells extends MagicArt {
     }
 
     /** Shakudo Plate Armor: helm, plates and gauntlets of the alloy fly in from all round, lock on the body with a ring of gold, stay on as long as the hardening holds and burst into leaf. */
+    @Override boolean caster(int spell) { return spell == 8; }
+
     private void suit(MagicMesh m, float t, float dur) {
+        float body = PI / 2 - (SITE.caster ? SITE.body : 0), head = SITE.caster ? SITE.head : 0; boolean own = Math.abs(m.eye(0)) < 0.7f && Math.abs(m.eye(2)) < 0.6f;   // it turns with the wearer, who does not look out through the plates
         float shut = smooth((t - 3) / 15), turnBy = 2.6f * (1 - ease(t / 18)), out = smooth((t - dur + 26) / 18), left = 1 - smooth((t - dur + 22) / 20), far = 2.3f * (1 - shut) * (1 - 0.3f * shut) + 1.5f * out, k = 0.052f * ease(t / 4);
         for (int i = 0; i < 8; i++) {
             int j = i < 5 ? i : i == 5 ? 5 : i == 6 ? 5 : 4;
             float ang = i == 0 ? 0 : i == 1 ? 0 : i == 2 ? PI / 2 : i == 3 ? -PI / 2 : i == 4 ? PI : i == 5 ? PI / 2 + 0.3f : i == 6 ? -PI / 2 - 0.3f : 0;
-            float a = ang + turnBy + out * 1.2f, q = (i == 0 || i == 4 || i == 7 ? 0 : i == 1 ? 0.18f : i < 4 ? 0.5f : 0.55f) + far * (i == 0 ? 0.35f : 1) + (i == 4 || i == 7 ? far : 0);
-            float y = i == 0 ? 2.12f + 1.4f * (1 - shut) : i == 1 ? 1.14f : i < 4 ? 1.36f : i == 4 ? 0.68f : i < 7 ? 0.82f : 0.3f;
+            if (own && i < 4) continue;
+            float a = ang + body - (i == 0 ? head : 0) + turnBy + out * 1.2f, q = (i == 0 || i == 4 || i == 7 ? 0 : i == 1 ? 0.18f : i < 4 ? 0.5f : 0.55f) + far * (i == 0 ? 0.35f : 1) + (i == 4 || i == 7 ? far : 0);
+            float y = i == 0 ? 1.86f + 1.4f * (1 - shut) : i == 1 ? 1.14f : i < 4 ? 1.36f : i == 4 ? 0.68f : i < 7 ? 0.82f : 0.3f;
             PaintFigure.rest(); PaintFigure.bend(j, 0, a, 0);
             if (i == 1) {                                       // the cuirass is two faces of one plate, before and behind
                 SUIT.part(m, j, sin(a) * far, y, cos(a) * far, k * left); if (far > 0.4f) SUIT.part(m, j, -sin(a) * far, y, -cos(a) * far, k * left);
@@ -344,7 +348,7 @@ final class ShakudoSpells extends MagicArt {
         if (ring > 0 && ring < 1) { ripple(m, 0, 1.0f, 0, 0, 1, 0, 2.8f, ring, GOLD); ripple(m, 0, 0.2f, 0, 0, 1, 0, 2.2f, ring * 1.2f, PALE); m.light(0, 1.1f, 0, 1.1f, GOLD, 0.8f * (1 - ring)); }
         hoop(m, 0, 0.07f, 0, 0, 1, 0, 1.3f * ease(t / 8), 0.07f, 0.02f, PI / 4, 8, DEEP, PALE, left); hoop(m, 0, 0.08f, 0, 0, 1, 0, 1.3f * ease(t / 8), 0.07f, 0.02f, 0, 8, BLACK, SHEEN, left);
         hoop(m, 0, 0.1f + 1.9f * smooth((t - 17) / 9), 0, 0, 1, 0, 0.62f, 0.035f, 0.05f, 0, 20, DEEP, PALE, span(t, 17, 18, 24, 28));
-        leaves(m, 0, 1.1f, 0, 2.3f, (t - dur + 26) / 26, 30, 0.11f, 1);
+        if (!own) leaves(m, 0, 1.1f, 0, 2.3f, (t - dur + 26) / 26, 30, 0.11f, 1);
     }
 
     /** Shakudo Colossus: two fists as big as gatehouses come down on both sides, the ground splits and fills with gold, and a great crested ring rises behind the place. */

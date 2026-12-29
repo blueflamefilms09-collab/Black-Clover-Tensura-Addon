@@ -21,6 +21,7 @@ final class StoneSpells extends MagicArt {
         DUSTD = 0xFF6C6E76, DUSTL = 0xFFC6C8CE, GRAN = 0xFFB49288;
 
     @Override String[] pages() { return PAGES; }
+    @Override boolean turns(int spell) { return spell == 4 || spell == 9; }
     @Override float blow(int spell, float dur) { return spell == 15 && dur > 190 ? 170 : -1; }
     static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 
@@ -200,7 +201,7 @@ final class StoneSpells extends MagicArt {
             case 3 -> domain(m, t, dur, r);
             case 4 -> guard(m, t, dur);
             case 6 -> wall(m, t, dur);
-            case 9 -> skin(m, t, dur);
+            case 9 -> { skin(m, t, dur); OwnEye.worn(m, 0, t, dur); }
             case 10 -> lances(m, t, dur, r);
             case 12 -> drop(m, t, dur, r);
             case 13 -> quarry(m, t, dur, r);

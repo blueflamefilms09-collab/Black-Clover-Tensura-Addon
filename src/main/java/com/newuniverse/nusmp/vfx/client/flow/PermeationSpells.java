@@ -19,10 +19,11 @@ final class PermeationSpells extends MagicArt {
         n = 0; switch (spell) { case BOLT -> bolt(m, t, dur, len); case CUT -> cut(m, t, dur, len); case STRIKE -> strike(m, t, dur, len); case TOUCH -> touch(m, t, dur, len); case UNSEEN -> soldier(m, t, dur, len); case TRAP -> trap(m, t, dur, len); case BEAM -> beam(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
-        n = 0; switch (spell) { case FIELD -> field(m, t, dur, r); case DOMAIN -> domain(m, t, dur, r); case GUARD -> guard(m, t, dur); case STEP -> step(m, t, dur); case GHOST -> ghosts(m, t, dur, r); case VANISH -> vanish(m, t, dur); case ULTIMATE -> all(m, t, dur, r); default -> { return false; } } return true;
+        n = 0; switch (spell) { case FIELD -> field(m, t, dur, r); case DOMAIN -> domain(m, t, dur, r); case GUARD -> { guard(m, t, dur); OwnEye.calm(m, t, dur); } case STEP -> { step(m, t, dur); OwnEye.calm(m, t, dur); } case GHOST -> ghosts(m, t, dur, r); case VANISH -> vanish(m, t, dur); case ULTIMATE -> all(m, t, dur, r); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
-        n = 0; switch (spell) { case BOLT -> knockedOut(m, t, dur, p, false); case STRIKE -> knockedOut(m, t, dur, p, true); case STEP -> through(m, t, dur, p); case THROUGH -> wall(m, t, dur, p); case SLIP -> slip(m, t, dur, p); case UNSEEN -> slashes(m, t, dur, p); default -> { return false; } } return true;
+        n = 0; switch (spell) { case BOLT -> knockedOut(m, t, dur, p, false); case STRIKE -> knockedOut(m, t, dur, p, true); case STEP -> through(m, t, dur, p); case THROUGH -> { wall(m, t, dur, p, Math.abs(m.eye(0)) < 0.9f && Math.abs(m.eye(2)) < 0.9f ? 3.2f : 0); }      // who comes out sees the opening before them
+            case SLIP -> slip(m, t, dur, p); case UNSEEN -> slashes(m, t, dur, p); default -> { return false; } } return true;
     }
 
     /** Mist rolling over the ground in a ring from r0 to r1. */
@@ -83,11 +84,11 @@ final class PermeationSpells extends MagicArt {
         for (int s = -1; s < 2; s += 2) ripple(m, 0.3f * s, 0.15f, 0, 1, 0, 0, 0.2f + 0.9f * ease(q), 0.14f, PALE, 0.8f * k); for (int i = 0; i < 9; i++) mist(m, (rnd(i, 1) - 0.3f) * 2.2f * ease(q), -0.4f + 1.3f * rnd(i, 2), (rnd(i, 3) - 0.5f) * 1.5f, 0.35f + 0.3f * q, i % 2 == 0 ? HAZE : CYAN, 0.6f * k, i, t);
     }
     /** Phase Through: what stands in the way turns to mist in the shape of a body, and a ghost walks out through it. */
-    private static void wall(MagicMesh m, float t, float dur, float p) {
+    private static void wall(MagicMesh m, float t, float dur, float p, float x0) {
         float q = clamp((t + 1) / dur), open = ease(q * 3.2f), k = 1 - smooth((q - 0.62f) / 0.38f), H = 1.5f * open;
-        for (int j = 0; j < 5; j++) for (int i = 0, c = 24; i <= c; i++) { float a = TAU * (i % c) / c, w = 1 + 0.09f * sin(a * 3 + t * 0.3f) + 0.06f * sin(a * 5 - t * 0.21f), d = (j == 0 ? 0.02f : j == 1 ? 0.55f : j == 2 ? 0.86f : j == 3 ? 1 : 1.28f) * w; float X = 0.10f * sin(d * 9 - t * 0.7f) * (j < 4 ? 1 : 0), Y = 0.15f + sin(a) * H * d * 0.86f, Z = cos(a) * 0.95f * open * d; m.node(X, Math.max(-0.93f, Y), Z, 0.5f, 0.5f, alpha(j < 2 ? NIGHT : j == 2 ? SEA : j == 3 ? PALE : CYAN, k * (j == 4 ? 0 : j < 2 ? 0.72f : j == 2 ? 0.70f : 0.85f) * near(m, X, Y, Z))); } m.net(SOFT, false, 25);
-        ghost(m, -0.3f + 2.6f * q, -0.95f, 0, 0, 1.05f, t * 0.42f, 0, 0.9f * k, -0.2f + 0.7f * q); for (int i = 0; i < 2; i++) { float o = clamp((t - 2 - 4 * i) / 13); ripple(m, 0, 0.15f, 0, 1, 0, 0, 0.9f + 1.5f * ease(o), 0.20f, i == 0 ? CYAN : VIOLET, t < 2 + 4 * i ? 0 : 0.6f * (1 - o)); }
-        for (int i = 0, c = m.some(16, 8); i < c; i++) { float a = TAU * (i + rnd(i, 1)) / c, g = 1 + 0.55f * q; mist(m, 0.15f * sin(i), 0.15f + sin(a) * 1.35f * open * g, cos(a) * 1.0f * open * g, 0.34f + 0.3f * q, i % 3 == 0 ? CYAN : i % 3 == 1 ? HAZE : VIOLET, 0.62f * k, i, t); }
+        for (int j = 0; j < 5; j++) for (int i = 0, c = 24; i <= c; i++) { float a = TAU * (i % c) / c, w = 1 + 0.09f * sin(a * 3 + t * 0.3f) + 0.06f * sin(a * 5 - t * 0.21f), d = (j == 0 ? 0.02f : j == 1 ? 0.55f : j == 2 ? 0.86f : j == 3 ? 1 : 1.28f) * w; float X = x0 + 0.10f * sin(d * 9 - t * 0.7f) * (j < 4 ? 1 : 0), Y = 0.15f + sin(a) * H * d * 0.86f, Z = cos(a) * 0.95f * open * d; m.node(X, Math.max(-0.93f, Y), Z, 0.5f, 0.5f, alpha(j < 2 ? NIGHT : j == 2 ? SEA : j == 3 ? PALE : CYAN, k * (j == 4 ? 0 : j < 2 ? 0.72f : j == 2 ? 0.70f : 0.85f) * near(m, X, Y, Z))); } m.net(SOFT, false, 25);
+        ghost(m, x0 - 0.3f + 2.6f * q, -0.95f, 0, 0, 1.05f, t * 0.42f, 0, 0.9f * k, -0.2f + 0.7f * q); for (int i = 0; i < 2; i++) { float o = clamp((t - 2 - 4 * i) / 13); ripple(m, x0, 0.15f, 0, 1, 0, 0, 0.9f + 1.5f * ease(o), 0.20f, i == 0 ? CYAN : VIOLET, t < 2 + 4 * i ? 0 : 0.6f * (1 - o)); }
+        for (int i = 0, c = m.some(16, 8); i < c; i++) { float a = TAU * (i + rnd(i, 1)) / c, g = 1 + 0.55f * q; mist(m, x0 + 0.15f * sin(i), 0.15f + sin(a) * 1.35f * open * g, cos(a) * 1.0f * open * g, 0.34f + 0.3f * q, i % 3 == 0 ? CYAN : i % 3 == 1 ? HAZE : VIOLET, 0.62f * k, i, t); }
     }
     /** Permeating Strike: the caster's arm leaves the arm of flesh behind and goes on, as long as the way. */
     private static void strike(MagicMesh m, float t, float dur, float len) {

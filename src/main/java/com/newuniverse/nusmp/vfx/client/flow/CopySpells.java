@@ -12,7 +12,7 @@ final class CopySpells extends MagicArt {
     private static final float HX = 0.70f, HY = -0.34f, HZ = 0.36f;
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         clear(); G = -1.55f; switch (spell) {
-            case BOLT -> bolt(m, t, dur, len); case VOLLEY -> volley(m, t, dur, len); case STRIKE -> strike(m, t, dur, len); case STEP -> step(m, t, dur, len); case DELAYED -> punch(m, t, dur, len); case FAN -> fan(m, t, dur, len); case FETTERS -> fetters(m, t, dur, len); case POUNCE -> pounce(m, t, dur, len); default -> { return false; }
+            case BOLT -> bolt(m, t, dur, len); case VOLLEY -> volley(m, t, dur, len); case STRIKE -> strike(m, t, dur, len); case STEP -> { G = -0.98f; int q = m.quads(); step(m, t, dur, len); OwnEye.ahead(m, q, len, 1.8f); } case DELAYED -> punch(m, t, dur, len); case FAN -> fan(m, t, dur, len); case FETTERS -> fetters(m, t, dur, len); case POUNCE -> pounce(m, t, dur, len); default -> { return false; }
         } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
@@ -272,14 +272,14 @@ final class CopySpells extends MagicArt {
     }
     /** Echo Step: he goes; three prints of him stay along the way, one after another turning to pages. */
     private static void step(MagicMesh m, float t, float dur, float len) {
-        float L = Math.max(4, len); for (int i = 0; i < 3; i++) { float x = 0.3f + L * i / 3.2f, born = i * 1.6f, end = t - (15 + i * 6), z = i == 0 ? 0.55f : (i % 2 == 0 ? 0.25f : -0.25f); if (t < born) continue; if (end < 0) { printDouble(m, x, G, z, 1, 0, ease(clamp((t - born) / 4)), 20 + 30 * i, 0.052f, i == 0 ? WHITE : alpha(PALE, 0.85f - 0.2f * i)); scan(m, x, G + 0.05f, z, 0.6f, 0.025f); } else leaves(m, x, -0.6f, z, end, 9, 0.9f, 1.0f, 0.22f, 13, 4 + i); }
+        float L = Math.max(4, len); boolean me = OwnEye.arrived(m, len); for (int i = 0; i < 3; i++) { float x = 0.3f + L * i / 3.2f, born = i * 1.6f, end = t - (15 + i * 6), z = me ? (i % 2 == 0 ? 1.5f : -1.5f) : i == 0 ? 0.55f : (i % 2 == 0 ? 0.25f : -0.25f); if (t < born) continue; if (end < 0) { printDouble(m, x, G, z, 1, 0, ease(clamp((t - born) / 4)), 20 + 30 * i, 0.052f, i == 0 ? WHITE : alpha(PALE, 0.85f - 0.2f * i)); scan(m, x, G + 0.05f, z, 0.6f, 0.025f); } else leaves(m, x, -0.6f, z, end, 9, 0.9f, 1.0f, 0.22f, 13, 4 + i); }
         float f = ease(clamp(t / 6)), gone = clamp((t - 6) / 14); for (int k = 0; k < 3; k++) stroke(m, 0.3f, -0.45f - 0.3f * k, (k - 1) * 0.55f, L, -0.45f - 0.3f * k, (k - 1) * 0.3f, 0, 0, gone * f, f, 0.055f, t, k == 1 ? 2 : 0, k);
         script(m, 0, G + 0.2f, 0, L, G + 0.6f, 0, t, gone, f, 0.5f, 0.09f, 16, 6); stamp(m, L, -0.6f, 0, 0.9f, t - 6);
     }
     /** Touch and Learn: open printed hands reach in from a ring and each takes a little writing home. */
     private static void touch(MagicMesh m, float t, float dur, float r) {
-        float reach = sin(PI * clamp((t - 2) / 16)), out = clamp((t - dur + 8) / 8), R = Math.max(2.0f, r); for (int i = 0; i < 6; i++) { float a = TAU * (i + 0.5f) / 6, d = mix(0.8f, R, reach), in = ease(clamp((t - i * 0.5f) / 4)); float c = cos(a), s = sin(a); if (in <= 0 || out >= 1) continue; HAND.bend(1, -25 * clamp((t - 10) / 4), 0, 0); fig(m, HAND, c * d, G + 1.25f, s * d, c, 0.05f, s, 0, 0.052f * in * (1 - out)); PaintFigure.rest(); lag(m, HAND, c * (d - 0.45f), G + 1.2f, s * (d - 0.45f), c, 0.05f, s, 0, 0.05f * in, 0.3f * (1 - out));
-            stroke(m, c * 0.3f, G + 0.9f, s * 0.3f, c * (d - 0.5f), G + 1.25f, s * (d - 0.5f), 0.25f, 0, 0, clamp(t / 5) * (1 - out), 0.06f, t, i % 2 * 2, i);
+        float reach = sin(PI * clamp((t - 2) / 16)), out = clamp((t - dur + 8) / 8), R = Math.max(2.0f, r); for (int i = 0; i < 6; i++) { float a = TAU * (i + 0.5f) / 6, d = mix(own(m, 0, 0) ? 1.9f : 0.8f, own(m, 0, 0) ? R + 0.8f : R, reach), in = ease(clamp((t - i * 0.5f) / 4)); float c = cos(a), s = sin(a); if (in <= 0 || out >= 1) continue; HAND.bend(1, -25 * clamp((t - 10) / 4), 0, 0); fig(m, HAND, c * d, G + 1.25f, s * d, c, 0.05f, s, 0, 0.052f * in * (1 - out)); PaintFigure.rest(); lag(m, HAND, c * (d - 0.45f), G + 1.2f, s * (d - 0.45f), c, 0.05f, s, 0, 0.05f * in, 0.3f * (1 - out));
+            stroke(m, c * (own(m, 0, 0) ? 1.9f : 0.3f), G + 0.9f, s * (own(m, 0, 0) ? 1.9f : 0.3f), c * (own(m, 0, 0) ? d : d - 0.5f), G + 1.25f, s * (own(m, 0, 0) ? d : d - 0.5f), 0.25f, 0, 0, clamp(t / 5) * (1 - out), 0.06f, t, i % 2 * 2, i);
             script(m, c * R, G + 0.9f, s * R, 0, G + 0.7f, 0, t * 1.6f + i * 5, clamp((t - 24) / 8), clamp((t - 9) / 5), 0.2f, 0.09f, 6, i * 3); if (!own(m, c * R, s * R)) stamp(m, c * R, G + 0.9f, s * R, 0.45f, t - 10 - i * 0.3f); }
         shock(m, 0, 0, 0.4f + R * ease(clamp((t - 9) / 8)), 0.35f * sin(PI * clamp((t - 9) / 14)), clamp((t - 17) / 6), t, 4, 0); scan(m, 0, G + 0.05f, 0, R * 0.55f, 0.04f * ease(clamp(t / 6)) * (1 - out));
     }

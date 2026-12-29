@@ -21,7 +21,7 @@ final class GameSpells extends MagicArt {
     /** Pixel signs: the width, then a row of bits for every line from the top. */
     private static final int[][] DIGIT = {{3, 7, 5, 5, 5, 7}, {3, 2, 6, 2, 2, 7}, {3, 7, 1, 7, 4, 7}, {3, 7, 1, 7, 1, 7}, {3, 5, 5, 7, 1, 1}, {3, 7, 4, 7, 1, 7}, {3, 7, 4, 7, 5, 7}, {3, 7, 1, 1, 1, 1}, {3, 7, 5, 7, 5, 7}, {3, 7, 5, 7, 1, 7}};
     private static final int[] BANG = {2, 3, 3, 3, 3, 3, 0, 3}, ASK = {5, 14, 17, 1, 6, 4, 0, 4}, CROSS = {5, 17, 10, 4, 10, 17}, HEART = {7, 54, 127, 127, 62, 28, 8}, PLUS = {5, 4, 4, 31, 4, 4},
-        SKIP = {10, 0b1000100011, 0b1100110011, 0b1110111011, 0b1100110011, 0b1000100011}, BAN = {7, 28, 34, 101, 73, 83, 34, 28}, SKULL = {7, 62, 127, 73, 73, 127, 62, 42},
+        SKIP = {10, 0b1000100011, 0b1100110011, 0b1110111011, 0b1100110011, 0b1000100011}, BAN = {7, 28, 34, 101, 73, 83, 34, 28},
         CROWN = {7, 73, 73, 93, 127, 127}, SWAP = {7, 8, 12, 126, 0, 63, 24, 8}, D = {3, 6, 5, 5, 5, 6}, C = {3, 7, 4, 4, 4, 7};
     private static final float[] EYE = new float[10];
 
@@ -479,7 +479,7 @@ final class GameSpells extends MagicArt {
             }
             m.net(MOON, false, 2);
         }
-        sign(m, SKULL, 0, 5.9f, 0, 0.14f * ease((t - 6) / 6) * down, IVORY);
+        sign(m, CROWN, 0, 5.9f, 0, 0.14f * ease((t - 6) / 6) * down, IVORY);
         if (t > 6 && t < dur - 8) square(m, 0, 0.14f, 0, R * 0.92f * ease(beat * 1.5f), 0.12f * (1 - beat), 0.06f, 0, CRIMD, ORANGE);
     }
 
@@ -513,7 +513,7 @@ final class GameSpells extends MagicArt {
             case 7 -> warp(m, t, dur, len, p);
             case 8 -> button(m, t, dur, len, p);
             case 9 -> skip(m, t, dur, len, p);
-            case 11 -> combo(m, t, dur, len, p);
+            case 11 -> combo(m, t, dur, len, p, OwnEye.arrived(m, len) ? len + 1.6f : 0);      // who dashed sees the hits run on ahead
             default -> { return false; }
         }
         return true;
@@ -602,10 +602,10 @@ final class GameSpells extends MagicArt {
     }
 
     /** Combo Chain: the hits land one after another down the lane of your rush, each with a bigger score over it. */
-    private void combo(MagicMesh m, float t, float dur, float len, float p) {
-        float end = Math.max(2, len - 1.9f), px = 0.6f, py = -0.2f, pz = 0, done = 1 - smooth((t - dur + 7) / 7);
+    private void combo(MagicMesh m, float t, float dur, float len, float p, float x0) {
+        float end = Math.max(2, len - 1.9f), px = x0 + 0.6f, py = -0.2f, pz = 0, done = 1 - smooth((t - dur + 7) / 7);
         for (int i = 0; i < 5; i++) {
-            float x = 1.4f + (end - 1.4f) * i / 4f, z = (i % 2 == 0 ? -1 : 1) * (0.55f + 0.14f * i) * p, y = 0.05f + 0.16f * (i % 3), at = i * 2.1f, g = t - at;
+            float x = x0 + 1.4f + (end - 1.4f) * i / 4f, z = (i % 2 == 0 ? -1 : 1) * (0.55f + 0.14f * i) * p, y = 0.05f + 0.16f * (i % 3), at = i * 2.1f, g = t - at;
             if (g <= 0) break;
             float k = clamp(g / 2.5f);
             m.point(px, py, pz, 0.14f * done * p, SUN); m.point(mix(px, x, k), mix(py, y, k), mix(pz, z, k), 0.24f * done * p, ORANGE); m.ribbon(SOFT, true, 0, 0.5f);
@@ -622,18 +622,33 @@ final class GameSpells extends MagicArt {
                 for (int q = -1; q < 2; q += 2) m.streak(SOFT, true, x, y - q * 1.0f * big * (1 - f), z - 1.0f * big * (1 - f), 0, q * 2.0f * big * (1 - f), 2.0f * big * (1 - f), 0.09f, alpha(col, 0), alpha(SUN, 1 - f));
             }
             float pop = 1 + 0.7f * (1 - clamp(g / 4));
-            number(m, i + 1, x, 1.3f + 0.22f * i + 0.25f * ease(g / 10), (i - 2) * 0.17f * (x + 4), (0.14f + 0.032f * i) * pop * done * p, col);
+            number(m, i + 1, x, 1.3f + 0.22f * i + 0.25f * ease(g / 10), (i - 2) * 0.17f * (x - x0 + 4), (0.14f + 0.032f * i) * pop * done * p, col);
         }
         float g = span(t, 10.5f, 13, dur - 7, dur);
         if (g <= 0) return;
+        float side = 0.34f * (end + 4) + 0.9f; end += x0;
         m.facing(end, 2.4f, 0, EYE);
-        float side = 0.34f * (end + 4) + 0.9f;
         sign(m, BANG, end + EYE[3] * 0.4f, 2.3f, side * p, 0.24f * g * p, CRIM);
         gate(m, end, 0.1f, 0, (1.2f + 1.6f * ease((t - 10.5f) / 8)) * p, 0.11f * (1 - smooth((t - 12) / 8)), PI / 4, CRIMD, ORANGE);
     }
 
     // ------------------------------------------------------------------ the hit of a shot
+    /** Game Board: a piece's saving throw. The number that was rolled stands over it, its square lights up gold and blocks climb (a blessing), or red and they sink (a curse). */
+    private static void thrown(MagicMesh m, float t, float dur, float p) {
+        boolean good = p > 0.8f; int roll = SITE.said & 31, dark = good ? GOLDD : CRIMD, light = good ? GOLD : CRIM; if (roll < 1 || roll > 20) roll = good ? 17 : 4;
+        float g = ease(t / 6), on = 1 - smooth((t - dur + 8) / 8), f = clamp(t / dur);
+        tile(m, 0, -0.93f, 0, 1.0f * g * on, 1.0f * g * on, 0, 0, light, true); square(m, 0, -0.88f, 0, 1.05f * g * on, 0.07f, 0.06f, 0, dark, light);
+        if (t < 14) square(m, 0, -0.86f, 0, 1.05f + 1.0f * ease(t / 14), 0.07f * (1 - t / 14), 0.05f, 0, dark, light);
+        frame(m, 0, 1.75f, 0, 0.62f * g * on, 0.05f * on, 0, light);
+        number(m, roll, 0, 1.75f + 0.5f * (1 - g), 0, 0.105f * g * on, good ? SUN : IVORY);
+        for (int i = 0, n = m.some(10, 6); i < n; i++) {
+            float a = i * TAU / n + 0.3f, q = frac(f * 1.6f + i * 0.37f), y = good ? -0.85f + 2.1f * q : 1.25f - 2.1f * q, h = 0.1f * sin(PI * q) * on;
+            block(m, cos(a) * 0.95f, y, sin(a) * 0.95f, h, h * (good ? 1.6f : 1), h, a, dark, light);
+        }
+    }
+
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
+        if (spell == 0) { thrown(m, t, dur, p); return true; }
         if (spell != 8) return false;
         // Button Mash: the press lands: square waves ring out, the four colours fly and a white star stands for an instant
         float f = clamp(t / dur), on = 1 - smooth((f - 0.6f) / 0.4f);

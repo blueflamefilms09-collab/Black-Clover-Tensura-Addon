@@ -18,12 +18,12 @@ final class EyeSpells extends MagicArt {
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -1.5f; if (len < 0.6f) { if (spell == KEEN) keen(m, t, dur); else small(m, t, dur); return true; }
         switch (spell) { case STRIKE -> lance(m, t, dur, len); case GLANCE -> glance(m, t, dur, len); case SEEK -> seek(m, t, dur, len); case MARK -> brand(m, t, dur, len); case FLASH -> flash(m, t, dur, len);
-            case EVIL -> stare(m, t, dur, len); case STEP -> step(m, t, dur, len); case REFLECT -> glint(m, t, dur, len); case HYPNO -> hypno(m, t, dur, len); case DAZZLE -> sweep(m, t, dur, len); case SILENCE -> hush(m, t, dur, len); default -> { return false; } } return true;
+            case EVIL -> stare(m, t, dur, len); case STEP -> { step(m, t, dur, len); if (OwnEye.arrived(m, len)) { OwnEye.ahead(m, 0, len, 1.6f); for (int i = 1, n = m.quads() * 12; i < n; i += 3) m.pos[i] -= 0.7f; } } case REFLECT -> glint(m, t, dur, len); case DAZZLE -> sweep(m, t, dur, len); case SILENCE -> hush(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0.02f;
         if (dur <= 22.5f && r < 1.79f) { seal(m, t, dur); return true; }
-        switch (spell) { case WARD -> ward(m, t, dur, Math.max(2.5f, Math.min(5, r))); case FIELD -> field(m, t, dur, Math.max(3, Math.min(8, r))); case REFLECT -> mirrors(m, t, dur, Math.max(4, Math.min(8, r)));
+        switch (spell) { case HYPNO -> hypno(m, t, dur); case WARD -> ward(m, t, dur, Math.max(2.5f, Math.min(5, r))); case FIELD -> field(m, t, dur, Math.max(3, Math.min(8, r))); case REFLECT -> mirrors(m, t, dur, Math.max(4, Math.min(8, r)));
             case ALL -> allZone(m, t, dur, Math.max(6, Math.min(12, r))); case WATCH -> watch(m, t, dur, Math.max(3, Math.min(8, r))); case ULTIMATE -> thousand(m, t, dur); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
@@ -208,13 +208,11 @@ final class EyeSpells extends MagicArt {
         sparks(m, 1.9f, 0.55f, 0, t - 3, 10, 14, 1.6f, 3);
     }
     /** Hypnotic Gaze: ring within ring leaves the eyes and spirals to the foe. */
-    private static void hypno(MagicMesh m, float t, float dur, float len) {
-        float end = Math.max(5, len), left = out(t, dur, 8);
-        eye(m, 1.7f, 0.6f, 0, 1.2f * pop(t / 4) * (1 - smooth((t - dur + 10) / 8)), PI / 2, 0, ease(t / 4));
-        for (int i = 0, k = 9; i < k; i++) { float q = t * 0.055f - i / (float) k; if (q < 0) continue; q = frac(q); float x = 1.9f + (end - 1.9f) * q, y = 0.45f - 0.75f * q, wob = 0.18f * sin(t * 0.4f + i * 1.4f);
-            ring(m, x, y + wob, 0.18f * cos(t * 0.4f + i * 1.4f), 0, 0, 1, 0, 1, 0, 0.22f + 0.5f * q, 0.075f, 14, i % 3 == 0 ? S_ROSE : i % 3 == 1 ? S_GOLD : S_PALE, t * 0.25f * (i % 2 == 0 ? 1 : -1), left * sin(PI * (0.06f + 0.88f * q))); }
-        float on = left * clamp((t - 9) / 5);
-        for (int i = 0; i < 3; i++) flat(m, end, -0.1f + i * 0.28f - 0.3f, 0, 0.5f + 0.3f * sin(t * 0.35f + i * 2.1f), 0.06f, 14, i == 1 ? S_ROSE : S_GOLD, t * 0.3f * (1 - i), on);
+    private static void hypno(MagicMesh m, float t, float dur) {
+        float left = out(t, dur, 8), y = G + 1.35f;                                   // sent at the feet of the one it holds, turned to where the caster looks
+        eye(m, 0.9f, G + 3.0f, 0, 1.7f * pop(t / 4) * left, -PI / 2, 0, ease(t / 4));
+        for (int i = 0; i < 6; i++) { float q = frac(t * 0.045f + i / 6f), wob = 0.10f * sin(t * 0.4f + i); ring(m, -0.7f - 0.05f * i, y + wob, 0, 0, 0, 1, 0, 1, 0, 1.75f - 1.5f * q, 0.10f, 18, i % 3 == 0 ? S_ROSE : i % 3 == 1 ? S_GOLD : S_PALE, t * 0.25f * (i % 2 == 0 ? 1 : -1), left * sin(PI * (0.06f + 0.88f * q)) * clamp(t / 4)); }
+        for (int i = 0; i < 3; i++) flat(m, 0, G + 0.35f + i * 0.55f, 0, 0.75f + 0.2f * sin(t * 0.35f + i * 2.1f), 0.07f, 14, i == 1 ? S_ROSE : S_GOLD, t * 0.3f * (1 - i), left * clamp((t - 5) / 5));
     }
     /** Dazzle Sweep: the light of one wide eye drawn across the whole front like a fan, leaving a line of glare on the ground. */
     private static void sweep(MagicMesh m, float t, float dur, float len) {
@@ -340,9 +338,9 @@ final class EyeSpells extends MagicArt {
     /** Watchful Circle: a ring of standing eyes that turns slowly, looking inward, blinking in turn. */
     private static void watch(MagicMesh m, float t, float dur, float r) {
         float left = out(t, dur, 10);
-        flat(m, 0, G + 0.03f, 0, r * ease(t / 9), 0.08f, m.some(44, 22), S_GOLD, t * 0.012f, left); flat(m, 0, G + 0.035f, 0, r * 0.55f * ease(t / 9), 0.05f, m.some(24, 12), S_PLUM, -t * 0.02f, left);
-        for (int i = 0, k = m.some(8, 6); i < k; i++) { float a = i * TAU / k + t * 0.012f, on = pop((t - i * 2) / 6) * left, x = cos(a) * r, z = sin(a) * r, y = G + 1.2f + 0.12f * sin(t * 0.08f + i * 1.7f); boolean shut = ((int) (t / 6) + i) % k == 0;
-            on *= near(m, x, y, z); eye(m, x, y, z, 1.45f * on, -PI / 2 - a, 0, shut ? 0 : 1); beam(m, x, G + 0.03f, z, x * 0.75f, G + 0.03f, z * 0.75f, 0.14f, 0.01f, S_ROSE, 0.8f * left, 0, false);
+        flat(m, 0, G + 0.03f, 0, r * ease(t / 9), 0.08f, m.some(20, 10), S_GOLD, t * 0.012f, left); flat(m, 0, G + 0.035f, 0, r * 0.55f * ease(t / 9), 0.05f, m.some(10, 5), S_PLUM, -t * 0.02f, left);
+        for (int i = 0, k = 8; i < k; i++) { float a = i * TAU / k + t * 0.012f, on = pop((t - i * 2) / 6) * left, x = cos(a) * r, z = sin(a) * r, y = G + 1.2f + 0.12f * sin(t * 0.08f + i * 1.7f); boolean shut = ((int) (t / 6) + i) % k == 0;
+            on *= near(m, x, y, z); eye(m, x, y, z, 1.45f * on, -PI / 2 - a, 0, shut ? 0 : 1); if (!shut) beam(m, x, G + 0.03f, z, x * 0.75f, G + 0.03f, z * 0.75f, 0.14f, 0.01f, S_ROSE, 0.8f * left, 0, false);
             if (!shut) beam(m, x, y, z, x * 0.6f, G + 0.05f, z * 0.6f, 0.02f, 0.22f, S_LIT, 0.35f * on, 0, false); }
     }
     /** Gaze of the Thousand Eyes: eyes open in the sky in widening rings; at the blow the great one opens and every gaze falls as light. */

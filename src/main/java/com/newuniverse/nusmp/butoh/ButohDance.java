@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.butoh;
 
 import com.newuniverse.nusmp.blackclover.TimeStop;
 import com.newuniverse.nusmp.mana.ManaLaw;
+import com.newuniverse.nusmp.vfx.SpellArts;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.tensura.storage.TensuraStorages;
@@ -122,6 +123,9 @@ public final class ButohDance {
 
     public static void clearAll() { SESSIONS.clear(); PENDING_CLEAR.clear(); }
 
+    /** What the dance shows long after its cast (or without one, as a passive) still belongs to its page. */
+    private static void asPage(ServerPlayer p, Runnable show) { SpellArts.during(SpellArts.of("book_butoh", "butoh_dance", p.getYRot()), () -> { show.run(); return true; }); }
+
     // ------------------------------------------------------------------ the tick
     /** Called every tick for every player by ButohEvents. Cheap when the player is not dancing. */
     public static void tick(ServerPlayer p) {
@@ -150,7 +154,7 @@ public final class ButohDance {
         DanceMove move = step.move();
         if (move != s.last) {
             s.last = move;
-            VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.BUTOH_DANCE_RIPPLE, p, p.position(), 0xFFB8E6FF, step.length() + 6, 1.0f + 0.12f * move.ordinal());
+            asPage(p, () -> VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.BUTOH_DANCE_RIPPLE, p, p.position(), 0xFFB8E6FF, step.length() + 6, 1.0f + 0.12f * move.ordinal()));
         }
         if (move != s.applied) applyScale(p, s, move);
 
@@ -314,7 +318,7 @@ public final class ButohDance {
             }
         }
         Vec3 to = dest == null ? from.add(side.scale(0.4 * s.side)) : dest;
-        VfxSpawn.send(level, VfxShape.BUTOH_AFTERIMAGE, from, to, 0xFFB8E6FF, 16, 1.0f);
+        asPage(p, () -> VfxSpawn.send(level, VfxShape.BUTOH_AFTERIMAGE, from, to, 0xFFB8E6FF, 16, 1.0f));
         if (dest != null) {
             p.teleportTo(dest.x, dest.y, dest.z);
             p.fallDistance = 0;

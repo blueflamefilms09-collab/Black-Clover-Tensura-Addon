@@ -9,6 +9,7 @@ final class CrystalSpells extends MagicArt {
     private static final String[] PAGES = {"crystal_strike", "crystal_shards", "prism_beam", "shatter_burst", "crystal_cage", "prism_step", "crystal_scope", "crystal_armor", "crystal_garden", "prism_dome", "grand_prism", "crystal_resonance", "refraction_veil", "geode_trap", "crystal_tide", "ultimate_crystal"};
     private static final int STRIKE = 0, SHARDS = 1, BEAM = 2, SHATTER = 3, CAGE = 4, STEP = 5, SCOPE = 6, ARMOUR = 7, GARDEN = 8, DOME = 9, CANNON = 10, RESONANCE = 11, VEIL = 12, GEODE = 13, TIDE = 14, ULTIMATE = 15;
     @Override String[] pages() { return PAGES; }
+    @Override boolean turns(int spell) { return spell == SCOPE || spell == ARMOUR; }
     @Override float blow(int spell, float dur) { return switch (spell) { case CANNON -> dur == 18 ? 1 : -1; case ULTIMATE -> dur > 170 ? 150 : -1; default -> -1; }; }
     static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
     static final int CLEAR = 0xFFE4F8FF, AQUA = 0xFF90DCF0, LILAC = 0xFFC8B0F4, DEEP = 0xFF5C98C8, ROCKC = 0xFF9A98A4, DUST = 0xB0A8B4C0, GLINT = 0xFFFFFFFF, LIGHT = 0xFFB8ECFF;
@@ -173,7 +174,7 @@ final class CrystalSpells extends MagicArt {
             case BEAM -> beamShot(m, t, dur, len);
             case SHATTER -> seed(m, t, dur, len);
             case CAGE -> seed(m, t, dur, len);
-            case STEP -> step(m, t, dur, len);
+            case STEP -> { step(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); }
             case CANNON -> cannon(m, t, dur, len);
             default -> { return false; }
         }

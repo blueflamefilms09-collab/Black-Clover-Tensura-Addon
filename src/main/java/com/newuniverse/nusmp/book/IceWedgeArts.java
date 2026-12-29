@@ -3,6 +3,8 @@ package com.newuniverse.nusmp.book;
 import com.newuniverse.nusmp.antimagic.Nullification;
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.blackclover.TimeStop;
+import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -31,6 +33,15 @@ final class IceWedgeArts {
     // ---------------------------------------------------------------- shared
     /** Creative and spectator players are never touched. */
     static boolean valid(LivingEntity t) { return !(t instanceof Player pl && (pl.isCreative() || pl.isSpectator())); }
+
+    /** The new look of a brand's or an aegis' hit on that body, at most four a second for each caster; the old look has none. */
+    static void hitShown(ManasSkillInstance i, LivingEntity owner, LivingEntity on, String page) {
+        if (!(owner.level() instanceof ServerLevel sl)) return;
+        var tag = i.getOrCreateTag();
+        if (Math.abs(sl.getGameTime() - tag.getLong("WedgeHitShown")) < 5) return;
+        tag.putLong("WedgeHitShown", sl.getGameTime());
+        VfxSpawn.extra(sl, SpellArts.of("book_ice_wedge", page, owner.getYRot()), SpellLooks.BURST, on, on.position(), 14, 0.5f);
+    }
 
     /** Slowness plus frozen ticks; bosses get a third of the frost and a milder slow. */
     static void chill(LivingEntity t, int slowTicks, int slowAmp, int frozenTicks) {

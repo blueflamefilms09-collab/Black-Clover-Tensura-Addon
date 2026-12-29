@@ -44,6 +44,7 @@ public class IceWedgeBook extends GrimoireBook {
             amount.set(amount.get() + BalanceLaw.damage(target, tag.getFloat("WedgeBrandBonus"), masteryFrac(i)));
             IceWedgeArts.chill(target, 60, 1, 60);
             com.newuniverse.nusmp.antimagic.Nullification.bleed(target, 0.01);
+            IceWedgeArts.hitShown(i, owner, target, "frost_brand");
         }
         return true;
     }
@@ -53,7 +54,10 @@ public class IceWedgeBook extends GrimoireBook {
     public boolean onTakenDamage(ManasSkillInstance i, LivingEntity owner, DamageSource source, Changeable<Float> amount) {
         super.onTakenDamage(i, owner, source, amount);
         if (owner.level().getGameTime() < i.getOrCreateTag().getLong("WedgeAegisUntil") && source.getEntity() instanceof LivingEntity att
-                && att != owner && IceWedgeArts.valid(att)) IceWedgeArts.chill(att, 60, 2, 60);
+                && att != owner && IceWedgeArts.valid(att)) {
+            IceWedgeArts.chill(att, 60, 2, 60);
+            IceWedgeArts.hitShown(i, owner, att, "wedge_aegis");
+        }
         return true;
     }
 }

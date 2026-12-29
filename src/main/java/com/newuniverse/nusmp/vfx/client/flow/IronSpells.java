@@ -205,12 +205,12 @@ final class IronSpells extends MagicArt {
             case RAIN -> armoury(m, t, dur, r);
             case SHACKLES -> shackles(m, t, dur, r);
             case WALL -> wall(m, t, dur, r);
-            case BELL -> bell(m, t, dur, r);
+            case BELL -> { bell(m, t, dur, r); OwnEye.calm(m, t, dur); }
             case RUST -> rust(m, t, dur, r);
             case WAR -> war(m, t, dur, r);
             case ANVIL -> shadow(m, t, dur, r);
             case PULL -> pull(m, t, dur, r);
-            case CURTAIN -> curtain(m, t, dur, r);
+            case CURTAIN -> { curtain(m, t, dur, r); OwnEye.calm(m, t, dur); }
             case ULTIMATE -> ultimate(m, t, dur, r);
             default -> { return false; }
         }

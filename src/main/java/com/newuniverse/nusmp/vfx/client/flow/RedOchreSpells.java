@@ -18,6 +18,7 @@ final class RedOchreSpells extends MagicArt {
     private static final float[] G = new float[10], SX = new float[24], SY = new float[24], SZ = new float[24], DX = new float[24], DY = new float[24], DZ = new float[24];
 
     @Override String[] pages() { return PAGES; }
+    @Override boolean turns(int spell) { return spell == 4; }
     @Override float blow(int spell, float dur) { return spell == 15 && dur > 180 + 20 ? 180 : -1; }
     static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 
@@ -402,6 +403,7 @@ final class RedOchreSpells extends MagicArt {
 
     /** The clay armour both war pages forge: two painted shoulder plates that come up and ride round you. */
     private static void shoulders(MagicMesh m, float t, float left) {
+        if (Math.abs(m.eye(0)) < 0.7f && Math.abs(m.eye(2)) < 0.6f) return;                                    // they would sweep through the wearer's own view
         float come = ease((t - 3) / 10);
         for (int s = -1; s <= 1; s += 2) {
             float a = t * 0.045f + s * PI / 2;

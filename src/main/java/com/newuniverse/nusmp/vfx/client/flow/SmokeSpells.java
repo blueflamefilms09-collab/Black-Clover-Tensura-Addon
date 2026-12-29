@@ -12,12 +12,14 @@ final class SmokeSpells extends MagicArt {
     private static final float W0 = 456, W1 = 456;
     @Override String[] pages() { return PAGES; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
+        int from = m.quads();
         G = -1.5f; if (len < 0.6f) { wisp(m, HX, HY, HZ, 0.28f, t, dur, 8, 3); return true; }
-        switch (spell) { case BOLT -> bullet(m, t, dur, len); case STEP -> streak(m, t, dur, len); case WAVE -> wave(m, t, dur, len); case BOMB -> bombFly(m, t, dur, len); case FUMES -> fumes(m, t, dur, len); default -> { return false; } } return true;
+        switch (spell) { case BOLT -> bullet(m, t, dur, len); case STEP -> { streak(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); } case WAVE -> wave(m, t, dur, len); case BOMB -> bombFly(m, t, dur, len); case FUMES -> fumes(m, t, dur, len); default -> { return false; } } if (spell == WAVE) part(m, from); return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
+        int from = m.quads();
         G = 0.02f; if (dur <= 22.5f && r < 1.3f) { ankles(m, t, dur); return true; }
-        switch (spell) { case BOLT, SCREEN -> screen(m, t, dur, r); case CUT -> { if (dur > 22) wisp(m, 0, G + 0.7f, 0, 0.9f, t, dur, 14, 5); else serpent(m, t, dur); } case CLONES -> { if (dur > 40) clones(m, t, dur); else if (dur > 36) wisp(m, 0, G + 1.0f, 0, 1.0f, t, dur, 14, 6); } case STEP -> arrive(m, t, dur); case COIL -> { if (dur > 62) wisp(m, 0, G + 0.9f, 0, 1.1f, t - dur + 24, 24, 16, 7); else coil(m, t, dur); } case WAVE -> residue(m, t, dur); case HERMIT -> cocoon(m, t, dur); case DOUBLE -> decoy(m, t, dur); case PRISON -> prison(m, t, dur); case WALL -> billow(m, t, dur, r); case GARDEN -> garden(m, t, dur, r); case ULTIMATE -> veil(m, t, dur); default -> { return false; } } return true;
+        switch (spell) { case BOLT, SCREEN -> screen(m, t, dur, r); case CUT -> { if (dur > 22) wisp(m, 0, G + 0.7f, 0, 0.9f, t, dur, 14, 5); else serpent(m, t, dur); } case CLONES -> { if (dur > 40) clones(m, t, dur); else if (dur > 36) wisp(m, 0, G + 1.0f, 0, 1.0f, t, dur, 14, 6); } case STEP -> arrive(m, t, dur); case COIL -> { if (dur > 62) wisp(m, 0, G + 0.9f, 0, 1.1f, t - dur + 24, 24, 16, 7); else coil(m, t, dur); } case WAVE -> residue(m, t, dur); case HERMIT -> cocoon(m, t, dur); case DOUBLE -> decoy(m, t, dur); case PRISON -> prison(m, t, dur); case WALL -> billow(m, t, dur, r); case GARDEN -> garden(m, t, dur, r); case ULTIMATE -> veil(m, t, dur); default -> { return false; } } if (spell == WAVE || spell == WALL || spell == ULTIMATE) part(m, from); return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         G = -0.97f; switch (spell) { case BOLT -> boom(m, t, dur, 1); case BOMB -> bombBurst(m, t, dur); case GUARD -> guard(m, t, dur); default -> { return false; } } return true;
@@ -69,7 +71,13 @@ final class SmokeSpells extends MagicArt {
         for (int i = from; i < m.quads(); i++) { int p = i * 12; float ax = m.pos[p + 3] - m.pos[p], ay = m.pos[p + 4] - m.pos[p + 1], az = m.pos[p + 5] - m.pos[p + 2], bx = m.pos[p + 9] - m.pos[p], by = m.pos[p + 10] - m.pos[p + 1], bz = m.pos[p + 11] - m.pos[p + 2], nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, l = 1 / Math.max(1e-9f, (float) Math.sqrt(nx * nx + ny * ny + nz * nz)); if (nx * (m.eye(0) - m.pos[p]) + ny * (m.eye(1) - m.pos[p + 1]) + nz * (m.eye(2) - m.pos[p + 2]) < 0) l = -l;
             float k = 0.60f + 0.50f * clamp(0.42f - 0.30f * nx * l + 0.66f * ny * l + 0.28f * nz * l); for (int c = i * 4; c < i * 4 + 4; c++) m.col[c] = shade(m.col[c], k); }
     }
-    private static final PaintFigure HEAD = new PaintFigure("smoke_head", KIT), SEG = new PaintFigure("smoke_seg", KIT), MAN = new PaintFigure("smoke_man", KIT), BOMBF = new PaintFigure("smoke_bomb", KIT), SKULL = new PaintFigure("smoke_skull", KIT), CROWN = new PaintFigure("smoke_crown", KIT), LOTUS = new PaintFigure("smoke_lotus", KIT);
+    /** In the caster's own view a wall or cloud parts ahead of them: faces in the middle of the view are folded away. */
+    private static void part(MagicMesh m, int from) {
+        if (!own(m, 0, 0)) return;
+        for (int q = from; q < m.quads(); q++) { int i = q * 12; float x = (m.pos[i] + m.pos[i + 3] + m.pos[i + 6] + m.pos[i + 9]) / 4, z = (m.pos[i + 2] + m.pos[i + 5] + m.pos[i + 8] + m.pos[i + 11]) / 4;
+            if (x > 0 && Math.abs(z) < x * 0.28f) for (int k = 3; k < 12; k++) m.pos[i + k] = m.pos[i + k % 3]; }
+    }
+    private static final PaintFigure HEAD = new PaintFigure("smoke_head", KIT), SEG = new PaintFigure("smoke_seg", KIT), MAN = new PaintFigure("smoke_man", KIT), BOMBF = new PaintFigure("smoke_bomb", KIT), CROWN = new PaintFigure("smoke_crown", KIT), LOTUS = new PaintFigure("smoke_lotus", KIT);
     private static final int DIM = 0xFFC4BCD0, SOOT = 0xFF8A7C92, SICK = 0xFFC2CC8E, PLUM = 0xFFC79AD8;
     private static float clear(MagicMesh m, float x, float y, float z, float r) { float a = m.eye(0) - x, b = m.eye(1) - y, c = m.eye(2) - z; return smooth(((float) Math.sqrt(a * a + b * b + c * c) - r) / (r * 0.35f)); }
     private static void fig(MagicMesh m, PaintFigure f, float x, float y, float z, float size, float yaw, float tip, float left) { if (left > 0.05f && size > 0.001f) { int was = m.quads(); f.draw(m, x, y, z, size, yaw, tip, -99, 99, 0.1f, alpha(WHITE, left)); lit(m, was); } PaintFigure.rest(); }
@@ -196,12 +204,20 @@ final class SmokeSpells extends MagicArt {
         heap(m, 0, 0.6f + 1.1f * ease(t / 14), 0, 0.85f * ease(t / 6), t, 9, left, DIM);
         clods(m, 0, 0, t, 18, 10, 0.3f, 1.8f, 1.2f, 0.09f, 7);
     }
-    /** A sooty, jagged gout in a cone, with two leering skulls in it. */
+    /** A sooty, jagged gout in a cone, with two faces of smoke in it: nothing but eyes that glow. */
     private static void fumes(MagicMesh m, float t, float dur, float len) {
         float left = 1 - smooth((t - dur + 9) / 9), reach = 1.0f + Math.max(2.5f, len) * ease(t / 10);
         for (int i = 0, k = m.some(34, 22); i < k; i++) { float q = frac(t * 0.028f + i / (float) k), x = 0.9f + q * (reach - 0.9f), cone = 0.08f + x * 0.22f, a = i * 2.4f + x * 0.8f; puff(m, x, -0.95f + sin(a) * cone * 0.40f - 0.20f * q, cos(a) * cone, 0.18f + x * 0.09f, i, left * (1.15f - q * 0.5f), i % 3 == 0 ? SOOT : i % 3 == 1 ? SICK : DIM); }
         for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + t * 0.06f; n = 0; for (int k = 0; k <= 6; k++) { float x = 0.9f + (reach - 0.9f) * k / 6f, cone = x * 0.26f, j = (k % 2 == 0 ? 1 : -1) * 0.12f * k / 3f; to(x, -0.95f + sin(a) * cone * 0.45f + j, cos(a) * cone - j, 0.07f * sin(PI * (0.08f + 0.84f * k / 6f))); } band(m, 0, 1, 0, alpha(SOOT, left)); }
-        for (int s = -1; s < 2; s += 2) { float x = 2.6f + Math.max(0, reach - 2.6f) * 0.75f * ease((t - 3) / 14), y = 0.05f + 0.1f * sin(t * 0.3f + s), z = s * (0.55f + x * 0.2f); if (t < 3) continue; PaintFigure.bend(1, 0.3f + 0.3f * sin(t * 0.8f + s), 0, 0); fig(m, SKULL, x, y, z, 0.065f * left, -PI / 2 + s * 0.5f, 0, clear(m, x, y, z, 1.0f)); puff(m, x + 0.45f, y - 0.15f, z, 0.3f, s + 3, left, SICK); }
+        for (int s = -1; s < 2; s += 2) { float x = 2.6f + Math.max(0, reach - 2.6f) * 0.75f * ease((t - 3) / 14), y = 0.05f + 0.1f * sin(t * 0.3f + s), z = s * (0.55f + x * 0.2f); if (t < 3) continue; mask(m, x, y + 0.25f, z * 1.25f, 1.15f, t, s + 3, left); }
+    }
+    /** A head of smoke that looks at whoever looks at it: a lump of puffs, brows of soot, two slanted eyes. */
+    private static void mask(MagicMesh m, float x, float y, float z, float r, float t, int salt, float left) {
+        for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + 0.2f * sin(t * 0.2f + salt), d = i == 0 ? 0 : 0.42f * r; puff(m, x, y + sin(a) * d * 1.2f, z + cos(a) * d, r * (i == 0 ? 0.85f : 0.55f), i + salt, left, i % 2 == 0 ? SICK : DIM); }
+        m.facing(x, y, z, SEE); float on = left * clear(m, x, y, z, 1.0f); if (on < 0.05f) return;
+        for (int s = -1; s < 2; s += 2) { float u = s * 0.34f * r, v = 0.10f * r, ex = x + SEE[0] * r * 0.8f + SEE[3] * u + SEE[6] * v, ey = y + SEE[1] * r * 0.8f + SEE[7] * v, ez = z + SEE[2] * r * 0.8f + SEE[5] * u + SEE[8] * v, w = 0.24f * r;
+            m.streak(MagicMesh.SOFT, false, ex - SEE[3] * s * w, ey - 0.06f * r, ez - SEE[5] * s * w, SEE[3] * s * w * 2, 0.16f * r, SEE[5] * s * w * 2, 0.26f * r, alpha(0xFF14101A, on), alpha(0xFF14101A, on));
+            m.streak(MagicMesh.SOFT, true, ex - SEE[3] * s * w + SEE[0] * 0.03f, ey - 0.05f * r, ez - SEE[5] * s * w + SEE[2] * 0.03f, SEE[3] * s * w * 2, 0.13f * r, SEE[5] * s * w * 2, 0.17f * r, alpha(0xFFFFE27A, on), alpha(0xFFFF9A2A, on)); }
     }
     /** Hermit's smoke: a thick cocoon round the caster. In their own view only the low ring is drawn. */
     private static void cocoon(MagicMesh m, float t, float dur) {

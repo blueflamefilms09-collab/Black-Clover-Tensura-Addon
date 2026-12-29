@@ -269,10 +269,10 @@ final class AirSpells extends MagicArt {
             case 4 -> cushion(m, t, dur);
             case 6 -> swell(m, t, dur);
             case 7 -> seal(m, t, dur, r);
-            case 10 -> featherfall(m, t, dur, r);
+            case 10 -> { featherfall(m, t, dur, r); OwnEye.calm(m, t, dur); }
             case 11 -> updraft(m, t, dur, r);
             case 13 -> wall(m, t, dur, r);
-            case 14 -> rampart(m, t, dur, r);
+            case 14 -> { rampart(m, t, dur, r); OwnEye.calm(m, t, dur); }
             default -> { return false; }
         }
         return true;
