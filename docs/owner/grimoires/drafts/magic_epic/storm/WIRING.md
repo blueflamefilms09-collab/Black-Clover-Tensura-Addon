@@ -53,4 +53,4 @@ Figures: storm_man (film only), storm_turf (the clods of Downburst), both on mag
 - thundercloud: leans and strikes toward the nearest foe in `m.place[]`; without places it uses examples. With `m.places == 0` it strikes straight ahead of itself.
 - HqStorm keeps its own drawing state in static fields: render thread only.
 
-- gust_jab (new drawing): no cloud heads. It reads the foes from `m.place` (feet, caster's frame, up to 3) and shoves a white outline of a plain player body out of each; for other creatures the outline is still that of a man, 1.9 high.
+- gust_jab (new drawing): no cloud heads. It reads the foes from `m.place` (feet, caster's frame, up to 3) and leaves a soft body of spray where each stood for about three ticks, then blows it apart sideways; for other creatures it is still the size of a man, 1.9 high.

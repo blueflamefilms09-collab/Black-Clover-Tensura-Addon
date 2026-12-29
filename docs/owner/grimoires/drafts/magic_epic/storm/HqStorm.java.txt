@@ -623,13 +623,13 @@ final class HqStorm extends MagicArt {
     }
 
     // ------------------------------------------------------------------ Gust Jab
-    private static final float[] BODY = {0, .28f, .72f, .28f, .74f, .52f, 1.42f, .52f, 1.42f, .26f, 1.88f, .26f, 1.88f, -.26f, 1.42f, -.26f, 1.42f, -.52f, .74f, -.52f, .72f, -.28f, 0, -.28f}, STRUCK = {4.6f, 0.5f, 4, -1.3f};
+    private static final float[] STRUCK = {4.6f, 0.5f, 4, -1.3f};
     /** A place on the fist of air: g round it, j from the middle of its face (0) over the knuckles (3) to the wrist (8). Left in hx (0 = its face), hy, hz. */
     private static void fist(float g, int j) {
         float c = cos(g), s = sin(g), z = 0.60f * Math.signum(c) * (float) Math.sqrt(Math.abs(c)), y = 0.47f * Math.signum(s) * (float) Math.sqrt(Math.abs(s)), q = j == 0 ? 0.04f : j == 1 ? 0.50f : j == 2 ? 0.86f : j == 3 ? 1 : j == 4 ? 1.02f : j == 5 ? 0.94f : j == 6 ? 0.66f : j == 7 ? 0.56f : 0.62f; hz = z * q; hy = y * q;
         float bump = Math.abs(sin((hz / 0.60f + 1) * 2 * PI)); hx = (j == 0 ? 0.04f : j == 1 ? 0.04f : j == 2 ? 0 : j == 3 ? -0.10f : j == 4 ? -0.36f : j == 5 ? -0.66f : j == 6 ? -0.95f : j == 7 ? -1.45f : -2.3f) + (j < 4 ? 0.15f * bump * (0.55f + 0.45f * s) : 0); if (j == 3 || j == 4) hy += 0.07f * bump * Math.max(0, s);
     }
-    /** A jab that hits with the air alone: the air is dented in the shape of a fist, only spray and bent streaks show it. The outline of whoever it hits is shoved out of its place, and the water is torn off them sideways. */
+    /** A jab that hits with the air alone: the air is dented in the shape of a fist, only spray and bent streaks show it. Whoever it hits is shoved out of their own body of spray. */
     private static void jab(MagicMesh m, float t, float dur, float len) {
         float u = t - 1.2f; if (u < 0) { for (int i = 0; i < 24; i++) { float a = i * 2.39996f, q = 0.9f * (1 - t / 1.2f) * rnd(i, 440); m.streak(SOFT, false, 0.8f, q * cos(a), q * sin(a), -0.2f, 0.4f * q * cos(a), 0.4f * q * sin(a), 0.016f, alpha(FOG, first ? 0.3f : 0.8f), alpha(FOG, 0)); } return; }
         float run = ease(u / 3.2f), front = mix(1.2f, len, run), hit = u - 1.7f, gone = smooth((u - 3.4f) / 3.6f), on = 1 - gone, big = (0.62f + 0.50f * smooth(u / 2.6f)) * (1 + 0.40f * gone), roll = 0.55f - 0.55f * smooth(u / 2.4f), cr = cos(roll), sr = sin(roll), mid = -0.05f; int n = 28;
@@ -661,12 +661,17 @@ final class HqStorm extends MagicArt {
         }
         for (int i = 0, c = m.some(120, 40); i < c; i++) { float a = (rnd(i, 450) - 0.5f) * 1.2f, f = 0.8f + (len - 0.6f) * rnd(i, 451), lies = smooth((front - f) * 2) * (1 - smooth((t - dur * 0.62f) / (dur * 0.34f))), l = 0.6f * lies; if (lies > 0.03f) m.streak(SOFT, false, f * cos(a), DOWN + 0.03f, f * sin(a), l * cos(a), 0.02f, l * sin(a), 0.05f, alpha(i % 3 == 0 ? 0xFFC6DA8E : i % 3 == 1 ? 0xFF1F3413 : 0xFF8FB35A, 0.9f * lies), alpha(0xFF8FB35A, 0)); }
     }
-    /** Whoever stands at x, z: their outline jumps back out of them, twice, and the water flies off to both sides. */
+    /** Whoever stands at x, z: a body of spray stays where they stood and is blown apart, and the water flies off to both sides. */
     private static void shoved(MagicMesh m, float u, float x, float z, int k) {
-        float v = u / 8.5f; if (v >= 1) return; int n = BODY.length / 2;
-        for (int e = 0; e < 3; e++) { float go = (0.22f + 0.36f * e) * ease(u / 2.5f) * (1 - 0.8f * smooth((u - 4) / 4)), on = (1 - smooth((v - 0.35f - 0.1f * (2 - e)) / 0.4f)) * (1 - 0.28f * e); for (int i = 0; i <= n; i++) { int b = i % n * 2; m.point(x + 0.27f + go, DOWN + BODY[b] + 0.02f, z + BODY[b + 1] * (1 + 0.10f * e), 0.042f - 0.008f * e, alpha(e == 0 ? WHITE : e == 1 ? FOG : STEEL, on)); } m.ribbon(SOFT, false, 0.02f, 0.5f); }
+        float v = u / 8.5f; if (v >= 1) return;
+        for (int i = 0; i < 16; i++) {                                            // the thick of it
+            float torn = Math.max(0, u - 3.0f), side = i % 2 * 2 - 1, y0 = i < 2 ? 1.62f : i < 10 ? 0.80f + 0.18f * ((i - 2) / 2) : 0.12f + 0.27f * ((i - 10) / 2), w = i < 2 ? 0.08f : i < 6 ? 0.15f : i < 10 ? 0.27f : 0.12f, e = smooth(u * 1.5f) * (1 - smooth(torn / 3.2f)), s = 0.24f + 0.05f * torn; m.sprite(SOFT, false, x + 0.06f * u, DOWN + y0, z + side * (w + 0.13f * torn), s, i, alpha(i % 3 == 0 ? WHITE : FOG, 0.62f * e));
+        }
+        for (int i = 0, c = m.some(170, 60); i < c; i++) {                        // a body of spray stands where he stood, two or three ticks long, and is then blown apart to both sides
+            float r0 = rnd(i, 470), r1 = rnd(i, 471) * 2 - 1, r2 = rnd(i, 472) * 2 - 1, wide = r0 < 0.38f ? 0.24f : r0 < 0.76f ? 0.48f : 0.23f, y0 = 0.05f + 1.83f * r0, torn = Math.max(0, u - 3.0f - 0.9f * rnd(i, 473)), side = r1 < 0 ? -1 : 1, go = torn * (0.03f + 0.42f * r1 * r1) * (1 + 0.10f * torn), y = DOWN + y0 + 0.05f * torn * (r0 - 0.4f) - 0.014f * torn * torn, z1 = z + wide * r1 * (1 + 0.12f * rnd(i, 475)) + side * go, x1 = x + 0.17f * r2 + 0.05f * u, l = 0.05f + 0.13f * rnd(i, 476) + 0.16f * Math.min(2.5f, torn), soft = 1 - 0.45f * Math.abs(r1), e = smooth(u * 2) * (1 - smooth((torn - 0.8f) / 3.6f)) * soft; if (y > DOWN) m.streak(SOFT, false, x1, y, z1 + side * l * 0.5f, 0, 0.06f * l - 0.02f * torn, -side * l, 0.07f + 0.10f * rnd(i, 477) * soft, alpha(i % 5 == 0 ? STEEL : i % 5 < 3 ? FOG : WHITE, 0.85f * e), alpha(FOG, 0.25f * e));
+        }
         for (int s0 = -1; s0 <= 1; s0 += 2) {
-            for (int i = 0; i < 3; i++) { float o = 0.80f + (0.22f + 0.10f * i) * u, y = DOWN + 0.55f + 0.45f * i - 0.012f * u * u, w = (0.62f + 0.12f * u) * (0.55f + 0.75f * rnd(i + 3 * s0 + 7 * k, 461)); if (rnd(i + 5 * s0 + 11 * k, 462) < 0.25f) continue; o -= 0.25f * (1 - w); cell(m, 1, 3, 1, 1, x - 0.25f + 0.05f * u, y, z + s0 * o, 0.08f, 0.26f + 0.05f * u, 0, 0.10f * w, (0.25f * (i - 1) + 0.5f * (rnd(i + 3 * s0 + 7 * k, 463) - 0.3f)) * w, s0 * w, (i & 1) == 0, there(RAIN, 0.95f * (1 - smooth(v * 1.5f))), there(FOG, 0.9f * (1 - smooth(v * 1.5f)))); }
+            for (int i = 0; i < 3; i++) { float o = 0.80f + (0.22f + 0.10f * i) * u, y = DOWN + 0.55f + 0.45f * i - 0.012f * u * u, w = (0.62f + 0.12f * u) * (0.55f + 0.75f * rnd(i + 3 * s0 + 7 * k, 461)); if (rnd(i + 5 * s0 + 11 * k, 462) < 0.25f) continue; o -= 0.25f * (1 - w); cell(m, 1, 3, 1, 1, x - 0.25f + 0.05f * u, y, z + s0 * o, 0.08f, 0.26f + 0.05f * u, 0, 0.10f * w, (0.25f * (i - 1) + 0.5f * (rnd(i + 3 * s0 + 7 * k, 463) - 0.3f)) * w, s0 * w, (i & 1) == 0, there(RAIN, 0.60f * (1 - smooth(v * 1.8f))), there(FOG, 0.55f * (1 - smooth(v * 1.8f)))); }
             for (int i = 0; i < 60; i++) { float a = rnd(i + 40 * k, 452), f = (0.20f + 0.36f * rnd(i, 453)) * u, y = DOWN + 0.35f + 1.35f * a + 0.10f * u * (a - 0.3f) - 0.016f * u * u; if (y > DOWN) m.streak(SOFT, false, x - 0.2f + 0.25f * f, y, z + s0 * (0.62f + f), -0.10f, 0.03f * u, -s0 * 0.7f * (0.35f + 0.35f * rnd(i, 454)), 0.022f + 0.050f * rnd(i, 458) * rnd(i, 459), alpha(i % 4 == 0 ? STEEL : WHITE, 1 - v), alpha(FOG, 0)); }
         }
     }

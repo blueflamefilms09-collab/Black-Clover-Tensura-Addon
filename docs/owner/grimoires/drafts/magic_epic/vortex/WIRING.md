@@ -1,4 +1,4 @@
-# Wiring (class HqVortex, three pages so far)
+# Wiring (class HqVortex, ten pages so far)
 | page | method | origin | ticks | r / len | hit | camera shake | world |
 |---|---|---|---|---|---|---|---|
 | attribute_domain (Great Vortex) | zone | the ground 3 blocks before the caster, y 0, x along his level look | 160 (up to 240 with EP: pass the real life) | r 3.5 * size | server every half second | from 11 for 8 | at most a quarter, 8 ticks |
@@ -12,3 +12,23 @@
 - Figure `vortex_debris` (6 blocks: grass, dirt, cobble, log, leaves, plank; pixel textures), its picture strip lies on magic_kit_draft.png from row 560 on. `storm_man` is for the film only.
 - Drawing order: SOFT (dark skin, ground), WIND (far peels, core, near peels), STREAK (loose threads). `layers()` fixes it.
 - Damage, timing and texts are unchanged.
+
+## The next seven pages, and the changed Lance and Abyss
+| page | method | origin | ticks | r / len | hit | camera shake | world |
+|---|---|---|---|---|---|---|---|
+| attribute_bolt (Vortex Shot) | cast | hand line, x forward | 24 | len = true distance to the hit (13 in the film) | at 2 + len / 1.9, at most 0.6 of the time | from 8.8 for 7 | a quarter, 8 ticks |
+| attribute_field (Whirlpool) | zone | aimed ground spot, y 0 | 120 | r 5 * size | server every 20 ticks | from 3 for 7, small | weak, 8 ticks |
+| attribute_guard (Vortex Mantle) | zone, follows the caster | under his feet, y 0 | 180 | 1 (always the same size) | none | none | none |
+| vortex_step | cast, from where the dash BEGAN | hand line at the start | 16 (server sends 12) | len = way really gone | server at once | from 3 for 5, small | weak |
+| maelstrom_core | zone | aimed ground spot, y 0 (the server's core hangs 1.2 higher; the drawing's heart is at 2.4) | 160 (up to 240 with EP: pass the real life) | r 8 * size, threads only; the funnels keep their size | bursts 7 ticks before the end | from 153 for 8 | a quarter, 8 ticks |
+| spiral_gale | cast | hand line | 18 (server sends 14) | len 9 * size | server at once, the horn is open at 6.4 | from 3.2 for 8 | a quarter, 8 ticks |
+| eddy_bolt | cast | hand line | 24 | len = true distance (11 in the film) | at 2 + len / 1.6, at most 0.42 of the time; pulls from 3.4 ticks later | from 8.9 for 5 | weak |
+
+- attribute_bolt, eddy_bolt: cast and burst are ONE drawing. Hide VORTEX_FX3 for these pages. The true distance is only known at the hit: send the drawing with the distance of the aim, or restart it at the hit.
+- attribute_field: a hole like the Abyss (`sink`, with `brim`): level ground only. Seen from inside, the near half of the slope is hidden by design.
+- attribute_guard: VORTEX_FX3 hidden for the cast must stay visible where a shot is swept away (VortexBook.mantle). The drawing does not know when that happens. In first person the coat itself is not drawn, only the sashes; it reads the look direction off a picture nobody sees (`gaze`).
+- vortex_step: origin and direction frozen at the start; the first-person part is drawn only while the eye is near the running point.
+- maelstrom_core: hide the prop VORTEX_1 (variant 0).
+- eddy_bolt: the cord starts at `hand`, which `pose` fills: call `pose(9, t)` for THIS caster before the drawing, else it starts at a fixed place.
+- attribute_cut: the drill now lies slanted; only its point is on the line of sight, its rear end stands 1.6 blocks to the left. The server's line is unchanged.
+- All drawing state is static: render thread only. `layers()` resets it for every effect.
