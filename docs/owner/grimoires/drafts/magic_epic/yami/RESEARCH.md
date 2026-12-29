@@ -18,10 +18,15 @@ Search order: English wiki, then the Japanese one. **Both wikis (and the Tales o
 | deep_black_blade | **not confirmed**, treated as original | nothing found | dug out of the ground, two hands, upwards: own |
 | dark_cloaked_afterimage | original | - | three black doubles that finish the cut late: own |
 | dark_cloaked_crossing_slash | original | - | two cuts and a turn on the heel: own |
+| crescent_barrage | **not confirmed**, treated as original | nothing found | circle over the head, five blades that wait and leave one by one: own |
+| avidya_blunt_strike | canon (chapter 168, against an elf) | he coats the sword, gets behind the target and hits the neck with the back of the blade: out cold, not hurt [6] | back of the blade, neck height, nothing cut: taken over; he does NOT get behind the target, because the page is a cone in front of him. The two-handed swing that stops dead, the squashed ink, the scrawl round the head: own |
+| black_cocoon | canon (chapter 51) | a round shell of dark that he wraps himself in against Light Magic [6]; its look in detail not found | shell against light taken over; torn bands with gaps instead of a closed ball: own, by order |
+| dusk | canon name | only the name stands in the wiki's list of dark spells (search summary); look, user and chapter **not found** | everything seen is own |
+| black_blade_shadow_strike | canon name | stands in the same list; no description found | shadow, attack from behind and longer blade come from the text of the page; dive, streak, backhand: own |
 | dimension_slash_equinox | canon name | first shown about ep. 151 (**sources disagree**); only a weak fan source says "wider area" | half the picture is night, half is day: own, from the word equinox; the wall to the horizon: own |
 
 ## Not confirmed
-Avidya Slash and Equinox: exact look and movement. Colour of the edges in the manga (black and white there). The first chapter or episode of each page.
+Dusk and Black Blade Shadow Strike: everything but the name. Crescent Barrage: whether it exists at all. Avidya Slash and Equinox: exact look and movement. Colour of the edges in the manga (black and white there). The first chapter or episode of each page.
 
 ## Sources
 1. comicbook.com, "black-clover-yami-black-moon-dark-cloaked-iai-slash-anime-watch"

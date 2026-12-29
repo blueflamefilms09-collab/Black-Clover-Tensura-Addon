@@ -9,9 +9,9 @@ final class HqYamiInk {
     private HqYamiInk() {}
     static final int BLACK = 0xFF020103, INK = 0xFF0B0710, GREY = 0xFF3A3340, VIOLET = 0xFF6A3AA8, PALE = 0xFFE9DCFF, GLOW = 0xFF7A2BE8, DEEP = 0xFF2E0F5C, EARTH = 0xFF4A3322, TURF = 0xFF3E5A26, STONE = 0xFF6E6A70;
     static final float TAU = 6.2832f;
-    static float YAW, ly, lz, ny, nz, px, py, pz, ps, FLOOR = -1.44f;
+    static float YAW, CX, ly, lz, ny, nz, px, py, pz, ps, FLOOR = -1.44f;
     /** The way of the blade through the picture: 0 = left to right, a quarter turn = upwards. */
-    static void way(float roll) { YAW = 0; ly = sin(roll); lz = cos(roll); ny = cos(roll); nz = -sin(roll); }
+    static void way(float roll) { YAW = 0; CX = 0; ly = sin(roll); lz = cos(roll); ny = cos(roll); nz = -sin(roll); }
     static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
     private static final float[] D = new float[24 * 4]; private static final int[] DC = new int[24]; private static int dots;
     /** One point of a stroke, and then the stroke (what fades gets thinner, never see-through): it always turns its flat side to the viewer, and its edge is hard, as if cut out of paper. */
@@ -103,8 +103,8 @@ final class HqYamiInk {
     /** The way of the blade through the air stays standing as one black crescent, violet behind it. From angle k0 to k1 of the swing (0 = straight ahead), R = reach. */
     static void sweep(MagicMesh m, float t, float k0, float k1, float R, float fatness, float y0) {
         float go = ease(t / 1.7f), gone = smooth((t - 1.2f) / 2.2f); if (t < 0 || gone >= 1) return; float b = k0 + (k1 - k0) * go, a = mix(k0, b, gone * 0.9f);
-        for (int o = 0; o < 3; o++) { for (int i = 0; i <= 18; i++) for (int j = 0; j <= 1; j++) { float f = i / 18f, k = mix(a, b, f), fat = sin(3.1416f * (float) Math.pow(f, 1.5f)) * (0.85f + 0.3f * rnd(i, 91)) * fatness, out = R + (o == 0 ? 0.14f : o == 1 ? 0.045f : 0) * fat, r = j == 0 ? out : out - (1.5f + 0.25f * rnd(i, 92)) * fat * (1 - 0.8f * gone), w = sin(k) * r; m.node(0.15f + cos(k) * r - 0.01f * o, y0 + ly * w, lz * w, 0.5f, 0.5f, edge(o)); } m.net(SOFT, false, 2); }
-        for (int i = 0, n = m.some(8, 4); i < n; i++) { float r = R * (0.62f + 0.42f * rnd(i, 93)), e = b - 0.3f * rnd(i, 94), s = mix(a, e, 0.25f * rnd(i, 95)); for (int q = 0; q <= 8; q++) { float k = mix(s, e, q / 8f), w = sin(k) * r; pt(0.15f + cos(k) * r, y0 + ly * w, lz * w, 0.045f * sin(3.1416f * q / 8f), alpha(i % 4 == 0 ? GLOW : BLACK, 1 - gone)); } hard(m); }
+        for (int o = 0; o < 3; o++) { for (int i = 0; i <= 18; i++) for (int j = 0; j <= 1; j++) { float f = i / 18f, k = mix(a, b, f), fat = sin(3.1416f * (float) Math.pow(f, 1.5f)) * (0.85f + 0.3f * rnd(i, 91)) * fatness, out = R + (o == 0 ? 0.14f : o == 1 ? 0.045f : 0) * fat, r = j == 0 ? out : out - (1.5f + 0.25f * rnd(i, 92)) * fat * (1 - 0.8f * gone), w = sin(k) * r; m.node(CX + 0.15f + cos(k) * r - 0.01f * o, y0 + ly * w, lz * w, 0.5f, 0.5f, edge(o)); } m.net(SOFT, false, 2); }
+        for (int i = 0, n = m.some(8, 4); i < n; i++) { float r = R * (0.62f + 0.42f * rnd(i, 93)), e = b - 0.3f * rnd(i, 94), s = mix(a, e, 0.25f * rnd(i, 95)); for (int q = 0; q <= 8; q++) { float k = mix(s, e, q / 8f), w = sin(k) * r; pt(CX + 0.15f + cos(k) * r, y0 + ly * w, lz * w, 0.045f * sin(3.1416f * q / 8f), alpha(i % 4 == 0 ? GLOW : BLACK, 1 - gone)); } hard(m); }
     }
     /** The ground gives way: one long crooked crack that runs past the middle, two or three short ones that leave it at uneven places, and broken pieces of turf along it. a = its direction, grow and old 0..1. */
     static void crack(MagicMesh m, float X, float Z, float r, float a, float grow, float old, int salt) {

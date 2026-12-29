@@ -124,3 +124,56 @@ Every three ticks one cut, from one end of its way to the other: high left > low
 
 ## Changed on the first six
 From his own eyes the hand with the sword goes down to the right right after the cut (avidya_slash 5, wild 19.5, afterimage 5.4, crossing 9.4, deep 14.4) and is back 13 ticks later. Third person is unchanged.
+
+
+## crescent_barrage - a circle over the head, then he points (36 ticks; blades leave at 9.6, 10.8, 11.9, 13.1, 14.2)
+| tick | right arm and blade | left arm | body | legs | sound mark |
+|---|---|---|---|---|---|
+| 0-2.6 | draws, up to the left over the head | hangs | 26 deg to the left | step | draw, 1 |
+| 2.6-7.4 | once round over the head, even speed, from the wrist | hangs | follows, 32 deg to the right | quiet | five dry brush strokes, 3.1 to 6.9 |
+| 7.4-8.6 | upright beside the head | | leans back 5 deg | | silence |
+| 8.6-9.8 | thrown forward: points at the foe | back | 8 deg forward | long step | one short breath, 9.6 |
+| 9.8-16 | keeps pointing | back | | | five times leaving, each lands 4.6 ticks later |
+| 23-31 | sheathes | sheath | | together | click, 31 |
+
+## avidya_blunt_strike - like a club, stops dead (34 ticks, 6.2)
+| tick | right arm and blade | left arm | body | legs | sound mark |
+|---|---|---|---|---|---|
+| 0-2.8 | draws, over the right shoulder; **the blade is turned half round its own length** | to the hilt | 34 deg to the right | step | draw, 1; grip turns, 2.5 |
+| 2.8-5.2 | far back behind the head | on the hilt | 54 deg, leans back 9 deg | weight on the back leg | leather creaks |
+| 5.2-6.2 | level from right to the middle, neck height | on the hilt | thrown forward 19 deg | full lunge | low rush |
+| 6.2-11 | **stands still where it hit**, springs back a hand's breadth | on the hilt | holds | holds | deep dull thump, 6.2, no ring of steel |
+| 13-16 | turns the blade back | hangs | upright | closer | the foe's humming, 10 to 27 |
+| 19-27 | sheathes | sheath | | together | click, 27 |
+
+## black_cocoon - sword upright before the face (100 ticks, film 114; closed at 13)
+| tick | right arm and blade | left arm | body | legs | sound mark |
+|---|---|---|---|---|---|
+| 0-3.2 | draws, sword upright before the face | palm flat on the steel | straight | narrow | draw, 1 |
+| 3.2-9 | turns it a little inwards | on the steel | bows 3 deg | knees give | bands laid round him, wet cloth, 3.4 to 13 |
+| 9-95 | stands, breathes (**in the game: free to move, the shell goes with him**) | on the steel | | | each hit: a drop in deep water |
+| 95-97.6 | opens to the right | flung to the left | upright | wide | wet paper falls, 97 to 104 |
+| 101-109 | sheathes | sheath | | together | click, 109 |
+
+## dusk - the sword sinks like the sun (100 ticks, film 114; down at 14)
+| tick | right arm and blade | left arm | body | legs | sound mark |
+|---|---|---|---|---|---|
+| 0-3.8 | draws, sword level before the eyes, point to the left | under the point | straight | narrow | draw, 1 |
+| 3.8-14 | sinks slowly to the hips | goes with it | bows 11 deg | knees give | the world gets quieter |
+| 14-17 | opens, sword hangs at the right | hangs | upright | | a low breath over the grass, 14 |
+| 17-97 | waits (**in the game: free to move, faster**) | | | | cloth tied tight, 22 to 26 |
+| 101-109 | sheathes | sheath | | together | click, 109 |
+
+## black_blade_shadow_strike - under, up behind, one backhand (36 ticks, 9.6)
+| tick | right arm and blade | left arm | body | legs | sound mark |
+|---|---|---|---|---|---|
+| 0-2.6 | draws, across to the left hip, point back | before him | bent 32 deg | lowest | draw, 1 |
+| 2.8-3.9 | sinks into the ground | | | | water closes, 3 |
+| 3.8-6.8 | **runs under the grass as a black streak** | | | | tearing turf |
+| 6.8-8.1 | comes up behind the foe, back to back | | still bent | wide | water opens, 7 |
+| 8-10 | from the left over the front all the way round behind him, blade 3 blocks long | thrown out | 83 deg to the right, does not turn his head | wide | long hiss, cut 9.6 |
+| 14.5-17.5 | brings it back, the long dark tears off | hangs | upright | closer | |
+| 20-28 | sheathes | sheath | | together | click, 28 |
+
+## Changed on three earlier pages
+Afterimage in first person: the run takes 3.2 ticks instead of 0.9 so that one sees the foes go by (third person unchanged). Black Blade: flames of the palm lie along the steel. Black Moon: ten torn pieces instead of the ring.
