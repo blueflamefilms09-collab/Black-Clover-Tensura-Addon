@@ -5,9 +5,9 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowSoft.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Rock Magic: raw grey boulders, flint, gravel, jagged crags and a torn-out peak; broken ground, dust and weight, with the amber light of the magic in the breaks. */
-final class RockSpells extends MagicArt {
+final class HqRock extends MagicArt {
     private static final String[] PAGES = {"attribute_bolt", "attribute_cut", "attribute_field", "attribute_domain", "attribute_guard", "boulder_titan", "boulder_barrage", "gravel_spray", "flint_shards",
-        "rockslide_skate", "rock_fortress", "rolling_boulder", "rock_hide", "avalanche_crush", "mountain_fall"};
+        "rockslide_skate", "rock_fortress", "rolling_boulder", "rock_hide", "avalanche_crush", "mountain_fall", "ultimate_rock"};
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure BOULDER = new PaintFigure("rock_boulder", KIT), HALF = new PaintFigure("rock_half", KIT), LUMP = new PaintFigure("rock_lump", KIT), BIT = new PaintFigure("rock_bit", KIT),
         BITA = new PaintFigure("rock_bita", KIT), BITD = new PaintFigure("rock_bitd", KIT), CRAG = new PaintFigure("rock_crag", KIT), FLAKE = new PaintFigure("rock_flake", KIT), SPIKE = new PaintFigure("rock_spike", KIT),
@@ -20,6 +20,8 @@ final class RockSpells extends MagicArt {
     private static final float G = -1.58f, PI = (float) Math.PI, TAU = 2 * PI;
 
     @Override String[] pages() { return PAGES; }
+    @Override float blow(int spell, float dur) { return spell == 15 && dur > 200 + 20 ? 200 : -1; }
+    static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 
     // ------------------------------------------------------------------ parts
     /** A figure, {@code wide} blocks for 16 of its pixels, tumbled by rx, ry, rz. */
@@ -368,6 +370,7 @@ final class RockSpells extends MagicArt {
             case 10 -> fortress(m, t, dur, r);
             case 13 -> avalanche(m, t, dur, r);
             case 14 -> peakFall(m, t, dur, r);
+            case 15 -> ultimate(m, t, dur, r);
             default -> { return false; }
         }
         return true;
@@ -576,11 +579,12 @@ final class RockSpells extends MagicArt {
     /** Mountain Fall: a whole crag drops out of the sky on the spot, buries its root, throws the ground up in a ring and breaks apart. */
     private static void peakFall(MagicMesh m, float t, float dur, float r) {
         float hit = 6, age = t - hit, out = 1 - smooth((t - dur + 10) / 10);
+        boolean me = Math.abs(m.eye(0)) < 1 && Math.abs(m.eye(2)) < 1;      // the caster stands where it falls: keep their sight
         float s = r / 8;
         if (age < 0) {
             float f = t / hit, y = mix(17, 4.2f, f * f) * s;
             shadow(m, 0, 0, 0, r * (0.25f + 0.55f * f), 0.75f * f);
-            rock(m, PEAK, 0, y, 0, 2.3f * s * (0.75f + 0.25f * ease(f * 2)), 0.06f, 0.6f, -0.08f, WHITE);
+            if (!me) rock(m, PEAK, 0, y, 0, 2.3f * s * (0.75f + 0.25f * ease(f * 2)), 0.06f, 0.6f, -0.08f, WHITE);
             for (int i = 0; i < 8; i++) { float a = i * TAU / 8; m.streak(SOFT, false, cos(a) * 3.2f * s, y + 1, sin(a) * 3.2f * s, cos(a) * 0.4f, 7 * s, sin(a) * 0.4f, 0.55f * s, alpha(DUST, 0.75f), alpha(SHADE, 0)); thread(m, cos(a + 0.4f) * 3.6f * s, y + 8 * s, sin(a + 0.4f) * 3.6f * s, cos(a + 0.4f) * 3.2f * s, y, sin(a + 0.4f) * 3.2f * s, 0.08f * s, 0.8f); }
             for (int i = 0; i < 10; i++) { float a = i * 2.4f; rock(m, i % 2 == 0 ? LUMP : BIT, cos(a) * 3.8f * s, y + 2 * s + 3 * s * rnd(i, 3), sin(a) * 3.8f * s, 1.1f * s, t + i, i, t, WHITE); }
             m.ring(0, r * 0.97f, alpha(AMBER, 0)); m.ring(0, r, alpha(AMBER, f)); m.ring(0, r * 1.02f, alpha(AMBER, 0)); m.turned(FLAME, true, 0, 0.06f, 0, 0, 1, 0, 24, 8, 1, t * 0.1f, 0, 0, EVEN);
@@ -590,7 +594,7 @@ final class RockSpells extends MagicArt {
         for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = i * TAU / n + 0.2f; crack(m, cos(a) * r * 0.62f, 0, sin(a) * r * 0.62f, r * 0.45f * ease(age / 4), a + i, 0.95f * out, 0.95f * (1 - smooth((age - 10) / 25))); }
         float sink = smooth((t - 30) / (dur - 30));
         float y = 4.2f * s - 1.0f * s * ease(age / 2) - 6.8f * s * sink;
-        rock(m, PEAK, (age < 6 ? 0.12f * sin(age * 5) : 0), y, 0, 2.3f * s * (1 - smooth((t - dur + 7) / 7)), 0.06f + 0.05f * sink, 0.6f, -0.08f - 0.12f * sink, WHITE);
+        if (!me) rock(m, PEAK, (age < 6 ? 0.12f * sin(age * 5) : 0), y, 0, 2.3f * s * (1 - smooth((t - dur + 7) / 7)), 0.06f + 0.05f * sink, 0.6f, -0.08f - 0.12f * sink, WHITE);
         float up = ease(age / 4) * out;
         heave(m, 0, 0, 0, r * 0.62f, 12, 1.7f * s, 1.0f, up, 4);
         heave(m, 0, 0, 0, r * 0.92f, 16, 1.45f * s, 0.75f, ease((age - 2) / 4) * out, 11);
@@ -603,7 +607,7 @@ final class RockSpells extends MagicArt {
             m.wave(0, 0.2f, 0, 0, 1, 0, r * 1.2f, h * 1.1f > 1 ? 1 : h * 1.1f, AMBER);
             if (age < 9) m.wave(0, 1.2f, 0, 0, 1, 0, r * 0.85f, age / 9, PALE);
             surge(m, 0, 0, 0, r * (0.3f + 0.75f * ease(h)), 1.5f * s * (1 + h), 0.9f * (1 - h), 6, t);
-            surge(m, 0, 1.0f, 0, r * (0.2f + 0.35f * ease(h)), 1.3f * s * (1 + h), 0.75f * (1 - h), 16, t);
+            if (!me) surge(m, 0, 1.0f, 0, r * (0.2f + 0.35f * ease(h)), 1.3f * s * (1 + h), 0.75f * (1 - h), 16, t);
         }
         spray(m, 0, 1.0f, 0, age, 36, r * 1.15f, 4.2f, 0.55f * s, 0, out, 8);
         if (age < 6) m.light(0, 1, 0, 5 * s * (1 - age / 6), AMBER, 1 - age / 6);
@@ -745,5 +749,23 @@ final class RockSpells extends MagicArt {
         crack(m, 0, g, 0, 1.3f * hold, 0.4f, 0.8f, 0.45f + 0.2f * sin(t * 0.15f));
         for (int i = 0; i < 4; i++) { float u = frac(t / 34 + i / 4f), a = i * PI / 2 + t * 0.05f; rock(m, bit(i), cos(a) * 0.85f, g + 0.1f + 1.1f * u, sin(a) * 0.85f, 0.15f * hold * sin(PI * u), t * 0.2f, i, t * 0.1f, WHITE); }
         if (off > 0) spray(m, 0, -0.1f, 0, off, 14, 2.0f, 1.2f, 0.26f, g, fade, 19);
+    }
+    // ------------------------------------------------------------------ Ultimate: Mountain Fall
+    /** The ground cracks, boulders tear free and spiral up (0..190) into a mountain hanging over the field; it falls and strikes at 200. */
+    private static void ultimate(MagicMesh m, float t, float dur, float r) {
+        float fall = 200 - 6, s = r / 8;
+        boolean me = Math.abs(m.eye(0)) < 1 && Math.abs(m.eye(2)) < 1;
+        if (t >= fall) { peakFall(m, t - fall, dur - fall, r * 1.35f); return; }
+        float g = smooth(t / 30), built = smooth((t - 50) / (fall - 60)), top = 17 * s;
+        shadow(m, 0, 0, 0, r * (0.25f + 0.35f * built), 0.6f * built);
+        for (int i = 0; i < 8; i++) { float a = i * TAU / 8 + 0.2f; crack(m, cos(a) * r * 0.55f, 0, sin(a) * r * 0.55f, r * 0.42f * ease((t - i * 4) / 30), a + i, 0.9f * g, 0.8f * smooth((t - 60) / 80)); }
+        for (int i = 0, n = m.some(26, 16); i < n; i++) {
+            float born = i * 5.5f, q = clamp((t - born) / 60); if (q <= 0 || q >= 1) continue;
+            float a = i * 2.39996f + q * 2.2f, d = r * (0.35f + 0.55f * rnd(i, 2)) * (1 - 0.85f * ease(q)), y = top * q * q + 0.2f;
+            if (!me || d > 5) rock(m, i % 3 == 0 ? BOULDER : i % 3 == 1 ? LUMP : CRAG, cos(a) * d, y, sin(a) * d, (1.1f + rnd(i, 3)) * s, t * 0.07f + i, i, t * 0.05f, WHITE);
+            if (q < 0.2f) dust(m, cos(a) * d, 0.3f, sin(a) * d, 1.4f * s, 0.8f * (1 - q * 5), i, t, 0);
+        }
+        if (built > 0.02f) rock(m, PEAK, 0, top + 0.3f * sin(t * 0.08f), 0, 2.3f * s * built, 0.06f, 0.6f + 0.2f * (1 - built), -0.08f, WHITE);
+        for (int i = 0; i < 10; i++) { float a = i * TAU / 10 + t * 0.03f, q = 3.4f * s; if (built > 0.1f) rock(m, bit(i), cos(a) * q, top + sin(t * 0.1f + i) * s, sin(a) * q, 1.0f * s * built, t * 0.1f + i, i, t * 0.08f, WHITE); }
     }
 }

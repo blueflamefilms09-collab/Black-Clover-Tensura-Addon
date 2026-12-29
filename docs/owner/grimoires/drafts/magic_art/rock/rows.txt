@@ -13,3 +13,4 @@ rolling_boulder EARTHFAM_CAST=cast:24
 rock_hide EARTHFAM_ZONE=burst:200
 avalanche_crush EARTHFAM_ZONE=hide MAGIC_CIRCLE=front*1.6:64
 mountain_fall EARTHFAM_BURST=zone*3:50
+ultimate_rock EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:262

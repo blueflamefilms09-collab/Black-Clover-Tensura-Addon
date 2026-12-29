@@ -23,3 +23,6 @@ Black Clover Wiki, "Rock Fortress" (wall of rock with spikes), seen as a search 
 - Rockslide Skate is mostly low rubble; it only reads well from the side. Its line is sent one block over the feet, so in the preview (eye height) it floats a little.
 - Barrage hit: the blocks leap up as one bunch when seen from far behind.
 - Rock Bolt and Rolling Boulder: once the boulder is far down the middle line the caster's body hides it; only the grit ring and the thrown rubble show it.
+
+## This round
+The earlier drawings are kept unchanged; class renamed to HqRock. New: ultimate_rock: boulders spiral up into a mountain 0..194 that falls and strikes at about 200. One 8-tick darkening at the strike. Earlier counts in the notes above (pages, 'all but the ultimate') are from before.
