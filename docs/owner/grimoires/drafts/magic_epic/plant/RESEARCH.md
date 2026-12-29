@@ -37,3 +37,9 @@ Nothing was moved or renamed. If the owner wants it: guidepost and princess_heal
 - The English fandom wiki refuses automatic reading; not one of its pages was read. Everything above rests on ja.wikipedia, news and game sites.
 - No picture of the Cannon as a spell was found, only its text. Its form, colours and recoil are ours.
 - Episode or chapter of the Cannon; the exact look of the flower robe; whether hundred_flowers or petal_storm have a model in canon (none found).
+
+## d) Second round
+- Guidepost: canon senses and maps; the page heals one person along a path. Drawn is what the page does (a lit path to the one in need); only the name and the plants are Mimosa's.
+- Robe: ja.wikipedia says no more than "a robe woven of plants that heals the wearer". Cut, colours, wreath and shoulder flower are ours.
+- Garden: roots over the floor and flowers that open for everybody in range are canon; the breathing cups and their pollen fountains are ours.
+- The seven plain pages have no model in canon; ideas from real plants (maple seed, lily of the valley, ivy, dandelion).

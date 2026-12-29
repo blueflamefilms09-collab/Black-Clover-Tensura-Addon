@@ -7,7 +7,7 @@ spell_lib.K = 1
 def ramp(s): return np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in s.split()], float)
 GREEN = ramp('163A1C 23582A 37803A 58A84A 8CCC5E C8EC8C'); WOOD = ramp('4E281C 7A402A A65E3A C8844E E4B07A F6D8A8')
 CREAM = ramp('A4601A DC9224 F8BE40 FFDC74 FFF0A8 FFFBDC'); ORANGE = ramp('8E2A06 D0500A F47808 FF981C FFB434 FFD46C'); CORAL = ramp('962640 D8485E F87480 FF9A98 FFBCB0 FFE0D4'); WHITE = ramp('9CB06C D0DEA4 EEF4D6 F2F6E2 FFFFF6 FFFFFF')
-R['green'] = R['sepal'] = GREEN; R['wood'] = WOOD; R['wicker'] = ramp('1C4420 2E6A2C 4C943A 78B84C B0D868 E4F4A0'); R['gold'] = ramp('6A4210 A8701C DCA22E F6CC54 FFE890 FFFAD8')
+R['green'] = R['sepal'] = GREEN; R['wood'] = WOOD; R['wicker'] = ramp('1C4420 2E6A2C 4C943A 78B84C B0D868 E4F4A0'); R['robe'] = ramp('B06A1E E09A34 F8C860 FFE49C FFF4CC FFFDEC'); R['leafy'] = ramp('1E4C24 2F6E30 4A9640 74BC54 A8DE70 DCF6A4'); R['moss'] = R['leafy']; R['wing'] = ramp('6C9A48 9CC46C C8E09C E8F2CC FAFCEC FFFFFF'); R['bud'] = ramp('5C8A3C 86B254 B4D47C DCECB0 F6FAE0 FFFFFA'); R['nut'] = ramp('4A2E16 6E4822 966A34 BE924E E0BC7C F6E0B0'); R['eye'] = ramp('0E1C12 14281A 1A3420 FFFFFF FFFFFF FFFFFF'); R['gold'] = ramp('6A4210 A8701C DCA22E F6CC54 FFE890 FFFAD8')
 def plant(f, light):
     h, w = light.shape; g = seed(f['id']); y, x = np.mgrid[0:h, 0:w]; m = f['mat']
     if m == 'wicker':                                                                    # basket work: rods that go over and under each other
@@ -15,6 +15,13 @@ def plant(f, light):
     elif m in ('green', 'sepal'):
         v = (.40 if m == 'green' else .34+.44*y[::-1]/max(1, h-1))+(noise(g, h, w, 4)-.5)*.12; v = np.where((np.abs(x-(w-1)/2) < .8) & (m == 'sepal'), v+.16, v); v = np.where(((x == 0) | (x == w-1)) & (m == 'sepal'), .16, v)
     elif m == 'wood': v = .46+(noise(g, h, w, 4)-.5)*.3; v = np.where((x+(g.random()*3)) % 4 < 1, v-.24, v); v = np.where(x == 1, v+.2, v)
+    elif m == 'robe': v = .78-.34*y/max(1, h-1)+.12*(np.abs(x-(w-1)/2) < .8)-.16*(x == 0)+(noise(g, h, w, 3)-.5)*.14       # a petal: deep at its root, a light rib, a dark seam to the next
+    elif m == 'leafy': v = .40+.36*(np.abs(x-(w-1)/2) < .8)-.24*((x == 0) | (x == w-1))-.14*((y+np.abs(x-w//2)) % 4 == 0)+(noise(g, h, w, 4)-.5)*.1
+    elif m == 'moss': v = .52-.10*(x == 0)-.12*(y == h-1)+(noise(g, h, w, 5)-.5)*.30
+    elif m == 'wing': v = .84-.18*((x+y) % 3 == 0)-.22*((x == 0) | (x == w-1))
+    elif m == 'bud': v = .74-.18*y/max(1, h-1)+(noise(g, h, w, 4)-.5)*.12
+    elif m == 'nut': v = .50+.3*(x % 4 == 1)-.24*(x % 4 == 3)+(noise(g, h, w, 5)-.5)*.2
+    elif m == 'eye': v = np.where((x == 0) & (y == 0), .9, .1); return R[m][(v*6).astype(int)].copy()
     else: v = .60+.25*(y == 0)-.30*(y == h-1)+(noise(g, h, w, 4)-.5)*.14
     v = v+(light-.55)*.6; return R[m][(np.clip(v, 0, .999)*len(R[m])).astype(int)].copy()
 spell_lib.paint = plant
@@ -39,10 +46,36 @@ up = lambda y, a: ((0, y, 0), (a, 0, 0), (0, 0, a))
 loft(r, [up(y, a) for y, a in ((0,8),(3,12.4),(8,16),(14,17.6))], 14, 'wicker'); loft(r, [up(y, a) for y, a in ((14,16.6),(7,14.8),(2,11))], 14, 'wicker'); loft(r, [up(y, a) for y, a in ((13,18.4),(15.4,18.8),(15.6,16.6))], 14, 'wood')
 for i in range(7):
     a = math.tau*(i+.3)/7; c, s = math.sin(a), math.cos(a); o = V((c, 0, s)); t = V((s, 0, -c)); d = V((0,1,0)); pts = ((9.5,4.5,1.9),(14.5,4.4,1.6),(20,1.9,1.2),(27,-.4,.2)); loft(r, [(o*q+d*y+t*(2.2*math.sin(j*1.5+i)), d*w, t*w) for j, (q, y, w) in enumerate(pts)], 5, 'wood')
+# ---------------------------------------------------------------- Mimosa's robe, worn: 0,0,0 between the feet, front +z. A bodice of petals over basket work, a mantle of leaves, a collar that stands up like a calyx
+model('plant_robe'); r = bone('root', -1, 0, 0, 0); pads = [bone('padR', r, 4, 23, 0), bone('padL', r, -4, 23, 0)]
+el = lambda y, a, b: ((0, y, 0), (a, 0, 0), (0, 0, b))
+loft(r, [el(11.4, 5.7, 3.7), el(14.5, 5.5, 3.5), el(17, 5.6, 3.6)], 10, 'wicker'); loft(r, [el(11.0, 6.1, 4.1), el(12.6, 6.2, 4.2), el(12.8, 5.5, 3.5)], 10, 'gold')
+for i in range(10):
+    a = math.tau*(i+.5)/10; c, s = math.sin(a), math.cos(a); o = lambda R, y: V((c*(R+2.0), y, s*R)); t = V((s, 0, -c))*1.9; quad(r, [o(3.0, 24.2)-t*.9, o(3.0, 24.2)+t*.9, o(3.7, 17.6)+t, o(3.7, 17.6)-t][::-1], 'robe', (4, 7)); quad(r, [o(3.7, 17.6)-t, o(3.7, 17.6)+t, o(4.2, 15.6)+t*.2, o(4.2, 15.6)-t*.2][::-1], 'robe', (4, 2))
+for i in range(7):                                                                       # the collar, open in front
+    a = math.pi+(i-3)*.62; c, s = math.sin(a), math.cos(a); o = lambda R, y: V((c*(R+1.0), y, s*R)); t = V((s, 0, -c)); h = 4.6-.35*abs(i-3)*1.6; quad(r, [o(3.4, 23.4)-t*1.6, o(3.4, 23.4)+t*1.6, o(5.0, 23.4+h*.7)+t*1.7, o(5.0, 23.4+h*.7)-t*1.7], 'leafy', (4, 4)); quad(r, [o(5.0, 23.4+h*.7)-t*1.7, o(5.0, 23.4+h*.7)+t*1.7, o(6.2, 23.4+h)+t*.2, o(6.2, 23.4+h)-t*.2], 'leafy', (4, 2))
+for k, b in enumerate(pads):
+    q = 1 if k == 0 else -1
+    for j, (x0, y0, x1, y1, w) in enumerate(((3.0, 25.4, 11.4, 21.4, 4.2), (3.2, 26.2, 8.8, 23.6, 3.2))):
+        for z, sp in ((0, 1.), (-2.0, .8), (2.0, .8)): A, B = V((q*x0, y0+j*.3, z*.8)), V((q*(x0+(x1-x0)*.7*sp), y0-(y0-y1)*.45, z*1.5)); T = V((q*x1*sp, y1-abs(z)*.2, z*1.9)); d = V((0, 0, w*.5)); f = [A-d, A+d, B+d*1.25, B-d*1.25]; quad(b, f if q < 0 else f[::-1], 'robe' if j else 'leafy', (4, 6)); f = [B-d*1.25, B+d*1.25, T+d*.15, T-d*.15]; quad(b, f if q < 0 else f[::-1], 'robe' if j else 'leafy', (4, 4))
+# ---------------------------------------------------------------- the flower sprite, 14 high, front +z: a bud for a body, a leaf cap, four leaf wings, roots for legs
+model('plant_sprite'); r = bone('body', -1, 0, 0, 0); hd = bone('head', r, 0, 3.6, 0); wr = bone('wingR', r, 1.2, 2.4, -1.4); wl = bone('wingL', r, -1.2, 2.4, -1.4); ar = bone('armR', r, 2.0, 2.6, .2); al = bone('armL', r, -2.0, 2.6, .2)
+loft(r, [up(y, a) for y, a in ((-3.4,.6),(-2.2,2.0),(0,2.5),(2.4,1.9),(3.6,1.2))], 6, 'moss'); loft(hd, [up(y, a) for y, a in ((3.4,1.6),(4.6,3.1),(7.4,3.3),(9.4,2.2))], 8, 'bud'); loft(hd, [up(y, a) for y, a in ((7.6,3.8),(9.2,3.2),(10.8,1.7),(12.4,.3))], 8, 'moss')
+for q in (1, -1):
+    quad(hd, [V((q*1.35-.6, 5.2, 3.25)), V((q*1.35+.6, 5.2, 3.25)), V((q*1.35+.6, 6.9, 3.3)), V((q*1.35-.6, 6.9, 3.3))], 'eye', (2, 3)); loft(r, [((q*.9, -2.6, 0), (.6, 0, 0), (0, 0, .6)), ((q*1.2, -5.0, .3), (.45, 0, 0), (0, 0, .45)), ((q*1.9, -6.6, 1.2), (.1, 0, 0), (0, 0, .1))], 4, 'wood'); b = ar if q > 0 else al; loft(b, [((q*2.0, 2.6, .2), (0, .5, 0), (0, 0, .5)), ((q*4.4, 1.0, 1.4), (0, .4, 0), (0, 0, .4)), ((q*5.6, 1.4, 2.4), (0, .1, 0), (0, 0, .1))], 4, 'wood'); b = wr if q > 0 else wl
+    for dy, l, w in ((3.4, 8.6, 2.0), (-1.8, 6.4, 1.6)):
+        A, B, T, d = V((q*1.0, 2.4, -1.4)), V((q*l*.55, 2.4+dy*.7, -2.4)), V((q*l, 2.4+dy, -2.8)), V((0, w, 0)); f = [A-d*.25, A+d*.25, B+d, B-d]; quad(b, f, 'wing', (3, 6)); quad(b, f[::-1], 'wing', (3, 6)); f = [B-d, B+d, T+d*.1, T-d*.1]; quad(b, f, 'wing', (3, 5)); quad(b, f[::-1], 'wing', (3, 5))
+# ---------------------------------------------------------------- a nut in two halves, long axis z
+model('plant_nut'); r = bone('half', -1, 0, 0, 0); o2 = bone('other', r, 0, 0, 0)
+for b, ph in ((r, 0), (o2, math.pi)):
+    rs = ((-5,.4),(-3.4,2.9),(0,3.6),(3,2.6),(5.6,.4)); P = lambda q, i: V((math.cos(ph+math.pi*i/4)*q[1], math.sin(ph+math.pi*i/4)*q[1], q[0]))
+    for lo, hi in zip(rs, rs[1:]):
+        for i in range(4): quad(b, [P(lo, i), P(lo, i+1), P(hi, i+1), P(hi, i)], 'nut', (3, 3))
+        quad(b, [P(lo, 4), P(lo, 0), P(hi, 0), P(hi, 4)], 'bud', (4, 3))
 finish(sys.argv[1], 'magic_kit_draft', 512)
 # ---------------------------------------------------------------- the living things, painted pixel by pixel
 from PIL import Image
-f = sys.argv[1]+'/magic_kit_draft.png'; im = Image.open(f).convert('RGBA'); assert im.crop((0, 352, 512, 512)).getbbox() is None, im.getbbox()
+f = sys.argv[1]+'/magic_kit_draft.png'; im = Image.open(f).convert('RGBA'); assert im.crop((0, 256, 512, 512)).getbbox() is None, im.getbbox()
 def put(a, x, y): im.paste(Image.fromarray(a.astype(np.uint8)), (x, y))
 def stem(turn, rows, sd, q, ribs):
     """once round the stem, twice side by side; the rows close on themselves"""
@@ -99,6 +132,27 @@ def seedling():
         for s in np.arange(1, 6.5, .5): z[int(8+math.sin(a)*s), int(6+math.cos(a)*s)] = (*((255, 255, 246) if s > 4 else (214, 220, 190)), 255)
     z[8:14, 6] = (150, 130, 80, 255); z[13:16, 5:7] = (110, 72, 34, 255); return z
 put(seedling(), 0, 484); a = np.zeros((6, 6, 4)); a[1:5, 0:6] = (248, 206, 84, 255); a[0:6, 1:5] = (248, 206, 84, 255); a[1:4, 1:4] = (255, 248, 196, 255); put(a, 14, 484)
+# ---------------------------------------------------------------- the wild ones, from row 256: no orange, no gold, small flowers in white and yellow
+WILD = ramp('1C4A22 2C6A2C 47903A 70B84C A6DC66 DCF6A0'); YELL = ramp('8A7A14 C4A818 ECD030 FAE85C FFF6A0 FFFDDC'); DEW = ramp('3C8C7C 6CC0A4 A4E4C8 D4F8E4 F2FFF8 FFFFFF')
+def ivy(x, y): a = np.arctan2(x-12, 13-y); d = np.hypot(x-12, y-13); return (d < 6.2+5.4*np.abs(np.cos(a*2.5))**1.3) & ~((np.abs(x-12) < 1.2) & (y > 17)) & (y < 22)
+put(shape(24, 24, ivy, lambda x, y: WILD[np.clip((2.4+(11-np.abs(x-11.5))*.12-(np.abs(np.abs(x-11.5)-np.abs(y-13)*.8) < .7)*-1.4+(np.abs(x-11.5) < .7)*2+(x < 12)*.7-y*.03).astype(int), 1, 5)], WILD[0]), 0, 256)
+def fern(x, y): s = 1-y/64; l = 15.5*np.sin(np.pi*np.clip(s*.86+.13, 0, 1))**.8; f = (y+np.abs(x-16)*.75) % 6; return (np.abs(x-16) < 1.1) | ((np.abs(x-16) < l) & (f < 4.3-1.8*np.abs(x-16)/np.maximum(l, 1)))
+put(shape(32, 64, fern, lambda x, y: WILD[np.where(np.abs(x-15.5) < 1, 4, np.clip((2.2+(1-y/63)*1.6+(x < 16)*.6).astype(int), 1, 4))], WILD[0]), 24, 256)
+for i, k in enumerate((0, 1)): put(shape(8, 64, lambda x, y: np.abs(x-4) < 3.9*np.clip(y/64*1.7, .06, 1)**.7, lambda x, y: WILD[np.clip((1.6+k+(x < 3)*1.0+(np.abs(x-4) < 1)*1.0+(1-y/63)*1.2).astype(int), 1, 5)], WILD[k]), 56+8*i, 256)
+def bell(x, y): return y < 20.5+3.4*np.abs(np.cos(x*np.pi/32*6))
+a = shape(32, 24, bell, lambda x, y: WHITE[np.clip((5.3-(x % 5.33 < 1)*1.6-(y < 4)*2.4-(y < 7)*.8).astype(int), 0, 5)], WHITE[1]); a[:, 0] = a[:, 1]; a[:, -1] = a[:, -2]; put(a, 72, 256)
+g = np.random.default_rng(21); a = np.full((32, 32, 4), 255.); v = np.kron(g.random((8, 8)), np.ones((4, 4)))*1.8+np.kron(g.random((16, 16)), np.ones((2, 2)))*1.4+.4; a[..., :3] = WILD[np.clip(v.astype(int), 0, 4)]
+for k in range(9): x, y = g.integers(1, 30, 2); a[y, x-1:x+2, :3] = (250, 252, 236); a[y-1:y+2, x, :3] = (250, 252, 236); a[y, x, :3] = (244, 214, 70)
+put(a, 104, 256)
+put(shape(48, 20, lambda x, y: (np.abs(y-10+.05*(x-20)) < 2.2+7.4*np.sin(np.pi*np.clip((x/48)**1.35, 0, 1))) | ((x < 8) & (np.abs(y-10) < 2)), lambda x, y: WILD[np.clip((3.6-((y*2+x*.6) % 7 < 1.3)*1.5+(y < 5)*1.2).astype(int), 1, 5)], WILD[1]), 136, 256)
+for i, k in enumerate((((WHITE, 6, GOLD),), ((YELL, 5, WILD),), ((WHITE, 5, GOLD), (YELL, 6, WHITE)), ((WHITE, 7, YELL), (WHITE, 5, GOLD), (YELL, 5, WILD)))): put(clump(i+31, k), 184+42*i, 256)
+put(daisy(WHITE, 13, YELL, 24), 352, 256); put(daisy(YELL, 5, WILD, 16), 376, 256); put(daisy(WHITE, 5, YELL, 12), 392, 256)
+put(shape(32, 48, lambda x, y: np.abs(x-16) < 15.4*np.sin(np.pi*np.clip((1-y/48)**.8*.94+.05, 0, 1))**.62, lambda x, y: WILD[np.clip((3.0+(1-y/47)*1.2+(np.abs(x-15.5) < 1.2)*1.6-(np.abs((y+np.abs(x-15.5)*.9) % 10-5) < .8)*1.1-(x > 16)*.6).astype(int), 1, 5)], WILD[1]), 72, 288)
+put(shape(8, 12, lambda x, y: np.hypot(x-4, (y-7.6)*.9) < np.where(y < 7, 3.8*np.clip(y/7, 0, 1), 3.8), lambda x, y: DEW[np.clip((4.6-y*.28+((x < 4) & (y < 8))*1.2).astype(int), 0, 5)], DEW[0]), 104, 288)
+put(shape(6, 16, lambda x, y: np.abs(x-3) < 2.8*np.sin(np.pi*np.clip(y/16, 0, 1)), lambda x, y: WILD[np.clip(4-y//5, 1, 5)], WILD[1]), 112, 288)
+a = petal(CREAM, 1, .22); i = a[..., 3] > 0; p = np.pad(i, 1); e = i & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); a[e, :3] = CREAM[2]; put(a, 136, 288)      # the soft petal: its edge only a shade deeper
+PUFF = ramp('D2CCBE DED8CA ECE8DC F6F4EC FFFEF8 FFFFFF'); BL = ((5, 10, 3.6), (10.5, 10.5, 3.9), (7.5, 6, 3.9), (12, 6.5, 2.6), (3.2, 6.4, 2.2))
+put(shape(16, 16, lambda x, y: np.min([np.hypot(x-a, y-b)/c for a, b, c in BL], 0) < 1, lambda x, y: PUFF[np.clip((4.6-np.min([np.hypot(x-a+.8, y-b+1.2)/c for a, b, c in BL], 0)*2.6).astype(int), 1, 5)], PUFF[0]), 160, 288)     # a puff of smoke, painted: lumps, no dark rim
 # earth-brown of a dead leaf is only a tone; the plain player and a white field for ink
 im.paste(Image.open(sys.argv[1]+'/../tex/skin_steve.png').convert('RGBA'), (448, 448)); im.paste((255,)*4, (440, 448, 447, 455)); im.save(f)
-im.crop((0, 384, 440, 512)).resize((1760, 512), 0).save(sys.argv[1]+'/sprites.png'); im.crop((0, 0, 512, 352)).resize((1024, 704), 0).save(sys.argv[1]+'/sheet.png')
+im.crop((0, 384, 440, 512)).resize((1760, 512), 0).save(sys.argv[1]+'/sprites.png'); im.crop((0, 256, 424, 344)).resize((1696, 352), 0).save(sys.argv[1]+'/wild.png'); im.crop((0, 0, 512, 352)).resize((1024, 704), 0).save(sys.argv[1]+'/sheet.png')
