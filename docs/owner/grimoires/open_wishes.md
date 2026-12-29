@@ -128,7 +128,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 - Winged spirit forms fly; a real broomstick: BUILT (not seen in a game yet).
 - Chrono Anastasis with a meaning for its swords, both of the owner's versions: BUILT. Time buffs as lasting passives, always on with full mastery: BUILT. Time steal 15 %: BUILT.
 - Magic Knight Entrance Exam finished: built, not seen in a game (slices 5a to 5e of `docs/owner/wizard_tower_pack`).
-- Asta: half form at 50 %, full form through Nacht's quest, one hand always black and red: looks drawn (`previews/asta_black_red.jpg`), code in work.
+- Asta: half form at 50 %, full form through Nacht's quest, one hand always black and red: BUILT (`asta-union-server.toml`), not seen in a game yet; the sheet `previews/asta_black_red.jpg` waits for the owner's word.
 - Time Magic, a look of its own for every spell: drawn (`previews/time_magic_old_new.jpg`), waits for the owner's word, then it is switched on.
 - Research for every magic up front: DONE (`magic_cards/A.md`, `B.md`).
 
@@ -142,3 +142,10 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 - "Can you pull and push everything that you have so far to the main chat?": done the way of slice 46 (main line merged into this lane, tested, pushed, handed to the main chat).
 
 - DONE 29 Dec: spells that fall "where you look" land on the foe you look at (`functions.aim`, the owner said yes).
+
+## Questions that came up on 29 December, evening (nothing changed until the owner answers)
+- Tangle Field pulls to the caster, its text says to the middle of the field: which one?
+- Bulwark of Recombination: glass windows in the wall (weaker than planks) or planks as now?
+- "Air Cushion Armour" is drawn as rings of air now: new name?
+- Hardened Frame and Titan Form send their effect only once although they last 20 seconds (reported by a drawing chat, not checked).
+- Four times the same purple rings in pictures: Weighted Blows' buff of the page before; no fault.
