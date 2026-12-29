@@ -1,23 +1,23 @@
-"""Group "The Anime Arcs": one chapter per main arc of the story, in order.
+"""Black Clover, one chapter per main arc of the story, in order, in three sections (Clover Kingdom, Eye of the Midnight Sun, Spade Kingdom and Devils).
 
-Why: the owner wants every main arc of the series as a questline that ends in its boss. Where the boss exists in the mod the boss quest is live
-(an advancement fired by the boss' death); where it does not, the boss quest is a locked placeholder on a hidden "future" advancement
-(`anime_multiverse:future/<arc>_<slot>`), so adding the boss later only needs its death hook to award that advancement (see docs/quests.md).
+Why: the owner wants every main arc of the series as a questline that ends in its boss. Every arc has its real bosses (7.91.0): the boss quest asks for
+the advancement their death awards. Three old placeholders (future/dark_triad_boss, eye_midnight_boss, heart_elf_boss) are still awarded but no quest asks for them.
 """
 from spec_qlib import T, R
 
 ARC_ORDER = []   # (chapter key, final quest key) in order, used for the gating between arcs
 
 
-def soon(c, key, title, at, arc, slot, deps, text):
-    """A placeholder boss quest: locked, on a future advancement that nothing awards yet."""
-    return c.q(key, title, at, "minecraft:barrier", "soon", "Awaiting the boss",
-               text + "\nThis boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated.",
-               deps=deps, tasks=[T.adv("future/%s_%s" % (arc, slot))], rewards=[R.xp(150), R.loot("boss_trophy")])
+def foe(c, key, title, at, icon, sub, deps, text, adv, where="chronicle", optional=None):
+    """A story boss of the arc: `adv` is the advancement his death awards, `where` how a player gets to him."""
+    way = {"chronicle": "Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen.",
+           "witches": "A Witch Gate Sigil opens the way to the Witches' Forest, where she waits.",
+           "sea": "A Tide Gate Sigil opens the way to the Hidden Sea Temple, where it waits.", "": ""}[where]
+    return c.q(key, title, at, icon, "boss", sub, text + ("\n" + way if way else ""), deps=deps, tasks=[T.adv(adv)], optional=optional)
 
 
 def start(reg, key, title, icon, sub, intro, n, prev=None):
-    c = reg.chapter(key, "arcs", "Arc %d: %s" % (n, title), icon, sub)
+    c = reg.chapter(key, "arcs" if n < 5 else "bc_eye" if n < 9 else "bc_spade", "Arc %d: %s" % (n, title), icon, sub)
     deps = []
     if prev:
         deps = [prev[0] + "/welcome"]
@@ -70,6 +70,8 @@ def arc1(reg):
         tasks=[T.check("Make the promise")])
     c.q("stones", "Pocket Money", (3, 2), "anime_multiverse:magic_stone", "side", "Sixteen stones",
         "A village boy can do a lot with a handful of magic stones. Gather sixteen.", deps=["first_cast"], tasks=[T.item("anime_multiverse:magic_stone", 16)])
+    foe(c, "revchi", "Revchi Salik", (4, 0), "minecraft:chain", "He wants your grimoire", ["training"],
+        "A mage thrown out of the Magic Knights waits outside the village, and chains are his magic. Grimoires sell well.", "arc/defeated_revchi_salik", optional=True)
     c.q("final", "Bound by a Grimoire", (5, 1), "anime_multiverse:grimoire", "final", "Five open pages",
         "You have a grimoire, a first spell and the habit of training. The village is behind you; the capital is ahead.\n"
         "Unlock five pages of your grimoire and take a reward for the road.", deps=["training"], tasks=[T.adv("start/pages_5")],
@@ -97,6 +99,8 @@ def arc2(reg):
         tasks=[T.adv("spells/signature")])
     c.q("study", "Study Group", (2, 2), "minecraft:white_banner", "side", "Found a squad",
         "Mages who study together pass together. Found a squad, even a small one.", deps=["register"], tasks=[T.adv("squads/created")])
+    foe(c, "heath", "Heath Grice", (5, 2), "minecraft:powder_snow_bucket", "The first mission", ["pages"],
+        "Your first mission ends in a village under a dome of mist. Heath Grice counts the seconds he gives you.", "arc/defeated_heath_grice", optional=True)
     c.q("final", "Junior Magic Knight", (5, 1), "minecraft:shield", "final", "Admitted",
         "You passed. A robe, a rank and a squad lie ahead.", deps=["pages"], tasks=[T.adv("start/mastery")],
         rewards=[R.xp(150), R.choice("choice_knight")])
@@ -114,7 +118,8 @@ def arc3(reg):
         "Cook monster meat and eat it. The best way to survive is to eat what lives here.", deps=["rumour"], tasks=[T.adv("dungeon/meat")])
     c.q("goliath", "Pit Guardian: Goliath", (4, 1), "minecraft:heavy_core", "boss", "The first guardian",
         "A stone giant guards a floor of the dungeon. Defeat Goliath.", deps=["rumour"], tasks=[T.adv("bosses/goliath")])
-    soon(c, "vetto", "Vetto", (5, 0), "dungeon_arc", "vetto", ["goliath"], "The Dungeon Arc ends with Vetto.")
+    foe(c, "lotus", "Lotus Whomalt", (5, 0), "minecraft:glass_bottle", "Smoke that puts you to sleep", ["goliath"],
+        "The Diamond Kingdom sent its own men into the dungeon. Lotus Whomalt smiles, apologises, and fills the room with smoke.", "arc/defeated_lotus_whomalt")
     c.q("final", "Dungeon Cleared", (5, 1.8), "anime_multiverse:labyrinth_gate", "final", "Out alive",
         "You came back up. The Magic Knights have a new story to tell.", deps=["goliath"], tasks=[T.adv("dungeon/goliath")],
         rewards=[R.xp(150), R.choice("choice_delver")])
@@ -137,7 +142,8 @@ def arc4(reg):
         "Wear or wield a relic.", deps=["relic"], tasks=[T.adv("relics/equipped")])
     c.q("squad", "Hold the Wall Together", (3, 2), "minecraft:white_banner", "side", "Squads defend",
         "Found a squad: the capital is defended by squads.", deps=["ten"], tasks=[T.adv("squads/created")])
-    soon(c, "champion", "The Capital Raid's Champion", (5, 0), "dark_triad", "boss", ["wear"], "The raid on the capital ends with a champion.")
+    foe(c, "champion", "Rades Spirito", (5, 0), "minecraft:wither_skeleton_skull", "The dead walk the capital", ["wear"],
+        "The dead that march on the capital have a master: Rades Spirito, thrown out of the Magic Knights for his Wraith Magic.", "arc/defeated_rades_spirito")
     c.q("final", "Defenders of the Capital", (5, 1.8), "minecraft:shield", "final", "Held the wall",
         "The walls held. The capital knows your name now.", deps=["wear"], tasks=[T.adv("spells/signature_50")],
         rewards=[R.xp(150), R.choice("choice_knight")])
@@ -159,7 +165,8 @@ def arc5(reg):
         "Hold a relic of Rare grade.", deps=["forge"], tasks=[T.adv("relics/grade_rare")])
     c.q("socket", "Set the Core", (4, 2), "minecraft:amethyst_shard", "side", "Socket a core",
         "Set a socket core into a relic.", deps=["forge"], tasks=[T.adv("relics/socketed")])
-    soon(c, "eye", "The Eye of the Midnight Sun", (5, 0), "eye_midnight", "boss", ["rare"], "The Eye of the Midnight Sun has a leader.")
+    foe(c, "eye", "Rhya the Disloyal", (5, 0), "minecraft:ender_eye", "He copies what he sees", ["rare"],
+        "One of the Third Eye, the three strongest of the Eye of the Midnight Sun. He yawns, and answers you with your own magic.", "arc/defeated_rhya")
     c.q("final", "Relic Hunter", (5, 1.8), "minecraft:nether_star", "final", "Unique grade",
         "A relic of Unique grade. The Eye of the Midnight Sun would pay a kingdom for it.", deps=["rare"],
         tasks=[T.adv("relics/grade_unique")], rewards=[R.xp(150), R.choice("choice_boon")])
@@ -184,7 +191,10 @@ def arc6(reg):
     c.q("page", "A Witch's Page", (4, 1), "minecraft:writable_book", "mile", "The thread witch's page",
         "Unlock Vanessa Enoteca's thread page. Only a grimoire of the right kind will read it.", deps=["rouge"],
         tasks=[T.adv("spells/page_thread_trap")], optional=True)
-    soon(c, "queen", "The Witch Queen", (5, 0), "witches_forest", "boss", ["rouge"], "The forest has a queen.")
+    foe(c, "fana", "Fana the Hateful", (4, 0), "minecraft:fire_charge", "The fire of the Third Eye", ["trap"],
+        "Fana comes to the forest with a salamander of fire on her shoulder and hatred in her voice.", "arc/defeated_fana")
+    foe(c, "queen", "The Witch Queen", (5, 0), "minecraft:redstone", "She sees everything in her forest", ["rouge"], "The forest has a queen, and her blood is her magic.",
+        "future/witches_forest_boss", "witches")
     c.q("final", "Out of the Forest", (5, 1.8), "minecraft:string", "final", "Through the thread",
         "You came through the forest with the cat in your arms. That is more than most can say.", deps=["rouge"],
         tasks=[T.adv("spells/special")], rewards=[R.xp(150), R.choice("choice_mage")])
@@ -204,7 +214,10 @@ def arc7(reg):
         "Cast Ice Magic and Mist Magic.", deps=["soul"], tasks=[T.adv("magic/cast_ice"), T.adv("magic/cast_mist")])
     c.q("basin", "The Whirlpool", (3, 2), "minecraft:nautilus_shell", "mile", "Spawn of Charybdis",
         "In a flooded basin the Spawn of Charybdis stirs the water. Defeat it.", deps=["soul"], tasks=[T.adv("bosses/charybdis_spawn")])
-    soon(c, "guardian", "Guardian of the Temple", (4, 0), "underwater_temple", "boss", ["soul"], "The temple has a guardian of its own.")
+    foe(c, "vetto", "Vetto the Despair", (4, 0), "minecraft:bone", "The beast of the Third Eye", ["soul"],
+        "Vetto the Despair followed the magic stone down to the temple. He is stronger than all of you together, and he says so.", "future/dungeon_arc_vetto")
+    foe(c, "guardian", "The Spawn of Charybdis", (5, 0), "minecraft:nautilus_shell", "What lives in the basin", ["soul"], "Something out of the deep has made the temple its nest.",
+        "future/underwater_temple_boss", "sea")
     c.q("final", "Out of the Deep", (5, 1.8), "minecraft:conduit", "final", "Surface",
         "The temple let you go. Take something from its hoard.", deps=["basin"], tasks=[T.adv("dungeon/charybdis")],
         rewards=[R.xp(150), R.choice("choice_boon")])
@@ -228,7 +241,8 @@ def arc8(reg):
         "Carry a Shadow Key.", deps=["warden"], tasks=[T.adv("dungeon/shadow_key")])
     c.q("seal", "A Seal Opens", (5, 1), "minecraft:tripwire_hook", "mile", "Turn it",
         "Open a seal with the key.", deps=["key"], tasks=[T.adv("dungeon/seal")])
-    soon(c, "examiner", "The Examiner", (6, 0), "royal_knights", "boss", ["seal"], "The exam has an examiner.")
+    foe(c, "examiner", "The Royal Knights Examiner", (6, 0), "minecraft:golden_sword", "The last trial", ["seal"], "The exam has an examiner, and the examiner fights.",
+        "future/royal_knights_boss")
     c.q("final", "Vault Opened", (6, 1.8), "anime_multiverse:relic_pedestal", "final", "The spire's top",
         "Open the vault at the top. This is how the Royal Knights are chosen.", deps=["seal"], tasks=[T.adv("dungeon/vault")],
         rewards=[R.xp(300), R.choice("choice_delver")])
@@ -275,7 +289,8 @@ def arc10(reg):
         "Carry the four spirit cores.", deps=["contract"], tasks=[T.adv("spirits/cores")])
     c.q("gale", "Lord of the Gale", (4, 2), "minecraft:feather", "boss", "The Wind Spirit Lord",
         "Defeat the Wind Spirit Lord.", deps=["contract"], tasks=[T.adv("bosses/wind_spirit_lord")], optional=True)
-    soon(c, "elf", "The Reincarnated Elf", (5, 0), "heart_elf", "boss", ["cores"], "The elf's story ends in a fight.")
+    foe(c, "elf", "Patolli", (5, 0), "minecraft:glowstone_dust", "The elf who remembers", ["cores"],
+        "Patolli leads the Eye of the Midnight Sun and carries the grief of a whole people. Light Magic, five hundred years of it.", "arc/defeated_patolli")
     c.q("final", "Pacts Kept", (5, 1.8), "anime_multiverse:spirit_lord_skill", "final", "Spirit Lord",
         "Carry the Spirit Lord skill and keep your word.", deps=["cores"], tasks=[T.adv("spirits/lord_skill")],
         rewards=[R.xp(150), R.choice("choice_mage")])
@@ -297,7 +312,10 @@ def arc11(reg):
         "Merge magics five times.", deps=["merge"], tasks=[T.adv("spells/merged_5")])
     c.q("mirror", "Mirror and Glass", (3, 2), "minecraft:glass_bottle", "side", "Glass magics",
         "Cast Mirror Magic and Glass Magic.", deps=["merge"], tasks=[T.adv("magic/cast_mirror"), T.adv("magic/cast_glass")])
-    soon(c, "champion", "The Diamond Kingdom's Champion", (4, 0), "diamond_kingdom", "boss", ["merge5"], "The Diamond Kingdom keeps a champion.")
+    foe(c, "champion", "Mars", (4, 0), "minecraft:diamond", "The Diamond Kingdom's masterpiece", ["merge5"],
+        "Mars was made, not born: crystal over fire, and a boy somewhere underneath.", "future/diamond_kingdom_boss")
+    foe(c, "morris", "Morris Libardirt", (5, 0), "minecraft:amethyst_shard", "The scientist", ["champion"], "The man who made Mars went on to the Spade Kingdom, and his experiments went with him.",
+        "arc/defeated_morris_libardirt", optional=True)
     c.q("final", "The Alchemist's Art", (5, 1.8), "minecraft:smithing_table", "final", "Ten pages and a merge",
         "Ten pages of your grimoire and magics that have been merged more than once: a mage the Diamond Kingdom would hire.",
         deps=["merge5"], tasks=[T.adv("start/pages_10")], rewards=[R.xp(150), R.choice("choice_mage")])
@@ -348,9 +366,11 @@ def arc13(reg):
         "Push Zagred into his second phase.", deps=["zagred"], tasks=[T.adv("bosses/zagred_phase2")], optional=True)
     c.q("avatar", "The Devil's Avatar", (4, 2), "anime_multiverse:devil_horn", "boss", "A body for a devil",
         "A devil's avatar walks the world. Defeat it.", deps=["core"], tasks=[T.adv("bosses/devil_avatar")])
-    soon(c, "megicula", "Megicula", (5, 3), "devil_arc", "megicula", ["avatar"], "Megicula is the first of the devils.")
-    soon(c, "lucifero", "Lucifero", (6, 3), "devil_arc", "lucifero", ["avatar"], "Lucifero is the devil of the third circle.")
-    soon(c, "astaroth", "Astaroth", (7, 3), "devil_arc", "astaroth", ["avatar"], "Astaroth is the devil of the second.")
+    foe(c, "megicula", "Megicula", (5, 3), "minecraft:wither_skeleton_skull", "The devil of curses", ["avatar"], "Megicula studies those she curses, and is never in a hurry.", "future/devil_arc_megicula")
+    foe(c, "lucifero", "Lucifero", (6, 3), "anime_multiverse:devil_horn", "King of the underworld", ["avatar"], "Lucifero, the highest of the devils. Gravity kneels first, then everybody else.",
+        "future/devil_arc_lucifero")
+    foe(c, "astaroth", "Astaroth's Time", (7, 3), "minecraft:clock", "The devil inside Lucius", ["avatar"], "Nobody meets Astaroth himself: his time lives on in Lucius Zogratis. Defeat Lucius.",
+        "future/devil_arc_astaroth", "")
     c.q("final", "The Devils Quelled", (6, 1), "anime_multiverse:devil_core_zagred", "final", "For now",
         "Zagred and the avatar are down. The rest are still waiting; the book will tell you when they come.",
         deps=["zagred", "avatar"], tasks=[T.adv("bosses/devil_avatar")], rewards=[R.xp(500), R.loot("legend_trophy"), R.choice("choice_boon")])

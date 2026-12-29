@@ -6,7 +6,11 @@ Why: the owner asked for "a fully fleshed out questline with FTB Quests and Team
 
 ## What is in the book
 
-23 chapters in 3 groups, 351 quests (60 boss, 26 final, 24 intro, 70 mile, 57 side, 11 soon, 103 step), 10 reward tables. Nearly every task is an `advancement` task on the advancement tree (`docs/advancements.md`), plus `item` (obtain, squad treasuries), `kill` (hunters), `dimension` and `checkmark` tasks.
+23 chapters in 6 groups, 356 quests, 10 reward tables. Nearly every task is an `advancement` task on the advancement tree (`docs/advancements.md`), plus `item` (obtain, squad treasuries), `kill` (hunters), `dimension` and `checkmark` tasks.
+
+**Sections (7.91.0).** The Journey; Black Clover: Clover Kingdom (magics, squads, arcs 1-4); Black Clover: Eye of the Midnight Sun (arcs 5-8); Black Clover: Spade Kingdom and Devils (arcs 9-13, spirits and devils, Lucius); Reincarnated as a Sword; Bosses and Challenges. Ids did not change, so progress stays. Every arc ends in its real boss.
+**Pictures.** `python3 -B tools/quests/backgrounds.py [chapter ...]` paints `textures/gui/quests/<chapter>.png` from `tools/quests/backgrounds/scenes.js`; `cells()` places one behind each chapter. Client cost: one picture per open chapter.
+**Hand edits.** `chapters/magic_mastery.snbt` (quest `5AE5A46F058E1140`) and three texts of `lang/en_us.snbt` were fixed by hand; compare with git after running `gen_quests.py`.
 
 | Group | Chapter (file) | Title | Quests | Optional | Boss-kind quests |
 | --- | --- | --- | --- | --- | --- |
@@ -144,6 +148,7 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `mega.stairs_earned` | (none) | A player opens a dungeon floor's sealed stairs by its goal (not by waiting): labyrinth/mega/goal/DungeonGoals |
 | `mega.elite` | (none) | A player defeats a dungeon elite: labyrinth/mega/enc/FloorElite |
 | `mega.path` | `hard`, `cursed` | A player takes a hard or cursed path at the stairs: labyrinth/mega/path/DungeonPaths |
+| `wings.fly` | level `0` to `3` | A player flies with armour that has wings: wings/WingFlight |
 | `mega.twist` | `sealed`, `restless`, `crowned`, `vengeful`, `bloodthirst` | A player comes into another ten floors of the dungeon: labyrinth/mega/twist/FloorTwists |
 | `mega.new_monster` | `goblin_raider`, `grave_guard`, `swallower_slime`, `bonemask_wolf`, `stair_cutpurse`, `hollow_knight` | A player defeats one of the six monsters of floors 1 to 20: labyrinth/mega/foundry/FoundryMobEntity |
 | `mega.room_goal` | `hold`, `crystals`, `survive`, `hunt` | A locked room opens because its goal was reached, for everybody in it: labyrinth/mega/lockdown/LockdownBarrierBlockEntity |
@@ -191,7 +196,7 @@ The pack is bundled in the jar under `/quest_pack/` (FTB's files directly at its
 ## Validation result
 
 ```
-quest pack src/main/resources/quest_pack: 23 chapters, 3 groups, 351 quests, 476 tasks (423 advancement tasks), 552 rewards, 10 reward tables, 368 dependency edges, 1148 lang entries; 0 errors, 0 warnings
+quest pack src/main/resources/quest_pack: 23 chapters, 6 groups, 356 quests, 481 tasks (428 advancement tasks), 562 rewards, 10 reward tables, 373 dependency edges, 1166 lang entries; 0 errors, 0 warnings
 ```
 
 `validate_snbt.py` also ran with deliberately broken packs (unknown key, a missing dependency, an int `x`, a missing advancement) and reported each of them; `QuestPackTest` fails on the same mutations.

@@ -89,7 +89,7 @@ public final class FloorInfoText {
     public static final String CMD_OFF = put("cmd.off", "The System floor report is switched off on this server.");
     public static final String CMD_NOT_HERE = put("cmd.not_here", "You are not on a floor of the Mega-Dungeon.");
     public static final String CMD_SENT = put("cmd.sent", "Floor report sent to %1$s.");
-    public static final String CMD_HEAD = put("cmd.head", "[SYSTEM] Floor report");
+    public static final String CMD_HEAD = put("cmd.head", "[DUNGEON] Floor report");
 
     // ---- the key
     public static final String KEY_FLOOR = "key.anime_multiverse.system_floor";

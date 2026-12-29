@@ -807,5 +807,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 10.5d
+			y: 6.375d
+			width: 29.050000000000004d
+			height: 15.924999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/gauntlet.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

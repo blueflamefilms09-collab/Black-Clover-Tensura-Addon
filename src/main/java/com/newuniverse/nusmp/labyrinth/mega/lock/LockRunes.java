@@ -159,7 +159,7 @@ public final class LockRunes {
         JsonObject root = new JsonObject();
         root.addProperty("text", "");
         JsonArray extra = new JsonArray();
-        extra.add(translatable("message.anime_multiverse.mega.system.ui.header", "[ SYSTEM ]", "aqua", false));
+        extra.add(translatable("message.anime_multiverse.mega.system.ui.header", "[ DUNGEON ]", "aqua", false));
         extra.add(plain("\n"));
         String nameKey = exit ? LockText.RUNE_EXIT : LockText.RUNE_RELEASE;
         extra.add(translatable(nameKey, LockText.english(nameKey), "gold", true));

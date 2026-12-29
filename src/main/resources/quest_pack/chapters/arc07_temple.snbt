@@ -1,6 +1,6 @@
 {
 	id: "7E302F4D09971162"
-	group: "0BCF8AD019395CF3"
+	group: "757F69346CF1A933"
 	order_index: 12
 	filename: "arc07_temple"
 	icon: {
@@ -155,13 +155,45 @@
 			]
 		}
 		{
-			id: "312B24F1CA507E57"
+			id: "6359E40481E3DE1D"
 			x: 6.0d
 			y: 0.0d
 			shape: "octagon"
 			size: 1.5d
 			icon: {
-				id: "minecraft:barrier"
+				id: "minecraft:bone"
+			}
+			dependencies: ["42AC0A8441339EE4"]
+			tasks: [
+				{
+					id: "6D5E6D623C9BEEB2"
+					type: "advancement"
+					advancement: "anime_multiverse:future/dungeon_arc_vetto"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "1F02184DA9DBCD87"
+					type: "xp"
+					xp: 150
+					auto: "enabled"
+				}
+				{
+					id: "55A2F3716ABD7F43"
+					type: "loot"
+					table_id: 4358806230403059797L
+				}
+			]
+		}
+		{
+			id: "312B24F1CA507E57"
+			x: 7.5d
+			y: 0.0d
+			shape: "octagon"
+			size: 1.5d
+			icon: {
+				id: "minecraft:nautilus_shell"
 			}
 			dependencies: ["42AC0A8441339EE4"]
 			tasks: [
@@ -220,5 +252,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 3.75d
+			y: 1.5d
+			width: 13.299999999999999d
+			height: 8.049999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/arc07_temple.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

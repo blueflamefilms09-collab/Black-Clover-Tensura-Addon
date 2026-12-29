@@ -24,6 +24,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -32,8 +33,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -48,16 +51,16 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Why: the safe, hard and cursed paths (docs/labyrinth/paths.md, rules in {@link PathRules}). At the stairs of a floor the player is asked which path to take; the choice and its penalties belong to the
+ * Why: the safe, hard and cursed paths (docs/labyrinth/paths.md, rules in {@link PathRules}). On the stairs down from a boss floor the player is asked for a modification of the next ten floors (every floor: {@code noSkipping.pathsEveryFloor}); the choice and its penalties belong to the
  * player (persisted data, survives death and logout), because the floors are shared by everybody. What a path does: {@code GuaranteedSquads} gives every squad woken with such a player in the room an
- * elite, {@code ChestLootModifier} rolls again for the player who opens the chest, and the hooks here are the penalties. Off ({@code noSkipping.paths = false}) nobody is asked and nothing counts.
- * Cost: once a second a player one tag read and one attribute look; a tag read per heal and per look of a monster; a player standing on the stairs gets one action-bar line a second. No entities.
+ * elite, {@code ChestLootModifier} rolls again for the player who opens the chest, and the hooks here are the penalties and the gains (luck, melee damage, armour). Off ({@code noSkipping.paths = false}) nobody is asked and nothing counts.
+ * Cost: once a second a player one tag read and four attribute looks; a tag read per heal and per look of a monster; a player standing on the stairs gets one action-bar line a second. No entities.
  */
 public final class DungeonPaths {
     private DungeonPaths() {}
 
     private static final String KEY = "nusmp_dungeon_path";
-    private static final ResourceLocation DRAINED = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "path_drained");
+    private static final ResourceLocation DRAINED = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "path_drained"), GAIN = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "path_gain");
     /** Ticks a player who picks nothing stands on the stairs before the safe path takes them, and the gap after which stepping on the stairs asks again. */
     private static final long WAIT = 300L, GONE = 40L;
 
@@ -91,6 +94,8 @@ public final class DungeonPaths {
 
     private static boolean on() { return DepthConfig.get(DepthConfig.PATHS); }
 
+    private static boolean everyFloor() { return DepthConfig.get(DepthConfig.PATHS_EVERY_FLOOR); }
+
     // ------------------------------------------------------------------ what a player carries
     static State state(ServerPlayer p) {
         CompoundTag t = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getCompound(KEY);
@@ -115,8 +120,8 @@ public final class DungeonPaths {
         refresh(p);
     }
 
-    /** The path this player walks on floor {@code floor}; SAFE for nobody, with the setting off, and on every floor they did not choose. */
-    public static Path on(ServerPlayer p, int floor) { return p == null || !on() ? Path.SAFE : state(p).on(floor); }
+    /** The path this player walks on floor {@code floor}; SAFE for nobody, with the setting off, and on every floor the choice does not reach. */
+    public static Path on(ServerPlayer p, int floor) { return p == null || !on() ? Path.SAFE : state(p).on(floor, everyFloor()); }
 
     /** Does a squad woken in this room now get an elite whatever its number: is somebody in it on a hard or cursed path? */
     public static boolean hardSquad(ServerLevel level, Sector s, Room r) {
@@ -128,7 +133,7 @@ public final class DungeonPaths {
     // ------------------------------------------------------------------ the choice at the stairs
     /** Called while the player stands on open stairs from {@code s} to {@code t}: true when they may go on now (nothing to choose, chosen, or waited long enough). */
     public static boolean chosen(ServerLevel level, ServerPlayer p, Sector s, Sector t) {
-        if (!on() || !SystemSync.hasConnection(p) || !PathRules.forks(s.firstFloor(), t.firstFloor())) return true;
+        if (!on() || !SystemSync.hasConnection(p) || !PathRules.forks(s.firstFloor(), t.firstFloor(), everyFloor())) return true;
         long now = level.getGameTime();
         Ask a = ASKED.get(p.getUUID());
         if (a == null || a.sector != s.id || now - a.seen > GONE) {
@@ -162,10 +167,17 @@ public final class DungeonPaths {
         save(p, s);
         if (path == Path.SAFE) return;
         NusmpEvents.fire(p, "mega.path", path.id());
-        if (SystemSync.hasConnection(p)) p.sendSystemMessage(penalty(path, curse, floor).withStyle(ChatFormatting.RED));
+        if (SystemSync.hasConnection(p)) {
+            p.sendSystemMessage(gain(path, floor).withStyle(ChatFormatting.GREEN));
+            p.sendSystemMessage(penalty(path, curse, floor).withStyle(ChatFormatting.RED));
+        }
     }
 
     private static MutableComponent text(String key, Object... args) { return Component.translatableWithFallback(key, GoalText.english(key), args); }
+
+    private static MutableComponent gain(Path path, int floor) {
+        return text(GoalText.PATH_GAIN, PathRules.bossFloor(floor), path.luck(), Math.round(100 * path.damage()), path.armour());
+    }
 
     private static MutableComponent penalty(Path path, Curse curse, int floor) {
         return text(GoalText.PATH_PENALTY, PathRules.bossFloor(floor), path == Path.HARD ? text(GoalText.PATH_WEAK) : text(GoalText.curse(curse.id())));
@@ -179,7 +191,7 @@ public final class DungeonPaths {
             MutableComponent line = Component.literal(" [").append(text(GoalText.path(path.id()))).append("] ").withStyle(st -> st.withColor(colour).withBold(true)
                     .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse path " + path.id())));
             line.append(text(GoalText.pathSub(path.id())).withStyle(st -> st.withColor(ChatFormatting.GRAY).withBold(false)));
-            if (path != Path.SAFE) line.append(" ").append(penalty(path, curse, floor).withStyle(st -> st.withColor(ChatFormatting.RED).withBold(false)));
+            if (path != Path.SAFE) line.append(" ").append(gain(path, floor).withStyle(st -> st.withColor(ChatFormatting.GREEN).withBold(false))).append(" ").append(penalty(path, curse, floor).withStyle(st -> st.withColor(ChatFormatting.RED).withBold(false)));
             p.sendSystemMessage(line);
         }
     }
@@ -230,8 +242,21 @@ public final class DungeonPaths {
         if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 11) refresh(p);
     }
 
-    /** Puts the magicule penalty on or takes it off (transient: never saved, so it cannot outlive the dungeon). */
+    private static void gain(ServerPlayer p, Holder<Attribute> attribute, double amount, AttributeModifier.Operation op) {
+        AttributeInstance a = p.getAttribute(attribute);
+        if (a == null) return;
+        AttributeModifier has = a.getModifier(GAIN);
+        if ((has == null ? 0.0 : has.amount()) == amount) return;
+        if (amount == 0.0) a.removeModifier(GAIN);
+        else a.addOrUpdateTransientModifier(new AttributeModifier(GAIN, amount, op));
+    }
+
+    /** Puts the gains of the path and the magicule penalty on or takes them off (transient: never saved, so they cannot outlive the dungeon). */
     static void refresh(ServerPlayer p) {
+        Path path = on(p, floor(p));
+        gain(p, Attributes.LUCK, path.luck(), AttributeModifier.Operation.ADD_VALUE);
+        gain(p, Attributes.ARMOR, path.armour(), AttributeModifier.Operation.ADD_VALUE);
+        gain(p, Attributes.ATTACK_DAMAGE, path.damage(), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         AttributeInstance a = p.getAttribute(TensuraAttributes.MAGICULE_REGENERATION_MULTIPLIER);
         if (a == null) return;
         boolean want = cursed(p, Curse.DRAINED);
@@ -288,7 +313,7 @@ public final class DungeonPaths {
 
     private static int say(CommandSourceStack src, ServerPlayer p) {
         State s = state(p);
-        src.sendSuccess(() -> Component.literal(p.getGameProfile().getName() + ": path " + s.path().id() + " on floor " + s.floor() + ", weaker healing until floor " + s.weakUntil()
+        src.sendSuccess(() -> Component.literal(p.getGameProfile().getName() + ": path " + s.path().id() + " from floor " + s.floor() + (everyFloor() ? " (that floor only)" : " to " + PathRules.bossFloor(s.floor())) + ", weaker healing until floor " + s.weakUntil()
                 + ", curse " + (s.curse() == null ? "none" : s.curse().id() + " until floor " + s.curseUntil()) + (on() ? "" : " (paths are switched off)")).withStyle(ChatFormatting.AQUA), false);
         return 1;
     }
