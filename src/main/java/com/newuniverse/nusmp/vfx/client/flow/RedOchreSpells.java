@@ -402,6 +402,7 @@ final class RedOchreSpells extends MagicArt {
 
     /** The clay armour both war pages forge: two painted shoulder plates that come up and ride round you. */
     private static void shoulders(MagicMesh m, float t, float left) {
+        if (Math.abs(m.eye(0)) < 0.7f && Math.abs(m.eye(2)) < 0.6f) return;                                    // they would sweep through the wearer's own view
         float come = ease((t - 3) / 10);
         for (int s = -1; s <= 1; s += 2) {
             float a = t * 0.045f + s * PI / 2;
