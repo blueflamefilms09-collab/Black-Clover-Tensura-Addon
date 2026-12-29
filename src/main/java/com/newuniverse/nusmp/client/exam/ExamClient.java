@@ -96,7 +96,7 @@ public final class ExamClient {
     private static void hud(GuiGraphics g) {
         if (now == null || now.get(0) == CARD || test() == null && now.get(0) != LAST) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.screen instanceof ExamCardScreen) return;
+        if (mc.options.hideGui || mc.screen instanceof ExamCardScreen || com.newuniverse.nusmp.client.ui.move.GuiMove.hidden("exam_line")) return;
         int a = now.get(5), b = now.get(6), c = now.get(7), x = g.guiWidth() / 2 - 88;
         String title, line;
         float bar;
@@ -113,6 +113,7 @@ public final class ExamClient {
                 default -> { line = c == 0 ? "Right click the pot: plant the seed" : b == 1 ? "Leaves up: thirsty, pour!" : "Leaves down: full, wait"; bar = a / (float) ExamRules.STEPS; }
             }
         }
+        boolean moved = com.newuniverse.nusmp.client.ui.move.GuiMove.apply(g, "exam_line", x, 22, 176, 34);
         SealKit.plate(g, x, 22, 176, 34, 8, GrimoireSkin.PARCHMENT, GrimoireSkin.BRASS, 0.94f);
         String time = left() / 60 + ":" + (left() % 60 < 10 ? "0" : "") + left() % 60;
         g.drawString(mc.font, title, x + 10, 27, 0xFF000000 | GrimoireSkin.INK, false);
@@ -120,6 +121,7 @@ public final class ExamClient {
         g.drawString(mc.font, line, x + 10, 38, 0xFF000000 | GrimoireSkin.DIM, false);
         g.fill(x + 10, 49, x + 166, 52, 0xFF000000 | GrimoireSkin.CARD);
         g.fill(x + 10, 49, x + 10 + Math.round(156 * Math.max(0, Math.min(1, bar))), 52, 0xFF000000 | GrimoireSkin.GREEN);
+        com.newuniverse.nusmp.client.ui.move.GuiMove.end(g, moved);
     }
 
     // ------------------------------------------------------------------------------------------------ the things of the tests
