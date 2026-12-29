@@ -13,3 +13,4 @@ patina_step SHAKUDO_FX1=cast:22
 inlay_snare SHAKUDO_FX2=zone
 black_gold_wave SHAKUDO_FX3=front*4:24
 gilded_kiln SHAKUDO_FX2=zone MAGIC_CIRCLE=hide
+ultimate_shakudo SHAKUDO_FX2=hide SHAKUDO_FX3=hide +front~s:212

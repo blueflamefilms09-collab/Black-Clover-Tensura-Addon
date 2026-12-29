@@ -1,6 +1,6 @@
 # Shakudo Magic wiring
 
-* `ShakudoSpells.java` goes next to the other MagicArt classes; `MagicArts.ALL` gets `"shakudo" -> ShakudoSpells::new`; `spell_arts.txt` gets the line `@ shakudo book_shakudo` and then the lines of `rows.txt`.
+* `HqShakudo.java` goes next to the other MagicArt classes; `MagicArts.ALL` gets `"shakudo" -> ShakudoSpells::new`; `spell_arts.txt` gets the line `@ shakudo book_shakudo` and then the lines of `rows.txt`.
 * Copy `assets/anime_multiverse/paint_figures/shakudo_*.txt`; `tex/magic_kit_draft.png` is this folder's kit picture (no own see-through picture). Figures are made by `models.py` (Blender, `build.sh`; none from Blockbench).
 * Figures (faces): tsuba 228, dragon head 311, dragon body piece 42, jackal 193, crane 164, kiln 278, small furnace 51, fist 113, armour pieces 278, cross spear 122, knife 38, cloud curl 119.
 * Worst drawing: attribute_domain 2202 faces, attribute_cut 1655, gilded_kiln 1394, attribute_field 1369; gilded_darts 195 a dart. No entities, no packets beyond what the pages already send.
@@ -23,3 +23,6 @@
 * The dragon's head is busy with gold at distance and its antlers and whiskers blur together.
 * The golem's ring of ingot slabs is plainer than the rest.
 * The wave takes about 10 ticks to reach 8 blocks while the damage is instant.
+
+## This round
+The earlier drawings are kept unchanged; class renamed to HqShakudo. New: ultimate_shakudo: great blades drawn out of a black lacquer floor igniting in black and gold fire at about 150. One 8-tick darkening at the strike. Earlier counts in the notes above (pages, 'all but the ultimate') are from before.

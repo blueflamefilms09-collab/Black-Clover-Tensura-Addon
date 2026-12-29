@@ -7,9 +7,9 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Shakudo Magic, one drawing for each spell: black-violet lacquered alloy with gold inlay (sword guards, dragons, cranes, waves, clouds, a kiln, armour). */
-final class ShakudoSpells extends MagicArt {
+final class HqShakudo extends MagicArt {
     private static final String[] PAGES = {"attribute_bolt", "attribute_cut", "attribute_field", "attribute_domain", "attribute_guard", "shakudo_lance", "shakudo_golem", "shakudo_bulwark",
-            "shakudo_plate_armor", "shakudo_colossus", "gilded_darts", "patina_step", "inlay_snare", "black_gold_wave", "gilded_kiln"};
+            "shakudo_plate_armor", "shakudo_colossus", "gilded_darts", "patina_step", "inlay_snare", "black_gold_wave", "gilded_kiln", "ultimate_shakudo"};
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure TSUBA = new PaintFigure("shakudo_tsuba", KIT), DRAGON = new PaintFigure("shakudo_dragon", KIT), SCALE = new PaintFigure("shakudo_scale", KIT),
             JACKAL = new PaintFigure("shakudo_jackal", KIT), CRANE = new PaintFigure("shakudo_crane", KIT), KILN = new PaintFigure("shakudo_kiln", KIT), FIST = new PaintFigure("shakudo_fist", KIT),
@@ -17,6 +17,8 @@ final class ShakudoSpells extends MagicArt {
     private static final int BLACK = 0xFF120B1A, VIOLET = 0xFF4A345C, SHEEN = 0xFF9A78BA, DEEP = 0xFF9A5E12, GOLD = 0xFFFFCE4A, PALE = 0xFFFFF2B8, WHITE = 0xFFFFFFFF, HOT = 0xFFFF8A1E, GREEN = 0xFF3E8A74;
 
     @Override String[] pages() { return PAGES; }
+    @Override float blow(int spell, float dur) { return spell == 15 && dur > 150 + 20 ? 150 : -1; }
+    static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 
     // ------------------------------------------------------------------ helpers
     private static void fig(MagicMesh m, PaintFigure f, float x, float y, float z, float size, float yaw, float tip, float left) {
@@ -212,6 +214,7 @@ final class ShakudoSpells extends MagicArt {
             case 12 -> snare(m, t, dur, r);
             case 13 -> wave(m, t, dur, r);
             case 14 -> kiln(m, t, dur, r);
+            case 15 -> ultimate(m, t, dur, r);
             default -> { return false; }
         }
         return true;
@@ -546,5 +549,41 @@ final class ShakudoSpells extends MagicArt {
         ripple(m, 0, 0.25f, 0, 0, 1, 0, 2.8f * s, e * 1.3f, GOLD); ripple(m, 0, -0.85f, 0, 0, 1, 0, 2.2f * s, e * 1.1f, PALE);
         if (t < 5) m.light(0, 0.3f, 0, 1.3f * s, PALE, 1 - t / 5);
         sparks(m, 0, 0.3f, 0, 2.6f * s, e * 1.2f, 18, 13, PALE, GOLD); leaves(m, 0, 0.3f, 0, 2.3f * s, e, 12, 0.15f * s, 1);
+    }
+    // ------------------------------------------------------------------ Ultimate: Black Gold Flame
+    /** Black lacquer spreads over the field, great blades are drawn up out of it ring by ring (0..150), then all of them ignite in black and gold fire. */
+    private void ultimate(MagicMesh m, float t, float dur, float r) {
+        float age = t - 150, left = 1 - smooth((t - dur + 14) / 14), open = ease(t / 30), heat = smooth((t - 150 + 50) / 50);
+        floor(m, 0.04f, 0, r * 0.95f * open, 32, alpha(BLACK, 0.5f * left), alpha(BLACK, 0.92f * left));
+        band(m, 0.08f, r * 0.95f * open, 0.45f, GOLD, left); band(m, 0.1f, r * 0.62f * ease((t - 15) / 30), 0.2f, GOLD, left); band(m, 0.11f, r * 0.3f * ease((t - 25) / 30), 0.14f, PALE, left);
+        for (int i = 0; i < 8; i++) {                                     // inlay lines from the middle out
+            float a = i * TAU / 8 + 0.2f, g = ease((t - 20 - i * 3) / 40);
+            for (int k = 0; k < 4; k++) { float q = r * 0.95f * g * k / 3, b = a + (k % 2 == 0 ? 0.07f : -0.07f); X[k] = cos(b) * q; Y[k] = 0.13f; Z[k] = sin(b) * q; }
+            if (g > 0) wire(m, 4, 0.07f, GOLD, left);
+        }
+        for (int ring = 0; ring < 2; ring++) {
+            int n = ring == 0 ? 6 : 10; float q = r * (ring == 0 ? 0.45f : 0.82f);
+            for (int i = 0; i < n; i++) {                                 // the blades, drawn one after the other
+                float a = i * TAU / n + ring * 0.3f, up = ease((t - 30 - ring * 40 - i * 6) / 14), x = cos(a) * q, z = sin(a) * q;
+                if (up <= 0) continue;
+                float k = ring == 0 ? 0.17f : 0.21f, tall = 33 * k;
+                PaintFigure.rest(); PaintFigure.bend(0, -PI / 2 + 0.12f * sin(i * 2.6f), 0, 0); fig(m, KNIFE, x, -tall * 0.55f + tall * 0.9f * up, z, k, -a + PI / 2, 0, left);
+                if (up < 1) hoop(m, 0.14f, x, z, 1, 0, 0, 1.2f * up, 0.06f, 0.03f, t * 0.2f, 12, DEEP, PALE, left * (1 - up * up));
+                float lit = span(t, 150 - 40 + i * 2 + ring * 8, 150 - 24 + i * 2 + ring * 8, 150 + 24, 150 + 44) * (age >= 0 ? 1.7f : 0.7f);
+                if (lit > 0.05f) { tongue(m, x, z, tall * 0.85f * lit, 0.75f * lit, t, i + ring * 20, BLACK, VIOLET); tongue(m, x + 0.15f, z - 0.15f, tall * 0.55f * lit, 0.45f * lit, t + 7, i + ring * 30, 0xFFD85408, 0xFFFFE060); }
+            }
+        }
+        float high = 10 + 0.3f * sin(t * 0.08f), big = ease((t - 60) / 40) * (1 - smooth((age - 8) / 16));
+        if (big > 0.02f) { PaintFigure.rest(); PaintFigure.bend(0, 0, 0, t * 0.04f); fig(m, TSUBA, 0, high, 0, 0.26f * big, 0, PI / 2, left); }
+        if (age >= -40 && age < 0 && big > 0.02f) for (int i = 0; i < 6; i++) { float a = i * TAU / 6 + t * 0.05f; shard(m, 0, high, 0, cos(a), -0.3f, sin(a), 4.2f, 4.2f + 2.5f * heat, 0.22f, left); }
+        if (age < 0) return;
+        float h = clamp(age / 24);
+        for (int i = 0, k = m.some(36, 18); i < k; i++) {                  // the ring of fire that runs out
+            float a = i * TAU / k, q = r * ease(age / 20), x = cos(a) * q, z = sin(a) * q;
+            if (h < 1 && q > 4.5f) tongue(m, x, z, (4.2f + 2 * rnd(i, 3)) * (1 - h), 0.8f * (1 - h * 0.5f), t, i + 60, i % 2 == 0 ? BLACK : 0xFFD85408, i % 2 == 0 ? VIOLET : 0xFFFFD040);
+        }
+        if (Math.abs(m.eye(0)) + Math.abs(m.eye(2)) > 4) for (int i = 0, k = m.some(5, 3); i < k; i++) { float a = i * TAU / k, q = i == 0 ? 0 : r * 0.22f; tongue(m, cos(a) * q, sin(a) * q, 9 * ease(age / 6) * (1 - smooth((age - 20) / 24)), 1.5f * (1 - h * 0.6f), t + i * 5, i + 90, i % 2 == 0 ? BLACK : 0xFFC2400C, i % 2 == 0 ? VIOLET : 0xFFFFD040); }
+        leaves(m, 0, 6, 0, r, clamp(age / 34), 60, 0.5f, left);
+        band(m, 0.2f, r * 1.02f * ease(age / 12), 1.6f * (1 - h) + 0.1f, PALE, 1 - h);
     }
 }
