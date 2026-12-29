@@ -10,7 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 
-/** Server smoke tests {@code works.cotton}, {@code works.food}, {@code works.blood}: each calls what the switch calls, whatever the switch says. */
+/** Server smoke tests {@code works.cotton}, {@code works.food}, {@code works.blood}, {@code works.aim}: each calls what the switch calls, whatever the switch says. */
 final class MagicWorkSelfTests {
     private MagicWorkSelfTests() {}
 
@@ -18,6 +18,14 @@ final class MagicWorkSelfTests {
         SelfTests.register("works.cotton", s -> with(s, MagicWorkSelfTests::cotton));
         SelfTests.register("works.food", s -> with(s, MagicWorkSelfTests::food));
         SelfTests.register("works.blood", s -> with(s, MagicWorkSelfTests::blood));
+        SelfTests.register("works.aim", s -> with(s.overworld(), new Vec3(0.5, 250, 0.5), MagicWorkSelfTests::aim));      // the spawn chunks: a creature is only found where the world ticks
+    }
+
+    private static Result aim(ServerLevel level, ServerPlayer p, Mob foe) {
+        p.setYRot(0); p.setYHeadRot(0); p.setXRot(5);
+        if (GrimoireBook.aimAt(p, 24).distanceTo(foe.position()) > 0.01) return Result.fail("the spell does not fall on the foe");
+        p.setYRot(180); p.setYHeadRot(180);
+        return GrimoireBook.aimAt(p, 24).distanceTo(foe.position()) > 10 ? Result.ok("on the foe looked at, else straight ahead") : Result.fail("it falls on a foe behind the caster");
     }
 
     private interface Test { Result run(ServerLevel level, ServerPlayer p, Mob foe); }
@@ -25,7 +33,10 @@ final class MagicWorkSelfTests {
     private static Result with(MinecraftServer server, Test test) {
         ServerLevel level = server.getLevel(ArcArena.DIMENSION);
         if (level == null) return Result.fail("no arena dimension");
-        Vec3 at = new Vec3(3000.5, 100, 3000.5);                  // nothing stands there
+        return with(level, new Vec3(3000.5, 100, 3000.5), test);                  // nothing stands there
+    }
+
+    private static Result with(ServerLevel level, Vec3 at, Test test) {
         ServerPlayer p = SelfTests.standIn(level, "magic_works", at.x, at.y, at.z);
         Mob foe = EntityType.ZOMBIE.create(level);
         if (foe == null) return Result.fail("no zombie");

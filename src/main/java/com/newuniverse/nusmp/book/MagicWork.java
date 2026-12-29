@@ -28,7 +28,7 @@ public final class MagicWork {
     private MagicWork() {}
 
     private static final Map<String, ModConfigSpec.BooleanValue> SWITCHES = new LinkedHashMap<>();
-    static { SWITCHES.put("cotton", MagicWorkConfig.COTTON); SWITCHES.put("food", MagicWorkConfig.FOOD); SWITCHES.put("blood", MagicWorkConfig.BLOOD); }
+    static { SWITCHES.put("cotton", MagicWorkConfig.COTTON); SWITCHES.put("food", MagicWorkConfig.FOOD); SWITCHES.put("blood", MagicWorkConfig.BLOOD); SWITCHES.put("aim", MagicWorkConfig.AIM); }
 
     public static void init(ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, MagicWorkConfig.SPEC, "anime_multiverse/magic-functions-server.toml");

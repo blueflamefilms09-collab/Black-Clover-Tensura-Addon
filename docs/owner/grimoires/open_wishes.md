@@ -140,3 +140,5 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 ## 29 December, 17:01 (typed by the owner)
 - **Yuno's forms:** the newer all-green redesigns (drafts `hq_spirit`, sent 29 December 13:58) go into the mod for all forms. Spirit of Zephyr is a half of THAT design and has to look finished. The mod's old cloth coat cut in half is wrong ("it looks like it's half cloth") and is only kept behind a setting. Weapons stay as they are.
 - "Can you pull and push everything that you have so far to the main chat?": done the way of slice 46 (main line merged into this lane, tested, pushed, handed to the main chat).
+
+- QUESTION 29 Dec: may spells that fall "where you look" land on the foe you look at (`functions.aim`)? Today they pass through and land far behind.

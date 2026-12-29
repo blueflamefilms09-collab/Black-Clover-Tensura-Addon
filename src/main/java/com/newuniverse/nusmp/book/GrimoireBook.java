@@ -553,7 +553,14 @@ public abstract class GrimoireBook extends Skill {
     /** Point under the crosshair (block hit or max range). */
     public static Vec3 aim(ServerPlayer p, double range) {
         Vec3 zoneAim = com.newuniverse.nusmp.mana.zone.ZoneCast.aimOverride(p);      // Mana Zone upgrade: the point aimed at inside the zone
-        return zoneAim != null ? zoneAim : p.pick(range, 1f, false).getLocation();
+        if (zoneAim != null) return zoneAim;
+        return MagicWorkConfig.on(MagicWorkConfig.AIM) ? aimAt(p, range) : p.pick(range, 1f, false).getLocation();
+    }
+
+    /** The feet of the creature under the crosshair, else the point {@link #aim} always gave. */
+    static Vec3 aimAt(ServerPlayer p, double range) {
+        LivingEntity t = target(p, range);
+        return t != null ? t.position() : p.pick(range, 1f, false).getLocation();
     }
 
     public static List<LivingEntity> around(ServerPlayer p, Vec3 c, double r0) {
