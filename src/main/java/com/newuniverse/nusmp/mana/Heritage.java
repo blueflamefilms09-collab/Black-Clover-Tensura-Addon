@@ -183,7 +183,7 @@ public final class Heritage {
     }
 
     /** Multiplies spell costs. */
-    public static double socialCost(Player p) { return social(p, Effect.SPELL_COST); }
+    public static double socialCost(Player p) { return social(p, Effect.SPELL_COST) * com.newuniverse.nusmp.exam.EmptyRoad.cost(p); }
 
     /** Multiplies spell damage. */
     public static double socialPower(Player p) { return social(p, Effect.SPELL_POWER); }

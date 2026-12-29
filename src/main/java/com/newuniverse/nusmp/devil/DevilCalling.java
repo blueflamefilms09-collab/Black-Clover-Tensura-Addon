@@ -37,7 +37,7 @@ public final class DevilCalling {
         DevilContract c = DevilStore.peek(p);
         if (!DevilCallingRules.eligibleToHold(p.isAlive(), p.isSpectator(), c != null && c.ritual != null, c != null && DevilRituals.offerOpen(c, now), DevilOfferHold.holding(p))) return;
         p.getPersistentData().putLong(LAST, now);
-        if (!DevilCallingRules.wins(DevilConfig.callingPercent(), p.getRandom().nextDouble())) return;
+        if (!DevilCallingRules.wins(Math.min(100, DevilConfig.callingPercent() * com.newuniverse.nusmp.exam.EmptyRoad.calling(p)), p.getRandom().nextDouble())) return;
         WorldDevil d = pick(p);
         if (d != null && DevilConfig.enabled()) DevilOfferHold.hold(p, d, now);
     }

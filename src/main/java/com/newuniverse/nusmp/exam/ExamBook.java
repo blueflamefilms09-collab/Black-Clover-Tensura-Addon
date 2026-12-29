@@ -10,7 +10,7 @@ import java.util.function.Consumer;
 
 /**
  * What a player keeps of the exam, inside the profile ({@code tower.exam}): known, passed, reason, squad, best (points), hands (bits, until a squad is picked), next (game time of the next try), last (the last
- * rival), casts, paid (the stars were given).
+ * rival), casts, paid (the stars were given), road ({@link EmptyRoad}).
  */
 public final class ExamBook {
     private ExamBook() {}

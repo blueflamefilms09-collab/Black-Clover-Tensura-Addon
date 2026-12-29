@@ -21,7 +21,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 | Magics with a real thing in the hand (dice, Game) | partly | Painting has its easel and brush; dice are only drawn |
 | Sealing's crack marks on the target's own body; the new picture of the ultimate | built in, **switched off** (`newLooks.sealing`) | Not seen in a game; until it is on, the game shows the old picture with the new crush |
 | Salamander, big and small, like Veldanava's dragon | not done in the game | Second draft and its files are ready |
-| The Magic Knights Entrance Exam, finished and working | partly | All five tests, the captains' hands, the result screen, squads and stars are in the code, not seen in a game. The empty road, the coliseum in the world and the squad gifts follow |
+| The Magic Knights Entrance Exam, finished and working | partly | All five tests, the captains' hands, the result screen, squads and stars and the empty road are in the code, not seen in a game. The coliseum in the world and the squad gifts follow |
 
 ## 2. Waiting for your answer
 

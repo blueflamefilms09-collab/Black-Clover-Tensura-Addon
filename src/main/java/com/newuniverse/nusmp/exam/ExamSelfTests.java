@@ -18,6 +18,7 @@ final class ExamSelfTests {
         SelfTests.register("exam.rules", ExamSelfTests::rules);
         SelfTests.register("exam.session", ExamSelfTests::session);
         SelfTests.register("exam.tests", ExamSelfTests::tests);
+        SelfTests.register("exam.empty", ExamSelfTests::empty);
         SelfTests.register("exam.build", ExamSelfTests::build);
     }
 
@@ -117,6 +118,35 @@ final class ExamSelfTests {
             for (int i = 0; i < 1000 && !seed.done; i++) { if (seed.b == 1) seed.spell(p); seed.tick(p); }
         } finally { seed.close(p); }
         return seed.a == ExamRules.STEPS && arena.getBlockState(seed.pot).isAir() ? Result.ok("ring, wall and seed work and leave nothing behind") : Result.fail("the seed reached step " + seed.a);
+    }
+
+    /** The empty road: no sprout, one answer, a contract that starts higher and dearer spells; cleared, a normal player again. */
+    private static Result empty(MinecraftServer server) {
+        ServerLevel arena = server.getLevel(ArcArena.DIMENSION);
+        if (arena == null) return Result.fail("no arena dimension");
+        Vec3 mid = ExamPlace.at(3, 0, 0, 0);
+        ServerPlayer p = player(arena, "exam_empty", mid);
+        ExamTask.Growing seed = new ExamTask.Growing(arena, 3, mid, p);
+        try {
+            double cost = com.newuniverse.nusmp.mana.Heritage.socialCost(p);
+            EmptyRoad.set(p, EmptyRoad.DRY);
+            seed.dry = EmptyRoad.dry(p, false);
+            seed.use();
+            for (int i = 0; i < 300; i++) { if (seed.b == 1) seed.spell(p); seed.tick(p); }
+            if (!seed.dry || seed.a != 0 || seed.percent() != 0) return Result.fail("the seed moved for the empty road");
+            if (EmptyRoad.gain(p) != 1) return Result.fail("the road was taken without an answer");
+            if (!EmptyRoad.answer(p, true) || EmptyRoad.answer(p, false)) return Result.fail("not exactly one answer");
+            var c = new com.newuniverse.nusmp.devil.DevilContract();
+            c.devil = "any";
+            EmptyRoad.signed(p, c, "any");
+            if (com.newuniverse.nusmp.devil.mastery.Mastery.on() && c.mastery < EmptyRoad.START) return Result.fail("the contract starts at " + c.mastery);
+            if (com.newuniverse.nusmp.mana.Heritage.socialCost(p) <= cost) return Result.fail("own spells cost the same");
+            EmptyRoad.set(p, "");
+            return EmptyRoad.taken(p) || EmptyRoad.dry(p, false) ? Result.fail("not cleared") : Result.ok("no sprout, one answer, contract at " + c.mastery + " percent");
+        } finally {
+            seed.close(p);
+            EmptyRoad.set(p, "");
+        }
     }
 
     /** A second and a half of building: it moves on, keeps to its budget and puts what the plan says. */

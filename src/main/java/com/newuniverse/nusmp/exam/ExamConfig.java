@@ -8,7 +8,7 @@ public final class ExamConfig {
 
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue ENABLED;
-    public static final ModConfigSpec.IntValue MIN_EP, MIN_CASTS, BLOCKS_PER_TICK, MAX_AT_ONCE, RETRY_MINUTES;
+    public static final ModConfigSpec.IntValue MIN_EP, MIN_CASTS, BLOCKS_PER_TICK, MAX_AT_ONCE, RETRY_MINUTES, EMPTY_ROAD;
     public static final ModConfigSpec.DoubleValue RIVAL_POWER;
 
     static {
@@ -21,6 +21,7 @@ public final class ExamConfig {
         MAX_AT_ONCE = b.comment("How many exams may run at the same time (8 players each).").defineInRange("maxAtOnce", 4, 1, 4);
         RETRY_MINUTES = b.comment("Minutes until the next try.").defineInRange("retryMinutes", 20, 0, 1440);
         RIVAL_POWER = b.comment("The rival's EP against the player's.").defineInRange("rivalPower", 1.0, 0.3, 2.0);
+        EMPTY_ROAD = b.comment("Of 100 players, how many have no feeling for mana (the empty road, rolled once). 0 = nobody, and who took it is a normal player.").defineInRange("emptyRoadPercent", 3, 0, 100);
         b.pop();
         SPEC = b.build();
     }

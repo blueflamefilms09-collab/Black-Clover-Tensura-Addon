@@ -192,6 +192,7 @@ public final class ExamDirector {
         });
         say(p, "You have " + points + " of 100 points. " + (s.hands == 0 ? "No captain raises a hand. Try again in " + ExamConfig.get(ExamConfig.RETRY_MINUTES) + " minutes." : "Hands: " + Integer.bitCount(s.hands) + " of 9."));
         ExamNet.send(p, new ExamNet.Result(java.util.stream.Stream.concat(java.util.Arrays.stream(s.percent).mapToObj(v -> (int) Math.round(v)), java.util.stream.Stream.of(points)).toList(), s.hands, first ? stars : 0));
+        EmptyRoad.ask(p);
         if (s.hands == 0) return;
         if (first) MultiverseProfile.addStars(p, stars);
         NusmpEvents.fire(p, "exam.passed");

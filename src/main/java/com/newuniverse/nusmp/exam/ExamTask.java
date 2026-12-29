@@ -189,6 +189,8 @@ abstract class ExamTask {
         final BlockPos pot;
         private final ExamRules.Seed seed;
         private int pour;
+        /** The empty road: whatever is poured, nothing grows. */
+        boolean dry;
 
         Growing(ServerLevel level, int copy, Vec3 mid, ServerPlayer p) {
             super(level, copy, mid);
@@ -214,7 +216,8 @@ abstract class ExamTask {
             if (pour > 0) pour--;
             if (pours) TensuraBridge.drainMagicule(p, 0.02 / 20);
             int was = a;
-            if (seed.tick(pours)) ping(p, seed.step > was ? SoundEvents.BONE_MEAL_USE : seed.step < was ? SoundEvents.CROP_BREAK : SoundEvents.AZALEA_LEAVES_STEP, 1f);
+            if (seed.tick(pours) && !dry) ping(p, seed.step > was ? SoundEvents.BONE_MEAL_USE : seed.step < was ? SoundEvents.CROP_BREAK : SoundEvents.AZALEA_LEAVES_STEP, 1f);
+            if (dry) seed.step = 0;
             a = seed.step;
             b = seed.thirsty ? 1 : 0;
             done = a >= ExamRules.STEPS;
