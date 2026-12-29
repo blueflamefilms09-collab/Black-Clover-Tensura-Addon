@@ -1,37 +1,18 @@
-# Demon Ice Magic: DemonIceSpells
+# Wiring (nothing here is done; no damage, timing or text was changed)
+Class HqDemonIce, all 16 pages. Models paint_figures/demon_ice_{giant,comet,link}.txt + tex/magic_kit_draft.png (Blender, models.py; the same script paints the ice with pic.py). Keep the sheet whole and unfiltered (nearest).
 
-15 pages, rows in `rows.txt` (checked with `test/RowsCheck.java`: 15 rows, 0 bad). `ultimate_demonice` is left to the other system.
+How the ice is made: real crystals with flat sides, no two alike, each side lit for itself; black and deep at the foot, pale at the point, white on every edge. Ice never fades here: it shoots up a little too far in 1.6 ticks, stands still, and breaks or sinks.
 
-## Figures and pictures
-- 9 own Blender figures (`models.py`), in `assets/anime_multiverse/paint_figures/demon_ice_*.txt`:
-  head (horned frost skull), splinter, lance, jaw, fang, hand, comet, tree, horn.
-- One sheet: `tex/magic_kit_draft.png`. No separate see-through picture.
-- Family look: black-navy ice with rime-white edges, horned and fanged shapes, slit eyes that open. Own designs.
-
-## Needs code
-- black_comet: the real meteor entity (MeteorFall, `demon_ice.black_comet`) falls at a random angle on top of the drawn comet.
-  Skip the meteor for this spell (the old delayed path) or drop the comet part of the drawing.
-- demonic_frost_body: the effect follows the player but does not turn with the body, so wings, horns and tail wheel round him.
-  A real worn form needs worn-model code.
-- shards / fangs: only the first bolt of the volley is drawn (`!`); the fan in the drawing does not follow walls or early hits.
+- **shards / fangs**: the first bolt of the volley draws all of them (`!`), so the fan does not follow a hit on a single shard.
+- **demon_ice_wall**: the slabs stand round the 24 real blocks for their 200 ticks and hide them; if the blocks go earlier, shorten `front:200`.
+- **demon_ice_body**: follows the caster, does not turn with the body, so nothing is worn: a skin closes from the feet up (0-6), bursts at 9, afterwards only frost at the feet. The caster sees nothing in the middle of the view.
+- **demon_ice_shatter**: cracks run for 4.5 ticks, then the burst (blow 5). The damage is at 0. The second hit of absolute zero (power 1) uses the same picture; power above 1.3 draws only the ring that runs out.
+- **demon_ice_comet**: the real meteor (`demon_ice.black_comet`) still falls on top of the drawn one: skip one of the two.
+- **ultimate_demonice**: `+front~s:272`: the frozen one rises behind the caster from tick 58, eyes at 92, fists at 181; spires break from 225 on. If the cast breaks off, the usual packet ends it.
+- blow(): shatter 5, comet 0 (burst only), zero 58, ultimate 181.
 
 ## Sources
-- `.github/wiki/demon_ice_magic.txt` (repo copy, general description only); `docs/magic/basic_grimoires.md` and
-  `docs/magic/pages15_batch2.md`: these pages are the mod's own, no anime spell of that name.
-- Search summaries of blackclover.fandom.com (Lilith; Nacht vs. Lilith and Nahamah) and a Japanese search: Lilith uses
-  barrages of shards, waves of frost and blizzards. The fandom page itself could not be fetched (HTTP 402).
-- Every spell's shape comes from what its code does.
+Card demon_ice in magic_cards/A.md, repo wiki copy (.github/wiki/demon_ice_magic.txt), docs/design/devil_pack/magic_lilith.json. No named spell is known: names and forms are the mod's own. Colour in the source not found; black ice with white edges is the mod's choice. The giant is an own design, no character.
 
-## Not happy with
-- From right behind the caster at 10 blocks the player model hides much of the small hits (shards, soul shatter, fangs,
-  lance) and the frozen-soul block.
-- The lance from behind is a star of collars; the shaft itself only shows from the side.
-- frost_wave seen from the side is a plain sheet with a few dark spots.
-- glacier_slide's lingering floor eye cannot be seen at a low angle.
-- absolute_zero and eternal_winter are wide: from inside, their nearest pieces run off the screen edges. eternal_winter
-  (2136) is the closest to the 2300 face limit.
-- Nothing was seen in the game: movement, first person, `front` turning and several casts at once are unchecked.
-
-## Later repairs
-- Shard hit is now a six-armed snowflake that turns to the viewer; the lance hit is a ward of hexagonal panes pierced by the lance (rows: DEMON_ICE_FX3=frontburst).
-- Frost wave has white ridges and blades on its back, the lance has heavier collars with hoops, the frozen-soul block is larger with a pointed cap.
+## Seen in still pictures only
+Movement, sound and feel in the game were not seen. Behind the wall the caster looks straight at ice (as with the real blocks).
