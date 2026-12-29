@@ -97,7 +97,7 @@ for name, (faces, reach, low) in MODELS.items():
     java.append(f'    static final short[] {name.upper()}_AT = {{{", ".join(map(str, starts))}}};\n    static final Props.Model {name.upper()} = Props.read({len(faces)}, {parts}, "{cut}");')
     mesh.from_pydata(vs, [], fs); l = mesh.uv_layers.new(name="sheet"); [setattr(l.data[i], "uv", x) for i, x in enumerate(us)]; o = bpy.data.objects.new(name, mesh); bpy.context.collection.objects.link(o); w = max(abs(v[0]) for v in vs) + 1; cx += w; o.location = (cx, 0, 0); cx += w
 if len(java) and sum(map(len, java)) < 60000 or True: open(sys.argv[1], "w").write("\n".join(java + ["}", ""]))
-Image.fromarray(sheet.clip(0, 255).astype("uint8"), "RGBA").save(sys.argv[2] + "/magic_kit_dawnknight.png"); K.sigil().save(sys.argv[2] + "/magic_sign_dawnknight.png")
+Image.fromarray(sheet.clip(0, 255).astype("uint8"), "RGBA").save(sys.argv[2] + "/magic_kit_dawnknight.png"); K.sign().save(sys.argv[2] + "/magic_sign_dawnknight.png")
 img = bpy.data.images.load(os.path.abspath(sys.argv[2] + "/magic_kit_dawnknight.png")); img.pack(); mt = bpy.data.materials.new("kit"); mt.use_nodes = True; t = mt.node_tree.nodes.new("ShaderNodeTexImage"); t.image = img; t.interpolation = "Closest"; mt.node_tree.links.new(t.outputs[0], mt.node_tree.nodes["Principled BSDF"].inputs["Base Color"]); [o.data.materials.append(mt) for o in bpy.data.objects]
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "kit.blend"), compress=True)
 if len(sys.argv) > 3: exec(open(os.path.join(HERE, "view.py"), encoding="utf8").read())

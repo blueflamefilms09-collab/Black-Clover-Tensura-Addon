@@ -1,4 +1,4 @@
-"""Paints the two pictures of the Dawnbreaker's magic: magic_kit_dawnknight.png (256x256, the sheet of his solid things, his sunlight and the night it peels off) and magic_sign_dawnknight.png (the sigil of Sunrise Reckoning, white on transparent).
+"""Paints the two pictures of the Dawnbreaker's magic: magic_kit_dawnknight.png (256x256, the sheet of his solid things, his sunlight and the night it peels off) and magic_sign_dawnknight.png (512x512, white on transparent: the sigil of Sunrise Reckoning and all his light, LIGHT).
 The upper part holds the pictures with a fixed place (AT); below it every face of every model gets its own painted patch (skin(), called by make_kit.py).
   python3 -B paint_kit.py <folder>   paints the sigil and a sheet with the fixed pictures only"""
 import math, os, sys
@@ -128,5 +128,53 @@ def sigil():
     for r, w in ((.52, 9), (.44, 6), (.34, 5)): y = y0 - .03 - (.52 - r) * .9; x = math.sqrt(max(0, .57 ** 2 - y * y)) * r / .52 * .97; d.line([P(-x, y), P(x, y)], 230, w)
     d.polygon([P(-.05, y0 - .20), P(.05, y0 - .20), P(.05, y0 - .30), P(0, y0 - .42), P(-.05, y0 - .30)], outline=255, width=7); d.line([P(0, y0 - .2), P(0, y0 - .40)], 220, 5)
     a = np.asarray(b, float); a = np.maximum(a, np.asarray(b.filter(ImageFilter.GaussianBlur(7)), float) * .6); a = np.asarray(Image.fromarray(a.clip(0, 255).astype("uint8")).resize((256, 256), Image.LANCZOS)); return Image.fromarray(np.dstack([np.full((256, 256, 3), 255, "uint8"), a]).astype("uint8"), "RGBA")
+# ------------------------------------------------------------------ the light: soft pictures with see-through edges, beside the sigil on one sheet of 512; white, only their height (alpha) counts: low = deep orange and thin, high = pale gold
+LIGHT = {"silk": (256, 0, 64, 256), "wisp0": (320, 0, 64, 128), "wisp1": (320, 128, 64, 128), "night": (384, 0, 128, 256), "lick": (0, 256, 256, 128), "veil": (0, 384, 256, 128), "shaft": (256, 256, 128, 128), "wave": (256, 384, 128, 128), "seal": (384, 256, 128, 128), "cracks": (384, 384, 64, 128), "brand": (448, 384, 64, 64), "mote": (448, 448, 48, 48), "plain": (498, 498, 12, 12)}
+def soft(x): x = np.clip(x, 0, 1); return x * x * (3 - 2 * x)
+def field(w, h, gx, gy, seed):
+    """smooth noise 0..1 with gx x gy knots that repeats at every edge"""
+    g = np.random.default_rng(seed).random((gy, gx)); Y, X = np.mgrid[0:h, 0:w]; u, v = (X + .5) / w * gx, (Y + .5) / h * gy; i, j = u.astype(int), v.astype(int); f, e = soft(u - i), soft(v - j); i2, j2 = (i + 1) % gx, (j + 1) % gy
+    return (g[j, i] * (1 - f) + g[j, i2] * f) * (1 - e) + (g[j2, i] * (1 - f) + g[j2, i2] * f) * e
+def at_(a, x): h, w = a.shape; Y = np.mgrid[0:h, 0:w][0]; x = x % w; i = x.astype(int) % w; f = x - x.astype(int); return a[Y, i] * (1 - f) + a[Y, (i + 1) % w] * f
+def light():
+    L = np.zeros((512, 512))
+    def put(k, a): x, y, w, h = LIGHT[k]; assert a.shape == (h, w), k; L[y:y + h, x:x + w] = np.clip(a, 0, 1)
+    def uv(w, h): Y, X = np.mgrid[0:h, 0:w]; return (X + .5) / w, 1 - (Y + .5) / h, X
+    # silk: long strands that run along the band
+    u, v, X = uv(64, 128); wob = (field(64, 128, 2, 2, 1) - .5) * 13; st = at_(field(64, 128, 9, 2, 2), X + wob) * .6 + at_(field(64, 128, 20, 3, 3), X + wob) * .4; e = np.abs(u * 2 - 1 + (field(64, 128, 2, 4, 4) - .5) * .22); a = soft((1 - e) / .95) * (.10 + 1.05 * soft((st - .16) / .72)); put("silk", np.concatenate([a, a]))
+    # the cloth of night: soft folds, soft hems, stars
+    u, v, X = uv(128, 128); wob = (field(128, 128, 2, 3, 11) - .5) * 14; a = .50 + (at_(field(128, 128, 7, 1, 12), X + wob) - .5) * .26; e = np.minimum(u, 1 - u); a *= soft(e / .13); r = np.random.default_rng(13); Y, X = np.mgrid[0:128, 0:128]
+    for _ in range(46): x, y, s = 14 + 100 * r.random(), 5 + 118 * r.random(), .7 + .9 * r.random() ** 3; a = np.maximum(a, 1.05 * np.exp(-((X - x) ** 2 + (Y - y) ** 2) / s ** 2))
+    put("night", np.concatenate([a, a]))
+    # licking flame: a frieze that repeats, and two single wisps
+    def flame(u, v, top, n1, n2, X, w): return soft((top - v) / .62) * (.26 + .72 * soft((n1 - .12) / .76)) - soft((v - .12) / .6) * .42 * n2
+    u, v, X = uv(256, 128); bend = 26 * v ** 1.5 + 9 * np.sin(v * 7) * v; hi = np.repeat((field(256, 1, 9, 1, 21) * .5 + field(256, 1, 23, 1, 22) * .5), 128, 0); hi = (hi - hi.min()) / np.ptp(hi); a = flame(u, v, .22 + .80 * at_(hi, X + bend) ** 1.3, at_(field(256, 128, 30, 2, 23), X + bend), at_(field(256, 128, 22, 7, 24), X + bend), X, 256); put("lick", a * soft(v / .10) * soft((1 - v) / .08))
+    for k in (0, 1):
+        u, v, X = uv(64, 128); s = 1 - 2 * k; x = u - .5 - s * (.20 * v ** 1.6 - .07 * np.sin(v * 6.5)); wide = .34 * soft(v / .16 + .35) * (1 - v) ** .72 + .005; e = np.abs(x) / wide; a = soft((1 - e) / .95) * (.28 + .74 * at_(field(64, 128, 9, 2, 31 + k), X - s * 20 * v ** 1.6)) - soft((v - .22) / .6) * .42 * at_(field(64, 128, 7, 8, 33 + k), X - s * 20 * v); put(f"wisp{k}", a * soft(v / .10) * soft((1 - v) / .05))
+    # a curtain of light: hangs from its upper edge, the lower hem is ragged and gone
+    u, v, X = uv(256, 128); st = field(256, 128, 52, 1, 41) * .5 + field(256, 128, 15, 1, 42) * .5; hem = .05 + .42 * np.repeat(field(256, 1, 17, 1, 43), 128, 0); put("veil", (.12 + .80 * soft((st - .18) / .64)) * soft((v - hem) / .75) * soft((1 - v) / .14))
+    # a shaft: strong at its foot, wider and thinner further out
+    u, v, X = uv(128, 128); x = (u * 2 - 1) / (.42 + .55 * v); a = np.exp(-(x * 1.9) ** 2) * (.30 + .74 * at_(field(128, 128, 15, 1, 51), (u * 2 - 1) / (.42 + .55 * v) * 52 + 64)) * (1 - v) ** .8 * soft(v / .05); put("shaft", a * soft((1 - np.abs(u * 2 - 1)) / .12))
+    # a breaker: strands that rise slantwise from the foot and gather in a bright crest, spray at its lip
+    u, v, X = uv(128, 128); st = at_(field(128, 128, 13, 1, 61), X + 34 * v) * .55 + at_(field(128, 128, 29, 1, 62), X + 40 * v ** 1.4) * .45; lip = .80 + .20 * np.repeat(field(128, 1, 9, 1, 63), 128, 0); put("wave", soft(v / .45) * soft((lip - v) / .30) * (.34 + .62 * soft((st - .2) / .6)) * (.72 + .28 * np.exp(-((v - .62) / .16) ** 2)))
+    # the stamp of the sun: drawn large, then made soft
+    def pen(n, f): N = n * 8; b = Image.new("L", (N, N)); f(ImageDraw.Draw(b), N); lo = np.asarray(b.resize((n, n), Image.LANCZOS), float) / 255; hi = np.asarray(b.filter(ImageFilter.GaussianBlur(N / n * 2.6)).resize((n, n), Image.LANCZOS), float) / 255; return np.minimum(.86, lo * .62 + hi * .55)
+    def seal(d, N):
+        c = N / 2; p = lambda r, a: (c + r * c * math.sin(a), c - r * c * math.cos(a)); T = math.tau
+        for r, w in ((.90, .045), (.80, .018), (.40, .04)): d.ellipse([c - r * c, c - r * c, c + r * c, c + r * c], outline=255, width=int(w * c))
+        for i in range(16): a = T * i / 16; r = .76 if i % 2 == 0 else .62; d.polygon([p(.45, a - .13), p(r, a), p(.45, a + .13)], 255 if i % 2 == 0 else 190)
+        d.ellipse([c - .20 * c, c - .20 * c, c + .20 * c, c + .20 * c], 230)
+    put("seal", pen(128, seal))
+    def brand(d, N):                                           # the brand of the verdict: the scales under a sword
+        q = lambda x, y: (N * (.5 + x * .46), N * (.5 - y * .46)); w = int(N * .05); d.line([q(0, -.9), q(0, .9)], 255, w + 6); d.line([q(-.72, .42), q(.72, .42)], 255, w); d.polygon([q(-.13, .62), q(0, .98), q(.13, .62)], 255)
+        for s in (-1, 1): d.line([q(.72 * s, .42), q(.46 * s, -.12)], 230, w // 2); d.line([q(.72 * s, .42), q(.98 * s, -.12)], 230, w // 2); d.pieslice([*q(.72 * s - .30, .18), *q(.72 * s + .30, -.42)], 0, 180, 255)
+    put("brand", pen(64, brand))
+    # a crack in the ground with fire in it, root below
+    u, v, X = uv(64, 128); mid = .5 + (.13 * np.sin(v * 9 + .6) + .06 * np.sin(v * 21)) * soft(v * 5); a = np.exp(-(np.abs(u - mid) / (.050 * (1 - v) + .012)) ** 1.5) * .9 + np.exp(-((u - mid) / (.16 * (1 - v) + .03)) ** 2) * .34
+    for v0, s in ((.28, 1), (.52, -1)): m2 = .5 + .13 * math.sin(v0 * 9 + .6) + s * (v - v0) * .85; k = (v > v0) & (v < v0 + .30); a = np.maximum(a, np.where(k, np.exp(-(np.abs(u - m2) / (.030 * np.clip(1 - (v - v0) / .30, 0, 1) + .006)) ** 1.5) * .75, 0))
+    put("cracks", a * soft((1 - v) / .1) * soft(np.minimum(u, 1 - u) / .06))
+    u, v, X = uv(48, 48); r = np.hypot(u - .5, v - .5) * 2; put("mote", .92 * np.clip(1 - r, 0, 1) ** 1.15); put("plain", np.full((12, 12), .62)); return L
+def sign():
+    L = light() * 255; L[:256, :256] = np.asarray(sigil())[..., 3]; return Image.fromarray(np.dstack([np.full((512, 512, 3), 255.), L]).clip(0, 255).astype("uint8"), "RGBA")
 if __name__ == "__main__":
-    P = np.zeros((256, 256, 4)); fixed(P); Image.fromarray(P.clip(0, 255).astype("uint8"), "RGBA").save(sys.argv[1] + "/magic_kit_dawnknight.png"); sigil().save(sys.argv[1] + "/magic_sign_dawnknight.png")
+    P = np.zeros((256, 256, 4)); fixed(P); Image.fromarray(P.clip(0, 255).astype("uint8"), "RGBA").save(sys.argv[1] + "/magic_kit_dawnknight.png"); sign().save(sys.argv[1] + "/magic_sign_dawnknight.png")
