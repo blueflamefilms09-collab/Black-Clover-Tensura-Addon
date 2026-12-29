@@ -13,20 +13,33 @@ final class MagicArts {
     private MagicArts() {}
 
     /** The name after the {@code @} in spell_arts.txt; its figures are read when the first of its spells is seen. */
-    static final Map<String, Supplier<MagicArt>> ALL = Map.ofEntries();
+    static final Map<String, Supplier<MagicArt>> ALL = Map.ofEntries(
+        Map.entry("ice", IceSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];
 
     static MagicArt art(String name) { return READY.computeIfAbsent(name, n -> ALL.get(n).get()); }
 
-    static void draw(MagicMesh m, int row, int part, float t, float dur, float len, float size, int tint) {
+    /** The tick of the spell's blow ({@link MagicArt#blow}), or -1. */
+    static float blow(int row, float dur) { ready(row); return SPELL[row] < 0 ? -1 : ART[row].blow(SPELL[row], dur); }
+
+    static final int DARK_TICKS = 8;
+    /** How dark the screen is, 0 to a quarter, {@code t} ticks after it began ({@link MagicScreen}). */
+    static float dark(float t, float strength) { return t <= 0 || t >= DARK_TICKS ? 0 : 0.25f * strength * (float) Math.sin(Math.PI * t / DARK_TICKS); }
+
+    private static MagicArt ready(int row) {
         MagicArt a = ART[row];
         if (a == null) {
             SpellArts.Row r = SpellArts.ROWS.get(row);
             a = ART[row] = art(r.art());
             SPELL[row] = Arrays.asList(a.pages()).indexOf(r.page());
         }
+        return a;
+    }
+
+    static void draw(MagicMesh m, int row, int part, float t, float dur, float len, float size, int tint) {
+        MagicArt a = ready(row);
         int s = SPELL[row];
         if (s < 0) return;
         a.tint = tint;

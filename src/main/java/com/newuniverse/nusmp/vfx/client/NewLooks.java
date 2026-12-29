@@ -1,0 +1,44 @@
+package com.newuniverse.nusmp.vfx.client;
+
+import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.client.flow.MagicScreen;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+/** Which magics this client draws in their new look: one switch for every art in spell_arts.txt, made from the table, so a new magic needs no line here. Looks only. */
+public final class NewLooks {
+    private NewLooks() {}
+
+    public static final ModConfigSpec SPEC;
+    private static final Map<String, ModConfigSpec.BooleanValue> ARTS = new LinkedHashMap<>();
+    private static final ModConfigSpec.BooleanValue SCREEN;
+
+    static {
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+        b.push("newLooks");
+        for (String art : SpellArts.arts()) ARTS.put(art, b.comment("The spells of this magic in their new look (" + art + "). Off (the default until the owner has said yes) = the look they had before. Damage, cost and range are the same. Takes effect with the next spell, no restart.").define(art, false));
+        SCREEN = b.comment("The screen darkens a little (at most a quarter, less than half a second) and shakes when a spell in its new look strikes near you. Off = the screen stays still.").define("screenEffects", true);
+        b.pop();
+        SPEC = b.build();
+    }
+
+    public static void init(IEventBus modBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/new-looks-client.toml");
+        modBus.addListener((ModConfigEvent.Loading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
+        modBus.addListener((ModConfigEvent.Reloading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
+    }
+
+    /** The settings to where the effects read them. */
+    public static void apply() {
+        var on = new HashSet<String>();
+        ARTS.forEach((art, v) -> { if (v.get()) on.add(art); });
+        SpellArts.show(on);
+        MagicScreen.set(SCREEN.get());
+    }
+}

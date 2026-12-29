@@ -23,6 +23,7 @@ public final class BossSigBoot {
         container.registerConfig(ModConfig.Type.SERVER, SignatureConfig.SPEC, "anime_multiverse/bossdrops2-server.toml");
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new SignatureData()));
         SignatureEvents.register(NeoForge.EVENT_BUS);
+        com.newuniverse.nusmp.devil.phase2.Phase2.bossOf = s -> s.is(BossSigItems.SIGNATURE.get()) ? BossSigItems.bossOf(s) : "";
         SignatureSelfTests.register();
     }
 }

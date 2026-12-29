@@ -16,15 +16,20 @@ import java.util.function.BooleanSupplier;
  * {@code SHAPE=part[*scale][:ticks][!]}: this effect is drawn as cast, zone, front (a zone or burst turned to where the caster looks: front, frontburst), burst, or hidden; {@code *} times the power it is sent with,
  * {@code :} other ticks, {@code !} only the first of the cast, the rest is hidden. {@code +part[@blocks][*power][:ticks]}: one effect more, sent when the page is cast; a cast flies that far from the eye,
  * a zone or burst stands where the caster looks, at most that far away; without {@code @} it follows the caster.
- * An effect that is not named keeps its look; {@code visual.flowingMagic} off = every old look is back. Looks only: damage and timing stay.
+ * {@code run} = a cast that goes level over the ground, whatever the look's height. {@code >} (after the blocks): it ends at the first body on its way. {@code :+n}: n ticks longer than it is sent.
+ * The word {@code !shot}: the page fires a Tensura projectile, which is not shown beside the drawing.
+ * An effect that is not named keeps its look. Each client picks the look for each art ({@link #show}, new-looks-client.toml); not picked, or {@code visual.flowingMagic} off = the old look, nothing hidden and nothing added.
+ * Looks only: damage and timing stay.
  */
 public final class SpellArts {
     private SpellArts() {}
 
-    /** How one effect is drawn: {@code part} of {@link SpellLooks}, with {@link SpellLooks#FRONT} if it is turned. {@code blocks} < 0 = it follows the caster. */
-    public record Use(int part, float scale, int ticks, boolean once, float blocks) {}
+    /** How one effect is drawn: {@code part} of {@link SpellLooks}, with {@link SpellLooks#FRONT} if it is turned. {@code ticks} 0 = as sent, below 0 = that many more than sent. {@code blocks} < 0 = it follows the caster. */
+    public record Use(int part, float scale, int ticks, boolean once, float blocks, boolean body, boolean level) {
+        public int lasts(int sent) { return ticks > 0 ? ticks : sent - ticks; }
+    }
     /** One page: {@code uses} by the ordinal of the shape (null = left alone), {@code more} = sent in addition. */
-    public record Row(String art, String book, String page, Use[] uses, List<Use> more) {}
+    public record Row(String art, String book, String page, Use[] uses, List<Use> more, boolean shot) {}
     /** One cast of a page, for as long as anything of it still runs. */
     public static final class Cast {
         final int row; final float yaw; final java.util.BitSet sent = new java.util.BitSet();
@@ -34,6 +39,25 @@ public final class SpellArts {
     public static final List<Row> ROWS = read();
     private static final Map<String, Integer> BY_PAGE = new HashMap<>();
     static { for (int i = 0; i < ROWS.size(); i++) BY_PAGE.put(ROWS.get(i).book + "/" + ROWS.get(i).page, i); }
+
+    /** How many of these drawings may run at once on a client: five of the heaviest are 9700 faces, and a frame may have 10000 (VfxQuality.HIGH). */
+    public static final int MAX_AT_ONCE = 5;
+
+    private static volatile java.util.Set<String> shown = java.util.Set.of();
+
+    /** The arts this client draws; the others keep their old look. Written by the client config (and the CI pictures) only. */
+    public static void show(java.util.Set<String> arts) { shown = java.util.Set.copyOf(arts); }
+
+    /** The names of all arts in the table, in its order. */
+    public static java.util.Set<String> arts() { var all = new java.util.LinkedHashSet<String>(); for (Row r : ROWS) all.add(r.art); return all; }
+
+    /** The row a seed is tagged with, or null. */
+    public static Row row(long seed) { int look = SpellLooks.look(seed); return look < SpellLooks.COUNT ? null : ROWS.get(look - SpellLooks.COUNT); }
+
+    public static boolean shown(Row r) { return SolidSpells.flowing() && shown.contains(r.art); }
+
+    /** The seed as an untagged effect would have it. Small numbers say something ({@link SolidSpells#CHAIN_VIPER}) and stay; larger marks (ElementFlow, MixParts) are lost with the tag. */
+    public static long plain(long seed) { long low = seed & 0xFFFF; return low < 16 ? low : low * 0x9E3779B97F4A7C15L; }
 
     /** The cast whose page (or whose bolt, field or delayed blow) runs right now, or null. Server thread only. */
     private static Cast now;
@@ -68,18 +92,18 @@ public final class SpellArts {
     static long tag(Cast c, int part, long random) { return SpellLooks.tag(SpellLooks.COUNT + c.row, part, SpellLooks.turned(c.yaw, random)); }
 
     private static Use use(String s) {
-        boolean once = s.contains("!");
-        String[] w = s.replace("!", "").split("(?=[@*:])");
+        boolean once = s.contains("!"), body = s.contains(">");
+        String[] w = s.replace("!", "").replace(">", "").split("(?=[@*:])");
         float scale = 1, blocks = -1; int ticks = 0;
         for (int i = 1; i < w.length; i++) {
             float v = Float.parseFloat(w[i].substring(1));
-            switch (w[i].charAt(0)) { case '*' -> scale = v; case '@' -> blocks = v; default -> ticks = (int) v; }
+            switch (w[i].charAt(0)) { case '*' -> scale = v; case '@' -> blocks = v; default -> ticks = w[i].charAt(1) == '+' ? (int) -v : (int) v; }
         }
         int part = switch (w[0]) {
-            case "cast" -> SpellLooks.CAST; case "zone" -> SpellLooks.ZONE; case "burst" -> SpellLooks.BURST; case "hide" -> SpellLooks.HIDE;
+            case "cast", "run" -> SpellLooks.CAST; case "zone" -> SpellLooks.ZONE; case "burst" -> SpellLooks.BURST; case "hide" -> SpellLooks.HIDE;
             case "front" -> SpellLooks.ZONE | SpellLooks.FRONT; case "frontburst" -> SpellLooks.BURST | SpellLooks.FRONT; default -> throw new IllegalArgumentException(s);
         };
-        return new Use(part, scale, ticks, once, blocks);
+        return new Use(part, scale, ticks, once, blocks, body, w[0].equals("run"));
     }
 
     private static List<Row> read() {
@@ -92,12 +116,14 @@ public final class SpellArts {
                 if (w[0].equals("@")) { art = w[1]; book = w[2]; continue; }
                 Use[] uses = new Use[VfxShape.values().length];
                 List<Use> more = new ArrayList<>();
+                boolean shot = false;
                 for (int i = 1; i < w.length; i++) {
+                    if (w[i].equals("!shot")) { shot = true; continue; }
                     if (w[i].startsWith("+")) { more.add(use(w[i].substring(1))); continue; }
                     int eq = w[i].indexOf('=');
                     uses[VfxShape.valueOf(w[i].substring(0, eq)).ordinal()] = use(w[i].substring(eq + 1));
                 }
-                rows.add(new Row(art, book, w[0], uses, List.copyOf(more)));
+                rows.add(new Row(art, book, w[0], uses, List.copyOf(more), shot));
             }
         } catch (Exception e) {
             org.slf4j.LoggerFactory.getLogger(SpellArts.class).error("spell_arts.txt could not be read, the spells keep their shared looks", e);
