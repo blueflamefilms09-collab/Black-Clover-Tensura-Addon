@@ -1138,3 +1138,20 @@ banish KOTO_WORDS=cast KOTO_AURA=zone*6:36 KOTO_SHATTER=burst*2
 reverse KOTO_WORDS=cast KOTO_AURA=zone*6:180
 drain KOTO_WORDS=cast KOTO_SHATTER=cast*0.5:28 +zone*4:36
 ultimate_kotodama SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ crystal book_crystal
+crystal_strike CRYSTAL_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
+crystal_shards CRYSTAL_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
+prism_beam CRYSTAL_FX1=cast CRYSTAL_FX3=burst
+shatter_burst CRYSTAL_FX1=cast CRYSTAL_FX3=burst
+crystal_cage CRYSTAL_FX1=cast CRYSTAL_FX2=zone
+prism_step CRYSTAL_FX1=cast:18
+crystal_scope CRYSTAL_FX3=front:40
+crystal_armor CRYSTAL_FX3=zone:30
+crystal_garden CRYSTAL_FX2=zone CRYSTAL_FX3=burst
+prism_dome CRYSTAL_FX2=zone CRYSTAL_FX3=burst
+grand_prism CRYSTAL_FX2=front CRYSTAL_FX3=burst CRYSTAL_FX1=cast
+crystal_resonance CRYSTAL_FX2=zone CRYSTAL_FX3=burst
+refraction_veil MIRROR_PANE=zone:30
+geode_trap CRYSTAL_FX2=zone CRYSTAL_FX3=burst MAGIC_CIRCLE_EXPLOSION=hide
+crystal_tide CRYSTAL_FX1=front*14:34
+ultimate_crystal CRYSTAL_FX2=hide CRYSTAL_FX3=hide +front~s:222
