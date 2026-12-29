@@ -34,7 +34,8 @@ final class IceSpells extends MagicArt {
             float mid = len * (s == 0 ? cut / 2 : (cut + 1) / 2), cx = x + dx * mid, cy = y + dy * mid, cz = z + dz * mid, v = (s == 0 ? 0.05f : 0.16f) + 0.12f * rnd(id + s, 3), up = s == 0 ? 0.02f : 0.12f + 0.2f * rnd(id, 4), low = g + 0.12f + wide * 0.4f, high = Math.max(0, cy - low), land = (up + (float) Math.sqrt(up * up + 0.18f * high)) / 0.09f, fly = Math.min(b, land), away = 6.2832f * rnd(id + s * 7, 5);
             float small = 1 - smooth((b - land - 1) / 6); if (small <= 0.02f) continue;
             float ox = dx * v, oz = dz * v, drop = 0.045f; if (id >= 1040) { float q = (float) Math.sqrt(x * x + z * z) + 0.01f, far = 0.10f * len * (0.5f + 0.9f * rnd(id + s, 8)); ox = x / q * far; oz = z / q * far; drop = 0.09f; land = (up + (float) Math.sqrt(up * up + 0.36f * high)) / 0.18f; fly = Math.min(b, land); small = 1 - smooth((b - land - 1) / 6); if (small <= 0.02f) continue; }   // the coffin's great blocks are thrown out from the middle and fall like stone
-            piece(m, x + (ox + cos(away) * 0.07f) * fly, y + up * fly - drop * fly * fly, z + (oz + sin(away) * 0.07f) * fly, dx, dy, dz, len, wide * small, s == 0 ? 0 : cut, s == 0 ? cut : 1, fly * (0.05f + 0.10f * rnd(id + s, 6)) * (rnd(id, 7) > 0.5f ? 1 : -1), away, id, g);
+            float X = x + (ox + cos(away) * 0.07f) * fly, Y = y + up * fly - drop * fly * fly, Z = z + (oz + sin(away) * 0.07f) * fly; small *= debris(m, X + dx * mid, Y + dy * mid, Z + dz * mid); if (small <= 0.02f) continue;
+            piece(m, X, Y, Z, dx, dy, dz, len, wide * small, s == 0 ? 0 : cut, s == 0 ? cut : 1, fly * (0.05f + 0.10f * rnd(id + s, 6)) * (rnd(id, 7) > 0.5f ? 1 : -1), away, id, g);
         }
     }
 
@@ -81,6 +82,7 @@ final class IceSpells extends MagicArt {
     private static float tri(float x) { return Math.abs(frac(x) * 2 - 1) * 2 - 1; }
 
     private void cube(MagicMesh m, float x, float y, float z, float s, float turn, int argb) {
+        s *= debris(m, x, y, z); if (s < 0.01f) return;
         float a = cos(turn), b = sin(turn), e = cos(turn * 0.7f), g = sin(turn * 0.7f);
         for (int f = 0; f < 6; f++) { int ax = f / 2; float sg = f % 2 == 0 ? 1 : -1; for (int j = 0; j < 4; j++) { float p = j < 2 ? -1 : 1, q = j % 2 == 0 ? -1 : 1, lx = ax == 0 ? sg : p, ly = ax == 1 ? sg : ax == 0 ? p : q, lz = ax == 2 ? sg : q, yy = ly * a - lz * b, zz = ly * b + lz * a, xx = lx * e + zz * g; zz = zz * e - lx * g; m.node(x + s * xx, y + s * yy, z + s * zz, 0.5f, 0.5f, blend(argb, ax == 1 && sg > 0 ? SNOW : NIGHT, ax == 1 ? sg > 0 ? 0.65f : 0.5f : ax == 0 ? 0.08f : 0.3f)); } m.net(SOFT, false, 2); }
     }
@@ -139,12 +141,12 @@ final class IceSpells extends MagicArt {
         heart(m, foe, g + 1, 0, 2.6f, smooth((t - 7) / 3) * (1 - smooth((t - end) / 3))); blast(m, (t - 8.5f) / 12, foe, g, 0, 2.1f, 2.4f, 0, 26, 150); blast(m, (t - end) / 13, foe, g, 0, 2.7f, 3.4f, 0, 40, 160); vapour(m, t, foe - 0.8f, g, 0, 2.3f, smooth((t - 7) / 4) * live, 18);
     }
 
-    /** One wide torn mouth in the air, its corners hanging down: black inside, a jagged rim of white frost. */
+    /** One wide torn mouth in the air, its corners hanging down: deep blue ice inside, paler above, a jagged rim of white frost. */
     private void maw(MagicMesh m, float x, float y, float wide, float high, float open) {
         if (open <= 0.02f) return; int n = 30;
         for (int o = 0; o < 3; o++) { for (int j = 0; j < 2; j++) for (int i = 0; i <= n; i++) {
             float s = -1 + 2f * i / n, e = (float) Math.pow(Math.max(0, 1 - s * s), 0.6f) * high * open, up = e * (0.75f + 0.5f * rnd(i, 140)), dn = -e * (0.75f + 0.5f * rnd(i, 141)), rim = 0.05f + 0.13f * rnd(i + 40 * o, 142), v = o == 0 ? (j == 0 ? dn : up) : o == 1 ? up + (j == 0 ? -0.02f : rim * open) : dn - (j == 0 ? -0.02f : rim * open);
-            m.node(x - 0.30f * v - (o == 0 ? 0 : 0.02f), y - 0.55f * s * s + v, wide * s * (0.35f + 0.65f * open), 0.5f, 0.5f, o == 0 ? 0xFF030814 : j == 0 ? SNOW : 0xFFBFE6FA); } m.net(SOFT, false, n + 1); }
+            m.node(x - 0.30f * v - (o == 0 ? 0 : 0.02f), y - 0.55f * s * s + v, wide * s * (0.35f + 0.65f * open), o == 0 ? 0.26f + 0.23f * i / n : 0.5f, o == 0 ? 0.55f + 0.4f * j : 0.5f, o == 0 ? j == 0 ? DEEP : 0xFF7CC0EC : j == 0 ? SNOW : 0xFFBFE6FA); } m.net(o == 0 ? KIT : SOFT, false, n + 1); }
         m.sprite(SOFT, true, x - 0.4f, y - 0.4f, 0, wide * 0.9f * open, 0, 0x30A8DDF6);
     }
 
@@ -223,11 +225,11 @@ final class IceSpells extends MagicArt {
     }
 
     private void lance(MagicMesh m, float t, float len) {
-        float g = -1.5f, hit = 8, end = 21, fly = clamp((t - 3.5f) / (hit - 3.5f)), grow = ease(t / 3.2f), l = 3.4f, head = mix(1.7f + l * grow, len + 0.5f, fly * fly * 0.5f + fly * 0.5f), aim = 1 - smooth(fly * 2.2f), y = 0.05f - 0.62f * aim, side = 0.95f * aim, held = t < hit ? 0 : 1;
-        if (t < hit + 14) for (int i = 0; i < 7; i++) { float a = 6.2832f * i / 6, off = i == 0 ? 0 : 0.10f + 0.05f * rnd(i, 184), h = l * (i == 0 ? 1.12f : 0.50f + 0.35f * rnd(i, 185)); splinter(m, t, head - l * grow + (i == 0 ? 0 : 0.5f * rnd(i, 186)), y + sin(a) * off, side + cos(a) * off, 1, i == 0 ? 0 : sin(a) * 0.05f, i == 0 ? 0 : cos(a) * 0.05f, h, i == 0 ? 0.20f : 0.10f, grow, end, g, 200 + i); }
+        float g = -1.5f, hit = 8, end = 30, fly = clamp((t - 3.5f) / (hit - 3.5f)), grow = ease(t / 3.2f), l = 3.4f, head = mix(1.7f + l * grow, len + 0.5f, fly * fly * 0.5f + fly * 0.5f), aim = 1 - smooth(fly * 2.2f), y = 0.05f - 0.62f * aim, side = 0.95f * aim, held = t < hit ? 0 : 1;
+        if (t < end + 1) for (int i = 0; i < 7; i++) { float a = 6.2832f * i / 6, off = i == 0 ? 0 : 0.10f + 0.05f * rnd(i, 184), h = l * (i == 0 ? 1.12f : 0.50f + 0.35f * rnd(i, 185)); splinter(m, t, head - l * grow + (i == 0 ? 0 : 0.5f * rnd(i, 186)), y + sin(a) * off, side + cos(a) * off, 1, i == 0 ? 0 : sin(a) * 0.05f, i == 0 ? 0 : cos(a) * 0.05f, h, i == 0 ? 0.20f : 0.10f, grow, end, g, 200 + i); }
         heart(m, head - 0.8f, y, side, 0.9f, grow * (1 - held)); blast(m, t / 6, 2.4f, y - 0.3f, side, 0.9f, 0.6f, 0.4f, 8, 187); wake(m, t, Math.max(3.5f, head - 7), head - l * 0.6f, y, 0, 0.55f, fly * (1 - smooth((t - hit) / 5)), 26, 188);
-        bush(m, t, hit, len - 0.1f, y, 0, 1.8f, end, g, 9, 210); climb(m, t, hit, len, g, 0, 1.75f, 1.0f, end, 24, 640); heart(m, len, y, 0, 2.2f, t < hit ? 0 : (float) Math.exp(-(t - hit) * 0.20f)); blast(m, (t - hit) / 11, len, g + 0.7f, 0, 1.9f, 1.8f, 1.6f, 26, 195); blast(m, (t - end) / 11, len, g + 0.5f, 0, 1.6f, 1.8f, 0.4f, 22, 200);
-        freeze(m, t - hit, len + 0.4f, g, 0, 1.7f, ease((t - hit) / 3), 1 - smooth((t - end - 5) / 7), 1.5f, 5);
+        bush(m, t, hit, len - 0.1f, y, 0, 2.35f, end, g, 9, 210); climb(m, t, hit, len, g, 0, 2.3f, 1.3f, end, 24, 640); heart(m, len, y, 0, 2.2f, t < hit ? 0 : (float) Math.exp(-(t - hit) * 0.20f)); blast(m, (t - hit) / 11, len, g + 0.7f, 0, 1.9f, 1.8f, 1.6f, 26, 195); blast(m, (t - end) / 11, len, g + 0.5f, 0, 1.6f, 1.8f, 0.4f, 22, 200);
+        freeze(m, t - hit, len + 0.4f, g, 0, 2.2f, ease((t - hit) / 3), 1 - smooth((t - end - 5) / 7), 1.5f, 5);
     }
 
     private void ball(MagicMesh m, float t, float len) {
@@ -240,12 +242,12 @@ final class IceSpells extends MagicArt {
     }
 
     private void needles(MagicMesh m, float t, float len) {
-        float g = -1.5f, end = 20;
+        float g = -1.5f, end = 30;
         for (int s = 0; s < 2; s++) {
             float hit = 6.5f + 1.8f * s, sg = s == 0 ? -1 : 1, fly = clamp((t - 2.5f - 1.8f * s) / 4), x = mix(1.4f, len + 0.15f, fly), z = sg * (0.55f * (1 - fly) + 0.13f), y = 0.15f + (0.25f - 0.5f * s) * fly, l = 1.9f, grow = ease((t - 0.8f * s) / 2);
             splinter(m, t, x - l, y, z, 1, 0, -sg * 0.03f, l * 1.1f, 0.075f, grow, end + s, g, 300 + s); splinter(m, t, x - l + 0.3f, y + 0.05f, z + 0.04f, 1, 0.02f, 0, l * 0.6f, 0.045f, grow, end + s, g, 302 + s);
             if (t < hit + 5) { float k = clamp(fly * 4) * (1 - smooth((t - hit) / 5)); m.point(Math.max(1.2f, x - 7), y, z, 0.01f, alpha(PALE, 0)); m.point(x - l * 0.8f, y, z, 0.07f, alpha(SNOW, k)); m.point(x, y, z, 0.02f, alpha(SNOW, k)); m.ribbon(SOFT, false, 0, 0.5f); }
-            wake(m, t, Math.max(1.3f, x - 4), x - 0.6f, y, z, 0.24f, clamp(fly * 3) * (1 - smooth((t - hit) / 4)), 14, 240 + 8 * s); bush(m, t, hit, len - 0.1f, y, z, 1.0f, end + s, g, 5, 310 + 10 * s); climb(m, t, hit + 0.5f, len + 0.1f, g, z * 3, 0.95f, 0.45f, end + s, 11, 670 + 12 * s); blast(m, (t - hit) / 8, len, y - 0.3f, z, 0.95f, 0.8f, 0.7f, 14, 256 + 8 * s); heart(m, len, y, z, 1.1f, t < hit ? 0 : (float) Math.exp(-(t - hit) * 0.3f));
+            wake(m, t, Math.max(1.3f, x - 4), x - 0.6f, y, z, 0.24f, clamp(fly * 3) * (1 - smooth((t - hit) / 4)), 14, 240 + 8 * s); bush(m, t, hit, len - 0.1f, y, z, 1.3f, end + s, g, 5, 310 + 10 * s); climb(m, t, hit + 0.5f, len + 0.1f, g, z * 3, 1.25f, 0.6f, end + s, 11, 670 + 12 * s); blast(m, (t - hit) / 8, len, y - 0.3f, z, 0.95f, 0.8f, 0.7f, 14, 256 + 8 * s); heart(m, len, y, z, 1.1f, t < hit ? 0 : (float) Math.exp(-(t - hit) * 0.3f));
         }
         blast(m, (t - end) / 9, len, 0, 0, 0.9f, 0.9f, 0, 12, 272);
     }

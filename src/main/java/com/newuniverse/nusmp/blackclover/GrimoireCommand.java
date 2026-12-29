@@ -215,6 +215,7 @@ public final class GrimoireCommand {
                                                         var pg = k.page(m);
                                                         if (!pg.id().equalsIgnoreCase(page)) continue;
                                                         final int mode = m;
+                                                        com.newuniverse.nusmp.balance.BalanceLaw.endControl(p);
                                                         boolean ok = com.newuniverse.nusmp.core.magic.profile.SafeCast.run(k.magicId(), p.level().getGameTime(), p, () -> pg.cast().cast(k, k.createDefaultInstance(), p, mode));
                                                         ctx.getSource().sendSuccess(() -> Component.literal((ok ? "Showing " : "Nothing to aim at for ") + pg.name()), false);
                                                         return ok ? 1 : 0;
