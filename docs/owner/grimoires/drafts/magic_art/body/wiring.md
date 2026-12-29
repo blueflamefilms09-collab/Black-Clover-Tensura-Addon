@@ -1,15 +1,18 @@
-# Body Magic: wiring
+# Body Magic: wiring (nothing here is done; no damage, timing or text was changed)
+Class HqBody. Figures body_fist, body_arms, body_point, body_leg, body_rubble, body_heart, body_barrel, body_plate, body_ram (the draft's Blender models), one sheet, tex/magic_kit_draft.png (nearest, whole). rows.txt is ready to use (the draft's rows, plus the Ultimate).
 
-Class `BodySpells` (package `com.newuniverse.nusmp.vfx.client.flow`), 16 pages. Colours are fixed in the class; the book colour is not read.
+| page | rows.txt | what the server could do better |
+|---|---|---|
+| body_strike, bullet_fist, rapid_barrage, body_compression, tendon_sever, pressure_point_jab | a cast and a burst | the small hits are modest from far off |
+| shoulder_tackle | a cast | |
+| hardened_frame, adrenaline_surge, second_wind, titan_shockwave | one zone | Hardened Frame lasts 20 s, the drawing is one short effect |
+| tissue_mend, leg_spring, quake_stomp, titan_form, flesh_regrowth | a zone and a burst | Titan Form's arms show only at the start |
+| ultimate_body | one zone, 220 ticks | still from 100, the blow at 130 is drawn only |
 
-## Files to take
-- `BodySpells.java`
-- `assets/anime_multiverse/paint_figures/body_{fist,arms,point,leg,rubble,heart,barrel,plate,ram}.txt` (modelled and painted by script in Blender: `models.py`, run with `build.sh`)
-- `tex/magic_kit_draft.png` (the kit sheet those nine models are painted on, read as `NAMES.length - 1`; merge it with the other lanes' kit sheets or rename it)
+No page is left out.
 
-## Client and data
-1. `MagicArts.ALL`: add `entry("body", BodySpells::new)`.
-2. `assets/anime_multiverse/spell_arts.txt`: add the line `@ body book_body` and under it the lines of `rows.txt`.
+## Cost at most
+Under 1600 faces for every drawing (checked). No memory taken while drawing, no new entities.
 
 ## Needs code
 - Hardened Frame lasts 20 s but only one 28-tick effect is sent: a lasting plate form would need the server to send it again (or a worn model).
@@ -22,11 +25,5 @@ Class `BodySpells` (package `com.newuniverse.nusmp.vfx.client.flow`), 16 pages. 
 - Search summaries only: bclover.jp/character/dante.php, ja.wikipedia.org (Black Clover), sportskeeda.com/anime/who-dante-black-clover-explained, comikatu.jp. blackclover.fandom.com/wiki/Body_Magic answered "402 Payment Required".
 - Canon says only that Dante reshapes, repairs and enlarges his body and grows limbs. No canon picture of any page was found: every drawing follows the mod's own description and server code.
 
-## Not happy with
-- Casts seen from straight behind are partly behind the caster; the rings carry them (Titan Strike's fist is small by the end of its flight).
-- Rapid Barrage's fists show their wrists from behind and read as blocks more than fists.
-- Tendon Sever: the cut in flight is a single blade and is nearly edge-on from straight beside it.
-- Small hits (Rapid Barrage jab, Body Compression round) are still modest seen from 10 blocks.
-- Body Compression's cubes (forming and hit) are plain flat-shaded boxes.
-- Several pages share the pushed-air ring; they are told apart by what stands in it.
-- Not seen in the game: first person, night, motion.
+## Not seen
+Nothing was seen in the real game: only stills in the film tool (first person, from behind, from the front). Repo tests not run.

@@ -14,3 +14,4 @@ pressure_point_jab BODY_FX1=cast BODY_FX3=burst*2.4
 adrenaline_surge BODY_FX3=hide +zone*1.6:60
 second_wind BODY_FX3=zone*3
 titan_shockwave BODY_FX2=front*3
+ultimate_body SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220

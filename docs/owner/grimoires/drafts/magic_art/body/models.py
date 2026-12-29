@@ -2,7 +2,7 @@
 Run: bv/bin/python -W ignore models.py out"""
 import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
 import spell_lib as L
-L.K = 1.6
+L.K = 1.3
 
 def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
 R['flesh'] = ramp('7A3E28 9C5838 BC7650 D29066 E4AA7E F4C69A')       # skin, warm
@@ -129,3 +129,13 @@ skin(m_, -7.4, -1.6, -1, 7, 12, 10); cube(m_, -7.4, -8.6, -1, 8, 2.4, 11, 'sinew
 for y in (-2, 2): glow(m_, 8.3, y, 2, .5, .9, 11); glow(m_, 0, y, 8.75, 12, .9, .5)
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+import numpy as np
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from sheet import Sheet, metal
+def silk(u, e, R):
+    q = e + .10 * np.sin(u * 5 + 1) + .04 * np.sin(u * 11); o = np.zeros(e.shape + (3,)); o[:] = R[2]
+    for lo, k in ((-.6, 3), (.05, 4), (.62, 5)): o[q > lo] = R[k]
+    o[np.abs(q + .2) < .07] = R[1]; o[np.abs(q - .42) < .05] = R[5]; o[np.abs(u) > .88] = R[1]; return o
+s = Sheet(sys.argv[1] + '/magic_kit_draft.png')
+s.env(0, silk, '2A0608 5E1014 8E1C1C BC3028 DE5440 F89478'); s.env(1, metal, '2A0608 5E1014 8E1C1C BC3028 F58468 FFD0C0'); s.env(2, silk, '6A1C08 C84A10 F07820 FFA838 FFD066 FFF4C8'); s.env(3, metal, '5A5248 8C8478 C4BCB0 E4DED2 F8F4EC FFFFFF')
+own = np.full((32, 32, 4), 255.); own[..., :3] = (168, 122, 46); own[2:30, 2:30, :3] = (210, 164, 82); own[4:28, 4:28, :3] = (172, 122, 46); own[6:8, 6:26, :3] = (244, 212, 138)
+s.tiles(own); s.smear('5E1014 BC3028 F07820 FFD066 FFF4C8'); s.save()
