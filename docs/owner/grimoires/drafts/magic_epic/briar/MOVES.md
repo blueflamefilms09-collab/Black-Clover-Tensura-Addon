@@ -16,3 +16,14 @@ The whip never leaves the right hand: it is drawn back (5-12) and from tick 12 t
 **Bleeding Thorn Wall** (`heave`) - 0-1.5 both hands low in front (.55, -.80, +-.15). 1.5-6 heaved up as if lifting it (.80, .55, +-.30); **the wall rises with them**. To 16, then down by 26.
 **Thorn Reflect** (`coat`) - 0-3 arms crossed before the belly (.55, -.35, -+.75). 7-9 thrown open (.25, -.70, +-.66): **the spines spring out**. So it stands; the arms keep a little off the body.
 **Briar Leap** (`leap`) - 0-1.4 overhand throw (1, .05, 0). 2-13 the arm is pulled straight, the body hangs behind it, legs trail. 13-17 lands, arm sweeps down and out (.3, -.6, .75), knees bent, to 24. 34 hangs.
+
+## The last nine pages
+**Briar Garden** (`stir`) - 0-18 the right hand, palm down, draws one slow flat circle at shoulder height (.8, -.2, +-.5); **the whirl turns the way the hand turned**. 40 hangs.
+**Rose Garden Bloom** (`sow`) - 0-4 both hands together in front (.8, -.55, 0), 4-12 drawn apart to the sides (.25, -.30, +-.92) as one sows; so to 30. 46 hang.
+**Thorn Spike Row** (`rake`) - 0-1.2 the hooked right hand is low at the side (.6, -.78, .1), 1.2-3.6 raked up to shoulder height (.85, .5, .1): **each tusk comes as the hand rises**. 12-22 down.
+**Thorn Javelin** (`javelin`) - 0 the right hand is behind the head (-.65, .6, .35), the left points at the target (.85, .15, -.35). 0-1.5 thrown overhand (1, .04, -.1), left arm swings back. 5-18 follows through and down.
+**Bramble Cage** (`clutch`) - 0-1.6 the open hand is stretched to the foe (1, .05, 0). 4-5.5 **pulled in as a fist** (.72, -.28, .16): the cage shuts with it. Held to 26, 38 hangs.
+**Briar Whirl** (`spin`) - 0-10 one full turn on the left foot, arms flung out level; the arm keys are given for the film, in the game turn the whole body once (0-9) with both arms at (0, -.1, +-1). 10-15 catches itself, knees bent. 24 hangs.
+**Healing Rose** (`cup`) - 0-9 both hands like a bowl before the belly (.6, -.72, +-.02), head bowed. 9-20 lifted to the chest (.78, .05, +-.08), so to 60. 74 hang.
+**Wild Rose Thicket** (`lift`) - 0-2 hand low, palm up (.75, -.65, .2), 2-9 lifted above the shoulder (.72, .6, .35), so to 24. 38 hangs.
+**Thorn Empress Garden** (`empress`) - held in place. 0-20 arms hang, fingers spread to the ground. 20-112 slowly opened low (.45, -.62, +-.52). 112-150 **both arms rise wide, and she behind the caster raises hers alike** (.12, .8, +-.58). 168 the breath before it. 168-171 **both fists torn down** (.92, -.40, +-.12), held to 205. 226 hang.

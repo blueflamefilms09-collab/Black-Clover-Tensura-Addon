@@ -43,3 +43,24 @@ New models briar_lance (head of the spear, 205 faces, 6 joints) and briar_coat (
 - **Wall**: the server sets real root blocks (7 x 3). For the caster the drawing dips in the middle so that one looks over it; with the solid blocks behind it this gap shows blocks. If the owner agrees use an invisible barrier, as for the tree.
 - **Edges of the view**: `HqBriar.rim` draws a shoot left and right in the own eyes only (tested by the distance of the eye to the hand or to the feet). It stands about 30 degrees off the middle; at a wide field of view it moves further in, at 110 it is a third of the way out. It is laid out along the cast, so it stays where it was if the player turns away.
 - Darkening: spear 0.22 at tick 1.8; strike, lash, wall, leap 0.15 (hits 1.6 a tick; 1.8; 1; 16.2); scent, creeping vines and coat none.
+
+## The last nine pages
+New model briar_empress (640 faces, 11 joints: root, chest, head, right arm / forearm / hand, left arm / forearm / hand, two ruffs). New on the sheet: single petals blue (176,412) and deep red (192,412), rose hearts (208,412) and (222,412), plain wild rose (238,410). rose_scent now uses the single petals too.
+
+| page | what the server sends today | what draws |
+|---|---|---|
+| briar_garden | BLOOM_GARDEN at the point aimed at, 200 ticks, r 5.5 | zone GARDEN, size r. A runner lashes at every pulse (10) |
+| bramble_cage | BLOOM_CAGE at the foe, 64 ticks, size 1 | zone CAGE, size 1 (a larger foe: larger) |
+| wild_rose_thicket | BLOOM_THICKET at the point aimed at, 100 ticks, r 6 | zone THICKET, size r. Closes in at every pulse (20) |
+| these three | nothing from the caster | **new**: one cast GARDEN / CAGE / THICKET from the feet to the spot, 40 ticks: the root in the turf and the shoots at the edges of the own view. If the cage finds no foe and stands at the caster's own place, leave it out |
+| thorn_spike_row | BLOOM_SPIKES, feet + 1 -> + 10, 46 ticks | cast TUSKS, same |
+| thorn_javelin | BLOOM_JAVELIN, hand -> mark, 56 ticks | cast JAVELIN, same. It flies 1.6 a tick like the bolt. The end should be where the bolt really stops, else it grips the air |
+| briar_whirl | BLOOM_WHIRL, follows, 26 ticks, 4.5 | burst WHIRL, 1 above the feet, size 4.5; must not turn with the head |
+| healing_rose | BLOOM_HEAL at the feet, 120 ticks, r 5 | zone HEAL, size r |
+| rose_garden_bloom | BLOOM_ROSES at the caster's place, 400 ticks, r 9 | zone HEDGES, size r (film: 140 ticks). Light runs home at every pulse (20) |
+| ultimate_briar | wind-up 170 ticks: BRIAR_FX2 every 40; burst BRIAR_FX3; echo BRIAR_FX2 | **one** zone EMPRESS at the caster's feet, turned once to where the caster looks at the start (+x), size 17, **262 ticks**, sent once and not again; it holds all three blows (170, 180, 190). Broken off: take it away. The old charge, burst and echo pictures are left out |
+
+- Every one of the nine is recognised as the caster's own view by the place of the eye; a caster who walks out of healing_rose or rose_garden_bloom sees it from outside, as all others do.
+- **Ultimate**: she stands 9.6 blocks behind the caster and is 15 high: under a roof or before a wall she is cut by the blocks. She needs a draw distance of 48 at least. The caster's own eyes do not see her unless they turn round; they see her two reins come down over the head.
+- Darkening: ultimate `HqBriar.gloom(t)`, at most 0.26 (less than a third), slowly from tick 30, daylight 8 ticks after 170. Cage (hit 3.4), spike row (2), javelin (arrival) and whirl (2.5) 0.15. The others none.
+- Most faces in the picture: garden 1063, cage 785, thicket 1789, spike row 475, javelin 362, whirl 459, healing rose 588, rose garden 1482, ultimate 2293 (near; far away `m.some` halves petals, dust and field roses). Two ultimates near each other are more than one mesh holds (2600 each, so each needs its own).
