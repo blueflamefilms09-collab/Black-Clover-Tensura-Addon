@@ -1,30 +1,31 @@
-# Chain Magic wiring
-Class `ChainSpells` (needs `entry("chain", ChainSpells::new)` in MagicArts.ALL and `@ chain book_chain` plus rows.txt in spell_arts.txt). Sheet of sizes: chain.sheet.
+# Chain Magic: wiring (nothing here is done; no damage, timing or text was changed)
+Class HqChain. Figures chain_{spear,arrow,kunai,viper,sting,ball,grapple,hook}.txt (Blender, models.py) and one sheet, tex/magic_kit_draft.png (nearest, whole). rows.txt is ready to use.
 
-## Figures and pictures
-- Figures modelled in Blender (models.py, build.sh), in assets/anime_multiverse/paint_figures/: chain_spear, chain_arrow, chain_kunai, chain_viper (jaw joint), chain_sting, chain_ball, chain_grapple, chain_hook, chain_fist.
-- Their colour sheet is tex/magic_kit_draft.png (uses the top 94 rows). If other folders ship their own kit sheet, the sheets have to be merged or renamed.
-- Everything else is FlowSolids chain links and the MagicMesh pictures. No Blockbench models.
+| page | rows.txt | what the server could do better |
+|---|---|---|
+| chain_strike | the bolt's bits hidden, one chain sent with the cast | the chain is always 22 blocks long; stop it at the wall the bolt hits |
+| chain_whip | cast 20 ticks | damage at 0, the end of the whip passes the middle at about 3.5 |
+| scorpio_chain | cast 20, burst 26 on the foe | drawn to hit at tick 5.8, like the damage |
+| pitless_viper | five casts of 14, the last bite sends the coil (burst 26) | the bodies come out of the ground without a torn hole, because a cast does not know where the ground is |
+| kunai_chains | one fan of five on the first line (`!`) | with several foes the fan closes on the first one only |
+| heavy_chain | cast 14 with the swing, zone 32 where it lands | lands at tick 8, like the damage |
+| grapple_chain | cast 18, burst 18 | the near end of the chain runs after the caster by itself; it is not tied to the player |
+| chain_aegis | zone following the caster, 160 ticks | a lash every 10 ticks in a fixed order of directions, not at the struck foe |
+| chain_cage | zone, 100 ticks | shakes every 20 ticks |
+| iron_chain_formation | three chains from the hand (`!`), then the binding as a zone where the foe stood | if the foe is moved the binding stays behind; let the zone follow the foe |
+| chain_reckoning | zone round the caster, cast and burst on each foe | nothing |
+| chain_hook_throw | the server's own bits hidden, one hook that stops at the first body (`>`) | nothing |
+| chain_whirl | zone x3, 30 ticks | nothing |
+| chain_downpour | one zone; the circle is hidden | new chains land about every 3 ticks, damage every 10 |
+| ultimate_chain | one zone for the whole spell, 250 ticks | the great chains strike at 151, three pulls at about 163, 174 and 185, all falls at 224 |
 
-## Cost (worst case, per drawing)
-Largest: kunai_chains cast 2215 faces (drawn once per volley, `!`), aegis 2115, cage 2043, formation 1974. Repeated parts stay under 1200 (viper cast 425, kunai hit 785, reckoning cast 515 / hit 960). No new entities or packets; no allocations while drawing.
+**Left out: chain_armament.** The chained fists have to follow the player's arms, which a drawing of this kind cannot do. It has no line in rows.txt and keeps its old look.
 
-## Needs code
-- kunai_chains: the drawing is one fan of five on the first bolt's line. With no target that first line is the edge of the fan (server could send the middle direction first); with several targets the others get hits but no chain of their own (server could send an index).
-- chain_armament: the chained fists hang beside the body; to sit on the arms they must follow the player's body yaw and arm pose.
-- iron_chain_formation: zone stands where the target stood at cast; if it is moved, the coil should follow the entity.
-- chain_hook_throw: the trail packet is always 38 blocks although the bolt stops at its first hit (send the trail length on impact, or shorten). The same holds for chain_strike's chain when the bolt meets a wall.
-- chain_whip: no per-target effect is sent, so dragged foes get no chain on them.
+## Cost at most
+Faces of one drawing: formation 2277, kunai 2253, ultimate 2139, cage 2125; every other page under 1900. Far away `chain` takes fewer and bigger links. Parts that are sent several times: viper 916, reckoning on a foe 653, formation cast once per volley. No memory taken while drawing, no new entities, no new packets but the one extra visual of strike, hook and ultimate.
 
 ## Sources
-- Repo copy of the English wiki: .github/wiki/chain_magic.txt, spell_magic_binding_iron_chain_formation.txt; docs/owner/grimoires/CHAIN_STUDY.md (wiki pages Chain_Magic, Magic_Binding_Iron_Chain_Formation, Dance_of_the_Pitless_Viper, Scorpio_Chain, Heavy_Chain).
-- scorpio_chain, pitless_viper, heavy_chain, iron_chain_formation follow those pages. The other eleven are drawn from the mod's description and code (original designs).
-- Two web searches (Revchi Salik, Zarick) added no spell mechanics. Japanese pages were not read.
+The repo's copy of the English wiki (chain_magic, magic_binding_iron_chain_formation) and docs/owner/grimoires/CHAIN_STUDY.md. Canon: iron_chain_formation, pitless_viper, scorpio_chain, heavy_chain. The others are own designs on the mod's description.
 
-## Not happy with
-- Casts are small in the later frames from straight behind (the chain runs away along the view): worst for scorpio, heavy (after the ball lands), grapple.
-- Links now turn about bright steel, black iron and rust, and the figures carry rust patches (models.py).
-- kunai_chains cast reads as a knot of heavy links from behind; the blades show well only from the side.
-- chain_reckoning covers 12 blocks with 15 chains, so it looks sparse for the daily spell.
-- chain_aegis and chain_whirl chains pass close under the third person camera.
-- Nothing was seen in the real client: motion, sway, first person and the real placement by FlowDraw (frontburst included) are unchecked.
+## Not seen
+Nothing was seen in the real game: only stills in the film tool (first person, from behind, from the front).

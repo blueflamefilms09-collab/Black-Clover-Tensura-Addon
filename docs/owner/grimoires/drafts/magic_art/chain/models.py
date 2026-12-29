@@ -5,8 +5,8 @@ import spell_lib as L
 L.K = 1.6
 
 def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
-R['iron'] = ramp('0B0C12 171A24 252A37 3A4152 566074 7D889E')        # the dark chain iron
-R['steel'] = ramp('3A4154 5C667C 8690A6 B0BACC D6DEEA FAFCFF')       # ground edges
+R['iron'] = ramp('08090F 12151E 1E232F 2F3645 4A5468 748098')        # the dark chain iron
+R['steel'] = ramp('1B2130 343D52 566178 818DA6 B4C0D4 EEF4FF')       # ground edges
 R['wrap'] = ramp('140E12 241A1E 362428 4A3034 644044')               # grip cord
 R['venom'] = ramp('0C3A0E 1C6A14 38A022 6CD43A B0F468 EEFFC0')
 R['red'] = ramp('3A0404 7A0A08 C01C10 F4442A FF9060 FFE0B0')
@@ -15,8 +15,8 @@ _paint = L.paint
 def rusted(f, light):                                       # rust in patches and a bright worn edge on the iron
     out = _paint(f, light)
     if f['mat'] in ('iron', 'steel'):
-        h, w = light.shape; g = L.seed('rust', f['id']); n = L.noise(g, h, w, 4); r = (n > .72) & (g.random((h, w)) < .8); k = .55 + .7 * light
-        out[r] = np.clip(np.array((150, 74, 30), float) * k[r][:, None], 0, 255); deep = n > .82; out[deep] = np.clip(np.array((92, 40, 16), float) * k[deep][:, None], 0, 255)
+        h, w = light.shape; g = L.seed('rust', f['id']); n = L.noise(g, h, w, 4); r = (n > .86) & (g.random((h, w)) < .5); k = .55 + .7 * light
+        out[r] = np.clip(np.array((150, 74, 30), float) * k[r][:, None], 0, 255); deep = n > .93; out[deep] = np.clip(np.array((92, 40, 16), float) * k[deep][:, None], 0, 255)
         if f['art'] == 'plate' and min(h, w) > 2: out[0, :] = np.clip(out[0, :] * 1.35 + 40, 0, 255); out[:, 0] = np.clip(out[:, 0] * 1.2 + 22, 0, 255)
     return out
 L.paint = rusted
@@ -112,3 +112,5 @@ for k, z in enumerate((-9, -6, -3, 0, 3)):                      # chain wound ro
     for x, y, ww, hh in ((0, w / 2, w, 1.7), (0, -w / 2, w, 1.7), (w / 2, 0, 1.7, w), (-w / 2, 0, 1.7, w)): cube(b, x, y, z + (k % 2) * .3, ww, hh, 1.8, 'steel' if k == 4 else 'iron', art='plate', rot=(0, 0, 9 * (k % 2 * 2 - 1)), at=(0, 0, z))
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from sheet import Sheet, metal
+s = Sheet(sys.argv[1] + '/magic_kit_draft.png'); s.env(0, metal, '0A0B12 1A1E2A 303848 56617A 94A2BC EAF2FF'); s.env(1, metal, '14161E 3A4152 667088 95A1B8 C8D2E2 FFFFFF'); s.tiles(); s.smear('0E1018 39435A 7F8DAA C9D6EC FFFFFF'); s.save()
