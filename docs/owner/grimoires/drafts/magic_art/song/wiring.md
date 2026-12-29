@@ -1,37 +1,30 @@
-# Song Magic (class SongSpells, book book_song)
+# Song Magic: wiring (nothing here is done; no damage, timing or text was changed)
+Class HqSong. Figures song_*.txt (thirteen, Blender, models.py; the shapes of the draft are kept) and one sheet, tex/magic_kit_draft.png (nearest, whole; the written silk is painted into it). rows.txt is ready to use.
 
-## To wire in
-* `SongSpells.java` -> `vfx/client/flow/`.
-* `assets/anime_multiverse/paint_figures/song_*.txt` -> the same path in resources.
-* `tex/magic_kit_draft.png` -> `textures/particle/magic_kit_song.png`; append `"magic_kit_song"` to `MagicMesh.NAMES` and set `SongSpells.KIT` to its index (now `NAMES.length - 1`).
-* `MagicArts.ALL`: `"song"` -> `SongSpells::new`.
-* `spell_arts.txt`: append `@ song book_song`, then the rows of `rows.txt`.
+| page | rows.txt | what the server could do better |
+|---|---|---|
+| attribute_bolt | the three notes are one cast of 24 ticks beside the props; burst x1.7 at every hit | the drawn notes stop at the first body on the line, not where a prop really ended |
+| attribute_cut | cast 24 (the effect itself lasts 18) | damage at 0, the run passes a place 1.55 blocks a tick |
+| attribute_field | zone, the choir props stay | verses every 20 ticks, like the damage |
+| attribute_domain | SONG_RING as zone, 32 ticks | nothing |
+| attribute_guard | SONG_NOTES as a zone that follows him, 180 ticks | rings every 40 ticks, not at a blow |
+| song_choir | zone 44 | the three stages stand still, the singers move on round him |
+| song_metronome | zone for its whole life | the arm swings once a second as the prop does, but the two are not tied together |
+| song_harmony | SONG_RING zone 36, SONG_NOTES on every ally 60 | nothing |
+| song_finale | SONG_RING zone 50 | nothing |
+| heal_lullaby | SONG_RING zone 64 | he may walk out of it, the harp stays |
+| mother_lullaby | SONG_RING on the sleeper for as long as the sleep, SONG_NOTES before the singer | the silk of the singer does not know where the sleeper is, it goes 5 blocks forward |
+| song_forte_bubbles | cast (its own length), burst x1.5 | the same as Staccato Bolt |
+| song_silver_spiral | cast 20 | nothing |
+| ultimate_song | one zone for the whole spell, 200 ticks | notes set in from 11 to 71, still from 96, struck at 110, waves at 121 and 132 (drawn only), the clef falls from 144 |
 
-The cast circle (`SONG_FX1`, 12 ticks) is not listed. Where a page's own effect is also `SONG_FX1` (glissando, forte, spiral), the class draws a small flourish round the caster when the length is under 2.5 blocks.
+No page is left out.
 
-## Figures
-Built by `models.py` with Blender (`tools/blender/spell_lib.py`): song_note_brass/rosy/silver, song_beam_brass/rosy/silver, song_clef, song_harp, song_moon, song_horn, song_book, song_key, song_ebony. No Blockbench.
-No own painted picture.
-
-## Cost
-Faces at once: concerto 2030, forte pop 1990, finale 1870 and 1850, harmony wave 1770, all others under 1700; things that come several at once (staccato hit 270, harmony chord on up to 4 players 700) are under 1200. No allocation while drawing; no new packets except one `+cast` for Staccato Bolt.
-
-## Needs code
-* Staccato Bolt: the drawn notes fly from the eye on their own, so after an early hit they keep going; an effect tied to each of the three projectiles would fix it.
-* Forte Bubbles: the same, the drawn bubble flies its full length even when the bolt hit sooner.
-* Glissando, Grand Concerto, Grand Finale: no effect is sent on the foes that are hit; a small mark on each would show who was struck.
-* Choir of Spirits: the three spirits themselves are the props; their verses have no drawing of their own.
-* Not drawn (not on the list): the `SongExt` pages (song_mode_heal, song_mode_lullaby, song_mode_barrier, song_mode_requiem, song_crescendo) and ultimate_song.
+## Cost at most
+Under 2300 faces for every drawing, half detail under 1100. No memory taken while drawing, no new entities; one extra visual for bolt and ultimate.
 
 ## Sources
-* Repo: `.github/wiki/spell_sea_god_slash.txt` (Kahono, the user), `docs/magic/character_spells_rest.md` (Kahono's table, from the English wiki), `docs/magic/pages15_batch3.md` (Forte Bubbles, Silver Spiral, from Sportskeeda).
-* Web search summaries: Sportskeeda and ItemLevel pages on Kahono in Black Clover Mobile, gamerch bclover-mobile (治癒の子守歌), DotGG.
-* The English wiki page "Song Magic" was blocked (HTTP 402) and was not read. No description of how the anime draws these spells was found, so the shapes are our own, after the approved `SongFlow` look.
+The repo's copy of the English wiki (the singer of the Underwater Temple, who fights and heals with song) and the text of the pages. No description of how the anime colours these spells was found: rose, sea green and brass are an own reading (the sea temple, the mod's colour for the magic).
 
-## Not happy with
-* The anime look could not be checked.
-* Staccato Bolt and Forte Bubbles now swell down range (notes ringed by diamonds; a bubble that arcs up mid-flight) but at 25+ blocks they are still small from behind.
-* Harmony's chord on the ground and the Metronome's arm are still thin lines from behind.
-* Glissando's staff is seen nearly end on by the caster; the clef and the climbing notes carry it.
-* Mother Lullaby's cradle is close to the target's body and may cover much of a small creature.
-* Nothing was seen in the game: movement, first person and several players are untested.
+## Not seen
+Nothing was seen in the real game: only stills in the film tool (first person, from behind, from the front). The film tool does not show the mod's own props (choir spirits, metronome, flying notes).

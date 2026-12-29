@@ -2,6 +2,7 @@
 Run: bv/bin/python -W ignore models.py out"""
 import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
 import spell_lib as L
+TAU_ = 2 * math.pi
 L.K = 1.6
 
 def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
@@ -100,3 +101,36 @@ model('song_key'); k_ = bone('body', -1, 0, 0, 0); b(k_, 0, 0, 0, 4, 3, 14, 'ivo
 model('song_ebony'); k_ = bone('body', -1, 0, 0, 0); b(k_, 0, 0, 0, 2.6, 2.6, 8.4, 'ebony')
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from sheet import Sheet, metal, noise
+from PIL import Image
+def voice(u, e, R):
+    """a sung note: flat glossy steps, a white window high up, a hard contour between them"""
+    q = e+.09*np.sin(u*4+.8)+.03*np.sin(u*15); o = np.zeros(e.shape+(3,)); o[:] = R[1]
+    for lo, k in ((-.55, 2), (-.05, 3), (.56, 4), (.92, 5)): o[q > lo] = R[k]
+    for at, k in ((-.55, 0), (-.05, 1)): o[np.abs(q-at) < .04] = R[k]
+    o[(q > .22) & (q < .30) & (u > -.5)] = R[4]; o[(q > .40) & (q < .50) & (np.abs(u+.3) < .34)] = R[5]; return o
+s = Sheet(sys.argv[1] + '/magic_kit_draft.png')
+s.env(0, voice, '3A0830 7A1758 D8489E FF8CCB FFC9E8 FFFFFF'); s.env(1, voice, '05303E 0A5A72 1FA3B4 63DAD6 B8F6EC FFFFFF'); s.env(2, voice, '3A0830 1FA3B4 63DAD6 FF8CCB FFC9E8 FFFFFF'); s.env(3, metal, '1A2036 3E4A6C 7282A8 A8B8D8 DCE6F8 FFFFFF')
+# the soap bubble: open in the middle of what it mirrors, a coloured rim and two windows of light
+a = np.array(s.im); y, x = np.mgrid[0:128, 0:128]//4*4+1.5; u, e = x/64-1, 1-y/64; d = np.hypot(u, e); c = a[384:512, 256:384]
+hole = (d < .60) & ~((np.abs(u+.26) < .12) & (np.abs(e-.30) < .16)) & ~((np.abs(u-.24) < .06) & (np.abs(e+.30) < .06)); c[hole] = 0; c[(d < .60) & ~hole] = 255
+# written silk, 256 x 48, three kinds: rose, sea, night
+note = [(0, 3), (3, 1), (5, 4), (8, 2), (11, 0), (13, 3)]
+for row, tones in enumerate(('4A0C3A 9C2470 E45CAC FF96D0 FFCDEA FFF3FB 5A1244', '063844 0C6A80 2AAEBA 72E0D8 BDF7EE F4FFFC 0A4258', '0E0716 220F38 3C1C5C 5A2F84 7C4CAC FFE272 FFE9A0')):
+    R = [np.array([int(h[i:i+2], 16) for i in (0, 2, 4)], float) for h in tones.split()]; h, w = 24, 128; p = np.zeros((h, w, 4)); p[..., 3] = 255; yy, xx = np.mgrid[0:h, 0:w]
+    v = np.sin(xx*TAU_/64+yy*.16)+.5*np.sin(xx*TAU_/32-yy*.3+1); p[..., :3] = R[2]; p[v > .1, :3] = R[3]; p[v > .95, :3] = R[4]; p[v < -1.0, :3] = R[1]
+    ink = R[6]
+    for l in range(5): p[6+3*l, :, :3] = ink
+    for k in range(9):
+        X = 20+k*12; Y = 6+3*((k*3+1) % 5); p[Y-1:Y+2, X:X+4, :3] = ink; p[max(5, Y-9):Y, X+3, :3] = ink
+        if k % 3 == 0: p[max(5, Y-9):max(5, Y-9)+2, X+3:X+7, :3] = ink
+        if k % 3 == 1 and k < 8: Z = 6+3*(((k+1)*3+1) % 5); p[5:7, X+3:X+16, :3] = ink; p[5:Y, X+3, :3] = ink
+    for (cx, cy) in ((8, 4), (9, 4), (10, 5), (10, 6), (9, 8), (8, 9), (7, 10), (6, 12), (6, 13), (6, 15), (7, 16), (9, 17), (11, 16), (12, 14), (11, 12), (9, 12), (8, 14), (9, 6), (9, 10), (9, 14), (9, 18), (8, 20), (7, 19)): p[cy:cy+2, cx:cx+2, :3] = ink
+    G_ = [np.array(z, float) for z in ((90, 46, 6), (208, 140, 24), (255, 226, 114))]
+    for y0, k in ((0, 0), (1, 2), (2, 1), (3, 0), (20, 0), (21, 2), (22, 1), (23, 0)): p[y0, :, :3] = G_[k]
+    p[1, ::4, :3] = G_[1]; p[22, 2::4, :3] = G_[2]
+    a[108+48*row:156+48*row, 0:256] = np.kron(p, np.ones((2, 2, 1)))
+s.im = Image.fromarray(a.astype(np.uint8))
+own = np.full((32, 32, 4), 255.); own[..., :3] = (90, 46, 6); own[2:30, 2:30, :3] = (208, 140, 24); own[2:20, 2:28, :3] = (244, 188, 52); own[4:8, 4:24, :3] = (255, 226, 114); own[4:6, 4:14, :3] = (255, 248, 196)   # brass
+s.tiles(own); s.smear('3A0830 7A1758 FF8CCB FFC9E8 FFFFFF'); s.save()
