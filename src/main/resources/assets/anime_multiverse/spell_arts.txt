@@ -839,3 +839,18 @@ abyssal_ambush DEMON_WATER_FX1=cast:24
 black_deluge DEMON_WATER_FX2=zone*3:100! MAGIC_CIRCLE=hide
 depth_pressure DEMON_WATER_FX3=zone*3:32
 ultimate_demonwater DEMON_WATER_FX2=hide DEMON_WATER_FX3=hide +front~s:272
+@ song book_song
+attribute_bolt SONG_FX1=hide SONG_FX3=burst*1.7:20 +cast@36>:24
+attribute_cut SONG_FX1=cast:24
+attribute_field SONG_FX1=hide SONG_FX2=zone
+attribute_domain SONG_FX1=hide SONG_RING=zone:32 SONG_FX3=hide
+attribute_guard SONG_FX1=hide SONG_NOTES=zone:180
+song_choir SONG_FX1=hide SONG_FX2=zone:44
+song_metronome SONG_FX1=hide SONG_FX2=zone
+song_harmony SONG_FX1=hide SONG_RING=zone:36 SONG_NOTES=burst:60
+song_finale SONG_FX1=hide SONG_FX3=hide SONG_RING=zone:50 SONG_NOTES=hide
+heal_lullaby SONG_FX1=hide SONG_NOTES=hide SONG_RING=zone:64 ELF_CIRCLE=hide
+mother_lullaby SONG_FX1=hide SONG_RING=zone SONG_NOTES=frontburst:40 DREAM_TRANSITION=hide
+song_forte_bubbles SONG_FX1=cast SONG_FX3=burst*1.5:24
+song_silver_spiral SONG_FX1=cast:20
+ultimate_song SONG_FX2=hide SONG_FX3=hide SONG_RING=hide +zone~s:200
