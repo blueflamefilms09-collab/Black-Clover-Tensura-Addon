@@ -314,14 +314,6 @@ venom_pod_burst POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide +cast@24:26
 foxglove_seize POISON_PLANT_FX2=zone:+2 +cast@14:28
 hemlock_haze MAGIC_CIRCLE=zone*1.6:100 POISON_PLANT_FX2=hide +cast@24:30
 ultimate_poisonplant POISON_PLANT_FX2=hide POISON_PLANT_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:262
-@ steel book_steel
-klaus_piercing_lance WEAPON_CONSTRUCTS=hide STEEL_FX1=hide THREAD_LINE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@29:48
-klaus_spiral_lance WEAPON_CONSTRUCTS=hide STEEL_FX1=hide THREAD_LINE=hide WIND_GALE=hide EARTH_SPIKES=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@22:46
-klaus_castle_wall STEEL_FX2=zone:+28 WEAPON_CONSTRUCTS=zone:+28 MAGIC_CIRCLE=hide
-klaus_thunder_arrow LIGHTNING_SPEAR=hide STEEL_FX1=hide THREAD_LINE=hide FX_LIGHTNING_ARC=hide LIGHTNINGFX_BURST=hide MAGIC_CIRCLE=hide +run@40:44
-returning_lance STEEL_FX1=hide THREAD_LINE=hide MAGIC_CIRCLE=hide +run@16:40
-steel_chariot STEEL_FX1=hide EARTHFAM_CAST=hide MAGIC_CIRCLE=hide +run@12:44
-iron_maiden STEEL_FX3=zone:+20 WEAPON_CONSTRUCTS=zone:+20 MAGIC_CIRCLE=hide
 @ cotton book_cotton
 fluffy_sheep_cushion COTTON_SHEEP=front*3.333:70 SPIRIT_AURA=hide MAGIC_CIRCLE_EXPLOSION=hide
 cotton_ball_toss COTTON_SHEEP=cast:20 WIKI_MAGIC_BURST=burst:24
@@ -792,3 +784,24 @@ smoldering_ground MAGIC_CIRCLE=zone*1.6 ASH_FX2=hide
 cursed_ash ASH_FX1=cast ASH_FX3=zone*2.222
 ash_shroud ASH_FX3=zone*2:74
 ultimate_ash ASH_FX2=hide ASH_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
+@ steel book_steel
+klaus_piercing_lance WEAPON_CONSTRUCTS=hide STEEL_FX1=hide THREAD_LINE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@29:48
+klaus_spiral_lance WEAPON_CONSTRUCTS=hide STEEL_FX1=hide THREAD_LINE=hide WIND_GALE=hide EARTH_SPIKES=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@22:46
+klaus_castle_wall STEEL_FX2=zone:+28 WEAPON_CONSTRUCTS=zone:+28 MAGIC_CIRCLE=hide
+klaus_thunder_arrow LIGHTNING_SPEAR=hide STEEL_FX1=hide THREAD_LINE=hide FX_LIGHTNING_ARC=hide LIGHTNINGFX_BURST=hide MAGIC_CIRCLE=hide +run@40:44
+returning_lance STEEL_FX1=hide THREAD_LINE=hide MAGIC_CIRCLE=hide +run@16:40
+steel_chariot STEEL_FX1=hide EARTHFAM_CAST=hide MAGIC_CIRCLE=hide +run@12:44
+iron_maiden STEEL_FX3=zone:+20 WEAPON_CONSTRUCTS=zone:+20 MAGIC_CIRCLE=hide
+steel_shot STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide THREAD_LINE=hide +cast@24>:24
+obsidian_shot MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@30>:34 !shot
+steel_spikes STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTH_SPIKES=hide +run@10:42
+steel_needle STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTHFAM_CAST=hide +cast@16:16
+steel_strike STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTHFAM_BURST=hide +run@4:36
+lance_vault STEEL_FX3=hide EARTHFAM_BURST=zone:36 MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@2:18
+steel_coffin STEEL_FX3=zone:+20 EARTHFAM_ZONE=zone:+20 MAGIC_CIRCLE=hide
+restraining_steel STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTHFAM_ZONE=hide +zone@24*4:70
+steel_plating STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide EARTHFAM_ZONE=hide +zone:70
+lance_downpour STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTHFAM_CAST=hide +zone@24*5:78
+steel_blade_storm STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTHFAM_BURST=hide +cast@9:24
+thousand_lances STEEL_FX1=cast:26 STEEL_FX3=hide EARTHFAM_CAST=cast:26 MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide
+ultimate_steel SEAL_CUBE=hide EARTH_CLAWS=hide WEAPON_CONSTRUCTS=hide STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-170:252
