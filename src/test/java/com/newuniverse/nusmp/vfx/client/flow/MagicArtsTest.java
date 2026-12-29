@@ -79,7 +79,12 @@ class MagicArtsTest {
         assertTrue(lance.more().get(0).body() && !lance.more().get(0).level() && lance.more().get(0).blocks() == 24);
         assertTrue(fangs.more().get(0).level());
         SpellArts.Use held = prison.uses()[com.newuniverse.nusmp.vfx.VfxShape.ICE_FX2.ordinal()];
-        assertEquals(74, held.lasts(60)); assertEquals(36, lance.more().get(0).lasts(20)); assertEquals(18, new SpellArts.Use(0, 1, 0, false, -1, false, false).lasts(18));
+        assertEquals(74, held.lasts(60)); assertEquals(36, lance.more().get(0).lasts(20)); assertEquals(18, new SpellArts.Use(0, 1, 0, false, -1, false, false, SpellArts.Use.CAST).lasts(18));
+        SpellArts.Use coffin = row("ultimate_ice").more().get(0);
+        assertTrue(!coffin.due(135, 170) && coffin.due(136, 170) && coffin.due(0, 20), "34 ticks before the release, at once if the wind-up is shorter");
+        assertTrue(!lance.more().get(0).due(500, 100), "sent with the cast of its page, never by a wind-up");
+        assertTrue(new SpellArts.Use(0, 1, 0, false, -1, false, false, SpellArts.Use.START).due(0, 170));
+        assertTrue(SpellArts.stops(SpellLooks.tag(SpellLooks.COUNT, SpellLooks.HIDE | SpellLooks.EXTRA, 5)) && !SpellArts.stops(SpellLooks.tag(SpellLooks.COUNT, SpellLooks.HIDE, 5)));
     }
     private static SpellArts.Row row(String page) { return SpellArts.ROWS.stream().filter(r -> r.page().equals(page)).findFirst().orElseThrow(); }
 
@@ -112,10 +117,10 @@ class MagicArtsTest {
         for (SpellArts.Use u : r.more()) if ((u.part() & 3) == part) return true;
         return false;
     }
-    private static final float[] LONG = {32, 46, 80, 200}, WIDE = {0.9f, 2.4f, 5, 8}, FAR = {4, 10, 24};
+    private static final float[] LONG = {32, 46, 80, 200}, WIDE = {0.9f, 2.4f, 5, 8}, HUGE = {4, 14, 20, 24}, FAR = {4, 10, 24};
     private static int frames(MagicMesh m, int row, int part, float detail) {
         int most = 0;
-        for (float dur : LONG) for (float size : WIDE) for (float len : FAR) for (int k = 0; k < 30; k++) {
+        for (float dur : LONG) for (float size : SpellArts.ROWS.get(row).page().startsWith("ultimate_") ? HUGE : WIDE) for (float len : FAR) for (int k = 0; k < 30; k++) {
             m.begin(-6, 1.6f, 0.3f, 0, 0, 1, 0, 1, 0, 1, detail);
             MagicArts.draw(m, row, part, dur * k / 30f, dur, len, size, 0xFF8040);
             most = Math.max(most, m.quads());

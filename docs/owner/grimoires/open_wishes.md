@@ -78,7 +78,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 | Mirror | flowing look | Gauche's rays and double; to redo |
 | Dark | flowing look | Dimension Slash approved; Yami's others to redo; the new Shadow Strike waits for your yes |
 | Lightning | flowing look | Luck and Raging Lightning approved; Chain Lightning, Thunder Arrow, Static Aegis to redo |
-| Ice | flowing look | new look built in for 15 of 16 pages, **switched off** (`newLooks.ice`), not seen in a game; its ultimate still has the old look. Waits for your yes to switch it on |
+| Ice | flowing look | new look built in for all 16 pages, **switched off** (`newLooks.ice`), not seen in a game. Waits for your yes to switch it on |
 | Light | flowing look | look approved, not wired |
 | Sealing | flowing look, new crush | crack marks and ultimate picture approved, not wired |
 | Water, Mercury | Mercury flowing, Water older | must move like liquid; the Nest is approved |

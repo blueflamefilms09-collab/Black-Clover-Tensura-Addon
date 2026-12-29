@@ -1253,3 +1253,8 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - COST: one small packet more per cast on 6 pages, also while the look is off; at most 2163 faces for a drawing, 9659 for five; about 41 KB in the jar.
 - ADMIN: `/anime_multiverse grimoire show <player> ice <page>` with the switch on. Pictures in the game: `[shot-trio] [trio:new_|was_]`. Test `MagicArtsTest`. Not seen in a game.
 - FIXED on the way: `SignatureSourceScanTest` was red since the change "a boss artifact calls its devil for certain", because `devil/phase2` named the package of the boss drops. Now that package tells `Phase2` how to read its item (`Phase2.bossOf`); the check of the four bosses moved to the self-test `bossdrops2.devils`.
+
+## Ultimates can have their own drawing (Ice is the first, still switched off)
+- NEW: `UltimateManager` keeps the cast of its page (`SpellArts.now()`) and sends its pictures under it; words `~s`, `~0`, `~-34` in the table say when a drawing starts. The coffin of Ultimate Ice begins 34 ticks before the release, so that its three blows fall with the three pulses. The circle and the ice of the wind-up stay as they were, so foes are still warned.
+- A cast that breaks off ends its drawing (one packet). Players with the old look get the same old pictures; the extra packets draw nothing there.
+- Numbers, damage and timing are unchanged. Self-test `magic.ultimate.art`: tagged effects, sent once, ended when broken off, a page without a line as before. Not seen in a game.

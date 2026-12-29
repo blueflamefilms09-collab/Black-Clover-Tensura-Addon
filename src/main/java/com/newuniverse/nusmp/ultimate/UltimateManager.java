@@ -16,6 +16,7 @@ import com.newuniverse.nusmp.perf.PerfProbe;
 import com.newuniverse.nusmp.ultimate.UltimateDef.Debuff;
 import com.newuniverse.nusmp.ultimate.UltimateRules.Cancel;
 import com.newuniverse.nusmp.vfx.VfxShape;
+import com.newuniverse.nusmp.vfx.SpellArts;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.tensura.storage.TensuraStorages;
@@ -91,6 +92,11 @@ public final class UltimateManager {
         long releaseTick;
         int nextPulse, sneakTicks, packets;
         double damageTaken, cx, cy, cz;
+        SpellArts.Cast art;                                    // the drawings of its page (spell_arts.txt), null = it has none
+        LivingEntity held;                                     // the foe the drawings are on, null = they stand
+        final java.util.BitSet drawn = new java.util.BitSet();
+        Vec3 drawnAt;
+        int drawings;
         SealCrush crush;      // only the crushing Grand Seal of Ages: it closes round a target instead of the caster
 
         Session(ServerPlayer p, UltimateDef def, GrimoireBook book, ManasSkillInstance instance, int mode, int windup, double radius, long now) {
@@ -187,12 +193,14 @@ public final class UltimateManager {
         Session s = new Session(p, def, book, inst, mode, windup, radius, now);
         s.crush = crush;
         s.test = test;
+        s.art = SpellArts.now() != null ? SpellArts.now() : SpellArts.of(def.bookPath(), def.id(), p.getYRot());      // a test starts without its page
         place(s);
         SESSIONS.put(p.getUUID(), s);
         lock(p);
         s.clips = UltimateAnim.choose(UltimateConfig.kingdomAnimations(), kingdomOf(p, inst));
         CastAnim.play(p, s.clips.first());      // the wind-up pose of the caster's kingdom (the old looping Mana Zone pose when there is none)
         sendCircle(sl, p, s);
+        draw(sl, s, 0);
         sl.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 3.0f, 0.5f);
         warnNearby(sl, p, s);
         p.displayClientMessage(Component.translatableWithFallback("anime_multiverse.ultimate.gathering", "You gather everything you are... (sneak to let go)").withStyle(ChatFormatting.GOLD), true);
@@ -281,6 +289,7 @@ public final class UltimateManager {
             }
             if (age % UltimateRules.FX_EMIT_PERIOD == 0) emitCharge(s, age);
             if (UltimateRules.chargeFxDue(age, s.windup) && age > 0) sendCharge(p.serverLevel(), s);
+            draw(p.serverLevel(), s, age);
             if (s.clips.loopDue(age)) CastAnim.play(p, s.clips.loop());      // the wind-up pose is over: the long hold begins (one packet, the existing cast-animation payload)
             if (age >= s.windup) release(s, now);
         } else {
@@ -328,6 +337,10 @@ public final class UltimateManager {
     private static void finish(Session s) {
         if (SESSIONS.remove(s.owner) == null) return;
         unlock(s.player);
+        if (s.nextPulse < UltimateRules.PULSES) {             // broken off: its drawings end with it (one packet)
+            ServerLevel sl = s.player.server.getLevel(s.dim);
+            if (sl != null && !s.drawn.isEmpty()) VfxSpawn.stop(sl, s.art, s.drawnAt, s.held, s.tint);
+        }
         if (s.crush != null) s.crush.end();
         if (!s.player.isRemoved() && s.player.isAlive()) CastAnim.stop(s.player);
     }
@@ -412,6 +425,7 @@ public final class UltimateManager {
         } catch (RuntimeException | LinkageError ignored) { /* the instance may be gone */ }
         CastAnim.play(p, s.clips.release());      // the release clip of the caster's kingdom (the Signature finisher for the default)
         Vec3 c = new Vec3(s.cx, s.cy, s.cz);
+        draw(sl, s, s.windup);
         send(sl, s, VfxShape.MAGIC_CIRCLE_EXPLOSION, c.add(0, 0.1, 0), c.add(0, 1.1, 0), 30, (float) (s.radius / 5.0));
         send(sl, s, shape(s.def.burstShape()), c, c.add(0, 1, 0), burstTicks(s.def), s.def.burstPower());
         sl.playSound(null, p.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 5.0f, 0.6f);
@@ -494,8 +508,28 @@ public final class UltimateManager {
     private static void send(ServerLevel sl, Session s, VfxShape shape, Vec3 from, Vec3 to, int ticks, float power) {
         if (s.packets >= UltimateRules.MAX_EFFECT_PACKETS) return;
         s.packets++;
-        VfxSpawn.send(sl, shape, from, to, s.tint, ticks, power);
+        pictured(s, () -> VfxSpawn.send(sl, shape, from, to, s.tint, ticks, power));
     }
+
+    /** The effects sent in there are known as this page's, as in {@code BookPage.cast}. */
+    private static void pictured(Session s, Runnable sends) { SpellArts.during(s.art, () -> { sends.run(); return true; }); }
+
+    /** The page's own drawings that are due now, at most {@link #MAX_DRAWINGS} packets for one cast. The closing seal is drawn on its foe and begins again when it turns to another place; ten more than the
+     *  radius says that the foe is a boss (it shrinks half as much). */
+    private static void draw(ServerLevel sl, Session s, int age) {
+        if (s.art == null) return;
+        Vec3 c = new Vec3(s.cx, s.cy, s.cz);
+        LivingEntity on = s.crush == null ? null : s.crush.target;
+        if (s.crush != null && !s.drawn.isEmpty() && (on != s.held || on == null && s.drawnAt.distanceToSqr(c) > 1)) {
+            if (age < s.windup && s.drawings >= MAX_DRAWINGS - 4) return;      // keeps room for the release
+            VfxSpawn.stop(sl, s.art, s.drawnAt, s.held, s.tint);
+            s.drawings++;
+            s.drawn.clear();
+        }
+        int out = VfxSpawn.moment(sl, s.art, s.drawn, age, s.windup, c, on, (float) s.radius + (on != null && BalanceLaw.isBoss(on) ? 10 : 0), s.tint);
+        if (out > 0) { s.drawings += out; s.held = on; s.drawnAt = c; }
+    }
+    static final int MAX_DRAWINGS = 10;
 
     /** The long pictures (the black moon, the tornado) are drawn for 100 ticks, the others for 60. */
     private static int burstTicks(UltimateDef d) { return d.burstShape().equals("DARK_BLACK_MOON") || d.burstShape().equals("WIND_TORNADO") ? 100 : 60; }
@@ -506,7 +540,7 @@ public final class UltimateManager {
     private static void sendCircle(ServerLevel sl, ServerPlayer p, Session s) {
         if (s.packets >= UltimateRules.MAX_EFFECT_PACKETS) return;
         s.packets++;
-        VfxSpawn.sendFollowing(sl, VfxShape.MAGIC_CIRCLE, p, p.position().add(0, 0.1, 0), s.tint, Math.min(s.windup, 200), (float) (s.radius / 6.0));
+        pictured(s, () -> VfxSpawn.sendFollowing(sl, VfxShape.MAGIC_CIRCLE, p, p.position().add(0, 0.1, 0), s.tint, Math.min(s.windup, 200), (float) (s.radius / 6.0)));
         sendCharge(sl, s);
     }
 
@@ -514,7 +548,7 @@ public final class UltimateManager {
         Vec3 c = new Vec3(s.cx, s.cy, s.cz);
         if (s.crush != null && s.crush.target != null && s.packets < UltimateRules.MAX_EFFECT_PACKETS) {      // the closing seal walks with the foe it is locked on
             s.packets++;
-            VfxSpawn.sendFollowing(sl, shape(s.def.chargeShape()), s.crush.target, c.add(0, 1, 0), s.tint, Math.min(80, s.windup), chargePower(s));
+            pictured(s, () -> VfxSpawn.sendFollowing(sl, shape(s.def.chargeShape()), s.crush.target, c.add(0, 1, 0), s.tint, Math.min(80, s.windup), chargePower(s)));
             return;
         }
         send(sl, s, shape(s.def.chargeShape()), c, c.add(0, 1, 0), Math.min(80, s.windup), chargePower(s));

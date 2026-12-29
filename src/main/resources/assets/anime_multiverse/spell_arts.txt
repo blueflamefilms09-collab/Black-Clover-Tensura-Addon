@@ -15,3 +15,4 @@ ice_needle ICE_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@20>:32
 jotunns_ice_floe ICE_FX2=zone:44 ICE_FX3=hide
 cage_of_infinite_hail ICE_FX2=zone MAGIC_CIRCLE=hide
 endless_ice_fangs ICE_FX3=hide +run@10>:46
+ultimate_ice ICE_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~-34:80

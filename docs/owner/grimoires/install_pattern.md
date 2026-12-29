@@ -30,7 +30,12 @@ Ice is the first. It is built in and **switched off**: every player still sees t
 | `*1.6` / `:46` / `:+14` | size / lasts 46 ticks / 14 ticks longer than the spell sends |
 | `+cast@24` | an extra drawing the spell does not send itself: up to 24 blocks, ends at a wall |
 | `>` | that extra drawing also ends at the first body |
+| `+zone~s` | only for an Ultimate: from the start of the wind-up, as long as it lasts |
+| `+zone~-34:80` / `~0` | only for an Ultimate: 34 ticks before the release / with it. Its size is the radius of the spell in blocks |
 | `!shot` | the Tensura projectile of this page is not shown beside the drawing; it still flies and hits on the server |
+
+## Ultimates
+`UltimateManager` keeps the cast of the page and sends its pictures under it. Drawings of a closing seal follow the foe; if the wind-up breaks off, one packet ends them. At most 10 packets more for one cast, usually 1 or 2. Self-test `magic.ultimate.art`; in the game `/multiverse ultimatetest <id> <ticks>`.
 
 ## Cost
 - Network: one small packet more per cast for a page with `+` (Ice: 6 of 15 pages), to nearby players. It is sent whether or not a player has the new look on. Server: for each of these one block ray, with `>` one search for bodies along it. Nothing per tick, no entity.
@@ -39,7 +44,6 @@ Ice is the first. It is built in and **switched off**: every player still sees t
 - Jar: about 40 KB for Ice (picture 21 KB, class 19 KB), 1 KB once for the dome.
 
 ## Known, still to do
-- **Ultimate Ice has no line.** Its effects are sent by `ultimate/UltimateManager`, outside the cast of the page, so the table cannot reach them. Needed there: the session keeps `SpellArts.now()` and sends inside `SpellArts.during(...)`. The film's blows (ticks 34, 44, 54) also have to meet the server's (0, 10, 20 after the release): start the drawing about 34 ticks before the release. The same holds for Sealing's ultimate.
 - **Hits can come before the picture.** Lines and rings hurt at tick 0, the picture strikes at tick 2 to 10. A bolt may reach a near foe before the drawn one does. Changing that means changing the timing of the spell: a question for the owner.
 - `follower_magic.fsh`, line 20 (`if (d <= 0.0) discard;`) should be `d <= 0.004`: rounding leaves thin specks of pieces that are already gone. It is the shader of all magic, so it is not changed here.
 - Magics whose shared look carries a number in the seed of its effects (Sand, Mist, Magma, Explosion, Storm, Steel, Sword, and the mixed signature spells) lose it when their page gets a line and the player keeps the old look. Check these before giving them a line. Ice has none.

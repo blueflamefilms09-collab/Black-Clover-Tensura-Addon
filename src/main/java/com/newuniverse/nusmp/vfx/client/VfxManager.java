@@ -356,6 +356,7 @@ public final class VfxManager {
         if (art != null) {
             int part = com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed());
             if (com.newuniverse.nusmp.vfx.SpellArts.shown(art)) {
+                if (com.newuniverse.nusmp.vfx.SpellArts.stops(p.seed())) { endArt(p, art); return; }
                 if ((part & 3) == com.newuniverse.nusmp.vfx.SpellLooks.HIDE) VfxSounds.play(p.shapeType(), p.from(), (p.power() <= 0 ? 1 : p.power()) * VfxInstance.scaleFor(p.shapeType()));      // not seen, still heard
                 else spawnArt(p, art);
                 return;
@@ -430,6 +431,16 @@ public final class VfxManager {
         VfxInstance inst = new VfxInstance(p, layer, color, duration, Minecraft.getInstance().level);
         active.add(inst);
         VfxSounds.play(p.shapeType(), p.from(), inst.power);
+    }
+
+    /** An Ultimate broke off: what is drawn of it, at that place or on that entity, ends with it. */
+    private void endArt(VfxPayload p, com.newuniverse.nusmp.vfx.SpellArts.Row row) {
+        for (var it = active.iterator(); it.hasNext(); ) {
+            VfxInstance i = it.next();
+            if (com.newuniverse.nusmp.vfx.SpellArts.row(i.payload.seed()) != row || i.payload.followEntity() != p.followEntity() || p.followEntity() < 0 && i.payload.from().distanceToSqr(p.from()) > 9) continue;
+            it.remove();
+            i.expire();
+        }
     }
 
     /** The Tensura projectile of this cast flies on on the server (its hit counts there), this client shows the drawing in its place. Its packet always comes before the drawing's. */
