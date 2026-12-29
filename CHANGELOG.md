@@ -8,6 +8,9 @@
 - Fixed: the Crimson Sovereign's sword now sits in the hand. Admins: `/skilltest` and `/multiverse gacha effect <move>`.
 - Made by script (models run through Blender, not hand-modelled; sounds made by our own script).
 
+### Djinn
+- **REPLACED:** the shared entrance of 13 light Djinn (Agares, Furfur, Paimon, Vassago, Valefor, Barbatos, Gusion, Vepar, Belial, Dantalion, Glasya Labolas, Crocell, Alloces): each now enters with its own move in its own colours. The classic look setting still gives the old one.
+
 ### Cloak Table
 - **NEW:** "Squad gear": sew your squad's hood, robe, leggings and boots, at the price of their crafting recipes. It opens on your squad; the arrows show the other eight. Off: `squadGear = false` in `cloak-server.toml`. Admins: `/multiverse menu cloak_table`; creative mode sews free.
 - Fixed: the core list has arrows to flip its pages (the mouse wheel still works).
