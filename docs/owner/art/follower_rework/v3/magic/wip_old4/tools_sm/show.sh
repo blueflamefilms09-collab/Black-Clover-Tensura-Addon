@@ -1,0 +1,6 @@
+#!/bin/bash
+# show.sh <key> <Class> <KIT> <out.png> <across> name:x:y:z:scale[:yaw] ...   draws models side by side
+W=/tmp/claude-0/s/477939591718/scratchpad/old4; k=$1; C=$2; KIT=$3; out=$4; ac=$5; shift 5; D=$W/dbg_sm/follower; rm -rf $D; cp -r $W/$k/follower $D
+{ echo "package com.newuniverse.nusmp.vfx.client.follower.magic; import com.newuniverse.nusmp.vfx.client.follower.MagicMesh; final class ${C}Moves { static final java.util.Set<String> MOVES = java.util.Set.of(\"dbg\"); static boolean draw(String move, MagicMesh m, float t) { if (!move.equals(\"dbg\")) return false;"
+for s in "$@"; do IFS=: read n x y z sc yaw <<<"$s"; yaw=${yaw:-0}; echo "{ float a=(float)Math.toRadians($yaw+t); Props.thing(m, MagicMesh.KIT_$KIT, ${C}Models.${n}, ${x}f, ${y}f, ${z}f, 0,1,0, (float)Math.cos(a),0,-(float)Math.sin(a), ${sc}f, -99, 99, 1, 0, 0, 0); }"; done; echo "return true; } }"; } > $D/magic/${C}Moves.java
+FILM_DAY=1 FILM_SRC=$D FILM_PAINT=$W/$k/paint bash $W/../slot.sh python3 -B /home/user/Black-Clover-Tensura-Addon/tools/followers/film/film.py dbg $out card=${CARD:-stonehide} solids=- yaw=${YAW:-0} pitch=${PITCH:-8} across=$ac c=${CEN:-0,2.5,0} size=${SIZE:-960x540} t=${T:-0} cols=${COLS:-1} 2>&1 | grep -v Picked
