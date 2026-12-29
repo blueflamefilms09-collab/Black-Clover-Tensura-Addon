@@ -24,7 +24,7 @@ final class CasterDouble {
         for (int i = 0; i < 6; i++) if ((parts >> i & 1) != 0) { box(m, i, x, y, z, turn, tone, 0); if (outer) box(m, i, x, y, z, turn, tone, i == 0 ? 0.5f : 0.25f); }
     }
     /** How far a limb is swung forward, as the game does it. */
-    private static float swing(int i) {
+    static float swing(int i) {
         CastSite s = MagicArt.SITE; if (!s.caster) return 0;
         float a = s.step * 0.6662f, f = s.blow, h = 1 - f; h = 1 - h * h * h * h;
         return switch (i) { case 0 -> -s.nod; case 2 -> cos(a) * s.stride + sin(h * PI) * 1.2f + (s.sneaks ? -0.4f : 0); case 3 -> -cos(a) * s.stride + (s.sneaks ? -0.4f : 0); case 4 -> -cos(a) * 1.4f * s.stride; case 5 -> cos(a) * 1.4f * s.stride; default -> s.sneaks ? -0.5f : 0; };

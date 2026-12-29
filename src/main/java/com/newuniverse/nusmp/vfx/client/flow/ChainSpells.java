@@ -6,12 +6,15 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Chain Magic: cold black iron with weight. Every link can be read; slack chain hangs and curls, a chain that has caught something snaps straight; the end of the chain says which spell it is. The only light is the spark iron strikes from iron. */
 final class ChainSpells extends MagicArt {
-    private static final String[] PAGES = {"chain_strike", "chain_whip", "scorpio_chain", "pitless_viper", "kunai_chains", "heavy_chain", "grapple_chain", "chain_aegis", "chain_cage", "iron_chain_formation", "chain_reckoning", "chain_hook_throw", "chain_whirl", "chain_downpour", "ultimate_chain"};
-    private static final int STRIKE = 0, WHIP = 1, SCORPIO = 2, VIPER = 3, KUNAI = 4, HEAVY = 5, GRAPPLE = 6, AEGIS = 7, CAGE = 8, FORMATION = 9, RECKONING = 10, HOOK = 11, WHIRL = 12, DOWNPOUR = 13, ULTIMATE = 14;
+    private static final String[] PAGES = {"chain_strike", "chain_whip", "scorpio_chain", "pitless_viper", "kunai_chains", "heavy_chain", "grapple_chain", "chain_aegis", "chain_cage", "iron_chain_formation", "chain_reckoning", "chain_hook_throw", "chain_whirl", "chain_downpour", "ultimate_chain", "chain_armament"};
+    private static final int STRIKE = 0, WHIP = 1, SCORPIO = 2, VIPER = 3, KUNAI = 4, HEAVY = 5, GRAPPLE = 6, AEGIS = 7, CAGE = 8, FORMATION = 9, RECKONING = 10, HOOK = 11, WHIRL = 12, DOWNPOUR = 13, ULTIMATE = 14, ARMAMENT = 15;
     @Override String[] pages() { return PAGES; }
+    /** Chain Armament is worn: it turns, walks and strikes with its wearer. */
+    @Override boolean caster(int spell) { return spell == ARMAMENT; }
+    @Override boolean turns(int spell) { return spell == ARMAMENT; }
     private static final float HX = 0.70f, HY = -0.34f, HZ = 0.36f;
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { clear(); G = -1.55f; switch (spell) { case STRIKE -> strike(m, t, dur, len); case WHIP -> whip(m, t, dur, len); case SCORPIO -> scorpio(m, t, dur, len); case VIPER -> viper(m, t, dur, len); case KUNAI -> kunai(m, t, dur, len); case HEAVY -> heavy(m, t, dur, len); case GRAPPLE -> grapple(m, t, dur, len); case FORMATION -> weave(m, t, dur, len); case RECKONING -> run(m, t, dur, len); case HOOK -> hook(m, t, dur, len); default -> { return false; } } return true; }
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { clear(); G = 0.03f; switch (spell) { case HEAVY -> crush(m, t, dur, r); case AEGIS -> aegis(m, t, dur, r); case CAGE -> cage(m, t, dur, r); case FORMATION -> formation(m, t, dur, r); case RECKONING -> serpents(m, t, dur, r); case WHIRL -> whirl(m, t, dur, r); case DOWNPOUR -> downpour(m, t, dur, r); case ULTIMATE -> prison(m, t, dur, r); default -> { return false; } } return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { clear(); G = 0.03f; switch (spell) { case HEAVY -> crush(m, t, dur, r); case AEGIS -> aegis(m, t, dur, r); case CAGE -> cage(m, t, dur, r); case FORMATION -> formation(m, t, dur, r); case RECKONING -> serpents(m, t, dur, r); case WHIRL -> whirl(m, t, dur, r); case DOWNPOUR -> downpour(m, t, dur, r); case ULTIMATE -> prison(m, t, dur, r); case ARMAMENT -> armament(m, t, dur); default -> { return false; } } return true; }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { clear(); G = -0.95f; switch (spell) { case SCORPIO -> stung(m, t, dur, p); case VIPER -> coiled(m, t, dur, p); case GRAPPLE -> bitten(m, t, dur, p); case RECKONING -> crossed(m, t, dur, p); default -> { return false; } } return true; }
     @Override float blow(int spell, float dur) { return switch (spell) { case HEAVY -> 0.5f; case FORMATION -> 8; case ULTIMATE -> dur > 160 ? 151 : -1; default -> -1; }; }
 
@@ -322,5 +325,30 @@ final class ChainSpells extends MagicArt {
         if (e > 0.5f) { float in = ease((e - 0.5f) / 3), wring = 0; for (int i = 0; i < 3; i++) wring += smooth((e - 12 - 11 * i) / 2); for (int j = 0; j < 3; j++) { n = 0; float o = (2.2f - 0.28f * wring) * in * k0; for (int i = 0; i <= 24; i++) { float a = TAU * i / 24, X = cos(a) * o, Y = sin(a) * o, q = j * 1.05f + 0.35f * wring, l = 0.9f * j - 0.6f; to(X * cos(q), knot + Y * cos(l) + X * sin(q) * sin(l), X * sin(q) * cos(l) - Y * sin(l)); } ROUND = 0; chain(m, 0.98f * k0, 0, whole(), 0); } }
         n = 0; flash(m, 0, knot, 0, 5 * k0, e - 1.2f, HOT, AMBER, 7); sparks(m, 0, knot, 0, 0, 0.1f, 0, e - 1.2f, 22, 34, 0.75f, 2.6f, 5); for (int i = 0; i < 3; i++) { float b = e - 12 - 11 * i; sparks(m, 0, knot, 0, 0, 0, 0, b, 12, 16, 0.6f, 2.2f, i + 60); ringDust(m, 0, 0, r * 0.5f, b, 11, 10, i + 70); }
         scar(m, 0, 0, r * 0.95f, t / hit * 2.5f, 1 - smooth((t - dur + 12) / 12), 12, 4); if (e > 0) { ringDust(m, 0, 0, r * 0.75f, e, 20, 22, 8); rubble(m, 0, 0, e, 40, 16, r * 0.8f, 4, 0.30f, 9); } if (end > 0) { ringDust(m, 0, 0, r * 0.7f, end - 12, 13, 20, 77); sparks(m, 0, knot, 0, 0, 0.2f, 0, end, 14, 22, 0.6f, 2, 78); }
+    }
+
+    // ------------------------------------------------------------------ Chain Armament: chains come up out of the ground, wind round both fists and across the chest, and stay there
+    private static final float PIXEL = 0.9375f / 16;
+    /** A point of the path on the body, in pixels of the player's model: {@code f} forward, {@code u} up from the feet, {@code s} to the right; the upper body leans when they sneak. */
+    private static void on(float f, float u, float s) { if (SITE.caster && SITE.sneaks) { float a = u - 20.8f; to((f * 0.878f + a * 0.479f) * PIXEL, (20.8f - f * 0.479f + a * 0.878f) * PIXEL, s * PIXEL); } else to(f * PIXEL, u * PIXEL, s * PIXEL); }
+    /** How far forward an arm is swung now, as the game does it. */
+    private static float swung(int side) { CastSite s = SITE; if (!s.caster) return 0; float a = cos(s.step * 0.6662f) * s.stride, h = 1 - s.blow; return (side > 0 ? a + sin((1 - h * h * h * h) * PI) * 1.2f : -a) - (s.sneaks ? 0.4f : 0); }
+    private static void armament(MagicMesh m, float t, float dur) {
+        float end = t - dur + 12; boolean own = own(m, 0, 0); if (end > 0) { FALL = end; RUN = 0.6f; SINK = smooth((end - 7) / 5); }
+        for (int side = -1; side < 2; side += 2) {
+            float up = ease((t - (side > 0 ? 0 : 1.5f)) / 7);
+            if (t < 12) { n = 0; float gone = smooth((t - 5) / 6); for (int i = 0; i <= 12; i++) { float f = i / 12f, a = side * (1.4f + 2.2f * f); if (own) to(2.4f - 1.4f * f, 0.45f + 0.70f * f, side * (1.5f - 0.75f * f)); else to(cos(a) * (1.5f - 0.9f * f), 1.0f * f * f, sin(a) * (1.5f - 0.9f * f)); } float s = whole() * Math.min(1, up * 1.3f); chain(m, 0.15f, whole() * gone, s, 0); if (gone < 0.5f) tip(m, SPEAR, s, 0.026f, 0); }      // the chain on its way up
+            if (own) continue;
+            float a = swung(side), c = cos(a), d = sin(a), x = side * (SITE.caster && SITE.slim ? 5.5f : 6), low = SITE.caster && SITE.sneaks ? 18.8f : 22; n = 0;      // round the forearm, down over the fist
+            for (int i = 0; i <= 28; i++) { float f = i / 28f, g = side * TAU * i / 8 + 0.4f, w = 1 / Math.max(Math.abs(cos(g)), Math.abs(sin(g))), r = 2.9f * Math.min(w, 1.22f), F = r * cos(g), U = -3.2f - 7.2f * f; to((F * c - U * d) * PIXEL, (low + F * d + U * c) * PIXEL, (x + r * sin(g)) * PIXEL); }
+            ROUND = 700; chain(m, 0.105f, 0, whole() * smooth((t - 4) / 8), 0);
+        }
+        if (!own) for (int side = -1; side < 2; side += 2) {      // two chains cross on the chest and on the back
+            float in = smooth((t - 7 - (side > 0 ? 0 : 1.5f)) / 7); if (in <= 0) continue; n = 0; float o = side > 0 ? 0 : 0.7f;
+            on(3 + o, 12.5f, -4.2f * side); on(3.2f + o, 18.5f, 0); on(3 + o, 24, 3.4f * side); on(0, 25.2f + o, 3.9f * side); on(-3 - o, 24, 3.4f * side); on(-3.2f - o, 18.5f, 0); on(-3 - o, 12.5f, -4.2f * side); on(0, 11.8f, -5 * side); on(3 + o, 12.5f, -4.2f * side);
+            ROUND = 700; chain(m, 0.115f, 0, whole() * in, 0);
+        }
+        n = 0; if (t < 14) ringDust(m, 0, 0, 1.2f, t, 14, 12, 21); if (own) return;
+        for (int side = -1; side < 2; side += 2) sparks(m, 0.1f, 0.75f, 0.36f * side, 0.2f, 0.4f, side, t - 12, 7, 10, 0.16f, 0.8f, 40 + side); if (end > 0) sparks(m, 0.15f, 1.1f, 0, 0.6f, 0.4f, 0, end, 7, 12, 0.18f, 0.8f, 44);
     }
 }

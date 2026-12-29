@@ -171,22 +171,6 @@ cinder_jab FIRE_BURST=cast
 prison_kill_buckshot FLAME_TRAIL=cast!:36
 flame_lightning_explosive_cannon FIRE_SPEAR=cast:34
 ultimate_fire FLAMEFX_ZONE=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide +zone~s +zone~0:60
-@ cherry_blossom book_cherry_blossom
-cherry_blossom_strike CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24:36 +run@24>*0.5:28
-razor_petal_stream CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24>:42
-petal_fan CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@9:50
-blossom_snare CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX2=zone:+36 CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@18>:16
-petal_veil CHERRY_BLOSSOM_FX2=front:+22 CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide
-petal_step CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@9:42
-beautifying_bloom CHERRY_BLOSSOM_FX2=front:74 CHERRY_BLOSSOM_FX3=burst:50 MAGIC_CIRCLE=hide
-magic_cherry_blossom_blizzard CHERRY_BLOSSOM_FX2=zone:+28 CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide
-everlasting_sakura_grove CHERRY_BLOSSOM_FX2=zone CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide
-petal_burst CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@4>:44
-blossom_spring CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@8:40
-sakura_lance CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide +run@17:46 +run@17>*0.5:20
-petal_cyclone CHERRY_BLOSSOM_FX2=hide MAGIC_CIRCLE=hide +run@5>:44
-falling_petal_rain CHERRY_BLOSSOM_FX2=zone:+36 MAGIC_CIRCLE=hide
-ultimate_cherryblossom CHERRY_BLOSSOM_FX2=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-140:206
 @ food book_food
 glutton_s_banquet FOOD_MAW=hide FOOD_FX2=front:60 FOOD_FX3=burst
 fork_skewer FOOD_FX1=cast FOOD_FX3=burst
@@ -390,6 +374,7 @@ molten_fist MAGMA_FX1=cast:26
 lava_flow MAGMA_FX3=hide +run@14:46
 pyroclastic_surge MAGMA_FX1=hide +run@9:32
 supervolcano MAGMA_FX3=zone*3:46
+obsidian_crust SPIRIT_AURA=zone
 ultimate_magma EARTHFAM_ZONE=hide FIRE_PILLAR=hide FLAME_EXPLOSION=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:60
 @ slash book_slash
 rending_cut SLASH_WAVE=hide MAGIC_CIRCLE=hide +run@4>:20
@@ -506,6 +491,7 @@ kunai_chains CHAIN_FX1=cast:24! MAGIC_CIRCLE_EXPLOSION=hide
 heavy_chain CHAIN_FX1=cast:14 CHAIN_FX3=zone*2.7:32
 grapple_chain CHAIN_FX1=cast:18 CHAIN_FX3=burst*1.5:18
 chain_aegis CHAIN_FX2=zone
+chain_armament CHAIN_FX3=zone
 chain_cage CHAIN_FX2=zone
 iron_chain_formation CHAIN_FX1=cast:18! CHAIN_FX2=zone CHAIN_FX3=hide
 chain_reckoning CHAIN_FX2=zone CHAIN_FX1=cast:20 CHAIN_FX3=burst*1.25:24
@@ -537,6 +523,16 @@ cheetah_charge BEAST_FX2=cast:22 BEAST_FX1=hide +zone:62
 holy_hunting BEAST_FX1=cast:24
 bogeyman BEAST_FX3=front*3:32
 lions_roar WIND_RING=hide +slope@6:26
+beast_charge WIND_SLASH=cast:20
+beast_form SPIRIT_AURA=burst
+feral_claws WIND_SLASH=cast:18
+pack_hunt WEAPON_CONSTRUCTS=burst
+tiger_pounce BEAST_FX3=front*3.5:+10
+hawk_eye BEAST_FX1=front*3:40
+spirit_beast_summon BEAST_FX3=front*2:30
+primal_beast_form BEAST_FX3=burst:34
+ultimate_beast BEAST_FX2=hide BEAST_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
+# when the owner says yes: rhinoceros_armor BEAST_FX1=hide BEAST_FX3=hide
 @ bone book_bone
 ossuary BONE_FX2=front*6:46! !prop
 demon_sword_dainsleif BONE_FX2=hide +cast@5:44 !prop
@@ -906,3 +902,75 @@ barrier_reclaim BARRIER_FX3=hide +burst*1.6:48
 barrier_shove BARRIER_FX3=cast:18
 barrier_stairs BARRIER_FX2=front:30
 barrier_lattice MAGIC_CIRCLE=hide BARRIER_FX2=hide +zone@24*5:100
+@ cherry_blossom book_cherry_blossom
+cherry_blossom_strike CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24:36 +run@24>*0.5:28
+razor_petal_stream CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24>:42
+petal_fan CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@9:50
+blossom_snare CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX2=zone:+36 CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@18>:16
+petal_veil CHERRY_BLOSSOM_FX2=front:+22 CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide
+petal_step CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@9:42
+beautifying_bloom CHERRY_BLOSSOM_FX2=front:74 CHERRY_BLOSSOM_FX3=burst:50 MAGIC_CIRCLE=hide
+magic_cherry_blossom_blizzard CHERRY_BLOSSOM_FX2=zone:+28 CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide
+everlasting_sakura_grove CHERRY_BLOSSOM_FX2=zone CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide
+petal_burst CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@4>:44
+blossom_spring CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@8:40
+sakura_lance CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide +run@17:46 +run@17>*0.5:20
+petal_cyclone CHERRY_BLOSSOM_FX2=hide MAGIC_CIRCLE=hide +run@5>:44
+falling_petal_rain CHERRY_BLOSSOM_FX2=zone:+36 MAGIC_CIRCLE=hide
+ultimate_cherryblossom CHERRY_BLOSSOM_FX2=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-140:206
+clones_of_the_beautiful_me CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +zone:250
+dance_of_100_million_cherry_blossoms CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX2=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +zone:100
+blossom_blessing CHERRY_BLOSSOM_FX2=hide MAGIC_CIRCLE=hide +zone:400
+scent_of_spring CHERRY_BLOSSOM_FX3=zone:76 MAGIC_CIRCLE=hide
+@ compass book_compass
+useless_north !prop COMPASS_ARRAY=frontburst*1.0 COMPASS_LOCK=zone*1.6 COMPASS_NEEDLE=cast
+willful_compass !prop COMPASS_ARRAY=burst COMPASS_LOCK=burst*2.5:20
+another_atlas !prop COMPASS_LOCK=zone*2 COMPASS_ARRAY=frontburst COMPASS_NEEDLE=cast
+compass_rose !prop COMPASS_LOCK=zone*2 COMPASS_ARRAY=hide COMPASS_NEEDLE=cast MAGIC_CIRCLE=hide
+needle_flick COMPASS_NEEDLE=hide MAGIC_CIRCLE_EXPLOSION=burst*1.6 +cast@38>:26
+bearing_step COMPASS_LOCK=cast:18
+magnet_draw COMPASS_NEEDLE=cast:22 COMPASS_LOCK=hide MAGIC_CIRCLE=hide
+true_heading COMPASS_FX2=frontburst
+lodestone_snare COMPASS_NEEDLE=cast
+cardinal_volley COMPASS_NEEDLE=cast!:18 MAGIC_CIRCLE_EXPLOSION=burst*3!
+declination_wave COMPASS_FX1=cast:20
+dead_reckoning COMPASS_NEEDLE=cast:20
+safe_bearing ELF_CIRCLE=zone*3:50
+magnetic_storm COMPASS_FX3=zone*3:80! MAGIC_CIRCLE=hide
+meridian_lance COMPASS_NEEDLE=cast:22
+cardinal_burst COMPASS_FX2=zone*3:28
+ultimate_compass SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:250
+@ copper book_copper
+copper_strike COPPER_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:24
+conduction_arc COPPER_FX1=cast:10 COPPER_FX3=burst
+red_shine_mace COPPER_FX1=cast:11 COPPER_FX3=frontburst COPPER_FX2=zone
+copper_wire_bind COPPER_FX1=cast:50
+verdigris_blight COPPER_FX2=zone COPPER_FX3=burst
+rail_dash COPPER_FX1=cast:24 COPPER_FX3=burst*1.7
+galvanic_edge COPPER_FX3=burst:30
+copper_plating COPPER_FX3=burst:32
+copper_bulwark COPPER_FX2=front:200 COPPER_FX3=frontburst COPPER_FX1=cast:8
+conduction_field COPPER_FX2=zone COPPER_FX1=cast COPPER_FX3=burst*3
+copper_tempest COPPER_FX2=zone COPPER_FX1=cast COPPER_FX3=burst*2
+plating_restoration COPPER_FX2=zone COPPER_FX1=cast COPPER_FX3=burst:40
+spark_coil COPPER_FX1=cast COPPER_FX3=burst*1.5
+voltaic_pulse COPPER_FX3=burst*1.2:26
+lightning_rod COPPER_FX2=zone*1.6 COPPER_FX3=burst*1.2 MAGIC_CIRCLE_EXPLOSION=hide
+ultimate_copper COPPER_FX2=hide COPPER_FX3=hide +front~s:182
+@ demon_beast book_demon_beast
+demon_beast_strike DEMON_BEAST_FX1=cast:20 MAGIC_CIRCLE_EXPLOSION=frontburst:22
+chimera_claw_rend DEMON_BEAST_FX1=cast!:20 DEMON_BEAST_FX3=frontburst
+demon_porcupine_stingers DEMON_BEAST_FX1=hide DEMON_BEAST_FX3=frontburst +cast@20:18
+chimeras_roar DEMON_BEAST_FX1=cast:30 DEMON_BEAST_FX3=frontburst
+chimera_fang_lunge DEMON_BEAST_FX1=cast:14 DEMON_BEAST_FX3=frontburst
+terror_howl DEMON_BEAST_FX2=front:40 DEMON_BEAST_FX3=hide
+horned_spirit_rush DEMON_BEAST_FX1=cast:18 DEMON_BEAST_FX3=frontburst
+chimera_hunting_ground DEMON_BEAST_FX2=zone DEMON_BEAST_FX3=frontburst
+demon_beast_mantle DEMON_BEAST_FX3=frontburst:46
+underworld_hide DEMON_BEAST_FX3=frontburst:44
+hydras_many_heads DEMON_BEAST_FX2=zone DEMON_BEAST_FX1=cast DEMON_BEAST_FX3=frontburst
+hydras_regrowth DEMON_BEAST_FX2=hide DEMON_BEAST_FX3=frontburst:50
+chimera_tail_lash DEMON_BEAST_FX1=cast:22
+cerberus_triple_bite DEMON_BEAST_FX1=cast!:18 MAGIC_CIRCLE_EXPLOSION=frontburst
+underworld_stampede DEMON_BEAST_FX2=cast:34
+ultimate_demonbeast DEMON_BEAST_FX2=hide DEMON_BEAST_FX3=hide +front~s:262

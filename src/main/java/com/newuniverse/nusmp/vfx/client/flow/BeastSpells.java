@@ -6,54 +6,78 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Beast Magic: dense mana that takes the shape of an animal's limbs round the caster's own. Tawny gold fur in torn layers over a dark violet ground, claws and horn of ivory. No fire, no gore. */
 final class BeastSpells extends MagicArt {
-    private static final String[] PAGES = {"bear_claw", "holy_howling", "cheetah_charge", "holy_hunting", "bogeyman", "lions_roar"};
+    private static final String[] PAGES = {"bear_claw", "holy_howling", "cheetah_charge", "holy_hunting", "bogeyman", "lions_roar",
+        "beast_charge", "beast_form", "feral_claws", "pack_hunt", "tiger_pounce", "hawk_eye", "spirit_beast_summon", "primal_beast_form", "ultimate_beast"};
     private static final int BEAR = 0, HOWL = 1, CHEETAH = 2, HUNT = 3, BOGEY = 4, ROAR = 5;
     static final int WHITE = 0xFFFFFFFF, INK = 0xFF1A0E24, DUST = 0xFF8E7F70, MUD = 0xFF5A4238;
     static final float TAU = 6.2832f, PI = 3.1416f;
     static final int KIT = picture("magic_kit_beast");
     /** The ground in the frame being drawn. */
     static float G = -1.5f;
-    private static final PaintFigure PAW = new PaintFigure("beast_paw", KIT), SAINT = new PaintFigure("beast_saint", KIT), LEG = new PaintFigure("beast_leg", KIT),
+    static final PaintFigure PAW = new PaintFigure("beast_paw", KIT), SAINT = new PaintFigure("beast_saint", KIT), LEG = new PaintFigure("beast_leg", KIT),
         MASK = new PaintFigure("beast_mask", KIT), SICKLE = new PaintFigure("beast_sickle", KIT), BOGE = new PaintFigure("beast_bogey", KIT), BARM = new PaintFigure("beast_barm", KIT), MAW = new PaintFigure("beast_maw", KIT);
     @Override String[] pages() { return PAGES; }
-    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { G = -1.5f; switch (spell) { case BEAR -> bear(m, t, dur, len); case HOWL -> howl(m, t, dur, len); case CHEETAH -> { G = -1; cheetah(m, t, dur, len); } case HUNT -> { G = -1; hunt(m, t, dur, len); } case ROAR -> roar(m, t, dur, len); default -> { return false; } } return true; }
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { G = 0.03f; switch (spell) { case BOGEY -> bogey(m, t, dur, r); case CHEETAH -> legs(m, t, dur); default -> { return false; } } return true; }
-    /** The cheetah's legs are worn: they turn with the body. */
-    @Override boolean turns(int spell) { return spell == CHEETAH; }
-    @Override float blow(int spell, float dur) { return switch (spell) { case BOGEY -> 5; case CHEETAH -> -1; default -> 3; }; }
+    /** How far into its movement a drawing starts: the pose is already struck, so that the blow falls one or two ticks after the damage. */
+    private static final float[] AHEAD = {1.3f, 1.8f, 0, 1.2f, 3.5f, 1.4f};
+    private final BeastMore more = new BeastMore();
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
+        if (spell > ROAR) return more.cast(m, spell - ROAR - 1, t, dur, len, p); G = -1.5f; float a = t; t += AHEAD[spell]; dur += AHEAD[spell];
+        switch (spell) { case BEAR -> bear(m, t, dur, len); case HOWL -> howl(m, t, dur, len); case CHEETAH -> { G = -1; cheetah(m, t, dur, len); } case HUNT -> { G = -1; hunt(m, t, dur, len); } case ROAR -> roar(m, t, dur, len); default -> { return false; } }
+        if (spell == BEAR || spell == HOWL || spell == ROAR) foes(m, a, 1.5f, 0.45f, 1.05f, spell == BEAR ? GASH : -1, spell == HOWL ? PALE : GOLD); return true;
+    }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
+        if (spell > ROAR) return more.zone(m, spell - ROAR - 1, t, dur, r); G = 0.03f; float a = AHEAD[spell];
+        switch (spell) { case BOGEY -> { bogey(m, t + a, dur + a, r); foes(m, t, 1.6f, 0, 9, -1, NIGHT); } case CHEETAH -> legs(m, t, dur); default -> { return false; } } return true;
+    }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { return spell > ROAR && more.burst(m, spell - ROAR - 1, t, dur, p); }
+    /** The cheetah's legs are worn: they turn with the body. So are the form, the hawk's brow and the primal maw. */
+    @Override boolean turns(int spell) { return spell == CHEETAH || spell > ROAR && more.turns(spell - ROAR - 1); }
+    @Override boolean caster(int spell) { return spell > ROAR && more.caster(spell - ROAR - 1); }
+    @Override float seek(int spell, int part, float size) { return switch (spell) { case BEAR -> 4; case HOWL -> 10; case ROAR -> 7; case BOGEY -> size; case CHEETAH, HUNT -> 0; default -> more.seek(spell - ROAR - 1, part, size); }; }
+    @Override float blow(int spell, float dur) { return spell > ROAR ? more.blow(spell - ROAR - 1, dur) : spell == CHEETAH ? -1 : 1.5f; }
+    /** On whoever was struck, as far as the beast reaches: short gashes across, fur that flies, dust at their feet; nothing out of a body. {@code slow} ticks for each block of way, {@code wide} half the opening of the cone. */
+    static void foes(MagicMesh m, float t, float hit, float slow, float wide, int pic, int fur) {
+        for (int i = 0, k = Math.min(SITE.foes, 4); i < k; i++) { if (SITE.friend[i]) continue; float x = SITE.x[i], z = SITE.z[i], d = (float) Math.sqrt(x * x + z * z); if (wide < 4 && (x < 0 || Math.abs(Math.atan2(z, x)) > wide)) continue; struck(m, x, SITE.y[i] + 0.55f * SITE.high[i], z, SITE.high[i] / 2, t - hit - Math.min(4, slow * Math.max(0, d - 2)), pic, fur, i); }
+    }
+    /** One of them: {@code y} the middle of the body, {@code s} its size (1 = as high as a player). */
+    static void struck(MagicMesh m, float x, float y, float z, float s, float e, int pic, int fur, int salt) {
+        if (e < -0.4f || e > 13) return; float a = m.eye(0) - x, b = m.eye(2) - z, l = 1 / Math.max(0.1f, (float) Math.sqrt(a * a + b * b)); a *= l; b *= l;
+        if (pic >= 0 && e < 9) for (int i = 0; i < 3; i++) { float o = (i - 1) * 0.30f, go = ease((e + 0.5f) / 1.3f); for (int k = 0; k <= 5; k++) { float f = k / 5f * go, w = (0.62f - 1.25f * f - o * 0.6f) * s, out = (0.42f + 0.16f * sin(PI * f)) * s; to(x + a * out - b * w, y + (0.72f - 1.35f * f + o * 0.6f) * s, z + b * out + a * w, 0.11f * s * sin(PI * (0.08f + 0.84f * f))); } stroke(m, pic, clamp((e - 2.5f) / 6), WHITE); }
+        tufts(m, x + a * 0.3f, y, z + b * 0.3f, e, 13, 8, 1.2f * s, 0.32f, fur, 91 + salt); ringDust(m, x, z, 0.7f * s, e, 9, 5, 93 + salt);
+    }
 
     // ------------------------------------------------------------------ fur, strokes, pieces
-    private static final int GOLD = 0, UNDER = 1, PALE = 2, NIGHT = 3, GASH = 0, HOLY = 1, ROARS = 2;
-    private static final float WU = 443.5f / 512, WV = 451.5f / 512;
+    static final int GOLD = 0, UNDER = 1, PALE = 2, NIGHT = 3, GASH = 0, HOLY = 1, ROARS = 2;
+    static final float WU = 443.5f / 512, WV = 451.5f / 512;
     private static final float[] SEE = new float[10], Q = new float[20]; private static final int[] C = new int[4];
-    private static int shade(int c, float k) { return c & 0xFF000000 | Math.min(255, (int) ((c >> 16 & 255) * k)) << 16 | Math.min(255, (int) ((c >> 8 & 255) * k)) << 8 | Math.min(255, (int) ((c & 255) * k)); }
+    static int shade(int c, float k) { return c & 0xFF000000 | Math.min(255, (int) ((c >> 16 & 255) * k)) << 16 | Math.min(255, (int) ((c >> 8 & 255) * k)) << 8 | Math.min(255, (int) ((c & 255) * k)); }
     /** The caster's own eyes see it: the parts round the head are left out and the edges of the view get theirs. */
-    private static boolean own(MagicMesh m, float x, float z) { return Math.abs(m.eye(0) - x) < 0.7f && Math.abs(m.eye(2) - z) < 0.6f; }
+    static boolean own(MagicMesh m, float x, float z) { return Math.abs(m.eye(0) - x) < 0.7f && Math.abs(m.eye(2) - z) < 0.6f; }
     /** One torn tuft: root at x y z, along d (any length), bending down by {@code droop}; flat to the eye, its tips broken. */
-    private static void lock(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float len, float w, float droop, int kind, int tone) {
+    static void lock(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float len, float w, float droop, int kind, int tone) {
         if (len < 0.02f) return; float l = 1 / Math.max(1e-4f, (float) Math.sqrt(dx * dx + dy * dy + dz * dz)); dx *= l; dy *= l; dz *= l;
         for (int k = 0; k <= 2; k++) { float f = k / 2f, X = x + dx * len * f, Y = Math.max(G + 0.01f, y + dy * len * f - droop * len * f * f), Z = z + dz * len * f, ty = dy - 2 * droop * f, vx = m.eye(0) - X, vy = m.eye(1) - Y, vz = m.eye(2) - Z, sx = ty * vz - dz * vy, sy = dz * vx - dx * vz, sz = dx * vy - ty * vx, q = 0.5f * w * (1 + 0.25f * f) / Math.max(1e-4f, (float) Math.sqrt(sx * sx + sy * sy + sz * sz)), v = (447.5f - 63 * f) / 512;
             m.node(X - sx * q, Y - sy * q, Z - sz * q, (32 * kind + 0.5f) / 512, v, tone); m.node(X + sx * q, Y + sy * q, Z + sz * q, (32 * kind + 31.5f) / 512, v, tone); }
         m.net(KIT, false, 2);
     }
     /** A pelt round a limb from a to b: rows of tufts, the front ones over the ones behind, dark underneath and light on top, all combed back towards a and lifted by {@code lift}. */
-    private static void pelt(MagicMesh m, float ax, float ay, float az, float bx, float by, float bz, float r0, float r1, int rows, int per, float len, int kind, float lift, float t) {
+    static void pelt(MagicMesh m, float ax, float ay, float az, float bx, float by, float bz, float r0, float r1, int rows, int per, float len, int kind, float lift, float t) {
         float dx = bx - ax, dy = by - ay, dz = bz - az, l = 1 / Math.max(1e-4f, (float) Math.sqrt(dx * dx + dy * dy + dz * dz)); dx *= l; dy *= l; dz *= l; float h = Math.max(1e-3f, (float) Math.sqrt(dx * dx + dz * dz)), sx = h < 0.01f ? 1 : -dz / h, sz = h < 0.01f ? 0 : dx / h, ux = -dy * sz, uy = dx * sz - dz * sx, uz = dy * sx; if (uy < 0) { ux = -ux; uy = -uy; uz = -uz; }
         for (int i = 0; i < rows; i++) for (int k = 0; k < per; k++) { float f = (i + 0.5f) / rows, a = TAU * (k + 0.5f * (i % 2) + 0.35f * (rnd(i * 9 + k, 3) - 0.5f)) / per, c = cos(a), s = sin(a), r = mix(r0, r1, f), ox = sx * c + ux * s, oy = uy * s, oz = sz * c + uz * s, up = lift * (0.8f + 0.5f * rnd(i * 9 + k, 5)) + 0.10f * sin(t * 0.55f + i * 1.3f + k);
             lock(m, ax + (bx - ax) * f + ox * r, ay + (by - ay) * f + oy * r, az + (bz - az) * f + oz * r, -dx + ox * up, -dy + oy * up, -dz + oz * up, len * (0.75f + 0.5f * rnd(i * 9 + k, 4)), len * 0.62f, 0.12f, (i + k) % 3 == 0 && kind == GOLD ? UNDER : kind, shade(WHITE, s > 0 ? 1 : 0.72f)); }
     }
     private static final int MOST = 40;
     static final float[] PX = new float[MOST], PY = new float[MOST], PZ = new float[MOST], PW = new float[MOST]; private static int n;
-    private static void to(float x, float y, float z, float w) { if (n < MOST) { PX[n] = x; PY[n] = y; PZ[n] = z; PW[n++] = Math.max(0, w); } }
+    static void to(float x, float y, float z, float w) { if (n < MOST) { PX[n] = x; PY[n] = y; PZ[n] = z; PW[n++] = Math.max(0, w); } }
     /** A dry torn stroke through the points given, its torn end last; {@code eat} 0..1 breaks it off from its start. */
-    private static void stroke(MagicMesh m, int pic, float eat, int tone) {
+    static void stroke(MagicMesh m, int pic, float eat, int tone) {
         int c = n; n = 0; if (c < 2 || eat >= 1) return; int from = Math.min(c - 2, (int) (eat * c));
         for (int i = from; i < c; i++) { int a = Math.max(0, i - 1), b = Math.min(c - 1, i + 1); float dx = PX[b] - PX[a], dy = PY[b] - PY[a], dz = PZ[b] - PZ[a], vx = m.eye(0) - PX[i], vy = m.eye(1) - PY[i], vz = m.eye(2) - PZ[i], sx = dy * vz - dz * vy, sy = dz * vx - dx * vz, sz = dx * vy - dy * vx, q = PW[i] * (i == from && from > 0 ? 0.3f : 1) / Math.max(1e-4f, (float) Math.sqrt(sx * sx + sy * sy + sz * sz)), u = (132 * pic + 0.5f + 127 * i / (c - 1f)) / 512;
             m.node(PX[i] - sx * q, PY[i] - sy * q, PZ[i] - sz * q, u, 450.5f / 512, tone); m.node(PX[i] + sx * q, PY[i] + sy * q, PZ[i] + sz * q, u, 481.5f / 512, tone); }
         m.net(KIT, false, 2);
     }
     /** A figure from Blender, its front along F, its top towards U, each side lit as it turns to the sky; bends set before are used and cleared. {@code flip} -1 mirrors it. */
-    private static void fig(MagicMesh m, PaintFigure f, float x, float y, float z, float fx, float fy, float fz, float ux, float uy, float uz, float size, float flip) {
+    static void fig(MagicMesh m, PaintFigure f, float x, float y, float z, float fx, float fy, float fz, float ux, float uy, float uz, float size, float flip) {
         float l = 1 / Math.max(1e-4f, (float) Math.sqrt(fx * fx + fy * fy + fz * fz)); fx *= l; fy *= l; fz *= l; float Xx = uy * fz - uz * fy, Xy = uz * fx - ux * fz, Xz = ux * fy - uy * fx; l = 1 / Math.max(1e-4f, (float) Math.sqrt(Xx * Xx + Xy * Xy + Xz * Xz)); Xx *= l; Xy *= l; Xz *= l;
         float Yx = fy * Xz - fz * Xy, Yy = fz * Xx - fx * Xz, Yz = fx * Xy - fy * Xx; int from = m.quads(); f.draw(m, 0, 0, 0, size, 0, 0, -99, 99, 1, WHITE); PaintFigure.rest();
         for (int p = from * 12; p < m.quads() * 12; p += 3) { float a = m.pos[p] * flip, b = m.pos[p + 1], c = m.pos[p + 2]; m.pos[p] = x + Xx * a + Yx * b + fx * c; m.pos[p + 1] = y + Xy * a + Yy * b + fy * c; m.pos[p + 2] = z + Xz * a + Yz * b + fz * c; }
@@ -61,32 +85,32 @@ final class BeastSpells extends MagicArt {
             float k = 0.66f + 0.46f * clamp(0.42f - 0.30f * nx * l + 0.66f * ny * l + 0.28f * nz * l); for (int c = i * 4; c < i * 4 + 4; c++) m.col[c] = shade(m.col[c], k); }
     }
     /** It comes apart into what it is made of: everything drawn since {@code from} breaks into its boxes and tufts, which are thrown a little, turn, get small and are gone. {@code k} 0 whole .. 1 gone; run backwards it is how the shape draws together. */
-    private static void tear(MagicMesh m, int from, float k, float wx, float wy, float wz) {
+    static void tear(MagicMesh m, int from, float k, float wx, float wy, float wz) {
         if (k <= 0) return; if (k > 1) k = 1;
         for (int i = from, g = 0; i < m.quads(); i += 5, g++) { int a = i * 12, b = Math.min(m.quads(), i + 5) * 12; float cx = 0, cy = 0, cz = 0, c = (b - a) / 3f; for (int p = a; p < b; p += 3) { cx += m.pos[p]; cy += m.pos[p + 1]; cz += m.pos[p + 2]; } cx /= c; cy /= c; cz /= c;
             float q = clamp((k - 0.45f * rnd(g, 61)) / 0.55f); if (q <= 0) continue; float s = 1 - q * q, u = q * (0.6f + 0.8f * rnd(g, 62)), co = cos(q * 2.4f * (rnd(g, 63) - 0.5f) * 2), si = sin(q * 2.4f * (rnd(g, 63) - 0.5f) * 2), mx = wx * u + 0.7f * u * (rnd(g, 64) - 0.5f), my = wy * u + 0.9f * u - 1.5f * u * u, mz = wz * u + 0.7f * u * (rnd(g, 65) - 0.5f);
             for (int p = a; p < b; p += 3) { float x = m.pos[p] - cx, y = m.pos[p + 1] - cy, z = m.pos[p + 2] - cz; m.pos[p] = cx + mx + (x * co - y * si) * s; m.pos[p + 1] = Math.max(G + 0.02f, cy + my + (x * si + y * co) * s); m.pos[p + 2] = cz + mz + z * s; } }
     }
     static void dust(MagicMesh m, float x, float y, float z, float half, int i, float left) { m.sprite(SMOKE, false, x, y, z, half, i * 1.7f, alpha(blend(DUST, MUD, rnd(i, 9)), left)); }
-    private static void ringDust(MagicMesh m, float x, float z, float r, float e, float life, int many, int salt) { for (int i = 0, k = m.some(many, many / 2); i < k; i++) { float q = e / (life * (0.7f + 0.3f * rnd(i, salt))); if (q >= 1 || q < 0) continue; float a = TAU * (i + rnd(i, salt + 1)) / k, d = r * (0.6f + 0.6f * ease(q)); dust(m, x + cos(a) * d, G + 0.15f + 0.5f * q, z + sin(a) * d, r * (0.12f + 0.20f * q), i, 0.7f * (1 - q)); } }
+    static void ringDust(MagicMesh m, float x, float z, float r, float e, float life, int many, int salt) { for (int i = 0, k = m.some(many, many / 2); i < k; i++) { float q = e / (life * (0.7f + 0.3f * rnd(i, salt))); if (q >= 1 || q < 0) continue; float a = TAU * (i + rnd(i, salt + 1)) / k, d = r * (0.6f + 0.6f * ease(q)); dust(m, x + cos(a) * d, G + 0.15f + 0.5f * q, z + sin(a) * d, r * (0.12f + 0.20f * q), i, 0.7f * (1 - q)); } }
     /** Clods of earth with a green side, thrown up, falling, rolling out. */
-    private static void clods(MagicMesh m, float x, float z, float dx, float dz, float far, float up, float size, float e, float life, int many, int salt) {
+    static void clods(MagicMesh m, float x, float z, float dx, float dz, float far, float up, float size, float e, float life, int many, int salt) {
         if (e < 0 || e > life) return; for (int i = 0, k = m.some(many, many / 2); i < k; i++) { float a = 2.4f * (rnd(i, salt) - 0.5f) + (dx == 0 && dz == 0 ? TAU * i / k : (float) Math.atan2(dz, dx)), T = 5 + 4 * rnd(i, salt + 1), q = Math.min(1.25f, e / T), d = far * (0.35f + 0.65f * rnd(i, salt + 2)) * q, s = size * (0.5f + rnd(i, salt + 3)) * (1 - smooth((e - life * 0.65f) / (life * 0.35f))), y = Math.max(G + s * 0.5f, G + up * (0.5f + 0.7f * rnd(i, salt + 4)) * 4 * q * (1 - q) + s * 0.5f), g = q < 1 ? e * 0.5f + i : i, X = x + cos(a) * d, Z = z + sin(a) * d, c = cos(g) * s * 0.5f, o = sin(g) * s * 0.5f;
             cube(m, X, y, Z, c, o, s * 0.5f, i % 3 == 0 ? 0xFF5E8A3A : 0xFF6E4E34); }
     }
-    private static void cube(MagicMesh m, float x, float y, float z, float c, float o, float h, int col) {
+    static void cube(MagicMesh m, float x, float y, float z, float c, float o, float h, int col) {
         for (int j = 0; j < 5; j++) { for (int k = 0; k < 4; k++) { float a = k == 1 || k == 2 ? 1 : -1, b = k > 1 ? 1 : -1, p = j == 0 ? a : j == 1 ? 1 : j == 2 ? -a : j == 3 ? -1 : a, q = j == 0 ? b : j == 1 ? a : j == 2 ? 1 : j == 3 ? -a : -1, v = j == 0 ? 1 : b; Q[k * 5] = x + p * c - q * o; Q[k * 5 + 1] = y + v * h; Q[k * 5 + 2] = z + p * o + q * c; Q[k * 5 + 3] = WU; Q[k * 5 + 4] = WV; C[k] = shade(col, j == 0 ? 1.15f : 0.62f + 0.12f * j); } m.face(KIT, false, Q, C); }
     }
     /** Four furrows torn into the ground, side by side, from x0 z0 to x1 z1: earth, dark in the middle. */
-    private static void furrows(MagicMesh m, float x0, float z0, float x1, float z1, int many, float gap, float w, float go, float left) {
+    static void furrows(MagicMesh m, float x0, float z0, float x1, float z1, int many, float gap, float w, float go, float left) {
         if (go <= 0.02f || left <= 0) return; float dx = x1 - x0, dz = z1 - z0, l = 1 / Math.max(1e-3f, (float) Math.sqrt(dx * dx + dz * dz)), sx = -dz * l, sz = dx * l;
         for (int i = 0; i < many; i++) { float o = (i - (many - 1) / 2f) * gap, at = 0.10f * rnd(i, 71); for (int pass = 0; pass < 2; pass++) { for (int k = 0; k <= 5; k++) { float f = at + (1 - at - 0.12f * rnd(i, 72)) * go * k / 5f, q = w * (pass == 0 ? 1.7f : 0.8f) * left * (k == 0 || k == 5 ? 0.1f : 0.8f + 0.4f * rnd(i * 6 + k, 73)), b = o + 0.05f * sin(k * 2.2f + i); m.node(x0 + dx * f + sx * (b - q), G + 0.008f + 0.004f * pass, z0 + dz * f + sz * (b - q), WU, WV, pass == 0 ? 0xFF6E4E34 : 0xFF24161E); m.node(x0 + dx * f + sx * (b + q), G + 0.008f + 0.004f * pass, z0 + dz * f + sz * (b + q), WU, WV, pass == 0 ? 0xFF6E4E34 : 0xFF24161E); } m.net(KIT, false, 2); } }
     }
     /** Loose tufts of fur that drift off, fall and lie. */
-    private static void tufts(MagicMesh m, float x, float y, float z, float e, float life, int many, float far, float size, int kind, int salt) {
+    static void tufts(MagicMesh m, float x, float y, float z, float e, float life, int many, float far, float size, int kind, int salt) {
         if (e < 0 || e > life) return; for (int i = 0, k = m.some(many, many / 2); i < k; i++) { float a = TAU * (i + rnd(i, salt)) / k, q = e / life, d = far * (0.4f + 0.6f * rnd(i, salt + 1)) * ease(q * 1.6f), h = y + (0.9f * rnd(i, salt + 2)) * ease(q * 3) - 0.055f * e * e * (0.5f + 0.5f * rnd(i, salt + 3)) * 0.5f, s = size * (0.6f + 0.8f * rnd(i, salt + 4)) * (1 - smooth((q - 0.6f) / 0.4f)), g = e * 0.35f * (rnd(i, salt + 5) - 0.5f) * 2 + i; lock(m, x + cos(a) * d, Math.max(G + 0.05f, h), z + sin(a) * d, cos(a) * cos(g), sin(g), sin(a) * cos(g), s, s * 0.52f, 0.1f, kind + 4, WHITE); }
     }
-    private static float key(float t, float t0, float a, float t1, float b, float t2, float c) { return t < t1 ? mix(a, b, smooth((t - t0) / (t1 - t0))) : mix(b, c, smooth((t - t1) / (t2 - t1))); }
+    static float key(float t, float t0, float a, float t1, float b, float t2, float c) { return t < t1 ? mix(a, b, smooth((t - t0) / (t1 - t0))) : mix(b, c, smooth((t - t1) / (t2 - t1))); }
 
     // ------------------------------------------------------------------ Bear Claw
     private static final float[] D = new float[3];
