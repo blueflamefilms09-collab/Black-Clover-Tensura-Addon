@@ -11,7 +11,7 @@ public final class ExamTexts {
     /** What to do and how the points work. */
     public static String card(Test t) {
         return switch (t) {
-            case FLIGHT -> "Fly through the eight rings, one after the other. The next one glows. You have 90 seconds. Every ring counts the same. Outside the course for five seconds: back to the last ring.";
+            case FLIGHT -> "Fly through the eight rings, one after the other. The next one glows. You have 90 seconds. Every ring counts the same. Forward flies where you look, back brakes. You may use your own flight, a jump through space does not count. Outside the course for five seconds: back to the last ring.";
             case POWER -> "Hit the wall with your strongest spell. You get one practice hit. Then three tries, and only the best one counts. The wall knows your level. It is as hard for you as for everybody else.";
             case AIM -> "Ten marks fly through the arena. Hit as many as you can in 45 seconds. Attack shoots a training bolt. Everybody has the same bolt.";
             case SEED -> "Put the seed into the pot: right click. Then hold right click on it to pour your mana in, or cast any spell of your grimoire. Leaf up = thirsty, pour. Leaf down = full, wait. If you pour while it rests, it goes back one step.";

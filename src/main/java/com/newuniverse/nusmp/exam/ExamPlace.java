@@ -56,7 +56,7 @@ public final class ExamPlace {
         return order;
     }
 
-    static BlockPos anchor(int copy) { return new BlockPos(-1024, 100, -1024 + 512 * copy); }
+    static BlockPos anchor(int copy) { double[] a = ExamRules.anchor(copy); return BlockPos.containing(a[0], a[1], a[2]); }
 
     /** The copy this place belongs to, or -1. */
     static int copyAt(double x, double z) {

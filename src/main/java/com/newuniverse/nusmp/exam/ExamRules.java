@@ -66,6 +66,9 @@ public final class ExamRules {
     public static final String PLACE = "/data/anime_multiverse/wizard_tower/coliseum.bin";
     public static final int FLOOR = 2, BALCONY = 18;
 
+    /** The middle block of copy {@code c} (0 to 3), in the dimension of the arenas. */
+    public static double[] anchor(int c) { return new double[]{-1024, 100, -1024 + 512 * c}; }
+
     public static Rival rival(String id) { for (Rival r : RIVALS) if (r.id().equals(id)) return r; return null; }
 
     /** The rival of the next duel: by chance, never {@code last} again. {@code die}: a number from 0 up to (not with) its argument. */
@@ -122,5 +125,99 @@ public final class ExamRules {
         List<Captain> out = new ArrayList<>();
         for (int c = 0; c < CAPTAINS.size(); c++) if ((bits >> c & 1) != 0) out.add(CAPTAINS.get(c));
         return out;
+    }
+
+    // ---------------------------------------------------------------- test 1: the flight
+    public static final int RINGS = 8;
+    public static final double RING_OPEN = 2.4, COURSE = 30;
+    private static final int[] HEIGHTS = {6, 12, 20, 26, 18, 10, 16, 8};
+
+    /** The middle of flight ring {@code i} (x, height over the sand, z) and the way through it (x, z). The first one is in the south, then round against the clock. */
+    public static double[] flightRing(int i) {
+        double a = i * Math.PI * 2 / RINGS;
+        return new double[]{COURSE * Math.sin(a), HEIGHTS[i], COURSE * Math.cos(a), Math.cos(a), -Math.sin(a)};
+    }
+
+    /** Did the way from {@code a} to {@code b} go through ring {@code i}? Either side counts; a jump of more than {@code most} blocks does not. */
+    public static boolean through(int i, double[] a, double[] b, double most) {
+        double[] r = flightRing(i);
+        double dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
+        if (dx * dx + dy * dy + dz * dz > most * most) return false;
+        double da = (a[0] - r[0]) * r[3] + (a[2] - r[2]) * r[4], db = (b[0] - r[0]) * r[3] + (b[2] - r[2]) * r[4];
+        if (da * db > 0 || da == db) return false;
+        double t = da / (da - db), x = a[0] + dx * t - r[0], y = a[1] + dy * t - r[1], z = a[2] + dz * t - r[2];
+        return x * x + y * y + z * z <= RING_OPEN * RING_OPEN;
+    }
+
+    // ---------------------------------------------------------------- test 2: the wall
+    /** The rings break at these shares of the practice hit: the same spell again breaks three, a better one all five. */
+    private static final double[] BREAKS = {0.6, 0.8, 1.0, 1.15, 1.3};
+    public static final int TRIES = 3, HIT_TICKS = 40;
+
+    /** What a practice hit counts for at least, so that a slap does not make the wall soft. */
+    public static double leastPar(double ep) { return 2 * Math.sqrt(Math.max(0, ep) / 1000); }
+
+    public static int wallRings(double hit, double par) {
+        int n = 0;
+        while (n < BREAKS.length && hit > 0 && hit >= par * BREAKS[n] - 1e-4) n++;
+        return n;
+    }
+
+    // ---------------------------------------------------------------- test 3: the marks
+    public static final int MARKS = 10, SHOT_TICKS = 5;
+    public static final double MARK_SIZE = 0.9;
+
+    /** Where mark {@code i} is after {@code t} ticks, from the middle of the player's ring (x, height, z). Every ring has its own marks ({@code seed}). */
+    public static double[] mark(int i, double t, int seed) {
+        double p = i * 2.399 + seed * 0.7, s = 0.02 + 0.004 * (i % 5);                 // up to 0.036 rounds of the clock a tick
+        return new double[]{7.5 * Math.sin(t * s + p), 3.5 + (i % 5) * 1.3 + 1.1 * Math.sin(t * s * 1.7 + p * 2), -2.5 - (i % 3) * 1.8 + 1.5 * Math.cos(t * s * 1.3 + p)};
+    }
+
+    /** The first standing mark on the line from {@code eye} along {@code look} (length 1), at one of the last {@code late} ticks (the way of the picture to the player and back), or -1. */
+    public static int shot(double[] eye, double[] look, int t, int late, int seed, int gone) {
+        int best = -1;
+        double near = Double.MAX_VALUE;
+        for (int i = 0; i < MARKS; i++) if ((gone >> i & 1) == 0) for (int back = 0; back <= late; back++) {
+            double[] m = mark(i, t - back, seed);
+            double x = m[0] - eye[0], y = m[1] - eye[1], z = m[2] - eye[2], along = x * look[0] + y * look[1] + z * look[2];
+            if (along > 0 && along < near && x * x + y * y + z * z - along * along <= MARK_SIZE * MARK_SIZE) { near = along; best = i; }
+        }
+        return best;
+    }
+
+    // ---------------------------------------------------------------- test 4: the seed
+    public static final int STEPS = 5;
+
+    /** The seed drinks and rests in turns. Pour while it drinks: it grows a step when the drink is over. Pour more than half a second while it rests: a step back, once in each rest. */
+    public static final class Seed {
+        private final IntUnaryOperator die;
+        public int step, most;
+        public boolean thirsty;
+        private int left, poured, whole;
+        private boolean punished;
+
+        public Seed(IntUnaryOperator die) { this.die = die; turn(); }
+
+        private void turn() {
+            thirsty = !thirsty;
+            whole = left = thirsty ? 40 + die.applyAsInt(41) : 20 + die.applyAsInt(41);
+            poured = 0;
+            punished = false;
+        }
+
+        /** One tick. Returns true when something can be seen to change. */
+        public boolean tick(boolean pour) {
+            if (step >= STEPS) return false;
+            if (pour) poured++;
+            if (!thirsty && poured > 10 && !punished) { punished = true; if (step > 0) step--; return true; }
+            if (--left > 0) return false;
+            if (thirsty && poured * 2 >= whole) step++;
+            most = Math.max(most, step);
+            turn();
+            return true;
+        }
+
+        /** A spell of the grimoire cast at it: a good drink. */
+        public void spell() { if (thirsty) poured += 30; }
     }
 }

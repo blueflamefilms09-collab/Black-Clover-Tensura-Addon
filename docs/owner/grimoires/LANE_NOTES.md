@@ -1346,11 +1346,20 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 
 ## Magic Knights Entrance Exam, slice 5a and 5b (package `exam/`; plan: `docs/owner/wizard_tower_pack/04_EXAM.md`)
 - NEW: `/multiverse exam` opens the exam in one of four copies of the coliseum in the arena dimension (built once, 2,000 blocks a tick at most, from `coliseum.bin`). The duel: one of seven rivals (Sekke, Salim, Klaus, Leopold, Magna, Luck, Yuno; never the same twice), as strong as the player, casts the real pages of a real grimoire. Whoever is at one point of health first has lost; nobody dies.
-- NEW: the nine captains on their balcony, their hands, the result screen, one squad to choose, the stars once, and Yami's last question (a minute on your feet) when no hand goes up. Until the four small tests exist (slice 5c), the duel is the whole exam: it alone gives up to 40 of 100 points and the hand of the Black Bull at a win.
+- NEW: the nine captains on their balcony, their hands, the result screen, one squad to choose, the stars once, and Yami's last question (a minute on your feet) when no hand goes up.
 - KEPT: health, magicule, effects and tools are given back after the duel. Items cannot be dropped in the coliseum. Leaving, a restart or a death ends it without a penalty and brings the player home.
 - SETTINGS: `anime_multiverse/exam-server.toml` (`exam.enabled` false = no exam, no "Applicant" label, nothing built). Players who had a grimoire before count as knights.
-- ADMIN: `/multiverse exam start <player> [test] | skip <player> | score <5 numbers> | pass <player> <squad> | squad <player> <squad or none> | reset <player> | rival <player> <name> | stopall | coliseum rebuild <1-4>`.
+- ADMIN: `/multiverse exam start <player> [test] | skip <player> | score <5 numbers> | pass <player> <squad> | squad <player> <squad or none> | reset <player> | par <player> | rival <player> <name> | stopall | coliseum rebuild <1-4>`.
 - COST: at most 4 exams of 8 players; for each player one rival, for each exam nine still captains (at most 17 people in one place). Damage events ask one hash map. One packet per player and exam (the result). The screen: under 400 quads.
 - STAND-INS until their own looks are made: Sekke wears Finral's, Salim Gauche's, Rill Kiato's, Kaiser Marx's.
-- Self-tests: `exam.rules`, `exam.session`, `exam.build`. Pure: `ExamRulesTest`.
+- Self-tests: `exam.rules`, `exam.session`, `exam.tests`, `exam.build`. Pure: `ExamRulesTest`.
 - LIMITS: a healing spell or a push from a friend beside the ring is not blocked. A tool that breaks through something else than a blow (a bow at its last shot) is not given back.
+
+### Slice 5c: the four small tests (before the duel, each with a card and a line at the top of the screen)
+- NEW, flight: eight rings, 90 seconds. Everybody who cannot fly, or likes one better, is lent a Flying Broom (`BroomEntity`; it goes away by itself). A ring counts only when it was flown through, not faster than one and a half times the broom. Five seconds outside: back at the last ring.
+- NEW, strength: one practice hit, then three tries. The rings break at 60, 80, 100, 115 and 130 percent of the practice hit (the plan's 40 to 125 percent need a table of usual hits, which has to be measured in a game first). A slap to begin with does not help much: the practice hit counts for at least 2 x root(EP / 1000). All damage of two seconds is one hit.
+- NEW, aim: ten marks on fixed ways, 45 seconds, the attack button shoots a bolt that is the same for everybody. The server decides from where the player looks, with the delay of their line allowed for.
+- NEW, seed: right click plants it, then hold right click or cast spells while the leaves are up. Pouring while they are down costs a step. The magicules come back afterwards. There is no seed item in the bag: nothing to lose or to leave behind.
+- LOOKS: ring, wall, mark and pot are the Modeler's scripted cube models (not made in Blender or Blockbench). Only the player who takes the test sees their own.
+- COST: at most ten models a frame for one player (the wall: about 1,070 faces), nothing outside the exam. One packet of eight small numbers when one of them changes (about one a second, at most four). The pot is one invisible block that is taken away again.
+- KEPT: magicules. LIMIT: a weapon used on the wall wears as usual.

@@ -60,7 +60,7 @@ public final class Flight {
         try { return v.get(); } catch (IllegalStateException notLoaded) { return v.getDefault(); }
     }
 
-    static boolean brooms() { return read(BROOMS); }
+    public static boolean brooms() { return read(BROOMS); }
     public static double broomSpeed() { return read(BROOM_SPEED); }
 
     public static void init(IEventBus modBus, ModContainer container) {

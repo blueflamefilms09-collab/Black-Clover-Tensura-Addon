@@ -73,6 +73,12 @@ public final class ExamCommands {
                             ExamDirector.force(who(c), r);
                             return say(c, "The next duel is against " + ExamRules.rival(r).name() + ".");
                         }))))
+                .then(op("par").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
+                    ServerPlayer p = who(c);
+                    double least = ExamRules.leastPar(com.newuniverse.nusmp.avatar.TensuraBridge.ep(p));
+                    return say(c, String.format(java.util.Locale.ROOT, "A practice hit of %s counts for at least %.1f damage.", p.getName().getString(), least)
+                            + (ExamDirector.task(p.getUUID()) instanceof ExamTask.Wall w ? String.format(java.util.Locale.ROOT, " This one: %.1f; best try: %.1f, %d rings.", w.par(), w.best(), w.b) : ""));
+                })))
                 .then(op("stopall").executes(c -> { ExamDirector.stopAll(); return say(c, "Every exam is ended, everybody is home."); }))
                 .then(op("coliseum").then(Commands.literal("rebuild").then(Commands.argument("copy", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, ExamPlace.COPIES)).executes(c -> {
                     int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "copy") - 1;
