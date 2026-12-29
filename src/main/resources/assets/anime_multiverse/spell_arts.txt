@@ -693,3 +693,20 @@ demon_ice_fangs DEMON_ICE_FX1=cast!:18 MAGIC_CIRCLE_EXPLOSION=frontburst*3
 demon_ice_chains DEMON_ICE_FX2=cast
 demon_ice_comet DEMON_ICE_FX1=zone*3:30 DEMON_ICE_FX3=burst
 ultimate_demonice DEMON_ICE_FX2=hide DEMON_ICE_FX3=hide +front~s:272
+@ glass book_glass
+glass_strike GLASS_FX1=cast MAGIC_CIRCLE_EXPLOSION=frontburst:18
+shard_volley GLASS_FX1=cast GLASS_FX3=frontburst:14
+glass_lance GLASS_FX1=cast GLASS_FX3=frontburst:20
+verre_epee GLASS_FX3=frontburst GLASS_FX2=zone
+pane_step GLASS_FX1=cast:20 GLASS_FX3=burst*0.5:16
+verre_detection GLASS_FX2=zone GLASS_FX1=hide GLASS_FX3=burst +run@4:18
+prism_barrier GLASS_FX2=zone GLASS_FX3=burst
+glass_shatter GLASS_FX2=zone:28 GLASS_FX3=burst +run@4:18
+shard_rain GLASS_FX2=zone GLASS_FX1=hide GLASS_FX3=hide +run@4:18
+verre_fleur GLASS_FX2=zone GLASS_FX3=hide +run@4:18
+le_chateau_de_verre GLASS_FX2=front GLASS_FX3=hide +run@4:18
+crystal_carapace GLASS_FX2=zone GLASS_FX3=hide
+lens_flare GLASS_FX3=frontburst
+glass_wall EARTH_SPIKES=cast:160
+stained_glass_field GLASS_FX2=front MAGIC_CIRCLE=hide +run@4:18
+ultimate_glass GLASS_FX2=hide GLASS_FX3=hide +front~s:232
