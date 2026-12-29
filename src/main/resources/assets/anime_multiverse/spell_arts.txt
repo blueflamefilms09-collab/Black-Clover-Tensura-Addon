@@ -523,6 +523,16 @@ cheetah_charge BEAST_FX2=cast:22 BEAST_FX1=hide +zone:62
 holy_hunting BEAST_FX1=cast:24
 bogeyman BEAST_FX3=front*3:32
 lions_roar WIND_RING=hide +slope@6:26
+beast_charge WIND_SLASH=cast:20
+beast_form SPIRIT_AURA=burst
+feral_claws WIND_SLASH=cast:18
+pack_hunt WEAPON_CONSTRUCTS=burst
+tiger_pounce BEAST_FX3=front*3.5:+10
+hawk_eye BEAST_FX1=front*3:40
+spirit_beast_summon BEAST_FX3=front*2:30
+primal_beast_form BEAST_FX3=burst:34
+ultimate_beast BEAST_FX2=hide BEAST_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
+# when the owner says yes: rhinoceros_armor BEAST_FX1=hide BEAST_FX3=hide
 @ bone book_bone
 ossuary BONE_FX2=front*6:46! !prop
 demon_sword_dainsleif BONE_FX2=hide +cast@5:44 !prop
