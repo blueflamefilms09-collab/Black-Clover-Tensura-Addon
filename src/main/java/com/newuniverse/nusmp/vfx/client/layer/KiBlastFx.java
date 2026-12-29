@@ -1,5 +1,8 @@
 package com.newuniverse.nusmp.vfx.client.layer;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
 import com.newuniverse.nusmp.vfx.KiBlastMath;
 import com.newuniverse.nusmp.vfx.client.VfxAnim;
 import com.newuniverse.nusmp.vfx.client.VfxBlend;
@@ -8,6 +11,7 @@ import com.newuniverse.nusmp.vfx.client.VfxPose;
 import com.newuniverse.nusmp.vfx.client.VfxRenderContext;
 import com.newuniverse.nusmp.vfx.client.VfxVertexBuffer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.joml.Vector3f;
@@ -131,10 +135,72 @@ final class KiBlastFx {
     }
 
     // ------------------------------------------------------------------ KI_TRAIL
+    /** Where one flyer has been, tick by tick, as this client saw them. The pieces of one flyer share it, so they join into one ribbon. */
+    private static final class Path {
+        final TreeMap<Long, Vec3> at = new TreeMap<>();
+        VfxInstance newest;
+        Object flyer;          // times are the flyer's own tick count: the world clock jumps when the server re-syncs it
+    }
+
+    private static final Map<Integer, Path> PATHS = new HashMap<>();
+
+    /** Once a tick for every live piece: notes where its flyer is. At most 24 ticks per flyer; flyers not seen for two seconds are dropped. */
+    static void remember(VfxInstance inst) {
+        var level = net.minecraft.client.Minecraft.getInstance().level;
+        int id = inst.payload.followEntity();
+        var e = level == null || id < 0 ? null : level.getEntity(id);
+        if (e == null) return;
+        long now = e.tickCount;
+        if (PATHS.size() > 32) PATHS.values().removeIf(q -> !(q.flyer instanceof net.minecraft.world.entity.Entity f) || f.isRemoved() || f.level() != level);
+        Path path = PATHS.computeIfAbsent(id, k -> new Path());
+        if (path.flyer != e) {
+            path.at.clear();
+            path.flyer = e;
+            path.newest = null;
+        }
+        path.at.put(now, e.position().add(0.0, e.getBbHeight() * 0.5, 0.0));
+        path.at.headMap(now - 24).clear();
+        if (path.newest == null || inst.age() <= path.newest.age()) path.newest = inst;
+    }
+
+    /** One piece's stretch of the ribbon; the newest piece also reaches to where the flyer is in this very frame. */
+    private static void ribbon(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        Path path = PATHS.get(inst.payload.followEntity());
+        var e = ctx.level == null ? null : ctx.level.getEntity(inst.payload.followEntity());
+        if (path == null || e == null || path.flyer != e) return;
+        long now = e.tickCount, born = now - inst.age();
+        boolean newest = path.newest == inst, burst = inst.power >= 2f;
+        int col = inst.color;
+        Vec3 last = null;
+        float lastLife = 0f;
+        for (var s : path.at.subMap(born - KiBlastMath.TRAIL_EVERY, true, newest ? now - 1 : born, true).entrySet()) {
+            float life = Mth.clamp(1f - (now - s.getKey() + ctx.partialTick) / KiBlastMath.TRAIL_TICKS, 0f, 1f);
+            stretch(ctx, buf, last, s.getValue(), lastLife, life, col, burst);
+            last = s.getValue();
+            lastLife = life;
+        }
+        if (!newest) return;
+        Vec3 head = e.getPosition(ctx.partialTick).add(0.0, e.getBbHeight() * 0.5, 0.0);
+        stretch(ctx, buf, last, head, lastLife, 1f, col, burst);
+        buf.billboard(ctx, KiLayer.HALO, VfxBlend.ADD, ctx.rel(head), KiBlastMath.trailWidth(burst, 1f) * 2.2f, 0, al(hot(col, 0.3f), 0.3f));
+    }
+
+    private static void stretch(VfxRenderContext ctx, VfxVertexBuffer buf, Vec3 from, Vec3 to, float lifeFrom, float lifeTo, int col, boolean burst) {
+        if (from == null || !KiBlastMath.trailStretch(from.distanceTo(to))) return;
+        Vector3f a = ctx.rel(from), b = ctx.rel(to);
+        float wa = KiBlastMath.trailWidth(burst, lifeFrom), wb = KiBlastMath.trailWidth(burst, lifeTo);
+        buf.beam(ctx, KiLayer.BEAM, VfxBlend.ALPHA, a, b, wa, wb, 1, 0, al(col, 0.9f * lifeFrom), al(col, 0.9f * lifeTo));
+        buf.beam(ctx, KiLayer.BEAM, VfxBlend.ADD, a, b, wa * 0.5f, wb * 0.5f, 1, 0, al(hot(col, 0.9f), lifeFrom), al(hot(col, 0.9f), lifeTo));
+    }
+
     static void trail(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         float age = inst.ageTicks(ctx.partialTick);
         float life = Mth.clamp(1f - age / Math.max(1, inst.duration), 0f, 1f);
         if (life <= 0.02f) return;
+        if (inst.payload.followEntity() >= 0) {
+            ribbon(inst, ctx, buf);
+            return;
+        }
         int col = inst.color;
         boolean burst = inst.power >= 2f;
         Vector3f a = ctx.rel(inst.from(ctx)), b = ctx.rel(inst.to(ctx));

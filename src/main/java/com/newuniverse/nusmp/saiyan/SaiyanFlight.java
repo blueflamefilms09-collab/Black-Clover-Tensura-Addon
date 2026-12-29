@@ -26,7 +26,7 @@ final class SaiyanFlight {
 
     static SaiyanFlightRules.Tier tier(SaiyanState s) { return SaiyanFlightRules.tierOf(s.uses("flight"), SaiyanConfig.flightSeconds()); }
 
-    private static float speedOf(SaiyanState s) { return (float) SaiyanFlightRules.speed(tier(s), SaiyanConfig.flightSpeedScale()); }
+    private static float speedOf(SaiyanState s) { return (float) SaiyanFlightRules.speed(tier(s), SaiyanConfig.flightSpeedScale(), SaiyanTreeConfig.get().quickerEarlyFlight); }
 
     /** The flight key: starts the flight (paying the start cost) or ends it. */
     static boolean toggle(ServerPlayer p, SaiyanState s, SaiyanManager.Run r, long now) {
@@ -153,8 +153,9 @@ final class SaiyanFlight {
         net.minecraft.world.phys.Vec3 prev = new net.minecraft.world.phys.Vec3(r.tx, r.ty, r.tz);
         r.tx = cur.x; r.ty = cur.y; r.tz = cur.z;
         if (!com.newuniverse.nusmp.vfx.KiBlastMath.trailWanted(prev.distanceTo(cur))) return;
-        SaiyanKiFx.send(p.serverLevel(), com.newuniverse.nusmp.vfx.VfxShape.KI_TRAIL, prev, cur, SaiyanKiFx.kiColor(p, SaiyanKiFx.BASE, true),
-                com.newuniverse.nusmp.vfx.KiBlastMath.TRAIL_TICKS, com.newuniverse.nusmp.vfx.KiBlastMath.trailPower(now <= r.burstUntil));
+        com.newuniverse.nusmp.vfx.VfxSpawn.send(p.serverLevel(), new com.newuniverse.nusmp.vfx.VfxPayload(com.newuniverse.nusmp.vfx.VfxShape.KI_TRAIL.ordinal(), prev, cur,
+                SaiyanKiFx.kiColor(p, SaiyanKiFx.BASE, true), com.newuniverse.nusmp.vfx.KiBlastMath.TRAIL_TICKS, com.newuniverse.nusmp.vfx.KiBlastMath.trailPower(now <= r.burstUntil),
+                SaiyanTreeConfig.get().smoothFlightTrail ? p.getId() : -1, p.getRandom().nextLong()));          // with the flyer's id the client draws one ribbon that stays on them
     }
 
     /** The burst dash (Master only): a short, very fast push along the look direction, with afterimages. */

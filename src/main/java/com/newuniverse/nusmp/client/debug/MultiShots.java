@@ -84,7 +84,8 @@ final class MultiShots {
                 SkillAPI.skillActivationPacket(SaiyanRaces.id(arg), 0, 0);
             }
             case "release" -> SkillAPI.skillReleasePacket(SaiyanRaces.id(arg), 0, 0);
-            case "walk" -> mc.options.keyUp.setDown(arg.equals("on"));
+            case "op" -> net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.newuniverse.nusmp.saiyan.SaiyanNet.Action(Integer.parseInt(arg)));          // a Saiyan key
+            case "walk" -> { mc.options.keyUp.setDown(arg.equals("on")); mc.options.keySprint.setDown(arg.equals("on")); }
             case "hit" -> mc.level.players().stream().filter(p -> p.getGameProfile().getName().equals(arg)).findFirst().ifPresent(p -> { mc.gameMode.attack(mc.player, p); mc.player.swing(InteractionHand.MAIN_HAND); });
             case "shot" -> ClientShot.shot(mc, "mp_" + arg);
             case "chat" -> mc.gui.getChat().clearMessages(false);

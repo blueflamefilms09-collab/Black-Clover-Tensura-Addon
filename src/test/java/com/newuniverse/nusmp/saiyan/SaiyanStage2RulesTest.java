@@ -30,6 +30,12 @@ class SaiyanStage2RulesTest {
             last = s;
         }
         assertEquals(0.05, SaiyanFlightRules.speed(SaiyanFlightRules.Tier.ADEPT, 1.0), 1e-9);
+        double quick = -1;
+        for (SaiyanFlightRules.Tier t : SaiyanFlightRules.Tier.values()) {          // quicker early tiers: never slower than before, still rising
+            double s = SaiyanFlightRules.speed(t, 1.0, true);
+            assertTrue(s > quick && s >= SaiyanFlightRules.speed(t, 1.0));
+            quick = s;
+        }
         assertEquals(SaiyanFlightRules.MAX_SPEED, SaiyanFlightRules.speed(SaiyanFlightRules.Tier.MASTER, 100.0), 1e-9);
         assertEquals(0.0, SaiyanFlightRules.speed(SaiyanFlightRules.Tier.MASTER, -3.0), 1e-9);
     }

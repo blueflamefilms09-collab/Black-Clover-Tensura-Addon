@@ -45,7 +45,7 @@ public final class SaiyanProdigyHub {
     /** Asks the Saiyan system for an op exactly as the old key packet does (a real Saiyan, rate limited, the old rules). A press of a non-Saiyan is dropped there. Server thread. */
     public static void act(ServerPlayer p, int op) {
         if (!enabled() || op < SaiyanNet.OP_BLAST || op > SaiyanNet2.LAST) return;
-        SaiyanNet.onAction(p, op);
+        SaiyanMoves.ask(p, op);          // the first press wakes a sleeping Ki, like the move skills
     }
 
     /** The release of a hold (Kamehameha, Spirit Bomb, Ki Wave): sent even if the hub was switched off meanwhile, so a charge can never be stuck (the Saiyan system never rate limits a release). */
@@ -65,6 +65,9 @@ public final class SaiyanProdigyHub {
     }
 
     public static boolean awakened(ServerPlayer p) { SaiyanState s = SaiyanStore.peek(p); return s != null && s.saiyan && s.awakened; }
+
+    /** Awakened, or about to be by the first press ({@code moveAwakens}). */
+    public static boolean usable(ServerPlayer p) { SaiyanState s = SaiyanStore.peek(p); return s != null && s.saiyan && (s.awakened || SaiyanTreeConfig.get().moveAwakens); }
 
     /** The Goku line: the awakened Saiyan who holds the Ultimate that unlocks the Goku techniques (the old lock of Kamehameha, Instant Transmission, Spirit Bomb ...). */
     public static boolean goku(ServerPlayer p) { SaiyanState s = SaiyanStore.peek(p); return s != null && s.saiyan && s.awakened && SaiyanUltimates.GOKU.equals(s.ultimate); }
@@ -116,10 +119,22 @@ public final class SaiyanProdigyHub {
      */
     public static void onLogin(ServerPlayer p) {
         if (!enabled()) return;
-        if (p.getPersistentData().getBoolean(GIVEN)) return;
+        if (p.getPersistentData().getBoolean(GIVEN)) {
+            dropOwnKiBlast(p);
+            return;
+        }
         boolean saiyan = SaiyanProdigyConfig.grantToSaiyans() && SaiyanStore.isSaiyan(p);
         boolean migrate = SaiyanProdigyConfig.migrate() && ownsOldSkills(p);
         if (saiyan || migrate) grant(p);
+        dropOwnKiBlast(p);
+    }
+
+    /** An old save's Ki Blast skill goes, but only from a player who has the Prodigy, which fires the same blast. */
+    private static void dropOwnKiBlast(ServerPlayer p) {
+        if (SaiyanTreeConfig.get().kiBlastOwnSkill || !ownsProdigy(p)) return;
+        var skills = SkillAPI.getSkillsFrom(p);
+        var id = SaiyanRaces.id("saiyan_ki_blast");
+        if (skills != null && skills.getSkill(id).isPresent()) skills.forgetSkill(id);
     }
 
     /** The player just became a Saiyan (the flag went on): the Prodigy comes with the blood. */

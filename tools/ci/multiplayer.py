@@ -268,7 +268,7 @@ def play(g):
 FORMS = {"saiyan": "false_super_saiyan", "elite_saiyan": "super_saiyan", "super_saiyan_blood": "super_saiyan_3", "primal_saiyan": "super_saiyan_4", "legendary_saiyan": "legendary_super_saiyan",
          "divine_saiyan": "perfected_super_saiyan_blue", "primal_king": "super_saiyan_4_limit_breaker", "true_legendary": "legendary_super_saiyan_full_power", "ultra_instinct_saiyan": "true_ultra_instinct",
          "ultra_ego_saiyan": "ultra_ego", "half_saiyan": "super_saiyan_2", "hidden_potential_saiyan": "ultimate_saiyan", "beast_saiyan": "beast"}
-MOVES = {"saiyan": ["saiyan_ki_blast"], "elite_saiyan": ["saiyan_ki_barrage", "sig_galick_gun"], "super_saiyan_blood": ["saiyan_kamehameha"], "primal_saiyan": ["saiyan_meteor_rush", "sig_big_bang"],
+MOVES = {"saiyan": ["saiyan_prodigy"], "elite_saiyan": ["saiyan_ki_barrage", "sig_galick_gun"], "super_saiyan_blood": ["saiyan_kamehameha"], "primal_saiyan": ["saiyan_meteor_rush", "sig_big_bang"],
          "legendary_saiyan": ["saiyan_breaker", "sig_eraser_cannon"], "divine_saiyan": ["sig_god_kamehameha"], "primal_king": ["saiyan_dragon_fist", "sig_final_flash"],
          "true_legendary": ["saiyan_ki_sphere", "sig_gigantic_meteor"], "ultra_instinct_saiyan": ["sig_silver_kamehameha"], "ultra_ego_saiyan": ["sig_hakai"], "half_saiyan": ["sig_masenko"],
          "hidden_potential_saiyan": ["saiyan_rush", "sig_father_son"], "beast_saiyan": ["saiyan_ki_wave", "sig_beast_cannon"]}
@@ -358,7 +358,7 @@ def fight(g):
     become(g, "Ana", "primal_king")
     become(g, "Ben", "primal_king")
     g.cmd("team add kin", "team modify kin friendlyFire false", "team join kin Ana", "team join kin Ben")
-    for move in ("saiyan_ki_blast", "saiyan_ki_barrage", "saiyan_kamehameha", "saiyan_meteor_rush", "saiyan_dragon_fist", "sig_galick_gun", "sig_big_bang", "sig_final_flash", "hit"):
+    for move in ("saiyan_prodigy", "saiyan_ki_barrage", "saiyan_kamehameha", "saiyan_meteor_rush", "saiyan_dragon_fist", "sig_galick_gun", "sig_big_bang", "sig_final_flash", "hit"):
         lost = strike(g, move, 1.2)
         check(not lost, "a team mate is not hurt by " + move, lost)
     g.cmd("team remove kin")
@@ -378,13 +378,13 @@ def fight(g):
     check(bool(hurts(g, "Ana", t["Ana"])), "Counter answers a player's blow", hurts(g, "Ben", t["Ben"]))
     become(g, "Ana", "elite_saiyan")
     become(g, "Ben", "half_saiyan")
-    bare = strike(g, "saiyan_ki_blast")
+    bare = strike(g, "saiyan_prodigy")
     time.sleep(3)
     ready(g)
     t = g.mark()
     g.tell("Ben", "press", "saiyan_ki_barrier")
     time.sleep(0.4)
-    g.tell("Ana", "press", "saiyan_ki_blast")
+    g.tell("Ana", "press", "saiyan_prodigy")
     time.sleep(1.5)
     check(sum(hurts(g, "Ben", t["Ben"])) < sum(bare), "Ki Barrier soaks a Ki Blast", (bare, hurts(g, "Ben", t["Ben"])))
 
@@ -419,8 +419,8 @@ def fight(g):
     become(g, "Ben", "ultra_ego_saiyan")
     ready(g)
     t, start, n = g.mark(), time.time(), 0
-    own = {"Ana": ["saiyan_ki_blast", "sig_galick_gun", "saiyan_ki_barrage", "sig_big_bang", "sig_final_flash", "saiyan_meteor_rush", "saiyan_dragon_fist"],
-           "Ben": ["saiyan_ki_blast", "sig_galick_gun", "saiyan_ki_barrage", "sig_god_kamehameha", "saiyan_counter", "sig_hakai"]}
+    own = {"Ana": ["saiyan_prodigy", "sig_galick_gun", "saiyan_ki_barrage", "sig_big_bang", "sig_final_flash", "saiyan_meteor_rush", "saiyan_dragon_fist"],
+           "Ben": ["saiyan_prodigy", "sig_galick_gun", "saiyan_ki_barrage", "sig_god_kamehameha", "saiyan_counter", "sig_hakai"]}
     fell = []
     while not fell and time.time() - start < 90:
         g.cmd("tp Ana 150.5 -60 150.5 0 5", "tp Ben 150.5 -60 153.5 180 5")          # the blows throw them apart

@@ -237,4 +237,19 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 - The self-test now fails when a row of the table has no real move. Admin: `/multiverse goku_boss cast instant_transmission`.
 - MEASURED on a server: at most 12.0% on Easy, 12% or less on Hard (17 casts). Cost: none (numbers only).
 - Villagers and animals stay hittable by Saiyan attacks (owner, `hitCalm = true`).
-- FOUND, not changed, needs the owner's yes: his other seven old moves use the table only for the form, not for wait and limit. Wait now -> table: Combo 3.5 -> 3 s, Kamehameha 10 -> 14, Destructo Disc 11 -> 14, Afterimage Cage 13 -> 22, Solar Flare 18 -> 25, Kaio-ken 25 -> 16, Spirit Bomb 45 -> 60. Their limit per hit is the general 30%, not 10 / 25 / 18 / 14 / - / 18 / 45%.
+- CHANGED in slice 12 (owner: "Use my table"): see below.
+
+## Slice 12: all of Goku's old moves use the table's waits and limits (owner)
+- CC Goku only (`ccGoku = false` = as before). Waits now: Combo 3 s, Kamehameha 14, Destructo Disc 14, Afterimage Cage 22, Solar Flare 25, Kaio-ken 16, Spirit Bomb 60, Instant Transmission 10. Hit strength unchanged.
+- Limit per hit on a player's health: Combo 10%, Kamehameha 25%, Disc 18% (each way), Cage 14% (each strike), Instant Transmission 12%.
+- Spirit Bomb: the table says 45%, but his general limit (`maxHitPercent`, 30%; 50% in Omega) is above every move's own, so it stays at 30% outside Omega. Same rule as his new moves (Dragon Fist 32 -> 30). Raising it needs the owner's yes.
+- Kaio-ken Attack only powers him up, so only its wait applies.
+
+## Slice 13 (owner: Ki Blast should belong to the Saiyan Prodigy; improve the flight; "the beam following you is really buggy")
+- Ki Blast is only a mode of the Saiyan Prodigy (first mode). The separate Unique skill `saiyan_ki_blast` is no longer given, and an old save loses it on the next login (only if it has the Prodigy).
+  Setting `kiBlastOwnSkill=true` restores it. A fresh Saiyan's first press wakes their Ki, as before.
+- Flight trail: the old one was separate straight pieces that ended behind the flyer. Now one ribbon that follows the path and reaches the flyer (`smoothFlightTrail=false` = old).
+  Cost: same packets (at most 5 a second per flyer); at most about 30 stretches of 2 quads per flyer on screen; 24 remembered positions per flyer.
+- Flight: the first three tiers are a little faster (0.018 / 0.035 / 0.060, were 0.010 / 0.025 / 0.050). `quickerEarlyFlight=false` = old.
+- Seen in a real game with two players: Ki Blast from the Prodigy hurts, old save drops the extra skill, the trail stays on the flyer. Not seen: turns, the burst dash, a laggy server.
+- Still a separate Unique skill that the Prodigy also has: `saiyan_kamehameha`. Not changed; the owner decides.

@@ -110,4 +110,11 @@ class KiBlastMathTest {
         assertTrue(code("saiyan/SaiyanConfig.java").contains(".define(\"trail\", true)"), "the server switch is on by default");
         assertTrue(code("client/aura/SaiyanLookClientConfig.java").contains(".define(\"kiBlast2\", true)") && code("client/aura/SaiyanLookClientConfig.java").contains("setBlast2"));
     }
+
+    @Test
+    void theRibbonSkipsStandingStillAndTeleports() {
+        assertTrue(KiBlastMath.trailStretch(1.8));
+        assertFalse(KiBlastMath.trailStretch(0.0));
+        assertFalse(KiBlastMath.trailStretch(KiBlastMath.TRAIL_MAX_GAP + 1));
+    }
 }

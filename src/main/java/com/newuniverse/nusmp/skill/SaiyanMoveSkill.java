@@ -47,9 +47,12 @@ public final class SaiyanMoveSkill extends NUSkill {
     public static List<ManasSkill> upTo(String step) {
         List<ManasSkill> out = new ArrayList<>();
         for (SaiyanTree.Node n = SaiyanTree.of(step); n != null; n = SaiyanTree.of(n.parent()))
-            for (SaiyanMoves.Move m : SaiyanMoves.ALL) if (m.step().equals(n.id())) out.add(0, ALL.get(m.id()).get());
+            for (SaiyanMoves.Move m : SaiyanMoves.ALL) if (m.step().equals(n.id()) && given(m.id())) out.add(0, ALL.get(m.id()).get());
         return out;
     }
+
+    /** Ki Blast is a mode of the Saiyan Prodigy (owner); the skill of its own stays registered for old saves and the setting. */
+    private static boolean given(String id) { return !id.equals("saiyan_ki_blast") || com.newuniverse.nusmp.saiyan.SaiyanTreeConfig.get().kiBlastOwnSkill; }
 
     public static boolean ours(ResourceLocation id) { return ALL.values().stream().anyMatch(h -> h.getId().equals(id)); }
 

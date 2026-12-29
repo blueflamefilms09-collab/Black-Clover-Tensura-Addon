@@ -928,7 +928,7 @@ public class GokuBoss extends ArcBoss {
         for (LivingEntity f : foes(reach + 3.0)) {
             Vec3 c = f.position().add(0, f.getBbHeight() * 0.5, 0);
             if (GokuBossMath.distToSegment(c.x, c.y, c.z, from.x, from.y, from.z, end.x, end.y, end.z) > radius + f.getBbWidth() * 0.5) continue;
-            if (strike(f, dmg, true)) {
+            if (strike(f, dmg, true, GokuMoves.limit(this, GokuMoves.BEAM))) {
                 hits++;
                 Vec3 away = f.position().subtract(position()).multiply(1, 0, 1);
                 if (away.lengthSqr() > 1e-4) f.knockback(0.8, -away.x, -away.z);
@@ -976,7 +976,7 @@ public class GokuBoss extends ArcBoss {
         int hits = 0;
         float dmg = base() * mul;
         for (LivingEntity f : foesAround(at, radius)) {
-            if (strike(f, dmg, true)) {
+            if (strike(f, dmg, true, GokuMoves.limit(this, GokuMoves.BOMB))) {
                 hits++;
                 Vec3 away = f.position().subtract(at).multiply(1, 0, 1);
                 if (away.lengthSqr() > 1e-4) f.knockback(1.2, -away.x, -away.z);

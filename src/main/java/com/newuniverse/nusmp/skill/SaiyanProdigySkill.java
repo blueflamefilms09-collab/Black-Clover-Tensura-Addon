@@ -55,7 +55,7 @@ public class SaiyanProdigySkill extends MultiModeSkill {
         boolean sy, awk, gk;
         if (wearer instanceof ServerPlayer p) {
             sy = SaiyanStore.isSaiyan(p);
-            awk = SaiyanProdigyHub.awakened(p);
+            awk = SaiyanProdigyHub.usable(p);
             gk = SaiyanProdigyHub.goku(p);
         } else {
             CompoundTag t = instance.getTag();     // the client: the flags the server mirrored into the skill tag
@@ -241,7 +241,7 @@ public class SaiyanProdigySkill extends MultiModeSkill {
     public void onTick(ManasSkillInstance instance, LivingEntity e) {
         if (!(e instanceof ServerPlayer p) || p.tickCount % DbRules.PASSIVE_PERIOD_TICKS != 0) return;
         CompoundTag tag = instance.getOrCreateTag();
-        boolean sy = SaiyanStore.isSaiyan(p), awk = SaiyanProdigyHub.awakened(p), gk = SaiyanProdigyHub.goku(p), changed = false;
+        boolean sy = SaiyanStore.isSaiyan(p), awk = SaiyanProdigyHub.usable(p), gk = SaiyanProdigyHub.goku(p), changed = false;
         if (tag.getBoolean(SY) != sy) { tag.putBoolean(SY, sy); changed = true; }
         if (tag.getBoolean(AWK) != awk) { tag.putBoolean(AWK, awk); changed = true; }
         if (tag.getBoolean(GK) != gk) { tag.putBoolean(GK, gk); changed = true; }

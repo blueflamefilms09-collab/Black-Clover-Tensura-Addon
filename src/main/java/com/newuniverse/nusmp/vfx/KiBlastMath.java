@@ -52,6 +52,9 @@ public final class KiBlastMath {
     /** true when the server sends a piece for a flyer that moved {@code moved} blocks since the last look. */
     public static boolean trailWanted(double moved) { return moved >= TRAIL_MIN_MOVE && moved <= TRAIL_MAX_GAP; }
 
+    /** A stretch of the ribbon is drawn: the flyer moved in that tick, and did not teleport. */
+    public static boolean trailStretch(double length) { return length > 0.05 && length <= TRAIL_MAX_GAP; }
+
     /** The look runs on this tick of the player. */
     public static boolean trailTick(int tickCount) { return tickCount % TRAIL_EVERY == 0; }
 

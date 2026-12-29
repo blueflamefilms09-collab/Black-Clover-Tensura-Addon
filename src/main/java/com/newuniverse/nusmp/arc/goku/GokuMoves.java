@@ -29,15 +29,20 @@ public final class GokuMoves {
 
     private static GokuBoss goku(ZogratisBoss b) { return (GokuBoss) b; }
 
+    /** CC Goku waits and limits as the owner's table says; the old mode keeps the old wait and only the general limit. */
+    static int waitTicks(String id, int old) { return GokuBossConfig.ccGoku() ? CcGokuMoveTable.row(id).waitTicks() : old; }
+
+    static double limit(GokuBoss g, String id) { return g.cc() ? CcGokuMoveTable.row(id).share() : 0.0; }
+
     /** The moves, in the order the scheduler considers them. Ids are unique and never renamed. */
     public static List<Move> build() {
         List<Move> out = new ArrayList<>();
-        out.add(Move.builder(COMBO, "Meteor Combination").minPower(0).windUp(10).cooldown(70).range(0, 4.5).weight(6).recovery(10).run((b, t) -> combo(goku(b), t)));
-        out.add(Move.builder(BEAM, "Kamehameha").minPower(0).windUp(36).cooldown(200).range(6, 40).weight(4).recovery(12)
+        out.add(Move.builder(COMBO, "Meteor Combination").minPower(0).windUp(10).cooldown(waitTicks(COMBO, 70)).range(0, 4.5).weight(6).recovery(10).run((b, t) -> combo(goku(b), t)));
+        out.add(Move.builder(BEAM, "Kamehameha").minPower(0).windUp(36).cooldown(waitTicks(BEAM, 200)).range(6, 40).weight(4).recovery(12)
                 .tell((b, t, left, total) -> beamTell(goku(b), t, left, total)).run((b, t) -> beam(goku(b), t)));
-        out.add(Move.builder(TRANSMIT, "Instant Transmission").minPower(0).windUp(8).cooldown(GokuBossConfig.ccGoku() ? CcGokuMoveTable.row(TRANSMIT).waitTicks() : 150).range(8, 48).weight(3).recovery(8).run((b, t) -> goku(b).transmit(t)));
-        out.add(Move.builder(KAIO, "Kaio-ken").minPower(0).windUp(18).cooldown(500).range(0, 48).weight(2).recovery(4).run((b, t) -> goku(b).startKaio(100)));
-        out.add(Move.builder(BOMB, "Spirit Bomb").minPower(0).windUp(120).cooldown(900).range(0, 48).weight(3).ultimate().recovery(70)
+        out.add(Move.builder(TRANSMIT, "Instant Transmission").minPower(0).windUp(8).cooldown(waitTicks(TRANSMIT, 150)).range(8, 48).weight(3).recovery(8).run((b, t) -> goku(b).transmit(t)));
+        out.add(Move.builder(KAIO, "Kaio-ken").minPower(0).windUp(18).cooldown(waitTicks(KAIO, 500)).range(0, 48).weight(2).recovery(4).run((b, t) -> goku(b).startKaio(100)));
+        out.add(Move.builder(BOMB, "Spirit Bomb").minPower(0).windUp(120).cooldown(waitTicks(BOMB, 900)).range(0, 48).weight(3).ultimate().recovery(70)
                 .tell((b, t, left, total) -> bombTell(goku(b), t, left, total)).run((b, t) -> bomb(goku(b), t)));
         out.addAll(GokuArts.build());       // appended: the three arts made for him (docs/boss_redesign_goku_sinbad.md)
         out.addAll(CcGokuMoves.build());    // appended: CC Goku's new attacks (only chosen with ccGoku and ccNewMoves, see GokuBoss.chooseMove)
@@ -52,7 +57,7 @@ public final class GokuMoves {
                 if (!target.isAlive() || g.distanceTo(target) > 5.5) return;
                 g.swing(n % 2 == 0 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
                 g.getLookControl().setLookAt(target, 60f, 60f);
-                boolean landed = g.strike(target, g.base() * (n == 3 ? 0.8f : 0.45f), false);
+                boolean landed = g.strike(target, g.base() * (n == 3 ? 0.8f : 0.45f), false, limit(g, COMBO));
                 Vec3 away = target.position().subtract(g.position()).multiply(1, 0, 1);
                 if (landed && away.lengthSqr() > 1e-4) target.knockback(n == 3 ? 1.0 : 0.25, -away.x, -away.z);
             });

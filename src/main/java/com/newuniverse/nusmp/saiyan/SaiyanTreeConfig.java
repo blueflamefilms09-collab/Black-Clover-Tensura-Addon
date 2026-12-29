@@ -39,6 +39,15 @@ public class SaiyanTreeConfig extends ManasConfig {
     @Comment("true = a Dragon Ball wish can move a Saiyan to another step of the same tier (another branch). The old branch's skills are lost.")
     public boolean branchWish = true;
 
+    @Comment("false = Ki Blast is only a mode of the Saiyan Prodigy skill. true = the first step also gives Ki Blast as a skill of its own (Unique), as before.")
+    public boolean kiBlastOwnSkill = false;
+
+    @Comment("true = the flight trail is one smooth ribbon that stays on the flyer. false = separate straight pieces, as before.")
+    public boolean smoothFlightTrail = true;
+
+    @Comment("true = the first three flight tiers fly a little faster. false = the old speeds.")
+    public boolean quickerEarlyFlight = true;
+
     @Comment("true = Ki attacks and signature moves deal their own damage type (anime_multiverse:saiyan_ki: ignores armour, is not magic). false = magic or a plain blow, as before.")
     public boolean kiDamageType = true;
 

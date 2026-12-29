@@ -41,6 +41,14 @@ public final class SaiyanFlightRules {
     /** The flying speed for a tier, scaled by the server's setting and cut at {@link #MAX_SPEED}. */
     public static double speed(Tier t, double scale) { return Math.max(0.0, Math.min(MAX_SPEED, SPEED[t.ordinal()] * Math.max(0.0, scale))); }
 
+    /** The same with the owner's slightly quicker first three tiers. */
+    public static double speed(Tier t, double scale, boolean quicker) {
+        double base = quicker && t.ordinal() < QUICKER.length ? QUICKER[t.ordinal()] : SPEED[t.ordinal()];
+        return Math.max(0.0, Math.min(MAX_SPEED, base * Math.max(0.0, scale)));
+    }
+
+    private static final double[] QUICKER = {0.018, 0.035, 0.060};
+
     public static double kiPerSecond(Tier t, double scale) { return KI_PER_SECOND[t.ordinal()] * Math.max(0.0, scale); }
 
     /** Only a Master has the burst dash. */

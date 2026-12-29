@@ -121,6 +121,7 @@ public class KiLayer extends AbstractVfxLayer {
 
     @Override
     public void onTick(VfxInstance inst) {
+        if (inst.shape == VfxShape.KI_TRAIL) KiBlastFx.remember(inst);
         if (inst.shape == VfxShape.KI_DRAGON && !KiVfx.classic() && inst.age() == Math.max(1, inst.duration - DRAGON_BURST)) VfxShake.add(inst.payload.from(), 1.2f, 8);
     }
 

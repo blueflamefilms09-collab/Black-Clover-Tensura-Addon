@@ -48,11 +48,11 @@ public final class GokuArts {
     /** The three moves, appended after the five of {@link GokuMoves#build}. Ids are unique and never renamed. */
     static List<Move> build() {
         List<Move> out = new ArrayList<>();
-        out.add(Move.builder(CAGE, "Zanzoken Cage").minPower(0).windUp(40).cooldown(260).range(4, 30).weight(3).recovery(14)
+        out.add(Move.builder(CAGE, "Zanzoken Cage").minPower(0).windUp(40).cooldown(GokuMoves.waitTicks(CAGE, 260)).range(4, 30).weight(3).recovery(14)
                 .tell((b, t, left, total) -> cageTell((GokuBoss) b, t, left, total)).run((b, t) -> cageFire((GokuBoss) b, t)));
-        out.add(Move.builder(FLARE, "Solar Flare").minPower(0).windUp(30).cooldown(360).range(0, 24).weight(3).recovery(14)
+        out.add(Move.builder(FLARE, "Solar Flare").minPower(0).windUp(30).cooldown(GokuMoves.waitTicks(FLARE, 360)).range(0, 24).weight(3).recovery(14)
                 .tell((b, t, left, total) -> flareTell((GokuBoss) b, left, total)).run((b, t) -> { flareFire((GokuBoss) b); }));
-        out.add(Move.builder(DISC, "Kienzan Boomerang").minPower(0).windUp(24).cooldown(220).range(5, 30).weight(3).recovery(16)
+        out.add(Move.builder(DISC, "Kienzan Boomerang").minPower(0).windUp(24).cooldown(GokuMoves.waitTicks(DISC, 220)).range(5, 30).weight(3).recovery(16)
                 .tell((b, t, left, total) -> discTell((GokuBoss) b, t, left, total)).run((b, t) -> discFire((GokuBoss) b, t)));
         return out;
     }
@@ -118,7 +118,7 @@ public final class GokuArts {
         BossFx.points(sl, from.add(0, 1.1, 0), lineRel(from, g.position()), 0xFFFFFF, 1.1f);          // the streak between the two
         int hits = 0;
         for (LivingEntity f : g.foesAround(g.position(), CAGE_HIT)) {
-            if (g.strike(f, g.base() * 0.5f, false)) {
+            if (g.strike(f, g.base() * 0.5f, false, GokuMoves.limit(g, CAGE))) {
                 hits++;
                 Vec3 away = f.position().subtract(g.position()).multiply(1, 0, 1);
                 if (away.lengthSqr() > 1e-4) f.knockback(0.5, -away.x, -away.z);
@@ -132,7 +132,7 @@ public final class GokuArts {
     static int cageSlam(GokuBoss g, ServerLevel sl, Vec3 centre, int col) {
         int hits = 0;
         for (LivingEntity f : g.foesAround(centre, SLAM_RADIUS)) {
-            if (g.strike(f, g.base() * 0.85f, false)) {
+            if (g.strike(f, g.base() * 0.85f, false, GokuMoves.limit(g, CAGE))) {
                 hits++;
                 Vec3 away = f.position().subtract(centre).multiply(1, 0, 1);
                 if (away.lengthSqr() > 1e-4) f.knockback(1.0, -away.x, -away.z);
@@ -233,7 +233,7 @@ public final class GokuArts {
         if ((tick & 1) == 0) {
             Set<Integer> seen = tick <= DISC_OUT ? out : back;
             for (LivingEntity f : g.foesAround(p, DISC_HIT)) {
-                if (seen.add(f.getId()) && g.strike(f, g.base() * 0.7f, true)) {
+                if (seen.add(f.getId()) && g.strike(f, g.base() * 0.7f, true, GokuMoves.limit(g, DISC))) {
                     if (tally != null) tally[0]++;
                     Vec3 push = dir.scale(tick <= DISC_OUT ? 1.0 : -1.0);
                     f.knockback(0.35, -push.x, -push.z);
