@@ -105,33 +105,6 @@ seal_stamp SEALING_FX1=hide SEALING_FX3=frontburst*1.6667:40 +cast@38>*0.9:/1.6 
 inverse_release SEAL_BASIC=hide SEAL_ORBIT=hide SEAL_BRANCH=hide +front*8:30 +frontburst~b:26 +mark~b:26
 seal_gate_closing SEALING_FX1=cast:28
 ultimate_sealing SEALING_FX2=hide SEALING_FX3=hide SEAL_ORBIT=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +burst~0:55
-@ slash book_slash
-rending_cut SLASH_WAVE=hide MAGIC_CIRCLE=hide +run@4>:20
-razor_flurry SLASH_FX2=hide MAGIC_CIRCLE=hide +run@3>:26
-lunatic_slash !prop SLASH_FX1=hide SLASH_FX2=hide MAGIC_CIRCLE=hide +run@10>:40
-ripper_dash !prop SLASH_FX1=hide +run@10:28 +run@10>*0.5:26
-adaptive_edge SLASH_FX1=cast:28 SLASH_FX3=hide MAGIC_CIRCLE=hide
-slash_wave !prop SLASH_FX1=hide +run@24>:32
-cross_slash SLASH_WAVE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@20>:32
-crescent_salvo SLASH_WAVE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@20>:34
-severing_line SLASH_WAVE=hide MAGIC_CIRCLE=hide +run@14:28 +run@14>*0.5:26
-blade_cyclone SLASH_FX3=hide MAGIC_CIRCLE=hide +run@5>:28
-hamstring_cut SLASH_WAVE=hide SLASH_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24>:34
-reaper_field SLASH_FX2=front:66 MAGIC_CIRCLE=hide
-final_slash SLASH_WAVE=hide MAGIC_CIRCLE=hide +run@20:44 +run@20>*0.5:26
-death_scythe !prop SLASH_FX2=hide SLASH_FX3=hide MAGIC_CIRCLE=hide +run@7>:38
-ultimate_slash SLASH_FX2=hide SLASH_FX3=hide SLASH_SCYTHE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-140:196
-@ slash book_sword
-ripper_cut SWORD_FX1=hide MAGIC_CIRCLE=hide +run@7>:34
-@ sword book_sword
-flying_blade SWORD_FX1=hide MAGIC_CIRCLE=hide +run@16:34 +run@16>*0.5:26
-thousand_swords SWORD_FX1=hide SWORD_FX2=hide MAGIC_CIRCLE=hide +run@18:42 +run@18>*0.5:26
-blade_domain SWORD_FX1=hide SWORD_FX3=hide MAGIC_CIRCLE=hide +run@28:48 +run@28>*0.5:26
-sovereign_blade LIGHT_BLADE=hide MAGIC_CIRCLE=hide +run@20:38 +run@20>*0.5:26
-blade_flurry SWORD_FX1=hide MAGIC_CIRCLE=hide +run@4>:26
-sword_step SWORD_FX1=hide MAGIC_CIRCLE=hide +run@6:28 +run@6>*0.5:26
-crescent_wave SWORD_FX1=hide SWORD_FX3=hide MAGIC_CIRCLE=hide +run@24>:34
-rising_cleave SWORD_FX1=hide MAGIC_CIRCLE=hide +run@4.5>:26
 @ anti_magic book_anti_magic
 black_divider ANTI_MAGIC_SLASH=cast:24
 black_hurricane ANTI_MAGIC_SLASH=hide MAGIC_CIRCLE=hide +zone*4.6:50
@@ -510,3 +483,57 @@ thousand_threads THREAD_LINE=hide +slope@20>:64
 thread_cage THREAD_COCOON=hide +slope@24:94
 crimson_loom THREAD_WEB=hide +slope@24:100
 ultimate_thread THREAD_WEB=hide THREAD_COCOON=hide ROUGE_CAT=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:216
+@ magma book_magma
+magma_bullet +cast@28>:26 !shot
+magma_pool MAGMA_FX2=zone
+eruption MAGMA_FX3=hide +run@10:36
+lava_lance +cast@40>:28 !shot
+volcanic_bomb MAGMA_FX1=hide MAGMA_FX3=hide +cast@28>:40
+ember_splash MAGMA_FX1=cast:26
+lava_whip MAGMA_FX1=cast:28
+molten_stride MAGMA_FX1=cast:26
+magma_geyser MAGMA_FX3=zone*3:42
+slag_shower MAGMA_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@24>*0.6:28
+molten_fist MAGMA_FX1=cast:26
+lava_flow MAGMA_FX3=hide +run@14:46
+pyroclastic_surge MAGMA_FX1=hide +run@9:32
+supervolcano MAGMA_FX3=zone*3:46
+ultimate_magma EARTHFAM_ZONE=hide FIRE_PILLAR=hide FLAME_EXPLOSION=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:60
+@ slash book_slash
+rending_cut SLASH_WAVE=hide MAGIC_CIRCLE=hide +run@4>:20
+razor_flurry SLASH_FX2=hide MAGIC_CIRCLE=hide +run@3>:26
+lunatic_slash !prop SLASH_FX1=hide SLASH_FX2=hide MAGIC_CIRCLE=hide +run@10>:40
+ripper_dash !prop SLASH_FX1=hide +run@10:28 +run@10>*0.5:26
+adaptive_edge SLASH_FX1=cast:28 SLASH_FX3=hide MAGIC_CIRCLE=hide
+slash_wave !prop SLASH_FX1=hide +run@24>:32
+cross_slash SLASH_WAVE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@20>:32
+crescent_salvo SLASH_WAVE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@20>:34
+severing_line SLASH_WAVE=hide MAGIC_CIRCLE=hide +run@14:28 +run@14>*0.5:26
+blade_cyclone SLASH_FX3=hide MAGIC_CIRCLE=hide +run@5>:28
+hamstring_cut SLASH_WAVE=hide SLASH_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24>:34
+reaper_field SLASH_FX2=front:66 MAGIC_CIRCLE=hide
+final_slash SLASH_WAVE=hide MAGIC_CIRCLE=hide +run@20:44 +run@20>*0.5:26
+death_scythe !prop SLASH_FX2=hide SLASH_FX3=hide MAGIC_CIRCLE=hide +run@7>:38
+ultimate_slash SLASH_FX2=hide SLASH_FX3=hide SLASH_SCYTHE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-140:196
+forearm_blades SLASH_FX3=hide +front:22
+edge_guard SLASH_BLADES=hide MAGIC_CIRCLE=hide +front:120
+parrying_blades SLASH_FX2=hide MAGIC_CIRCLE=hide +front:60
+@ slash book_sword
+ripper_cut SWORD_FX1=hide MAGIC_CIRCLE=hide +run@7>:34
+@ sword book_sword
+flying_blade SWORD_FX1=hide MAGIC_CIRCLE=hide +run@16:34 +run@16>*0.5:26
+thousand_swords SWORD_FX1=hide SWORD_FX2=hide MAGIC_CIRCLE=hide +run@18:42 +run@18>*0.5:26
+blade_domain SWORD_FX1=hide SWORD_FX3=hide MAGIC_CIRCLE=hide +run@28:48 +run@28>*0.5:26
+sovereign_blade LIGHT_BLADE=hide MAGIC_CIRCLE=hide +run@20:38 +run@20>*0.5:26
+blade_flurry SWORD_FX1=hide MAGIC_CIRCLE=hide +run@4>:26
+sword_step SWORD_FX1=hide MAGIC_CIRCLE=hide +run@6:28 +run@6>*0.5:26
+crescent_wave SWORD_FX1=hide SWORD_FX3=hide MAGIC_CIRCLE=hide +run@24>:34
+rising_cleave SWORD_FX1=hide MAGIC_CIRCLE=hide +run@4.5>:26
+light_edge LIGHT_BLADE=hide MAGIC_CIRCLE=hide +cast@24>:30
+light_thrust LIGHT_BLADE=hide MAGIC_CIRCLE=hide +cast@9:18 +cast@9>*0.5:20
+blade_ward WEAPON_CONSTRUCTS=hide MAGIC_CIRCLE=hide +zone:200
+sword_storm SWORD_FX2=hide WEAPON_CONSTRUCTS=hide MAGIC_CIRCLE=hide +zone*5:108
+skyfall_blades SWORD_FX3=hide KOTO_SWORDS=hide MAGIC_CIRCLE=hide +zone@24*3:62
+summon_demon_dweller MAGIC_CIRCLE=hide +front:26
+summon_demon_destroyer MAGIC_CIRCLE=hide +front:26
+ultimate_sword WEAPON_CONSTRUCTS=hide KOTO_SWORDS=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-150:226
