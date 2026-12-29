@@ -15,8 +15,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class NewLooks {
     private NewLooks() {}
 
-    /** The new looks that are the standard now: seen in pictures from the real game and said yes to by the owner. The others wait, switched off. */
-    static final java.util.Set<String> ON = java.util.Set.of("ice");
+    /** Built, but not the standard yet: spells that are hard to see, no pictures from the real game so far, or the owner's word is still open (time). Every other new look is on (owner, 29 December). */
+    static final java.util.Set<String> WAIT = java.util.Set.of("time", "body", "curse_warding", "soul_corpse", "switching", "permeation", "kotodama", "creation", "ice_wedge",
+            "fire", "crystal", "corundum", "bronze", "copy", "mineral", "demon_beast");
 
     public static final ModConfigSpec SPEC;
     private static final Map<String, ModConfigSpec.BooleanValue> ARTS = new LinkedHashMap<>();
@@ -25,7 +26,7 @@ public final class NewLooks {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("newLooks");
-        for (String art : SpellArts.arts()) ARTS.put(art, b.comment("The spells of this magic in their new look (" + art + "). Off = the look they had before. Damage, cost and range are the same. Takes effect with the next spell, no restart.").define(art, ON.contains(art)));
+        for (String art : SpellArts.arts()) ARTS.put(art, b.comment("The spells of this magic in their new look (" + art + "). Off = the look they had before. Damage, cost and range are the same. Takes effect with the next spell, no restart.").define(art, !WAIT.contains(art)));
         FORMS = b.comment("Yuno's five spirit forms (Zephyr, Boreas, Euros, Notos, Saint) as green armour of wind with crowns and wings, on everybody near you and on your own arms. Off = the older cloth coat. Looks only; the weapons are the same either way.").define("yuno_forms", true);
         SCREEN = b.comment("The screen darkens a little (at most a quarter, less than half a second) and shakes when a spell in its new look strikes near you. Off = the screen stays still.").define("screenEffects", true);
         COLOURS = b.comment("The world turns to two colours for about a second and back when a great cut in its new look lands near you (at most once in 3 seconds). Off = it keeps its colours. The game's own \"Hide Lightning Flashes\" turns it off too.").define("colourSwitch", true);
@@ -34,7 +35,7 @@ public final class NewLooks {
     }
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/new-looks-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/new-looks-2-client.toml");      // 2: the first file keeps "false" for the looks that are on now
         com.newuniverse.nusmp.vfx.client.flow.SealCracks.init(modBus);
         modBus.addListener((ModConfigEvent.Loading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
         modBus.addListener((ModConfigEvent.Reloading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });

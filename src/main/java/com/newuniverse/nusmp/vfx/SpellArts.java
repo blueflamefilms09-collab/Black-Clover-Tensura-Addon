@@ -25,7 +25,7 @@ import java.util.function.BooleanSupplier;
  * {@code ~b}: sent by the page's own code for every body it names ({@link VfxSpawn#body}), round the middle of that body; the part {@code mark} = cracks of light on the body itself. {@code :/n}: a cast that flies
  * n blocks a tick, so it lasts as long as its way.
  * A page written {@code page/character} is the look only that character's grimoire gives it ({@link #of(String, String, String, float)}).
- * An effect that is not named keeps its look. Each client picks the look for each art ({@link #show}, new-looks-client.toml); not picked, or {@code visual.flowingMagic} off = the old look, nothing hidden and nothing added.
+ * An effect that is not named keeps its look. Each client picks the look for each art ({@link #show}, new-looks-2-client.toml); not picked, or {@code visual.flowingMagic} off = the old look, nothing hidden and nothing added.
  * Looks only: damage and timing stay.
  */
 public final class SpellArts {

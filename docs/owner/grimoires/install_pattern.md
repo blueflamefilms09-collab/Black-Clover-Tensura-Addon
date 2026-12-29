@@ -2,7 +2,7 @@
 
 Ice was the first, Wind the second. Both are built in and **switched off**: every player still sees the old look. The next magics (Light, Luck's lightning, Sea Dragon's Nest, Sealing) take the same road: a class, a picture and lines in a table. No other code.
 
-## The switches (each player's own, `config/anime_multiverse/new-looks-client.toml`)
+## The switches (each player's own, `config/anime_multiverse/new-looks-2-client.toml`)
 | Setting | Now | What it does |
 |---|---|---|
 | `newLooks.ice` | false | Ice in its new look. Works with the next spell, no restart. Every art in the table gets its own line by itself |

@@ -1438,3 +1438,11 @@ Every magic has its switch in `anime_multiverse/magic-functions-server.toml`, al
 - NEW, switched off: 92 redrawn magics in `spell_arts.txt`, one switch each in `new-looks-client.toml`; only Ice is on.
 - After it, on this branch only until its own checks are green: Gel, Mud, Curse Warding, Spike, Ice Wedge (the last two first drafts), new looks for Body, Creation, Kotodama (words stay English, owner), Permeation, Switching, and the fixes for the caster's own eyes. All 1,450 pages are inside the drawing budget (2,300 faces; 1,925 at half detail).
 - Seen in pictures of the real game (361 spells of 23 magics). Being fixed: skull heads in Choking Fumes, an old star circle in Venom Rain, old gold bells beside Scale, about nine spells whose caster sees next to nothing.
+
+### Stopping point (29 December, evening; the owner goes on with it on Sunday 3 January)
+- NEW, switched ON: 79 redrawn magics (one switch each in `new-looks-2-client.toml`; false = the old look). REPLACED: their old looks as the default. The file has a new name because the first one (`new-looks-client.toml`, only in 7.92.0) keeps "false" for them; delete the old file if you like.
+- FIXED since 4b463576a: skull faces (Smoke, Key, Game, Fungus), the old star circle on 16 pages, old gold bells beside Scale, the four-pointed sparkles of Wing, Dice and Briar, about 40 spells that were too small, hidden or in the way for their caster (`InView`, `OwnEye`), Snow Drift, Scale Slide, Corundum Rush and Echo Step stood in the ground.
+- Cost as before: at most 2,300 faces a page, 9,992 of 10,000 for five at once. Nothing on the server.
+- STILL TO FIX, switched off (old look): Body, Curse Warding, Soul Corpse, Switching, Permeation, Creation (Ultimate all white for a moment), Ice Wedge (roof crosses), Kotodama (its words were never seen cast). Never photographed: Fire, Crystal, Corundum, Bronze, Copy, Mineral, Demon Beast. Waits for the owner: Time.
+- STILL TO FIX, on: a few single pages are weak for their caster (Barrier Step, Barrier Lattice, Spike Vault, Feather Mantle, Gel Skin, Mud Slide, Rail Dash, Blossom Spring); sparkles at the draw of Demon Destroyer and Demon Dweller and in Thread Reinforcement; Ash Barricade is a real wall before the eyes.
+- NOT REDRAWN: Mucus, Black Oil, Demon Light, Nail. Untouched on purpose: Vortex, Earth.
