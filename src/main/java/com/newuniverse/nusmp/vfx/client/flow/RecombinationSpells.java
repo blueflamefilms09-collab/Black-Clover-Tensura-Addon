@@ -8,7 +8,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /** Recombination Magic (Henry Legolant): the Black Bulls' house taken apart and put together again. Blocky pieces of it, the orange light that joins them, dust. */
 final class RecombinationSpells extends MagicArt {
     private static final String[] PAGES = {"mana_corkscrew", "bulwark", "room_swap", "raging_black_bull", "house_armour", "room_rebuild", "ultra_giant_bull", "plank_snare", "mana_rocket_punch", "mini_bull",
-            "house_door_slam", "house_plank_volley", "house_stair_leap", "house_chimney_cannon", "house_trapdoor", "house_scaffold_span", "house_roof_slam", "house_hallway_maze", "house_collapse"};
+            "house_door_slam", "house_plank_volley", "house_stair_leap", "house_chimney_cannon", "house_trapdoor", "house_scaffold_span", "house_roof_slam", "house_hallway_maze", "house_collapse", "ultimate_recombination"};
     private static final int KIT = picture("magic_kit_recombination");
     private static PaintFigure fig(String n) { return new PaintFigure("recombination_" + n, KIT); }
     private static final PaintFigure PLANKS = fig("planks"), COBBLE = fig("cobble"), BRICKS = fig("brickblock"), SHINGLE = fig("shingle"), LOG = fig("log"), PANE = fig("pane"), BOARD = fig("board"),
@@ -192,6 +192,7 @@ final class RecombinationSpells extends MagicArt {
             case 16 -> roof(m, t, dur, r, fade);
             case 17 -> maze(m, t, dur, r, fade);
             case 18 -> collapse(m, t, dur, r);
+            case 19 -> { return anime.zone(m, spell, t, dur, r); }
             default -> { return false; }
         }
         return true;

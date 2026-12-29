@@ -553,6 +553,7 @@ house_scaffold_span RECOMBINATION_FX2=zone*2.5
 house_roof_slam RECOMBINATION_FX3=zone*3
 house_hallway_maze RECOMBINATION_FX2=zone*3:84!
 house_collapse RECOMBINATION_FX2=zone*1.5:36 RECOMBINATION_FX1=hide RECOMBINATION_FX3=burst
+ultimate_recombination RECOMBINATION_FX2=hide RECOMBINATION_FX3=hide RECOMBINE_CONSTRUCT=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:262
 @ plant book_plant
 mimosa_flower_princess_utopia PLANT_FX2=zone PLANT_FX3=hide TREE_FX2=hide LIGHT_FLARE=hide
 mimosa_magic_flower_cannon PLANT_FX1=cast:40 PLANT_FX3=burst:34 PLANT_FX2=hide LIGHT_FLARE=hide

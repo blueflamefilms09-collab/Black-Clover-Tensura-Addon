@@ -11,9 +11,11 @@ final class RecombinationAnime extends MagicArt {
     static final float TAU = 6.2832f, PI = 3.1416f, HALF = 1.5708f;
     static final int KIT = picture("magic_kit_recombination_anime");
     static float G = -1.5f;
-    private static final HouseFigure FIST = new HouseFigure("recomb_fist", KIT), DRILL = new HouseFigure("recomb_drill", KIT), SMALL = new HouseFigure("recomb_mini", KIT), BITS = new HouseFigure("recomb_bits", KIT);
+    private static final HouseFigure GIANT = new HouseFigure("recomb_bull", KIT), FIST = new HouseFigure("recomb_fist", KIT), DRILL = new HouseFigure("recomb_drill", KIT), SMALL = new HouseFigure("recomb_mini", KIT), BITS = new HouseFigure("recomb_bits", KIT);
     @Override String[] pages() { return new String[0]; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { G = spell == MINI ? -0.6f : -1.5f; switch (spell) { case SCREW -> screw(m, t, dur, len); case ROCKET -> rocket(m, t, dur, len); case MINI -> mini(m, t < 9 ? 2 * t : t + 9, dur + 9, len); default -> { return false; } } return true; }
+
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { G = 0.03f; giant(m, t, dur, r); return true; }
 
     // ------------------------------------------------------------------ dust, earth, warm light
     private static final float[] SEE = new float[10], P = new float[3];
@@ -44,6 +46,40 @@ final class RecombinationAnime extends MagicArt {
     }
 
     // ------------------------------------------------------------------ The Raging Black Bull
+    private static final int PEL = 0, BEL = 1, CHE = 2, HEAD = 3, AR = 4, FR = 5, HR = 6, AL = 7, FL = 8, HL = 9, TR = 10, SR = 11, TL = 12, SL = 13, OR = 14, OL = 15;
+    /** When each room comes, and from which side. */
+    private static final float[] FROM = {4, 6, 8.5f, 17, 11, 13, 15, 12, 14, 16, 2, 0, 3, 1, 19, 20}, OUTX = {0, 0, 0, 0, 26, 30, 30, -26, -30, -30, 14, 16, -14, -16, 16, -16}, HIGH = {27, 31, 43, 65, 57, 43, 30, 57, 43, 30, 26, 13, 26, 13, 72, 72}, SIDE = {0, 0, 0, 0, 23, 23, 23, -23, -23, -23, 9, 9, -9, -9, 12, -12};
+    private static final float BLOW = 170, END = 214, SLOW = 3.2f;
+    /** The Ultimate: the ground round the caster splits into rooms, they turn by quarter turns, slide together and lock into the giant before them; it stamps, roars, and strikes three times: once with the fist, twice with all its barrels. Then it goes back into the ground. */
+    private static void giant(MagicMesh m, float t, float dur, float r) {
+        float k = r / 14, size = 0.140f * k, X = 4.4f * k, gone = smooth((t - END) / 14), roar = pulse(t, 96, 6, 12), breath = 0.02f * sin(t * 0.13f), s1 = pulse(t, 114, 6, 6), s2 = pulse(t, 128, 6, 6), e = t - BLOW, wind = smooth((t - 140) / 16) * (1 - smooth((t - 165.5f) / 4)), hit = smooth((t - 166) / 4) * (1 - smooth((t - 173.5f) / 6)), fire = smooth((t - 172) / 6) * (1 - smooth((t - 203) / 8)), kick = Math.max(pulse(t, BLOW + 10, 0.5f, 6), pulse(t, BLOW + 20, 0.5f, 6)), jolt = Math.max(pulse(t, BLOW, 0.5f, 9), kick);
+        // the plan of the rooms, seams of warm light in the ground: they open for the house and shine again with every blow
+        float plan = span(t, 2, 16, 84, 104) + 0.9f * jolt * (1 - gone), run = r * ease((t - 2) / 40); if (plan > 0.02f) for (int i = -2; i <= 2; i++) for (int q = 0; q < 2; q++) { float o = i * r * 0.36f, h = (float) Math.sqrt(Math.max(0, r * r - o * o)); h = Math.min(h, run); if (Math.abs(o) > run || h < 0.5f) continue; if (q == 0) seam(m, -h, G + 0.05f, o, h, G + 0.05f, o, 0.05f * k, Math.min(1, plan)); else seam(m, o, G + 0.05f, -h, o, G + 0.05f, h, 0.05f * k, Math.min(1, plan)); }
+        // pieces of the house come up all over the field, turn a quarter and slide to where it grows
+        for (int i = 0; i < 16; i++) { float at = 6 + 4.2f * i, q = (t - at) / 26; if (q <= 0 || q >= 1) continue; float a = i * 2.39996f, D = r * (0.45f + 0.5f * rnd(i, 90)), up = ease(q * 4), slide = smooth((q - 0.45f) / 0.55f); BITS.piece(m, (i * 5) % 8, mix(cos(a) * D, X, slide), G + (0.3f + 1.3f * rnd(i, 91) + 2.6f * slide) * k * up, mix(sin(a) * D, 0, slide), 0.10f * k * up * (1 - 0.6f * slide * slide), HALF * smooth((q - 0.14f) / 0.12f) * (i % 2), HALF * smooth((q - 0.30f) / 0.12f) * (1 + i % 2), 0, G); if (q < 0.4f) puff(m, cos(a) * D, G + 0.3f, sin(a) * D, (0.5f + 1.4f * q) * k, i, 0.8f * (1 - q / 0.4f)); }
+        // the giant itself
+        HouseFigure.rest(); for (int j = 0; j < 16; j++) {
+            float u = t / SLOW - 2 - FROM[j], c = clamp(u / 4.5f), off = 1 - ease((u - 6.5f) / 2.5f), back = smooth((t - END - 0.6f * (15 - 0.7f * FROM[j])) / 12), q = HALF * (1 - smooth((u - 4.5f) / 1.6f)); HouseFigure.OX[j] = OUTX[j] * off; HouseFigure.OY[j] = -95 * (1 - ease(c)) + 5 * off * c - 105 * back * back; HouseFigure.OZ[j] = off * (j % 2 == 0 ? 10 : -10); HouseFigure.K[j] = u < 0 || back >= 1 ? 0 : 1;
+            if (u < 6.5f) { if (j % 3 == 1) HouseFigure.SZ[j] = q; else HouseFigure.SY[j] = j % 3 == 0 ? q : -q; } if (back > 0) HouseFigure.SZ[j] = 0.5f * back * (j % 2 == 0 ? 1 : -1); }
+        HouseFigure.bend(TR, -0.55f * s1 + 0.12f * hit, 0, 0); HouseFigure.bend(SR, 0.55f * s1, 0, 0); HouseFigure.bend(TL, -0.55f * s2 - 0.30f * hit, 0, 0); HouseFigure.bend(SL, 0.55f * s2 + 0.30f * hit, 0, 0);
+        HouseFigure.bend(BEL, breath - 0.10f * roar - 0.10f * wind + 0.42f * hit - 0.05f * kick, -0.25f * wind + 0.25f * hit, 0); HouseFigure.bend(CHE, breath - 0.16f * roar - 0.14f * wind + 0.62f * hit, -0.35f * wind + 0.38f * hit, 0); HouseFigure.bend(HEAD, -0.20f * roar + 0.12f * fire - 0.30f * hit + 0.05f * sin(t * 0.09f), 0.10f * sin(t * 0.06f) * (1 - hit), 0);
+        HouseFigure.bend(AR, 0.25f * roar + 1.0f * wind - 0.95f * hit - 0.20f, 0, 0.10f + 0.35f * roar + 0.2f * wind); HouseFigure.bend(FR, -0.35f - 0.9f * wind + 0.25f * hit, 0, 0); HouseFigure.bend(AL, 0.25f * roar - 0.30f * wind + 0.5f * hit - 0.20f - 0.15f * s1, 0, -0.10f - 0.35f * roar); HouseFigure.bend(FL, -0.4f - 0.3f * wind, 0, 0);
+        float y = G - 0.45f * k * hit; GIANT.draw(m, X, y, 0, size, HALF, 0, 0, G - 0.03f, WHITE); HouseFigure.spot(GIANT, HEAD, 0, 72, 10, SEE); float gx = X + SEE[2] * size, gy = y + SEE[1] * size, gz = -SEE[0] * size; HouseFigure.spot(GIANT, HR, 24, 16, 10, P); float hx = X + P[2] * size, hy = y + P[1] * size, hz = -P[0] * size;
+        // every room locks with a flash along its seams
+        for (int j = 0; j < 16; j++) { float u = t / SLOW - 2 - FROM[j]; if (u < 8.2f || u > 12) continue; float b = 1 - (u - 8.2f) / 3.8f, Y = G + size * HIGH[j], Z = -SIDE[j] * size, w = (j < 4 ? 2.2f : 1.05f) * k; for (int q = -1; q <= 1; q += 2) seam(m, X + w * 0.62f * q, Y, Z - w, X + w * 0.62f * q, Y, Z + w, 0.08f * k, b); for (int i = 0; i < 2; i++) puff(m, X + (rnd(i, j) - 0.9f) * k, Y + 0.2f, Z + (rnd(i, j + 40) - 0.5f) * 2.6f * w, (0.5f + 0.6f * (1 - b)) * k, i + j, 0.6f * b); }
+        crater(m, X, 0, 4.2f * k, smooth((t - 4) / 12) * (1 - smooth((t - 84) / 14)) + smooth((t - END) / 6) * (1 - smooth((t - dur + 8) / 8)), 5); roll(m, X, 0, 7 * k, t - 6, 34, 20, 1.6f * k, 20); roll(m, X, 0, 8 * k, t - END - 2, 26, 22, 1.8f * k, 90); roll(m, X + k, -1.3f * k, 3 * k, t - 120, 13, 12, k, 50); roll(m, X + k, 1.3f * k, 3 * k, t - 134, 13, 12, k, 60);
+        float eyes = smooth((t - 84) / 5) * (1 - gone); for (int q = -1; q <= 1; q += 2) m.sprite(SOFT, true, gx + 0.16f, gy, gz + q * 0.56f * k, (0.7f + 0.7f * roar) * k * eyes, 0, alpha(0xFFE8FF3A, 0.8f * eyes));
+        if (t > 80 && t < END) for (int i = 0; i < 6; i++) { float q = frac(t / 26 + i / 6f); puff2(m, X - (1.0f + 2.0f * q) * k, G + size * 78 + 3.4f * q * k - 0.9f * hit, (-1.3f + 0.4f * sin(i + q * 4)) * k, (0.35f + 0.75f * q) * k, i, 0.7f * (1 - q) * smooth((t - 80) / 8)); }
+        // the first blow: the fist with the sun behind it
+        float fx = X + 8.6f * k, fz = -0.8f * k; if (t > 140 && e < 5) sun(m, hx, Math.max(G + 0.6f, hy), hz, (1.2f + 1.3f * smooth(e + 1)) * k, t, smooth((t - 150) / 10) * (1 - smooth(e / 5)));
+        if (e > 0) { float lie = 1 - smooth((t - END - 6) / 14); crater(m, fx, fz, 3.0f * k, ease(e / 3) * lie, 9); roll(m, fx, fz, 7 * k, e, 22, 20, 1.6f * k, 70); bits(m, fx, G + 0.2f, fz, 0.2f, 0, e, 60, 7, 5 * k, 3.4f * k, 0.06f * k, 5); }
+        for (int v = 0; v < 3; v++) { float w = e - 10 * v; if (w > 0 && w < 8) m.wave(0, G + 0.2f, 0, 0, 1, 0, r * (0.25f + 0.8f * ease(w / 8)), w / 8, alpha(HOT, 1 - w / 8)); }
+        // the other two: the walls open, four barrels each time, all round the field
+        if (fire > 0.02f) for (int i = 0; i < 4; i++) { float side = (i % 2 == 0 ? -1 : 1) * 1.35f * k, up = G + size * (i < 2 ? 59 : 47), bx = X + size * 9 + (0.7f * fire - 0.45f * kick) * k; BITS.piece(m, 8, bx, up, side, 0.155f * k * smooth(fire * 2), 0, HALF, 0, G);
+            for (int v = 0; v < 2; v++) { float sh = e - 10 - 10 * v, a = (i % 2 == 0 ? -1 : 1) * (v == 0 ? (i < 2 ? 0.45f : 1.15f) : i < 2 ? 0.85f : 1.6f), D = r * (i < 2 ? 0.9f : 0.72f), tx = Math.max(cos(a) * D, 1), tz = sin(a) * D; if (sh > -4 && sh < 0) m.sprite(SOFT, true, bx + 0.9f * k, up, side, 0.9f * k * (1 + sh / 4), 0, GOLD); if (sh < 0) continue;
+                if (sh < 9) { float b = 1 - smooth((sh - 3) / 6), q = clamp(sh / 1.4f), x1 = mix(bx, tx, q), y1 = mix(up, G + 0.5f, q), z1 = mix(side, tz, q); for (int p = 0; p < 2; p++) { int c = alpha(p == 0 ? FIRE : HOT, b); float w = (p == 0 ? 0.65f : 0.26f) * b * k; m.point(bx + 0.7f * k, up, side, w * 0.7f, c); m.point(mix(bx, x1, .5f), mix(up, y1, .5f), mix(side, z1, .5f), w, c); m.point(x1, y1, z1, w * 1.2f, c); m.ribbon(SOFT, true, 0, 0.5f); } if (sh > 1.2f) m.sprite(SOFT, true, tx, G + 0.8f, tz, 2.4f * k * ease((sh - 1.2f) / 4), 0, alpha(FIRE, b)); }
+                crater(m, tx, tz, 1.1f * k, ease((sh - 1.2f) / 2) * (1 - smooth((t - END - 4) / 12)), 11 + i); roll(m, tx, tz, 3 * k, sh - 1.2f, 14, 7, k, 80 + i * 7 + v); } }
+    }
     private static float pulse(float t, float at, float up, float down) { float e = t - at; return e < -up || e > down ? 0 : e < 0 ? smooth(1 + e / up) : 1 - smooth(e / down); }
     private static void puff2(MagicMesh m, float x, float y, float z, float half, int i, float left) { m.sprite(SMOKE, false, x, y, z, half, i * 1.7f, alpha(blend(0xFF6E6A68, 0xFFB8B2AC, rnd(i, 9)), left)); }
 
