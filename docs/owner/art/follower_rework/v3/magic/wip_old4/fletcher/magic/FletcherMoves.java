@@ -390,30 +390,36 @@ for (int s = 0; s < 2; s++) { back(); if (s == 1) { sx = -sx; sy = -sy; sz = -sz
         }
         m.hold(-1);
     }
-    /** How the lip on each side of the trench is cut: outward, up, and which height of the liquid's cell; from the inner foot over the crest to the hanging tip, then back under it to the outer foot. */
-    private static final float[] LIP = {0, 0, 0.97f,  0.10f, 0.55f, 0.66f,  0.30f, 0.94f, 0.40f,  0.66f, 1.10f, 0.24f,  1.12f, 0.98f, 0.17f,  1.40f, 0.62f, 0.02f,  0.92f, 0.70f, 0.42f,  0.62f, 0, 0.99f};
-    /** The lip hangs down in claws of different length. */
-    private static float tooth(int i) { return i % 2 == 0 ? 0 : 0.20f + 0.16f * rnd(i, 61); }
-    /** The arrow cuts a trench into the ground: dark liquid stands up along both edges in one straight curling lip, stays half a second, sinks, and the trench closes to a glowing seam. */
+    /** The swell on each side of the trench, a wave that breaks outward: outward, up, and which height of the liquid's cell; inner foot, back, crest, hanging lip, the hollow under it, outer foot. */
+    private static final float[] LIP = {0, 0, 0.96f,  0.06f, 0.48f, 0.72f,  0.20f, 0.82f, 0.46f,  0.46f, 1.00f, 0.27f,  0.80f, 0.95f, 0.13f,  1.05f, 0.72f, 0.04f,  1.06f, 0.52f, 0.07f,  0.84f, 0.50f, 0.36f,  0.68f, 0.26f, 0.62f,  0.98f, 0, 0.96f};
+    /** The trench at a place on the lane: where its middle runs, half its width, how high the wave stands (a block at the most) and how much of it is there. Both ends are round, the height comes and goes in long waves. */
+    private static float mid, half, crest, there;
+    private static void lane(float t, float z, float far, int s) {
+        float age = t - 12 - 2 * (z - 1.5f) / 20, up = ease(age / 2.2f), low = smooth((age - 8) / 4), shut = smooth((age - 13) / 6), end = smooth((age - 16) / 6), a = 1 - clamp((z - 1.5f) / 3.2f), b = 1 - clamp((far - z) / 3.2f), round = (float) Math.sqrt(Math.max(0, (1 - a * a) * (1 - b * b)));
+        mid = 0.24f * sin(z * 0.42f + 0.6f); half = (0.12f + 0.90f * up) * (1 - shut) * round; crest = (0.72f + 0.20f * sin(z * 0.62f + s * 1.1f - t * 0.10f) + 0.08f * sin(z * 1.25f + s + t * 0.13f)) * up * (1 - 0.55f * low) * (1 - end) * round; there = clamp(age * 3) * (1 - smooth((age - 19) / 4));
+    }
+    /** The arrow parts the ground like water: dark liquid rolls up along both sides in one long low wave with a bright lip, stays half a second, sinks, and the trench closes to a glowing seam. */
     private static void wake(MagicMesh m, float t, float head) {
-        int rows = m.some(19, 11); float far = Math.min(21.4f, head - 1.2f); if (far < 2.2f) return;
-        for (int s = -1; s <= 1; s++) {
-            int k = s == 0 ? 2 : LIP.length / 3;
+        int rows = m.some(18, 11), k = LIP.length / 3; float far = Math.min(21.8f, head - 0.6f); if (far < 2.6f) return;
+        for (int i = 0; i < rows; i++) { float z = mix(1.5f, far, i / (rows - 1f)), u = (z * 5 - t * 2.4f) / 256f; lane(t, z, far, 0); m.node(mid - half - 0.05f, 0.05f, z, u, 24 / 256f, alpha(WHITE, there)); m.node(mid + half + 0.05f, 0.05f, z, u, 46 / 256f, alpha(WHITE, there)); }
+        m.net(KIT, false, 2);
+        for (int s = -1; s < 2; s += 2) {
             for (int i = 0; i < rows; i++) {
-                float z = mix(1.5f, far, i / (rows - 1f)), age = t - 12 - 2 * (z - 1.5f) / 20, up = ease(age / 2.2f), low = smooth((age - 8) / 4), shut = smooth((age - 13) / 6), end = smooth((age - 16) / 6), taper = smooth((z - 1.5f) / 2.2f) * smooth((21.9f - z) / 2.5f + (t < 14.5f ? 0 : 0.35f)), h = 2.05f * up * (1 - 0.62f * low) * (1 - end) * taper, o = (0.15f + 0.95f * up) * (1 - shut) * (0.15f + 0.85f * taper), a = clamp(age * 3) * (1 - smooth((age - 19) / 4)), u = (z * 6 - t * 2.4f) / 256f;
-                for (int j = 0; j < k; j++) {
-                    if (s == 0) { m.node(j == 0 ? -o - 0.05f : o + 0.05f, 0.05f, z, u, (22 + 24 * j) / 256f, alpha(WHITE, a * (1 - shut))); continue; }
-                    float q = LIP[j * 3] + (j == 5 ? tooth(i) * 0.5f : 0), y = LIP[j * 3 + 1] - (j == 5 ? tooth(i) : 0), v = LIP[j * 3 + 2]; m.node(s * (o + q * (0.35f + 0.65f * up) * (1 - 0.5f * end)), 0.04f + y * h, z, u + 0.02f * y, (0.4f + v * 47.2f) / 256f, alpha(WHITE, a));
-                }
+                float z = mix(1.5f, far, i / (rows - 1f)), u = (z * 5 - t * 2.4f) / 256f; lane(t, z, far, s); float w = 0.10f + 0.95f * crest;
+                for (int j = 0; j < k; j++) m.node(mid + s * (half + LIP[j * 3] * w), 0.04f + LIP[j * 3 + 1] * crest, z, u, (0.4f + LIP[j * 3 + 2] * 47.2f) / 256f, alpha(WHITE, there));
             }
             m.net(KIT, false, k);
-            if (s != 0) for (int c = 0; c < 2; c++) {                         // the cutting edge of the lip, bright, one clean line
-                for (int i = 0; i < rows; i++) { float z = mix(1.5f, far, i / (rows - 1f)), age = t - 12 - 2 * (z - 1.5f) / 20, up = ease(age / 2.2f), low = smooth((age - 8) / 4), shut = smooth((age - 13) / 6), end = smooth((age - 16) / 6), taper = smooth((z - 1.5f) / 2.2f) * smooth((21.9f - z) / 2.5f + (t < 14.5f ? 0 : 0.35f)), h = 2.05f * up * (1 - 0.62f * low) * (1 - end) * taper, o = (0.15f + 0.95f * up) * (1 - shut) * (0.15f + 0.85f * taper);
-                    m.point(s * (o + (c == 0 ? 1.40f + 0.5f * tooth(i) : 0.66f) * (0.35f + 0.65f * up) * (1 - 0.5f * end)), 0.06f + (c == 0 ? 0.62f - tooth(i) : 1.10f) * h, z, c == 0 ? 0.10f : 0.07f, alpha(c == 0 ? LILAC : VIOLET, clamp(age * 3) * (1 - end))); }
+            // the lip, bright from end to end, and two long threads of current that wander over the back and through the hollow
+            for (int c = 0; c < 3; c++) {
+                for (int i = 0; i < rows; i++) {
+                    float z = mix(1.5f, far, i / (rows - 1f)); lane(t, z, far, s); float w = 0.10f + 0.95f * crest, run = 0.5f + 0.5f * sin(z * 0.75f - t * 0.35f + c * 2 + s), x = c == 0 ? 1.08f : c == 1 ? 0.30f + 0.30f * run : 0.72f + 0.10f * run, y = c == 0 ? 0.63f : c == 1 ? 0.93f + 0.08f * run : 0.24f + 0.20f * run;
+                    m.point(mid + s * (half + x * w), 0.06f + y * crest, z, (c == 0 ? 0.13f : 0.05f + 0.03f * run) * Math.min(1, crest * 3), alpha(c == 0 ? 0xFFA765FF : LILAC, there * (c == 0 ? 1 : 0.25f + 0.65f * run)));
+                }
                 m.ribbon(SOFT, false, 0, 0.5f);
             }
+            for (int i = 0; i < 6; i++) { float z = 3 + 3.1f * i + (s > 0 ? 1.4f : 0) + 0.12f * t; if (z > far - 0.8f) continue; lane(t, z, far, s); float q = 0.17f * (0.7f + 0.3f * sin(t * 0.8f + i * 2)) * there * Math.min(1, crest * 2.5f); m.sprite(SPARK, false, mid + s * (half + 0.60f * (0.10f + 0.95f * crest)), 0.10f + 1.02f * crest, z, q * 1.4f, 0, i % 3 == 0 ? GOLD : PALE); }
         }
-        float seam = smooth((t - 27) / 4) * (1 - smooth((t - 34) / 8)); if (seam > 0.02f) { for (int c = 0; c < 2; c++) { for (int i = 0; i < 8; i++) { float f = i / 7f; m.point(0.10f * sin(f * 20), 0.09f, mix(1.5f, far, f), (c == 0 ? 0.26f : 0.10f) * sin(PI * mix(0.06f, 0.94f, f)), alpha(c == 0 ? VIOLET : PALE, seam)); } m.ribbon(SOFT, false, 0, 0.5f); } }
+        float seam = smooth((t - 27) / 4) * (1 - smooth((t - 34) / 8)); if (seam > 0.02f) { for (int c = 0; c < 2; c++) { for (int i = 0; i < 12; i++) { float f = i / 11f, z = mix(1.5f, far, f); m.point(0.24f * sin(z * 0.42f + 0.6f), 0.09f, z, (c == 0 ? 0.26f : 0.10f) * sin(PI * mix(0.04f, 0.96f, f)), alpha(c == 0 ? VIOLET : PALE, seam)); } m.ribbon(SOFT, false, 0, 0.5f); } }
     }
 
     // ================================================================== Star Shot: a star of her cloak, laid on the string, draws itself long; a quick flight with a comb of light behind it; at the end it opens as a flower of thick rays
