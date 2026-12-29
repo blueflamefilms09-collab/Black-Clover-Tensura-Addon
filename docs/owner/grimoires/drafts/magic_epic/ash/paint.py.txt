@@ -30,8 +30,12 @@ lum = np.ones((W, W)); al = np.zeros((W, W)); px, py = np.meshgrid(np.arange(W),
 for cx, cy, r in ((70, 66, 40), (178, 52, 24), (128, 138, 30), (208, 132, 32), (52, 176, 26), (150, 210, 36), (222, 214, 16)):
     dx, dy = px - cx, py - cy; an = np.arctan2(dy, dx); ph = rng.random(4) * 6.28; k = 4 + int(rng.random() * 3); va = np.sort((np.arange(k) + .8 * rng.random(k)) / k * 6.283 - 3.1416); vr = r * (.42 + .66 * rng.random(k)); e = np.interp(an, np.r_[va[-1] - 6.283, va, va[0] + 6.283], np.r_[vr[-1], vr, vr[0]]) + .05 * r * np.sin(9 * an + ph[1]); d = np.hypot(dx, dy); q = d < e; al[q] = 1; lum[q] = (.72 + .35 * np.sin((dx * np.cos(ph[3]) + dy * np.sin(ph[3])) / r * 1.6) * .8 - .35 * (d > e - 3.5) + .14 * (grain(W, W) - .5))[q]
 lay(3 * W, W, np.clip(lum, .1, 1), al)
-# tooth: a splinter of caked ash, point up, broken edge
-v = np.linspace(1, 0, W)[:, None]; x = np.linspace(-1, 1, W)[None, :]; half = .80 * (1 - v) ** .72 * (1 + .0 * v); jag = .10 * (noise(W, W, 22, 2) - .5) * 2 + .05 * (noise(W, W, 60, 2) - .5); lean = .10 * np.sin(v * 5); d = half + jag * (1 - v) - np.abs(x - lean); a = (d > 0) * 1.; lum = .66 + .30 * (fbm(W, W, 8, 4) - .5) * 2 - .34 * (d < .09) + .22 * np.clip(-(x - lean), -1, 1) - .5 * sm(.84, .95, ridge(W, W, 6, 4, 3)) + .12 * (grain(W, W) - .5); lay(3 * W, 2 * W, np.clip(lum, .1, 1), a)
+# bank: a torn piece of an ash cloud, wider than high, light from above, its ash running out below
+y, x = np.mgrid[0:1:W * 1j, -1:1:W * 1j]; H = np.zeros((W, W)); r2 = np.random.default_rng(12)
+for cx, cy, r in ((-.52, .46, .30), (-.20, .32, .36), (.16, .36, .40), (.50, .44, .30), (0, .52, .42), (-.70, .56, .18), (.72, .56, .16), (.30, .20, .20)): H = np.maximum(H, np.sqrt(np.clip(1 - ((x - cx) / r) ** 2 - ((y - cy) * 1.7 / r) ** 2, 0, 1)) * r / .42 + .10 * r2.random())* 1.
+n = fbm(W, W, 5, 5, 6); n2 = fbm(W, W, 14, 14, 4); rg = ridge(W, W, 7, 7, 3); H = (H + .95 * (n - .5) + .45 * (n2 - .5) + .30 * (rg - .6)) * np.clip(2.6 * (1 - np.hypot(x * .98, (y - .47) * 1.75)), 0, 1); run = np.clip((y - .50) / .45, 0, 1); streak = noise(W, W, 3, 40) * .6 + noise(W, W, 5, 70) * .4; veil = np.exp(-(x / .62) ** 4) * (y > .5) * np.clip(1.15 - run - .9 * (1 - streak), 0, 1)
+solid = (H + .34 * (grain(W, W) - .5) > .25) * 1. * (1 - sm(.62, .80, y)); a = np.maximum(solid, .85 * sm(.05, .45, veil)) * sm(1, .90, np.abs(x)) * sm(0, .05, y)
+hs = np.asarray(Image.fromarray((np.clip(H, 0, 1.6) * 150).astype('uint8')).filter(ImageFilter.GaussianBlur(5)), float) / 150; gy, gx = np.gradient(hs); lum = .62 + 7 * gy + 3 * gx + .50 * (n2 - .5) - .45 * sm(.62, .95, 1 - rg) + .22 * (grain(W, W) - .5) - .40 * np.clip(y - .40, 0, 1); lay(3 * W, 2 * W, np.clip(lum, .34, 1), a)
 # grains: a thrown handful
 al = np.zeros((W, W))
 for _ in range(260):

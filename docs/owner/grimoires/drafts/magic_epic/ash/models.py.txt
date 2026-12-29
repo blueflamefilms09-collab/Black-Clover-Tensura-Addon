@@ -5,9 +5,10 @@ L.K = 3                                  # finer pixels: ash is powder
 R['caked'] = ramp('5E5A56 76726D 8B8782 9D9994 ADA9A4 BCB9B4 CAC7C3')      # burnt to powder: soft greys close to each other
 R['fang'] = ramp('B0A89C D2CBBF E6E1D7 F3F0E8 FBF9F4 FFFFFF')              # teeth: the palest there is
 R['gum'] = ramp('120D0C 1E1614 2C211E 3C2F2A'); R['glow'] = ramp('1C0A07 3A1009 701C08 C84410 FF9438')
+R['husk'] = ramp('6B655F 827C75 98928B ADA7A0 C0BAB3 D0CBC4'); R['char'] = ramp('171413 241F1D 332D2A 443D39 57504A')
 _paint = L.paint; HOLE = (255, 0, 255)
 def ashen(f, light):
-    if f['mat'] not in ('caked', 'fang', 'gum', 'glow'): return _paint(f, light)
+    if f['mat'] not in ('caked', 'fang', 'gum', 'glow', 'husk', 'char'): return _paint(f, light)
     h, w = light.shape; g = seed('ash', f['id']); y, x = np.mgrid[0:h, 0:w].astype(float); up = h - 1 - y
     def soft(k, g=g): a = g.random((int(h / k) + 3, int(w / k) + 3)); i, j = (y / k).astype(int), (x / k).astype(int); p, q = y / k - i, x / k - j; return (a[i, j] * (1 - p) + a[i + 1, j] * p) * (1 - q) + (a[i, j + 1] * (1 - p) + a[i + 1, j + 1] * p) * q
     ramp = R[f['mat']]; m = f['mat']
@@ -15,6 +16,12 @@ def ashen(f, light):
         k = .30 + .34 * soft(9) + .12 * soft(3) + .10 * g.random((h, w)) + (light - .55) * .95; out = ramp[(np.clip(k, 0, .999) * len(ramp)).astype(int)].copy()
         r = np.abs(soft(12) + .22 * (soft(2.6) - .5) - .5); crack = (r < .013) & (soft(9) > .36); out[(r < .05) & ~crack & (light > .3)] *= .90; out[crack] = (92, 85, 80); hot = crack & (soft(13) > .56); out[hot] = R['glow'][3 + (g.random() > .6)]
         rim = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, up)); out[(rim < 1 + 2.2 * soft(4)) & (soft(3) > .60)] = HOLE      # the edges have crumbled off
+        return out
+    if m in ('husk', 'char'):                # burnt out: a shell with holes, their rims charred and here and there still alight; ash has settled on what looks up
+        k = .32 + .34 * soft(8) + .10 * soft(3) + .10 * g.random((h, w)) + (light - .55) * .8; out = ramp[(np.clip(k, 0, .999) * len(ramp)).astype(int)].copy()
+        if m == 'char': lie = soft(7) * .8 + .2 * soft(2.5) < (1.1 if f['side'] == 'top' else .85 - y / max(4, .42 * h)); out[lie] = R['caked'][(np.clip(k + .12, 0, .999) * 7).astype(int)][lie]
+        a = soft(11) * .86 + .14 * soft(3); inner = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, up)) > 1; big = min(h, w) > 9; out[(a > .63) & inner & big] = R['char'][0]; hot = (a > .665) & inner & big; out[hot] = R['glow'][3]; out[hot & (soft(3) > .5)] = R['glow'][4]; out[(a > .69) & inner & big] = HOLE
+        rim = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, up)); out[(rim < 1 + 2.4 * soft(5)) & (soft(5) > .72)] = HOLE
         return out
     if m == 'fang': k = .62 + .20 * (soft(5) - .5) + .10 * (g.random((h, w)) - .5) + (light - .62) * .6 - .30 * (np.abs(soft(8) - .5) < .02) - .12 * ((x < 1) | (x >= w - 1))
     elif m == 'gum': k = .35 + .5 * (soft(4) - .5) + (light - .5) * .8 + .1 * g.random((h, w))
@@ -47,6 +54,10 @@ for i in range(6): b = math.radians(24 + 26.4 * i); X, Z, turn = bow(b, 10.5); b
 for i in range(8): b = math.radians(-6 - 168 * (i + .5) / 8); X, Z, turn = bow(b, 14.6 + 1.6 * g.random()); high = 11 + 6 * g.random(); box(hi, X, -8, Z, 5 + 1.5 * g.random(), high, 7 + 1.6 * g.random(), 'caked', rot=(0, turn, 0))
 for x, z, y, w, h_, d in ((9.0, -6, 10.4, 9, 4.6, 12), (9.4, 6.5, 11.2, 8.4, 4.4, 11), (1.5, -9, 9.4, 10, 5.4, 12), (2, 1, 13.4, 11, 4.6, 12), (2, 11, 9.8, 9, 5, 9), (-7.5, -5, 8.6, 9, 5, 12), (-7, 6.5, 9.4, 9.6, 4.6, 11.4), (9, 0, 14.6, 8, 3.4, 13), (3, -3, 17.4, 7, 2.6, 8)): box(hi, x, y, z, w, h_, d, 'caked', rot=(6 * (g.random() - .5), 24 * (g.random() - .5), 10 * (g.random() - .5)))
 
+for i in range(6): b = math.radians(-24 - 26.4 * i); X, Z, turn = bow(b, 17.8); box(r, X, -4.6, Z, 2.6, 5.4, 7.6, 'gum', rot=(0, turn, 0)); X, Z, turn = bow(b, 18.6); i % 5 and box(r, X, -3.2, Z, 1.8, 2.4, 6, 'glow', rot=(0, turn, 0))      # from behind too: a crack with fire in it
+for i in range(7):                        # and teeth across it
+    b = math.radians(-30 - 20 * i); X, Z, turn = bow(b, 19.8); up_ = i % 2 == 0; l = 5 + 3 * g.random(); box(hi if up_ else lo, X, (2.2 - l) if up_ else -6.6, Z, 2.2, l, 2.8, 'fang', rot=(14 * (g.random() - .5), turn, 0))
+
 # ---------------- ash caked round a body of 8 x 32 x 4 pixels, in three storeys that arrive one after another
 model('ash_crust')
 for n, y0, bs in (('low', 0, ((-3.4, 0, 1.6, 7, 9, 7), (3.8, 0, -1.4, 7, 7.4, 7.4), (0, 0, 4, 6, 5, 5), (.6, 0, -4.4, 7, 5.6, 4.6))), ('mid', 8, ((3.2, 7, 2.2, 6, 8.4, 5.6), (-3.8, 6, -1.8, 6, 9.4, 6), (.4, 8, -3.6, 5.6, 6, 3.4))), ('high', 15, ((-4.4, 14, 1.6, 5.4, 6.4, 6), (4.8, 14.4, -.6, 4.6, 7.6, 5.6), (1.4, 13, 3.2, 5.6, 5, 2.6)))):
@@ -58,9 +69,25 @@ model('ash_clod')
 for n, bs in (('a', ((0, 0, 0, 6, 4, 5), (1.8, 1.4, .8, 3.4, 3, 3.6))), ('b', ((0, 0, 0, 3.4, 6, 4),)), ('c', ((0, 0, 0, 5, 1.8, 4.4),)), ('d', ((0, -1.6, 0, 3, 3.4, 2.6), (.2, 1.4, 0, 1.8, 3, 1.6)))):
     k = bone(n, -1, 0, 0, 0)
     for x, y, z, w, q, d in bs: box(k, x, y - q / 2, z, w, q, d, 'fang' if n == 'd' else 'caked')
+k = bone('coal', -1, 0, 0, 0); box(k, 0, -2, 0, 5.4, 4, 4.6, 'char', rot=(0, 0, 8)); box(k, 1.2, -1.4, .6, 3.6, 3.8, 5, 'char', rot=(12, 20, 0)); box(k, .2, -.9, 0, 6, 1.1, 4.2, 'glow', rot=(0, 10, -14))
 
-finish(sys.argv[1], 'magic_kit_draft', 512)
+# ---------------- burnt-out bodies, 32 pixels high like a player, front +z. 0 root, 1 right leg, 2 left leg, 3 body, 4 head, 5 right arm, 6 left arm
+def body(name, mat, kind):
+    model(name); r = bone('root', -1, 0, 0, 0); lr = bone('leg_r', r, -2, 12, 0); ll = bone('leg_l', r, 2, 12, 0); b = bone('body', r, 0, 12, 0); h = bone('head', b, 0, 24, 0); ar = bone('arm_r', b, -6, 22, 0); al = bone('arm_l', b, 6, 22, 0)
+    box(lr, -2, 0, 0, 4, 12, 4, mat); box(ll, 2, 0, 0, 4, 12, 4, mat); box(b, 0, 12, 0, 8, 12, 4, mat); box(b, 0, 12.8, 0, 6.6, 10.4, 2.6, 'glow'); box(ar, -6, 12, 0, 4, 12, 4, mat)
+    if kind != 'b': box(al, 6, 12, 0, 4, 12, 4, mat); box(h, 0, 24, 0, 8, 8, 8, mat); box(h, 0, 24.7, 0, 6.6, 6.6, 6.6, 'glow')
+    if kind == 'a':                       # the one with the sword: a closed helmet with one slit, a crest worn down, heaps on the shoulders
+        box(h, 0, 29.4, 0, 9.4, 3.4, 9.4, mat); box(h, 0, 23.6, .6, 9.2, 3.2, 8.8, mat); box(h, 0, 27.3, 4.1, 6.4, 1.4, .8, 'glow'); box(h, 0, 32.4, -1, 1.8, 2.6, 8, 'caked', rot=(8, 0, 0)); box(ar, -6.4, 21, 0, 6, 4, 6, 'caked', rot=(0, 0, 8)); box(al, 6.4, 20.6, .4, 5.6, 4.4, 5.6, 'caked', rot=(6, 0, -10)); box(b, 0, 10.4, 0, 9, 3.4, 5, 'caked')
+        box(ar, -6, 11.4, 4.0, 1.8, 6.6, 1.6, 'caked'); box(ar, -6, 12.4, 11.5, 1.6, 4.4, 14, 'caked'); box(ar, -6, 13.2, 20.6, 1.4, 3, 6, 'caked', rot=(-8, 0, 0)); box(ar, -6, 11.9, 11, 1.0, .9, 13, 'glow')
+    if kind == 'b':                       # the one with the pike: half the skull burnt away, one arm gone, rags on its back
+        box(h, 0, 24, 0, 8, 4.2, 8, mat); box(h, 0, 24.8, 0, 6.6, 4.6, 6.6, 'glow'); box(h, -2.6, 28, -.4, 2.8, 3.8, 7, mat); box(h, .4, 28, -3.2, 3.6, 2.2, 1.6, mat); box(h, 3, 28, 1.4, 1.6, 1.4, 3, mat); [box(h, x, 26, 4.05, 1.7, 1.5, .5, 'glow') for x in (-2, 2)]
+        box(al, 5.6, 18.4, 0, 3.6, 4.6, 3.8, mat, rot=(0, 0, 10)); box(al, 5.8, 17.6, 0, 2.2, 1.6, 2.2, 'glow'); box(ar, -6.2, 21.6, 0, 5.4, 3, 5.4, 'caked', rot=(4, 0, 12))
+        for x, l, q in ((-2.6, 13, 6), (.4, 17, 10), (3, 10, 4)): box(b, x, 23 - l, -2.8, 2.7, l, .8, 'char', rot=(q, 0, 0), at=(x, 23, -2.8))
+        box(ar, -6, 12.4, -1, 1.9, 1.9, 36, 'caked'); box(ar, -6, 11.2, 17, 2.4, 4.4, 2.2, 'glow'); box(ar, -6, 11.0, 20, 1.6, 4.8, 5, 'fang'); box(ar, -6, 12.2, 24, 1.4, 2.4, 5, 'fang')
+body('ash_soldier_a', 'char', 'a'); body('ash_soldier_b', 'char', 'b'); body('ash_husk', 'husk', 'h')
+
+finish(sys.argv[1], 'magic_kit_draft', 1024)
 # it falls apart in patches, not all at once: the alpha says which pixels go first
 from PIL import Image
-p = sys.argv[1] + '/magic_kit_draft.png'; im = np.array(Image.open(p)); g = np.random.default_rng(5); n = sum(np.kron(g.random((512 // k, 512 // k)), np.ones((k, k))) * w for k, w in ((8, .45), (4, .35), (2, .2)))
+p = sys.argv[1] + '/magic_kit_draft.png'; im = np.array(Image.open(p)); g = np.random.default_rng(5); n = sum(np.kron(g.random((1024 // k, 1024 // k)), np.ones((k, k))) * w for k, w in ((8, .45), (4, .35), (2, .2)))
 im[..., 3] = np.where(im[..., 3] > 0, 150 + 105 * np.clip((n - .2) / .6, 0, 1), 0); im[(im[..., 0] == 255) & (im[..., 1] == 0) & (im[..., 2] == 255)] = 0; Image.fromarray(im).save(p)

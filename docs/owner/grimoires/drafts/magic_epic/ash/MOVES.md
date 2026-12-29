@@ -13,3 +13,10 @@
 | mine_trap | flick | 0-2.5 the hand goes back low; 4.5 a pinch of ash is flicked underhand; 14 down |
 | mine_sprung | end of flick | the body turns away and leans back, left arm before the face; held 13 ticks, down over 8 |
 | ash_absorbing_formation | draw | 0-3 crouch, both hands on the ground; 11 up, both arms held out low; every 20 ticks both hands pull in to the hips for 3 ticks, with the bite; down in the last 10 |
+| ash_bullets | fling6 | 0-1 right arm from low behind across the body forward, body turns 70 degrees after it, small step; 1-7 follows through, left arm thrown back; 14 rest |
+| ash_cloud | smash | 0-1.4 both arms from overhead down to the ground, on one knee; 5 still down, then nobody is to be seen; 12 stands |
+| ash_shroud | mantle | 0-3 bends, both hands low outside; 9 pulls them wide and up; 13 wraps right over left before the chest; 17 holds; 24 arms down |
+| ash_soldiers | muster | 0-2 both palms down to the ground; 10 lifts them slowly, leaning back, as if pulling somebody up; 20 holds; 26 points at the foe; 34 holds; 44 rest |
+| cursed_ash | wring | 0-1.5 right hand open towards the foe; 5-9 closes and pulls down to the hip, body turns away; 15 holds; 21 rest |
+| ash_lash | whipcrack | 0 arm straight up; 0.7 half way; 1.4 straight ahead, big step, body turned through; 8 sinks; 16 rest |
+| ash_step | stride | run-up only in the film; 2 long stride, leaning far forward; 3 gone; 3.5 lands on the other foot; 6 leans back and brakes; 13 rest |

@@ -36,3 +36,6 @@ Six pages of Zora's, fourteen basic ones.
 ## Zora's other three pages
 - pitfall_trap: the pit is confirmed for Zora (traps laid the night before); the mouth in the ground is our own picture. mine_trap: no source for a mine by name, drawn as one more of Zora's laid traps, original. ash_absorbing_formation: unconfirmed, drawn after the mod's own text (drinks mana, catches shots), original.
 - The grin on all six pages is our own sign, after the teeth of Zora's black mask.
+
+## Basic pages, first seven
+ash_bullets: the name is known from the mobile game only, picture original. ash_cloud, ash_shroud, ash_soldiers, cursed_ash, ash_lash, ash_step: no source, all original. Common picture: what a fire leaves. Cinders, banks of ash, burnt-out shells that keep their shape for a moment and fall in.
