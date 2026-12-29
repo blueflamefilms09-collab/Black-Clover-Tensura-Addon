@@ -13,3 +13,4 @@ vanish_from_sight PERMEATION_FX3=hide +zone*1:40
 unseen_creation PERMEATION_FX1=cast:16 WIKI_MAGIC_BURST=burst*3.5
 seepage_trap PERMEATION_FX2=cast
 permeation_hollow_beam PERMEATION_FX1=cast:26
+ultimate_permeation SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
