@@ -1549,3 +1549,5 @@ butoh_echo_step BUTOH_AFTERIMAGE=zone*2 BUTOH_DANCE_RIPPLE=hide MAGIC_CIRCLE=hid
 butoh_crescendo BUTOH_FX2=hide MAGIC_CIRCLE=hide +zone*5:80
 @ air_ultimate book_air
 ultimate_air AIR_FX2=hide AIR_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s:220
+@ barrier_ultimate book_barrier
+ultimate_barrier BARRIER_FX2=hide BARRIER_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s:280
