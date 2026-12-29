@@ -137,7 +137,7 @@ public final class MasteryPages {
             com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "page.unlocked", page.id());
             p.sendSystemMessage(Component.literal("Your mastery opens a new page: ").withStyle(ChatFormatting.GOLD)
                     .append(Component.literal(page.name()).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)));
-            p.sendSystemMessage(Component.translatable("anime_multiverse.page." + book.getRegistryName().getPath() + "." + page.id()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            p.sendSystemMessage(Component.empty().append(com.newuniverse.nusmp.book.guard.AutoGuards.describe(p, "anime_multiverse.page." + book.getRegistryName().getPath() + "." + page.id())).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 0.8f);
             com.newuniverse.nusmp.book.GrimoireSummon.onSpellSwitch(p, GrimoirePages.magicOf(inst), page.id(), false);      // 5.89.0: a floating grimoire turns its pages to the new page (the same flip as a spell switch, once per unlock, bounded by its 2-tick guard)
             MultiverseSync.markDirty(p);

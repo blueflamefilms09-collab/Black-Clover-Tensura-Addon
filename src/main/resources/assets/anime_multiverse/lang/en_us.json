@@ -25422,5 +25422,7 @@
   "message.anime_multiverse.canon_lock.taken_only": "%s's grimoire already has a master: %s. There is only one in this world, and %s has no basic version.",
   "message.anime_multiverse.canon_lock.room": "Make room in your inventory first: this grimoire needs a free place.",
   "advancement.anime_multiverse.grimoire.rouge_chosen.title": "Red Thread of Fate",
-  "advancement.anime_multiverse.grimoire.rouge_chosen.desc": "\"I looked for a way out all my life. It was tied to my finger the whole time.\""
+  "advancement.anime_multiverse.grimoire.rouge_chosen.desc": "\"I looked for a way out all my life. It was tied to my finger the whole time.\"",
+  "anime_multiverse.autoguard.line": "Your mastery: %3$s%%. From %1$s%% on this guard has a %2$s%% chance to go up by itself when a blow or a hostile spell is about to land on you, even out of your slot, for its normal mana and recharge. Below that it works only when you cast it.",
+  "message.anime_multiverse.autoguard.up": "%s goes up by itself!"
 }

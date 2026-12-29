@@ -1,0 +1,318 @@
+{
+  "about": "The guard pages that may go up by themselves once their grimoire is mastered (book.guard.AutoGuards). shots = the shot that wakes it is stopped as well, blows = the page's own protection meets the blow. left_out is the sorted rest, for the record.",
+  "guards": {
+    "book_barrier": {
+      "deflecting_pane": "shots"
+    },
+    "book_beast": {
+      "rhinoceros_armor": "blows"
+    },
+    "book_body": {
+      "hardened_frame": "blows"
+    },
+    "book_briar": {
+      "thorn_reflect": "blows"
+    },
+    "book_bubble": {
+      "bubble_barrier": "shots"
+    },
+    "book_butoh": {
+      "butoh_tidal_veil": "shots"
+    },
+    "book_chain": {
+      "chain_aegis": "blows"
+    },
+    "book_cherry_blossom": {
+      "petal_veil": "shots"
+    },
+    "book_compass": {
+      "willful_compass": "shots"
+    },
+    "book_copper": {
+      "copper_plating": "blows"
+    },
+    "book_corundum": {
+      "gem_armour": "blows"
+    },
+    "book_creation": {
+      "created_crystal_armor": "blows",
+      "created_shield": "blows"
+    },
+    "book_crystal": {
+      "crystal_armor": "blows"
+    },
+    "book_curse": {
+      "hex_aegis": "blows"
+    },
+    "book_dark": {
+      "dark_cloak": "blows",
+      "black_cocoon": "blows"
+    },
+    "book_demon_beast": {
+      "underworld_hide": "blows"
+    },
+    "book_demon_fire": {
+      "black_flame_veil": "shots"
+    },
+    "book_demon_ice": {
+      "demon_ice_body": "blows"
+    },
+    "book_demon_light": {
+      "veil_of_black_light": "shots"
+    },
+    "book_demon_water": {
+      "abyssal_ward": "blows"
+    },
+    "book_dream": {
+      "dreamcatcher_ward": "blows"
+    },
+    "book_earth": {
+      "ground_wall": "blows"
+    },
+    "book_explosion": {
+      "blast_ward": "blows"
+    },
+    "book_eye": {
+      "iris_ward": "shots"
+    },
+    "book_eyeball": {
+      "guardian_eyes": "shots"
+    },
+    "book_food": {
+      "silver_platter": "shots"
+    },
+    "book_fungus": {
+      "spore_armor": "blows"
+    },
+    "book_gel": {
+      "absorbing_gel": "shots"
+    },
+    "book_glass": {
+      "prism_barrier": "shots"
+    },
+    "book_ice": {
+      "crystal_ice_shield": "blows"
+    },
+    "book_ice_wedge": {
+      "wedge_aegis": "shots"
+    },
+    "book_iron": {
+      "immovable_guardian_deity": "shots",
+      "iron_curtain": "blows"
+    },
+    "book_key": {
+      "bolted_door": "shots"
+    },
+    "book_light": {
+      "karna_full_moon_shell": "shots",
+      "radiant_ward": "blows"
+    },
+    "book_lightning": {
+      "static_aegis": "blows"
+    },
+    "book_magma": {
+      "obsidian_crust": "blows"
+    },
+    "book_mercury": {
+      "silver_dome": "blows"
+    },
+    "book_mineral": {
+      "heavy_armored_titan": "blows"
+    },
+    "book_mirror": {
+      "reflect_refrain": "shots",
+      "full_reflection": "shots",
+      "mirror_array": "shots"
+    },
+    "book_modification": {
+      "spell_rewrite": "shots"
+    },
+    "book_mucus": {
+      "mucus_cocoon": "blows"
+    },
+    "book_mud": {
+      "mud_armor": "blows"
+    },
+    "book_painting": {
+      "canvas_screen": "blows"
+    },
+    "book_permeation": {
+      "magic_slip": "shots"
+    },
+    "book_plant": {
+      "wisteria_ward": "blows"
+    },
+    "book_poison": {
+      "miasma_mantle": "blows"
+    },
+    "book_rock": {
+      "rock_hide": "blows"
+    },
+    "book_sandstone": {
+      "sandstone_shell": "blows"
+    },
+    "book_scale": {
+      "scale_shield": "shots"
+    },
+    "book_sealing": {
+      "seal_barrier": "shots",
+      "seal_ward_mark": "blows",
+      "protective_seal": "blows"
+    },
+    "book_slash": {
+      "parrying_blades": "shots",
+      "edge_guard": "blows"
+    },
+    "book_soul": {
+      "soul_ward": "blows"
+    },
+    "book_sound": {
+      "sound_barrier": "shots"
+    },
+    "book_spatial": {
+      "langris_spatial_auto_guard": "shots"
+    },
+    "book_star": {
+      "star_shield": "blows"
+    },
+    "book_steel": {
+      "klaus_castle_wall": "shots",
+      "steel_plating": "blows"
+    },
+    "book_stone": {
+      "stone_skin": "blows"
+    },
+    "book_storm": {
+      "vortex_shield": "shots",
+      "rain_curtain": "blows"
+    },
+    "book_sword": {
+      "blade_ward": "blows"
+    },
+    "book_thread": {
+      "thread_cocoon": "blows"
+    },
+    "book_transmutation": {
+      "magic_convert": "shots"
+    },
+    "book_tree": {
+      "rooted_stance": "blows"
+    },
+    "book_water": {
+      "aqua_curtain": "shots"
+    },
+    "book_wing": {
+      "feather_mantle": "blows"
+    },
+    "book_world_tree": {
+      "william_magic_warding_ash": "shots",
+      "canopy_shelter": "blows"
+    }
+  },
+  "left_out": {
+    "placed walls and zones (they stay where they were put)": [
+      "book_time.pendulum_ward",
+      "book_earth.wall",
+      "book_earth.mud_wall_cliff",
+      "book_creation.created_wall",
+      "book_stone.stone_wall",
+      "book_mud.mud_wall",
+      "book_tree.timber_wall",
+      "book_vine.vine_wall",
+      "book_plant.ivy_barrier",
+      "book_mucus.absorption_wall",
+      "book_corundum.gem_wall",
+      "book_demon_ice.demon_ice_wall",
+      "book_ice_wedge.wedge_wall",
+      "book_briar.bleeding_thorn_wall",
+      "book_copper.copper_bulwark",
+      "book_fungus.mushroom_wall",
+      "book_iron.iron_wall",
+      "book_bronze.bronze_bulwark",
+      "book_shakudo.shakudo_bulwark",
+      "book_spike.spike_wall",
+      "book_sand.sand_wall",
+      "book_red_ochre.ochre_wall",
+      "book_glass.glass_wall",
+      "book_bone.bone_wall",
+      "book_world_tree.living_root_wall",
+      "book_cotton.wool_wall",
+      "book_air.air_pressure_wall",
+      "book_legion.rook_barricade",
+      "book_recombination.bulwark",
+      "book_barrier.hexagon_wall",
+      "book_crystal.prism_dome",
+      "book_curse_warding.ward_circle",
+      "book_water.sea_dragons_nest",
+      "book_snow.snow_barrier",
+      "book_smoke.billowing_wall",
+      "book_barrier.voodoo_shangrila",
+      "book_barrier.voodoo_kingdom",
+      "book_glass.le_chateau_de_verre",
+      "book_dark.black_moon",
+      "book_wind.liable_tempest",
+      "book_mucus.mucus_construct"
+    ],
+    "armour pages (their own rule)": [
+      "*.attribute_guard",
+      "book_mercury.mercury_shield",
+      "book_bone.bone_armor",
+      "book_nail.nail_mail",
+      "book_scale.scale_mail",
+      "book_spike.spike_armor",
+      "book_shakudo.shakudo_plate_armor",
+      "book_spatial.dimensional_armour",
+      "book_transmutation.alchemist_armour",
+      "book_recombination.house_armour",
+      "book_modification.dissector_frame",
+      "book_fire.flame_armour",
+      "book_earth.earth_armor",
+      "book_water.scale_mail",
+      "book_water.valkyrie_dress",
+      "book_corundum.gem_plate_armour",
+      "book_ash.ash_shroud",
+      "book_barrier.barrier_armour",
+      "book_bronze.bronze_armour"
+    ],
+    "spirit forms (need the spirit)": [
+      "book_wind.spirit_of_zephyr",
+      "book_wind.saint_spirit_of_zephyr",
+      "book_wind.spirit_of_notos"
+    ],
+    "traps (their own rule)": [
+      "book_ash.counter_trap_magic"
+    ],
+    "Anti-Magic (left alone)": [
+      "book_anti_magic.black_guard",
+      "book_anti_magic.magic_negating_barrier"
+    ],
+    "once a day (never spent by itself)": [
+      "book_bubble.rainbow_cocoon",
+      "book_gel.jelly_cocoon",
+      "book_glass.crystal_carapace",
+      "book_curse_warding.undying_curse"
+    ],
+    "not a guard of the caster against a hit (attack, movement, hiding, mending, or against effects)": [
+      "book_key.key_guard",
+      "book_eye.reflect_iris",
+      "book_mirror.double_reflect_refrain",
+      "book_mirror.reflect_ray",
+      "book_butoh.butoh_dash_deflect",
+      "book_bubble.bubble_skin",
+      "book_gel.gel_skin",
+      "book_demon_beast.demon_beast_mantle",
+      "book_dark.gloom_cloak",
+      "book_mist.mist_cloak",
+      "book_mist.mist_veil",
+      "book_crystal.refraction_veil",
+      "book_wind.wind_veil",
+      "book_fire.smoulder_veil",
+      "book_curse_warding.mirror_ward",
+      "book_painting.counter_palette",
+      "book_plant.mimosa_princess_healing_robe",
+      "book_food.full_stomach",
+      "book_body.titan_form",
+      "book_kotodama.reverse"
+    ]
+  }
+}

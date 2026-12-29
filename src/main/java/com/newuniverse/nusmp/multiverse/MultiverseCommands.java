@@ -93,6 +93,7 @@ public final class MultiverseCommands {
         root.then(com.newuniverse.nusmp.guide.GuideBook.node());                                                            // 7.9.0: /multiverse guidebook give|reset (admin)
         root.then(com.newuniverse.nusmp.hall.HallServer.admin());                                                            // 7.52.0: /multiverse hall_grimoires
         root.then(com.newuniverse.nusmp.realm.RealmCommand.node());                                                          // 5.33.0: /multiverse realm status|enter|home|tear|boss
+        root.then(com.newuniverse.nusmp.book.guard.AutoGuards.node());   // /multiverse autoguard force|test <player> (admin)
         root.then(com.newuniverse.nusmp.thread.RougeCommand.node());   // /multiverse rouge open|close|roll <player> (admin)
         root.then(com.newuniverse.nusmp.elf.ElfCommand.node());   // 5.47.0: /multiverse elves status|join|decline|bond|release|start|stop
         d.register(com.newuniverse.nusmp.relics.RelicCommands.unattuneNode("unattune"));                                   // 5.32.0: /unattune [all|powers] for every player

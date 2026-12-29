@@ -1067,3 +1067,11 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - CHARACTER GRIMOIRES ARE ONE OF ONE for every magic: once a player has one, nobody else can get it; the basic version stays open to all. Anti-Magic has no basic version (Asta only). Today only boss drops (Charter) and Zagred's book are locked per world; other character grimoires come only from the creative tab and admin commands.
 - ARMOUR QUALITY: Nacht's forms, all Spirit Dives and every spell armour reach the quality of the newer armours (Djinn, outfits).
 - ALL MAGICS: "triple A Souls like quality".
+
+## Mastered guards go up by themselves (`book/guard/`)
+- **NEW:** at 75% mastery of the grimoire (the mod's threshold, `masteryFrac >= 0.75`) a guard page has a 50% chance to be cast by itself when a blow or shot of a foe is about to land, also out of the slot. Normal mana, cooldown and mastery points. The grimoire must be summoned, as for any cast.
+- One roll per attack, then 3 seconds without a roll (won or lost), so many small hits are one roll. A shot that wakes a shot-stopping guard is stopped as well; a blow meets the guard's own protection. With two ready guards the one made for that attack goes first.
+- **The list and everything sorted out of it:** `data/anime_multiverse/auto_guards.json` (77 guards; walls and zones, armour pages, spirit forms, traps, Anti-Magic, once-a-day pages and non-guards are named under `left_out`).
+- **Text:** the Codex, the Four Kingdoms menu and the "new page" message add one line with the rule and the player's own mastery.
+- **Settings** (`autoguard-server.toml`): `enabled` (false = the old way), `chance`, `masteryNeeded`. **Admin:** `/multiverse autoguard force|test <player>`. Self-test `autoguard.list`.
+- **Cost:** nothing per tick. At most one look through one book's pages every 3 seconds per player who is being hit (a player whose guards are all recharging is looked at once per hit). No new packets.
