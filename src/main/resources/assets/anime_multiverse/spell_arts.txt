@@ -1277,7 +1277,7 @@ attribute_bolt !prop EARTHFAM_CAST=hide EARTHFAM_BURST=burst +cast@24:17
 attribute_cut EARTHFAM_BURST=front!*17:36
 attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
 attribute_domain EARTHFAM_ZONE=zone*1.25:34 EARTHFAM_BURST=hide
-attribute_guard EARTHFAM_BURST=hide +zone*2:180
+attribute_guard EARTHFAM_BURST=hide +zone~b
 boulder_titan EARTHFAM_BURST=burst EARTHFAM_ZONE=zone +front@2*4:40
 boulder_barrage !prop EARTHFAM_CAST=hide EARTHFAM_BURST=burst +cast@24:18
 gravel_spray EARTHFAM_BURST=cast:18
