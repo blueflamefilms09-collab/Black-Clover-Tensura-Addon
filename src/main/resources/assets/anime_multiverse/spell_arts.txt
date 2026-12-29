@@ -248,3 +248,22 @@ bramble_cage BLOOM_CAGE=zone +run@16:40
 briar_whirl BLOOM_WHIRL=burst
 healing_rose BLOOM_HEAL=zone
 wild_rose_thicket BLOOM_THICKET=zone +run@24:40
+@ plant book_plant
+mimosa_flower_princess_utopia PLANT_FX2=zone PLANT_FX3=hide TREE_FX2=hide LIGHT_FLARE=hide
+mimosa_magic_flower_cannon PLANT_FX1=cast:40 PLANT_FX3=burst:34 PLANT_FX2=hide LIGHT_FLARE=hide
+mimosa_dream_healing_cradle PLANT_FX1=cast PLANT_FX3=frontburst PLANT_FX2=hide
+guidepost PLANT_FX1=cast:46 PLANT_FX3=burst:54 PLANT_FX2=hide
+princess_healing_flower_garden PLANT_FX2=zone
+hundred_flowers PLANT_FX2=zone
+seed_bloom PLANT_FX1=hide PLANT_FX3=burst:30 PLANT_FX2=hide +cast@40>*0.9:28
+healing_bloom !prop PLANT_FX1=cast:22 PLANT_FX2=zone
+flower_sprite !prop PLANT_FX3=burst PLANT_FX2=hide +zone:600
+ivy_barrier PLANT_FX2=front:240
+petal_storm PLANT_FX2=zone
+magic_flower_bullet PLANT_FX1=hide PLANT_FX3=burst:32 PLANT_FX2=hide +cast@38>*0.9:28
+pollen_puff PLANT_FX3=cast:44 PLANT_FX2=hide
+bloom_leap PLANT_FX3=burst:+14 PLANT_FX2=hide +run@5:26
+sunflower_beam PLANT_FX1=cast:46 PLANT_FX2=hide
+wisteria_ward PLANT_FX3=hide PLANT_FX2=hide +zone@0.1*5:110
+lullaby_blossom PLANT_FX2=zone +cast@16>:40
+ultimate_plant PLANT_FX2=hide PLANT_FX3=hide +front~s:282

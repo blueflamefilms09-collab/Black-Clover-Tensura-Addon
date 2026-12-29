@@ -28,7 +28,8 @@ final class MagicArts {
         Map.entry("yami", YamiSpells::new),
         Map.entry("ash", AshSpells::new),
         Map.entry("cherry_blossom", CherryBlossomSpells::new),
-        Map.entry("briar", BriarSpells::new));
+        Map.entry("briar", BriarSpells::new),
+        Map.entry("plant", PlantSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];
