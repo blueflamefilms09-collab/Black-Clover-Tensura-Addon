@@ -33,10 +33,14 @@ final class HqMercury extends MagicArt {
             case 10 -> whip(m, t, dur, len);
             case 11 -> { G = -0.97f; skate(m, t, dur, len); }
             case 13 -> { G = -1.0f; shackles(m, t, dur, len); }
+            case 14 -> wave(m, t, dur, len);
+            case 15 -> toxic(m, t, dur, len);
+            case 16 -> tide(m, t, dur, len);
+            case 18 -> { if (p >= 1.5f) wings(m, t); else feather(m, t, dur, len, Math.round(p * 100) % 5); }
             default -> { return false; }
         } return true;
     }
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { G = 0.03f; metal(spell); switch (spell) { case 1 -> guardian(m, t, dur, r); case 2 -> rain(m, t, dur, r); case 7 -> star(m, t, dur, r); case 8 -> puddle(m, t, dur, r); case 12 -> dome(m, t, dur, r); default -> { return false; } } return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { G = 0.03f; metal(spell); switch (spell) { case 1 -> guardian(m, t, dur, r); case 2 -> rain(m, t, dur, r); case 7 -> star(m, t, dur, r); case 8 -> puddle(m, t, dur, r); case 12 -> dome(m, t, dur, r); case 17 -> vortex(m, t, dur, r); case 19 -> rise(m, t, dur, r); default -> { return false; } } return true; }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         G = -0.97f; metal(spell);
         switch (spell) {
@@ -47,6 +51,9 @@ final class HqMercury extends MagicArt {
             case 4 -> dent(m, t, dur);
             case 7 -> { if (p > 1) spread(m, t, dur, p); else splash(m, t, dur, 0.5f, 1); }
             case 9 -> prick(m, t, dur);
+            case 15 -> wound(m, t, dur);
+            case 18 -> prick(m, t, dur);
+            case 19 -> { G = 0.03f; requiem(m, t, dur, p); }
             default -> { return false; }
         } return true;
     }
@@ -357,7 +364,9 @@ final class HqMercury extends MagicArt {
     private static void guardian(MagicMesh m, float t, float dur, float r) {
         float up = coat(t), end = dur - 12, gone = smooth((t - end) / 8), left = 1 - smooth((t - dur + 3) / 3); boolean mine = Math.abs(m.eye(0)) < 0.7f && Math.abs(m.eye(2)) < 0.7f && m.eye(1) > 1 && m.eye(1) < 2.2f;
        
-        pool(m, 0, 0, (1.25f * ease((t + 0.6f) / 3) - 0.65f * smooth((t - 9) / 8)) * left, 0.10f * left, t, 3, 0.7f);
+        pool(m, 0, 0, (1.25f * ease((t + 0.6f) / 3) - 0.65f * smooth((t - 9) / 8) + 0.70f * smooth((t - end - 3) / 5)) * left, 0.10f * left, t, 3, 0.7f);
+        // the coat runs off him again, from the head down, before the spears go
+        float off = (t - end - 1) / 9; if (off > 0 && off < 1 && !mine) for (int i = 0; i < 10; i++) { float a = TAU * i / 10 + rnd(i, 501), q = clamp(off * 1.5f - 0.5f * rnd(i, 502)), w = 0.42f + 0.35f * q; if (q <= 0) continue; for (int k = 0; k <= 4; k++) { float f = k / 4f, y = Math.max(0.03f, (1.75f - 0.9f * rnd(i, 503)) * (1 - q * q) - 0.55f * f); to(cos(a) * w, G + y, sin(a) * w, 0.075f * sin(PI * (0.15f + 0.8f * f)) * (1 - smooth((q - 0.8f) / 0.2f))); } rope(m, 2, t, 0, i); }
         if (up < 1) { float y = G + 1.95f * up, w = y < 0.8f ? 0.30f : y < 1.5f ? 0.40f : 0.36f; if (!mine || y < 1.2f) { for (int i = 0; i <= 14; i++) { float a = TAU * i / 14, k = i % 14; to(cos(a) * w * 0.85f, y + 0.09f * sin(k * 2.4f + t * 0.9f), sin(a) * w * 1.15f, 0.085f + 0.035f * sin(k * 3.1f - t)); } rope(m, 3, t, 0, 3); }
             for (int i = 0; i < 6; i++) { float a = TAU * (i + 0.4f * rnd(i, 300)) / 6, top = Math.min(1.85f, y + 0.25f + 0.35f * rnd(i, 301)); if (mine) top = Math.min(top, 1.1f); for (int k = 0; k <= 6; k++) { float f = k / 6f, R = mix(0.95f, 0.36f, ease(f * 1.6f)); to(cos(a + 0.6f * f) * R * 0.9f, G + (top - G) * f, sin(a + 0.6f * f) * R * 1.1f, (0.13f * (1 - f) + 0.03f) * (1 - up * up) * (k == 6 ? 0.2f : 1)); } rope(m, 3, t, 0, i); } }
         // loose arms of it, slow, round shoulders and hips; they let go beads
@@ -449,4 +458,153 @@ final class HqMercury extends MagicArt {
         if (t > 4.8f) { wedge(m, len, 0.1f, 0, 1.0f, t - 5); scar(m, len, 0, 1.3f, t - 5, left, 385); } if (t > 1 && t < 14) { beadsAt(m, len, t - 1.4f, 386); } if (off > 0) beadsAt(m, len, off, 388);
     }
     private static void beadsAt(MagicMesh m, float x, float e, int salt) { if (e > 0) beads(m, x, 0, 0, e, 11, 12, 1.5f, 0.6f, 0.10f, salt); }
+
+    // ------------------------------------------------------------------ the waves (the plain pages 14 .. 17 and the last one)
+    private static boolean mine(MagicMesh m) { return Math.abs(m.eye(0)) < 0.7f && Math.abs(m.eye(2)) < 0.7f && Math.abs(m.eye(1) - G - 1.5f) < 0.75f; }
+    /** The side of a breaking wave, from its back foot over the crest and the lip into the hollow and to its front foot: along its way, height; and the same wave as a round swell. */
+    private static final float[] BS = {-1.55f, -1.0f, -0.55f, -0.18f, 0.16f, 0.50f, 0.74f, 0.50f, 0.16f, 0.14f, 0.55f}, BY1 = {0, 0.20f, 0.56f, 0.90f, 1.0f, 0.90f, 0.66f, 0.76f, 0.62f, 0.24f, 0}, HS = {-1.4f, -1.05f, -0.72f, -0.40f, -0.12f, 0.14f, 0.40f, 0.62f, 0.84f, 1.08f, 1.3f}, HY1 = {0, 0.16f, 0.46f, 0.80f, 0.98f, 0.98f, 0.84f, 0.62f, 0.36f, 0.13f, 0};
+    /** How far each row of the skin looks up or down beside its slope: the bands of sky and land that lie along a wave. */
+    private static final float[] BN = {0.05f, 0.30f, 0.02f, 0.26f, -0.04f, 0.10f, 0.02f, 0, 0.12f, -0.05f, 0.10f};
+    private static int way; private static float bR, bA, bB, bH, bT, bC; private static int bK; private static float wx, wy, wz, sx, sz;
+    private static float tall(float u) { float a = TAU * u; return bH * (way == 0 ? Math.min(1, 9 * u * (1 - u) + 0.15f) * (0.88f + 0.12f * sin(u * 5 + bK - bT * 0.2f)) : bB - bA < 6.2f ? Math.min(1, 8 * u * (1 - u) + 0.12f) * (0.84f + 0.12f * sin(u * 8 + bK) + 0.06f * sin(u * 17 - bT * 0.3f + bK)) : 0.74f + 0.17f * sin(a * 5 + bK * 2.1f + bT * 0.03f) + 0.13f * sin(a * 8 + bK - bT * 0.05f)); }
+    /** The point u 0..1 along the wave, s before its line, y high. */
+    private static void at(float u, float s, float y) { if (way == 0) { float z = bA + (bB - bA) * u, q = 2 * u - 1; wx = bR - 1.1f * q * q + s; wy = y; wz = z; sx = 1; sz = 0; } else { float a = bA + (bB - bA) * u, r = Math.max(0.15f, bR + way * s); sx = cos(a) * way; sz = sin(a) * way; wx = cos(a) * r; wz = sin(a) * r; wy = y; } wy += G; }
+    /**
+     * One breaking wave as one skin of metal, ink under its lip, its crest torn into claws that let go beads. {@code dir} 1 = a ring that runs outward, -1 = one that runs in, 0 = a straight one that runs along x
+     * (then from and to are its two ends across). {@code curl} 0 a swell .. 1 it breaks.
+     */
+    private static void breaker(MagicMesh m, int dir, float R, float from, float to, int seg, float h, float curl, float t, int claws, int salt) {
+        if (h < 0.06f) return; way = dir; bR = R; bA = from; bB = to; bH = h; bT = t; bC = curl; bK = salt; boolean ring = dir != 0 && to - from > 6.2f; float ink = 0.03f + 0.035f * h;
+        for (int j = 0; j <= 10; j++) { int p = Math.max(0, j - 1), q = Math.min(10, j + 1); float s = mix(HS[j], BS[j], curl), y = mix(HY1[j], BY1[j], curl), ds = mix(HS[q], BS[q], curl) - mix(HS[p], BS[p], curl), dy = mix(HY1[q], BY1[q], curl) - mix(HY1[p], BY1[p], curl), l = 1 / (float) Math.sqrt(ds * ds + dy * dy), ns = -dy * l, ny = ds * l;
+            for (int i = 0; i <= seg; i++) { float u = (ring ? i % seg : i) / (float) seg, k = tall(u); at(u, s * k, y * k + 0.01f); float along = (dir == 0 ? to - from : (to - from) * R) * (ring ? Math.round(R * 1.1f) / (R * 1.1f) : 1), run = BN[j] * (0.95f + 0.22f * sin(u * along * 1.1f + j * 0.7f + salt)) + 0.085f * sin(u * along * 2.3f + y * 4 - t * 0.35f + salt); mirror(m, wx, wy, wz, sx * ns - sz * run * 2, ny, sz * ns + sx * run * 2, run); m.node(wx, wy, wz, U, W, j < 7 || curl < 0.4f ? WHITE : LAKE); } }
+        m.net(KIT, false, seg + 1);
+        for (int o = 0; o < 2; o++) for (int i = 0; i <= seg; i++) { float u = (ring ? i % seg : i) / (float) seg, k = tall(u); at(u, (mix(HS[6], BS[6], curl) + (o == 0 ? 0 : 0.02f)) * k, mix(HY1[6], BY1[6], curl) * k - (o == 0 ? 0 : ink * curl)); m.node(wx + sx * 0.012f, wy, wz + sz * 0.012f, WU, WV, INK); } m.net(KIT, false, seg + 1);
+        if (curl > 0.35f) for (int i = 0; i < claws; i++) { float u = (i + 0.2f + 0.6f * rnd(i, salt)) / claws, k = tall(u), g = (curl - 0.35f) / 0.65f, l = k * (0.22f + 0.24f * rnd(i, salt + 1)) * g, w = k * 0.075f * (0.7f + 0.6f * rnd(i, salt + 2)); if (k < 0.3f) continue;
+            at(u, BS[5] * k, BY1[5] * k); float X = wx, Y = wy, Z = wz; for (int j = 0; j <= 4; j++) { float f = j / 4f; to(X + sx * (l * f * 1.25f), Math.max(G + 0.03f, Y + l * (1.05f * f - 1.85f * f * f)), Z + sz * (l * f * 1.25f), w * (j == 0 ? 1.3f : j == 3 ? 0.75f : j == 4 ? 0.12f : 1)); } rope(m, 2, t, 0.3f, i);
+            float q = frac(t * 0.13f + rnd(i, salt + 3)), d = l * (1.25f + 1.1f * q), y = Y - l * 0.9f - 1.3f * h * q * q; if (y > G) bead(m, X + sx * d, y, Z + sz * d, w * 0.95f * (1 - 0.5f * q) * g); }
+    }
+
+    // ------------------------------------------------------------------ Silver Wave (pewter)
+    /** A sweep of the arm lifts a wave out of the ground before the feet; it runs out over the whole cone, gets higher, breaks at its end and falls to pieces. */
+    private static void wave(MagicMesh m, float t, float dur, float len) {
+        float run = clamp((t + 0.8f) / 5.2f), R = mix(1.3f, len - 0.6f, 1 - (1 - run) * (1 - run) * (1 - run)), fall = smooth((t - 6) / 5), A = 1.06f; boolean mine = mine(m);
+        float h = mix(0.7f, 2.3f, ease(run)) * (1 - fall); if (mine) h = Math.min(h, 0.45f + 0.125f * R); breaker(m, 1, R + 1.0f * fall, -A, A, 20, h, smooth((t - 0.6f) / 3.5f), t, 11, 3);
+        // what it leaves: tongues that hang back to where it came from, and thin
+        for (int i = 0; i < 8; i++) { float a = -A * 0.88f + 1.76f * A * (i + 0.5f * rnd(i, 401)) / 7.5f, back = mix(1.1f, R - 1.2f, smooth((t - 2 - 2 * rnd(i, 402)) / 9)), on = 1 - smooth((t - 12 - 3 * rnd(i, 403)) / 5); if (R - back < 1.0f || on <= 0) continue; for (int k = 0; k <= 5; k++) { float f = k / 5f, d = mix(back, R - 0.8f, f), b = a + 0.10f * sin(f * 5 + i * 2); to(cos(b) * d, G + 0.03f, sin(b) * d, (0.04f + 0.24f * f * (1.35f - f) * 1.4f) * on * (k == 0 || k == 5 ? 0.15f : 1)); } rope(m, 2, t, 0.2f, i); }
+        for (int i = 0, k = m.some(12, 7); i < k; i++) { float a = -A + 2 * A * (i + 0.5f) / k, q = (t - 0.5f - 3 * rnd(i, 404)) / 10, d = mix(1.4f, len, rnd(i, 405)); if (q > 0 && q < 1 && d < R) dust(m, cos(a) * d, G + 0.15f + 0.5f * q, sin(a) * d, 0.30f + 0.5f * q, i, 0.6f * (1 - q)); }
+        if (t > 6) for (int i = 0, k = m.some(26, 14); i < k; i++) { float a = -A + 2 * A * (i + rnd(i, 406)) / k, e = t - 6 - 2 * rnd(i, 407), q = e / (6 + 3 * rnd(i, 408)); if (e < 0) continue; float d = len * 0.95f + 1.9f * rnd(i, 409) * Math.min(1.2f, q), y = q < 1 ? (0.5f + 1.5f * rnd(i, 411)) * (1 - q) + (0.8f + 3.2f * rnd(i, 412)) * q * (1 - q) : 0; bead(m, cos(a) * d, G + 0.07f + y, sin(a) * d, (0.05f + 0.10f * rnd(i, 410)) * (1 - smooth((t - dur + 5) / 4))); }
+    }
+
+    // ------------------------------------------------------------------ Liquid Metal Tide (pewter)
+    /** The bed of the flood: a flat stream with a ragged rim, from x0 to x1. */
+    private static void bed(MagicMesh m, float x0, float x1, float half, float high, float t, int salt) {
+        if (x1 - x0 < 0.4f || high < 0.02f) return; int c = 13;
+        for (int j = 0; j < 8; j++) { float v = j == 0 ? -1.04f : j == 7 ? 1.04f : -1 + 2 * (j - 0.5f) / 6; if (j == 1) v = -1; if (j == 6) v = 1; for (int i = 0; i <= c; i++) { float f = i / (float) c, x = mix(x0, x1, f), w = half * Math.min(1, 0.25f + 4 * f) * (0.88f + 0.10f * sin(x * 1.9f + (v < 0 ? 0 : 2) + salt) + 0.06f * sin(x * 4.1f - t * 0.4f)), up = (j == 0 || j == 7) ? 0 : (1 - 0.55f * v * v), wob = sin(x * 1.5f - t * 0.8f + v), z = v * w, y = G + 0.012f + high * up * (1 + 0.25f * wob);
+            if (j == 0 || j == 7) m.node(x, G + 0.008f, z, WU, WV, INK); else { float gx = -0.45f * cos(x * 1.5f - t * 0.8f + v), gz = v * 0.8f, l = 1 / (float) Math.sqrt(1 + gx * gx + gz * gz); mirror(m, x, y, z, gx * l, l, gz * l, 0.06f * sin(x * 2.6f + v * 3 - t * 0.5f)); m.node(x, y, z, U, W, LAKE); } } }
+        m.net(KIT, false, c + 1);
+    }
+    /** Both palms push: a flood as wide as three men, three breakers one behind the other on one bed; it runs its whole way, throws itself up at the end and drains. */
+    private static void tide(MagicMesh m, float t, float dur, float len) {
+        float run = clamp((t + 0.6f) / 9), R = mix(1.2f, len, run * (1.35f - 0.35f * run)), drain = smooth((t - 10) / 11), fall = smooth((t - 10) / 6), up = ease((t + 0.6f) / 3); boolean mine = mine(m);
+        bed(m, mix(0.7f, len, drain), R, 1.75f, 0.42f * up * (1 - 0.8f * drain), t, 2);
+        for (int k = 0; k < 3; k++) { float x = R - 0.4f - 4.1f * k, h = (2.25f - 0.45f * k) * up * smooth((x - 0.6f) / 2) * (1 - (k == 0 ? fall : smooth((t - 11 + 0.5f * k) / 6))); if (mine) h = Math.min(h, 0.40f + 0.085f * x); breaker(m, 0, x, -1.95f + 0.12f * k, 1.95f - 0.12f * k, 13, h, smooth((t - 1 - k) / 4) * (1 - 0.35f * fall), t, 6 - k, 5 + k); }
+        for (int s = -1; s <= 1; s += 2) for (int i = 0; i < 6; i++) { float x = 1.8f + (len - 2.2f) * (i + 0.6f * rnd(i, 420 + s)) / 6, e = (R - x) / (len / 9f); if (R < x || t > 20) continue; float g = t - 9 * (x / len) * 0.8f, h = 0.75f * sin(PI * clamp(g / 6)), z = s * 1.75f; if (g > 0 && g < 6) { for (int k = 0; k <= 4; k++) { float f = k / 4f; to(x + 0.35f * f, G + h * sin(f * 2.2f), z + s * 0.75f * f * f * (0.4f + h), 0.17f * (1 - f) + (k == 3 ? 0.06f : 0.02f)); } rope(m, 2, t, 0, i); } float q = (g - 1) / 9; if (q > 0 && q < 1) dust(m, x, G + 0.15f + 0.6f * q, s * (2.1f + 0.7f * q), 0.35f + 0.6f * q, i, 0.6f * (1 - q)); }
+        if (t > 8.6f) { float e = t - 8.6f; splashAt(m, len, e, dur - 8.6f); }
+    }
+    private static void splashAt(MagicMesh m, float x, float e, float stay) { crown(m, x, 0, 1.3f, 2.4f, e, 11, 10, 425); beads(m, x, G + 0.6f, 0, e, Math.min(stay, 14), 20, 3.0f, 1.5f, 0.15f, 426); ringDust(m, x, 0, 2.2f, e, 10, 8, 427); scar(m, x, 0, 1.7f, e, 1 - smooth((e - 9) / 5), 428); }
+
+    // ------------------------------------------------------------------ Mercury Vortex (pewter)
+    /** A whirlpool that stands knee-high out of the ground: a heavy rim, five seas that chase each other down into a black throat; at the end the throat shuts and throws one fat drop up. */
+    private static void vortex(MagicMesh m, float t, float dur, float r) {
+        float own = ease((t + 0.6f) / 5), end = dur - 9, shut = smooth((t - end) / 5), R = r * (0.35f + 0.65f * own) * (1 - 0.72f * shut), H = r * 0.105f * own * (1 - 0.9f * shut), spin = t * 0.34f + 0.004f * t * t; int s = m.some(26, 16); if (t < dur) {
+            for (int i = 0; i < 9; i++) { float f = i == 0 ? 0 : i < 7 ? 0.07f + 0.93f * (float) Math.pow(i / 6f, 1.15f) : i == 7 ? 1.11f : 1.135f, h = i < 7 ? H * (float) Math.pow(f, 1.5f) : i == 7 ? 0 : 0, slope = i < 6 ? 1.5f * H / R * (float) Math.sqrt(f) : i == 6 ? -0.2f : -2.2f;
+                for (int k = 0; k <= s; k++) { float a = TAU * (k % s) / s, ph = 3 * (a + 2.0f * (float) Math.log(f + 0.12f) - spin), wob = sin(ph), out = R * f * (1 + 0.05f * sin(a * 4 + i * 0.4f + spin) * f), y = G + 0.015f + Math.max(0, h * (1 + 0.16f * wob)), c = cos(a), d = sin(a), g = 0.55f * cos(ph), nx = -slope * c + g * d, nz = -slope * d - g * c, l = 1 / (float) Math.sqrt(1 + nx * nx + nz * nz);
+                    if (i == 8) { m.node(c * R * 1.11f * (1 + 0.05f * sin(a * 4 + 2.8f + spin) * 1.11f), G + 0.008f, d * R * 1.11f * (1 + 0.05f * sin(a * 4 + 2.8f + spin) * 1.11f), U, W, INK); continue; } mirror(m, c * out, y, d * out, nx * l, l, nz * l, 0.05f * wob); m.node(c * out, y, d * out, U, W, i == 0 ? INK : i == 1 ? blend(LAKE, INK, 0.45f) : i < 7 ? LAKE : 0xFF8A9099); } } m.net(KIT, false, s + 1);
+            // the five seas in it, each with a torn crest
+            for (int i = 0; i < 5; i++) { float A = TAU * i / 5 + spin, w = r * 0.075f * own * (1 - shut); if (w < 0.03f) break; for (int k = 0; k <= 9; k++) { float f = k / 9f, F = mix(1.02f, 0.20f, f), a = A + 1.55f * f, y = H * (float) Math.pow(F, 1.5f) + w * 0.55f; to(cos(a) * R * F, G + y, sin(a) * R * F, w * (k == 0 ? 0.12f : k == 1 ? 0.7f : 1.15f - 0.85f * f)); } rope(m, 3, t, 0, i); for (int j = 0; j < 2; j++) { float a = A + 0.05f + 0.20f * j, F = 0.98f - 0.12f * j, y = H * F + w * 0.9f, l = r * 0.10f * (0.7f + 0.6f * rnd(i * 2 + j, 431)) * own; for (int k = 0; k <= 3; k++) { float f = k / 3f; to(cos(a - 0.30f * f) * R * (F - 0.16f * f), G + y + l * (1.5f * f - 1.5f * f * f), sin(a - 0.30f * f) * R * (F - 0.16f * f), w * 0.55f * (1 - 0.6f * f) * (k == 3 ? 0.2f : 1)); } rope(m, 2, t, 0, j); } }
+            for (int i = 0, k = m.some(14, 8); i < k; i++) { float q = frac(t * 0.07f + rnd(i, 433)), F = 1.25f * (1 - q) + 0.1f, a = TAU * rnd(i, 434) + spin * 0.6f + 2.4f * q * q; bead(m, cos(a) * R * F, G + 0.10f + H * Math.min(1, F) * 1.05f + 0.45f * sin(PI * q) * (F > 0.8f ? 1 : 0.4f), sin(a) * R * F, 0.10f * smooth(q * 6) * (1 - q * 0.5f) * own * (1 - shut)); }
+        }
+        ringDust(m, 0, 0, r * 0.95f, t, 10, 10, 435); for (int i = 0, k = m.some(8, 5); i < k; i++) { float q = frac(t * 0.055f + i / 8f), a = TAU * i / 8 + spin * 0.35f, d = r * (1.5f - 0.5f * q); if (t > 3 && t < end) dust(m, cos(a) * d, G + 0.2f, sin(a) * d, 0.35f, i, 0.45f * sin(PI * q)); }
+        float e = t - end - 2.5f; if (e > 0) { float top = 0.62f * e - 0.052f * e * e, neck = 0.30f * (1 - smooth((e - 5) / 4)); if (neck > 0.02f && top > 0.2f) { for (int k = 0; k <= 6; k++) { float f = k / 6f; to(0.04f * sin(f * 7 + e), G + top * f, 0, (0.55f * (1 - f) * (1 - f) + neck * (0.55f + 0.35f * sin(f * 9 + e))) * (k == 6 ? 0.5f : 1)); } rope(m, 4, t, 0, 2); } if (top > 0 && e < 11) { ball(m, 0, G + top + 0.25f, 0, 0.34f, 0.12f * sin(e * 1.7f), t); } beads(m, 0, G + 0.2f, 0, e, 9.5f, 14, r * 0.5f, 0.9f, 0.13f, 436); }
+    }
+    /** A real, round drop that shivers: {@code sway} makes it longer or flatter. */
+    private static void ball(MagicMesh m, float x, float y, float z, float r, float sway, float t) { for (int k = 0; k <= 6; k++) { float f = -1 + k / 3f, w = (float) Math.sqrt(Math.max(0.02f, 1 - f * f)); to(x, y + r * f * (1 + sway), z, r * w * (1 - sway) * (k == 0 || k == 6 ? 0.35f : 1)); } rope(m, 5, t, 0.6f, 0); }
+
+    // ------------------------------------------------------------------ Toxic Quicksilver (pewter)
+    private static final int FUME = 0xFFC3CC74, SICK = 0xFF87923C;
+    private static void fume(MagicMesh m, float x, float y, float z, float half, int i, float left) { m.sprite(SMOKE, false, x, y, z, half, i * 1.9f, alpha(blend(FUME, SICK, rnd(i, 441)), left)); }
+    /** One heavy drop, big as a head. It shivers, sheds a short tail and stinks: a dirty green breath hangs where it was. */
+    private static void toxic(MagicMesh m, float t, float dur, float len) {
+        float A = len / 1.6f, x = HX + (len - HX) * clamp(t / A), f = clamp(t / A), b = (1 - f) * (1 - f), y = (HY + 0.08f) * b + 0.10f * sin(PI * f), z = HZ * b, own = ease((t + 1.2f) / 2.4f);
+        if (t < A) { float r = 0.27f * own, w = 0.16f * sin(t * 1.9f); to(x + r * (1.05f + w), y, z, r * 0.25f); to(x + r * 0.75f, y, z, r * 0.72f); to(x + r * 0.2f, y, z, r * (1.05f - w)); to(x - r * 0.45f, y, z, r * (0.98f - w)); to(x - r * 1.2f, y, z, r * 0.55f); if (x > 2.6f) { to(x - r * 2.4f, y + 0.03f, z, r * 0.20f); to(x - r * 3.6f, y + 0.05f, z, r * 0.24f); to(x - r * 4.6f, y + 0.06f, z, 0); } else to(x - r * 1.6f, y, z, 0.01f); rope(m, 5, t, 0.2f, 1); for (int i = 0; i < 4; i++) { float q = frac(t * 0.17f + i / 4f); if (x - 1.8f * q > 2) bead(m, x - 0.6f - 1.6f * q, y - 1.0f * q * q, z + 0.10f * (i - 1.5f), 0.07f * (1 - q)); } }
+        for (int i = 0; i < 9; i++) { float X = 2.2f + (len - 2.6f) * (i + rnd(i, 442)) / 9, e = t - (X - HX) / 1.6f - 0.6f, q = e / 9; if (q > 0 && q < 1) fume(m, X, 0.10f * sin(PI * X / len) + 0.12f + 0.35f * q, 0.12f * (rnd(i, 443) - 0.5f), 0.20f + 0.34f * q, i, 0.80f * (1 - q)); }
+    }
+    /** It bursts on the body, and what is left goes in: black veins creep from the wound round the whole of it, swell with every heartbeat, drip and smoke. */
+    private static void wound(MagicMesh m, float t, float dur) {
+        float left = 1 - smooth((t - dur + 6) / 6), beat = (float) Math.pow(Math.abs(sin(t * 0.32f)), 3); wedge(m, -0.3f, 0.15f, 0, 1.0f, t); beads(m, -0.3f, 0.15f, 0, t, Math.min(dur, 12), 9, 1.3f, 0.5f, 0.10f, 445);
+        float g = ease((t + 0.4f) / 2); for (int i = 0; i < 7; i++) { float a = TAU * i / 7 + 0.4f, l = (0.30f + 0.14f * rnd(i, 446)) * g * left; to(-0.34f, 0.15f, 0, 0.13f * g * left); to(-0.37f, 0.15f + sin(a) * l * 0.55f, cos(a) * l * 0.55f, 0.10f * left); to(-0.33f, 0.15f + sin(a) * l, cos(a) * l, 0); rope(m, 2, t, 0, i); }
+        to(-0.32f, 0.02f, 0, 0.05f * left); to(-0.40f, 0.10f, 0, (0.15f + 0.05f * beat) * left); to(-0.40f, 0.21f, 0, (0.15f + 0.05f * beat) * left); to(-0.32f, 0.30f, 0, 0.05f * left); rope(m, 4, t, 0, 3);
+        for (int i = 0; i < 8; i++) { float grow = ease((t - 1.5f - 0.6f * i) / 8) * left, up = i % 2 == 0 ? 1 : -1; if (grow < 0.06f) continue; for (int k = 0; k <= 7; k++) { float f = k / 7f * grow, a = PI + (i - 3.5f) * 0.42f * Math.min(1, f * 1.6f) * (1 + f) + 0.30f * (rnd(i * 8 + k, 447) - 0.5f), y = 0.15f + up * (0.12f + 0.12f * rnd(i, 448)) * 0 + up * f * (0.45f + 0.35f * rnd(i, 449)) + 0.10f * (rnd(i * 8 + k, 450) - 0.5f), c = cos(a), s = sin(a), q = 0.31f / Math.max(Math.abs(c), Math.abs(s) * 0.62f); q = Math.min(q, 0.50f); to(c * q, Math.max(G + 0.05f, y), s * q, (0.050f * (1 - 0.7f * f) + 0.020f * beat * (k % 2)) * left); } rope(m, 2, t, 0.4f, i, STEEL); }
+        for (int i = 0; i < 6; i++) { float q = frac(t * 0.09f + i / 6f), a = PI + (i - 2.5f) * 0.7f; if (t > 4) bead(m, cos(a) * 0.40f, mix(-0.05f, G + 0.05f, q * q), sin(a) * 0.40f, 0.055f * left * smooth(q * 5)); float p = frac(t * 0.06f + i / 6f + 0.1f); if (t > 2) fume(m, -0.55f + 0.5f * (rnd(i, 451) - 0.5f), 0.2f + 1.1f * p, 1.1f * (rnd(i, 452) - 0.5f), 0.20f + 0.34f * p, i, 0.75f * sin(PI * p) * left); }
+        pool(m, -0.25f, 0, 0.55f * smooth((t - 6) / 8) * left, 0.05f, t, 4, 0.3f);
+    }
+
+    // ------------------------------------------------------------------ Silver Wing Barrage (pewter)
+    private static final PaintFigure FEATHER = new PaintFigure("merc_feather", KIT);
+    private static void plume(MagicMesh m, float x, float y, float z, float way, float yaw, float roll, float size) { PaintFigure.rest(); PaintFigure.bend(0, 0, roll, way - PI / 2); int from = m.quads(); FEATHER.draw(m, x, y, z, 0.0625f * size, yaw, 0, -99, 99, 0.02f, 0xFFA9ABAE); sheen(m, from, 0.45f); }
+    private static float way(float f) { return 1.02f - 1.50f * (1 - f); }
+    /** Two wings of steel feathers stand out behind the shoulders for one beat; at its end the five longest are let go and the rest runs down as drops. */
+    private static void wings(MagicMesh m, float t) {
+        float own = ease((t + 1.2f) / 2.4f), beat = smooth((t - 1.6f) / 1.4f), end = t - 3;
+        for (int s = -1; s <= 1; s += 2) { if (end < 0) { to(-0.30f, -0.45f, s * 0.12f, 0.02f); to(-0.36f, -0.28f, s * 0.30f, 0.13f * own); to(-0.35f + 0.5f * beat, 0.02f, s * (0.75f - 0.2f * beat), 0.12f * own); to(-0.30f + 0.9f * beat, 0.24f, s * (1.15f - 0.3f * beat), 0.03f); rope(m, 3, t, 0, s + 3); }
+            for (int i = 0; i < 6; i++) { float f = i / 5f, y = -0.26f + 0.46f * f, z = s * (0.34f + 0.72f * f), x = -0.35f + 0.55f * beat * f; if (end < 0) plume(m, x, y, z, way(f) - 0.35f * beat, -s * (1.72f - 1.35f * beat), 0, (0.52f + 0.42f * f) * own); else for (int k = 0; k < 2; k++) { float q = end / 7; if (q < 1) bead(m, x + 0.5f * q, Math.max(G + 0.06f, y + (0.3f + 1.1f * rnd(i * 2 + k, 497 + s)) * sin(way(f)) + 0.9f * rnd(i * 2 + k, 498 + s) * q - 2.4f * q * q), z + s * (0.3f + 1.2f * rnd(i * 2 + k, 497 + s)) * (1 + 0.5f * q), (0.06f + 0.06f * rnd(i * 2 + k, 499 + s)) * (1 - q)); } } }
+    }
+    /** One feather on its way: it leaves the wing wide and swings in to its foe, turning round its quill; ink and a thread of liquid behind it. {@code k} 0 .. 4 its place in the fan. */
+    private static void feather(MagicMesh m, float t, float dur, float len, int k) {
+        float A = len / 2.0f, x = 2.0f * t, f = clamp(t / A), b = (1 - f) * (1 - f), side = k - 2, z = (side + (k == 2 ? 0.4f : 0)) * 1.25f * b, y = (1.65f - 0.22f * side * side) * b, e = t - A; if (x < 0.8f) x = 0.8f; float X = Math.min(x, len + 0.25f), way = -2 * (1.65f - 0.22f * side * side) * (1 - f) / Math.max(4, len), yaw = 2 * side * 1.25f * (1 - f) / Math.max(4, len); float melt = smooth((e - 4) / 5); if (melt >= 1) return;
+        plume(m, X - 2.3f * cos(way), y - 2.3f * sin(way) + (e > 0 ? 0.03f * sin(e * 2.6f) : 0), z - 2.3f * sin(yaw) * -1, way, yaw, e < 0 ? t * 0.8f + k : A * 0.8f + k, 1 - 0.9f * melt);
+        if (e < 0 && X > 5) { float g = X - 2.5f; m.point(g, y, z, 0.035f, INK); m.point(g - 1.3f, y + 0.02f, z, 0.025f, INK); m.point(g - Math.min(3, g - 2.4f), y + 0.05f, z, 0.001f, INK); m.ribbon(SOFT, false, 0, 0.5f); for (int i = 0; i < 3; i++) { float q = frac(t * 0.3f + i / 3f); bead(m, g - 1.4f * q, y - 0.5f * q * q, z, 0.055f * (1 - q)); } }
+        if (e > 0) { if (e < 7) wedge(m, len, 0, 0, 0.6f, e); for (int i = 0; i < 3; i++) { float q = frac(e * 0.14f + i / 3f); bead(m, len - 0.5f - 0.5f * i, y - 1.2f * q * q, 0, 0.07f * (1 - q)); } }
+    }
+
+    // ------------------------------------------------------------------ Ultimate Mercury Magic: Silver Tide Requiem (bright silver)
+    /** How much darker it is while the tide rises: never more than a third. */
+    static float gloom(float t, float hit) { return t < hit ? 0.21f * smooth((t - 20) / 100) : 0.21f * (1 - smooth((t - hit - 1) / 7)); }
+    /** The sea it all stands in: one mirror from him to {@code r}, with long swells and a beat that runs out over it ({@code beat} blocks from him, 0 = none). */
+    private static void sea(MagicMesh m, float r, float high, float t, float beat, float hollow) {
+        if (r < 0.4f || high < 0.01f) return; int s = m.some(32, 18); for (int i = 0; i < 11; i++) { float f = i < 9 ? (float) Math.pow(i / 8f, 1.6f) * 0.96f + 0.012f : i == 9 ? 1 : 1.012f; for (int k = 0; k <= s; k++) { float a = TAU * (k % s) / s, c = cos(a), d = sin(a), R = r * f * (1 + (0.05f * sin(a * 5 + 1) + 0.04f * sin(a * 9 + t * 0.05f)) * f), X = c * R, Z = d * R, w = beat > 0 ? (float) Math.exp(-(R - beat) * (R - beat) * 0.55f) : 0, up = beat > 0 ? -(R - beat) * w : 0;
+            if (i == 10) { m.node(X, G + 0.006f, Z, U, W, INK); continue; } float p = X * 0.52f + 1.5f * sin(Z * 0.31f + t * 0.05f) + t * 0.10f, q = Z * 0.60f + 1.2f * sin(X * 0.27f - t * 0.04f) - t * 0.08f, gx = -0.085f * cos(p) - c * up * 0.8f - (i == 9 ? -1.2f * c : 0), gz = -0.085f * cos(q) - d * up * 0.8f - (i == 9 ? -1.2f * d : 0), l = 1 / (float) Math.sqrt(1 + gx * gx + gz * gz), y = G + 0.012f + high * (i == 9 ? 0.5f : 1) * (0.7f + 0.15f * sin(p) + 0.15f * sin(q)) + 0.30f * w * Math.min(1, high * 9); mirror(m, X, y, Z, gx * l, l, gz * l, -0.075f + 0.06f * sin(p * 1.7f + q)); m.node(X, y, Z, U, W, LAKE); } } m.net(KIT, false, s + 1);
+    }
+    /**
+     * The wind-up. Silver runs out from under his feet until it is a lake of {@code r} blocks that shows the whole sky; four slow beats go over it, and with each one the tide at its rim stands up higher, until a ring of breaking waves
+     * taller than houses hangs over everything inside. Strings of silver run from his hands to its crests: he draws the tide up with them.
+     */
+    private static void rise(MagicMesh m, float t, float dur, float r) {
+        float e = Math.max(0, t - dur), out = 1 - (float) Math.pow(1 - clamp((t + 1) / 46), 2.2f), b = t % 40, beat = t < dur ? b * 0.62f : 0; boolean mine = mine(m); if (e > 0) return;
+        sea(m, r * out, 0.10f * ease(t / 14) + 0.04f, t, beat > 0.3f && beat < r * out ? beat : 0, 0);
+        float h = 0; for (int i = 0; i < 4; i++) h += (i == 0 ? 1.0f : i == 3 ? 2.3f : 1.9f) * smooth((t - 28 - 36 * i) / 13); h += 0.25f * sin(t * 0.16f) * smooth((t - 40) / 20);
+        if (h > 0.1f) breaker(m, -1, r * 0.98f, 0, TAU, m.some(46, 26), h, smooth((t - 56) / 60), t, m.some(26, 12), 3);
+        // the strings: from his lifted hands to the crests. He pulls the tide up with them, and down
+        cords(m, t, r, h, smooth((t - 44) / 40), beat);
+        if (t < 40) ringDust(m, 0, 0, r * out * 0.9f, t % 14, 14, 10, 463 + (int) (t / 14)); if (t > 30) for (int i = 0, k = m.some(16, 8); i < k; i++) { float q = frac(t * 0.045f + rnd(i, 464)), a = TAU * (i + 0.5f * rnd(i, 465)) / k; dust(m, cos(a) * (r + 1.5f), G + 0.3f + 0.9f * q, sin(a) * (r + 1.5f), 0.7f + 1.1f * q, i, 0.5f * sin(PI * q)); }
+    }
+    private static final int CORDS = 12;
+    private static void cords(MagicMesh m, float t, float r, float h, float own, float beat) {
+        if (own < 0.05f) return; float lift = smooth((t - 60) / 92), low = t > 156 ? 1.35f * smooth((t - 156) / 5) : 0, Y = mix(1.15f, 2.25f, lift) - low; for (int i = 0; i < CORDS; i++) { int s = i % 2 == 0 ? 1 : -1; float a = s * (0.32f + 2.5f * (i / 2) / 5f), c = cos(a), d = sin(a), hz = s * mix(0.75f, 0.42f, lift), x0 = 0.12f, X = c * (r - 0.6f), Z = d * (r - 0.6f), far = own;
+            for (int k = 0; k <= 9; k++) { float f = k / 9f * far, R = r * f, hum = 0.16f * (float) Math.exp(-(R - beat) * (R - beat) * 0.12f) * sin(t * 2.2f + k * 2), y = mix(Y, Math.max(0.3f, h * 0.93f), f * f * (0.45f + 0.55f * f)) - 0.75f * sin(PI * f) * (1 - 0.5f * lift); to(mix(x0, X, f) - d * hum, G + Math.max(0.12f, y) + hum, mix(hz, Z, f) + c * hum, (0.028f + 0.030f * f + 0.014f * sin(f * 31 - t * 0.5f + i)) * (k == 0 ? 0.4f : 1)); } rope(m, 2, t, 0.3f, i);
+            float q = 1 - frac(t * 0.020f + rnd(i, 495)); if (q < far) { float y = mix(Y, Math.max(0.3f, h * 0.93f), q * q * (0.45f + 0.55f * q)) - 0.75f * sin(PI * q) * (1 - 0.5f * lift); if (q > 0.16f) bead(m, mix(x0, X, q), G + Math.max(0.12f, y), mix(hz, Z, q), 0.05f + 0.08f * q); } }
+    }
+    /** The release: three tides fall in, one with every blow, each over the back of the last, and drag all that stands there with them; where they meet they go up as one crown round him, high as a tower. It sets, rings, and comes down as rain. */
+    private static void requiem(MagicMesh m, float t, float dur, float r) {
+        boolean mine = mine(m); float down = smooth((t - 58) / 9), lake = r * (1 - 0.60f * smooth((t - 24) / 14)) * (1 - smooth((t - 62) / 13)); sea(m, lake, 0.13f * (1 - smooth((t - 66) / 9)), t, 0, 0);
+        for (int k = 0; k < 3; k++) { float q = clamp((t - 10 * k) / 13), p = (float) Math.pow(q, 1.25f), R = mix(r * 0.98f, 3.6f, p), up = k == 0 ? 7.35f : (6.0f - 1.0f * k) * smooth((t - 10 * k + 7) / 7), h = up * mix(1, 0.36f, p) * (1 - smooth((t - 10 * k - 12) / 4)); if (mine) h = Math.min(h, mix(0.45f, 7.35f, (float) Math.pow(clamp((R - 3.2f) / 14.4f), 1.35f))); int seg = Math.round(m.some(40, 24) * mix(0.55f, 1, R / r)); if (h > 0.12f && t > 10 * k - 7) breaker(m, -1, R, 0, TAU, seg, h, 1, t, Math.round(m.some(20, 10) * mix(0.5f, 1, R / r)), 3 + k);
+            // tongues that grip at every blow and go in with the tide
+            float g = t - 10 * k; if (g > 0 && g < 9) for (int i = 0; i < 6; i++) { float a = TAU * (i + 0.7f * rnd(i, 470 + k)) / 6, R0 = mix(5.5f, r * 0.58f, rnd(i, 473 + k)), d = mix(R0, 3.5f, smooth(g / 9)), H = 2.0f * sin(PI * clamp(g / 9)); for (int j = 0; j <= 5; j++) { float f = j / 5f; to(cos(a) * (d - 1.5f * f * f), G + H * sin(f * 2.3f), sin(a) * (d - 1.5f * f * f), 0.20f * (1 - f) + (j == 4 ? 0.11f : 0.03f)); } rope(m, 3, t, 0, i); } }
+        // the crown
+        float up = ease((t - 30) / 6), set = smooth((t - 37) / 2), c = up * (1 - down); if (t > 30 && c > 0.02f) { float R = mine ? 5.0f : 3.7f; breaker(m, 1, R, 0, TAU, 24, (mine ? 0.8f : 3.2f) * c, 0.25f, t * (1 - set) + 38 * set, 0, 7);
+            for (int i = 0; i < 12; i++) { float a = TAU * (i + 0.35f * rnd(i, 480)) / 12, H = (6.4f + 4.8f * rnd(i, 481) + (i % 3 == 0 ? 2.2f : 0)) * ease((t - 30 - 1.6f * rnd(i, 482)) / 6) * (1 - down) + 0.10f * set * sin(t * 2.3f + i) * (1 - smooth((t - 38) / 8)), w = (mine ? 0.30f : 0.62f) * (0.8f + 0.4f * rnd(i, 483)); if (H < 0.2f) continue; for (int k = 0; k <= 7; k++) { float f = k / 7f, d = R + H * (0.10f * f + 0.36f * f * f); to(cos(a) * d, G + H * f, sin(a) * d, w * (k == 7 ? 0.05f : (1.5f - 1.25f * f) + (k == 6 ? 0.30f : 0)) * (0.4f + 0.6f * c)); } rope(m, mine ? 3 : 4, t, set, i); float d = R + H * 0.52f; if (set < 0.98f || true) ball(m, cos(a) * d, G + H * 1.09f - (t > 58 ? 0.09f * (t - 58) * (t - 58) * 0.3f : 0), sin(a) * d, w * 0.55f * (1 - down), 0.1f * (1 - set) * sin(t * 1.3f + i), t); } }
+        if (t > 30) { ringDust(m, 0, 0, 5.5f, t - 30, 14, 14, 485); beads(m, 0, G + 1.0f, 0, t - 31, 24, 26, 10, 5.0f, 0.24f, 486); }
+        if (t > 57) for (int i = 0, k = m.some(44, 22); i < k; i++) { float e = t - 57 - 6 * rnd(i, 487), a = TAU * (i + rnd(i, 488)) / k, d = 3.5f + 4.5f * rnd(i, 489) + 0.10f * e, y = 3 + 7 * rnd(i, 490) - 0.045f * e * e; if (e < 0) continue; float s = (0.10f + 0.14f * rnd(i, 491)) * (1 - smooth((t - dur + 5) / 5)); if (y < 0) { y = 0; } bead(m, cos(a) * d, G + s + y, sin(a) * d, s); }
+        for (int k = 0; k < 3; k++) ringDust(m, 0, 0, r * 0.7f, t - 10 * k, 13, 14, 492 + k);
+    }
 }

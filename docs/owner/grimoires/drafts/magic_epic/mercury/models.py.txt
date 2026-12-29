@@ -82,6 +82,12 @@ lx(b, 0, 28, 0, 3.6, 2.4, 3.6, 'qd', rot=(0,45,0))
 for s in (-1, 1): lx(b, s*2.6, 24.6, 0, 1.4, 8, 1.2, 'q', rot=(0,0,s*28))
 for y, h, w, d in ((30.4,3,4,2),(33.4,8,6.4,2.4),(41.4,5,4.4,1.8),(46.4,4,2.6,1.2),(50.4,3.4,1.1,.8)): lx(b, 0, y, 0, w, h, d, 'q')
 lx(b, 0, 30.4, 0, 1.5, 14, 3.2, 'qd')
+# ---------------------------------------------------------------- the feather of Silver Wing Barrage: a square quill, a vane of slanted blades either side with two notches, a long point
+model('merc_feather'); b = bone('root', -1, 0, 0, 0)
+lx(b, 0, 0, 0, 1.3, 9, 1.3, 'qd'); lx(b, 0, 9, 0, 1.6, 28, 1.8, 'q')
+for i, (y, w, l) in enumerate(((8,3.4,7),(12.5,4.6,8.4),(17,5.2,9),(21.5,5.0,9),(26,4.4,8.6),(30.4,3.4,8))):
+    for s in (-1, 1): lx(b, s*(1.0+w*.40), y+(1.2 if s < 0 else 0), 0, w*(.86 if s < 0 else 1), l, .9, 'qd' if i%2 else 'q', rot=(0,0,-s*17))
+lx(b, 0, 36, 0, 2.6, 4, 1.1, 'q'); lx(b, 0, 40, 0, 1.2, 3, .8, 'q')
 # ---------------------------------------------------------------- the head of the Regal Spear: foot at 0, a collar, four wings, a long square point
 model('merc_regal'); b = bone('root', -1, 0, 0, 0)
 bx(b, 0, 0, 0, 5, 3, 5, 'qd', rot=(0,45,0)); bx(b, 0, 3, 0, 7.4, 2.4, 7.4, 'q', rot=(0,45,0)); bx(b, 0, 5.4, 0, 5, 4, 5, 'qd', rot=(0,45,0))
@@ -103,27 +109,25 @@ n = 32; y, x = np.mgrid[0:n, 0:n]; u, v = (x+.5)/n*2-1, 1-(y+.5)/n*2; r2 = u*u+v
 # pewter for the basic pages: the same mirror, breathed on: narrower range, a little warm, no white
 def pewter(a): q = a.copy(); g = a[..., :3].astype(float)@(.3,.55,.15); q[..., :3] = np.clip(np.stack([30+g*.62, 32+g*.62, 35+g*.61], -1), 0, 255); q[a[..., 3] == 0] = 0; return q
 for (x0, y0, n), at in (((0,384,128),(176,384)), ((136,384,32),(136,420))): im.paste(Image.fromarray(pewter(np.array(im.crop((x0, y0, x0+n, y0+n))))), at)
-# the coat of the Silver Guardian: a player skin, 64 x 64, white metal bent round every limb, black veins that wander
-g = np.random.default_rng(4); k = np.zeros((64, 64, 4), np.uint8); SK = ramp('0A0C12 2B3340 7D8999 B4BFCB E3EAF0 FFFFFF')
-for u, v, w, h, d in ((0,0,8,8,8),(16,16,8,12,4),(40,16,4,12,4),(0,16,4,12,4),(32,48,4,12,4),(16,48,4,12,4)):
-    for fx, fy, fw, fh, kind in ((u+d,v,w,d,1),(u+d+w,v,w,d,2),(u,v+d,2*(w+d),h,0)):
-        y, x = np.mgrid[0:fh, 0:fw]
-        if kind == 0:
-            q = np.zeros(fw); at = 0
-            for n, light in ((d, .55), (w, .92), (d, .40), (w, .74)):      # right, front, left, back
-                q[at:at+n] = light-.16*np.linspace(0, 1, n); q[at+n-1] = light-.30; at += n
-            e = np.tile(q, (fh, 1)); at = 0
-            for n in (d, w, d, w):
-                if n == w and (w > 4 or at < w+d):      # one crack a side, nearly straight
-                    c = at+int(n*(.35+.3*g.random()))
-                    for yy in range(fh):
-                        if yy and yy % 3 == 0 and g.random() < .8: c = min(at+n-2, max(at+1, c+g.choice((-1, 1))))
-                        e[yy, c] = .05
-                        if w > 4 and yy in (4, 5): e[yy, min(at+n-1, c+yy-3)] = .05
-                at += n
-            e[-1] = .30; e[0] = np.where(e[0] > .1, .99, e[0])
-        else: e = np.full((fh, fw), .86 if kind == 1 else .22)
-        k[fy:fy+fh, fx:fx+fw, :3] = SK[(np.clip(e, 0, .999)*6).astype(int)]; k[fy:fy+fh, fx:fx+fw, 3] = 255
-k[12:13, 9:11, :3] = k[12:13, 13:15, :3] = (10, 12, 18); k[12, 10, :3] = k[12, 13, :3] = 255; k[11, 9:11, :3] = k[11, 13:15, :3] = (43, 51, 64)      # the eyes stay
+# the coat of the Silver Guardian: a player skin, 256 x 256 (four pixels to one), in the eagle's metal: bands of sky, land and ground run along every limb and sway with it, one narrow glint, and over it the metal has poured from shoulders, wrists and hem
+MET = ramp('0B0E14 232B37 3F4A59 5F6C7F 8494A8 A9B9CB CFDAE5 F8FBFF'); k = np.zeros((256, 256, 4), np.uint8); g = np.random.default_rng(11)
+BAND = np.array((1,2,3,4,5,5,7,6,5,5,4,4,3,2,2,3,4,3,2,1))      # across one side of a round limb: dark rim, land, sky, glint, sky, land, ground, a little light thrown up from below, rim
+def flow(w, h, seed_, shift, dim, lips):
+    """one side, w x h: the bands; then each lip (height, reach of its drips): bright on its roll, dark where it overhangs"""
+    q = np.random.default_rng(seed_); y, x = np.mgrid[0:h, 0:w]; ph = q.random(4)*6; c = (x+.5)/w+shift+(.075*np.sin(y/h*4.2+ph[0])+.03*np.sin(y/h*10+ph[1]))*np.sin(np.pi*(x+.5)/w)
+    t = BAND[np.clip(c*len(BAND), 0, len(BAND)-1).astype(int)]-dim
+    for at, reach in lips:
+        edge = at*h+reach*h*(.5*np.sin(x*2*np.pi/w*1.0+ph[2])+.5*np.sin(x*2*np.pi/w*2+ph[3])); d = y-edge
+        t = np.where((d > -7) & (d <= -4), np.minimum(6, t+1), t); t = np.where((d > -4) & (d <= -2), 7-dim-(np.abs(c-.35) > .3), t); t = np.where((d > -2) & (d <= 0), 4-dim, t); t = np.where((d > 0) & (d <= 1.2), 0, t); t = np.where((d > 1.2) & (d <= 4), np.maximum(1, t-1), t)
+    return MET[np.clip(t, 0, 7)]
+for u, v, w, h, d, lips in ((0,0,8,8,8,((.90,.05),)),(16,16,8,12,4,((.26,.13),(.92,.06))),(40,16,4,12,4,((.24,.08),(.74,.07))),(0,16,4,12,4,((.10,.10),(.80,.07))),(32,48,4,12,4,((.24,.08),(.74,.07))),(16,48,4,12,4,((.10,.10),(.80,.07)))):
+    for n, (at, wide, shift, dim) in enumerate(((0, d, -.08, 1), (d, w, 0, 0), (d+w, d, .06, 1), (2*d+w, w, .03, 0))):
+        k[4*(v+d):4*(v+d+h), 4*(u+at):4*(u+at+wide), :3] = flow(4*wide, 4*h, u*7+v+n, shift, dim, lips)
+    k[4*(v+d):4*(v+d+h), 4*u:4*(u+2*(w+d)), 3] = 255
+    for q in (0, 1):
+        yy, xx = np.mgrid[0:4*d, 0:4*w]; t = np.hypot((xx-2*w)/(2*w), (yy-2*d)/(2*d))+.12*np.sin(xx*.5+q); k[4*v:4*(v+d), 4*(u+d+q*w):4*(u+d+q*w+w), :3] = MET[np.where(t < .35, 6, np.where(t < .5, 7, np.where(t < .9, 5, np.where(t < 1.1, 4, 3))))-3*q]; k[4*v:4*(v+d), 4*(u+d+q*w):4*(u+d+q*w+w), 3] = 255
+for x0 in (36, 52):      # the eyes stay: a dark socket and a hard light
+    k[47:52, x0:x0+8, :3] = MET[0]; k[48:51, (x0+4 if x0 == 36 else x0+1):(x0+7 if x0 == 36 else x0+4), :3] = (232, 244, 255)
+k[52:55, 46:50, :3] = MET[2]; k[52:55, 46, :3] = MET[7]; k[58:59, 42:54, :3] = MET[1]      # nose and mouth, only pressed through
 Image.fromarray(k).save(sys.argv[1]+'/mercury_coat.png')
 im.paste(Image.open('/tmp/claude-0/s/965077976365/scratchpad/magic/work/hq_mercury/tex/skin_steve.png').convert('RGBA'), (448, 448)); im.paste((255,)*4, (440, 448, 447, 455)); im.save(f)

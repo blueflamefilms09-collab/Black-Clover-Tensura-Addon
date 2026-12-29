@@ -1,3 +1,3 @@
 package com.newuniverse.nusmp.vfx.client.flow;
 /** For the film only. */
-public class MercuryStage { public static float dark(float t, float hit) { return HqMercury.dark(t, hit, 0.18f); } public static final float FREE = 1; public static float[] grip(float t, boolean first) { return new float[5]; } }
+public class MercuryStage { public static float dark(float t, float hit) { return "ultimate_mercury".equals(System.getProperty("page")) ? HqMercury.gloom(t, hit) : HqMercury.dark(t, hit, 0.18f); } public static final float FREE = 1; public static float[] grip(float t, boolean first) { return new float[5]; } }

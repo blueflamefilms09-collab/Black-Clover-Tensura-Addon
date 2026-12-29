@@ -17,3 +17,6 @@ Class HqBriar, pages as in the list. Models paint_figures/briar_{sword,rose,crow
 
 ## Light (rule for every page)
 The screen darkens only through `HqBriar.dark(t, hit, most)`: at most 0.22, eight ticks from the hit, then daylight. Hit ticks: tree 22 after the vines arrive (29.5 in the film), queen 1.6, paradise 3.
+
+## Queen of Briars, after the correction
+Nothing new to send. The hanging whip belongs to the worn piece (zone) and is drawn for the arm as `queen` holds it from tick 16 on; if the player moves the arm for something else, the whip has to follow the hand bone instead (`HELD`, first point = the hand). Page cost now up to 1995 faces with three foes in the picture.
