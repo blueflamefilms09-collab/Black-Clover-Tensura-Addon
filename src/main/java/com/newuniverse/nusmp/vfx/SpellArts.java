@@ -20,6 +20,8 @@ import java.util.function.BooleanSupplier;
  * The word {@code !shot}: the page fires a Tensura projectile, which is not shown beside the drawing. {@code !prop}: the same for the props it puts into the world ({@code prop.MagicPropEntity}).
  * {@code ~} is for the Ultimates ({@code ultimate.UltimateManager} sends these, the page's cast does not): {@code +zone~s} from the start of the wind-up, as long as it lasts; {@code +zone~-34:80} 34 ticks before the
  * release, {@code ~0} with it. They stand at the middle of the cast (on the foe it follows), and the power they are sent with is its radius in blocks.
+ * {@code ~b}: sent by the page's own code for every body it names ({@link VfxSpawn#body}), round the middle of that body; the part {@code mark} = cracks of light on the body itself. {@code :/n}: a cast that flies
+ * n blocks a tick, so it lasts as long as its way.
  * A page written {@code page/character} is the look only that character's grimoire gives it ({@link #of(String, String, String, float)}).
  * An effect that is not named keeps its look. Each client picks the look for each art ({@link #show}, new-looks-client.toml); not picked, or {@code visual.flowingMagic} off = the old look, nothing hidden and nothing added.
  * Looks only: damage and timing stay.
@@ -28,11 +30,12 @@ public final class SpellArts {
     private SpellArts() {}
 
     /** How one effect is drawn: {@code part} of {@link SpellLooks}, with {@link SpellLooks#FRONT} if it is turned. {@code ticks} 0 = as sent, below 0 = that many more than sent. {@code blocks} < 0 = it follows the caster. */
-    public record Use(int part, float scale, int ticks, boolean once, float blocks, boolean body, boolean level, int at) {
+    public record Use(int part, float scale, int ticks, boolean once, float blocks, boolean body, boolean level, int at, float pace) {
+        public Use(int part, float scale, int ticks, boolean once, float blocks, boolean body, boolean level, int at) { this(part, scale, ticks, once, blocks, body, level, at, 0); }
         /** {@code at}: with the cast of the page; when an Ultimate begins; anything else = ticks from its release. */
-        public static final int CAST = Integer.MIN_VALUE, START = CAST + 1;
+        public static final int CAST = Integer.MIN_VALUE, START = CAST + 1, BODY = CAST + 2;
         /** Is it time, {@code age} ticks into a wind-up of {@code windup}? A wind-up shorter than its lead starts it at once. */
-        public boolean due(int age, int windup) { return at == START || at != CAST && age >= windup + at; }
+        public boolean due(int age, int windup) { return at == START || at != CAST && at != BODY && age >= windup + at; }
         public int lasts(int sent) { return ticks > 0 ? ticks : sent - ticks; }
     }
     /** One page: {@code uses} by the ordinal of the shape (null = left alone), {@code more} = sent in addition. */
@@ -65,8 +68,22 @@ public final class SpellArts {
 
     public static boolean shown(Row r) { return SolidSpells.flowing() && shown.contains(r.art); }
 
-    /** The seed as an untagged effect would have it. Small numbers say something ({@link SolidSpells#CHAIN_VIPER}) and stay; larger marks (ElementFlow, MixParts) are lost with the tag. */
-    public static long plain(long seed) { long low = seed & 0xFFFF; return low < 16 ? low : low * 0x9E3779B97F4A7C15L; }
+    /**
+     * The seed as an untagged effect would have it, for a client that keeps the old look. Its low 16 bits are the ones it was sent with, because many effects say something in them (how many roots, the face of a
+     * die, {@link SolidSpells#CHAIN_VIPER}); an effect of {@link ElementFlow} gets back which older shape it stands for and how often that is played again. Larger marks (MixParts, an entity's number over 65535) are
+     * lost with the tag: such an effect is not named in the table.
+     */
+    public static long plain(int shape, long seed) {
+        long low = seed & 0xFFFF;
+        if (ElementFlow.owns(VfxShape.byId(shape))) return ElementFlow.seed(VfxShape.byId((int) low & 1023), (int) low >> 10);
+        return low < 16 ? low : low * 0x9E3779B97F4A7C15L & ~0xFFFFL | low;
+    }
+
+    /** The 16 bits of a seed that travel in its tag; {@link #plain} reads them. The older shape takes ten, how often it is played six. */
+    public static long bits(int shape, long seed) {
+        VfxShape s = VfxShape.byId(shape);
+        return ElementFlow.owns(s) ? ElementFlow.before(s, seed).ordinal() | (long) Math.min(63, ElementFlow.every(seed)) << 10 : seed & 0xFFFF;
+    }
 
     /** The cast whose page (or whose bolt, field or delayed blow) runs right now, or null. Server thread only. */
     private static Cast now;
@@ -107,7 +124,7 @@ public final class SpellArts {
         if (u == null) return seed;
         boolean again = u.once && now.sent.get(shape);
         now.sent.set(shape);
-        return tag(now, again ? SpellLooks.HIDE : u.part, seed);
+        return tag(now, again ? SpellLooks.HIDE : u.part, bits(shape, seed));
     }
 
     /** Ends what is drawn of a cast that broke off: sent like an effect, never drawn. */
@@ -119,17 +136,18 @@ public final class SpellArts {
     private static Use use(String s) {
         boolean once = s.contains("!"), body = s.contains(">");
         String[] w = s.replace("!", "").replace(">", "").split("(?=[@*:~])");
-        float scale = 1, blocks = -1; int ticks = 0, at = Use.CAST;
+        float scale = 1, blocks = -1, pace = 0; int ticks = 0, at = Use.CAST;
         for (int i = 1; i < w.length; i++) {
-            if (w[i].charAt(0) == '~') { at = w[i].equals("~s") ? Use.START : Integer.parseInt(w[i].substring(1)); continue; }
+            if (w[i].charAt(0) == '~') { at = w[i].equals("~s") ? Use.START : w[i].equals("~b") ? Use.BODY : Integer.parseInt(w[i].substring(1)); continue; }
+            if (w[i].startsWith(":/")) { pace = Float.parseFloat(w[i].substring(2)); continue; }
             float v = Float.parseFloat(w[i].substring(1));
             switch (w[i].charAt(0)) { case '*' -> scale = v; case '@' -> blocks = v; default -> ticks = w[i].charAt(1) == '+' ? (int) -v : (int) v; }
         }
         int part = switch (w[0]) {
             case "cast", "run" -> SpellLooks.CAST; case "zone" -> SpellLooks.ZONE; case "burst" -> SpellLooks.BURST; case "hide" -> SpellLooks.HIDE;
-            case "front" -> SpellLooks.ZONE | SpellLooks.FRONT; case "frontburst" -> SpellLooks.BURST | SpellLooks.FRONT; default -> throw new IllegalArgumentException(s);
+            case "mark" -> SpellLooks.MARK_BODY; case "front" -> SpellLooks.ZONE | SpellLooks.FRONT; case "frontburst" -> SpellLooks.BURST | SpellLooks.FRONT; default -> throw new IllegalArgumentException(s);
         };
-        return new Use(part, scale, ticks, once, blocks, body, w[0].equals("run"), at);
+        return new Use(part, scale, ticks, once, blocks, body, w[0].equals("run"), at, pace);
     }
 
     private static List<Row> read() {

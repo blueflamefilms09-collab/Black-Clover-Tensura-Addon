@@ -521,7 +521,9 @@ public final class CharacterArtsBulls {
             e.removeEffect(MobEffects.LEVITATION);
             e.removeEffect(MobEffects.CONFUSION);
             e.getPersistentData().putLong("nusmp_sealed_until", 0L);
-            if (shown++ < 3) fx(p, VfxShape.SEAL_ORBIT, e.position(), e.position().add(0, 1, 0), 26, 1.0f);
+            if (shown++ >= 3) continue;
+            fx(p, VfxShape.SEAL_ORBIT, e.position(), e.position().add(0, 1, 0), 26, 1.0f);
+            if (e != p) VfxSpawn.body(e, com.newuniverse.nusmp.seal.SealColor.of(p).argb(), 26);      // the caster would stand in a cube of their own
         }
         b.vfx(p, VfxShape.SEAL_BRANCH, p.getEyePosition(), c.add(0, 1, 0), 20, 1.4f);
         fx(p, VfxShape.SEAL_BASIC, c, c.add(0, 1, 0), 30, 1.6f);

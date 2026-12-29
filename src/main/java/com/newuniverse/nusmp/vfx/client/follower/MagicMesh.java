@@ -50,7 +50,7 @@ public final class MagicMesh {
         "magic_kit_emberwing", "magic_sign_emberwing", "magic_kit_frostweaver", "magic_sign_frostweaver", "magic_kit_sunpetal", "magic_sign_sunpetal", "magic_kit_ravenshot", "magic_sign_ravenshot", "magic_kit_granite", "magic_sign_granite", "magic_kit_fandance", "magic_sign_fandance", "magic_kit_runebound", "magic_sign_runebound",
         "magic_kit_ember", "magic_sign_ember", "magic_kit_fenrira", "magic_spark", "magic_kit_fenrirb", "magic_spark", "magic_kit_gracea", "magic_sign_gracea", "magic_kit_graceb", "magic_spark", "magic_kit_clock", "magic_sign_clock",
         "magic_kit_hollowa", "magic_sign_hollowa", "magic_kit_hollowb", "magic_sign_hollowb", "magic_kit_treea", "magic_spark", "magic_kit_treeb", "magic_sign_treeb", "magic_kit_eclipsea", "magic_spark", "magic_kit_eclipseb", "magic_sign_eclipseb",
-        "magic_kit_painting", "magic_paint_splash", "magic_storm_painting", "magic_flow_painting", "magic_kit_painting_two", "magic_kit_ice", "magic_kit_wind", "magic_kit_light", "magic_kit_lightning", "magic_own_lightning"};
+        "magic_kit_painting", "magic_paint_splash", "magic_storm_painting", "magic_flow_painting", "magic_kit_painting_two", "magic_kit_ice", "magic_kit_wind", "magic_kit_light", "magic_kit_lightning", "magic_own_lightning", "magic_kit_sealing", "magic_own_sealing"};
     /** The picture of that name; the drawings of single spells (client.flow.MagicArt) bring theirs. */
     public static int picture(String name) { int i = java.util.Arrays.asList(NAMES).indexOf(name); if (i < 0) throw new IllegalArgumentException(name); return i; }
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */

@@ -80,3 +80,9 @@ static_aegis LIGHTNING_FIEND=hide +zone:200
 volt_barrage LIGHTNING_SPEAR=cast:14 MAGIC_CIRCLE_EXPLOSION=hide
 thunderstorm_field LIGHTNINGFX_ZONE=zone MAGIC_CIRCLE=hide
 ultimate_lightning LIGHTNINGFX_ZONE=hide LIGHTNING_GOD=hide LIGHTNINGFX_BURST=burst*4.5:30 MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide +zone~s +burst~0:60
+@ sealing book_sealing
+seal +mark~b
+seal_stamp SEALING_FX1=hide SEALING_FX3=frontburst*1.6667:40 +cast@38>*0.9:/1.6 +mark~b
+inverse_release SEAL_BASIC=hide SEAL_ORBIT=hide SEAL_BRANCH=hide +front*8:30 +frontburst~b:26 +mark~b:26
+seal_gate_closing SEALING_FX1=cast:28
+ultimate_sealing SEALING_FX2=hide SEALING_FX3=hide SEAL_ORBIT=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +burst~0:55

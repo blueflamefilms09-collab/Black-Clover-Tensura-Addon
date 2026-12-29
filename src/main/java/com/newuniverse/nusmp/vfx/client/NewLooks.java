@@ -30,6 +30,7 @@ public final class NewLooks {
 
     public static void init(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.CLIENT, SPEC, "anime_multiverse/new-looks-client.toml");
+        com.newuniverse.nusmp.vfx.client.flow.SealCracks.init(modBus);
         modBus.addListener((ModConfigEvent.Loading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
         modBus.addListener((ModConfigEvent.Reloading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
     }

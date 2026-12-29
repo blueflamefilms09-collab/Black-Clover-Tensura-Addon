@@ -194,6 +194,7 @@ public final class UltimateManager {
         s.crush = crush;
         s.test = test;
         s.art = SpellArts.now() != null ? SpellArts.now() : SpellArts.of(def.bookPath(), def.id(), p.getYRot());      // a test starts without its page
+        if (crush == null && def.id().equals(SealCrushRules.PAGE)) s.art = null;                                          // the older spell keeps its older picture: the new one shows the crushing cube
         place(s);
         SESSIONS.put(p.getUUID(), s);
         lock(p);
@@ -526,7 +527,7 @@ public final class UltimateManager {
             s.drawings++;
             s.drawn.clear();
         }
-        int out = VfxSpawn.moment(sl, s.art, s.drawn, age, s.windup, c, on, (float) s.radius + (on != null && BalanceLaw.isBoss(on) ? 10 : 0), s.tint);
+        int out = VfxSpawn.moment(sl, s.art, s.drawn, age, s.windup, c, on, (float) s.radius + (on != null && BalanceLaw.isBoss(on) ? 10 : 0), s.crush != null ? com.newuniverse.nusmp.seal.SealColor.of(s.player).argb() : s.tint);
         if (out > 0) { s.drawings += out; s.held = on; s.drawnAt = c; }
     }
     static final int MAX_DRAWINGS = 10;

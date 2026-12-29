@@ -242,6 +242,9 @@ public final class UltimateSelfTests {
             UltimateManager.forcePulses(p);
             boolean lined = com.newuniverse.nusmp.vfx.SpellArts.of("book_fire", "ultimate_fire", 0) != null;
             if (heard.size() < 5 || !lined && heard.stream().anyMatch(v -> com.newuniverse.nusmp.vfx.SpellArts.row(v.seed()) != null)) return Result.fail("Ultimate Fire, which has no line, sent " + heard.size() + " effects or tagged ones");
+            heard.clear();
+            for (String page : new String[]{"seal", "grand_seal"}) com.newuniverse.nusmp.vfx.SpellArts.during(com.newuniverse.nusmp.vfx.SpellArts.of("book_sealing", page, 0), () -> { com.newuniverse.nusmp.vfx.VfxSpawn.body(p, 0xFFE8C26A, 100); return true; });
+            if (heard.size() != 1 || heard.get(0).followEntity() != p.getId() || heard.get(0).duration() != 100 || com.newuniverse.nusmp.vfx.SpellLooks.part(heard.get(0).seed()) != com.newuniverse.nusmp.vfx.SpellLooks.MARK_BODY) return Result.fail("Seal must mark its target once and Grand Seal nobody: " + heard);
             return Result.ok("a page and an Ultimate send their effects tagged, the drawing goes out once and ends with a broken cast, a page without a line sends what it always did");
         } finally {
             com.newuniverse.nusmp.vfx.VfxSpawn.heard = null;
