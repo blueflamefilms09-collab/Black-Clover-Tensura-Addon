@@ -336,6 +336,7 @@ public final class Squads {
         Optional<Membership> m = membership(p);
         if (m.isEmpty()) { t.putString("State", "No squad"); return t; }
         t.putString("Name", m.get().squad.name);
+        t.putString("Style", m.get().squad.style);                                   // the Cloak Table opens on this squad's armour
         t.putString("Role", role(p, m.get()));
         int place = 1;
         List<Standing> all = standings(p.getServer());

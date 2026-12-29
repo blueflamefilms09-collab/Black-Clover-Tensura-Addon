@@ -25909,5 +25909,15 @@
   "advancement.anime_multiverse.dungeon.mega_oathless_knight.title": "An Oath Outlived",
   "advancement.anime_multiverse.dungeon.mega_oathless_knight.desc": "\"He is still guarding something. I did not stay to ask what.\" - a dungeon explorer. Defeat an Oathless Knight.",
   "advancement.anime_multiverse.dungeon.mega_runestone_golem.title": "The Wall Stood Up",
-  "advancement.anime_multiverse.dungeon.mega_runestone_golem.desc": "\"I rested my back on it. It had opinions.\" - a dungeon explorer. Defeat a Runestone Golem."
+  "advancement.anime_multiverse.dungeon.mega_runestone_golem.desc": "\"I rested my back on it. It had opinions.\" - a dungeon explorer. Defeat a Runestone Golem.",
+  "cloak.anime_multiverse.squad_gear": "Squad gear",
+  "cloak.anime_multiverse.gear_back": "Cloak",
+  "cloak.anime_multiverse.squad": "Squad",
+  "cloak.anime_multiverse.squad_of": "Squad",
+  "cloak.anime_multiverse.captain": "Captain",
+  "cloak.anime_multiverse.price": "Price",
+  "cloak.anime_multiverse.price_is": "As crafting",
+  "cloak.anime_multiverse.click": "To sew",
+  "cloak.anime_multiverse.click_is": "Click a piece",
+  "cloak.anime_multiverse.squad_hint": "Click a piece to sew it"
 }

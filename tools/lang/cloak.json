@@ -67,5 +67,15 @@
   "advancement.anime_multiverse.squads.cloak_sewn.title": "\"Wear Your Own Colours!\"",
   "advancement.anime_multiverse.squads.cloak_sewn.desc": "Sew a cloak of your own at a Cloak Table.",
   "advancement.anime_multiverse.squads.cloak_core.title": "\"That Cloak Has a Heartbeat\"",
-  "advancement.anime_multiverse.squads.cloak_core.desc": "Sew a core into your cloak."
+  "advancement.anime_multiverse.squads.cloak_core.desc": "Sew a core into your cloak.",
+  "cloak.anime_multiverse.squad_gear": "Squad gear",
+  "cloak.anime_multiverse.gear_back": "Cloak",
+  "cloak.anime_multiverse.squad": "Squad",
+  "cloak.anime_multiverse.squad_of": "Squad",
+  "cloak.anime_multiverse.captain": "Captain",
+  "cloak.anime_multiverse.price": "Price",
+  "cloak.anime_multiverse.price_is": "As crafting",
+  "cloak.anime_multiverse.click": "To sew",
+  "cloak.anime_multiverse.click_is": "Click a piece",
+  "cloak.anime_multiverse.squad_hint": "Click a piece to sew it"
 }

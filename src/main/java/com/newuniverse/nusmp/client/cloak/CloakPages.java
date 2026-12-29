@@ -4,6 +4,7 @@ import com.newuniverse.nusmp.client.gacha.menu.GachaCanvas;
 import com.newuniverse.nusmp.client.ui.art.ArtInk;
 import com.newuniverse.nusmp.cloak.CloakCores;
 import com.newuniverse.nusmp.cloak.CloakRules;
+import com.newuniverse.nusmp.cloak.SquadGear;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +15,7 @@ import static com.newuniverse.nusmp.client.ui.art.ArtInk.*;
 
 /** The Cloak Table screen (look: tools/cloak_ui): a tailor's bench. Linen cards for the cut, spools and buttons for the colours, an embroidery hoop for the badge, three leather pockets for cores, a needle to sew. Pure numbers, no game class. About 900 quads a frame, only for the player looking at it. */
 final class CloakPages {
-    static final int NOTHING = 0, LESS = 1, MORE = 2, SPOOL = 3, DYE = 4, CELL = 5, READY = 6, CLEAR = 7, FLIP = 8, SEW = 9, POCKET = 10, CORE = 11, HOOD = 12, MODE = 13, BACK = 14, TAKE = 15;
+    static final int NOTHING = 0, LESS = 1, MORE = 2, SPOOL = 3, DYE = 4, CELL = 5, READY = 6, CLEAR = 7, FLIP = 8, SEW = 9, POCKET = 10, CORE = 11, HOOD = 12, MODE = 13, BACK = 14, TAKE = 15, GEAR = 16, SQUAD = 17, PIECE = 18, PAGE = 19;
     static final int SHOWN = 30;
     /** One core that can go in: {@code item} for the canvas, {@code does}: its effect in words. */
     record Core(String id, Object item, String name, String does, int have) {}
@@ -40,6 +41,12 @@ final class CloakPages {
     int needCores, haveCores;
     Object[] icons = new Object[4];                                                   // wool, string, dye, core
     double sewn = -9;
+    boolean gear, gearOn;                                                             // the squad armour page is open / the server allows it
+    int squad = -1; String squadName = "", captain = "";
+    /** A material of a piece: how many of it are needed and there. */
+    record Mat(String name, int have, int need) {}
+    record Piece(Object item, String name, List<Mat> mats) { boolean ready() { return mats.stream().allMatch(m -> m.have >= m.need); } }
+    List<Piece> pieces = List.of();
     List<String> tip = List.of();
 
     CloakPages(GachaCanvas c, UnaryOperator<String> say) { this.say = say; k = new ArtInk(c, new Letters(new Sheet("cloak_table/letters", CloakAtlas.LW, CloakAtlas.LH), CloakAtlas.SIZE, CloakAtlas.CAP, CloakAtlas.SPACE, CloakAtlas.FONT)); }
@@ -58,12 +65,19 @@ final class CloakPages {
     int square() { return open < 0 && in(358.6, 132.6, 40.8, 40.8) ? (int) ((my - 132.6) / 5.1) * 8 + (int) ((mx - 358.6) / 5.1) : -1; }
     /** What lies under the mouse: kind * 1000 + number. */
     int hit() {
+        if (gearOn && in(146, 196, 52, 18)) return GEAR * 1000;
+        if (gear) {
+            if (in(349, 40, 14, 14)) return SQUAD * 1000; if (in(449, 40, 14, 14)) return SQUAD * 1000 + 1;
+            for (int i = 0; i < pieces.size(); i++) if (in(349, 61 + i * 37, 114, 35)) return PIECE * 1000 + i;
+            return NOTHING;
+        }
         for (int i = 0; i < 4; i++) if (in(21, 55 + i * 40, 108, 34)) return (mx < 75 ? LESS : MORE) * 1000 + i;
         if (canChange && in(21, 212, 108, 11)) return MODE * 1000;
         if (CloakRules.hooded(cut) && in(190, 34, 50, 17)) return HOOD * 1000;
         for (int i = 0; i < most; i++) if (in(150, 62 + i * 41, 32, 32)) return POCKET * 1000 + i;
         if (in(236, 236, 220, 22)) return SEW * 1000;
         if (open >= 0) {
+            if (offered().size() > SHOWN) { if (in(422, 38, 13, 14)) return PAGE * 1000; if (in(453, 38, 13, 14)) return PAGE * 1000 + 1; }
             if (in(352, 199, 50, 18) && open < cores.size()) return TAKE * 1000; if (in(410, 199, 50, 18)) return BACK * 1000;
             int n = offered().size(); for (int i = 0; i < SHOWN && i + scroll < n; i++) if (in(350.5 + i % 6 * 18.6, 56 + i / 6 * 18.6, 17.5, 17.5)) return CORE * 1000 + i + scroll;
             return NOTHING;
@@ -88,13 +102,17 @@ final class CloakPages {
             case HOOD -> cut = CloakRules.with(cut, CloakRules.UP, 1 - CloakRules.get(cut, CloakRules.UP));
             case POCKET -> { open = open == n ? -1 : Math.min(n, cores.size()); scroll = 0; }
             case BACK -> open = -1;
+            case GEAR -> { gear = !gear; open = -1; }
+            case SQUAD -> squad = (squad + (n == 0 ? SquadGear.squads() - 1 : 1)) % SquadGear.squads();
+            case PAGE -> scroll = Math.max(0, Math.min(maxScroll(), scroll + (n == 0 ? -SHOWN : SHOWN)));
             case TAKE -> { cores.remove(open); open = -1; }
             case CORE -> { List<Core> l = offered(); if (n < l.size()) { if (open < cores.size()) cores.set(open, l.get(n).id); else cores.add(l.get(n).id); open = -1; } }
             default -> { }
         }
         return cut != cut0 || badge != badge0 || !cores.equals(cores0);
     }
-    void scroll(int rows) { int n = offered().size(); scroll = Math.max(0, Math.min((Math.max(0, n - SHOWN) + 5) / 6 * 6, scroll + rows * 6)); }
+    void scroll(int rows) { scroll = Math.max(0, Math.min(maxScroll(), scroll + rows * 6)); }
+    private int maxScroll() { return (Math.max(0, offered().size() - SHOWN) + 5) / 6 * 6; }
 
     // ---------------------------------------------------------------- drawing
     /** A baked piece, its top left corner at (x, y). */
@@ -108,6 +126,8 @@ final class CloakPages {
         float q = Math.max((k.right - k.left) / W, (k.bottom - k.top) / H); k.pic(WOOD, false, W / 2 - W / 2 * q, H / 2 - H / 2 * q, W * q, H * q, 0, 0, 1, 1, 0xFFFFFF, 1);
         k.pic(BASE, false, 0, 0, W, H, 0, 0, 1, 1, 0xFFFFFF, 1);
         k.text(word("title"), 240, 20.8f, 13, CREAM, 0, 1, 160);
+        if (gearOn) button(148, 196, word(gear ? "gear_back" : "squad_gear"), kind == GEAR);
+        if (gear) { gearPage(t, kind, n); return; }
         k.ink(word("cut"), 75, 48.3f, 9.5f, INK, 0, 1, 110);
         for (int i = 0; i < 4; i++) {
             float y = 55 + i * 40; boolean on = (kind == LESS || kind == MORE) && n == i; if (on) bit(CloakAtlas.LIT, 12, 46 + i * 40, 0xFFFFFF, 1);
@@ -121,6 +141,26 @@ final class CloakPages {
         k.text(word("turn"), 240, 224, 6.6f, 0xE8CCA4, 0, .85f, 90);
         if (open >= 0) picker(kind, n); else { colours(kind, n); hoop(kind, n); }
         cost(t, kind == SEW);
+    }
+
+    /** The squad's four pieces: the squad on the left cards, the pieces with what each takes on the right. */
+    private void gearPage(double t, int kind, int over) {
+        k.ink(word("squad"), 75, 48.3f, 9.5f, INK, 0, 1, 110);
+        String[][] cards = {{word("squad_of"), squadName}, {word("captain"), captain}, {word("price"), word("price_is")}, {word("click"), word("click_is")}};
+        for (int i = 0; i < 4; i++) { float y = 55 + i * 40; k.ink(cards[i][0], 75, y + 13, 6.8f, SOFT, 0, 1, 90); k.ink(cards[i][1], 75, y + 25.4f, 8.4f, INK, 0, 1, 100); }
+        k.text(word("turn"), 240, 224, 6.6f, 0xE8CCA4, 0, .85f, 90);
+        k.ink(squadName, 405, 48.3f, 9, INK, 0, 1, 82);
+        int[] a = CloakAtlas.ARROW; float l = kind == SQUAD && over == 0 ? 1 : 0, r = kind == SQUAD && over == 1 ? 1 : 0;
+        k.pic(BITS, false, 352 - l, 41, 7, 11, a[0], a[1], a[2], a[3], 0xFFFFFF, 1); k.pic(BITS, false, 452 + r, 41, 7, 11, a[0] + a[2], a[1], -a[2], a[3], 0xFFFFFF, 1);
+        for (int i = 0; i < pieces.size(); i++) {
+            Piece pc = pieces.get(i); float y = 61 + i * 37; boolean on = kind == PIECE && over == i, ready = pc.ready();
+            if (on && ready) k.light(BITS, CloakAtlas.ORB, 406, y + 16, 140, 44, 0xFFBE5A, .5f);
+            bit(on ? CloakAtlas.CELL_ON : CloakAtlas.CELL, 349, y + 7, 0xFFFFFF, 1); k.c.item(pc.item, 358.5f, y + 16.5f, 15);
+            k.ink(pc.name, 371, y + 9, 6.6f, INK, -1, 1, 90);
+            for (int j = 0; j < Math.min(3, pc.mats.size()); j++) { Mat m = pc.mats.get(j); k.ink(Math.min(m.have, m.need) + "/" + m.need + " " + m.name, 371, y + 17.5f + j * 7.6f, 6, m.have >= m.need ? 0x2F6B34 : 0xA8342A, -1, 1, 90); }
+            if (on) { List<String> tl = new ArrayList<>(); tl.add(pc.name); for (Mat m : pc.mats) tl.add(Math.min(m.have, m.need) + " / " + m.need + "  " + m.name); if (!ready) tl.add(word("missing")); tip = tl; }
+        }
+        k.ink(word("squad_hint"), 338, 251, 9.5f, 0x301C18, 0, 1, 150);
     }
 
     private void pockets(double t, int over) {
@@ -144,7 +184,11 @@ final class CloakPages {
         Core c = kind == CORE && over < l.size() ? l.get(over) : open < cores.size() ? core(cores.get(open)) : null;
         if (c != null) { k.ink(c.name, 405, 161, 8, INK, 0, 1, 112); List<String> w = wrap(c.does, 6.8f, 112); for (int i = 0; i < Math.min(3, w.size()); i++) k.ink(w.get(i), 405, 171 + i * 8.6f, 6.8f, 0x2C6E74, 0, 1, 114); }
         else if (!l.isEmpty()) k.ink(word("one_each"), 405, 171, 6.8f, SOFT, 0, 1, 112);
-        if (l.size() > SHOWN) k.ink((scroll / SHOWN + 1) + " / " + ((l.size() - 1) / SHOWN + 1), 459, 48, 6.4f, SOFT, 1, 1, 30);
+        if (l.size() > SHOWN) {      // the page, with an arrow on each side to flip it (the wheel still moves a row)
+            k.ink(((scroll + SHOWN - 1) / SHOWN + 1) + " / " + ((maxScroll() + SHOWN - 1) / SHOWN + 1), 444, 48, 6.4f, SOFT, 0, 1, 20);
+            int[] a = CloakAtlas.ARROW; float lf = kind == PAGE && over == 0 ? 1 : 0, rt = kind == PAGE && over == 1 ? 1 : 0;
+            k.pic(BITS, false, 426 - lf, 40.5f, 6, 9, a[0], a[1], a[2], a[3], 0xFFFFFF, 1); k.pic(BITS, false, 456 + rt, 40.5f, 6, 9, a[0] + a[2], a[1], -a[2], a[3], 0xFFFFFF, 1);
+        }
         if (open < cores.size()) button(352, 198, word("take_out"), kind == TAKE); button(410, 198, word("back"), kind == BACK);
     }
     List<String> wrap(String s, float size, float room) {

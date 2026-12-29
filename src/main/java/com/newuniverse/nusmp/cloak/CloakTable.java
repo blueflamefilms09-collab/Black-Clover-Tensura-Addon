@@ -19,6 +19,7 @@ import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -52,12 +53,54 @@ public final class CloakTable {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    static void payloads(RegisterPayloadHandlersEvent e) { e.registrar("1").playToServer(Sew.TYPE, Sew.STREAM_CODEC, CloakTable::handle); }
+    /** One piece of a squad's armour: {@link SquadGear}. */
+    public record Gear(BlockPos at, int squad, int piece) implements CustomPacketPayload {
+        public static final Type<Gear> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "cloak_gear"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Gear> STREAM_CODEC = StreamCodec.of((b, g) -> { b.writeBlockPos(g.at); b.writeByte(g.squad); b.writeByte(g.piece); }, b -> new Gear(b.readBlockPos(), b.readByte(), b.readByte()));
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    static void payloads(RegisterPayloadHandlersEvent e) {
+        var r = e.registrar("1"); r.playToServer(Sew.TYPE, Sew.STREAM_CODEC, CloakTable::handle); r.playToServer(Gear.TYPE, Gear.STREAM_CODEC, CloakTable::handleGear);
+    }
+
+    private static boolean mayUse(ServerPlayer p, BlockPos at) {
+        if (p.isSpectator() || !p.isAlive() || p.getCooldowns().isOnCooldown(CLOAK.get())) return false;
+        boolean near = p.canInteractWithBlock(at, 4) && p.level().isLoaded(at) && p.level().getBlockState(at).getBlock() instanceof CloakTableBlock;
+        return near || p.hasPermissions(2);                                          // admins may open the screen anywhere (/multiverse menu cloak_table)
+    }
+
+    private static void handleGear(Gear g, IPayloadContext c) {
+        if (!(c.player() instanceof ServerPlayer p) || !mayUse(p, g.at)) return;
+        p.getCooldowns().addCooldown(CLOAK.get(), 5);
+        String wrong = gear(p, g.squad, g.piece);
+        if (wrong != null) p.displayClientMessage(Component.translatable("cloak.anime_multiverse." + wrong), true);
+    }
+
+    /** One of {@code what} out of {@code stacks}; false if there is none. */
+    public static boolean takeOne(List<ItemStack> stacks, Ingredient what) {
+        for (ItemStack s : stacks) if (!s.isEmpty() && what.test(s)) { s.shrink(1); return true; }
+        return false;
+    }
+
+    /** A squad piece for the ingredients of its crafting recipe; nothing is taken unless everything is there. The answer: null, or what is wrong. */
+    static String gear(ServerPlayer p, int squad, int piece) {
+        if (!CloakConfig.squadGear() || !SquadGear.exists(squad, piece)) return "off";
+        var recipe = p.server.getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, SquadGear.item(squad, piece))).orElse(null);
+        if (recipe == null) return "off";                                            // a datapack took the recipe away: the table does not sew it either
+        List<Ingredient> need = recipe.value().getIngredients().stream().filter(i -> !i.isEmpty()).toList();
+        if (!p.isCreative()) {
+            List<ItemStack> trial = p.getInventory().items.stream().map(ItemStack::copy).toList();
+            for (Ingredient i : need) if (!takeOne(trial, i)) return "missing";
+            for (Ingredient i : need) takeOne(p.getInventory().items, i);
+        }
+        p.getInventory().placeItemBackInInventory(recipe.value().getResultItem(p.registryAccess()).copy());
+        p.level().playSound(null, p.blockPosition(), SoundEvents.UI_LOOM_TAKE_RESULT, SoundSource.PLAYERS, 1, 1);
+        return null;
+    }
 
     private static void handle(Sew s, IPayloadContext c) {
-        if (!(c.player() instanceof ServerPlayer p) || p.isSpectator() || !p.isAlive() || p.getCooldowns().isOnCooldown(CLOAK.get())) return;
-        boolean near = p.canInteractWithBlock(s.at, 4) && p.level().isLoaded(s.at) && p.level().getBlockState(s.at).getBlock() instanceof CloakTableBlock;
-        if (!near && !p.hasPermissions(2)) return;                                    // admins may open the screen anywhere (/multiverse menu cloak_table)
+        if (!(c.player() instanceof ServerPlayer p) || !mayUse(p, s.at)) return;
         p.getCooldowns().addCooldown(CLOAK.get(), 5);
         String wrong = sew(p, s.design, s.change);
         if (wrong != null) p.displayClientMessage(Component.translatable("cloak.anime_multiverse." + wrong), true);

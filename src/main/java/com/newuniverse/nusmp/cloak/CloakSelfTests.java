@@ -27,9 +27,24 @@ final class CloakSelfTests {
             return none.isEmpty() ? Result.ok(CloakCores.all().size() + " cores and parts exist") : Result.fail("no such item: " + none);
         });
         SelfTests.register("cloak.sew", CloakSelfTests::sew);
+        SelfTests.register("cloak.gear", CloakSelfTests::gear);
     }
 
     private static final String EARTH = "anime_multiverse:spirit_core_earth", WIND = "anime_multiverse:spirit_core_wind", DEVIL = "anime_multiverse:devil_core_lucifero";
+
+    private static Result gear(MinecraftServer s) {
+        for (int q = 0; q < SquadGear.squads(); q++) for (int i = 0; i < 4; i++)
+            if (s.getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", SquadGear.item(q, i))).isEmpty()) return Result.fail("no recipe for " + SquadGear.item(q, i));
+        var p = FakePlayerFactory.get(s.overworld(), new GameProfile(UUID.nameUUIDFromBytes("cloak_geartest".getBytes()), "[cloak_geartest]")); var bag = p.getInventory();
+        try {
+            p.setGameMode(GameType.SURVIVAL); bag.clearContent(); if (!CloakConfig.squadGear()) return Result.ok("squad gear is off");
+            bag.add(new ItemStack(Items.BLACK_WOOL, 7));                                   // the Black Bull robe: 7 black wool and 1 leather
+            if (!"missing".equals(CloakTable.gear(p, 4, 1)) || CloakTable.wool(p) != 7) return Result.fail("sewn, or wool taken, without the leather");
+            bag.add(new ItemStack(Items.LEATHER)); String wrong = CloakTable.gear(p, 4, 1); if (wrong != null) return Result.fail("not sewn: " + wrong);
+            if (CloakTable.wool(p) != 0 || CloakTable.core(p, "minecraft:leather") != 0 || CloakTable.core(p, "anime_multiverse:black_bull_robe") != 1) return Result.fail("the wrong price or piece");
+            return Result.ok("36 squad pieces have recipes; one sewn at its recipe's price");
+        } finally { bag.clearContent(); }
+    }
 
     private static Result sew(MinecraftServer s) {
         var p = FakePlayerFactory.get(s.overworld(), new GameProfile(UUID.nameUUIDFromBytes("cloak_selftest".getBytes()), "[cloak_selftest]")); var bag = p.getInventory();
