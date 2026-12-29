@@ -249,7 +249,7 @@ public final class StarGame {
         for (StarPaneBook.Pane pane : panes) {
             ServerLevel lv = levelOf(server, pane.dim);
             Entity e = lv == null ? null : lv.getEntity(pane.entity);
-            if (e instanceof MagicPropEntity m && !m.isRemoved()) m.discard();
+            if (e instanceof MagicPropEntity m && !m.isRemoved()) { m.discard(); StarFx.paneGone(lv, pane.geom); }
         }
     }
 

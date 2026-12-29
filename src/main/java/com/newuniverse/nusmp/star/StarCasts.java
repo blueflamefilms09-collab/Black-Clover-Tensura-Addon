@@ -137,9 +137,10 @@ public final class StarCasts {
 
     private static List<StarNodes.Node> take(Ctx c, int n) {
         String[] why = {""};
-        List<StarNodes.Node> q = StarGame.quartet(c.caster, n, why);
-        if (q == null) c.fail(why[0]);
-        return q;
+        List<StarNodes.Node> q = new ArrayList<>();
+        boolean ok = com.newuniverse.nusmp.vfx.SpellArts.during(null, () -> { List<StarNodes.Node> hung = StarGame.quartet(c.caster, n, why); return hung != null && q.addAll(hung); });      // stars hung now stay seen: only the pane has a drawing in its place
+        if (!ok) c.fail(why[0]);
+        return ok ? q : null;
     }
 
     // ------------------------------------------------------------------------------------------------ Quartile Scutum and Quintile: Atrum Scutum
@@ -158,6 +159,7 @@ public final class StarCasts {
             List<StarPaneBook.Pane> old = new ArrayList<>(StarGame.PANES.add(body.getUUID(), c.caster.getUUID(), StarGame.dimOf(level), geom, StarRules.panePool(c.tier.hit, stars), level.getGameTime() + lifeTicks));
             StarGame.discardPanes(level.getServer(), old);
             c.circle(0.8f);
+            StarFx.pane(level, id, geom, lifeTicks);
             links(new StarFx.Budget(), level, loop, 24);
             return true;
         });
