@@ -174,7 +174,7 @@ final class CrystalSpells extends MagicArt {
             case BEAM -> beamShot(m, t, dur, len);
             case SHATTER -> seed(m, t, dur, len);
             case CAGE -> seed(m, t, dur, len);
-            case STEP -> step(m, t, dur, len);
+            case STEP -> { step(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); }
             case CANNON -> cannon(m, t, dur, len);
             default -> { return false; }
         }

@@ -15,6 +15,17 @@ final class OwnEye {
             m.pos[i] = ex + x * k; m.pos[i + 1] = ey + y * k; m.pos[i + 2] = ez + z * k;
         }
     }
+    /** The same for a drawing round a body, for the one inside it only. */
+    static void round(MagicMesh m, float g) { if (Math.abs(m.eye(0)) < 0.9f && Math.abs(m.eye(2)) < 0.9f) out(m, 0, g); }
+    /** Armour that grows on the skin: its wearer sees it, and after twenty ticks it sinks to the lower edge of their view and turns pale. */
+    static void worn(MagicMesh m, float g, float t, float dur) {
+        if (Math.abs(m.eye(0)) > 0.9f || Math.abs(m.eye(2)) > 0.9f) return; out(m, 0, g);
+        float s = 0.75f * MagicMesh.smooth(MagicMesh.clamp((t - 20) / 12)); for (int i = 1, n = m.quads() * 12; i < n; i += 3) m.pos[i] -= s; calm(m, t, dur);
+    }
+    /** {@link #ahead} for something that stays on the ground for long: only for a moment, for it really lies behind them. */
+    static void glimpse(MagicMesh m, float t, float len, float gap) {
+        if (!arrived(m, len)) return; ahead(m, 0, len, gap); float k = 1 - MagicMesh.clamp((t - 10) / 6); for (int i = 0, n = m.quads() * 4; i < n; i++) m.col[i] = m.col[i] & 0xFFFFFF | (int) ((m.col[i] >>> 24) * k) << 24;
+    }
     /** Has the one who looks just dashed to the end of this cast? */
     static boolean arrived(MagicMesh m, float len) { return len > 3 && Math.abs(m.eye(0) - len) < 0.9f && Math.abs(m.eye(2)) < 0.7f; }
     /** Who dashed sees the drawing of the way run on ahead, from {@code gap} blocks before them. */
