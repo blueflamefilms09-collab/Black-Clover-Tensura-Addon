@@ -16,7 +16,9 @@ class SlashSpells extends MagicArt {
     static float low = -1.465f; static boolean own;
 
     /** Slash Magic's pages; those of Sword Magic ({@link SwordSpells}) are drawn here too, under the numbers behind them. */
-    private static final String[] PAGES = {"ultimate_slash", "rending_cut", "razor_flurry", "lunatic_slash", "ripper_dash", "adaptive_edge", "ripper_cut", "slash_wave", "cross_slash", "crescent_salvo", "severing_line", "blade_cyclone", "hamstring_cut", "reaper_field", "final_slash", "death_scythe"};
+    private static final String[] PAGES = {"ultimate_slash", "rending_cut", "razor_flurry", "lunatic_slash", "ripper_dash", "adaptive_edge", "ripper_cut", "slash_wave", "cross_slash", "crescent_salvo", "severing_line", "blade_cyclone", "hamstring_cut", "reaper_field", "final_slash", "death_scythe", "forearm_blades", "edge_guard", "parrying_blades"};
+    /** The pages from here on are no cuts at somebody: they stand round the one who casts them. */
+    private static final int GUARDS = 16;
     static final int BLADE_FLURRY = 14, SWORD_STEP = 15, CRESCENT_WAVE = 16, RISING_CLEAVE = 17, FINAL = 18, SCYTHE = 19, ORIGIN_FLASH = 20, BARRAGE = 21, EON = 22, SOVEREIGN = 23;
     /** The reach each page is sent with in spell_arts.txt: a cast that got that far met nobody, so nothing is cut open. 99 = it is always sent to somebody. */
     private static final float[] REACH = {0, 4, 3, 10, 10, 99, 7, 24, 20, 20, 14, 5, 24, 0, 4, 6, 24, 4.5f, 20, 7, 16, 18, 28, 20};
@@ -26,24 +28,24 @@ class SlashSpells extends MagicArt {
     private static boolean on(int n) { return n == 4 || n == 10 || n == SWORD_STEP || n == FINAL || n >= ORIGIN_FLASH; }
     private static final float WOUND = 0.6f, WOUND_TICKS = 26;
     /** Is there somebody at the end of the cast? */
-    private static boolean met;
+    static boolean met;
 
     @Override String[] pages() { return PAGES; }
     private static int number(int spell) { return spell < BLADE_FLURRY ? spell : spell - BLADE_FLURRY + FINAL; }
-    @Override float blow(int spell, float dur) { return blows(number(spell), dur); }
+    @Override float blow(int spell, float dur) { return spell >= GUARDS ? -1 : blows(number(spell), dur); }
     /** The great cuts turn the world black and pale gold: the Ultimate's one stroke, Final Slash, the Death Scythe, and Licht's three. The packet of the wound alone never does. */
-    @Override ScreenColours colours(int spell, float dur) { return twoTones(number(spell), dur); }
+    @Override ScreenColours colours(int spell, float dur) { return spell >= GUARDS ? null : twoTones(number(spell), dur); }
     static ScreenColours twoTones(int n, float dur) {
         float at = n == 0 ? 139 : n == FINAL ? 1 : n == SCYTHE ? 4 : n == ORIGIN_FLASH ? 1.5f : n == BARRAGE ? 10.5f : n == EON ? 5.5f : -1;
         return at < 0 || at >= dur || dur <= WOUND_TICKS ? null : new ScreenColours(at, 14, 0x08070A, 0xFFEFC4);
     }
     static float blows(int n, float dur) { return on(n) && dur <= WOUND_TICKS || BLOW[n] >= dur ? -1 : BLOW[n]; }
-    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { return draw(m, number(spell), t, dur, len, p); }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { return spell < GUARDS && draw(m, number(spell), t, dur, len, p); }
     static boolean draw(MagicMesh m, int n, float t, float dur, float len, float p) {
         begin(m, -1.465f); if (t <= 0 || t >= dur) return true; boolean wound = on(n) && p <= WOUND; met = (wound || !on(n)) && len < REACH[n] - 0.05f;
         if (wound) wound(m, n, t, len); else if (n >= FINAL) great(m, n, t, dur, len); else page(m, n, t, dur, len); return true;
     }
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { begin(m, 0.015f); met = false; if (t > 0 && t < dur) { if (spell == 0) heaven(m, t, dur, r); else page(m, spell, t, dur, r); } return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { begin(m, 0.015f); met = false; if (t > 0 && t < dur) { if (spell == 0) heaven(m, t, dur, r); else if (spell == GUARDS) arms(m, t, dur); else if (spell == GUARDS + 1) guard(m, t, dur); else if (spell == GUARDS + 2) parry(m, t, dur); else page(m, spell, t, dur, r); } return true; }
     /** What a cut that runs on leaves in the first body on its way, the moment it gets there. */
     private static void wound(MagicMesh m, int n, float t, float len) {
         if (!met) return; if (n == SOVEREIGN || n == SWORD_STEP) ink = STEEL; float[] c = n < FINAL ? CUTS[n][0] : GREAT[n - FINAL + 1][0]; float k = t - c[0], chest = low + 1.27f; aim(c);
@@ -242,13 +244,13 @@ class SlashSpells extends MagicArt {
     // ------------------------------------------------------------------ the wound
     private static float lx, ly, lz, ex, ey, ez, wx, wy, wz, dx, dy, dz; private static boolean straight;
     /** The wound lies on the swing that is set now, r out from its middle. */
-    private static void bent() { straight = false; }
+    static void bent() { straight = false; }
     /** The wound stands along a line: from, to, the way it opens, the way it goes down. */
-    private static void line(float x0, float y0, float z0, float x1, float y1, float z1, float ax, float ay, float az, float bx, float by, float bz) { straight = true; lx = x0; ly = y0; lz = z0; ex = x1 - x0; ey = y1 - y0; ez = z1 - z0; wx = ax; wy = ay; wz = az; dx = bx; dy = by; dz = bz; }
+    static void line(float x0, float y0, float z0, float x1, float y1, float z1, float ax, float ay, float az, float bx, float by, float bz) { straight = true; lx = x0; ly = y0; lz = z0; ex = x1 - x0; ey = y1 - y0; ez = z1 - z0; wx = ax; wy = ay; wz = az; dx = bx; dy = by; dz = bz; }
     /** s along the wound 0..1 (between the angles a0 and a1 on a swing), w across it, d down into it. */
     private static void spot(float s, float a0, float a1, float r, float w, float d) { if (straight) { px = lx + ex * s + wx * w + dx * d; py = Math.max(low, ly + ey * s + wy * w + dy * d); pz = lz + ez * s + wz * w + dz * d; } else { float a = mix(a0, a1, s); at(a, reach(a, r) + d, w); } }
     /** on 0..1 how far it has run, open 0..1.3 how far it stands open, broad = half its breadth, deep = how far down it goes. */
-    private static void rift(MagicMesh m, float a0, float a1, float r, float on, float open, float broad, float deep, float t, int cols, int salt) {
+    static void rift(MagicMesh m, float a0, float a1, float r, float on, float open, float broad, float deep, float t, int cols, int salt) {
         if (on <= 0.02f || open <= 0.01f) return; cols = m.some(cols, 5); float s0 = 0.5f - 0.5f * on, s1 = 0.5f + 0.5f * on; int lights = calmly ? 0 : cols * 2 / 3;
         for (int part = 0; part < 3; part++) {        // the dark with its walls, then the lips, then the light that spills over them
             for (int side = part == 0 ? 0 : -1; side < 2; side += part == 0 ? 2 : 2) { for (int i = 0; i <= cols; i++) { float f = i / (float) cols, u = 2 * f - 1, s = mix(s0, s1, f), body = (float) Math.pow(Math.max(0, 1 - u * u), 0.7f), w = broad * open * body, wl = w * jag(i, salt), wr = w * jag(i, salt + 1), lip = (0.05f * broad + 0.10f * w) * body;
@@ -260,17 +262,17 @@ class SlashSpells extends MagicArt {
         for (int i = 0; i < lights; i++) { float s = mix(s0, s1, (i + rnd(i, salt + 8)) / lights), u = (s - 0.5f) * 2 / on, body = (float) Math.pow(Math.max(0, 1 - u * u), 0.7f), w = broad * open * body * 1.1f * (rnd(i, salt + 9) - 0.5f), d = deep * body * (0.25f + 0.6f * rnd(i, salt + 10)); float drift = 0.05f * sin(t * 0.2f + i); spot(s, a0, a1, r, w, d); float x = px, y = py, z = pz, b = 0.6f + 0.4f * sin(t * 0.9f + 2.1f * i); if (i % 3 == 0) { spot(Math.min(s1, s + 0.05f + 0.06f * rnd(i, salt + 11)), a0, a1, r, w * 0.8f + drift, d); needle(m, x, y, z, px - x, py - y, pz - z, 0.014f * broad + 0.008f, 0.6f, ink[4], ink[1], false); } else m.sprite(SOFT, true, x, y, z, (0.05f + 0.10f * rnd(i, salt + 12)) * (0.5f + 0.5f * broad), 0, alpha(i % 3 == 1 ? ink[0] : ink[2], body * b)); }
     }
     /** Torn in long pieces, a few of them much longer than the others. */
-    private static boolean calmly;
-    private static float jag(int i, int salt) { float a = rnd(i, salt), b = rnd(i / 3, salt + 2); if (calmly) return 0.62f + 0.40f * a; return 0.42f + 0.50f * a + (a > 0.78f ? 0.65f : 0) + 0.25f * b; }
+    static boolean calmly;
+    static float jag(int i, int salt) { float a = rnd(i, salt), b = rnd(i / 3, salt + 2); if (calmly) return 0.62f + 0.40f * a; return 0.42f + 0.50f * a + (a > 0.78f ? 0.65f : 0) + 0.25f * b; }
     /** Pieces of the picture that break out of the lips: thin plates, bright on one edge, they turn and fall. */
-    private static void shards(MagicMesh m, float a0, float a1, float r, float k, float broad, int many, int salt) {
+    static void shards(MagicMesh m, float a0, float a1, float r, float k, float broad, int many, int salt) {
         if (k <= 0) return; many = m.some(many, 3); for (int i = 0; i < many; i++) { float life = 9 + 9 * rnd(i, salt), q = k / life; if (q >= 1) continue; float side = i % 2 == 0 ? 1 : -1, go = ease(q) * broad * (1.0f + 2.4f * rnd(i, salt + 1)); spot(0.1f + 0.8f * (i + rnd(i, salt + 2)) / many, a0, a1, r, side * (broad * 0.5f + go), -broad * 1.2f * ease(q) * rnd(i, salt + 3)); float y = py - 0.010f * k * k * rnd(i, salt + 4), h = broad * (0.08f + 0.20f * rnd(i, salt + 5)) * (1 - q * q), a = i + k * 0.35f * side, b = 0.7f * i + k * 0.22f; if (y < low) continue;
             float ux = cos(a), uy = sin(a), uz = 0.4f * sin(b), ox = -0.17f * sin(a) * cos(b), oy = 0.17f * cos(a) * cos(b), oz = 0.17f * sin(b); int c0 = blend(ink[0], ink[2], 0.5f + 0.5f * sin(b * 2)), c1 = blend(ink[1], ink[3], 0.5f - 0.5f * sin(b * 2));
             m.node(px - ux * h, y - uy * h, pz - uz * h, .5f, .5f, c0); m.node(px - ux * h, y - uy * h, pz - uz * h, .5f, .5f, c0); m.node(px + ox * h, y + oy * h, pz + oz * h, .5f, .5f, c0); m.node(px - ox * h * 0.6f, y - oy * h * 0.6f, pz - oz * h * 0.6f, .5f, .5f, c1); m.node(px + ux * 1.3f * h, y + uy * 1.3f * h, pz + uz * 1.3f * h, .5f, .5f, c1); m.node(px + ux * 1.3f * h, y + uy * 1.3f * h, pz + uz * 1.3f * h, .5f, .5f, c1); m.net(SOFT, false, 2); }
     }
     private static float jolt(float k) { return k < 0 ? 0 : 0.35f * (float) Math.exp(-0.45f * k) * cos(k * 2.6f); }
     /** Runs open in two ticks, a jolt, then it claps shut in two. */
-    private static float gape(float k, float shut) { return k <= 0 ? 0 : ease(k / 1.8f) * (1 + jolt(k - 1.2f)) * (1 - clamp((k - shut) / 2.2f) * clamp((k - shut) / 2.2f)); }
+    static float gape(float k, float shut) { return k <= 0 ? 0 : ease(k / 1.8f) * (1 + jolt(k - 1.2f)) * (1 - clamp((k - shut) / 2.2f) * clamp((k - shut) / 2.2f)); }
     /** The clap: light runs along the closed line, dust of light falls out of it. */
     private static void clap(MagicMesh m, float a0, float a1, float r, float k, float big, int many, int salt) {
         if (k <= 0 || k > 14) return; many = m.some(many, 2); float g = ease(k / 1.6f), end = 1 - smooth((k - 0.6f) / 3.4f); int cols = big < 1 ? 7 : 20; if (end > 0) for (int pass = 0; pass < 2; pass++) { for (int i = 0; i <= cols; i++) { float f = i / (float) cols; spot(f, a0, a1, r, 0, 0); float x = px, y = py, z = pz; spot(f + 0.01f, a0, a1, r, 0, 0); wide(m, x, y, z, px - x, py - y, pz - z, big * (pass == 0 ? 0.07f : 0.028f) * end * (0.5f + rnd(i, salt)) * (float) Math.pow(Math.max(0, sin(PI * f)), 0.4f) * smooth((g * 1.1f - Math.abs(2 * f - 1)) * 6), pass == 0 ? ink[2] : ink[0]); } m.net(SOFT, false, 2); }
@@ -350,5 +352,27 @@ class SlashSpells extends MagicArt {
         ink = STEEL; float[] c = GREAT[6][0]; float k = t - c[0], q = k - 0.6f, front = 3 + 7 * Math.max(0, q), shut = smooth((t - dur + 9) / 8), chest = low + 1.27f; aim(c); gust(m, k, 5, 30, 14, 90); sweep(m, c, t, 1, 2.0f, 60); if (q <= 0) return;
         float left = 1 - smooth((q - 1.8f) / 2.4f); if (left > 0) thrown(m, q + 0.4f, 0, low + 2.2f, 0, 0, -1.40f, Math.min(front, len), 2.5f, 1.7f, left, 0.8f, 160); standing(m, q - 1.2f, t, Math.min(14, Math.max(5, len - 0.5f)), 11, 0.85f, 200);
         trench(m, 0, 1.6f, Math.min(len, front), 0.26f, 1 - smooth((q - 7) / 13), shut, 400); plume(m, 0, q, 7, 1.6f, len, 1.6f, 44, 20, 410);
+    }
+
+    // ------------------------------------------------------------------ the edges that stay with him
+    /** Forearm Blades: the edge runs out of both forearms at once, a short cut to each side; the blades themselves are worn and stay as they are. */
+    private static void arms(MagicMesh m, float t, float dur) {
+        met = true; for (int s = -1; s < 2; s += 2) { float k = t - (s < 0 ? 0.4f : 1.6f); if (k < -1) continue;
+            swing(0.10f, low + (own ? 0.95f : 1.12f), 0.36f * s, 0.55f * s, s > 0 ? 0.75f : 2.40f, -1.9f, 1.5f, 2.2f); stroke(m, k, 1.75f, 0.62f, -0.10f, 0.8f, 3.2f, 60 + 40 * (s + 1)); gust(m, k, 1.5f, 14, 7, 62 + 40 * (s + 1));
+            sparks(m, 0.55f, low + 0.95f, 0.55f * s, k - 0.5f, 22, 10, 0.16f, 64 + 40 * (s + 1)); }
+        met = false;
+    }
+    /** One edge that stands in the air: hollow like the cut, with the hair of white on its outside. */
+    private static void still(MagicMesh m, float half, float out, float wide, float gone, int cols) { body(m, -half, half, out, wide, 0.25f * wide, -0.09f * wide, gone, ink[2], ink[3], 1, cols, 1); body(m, -half * 0.96f, half * 0.96f, out, 0.55f * wide, 0.10f * wide, 0.06f * wide, gone, ink[0], ink[2], 0.95f, cols, 1); razor(m, -half, half, out + 0.01f, 0.020f * wide, gone, cols, 1); }
+    /** Edge Guard: four edges leave his hands and stand round him with their cutting side outwards; whoever hits him hits them. They go round slowly and at the end run outwards and tear. */
+    private static void guard(MagicMesh m, float t, float dur) {
+        int cols = m.some(14, 7); for (int i = 0; i < 4; i++) { float q = t - 0.8f * i, on = ease(q / 4), off = clamp((t - dur + 7) / 6), beat = 0.05f * sin(t * 0.16f + 1.57f * i), a = 1.57f * i + 0.055f * t + 1.4f * (1 - on), lean = own ? 0.12f * (i % 2 == 0 ? 1 : -1) : 1.05f * (i % 2 == 0 ? 1 : -1); if (q <= 0) continue;
+            swing(0, low + (own ? 0.98f : 1.05f) + beat, 0, a, lean, -0.7f, 0.7f, 1); still(m, 0.62f * on, 0.55f + 0.85f * on + 0.9f * off * off, 0.42f * on, off, cols);
+            for (int j = 0; j < 3; j++) { float w = 0.75f + 0.35f * j, back = 0.35f + 0.25f * rnd(j + 3 * i, 71); at(-w, 1.36f, 0.10f * (j - 1)); float x = px, y = py, z = pz; at(-w - back, 1.36f, 0.10f * (j - 1)); needle(m, x, y, z, px - x, py - y, pz - z, 0.012f * on * (1 - off), 0.2f, ink[3], ink[1], false); } }
+    }
+    /** Parrying Blades: his hands are too quick to be seen, only the edges are: a short cut every two ticks, to every side, a little further out than his arms reach. */
+    private static void parry(MagicMesh m, float t, float dur) {
+        int last = (int) ((dur - 7) / 2); for (int i = Math.max(0, (int) (t / 2) - 4); i <= last; i++) { float k = t - 0.4f - 2 * i; if (k <= 0) break; if (k > 7) continue; float a = 2.4f * i + 0.5f * rnd(i, 81), tilt = (i % 2 == 0 ? 0 : PI) + 1.7f * (rnd(i, 82) - 0.5f), out = 2.0f + 0.7f * rnd(i, 83);
+            swing(0, low + 1.15f + 0.5f * (rnd(i, 84) - 0.4f), 0, a, tilt, -1.05f, 0.85f, 1.6f); stroke(m, k, out, 0.62f, -0.10f, 0.35f, 1.8f, 85 + 20 * i); if (i % 3 == 0) gust(m, k, out, 10, 5, 87 + 20 * i); }
     }
 }
