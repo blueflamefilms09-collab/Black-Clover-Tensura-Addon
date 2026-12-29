@@ -473,3 +473,20 @@ frozen_instant TIME_STASIS=burst*0.715
 dial_back TIME_REWIND=zone*3
 slow_hour TIME_CLOCK=zone*1.43
 chrono_anastasis_ward TIME_ACCEL=zone TIME_REWIND=burst
+@ bubble book_bubble
+bubble_strike BUBBLE_FX1=cast:20 MAGIC_CIRCLE_EXPLOSION=hide
+bubble_barrage BUBBLE_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@20>*0.6:24
+bubble_trap BUBBLE_FX1=cast:12 BUBBLE_FX2=zone BUBBLE_FX3=burst:22
+bubble_burst BUBBLE_FX2=zone:16 BUBBLE_FX3=burst
+bubble_ride BUBBLE_FX3=burst:22 BUBBLE_FX1=cast:16 +front:60
+bubble_barrier BUBBLE_FX2=front BUBBLE_FX3=burst
+foam_blind BUBBLE_FX1=cast:30
+bubble_skin BUBBLE_FX3=burst:30
+bubble_refresher BUBBLE_FX2=front BUBBLE_FX3=hide
+bubble_mines BUBBLE_FX2=zone BUBBLE_FX3=burst
+great_bubble BUBBLE_FX2=zone! BUBBLE_FX3=burst +cast@20:18
+rainbow_cocoon BUBBLE_FX2=zone BUBBLE_FX3=burst
+soap_slide BUBBLE_FX1=cast:30
+bubble_whirl BUBBLE_FX2=zone*3
+bubble_bath ELF_CIRCLE=zone*3:40
+ultimate_bubble BUBBLE_FX2=hide BUBBLE_FX3=hide +zone~s +burst~0*0.3:60 +zone~10*0.4667:40 +zone~20*0.4667:40
