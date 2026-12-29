@@ -43,6 +43,20 @@ Next to other magics: Plant is sunny, orange and gold; Briar is thorns; this one
 | petal_step | up to 9 blocks at once, cuts what stands in the line | the ride is drawn over 5 ticks (2 to 7); 42 ticks |
 | beautifying_bloom | heals friends within 8 blocks | pool of 8 blocks; 74 ticks (server's picture 50 and 26) |
 | blossom_blessing | 400 ticks on himself | 84 ticks in the film; in the game the middle runs on, the blossom opens with each real blow |
+| everlasting_sakura_grove | aim up to 20, radius 10, 300 ticks, a pulse every 20; the server places four real trees (4 logs and leaves) 8 blocks from the middle, angles k * 90 degrees + 0.6 rad in world directions | four drawn trees on exactly these places, up at 12, in flower at 20; one gust through the grove with every pulse; all let go 30 ticks before the end. 156 ticks in the film, 300 in the game (`dur` stretches it) |
+| petal_burst | at once, radius 3.5, up to 4 foes, pushes 0.9 | the petals lie flat, 3.9 blocks out, at 5; 44 ticks. The hit falls on tick 0, five ticks before the picture |
+| blossom_spring | leap 1.1 forward and 0.9 up, then slow falling for 2 seconds | the flight is worked out from these numbers: top 4.9 blocks at 11, back on the ground 12 blocks further at 42; 66 ticks |
+| sakura_lance | a line of 16 blocks, width 1.2, up to 6 foes, blinds 40 | the point is at 16.6 blocks on tick 5, opens at 13; 46 ticks |
+| petal_cyclone | at once, radius 5, up to 6 foes, pushes 0.9, blinds 50 | bands out to 5 blocks at 9, they fly off at 13; 44 ticks |
+| scent_of_spring | friends within 6 blocks, 8 % life, Speed II and Regeneration for 100 ticks | five curls, 4 to 5 blocks long, on fixed ways; 72 ticks |
+| falling_petal_rain | aim, radius 6, 80 ticks, a pulse every 20, blinds 30 | cloud closed at 6, petals land from 10 on over the whole 6 blocks, dry at 88; 116 ticks |
+| ultimate_cherryblossom | wind-up 140, radius 18 round himself, three blows at 0, 10 and 20 ticks after it, throws back 0.6 and up 0.55 | sea closed at 43, waves full at 112, they fall 133 to 140, surges at 140, 150, 160 out to 17.8 blocks; 206 ticks. `HqCherryMore.BLOW` is the blow; a server setting can stretch the wind-up, then this one number has to follow |
+
+## Wiring notes for the last eight
+- **Grove**: the real trees of the server and the drawn ones would stand in the same place. Either the drawing leaves out trunk and crown there (`tree`), or the server places no blocks. The owner decides; nothing was changed. The server counts the angles in world directions, so this drawing must not be turned with the caster.
+- **Spring**: the drawing stays where he jumped off; the flight in it is the worked-out one. Whoever bumps into a wall or keeps walking leaves the drawn path; the blossom under his feet and the landing would then have to be drawn at him.
+- **Scent**: the curls go fixed ways. If the server sent the places of the friends that were healed (up to five), each curl could go round a real one (`WAY`, `END`).
+- **Ultimate**: a cancelled wind-up needs an early end; it is not drawn.
 
 ## Not known
 - No picture of any of the three spells could be opened (the wiki, fandomwire, anibase and Anime News Network refuse reading; the one still found, episode 78, shows no petals). Colour and shape of his petals, whether he opens a fan, and how he moves while casting are therefore not confirmed. The great fan comes from the mod's own page text.

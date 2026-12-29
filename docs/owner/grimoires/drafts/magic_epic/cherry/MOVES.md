@@ -356,3 +356,275 @@ His own view:
 | 54 | EASEINOUTSINE | 0/0 | 0/0 | -94/23/9 | -94/-21/-8 | 0 | 0 |
 | 66 | EASEINOUTSINE | 0/0 | 0/0 | -94/23/9 | -94/-21/-8 | 0 | 0 |
 | 83 | LINEAR | 0/0 | 0/0 | -36/0/21 | -36/0/-21 | 0 | 0 |
+
+## Everlasting Sakura Grove (`poses/everlasting_sakura_grove`)
+One long stroke from low left to high right, as with a brush; then both arms go up and the trees flower (14). With each turn, every 20 ticks, the right hand sweeps from one tree over to the one across from it. In the game the sweeps go on to tick 270; if he does something else the spell runs without him.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+| 4 | EASEINQUAD | 10/-14 | 16/24 | -10/-54/-31 | 9/0/-21 | -14 | 14 |
+| 9 | EASEOUTCUBIC | -14/18 | -4/-26 | -104/50/26 | 9/0/-21 | -22 | 20 |
+| 14 | EASEOUTCUBIC | -20/0 | -10/0 | -94/63/48 | -94/-63/-48 | -12 | 12 |
+| 20 | EASEINQUAD | -4/8 | 0/-14 | -101/32/13 | -34/0/-48 | -16 | 14 |
+| 27 | EASEOUTCUBIC | 0/-12 | 6/20 | -74/37/16 | -23/0/-47 | -20 | 18 |
+| 34 | EASEINOUTSINE | -2/0 | 2/0 | -92/17/7 | -28/-0/-48 | -16 | 14 |
+| 40 | EASEINQUAD | -4/-8 | 0/14 | -85/49/25 | -34/0/-48 | -16 | 14 |
+| 47 | EASEOUTCUBIC | 0/12 | 6/-20 | -78/-28/-11 | -23/0/-47 | -20 | 18 |
+| 54 | EASEINOUTSINE | -2/0 | 2/0 | -92/17/7 | -28/-0/-48 | -16 | 14 |
+| 60 | EASEINQUAD | -4/8 | 0/-14 | -101/32/13 | -34/0/-48 | -16 | 14 |
+| 67 | EASEOUTCUBIC | 0/-12 | 6/20 | -74/37/16 | -23/0/-47 | -20 | 18 |
+| 74 | EASEINOUTSINE | -2/0 | 2/0 | -92/17/7 | -28/-0/-48 | -16 | 14 |
+| 80 | EASEINQUAD | -4/-8 | 0/14 | -85/49/25 | -34/0/-48 | -16 | 14 |
+| 87 | EASEOUTCUBIC | 0/12 | 6/-20 | -78/-28/-11 | -23/0/-47 | -20 | 18 |
+| 94 | EASEINOUTSINE | -2/0 | 2/0 | -92/17/7 | -28/-0/-48 | -16 | 14 |
+| 100 | EASEINQUAD | -4/8 | 0/-14 | -101/32/13 | -34/0/-48 | -16 | 14 |
+| 107 | EASEOUTCUBIC | 0/-12 | 6/20 | -74/37/16 | -23/0/-47 | -20 | 18 |
+| 114 | EASEINOUTSINE | -2/0 | 2/0 | -92/17/7 | -28/-0/-48 | -16 | 14 |
+| 120 | EASEINQUAD | -4/-8 | 0/14 | -85/49/25 | -34/0/-48 | -16 | 14 |
+| 127 | EASEOUTCUBIC | 0/12 | 6/-20 | -78/-28/-11 | -23/0/-47 | -20 | 18 |
+| 134 | EASEINOUTSINE | -2/0 | 2/0 | -92/17/7 | -28/-0/-48 | -16 | 14 |
+| 136 | EASEINOUTSINE | -10/0 | -4/0 | -33/55/33 | -33/-55/-33 | -8 | 8 |
+| 154 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+
+His own view:
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
+| 4 | EASEINQUAD | 0/0 | 0/0 | -42/-30/-13 | -35/-0/-20 | 0 | 0 |
+| 9 | EASEOUTCUBIC | 0/0 | 0/0 | -82/36/16 | -35/-0/-20 | 0 | 0 |
+| 14 | EASEOUTCUBIC | 0/0 | 0/0 | -81/37/16 | -81/-37/-16 | 0 | 0 |
+| 20 | EASEINQUAD | 0/0 | 0/0 | -88/23/9 | -47/0/-49 | 0 | 0 |
+| 27 | EASEOUTCUBIC | 0/0 | 0/0 | -81/34/14 | -41/0/-47 | 0 | 0 |
+| 34 | EASEINOUTSINE | 0/0 | 0/0 | -90/15/6 | -44/0/-48 | 0 | 0 |
+| 40 | EASEINQUAD | 0/0 | 0/0 | -80/39/18 | -47/0/-49 | 0 | 0 |
+| 47 | EASEOUTCUBIC | 0/0 | 0/0 | -84/-25/-10 | -41/0/-47 | 0 | 0 |
+| 54 | EASEINOUTSINE | 0/0 | 0/0 | -90/15/6 | -44/0/-48 | 0 | 0 |
+| 60 | EASEINQUAD | 0/0 | 0/0 | -88/23/9 | -47/0/-49 | 0 | 0 |
+| 67 | EASEOUTCUBIC | 0/0 | 0/0 | -81/34/14 | -41/0/-47 | 0 | 0 |
+| 74 | EASEINOUTSINE | 0/0 | 0/0 | -90/15/6 | -44/0/-48 | 0 | 0 |
+| 80 | EASEINQUAD | 0/0 | 0/0 | -80/39/18 | -47/0/-49 | 0 | 0 |
+| 87 | EASEOUTCUBIC | 0/0 | 0/0 | -84/-25/-10 | -41/0/-47 | 0 | 0 |
+| 94 | EASEINOUTSINE | 0/0 | 0/0 | -90/15/6 | -44/0/-48 | 0 | 0 |
+| 100 | EASEINQUAD | 0/0 | 0/0 | -88/23/9 | -47/0/-49 | 0 | 0 |
+| 107 | EASEOUTCUBIC | 0/0 | 0/0 | -81/34/14 | -41/0/-47 | 0 | 0 |
+| 114 | EASEINOUTSINE | 0/0 | 0/0 | -90/15/6 | -44/0/-48 | 0 | 0 |
+| 120 | EASEINQUAD | 0/0 | 0/0 | -80/39/18 | -47/0/-49 | 0 | 0 |
+| 127 | EASEOUTCUBIC | 0/0 | 0/0 | -84/-25/-10 | -41/0/-47 | 0 | 0 |
+| 134 | EASEINOUTSINE | 0/0 | 0/0 | -90/15/6 | -44/0/-48 | 0 | 0 |
+| 136 | EASEINOUTSINE | 0/0 | 0/0 | -54/41/19 | -54/-41/-19 | 0 | 0 |
+| 154 | LINEAR | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
+
+## Petal Burst (`poses/petal_burst`)
+Arms crossed before the bent body like a bud (3), then arms and chest thrown wide open (5).
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINQUAD | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+| 3 | EASEINQUAD | 30/0 | 30/0 | -72/-39/-17 | -72/39/17 | -20 | 10 |
+| 5 | EASEOUTCUBIC | -18/0 | -14/0 | -8/69/85 | -8/-69/-85 | -20 | 20 |
+| 13 | EASEINOUTSINE | -14/0 | -10/0 | -8/69/79 | -8/-69/-79 | -18 | 18 |
+| 24 | EASEINOUTSINE | 4/0 | 4/0 | -11/53/30 | -11/-53/-30 | -10 | 10 |
+| 42 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+
+His own view:
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINQUAD | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
+| 3 | EASEINQUAD | 0/0 | 0/0 | -74/-34/-15 | -74/34/15 | 0 | 0 |
+| 5 | EASEOUTCUBIC | 0/0 | 0/0 | -64/50/26 | -64/-50/-26 | 0 | 0 |
+| 13 | EASEINOUTSINE | 0/0 | 0/0 | -64/50/26 | -64/-50/-26 | 0 | 0 |
+| 24 | EASEINOUTSINE | 0/0 | 0/0 | -44/29/12 | -44/-29/-12 | 0 | 0 |
+| 42 | LINEAR | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
+
+## Blossom Spring (`poses/blossom_spring`)
+A deep crouch (1), then the right arm shoots up and the front knee with it (3). At the top (11) he opens both arms and sinks, rocking from side to side like a petal. He lands low in a step (42). In the game the landing pose waits for the real landing.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINQUAD | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+| 1 | EASEINQUAD | -10/0 | 30/0 | 92/68/108 | 92/-68/-108 | -34 | 34 |
+| 3 | EASEOUTCUBIC | -24/0 | -4/0 | 91/111/264 | 15/0/-16 | -44 | 10 |
+| 11 | EASEINOUTSINE | -10/0 | -6/0 | 163/111/275 | -17/-69/-95 | -24 | 14 |
+| 18 | EASEINOUTSINE | 10/-6 | 4/10 | 160/111/264 | -20/-69/-84 | -12 | 16 |
+| 26 | EASEINOUTSINE | 10/6 | 4/-10 | 160/111/269 | -20/-69/-89 | -18 | 10 |
+| 34 | EASEINOUTSINE | 12/-6 | 4/8 | 160/111/264 | -20/-69/-84 | -12 | 16 |
+| 42 | EASEOUTCUBIC | 8/0 | 26/0 | 147/120/221 | -33/-60/-41 | -34 | 26 |
+| 50 | EASEINOUTSINE | 4/0 | 8/0 | 166/136/201 | -14/-44/-21 | -10 | 8 |
+| 64 | LINEAR | 0/0 | 0/0 | 177/180/186 | -3/-0/-6 | 0 | 0 |
+
+His own view:
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINQUAD | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
+| 1 | EASEINQUAD | 0/0 | 0/0 | -38/13/5 | -38/-13/-5 | 0 | 0 |
+| 3 | EASEOUTCUBIC | 0/0 | 0/0 | -85/9/4 | -35/0/-15 | 0 | 0 |
+| 11 | EASEINOUTSINE | 0/0 | 0/0 | -67/49/25 | -67/-49/-25 | 0 | 0 |
+| 18 | EASEINOUTSINE | 0/0 | 0/0 | -66/50/26 | -66/-50/-26 | 0 | 0 |
+| 26 | EASEINOUTSINE | 0/0 | 0/0 | -67/49/26 | -67/-49/-26 | 0 | 0 |
+| 34 | EASEINOUTSINE | 0/0 | 0/0 | -66/50/26 | -66/-50/-26 | 0 | 0 |
+| 42 | EASEOUTCUBIC | 0/0 | 0/0 | -61/45/22 | -61/-45/-22 | 0 | 0 |
+| 50 | EASEINOUTSINE | 0/0 | 0/0 | -42/24/10 | -42/-24/-10 | 0 | 0 |
+| 64 | LINEAR | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
+
+## Sakura Lance (`poses/sakura_lance`)
+The right fist drawn back to the hip, the left hand aims (2); a deep lunge, the fist driven straight out (4). He holds it to 12; with a turn of the wrist the head of the lance opens.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINQUAD | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+| 2 | EASEINQUAD | 0/-30 | 4/38 | -95/127/-30 | -95/-14/-5 | -22 | 26 |
+| 4 | EASEOUTCUBIC | -6/26 | 16/-34 | -91/2/1 | 34/0/-14 | -42 | 36 |
+| 12 | EASEINOUTSINE | -6/24 | 14/-30 | -90/3/1 | 34/0/-14 | -40 | 34 |
+| 15 | EASEOUTCUBIC | -6/14 | 6/-18 | -99/20/8 | 34/0/-14 | -32 | 28 |
+| 26 | EASEINOUTSINE | 4/4 | 2/-4 | -33/26/10 | 9/0/-21 | -14 | 12 |
+| 44 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+
+His own view:
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINQUAD | 0/0 | 0/0 | -31/0/20 | -31/0/-20 | 0 | 0 |
+| 2 | EASEINQUAD | 0/0 | 0/0 | -69/34/15 | -84/-21/-8 | 0 | 0 |
+| 4 | EASEOUTCUBIC | 0/0 | 0/0 | -85/19/7 | -37/0/-25 | 0 | 0 |
+| 12 | EASEINOUTSINE | 0/0 | 0/0 | -85/19/7 | -37/0/-25 | 0 | 0 |
+| 15 | EASEOUTCUBIC | 0/0 | 0/0 | -85/20/8 | -37/0/-25 | 0 | 0 |
+| 26 | EASEINOUTSINE | 0/0 | 0/0 | -43/22/9 | -34/0/-23 | 0 | 0 |
+| 44 | LINEAR | 0/0 | 0/0 | -31/0/20 | -31/0/-20 | 0 | 0 |
+
+## Petal Cyclone (`poses/petal_cyclone`)
+He winds up to his left and turns once right round on his heel with both arms out (the whole body, 360 degrees, 2 to 14; only the figure turns, his view does not), then stops dead with one arm before and one behind him.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINQUAD | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+| 2 | EASEINQUAD | 4/-30 | 12/60 | -44/-45/-22 | 12/-0/-54 | -16 | 16 |
+| 5 | LINEAR | 0/10 | 6/-40 | -16/68/72 | -16/-68/-72 | -20 | 26 |
+| 8 | LINEAR | -4/10 | 0/-30 | -8/69/88 | -8/-69/-88 | 20 | -22 |
+| 11 | LINEAR | -6/10 | -2/-20 | -8/69/91 | -8/-69/-91 | -20 | 24 |
+| 14 | EASEOUTCUBIC | -8/20 | -4/-24 | -67/61/42 | 39/-66/-121 | -24 | 22 |
+| 24 | EASEINOUTSINE | 0/10 | 0/-12 | -30/51/27 | 6/-0/-43 | -12 | 12 |
+| 42 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+
+His own view:
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINQUAD | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
+| 2 | EASEINQUAD | 0/0 | 0/0 | -59/-34/-15 | -37/0/-54 | 0 | 0 |
+| 5 | LINEAR | 0/0 | 0/0 | -63/49/26 | -63/-49/-26 | 0 | 0 |
+| 8 | LINEAR | 0/0 | 0/0 | -63/50/26 | -63/-50/-26 | 0 | 0 |
+| 11 | LINEAR | 0/0 | 0/0 | -63/49/26 | -63/-49/-26 | 0 | 0 |
+| 14 | EASEOUTCUBIC | 0/0 | 0/0 | -66/46/23 | -64/-49/-25 | 0 | 0 |
+| 24 | EASEINOUTSINE | 0/0 | 0/0 | -50/36/16 | -38/-0/-42 | 0 | 0 |
+| 42 | LINEAR | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
+
+## Scent of Spring (`poses/scent_of_spring`)
+The twig is lifted to the face, the left hand cupped behind it; he breathes in with the chest up (8), bends forward and breathes over it (14), then looks after the scent to both sides.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+| 4 | EASEINOUTSINE | 8/0 | 4/0 | -91/-11/-4 | -61/9/3 | -6 | 6 |
+| 8 | EASEINOUTSINE | -12/0 | -10/0 | -109/-14/-5 | -84/11/4 | -8 | 8 |
+| 14 | EASEOUTCUBIC | 10/0 | 12/0 | -99/-5/-2 | -79/-24/-10 | -14 | 12 |
+| 28 | EASEINOUTSINE | 0/10 | 2/-10 | -98/11/4 | -30/0/-63 | -10 | 10 |
+| 48 | EASEINOUTSINE | -2/-12 | 0/10 | -93/18/7 | -27/-0/-55 | -10 | 10 |
+| 60 | EASEINOUTSINE | 6/0 | 4/0 | -45/22/9 | 9/0/-21 | -6 | 6 |
+| 70 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+
+His own view:
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 0/0 | 0/0 | -31/0/20 | -31/0/-20 | 0 | 0 |
+| 4 | EASEINOUTSINE | 0/0 | 0/0 | -74/26/11 | -67/-26/-11 | 0 | 0 |
+| 8 | EASEINOUTSINE | 0/0 | 0/0 | -73/27/11 | -73/-27/-11 | 0 | 0 |
+| 14 | EASEOUTCUBIC | 0/0 | 0/0 | -76/23/9 | -76/-23/-9 | 0 | 0 |
+| 28 | EASEINOUTSINE | 0/0 | 0/0 | -75/25/10 | -43/0/-66 | 0 | 0 |
+| 48 | EASEINOUTSINE | 0/0 | 0/0 | -74/26/11 | -42/-0/-56 | 0 | 0 |
+| 60 | EASEINOUTSINE | 0/0 | 0/0 | -57/24/10 | -34/0/-23 | 0 | 0 |
+| 70 | LINEAR | 0/0 | 0/0 | -31/0/20 | -31/0/-20 | 0 | 0 |
+
+## Falling Petal Rain (`poses/falling_petal_rain`)
+The arm wipes from left to right high over his head, as one wets paper with a broad brush (3 to 8), then falls and points at the place (10). Every 18 ticks he lifts it and brings it down again.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINQUAD | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+| 3 | EASEINQUAD | -14/-8 | -4/24 | -61/-69/-85 | 9/0/-21 | -12 | 14 |
+| 8 | EASEOUTCUBIC | -20/10 | -6/-20 | -104/63/46 | 9/0/-21 | -18 | 18 |
+| 10 | EASEOUTCUBIC | 4/6 | 16/-8 | -84/7/3 | 34/0/-14 | -26 | 22 |
+| 24 | EASEINQUAD | -12/2 | -2/-4 | -134/35/15 | 9/0/-21 | -18 | 16 |
+| 28 | EASEOUTCUBIC | 2/6 | 12/-8 | -85/6/2 | 34/0/-14 | -24 | 20 |
+| 42 | EASEINQUAD | -12/2 | -2/-4 | -134/35/15 | 9/0/-21 | -18 | 16 |
+| 46 | EASEOUTCUBIC | 2/6 | 12/-8 | -85/6/2 | 34/0/-14 | -24 | 20 |
+| 60 | EASEINQUAD | -12/2 | -2/-4 | -134/35/15 | 9/0/-21 | -18 | 16 |
+| 64 | EASEOUTCUBIC | 2/6 | 12/-8 | -85/6/2 | 34/0/-14 | -24 | 20 |
+| 78 | EASEINQUAD | -12/2 | -2/-4 | -134/35/15 | 9/0/-21 | -18 | 16 |
+| 82 | EASEOUTCUBIC | 2/6 | 12/-8 | -85/6/2 | 34/0/-14 | -24 | 20 |
+| 96 | EASEINOUTSINE | 2/2 | 2/-6 | -40/39/17 | 9/0/-21 | -12 | 12 |
+| 114 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+
+His own view:
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINQUAD | 0/0 | 0/0 | -32/0/13 | -32/-0/-13 | 0 | 0 |
+| 3 | EASEINQUAD | 0/0 | 0/0 | -89/20/8 | -35/-0/-20 | 0 | 0 |
+| 8 | EASEOUTCUBIC | 0/0 | 0/0 | -85/30/13 | -35/-0/-20 | 0 | 0 |
+| 10 | EASEOUTCUBIC | 0/0 | 0/0 | -88/13/5 | -39/0/-17 | 0 | 0 |
+| 24 | EASEINQUAD | 0/0 | 0/0 | -89/20/8 | -35/-0/-20 | 0 | 0 |
+| 28 | EASEOUTCUBIC | 0/0 | 0/0 | -89/13/5 | -39/0/-17 | 0 | 0 |
+| 42 | EASEINQUAD | 0/0 | 0/0 | -89/20/8 | -35/-0/-20 | 0 | 0 |
+| 46 | EASEOUTCUBIC | 0/0 | 0/0 | -89/13/5 | -39/0/-17 | 0 | 0 |
+| 60 | EASEINQUAD | 0/0 | 0/0 | -89/20/8 | -35/-0/-20 | 0 | 0 |
+| 64 | EASEOUTCUBIC | 0/0 | 0/0 | -89/13/5 | -39/0/-17 | 0 | 0 |
+| 78 | EASEINQUAD | 0/0 | 0/0 | -89/20/8 | -35/-0/-20 | 0 | 0 |
+| 82 | EASEOUTCUBIC | 0/0 | 0/0 | -89/13/5 | -39/0/-17 | 0 | 0 |
+| 96 | EASEINOUTSINE | 0/0 | 0/0 | -51/30/13 | -35/-0/-20 | 0 | 0 |
+| 114 | LINEAR | 0/0 | 0/0 | -32/0/13 | -32/-0/-13 | 0 | 0 |
+
+## Ten Thousand Petals (`poses/ultimate_cherryblossom`)
+A low bow, the hands over the ground (10 to 34). The arms rise wide and slowly, the two waves with them (34 to 128), until he leans back under his raised hands. At 140 he claps before him with a long step; twice more at 150 and 160 for the second and third surge. Then he stands with open arms and looks up into the falling petals. A longer wind-up only stretches 34 to 128.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
+| 10 | EASEINOUTSINE | 26/0 | 24/0 | -20/25/10 | -20/-25/-10 | -10 | 10 |
+| 34 | EASEINOUTSINE | 16/0 | 18/0 | -25/34/15 | -25/-34/-15 | -14 | 14 |
+| 70 | EASEINOUTSINE | -6/0 | 0/0 | -37/65/53 | -37/-65/-53 | -18 | 18 |
+| 108 | EASEINOUTSINE | -26/0 | -14/0 | -12/60/139 | -12/-60/-139 | -22 | 22 |
+| 128 | EASEINOUTSINE | -30/0 | -18/0 | -3/46/158 | -3/-46/-158 | -24 | 24 |
+| 134 | EASEINQUAD | -32/0 | -24/0 | 13/48/155 | 13/-48/-155 | -28 | 22 |
+| 140 | EASEOUTCUBIC | 6/0 | 26/0 | 92/189/176 | 92/-189/-176 | -42 | 32 |
+| 147 | EASEINOUTSINE | -2/0 | 6/0 | 87/156/190 | 87/-156/-190 | -34 | 28 |
+| 150 | EASEOUTCUBIC | 2/0 | 18/0 | 93/186/178 | 93/-186/-178 | -38 | 30 |
+| 157 | EASEINOUTSINE | -2/0 | 4/0 | 87/156/190 | 87/-156/-190 | -32 | 26 |
+| 160 | EASEOUTCUBIC | 0/0 | 14/0 | 94/168/185 | 94/-168/-185 | -34 | 28 |
+| 176 | EASEINOUTSINE | -22/0 | -6/0 | 142/126/211 | 142/-126/-211 | -16 | 14 |
+| 190 | EASEINOUTSINE | -14/0 | -2/0 | 158/138/200 | 158/-138/-200 | -10 | 10 |
+| 204 | LINEAR | 0/0 | 0/0 | 177/180/186 | 177/-180/-186 | 0 | 0 |
+
+His own view:
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
+| 10 | EASEINOUTSINE | 0/0 | 0/0 | -37/16/6 | -37/-16/-6 | 0 | 0 |
+| 34 | EASEINOUTSINE | 0/0 | 0/0 | -40/23/9 | -40/-23/-9 | 0 | 0 |
+| 70 | EASEINOUTSINE | 0/0 | 0/0 | -70/51/27 | -70/-51/-27 | 0 | 0 |
+| 108 | EASEINOUTSINE | 0/0 | 0/0 | -84/35/15 | -84/-35/-15 | 0 | 0 |
+| 128 | EASEINOUTSINE | 0/0 | 0/0 | -89/26/10 | -89/-26/-10 | 0 | 0 |
+| 134 | EASEINQUAD | 0/0 | 0/0 | -82/38/17 | -82/-38/-17 | 0 | 0 |
+| 140 | EASEOUTCUBIC | 0/0 | 0/0 | -92/-8/-3 | -92/8/3 | 0 | 0 |
+| 147 | EASEINOUTSINE | 0/0 | 0/0 | -90/21/8 | -90/-21/-8 | 0 | 0 |
+| 150 | EASEOUTCUBIC | 0/0 | 0/0 | -92/-5/-2 | -92/5/2 | 0 | 0 |
+| 157 | EASEINOUTSINE | 0/0 | 0/0 | -90/21/8 | -90/-21/-8 | 0 | 0 |
+| 160 | EASEOUTCUBIC | 0/0 | 0/0 | -91/11/4 | -91/-11/-4 | 0 | 0 |
+| 176 | EASEINOUTSINE | 0/0 | 0/0 | -57/42/20 | -57/-42/-20 | 0 | 0 |
+| 190 | EASEINOUTSINE | 0/0 | 0/0 | -44/27/11 | -44/-27/-11 | 0 | 0 |
+| 204 | LINEAR | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
