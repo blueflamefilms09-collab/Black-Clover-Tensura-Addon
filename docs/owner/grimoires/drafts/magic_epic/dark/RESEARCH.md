@@ -68,6 +68,8 @@ Ichika's own should be the swarm of small plain black balls round her, no fire r
 
 - Black Crescent Moon: the page's name belongs to Ichika's list, but no source describes it. The drawing is therefore our own; it only uses what ch. 342 says of the magic: first it repels, then it pulls.
 
+- Drafts for Ichika (no page yet): *Black Star, the swarm* follows ch. 343 (many small hard balls, she pulls herself on a crooked path, they open the guard); throwing them off the blade and the fall into one star are ours. *Black Warrior* follows ch. 342 only in the idea (samurai armour of dark, first repels, then pulls). Our own: crest = one crescent moon standing on its side with a short horn, open eyes instead of the skull mask, one big and one small shoulder, blue cord, torn cloth at the back.
+
 ## Sources
 - sportskeeda.com: ch. 342 (the armour), ch. 376 summary, Ichika and Yami compared
 - comicbook.com: Black Warrior; Black Moon and the Iai Slash in the anime; the new Black Moon after the time skip

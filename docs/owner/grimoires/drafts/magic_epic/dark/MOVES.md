@@ -139,5 +139,32 @@ First person: hands leave the top edge at 20 and come through at 37-41 only.
 | 41-46 | hand leaves the grip | down | upright | standing |
 First person: hands and blade out of view while it turns, only the grip and a band of ink pass below; the cut runs from the lower right to the upper left; from 9 the blade stands at the right edge, the middle is free.
 
-Sound marks: pit 6 / 17 / every strike / 79; star 0 low hum rising, 10, 17, 41 silence, 45; moon 1 tearing cloth, 22 groan, 28, 34 stone rolling; embrace 20/40/60 cloth and a long breath in; hole 0 low hum, 70 silence, 72 one deep knock, 76 the land lands;
+## black_star_swarm - DRAFT, "throw the ink up, ride three stars, cut from above" (60 ticks, katana)
+| tick | right arm and blade | left arm | body and head | legs |
+|---|---|---|---|---|
+| 0-3.6 | blade low behind the right hip | forward | coils 34 degrees to the right | low, wide |
+| 4-5.6 | flung up from low right to high left: the ink flies off the blade | swings back | opens to the left | weight to the front |
+| 9-13.5 | trails low behind | reaches for the first star | crouches forward 25 degrees | ready to jump |
+| 14-17.4 | trails | stretched to the star | pulled off the ground to star 1 (left) | one far behind the other, land together on the star |
+| 18.2-21.8 | out to the right | out to the left | one full turn to the left on the way to star 2 (right) | kick off, closed, land |
+| 22.4-26 | comes up | to star 3 | pulled up to star 3 (middle, highest) | as before |
+| 26-31.6 | high over the head | points at the target | leans back, then falls | knees drawn up |
+| 31.6-32.2 | the cut: high right to low left | thrown back | folds forward 26 degrees | lands wide and deep |
+| 32-40 | stays low while all stars fall into one | back | still, head up | deep |
+| 46-54 | up, home into the scabbard | on the scabbard | upright, bows the head | feet together |
+
+## black_warrior - DRAFT, "plant the sword, let it climb, push, pull" (96 ticks, katana)
+| tick | right arm and blade | left arm | body and head | legs |
+|---|---|---|---|---|
+| 0-6 | draws, blade upright before the face | joins the grip | leans back a little | hip wide |
+| 6-8 | stamped into the ground in front | on the grip | leans on it, 10 degrees | firm |
+| 8-24 | both hands rest on the grip; plates shut: legs 10, body 13, right arm 16, left arm 18, helmet 21; a short jolt at each | the same | head bowed, lifts at 21 | firm |
+| 25-28 | torn out of the ground and out to the right (28 = everything is pushed away) | flung out to the left | chest out | wide |
+| 28-42 | held low to the side | open to the side | breathing | free to walk |
+| 44-57 | the same | stretched forward, fingers close (the pull) | leans in | firm |
+| 57-62 | short pull back, then thrust: the point stops at the one that was pulled in | fist torn to the hip | turns behind the thrust | long step |
+| 62-76 | held at the throat | at the hip | still | firm |
+| 78-88 | sheathed; the plates drop off one after the other: helmet, body, arms, legs | on the scabbard | bows the head | feet together |
+
+Sound marks: black star swarm 4.5 cut, 5-10 many small dry knocks, 17.4 / 21.8 / 26 a knock and a snap, 31.6 the cut, 37 silence, 40 crack; black warrior 7.5 sword into stone, a wooden clack at 10 / 13 / 16 / 18 / 21, 28 deep drum, 46-59 breath drawn in, 79-84 plates falling; pit 6 / 17 / every strike / 79; star 0 low hum rising, 10, 17, 41 silence, 45; moon 1 tearing cloth, 22 groan, 28, 34 stone rolling; embrace 20/40/60 cloth and a long breath in; hole 0 low hum, 70 silence, 72 one deep knock, 76 the land lands;
 black crescent moon 2.7 feet turning, 5.2 one clean cut, 8 earth ripping, 11-17 low hum rising, 27 silence, 28.4 one deep knock, 41 sword clicks home; lance 1 wings, then the hit and bones cracking open; cloak 7 cloth, last 10 crows; snare 4.8 bone on bone, the same shorter at 15.8 / 26.8 / 37.8, 48.8 bones snapping; wave 0-10 running paws, then teeth; shade 3 wet ground, 7 the bite, 18 swallow; ultimate 0-24 a gate closing, 34 breath, 40, 90 a groan going down.

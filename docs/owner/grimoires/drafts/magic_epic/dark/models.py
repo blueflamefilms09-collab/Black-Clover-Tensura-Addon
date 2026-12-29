@@ -153,4 +153,30 @@ for q,n in ((-1,'l'),(1,'r')):
     e=bone('c'+n,p,24*q,-30,0)
     for k in range(4): x=(19.2+3.2*k)*q; l=(10,12.5,12,9.5)[k]; box(e,x,-30-l,0,2.8,l+1,3.2,'ink',rot=(0,0,(k-1.5)*5*q),at=(x,-30,0),art='drip2'); box(e,x+(k-1.5)*1.4*q,-37-l,.6,1.7,8,1.8,'claw',rot=(-10,0,(k-1.5)*5*q))
     box(p,17*q,-33,1.6,3,10,3,'ink',rot=(-10,0,-34*q),at=(18*q,-24,1.6),art='drip2'); box(p,13*q,-39,2.6,1.8,7,1.8,'claw',rot=(-14,0,-20*q))
+# the armour of the black warrior: one piece for each part of the player, 1 = a pixel of the skin, joint at 0, hanging down; +x = the left of the wearer
+R['lacq']=ramp('030406 06070C 0A0D15 10141F 192136 34436A'); R['cord']=ramp('101A3A 1C2C60 2C4488 4A66B4 7C94D8')
+def row(b,x,y,z,w,h,d,rot=(0,0,0),at=None,rim=True):        # one strip of lamellae with a silver lower edge and two cords
+    at=at or (x,y+h,z); box(b,x,y,z,w,h,d,'lacq',rot=rot,at=at,art='bands')
+    if rim: box(b,x,y-.35,z+.12*(1 if z>=0 else -1),w+.3,.7,d+.25,'silver',rot=rot,at=at)
+model('bw_helm'); b=bone('root',-1,0,0,0); box(b,0,-3.3,-.2,9.5,3.2,9.7,'lacq'); box(b,0,-.3,-.3,7.9,1.5,8.1,'lacq'); box(b,0,1,-.4,4.6,.8,4.8,'silver'); box(b,0,-.2,-.3,1.1,1.6,8.7,'silver')
+box(b,0,-3.7,5,10.3,.9,1.7,'silver',rot=(14,0,0)); box(b,0,-3.2,4.75,8.2,1.5,.7,'lacq')
+box(b,0,-8.5,4.35,8.9,2.9,1.1,'lacq',art='bands'); box(b,0,-7.6,4.9,2.6,2.6,.9,'silver',rot=(0,0,45)); mirror(lambda s: box(b,4.45*s,-8.3,2.2,.8,4,4.6,'lacq')); mirror(lambda s: box(b,2.9*s,-9.2,4.5,2.4,1.1,.9,'silver',rot=(0,0,-14*s)))
+for k,(y,w) in enumerate(((-5.4,11),(-7.5,12.2),(-9.6,13.4))):
+    row(b,0,y,-4.9-.55*k,w,2.2,.9,rot=(-14,0,0)); mirror(lambda s: row(b,s*(5.1+.5*k),y,-1.8,.9,2.2,6.2-.6*k,rot=(0,0,14*s)))
+c=bone('moon',b,0,-1,5); n=11       # the crest: a crescent moon that stands on one side, one horn long, one broken short
+for k in range(n):
+    a=math.radians(-150+22*k); r=5.4; w=(1.0,1.7,2.3,2.7,2.9,2.8,2.5,2.1,1.6,1.1,.7)[k]; x,y=2.2+r*math.cos(a)*-1,5.2+r*math.sin(a); box(c,x,y-1.35,5.2+.05*(k%2),w,2.7,.8,'steel' if k%4 else 'silver',rot=(0,0,-math.degrees(a)))
+model('bw_chest'); b=bone('root',-1,0,0,0); mirror(lambda q: [box(b,0,-5.6,2.6*q,8.9,5.5,1.2,'lacq'),box(b,0,-1.0,2.7*q,6.2,1.0,1.6,'silver'),row(b,0,-7.5,2.75*q,8.9,2.1,1.3),row(b,0,-9.6,2.65*q,8.7,2.1,1.2)])
+box(b,-1.7,-5.2,3.4,1.3,5.6,.7,'cord',rot=(0,0,-34),art='bands'); box(b,2.2,-3.6,3.4,2.4,2.4,.6,'silver',rot=(0,0,45)); mirror(lambda s: box(b,3.1*s,-.4,0,1.9,1,6.6,'lacq'))
+box(b,0,-11.3,0,9.3,1.7,5.4,'cord',art='bands'); mirror(lambda s: box(b,4.2*s,-10,0,.8,7.5,4.6,'lacq',art='bands')); box(b,1.4,-11.7,2.9,2.6,2.5,1,'silver'); box(b,1.0,-15.5,3.1,.9,4.2,.5,'cord',rot=(0,0,-8)); box(b,2.4,-14.4,3.1,.9,3.1,.5,'cord',rot=(0,0,10))
+f=bone('front',b,0,-11,2.6); [row(f,-1.9,-13.5-2.2*k,3.0+.25*k,4.0+.3*k,2.3,.8) for k in range(2)]; [row(f,2.5,-13.5-2.2*k,2.95+.25*k,3.7+.3*k,2.3,.8) for k in range(3)]
+h=bone('back',b,0,-11,-2.6); [row(h,0,-13.5-2.2*k,-3.1-.4*k,8.8+.7*k,2.3,.8) for k in range(3)]; [box(h,x,-19-l,-4.4,w,l+.5,.5,'lacq',rot=(-5,0,r)) for x,w,l,r in ((-3.7,2.4,4.5,-4),(-1.0,2.7,7,2),(1.9,2.5,5.3,-2),(4.1,1.9,3,6))]
+for q,nm in ((1,'l'),(-1,'r')): g=bone('hip'+nm,b,4.6*q,-11,0); [row(g,(4.9+.35*k)*q,-13.5-2.2*k,0,.8,2.3,5.4+.3*k) for k in range(3 if q>0 else 2)]
+def sleeve(name,s,n):
+    model(name); b=bone('root',-1,0,0,0); p=bone('plate',b,0,1,0); box(p,.6*s,-.2,0,5.4,1.6,5.6,'lacq'); box(p,.9*s,1.2,0,3.4,.7,4,'silver')
+    for k in range(n): row(p,(2.9+.85*k)*s,-2.4-2.0*k,0,1.1,2.4,6.4+.5*k,rot=(0,0,(16+3*k)*s))
+    box(b,0,-7.2,0,4.5,7,4.5,'lacq',art='bands'); [box(b,0,-3.2-2.1*k,0,4.8,.6,4.8,'cord') for k in range(2)]
+    box(b,0,-10,0,4.9,3.4,4.9,'lacq',art='bands'); box(b,.4*s,-9.6,2.5,2.6,2.8,.6,'silver'); box(b,0,-6.9,0,5.1,.8,5.1,'silver'); box(b,0,-10.6,0,5.1,.8,5.1,'cord'); box(b,2.3*s,-12.2,0,.8,2,3.6,'lacq')
+sleeve('bw_arm_l',1,4); sleeve('bw_arm_r',-1,2)
+model('bw_leg'); b=bone('root',-1,0,0,0); row(b,0,-4.8,2.3,4.6,2.6,.8); box(b,0,-7.3,2.4,3.6,2.4,1.2,'silver'); box(b,0,-11,2.3,4.4,3.9,.9,'lacq',art='bands'); box(b,0,-10.8,2.9,1.1,3.6,.6,'silver'); mirror(lambda s: box(b,2.25*s,-10.6,0,.7,3.6,4.3,'lacq')); box(b,0,-8.2,0,4.7,.8,4.6,'cord'); box(b,0,-12.05,.6,4.7,1.5,5.6,'lacq'); box(b,0,-12.05,3.2,3.2,1.1,1,'silver')
 finish(sys.argv[1],'magic_kit_draft',1024)

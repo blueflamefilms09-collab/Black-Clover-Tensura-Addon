@@ -4,8 +4,24 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
-/** For the film only: Ichika's sword in the hand and its scabbard at the hip, h = where, d = where it points, turn = which way the edge looks. */
+/** Ichika's sword, its scabbard and the plates of the Black Warrior, each hung on a part of the player. */
 public class HqDarkHand {
-    private static final PaintFigure SWORD = new PaintFigure("ichika_katana", NAMES.length - 1), SHEATH = new PaintFigure("ichika_sheath", NAMES.length - 1);
+    private static final int KIT = NAMES.length - 1;
+    private static final PaintFigure SWORD = new PaintFigure("ichika_katana", KIT), SHEATH = new PaintFigure("ichika_sheath", KIT);
+    /** head, body, right arm, left arm, legs */
+    private static final PaintFigure[] PLATES = {new PaintFigure("bw_helm", KIT), new PaintFigure("bw_chest", KIT), new PaintFigure("bw_arm_r", KIT), new PaintFigure("bw_arm_l", KIT), new PaintFigure("bw_leg", KIT), new PaintFigure("bw_leg", KIT)};
+    private static final int[] TURN = {4, 1, 2, 3, 0, 0};
+    /** h = where, d = where it points, turn = which way the edge looks. */
     public static void draw(MagicMesh m, boolean sheath, float[] h, float[] d, float size, float turn) { PaintFigure.rest(); PaintFigure.bend(0, 0, 0, turn); (sheath ? SHEATH : SWORD).draw(m, h[0], h[1], h[2], size, (float) Math.atan2(d[0], d[2]), -(float) Math.asin(d[1]), -99, 99, 0.1f, 0xFFFFFFFF); }
+    /** Where the swarm has pulled the caster to. */
+    public static void way(float t, float len, float[] o) { HqDark.way(t, len, o); }
+    /** One piece: a = the joint of that part of the player, d = the way the part hangs, s = its right side. It shuts from below, and at the end it drops off and sinks into the ground. */
+    public static void plate(MagicMesh m, int part, float t, float dur, float[] a, float[] d, float[] s, float sway) {
+        float on = clamp((t - SHUT(part) + 1.6f) / 2.2f), off = Math.max(0, t - (dur - 17) - 0.8f * part); if (on <= 0 || off > 14) return;
+        float big = 0.0625f * (1 + 0.22f * (1 - smooth(on)) * (1 - smooth(on))), fx = d[1] * s[2] - d[2] * s[1], fy = d[2] * s[0] - d[0] * s[2], fz = d[0] * s[1] - d[1] * s[0], gone = 0.085f * off * off, out = 0.10f * off, roll = 0.13f * off * (part % 2 == 0 ? 1 : -1), c = cos(roll), e = sin(roll); int first = m.quads();
+        PaintFigure.rest(); if (part == 1) { PaintFigure.bend(1, -0.10f - Math.abs(sway), 0, 0); PaintFigure.bend(2, 0.14f + 0.6f * Math.abs(sway), 0, 0.03f * sin(t * 0.3f)); PaintFigure.bend(3, 0, 0, 0.10f); PaintFigure.bend(4, 0, 0, -0.10f); }
+        PLATES[part].draw(m, 0, 0, 0, big, 0, 0, -99, mix(-1.6f, 1.1f, on), 0.12f, 0xFFFFFFFF);
+        for (int i = first; i < m.quads(); i++) { boolean over = false; for (int k = i * 12; k < i * 12 + 12; k += 3) { float x = m.pos[k], y = m.pos[k + 1] * c - m.pos[k + 2] * e, z = m.pos[k + 1] * e + m.pos[k + 2] * c; m.pos[k] = a[0] - s[0] * x - d[0] * y - fx * z + (part == 0 ? -0.5f : part == 1 ? 0.6f : 0) * out; m.pos[k + 1] = a[1] - s[1] * x - d[1] * y - fy * z - gone; m.pos[k + 2] = a[2] - s[2] * x - d[2] * y - fz * z + (part == 2 || part == 4 ? 1 : part > 2 ? -1 : 0) * out; over |= m.pos[k + 1] > 0; } if (!over) for (int k = 0; k < 4; k++) m.col[i * 4 + k] &= 0xFFFFFF; }
+    }
+    private static float SHUT(int part) { return HqDark.SHUTS[TURN[part]]; }
 }
