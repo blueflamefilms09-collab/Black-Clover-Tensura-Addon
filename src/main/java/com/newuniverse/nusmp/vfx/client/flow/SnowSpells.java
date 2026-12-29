@@ -249,7 +249,7 @@ final class SnowSpells extends MagicArt {
         if (e < -30) return;
         if (e < 0) { float c = smooth((e + 30) / 30); for (int i = 0; i < 26; i++) { float a = i * TAU / 26 + t * 0.04f; puff(m, cos(a) * R, G + 1.2f + 2.5f * c, sin(a) * R, 1.5f + 2 * c, i, 0.85f * c); lump(m, cos(a) * R, G + 0.5f + 5 * c * rnd(i, 8), sin(a) * R, 0.55f * c, t * 0.1f + i, t * 0.07f); } return; }
         float rush = ease(e / 16), rr = R * (1 - 0.48f * rush);
-        for (int i = 0, k = m.some(34, 24); i < k; i++) { float a = i * TAU / k, h = rnd(i, 9), d = rr * (0.9f + 0.2f * rnd(i, 10)), y = G + 0.5f + 4.0f * h * (1 - 0.6f * rush); puff(m, cos(a) * d, y, sin(a) * d, 2.4f - 0.8f * rush, i, (1 - smooth((e - 20) / 24))); lump(m, cos(a) * d, y * (1 - smooth((e - 14) / 14)) + G * smooth((e - 14) / 14) + 0.4f, sin(a) * d, (0.35f + 0.3f * h) * left, t * 0.2f + i, t * 0.15f); }
+        for (int i = 0, k = m.some(34, 20); i < k; i++) { float a = i * TAU / k, h = rnd(i, 9), d = rr * (0.9f + 0.2f * rnd(i, 10)), y = G + 0.5f + 4.0f * h * (1 - 0.6f * rush); puff(m, cos(a) * d, y, sin(a) * d, 2.4f - 0.8f * rush, i, (1 - smooth((e - 20) / 24))); lump(m, cos(a) * d, y * (1 - smooth((e - 14) / 14)) + G * smooth((e - 14) / 14) + 0.4f, sin(a) * d, (0.35f + 0.3f * h) * left, t * 0.2f + i, t * 0.15f); }
         for (int i = 0; i < 14; i++) { float a = i * TAU / 14, d = 8.0f + 8.0f * rnd(i, 11), up = ease((e - 3 - d * 0.5f) / 5) * left; spike(m, cos(a) * d, G, sin(a) * d, cos(a) * d * 1.18f, G + (2.6f + 2.4f * rnd(i, 12)) * up, sin(a) * d * 1.18f, 0.42f * up); }
         powder(m, 0, 0, R, e, 36, 30, 1.6f, 11);
     }
