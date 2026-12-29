@@ -253,3 +253,12 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 - Flight: the first three tiers are a little faster (0.018 / 0.035 / 0.060, were 0.010 / 0.025 / 0.050). `quickerEarlyFlight=false` = old.
 - Seen in a real game with two players: Ki Blast from the Prodigy hurts, old save drops the extra skill, the trail stays on the flyer. Not seen: turns, the burst dash, a laggy server.
 - Still a separate Unique skill that the Prodigy also has: `saiyan_kamehameha`. Not changed; the owner decides.
+
+## Slice 14 (owner: old menu, flat barrier, mastery too fast, no cooldowns, Ki Sense)
+- The old corner panel no longer pops up (Ki Sense or anything). A charge shows one small bar under the crosshair. Client setting `saiyanHud.alwaysShow=true` = old panel and radar.
+- Ki Barrier is a dome of panels round the body, faint from inside (`saiyanHud.flatBarrier=true` = old picture).
+- Prodigy mastery: one point per 30 s of use, was 1 s (`prodigyMasterySeconds`).
+- Waits (seconds): barrage 10, Kamehameha 20, Ki Wave 25, burst 10, sense 20, barrier 45, IT 20, meteor 30, dragon 60, bind 60, deflect 40, energy 90, Spirit Bomb 120, strike 8, vanish 12,
+  rush 25, counter 20, breaker 40, instinct 60, sphere 30, avatar 120. Ki Blast unchanged. `longCooldowns=false` = old.
+- Ki Sense outlines players, villagers and this mod's characters (colour = strength), only on the sensing player's screen, up to 32, no radar (`kiSenseBattleWill=false` = every creature).
+  Ping entries now carry the entity id (+1 to 3 bytes each, one ping per 2 s). Tensura's humanoid NPCs are not counted.

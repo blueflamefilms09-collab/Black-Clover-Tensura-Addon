@@ -42,6 +42,15 @@ public class SaiyanTreeConfig extends ManasConfig {
     @Comment("false = Ki Blast is only a mode of the Saiyan Prodigy skill. true = the first step also gives Ki Blast as a skill of its own (Unique), as before.")
     public boolean kiBlastOwnSkill = false;
 
+    @Comment("true = every Saiyan move but Ki Blast has a real wait. false = the short waits, as before.")
+    public boolean longCooldowns = true;
+
+    @Comment("Seconds of using the Saiyan Prodigy for one mastery point. 1 = as before.")
+    public int prodigyMasterySeconds = 30;
+
+    @Comment("true = Ki Sense feels only players and people, and outlines them. false = every creature, as before.")
+    public boolean kiSenseBattleWill = true;
+
     @Comment("true = the flight trail is one smooth ribbon that stays on the flyer. false = separate straight pieces, as before.")
     public boolean smoothFlightTrail = true;
 

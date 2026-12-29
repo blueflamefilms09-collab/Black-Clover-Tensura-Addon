@@ -554,9 +554,13 @@ public class KiLayer extends AbstractVfxLayer {
         if (rad <= 0.02f || fade <= 0.01f) return;
         Vector3f c = ctx.rel(inst.from(ctx));
         float pulse = VfxAnim.pulse(age, 1.2f);
-        buf.billboard(ctx, HEX, VfxBlend.ALPHA, c, rad * 2f, age * 0.01f, al(col, 0.6f * fade));
-        buf.billboard(ctx, HEX, VfxBlend.ADD, c, rad * 2.02f, -age * 0.013f + 0.5f, al(hot(col, 0.5f), (0.2f + 0.2f * pulse) * fade));
-        buf.billboard(ctx, HALO, VfxBlend.ADD, c, rad * 2.5f, 0, al(col, 0.25f * fade));
+        if (com.newuniverse.nusmp.client.saiyan.SaiyanHudConfig.FLAT_BARRIER.get()) {
+            buf.billboard(ctx, HEX, VfxBlend.ALPHA, c, rad * 2f, age * 0.01f, al(col, 0.6f * fade));
+            buf.billboard(ctx, HEX, VfxBlend.ADD, c, rad * 2.02f, -age * 0.013f + 0.5f, al(hot(col, 0.5f), (0.2f + 0.2f * pulse) * fade));
+            buf.billboard(ctx, HALO, VfxBlend.ADD, c, rad * 2.5f, 0, al(col, 0.25f * fade));
+        } else {
+            dome(ctx, buf, c, rad, age * 0.02f, col, fade, pulse);
+        }
         buf.ring(RING, VfxBlend.ADD, VfxPose.ground(new Vector3f(c).add(0, -0.95f, 0)), rad * 0.8f, rad, ctx.seg(16, 8), 3, age * 0.02f, al(hot(col, 0.4f), 0.6f * fade));
         if (!refresh && age < 5) flash(ctx, buf, c, R * 2.2f, 0.3f, col, 1 - age / 5f);
         RandomSource r = inst.random();
@@ -566,6 +570,29 @@ public class KiLayer extends AbstractVfxLayer {
             float tw = Mth.sin(age * (0.5f + r.nextFloat()) + r.nextFloat() * Mth.TWO_PI);
             if (tw > 0.5f) buf.billboard(ctx, SPARK, VfxBlend.ADD, new Vector3f(d).mul(rad * 0.97f).add(c), 0.35f * tw, age * 0.05f, al(WHITE, tw * fade));
         }
+    }
+
+    /** A real ball of honeycomb panels around the body: at most 12 x 6 = 72 quads, thin in the middle and bright at the rim, so the wearer stays visible. */
+    private static void dome(VfxRenderContext ctx, VfxVertexBuffer buf, Vector3f c, float r, float spin, int col, float fade, float pulse) {
+        int lon = ctx.seg(12, 8), lat = ctx.seg(6, 4);
+        if (c.length() < r * 1.2f) fade *= 0.6f;      // the camera is inside: the wearer must still see out
+        for (int i = 0; i < lat; i++) {
+            float a0 = Mth.PI * i / lat - Mth.HALF_PI, a1 = Mth.PI * (i + 1) / lat - Mth.HALF_PI;
+            for (int j = 0; j < lon; j++) {
+                float b0 = spin + Mth.TWO_PI * j / lon, b1 = spin + Mth.TWO_PI * (j + 1) / lon;
+                Vector3f p0 = onBall(c, r, a0, b0), p1 = onBall(c, r, a0, b1), p2 = onBall(c, r, a1, b1), p3 = onBall(c, r, a1, b0);
+                Vector3f n = onBall(c, 1f, (a0 + a1) / 2, (b0 + b1) / 2).sub(c);
+                float rim = 1f - Math.abs(n.dot(new Vector3f(n).mul(r).add(c).negate().normalize()));      // the camera is at the origin
+                int fill = al(col, (0.12f + 0.55f * rim) * fade), line = al(hot(col, 0.5f), (0.08f + 0.5f * rim + 0.12f * pulse) * fade);
+                buf.quad(HEX, VfxBlend.ALPHA, p0, p1, p2, p3, 0, 0, 1, 1, fill, fill, fill, fill);
+                buf.quad(HEX, VfxBlend.ADD, p0, p1, p2, p3, 0, 0, 1, 1, line, line, line, line);
+            }
+        }
+    }
+
+    private static Vector3f onBall(Vector3f c, float r, float lat, float lon) {
+        float flat = Mth.cos(lat) * r;
+        return new Vector3f(c.x + Mth.cos(lon) * flat, c.y + Mth.sin(lat) * r, c.z + Mth.sin(lon) * flat);
     }
 
     // ------------------------------------------------------------------ KI_DEFLECT

@@ -104,7 +104,7 @@ public final class SaiyanNet {
     }
 
     /** One felt presence: where it is (an eighth of a block each unit) relative to the sensing Saiyan, how strong (0..4), and what (0 creature, 1 player, 2 boss). */
-    public record Entry(short dx, short dz, byte dy, byte signature, byte kind) {}
+    public record Entry(int id, short dx, short dz, byte dy, byte signature, byte kind) {}
 
     /** The radar: how many seconds it stays on, the radius it covers, and the presences (at most {@link SaiyanSenseRules#MAX_ENTRIES}). */
     public record Ping(int seconds, int radius, List<Entry> entries) implements CustomPacketPayload {
@@ -116,6 +116,7 @@ public final class SaiyanNet {
             buf.writeByte(n);
             for (int i = 0; i < n; i++) {
                 Entry e = p.entries().get(i);
+                buf.writeVarInt(e.id());
                 buf.writeShort(e.dx());
                 buf.writeShort(e.dz());
                 buf.writeByte(e.dy());
@@ -127,7 +128,7 @@ public final class SaiyanNet {
             int radius = Math.max(1, Math.min(256, buf.readShort()));
             int n = Math.max(0, Math.min(SaiyanSenseRules.MAX_ENTRIES, buf.readByte()));
             List<Entry> list = new ArrayList<>(n);
-            for (int i = 0; i < n; i++) list.add(new Entry(buf.readShort(), buf.readShort(), buf.readByte(), (byte) Math.max(0, Math.min(4, buf.readByte())), (byte) Math.max(0, Math.min(2, buf.readByte()))));
+            for (int i = 0; i < n; i++) list.add(new Entry(buf.readVarInt(), buf.readShort(), buf.readShort(), buf.readByte(), (byte) Math.max(0, Math.min(4, buf.readByte())), (byte) Math.max(0, Math.min(2, buf.readByte()))));
             return new Ping(seconds, radius, list);
         });
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }

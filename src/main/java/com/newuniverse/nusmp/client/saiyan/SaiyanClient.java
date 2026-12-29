@@ -136,6 +136,7 @@ public final class SaiyanClient {
         sync = null;
         lines = null;
         ping = null;
+        KiSenseGlow.clear();
         kameHeld = false;
         spiritHeld = false;
         waveHeld = false;
@@ -145,6 +146,7 @@ public final class SaiyanClient {
         Minecraft mc = Minecraft.getInstance();
         long now = mc.level == null ? 0 : mc.level.getGameTime();
         ping = p.seconds() <= 0 ? null : p;
+        KiSenseGlow.ping(p, now);
         pingUntil = now + 60;
     }
 
@@ -333,7 +335,10 @@ public final class SaiyanClient {
         Lines l = lines;
         if (l == null || now - l.builtAt() >= 10 || now < l.builtAt()) lines = l = build(s, now);
         SaiyanNet.Ping pg = ping;
-        if (!SaiyanHudConfig.ALWAYS.get() && pg == null && l.charge().isEmpty()) return;      // the readout lives in the status menu now
+        if (!SaiyanHudConfig.ALWAYS.get()) {      // the old corner panel is gone (owner); only a charge in progress shows, under the crosshair
+            if (!l.charge().isEmpty()) bar(g, mc.font, l.charge(), s.charge() / 100f, UiTheme.CYAN, g.guiWidth() / 2 - 60, g.guiHeight() / 2 + 20, 120, UiTheme.now());
+            return;
+        }
         int h = height(l, pg != null);
         int[] spot = com.newuniverse.nusmp.client.hud.HudDock.take(com.newuniverse.nusmp.client.hud.HudDock.Side.RIGHT, g.guiWidth(), g.guiHeight(), W, h, new int[]{g.guiWidth() - W - 6, g.guiHeight() - h - 6});      // 5.0.0: the shared right column
         int x = spot[0], y = spot[1];

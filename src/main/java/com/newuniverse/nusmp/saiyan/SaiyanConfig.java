@@ -311,7 +311,7 @@ public final class SaiyanConfig {
     public static double barrageStamina() { return num(BARRAGE_STAMINA, 10.0, 0, 1000); }
     public static int barrageRays() { return whole(BARRAGE_RAYS, 5, 1, 8); }
     public static double barrageShare() { return num(BARRAGE_SHARE, 0.35, 0, 2); }
-    public static int barrageCooldown() { return whole(BARRAGE_COOLDOWN, 60, 1, 2400); }
+    public static int barrageCooldown() { return SaiyanCooldowns.at("barrage", whole(BARRAGE_COOLDOWN, 60, 1, 2400)); }
     public static double kiDamageGrowth() { return num(KI_DAMAGE_GAIN, 1.5, 0, 20); }
 
     // ------------------------------------------------------------------ 3.65.0 getters (each clamped again on read)
@@ -323,7 +323,7 @@ public final class SaiyanConfig {
     public static int hoverSeconds() { return whole(HOVER_SECONDS, 10, 1, 300); }
     public static double burstCost() { return num(BURST_COST, 4.0, 0, 100); }
     public static double burstStamina() { return num(BURST_STAMINA, 15.0, 0, 1000); }
-    public static int burstCooldown() { return whole(BURST_COOLDOWN, 80, 1, 2400); }
+    public static int burstCooldown() { return SaiyanCooldowns.at("burst", whole(BURST_COOLDOWN, 80, 1, 2400)); }
     public static double burstSpeed() { return num(BURST_SPEED, 1.8, 0.5, 3.0); }
 
     /** Flight seconds that earn each of the five tiers (the first is 0), kept rising. */
@@ -336,7 +336,7 @@ public final class SaiyanConfig {
 
     public static double senseMaxRadius() { return num(SENSE_RADIUS, 128.0, 16, 256); }
     public static double senseCost() { return num(SENSE_COST, 1.0, 0, 100); }
-    public static int senseCooldown() { return whole(SENSE_COOLDOWN, 100, 1, 2400); }
+    public static int senseCooldown() { return SaiyanCooldowns.at("sense", whole(SENSE_COOLDOWN, 100, 1, 2400)); }
     public static int senseSeconds() { return whole(SENSE_SECONDS, 10, 2, 60); }
     public static double suppressCost() { return num(SUPPRESS_COST, 0.2, 0, 50); }
 
@@ -369,11 +369,11 @@ public final class SaiyanConfig {
     public static double itRange() { return num(IT_RANGE, 64.0, 8, 128); }
     public static double itBlink() { return num(IT_BLINK, 24.0, 4, 48); }
     public static double itCost() { return num(IT_COST, 6.0, 0, 100); }
-    public static int itCooldown() { return whole(IT_COOLDOWN, 160, 1, 6000); }
+    public static int itCooldown() { return SaiyanCooldowns.at("transmit", whole(IT_COOLDOWN, 160, 1, 6000)); }
     public static double barrierPool() { return num(BAR_POOL, 60.0, 1, 100000); }
     public static int barrierSeconds() { return whole(BAR_SECONDS, 8, 1, 60); }
     public static double barrierCost() { return num(BAR_COST, 5.0, 0, 100); }
-    public static int barrierCooldown() { return whole(BAR_COOLDOWN, 400, 1, 12000); }
+    public static int barrierCooldown() { return SaiyanCooldowns.at("barrier", whole(BAR_COOLDOWN, 400, 1, 12000)); }
     public static double sbDamage() { return num(SB_DAMAGE, 120.0, 0, 100000); }
     public static double sbRadius() { return num(SB_RADIUS, 8.0, 2, 16); }
     public static double sbRange() { return num(SB_RANGE, 48.0, 8, 96); }
@@ -381,7 +381,7 @@ public final class SaiyanConfig {
     public static double sbFeedRadius() { return num(SB_SOURCE_RADIUS, 24.0, 4, 48); }
     public static double sbCost() { return num(SB_COST, 15.0, 0, 100); }
     public static double sbChargeCost() { return num(SB_CHARGE_KI, 0.5, 0, 50); }
-    public static int sbCooldown() { return whole(SB_COOLDOWN, 600, 1, 24000); }
+    public static int sbCooldown() { return SaiyanCooldowns.at("spirit", whole(SB_COOLDOWN, 600, 1, 24000)); }
     public static int sbMinTicks() { return whole(SB_MIN_TICKS, 40, 0, 400); }
     public static int sbTravelMax() { return whole(SB_TRAVEL_MAX, 60, 10, 200); }
     public static int meteorHits() { return whole(MET_HITS, 8, 1, 16); }
@@ -390,7 +390,7 @@ public final class SaiyanConfig {
     public static double meteorStamina() { return num(MET_STAMINA, 20.0, 0, 1000); }
     public static double meteorRange() { return num(MET_RANGE, 16.0, 4, 48); }
     public static int meteorInterval() { return whole(MET_INTERVAL, 3, 1, 20); }
-    public static int meteorCooldown() { return whole(MET_COOLDOWN, 300, 1, 12000); }
+    public static int meteorCooldown() { return SaiyanCooldowns.at("meteor", whole(MET_COOLDOWN, 300, 1, 12000)); }
 
     public static boolean tech3Enabled() { return on(TECH3_ON, true); }
     public static double dragonDamage() { return num(DRG_DAMAGE, 30.0, 0, 10000); }
@@ -399,23 +399,23 @@ public final class SaiyanConfig {
     public static double dragonRange() { return num(DRG_RANGE, 5.0, 2, 12); }
     public static double dragonUnlock() { return num(DRG_UNLOCK, 15.0, 0, 10000); }
     public static int dragonSteps() { return whole(DRG_STEPS, 6, 2, 8); }
-    public static int dragonCooldown() { return whole(DRG_COOLDOWN, 400, 1, 12000); }
+    public static int dragonCooldown() { return SaiyanCooldowns.at("dragon", whole(DRG_COOLDOWN, 400, 1, 12000)); }
     public static double bindRange() { return num(BND_RANGE, 24.0, 4, 48); }
     public static double bindCost() { return num(BND_COST, 10.0, 0, 100); }
     public static double bindSeconds() { return num(BND_SECONDS, 6.0, 0.5, 30); }
     public static double bindBossShare() { return num(BND_BOSS, 0.25, 0, 1); }
     public static double bindPlayerShare() { return num(BND_PLAYER, 0.5, 0, 1); }
-    public static int bindCooldown() { return whole(BND_COOLDOWN, 600, 1, 12000); }
+    public static int bindCooldown() { return SaiyanCooldowns.at("bind", whole(BND_COOLDOWN, 600, 1, 12000)); }
     public static double deflectCost() { return num(DEF_COST, 4.0, 0, 100); }
     public static int deflectSeconds() { return whole(DEF_SECONDS, 4, 1, 20); }
     public static double deflectRadius() { return num(DEF_RADIUS, 4.0, 1, 8); }
     public static double deflectBoost() { return num(DEF_BOOST, 1.2, 0.5, 3); }
-    public static int deflectCooldown() { return whole(DEF_COOLDOWN, 300, 1, 12000); }
+    public static int deflectCooldown() { return SaiyanCooldowns.at("deflect", whole(DEF_COOLDOWN, 300, 1, 12000)); }
     public static double energyCost() { return num(ENG_COST, 20.0, 0, 100); }
     public static double energyLoss() { return num(ENG_LOSS, 0.2, 0, 0.9); }
     public static double energyCap() { return num(ENG_CAP, 30.0, 0, 100); }
     public static double energyRange() { return num(ENG_RANGE, 8.0, 2, 24); }
-    public static int energyCooldown() { return whole(ENG_COOLDOWN, 600, 1, 12000); }
+    public static int energyCooldown() { return SaiyanCooldowns.at("energy", whole(ENG_COOLDOWN, 600, 1, 12000)); }
 
     public static boolean gokuEnabled() { return on(GOKU_ON, true); }
     public static double challengingRatio() { return num(HARD_RATIO, 0.4, 0, 10); }
@@ -431,7 +431,7 @@ public final class SaiyanConfig {
     public static double kameCost() { return num(KAME_COST, 12.0, 0, 100); }
     public static double kameChargeSeconds() { return num(KAME_CHARGE, 6.0, 1, 30); }
     public static double kameChargeCost() { return num(KAME_CHARGE_KI, 1.0, 0, 50); }
-    public static int kameCooldown() { return whole(KAME_COOLDOWN, 100, 1, 2400); }
+    public static int kameCooldown() { return SaiyanCooldowns.at("kame", whole(KAME_COOLDOWN, 100, 1, 2400)); }
     public static int kameMinTicks() { return whole(KAME_MIN_TICKS, 10, 0, 200); }
     public static double rspDamage() { return num(RSP_DAMAGE, 8.0, 0, 10000); }
     public static double rspCost() { return num(RSP_COST, 1.5, 0, 100); }

@@ -100,10 +100,10 @@ public class SaiyanProdigySkill extends MultiModeSkill {
         }
     }
 
-    /** One mastery point at most every second, so spamming a free mode does not farm mastery. */
+    /** One mastery point at most every {@code prodigyMasterySeconds}, so spamming a free mode does not farm mastery. */
     private void growSlowly(ManasSkillInstance instance, ServerPlayer p, CompoundTag tag, long now) {
         if (now < tag.getLong(GROW)) return;
-        tag.putLong(GROW, now + 20);
+        tag.putLong(GROW, now + 20L * Math.max(1, com.newuniverse.nusmp.saiyan.SaiyanTreeConfig.get().prodigyMasterySeconds));
         grow(instance, p, 1);
     }
 

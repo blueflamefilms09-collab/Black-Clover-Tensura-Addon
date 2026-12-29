@@ -146,7 +146,7 @@ final class KiBlastFx {
 
     /** Once a tick for every live piece: notes where its flyer is. At most 24 ticks per flyer; flyers not seen for two seconds are dropped. */
     static void remember(VfxInstance inst) {
-        var level = net.minecraft.client.Minecraft.getInstance().level;
+        var level = inst.level();
         int id = inst.payload.followEntity();
         var e = level == null || id < 0 ? null : level.getEntity(id);
         if (e == null) return;

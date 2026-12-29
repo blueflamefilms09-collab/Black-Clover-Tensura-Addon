@@ -18,9 +18,11 @@ public final class VfxInstance {
     public final long seed;
     private final Vec3 followOffsetFrom, followOffsetTo;
     private int age;
+    private final ClientLevel level;
 
     VfxInstance(VfxPayload payload, AbstractVfxLayer layer, int color, int duration, ClientLevel level) {
         this.payload = payload;
+        this.level = level;
         this.shape = payload.shapeType();
         this.layer = layer;
         this.color = color;
@@ -44,6 +46,7 @@ public final class VfxInstance {
     }
 
     public int age() { return age; }
+    public ClientLevel level() { return level; }
     void tick() { age++; }
     /** 1.27.0: ends the effect at the next tick (its layer threw while drawing, or a newer one took its place). */
     public void expire() { age = duration; }

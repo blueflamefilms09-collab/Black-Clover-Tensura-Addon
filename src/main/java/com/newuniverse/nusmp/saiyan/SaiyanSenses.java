@@ -30,6 +30,12 @@ final class SaiyanSenses {
 
     static SaiyanSenseRules.Tier tier(SaiyanState s) { return SaiyanSenseRules.tierOf(s.uses("sense"), SaiyanConfig.senseScans()); }
 
+    /** A fighting spirit to feel: players, villagers and this mod's characters. */
+    private static boolean hasBattleWill(LivingEntity e) {
+        return !SaiyanTreeConfig.get().kiSenseBattleWill || e instanceof Player || e instanceof net.minecraft.world.entity.npc.AbstractVillager
+                || "anime_multiverse".equals(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getNamespace());
+    }
+
     private static boolean budget(long now) {
         if (now != budgetTick) {
             budgetTick = now;
@@ -107,7 +113,7 @@ final class SaiyanSenses {
         SaiyanSenseRules.Tier t = tier(s);
         double radius = SaiyanSenseRules.radius(t, SaiyanConfig.senseMaxRadius());
         AABB box = p.getBoundingBox().inflate(radius, Math.min(radius, 48.0), radius);
-        List<LivingEntity> near = p.serverLevel().getEntitiesOfClass(LivingEntity.class, box, e -> e != p && e.isAlive() && !e.isSpectator() && !(e instanceof ArmorStand));
+        List<LivingEntity> near = p.serverLevel().getEntitiesOfClass(LivingEntity.class, box, e -> e != p && e.isAlive() && !e.isSpectator() && !(e instanceof ArmorStand) && hasBattleWill(e));
         List<LivingEntity> felt = new ArrayList<>();
         int seen = 0;
         for (LivingEntity e : near) {
@@ -124,7 +130,7 @@ final class SaiyanSenses {
             int sig = SaiyanSenseRules.signature(SaiyanManager.powerOfAny(e), s.battlePower);
             int kind = BalanceLaw.isBoss(e) ? 2 : e instanceof Player ? 1 : 0;
             int dy = (int) Math.max(-127, Math.min(127, Math.round(e.getY() - p.getY())));
-            out.add(new SaiyanNet.Entry(SaiyanSenseRules.pack(e.getX() - p.getX()), SaiyanSenseRules.pack(e.getZ() - p.getZ()), (byte) dy, (byte) sig, (byte) kind));
+            out.add(new SaiyanNet.Entry(e.getId(), SaiyanSenseRules.pack(e.getX() - p.getX()), SaiyanSenseRules.pack(e.getZ() - p.getZ()), (byte) dy, (byte) sig, (byte) kind));
         }
         SaiyanNet.send(p, new SaiyanNet.Ping(r.radarLeft, (int) radius, out));
     }

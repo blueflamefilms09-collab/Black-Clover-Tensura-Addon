@@ -176,32 +176,32 @@ public final class SaiyanPhaseConfig {
     public static double strikeDamage() { return num(STR_DMG, 20.0, 0, 10000); }
     public static double strikeRange() { return num(STR_RANGE, 6.0, 2, 12); }
     public static double strikeKnockback() { return num(STR_KB, 1.4, 0, 4); }
-    public static int strikeCooldown() { return whole(STR_CD, 160, 1, 12000); }
+    public static int strikeCooldown() { return SaiyanCooldowns.at("strike", whole(STR_CD, 160, 1, 12000)); }
     public static int strikeWind() { return whole(STR_WIND, 8, 1, 40); }
     public static double vanishCost() { return num(VAN_KI, 3.0, 0, 100); }
     public static double vanishStamina() { return num(VAN_ST, 10.0, 0, 1000); }
     public static double vanishDistance() { return SaiyanPhaseRules.vanishDistance(num(VAN_DIST, 8.0, 2, 16)); }
-    public static int vanishCooldown() { return whole(VAN_CD, 100, 1, 12000); }
+    public static int vanishCooldown() { return SaiyanCooldowns.at("vanish", whole(VAN_CD, 100, 1, 12000)); }
     public static double rushCost() { return num(RSH_KI, 4.0, 0, 100); }
     public static double rushStamina() { return num(RSH_ST, 12.0, 0, 1000); }
     public static double rushDamage() { return num(RSH_DMG, 14.0, 0, 10000); }
-    public static int rushCooldown() { return whole(RSH_CD, 140, 1, 12000); }
+    public static int rushCooldown() { return SaiyanCooldowns.at("rush", whole(RSH_CD, 140, 1, 12000)); }
     public static double counterCost() { return num(CNT_KI, 2.0, 0, 100); }
     public static double counterStamina() { return num(CNT_ST, 10.0, 0, 1000); }
     public static double counterFactor() { return num(CNT_FACTOR, 2.0, 0, 10); }
-    public static int counterCooldown() { return whole(CNT_CD, 160, 1, 12000); }
+    public static int counterCooldown() { return SaiyanCooldowns.at("counter", whole(CNT_CD, 160, 1, 12000)); }
     public static int counterWindow() { return whole(CNT_WINDOW, 12, 2, 60); }
     public static double breakerCost() { return num(BRK_KI, 5.0, 0, 100); }
     public static double breakerStamina() { return num(BRK_ST, 20.0, 0, 1000); }
     public static double breakerDamage() { return num(BRK_DMG, 25.0, 0, 10000); }
     public static double breakerRadius() { return num(BRK_RAD, 4.0, 1, 8); }
-    public static int breakerCooldown() { return whole(BRK_CD, 240, 1, 12000); }
+    public static int breakerCooldown() { return SaiyanCooldowns.at("breaker", whole(BRK_CD, 240, 1, 12000)); }
     public static double instinctCost() { return num(INS_KI, 3.0, 0, 100); }
     public static double instinctStamina() { return num(INS_ST, 10.0, 0, 1000); }
     public static double instinctSpeed() { return num(INS_SPEED, 0.20, 0, 1); }
     public static double instinctAttackSpeed() { return num(INS_ASPD, 0.15, 0, 1); }
     public static int instinctSeconds() { return whole(INS_SEC, 10, 1, 60); }
-    public static int instinctCooldown() { return whole(INS_CD, 400, 1, 12000); }
+    public static int instinctCooldown() { return SaiyanCooldowns.at("instinct", whole(INS_CD, 400, 1, 12000)); }
 
     // ---- Ki
     public static double sphereCost() { return num(SPH_KI, 10.0, 0, 100); }
@@ -210,14 +210,14 @@ public final class SaiyanPhaseConfig {
     public static double sphereRange() { return num(SPH_RANGE, 40.0, 8, 96); }
     public static double sphereSpeed() { return num(SPH_SPEED, 0.8, 0.2, 2); }
     public static double sphereRadius() { return num(SPH_RAD, 3.5, 1, 8); }
-    public static int sphereCooldown() { return whole(SPH_CD, 300, 1, 12000); }
+    public static int sphereCooldown() { return SaiyanCooldowns.at("sphere", whole(SPH_CD, 300, 1, 12000)); }
     public static double waveCost() { return num(WAV_KI, 3.0, 0, 100); }
     public static double waveChannelCost() { return num(WAV_COST, 3.0, 0, 50); }
     public static double waveDamage() { return num(WAV_DMG, 6.0, 0, 10000); }
     public static double waveRange() { return num(WAV_RANGE, 40.0, 8, 96); }
     public static int waveMinCharge() { return whole(WAV_MIN, 10, 0, 100); }
     public static int waveMaxChannel() { return whole(WAV_MAX, 60, 10, 100); }
-    public static int waveCooldown() { return whole(WAV_CD, 400, 1, 12000); }
+    public static int waveCooldown() { return SaiyanCooldowns.at("wave", whole(WAV_CD, 400, 1, 12000)); }
     public static double reinforceDrain() { return SaiyanPhaseRules.reinforceDrain(num(REI_DRAIN, 0.6, 0, 20)); }
     public static double reinforceDamage() { return num(REI_DMG, 0.20, 0, 1.5); }
     public static double reinforceDefense() { return num(REI_DEF, 0.15, 0, 1.5); }
@@ -234,7 +234,7 @@ public final class SaiyanPhaseConfig {
     public static double avatarScale() { return SaiyanPhaseRules.avatarScale(num(AVA_SCALE, 8.0, 3, 12)); }
     public static double avatarDamage() { return num(AVA_DMG, 40.0, 0, 100000); }
     public static double avatarReach() { return num(AVA_REACH, 8.0, 2, 16); }
-    public static int avatarCooldown() { return whole(AVA_CD, 3600, 1, 72000); }
+    public static int avatarCooldown() { return SaiyanCooldowns.at("avatar", whole(AVA_CD, 3600, 1, 72000)); }
     public static boolean ritualEnabled() { return on(RITUAL_ON, true); }
     public static int ritualHelpers() { return SaiyanRitualRules.helpers(whole(RIT_HELPERS, 5, 1, 8)); }
     public static int ritualTicks() { return SaiyanRitualRules.ticks(whole(RIT_SEC, 10, 2, 30) * 20); }
