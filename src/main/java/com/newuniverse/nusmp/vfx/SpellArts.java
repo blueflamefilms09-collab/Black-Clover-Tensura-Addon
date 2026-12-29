@@ -72,6 +72,9 @@ public final class SpellArts {
     /** The row a seed is tagged with, or null. */
     public static Row row(long seed) { int look = SpellLooks.look(seed); return look < SpellLooks.COUNT ? null : ROWS.get(look - SpellLooks.COUNT); }
 
+    /** Does this client show that art in its new look ({@code newLooks.<art>})? For things a magic draws outside the table; false as long as the art has no line in it. */
+    public static boolean shown(String art) { return SolidSpells.flowing() && shown.contains(art); }
+
     public static boolean shown(Row r) { return SolidSpells.flowing() && shown.contains(r.art); }
 
     /**

@@ -179,12 +179,12 @@ final class YamiWeight {
     static final float SEND = 9.6f, FLIGHT = 4.6f, GAP = 1.15f;
     /** Where the five wait round him, how large, how tilted, for which foe, and how far each swings out and up on its way; no two alike. */
     private static final float[][] FIVE = {{1.75f, 0.30f, -1.30f, 0.62f, 1.25f, 1, -2.6f, 0.5f}, {2.0f, 0.95f, -0.70f, 0.48f, 0.55f, 0, -1.9f, 1.7f}, {1.75f, 1.20f, 0.25f, 0.72f, -0.12f, 2, 0.8f, 2.6f}, {2.1f, 0.75f, 1.10f, 0.54f, -0.80f, 0, 2.2f, 1.2f}, {1.8f, -0.38f, 1.50f, 0.66f, -1.42f, 2, 3.0f, 0.1f}};
-    private static final float[] FOE_X = {9, 7, 7.6f}, FOE_Z = {0, -2.9f, 3.1f}, P = new float[3], Q = new float[3];
+    private static final float[] FAR_X = {9, 7, 7.6f}, FAR_Z = {0, -2.9f, 3.1f}, FOE_X = new float[3], FOE_Y = new float[3], FOE_Z = new float[3], P = new float[3], Q = new float[3];
     /** Violet for about a second: from the moment they are all there until the last has struck. */
     public static float volley(float t) { return smooth((t - 6) / 3) * (1 - smooth((t - 18.5f) / 4.5f)); }
     /** The way of one of them; beyond 1 it flies straight on. */
     private static void path(float[] b, float g, float[] o) {
-        int f = (int) b[5]; float tx = FOE_X[f], ty = -0.2f, tz = FOE_Z[f], cx = mix(b[0], tx, 0.5f), cy = mix(b[1], ty, 0.5f) + b[7], cz = mix(b[2], tz, 0.5f) + b[6], e = Math.min(1, g), a = (1 - e) * (1 - e), c = 2 * e * (1 - e), d = e * e, on = Math.max(0, g - 1) * 2;
+        int f = (int) b[5]; float tx = FOE_X[f], ty = FOE_Y[f], tz = FOE_Z[f], cx = mix(b[0], tx, 0.5f), cy = mix(b[1], ty, 0.5f) + b[7], cz = mix(b[2], tz, 0.5f) + b[6], e = Math.min(1, g), a = (1 - e) * (1 - e), c = 2 * e * (1 - e), d = e * e, on = Math.max(0, g - 1) * 2;
         o[0] = a * b[0] + c * cx + d * tx + on * (tx - cx); o[1] = a * b[1] + c * cy + d * ty + on * (ty - cy) * 0.3f; o[2] = a * b[2] + c * cz + d * tz + on * (tz - cz);
     }
     /** One flying cut: a bent wedge as thick as a hand, white-hot where it cuts, black behind, burning at its back; torn = how much of it is gone, from the tail. */
@@ -198,8 +198,9 @@ final class YamiWeight {
     }
     /** He draws one wide circle over his head without haste, and at five places of it a piece of the cut stays standing in the air, black and white-hot at its edge. They wait and burn. He points, no more than that, and one after the other they leave, swing out wide, grow, go through whoever he meant and are torn apart behind him. */
     static void barrage(MagicMesh m, float t, float dur, float len, float p) {
+        CastSite s = MagicArt.SITE; for (int i = 0; i < 3; i++) { int f = s.foes > 0 ? i % s.foes : -1; FOE_X[i] = f < 0 ? FAR_X[i] : s.x[f]; FOE_Y[i] = f < 0 ? -0.2f : s.y[f] + 0.68f * s.high[f]; FOE_Z[i] = f < 0 ? FAR_Z[i] : s.z[f]; }      // up to three of those who stand there
         plain(m, 1.5f); boolean own = own(m); float a0 = -2.0f, turn = clamp((t - 2.4f) / 5.2f), rag = smooth((t - 2.4f) / 1) * (1 - smooth((t - 7.0f) / 2.2f)), left = 1 - smooth((t - dur + 6) / 5);
-        for (int c = 0; c < 5; c++) wound(m, t, t - SEND - GAP * c - FLIGHT, c, p, left);
+        if (s.foes != 0) for (int c = 0; c < 5; c++) wound(m, t, t - SEND - GAP * c - FLIGHT, c, p, left);
         if (rag > 0) for (int o = 0; o < 3; o++) { float b = a0 + 6.6f * turn, l = 2.3f * Math.min(1, turn * 2.5f) * (0.35f + 0.65f * rag); for (int q = 0; q <= 16; q++) { float f = q / 16f, k = b - l * f, r = 1.45f + (o == 2 ? 0.17f : 0), w = (float) Math.pow(1 - f, 0.8f) * smooth(f * 9 + 0.2f) * rag; at(m, cos(k) * r, 0.66f + 0.10f * sin(k * 2), sin(k) * r, (o == 0 ? 0.42f : o == 1 ? 0.20f : 0.035f) * w, o == 0 ? alpha(GLOW, 0.5f * rag) : o == 1 ? alpha(BLACK, rag) : alpha(0xFFFFFFFF, rag * (1 - 0.6f * f))); } lash(m, o == 2); }     /* the way of the blade over his head */
         for (int c = 0; c < 5; c++) {
             float[] b = FIVE[c]; float born = t - 3.1f - 0.95f * c, go = t - SEND - GAP * c, g = Math.max(0, go / FLIGHT); if (born <= 0 || g > 1.45f) continue; float in = ease(born / 1.6f), g2 = g < 1 ? g * (0.55f + 0.45f * g) : 1 + (g - 1) * 0.8f;
@@ -211,12 +212,12 @@ final class YamiWeight {
     }
     /** What one of them leaves: the cut through the foe, white for a moment and then burning black, and a gash in the grass behind him with torn-up turf. */
     private static void wound(MagicMesh m, float t, float e, int c, float p, float left) {
-        if (e <= 0) return; float[] b = FIVE[c]; int foe = (int) b[5]; float X = FOE_X[foe], Z = FOE_Z[foe], A = b[4] + 1.1f, k = 1 - smooth((e - 0.8f) / 3.0f), L = 1.45f * p * ease(e / 0.8f), on = len(X, 0, Z), dx = X / on, dz = Z / on;
+        if (e <= 0) return; float[] b = FIVE[c]; int foe = (int) b[5]; float X = FOE_X[foe], Y = FOE_Y[foe], Z = FOE_Z[foe], A = b[4] + 1.1f, k = 1 - smooth((e - 0.8f) / 3.0f), L = 1.45f * p * ease(e / 0.8f), on = Math.max(0.1f, len(X, 0, Z)), dx = X / on, dz = Z / on;
         for (int i = 0; i <= 8; i++) { float f = i / 8f, d = 0.2f + 2.4f * f * ease(e / 2), w = 0.22f * sin(3.1416f * (0.05f + 0.9f * (float) Math.pow(f, 0.7f))), j = 0.10f * (rnd(i, 460 + c) - 0.5f) + 0.25f * (c % 2 * 2 - 1) * f; for (int s = -1; s <= 1; s++) m.node(X + dx * d - dz * (j + s * w), -1.47f, Z + dz * d + dx * (j + s * w), .5f, .5f, alpha(BLACK, s == 0 ? left : 0)); } m.net(SOFT, false, 3);
         for (int i = 0; i < 3; i++) { float s = i % 2 * 2 - 1, d = 0.7f + 0.65f * i, q = (e - 0.3f * i) / 1.8f; if (q <= 0) continue; YamiWound.turn = (float) Math.atan2(-dx * s, dz * s) + 1.5708f; slab(m, X + dx * d - dz * s * 0.24f, Z + dz * d + dx * s * 0.24f, -1, 0.20f + 0.1f * rnd(i, 470 + c), 0.30f + 0.15f * rnd(i, 471 + c), 0.7f * ease(q), i + c * 3, left); }
         for (int i = 0, n = m.some(4, 2); i < n; i++) { float a = TAU * rnd(i, 480 + c), v = 0.12f + 0.12f * rnd(i, 481 + c), s = 0.05f + 0.06f * rnd(i, 482 + c), y = Math.max(-1.44f + s, -1.35f + 0.26f * e - 0.026f * e * e), fly = Math.min(e, 10); clod(m, X + (dx * 0.8f + cos(a) * 0.6f) * v * fly + dx, y, Z + (dz * 0.8f + sin(a) * 0.6f) * v * fly + dz, s, i + Math.min(e, 10) * 0.4f, i % 2 == 0 ? TURF : EARTH, left); }
-        if (k <= 0) return; fire = true; for (int o = 0; o < 2; o++) for (int i = 0, n = m.some(5, 3); i < n; i++) { float f = 1.5f * frac(i * 0.618f + 0.2f) - 0.75f, l = (0.35f + 0.6f * rnd(i, 490 + c)) * k * p; tongue(m, X - 0.1f * dx, Math.max(FLOOR, -0.2f + cos(A) * f * L), Z + sin(A) * f * L, dx * l * 0.6f, l * 0.8f, dz * l * 0.6f + 0.2f * l, 0.2f * l, 0.16f * k, t, i, o == 0 ? GLOW : BLACK, k); } fire = false;
-        for (int o = 0; o < 3; o++) { for (int q = 0; q <= 10; q++) { float f = q / 5f - 1, w = (1 - f * f) * k; at(m, X - 0.32f * dx + 0.25f * f * f * dx, Math.max(FLOOR, -0.2f + cos(A) * L * f), Z - 0.32f * dz + sin(A) * L * f, (o == 0 ? 0.30f : o == 1 ? 0.13f : 0.05f * (1 - smooth(e / 2.5f))) * w, o == 0 ? alpha(GLOW, 0.6f * k) : o == 1 ? BLACK : 0xFFFFFFFF); } lash(m, o == 2); }
+        if (k <= 0) return; fire = true; for (int o = 0; o < 2; o++) for (int i = 0, n = m.some(5, 3); i < n; i++) { float f = 1.5f * frac(i * 0.618f + 0.2f) - 0.75f, l = (0.35f + 0.6f * rnd(i, 490 + c)) * k * p; tongue(m, X - 0.1f * dx, Math.max(FLOOR, Y + cos(A) * f * L), Z + sin(A) * f * L, dx * l * 0.6f, l * 0.8f, dz * l * 0.6f + 0.2f * l, 0.2f * l, 0.16f * k, t, i, o == 0 ? GLOW : BLACK, k); } fire = false;
+        for (int o = 0; o < 3; o++) { for (int q = 0; q <= 10; q++) { float f = q / 5f - 1, w = (1 - f * f) * k; at(m, X - 0.32f * dx + 0.25f * f * f * dx, Math.max(FLOOR, Y + cos(A) * L * f), Z - 0.32f * dz + sin(A) * L * f, (o == 0 ? 0.30f : o == 1 ? 0.13f : 0.05f * (1 - smooth(e / 2.5f))) * w, o == 0 ? alpha(GLOW, 0.6f * k) : o == 1 ? BLACK : 0xFFFFFFFF); } lash(m, o == 2); }
     }
 
     // ------------------------------------------------------------------ Dimension Slash: Equinox

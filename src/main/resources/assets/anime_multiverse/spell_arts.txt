@@ -145,8 +145,9 @@ avidya_slash DARKFX_CAST=hide +cast@17:34 !prop
 avidya_wild_slash DARKFX_CAST=hide +cast@12*0.8:42 !prop
 black_hole DARKFX_ZONE=zone:60 !prop
 black_moon DARKFX_ZONE=zone:200 !prop
-dimension_slash DARKFX_CAST=hide DARKFX_BURST=hide +run@18*1.5:46 !prop
-dimension_slash_equinox DARKFX_CAST=hide DARKFX_BURST=hide +run@48*2.4:46 !prop
+dimension_slash DARKFX_CAST=hide DARKFX_BURST=hide +slope@18*1.5:46 !prop
+dimension_slash_equinox DARKFX_CAST=hide DARKFX_BURST=hide +slope@48*2.4:46 !prop
+crescent_barrage DARK_SLASH_BLADE=hide DARKFX_BURST=hide +run@9:36
 @ fire book_fire
 exploding_fireball +cast@30>*1.5:33 !shot
 sol_linea +cast@20*1.5:24 !shot
@@ -259,6 +260,7 @@ abyssal_pit DARKFX_ZONE=zone:88 MAGIC_CIRCLE=hide
 black_star DARK_BLACK_HOLE=hide DARKFX_BURST=hide +cast@18:64
 eclipse_fall DARK_BLACK_MOON=zone*3:62
 shadow_embrace DARKFX_ZONE=zone
+void_snare DARK_BLACK_HOLE=feet*1.5
 umbral_lance DARK_THRUST=hide DARKFX_BURST=hide +cast@24>:34
 midnight_wave DARK_SLASH_AVIDYA=hide +run@14:34
 devouring_shade DARK_BLACK_HOLE=hide +run@6:38
@@ -286,10 +288,12 @@ weightless_burst GRAVITY_FX2=zone*3 MAGIC_CIRCLE=hide
 falling_weight GRAVITY_IMPACT=zone*3:30 MAGIC_CIRCLE=hide
 ultimate_gravity GRAVITY_WELL=front!:200 GRAVITY_SINGULARITY=frontburst! GRAVITY_IMPACT=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide
 @ curse book_curse
-withering_hex CURSE_FX1=hide CURSE_FX3=hide +run@18>:48
-joyful_destructive_ash CURSE_FX1=hide CURSE_FX2=hide CURSE_FX3=hide +run@21>:62
-effigy_curse CURSE_FX3=hide +run@16>:52
-aufwachen_dachs CURSE_FX1=hide CURSE_FX3=hide +run@16>:50
+withering_hex CURSE_FX1=hide CURSE_FX3=hide +slope@18>:48
+joyful_destructive_ash CURSE_FX1=hide CURSE_FX2=hide CURSE_FX3=hide +slope@21>:62
+effigy_curse CURSE_FX3=hide +slope@16>:52
+aufwachen_dachs CURSE_FX1=hide CURSE_FX3=hide +slope@16>:50
+curse_epidemic CURSE_FX2=front CURSE_FX1=hide CURSE_FX3=hide
+ash_absorbing_formation CURSE_FX1=hide +zone*12:100
 @ mist book_mist
 mist_veil MIST_FX2=zone:30
 mist_step MIST_FX1=cast:18
