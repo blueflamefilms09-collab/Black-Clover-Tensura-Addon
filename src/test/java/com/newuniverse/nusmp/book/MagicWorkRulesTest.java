@@ -44,4 +44,13 @@ class MagicWorkRulesTest {
         assertEquals(0, MagicWorkRules.pays(6, 1));
         assertEquals("food", MagicWorkRules.magic("book_cotton", "gluttons_banquet"));
     }
+
+    @Test
+    void aPuppetIsFreeInWaterBehindCoverAndFarAway() {
+        assertFalse(MagicWorkRules.free(false, false, 20, true));
+        assertTrue(MagicWorkRules.free(true, false, 1, true));
+        assertTrue(MagicWorkRules.free(false, true, 1, true));
+        assertTrue(MagicWorkRules.free(false, false, 20.1, true));
+        assertTrue(MagicWorkRules.free(false, false, 1, false));
+    }
 }

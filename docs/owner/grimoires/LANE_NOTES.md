@@ -1393,3 +1393,10 @@ Every magic has its switch in `anime_multiverse/magic-functions-server.toml`, al
 - KEPT: Silver Platter, Full Stomach, Hearty Meal, Midnight Feast, Banquet Table, Mana Munch, Gourmet's Bite. NOT TOUCHED, a question for the owner: Rotten Feast, Spice Burst, Syrup Flood (nothing of the kind is in the anime).
 - COST: no entity. One look through the flying spells (a short list) with each step of a banquet; the fork asks for the shots round its point eight times. At most one aura packet in two seconds.
 - Self-test `works.food`.
+### Blood
+- NEW: Puppet Bloodflow steers the foe's body (up to 3 seconds, a boss 1): it walks where the caster looks and strikes the nearest other foe within 2.5 blocks once a second with a fixed blow, never with its own weapon or spells. A creature also turns on that foe by itself. One puppet for a caster. Free at once: water, Anti-Magic in hand, cover, more than 20 blocks, the caster's fall.
+- NEW: the Scaffold of Fresh Blood stands for 5 seconds as it is drawn and holds whoever steps in, once each, six at most, nobody in water. It uses the shared 12 second lock; without it the page is what it was.
+- NEW: the Curse-Breaking Blood Cocoon closes round the friend the caster looks at; its drawing stands there too (`SpellArts.Cast.round`). KEPT: all other pages, the healing 25 percent, no gore.
+- The Witch Queen's own fight is not changed: it waits for the answers to `witch_queen_fight.md`.
+- COST: no entity. A puppet: one velocity packet a tick for at most 60 ticks and one small foe query a second. A net: one foe query of its own size every half second for five seconds. A cast every 15 seconds or slower.
+- Self-test `works.blood`.

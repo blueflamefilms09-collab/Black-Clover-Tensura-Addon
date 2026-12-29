@@ -10,13 +10,14 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 
-/** Server smoke tests {@code works.cotton}, {@code works.food}: each calls what the switch calls, whatever the switch says. */
+/** Server smoke tests {@code works.cotton}, {@code works.food}, {@code works.blood}: each calls what the switch calls, whatever the switch says. */
 final class MagicWorkSelfTests {
     private MagicWorkSelfTests() {}
 
     static void register() {
         SelfTests.register("works.cotton", s -> with(s, MagicWorkSelfTests::cotton));
         SelfTests.register("works.food", s -> with(s, MagicWorkSelfTests::food));
+        SelfTests.register("works.blood", s -> with(s, MagicWorkSelfTests::blood));
     }
 
     private interface Test { Result run(ServerLevel level, ServerPlayer p, Mob foe); }
@@ -42,6 +43,18 @@ final class MagicWorkSelfTests {
         if (FoodWork.raw(p, "food_strike", 8) != 8 + MagicWorkRules.SERVED_BACK || FoodWork.raw(p, "food_strike", 8) != 8) return Result.fail("eaten magic is not served back once");
         if (FoodWork.ate(p, 99) != MagicWorkRules.PAID_SPELLS - 1 || FoodWork.ate(p, 1) != 0) return Result.fail("a meal pays without end");
         return Result.ok("a grimoire's spell eaten, served back once, a meal has its end");
+    }
+
+    private static Result blood(ServerLevel level, ServerPlayer p, Mob foe) {
+        foe.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 100));
+        foe.setHealth(5);
+        if (!BloodWork.mend(foe, MagicWorkRules.COCOON_HEAL) || foe.getHealth() <= 5 || foe.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS)) return Result.fail("the cocoon does not mend");
+        int zones = SpellRuntime.zones();
+        BloodWork.puppet(p, foe, 40, o -> { });
+        BloodWork.puppet(p, foe, 40, o -> { });
+        if (SpellRuntime.zones() != zones + 1) return Result.fail("one caster steers more than one puppet");
+        BloodWork.net(p, foe.position(), 4);
+        return SpellRuntime.zones() == zones + 2 ? Result.ok("mended, one puppet, one net") : Result.fail("the net does not stand");
     }
 
     private static Result cotton(ServerLevel level, ServerPlayer p, Mob foe) {

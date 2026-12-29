@@ -25499,5 +25499,8 @@
   "anime_multiverse.page_work.book_food.carving_cleave": "The knife also cuts up to 3 flying spells out of the air (3% of your mana each) and takes 2% of the mana of every foe it hits.",
   "anime_multiverse.page_work.book_food.food_strike": "If you have eaten magic, a piece of it is served back: this strike hits harder, up to 3 times.",
   "anime_multiverse.page_work.book_food.pie_barrage": "While you are well fed the pies hit 30% harder.",
-  "anime_multiverse.page_work.book_food.ultimate_food": "Every blow of it also eats up to 6 flying spells in its area."
+  "anime_multiverse.page_work.book_food.ultimate_food": "Every blow of it also eats up to 6 flying spells in its area.",
+  "anime_multiverse.page_work.book_blood.puppet_bloodflow": "The foe's body walks where you look, up to 3 seconds, and strikes the nearest other foe with a small fixed blow. Water, Anti-Magic, cover or 20 blocks of distance set it free at once.",
+  "anime_multiverse.page_work.book_blood.scaffold_of_fresh_blood": "The blood stands for 5 seconds: whoever steps in is held once, up to 3 seconds, 6 foes at most. Nobody in water is held. It shares the 12 second lock of all control spells.",
+  "anime_multiverse.page_work.book_blood.curse_breaking_blood_cocoon": "Look at a friend within 16 blocks and the cocoon closes round them instead of you."
 }

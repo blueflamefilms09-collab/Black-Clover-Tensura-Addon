@@ -9,13 +9,15 @@ public final class MagicWorkRules {
             "book_cotton/sheep_cook", "book_cotton/cotton_candy_snack", "book_cotton/sleeping_sheep_strike", "book_cotton/drowsy_wool_mist", "book_cotton/sleepy_sheep_parade", "book_cotton/ultimate_cotton",
             "book_cotton/cotton_ball_toss", "book_cotton/wool_volley",
             "book_food/glutton_s_banquet", "book_cotton/gluttons_banquet", "book_food/restoring_plate", "book_food/starving_rush", "book_food/fork_skewer", "book_food/carving_cleave", "book_food/food_strike",
-            "book_food/pie_barrage", "book_food/ultimate_food");
+            "book_food/pie_barrage", "book_food/ultimate_food",
+            "book_blood/puppet_bloodflow", "book_blood/scaffold_of_fresh_blood", "book_blood/curse_breaking_blood_cocoon");
 
     /** The switch a page asks, or "". */
     public static String magic(String book, String page) {
         return switch (book) {
             case "book_cotton" -> page.equals("gluttons_banquet") || page.equals("gourmets_bite") ? "food" : "cotton";      // the two food pages of the cotton book
             case "book_food" -> "food";
+            case "book_blood" -> "blood";
             default -> "";
         };
     }
@@ -62,4 +64,17 @@ public final class MagicWorkRules {
     public static double bite(String page) {
         return switch (page) { case "starving_rush" -> 0.03; case "fork_skewer", "carving_cleave" -> 0.02; default -> 0; };
     }
+
+    // ---------------------------------------------------------------- Blood
+    /** A puppet: at most so long (players: the law of control says 60), a step in blocks a tick, a blow every beat on somebody within reach, the caster at most so far away. */
+    public static final int PUPPET_MAX = 60, PUPPET_BEAT = 20;
+    public static final double PUPPET_STEP = 0.18, PUPPET_REACH = 2.5, PUPPET_LEASH = 20;
+    public static final float PUPPET_BLOW = 4f;
+    /** The net: as long as its drawing stands, held for so long, so many foes in one cast. */
+    public static final int NET_TICKS = 100, NET_HOLD = 60, NET_FOES = 6;
+    public static final double COCOON_REACH = 16;
+    public static final float COCOON_HEAL = 0.25f;
+
+    /** What sets a puppet free at once. */
+    public static boolean free(boolean inWater, boolean antiMagic, double far, boolean seen) { return inWater || antiMagic || far > PUPPET_LEASH || !seen; }
 }

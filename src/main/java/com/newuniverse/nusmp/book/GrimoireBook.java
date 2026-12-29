@@ -507,7 +507,7 @@ public abstract class GrimoireBook extends Skill {
         if (target == caster || target.isAlliedTo(caster)) return;
         float dealt = pageDamage(i, caster, target, mode, MagicWork.raw(this, caster, mode, raw));
         target.hurt(createSource(i, caster, type, mode), dealt);
-        MagicWork.hit(this, caster, target, mode);
+        MagicWork.hit(this, i, caster, target, mode);
     }
 
     /**

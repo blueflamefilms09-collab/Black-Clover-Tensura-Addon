@@ -28,7 +28,7 @@ public final class MagicWork {
     private MagicWork() {}
 
     private static final Map<String, ModConfigSpec.BooleanValue> SWITCHES = new LinkedHashMap<>();
-    static { SWITCHES.put("cotton", MagicWorkConfig.COTTON); SWITCHES.put("food", MagicWorkConfig.FOOD); }
+    static { SWITCHES.put("cotton", MagicWorkConfig.COTTON); SWITCHES.put("food", MagicWorkConfig.FOOD); SWITCHES.put("blood", MagicWorkConfig.BLOOD); }
 
     public static void init(ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, MagicWorkConfig.SPEC, "anime_multiverse/magic-functions-server.toml");
@@ -39,7 +39,8 @@ public final class MagicWork {
             ModConfigSpec.BooleanValue s = owner(e.book(), e.page().id());
             if (s == null || !MagicWorkConfig.on(s)) return;
             if (s == MagicWorkConfig.COTTON) CottonWork.cast(e.player(), e.page().id());
-            else FoodWork.cast(e.player(), e.page().id());
+            else if (s == MagicWorkConfig.FOOD) FoodWork.cast(e.player(), e.page().id());
+            else BloodWork.cast(e.book(), e.instance(), e.player(), e.page().id());
         });
         MagicWorkSelfTests.register();
     }
@@ -50,13 +51,14 @@ public final class MagicWork {
     }
 
     /** After a page has hurt somebody ({@link GrimoireBook#hurtAs}). */
-    static void hit(GrimoireBook b, ServerPlayer p, LivingEntity t, int mode) {
+    static void hit(GrimoireBook b, io.github.manasmods.manascore.skill.api.ManasSkillInstance i, ServerPlayer p, LivingEntity t, int mode) {
         BookPage page = b.page(mode);
         if (page == null || !t.isAlive()) return;
         ModConfigSpec.BooleanValue s = owner(b, page.id());
         if (s == null || !MagicWorkConfig.on(s)) return;
         if (s == MagicWorkConfig.COTTON) CottonWork.hit(t, page.id());
-        else FoodWork.hit(p, t, page.id());
+        else if (s == MagicWorkConfig.FOOD) FoodWork.hit(p, t, page.id());
+        else BloodWork.hit(b, i, p, t, page.id(), mode);
     }
 
     /** The strength of a hit before it lands. */
@@ -86,7 +88,7 @@ public final class MagicWork {
             return 1;
         }))));
         var attempt = Commands.literal("try");
-        for (String what : List.of("sleep", "wool", "plate", "eat")) attempt.then(Commands.literal(what).executes(c -> attempt(c.getSource(), what)));
+        for (String what : List.of("sleep", "wool", "plate", "eat", "puppet", "net", "cocoon")) attempt.then(Commands.literal(what).executes(c -> attempt(c.getSource(), what)));
         return root.then(attempt);
     }
 
@@ -102,10 +104,12 @@ public final class MagicWork {
             src.sendSuccess(() -> Component.literal(n > 0 ? n + " spells within 8 blocks were eaten." : "Nothing flies here: you are well fed as if you had eaten one, for " + MagicWorkRules.FED / 20 + " s."), false);
             return n + pay;
         }
+        if (what.equals("net")) { BloodWork.net(p, GrimoireBook.aim(p, 24), 4); return 1; }
         LivingEntity t = GrimoireBook.target(p, 16);
         if (t == null) { src.sendFailure(Component.literal("Look at a creature within 16 blocks.")); return 0; }
+        if (what.equals("puppet")) { BloodWork.puppet(p, t, MagicWorkRules.PUPPET_MAX, near -> near.hurt(p.damageSources().playerAttack(p), 1f)); return 1; }
         CottonWork.rest(t);
-        boolean done = what.equals("sleep") ? CottonWork.sleep(t, 60, true) > 0 : CottonWork.stick(t);
+        boolean done = what.equals("cocoon") ? BloodWork.mend(t, MagicWorkRules.COCOON_HEAL) : what.equals("sleep") ? CottonWork.sleep(t, 60, true) > 0 : CottonWork.stick(t);
         src.sendSuccess(() -> Component.literal(what + ": " + (done ? "done" : "nothing happened")).withStyle(ChatFormatting.GRAY), false);
         return done ? 1 : 0;
     }
