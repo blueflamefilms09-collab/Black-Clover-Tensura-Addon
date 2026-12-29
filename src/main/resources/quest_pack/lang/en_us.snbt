@@ -79,9 +79,12 @@
 	"chapter.7E302F4D09971162.title": "Arc 7: The Underwater Temple"
 	"chapter.7E8A44EF0BA51197.chapter_subtitle": ["The dungeon opened, and it was alive."]
 	"chapter.7E8A44EF0BA51197.title": "Arc 3: The Dungeon Arc"
-	"chapter_group.0BCF8AD019395CF3.title": "The Anime Arcs"
+	"chapter_group.0BCF8AD019395CF3.title": "Black Clover: Clover Kingdom"
+	"chapter_group.1121E490CC1AC584.title": "Black Clover: Spade Kingdom and Devils"
+	"chapter_group.141667747F56F174.title": "Reincarnated as a Sword"
 	"chapter_group.5D0FDBAA39C60882.title": "The Journey"
 	"chapter_group.657C87ED5A27C2D7.title": "Bosses and Challenges"
+	"chapter_group.757F69346CF1A933.title": "Black Clover: Eye of the Midnight Sun"
 	"file.0000000000000001.title": "Multiverse of Anime"
 	"quest.00684DF180DA7D43.quest_desc": [
 		"The examiners watch your casting. Fifty spells, accurately aimed."
@@ -238,6 +241,13 @@
 	]
 	"quest.0A63E1FF3E8D53A9.quest_subtitle": "Licht's white blades"
 	"quest.0A63E1FF3E8D53A9.title": "Blades of Light"
+	"quest.0A6E5A60F1651E01.quest_desc": [
+		"Fana comes to the forest with a salamander of fire on her shoulder and hatred in her voice."
+		""
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
+	]
+	"quest.0A6E5A60F1651E01.quest_subtitle": "The fire of the Third Eye"
+	"quest.0A6E5A60F1651E01.title": "Fana the Hateful"
 	"quest.0A8EBA2D11F49997.quest_desc": ["Kill fifteen living armours."]
 	"quest.0A8EBA2D11F49997.quest_subtitle": "Fifteen living armours"
 	"quest.0A8EBA2D11F49997.title": "Empty Armour"
@@ -390,6 +400,13 @@
 	]
 	"quest.173E07CD4962BD52.quest_subtitle": "A signature page"
 	"quest.173E07CD4962BD52.title": "A Spell to Be Known By"
+	"quest.179A72F2FC84409B.quest_desc": [
+		"Your first mission ends in a village under a dome of mist. Heath Grice counts the seconds he gives you."
+		""
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
+	]
+	"quest.179A72F2FC84409B.quest_subtitle": "The first mission"
+	"quest.179A72F2FC84409B.title": "Heath Grice"
 	"quest.17B921B99B191EE1.quest_desc": [
 		"A single hit can never take more than a few percent of a stage's bar. Land fifty clean hits on a stage and tick this."
 	]
@@ -400,6 +417,13 @@
 	]
 	"quest.17C678B79B56BEF2.quest_subtitle": "Squad stars"
 	"quest.17C678B79B56BEF2.title": "On the Standings"
+	"quest.184495E9EAA73653.quest_desc": [
+		"The Diamond Kingdom sent its own men into the dungeon. Lotus Whomalt smiles, apologises, and fills the room with smoke."
+		""
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
+	]
+	"quest.184495E9EAA73653.quest_subtitle": "Smoke that puts you to sleep"
+	"quest.184495E9EAA73653.title": "Lotus Whomalt"
 	"quest.1861704332890F74.quest_desc": [
 		"Cast each of the 15 magics of this branch once. Not all of them are in the same grimoire: magics can be learned, merged and borrowed over a long career."
 	]
@@ -582,7 +606,7 @@
 	"quest.257AD6CE20B06BD0.quest_subtitle": "Zagred and the Avatar"
 	"quest.257AD6CE20B06BD0.title": "Squad Hunt: The Devils"
 	"quest.25A6E616276BBF0C.quest_desc": [
-		"Cast Mirror Magic, the first of this branch. The magics of this branch: Mirror, Painting, Dream, Creation, Copy, Memory, and more."
+		"Cast Mirror Magic, the first of this branch. The magics of this branch: Mirror, Painting, Dream, Creation, Copy, Eye."
 	]
 	"quest.25A6E616276BBF0C.quest_subtitle": "Images that become real"
 	"quest.25A6E616276BBF0C.title": "Mirror, Painting and Dream: Awaken"
@@ -616,11 +640,11 @@
 	"quest.278818B4655A79C6.quest_subtitle": "Ten signatures"
 	"quest.278818B4655A79C6.title": "Known by Name"
 	"quest.279448F089680B0B.quest_desc": [
-		"Megicula is the first of the devils."
+		"Megicula studies those she curses, and is never in a hurry."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.279448F089680B0B.quest_subtitle": "Awaiting the boss"
+	"quest.279448F089680B0B.quest_subtitle": "The devil of curses"
 	"quest.279448F089680B0B.title": "Megicula"
 	"quest.27C1B4E77E23CFAF.quest_desc": [
 		"The temple let you go. Take something from its hoard."
@@ -705,12 +729,12 @@
 	"quest.302F7ED8F14DC8E8.quest_subtitle": "The Genesis blade"
 	"quest.302F7ED8F14DC8E8.title": "The Demon-Slayer"
 	"quest.312B24F1CA507E57.quest_desc": [
-		"The temple has a guardian of its own."
+		"Something out of the deep has made the temple its nest."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"A Tide Gate Sigil opens the way to the Hidden Sea Temple, where it waits."
 	]
-	"quest.312B24F1CA507E57.quest_subtitle": "Awaiting the boss"
-	"quest.312B24F1CA507E57.title": "Guardian of the Temple"
+	"quest.312B24F1CA507E57.quest_subtitle": "What lives in the basin"
+	"quest.312B24F1CA507E57.title": "The Spawn of Charybdis"
 	"quest.314CA0DC36E8747F.quest_desc": [
 		"Engrave ten weapons at the forge. You are the owner of an armoury the ledger itself would envy."
 	]
@@ -782,13 +806,6 @@
 	]
 	"quest.352F989AD5CC7E21.quest_subtitle": "One place, one rule: nothing is free"
 	"quest.352F989AD5CC7E21.title": "Where the Dungeon Is Alive"
-	"quest.3531C3DE8445B1C6.quest_desc": [
-		"The Dungeon Arc ends with Vetto."
-		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
-	]
-	"quest.3531C3DE8445B1C6.quest_subtitle": "Awaiting the boss"
-	"quest.3531C3DE8445B1C6.title": "Vetto"
 	"quest.35823B376DAEE62F.quest_desc": [
 		"Cast 25 different magics. Magic you have cast counts once however often you cast it."
 	]
@@ -951,12 +968,12 @@
 	"quest.40FEEE418E713BE1.quest_subtitle": "Answer the wizard"
 	"quest.40FEEE418E713BE1.title": "Registration"
 	"quest.417E9427AE6E811F.quest_desc": [
-		"The Diamond Kingdom keeps a champion."
+		"Mars was made, not born: crystal over fire, and a boy somewhere underneath."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.417E9427AE6E811F.quest_subtitle": "Awaiting the boss"
-	"quest.417E9427AE6E811F.title": "The Diamond Kingdom's Champion"
+	"quest.417E9427AE6E811F.quest_subtitle": "The Diamond Kingdom's masterpiece"
+	"quest.417E9427AE6E811F.title": "Mars"
 	"quest.41E08F0487487078.quest_desc": [
 		"Enter a dungeon of the Multiverse by any door."
 	]
@@ -1047,6 +1064,13 @@
 	"quest.46FA0A9E53413E6C.quest_desc": ["Carry the Spell-Forged Rapier."]
 	"quest.46FA0A9E53413E6C.quest_subtitle": "A spatial edge"
 	"quest.46FA0A9E53413E6C.title": "Spell-Forged Rapier"
+	"quest.470E6BC5A600AEFB.quest_desc": [
+		"The man who made Mars went on to the Spade Kingdom, and his experiments went with him."
+		""
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
+	]
+	"quest.470E6BC5A600AEFB.quest_subtitle": "The scientist"
+	"quest.470E6BC5A600AEFB.title": "Morris Libardirt"
 	"quest.48980B2BF6DE3AA5.quest_desc": ["Carry the Miasma-Infused Katana."]
 	"quest.48980B2BF6DE3AA5.quest_subtitle": "A dimension-cutting darkness"
 	"quest.48980B2BF6DE3AA5.title": "Miasma Katana"
@@ -1062,6 +1086,13 @@
 	]
 	"quest.48A5656F3F70A587.quest_subtitle": "Ten pages"
 	"quest.48A5656F3F70A587.title": "A Full Grimoire"
+	"quest.48B3248EAF47AB83.quest_desc": [
+		"A mage thrown out of the Magic Knights waits outside the village, and chains are his magic. Grimoires sell well."
+		""
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
+	]
+	"quest.48B3248EAF47AB83.quest_subtitle": "He wants your grimoire"
+	"quest.48B3248EAF47AB83.title": "Revchi Salik"
 	"quest.48BC6A97E8D35F62.quest_desc": ["Carry a devil core."]
 	"quest.48BC6A97E8D35F62.quest_subtitle": "Take the core"
 	"quest.48BC6A97E8D35F62.title": "A Devil's Core"
@@ -1112,11 +1143,11 @@
 	"quest.4B468F86A70AB2FC.quest_subtitle": "Spawn of Charybdis"
 	"quest.4B468F86A70AB2FC.title": "The Whirlpool"
 	"quest.4BA060942E63EFA3.quest_desc": [
-		"The forest has a queen."
+		"The forest has a queen, and her blood is her magic."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"A Witch Gate Sigil opens the way to the Witches' Forest, where she waits."
 	]
-	"quest.4BA060942E63EFA3.quest_subtitle": "Awaiting the boss"
+	"quest.4BA060942E63EFA3.quest_subtitle": "She sees everything in her forest"
 	"quest.4BA060942E63EFA3.title": "The Witch Queen"
 	"quest.4C05E7A159C26483.quest_desc": [
 		"In a flooded basin the Spawn of Charybdis stirs the water. Defeat it."
@@ -1155,12 +1186,12 @@
 	"quest.4D64E761E338D942.quest_subtitle": "Honour system"
 	"quest.4D64E761E338D942.title": "Standings: Top Ten"
 	"quest.4DBFFAC5C8A6FA2E.quest_desc": [
-		"The raid on the capital ends with a champion."
+		"The dead that march on the capital have a master: Rades Spirito, thrown out of the Magic Knights for his Wraith Magic."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.4DBFFAC5C8A6FA2E.quest_subtitle": "Awaiting the boss"
-	"quest.4DBFFAC5C8A6FA2E.title": "The Capital Raid's Champion"
+	"quest.4DBFFAC5C8A6FA2E.quest_subtitle": "The dead walk the capital"
+	"quest.4DBFFAC5C8A6FA2E.title": "Rades Spirito"
 	"quest.4EBCB9931DEB3EBF.quest_desc": ["Carry the Rimeheart Runeblade."]
 	"quest.4EBCB9931DEB3EBF.quest_subtitle": "A cryo mana lattice"
 	"quest.4EBCB9931DEB3EBF.title": "Rimeheart Runeblade"
@@ -1360,11 +1391,11 @@
 	"quest.5B66BC36B528DAA1.quest_subtitle": "Hand and Eye"
 	"quest.5B66BC36B528DAA1.title": "The Pair of Vecna"
 	"quest.5B8A9A1EFAF712A7.quest_desc": [
-		"Lucifero is the devil of the third circle."
+		"Lucifero, the highest of the devils. Gravity kneels first, then everybody else."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.5B8A9A1EFAF712A7.quest_subtitle": "Awaiting the boss"
+	"quest.5B8A9A1EFAF712A7.quest_subtitle": "King of the underworld"
 	"quest.5B8A9A1EFAF712A7.title": "Lucifero"
 	"quest.5BF74C5A389D2DC1.quest_desc": ["Wear a relic and let it answer."]
 	"quest.5BF74C5A389D2DC1.quest_subtitle": "Attune"
@@ -1420,6 +1451,13 @@
 	]
 	"quest.62BC305F4B28121F.quest_subtitle": "Arc 4"
 	"quest.62BC305F4B28121F.title": "Dark Triad: The Royal Capital"
+	"quest.6359E40481E3DE1D.quest_desc": [
+		"Vetto the Despair followed the magic stone down to the temple. He is stronger than all of you together, and he says so."
+		""
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
+	]
+	"quest.6359E40481E3DE1D.quest_subtitle": "The beast of the Third Eye"
+	"quest.6359E40481E3DE1D.title": "Vetto the Despair"
 	"quest.639C3B8BA9C544E8.quest_desc": [
 		"Cast Thread Magic, the first of this branch. The magics of this branch: Thread, Sealing, Chain, Key, Barrier, Switching, and more."
 	]
@@ -1442,12 +1480,12 @@
 	"quest.64651FE09E0211B2.quest_subtitle": "Ten direwolves"
 	"quest.64651FE09E0211B2.title": "Direwolf Pack"
 	"quest.646FF060A989B7AA.quest_desc": [
-		"The exam has an examiner."
+		"The exam has an examiner, and the examiner fights."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.646FF060A989B7AA.quest_subtitle": "Awaiting the boss"
-	"quest.646FF060A989B7AA.title": "The Examiner"
+	"quest.646FF060A989B7AA.quest_subtitle": "The last trial"
+	"quest.646FF060A989B7AA.title": "The Royal Knights Examiner"
 	"quest.6484E94955E79302.quest_desc": [
 		"On the day of the ceremony the grimoires choose. Some mages receive a three-leaf, a few a four-leaf, and now and then a mage receives something nobody has seen before."
 	]
@@ -1473,12 +1511,12 @@
 	"quest.66D12DC0E20C983B.quest_subtitle": "For now"
 	"quest.66D12DC0E20C983B.title": "The Devils Quelled"
 	"quest.66DBFBB09073A9BF.quest_desc": [
-		"The Eye of the Midnight Sun has a leader."
+		"One of the Third Eye, the three strongest of the Eye of the Midnight Sun. He yawns, and answers you with your own magic."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.66DBFBB09073A9BF.quest_subtitle": "Awaiting the boss"
-	"quest.66DBFBB09073A9BF.title": "The Eye of the Midnight Sun"
+	"quest.66DBFBB09073A9BF.quest_subtitle": "He copies what he sees"
+	"quest.66DBFBB09073A9BF.title": "Rhya the Disloyal"
 	"quest.670D9A20D2396885.quest_desc": ["Use a Relic Forge on a relic."]
 	"quest.670D9A20D2396885.quest_subtitle": "Work it at the forge"
 	"quest.670D9A20D2396885.title": "Reforged"
@@ -1642,12 +1680,12 @@
 	"quest.71E252E88C82E596.quest_subtitle": "A fist of stones"
 	"quest.71E252E88C82E596.title": "The Infinity Gauntlet"
 	"quest.71FBCFD3843F9EC2.quest_desc": [
-		"The elf's story ends in a fight."
+		"Patolli leads the Eye of the Midnight Sun and carries the grief of a whole people. Light Magic, five hundred years of it."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.71FBCFD3843F9EC2.quest_subtitle": "Awaiting the boss"
-	"quest.71FBCFD3843F9EC2.title": "The Reincarnated Elf"
+	"quest.71FBCFD3843F9EC2.quest_subtitle": "The elf who remembers"
+	"quest.71FBCFD3843F9EC2.title": "Patolli"
 	"quest.7255FC8CE48C2825.quest_desc": [
 		"Monster meat is poison raw. Purify it, cook it, and eat. The dungeon feeds those who cook."
 	]
@@ -1694,12 +1732,10 @@
 	"quest.7999E3F291A4D5AD.quest_subtitle": "The last Zogratis"
 	"quest.7999E3F291A4D5AD.title": "Lucius Falls"
 	"quest.79E0BD592400F38E.quest_desc": [
-		"Astaroth is the devil of the second."
-		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Nobody meets Astaroth himself: his time lives on in Lucius Zogratis. Defeat Lucius."
 	]
-	"quest.79E0BD592400F38E.quest_subtitle": "Awaiting the boss"
-	"quest.79E0BD592400F38E.title": "Astaroth"
+	"quest.79E0BD592400F38E.quest_subtitle": "The devil inside Lucius"
+	"quest.79E0BD592400F38E.title": "Astaroth's Time"
 	"quest.7A4CAE9F1A8A1507.quest_desc": ["Defeat Vanica Zogratis."]
 	"quest.7A4CAE9F1A8A1507.quest_subtitle": "Curses"
 	"quest.7A4CAE9F1A8A1507.title": "Vanica"
@@ -1813,5 +1849,4 @@
 	"task.7813A34355A1BE82.title": "My squad is first"
 	"task.7D9F304B7ED92669.title": "Top ten"
 	"task.7E1D0C1D7A9F6FF2.title": "Read the squad rules"
-
 }

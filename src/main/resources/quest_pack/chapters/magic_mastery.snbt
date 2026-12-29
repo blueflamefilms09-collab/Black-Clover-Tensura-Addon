@@ -1,6 +1,6 @@
 {
 	id: "5A9C33F38DE7305F"
-	group: "5D0FDBAA39C60882"
+	group: "0BCF8AD019395CF3"
 	order_index: 1
 	filename: "magic_mastery"
 	icon: {
@@ -1034,19 +1034,19 @@
 					criterion: ""
 				}
 				{
-					id: "05D43E7B1BE5C024"
+					id: "24AEEB146C129D45"
 					type: "advancement"
 					advancement: "anime_multiverse:magic/cast_creation"
 					criterion: ""
 				}
 				{
-					id: "7C313F5DF4BA5B4C"
+					id: "05D43E7B1BE5C024"
 					type: "advancement"
 					advancement: "anime_multiverse:magic/cast_copy"
 					criterion: ""
 				}
 				{
-					id: "2F2FDB87A9FC816D"
+					id: "7C313F5DF4BA5B4C"
 					type: "advancement"
 					advancement: "anime_multiverse:magic/cast_eye"
 					criterion: ""
@@ -1056,7 +1056,7 @@
 				{
 					id: "044949A84DCB1BAB"
 					type: "xp"
-					xp: 100
+					xp: 90
 					auto: "enabled"
 				}
 				{
@@ -2056,5 +2056,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 7.5d
+			y: 8.25d
+			width: 22.05d
+			height: 23.8d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/magic_mastery.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

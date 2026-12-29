@@ -80,7 +80,7 @@ def gauntlet(reg):
 
 
 def lucius(reg):
-    c = reg.chapter("lucius_god", "bosses", "Lucius: The God Tier", "anime_multiverse:zogratis_hourglass",
+    c = reg.chapter("lucius_god", "bc_spade", "Lucius: The God Tier", "anime_multiverse:zogratis_hourglass",
                     "Three stages, a hit cap, and a clock that does not stop.")
     c.q("welcome", "The Final Hour", (0, 2), "anime_multiverse:zogratis_hourglass", "intro", "Lucius, balanced",
         "Lucius Zogratis can be fought only in his own arena, and only through the Hourglass of the Final Hour.\n"

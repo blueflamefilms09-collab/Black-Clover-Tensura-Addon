@@ -1,6 +1,6 @@
 {
 	id: "5BB55F345355969A"
-	group: "0BCF8AD019395CF3"
+	group: "1121E490CC1AC584"
 	order_index: 14
 	filename: "arc09_spade_raid"
 	icon: {
@@ -246,5 +246,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 3.75d
+			y: 1.5d
+			width: 13.299999999999999d
+			height: 8.049999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/arc09_spade_raid.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

@@ -1,6 +1,6 @@
 {
 	id: "0096A69B89242719"
-	group: "657C87ED5A27C2D7"
+	group: "1121E490CC1AC584"
 	order_index: 20
 	filename: "lucius_god"
 	icon: {
@@ -539,5 +539,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 8.625d
+			y: 2.625d
+			width: 24.675d
+			height: 10.674999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/lucius_god.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }
