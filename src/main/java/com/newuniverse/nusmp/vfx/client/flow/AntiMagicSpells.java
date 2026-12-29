@@ -10,7 +10,8 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
  */
 final class AntiMagicSpells extends MagicArt {
     private static final String[] PAGES = {"black_divider", "black_hurricane", "infinite_slash",
-        "demon_slayer_slash", "black_meteorite", "bull_thrust", "causality_break", "infinite_slash_equinox", "black_form"};
+        "demon_slayer_slash", "black_meteorite", "bull_thrust", "causality_break", "infinite_slash_equinox", "black_form",
+        "dispelling_thrust", "black_sweep", "black_guard", "ultimate_antimagic", "dweller_flight", "black_slash_barrage", "magic_negating_barrier"};
     private static final int KIT = picture("magic_kit_anti_magic"), WHITE = 0xFFFFFFFF, BLACK = 0xFF060405, SOOT = 0xFF1E1719, RED = 0xFFCE1422, SOIL = 0xFF5A4028;
     private static final float TAU = 6.2832f, PI = 3.1416f;
     private static float base;                                                 // how high the ground lies under the drawing's own zero
@@ -19,12 +20,14 @@ final class AntiMagicSpells extends MagicArt {
     /** The grip, the way of the blade and the way its cutting edge looks, from the drawing's own zero. The game fills them in from the hand before it draws. */
     static final float[] hand = {0.6f, -0.2f, 0.3f}, dir = {0.6f, 0.7f, 0}, edge = {0, 0, -1};
     @Override String[] pages() { return PAGES; }
-    private static final float[] HITS = {4.4f, -1, 2.2f, 5.3f, 2.2f, 1.6f, -1, 5.0f, -1};
-    @Override float blow(int spell, float dur) { return HITS[spell]; }
-    /** The five great cuts turn the world black and red as they land. */
-    private static final ScreenColours[] WORLD = {world(4.4f), null, null, world(5.3f), world(2.2f), world(1.6f), null, world(5), null};
+    private static final float[] HITS = {4.4f, -1, 2.2f, 5.3f, 2.2f, 1.6f, -1, 5.0f, -1, 1.4f, 1.8f, -1, 1.5f, -1, -1, -1};
+    @Override float blow(int spell, float dur) { return spell == 12 && dur > LETS_GO ? -1 : HITS[spell]; }
+    /** The Ultimate is drawn twice: its wind-up lasts longer than this, its release does not. */
+    private static final float LETS_GO = 90;
+    /** The five great cuts and the release of the Ultimate turn the world black and red as they land. */
+    private static final ScreenColours[] WORLD = {world(4.4f), null, null, world(5.3f), world(2.2f), world(1.6f), null, world(5), null, null, null, null, world(1.5f), null, null, null};
     private static ScreenColours world(float at) { return new ScreenColours(at, 20, 0x080204, 0xD8141C); }
-    @Override ScreenColours colours(int spell, float dur) { return WORLD[spell]; }
+    @Override ScreenColours colours(int spell, float dur) { return spell == 12 && dur > LETS_GO ? null : WORLD[spell]; }
     /** Where the blade is, until the game says it (hand, dir, edge): the sword goes the way the drawing goes, its grip half a block before the right shoulder. */
     private static void pose(MagicMesh m, int spell, float t) {
         float a = spell == 0 ? sweep(t) : spell == 3 ? across(t) : fall(spell == 7 ? t - LATE : t), c = cos(a), s = sin(a), y = spell == 0 ? 0.34f * s - 0.03f : spell == 3 ? 0.76f * s : s, z = spell == 0 ? s : spell == 3 ? 0.65f * s : 0, l = (float) Math.sqrt(c * c + y * y + z * z);
@@ -40,9 +43,10 @@ final class AntiMagicSpells extends MagicArt {
     }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         base = -1.62f; if (spell != 4 && spell != 5) pose(m, spell, t); if (spell == 0) divider(m, t, dur, len, p); else if (spell == 2) infinite(m, t, dur, len, p); else if (spell == 3) slash(m, t, dur, len, p); else if (spell == 6) causality(m, t, dur, p); else if (spell == 7) equinox(m, t, dur, len, p);
-        else if (spell == 4 || spell == 5) { base = -1; charge(m, spell, t, dur, len, p); } else return false; return true;
+        else if (spell == 4 || spell == 5) { base = -1; charge(m, spell, t, dur, len, p); } else if (spell == 9) thrust(m, t, dur, len); else if (spell == 10) level(m, t, dur, len); else if (spell == 11) guard(m, t, dur); else if (spell == 14) barrage(m, t, dur, len);
+        else if (spell == 13) { base = -1; float x = m.eye(0) - len, y = m.eye(1) - 0.62f; first = x * x + y * y + m.eye(2) * m.eye(2) < 0.8f; flight(m, t, dur, len); } else return false; return true;
     }
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { base = 0; float ey = m.eye(1) - 1.62f; first = m.eye(0) * m.eye(0) + ey * ey + m.eye(2) * m.eye(2) < 0.5f; if (spell == 1) hurricane(m, t, dur, r); else if (spell == 8) blackForm(m, t, dur, r); else return false; return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { base = 0; float ey = m.eye(1) - 1.62f; first = m.eye(0) * m.eye(0) + ey * ey + m.eye(2) * m.eye(2) < 0.5f; if (spell == 1) hurricane(m, t, dur, r); else if (spell == 8) blackForm(m, t, dur, r); else if (spell == 12) { if (dur > LETS_GO) drains(m, t, dur, r); else nothing(m, t, dur, r); } else if (spell == 15) barrier(m, t, dur, r); else return false; return true; }
     /** For all pages: a spell that anti-magic touched. */
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { base = -1; int c = drunk != 0 ? drunk : 0xFF9CC8F0; if (spell == 6) undo(m, t, dur, p, c); else out(m, t, dur, p, c); return true; }
 
@@ -387,4 +391,72 @@ final class AntiMagicSpells extends MagicArt {
             card(m, cos(a) * k * R * 0.6f, h * R * 0.8f - 1.1f * p * q * q * (0.4f + w), sin(a) * k * R, s * (1 + 0.5f * open), s * (1 - 0.65f * open), a + 0.9f * q * (w - 0.5f), 80 * (i % 6), 320, 80, 80, blend(tone, night, 0.8f * dusk * grey), left); }
         for (int i = 0; i < 6; i++) { float a = 1.05f * i + rnd(i, 91), l = p * (0.8f + 0.7f * rnd(i, 92)) * ease(q * 2.5f); if (q < 0.6f) lick(m, cos(a) * p * 0.35f, sin(a) * p * 0.35f, 0.2f * p * (rnd(i, 93) - 0.5f), cos(a) * (l + 0.35f * p), sin(a) * (l + 0.35f * p), 0.5f * p * (rnd(i, 93) - 0.5f), 0.15f * p, i, 1 - smooth((q - 0.08f) / 0.5f)); }      // anti-magic eats out of the middle
     }
+
+    // ------------------------------------------------------------------ the points of a ring round him, from angle a0 to a1; its height wavers
+    private static void ring(int n, float a0, float a1, float R, float y, float sway, float half, float left, int seed) { for (int i = 0; i <= n; i++) { float f = i / (float) n, a = mix(a0, a1, f); at(i, cos(a) * R, y + sway * sin(2 * a + seed), sin(a) * R, half * (0.75f + 0.25f * sin(3 * a + seed)) * (a1 - a0 > 6.2f ? 1 : 0.05f + 0.95f * sin(PI * f)), left); } }
+
+    // ------------------------------------------------------------------ Dispelling Thrust: one straight stab; the point goes through the magic, and what it was made of flies off behind it in black rags
+    private static void thrust(MagicMesh m, float t, float dur, float len) {
+        hand[0] = 0.35f; hand[1] = -0.35f; hand[2] = 0.30f; dir[0] = 1; dir[1] = 0.04f; dir[2] = -0.03f; edge[0] = 0; edge[1] = -1; edge[2] = 0;
+        float far = len + 0.7f, run = ease((t - 0.2f) / 1.5f), x0 = first ? 1.6f : 0.7f, tail = mix(x0, far * 0.8f, smooth((t - 4) / 7)), X = mix(x0, far, run), left = 1 - smooth((t - 8) / (dur - 9)), e = t - 1.4f; gather(m, t, 1 - smooth((t - 0.8f) / 1.5f), 0.9f, m.some(8, 5));
+        if (X - tail > 0.4f) { for (int i = 0; i <= 14; i++) { float f = i / 14f; at(i, mix(tail, X, f), -0.28f * (1 - f), 0.24f * (1 - f), 0.30f * (0.25f + 0.75f * smooth(3 * f)) * (float) Math.pow(1 - f, 0.45f) + 0.01f, left); } wound(m, 14, Math.max(0.35f * smooth(t), gape(t - 0.4f, 6)), t, 0.9f, 0.1f, 0, 0.55f, 9, 700); }
+        if (e < 0) return; for (int o = 0; o < 2; o++) { float R = (o == 0 ? 1.25f : 0.75f) * ease(e / 4) + 0.1f; for (int i = 0; i <= 16; i++) { float a = TAU * i / 16 + o; at(i, len - 0.2f - (o == 0 ? 0.12f : -0.25f) * e * 0.3f, R * sin(a), R * cos(a), 0.17f * (0.6f + 0.6f * rnd(i % 16, 702 + o)), left * (1 - smooth((e - 3) / 6))); } stroke(m, 16, 1, 511, 140.5f, 211.5f, 1, WHITE); }      // the magic bursts open round the point
+        for (int i = 0, n = m.some(16, 9); i < n; i++) { float q = (e - rnd(i, 704)) / 11; if (q <= 0 || q >= 1) continue; float a = 2.4f * i, R = 0.2f + 1.5f * ease(q) * (0.5f + 0.6f * rnd(i, 705)), x = len + 1.1f * ease(q) * (rnd(i, 706) - 0.25f), y = R * sin(a) + 0.4f * q, z = R * cos(a); if (i % 3 == 0) scrap(m, x, y, z, 0.24f, i + q, i, SOOT, 1 - q); else lick(m, x, y, z, x + 0.35f, y + 0.55f * sin(a) + 0.15f, z + 0.55f * cos(a), 0.12f, i, 1 - smooth((q - 0.3f) / 0.7f)); }
+        crumbs(m, e, len, 0, 1, 0, 1.8f, 7, 708); }
+
+    // ------------------------------------------------------------------ Black Sweep: level from right to left, the whole half circle before him
+    private static void level(MagicMesh m, float t, float dur, float len) {
+        float R = len * 0.82f, b = mix(1.55f, -1.5f, smooth((t + 0.3f) / 2.8f)), e = t - 2.4f, left = 1 - smooth((t - 8) / (dur - 9)); int N = 24;
+        for (int i = 0; i <= N; i++) { float f = i / (float) N, a = mix(1.6f, b, f); at(i, cos(a) * R, -0.30f + 0.10f * sin(a), sin(a) * R, 0.60f * sin(PI * clamp(0.04f + 0.92f * f)) + 0.03f, left); }
+        swoosh(m, N, 0.75f, 0.08f, 1 - smooth(e / 3)); swoosh(m, N, -0.6f, 0.10f, 1 - smooth(e / 3)); wound(m, N, e < 0 ? 0.5f : Math.max(0.5f * (1 - smooth(e - 4)), gape(e, 4)), t, 0.3f, 0.1f, -0.85f, 0.9f, 16, 720);
+        for (int i = 0, n = m.some(16, 9); i < n; i++) { float f = rnd(i, 730), a = 1.5f - 2.9f * f, q = (t - 0.4f - 2 * f) / 9; if (q <= 0 || q >= 1) continue; float d = R + 1.3f * ease(q) * rnd(i, 731), x = cos(a) * d, y = -0.3f + 0.6f * (rnd(i, 732) - 0.5f) + 0.6f * q, z = sin(a) * d - 0.7f * ease(q), l = 0.55f + 0.5f * rnd(i, 733); if (i % 3 > 0) lick(m, x, y, z, x + 0.3f, y + 0.4f * l, z - l, 0.14f, i, 1 - smooth((q - 0.3f) / 0.7f)); else scrap(m, x, y, z, 0.28f, i + q, i, SOOT, 1 - q); }
+        crumbs(m, t - 1.2f, cos(0.8f) * R, sin(0.8f) * R, 0.7f, -0.7f, 2, 7, 736); crumbs(m, t - 2.2f, cos(-0.8f) * R, sin(-0.8f) * R, 0.4f, -0.9f, 2, 7, 739); }
+
+    // ------------------------------------------------------------------ Black Guard: the broad blade across his body; the black runs out over both its ends and stands before him
+    private static void guard(MagicMesh m, float t, float dur) {
+        float up = ease((t + 0.6f) / 2.2f), left = 1 - smooth((t - dur + 9) / 8.5f), x = first ? 2.3f : 1.35f, lean = mix(1.5f, 0.72f, up), c = cos(lean), s = sin(lean);
+        for (int o = 0; o < 3; o++) { float h = (o == 0 ? 1.55f : 1.25f) * up, off = o == 0 ? 0 : o == 1 ? 0.42f : -0.42f; for (int i = 0; i <= 14; i++) { float f = i / 14f, d = (2 * f - 1) * h; at(i, x + (o == 0 ? 0.05f : -0.05f) - 0.45f * d * d / 2.4f, -0.25f + d * s + off * c, d * c - off * s, (o == 0 ? 0.42f : 0.15f) * sin(PI * clamp(0.05f + 0.9f * f)), left); } if (o == 0) wound(m, 14, 0.75f * up * left, t, 0.75f, 0.25f, 0, 0.75f, 14, 750); else stroke(m, 14, 1, 511, 140.5f, 211.5f, o == 1 ? 1 : -1, WHITE); }
+        for (int i = 0, n = m.some(14, 8); i < n; i++) { float q = frac(t / 9 + rnd(i, 760)), d = 2.6f * (rnd(i, 761) - 0.5f), on = up * left * smooth(q * 6) * (1 - q), y = -0.25f + d * s, z = d * c, X = x + 0.2f + 1.1f * q; if (i % 2 == 0) scrap(m, X, y + 0.4f * q, z, 0.20f, i + q, i, i % 4 == 0 ? BLACK : SOOT, on); else lick(m, X, y, z, X + 0.5f, y + 0.35f, z + 0.2f * (i % 4 - 2), 0.12f, i, on); }
+        crumbs(m, t - 1, x, 0, 1, 0, 1.6f, 7, 764); }
+
+    // ------------------------------------------------------------------ Ultimate, Null Zone. Winding up: black cracks run out from his feet, the magic of the whole place is drawn in along them
+    private static void drains(MagicMesh m, float t, float dur, float r) {
+        float k = clamp(t / (dur * 0.9f)), R = r * (0.12f + 0.88f * smooth(k)), left = clamp((dur - t) / 3), on = smooth(t / 4) * left;
+        for (int i = 0; i < 9; i++) { float a = TAU * i / 9 + 0.3f * rnd(i, 770), l = R * (0.75f + 0.25f * rnd(i, 771)); for (int q = 0; q <= 12; q++) { float f = q / 12f, w = a + (q % 12 == 0 ? 0 : 0.30f * (rnd(q, 772 + i) - 0.5f)), d = mix(1.6f, l + 1.6f, f); at(q, cos(w) * d, base + 0.07f, sin(w) * d, 0.34f * (float) Math.pow(1 - f, 0.6f) + 0.02f, on); } stroke(m, 12, 1, 511, 140.5f, 211.5f, i % 2 == 0 ? 1 : -1, WHITE); }
+        for (int o = 0; o < 3; o++) { float g = (0.05f + 0.06f * k) * t * (o == 1 ? -1 : 1) + 2 * o, d = Math.max(2.2f, R * (o == 0 ? 1 : o == 1 ? 0.68f : 0.38f)); ring(26, g, g + 4.9f, d, base + 0.35f + 0.25f * o, 0.14f, 0.38f - 0.06f * o, on, o); stroke(m, 26, 1, 511, o == 0 ? 0.5f : 140.5f, o == 0 ? 95.5f : 211.5f, 1, WHITE); }
+        for (int i = 0, n = m.some(26, 13); i < n; i++) { float q = frac(t * 0.07f + rnd(i, 780)), a = TAU * (i + rnd(i, 781)) / n, d = i % 3 == 0 ? 2.2f : R, l = (0.7f + 1.5f * k) * (0.6f + 0.7f * rnd(i, 782)) * smooth(q * 4), x = cos(a) * d, z = sin(a) * d; lick(m, x, base + 0.05f + 0.6f * q, z, x + 0.3f * sin(a), base + l + 0.8f * q, z - 0.3f * cos(a), 0.22f * l, i, on * (1 - smooth((q - 0.45f) / 0.55f))); }
+        for (int i = 0; i < 10; i++) { float c = t * 0.035f * (1 + k) + rnd(i, 785), q = frac(c), a = TAU * rnd(i, 786 + (int) c), d0 = Math.max(4, r * 0.95f) * (1 - q), y = base + 0.8f + 2.2f * rnd(i, 787) * (1 - q); for (int j = 0; j <= 6; j++) { float f = j / 6f, d = 1.8f + d0 + 2.4f * f * (1 - q), w = a + 0.10f * sin(5 * f + t * 0.3f); m.point(cos(w) * d, y + 0.15f * sin(4 * f + i), sin(w) * d, 0.09f * sin(PI * clamp(0.05f + 0.9f * f)), alpha(blend(i % 2 == 0 ? 0xFF9CC8F0 : 0xFFE6C878, 0xFFE01624, smooth((q - 0.45f) / 0.4f)), on * smooth(q * 5) * (1 - smooth((q - 0.85f) / 0.15f)))); } m.ribbon(SOFT, false, 0, 0.5f); }      // bright as it was cast, red when the black has it
+    }
+    /** Let go: one cut in all directions at once; behind it no magic is left, only rags that sink. */
+    private static void nothing(MagicMesh m, float t, float dur, float r) {
+        float R = Math.max(1.8f, r * ease(t / 8)), e = t - 8, left = 1 - smooth((t - dur + 20) / 19), y = base + 1.5f; ring(36, -PI, PI, R, y, 0.45f, 1.7f, left, 3); for (int i = 0; i <= 36; i++) { int q = i % 36; L[i * 5 + 1] += 0.5f * (rnd(q, 801) - 0.5f); L[i * 5 + 3] *= 0.6f + 0.8f * rnd(q, 802); }
+        wound(m, 36, e < 0 ? 0.7f * smooth(t + 0.6f) : Math.max(0.12f, gape(e, 9)), t, 0, 0.75f, 0, 2.6f, 32, 800); if (e < 4) { ring(36, -PI, PI, R * 0.93f, y + 0.9f, 0.10f, 0.10f, 1 - smooth(e / 4), 5); stroke(m, 36, 1, 511, 100.5f, 135.5f, 1, WHITE); }
+        for (int o = 0; o < 2; o++) { ring(36, o == 0 ? -PI : 0.7f, o == 0 ? PI : 5.4f, R * (o == 0 ? 0.985f : 0.6f), base + 0.08f, 0, o == 0 ? 0.42f : 0.5f, left * smooth(t / 3), 7 + o); stroke(m, 36, 1, 511, 140.5f, 211.5f, 1, WHITE); }
+        for (int i = 0, n = m.some(34, 17); i < n; i++) { float d = r * (0.15f + 0.8f * rnd(i, 810)), a = 2.4f * i, q = (t - 8 * d / r) / (dur - 12); if (q <= 0 || q >= 1) continue; float x = cos(a) * d, z = sin(a) * d, h = base + (1.2f + 2.2f * rnd(i, 811)) * ease(q * 6) * (1 - 0.9f * q); if (i % 3 > 0) scrap(m, x + 0.4f * sin(0.15f * t + i), h, z, 0.34f + 0.2f * rnd(i, 812), 0.08f * t + i, i, i % 2 == 0 ? BLACK : SOOT, 1 - smooth((q - 0.6f) / 0.4f)); else lick(m, x, h, z, x + 0.5f * cos(a), h + 0.8f, z + 0.5f * sin(a), 0.2f, i, 1 - smooth(q * 1.6f)); }
+        for (int i = 0; i < 6; i++) { float a = TAU * i / 6 + 0.4f; crumbs(m, t - 5, cos(a) * r * 0.7f, sin(a) * r * 0.7f, cos(a), sin(a), 3, 5, 820 + i); } }
+
+    // ------------------------------------------------------------------ Demon-Dweller Sword, Flight: he is there already; what he flew on lies in the air as one flat black wake and is torn up from its beginning
+    private static void flight(MagicMesh m, float t, float dur, float len) {
+        float tail = len * 0.96f * smooth((t - 1.5f) / (dur - 5)), left = 1 - smooth((t - dur + 7) / 6.5f), lose = 1.4f * ease(t / 5), X = len - 0.3f; rush(m, t + 2, X, 1 - smooth(t / 3));
+        if (X - tail > 0.5f) for (int o = 0; o < 6; o++) { float s = o == 0 ? 0 : (o % 2 == 0 ? 1 : -1) * (0.38f + 0.22f * (o / 2)), x0 = tail + (o == 0 ? 0 : 2 * rnd(o, 830)), x1 = X - 0.35f * Math.abs(s); if (x1 - x0 < 0.5f) continue; int n = o == 0 ? 20 : 12;
+            for (int i = 0; i <= n; i++) { float f = i / (float) n; at(i, mix(x0, x1, f), -0.80f + 0.35f * Math.abs(s) + 0.07f * sin(6 * f + o + 0.3f * t), s * (1.5f - 0.6f * f), (o == 0 ? 0.42f : 0.17f) * (0.12f + 0.88f * f) * Math.min(1, 0.05f + 7 * (1 - f)), left * (0.45f + 0.55f * f)); } stroke(m, n, 1, 511, o == 0 ? 0.5f : o < 3 ? 140.5f : 100.5f, o == 0 ? 95.5f : o < 3 ? 211.5f : 135.5f, s >= 0 ? 1 : -1, WHITE); }
+        if (!first) for (int s = -1; s < 2; s += 2) { for (int i = 0; i <= 8; i++) { float f = i / 8f; at(i, X + lose * (1 - 0.4f * f) - 1.5f * f * f, -0.75f + 0.25f * f, s * (0.12f + 1.15f * f), 0.24f * (1 - f) + 0.02f, left * (1 - smooth(t / 9))); } stroke(m, 8, 60, 480, 462.5f, 509.5f, s, WHITE); }      // the bow wave runs on without him
+        for (int i = 0, n = m.some(18, 9); i < n; i++) { float f = rnd(i, 840), q = (t - 1.5f - 8 * f) / 8; if (q <= 0 || q >= 1) continue; float x = X * f, z = (i % 2 == 0 ? 1 : -1) * (0.3f + 0.7f * q), y = -0.75f + 0.9f * q * rnd(i, 841); if (i % 3 > 0) lick(m, x, y, z, x - 0.6f, y + 0.35f, z * 1.3f, 0.14f, i, 1 - smooth((q - 0.3f) / 0.7f)); else scrap(m, x, y, z, 0.26f, i + q, i, SOOT, 1 - q); }
+        for (int i = 0; i < 3; i++) crumbs(m, t - 0.5f * i, len * (0.2f + 0.3f * i), 0, -0.4f, i % 2 == 0 ? 0.9f : -0.9f, 1.6f, 5, 845 + i); }
+
+    // ------------------------------------------------------------------ Black Slash Barrage: five cuts leave the blade one across the other; each of them flies as fast as its blow
+    private static final float[] TILTS = {0.55f, -0.65f, 1.25f, -0.10f, 0.95f};
+    private static void barrage(MagicMesh m, float t, float dur, float len) {
+        int k = Math.floorMod(SITE.shot, 5); float x = 2.0f + 1.8f * t, big = 1.9f * smooth((t + 1.5f) / 2.5f), left = 1 - smooth((x - len + 1) / 6), c = cos(TILTS[k]), s = sin(TILTS[k]); if (left < 0.03f) return;
+        for (int o = 0; o < 3; o++) { float y = o == 0 ? 0 : (o == 1 ? 0.5f : -0.55f) * big, l = Math.min(x - 1.7f, 3.2f - 0.7f * o); if (l < 0.3f) continue; for (int i = 0; i <= 8; i++) { float f = i / 8f; at(i, x - 0.3f - l * (1 - f), y * s, y * c, 0.13f * sin(PI * clamp(0.05f + 0.8f * f)), left * f); } stroke(m, 8, 1, 511, 100.5f, 135.5f, 1, WHITE); }
+        for (int i = 0; i <= 14; i++) { float f = i / 14f, a = 2.5f * (f - 0.5f), u = big * sin(a) * 1.15f; at(i, x - 1.15f * (1 - cos(a)), u * s, u * c, 0.34f * big * sin(PI * clamp(0.03f + 0.94f * f)), left); } wound(m, 14, 0.7f * left, t, -0.9f, 0, 0, 0.75f, 7, 850 + 20 * k);
+        for (int i = 0; i < 4; i++) { float q = frac(0.22f * t + 0.25f * i), a = 2.4f * i + k, y = 0.8f * big * sin(a); if (x - 2.6f * q < 2) continue; scrap(m, x - 2.6f * q, y * s, y * c, 0.18f, i + 3 * q, i + k, SOOT, left * (1 - q)); } }
+
+    // ------------------------------------------------------------------ Magic-Negating Barrier: one full turn of the blade leaves a ring of black fire round him; spells end at it
+    private static void barrier(MagicMesh m, float t, float dur, float r) {
+        float turn = ease(t / 5) * TAU, left = 1 - smooth((t - dur + 9) / 8.5f), g = 0.05f * t; if (turn < 0.3f) return;
+        for (int o = 0; o < 3; o++) { float d = r * (o == 0 ? 0.97f : o == 1 ? 1.02f : 0.93f), way = o == 1 ? -g : g; ring(34, way - turn, way, d, base + (o == 0 ? 0.55f : o == 1 ? 1.35f : 0.12f), 0.12f, o == 0 ? 0.50f : o == 1 ? 0.24f : 0.30f, left * (first && o == 1 ? 0.7f : 1), o * 2); stroke(m, 34, 1, 511, o == 0 ? 0.5f : 140.5f, o == 0 ? 95.5f : 211.5f, 1, WHITE); }
+        for (int i = 0, n = m.some(30, 15); i < n; i++) { float f = (i + rnd(i, 870)) / n, a = g - f * TAU, q = frac(0.09f * t + rnd(i, 871)), l = (0.8f + 0.8f * rnd(i, 872)) * (0.4f + 0.6f * smooth(q * 3)), x = cos(a) * r * 0.97f, z = sin(a) * r * 0.97f; if (f * TAU > turn) continue; lick(m, x, base + 0.35f + 0.5f * q, z, x + 0.4f * sin(a), base + 0.6f + l + 0.6f * q, z - 0.4f * cos(a), 0.22f * l, i, left * smooth(q * 5) * (1 - smooth((q - 0.5f) / 0.5f))); }
+        for (int i = 0; i < 12; i++) { float q = frac(0.025f * t + rnd(i, 880)), a = 2.4f * i - 0.6f * g, d = r * (0.9f + 0.15f * rnd(i, 881)); scrap(m, cos(a) * d, base + 0.6f + 2.2f * q, sin(a) * d, 0.22f, 3 * q + i, i, i % 2 == 0 ? BLACK : SOOT, left * smooth(t / 5) * smooth(q * 5) * (1 - q)); }
+        for (int i = 0; i < 5; i++) { float a = -TAU * i / 5; crumbs(m, t - i * 0.8f, cos(a) * r, sin(a) * r, cos(a), sin(a), 1.4f, 5, 885 + i); } }
 }

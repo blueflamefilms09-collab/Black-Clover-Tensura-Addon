@@ -241,6 +241,7 @@ public final class Batch5 {
             p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 0));
             c.circle(1f);
             c.fx(VfxShape.NIHILITY_ZONE, p.position(), p.position().add(0, 1, 0), 80, 1.7f);
+            com.newuniverse.nusmp.vfx.SpellExtras.send(p.serverLevel(), com.newuniverse.nusmp.vfx.SpellLooks.ZONE, p.position(), p.position().add(0, 1, 0), 0xCE1422, 80, 5, p);      // the ring goes with them, as wide as it cuts
             return true;
         });
     }
