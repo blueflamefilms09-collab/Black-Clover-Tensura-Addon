@@ -31,6 +31,7 @@ public final class WingPropPainter {
 
     private static void paint(MagicPropEntity e, float partial, float age, PoseStack pose, MultiBufferSource buffers, int light) {
         int p = e.param(), v = AirPropWord.variant(p);
+        if (age < (v == 0 ? 20 : 34) && com.newuniverse.nusmp.vfx.SpellArts.shown("wing")) return;      // in the new look the drawing of the page comes first; the living one takes over where it ends
         float s = Math.max(0.3f, e.scale());
         float left = Math.max(1f, e.maxLife()) - age;
         float a = Mth.clamp(Math.min(age / 6f, left / 6f), 0f, 1f);

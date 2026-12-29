@@ -13,7 +13,7 @@ final class SandstoneSpells extends MagicArt {
     private static final int KIT = picture("magic_kit_sandstone"), GRAIN = picture("magic_own_sandstone");
     private static final PaintFigure BLOCK = fig("block"), CUBE = fig("cube"), CHUNK = fig("chunk"), STELE = fig("stele"), DART = fig("dart"), DRUM = fig("drum"), CAPITAL = fig("capital"), PYLON = fig("pylon"),
         OBELISK = fig("obelisk"), WALL = fig("wall"), CELL = fig("cell"), LID = fig("lid"), TILE = fig("tile"), SUN = fig("tile_sun"), TEMPLE = fig("tile_temple"), QUARRY = fig("quarry"),
-        PLATE = fig("plate"), BAND = fig("band"), TASSET = fig("tasset"), PAULDRON = fig("pauldron"), SHELL = fig("shellseg"), SPHINX = fig("sphinx");
+        PLATE = fig("plate"), BAND = fig("band"), TASSET = fig("tasset"), PAULDRON = fig("pauldron"), SHELL = fig("shellseg");
     private static PaintFigure fig(String name) { return new PaintFigure("sandstone_" + name, KIT); }
 
     private static final int WHITE = 0xFFFFFFFF, DARK = 0xFF6E4A22, OCHRE = 0xFFBE8C48, TAN = 0xFFE0BE78, PALE = 0xFFFFEFBE, GOLD = 0xFFFFC23C, BLUE = 0xFF3F7FD6, ORANGE = 0xFFD86E2A,
@@ -155,7 +155,6 @@ final class SandstoneSpells extends MagicArt {
 
     /** Variable Hardness Prison: a carved block leaves the grimoire, breaks into grit, pours onto the foe and sets into a cell that squeezes tighter. */
     private void prison(MagicMesh m, float t, float dur, float len) {
-        float G = -1.1f, form = smooth((t - 9) / 5), gone = clamp((t - dur + 16) / 16);
         if (t < 10) {                                                                                  // the block, off the shoulder, and its grit on the way
             float fly = ease(t / 10), bx = 1.9f + (len - 1.9f) * fly * fly, bz = 2.0f * (1 - fly), by = 0.25f + 1.7f * sin(PI * fly);
             toss(m, BLOCK, bx, by, bz, 1.8f * ease(t / 3), 0.12f, t * 0.22f, 0.1f, 1 - smooth((t - 5) / 5));
@@ -166,34 +165,39 @@ final class SandstoneSpells extends MagicArt {
             for (int k = 0; k < 10; k++) { float g = tail + (head - tail) * k / 9f, a = s * TAU / 3 + g * 7; X[k] = 1.9f + (len - 1.9f) * g; Y[k] = 0.25f + 1.7f * sin(PI * g) + sin(a) * 0.55f * (1 - g * 0.5f); Z[k] = 2.0f * (1 - g) + cos(a) * 0.55f; W[k] = 0.32f * (0.4f + sin(PI * k / 9f)); }
             stream(m, 10, OCHRE, PALE, 1, t * 0.2f + s * 0.3f);
         }
+    }
+
+    /** The cell itself on its ground {@code G}, {@code k} = the scale of the cage it stands for; it crumbles in its last sixteen ticks, when the hold is over. */
+    private void cell(MagicMesh m, float t, float dur, float k, float G) {
+        float form = smooth((t - 9) / 5), gone = clamp((t - dur + 16) / 16);
         if (form <= 0) return;
-        float age = t - 14, pulse = age < 0 ? 0 : frac(age / 10), squeeze = age < 0 || gone > 0 ? 0 : (1 - smooth(pulse * 3)), s = 1.05f * (1 - 0.045f * squeeze);
-        float open = (1 - form) * 2.2f + 1.5f * gone * gone, half = 14.6f * s / 16 + open, sink = 2.4f * gone * gone;
+        float age = t - 14, pulse = age < 0 ? 0 : frac(age / 10), squeeze = age < 0 || gone > 0 ? 0 : (1 - smooth(pulse * 3)), s = 1.05f * k * (1 - 0.045f * squeeze);
+        float open = (1 - form) * 2.2f + 1.5f * gone * gone, half = 14.6f * s / 16 + open, sink = 2.4f * k * gone * gone;
         for (int i = 0; i < 4; i++) {
-            float a = i * PI / 2, x = len + sin(a) * half, z = cos(a) * half;
+            float a = i * PI / 2, x = sin(a) * half, z = cos(a) * half;
             rise(m, CELL, x, G - sink * (0.5f + 0.5f * rnd(i, 3)), z, s, a, -0.5f * gone, 1, 36, 1 - smooth((gone - 0.55f) / 0.45f));
         }
-        float roof = G + 36 * s / 16 + (1 - smooth((t - 10) / 4)) * 2.2f - 2.1f * gone * gone;
-        put(m, LID, len, roof - 0.02f, 0, s, 0, 0.25f * gone, 1 - smooth((gone - 0.5f) / 0.5f));
-        square(m, len, G + 0.03f, 0, 1.95f * form * (1 - 0.3f * gone), 0.14f, ORANGE, 0, 1 - gone);
-        square(m, len, G + 0.04f, 0, 1.95f * form * (1 - 0.3f * gone), 0.1f, BLUE, PI / 4, 1 - gone);
+        float roof = G + 36 * s / 16 + (1 - smooth((t - 10) / 4)) * 2.2f - 2.1f * k * gone * gone;
+        put(m, LID, 0, roof - 0.02f, 0, s, 0, 0.25f * gone, 1 - smooth((gone - 0.5f) / 0.5f));
+        square(m, 0, G + 0.03f, 0, 1.95f * k * form * (1 - 0.3f * gone), 0.14f, ORANGE, 0, 1 - gone);
+        square(m, 0, G + 0.04f, 0, 1.95f * k * form * (1 - 0.3f * gone), 0.1f, BLUE, PI / 4, 1 - gone);
         for (int i = 0; i < 4; i++) {                                                                  // the four jaws of the temple: they stand off and bite inwards with every pulse
-            float a = i * PI / 2 + PI / 4, q = 2.35f - 0.45f * squeeze + 0.8f * gone;
-            rise(m, PYLON, len + sin(a) * q, G - 3.6f * gone * gone, cos(a) * q, 0.92f, a + PI, 0.1f + 0.14f * squeeze - 0.6f * gone, ease((t - 11 - i) / 6), 55, 1 - smooth((gone - 0.55f) / 0.45f));
-            if (squeeze > 0.05f) strip(m, len + sin(a) * q, cos(a) * q, len, 0, G + 0.02f, 0.2f, GOLD, squeeze);
+            float a = i * PI / 2 + PI / 4, q = (2.35f - 0.45f * squeeze + 0.8f * gone) * k;
+            rise(m, PYLON, sin(a) * q, G - 3.6f * k * gone * gone, cos(a) * q, 0.92f * k, a + PI, 0.1f + 0.14f * squeeze - 0.6f * gone, ease((t - 11 - i) / 6), 55, 1 - smooth((gone - 0.55f) / 0.45f));
+            if (squeeze > 0.05f) strip(m, sin(a) * q, cos(a) * q, 0, 0, G + 0.02f, 0.2f, GOLD, squeeze);
         }
         if (age >= 0 && gone <= 0) {                                                                   // the stone hardens in pulses: gold seams climb it and close in
-            float up = G + 0.15f + 2.3f * ease(pulse), a = 1 - smooth((pulse - 0.6f) / 0.4f);
-            square(m, len, up, 0, 17.6f / 16 * s + 0.03f, 0.1f, GOLD, 0, a);
-            square(m, len, G + 0.06f, 0, 1.2f + 1.4f * (1 - ease(pulse)), 0.1f, GOLD, 0, 0.9f * ease(pulse * 2) * a);
+            float up = G + 0.15f + 2.3f * k * ease(pulse), a = 1 - smooth((pulse - 0.6f) / 0.4f);
+            square(m, 0, up, 0, 17.6f / 16 * s + 0.03f, 0.1f, GOLD, 0, a);
+            square(m, 0, G + 0.06f, 0, (1.2f + 1.4f * (1 - ease(pulse))) * k, 0.1f, GOLD, 0, 0.9f * ease(pulse * 2) * a);
             for (int i = 0; i < 4; i++) {                                                              // grit runs off the roof, and chips burst from the corners
-                float c = i * PI / 2 + PI / 4, cx = len + cos(c) * 1.45f * s, cz = sin(c) * 1.45f * s;
-                jet(m, len + cos(c) * 1.05f, roof, sin(c) * 1.05f, cos(c) * 0.55f, -0.4f, sin(c) * 0.55f, 0.2f, roof - G - 0.5f, 0.85f, -t * 0.13f + i);
+                float c = i * PI / 2 + PI / 4, cx = cos(c) * 1.45f * s, cz = sin(c) * 1.45f * s;
+                jet(m, cos(c) * 1.05f * k, roof, sin(c) * 1.05f * k, cos(c) * 0.55f, -0.4f, sin(c) * 0.55f, 0.2f, roof - G - 0.5f, 0.85f, -t * 0.13f + i);
                 if (pulse < 0.5f) toss(m, CHUNK, cx + cos(c) * pulse, G + 1.1f + 0.5f * pulse - 2 * pulse * pulse, cz + sin(c) * pulse, 0.3f * (1 - pulse * 2), t * 0.4f, i, t, 1);
             }
         }
-        if (t < 24) rubble(m, len, G + 0.2f, 0, 2.2f, 0.6f, 0.32f, (t - 13) / 11, 9, 4, G);
-        if (gone > 0) { rubble(m, len, G + 1.2f, 0, 2.4f, 0.4f, 0.55f, gone, 12, 9, G); for (int i = 0, n = m.some(6, 3); i < n; i++) { float a = i * TAU / n; dust(m, len + cos(a) * (1 + gone), G + 0.4f, sin(a) * (1 + gone), 0.7f + gone, 0.8f * (1 - gone), i, t, G); } }
+        if (t < 24) rubble(m, 0, G + 0.2f, 0, 2.2f, 0.6f, 0.32f, (t - 13) / 11, 9, 4, G);
+        if (gone > 0) { rubble(m, 0, G + 1.2f, 0, 2.4f, 0.4f, 0.55f, gone, 12, 9, G); for (int i = 0, n = m.some(6, 3); i < n; i++) { float a = i * TAU / n; dust(m, cos(a) * (1 + gone), G + 0.4f, sin(a) * (1 + gone), 0.7f + gone, 0.8f * (1 - gone), i, t, G); } }
     }
 
     /** Grit Slash: a broad crescent blade of banded grit, toothed with stone, swung across the whole front. */
@@ -253,6 +257,7 @@ final class SandstoneSpells extends MagicArt {
             case 2 -> field(m, t, dur, r);
             case 3 -> domain(m, t, dur, r);
             case 4 -> guard(m, t, dur);
+            case 5 -> cell(m, t, dur, r, 0);
             case 6 -> slabs(m, t, dur);
             case 11 -> rockFall(m, t, dur, r);
             case 12 -> shell(m, t, dur);
@@ -350,11 +355,12 @@ final class SandstoneSpells extends MagicArt {
     /** Sandstone Slabs: a carved temple wall five wide and three high surges up where the blocks stand, a gatepost at each end. */
     private void slabs(MagicMesh m, float t, float dur) {
         float end = clamp((t - dur + 12) / 12), X0 = 2.5f;
+        float ex = m.eye(0), ez = m.eye(2), see = clamp(((float) Math.sqrt(ex * ex + ez * ez) - 1) / 1.5f);      // 0 = whoever raised them still stands there: the two in the middle stay low
         for (int i = 0; i < 5; i++) {
-            int off = i - 2; float at = Math.abs(off) * 2.2f, up = ease((t - at) / 6), z = 0.5f + off, jump = 0.18f * sin(PI * clamp((t - at - 5) / 5));
-            rise(m, WALL, X0, jump - 3.3f * end * end * (0.7f + 0.3f * rnd(i, 2)), z, 1.02f, -PI / 2, 0, up, 49, 1 - smooth((end - 0.6f) / 0.4f));
+            int off = i - 2; float at = Math.abs(off) * 2.2f, up = ease((t - at) / 6), z = 0.5f + off, jump = 0.18f * sin(PI * clamp((t - at - 5) / 5)), low = Math.abs(z) < 1 ? see : 1;
+            rise(m, WALL, X0, jump - 3.3f * end * end * (0.7f + 0.3f * rnd(i, 2)), z, 1.02f, -PI / 2, 0, up * (0.28f + 0.72f * low), 49, 1 - smooth((end - 0.6f) / 0.4f));
             float h = (t - at - 1) / 12;
-            if (h > 0 && h < 1) { dust(m, X0 - 0.9f, 0.35f + h, z, 0.45f + 0.5f * h, 0.85f * (1 - h), i, t, 0); dust(m, X0 + 0.9f, 0.35f + h, z, 0.45f + 0.5f * h, 0.85f * (1 - h), i + 9, t, 0); rubble(m, X0, 0.3f, z, 1.6f, 0.9f, 0.3f, h, 4, i * 5, 0); }
+            if (h > 0 && h < 1) { if (low >= 1) dust(m, X0 - 0.9f, 0.35f + h, z, 0.45f + 0.5f * h, 0.85f * (1 - h), i, t, 0); dust(m, X0 + 0.9f, 0.35f + h, z, 0.45f + 0.5f * h, 0.85f * (1 - h), i + 9, t, 0); rubble(m, X0, 0.3f, z, 1.6f, 0.9f, 0.3f, h, 4, i * 5, 0); }
         }
         for (int e = -1; e <= 1; e += 2) rise(m, OBELISK, X0, -3.2f * end, 0.5f + e * 3.05f, 1.2f, -PI / 2, 0, ease((t - 6) / 8), 53, 1 - smooth((end - 0.6f) / 0.4f));
         strip(m, X0 - 1.05f, -2.6f, X0 - 1.05f, 3.6f, 0.03f, 0.1f, ORANGE, 1 - end);
@@ -466,6 +472,7 @@ final class SandstoneSpells extends MagicArt {
             case 7 -> {                                                                                // told apart by their length: the guardian forms (22), an old one falls (26), it claws (18)
                 if (cast) seal(m, -1, 1.2f, t, dur); else if (dur == 22) sphinxRise(m, t, dur); else if (dur == 26) sphinxFall(m, t, dur); else claws(m, t, dur, p);
             }
+            case 5 -> cell(m, 84 + 16 * clamp(t / dur), 100, p, -1);                                       // opened early
             case 9 -> { if (cast) seal(m, -1, 1.1f, t, dur); else hurlHit(m, t, dur, p * 3.5f); }
             case 10 -> { if (dur <= 16) launch(m, t, dur); else if (dur != 20) landing(m, t, dur); }       // taking off (16), landing (24); the blow sent with the landing (20) adds nothing
             default -> { return false; }
@@ -539,13 +546,9 @@ final class SandstoneSpells extends MagicArt {
     /** Sandstone Sphinx: where the guardian takes form, a dais of temple inlay opens and a great sphinx of banded stone heaves out of the ground, then its outer shell pours off. */
     private void sphinxRise(MagicMesh m, float t, float dur) {
         final float G = -1;
-        float shed = clamp((t - 16) / 6), up = ease(t / 6), g = ease(t / 4), sunk = (1 - up) * 3.2f, s = 1.9f, turn = smooth((t - 6) / 8);
+        float shed = clamp((t - 16) / 6), g = ease(t / 4);
         square(m, 0, G + 0.03f, 0, 2.6f * g, 0.3f, ORANGE, 0, 1 - shed); square(m, 0, G + 0.04f, 0, 2.3f * g, 0.16f, BLUE, 0, 1 - shed); square(m, 0, G + 0.05f, 0, 1.9f * g, 0.18f, PALE, PI / 4 + t * 0.04f, 1 - shed);
         for (int e = -1; e <= 1; e += 2) rise(m, OBELISK, 2.3f, G - 2.6f * shed * shed, e * 2.7f, 0.85f, 0, 0, ease(t / 6), 53, 1 - smooth((shed - 0.6f) / 0.4f));
-        if (up > 0.02f && shed < 1) {                                                                   // shown from its side, so the lion's back, haunch and paws read; the face turns to you
-            PaintFigure.rest(); PaintFigure.bend(1, 0.3f * (1 - up), -0.75f * turn, 0); PaintFigure.bend(5, 0, 0.22f * sin(t * 0.5f), 0);
-            SPHINX.draw(m, 0.1f * sin(t * 2.5f) * (1 - up), G - sunk, 0.08f * sin(t * 3.1f) * (1 - up) - 0.1f, s / 16, -PI / 2 + 1.05f, 0, sunk - 0.02f, 99, 0.05f, alpha(WHITE, 1 - smooth(shed * 1.1f)));
-        }
         if (t < 11) for (int i = 0, n = m.some(4, 3); i < n; i++) whirl(m, 0, G + 0.1f, 0, 3.0f - 0.1f * i, i * TAU / n + t * 0.55f, 1.7f, 0.5f + 0.25f * i, 0.34f, OCHRE, PALE, g * (1 - smooth((t - 5) / 4)), t * 0.25f);
         if (t > 1 && t < 17) { float h = (t - 1) / 16; rubble(m, 0, G + 0.2f, 0, 2.7f, 0.8f, 0.34f, h, 10, 3, G); for (int i = 0, n = m.some(7, 4); i < n; i++) { float a = i * TAU / n; dust(m, cos(a) * 1.7f, G + 0.35f, sin(a) * 1.7f, 0.5f + 0.5f * h, 0.8f * (1 - h), i, t, G); } }
         if (t > 8 && t < 18) { float h = (t - 8) / 10; square(m, 0, G + 0.07f, 0, 1.9f + 2.2f * ease(h), 0.2f * (1 - h), GOLD, 0, 1 - h); sparks(m, -1.2f, G + 3.2f, 0, 1.3f, h, 10, 7, PALE, GOLD); }

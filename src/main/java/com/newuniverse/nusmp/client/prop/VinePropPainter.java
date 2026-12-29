@@ -34,6 +34,7 @@ public final class VinePropPainter {
     private static void paint(MagicPropEntity e, float partial, float age, PoseStack pose, MultiBufferSource buf, int light) {
         float k = TreePropPainter.fade(e, partial, 6f, 10f);
         if (k <= 0.01f) return;
+        if ((e.param() & 0xFF) == 0 && e.life() < 30 && com.newuniverse.nusmp.vfx.SpellArts.shown("vine")) return;      // in the new look the drawing of the page comes first; the living one takes over where it ends
         float s = e.scale(), life = e.life() + partial, pulse = 0.75f + 0.25f * Mth.sin(age * 0.2f);
         int glow = TreePropPainter.argb(k * pulse, 0xFFFFFF);
         switch (e.param() & 0xFF) {

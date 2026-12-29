@@ -429,7 +429,7 @@ final class MineralSpells extends MagicArt {
     // ------------------------------------------------------------------ 5 Crystal Spire: one great amethyst spire rams up, the ground cracks to the reach of its pulse
     private static void spireBirth(MagicMesh m, float t, float dur, float p) {
         float g = -1, s = Math.min(1.5f, p), stay = 1 - smooth((t - dur + 8) / 8), up = ease(t / 6) * stay;
-        crystal(m, VIO, 0, g - 0.1f, 0, 0, 1, 0, 5.0f * s * up, 0.62f * s * up, t * 0.02f);
+        crystal(m, VIO, 0, g - 0.1f, 0, 0, 1, 0, 5.0f * s * up * (1 - 0.8f * smooth((t - 7) / 7)), 0.62f * s * up, t * 0.02f);      // it sinks into the real one
         for (int i = 0; i < 4; i++) { float a = i * PI / 2 + 0.4f; sprout(m, i % 2 == 0 ? AZ : ROSE, cos(a) * 0.55f * s, g, sin(a) * 0.55f * s, a, 0.3f, 2.7f * s, 0.27f * s, ease((t - 2 - i) / 6) * stay); }
         for (int i = 0, n = m.some(10, 7); i < n; i++) {
             float a = i * TAU / n, q = 1.9f * s, c = ease((t - 4) / 6) * stay;
@@ -440,11 +440,33 @@ final class MineralSpells extends MagicArt {
         chips(m, 0, g, 0, 3.2f * s, 3.0f, 0.26f, t / 22, 18, 4, g);
         dust(m, 0, g, 0, 2.6f * s, 0.6f, t / 18, 9, 6);
         ripple(m, 0, g + 0.15f, 0, 0, 1, 0, 3.4f * s, (t - 3) / 12, GLOW[VIO]);
-        glint(m, 0, g + 5.0f * s * up, 0, 1.2f, LIGHT[VIO], span(t, 5, 7, 10, 16));
+        glint(m, 0, g + 4.0f * s * up, 0, 1.2f, LIGHT[VIO], span(t, 5, 7, 9, 12));
     }
     /** The spire's pulse, as often as it beats (every 24 ticks): shards jab out of the ground to the edge of its reach. */
+    private static boolean falls(float dur) { return dur > 25 && dur < 27; }
+
+    /** A spire comes apart: its splinters fly, the rest drops as ore round its foot. */
+    private static void spireEnd(MagicMesh m, float t, float dur, float p, int colour) {
+        float e = t / dur, g = -1;
+        splinters(m, 0, 0.9f * p, 0, 2.2f * p, 1.0f, e, 14, 5, colour, g);
+        chips(m, 0, 0, 0, 1.8f * p, 1.8f, 0.26f, e, 12, 4, g);
+        dust(m, 0, g, 0, 1.5f * p, 0.5f, e, 7, 6);
+        ripple(m, 0, g + 0.15f, 0, 0, 1, 0, 2.0f * p, e * 1.5f, GLOW[colour]);
+    }
+
+    /** What a thrown lance sends: 16 ticks the mark of the cast, 14 a body it goes through, 26 its end; the 22 as it leaves the hand are the flight's job. */
+    private static void lance(MagicMesh m, float t, float dur, float p, int colour) {
+        if (dur > 21 && dur < 23) return;
+        if (dur > 15 && dur < 25) { flourish(m, t, dur, p, colour); return; }
+        boolean end = dur > 25; float e = clamp(t / (end ? 20 : dur)), k = end ? 1 : 0.7f;
+        splinters(m, 0, 0.1f, 0, 2.2f * k, 1.0f * k, e, end ? 14 : 9, 5, colour, -1);
+        chips(m, 0, 0, 0, 1.7f * k, 1.2f, 0.22f * k, e, end ? 10 : 6, 3, -1);
+        ripple(m, 0, 0.1f, 0, 0, 1, 0, 1.9f * k, e * 1.6f, GLOW[colour]);
+        glint(m, 0, 0.2f, 0, 1.3f * k, LIGHT[colour], span(t, 0, 1, 3, 8));
+    }
+
     private static void spirePulse(MagicMesh m, float t, float dur, float r) {
-        float e = frac(t / 24), up = ease(e * 2.5f) * (1 - smooth((e - 0.5f) / 0.4f)) * (1 - smooth((t - dur + 8) / 8));
+        float e = clamp(t / dur), up = ease(e * 2.5f) * (1 - smooth((e - 0.5f) / 0.4f));
         for (int i = 0, n = m.some(16, 9); i < n; i++) { float a = i * TAU / n, q = r * (i % 2 == 0 ? 1 : 0.72f); sprout(m, i % 2 == 0 ? VIO : AZ, cos(a) * q, 0, sin(a) * q, a, 0.55f, 1.8f, 0.26f, up); }
         ripple(m, 0, 0.3f, 0, 0, 1, 0, r * 1.1f, e, GLOW[VIO]);
     }
@@ -666,13 +688,13 @@ final class MineralSpells extends MagicArt {
      */
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         switch (spell) {
-            case SPIRE -> { if (p < 0.8f) flourish(m, t, dur, p, VIO); else spireBirth(m, t, dur, p); }
-            case GARDEN -> { if (p < 0.8f) flourish(m, t, dur, p, TEAL); else gardenBirth(m, t, dur, p); }
+            case SPIRE -> { if (p < 0.8f) flourish(m, t, dur, p, VIO); else if (falls(dur)) spireEnd(m, t, dur, p, VIO); else spireBirth(m, t, dur, p); }
+            case GARDEN -> { if (p < 0.8f) flourish(m, t, dur, p, TEAL); else if (falls(dur)) spireEnd(m, t, dur, p, TEAL); else gardenBirth(m, t, dur, p); }
             case DOMAIN -> { if (p < 1.5f) flourish(m, t, dur, p, VIO); else resonance(m, t, dur, p); }
             case SHARD -> { if (p < 0.55f) flourish(m, t, dur, p, TEAL); else shardHit(m, t, dur, p); }
             case GEODE -> { if (p < 0.9f) flourish(m, t, dur, p, VIO); else geodeHit(m, t, dur, p); }
-            case BOLT -> flourish(m, t, dur, p, AZ);
-            case HARPE -> flourish(m, t, dur, p, AMB);
+            case BOLT -> lance(m, t, dur, p, AZ);
+            case HARPE -> lance(m, t, dur, p, AMB);
             case ASSAULT -> flourish(m, t, dur, p, BRASS);
             case SIGHT -> flourish(m, t, dur, p, AMB);
             case TITAN -> flourish(m, t, dur, p, AMB);

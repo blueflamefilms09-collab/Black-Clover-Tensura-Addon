@@ -9,6 +9,8 @@ import com.newuniverse.nusmp.prop.MagicPropEntity;
 import com.newuniverse.nusmp.prop.MagicProps;
 import com.newuniverse.nusmp.prop.PropKind;
 import com.newuniverse.nusmp.vfx.EarthFxStyle;
+import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -64,6 +66,7 @@ public final class EarthKit {
             armour(b, i, p, t, resistAmp, bonus);
             b.castCircle(p, 1.2f);
             fx(b, p.serverLevel(), VfxShape.EARTHFAM_BURST, p.position(), p.position().add(0, 1, 0), 26, 1.3f);
+            VfxSpawn.extra(p.serverLevel(), SpellArts.now(), SpellLooks.ZONE | SpellLooks.FRONT, p, p.position(), t, 2);      // the new look is worn as long as the hardening lasts
             return true;
         };
     }

@@ -267,7 +267,7 @@ final class CrystalSpells extends MagicArt {
         if (!me) { for (int i = 0; i < 12; i++) { float a = TAU * i / 12; if (cos(a) > 0.9f) continue; aim(-sin(a), 0, cos(a), 0); box(m, cos(a) * 0.36f * g, 0.14f, sin(a) * 0.36f * g, 0.10f * g, 0.06f, 0.035f, i % 2 == 0 ? TABLE : FACET, 1 + i, AQUA); }
             gem(m, 0, 0.2f, 0, -0.1f, 1, 0, 0.55f * g, 0.14f * g, 20, LILAC); for (int s = -1; s <= 1; s += 2) { gem(m, -0.05f, 0.18f, s * 0.18f, -0.25f, 1, s * 0.5f, 0.36f * g, 0.08f * g, 22 + s, CLEAR); aim(1, 0, 0, 0); body(8, TABLE); ring(0.30f, 0.11f * g, 0.11f * g); ring(0.55f, 0.11f * g, 0.11f * g); tl = FACET; ring(0.56f, 0.14f * g, 0.14f * g); ring(0.72f, 0.14f * g, 0.14f * g); done(m, 0, 0.06f, s * 0.16f, 30 + s, DEEP); m.sprite(SOFT, true, 0.76f, 0.06f, s * 0.16f, 0.13f * g, 0, alpha(LIGHT, 0.9f)); glint(m, 0.77f, 0.06f, s * 0.16f, 0.4f, (t + 9 * s + 40) % 40, 8); }
             beam(m, 0, 0.0f, 0.34f, 0.34f, -0.24f, 0.08f, 0.02f, 0.02f, alpha(DEEP, 0.9f)); gem(m, 0.34f, -0.26f, 0.08f, 1, 0, -0.4f, 0.14f * g, 0.045f, 40, LILAC); }
-        else for (int s = -1; s <= 1; s += 2) glint(m, 1.0f, -0.3f, s * 0.8f, 0.14f, (t + 9 * s + 40) % 20, 10);
+        else if (t < 40) for (int s = -1; s <= 1; s += 2) glint(m, 1.0f, -0.3f, s * 0.8f, 0.14f, (t + 9 * s + 40) % 20, 10);
         DENSE = 0.7f; flash(m, 0.5f, 0.05f, 0, 0.5f, t - 3, 5, me ? 0x18D0F4FF : 0x90D0F4FF);
     }
     // ------------------------------------------------------------------ Crystal Armor

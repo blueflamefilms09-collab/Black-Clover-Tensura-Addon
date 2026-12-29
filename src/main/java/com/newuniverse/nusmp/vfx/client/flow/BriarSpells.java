@@ -37,7 +37,7 @@ final class BriarSpells extends MagicArt {
     /** What stands at the edge of the caster's own view, page by page, so that no two books of pages look alike: 0 both sides, 1 nothing, 2 both but low in the picture, 3 hanging in from above, 4 only left, 5 only right. */
     private static int EDGE;
     private static boolean away(int s) { return EDGE == 1 || EDGE == 4 && s > 0 || EDGE == 5 && s < 0; }
-    private static void hers(int spell, float t) { EDGE = switch (spell) { case STRIKE, LEAP, TUSKS, JAVELIN, WHIRL -> 1; case CREEP, QUEEN, SPEAR, HEAL -> 2; case SCENT, CAGE -> 3; case LASH -> 4; case GARDEN -> 5; default -> 0; }; NOW = t; CORE = 1; LIVE = spell == TREE || spell == QUEEN || spell == PARADISE || spell == SPEAR || spell == EMPRESS; GLOW = LIVE ? 0.40f : 0; }
+    private static void hers(int spell, float t) { EDGE = switch (spell) { case STRIKE, LEAP, TUSKS, JAVELIN, WHIRL -> 1; case CREEP, QUEEN, SPEAR -> 2; case SCENT, CAGE -> 3; case LASH -> 4; case GARDEN -> 5; default -> 0; }; NOW = t; CORE = 1; LIVE = spell == TREE || spell == QUEEN || spell == PARADISE || spell == SPEAR || spell == EMPRESS; GLOW = LIVE ? 0.40f : 0; }
     /** Light that lies on the ground. */
     private static void lit(MagicMesh m, float x, float z, float r, int c, float k) { if (k < 0.02f) return; for (int i = 0; i < 4; i++) m.node(x + (i % 2 == 0 ? -r : r), G + 0.025f, z + (i < 2 ? -r : r), i % 2, i / 2, alpha(c, Math.min(1, k))); m.net(SOFT, true, 2); }
     /** A vine through the points given: the half you see, {@code seg} flat sides, before a line of ink. The bark is fixed to the wood (it does not turn with the eye). {@code old} = the coarse bark of a thick vine. */
