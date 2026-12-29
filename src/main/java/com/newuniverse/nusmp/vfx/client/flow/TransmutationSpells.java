@@ -8,7 +8,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /** Transmutation Magic: every spell shows one material becoming another, in blocks of the game: ground to iron, sand, rubber, salt and stone, air to copper, brass and lead. */
 final class TransmutationSpells extends MagicArt {
     private static final String[] PAGES = {"iron_spikes", "magic_convert", "quagmire", "grand_transmutation", "alchemic_blades", "flowering", "transmuted_sentinel", "alchemist_armour", "transformation_guise",
-        "alchemic_copper_bolts", "alchemic_sand_shower", "alchemic_rubber_spring", "alchemic_lead_weights", "alchemic_brass_whips", "alchemic_salt_flats", "alchemic_iron_rain", "living_statue"};
+        "alchemic_copper_bolts", "alchemic_sand_shower", "alchemic_rubber_spring", "alchemic_lead_weights", "alchemic_brass_whips", "alchemic_salt_flats", "alchemic_iron_rain", "living_statue", "ultimate_transmutation"};
     private static final int KIT = picture("magic_kit_transmutation");
     private static PaintFigure fig(String n) { return new PaintFigure("transmutation_" + n, KIT); }
     private static final PaintFigure GRASS = fig("grass"), STONE = fig("stone"), COBBLE = fig("cobble"), IRON = fig("iron"), COPPER = fig("copper"), VERD = fig("verd"), BRASS = fig("brass"), LEAD = fig("lead"),
@@ -239,7 +239,7 @@ final class TransmutationSpells extends MagicArt {
         switch (spell) {
             case 2 -> quagmire(m, t, dur, r, left);
             case 3 -> grand(m, t, dur, r, left);
-            case 5 -> { return anime.zone(m, spell, t, dur, r); }
+            case 5, 17 -> { return anime.zone(m, spell, t, dur, r); }
             case 6 -> sentinel(m, t, dur, r, left);
             case 11 -> rubber(m, t, dur, r, left);
             case 14 -> salt(m, t, dur, r, left);

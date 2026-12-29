@@ -6,7 +6,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Transmutation Magic: white light with a blue rim swells in both hands and runs over a thing like poured water; behind its edge the thing is something else: gel is moss with blossoms, earth is iron, a small person is a giant. */
 final class TransmutationAnime extends MagicArt {
-    private static final int SPIKES = 0, CONVERT = 1, FLOWER = 5, GUISE = 8;                       // their places in TransmutationSpells
+    private static final int SPIKES = 0, CONVERT = 1, FLOWER = 5, GUISE = 8, REVERSAL = 17;                       // their places in TransmutationSpells
     static final int WHITE = 0xFFFFFFFF, LIGHT = 0xFFF2FCFF, RIM = 0xFF6FD2FF, DEEP = 0xFF3C9CF0, DUST = 0xFFB9A184, STEAM = 0xFFDCEEF6, MANA = 0xFF9CF4E0;
     static final float TAU = 6.2832f, PI = 3.1416f, HALF = 1.5708f, U = 1 / 512f;
     static final int KIT = picture("magic_kit_transmutation_anime"), MOSS = 0, GEL = 64, IRON = 128, ROW = 320;
@@ -14,7 +14,7 @@ final class TransmutationAnime extends MagicArt {
     private static final HouseFigure BIG = new HouseFigure("tm_guise", KIT);
     @Override String[] pages() { return new String[0]; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { G = -1.5f; switch (spell) { case CONVERT -> convert(m, t, dur); case FLOWER -> flowerCast(m, t); case SPIKES -> spikes(m, t, dur, len); default -> { return false; } } return true; }
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { G = 0.03f; if (spell != FLOWER) return false; flowering(m, t, dur, r); return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { G = 0.03f; if (spell == REVERSAL) reversal(m, t, dur, r); else if (spell == FLOWER) flowering(m, t, dur, r); else return false; return true; }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { G = spell == GUISE ? -0.97f : -1.5f; switch (spell) { case CONVERT -> turned(m, t, dur, p); case GUISE -> guise(m, t, dur); default -> { return false; } } return true; }
 
     // ------------------------------------------------------------------ the light and what it leaves behind
@@ -94,11 +94,15 @@ final class TransmutationAnime extends MagicArt {
 
     // ------------------------------------------------------------------ Flowering
     private static void flowerCast(MagicMesh m, float t) { float k = smooth(t / 5) * (1 - smooth((t - 14) / 6)), low = smooth((t - 5) / 4); for (int s = -1; s <= 1; s += 2) { float x = 0.85f, y = mix(-0.25f, -0.75f, low), z = s * 0.75f; orb(m, x, y, z, 0.27f * k, t, k, s + 9); if (low > 0) for (int q = 0; q < 2; q++) { for (int i = 0; i <= 6; i++) { float f = i / 6f; m.point(x + 2.4f * f * low, mix(y, G + 0.1f, ease(f * 1.4f)), z * (1 + 0.8f * f) + 0.06f * sin(f * 6 - t), (q == 0 ? 0.24f : 0.09f) * (1 - 0.5f * f), alpha(q == 0 ? RIM : LIGHT, k * (1 - f * 0.8f))); } m.ribbon(SOFT, true, 0, 0.5f); } } }
+    /** The edge of the light where it runs over the ground, {@code W} blocks from the middle. */
+    private static void edge(MagicMesh m, float t, float W, float k) {
+        int A = m.some(34, 18); for (int i = 0; i < 4; i++) for (int j = 0; j <= A; j++) { float a = TAU * (j % A) / A, R = W * (1 + 0.05f * sin(a * 6 + t * 0.3f) + 0.03f * sin(a * 11)) + (i - 2) * 0.55f, h = i == 2 ? 0.55f + 0.18f * sin(a * 9 + t * 0.6f) : i == 3 ? 0.02f : i == 1 ? 0.12f : 0.03f; R = Math.max(0.1f, R); m.node(cos(a) * R, G + h, sin(a) * R, 0.5f, i / 3f, alpha(i == 2 ? WHITE : RIM, k * (i == 0 ? 0 : i == 1 ? 0.5f : i == 2 ? 1 : 0.6f))); } m.net(SOFT, true, A + 1);
+            for (int i = 0, n = m.some(30, 16); i < n; i++) { float a = TAU * (i + 0.5f * rnd(i, 3)) / n, R = W + 0.2f, h = 0.5f + 0.8f * rnd(i + (int) (t * 0.7f), 4), c = cos(a), s = sin(a); m.point(c * (R - 0.5f), G + 0.05f, s * (R - 0.5f), 0.10f, alpha(RIM, 0)); m.point(c * R, G + h * 0.5f, s * R, 0.10f, alpha(i % 2 == 0 ? LIGHT : RIM, k)); m.point(c * (R + 0.35f), G + h, s * (R + 0.35f), 0, alpha(RIM, 0)); m.ribbon(SOFT, true, 0, 0.5f); }
+    }
     private static void flowering(MagicMesh m, float t, float dur, float r) {
         float run = clamp((t - 9) / 13), W = r * 0.80f * (run * (1.35f - 0.35f * run)), gone = smooth((t - dur + 14) / 13), left = 1 - gone;
         // the light runs out over the ground
-        if (run > 0 && run < 1) { int A = m.some(34, 18); float k = 1 - smooth((run - 0.7f) / 0.3f); for (int i = 0; i < 4; i++) for (int j = 0; j <= A; j++) { float a = TAU * (j % A) / A, R = W * (1 + 0.05f * sin(a * 6 + t * 0.3f) + 0.03f * sin(a * 11)) + (i - 2) * 0.55f, h = i == 2 ? 0.55f + 0.18f * sin(a * 9 + t * 0.6f) : i == 3 ? 0.02f : i == 1 ? 0.12f : 0.03f; R = Math.max(0.1f, R); m.node(cos(a) * R, G + h, sin(a) * R, 0.5f, i / 3f, alpha(i == 2 ? WHITE : RIM, k * (i == 0 ? 0 : i == 1 ? 0.5f : i == 2 ? 1 : 0.6f))); } m.net(SOFT, true, A + 1);
-            for (int i = 0, n = m.some(30, 16); i < n; i++) { float a = TAU * (i + 0.5f * rnd(i, 3)) / n, R = W + 0.2f, h = 0.5f + 0.8f * rnd(i + (int) (t * 0.7f), 4), c = cos(a), s = sin(a); m.point(c * (R - 0.5f), G + 0.05f, s * (R - 0.5f), 0.10f, alpha(RIM, 0)); m.point(c * R, G + h * 0.5f, s * R, 0.10f, alpha(i % 2 == 0 ? LIGHT : RIM, k)); m.point(c * (R + 0.35f), G + h, s * (R + 0.35f), 0, alpha(RIM, 0)); m.ribbon(SOFT, true, 0, 0.5f); } }
+        if (run > 0 && run < 1) edge(m, t, W, 1 - smooth((run - 0.7f) / 0.3f));
         // tendrils that reach for the caster: dark gel first, moss and blossoms once the light has run up them
         int many = 7; for (int j = 0; j < many; j++) {
             float a = TAU * (j + 0.5f + 0.35f * (rnd(j, 7) - 0.5f)) / many, D = r * (0.56f + 0.17f * rnd(j, 8)), c = cos(a), s = sin(a), up = ease((t - 0.5f * j) / 8) * (1 - 0.45f * gone * gone), at = 9 + 13 * 0.62f * D / (r * 0.8f), done = clamp((t - at) / 8), H = (3.0f + 1.5f * rnd(j, 9)) * up, hook = 2.3f * (1 - 0.35f * done); if (up <= 0.01f) continue;
@@ -135,6 +139,34 @@ final class TransmutationAnime extends MagicArt {
         for (int i = 0; i < 12; i++) { float e = t - 13, q = e / 11, a = TAU * i / 12; if (e > 0 && q < 1) puff(m, cos(a) * (0.9f + 1.3f * ease(q)), G + 0.25f + 0.25f * q, sin(a) * (0.9f + 1.3f * ease(q)), 0.35f + 0.35f * q, i, DUST, 0.7f * (1 - q)); }
         // it was only light and mist: it drifts apart, and nobody stands there any more
         if (out > 0) for (int i = 0, n = m.some(24, 12); i < n; i++) { float q = clamp(out * 1.25f - 0.25f * rnd(i, 60)), a = i * 2.4f, h = G + 0.2f + 2.9f * rnd(i, 61); if (q <= 0 || q >= 1) continue; float R = (0.5f + 0.4f * rnd(i, 62)) * (mine ? 1.8f : 1) + 1.1f * q; puff(m, cos(a) * R, h + 0.5f * q, sin(a) * R, 0.45f + 0.5f * q, i, STEAM, 0.85f * sin(PI * Math.min(1, q + 0.15f))); if (i % 2 == 0) mote(m, cos(a) * R * 1.1f, h + 0.9f * q, sin(a) * R * 1.1f, 0.12f, sin(PI * q)); }
+    }
+
+    // ------------------------------------------------------------------ Alchemical Reversal (the Ultimate, our own, in the same language)
+    private static final float BLOW = 180, TURN = 212;
+    private static final int[] RINGS = {5, 8, 11}; private static final float[] FAR = {0.32f, 0.59f, 0.86f};
+    /** The light runs out over the field and leaves iron behind it; tips of iron wait in the ground, columns of gel rise round the edge. Three blows drive the thorns up, ring by ring; then the light runs back and all of it is moss and blossom. */
+    private static void reversal(MagicMesh m, float t, float dur, float r) {
+        float k = r / 16, gone = smooth((t - dur + 16) / 15), left = 1 - gone, out = clamp((t - 14) / 60), W = r * out * (1.3f - 0.3f * out), back = clamp((t - TURN) / 22), B = r * (1 - ease(back) * 0.999f), iron = back <= 0 ? W : B, last = 0;
+        for (int i = 0; i < 3; i++) last = Math.max(last, pulse(t, BLOW + 10 * i, 1.5f, 8));
+        // the light swells in the middle, then runs
+        float well = smooth(t / 12) * (1 - smooth((t - 16) / 10)); for (int s = -1; s <= 1; s += 2) orb(m, 1.0f, mix(1.1f, 0.35f, smooth((t - 8) / 6)), s * 0.75f, 0.27f * well, t, well, s + 9);
+        if (out > 0 && out < 1) edge(m, t, W, 1 - smooth((out - 0.85f) / 0.15f)); if (back > 0 && back < 1) edge(m, t, B, 1 - smooth((back - 0.85f) / 0.15f));
+        // the field of iron: plates that shine again at every blow
+        if (iron > 0.6f && back < 1) { int A = 32; for (int i = 0; i < 6; i++) for (int j = 0; j <= A; j++) { float a = TAU * (j % A) / A, f = i / 5f, R = iron * f * (1 + (i == 5 ? 0.05f * sin(a * 6 + 1) + 0.03f * sin(a * 11) : 0)), u = j % 4 < 3 ? j % 4 / 2f : 0.5f; m.node(cos(a) * R, G + (i == 5 ? 0.01f : 0.05f), sin(a) * R, (IRON + 2 + 60 * u) * U, (ROW + 9 + 46 * (i % 2)) * U, blend(shade(0.62f + 0.25f * rnd(i * 32 + j % A, 81)), LIGHT, 0.55f * last)); } m.net(KIT, false, A + 1); }
+        // the thorns: only their tips stand out of the ground until their ring is called
+        for (int g = 0, id = 0; g < 3; g++) { float hit = BLOW + 10 * g, R = r * FAR[g], due = 14 + 60 * (0.62f * FAR[g]) + 4; for (int i = 0; i < RINGS[g]; i++, id++) {
+            float a = TAU * (i + 0.5f * (g % 2) + 0.3f * (rnd(id, 82) - 0.5f)) / RINGS[g], c = cos(a), s = sin(a), e = t - hit - 1.5f * rnd(id, 83), wait = 0.24f * ease((t - due - 6 * rnd(id, 84)) / 8), h = (2.7f + 1.3f * g + 0.9f * rnd(id, 85)) * k * (e < 0 ? wait : mix(wait, 1, ease(e / 2.6f)) * (1 + 0.14f * pulse(e, 2.2f, 1, 3))), here = back <= 0 ? 0 : smooth((R - B) / (0.16f * r)); h *= 1 - here;
+            if (h > 0.05f) { spike(m, c * R, s * R, (0.42f + 0.13f * g) * k, h, c * 0.22f * h, s * 0.22f * h, id, Math.max(e < 0 ? 0 : 1 - smooth((e - 1.5f) / 6), here)); }
+            if (e > 0 && e < 12 && i % 2 == 0) puff(m, c * (R + 0.5f + 0.06f * e), G + 0.3f * k + 0.03f * e, s * (R + 0.5f + 0.06f * e), (0.6f + 0.07f * e) * k, id, DUST, 0.7f * (1 - e / 12));
+            if (here > 0 && left > 0) { bloom(m, c * R, G + 0.16f + 0.5f * k * here * left, s * R, 0.3f * c, 1, 0.3f * s, 0.62f * k * here * left, id, WHITE); }
+        } float e = t - hit; if (e > 0 && e < 7) { m.wave(0, G + 0.2f, 0, 0, 1, 0, R * (0.7f + 0.5f * ease(e / 7)), e / 7, alpha(RIM, 1 - e / 7)); m.light(0, G + 1, 0, R + 2, RIM, 0.7f * (1 - e / 7)); } }
+        // columns of dark gel round the edge that bend in over the field; the light that comes back turns them to moss
+        for (int j = 0; j < 5; j++) { float a = TAU * (j + 0.35f) / 5, c = cos(a), s = sin(a), D = r * 0.97f, up = ease((t - 84 - 7 * j) / 34) * (1 - 0.3f * gone), H = (6.6f + 1.6f * rnd(j, 86)) * k * up, done = clamp((t - TURN - 1 - 1.2f * j) / 13); if (up < 0.03f || gone > 0.95f) continue;
+            for (int i = 0; i < N; i++) { float f = i / (N - 1f), in = (4.6f * f * f + 0.10f * sin(t * 0.12f + j * 2 + f * 4) * f) * k * up + 0.5f * last * f * f; LX[i] = c * (D - in); LZ[i] = s * (D - in); LY[i] = G - 0.1f + H * sin(HALF * 1.12f * f) - 0.4f * last * f; LR[i] = (0.95f * (float) Math.pow(1 - 0.92f * f, 0.7) + 0.02f) * k * Math.min(1, up * 1.4f) * left; }
+            limb(m, -s, c, done, 0.30f, t, 41 + j); dress(m, -s, c, done, 1, 0.42f * k, 12, gone, 51 + j); petals(m, c * (D - 3.5f * k), G + H * 0.9f, s * (D - 3.5f * k), t - TURN - 12, 34, 5, 2.4f * k, 0.6f, 0.17f, 61 + j);
+            if (t > 84 + 7 * j && t < 98 + 7 * j) { float q = (t - 84 - 7 * j) / 14; for (int i = 0; i < 3; i++) puff(m, c * D + cos(i * 2.1f) * (0.6f + q), G + 0.4f, s * D + sin(i * 2.1f) * (0.6f + q), 0.6f + 0.5f * q, i + j, DUST, 0.7f * (1 - q)); } }
+        // the meadow that is left
+        if (back > 0) for (int i = 0, n = m.some(64, 30); i < n; i++) { float a = i * 2.39996f, R = r * 0.95f * (float) Math.sqrt((i + 0.7f) / n), e = ease((R - B) / (0.14f * r)) * left; if (R < 1.2f || e <= 0) continue; float x = cos(a) * R, z = sin(a) * R; if (i % 2 == 0) tuft(m, x, z, 0.62f * e * (0.7f + 0.6f * rnd(i, 40)), i); bloom(m, x + 0.1f, G + 0.06f + 0.35f * e * rnd(i, 41), z, 0.6f * (rnd(i, 42) - 0.5f), 1, 0.6f * (rnd(i, 43) - 0.5f), 0.42f * e * (0.7f + 0.6f * rnd(i, 44)), i, WHITE); }
     }
 
     // ------------------------------------------------------------------ Iron Spikes (our own spell, in the same language: light runs, behind it the earth is iron)

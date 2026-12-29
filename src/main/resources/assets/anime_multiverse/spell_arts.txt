@@ -547,6 +547,7 @@ alchemic_brass_whips TRANSMUTATION_FX1=cast:24
 alchemic_salt_flats MAGIC_CIRCLE=hide TRANSMUTATION_FX2=zone*1.5
 alchemic_iron_rain MAGIC_CIRCLE=hide TRANSMUTATION_FX2=zone*1.5
 living_statue TRANSMUTATION_FX2=zone*1.667:80 TRANSMUTATION_FX3=burst*2:60
+ultimate_transmutation TRANSMUTATION_FX2=hide TRANSMUTATION_FX3=hide ALCHEMY_CIRCLE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s:272
 @ recombination book_recombination
 mana_corkscrew RECOMBINATION_FX1=hide +cast@20:26 !prop
 bulwark RECOMBINATION_FX2=zone*1.5:200 !prop
