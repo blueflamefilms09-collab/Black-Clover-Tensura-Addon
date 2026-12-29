@@ -151,14 +151,14 @@ crescent_barrage DARK_SLASH_BLADE=hide DARKFX_BURST=hide +run@9:36
 @ food book_food
 glutton_s_banquet FOOD_MAW=hide FOOD_FX2=front:60 FOOD_FX3=burst
 fork_skewer FOOD_FX1=cast FOOD_FX3=burst
-mana_munch FOOD_FX1=cast FOOD_FX3=burst*1.7
+mana_munch FOOD_FX1=cast*1.2 FOOD_FX3=burst*2.2
 midnight_feast FOOD_FX2=front:100 FOOD_FX3=burst
 silver_platter FOOD_FX2=front:100 FOOD_FX3=burst
 hearty_meal FOOD_FX2=front:40 FOOD_FX3=burst
-food_strike FOOD_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+food_strike FOOD_FX1=cast*1.4 MAGIC_CIRCLE_EXPLOSION=burst*3
 carving_cleave FOOD_FX1=cast FOOD_FX3=frontburst
-pie_barrage FOOD_FX1=cast FOOD_FX3=burst
-rotten_feast FOOD_FX1=cast FOOD_FX3=burst FOOD_FX2=zone
+pie_barrage FOOD_FX1=cast FOOD_FX3=burst*1.4
+rotten_feast FOOD_FX1=cast*1.4 FOOD_FX3=burst*1.5 FOOD_FX2=zone
 starving_rush FOOD_FX1=cast
 full_stomach FOOD_FX3=burst
 banquet_table FOOD_FX2=front FOOD_FX3=hide
@@ -167,8 +167,8 @@ spice_burst FOOD_FX3=zone*3
 syrup_flood FOOD_FX2=zone!*3:80
 ultimate_food FOOD_FX2=hide FOOD_MAW=hide FOOD_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +burst~0*0.3125:60
 @ food book_cotton
-gluttons_banquet FOOD_MAW=frontburst:40
-gourmets_bite FOOD_MAW=frontburst:20
+gluttons_banquet ANIME2_GRIMOIRE=hide FOOD_MAW=frontburst:40
+gourmets_bite ANIME2_GRIMOIRE=hide FOOD_MAW=frontburst:20
 @ storm book_storm
 downburst STORM_FX3=zone*3
 eye_of_the_storm STORM_FX2=zone MAGIC_CIRCLE=hide
