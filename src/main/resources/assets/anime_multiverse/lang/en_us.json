@@ -26121,5 +26121,6 @@
   "anime_multiverse.page_work.book_blood.puppet_bloodflow": "The foe's body walks where you look, up to 3 seconds, and strikes the nearest other foe with a small fixed blow. Water, Anti-Magic, cover or 20 blocks of distance set it free at once.",
   "anime_multiverse.page_work.book_blood.scaffold_of_fresh_blood": "The blood stands for 5 seconds: whoever steps in is held once, up to 3 seconds, 6 foes at most. Nobody in water is held. It shares the 12 second lock of all control spells.",
   "anime_multiverse.page_work.book_blood.curse_breaking_blood_cocoon": "Look at a friend within 16 blocks and the cocoon closes round them instead of you.",
-  "gui_move.element.exam_line": "Entrance exam line"
+  "gui_move.element.exam_line": "Entrance exam line",
+  "cloak.anime_multiverse.squad_note": "Same price as a crafting table"
 }
