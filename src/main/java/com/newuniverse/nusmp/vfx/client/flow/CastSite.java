@@ -10,6 +10,8 @@ final class CastSite {
     int foes = -1;
     /** Their feet, how high and wide they are, and where they look ({@code cos, sin} of it along x, z). */
     final float[] x = new float[MOST], y = new float[MOST], z = new float[MOST], high = new float[MOST], wide = new float[MOST], turn = new float[MOST];
+    /** Is this one a player of the caster's own team? */
+    final boolean[] friend = new boolean[MOST];
 
     /** Is the caster known? Then their feet, where their body looks, how far the head is turned (to their right) and bowed, their walk (phase and width), blow (0 to 1) and whether they sneak. */
     boolean caster, slim, sneaks;
