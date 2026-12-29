@@ -856,3 +856,21 @@ venom_pod_burst POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide +cast@24:26
 foxglove_seize POISON_PLANT_FX2=zone:+2 +cast@14:28
 hemlock_haze MAGIC_CIRCLE=zone*1.6:100 POISON_PLANT_FX2=hide +cast@24:30
 ultimate_poisonplant POISON_PLANT_FX2=hide POISON_PLANT_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:262
+@ dream book_dream
+dream_haze ELF_CIRCLE=cast:62
+sweet_dream ELF_CIRCLE=front*3:40
+dream_world DREAM_TRANSITION=front DREAM_DOME=zone DREAM_MANIFEST=burst DREAM_SHATTER=burst
+glamour_world DREAM_TRANSITION=front DREAM_DOME=zone DREAM_MANIFEST=burst DREAM_SHATTER=burst
+imagination_manifestation DREAM_MANIFEST=front:36
+drowsy_mist DREAM_TRANSITION=cast:24
+counting_sheep DREAM_MANIFEST=cast:18! MAGIC_CIRCLE_EXPLOSION=burst*2.8
+pillow_burst DREAM_MANIFEST=zone*3
+lucid_step DREAM_TRANSITION=cast:24
+dreamcatcher_ward DREAM_DOME=front*7:60
+mind_read DREAM_TRANSITION=front*4.8:40
+dream_nightmare_seed DREAM_MANIFEST=cast DREAM_SHATTER=burst*2
+slumber_field DREAM_TRANSITION=zone*3:80!
+pastel_garden DREAM_DOME=zone*3.125
+sleepwalker DREAM_MANIFEST=front:40
+eternal_slumber DREAM_DOME=front*3:70
+ultimate_dream DREAM_DOME=hide DREAM_SHATTER=hide DREAM_MANIFEST=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:40
