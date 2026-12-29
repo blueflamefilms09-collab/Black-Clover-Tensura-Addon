@@ -492,3 +492,20 @@ soap_slide BUBBLE_FX1=cast:30
 bubble_whirl BUBBLE_FX2=zone*3
 bubble_bath ELF_CIRCLE=zone*3:40
 ultimate_bubble BUBBLE_FX2=hide BUBBLE_FX3=hide +zone~s +burst~0*0.3:60 +zone~10*0.4667:40 +zone~20*0.4667:40
+@ thread book_thread
+red_thread THREAD_STRINGS=hide +slope@16>:84
+arachnes_web THREAD_WEB=hide +slope@18:140
+dancing_doll THREAD_STRINGS=hide +slope@16>:80
+thread_mending THREAD_STRINGS=cast:62
+arresting_dark_weave THREAD_STRINGS=hide THREAD_COCOON=hide +slope@18>:86
+dancing_doll_recall THREAD_STRINGS=hide THREAD_LINE=hide +slope@24>:53
+thread_whip THREAD_LINE=cast:34
+tripwire_snare THREAD_TRAP_LINE=hide +slope@5>:46
+thread_needle THREAD_LINE=hide +cast@24>:58
+thread_cocoon THREAD_COCOON=frontburst:84
+puppet_strings THREAD_STRINGS=hide +slope@16>:76
+razor_weave THREAD_LINE=hide +slope@7>:34
+thousand_threads THREAD_LINE=hide +slope@20>:64
+thread_cage THREAD_COCOON=hide +slope@24:94
+crimson_loom THREAD_WEB=hide +slope@24:100
+ultimate_thread THREAD_WEB=hide THREAD_COCOON=hide ROUGE_CAT=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:216
