@@ -351,3 +351,11 @@ sideways on the cloud like on a board, arms out, then it goes from under him and
 | 10 | 0.24 / 0 | 40 / -10 | 4 | 50 / -30 | -60 / -30 | -20 / 24 |
 | 17 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 |
 | 20 | 0 / 0 | 0 / 0 | 0 | 20 / -80 | -20 / -80 | 2 / -2 |
+
+## Seventh round (rows 23 to 27 of HqWind.MOVES; plain body, no weapon)
+* Wind Veil: takes the air at both hips, crosses the arms over the chest (tick 4), flings them out and up round the shoulders (8); from tick 18 the body is his own.
+* Piercing Tornado Needle: a dart throw from beside the ear (0 to 1.8), then the hand turns over and draws the thread back (6 to 13).
+* Killing Kakara Blade: starts at the END of the dash: one knee low, both arms flung back, his back to the foe; at 5.5 to 7 the arms sink and the cuts open.
+* Heavenfall Tempest: one hand up (16), both palms take the point (76), pressed to one knee (92), stands up against it (130), arched back (139), tears it down into a crouch (141.6), up again by 176.
+* Liable Tempest: one open hand towards the place, a small pull back at 22, 42, 62, at 79 to 84 the fist is torn to the hip.
+* Timing of sounds: needle a dry tick at 1 and one per hole; kakara seven short whistles 0.4 to 4, silence, one hard crack at 6; tempest falling roar 40 to 139, silence at 139, blow at 141.

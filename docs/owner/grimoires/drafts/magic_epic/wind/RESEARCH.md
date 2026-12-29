@@ -72,3 +72,6 @@ Known, taken over: the weapon and what it does. OUR OWN DESIGN: everything else.
 
 ## Sixth round
 No new page was read. The three sickles in a row of kamaitachi come from the well-known folk tale of the sickle weasels; swallows (cutting_breeze), corridor walls (gust_lane) and the raft (thiefs_wind_cloud) are our own ideas on top of the texts in the book.
+
+## Seventh round
+No new page was read. Needle (George) and Kakara Blade (Jozou Hanegatsuji) follow the texts of the mod's book and the mod's own notes; no picture of either was seen. That the needle has an eye and draws a thread, the cloak with thorns, the storm held on two palms and the cyclone with claws are our own ideas.

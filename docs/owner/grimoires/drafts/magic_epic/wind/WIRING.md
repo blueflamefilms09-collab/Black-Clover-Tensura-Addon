@@ -47,3 +47,12 @@ Needs code:
 * gust_lane: cast, 24 ticks, size 1, origin one block over the feet, 10 blocks, as today; for everybody it must start at the player, not at SylphCasting.origin.
 * cutting_breeze: the drawing holds all three cuts (fan of 0.12, 1.8 blocks a tick): send it ONCE along the view, 14 ticks, size .6, length 20, not once per bolt; hide the bolts' look.
 * thiefs_wind_cloud: as the dash is sent today: from where he stood to where he stands, one block over the ground, 12 ticks, size 1. He is drawn at the END of the line.
+
+## Seventh round: two repairs, the second half (Wind is complete, 28 pages)
+* Pages appended at the end: wind_veil 23, piercing_tornado_needle 24, killing_kakara_blade 25, ultimate_wind 26, liable_tempest 27. No new model, no change to the sheet.
+* cutting_breeze: length = the way to what the cross hits (at most 20), so that the three hits stand where the bolts end. A bolt that hits something nearer is not known to the drawing. For a mark on each foe hit, whatever its distance, GrimoireBook.impact would have to send a drawing per bolt.
+* wind_veil: zone at the FEET, following the caster and his yaw, 200 ticks, size 1 (empower sends it one block higher today). The thorns lash on their own beat; the server does not tell when somebody is cut.
+* piercing_tornado_needle: cast from the eye, length 20 * size, size 1.2, 22 ticks (line sends 18). The small tornado at the end is part of this drawing: do not send WIND_TORNADO as well. It stands 1.48 under the end of the line, so it hovers when the line ends in the air. Damage on the line is at tick 0, the needle flies ticks 1 to 4.
+* killing_kakara_blade: as the dash is sent, from + 1 to where he stands + 1, 14 ticks, size 1; WIND_SLASH and WIND_RING are part of it. The cuts stand at the middle of the way, not at the real foe. They open at tick 6, the damage is at tick 0.
+* ultimate_wind: zone = the wind-up, 140 ticks, sent ONCE and cut off when the cast breaks (today it is sent in pieces of at most 80); burst = the release, 100 ticks; both with size = the radius in blocks (20), both at his feet. The three walls leave at ticks 0, 10, 20 of the release (they start to show one tick later): hide the echo effects. The film joins both with -Dthen=140.
+* liable_tempest: zone at the aim, r = 6 * size, 100 ticks; WIND_RING is part of it. The claws close at 20, 40, 60, 80, the ticks of the damage, and clench from 82.
