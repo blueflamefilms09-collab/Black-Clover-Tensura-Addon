@@ -57,6 +57,11 @@ final class MagicArts {
     /** {@link MagicArt#lift} of a row. */
     static float lift(int row) { ready(row); return SPELL[row] < 0 ? 1 : ART[row].lift(SPELL[row]); }
 
+    /** {@link MagicArt#seek}, {@link MagicArt#caster} and {@link MagicArt#turns} of a row. */
+    static float seek(int row, int part, float size) { ready(row); return SPELL[row] < 0 ? 0 : ART[row].seek(SPELL[row], part, size); }
+    static boolean caster(int row) { ready(row); return SPELL[row] >= 0 && ART[row].caster(SPELL[row]); }
+    static boolean turns(int row) { ready(row); return SPELL[row] >= 0 && ART[row].turns(SPELL[row]); }
+
     static final int DARK_TICKS = 8;
     /** How dark the screen is, 0 to a quarter, {@code t} ticks after it began ({@link MagicScreen}). */
     static float dark(float t, float strength) { return t <= 0 || t >= DARK_TICKS ? 0 : 0.25f * strength * (float) Math.sin(Math.PI * t / DARK_TICKS); }

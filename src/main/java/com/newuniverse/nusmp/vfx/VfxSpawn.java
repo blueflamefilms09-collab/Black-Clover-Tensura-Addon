@@ -85,6 +85,13 @@ public final class VfxSpawn {
         }
     }
 
+    /** Which way a {@code slope} goes from the hand: to the place one and a half blocks over the foe's feet, so its ground is the foe's; without a foe level, or, steeper than 30 degrees and to another height, to the block that was hit. */
+    static Vec3 slope(Vec3 look, Vec3 hand, Vec3 hit, Vec3 feet) {
+        Vec3 flat = look.horizontalDistanceSqr() > 1e-4 ? new Vec3(look.x, 0, look.z).normalize() : look;
+        Vec3 to = feet != null ? feet.add(0, 1.5, 0) : Math.abs(look.y) < 0.5 || Math.abs(hit.y - (hand.y - 1.5)) < 1.1 ? null : look.y < 0 ? hit.add(0, 1.5, 0) : hit;
+        return to == null || to.distanceToSqr(hand) < 0.25 ? flat : to.subtract(hand).normalize();
+    }
+
     private static VfxPayload tagged(VfxPayload p) {
         long seed = SpellArts.seed(p.shape(), p.seed());
         return seed == p.seed() ? p : new VfxPayload(p.shape(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), seed);
@@ -98,21 +105,30 @@ public final class VfxSpawn {
             int ticks = u.ticks() > 0 ? u.ticks() : 20;
             if (u.blocks() >= 0) {
                 boolean flies = (u.part() & 3) == SpellLooks.CAST;
-                Vec3 eye = from.add(0, p.getEyeHeight(), 0), way = u.level() && look.horizontalDistanceSqr() > 1e-4 ? new Vec3(look.x, 0, look.z).normalize() : look;
-                Vec3 start = u.level() ? from.add(0, 1, 0) : eye;                              // level: low enough to meet small foes too
+                Vec3 eye = from.add(0, p.getEyeHeight(), 0), way = u.level() && flies && look.horizontalDistanceSqr() > 1e-4 ? new Vec3(look.x, 0, look.z).normalize() : look;
+                Vec3 start = u.level() && flies ? from.add(0, 1, 0) : eye;                              // level: low enough to meet small foes too
                 Vec3 hit = p.serverLevel().clip(new net.minecraft.world.level.ClipContext(start, start.add(way.scale(u.blocks())), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getLocation();
                 double far = hit.distanceTo(start);
-                if (u.body()) {
+                Entity foe = null;
+                if (u.body() || u.slope()) {
                     var met = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(p.serverLevel(), p, start, hit, new net.minecraft.world.phys.AABB(start, hit).inflate(1), e -> e instanceof net.minecraft.world.entity.LivingEntity && !e.isSpectator(), 0.6f);
+                    if (met != null) foe = met.getEntity();
                     if (met != null) far = Math.min(far, Math.max(2, met.getEntity().getBoundingBox().getCenter().subtract(start).dot(way)));
                 }
-                if (u.pace() > 0) ticks = Math.max(2, (int) Math.round(far / u.pace()));
                 Vec3 hand = from.add(0, 1.5, 0);                                               // a cast is drawn from one and a half blocks over the ground
+                if (u.slope()) {
+                    way = slope(look, hand, hit, foe == null ? null : foe.position());
+                    far = foe != null && u.body() ? Math.max(2, foe.position().add(0, 1.5, 0).distanceTo(hand))
+                            : p.serverLevel().clip(new net.minecraft.world.level.ClipContext(hand, hand.add(way.scale(u.blocks())), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getLocation().distanceTo(hand);
+                    start = hand;
+                }
+                if (u.feet() && foe != null) hit = foe.position();
+                if (u.pace() > 0) ticks = Math.max(2, (int) Math.round(far / u.pace()));
                 a = flies ? hand : hit;
                 b = flies ? u.level() ? hand.add(way.scale(far)) : start.add(way.scale(far)) : hit.add(0, 1, 0);
             }
             send(p.serverLevel(), new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), a, b, color, ticks, u.scale(), u.blocks() < 0 ? p.getId() : -1,
-                    SpellArts.tag(cast, u.part() | SpellLooks.EXTRA, p.serverLevel().random.nextLong())));
+                    SpellArts.tag(cast, u.part() | SpellLooks.EXTRA, SpellLooks.by(p.getId(), p.serverLevel().random.nextLong()))));
         }
     }
 }

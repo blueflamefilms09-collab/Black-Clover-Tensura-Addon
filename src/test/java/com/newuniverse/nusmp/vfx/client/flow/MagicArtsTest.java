@@ -210,4 +210,44 @@ class MagicArtsTest {
             assertEquals(SpellArts.ROWS.get(row).page().equals("ultimate_wind") || SpellArts.ROWS.get(row).page().equals("ultimate_lightning") ? 0 : 1, MagicArts.lift(row));
         }
     }
+
+    /** The words that reach a foe: at its feet, or climbing to it with everything in it upright. */
+    @Test void theWordsForAFoe() throws Exception {
+        var read = SpellArts.class.getDeclaredMethod("use", String.class);
+        read.setAccessible(true);
+        SpellArts.Use feet = (SpellArts.Use) read.invoke(null, "feet*1.5:60"), slope = (SpellArts.Use) read.invoke(null, "slope@18>*1.5:46"), turned = (SpellArts.Use) read.invoke(null, "frontfeet@9>"), run = (SpellArts.Use) read.invoke(null, "run@18"), zone = (SpellArts.Use) read.invoke(null, "front");
+        assertTrue(feet.feet() && feet.part() == SpellLooks.ZONE && feet.lasts(20) == 60 && !feet.slope());
+        assertTrue(turned.feet() && turned.part() == (SpellLooks.ZONE | SpellLooks.FRONT) && turned.body());
+        assertTrue(slope.slope() && !slope.level() && !slope.feet() && (slope.part() & 3) == SpellLooks.CAST && slope.body());
+        assertTrue(!run.slope() && !run.feet() && !zone.feet() && !zone.slope());
+        long s = SpellLooks.tag(SpellLooks.COUNT, SpellLooks.ZONE | SpellLooks.EXTRA, SpellLooks.turned(90, SpellLooks.by(70000, 0x123456789ABL)));
+        assertTrue(SpellLooks.by(s, 70000) && !SpellLooks.by(s, 70001) && SpellLooks.part(s) == (SpellLooks.ZONE | SpellLooks.EXTRA), "an extra drawing says who cast it");
+    }
+
+    /** What a drawing may ask of its place: nobody there without a game; with foes, a caster and a ground every drawing keeps to its limit, is made of real numbers and takes no memory. */
+    @Test void aDrawingInItsPlace() {
+        CastSite s = MagicArt.SITE;
+        assertEquals(-1, s.foes);
+        assertEquals(0xFF123456, s.ground(0, 0, 0, 0xFF123456));
+        MagicMesh m = new MagicMesh();
+        var memory = (com.sun.management.ThreadMXBean) java.lang.management.ManagementFactory.getThreadMXBean();
+        long me = Thread.currentThread().threadId();
+        for (int row = 0; row < SpellArts.ROWS.size(); row++) for (int part = 0; part < 3; part++) {
+            if (!asks(SpellArts.ROWS.get(row), part) || MagicArts.seek(row, part, 5) <= 0 && !MagicArts.caster(row)) continue;
+            for (int foes : new int[]{0, 1, 12}) {
+                s.foes = foes; s.caster = true; s.cx = -2; s.cy = -1.5f; s.body = 0.4f; s.stride = 0.7f; s.shot = foes;
+                for (int i = 0; i < foes; i++) { s.x[i] = i % 4 * 2 - 3; s.z[i] = i / 4 * 2 - 2; s.y[i] = -1.5f; s.high[i] = i % 5 == 4 ? 0.5f : 1.8f; s.wide[i] = 0.6f; s.turn[i] = i; }
+                try {
+                    long least = Long.MAX_VALUE;
+                    for (int run = 0; run < 3; run++) { long before = memory.getThreadAllocatedBytes(me); int most = frames(m, row, part, 1); least = Math.min(least, memory.getThreadAllocatedBytes(me) - before); assertTrue(most < 2300, SpellArts.ROWS.get(row).page() + " with " + foes + " foes: " + most); }
+                    assertTrue(least <= 256, SpellArts.ROWS.get(row).page() + " takes memory for every frame: " + least);
+                    for (int i = 0; i < m.quads() * 12; i++) assertTrue(Math.abs(m.pos[i]) < 1000, SpellArts.ROWS.get(row).page() + " with " + foes + " foes: a point that is no place");
+                } finally { s.clear(); }
+            }
+        }
+        m.begin(4, 1.6f, 1, 0, 0, 1, 0, 1, 0, 1, 1);
+        CasterDouble.draw(m, 0, 0, 0, 0, -1, CasterDouble.ALL, true);
+        assertTrue(m.quads() > 12 && m.quads() <= 36, "the double: " + m.quads());
+        for (int i = 0; i < m.quads(); i++) assertEquals(CasterDouble.SKIN, m.tex[i]);
+    }
 }

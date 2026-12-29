@@ -401,7 +401,7 @@ public final class VfxManager {
         int duration = p.duration() > 0 ? p.duration() : def != null && def.duration() > 0 ? def.duration() : layer.defaultDuration(shape);
         duration = layer.lasts(p, duration);
         int cap = Math.min(MAX_ACTIVE, PerfSettings.vfxQuality().maxActive);      // 64 on high (as before), fewer on medium and low
-        while (active.size() >= cap) active.remove(0).expire();                  // expired: whoever still holds it (a caster's pose) sees that it is over
+        makeRoom(cap);                                                           // expired: whoever still holds it (a caster's pose) sees that it is over
         VfxInstance inst = new VfxInstance(p, layer, color, duration, mc.level);
         active.add(inst);
         layer.onSpawn(inst);
@@ -416,22 +416,32 @@ public final class VfxManager {
         VfxDefinitions.Def def = VfxDefinitions.get(p.shapeType());
         com.newuniverse.nusmp.vfx.SpellArts.Use use = row.uses()[p.shape()];
         if (use != null && (com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed()) & com.newuniverse.nusmp.vfx.SpellLooks.EXTRA) == 0)
-            p = new VfxPayload(p.shape(), p.from(), p.to(), p.color(), use.lasts(p.duration()), (p.power() <= 0 ? 1 : p.power()) * use.scale(), p.followEntity(), p.seed());
+            p = new VfxPayload(p.shape(), use.feet() ? p.to() : p.from(), use.feet() ? p.to().add(0, 1, 0) : p.to(), p.color(), use.lasts(p.duration()), (p.power() <= 0 ? 1 : p.power()) * use.scale(), use.feet() ? -1 : p.followEntity(), p.seed());      // feet: under the one it was sent to
         AbstractVfxLayer own = layers.get(p.shapeType()), layer = layers.get(VfxShape.PAINT_TRAIL);
         int color = p.color() != 0 ? p.color() : def != null && def.color() != 0 ? def.color() : 0xFFFFFFFF;
         if (Minecraft.getInstance().options.particles().get() == ParticleStatus.MINIMAL) { dustFallback(p, color); return; }
         int duration = p.duration() > 0 ? p.duration() : def != null && def.duration() > 0 ? def.duration() : own != null ? own.defaultDuration(p.shapeType()) : 20;
-        int cap = Math.min(MAX_ACTIVE, PerfSettings.vfxQuality().maxActive);
-        while (active.size() >= cap) active.remove(0).expire();
-        int arts = 0;
+        makeRoom(Math.min(MAX_ACTIVE, PerfSettings.vfxQuality().maxActive));
+        int arts = 0, shot = 0;
+        for (VfxInstance i : active) if (i.age() <= 1 && i.payload.shape() == p.shape() && com.newuniverse.nusmp.vfx.SpellArts.row(i.payload.seed()) == row && i.payload.from().distanceToSqr(p.from()) < 9) shot = Math.max(shot, i.shot + 1);
         VfxInstance far = null;
         net.minecraft.world.phys.Vec3 eye = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         for (VfxInstance i : active) if (com.newuniverse.nusmp.vfx.SpellArts.row(i.payload.seed()) != null) { arts++; if (far == null || i.payload.to().distanceToSqr(eye) > far.payload.to().distanceToSqr(eye)) far = i; }
         if (arts >= com.newuniverse.nusmp.vfx.SpellArts.MAX_AT_ONCE) { active.remove(far); far.expire(); }      // the farthest goes, so your own shield does not end with somebody else's cast
         if (row.shot()) hideShot(p.from());
         VfxInstance inst = new VfxInstance(p, layer, color, duration, Minecraft.getInstance().level);
+        inst.shot = shot;
         active.add(inst);
         VfxSounds.play(p.shapeType(), p.from(), inst.power);
+    }
+
+    /** The oldest effect goes, but a drawing somebody wears stays as long as there is anything else, so a long one lasts its time. */
+    private void makeRoom(int cap) {
+        while (active.size() >= cap) {
+            int i = 0;
+            while (i < active.size() - 1 && active.get(i).payload.followEntity() >= 0 && com.newuniverse.nusmp.vfx.SpellArts.row(active.get(i).payload.seed()) != null) i++;
+            active.remove(i).expire();
+        }
     }
 
     /** An Ultimate broke off: what is drawn of it, at that place or on that entity, ends with it. */

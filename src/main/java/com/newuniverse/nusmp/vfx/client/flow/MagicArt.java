@@ -10,6 +10,15 @@ abstract class MagicArt {
     /** The colour the spell was sent in (rgb). */
     int tint;
 
+    /** What the drawing may know of the place it stands in; it asks with {@link #seek} and {@link #caster}, the ground and the number of the shot are always there. */
+    static final CastSite SITE = new CastSite();
+    /** Within how many blocks of a cast's end, or of the middle of a zone or burst ({@code part} of SpellLooks), it wants to know the foes ({@link CastSite#foes}, at most 12); 0 = not at all. */
+    float seek(int spell, int part, float size) { return 0; }
+    /** Does it want to know the caster: their place, pose and skin ({@link CasterDouble})? */
+    boolean caster(int spell) { return false; }
+    /** A worn zone or burst: is +x always where the wearer's body looks now? If not, it is turned as it was sent. */
+    boolean turns(int spell) { return false; }
+
     /** The page ids it draws, append only. */
     abstract String[] pages();
 
