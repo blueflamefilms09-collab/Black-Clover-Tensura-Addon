@@ -742,7 +742,7 @@ public final class DjinnEngine {
         Djinn d = s.djinn();
         if (d == null || s.phase() < DjinnPhaseRules.FULL || DjinnLook.actsItself(d, DarkDjinn.active(s))) return;               // its armour carries its own solid element; flat motes would cover it
         ServerLevel l = p.serverLevel();
-        DjinnFx.themed(l, d.affinity(), p.getX(), p.getY() + 1.0, p.getZ(), 3, 0.4, 0.7, 0.4, 0.02);
+        DjinnFx.themed(l, d.affinity(), DarkDjinn.active(s), p.getX(), p.getY() + 1.0, p.getZ(), 3, 0.4, 0.7, 0.4, 0.02);
         DjinnFx.tinted(l, d.color(), p.getX(), p.getY() + 0.2, p.getZ(), 2, 0.3, 0.1, 0.3, 0.0);
     }
 
