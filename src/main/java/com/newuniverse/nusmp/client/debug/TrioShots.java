@@ -104,7 +104,7 @@ final class TrioShots {
     private static String[] withNewLooks(String[] all) {
         var takes = new java.util.ArrayList<>(java.util.Arrays.asList(all));
         for (var row : com.newuniverse.nusmp.vfx.SpellArts.ROWS)
-            for (String view : new String[]{"new_cast:", "new_back:", "was_back:"}) takes.add(view + row.book().replaceFirst("^book_", "") + ":" + row.page() + (view.startsWith("was_") ? " 8 14 40" : " 3 8 14 26 40 90"));
+            for (String view : new String[]{"new_cast:", "new_back:", "was_back:"}) takes.add(view + row.book().replaceFirst("^book_", "") + ":" + row.page() + (row.page().startsWith("ultimate_") ? " 40 74 92 101 112 122 135" : view.startsWith("was_") ? " 8 14 40" : " 3 8 14 26 40 90"));
         return takes.toArray(String[]::new);
     }
 
@@ -114,7 +114,7 @@ final class TrioShots {
     private static void target(Minecraft mc, boolean foe) { run(mc, "kill @e[type=!minecraft:player]", "summon minecraft:" + (foe ? "husk" : "villager") + " 200 -60 207 {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[180f,0f]}"); }
 
     private static void cast(Minecraft mc, String what) {
-        if (what.contains(":")) { String[] w = what.split(":"); run(mc, "anime_multiverse grimoire show @s " + w[1] + " " + w[2]); return; }
+        if (what.contains(":")) { String[] w = what.split(":"); run(mc, w[2].startsWith("ultimate_") ? "multiverse ultimatetest " + w[2] + " 100" : "anime_multiverse grimoire show @s " + w[1] + " " + w[2]); return; }
         String[] w = what.split("\\.");
         int part = w[1].charAt(0) - '0';
         VfxShape s = VfxShape.valueOf(switch (w[0]) { case "dark", "lightning" -> w[0].toUpperCase() + "FX_" + (part == 1 ? "CAST" : part == 2 ? "ZONE" : "BURST"); 

@@ -41,11 +41,36 @@ public final class VfxSpawn {
      * effect is not shown, nothing else changes) and are counted in {@code /multiverse perf report}.
      */
     public static void send(ServerLevel level, VfxPayload payload) {
+        if (heard != null) heard.accept(payload = tagged(payload));
         if (!com.newuniverse.nusmp.perf.PerfBudgets.effectPacket(level.getGameTime())) return;
         payload = tagged(payload);
         long t0 = com.newuniverse.nusmp.perf.PerfProbe.begin();
         PacketDistributor.sendToPlayersNear(level, null, payload.from().x, payload.from().y, payload.from().z, SEND_RANGE, payload);
         com.newuniverse.nusmp.perf.PerfProbe.end(SEND_SECTION, t0);
+    }
+
+    /** For the self-tests only: hears every effect as it is sent. */
+    public static java.util.function.Consumer<VfxPayload> heard;
+
+    /** The drawings of an Ultimate that are due {@code age} ticks into its wind-up ({@link SpellArts.Use#at}); {@code sent} remembers which are out. Returns how many went out now. */
+    public static int moment(ServerLevel level, SpellArts.Cast cast, java.util.BitSet sent, int age, int windup, Vec3 middle, Entity follow, float radius, int color) {
+        if (cast == null) return 0;
+        var more = SpellArts.ROWS.get(cast.row).more();
+        int out = 0;
+        for (int i = 0; i < more.size(); i++) {
+            SpellArts.Use u = more.get(i);
+            if (sent.get(i) || !u.due(age, windup)) continue;
+            sent.set(i);
+            out++;
+            send(level, new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), middle, middle.add(0, 1, 0), color, u.ticks() > 0 ? u.ticks() : Math.max(1, windup - age), u.scale() * radius, follow == null ? -1 : follow.getId(),
+                    SpellArts.tag(cast, u.part() | SpellLooks.EXTRA, level.random.nextLong())));
+        }
+        return out;
+    }
+
+    /** That cast broke off: its drawings at this place (or on this entity) end. */
+    public static void stop(ServerLevel level, SpellArts.Cast cast, Vec3 middle, Entity follow, int color) {
+        if (cast != null) send(level, new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), middle, middle.add(0, 1, 0), color, 1, 1, follow == null ? -1 : follow.getId(), SpellArts.tag(cast, SpellArts.STOP, 0)));
     }
 
     private static VfxPayload tagged(VfxPayload p) {
@@ -56,6 +81,7 @@ public final class VfxSpawn {
     /** What the drawing of a page needs besides the effects the page sends itself ({@link SpellArts}); {@code from} and {@code look}: where the caster stood and looked. At most a few for each cast. */
     public static void more(net.minecraft.server.level.ServerPlayer p, SpellArts.Cast cast, Vec3 from, Vec3 look, int color) {
         for (SpellArts.Use u : SpellArts.ROWS.get(cast.row).more()) {
+            if (u.at() != SpellArts.Use.CAST) continue;                                       // an Ultimate's: see moment
             Vec3 a = from, b = from.add(0, 1, 0);
             if (u.blocks() >= 0) {
                 boolean flies = (u.part() & 3) == SpellLooks.CAST;

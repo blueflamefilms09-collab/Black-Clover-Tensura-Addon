@@ -16,6 +16,9 @@ abstract class MagicArt {
     /** The tick the spell strikes: the screen darkens a little before it and shakes with it ({@link MagicScreen}). -1 = neither. */
     float blow(int spell, float dur) { return -1; }
 
+    /** How far over the ground a {@link #burst} stands that is sent from the ground: a body's middle, or 0 = it is drawn from the ground up. */
+    float lift(int spell) { return 1; }
+
     /** From the hand at 0,0,0 along +x to {@code len},0,0; y up. {@code p} 1 = a plain bolt. False = nothing of its own for this part: the magic's shared drawing is shown. */
     boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { return false; }
 

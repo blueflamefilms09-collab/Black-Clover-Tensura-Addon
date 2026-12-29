@@ -18,6 +18,8 @@ import java.util.function.BooleanSupplier;
  * a zone or burst stands where the caster looks, at most that far away; without {@code @} it follows the caster.
  * {@code run} = a cast that goes level over the ground, whatever the look's height. {@code >} (after the blocks): it ends at the first body on its way. {@code :+n}: n ticks longer than it is sent.
  * The word {@code !shot}: the page fires a Tensura projectile, which is not shown beside the drawing.
+ * {@code ~} is for the Ultimates ({@code ultimate.UltimateManager} sends these, the page's cast does not): {@code +zone~s} from the start of the wind-up, as long as it lasts; {@code +zone~-34:80} 34 ticks before the
+ * release, {@code ~0} with it. They stand at the middle of the cast (on the foe it follows), and the power they are sent with is its radius in blocks.
  * An effect that is not named keeps its look. Each client picks the look for each art ({@link #show}, new-looks-client.toml); not picked, or {@code visual.flowingMagic} off = the old look, nothing hidden and nothing added.
  * Looks only: damage and timing stay.
  */
@@ -25,7 +27,11 @@ public final class SpellArts {
     private SpellArts() {}
 
     /** How one effect is drawn: {@code part} of {@link SpellLooks}, with {@link SpellLooks#FRONT} if it is turned. {@code ticks} 0 = as sent, below 0 = that many more than sent. {@code blocks} < 0 = it follows the caster. */
-    public record Use(int part, float scale, int ticks, boolean once, float blocks, boolean body, boolean level) {
+    public record Use(int part, float scale, int ticks, boolean once, float blocks, boolean body, boolean level, int at) {
+        /** {@code at}: with the cast of the page; when an Ultimate begins; anything else = ticks from its release. */
+        public static final int CAST = Integer.MIN_VALUE, START = CAST + 1;
+        /** Is it time, {@code age} ticks into a wind-up of {@code windup}? A wind-up shorter than its lead starts it at once. */
+        public boolean due(int age, int windup) { return at == START || at != CAST && age >= windup + at; }
         public int lasts(int sent) { return ticks > 0 ? ticks : sent - ticks; }
     }
     /** One page: {@code uses} by the ordinal of the shape (null = left alone), {@code more} = sent in addition. */
@@ -89,13 +95,18 @@ public final class SpellArts {
         return tag(now, again ? SpellLooks.HIDE : u.part, seed);
     }
 
+    /** Ends what is drawn of a cast that broke off: sent like an effect, never drawn. */
+    static final int STOP = SpellLooks.HIDE | SpellLooks.EXTRA;
+    public static boolean stops(long seed) { return SpellLooks.part(seed) == STOP; }
+
     static long tag(Cast c, int part, long random) { return SpellLooks.tag(SpellLooks.COUNT + c.row, part, SpellLooks.turned(c.yaw, random)); }
 
     private static Use use(String s) {
         boolean once = s.contains("!"), body = s.contains(">");
-        String[] w = s.replace("!", "").replace(">", "").split("(?=[@*:])");
-        float scale = 1, blocks = -1; int ticks = 0;
+        String[] w = s.replace("!", "").replace(">", "").split("(?=[@*:~])");
+        float scale = 1, blocks = -1; int ticks = 0, at = Use.CAST;
         for (int i = 1; i < w.length; i++) {
+            if (w[i].charAt(0) == '~') { at = w[i].equals("~s") ? Use.START : Integer.parseInt(w[i].substring(1)); continue; }
             float v = Float.parseFloat(w[i].substring(1));
             switch (w[i].charAt(0)) { case '*' -> scale = v; case '@' -> blocks = v; default -> ticks = w[i].charAt(1) == '+' ? (int) -v : (int) v; }
         }
@@ -103,7 +114,7 @@ public final class SpellArts {
             case "cast", "run" -> SpellLooks.CAST; case "zone" -> SpellLooks.ZONE; case "burst" -> SpellLooks.BURST; case "hide" -> SpellLooks.HIDE;
             case "front" -> SpellLooks.ZONE | SpellLooks.FRONT; case "frontburst" -> SpellLooks.BURST | SpellLooks.FRONT; default -> throw new IllegalArgumentException(s);
         };
-        return new Use(part, scale, ticks, once, blocks, body, w[0].equals("run"));
+        return new Use(part, scale, ticks, once, blocks, body, w[0].equals("run"), at);
     }
 
     private static List<Row> read() {

@@ -191,7 +191,7 @@ public final class FlowTrios {
     /** The size the drawing is asked for. {@code power}: as the server sent it. Every magic but Dark and Lightning is shown larger than it is sent since 0.57 (VfxInstance.scaleFor). */
     static float size(int id, float power, float dur, float len) {
         int g = id / 3; boolean large = g != DARK && g != LIGHTNING; if (power <= 0) power = 1;
-        if (g >= SPELLS + SpellLooks.COUNT) return id % 3 == ZONE ? Math.max(0.7f, Math.min(14, power)) : Math.max(0.25f, Math.min(4, power));      // a spell's own art is asked for in the size it was sent in
+        if (g >= SPELLS + SpellLooks.COUNT) return id % 3 == CAST ? Math.max(0.25f, Math.min(4, power)) : Math.max(id % 3 == ZONE ? 0.7f : 0.25f, Math.min(24, power));      // a spell's own art is asked for in the size it was sent in; an Ultimate's is its radius in blocks (up to 24)
         return switch (id % 3) {
             case CAST -> Math.max(0.3f, Math.min(Math.min(3, power * (large ? 1.5f : 1)), 0.3f * len + 0.5f));
             case ZONE -> Math.max(0.7f, Math.min(14, power * (g == MERCURY || g == TRANSMUTATION || g == MODIFICATION || g == AIR || g == SMOKE || g == SNOW || g == ASH ? 1.5f : 1)));     // the true radius: these are sent as two thirds of it (SolidSpells.wide)

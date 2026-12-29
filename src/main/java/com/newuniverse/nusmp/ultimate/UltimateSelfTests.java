@@ -57,6 +57,7 @@ public final class UltimateSelfTests {
         SelfTests.register("magic.ultimate.anim", UltimateSelfTests::anim);
         SelfTests.register("magic.ultimate.sealcrush", UltimateSelfTests::sealCrush);
         SelfTests.register("magic.ultimate.charbook", UltimateSelfTests::charBook);
+        SelfTests.register("magic.ultimate.art", UltimateSelfTests::art);
     }
 
     private static GrimoireBook book(String path) {
@@ -210,6 +211,51 @@ public final class UltimateSelfTests {
     }
 
     /** The crushing Grand Seal of Ages: it locks on the foe in front, hurts and shrinks what is near that foe (not near the caster), ends a nearly dead one, spares a boss, and gives every size back. */
+    /** The pages send their effects tagged for their own drawings (spell_arts.txt): one ordinary page, one Ultimate with its lead and its end when it breaks off, and one without a line, which must go on as ever. */
+    private static Result art(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        UltimateManager.clearAll();
+        FakePlayer p = SelfTests.standIn(level, "ultimate_art", 8.5, 120, 168.5);
+        List<com.newuniverse.nusmp.vfx.VfxPayload> heard = new ArrayList<>();
+        com.newuniverse.nusmp.vfx.VfxSpawn.heard = heard::add;
+        try {
+            GrimoireBook ice = book("book_ice"), fire = book("book_fire");
+            for (int m = 0; m < ice.pages().size(); m++)
+                if (ice.page(m).id().equals("blizzard_crown")) ice.page(m).cast().cast(ice, ice.createDefaultInstance(), p, m);
+            if (heard.stream().noneMatch(v -> tagged(v, "blizzard_crown"))) return Result.fail("Blizzard Crown sent " + heard.size() + " effects and none is tagged with its line");
+
+            UltimateDef coffin = UltimateRegistry.byId("ultimate_ice");
+            var row = com.newuniverse.nusmp.vfx.SpellArts.ROWS.stream().filter(r -> r.page().equals("ultimate_ice")).findFirst().orElse(null);
+            if (row == null) return Result.fail("Ultimate Ice has no line in spell_arts.txt");
+            heard.clear();
+            if (!UltimateManager.startForTest(p, coffin, ice, ice.createDefaultInstance(), 100)) return Result.fail("the test cast did not start");
+            UltimateManager.forceRelease(p);
+            if (heard.stream().noneMatch(v -> v.shapeType() == com.newuniverse.nusmp.vfx.VfxShape.ICE_FX3) || heard.stream().anyMatch(v -> row.uses()[v.shape()] != null && !tagged(v, "ultimate_ice"))) return Result.fail("the release of Ultimate Ice is not tagged");
+            if (heard.stream().filter(v -> tagged(v, "ultimate_ice") && v.shapeType() == com.newuniverse.nusmp.vfx.VfxShape.PAINT_TRAIL).count() != row.more().size()) return Result.fail("the drawing of Ultimate Ice was not sent once");
+            heard.clear();
+            UltimateManager.clearAll();
+            if (heard.size() != 1 || !com.newuniverse.nusmp.vfx.SpellArts.stops(heard.get(0).seed())) return Result.fail("a cast that broke off did not end its drawing: " + heard.size() + " effects");
+
+            heard.clear();
+            UltimateManager.startForTest(p, UltimateRegistry.byId("ultimate_fire"), fire, fire.createDefaultInstance(), 100);
+            UltimateManager.forceRelease(p);
+            UltimateManager.forcePulses(p);
+            boolean lined = com.newuniverse.nusmp.vfx.SpellArts.of("book_fire", "ultimate_fire", 0) != null;
+            if (heard.size() < 5 || !lined && heard.stream().anyMatch(v -> com.newuniverse.nusmp.vfx.SpellArts.row(v.seed()) != null)) return Result.fail("Ultimate Fire, which has no line, sent " + heard.size() + " effects or tagged ones");
+            return Result.ok("a page and an Ultimate send their effects tagged, the drawing goes out once and ends with a broken cast, a page without a line sends what it always did");
+        } finally {
+            com.newuniverse.nusmp.vfx.VfxSpawn.heard = null;
+            UltimateManager.clearAll();
+            UltimatePlayer.setCooldownUntil(p, 0);
+            UltimatePlayer.setLockUntil(p, 0);
+        }
+    }
+
+    private static boolean tagged(com.newuniverse.nusmp.vfx.VfxPayload v, String page) {
+        var row = com.newuniverse.nusmp.vfx.SpellArts.row(v.seed());
+        return row != null && row.page().equals(page);
+    }
+
     private static Result sealCrush(MinecraftServer server) {
         if (!UltimateConfig.sealingCrush()) return Result.fail("ultimate.sealingCrush does not default to true");
         ServerLevel level = server.overworld();
