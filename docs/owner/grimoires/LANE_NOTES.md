@@ -1086,3 +1086,4 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - SIZE (owner): good looking, but the mod must not grow absurdly; release 7.89.0 is 431 MB. New magic is drawn by code and reuses pictures.
 - APPROVED (owner, 29 Dec): spell armour 3 minutes, 15 when mastered (limits from the anime win); Ash traps wait 5 minutes, react on their own, 3 per player, damage unchanged.
 - SEALING redrawn after Secre: Inverse Release, Grand Seal of Ages (ultimate), Closing Gate, Sealing Stamp; the approved Seal once as today and once with crack sigils to choose. Drawings only. `previews/epic_sealing_2.mp4`.
+- SEAL (owner, 29 Dec): the approved Seal WITH crack sigils on the body. In the game the cracks must be a layer on the target's own model, so they turn and walk with it.
