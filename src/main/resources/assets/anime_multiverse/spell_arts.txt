@@ -398,7 +398,7 @@ constellation STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
 comet STAR_MAGIC=cast!
 star_shield SPIRIT_AURA=hide +zone:200
 supernova STAR_MAGIC=zone*3
-twinkle_dart STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+twinkle_dart STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
 star_beam STAR_MAGIC=cast
 star_chain STAR_MAGIC=cast
 orbit_barrage STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3

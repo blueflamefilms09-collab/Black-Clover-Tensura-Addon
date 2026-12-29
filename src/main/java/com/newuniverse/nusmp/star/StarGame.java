@@ -72,6 +72,7 @@ public final class StarGame {
 
     /** The Grinberryall heir mark: a Spade Star grimoire at the needed mastery AND the Spade Kingdom Raid cleared in the player's story. Computed, never stored. */
     public static boolean isHeir(ServerPlayer p) {
+        if (testing(p)) return true;
         try {
             Optional<ManasSkillInstance> inst = starGrimoire(p);
             if (inst.isEmpty() || !(inst.get().getSkill() instanceof GrimoireBook book)) return false;
@@ -82,6 +83,11 @@ public final class StarGame {
         } catch (RuntimeException e) {
             return false;                       // a story that cannot be read is "not an heir", never a crash of a cast
         }
+    }
+
+    /** An operator while the game rule animeMultiverseAdminSkillTest is on (off by default): every star page can be cast to test it, and Quintile hangs its own five stars. */
+    static boolean testing(ServerPlayer p) {
+        return com.newuniverse.nusmp.NUGameRules.ADMIN_SKILL_TEST != null && p.hasPermissions(2) && p.serverLevel().getGameRules().getBoolean(com.newuniverse.nusmp.NUGameRules.ADMIN_SKILL_TEST);
     }
 
     // ------------------------------------------------------------------------------------------------ Black Neverland's canon flags (server flags, read at the cast; see StarNeverlandRules)
@@ -192,14 +198,14 @@ public final class StarGame {
         StarMath.P me = p(p.position());
         for (StarNodes.Node s : live) if (s.pos().dist(me) <= StarRules.QUARTET_RANGE) near.add(s);
         if (near.size() >= n) return new ArrayList<>(near.subList(near.size() - n, near.size()));
-        if (!StarConfig.autoQuartet() || n != 4) {
+        if (!testing(p) && (!StarConfig.autoQuartet() || n != 4)) {
             reason[0] = (n == 4 ? "Four" : "Five") + " stars are needed (Star Seed hangs them).";
             return null;
         }
         Vec3 look = p.getViewVector(1f);
         double yaw = Math.atan2(look.z, look.x);
         Vec3 centre = p.position().add(look.multiply(1, 0, 1).normalize().scale(4.0)).add(0, p.getBbHeight() * 1.2, 0);
-        List<StarMath.P> ring = StarMath.ring(p(centre), yaw, 4, 3.0);
+        List<StarMath.P> ring = StarMath.ring(p(centre), yaw, n, 3.0);
         int need = n - near.size();
         for (int i = 0; i < ring.size() && need > 0; i++) {
             Vec3 at = v(ring.get(i));
@@ -208,7 +214,7 @@ public final class StarGame {
             Placed placed = placeAt(p, at, false);
             if (placed.node() != null) { near.add(placed.node()); need--; }
         }
-        if (near.size() < n) { reason[0] = "There is no room for four stars here."; return null; }
+        if (near.size() < n) { reason[0] = "There is no room for " + (n == 4 ? "four" : "five") + " stars here."; return null; }
         return new ArrayList<>(near.subList(near.size() - n, near.size()));
     }
 

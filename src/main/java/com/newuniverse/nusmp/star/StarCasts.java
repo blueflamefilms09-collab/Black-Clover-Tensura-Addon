@@ -252,7 +252,7 @@ public final class StarCasts {
             if (!gate(c, StarRules.BLACK_NEVERLAND)) return false;
             ServerPlayer p = c.caster;
             StarNeverlandRules.Plan plan = StarNeverlandRules.plan(true, StarGame.sylphBond(p), StarGame.antiMagicSource(p), StarConfig.neverlandCanonGate());
-            if (!plan.ok()) return c.fail(plan.problem());
+            if (!plan.ok() && !StarGame.testing(p)) return c.fail(plan.problem());
             ServerLevel level = p.serverLevel();
             final Vec3 centre = p.position();
             final double radius = StarNeverlandRules.RADIUS;

@@ -67,6 +67,14 @@ public final class StarPropPainter {
             return;
         }
         drawnNear++;
+        if (com.newuniverse.nusmp.vfx.SpellArts.shown("star")) {                 // the new look: a small burning point with a warm halo, no flat four-pointed star before the foe
+            float tw = StarV2.twinkle(age, 0.5f, 0.3f, reduced);
+            VertexConsumer g = buffers.getBuffer(AuraRender.additive(glow));
+            SpatialArmourKit.glow(pose, g, 0f, 0f, 0f, 0.42f, 0f, SpatialArmourKit.argb(0.50f * a * tw, GOLD), FB);
+            SpatialArmourKit.glow(pose, g, 0f, 0f, 0f, 0.15f, 0f, SpatialArmourKit.argb(0.95f * a, 0xFFFFFF), FB);
+            ground(e, pose, buffers, age, a, reduced);
+            return;
+        }
         int step = reduced ? 0 : ((int) (age / 2f) & 1);                         // cel timing: two sizes, swapped every two ticks
         float s = (step == 0 ? 0.62f : 0.55f) * (0.85f + 0.15f * Mth.clamp(age / 6f, 0f, 1f));
         float tw = StarV2.twinkle(age, 0.5f, 0.3f, reduced);
@@ -76,6 +84,11 @@ public final class StarPropPainter {
         float roll = StarV2.spin(age * 0.06f, reduced);
         SpatialArmourKit.glow(pose, sv, 0.38f, 0.30f, 0f, 0.20f * tw, roll, SpatialArmourKit.argb(0.9f * a, 0xFFFFFF), FB);
         SpatialArmourKit.glow(pose, sv, -0.32f, -0.26f, 0f, 0.16f * tw, -roll, SpatialArmourKit.argb(0.8f * a, 0xFFFFFF), FB);
+        ground(e, pose, buffers, age, a, reduced);
+    }
+
+    /** The column under a hung star and its sign on the ground. */
+    private static void ground(MagicPropEntity e, PoseStack pose, MultiBufferSource buffers, float age, float a, boolean reduced) {
         double drop = StarRules.nodeDrop(e.param());
         if (drop >= 1.0) {
             float d = (float) drop;
