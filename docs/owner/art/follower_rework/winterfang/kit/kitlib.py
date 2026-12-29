@@ -7,7 +7,7 @@ from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 from paint_kit import AT
 V = lambda *a: np.array(a[0] if len(a) == 1 else a, float); unit = lambda v: v / max(1e-9, np.linalg.norm(v)); R = np.random.RandomState(4); T = math.tau; mix = lambda a, b, k: a + (b - a) * k
-MATTE, METAL, GEM, GLOW, LEAF = range(5); W = V(1, 1, 1); Q, MODELS = [], {}
+MATTE, METAL, GEM, GLOW, LEAF = range(5); SOFT = GEM | 256; W = V(1, 1, 1); Q, MODELS = [], {}
 def quad(p, uv, col=W, kind=MATTE): Q.append(([V(x) for x in p], [tuple(map(float, x)) for x in uv], [V(col)] * 4 if np.ndim(col[0]) == 0 else [V(x) for x in col], 0, kind))
 def place(n, st, off, free=True):
     """points in pixels -> their place in the cell: shifted as a whole into it, squeezed only when bigger than it"""
@@ -15,35 +15,53 @@ def place(n, st, off, free=True):
     return [(x + .25 + s + o[0], y + b - .25 - t - o[1]) for s, t in st]
 def flat(p, n):
     a = int(np.argmax(np.abs(n))); return (p[2] * -np.sign(n[0]), p[1]) if a == 0 else (p[0], -p[2] * np.sign(n[1])) if a == 1 else (p[0] * np.sign(n[2]), p[1])
-def face(p, cell, col=W, kind=MATTE, k=14., tint=.05, out=None, along=None):
+ICE, SMOOTH = {"glass", "berg", "core", "frost"}, {"glass", "berg", "core", "frost", "snow"}                       # these cells are one long gradient each, root below and tip above: a body wears it as ONE picture
+class Fit:
+    """how one body wears a cell: t = how far along its way (0 root, 1 tip), s = across, from its left rim"""
+    def __init__(o, pts, along=None):
+        o.ax = unit(V((0, 1, 0) if along is None else along)); a = unit(np.cross(o.ax, V(0, 0, 1) if abs(o.ax[2]) < .9 else V(1, 0, 0))); o.side = (a, np.cross(o.ax, a)); o.rng = [(min(q), max(q)) for q in ([V(x) @ d for x in pts] for d in (o.ax, *o.side))]
+    def uv(o, p, n, cell, k):
+        x, y, a, b = AT[cell]; i = 0 if abs(n @ o.side[0]) < abs(n @ o.side[1]) else 1; (l0, l1), (s0, s1) = o.rng[0], o.rng[1 + i]
+        if cell == "leo": return [(x + .5 + min(a - 1, (q @ o.side[i] - s0) * k + 18 * i), y + b - .5 - min(b - 1, (q @ o.ax - l0) * k)) for q in p]
+        wide = min(a - 1, max(9, (s1 - s0) * k)); return [(x + .5 + wide * (q @ o.side[i] - s0) / max(1e-6, s1 - s0), y + b - .5 - (b - 1) * (q @ o.ax - l0) / max(1e-6, l1 - l0)) for q in p]
+def face(p, cell, col=W, kind=MATTE, k=14., tint=.05, out=None, along=None, uv=None):
     """one face (3 or 4 corners) seen along the strongest side of its normal; along = the picture's upward way"""
     p = [V(x) for x in p]; n = unit(np.cross(p[1] - p[0], p[2] - p[0]) + (np.cross(p[2] - p[0], p[3] - p[0]) if len(p) == 4 else 0))
     if out is not None and n @ V(out) < 0: p = p[::-1]; n = -n
     if along is not None: v = unit(V(along) - n * (V(along) @ n)); u = np.cross(v, n); st = [(x @ u * k, x @ v * k) for x in p]
     else: st = [V(flat(x, n)) * k for x in p]
-    uv = place(cell, st, (R.rand(), R.rand()))
-    if len(p) == 3: p, uv = [*p, p[2]], [*uv, uv[2]]
-    quad(p, uv, V(col) * (1 + (R.rand() - .5) * 2 * tint), kind)
-def mesh(bm, cell, col=W, kind=MATTE, k=14., tint=.05, top=None, along=None, skip=None):
+    off = R.rand(), R.rand()
+    if uv is None: uv = place(cell, st, off)
+    else: tint = 0; R.rand()
+    if (cell in SMOOTH or cell == "leo") and kind in (MATTE, METAL): kind = SOFT
+    if np.ndim(col) == 1: col = [V(col)] * len(p)
+    if len(p) == 3: p, uv, col = [*p, p[2]], [*uv, uv[2]], [*col, col[2]]
+    f = 1 + (R.rand() - .5) * 2 * tint if tint else 1; quad(p, uv, [c * f for c in col], kind)
+def mesh(bm, cell, col=W, kind=MATTE, k=14., tint=.05, top=None, along=None, skip=None, own=None):
     """a bmesh as faces; top = (cell, how level): what lies on the faces that look up; skip = a direction nobody sees"""
     bmesh.ops.triangulate(bm, faces=bm.faces[:]); bmesh.ops.join_triangles(bm, faces=bm.faces[:], angle_face_threshold=.40, angle_shape_threshold=1.5, cmp_seam=False, cmp_sharp=False, cmp_uvs=False, cmp_vcols=False, cmp_materials=False)
+    bm.normal_update(); fit = Fit([V(*v.co) for v in bm.verts], along)
     for f in bm.faces:
-        n = unit(V(*f.normal))
+        n = unit(V(*f.normal)); p = [V(*v.co) for v in f.verts]
         if skip is not None and n @ unit(V(skip)) > .8: continue
-        c = top[0] if top and n[1] > top[1] else cell; face([V(*v.co) for v in f.verts], c, col, kind if c == cell else MATTE, k, tint, along=along if c == cell else None)
+        c = top[0] if top and n[1] > top[1] else cell; x, y, a, b = AT[c]; w = [V(col)] * len(p)
+        uv = [(x + .5 + (a - 1) * own[v][0], y + b - .5 - (b - 1) * own[v][1]) for v in f.verts] if own and c in SMOOTH else fit.uv(p, n, c, k) if c in SMOOTH or c == "leo" else None
+        if c in ("snow", "leo"): w = [V(col) * mix(V(.68, .80, .96), V(.98, .99, 1), min(1, .75 + .75 * v.normal.y)) / (.86 + .16 * n[1]) for v in f.verts]                                                            # snow and the ice cats have no edges: each corner is lit by the round body, not by its facet
+        face(p, c, w, kind if c == cell else MATTE, k, tint, along=along if c == cell else None, uv=uv)
     bm.free()
 def hull(pts, cell, *a, melt=.10, **q):
     bm = bmesh.new(); [bm.verts.new(tuple(p)) for p in pts]; r = bmesh.ops.convex_hull(bm, input=bm.verts[:]); bmesh.ops.delete(bm, geom=list({g for g in r["geom_interior"] + r["geom_unused"] if isinstance(g, bmesh.types.BMVert)}), context="VERTS")
     bmesh.ops.dissolve_limit(bm, angle_limit=melt, verts=bm.verts[:], edges=bm.edges[:]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); mesh(bm, cell, *a, **q)
 def both(pts, *a, **q): hull(pts, *a, **q); hull([(-p[0], p[1], p[2]) for p in pts], *a, **q)
-def loft(rings, cell, *a, caps=(True, True), **q):
+def loft(rings, cell, *a, caps=(True, True), lay=None, **q):
     bm = bmesh.new(); r = [[bm.verts.new(tuple(p)) for p in g] for g in rings]; n = len(r[0])
     for x, y in zip(r, r[1:]): [bm.faces.new((x[i], x[(i + 1) % n], y[(i + 1) % n], y[i])) for i in range(n)]
     if caps[0]: bm.faces.new(r[0][::-1])
     if caps[1]: bm.faces.new(r[-1])
     vol = bm.calc_volume(signed=True) if all(caps) else sum((sum((V(*v.co) for v in f.verts), V(0, 0, 0)) / len(f.verts) - V(np.mean([p for g in rings for p in g], 0))) @ V(*f.normal) * f.calc_area() for f in (bm.normal_update(), bm.faces)[1])
     if vol < 0: bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
-    bm.normal_update(); mesh(bm, cell, *a, **q)
+    m = [np.mean([V(p) for p in g], 0) for g in rings]; far = np.cumsum([0, *[np.linalg.norm(y - x) for x, y in zip(m, m[1:])]]); far /= max(1e-6, far[-1])
+    bm.normal_update(); mesh(bm, cell, *a, own={v: lay(i, j) if lay else (1 - abs(2 * j / n - 1), far[i]) for i, g in enumerate(r) for j, v in enumerate(g)}, **q)
 def rings(rows, n=10, turn=.5, axis="y", sq=0., rough=0.):
     """level rings (height, half width x, half width z, middle x, middle z) of n corners; sq = how square they are"""
     out = []
@@ -96,21 +114,22 @@ def write(java, png, title):
     im = nt.nodes.new("ShaderNodeTexImage"); im.image = bpy.data.images.load(os.path.abspath(png)); im.interpolation = "Closest"; im.image.pack(); nt.links.new(im.outputs["Color"], mx.inputs[7]); nt.links.new(at.outputs["Color"], mx.inputs[6]); nt.links.new(mx.outputs[2], bs.inputs["Base Color"])
     gold = [unit(V(math.cos(i * 2.39996) * math.sqrt(1 - ((i + .5) / 40) ** 2), math.sin(i * 2.39996) * math.sqrt(1 - ((i + .5) / 40) ** 2), (i + .5) / 40)) for i in range(40)]; lines = []; X = 0
     for name, (faces, far, low) in MODELS.items():
-        tree = BVHTree.FromPolygons([Vector(p) for f in faces for p in f[0]], [[4 * i + k for k in range(4)] for i in range(len(faces))]); out = []
+        tree = BVHTree.FromPolygons([Vector(p) for f in faces for p in f[0]], [[4 * i + k for k in range(4)] for i in range(len(faces))]); out = []; same = {}; key = lambda x: tuple(np.round(x, 3))
         for p, uv, c, prt, kind in faces:
             n = unit(np.cross(p[2] - p[0], p[3] - p[1])); mid = sum(p) / 4; sh = []; t = unit(np.cross(n, V(.31, .87, .39))); b = np.cross(n, t)
             for x, col in zip(p, c):
-                if kind & 7 in (GLOW, GEM): sh.append(col); continue
+                if kind & 7 == GLOW or kind & 263 == GEM: sh.append(col); continue
                 a_ = x + (mid - x) * .12 + n * .012; hit = 0
                 for g in gold: h = tree.ray_cast(Vector(a_), Vector(t * g[0] + b * g[1] + n * g[2]), far); hit += (1 - h[3] / far) if h[0] is not None else 0
-                sh.append(col * mix(1, low, min(1, 1.6 * hit / len(gold))))
+                much = min(1, 1.6 * hit / len(gold)); sh.append((col, much)); same.setdefault(key(x), []).append(much)
             out.append((p, uv, sh, prt, kind))
+        out = [(p, uv, [s if not isinstance(s, tuple) else s[0] * mix(1, low, np.mean(same[key(x)]) if kind == SOFT else s[1]) for x, s in zip(p, sh)], prt, kind) for p, uv, sh, prt, kind in out]      # smooth bodies: one shade per corner, whichever face asks
         me = bpy.data.meshes.new(name); me.from_pydata([(x[0], -x[2], x[1]) for f in out for x in f[0]], [], [[4 * i + k for k in range(4)] for i in range(len(out))]); uvl = me.uv_layers.new(name="UVMap"); cl = me.color_attributes.new("Col", "FLOAT_COLOR", "CORNER")
         for i, f in enumerate(out):
             for k in range(4): uvl.data[4 * i + k].uv = (f[1][k][0] / 256, 1 - f[1][k][1] / 256); cl.data[4 * i + k].color = (*f[2][k], 1)
         me.materials.append(mat); ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob); ob.location.x = X; X += 10
         big = max(abs(v) for f in out for x in f[0] for v in x); assert big < 16.3, (name, big)
-        raw = b"".join(struct.pack(">12h8h", *(int(round(v * 2000)) for x in f[0] for v in x), *(int(round(v * 16)) for x in f[1] for v in x)) + bytes(int(round(255 * min(1, max(0, v)))) for x in f[2] for v in x) + bytes((f[3], f[4])) for f in out); s = base64.b64encode(gzip.compress(raw, 9, mtime=0)).decode(); print(name, len(out), end="  ")
+        raw = b"".join(struct.pack(">12h8h", *(int(round(v * 2000)) for x in f[0] for v in x), *(int(round(v * 16)) for x in f[1] for v in x)) + bytes(int(round(255 * min(1, max(0, v)))) for x in f[2] for v in x) + bytes((f[3], f[4] & 255)) for f in out); s = base64.b64encode(gzip.compress(raw, 9, mtime=0)).decode(); print(name, len(out), end="  ")
         lines.append(f"    static final Props.Model {name.upper()} = Props.read({len(out)}, 1, " + "\n            + ".join(f'"{s[i:i + 230]}"' for i in range(0, len(s), 230)) + ");")
     print(); bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "kit.blend"))
     who = os.path.basename(java)[:-5]; open(java, "w", encoding="utf8").write(f"package com.newuniverse.nusmp.vfx.client.follower.magic;\n\n/** {title}, modelled in Blender: docs/owner/art/follower_rework/{os.path.basename(os.path.dirname(HERE))}/kit/make_kit.py writes this file. Drawn by {{@link Props#thing}}. */\nfinal class {who} {{\n    private {who}() {{}}\n\n" + "\n".join(lines) + "\n}\n")

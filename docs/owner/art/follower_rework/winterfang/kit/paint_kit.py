@@ -38,17 +38,21 @@ def ice(w, h, ramp, n, seed, squash=.6, light=0xCDF4FF, cracks=9, deep=.0):
 if __name__ == "__main__":
     OUT = sys.argv[1]; P = np.zeros((256, 256, 4), np.uint8); R = np.random.RandomState(3)
     def put(n, a): x, y, w, h = AT[n]; assert a.shape[:2] == (h, w), (n, a.shape); P[y:y + h, x:x + w, :3] = np.clip(a, 0, 255); P[y:y + h, x:x + w, 3] = 255
-    put("glass", ice(96, 96, GLASS, 17, 5)); put("frost", ice(64, 64, PALE, 13, 11, .8, 0xFFFFFF, 7, -.12)); put("core", ice(48, 48, H(0x1C7FC0, 0x2FA4DE, 0x58C4F0, 0x8ADDF9, 0xBDF0FF, 0xE8FCFF), 8, 21, .5, 0xFFFFFF, 6)); put("deep", ice(48, 48, H(0x061A38, 0x0A2850, 0x0F3868, 0x174C84, 0x2064A0), 8, 23, .5, 0x5FB4E4, 5))
-    # the glacier: old snow over blue ice, pressed into bands, with thin layers of dark dust; the bands are bent and broken
-    w, h = 96, 96; bend = (wrap(2, w, 1, 3, 9)[0] * 9).astype(int); v = wrap(3, w, h, 9, 21); g = np.zeros((h, w, 3)); LAY = [(10, 0xEAF6FD), (5, 0xB6DCF2), (9, 0x6FB6E0), (2, 0x1E3E60), (7, 0x3C90CA), (10, 0x9ACDEA), (3, 0xDDF1FB), (8, 0x2A74B2), (2, 0x18304E), (6, 0x58A6D8), (12, 0xC6E5F6), (4, 0x3484C2), (9, 0x86C2E6), (2, 0x24486C), (7, 0x4C9CD2)]
-    row = [(k, i, c) for k, (n, c) in enumerate(LAY) for i in range(n)]
-    for x in range(w):
-        for y in range(h): k, i, c = row[(y + bend[x]) % len(row)]; n = LAY[k][0]; g[y, x] = H(c)[0] * (1 + .22 * (v[y, x] - .5) + (.10 if i == 0 and n > 3 else -.14 if i == n - 1 and n > 3 else 0))
-    for _ in range(15):                                                    # upright cracks through a few bands
-        x, y, n = R.randint(w), R.randint(h), R.randint(8, 30)
-        for i in range(n): g[(y + i) % h, x % w] *= .52; g[(y + i) % h, (x + 1) % w] = g[(y + i) % h, (x + 1) % w] * .6 + 102; x += R.choice((0, 0, 0, 1, -1))
-    put("berg", g)
-    v = wrap(4, 64, 64, 4, 31); g = tone(.40 + .62 * v, SNOW); put("snow", g)
+    def clear(w, h, ramp, seed, cracks, bubbles, wave=.06, bands=()):
+        """one long piece of clear ice: its root below, deep blue, its tip above, pale; a bright rim at the left and at the tip, a few hair cracks, small bubbles"""
+        r = np.random.RandomState(seed); y, x = np.mgrid[0:h, 0:w]; soft = wrap(1, w, h, 3 * 64 / w, seed) - .5; t = np.clip(1 - y / (h - 1) + wave * soft, 0, 1); C = H(*ramp); g = np.stack([np.interp(t, np.linspace(0, 1, len(C)), C[:, i]) for i in range(3)], -1)
+        for at, wide, much in bands: g *= 1 + (much * np.exp(-((t + .10 * soft - at) / wide) ** 2))[..., None]
+        L = np.array((240, 252, 255.)); g *= (1 - .10 * np.sin(np.pi * x / (w - 1)) * (1 - t))[..., None]
+        for _ in range(cracks):
+            a, b, way = r.uniform(.15, .9) * w, r.uniform(.35, 1) * h, r.uniform(-.5, .5)
+            for i in range(int(h * r.uniform(.15, .34))):
+                q = g[int(b - i) % h, int(a) % w]; q[:] = q * .45 + L * .55; a += way
+                if r.rand() < .12: way = r.uniform(-.8, .8)
+        for _ in range(bubbles): i, j = r.randint(2, h - 2), r.randint(w // 8, w - 2); g[i, j] = g[i, j] * .4 + L * .6
+        rim = np.maximum(np.clip(1 - x / (w * .07), 0, 1), np.clip(1 - y / (h * .07), 0, 1))[..., None] * .8; return g * (1 - rim) + L * rim
+    put("glass", clear(96, 96, (0x0F3A70, 0x1A5798, 0x2B7CC0, 0x4FA6DC, 0x8CCEEF, 0xD2F0FC), 5, 5, 16)); put("frost", clear(64, 64, (0x74B2DC, 0xA2D3EF, 0xCBE9F8, 0xE9F8FE, 0xFFFFFF), 11, 3, 6)); put("core", clear(48, 48, (0x2076B8, 0x3C9ED8, 0x6CC4EE, 0xA8E2F8, 0xE4F8FF), 21, 3, 8)); put("deep", ice(48, 48, H(0x061A38, 0x0A2850, 0x0F3868, 0x174C84, 0x2064A0), 8, 23, .5, 0x5FB4E4, 5))
+    put("berg", clear(96, 96, (0x154478, 0x2465A4, 0x3F8CC8, 0x71B4E0, 0xACD9F1, 0xE2F4FC), 9, 6, 14, .10, ((.24, .018, -.20), (.41, .03, .10), (.55, .014, -.14), (.74, .012, -.10))))      # the glacier: a few thin soft layers
+    v = wrap(4, 64, 64, 4, 31); t = np.clip(1 - np.arange(64)[:, None] / 63. + .10 * (v - .5), 0, 1); put("snow", np.stack([np.interp(t, (0, .25, .5, .75, 1), H(0x74A2D6, 0x98BEE6, 0xC4DBF2, 0xE8F2FB, 0xFFFFFF)[:, i]) for i in range(3)], -1))
     def hair(w, h, ramp, seed, n, long, way=0.):
         r = np.random.RandomState(seed); g = tone(.35 + .35 * wrap(3, w, h, 8, seed), ramp)
         for _ in range(n):
@@ -56,11 +60,10 @@ if __name__ == "__main__":
             for i in range(l): g[(y + i) % h, int(x + i * way) % w] = ramp[max(0, c - (i == l - 1) * 2)]
         return g
     put("coat", hair(48, 48, H(0x7C92AE, 0xA2B6CE, 0xC4D4E4, 0xDEE8F2, 0xF2F7FB, 0xFFFFFF), 41, 190, 7)); put("belly", hair(32, 32, H(0x5A7090, 0x7389A6, 0x90A5BE, 0xAEC0D4, 0xCAD8E6), 43, 80, 8))
-    # the snow leopard, as a shadow in ice: cold blue coat, dark open rosettes with a lighter heart, light spine
-    w, h = 64, 48; g = tone(.35 + .4 * wrap(3, w, h, 6, 51), H(0x3E86BE, 0x5AA2D4, 0x7CBCE4, 0xA4D6F2, 0xC8EAFA)); y, x = np.mgrid[0:h, 0:w]
-    for k in range(17):
-        a, b, s = (k % 6) * 10.8 + (k // 6 % 2) * 5 + R.randint(-1, 2), (k // 6) * 15 + 7 + R.randint(-2, 3), R.uniform(2.9, 4.0); d = np.hypot((x - a + w / 2) % w - w / 2, ((y - b + h / 2) % h - h / 2) * 1.15); an = np.arctan2(y - b, x - a); ring = (d < s) & (d > s - 1.7) & (np.sin(an * 1.5 + k * 1.9) > -.72); g[ring] = H(0x10305C)[0]; g[d < s - 1.7] = H(0x4A8CC2)[0]
-    for _ in range(26): a, b = R.randint(w), R.randint(h); g[b, a] = H(0x1B447A)[0]
+    # the snow leopard, cut from ice: a smooth blue body, small dark rosettes in even rows, each open and with a blue heart
+    w, h = 64, 48; y, x = np.mgrid[0:h, 0:w]; v = wrap(1, w, h, 5, 51)[..., None]; g = H(0x5CA8E0)[0] * (1 - v) + H(0x84C6EE)[0] * v
+    for k in range(56):
+        a, b = (k % 8) * 8 + (k // 8 % 2) * 4 + R.uniform(-.8, .8), (k // 8) * 6.86 + 3 + R.uniform(-.7, .7); d = np.hypot((x - a + w / 2) % w - w / 2, (y - b + h / 2) % h - h / 2); an = np.arctan2(y - b, x - a); ring = (d < 1.65) & (d >= .7) & (np.sin(an + k * 1.9) > -.80); g[ring] = H(0x143C70)[0]; g[d < .7] = H(0x3F8CC8)[0]
     put("leo", g)
     def planks(w, h, n, seed):
         r = np.random.RandomState(seed); v = wrap(3, w, h, 6, seed); g = np.zeros((h, w, 3)); s = h // n

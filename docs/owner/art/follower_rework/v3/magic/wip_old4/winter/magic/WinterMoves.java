@@ -218,7 +218,7 @@ final class WinterMoves {
         shine = 0;
         if (e > -0.3f) {
             glow(m, 0, 2.6f, 4.7f, 2.6f, 1.1f * span(e, -0.3f, 0.3f, 1, 5));
-            burst(m, 3, t, 0, 0.35f, 4.8f, 3.1f, 1.1f, 13, e + 1.3f, 12);
+            for (int i = 0; i < 13; i++) { float g = ease((e - 0.4f) / 8), a = i * 0.483f + 0.5f * rnd(i, 5), size = 0.35f + 0.75f * rnd(i, 6), r = 2.5f + 0.9f * size * rnd(i, 3) + 1.5f * g; puff(m, i, t, sin(a) * r, 0.05f + 0.15f * size, 4.7f + cos(a) * r, size * (0.75f + 0.35f * g), clamp((e - 0.4f) * 1.2f) * (1 - smooth((e - 5) / 6.5f))); }      // a low ring that runs outward: the tips in the middle stay in sight
             e += 0.2f; for (int i = 0; i < 11; i++) {                            // the splinters fly down the cone and stick in the ground
                 float go = clamp((e - 0.06f * i) / 6.5f), a = (i - 5) * 0.115f + 0.05f * sin(i * 3f), far = 1.2f + (2.0f + 2.6f * rnd(i, 21)) * ease(go), y = 2.6f + 0.9f * sin(i * 1.9f), h = mix(y, 0.35f, go * go), out = smooth((t - 28 - 0.6f * i) / 6); if (e <= 0.06f * i || out >= 1) continue;
                 aim(sin(a), -0.15f - 1.0f * go, cos(a)); shine = 0.35f; put(m, WinterModels.SPLINT, sin(a) * far * 1.9f, h - 0.6f * out, 4.4f + cos(a) * far, 0.75f + 0.5f * rnd(i, 22), -99, 99, out); shine = 0;
@@ -242,14 +242,14 @@ final class WinterMoves {
         if (e <= 0) return;
         float still = clamp((t - 24) / 8), melt = smooth((t - 41) / 10);
         for (int i = 0; i < 7; i++) {                                            // the rolls of snow: three on either side, one that comes over the middle in front
-            float s = i % 2 == 0 ? 1 : -1, late = 0.35f * (i / 2) + 0.12f * (i % 2), q = clamp((e - late) / 13.5f), run = 1 - (1 - q) * (1 - q), z = -3.2f + run * (12.2f - 1.75f * (i / 2) - 0.7f * (i % 2)), wide = (2.6f - 0.35f * (i / 2)) * (1 - 0.55f * smooth((z - 0.5f) / 3.2f)) + 0.32f * Math.max(0, z - 4) * (0.5f + 0.5f * rnd(i, 3)), big = (0.95f + 0.5f * smooth((z + 2) / 6) + 0.25f * rnd(i, 4)) * clamp((e - late) / 1.5f), roll = 5.6f * run * 1.4f + i; if (e <= late || melt >= 1) continue;
+            float s = i % 2 == 0 ? 1 : -1, late = 0.35f * (i / 2) + 0.12f * (i % 2), q = clamp((e - late) / 13.5f), run = 1 - (1 - q) * (1 - q), z = -3.2f + run * (12.2f - 1.75f * (i / 2) - 0.7f * (i % 2)), wide = (2.6f - 0.35f * (i / 2)) * (1 - 0.55f * smooth((z - 0.5f) / 3.2f)) + 0.32f * Math.max(0, z - 4) * (0.5f + 0.5f * rnd(i, 3)), big = (0.95f + 0.5f * smooth((z + 2) / 6) + 0.25f * rnd(i, 4)) * clamp((e - late) / 1.5f), roll = (7.84f + 0.6f * sin(i * 2.1f)) * (run - 1); if (e <= late || melt >= 1) continue;
             float x = s * (i == 6 ? 0.2f : wide), y = Math.max(0, -z) * 0.85f + 0.62f * big + 0.35f * Math.abs(sin(roll * 1.3f)) * (1 - still) - 0.30f * big * still - 1.5f * big * melt;
             turn(s * 0.25f, roll, 0.4f * sin(i * 2f)); snowy(m, i % 2 == 0 ? WinterModels.BILLOW0 : WinterModels.BILLOW1, x, y, z, big, -99, melt);
             float dust = clamp(e / 2) * (1 - still);
             for (int j = 0; j < 3; j++) puff(m, i + j, t, x + s * (0.5f - 0.5f * j) + 0.5f * sin(i + j * 2f), 0.9f * big + 0.75f * j * big * 0.6f + Math.max(0, -z) * 0.8f, z - 0.5f - 0.55f * j, (0.75f + 0.22f * j) * (0.6f + 0.5f * big), dust * (1 - 0.2f * j));
         }
         float q = clamp((e - 0.5f) / 13), run = 1 - (1 - q) * (1 - q), z = -2.4f + 9.4f * run;                              // the trunk
-        if (melt < 1) { turn(1.15f + 0.5f * run, 0.35f, 1.35f - 0.25f * still + 0.5f * sin(run * 9) * (1 - still)); put(m, WinterModels.TRUNK, 1.0f - 0.5f * run, 1.1f + 1.1f * sin(Math.min(1, run * 1.25f) * PI) - 1.8f * melt + Math.max(0, -z) * 0.7f, z, 0.95f * clamp((e - 0.5f) / 1.5f), -99, 99, melt); }
+        if (melt < 1) { turn(1.15f + 0.5f * run, 0.35f, 1.35f - 0.25f * still + 0.5f * sin(run * 9) * (1 - still)); put(m, WinterModels.TRUNK, 1.0f - 0.5f * run, 1.1f + 0.4f * still + 1.1f * sin(Math.min(1, run * 1.25f) * PI) - 1.8f * melt + Math.max(0, -z) * 0.7f, z, 0.95f * clamp((e - 0.5f) / 1.5f), -99, 99, melt); }
         burst(m, 5, t, 0, 0.5f, 5.2f, 3.1f, 3.0f, 14, t - 15.4f, 12); fling(m, 27, 0, 1.0f, 5.5f, 1.4f, 3.4f, 1.2f, 0.7f, 12, (t - 15.4f) / 15); burst(m, 15, t, 0, 0.3f, 6.5f, 3.0f, 0.6f, 7, t - 40, 11);
     }
 
@@ -355,8 +355,8 @@ final class WinterMoves {
                 for (int i = 0; i < 4; i++) puff(m, i, t, cx - dx * 5.0f + (i - 1.5f) * 0.5f, 0.5f, cz - dz * 5.0f + 0.3f * i, 0.8f, 1 - smooth(q * 3)); for (int i = 0; i < 5; i++) { float g = clamp((q - 0.80f) / 0.2f); puff(m, i, t, cx + dx * (s - 0.6f + 0.35f * i), h + 0.3f * sin(i * 2f), cz + dz * (s - 0.6f + 0.35f * i), 0.4f + 0.7f * g, g * 1.6f * (1 - g * 0.7f)); }
             }
             if (e > -0.6f) {                                                     // its three cuts
-                float out = smooth((t - 33 - 1.5f * k) / 7), a = yaw + (k == 2 ? -0.9f : 0.12f); if (out < 1) for (int j = 0; j < 3; j++) { float up = jump((e + 0.6f - 0.35f * j) / 2.2f), off = (j - 1) * 0.80f; if (up <= 0) continue; turn(a - PI / 2, 0.06f * (j - 1), 0.05f * sin(t * 5 + j) * span(e, 0, 0.5f, 1, 5)); shine = 0.22f + 0.45f * span(e, 0, 0.6f, 1.5f, 6); put(m, WinterModels.CUT, cx + cos(a) * off, -0.9f * (1 - up) - 1.6f * out, cz - sin(a) * off, (1.0f + 0.12f * (j == 1 ? 1 : 0)) * up, -99, 99, out); shine = 0; }
-                glow(m, cx, 1.7f, cz, 1.9f, span(e, -0.4f, 0.2f, 0.8f, 4)); burst(m, 5 + k, t, cx, 0.7f, cz, k == 2 ? 2.6f : 2.0f, k == 2 ? 1.5f : 1.1f, k == 2 ? 9 : 7, e + 0.8f, 7); fling(m, 100 + k, cx, 1.2f, cz, 0.6f, 2.1f, 1.1f, 0.5f, 7, (e + 0.2f) / 13);
+                float out = smooth((t - 33 - 1.5f * k) / 7), a = yaw + (k == 2 ? -0.9f : 0.12f); if (out < 1) for (int j = 0; j < 3; j++) { float up = jump((e + 0.6f - 0.35f * j) / 2.2f), off = (j - 1) * 0.72f, ahead = (j - 1) * 0.85f + (k < 2 ? 0.35f : -0.4f); if (up <= 0) continue; turn(a - PI / 2, 0, 0.05f * sin(t * 5) * span(e, 0, 0.5f, 1, 5)); shine = 0.22f + 0.45f * span(e, 0, 0.6f, 1.5f, 6); put(m, WinterModels.CUT, cx + cos(a) * off + sin(a) * ahead, -0.9f * (1 - up) - 1.6f * out, cz - sin(a) * off + cos(a) * ahead, 1.04f * up, -99, 99, out); shine = 0; }
+                glow(m, cx, 1.7f, cz, 1.9f, span(e, -0.4f, 0.2f, 0.8f, 4)); burst(m, 5 + k, t, cx, 0.35f, cz, k == 2 ? 1.9f : 1.6f, 0.7f, k == 2 ? 9 : 7, e + 0.8f, 7); fling(m, 100 + k, cx, 1.2f, cz, 0.6f, 2.1f, 1.1f, 0.5f, 7, (e + 0.2f) / 13);
             }
         }
         burst(m, 41, t, 0, 0.3f, 5.5f, 1.9f, 0.7f, 6, t - 34, 9);

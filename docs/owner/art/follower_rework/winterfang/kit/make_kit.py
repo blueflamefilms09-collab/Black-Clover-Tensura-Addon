@@ -60,7 +60,7 @@ for nr, (w, h, d) in enumerate(((1.5, 3.4, .75), (1.2, 4.6, .85), (1.8, 2.6, .9)
     i0 = len(kitlib.Q); hull([*o, *b], "berg", W, METAL, k=13, along=(0, 1, 0), top=("snow", .7), melt=.12)
     for i in range(i0, len(kitlib.Q)):
         p, uv, c, a, k = kitlib.Q[i]; n = np.cross(p[1] - p[0], p[2] - p[0]); n = n if np.linalg.norm(n) > 1e-6 else np.cross(p[2] - p[0], p[3] - p[0])
-        if unit(n)[0] < -.6: kitlib.Q[i] = (p, place("core", [(x[2] * 13, x[1] * 13) for x in p], (.3, .3)), c, a, k)
+        if unit(n)[0] < -.6: kitlib.Q[i] = (p, Fit([(0, 0, -w), (0, h, w)]).uv(p, V(-1, 0, 0), "core", 13), c, a, k)
     done(f"slab{nr}", .6, .7)
 # broken ice, about one block
 hull(rough([(-.5, -.3, -.3), (.45, -.35, -.25), (-.4, -.3, .35), (.5, -.25, .3), (-.35, .3, -.25), (.3, .38, -.2), (-.3, .25, .3), (.42, .2, .3)], .10), "glass", W, METAL); done("lump0", .3, .8)
@@ -90,7 +90,7 @@ def bow(f): a = f * .70; return V(4 * math.cos(a) - 4, 4 * math.sin(a), 0), V(-m
 def across(f, wx, wz, n=8, sharp=0.):
     p, d, o = bow(f); return [p + o * (math.cos(T * (j + .5) / n) * wx - sharp * wx * (math.cos(T * (j + .5) / n) < -.5)) + V(0, 0, 1) * math.sin(T * (j + .5) / n) * wz for j in range(n)]
 fs = [(-.98, .50, .42), (-.72, .56, .46), (-.40, .54, .43), (-.05, .48, .37), (.30, .39, .29), (.62, .27, .19), (.88, .13, .09), (1.02, .02, .02)]
-for (a, b), cell in zip((((0, 3)), ((2, 6)), ((5, 8))), ("glass", "core", "frost")): loft([across(f, x, z, sharp=.25) for f, x, z in fs[a:b]], cell, W * (1.05 if cell == "core" else 1), METAL, caps=(False, a == 5), along=(0, 1, 0), k=13)
+loft([across(f, x, z, sharp=.25) for f, x, z in fs], "glass", W, METAL, caps=(False, True))
 hull([*across(-.98, .50, .42), *rough(across(-1.10, .34, .28), .10), bow(-1.2)[0] + V(.1, 0, .05)], "frost", W, METAL)
 for f0, r in ((-.90, 1.24), (-.70, 1.20)): loft([across(f0 - .035, .55 * r * .92, .46 * r * .92), across(f0 - .03, .55 * r, .46 * r), across(f0 + .03, .55 * r, .46 * r), across(f0 + .035, .55 * r * .92, .46 * r * .92)], "bronze", W * 1.1, METAL)
 for j in range(4): p, d, o = bow(-.80); a = T * j / 4 + .4; c = p + o * math.cos(a) * .66 + V(0, 0, math.sin(a) * .55); lump(c, (.13, .13, .13), "gold", 6, W, METAL)
@@ -102,7 +102,7 @@ R.seed(21)
 hull(rough([(-4.4, -.4, 1.6), (4.4, -.4, 1.6), (-4.0, 1.4, .3), (4.1, 1.2, .4), (-3.0, 3.5, -1.5), (-.6, 4.2, -1.9), (2.4, 3.4, -1.6), (3.4, 2.5, -1.7), (-4.2, 1.2, -2.2), (4.3, 1.0, -2.2), (-3.8, -.4, -3.0), (3.9, -.4, -3.0), (0, 2.2, .3), (0, -.4, 2.3), (1.8, 1.6, .7)], .15), "rock", W * 1.1, k=11, top=("snow", .34))
 for x, y, z, r in ((-3.0, 1.35, .35, 1.25), (-1.1, 1.8, .15, 1.35), (1.2, 1.7, .25, 1.3), (3.1, 1.0, .4, 1.15), (-2.0, 3.0, -1.2, 1.2), (.2, 3.7, -1.5, 1.35), (2.2, 2.8, -1.2, 1.15), (-2.0, .5, 1.6, 1.1), (.5, .6, 1.9, 1.2), (2.6, .3, 1.6, 1.0), (-2.4, 1.6, -2.2, 1.5), (.2, 2.1, -2.4, 1.6), (2.6, 1.1, -2.2, 1.4)): lump((x, y, z), (r, r * .66, r * .85), "snow", 11, W, wild=.07, k=12)
 for x, y, z in ((-3.7, 1.7, -.7), (1.9, 2.2, -.3), (-.4, .9, 1.3)): lump((x, y, z), (.6, .5, .5), "rock", 9, W * 1.1, wild=.25)
-shade(lambda p: .74 + .28 * min(1, max(0, p[1] / 3.5))); done("slope", 1.4, .5)
+shade(lambda p: .82 + .20 * min(1, max(0, p[1] / 3.5))); done("slope", 1.2, .60)
 # a fir under snow: four tiers of hanging boughs, foot at 0, 4.3 high
 tube([((0, -.3, 0), .20), ((0, 1.0, 0), .16), ((0, 3.4, 0), .08)], "bark", W * 1.2, n=6)
 for y, r, h in ((.70, 1.28, 1.25), (1.55, 1.05, 1.15), (2.35, .80, 1.05), (3.05, .55, 1.25)):
@@ -112,7 +112,7 @@ shade(lambda p: .80 + .22 * min(1, math.hypot(p[0], p[2]))); done("fir", .7, .55
 # two heavy rolls of an avalanche: round lumps grown together, about 1 in radius, blue in the hollows
 for nr, L in enumerate((((0, 0, 0, .86), (.55, .30, .28, .58), (-.52, .34, -.18, .60), (.10, .62, -.30, .52), (-.22, -.2, .62, .56)), ((0, 0, 0, .80), (.62, -.05, -.2, .62), (-.60, .10, .25, .64), (.05, .56, .25, .56)))):
     for x, y, z, r in L: lump((x, y, z), (r, r * .9, r), "snow", 10, W, wild=.05, k=13)
-    shade(lambda p: .70 + .34 * min(1, max(0, (p[1] + .7) / 1.5))); done(f"billow{nr}", .9, .42)
+    done(f"billow{nr}", .7, .66)
 # the trunk that comes down with it: broken at both ends, stubs of boughs, a plate of roots; along y, middle at 0
 tube([((0, -1.9, 0), .30), ((.05, -.6, .02), .25), ((-.03, .8, 0), .22), ((0, 1.9, 0), .18)], "bark", W * 1.35, n=7); hull([(.14, 1.85, 0), (-.14, 1.85, .05), (0, 1.85, -.14), (.06, 2.5, .03), (0, 2.1, .12)], "wood", W * 1.9)
 for y, a, l in ((-.9, .5, .7), (-.1, 2.4, .9), (.6, 4.2, .75), (1.2, 1.2, .6)): c, z = math.cos(a), math.sin(a); tube([((c * .18, y, z * .18), .08), ((c * (.2 + l), y + l * .55, z * (.2 + l)), .035)], "bark", W * 1.3, n=4); lump((c * (.1 + l), y + l * .55, z * (.1 + l)), (.34, .16, .34), "fir", 8, wild=.25)
@@ -123,14 +123,16 @@ lump((.05, .3, .24), (.18, .8, .14), "snow", 9); done("trunk", .6, .6)
 n = 9; ang = [math.pi * (1.12 + .76 * i / (n - 1)) for i in range(n)]; inn = lambda a, r: (math.cos(a) * r * 1.15, 1.55 + math.sin(a) * r, 0)
 for a, b in zip(ang, ang[1:]):
     for r, o, cell in ((1.55, -1, "core"), (1.92, 1, "glass")):
-        p = [V(inn(a, r)) + V(0, 0, -1.2), V(inn(b, r)) + V(0, 0, -1.2), V(inn(b, r)) + V(0, 0, 1.2), V(inn(a, r)) + V(0, 0, 1.2)]; m_ = (a + b) / 2; face(p, cell, W, METAL, out=V(math.cos(m_), math.sin(m_), 0) * o)
+        p = [V(inn(a, r)) + V(0, 0, -1.2), V(inn(b, r)) + V(0, 0, -1.2), V(inn(b, r)) + V(0, 0, 1.2), V(inn(a, r)) + V(0, 0, 1.2)]; m_ = (a + b) / 2; x0, y0, w0, h0 = AT[cell]; up = lambda q: abs(q - math.pi * 1.5) / (math.pi * .38); uv = [(x0 + 1 + (w0 - 2) * s, y0 + h0 - 1 - (h0 - 2) * up(q)) for q, s in ((a, 0), (b, 0), (b, 1), (a, 1))]
+        if unit(np.cross(p[1] - p[0], p[2] - p[0])) @ V(math.cos(m_) * o, math.sin(m_) * o, 0) < 0: p, uv = p[::-1], uv[::-1]
+        face(p, cell, W, METAL, uv=uv)
     for z in (-1.2, 1.2): face([V(inn(a, 1.55)) + V(0, 0, z), V(inn(b, 1.55)) + V(0, 0, z), V(inn(b, 1.92)) + V(0, 0, z), V(inn(a, 1.92)) + V(0, 0, z)], "frost", W, METAL, out=(0, 0, z))
 for s in (1, -1): x, y = inn(ang[-1], 1.74)[:2]; [lump((s * x, y + .06, z), (.30, .20, .72), "snow", 10, W, wild=.12) for z in (-.62, .60)]
 shade(lambda p: .74 + .30 * min(1, max(0, p[1] / 1.4))); done("pipe", .6, .62)
 # the glacier knife: a bent fin of ice, its edge ahead (+z) and up, thick at the back and at the foot; foot at 0, 4.4 high
 R.seed(5); fin = [(0, -2.2, 2.3, .62), (.9, -1.95, 1.62, .58), (1.9, -1.45, 1.25, .50), (2.9, -.80, 1.15, .40), (3.8, .05, 1.45, .28), (4.5, 1.05, 2.05, .15), (4.95, 2.35, 2.75, .02)]                      # height, its back, its edge, how thick
 sect = lambda y, a, b, t: [(0, y, b), (t * .55, y, mix(a, b, .72)), (t, y, mix(a, b, .38)), (t * .62, y, a), (-t * .62, y, a), (-t, y, mix(a, b, .38)), (-t * .55, y, mix(a, b, .72))]
-for a, b, cell in ((0, 3, "berg"), (2, 5, "glass"), (4, 7, "core")): loft([sect(*f) for f in fin[a:b]], cell, W * (1.15 if cell == "glass" else 1), METAL, caps=(False, b == 7), along=(0, 1, 0), k=12)
+loft([sect(*f) for f in fin], "glass", W, METAL, caps=(False, True))
 for f, g in zip(fin, fin[1:-1]): beam((0, f[0], f[2] + .04), (0, g[0], g[2] + .04), .07, .07, .11, .10, "frost")                                                                       # the bright cutting edge
 for z, x, r in ((-1.4, .3, .6), (-.4, -.4, .7), (.7, .35, .65), (1.6, -.2, .5)): lump((x, .05, z), (r, r * .55, r), "snow", 11, W, wild=.12)
 shade(lambda p: .78 + .28 * min(1, p[1] / 4)); done("knife", .5, .7)
@@ -148,7 +150,7 @@ for i, (x, r) in enumerate(((-1.9, .62), (-1.0, .75), (-.1, .66), (.8, .78), (1.
     lump((x + .15, .30, .16), (r * .80, .22, .26), "snow", 12, W, wild=.05)
 g = []
 for i in range(9): x = -L + .05 + (2 * L - .1) * i / 8; h = .40 + .14 * math.sin(i * 1.9) + .06 * (i % 2); o = .16 + .16 * math.sin(i * 2.6 + 1); g.append([(x, .16, .06 + o), (x, .16 + h * .7, .16 + o), (x, .36 + h, -.35), (x, 1.10 + h, -1.15), (x, 1.80 + h * .7, -1.95), (x, 1.66, -1.98), (x, .9, -1.0)])
-loft(g, "snow", W, k=12)
+loft(g, "snow", W, lay=lambda i, j: (i / 8, (.08, .42, .66, .80, .95, .1, 0)[j]))
 done("eave", .7, .6)
 def ice_rod(way, cell="core", n=5, twist=0., sq=1., **q):
     """an icicle: rows of (height, half width, x, z)"""
@@ -192,12 +194,12 @@ loft(rings([(0, .30, .30), (.06, .29, .29), (.22, .20, .20), (.42, .17, .17), (.
 R.seed(77); O = lambda z, a, b, y: (z, a, b, 0, y)
 loft(rings([O(-1.35, .20, .22, .02), O(-1.12, .40, .42, .02), O(-.62, .43, .46, .0), O(-.05, .36, .38, -.02), O(.45, .43, .50, .0), O(.88, .40, .46, .08), O(1.18, .30, .34, .20)], 7, axis="z"), "leo", W, k=16, along=(0, 0, 1))
 hull([(x, y, z) for z, a, y0, y1 in ((-.60, .20, -.50, -.36), (.50, .26, -.55, -.38), (.95, .22, -.40, -.2)) for x in (a, -a) for y in (y0, y1)], "belly", W)
-hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((.30, .50, 1.02), (.40, .28, 1.22), (.36, .08, 1.18), (.26, .56, 1.34), (.37, .30, 1.48), (.28, .02, 1.46), (.20, .40, 1.62))], "leo", W * 1.06, k=16)                  # skull
+hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((.30, .50, 1.02), (.40, .28, 1.22), (.36, .08, 1.18), (.26, .56, 1.34), (.37, .30, 1.48), (.28, .02, 1.46), (.20, .40, 1.62))], "coat", V(.74, .90, 1.0), k=16)                  # skull
 hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((.24, .30, 1.50), (.24, .06, 1.48), (.17, .28, 1.78), (.20, .10, 1.80), (.12, .34, 1.60))], "belly", W * 1.2); hull([(.08, .29, 1.77), (-.08, .29, 1.77), (0, .19, 1.84), (.05, .27, 1.70), (-.05, .27, 1.70)], "dark", W)            # muzzle, nose
 hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((.17, -.06, 1.42), (.13, -.12, 1.68), (.13, -.04, 1.72), (.17, .00, 1.44))], "belly", W * .9); hull([(s * .15, y, z) for s in (1, -1) for y, z in ((.10, 1.50), (.08, 1.74), (-.05, 1.70))], "dark", W)                  # the open jaw
 for s in (1, -1):
     [beam((s * .11, y, 1.75), (s * .11, y + d, 1.75), .035, .02, .035, .02, "bone", .06) for y, d in ((.10, -.15), (-.07, .10))]
-    hull([(s * (.28 + a), .52 + b, 1.16 + c) for a, b, c in ((-.13, -.02, .04), (.13, -.12, .04), (.13, .08, 0), (.02, .19, -.01), (-.11, .14, 0), (0, 0, -.12))], "coat", W); hull([(s * (.255 + a), .345 + b, 1.535 + c) for a, b, c in ((-.07, -.02, .05), (.07, .03, -.05), (0, .06, 0), (0, -.05, .02), (0, 0, .06))], "eye", W * 1.4, GEM, k=30)
+    hull([(s * (.28 + a), .52 + b, 1.16 + c) for a, b, c in ((-.13, -.02, .04), (.13, -.12, .04), (.13, .08, 0), (.02, .19, -.01), (-.11, .14, 0), (0, 0, -.12))], "leo", W * .62); hull([(s * (.255 + a), .345 + b, 1.535 + c) for a, b, c in ((-.07, -.02, .05), (.07, .03, -.05), (0, .06, 0), (0, -.05, .02), (0, 0, .06))], "eye", W * 1.4, GEM, k=30)
     lump((s * .40, .12, .62), (.16, .34, .30), "leo", 7, W, wild=.05); lump((s * .40, .06, -.92), (.17, .40, .36), "leo", 7, W, wild=.05)                                                                                               # shoulder, thigh
 shade(lambda p: .72 + .32 * min(1, max(0, (p[1] + .5) / .8))); done("leo", .8, .62)
 def paw(y, z, s=1.): lump((0, y, z), (.18 * s, .12 * s, .22 * s), "coat", 7, W, wild=.03); [hull([(x * s + a, y + b, z + .13 * s) for a, b in ((.05, 0), (-.05, 0), (0, .07))] + [(x * s * 1.3, y - .06, z + .40 * s)], "frost", W, METAL, skip=(0, 0, -1)) for x in (-.09, .09)]
@@ -205,8 +207,8 @@ loft(rings([(.12, .17, .21), (-.35, .14, .16, 0, .04), (-.70, .10, .12, 0, -.02)
 loft([[(math.cos(T * (j + .5) / 6) * a, y + math.sin(T * (j + .5) / 6) * b * .5, z + math.sin(T * (j + .5) / 6) * b) for j in range(5)] for y, z, a, b in ((.15, 0, .18, .30), (-.36, .16, .15, .22), (-.62, -.10, .09, .13), (-1.0, .02, .09, .12))], "leo", W, caps=(False, False), k=16, along=(0, 1, 0)); paw(-1.06, .10, 1.05); done("leo_hind", .5, .6)
 tube([((0, 0, 0), .13), ((0, 0, -.40), .15), ((0, 0, -.82), .15)], "leo", W, n=6, k=16); done("leo_tail", .5, .6); tube([((0, 0, .02), .15), ((0, 0, -.42), .17), ((0, 0, -.80), .15), ((0, 0, -1.0), .05)], "coat", W, n=6, k=16); done("leo_tip", .5, .6)
 # one claw cut that stays standing: a thick sickle of ice in the xy plane, foot at 0, 3 high
-way = [(-.95, -.15, .12, .09), (-.72, .70, .25, .20), (-.36, 1.50, .34, .25), (.10, 2.25, .33, .24), (.62, 2.92, .23, .16), (1.25, 3.55, .02, .02)]
-for a, b, c in ((0, 4, "core"), (3, 6, "glass")): loft([[(x - v * .62, y + v * .78, 0), (x, y, w), (x + v * .62, y - v * .78, 0), (x, y, -w)] for x, y, v, w in way[a:b]], c, W * (.95 if c == "core" else 1), METAL, caps=(False, False), along=(.5, .8, 0), k=15)
+way = [(-.95, -.15, .10, .08), (-.78, .70, .19, .15), (-.46, 1.50, .24, .19), (.02, 2.25, .22, .17), (.60, 2.92, .14, .11), (1.35, 3.55, .02, .02)]
+loft([[(x - v * .62, y + v * .78, 0), (x, y, w), (x + v * .62, y - v * .78, 0), (x, y, -w)] for x, y, v, w in way], "glass", W, METAL, caps=(False, False))
 hull(rough([(-1.45, -.1, .3), (-.6, -.1, .34), (-1.4, -.1, -.3), (-.55, -.1, -.34), (-1.1, .34, .12), (-.85, .30, -.14)], .05), "snow", W, skip=(0, -1, 0)); done("cut", .5, .75)
 # ================================================================== Ice Prison
 # a third of the frozen waterfall (its middle towards +z): pipes of ice that flow upward, between them a clear pane with the shape of the caught foe in it, frozen waves curling out at the top; the axis of the whole at 0
@@ -216,9 +218,9 @@ def pipe(deg, r, w, h, cell, lean=.0, curl=0):
     for y, q in rows: c = at(deg, r - lean * y / h, y); g.append([c + V(math.cos(T * (j + .5) / 5 + math.radians(-deg)) * q, 0, math.sin(T * (j + .5) / 5 + math.radians(-deg)) * q) for j in range(5)])
     loft(g, cell, W * 1.04, METAL, caps=(False, not curl), along=(0, 1, 0), k=13)
     if curl:
-        o = at(deg, 1, 0); c = at(deg, r - lean, h); tube([(c + V(0, -.1, 0), w * .90), (c - o * .16 + V(0, .50, 0), w * .98), (c + o * .02 + V(0, .98, 0), w * .84), (c + o * .42 + V(0, 1.10, 0), w * .58), (c + o * .60 + V(0, .84, 0), w * .30), (c + o * .46 + V(0, .66, 0), w * .06)], "frost", W * 1.05, METAL, caps=(False, False), n=5, k=14)
+        o = at(deg, 1, 0); c = at(deg, r - lean, h); tube([(c + V(0, -.1, 0), w * .90), (c - o * .16 + V(0, .50, 0), w * .98), (c + o * .02 + V(0, .98, 0), w * .84), (c + o * .42 + V(0, 1.10, 0), w * .58), (c + o * .60 + V(0, .84, 0), w * .30), (c + o * .46 + V(0, .66, 0), w * .06)], "frost", W * 1.05, METAL, caps=(False, False), n=5, lay=lambda i, j: (1 - abs(2 * j / 5 - 1), .55 + .09 * i))
 G = carve(lambda u, v: at(u * 33, 1.42 - .05 * math.cos(u * 6) - .10 * v, .05 + v * 3.35), 4, 3, "shade", W * 1.5, METAL, deep=.3)
-for a, r, w, h, cell, l, c in ((-54, 1.36, .40, 4.25, "beard", .18, 1), (-31, 1.52, .25, 3.55, "core", .10, 0), (31, 1.52, .27, 3.85, "beard", .12, 0), (53, 1.38, .37, 4.75, "core", .20, 1), (2, 1.05, .42, 4.30, "beard", .34, 1)):
+for a, r, w, h, cell, l, c in ((-54, 1.36, .40, 4.25, "glass", .18, 1), (-31, 1.52, .25, 3.55, "core", .10, 0), (31, 1.52, .27, 3.85, "glass", .12, 0), (53, 1.38, .37, 4.75, "core", .20, 1), (2, 1.05, .42, 4.30, "glass", .34, 1)):
     i0 = len(Q); pipe(a, r, w, h, cell, l, c)
     if abs(a) < 20: Q[i0:] = [f for f in Q[i0:] if min(p[1] for p in f[0]) > 2.2]                                                    # over the pane hang only their upper halves
 hull([at(d, r, y) for d, r, y in ((-32, 1.55, 3.25), (32, 1.55, 3.25), (-32, 1.2, 3.25), (32, 1.2, 3.25), (0, 1.74, 3.45), (-28, 1.62, 3.55), (28, 1.62, 3.55), (0, 1.3, 3.7))], "frost", W, METAL)      # what flows over it, frozen
