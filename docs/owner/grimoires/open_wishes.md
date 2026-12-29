@@ -149,3 +149,8 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 - "Air Cushion Armour" is drawn as rings of air now: new name?
 - Hardened Frame and Titan Form send their effect only once although they last 20 seconds (reported by a drawing chat, not checked).
 - Four times the same purple rings in pictures: Weighted Blows' buff of the page before; no fault.
+
+### Added 29 December, evening
+- Creation Magic, Created Wall: the real wall is 4 wide and 3 high, 2.5 blocks ahead, for 8 seconds, so the caster cannot see over it. Make it 2 high? (gameplay, unchanged until the owner says yes)
+- Kotodama Magic: the spoken words are drawn in English block letters (HALT, SHATTER, SEAL ...). Keep English, or Japanese signs?
+- Extra chats A, B and C paused by the owner (18:26 UTC). Not redrawn: Mucus, Black Oil, Demon Light, Nail. First drafts only: Ice Wedge, Spike.
