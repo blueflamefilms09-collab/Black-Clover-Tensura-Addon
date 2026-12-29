@@ -766,3 +766,22 @@ unopening_red_room SPACE_CUBE=zone SPATIAL_FX2=hide !prop
 crevice_men SPATIAL_FX1=cast
 different_dimension_sphere SPATIAL_FX2=zone
 ultimate_spatial SPACE_CRACK=hide SPACE_SHATTER=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide +zone~s*0.6667 +zone~0:60
+@ mercury book_mercury
+silver_blade MERCURY_FX1=cast:24 MERCURY_FX3=burst:14 +cast@14*2:8 !prop
+mercury_rain MERCURY_FX2=zone*1.5:70 MERCURY_DOME=hide MERCURY_FX1=cast MERCURY_FX3=burst*3
+silver_eagle MERCURY_FX3=burst +run@28:34 !prop
+silver_bullet MERCURY_FX1=cast:14 MERCURY_FX3=burst:12 +cast@22*2:7
+silver_spear MERCURY_FX1=cast:24 MERCURY_FX3=burst:14 +cast@14*2:8 !prop
+silver_star_of_execution MERCURY_FX2=zone*1.5 MERCURY_FX1=cast MERCURY_FX3=burst !prop
+quicksilver_pool MAGIC_CIRCLE=hide MERCURY_FX2=zone*1.5
+silver_needles MERCURY_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst +cast@20*2:3
+mercury_whip MERCURY_FX1=cast:20
+silver_skate MERCURY_FX1=cast:24
+silver_dome MERCURY_DOME=zone:120
+silver_shackles MERCURY_FX1=cast:+11
+silver_wave MERCURY_FX3=hide +cast@8:22
+toxic_quicksilver MERCURY_FX1=hide +cast@38>:20 MERCURY_FX3=burst:40
+liquid_metal_tide MERCURY_FX1=cast:28
+mercury_vortex MAGIC_CIRCLE=hide MERCURY_FX2=zone*2.5:36
+silver_wing_barrage MERCURY_SPEAR=cast:22 MAGIC_CIRCLE_EXPLOSION=burst +cast@20*2:12
+ultimate_mercury MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide MERCURY_FX2=hide MERCURY_FX3=hide MERCURY_DOME=hide +zone~s +zone~0:78
