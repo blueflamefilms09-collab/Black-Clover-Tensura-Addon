@@ -15,6 +15,11 @@
 - **NEW:** six monsters with their own bodies and moves on floors 21 to 50: Warcamp Orc, Marsh Lizardman, Oathless Knight, Censer Cultist, Runestone Golem, Lantern Bat. Two advancements. They take the place of six look-alikes; `foundry.newMonsters = false` (server) brings the older ones back.
 - Made by script (models and contract window art), not in Blockbench or Blender.
 
+### Djinn
+- **NEW:** every Dark Djinn has its own entrance for the Half and Full Equip (23 use their light Djinn's moves, 13 are new moves).
+- **REPLACED:** the one shared dark entrance, and the white stars and bubbles of the dark weapons: small motes in the Djinn's colour (Zagan, Barbatos and Buer keep their leaves).
+- **CHANGED:** rukh birds fade out right before the camera.
+
 ## 7.90.0: no more point system, one question per boss, wings that fly
 
 ### Dungeon
