@@ -85,3 +85,28 @@ The left arm hangs still in all of Langris' spells.
 | 3-5 | thrown down and forward | drops in 7 degrees | deep step |
 | 5-14 | stays pointed at them | still | deep |
 | 14-28 | sinks | straight | together |
+
+## Blackout (Valtos) - 24 ticks
+| tick | arms | body and head | legs |
+|---|---|---|---|
+| 0-2 | both hands drawn in before the chest | stoops 6 degrees, head down | knees bend |
+| 2-5 | stay folded, the black shuts over all | stoops further | bent |
+| 5-10 | both opened outward, palms down, the black falls off | straightens, chin up | apart |
+| 10-28 | sink | straight | together |
+
+## Myriad Black (probably Valtos) - five casts, one every 3 ticks
+| tick | right arm | left arm | body and head | legs |
+|---|---|---|---|---|
+| 0 | bent across the chest | behind the back | turned right, stoops | apart |
+| 0-2 | pushed straight out, fingers spread | behind the back | turns in, leans forward | step |
+| 2-16 | stays out, sweeps slowly from one side to the other | still | turns with it | deep |
+| 16-28 | sinks | drops | straight | together |
+
+## Sacred Mana Domination - 14 ticks
+| tick | arms | body and head | legs |
+|---|---|---|---|
+| 0 | right hand half raised, open | turned right | apart |
+| 0-1.5 | right hand thrust out and closed to a fist | leans forward | step |
+| 1.5-5 | fist torn back to the chest | leans back 4 degrees | weight on the rear foot |
+| 5-14 | sinks | straight | together |
+A shot is caught with the left hand: up in 1.5 ticks, closed, down by tick 18.
