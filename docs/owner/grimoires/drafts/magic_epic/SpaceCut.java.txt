@@ -1,0 +1,36 @@
+/** The one space cut every magic uses: the world blinks to two colours, splits along the stroke, the pieces slide apart, bend and heal. Film side of the later screen shader; c = ticks since the cut. */
+public final class SpaceCut {
+    /** two blinks (light, dark each), the colour the far piece takes, the edge of the gap */
+    public static final int[] DARK = {0xF0E4FF, 0x06040A, 0x7022DE, 0x050209, 0x9A5CFF, 0xE9DCFF}, SPACE = {0xE6FBFF, 0x03060C, 0x1E7FE0, 0x02040C, 0x59B8FF, 0xDFF6FF},
+        STEEL = {0xFFFFFF, 0x050505, 0xE8B64A, 0x0A0602, 0xFFE9B0, 0xFFFFFF}, ANTI = {0xF4F0F0, 0x040303, 0xD01018, 0x080203, 0xB02028, 0xFFFFFF};
+    private static float[] copy;
+    private static float sm(float x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
+    private static int fold(int v, int n) { v = v < 0 ? -v : v >= n ? 2 * n - 2 - v : v; return Math.max(0, Math.min(n - 1, v)); }
+    private static float noise(int i) { int h = i * 374761393 + 668265263; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) & 1023) / 1023f; }
+    /** torn like glass, in long pieces, not in hairs */
+    private static float torn(float v) { int i = (int) Math.floor(v); float f = v - i; return noise(i) + (noise(i + 1) - noise(i)) * f; }
+    private static void grab(float[] rgb) { if (copy == null || copy.length != rgb.length) copy = new float[rgb.length]; System.arraycopy(rgb, 0, copy, 0, rgb.length); }
+
+    /** (ax, ay) a point of the stroke on the screen, (dx, dy) its direction, power 0..1 (1 = ultimate). */
+    public static void cut(float[] rgb, int W, int H, float ax, float ay, float dx, float dy, float c, float power, int[] ink) {
+        float last = 9 + 7 * power; if (c < 0 || c > last) return; float l = (float) Math.sqrt(dx * dx + dy * dy); dx /= l; dy /= l; float nx = -dy, ny = dx; grab(rgb);
+        int two = c < .55f ? 0 : c < 1.15f ? 1 : -1; float k = 1 - Math.min(1, Math.max(0, c - 1.1f) / (last - 1.1f)), apart = k * k, slip = (two >= 0 ? .012f : (.030f + .045f * power) * apart) * W, gap = (two >= 0 ? .010f : (.010f + .012f * power) * sm(k * 1.4f)) * W, bend = (two >= 0 ? .02f : (.030f + .030f * power) * k) * W, wide = H * (.10f + .10f * power), run = 1 - (float) Math.pow(1 - Math.min(1, c / .8f), 3), split = (float) Math.max(2, .004f * W * apart);
+        for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) {
+            float A = (x - ax) * dx + (y - ay) * dy, B = (x - ax) * nx + (y - ay) * ny, side = B < 0 ? -1 : 1, near = (float) Math.exp(-B * B / (wide * wide)); int o = (y * W + x) * 3;
+            float along = slip * side + bend * near * (float) Math.sin(A / (H * .16f) + c * .9f) * .8f, off = gap * side + bend * near * side * (1 + .5f * (float) Math.sin(A / (H * .09f) - c * 1.3f));
+            int X = Math.round(x - dx * along - nx * off), Y = Math.round(y - dy * along - ny * off);
+            float edge = gap * (.35f + 1.1f * torn(A / (W * .045f)) + .35f * torn(A / (W * .013f) + 77)) * Math.max(0, Math.min(1, (run * W * .85f - Math.abs(A)) / (W * .14f)));
+            if (two >= 0) { int s = (fold(Y, H) * W + fold(X, W)) * 3; float lum = copy[s] * .3f + copy[s + 1] * .55f + copy[s + 2] * .15f; boolean lit = lum > 95; if (side > 0) lit = !lit; if (Math.abs(B) > gap && Math.abs(B) < H * .45f && noise(Math.round(B / (H * .006f))) > .84f) lit = !lit; int q = ink[two * 2 + (lit ? 0 : 1)]; rgb[o] = q >> 16 & 255; rgb[o + 1] = q >> 8 & 255; rgb[o + 2] = q & 255; }
+            else for (int j = 0; j < 3; j++) { int s = (fold(Math.round(Y + ny * split * (j - 1)), H) * W + fold(Math.round(X + nx * split * (j - 1)), W)) * 3 + j; float v = copy[s]; if (side > 0) { float lum = copy[s - j] * .3f + copy[s - j + 1] * .55f + copy[s - j + 2] * .15f, w = (225 - lum) / 225f * (ink[4] >> (16 - 8 * j) & 255); v += (w - v) * apart * (.55f + .45f * power); } rgb[o + j] = v; }
+            float d = Math.abs(B); if (d < edge) rgb[o] = rgb[o + 1] = rgb[o + 2] = 2; else if (edge > 0) { float g = (float) Math.exp(-(d - edge) / (W * .0022f)) + .35f * (float) Math.exp(-(d - edge) / (W * .012f)); g *= Math.min(1, k * 1.5f); for (int j = 0; j < 3; j++) rgb[o + j] = Math.min(255, rgb[o + j] + (ink[5] >> (16 - 8 * j) & 255) * g); }
+        }
+    }
+
+    /** Space bent round a point (gates, spheres, a crushed place): in 1 = pulled in and turned, -1 = pushed out. R in picture points. */
+    public static void lens(float[] rgb, int W, int H, float cx, float cy, float R, float in, float turn, int rim) {
+        if (R < 2 || in == 0 && turn == 0) return; grab(rgb); float R2 = R * 2.2f;
+        for (int y = Math.max(0, (int) (cy - R2)); y < Math.min(H, cy + R2); y++) for (int x = Math.max(0, (int) (cx - R2)); x < Math.min(W, cx + R2); x++) { float X = x - cx, Y = y - cy, d = (float) Math.sqrt(X * X + Y * Y); if (d >= R2) continue; float f = 1 - d / R2, w = f * f, a = turn * w, z = 1 + in * w * 1.4f, ca = (float) Math.cos(a) * z, sa = (float) Math.sin(a) * z; int o = (y * W + x) * 3;
+            for (int j = 0; j < 3; j++) { float e = 1 + .02f * w * (j - 1); int s = (fold(Math.round(cy + (X * sa + Y * ca) * e), H) * W + fold(Math.round(cx + (X * ca - Y * sa) * e), W)) * 3 + j; float g = (float) Math.exp(-Math.pow((d - R) / (R * .035f), 2)); rgb[o + j] = Math.min(255, copy[s] + (rim >> (16 - 8 * j) & 255) * g * .7f); } }
+    }
+    private SpaceCut() {}
+}
