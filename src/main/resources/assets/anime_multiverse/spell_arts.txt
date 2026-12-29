@@ -1118,7 +1118,7 @@ whirling_leaf_storm TREE_FX2=hide MAGIC_CIRCLE=hide +zone*6:100
 ultimate_tree TREE_FX2=hide TREE_FX3=hide +front~s:292
 @ creation book_creation
 created_blade +cast@24:22
-created_wall EARTH_SPIKES=cast:44
+created_wall EARTH_SPIKES=cast:160
 arsenal WEAPON_CONSTRUCTS=zone*3:160
 created_crystal_armor WIKI_MAGIC_FIELD=front:50
 wind_hawk WIKI_MAGIC_CAST=cast:20! MAGIC_CIRCLE_EXPLOSION=burst*3
