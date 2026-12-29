@@ -33,7 +33,8 @@ final class MagicArts {
         Map.entry("cotton", CottonSpells::new),
         Map.entry("food", FoodSpells::new),
         Map.entry("storm", StormSpells::new),
-        Map.entry("explosion", ExplosionSpells::new));
+        Map.entry("explosion", ExplosionSpells::new),
+        Map.entry("dark", DarkSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];

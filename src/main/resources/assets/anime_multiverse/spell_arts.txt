@@ -336,3 +336,14 @@ blast_ward SPIRIT_AURA=zone
 carpet_blast EXPLOSION_FX3=frontburst*3:28 +front@0:40
 volatile_ground EXPLOSION_FX2=zone:112 MAGIC_CIRCLE=hide
 ultimate_explosion FIRE_WILD=hide FLAME_EXPLOSION=hide FIRE_BURST=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide +front~s +frontburst~0:108
+@ dark book_dark
+abyssal_pit DARKFX_ZONE=zone:88 MAGIC_CIRCLE=hide
+black_star DARK_BLACK_HOLE=hide DARKFX_BURST=hide +cast@18:64
+eclipse_fall DARK_BLACK_MOON=zone*3:62
+shadow_embrace DARKFX_ZONE=zone
+umbral_lance DARK_THRUST=hide DARKFX_BURST=hide +cast@24>:34
+midnight_wave DARK_SLASH_AVIDYA=hide +run@14:34
+devouring_shade DARK_BLACK_HOLE=hide +run@6:38
+black_crescent_moon DARK_SLASH_AVIDYA=hide DARK_SLASH_DIMENSION=hide DARK_BLACK_MOON=hide +run@22*3:46
+ultimate_dark DARKFX_ZONE=hide DARK_BLACK_MOON=hide DARKFX_BURST=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~-40:110
+black_hole_collapse DARKFX_ZONE=zone:104 DARKFX_BURST=hide !prop
