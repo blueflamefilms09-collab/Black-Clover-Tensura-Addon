@@ -194,3 +194,22 @@
 | 0-4 | trails behind | trails behind | flat forward, 40 degrees | front knee bent, rear leg long, feet do not run |
 | 5-7 | swings forward for balance | out to the side | comes up | slides on the front foot |
 | 8-12 | sinks | sinks | upright | standing |
+
+## tidal_geyser: pulled out of the ground
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-1 | low, palm up, fingers bent | the same | bends 20 degrees | knees deep |
+| 2-5 (the column shoots up) | jerks up over the head | the same | straightens, leans back 5 degrees | up on the toes |
+| 6-12 | held up | held up | upright | standing |
+| 13-24 (it drops) | sinks | sinks | upright | standing |
+
+## ultimate_water: calls the sea up, holds it, lets it go
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-14 (the ground floods) | sinks, palm down, spread wide | the same | head bowed | closes the feet |
+| 14-80 (three spouts climb, one after another) | rises slowly, palm up; short pull at 14, 38 and 62 | the same | straightens with it, head goes back | standing |
+| 80-150 | held up, arms shaking as under a weight | the same | leans back a little | knees soft |
+| 150-170 (the spouts are drawn up) | hands close to fists over the head | the same | stretched | on the toes |
+| 171-180 (the sky sea falls) | both arms torn down | the same | drops to a crouch | one knee to the ground at 180 |
+| release 0-10-20 | palms on the ground, a push at each wave | the same | crouched | kneeling |
+| after 25 | hangs | hangs | stands up slowly, tired | standing |

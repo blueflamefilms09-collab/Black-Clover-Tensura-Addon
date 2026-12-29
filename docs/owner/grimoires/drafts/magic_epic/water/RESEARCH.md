@@ -47,3 +47,5 @@ From the story: Point-Blank Roar, Mermaid Form (weapon and tail), Spirit Dive (h
 Fifth round: no new pictures were looked for. Solid's bullet follows the copied text (one big bullet of holy water, no creature); Selena's and Rhya's page follow the mod's own text only. `idea_serpent_bind` is a draft for Solid's 海蛇の巻縛, an idea and no page.
 
 Sixth round: no new pictures were looked for. aqua_javelin, riptide_undertow and riptide_dash are pages of the mod itself, plain water, own invention.
+
+Seventh round: no new pictures were looked for. tidal_geyser and ultimate_water are pages of the mod itself, own invention; sizes and times of the ultimate come from the mod's UltimateRegistry, UltimateManager and UltimateRules.
