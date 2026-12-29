@@ -1,6 +1,6 @@
 """The table of Food Magic: dishes, covers and cutlery, blocky pixel models built, lit and baked in Blender through spell_lib; colours and brush are those of models.py (dishbase.py). python dishes.py A|B out : a small sheet of 256 x 256, moved into the big one by lay.py"""
 import sys; from dishbase import *; import spell_lib
-R.update({'china': ramp('8F96B0 BBC2D4 DDE2EC F2F4F8 FFFFFF FFFFFF'), 'glaze': ramp('5A220C 8E3C10 BE601A E08A2C F8B850 FFE096'), 'steak': ramp('3A140E 64261A 8E3C22 B65A30 DE8A4C FFC68A'), 'yolk': ramp('C46A0C EE981C FFBE34 FFD862 FFF0A8'), 'cream': ramp('C8A890 E6D0B8 F8EAD6 FFF8EC FFFFFF'), 'berry': ramp('6A0E22 A01A30 D43444 F4685E FFB49A'), 'pea': ramp('2C5A1C 46862A 6CB43C 9CD85C D4F49C'), 'moon': ramp('A8741C DCA83A FCD868 FFEE9E FFFBD8'), 'gold': ramp('6A4210 A87420 DCA83A F8D468 FFF2B0'), 'wax': ramp('B8A890 DCD0B8 F4ECD8 FFFAEE'), 'flame': ramp('F06A14 FF9A24 FFC848 FFEE96 FFFFE4'), 'cocoa': ramp('2A120C 4A2014 703420 9A5030 C87C50')})
+R.update({'china': ramp('8F96B0 BBC2D4 DDE2EC F2F4F8 FFFFFF FFFFFF'), 'glaze': ramp('5A220C 8E3C10 BE601A E08A2C F8B850 FFE096'), 'steak': ramp('3A140E 64261A 8E3C22 B65A30 DE8A4C FFC68A'), 'yolk': ramp('C46A0C EE981C FFBE34 FFD862 FFF0A8'), 'cream': ramp('C8A890 E6D0B8 F8EAD6 FFF8EC FFFFFF'), 'berry': ramp('6A0E22 A01A30 D43444 F4685E FFB49A'), 'pea': ramp('2C5A1C 46862A 6CB43C 9CD85C D4F49C'), 'moon': ramp('A8741C DCA83A FCD868 FFEE9E FFFBD8'), 'gold': ramp('6A4210 A87420 DCA83A F8D468 FFF2B0'), 'wax': ramp('B8A890 DCD0B8 F4ECD8 FFFAEE'), 'flame': ramp('F06A14 FF9A24 FFC848 FFEE96 FFFFE4'), 'cocoa': ramp('2A120C 4A2014 703420 9A5030 C87C50'), 'ham': ramp('8E3440 B8505A DA7C80 F0A4A0 FFCCC0'), 'rot': ramp('5C5A26 86843A AEAA54 CEC878 E6E0A2'), 'tarn': ramp('2E3230 4A524A 6C7666 929C84 B8C0A4'), 'cheese': ramp('C07818 E4A028 FFC648 FFDC78 FFF0B0'), 'cake': ramp('9A5A22 C4803A E2A85C F4CC88 FFE6B8'), 'syrup': ramp('4A1A06 7E3408 B4580E E08A1E FFC04C FFEBA0'), 'chili': ramp('5A0810 960E14 CE2418 F0482A FF8A54 FFD0A0'), 'plank': ramp('4A2C16 70461F 966430 B88448 D6A86C')})
 _q = spell_lib.paint; GLOSS = ('glaze', 'steak', 'yolk', 'berry', 'pea', 'soup', 'red', 'cocoa', 'gold', 'moon', 'chili', 'syrup')
 def paint3(f, light):
     out = _q(f, light); h, w = light.shape; m = f['mat']; y, x = np.mgrid[0:h, 0:w]; g = seed(f['id'], 5)
@@ -12,6 +12,17 @@ def paint3(f, light):
         out = put(v)
     elif m == 'china': edge = np.minimum(np.minimum(x, w-1-x), np.minimum(y, h-1-y)); out = put(.74+.05*(noise(g,h,w,6)-.5))
     elif m == 'cream': out = put(.72+.16*np.sin(x*.9))
+    elif m == 'rot':      # an old cheese: holes, and soft blue-green spots of mould with pale rims
+        v = .62+.16*(noise(g,h,w,5)-.5)
+        for q in range(max(1, h*w//90)):
+            cx, cy, r = g.random()*w, g.random()*h, 1.2+2*g.random(); v = np.where(np.hypot(x-cx, y-cy) < r, .16, v)
+        out = put(v)
+        for q in range(max(1, h*w//150)):
+            cx, cy, r = g.random()*w, g.random()*h, 2+2.6*g.random(); d = np.hypot(x-cx, y-cy)+.9*g.random((h, w)); out[d < r] = (150, 178, 160); out[d < r*.62] = (88, 128, 122)
+    elif m == 'ham':      # a slice: marbled, a pale rim of fat, brown rind
+        e = np.minimum(np.minimum(x, w-1-x), np.minimum(y, h-1-y)); v = .52+.30*(noise(g,h,w,4)-.5)+.34*(np.abs(np.sin(x*.5+3*noise(g,h,w,7))) < .12); out = put(v)
+        if min(h, w) > 8: out[e < 3] = (252, 226, 206); out[e < 1.5] = (168, 84, 44)
+    elif m == 'plank': out = put(.56+.18*(noise(g,1,w,2)-.5)+.14*(noise(g,h,w,7)-.5)-.30*(y % 10 == 0)+.10*(y % 10 == 1))
     elif m == 'silver' and f['side'] in ('front', 'left', 'right', 'back') and h > 8: out = put(.52+.42*np.exp(-((x/w-.24)/.09)**2)+.16*np.exp(-((x/w-.70)/.05)**2)-.20*(y > h-3))      # polished: two upright gleams
     return out
 spell_lib.paint = paint3
@@ -45,4 +56,34 @@ if sys.argv[1] == 'A':
     bx(p, -3, 6, 0, 5, 1.2, 3.4, 'white'); bx(p, -3.5, 7, 0, 3.8, 2, 2.6, 'cap', rot=(0, 0, 12)); bx(p, -5.5, 7.7, 0, 2.6, 1.8, 2, 'cap', rot=(0, 0, 40)); bx(p, -7, 6, 0, 1.8, 1.8, 1.8, 'white')
     # a table knife: middle at 0, point to +z, 64 long, blade upright
     p = one('food_knife'); bx(p, 0, -3, -23, 3.4, 6, 17, 'wood'); bx(p, 0, -3.4, -31.4, 4, 6.8, 2.4, 'gold'); bx(p, 0, -3.6, -13.8, 4.4, 7.2, 2.4, 'gold'); bx(p, 0, -4.4, 5, 1.8, 9.4, 35, 'silver'); bx(p, 0, -2.6, 25, 1.7, 7.6, 7, 'silver'); bx(p, 0, .4, 29.6, 1.6, 4.4, 4, 'silver')
+if sys.argv[1] == 'B':
+    # a drumstick as big as a club, meat to +z, middle at 0
+    p = one('food_drum'); bx(p, 0, -5, 5, 10, 10, 10, 'glaze'); bx(p, 0, -3.8, 11, 7.4, 7.4, 3, 'glaze'); bx(p, 0, -3.7, -1.5, 7, 7.4, 5, 'glaze'); bx(p, 0, -2.4, -5, 4.6, 4.6, 3, 'glaze'); bx(p, 0, -1.3, -10, 2.6, 2.6, 8, 'china'); bx(p, 1.4, -1.6, -14.4, 2.8, 3, 2.6, 'china'); bx(p, -1.4, -1.2, -14.4, 2.6, 2.8, 2.6, 'china')
+    # a slice of ham standing upright, broad side to z
+    p = one('food_slice'); bx(p, 0, -6, 0, 14, 12, 2, 'ham'); bx(p, 0, -7.6, 0, 9, 15.2, 1.8, 'ham'); bx(p, 1, -1.6, 0, 3.2, 3.2, 2.6, 'china')
+    # a cream pie in its tin, cream to +y
+    p = one('food_pie'); bx(p, 0, 0, 0, 11, 2.4, 11, 'silver'); round_(p, 2.2, 7, 1.8, 'cake', n=1); bx(p, 0, 3.6, 0, 10, 2.4, 10, 'cream'); bx(p, 0, 6, 0, 6, 1.8, 6, 'cream', rot=(0, 20, 0)); bx(p, 0, 7.6, 0, 2.6, 2.6, 2.6, 'berry')
+    for x, z in ((-3.6, -3.6), (3.6, -3.6), (-3.6, 3.6), (3.6, 3.6)): bx(p, x, 5.8, z, 2, 1.4, 2, 'berry')
+    # yesterday's dinner: a tarnished dish, an old cheese, a fish that is only bones
+    p = one('food_rot'); round_(p, 0, 9, 1.2, 'tarn', n=1); bx(p, -2.6, 1.2, -1.4, 9, 6.4, 8, 'rot', rot=(0, 12, 0)); bx(p, -2.4, 7.4, -2, 6, 1.6, 5, 'rot', rot=(0, 20, 0)); bx(p, 1.6, 1.2, 5.2, 11, 1, 1, 'white', rot=(0, -8, 0)); bx(p, 7.4, 1, 4.6, 3.4, 2.4, 3, 'white', rot=(0, -8, 0)); bx(p, 8, 3, 4.4, 1, 1, 1.2, 'ink'); bx(p, -4.6, 1.2, 6, 1, 1, 4.6, 'white')
+    for q in (-2, 0, 2, 4): bx(p, q+.6, 1.3, 5.6+.1*q, .8, .8, 4.6-.4*abs(q-2), 'white')
+    # a length of long sandwich, runs along z (12), 11 high; and the same, bitten off in front
+    for name, bite in (('food_sub', 0), ('food_subend', 1)):
+        p = one(name); L = lambda a: 12-a*bite; Z = lambda a: -a*bite/2
+        bx(p, 0, 0, Z(5), 11, 3, L(5), 'cake'); bx(p, 0, 3, Z(2), 13, 1.2, L(2), 'leaf'); bx(p, 0, 4, Z(4), 11.6, 1.6, L(4), 'ham'); bx(p, 0, 5.4, Z(1), 12.4, .9, L(1), 'cheese'); bx(p, 0, 6.2, Z(6), 11, 1.6, L(6), 'berry'); bx(p, 0, 7.6, Z(7), 11.4, 2.6, L(7), 'glaze'); bx(p, 0, 10, Z(8), 8, 1.4, L(8), 'cake')
+    # the floors of a burger, 13 wide
+    p = one('food_bunb'); round_(p, 0, 6.5, 2.4, 'cake', n=1); bx(p, 0, 2.3, 0, 12, .7, 12, 'leaf', rot=(0, 30, 0))
+    p = one('food_patty'); round_(p, 0, 6.5, 2.2, 'steak', n=1); bx(p, 0, 2.2, 0, 10.6, .6, 10.6, 'cheese', rot=(0, 45, 0)); bx(p, 2.4, 2.7, 2.4, 5, .8, 5, 'berry'); bx(p, -2.8, 2.7, -1.6, 5, .8, 5, 'berry')
+    p = one('food_bunt'); round_(p, 0, 6.5, 2.8, 'glaze', n=1); bx(p, 0, 2.8, 0, 9.4, 1.6, 9.4, 'glaze'); bx(p, 0, 4.4, 0, 5.4, .8, 5.4, 'glaze')
+    for x, z in ((-3.4, 1), (2.6, -3), (1.6, 3.4), (-1.6, -3.6), (3.8, 1)): bx(p, x, 4.3, z, 1.4, .5, .8, 'cream', rot=(0, x*30, 0))
+    # a third of a long table, 16 along x; a trestle under it
+    p = one('food_table'); bx(p, 0, 9, 0, 16, 1.4, 11, 'plank'); bx(p, 0, 10.3, 0, 16.02, .5, 5, 'cap'); bx(p, 0, 0, 3.4, 1.8, 9, 1.8, 'wood'); bx(p, 0, 0, -3.4, 1.8, 9, 1.8, 'wood'); bx(p, 0, 3, 0, 1.2, 1.2, 6, 'wood')
+    # a spoon, bowl to +z, middle at 0
+    p = one('food_spoon'); bx(p, 0, -.6, -6, 1.6, 1.2, 18, 'silver'); bx(p, 0, -.8, -15.6, 2.6, 1.6, 3, 'silver'); bx(p, 0, -1.6, 7, 7, 1.4, 9, 'silver'); bx(p, 0, -.6, 7, 5, 1, 7, 'soup')
+    # a chili, tip to +y, foot at 0
+    p = one('food_chili'); bx(p, 0, 0, 0, 1.2, 3, 1.2, 'leaf', rot=(0, 0, 14)); bx(p, 0, 2.6, 0, 5, 1.2, 5, 'leaf'); bx(p, 0, 3.6, 0, 4.6, 6, 4.6, 'chili'); bx(p, .5, 9, 0, 3.6, 4, 3.6, 'chili', rot=(0, 0, -10)); bx(p, 1.7, 12.6, 0, 2.2, 3.4, 2.2, 'chili', rot=(0, 0, -22))
+    # a jug of syrup, lip to +z, foot at 0
+    p = one('food_jug'); bx(p, 0, 0, 0, 9, 1.2, 9, 'china'); bx(p, 0, 1, 0, 11, 8, 11, 'china'); bx(p, 0, 9, 0, 8, 3, 8, 'china'); bx(p, 0, 12, .4, 9.4, 1.4, 9.6, 'china'); bx(p, 0, 12.2, 5.8, 4, 1.4, 2.6, 'china'); bx(p, 0, 13, .4, 7, .6, 7, 'syrup'); bx(p, 0, 3.4, 0, 11.3, 3, 11.3, 'syrup'); bx(p, 0, 9.4, -6.8, 2, 1.8, 4, 'china'); bx(p, 0, 3.4, -6.8, 2, 1.8, 4, 'china'); bx(p, 0, 3.6, -8.6, 2, 7.4, 1.8, 'china')
+    # a pancake with butter and a run of syrup
+    p = one('food_pancake'); round_(p, 0, 8, 2, 'cake', n=1); bx(p, 0, 2, 0, 9.4, .6, 8, 'syrup', rot=(0, 24, 0)); bx(p, 0, 2.5, 0, 4, 1.8, 4, 'cheese', rot=(0, 10, 0))
 finish(sys.argv[2], 'dishes', 256)

@@ -61,8 +61,37 @@ def shred(w, h, s=4):
         v = (g.random()-.5)*2; u = g.random()**1.7; x = w*(.10+.80*u); l = w*(.10+.16*g.random()); amp = h*.38*(1-u)**.6; P = [(x+l*(k/6-.3), c+v*amp*(1-.5*abs(k/6))+h*.10*math.sin((x+l*k/6)*9/w+s)) for k in range(7)]; p.hair(P, .84-.55*abs(v)-.20*u+.14*(g.random()-.5), 1.2, .30+.65*(1-u)*(1-.5*abs(v)))
     p.disc(w*.15, c, h*.26, .80, .95); p.disc(w*.15, c, h*.17, .96, 1)
     return p.done()
+SYRUP = ramp('3E1404 6A2806 96440A BE660E DE8A1C F4AE38 FFD470 FFF2BC')
+def syrup(n=128):
+    """thick syrup: dark amber in broad lazy folds, long sharp gleams; meets itself on all sides"""
+    loose.W = SYRUP; g = np.random.default_rng(12); p = Page(n, n); p.disc(n/2, n/2, n, .38, 1); w = 2*math.pi/n
+    for i in range(1700):
+        x, y = g.random(2)*n; s = math.sin(x*w+1.7*math.sin(y*w+1))+.7*math.sin(y*w*2+1.2*math.sin(x*w)); P = curl(g, x, y, .55*math.sin(y*w+1)+.5*math.sin(x*w), 14+10*g.random(), .5, 5)
+        for dx in (-n, 0, n):
+            for dy in (-n, 0, n): p.hair([(a+dx, b+dy) for a, b in P], .40+.13*s+.05*(g.random()-.5), 2.2, .9)
+    for i in range(16):
+        x, y = g.random(2)*n; l = 14+22*g.random(); P = curl(g, x, y, .55*math.sin(y*w+1), l, .5, 8)
+        for dx in (-n, 0, n):
+            for dy in (-n, 0, n): p.hair([(a+dx, b+dy) for a, b in P], .72, 3.4, .9); p.hair([(a+dx, b+dy-.6) for a, b in P], .97, 1.4, 1)
+    return p.done()
+def cut(w=224, h=64):
+    """the way of a blade: one hard bright edge above, long steel strands under it that thin out below and to the left, where the stroke began"""
+    loose.W = IRON; g = np.random.default_rng(3); p = Page(w, h)
+    for i in range(420):
+        v = g.random()**1.5; u = g.random(); l = w*(.18+.35*g.random()); x = w*(.04+.96*u); y = 6+v*(h-10)*(.25+.75*u)
+        if g.random() < (1-v*.8)*(.35+.65*u): p.hair([(min(w-1, max(0, x+l*(k/6-.7))), y+1.5*math.sin(k+i)*v) for k in range(7)], .92-.62*v+.16*(g.random()-.5), 1.5, .95)
+    for k in range(5): p.hair([(w*(.03+.97*j/15), 3+k*1.1+5*(1-j/15)**3) for j in range(16)], (.99, .97, .82, .60, .42)[k], 1.5, 1)
+    return p.done()
+def powder(n=128, s=4):
+    """ground spice thrown up: grain by grain, thick in the middle, single corns at the rim; pale, coloured when drawn"""
+    g = np.random.default_rng(s); c = n//4; y, x = np.mgrid[0:c, 0:c]-c/2+.5; a = np.arctan2(y, x); r = np.hypot(x, y)/(c/2)/(.78+.14*np.sin(a*3+1)+.09*np.sin(a*7)); on = g.random((c, c)) > np.clip((r-.45)*2.0, 0, 1.0); k = np.clip(.80-.22*(y/c+x/c)*1.6+.30*(g.random((c, c))-.5)-.2*(r > .7), .35, 1)
+    out = np.dstack([255*k, 250*k, 240*k, 255*(on & (r < 1.02))]).astype(np.uint8); return np.kron(out, np.ones((4, 4, 1), np.uint8))
+def splat(s):
+    """cream thrown flat against something: a thick middle, blunt arms, drops; coarse pixels"""
+    g = np.random.default_rng(s); y, x = np.mgrid[0:22, 0:22]-10.5; a = np.arctan2(y, x); r = np.hypot(x, y); edge = 6.4+2.6*np.maximum(0, np.sin(a*5+s))**.7+1.2*np.sin(a*3+2*s); on = (r < edge) | (np.abs(r-9.8) < .8)*(g.random((22, 22)) < .22)
+    v = 2.6-.16*(x+y)-1.3*(edge-r < 1.6)+.8*(np.sin(r*1.5-a) > .55)+.5*(g.random((22, 22))-.5); C = np.array([(196, 158, 142), (230, 204, 184), (248, 234, 214), (255, 248, 236), (255, 255, 255)]); return np.kron(np.dstack([C[np.clip(v, 0, 4).astype(int)], 255*on]).astype(np.uint8), np.ones((2, 2, 1), np.uint8))
 if __name__ == '__main__':
     f = sys.argv[1]; im = Image.open(f).convert('RGBA'); assert im.crop((0, 357, 1024, 447)).getbbox() is None
-    for a, x, y in ((cloth(), 0, 358), (broth(), 90, 358), (iron(), 180, 358), (crown(), 270, 358), (shred(200, 88), 528, 358), (shred(200, 88, 7), 730, 358), (bits(), 932, 358)): im.paste(Image.fromarray(a), (x, y))
+    for a, x, y in ((cloth(), 0, 358), (broth(), 90, 358), (iron(), 180, 358), (crown(), 270, 358), (shred(200, 88), 528, 358), (shred(200, 88, 7), 730, 358), (bits(), 932, 358), (syrup(), 640, 768), (powder(), 640, 896), (cut(), 800, 704), (splat(1), 768, 660), (splat(4), 812, 660)): im.paste(Image.fromarray(a), (x, y))
     im.save(f, optimize=True)
     o = Image.new('RGBA', (512, 256)); [o.paste(steam(k), (128*k, 0)) for k in range(4)]; o.save(f.replace('kit', 'own'), optimize=True)

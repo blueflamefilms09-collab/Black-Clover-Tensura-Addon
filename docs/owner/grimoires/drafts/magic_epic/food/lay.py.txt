@@ -9,7 +9,7 @@ if sys.argv[1] == 'head':
             if q[0] == 'q' and int(q[1]) in new: o.write('q %d %s\n' % (new[int(q[1])], q[2])); n += 1
     print('food_head', n)
 else:
-    d, x, y = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); s = Image.open(K).convert('RGBA'); assert s.crop((x, y, x+256, y+256)).getbbox() is None; s.paste(Image.open(D+'/'+d+'/dishes.png').convert('RGBA'), (x, y)); s.save(K, optimize=True)
+    d, x, y = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); s = Image.open(K).convert('RGBA'); p = Image.open(D+'/'+d+'/dishes.png').convert('RGBA'); p = p.crop((0, 0, 256, p.getbbox()[3])); assert s.crop((x, y, x+256, y+p.height)).getbbox() is None; s.paste(p, (x, y)); s.save(K, optimize=True)
     for f in glob.glob(D+'/'+d+'/*.txt'):
         with open(G+os.path.basename(f), 'w') as o:
             for r in open(f):

@@ -17,3 +17,13 @@
 - hearty_meal: one plate drawing (about 180 faces) for each healed friend; the server's cap on friends is the cap.
 - gluttons_banquet: bite fixed at tick 26 as on the server; for about 4 ticks the snout crosses the middle of the view.
 - gourmets_bite: damage falls at tick 0, the fork is in at once, the swallowing at tick 8 is only looks.
+- food_strike: at the hit the server sends only the general explosion circle (power 0.5); the row turns it into the gravy burst, times two.
+- carving_cleave: the slash runs from high right to low left whatever the hand does; the caster's own swing should be played the same way. The ham slices (frontburst) lie 1.6 blocks below the middle point: when the look goes up or down they float or sink.
+- pie_barrage: five casts and five bursts, two ticks apart, may lie over each other (about 250 faces together).
+- rotten_feast: the lasting zone is sent at the hit point, body height; the drawing puts its ground one block lower.
+- starving_rush: the cast runs from the old place to the new one; the caster already stands at its end. In first person the sandwich that has been eaten lies behind; the last corner at the front right is what the caster sees.
+- full_stomach: follows the caster; ground one block under the point.
+- banquet_table: `front`, table always stands across, 2.4 blocks beyond the middle; helpings every 20 ticks as on the server. The general burst at the start is hidden.
+- restoring_plate: the server sends an elf circle, power 2; the row makes a radius of 6 of it.
+- spice_burst, syrup_flood: the row multiplies the power by 3 to get the radius back. syrup_flood is renewed by the server every 10 ticks: only the first one is drawn, 80 ticks long. Look at both numbers once in the game.
+- Fourteen more Blender models for these pages; syrup, powder, cut and cream splats are painted by pantry.py.

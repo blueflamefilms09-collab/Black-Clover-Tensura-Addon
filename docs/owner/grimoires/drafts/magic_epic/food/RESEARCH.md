@@ -15,10 +15,10 @@ The Glutton is drawn once (food_wolf) and is the sleeping sheep with its cap off
 | midnight_feast (drawn) | Charmy, exclusive | original; her sheep and wolf at one table |
 | silver_platter (drawn) | Charmy, exclusive | original name; eats shots, which is the wolf's canon ability |
 | hearty_meal (drawn) | Charmy, exclusive | original name; food that gives magic power back is canon, the sheep cooks serve it |
-| restoring_plate | basic | original as a spell; a plate that restores is only named in a summary; one plain plate, no sheep |
-| food_strike, fork_skewer (drawn), carving_cleave, pie_barrage | basic | original |
-| rotten_feast, starving_rush, full_stomach, banquet_table | basic | original |
-| spice_burst, syrup_flood | basic | original; mere ingredients, the plainest of the book |
+| restoring_plate (drawn) | basic | original as a spell; a plate that restores is only named in a summary; one plain plate, no sheep |
+| food_strike (drawn), fork_skewer (drawn), carving_cleave (drawn), pie_barrage (drawn) | basic | original |
+| rotten_feast (drawn), starving_rush (drawn), full_stomach (drawn), banquet_table (drawn) | basic | original |
+| spice_burst (drawn), syrup_flood (drawn) | basic | original; mere ingredients, the plainest of the book |
 Cotton's two food pages: gluttons_banquet and gourmets_bite are Charmy's too. Same wolf: the first a short form of Glutton's Banquet (only the giant head, one bite), the second the head as a diner with fork and knife. Both drawn here. They stay where they are.
 Does not belong: none.
 ## Unknown

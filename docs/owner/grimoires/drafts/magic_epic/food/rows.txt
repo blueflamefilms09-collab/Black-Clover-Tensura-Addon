@@ -7,3 +7,13 @@ silver_platter FOOD_FX2=front:100 FOOD_FX3=burst
 hearty_meal FOOD_FX2=front:40 FOOD_FX3=burst
 gluttons_banquet FOOD_MAW=frontburst:40
 gourmets_bite FOOD_MAW=frontburst:20
+food_strike FOOD_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+carving_cleave FOOD_FX1=cast FOOD_FX3=frontburst
+pie_barrage FOOD_FX1=cast FOOD_FX3=burst
+rotten_feast FOOD_FX1=cast FOOD_FX3=burst FOOD_FX2=zone
+starving_rush FOOD_FX1=cast
+full_stomach FOOD_FX3=burst
+banquet_table FOOD_FX2=front FOOD_FX3=hide
+restoring_plate ELF_CIRCLE=front*3:30
+spice_burst FOOD_FX3=zone*3
+syrup_flood FOOD_FX2=zone!*3:80
