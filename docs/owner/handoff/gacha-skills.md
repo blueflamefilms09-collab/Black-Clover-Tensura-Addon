@@ -300,3 +300,14 @@ COST: most faces at once 683 / 799 / 1175 / 646 (limits 800, 800, 1200 for the U
 
 ## Merged into the main line (7.89.0)
 `MagicMesh`: the numbers 107 to 142 are the followers' as written here; Painting Magic's `KIT_PAINTING_TWO` moved from 107 to 143. Next free: 144 (solid sheets need an odd number). Seen in the real client after the merge.
+
+## The last 90 older attacks have their own effects (owner: "Start the 90", then "Yes" to putting all of it in)
+- NEW: own models, pictures, follower moves and sounds for the 90 attacks that still played a stock effect: Stonehide 4, Moonblade 4, Gale Lancer 4, Cinder Sage 4, Aurora Maid 4, Void Fletcher 7, War-Doll 7, Dawnbreaker 10, Winterfang 10, Crimson Sovereign 18, Veil Empress 18. What each shows: `docs/owner/art/follower_rework/new_effects_4.md`. Code `StoneMoves` ... `VeilBMoves` with their `*Models`, sheets `magic_kit_*` / `magic_sign_*` (texture numbers 144 to 169; next free: 170), `FollowerFx.TABLE` 446 -> 536 (append only).
+- REPLACED: the stock shapes these 90 played, and the drawing of five UR attacks: The Lyre Plays Itself, First Prize for Everyone, Hunter's Blind, Every Scale They Ever Took, One Barrel of Dragon Oil.
+- FIXED: the Crimson Sovereign's sword floated beside the hand (pivot at the feet; now in `STAFFS` of `bake_looks.py`, look baked again). The String Breaks took its brightness from whichever Templar attack was drawn before it.
+- KEPT: names, damage, damage types, icons, cooldowns, gifts, every older effect. Settings: CLIENT `followers.newEffects`=false brings the stock effects back, SERVER `followerSounds`=false the silence. No setting for the first drawing of the five UR attacks.
+- ADMIN: `/skilltest` and `/multiverse gacha effect <move>` cover all of them, nothing new needed. No new content, so no new advancements.
+- COST: at most 1200 faces for an Ultimate attack, about 800 for the others (highest: glaive sweep 756, cleansing tea 897, halo blade orbit 832), hard stop 2600; no memory per frame, one effect packet and one sound packet per cast to those near, no entities. Sounds +1.8 MB (`FollowerSoundsTest` limit 11.5 -> 14 MB).
+- MADE WITH: models by scripts run in Blender (`<card>/kit/`, `.blend` beside them), not modelled by hand in its window; silk, water, light, smoke and flames are drawn in code. Sounds made with our own script (`v3/sounds/make_sounds_old4.py`), no ElevenLabs.
+- NOT CHECKED: the sounds by ear, movement, damage feel and multiplayer in the game.
+- Changelog line: 90 older follower attacks get their own models, effects and sounds: no follower attack plays a borrowed effect any more.

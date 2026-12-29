@@ -476,27 +476,41 @@ final class LancerMoves {
 
     // ------------------------------------------------------------------ First Prize for Everyone: 54 ticks, the prizes are pinned on at 20
     private static final float[] FRIENDS = {3.2f, 3.4f, -3.4f, 2.6f, 0.6f, 6.0f, -4.6f, -2.0f, 4.4f, -1.6f};
-    private static void rosette(MagicMesh m, float x, float y, float z, float size, float open, float spin, float t, int i, float clear) {
+    /** {@code tail}: how long its two ribbons are, 1 = as they were cut; shorter = the great one, they hang from its lower edge over the front of the cushion. */
+    private static void rosette(MagicMesh m, float x, float y, float z, float size, float open, float spin, float t, int i, float clear, float tail) {
         turn(0, 0, 0); m.facing(x, y, z, see); float yaw = (float) Math.atan2(see[0], see[2]), pitch = 0.35f * (float) Math.asin(Math.max(-1, Math.min(1, see[1]))); 
         turn(yaw, pitch, spin); if (clear > 0) { glass = clear; tone = PINK; } wide = tall = open; only = 0; show(m, LancerModels.ROSETTE, x, y, z, size); turn(yaw, pitch, -spin * 0.7f); if (clear > 0) { glass = clear; tone = SKY; } wide = tall = open; only = 1; show(m, LancerModels.ROSETTE, x, y, z, size); turn(yaw, pitch, 0.06f * sin(t * 0.3f + i)); if (clear > 0) { glass = clear; tone = GOLD; } only = 2; show(m, LancerModels.ROSETTE, x, y, z, size);
-        turn(yaw, pitch, 0.16f * sin(t * 0.45f + i * 1.4f)); if (clear > 0) { glass = clear; tone = PINK; } deep = 1 + 1.6f * sin(t * 0.55f + i); tall = 0.35f + 0.65f * clamp(open); only = 3; show(m, LancerModels.ROSETTE, x, y, z, size);
+        turn(yaw, pitch, 0.16f * sin(t * 0.45f + i * 1.4f)); if (clear > 0) { glass = clear; tone = PINK; } deep = 1 + 1.6f * sin(t * 0.55f + i); tall = (0.35f + 0.65f * clamp(open)) * tail; only = 3; if (tail < 1) { m.facing(x, y, z, see); x += see[0] * 1.45f; z += see[2] * 1.45f; y -= 0.72f * size * open; } show(m, LancerModels.ROSETTE, x, y, z, size);
     }
+    /** How far the cushion has risen from the hand to its place over the group. */
+    private static float risen(float t) { return smooth((t - 7.5f) / 8.5f); }
     private static void prize(MagicMesh m, float t) {
-        if (t >= 53.5f) return; float cx = 0.12f, cy = 1.15f + 0.10f * sin(t * 0.3f), cz0 = 0.95f, up = spring((t - 1.5f) / 6), away = smooth((t - 24) / 9), S = 1.35f, end = smooth((t - 44) / 8), clear = end > 0 ? 0.95f * (1 - end) : 0;
+        if (t >= 53.5f) return; float up = spring((t - 1.5f) / 6), end = smooth((t - 44) / 8), clear = end > 0 ? 0.95f * (1 - end) : 0, high = risen(t), bob = 0.10f * sin(t * 0.3f), cy = mix(1.15f, 3.75f, high) + bob, cz = mix(0.95f, 1.0f, high);
         // the short fanfare: three rays of gold and a flourish of notes
         if (t < 13) for (int i = 0; i < 3; i++) { float q = (t - 0.5f - i * 1.4f) / 7; if (q > 0 && q < 1) { float a = -0.7f + 0.7f * i; for (int k = 0; k <= 5; k++) { float f = k / 5f; m.point(sin(a) * (0.6f + 2.6f * f * ease(q)), 1.9f + 2.3f * f * ease(q) + 0.25f * sin(f * 5), 0.4f, 0.10f + 0.34f * f, alpha(i == 1 ? GOLD : i == 0 ? ROSE : BLUE, (1 - q) * (1 - 0.7f * f))); } m.ribbon(RIBBON, false, 1, 0); note(m, i == 1 ? 2 : i, sin(a) * (1.2f + 2.2f * ease(q)), 2.4f + 2.0f * ease(q), 0.4f, 0.42f * sin(PI * q), a * 0.4f); } }
-        if (away < 1) { turn(0.15f * sin(t * 0.2f), 0.10f, 0.05f * sin(t * 0.4f)); if (away > 0) { glass = 0.95f * (1 - away); tone = SKY; } show(m, LancerModels.CUSHION, cx, cy, cz0, S * up); }
+        // the cushion carries the one great prize up over all of them; at 20 it opens like a sun
+        turn(0.25f * sin(t * 0.12f), 0.08f, 0.05f * sin(t * 0.4f)); if (clear > 0) { glass = clear; tone = SKY; } show(m, LancerModels.CUSHION, mix(0.12f, 0, high), cy, cz, mix(1.35f, 3.1f, high) * up);
+        float E = t - 20, big = mix(0.45f, 1.60f, smooth((t - 9) / 8)) * smooth((t - 7) / 3) + 0.40f * spring((E + 1) / 5) * (E > -1 ? 1 : 0), wide0 = E < -1 ? 0.62f + 0.05f * sin(t * 0.8f) : 0.62f + 0.50f * spring((E + 1) / 4) + 0.03f * sin(E * 0.5f), gy = cy + 0.42f + 1.02f * big * wide0;
+        if (big > 0.02f) {
+            float sun = smooth((E + 1.5f) / 3) * (1 - smooth((t - 42) / 9)), beat = 1 + 0.10f * (float) Math.exp(-Math.max(0, E) * 0.2f) * sin(E * 1.3f);
+            if (sun > 0.02f) {
+                m.facing(0, gy, cz, see); float bx = -see[0] * 0.5f, by = -see[1] * 0.5f, bz = cz - see[2] * 0.5f; int rays = m.some(14, 10);
+                for (int j = 0; j < rays; j++) { float a = TAU * j / rays + t * 0.02f, r0 = big * 0.9f, r1 = big * (j % 2 == 0 ? 2.15f : 1.75f) * sun * beat, c = cos(a), s = sin(a); for (int k = 0; k <= 2; k++) { float r = mix(r0, r1, k / 2f); m.point(bx + (see[3] * c + see[6] * s) * r, gy + by + (see[4] * c + see[7] * s) * r, bz + (see[5] * c + see[8] * s) * r, big * (k == 0 ? 0.30f : k == 1 ? 0.24f : 0.01f), alpha(j % 2 == 0 ? (k == 2 ? CREAM : GOLD) : k == 2 ? PINK : ROSE, k == 2 ? 0.8f * sun : sun)); } m.ribbon(SOFT, false, 0, 0.5f); }
+            }
+            if (E > -1 && E < 20) stars(m, 9, 611, 0, gy, cz, 5.2f, 1.6f, 0.62f, (E + 6) / 26);
+            m.facing(0, gy, cz, see); rosette(m, see[0] * 0.5f, gy, cz + see[2] * 0.5f, big, wide0, E < 0 ? 2.2f * smooth((t - 9) / 11) : 2.2f + 0.22f * sin(E * 0.5f) * (float) Math.exp(-E * 0.06f), t, 3, clear, 0.50f);
+        }
         int n = m.places > 0 ? Math.min(8, m.places) : m.places < 0 ? 5 : 0;
         for (int i = 0; i <= n; i++) {                                          // the last one is for themselves
-            boolean own = i == n; float gx = own ? 0 : m.places > 0 ? m.place[i * 3] : FRIENDS[i * 2], gy = own ? 0 : m.places > 0 ? m.place[i * 3 + 1] : 0, gz = own ? 0 : m.places > 0 ? m.place[i * 3 + 2] : FRIENDS[i * 2 + 1], go = 10 + 0.45f * i, T = 20, q = clamp((t - go) / (T - go)), k = q * q * (3 - 2 * q), e = t - T; if (t < 5) continue;
-            m.facing(gx, gy + 1.25f, gz, see); float px = gx + see[0] * 0.62f, py = gy + 1.38f, pz = gz + see[2] * 0.62f, sit = i - n * 0.5f, x0 = cx + 0.16f * sit * (n > 0 ? 3f / Math.max(3, n) : 1), y0 = cy + 0.42f + 0.05f * (i % 2), z0 = cz0 + 0.1f * (i % 2), x = mix(x0, px, k), y = mix(y0, py, k) + (own ? 0.8f : 1.9f) * sin(PI * k), z = mix(z0, pz, k);
-            float open = e < 0 ? mix(0.55f, 0.75f, q) : 0.75f + 0.45f * span(e, 0, 2.5f, 7, 13) * (1 + 0.08f * sin(e * 1.6f)), big = e < 0 ? mix(0.34f * spring((t - 5) / 4), 0.62f, k) : 0.62f + 0.62f * span(e, -0.5f, 2.5f, 8, 15) * (own ? 0.35f : 1); y += 0.95f * Math.max(0, big - 0.62f); if (big < 0.02f) continue;
-            if (q > 0 && q < 1) { for (int L = 0; L < 2; L++) { for (int j = 0; j <= 5; j++) { float b = Math.max(0, q - 0.063f * j), g = b * b * (3 - 2 * b); m.point(mix(x0, px, g), mix(y0, py, g) + (own ? 0.8f : 1.9f) * sin(PI * g) + (L == 0 ? -0.16f : 0.16f), mix(z0, pz, g), 0.17f * (1 - j / 5.8f) + 0.02f, alpha(L == 0 ? ROSE : BLUE, 1 - j / 5.8f)); } m.ribbon(RIBBON, false, 1, 0); } }
-            if (e > -1) {                                                       // like a small sun: warm rays behind it, warm light through its owner
-                float sun = span(e, -1, 2, 8, 16) * (own ? 0.6f : 1); if (sun > 0.02f) { m.sprite(SOFT, false, gx, gy + 1.1f, gz, 2.4f * sun, 0, alpha(0xFFFF5C9A, 0.80f * sun)); int rays = m.some(8, 6); for (int j = 0; j < rays; j++) { float a = TAU * j / rays + t * 0.03f, l = (j % 2 == 0 ? 3.1f : 2.4f) * sun, c = cos(a), s = sin(a); m.facing(px, y, pz, see); float ax = see[3] * c + see[6] * s, ay = see[4] * c + see[7] * s, az = see[5] * c + see[8] * s; m.point(px + ax * 0.5f - see[0] * 0.2f, y + ay * 0.5f, pz + az * 0.5f - see[2] * 0.2f, 0.30f, alpha(j % 2 == 0 ? GOLD : ROSE, sun)); m.point(px + ax * l * 0.6f - see[0] * 0.2f, y + ay * l * 0.6f, pz + az * l * 0.6f - see[2] * 0.2f, 0.46f, alpha(j % 2 == 0 ? GOLD : ROSE, 0.9f * sun)); m.point(px + ax * l - see[0] * 0.2f, y + ay * l, pz + az * l - see[2] * 0.2f, 0.06f, alpha(j % 2 == 0 ? CREAM : PINK, 0)); m.ribbon(STREAK, false, 1, 0); } }
-                if (e < 14) for (int j = 0, c = m.some(5, 3); j < c; j++) { float a = TAU * j / c + i, u = e / 14; star(m, gx + cos(a) * (0.6f + 0.9f * u), gy + 0.3f + 2.4f * u * (0.6f + 0.4f * rnd(j + i * 5, 271)), gz + sin(a) * (0.6f + 0.9f * u), 0.34f * sin(PI * clamp(u + 0.05f)), a, j % 2 == 0 ? GOLD : ROSE); }
+            boolean own = i == n; float gx = own ? 0 : m.places > 0 ? m.place[i * 3] : FRIENDS[i * 2], fy0 = own ? 0 : m.places > 0 ? m.place[i * 3 + 1] : 0, gz = own ? 0 : m.places > 0 ? m.place[i * 3 + 2] : FRIENDS[i * 2 + 1], go = 11 + 0.40f * i, T = 20, q = clamp((t - go) / (T - go)), k = q * q * (3 - 2 * q), e = t - T, from = risen(Math.min(t, go)); if (t < 5) continue;
+            m.facing(gx, fy0 + 1.25f, gz, see); float px = gx + see[0] * 0.62f, py = fy0 + 1.38f, pz = gz + see[2] * 0.62f, sit = i - n * 0.5f, x0 = 0.12f + 0.24f * sit * (n > 0 ? 3f / Math.max(3, n) : 1), y0 = mix(1.15f, 3.75f, from) + bob + 0.42f + 0.05f * (i % 2), z0 = 1.2f + 0.1f * (i % 2), x = mix(x0, px, k), y = mix(y0, py, k) + 0.9f * sin(PI * k), z = mix(z0, pz, k);
+            float open = e < 0 ? mix(0.55f, 0.75f, q) : 0.75f + 0.45f * span(e, 0, 2.5f, 7, 13) * (1 + 0.08f * sin(e * 1.6f)), size = e < 0 ? mix(0.34f * spring((t - 5) / 4), 0.62f, k) : 0.62f + 0.45f * span(e, -0.5f, 2.5f, 8, 15) * (own ? 0.35f : 1); y += 0.95f * Math.max(0, size - 0.62f); if (size < 0.02f) continue;
+            if (q > 0 && q < 1) { for (int j = 0; j <= 5; j++) { float b = Math.max(0, q - 0.063f * j), g = b * b * (3 - 2 * b); m.point(mix(x0, px, g), mix(y0, py, g) + 0.9f * sin(PI * g), mix(z0, pz, g), 0.24f * (1 - j / 5.8f) + 0.02f, alpha(i % 2 == 0 ? ROSE : BLUE, 1 - j / 5.8f)); } m.ribbon(RIBBON, false, 1, 0); }
+            if (e > -1) {                                                       // warm light through its owner
+                float sun = span(e, -1, 2, 8, 16) * (own ? 0.6f : 1); if (sun > 0.02f) m.sprite(SOFT, false, gx, fy0 + 1.1f, gz, 2.2f * sun, 0, alpha(0xFFFF5C9A, 0.75f * sun));
+                if (e < 14 && !own) for (int j = 0, c = m.some(4, 3); j < c; j++) { float a = TAU * j / c + i, u = e / 14; star(m, gx + cos(a) * (0.6f + 0.9f * u), fy0 + 0.3f + 2.4f * u * (0.6f + 0.4f * rnd(j + i * 5, 271)), gz + sin(a) * (0.6f + 0.9f * u), 0.34f * sin(PI * clamp(u + 0.05f)), a, j % 2 == 0 ? GOLD : ROSE); }
             }
-            rosette(m, x, y, z, big, open, e < 0 ? q * 5 : 5 + 0.30f * sin(e * 0.5f) * (float) Math.exp(-Math.max(0, e) * 0.08f), t, i, clear);
+            rosette(m, x, y, z, size, open, e < 0 ? q * 5 : 5 + 0.30f * sin(e * 0.5f) * (float) Math.exp(-Math.max(0, e) * 0.08f), t, i, clear, 1);
         }
     }
 }

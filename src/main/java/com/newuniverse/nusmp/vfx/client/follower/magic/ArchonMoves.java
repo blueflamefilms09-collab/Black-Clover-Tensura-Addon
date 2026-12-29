@@ -545,26 +545,41 @@ final class ArchonMoves {
 
     // ------------------------------------------------------------------ The Lyre Plays Itself (56 / 16, 24, 32)
     private static void lyre(MagicMesh m, float t) {
-        final float S = 1.12f; float grow = ease((t - 4.5f) / 8.5f), out = smooth((t - 43) / 9), beat = 0, last = (t - 32) / 24;
-        for (int i = 0; i < 3; i++) { float l = t - 14 - 8 * i; if (l > 0) beat = Math.max(beat, (float) Math.exp(-l * 0.22f)); }
-        float yaw = 0.85f * sin((float) Math.atan2(m.eye(0), m.eye(2) + 1.7f)); turn(yaw, 0.02f * beat * sin(t * 2.2f), 0.012f * sin(t * 0.2f)); base(0, 0.02f + 0.06f * sin(t * 0.15f) * grow, -1.75f, S * (1 + 0.035f * beat));
-        if (grow > 0.02f && out < 0.99f) { float hot = 0.5f * (1 - grow) + 0.25f * beat; put(m, ArchonModels.LYRE, H[0], H[1], H[2], H[12], -1, 5.2f * grow, hot, 0xFFFFE6A0, out); }
+        final float S = 1.75f; float grow = ease((t - 3.5f) / 8.5f), out = smooth((t - 45) / 9), beat = 0;
+        for (int i = 0; i < 3; i++) { float l = t - 13 - 8 * i; if (l > 0) beat = Math.max(beat, (float) Math.exp(-l * 0.22f)); }
+        float yaw = 0.95f * sin((float) Math.atan2(m.eye(0), m.eye(2) + 3.1f)); turn(yaw, 0.02f * beat * sin(t * 2.2f), 0.012f * sin(t * 0.2f)); float behind = smooth((-m.eye(2) / Math.max(1e-3f, (float) Math.sqrt(m.eye(0) * m.eye(0) + m.eye(2) * m.eye(2))) - 0.72f) / 0.2f);      // seen from behind it hangs over the player instead of standing in front of them
+        base(0, 3.4f * behind + 0.02f + 0.06f * sin(t * 0.15f) * grow, -3.1f, S * (1 + 0.03f * beat));
+        if (grow > 0.02f && out < 0.99f) { float hot = 0.5f * (1 - grow) + 0.22f * beat; put(m, ArchonModels.LYRE, H[0], H[1], H[2], H[12], -1, 5.2f * grow, hot, 0xFFFFE6A0, out); }
         // four strings of light: first there is nothing but them
         for (int i = 0; i < 4; i++) {
-            float in = ease((t - 0.4f - 0.9f * i) / 4.5f), end = i == 3 ? smooth((t - 50) / 5) : smooth((t - 40 - i) / 5), a = (0.012f + 0.02f * clamp(1 - t / 14)) * 1 + 0.13f * beat * (i % 2 == 0 ? 1 : -0.8f) + (i == 3 && t > 40 ? 0.10f * (1 - end) * (0.6f + 0.4f * sin(t * 0.7f)) : 0), x = -0.45f + 0.30f * i, top = 3.3f * in; if (in <= 0.02f || end >= 1) continue;
-            for (int k = 0; k < 2; k++) { for (int j = 0; j <= 8; j++) { float q = j / 8f, w = a * sin(PI * q) * sin(t * 2.6f + i * 1.9f); on(x + w, mix(grow > 0.4f ? 1.05f : 0.05f, top, q), 0.36f * (1 - 0.7f * q) * grow); m.point(px, py, pz, k == 0 ? 0.075f : 0.22f, alpha(k == 0 ? (beat > 0.3f ? WHITE : 0xFFBFE0FF) : SKY, (k == 0 ? 1 : 0.75f) * (1 - end))); } m.ribbon(SOFT, k == 1, 0.02f, 0.49f); }
+            float in = ease((t - 0.4f - 0.9f * i) / 4.5f), end = i == 3 ? smooth((t - 50) / 5) : smooth((t - 43 - i) / 5), a = 0.012f + 0.02f * clamp(1 - t / 14) + 0.13f * beat * (i % 2 == 0 ? 1 : -0.8f) + (i == 3 && t > 43 ? 0.10f * (1 - end) * (0.6f + 0.4f * sin(t * 0.7f)) : 0), x = -0.45f + 0.30f * i, top = 3.3f * in; if (in <= 0.02f || end >= 1) continue;
+            for (int k = 0; k < 2; k++) { for (int j = 0; j <= 8; j++) { float q = j / 8f, w = a * sin(PI * q) * sin(t * 2.6f + i * 1.9f); on(x + w, mix(grow > 0.4f ? 1.05f : 0.05f, top, q), 0.36f * (1 - 0.7f * q) * grow); m.point(px, py, pz, k == 0 ? 0.12f : 0.32f, alpha(k == 0 ? (beat > 0.3f ? WHITE : 0xFFBFE0FF) : SKY, (k == 0 ? 1 : 0.75f) * (1 - end))); } m.ribbon(SOFT, k == 1, 0.02f, 0.49f); }
         }
-        // three chords: standing walls of sound that bend like cloth, each wider than the last
+        // three chords: every time the strings leave the lyre twice, bowed like a sail in the wind, a tall body of blue and gold sound between them; each is bigger than the last and goes another way
+        on(0, 2.2f, 0.4f); float ox = px, oy = py, oz = pz;
         for (int i = 0; i < 3; i++) {
-            float l = t - 13.6f - 8 * i, f = l / (13 + i); if (f <= 0 || f >= 1) continue;
-            float R = 1.5f + (4.4f + 1.15f * i) * ease(f), high = (1.35f + 0.22f * i) * smooth(f * 7) * (1 - 0.35f * f), on = 1.25f * (1 - f * f * f); int n = m.some(44, 24), c0 = i == 1 ? 0xFFFFE9B8 : WHITE; float[] c = CELL[WAVE];
-            for (int j = 0; j <= n; j++) {
-                float a = TAU * j / n, sway = 0.075f * sin(5 * a + t * 0.45f + i) + 0.035f * sin(8 * a - t * 0.5f), u = (c[0] + 1 + (c[2] - 2) * bounce(j * 0.25f + t * 0.02f)) / 256, x = sin(a), z = cos(a), h = high * (1 + 0.20f * sin(4 * a - t * 0.35f + 2 * i));
-                for (int k = 0; k < 3; k++) { float r = R * (1 + sway * (0.45f + 0.5f * k)) + 0.22f * sin(k * 1.8f + t * 0.4f + 3 * a); m.node(x * r, 0.04f + h * k * 0.5f, z * r, u, (c[1] + c[3] - 0.5f - (c[3] - 1) * k * 0.5f) / 256, alpha(c0, on)); }
+            float l = t - 12.6f - 8 * i, f = l / (14.5f + i); if (f <= 0 || f >= 1) continue;
+            float e = ease(f * 1.12f), far = 6.0f + 0.7f * i, wide = mix(0.6f, 2.0f + 0.5f * i, e), T = mix(1.5f, 2.45f + 0.35f * i, e), on = 1.25f * (1 - f * f * f * f), pop = 1 - clamp(l / 5); int n = m.some(5, 4), v0 = m.some(7, 5); float[] c = CELL[WAVE];
+            for (int s = 0; s < 2; s++) {
+                float A = (i == 0 ? 0 : i == 1 ? 0.58f : -0.58f) + s * PI, dx = sin(A), dz = cos(A), over = smooth(((dx * m.eye(0) + dz * m.eye(2)) / Math.max(1e-3f, (float) Math.sqrt(m.eye(0) * m.eye(0) + m.eye(2) * m.eye(2))) - 0.83f) / 0.1f) * e /* the one that comes towards your eye goes over the player's head, so that it never hides them; slimmer, a sail and not a ball */, W = wide * (1 - 0.42f * over), X0 = mix(ox, dx * far, e), Y0 = mix(oy, T + 0.12f, e) + 3.0f * over, Z0 = mix(oz, dz * far, e);
+                for (int side = 0; side < 2; side++) {
+                    for (int j = 0; j <= v0; j++) for (int k = 0; k <= n; k++) {
+                        float v = 2f * j / v0 - 1, u = 2f * k / n - 1; bow(u, v, W, T, side == 0 ? 1 : -1, t + 2 * i, dx, dz);
+                        float lit = clamp(0.55f + 0.45f * (1 - u * u) + (side == 0 ? 0 : -0.12f) + 0.14f * v); int col = blend(blend(0xFF6C82D8, WHITE, lit), 0xFFFFF0C0, 0.55f * pop + (i == 1 ? 0.2f : 0));
+                        m.node(X0 + px, Math.max(0.06f, Y0 + py), Z0 + pz, (c[0] + 1 + (c[2] - 2) * bounce(j * 0.10f - t * 0.05f)) / 256, (c[1] + 0.5f + (c[3] - 1) * k / (float) n) / 256, alpha(col, on));
+                    }
+                    m.net(KIT, false, n + 1);
+                }
+                float late = smooth((l - 2.5f) / 4); if (late > 0.02f) {      // its echo runs after it, smaller
+                    for (int j = 0; j <= v0; j++) for (int k = 0; k <= 2; k++) { float v = 2f * j / v0 - 1, u = k - 1; bow(u, v, W * 0.62f, T * 0.66f, 0, t + 2 * i, dx, dz); float back = (1.1f + 0.5f * e) * late; m.node(X0 + px - dx * back, Math.max(0.06f, Y0 + py), Z0 + pz - dz * back, (c[0] + 1 + (c[2] - 2) * bounce(j * 0.10f - t * 0.05f)) / 256, (c[1] + 0.5f + (c[3] - 1) * k / 2f) / 256, alpha(blend(0xFFB8CCFF, 0xFFFFF0C0, 0.4f * (k % 2)), on * late * 0.9f)); }
+                    m.net(KIT, false, 3);
+                }
+                for (int k = 0; k < 4; k++) { float u = -1 + 2 * k / 3f; for (int j = 0; j <= v0; j++) { bow(u, 2f * j / v0 - 1, W, T, 1.25f, t + 2 * i, dx, dz); m.point(X0 + px, Math.max(0.06f, Y0 + py), Z0 + pz, k == 0 || k == 3 ? 0.17f : 0.10f, alpha(pop > 0.4f ? 0xFFFFF3C0 : 0xFFFFCB3A, clamp(on))); } m.ribbon(SOFT, false, 0.02f, 0.49f); }
             }
-            m.net(KIT, false, 3);
-            for (int j = 0; j <= n; j++) { float a = TAU * j / n, sway = 0.075f * sin(5 * a + t * 0.45f + i) + 0.035f * sin(8 * a - t * 0.5f), h = high * (1 + 0.20f * sin(4 * a - t * 0.35f + 2 * i)), r = R * (1 + sway * 1.45f) + 0.22f * sin(3.6f + t * 0.4f + 3 * a); m.point(sin(a) * r, 0.06f + h, cos(a) * r, 0.11f, alpha(0xFFFFD34E, clamp(on))); } m.ribbon(SOFT, false, 0.02f, 0.49f);
-            burst(m, 8, 440 + 10 * i, f * 1.05f, 0, 0, 1.6f, 4.6f + 1.2f * i, 0.5f, 0.62f, WHITE, 0xFF8FA6DC, 0.8f);
         }
+    }
+    /** A place on a chord (px..): u across it, v up it, both -1..1; its middle runs ahead, its edges and both ends hang back, {@code side} = the front or the back of its thickness. */
+    private static void bow(float u, float v, float W, float T, float side, float t, float dx, float dz) {
+        float a = u * W * (0.16f + 0.84f * (1 - v * v)), b = -0.42f * W * u * u - 0.52f * T * v * v + 0.10f * W * side * (1 - u * u) * (1 - v * v) + 0.05f * W * sin(v * 5 - t * 0.7f) + 0.03f * side; px = dz * a + dx * b; py = v * T; pz = -dx * a + dz * b;
     }
 }

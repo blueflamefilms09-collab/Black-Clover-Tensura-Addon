@@ -282,18 +282,32 @@ final class TemplarMoves {
     // ================================================================== Every Scale They Ever Took
     private static final int[] BEAT = {26, 38, 50};
     private static float reach(float t) { float r = 2.15f + 0.25f * sin(t * 0.3f); for (int i = 0; i < 3; i++) if (t > BEAT[i] - 1.5f) r = mix(i == 0 ? 2.2f : i == 1 ? 4.3f : 6.7f, i == 0 ? 4.9f : i == 1 ? 7.6f : 9.9f, spring((t - BEAT[i] + 1.5f) / 5)) * (1 - 0.06f * smooth((t - BEAT[i] - 4) / 6)); return r; }
+    /** The three tails of scales: 0 = wound together into a spire over the knight's head, 1 = lying out flat; how far they are lifted between two beats. */
+    private static float flat(float t) { float q = clamp((t - 20.5f) / 5); return q * q * (3 - 2 * q); }
+    private static float raised(float t) { return Math.max(smooth((t - 29) / 5) * (1 - smooth((t - 35) / 2.6f)), Math.max(smooth((t - 41) / 5) * (1 - smooth((t - 47) / 2.6f)), 0.35f * smooth((t - 54) / 8))); }
+    /** Where tail {@code k} runs at {@code s} (0 at the knight .. 1 its tip), into {@link #P}. */
+    private static void tail(int k, float s, float t, float R, float open, float lift) {
+        float turn = 0.06f * t + 0.0011f * t * t, g = TAU * k / 3 + turn - mix(3.0f, 1.25f, open) * s, r = mix(1.30f - 0.85f * s * s, 2.5f + (R - 2.5f) * s, open), y = mix(2.9f + 5.4f * s, 0.62f + 0.95f * sin(PI * Math.min(1, s * 1.15f)) * (1 - s) + 1.1f * s * s * s * s + lift * (0.6f + 3.4f * s * s), open);
+        P[0] = sin(g) * r; P[1] = y; P[2] = cos(g) * r;
+    }
     private static void scales(MagicMesh m, float t) {
-        int layers = 7, n = m.some(105, 49); float R = reach(t), open = smooth((R - 2) / 6), spin = 0.10f * t + 0.0052f * t * t * (t < 50 ? 1 : 0) + (t >= 50 ? 0.0052f * 2500 + 0.42f * (t - 50) : 0), beat = 0; for (int b : BEAT) beat = Math.max(beat, t > b - 1.5f ? (float) Math.exp(-(t - b + 1.5f) * 0.30f) : 0);
-        for (int i = 0; i < n; i++) {
-            int L = i % layers, k = i / layers, per = (n + layers - 1) / layers; float rank = rnd(i, 11), up = t - 3 - 17 * (L / 7f * 0.7f + 0.3f * rank), home = i == 5 ? t - 68 : t - 55 - 13 * frac(rank * 7.3f), funnel = 1 - open;
-            float a = ease(up / 8), h = smooth(home / (i == 5 ? 9 : 8)); if (up <= 0 || h >= 1) continue;
-            float g = TAU * (k + 0.5f * (L % 2)) / per + spin * (1 + 0.05f * L) + 0.2f * rank, r = mix(1.35f + 0.42f * L, R * (1 - 0.055f * L - 0.10f * (L % 2)) * (0.8f + 0.4f * rank), open), y = mix(1.50f + 0.90f * L, 0.75f + 0.80f * L, open) + 0.35f * open * sin(g * 2 + L) + 0.25f * (rank - 0.5f);
-            float hx = (rank - 0.5f) * 1.1f, hy = 0.45f + 1.0f * rnd(i, 12), hz = -0.60f, S = mix(0.30f, mix(0.62f + 0.115f * L, 1.62f, open) + 0.15f * beat, a) * mix(1, 0.24f, h), go = a * (1 - h), rise = 1.6f * sin(PI * a) * (1 - a) + 2.2f * sin(PI * h) * (i == 5 ? 1.5f : 0.6f);
-            float x = mix(hx, sin(g) * r, go), z = mix(hz, cos(g) * r, go); y = mix(hy, y, go) + rise;
-            at(x, y, z); yaw(mix(PI, g, go) + 0.55f * open * go); pitch(mix(0.12f, mix(-0.42f, 0.10f + 0.16f * L / 7f, open), go) + 0.35f * beat * open); roll((0.35f + 0.75f * open) * go + 0.05f * sin(t * 1.7f + i) + 5 * h * (1 - h)); size(S); bright = 1.06f; show(m, TemplarModels.SCALE, TemplarModels.SCALE_AT, 0);
+        int rows = m.some(7, 6); float R = reach(t), open = flat(t), lift = raised(t), beat = 0; for (int b : BEAT) beat = Math.max(beat, t > b - 1.5f ? (float) Math.exp(-(t - b + 1.5f) * 0.30f) : 0);
+        for (int k = 0; k < 3; k++) for (int j = 0; j < rows; j++) for (int c = 0; c < 3; c++) {
+            boolean last = k == 0 && j == rows - 1 && c == 1; int i = k * 40 + j * 3 + c; float s = (j + (c == 1 ? 0.55f : 0)) / (rows - 0.45f), rank = rnd(i, 11), up = t - 2.5f - 12 * s - 2.5f * rank, home = last ? t - 68 : t - 54 - 9 * (1 - s) - 4 * rank;
+            float a = ease(up / 7), h = smooth(home / (last ? 9 : 8)); if (up <= 0 || h >= 1) continue;
+            tail(k, Math.min(1, s + 0.04f), t, R, open, lift); float x = P[0], y = P[1], z = P[2]; tail(k, Math.max(0, s - 0.04f), t, R, open, lift); float dx = P[0] - x, dy = P[1] - y, dz = P[2] - z; tail(k, s, t, R, open, lift); x = P[0]; y = P[1]; z = P[2];
+            float low = mix(1, duck(m, x, z), open); y *= low; float l = Math.max(1e-4f, len(dx, dy, dz)); dx /= l; dy /= l; dz /= l;
+            // up of the tail: the sky when it lies, away from the knight's axis while it stands
+            float o1 = Math.max(1e-4f, (float) Math.sqrt(x * x + z * z)), nx = x / o1 * (1 - open), ny = open, nz = z / o1 * (1 - open), d = nx * dx + ny * dy + nz * dz; nx -= d * dx; ny -= d * dy; nz -= d * dz; l = Math.max(1e-4f, len(nx, ny, nz)); nx /= l; ny /= l; nz /= l;
+            float sx = dy * nz - dz * ny, sy = dz * nx - dx * nz, sz = dx * ny - dy * nx, w = (c - 1) * mix(0.95f, 1.12f, open), cw = cos(w), sw = sin(w), Nx = nx * cw + sx * sw, Ny = ny * cw + sy * sw, Nz = nz * cw + sz * sw;
+            float thick = mix(0.34f, 0.62f, open) * (1 - 0.75f * s * s), S = mix(1.40f, 2.05f, open) * (0.86f + 0.35f * sin(PI * s) - 0.40f * s * s) * (c == 1 ? 1 : 0.94f) + 0.18f * beat, go = a * (1 - h), rise = 1.4f * sin(PI * a) * (1 - a) + 2.2f * sin(PI * h) * (last ? 1.5f : 0.6f);
+            float tilt = 0.30f + 0.16f * beat + 0.03f * sin(t * 1.3f + i), ct = cos(tilt), st = sin(tilt), ux = dx * ct - Nx * st, uy = dy * ct - Ny * st, uz = dz * ct - Nz * st, fx = Nx * ct + dx * st, fy = Ny * ct + dy * st, fz = Nz * ct + dz * st;
+            S *= 0.45f + 0.55f * low; thick *= low; float hx = (rank - 0.5f) * 1.1f, hy = 0.45f + 1.0f * rnd(i, 12), hz = -0.60f; S = mix(0.30f, S, a) * mix(1, 0.20f, h);
+            at(mix(hx, x + Nx * thick, go), Math.max(0.1f, mix(hy, y + Ny * thick, go) + rise), mix(hz, z + Nz * thick, go));
+            F[0] = uy * fz - uz * fy; F[1] = uz * fx - ux * fz; F[2] = ux * fy - uy * fx; F[3] = ux; F[4] = uy; F[5] = uz; F[6] = fx; F[7] = fy; F[8] = fz; if (go < 1) { yaw(2.2f * (1 - go)); roll(5 * h * (1 - h) + 2.5f * a * (1 - a)); }
+            size(S); bright = (c == 1 ? 1.14f : 1.0f) + 0.12f * beat; show(m, TemplarModels.SCALE, TemplarModels.SCALE_AT, 0);
         }
-        bright = 1;
-        for (int b = 0; b < 3; b++) {                             // every beat: a gust that takes dust, sods and golden sparks along
+        for (int b = 0; b < 3; b++) {                             // every beat: the three tails hit the ground, dust and sods along them, and a gust to the edge
             float e = t - BEAT[b] + 1, q = e / 13; if (q <= 0 || q >= 1) continue; float r0 = b == 0 ? 1.8f : b == 1 ? 4 : 6.4f, r1 = b == 0 ? 5.4f : b == 1 ? 8.2f : 10.6f, k = ease(q * 1.4f); int N = m.some(13 + 3 * b, 7);
             for (int i = 0; i < N; i++) { float g = TAU * (i + 0.37f * b) / N, r = mix(r0, r1, k), c = cos(g + 0.5f * k), s = sin(g + 0.5f * k); puff(m, c * r, 0.45f + 0.7f * k, s * r, 0.65f + 0.8f * k, i * 1.7f + q, DUST, 0.9f * (1 - q)); clod(m, i, c * r0, s * r0, c, s, r1 - r0, 1.7f + rnd(i, b), 0.55f, q); }
         }
@@ -442,6 +456,10 @@ final class TemplarMoves {
 
     // ================================================================== One Barrel of Dragon Oil
     private static final float KEG = 2.15f;
+    /** 1 = as high as it is, less = it stands between your eye and the knight and stays low, so that you see them. */
+    private static float duck(MagicMesh m, float x, float z) {
+        float ex = m.eye(0), ez = m.eye(2), l = Math.max(1e-3f, (float) Math.sqrt(ex * ex + ez * ez)), on = (x * ex + z * ez) / l, off = Math.abs(x * ez - z * ex) / l; return 1 - 0.74f * smooth((2.9f - off) / 1.1f) * smooth((on - 0.2f) / 0.8f) * smooth((l - on) / 2);
+    }
     private static void barrel(MagicMesh m, float t) {
         if (t <= 0) return;
         final float hit = 17.4f; float drop = clamp(t / 4.4f), y = 5.2f * (1 - drop * drop) + 0.28f * Math.abs(sin(clamp((t - 4.4f) / 4) * PI)) * (t > 4.4f ? 1 : 0), tilt = t > 4.4f && t < 12 ? 0.10f * sin((t - 4.4f) * 1.4f) * (float) Math.exp(-(t - 4.4f) * 0.35f) : 0, e = t - hit;
@@ -450,22 +468,30 @@ final class TemplarMoves {
             for (int i = 0; i < 4; i++) { push(); yaw(PI * 0.5f * i); show(m, TemplarModels.BARREL, TemplarModels.BARREL_AT, 3); pop(); } push(); shift(0, 1.99f, 0); show(m, TemplarModels.BARREL, TemplarModels.BARREL_AT, 1); pop(); for (int i = 0; i < 4; i++) { float h = i == 0 ? 0.22f : i == 1 ? 0.66f : i == 2 ? 1.44f : 1.88f, r = i == 0 || i == 3 ? 0.80f : 0.90f; push(); shift(0, h, 0); size(r, 1, r); show(m, TemplarModels.BARREL, TemplarModels.BARREL_AT, 2); pop(); }
             if (t > 4) for (int i = 0; i < 10; i++) { float q = (t - 4.2f) / 9, g = TAU * i / 10; if (q > 0 && q < 1) puff(m, cos(g) * (0.8f + 1.3f * ease(q)), 0.25f + 0.3f * q, KEG + sin(g) * (0.8f + 1.3f * ease(q)), 0.35f + 0.45f * q, i, DUST, 1 - q); }
         } else if (e < 32) {
-            float gone0 = clamp((t - 34) / 9);
-            for (int i = 0; i < 10; i++) {                        // the staves fly apart like a flower and lie where they fall
-                float g = TAU * i / 10, v = 0.85f + 0.5f * rnd(i, 2), q = e * v, r = 0.3f + 3.7f * v * ease(e / 15), h = Math.max(0.10f, 1.0f + 0.62f * q - 0.050f * q * q), air = h > 0.11f ? 1 : 0, turn = Math.min(e, 13f) * (0.30f + 0.2f * rnd(i, 3)); at(sin(g) * r, h, KEG + cos(g) * r); yaw(g); pitch(mix(1.5708f, -turn, air)); roll((rnd(i, 4) - 0.5f) * 2 * Math.min(1, e / 5)); shift(0, -1.05f, -0.8f); gone = gone0; show(m, TemplarModels.BARREL, TemplarModels.BARREL_AT, 0); }
-            for (int i = 0; i < 4; i++) { float g = i * 1.7f + 0.6f, r = 4.6f * ease(e / 14), h = 1.2f + 0.62f * e - 0.047f * e * e; if (h < 0.1f) h = 0.1f; at(sin(g) * r, h, KEG + cos(g) * r); yaw(g); pitch(Math.min(e, 14) * 0.45f); roll(e < 14 ? e * 0.2f : 0); size(0.85f * (1 + 0.2f * sin(e)), 1, 0.85f); gone = gone0; show(m, TemplarModels.BARREL, TemplarModels.BARREL_AT, 2); }
+            float gone0 = clamp((t - 38) / 9), lean = 0.62f * spring(e / 7), apart = 0.12f + 0.75f * ease(e / 8);
+            for (int h = 0; h < 2; h++) {                         // split down the middle: the two halves fall open like an egg and stay standing in the fire, the burnt-in dragons on them
+                float mid = PI * (0.5f + h) - 0.314f; at(0, 0, KEG); yaw(PI + mid); shift(0, 0, apart + 0.68f); pitch(-lean); shift(0, 0, -0.68f); size(1.05f); gone = gone0;
+                for (int i = 0; i < 5; i++) { push(); yaw(TAU * (i + 5 * h) / 10 - mid); show(m, TemplarModels.BARREL, TemplarModels.BARREL_AT, 0); pop(); }
+                push(); yaw(PI * (0.5f + h) - mid); show(m, TemplarModels.BARREL, TemplarModels.BARREL_AT, 3); pop();
+            }
+            float q0 = clamp(e / 15), ly = 2.1f + 0.72f * e - 0.052f * e * e; if (ly > 0.1f || e < 6) { at(-2.6f * q0, Math.max(0.1f, ly), KEG + 1.8f * q0); pitch(e * 0.5f); roll(e * 0.3f); gone = gone0; show(m, TemplarModels.BARREL, TemplarModels.BARREL_AT, 1); }
+            for (int i = 0; i < 4; i++) { float g = i * 1.7f + 0.6f, r = 5.2f * ease(e / 14), h = 1.2f + 0.62f * e - 0.047f * e * e; if (h < 0.1f) h = 0.1f; at(sin(g) * r, h, KEG + cos(g) * r); yaw(g); pitch(Math.min(e, 14) * 0.45f); roll(e < 14 ? e * 0.2f : 0); size(0.85f * (1 + 0.2f * sin(e)), 1, 0.85f); gone = gone0; show(m, TemplarModels.BARREL, TemplarModels.BARREL_AT, 2); }
             float hang = clamp(e / 2.2f), burn = clamp((e - 2.4f) / 3); if (burn < 1) for (int i = 0; i < 9; i++) {      // the oil: for a breath it hangs there, a splash with fingers
                 float g = TAU * i / 9 + 0.3f, c = cos(g), s = sin(g), far = (1.5f + 0.9f * rnd(i, 5)) * ease(hang) + 0.3f * burn, high = (1.7f + 1.3f * rnd(i, 6)) * ease(hang);
                 for (int j = 0; j <= 5; j++) { float u = j / 5f, r = far * u * (0.55f + 0.45f * u), h = 0.7f + high * (u * 1.6f - 0.6f * u * u) - 0.1f * e * u, th = (j == 0 ? 0.34f : j == 1 ? 0.30f : j == 2 ? 0.20f : j == 3 ? 0.13f : j == 4 ? 0.24f : 0.05f) * (1 - burn); for (int k = 0; k <= 5; k++) { float b = TAU * k / 5, q = cos(b) * th, w0 = sin(b) * th * (j == 5 ? 0.3f : 1); m.node(c * r - s * q, h + w0, KEG + s * r + c * q, (64.5f + 31 * k / 5f) / 256, (48.5f + 15 * (j % 2)) / 256, alpha(shade(0xFFC8E8D0, 0.72f + 0.42f * sin(b)), 0.97f)); } } m.net(KIT, false, 6); }
         }
-        float f = t - 19.2f; if (f > 0 && f < 20) {               // it catches: thick folds of fire run outwards, the crest licks over and curls under
-            float k = ease(f / 15), on = 1 - smooth((f - 10) / 9), H = 3.5f * spring(f / 4) * (1 - 0.45f * smooth((f - 7) / 10)); 
-            for (int i = 0, n = m.some(22, 13); i < n; i++) { float g = TAU * (i + 0.25f) / n, c = sin(g), s = cos(g), q = frac(f * 0.07f + i * 0.31f), x = c * 6.5f * k, z = mix(KEG, 0, k) + s * 6.5f * k, near = smooth(((float) Math.sqrt(x * x + z * z) - 0.9f) / 1.8f), h = H * mix(0.15f, 1, near) * (0.62f + 0.22f * rnd(i, 5)); lick(m, (i * 2 + (int) (f * 0.3f)) % 3, x, -0.35f, z, c * 0.2f, h * (0.9f + 0.2f * sin(q * TAU)), s * 0.2f, c * 0.35f * h, 0, s * 0.35f * h, 0.62f * h, on, i % 2 == 1); }
-            for (int i = 0, n = m.some(27, 15); i < n; i++) { float g = TAU * i / n + 0.12f * sin(i * 5), c = sin(g), s = cos(g), q = frac(f * 0.09f + i * 0.41f), x = c * 7.1f * k, z = mix(KEG, 0, k) + s * 7.1f * k, near = smooth(((float) Math.sqrt(x * x + z * z) - 0.9f) / 1.8f), h = H * mix(0.15f, 1, near) * (0.75f + 0.5f * rnd(i, 4)); lick(m, (i + (int) (f * 0.3f + i * 0.6f)) % 3, x + c * 0.22f * H, -0.3f, z + s * 0.22f * H, c * 0.3f, 0.85f * h * (0.85f + 0.25f * sin(q * TAU)), s * 0.3f, c * 0.55f * h * (0.4f + q), -0.12f * h, s * 0.55f * h * (0.4f + q), 0.36f * h, on, i % 2 == 0); }
-            for (int i = 0, n = m.some(24, 13); i < n; i++) { float g = TAU * (i + 0.5f) / n + 0.1f * sin(i * 7), c = sin(g), s = cos(g), q = frac(f * 0.10f + i * 0.37f), x = c * 7.1f * k, z = mix(KEG, 0, k) + s * 7.1f * k, near = smooth(((float) Math.sqrt(x * x + z * z) - 0.9f) / 1.8f), h = H * mix(0.15f, 1, near); lick(m, i % 3, x - c * 0.04f * h, h * (0.38f + 0.15f * rnd(i, 3)), z - s * 0.04f * h, c * 0.12f * h, 0.95f * h * (0.65f + 0.45f * q), s * 0.12f * h, c * 0.60f * h, -0.40f * h * q, s * 0.60f * h, 0.30f * h, on * (1 - q * q * 0.7f), i % 2 == 0); }
+        float f = t - 18.4f; if (f > 0 && f < 26) {               // it catches: a crown of twelve great flames runs outwards and leaves its middle empty; runners of burning oil lead out to them
+            float k = ease(f / 14), on = 1 - smooth((f - 15) / 9), H = 4.5f * spring(f / 3.2f) * (1 - 0.30f * smooth((f - 8) / 12)), back = mix(KEG, 0, k), R = 0.9f + 5.9f * k;
+            for (int i = 0; i < 12; i++) {
+                float g = TAU * (i + 0.5f) / 12, c = sin(g), s = cos(g), x = c * R, z = back + s * R, near = smooth(((float) Math.sqrt(x * x + z * z) - 1.3f) / 1.6f) * duck(m, x, z), beat = 0.92f + 0.12f * sin(t * 0.55f + i * 2.1f), h = H * near * beat * (i % 2 == 0 ? 1 : 0.80f); int kind = (i + (int) (f * 0.25f + i * 0.37f)) % 3;
+                lick(m, kind, x, -0.30f, z, c * 0.25f * h, h, s * 0.25f * h, c * 0.42f * h, -0.10f * h, s * 0.42f * h, 0.42f * h, on, i % 2 == 0);
+                lick(m, (kind + 1) % 3, x + s * 0.55f - c * 0.5f, -0.25f, z - c * 0.55f - s * 0.5f, c * 0.2f * h, 0.62f * h, s * 0.2f * h, c * 0.30f * h, 0, s * 0.30f * h, 0.27f * h, on, i % 2 == 1);
+            }
+            for (int i = 0, n = m.some(24, 14); i < n; i++) { float g = TAU * i / n, c = sin(g), s = cos(g), q = frac(f * 0.09f + i * 0.41f), x = c * (R + 0.5f), z = back + s * (R + 0.5f), near = smooth(((float) Math.sqrt(x * x + z * z) - 1.0f) / 1.5f), h = (0.9f + 0.5f * rnd(i, 4)) * near * clamp(f / 2); lick(m, i % 3, x, -0.2f, z, c * 0.5f, h * (0.8f + 0.3f * sin(q * TAU)), s * 0.5f, c * 0.6f * q, -0.2f, s * 0.6f * q, 0.42f * h, on, i % 2 == 0); }
+            for (int i = 0; i < 10; i++) { float g = TAU * (i + 0.25f) / 10, c = sin(g), s = cos(g), q = clamp(f / 9 - 0.25f * rnd(i, 7)), r0 = mix(0.7f, R * 0.72f, smooth(q)), l0 = 2.3f * smooth(f / 3) * (1 - smooth((f - 9) / 6)); if (l0 > 0.05f) lick(m, i % 3, c * r0, 0.16f, KEG * (1 - 0.7f * q) + s * r0, c * l0, 0.45f, s * l0, 0, 0.5f, 0, 0.42f, on * clamp(l0), i % 2 == 0); }
         }
-        if (f > 4) for (int i = 0, n = m.some(12, 7); i < n; i++) { float q = (f - 4 - 7 * rnd(i, 14)) / 14, g = i * 2.4f, r = 1.6f + 4.2f * rnd(i, 15); if (q > 0 && q < 1) puff(m, cos(g) * r, 1.4f + 2.8f * ease(q), sin(g) * r + 0.6f, 0.5f + 0.8f * q, i, i % 2 == 0 ? SMOG : 0xFF3E5E50, 0.75f * (1 - q) * smooth(q * 6)); }
-        if (f > 11) for (int i = 0; i < 9; i++) { float on = smooth((f - 11 - 2 * rnd(i, 21)) / 3) * (1 - smooth((t - 41 - 6 * rnd(i, 22)) / 5)), g = TAU * i / 9 + 0.05f * f * (i % 2 == 0 ? 1 : -1), r = 3.4f + 2.6f * rnd(i, 23) + 0.05f * f, q = frac(t * 0.13f + i * 0.4f); lick(m, (i + (int) (t * 0.25f)) % 3, cos(g) * r, -0.12f, sin(g) * r, -sin(g) * 0.4f, (1.0f + 0.35f * sin(t * 0.8f + i * 2)) * on, cos(g) * 0.4f, -sin(g) * 0.5f * q, -0.2f, cos(g) * 0.5f * q, 0.42f * on, on, i % 2 == 0); }
+        if (f > 4) for (int i = 0, n = m.some(12, 7); i < n; i++) { float q = (f - 4 - 9 * rnd(i, 14)) / 15, g = i * 2.4f, r = 5.0f + 2.2f * rnd(i, 15); if (q > 0 && q < 1) puff(m, cos(g) * r, 2.6f + 3.0f * ease(q), sin(g) * r, 0.6f + 0.9f * q, i, i % 2 == 0 ? SMOG : 0xFF3E5E50, 0.75f * (1 - q) * smooth(q * 6)); }
+        if (f > 15) for (int i = 0; i < 9; i++) { float on = smooth((f - 15 - 2 * rnd(i, 21)) / 3) * (1 - smooth((t - 44 - 4 * rnd(i, 22)) / 4)), g = TAU * i / 9 + 0.05f * f * (i % 2 == 0 ? 1 : -1), r = 5.0f + 2.4f * rnd(i, 23) + 0.05f * f, q = frac(t * 0.13f + i * 0.4f); lick(m, (i + (int) (t * 0.25f)) % 3, cos(g) * r, -0.12f, sin(g) * r, -sin(g) * 0.4f, (1.7f + 0.35f * sin(t * 0.8f + i * 2)) * on, cos(g) * 0.4f, -sin(g) * 0.5f * q, -0.2f, cos(g) * 0.5f * q, 0.66f * on, on, i % 2 == 0); }
         float b = e / 5; if (b > 0 && b < 1) { m.light(0, 1.3f, KEG, 2.6f * (1 - b), 0xFFB8FFC0, 1 - b); for (int i = 0; i < 8; i++) { float g = TAU * i / 8 + 0.2f; lick(m, 5, sin(g) * 1.6f * b, 1.5f + cos(i * 2) * 1.4f * b, KEG + cos(g) * 1.6f * b, sin(g) * 1.3f, cos(i * 2), cos(g) * 1.3f, 0, -0.4f, 0, 0.12f * (1 - b), 1, false); } }
     }
 
@@ -474,6 +500,7 @@ final class TemplarMoves {
     /** The necklace: u -1..1 from the right end over the breast to the left end, into P. */
     private static void hung(float u, float t, float size, float wide) { float a = u * 2.05f + 0.28f * sin(t * 0.22f), r = 1.75f * wide; P[0] = sin(a) * r * size; P[2] = (0.25f + cos(a) * r * 0.82f) * size; P[1] = mix(1.45f, 2.75f + 1.05f * (1 - cos(u * 2.05f)) - 0.35f * (wide - 1) * 4 * (1 - Math.abs(u)), size); }
     private static void string(MagicMesh m, float t) {
+        gone = 0; bright = 1; burns = true;
         final float tear = 14.5f; float size = spring((t - 0.5f) / 8), pull = smooth((t - 8) / 5), creak = pull * (t < tear ? 1 : 0), wide = 1 + 0.16f * pull + 0.012f * creak * sin(t * 5), rip = t - tear; int foes = m.places < 0 ? 5 : m.places == 0 ? 0 : m.foes(), n = 9;
         if (t < 30) for (int i = 0; i < 16; i++) {                // the string; when it tears in the middle its halves whip back and fall
             float u0 = -1 + i / 8f, u1 = u0 + 0.125f; if (rip > 11) break; hung(u0, Math.min(t, tear), size, wide); float x0 = P[0], y0 = P[1], z0 = P[2]; hung(u1, Math.min(t, tear), size, wide); float x1 = P[0], y1 = P[1], z1 = P[2];
