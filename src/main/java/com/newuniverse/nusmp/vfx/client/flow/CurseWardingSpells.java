@@ -15,7 +15,7 @@ final class CurseWardingSpells extends MagicArt {
     @Override String[] pages() { return PAGES; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -1.5f;
-        switch (spell) { case STRIKE -> strike(m, t, dur, len); case EATER -> maw(m, t, dur, len); case STEP -> step(m, t, dur, len); case CHANT -> chant(m, t, dur, len); case TRANSFER -> transfer(m, t, dur, len);
+        switch (spell) { case STRIKE -> strike(m, t, dur, len); case EATER -> maw(m, t, dur, len); case STEP -> { step(m, t, dur, len); OwnEye.glimpse(m, t, len, 1.6f); } case CHANT -> chant(m, t, dur, len); case TRANSFER -> transfer(m, t, dur, len);
             case MIRROR -> reflect(m, t, dur, len); case SLAVE -> leash(m, t, dur, len); case EXPLODE -> dart(m, t, dur, len); case SEVER -> snip(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
@@ -27,7 +27,7 @@ final class CurseWardingSpells extends MagicArt {
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         G = -0.97f;
         switch (spell) { case STRIKE -> clamped(m, t, dur, p); case EATER -> bite(m, t, dur, p); case CLEANSE -> unwind(m, t, dur, p); case CHANT -> ear(m, t, dur); case TRANSFER -> sink(m, t, dur);
-            case MIRROR -> flash(m, t, dur, p); case WARD -> flash(m, t, dur, p); case DECAY -> spill(m, t, dur, p); case EXPLODE -> swell(m, t, dur, p); case UNDYING -> flare(m, t, dur);
+            case MIRROR -> { flash(m, t, dur, p); OwnEye.round(m, G); } case WARD -> flash(m, t, dur, p); case DECAY -> spill(m, t, dur, p); case EXPLODE -> swell(m, t, dur, p); case UNDYING -> flare(m, t, dur);
             case SEVER -> cut(m, t, dur); case QUICKEN -> quicken(m, t, dur); case DETONATE -> detonate(m, t, dur); default -> { return false; } } return true;
     }
     @Override float blow(int spell, float dur) { return switch (spell) { case ULTIMATE -> dur > 230 ? 190 : -1; default -> -1; }; }
