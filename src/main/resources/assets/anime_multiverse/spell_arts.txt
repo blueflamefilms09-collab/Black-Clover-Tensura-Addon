@@ -466,26 +466,6 @@ skyfall_blades SWORD_FX3=hide KOTO_SWORDS=hide MAGIC_CIRCLE=hide +zone@24*3:62
 summon_demon_dweller MAGIC_CIRCLE=hide +front:26
 summon_demon_destroyer MAGIC_CIRCLE=hide +front:26
 ultimate_sword WEAPON_CONSTRUCTS=hide KOTO_SWORDS=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-150:226
-@ briar book_briar
-briar_strike BLOOM_STRIKE=cast:+20 MAGIC_CIRCLE_EXPLOSION=burst*1.5:20
-thorn_lash BLOOM_LASH=cast:26
-creeping_vines BLOOM_VINES=cast*0.9:74 +zone@18*3.2:74 +run@2:74
-bleeding_thorn_wall BLOOM_WALL=front*3.5
-rose_scent BLOOM_SCENT=zone:84
-thorn_reflect BLOOM_COAT=zone
-briar_leap BLOOM_LEAP=cast BLOOM_LAND=zone*3.2:32
-briar_garden BLOOM_GARDEN=zone +run@20:40
-corpse_hunting_briar_tree BLOOM_VINES=cast BLOOM_TREE=zone*3
-rose_garden_bloom BLOOM_ROSES=zone
-blue_rose_paradise BLUE_ROSE_PARADISE=zone*0.667 +run@22:40
-scarlet_braided_spear BLOOM_SPEAR=cast:34
-thorn_spike_row BLOOM_SPIKES=cast
-thorn_javelin BLOOM_JAVELIN=cast MAGIC_CIRCLE_EXPLOSION=hide
-bramble_cage BLOOM_CAGE=zone +run@16:40
-briar_whirl BLOOM_WHIRL=burst
-healing_rose BLOOM_HEAL=zone
-wild_rose_thicket BLOOM_THICKET=zone +run@24:40
-queen_of_briars BLOOM_QUEEN=burst:1200 BLOOM_LASH=cast
 @ star book_star
 star_shot STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
 starfall STAR_MAGIC=zone*3
@@ -676,3 +656,23 @@ lullaby_blossom PLANT_FX2=zone +cast@16>:40
 ultimate_plant PLANT_FX2=hide PLANT_FX3=hide +front~s:282
 mimosa_princess_healing_robe PLANT_FX1=cast:40 PLANT_FX3=burst:160 PLANT_FX2=hide
 blossom_dress PLANT_FX3=burst:34
+@ briar book_briar
+briar_strike BLOOM_STRIKE=cast:+20 MAGIC_CIRCLE_EXPLOSION=burst*1.5:20
+thorn_lash BLOOM_LASH=cast:26
+creeping_vines BLOOM_VINES=cast*0.9:74 +zone@18*3.2:74 +run@2:74
+bleeding_thorn_wall BLOOM_WALL=front*3.5
+rose_scent BLOOM_SCENT=zone:84
+thorn_reflect BLOOM_COAT=zone
+briar_leap BLOOM_LEAP=cast BLOOM_LAND=zone*3.2:32
+briar_garden BLOOM_GARDEN=zone +run@20:40
+corpse_hunting_briar_tree BLOOM_VINES=cast BLOOM_TREE=zone*3
+rose_garden_bloom BLOOM_ROSES=zone
+blue_rose_paradise BLUE_ROSE_PARADISE=zone*0.667 +run@22:40
+scarlet_braided_spear BLOOM_SPEAR=cast:34
+thorn_spike_row BLOOM_SPIKES=cast
+thorn_javelin BLOOM_JAVELIN=cast MAGIC_CIRCLE_EXPLOSION=hide
+bramble_cage BLOOM_CAGE=zone +run@16:40
+briar_whirl BLOOM_WHIRL=burst
+healing_rose BLOOM_HEAL=zone
+wild_rose_thicket BLOOM_THICKET=zone +run@24:40
+queen_of_briars BLOOM_QUEEN=burst:1200 BLOOM_LASH=cast
