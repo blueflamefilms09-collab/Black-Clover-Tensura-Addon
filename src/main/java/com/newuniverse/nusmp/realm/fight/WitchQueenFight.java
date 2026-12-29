@@ -4,6 +4,7 @@ import com.newuniverse.nusmp.particle.fx.Fx;
 import com.newuniverse.nusmp.particle.fx.FxOld;
 import com.newuniverse.nusmp.particle.fx.FxThemes;
 import com.newuniverse.nusmp.labyrinth.mega.guard.LabyrinthGuardianEntity;
+import com.newuniverse.nusmp.thread.RougeRules;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -18,9 +19,11 @@ import net.minecraft.ChatFormatting;
 import org.joml.Vector3f;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -35,7 +38,7 @@ public final class WitchQueenFight {
 
     private enum Move { SCYTHE, SCAFFOLD, PUPPET }
 
-    private static final class State { long nextAt = -1, landAt = -1, shieldAt = -1; boolean yielded, waterHit; long lastStrip = -100000; float puppetHp; Move move; int turn; boolean release, cocoon; double ax, az, dx, dz; UUID puppet; }
+    private static final class State { long nextAt = -1, landAt = -1, shieldAt = -1; boolean yielded, waterHit; long lastStrip = -100000; float puppetHp; Move move; int turn; boolean release, cocoon; double ax, az, dx, dz; UUID puppet; final Set<UUID> fighters = new LinkedHashSet<>(); }
 
     private static final int MAX_STATES = 4;
     private static final Map<UUID, State> STATES = new LinkedHashMap<>() {
@@ -45,13 +48,20 @@ public final class WitchQueenFight {
 
     public static void forget(UUID id) { STATES.remove(id); }
 
+    /** The Queen fell: who fought her (hit her, or stood in the fight), at most {@link WitchFightRules#MAX_TARGETS}. Her fight is forgotten, so one victory pays once. */
+    public static Set<UUID> takeFighters(UUID queen) {
+        State s = STATES.remove(queen);
+        return s == null ? Set.of() : s.fighters;
+    }
+
     private static boolean counters() { return com.newuniverse.nusmp.realm.RealmConfig.get(com.newuniverse.nusmp.realm.RealmConfig.WITCH_COUNTERS); }
 
     /** 5.50.0: called when the Queen is hit by a player. A wet attacker (water magic) strips one Crow shield (at most every six seconds) and weakens her next Blood Cocoon. */
     public static void onHit(LabyrinthGuardianEntity q, ServerPlayer by) {
-        if (!counters() || by == null || !by.isInWaterRainOrBubble()) return;
-        State s = STATES.get(q.getUUID());
-        if (s == null) return;
+        if (by == null) return;
+        State s = STATES.computeIfAbsent(q.getUUID(), k -> new State());
+        if (!by.isCreative()) RougeRules.join(s.fighters, by.getUUID(), WitchFightRules.MAX_TARGETS);
+        if (!counters() || !by.isInWaterRainOrBubble()) return;
         long now = q.level().getGameTime();
         s.waterHit = true;
         if (WitchFightRules.waterStripDue(s.lastStrip, now) && q.hasEffect(MobEffects.ABSORPTION)) { q.removeEffect(MobEffects.ABSORPTION); s.lastStrip = now; }
@@ -62,6 +72,7 @@ public final class WitchQueenFight {
         List<ServerPlayer> foes = new ArrayList<>();
         for (ServerPlayer p : here) if (p.isAlive() && !p.isSpectator() && !p.isCreative() && p.distanceToSqr(q) <= WitchFightRules.RANGE * WitchFightRules.RANGE && foes.size() < WitchFightRules.MAX_TARGETS) foes.add(p);
         State s = STATES.computeIfAbsent(q.getUUID(), k -> new State());
+        for (ServerPlayer p : foes) RougeRules.join(s.fighters, p.getUUID(), WitchFightRules.MAX_TARGETS);
         if (s.yielded) return;                                                                            // 5.49.0: she has conceded and no longer fights; the last blow is the players' (her drops and quest credit follow it)
         if (com.newuniverse.nusmp.realm.RealmConfig.get(com.newuniverse.nusmp.realm.RealmConfig.QUEEN_YIELD) && !foes.isEmpty() && q.getHealth() / Math.max(1f, q.getMaxHealth()) < WitchFightRules.YIELD_BELOW) {
             s.yielded = true;

@@ -74,6 +74,7 @@ public final class MultiverseCommands {
             return ok(ctx, "Gave " + p.getName().getString() + " an unbound copy of " + book.owner + "'s grimoire.");
         }
         if (GrimoirePages.grimoireOf(p).isPresent()) return fail(ctx, p.getName().getString() + " already has a grimoire. /multiverse ceremony reset first, or add 'copy'.");
+        if (com.newuniverse.nusmp.charter.CanonLock.refuses(p, book)) return fail(ctx, book.owner + "'s grimoire was not bound: it already has a master (/multiverse canon master show, release, hand) or the player's inventory is full.");
         MagicType magic = MagicType.byName(book.magic);
         GrimoireCover cover = GrimoireCover.byName(book.cover, 3);
         GrimoireAcceptance.grantExact(p, cover, magic, cover.isForbidden()
@@ -92,6 +93,7 @@ public final class MultiverseCommands {
         root.then(com.newuniverse.nusmp.guide.GuideBook.node());                                                            // 7.9.0: /multiverse guidebook give|reset (admin)
         root.then(com.newuniverse.nusmp.hall.HallServer.admin());                                                            // 7.52.0: /multiverse hall_grimoires
         root.then(com.newuniverse.nusmp.realm.RealmCommand.node());                                                          // 5.33.0: /multiverse realm status|enter|home|tear|boss
+        root.then(com.newuniverse.nusmp.thread.RougeCommand.node());   // /multiverse rouge open|close|roll <player> (admin)
         root.then(com.newuniverse.nusmp.elf.ElfCommand.node());   // 5.47.0: /multiverse elves status|join|decline|bond|release|start|stop
         d.register(com.newuniverse.nusmp.relics.RelicCommands.unattuneNode("unattune"));                                   // 5.32.0: /unattune [all|powers] for every player
 

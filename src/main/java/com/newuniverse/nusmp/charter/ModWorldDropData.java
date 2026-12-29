@@ -22,6 +22,8 @@ public final class ModWorldDropData extends SavedData {
     private static final org.slf4j.Logger LOG = LogUtils.getLogger();
 
     private final DropLedger ledger = new DropLedger();
+    /** The owner of record of each character grimoire (by CanonBook id): the first player who bound it. See {@link CanonLock}. */
+    private final DropLedger masters = new DropLedger();
     /** The in-game day (from 1) as of the last {@link #get}; the day a claim made through the three-argument {@code markDropped} is written with. */
     private long day = 1L;
 
@@ -62,6 +64,36 @@ public final class ModWorldDropData extends SavedData {
     /** The Unique Guardian's door: the one grimoire of this boss is gone for good, so the world's drop lock is cleared and the boss can leave it again (the same step as {@code /multiverse charter reset}). Null when it was not claimed. */
     public DropLedger.Claim releaseToPool(String bossId, String by) { return adminClear(bossId, by); }
 
+    // ---------------------------------------------------------------- the one-of-one character grimoires
+    public DropLedger.Claim master(String canon) { return masters.claim(canon); }
+
+    public Map<String, DropLedger.Claim> masters() { return masters.all(); }
+
+    /** The first player who binds a character grimoire becomes its owner of record; later calls change nothing. */
+    boolean markMaster(String canon, UUID player, String name) {
+        if (!masters.markDropped(canon, player, name, day)) return false;
+        setDirty();
+        return true;
+    }
+
+    /** The drop claim of a boss goes to whoever bound its grimoire. False when it is theirs already. */
+    boolean handDrop(String bossId, DropLedger.Claim master) {
+        DropLedger.Claim had = ledger.claim(bossId);
+        if (had != null && master.id().equals(had.id())) return false;
+        ledger.hand(bossId, master);
+        setDirty();
+        return true;
+    }
+
+    DropLedger.Claim clearMaster(String canon, String by) {
+        DropLedger.Claim old = masters.adminClear(canon);
+        if (old != null) {
+            setDirty();
+            LOG.warn("[anime_multiverse] The one-of-one lock of the grimoire of '{}' was cleared by {} (its master was {})", canon, by, old.name());
+        }
+        return old;
+    }
+
     // ---------------------------------------------------------------- saving
     static ModWorldDropData load(CompoundTag tag, HolderLookup.Provider provider) {
         ModWorldDropData d = new ModWorldDropData();
@@ -69,11 +101,24 @@ public final class ModWorldDropData extends SavedData {
         for (String key : tag.getAllKeys()) {
             if (!key.startsWith(CharterTable.FLAG_PREFIX) || !tag.getBoolean(key)) continue;
             String boss = key.substring(CharterTable.FLAG_PREFIX.length());
-            CompoundTag c = claims.getCompound(boss);
-            UUID who = c.hasUUID("Uuid") ? c.getUUID("Uuid") : new UUID(0L, 0L);
-            d.ledger.restore(boss, who, c.getString("Name"), c.contains("Day", Tag.TAG_ANY_NUMERIC) ? c.getLong("Day") : 0L);
+            read(d.ledger, boss, claims.getCompound(boss));
         }
+        CompoundTag masters = tag.getCompound("masters");
+        for (String canon : masters.getAllKeys()) read(d.masters, canon, masters.getCompound(canon));
         return d;
+    }
+
+    private static void read(DropLedger into, String id, CompoundTag c) {
+        UUID who = c.hasUUID("Uuid") ? c.getUUID("Uuid") : new UUID(0L, 0L);
+        into.restore(id, who, c.getString("Name"), c.contains("Day", Tag.TAG_ANY_NUMERIC) ? c.getLong("Day") : 0L);
+    }
+
+    private static CompoundTag write(DropLedger.Claim claim) {
+        CompoundTag c = new CompoundTag();
+        if (claim.id() != null) c.putUUID("Uuid", claim.id());
+        c.putString("Name", claim.name());
+        c.putLong("Day", claim.day());
+        return c;
     }
 
     @Override
@@ -82,13 +127,12 @@ public final class ModWorldDropData extends SavedData {
         CompoundTag claims = new CompoundTag();
         for (Map.Entry<String, DropLedger.Claim> e : ledger.all().entrySet()) {
             tag.putBoolean(CharterTable.FLAG_PREFIX + e.getKey(), true);                     // also for an id the table no longer knows: a claim is never dropped on save
-            CompoundTag c = new CompoundTag();
-            if (e.getValue().id() != null) c.putUUID("Uuid", e.getValue().id());
-            c.putString("Name", e.getValue().name());
-            c.putLong("Day", e.getValue().day());
-            claims.put(e.getKey(), c);
+            claims.put(e.getKey(), write(e.getValue()));
         }
         tag.put("claims", claims);
+        CompoundTag owners = new CompoundTag();
+        for (Map.Entry<String, DropLedger.Claim> e : masters.all().entrySet()) owners.put(e.getKey(), write(e.getValue()));
+        tag.put("masters", owners);
         return tag;
     }
 }

@@ -54,6 +54,7 @@ public final class CharacterSets {
     public static boolean hidden(ManasSkillInstance i, int mode) {
         if (!enabled() || !(i.getSkill() instanceof GrimoireBook b) || mode < 0 || mode >= b.familyCount()) return false;
         BookPage pg = b.page(mode);
+        if (pg != null && com.newuniverse.nusmp.thread.RougeUnlock.PAGE.equals(pg.id()) && com.newuniverse.nusmp.thread.RougeUnlock.won(i)) return false;      // Rouge won from the Witch Queen shows in a basic Thread grimoire too
         return pg != null && registry().hidden(canonOf(i), bookPath(b), pg.id(), mode == 0, CharacterSetConfig.basicHidesSignatures(), com.newuniverse.nusmp.ultimate.UltimateRegistry.isUltimatePage(pg.id()), com.newuniverse.nusmp.ultimate.UltimateConfig.showInCharacterGrimoires());      // Ultimate Magic: a character grimoire shows the Ultimate of its own attribute(s) (ultimate.showInCharacterGrimoires)
     }
 

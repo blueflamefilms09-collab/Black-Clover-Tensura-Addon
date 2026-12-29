@@ -11,9 +11,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class ThreadConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ROUGE_ENTITY, ROUGE_ON_HEAD;
+    public static final ModConfigSpec.BooleanValue ROUGE_ENTITY, ROUGE_ON_HEAD, ROUGE_FROM_QUEEN;
     public static final ModConfigSpec.IntValue ROUGE_MINUTES, ROUGE_MAX_ALLIES, ROUGE_BOSS_COOLDOWN_SECONDS, TRAP_MAX, TRAP_SECONDS, ARREST_SECONDS;
-    public static final ModConfigSpec.DoubleValue ROUGE_BIG_HIT_FRACTION, ROUGE_MANA_FLAT, ROUGE_MANA_PERCENT, REINFORCE_DRAIN;
+    public static final ModConfigSpec.DoubleValue ROUGE_BIG_HIT_FRACTION, ROUGE_MANA_FLAT, ROUGE_MANA_PERCENT, REINFORCE_DRAIN, ROUGE_CHANCE, ROUGE_CHANCE_VANESSA;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -39,6 +39,10 @@ public final class ThreadConfig {
                 .defineInRange("reinforceDrain", 1.5, 0.0, 50.0);
         ARREST_SECONDS = b.comment("Base seconds Arresting Dark Weave holds a target (the balance law shortens it for players and bosses).")
                 .defineInRange("arrestSeconds", 4, 1, 30);
+        ROUGE_FROM_QUEEN = b.comment("true: the Rouge page opens only by a roll when the Witch Queen is defeated in the Witches' Forest; every fighter with a Thread grimoire rolls once per victory, and a win is kept for good.",
+                        "false: the old way (only Vanessa's grimoire, by five Red Thread casts and half the mastery).").define("rougeFromWitchQueen", true);
+        ROUGE_CHANCE = b.comment("The chance of that roll for a normal Thread grimoire.").defineInRange("rougeChance", RougeRules.CHANCE, 0.0, 1.0);
+        ROUGE_CHANCE_VANESSA = b.comment("The chance of that roll for the holder of Vanessa's grimoire.").defineInRange("rougeChanceVanessa", RougeRules.CHANCE_VANESSA, 0.0, 1.0);
         b.pop();
         SPEC = b.build();
     }
@@ -47,6 +51,9 @@ public final class ThreadConfig {
 
     public static boolean rougeEntity() { return get(ROUGE_ENTITY); }
     public static boolean rougeOnHead() { return get(ROUGE_ON_HEAD); }
+    public static boolean rougeFromWitchQueen() { return get(ROUGE_FROM_QUEEN); }
+    public static double rougeChance() { return get(ROUGE_CHANCE); }
+    public static double rougeChanceVanessa() { return get(ROUGE_CHANCE_VANESSA); }
     public static int rougeTicks() { return get(ROUGE_MINUTES) * 1200; }
     public static int rougeMaxAllies() { return get(ROUGE_MAX_ALLIES); }
     public static int trapMax() { return get(TRAP_MAX); }

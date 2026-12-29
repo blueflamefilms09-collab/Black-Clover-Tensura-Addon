@@ -149,6 +149,7 @@ public final class CharterEvents {
     static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.getServer() == null) return;
         CharterNet.sendTo(p, ModWorldDropData.get(p.getServer()));
+        CanonLock.onLogin(p);
     }
 
     static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { CharterMirror.forget(e.getEntity().getUUID()); }

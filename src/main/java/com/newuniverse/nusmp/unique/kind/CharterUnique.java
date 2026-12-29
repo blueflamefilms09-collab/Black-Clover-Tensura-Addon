@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.unique.kind;
 
+import com.newuniverse.nusmp.charter.CanonLock;
 import com.newuniverse.nusmp.charter.CharterGrimoireItem;
 import com.newuniverse.nusmp.charter.CharterNet;
 import com.newuniverse.nusmp.charter.CharterTable;
@@ -26,7 +27,7 @@ public final class CharterUnique implements UniqueKind {
 
     @Override public boolean stamped() { return true; }
 
-    @Override public boolean exists(MinecraftServer server, String id) { return ModWorldDropData.get(server).claim(boss(id)) != null; }
+    @Override public boolean exists(MinecraftServer server, String id) { return ModWorldDropData.get(server).claim(boss(id)) != null && !CanonLock.isBound(server, boss(id)); }      // a bound grimoire is used up as an item, not lost
 
     @Override public boolean release(MinecraftServer server, String id) {
         ModWorldDropData d = ModWorldDropData.get(server);

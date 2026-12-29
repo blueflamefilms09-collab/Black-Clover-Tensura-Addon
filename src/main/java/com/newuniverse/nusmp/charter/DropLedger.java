@@ -33,6 +33,9 @@ public final class DropLedger {
     /** Loading a saved claim; same rules as {@link #markDropped} (a saved claim is never overwritten). */
     void restore(String bossId, UUID id, String name, long day) { markDropped(bossId, id, name, day); }
 
+    /** A claim follows the player who bound the grimoire (see CanonLock); package-private like {@link #adminClear}. */
+    synchronized void hand(String bossId, Claim to) { claims.put(bossId, to); }
+
     /** The operator escape hatch for a lost grimoire. Returns the claim that was removed, or null. */
     synchronized Claim adminClear(String bossId) { return bossId == null ? null : claims.remove(bossId); }
 }
