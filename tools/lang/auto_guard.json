@@ -1,0 +1,4 @@
+{
+  "anime_multiverse.autoguard.line": "Your mastery: %3$s%%. From %1$s%% on this guard has a %2$s%% chance to go up by itself when a blow or a hostile spell is about to land on you, even out of your slot, for its normal mana and recharge. Below that it works only when you cast it.",
+  "message.anime_multiverse.autoguard.up": "%s goes up by itself!"
+}

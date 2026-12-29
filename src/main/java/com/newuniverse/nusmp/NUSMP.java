@@ -58,6 +58,7 @@ public class NUSMP {
         com.newuniverse.nusmp.admin.GameRuleList.register(NeoForge.EVENT_BUS);                                  // 6.36.0 (rule 23): /multiverse rules lists every nusmp game rule
         com.newuniverse.nusmp.devil.dual.LawGuard.register(NeoForge.EVENT_BUS);                                  // 6.93.0: Tensura Law Manipulation cannot strip this mod's effects
         com.newuniverse.nusmp.skill.admin.SkillAdminSelfTests.register();
+        com.newuniverse.nusmp.book.guard.AutoGuards.init(modContainer);                                      // mastered guard spells go up by themselves (self-test autoguard.list)
         com.newuniverse.nusmp.grimoireone.OneGrimoire.init(modEventBus, modContainer);                          // the one Grimoire skill (server setting grimoire.oneSkill, self-test grimoire.one)
         com.newuniverse.nusmp.multiverse.sections.SectionService.register(NeoForge.EVENT_BUS);                  // 6.30.0: the anime sections of the Sanctuary (Black Clover first)
         com.newuniverse.nusmp.multiverse.sections.SectionSelfTests.register();
@@ -517,6 +518,7 @@ public class NUSMP {
         com.newuniverse.nusmp.thread.ThreadEffects.init();
         com.newuniverse.nusmp.thread.ThreadEffects.EFFECTS.register(modEventBus);
         modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.thread.ThreadConfig.SPEC, "anime_multiverse/thread-server.toml");
+        com.newuniverse.nusmp.charter.CanonLockSelfTests.register();                                          // self-tests canonlock.* (one-of-one character grimoires, Rouge from the Witch Queen)
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.thread.RougeFateEvents::onIncoming);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.thread.RougeFateEvents::onProjectile);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.thread.RougeFateEvents::onDeath);

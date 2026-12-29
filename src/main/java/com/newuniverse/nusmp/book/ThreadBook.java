@@ -45,6 +45,13 @@ public class ThreadBook extends GrimoireBook {
     @Override protected List<BookPage> familyPages() { return pages; }
     @Override public ResourceKey<DamageType> damageType() { return TensuraDamageTypes.MAGIC_GENERIC; }
 
+    /** Rouge's page waits for the Witch Queen, for every way a page can open (mastery, the Grimoire Tower's gift). */
+    @Override
+    public String pageBlock(ServerPlayer p, ManasSkillInstance inst, int mode) {
+        String queen = com.newuniverse.nusmp.thread.RougeUnlock.block(inst, page(mode));
+        return queen != null ? queen : super.pageBlock(p, inst, mode);
+    }
+
     /** Bind one enemy with red thread (hard control, shared lock). */
     static boolean redThread(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         LivingEntity t = target(p, 16);
@@ -78,6 +85,7 @@ public class ThreadBook extends GrimoireBook {
             t.putDouble("PX" + k, t.getDouble("PX" + (k - 1))); t.putDouble("PY" + k, t.getDouble("PY" + (k - 1))); t.putDouble("PZ" + k, t.getDouble("PZ" + (k - 1)));
         }
         t.putDouble("PX0", p.getX()); t.putDouble("PY0", p.getY()); t.putDouble("PZ0", p.getZ());
+        com.newuniverse.nusmp.thread.RougeUnlock.tick(i, p);
         ThreadSpells.reinforceTick(i, p);                                  // 1.43.0: the Mana Skin's upkeep and buffs
         if (t.getBoolean("RougeArmed") && !ThreadConfig.rougeEntity()) RougeCat.show(p);                  // 0.49: she stays on your head while she watches over you
     }

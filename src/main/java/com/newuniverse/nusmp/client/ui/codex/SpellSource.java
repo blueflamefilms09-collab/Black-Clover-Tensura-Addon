@@ -39,7 +39,7 @@ public final class SpellSource {
         for (SpellModel.Group g : groups) {
             List<CodexRow> rows = new ArrayList<>();
             for (SpellModel.Spell s : g.spells()) {
-                String text = s.descKey() != null && I18n.exists(s.descKey()) ? I18n.get(s.descKey()) : SpellModel.generatedLine(s);
+                String text = s.descKey() != null && I18n.exists(s.descKey()) ? com.newuniverse.nusmp.book.guard.AutoGuards.describe(Minecraft.getInstance().player, s.descKey()).getString() : SpellModel.generatedLine(s);
                 rows.add(new CodexRow(s.name(), text, "", null, SpellModel.statsLine(s)));
             }
             if (g.sealed() > 0)

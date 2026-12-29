@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:tab/story",
+  "display": {
+    "icon": {
+      "id": "minecraft:string"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.grimoire.rouge_chosen.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.grimoire.rouge_chosen.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rouge": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "page.unlocked",
+        "arg": "rouge"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rouge"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

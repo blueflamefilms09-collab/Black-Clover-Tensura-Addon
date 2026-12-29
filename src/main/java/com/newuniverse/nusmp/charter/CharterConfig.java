@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /** Server config of the Charter Grimoires: world/serverconfig/anime_multiverse/charter-server.toml. */
 public final class CharterConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, MIRROR, AS_GRIMOIRE;
+    public static final ModConfigSpec.BooleanValue ENABLED, MIRROR, AS_GRIMOIRE, ONE_OF_ONE;
     public static final ModConfigSpec.DoubleValue DROP_CHANCE;
 
     static {
@@ -19,6 +19,8 @@ public final class CharterConfig {
                 .define("mirror", true);
         AS_GRIMOIRE = b.comment("5.69.0: a Canon Grimoire is a real grimoire: right-click binds it and gives the magic of the character it is named after (and their book's look); it no longer lends Tensura skills. false = the old behaviour (lends the boss's Tensura skills while held; see mirror).")
                 .define("asGrimoire", true);
+        ONE_OF_ONE = b.comment("Character grimoires are one of one: each belongs to the first player who binds it in this world, and nobody else can bind the same one (the basic grimoire of its magic stays open to everybody). false = the old behaviour: any number of players may bind the same character's grimoire.")
+                .define("oneOfOne", true);
         b.pop();
         SPEC = b.build();
     }
@@ -30,6 +32,8 @@ public final class CharterConfig {
     public static boolean mirror() { return get(MIRROR); }
 
     public static boolean asGrimoire() { return get(AS_GRIMOIRE); }
+
+    public static boolean oneOfOne() { return get(ONE_OF_ONE); }
 
     public static double dropChance() { return get(DROP_CHANCE); }
 

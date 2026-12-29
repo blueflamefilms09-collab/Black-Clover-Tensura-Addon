@@ -265,7 +265,7 @@ public class FourKingdomsScreen extends Screen {
         g.fill(x, yy, x + w, yy + 1, 0x60402010);
         yy += 4;
         }
-        Component desc = Component.translatable(e.getString("Key"));
+        Component desc = com.newuniverse.nusmp.book.guard.AutoGuards.describe(Minecraft.getInstance().player, e.getString("Key"));
         String text = desc.getString();
         int dash = text.indexOf(" - ");                                    // descriptions start "Name - what it does"
         if (dash > 0 && dash < 60) text = text.substring(dash + 3);

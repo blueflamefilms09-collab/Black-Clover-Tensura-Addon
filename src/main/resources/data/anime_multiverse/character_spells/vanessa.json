@@ -24,7 +24,7 @@
       "acquire": { "type": "mastery", "min": 0.38 }, "note": "Threads move a body like a puppet; not re-confirmed this round." },
     { "page": "rouge", "name": "Red Thread of Fate: Rouge", "ja": "運命の赤い糸 ルージュ", "origin": "anime", "exclusive": true, "source": "ja_search",
       "acquire": { "type": "all", "of": [ { "type": "page_uses", "page": "red_thread", "count": 5 }, { "type": "mastery", "min": 0.5 } ] },
-      "note": "Her signature: the cat Rouge. Awakened in episode 64 after she had fought with the plain thread for a long time, so it needs the Red Thread cast five times first. While the cat is out it bends fate for the Black Bulls." },
+      "note": "Her signature: the cat Rouge. Awakened in episode 64 after she had fought with the plain thread for a long time, so it needs the Red Thread cast five times first. While the cat is out it bends fate for the Black Bulls. Owner's rule: the page now waits for a won roll against the Witch Queen (thread.RougeUnlock); the rule above is the old way (thread.rougeFromWitchQueen = false)." },
     { "page": "dancing_doll_recall", "name": "Dancing Doll: Recall", "ja": "", "origin": "anime", "exclusive": true, "source": "repo",
       "acquire": { "type": "all", "of": [ { "type": "page_uses", "page": "dancing_doll", "count": 3 }, { "type": "mastery", "min": 0.6 } ] },
       "note": "A follow-up of the Dancing Doll, so it needs the doll cast first." },

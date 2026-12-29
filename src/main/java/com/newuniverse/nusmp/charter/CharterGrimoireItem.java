@@ -63,12 +63,13 @@ public class CharterGrimoireItem extends Item {
             sp.displayClientMessage(Component.literal("The Word Soul answers only in creative, or to one who has defeated Zagred.").withStyle(ChatFormatting.DARK_PURPLE), true);
             return InteractionResultHolder.fail(stack);
         }
+        CanonBook book = CharterMagic.canonOf(boss);
+        if (CanonLock.refuses(sp, book)) return InteractionResultHolder.fail(stack);
         var existing = GrimoirePages.grimoireOf(sp);
         if (existing.isPresent()) {
             sp.displayClientMessage(Component.literal("You already have a grimoire (" + GrimoirePages.magicOf(existing.get()).displayName + "). An admin can free you with /multiverse ceremony reset.").withStyle(ChatFormatting.GRAY), true);
             return InteractionResultHolder.fail(stack);
         }
-        CanonBook book = CharterMagic.canonOf(boss);
         GrimoireCover cover = book != null ? GrimoireCover.byName(book.cover, 3) : GrimoireCover.byName("THREE_LEAF", 3);
         Devil devil = cover.isForbidden() ? (magic == MagicType.ANTI_MAGIC ? Devil.LIEBE : Devil.MEGICULA) : null;
         if (!GrimoireAcceptance.grantExactChecked(sp, cover, magic, devil)) return InteractionResultHolder.fail(stack);

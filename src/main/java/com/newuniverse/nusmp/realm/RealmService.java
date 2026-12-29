@@ -405,5 +405,6 @@ public final class RealmService {
             NusmpEvents.fire(p, "realm.boss", name);
             p.displayClientMessage(Component.literal(r == Realm.WITCHES ? "The Witch Queen falls. The forest exhales." : "The tide-thing sinks. The temple goes still.").withStyle(ChatFormatting.GOLD), false);
         }
+        if (r == Realm.WITCHES) com.newuniverse.nusmp.thread.RougeUnlock.queenFell(lvl.getServer(), com.newuniverse.nusmp.realm.fight.WitchQueenFight.takeFighters(en.getUUID()));      // Rouge may choose one of those who beat her
     }
 }
