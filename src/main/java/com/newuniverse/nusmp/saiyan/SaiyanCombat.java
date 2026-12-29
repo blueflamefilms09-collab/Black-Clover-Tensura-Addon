@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.saiyan;
 
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import com.newuniverse.nusmp.NUGameRules;
 import com.newuniverse.nusmp.particle.fx.Fx;
 import com.newuniverse.nusmp.particle.fx.FxOld;
@@ -30,6 +31,9 @@ final class SaiyanCombat {
 
     /** True while the Saiyan's own scripted blow (a technique that already computed its damage) is being dealt, so the strength and form bonuses are not applied a second time. Server thread only. */
     static boolean skipBonus;
+
+    /** The part of one hit's PvP limit the blow being dealt may take (a strike of a rush: less than 1). */
+    static double share = 1.0;
 
     static SaiyanCombatRules.Kind kindOf(DamageSource src) {
         if (src.is(DamageTypeTags.IS_EXPLOSION)) return SaiyanCombatRules.Kind.EXPLOSION;
@@ -133,6 +137,22 @@ final class SaiyanCombat {
     static float raised(LivingIncomingDamageEvent e, double factor) {
         LivingEntity t = e.getEntity();
         return PowerRules.dealt(e.getAmount(), factor, t instanceof Player, t.getMaxHealth(), NUGameRules.pvpHitCap(t.level()));
+    }
+
+    /**
+     * The form in a fight between players. Strong moves reach the balance law's limit in base already, so the form's bonus was cut off there; armour and resistances then lower the hit. This gives the
+     * form's factor back to such a hit, after those, and never past the same limit.
+     */
+    static void onFinal(LivingDamageEvent.Pre e) {
+        if (!(e.getEntity() instanceof Player t) || !(e.getSource().getEntity() instanceof ServerPlayer p) || p == t) return;
+        double limit = NUGameRules.pvpHitCap(t.level()) * share;
+        if (share < 1.0) e.setNewDamage((float) Math.min(e.getNewDamage(), t.getMaxHealth() * limit));
+        if (!SaiyanTreeConfig.get().formsInPvp) return;
+        if (!e.getSource().is(SaiyanDamage.KI) && !e.getSource().is(DamageTypes.PLAYER_ATTACK) && !e.getSource().is(DamageTypes.INDIRECT_MAGIC)) return;
+        SaiyanState s = SaiyanStore.peek(p);
+        SaiyanManager.Run r = SaiyanManager.peekRun(p);
+        if (s == null || !s.saiyan || r == null) return;
+        e.setNewDamage(SaiyanCombatRules.formInPvp(e.getNewDamage(), e.getOriginalDamage(), SaiyanFormEngine.damageFactor(s, r), t.getMaxHealth(), limit));
     }
 
     /** Training from a hit on a creature: nothing for a weak one, a share of the category's per-hit value for a worthy one, under the daily cap. */

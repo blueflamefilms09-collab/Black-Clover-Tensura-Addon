@@ -45,6 +45,9 @@ public final class SaiyanCommands {
                 .then(Commands.literal("unlock").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("id", StringArgumentType.word()).suggests(FORM_IDS)
                                 .executes(c -> unlock(c, EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "id"))))))
+                .then(Commands.literal("transform").requires(s -> s.hasPermission(2))          // admin: into a form at once (or "base"), without its conditions and wait
+                        .then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("id", StringArgumentType.word()).suggests(FORM_IDS)
+                                .executes(c -> transform(c, EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "id"))))))
                 .then(Commands.literal("flag").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("flag", StringArgumentType.word())
                                 .executes(c -> flag(c, EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "flag"))))))
@@ -241,6 +244,23 @@ public final class SaiyanCommands {
         s.selectedForm = f.id();
         SaiyanManager.markDirty(p);
         return say(c, "Selected " + f.id() + " for the form key");
+    }
+
+    private static int transform(CommandContext<CommandSourceStack> c, ServerPlayer p, String id) {
+        SaiyanState s = saiyanOrSay(c, p);
+        if (s == null) return 0;
+        SaiyanManager.Run r = SaiyanManager.runOf(p);
+        long now = p.level().getGameTime();
+        SaiyanForms.Form f = SaiyanForms.byId(SaiyanForms.norm(id));
+        if (f == null && !id.equals("base")) return no(c, "No such form: " + id);
+        if (SaiyanFormEngine.active(r) != null) SaiyanFormEngine.deactivate(p, s, r, now, "form_off");
+        if (f == null) return say(c, p.getName().getString() + " is in base form");
+        s.unlock(f.id());
+        s.selectedForm = f.id();
+        SaiyanKi.give(p, SaiyanKi.max(p));
+        s.stamina = SaiyanManager.staminaMax(s);
+        if (!SaiyanFormEngine.activate(p, s, r, f, now, false)) return no(c, p.getName().getString() + " can not take " + f.id() + " (their screen says why)");
+        return say(c, p.getName().getString() + " is now " + f.id());
     }
 
     private static int unlock(CommandContext<CommandSourceStack> c, ServerPlayer p, String id) {

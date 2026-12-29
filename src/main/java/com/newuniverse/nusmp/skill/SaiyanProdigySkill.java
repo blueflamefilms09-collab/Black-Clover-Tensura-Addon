@@ -200,7 +200,7 @@ public class SaiyanProdigySkill extends MultiModeSkill {
         boolean mastered = inst.isMastered(p);
         double cost = p.isCreative() ? 0 : price(inst, p, DMUtil.cost(DbRules.cost(m, mastered, 1.0) * (a.ult() ? 1.0 : DbRules.UNIQUE_FACTOR + 0.5)));
         if (!charge(inst, p, modeNumber, cost)) return false;
-        if (!DbMoves.cast(spec, a.ult(), m, p, mastered ? 1.0 : 0.4)) { giveBack(inst, p, cost); return false; }
+        if (!DbMoves.castKi(spec, a.ult(), m, p, mastered ? 1.0 : 0.4)) { giveBack(inst, p, cost); return false; }
         int seconds = DbPassives.cooldownSeconds(DbRules.cooldown(m, mastered), p, spec);
         for (String k : new ArrayList<>(ready.getAllKeys())) if (ready.getLong(k) <= now) ready.remove(k);      // only the arts still recharging are kept (the tag stays small)
         if (seconds > 0) ready.putLong(a.id(), now + seconds * 20L);

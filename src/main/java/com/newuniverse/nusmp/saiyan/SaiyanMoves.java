@@ -39,5 +39,9 @@ public final class SaiyanMoves {
     static boolean grants(ServerPlayer p, String lock) { return SaiyanRaceLink.moveStep(p) instanceof String step && opens(step, lock); }
 
     /** A skill press or release: the same server entry the Ki keys use. */
-    public static void ask(ServerPlayer p, int op) { SaiyanNet.onAction(p, op); }
+    public static void ask(ServerPlayer p, int op) {
+        SaiyanState s = SaiyanStore.peek(p);
+        if (s != null && s.saiyan && !s.awakened && SaiyanTreeConfig.get().moveAwakens) SaiyanManager.awaken(p, s, SaiyanManager.runOf(p));
+        SaiyanNet.onAction(p, op);
+    }
 }

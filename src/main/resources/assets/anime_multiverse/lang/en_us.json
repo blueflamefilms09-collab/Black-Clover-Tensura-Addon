@@ -25569,6 +25569,8 @@
   "advancement.anime_multiverse.squads.cloak_sewn.desc": "Sew a cloak of your own at a Cloak Table.",
   "advancement.anime_multiverse.squads.cloak_core.title": "\"That Cloak Has a Heartbeat\"",
   "advancement.anime_multiverse.squads.cloak_core.desc": "Sew a core into your cloak.",
+  "death.attack.anime_multiverse.saiyan_ki": "%1$s was blown away by %2$s's Ki",
+  "death.attack.anime_multiverse.saiyan_ki.item": "%1$s was blown away by %2$s's Ki",
   "advancement.anime_multiverse.squads.robe_kingdoms.title": "Beyond the Clover Kingdom",
   "advancement.anime_multiverse.squads.robe_kingdoms.desc": "\"The world is wider than our four leaves.\" Get the outfits of the Heart, Diamond and Spade Kingdoms."
 }
