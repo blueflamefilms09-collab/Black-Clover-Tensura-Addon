@@ -151,6 +151,66 @@ As quartile_scutum, but heavy: both arms from the start, the fists cross before 
 | 2.5-6 | held, fingers point | hangs | held | held |
 | 6-10 | sinks | hangs | upright | feet together |
 
+## star_beam (hits at once, 18 ticks)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-1 | pushed out straight, open palm, from the hip | grips the right wrist | snaps forward 10 degrees | long step forward |
+| 1-9 | held, trembles 2 degrees | holds the wrist | leans into it, head low | back leg stretched |
+| 9-14 | kicked up 15 degrees as the beam tears off | lets go | thrown back 5 degrees | weight on the back leg |
+| 14-18 | sinks | sinks | upright | feet together |
+
+## star_chain (60 ticks; the chain is tight at 9.5; the caster is free from 18)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-2 | swung from behind over the shoulder to the front, as with a rope | stretched back | turns 35 degrees left | step forward |
+| 2-7 | wrist circles while the chain winds | comes up to the front | follows the chain with the head | held |
+| 7-10 | both hands pull back to the hip, one hard tug | pulls with it | leans back 12 degrees | knees bend, heels dig in |
+| 10-13 | closes the fist beside the head (the lock snaps) | sinks | upright | straighten |
+| 13-18 | opens the hand, lets go | hangs | upright | feet together |
+
+## orbit_barrage (five stars leave the orbit between 1 and 4)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-1 | out to the side, palm up | mirrors it | head bowed 8 degrees | feet together |
+| 1-4 | sweeps from right to left at hip height | sweeps the other way round | turns 40 degrees with the stars and back | pivots on the left foot |
+| 4-7 | flung out to the front, fingers spread | behind the back | leans forward 10 degrees | step forward |
+| 7-14 | sinks | sinks | upright | feet together |
+
+## stardust_field (100 ticks; the caster is free from 14)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-5 | raised slowly over the head, palm up | raised to the shoulder | looks up 25 degrees | up on the toes |
+| 5-9 | draws one flat circle over the head (the disc opens) | held | follows it | heels down |
+| 9-14 | sinks, palm down, as if laying a cloth | sinks with it | head follows down | feet together |
+
+## meteor_swarm (first rock strikes at 16, the last at 46)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-4 | thrown up, fingers like claws | out to the side | head back 25 degrees | wide |
+| 4-14 | held high, shakes | held | held | knees bend slowly |
+| 14-17 | torn down to the hip, fist | swings back | bends forward 20 degrees | drops deep |
+| at 22, 28, 34, 40, 46 | a short tug down of 12 degrees, back in 4 ticks | the same against it | nods 5 degrees | gives a little at each strike |
+| 46-54 | opens, sinks | sinks | upright | feet together |
+
+## ultimate_star, wind-up (170 ticks; given as parts of its real length)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-0.04 | both hands closed before the chest, a star between them | the same | bowed 15 degrees | feet together, knees bent |
+| 0.04-0.06 | both arms thrown up | the same | head back 35 degrees | up on the toes |
+| 0.06-0.15 | held up, open | held up, open | looks after the star | heels sink |
+| 0.15, 0.20, 0.33, 0.46, 0.59, 0.72 (the sky breaks) | one jerk outwards of 10 degrees, back slowly | mirrors it | shoulders jerk, head stays up | give a little |
+| 0.72-0.93 | arms spread slowly to the sides, palms up | mirrors it | chest out, head back 30 degrees | wide |
+| 0.93-0.95 | drawn together over the head | the same | quite still | quite still |
+| 0.95-1 | both arms torn down to the sides | the same | bends forward 25 degrees | drops to one knee |
+
+## ultimate_star, release (60 ticks, strikes at 0, 10 and 20)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-20 | fist on the ground | behind the back | kneels, head low; shakes at 0, 10 and 20 | one knee on the ground |
+| 20-36 | leaves the ground, hangs | hangs | rises slowly, looks up at the hole | rises |
+| 36-48 | raised to the hole, the hand closes as it draws shut | hangs | looks up | stands |
+| 48-60 | sinks | hangs | head sinks | feet together |
+
 # What the game has to send (not wired yet)
 - hasta: one effect at the start of the charge (30 ticks, length = distance to the hit, shot at 9), instead of one effect at the shot.
 - flagellum: one effect of 27 ticks, length 8 to 9, with the place of the hand each frame in `HqStar.hand` (from the drawing's zero).
@@ -166,5 +226,11 @@ As quartile_scutum, but heavy: both arms from the start, the fists cross before 
 - starfall: one zone of 72 ticks with the radius of the field at the start (waves at 1, 15, 30, 45), instead of a new 21-tick picture at every pulse.
 - star_shield: a zone that follows the caster, 200 ticks, size 1 (the glass is 1.75 blocks wide each way, middle 0.95 over the feet), instead of a burst.
 - supernova: as today (zone, radius 7, 24 ticks).
+- star_beam: as today, one effect, length 16 (18 ticks). Everyone hit gets a `burst` of 20 ticks at tick 1, turned like the beam (+x = away from the caster).
+- star_chain: one effect of 60 ticks from the hand to the foe, length = distance; zero height of the drawing = the foe's chest, 1.5 above his feet. It replaces the thread line and its star. If the foe dies or the hold ends early, start the last 11 ticks at once.
+- orbit_barrage: the five bolts as today, started in the same tick (told apart by the order in which they are drawn), each with its own foe and its own length; `burst` at the hit.
+- stardust_field: one zone of 100 ticks with the radius of the field at the start (beats at 0, 20, 40, 60, 80), instead of a new picture at every pulse.
+- meteor_swarm: one zone of 70 ticks, r = blast radius (2.6 x size), at the aimed place, started 16 ticks before the first strike. Places and ticks are worked out by the same rule as the server's (ring 2.8 x (0.35 + 0.65 k / 6), angle 2.4 k, strikes at 16 + 6 k). The falling rock the server draws itself today has to be switched off for this page, or two are seen.
+- ultimate_star: two zones round the caster. Wind-up: r = real radius, length = the real wind-up (any length over 90 ticks; the drawing scales itself), stays while he holds, taken away when he is interrupted. Release: r = real radius, 60 ticks; the strikes at 0, 10 and 20 are in it, so the two echoes and the explosion circle need no picture of their own. A wind-up set shorter than 90 ticks in the config must be told apart in another way than by its length.
 All movements are turns of the six normal parts of the player.
-- Darkness: at most a quarter darker for up to eight ticks at the hit, no page keeps the screen dark. Exception: inside a closed star dome.
+- Darkness: at most a quarter darker for up to eight ticks at the hit, no page keeps the screen dark. Exception: inside a closed star dome. The ultimate stays in daylight during its wind-up; only the hole in the sky is night.

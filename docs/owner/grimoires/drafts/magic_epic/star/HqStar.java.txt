@@ -7,7 +7,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /** Star Magic: a star is a burr of carved thorns round a white heart, two tones and an ink edge like a woodcut; the light between the stars is laid on with a dry brush. */
 final class HqStar extends MagicArt {
     private static final String[] PAGES = {"quartile_hasta", "quartile_flagellum", "never_never_land", "star_seed", "star_conjunction", "quartile_scutum", "black_neverland", "quintile_atrum_scutum", "quintile_atrum_hasta", "quintile_atrum_flagellum",
-        "star_shot", "starfall", "constellation", "comet", "star_shield", "supernova", "twinkle_dart"};
+        "star_shot", "starfall", "constellation", "comet", "star_shield", "supernova", "twinkle_dart", "star_beam", "star_chain", "orbit_barrage", "stardust_field", "meteor_swarm", "ultimate_star"};
     static final int INK = 0xFF04030A, NIGHT = 0xFF0A0B24, BLUE = 0xFF18235C, INDIGO = 0xFF2A2C7E, VIOLET = 0xFF5A46C4, LILAC = 0xFFC2CCFF, GOLD = 0xFFFFD27A, WHITE = 0xFFFFFFFF, EARTH = 0xFF4A4152, CLAY = 0xFF1C1722;
     static final float TAU = 6.2832f;
     private static final PaintFigure FAIRY = new PaintFigure("star_fairy", NAMES.length - 1);
