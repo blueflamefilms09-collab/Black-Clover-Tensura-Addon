@@ -31,7 +31,7 @@ public final class DjinnActClient {
         if (mc.level == null) return null;
         Snap s = DjinnClientState.of(e.getId());
         if (Math.max(s.phase(), s.prev()) < 2 || mc.level.getGameTime() - s.since() > 90) return null;
-        DjinnAct a = DjinnAct.of(s);
+        DjinnAct a = DjinnAct.equip(s);
         if (a != null) CLOCK.set(s, mc.level.getGameTime(), mc.getTimer().getGameTimeDeltaPartialTick(false));
         return a;
     }
@@ -137,7 +137,7 @@ public final class DjinnActClient {
     public static ItemStack held(LivingEntity e, HumanoidArm arm, ItemStack own) {
         if (arm != e.getMainArm() || DjinnWeaponItems.isDjinnWeapon(own)) return own;
         DjinnAct a = playing(e);
-        return a != null && a.ghostWeapon(CLOCK) ? DjinnWeaponItems.bare(DjinnClientState.of(e.getId()).djinn(), false) : own;
+        return a != null && a.ghostWeapon(CLOCK) ? DjinnWeaponItems.bare(DjinnClientState.of(e.getId()).djinn(), CLOCK.dark >= 0) : own;
     }
 
     /** The size of what {@link #held} shows: it grows out of the hand and runs back into it. */

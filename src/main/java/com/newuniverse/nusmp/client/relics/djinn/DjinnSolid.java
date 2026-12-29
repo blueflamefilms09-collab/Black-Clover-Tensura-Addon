@@ -35,17 +35,36 @@ final class DjinnSolid {
     /** Blocks within which a picture fades out before the eyes, so that whoever casts it still sees the field; 0 = never. */
     float clear;
 
+    /** The light of a Dark Djinn's element: its bright blocks turn black, the deep-coloured ones and all its light take this colour. Negative: a light Djinn. */
+    private int dark = -1;
+
     private DjinnSolid() {}
 
     static DjinnSolid begin(PoseStack pose, MultiBufferSource buffers, boolean light) {
         ONE.light = light;
         ONE.clear = 0f;
+        ONE.dark = -1;
         ONE.pose = pose.last();
         ONE.scale = ONE.pose.pose().transformDirection(1f, 0f, 0f, ONE.d).length();
         ONE.detail = PerfSettings.vfxQuality().detail;
         ONE.rows = 0;
         ONE.out = buffers.getBuffer(light ? SafeAdditive.additive(ATLAS) : RenderType.entityTranslucent(ATLAS));
         return ONE;
+    }
+
+    DjinnSolid dark(int rgb) { dark = rgb; return this; }
+
+    /** One corner's colour goes out, as {@link #dark} wants it. */
+    private VertexConsumer colour(VertexConsumer vc, float r, float g, float b, float a) {
+        if (dark >= 0) {
+            float k = 0.3f * r + 0.59f * g + 0.11f * b;
+            float most = Math.max(1f, Math.max(r, Math.max(g, b))), low = light ? 0f : 14f;
+            k = light ? k / 255f : Math.clamp(1.3f - k / 130f, 0f, 1f) * (1f - Math.min(r, Math.min(g, b)) / most);
+            r = low + ((dark >> 16 & 255) - low) * k;
+            g = low + ((dark >> 8 & 255) - low) * k;
+            b = low + ((dark & 255) - low) * k;
+        }
+        return vc.setColor((int) r, (int) g, (int) b, (int) a);
     }
 
     private boolean skip(boolean glow, float alpha) { return glow != light || alpha <= 0.02f; }
@@ -168,7 +187,7 @@ final class DjinnSolid {
             float k = seen(x, y, z);
             if (light) { r *= k; g *= k; b *= k; } else a *= k;
         }
-        out.addVertex(x, y, z).setColor((int) r, (int) g, (int) b, (int) a).setUv(tu, tv).setOverlay(OverlayTexture.NO_OVERLAY).setLight(DjinnDraw.FULL).setNormal(0f, 1f, 0f);
+        colour(out.addVertex(x, y, z), r, g, b, a).setUv(tu, tv).setOverlay(OverlayTexture.NO_OVERLAY).setLight(DjinnDraw.FULL).setNormal(0f, 1f, 0f);
     }
 
     /** How much of a corner at x, y, z (camera space) is left so near the eyes. */
@@ -472,6 +491,7 @@ final class DjinnSolid {
     static DjinnSolid measure(PoseStack pose, VertexConsumer into, boolean light) {
         ONE.light = light;
         ONE.clear = 0f;
+        ONE.dark = -1;
         ONE.pose = pose.last();
         ONE.scale = ONE.pose.pose().transformDirection(1f, 0f, 0f, ONE.d).length();
         ONE.detail = 1f;
@@ -544,7 +564,7 @@ final class DjinnSolid {
             for (int i : f) {
                 pose.pose().transformPosition(c[i * 3], c[i * 3 + 1], c[i * 3 + 2], e);
                 float k = clear > 0f ? seen(e.x, e.y, e.z) : 1f, l = light ? k : 1f;
-                out.addVertex(e.x, e.y, e.z).setColor((int) (r * l), (int) (g * l), (int) (b * l), light ? a : (int) (a * k)).setUv(PLAIN_U, PLAIN_V).setOverlay(OverlayTexture.NO_OVERLAY).setLight(DjinnDraw.FULL).setNormal(n.x, n.y, n.z);
+                colour(out.addVertex(e.x, e.y, e.z), r * l, g * l, b * l, light ? a : a * k).setUv(PLAIN_U, PLAIN_V).setOverlay(OverlayTexture.NO_OVERLAY).setLight(DjinnDraw.FULL).setNormal(n.x, n.y, n.z);
             }
         }
     }

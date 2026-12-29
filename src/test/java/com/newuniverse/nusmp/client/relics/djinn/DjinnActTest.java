@@ -19,7 +19,7 @@ class DjinnActTest {
     void theServerAndTheClientAgreeWhoActs() {
         for (Djinn d : Djinn.values()) {
             assertEquals(DjinnAct.of(d) != null, com.newuniverse.nusmp.relics.djinn.DjinnLook.actsItself(d, false), d.id());
-            assertFalse(com.newuniverse.nusmp.relics.djinn.DjinnLook.actsItself(d, true), "a Dark Djinn keeps the shared forging");
+            assertFalse(com.newuniverse.nusmp.relics.djinn.DjinnLook.actsItself(d, true), "a Dark Djinn's spells are drawn the shared way");
             assertEquals(DjinnAct.of(d) != null, Files.exists(ASSETS.resolve("djinn/n_" + d.id() + "/chest.txt")), "an act needs its armour and the other way round: " + d.id());
         }
     }
