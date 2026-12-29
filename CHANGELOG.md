@@ -1,5 +1,22 @@
 # Changelog
 
+## 7.89.0: all 47 Gacha cards can be called, stronger Saiyans
+
+### Gacha followers
+- **NEW:** the last twelve cards have skills, so no card says "Coming soon" any more. SSSR: Abyss Harpooner, Stormcaller Regent, Phoenix Vestal, Obsidian Juggernaut, Shadow Ronin, Starforge Artificer. UR: Dragonbane Templar, Tempest Archon, Verdant Oracle, Nightfall Huntress, Titan of Ash, Celestial Lancer. 120 attacks with models, effects and sounds of their own, 174 icons, twelve advancements.
+- **NEW:** followers look after themselves: they defend you and themselves, heal, eat, fall back when badly hurt (tanks never) and swim. Off: `followerWits = false` (server).
+- **REPLACED (body):** Primordial Dragon is a four-legged dragon and Fenrir a giant wolf, both walking, resting and fighting like animals. Moves, damage, names and hitbox stay. The two-legged bodies: `followers.animalForms = false`.
+- **REPLACED (looks and sounds):** 60 more attacks of Heavenpiercer, Primordial Dragon and The Last Bulwark have effects of their own, and about twenty weak ones were drawn again. The first effects: `followers.newEffects = false`.
+- **CHANGED:** boosts, wards and holding moves of followers last longer, by rarity: from 30 seconds (SR) to about two minutes (SUR); before 2 to 15 seconds. Strong ones half as long. As before: `followerLongBuffs = false` (server).
+- Admins: `/multiverse gacha card <player> <card>`, `/multiverse gacha effect <move>`, `/multiverse gacha health <player> <percent>`.
+
+### Saiyans
+- **NEW:** Ki is its own kind of damage: it ignores armour, is not magic and has its own death message. As before: `kiDamageType = false`.
+- **FIXED:** Ki moves did nothing to calm creatures (animals, villagers, golems, target dummies). Pets, summons, team mates and creatures in protected places stay safe.
+- **FIXED:** a new Saiyan could not use the moves: the first press now wakes the Ki, and a signature move costs at most a quarter of the aura. Silver Kamehameha, Hakai and Special Beam Cannon now grow with strength and form.
+- **CHANGED:** forms count in fights between players, never past 40 % of the other's health with one press. A whole held Ki Wave keeps to that limit too. As before: `formsInPvp = false`.
+- Admins: `/saiyan transform <player> <form|base>`. All settings: `config/anime_multiverse/saiyan_races.toml`.
+
 ## 7.88.0: the kingdoms' and Lucifero's armours, dark Djinn armour, fair Saiyan fights
 
 ### Armour
