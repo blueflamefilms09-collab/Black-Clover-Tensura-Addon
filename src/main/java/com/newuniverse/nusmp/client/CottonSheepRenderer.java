@@ -30,6 +30,11 @@ public class CottonSheepRenderer extends MobRenderer<CottonSheepEntity, CottonSh
     public ResourceLocation getTextureLocation(CottonSheepEntity e) { return TEX; }
 
     @Override
+    public void render(CottonSheepEntity e, float yaw, float partial, PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buffers, int light) {
+        if (!e.hidden()) super.render(e, yaw, partial, pose, buffers, light);
+    }
+
+    @Override
     protected void scale(CottonSheepEntity e, PoseStack pose, float partial) {
         pose.scale(0.8f, 0.8f, 0.8f);
     }

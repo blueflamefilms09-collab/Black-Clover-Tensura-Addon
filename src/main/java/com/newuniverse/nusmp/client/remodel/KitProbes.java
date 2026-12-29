@@ -357,6 +357,7 @@ final class KitProbes {
      */
     static final KitMobRenderer.Probe<CottonSheepEntity> SHEEP = new KitMobRenderer.Probe<>() {
         @Override public String model(CottonSheepEntity e) { return e.role() == CottonSheepEntity.COOK ? "cotton_sheep_cook" : "cotton_sheep"; }
+        @Override public boolean visible(CottonSheepEntity e) { return !e.hidden(); }
 
         @Override
         public void fill(CottonSheepEntity e, ZogratisPose.Frame f, float partial) {

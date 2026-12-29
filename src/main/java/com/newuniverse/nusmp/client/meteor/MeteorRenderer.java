@@ -45,6 +45,7 @@ public class MeteorRenderer extends EntityRenderer<MeteorEntity> {
 
     @Override
     public void render(MeteorEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (e.hidden()) return;
         int i = e.style().ordinal();
         float size = e.size();
         double dx = e.getX() - e.xo, dy = e.getY() - e.yo, dz = e.getZ() - e.zo, len = Math.sqrt(dx * dx + dy * dy + dz * dz);
