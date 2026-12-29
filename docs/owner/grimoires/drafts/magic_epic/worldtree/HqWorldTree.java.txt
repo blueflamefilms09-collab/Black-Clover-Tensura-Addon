@@ -7,7 +7,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /** World Tree Magic as William Vangeance uses it: pale old wood of a size nothing else has. It lifts the land, drinks the mana of those it holds and carries it as light in the furrows of its bark. */
 final class HqWorldTree extends MagicArt {
     private static final String[] PAGES = {"mistilteinn_seed", "root_bind", "magic_tree_descent", "budding_of_yggdrasil", "william_magic_warding_ash", "william_great_tree_mistilteinn", "william_mistilteinn_blade", "dracaena_formation", "sapling_lance", "mana_root_sip", "mistilteinn_thorn_barrage", "branch_sweep", "root_spring", "canopy_shelter", "heartroot_mending", "warding_root_net", "living_root_wall", "spirit_light_tree", "root_eruption", "mana_drinking_field", "world_tree_awakening", "ultimate_worldtree"};
-    private static final int SEED = 0, BIND = 1, DESCENT = 2, BUDDING = 3, ASH = 4, GREAT = 5, SWORD = 6, DRACAENA = 7, LANCE = 8, SIP = 9, BARRAGE = 10, SWEEP = 11, SPRING = 12, CANOPY = 13, LIGHT = 17;
+    private static final int SEED = 0, BIND = 1, DESCENT = 2, BUDDING = 3, ASH = 4, GREAT = 5, SWORD = 6, DRACAENA = 7, LANCE = 8, SIP = 9, BARRAGE = 10, SWEEP = 11, SPRING = 12, CANOPY = 13, HEART = 14, NET = 15, WALL = 16, LIGHT = 17, ERUPTION = 18, MEADOW = 19, AWAKE = 20, ULTIMATE = 21;
     static final int WHITE = 0xFFFFFFFF, INK = 0xFF1C1612, DUST = 0xFFA89A80, MUD = 0xFF5A4630, DEAD = 0xFFA8A49C, GOLD = 0xFFFFE9A0, SAP = 0xFFA8E070, DEEP = 0xFF2E8A50;
     static final float TAU = 6.2832f, PI = 3.1416f;
     static final int KIT = NAMES.length - 1;
@@ -18,14 +18,14 @@ final class HqWorldTree extends MagicArt {
     static final PaintFigure PAD = new PaintFigure("wt_pad", KIT), TUFT = new PaintFigure("wt_tuft", KIT), CLOUDS = new PaintFigure("wt_cloud", KIT), LAND = new PaintFigure("wt_land", KIT);
     @Override String[] pages() { return PAGES; }
     /** The pages everybody has get young wood; Vangeance's own the old one. */
-    private static void wood(int spell) { young = spell == BIND || spell >= LANCE && spell != LIGHT; holy = spell == LIGHT; }
+    private static void wood(int spell) { young = spell == BIND || spell >= LANCE && spell != LIGHT && spell != ULTIMATE; holy = spell == LIGHT; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -0.92f; wood(spell);
         switch (spell) {
             case BUDDING -> drink(m, t, dur, len, 0.20f, 1); case GREAT -> drink(m, t, dur, len, 0.30f, 2); case DESCENT, LIGHT -> gift(m, t, dur, len);
             case SEED -> { if (dur < 13) { G = -1.5f; HqWorldTreeMore.seedShot(m, t, dur, len); } else drink(m, t, dur, len, 0.13f, 0); }
             case SWORD -> { if (dur > 22) { G = -1.1f; HqWorldTreeMore.blade(m, t, dur, len); } else drink(m, t, dur, len, 0.12f, 0); }
-            case BIND -> drink(m, t, dur, len, 0.10f, 0); case LANCE -> { G = -1.5f; HqWorldTreeMore.lance(m, t, dur, len, p); } case SIP -> HqWorldTreeMore.sip(m, t, dur, len); case BARRAGE -> { G = -1.5f; HqWorldTreeMore.dart(m, t, dur, len); } case SWEEP -> { G = -1.55f; HqWorldTreeMore.sweep(m, t, dur, len); } case SPRING -> HqWorldTreeMore.spring(m, t, dur, len);
+            case BIND -> drink(m, t, dur, len, 0.10f, 0); case LANCE -> { G = -1.5f; HqWorldTreeMore.lance(m, t, dur, len, p); } case SIP -> HqWorldTreeMore.sip(m, t, dur, len); case BARRAGE -> { G = -1.5f; HqWorldTreeMore.dart(m, t, dur, len); } case SWEEP -> { G = -1.55f; HqWorldTreeMore.sweep(m, t, dur, len); } case SPRING -> HqWorldTreeMore.spring(m, t, dur, len); case WALL -> { G = 0.02f; HqWorldTreeLast.wall(m, t, dur, len); }
             default -> { return false; }
         } return true;
     }
@@ -35,6 +35,7 @@ final class HqWorldTree extends MagicArt {
             case BUDDING -> { if (r < 2) snatch(m, t, r); else yggdrasil(m, t, dur, r); } case GREAT -> mistilteinn(m, t, dur, r); case DESCENT -> descent(m, t, dur, r);
             case SEED -> HqWorldTreeMore.seedTree(m, t, dur, r); case ASH -> { if (r < 2) HqWorldTreeMore.caught(m, t, dur); else HqWorldTreeMore.ash(m, t, dur, r); } case DRACAENA -> HqWorldTreeMore.dracaena(m, t, dur, r); case LIGHT -> HqWorldTreeMore.lightTree(m, t, dur, r);
             case BIND -> HqWorldTreeMore.bind(m, t, dur, r); case CANOPY -> HqWorldTreeMore.canopy(m, t, dur, r);
+            case HEART -> HqWorldTreeLast.heart(m, t, dur, r); case NET -> HqWorldTreeLast.net(m, t, dur, r); case ERUPTION -> HqWorldTreeLast.eruption(m, t, dur, r); case MEADOW -> HqWorldTreeLast.meadow(m, t, dur, r); case AWAKE -> HqWorldTreeLast.awakening(m, t, dur, r); case ULTIMATE -> HqWorldTreeLast.ultimate(m, t, dur, r);
             default -> { return false; }
         } return true;
     }
@@ -170,7 +171,7 @@ final class HqWorldTree extends MagicArt {
     }
     private static void crown(MagicMesh m, PaintFigure f, float x, float y, float z, float size, float yaw, float lit) { PaintFigure.rest(); f.draw(m, x, y, z, size, yaw, 0.05f * sin(yaw * 3), -99, 99, 1, shade(WHITE, 0.90f + 0.10f * lit)); if (lit > 0.03f) m.sprite(SOFT, true, x, y - size * 6, z, size * 26, 0, alpha(GOLD, 0.30f * lit)); }
     /** A long string of leaves that hangs and sways. */
-    private static void garland(MagicMesh m, float x, float y, float z, float l, float w, float t, int i) { m.facing(x, y - l / 2, z, SEE); float ax = SEE[3], az = SEE[5]; for (int j = 0; j <= 3; j++) { float s = j / 3f, o = 0.10f * l * s * s * sin(t * 0.08f + i); int c = shade(WHITE, 1 - 0.12f * s); m.node(x + o - ax * w, y - l * s, z + o * 0.6f - az * w, 330.05f / 512, (384.1f + 63.8f * s) / 512, c); m.node(x + o + ax * w, y - l * s, z + o * 0.6f + az * w, 343.95f / 512, (384.1f + 63.8f * s) / 512, c); } m.net(KIT, false, 2); }
+    static void garland(MagicMesh m, float x, float y, float z, float l, float w, float t, int i) { m.facing(x, y - l / 2, z, SEE); float ax = SEE[3], az = SEE[5]; for (int j = 0; j <= 3; j++) { float s = j / 3f, o = 0.10f * l * s * s * sin(t * 0.08f + i); int c = shade(WHITE, 1 - 0.12f * s); m.node(x + o - ax * w, y - l * s, z + o * 0.6f - az * w, 330.05f / 512, (384.1f + 63.8f * s) / 512, c); m.node(x + o + ax * w, y - l * s, z + o * 0.6f + az * w, 343.95f / 512, (384.1f + 63.8f * s) / 512, c); } m.net(KIT, false, 2); }
 
     // ------------------------------------------------------------------ Great Tree Mistilteinn
     private static final int ROOTS = 10, PULSES = 6;

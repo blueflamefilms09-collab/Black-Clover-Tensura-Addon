@@ -135,3 +135,38 @@ Scales are read from the code that sends them; to be checked once in the game.
 ## Cost of these twelve (most faces, all parts of the page together as filmed)
 Seed 1206, Warding Ash 1017 with a catch, Blade 1169, Dracaena 1061, Spirit Light Tree 1583, Root Bind 561, Sapling Lance 217, Mana Root Sip 160, Thorn Barrage 352 (four darts and four hits), Branch Sweep 233, Root Spring 335, Canopy Shelter 797.
 Files: HqWorldTreeMore.java (new, needs HqWorldTree.java beside it), models wt_seed, wt_blade, wt_thorn; pages.sh and filmall.sh make the films.
+
+# The last seven, the ultimate, and three reworked
+## Movements
+| page | right arm | left arm | body, legs | drawing |
+|---|---|---|---|---|
+| Heartroot Mending (sent 30, drawn 56) | 0-3 palm down before the belly, then forward and held (.85, -.3, -.25) to 12, sinks to 18 | laid on the chest at 4, 13, 22, 31, with every beat | one knee bent a little, head lowered to 6 | heart up 0-4, beats at 4, 13, 22, 31, each throws drops of sap; 42-56 it sinks |
+| Warding Root Net (sent 24, drawn 80) | 0-1 open hand forward, 2-7 closes to a fist and is drawn to the hip; short pulls at 8, 26, 45 | takes hold of the line behind the right at 6 | leans back at every pull, right foot forward | cup of roots 0-3, shut 2-7, tied 7-10, bursts at 65 |
+| Living Root Wall (sent 16, drawn 160 like the blocks) | 0-2 both hands low, palms up, 2-5 lifted to the shoulder | same as right | stands wide | posts 0-3, rods from both sides 1-9, leaves 7-20; slips out from 147 |
+| Great Root Eruption (sent 24, drawn 40) | up 0-1, fist into the ground at 1.5, stays to 8 | behind for balance | on the right knee 1-10, stands up to 16 | cracks 0-1, eleven roots 0-4, hang to 9, crash outwards 10-16, sink 27-40 |
+| Mana-Drinking Field (80, drawn 92) | forward, palm up, 0-3; fingers close at 21, 41, 61 | hangs | stands, breathes in with each sip | cups up 0-6 from the rim inwards, bow and swallow each second, petals fall from 78 |
+| World Tree Awakening (100, drawn 124) | straight up 0-3, sinks 12-18 | open to the side | head up, looks the tree in the face | trunk rises 0-9 with eyes shut, hands on the ground 10, eyes open 9-13, blink 52, drinks at 0, 20 .. 80, goes back 98-124 |
+| ULTIMATE wind-up (210) | up 0-3 and held, palm to the sky; closes slowly 165-210 | from the side up to the same height 60-110 | head back, feet still, coat and hair in the wind from 20 | land lifted 0-30, palm roots 5-35, trunks 22-140, roof 112-200, last gap and heart 160-205 |
+| ULTIMATE release (60 sent, drawn 90) | fist down at 0, again at 10, both at 20; opens 27-40 | with the right at 20 | sinks a little at each blow, on one knee at 20 | blows at 0, 10, 20 on rings 15, 10, 6; leaves go 28-42, the hand opens 36-70, sinks to 90 |
+| Thorn Barrage | forward 0-2; a flick of the fingers at 4, 6, 7, 9 | hangs | stands | darts wait at four corners, hit at 9.5, 11.2, 12.9, 14.6 |
+
+## Rows for spell_arts.txt
+```
+heartroot_mending ELF_CIRCLE=front*3:56
+warding_root_net TREE_ROOTS=front*3:80
+living_root_wall EARTH_SPIKES=cast:160
+root_eruption TREE_ROOTS=zone*3:40
+mana_drinking_field TREE_DRAIN=zone*3:92
+world_tree_awakening WORLD_TREE_FX2=front*3:124
+ultimate_worldtree TREE_ROOTS=zone!:210 TREE_CANOPY=zone*1.583:90 MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide
+mistilteinn_thorn_barrage WORLD_TREE_FX1=cast:24 MAGIC_CIRCLE_EXPLOSION=burst*4:24
+```
+- Net: `front` so that the line runs back towards the caster. Scales are read from the code (radius / 3 is sent); check once in the game.
+- Ultimate: wind-up and release are the same page, told apart by the length (under 95 = release). Both must reach the drawing with the real radius (19). TREE_ROOTS is sent for the wind-up (again every 40 ticks) AND for the two echoes (40 ticks, power 10): the drawing ignores anything shorter than 59 ticks, so the echoes start no second picture; the blows at 10 and 20 are already in the release. If the picture of a cast cut short should not simply vanish, end the wind-up with a release drawing from tick 28 on.
+- Wall: the cast runs along the wall at the height of the feet, ground at 0.
+- Mana-Drinking Field: the server's field walks with the caster, the drawing stays where it was cast; hang it on the caster or let it stand.
+- Barrage: the hits are drawn 1.7 ticks after one another although the server sends them together.
+
+## Cost (most faces, all parts as filmed)
+Heartroot 512, Net 623, Wall 734, Eruption 1421, Mana-Drinking Field 772, World Tree Awakening 1112, ultimate 2293 (at the third blow; the wind-up 2100 to 2250), Thorn Barrage 209 with four darts and four hits, Sapling Lance 119 in flight.
+Files: HqWorldTreeLast.java (new, needs HqWorldTree and HqWorldTreeMore beside it), models wt_roof (new), wt_thorn and wt_blade (changed), sheet picture 440 (puff of earth).
