@@ -45,8 +45,9 @@ final class CurseInk {
         m.net(SOFT, false, 2);
     }
     /** A letter burnt in: grow = how much of it is written, heat 1 = it is just eating in, 0 = cold and grey. two = with its edge. */
+    /** (with several of these spells about, only every fifth letter keeps its gold rim) */
     static void letter(MagicMesh m, int which, float s, float grow, float heat, boolean two) {
-        float[][] L = ABC[Math.floorMod(which * 7 + which / 9, 9)]; int k = L.length; for (int o = two ? 0 : 1; o < 2; o++) for (int i = 0; i < k; i++) { float g = clamp(grow * k - i); if (g > 0) stroke(m, L[i], s, .085f, g, o * .004f, o == 0 ? heat > .5f ? blend(OCHRE, PALE, heat * 2 - 1) : blend(GREY, OCHRE, heat * 2) : blend(CHAR, WINE, .25f + .75f * heat), which * 5 + i, o == 0 ? .055f : 0); }
+        float[][] L = ABC[Math.floorMod(which * 7 + which / 9, 9)]; int k = L.length; if (which % 5 != 0 && m.some(100, 0) < 75) two = false; for (int o = two ? 0 : 1; o < 2; o++) for (int i = 0; i < k; i++) { float g = clamp(grow * k - i); if (g > 0) stroke(m, L[i], s, .085f, g, o * .004f, o == 0 ? heat > .5f ? blend(OCHRE, PALE, heat * 2 - 1) : blend(GREY, OCHRE, heat * 2) : blend(CHAR, WINE, .25f + .75f * heat), which * 5 + i, o == 0 ? .055f : 0); }
     }
     /** A bruise on the page: three torn blots in each other, yellow, plum, wine. r in blocks. */
     static void bruise(MagicMesh m, float r, float tall, int seed, float lift, int last) { for (int o = 0; o < last; o++) { int k = 9; float R = r * (o == 0 ? 1 : o == 1 ? .74f : .42f); int c = o == 0 ? OCHRE : o == 1 ? PLUM : WINE; for (int i = 0; i <= k; i++) { float a = TAU * i / k, q = R * (.62f + .55f * rnd(i % k + o * 3, seed)), X = cos(a) * q, Y = sin(a) * q * tall, L = lift + o * .002f; n(m, ox + nx * L, oy + ny * L, oz + nz * L, c); n(m, ox + ux * X + vx * Y + nx * L, oy + uy * X + vy * Y + ny * L, oz + uz * X + vz * Y + nz * L, c); } m.net(SOFT, false, 2); } }
@@ -82,6 +83,7 @@ final class CurseInk {
     }
     /** Colour runs out of a body: grey pixels in its own grid come over the skin, from one height outwards. No wound, no blood; it is only faded. */
     static void faded(MagicMesh m, CurseBody.Man b, float reach, float fromY, float left, int salt) {
+        if (b.none) return;
         for (int part = 0; part < 6; part++) for (int face = 0; face < 4; face++) { float[] Z = b.size[part]; float wide = face < 2 ? Z[0] : Z[2]; int cols = Math.max(1, Math.round(wide / .165f)), rows = Math.round(Z[1] / .165f);
             for (int r = 0; r < rows; r++) for (int c = 0; c < cols; c++) { int id = part * 91 + face * 37 + r * 11 + c + salt; if (rnd(id, 80) > .84f || rnd(id, 81) > left) continue; skin(b, part, face, (c + .5f) / cols - .5f, (r + .5f) / rows, .006f); if (reach < Math.abs(oy - fromY) + (face == 0 ? 0 : .3f) + .35f * rnd(id, 82)) continue;
                 float w = wide / cols * .5f, h = Z[1] / rows * .5f; int g = rnd(id, 83) < .4f ? GREY : rnd(id, 83) < .75f ? 0xFF7B766C : ASH; for (int k = 0; k < 4; k++) { float X = (k & 1) == 0 ? -w : w, Y = k < 2 ? -h : h; n(m, ox + ux * X + vx * Y, oy + uy * X + vy * Y, oz + uz * X + vz * Y, g); } m.net(SOFT, false, 2); } }

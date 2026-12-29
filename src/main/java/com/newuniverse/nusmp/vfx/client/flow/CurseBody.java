@@ -10,6 +10,8 @@ final class CurseBody {
     public static final class Man {
         public final float[][] at = new float[6][3], down = new float[6][3], side = new float[6][3], size = {{.5f, .5f, .5f}, {.5f, .75f, .25f}, {.25f, .75f, .25f}, {.25f, .75f, .25f}, {.25f, .75f, .25f}, {.25f, .75f, .25f}};
         public float hips;
+        /** Nobody stands there: nothing is written on them. */
+        public boolean none;
     }
     public static final Man ME = new Man(), FOE = new Man();
     private static void unit(float[] o, float x, float y, float z) { float l = Math.max(1e-4f, (float) Math.sqrt(x * x + y * y + z * z)); o[0] = x / l; o[1] = y / l; o[2] = z / l; }
@@ -83,7 +85,7 @@ final class CurseBody {
         if (page.equals("jinx") && t > 14 && t < 46) { float l = .05f * Math.abs(sin(t * 1.7f)) * (.4f + .6f * smooth(sin(t * .3f) + .5f)); V[6] += l; V[10] += l; }      // laughs into the hand
         build(ME, page.equals("cursed_step") ? step(t) : 0, 0, 0, 0);
     }
-    static final float FAR = 9;
+    static float FAR = 9;
     /** How far the cursed step has come. On the server it is one jump at tick 0; the picture takes two ticks from the start to the end. */
     public static float step(float t) { return FAR * soft((t - 1.0f) / 2.2f); }
     static final Man HUSK = new Man();
@@ -101,14 +103,33 @@ final class CurseBody {
     static float x(float[] table, int who) { return MagicArt.SITE.foes < 0 ? table[who] : MagicArt.SITE.x[who]; }
     static float z(float[] table, int who) { return MagicArt.SITE.foes < 0 ? table[who] : MagicArt.SITE.z[who]; }
     /** The writing keeps to a real body: where it stands, as high and as wide as it is. */
+    /** The measures of a body before it is made as large as the one who stands there: every time anew, or they grow from call to call. */
+    private static void fresh() { for (int i = 0; i < 6; i++) { FOE.size[i][1] = i == 0 ? .5f : .75f; FOE.size[i][0] = i < 2 ? .5f : .25f; FOE.size[i][2] = i == 0 ? .5f : .25f; } }
     private static void real(int who) {
         CastSite s = MagicArt.SITE; float X = s.x[who], Y = s.y[who] - CurseInk.DROP, Z = s.z[who], h = Math.max(.2f, Math.min(4, s.high[who] / 1.8f)), w = Math.max(.3f, Math.min(4, s.wide[who] / .6f));
-        System.arraycopy(REST, 0, V, 0, 12); build(FOE, X, Y, Z, s.turn[who]);
+        fresh(); System.arraycopy(REST, 0, V, 0, 12); build(FOE, X, Y, Z, s.turn[who]);
         for (int i = 0; i < 6; i++) { float[] a = FOE.at[i], b = FOE.size[i]; a[0] = X + (a[0] - X) * w; a[1] = Y + (a[1] - Y) * h; a[2] = Z + (a[2] - Z) * w; b[0] *= w; b[1] *= h; b[2] *= w; }
     }
+    private static final int[] HIT = new int[CastSite.MOST];
+    /** How many this page has struck (only foes, at most {@code most}), and who they are: the first ones for a page over a place, whoever stands nearest to its end for a page on one foe. */
+    static int struck(String page, float len, int most) {
+        CastSite s = MagicArt.SITE; if (s.foes < 0) return Math.min(most, foes(page)); int n = 0; float best = 2.4f;
+        for (int i = 0; i < s.foes && n < most; i++) { if (s.friend[i]) continue; float x = s.x[i], z = s.z[i], d = len(x, 0, z);
+            switch (page) {
+                case "plague_wind" -> { if (x > .4f * d && d < len + 1) HIT[n++] = i; }
+                case "hex_swarm" -> { if (x > 0 && Math.abs(z) < 7) HIT[n++] = i; }
+                case "cursed_step" -> { if (x > -1 && x < len + 1 && Math.abs(z) < 2) HIT[n++] = i; }
+                case "hex_aegis" -> { }
+                case "rotting_ground", "ultimate_curse" -> { if (d < len + .5f) HIT[n++] = i; }
+                default -> { float e = len(x - len, 0, z); if (e < best) { best = e; HIT[0] = i; } }
+            } }
+        return best < 2.4f ? 1 : n;
+    }
+    static boolean chooses(String page) { return switch (page) { case "curse_strike", "hex_needle", "wasting_touch", "jinx", "cursed_step", "plague_wind", "hex_swarm", "rotting_ground", "ultimate_curse", "hex_aegis" -> true; default -> false; }; }
     /** The cursed of this tick, who = 0, 1, 2. len = how far away the first one stands. */
     public static void foe(String page, float t, int who, float len) {
-        System.arraycopy(REST, 0, V, 0, 12); float X = len, Z = 0, face = 3.1416f; for (int i = 0; i < 6; i++) { FOE.size[i][1] = i == 0 ? .5f : .75f; FOE.size[i][0] = i < 2 ? .5f : .25f; FOE.size[i][2] = i == 0 ? .5f : .25f; } if (MagicArt.SITE.foes > who) { real(who); return; }
+        FOE.none = false; if (MagicArt.SITE.foes >= 0 && chooses(page)) { if (who < struck(page, len, who + 1)) { real(HIT[who]); return; } FOE.none = true; }
+        System.arraycopy(REST, 0, V, 0, 12); float X = len, Z = 0, face = 3.1416f; fresh(); if (!FOE.none && MagicArt.SITE.foes > who) { real(who); return; }
         if (page.equals("withering_hex")) { float h = t - 7.2f, fold = soft(h / 9), up = soft((t - 34) / 12); float w = fold * (1 - .55f * up); V[6] = .62f * w + .03f * sin(t * .3f) * w; V[10] = .55f * w; V[11] = .25f * w; V[8] = .62f * w; V[9] = .70f * w; V[0] = .40f * w; V[3] = .55f * w; V[2] = .10f - .12f * w; V[5] = -.10f + .25f * w; if (h > 0 && h < 2.2f) { float s = sin(3.1416f * h / 2.2f); V[10] -= .5f * s; V[6] -= .18f * s; V[0] = V[3] = -.35f * s; } }      // the head goes back, then all of it hangs
         else if (page.equals("curse_workers_neighbor")) { float w = soft((t - 3) / 10) * (1 - soft((t - 114) / 10)), s = swallow(t); V[6] = .30f * w + .10f * s + .02f * sin(t * .21f); V[10] = .30f * w + .14f * s; V[11] = -.35f * w; V[8] = .36f * w; V[9] = .42f * w; V[0] = .16f * w; V[3] = .10f * w; V[7] = .10f * w; }
         else if (page.equals("dwelling_poison_cloud")) { X = len + (who == 0 ? .2f : who == 1 ? -1.6f : 1.4f); Z = who == 0 ? .4f : who == 1 ? 2.2f : -2.4f; float w = soft((t - 12 - 4 * who) / 14) * (1 - soft((t - 112) / 12)), c = frac(t / 23 + who * .37f), k = w * sin(3.1416f * clamp(c / .22f)) * (c < .22f ? 1 : 0); V[6] = .30f * w + .32f * k; V[7] = .12f * w * sin(t * .11f + who); V[10] = .30f * w + .30f * k; V[11] = .22f * w * sin(t * .13f + who * 2); V[8] = .25f * w; V[9] = .30f * w; V[0] = .45f * w; V[1] = -1 + .75f * w * (who == 1 ? 1 : .2f); V[3] = .35f * w; }      // they cough

@@ -242,6 +242,19 @@ effigy_curse CURSE_FX3=hide +slope@16>:52
 aufwachen_dachs CURSE_FX1=hide CURSE_FX3=hide +slope@16>:50
 curse_epidemic CURSE_FX2=front CURSE_FX1=hide CURSE_FX3=hide
 ash_absorbing_formation CURSE_FX1=hide +zone*12:100
+curse_workers_neighbor CURSE_FX1=hide +slope@18>:120
+sekke_poison_lizard CURSE_FX1=hide CURSE_FX3=hide +slope@22>:74
+dwelling_poison_cloud CURSE_FX3=hide CURSE_FX2=zone:160 +slope@16:36
+curse_strike CURSE_FX1=hide +slope@22>:30
+hex_needle CURSE_FX1=hide CURSE_FX3=hide +slope@24>:46
+wasting_touch CURSE_FX1=hide +slope@3>:48
+jinx CURSE_FX3=hide +slope@16>:62
+cursed_step CURSE_FX1=run:84 CURSE_FX2=hide
+hex_aegis CURSE_FX2=zone CURSE_FX3=hide
+plague_wind CURSE_FX1=hide +slope@8:44
+hex_swarm CURSE_FX1=hide +slope@16:62
+rotting_ground CURSE_FX2=zone*3:112! +slope@16:44
+ultimate_curse CURSE_FX2=hide CURSE_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
 @ mist book_mist
 mist_veil MIST_FX2=zone:30
 mist_step MIST_FX1=cast:18
@@ -1293,3 +1306,20 @@ rock_hide EARTHFAM_ZONE=burst:200
 avalanche_crush EARTHFAM_ZONE=hide MAGIC_CIRCLE=front*1.6:64
 mountain_fall EARTHFAM_BURST=zone*3:50
 ultimate_rock EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:262
+@ sandstone book_sandstone
+attribute_bolt EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+attribute_cut EARTHFAM_BURST=front!:36
+attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
+attribute_domain EARTHFAM_ZONE=zone*1.25:34 EARTHFAM_BURST=hide
+attribute_guard EARTHFAM_BURST=hide +zone:180
+sandstone_prison !prop EARTHFAM_CAST=cast:132 EARTHFAM_BURST=hide
+sandstone_slabs EARTHFAM_BURST=front!:160
+sandstone_sphinx EARTHFAM_BURST=frontburst
+grit_slash EARTHFAM_BURST=cast
+sandstone_hurl EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+sandstone_leap EARTHFAM_BURST=frontburst
+rock_fall EARTHFAM_ZONE=zone*1.6:56 EARTHFAM_BURST=hide
+sandstone_shell EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
+quarry_sweep EARTHFAM_BURST=front!:30 EARTHFAM_CAST=hide
+rock_storm MAGIC_CIRCLE=zone*1.6 EARTHFAM_ZONE=hide EARTHFAM_BURST=hide
+ultimate_sandstone EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:242

@@ -6,10 +6,10 @@ import static com.newuniverse.nusmp.vfx.client.flow.CurseHex.*;
 import static com.newuniverse.nusmp.vfx.client.flow.CurseInk.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
-/** Curse Magic of people with names: the poison curses of Gordon and the house of Agrippa, and one bronze lizard of Sekke's. */
+/** Curse Magic of people with names: the poison curses of Gordon and the house of Agrippa, and a lizard wound in bandages. */
 final class CurseKin extends MagicArt {
-    private static final String[] PAGES = {"dwelling_poison_cloud", "effigy_curse", "aufwachen_dachs", "sekke_poison_lizard", "cursed_lizard"};
-    private static final PaintFigure NEXT = new PaintFigure("cu_next", KIT), BADGER = new PaintFigure("cu_badger", KIT), DOLL = new PaintFigure("cu_doll", KIT), PIN = new PaintFigure("cu_pin", KIT), LIZARD = new PaintFigure("cu_lizard", KIT), WRAPPED = new PaintFigure("cu_wraplizard", KIT);
+    private static final String[] PAGES = {"dwelling_poison_cloud", "effigy_curse", "aufwachen_dachs", "sekke_poison_lizard"};
+    private static final PaintFigure NEXT = new PaintFigure("cu_next", KIT), BADGER = new PaintFigure("cu_badger", KIT), DOLL = new PaintFigure("cu_doll", KIT), PIN = new PaintFigure("cu_pin", KIT), LIZARD = new PaintFigure("cu_wraplizard", KIT);
     @Override String[] pages() { return PAGES; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { DROP = -1.5f; switch (spell) { case 0 -> sleeves(m, t, len); case 1 -> effigy(m, t, dur, len); case 2 -> badgers(m, t, dur, len); default -> lizard(m, t, dur, len); } return true; }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { DROP = 0; if (spell != 0) return false; cloud(m, t, dur, r); return true; }
@@ -32,7 +32,7 @@ final class CurseKin extends MagicArt {
         for (int i = 0; i < 3; i++) { float up = ease((u - 5 - 7 * i) / 11) * (1 - smooth((over + 4 - 2 * i) / 9)), a = i == 0 ? .25f : i == 1 ? 2.25f : -1.95f, d = r * (i == 0 ? .60f : .58f), s = i == 0 ? .142f : .112f, w = sin(t * .10f + i * 2), nip = (float) Math.pow(Math.max(0, sin(t * .157f + i * 2.1f)), 3); if (up <= 0) continue;
             PaintFigure.rest(); PaintFigure.bend(1, .34f + .30f * nip + .04f * w, .10f * w, .08f * w); PaintFigure.bend(2, .30f * up + .20f * nip, 0, 0); PaintFigure.bend(3, .15f, .2f * w, .30f * w); PaintFigure.bend(4, .15f + .75f * nip, 0, 0); PaintFigure.bend(5, -1.15f * up - .3f * nip, .10f, -.35f); PaintFigure.bend(6, -.45f, 0, .5f * nip); PaintFigure.bend(7, .4f - .5f * nip, 0, .2f * w);
             float H = 36 * s; NEXT.draw(m, cos(a) * d, -H * (1 - up), sin(a) * d, s, -a - 1.5708f, 0, H * (1 - up), 99, .5f, blend(0xFFFFFFFF, 0xFFB7A2A6, .4f)); }
-        int k = m.some(68, 30); for (int i = 0; i < k; i++) {      // the rags, the low ones first
+        int k = m.some(50, 26); for (int i = 0; i < k; i++) {      // the rags, the low ones first
             float lay = i / (float) k, f = .08f + .88f * (float) Math.pow(rnd(i, 17), .72f), way = i % 2 == 0 ? 1 : -.7f, a = i * 2.39996f + t * way * (.008f + .010f * rnd(i, 18)), rim = smooth((f - .5f) / .4f), roll = (float) Math.exp(-Math.pow((f - 1 + beat) / .16f, 2)), y = (.20f + (.50f + .22f * rim) * lay + .10f * roll) * grow * (1 - .85f * drain) + .03f * sin(t * .12f + i), l = (3.0f + 2.6f * rnd(i, 19)) * (.4f + .6f * grow), life = .72f + .28f * sin(t * .07f + i * 1.9f);
             wisp(m, cos(a) * R * f, y, sin(a) * R * f, a + 1.5708f * way + .5f * (rnd(i, 20) - .5f), l, .80f + .60f * rnd(i, 21), way * l / Math.max(1.6f, R * f) * .9f, .22f + .20f * rnd(i, 22), .95f * life * grow * (1 - drain), i % 3 == 0 ? PALER : HIGH, i % 2 == 0 ? UNDER : DEEP, i * 11); }
         for (int i = 0; i < 14; i++) { float a = TAU * (i + .5f * rnd(i, 23)) / 14, q = frac(t * .035f + rnd(i, 24)), d = R * (.95f + .22f * q); wisp(m, cos(a) * d, .10f + .05f * q, sin(a) * d, a + .5f * sin(i * 3 + t * .05f), 2.1f, .60f, .7f * sin(i * 2.3f), .16f, .85f * sin(3.1416f * q) * (1 - drain), HIGH, UNDER, 900 + i * 7); }      // it feels its way over the grass
@@ -81,7 +81,7 @@ final class CurseKin extends MagicArt {
         if (t > 11) { float l = 1 - gone; dead(m, len, 0, 2.0f, smooth((t - 12) / 20), l, 63); written(m, f, t - 13, .06f, .7f, .16f, .4f, l, 2, 900); bruised(m, f, t - 12, l, 190, 7); }
     }
 
-    // ------------------------------------------------------------------ Sekke Poison Lizard
+    // ------------------------------------------------------------------ Cursed Lizard
     /** The great poison lizard! It is as long as an arm. It flops out, wags, runs so hard that it goes head over heels once, and bites the foe in the nose; there it hangs and will not let go, while its poison writes itself over the face. In the end it drops off, stiff as a door handle. */
     private static void lizard(MagicMesh m, float t, float dur, float len) {
         CurseBody.foe("sekke_poison_lizard", t, 0, len); CurseBody.Man f = CurseBody.FOE; boolean me = own(m); float s = .055f, run = (len - 2.7f) / .8f, x = 1.2f + .8f * Math.min(t, run), y = 0, z = .30f * sin(t * .9f) * smooth(t / 3) * (1 - smooth((t - run + 2) / 2)) + (me ? .30f * (1 - smooth(t / 5)) : 0), yaw = 1.5708f - .35f * cos(t * .9f), tip = 0, gone = smooth((t - dur + 7) / 6), leap = clamp((t - run) / 1.8f), off = t - 50;
