@@ -65,7 +65,7 @@ class FireCastSourceScanTest {
         assertTrue(code(SRC.resolve("firecast/SalamanderSpirit.java")).contains("return Salamander.mayLink(p);")
                 && code(SRC.resolve("firecast/Salamander.java")).contains("return FireCastConfig.enabled() && CharacterSpells.characterOf(p) == CanonBook.FUEGOLEON && com.newuniverse.nusmp.spirithold.SpiritHold.open(p,"), "the control plane handle asks the same rule: the switch, Fuegoleon's book and the spirit itself");
         String fc = code(SRC.resolve("firecast/FireCasting.java"));
-        assertTrue(fc.contains("PACKET_GAP") && fc.contains("CharacterSpells.characterOf(p) != CanonBook.FUEGOLEON") && fc.contains("FireCastConfig.enabled()"), "rate limit, character and switch are checked");
+        assertTrue(fc.contains("PACKET_GAP") && fc.contains("!Salamander.mayLink(p)") && fc.contains("FireCastConfig.enabled()"), "rate limit and the one rule are checked");
     }
 
     @Test
