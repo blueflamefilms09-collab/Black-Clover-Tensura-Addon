@@ -213,3 +213,19 @@ ash_step ASH_FX1=cast
 ash_barricade EARTH_SPIKES=front*1.25:160
 ash_sentinels MAGIC_CIRCLE=hide ASH_FX3=hide +zone*3.5:100
 ultimate_ash ASH_FX2=hide ASH_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
+@ cherry_blossom book_cherry_blossom
+cherry_blossom_strike CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24:36 +run@24>*0.5:28
+razor_petal_stream CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24>:42
+petal_fan CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@9:50
+blossom_snare CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX2=zone:+36 CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@18>:16
+petal_veil CHERRY_BLOSSOM_FX2=front:+22 CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide
+petal_step CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@9:42
+beautifying_bloom CHERRY_BLOSSOM_FX2=front:74 CHERRY_BLOSSOM_FX3=burst:50 MAGIC_CIRCLE=hide
+magic_cherry_blossom_blizzard CHERRY_BLOSSOM_FX2=zone:+28 CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide
+everlasting_sakura_grove CHERRY_BLOSSOM_FX2=zone CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide
+petal_burst CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@4>:44
+blossom_spring CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@8:40
+sakura_lance CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide +run@17:46 +run@17>*0.5:20
+petal_cyclone CHERRY_BLOSSOM_FX2=hide MAGIC_CIRCLE=hide +run@5>:44
+falling_petal_rain CHERRY_BLOSSOM_FX2=zone:+36 MAGIC_CIRCLE=hide
+ultimate_cherryblossom CHERRY_BLOSSOM_FX2=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-140:206
