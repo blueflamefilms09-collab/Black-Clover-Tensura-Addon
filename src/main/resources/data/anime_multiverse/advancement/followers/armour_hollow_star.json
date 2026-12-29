@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/weapon_hollow_star",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:starweaver_vestments"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_hollow_star.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_hollow_star.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_starweaver_vestments_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:starweaver_vestments_hood"
+          }
+        ]
+      }
+    },
+    "have_starweaver_vestments": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:starweaver_vestments"
+          }
+        ]
+      }
+    },
+    "have_starweaver_vestments_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:starweaver_vestments_leggings"
+          }
+        ]
+      }
+    },
+    "have_starweaver_vestments_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:starweaver_vestments_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_starweaver_vestments_hood"
+    ],
+    [
+      "have_starweaver_vestments"
+    ],
+    [
+      "have_starweaver_vestments_leggings"
+    ],
+    [
+      "have_starweaver_vestments_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

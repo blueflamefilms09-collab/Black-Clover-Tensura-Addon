@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:skills/learn_shinso_system",
+  "display": {
+    "icon": {
+      "id": "minecraft:experience_bottle"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.shinso_evolve.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.shinso_evolve.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_shinso_evolve": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "shinso.evolve"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_shinso_evolve"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "parent": "anime_multiverse:followers/summoner_party",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_party_unique.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_party_unique.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_sword_saint": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "sword_saint"
+      }
+    },
+    "e_skill_acquired_berserk_axe": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "berserk_axe"
+      }
+    },
+    "e_skill_acquired_great_mage": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "great_mage"
+      }
+    },
+    "e_skill_acquired_saint": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "saint"
+      }
+    },
+    "e_skill_acquired_spirit_caller": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "spirit_caller"
+      }
+    },
+    "e_skill_acquired_eagle_bow": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "eagle_bow"
+      }
+    },
+    "e_skill_acquired_golem_pilot": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "golem_pilot"
+      }
+    },
+    "e_skill_acquired_curse_spirit_user": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "curse_spirit_user"
+      }
+    },
+    "e_skill_acquired_song_princess": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "song_princess"
+      }
+    },
+    "e_skill_acquired_fish_world_king": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "fish_world_king"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_sword_saint",
+      "e_skill_acquired_berserk_axe",
+      "e_skill_acquired_great_mage",
+      "e_skill_acquired_saint",
+      "e_skill_acquired_spirit_caller",
+      "e_skill_acquired_eagle_bow",
+      "e_skill_acquired_golem_pilot",
+      "e_skill_acquired_curse_spirit_user",
+      "e_skill_acquired_song_princess",
+      "e_skill_acquired_fish_world_king"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

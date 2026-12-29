@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_hell_walker.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_hell_walker.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_hell_walker": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "hell_walker"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_hell_walker"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

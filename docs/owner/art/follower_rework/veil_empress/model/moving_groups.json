@@ -1,0 +1,128 @@
+{
+ "front_locks": {
+  "bone": "x_head",
+  "cubes": [
+   3,
+   6
+  ],
+  "motion": "swing 3 deg, lower half 6 ticks late, period 64",
+  "file": "veil_empress_parts"
+ },
+ "hair_fall": {
+  "bone": "x_head",
+  "cubes": [
+   7,
+   14
+  ],
+  "motion": "sway 4 deg back and sideways, the lower lengths 8 ticks later, period 72",
+  "file": "veil_empress_parts"
+ },
+ "pearl_strands": {
+  "bone": "armorHead",
+  "cubes": [
+   7,
+   8
+  ],
+  "motion": "swing 7 deg, period 40",
+  "file": "veil_empress_armour"
+ },
+ "fan": {
+  "bone": "armorHead",
+  "cubes": [
+   9,
+   16
+  ],
+  "motion": "the petals open and close 2 deg each round the jewel, like a slow breath, period 90",
+  "file": "veil_empress_armour"
+ },
+ "crown_veil": {
+  "bone": "armorHead",
+  "cubes": [
+   17,
+   22
+  ],
+  "motion": "a slow wave along the three lengths, 6 deg, each 8 ticks after the one above, the two sides 20 ticks apart, period 84",
+  "file": "veil_empress_armour"
+ },
+ "obi_bow": {
+  "bone": "armorBody",
+  "cubes": [
+   3,
+   4
+  ],
+  "motion": "loops nod 2 deg, period 58",
+  "file": "veil_empress_armour"
+ },
+ "jewel_fall": {
+  "bone": "armorBody",
+  "cubes": [
+   5,
+   5
+  ],
+  "motion": "the framed jewel of the train on its own short fall: hangs over the legs' cloth, lifts 4 deg in a stride, period 88",
+  "file": "veil_empress_armour"
+ },
+ "skirt_right": {
+  "bone": "armorRightLeg",
+  "cubes": [
+   0,
+   4
+  ],
+  "motion": "hem breathes 3 deg, lace 5 deg and 8 ticks late, period 66",
+  "file": "veil_empress_armour"
+ },
+ "skirt_left": {
+  "bone": "armorLeftLeg",
+  "cubes": [
+   0,
+   4
+  ],
+  "motion": "as the right side, half a period later",
+  "file": "veil_empress_armour"
+ },
+ "train": {
+  "bone": "armorLeftLeg",
+  "cubes": [
+   5,
+   5
+  ],
+  "motion": "drags 4 deg behind a turn, breathes 2 deg, period 88",
+  "file": "veil_empress_armour"
+ },
+ "train_right": {
+  "bone": "armorRightLeg",
+  "cubes": [
+   5,
+   5
+  ],
+  "motion": "as the left half",
+  "file": "veil_empress_armour"
+ },
+ "belt_pearls": {
+  "bone": "armorLeftLeg",
+  "cubes": [
+   7,
+   7
+  ],
+  "motion": "swings 4 deg, follows the walk, period 48",
+  "file": "veil_empress_armour"
+ },
+ "arm_veil_right": {
+  "bone": "armorRightArm",
+  "cubes": [
+   3,
+   3
+  ],
+  "motion": "hangs, follows the arm 6 ticks late",
+  "file": "veil_empress_armour"
+ },
+ "arm_veil_left": {
+  "bone": "armorLeftArm",
+  "cubes": [
+   3,
+   3
+  ],
+  "motion": "hangs, follows the arm 6 ticks late",
+  "file": "veil_empress_armour"
+ }
+}

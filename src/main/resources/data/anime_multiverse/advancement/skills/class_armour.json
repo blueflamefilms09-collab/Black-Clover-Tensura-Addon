@@ -1,0 +1,225 @@
+{
+  "parent": "anime_multiverse:skills/learn_creator_of_avatars",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:dawnward"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_armour.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_armour.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "have_dawnward": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:dawnward"
+          }
+        ]
+      }
+    },
+    "have_nightfang": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:nightfang"
+          }
+        ]
+      }
+    },
+    "have_bloodtusk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:bloodtusk"
+          }
+        ]
+      }
+    },
+    "have_tidewarden": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:tidewarden"
+          }
+        ]
+      }
+    },
+    "have_oni_guard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:oni_guard"
+          }
+        ]
+      }
+    },
+    "have_heartwood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:heartwood"
+          }
+        ]
+      }
+    },
+    "have_skyfletch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:skyfletch"
+          }
+        ]
+      }
+    },
+    "have_wildstalker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:wildstalker"
+          }
+        ]
+      }
+    },
+    "have_ironbreaker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:ironbreaker"
+          }
+        ]
+      }
+    },
+    "have_voidrune": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:voidrune"
+          }
+        ]
+      }
+    },
+    "have_lotus_shade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:lotus_shade"
+          }
+        ]
+      }
+    },
+    "have_coinveil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:coinveil"
+          }
+        ]
+      }
+    },
+    "have_sunvow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:sunvow"
+          }
+        ]
+      }
+    },
+    "have_stillpeak": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:stillpeak"
+          }
+        ]
+      }
+    },
+    "have_larksong": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:larksong"
+          }
+        ]
+      }
+    },
+    "have_gravebloom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:gravebloom"
+          }
+        ]
+      }
+    },
+    "have_hexbound": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:hexbound"
+          }
+        ]
+      }
+    },
+    "have_cogwright": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:cogwright"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_dawnward",
+      "have_nightfang",
+      "have_bloodtusk",
+      "have_tidewarden",
+      "have_oni_guard",
+      "have_heartwood",
+      "have_skyfletch",
+      "have_wildstalker",
+      "have_ironbreaker",
+      "have_voidrune",
+      "have_lotus_shade",
+      "have_coinveil",
+      "have_sunvow",
+      "have_stillpeak",
+      "have_larksong",
+      "have_gravebloom",
+      "have_hexbound",
+      "have_cogwright"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

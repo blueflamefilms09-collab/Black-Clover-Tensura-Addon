@@ -1,0 +1,43 @@
+{
+	chapter_groups: [
+		{
+			id: "5D0FDBAA39C60882"
+			icon: {
+				id: "minecraft:compass"
+			}
+		}
+		{
+			id: "0BCF8AD019395CF3"
+			icon: {
+				id: "anime_multiverse:grimoire"
+			}
+		}
+		{
+			id: "757F69346CF1A933"
+			icon: {
+				id: "minecraft:ender_eye"
+			}
+		}
+		{
+			id: "1121E490CC1AC584"
+			icon: {
+				id: "anime_multiverse:devil_horn"
+			}
+		}
+		{
+			id: "141667747F56F174"
+			icon: {
+				id: "ftbquests:custom_icon"
+				components: {
+					"ftbquests:icon": "anime_multiverse:textures/gui/quests/black_cat_1.png"
+				}
+			}
+		}
+		{
+			id: "657C87ED5A27C2D7"
+			icon: {
+				id: "minecraft:wither_skeleton_skull"
+			}
+		}
+	]
+}

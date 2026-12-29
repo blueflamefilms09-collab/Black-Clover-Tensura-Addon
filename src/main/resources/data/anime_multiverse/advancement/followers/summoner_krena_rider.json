@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/summoner_party_emperor",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_krena_rider.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_krena_rider.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_party_krena_move_mount_dragon": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "party.krena.move",
+        "arg": "mount_dragon"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_party_krena_move_mount_dragon"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "devil": "slotos",
+  "magic_name": "Toughness Magic",
+  "theme": "The horse-masked devil: shadow armour, twin shields and the stubborn strength to walk through crushing weight.",
+  "colours": { "primary": "#141218", "secondary": "#6B3FA0", "accent": "#B9A7D6" },
+  "own_magic_buff": {
+    "stat": "damage reduction while casting own spells",
+    "percent": 0.25,
+    "why": "Canon Toughness lets the host keep acting under Lucifero's gravity; the holder can keep casting while being hit."
+  },
+  "arts": [
+    {
+      "id": "slotos_twin_shields",
+      "name": "Equus Twin Shields",
+      "type": "shield",
+      "canon_basis": "In Unite Mode: Equus Nacht fights with two shadow shields on his arms; Nahamah breaks one, Lucifero shatters both (english wiki, Slotos: Biography).",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 25,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "Two purple-black shields form on the forearms for 10 s. Each blocks frontal hits up to a damage pool of 6 hearts; when a pool empties that shield cracks and vanishes. Blocking with both up also negates knockback.",
+      "status_effects": ["absorption II 10s (as the shield pool)"],
+      "counter": "Attacks from behind; one big hit breaks a shield at once; Anti-Magic ignores them.",
+      "chant": "Hold.",
+      "worst_case_cost": "Two attached models and a damage listener for 10 s."
+    },
+    {
+      "id": "slotos_unbowed",
+      "name": "Unbowed Stride",
+      "type": "buff",
+      "canon_basis": "Toughness: Nacht can stand and move in immense gravity from Dante and Lucifero (english wiki, Slotos: Abilities).",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 40,
+      "range_blocks": 0,
+      "max_targets": 1,
+      "effect": "For 12 s the holder ignores slowness and levitation from other players' magic, gains full knockback resistance and resistance I. Pairs against gravity, wind and bind arts.",
+      "status_effects": ["resistance I 12s", "removes and blocks slowness and levitation 12s"],
+      "counter": "Pure damage still lands; it does not stop teleports or blindness.",
+      "chant": "",
+      "worst_case_cost": "Two attribute modifiers and an effect filter for 12 s."
+    },
+    {
+      "id": "slotos_stampede_kick",
+      "name": "Stampede Kick",
+      "type": "dash",
+      "canon_basis": "Nacht switches to Equus and kicks Nahamah in the back (english wiki, Slotos: Biography).",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 12,
+      "range_blocks": 8,
+      "max_targets": 3,
+      "effect": "An 8-block straight dash ending in a hoof-shaped shadow kick. Hits up to 3 enemies along the path and knocks them back 4 blocks.",
+      "status_effects": ["nausea 3s on the end target"],
+      "counter": "Sidestepping the straight line; bodies that turn to fire or mist in canon would pass through: elemental shapeshift arts dodge it.",
+      "chant": "",
+      "worst_case_cost": "One swept box along the dash path, one knockback per target."
+    },
+    {
+      "id": "slotos_shadow_ferry",
+      "name": "Shadow Ferry",
+      "type": "teleport",
+      "canon_basis": "Nacht and Slotos move crushed people through shadows to safety while Lucifero's gravity holds them down (english wiki, Slotos: Biography).",
+      "damage_scale": "low",
+      "mana_cost": "high",
+      "cooldown_s": 45,
+      "range_blocks": 24,
+      "max_targets": 4,
+      "effect": "Up to 4 allies (party members or players the holder looks at within 6 blocks) sink into shadow and rise at a spot the holder marks within 24 blocks after 1 s. Ferried allies get a short guard.",
+      "status_effects": ["resistance I 3s on ferried allies"],
+      "counter": "The 1 s sink can be interrupted by hitting the holder; it cannot carry enemies.",
+      "chant": "Under. Now.",
+      "worst_case_cost": "One small entity query (6 blocks) and up to 4 teleports."
+    }
+  ],
+  "ultimate": null
+}

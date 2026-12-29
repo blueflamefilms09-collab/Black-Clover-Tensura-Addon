@@ -1,0 +1,47 @@
+{
+ "id": "luvanka",
+ "plan": "beast",
+ "material": "fur",
+ "colors": {
+  "main": "#c98f3a",
+  "accent": "#f6e2a0",
+  "belly": "#f3ddb0",
+  "dark": "#5a3214",
+  "horn": "#fff3cf",
+  "eye": "#ff4d3a",
+  "glow": "#ffe27a"
+ },
+ "options": {
+  "height": 26,
+  "length": 32,
+  "girth": 15,
+  "shoulder": 1.35,
+  "head": 12,
+  "neck": 9,
+  "neck_up": 0.7,
+  "mane": true,
+  "cheeks": true,
+  "horns": "ram",
+  "tail": 26,
+  "tail_girth": 4.5,
+  "tail_up": 0.35,
+  "leg": 6,
+  "muzzle": 0.7,
+  "muzzle_width": 0.6
+ },
+ "scale": 1.2,
+ "extras": [
+  {
+   "kind": "halo",
+   "bone": "head",
+   "at": [
+    0,
+    50,
+    -22
+   ],
+   "radius": 8,
+   "size": 2,
+   "color": "glow"
+  }
+ ]
+}

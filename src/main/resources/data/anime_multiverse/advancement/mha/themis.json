@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/m100",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.themis.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.themis.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_themis": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "themis"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_themis"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

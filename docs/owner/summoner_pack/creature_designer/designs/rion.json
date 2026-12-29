@@ -1,0 +1,20 @@
+{
+ "id": "rion",
+ "plan": "person",
+ "scale": 1.3,
+ "colors": {
+  "main": "#f2efe8",
+  "accent": "#5a6fb0",
+  "skin": "#dcae8a",
+  "hair": "#e9ebf0",
+  "brow": "#cfd3dc",
+  "eye": "#e0a83a",
+  "gold": "#d9a93e",
+  "stone": "#8b8d94",
+  "glow": "#8fe6ff",
+  "dark": "#3b3a44"
+ },
+ "options": {
+  "outfit": "god"
+ }
+}

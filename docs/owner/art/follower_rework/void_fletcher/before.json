@@ -1,0 +1,4 @@
+{"name": "Void Fletcher BEFORE: skin + armour in the mod today (in the game she holds the plain vanilla bow, which this tool cannot draw)",
+ "skin": "assets:textures/entity/gacha/void_fletcher.png", "slim": true,
+ "pose": {"arm_r": [44, 14, 0], "arm_l": [-6, 6, 0]},
+ "pieces": [{"geo": "assets:gacha_armour/void_fletcher.geo.json", "tex": "assets:textures/entity/gacha/void_fletcher_armour.png"}]}

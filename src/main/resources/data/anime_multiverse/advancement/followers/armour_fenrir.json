@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/weapon_fenrir",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:fenrir_bindings"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_fenrir.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_fenrir.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_fenrir_bindings_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:fenrir_bindings_hood"
+          }
+        ]
+      }
+    },
+    "have_fenrir_bindings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:fenrir_bindings"
+          }
+        ]
+      }
+    },
+    "have_fenrir_bindings_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:fenrir_bindings_leggings"
+          }
+        ]
+      }
+    },
+    "have_fenrir_bindings_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:fenrir_bindings_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_fenrir_bindings_hood"
+    ],
+    [
+      "have_fenrir_bindings"
+    ],
+    [
+      "have_fenrir_bindings_leggings"
+    ],
+    [
+      "have_fenrir_bindings_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

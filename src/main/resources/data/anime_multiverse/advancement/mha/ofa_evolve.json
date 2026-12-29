@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/ofa_gear",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.ofa_evolve.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.ofa_evolve.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_ofa_plus": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "one_for_all_plus_ultra"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_ofa_plus"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

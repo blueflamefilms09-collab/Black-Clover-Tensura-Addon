@@ -1,0 +1,51 @@
+{
+ "name": "AFTER (proposal): War-Doll Seraph. Skin and cubes script-made, halberd made with Blender's Python module",
+ "skin": "../model/war_doll.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   26,
+   4,
+   -8
+  ],
+  "arm_l": [
+   8,
+   8,
+   0
+  ],
+  "leg_r": [
+   4,
+   2,
+   0
+  ],
+  "leg_l": [
+   -4,
+   2,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/war_doll_parts.geo.json",
+   "tex": "../model/war_doll_parts.png",
+   "glow": "../model/war_doll_parts_glow.png"
+  },
+  {
+   "geo": "../model/war_doll_armour.geo.json",
+   "tex": "../model/war_doll_armour.png",
+   "glow": "../model/war_doll_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/seraph_wing_halberd.txt",
+   "tex": "../weapon/seraph_wing_halberd.png",
+   "glow": "../weapon/seraph_wing_halberd_glow.png",
+   "length": 1.85,
+   "grip": 0.224,
+   "tilt": 101,
+   "twist": 0
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_arcs_ray.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_arcs_ray.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_arcs_ray": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "arcs_ray"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_arcs_ray"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

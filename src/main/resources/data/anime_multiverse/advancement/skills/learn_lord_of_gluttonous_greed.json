@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_4",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_lord_of_gluttonous_greed.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_lord_of_gluttonous_greed.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_lord_of_gluttonous_greed": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "lord_of_gluttonous_greed"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_lord_of_gluttonous_greed"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

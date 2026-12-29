@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_3",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_page_chrono_stasis_grigora.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_page_chrono_stasis_grigora.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_page_chrono_stasis_grigora": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "page_chrono_stasis_grigora"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_page_chrono_stasis_grigora"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

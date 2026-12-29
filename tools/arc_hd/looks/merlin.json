@@ -1,0 +1,21 @@
+{
+ "id": "merlin",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/merlin.py",
+ "look": {
+  "skin": "merlin",
+  "slim": true,
+  "scale": 1.0133,
+  "glow": true,
+  "hair": "bob",
+  "hair_color": "#17131f",
+  "extras": [
+   {
+    "model": "pmx_merlin",
+    "texture": "pmx_merlin",
+    "glow": true
+   }
+  ]
+ }
+}

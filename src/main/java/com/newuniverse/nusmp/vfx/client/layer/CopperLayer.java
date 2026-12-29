@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.layer;
 
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
 import net.minecraft.resources.ResourceLocation;
@@ -56,6 +57,9 @@ public class CopperLayer extends AbstractVfxLayer {
 
     @Override
     public int defaultColor(VfxShape s) { return 0xFFFF9A4A; }
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : super.planCost(inst, distance); }
 
     @Override
     public void onSpawn(VfxInstance inst) {
@@ -64,6 +68,7 @@ public class CopperLayer extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = what follows
         switch (inst.shape) {
             case COPPER_FX1 -> cast(inst, ctx, buf);
             case COPPER_FX2 -> field(inst, ctx, buf);

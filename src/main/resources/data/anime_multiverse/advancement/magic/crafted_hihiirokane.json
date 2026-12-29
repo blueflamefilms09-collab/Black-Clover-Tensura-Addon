@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:magic/crafted_iron",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:reinforcement_page_hihiirokane"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.magic.crafted_hihiirokane.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.magic.crafted_hihiirokane.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_spell_crafted_hihiirokane": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "spell.crafted",
+        "arg": "hihiirokane"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_spell_crafted_hihiirokane"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "name": "AFTER (proposal): Dusk Acolyte with the crook Vesperlight",
+ "skin": "../model/dusk_acolyte.png",
+ "slim": false,
+ "pose": {"arm_r": [48, 0, -42], "arm_l": [58, 6, 0]},
+ "pieces": [
+  {"geo": "../model/dusk_acolyte_parts.geo.json", "tex": "../model/dusk_acolyte_parts.png", "glow": "../model/dusk_acolyte_parts_glow.png"},
+  {"geo": "../model/dusk_acolyte_armour.geo.json", "tex": "../model/dusk_acolyte_armour.png", "glow": "../model/dusk_acolyte_armour_glow.png"}
+ ],
+ "weapons": [
+  {"hand": "r", "mesh": "../weapon/vesperlight.txt", "tex": "../weapon/vesperlight.png", "glow": "../weapon/vesperlight_glow.png", "length": 2.42, "grip": 0.42, "tilt": 48, "twist": 48, "at": [-6, 12.9, 0]}
+ ]
+}

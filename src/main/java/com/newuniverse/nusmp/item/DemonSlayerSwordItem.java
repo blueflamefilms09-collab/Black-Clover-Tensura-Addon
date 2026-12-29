@@ -2,6 +2,8 @@ package com.newuniverse.nusmp.item;
 
 import com.newuniverse.nusmp.NUGameRules;
 import com.newuniverse.nusmp.antimagic.AntiMagic;
+import com.newuniverse.nusmp.antimagic.AntiMagicAura;
+import com.newuniverse.nusmp.antimagic.AntiMagicCosts;
 import com.newuniverse.nusmp.antimagic.NihilityZone;
 import com.newuniverse.nusmp.antimagic.Nullification;
 import com.newuniverse.nusmp.balance.BalanceLaw;
@@ -38,8 +40,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -62,13 +66,14 @@ import java.util.UUID;
  * 0.48 Genesis: Asta's Demon-Slayer Sword raised to a God-class existence (docs/demon_slayer_genesis_spec.md). It replaces the
  * 0.28 item at the same id ("demon_slayer_sword"), so swords already drawn keep working, and Black Divider stays on right-click.
  * <ul>
- *   <li><b>Conceptual Severance</b> (a full swing): EP-scaled true damage through the nusmp:conceptual_severance damage type
+ *   <li><b>Conceptual Severance</b> (a full swing): EP-scaled true damage through the anime_multiverse:conceptual_severance damage type
  *       (armour, enchantments, resistance and the hit cooldown are ignored) plus spiritual damage. A player loses at most the PvP
  *       hit cap of their max health per hit (40% by default), a boss 15%.</li>
  *   <li><b>Infinite durability</b> (unbreakable; old damage mends).</li>
  *   <li><b>Conceptual Nullification Field</b> (15 blocks, while held, checked every second): foes' Ultimate skills are interfered
  *       with (forced cooldown, toggles may misfire off), their magicules bleed away (1% of max a second, from the current pool),
- *       and stopped time can't hold the wielder or allies.</li>
+ *       and stopped time can't hold the wielder or allies. 1.94.0: the field runs on Aura (0.3% of the max a second, only while
+ *       something is in its reach) and goes quiet while the Aura cannot pay.</li>
  *   <li><b>Black Meteorite — Void Severance</b> (sneak + right-click): locks on to the strongest energy signature ahead (100
  *       blocks), crosses the gap as an anti-magic meteor cutting through whatever is on the way, severs the target twice and
  *       leaves a Nihility zone ({@link NihilityZone}) that shatters barriers. Costs 80% of max aura (stamina); 2 minutes at the
@@ -81,12 +86,14 @@ import java.util.UUID;
  */
 public class DemonSlayerSwordItem extends MagicWeaponItem {
     public static final ResourceKey<DamageType> SEVERANCE =
-            ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("nusmp", "conceptual_severance"));
-    static final ResourceLocation VOID_CUT = ResourceLocation.fromNamespaceAndPath("nusmp", "void_severance");
+            ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("anime_multiverse", "conceptual_severance"));
+    static final ResourceLocation VOID_CUT = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "void_severance");
+    static final ResourceLocation BLADE_GROWTH = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "demon_slayer_growth");
     public static final int CRIMSON = 0xFFC0102A, VOID = 0xFF0A0408;
     public static final double FIELD = 15, LOCK_RANGE = 100, ZONE_RADIUS = 12;
+    private static final int GROWTH_TICKS = 160;
     static final int METEOR_COOLDOWN = 2400, ZONE_TICKS = 200, CUT_TICKS = 1200;
-    static final String K_METEOR = "nusmp_black_meteorite_ready", K_JAM_TOLD = "nusmp_field_jam_told";
+    static final String K_METEOR = "nusmp_black_meteorite_ready", K_JAM_TOLD = "nusmp_field_jam_told", K_FIELD_TOLD = "nusmp_field_aura_told";
 
     /** How charged each player's last swing was (taken before vanilla resets it), for the severance. Server thread only. */
     private static final Map<UUID, Float> CHARGE = new HashMap<>();
@@ -126,7 +133,7 @@ public class DemonSlayerSwordItem extends MagicWeaponItem {
             double max = EnergyHelper.getMaxMagicule(by);
             var ex = TensuraStorages.getExistenceFrom(by);
             if (ex != null && max > 0) deficiency = 1 - Mth.clamp(ex.getMagicule() / max, 0, 1);
-        } catch (Throwable ignored) {}
+        } catch (RuntimeException | LinkageError ignored) { /* no Tensura pool: no deficiency bonus */ }
         return (float) (base * affinity(by) * (1 + 0.25 * deficiency) * NUGameRules.spellDamage(t.level()));
     }
 
@@ -142,6 +149,7 @@ public class DemonSlayerSwordItem extends MagicWeaponItem {
         float dmg = capped(t, genesis(by, t) * mult);
         if (!t.hurt(severance(by), dmg)) return 0;
         EnergyBridge.spirit(t, dmg * 0.25);
+        if (by instanceof net.minecraft.server.level.ServerPlayer sp) com.newuniverse.nusmp.quests.NusmpEvents.fire(sp, "weapon.genesis");
         return dmg;
     }
 
@@ -155,7 +163,7 @@ public class DemonSlayerSwordItem extends MagicWeaponItem {
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         boolean r = super.hurtEnemy(stack, target, attacker);
-        if (attacker instanceof ServerPlayer p && usableBy(stack, p)) {
+        if (attacker instanceof ServerPlayer p && usableBy(stack, p) && AntiMagic.isUser(p)) {
             Float charge = CHARGE.remove(p.getUUID());
             if (charge != null && charge >= 0.9f && sever(p, target, 1f) > 0) {
                 Vec3 c = target.getBoundingBox().getCenter(), look = p.getViewVector(1f);
@@ -173,23 +181,82 @@ public class DemonSlayerSwordItem extends MagicWeaponItem {
         if ((p.tickCount + 7) % 20 != 0) return;
         if (stack.getDamageValue() > 0) stack.setDamageValue(0);                 // infinite durability: old wear mends
         boolean held = p.getMainHandItem() == stack || p.getOffhandItem() == stack;
-        if (held && usableBy(stack, p)) field(p, stack);
-        else setResonance(stack, 0);
+        if (held && usableBy(stack, p)) {
+            if (AntiMagic.isUser(p)) field(p, stack);
+            else setResonance(stack, 0);
+            updateBladeGrowth(p, stack);
+        } else {
+            setResonance(stack, 0);
+            removeBladeGrowth(p);
+        }
     }
 
-    /** Conceptual Nullification Field, once a second while held. */
+    private static void growBlade(ServerPlayer p, ItemStack stack) {
+        long until = p.level().getGameTime() + GROWTH_TICKS;
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.putLong("BladeGrowthUntil", until));
+        updateBladeGrowth(p, stack);
+        SpellRuntime.later(p.serverLevel(), GROWTH_TICKS, () -> {
+            CustomData d = stack.get(DataComponents.CUSTOM_DATA);
+            if (d == null || d.copyTag().getLong("BladeGrowthUntil") <= p.level().getGameTime()) removeBladeGrowth(p);
+        });
+    }
+
+    private static void updateBladeGrowth(ServerPlayer p, ItemStack stack) {
+        CustomData d = stack.get(DataComponents.CUSTOM_DATA);
+        long until = d == null ? 0 : d.copyTag().getLong("BladeGrowthUntil");
+        if (until <= p.level().getGameTime() || !AntiMagic.isUser(p)) { removeBladeGrowth(p); return; }
+        var range = p.getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
+        if (range != null) {
+            range.removeModifier(BLADE_GROWTH);
+            range.addTransientModifier(new AttributeModifier(BLADE_GROWTH, 1.5, AttributeModifier.Operation.ADD_VALUE));
+        }
+    }
+
+    private static void removeBladeGrowth(ServerPlayer p) {
+        var range = p.getAttribute(Attributes.ENTITY_INTERACTION_RANGE);
+        if (range != null) range.removeModifier(BLADE_GROWTH);
+    }
+
+    /**
+     * Conceptual Nullification Field, once a second while held. 1.94.0: it runs on Aura. A second of it costs
+     * {@link AntiMagicCosts#FIELD_DRAIN} of the max Aura, but only a second in which there is something in its reach to nullify (a foe,
+     * or a spell flying at you); an idle sword costs nothing. When the Aura cannot pay, the field goes quiet for that second (the
+     * wielder is told, at most every 10 s) and wakes again when the Aura is back. Time-stop immunity stays free.
+     */
     static void field(ServerPlayer p, ItemStack stack) {
         ServerLevel level = p.serverLevel();
         long now = level.getGameTime();
         TimeStop.immune(p, 40);
+        List<Projectile> shots = level.getEntitiesOfClass(Projectile.class, p.getBoundingBox().inflate(4),
+                x -> x.getOwner() != p && (x.getOwner() == null || !p.isAlliedTo(x.getOwner())));
+        List<LivingEntity> near = level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(FIELD),
+                x -> x != p && x.isAlive() && !x.isSpectator() && x.distanceToSqr(p) <= FIELD * FIELD);
         double strongest = 0;
-        boolean jamTurn = (now / 20) % 2 == 0;
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(FIELD),
-                x -> x != p && x.isAlive() && !x.isSpectator() && x.distanceToSqr(p) <= FIELD * FIELD)) {
+        boolean engaged = !shots.isEmpty();
+        for (LivingEntity e : near) {
             strongest = Math.max(strongest, Nullification.maxEP(e));
+            if (!e.isAlliedTo(p) && !(e instanceof Player o && o.isCreative())) engaged = true;
+        }
+        boolean live = true;
+        if (engaged && !AntiMagicAura.drain(p, AntiMagicCosts.FIELD_DRAIN)) {
+            live = false;
+            if (now >= p.getPersistentData().getLong(K_FIELD_TOLD)) {
+                p.getPersistentData().putLong(K_FIELD_TOLD, now + 200);
+                p.displayClientMessage(Component.literal(AntiMagicCosts.notEnough("hold the Demon-Slayer's field")).withStyle(ChatFormatting.RED), true);
+            }
+        }
+        boolean jamTurn = (now / 20) % 2 == 0;
+        for (Projectile projectile : shots) {
+            if (!live) break;
+            projectile.setDeltaMovement(projectile.getDeltaMovement().scale(-1.1));
+            projectile.setOwner(p);
+            projectile.hurtMarked = true;
+        }
+        for (LivingEntity e : near) {
             if (e.isAlliedTo(p)) { TimeStop.immune(e, 40); continue; }
+            if (!live) continue;
             if (e instanceof Player o && o.isCreative()) continue;
-            if (Nullification.bleed(e, 0.01) > 0) AntiMagic.addAmp(p, 1);
+            if (Nullification.bleed(e, 0.01) > 0) AntiMagic.addAmp(p, 1);               // the AMP stat
             if (jamTurn && Nullification.interfere(e, 3, 0.35f, 0.2f) > 0 && e instanceof ServerPlayer sp
                     && now >= sp.getPersistentData().getLong(K_JAM_TOLD)) {
                 sp.getPersistentData().putLong(K_JAM_TOLD, now + 100);
@@ -221,7 +288,12 @@ public class DemonSlayerSwordItem extends MagicWeaponItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!player.isShiftKeyDown()) return super.use(level, player, hand);       // Black Divider
+        if (!player.isShiftKeyDown()) {
+            InteractionResultHolder<ItemStack> result = super.use(level, player, hand); // Black Divider
+            if (result.getResult().consumesAction() && player instanceof ServerPlayer p && AntiMagic.isUser(p))
+                growBlade(p, stack);
+            return result;
+        }
         if (level.isClientSide || !(player instanceof ServerPlayer p)) return InteractionResultHolder.pass(stack);
         if (!usableBy(stack, p)) { GrimoireBook.fail(p, "This sword answers only to its owner."); return InteractionResultHolder.fail(stack); }
         return blackMeteorite(p, stack) ? InteractionResultHolder.success(stack) : InteractionResultHolder.fail(stack);
@@ -338,7 +410,7 @@ public class DemonSlayerSwordItem extends MagicWeaponItem {
             if (t instanceof ServerPlayer sp)
                 sp.displayClientMessage(Component.literal("Void Severance: 10% of your max EP is cut away for 60 s.").withStyle(ChatFormatting.DARK_RED), true);
         } else {
-            try { EnergyHelper.multiplyMaxEP(t, 0.9); } catch (Throwable ignored) {}
+            try { EnergyHelper.multiplyMaxEP(t, 0.9); } catch (RuntimeException | LinkageError ignored) {}
         }
     }
 
@@ -354,9 +426,11 @@ public class DemonSlayerSwordItem extends MagicWeaponItem {
         tip.add(Component.literal("  Locks on to the strongest energy signature ahead (100 blocks), crosses the gap as an anti-magic meteor and severs it twice. Leaves a Nihility zone that shatters barriers and jams every skill inside.").withStyle(ChatFormatting.GRAY));
         tip.add(Component.literal("  Costs 80% of your aura. Cooldown: " + Math.round(METEOR_COOLDOWN * NUGameRules.cooldownShown() / 0.6 / 20) + " s").withStyle(ChatFormatting.DARK_GRAY));
         tip.add(Component.literal("Conceptual Severance: full swings cut EP-scaled true damage through armour, enchantments and hit cooldowns").withStyle(ChatFormatting.DARK_RED));
-        tip.add(Component.literal("Conceptual Nullification Field (15 blocks): Ultimate skills jam, magicules bleed away, stopped time can't hold you").withStyle(ChatFormatting.DARK_RED));
+        tip.add(Component.literal("Conceptual Nullification Field (15 blocks): Ultimate skills jam, magicules bleed away, stopped time can't hold you. Runs on aura: 0.3% of your max aura a second while a foe or a spell is in reach").withStyle(ChatFormatting.DARK_RED));
+        tip.add(Component.literal("Black Divider grows the blade for 8 s (Anti-Magic users: +1.5 block reach)").withStyle(ChatFormatting.DARK_RED));
         CustomData d = stack.get(DataComponents.CUSTOM_DATA);
         int res = d == null ? 0 : d.copyTag().getInt("Resonance");
         if (res > 0) tip.add(Component.literal("Resonance " + "●".repeat(res) + "○".repeat(4 - res) + " — a great existence is near").withStyle(ChatFormatting.RED));
+        tip.add(Component.translatableWithFallback("anime_multiverse.demon_slayer_vu.tooltip", "The clover, the rings and the drifting shards answer the Resonance; in Black Meteorite the blade breaks apart.").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));   // 1.108.0
     }
 }

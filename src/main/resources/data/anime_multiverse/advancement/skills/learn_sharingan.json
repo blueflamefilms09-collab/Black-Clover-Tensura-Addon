@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_sharingan.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_sharingan.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_sharingan": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "sharingan"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_sharingan"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

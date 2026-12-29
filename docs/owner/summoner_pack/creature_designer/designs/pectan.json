@@ -1,0 +1,30 @@
+{
+ "id": "pectan",
+ "plan": "plant",
+ "material": "cloth",
+ "colors": {
+  "main": "#f3ead8",
+  "accent": "#d1352f",
+  "belly": "#fff8ea",
+  "dark": "#4a2b2b",
+  "leaf": "#e6d9bf",
+  "eye": "#8a2f2f"
+ },
+ "options": {
+  "height": 6,
+  "width": 15,
+  "tall": 20,
+  "cap": 38,
+  "leaves": 0,
+  "face": 0.4,
+  "profile": [
+   0.9,
+   1,
+   0.98,
+   0.92,
+   0.88,
+   0.84,
+   0.8
+  ]
+ }
+}

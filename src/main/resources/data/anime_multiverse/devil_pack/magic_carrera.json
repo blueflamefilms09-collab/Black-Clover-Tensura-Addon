@@ -1,0 +1,99 @@
+{
+  "devil": "carrera",
+  "magic_name": "Judgment Bullet Magic",
+  "theme": "Jaune's golden-gun justice: named bullets, a gun that turns into a sword and point-blank nuclear blasts. Everything pushes outward; there is no gravity pull, levitation or black-hole suction, so it does not repeat Tensura Reincarnated's Oppressor/Gravity skills or a Gravity Collapse spell.",
+  "colours": { "primary": "#F2C200", "secondary": "#1C1C1C", "accent": "#3FA9F5" },
+  "own_magic_buff": { "stat": "area radius", "percent": 0.25, "why": "Carrera loves overkill and fires nuclear magic for fun; the holder's area spells grow wider." },
+  "arts": [
+    {
+      "id": "necrosis_round", "name": "Necrosis Round", "type": "projectile",
+      "canon_basis": "Necrosis, a curse-breaking bullet from Sandalphon that Carrera inherited",
+      "damage_scale": "mid", "mana_cost": "low", "cooldown_s": 3, "range_blocks": 40, "max_targets": 1,
+      "effect": "A fast golden bullet that rots the target.",
+      "status_effects": ["wither II 4s"],
+      "counter": "Shields block; cover.",
+      "chant": "",
+      "worst_case_cost": "One fast projectile, one hit."
+    },
+    {
+      "id": "dispel_round", "name": "Dispel Round", "type": "projectile",
+      "canon_basis": "Dispel, a spell-breaking Sandalphon bullet",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 10, "range_blocks": 40, "max_targets": 1,
+      "effect": "Strips 2 positive effects from the target and breaks one active magic shield on it.",
+      "status_effects": [],
+      "counter": "Cover; Anti-Magic users take only the damage.",
+      "chant": "",
+      "worst_case_cost": "One projectile, two effect removals."
+    },
+    {
+      "id": "remove_round", "name": "Remove Round", "type": "projectile",
+      "canon_basis": "Remove, a barrier-breaking Sandalphon bullet",
+      "damage_scale": "mid", "mana_cost": "mid", "cooldown_s": 8, "range_blocks": 40, "max_targets": 3,
+      "effect": "A piercing bullet that goes through shields and up to 3 enemies in a line.",
+      "status_effects": [],
+      "counter": "Spread out; solid blocks stop it.",
+      "chant": "",
+      "worst_case_cost": "One raycast-style projectile, 3 hits."
+    },
+    {
+      "id": "eraser_round", "name": "Eraser Round", "type": "projectile",
+      "canon_basis": "Eraser, an annihilation Sandalphon bullet",
+      "damage_scale": "high", "mana_cost": "mid", "cooldown_s": 14, "range_blocks": 40, "max_targets": 1,
+      "effect": "A heavy, slower round: big hit, strong knockback, ignores 30% armour.",
+      "status_effects": [],
+      "counter": "It is slow enough to dodge at long range; shields.",
+      "chant": "Erased.",
+      "worst_case_cost": "One projectile, one hit."
+    },
+    {
+      "id": "nuclear_flame", "name": "Nuclear Flame", "type": "zone",
+      "canon_basis": "Nuclear Flame, the controllable thermonuclear blast Carrera fires at her enemies' cities for fun",
+      "damage_scale": "high", "mana_cost": "high", "cooldown_s": 20, "range_blocks": 24, "max_targets": 8,
+      "effect": "A lobbed gold core lands, flashes for 2s, then blasts outward in 5 blocks. Sets targets on fire. Pure push, no pull. No blocks broken.",
+      "status_effects": ["fire 4s"],
+      "counter": "Run during the 2s fuse; fire resistance halves the burn.",
+      "chant": "Boom.",
+      "worst_case_cost": "One projectile, one sphere query, 8 hits."
+    },
+    {
+      "id": "agera_ace", "name": "Agera Ace", "type": "dash",
+      "canon_basis": "Ace, the single flash of the Agera Blade; her Golden Gun can turn into a sword",
+      "damage_scale": "high", "mana_cost": "mid", "cooldown_s": 12, "range_blocks": 8, "max_targets": 4,
+      "effect": "The gun becomes a sword; the holder dashes 8 blocks in one straight cut. First enemy takes full damage, up to 3 more take half.",
+      "status_effects": [],
+      "counter": "Walls stop the dash; sidestep.",
+      "chant": "",
+      "worst_case_cost": "One dash, one line box check, 4 hits."
+    },
+    {
+      "id": "hundred_petals_rush", "name": "Hundred Petals Rush", "type": "cone",
+      "canon_basis": "Hundred Petals Rush, an Agera Blade flurry",
+      "damage_scale": "mid", "mana_cost": "mid", "cooldown_s": 16, "range_blocks": 4, "max_targets": 4,
+      "effect": "1.5s flurry: 10 small hits spread over up to 4 enemies in a 4-block cone. The holder is rooted while slashing.",
+      "status_effects": ["slowness I 2s"],
+      "counter": "Knockback ends it; back off, the holder can't follow.",
+      "chant": "",
+      "worst_case_cost": "10 cone checks over 1.5s, 4 targets."
+    },
+    {
+      "id": "menace_haze", "name": "Menace Haze", "type": "buff",
+      "canon_basis": "Formhide and its technique Haze (battlewill concealment)",
+      "damage_scale": "low", "mana_cost": "low", "cooldown_s": 25, "range_blocks": 0, "max_targets": 0,
+      "effect": "The holder fades for 4s and moves fast. The first bullet fired out of the haze does +50% damage.",
+      "status_effects": ["invisibility 4s", "speed II 4s"],
+      "counter": "Glowing (e.g. Nihilistic World) reveals; area damage.",
+      "chant": "",
+      "worst_case_cost": "Two effects on the holder, one damage-bonus flag."
+    }
+  ],
+  "ultimate": {
+    "id": "abyss_annihilation", "name": "Abyss Annihilation", "type": "ultimate",
+    "canon_basis": "Abyss Annihilation, the Gravity Collapse upgrade mixing abyss energy into a world-tearing blast; here fired as the god-killing bullet Judgment",
+    "damage_scale": "extreme", "mana_cost": "high", "cooldown_s": 300, "range_blocks": 30, "max_targets": 8,
+    "effect": "The Golden Gun fires one Judgment bullet; it stops at 30 blocks or on first hit and becomes a black-gold core. After 2s the core blasts OUTWARD across 10 blocks, hitting up to 8 enemies and knocking them away. No pull. Ground scorch is a temporary decal; no blocks change. Bosses take 40%.",
+    "status_effects": ["fire 6s", "blindness 2s"],
+    "counter": "Get 10+ blocks from the core in the 2s; Anti-Magic halves it.",
+    "chant": "On my pride as Menace Lord: judgment.",
+    "worst_case_cost": "One projectile, one sphere query, 8 hits, capped client particles."
+  }
+}

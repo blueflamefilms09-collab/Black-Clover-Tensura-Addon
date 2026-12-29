@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_acquired.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_acquired.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_summoner": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "summoner"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_summoner"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

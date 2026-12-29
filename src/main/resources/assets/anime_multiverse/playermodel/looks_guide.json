@@ -1,0 +1,175 @@
+{
+ "version": 1,
+ "note": "The approved looks of npc_skin_guide (owner, 2026-12-16, rule 25): Asta, Noelle and Charlotte painted with the guide's kit. Ids gd_<old look id>; used instead of the bc_ looks while the client option bossLooks.guideNpcLooks is on (GuideLooks, PlayerAssets.bcId). Source: npc_skin_guide/examples/make_examples.py. 7.30.0: Lucius (first form) and Sinbad (without a Djinn), source tools/npc_redo/make_lucius_sinbad.py + to_game.py.",
+ "looks": {
+  "gd_asta": {
+   "skin": "gd_asta",
+   "slim": false,
+   "scale": 1.0027,
+   "extras": [
+    {
+     "model": "pmx_gd_asta_spikes",
+     "texture": "pmx_gd_asta_spikes",
+     "glow": false
+    }
+   ]
+  },
+  "gd_noelle_silva": {
+   "skin": "gd_noelle_silva",
+   "slim": true,
+   "scale": 0.96,
+   "extras": [
+    {
+     "model": "pmx_gd_noelle_tails",
+     "texture": "pmx_gd_noelle_tails",
+     "glow": false
+    }
+   ]
+  },
+  "gd_charlotte_roselei": {
+   "skin": "gd_charlotte_roselei",
+   "slim": true,
+   "scale": 1.024,
+   "extras": [
+    {
+     "model": "pmx_gd_charlotte_armour",
+     "texture": "pmx_gd_charlotte_armour",
+     "glow": false
+    }
+   ]
+  },
+  "gd_lucius_zogratis": {
+   "skin": "gd_lucius_zogratis",
+   "slim": false,
+   "scale": 1.12,
+   "extras": [
+    {
+     "model": "pmx_gd_lucius",
+     "texture": "pmx_gd_lucius",
+     "glow": true
+    }
+   ],
+   "glow": true
+  },
+  "gd_gs_sinbad_base": {
+   "skin": "gd_gs_sinbad_base",
+   "slim": false,
+   "scale": 1.04,
+   "extras": [
+    {
+     "model": "pmx_gd_sinbad",
+     "texture": "pmx_gd_sinbad",
+     "glow": false
+    }
+   ]
+  },
+  "gd_tower_wizard": {
+   "skin": "gd_tower_wizard",
+   "slim": false,
+   "scale": 1.0,
+   "extras": [
+    {
+     "model": "pmx_gd_tower_wizard",
+     "texture": "pmx_gd_tower_wizard",
+     "glow": true
+    }
+   ]
+  },
+  "tower_mage_a": {
+   "skin": "tower_mage_a",
+   "slim": true,
+   "scale": 1.0,
+   "extras": [
+    {
+     "model": "pmx_tower_mage_a",
+     "texture": "pmx_tower_mage_a",
+     "glow": false
+    }
+   ]
+  },
+  "tower_mage_b": {
+   "skin": "tower_mage_b",
+   "slim": false,
+   "scale": 0.9,
+   "extras": [
+    {
+     "model": "pmx_tower_mage_b",
+     "texture": "pmx_tower_mage_b",
+     "glow": false
+    }
+   ]
+  },
+  "tower_mage_c": {
+   "skin": "tower_mage_c",
+   "slim": true,
+   "scale": 1.0,
+   "extras": [
+    {
+     "model": "pmx_tower_mage_c",
+     "texture": "pmx_tower_mage_c",
+     "glow": false
+    }
+   ]
+  },
+  "tower_mage_d": {
+   "skin": "tower_mage_d",
+   "slim": false,
+   "scale": 1.0,
+   "extras": [
+    {
+     "model": "pmx_tower_mage_d",
+     "texture": "pmx_tower_mage_d",
+     "glow": false
+    }
+   ]
+  },
+  "tower_mage_e": {
+   "skin": "tower_mage_e",
+   "slim": true,
+   "scale": 1.0,
+   "extras": [
+    {
+     "model": "pmx_tower_mage_e",
+     "texture": "pmx_tower_mage_e",
+     "glow": false
+    }
+   ]
+  },
+  "tower_mage_f": {
+   "skin": "tower_mage_f",
+   "slim": false,
+   "scale": 1.0,
+   "extras": [
+    {
+     "model": "pmx_tower_mage_f",
+     "texture": "pmx_tower_mage_f",
+     "glow": false
+    }
+   ]
+  },
+  "tower_mage_g": {
+   "skin": "tower_mage_g",
+   "slim": false,
+   "scale": 1.0,
+   "extras": [
+    {
+     "model": "pmx_tower_mage_g",
+     "texture": "pmx_tower_mage_g",
+     "glow": false
+    }
+   ]
+  },
+  "tower_mage_h": {
+   "skin": "tower_mage_h",
+   "slim": false,
+   "scale": 0.86,
+   "extras": [
+    {
+     "model": "pmx_tower_mage_h",
+     "texture": "pmx_tower_mage_h",
+     "glow": false
+    }
+   ]
+  }
+ }
+}

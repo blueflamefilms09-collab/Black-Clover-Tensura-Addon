@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/gift_frostweaver",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_frostweaver"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_frostweaver.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_frostweaver.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_frostweaver_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_frostweaver_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_frostweaver": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_frostweaver"
+          }
+        ]
+      }
+    },
+    "have_follower_frostweaver_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_frostweaver_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_frostweaver_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_frostweaver_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_frostweaver_hood"
+    ],
+    [
+      "have_follower_frostweaver"
+    ],
+    [
+      "have_follower_frostweaver_leggings"
+    ],
+    [
+      "have_follower_frostweaver_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

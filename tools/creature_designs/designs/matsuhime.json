@@ -1,0 +1,42 @@
+{
+ "id": "matsuhime",
+ "plan": "person",
+ "material": "cloth",
+ "colors": {
+  "main": "#95263d",
+  "accent": "#e2ba4d",
+  "dark": "#39263e",
+  "eye": "#78ffcf",
+  "glow": "#78ffcf",
+  "skin": "#fcf1e3",
+  "hair": "#39263e",
+  "brow": "#39263e",
+  "cloth": "#95263d",
+  "gold": "#e2ba4d",
+  "metal": "#c5c9d3",
+  "belly": "#e2ba4d",
+  "horn": "#d3a33d",
+  "paper": "#f4ecd8",
+  "steel": "#c5c9d3",
+  "stone": "#8d8e9d",
+  "white": "#ab8eca",
+  "sash": "#e2ba4d",
+  "cape": "#95263d",
+  "pants": "#39263e",
+  "chest": "#95263d",
+  "ribbon": "#e2ba4d",
+  "lip": "#a33a3a",
+  "bone": "#e8dfc8",
+  "lace": "#f3f1f4",
+  "red": "#a41d22",
+  "obi": "#ab8eca",
+  "hem": "#e2ba4d",
+  "wax": "#f4ecd8",
+  "joint": "#39263e"
+ },
+ "options": {
+  "outfit": "kimono"
+ },
+ "extras": [],
+ "scale": 0.618
+}

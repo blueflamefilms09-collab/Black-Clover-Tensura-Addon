@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/ofa",
+  "display": {
+    "icon": {
+      "id": "minecraft:arrow"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.ofa_return.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.ofa_return.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_ofa_deed_return": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "ofa.deed",
+        "arg": "return"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_ofa_deed_return"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

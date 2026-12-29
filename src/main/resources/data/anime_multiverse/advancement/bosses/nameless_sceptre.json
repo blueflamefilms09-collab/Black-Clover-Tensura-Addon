@@ -1,0 +1,38 @@
+{
+  "parent": "anime_multiverse:bosses/nameless_lich",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:nameless_sceptre"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.bosses.nameless_sceptre.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.bosses.nameless_sceptre.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_nameless_sceptre": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:nameless_sceptre"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_nameless_sceptre"
+    ]
+  ],
+  "rewards": {
+    "experience": 400
+  }
+}

@@ -1,0 +1,41 @@
+{
+ "name": "Ember Archmage AFTER (proposal): everything of today kept, plus burning hair, flame crown, plume train, small phoenix",
+ "skin": "../model/ember_archmage.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   18,
+   2,
+   0
+  ],
+  "arm_l": [
+   -8,
+   6,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/ember_archmage_parts.geo.json",
+   "tex": "../model/ember_archmage_parts.png",
+   "glow": "../model/ember_archmage_parts_glow.png"
+  },
+  {
+   "geo": "../model/ember_archmage_armour.geo.json",
+   "tex": "../model/ember_archmage_armour.png",
+   "glow": "../model/ember_archmage_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "staff_snapshot/emberwake_staff.txt",
+   "tex": "staff_snapshot/emberwake_staff.png",
+   "glow": "staff_snapshot/emberwake_staff_glow.png",
+   "length": 1.654,
+   "grip": 0.0987,
+   "tilt": 103,
+   "twist": 0
+  }
+ ]
+}

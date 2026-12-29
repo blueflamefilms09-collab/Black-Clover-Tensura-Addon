@@ -1,0 +1,59 @@
+sound                                move s file s   LUFS peak dB quiet ms    KB  hits: tick (ms off)
+ember_phoenix_dart                     1.80   2.60  -16.0   -1.79        0    15  14(-2) 15.6(-12)   loudest at 15.5, starts 0 ms
+ember_crown_flare                      2.20   3.10  -16.0   -1.83       20    19  16(-2)   loudest at 17.5, starts 20 ms
+ember_pyre_lance                       2.30   3.30  -15.9   -1.76       50    19  16(-2)   loudest at 17.5, starts 50 ms
+ember_meteor_rain                      3.50   4.50  -16.0   -1.54        0    24  24(-3) 28(-3) 32(+1) 36(-4) 40(+0) 44(+0) 48(-0)   loudest at 41.5, starts 0 ms
+ember_phoenix_dive                     2.60   3.60  -16.1   -2.10        0    20  20(+3)   loudest at 21.5, starts 0 ms
+ember_flame_wall                       3.10   4.10  -16.0   -1.70       60    24  14(-2) 18(+3)   loudest at 15.5, starts 60 ms
+ember_phoenix_tears                    3.00   4.20  -16.1   -2.27        0    21  22(+2)   loudest at 23.5, starts 0 ms
+ember_inferno_chain                    2.30   3.20  -15.9   -1.50        0    20  14(-2) 19(+3) 24(-3) 29(+2)   loudest at 15.5, starts 0 ms
+ember_phoenix_nova                     3.30   4.50  -16.0   -2.21        0    25  26(+2)   loudest at 27.5, starts 0 ms
+ember_rebirth_flame                    3.60   4.90  -16.0   -1.89        0    24  30(-3)   loudest at 31.5, starts 0 ms
+gleipnir_chain_lash                    1.50   2.30  -15.8   -1.73        0    14  10(+4)   loudest at 11.5, starts 0 ms
+gleipnir_rending_pounce                1.60   2.40  -16.1   -2.26       40    13  10(-1)   loudest at 11.5, starts 40 ms
+gleipnir_frost_howl                    2.50   3.70  -16.0   -1.74       40    19  16(+3)   loudest at 17.5, starts 40 ms
+gleipnir_storm_fang                    2.00   3.00  -16.0   -3.09       20    16  14(-2) 19(-2) 24(-3)   loudest at 20.5, starts 20 ms
+gleipnir_snap                          2.40   3.40  -15.6   -1.59       10    18  18(-2)   loudest at 19.5, starts 10 ms
+gleipnir_lightning_maw                 2.60   3.80  -16.1   -1.52       40    18  20(-2)   loudest at 22.5, starts 40 ms
+gleipnir_glacial_claw                  1.90   2.80  -15.9   -1.82        0    17  12(-1) 16(-2) 20(-2)   loudest at 21.5, starts 0 ms
+gleipnir_aurora_howl                   3.20   4.50  -16.0   -1.97       40    21  22(+2)   loudest at 23.5, starts 40 ms
+gleipnir_fang_storm                    2.20   3.10  -15.9   -1.69       10    17  8(-1) 14(-2) 20(-2) 26(+2) 32(-4)   loudest at 33.5, starts 10 ms
+gleipnir_gjallar_howl                  2.70   4.10  -16.1   -1.97       50    18  16(-2) 28(+2)   loudest at 29.5, starts 50 ms
+gleipnir_iron_fang_bite                1.70   2.60  -15.7   -1.63        0    15  12(-1)   loudest at 13.5, starts 0 ms
+gleipnir_skolls_chase                  1.70   2.60  -16.0   -1.62        0    18  8(-1)   loudest at 9.5, starts 0 ms
+gleipnir_ice_spear_rain                2.80   3.80  -15.9   -1.64       20    23  20(-2) 23(+2) 26(-3) 29(-3) 32(-4) 35(+1)   loudest at 21.7, starts 20 ms
+gleipnir_chain_web                     2.90   3.90  -15.9   -1.55        0    21  16(+3)   loudest at 17.5, starts 0 ms
+gleipnir_chain_snap_nova               3.60   5.00  -15.9   -2.01       20    25  30(+2)   loudest at 31.7, starts 20 ms
+gleipnir_fenrir_unleashed              3.00   4.20  -15.9   -2.11       10    21  20(-2) 23.6(-3)   loudest at 21.5, starts 10 ms
+gleipnir_storm_and_blizzard            4.30   5.60  -16.0   -1.86       40    29  20(-2) 31.5(+1) 43(+0) 54.5(-1) 66(-2)   loudest at 44.5, starts 40 ms
+gleipnir_ragnarok_bolts                3.50   4.70  -16.0   -1.61       20    26  18(-2) 24(-3) 30(+2) 36(+1) 42(+0) 48(-0)   loudest at 25.5, starts 20 ms
+gleipnir_world_ending_howl             4.50   6.00  -16.0   -2.02       10    27  36(+1)   loudest at 37.5, starts 10 ms
+firstdawn_dewdrop_mending              2.40   3.60  -16.0   -1.51       20    20  20(+3)   loudest at 21.5, starts 0 ms
+firstdawn_sepal_shelter                2.80   3.90  -16.0   -1.63       30    20  14(-2) 46(+5)   loudest at 15.5, starts 0 ms
+firstdawn_ribbon_glide                 1.80   2.80  -16.1   -1.52        0    15  8(-1)   loudest at 9.5, starts 0 ms
+firstdawn_glass_petal_fan              2.10   3.20  -16.0   -2.50       20    15  14(-2)   loudest at 15.5, starts 20 ms
+firstdawn_six_slow_feathers            2.90   4.10  -16.0   -1.51       10    21  26(+2) 31(+1) 36(+1) 41(+0)   loudest at 32.5, starts 0 ms
+firstdawn_lily_pad_path                2.80   3.90  -16.0   -1.99       20    22  14(-2)   loudest at 15.5, starts 20 ms
+firstdawn_rosy_horizon                 2.50   3.70  -16.0   -1.67       40    16  18(-2)   loudest at 19.5, starts 40 ms
+firstdawn_undertow_of_roots            2.90   4.00  -16.1   -1.91       50    21  20(-2) 44(-5)   loudest at 21.5, starts 40 ms
+firstdawn_morning_bell                 3.10   4.80  -16.0   -1.68       30    21  28(+2)   loudest at 29.5, starts 30 ms
+firstdawn_quiet_pond                   3.70   5.00  -16.1   -1.66       40    26  20(+3) 30(+2) 40(+0) 50(-1) 60(-2)   loudest at 31.5, starts 40 ms
+firstdawn_the_hour_before_sunrise      5.00   6.70  -16.0   -1.51       10    28  40(+0)   loudest at 41.5, starts 10 ms
+firstdawn_one_petal_each               2.80   3.90  -16.1   -1.65       10    20  18(-2) 23(-3) 28(+2) 33(+1) 38(+1)   loudest at 24.5, starts 0 ms
+firstdawn_crown_of_cut_glass           2.40   3.50  -15.9   -1.75        0    20  18(+3)   loudest at 19.5, starts 0 ms
+firstdawn_wings_drawn_close            2.80   3.90  -16.1   -2.17        0    20  14(+3) 46(-0)   loudest at 15.5, starts 0 ms
+firstdawn_slow_sunrise                 3.30   4.70  -16.0   -1.88       10    18  30(+2)   loudest at 31.5, starts 10 ms
+firstdawn_lantern_for_the_lost         3.00   4.10  -15.9   -1.59       40    21  20(-2)   loudest at 21.5, starts 40 ms
+firstdawn_season_of_falling_petals     3.50   4.70  -16.0   -1.77        0    26  28(+2) 34(+1) 40(+0) 46(-0)   loudest at 41.9, starts 0 ms
+firstdawn_stillness_of_the_pond        3.60   4.80  -16.0   -2.30        0    26  20(-2) 58(-2)   loudest at 21.5, starts 0 ms
+firstdawn_the_dawn_waits_for_you       3.60   5.00  -16.0   -1.74       10    19  22(-2)   loudest at 23.5, starts 10 ms
+firstdawn_nightfall_undone             3.60   4.90  -16.0   -1.67       10    23  32(+1)   loudest at 33.5, starts 10 ms
+firstdawn_arms_of_the_morning          3.90   5.40  -16.1   -1.91        0    26  30(+2) 60(-2)   loudest at 31.5, starts 0 ms
+piston_punch                           1.80   2.70  -15.9   -1.57       10    15  12(-1)   loudest at 13.5, starts 10 ms
+steam_vent_burst                       2.50   3.60  -15.9   -1.56       20    19  16(-2)   loudest at 17.5, starts 20 ms
+clock_face_ram                         1.90   2.80  -15.8   -2.37        0    16  8(-1)   loudest at 9.5, starts 0 ms
+gear_barrage                           2.30   3.20  -15.8   -1.74       30    18  14(-2) 18(-2) 22(-2) 26(+2)   loudest at 19.5, starts 30 ms
+overclock                              3.10   4.10  -15.8   -1.51       10    22  20(-2)   loudest at 21.5, starts 10 ms
+titans_descent                         4.20   5.80  -16.0   -1.63       20    30  34(+1)   loudest at 35.5, starts 20 ms
+winding_wall                           3.80   5.00  -15.9   -1.95       20    29  20(-7)   loudest at 22.1, starts 20 ms
+57 files, 1181 KB, problems: 0

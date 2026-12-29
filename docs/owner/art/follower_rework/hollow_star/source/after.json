@@ -1,0 +1,40 @@
+{
+ "name": "AFTER (proposal): Sovereign of Hollow Stars, her Starless Orrery unchanged and in the same grip",
+ "skin": "../model/hollow_star.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   62,
+   10,
+   0
+  ],
+  "arm_l": [
+   14,
+   14,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/hollow_star_parts.geo.json",
+   "tex": "../model/hollow_star_parts.png",
+   "glow": "../model/hollow_star_parts_glow.png"
+  },
+  {
+   "geo": "../model/hollow_star_armour.geo.json",
+   "tex": "../model/hollow_star_armour.png",
+   "glow": "../model/hollow_star_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "assets:weapon_meshes/starless_orrery.txt",
+   "tex": "assets:textures/entity/weapon/starless_orrery.png",
+   "glow": "assets:textures/entity/weapon/starless_orrery_glow.png",
+   "length": 1.62,
+   "grip": 0.12,
+   "tilt": 100
+  }
+ ]
+}

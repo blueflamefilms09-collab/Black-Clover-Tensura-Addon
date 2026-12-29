@@ -1,0 +1,17 @@
+{
+ "name": "BEFORE: the shared SR tank skin the Hearthguard Squire wears today (the vanilla item in the hand is not drawn)",
+ "skin": "assets:textures/entity/gacha/sr_3.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   10,
+   6,
+   0
+  ],
+  "arm_l": [
+   -6,
+   6,
+   0
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:larksong"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_larksong.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_larksong.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_larksong_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:larksong_hood"
+          }
+        ]
+      }
+    },
+    "have_larksong": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:larksong"
+          }
+        ]
+      }
+    },
+    "have_larksong_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:larksong_leggings"
+          }
+        ]
+      }
+    },
+    "have_larksong_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:larksong_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_larksong_hood"
+    ],
+    [
+      "have_larksong"
+    ],
+    [
+      "have_larksong_leggings"
+    ],
+    [
+      "have_larksong_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "name": "BEFORE: the World-Tree Guardian in the mod today: the skin all SUR tanks share (their vanilla netherite set and sword are not drawn)",
+ "skin": "assets:textures/entity/gacha/sur_3.png",
+ "pose": {
+  "arm_r": [
+   34,
+   16,
+   0
+  ],
+  "arm_l": [
+   16,
+   12,
+   0
+  ],
+  "leg_r": [
+   -6,
+   3,
+   0
+  ],
+  "leg_l": [
+   8,
+   3,
+   0
+  ]
+ }
+}

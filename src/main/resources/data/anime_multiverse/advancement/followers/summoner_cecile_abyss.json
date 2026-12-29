@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/summoner_dogora_kagutsuchi",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_cecile_abyss.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_cecile_abyss.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_party_cecile_move_abyss": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "party.cecile.move",
+        "arg": "abyss"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_party_cecile_move_abyss"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

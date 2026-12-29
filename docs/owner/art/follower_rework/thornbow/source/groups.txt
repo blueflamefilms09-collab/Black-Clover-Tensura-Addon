@@ -1,0 +1,7 @@
+# ready line for GROUPS in tools/followers/bake_looks.py
+    "thornbow": [g("hair", "sway_tail", (4, 0, 3), 66, walk=(4, (12, 0, 0), 1)), g("hair", "sway_tail_end", (6, 0, 5), 66, 9, parent=0), g("locks", "sway_locks", (0, 0, 2), 52), g("cloak", "sway_cloak_r", (4, 0, -2), 80, 12, out=1, walk=(4, (10, 0, 0), 1)), g("cloak", "sway_cloak_m", (3, 0, 0), 80, out=1, walk=(4, (8, 0, 0), 1)),
+                 g("cloak", "sway_cloak_l", (3, 0, 2), 80, out=1, walk=(4, (8, 0, 0), 1)), g("quiver", "sway_quiver", (3, 0, 0), 80, out=1, walk=(4, (8, 0, 0), 1)), g("scarf", "sway_scarf", (6, 0, -4), 44, out=1, walk=(4, (12, 0, 0), 1)), g("scarf", "sway_scarf_end", (9, 0, -6), 44, 8, out=1, parent=7), g("drape", "sway_drape", (-3, 0, 0), 58, out=1), g("skirt", "sway_skirt", (2, 0, 0), 74)],
+# ready line for L in the same file (spec file, no script needed, walk swing, held arms)
+    "thornbow": ("source/after.json", None, (.5, 1), (0, 0)),
+# idle stance
+# A scout on watch: weight on the back leg, bow upright before them; every few seconds they turn the head slowly along the tree line, an ear-first tilt, two fingers of the free hand test the string, then a short glance back at the quiver.

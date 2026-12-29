@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/summoner_cecile_twin",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_keel_prayer.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_keel_prayer.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_party_keel_move_holy_prayer": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "party.keel.move",
+        "arg": "holy_prayer"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_party_keel_move_holy_prayer"
+    ]
+  ],
+  "rewards": {
+    "experience": 80
+  }
+}

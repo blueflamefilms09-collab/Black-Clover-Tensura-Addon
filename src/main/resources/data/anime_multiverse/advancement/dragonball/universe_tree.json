@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dragonball/kaioken_20",
+  "display": {
+    "icon": {
+      "id": "minecraft:glowstone_dust"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dragonball.universe_tree.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dragonball.universe_tree.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_goku_cc_form_super_saiyan_blue_universe_tree": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "goku.cc.form",
+        "arg": "super_saiyan_blue_universe_tree"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_goku_cc_form_super_saiyan_blue_universe_tree"
+    ]
+  ],
+  "rewards": {
+    "experience": 80
+  }
+}

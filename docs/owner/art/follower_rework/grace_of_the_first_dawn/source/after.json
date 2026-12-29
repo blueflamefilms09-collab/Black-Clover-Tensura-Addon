@@ -1,0 +1,4 @@
+{"name": "PROPOSAL: Grace of the First Dawn with the Dawn Lotus", "skin": "../model/grace_of_the_first_dawn.png", "slim": true, "pose": {"arm_r": [50, 0, 16], "arm_l": [50, 0, 16]},
+ "pieces": [{"geo": "../model/grace_of_the_first_dawn_parts.geo.json", "tex": "../model/grace_of_the_first_dawn_parts.png", "glow": "../model/grace_of_the_first_dawn_parts_glow.png"},
+            {"geo": "../model/grace_of_the_first_dawn_armour.geo.json", "tex": "../model/grace_of_the_first_dawn_armour.png", "glow": "../model/grace_of_the_first_dawn_armour_glow.png"}],
+ "weapons": [{"hand": "r", "mesh": "../weapon/dawn_lotus.txt", "tex": "../weapon/dawn_lotus.png", "glow": "../weapon/dawn_lotus_glow.png", "at": [0, 16.9, 9.2]}]}

@@ -1,0 +1,9 @@
+{"veil_petal_shot": {"len": 42, "hits": [14, 15, 17, 18, 20]},
+ "veil_pearl_mirror": {"len": 56, "hits": [14]},
+ "veil_rosebloom_heal": {"len": 58, "hits": [18]},
+ "veil_light_woven_volley": {"len": 58, "hits": [22, 26, 30, 34]},
+ "veil_rose_thorn_snare": {"len": 52, "hits": [15]},
+ "veil_silver_veil_dance": {"len": 42, "hits": [8, 12, 15, 18]},
+ "veil_moonbeam_arrow": {"len": 40, "hits": [12]},
+ "veil_pearl_rain": {"len": 52, "hits": [18, 21, 24, 27, 30, 32]},
+ "veil_mirror_lake": {"len": 74, "hits": [20]}}

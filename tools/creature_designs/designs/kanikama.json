@@ -1,0 +1,161 @@
+{
+ "id": "kanikama",
+ "plan": "insect",
+ "material": "chitin",
+ "colors": {
+  "main": "#e41b19",
+  "accent": "#fb6b54",
+  "belly": "#fdf4c5",
+  "dark": "#8f1010",
+  "eye": "#27f8ff",
+  "glow": "#27f8ff",
+  "horn": "#f2e8d0",
+  "membrane": "#fdf4c5",
+  "shell": "#e41b19",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 8,
+  "abdomen": 8,
+  "length": 3,
+  "head": 11,
+  "wings": false,
+  "reach": 12,
+  "stinger": false
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    -6,
+    9,
+    -6
+   ],
+   "to": [
+    -12,
+    14,
+    -10
+   ],
+   "w": 2,
+   "d": 2,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    6,
+    9,
+    -6
+   ],
+   "to": [
+    12,
+    14,
+    -10
+   ],
+   "w": 2,
+   "d": 2,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    -12,
+    13,
+    -10
+   ],
+   "to": [
+    -12,
+    21,
+    -11
+   ],
+   "w": 8,
+   "d": 5.6,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    12,
+    13,
+    -10
+   ],
+   "to": [
+    12,
+    21,
+    -11
+   ],
+   "w": 8,
+   "d": 5.6,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    -3,
+    11,
+    -12
+   ],
+   "to": [
+    -3.5,
+    19,
+    -13
+   ],
+   "w": 1.2,
+   "d": 1.2,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    3,
+    11,
+    -12
+   ],
+   "to": [
+    3.5,
+    19,
+    -13
+   ],
+   "w": 1.2,
+   "d": 1.2,
+   "color": "main"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -3.5,
+    20,
+    -13
+   ],
+   "box": [
+    3.4,
+    3.4,
+    3
+   ],
+   "color": "eye"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    3.5,
+    20,
+    -13
+   ],
+   "box": [
+    3.4,
+    3.4,
+    3
+   ],
+   "color": "eye"
+  }
+ ],
+ "scale": 0.553
+}

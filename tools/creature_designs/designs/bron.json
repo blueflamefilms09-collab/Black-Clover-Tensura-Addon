@@ -1,0 +1,166 @@
+{
+ "id": "bron",
+ "plan": "person",
+ "material": "cloth",
+ "colors": {
+  "main": "#5b4533",
+  "accent": "#d2ac64",
+  "dark": "#33261c",
+  "eye": "#12efff",
+  "glow": "#12efff",
+  "skin": "#f2c9a2",
+  "hair": "#3a2a30",
+  "brow": "#3a2a30",
+  "cloth": "#5b4533",
+  "gold": "#e2ba4d",
+  "metal": "#9c5a32",
+  "belly": "#d2ac64",
+  "horn": "#d3a33d",
+  "paper": "#f4ecd8",
+  "steel": "#c5c9d3",
+  "stone": "#8d8e9d",
+  "white": "#f3f1f4",
+  "sash": "#e2ba4d",
+  "cape": "#5b4533",
+  "pants": "#33261c",
+  "chest": "#5b4533",
+  "ribbon": "#d2ac64",
+  "lip": "#a33a3a",
+  "bone": "#e8dfc8",
+  "lace": "#f3f1f4",
+  "red": "#a41d22",
+  "obi": "#ab8eca",
+  "hem": "#e2ba4d",
+  "wax": "#f4ecd8",
+  "joint": "#33261c"
+ },
+ "options": {
+  "outfit": "custom",
+  "armour": true,
+  "hair": "none",
+  "face": "none"
+ },
+ "extras": [
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    29.6,
+    0.2
+   ],
+   "box": [
+    9.6,
+    7,
+    9.6
+   ],
+   "color": "metal"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    25.6,
+    0.2
+   ],
+   "box": [
+    9,
+    1.6,
+    9
+   ],
+   "color": "gold"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    28.6,
+    -4.8
+   ],
+   "box": [
+    7.4,
+    2.4,
+    0.5
+   ],
+   "color": "dark"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -1.9,
+    28.6,
+    -5.1
+   ],
+   "box": [
+    1.6,
+    1.2800000000000002,
+    0.5
+   ],
+   "color": "eye"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    1.9,
+    28.6,
+    -5.1
+   ],
+   "box": [
+    1.6,
+    1.2800000000000002,
+    0.5
+   ],
+   "color": "eye"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    33.6,
+    0.2
+   ],
+   "box": [
+    1.6,
+    1.6,
+    8
+   ],
+   "color": "gold"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    35,
+    0.6
+   ],
+   "box": [
+    2,
+    3,
+    8.4
+   ],
+   "color": "metal"
+  },
+  {
+   "kind": "box",
+   "bone": "arm_l_low",
+   "at": [
+    8,
+    15,
+    -2
+   ],
+   "box": [
+    1.4,
+    11,
+    9
+   ],
+   "color": "gold"
+  }
+ ],
+ "scale": 0.712
+}

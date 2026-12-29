@@ -1,0 +1,11 @@
+--- a/tools/followers/film/Film.java
++++ b/tools/followers/film/Film.java
+@@ -117,7 +117,7 @@
+             float z = 1 / (w0 * ia + w1 * ib + w2 * ic); int i = y * W + x; if (z >= depth[i] - 1e-4f) continue; w0 *= ia * z; w1 *= ib * z; w2 *= ic * z; float r = 1, g = 1, b = 1, a = 1;
+             if (q.c != null) { int c0 = q.c[A], c1 = q.c[B], c2 = q.c[C]; a = ((c0 >>> 24) * w0 + (c1 >>> 24) * w1 + (c2 >>> 24) * w2) / 255; r = ((c0 >> 16 & 255) * w0 + (c1 >> 16 & 255) * w1 + (c2 >> 16 & 255) * w2) / 255; g = ((c0 >> 8 & 255) * w0 + (c1 >> 8 & 255) * w1 + (c2 >> 8 & 255) * w2) / 255; b = ((c0 & 255) * w0 + (c1 & 255) * w1 + (c2 & 255) * w2) / 255; }
+             if (q.t != null) { sample(q.t, p[A * 5 + 3] * w0 + p[B * 5 + 3] * w1 + p[C * 5 + 3] * w2, p[A * 5 + 4] * w0 + p[B * 5 + 4] * w1 + p[C * 5 + 4] * w2, q.smooth, o);
+-                if (q.mode == Mode.FIRM) { if (o[3] <= 1 - a) continue; depth[i] = z; float k = .35f + .65f * o[3]; r *= k; g *= k; b *= k; a = 1; }
++                if (q.mode == Mode.FIRM) { if (o[3] <= 1 - a) continue; depth[i] = z; float k = .35f + .65f * o[3]; r *= k * o[0]; g *= k * o[1]; b *= k * o[2]; a = 1; }
+                 else if (q.mode == Mode.MAGIC) { float d = o[3] - (1 - a); if (d <= 0) continue; float e = 1.7f - 1.35f * Math.min(d * 1.3f, 1), h = step(.62f, 1, d) * .7f * Math.max(r, Math.max(g, b)); r = pow(r, e); g = pow(g, e); b = pow(b, e); r += (1 - r) * h; g += (1 - g) * h; b += (1 - b) * h; a = step(0, .3f, d) * Math.min(1, .35f + a); }
+                 else { r *= o[0]; g *= o[1]; b *= o[2]; a *= o[3]; } }
+             if (q.mode == Mode.SOLID) { if (a < .1f) continue; rgb[i * 3] = r * 255 * q.shade; rgb[i * 3 + 1] = g * 255 * q.shade; rgb[i * 3 + 2] = b * 255 * q.shade; depth[i] = z; }

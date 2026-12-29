@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dungeon/mega",
+  "display": {
+    "icon": {
+      "id": "minecraft:spectral_arrow"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_goal_hunt.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_goal_hunt.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_mega_room_goal": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mega.room_goal",
+        "arg": "hunt"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_mega_room_goal"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

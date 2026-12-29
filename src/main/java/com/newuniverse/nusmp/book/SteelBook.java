@@ -35,8 +35,12 @@ public class SteelBook extends GrimoireBook {
             BookPage.mid("iron_maiden", "Iron Maiden", ElementBook.bind(8, 14, false, VfxShape.WEAPON_CONSTRUCTS,
                     ElementBook.effect(() -> new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 80, 1)))));
 
+    /** Steel's own lance, castle wall and coffin (ElementFlow) for the threads and weapons its pages ask for. */
+    @Override public void vfx(ServerPlayer p, VfxShape shape, Vec3 from, Vec3 to, int ticks, float power) { if (!ElementBook.flow(this, p, shape, from, to, ticks, power)) super.vfx(p, shape, from, to, ticks, power); }
+
     public SteelBook() { super(MagicType.STEEL, 0xFFB8C2CC); }
-    @Override protected List<BookPage> familyPages() { return pages; }
+    private List<BookPage> withGold;      // character spell sets (builder gold): the pages that belong to Klaus are appended after the shared pages (book.CharacterPagesGold)
+    @Override protected List<BookPage> familyPages() { if (withGold == null) withGold = CharacterPagesGold.steel(pages); return withGold; }
     @Override public ResourceKey<DamageType> damageType() { return TensuraDamageTypes.MAGIC_GENERIC; }
 
     /** Three steel bolts in a tight spread. */

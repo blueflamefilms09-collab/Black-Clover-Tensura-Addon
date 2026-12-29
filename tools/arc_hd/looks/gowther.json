@@ -1,0 +1,21 @@
+{
+ "id": "gowther",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/gowther.py",
+ "look": {
+  "skin": "gowther",
+  "slim": true,
+  "scale": 0.9867,
+  "glow": true,
+  "hair": "anime_short",
+  "hair_color": "#b4457f",
+  "extras": [
+   {
+    "model": "pmx_gowther",
+    "texture": "pmx_gowther",
+    "glow": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "note": "Jean du Vix, the necromancer of the Nameless island quest. jean_du_vix = base skin + armour and staff extras (tools/npc_skin_kit/jean_armour.py, the owner's armour guide); jean_du_vix_base = the base NPC alone (kept, rule 2).",
+  "looks": {
+    "jean_du_vix": {
+      "skin": "jean_du_vix",
+      "slim": false,
+      "scale": 1.0,
+      "extras": [
+        {
+          "model": "pmx_jean_du_vix",
+          "texture": "pmx_jean_du_vix",
+          "glow": false
+        }
+      ]
+    },
+    "jean_du_vix_base": {
+      "skin": "jean_du_vix_base",
+      "slim": false,
+      "scale": 1.0,
+      "extras": []
+    },
+    "legendary_skeleton": {
+      "skin": "legendary_skeleton",
+      "slim": false,
+      "scale": 1.2,
+      "extras": [
+        {
+          "model": "pmx_legendary_skeleton",
+          "texture": "pmx_legendary_skeleton",
+          "glow": false
+        }
+      ]
+    },
+    "elder_zombie_spearer": {
+      "skin": "elder_zombie_spearer",
+      "slim": false,
+      "scale": 1.15,
+      "extras": [
+        {
+          "model": "pmx_elder_zombie_spearer",
+          "texture": "pmx_elder_zombie_spearer",
+          "glow": false
+        }
+      ]
+    },
+    "ogre_zombie": {
+      "skin": "ogre_zombie",
+      "slim": false,
+      "scale": 1.5,
+      "extras": [
+        {
+          "model": "pmx_ogre_zombie",
+          "texture": "pmx_ogre_zombie",
+          "glow": false
+        }
+      ]
+    },
+    "zombie_captain": {
+      "skin": "zombie_captain",
+      "slim": false,
+      "scale": 1.1,
+      "extras": []
+    },
+    "deadtiger_skeleton": {
+      "skin": "deadtiger_skeleton",
+      "slim": false,
+      "scale": 1.15,
+      "extras": []
+    },
+    "dragonoid_zombie_saber": {
+      "skin": "dragonoid_zombie_saber",
+      "slim": false,
+      "scale": 1.2,
+      "extras": []
+    },
+    "naga_skeleton": {
+      "skin": "naga_skeleton",
+      "slim": false,
+      "scale": 1.2,
+      "extras": []
+    },
+    "orthros_zombie": {
+      "skin": "orthros_zombie",
+      "slim": false,
+      "scale": 1.25,
+      "extras": []
+    },
+    "chimera_skeleton": {
+      "skin": "chimera_skeleton",
+      "slim": false,
+      "scale": 1.3,
+      "extras": []
+    }
+  }
+}

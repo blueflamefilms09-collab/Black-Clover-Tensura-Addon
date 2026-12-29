@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/weapon_ember_archmage",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:cinder_regalia"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_ember_archmage.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_ember_archmage.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_cinder_regalia_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:cinder_regalia_hood"
+          }
+        ]
+      }
+    },
+    "have_cinder_regalia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:cinder_regalia"
+          }
+        ]
+      }
+    },
+    "have_cinder_regalia_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:cinder_regalia_leggings"
+          }
+        ]
+      }
+    },
+    "have_cinder_regalia_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:cinder_regalia_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_cinder_regalia_hood"
+    ],
+    [
+      "have_cinder_regalia"
+    ],
+    [
+      "have_cinder_regalia_leggings"
+    ],
+    [
+      "have_cinder_regalia_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

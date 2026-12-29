@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:tidewarden"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_tidewarden.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_tidewarden.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_tidewarden_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:tidewarden_hood"
+          }
+        ]
+      }
+    },
+    "have_tidewarden": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:tidewarden"
+          }
+        ]
+      }
+    },
+    "have_tidewarden_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:tidewarden_leggings"
+          }
+        ]
+      }
+    },
+    "have_tidewarden_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:tidewarden_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_tidewarden_hood"
+    ],
+    [
+      "have_tidewarden"
+    ],
+    [
+      "have_tidewarden_leggings"
+    ],
+    [
+      "have_tidewarden_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

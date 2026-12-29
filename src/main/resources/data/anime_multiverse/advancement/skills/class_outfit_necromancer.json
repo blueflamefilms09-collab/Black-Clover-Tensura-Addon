@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_outfit_storm_sorcerer",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:outfit_necromancer"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_necromancer.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_necromancer.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_outfit_necromancer_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_necromancer_hood"
+          }
+        ]
+      }
+    },
+    "have_outfit_necromancer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_necromancer"
+          }
+        ]
+      }
+    },
+    "have_outfit_necromancer_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_necromancer_leggings"
+          }
+        ]
+      }
+    },
+    "have_outfit_necromancer_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_necromancer_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_outfit_necromancer_hood"
+    ],
+    [
+      "have_outfit_necromancer"
+    ],
+    [
+      "have_outfit_necromancer_leggings"
+    ],
+    [
+      "have_outfit_necromancer_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

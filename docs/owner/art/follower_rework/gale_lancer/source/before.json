@@ -1,0 +1,2 @@
+{"name":"BEFORE: Gale Lancer as he is in the mod today (skin + armour piece)","skin":"assets:textures/entity/gacha/gale_lancer.png","slim":true,"pose":{"arm_r":[20,8,0],"arm_l":[-6,6,0]},
+"pieces":[{"geo":"assets:gacha_armour/gale_lancer.geo.json","tex":"assets:textures/entity/gacha/gale_lancer_armour.png"}]}

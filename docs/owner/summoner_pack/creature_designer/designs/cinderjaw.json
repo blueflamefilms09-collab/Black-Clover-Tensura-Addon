@@ -1,0 +1,68 @@
+{
+ "id": "cinderjaw",
+ "plan": "beast",
+ "material": "scale",
+ "colors": {
+  "main": "#4a3f44",
+  "accent": "#ff7a1f",
+  "belly": "#e0552a",
+  "dark": "#1d191c",
+  "horn": "#8d8478",
+  "eye": "#ffe14a",
+  "glow": "#ffab2e"
+ },
+ "options": {
+  "height": 12,
+  "length": 34,
+  "girth": 13,
+  "head": 12,
+  "neck": 5,
+  "neck_up": 0.25,
+  "muzzle": 0.75,
+  "muzzle_width": 0.82,
+  "ears": false,
+  "nose": false,
+  "tail": 30,
+  "tail_girth": 6.5,
+  "tail_up": 0.1,
+  "tail_drop": 0.18,
+  "leg": 4.8,
+  "marks": "stripes",
+  "teeth": 3
+ },
+ "extras": [
+  {
+   "kind": "spikes",
+   "bone": "body",
+   "at": [
+    0,
+    18,
+    -13
+   ],
+   "to": [
+    0,
+    17,
+    13
+   ],
+   "count": 8,
+   "size": 3.4,
+   "color": "glow"
+  },
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    0,
+    20,
+    2
+   ],
+   "box": [
+    12,
+    3,
+    7
+   ],
+   "color": "horn",
+   "pattern": "metal"
+  }
+ ]
+}

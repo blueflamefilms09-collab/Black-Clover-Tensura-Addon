@@ -1,0 +1,70 @@
+{
+ "id": "pochi",
+ "plan": "beast",
+ "material": "fur",
+ "colors": {
+  "main": "#a36536",
+  "accent": "#f8e2bd",
+  "belly": "#f8e2bd",
+  "dark": "#724121",
+  "eye": "#ffcd19",
+  "glow": "#ffcd19",
+  "horn": "#f2e8d0",
+  "membrane": "#f8e2bd",
+  "shell": "#a36536",
+  "leaf": "#4f9a35",
+  "collar": "#ad3224",
+  "gold": "#ffcd19"
+ },
+ "options": {
+  "height": 13,
+  "length": 18,
+  "girth": 9,
+  "head": 10,
+  "neck": 3,
+  "muzzle": 0.55,
+  "tail": 13,
+  "tail_up": 0.9,
+  "bushy": true,
+  "socks": true,
+  "teeth": 0,
+  "ears": false
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    -4,
+    19.5,
+    -11
+   ],
+   "to": [
+    -5,
+    24.5,
+    -11
+   ],
+   "w": 3.4,
+   "d": 1.8,
+   "color": "accent"
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    4,
+    19.5,
+    -11
+   ],
+   "to": [
+    5,
+    24.5,
+    -11
+   ],
+   "w": 3.4,
+   "d": 1.8,
+   "color": "accent"
+  }
+ ],
+ "scale": 0.555
+}

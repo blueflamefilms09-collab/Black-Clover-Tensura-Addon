@@ -1,0 +1,85 @@
+{
+  "parent": "anime_multiverse:magic/branch_body_signature",
+  "display": {
+    "icon": {
+      "id": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.magic.branch_body_all.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.magic.branch_body_all.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_spell_cast_body": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "spell.cast",
+        "arg": "body"
+      }
+    },
+    "e_spell_cast_blood": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "spell.cast",
+        "arg": "blood"
+      }
+    },
+    "e_spell_cast_bone": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "spell.cast",
+        "arg": "bone"
+      }
+    },
+    "e_spell_cast_beast": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "spell.cast",
+        "arg": "beast"
+      }
+    },
+    "e_spell_cast_scale": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "spell.cast",
+        "arg": "scale"
+      }
+    },
+    "e_spell_cast_nail": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "spell.cast",
+        "arg": "nail"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_spell_cast_body"
+    ],
+    [
+      "e_spell_cast_blood"
+    ],
+    [
+      "e_spell_cast_bone"
+    ],
+    [
+      "e_spell_cast_beast"
+    ],
+    [
+      "e_spell_cast_scale"
+    ],
+    [
+      "e_spell_cast_nail"
+    ]
+  ],
+  "rewards": {
+    "experience": 148
+  }
+}

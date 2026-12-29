@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:sword/celestial",
+  "display": {
+    "icon": {
+      "id": "minecraft:dragon_breath"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.sword.thunder_sovereign.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.sword.thunder_sovereign.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_blackcat_rank_6": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "blackcat.rank",
+        "arg": "6"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_blackcat_rank_6"
+    ]
+  ],
+  "rewards": {
+    "experience": 400
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "canon": "langris",
+  "magic": "SPATIAL",
+  "book": "book_spatial",
+  "sources": {
+    "en_wiki": "Black Clover Wiki (blackclover.fandom.com) pages and spell lists, read through WebSearch summaries only: the wiki host is not reachable from the build machine (the search summaries name the pages and quote their descriptions).",
+    "ja_search": "Japanese pages found by WebSearch (ja.wikipedia.org Black Clover article, manga-tantei.com character articles, pixiv encyclopedia, ja.namu.wiki spell list, bclover.jp character files): Japanese spell names and one-line effects, read through search summaries only.",
+    "design": "Order of acquisition decided by this mod from the arcs (the exact chapter or episode of most spells was not confirmed): see docs/magic/character_spells_gold.md."
+  },
+  "spells": [
+    {
+      "page": "domination",
+      "name": "Spatial Magic: (the book's first page)",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "start"
+      },
+      "note": "Mode 0 of the Spatial book; shown because the engine never hides mode 0. Not a named Langris spell."
+    },
+    {
+      "page": "langris_archangel_crash",
+      "name": "Spatial Magic: Archangel's Crash",
+      "ja": "大天使の撃墜",
+      "origin": "anime",
+      "exclusive": true,
+      "source": "ja_search",
+      "acquire": {
+        "type": "start"
+      },
+      "note": "His main spell: it removes everything it touches, together with the space it is in."
+    },
+    {
+      "page": "langris_archangel_annihilation",
+      "name": "Spatial Magic: Archangel's Annihilation",
+      "ja": "大天使の撃滅",
+      "origin": "anime",
+      "exclusive": true,
+      "source": "ja_search",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_uses",
+            "page": "langris_archangel_crash",
+            "count": 3
+          },
+          {
+            "type": "mastery",
+            "min": 0.5
+          }
+        ]
+      },
+      "note": "Named by the Japanese summary as the greater attack; no description was found, so the effect (three strokes of space) is inferred."
+    },
+    {
+      "page": "langris_spatial_auto_guard",
+      "name": "Spatial Magic: Auto-Guard",
+      "ja": "空間魔法のオートガード",
+      "origin": "anime",
+      "exclusive": true,
+      "source": "ja_search",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_open",
+            "page": "langris_archangel_annihilation"
+          },
+          {
+            "type": "mastery",
+            "min": 0.65
+          }
+        ]
+      },
+      "note": "Learned after the Elf Reincarnation experience, according to the Japanese summary: spatial magic that guards him by itself."
+    },
+    {
+      "page": "archangel_shootdown",
+      "name": "Spatial Magic: Archangel Shootdown",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.06
+      },
+      "note": "The wiki's Archangel Shootdown: spheres of spatial force that erase what they touch; Langris is its user. The effect is the mod's."
+    },
+    {
+      "page": "rift_step",
+      "name": "Spatial Magic (stepping through a rift)",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.1
+      },
+      "note": "NEW shared page of the 15-spells project (original to this mod, see docs/magic/pages15_batch6.md); the order and thresholds are the mod's design."
+    },
+    {
+      "page": "crevice_men",
+      "name": "Spatial Magic: Crevice Men",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.18
+      },
+      "note": "Named on the wiki's Spatial Magic navigation; the effect is the mod's."
+    },
+    {
+      "page": "space_cut",
+      "name": "Spatial Magic (cutting space)",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.26
+      },
+      "note": "An existing page of the book that was not in this set; added by the 15-spells project so the grimoire shows 15 pages. No source names it for this character: the fit and the order are the mod's design."
+    },
+    {
+      "page": "rift_burst",
+      "name": "Spatial Magic (bursting a rift)",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.32
+      },
+      "note": "NEW shared page of the 15-spells project (original to this mod, see docs/magic/pages15_batch6.md); the order and thresholds are the mod's design."
+    },
+    {
+      "page": "myriad_black",
+      "name": "Spatial Magic: Myriad Black",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_uses",
+            "page": "archangel_shootdown",
+            "count": 3
+          },
+          {
+            "type": "mastery",
+            "min": 0.4
+          }
+        ]
+      },
+      "note": "An existing page of the book that was not in this set; added by the 15-spells project so the grimoire shows 15 pages. No source names it for this character: the fit and the order are the mod's design."
+    },
+    {
+      "page": "blackout",
+      "name": "Spatial Magic: Blackout",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.46
+      },
+      "note": "Named on the wiki's Spatial Magic navigation; the effect is the mod's (a group transport)."
+    },
+    {
+      "page": "archangel_destruction",
+      "name": "Spatial Magic: Archangel Destruction",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_open",
+            "page": "archangel_shootdown"
+          },
+          {
+            "type": "mastery",
+            "min": 0.55
+          }
+        ]
+      },
+      "note": "The wiki's Archangel Destruction, the stronger form of Shootdown; the effect is the mod's."
+    },
+    {
+      "page": "unopening_red_room",
+      "name": "Spatial Magic (the red room)",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.6
+      },
+      "note": "An existing page of the book that was not in this set; added by the 15-spells project so the grimoire shows 15 pages. No source names it for this character: the fit and the order are the mod's design."
+    },
+    {
+      "page": "different_dimension_sphere",
+      "name": "Spatial Magic: Different Dimension Sphere",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_open",
+            "page": "unopening_red_room"
+          },
+          {
+            "type": "mastery",
+            "min": 0.7
+          }
+        ]
+      },
+      "note": "Named on the wiki's Spatial Magic navigation; the effect is the mod's."
+    },
+    {
+      "page": "dimension_collapse",
+      "name": "Spatial Magic (collapse of a dimension)",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_open",
+            "page": "langris_archangel_annihilation"
+          },
+          {
+            "type": "mastery",
+            "min": 0.8
+          }
+        ]
+      },
+      "note": "An existing page of the book that was not in this set; added by the 15-spells project so the grimoire shows 15 pages. No source names it for this character: the fit and the order are the mod's design."
+    }
+  ],
+  "planned": [
+    {
+      "name": "Fallen Angel's Descent",
+      "ja": "",
+      "origin": "anime",
+      "source": "en_wiki",
+      "note": "A search summary of the Baidu wiki calls his ultimate this; it may be a different translation of the Archangel spells, so no page."
+    }
+  ],
+  "notes": "The Spatial book's gate and portal pages belong to Finral and the other Spatial users. Langris's Archangel spells are an attack of removal, not a portal."
+}

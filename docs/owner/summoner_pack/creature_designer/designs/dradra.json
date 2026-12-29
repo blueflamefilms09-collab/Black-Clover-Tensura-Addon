@@ -1,0 +1,15 @@
+{
+ "id": "dradra",
+ "plan": "dragon",
+ "density": 1,
+ "colors": {
+  "main": "#a52a26",
+  "accent": "#4a1a1e",
+  "belly": "#e3b273",
+  "horn": "#e8dcbc",
+  "eye": "#ffd23d",
+  "membrane": "#d8602f",
+  "glow": "#ffb03a",
+  "dark": "#3a1518"
+ }
+}

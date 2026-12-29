@@ -1,0 +1,134 @@
+{
+  "devil": "ezel",
+  "magic_name": "Tenga Goken",
+  "theme": "Dôjigiri: four arms that are four swords, cutting far past their reach.",
+  "colours": {
+    "primary": "#1C2A3A",
+    "secondary": "#8FB8D6",
+    "accent": "#E8F4FF"
+  },
+  "own_magic_buff": {
+    "stat": "melee reach and slash damage",
+    "percent": 0.2,
+    "why": "His arms are demonic swords that cut through anything."
+  },
+  "arts": [
+    {
+      "id": "otenta",
+      "name": "Otenta",
+      "type": "projectile",
+      "canon_basis": "Otenta",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 4,
+      "range_blocks": 16,
+      "max_targets": 3,
+      "effect": "One downward swing sends a tall vertical slash forward.",
+      "status_effects": [],
+      "counter": "Side-stepping; blocking with a shield.",
+      "worst_case_cost": "1 projectile (piercing), 3 targets."
+    },
+    {
+      "id": "onimaru",
+      "name": "Onimaru",
+      "type": "projectile",
+      "canon_basis": "Onimaru (wide X slash)",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 12,
+      "range_blocks": 14,
+      "max_targets": 6,
+      "effect": "All four arms swing out in a cross, firing a broad X slash that widens as it flies.",
+      "status_effects": [
+        "slowness I 2s"
+      ],
+      "counter": "Ducking under the center is impossible; distance makes it wide but slow.",
+      "worst_case_cost": "1 expanding projectile, 6 targets."
+    },
+    {
+      "id": "juzumaru",
+      "name": "Juzumaru",
+      "type": "projectile",
+      "canon_basis": "Juzumaru (defined X slash)",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 14,
+      "range_blocks": 12,
+      "max_targets": 2,
+      "effect": "A sharp, clean X slash focused on one or two targets, hitting harder at its center.",
+      "status_effects": [
+        "weakness I 3s"
+      ],
+      "counter": "Shields; dodging the center.",
+      "worst_case_cost": "1 projectile, 2 targets."
+    },
+    {
+      "id": "mikazuki",
+      "name": "Mikazuki",
+      "type": "aura",
+      "canon_basis": "Mikazuki (crescents in all directions, cuts spells)",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 16,
+      "range_blocks": 8,
+      "max_targets": 8,
+      "effect": "Each arm swings in turn and 8 crescents fly outward in all directions; they also destroy enemy magic projectiles they touch.",
+      "status_effects": [],
+      "counter": "Beams are not cut; distance.",
+      "worst_case_cost": "8 small projectiles, 8 targets."
+    },
+    {
+      "id": "tentacle_sweep",
+      "name": "Tentacle Sweep",
+      "type": "cone",
+      "canon_basis": "Six segmented tentacle legs (move NOT CANON)",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 10,
+      "range_blocks": 5,
+      "max_targets": 6,
+      "effect": "Six tentacles sweep the ground and knock targets up.",
+      "status_effects": [
+        "levitation 0.5s"
+      ],
+      "counter": "Jumping; knockback resistance.",
+      "worst_case_cost": "1 cone check (5 blocks, 180 degrees), 6 targets."
+    },
+    {
+      "id": "slash_attack_mode",
+      "name": "Slash Attack Mode",
+      "type": "buff",
+      "canon_basis": "Slash Attack Mode (named Etherious Form)",
+      "damage_scale": "mid",
+      "mana_cost": "high",
+      "cooldown_s": 60,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "For 15s: faster swings, longer slash range, and every melee hit sends a small flying slash.",
+      "status_effects": [
+        "strength II 15s",
+        "haste II 15s"
+      ],
+      "counter": "Ranged kiting; Anti-Magic.",
+      "worst_case_cost": "1 buff, 15s, extra slash projectile per hit (max 1 per 0.5s)."
+    }
+  ],
+  "ultimate": {
+    "id": "tenga_goken",
+    "name": "Tenga Goken: Five Swords",
+    "type": "ultimate",
+    "canon_basis": "Tenga Goken (named after the Five Swords Under Heaven; finisher NOT CANON)",
+    "damage_scale": "extreme",
+    "mana_cost": "high",
+    "cooldown_s": 220,
+    "range_blocks": 20,
+    "max_targets": 8,
+    "effect": "Fires Otenta, Onimaru, Juzumaru and Mikazuki in one 2s flurry, ending in a fifth giant slash named Dôjigiri. Cut marks on the ground are decals that fade in 10s; no blocks broken.",
+    "status_effects": [
+      "slowness II 3s",
+      "weakness II 3s"
+    ],
+    "counter": "Leaving the 20-block line; strong shields; Anti-Magic during the 0.5s wind-up.",
+    "worst_case_cost": "~12 projectiles in 2s, 8 targets max."
+  }
+}

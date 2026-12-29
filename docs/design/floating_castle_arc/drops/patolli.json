@@ -1,0 +1,172 @@
+{
+  "boss": "patolli",
+  "tier": "apex",
+  "signature": {
+    "item": "anime_multiverse:patolli_eye_cross_ornament",
+    "chance": 1.0,
+    "min": 1,
+    "max": 1,
+    "boon": [
+      {
+        "effect": "minecraft:speed",
+        "seconds": 900,
+        "amplifier": 1
+      },
+      {
+        "effect": "minecraft:regeneration",
+        "seconds": 120,
+        "amplifier": 0
+      }
+    ]
+  },
+  "extras": [
+    {
+      "item": "anime_multiverse:judgment_light_shard",
+      "chance": 1.0,
+      "min": 2,
+      "max": 5
+    },
+    {
+      "item": "anime_multiverse:demon_light_cinder",
+      "chance": 0.8,
+      "min": 1,
+      "max": 3
+    },
+    {
+      "item": "anime_multiverse:world_tree_splinter",
+      "chance": 0.6,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:apostle_seal_fragment",
+      "chance": 0.6,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:magic_stone",
+      "chance": 0.7,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:healing_ray_vial",
+      "chance": 0.45,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:light_step_draught",
+      "chance": 0.4,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:quicksilver_ward_tonic",
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:arrows_of_judgment_scroll",
+      "chance": 0.15,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:bright_judgment_whip",
+      "chance": 0.14,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:apostle_white_robe",
+      "chance": 0.12,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:withered_arm_bandage",
+      "chance": 0.12,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:kippah_of_the_eye",
+      "chance": 0.06,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:judgment_light_orb",
+      "chance": 0.05,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:heaven_splitting_blade",
+      "chance": 0.05,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:demon_light_gauntlet",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:patolli_grimoire_page_light_sword_of_judgment",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:patolli_grimoire_page_demon_light_shaft",
+      "chance": 0.05,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:patolli_crescent_tattoo",
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:dark_elf_visage",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:patolli_memory_fragment",
+      "chance": 0.2,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:imperial_swords_of_conviction",
+      "chance": 0.005,
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "one_of_one": {
+    "relic": "anime_multiverse:patolli_sealed_mana_reliquary",
+    "echo_chance": 0.25,
+    "echo_boon": [
+      {
+        "effect": "minecraft:speed",
+        "seconds": 600,
+        "amplifier": 1
+      },
+      {
+        "effect": "minecraft:regeneration",
+        "seconds": 60,
+        "amplifier": 1
+      }
+    ]
+  }
+}

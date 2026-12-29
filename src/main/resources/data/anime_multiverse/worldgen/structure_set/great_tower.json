@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "anime_multiverse:great_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:concentric_rings",
+    "distance": 13,
+    "spread": 1,
+    "count": 1,
+    "preferred_biomes": "#anime_multiverse:has_structure/great_tower_preferred",
+    "salt": 2607260
+  }
+}

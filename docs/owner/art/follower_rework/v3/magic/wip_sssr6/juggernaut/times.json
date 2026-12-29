@@ -1,0 +1,66 @@
+{
+ "juggernaut_glass_mountain_fist": {
+  "len": 94,
+  "hits": [
+   40
+  ]
+ },
+ "juggernaut_curtain_of_fire_fountains": {
+  "len": 78,
+  "hits": [
+   18,
+   22,
+   26,
+   30,
+   34
+  ]
+ },
+ "juggernaut_seven_black_pillars": {
+  "len": 82,
+  "hits": [
+   26
+  ]
+ },
+ "juggernaut_kilnfist": {
+  "len": 42,
+  "hits": [
+   13
+  ]
+ },
+ "juggernaut_aim_at_me": {
+  "len": 54,
+  "hits": [
+   16
+  ]
+ },
+ "juggernaut_broken_shackles": {
+  "len": 52,
+  "hits": [
+   18
+  ]
+ },
+ "juggernaut_blown_glass": {
+  "len": 58,
+  "hits": [
+   16
+  ]
+ },
+ "juggernaut_red_river_road": {
+  "len": 38,
+  "hits": [
+   10
+  ]
+ },
+ "juggernaut_thin_crust": {
+  "len": 50,
+  "hits": [
+   14
+  ]
+ },
+ "juggernaut_lava_bomb": {
+  "len": 56,
+  "hits": [
+   24
+  ]
+ }
+}

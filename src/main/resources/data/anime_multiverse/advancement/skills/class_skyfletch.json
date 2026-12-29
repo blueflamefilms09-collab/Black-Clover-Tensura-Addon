@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:skyfletch"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_skyfletch.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_skyfletch.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_skyfletch_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:skyfletch_hood"
+          }
+        ]
+      }
+    },
+    "have_skyfletch": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:skyfletch"
+          }
+        ]
+      }
+    },
+    "have_skyfletch_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:skyfletch_leggings"
+          }
+        ]
+      }
+    },
+    "have_skyfletch_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:skyfletch_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_skyfletch_hood"
+    ],
+    [
+      "have_skyfletch"
+    ],
+    [
+      "have_skyfletch_leggings"
+    ],
+    [
+      "have_skyfletch_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

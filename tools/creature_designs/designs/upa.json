@@ -1,0 +1,29 @@
+{
+ "id": "upa",
+ "plan": "serpent",
+ "material": "scale",
+ "colors": {
+  "main": "#1b4445",
+  "accent": "#cc9d63",
+  "belly": "#ecd5ab",
+  "dark": "#12302f",
+  "eye": "#c3ff35",
+  "glow": "#c3ff35",
+  "horn": "#f2e8d0",
+  "membrane": "#ecd5ab",
+  "shell": "#1b4445",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 8,
+  "girth": 12,
+  "segments": 6,
+  "step": 4.6,
+  "turns": 0.4,
+  "head": 12,
+  "legs": true,
+  "marks": "spots"
+ },
+ "extras": [],
+ "scale": 1.323
+}

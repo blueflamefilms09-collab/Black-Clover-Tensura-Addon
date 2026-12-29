@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "anime_multiverse:greater_mana_elixir"
+    },
+    {
+      "item": "anime_multiverse:shadow_core_shard"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "result": {
+    "id": "anime_multiverse:sages_elixir",
+    "count": 1
+  }
+}

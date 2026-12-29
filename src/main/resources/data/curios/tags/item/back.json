@@ -1,0 +1,350 @@
+{
+  "replace": false,
+  "values": [
+    "anime_multiverse:severing_greatsword",
+    "anime_multiverse:elsdocia",
+    "anime_multiverse:thundercleave",
+    "anime_multiverse:doom_hammer",
+    "anime_multiverse:bolt_thrower",
+    "anime_multiverse:crossbow_of_swift_death",
+    "anime_multiverse:magebane_shield",
+    "anime_multiverse:weapon_of_resurgence",
+    "anime_multiverse:otherworld_trident",
+    "anime_multiverse:magic_tool_spear",
+    "anime_multiverse:magic_tool_bow",
+    {
+      "id": "anime_multiverse:cape_of_nine_lives",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cloak_mimic_tame",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cloak_of_comfort",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cloak_of_dichotomy",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cloak_of_the_depths",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cloak_of_the_moth_rider",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:nightstalkers_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:autumn_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cape_of_bees",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cape_of_projection",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cloak_of_levitation",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cloak_of_the_first_snow",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:darkened_cloak_of_elvenkind",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:handy_towel_cape",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:mantle_of_selflessness",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:roswaals_jester_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sword_saints_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:wind_blessed_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:abyssal_curse_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:archers_red_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:domain_expansion_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:gate_of_babylon_crest",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:gungnirs_shadow",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:prushkas_fur_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:rulers_banner_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sets_storm_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:shroud_of_the_sixth_layer",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cloak_of_the_floor_guardian",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:flammes_founder_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:griffins_wing_harness",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:guild_banner_of_ainz_ooal_gown",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:mantle_of_the_overlord",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:mimic_chest_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sages_bandit_hunter_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:shadow_monarchs_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:six_faced_dragons_scale",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:zeniths_healing_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:zoltraak_mages_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:band_of_the_hawk_banner",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:beldias_pickpocket_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cid_kagenous_mob_disguise",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:elrics_red_coat",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:fishermans_spear_strap",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:lily_barnetts_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:shadows_slime_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:skull_knights_black_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:urek_mazinos_chain_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:black_swordsmans_coat",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:fairy_dance_wings",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:guild_leaders_flame_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:heathcliffs_holy_sword_shield_strap",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ruined_castle_guild_banner",
+      "required": false
+    },
+    "anime_multiverse:wraith_cloak",
+    "anime_multiverse:drakefang_greatsword",
+    "anime_multiverse:orc_cleaver",
+    "anime_multiverse:golem_maul",
+    "anime_multiverse:bone_lance",
+    "anime_multiverse:wisp_staff",
+    {
+      "id": "anime_multiverse:pactbreaker_shroud",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:silent_winter_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:adventurers_hooded_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:d_rank_raiders_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:desert_dancers_veil_cape",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:great_jura_travelling_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:supporters_rucksack",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:corps_foot_soldiers_haori",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:deckhands_oilskin_cape",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:dire_wolf_pelt_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hunter_exam_travellers_poncho",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:job_board_wanderers_duster",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:priestella_gondoliers_cape",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:rangers_moss_scout_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:silver_rank_plain_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:squad_trainees_mantle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:bedroll_and_pack",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hage_village_patchwork_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hero_students_short_cape",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:leaf_village_messenger_satchel",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:magus_apprentices_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:navigators_waterproof_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:rain_catchers_reed_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sealed_forest_wanderers_cape",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:state_alchemists_long_coat",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:travellers_roadside_cape",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:boar_hat_tavern_cloak",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:butterfly_estate_haori",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:truth_seeking_orbs_of_the_sage",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:wayfaring_pedlars_wagon_cape",
+      "required": false
+    }
+  ]
+}

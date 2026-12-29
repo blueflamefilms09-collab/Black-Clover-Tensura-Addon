@@ -55,6 +55,32 @@ public final class WeaponStore {
         return false;
     }
 
+    /** 5.86.0 (owner): only the Sword Magic and Anti-Magic grimoires store weapons, and only the weapons of their own magic. */
+    public static boolean allowed(GrimoireBook book) {
+        return book != null && (book.magic == com.newuniverse.nusmp.blackclover.MagicType.SWORD || book.magic == com.newuniverse.nusmp.blackclover.MagicType.ANTI_MAGIC);
+    }
+
+    /** True when the grimoire still holds weapons stored before 5.86.0 (it can always draw them back out). */
+    public static boolean hasStored(ManasSkillInstance inst) {
+        return inst != null && !inst.getOrCreateTag().getList(KEY, Tag.TAG_COMPOUND).isEmpty();
+    }
+
+    private static boolean antiMagicWeapon(ItemStack s) {
+        String id = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
+        return s.getItem() instanceof com.newuniverse.nusmp.item.DemonSlayerSwordItem || id.contains("demon_slayer") || id.contains("anti_magic") || id.contains("antimagic");
+    }
+
+    /** Does this weapon belong to the book's magic: Anti-Magic = the anti-magic blades; Sword Magic = bladed swords (not the anti-magic ones). */
+    public static boolean fits(GrimoireBook book, ItemStack s) {
+        if (!allowed(book) || !isWeapon(s)) return false;
+        if (book.magic == com.newuniverse.nusmp.blackclover.MagicType.ANTI_MAGIC) return antiMagicWeapon(s);
+        if (antiMagicWeapon(s)) return false;
+        String id = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
+        if (s.getItem() instanceof SwordItem || s.is(ItemTags.SWORDS)) return true;
+        for (String w : new String[]{"sword", "katana", "blade", "rapier", "saber", "sabre", "claymore", "scimitar", "dagger", "kodachi"}) if (id.contains(w)) return true;
+        return false;
+    }
+
     /** A sword drawn for a limited time (Sword Magic): it is dismissed, not kept. */
     static boolean isSummoned(ItemStack s) {
         CustomData d = s.get(DataComponents.CUSTOM_DATA);
@@ -74,8 +100,9 @@ public final class WeaponStore {
     /** The page Store Weapon: the weapon in the main hand (else the off hand) goes into the grimoire. */
     public static void store(ServerPlayer p, GrimoireBook book, ManasSkillInstance inst) {
         if (busy(p)) return;
-        InteractionHand hand = isWeapon(p.getMainHandItem()) ? InteractionHand.MAIN_HAND : isWeapon(p.getOffhandItem()) ? InteractionHand.OFF_HAND : null;
-        if (hand == null) { say(p, "Hold a weapon to store it in your grimoire.", ChatFormatting.GRAY); return; }
+        if (!allowed(book)) { say(p, "Only the Sword Magic and Anti-Magic grimoires store weapons.", ChatFormatting.GRAY); return; }
+        InteractionHand hand = fits(book, p.getMainHandItem()) ? InteractionHand.MAIN_HAND : fits(book, p.getOffhandItem()) ? InteractionHand.OFF_HAND : null;
+        if (hand == null) { say(p, "Hold a weapon of this magic to store it (" + (book.magic == com.newuniverse.nusmp.blackclover.MagicType.ANTI_MAGIC ? "an anti-magic blade" : "a sword") + ").", ChatFormatting.GRAY); return; }
         ItemStack held = p.getItemInHand(hand);
         if (held.getItem() instanceof MagicWeaponItem && !MagicWeaponItem.usableBy(held, p)) { say(p, "That weapon is bound to someone else.", ChatFormatting.GRAY); return; }
         boolean temporary = isSummoned(held);

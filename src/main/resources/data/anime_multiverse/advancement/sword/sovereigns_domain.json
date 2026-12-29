@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:sword/thunder_sovereign",
+  "display": {
+    "icon": {
+      "id": "minecraft:conduit"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.sword.sovereigns_domain.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.sword.sovereigns_domain.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_blackcat_domain": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "blackcat.domain"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_blackcat_domain"
+    ]
+  ],
+  "rewards": {
+    "experience": 120
+  }
+}

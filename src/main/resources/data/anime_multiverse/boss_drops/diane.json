@@ -1,0 +1,78 @@
+{
+  "boss": "diane",
+  "max_stacks": 6,
+  "drops": [
+    {
+      "item": "anime_multiverse:trophy_diane",
+      "chance": 1.0,
+      "min": 1,
+      "max": 2,
+      "first_kill_only": false,
+      "killer_only": true
+    },
+    {
+      "item": "tensura:silver_coin",
+      "chance": 1.0,
+      "min": 6,
+      "max": 14,
+      "first_kill_only": false,
+      "killer_only": true
+    },
+    {
+      "item": "tensura:gold_coin",
+      "chance": 1.0,
+      "min": 1,
+      "max": 1,
+      "first_kill_only": true,
+      "killer_only": true
+    },
+    {
+      "item": "tensura:gold_coin",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1,
+      "first_kill_only": false,
+      "killer_only": true
+    },
+    {
+      "item": "anime_multiverse:bastion_aegis",
+      "chance": 0.06,
+      "min": 1,
+      "max": 1,
+      "first_kill_only": false,
+      "killer_only": true
+    },
+    {
+      "item": "anime_multiverse:bastion_plate_hood",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1,
+      "first_kill_only": false,
+      "killer_only": true
+    },
+    {
+      "item": "anime_multiverse:bastion_plate",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1,
+      "first_kill_only": false,
+      "killer_only": true
+    },
+    {
+      "item": "anime_multiverse:bastion_plate_leggings",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1,
+      "first_kill_only": false,
+      "killer_only": true
+    },
+    {
+      "item": "anime_multiverse:bastion_plate_boots",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1,
+      "first_kill_only": false,
+      "killer_only": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:cherry_sapling"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.veil_empress.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.veil_empress.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_veil_empress": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "veil_empress"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_veil_empress"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

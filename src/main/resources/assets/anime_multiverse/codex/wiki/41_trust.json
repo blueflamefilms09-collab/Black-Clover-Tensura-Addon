@@ -1,0 +1,5 @@
+{
+  "title": "Trust (Djinn and Spirit)",
+  "text": "Djinn Trust (0 to 100, the number on the Djinn panel): you start at 20. It grows by 1 every 30 seconds while your Djinn is lent to you in the Djinn Weapon form or higher (every 600 ticks; with several bonds the gain is halved per extra bond). Trust opens the stronger forms: Full Equip needs 40, Extreme Magic needs 70. Each point also gives +0.2% ability mastery gain, so 100 Trust is +20% (the panel shows both). Spirit Trust (Spirit bond, 0 to 100) is a separate number: it starts at 30, rises by 2 when you do what your spirit's trait likes and falls by 3 when you do what it dislikes (each action counts once a minute); below 10 the spirit will not answer, and at 100 it trusts you completely and can be given a body with a named Spirit Charm.",
+  "order": 41
+}

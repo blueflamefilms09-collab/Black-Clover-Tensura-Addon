@@ -1,0 +1,115 @@
+{
+  "parent": "anime_multiverse:squads/robe_first",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:vangeance_robe"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.squads.robe_captain.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.squads.robe_captain.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_asta_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:asta_robe"
+          }
+        ]
+      }
+    },
+    "have_noelle_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:noelle_robe"
+          }
+        ]
+      }
+    },
+    "have_vangeance_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:vangeance_robe"
+          }
+        ]
+      }
+    },
+    "have_nozel_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:nozel_robe"
+          }
+        ]
+      }
+    },
+    "have_fuegoleon_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:fuegoleon_robe"
+          }
+        ]
+      }
+    },
+    "have_charlotte_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:charlotte_robe"
+          }
+        ]
+      }
+    },
+    "have_jack_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:jack_robe"
+          }
+        ]
+      }
+    },
+    "have_julius_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:julius_robe"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_asta_robe",
+      "have_noelle_robe",
+      "have_vangeance_robe",
+      "have_nozel_robe",
+      "have_fuegoleon_robe",
+      "have_charlotte_robe",
+      "have_jack_robe",
+      "have_julius_robe"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

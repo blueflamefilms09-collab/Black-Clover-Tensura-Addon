@@ -1,0 +1,23 @@
+--- a/tools/followers/bake_looks.py
++++ b/tools/followers/bake_looks.py
+@@ -181,7 +181,20 @@
+         a, b = (np.concatenate([pts(q) for c in cubes for q in f(c)]) - pv for f in (lambda c: c[5], lambda c: qs[6 * c[2]:6 * c[2] + 6])); u, v = unit(a.mean(0)), unit(b.mean(0)); x = np.cross(u, v); K = V((0, -x[2], x[1]), (x[2], 0, -x[0]), (-x[1], x[0], 0)); R = np.eye(3) + K + K @ K / (1 + u @ v)      # the shortest turn: no roll
+         y = math.asin(-R[2, 0]); r = np.degrees(V(math.atan2(R[2, 1], R[2, 2]), y, math.atan2(R[1, 0], R[0, 0]))); print("   wing in a stride: turn", r.round(1), "off by at most", round(float(np.linalg.norm(a @ R.T - b, axis=1).max() * 16), 1), "px"); return 3, r / 30, 30
+     # ------------------------------------------------ what is in the hands
++    def bow(self):
++        """an archer's bow: "away" = where the back of the limbs points (away from the archer), "up" = its upper limb, both in the space of the body while the arm rests; the grip sits in the middle of the fist"""
++        b = self.spec["bow"]; Q, orbit, light = mesh_file(self.at(b["mesh"] + os.environ.get("BOW_STAGE", "") + ".txt")); ys = np.concatenate([q[:, 1] for _, q in mesh_file(self.at(b["mesh"] + ".txt"))[0] if _ < 2]); k = b["length"] / (ys.max() - ys.min())
++        x = unit(V(*b["away"])); y = V(*b["up"]); y = unit(y - x * (x @ y)); M = self.P.turn(self.spec["pose"]["arm_r"]).T @ np.stack([x, y, np.cross(x, y)], 1); at = V(-5.5 if self.slim else -6, 13, 0) / 16; put = lambda p: p * k @ M.T + at
++        im = Image.open(self.at(b["mesh"] + ".png")); gl = Image.open(self.at(b["mesh"] + "_glow.png")); T, G = self.image("bow", im), self.image("bow_glow", gl); scale = im.width / 128; self.pulses.append(light); pulse = len(self.pulses) - 1; base = self.group("weapon", "arm_r", pivot=at, held=1); turning = {}
++        for l, q in Q:
++            p = put(q[:, :3]); n = np.cross(p[2] - p[0], p[3] - p[1]); grp = base
++            if l > 2:
++                if l not in turning: o = orbit[l]; turning[l] = self.group("weapon", "arm_r", parent=base, pivot=put(V(*o[:3])), axis=unit(M @ V(*o[3:6])), speed=o[6], held=1)
++                grp = turning[l]
++            if l != 2: self.solid(grp, p, q[:, 3:5] * scale, T, n, 0, pulse)
++            if l >= 2: self.solid(grp, p, q[:, 3:5] * scale, G, n, 2, pulse)
+     def weapon(self):
++        if "bow" in self.spec: return self.bow()
+         c, s = self.card, self.spec; W = lambda *p: os.path.join(ART, "weapons", *p)
+         f = self.m.Fletcher(self.spec_path) if c == "void_fletcher" else self.m.Maid(self.spec_path) if c == "aurora_maid" else self.m.F(self.spec_path) if c in ("stonehide", "world_tree_guardian") else self.m.rest() if c == "heavenpiercer" else self.m.Grace(self.spec_path) if c == "grace_of_the_first_dawn" else self.m.Lancer(self.spec_path) if c == "gale_lancer" else self.P.Follower(self.spec_path)
+         if c == "aurora_maid":

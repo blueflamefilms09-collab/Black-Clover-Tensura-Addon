@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_3",
+  "display": {
+    "icon": {
+      "id": "minecraft:written_book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_mephisto.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_mephisto.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_mephisto": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "mephisto"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_mephisto"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}

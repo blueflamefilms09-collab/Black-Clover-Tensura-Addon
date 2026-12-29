@@ -19,7 +19,7 @@ public class Entity {
     private float bbWidth = 0.6F, bbHeight = 1.8F;
     private final EntityType<?> type;
     private final Level level;
-    private final UUID uuid = UUID.randomUUID();
+    private final UUID uuid = new UUID(0L, 0L);                                    // fixed so the previews are repeatable (the Spirit Dive merge takes its side from the UUID hash)
 
     public Entity(EntityType<?> type, Level level) {
         this.type = type;
@@ -36,6 +36,7 @@ public class Entity {
     public double getY() { return y; }
     public double getZ() { return z; }
     public Vec3 position() { return new Vec3(x, y, z); }
+    public double distanceToSqr(Vec3 v) { return v.distanceToSqr(x, y, z); }
     public Vec3 getPosition(float partialTicks) { return new Vec3(xo + (x - xo) * partialTicks, yo + (y - yo) * partialTicks, zo + (z - zo) * partialTicks); }
     public void setPos(double x, double y, double z) { this.x = x; this.y = y; this.z = z; this.xo = x; this.yo = y; this.zo = z; }
     public void setPos(Vec3 pos) { setPos(pos.x, pos.y, pos.z); }
@@ -64,6 +65,9 @@ public class Entity {
     public Vec3 getDeltaMovement() { return Vec3.ZERO; }
 
     public boolean isCrouching() { return false; }
+    /** 1.93.0: the armour rig reads these two (wings beat faster in the air); the preview player stands on the ground. */
+    public boolean onGround() { return true; }
+    public boolean isInWater() { return false; }
     public boolean isInvisible() { return false; }
     public boolean isSpectator() { return false; }
     public boolean isAlive() { return true; }

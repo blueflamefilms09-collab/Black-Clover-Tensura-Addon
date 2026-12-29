@@ -1,0 +1,18 @@
+{
+ "id": "tacos",
+ "plan": "jelly",
+ "material": "cloth",
+ "colors": {
+  "main": "#c2403e",
+  "accent": "#f0a58a",
+  "belly": "#ffd9c6",
+  "dark": "#5c1a22",
+  "eye": "#ffe066",
+  "glow": "#ffb39a"
+ },
+ "options": {
+  "height": 24,
+  "bell": 20,
+  "arms": 8
+ }
+}

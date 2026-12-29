@@ -1,0 +1,23 @@
+{
+  "item.anime_multiverse.reinforcement_page_iron": "Iron Reinforcement Page",
+  "item.anime_multiverse.reinforcement_page_magisteel": "Magisteel Reinforcement Page",
+  "item.anime_multiverse.reinforcement_page_adamantite": "Adamantite Reinforcement Page",
+  "item.anime_multiverse.reinforcement_page_hihiirokane": "Hihi'irokane Reinforcement Page",
+  "anime_multiverse.crafted_spell.iron": "Iron Reinforcement",
+  "anime_multiverse.crafted_spell.magisteel": "Magisteel Reinforcement",
+  "anime_multiverse.crafted_spell.adamantite": "Adamantite Reinforcement",
+  "anime_multiverse.crafted_spell.hihiirokane": "Hihi'irokane Reinforcement",
+  "anime_multiverse.crafted_spell.iron.desc": "Legs: Speed II and Jump Boost II for 8 seconds.",
+  "anime_multiverse.crafted_spell.magisteel.desc": "Arms: Strength II for 10 seconds.",
+  "anime_multiverse.crafted_spell.adamantite.desc": "Body: Resistance, Absorption and thorns for 11 seconds.",
+  "anime_multiverse.crafted_spell.hihiirokane.desc": "Everything: Strength II, Resistance II and Speed for 14 seconds.",
+  "anime_multiverse.crafted_spell.use": "Right-click to write this spell into your grimoire.",
+  "anime_multiverse.crafted_spell.written": "%s is written into your grimoire. Turn to its page to cast it.",
+  "anime_multiverse.crafted_spell.known": "This spell is already in your grimoire.",
+  "anime_multiverse.crafted_spell.no_grimoire": "You need a grimoire to write this into.",
+  "anime_multiverse.merge.removed": "%s is no longer part of this world: your grimoire is now %s. A Sigil of Affinity is yours, to pick another magic.",
+  "advancement.anime_multiverse.magic.crafted_iron.title": "Muscle Magic",
+  "advancement.anime_multiverse.magic.crafted_iron.desc": "\"I trained my body because I had no magic. You get both!\" - Asta. Craft an Iron Reinforcement Page and write it into your grimoire.",
+  "advancement.anime_multiverse.magic.crafted_hihiirokane.title": "Surpass Your Limits",
+  "advancement.anime_multiverse.magic.crafted_hihiirokane.desc": "\"Surpass your limits. Right here, right now!\" - Yami. Write Hihi'irokane Reinforcement into your grimoire."
+}

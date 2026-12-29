@@ -1,0 +1,46 @@
+{
+ "id": "sucker",
+ "plan": "insect",
+ "material": "chitin",
+ "colors": {
+  "main": "#246465",
+  "accent": "#943047",
+  "belly": "#efe9ca",
+  "dark": "#26292c",
+  "eye": "#eeff1e",
+  "glow": "#eeff1e",
+  "horn": "#d3ccab",
+  "membrane": "#efe9ca",
+  "shell": "#246465",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 13,
+  "abdomen": 12,
+  "length": 12,
+  "head": 8,
+  "wings": true,
+  "span": 14,
+  "reach": 11
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    0,
+    12,
+    -12
+   ],
+   "to": [
+    0,
+    9,
+    -20
+   ],
+   "w": 1.6,
+   "d": 1.6,
+   "color": "horn"
+  }
+ ],
+ "scale": 0.662
+}

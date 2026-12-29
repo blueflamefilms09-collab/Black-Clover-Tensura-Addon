@@ -1,0 +1,36 @@
+{
+ "id": "solarin",
+ "plan": "plant",
+ "material": "cloth",
+ "colors": {
+  "main": "#8fb53c",
+  "accent": "#f2d04a",
+  "belly": "#dbe79a",
+  "dark": "#24351a",
+  "leaf": "#3f8f35",
+  "eye": "#8a5a2c"
+ },
+ "options": {
+  "height": 8,
+  "width": 17,
+  "tall": 26,
+  "leaves": 6,
+  "leaf": 11,
+  "face": 0.5
+ },
+ "extras": [
+  {
+   "kind": "orbs",
+   "bone": "body",
+   "at": [
+    0,
+    37,
+    0
+   ],
+   "radius": 3.2,
+   "count": 5,
+   "size": 2.6,
+   "color": "accent"
+  }
+ ]
+}

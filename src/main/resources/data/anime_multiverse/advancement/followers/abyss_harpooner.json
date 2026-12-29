@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first_new",
+  "display": {
+    "icon": {
+      "id": "minecraft:bow"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.abyss_harpooner.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.abyss_harpooner.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_abyss_harpooner": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "abyss_harpooner"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_abyss_harpooner"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

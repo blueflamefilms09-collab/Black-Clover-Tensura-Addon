@@ -1,0 +1,47 @@
+{
+ "ironvine_riposte": {
+  "len": 24,
+  "hits": [
+   5,
+   9,
+   13
+  ]
+ },
+ "ironvine_basket_guard": {
+  "len": 44,
+  "hits": [
+   12
+  ]
+ },
+ "ironvine_trellis_step": {
+  "len": 30,
+  "hits": [
+   8
+  ]
+ },
+ "ironvine_garden_shears": {
+  "len": 34,
+  "hits": [
+   12
+  ]
+ },
+ "ironvine_creeping_runner": {
+  "len": 46,
+  "hits": [
+   14
+  ]
+ },
+ "ironvine_wreath_of_blades": {
+  "len": 42,
+  "hits": [
+   9,
+   24
+  ]
+ },
+ "ironvine_iron_bloom": {
+  "len": 70,
+  "hits": [
+   22
+  ]
+ }
+}

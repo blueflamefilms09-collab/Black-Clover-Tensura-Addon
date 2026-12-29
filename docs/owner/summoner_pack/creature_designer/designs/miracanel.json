@@ -1,0 +1,43 @@
+{
+ "id": "miracanel",
+ "plan": "golem",
+ "material": "metal",
+ "scale": 1.3,
+ "colors": {
+  "main": "#b9c6d6",
+  "accent": "#d8a63a",
+  "belly": "#93a3b8",
+  "dark": "#54483a",
+  "horn": "#e8eef6",
+  "eye": "#7fe9ff",
+  "glow": "#6fe0ff"
+ },
+ "patterns": {
+  "dark": "stone"
+ },
+ "options": {
+  "hip": 18,
+  "width": 26,
+  "tall": 22,
+  "head": 9.5,
+  "arm": 9,
+  "leg": 9,
+  "helm": true,
+  "shield": 26,
+  "sword": 38
+ },
+ "extras": [
+  {
+   "kind": "crystals",
+   "bone": "body",
+   "at": [
+    0,
+    39,
+    7
+   ],
+   "count": 7,
+   "size": 3,
+   "color": "glow"
+  }
+ ]
+}

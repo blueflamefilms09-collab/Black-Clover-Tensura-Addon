@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * inside a texture that exists at the size the model declares (and so does its glow map), and every animation names real bones.
  */
 class GeoAssetsTest {
-    private static final File ASSETS = new File("src/main/resources/assets/nusmp");
+    private static final File ASSETS = new File("src/main/resources/assets/anime_multiverse");
     private static final File GEO = new File(ASSETS, "geo/entity"), ANIM = new File(ASSETS, "animations/entity"), TEX = new File(ASSETS, "textures/entity");
 
     private static JsonObject json(File f) throws Exception {
@@ -27,6 +27,15 @@ class GeoAssetsTest {
     }
 
     private static String stem(File f) { return f.getName().replace(".geo.json", "").replace(".animation.json", ""); }
+
+    /** 3.61.0: the Beast Will form pieces ({@code bwf_<stem>_arm_<piece>}) all read ONE shared sheet {@code bwf_<stem>} (BeastWillForms sets it with GeoSpec.skin), so the sheet is the will's, not the piece's. */
+    private static String sheet(File f) {
+        String s = stem(f);
+        if (s.startsWith("pmx_bc_") && (s.endsWith("_fine") || s.endsWith("_fx"))) return s.substring(0, s.lastIndexOf('_'));   // 4.14.1: the Black Clover looks' fine/fx layers draw on the look's one atlas (extras name it)
+        if (s.startsWith("pmx_gs_")) for (String suffix : new String[]{"_hair_fine", "_hair", "_fine", "_fx"}) if (s.endsWith(suffix)) return s.substring(0, s.length() - suffix.length());   // docs/boss_redesign_goku_sinbad.md: the Goku and Sinbad looks' hair/fine/fx layers draw on the look's one atlas
+        if (s.startsWith("pmx_dv_")) for (String suffix : new String[]{"_hair_fine", "_hair", "_fine", "_fx"}) if (s.endsWith(suffix)) return s.substring(0, s.length() - suffix.length());   // docs/devil_looks.md: the devil looks' hair/fine/fx layers draw on the look's one atlas
+        return s.startsWith("bwf_") && s.contains("_arm_") ? s.substring(0, s.indexOf("_arm_")) : s;
+    }
 
     @Test
     void boxUvIsVanillasLayout() {
@@ -78,16 +87,22 @@ class GeoAssetsTest {
                     }
                 }
             }
-            File tex = new File(TEX, stem(f) + ".png");
+            File tex = new File(TEX, sheet(f) + ".png");
             assertTrue(tex.isFile(), f.getName() + ": missing texture " + tex.getName());
             BufferedImage img = ImageIO.read(tex);
             assertEquals(m.texW, img.getWidth(), f.getName() + ": texture width differs from texture_width");
             assertEquals(m.texH, img.getHeight(), f.getName() + ": texture height differs from texture_height");
-            File glow = new File(TEX, stem(f) + "_glow.png");
+            File glow = new File(TEX, sheet(f) + "_glow.png");
             if (glow.isFile()) {
                 BufferedImage g = ImageIO.read(glow);
-                assertEquals(img.getWidth(), g.getWidth(), f.getName() + ": glow map size differs");
-                assertEquals(img.getHeight(), g.getHeight(), f.getName() + ": glow map size differs");
+                if (sheet(f).startsWith("sylph_") && sheet(f).endsWith("_wings")) {
+                    // the Sylph's wing glow map is the iridescent SHEEN: several phases of the wing sheet's layout stacked top to bottom at half size (client/prop/SheenUv shifts V to show a phase)
+                    assertEquals(img.getWidth(), g.getWidth() * 2, f.getName() + ": the sheen sheet is half as wide as the wing sheet");
+                    assertEquals(0, (g.getHeight() * 2) % img.getHeight(), f.getName() + ": the sheen sheet holds whole phases of the wing sheet's height");
+                } else {
+                    assertEquals(img.getWidth(), g.getWidth(), f.getName() + ": glow map size differs");
+                    assertEquals(img.getHeight(), g.getHeight(), f.getName() + ": glow map size differs");
+                }
             }
         }
     }
@@ -96,8 +111,47 @@ class GeoAssetsTest {
     void everyAnimationNamesRealBones() throws Exception {
         File[] files = ANIM.listFiles((d, n) -> n.endsWith(".animation.json"));
         if (files == null) return;
+        // The Mob Foundry shares its clips between many models ("foundry_anim_*"): they have no model of the same name,
+        // so each bone must exist in at least one model (the renderer walks the mob's own bones and ignores clip bones it lacks, e.g. a skirt panel).
+        Set<String> foundryBones = new HashSet<>();
+        File[] geos = GEO.listFiles((d, n) -> n.endsWith(".geo.json"));
+        if (geos != null) for (File g : geos) foundryBones.addAll(GeoModelData.parse(g.getName(), json(g)).bones.keySet());
         for (File f : files) {
+            if (f.getName().startsWith("foundry_anim_")) {
+                GeoAnim shared = GeoAnim.parse(json(f));
+                for (String name : shared.names())
+                    for (String bone : shared.clip(name).bones.keySet())
+                        assertTrue(foundryBones.contains(bone), f.getName() + ": animation " + name + " moves the bone " + bone + " that no model has");
+                continue;
+            }
             File geo = new File(GEO, stem(f) + ".geo.json");
+            if (stem(f).equals("tinydjinn_anim")) {
+                // 1.105.0: the Tiny Djinn's one shared clip file: every bone a clip moves must exist in EVERY tiny model (they share one skeleton)
+                File[] tiny = GEO.listFiles((d, n) -> n.startsWith("tinydjinn_") && n.endsWith(".geo.json"));
+                assertTrue(tiny != null && tiny.length > 0, f.getName() + ": no tiny djinn model");
+                GeoAnim shared = GeoAnim.parse(json(f));
+                for (File t : tiny) {
+                    Set<String> own = GeoModelData.parse(t.getName(), json(t)).bones.keySet();
+                    for (String name : shared.names())
+                        for (String bone : shared.clip(name).bones.keySet())
+                            assertTrue(own.contains(bone), f.getName() + ": animation " + name + " moves the bone " + bone + " that " + t.getName() + " lacks");
+                }
+                continue;
+            }
+            if (!geo.isFile() && stem(f).startsWith("abyssal_")) {
+                // The abyssal boss looks share one clip file between their three phase models ("abyssal_<look>_p1..p3"): each animated bone must exist in at least one of them.
+                Set<String> phaseBones = new HashSet<>();
+                for (int p = 1; p <= 3; p++) {
+                    File ph = new File(GEO, stem(f) + "_p" + p + ".geo.json");
+                    if (ph.isFile()) phaseBones.addAll(GeoModelData.parse(ph.getName(), json(ph)).bones.keySet());
+                }
+                assertFalse(phaseBones.isEmpty(), f.getName() + ": no phase model " + stem(f) + "_p1.geo.json");
+                GeoAnim shared = GeoAnim.parse(json(f));
+                for (String name : shared.names())
+                    for (String bone : shared.clip(name).bones.keySet())
+                        assertTrue(phaseBones.contains(bone), f.getName() + ": animation " + name + " moves the unknown bone " + bone);
+                continue;
+            }
             assertTrue(geo.isFile(), f.getName() + ": no model " + geo.getName());
             Set<String> bones = new HashSet<>(GeoModelData.parse(geo.getName(), json(geo)).bones.keySet());
             GeoAnim a = GeoAnim.parse(json(f));

@@ -1,0 +1,27 @@
+{
+ "id": "hopper",
+ "plan": "insect",
+ "material": "chitin",
+ "colors": {
+  "main": "#268b72",
+  "accent": "#bcea4a",
+  "belly": "#e6ddbc",
+  "dark": "#225d5c",
+  "eye": "#eeff1e",
+  "glow": "#eeff1e",
+  "horn": "#f2e8d0",
+  "membrane": "#e6ddbc",
+  "shell": "#268b72",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 12,
+  "abdomen": 11,
+  "length": 12,
+  "head": 11,
+  "wings": false,
+  "reach": 14
+ },
+ "extras": [],
+ "scale": 0.518
+}

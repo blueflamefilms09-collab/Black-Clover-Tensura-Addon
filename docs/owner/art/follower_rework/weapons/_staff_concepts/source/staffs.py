@@ -1,0 +1,21 @@
+"""The list: (item id, name). The order is the numbering of CONCEPTS.md and of the sheets."""
+STAFFS = [
+    ("emberwake_staff", "Emberwake Staff"), ("cantors_cinderstaff", "Cantor's Cinderstaff"), ("staff_of_ember_visions", "Staff of Ember Visions"),
+    ("explosion_wizards_staff", "Explosion Wizard's Staff"), ("wavecaller_staff", "Wavecaller Staff"), ("wand_of_bubbles", "Wand of Bubbles"),
+    ("stormcaller_staff", "Stormcaller Staff"), ("windwheel_staff", "Windwheel Staff"), ("hedge_wizards_oak_staff", "Hedge Wizard's Oak Staff"),
+    ("apprentice_birch_wand", "Apprentice Birch Wand"), ("staff_of_the_apprentice", "Staff of the Apprentice"), ("serpant_head_staff", "Serpant Head Staff"),
+    ("staff_of_moonlight", "Staff of Moonlight"), ("scepter_of_the_double_moon", "Scepter of the Double Moon"), ("superlunary_staff", "Superlunary Staff"),
+    ("orials_starfall_staff", "Oriel's Starfall Staff"), ("starless_orrery", "Starless Orrery"), ("astralis_the_eye_of_the_universe", "Astralis, Eye of the Universe"),
+    ("lich_wand", "Lich Wand"), ("nameless_sceptre", "Hollow Sovereign's Sceptre"), ("dark_master_staff", "Staff of the Dark Master"),
+    ("wisp_staff", "Wisp Staff"), ("wand_o_wisp", "Wand-o-Wisp"), ("wand_of_spider_summoning", "Wand of Spider Summoning"),
+    ("staff_of_blood_magic", "Staff of Blood Magic"), ("lightworkers_scepter", "Lightworker's Scepter"), ("the_bifrost", "The Bifrost"),
+    ("staff_of_the_magi", "Staff of the Magi"), ("wand_of_the_wisdom_king", "Wand of the Wisdom King"), ("dreamcore_woven_wand", "Dreamcore Woven Wand"),
+    ("millennium_rod", "Millennium Rod"), ("lokis_scepter", "Loki's Scepter"), ("paradox", "Paradox"),
+    ("catstaff", "Catstaff"), ("ruyi_power_pole", "Ruyi Power Pole"), ("black_sword_greed_staff", "Black Sword Greed: Staff"),
+    ("vassal_staff", "Vassal: Apprentice Staff"), ("vassal_staff__focus_staff", "Vassal: Amethyst Focus Staff"), ("vassal_staff__rune_staff", "Vassal: Runic Staff"),
+    ("vassal_staff__mirror_staff", "Vassal: Mirror Staff"), ("vassal_staff__archmage_staff", "Vassal: Seven Star Archmage"),
+    ("djinn_weapon_buer", "Buer's Wheel Staff"), ("djinn_weapon_camio", "Camio's Raven Quill Staff"), ("djinn_weapon_crocell", "Crocell's Frost Sage Staff"),
+    ("djinn_weapon_dantalion", "Dantalion's Scholar Staff"), ("djinn_weapon_zagan", "Zagan's Bloom Staff"),
+    ("djinn_weapon_buer_dark", "Buer's Black Wheel Staff"), ("djinn_weapon_camio_dark", "Camio's Black Quill Staff"), ("djinn_weapon_crocell_dark", "Crocell's Black Frost Staff"),
+    ("djinn_weapon_dantalion_dark", "Dantalion's Black Scholar Staff"), ("djinn_weapon_zagan_dark", "Zagan's Withered Staff"),
+]

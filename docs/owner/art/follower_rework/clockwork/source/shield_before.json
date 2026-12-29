@@ -1,0 +1,4 @@
+{"name": "Clockwork Golem, BEFORE, with today's Timekeeper's Bulwark item put in its hand (in the mod it does not hold it)", "skin": "assets:textures/entity/gacha/clockwork.png", "slim": false,
+ "pose": {"arm_r": [14, 10, 0], "arm_l": [44, 22, 0]},
+ "pieces": [{"geo": "assets:gacha_armour/clockwork.geo.json", "tex": "assets:textures/entity/gacha/clockwork_armour.png"}],
+ "weapons": [{"hand": "l", "mesh": "assets:weapon_meshes/timekeepers_bulwark.txt", "tex": "assets:textures/entity/weapon/timekeepers_bulwark.png", "glow": "assets:textures/entity/weapon/timekeepers_bulwark_glow.png", "length": 1.2, "grip": 0.5, "tilt": 52, "twist": 90}]}

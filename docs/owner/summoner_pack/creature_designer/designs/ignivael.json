@@ -1,0 +1,26 @@
+{
+ "id": "ignivael",
+ "plan": "dragon",
+ "density": 1,
+ "scale": 1.1,
+ "colors": {
+  "main": "#b5302a",
+  "accent": "#4a1a1e",
+  "belly": "#e3b273",
+  "horn": "#e8dcbc",
+  "eye": "#ffd23d",
+  "membrane": "#d8602f",
+  "glow": "#ffffff",
+  "dark": "#3a1518"
+ },
+ "split": {
+  "main": "#8fb4d8",
+  "accent": "#3a4f86",
+  "belly": "#eef5fa",
+  "horn": "#dff3ff",
+  "eye": "#ffe27a",
+  "membrane": "#5f86c8",
+  "glow": "#9ff0ff",
+  "dark": "#2a3560"
+ }
+}

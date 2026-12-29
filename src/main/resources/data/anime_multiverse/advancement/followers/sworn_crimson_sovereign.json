@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/gift_crimson_sovereign",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_scrap"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.sworn_crimson_sovereign.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.sworn_crimson_sovereign.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_sworn_crimson_sovereign": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.sworn",
+        "arg": "crimson_sovereign"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_sworn_crimson_sovereign"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

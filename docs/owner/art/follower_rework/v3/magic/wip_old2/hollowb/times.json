@@ -1,0 +1,58 @@
+{
+ "hollow_starfall_beam": {
+  "len": 58,
+  "hits": [
+   18,
+   24,
+   30
+  ]
+ },
+ "hollow_rift_gate": {
+  "len": 60,
+  "hits": [
+   16
+  ]
+ },
+ "hollow_lens_ring": {
+  "len": 54,
+  "hits": [
+   14
+  ]
+ },
+ "hollow_gravity_mine": {
+  "len": 62,
+  "hits": [
+   30
+  ]
+ },
+ "hollow_constellation_seal": {
+  "len": 58,
+  "hits": [
+   24
+  ]
+ },
+ "hollow_sun_nova": {
+  "len": 76,
+  "hits": [
+   30
+  ]
+ },
+ "hollow_dark_corona": {
+  "len": 80,
+  "hits": [
+   26
+  ]
+ },
+ "hollow_galactic_mending": {
+  "len": 72,
+  "hits": [
+   24
+  ]
+ },
+ "hollow_crack_of_stars": {
+  "len": 64,
+  "hits": [
+   22
+  ]
+ }
+}
