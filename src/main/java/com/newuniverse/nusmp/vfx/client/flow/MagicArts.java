@@ -54,7 +54,8 @@ final class MagicArts {
         Map.entry("transmutation", TransmutationSpells::new),
         Map.entry("recombination", RecombinationSpells::new),
         Map.entry("demon_ice", DemonIceSpells::new),
-        Map.entry("glass", GlassSpells::new));
+        Map.entry("glass", GlassSpells::new),
+        Map.entry("sound", SoundSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];

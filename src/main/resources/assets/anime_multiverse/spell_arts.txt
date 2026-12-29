@@ -710,3 +710,20 @@ lens_flare GLASS_FX3=frontburst
 glass_wall EARTH_SPIKES=cast:160
 stained_glass_field GLASS_FX2=front MAGIC_CIRCLE=hide +run@4:18
 ultimate_glass GLASS_FX2=hide GLASS_FX3=hide +front~s:232
+@ sound book_sound
+attribute_bolt SOUND_FX1=hide SOUND_FX3=frontburst*1.5:18 +cast@24:10
+attribute_cut SOUND_FX1=cast
+attribute_field SOUND_FX1=hide SOUND_FX2=zone
+attribute_domain SOUND_FX1=hide SOUND_FX3=zone*2.3
+attribute_guard SOUND_FX1=hide SOUND_FX2=hide +zone:180
+sound_speaker SOUND_FX1=hide SOUND_FX3=front
+sound_silence SOUND_FX1=hide SOUND_FX2=zone:80
+sound_resonance SOUND_FX1=hide SOUND_FX3=zone*1.3:20
+sound_boom SOUND_FX1=cast SOUND_FX3=zone
+tuning_fork_strike SOUND_FX1=hide SOUND_FX3=burst*1.6 +cast@24:24
+piercing_shriek SOUND_FX1=cast
+sonic_echolocation SOUND_FX1=hide SOUND_FX2=zone*6:42
+bass_drop SOUND_FX1=hide SOUND_FX3=zone*3
+subsonic_lance SOUND_FX1=cast
+sound_barrier SOUND_FX1=hide SOUND_FX3=hide +zone*4.5:60
+ultimate_sound SOUND_FX2=hide SOUND_FX3=hide +zone~s:200
