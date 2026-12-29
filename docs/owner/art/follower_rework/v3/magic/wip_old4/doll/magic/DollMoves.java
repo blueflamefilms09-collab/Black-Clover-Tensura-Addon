@@ -212,8 +212,8 @@ final class DollMoves {
         }
         // 4 plates of porcelain close round her like a shell, ring once and open to a flower
         for (int i = 0; i < 6; i++) {
-            float k = smooth((t - 22 - i * 0.7f) / 8), shut = smooth((t - 30 - i * 0.3f) / 3) * (1 - smooth((t - 41) / 9)), off = smooth((t - 60 - i) / 9), a = TAU * i / 6 + 0.02f * t * (1 - shut) + 0.5236f, ca = cos(a), sa = sin(a); if (k <= 0.02f || off >= 1) continue;
-            float r = mix(1.15f, 0.42f, shut) + 1.2f * (1 - k) + 0.5f * off, lean = mix(0.42f, 0.0f, shut); look(ca, -lean, sa, lean * ca, 1, lean * sa); hot = 0.75f * span(t, 31, 33, 34, 42) + 0.15f * pump; tone = i % 2 == 0 ? PALE : FROST; if (off > 0) ghost = 0.9f * (1 - off); show(m, DollModels.SHELL, ca * r, 0.05f + 0.35f * (1 - shut) + 0.5f * off + 0.06f * sin(t * 0.2f + i), sa * r, k * 1.02f);
+            float k = smooth((t - 22 - i * 0.7f) / 8), shut = smooth((t - 29.5f - i * 0.2f) / 2.5f) * (1 - smooth((t - 35 - i * 0.2f) / 5)), off = smooth((t - 60 - i) / 9), a = TAU * i / 6 + 0.02f * t * (1 - shut) + 0.5236f, ca = cos(a), sa = sin(a); if (k <= 0.02f || off >= 1) continue;
+            float r = mix(1.30f, 0.42f, shut) + 1.2f * (1 - k) + 0.5f * off, lean = mix(1.15f, 0.0f, shut); look(ca, -lean, sa, lean * ca, 1, lean * sa); hot = 0.75f * span(t, 31, 33, 34, 42) + 0.15f * pump; tone = i % 2 == 0 ? PALE : FROST; if (off > 0) ghost = 0.9f * (1 - off); show(m, DollModels.SHELL, ca * r, 0.05f + 0.35f * (1 - shut) + 0.5f * off + 0.06f * sin(t * 0.2f + i), sa * r, k * 1.02f);
         }
         // 5 the great beat: a ring wave of blue and gold from the heart, and the ground answers
         float e = clamp((t - 30) / 13);
@@ -221,7 +221,7 @@ final class DollMoves {
             float r = 1.3f + 6.7f * ease(e), a = smooth(e * 6) * (1 - e * e);
             float Y = mix(y, 0.9f, smooth(e)); hoop(m, SOFT, Y - 0.25f, r - 0.3f, 1.0f, 0.5f, 6, t * 0.02f, alpha(BLUE, 0.9f * a)); hoop(m, SOFT, Y + 0.2f, r, 0.95f, -0.4f, 6, t * 0.02f, alpha(GOLD, 0.95f * a)); hoop(m, STREAK, Y, r, 0.6f, 0, 6, t * 0.04f, alpha(PALE, 0.65f * a)); hoop(m, RIBBON, Y - 0.4f, r - 0.3f, 0.4f, 0.4f, 6, -t * 0.03f, alpha(ICE, 0.7f * a));
         }
-        sparks(m, m.some(12, 6), 7, 0, y, z, 5, 1.2f, 0.3f, (t - 30) / 22);
+        sparks(m, m.some(n > 3 ? 5 : 12, 5), 7, 0, y, z, 5, 1.2f, 0.3f, (t - 30) / 22);
         if (t > 78 && t < 88) { float k = clamp((t - 81) / 6); if (k > 0) { mark(m, 1, false, 0, 1.22f, 0.3f, 1.5f * (1 - k), 1.5f * (1 - k), 0, ICE); mark(m, 1, true, 0, 1.22f, 0.3f, 1.0f * (1 - k), 1.0f * (1 - k), 0.4f, WHITE); } }
     }
     /** The heart turns its broad side to you, so that it is a heart from everywhere; {@code turn} lets it sway. */
@@ -266,34 +266,44 @@ final class DollMoves {
     private static final float[] GLAIVE = {3, -0.99f, 1.96f, 0.03f, -0.32f, 0.92f, -0.24f, 5, -1.32f, 1.77f, -0.13f, -0.64f, 0.64f, -0.43f, 7, -1.46f, 1.65f, -0.11f, -0.78f, 0.46f, -0.42f, 10, -1.46f, 1.65f, -0.11f, -0.78f, 0.46f, -0.42f, 11, -1.53f, 1.59f, 0.33f, -0.92f, 0.4f, -0.04f,
         12, -0.46f, 1.4f, 1.46f, -0.1f, 0.1f, 0.99f, 13, 0.56f, 1.44f, 1.13f, 0.68f, 0.19f, 0.71f, 14, 0.83f, 1.46f, 0.84f, 0.86f, 0.22f, 0.46f, 15, 0.86f, 1.46f, 0.79f, 0.88f, 0.22f, 0.42f, 24, 0.86f, 1.46f, 0.79f, 0.88f, 0.22f, 0.42f, 26, 0.83f, 1.54f, 0.71f, 0.89f, 0.32f, 0.32f, 28, 0.65f, 1.77f, 0.58f, 0.8f, 0.58f, 0.13f,
         30, 0.25f, 2.0f, 0.55f, 0.52f, 0.85f, 0.06f, 32, -0.14f, 2.08f, 0.65f, 0.22f, 0.96f, 0.17f, 34, -0.29f, 2.07f, 0.72f, 0.1f, 0.96f, 0.25f, 38, -0.5f, 2.02f, 0.5f, 0, 1, 0.15f};
-    private static final int PIPES = 9;
+    private static final int PIPES = 7;
     private static void organ(MagicMesh m, float t) {
-        // 1 the blade of the halberd opens as a mechanical wing of five
-        float open = click((t - 4) / 5) * (1 - click((t - 30) / 5)), e = t - 14;
+        // 1 the blade of the halberd opens as a mechanical wing of five and grows for the cut
+        float open = click((t - 4) / 5) * (1 - click((t - 28) / 5)), e = t - 14, great = 1 + 0.75f * span(t, 7, 11, 17, 23);
         if (open > 0.02f) {
             int k = 0; while (k < GLAIVE.length / 7 - 2 && GLAIVE[(k + 1) * 7] < t) k++; float g = clamp((t - GLAIVE[k * 7]) / (GLAIVE[k * 7 + 7] - GLAIVE[k * 7])); for (int j = 0; j < 6; j++) at[j] = mix(GLAIVE[k * 7 + 1 + j], GLAIVE[k * 7 + 8 + j], g);
             float x = at[0], y = at[1], z = at[2], dx = at[3], dy = at[4], dz = at[5]; look(dx, dy, dz, 0, 1, 0); float X = sx, Z = sz, Y = sy;
-            for (int i = 0; i < 5; i++) { float a = (i - 2) * 0.46f * open, c = cos(a), s = sin(a), b = 0.25f; look(dx * c + X * s, dy * c + Y * s, dz * c + Z * s, ux, uy, uz); hot = 0.6f * span(t, 10.5f, 12, 14, 20); tone = PALE; show(m, DollModels.FIN, x - dx * b, y - dy * b, z - dz * b, (0.95f + 0.25f * (2 - Math.abs(i - 2))) * (0.35f + 0.65f * open)); }
+            for (int i = 0; i < 5; i++) { float a = (i - 2) * 0.40f * open, c = cos(a), s = sin(a), b = 0.25f; look(dx * c + X * s, dy * c + Y * s, dz * c + Z * s, ux, uy, uz); hot = 0.5f * span(t, 10.5f, 12, 14, 20); tone = PALE; show(m, DollModels.FIN, x - dx * b, y - dy * b, z - dz * b, (0.95f + 0.25f * (2 - Math.abs(i - 2))) * (0.35f + 0.65f * open) * great); }
         }
-        // 2 the sweep itself: a broad sheet of gold bent round her, blue underneath
-        float cut = span(t, 10.4f, 12, 14, 20); if (cut > 0.02f) { float to = mix(-1.9f, 1.45f, ease((t - 10.2f) / 4)), from = mix(-1.9f, 1.2f, smooth((t - 12.5f) / 6)); for (int k = 0; k < 2; k++) { for (int j = 0; j <= 14; j++) { float f = j / 14f, a = mix(from, to, f), g = cut * f; for (int h = 0; h < 2; h++) { float r = h == 0 ? 1.3f : 2.75f + 0.2f * k; m.node(sin(a) * r, 1.42f + (h == 0 ? -0.10f : 0.42f - 0.5f * k) + 0.15f * sin(a * 2), cos(a) * r, k == 0 ? h : 0.5f, k == 0 ? f * 2 - t * 0.06f : 0.5f, alpha(k == 0 ? PALE : 0xFFFFA516, g * (h == 0 ? 0.08f : 0.9f))); } } m.net(k == 0 ? STREAK : SOFT, false, 2); } }
-        // 3 an organ stands where the blade passed: taller to the middle, white and gold
+        // 2 the cut: one great blade of light bent round her from low on her right to high on her left, hollow like a bowl: gold with a porcelain edge, blue where it thins out
+        float cut = span(t, 10.4f, 11.6f, 16.5f, 24);
+        if (cut > 0.02f) {
+            float to = mix(-1.9f, 1.5f, ease((t - 10.2f) / 4.2f)), from = mix(-1.9f, 0.5f, smooth((t - 14) / 9)); final int N = 16;
+            for (int j = 0; j <= N; j++) { float f = j / (float) N, a = mix(from, to, f), g = cut * smooth(f * 1.6f), wide = (1 - 0.55f * (1 - f) * (1 - f)) * (float) Math.sqrt(Math.max(0, 1 - Math.pow(f, 5))); for (int h = 0; h < 4; h++) { float r = h == 0 ? 5.05f - 3.9f * wide : h == 1 ? 5.05f - 2.1f * wide : h == 2 ? 5.05f - 0.33f * wide : 5.05f; m.node(sin(a) * r, bowl(a, r), cos(a) * r, 0.5f, 0.5f, alpha(h == 0 ? NAVY : h == 1 ? 0xFF1C5CD8 : 0xFFFFA516, g * (h == 0 ? 0 : h == 1 ? 0.62f : 0.95f))); } }
+            m.net(SOFT, false, 4);
+            for (int j = 0; j <= N; j++) { float f = j / (float) N, a = mix(from, to, f), g = cut * smooth(f * 1.6f), h = 0.30f * sin(PI * Math.min(1, 0.12f + f)) + 0.03f; for (int k = 0; k < 3; k++) { float r = k == 1 ? 5.32f : 5.0f; m.node(sin(a) * r, bowl(a, r) + (k - 1) * h, cos(a) * r, 0.5f, 0.5f, alpha(k == 1 ? IVORY : k == 0 ? GOLD : PALE, Math.min(1, g * 1.2f))); } }      // its edge has two bevels
+            m.net(SOFT, false, 3);
+            for (int k = 0; k < 2; k++) { for (int j = 0; j <= N; j++) { float f = j / (float) N, a = mix(from, to, f), g = cut * f, r = k == 0 ? 4.1f : 3.1f, z = smooth((1 - f) * 4) * smooth(f * 3); m.point(sin(a) * r, bowl(a, r) + 0.03f, cos(a) * r, (k == 0 ? 0.55f : 0.36f) * z + 0.01f, alpha(k == 0 ? PALE : FROST, 0.85f * g * z)); } m.blade(RIBBON, false, 2.2f, -t * 0.08f, 0.01f, 1, 0.01f); }
+            float a = to; mark(m, 1, false, sin(a) * 5.0f, bowl(a, 5), cos(a) * 5.0f, 0.55f * cut, 0.55f * cut, t * 0.3f, alpha(PALE, 0.95f * smooth((t - 11) / 1.5f) * (1 - smooth((t - 15) / 4))));
+        }
+        // 3 behind the edge an organ comes out of the ground, pipe after pipe, taller to the middle; it speaks, then parts to both sides and lets her through
+        float part = smooth((t - 20) / 5);
         for (int i = 0; i < PIPES; i++) {
-            float f = (i - 4) / 4f, a = f * 1.12f, ca = cos(a), sa = sin(a), r = 3.45f, x = sa * r, z = ca * r, late = 11.2f + i * 0.28f, up = click((t - late) / 3) * (1 - smooth((t - 25 - (4 - Math.abs(i - 4)) * 0.6f) / 8)); if (up <= 0.02f) continue;
-            float high = 1.38f - 0.115f * Math.abs(i - 4) * (1 + 0.12f * Math.abs(i - 4)), blow = span(t, 13.2f + 0.12f * Math.abs(i - 4), 14.2f + 0.12f * Math.abs(i - 4), 17, 24), y = -0.8f + 0.8f * up;
+            int c0 = Math.abs(i - 3); float f = (i - 3) / 3f, a = f * 1.02f + Math.signum(f) * 0.62f * part, ca = cos(a), sa = sin(a), r = 3.9f, x = sa * r, z = ca * r, late = 13.0f + i * 0.30f, up = click((t - late) / 3) * (1 - smooth((t - (i == 3 ? 20 : 31 + (3 - c0) * 0.8f)) / (i == 3 ? 4 : 6))); if (up <= 0.02f) continue;
+            float high = 0.92f - 0.13f * c0, blow = span(t, 14.2f + i * 0.30f, 15.4f + i * 0.30f, 18, 24), y = -0.8f + 0.8f * up;
             look(sa, 0, ca, 0, 1, 0); show(m, DollModels.CHEST, x, y, z, 0.98f); look(sa, 0, ca, 0, 1, 0); wide = deep = 1.62f; tall = high * up; hot = 0.35f * blow; show(m, i % 2 == 0 ? DollModels.PIPEW : DollModels.PIPEG, x, y + 0.72f, z, 1);
             // 4 its breath: a short broad burst of light forward out of the mouth, and one up out of the pipe
             if (blow > 0.02f) {
-                float go = ease((e + 0.8f) / 4), far = 4.0f * go, my = 0.72f + 0.92f * high, m0 = r + 0.35f, away = smooth((t - 17) / 7); int c = i % 2 == 0 ? 0xFFFFA516 : BLUE, d = i % 2 == 0 ? PALE : FROST;
-                float a0 = blow * (1 - away); jet(m, sa * m0, my, ca * m0, sa, 0.05f, ca, far * 0.8f * away, 0.26f + 0.4f * away, alpha(d, a0), mix(far * 0.5f, far * 0.92f, away), 0.50f, alpha(c, 0.74f * blow), far * 1.25f, 0.86f, alpha(c, 0));
-                m.point(sa * (m0 - 0.1f), my, ca * (m0 - 0.1f), 0.16f, alpha(WHITE, a0)); m.point(sa * (m0 + far * 0.5f), my + 0.03f * far, ca * (m0 + far * 0.5f), 0.26f, alpha(d, 0.9f * blow)); m.point(sa * (m0 + far * 1.1f), my + 0.05f * far, ca * (m0 + far * 1.1f), 0.34f, alpha(d, 0)); m.ribbon(RIBBON, false, 0.8f, -t * 0.12f);
-                float top = y + 0.72f + 3.2f * high * up; jet(m, x, top - 0.08f, z, 0, 1, 0, 0, 0.30f, alpha(d, 0.95f * blow), 0.7f * go, 0.42f, alpha(c, 0.75f * blow), 1.9f * go, 0.72f, alpha(c, 0));
+                float go = ease((t - 14 - i * 0.3f) / 4), far = 3.4f * go, my = 0.72f + 0.92f * high, m0 = r + 0.35f, away = smooth((t - 18) / 6); int c = i % 2 == 0 ? 0xFFFFA516 : BLUE, d = i % 2 == 0 ? PALE : FROST; float a0 = blow * (1 - away);
+                for (int k = 0; k < 2; k++) { m.point(sa * (m0 - 0.1f), my, ca * (m0 - 0.1f), k == 0 ? 0.30f : 0.16f, alpha(k == 0 ? c : WHITE, a0)); m.point(sa * (m0 + far * 0.35f), my + 0.03f * far, ca * (m0 + far * 0.35f), k == 0 ? 0.62f : 0.28f, alpha(k == 0 ? c : d, 0.95f * blow)); m.point(sa * (m0 + far * 0.75f), my + 0.05f * far, ca * (m0 + far * 0.75f), k == 0 ? 0.70f : 0.34f, alpha(k == 0 ? c : d, 0.6f * blow)); m.point(sa * (m0 + far * 1.15f), my + 0.08f * far, ca * (m0 + far * 1.15f), 0.45f, alpha(d, 0)); m.ribbon(k == 0 ? STREAK : RIBBON, false, 0.8f, -t * 0.12f); }
+                float top = y + 0.72f + 3.2f * high * up; jet(m, x, top - 0.08f, z, 0, 1, 0, 0, 0.30f, alpha(d, 0.95f * blow), 0.6f * go, 0.40f, alpha(c, 0.72f * blow), 1.6f * go, 0.60f, alpha(c, 0));
             }
         }
-        // 5 all bursts together are one front of sound that rolls over the cone
-        float o = clamp((e + 0.3f) / 9); if (o > 0 && o < 1) { float r = 3.9f + 3.6f * ease(o), on = smooth(o * 6) * (1 - o * o); for (int k = 0; k < 2; k++) { float R = r - 0.55f * k, H = (k == 0 ? 3.4f : 2.4f) * (0.7f + 0.3f * o); for (int j = 0; j <= 12; j++) { float f = j / 6f - 1, a = f * 1.2f, g = on * (1 - f * f * f * f); for (int h = 0; h < 3; h++) { float R2 = R + (h == 1 ? 0.45f : h == 2 ? -0.1f : 0); m.node(sin(a) * R2, 0.05f + (k == 0 ? 0 : 0.35f + 0.3f * k) + H * h * 0.5f * (1 - 0.35f * f * f), cos(a) * R2, 0.5f, 0.5f, alpha(k == 0 ? GOLD : BLUE, g * (h == 1 ? 0.60f : 0.02f))); } } m.net(SOFT, false, 3); } }
-        for (int i = 0; i < 6; i++) { float a = (i - 2.5f) * 0.42f; dust(m, i, sin(a) * 3.5f, 0.35f, cos(a) * 3.5f, 0.7f, IVORY, 0xFFB9A27A, span(t, 11 + i * 0.4f, 13 + i * 0.4f, 15, 22) * 0.8f); }
+        for (int i = 0; i < 6; i++) { float a = (i - 2.5f) * 0.42f; dust(m, i, sin(a) * 3.9f, 0.35f, cos(a) * 3.9f, 0.7f, IVORY, 0xFFB9A27A, span(t, 13 + i * 0.3f, 15 + i * 0.3f, 17, 24) * 0.8f); }
+        sparks(m, m.some(10, 5), 31, 0.6f, 1.6f, 3.6f, 3.4f, 1.0f, 0.30f, (e + 0.5f) / 13);
     }
+    /** How high the cut runs at an angle and a distance from her: rising to her left, its rim lifted. */
+    private static float bowl(float a, float r) { return 1.30f + (0.42f * a - 0.10f) * r / 5 + 1.05f * (r / 5) * (r / 5) * (r / 5); }
 
     // ------------------------------------------------------------------ Halo Ring Throw: 50 ticks, a ring closes at 16 19 22 26
     private static final float[] FOUR = {-2.4f, 0, 8.4f, 0.4f, 0, 10.4f, 2.6f, 0, 8.0f, -0.6f, 0, 6.4f};
@@ -304,29 +314,38 @@ final class DollMoves {
         for (int k = -1; k <= 1; k += 2) { sx = X * c - F * s * k; sy = Y * c - G * s * k; sz = Z * c - H * s * k; fx = F * c + X * s * k; fy = G * c + Y * s * k; fz = H * c + Z * s * k; ux = A; uy = B; uz = C; plain(); hot = keep; tone = d; ghost = h; wide = k; show(m, DollModels.COLLAR, x - F * back + fx * back, y - G * back + fy * back, z - H * back + fz * back, size); }
         sx = X; sy = Y; sz = Z; ux = A; uy = B; uz = C; fx = F; fy = G; fz = H; plain();
     }
+    /** How each collar hangs round one lone foe: size, height of its middle, turned aside, nose up, rolled. Four hoops of a cage, none on top of another. */
+    private static final float[] CAGED = {2.30f, 1.05f, -0.75f, 0.10f, 0.10f,  2.05f, 2.35f, 0.10f, -0.30f, 0.62f,  1.90f, 2.35f, 0.80f, 0.25f, -0.95f,  1.55f, 3.35f, -0.25f, 0.30f, 0.18f};
+    /** Where the four rings turn over her before they are thrown: place, and the way each leans. */
+    private static final float[] OVER = {-1.35f, 2.75f, 0.35f,  1.30f, 3.05f, 0.15f,  -0.55f, 3.75f, -0.1f,  0.75f, 4.15f, 0.0f}, TILT = {0.5f, -0.6f, 0.35f, -0.3f};
     private static void rings(MagicMesh m, float t) {
-        float hx = t < 7 ? mix(0.42f, 0.54f, smooth((t - 3) / 4)) : t < 9 ? mix(0.54f, 0.26f, (t - 7) / 2) : mix(0.26f, 0.40f, smooth((t - 25) / 8)), hy = t < 7 ? mix(1.0f, 1.76f, smooth(t / 7)) : t < 9 ? mix(1.76f, 1.29f, (t - 7) / 2) : mix(1.29f, 1.42f, smooth((t - 25) / 8)), hz = t < 7 ? 0.45f - 0.2f * smooth((t - 3) / 4) : 0.51f; boolean lone = m.places > 0 && m.foes() == 1; int n = m.places > 0 ? Math.min(4, m.places) : 4;
+        boolean lone = m.places > 0 && m.foes() == 1; int n = m.places > 0 ? Math.min(4, m.places) : 4;
+        // the halo on her back flares and lets its rings go
+        float flare = span(t, 0.5f, 3, 6, 11) + 0.9f * span(t, 42, 45, 46, 49.5f); if (flare > 0.02f) { m.halo(0, 2.1f, -0.4f, 0.4f, 2.2f * flare, alpha(GOLD, 0.6f * flare)); for (int k = 0; k < 2; k++) mark(m, 1, false, 0, 2.1f, -0.45f, (k == 0 ? 1.9f : 1.2f) * flare, (k == 0 ? 1.9f : 1.2f) * flare, 0.785f * k + t * 0.04f, alpha(k == 0 ? GOLD : ICE, 0.75f * flare)); }
         for (int i = 0; i < 4; i++) {
-            int k = i % n; float X = m.places > 0 ? m.place[k * 3] : FOUR[i * 3], Y = m.places > 0 ? m.place[k * 3 + 1] : 0, Z = m.places > 0 ? m.place[k * 3 + 2] : FOUR[i * 3 + 2], d = Math.max(0.5f, len(X, 0, Z)), nx = X / d, nz = Z / d, a = CAST[i], b = SHUT[i], off = 35 + i * 1.6f, home = off + 7, seat = 0.12f + 0.15f * (3 - i), big = lone ? 1.42f - 0.17f * i : 1.30f, high = lone ? 0.38f + 0.50f * i : 1.05f;
-            float ax = hx + (0.3125f - hx) * seat * 1.5f, ay = hy + (1.32f - hy) * seat * 1.5f, az = hz * (1 - seat * 1.5f);     // its seat on the forearm
-            float born = click((t - 0.5f - i * 0.6f) / 3), gone = smooth((t - 47) / 2.5f);
+            int k = i % n; float X = m.places > 0 ? m.place[k * 3] : FOUR[i * 3], Y = m.places > 0 ? m.place[k * 3 + 1] : 0, Z = m.places > 0 ? m.place[k * 3 + 2] : FOUR[i * 3 + 2], d = Math.max(0.5f, len(X, 0, Z)), nx = X / d, nz = Z / d, a = CAST[i], b = SHUT[i], off = 35 + i * 1.4f, home = off + 7;
+            float big = lone ? CAGED[i * 5] : 1.95f, high = lone ? CAGED[i * 5 + 1] : 1.15f, aside = lone ? CAGED[i * 5 + 2] : 0, nose = lone ? CAGED[i * 5 + 3] : 0.12f, roll = lone ? CAGED[i * 5 + 4] : (i % 2 == 0 ? 0.24f : -0.24f);
+            float rise = smooth((t - 1 - i * 0.7f) / 4.5f), hover = 0.08f * sin(t * 0.5f + i * 2), ax = OVER[i * 3] * rise, ay = mix(2.1f, OVER[i * 3 + 1] + hover, rise), az = mix(-0.42f, OVER[i * 3 + 2], rise), cast = 0.95f;      // out of the halo, over her head
             if (t < a || t > home) {
-                if (gone >= 1 || t > home && t > 49.5f) continue; look(hx - 0.3125f, hy - 1.32f, hz, 0, 1, 0.1f); float c = sx, s = sy, q = sz; float A = fx, B = fy, C = fz; stand(A, B, C, t * 0.35f + i); hot = 0.7f * (1 - born) + 0.8f * clamp(1 - Math.abs(t - home) / 2.5f) + 0.8f * gone; collar(m, ax, ay, az, 0.27f * born * (1 - gone), 0);
-                if (t > 3 && t < a) mark(m, 1, false, ax, ay, az, 0.45f * clamp((t - a + 3) / 3), 0.45f * clamp((t - a + 3) / 3), t * 0.2f, GOLD); continue;
+                float gone = t > home ? smooth((t - home) / 3.2f) : 0; if (rise <= 0.01f || gone >= 1) continue; float back = t > home ? gone : 0; stand(TILT[i] * rise, mix(0.05f, 1, rise * (1 - back)), mix(1, 0.35f, rise * (1 - back)), t * 0.22f * (i % 2 == 0 ? 1 : -1) + i); hot = 0.6f * (1 - rise) + 0.5f * clamp((t - a + 2.5f) / 2.5f) * (t < a ? 1 : 0) + 0.7f * gone;
+                collar(m, mix(ax, 0, back), mix(ay, 2.1f, back), mix(az, -0.42f, back), mix(0.24f, cast, rise) * (1 - 0.8f * back), 0); continue;
             }
-            float f = clamp((t - a) / (b - 1.2f - a)), g = clamp((t - off) / 7), arc = 0.9f + 0.10f * d, bend = (i % 2 == 0 ? -1 : 1) * 0.13f * d;
+            float f = clamp((t - a) / (b - 1.2f - a)), g = clamp((t - off) / 7), arc = 0.35f + 0.05f * d, bend = (i % 2 == 0 ? -1 : 1) * 0.13f * d;
+            m.facing(X, Y + high, Z, see); float vx = see[0], vz = see[2], v = Math.max(0.01f, len(vx, 0, vz)); vx = vx / v - 0.35f * nx; vz = vz / v - 0.35f * nz; v = Math.max(0.01f, len(vx, 0, vz)); vx /= v; vz /= v; float ca = cos(aside), sa = sin(aside), dx = vx * ca + vz * sa, dz = vz * ca - vx * sa;
+            look(dx, nose, dz, 0, 1, 0); float cr = cos(roll), sr = sin(roll), tx = ux * cr + sx * sr, ty = uy * cr + sy * sr, tz = uz * cr + sz * sr;      // the up of its last hold
             if (t < b - 1.2f || g > 0) {                                      // it flies flat like a wheel, spinning, a thick band of gold behind it
-                float u = g > 0 ? 1 - smooth(g) : f * (0.35f + 0.65f * f); for (int j = 9; j >= 0; j--) { float v = clamp(u + (g > 0 ? 1 : -1) * j * 0.045f * clamp(Math.min(u, 1 - u) * 6)), w = sin(v * PI); at[0] = mix(ax, X, v) + nz * bend * w; at[1] = mix(ay, Y + high, v) + arc * w * (g > 0 ? 1.8f : 1); at[2] = mix(az, Z, v) - nx * bend * w; m.point(at[0], at[1], at[2], 0.30f * (1 - j / 12f) * smooth(u * 4 + 0.2f), alpha(j < 3 ? PALE : j < 6 ? GOLD : BLUE, 0.9f * (1 - j / 9f))); } m.ribbon(RIBBON, false, 0.8f, -t * 0.12f);
-                float s = mix(0.24f, big, smooth(u * 1.6f)); look(nx, 0.0f, nz, 0.35f * nz * (i % 2 == 0 ? 1 : -1), 1, -0.35f * nx * (i % 2 == 0 ? 1 : -1)); float A = ux, B = uy, C = uz; stand(A, B, C, t * 1.1f); hot = 0.25f; collar(m, at[0], at[1], at[2], s, g > 0 ? 0.4f * (1 - smooth(g * 5)) : 0.8f * smooth((u - 0.72f) / 0.28f)); continue;
+                float u = g > 0 ? 1 - smooth(g) : f * (0.35f + 0.65f * f); for (int k2 = 0; k2 < 2; k2++) { for (int j = 9; j >= 0; j--) { float q0 = clamp(u + (g > 0 ? 1 : -1) * j * 0.045f * clamp(Math.min(u, 1 - u) * 6)), w0 = sin(q0 * PI); at[0] = mix(ax, X, q0) + nz * bend * w0; at[1] = mix(ay, Y + high, q0) + arc * w0 * (g > 0 ? 1.8f : 1); at[2] = mix(az, Z, q0) - nx * bend * w0; m.point(at[0], at[1], at[2], (k2 == 0 ? 0.62f : 0.30f) * (1 - j / 12f) * smooth(Math.min(u, 1 - u) * 5 + 0.1f), alpha(k2 == 0 ? j < 5 ? 0xFFFFA516 : BLUE : j < 5 ? PALE : FROST, 0.9f * (1 - j / 9f))); } m.ribbon(RIBBON, false, 0.8f, -t * 0.12f); }
+                float turnTo = smooth((u - 0.45f) / 0.55f); stand(mix(nx * 0.18f, tx, turnTo), mix(1, ty, turnTo), mix(nz * 0.18f, tz, turnTo), t * 1.1f); hot = 0.2f; collar(m, at[0], at[1], at[2], mix(cast, big * 1.12f, smooth(u * 1.4f)), g > 0 ? 0.4f * (1 - smooth(g * 5)) : 0.8f * smooth((u - 0.72f) / 0.28f)); continue;
             }
-            // it snaps shut round the foe, the lock falls, the key turns, and it presses down
-            float e = t - b, gape = 0.8f * (1 - heavy((e + 1.2f) / 1.2f)) + 0.8f * click((t - off + 2.5f) / 2.5f), turn = click((e - 2) / 2.5f), press = 0.16f * smooth((e - 3.4f) / 1.5f) * (1 - smooth((t - off + 3) / 2)), bob = 0.03f * sin(t * 0.8f + i), y = Y + high + bob - 0.10f * press / 0.16f; m.facing(X, y, Z, see); float vx = see[0], vz = see[2], v = Math.max(0.01f, len(vx, 0, vz)); vx = vx / v - 0.5f * nx; vz = vz / v - 0.5f * nz;
-            look(vx, 0, vz, 0, 1, 0); float A = fx, C = fz, sX = sx, sZ = sz, S = big * (1 - press); hot = 0.75f * clamp(1 - Math.abs(e) / 4) + 0.35f * span(e, 3, 4.5f, 5, 8); tone = PALE; collar(m, X, y, Z, S, gape);
+            // it snaps shut round the foe, the lock falls, the key turns, and it draws tight
+            float e = t - b, gape = 0.8f * (1 - heavy((e + 1.2f) / 1.2f)) + 0.8f * click((t - off + 2.5f) / 2.5f), key = click((e - 2) / 2.5f), press = 0.17f * smooth((e - 3.4f) / 1.5f) * (1 - smooth((t - off + 3) / 2)), y = Y + high + 0.03f * sin(t * 0.8f + i), S = big * (1.12f - 0.12f * heavy((e + 1.2f) / 1.2f)) * (1 - press);
+            look(dx, nose, dz, tx, ty, tz); float A = fx, B = fy, C = fz, sX = sx, sY = sy, sZ = sz, uX = ux, uY = uy, uZ = uz; hot = 0.75f * clamp(1 - Math.abs(e) / 4) + 0.35f * span(e, 3, 4.5f, 5, 8); tone = PALE; collar(m, X, y, Z, S, gape);
             if (e > -0.5f && t < off - 1) {
-                float r = S * 1.03f; look(A, 0, C, 0, 1, 0); hot = 0.3f; show(m, DollModels.LOCK, X + A * r, y - 0.08f, Z + C * r, 1.7f * smooth((e + 0.5f) / 1.2f)); float in = click((e - 0.6f) / 1.6f) * (1 - smooth((t - off + 4) / 3)); if (in > 0.05f) { look(-A, 0.10f, -C, sin(-turn * PI / 2 * 1.02f) * sX, cos(turn * PI / 2 * 1.02f), sin(-turn * PI / 2 * 1.02f) * sZ); float o = r + 1.45f + 0.8f * (1 - in); show(m, DollModels.KEY, X + A * o, y - 0.08f, Z + C * o, 2.0f * in); }
-                float w = span(e, 2.4f, 4, 7, 13); if (w > 0.02f) { glass(m, X, Z, y, S * 0.98f, alpha(GOLD, 0.62f * w), Y + 0.04f, S * 1.35f, alpha(0xFFFFA516, 0.10f * w)); m.ring(y - Y, S * 0.9f, alpha(IVORY, 0.7f * w)); m.ring(0.05f, S * 1.2f, alpha(BLUE, 0.1f * w)); m.turned(STREAK, false, X, Y, Z, 0, 1, 0, 10, 2, 0.7f, t * 0.12f, 0, 0.1f, EVEN); }
+                float r = S * 1.03f; look(A, B, C, uX, uY, uZ); hot = 0.3f; show(m, DollModels.LOCK, X + A * r, y + B * r, Z + C * r, 2.4f * smooth((e + 0.5f) / 1.2f)); float in = click((e - 0.6f) / 1.6f) * (1 - smooth((t - off + 4) / 3));
+                if (in > 0.05f) { float c = cos(key * PI / 2), q0 = -sin(key * PI / 2); look(-A, -B, -C, q0 * sX + c * uX, q0 * sY + c * uY, q0 * sZ + c * uZ); float o = r + 1.75f + 0.8f * (1 - in); show(m, DollModels.KEY, X + A * o, y + B * o, Z + C * o, 2.4f * in); }
+                float w0 = span(e, 2.4f, 4, 7, 13); if (w0 > 0.02f && (!lone || i == 0)) { glass(m, X, Z, y, S * 0.95f, alpha(GOLD, 0.50f * w0), Y + 0.04f, S * 1.25f, alpha(0xFFFFA516, 0.08f * w0)); m.ring(y - Y, S * 0.9f, alpha(IVORY, 0.6f * w0)); m.ring(0.05f, S * 1.15f, alpha(BLUE, 0.1f * w0)); m.turned(STREAK, false, X, Y, Z, 0, 1, 0, 10, 2, 0.7f, t * 0.12f, 0, 0.1f, EVEN); }
             }
-            float o = clamp((e + 0.3f) / 8); if (o > 0 && o < 1) { float q = (1 - o * o) * smooth(o * 8), s = 0.75f + 0.5f * ease(o); m.halo(X, y, Z, 0.8f, 2.6f * s, alpha(GOLD, 0.45f * q)); for (int j = 0; j < 2; j++) mark(m, 1, false, X, y, Z, (j == 0 ? 2.5f : 1.5f) * s, (j == 0 ? 1.7f : 1.5f) * s, j * 0.78f, alpha(j == 0 ? GOLD : ICE, 0.85f * q)); mark(m, 1, true, X, y, Z, 1.2f * s, 1.0f * s, 0, alpha(WHITE, 0.6f * q)); sparks(m, 6, 21 + i, X, y, Z, 2.6f, 0.8f, 0.24f, o); }
+            float o = clamp((e + 0.3f) / 8), hx = X + A * S * 0.95f, hy = y + B * S * 0.95f, hz = Z + C * S * 0.95f; if (o > 0 && o < 1) { float q0 = (1 - o * o) * smooth(o * 8), s = 0.75f + 0.5f * ease(o); m.halo(hx, hy, hz, 0.8f, 2.6f * s, alpha(GOLD, 0.45f * q0)); for (int j = 0; j < 2; j++) mark(m, 1, false, hx, hy, hz, (j == 0 ? 2.1f : 1.3f) * s, (j == 0 ? 1.6f : 1.3f) * s, j * 0.78f, alpha(j == 0 ? GOLD : ICE, 0.85f * q0)); sparks(m, 6, 21 + i, X, y, Z, 3.4f, 0.8f, 0.28f, o); }
         }
     }
 
@@ -381,17 +400,25 @@ final class DollMoves {
         // the locks click before it
         for (int i = 0; i < 3; i++) { float k = clamp((t - 10.5f - i * 1.3f) / 3.5f); if (k > 0 && k < 1) { mark(m, 1, false, 0, 2.0f - 0.45f * i, 1.7f, 1.0f * (1 - k), 1.0f * (1 - k), k, i == 1 ? ICE : GOLD); mark(m, 1, true, 0, 2.0f - 0.45f * i, 1.7f, 0.6f * (1 - k), 0.6f * (1 - k), k, WHITE); } }
         if (e < -1) return;
-        // the storm: six broad bent streams of white gold, sword feathers ride in them point first
-        float o = clamp((e + 0.6f) / 17), go = ease(o), on = smooth(o * 8) * (1 - smooth((o - 0.45f) / 0.55f));
-        if (o > 0 && o < 1) {
-            for (int i = 0; i < 6; i++) {
-                float a0 = TAU * i / 6 + 0.26f + 0.9f * go;
-                for (int k = 0; k < 3; k++) { for (int j = 0; j <= 10; j++) { float f = j / 10f, r = 0.9f + (6.4f * go) * (0.35f + 0.65f * f), a = a0 - 1.25f * (1 - f) * go - 0.06f * k, h = (0.75f + 0.55f * sin(f * PI)) * (1 - 0.25f * k), g = on * smooth(f * 3) * (1 - smooth((f - 0.8f) / 0.2f)), Y = 1.25f + 0.55f * sin(f * 3 + i) - 0.2f * k; for (int q = 0; q < 2; q++) m.node(cos(a) * r, Math.max(0.05f, Y + (q == 0 ? -h : h)), sin(a) * r, k == 0 ? 0.5f + (q - 0.5f) * 0.9f : q, k == 0 ? 0.5f : f * 1.5f - t * 0.09f, alpha(k == 0 ? i % 2 == 0 ? 0xFFFFA820 : 0xFF3E8EF0 : k == 1 ? i % 2 == 0 ? PALE : FROST : WHITE, g * (k == 0 ? 0.92f : k == 1 ? 0.8f : 0.55f))); } m.net(k == 0 ? SOFT : k == 1 ? STREAK : RIBBON, false, 2); }
-                { int j = 0; float f = 0.92f, r = 0.9f + 6.4f * go * (0.35f + 0.65f * f), a = a0 - 1.25f * (1 - f) * go + 0.05f; look(cos(a) * 0.85f - sin(a) * 0.5f, 0.05f, sin(a) * 0.85f + cos(a) * 0.5f, -sin(a) * 0.4f, 1, cos(a) * 0.4f); hot = 0.2f; show(m, DollModels.PLUME, cos(a) * r, 1.3f + 0.55f * sin(f * 3 + i) + 0.3f * j, sin(a) * r, 0.85f * smooth(o * 6) * (1 - smooth((o - 0.75f) / 0.25f))); }
+        // the storm: six gusts, one off every wing, great bent blades of cold air that lie across each other like strokes of a wing; none of the gold bands of the orbit
+        for (int k = 0; k < 2; k++) {
+            float o = clamp((e + 0.6f - 2.6f * k) / 15), go = ease(o), on = smooth(o * 7) * (1 - smooth((o - 0.45f) / 0.55f)); if (o <= 0 || on < 0.02f) continue;
+            for (int i = 0; i < 6; i += 1 + k) {
+                float a = TAU * i / 6 + 0.26f + 0.5f * k, ca = cos(a), sa = sin(a), r = 1.0f + (6.4f - 1.8f * k) * go, w = (1.1f + 1.7f * go) * (1 - 0.25f * k), lie = (i % 2 == 0 ? 0.62f : -0.62f) + 0.3f * k, cl = cos(lie), sl = sin(lie);
+                for (int q = 0; q < 2; q++) {
+                    for (int j = 0; j <= 8; j++) { float f = j / 4f - 1, body = 1 - f * f, R = r - 0.95f * w * f * f, back = (q == 0 ? 1.75f : 1.15f) * body * (0.45f + 0.55f * go), X = f * w * cl, Y = 1.65f + f * w * sl; for (int h = 0; h < 2; h++) { float B = R - h * back + 0.05f * q; m.node(ca * B - sa * X, Math.max(0.06f, Y + 0.25f * h * body), sa * B + ca * X, q == 0 ? 0.5f : h, q == 0 ? 0.5f : f * 0.8f + t * 0.05f, alpha(q == 0 ? h == 0 ? 0xFF9CCBFF : 0xFF1F66D0 : h == 0 ? WHITE : FROST, on * (h == 0 ? 0.96f : q == 0 ? 0.42f : 0.25f) * smooth((1 - Math.abs(f)) * 5 + 0.1f))); } }
+                    m.net(q == 0 ? SOFT : STREAK, false, 2);
+                }
             }
-            float r = 0.8f + 5.9f * go; hoop(m, SOFT, 0.9f, r, 1.2f, -0.3f, 6, t * 0.03f, alpha(GOLD, 0.62f * on)); hoop(m, RIBBON, 1.0f, r + 0.1f, 1.0f, -0.35f, 6, t * 0.05f, alpha(PALE, 0.45f * on)); int d = m.some(10, 6); for (int i = 0; i < d; i++) { float a = TAU * i / d; dust(m, i, cos(a) * r, 0.4f, sin(a) * r, 0.8f, IVORY, AMBER, 0.7f * on); }
         }
-        float f = clamp((e + 0.8f) / 8); if (f > 0 && f < 1) { float q = (1 - f * f) * smooth(f * 8), s = 0.7f + 0.5f * ease(f); m.halo(0, 1.5f, -0.4f, 1.2f, 4.2f * s, alpha(GOLD, 0.5f * q)); mark(m, 1, false, 0, 1.6f, -0.4f, 4.6f * s, 3.4f * s, 0, alpha(GOLD, 0.8f * q)); mark(m, 1, false, 0, 1.6f, -0.4f, 2.6f * s, 2.6f * s, 0.78f, alpha(ICE, 0.8f * q)); }
-        sparks(m, m.some(14, 7), 31, 0, 1.6f, 0, 6.5f, 1.4f, 0.28f, e / 22);
+        // sword feathers ride out on them, tip over and stay in the ground round her until the wings fold
+        int many = m.some(9, 6);
+        for (int i = 0; i < many; i++) {
+            float a = TAU * (i + 0.7f * rnd(i, 51)) / many + 0.2f, far = i % 2 == 0 ? 4.8f + 1.2f * rnd(i, 52) : 2.7f + 0.9f * rnd(i, 53), f = clamp((e + 0.3f - 0.12f * i) / (4.5f + 0.7f * far)), sink = smooth((t - 41 - 0.4f * i) / 5), ca = cos(a), sa = sin(a), r = mix(0.8f, far, f), size = 1.15f + 0.25f * rnd(i, 54); if (f <= 0 || sink >= 1) continue;
+            float tip = smooth((f - 0.45f) / 0.45f), knock = f < 1 ? 0 : 0.10f * (float) Math.exp(-(e - 5) * 0.12f) * sin(e * 1.9f + i), out = mix(1, 0.24f + knock, tip), low = mix(0.12f, -1, tip); look(ca * out, low, sa * out, -sa, 0, ca); hot = 0.45f * (1 - tip); tone = FROST; wide = 1.35f;
+            show(m, DollModels.PLUME, ca * r, mix(1.6f, 1.32f * size, f * f) + 1.5f * sin(f * PI) * (1 - 0.4f * f) - 1.6f * size * sink, sa * r, size);
+            float hit = clamp((e - (4.2f + 0.7f * far) - 0.12f * i) / 7); if (hit > 0 && hit < 1) dust(m, i, ca * r, 0.25f, sa * r, 0.35f + 0.35f * hit, IVORY, 0xFF8E9BB0, 0.8f * (1 - hit));
+        }
+        float f = clamp((e + 0.8f) / 8); if (f > 0 && f < 1) { float q = (1 - f * f) * smooth(f * 8), s = 0.7f + 0.5f * ease(f); m.halo(0, 1.6f, -0.4f, 1.4f, 4.6f * s, alpha(ICE, 0.75f * q)); mark(m, 0, false, 0, 1.6f, -0.5f, 2.4f * s, 2.4f * s, 0, alpha(FROST, 0.85f * q)); }
     }
 }
