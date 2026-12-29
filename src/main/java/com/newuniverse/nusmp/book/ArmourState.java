@@ -193,6 +193,13 @@ public final class ArmourState {
         } catch (NullPointerException noConnection) { /* a stand-in player: the table is already written */ }
     }
 
+    /** Only the look of an armour page, for the admin's dress command: no bonus, no upkeep, and nobody has to know the magic. */
+    static void preview(ServerPlayer p, ArmourPolicy.Entry e, int style, int ticks) {
+        Aura a = aura(e.aura());
+        if (a != null) auraSet(p, a, ticks, style);
+        if (WindForms.MAGIC.equals(e.magic())) mode(p, ticks, style == 0);
+    }
+
     /** The render layer of the player changes; a fake player (self-tests, other mods) has no connection: the server table is written, there is nothing to send. */
     static void auraSet(ServerPlayer p, Aura a, int ticks, int style) {
         try { PlayerAuras.set(p, a, ticks, style); } catch (NullPointerException noConnection) { /* see above */ }
