@@ -7,10 +7,18 @@ public final class MagicWorkRules {
     /** Pages whose text gets a line more while their magic's switch is on ({@code anime_multiverse.page_work.<book>.<page>}). */
     public static final java.util.Set<String> PAGES = java.util.Set.of(
             "book_cotton/sheep_cook", "book_cotton/cotton_candy_snack", "book_cotton/sleeping_sheep_strike", "book_cotton/drowsy_wool_mist", "book_cotton/sleepy_sheep_parade", "book_cotton/ultimate_cotton",
-            "book_cotton/cotton_ball_toss", "book_cotton/wool_volley");
+            "book_cotton/cotton_ball_toss", "book_cotton/wool_volley",
+            "book_food/glutton_s_banquet", "book_cotton/gluttons_banquet", "book_food/restoring_plate", "book_food/starving_rush", "book_food/fork_skewer", "book_food/carving_cleave", "book_food/food_strike",
+            "book_food/pie_barrage", "book_food/ultimate_food");
 
     /** The switch a page asks, or "". */
-    public static String magic(String book, String page) { return book.equals("book_cotton") ? "cotton" : ""; }
+    public static String magic(String book, String page) {
+        return switch (book) {
+            case "book_cotton" -> page.equals("gluttons_banquet") || page.equals("gourmets_bite") ? "food" : "cotton";      // the two food pages of the cotton book
+            case "book_food" -> "food";
+            default -> "";
+        };
+    }
 
     // ---------------------------------------------------------------- Cotton
     /** A plate of Sheep Cook and of Cotton Candy Snack. */
@@ -39,4 +47,19 @@ public final class MagicWorkRules {
 
     /** May it be put to sleep (or held) again? {@code rest} is when its rest ends. */
     public static boolean rested(long now, long rest) { return now >= rest; }
+
+    // ---------------------------------------------------------------- Food
+    /** A flying spell the banquet swallows, one the fork or the knife spears, one in the Ultimate, and a friend's warm plate. */
+    public static final double BANQUET_MANA = 0.05, SPEARED_MANA = 0.03, FEAST_MANA = 0.05, WARM_PLATE_MANA = 0.03;
+    public static final float BITE_HEAL = 2f, SERVED_BACK = 4f, FED_PIES = 1.3f;
+    /** A meal: it lasts this long after the last bite, gives mana for so many spells, and so many can be served back. Fork and knife spear at most so many in one cast. */
+    public static final int FED = 300, PAID_SPELLS = 6, STOCK = 3, CUTLERY = 3, FEAST_SPELLS = 6;
+
+    /** How many of {@code n} more spells give mana when {@code paid} did in this meal. */
+    public static int pays(int paid, int n) { return Math.max(0, Math.min(n, PAID_SPELLS - paid)); }
+
+    /** The share of the FOE's mana a hit of the page takes. */
+    public static double bite(String page) {
+        return switch (page) { case "starving_rush" -> 0.03; case "fork_skewer", "carving_cleave" -> 0.02; default -> 0; };
+    }
 }

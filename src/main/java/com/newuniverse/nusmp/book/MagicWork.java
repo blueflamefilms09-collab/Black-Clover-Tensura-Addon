@@ -28,7 +28,7 @@ public final class MagicWork {
     private MagicWork() {}
 
     private static final Map<String, ModConfigSpec.BooleanValue> SWITCHES = new LinkedHashMap<>();
-    static { SWITCHES.put("cotton", MagicWorkConfig.COTTON); }
+    static { SWITCHES.put("cotton", MagicWorkConfig.COTTON); SWITCHES.put("food", MagicWorkConfig.FOOD); }
 
     public static void init(ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, MagicWorkConfig.SPEC, "anime_multiverse/magic-functions-server.toml");
@@ -36,7 +36,10 @@ public final class MagicWork {
         bus.addListener((GrimoireCastEvent.Pre e) -> { if (CottonWork.asleep(e.player())) { GrimoireBook.fail(e.player(), "You are asleep in the wool."); e.setCanceled(true); } });
         bus.addListener((AttackEntityEvent e) -> { if (!e.getEntity().level().isClientSide && CottonWork.asleep(e.getEntity())) e.setCanceled(true); });
         bus.addListener((GrimoireCastEvent.Post e) -> {
-            if (owner(e.book(), e.page().id()) == MagicWorkConfig.COTTON && CottonWork.on()) CottonWork.cast(e.player(), e.page().id());
+            ModConfigSpec.BooleanValue s = owner(e.book(), e.page().id());
+            if (s == null || !MagicWorkConfig.on(s)) return;
+            if (s == MagicWorkConfig.COTTON) CottonWork.cast(e.player(), e.page().id());
+            else FoodWork.cast(e.player(), e.page().id());
         });
         MagicWorkSelfTests.register();
     }
@@ -53,6 +56,13 @@ public final class MagicWork {
         ModConfigSpec.BooleanValue s = owner(b, page.id());
         if (s == null || !MagicWorkConfig.on(s)) return;
         if (s == MagicWorkConfig.COTTON) CottonWork.hit(t, page.id());
+        else FoodWork.hit(p, t, page.id());
+    }
+
+    /** The strength of a hit before it lands. */
+    static float raw(GrimoireBook b, ServerPlayer p, int mode, float raw) {
+        BookPage page = b.magic == com.newuniverse.nusmp.blackclover.MagicType.FOOD && FoodWork.on() ? b.page(mode) : null;
+        return page == null ? raw : FoodWork.raw(p, page.id(), raw);
     }
 
     /** The line a page's description ends with while its magic works that way, or null. {@code key}: {@code anime_multiverse.page.book_cotton.sheep_cook}. */
@@ -76,7 +86,7 @@ public final class MagicWork {
             return 1;
         }))));
         var attempt = Commands.literal("try");
-        for (String what : List.of("sleep", "wool", "plate")) attempt.then(Commands.literal(what).executes(c -> attempt(c.getSource(), what)));
+        for (String what : List.of("sleep", "wool", "plate", "eat")) attempt.then(Commands.literal(what).executes(c -> attempt(c.getSource(), what)));
         return root.then(attempt);
     }
 
@@ -86,6 +96,11 @@ public final class MagicWork {
         if (what.equals("plate")) {
             CottonWork.serve(p.serverLevel(), p.position().add(p.getViewVector(1f).multiply(1, 0, 1).normalize().scale(4)), List.of(p), f -> CottonWork.refresh(f, MagicWorkRules.PLATE_MANA));
             return 1;
+        }
+        if (what.equals("eat")) {
+            int n = FoodWork.eat(p, p.getEyePosition(), 8, MagicWorkRules.FEAST_SPELLS, MagicWorkRules.BANQUET_MANA), pay = n > 0 ? 0 : FoodWork.ate(p, 1);
+            src.sendSuccess(() -> Component.literal(n > 0 ? n + " spells within 8 blocks were eaten." : "Nothing flies here: you are well fed as if you had eaten one, for " + MagicWorkRules.FED / 20 + " s."), false);
+            return n + pay;
         }
         LivingEntity t = GrimoireBook.target(p, 16);
         if (t == null) { src.sendFailure(Component.literal("Look at a creature within 16 blocks.")); return 0; }

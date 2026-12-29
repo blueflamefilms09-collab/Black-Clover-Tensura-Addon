@@ -10,12 +10,13 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 
-/** Server smoke tests {@code works.cotton}: each calls what the switch calls, whatever the switch says. */
+/** Server smoke tests {@code works.cotton}, {@code works.food}: each calls what the switch calls, whatever the switch says. */
 final class MagicWorkSelfTests {
     private MagicWorkSelfTests() {}
 
     static void register() {
         SelfTests.register("works.cotton", s -> with(s, MagicWorkSelfTests::cotton));
+        SelfTests.register("works.food", s -> with(s, MagicWorkSelfTests::food));
     }
 
     private interface Test { Result run(ServerLevel level, ServerPlayer p, Mob foe); }
@@ -30,6 +31,17 @@ final class MagicWorkSelfTests {
         foe.moveTo(at.x, at.y, at.z + 5);
         level.addFreshEntity(foe);
         try { return test.run(level, p, foe); } finally { foe.discard(); }
+    }
+
+    private static Result food(ServerLevel level, ServerPlayer p, Mob foe) {
+        ServerPlayer other = SelfTests.standIn(level, "magic_works_foe", p.getX() + 3, p.getY(), p.getZ());
+        SpellRuntime.bolt(other, p.getEyePosition(), new Vec3(0, 0, 0.1), 0.1, 40, false, null, (b, t) -> { }, null);
+        FoodWork.hungry(p);
+        int n = FoodWork.eat(p, p.getEyePosition(), 3, 6, 0);
+        if (n != 1 || FoodWork.stock(p) != 1) return Result.fail(n + " spells eaten, " + FoodWork.stock(p) + " to serve back");
+        if (FoodWork.raw(p, "food_strike", 8) != 8 + MagicWorkRules.SERVED_BACK || FoodWork.raw(p, "food_strike", 8) != 8) return Result.fail("eaten magic is not served back once");
+        if (FoodWork.ate(p, 99) != MagicWorkRules.PAID_SPELLS - 1 || FoodWork.ate(p, 1) != 0) return Result.fail("a meal pays without end");
+        return Result.ok("a grimoire's spell eaten, served back once, a meal has its end");
     }
 
     private static Result cotton(ServerLevel level, ServerPlayer p, Mob foe) {

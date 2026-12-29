@@ -687,11 +687,14 @@ public final class WikiSpells {
         b.castCircle(p, 1.3f);
         b.vfx(p, VfxShape.FOOD_MAW, c, c.add(look), 40, 1.2f);
         SpellRuntime.zone(p.serverLevel(), 30, 1, age -> {
+            int n = 0;
             for (Projectile pr : enemyShots(p, new AABB(c, c).inflate(4))) {
                 pr.discard();
                 giveManaFrac(p, 0.06);
                 BalanceLaw.heal(p, 2f);
+                n++;
             }
+            if (FoodWork.on()) FoodWork.swallow(p, c, 4, 6 - n, MagicWorkRules.BANQUET_MANA, n);
             if (age == 26) for (LivingEntity t : GrimoireBook.around(p, c, 3.5)) {
                 b.hurt(i, p, t, mode, 12f);
                 giveMana(p, drainMana(t, 0.1));

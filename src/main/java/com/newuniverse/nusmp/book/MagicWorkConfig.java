@@ -7,12 +7,13 @@ public final class MagicWorkConfig {
     private MagicWorkConfig() {}
 
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue COTTON;
+    public static final ModConfigSpec.BooleanValue COTTON, FOOD;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("functions");
         COTTON = b.comment("Cotton Magic works as in the anime: the sheep carry a plate to every friend and eating it gives mana back, foes really fall asleep in the wool (a hit wakes them), thrown wool sticks and holds. false = as before.").define("cotton", false);
+        FOOD = b.comment("Food Magic works as in the anime: the wolf also swallows the flying spells of grimoires and turns them into mana, bites take mana, a plate gives some back, eaten magic is served back. false = as before.").define("food", false);
         b.pop();
         SPEC = b.build();
     }

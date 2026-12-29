@@ -1387,3 +1387,9 @@ Every magic has its switch in `anime_multiverse/magic-functions-server.toml`, al
 - KEPT: Sheep Bondage, Wool Wall and Warm Wool Blanket already hold and shield; every other page.
 - COST: at most 8 sheep of 2.5 seconds for a cast, one cocoon for a sleeper (none for the Ultimate). No scan and no tick of its own; one small task per hit of a sleep page.
 - Self-test `works.cotton`; pure `MagicWorkRulesTest`.
+### Food
+- FOUND: Glutton's Banquet ate projectiles only (arrows, Tensura's shots). Most spells of this mod's grimoires fly as `SpellRuntime.Bolt`, which is no entity: the wolf let them through.
+- NEW: the banquet (both books) swallows those too, for mana and health; an orange aura shows the meal, which lasts 15 seconds and gives mana for six swallowed or speared spells. Feast Strike serves eaten magic back (three pieces at most), pies are heavier while well fed, the fork and the knife spear flying spells, bites take the foe's mana, Restoring Plate gives mana, the Ultimate eats spells with every blow.
+- KEPT: Silver Platter, Full Stomach, Hearty Meal, Midnight Feast, Banquet Table, Mana Munch, Gourmet's Bite. NOT TOUCHED, a question for the owner: Rotten Feast, Spice Burst, Syrup Flood (nothing of the kind is in the anime).
+- COST: no entity. One look through the flying spells (a short list) with each step of a banquet; the fork asks for the shots round its point eight times. At most one aura packet in two seconds.
+- Self-test `works.food`.

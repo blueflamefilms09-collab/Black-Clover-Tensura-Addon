@@ -36,4 +36,12 @@ class MagicWorkRulesTest {
         assertFalse(MagicWorkRules.rested(99, 100));
         assertTrue(MagicWorkRules.rested(100, 100));
     }
+
+    @Test
+    void aMealPaysForSixSpells() {
+        assertEquals(6, MagicWorkRules.pays(0, 9));
+        assertEquals(1, MagicWorkRules.pays(5, 9));
+        assertEquals(0, MagicWorkRules.pays(6, 1));
+        assertEquals("food", MagicWorkRules.magic("book_cotton", "gluttons_banquet"));
+    }
 }

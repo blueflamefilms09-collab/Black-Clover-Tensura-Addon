@@ -25490,5 +25490,14 @@
   "anime_multiverse.page_work.book_cotton.sleepy_sheep_parade": "It ends in real sleep, up to 4 seconds (players 3). A hit wakes them.",
   "anime_multiverse.page_work.book_cotton.ultimate_cotton": "It ends in real sleep, up to 5 seconds (players 3). A hit wakes them.",
   "anime_multiverse.page_work.book_cotton.cotton_ball_toss": "The wool sticks and holds the foe for up to 1.5 seconds, once in 6 seconds.",
-  "anime_multiverse.page_work.book_cotton.wool_volley": "The wool sticks and holds the foe for up to 1.5 seconds, once in 6 seconds."
+  "anime_multiverse.page_work.book_cotton.wool_volley": "The wool sticks and holds the foe for up to 1.5 seconds, once in 6 seconds.",
+  "anime_multiverse.page_work.book_food.glutton_s_banquet": "The wolf also swallows the flying spells of grimoires: 5% of your mana each, for 6 of them in one meal. Then you are well fed for 15 seconds.",
+  "anime_multiverse.page_work.book_cotton.gluttons_banquet": "The maw also swallows the flying spells of grimoires: 5% of your mana each, for 6 of them in one meal. Then you are well fed for 15 seconds.",
+  "anime_multiverse.page_work.book_food.restoring_plate": "It also gives you and your friends 3% of your mana back.",
+  "anime_multiverse.page_work.book_food.starving_rush": "Every bite also takes 3% of the foe's mana for you.",
+  "anime_multiverse.page_work.book_food.fork_skewer": "What the fork spears goes into the mouth: up to 3 flying spells (3% of your mana each), and 2% of the mana of every foe it hits.",
+  "anime_multiverse.page_work.book_food.carving_cleave": "The knife also cuts up to 3 flying spells out of the air (3% of your mana each) and takes 2% of the mana of every foe it hits.",
+  "anime_multiverse.page_work.book_food.food_strike": "If you have eaten magic, a piece of it is served back: this strike hits harder, up to 3 times.",
+  "anime_multiverse.page_work.book_food.pie_barrage": "While you are well fed the pies hit 30% harder.",
+  "anime_multiverse.page_work.book_food.ultimate_food": "Every blow of it also eats up to 6 flying spells in its area."
 }
