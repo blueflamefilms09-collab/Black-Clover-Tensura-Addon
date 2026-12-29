@@ -51,7 +51,7 @@ public final class BloodWork {
                 if (slow != null && slow.getAmplifier() == 9) t.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);      // the page's own hold
                 return;
             }
-            Vec3 way = GrimoireBook.aim(p, 12).subtract(t.position()).multiply(1, 0, 1);
+            Vec3 way = GrimoireBook.spot(p, 12).subtract(t.position()).multiply(1, 0, 1);
             if (way.lengthSqr() > 0.5) {
                 Vec3 v = way.normalize().scale(MagicWorkRules.PUPPET_STEP);
                 t.setDeltaMovement(v.x, t.getDeltaMovement().y, v.z);

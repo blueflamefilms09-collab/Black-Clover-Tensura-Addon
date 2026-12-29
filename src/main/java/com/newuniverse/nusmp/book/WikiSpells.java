@@ -116,7 +116,7 @@ public final class WikiSpells {
         }
         SpellRuntime.zone(p.serverLevel(), ticks, 1, age -> {
             if (!t.isAlive()) return;
-            Vec3 want = GrimoireBook.aim(p, 12), d = want.subtract(t.position()).multiply(1, 0, 1);
+            Vec3 want = GrimoireBook.spot(p, 12), d = want.subtract(t.position()).multiply(1, 0, 1);
             if (d.lengthSqr() > 0.5) { Vec3 v = d.normalize().scale(0.18); t.setDeltaMovement(v.x, t.getDeltaMovement().y, v.z); t.hurtMarked = true; }
             if (age % 20 == 0) b.vfx(p, VfxShape.THREAD_STRINGS, p.getEyePosition().add(p.getViewVector(1f).scale(0.6)).add(0, -0.3, 0), t.position().add(0, t.getBbHeight() / 2, 0), 22, 1f);
         });
@@ -523,7 +523,7 @@ public final class WikiSpells {
     // ================================================================ Shadow Magic (Nacht)
     /** Dark Garden Invitation: you sink into your shadow and rise from the shadow where you aim (allies at your side come along). */
     public static boolean darkGardenInvitation(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        Vec3 from = p.position(), to = GrimoireBook.aim(p, 24);
+        Vec3 from = p.position(), to = GrimoireBook.spot(p, 24);
         if (!p.level().noCollision(p, p.getBoundingBox().move(to.subtract(from)))) to = to.add(0, 1, 0);
         if (!p.level().noCollision(p, p.getBoundingBox().move(to.subtract(from)))) { GrimoireBook.fail(p, "No shadow there to rise from."); return false; }
         b.vfx(p, VfxShape.SHADOW_POOL, from, from.add(0, 1, 0), 30, 1.4f);

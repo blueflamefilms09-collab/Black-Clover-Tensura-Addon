@@ -287,7 +287,7 @@ public final class GelArts {
             LivingEntity goal = null;
             double best = 1e9;
             for (LivingEntity t : foes) { double d = t.distanceToSqr(old); if (d < best) { best = d; goal = t; } }
-            Vec3 want = goal != null ? goal.position() : GrimoireBook.aim(p, 18);
+            Vec3 want = goal != null ? goal.position() : GrimoireBook.spot(p, 18);
             if (goal == null && want.distanceTo(p.position()) > 20) want = p.position();
             Vec3 step = want.subtract(old).multiply(1, 0, 1);
             if (step.length() > 0.6) old = old.add(step.normalize().scale(huge ? 1.5 : 1.3));

@@ -178,7 +178,7 @@ public class SandalphonSkill extends VeldanavaSkillBase {
     private static boolean verdict(ServerPlayer p) {
         ServerLevel l = p.serverLevel();
         LivingEntity t = JudgmentState.first(p, JudgmentRules.VERDICT_RANGE, 1.0);
-        Vec3 center = t != null ? t.position().add(0.0, 0.1, 0.0) : GrimoireBook.aim(p, JudgmentRules.VERDICT_RANGE);
+        Vec3 center = t != null ? t.position().add(0.0, 0.1, 0.0) : GrimoireBook.spot(p, JudgmentRules.VERDICT_RANGE);
         if (!JudgmentFields.add(p, l, t, center, JudgmentRules.VERDICT_RADIUS, JudgmentRules.VERDICT_TICKS)) {
             fail(p, "Too many judgment fields stand on this server.");
             return false;

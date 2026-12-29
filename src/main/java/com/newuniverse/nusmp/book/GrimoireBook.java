@@ -557,6 +557,12 @@ public abstract class GrimoireBook extends Skill {
         return MagicWorkConfig.on(MagicWorkConfig.AIM) ? aimAt(p, range) : p.pick(range, 1f, false).getLocation();
     }
 
+    /** Point under the crosshair that looks past creatures: where the caster travels to, where a held foe is dragged, and everything that is no spell (weapons, relics). */
+    public static Vec3 spot(ServerPlayer p, double range) {
+        Vec3 zoneAim = com.newuniverse.nusmp.mana.zone.ZoneCast.aimOverride(p);
+        return zoneAim != null ? zoneAim : p.pick(range, 1f, false).getLocation();
+    }
+
     /** The feet of the creature under the crosshair, else the point {@link #aim} always gave. */
     static Vec3 aimAt(ServerPlayer p, double range) {
         LivingEntity t = target(p, range);

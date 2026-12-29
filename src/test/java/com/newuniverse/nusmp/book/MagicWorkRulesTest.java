@@ -11,10 +11,10 @@ import static org.junit.jupiter.api.Assertions.*;
 /** What Cotton, Food and Blood Magic do behind their switches. */
 class MagicWorkRulesTest {
     @Test
-    void everySwitchIsOff() throws Exception {
+    void everySwitchIsOffButTheApprovedOnes() throws Exception {
         var m = Pattern.compile("\\.define\\(\"(\\w+)\", (\\w+)\\)").matcher(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/book/MagicWorkConfig.java")));
         int n = 0;
-        while (m.find()) { n++; assertEquals("false", m.group(2), m.group(1) + " waits for the owner's yes"); }
+        while (m.find()) { n++; assertEquals(String.valueOf(m.group(1).equals("aim")), m.group(2), m.group(1) + " waits for the owner's yes"); }
         assertTrue(n > 0);
     }
 

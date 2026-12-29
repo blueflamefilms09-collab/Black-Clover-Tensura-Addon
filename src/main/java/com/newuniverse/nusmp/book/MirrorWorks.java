@@ -317,7 +317,7 @@ public final class MirrorWorks {
 
     /** Mirror Step: step into a mirror and out of another where you look (up to 32 blocks), or into your nearest double's place. */
     public static boolean mirrorStep(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        Vec3 from = p.position(), to = GrimoireBook.aim(p, 32);
+        Vec3 from = p.position(), to = GrimoireBook.spot(p, 32);
         if (!p.level().noCollision(p, p.getBoundingBox().move(to.subtract(from)))) to = to.add(0, 1, 0);
         if (!p.level().noCollision(p, p.getBoundingBox().move(to.subtract(from)))) { GrimoireBook.fail(p, "No room for a mirror there."); return false; }
         mirror(p, from.add(0, 1.1, 0), from.add(0, 1.1, 0).add(p.getLookAngle()), 16, 1.3f);
