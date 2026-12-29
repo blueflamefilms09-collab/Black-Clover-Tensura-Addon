@@ -35,7 +35,7 @@ final class DjinnSolid {
     /** Blocks within which a picture fades out before the eyes, so that whoever casts it still sees the field; 0 = never. */
     float clear;
 
-    /** The light of a Dark Djinn's element: its blocks turn black and all its light takes this colour. Negative: a light Djinn. */
+    /** The light of a Dark Djinn's element: its bright blocks turn black, the deep-coloured ones and all its light take this colour. Negative: a light Djinn. */
     private int dark = -1;
 
     private DjinnSolid() {}
@@ -58,8 +58,11 @@ final class DjinnSolid {
     private VertexConsumer colour(VertexConsumer vc, float r, float g, float b, float a) {
         if (dark >= 0) {
             float k = 0.3f * r + 0.59f * g + 0.11f * b;
-            if (light) { k /= 255f; r = (dark >> 16 & 255) * k; g = (dark >> 8 & 255) * k; b = (dark & 255) * k; }
-            else { r = 0.12f * k + 0.1f * r; g = 0.12f * k + 0.1f * g; b = 0.12f * k + 0.1f * b; }
+            float most = Math.max(1f, Math.max(r, Math.max(g, b))), low = light ? 0f : 14f;
+            k = light ? k / 255f : Math.clamp(1.3f - k / 130f, 0f, 1f) * (1f - Math.min(r, Math.min(g, b)) / most);
+            r = low + ((dark >> 16 & 255) - low) * k;
+            g = low + ((dark >> 8 & 255) - low) * k;
+            b = low + ((dark & 255) - low) * k;
         }
         return vc.setColor((int) r, (int) g, (int) b, (int) a);
     }
