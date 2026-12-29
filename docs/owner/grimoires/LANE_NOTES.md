@@ -1149,3 +1149,7 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - `previews/epic_sealing_ultimate_2.mp4`, draft `drafts/magic_epic/sealing/` (1,440 faces, no new textures). At most three cubes, rings and chains. To come: glass stays in the walls, fewer links at crush 2 and 3.
 - To wire (see `wiring.md`): the wind-up picture as one piece with its age, one release picture of 55 ticks without the two extra ones, size 4 (boss 14), flash behind the flashing-effects setting.
 - Question for the owner: should the cube pull everyone inside to its middle? Today whoever stands at the edge ends up outside the closed cube.
+
+## Right click and sneak + right click of the weapons (`item/WeaponClicks`)
+- **FIXED for all magic weapons at once.** Causes and the table per weapon: `weapon_clicks.md`. Main one: with your own grimoire in the off hand the right click did nothing; and the sneak technique was locked while the first one recharged.
+- Setting `weaponClicks.reliable` (`weapon-clicks-server.toml`, false = the old way). Admin `/multiverse weaponclick check|reset <player>`. Self-test `weaponclick.rules`. Not seen in a game.

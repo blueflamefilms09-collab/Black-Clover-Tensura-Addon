@@ -93,6 +93,7 @@ public final class MultiverseCommands {
         root.then(com.newuniverse.nusmp.guide.GuideBook.node());                                                            // 7.9.0: /multiverse guidebook give|reset (admin)
         root.then(com.newuniverse.nusmp.hall.HallServer.admin());                                                            // 7.52.0: /multiverse hall_grimoires
         root.then(com.newuniverse.nusmp.realm.RealmCommand.node());                                                          // 5.33.0: /multiverse realm status|enter|home|tear|boss
+        root.then(com.newuniverse.nusmp.item.WeaponClicks.node());   // /multiverse weaponclick check|reset <player> (admin)
         root.then(com.newuniverse.nusmp.book.AshTraps.node());   // /multiverse ashtraps list | clear <player> | age <player> <seconds> (admin)
         root.then(com.newuniverse.nusmp.book.ArmourTimes.node());   // /multiverse armour left <player> | set <player> <seconds> (admin)
         root.then(com.newuniverse.nusmp.book.guard.AutoGuards.node());   // /multiverse autoguard force|test <player> (admin)
