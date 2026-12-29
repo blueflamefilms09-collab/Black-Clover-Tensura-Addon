@@ -165,7 +165,8 @@ final class TrioShots {
             VfxManager.get().clear();
             SolidSpells.setFlowing(!f[0].startsWith("old_"));
             com.newuniverse.nusmp.vfx.SpellArts.show(f[0].startsWith("new_") ? com.newuniverse.nusmp.vfx.SpellArts.arts() : java.util.Set.of());
-            run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "multiverse functions aim true", "tp @s " + (real ? "200 -60 200 0 " + (what.matches(".*:(frozen_ground|cage_of_infinite_hail|jotunns_ice_floe|thunderstorm_field|rising_salim)") ? 13 : 5)      // a field lies at the foe's feet, not behind it
+            if (p.isDeadOrDying()) { p.respawn(); mc.setScreen(null); return 30; }                  // the page before killed the camera: back first, then the scene
+            run(mc, f[0].startsWith("night_") ? "time set midnight" : "time set noon", "effect clear @s", "multiverse functions aim true", "execute in minecraft:overworld run tp @s " + (real ? "200 -60 200 0 " + (what.matches(".*:(frozen_ground|cage_of_infinite_hail|jotunns_ice_floe|thunderstorm_field|rising_salim)") ? 13 : 5)      // a field lies at the foe's feet, not behind it
                      : zone ? "200 -58 199.5 0 18" : "202.5 -60 201 0 4"));
             if (real) target(mc, what.endsWith(":soul_bind") || what.endsWith(":spike_snare") || what.endsWith(":unopening_red_room") || what.endsWith(":bubble_trap") || what.endsWith(":quicksand_tomb") || what.endsWith(":mist_prison") || what.endsWith(":ice_prison") || what.endsWith(":steel_coffin") || what.endsWith(":keyhole_prison") || what.endsWith(":grasping_hands") || what.endsWith("_smoke_prison") || what.endsWith(":coiling_serpent"));                                  // a binding is refused on a villager
             mc.options.setCameraType(what.startsWith("back:") ? CameraType.THIRD_PERSON_BACK : what.startsWith("front:") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
