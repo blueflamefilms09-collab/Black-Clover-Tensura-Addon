@@ -38,18 +38,14 @@ def crown(w=256, h=88):
             p.disc(x+d, top, r*1.35, .58, .8); p.disc(x+d-r*.3, top-r*.35, r*.7, .74, .85); p.disc(x+d-r*.45, top-r*.5, r*.28, .97, .95)
             for q in range(2): t = top-h*(.08+.12*g.random()); p.disc(x+d+(g.random()-.5)*r*4, max(4, t), r*(.3+.3*g.random()), .66, .7)
     return p.done()
-def steam(s, w, h):
-    """one rising curl of steam, as a cook would draw it: a long S that rolls up at its head"""
-    loose.W = STEAM; g = np.random.default_rng(s); p = Page(w, h); side = 1 if s % 2 else -1
-    for i in range(170):
-        off = (g.random()-.5); f0 = .55*g.random(); f1 = min(1, f0+.25+.3*g.random()); P = []
-        for k in range(14):
-            f = f0+(f1-f0)*k/13; thick = w*.15*math.sin(math.pi*min(1, f*1.05+.04))**.7
-            if f < .62: q = f/.62; x = w*(.5+side*.20*math.sin(q*4.4)); y = h*(.97-.60*q); nx, ny = 1, .1
-            else: q = (f-.62)/.38; a = q*5.2; r = w*.24*(1-.62*q); x = w*(.5+side*.20*math.sin(4.4))-side*w*.24*(1-1)+side*(math.sin(a)*r+0); y = h*.37-(1-math.cos(a))*r*1.0; nx, ny = side*math.sin(a+1.57), -math.cos(a+1.57)
-            P.append((x+nx*off*thick, y+ny*off*thick))
-        p.hair(P, .80-.34*off*side+.12*(g.random()-.5), 1.5, .34+.6*(1-abs(off)*1.5)*g.random()**.5)
-    return p.done()
+def steam(k, w=128, h=256):
+    """one breath of steam, see-through: a broad soft plume that sways, thick below its head, torn open by two swirls"""
+    from PIL import ImageFilter
+    g = np.random.default_rng(20+k); y, x = np.mgrid[0:h, 0:w]; f = 1-y/h
+    def cloud(s, sx=1): a = Image.fromarray((g.random((h//s+3, w*sx//s+3))*255).astype(np.uint8)).resize((w, h), Image.BICUBIC); return np.asarray(a, float)/255
+    n = .5*cloud(48)+.32*cloud(22)+.18*cloud(10); mid = w*(.5+.13*np.sin(f*5+k*1.6)); wide = w*(.13+.24*np.sin(np.pi*np.clip(f*.92+.04, 0, 1))**.8); d = (x-mid+(n-.5)*w*.34)/wide
+    a = np.exp(-d**2*1.5)*np.clip(f*4, 0, 1)*np.clip((1-f)*3.2, 0, 1); a *= np.clip(.25+1.7*(n-.22), 0, 1); shade = np.clip(.5-.35*d+.5*(n-.5), 0, 1)
+    rgb = np.array((214, 218, 232))*(1-shade[..., None])+np.array((255, 253, 248))*shade[..., None]; return Image.fromarray(np.dstack([rgb, 255*np.clip(a*.95, 0, .8)]).astype(np.uint8), 'RGBA').filter(ImageFilter.GaussianBlur(1.6))
 def bits():
     """four scraps of food as coarse pixels: a crust, a tomato cube, a carrot slice, a leaf"""
     g = np.random.default_rng(8); y, x = np.mgrid[0:11, 0:11]-5.; r = np.hypot(x, y); jag = .8*g.random((11, 11)); out = np.zeros((22, 22, 4), np.uint8)
@@ -66,6 +62,7 @@ def shred(w, h, s=4):
     p.disc(w*.15, c, h*.26, .80, .95); p.disc(w*.15, c, h*.17, .96, 1)
     return p.done()
 if __name__ == '__main__':
-    f = sys.argv[1]; im = Image.open(f).convert('RGBA'); assert im.crop((0, 357, 1024, 447)).getbbox() is None and im.crop((640, 864, 768, 1024)).getbbox() is None
-    for a, x, y in ((cloth(), 0, 358), (broth(), 90, 358), (iron(), 180, 358), (crown(), 270, 358), (shred(200, 88), 528, 358), (shred(200, 88, 7), 730, 358), (bits(), 932, 358), (steam(1, 64, 160), 640, 864), (steam(2, 64, 160), 704, 864)): im.paste(Image.fromarray(a), (x, y))
+    f = sys.argv[1]; im = Image.open(f).convert('RGBA'); assert im.crop((0, 357, 1024, 447)).getbbox() is None
+    for a, x, y in ((cloth(), 0, 358), (broth(), 90, 358), (iron(), 180, 358), (crown(), 270, 358), (shred(200, 88), 528, 358), (shred(200, 88, 7), 730, 358), (bits(), 932, 358)): im.paste(Image.fromarray(a), (x, y))
     im.save(f, optimize=True)
+    o = Image.new('RGBA', (512, 256)); [o.paste(steam(k), (128*k, 0)) for k in range(4)]; o.save(f.replace('kit', 'own'), optimize=True)

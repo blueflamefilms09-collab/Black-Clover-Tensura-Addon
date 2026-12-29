@@ -99,7 +99,6 @@ if __name__ == '__main__':
     f = sys.argv[1]; im = Image.open(f).convert('RGBA'); assert im.crop((0, 448, 1024, 1024)).getbbox() is None
     put = lambda a, x, y: im.paste(Image.fromarray(a), (x, y))
     for k in range(4): put(boll(31+k), 192*k, 448)
-    put(fleece(), 768, 448); put(wisp(1, 320, 96), 0, 640); put(wisp(2, 320, 96), 320, 640); put(yarn(), 648, 656); put(fringe(), 0, 736); put(hairs(4), 512, 736); put(hairs(9), 640, 736)
+    put(wisp(1, 320, 96), 0, 640); put(wisp(2, 320, 96), 320, 640); put(yarn(), 648, 656); put(fringe(), 0, 736); put(hairs(4), 512, 736); put(hairs(9), 640, 736)
     for k in range(4): put(pad(61+k), 160*k, 864)
-    put(plush(), 768, 768)
     im.paste((255,255,255,255), (768, 720, 784, 736)); im.save(f, optimize=True)

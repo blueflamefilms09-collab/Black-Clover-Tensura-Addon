@@ -1,0 +1,19 @@
+"""lay.py folder x y : moves a small 256 sheet of dishes.py to x, y in the big sheet and its figures with it; lay.py head : the Glutton's head as a figure of its own, same pixels as the wolf"""
+import sys, glob, os; from PIL import Image; D = os.path.dirname(os.path.abspath(__file__)); K = D+'/tex/magic_kit_draft.png'; G = D+'/assets/anime_multiverse/paint_figures/'
+if sys.argv[1] == 'head':
+    rows = open(G+'food_wolf.txt').read().splitlines(); keep = (2, 3, 4, 5, 6); new = {j: i for i, j in enumerate(keep)}; b = [r.split() for r in rows if r[0] == 'b']; n = 0
+    with open(G+'food_head.txt', 'w') as o:
+        for j in keep: r = b[j]; o.write(' '.join([r[0], r[1], str(new.get(int(r[2]), -1)), *r[3:]])+'\n')
+        for r in rows:
+            q = r.split(' ', 2)
+            if q[0] == 'q' and int(q[1]) in new: o.write('q %d %s\n' % (new[int(q[1])], q[2])); n += 1
+    print('food_head', n)
+else:
+    d, x, y = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); s = Image.open(K).convert('RGBA'); assert s.crop((x, y, x+256, y+256)).getbbox() is None; s.paste(Image.open(D+'/'+d+'/dishes.png').convert('RGBA'), (x, y)); s.save(K, optimize=True)
+    for f in glob.glob(D+'/'+d+'/*.txt'):
+        with open(G+os.path.basename(f), 'w') as o:
+            for r in open(f):
+                q = r.split()
+                if q[0] == 'q':
+                    for i in range(4): q[5+i*5] = '%.5f' % ((x+float(q[5+i*5])*256)/1024); q[6+i*5] = '%.5f' % ((y+float(q[6+i*5])*256)/1024)
+                o.write(' '.join(q)+'\n')

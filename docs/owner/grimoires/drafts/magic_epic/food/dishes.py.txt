@@ -1,0 +1,48 @@
+"""The table of Food Magic: dishes, covers and cutlery, blocky pixel models built, lit and baked in Blender through spell_lib; colours and brush are those of models.py (dishbase.py). python dishes.py A|B out : a small sheet of 256 x 256, moved into the big one by lay.py"""
+import sys; from dishbase import *; import spell_lib
+R.update({'china': ramp('8F96B0 BBC2D4 DDE2EC F2F4F8 FFFFFF FFFFFF'), 'glaze': ramp('5A220C 8E3C10 BE601A E08A2C F8B850 FFE096'), 'steak': ramp('3A140E 64261A 8E3C22 B65A30 DE8A4C FFC68A'), 'yolk': ramp('C46A0C EE981C FFBE34 FFD862 FFF0A8'), 'cream': ramp('C8A890 E6D0B8 F8EAD6 FFF8EC FFFFFF'), 'berry': ramp('6A0E22 A01A30 D43444 F4685E FFB49A'), 'pea': ramp('2C5A1C 46862A 6CB43C 9CD85C D4F49C'), 'moon': ramp('A8741C DCA83A FCD868 FFEE9E FFFBD8'), 'gold': ramp('6A4210 A87420 DCA83A F8D468 FFF2B0'), 'wax': ramp('B8A890 DCD0B8 F4ECD8 FFFAEE'), 'flame': ramp('F06A14 FF9A24 FFC848 FFEE96 FFFFE4'), 'cocoa': ramp('2A120C 4A2014 703420 9A5030 C87C50')})
+_q = spell_lib.paint; GLOSS = ('glaze', 'steak', 'yolk', 'berry', 'pea', 'soup', 'red', 'cocoa', 'gold', 'moon', 'chili', 'syrup')
+def paint3(f, light):
+    out = _q(f, light); h, w = light.shape; m = f['mat']; y, x = np.mgrid[0:h, 0:w]; g = seed(f['id'], 5)
+    def put(v, push=.6): k = np.clip(v+(light-.62)*push, 0, .999)*len(R[m]); return R[m][k.astype(int)].copy()
+    if m in GLOSS:      # warm and wet: soft mottling, a sharp square gleam up at the left, a second small one
+        v = .54+.22*(noise(g,h,w,5)-.5)+.10*(noise(g,h,w,2)-.5)-.12*(y > h-2)*(f['side'] not in ('top', 'bottom')); q = min(h, w); a, b = (x-w*.16)/max(q*.30, 2), (y-h*.18)/max(q*.14, 1); v = np.where((a >= 0) & (a < 1) & (b >= 0) & (b < 1), .97, v)
+        if q > 8: v = np.where((np.abs(x-w*.62) < 1.1) & (np.abs(y-h*.30) < 1.1), .92, v)
+        if m == 'steak' and f['side'] == 'top': v -= .26*(((x+y) % 9) < 2)                                # marks of the grill
+        out = put(v)
+    elif m == 'china': edge = np.minimum(np.minimum(x, w-1-x), np.minimum(y, h-1-y)); out = put(.74+.05*(noise(g,h,w,6)-.5))
+    elif m == 'cream': out = put(.72+.16*np.sin(x*.9))
+    elif m == 'silver' and f['side'] in ('front', 'left', 'right', 'back') and h > 8: out = put(.52+.42*np.exp(-((x/w-.24)/.09)**2)+.16*np.exp(-((x/w-.70)/.05)**2)-.20*(y > h-3))      # polished: two upright gleams
+    return out
+spell_lib.paint = paint3
+def round_(b, y, r, h, mat, z=0, x=0, n=2):
+    """a round thing of boxes: n boxes crossed"""
+    if n == 2: bx(b, x, y, z, 2*r, h, 1.24*r, mat); bx(b, x, y+.02, z, 1.24*r, h, 2*r, mat); bx(b, x, y+.04, z, 1.66*r, h, 1.66*r, mat)
+    else: bx(b, x, y, z, 2*r, h, 1.1*r, mat); bx(b, x, y+.02, z, 1.1*r, h, 2*r, mat)
+def one(n): model(n); return bone('root', -1, 0, 0, 0)
+if sys.argv[1] == 'A':
+    # a silver platter, 16 wide, top at y 1.1; also a plate for one (big things are made at half size and drawn twice as large)
+    p = one('food_tray'); round_(p, 0, 6, .6, 'silver', n=1); round_(p, .5, 8, .6, 'silver')
+    # its cover, a polished dome with a knob; foot at 0
+    p = one('food_lid'); round_(p, 0, 6.2, .8, 'silver', n=1); bx(p, 0, 0, 0, 10, 3.6, 10, 'silver'); bx(p, 0, 3.6, 0, 7.6, 2, 7.6, 'silver'); bx(p, 0, 5.6, 0, 4.2, 1, 4.2, 'silver'); bx(p, 0, 6.6, 0, 1, 1, 1, 'gold'); bx(p, 0, 7.4, 0, 2, 1.6, 2, 'gold')
+    # one hot meal: white plate, steak, fried egg on it, peas, mashed potato
+    p = one('food_meal'); round_(p, 0, 9, 1.2, 'china', n=1); bx(p, 1, 1.2, .6, 9.4, 3, 7, 'steak', rot=(0, 14, 0)); bx(p, 1.4, 4.2, .4, 7, .8, 5.6, 'cream', rot=(0, -8, 0), art='plain'); bx(p, 1.8, 4.8, .4, 3, 1.6, 3, 'yolk'); bx(p, -5.6, 1.2, 1.6, 3.4, 2.4, 4, 'cream'); bx(p, -5.4, 3.6, 1.4, 1.8, 1, 1.8, 'yolk')
+    for x, z in ((-4, -3.6), (-1.6, -4.8), (1, -5), (-2.6, -2.8)): bx(p, x, 1.2, z, 1.8, 1.8, 1.8, 'pea', rot=(0, x*20, 0))
+    # a roast bird on parsley, paper frills on its legs
+    p = one('food_roast'); bx(p, 0, 0, 0, 16, 1.6, 12, 'leaf', rot=(0, 10, 0)); bx(p, 0, 1, 0, 11, 8.4, 12, 'glaze'); bx(p, 0, 7.6, 1, 8, 3, 8.6, 'glaze'); bx(p, 0, 3, 7, 6, 5, 3, 'glaze')
+    for s in (-1, 1): bx(p, s*6.6, 2, -1.4, 3.6, 6, 7, 'glaze', rot=(18, 0, 0)); bx(p, s*6.6, 5.4, -7.4, 2, 2, 6, 'cream', rot=(-24, 0, 0)); bx(p, s*6.6, 7.6, -10.4, 3, 3, 2, 'china', rot=(-24, 0, 0)); bx(p, s*6.4, 4, 4.6, 2.4, 3, 5, 'glaze', rot=(-16, 0, 0))
+    # a strawberry cake of two floors
+    p = one('food_cake'); bx(p, 0, 0, 0, 13, 5, 13, 'cream'); bx(p, 0, 2, 0, 13.4, 1.2, 13.4, 'berry', art=None); bx(p, 0, 5, 0, 8.6, 4, 8.6, 'cream'); bx(p, 0, 9, 0, 3, 3, 3, 'berry'); bx(p, 0, 11.8, 0, 2, .8, 2, 'leaf')
+    for x, z in ((-5, -5), (5, -5), (-5, 5), (5, 5)): bx(p, x, 5, z, 2.4, 2.2, 2.4, 'berry')
+    # a bowl of soup
+    p = one('food_bowl'); bx(p, 0, 0, 0, 6, 1.4, 6, 'red'); round_(p, 1.2, 6.4, 4.2, 'red', n=1); round_(p, 5.0, 5.4, .9, 'soup', n=1); bx(p, 1.4, 5.8, .8, 2.4, .8, 2.4, 'cream', rot=(0, 30, 0)); bx(p, -2, 5.8, -1, 1.6, .9, 1.6, 'pea')
+    # a candlestick
+    p = one('food_candle'); bx(p, 0, 0, 0, 6, 1.2, 6, 'gold'); bx(p, 0, 1.2, 0, 2, 3, 2, 'gold'); bx(p, 0, 4, 0, 4, 1, 4, 'gold'); bx(p, 0, 5, 0, 2.4, 7, 2.4, 'wax'); bx(p, 0, 12, 0, 1.4, 2.6, 1.4, 'flame', art='plain')
+    # a paper moon with a nightcap, asleep; middle at 0, 13 high
+    p = one('food_moon')
+    for x, y, w, h in ((-2, -6, 5.6, 2), (-3.7, -4.6, 4, 3), (-4.7, -2, 4, 4.6), (-3.7, 2, 4, 3), (-2, 4.5, 5.6, 2), (1.2, -5.6, 2.6, 1.6), (1.2, 4.7, 2.6, 1.6)): bx(p, x, y, 0, w, h, 2.6, 'moon')
+    bx(p, -3.2, .8, 1.4, 1.6, .5, .4, 'ink'); bx(p, -2.7, -1.2, 1.5, 1, .5, .4, 'ink'); bx(p, -2.3, -.5, 0, 1.6, 1.6, 2, 'moon'); bx(p, -4.5, -1.1, 1.4, 1, .8, .3, 'berry', art='plain')
+    bx(p, -3, 6, 0, 5, 1.2, 3.4, 'white'); bx(p, -3.5, 7, 0, 3.8, 2, 2.6, 'cap', rot=(0, 0, 12)); bx(p, -5.5, 7.7, 0, 2.6, 1.8, 2, 'cap', rot=(0, 0, 40)); bx(p, -7, 6, 0, 1.8, 1.8, 1.8, 'white')
+    # a table knife: middle at 0, point to +z, 64 long, blade upright
+    p = one('food_knife'); bx(p, 0, -3, -23, 3.4, 6, 17, 'wood'); bx(p, 0, -3.4, -31.4, 4, 6.8, 2.4, 'gold'); bx(p, 0, -3.6, -13.8, 4.4, 7.2, 2.4, 'gold'); bx(p, 0, -4.4, 5, 1.8, 9.4, 35, 'silver'); bx(p, 0, -2.6, 25, 1.7, 7.6, 7, 'silver'); bx(p, 0, .4, 29.6, 1.6, 4.4, 4, 'silver')
+finish(sys.argv[2], 'dishes', 256)

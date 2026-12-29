@@ -1,3 +1,9 @@
 glutton_s_banquet FOOD_MAW=hide FOOD_FX2=front:60 FOOD_FX3=burst
 ultimate_food FOOD_FX2=zone:190 FOOD_MAW=burst:60 FOOD_FX3=hide
 fork_skewer FOOD_FX1=cast FOOD_FX3=burst
+mana_munch FOOD_FX1=cast FOOD_FX3=burst*1.7
+midnight_feast FOOD_FX2=front:100 FOOD_FX3=burst
+silver_platter FOOD_FX2=front:100 FOOD_FX3=burst
+hearty_meal FOOD_FX2=front:40 FOOD_FX3=burst
+gluttons_banquet FOOD_MAW=frontburst:40
+gourmets_bite FOOD_MAW=frontburst:20
