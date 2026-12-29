@@ -961,7 +961,7 @@ plating_restoration COPPER_FX2=zone COPPER_FX1=cast COPPER_FX3=burst:40
 spark_coil COPPER_FX1=cast COPPER_FX3=burst*1.5
 voltaic_pulse COPPER_FX3=burst*1.2:26
 lightning_rod COPPER_FX2=zone*1.6 COPPER_FX3=burst*1.2 MAGIC_CIRCLE_EXPLOSION=hide
-ultimate_copper COPPER_FX2=hide COPPER_FX3=hide +front~s:182
+ultimate_copper MAGIC_CIRCLE_EXPLOSION=hide COPPER_FX2=hide COPPER_FX3=hide +front~s:182
 @ soul book_soul
 attribute_bolt SOUL_FX3=burst*2.6 +cast@24:18
 attribute_cut SOUL_FX1=cast
@@ -1064,7 +1064,7 @@ doom_s_gate KEY_FX2=frontburst KEY_FX1=cast:30 KEY_FX3=frontburst
 gate_of_keys KEY_FX3=burst
 key_guard KEY_FX3=frontburst
 lock_pick KEY_FX1=cast KEY_FX2=frontburst*1.6:24
-ultimate_key SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+ultimate_key KEY_FX2=hide KEY_FX3=hide SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
 @ copy book_copy
 echo_bolt +cast@24:22
 copy MIRROR_PANE=frontburst:40
@@ -1081,7 +1081,7 @@ copycat_pounce IMITATION_FX1=cast:26
 hall_of_echoes IMITATION_FX3=zone*3:88! MAGIC_CIRCLE=hide
 chorus_of_copies IMITATION_FX3=zone*3:40
 perfect_reproduction IMITATION_FX3=zone*3:48
-ultimate_copy SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+ultimate_copy MIRROR_SHATTER=hide MIRROR_FRAME=hide SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
 @ corundum book_corundum
 corundum_strike CORUNDUM_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
 ruby_shards CORUNDUM_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
@@ -1132,7 +1132,7 @@ created_steed WIKI_MAGIC_CAST=cast:20
 created_cage WIKI_MAGIC_FIELD=zone*3:80! MAGIC_CIRCLE=hide
 created_repairs ELF_CIRCLE=front*3:40
 created_colossus WIKI_MAGIC_BURST=front*3:44
-ultimate_creation SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+ultimate_creation ALCHEMY_CIRCLE=hide WEAPON_CONSTRUCTS=hide DREAM_MANIFEST=hide MAGIC_CIRCLE_EXPLOSION=hide SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
 @ kotodama book_kotodama
 halt KOTO_WORDS=cast KOTO_AURA=zone*6:40 KOTO_SHATTER=burst
 shatter KOTO_WORDS=cast KOTO_SHATTER=cast*0.5 +zone*6:36
@@ -1150,7 +1150,7 @@ cower KOTO_WORDS=cast KOTO_AURA=zone*6:50
 banish KOTO_WORDS=cast KOTO_AURA=zone*6:36 KOTO_SHATTER=burst*2
 reverse KOTO_WORDS=cast KOTO_AURA=zone*6:180
 drain KOTO_WORDS=cast KOTO_SHATTER=cast*0.5:28 +zone*4:36
-ultimate_kotodama SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+ultimate_kotodama KOTO_AURA=hide KOTO_SHATTER=hide SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
 @ crystal book_crystal
 crystal_strike CRYSTAL_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
 crystal_shards CRYSTAL_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
@@ -1206,20 +1206,20 @@ ultimate_stone EARTHFAM_ZONE=hide BOSS_STONE_COLUMN=hide EARTHFAM_BURST=hide +fr
 @ permeation book_permeation
 attribute_bolt WIKI_MAGIC_CAST=cast WIKI_MAGIC_BURST=burst*2
 attribute_cut WIKI_MAGIC_CAST=cast:22
-attribute_field WIKI_MAGIC_FIELD=hide MAGIC_CIRCLE=hide +zone@24*4.5:80
-attribute_domain WIKI_MAGIC_BURST=hide +zone@24*7:44
-attribute_guard WIKI_MAGIC_FIELD=hide +zone*1.6:180
-phase_step PERMEATION_FX3=burst +zone*1.2:60 !prop
-phase_through PERMEATION_FX3=frontburst !prop
-permeating_strike PERMEATION_FX1=cast:14 PERMEATION_FX3=frontburst*1.5 !prop
-ghost_zone PERMEATION_FX2=zone
-magic_slip PERMEATION_FX3=frontburst*1.2:36
-seeping_touch PERMEATION_FX1=cast:24
-vanish_from_sight PERMEATION_FX3=hide +zone*1:40
-unseen_creation PERMEATION_FX1=cast:16 WIKI_MAGIC_BURST=burst*3.5
-seepage_trap PERMEATION_FX2=cast
-permeation_hollow_beam PERMEATION_FX1=cast:26
-ultimate_permeation SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+attribute_field WIKI_MAGIC_CAST=hide WIKI_MAGIC_FIELD=hide MAGIC_CIRCLE=hide +zone@24*4.5:80
+attribute_domain WIKI_MAGIC_CAST=hide WIKI_MAGIC_BURST=hide +zone@24*7:44
+attribute_guard WIKI_MAGIC_CAST=hide WIKI_MAGIC_FIELD=hide +zone*1.6:180
+phase_step WIKI_MAGIC_CAST=hide PERMEATION_FX3=burst +zone*1.2:60 !prop
+phase_through WIKI_MAGIC_CAST=hide PERMEATION_FX3=frontburst !prop
+permeating_strike WIKI_MAGIC_CAST=hide PERMEATION_FX1=cast:14 PERMEATION_FX3=frontburst*1.5 !prop
+ghost_zone WIKI_MAGIC_CAST=hide PERMEATION_FX2=zone
+magic_slip WIKI_MAGIC_CAST=hide PERMEATION_FX3=frontburst*1.2:36
+seeping_touch WIKI_MAGIC_CAST=hide PERMEATION_FX1=cast:24
+vanish_from_sight WIKI_MAGIC_CAST=hide PERMEATION_FX3=hide +zone*1:40
+unseen_creation WIKI_MAGIC_CAST=hide PERMEATION_FX1=cast:16 WIKI_MAGIC_BURST=burst*3.5
+seepage_trap WIKI_MAGIC_CAST=hide PERMEATION_FX2=cast
+permeation_hollow_beam WIKI_MAGIC_CAST=hide PERMEATION_FX1=cast:26
+ultimate_permeation WIKI_MAGIC_CAST=hide PERMEATION_FX2=hide PERMEATION_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
 @ switching book_switching
 attribute_bolt WIKI_MAGIC_CAST=cast WIKI_MAGIC_BURST=burst*3
 attribute_cut WIKI_MAGIC_CAST=cast:24
@@ -1236,7 +1236,7 @@ up_down_switch WIKI_MAGIC_BURST=zone*3:40 WIKI_MAGIC_CAST=cast
 switching_tangle_field WIKI_MAGIC_FIELD=hide MAGIC_CIRCLE=hide WIKI_MAGIC_CAST=cast +front@24*5:84
 shuffling_barrage WIKI_MAGIC_CAST=cast:20 WIKI_MAGIC_BURST=frontburst*4:18
 grand_reversal WIKI_MAGIC_BURST=burst*1.6:36 WIKI_MAGIC_FIELD=zone*3:60 WIKI_MAGIC_CAST=hide
-ultimate_switching SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+ultimate_switching WIKI_MAGIC_FIELD=hide SPACE_CRACK=hide SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
 @ smoke book_smoke
 attribute_bolt SMOKE_FX1=cast:24 SMOKE_FX3=burst SMOKE_FX2=zone*1.5
 attribute_cut !prop SMOKE_FX3=front*6
@@ -1271,7 +1271,7 @@ pressure_point_jab BODY_FX1=cast BODY_FX3=burst*2.4
 adrenaline_surge BODY_FX3=hide +zone*1.6:60
 second_wind BODY_FX3=zone*3
 titan_shockwave BODY_FX2=front*3
-ultimate_body SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+ultimate_body BODY_FX2=hide BODY_FX3=hide SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
 @ rock book_rock
 attribute_bolt !prop EARTHFAM_CAST=hide EARTHFAM_BURST=burst +cast@24:17
 attribute_cut EARTHFAM_BURST=front!*17:36
@@ -1640,7 +1640,7 @@ spell_severing_curse CURSE_WARDING_FX1=cast CURSE_WARDING_FX3=burst*2
 quickening_curse CURSE_WARDING_FX3=burst
 detonation_hex CURSE_WARDING_FX3=burst
 rune_field MAGIC_CIRCLE=hide CURSE_WARDING_FX2=zone!*3:105
-ultimate_cursewarding CURSE_WARDING_FX2=hide CURSE_WARDING_FX3=hide +front~s:282
+ultimate_cursewarding MAGIC_CIRCLE_EXPLOSION=hide CURSE_WARDING_FX2=hide CURSE_WARDING_FX3=hide +front~s:282
 @ mud book_mud
 attribute_bolt MUD_FX1=cast MUD_FX3=burst*2
 attribute_cut MUD_FX1=cast
