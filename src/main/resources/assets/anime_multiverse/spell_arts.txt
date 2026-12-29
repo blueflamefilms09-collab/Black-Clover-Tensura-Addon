@@ -362,20 +362,6 @@ sleeping_sheep_strike !prop +run@18>:60
 sheep_cook !prop +zone~s:110
 sheep_bondage !prop +run@16>:100
 cotton_cloud !prop +zone~s:300
-@ star book_star
-star_shot STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
-starfall STAR_MAGIC=zone*3
-constellation STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
-comet STAR_MAGIC=cast!
-star_shield SPIRIT_AURA=hide +zone:200
-supernova STAR_MAGIC=zone*3
-twinkle_dart STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*2
-star_beam STAR_MAGIC=cast
-star_chain STAR_MAGIC=cast
-orbit_barrage STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
-stardust_field STAR_MAGIC=zone*3
-ultimate_star BORN_NOVA=hide STAR_MAGIC=hide LIGHT_FLARE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:60
-meteor_swarm !prop STAR_MAGIC=hide MAGIC_CIRCLE_EXPLOSION=hide +zone@24*2.6:70
 @ world_tree book_world_tree
 mistilteinn_seed TREE_ROOTS=zone*1.5:60 TREE_DRAIN=cast
 root_bind TREE_ROOTS=front*1.5 TREE_DRAIN=cast
@@ -547,3 +533,27 @@ lullaby_blossom PLANT_FX2=zone +cast@16>:40
 ultimate_plant PLANT_FX2=hide PLANT_FX3=hide +front~s:282
 mimosa_princess_healing_robe PLANT_FX1=cast:40 PLANT_FX3=burst:160 PLANT_FX2=hide
 blossom_dress PLANT_FX3=burst:34
+@ star book_star
+star_shot STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+starfall STAR_MAGIC=zone*3
+constellation STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+comet STAR_MAGIC=cast!
+star_shield SPIRIT_AURA=hide +zone:200
+supernova STAR_MAGIC=zone*3
+twinkle_dart STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+star_beam STAR_MAGIC=cast
+star_chain STAR_MAGIC=cast
+orbit_barrage STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+stardust_field STAR_MAGIC=zone*3
+ultimate_star BORN_NOVA=hide STAR_MAGIC=hide LIGHT_FLARE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:60
+meteor_swarm !prop STAR_MAGIC=hide MAGIC_CIRCLE_EXPLOSION=hide +zone@24*2.6:70
+star_seed STAR_NODE=cast
+star_conjunction STAR_CONJ=cast STAR_MAGIC=cast
+quartile_scutum !prop STAR_LINK=hide +frontburst~s
+quintile_atrum_scutum !prop STAR_LINK=hide +frontburst~s
+quartile_hasta STAR_LINK=cast:9 STAR_LANCE=cast:24 MAGIC_CIRCLE_EXPLOSION=hide
+quintile_atrum_hasta STAR_LINK=cast:9 STAR_LANCE=cast:24 MAGIC_CIRCLE_EXPLOSION=hide
+quartile_flagellum STAR_WHIP=cast:22 STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=hide
+quintile_atrum_flagellum STAR_WHIP=cast:22 MAGIC_CIRCLE_EXPLOSION=hide
+never_never_land STAR_MAGIC=zone*3.1:100
+black_neverland STAR_DOME=zone*2
