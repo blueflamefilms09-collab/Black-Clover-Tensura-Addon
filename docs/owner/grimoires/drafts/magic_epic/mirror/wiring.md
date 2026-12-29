@@ -25,3 +25,20 @@ Rows. "zone" is drawn from his feet, "cast" from where the effect starts to its 
 - All mirrors stand level on the ground of the caster. When he aims steeply up or down, the cast pages tilt with the aim: keep the frames upright (turn only the ray) when wiring.
 - The foe in the glass is a plain brown figure as in the film: in the game draw the real foe's skin or a dark body of its size.
 - Own eyes are told by the distance of the eye from the caster (`own`): the game should hand over "first person" itself.
+
+## The four pages of his with unconfirmed names, and the seven basic ones
+New figures: mirror_{wood,iron,pane,wood_hand,clamp,blade,dragon_head,dragon_neck}, garb_{chest,arm,leg,head}. All share the one sheet (435 of 512 rows used). Pages from `shard_shot` on use the plain colours (`light(true)`); that switch is static, so set it at the start of every drawing, as `paint` does.
+- `mirrors_slash`: five casts are sent now, one per blade. Draw ONE cast of 16 ticks along the look and hide the other four and the blade props. Damage stays at tick 0; the cut is through by tick 4.
+- `mirrors_meteorite`: `zone` at the aim point, 66 ticks (r 4.5; 14 + 4 per blade + 20), plus per blade one `burst` of 32 ticks sent 8 ticks BEFORE its hit. The burst of 24 ticks sent now at the hit shows only the impact (works, but no fall). Hide the blade props.
+- `mirrors_meteor_dragon`: `MIRROR_RAY=cast` 30 ticks; hide MIRROR_SHATTER and the vanilla explosion. All damage at tick 0, the head arrives at tick 8. Not changed.
+- `glass_garb`: `zone` for the 400 ticks; it must follow him and turn with his BODY. The pieces stand still like the figure in the film: for the game hang them on the parts of the player model (body, arms, legs, head) as a layer. The bracer in first person needs the hand hook. It replaces the MirrorAura look for this page; whether the 5 seconds of garb after every other mirror page use it too is open. A returned shot: `MIRROR_FX1=cast` 10 ticks.
+- `shard_shot`: `cast` 24 ticks, 1.6 blocks a tick, ended at the hit (the hand mirror may go on), then `burst` 17-20 ticks at the hit.
+- `glint_flash`: `burst` 24 ticks at the caster, p 1.33 (r 4). The beam goes once round in 8 ticks; blindness still falls at once.
+- `silver_backing`: `zone` 160 ticks, following him; the pool stays level. A flash on the back mirror for each thorns hit would need one burst; not drawn.
+- `prism_split`: `zone` 16 ticks and ONE cast with up to three places instead of three casts (three casts work, but draw the incoming ray three times). Hide the bolts' own trails.
+- `hall_of_mirrors`: `zone` 80 ticks at the aim point, r 5 (Dome.glass); hide MIRROR_FX3.
+- `mirror_array`: `zone`, power = number of mirrors left (3-5). When it is sent again after a loss, the old drawing must be ended first or both stand. Returned shot = `burst` under 22 ticks at the pane, x = the way out; lost mirror = `burst` 24 ticks. In first person the panes hang low so that they never cover the crosshair.
+- `ultimate_mirror`: the wind-up as ONE `zone` of 150 ticks (the three later sends hidden), ended at once if he is interrupted; then `burst` 60 ticks, p 7. The two echoes of 40 ticks hidden: the drawing has its own three rounds of rays.
+- `reflect_iris`: send the cage of the nearest foe with power 1 and those of the others with power below 1 (= simple picture, 6 foes together at most 1067 faces, without the six rays of 10 ticks sent with them). This replaces the remark about the three nearest above.
+- `mirrors_brigade`: from inside the copies are now seen from behind through pale glass. They need the caster's real skin, as in Real Double.
+Faces at most: see the report; none above 1700.

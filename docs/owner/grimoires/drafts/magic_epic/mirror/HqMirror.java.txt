@@ -6,16 +6,23 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Mirror Magic as Gauche fights with it. The glass is firm and shows what a flat mirror at that place would really show from where you stand: sky, ground, the caster, the foe, its own rays. So it moves when you move, and so does every splinter. */
 final class HqMirror extends MagicArt {
-    private static final String[] PAGES = {"large_reflect_refrain", "real_double", "full_reflection", "reflect_ray", "large_reflect_ray", "reflect_refrain", "double_reflect_refrain", "mirrors_brigade", "mirror_step", "reflect_iris"};
-    static final int WHITE = 0xFFFFFFFF, INK = 0xFF150A38, INDIGO = 0xFF3B1AA0, VIOLET = 0xFF8A3DFF, LILAC = 0xFFD9B8FF, ROSE = 0xFFFF6AD8, DUST = 0xFFB9B2C6, MUD = 0xFF7E748C;
+    private static final String[] PAGES = {"large_reflect_refrain", "real_double", "full_reflection", "reflect_ray", "large_reflect_ray", "reflect_refrain", "double_reflect_refrain", "mirrors_brigade", "mirror_step", "reflect_iris", "mirrors_slash", "mirrors_meteorite", "mirrors_meteor_dragon", "glass_garb", "shard_shot", "glint_flash", "silver_backing", "prism_split", "hall_of_mirrors", "mirror_array", "ultimate_mirror"};
+    static final int WHITE = 0xFFFFFFFF; static int INK, INDIGO, VIOLET, LILAC, ROSE, DUST, MUD, TINT, DEEP;
+    /** Gauche's light is violet; the light of the pages everybody can use is ordinary daylight, silver and white. */
+    private static boolean PALE; private static void light(boolean plain) { PALE = plain;
+        INK = plain ? 0xFF2C333C : 0xFF150A38; INDIGO = plain ? 0xFF9FB4C8 : 0xFF3B1AA0; VIOLET = plain ? 0xFFC6D4E0 : 0xFF8A3DFF; LILAC = plain ? 0xFFF0F6FB : 0xFFD9B8FF; ROSE = plain ? 0xFFFFF1C4 : 0xFFFF6AD8; DUST = plain ? 0xFFC4C2BA : 0xFFB9B2C6; MUD = plain ? 0xFF8A867C : 0xFF7E748C; TINT = plain ? 0xFFC2CCD2 : 0xFFBDB4DC; DEEP = plain ? 0xFF1C242C : 0xFF1C1236;
+    }
+    private static final int PLAIN_FROM = 14;
     static final float TAU = 6.2832f, PI = 3.1416f;
     static final int KIT = NAMES.length - 1;
     static float G = -1.47f;
-    private static final PaintFigure TALL = new PaintFigure("mirror_tall", KIT), PLAIN = new PaintFigure("mirror_tall_s", KIT), TILE = new PaintFigure("mirror_tile", KIT), GATE = new PaintFigure("mirror_gate", KIT), DIAMOND = new PaintFigure("mirror_diamond", KIT), HAND = new PaintFigure("mirror_hand", KIT);
+    private static final PaintFigure TALL = new PaintFigure("mirror_tall", KIT), PLAIN = new PaintFigure("mirror_tall_s", KIT), TILE = new PaintFigure("mirror_tile", KIT), GATE = new PaintFigure("mirror_gate", KIT), DIAMOND = new PaintFigure("mirror_diamond", KIT), HAND = new PaintFigure("mirror_hand", KIT),
+        WOOD = new PaintFigure("mirror_wood", KIT), IRON = new PaintFigure("mirror_iron", KIT), RIVET = new PaintFigure("mirror_pane", KIT), OAK = new PaintFigure("mirror_wood_hand", KIT), CLAMP = new PaintFigure("mirror_clamp", KIT), BLADE = new PaintFigure("mirror_blade", KIT),
+        SKULL = new PaintFigure("mirror_dragon_head", KIT), SPINE = new PaintFigure("mirror_dragon_neck", KIT), CHEST = new PaintFigure("garb_chest", KIT), SLEEVE = new PaintFigure("garb_arm", KIT), SHIN = new PaintFigure("garb_leg", KIT), BROW = new PaintFigure("garb_head", KIT);
     @Override String[] pages() { return PAGES; }
-    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { G = -1.47f; switch (spell) { case 0 -> refrain(m, t, dur, len); case 3 -> shot(m, t, dur, len, p); case 4 -> column(m, t, dur, len, p); case 6 -> twice(m, t, dur, len); case 9 -> gaze(m, t, dur, len); default -> { return false; } } return true; }
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { G = 0.03f; switch (spell) { case 2 -> wall(m, t, dur); case 3 -> spinner(m, t, dur); case 5 -> triptych(m, t, dur); case 7 -> brigade(m, t, dur, r); case 8 -> gone(m, t, dur); case 9 -> eye(m, t, dur); default -> { return false; } } return true; }
-    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { G = -0.97f; switch (spell) { case 1 -> twin(m, dur < 30 ? t + 9 : t, dur < 30 ? dur + 9 : dur); case 2 -> thrown(m, t, dur, p, true); case 7 -> { catcher(m, t, dur); thrown(m, t, dur, p, false); } case 5 -> { if (dur < 22) thrown(m, t, dur, p, true); else { G = -1.62f; leaves(m, 0, t, clamp((t - dur + 5) / 5), 1, t); } } case 8 -> arrive(m, t, dur); case 9 -> cage(m, t, dur); default -> { return false; } } return true; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { G = -1.47f; light(spell >= PLAIN_FROM); switch (spell) { case 0 -> refrain(m, t, dur, len); case 3 -> shot(m, t, dur, len, p); case 4 -> column(m, t, dur, len, p); case 6 -> twice(m, t, dur, len); case 9 -> gaze(m, t, dur, len); case 10 -> fan(m, t, dur, len); case 12 -> dragon(m, t, dur, len, p); case 13 -> returned(m, t, dur, len, p); case 14 -> splinter(m, t, dur, len, p); case 17 -> split(m, t, dur, len, p); default -> { return false; } } return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { G = 0.03f; light(spell >= PLAIN_FROM); switch (spell) { case 2 -> wall(m, t, dur); case 3 -> spinner(m, t, dur); case 5 -> triptych(m, t, dur); case 7 -> brigade(m, t, dur, r); case 8 -> gone(m, t, dur); case 9 -> eye(m, t, dur); case 11 -> sky(m, t, dur, r); case 13 -> garb(m, t, dur); case 16 -> backing(m, t, dur); case 17 -> prism(m, t, dur); case 18 -> hall(m, t, dur, r); case 19 -> array(m, t, dur, r); case 20 -> endless(m, t, dur, r); default -> { return false; } } return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { G = -0.97f; light(spell >= PLAIN_FROM); switch (spell) { case 1 -> twin(m, dur < 30 ? t + 9 : t, dur < 30 ? dur + 9 : dur); case 2 -> thrown(m, t, dur, p, true); case 7 -> { catcher(m, t, dur); thrown(m, t, dur, p, false); } case 5 -> { if (dur < 22) thrown(m, t, dur, p, true); else { G = -1.62f; leaves(m, 0, t, clamp((t - dur + 5) / 5), 1, t); } } case 8 -> arrive(m, t, dur); case 9 -> { if (p < 1) far(m, t, dur); else cage(m, t, dur); } case 11 -> meteor(m, dur < 30 ? t + 8 : t, dur < 30 ? dur + 8 : dur, p); case 14 -> struck(m, t, dur, p); case 15 -> glint(m, t, dur, p); case 19 -> { if (dur < 22) thrown(m, t, dur, (m.eye(0) < 0 && Math.abs(m.eye(2)) < 1 ? 0.35f : 0.6f) * p, false); else lost(m, t, dur, p); } case 20 -> release(m, t, dur); default -> { return false; } } return true; }
 
     // ------------------------------------------------------------------ the glass
     /** The plane of the pane in hand: its middle, right, up and front, where the eye stands behind it, how far the eye is before it. */
@@ -52,7 +59,7 @@ final class HqMirror extends MagicArt {
     }
     private static final float[] AT = {-1, -0.42f, -0.12f, -0.012f, 0.012f, 0.16f, 0.45f, 1}; private static final int[] SEEN = {0xFF46663A, 0xFF5E8448, 0xFF86A46C, 0xFF5B7560, 0xFFEFEAFB, 0xFFB4C6F2, 0xFF7698E2, 0xFF4C6CC4};
     /** What lies in that direction: grass, a dark line of land, pale air, blue. The silver behind the glass makes it a little cooler than it is. */
-    private static int world(float x, float y, float z, float dim) { float e = y / Math.max(1e-4f, (float) Math.sqrt(x * x + y * y + z * z)); int i = 1; while (i < AT.length - 1 && e > AT[i]) i++; int c = blend(SEEN[i - 1], SEEN[i], (e - AT[i - 1]) / (AT[i] - AT[i - 1])); return blend(blend(c, 0xFFBDB4DC, 0.22f), 0xFF1C1236, dim); }
+    private static int world(float x, float y, float z, float dim) { float e = y / Math.max(1e-4f, (float) Math.sqrt(x * x + y * y + z * z)); int i = 1; while (i < AT.length - 1 && e > AT[i]) i++; int c = blend(SEEN[i - 1], SEEN[i], (e - AT[i - 1]) / (AT[i] - AT[i - 1])); return blend(blend(c, TINT, 0.22f), DEEP, dim); }
     private static final float[] H = {-99, 0, 0, 0, 0, 0, 0, 99}, BAND = {0, -0.50f, -0.13f, -0.013f, 0.013f, 0.17f, 0.52f, 0};
     /** Glass with an outline ({@code poly}, against the clock round 0,0): a ground edge that catches light, then the mirrored world in bands. */
     static boolean glass(MagicMesh m, float[] poly, int count, float edge, float dim) {
@@ -96,11 +103,11 @@ final class HqMirror extends MagicArt {
             float nx = o == null ? (j == 4 ? -dx : dx) : o[0] * s, ny = o == null ? (j == 4 ? -dy : dy) : o[1] * s, nz = o == null ? (j == 4 ? -dz : dz) : o[2] * s; int c0 = SIDES[j][0] * 3; if ((V[0] - K[c0]) * nx + (V[1] - K[c0 + 1]) * ny + (V[2] - K[c0 + 2]) * nz <= 0) continue;
             int ru = j == 0 ? u + d : j == 1 ? u + d + w + d : j == 2 ? u : j == 3 ? u + d + w : j == 4 ? u + d : u + d + w, rv = j < 4 ? v + d : v, rw = j < 2 || j > 3 ? w : d, rh = j < 4 ? h : d; boolean ok = true;
             for (int k = 0; k < 4; k++) { int q = SIDES[j][k] * 3; ok &= seen(k, K[q], K[q + 1], K[q + 2], (448 + ru + (k == 1 || k == 2 ? rw - 0.02f : 0.02f)) / 512f, (448 + rv + (k > 1 ? rh - 0.02f : 0.02f)) / 512f); } if (!ok) continue;
-            if (flat) for (int k = 0; k < 4; k++) { P[k * 4 + 2] = WU; P[k * 4 + 3] = WV; } n = 4; float t0 = j == 0 ? 1 : j == 4 ? 1 : 0.78f; int c = blend(INK, tone, t0); if (turnedOver()) flip(); within(IN, in); if (n > 2) lay(m, c, 0);
+            if (flat) for (int k = 0; k < 4; k++) { P[k * 4 + 2] = WU; P[k * 4 + 3] = WV; } n = 4; float t0 = j == 0 ? 1 : j == 4 ? 1 : 0.78f; int c = blend(INK, tone, t0); if (turnedOver()) flip(); within(IN, in); if (n > 2) { lay(m, c, 0); if (haze != 0) { lift += 0.004f; veil(m, haze); lift -= 0.004f; } }
         }
         lift += 0.0015f;
     }
-    private static boolean real, flat; private static float head, HX, HZ; private static final int[] FOE = {0xFF7A6040, 0xFF9A7B4C, 0xFFC9A66B};
+    private static int haze; private static boolean real, flat; private static float head, HX, HZ; private static final int[] FOE = {0xFF7A6040, 0xFF9A7B4C, 0xFFC9A66B};
     private static void around(float[] v, float c, float s) { float x = v[0]; v[0] = x * c - v[2] * s; v[2] = x * s + v[2] * c; }
     /** The foe, in his own plain colours, looking along {@code turn}. */
     private static void foe(MagicMesh m, float x, float z, float turn) { flat = true; facing(m, x, z, turn, 0.15f, 0, WHITE); flat = false; }
@@ -136,7 +143,7 @@ final class HqMirror extends MagicArt {
     static void ray(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, float f0, float f1, float half, float t, int salt, float left, int body, int split) {
         if (f1 - f0 < 0.01f || left <= 0.02f) return; int k = 5; float l = (float) Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0) + (z1 - z0) * (z1 - z0));
         for (int i = 0; i <= k; i++) { float f = mix(f0, f1, i / (float) k); PX[i] = mix(x0, x1, f); PY[i] = mix(y0, y1, f); PZ[i] = mix(z0, z1, f); PW[i] = half * left * (0.86f + 0.28f * rnd(i + (int) (t * 1.5f) * 7, salt)) * (i == k && f1 < 1 ? 0.1f : 1); }
-        hard(m, k + 1, 2.6f, 0, alpha(INDIGO, 0.30f), true); hard(m, k + 1, 1.28f, 0, INK, false); hard(m, k + 1, 1.02f, 0, body, false); hard(m, k + 1, 0.16f, 0.80f, split, false); hard(m, k + 1, 0.46f, -0.12f, body == VIOLET ? LILAC : blend(body, WHITE, 0.45f), false); hard(m, k + 1, 0.15f, -0.2f, WHITE, false);
+        hard(m, k + 1, 2.6f, 0, alpha(INDIGO, PALE ? 0.09f : 0.30f), true); hard(m, k + 1, 1.28f, 0, INK, false); hard(m, k + 1, 1.02f, 0, body, false); hard(m, k + 1, 0.16f, 0.80f, split, false); hard(m, k + 1, 0.46f, -0.12f, body == VIOLET ? LILAC : blend(body, WHITE, 0.45f), false); hard(m, k + 1, 0.15f, -0.2f, WHITE, false);
     }
     static void dust(MagicMesh m, float x, float y, float z, float half, int i, float left) { m.sprite(SMOKE, false, x, y, z, half, i * 1.7f, alpha(blend(DUST, MUD, rnd(i, 9)), left)); }
     /** Four long thin points where light meets glass, and a round flare: there, and gone. */
@@ -296,7 +303,7 @@ for (int i = 0; i < 9; i++) { float a = TAU * (i + 0.8f * rnd(i, salt + 60)) / 9
         float set = (t - 5) / 7; if (set > 0 && set < 1) { for (int i = 0; i < 8; i++) dust(m, FAR + (rnd(i, 1) - 0.5f) * 1.2f, G + 0.15f + 0.4f * set, (i / 3.5f - 1) * 2.4f, 0.3f + 0.6f * ease(set), i, 0.75f * (1 - set)); if (!own && set < 0.5f) flare(m, FAR + 0.1f, cy, 0, 1.8f, 1 - set * 2); }
         if (!own) { float g = shut * (1 - smooth(out / 4)); for (int i = 0; i <= 3; i++) for (int k = 0; k <= 6; k++) { float d = i / 3f; m.node(FAR + 0.15f + 2.4f * d, G + 0.02f, (k / 3f - 1) * (1.9f + 0.8f * d), .5f, .5f, alpha(LILAC, 0.42f * g * (1 - d) * (k == 0 || k == 6 ? 0 : 1))); } m.net(SOFT, true, 7); }
     }
-    private static void veil(MagicMesh m, int c) { for (int f = 1; f + 1 < n; f += 2) { for (int k = 0; k < 4; k++) { int q = (k == 0 ? 0 : Math.min(n - 1, f + k - 1)) * 4; for (int i = 0; i < 3; i++) Q[k * 5 + i] = O[i] + A[i] * P[q] + B[i] * P[q + 1]; Q[k * 5 + 3] = Q[k * 5 + 4] = 0.5f; C[k] = c; } m.face(SOFT, false, Q, C); } }
+    private static void veil(MagicMesh m, int c) { for (int f = 1; f + 1 < n; f += 2) { for (int k = 0; k < 4; k++) { int q = (k == 0 ? 0 : Math.min(n - 1, f + k - 1)) * 4; for (int i = 0; i < 3; i++) Q[k * 5 + i] = O[i] + A[i] * P[q] + B[i] * P[q + 1] + N[i] * lift; Q[k * 5 + 3] = Q[k * 5 + 4] = 0.5f; C[k] = c; } m.face(SOFT, false, Q, C); } }
     /** With his own eyes he looks through it from behind: two posts at the edge of his view and a slow gleam beside them, his middle stays free. */
     private static void behind(MagicMesh m, float t, float on) {
         plane(FAR, 1.62f, 0, PI / 2, 0, 0); for (int j = 2; j < 4; j++) { float d = j == 2 ? -1 : 1; piece(m, GATE, j, 0.0345f, PI / 2, 0, 0, d * 35, 0, 0, 0, -d * (1 - on) * 1.2f, 0, 0); }
@@ -401,7 +408,8 @@ for (int i = 0; i < 9; i++) { float a = TAU * (i + 0.8f * rnd(i, salt + 60)) / 9
             float h = FOOT * size, x = R * c - c * sin(tip) * h, z = R * q - q * sin(tip) * h, y = G + 0.05f + cos(tip) * h + 0.8f * (1 - up); plane(x, y, z, yaw + swing, tip, 0); if (gone < 0.98f) frame(m, PLAIN, size * (1 - gone), yaw + swing, tip, false, 0, 0, i);
             float[] g = scaled(TALL_GLASS, size); if (down > 0) { shatter(m, g, 6, 0.2f, 0.3f, down, gone, 4, 0.05f, 0.05f, i * 17); if (down < 6) for (int k = 0; k < 3; k++) dust(m, x + (rnd(k, i) - 0.5f) * 2, G + 0.1f + 0.05f * down, z + (rnd(k, i + 5) - 0.5f) * 2, 0.3f + 0.08f * down, k + i, 0.6f * (1 - down / 6)); continue; }
             boolean front = glass(m, g, 6, 0.06f, 0); if (front) { if (m.places > 0) foe(m, m.place[0], m.place[2], PI); else foe(m, 8.4f, 0, PI); float arm = 1.45f * smooth((t - 6 - 0.55f * i) / 3); facing(m, (R + 0.95f) * c, (R + 0.95f) * q, a + PI, arm, 0, WHITE); sheen(m, 22 * size, t * 2, 1); }
-            else { System.arraycopy(g, 0, IN, 0, 12); in(6); veil(m, own ? 0x169A88D8 : 0x382A1E4A); for (int o = 0; o < 2; o++) { float k = (frac(t / 50 + 0.37f * i) - 0.5f) * 5 + o * 0.36f, w = o == 0 ? 0.13f : 0.035f; set(IN, 6); cut(0.8f, 0.6f, -k + w); if (n > 2) cut(-0.8f, -0.6f, k + w); if (n > 2) veil(m, alpha(WHITE, 0.15f)); } }
+            else { System.arraycopy(g, 0, IN, 0, 12); in(6); veil(m, own ? 0x169A88D8 : 0x382A1E4A); for (int o = 0; o < 2; o++) { float k = (frac(t / 50 + 0.37f * i) - 0.5f) * 5 + o * 0.36f, w = o == 0 ? 0.13f : 0.035f; set(IN, 6); cut(0.8f, 0.6f, -k + w); if (n > 2) cut(-0.8f, -0.6f, k + w); if (n > 2) veil(m, alpha(WHITE, 0.15f)); }
+                if (own) { float there = smooth((in - 1) / 1.5f), arm = 1.45f * smooth((t - 6 - 0.55f * i) / 3); if (there > 0.05f) { both = true; look(m); both = false; System.arraycopy(g, 0, IN, 0, 12); in = 6; haze = alpha(0xFFB9BCE4, 1 - 0.50f * there); lift = 0.02f; facing(m, (R - 0.95f) * c, (R - 0.95f) * q, a + PI, arm, 0, WHITE); haze = 0; } } } // his copies from behind, looking out of the ring
             float d = (in - 0.9f) / 4; if (d > 0 && d < 1) { for (int k = 0; k < 2; k++) dust(m, R * c + rnd(k, i) - 0.5f, G + 0.1f + 0.3f * d, R * q + rnd(k, i + 3) - 0.5f, 0.3f + 0.4f * ease(d), k + i, 0.65f * (1 - d)); if (d < 0.4f) flare(m, (R + 0.1f) * c, G + 1.9f, (R + 0.1f) * q, 1.1f, 1 - d * 2.5f); }
         }
         float on = smooth(t / 6) * (1 - smooth((t - dur + 14) / 8)); if (on > 0) { int k = m.some(32, 16); for (int i = 0; i <= k; i++) { float a = TAU * i / k; for (int o = 0; o < 3; o++) m.node(cos(a) * (R + (o - 1) * 0.75f), G + 0.02f, sin(a) * (R + (o - 1) * 0.75f), .5f, .5f, alpha(VIOLET, o == 1 ? 0.45f * on : 0)); } m.net(SOFT, true, 3); }
@@ -463,5 +471,242 @@ for (int i = 0; i < 9; i++) { float a = TAU * (i + 0.8f * rnd(i, salt + 60)) / 9
         float on = up * (1 - smooth(e / 3)); for (int i = 0; i <= 18; i++) { float a = TAU * i / 18; m.node(0, G + 0.025f, 0, .5f, .5f, alpha(GOLD, 0.65f * on)); m.node(1.7f * cos(a), G + 0.025f, 1.7f * sin(a), .5f, .5f, alpha(VIOLET, 0)); } m.net(SOFT, true, 2);
         for (int i = 0; i < 3 && on > 0.05f; i++) { float a = TAU * i / 3, k = t > 4 ? 1 : 0; if (k > 0) ray(m, (R - 0.1f) * cos(a), G + FOOT * s + 0.5f, (R - 0.1f) * sin(a), 0.2f * cos(a), 0.35f, 0.2f * sin(a), 0, 1, 0.024f, t, 30 + i, on, GOLD, AMBER); }
         float q = t / 8; if (q < 1) for (int i = 0; i < 7; i++) { float a = TAU * i / 7; dust(m, 1.9f * cos(a), G + 0.1f + 0.3f * q, 1.9f * sin(a), 0.25f + 0.4f * q, i, 0.65f * (1 - q)); }
+    }
+
+    // ------------------------------------------------------------------ any basis: for what is not upright
+    /** The pane in hand stands at x, y, z, its up along u, its glass towards n as far as u lets it. */
+    private static void basis(float x, float y, float z, float ux, float uy, float uz, float nx, float ny, float nz) {
+        O[0] = x; O[1] = y; O[2] = z; float l = 1 / (float) Math.sqrt(ux * ux + uy * uy + uz * uz); B[0] = ux * l; B[1] = uy * l; B[2] = uz * l; float d = nx * B[0] + ny * B[1] + nz * B[2]; N[0] = nx - B[0] * d; N[1] = ny - B[1] * d; N[2] = nz - B[2] * d; l = 1 / Math.max(1e-5f, (float) Math.sqrt(N[0] * N[0] + N[1] * N[1] + N[2] * N[2])); for (int i = 0; i < 3; i++) N[i] *= l;
+        A[0] = B[1] * N[2] - B[2] * N[1]; A[1] = B[2] * N[0] - B[0] * N[2]; A[2] = B[0] * N[1] - B[1] * N[0];
+    }
+    /** A figure laid into the pane in hand: its place (0, mid, front) in pixels comes to the middle of the pane. */
+    private static void fit(MagicMesh m, PaintFigure f, int joint, float size, float mid) {
+        float x, y, z; if (Math.abs(A[2]) > 0.9999f) { y = A[2] < 0 ? PI / 2 : -PI / 2; z = 0; x = (float) Math.atan2(A[2] < 0 ? B[0] : -B[0], B[1]); } else { y = (float) Math.asin(-A[2]); x = (float) Math.atan2(B[2], N[2]); z = (float) Math.atan2(A[1], A[0]); }
+        PaintFigure.rest(); PaintFigure.bend(joint, x, y, z); float k = mid * size; f.part(m, joint, O[0] - B[0] * k, O[1] - B[1] * k, O[2] - B[2] * k, size);
+    }
+    private static final float[] KITE = {0, -16, 4.6f, 4, 0, 12.5f, -4.6f, 4}, BOARDS = {-11, -22, 11, -22, 11, 22, -11, 22}, FIVE = {-5, -5, 5, -5, 5, 5, -5, 5}; private static final float WAIST = 18;
+
+    // ------------------------------------------------------------------ Mirrors Slash
+    private static float way(float r, int i) { return (i - 2) * 0.4f * mix(0.45f, 1, clamp((r - 1.2f) / 5)); }
+    /** Five mirrors with a blade for a rim open in his hand like cards and shoot out point first; what they leave in the air is one cut from the first to the last. */
+    private static void fan(MagicMesh m, float t, float dur, float len) {
+        boolean own = own(m); float gone = clamp((t - dur + 4) / 4), open = ease(t / 1.0f), go = ease((t - 0.8f) / 3.4f), y = own ? -0.45f : -0.25f, s = own ? 0.036f : 0.046f;
+        for (int i = 0; i < 5; i++) {
+            float r = (own ? 1.5f : 0.95f) + 0.45f * open + 5.6f * go, a = way(r, i) * open, c = cos(a), q = sin(a), e = t - 4.6f - 0.22f * i, w = 0.5f + 1.15f * t + i * 1.3f, x = r * c, z = r * q; basis(x, y, z, -c, 0, -q, -q * sin(w), cos(w), c * sin(w));
+            if (e <= 0) { fit(m, BLADE, 0, s, WAIST); both = true; if (glass(m, scaled(KITE, s), 4, 0.08f, 0)) sheen(m, 16 * s, t * 5, 1); both = false; }
+            else { if (gone < 0.98f) { O[0] += c * 0.10f * e; O[2] += q * 0.10f * e; O[1] = Math.max(G + 0.10f, y - 0.05f * e * e); float l = Math.min(1, e / 4); basis(O[0], O[1], O[2], -c, 0.25f * (1 - l), -q, 0, 1, 0); fit(m, BLADE, 0, s * (1 - gone), WAIST); basis(x, y, z, -c, 0, -q, 0, 1, 0); } shatter(m, scaled(KITE, s), 4, 0, 0, e, gone, 3, 0.09f, 0.06f, 200 + i * 9); }
+            float tail = clamp((t - 4.2f - 0.15f * i) / 3); if (go > 0 && tail < 1) { for (int k = 0; k <= 6; k++) { float R = mix(mix(1.3f, r, tail), r - 0.2f, k / 6f), b = way(R, i); PX[k] = R * cos(b); PY[k] = y; PZ[k] = R * sin(b); PW[k] = 0.055f * (k == 0 ? 0.05f : k / 6f) * (1 - tail); } hard(m, 7, 1.9f, 0, INK, false); hard(m, 7, 1.1f, 0, VIOLET, false); hard(m, 7, 0.4f, 0, WHITE, false); under(m, 1.5f, 1.5f * way(1.5f, i), r * c, r * q, 0.10f, 1 - tail, 210 + i); }
+        }
+        float f = ease((t - 1.4f) / 1.7f), tail = smooth((t - 4.4f) / 4), R = 5.6f; if (f > 0 && tail < 1) for (int o = 0; o < 4; o++) { int k = 14; for (int i = 0; i <= k; i++) { float u = mix(tail * 0.92f, f, i / (float) k), a = (u * 2 - 1) * 1.02f, h = sin(PI * clamp(u * 0.96f + 0.02f)); PX[i] = R * cos(a) * (1 + 0.05f * h); PY[i] = y + 0.05f + 0.55f * (u - 0.5f); PZ[i] = R * sin(a); PW[i] = (own ? 0.13f : 0.17f) * h * h * (1 - 0.7f * tail) * (0.85f + 0.3f * rnd(i, 215)); } hard(m, k + 1, o == 0 ? 1.45f : o == 1 ? 1 : o == 2 ? 0.45f : 0.12f, o == 2 ? -0.2f : o == 3 ? 0.78f : 0, o == 0 ? INK : o == 1 ? VIOLET : o == 2 ? WHITE : ROSE, false); }
+        float e = t - 2.6f; if (e > 0) { wedges(m, Math.min(len, 6.4f), -0.2f, 0, 1.0f, e); chips(m, Math.min(len, 6.4f), -0.1f, 0, 0.9f, e, 1 - gone, 7, 220); }
+        for (int i = 0; i < 7; i++) { float q = (t - 2.6f) / 9; if (q > 0 && q < 1) { float a = (i / 3f - 1) * 0.95f; dust(m, (R + 0.5f * q) * cos(a), G + 0.15f + 0.5f * q, (R + 0.5f * q) * sin(a), 0.25f + 0.5f * q, i, 0.65f * (1 - q)); } }
+    }
+
+    // ------------------------------------------------------------------ Mirrors Meteorite
+    private static final float HIGH = 6.1f;
+    /** Over the place a mirror as wide as a house lies in the air, glass down: in it one sees the field from above. Out of it the blades fall. */
+    private static void sky(MagicMesh m, float t, float dur, float r) {
+        float s = 0.082f, up = ease(t / 3.2f), e = t - dur + 17, gone = clamp((t - dur + 4) / 4), x = 0, side = 32.4f * s; float[] g = scaled(SQUARE, side / 9);
+        for (int j = 0; j < 4; j++) { float dx = j == 2 ? -1 : j == 3 ? 1 : 0, dy = j == 0 ? 1 : j == 1 ? -1 : 0, ee = Math.max(0, e - 0.5f * j), o = (1 - up) * 3; basis(x, HIGH, 0, -1, 0, 0, 0, -1, 0); float X = A[0] * dx + B[0] * dy, Z = A[2] * dx + B[2] * dy; O[0] += X * (o + 0.04f * ee); O[2] += Z * (o + 0.04f * ee); O[1] = Math.max(G + 0.2f, HIGH - 0.05f * ee * ee); if (gone < 0.98f) fit(m, GATE, j, s * (0.5f + 0.5f * up) * (1 - gone), 0); }
+        basis(x, HIGH, 0, -1, 0, 0, 0, -1, 0); if (up < 0.7f) return;
+        if (e > 0) { shatter(m, g, 4, 0.3f, -0.4f, e, gone, 9, 0.02f, 0.05f, 230); return; }
+        if (glass(m, g, 4, 0.03f, 0)) { foe(m, 0, 0, PI); player(m, -12, 0, 1, 2.9f, 0, WHITE); sheen(m, 2.2f * side, t * 2, 0.8f); float grow = clamp((t - 8) / (dur - 25)); if (grow > 0) crackle(m, g, 4, 0.3f, -0.4f, 3.2f * grow, 231); }
+        else { System.arraycopy(g, 0, IN, 0, 8); in(4); veil(m, 0x902A1E4A); }
+        float k = up * (1 - smooth(e / 3)); for (int i = 0; i <= 16; i++) { float a = TAU * i / 16; m.node(0, G + 0.02f, 0, .5f, .5f, alpha(LILAC, 0.40f * k)); m.node(r * cos(a), G + 0.02f, r * sin(a), .5f, .5f, alpha(VIOLET, 0.10f * k)); } m.net(SOFT, true, 2);
+    }
+    /** One of them: eight ticks down, point first, stands in the ground and mirrors, then bursts. */
+    private static void meteor(MagicMesh m, float t, float dur, float p) {
+        float s = 0.074f, f = clamp(t / 8), e = t - 8, end = dur - 11 - 8, dx = 0.27f, dz = 0.10f, y0 = HIGH - 1.4f, tip = G - 0.42f, h = mix(y0, tip, f * f * 0.6f + f * 0.4f), gone = clamp((t - dur + 4) / 4), x = -(h - tip) * dx, z = -(h - tip) * dz, w = e < 0 ? 0.6f * (t - 8) : e < 5 ? 0.10f * sin(e * 4) * (1 - e / 5) : 0, o = e - end; float c = cos(w + 0.3f), q = sin(w + 0.3f);
+        basis(x + dx * WAIST * s, h + WAIST * s, z + dz * WAIST * s, dx, 1, dz, -c, 0.1f, q); float ox = O[0], oy = O[1], oz = O[2];
+        if (o <= 0) { fit(m, BLADE, 0, s, WAIST); both = true; if (glass(m, scaled(KITE, s), 4, 0.06f, 0)) { if (e > 0) foe(m, 1.6f, 1.2f, PI); sheen(m, 16 * s, t * 3, 1); } if (o > -3) crackle(m, scaled(KITE, s), 4, 0, 0, clamp((o + 3) / 3), 240); both = false; }
+        else { if (gone < 0.98f) { float l = smooth(o / 6); basis(ox, Math.max(G + 0.12f, oy - 0.05f * o * o), oz, dx + 1.4f * l, 1 - l, dz, -c, 0.1f + 2 * l, q); fit(m, BLADE, 0, s * (1 - gone), WAIST); basis(ox, oy, oz, dx, 1, dz, -c, 0.1f, q); } shatter(m, scaled(KITE, s), 4, 0, 0, o, gone, 4, 0.10f, 0.07f, 241); }
+        float tail = clamp(e / 3); if (t > 0.3f && tail < 1) { for (int i = 0; i < 6; i++) { float u = i / 5f, Y = mix(mix(Math.min(y0 + 1.4f, h + 4.6f), h, tail), h + 0.7f, u); PX[i] = -(Y - tip) * dx; PY[i] = Y + 0.4f; PZ[i] = -(Y - tip) * dz; PW[i] = 0.24f * u * (0.8f + 0.4f * rnd(i + (int) (t * 1.5f) * 3, 242)); } hard(m, 6, 2.6f, 0, alpha(INDIGO, 0.35f), true); hard(m, 6, 1.2f, 0, alpha(INK, 0.9f), false); hard(m, 6, 0.85f, 0, VIOLET, false); hard(m, 6, 0.30f, 0, LILAC, false); }
+        if (e > 0) { wedges(m, 0, G + 0.35f, 0, 1.0f * p, e); if (e < 8) for (int i = 0; i < 5; i++) { float a = TAU * i / 5, d = 0.4f + 1.1f * ease(e / 8); dust(m, d * cos(a), G + 0.15f + 0.06f * e, d * sin(a), 0.25f + 0.05f * e, i, 0.65f * (1 - e / 8)); } chips(m, 0, G + 0.3f, 0, 0.9f * p, e, 1 - gone, 5, 243);
+            float last = 1 - gone; for (int i = 0; i < 5; i++) { float a = TAU * i / 5 + 0.4f; m.node(0, G + 0.02f, 0, .5f, .5f, INK); m.node(0.10f * last * sin(a), G + 0.02f, -0.10f * last * cos(a), .5f, .5f, INK); m.node(1.1f * last * cos(a), G + 0.02f, 1.1f * last * sin(a), .5f, .5f, INK); m.node(-0.10f * last * sin(a), G + 0.02f, 0.10f * last * cos(a), .5f, .5f, INK); m.net(SOFT, false, 2); } }
+    }
+
+    // ------------------------------------------------------------------ Mirrors Meteor Dragon
+    private static final float[] AT0 = new float[3], AT1 = new float[3];
+    private static void coil(float f, float len, float[] to) { to[0] = mix(0.4f, len, f); to[1] = mix(-0.5f, -1.0f, f) + 2.7f * sin(PI * (float) Math.pow(clamp(f), 0.75f)); to[2] = (1.7f + 0.4f * sin(f * 7)) * (1 - f) + 1.7f * sin(f * 8.6f) * (1 - f) * clamp(f * 5); }
+    /** A dragon whose scales are mirrors: it winds up past him, bends over the lane and goes down head first at its end, and there every one of its mirrors breaks. */
+    private static void dragon(MagicMesh m, float t, float dur, float len, float p) {
+        float hit = 8, head = 0.06f + 0.94f * (float) Math.pow(clamp(t / hit), 1.15f), more = Math.max(0, t - hit) / hit, step = 0.92f / (len * 1.18f), front = head + more * 1.15f; int many = 13;
+        int k = 12; for (int o = 0; o < 3; o++) { int n = 0; for (int i = 0; i <= k; i++) { float f = front - step * 1.15f * (k - i); if (f < 0.02f || f > 1) f = clamp(f); coil(Math.max(0.02f, f), len, AT0); PX[n] = AT0[0]; PY[n] = AT0[1]; PZ[n] = AT0[2]; PW[n] = 0.42f * i / k * (1 - smooth((t - 12) / 4)) * (0.85f + 0.3f * rnd(i + (int) (t * 1.5f) * 5, 250)); n++; } hard(m, n, o == 0 ? 2.2f : 0.10f, o == 0 ? 0 : o == 1 ? 2.3f : -2.3f, o == 0 ? alpha(INDIGO, 0.40f) : o == 1 ? VIOLET : LILAC, o == 0); }
+        for (int i = many; i >= 0; i--) {
+            float f = front - step * i; if (f < 0.03f || f >= 1) continue; coil(f - 0.012f, len, AT0); coil(f + 0.012f, len, AT1); float dx = AT1[0] - AT0[0], dy = AT1[1] - AT0[1], dz = AT1[2] - AT0[2], l = (float) Math.sqrt(dx * dx + dy * dy + dz * dz); dx /= l; dy /= l; dz /= l; coil(f, len, AT0); float up = ease((f - 0.03f) / 0.05f), s = (i == 0 ? 0.062f : 0.056f * (1 - 0.055f * i)) * up;
+            basis(AT0[0], AT0[1], AT0[2], -dx * dy, 1 - dy * dy, -dz * dy, dx, dy, dz);
+            if (i == 0) { float x = O[0], y = O[1], z = O[2]; fit(m, SKULL, 0, s, 0); basis(x, y, z, -dx * dy, 1 - dy * dy, -dz * dy, dx, dy, dz); float gape = 0.10f + 0.45f * clamp((t - 3) / 3), c = cos(gape), q = sin(gape); float bx = B[0], by = B[1], bz = B[2], nx = N[0], ny = N[1], nz = N[2]; float jy = JAW[0] * s, jz = JAW[1] * s; O[0] = x + bx * jy + nx * jz; O[1] = y + by * jy + ny * jz; O[2] = z + bz * jy + nz * jz; for (int a = 0; a < 3; a++) { float b = B[a], n0 = N[a]; B[a] = b * c + n0 * q; N[a] = n0 * c - b * q; } jaw(m, s); continue; }
+            fit(m, SPINE, 0, s, 0); float ax = A[0], ay = A[1], az = A[2], bx = B[0], by = B[1], bz = B[2], w = 14.6f * s;
+            for (int side = -1; side <= 1; side++) { float nx = side == 0 ? bx : ax * side, ny = side == 0 ? by : ay * side, nz = side == 0 ? bz : az * side, q = side == 0 ? 13.2f * s : w; basis(AT0[0] + nx * q, AT0[1] + ny * q, AT0[2] + nz * q, dx, dy, dz, nx, ny, nz); if (glass(m, scaled(LOZENGE, 1.25f * s), 4, 0.12f, 0)) if (i < 5) sheen(m, 12 * s, t * 5 + i * 9, 1); }
+        }
+        float e = t - hit; if (e > 0) { blow(m, len, G + 0.7f, 0, 3.6f, e, dur - hit); plane(len - 0.4f, G + 1.5f, 0, -PI / 2, 0.3f, 0); shatter(m, scaled(SQUARE, 0.19f), 4, 0, -0.6f, e + 0.6f, clamp((t - dur + 4) / 4), 8, 0.22f, 0.05f, 257); chips(m, len, G + 0.6f, 0, 2.6f, e, 1 - clamp((t - dur + 4) / 4), 18, 255); chips(m, len, G + 0.6f, 0, 1.5f, Math.max(0, e - 2.5f), e < 2.5f ? 0 : 1 - clamp((t - dur + 4) / 4), 10, 256); }
+        float q = t / 9; if (q < 1) for (int i = 0; i < 6; i++) dust(m, 0.6f + rnd(i, 251) - 0.3f, G + 0.12f + 0.4f * q, 1 + rnd(i, 252) * 1.6f - 0.8f, 0.25f + 0.5f * q, i, 0.65f * (1 - q));
+    }
+    private static final float[] JAW = {-6.48f, 5.184f}, LOZENGE = {0, -9, 7, 0, 0, 9, -7, 0};
+    /** The lower jaw, turned round its own joint, which already stands in the pane in hand. */
+    private static void jaw(MagicMesh m, float s) { float x = O[0], y = O[1], z = O[2]; for (int i = 0; i < 3; i++) O[i] -= B[i] * JAW[0] * s + N[i] * JAW[1] * s; fit(m, SKULL, 1, s, 0); }
+
+    // ------------------------------------------------------------------ Glass Garb
+    private static final float PIX = 0.0625f;
+    /** One worn piece: hangs at x, y, z on a part of his body that points down along d; it comes flying from outside and clicks on at tick {@code at}. False = not there yet. */
+    private static boolean worn(MagicMesh m, PaintFigure f, int joint, float x, float y, float z, float dx, float dy, float dz, float t, float at, float e, int i) {
+        float in = ease((t - at + 3) / 3); if (in <= 0) return false; float a = i * 2.4f, far = (1 - in) * 1.7f, w = (1 - in) * 2.6f * (i % 2 == 0 ? 1 : -1), s = PIX * (0.6f + 0.4f * in) * (1 + 0.10f * Math.max(0, 1 - Math.abs(t - at) / 1.2f)); float drop = 0; if (e > 0) { far = 0.09f * e; drop = 0.055f * e * e; w = 0.12f * e * (i % 2 == 0 ? 1 : -1); s *= Math.max(0.001f, 1 - clamp((e - 5) / 5)); }
+        basis(x + far * cos(a), Math.max(G + 0.35f, y + 0.5f * (1 - in) - drop), z + far * sin(a), -dx, -dy, -dz, cos(w), 0, sin(w)); fit(m, f, joint, s, 0); return true;
+    }
+    /** Splinters of a mirror circle him and become armour, from the feet up: shins, chest, arms, brow. The plate on his chest is a real mirror. */
+    private static void garb(MagicMesh m, float t, float dur) {
+        boolean own = Math.abs(m.eye(0)) < 0.8f && Math.abs(m.eye(2)) < 0.8f; float e = t - dur + 10, left = 1 - clamp((e - 5) / 5), l = 1 / (float) Math.sqrt(1.1625f); float gone = Math.max(0, e);
+        if (own) { // his own right arm, as the film holds it: the bracer closes round it
+            float X = -0.6945f, Y = -0.75f, Z = 0.35f, q = 1 / (float) Math.sqrt(X * X + Y * Y + Z * Z), in = ease((t - 6) / 3); X *= q; Y *= q; Z *= q; if (in > 0 && left > 0) { float s = 0.045f, far = (1 - in) * 0.5f + 0.03f * gone; basis(0.868f + X * 0.54f, 1.343f + Y * 0.54f - far - 0.02f * gone * gone, 0.262f + Z * 0.54f + far, X, Y, Z, -0.2f, 1, 0.1f); fit(m, SLEEVE, 1, s * left, 0); }
+            for (int i = 0; i < 9; i++) bit(m, t, i, 1.7f, 0.95f); if (t > 9 && t < 14) flare(m, 0.8f, 1.25f, 0.3f, 0.4f, 1 - smooth((t - 9) / 4)); return; }
+        for (int i = 0; i < 2; i++) { float q = i == 0 ? 0.30f : -0.28f, k = 1 / (float) Math.sqrt(1 + q * q); worn(m, SHIN, 0, 0, 0.75f, i == 0 ? -0.125f : 0.125f, q * k, -k, 0, t, 4 + i, gone, i); }
+        boolean on = worn(m, CHEST, 0, 0, 1.5f, 0, 0, -1, 0, t, 7, gone, 3);
+        if (on && e <= 0) { float s = PIX, k = ease((t - 4) / 3); if (k > 0.98f) { basis(O[0] + 0.232f, 1.5f - 4.45f * s, 0, 0, 1, 0, 1, 0, 0); System.arraycopy(PLATE, 0, OUT, 0, 16); for (int i = 0; i < 16; i++) OUT[i] *= s; if (glass(m, OUT, 8, 0.05f, 0)) { foe(m, 8.4f, 0, PI); sheen(m, 9 * s, t * 3, 1); } if (e > -3) crackle(m, OUT, 8, 0, 0, 0.5f * clamp((e + 3) / 3), 260); } }
+        for (int i = -1; i <= 1; i += 2) for (int j = 0; j < 2; j++) worn(m, SLEEVE, j, 0, 1.42f, i * 0.37f, 0.2f * l * 1.0f, -l, i * 0.35f * l, t, 9 + j + (i > 0 ? 0.6f : 0), gone, 5 + j * 2 + (i > 0 ? 1 : 0));
+        if (worn(m, BROW, 0, 0, 2, 0, 0, -1, 0, t, 12.5f, gone, 9) && e <= 0 && t > 12.5f) { basis(0.335f, 2 - 1.75f * PIX, 0, 0, 1, 1, 1, 0, 0); if (glass(m, scaled(SQUARE, PIX * 0.17f), 4, 0.1f, 0)) sheen(m, 0.2f, t * 3, 1); }
+        for (int i = 0; i < 12; i++) bit(m, t, i, 1.9f, 0.4f + 1.5f * rnd(i, 262)); if (t > 12 && t < 18) flare(m, 0.3f, 1.25f, 0, 1.3f, 1 - smooth((t - 12) / 5));
+        if (e > 0) chips(m, 0, 1.2f, 0, 1.0f, e, left, 14, 264); float q = (t - 1) / 11; if (q > 0 && q < 1) { for (int i = 0; i <= 14; i++) { float a = TAU * i / 14; for (int o = 0; o < 3; o++) m.node(1.0f * cos(a), 2.1f * q + (o - 1) * 0.18f, 1.0f * sin(a), .5f, .5f, alpha(o == 1 ? LILAC : VIOLET, o == 1 ? 0.7f * (1 - q) : 0)); } m.net(SOFT, true, 3); }
+    }
+    private static final float[] PLATE = {-2.4f, -3.5f, 2.4f, -3.5f, 3.1f, -2.6f, 3.1f, 2.4f, 2.4f, 3.2f, -2.4f, 3.2f, -3.1f, 2.4f, -3.1f, -2.6f};
+    /** One splinter on its way in: it circles, comes closer, and is gone when its piece has clicked on. */
+    private static void bit(MagicMesh m, float t, int i, float r, float y) {
+        float q = clamp((t - 0.25f * i) / 8.5f); if (t < 0.25f * i || q >= 1) return; float a = i * 2.4f + t * 0.42f, d = mix(r, 0.35f, q * q), s = (0.13f + 0.10f * rnd(i, 265)) * Math.min(1, t) * (1 - 0.6f * q); KO[3] = cos(a); KO[4] = 0; KO[5] = sin(a); KO[6] = 0; KO[7] = 1; KO[8] = 0; turn(1, rnd(i, 266) - 0.5f, t * 0.5f + i); O[0] = d * cos(a); O[1] = y + 0.25f * sin(t * 0.3f + i); O[2] = d * sin(a);
+        float[] p = F3; p[0] = -s; p[1] = -s * 0.8f; p[2] = s * 1.1f; p[3] = -s * 0.5f; p[4] = -s * 0.2f; p[5] = s * 1.7f; both = true; glass(m, p, 3, 0.14f, 0); both = false;
+    }
+    /** What was thrown at the garb comes out of the plate again, thinner. */
+    private static void returned(MagicMesh m, float t, float dur, float len, float p) {
+        ray(m, 0.25f, -0.28f, 0, len, -0.2f, 0, clamp((t - 2) / 4), clamp(t / 1.4f), 0.075f * p, t, 268, 1 - smooth((t - dur + 4) / 4)); flare(m, 0.32f, -0.28f, 0, 0.9f * p, 1 - smooth(t / 5)); float e = t - 1.4f; if (e > 0) { wedges(m, len, -0.2f, 0, 0.7f * p, e); chips(m, len - 0.2f, -0.2f, 0, 0.7f * p, e, 1 - smooth((t - dur + 3) / 3), 5, 269); }
+    }
+
+    // ------------------------------------------------------------------ Reflect Iris, a foe farther off
+    /** The same cage with a tenth of the work: bare frames, a flat eye, large splinters. */
+    private static void far(MagicMesh m, float t, float dur) {
+        float s = 0.056f, up = ease(t / 2.6f), e = t - dur + 11, gone = clamp((t - dur + 4) / 4), R = mix(3.2f, 1.75f, up); if (gone >= 1) return;
+        for (int i = 0; i < 3; i++) {
+            float a = TAU * i / 3 + (1 - up) * 1.6f, c = cos(a), q = sin(a), yaw = (float) Math.atan2(-c, -q), size = s * (0.4f + 0.6f * up), cy = G + FOOT * size, ee = Math.max(0, e - 0.6f * i), h = 14.5f * size, w = 25.5f * size; plane(R * c, cy, R * q, yaw, 0, 0); float[] g = scaled(TALL_GLASS, size);
+            if (ee > 0) { shatter(m, g, 6, 0, 0.3f, ee, gone, 2, 0.06f, 0.07f, 85 + i * 7); continue; }
+            both = true; look(m); both = false; boolean front = N[0] * -c + N[2] * -q > 0; for (int k = 0; k < 4; k++) { float o = k < 2 ? -1 : 1, z = 3.2f * size; if (k % 2 == 0) four(-h, o * w - (o > 0 ? z : 0), h, o * w - (o > 0 ? z : 0), h, o * w + (o > 0 ? 0 : z), -h, o * w + (o > 0 ? 0 : z)); else four(o * h - (o > 0 ? z : 0), -w, o * h + (o > 0 ? 0 : z), -w, o * h + (o > 0 ? 0 : z), w, o * h - (o > 0 ? z : 0), w); lay(m, k % 2 == 0 ? 0xFF33204C : 0xFF4A3068, 0); }
+            set(g, 6); lay(m, front ? 0xFF5D5A8C : 0xFF191228, 0); lift += 0.01f; if (!front) continue; float open = smooth((t - 2.6f - 0.5f * i) / 1.6f), px = 0.062f; for (int k = 0; k < 4; k++) { float x = px * (k == 0 ? 8.5f : k == 1 ? 7 : k == 2 ? 4 : 1.8f), y = px * (k == 0 ? 4 : k == 1 ? 3 : k == 2 ? 3 : 1.8f) * Math.max(0.1f, open); four(-x, 0.5f - y, x, 0.5f - y, x, 0.5f + y, -x, 0.5f + y); lay(m, k == 0 ? INK : k == 1 ? 0xFFF6F0E4 : k == 2 ? GOLD : VIOLET, 0); lift += 0.006f; }
+        }
+        float on = up * (1 - smooth(e / 3)); for (int i = 0; i <= 8; i++) { float a = TAU * i / 8; m.node(0, G + 0.025f, 0, .5f, .5f, alpha(GOLD, 0.65f * on)); m.node(1.7f * cos(a), G + 0.025f, 1.7f * sin(a), .5f, .5f, alpha(VIOLET, 0)); } m.net(SOFT, true, 2);
+    }
+
+    // ================================================================== the pages everybody can use: plain frames, plain light
+    // ------------------------------------------------------------------ Shard Shot
+    /** The small wooden mirror in his hand cracks, and its longest splinter flies off point first. */
+    private static void splinter(MagicMesh m, float t, float dur, float len, float p) {
+        boolean own = own(m); float up = ease(t / 0.8f), away = smooth((t - 9) / 4), s = (own ? 0.018f : 0.036f) * (1 - away), x = own ? 0.62f : 0.72f, y = own ? -0.42f + 0.08f * up - 0.4f * away : -0.36f, z = own ? 0.40f : 0.42f;
+        if (away < 0.98f) { plane(x, y + 13 * s, z, PI / 2 - 0.1f, 0.05f, 0); fit(m, OAK, 0, s, 13); float[] g = scaled(FIVE, s); if (t < 0.7f) glass(m, g, 4, 0.08f, 0); else shatter(m, g, 4, 0, 0, t - 0.7f, clamp((t - 8) / 4), 5, 0.05f, 0.05f, 280); if (t < 4) flare(m, x + 0.1f, y + 13 * s, z, own ? 0.25f : 0.6f, 1 - smooth(t / 3)); }
+        float X = Math.min(len, 0.8f + 1.6f * t), f = X / len; if (X >= len - 0.05f && t > 1) { float q = t - (len - 0.8f) / 1.6f; if (q < 3) trail(m, len, len, clamp(q / 3), t); return; } float Y = -0.15f * (1 - f), Z = 0.36f * (1 - f), w = t * 0.9f; trail(m, X - 0.4f, len, 0, t);
+        basis(X, Y, Z, -1, 0, 0.36f / len, 0, cos(w), sin(w)); both = true; lift = 0; System.arraycopy(DART, 0, OUT, 0, 8); if (glass(m, OUT, 4, 0.16f, 0)) sheen(m, 0.5f, t * 6, 1); basis(X, Y, Z, -1, 0, 0.36f / len, 0, -sin(w), cos(w)); System.arraycopy(DART, 0, OUT, 0, 8); for (int i = 0; i < 8; i += 2) OUT[i] *= 0.45f; glass(m, OUT, 4, 0.1f, 0); both = false; if (t > 1.5f && frac(t * 0.28f) < 0.3f) flare(m, X + 0.2f, Y, Z, 0.7f, 1);
+    }
+    private static final float[] DART = {0, -0.75f, 0.17f, 0.22f, 0.02f, 0.55f, -0.15f, 0.12f};
+    private static void trail(MagicMesh m, float X, float len, float out, float t) { for (int i = 0; i < 5; i++) { float x = Math.max(0.8f, X - 3.2f * (1 - out) * (1 - i / 4f)), f = x / len; PX[i] = x; PY[i] = -0.15f * (1 - f); PZ[i] = 0.36f * (1 - f); PW[i] = 0.065f * i / 4f * (1 - out) * clamp(t / 3); } hard(m, 5, 1.6f, 0, INK, false); hard(m, 5, 1.1f, 0, VIOLET, false); hard(m, 5, 0.45f, 0, WHITE, false); }
+    private static void struck(MagicMesh m, float t, float dur, float p) {
+        float left = 1 - smooth((t - dur + 5) / 5), r = Math.max(0.8f, p); wedges(m, 0, 0.1f, 0, 1.1f * r, t); flare(m, 0, 0.1f, 0, 1.2f * r, 1 - smooth(t / 4)); chips(m, -0.1f, 0.1f, 0, 1.1f * r, t, left, 11, 284); for (int i = 0; i < 5; i++) { float q = t / 9; if (q < 1) dust(m, rnd(i, 285) - 0.5f, G + 0.2f + 0.6f * q, rnd(i, 286) - 0.5f, 0.2f + 0.4f * q, i, 0.6f * (1 - q)); }
+    }
+
+    // ------------------------------------------------------------------ Glint Flash
+    /** He holds a plain mirror up into the sun and turns it once: the patch of sunlight runs round him like the light of a lighthouse, and whoever it crosses sees only white. */
+    private static void glint(MagicMesh m, float t, float dur, float p) {
+        float r = 3 * p, x = 0.27f, z = 0.42f, s = 0.046f * ease(t / 1.2f), y = 1.12f, turn = -TAU * smooth((t - 1) / 9) + 0.3f, e = t - 13, gone = clamp((t - dur + 4) / 4), on = clamp(t - 0.6f) * (1 - smooth((t - 10.5f) / 3)), c = cos(turn), q = sin(turn), yaw = (float) Math.atan2(c, q), my = y + 13 * s;
+        plane(x, my, z, yaw, 0.35f, 0); if (e < 6) fit(m, OAK, 0, s * (1 - smooth((e - 1) / 5)), 13); float[] g = scaled(FIVE, s); both = true; if (e <= 0) { if (glass(m, g, 4, 0.08f, 0)) sheen(m, 10 * s, t * 5, 1); if (e > -2) crackle(m, g, 4, 0, 0, 0.35f * (e + 2) / 2, 290); } else if (Math.abs(m.eye(0)) > 0.8f || Math.abs(m.eye(2)) > 0.8f) shatter(m, g, 4, 0, 0, e, gone, 5, 0.06f, 0.06f, 291); both = false; // not before his own eyes
+        if (on > 0.01f) {
+            float sx = -2.2f, sy = 6.5f, sz = -1.6f; for (int i = 0; i <= 3; i++) { float f = i / 3f, h = mix(0.30f, 0.16f, f); PX[i] = x + sx * (1 - f); PY[i] = my + sy * (1 - f); PZ[i] = z + sz * (1 - f); PW[i] = h; } for (int o = 0; o < 2; o++) hard(m, 4, o == 0 ? 1.5f : 0.6f, 0, alpha(o == 0 ? ROSE : WHITE, (o == 0 ? 0.28f : 0.40f) * on), true); // the sun comes down to the glass
+            for (int o = 0; o < 3; o++) { int k = 6; float half = o == 0 ? 0.34f : o == 1 ? 0.24f : 0.12f; for (int i = 0; i <= 5; i++) { float f = i / 5f; for (int j = 0; j <= k; j++) { float a = turn + half * (j * 2f / k - 1), R = mix(0.25f, r * 1.25f, f), al = (o == 0 ? 0.20f : o == 1 ? 0.35f : 0.55f) * on * (1 - 0.45f * f) * (j == 0 || j == k ? (o == 1 ? 0.8f : 0.1f) : 1); m.node(x * (1 - f) + R * cos(a), mix(my, G + 0.06f, f), z * (1 - f) + R * sin(a), .5f, .5f, alpha(o == 0 ? ROSE : o == 1 ? LILAC : WHITE, al)); } } m.net(SOFT, o != 1, k + 1); }
+            float ex = m.eye(0) - x, ez = m.eye(2) - z, d = (float) Math.sqrt(ex * ex + ez * ez), face = d < 1 ? 0 : clamp(((ex * c + ez * q) / d - 0.90f) * 12); flare(m, x + 0.1f * c, my, z + 0.1f * q, 0.9f + 2.6f * face, on); if (face > 0) m.sprite(SOFT, true, x, my, z, 3.4f * face, 0, alpha(WHITE, 0.55f * face * on)); // it looks at you
+        }
+        float done = smooth((t - 1) / 9), fade = 1 - smooth((t - 9) / 8); if (done > 0 && fade > 0) for (int o = 0; o < 2; o++) { int k = 28; for (int i = 0; i <= k; i++) { float a = 0.3f - TAU * done * i / k, w = (o == 0 ? 0.13f : 0.055f) * fade * (0.6f + 0.8f * rnd(i, 292)), f = 0.35f + 0.65f * i / k; for (int j = -1; j <= 1; j += 2) m.node((r * 1.02f + j * w) * cos(a), G + 0.03f + 0.01f * o, (r * 1.02f + j * w) * sin(a), .5f, .5f, alpha(o == 0 ? INK : WHITE, fade * f)); } m.net(SOFT, false, 2); }
+        for (int i = 0; i < 8; i++) { float a = 0.3f - TAU * (i + 0.5f) / 8, q0 = (t - 1 - 9 * (i + 0.5f) / 8) / 7; if (q0 > 0 && q0 < 1) { dust(m, r * cos(a), G + 0.15f + 0.5f * q0, r * sin(a), 0.22f + 0.4f * q0, i, 0.55f * (1 - q0)); if (i % 2 == 0) flare(m, r * cos(a), G + 0.25f, r * sin(a), 0.7f, 1 - smooth(q0 * 2)); } }
+    }
+
+    // ------------------------------------------------------------------ Silver Backing
+    /** Silver runs out under his feet to a pool that mirrors him; drops of it rise and are drawn onto the glass he carries on his back. */
+    private static void backing(MagicMesh m, float t, float dur) {
+        boolean own = Math.abs(m.eye(0)) < 0.8f && Math.abs(m.eye(2)) < 0.8f; float up = ease(t / 5), e = t - dur + 11, back = 1 - smooth(e / 7), gone = clamp((t - dur + 4) / 4), rad = 2.1f * up * back; if (rad > 0.05f) {
+            basis(0, G + 0.015f, 0, 0, 0, -1, 0, 1, 0); for (int i = 0; i < 14; i++) { float a = TAU * i / 14, w = rad * (1 + 0.09f * sin(a * 2 + t * 0.10f) + 0.05f * sin(a * 3 - t * 0.07f)); OUT[i * 2] = w * cos(a); OUT[i * 2 + 1] = w * sin(a); } // the pool: a mirror that lies down
+            if (glass(m, OUT, 14, 0.035f, 0)) { player(m, 0, 0, 1, 0.1f, 0, WHITE); for (int o = 0; o < 2; o++) { float w = frac(t / 26 + o * 0.5f) * rad * 0.95f; for (int i = 0; i <= 20; i++) { float a = TAU * i / 20; for (int j = 0; j < 2; j++) m.node((w + 0.06f * j) * cos(a), G + 0.05f, (w + 0.06f * j) * sin(a), .5f, .5f, alpha(WHITE, 0.40f * (1 - w / rad))); } m.net(SOFT, false, 2); } } }
+        float in = ease((t - 2) / 4), s = 0.050f * (0.3f + 0.7f * in), x = -0.50f - 0.9f * (1 - in), y = 1.12f, drop = e > 0 ? 0.05f * e * e : 0; if (in > 0) { float tip = e > 0 ? 0.1f * e : 0.04f * sin(t * 0.12f); plane(x - (e > 0 ? 0.04f * e : 0), Math.max(G + 0.15f, y - drop), 0, -PI / 2, Math.min(1.4f, tip), PI / 4); if (gone < 0.98f) fit(m, RIVET, 0, s * (1 - gone), 0); float[] g = scaled(SQUARE, s); if (e > 0) { plane(x, y, 0, -PI / 2, 0, PI / 4); shatter(m, g, 4, 0, 0, e, gone, 6, 0.06f, 0.05f, 300); } else if (glass(m, g, 4, 0.05f, 0)) sheen(m, 18 * s, t * 2, 1); }
+        if (e < 0) for (int i = 0; i < 9; i++) { float q = frac(t / 22 + i / 9f), a = own ? (i % 5 - 2) * 0.30f + q * 0.9f * (i % 2 == 0 ? 1 : -1) : i * 2.4f + q * 2.2f, d = own ? mix(4.4f, 0.8f, q) : mix(1.9f, 0.55f, q * q), X = mix(d * cos(a), x, q * q * q), Y = 0.05f + 1.15f * smooth(q * 1.1f), Z = d * sin(a) * (1 - q * q * q), h = 0.055f * up * sin(PI * clamp(q * 1.05f)); if (t < 3 || h < 0.004f) continue; both = true; for (int j = 0; j < 2; j++) { float w = t * 0.2f + i + j * PI / 2; basis(X, Y, Z, 0, 1, 0, cos(w), 0, sin(w)); four(-h, -h * 1.5f, h, -h * 1.5f, h, h * 1.5f, -h, h * 1.5f); System.arraycopy(F4, 0, OUT, 0, 8); if (look(m)) { set(OUT, 4); lay(m, j == 0 ? 0xFFF4F8FB : 0xFFAFBCC8, 0); } } both = false; }
+        if (t > 4 && t < 12) flare(m, x - 0.05f, y, 0, 1.2f, 1 - smooth((t - 4) / 6));
+    }
+
+    // ------------------------------------------------------------------ Prism Split
+    private static final float QX = 1.5f, QY = 1.32f, QZ = 0.62f; private static final int[] HAIR = {0xFFFF9A8A, 0xFFFFE28A, 0xFF8AC4FF};
+    /** A three-sided glass in an iron clamp beside his hand; it turns a little while light is in it. */
+    private static void prism(MagicMesh m, float t, float dur) {
+        float up = ease(t / 1.4f), e = t - dur + 6, gone = clamp((t - dur + 3) / 3), s = 0.036f * up, h = 7 * s, r = 4.6f * s, w = 0.5f + 1.2f * (1 - up) + 0.03f * t; float y = QY; if (own(m)) s *= 1; basis(QX, y - (e > 1 ? 0.04f * (e - 1) * (e - 1) : 0), QZ, 0, 1, 0, 1, 0, 0); if (gone < 0.98f) fit(m, CLAMP, 0, s * (1 - gone), 0);
+        for (int i = 0; i < 3; i++) { float a = w + TAU * i / 3; basis(QX + r * 0.5f * cos(a), y, QZ + r * 0.5f * sin(a), 0, 1, 0, cos(a), 0, sin(a)); float b = r * 0.866f; four(-b, -h, b, -h, b, h, -b, h); System.arraycopy(F4, 0, OUT, 0, 8); if (e > 0) { shatter(m, OUT, 4, 0, 0, e, gone, 2, 0.07f, 0.05f, 310 + i); continue; } both = true; look(m); both = false; System.arraycopy(OUT, 0, IN, 0, 8); in(4); veil(m, alpha(i == 0 ? 0xFFD8E8F4 : 0xFFB8D0E4, 0.42f)); float k = 0.10f * b; for (int j = -1; j <= 1; j += 2) { four(j * b - (j > 0 ? k : 0), -h, j * b + (j > 0 ? 0 : k), -h, j * b + (j > 0 ? 0 : k), h, j * b - (j > 0 ? k : 0), h); lay(m, WHITE, 0); } sheen(m, 12 * s, t * 4 + i * 20, 1); }
+        float lit = clamp(t) * (1 - smooth((t - 6) / 4)); if (lit > 0.02f) m.sprite(SOFT, true, QX, y, QZ, 0.55f, 0, alpha(WHITE, 0.45f * lit));
+    }
+    /** One white ray goes in; three come out, each with a hair of colour at its edge, each to its own foe. */
+    private static void split(MagicMesh m, float t, float dur, float len, float p) {
+        float y = QY - 1.5f, end = 1 - smooth((t - dur + 5) / 5); ray(m, 0.66f, -0.35f, 0.44f, QX, y, QZ, clamp((t - 4) / 3), clamp(t / 0.5f), 0.034f, t, 315, 1);
+        for (int i = 0; i < 3; i++) { float x = len, h = 0.1f, z = 0; if (m.places > i) { x = m.place[i * 3]; h = m.place[i * 3 + 1] + 1; z = m.place[i * 3 + 2]; } else if (m.places <= 0) { x = i == 1 ? len : len - 0.9f; z = (i - 1) * 2.7f; h = -0.3f; } else { x = m.place[0]; h = m.place[1] + 0.6f + 0.4f * i; z = m.place[2]; }
+            ray(m, QX, y, QZ, x, h, z, clamp((t - 3) / 5), clamp((t - 0.45f - 0.2f * i) / 1.1f), 0.062f, t, 316 + i, 1, VIOLET, HAIR[i]); float e = t - 1.55f - 0.2f * i; under(m, QX, QZ, x, z, 0.08f, end * clamp(t - 1), 319 + i); if (e > 0) { wedges(m, x, h, z, 0.75f, e); flare(m, x, h, z, 0.7f, 1 - smooth(e / 4)); chips(m, x - 0.2f, h, z, 0.7f, e, end, 4, 322 + i); } }
+    }
+
+    // ------------------------------------------------------------------ Hall of Mirrors
+    /** A closed room: the glass dome of the mod, a floor of pale and dark tiles, seven plain wooden mirrors that turn on their feet. He who is inside meets himself wherever he goes. */
+    private static void hall(MagicMesh m, float t, float dur, float r) {
+        float out = t - dur + 12, R = r * 0.74f, s = 0.062f, floor = smooth((t - 1) / 5) * (1 - smooth(out / 8)); int many = 7;
+        if (floor > 0.02f) for (int i = -4; i < 4; i++) for (int k = -4; k < 4; k++) { float q = r / 4.0f, x = (i + 0.5f) * q, z = (k + 0.5f) * q, d = (float) Math.sqrt(x * x + z * z); if (d > r * 0.90f) continue; float on = clamp(floor * 2.2f - d / r); if (on <= 0) continue; float h = q * 0.48f; for (int c = 0; c < 4; c++) { Q[c * 5] = x + (c == 0 || c == 3 ? -h : h); Q[c * 5 + 1] = G + 0.02f; Q[c * 5 + 2] = z + (c < 2 ? h : -h); Q[c * 5 + 3] = Q[c * 5 + 4] = 0.5f; C[c] = alpha((i + k & 1) == 0 ? 0xFFE6E8E4 : 0xFF4A5058, 0.80f * on); } m.face(SOFT, false, Q, C); }
+        for (int i = 0; i < many; i++) {
+            float a = TAU * i / many, c = cos(a), q = sin(a), in = (t - 1.5f - 0.5f * i) / 3; if (in <= 0) continue; float up = ease(in), h = FOOT * s, e = out - 0.5f * i, gone = clamp((t - dur + 4) / 4), yaw = (float) Math.atan2(-c, -q) + 0.34f * sin(t * 0.055f + i * 2.1f) + (1 - up) * 2, x = R * c, z = R * q; plane(x, G + h - (1 - up) * 2.1f * h, z, yaw, 0, 0); frame(m, WOOD, s, yaw, 0, true, Math.max(0, e), e > 0 ? gone : 0, i); float[] g = scaled(BOARDS, s);
+            if (e > 0) shatter(m, g, 4, 0, 0.2f, e, gone, 4, 0.07f, 0.09f, 330 + i * 5); else { if (glass(m, g, 4, 0.05f, 0)) { foe(m, 0, 0, PI); for (int o = 1; o < many; o += 2) { int j = (i + 2 + o) % many; if (j == i) continue; float b = TAU * j / many; slab(m, R * cos(b), R * sin(b), s); } sheen(m, 22 * s, t * 2, 1); } if (e > -2.5f) crackle(m, g, 4, 0, 0.2f, clamp((e + 2.5f) / 2.5f), 331 + i); }
+            float d = (in - 0.7f) / 3; if (d > 0 && d < 1) for (int k = 0; k < 2; k++) dust(m, x + rnd(k, i) - 0.5f, G + 0.1f + 0.3f * d, z + rnd(k, i + 5) - 0.5f, 0.25f + 0.4f * d, k + i, 0.6f * (1 - d)); }
+        Dome.glass(m, 0, r * 1.04f, ease(t / 6), 1 - smooth((t - 5) / 6), 1 - smooth(out / 7), 0xFFA9BAC6, 0x1ED6E2EA, WHITE);
+    }
+    /** Another of the mirrors, seen in the one in hand: only its wood, upright. */
+    private static void slab(MagicMesh m, float x, float z, float s) {
+        float l = Math.max(0.1f, (float) Math.sqrt((x - O[0]) * (x - O[0]) + (z - O[2]) * (z - O[2]))), ux = -(z - O[2]) / l * 13 * s, uz = (x - O[0]) / l * 13 * s; for (int k = 0; k < 2; k++) { float w = k == 0 ? 1 : 0.80f, y0 = k == 0 ? G : G + 5 * s, y1 = G + (k == 0 ? 52 : 49) * s; if (!seen(0, x - ux * w, y0, z - uz * w, WU, WV) || !seen(1, x + ux * w, y0, z + uz * w, WU, WV) || !seen(2, x + ux * w, y1, z + uz * w, WU, WV) || !seen(3, x - ux * w, y1, z - uz * w, WU, WV)) return; n = 4; if (turnedOver()) flip(); within(IN, in); if (n > 2) lay(m, k == 0 ? 0xFF6A4726 : 0xFF9DB2B8, 0); lift += 0.0015f; }
+    }
+
+    // ------------------------------------------------------------------ Mirror Array
+    /** Plain iron-rimmed panes that go round him, glass outwards, as many as he has left. */
+    private static void array(MagicMesh m, float t, float dur, float r) {
+        int many = Math.max(1, Math.min(6, Math.round(r))); boolean own = Math.abs(m.eye(0)) < 0.8f && Math.abs(m.eye(2)) < 0.8f; float e = t - dur + 11, gone = clamp((t - dur + 4) / 4);
+        for (int i = 0; i < many; i++) {
+            float in = ease((t - 1.2f * i) / 3); if (in <= 0) continue; float a = TAU * i / many + 0.05f * t - (1 - in) * 1.6f, c = cos(a), q = sin(a), R = mix(0.4f, 1.75f, in), s = (own ? 0.036f : 0.047f) * in, y = (own ? 0.72f : 1.15f) + 0.10f * sin(t * 0.13f + i * 1.7f), yaw = (float) Math.atan2(c, q), ee = Math.max(0, e - 0.6f * i), lean = 0.10f * sin(t * 0.09f + i); plane(R * c, y, R * q, yaw, lean, 0); float[] g = scaled(SQUARE, s);
+            if (ee > 0) { if (gone < 0.98f) { plane(R * c + 0.04f * ee * c, Math.max(G + 0.12f, y - 0.05f * ee * ee), R * q + 0.04f * ee * q, yaw, Math.min(1.45f, 0.2f * ee), 0); fit(m, RIVET, 0, s * (1 - gone), 0); plane(R * c, y, R * q, yaw, lean, 0); } shatter(m, g, 4, 0, 0, ee, gone, 5, 0.06f, 0.055f, 340 + i * 3); continue; }
+            fit(m, RIVET, 0, s, 0); if (glass(m, g, 4, 0.05f, 0)) { foe(m, 8.4f, 0, PI); sheen(m, 20 * s, t * 2, 1); } if (e > -2) crackle(m, g, 4, 0, 0, 0.7f * clamp((e + 2) / 2), 341 + i);
+        }
+        float on = smooth(t / 5) * (1 - smooth(e / 4)); for (int o = 0; o < 2; o++) { for (int i = 0; i <= 24; i++) { float a = TAU * i / 24; for (int k = 0; k < 2; k++) m.node((1.75f + (k == 0 ? -1 : 1) * (o == 0 ? 0.05f : 0.02f)) * cos(a), G + 0.02f + 0.01f * o, (1.75f + (k == 0 ? -1 : 1) * (o == 0 ? 0.05f : 0.02f)) * sin(a), .5f, .5f, alpha(o == 0 ? INK : WHITE, 0.6f * on)); } m.net(SOFT, false, 2); }
+    }
+    /** One of them took a heavy blow for him. */
+    private static void lost(MagicMesh m, float t, float dur, float p) {
+        float s = 0.047f, gone = clamp((t - dur + 5) / 5); plane(0, 0, 0, PI / 2, 0, 0); shatter(m, scaled(SQUARE, s), 4, 0, 0.1f, t, gone, 7, 0.09f, 0.055f, 350); if (gone < 0.98f) { plane(0.05f * t, Math.max(G + 0.12f, -0.05f * t * t), 0, PI / 2, Math.min(1.45f, 0.2f * t), 0); fit(m, RIVET, 0, s * (1 - gone), 0); } wedges(m, 0, 0, 0, 0.7f * p, t); chips(m, 0, 0, 0, 0.9f * p, t, 1 - gone, 8, 351); flare(m, 0.1f, 0, 0, 1.0f, 1 - smooth(t / 4));
+    }
+
+    // ------------------------------------------------------------------ Ultimate: Infinite Reflection Hall
+    private static final int ROUNDS = 10; private static final float SPAN = 0.188f;
+    /** Ten iron mirrors as high as a house stand round the field, each facing the one across: in every one stands the next, and in that the next, without end. {@code e} ticks since they broke. */
+    private static void colossus(MagicMesh m, float t, float r, float e, float gone, float dim) {
+        float R = r * 0.86f;
+        for (int i = 0; i < ROUNDS; i++) {
+            float a = TAU * i / ROUNDS, c = cos(a), q = sin(a), in = (t - 1.6f * ((i * 3) % ROUNDS)) / 7; if (in <= 0) continue; float up = smooth(in), h = FOOT * SPAN, yaw = (float) Math.atan2(-c, -q), ee = Math.max(0, e - 0.35f * ((i * 3) % ROUNDS)); plane(R * c, G + h - (1 - up) * 2.05f * h, R * q, yaw, 0, 0); frame(m, IRON, SPAN, yaw, 0, false, ee, ee > 0 ? gone : 0, i + 2); float[] g = scaled(BOARDS, SPAN);
+            if (ee > 0) { shatter(m, g, 4, 0.3f, 1.2f, ee, gone, 4, 0.10f, 0.09f, 360 + i * 3); continue; }
+            if (glass(m, g, 4, 0.02f, dim)) { float w = 13.4f * SPAN, w1 = 11 * SPAN, y0 = -27 * SPAN, y1 = 25.4f * SPAN, y2 = -22 * SPAN, y3 = 22 * SPAN; player(m, 0, 0, 1, 2.9f, 0, WHITE); if (up > 0.95f) for (int k = 1; k < 5; k++) { float d = 2 * R * k; int col = blend(k % 2 == 1 ? 0xFF6A7178 : 0xFF8D959C, 0xFFD6DEE4, 0.17f * k); bar(m, d, -w, y0, w, y2, col); bar(m, d, -w, y3, w, y1, col); bar(m, d, -w, y2, -w1, y3, col); bar(m, d, w1, y2, w, y3, col); lift += 0.003f; } sheen(m, 22 * SPAN, t, 0.8f); }
+            else { System.arraycopy(g, 0, IN, 0, 8); in(4); veil(m, 0x70303840); }
+            float d = (in - 0.8f) / 1.2f; if (d > 0 && d < 1) for (int k = 0; k < 2; k++) dust(m, R * c + 3 * (rnd(k, i) - 0.5f), G + 0.3f + 0.8f * d, R * q + 3 * (rnd(k, i + 7) - 0.5f), 0.8f + 1.0f * d, k + i, 0.6f * (1 - d));
+        }
+    }
+    /** A bar of a frame that stands {@code d} before the pane in hand, as the pane shows it. */
+    private static void bar(MagicMesh m, float d, float x0, float y0, float x1, float y1, int c) {
+        for (int k = 0; k < 4; k++) { float x = k == 0 || k == 3 ? x0 : x1, y = k < 2 ? y0 : y1; if (!seen(k, O[0] + N[0] * d + A[0] * x + B[0] * y, O[1] + N[1] * d + A[1] * x + B[1] * y, O[2] + N[2] * d + A[2] * x + B[2] * y, WU, WV)) return; } n = 4; if (turnedOver()) flip(); within(IN, in); if (n > 2) lay(m, c, 0);
+    }
+    /** The wind-up, at most 150 ticks: the hall rises, the dome shuts over it, the light in the glass grows. */
+    private static void endless(MagicMesh m, float t, float dur, float r) {
+        if (t >= 150) return; float all = Math.min(dur, 150), q = clamp(t / all); colossus(m, t, r, 0, 0, 0.15f * q); Dome.glass(m, 0, r * 1.05f, smooth((t - 14) / 26), 0.4f * q, 1, 0xFFA9BAC6, 0x18D6E2EA, WHITE); star(m, r, clamp((t - 46) / (all - 60)), 0, 0.025f + 0.02f * q, t, 0.55f + 0.3f * q); if (t > 40) { float g = q * (0.8f + 0.2f * sin(t * 0.6f)); m.sprite(SOFT, true, 0, 2.6f, 0, 1.2f + 1.6f * g, 0, alpha(LILAC, 0.6f * g)); flare(m, 0, 2.6f, 0, 1.6f * g, 0.9f); }
+    }
+    /** The way of the light: from each mirror to the third next, until it is back where it began. Seen from above, a star of ten points. */
+    private static void star(MagicMesh m, float r, float f, float tail, float half, float t, float left) {
+        float R = r * 0.86f - 0.3f, y = G + 1.25f; for (int i = 0; i < ROUNDS; i++) { float a = TAU * i * 3 / ROUNDS, b = TAU * (i + 1) * 3 / ROUNDS, k = clamp(f * ROUNDS - i), o = clamp(tail * ROUNDS - i); if (k <= 0 || o >= 1) continue; ray(m, R * cos(a), y, R * sin(a), R * cos(b), y, R * sin(b), o, k, half, t, 370 + i, left); if (k >= 1) flare(m, R * cos(b), y, R * sin(b), 0.7f + 6 * half, left); }
+    }
+    /** The release: all the light at once, round the hall in three ticks, then the hall breaks. */
+    private static void release(MagicMesh m, float t, float dur) {
+        float r = 15, e = t - 7, gone = clamp((t - dur + 8) / 8); G = -0.97f; colossus(m, 200, r, Math.max(0, e), gone, 0); star(m, r, clamp(t / 3), clamp((t - 6) / 7), 0.15f * (1 - smooth((t - 7) / 9)) + 0.03f, t, 1); float left = 1 - smooth((t - 6) / 8); if (left > 0) Dome.glass(m, G, r * 1.05f, 1, left, left, 0xFFC4D2DC, 0x30E6EEF4, WHITE);
+        if (t < 26) { flare(m, 0, 1.6f, 0, 4.5f, 1 - smooth(t / 8)); for (int o = 0; o < 2; o++) { float R = r * 0.86f * ease(t / 10), w = (o == 0 ? 0.55f : 0.22f) * (1 - smooth(t / 14)); if (w > 0.01f) { for (int i = 0; i <= 32; i++) { float a = TAU * i / 32, j = 1 + 0.06f * rnd(i % 32, 377); for (int k = -1; k <= 1; k += 2) m.node(cos(a) * (R * j + k * w), G + 0.05f + 0.01f * o, sin(a) * (R * j + k * w), .5f, .5f, o == 0 ? INK : WHITE); } m.net(SOFT, false, 2); } } for (int i = 0; i < 12; i++) { float a = TAU * i / 12, q = t / 26, d = r * (0.2f + 0.7f * ease(q)); dust(m, d * cos(a), G + 0.4f + 1.2f * q, d * sin(a), 0.8f + 1.6f * q, i, 0.6f * (1 - q)); } }
+        chips(m, 0, 1, 0, 6, t, 1 - gone, 16, 378);
     }
 }
