@@ -67,9 +67,9 @@ final class ShadowSpells extends MagicArt {
             if (i % 2 == 0) { float u = frac(b * 1.7f + rnd(i, salt + 7)), f = 0.045f + 0.05f * rnd(i, salt + 8); m.sprite(SPARK, true, px + 0.3f * R * sin(9 * u + i), y + 0.1f + H * u, pz + 0.3f * R * cos(7 * u + i), f, 4 * u, alpha(glint, on * smooth((1 - u) * 3) * near)); }
         }
     }
-    /** The dark round about closes in: low black haze in a wide ring that draws near and lets go. */
+    /** The dark round about closes in: a wide ring of low blades of shadow that draws near and lets go. */
     static void gloom(MagicMesh m, float x, float y, float z, float R, float t, float k, int n) {
-        if (k > 0.02f) for (int i = 0; i < n; i++) { float a = TAU * (i + 0.5f * rnd(i, 301)) / n + 0.012f * t, D = R * (0.9f + 0.35f * rnd(i, 302)) * (1.35f - 0.35f * k), px = x + cos(a) * D, pz = z + sin(a) * D, h = R * (0.34f + 0.16f * rnd(i, 303)), near = clamp(len(px - m.eye(0), y + h * 0.4f - m.eye(1), pz - m.eye(2)) / h - 0.9f); m.sprite(SOFT, false, px, y + h * 0.42f, pz, h, i + 0.01f * t * (i % 2 == 0 ? 1 : -1), alpha(0xFF05050A, 0.55f * k * near)); }
+        if (k > 0.02f) for (int i = 0; i < 2 * n; i++) { float a = TAU * (i + 0.7f * rnd(i, 301)) / (2 * n) + 0.012f * t, D = R * (0.78f + 0.40f * rnd(i, 302)) * (1.35f - 0.35f * k), px = x + cos(a) * D, pz = z + sin(a) * D, near = clamp(len(px - m.eye(0), 0, pz - m.eye(2)) - 1.5f); ShadowNacht.spike(m, px, pz, a + 3.1416f + 0.5f * (rnd(i, 304) - 0.5f), Math.min(1.25f, 0.18f * R) * (0.35f + 0.75f * rnd(i, 303)) * (1 + 0.12f * sin(t * 0.3f + 2 * i)) * k * near); }
     }
     /** What lies under the ground is not drawn. */
     static void under(MagicMesh m, int first, float y) { for (int i = first; i < m.quads(); i++) { boolean over = false; for (int k = 0; k < 4; k++) over |= m.pos[i * 12 + k * 3 + 1] > y; if (!over) for (int k = 0; k < 4; k++) m.col[i * 4 + k] &= 0xFFFFFF; } }
