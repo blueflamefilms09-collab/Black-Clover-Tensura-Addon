@@ -22,7 +22,15 @@ final class ThreadSpells extends MagicArt {
     /** The frame of the drawings is the eye of the caster, 1.5 over the ground: what is sent from elsewhere is moved there. */
     private static void raise(MagicMesh m, float up) { for (int q = 1; q < m.quads() * 12; q += 3) m.pos[q] += up; }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { if (spell != 20) return false; ultimate(m, t, dur, 8); raise(m, 1.5f); return true; }
-    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { if (spell != 12) return false; cocoon(m, t, dur, 9); raise(m, 0.5f); return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { if (spell == 6) { if (t <= 0 || t >= dur) return true; limbs(own(m)); skin(m, t, dur, 9); raise(m, 0.5f); return true; } if (spell != 12) return false; cocoon(m, t, dur, 9); raise(m, 0.5f); return true; }
+    @Override boolean turns(int spell) { return spell == 6; }
+    @Override boolean caster(int spell) { return spell == 6; }
+    /** Reinforcement lies on the arms and legs as the wearer holds them now ({@link CasterDouble}); in the own eyes, and without a game, both arms are held forward. */
+    private static void limbs(boolean own) {
+        float w = SITE.caster ? cos(SITE.step * 0.6662f) * SITE.stride : 0, h = 1 - SITE.blow, low = SITE.caster && SITE.sneaks ? 0.2f : 0; h = 1 - h * h * h * h;
+        for (int i = 0; i < 2; i++) { float s = i == 0 ? 1 : -1; put(LEG[i], -1.4f * s * w, -0.797f, 0.70f, 0.117f * s, true); if (own || !SITE.caster) { put(ARM[i], PI / 2, -0.1f, 0.7f, 0.3f * s, false); continue; } put(ARM[i], s * w + (i == 0 ? 1.2f * sin(h * PI) : 0) - (low > 0 ? 0.4f : 0), -0.21f - low, 0.58f, 0.352f * s, false); }
+    }
+    private static void put(float[][] o, float a, float y, float l, float z, boolean leg) { float c = cos(a), s = sin(a); o[0][0] = l * s; o[0][1] = y - l * c; o[0][2] = z; o[2][0] = -s; o[2][1] = c; o[3][0] = c; o[3][1] = s; }
     @Override float blow(int spell, float dur) { return switch (spell) { case 2 -> PULL; case 19 -> LOOMED; case 20 -> dur > 200 ? WOVE : -1; default -> -1; }; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { plain(m); if (t <= 0 || t >= dur) return true; switch (spell) { case 1 -> doll(m, t, dur, len); case 2 -> web(m, t, dur, len); case 3 -> weave(m, t, dur, len); case 4 -> recall(m, t, dur, len); case 5 -> trap(m, t, dur, len); case 6 -> skin(m, t, dur, len); case 7 -> single(m, t, dur, len); case 8 -> mending(m, t, dur, len); case 9 -> whip(m, t, dur, len); case 10 -> tripwire(m, t, dur, len); case 11 -> stitcher(m, t, dur, len); case 12 -> cocoon(m, t, dur, len); case 13 -> puppet(m, t, dur, len); case 14 -> swingBy(m, t, dur, len); case 15 -> razor(m, t, dur, len); case 16 -> quilt(m, t, dur, len); case 17 -> thousand(m, t, dur, len); case 18 -> cage(m, t, dur, len); case 19 -> loom(m, t, dur, len); case 20 -> ultimate(m, t, dur, len); default -> { return false; } } return true; }
     /** How much darker the screen goes: a quarter at most, eight ticks at the hit. */

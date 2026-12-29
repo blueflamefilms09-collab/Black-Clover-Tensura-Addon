@@ -412,23 +412,6 @@ soap_slide BUBBLE_FX1=cast:30
 bubble_whirl BUBBLE_FX2=zone*3
 bubble_bath ELF_CIRCLE=zone*3:40
 ultimate_bubble BUBBLE_FX2=hide BUBBLE_FX3=hide +zone~s +burst~0*0.3:60 +zone~10*0.4667:40 +zone~20*0.4667:40
-@ thread book_thread
-red_thread THREAD_STRINGS=hide +slope@16>:84
-arachnes_web THREAD_WEB=hide +slope@18:140
-dancing_doll THREAD_STRINGS=hide +slope@16>:80
-thread_mending THREAD_STRINGS=cast:62
-arresting_dark_weave THREAD_STRINGS=hide THREAD_COCOON=hide +slope@18>:86
-dancing_doll_recall THREAD_STRINGS=hide THREAD_LINE=hide +slope@24>:53
-thread_whip THREAD_LINE=cast:34
-tripwire_snare THREAD_TRAP_LINE=hide +slope@5>:46
-thread_needle THREAD_LINE=hide +cast@24>:58
-thread_cocoon THREAD_COCOON=frontburst:84
-puppet_strings THREAD_STRINGS=hide +slope@16>:76
-razor_weave THREAD_LINE=hide +slope@7>:34
-thousand_threads THREAD_LINE=hide +slope@20>:64
-thread_cage THREAD_COCOON=hide +slope@24:94
-crimson_loom THREAD_WEB=hide +slope@24:100
-ultimate_thread THREAD_WEB=hide THREAD_COCOON=hide ROUGE_CAT=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:216
 @ magma book_magma
 magma_bullet +cast@28>:26 !shot
 magma_pool MAGMA_FX2=zone
@@ -483,47 +466,6 @@ skyfall_blades SWORD_FX3=hide KOTO_SWORDS=hide MAGIC_CIRCLE=hide +zone@24*3:62
 summon_demon_dweller MAGIC_CIRCLE=hide +front:26
 summon_demon_destroyer MAGIC_CIRCLE=hide +front:26
 ultimate_sword WEAPON_CONSTRUCTS=hide KOTO_SWORDS=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-150:226
-@ briar book_briar
-briar_strike BLOOM_STRIKE=cast:+20 MAGIC_CIRCLE_EXPLOSION=burst*1.5:20
-thorn_lash BLOOM_LASH=cast:26
-creeping_vines BLOOM_VINES=cast*0.9:74 +zone@18*3.2:74 +run@2:74
-bleeding_thorn_wall BLOOM_WALL=front*3.5
-rose_scent BLOOM_SCENT=zone:84
-thorn_reflect BLOOM_COAT=zone
-briar_leap BLOOM_LEAP=cast BLOOM_LAND=zone*3.2:32
-briar_garden BLOOM_GARDEN=zone +run@20:40
-corpse_hunting_briar_tree BLOOM_VINES=cast BLOOM_TREE=zone*3
-rose_garden_bloom BLOOM_ROSES=zone
-blue_rose_paradise BLUE_ROSE_PARADISE=zone*0.667 +run@22:40
-scarlet_braided_spear BLOOM_SPEAR=cast:34
-thorn_spike_row BLOOM_SPIKES=cast
-thorn_javelin BLOOM_JAVELIN=cast MAGIC_CIRCLE_EXPLOSION=hide
-bramble_cage BLOOM_CAGE=zone +run@16:40
-briar_whirl BLOOM_WHIRL=burst
-healing_rose BLOOM_HEAL=zone
-wild_rose_thicket BLOOM_THICKET=zone +run@24:40
-queen_of_briars BLOOM_QUEEN=burst:1200 BLOOM_LASH=cast
-@ plant book_plant
-mimosa_flower_princess_utopia PLANT_FX2=zone PLANT_FX3=hide TREE_FX2=hide LIGHT_FLARE=hide
-mimosa_magic_flower_cannon PLANT_FX1=cast:40 PLANT_FX3=burst:34 PLANT_FX2=hide LIGHT_FLARE=hide
-mimosa_dream_healing_cradle PLANT_FX1=cast PLANT_FX3=frontburst PLANT_FX2=hide
-guidepost PLANT_FX1=cast:46 PLANT_FX3=burst:54 PLANT_FX2=hide
-princess_healing_flower_garden PLANT_FX2=zone
-hundred_flowers PLANT_FX2=zone
-seed_bloom PLANT_FX1=hide PLANT_FX3=burst:30 PLANT_FX2=hide +cast@40>*0.9:28
-healing_bloom !prop PLANT_FX1=cast:22 PLANT_FX2=zone
-flower_sprite !prop PLANT_FX3=burst PLANT_FX2=hide +zone:600
-ivy_barrier PLANT_FX2=front:240
-petal_storm PLANT_FX2=zone
-magic_flower_bullet PLANT_FX1=hide PLANT_FX3=burst:32 PLANT_FX2=hide +cast@38>*0.9:28
-pollen_puff PLANT_FX3=cast:44 PLANT_FX2=hide
-bloom_leap PLANT_FX3=burst:+14 PLANT_FX2=hide +run@5:26
-sunflower_beam PLANT_FX1=cast:46 PLANT_FX2=hide
-wisteria_ward PLANT_FX3=hide PLANT_FX2=hide +zone@0.1*5:110
-lullaby_blossom PLANT_FX2=zone +cast@16>:40
-ultimate_plant PLANT_FX2=hide PLANT_FX3=hide +front~s:282
-mimosa_princess_healing_robe PLANT_FX1=cast:40 PLANT_FX3=burst:160 PLANT_FX2=hide
-blossom_dress PLANT_FX3=burst:34
 @ star book_star
 star_shot STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
 starfall STAR_MAGIC=zone*3
@@ -625,3 +567,112 @@ sinking_dune SAND_FX2=zone MAGIC_CIRCLE=hide
 sand_cyclone SAND_FX2=zone:60
 dune_collapse SAND_FX3=zone*3:50
 ultimate_sand ASH_FORMATION=hide SAND_MAGIC=hide SAND_FX1=hide SAND_FX2=hide SAND_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
+@ beast book_beast
+bear_claw BEAST_FX1=hide BEAST_FX3=hide +slope@3.6:20
+holy_howling BEAST_FX2=hide +slope@10:30
+cheetah_charge BEAST_FX2=cast:22 BEAST_FX1=hide +zone:62
+holy_hunting BEAST_FX1=cast:24
+bogeyman BEAST_FX3=front*3:32
+lions_roar WIND_RING=hide +slope@6:26
+@ bone book_bone
+ossuary BONE_FX2=front*6:46! !prop
+demon_sword_dainsleif BONE_FX2=hide +cast@5:44 !prop
+spatial_rupture BONE_FX3=burst*2:16 !prop
+bone_spear BONE_FX1=hide BONE_FX3=burst*3:20 +cast@3:30
+bone_armor WEAPON_CONSTRUCTS=front
+rib_cage BONE_FX2=feet*1.9
+bone_rain BONE_FX1=zone*3:80!
+@ transmutation book_transmutation
+iron_spikes TRANSMUTATION_FX2=hide TRANSMUTATION_FX1=hide !prop
+magic_convert TRANSMUTATION_FX2=hide TRANSMUTATION_FX1=cast:40 TRANSMUTATION_FX3=burst*2:40
+quagmire TRANSMUTATION_FX2=zone*1.5 TRANSMUTATION_FX3=hide
+grand_transmutation TRANSMUTATION_FX2=zone*1.5:60 TRANSMUTATION_FX3=hide
+alchemic_blades TRANSMUTATION_FX3=burst*1.5:32
+flowering TRANSMUTATION_FX2=zone*2.25:78 TRANSMUTATION_FX3=hide +run@3:30
+transmuted_sentinel TRANSMUTATION_FX2=zone*1.5:50 TRANSMUTATION_FX3=burst*2
+transformation_guise ALCHEMY_CIRCLE=hide TRANSMUTATION_FX1=hide MAGIC_CIRCLE_EXPLOSION=burst:34
+alchemic_copper_bolts TRANSMUTATION_FX1=cast*1.5 TRANSMUTATION_FX3=burst*2
+alchemic_sand_shower TRANSMUTATION_FX1=cast:22
+alchemic_rubber_spring TRANSMUTATION_FX2=front*1.8:26
+alchemic_lead_weights TRANSMUTATION_FX1=cast
+alchemic_brass_whips TRANSMUTATION_FX1=cast:24
+alchemic_salt_flats MAGIC_CIRCLE=hide TRANSMUTATION_FX2=zone*1.5
+alchemic_iron_rain MAGIC_CIRCLE=hide TRANSMUTATION_FX2=zone*1.5
+living_statue TRANSMUTATION_FX2=zone*1.667:80 TRANSMUTATION_FX3=burst*2:60
+@ recombination book_recombination
+mana_corkscrew RECOMBINATION_FX1=hide +cast@20:26 !prop
+bulwark RECOMBINATION_FX2=zone*1.5:200 !prop
+room_swap RECOMBINATION_FX3=zone*2 !prop
+raging_black_bull RECOMBINATION_FX2=front*1.5 RECOMBINATION_FX3=burst
+room_rebuild RECOMBINATION_FX2=zone*1.5:90 RECOMBINATION_FX3=burst !prop
+plank_snare RECOMBINATION_FX2=zone RECOMBINATION_FX3=burst !prop
+mana_rocket_punch RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=cast:26 !prop
+mini_bull RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=cast:30 EARTH_SPIKES=hide !prop
+house_door_slam RECOMBINATION_FX3=cast
+house_plank_volley RECOMBINATION_FX1=cast
+house_stair_leap RECOMBINATION_FX2=front*2:30
+house_chimney_cannon RECOMBINATION_FX1=cast
+house_trapdoor RECOMBINATION_FX2=zone*3
+house_scaffold_span RECOMBINATION_FX2=zone*2.5
+house_roof_slam RECOMBINATION_FX3=zone*3
+house_hallway_maze RECOMBINATION_FX2=zone*3:84!
+house_collapse RECOMBINATION_FX2=zone*1.5:36 RECOMBINATION_FX1=hide RECOMBINATION_FX3=burst
+@ thread book_thread
+red_thread THREAD_STRINGS=hide +slope@16>:84
+arachnes_web THREAD_WEB=hide +slope@18:140
+dancing_doll THREAD_STRINGS=hide +slope@16>:80
+thread_mending THREAD_STRINGS=cast:62
+arresting_dark_weave THREAD_STRINGS=hide THREAD_COCOON=hide +slope@18>:86
+dancing_doll_recall THREAD_STRINGS=hide THREAD_LINE=hide +slope@24>:53
+thread_whip THREAD_LINE=cast:34
+tripwire_snare THREAD_TRAP_LINE=hide +slope@5>:46
+thread_needle THREAD_LINE=hide +cast@24>:58
+thread_cocoon THREAD_COCOON=frontburst:84
+puppet_strings THREAD_STRINGS=hide +slope@16>:76
+razor_weave THREAD_LINE=hide +slope@7>:34
+thousand_threads THREAD_LINE=hide +slope@20>:64
+thread_cage THREAD_COCOON=hide +slope@24:94
+crimson_loom THREAD_WEB=hide +slope@24:100
+ultimate_thread THREAD_WEB=hide THREAD_COCOON=hide ROUGE_CAT=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:216
+reinforcement MAGIC_CIRCLE=burst:60
+@ plant book_plant
+mimosa_flower_princess_utopia PLANT_FX2=zone PLANT_FX3=hide TREE_FX2=hide LIGHT_FLARE=hide
+mimosa_magic_flower_cannon PLANT_FX1=cast:40 PLANT_FX3=burst:34 PLANT_FX2=hide LIGHT_FLARE=hide
+mimosa_dream_healing_cradle PLANT_FX1=cast PLANT_FX3=frontburst PLANT_FX2=hide
+guidepost PLANT_FX1=cast:46 PLANT_FX3=burst:54 PLANT_FX2=hide
+princess_healing_flower_garden PLANT_FX2=zone
+hundred_flowers PLANT_FX2=zone
+seed_bloom PLANT_FX1=hide PLANT_FX3=burst:30 PLANT_FX2=hide +cast@40>*0.9:28
+healing_bloom !prop PLANT_FX1=cast:22 PLANT_FX2=zone
+flower_sprite !prop PLANT_FX3=burst PLANT_FX2=hide +zone:600
+ivy_barrier PLANT_FX2=front:240
+petal_storm PLANT_FX2=zone
+magic_flower_bullet PLANT_FX1=hide PLANT_FX3=burst:32 PLANT_FX2=hide +cast@38>*0.9:28
+pollen_puff PLANT_FX3=cast:44 PLANT_FX2=hide
+bloom_leap PLANT_FX3=burst:+14 PLANT_FX2=hide +run@5:26
+sunflower_beam PLANT_FX1=cast:46 PLANT_FX2=hide
+wisteria_ward PLANT_FX3=hide PLANT_FX2=hide +zone@0.1*5:110
+lullaby_blossom PLANT_FX2=zone +cast@16>:40
+ultimate_plant PLANT_FX2=hide PLANT_FX3=hide +front~s:282
+mimosa_princess_healing_robe PLANT_FX1=cast:40 PLANT_FX3=burst:160 PLANT_FX2=hide
+blossom_dress PLANT_FX3=burst:34
+@ briar book_briar
+briar_strike BLOOM_STRIKE=cast:+20 MAGIC_CIRCLE_EXPLOSION=burst*1.5:20
+thorn_lash BLOOM_LASH=cast:26
+creeping_vines BLOOM_VINES=cast*0.9:74 +zone@18*3.2:74 +run@2:74
+bleeding_thorn_wall BLOOM_WALL=front*3.5
+rose_scent BLOOM_SCENT=zone:84
+thorn_reflect BLOOM_COAT=zone
+briar_leap BLOOM_LEAP=cast BLOOM_LAND=zone*3.2:32
+briar_garden BLOOM_GARDEN=zone +run@20:40
+corpse_hunting_briar_tree BLOOM_VINES=cast BLOOM_TREE=zone*3
+rose_garden_bloom BLOOM_ROSES=zone
+blue_rose_paradise BLUE_ROSE_PARADISE=zone*0.667 +run@22:40
+scarlet_braided_spear BLOOM_SPEAR=cast:34
+thorn_spike_row BLOOM_SPIKES=cast
+thorn_javelin BLOOM_JAVELIN=cast MAGIC_CIRCLE_EXPLOSION=hide
+bramble_cage BLOOM_CAGE=zone +run@16:40
+briar_whirl BLOOM_WHIRL=burst
+healing_rose BLOOM_HEAL=zone
+wild_rose_thicket BLOOM_THICKET=zone +run@24:40
+queen_of_briars BLOOM_QUEEN=burst:1200 BLOOM_LASH=cast
