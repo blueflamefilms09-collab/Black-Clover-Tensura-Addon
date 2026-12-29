@@ -77,7 +77,7 @@ def particles(sp, length_blocks):
     c = "%06X" % sp["color"]
     rise = AFF[sp["affinity"]][2]
     spread = AFF[sp["affinity"]][3]
-    pic = "fx" if sp["affinity"] == "Life" else "mote"                                       # leaves for the plant Djinns
+    pic = "fx" if sp["affinity"] == "Life" else "anime_multiverse:mote"                                       # leaves for the plant Djinns
     layers = [
         {"kind": "motes", "particle": pic, "rgb": c, "rate": 1.1, "speed": rise if rise else 0.008, "size": 1.0},
         {"kind": "halo_ring", "particle": pic, "rgb": c, "rate": 1.3, "speed": 0.0, "size": 0.9},
