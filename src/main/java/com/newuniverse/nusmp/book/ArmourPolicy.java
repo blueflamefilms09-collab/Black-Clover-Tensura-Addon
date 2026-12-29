@@ -76,8 +76,8 @@ public final class ArmourPolicy {
         public boolean engine() { return kind != Kind.NONE && (!aura.isEmpty() || !formPages.isEmpty()); }
     }
 
-    /** The suit of a {@code look_pages} page: a render layer (aura.Aura) and its style, or an older overlay (blackclover.ModeArmor.Mode); "" = the page's own spell effect draws it. */
-    public record Look(String aura, int style, String overlay) {}
+    /** The suit of a {@code look_pages} page: a render layer (aura.Aura) and its style, or an older overlay (blackclover.ModeArmor.Mode); "" = the page's own spell effect draws it; {@code off}: built, but not shown for now. */
+    public record Look(String aura, int style, String overlay, boolean off) {}
 
     private final Map<String, Entry> entries;
     private final Map<String, String> auraOwner;
@@ -145,7 +145,7 @@ public final class ArmourPolicy {
             Map<String, Look> looks = new LinkedHashMap<>();
             for (Map.Entry<String, JsonElement> le : obj(o, "look_pages").entrySet()) {
                 JsonObject l = le.getValue().getAsJsonObject();
-                looks.put(le.getKey(), new Look(str(l, "aura", ""), l.has("style") ? l.get("style").getAsInt() : 0, str(l, "overlay", "")));
+                looks.put(le.getKey(), new Look(str(l, "aura", ""), l.has("style") ? l.get("style").getAsInt() : 0, str(l, "overlay", ""), l.has("off") && l.get("off").getAsBoolean()));
             }
             Bonus bonus = o.has("bonus") ? bonus(obj(o, "bonus"), defToggle) : (kind == Kind.NONE ? Bonus.NONE : defToggle);
             Bonus formBonus = o.has("form_bonus") ? bonus(obj(o, "form_bonus"), defForm) : (o.has("form_pages") ? defForm : Bonus.NONE);
@@ -231,13 +231,14 @@ public final class ArmourPolicy {
     /** The suit a finished cast of this page shows while its protection lasts, or null. */
     public Look look(String magic, String pageId) {
         Entry e = entry(magic);
-        return e == null || pageId == null ? null : e.lookPages().get(pageId);
+        Look l = e == null || pageId == null ? null : e.lookPages().get(pageId);
+        return l == null || l.off() ? null : l;
     }
 
     /** Does any system draw something worn when this page is cast? Only then may its text promise a suit. */
     public boolean dresses(String magic, String pageId) {
         Entry e = entry(magic);
-        return e != null && (e.armourPages().containsKey(pageId) || e.formPages().contains(pageId) || e.externalPages().contains(pageId) || e.lookPages().containsKey(pageId));
+        return e != null && (e.armourPages().containsKey(pageId) || e.formPages().contains(pageId) || e.externalPages().contains(pageId) || look(magic, pageId) != null);
     }
 
     /** The magic whose armour layer (or former auto-armour layer) is this aura name, or null. */

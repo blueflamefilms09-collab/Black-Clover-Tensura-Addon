@@ -12,7 +12,7 @@ Read from the code, not seen in a game. Searched: every page whose id or text sa
 "Normal time" = 3 minutes, 15 minutes from 75% mastery on; it also ends when the page is cast again, the mana runs out, or the wearer dies or is knocked out.
 "Full set" = helm, chest, skirt, shoulders, forearms, hands, legs, wings, tail, halo and a sign behind the back.
 
-> **Since then built (29 Dec):** Ideal Closer, Rhinoceros Armor, the Mineral guard and Unite Canis x Equus now show their suit for as long as they protect (part 5). The counts above and the rows in parts 1 and 2 describe how it was before. The texts of all other pages in parts 2 and 3 now say what the spell does (the magic guards or hardens the body for so many seconds) and promise no suit.
+> **Since then built (29 Dec):** Ideal Closer, the Mineral guard and Unite Canis x Equus now show their suit for as long as they protect (part 5). The counts above and the rows in parts 1 and 2 describe how it was before. The texts of all other pages in parts 2 and 3 now say what the spell does (the magic guards or hardens the body for so many seconds) and promise no suit.
 
 ## 1. Pages that dress the player
 
@@ -81,6 +81,8 @@ Ash Cloud, Ash Absorbing Formation, Revelation of the Cowardly (Ash); Grand Tran
 3. **Yuno's forms:** show the weapon the story gives each one (Zephyr sword, Boreas axe and spear, Euros bow) and give each its own shade of green.
 4. **Dark Cloaked Guard:** more a coat of darkness than a horned suit.
 
+> Rhinoceros Armor is built as well but **switched off**: the borrowed rhinoceros does not read as one. It keeps its old effect until it has a proper model.
+
 ## 5. The four pages that are dressed now, and what longer times would change
 
 Today the suit is only the picture of the protection: same strength, same seconds, same cost as before.
@@ -94,7 +96,7 @@ Today the suit is only the picture of the protection: same strength, same second
 
 **Proposal:** leave the times as they are. If longer: Rhinoceros Armor first, it changes the least.
 
-**For the modeler:** the rhinoceros round the player is the summoned rhinoceros of the mod (`beast_spirit_rhino`), see-through and 1.35 times as large. It stands still and turns with the player; its legs do not step. A rhinoceros of its own can replace it in one line (`client/aura/BeastAura`, `RHINO`).
+**For the modeler:** the rhinoceros round the player is the summoned rhinoceros of the mod (`beast_spirit_rhino`), see-through and 1.35 times as large. It stands still and turns with the player; its legs do not step. A rhinoceros of its own can replace it in one line (`client/aura/BeastAura`, `RHINO`); then take `off` out of its entry in `tools/gen_armour_policy.py`. Admins can look at it with `/multiverse armour dress <player> rhinoceros_armor <seconds>`.
 Picture (drawn outside the game; row 1 = Unite Equus as before, row 2 = Canis x Equus, row 3 = Rhinoceros Armor): `docs/previews/dressed_pages.png`.
 
 ## Sources

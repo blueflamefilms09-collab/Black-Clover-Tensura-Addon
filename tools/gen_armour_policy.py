@@ -20,12 +20,12 @@ OUT_MD = os.path.join(ROOT, 'docs/rebuild/armour_policy.md')
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 # Pages that show a suit for exactly as long as their own protection lasts (book.DressedPages): the anime shows it, but it gives nothing extra. aura + style = the render
-# layer, overlay = an older blackclover.ModeArmor look, neither = the spell's own effect draws it.
+# off = built but not shown (Rhinoceros Armor waits for a proper model: take it out here and in the page text). layer, overlay = an older blackclover.ModeArmor look, neither = the spell's own effect draws it.
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 LOOK_PAGES = {
     'CORUNDUM': {'ideal_closer': dict(aura='CORUNDUM', style=0)},
     'MINERAL': {'attribute_guard': dict(aura='WIKI', style=3)},
-    'BEAST': {'rhinoceros_armor': dict(aura='BEAST', style=2)},
+    'BEAST': {'rhinoceros_armor': dict(aura='BEAST', style=2, off=True)},
     'SHADOW': {'unite_canis_equus': dict(overlay='DEVIL_CANIS_EQUUS')},
     'BRIAR': {'queen_of_briars': dict()},
     'SLASH': {'forearm_blades': dict()},
@@ -225,7 +225,7 @@ def table_md(policy):
     names = {n[0]: n[1] for n in magic_names()}
     rows = ['| Magic | Kind | Armour / form | Explicit page(s) | Canon |', '|---|---|---|---|---|']
     for key, e in policy['magics'].items():
-        pages = list(e.get('armour_pages', {}).keys()) + [p + ' (form)' for p in e.get('form_pages', [])] + [p + ' (older system)' for p in e.get('external_pages', [])] + [p + ' (only while its protection lasts)' for p in e.get('look_pages', {})]
+        pages = list(e.get('armour_pages', {}).keys()) + [p + ' (form)' for p in e.get('form_pages', [])] + [p + ' (older system)' for p in e.get('external_pages', [])] + [p + (' (suit switched off)' if l.get('off') else ' (only while its protection lasts)') for p, l in e.get('look_pages', {}).items()]
         rows.append('| %s (`%s`) | %s | %s | %s | %s |' % (names[key], key, e['kind'], e.get('name', 'none'), ', '.join('`%s`' % p for p in pages) or '-', e['canon'].replace('|', '/')))
     return '\n'.join(rows) + '\n'
 

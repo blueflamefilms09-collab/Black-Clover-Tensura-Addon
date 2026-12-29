@@ -123,7 +123,7 @@ a recollection it stays general rather than naming a character.
 | Time Magic (`TIME`) | NONE | none | - | Time Magic stops, rewinds and quickens time (Julius Novachrono); nothing is worn. |
 | Sealing Magic (`SEALING`) | NONE | none | - | Seal Magic binds and seals; the ally seal shows as an orbiting seal effect, not as armour. |
 | Reinforcement Magic (`REINFORCEMENT`) | NONE | none | - | No worn armour or transformation exists for this attribute in the anime; its spells are shots, zones, constructs and summons. |
-| Beast Magic (`BEAST`) | TOGGLE | Primal Beast Form | `primal_beast_form`, `rhinoceros_armor (only while its protection lasts)` | Beast Magic: Rhinoceros Armor (repo wiki spell page): a magic aura in the shape of a rhinoceros round the body, able to stop powerful impacts; the Beast spells (Bear Claw, Cheetah Charge ...) are animal forms. Primal Beast Form is the explicit page (sneak: the great beast). |
+| Beast Magic (`BEAST`) | TOGGLE | Primal Beast Form | `primal_beast_form`, `rhinoceros_armor (suit switched off)` | Beast Magic: Rhinoceros Armor (repo wiki spell page): a magic aura in the shape of a rhinoceros round the body, able to stop powerful impacts; the Beast spells (Bear Claw, Cheetah Charge ...) are animal forms. Primal Beast Form is the explicit page (sneak: the great beast). |
 | Bone Magic (`BONE`) | NONE | none | - | Bone Magic makes weapons and constructs of bone; Bone Armor keeps its absorption and thorns but is no render layer. |
 | Blood Magic (`BLOOD`) | NONE | none | - | No worn armour or transformation exists for this attribute in the anime; its spells are shots, zones, constructs and summons. |
 | Creation Magic (`CREATION`) | NONE | none | - | Creation Magic makes objects and weapons (Marx); nothing is worn. |

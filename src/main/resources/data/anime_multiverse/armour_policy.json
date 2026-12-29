@@ -327,7 +327,8 @@
    "look_pages": {
     "rhinoceros_armor": {
      "aura": "BEAST",
-     "style": 2
+     "style": 2,
+     "off": true
     }
    }
   },

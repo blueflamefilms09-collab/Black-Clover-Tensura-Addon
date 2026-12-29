@@ -45,7 +45,7 @@ public final class ArmourTimes {
                 .define("timed", true);
         NORMAL = b.comment("Seconds a spell armour lasts.").defineInRange("seconds", ArmourTimeRules.NORMAL_SECONDS, 1, 86400);
         MASTERED = b.comment("Seconds it lasts with a mastered grimoire (75% mastery).").defineInRange("secondsMastered", ArmourTimeRules.MASTERED_SECONDS, 1, 86400);
-        DRESS = b.comment("Pages whose magic is worn in the story (Ideal Closer, Rhinoceros Armor, the Mineral guard, Unite Canis x Equus) show the suit while their protection lasts. false = only the old flash.")
+        DRESS = b.comment("Pages whose magic is worn in the story (Ideal Closer, the Mineral guard, Unite Canis x Equus) show the suit while their protection lasts. false = only the old flash.")
                 .define("dressCanonPages", true);
         b.pop();
         SPEC = b.build();

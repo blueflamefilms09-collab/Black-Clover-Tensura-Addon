@@ -167,13 +167,14 @@ class ArmourPolicyTest {
             for (var l : e.lookPages().entrySet()) {
                 assertTrue(pages.contains(l.getKey()), e.magic() + ": " + l.getKey() + " is not a page of any book");
                 assertEquals(ArmourPolicy.Instruction.NONE, p.forCast(e.magic(), l.getKey()), "a look brings no stats and no upkeep");
-                assertTrue(p.dresses(e.magic(), l.getKey()));
+                assertEquals(!l.getValue().off(), p.dresses(e.magic(), l.getKey()));
                 assertTrue(l.getValue().overlay().isEmpty() || modes.contains(l.getValue().overlay()), l.getValue().overlay());
                 assertTrue(l.getValue().aura().isEmpty() || java.util.regex.Pattern.compile("\\b" + l.getValue().aura() + "\\b").matcher(auras).find(), l.getValue().aura());
             }
         assertEquals("CORUNDUM", p.look("CORUNDUM", "ideal_closer").aura());
         assertNull(p.look("AIR", "attribute_guard"), "only Mars's guard is worn in the story");
         assertFalse(p.dresses("MIRROR", "glass_garb"));
+        assertNull(p.look("BEAST", "rhinoceros_armor"), "switched off until it has a model of its own");
     }
 
     @Test
