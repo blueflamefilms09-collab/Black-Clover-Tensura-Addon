@@ -25,7 +25,7 @@ import net.minecraft.util.Mth;
  * </ol>
  * Style 1, the great beast: the same fur, tail and claws without the ears, and a ghost beast head and shoulders (geo beast_form_ghost: TRANSLUCENT body,
  * ADDITIVE glow) hovering over and behind the player, plus a halo of wisps; the ghost is not drawn for the local player in first person.
- * Style 2, Rhinoceros Armor (Vetto): no fur; a see-through rhinoceros of mana (geo beast_spirit_rhino, the summoned one) stands round the player, who is inside its body.
+ * Style 2, Rhinoceros Armor (Vetto): no fur; a see-through rhinoceros of mana (geo beast_spirit_rhino, the summoned one) stands round the player, who is inside its body. With {@code newLooks.beast} on it is {@link RhinoArmour}, a model of its own.
  * Draw order is opaque, then translucent, then additive, and no two coplanar passes share a render type (the passes differ in scale or geometry).
  */
 public final class BeastAura {
@@ -53,7 +53,10 @@ public final class BeastAura {
         boolean great = c.style() == 1;
         PoseStack pose = c.pose();
         if (c.style() == 2) {
-            if (!self1p) rhino(c, f);
+            if (!self1p) {
+                if (com.newuniverse.nusmp.vfx.SpellArts.shown("beast")) RhinoArmour.paint(c);
+                else rhino(c, f);
+            }
             return;
         }
         float age = c.age(), pulse = 0.5f + 0.5f * Mth.sin(age * 0.2f);
