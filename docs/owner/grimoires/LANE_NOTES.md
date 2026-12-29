@@ -1097,3 +1097,6 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - **Text:** the Codex, the Four Kingdoms menu and the "new page" message add one line with the rule and the player's own mastery.
 - **Settings** (`autoguard-server.toml`): `enabled` (false = the old way), `chance`, `masteryNeeded`. **Admin:** `/multiverse autoguard force|test <player>`. Self-test `autoguard.list`.
 - **Cost:** nothing per tick. At most one look through one book's pages every 3 seconds per player who is being hit (a player whose guards are all recharging is looked at once per hit). No new packets.
+
+## Spirit Scroll icons (29 Dec)
+- NEW: four 32 px icons (Sylph, Undine, Salamander, Gnome), own designs, painted by `tools/grimoire_revamp/spirit_scrolls/paint.py <out dir>`; preview `previews/spirit_scrolls.png`. They replace the helper's recoloured placeholders when the spirit change is merged. Not seen in the game yet.
