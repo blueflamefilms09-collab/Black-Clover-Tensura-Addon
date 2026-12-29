@@ -418,3 +418,11 @@ venom_pod_burst POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide +cast@24:26
 foxglove_seize POISON_PLANT_FX2=zone:+2 +cast@14:28
 hemlock_haze MAGIC_CIRCLE=zone*1.6:100 POISON_PLANT_FX2=hide +cast@24:30
 ultimate_poisonplant POISON_PLANT_FX2=hide POISON_PLANT_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:262
+@ steel book_steel
+klaus_piercing_lance WEAPON_CONSTRUCTS=hide STEEL_FX1=hide THREAD_LINE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@29:48
+klaus_spiral_lance WEAPON_CONSTRUCTS=hide STEEL_FX1=hide THREAD_LINE=hide WIND_GALE=hide EARTH_SPIKES=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@22:46
+klaus_castle_wall STEEL_FX2=zone:+28 WEAPON_CONSTRUCTS=zone:+28 MAGIC_CIRCLE=hide
+klaus_thunder_arrow LIGHTNING_SPEAR=hide STEEL_FX1=hide THREAD_LINE=hide FX_LIGHTNING_ARC=hide LIGHTNINGFX_BURST=hide MAGIC_CIRCLE=hide +run@40:44
+returning_lance STEEL_FX1=hide THREAD_LINE=hide MAGIC_CIRCLE=hide +run@16:40
+steel_chariot STEEL_FX1=hide EARTHFAM_CAST=hide MAGIC_CIRCLE=hide +run@12:44
+iron_maiden STEEL_FX3=zone:+20 WEAPON_CONSTRUCTS=zone:+20 MAGIC_CIRCLE=hide
