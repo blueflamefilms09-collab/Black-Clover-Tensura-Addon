@@ -14,7 +14,7 @@
 
 | world | ritual | what it asks | the summoning you see | lasting price |
 |---|---|---|---|---|
-| Black Clover | Devil-Binding Ritual (200 ticks) | a relic tied to a devil: one Infernal Contract, spent | the red-black devil circle and a dark field; the devil strikes four times (15 % of your maximum health each, never the last heart) with a dark burst; a circle explosion when it yields | none: an equal contract |
+| Black Clover | Devil-Binding Ritual (200 ticks) | a relic tied to a devil: one Infernal Contract, spent; or an artifact of the devil, kept; or Dark or Shadow Magic (answered 25 % of the time) | the red-black devil circle and a dark field; the devil strikes four times (15 % of your maximum health each, never the last heart) with a dark burst; a circle explosion when it yields | none: an equal contract |
 | Chainsaw Man | a bargain of flesh (80 ticks) | nothing: you call its name | a pool with grasping hands, a toothed maw rising from it, a rain of blood, a blood sigil | flesh: Fox Devil two hearts, Curse Devil half your health (years of life), Future Devil and Ghost Devil your right eye |
 | Black Butler | Faustian contract (140 ticks) | despair: health at half or lower | a violet dark field, black feathers falling, the seal drawn in the air, a flare at your eye | the seal on your right eye, and your soul: every death takes all experience levels |
 | Blue Exorcist | Tamer's summoning circle (160 ticks) | a sheet of paper (spent) and a drop of blood (two hearts now) | a small blue circle, three lines of the appeal, a spirit aura, a burst of flame in the demon's colour | none, but if your health falls under a third or you leave the circle the demon turns on you (3 hearts) |

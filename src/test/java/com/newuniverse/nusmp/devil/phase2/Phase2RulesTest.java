@@ -18,6 +18,10 @@ class Phase2RulesTest {
     @Test
     void theSummonChanceRisesWithARelicAndStaysInItsBounds() {
         assertEquals(0.35, Phase2Rules.chance(0.35, false, 0.35, 0.05), EPS);
+        assertEquals(1.0, Phase2Rules.callChance(0.35, true, true, true, 0.25, 0.35, 0.05), 0, "an artifact of the devil brings it for certain");
+        assertEquals(0.70, Phase2Rules.callChance(0.35, true, false, true, 0.25, 0.35, 0.05), EPS, "setting off: the old bonus");
+        assertEquals(0.25, Phase2Rules.callChance(0.90, false, true, true, 0.25, 0.35, 0.05), EPS, "a Dark or Shadow mage without a contract");
+        assertEquals(0.90, Phase2Rules.callChance(0.90, false, true, false, 0.25, 0.35, 0.05), EPS, "with a contract the rank decides");
         assertEquals(0.70, Phase2Rules.chance(0.35, true, 0.35, 0.05), EPS);
         assertEquals(1.0, Phase2Rules.chance(0.90, true, 0.35, 0.05), EPS, "never over 1");
         assertEquals(0.05, Phase2Rules.chance(0.0, false, 0.35, 0.05), EPS, "never under the floor");

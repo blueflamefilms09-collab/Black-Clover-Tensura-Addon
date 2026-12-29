@@ -717,7 +717,7 @@ Game pictures `previews/slice44_game.jpg` and `docs/previews/ingame/system_trio_
 - REPLACED (with the setting on): the altar adds no leaf; the Sigil of Ascension does nothing and has no recipe. KEPT: the items, relics, bonds, devil contracts.
 - ADMIN: `/anime_multiverse grimoire despair <player>`. Advancement `start/despair_leaf`. COST: one roll per player death.
 - KNOWN: dying on purpose can farm the roll (about 7 deaths on average).
-- NOT BUILT, waiting for the owner: summoning a devil with that devil's relic (guaranteed) or through a Dark/Shadow mage; the Infernal Contract's instant pact stays until then. Canon: a sacrifice and Forbidden Magic summon a devil; the Devil-Binding Ritual uses a relic linked to the devil (English wiki, Devil / Devil Host).
+- Built since (section "Calling a devil" at the end): summoning a devil with that devil's relic (guaranteed) or through a Dark/Shadow mage. Still open: the Infernal Contract's instant pact stays until then. Canon: a sacrifice and Forbidden Magic summon a devil; the Devil-Binding Ritual uses a relic linked to the devil (English wiki, Devil / Devil Host).
 
 ## Slice 57: spell book and spell wheel (owner, typed 2026-12-28: "Book and wheel")
 - NEW: key G opens the spell book (16 spells a spread, click picks, right-click stars for the wheel); hold H for the wheel (8 starred spells). Both rebindable. The pick goes onto the ability slot holding the grimoire; the server checks it. Advancement `start/spell_pick`.
@@ -1216,8 +1216,22 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - **NEW:** Store Weapon of the Anti-Magic grimoire takes the Demon-Dweller, Demon-Destroyer and Demon-Slasher like the Demon-Slayer. The first weapon stored is the first drawn; the book holds eight. A stored sword still counts for its pages.
 - **KEPT:** Sword Magic stores its own Demon-Dweller and Demon-Destroyer as before.
 - **FIXED:** dying in the half second while a weapon was drawn out could lose it; now it stays in the book. A stored weapon whose mod is no longer installed was deleted on drawing; now it stays, and the next one comes out. Full mastery no longer brings a sword that lies in the book.
-- Stored swords live in the grimoire's own data: death and logout do not touch them. **Known gap, as before:** a player who gets another grimoire, or loses the magic, loses what was stored in the old one.
+- Stored swords live in the grimoire's own data: death and logout do not touch them. Losing the grimoire gives them back (next section).
 - Setting `antiMagicStoresEverySword` (`blades-server.toml`, false = only the Demon-Slayer; swords already inside can always be drawn). Admin `/multiverse blades give <player> <sword>`, `check <player>`. Self-test `blades.asta` stores and draws each sword. Not seen in a game.
 
 ## Proposal: techniques for Spirit of Zephyr, Spirit of Boreas and Magna's bat
 - Only a table with numbers, at the end of `docs/owner/grimoires/weapon_clicks.md`. Nothing built. Found on the way: their plain hits (8, 10, 7) never got a grade, while comparable weapons hit for 60 to 175.
+
+## Stored weapons are never lost with the grimoire
+- FIXED: a grimoire that is replaced, taken, released, reset, or slips away gives the weapons in it back: into the inventory, else at the feet, where only their owner can pick them up and they do not fade. One hook for every way (`GrimoireBook.onForgetSkill` -> `WeaponStore.giveBack`); a grimoire whose magic was removed from the mod gives them back before its data moves to the new book.
+- A grimoire that is refused and comes back does not hold them a second time; a weapon being stored in the same moment stays in the hand.
+- Limit: a weapon whose own mod is no longer installed cannot be read and is written to the server log instead. No setting: the old behaviour was data loss.
+- Try it: store a sword, then `/skilltest revoke`. Self-test `blades.returned`. Not seen in a game.
+
+## Calling a devil: a boss artifact is certain, Dark and Shadow mages 25% (the owner's yes)
+- ALREADY THERE: `/devil call`, the circle, the four blows, the chance by rank (35 to 90%), the devil's core as a relic (+35 points), the EP rule, the trial fight, offers and contracts.
+- REPLACED (`summon.artifactCertain`, false = as before): who carries an artifact of the devil is answered for certain, needs no Infernal Contract, and keeps the artifact. Artifacts: the devil's core, and now what the bosses always drop: Lucifero and Dante (Lucifero), Vanica (Megicula), Zenon (Beelzebub), Lucius (Astaroth).
+- NEW (`devil.ritual.darkMagesCall`, `darkCallPercent` = 25): a player with a Dark or Shadow grimoire begins the Black Clover ritual with nothing in hand. With a contract in the bag the contract is spent and the rank's chance counts, as before.
+- UNCHANGED: a devil that comes still asks for its EP and its trial; one ritual a minute; the seven other worlds keep their own conditions; Liebe has only his core, Lucifugus has no artifact (no boss of his in the mod).
+- ADMIN: `/devil odds <player> <devil>` says what the player brings and the chance; `/devil cooldown <player> reset` also ends the minute between two rituals. Self-test `devil.phase2.summon`. No new packet, entity or tick work.
+- FOR THE OWNER: a Dark mage may try once a minute for free (four blows each time), so patience gets the devil. A longer rest is one number if that is too easy.

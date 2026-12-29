@@ -892,6 +892,12 @@ public abstract class GrimoireBook extends Skill {
         if (entity instanceof ServerPlayer p && givesGrimoireItem()) GrimoireKeeper.ensureGrimoire(p, this, instance);
     }
 
+    @Override
+    public void onForgetSkill(ManasSkillInstance instance, LivingEntity entity) {
+        super.onForgetSkill(instance, entity);
+        if (entity instanceof ServerPlayer p) com.newuniverse.nusmp.anim.WeaponStore.giveBack(p, instance);
+    }
+
     // ---------------------------------------------------------------- misc
     /**
      * Casting needs your grimoire of this book's magic summoned (0.24; the Forbidden book accepts any of yours). Holding it, or having

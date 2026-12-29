@@ -33,7 +33,7 @@ public final class DevilRitualRules {
         BOND("You already hold a bond. A mage holds one: a Spirit, a Devil or a Djinn."),
         BUSY("A ritual is already running, or a devil is waiting for your answer."),
         COOLDOWN("The air has not settled from the last ritual. Wait a minute."),
-        NO_RELIC("You carry no relic tied to a devil (an Infernal Contract)."),
+        NO_RELIC("You carry no relic tied to this devil (an Infernal Contract, or what its boss left behind), and you command neither Dark nor Shadow Magic."),
         NOT_DESPAIR("A demon answers only despair: your health must be at half or lower."),
         NO_PAPER("You need a sheet of paper to draw the circle on."),
         NO_BLOOD("You are too weak to give the drop of blood (more than three hearts are needed)."),

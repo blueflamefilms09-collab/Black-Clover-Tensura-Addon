@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.anim;
 import com.newuniverse.nusmp.book.GrimoireBook;
 import com.newuniverse.nusmp.item.MagicWeaponItem;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import io.github.manasmods.manascore.skill.api.SkillAPI;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,6 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
@@ -117,7 +119,8 @@ public final class WeaponStore {
             if (gone(p)) return;                                                          // died or left during the motion: the weapon stays with the player
             ItemStack now = p.getItemInHand(hand);
             if (now.isEmpty() || now.getItem() != kind) return;                           // moved away during the motion: nothing is stored
-            if (!temporary && !put(p, inst, now)) return;
+            ManasSkillInstance owned = SkillAPI.getSkillsFrom(p).getSkill(inst.getSkillId()).orElse(null);
+            if (!temporary && (owned == null || !put(p, owned, now))) return;             // the grimoire was lost during the motion: the weapon stays in the hand
             p.setItemInHand(hand, ItemStack.EMPTY);
             say(p, temporary ? name + " returns to your grimoire." : name + " is stored in your grimoire.", ChatFormatting.AQUA);
         });
@@ -142,7 +145,7 @@ public final class WeaponStore {
     }
 
     /** Puts a weapon into the book; false when it is full. */
-    static boolean put(ServerPlayer p, ManasSkillInstance inst, ItemStack s) {
+    public static boolean put(ServerPlayer p, ManasSkillInstance inst, ItemStack s) {
         CompoundTag tag = inst.getOrCreateTag();
         ListTag list = tag.getList(KEY, Tag.TAG_COMPOUND);
         if (list.size() >= MAX) return false;
@@ -152,6 +155,31 @@ public final class WeaponStore {
         tag.put(KEY, list);
         inst.markDirty();
         return true;
+    }
+
+    /**
+     * The player loses this grimoire (every way of losing one runs through {@code GrimoireBook.onForgetSkill}): the weapons in it go back into the inventory, or to the feet, for this player only.
+     * They leave the book's data, so a grimoire that is learned again does not hold them a second time.
+     */
+    public static void giveBack(ServerPlayer p, ManasSkillInstance inst) {
+        if (!hasStored(inst)) return;
+        int bag = 0, feet = 0;
+        for (ItemStack s = takeFirst(p, inst); !s.isEmpty(); s = takeFirst(p, inst)) {
+            if (p.isAlive() && p.getInventory().getFreeSlot() >= 0 && p.getInventory().add(s)) bag++;      // the free slot is asked first: a creative inventory swallows what does not fit
+            else { dropFor(p, s); feet++; }
+        }
+        if (bag + feet > 0) p.sendSystemMessage(Component.literal("The weapons in your grimoire return to you: " + bag + " in your inventory" + (feet > 0 ? ", " + feet + " at your feet." : ".")).withStyle(ChatFormatting.AQUA));
+        if (hasStored(inst)) com.mojang.logging.LogUtils.getLogger().warn("[anime_multiverse] weapons of {} could not be read and are lost with {}: {}", p.getGameProfile().getName(), inst.getSkillId(), inst.getOrCreateTag().get(KEY));
+    }
+
+    /** On the ground at the player's feet; nobody else can pick it up, and it does not fade. */
+    public static ItemEntity dropFor(ServerPlayer p, ItemStack s) {
+        ItemEntity e = new ItemEntity(p.level(), p.getX(), p.getY() + 0.3, p.getZ(), s);
+        e.setDeltaMovement(0, 0, 0);
+        e.setTarget(p.getUUID());
+        e.setUnlimitedLifetime();
+        p.level().addFreshEntity(e);
+        return e;
     }
 
     /** For the self-test: store and draw without the motion. */
