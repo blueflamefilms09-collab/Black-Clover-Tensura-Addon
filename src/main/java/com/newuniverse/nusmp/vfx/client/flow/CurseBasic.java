@@ -24,7 +24,7 @@ final class CurseBasic extends MagicArt {
 
     // ------------------------------------------------------------------ Curse Strike
     /** The word of the strike: a hook, a rib, a tail. Nothing meets. */
-    private static final float[][] BLOW = {{-.34f, .70f, -.20f, 1.0f, .16f, 1.04f, .40f, .78f, .34f, .46f, .06f, .30f, -.10f, .06f, -.02f, -.24f}, {-.16f, .74f, .06f, .66f, .10f, .52f}, {-.40f, .42f, -.34f, .16f, -.46f, -.12f}, {.30f, .22f, .38f, .0f, .26f, -.26f}};
+    private static final float[][] BLOW = {{-.4f, .26f, -.44f, .6f, -.24f, .9f, .04f, 1.02f, .3f, .9f, .46f, .62f, .42f, .3f, .3f, .08f}, {-.2f, .7f, .02f, .44f, .22f, .68f}, {-.2f, .18f, -.12f, -.02f, -.2f, -.24f}, {.12f, .14f, .2f, -.04f, .1f, -.26f}};
     private static void blow(MagicMesh m, float big, float grow, float heat, float lift, int from, float thin) { for (int o = from; o < 3; o++) for (int i = 0; i < 4; i++) stroke(m, BLOW[i], big, (i == 0 ? .095f : .060f) * thin * (o == 2 ? .32f : 1), clamp(grow * 2 - i * .3f), lift + o * .012f, o == 0 ? blend(OCHRE, PALE, heat) : o == 1 ? blend(CHAR, WINE, .4f + .6f * heat) : blend(WINE, 0xFF9A2A3E, heat), 300 + i * 9, o == 0 ? i == 0 ? .034f : .018f : 0); }
     /** One word, as high as a door, struck off the flat of the hand like a stamp. It goes through him without stopping, leaves its shape in his skin and a burnt line of writing on the ground, and falls to pieces behind him. */
     private static void strike(MagicMesh m, float t, float dur, float len) {

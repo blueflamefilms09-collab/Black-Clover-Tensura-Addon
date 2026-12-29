@@ -15,17 +15,17 @@ final class CurseInk {
     static float ex(MagicMesh m) { return m.eye(0); } static float ey(MagicMesh m) { return m.eye(1) - DROP; } static float ez(MagicMesh m) { return m.eye(2); }
     static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
 
-    /** Nine letters of our own: strokes as x, y pairs (x -.5 to .5, y 0 to 1, tails hang below). They sag, curl and claw. No stroke may cross or meet another one: so no cross, no hooked cross, no rune, no star, no sickle can come out. */
+    /** Nine signs of our own, made of open bows, waves, chevrons and drops only: strokes as x, y pairs (x -.5 to .5, y 0 to 1, tails hang below). They belong to no alphabet. No stroke may cross or meet another one: so no cross, no hooked cross, no rune, no star, no sickle can come out. */
     static final float[][][] ABC = {
-        {{-.44f, .60f, -.22f, .92f, .04f, .70f, .04f, .34f, .26f, .14f, .46f, .40f}, {-.26f, .40f, -.34f, .12f, -.24f, -.18f}},
-        {{-.46f, .84f, -.34f, .44f, 0, .32f, .32f, .50f, .36f, .98f}, {.08f, .12f, -.04f, -.06f, .02f, -.28f}},
-        {{-.40f, .96f, -.18f, .56f, -.28f, .02f}, {.02f, .78f, .16f, .46f, .04f, .22f}, {.34f, 1.02f, .46f, .58f, .28f, -.20f}},
-        {{-.44f, .60f, -.18f, .88f, .16f, .84f, .42f, .56f}, {-.16f, .56f, .08f, .42f, -.04f, .08f}, {.32f, .30f, .24f, -.02f}},
-        {{-.44f, .24f, -.38f, .74f, -.04f, .98f, .30f, .76f, .26f, .30f, .44f, -.14f}, {-.06f, .54f, -.14f, .22f, .02f, -.08f}},
-        {{.40f, .52f, .18f, .92f, -.26f, .86f, -.40f, .46f, -.14f, .20f, .14f, .36f, .02f, .58f}, {.40f, .24f, .34f, -.20f}},
-        {{-.30f, 1.02f, -.08f, .74f, -.34f, .46f, -.30f, -.12f}, {.04f, .26f, .32f, .12f, .46f, .44f, .22f, .72f, .30f, 1.0f}},
-        {{-.46f, .74f, -.12f, .90f, .16f, .76f, .46f, .94f}, {-.36f, .40f, .02f, .54f, .38f, .34f}, {-.10f, .16f, -.02f, -.06f, -.14f, -.26f}},
-        {{-.10f, 1.02f, -.40f, .72f, -.34f, .26f, -.12f, -.06f}, {.08f, .84f, .42f, .64f, .36f, .28f, .08f, .34f}}};
+        {{-.42f, .5f, -.18f, .92f, .18f, .92f, .44f, .54f}, {.42f, .2f, .16f, -.18f, -.18f, -.18f, -.42f, .16f}, {-.06f, .52f, .06f, .22f}},
+        {{.12f, 1.02f, -.12f, .74f, .12f, .42f, -.12f, .1f, .1f, -.22f}, {-.42f, .44f, -.4f, .18f}, {.42f, .8f, .4f, .54f}},
+        {{-.44f, 1, -.02f, .62f, .42f, .98f}, {-.3f, .46f, 0, .14f, .32f, .44f}, {-.02f, -.02f, .02f, -.24f}},
+        {{-.46f, .4f, -.24f, .9f, .22f, .92f, .46f, .44f}, {-.24f, .3f, 0, .58f, .24f, .3f}, {-.24f, .04f, -.2f, -.2f}, {.24f, .04f, .22f, -.2f}},
+        {{-.46f, .36f, -.22f, .3f}, {-.36f, .82f, -.16f, .52f}, {.02f, 1.02f, 0, .62f}, {.38f, .8f, .18f, .5f}, {.48f, .34f, .24f, .28f}, {-.32f, -.02f, .02f, -.2f, .34f, -.04f}},
+        {{-.46f, 1, -.16f, .72f, .2f, .74f, .46f, 1}, {-.3f, .4f, -.26f, .1f}, {0, .44f, .02f, .14f}, {.32f, .42f, .28f, .12f}, {-.14f, -.02f, -.12f, -.24f}, {.18f, -.02f, .16f, -.24f}},
+        {{-.22f, .98f, -.46f, .42f, -.22f, -.16f}, {.22f, -.16f, .46f, .4f, .22f, .98f}, {-.02f, .82f, .02f, .52f}, {.02f, .24f, -.02f, -.06f}},
+        {{-.46f, .74f, -.16f, .98f, .14f, .76f, .46f, .98f}, {.46f, .04f, .16f, -.18f, -.14f, .04f, -.46f, -.18f}, {-.12f, .48f, .12f, .4f}},
+        {{-.46f, 1, -.2f, .42f, -.46f, -.16f}, {-.08f, .8f, .12f, .42f, -.08f, .06f}, {.28f, .62f, .42f, .42f, .28f, .24f}}};
     /** The page the next letters are written on: a point, the way of the line, up, and out of the page. */
     static float ox, oy, oz, ux, uy, uz, vx, vy, vz, nx, ny, nz;
     static void page(float x, float y, float z, float a, float b, float c, float d, float e, float f) { ox = x; oy = y; oz = z; ux = a; uy = b; uz = c; vx = d; vy = e; vz = f; nx = uy * vz - uz * vy; ny = uz * vx - ux * vz; nz = ux * vy - uy * vx; }
