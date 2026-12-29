@@ -632,3 +632,11 @@ cheetah_charge BEAST_FX2=cast:22 BEAST_FX1=hide +zone:62
 holy_hunting BEAST_FX1=cast:24
 bogeyman BEAST_FX3=front*3:32
 lions_roar WIND_RING=hide +slope@6:26
+@ bone book_bone
+ossuary BONE_FX2=front*6:46! !prop
+demon_sword_dainsleif BONE_FX2=hide +cast@5:44 !prop
+spatial_rupture BONE_FX3=burst*2:16 !prop
+bone_spear BONE_FX1=hide BONE_FX3=burst*3:20 +cast@3:30
+bone_armor WEAPON_CONSTRUCTS=front
+rib_cage BONE_FX2=feet*1.9
+bone_rain BONE_FX1=zone*3:80!

@@ -6,6 +6,9 @@ import com.newuniverse.nusmp.prop.BoneJaProps;
 import com.newuniverse.nusmp.prop.MagicPropEntity;
 import com.newuniverse.nusmp.prop.PropKind;
 import com.newuniverse.nusmp.vfx.VfxShape;
+import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.SpellExtras;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import net.minecraft.core.BlockPos;
@@ -116,13 +119,18 @@ public final class BoneJaArts {
     }
 
     // ================================================================ Demon Sword Dainsleif
+    /** The sword itself comes into the hand. It is seen with either look: the new drawing takes the place of the cuts only. */
+    private static void drawn(ServerPlayer p, float size, int ticks) {
+        SpellArts.during(null, () -> LightBoneJaKit.prop(p, PropKind.BONE_JA, BoneJaProps.DAINSLEIF, p.getEyePosition(), p.getViewVector(1f), size, ticks) != null);
+    }
+
     /** Demon Sword Dainsleif: a bone sword coated in offensive Spatial Magic cuts a close-range arc three times; space itself is cut, so little armour helps. */
     static boolean dainsleif(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         ServerLevel level = p.serverLevel();
         float size = GrimoireBook.size(i, p);
         b.castCircle(p, 1.4f);
         for (MagicPropEntity old : SongRebuildKit.mine(p, PropKind.BONE_JA)) if (BoneJaProps.variant(old.param()) == BoneJaProps.DAINSLEIF) old.expire();
-        LightBoneJaKit.prop(p, PropKind.BONE_JA, BoneJaProps.DAINSLEIF, p.getEyePosition(), p.getViewVector(1f), size, LightBoneJa.DAINSLEIF_TICKS);
+        drawn(p, size, LightBoneJa.DAINSLEIF_TICKS);
         double cos = Math.cos(Math.toRadians(LightBoneJa.DAINSLEIF_ARC_DEG / 2));
         for (int k = 0; k < LightBoneJa.DAINSLEIF_SWINGS; k++) {
             LightBoneJaKit.later(level, 3 + k * LightBoneJa.DAINSLEIF_GAP, P, () -> {
@@ -152,13 +160,14 @@ public final class BoneJaArts {
         float size = GrimoireBook.size(i, p);
         b.castCircle(p, 1.2f);
         for (MagicPropEntity old : SongRebuildKit.mine(p, PropKind.BONE_JA)) if (BoneJaProps.variant(old.param()) == BoneJaProps.DAINSLEIF) old.expire();
-        LightBoneJaKit.prop(p, PropKind.BONE_JA, BoneJaProps.DAINSLEIF, p.getEyePosition(), p.getViewVector(1f), size, 16);
+        drawn(p, size, 16);
         LightBoneJaKit.later(level, 4, P, () -> {
             if (!LightBoneJaKit.here(p, level)) return;
             Vec3 look = p.getViewVector(1f), from = p.getEyePosition().add(look.scale(0.9)).add(0, -0.3, 0);
             double[] fan = n == 1 ? new double[]{0} : n == 2 ? new double[]{-10, 10} : new double[]{-16, 0, 16};
             for (double deg : fan) {
                 Vec3 dir = LightBoneJaKit.turn(look, deg).normalize();
+                SpellExtras.send(level, SpellLooks.CAST, from, from.add(dir.scale(LightBoneJa.SLASH_SPEED * LightBoneJa.SLASH_LIFE)), 0xFFB48CFF, 16, 1, null);      // the new look of each flying cut
                 LightBoneJaKit.projectile(p, PropKind.BONE_JA, BoneJaProps.SLASH, from, dir, LightBoneJa.SLASH_SPEED, LightBoneJa.SLASH_WIDTH, LightBoneJa.SLASH_LIFE, true,
                         (bolt, t) -> { boneHit(b, i, p, t, mode, LightBoneJa.SLASH_RAW, LightBoneJa.SPACE_BYPASS); knock(t, bolt.pos, 0.3); },
                         (bolt, at) -> {
