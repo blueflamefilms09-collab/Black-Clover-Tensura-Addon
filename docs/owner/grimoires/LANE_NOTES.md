@@ -1067,3 +1067,8 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - CHARACTER GRIMOIRES ARE ONE OF ONE for every magic: once a player has one, nobody else can get it; the basic version stays open to all. Anti-Magic has no basic version (Asta only). Today only boss drops (Charter) and Zagred's book are locked per world; other character grimoires come only from the creative tab and admin commands.
 - ARMOUR QUALITY: Nacht's forms, all Spirit Dives and every spell armour reach the quality of the newer armours (Djinn, outfits).
 - ALL MAGICS: "triple A Souls like quality".
+- WIND is liked very much ("actually looks so OP") and is now the bar for all magics; every film is compared with it and with the anime before it is shown.
+- NACHT: Canis "semi looks good, could look way better": keep the base, raise it a lot; the same for all other forms.
+- AUTO-GUARD spells: below mastery only when in the slot and cast; mastered: 50% chance to go up by themselves when an attack lands. Every such page says in its text what it does at which mastery. (in work)
+- STATUS EFFECTS: magics give fitting ones, Tensura's own where they exist (space damage that stops healing past a point) and custom ones of ours. Table first, then the owner's yes for the numbers.
+- Curse's lizard renamed "Cursed Lizard" (same page id); Sekke's Poison Lizard belongs to Sekke's grimoire.
