@@ -298,22 +298,6 @@ mist_ambush MIST_FX1=cast:22
 mist_cloak MIST_FX2=hide +front*1.6:44
 sea_of_fog MIST_FX2=zone
 ultimate_mist SOUL_VORTEX=hide MIST_MAGIC=hide +front~s*0.9 +frontburst~0*0.5:60 +frontburst~10*0.3:40 +frontburst~20*0.3:40
-@ poison_plant book_poison_plant
-attribute_cut POISON_PLANT_FX1=cast:38 POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide
-attribute_field !prop POISON_PLANT_FX1=cast:26 POISON_PLANT_FX2=zone POISON_PLANT_FX3=hide
-pitcher_swallow POISON_PLANT_FX1=cast POISON_PLANT_FX2=zone
-attribute_bolt POISON_PLANT_FX1=cast:26 POISON_PLANT_FX3=burst:22 POISON_PLANT_FX2=hide
-attribute_domain !prop POISON_PLANT_FX2=zone POISON_PLANT_FX3=hide
-attribute_guard POISON_PLANT_FX3=frontburst:34 POISON_PLANT_FX2=hide
-spore_burst POISON_PLANT_FX1=cast:36 POISON_PLANT_FX3=hide POISON_PLANT_FX2=hide
-antivenom_graft POISON_PLANT_FX2=zone:46
-thorn_volley POISON_PLANT_FX1=cast:18 POISON_PLANT_FX3=burst*1.7:22 POISON_PLANT_FX2=hide +cast@14*1.2:28
-nightshade_dart POISON_PLANT_FX1=cast:26 POISON_PLANT_FX3=burst:22 POISON_PLANT_FX2=hide
-stinging_nettle_whip POISON_PLANT_FX1=cast:20 POISON_PLANT_FX2=hide
-venom_pod_burst POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide +cast@24:26
-foxglove_seize POISON_PLANT_FX2=zone:+2 +cast@14:28
-hemlock_haze MAGIC_CIRCLE=zone*1.6:100 POISON_PLANT_FX2=hide +cast@24:30
-ultimate_poisonplant POISON_PLANT_FX2=hide POISON_PLANT_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:262
 @ cotton book_cotton
 fluffy_sheep_cushion COTTON_SHEEP=front*3.333:70 SPIRIT_AURA=hide MAGIC_CIRCLE_EXPLOSION=hide
 cotton_ball_toss COTTON_SHEEP=cast:20 WIKI_MAGIC_BURST=burst:24
@@ -856,3 +840,19 @@ ultimate_thread THREAD_WEB=hide THREAD_COCOON=hide ROUGE_CAT=hide MAGIC_CIRCLE_E
 reinforcement MAGIC_CIRCLE=burst:60
 stitching_threads ELF_CIRCLE=front:56
 silk_swing THREAD_LINE=cast:24
+@ poison_plant book_poison_plant
+attribute_cut POISON_PLANT_FX1=cast:38 POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide
+attribute_field !prop POISON_PLANT_FX1=cast:26 POISON_PLANT_FX2=zone POISON_PLANT_FX3=hide
+pitcher_swallow POISON_PLANT_FX1=cast:40 POISON_PLANT_FX2=zone
+attribute_bolt POISON_PLANT_FX1=hide +cast@43:26 POISON_PLANT_FX3=burst:22 POISON_PLANT_FX2=hide
+attribute_domain !prop POISON_PLANT_FX2=zone POISON_PLANT_FX3=hide
+attribute_guard POISON_PLANT_FX3=frontburst:34 POISON_PLANT_FX2=hide
+spore_burst POISON_PLANT_FX1=cast:36 POISON_PLANT_FX3=hide POISON_PLANT_FX2=hide
+antivenom_graft POISON_PLANT_FX2=zone:46
+thorn_volley POISON_PLANT_FX1=cast:18 POISON_PLANT_FX3=burst*1.7:22 POISON_PLANT_FX2=hide +cast@14*1.2:28
+nightshade_dart POISON_PLANT_FX1=hide +cast@38>:26 POISON_PLANT_FX3=burst:22 POISON_PLANT_FX2=hide
+stinging_nettle_whip POISON_PLANT_FX1=cast:20 POISON_PLANT_FX2=hide
+venom_pod_burst POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide +cast@24:26
+foxglove_seize POISON_PLANT_FX2=zone:+2 +cast@14:28
+hemlock_haze MAGIC_CIRCLE=zone*1.6:100 POISON_PLANT_FX2=hide +cast@24:30
+ultimate_poisonplant POISON_PLANT_FX2=hide POISON_PLANT_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:262
