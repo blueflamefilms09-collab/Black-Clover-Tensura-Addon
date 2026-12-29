@@ -6,10 +6,10 @@ from spell_lib import *
 spell_lib.K = 1
 def ramp(s): return np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in s.split()], float)
 BARK = ramp('080E10 101B1C 1A2D2A 28443A 3D6049 5E8058 8FA66E'); BLUE = ramp('081232 0F2468 1A44A8 2B6EDC 5AA4F4 B4E0FF'); RED = ramp('25040C 540A1A 8E1224 C8202E EC4A44 FFA08A')
-R['iron'] = ramp('05080C 0C1418 14211F 1E3430 35564A 7FA890'); R['bark'] = BARK; R['blue'] = BLUE; R['red'] = RED; R['brass'] = ramp('2C1A08 5C3A12 94641E C8963A F0CC6A FFF2B4'); R['steel'] = ramp('1A2230 3A4658 66768C 9CAEC2 D2DEEA FFFFFF'); R['hide'] = ramp('140E10 2A1C1E 463034 6A4A4A'); R['mint'] = ramp('58E0C8 A8FFE8 F0FFFA'); R['helm'] = ramp('0A1020 121C38 1E3058 34508A 5C80C0 A8C8F0')
+R['iron'] = ramp('05080C 0C1418 14211F 1E3430 35564A 7FA890'); R['bark'] = BARK; R['blue'] = BLUE; R['red'] = RED; R['brass'] = ramp('2C1A08 5C3A12 94641E C8963A F0CC6A FFF2B4'); R['steel'] = ramp('1A2230 3A4658 66768C 9CAEC2 D2DEEA FFFFFF'); R['hide'] = ramp('140E10 2A1C1E 463034 6A4A4A'); R['scar'] = ramp('16040A 340912 5E1020 8E1C2C BE3440 EE8878'); R['mint'] = ramp('58E0C8 A8FFE8 F0FFFA'); R['helm'] = ramp('0A1020 121C38 1E3058 34508A 5C80C0 A8C8F0')
 def briar(f, light):
     h, w = light.shape; g = seed(f['id']); y, x = np.mgrid[0:h, 0:w]; side = f['side']; m = f['mat']; long = w > h
-    if m == 'bark':
+    if m in ('bark', 'scar'):
         a, b = (y, x) if long else (x, y); wob = 1.3*np.sin(b*.5+g.random()*6)+.7*np.sin(b*1.1+g.random()*6); q = (a+wob) % 3.4
         v = np.where(q < .9, .14, np.where(q < 2, .52, .72))+(noise(g, h, w, 4)-.5)*.22; v = np.where(noise(g, h, w, 5) > .80, .95, v); 
         if side == 'top' and not long: v = v+.1
@@ -62,6 +62,30 @@ for s, j in ((1, cl), (-1, c2)):      # each blade three pieces, broad, narrower
     for k, (l, a, b) in enumerate(((8,12,30),(12,26,8),(15,42,-10),(13,60,-24),(9,80,-36))):
         q = Euler((math.radians(b*.6),0,math.radians(-s*a))).to_matrix(); f0 = V((s*3.4, 22.6, -1.0-.25*k))
         for w, u, h, d in ((3.4,0,.44,1.3),(2.6,.40,.36,1.1),(1.3,.72,.30,.9)): c = f0+q @ V((0, (u+h/2)*l, 0)); bx(j, c.x, c.y-h*l/2, c.z, w, h*l, d, 'iron', rot=(b*.6,0,-s*a))
+# ---------------------------------------------------------------- head of the scarlet spear: origin = where the braid ends, point up (+y). Three thick strands twisted to one point, three long thorn blades round them
+model('briar_lance'); a0 = bone('foot', -1, 0, 0, 0); a1 = bone('neck', -1, 0, 0, 0); a2 = bone('point', -1, 0, 0, 0)
+for k, (y, h, w, o, j) in enumerate(((-3,7,4.6,2.3,a0),(3,7,4.4,2.1,a0),(9,7,4,1.8,a0),(15,7,3.6,1.5,a1),(21,7,3,1.2,a1),(27,7,2.6,.8,a1))):
+    for i in range(3):
+        a = math.tau*i/3+k*.55; bx(j, math.cos(a)*o, y, math.sin(a)*o, w, h, w, 'scar', rot=(0, -math.degrees(a), 0))
+bx(a2, 0, 33, 0, 3.2, 8, 3.2, 'scar', rot=(0,20,0)); bx(a2, 0, 40, 0, 2.2, 8, 2.2, 'iron', rot=(0,40,0)); bx(a2, 0, 47, 0, 1.2, 7, 1.2, 'iron', rot=(0,60,0))
+for i in range(3):      # the blades: out from the neck, then along the point; each in four pieces, with a barb turned back
+    j = bone('blade%d' % i, -1, 0, 0, 0); a = math.tau*(i+.5)/3; e = Euler((0, a, 0)).to_matrix()
+    for y, o, w, h, d, t in ((2,4.2,1.6,9,4,24),(10,7.0,1.6,10,5,8),(19,6.8,1.4,10,4,-10),(27.5,4.6,1.2,9,2.6,-18)):
+        c = e @ V((0, 0, o)); m = (e @ Euler((math.radians(t), 0, 0)).to_matrix()).to_euler(); bx(j, c.x, y, c.z, w, h, d, 'iron' if y > 15 else 'scar', rot=tuple(math.degrees(v) for v in m))
+    c = e @ V((0, 0, 8.2)); m = (e @ Euler((math.radians(150), 0, 0)).to_matrix()).to_euler(); bx(j, c.x, 1, c.z, 1.4, 7, 2.2, 'iron', rot=tuple(math.degrees(v) for v in m))
+# ---------------------------------------------------------------- coat of thorns, everybody's: origin = between the feet. Plaits over chest and back, a pad on each shoulder, spines like a hedgehog's
+model('briar_coat'); r = bone('root', -1, 0, 0, 0); pr = bone('padR', r, 4, 23, 0); pl = bone('padL', r, -4, 23, 0); sp = bone('spine', r, 0, 18, -3)
+for k in range(4):
+    for s in (-1, 1): bx(r, s*1.9, 13.2+2.7*k, 2.7, 5.6, 1.7, 1.3, 'bark', rot=(0,0,s*26)); bx(r, s*1.9, 13.2+2.7*k, -2.7, 5.6, 1.7, 1.3, 'bark', rot=(0,0,-s*26)); bx(r, s*4.3, 13.4+2.5*k, 0, 1.3, 1.7, 5.4, 'bark', rot=(s*14,0,0))
+bx(r, 0, 11.6, 0, 9.6, 2, 6, 'bark', rot=(0,0,3))
+for s, j in ((1, pr), (-1, pl)):
+    bx(j, s*6, 24.2, 0, 5.4, 2.2, 5.6, 'bark', rot=(0,0,-s*10)); bx(j, s*5.4, 25.8, 0, 3.6, 2, 4, 'bark', rot=(0,25,-s*10))
+    for x, z, l, a, b in ((7.4,0,11,52,0),(5.6,-1.6,14,24,-26),(6.4,1.8,8,44,30),(8.4,-1,7,84,-8)):
+        q = Euler((math.radians(b),0,math.radians(-s*a))).to_matrix(); f0 = V((s*x, 25, z))
+        for w, u, h in ((2.4,0,.44),(1.6,.40,.36),(.8,.72,.30)): c = f0+q @ V((0, (u+h/2)*l, 0)); bx(j, c.x, c.y-h*l/2, c.z, w, h*l, w, 'bark' if u == 0 else 'iron', rot=(b,0,-s*a))
+for k, (x, y, l, a, b) in enumerate(((0,22,13,0,-46),(-2.6,19,10,30,-66),(2.6,19,10,-30,-66),(0,16,11,0,-80),(-2.6,13.5,8,36,-92),(2.6,13.5,8,-36,-92))):
+    q = Euler((math.radians(b),0,math.radians(a))).to_matrix(); f0 = V((x, y, -3))
+    for w, u, h in ((2.4,0,.44),(1.6,.40,.36),(.8,.72,.30)): c = f0+q @ V((0, (u+h/2)*l, 0)); bx(sp, c.x, c.y-h*l/2, c.z, w, h*l, w, 'bark' if u == 0 else 'iron', rot=(b,0,a))
 finish(sys.argv[1], 'magic_kit_draft', 512)
 # ---------------------------------------------------------------- the living briar, painted pixel by pixel
 from PIL import Image
@@ -96,5 +120,9 @@ for i, q in enumerate((BLUE, RED)): put(shape(8, 8, lambda x, y: (np.abs(x-4) < 
 EARTH = ramp('1C1410 34251A 4E3826 6A4E34 86663F A5834F'); g = np.random.default_rng(8)
 n1 = g.random((12, 12)); put(shape(12, 12, lambda x, y: np.maximum(np.abs(x-6)*1.0, np.abs(y-6)*1.1)+(np.abs(x-6)+np.abs(y-6))*.28 < 6.6, lambda x, y: EARTH[np.clip((2.6+(5-y)*.22+n1[y, x]*1.8).astype(int), 0, 5)]), 280, 384)
 a = np.full((32, 32, 4), 255.); a[..., :3] = EARTH[np.clip((np.kron(g.random((16, 16)), np.ones((2, 2)))*2.4+g.random((32, 32))*1.6).astype(int), 0, 4)]; put(a, 296, 384)
+# the scarlet briar: the same bark and thorn in red; a thorn that has drunk blood
+SCAR = ramp('12040A 2C0810 520E1C 7C1828 A82C38 D25450 F0A48C'); keep = BARK.copy(); BARK[:] = SCAR; put(bark(32, 5, 64, 3), 328, 384); put(bark(16, 3, 64, 5), 392, 384)
+put(shape(12, 20, lambda x, y: np.abs(x-hook(y)) < .5+4.6*(y/20)**.8, lambda x, y: BARK[np.clip((np.where(x+.5 < hook(y), 5.4, 3)+(6-y)*.14).astype(int), 1, 6)]), 136, 408); BARK[:] = keep
+put(shape(12, 20, lambda x, y: np.abs(x-hook(y)) < .5+4.6*(y/20)**.8, lambda x, y: np.where((y < 9+2*(x % 3 == 0))[..., None], SCAR[np.clip((np.where(x+.5 < hook(y), 4.6, 2.6)).astype(int), 1, 6)], BARK[np.clip((np.where(x+.5 < hook(y), 5.4, 3)+(6-y)*.14).astype(int), 1, 6)])), 152, 410)
 im.paste(Image.open(sys.argv[1]+'/../tex/skin_steve.png').convert('RGBA'), (448, 448)); im.paste((255,)*4, (440, 448, 447, 455)); im.save(f)
-im.crop((0, 384, 336, 448)).resize((1344*1, 256), 0).save(sys.argv[1]+'/sprites.png'); im.crop((0, 0, 512, 352)).resize((1024, 704), 0).save(sys.argv[1]+'/sheet.png')
+im.crop((0, 384, 440, 448)).resize((1760, 256), 0).save(sys.argv[1]+'/sprites.png'); im.crop((0, 0, 512, 352)).resize((1024, 704), 0).save(sys.argv[1]+'/sheet.png')

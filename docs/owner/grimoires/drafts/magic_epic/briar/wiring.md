@@ -20,3 +20,26 @@ The screen darkens only through `HqBriar.dark(t, hit, most)`: at most 0.22, eigh
 
 ## Queen of Briars, after the correction
 Nothing new to send. The hanging whip belongs to the worn piece (zone) and is drawn for the arm as `queen` holds it from tick 16 on; if the player moves the arm for something else, the whip has to follow the hand bone instead (`HELD`, first point = the hand). Page cost now up to 1995 faces with three foes in the picture.
+
+## Charlotte's last two and the first six basic pages
+New models briar_lance (head of the spear, 205 faces, 6 joints) and briar_coat (396 faces, 4 joints); new on the sheet: scarlet bark (328,384), scarlet thorn (136,408), bloody thorn (152,410).
+
+| page | what the server sends today | what draws |
+|---|---|---|
+| scarlet_braided_spear | BLOOM_SPEAR, eye -0.3 -> end, 20 ticks | cast, **34 ticks**, **start at the right hand** (as the tree page), same end. Sword: static `HqBriar.sword`, blade 1 -> 0 in ticks 0-0.8, back in 24-28 |
+| rose_scent | BLOOM_SCENT, 70 ticks, r | zone x 1, **84 ticks** so that the third breath (40) runs out; the roses stand where it was cast |
+| briar_strike | BLOOM_STRIKE, strikeTicks | cast, **distance / 1.6 + 20 ticks**. The drawing flies 1.6 a tick like the bolt |
+| | MAGIC_CIRCLE_EXPLOSION on the body hit | burst x 1.5, 20 ticks |
+| thorn_lash | BLOOM_LASH, 22 ticks | cast, **26 ticks**, from the hand. The end draws in by 14 % at ticks 3-5.5; let the far end follow the first foe if that is easy |
+| creeping_vines | BLOOM_VINES, feet -> each foe (five at most), 70 ticks | cast, 74 ticks. **The first with size 1, all others with 0.9**: they then have one runner and do not repeat the shoots at the edges of the view |
+| | nothing for the ground itself | **new**: one zone at the point aimed at, x 3.2 (times the size of the spell), 74 ticks |
+| bleeding_thorn_wall | BLOOM_WALL, 220 ticks | front (+x away from the caster), size 3.5 |
+| thorn_reflect | BLOOM_COAT, follows, 400 ticks | **front, turned with the body** (today a zone that does not turn), size 1. Hidden for the wearer's own eyes, who sees the spines at both edges instead |
+| | nothing when an attacker is pricked | **new**, short: burst 0.95 on the attacker, 22 ticks, at most one in 10 ticks |
+| briar_leap | BLOOM_LEAP, hand -> spot, 34 ticks, the near end follows the hand | cast; **the far end must stay fixed in the world**: length and direction are worked out new every frame, as in the film |
+| | BLOOM_LAND at tick 16, 18 ticks | zone x 3.2, **32 ticks**; the 5 damage falls at its tick 0 |
+
+- Longer ticks are only the drawing's tail: no blow, hold or cooldown moves.
+- **Wall**: the server sets real root blocks (7 x 3). For the caster the drawing dips in the middle so that one looks over it; with the solid blocks behind it this gap shows blocks. If the owner agrees use an invisible barrier, as for the tree.
+- **Edges of the view**: `HqBriar.rim` draws a shoot left and right in the own eyes only (tested by the distance of the eye to the hand or to the feet). It stands about 30 degrees off the middle; at a wide field of view it moves further in, at 110 it is a third of the way out. It is laid out along the cast, so it stays where it was if the player turns away.
+- Darkening: spear 0.22 at tick 1.8; strike, lash, wall, leap 0.15 (hits 1.6 a tick; 1.8; 1; 16.2); scent, creeping vines and coat none.

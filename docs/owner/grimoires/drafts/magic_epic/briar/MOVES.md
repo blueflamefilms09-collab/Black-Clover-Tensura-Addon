@@ -6,3 +6,13 @@
 
 ## Queen of Briars, after the correction
 The whip never leaves the right hand: it is drawn back (5-12) and from tick 12 to the end hangs from the hand and lies over the ground at her right side, with four roses on it. For her own eyes it runs low and to the right on its way to the foe. The gown is closed all round from the waist to the ground; it is wide enough at the hem (0.95) that the legs walk inside it, and it swings.
+
+## Charlotte's last two and the first six basic pages
+**Scarlet-Braided Spear** (`thrust`) - 0 the sword is at the right side, point forward (.10, -.35, .75). 0-0.9 one straight thrust to the target (1, .02, -.08); left arm goes back (-.45, -.65, -.6), half a step on the right foot. 0-0.8 the blade turns to light, then strands. 0.9-12 held, it shakes as the braid bores. 12-20 sinks (.75, -.6, .1). 24-28 the blade grows back. 26-34 arms hang.
+**Rose Scent** (`scent`) - 0-5 both arms open low at the sides, 5-10 up to shoulder height (.55, .10, +-.85), palms up, head a little back. 10-56 so it stays, sinking a little and rising again with every breath (8, 24, 40). 56-68 down.
+**Briar Strike** (`fling`) - 0 the right hand is behind the shoulder (-.4, .75, .5), the left holds the open grimoire (.75, -.35, -.15). 0-1.4 thrown overhand (1, .05, -.18). 8-16 down.
+**Thorn Lash** (`drover`) - 0 hand behind the head (-.55, .85, .35). 0-1.5 thrown forward. 3-5.5 **hauled in with both hands** to the hip: right (.45, -.45, .40), left takes the vine (.75, -.35, .25), weight on the back foot. 8.5-11 lets go. 18 hangs.
+**Creeping Vines** (`creep`) - 0-2 the flat hand is pressed down (.70, -.70, 0), knees bent, to 7. 7-12 points at the patch (.85, -.10, .1) to 40; clench the fist at 20 and 40. 50 hangs.
+**Bleeding Thorn Wall** (`heave`) - 0-1.5 both hands low in front (.55, -.80, +-.15). 1.5-6 heaved up as if lifting it (.80, .55, +-.30); **the wall rises with them**. To 16, then down by 26.
+**Thorn Reflect** (`coat`) - 0-3 arms crossed before the belly (.55, -.35, -+.75). 7-9 thrown open (.25, -.70, +-.66): **the spines spring out**. So it stands; the arms keep a little off the body.
+**Briar Leap** (`leap`) - 0-1.4 overhand throw (1, .05, 0). 2-13 the arm is pulled straight, the body hangs behind it, legs trail. 13-17 lands, arm sweeps down and out (.3, -.6, .75), knees bent, to 24. 34 hangs.
