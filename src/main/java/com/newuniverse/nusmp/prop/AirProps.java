@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.prop;
 
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.book.AirBook;
+import com.newuniverse.nusmp.vfx.SpellArts;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.tensura.damage.TensuraDamageTypes;
@@ -43,6 +44,8 @@ public final class AirProps {
 
     private static final class Behavior implements MagicProps.Behavior {
         private final Map<Integer, Set<Integer>> cut = new HashMap<>();
+        /** The page that made a prop, so that its hits and its end show that page's look. */
+        private final Map<Integer, SpellArts.Cast> page = new HashMap<>();
 
         @Override
         public void init(MagicPropEntity e, ServerLevel sl) {
@@ -50,6 +53,7 @@ public final class AirProps {
             float s = e.scale();
             e.setSize((v == ORB ? 1.0f : 0.8f) * s, (v == ORB ? 1.0f : 0.5f) * s);
             e.setParam(AirPropKit.pack(v, 0, sl.getGameTime()));
+            if (SpellArts.now() != null) page.put(e.getId(), SpellArts.now());
         }
 
         @Override
@@ -62,7 +66,7 @@ public final class AirProps {
             switch (v) {
                 case BLADE -> blade(e, sl, owner);
                 case ORB -> e.setDeltaMovement(Vec3.ZERO);
-                default -> orbit(e, sl, owner);
+                default -> SpellArts.during(page.get(e.getId()), () -> { orbit(e, sl, owner); return true; });
             }
         }
 
@@ -118,7 +122,7 @@ public final class AirProps {
             int v = AirPropKit.variant(e.param());
             Vec3 at = e.position();
             LivingEntity owner = e.owner();
-            VfxSpawn.send(sl, VfxShape.AIR_FX3, at, at.add(0, 0.5, 0), COLOR, v == ORB ? 24 : 14, (v == ORB ? 1.1f : 0.3f) * e.scale());
+            SpellArts.during(page.remove(e.getId()), () -> { VfxSpawn.send(sl, VfxShape.AIR_FX3, at, at.add(0, 0.5, 0), COLOR, v == ORB ? 24 : 14, (v == ORB ? 1.1f : 0.3f) * e.scale()); return true; });
             if (v != ORB || owner == null) return;
             for (LivingEntity t : sl.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(4.5), t -> AirPropKit.fair(owner, t))) {
                 AirPropKit.hit(e, sl, owner, t, 12f * AirPropKit.powerOf(owner), TensuraDamageTypes.WIND_ELEMENTAL);
