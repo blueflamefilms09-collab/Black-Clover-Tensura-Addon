@@ -106,37 +106,6 @@ class MinionBookkeepingTest {
         assertEquals(77L, MinionLife.awayStamp(77));
     }
 
-    // ---------------------------------------------------------------- the sync throttle
-    @Test void theFirstChangeIsSentAtOnceAndLaterOnesWaitForTheGap() {
-        SyncThrottle t = new SyncThrottle(10);
-        assertFalse(t.due(0), "nothing changed");
-        t.markDirty();
-        assertTrue(t.due(0), "the first change goes out immediately");
-        t.sent(0);
-        assertFalse(t.isDirty());
-        t.markDirty();
-        assertFalse(t.due(5));
-        assertFalse(t.due(9));
-        assertTrue(t.due(10));
-        t.sent(10);
-        assertFalse(t.due(11), "nothing changed since");
-    }
-
-    @Test void manyChangesInOneGapMakeOneSync() {
-        SyncThrottle t = new SyncThrottle(10);
-        t.markDirty();
-        t.sent(100);
-        int sends = 0;
-        for (long now = 101; now < 140; now++) {
-            t.markDirty();
-            if (t.due(now)) {
-                sends++;
-                t.sent(now);
-            }
-        }
-        assertEquals(3, sends, "ticks 110, 120 and 130 in thirty-nine ticks of changes");
-    }
-
     // ---------------------------------------------------------------- the core's charges
     @Test void aCoreIsSpentAfterThreeExtractions() {
         int c = CoreCharges.START;

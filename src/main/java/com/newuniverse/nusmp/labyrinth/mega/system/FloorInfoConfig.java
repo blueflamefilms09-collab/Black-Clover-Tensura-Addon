@@ -20,7 +20,7 @@ public final class FloorInfoConfig {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("floorinfo");
-        ENABLED = b.comment("The System floor report: on every arrival the System window says which floor this is and which way it goes, the THEME of the floor (name, one line, road) "
+        ENABLED = b.comment("The floor report: on every arrival a card on the screen says which floor this is and which way it goes, the THEME of the floor (name, one line, road) "
                         + "and the floor MECHANICS in effect (what each does and how to beat it), with the depth's effect on the monsters. false = the report is never sent "
                         + "(the command /dungeon floor says the feature is off).")
                 .define("enabled", true);

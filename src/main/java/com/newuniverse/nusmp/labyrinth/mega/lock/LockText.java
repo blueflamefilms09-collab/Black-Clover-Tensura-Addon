@@ -60,7 +60,7 @@ public final class LockText {
     // ---- /dungeon unstuck
     public static final String UNSTUCK_OK = put("unstuck.ok", "The System takes you to %1$s.");
     public static final String UNSTUCK_COST = put("unstuck.cost", "It cost %1$s experience level(s).");
-    public static final String UNSTUCK_FREE = put("unstuck.free", "You were sealed in, so the System asks nothing for this.");
+    public static final String UNSTUCK_FREE = put("unstuck.free", "You were sealed in, so the dungeon asks nothing for this.");
     public static final String UNSTUCK_PARTY = put("unstuck.party", "%1$s party member(s) were taken to safety.");
     public static final String DEST_LAST_SAFE = put("dest.last_safe", "the last safe room you stood in");
     public static final String DEST_NEAREST_SAFE = put("dest.nearest_safe", "the nearest safe room");

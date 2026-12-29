@@ -1,0 +1,11 @@
+{
+ "anime_multiverse.wings.tip": "Wings %1$s/%2$s: fly at %3$s%% speed for %4$s seconds, then rest on the ground",
+ "anime_multiverse.wings.tip.free": "Wings %1$s/%2$s: fly at %3$s%% speed and never tire",
+ "anime_multiverse.wings.tip.next": "Better wings: %1$s %2$s and %3$s levels at an anvil",
+ "anime_multiverse.wings.left": "Your wings carry you for %s more seconds",
+ "anime_multiverse.wings.tired": "Your wings are tired. Rest on the ground.",
+ "advancement.anime_multiverse.followers.wings_fly.title": "Borrowed Wings",
+ "advancement.anime_multiverse.followers.wings_fly.desc": "\"They are not yours. So hold them as if someone will ask for them back.\" - Emberwing Knight. Fly with armour that has wings.",
+ "advancement.anime_multiverse.followers.wings_top.title": "Older Than the Sky",
+ "advancement.anime_multiverse.followers.wings_top.desc": "\"NOW THEY REMEMBER HOW.\" - Primordial Dragon. Fly with wings of the third level."
+}

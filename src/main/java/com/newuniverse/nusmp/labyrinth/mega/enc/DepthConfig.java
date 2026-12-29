@@ -18,7 +18,7 @@ public final class DepthConfig {
     public static final ModConfigSpec.BooleanValue THREAT_MATCH;         // 7.27.0: Threat Match (ThreatMatchEvents)
     public static final ModConfigSpec.DoubleValue MATCH_SHARE, MATCH_HEALTH_CAP, MATCH_DAMAGE_SHARE, MATCH_DAMAGE_CAP, MATCH_DROP_SHARE, MATCH_GUARD_EP, MATCH_EP_PER_FLOOR;
 
-    public static final ModConfigSpec.BooleanValue GUARANTEED_SQUADS, ELITES, KEY_EVERY_FLOOR, EARNED_STAIRS, NO_FLIGHT, OVERSTAY, PATHS, PATH_HALL, FLOOR_TWISTS;   // 7.34.0: no skipping (goal.DungeonGoals, goal.DungeonFlight, lockdown.GuaranteedSquads, FloorElite)
+    public static final ModConfigSpec.BooleanValue GUARANTEED_SQUADS, ELITES, KEY_EVERY_FLOOR, EARNED_STAIRS, NO_FLIGHT, OVERSTAY, PATHS, PATHS_EVERY_FLOOR, PATH_HALL, FLOOR_TWISTS;   // 7.34.0: no skipping (goal.DungeonGoals, goal.DungeonFlight, lockdown.GuaranteedSquads, FloorElite)
     public static final ModConfigSpec.DoubleValue ELITE_HEALTH, ELITE_DAMAGE, PATH_WEAK_HEALING, PATH_WATCHED;
     public static final ModConfigSpec.IntValue STAIRS_MINUTES, KEY_MOVES, OVERSTAY_MAX;
 
@@ -102,8 +102,10 @@ public final class DepthConfig {
                 .define("noFlight", true);
         FLOOR_TWISTS = b.comment("Every ten floors play by one extra rule, told by a sign on the first of them (Sealed Halls, Restless Key, Crowned Packs, Vengeance, Bloodthirst). false = no such rules, as before.")
                 .define("floorTwists", true);
-        PATHS = b.comment("Safe, hard and cursed paths: at the stairs a player picks how to go on. Hard and cursed floors have an elite in every squad and more gear in chests, and give a penalty until the next boss floor. false = one plain way down, as before.")
+        PATHS = b.comment("Safe, hard and cursed paths: on the stairs down from a boss floor a player picks a modification for the floors up to the next boss. Hard and cursed ones put an elite in every squad, more gear in chests, give luck, melee damage and armour, and a penalty. false = one plain way down, as before.")
                 .define("paths", true);
+        PATHS_EVERY_FLOOR = b.comment("true = the question comes on every floor and counts for one floor, as before 7.90.0. false = only after a boss floor.")
+                .define("pathsEveryFloor", false);
         PATH_HALL = b.comment("The choice of a path opens Veldanava's hall. false = lines to click in chat, with 15 seconds to choose.")
                 .define("pathHallScreen", true);
         PATH_WEAK_HEALING = b.comment("The penalty of a hard path: all healing is this much weaker (0.25 = a quarter less).")

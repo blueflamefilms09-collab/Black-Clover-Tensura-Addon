@@ -16,7 +16,7 @@ PAGE = "anime_multiverse:textures/gui/quests/black_cat.png"
 
 
 def build(reg):
-    c = reg.chapter("black_cat", "journey", "The Black Cat", RANK % 1, "\"They say Black Cats never evolve. Nn. Watch me.\"")
+    c = reg.chapter("black_cat", "sword", "The Black Cat", RANK % 1, "\"They say Black Cats never evolve. Nn. Watch me.\"")
     c.hide_lines = True                                      # the painted lightning is the line
     x0, y0, x1, y1 = IMAGE_CELLS
     c.image(PAGE, (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0)

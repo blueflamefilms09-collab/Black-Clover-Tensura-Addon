@@ -15,6 +15,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -90,7 +91,7 @@ class QuestPackTest {
         long quests = ids.values().stream().filter("quest"::equals).count();
         assertTrue(chapters >= 14, "at least 14 chapters, found " + chapters);
         assertTrue(quests >= 200, "at least 200 quests, found " + quests);
-        assertEquals(3, ids.values().stream().filter("group"::equals).count(), "three chapter groups");
+        assertEquals(6, ids.values().stream().filter("group"::equals).count(), "six chapter groups");
     }
 
     @Test
@@ -176,6 +177,14 @@ class QuestPackTest {
 
     /** A picture that is missing shows as the pink and black square in the book. */
     @Test
+    void everyChapterHasItsPictureAndNoQuestWaitsForAMissingBoss() throws IOException {
+        for (Path p : chapterFiles()) {
+            assertFalse(list(read(p).get("images")).isEmpty(), p.getFileName() + " has no picture behind it");
+        }
+        assertFalse(Files.readString(PACK.resolve("lang/en_us.snbt")).contains("Awaiting the boss"), "a quest still waits for a boss that is not there");
+    }
+
+    @Test
     void picturesExist() throws IOException {
         Pattern tex = Pattern.compile("(?:\"ftbquests:icon\"|\\bimage): \"([^\"]*)\"");
         int seen = 0;
@@ -250,6 +259,7 @@ class QuestPackTest {
         try (Stream<Path> s = Files.walk(ADV.resolve("future"))) {
             for (Path f : s.filter(x -> x.toString().endsWith(".json")).toList()) {
                 String path = "future/" + f.getFileName().toString().replace(".json", "");
+                if (Set.of("future/dark_triad_boss", "future/eye_midnight_boss", "future/heart_elf_boss").contains(path)) continue;     // 7.91.0: these arcs ask for their boss by name
                 assertTrue(used.contains(path), "the placeholder advancement " + path + " has no quest");
             }
         }

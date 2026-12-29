@@ -33,11 +33,12 @@ public final class GoalText {
     public static final String MARKED_NAME = put("marked.name", "Marked %s");
     public static final String FLIGHT = put("flight", "The dungeon's weight pulls you down.");
 
-    public static final String PATH_ASK = put("path.ask", "Floor %s: choose your path. Click one, or wait on the stairs for the safe path.");
+    public static final String PATH_ASK = put("path.ask", "Would you like to add a modification from floor %s to the next boss? Click one, or wait on the stairs for the safe path.");
     public static final String PATH_WAIT = put("path.wait", "Safe path in %s s");
     public static final String PATH_NOT_NOW = put("path.not_now", "You can only choose a path while you stand on the stairs.");
     public static final String PATH_STAY = put("path.stay", "You stay on this floor. Step off the stairs and on again to choose.");
     public static final String PATH_PENALTY = put("path.penalty", "Until floor %1$s is behind you: %2$s");
+    public static final String PATH_GAIN = put("path.gain", "Until floor %1$s is behind you: +%2$s luck, +%3$s%% melee damage, +%4$s armour.");
     public static final String PATH_WEAK = put("path.weak", "all healing is weaker.");
 
     static {
@@ -52,7 +53,7 @@ public final class GoalText {
         put("path.name.safe", "Safe path");
         put("path.name.hard", "Hard path");
         put("path.name.cursed", "Cursed path");
-        put("path.sub.safe", "Normal monsters, normal loot.");
+        put("path.sub.safe", "Normal monsters, normal loot, nothing gained or lost.");
         put("path.sub.hard", "An elite in every squad, better chests.");
         put("path.sub.cursed", "An elite in every squad, the best chests.");
         put("path.curse.wounds", "your wounds do not close by themselves.");

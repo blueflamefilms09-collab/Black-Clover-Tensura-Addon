@@ -43,7 +43,7 @@ public final class FloorInfoSelfTests {
     private static SelfTests.Result floorInfo(MinecraftServer server) {
         ServerLevel level = SelfTests.mega(server);
         if (level == null) return fail("no mega dimension");
-        if (!FloorInfoConfig.enabled() || !SystemConfig.enabled()) return ok("skipped: the floor report or the System is switched off in the config");
+        if (!FloorInfoConfig.enabled()) return ok("skipped: the floor report is switched off in the config");
         Sector s = null;
         Room room = null;
         for (Sector x : MegaData.get(server).sectors()) {

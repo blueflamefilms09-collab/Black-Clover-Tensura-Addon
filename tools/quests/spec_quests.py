@@ -9,18 +9,26 @@ import spec_q_journey
 import spec_q_arcs
 import spec_q_bosses
 import spec_q_blackcat
+import backgrounds
+from spec_q_blackcat import RANK
 
 
 def build_registry():
     reg = Q.Registry()
-    reg.group("journey", "The Journey", "anime_multiverse:grimoire")
-    reg.group("arcs", "The Anime Arcs", "minecraft:white_banner")
+    reg.group("journey", "The Journey", "minecraft:compass")
+    reg.group("arcs", "Black Clover: Clover Kingdom", "anime_multiverse:grimoire")
+    reg.group("bc_eye", "Black Clover: Eye of the Midnight Sun", "minecraft:ender_eye")
+    reg.group("bc_spade", "Black Clover: Spade Kingdom and Devils", "anime_multiverse:devil_horn")
+    reg.group("sword", "Reincarnated as a Sword", RANK % 1)
     reg.group("bosses", "Bosses and Challenges", "minecraft:wither_skeleton_skull")
     define_tables(reg)
     spec_q_journey.build(reg)
     spec_q_arcs.build(reg)
     spec_q_bosses.build(reg)
     spec_q_blackcat.build(reg)       # last, so the order of the chapters before it stays
+    for c in reg.chapters:           # the painted picture behind each chapter (backgrounds.py); the Black Cat has her own
+        if not c.images:
+            c.image("anime_multiverse:textures/gui/quests/%s.png" % c.key, *backgrounds.cells(c))
     return reg
 
 

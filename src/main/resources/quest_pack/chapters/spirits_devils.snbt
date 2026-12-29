@@ -1,6 +1,6 @@
 {
 	id: "523F27D303C24410"
-	group: "5D0FDBAA39C60882"
+	group: "1121E490CC1AC584"
 	order_index: 4
 	filename: "spirits_devils"
 	icon: {
@@ -387,5 +387,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 3.75d
+			y: 3.0d
+			width: 13.299999999999999d
+			height: 11.549999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/spirits_devils.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

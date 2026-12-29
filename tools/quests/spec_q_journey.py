@@ -92,7 +92,7 @@ def prologue(reg):
 
 # =============================================================================================================== mastery
 def mastery(reg):
-    c = reg.chapter("magic_mastery", "journey", "Magic Mastery", "minecraft:enchanted_book",
+    c = reg.chapter("magic_mastery", "arcs", "Magic Mastery", "minecraft:enchanted_book",
                     "One chain for every family of magic: awaken, cast, sign, master.")
     c.q("welcome", "The Many Magics", (0, 4), "minecraft:enchanted_book", "intro", "A hundred magics",
         "The Multiverse knows a hundred magics, from the flame of a lion to the word of a devil. They are gathered here in nine branches. "
@@ -316,7 +316,7 @@ def dungeon(reg):
 
 # ============================================================================================================== spirits
 def spirits(reg):
-    c = reg.chapter("spirits_devils", "journey", "Spirits and Devils", "anime_multiverse:spirit_charm",
+    c = reg.chapter("spirits_devils", "bc_spade", "Spirits and Devils", "anime_multiverse:spirit_charm",
                     "Contracts with spirits, bargains with devils, and what each one costs.")
     c.q("welcome", "Powers That Answer", (0, 2), "anime_multiverse:spirit_charm", "intro", "Spirit or devil?",
         "Some mages do not rely on their own magic alone. A Spirit Lord lends its element; a devil lends its power at a price.\n"
@@ -356,7 +356,7 @@ def spirits(reg):
 
 # ============================================================================================================== squads
 def squads(reg):
-    c = reg.chapter("squads_kingdoms", "journey", "Squads and Kingdoms", "minecraft:white_banner",
+    c = reg.chapter("squads_kingdoms", "arcs", "Squads and Kingdoms", "minecraft:white_banner",
                     "Magic Knight squads on FTB Teams, the four kingdoms and the arena of the Final Hour.")
     c.q("welcome", "Magic Knights Do Not Fight Alone", (0, 2), "minecraft:white_banner", "intro", "Squads are FTB Teams",
         "A Magic Knight squad is one FTB Teams party flagged as a squad. The captain is the team owner, the vice-captain is chosen by the "
