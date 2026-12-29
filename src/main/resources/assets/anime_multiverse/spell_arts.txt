@@ -1462,3 +1462,21 @@ inlay_snare SHAKUDO_FX2=zone
 black_gold_wave SHAKUDO_FX3=front*4:24
 gilded_kiln SHAKUDO_FX2=zone MAGIC_CIRCLE=hide
 ultimate_shakudo SHAKUDO_FX2=hide SHAKUDO_FX3=hide +front~s:212
+@ eye book_eye
+eye_strike EYE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+piercing_glance EYE_FX1=cast:12 EYE_FX3=burst:24
+seeker_eyes EYE_FX1=cast:20! MAGIC_CIRCLE_EXPLOSION=burst*3
+mark_of_sight EYE_FX1=cast:16 EYE_FX3=burst:48
+blinding_flash EYE_FX3=cast:24 EYE_FX1=hide
+evil_eye EYE_FX1=cast:30 EYE_FX3=burst:36
+keen_sight EYE_FX3=burst:30
+iris_ward EYE_FX2=zone EYE_FX3=burst*2:16
+sight_step EYE_FX1=cast:22 EYE_FX3=burst:24
+field_of_eyes EYE_FX2=zone
+reflect_iris EYE_FX2=zone MIRROR_PANE=hide EYE_FX1=cast:14 EYE_FX3=burst:24
+all_seeing_eye EYE_FX3=burst:40 EYE_FX2=zone:50
+hypnotic_gaze EYE_FX2=cast:30
+dazzle_sweep EYE_FX1=cast:22
+silencing_gaze EYE_FX1=cast:26
+watchful_circle EYE_FX2=zone*3:80!
+ultimate_eye EYE_FX2=hide EYE_FX3=hide +front~s:252
