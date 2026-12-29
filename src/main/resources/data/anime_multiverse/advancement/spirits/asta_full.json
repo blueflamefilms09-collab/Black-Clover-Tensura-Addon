@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:spirits/asta_half",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:devil_core_liebe"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.spirits.asta_full.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.spirits.asta_full.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_asta_union_full": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "asta.union.full"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_asta_union_full"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

@@ -24,6 +24,7 @@ public final class DevilBoot {
         container.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.devil.dual.DualConfig.SPEC, "anime_multiverse/devil-dual-server.toml");      // 4.40.0: Double Magic, One of One, corruption (docs/devil_double_magic.md)
         container.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.devil.phase2.Phase2Config.SPEC, "anime_multiverse/devil-phase2-server.toml");      // phase 2: summon chance, EP, trial, kinds, stacking, sharing, sever, sabotage (docs/devil_contract_phase2.md)
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) -> e.put(DevilEntities.TRIAL.get(), com.newuniverse.nusmp.devil.phase2.DevilTrialEntity.createAttributes().build()));
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e) -> e.put(DevilEntities.NACHT_UNITE.get(), com.newuniverse.nusmp.devil.phase2.DevilTrialEntity.createAttributes().build()));
         com.newuniverse.nusmp.devil.dual.ConfigCondition.register(modBus);                    // 4.40.0: the data condition of the craftable Devil Contract
         modBus.addListener(DevilNet::registerPayloads);
         DevilContracts.register(NeoForge.EVENT_BUS);

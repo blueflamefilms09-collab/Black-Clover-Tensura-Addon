@@ -61,6 +61,7 @@ public class NUSMP {
         com.newuniverse.nusmp.spirithold.SpiritScrolls.init(modEventBus, modContainer);                       // spirit pages and summons need the spirit; the four Spirit Scrolls (self-tests spirithold.*)
         com.newuniverse.nusmp.item.WeaponClicks.init(modContainer);                                            // right click and sneak + right click of the magic weapons always reach them (self-test weaponclick.rules)
         com.newuniverse.nusmp.book.BladeNeeds.init(modContainer);                                              // pages that wait for a sword (self-tests blades.*)
+        com.newuniverse.nusmp.book.AstaUnion.init(modContainer);                                               // Black Asta, half and full, and Nacht's quest (self-tests astaunion.*)
         com.newuniverse.nusmp.book.SpellFixes.init(modContainer);                                              // repaired spells: magic.spellFixes (self-tests spellfix.*)
         com.newuniverse.nusmp.book.AshTraps.init(modContainer);                                                // ash traps wait by themselves for five minutes (self-test ashtrap.waiting)
         com.newuniverse.nusmp.flight.Flight.init(modEventBus, modContainer);                                  // spirit wings and the Flying Broom (self-tests windflight.*, broom.*)
