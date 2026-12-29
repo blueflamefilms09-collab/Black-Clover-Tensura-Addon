@@ -159,7 +159,7 @@ final class DarkSpells extends MagicArt {
     private static void arms(MagicMesh m, float t, float r) {
         float size = r * 0.0185f;
         for (int i = 0; i < (spare(m) > 0 ? 4 : 5); i++) {
-            float a = i == 0 ? 0.55f : i == 1 ? -0.62f : i == 2 ? 1.85f : i == 3 ? -1.95f : 2.45f, born = 7 + (i == 0 ? 0 : i == 1 ? 2.5f : i == 2 ? 5 : i == 3 ? 3.5f : 8), big = i == 0 ? 1.30f : i == 1 ? 0.98f : i == 2 ? 1.02f : i == 3 ? 0.84f : 0.66f, q = t - born; if (q < 0) continue;
+            float a = i == 0 ? 0.55f : i == 1 ? -0.62f : i == 2 ? 1.85f : i == 3 ? -1.95f : 2.45f, born = 7 + (i == 0 ? 0 : i == 1 ? 2.5f : i == 2 ? 5 : i == 3 ? 3.5f : 8), big = i == 0 ? 1.50f : i == 1 ? 1.14f : i == 2 ? 1.18f : i == 3 ? 0.98f : 0.76f, q = t - born; if (q < 0) continue;
             float in = smooth((t - GRAB + 9 - 2 * rnd(i, 51)) / 8), down = smooth((t - GRAB - 3) / 10), rise = ease(q / 7), T = 25 + 3 * rnd(i, 52), beat = q < 11 ? 0 : (q - 11) / T, k = frac(beat), s = size * big; if (down >= 1) continue;
             // where the hand is: out over the rim o, high h
             float o0 = 0.5f * r, h0 = 4.6f * big * r / 5, o1 = r * 1.04f, h1 = 0.62f * s / 0.0825f, top = 5.0f * big * r / 5, o, h, point;
@@ -227,7 +227,7 @@ final class DarkSpells extends MagicArt {
     private static void star(MagicMesh m, float t, float dur, float len, float p) {
         dusk(smooth(t / 5) * (1 - smooth((t - 0.86f * dur) / 6)));
         float hx = 1.75f, hy = 0.36f, hz = 0.74f, fly = clamp((t - THROW) / (THERE - THROW)), k = fly * fly * (1.6f - 0.6f * fly), x = mix(hx, len, k), y = mix(hy, 0.15f, smooth(k * 1.3f)) , z = mix(hz, 0, smooth(k * 1.3f));
-        float grown = smooth((t - THERE) / 7), r = 0.06f * smooth(t / 2) + 0.22f * smooth((t - 1) / 7) + 0.44f * k + 0.70f * p * grown, down = (t - POINT) / (BREAK - POINT);
+        float grown = smooth((t - THERE) / 7), r = 0.06f * smooth(t / 2) + 0.22f * smooth((t - 1) / 7) + 0.60f * k + 0.95f * p * grown, down = (t - POINT) / (BREAK - POINT);
         if (down > 0) r *= Math.max(0.03f, 1 - smooth(down) * (1 + 0.25f * sin(down * 9)));
         if (t < BREAK) {
             r *= 1 + 0.03f * sin(t * 1.7f);
@@ -697,7 +697,7 @@ final class DarkSpells extends MagicArt {
         float q = t - BREAKS, end = clamp((t - 0.68f * dur) / (0.30f * dur)), up = ease((t - 12) / 22), dark = smooth(t / 12) * (1 - smooth((end - 0.45f) / 0.5f)), S = 0.118f * r / 18, tx = 0.98f * r, G = 0.02f;
         dusk(dark);
         // the night itself: the ball of the Sealing Barrier in black, shut upwards out of the ground; at the end it is pulled down again
-        Dome.glass(m, 0.10f * r, r * 1.12f, smooth((t - 1) / 24) * (1 - smooth(end * 1.35f)), q > 0 ? 0.6f * Math.max(0, 1 - q / 8) : 0, 1, 0xFF3A2A5C, 0xC40A0714, 0xFFCBC6DC);
+        Dome.glass(m, 0.10f * r, r * 1.12f, smooth((t - 1) / 24) * (1 - smooth(end * 1.35f)), q > 0 ? 0.6f * Math.max(0, 1 - q / 8) : 0, 1, 0xFF4A3674, 0x90140E28, 0xFFCBC6DC);
         // the ground goes black from the wall inwards, the caster keeps an island
         float in = mix(1.18f, 0.24f, ease((t - 4) / 26)) * r, go = smooth((end - 0.30f) / 0.62f);
         if (go < 1) { for (int i = 0; i <= 52; i++) { int v = i % 52; float a = TAU * i / 52, k = in * (i % 2 == 0 ? 0.82f + 0.35f * rnd(v, 1011) : 1.12f) , out = r * 1.2f * (1 - go), c = cos(a), z = sin(a), I = Math.min(k, out) * (1 - go); m.node(mix(c * I, tx, go), G + 0.01f, z * I, 0.5f, 0.5f, 0xFF070A0D); m.node(mix(c * out, tx, go), G + 0.01f, z * out, 0.5f, 0.5f, INK); } m.net(SOFT, false, 2); }
@@ -726,6 +726,7 @@ final class DarkSpells extends MagicArt {
             a = mix(a, -1.22f, slam); b = mix(b, -0.10f, slam); a += 0.55f * dragK; b -= 1.05f * dragK;
             PaintFigure.bend(j, a, 0, s * (0.16f - 0.12f * slam)); PaintFigure.bend(j + 1, b, 0, 0); PaintFigure.bend(j + 2, mix(-0.3f, 0.30f, lift * (1 - slam)) - 0.25f * slam, 0, 0); PaintFigure.bend(j + 3, mix(0.55f, -0.25f, lift * (1 - slam)) + 0.35f * slam + 0.45f * dragK, 0, 0);
         }
+        m.sprite(SOFT, true, tx + 14 * S, y + 46 * S, 0, 62 * S, 0, alpha(0xFF6E4FC0, 0.45f * up * (1 - end)));      // a last pale light behind it, so that it is seen against the night
         TITAN.draw(m, tx, y, 0, S, -1.5708f, 0, 0.02f - y, 99, 0.10f, 0xFFFFFFFF);
         for (int i = 0, n = m.some(12, 6); i < n; i++) { float u = frac(t * 0.03f + rnd(i, 1081)), z = (rnd(i, 1082) - 0.5f) * 60 * S, h = y + (12 + 26 * rnd(i, 1083)) * S; if (h < 0.5f) continue; m.sprite(SMOKE, false, tx + 9 * S + 8 * S * u, h + 7 * S * u, z, (7 + 7 * rnd(i, 1084)) * S, i + t * 0.02f, alpha(blend(INK, SLATE, 0.5f * rnd(i, 1085)), 0.85f * up * smooth(u * 4) * (1 - smooth((u - 0.6f) / 0.4f)))); }
     }

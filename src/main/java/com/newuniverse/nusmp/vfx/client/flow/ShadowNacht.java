@@ -46,7 +46,10 @@ final class ShadowNacht {
     /** At the caster: their own shadow runs out in long blades to everyone round, and comes back. */
     static void call(MagicMesh m, float t, float dur, float r) {
         float out = ease((t - 3) / 5), back = smooth((t - 17) / 9), y = -0.965f; patch(m, 0, y, 0, 1.25f * smooth(t / 4) * (1 - smooth((t - 22) / 7)), 51); if (t < 3) return;
-        for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = TAU * (i + 0.7f * rnd(i, 52)) / n; knife(m, 0, y + 0.002f, 0, a, 0.5f, 0.6f + (0.45f + 0.5f * rnd(i, 53)) * r * out * (1 - back), (0.10f + 0.16f * rnd(i, 54)) * (1 - 0.5f * back), 0.35f * (rnd(i, 55) - 0.5f)); }
+        for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = TAU * (i + 0.7f * rnd(i, 52)) / n; knife(m, 0, y + 0.002f, 0, a, 0.5f, 0.6f + (1.5f + 1.2f * rnd(i, 53)) * r * out * (1 - back), (0.16f + 0.20f * rnd(i, 54)) * (1 - 0.5f * back), 0.35f * (rnd(i, 55) - 0.5f)); }
+        float up = ease((t - 6) / 3) * (1 - smooth((t - 18) / 6)); int first = m.quads();      // and where they end thorns stand up all round
+        for (int i = 0, n = m.some(16, 10); i < n; i++) { float a = TAU * (i + 0.6f * rnd(i, 57)) / n, D = (1.7f + 0.9f * rnd(i, 58)) * r; spike(m, cos(a) * D, sin(a) * D, a, (1.5f + 1.7f * rnd(i, 59)) * up); }
+        for (int i = first * 12 + 1; i < m.quads() * 12; i += 3) m.pos[i] += y;
         hop(m, t - 5, 0, y, 0, 1.4f, 0.4f, m.some(6, 3), 56);
     }
 

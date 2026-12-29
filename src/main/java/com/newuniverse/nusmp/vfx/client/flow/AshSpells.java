@@ -28,6 +28,7 @@ final class AshSpells extends MagicArt {
     /** A trap is two drawings under one page, told apart by how long they last: it is laid (40), and it goes off. */
     @Override float blow(int spell, float dur) { return switch (spell) { case 0, 6 -> dur > 60 ? 2 : -1; case 2 -> dur < 30 ? 4 : -1; case 8 -> dur > 30 ? -1 : 2; case 21 -> 2; case 30 -> dur > 60 ? -1 : 3; default -> -1; }; }
 
+    @Override boolean caster(int spell) { return spell == 0 || spell == 6 || spell == 8; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -1.5f; p /= 1.5f; soft = spell == 19 || spell == 23 || spell == 25;
         switch (spell) { case 3 -> answer(m, t, dur, len, p); case 2 -> { G = -1; answer(m, t, dur, len, p); } case 11 -> bullets(m, t, dur, len, p * 4.4f); case 19 -> cursed(m, t, dur, len, p * 5); case 21 -> lash(m, t, dur, len, p * 1.25f); case 22 -> { G = -1; step(m, t, dur, len, p * 1.5f); } case 23 -> smother(m, t, dur, len, p); case 25 -> rain(m, t, dur, len, p * 2.5f); default -> { return false; } }
@@ -123,6 +124,7 @@ final class AshSpells extends MagicArt {
             float q = frac(t * (0.012f + 0.012f * rnd(i, salt)) + rnd(i, salt + 1)), d = i % 2 * 2 - 1, b = 2.0f + 0.8f * rnd(i, salt + 2), r = d * b * (0.70f + 0.18f * rnd(i, salt + 3)) + 0.12f * sin(t * 0.12f + i), u = 0.40f * b * (1 - 2 * q), a = on * smooth(q * 6) * smooth((1 - q) * 6);
             card(m, CHIPS + i, ex + fx * b + sx * r, ey + fy * b + u, ez + fz * b + sz * r, 0.08f + 0.08f * rnd(i, salt + 6), i + t * 0.05f, alpha(ash(0.15f + 0.4f * rnd(i, salt + 5)), 0.9f * a));
         }
+        if (!soft) return;
         float near = 1 - smooth((Math.abs(ey - G - 1.55f) - 0.2f) / 0.15f);      // the low drift only for somebody who stands there, not for a camera above or below
         for (int i = 0; i < 6; i++) { float d = i % 2 * 2 - 1, b = 1.7f, r = d * (1.15f + 0.22f * (i / 2)), u = -0.58f - 0.06f * (i / 2) + 0.06f * sin(t * 0.07f + i); card(m, PUFF, ex + fx * b + sx * r, ey + fy * b + u, ez + fz * b + sz * r, 0.17f, i * 2 + t * 0.012f * d, alpha(ash(0.30f + 0.07f * i), 0.62f * on * near)); }
     }
@@ -207,7 +209,8 @@ final class AshSpells extends MagicArt {
     // ------------------------------------------------------------------ Ash Snare Trap
     /** The trap is laid: ash creeps in over the ground from all sides, the seal writes itself, the ground closes over it. After that there is nothing but a little dust, and now and then a line that glows. */
     private static void snare(MagicMesh m, float t, float dur, float p) {
-        float in = clamp(t / 9), hide = smooth((t - 13) / 5), end = smooth((t - dur + 10) / 10), blink = smooth(sin(t * 0.13f) * 3 - 1.9f) * hide;
+        float in = clamp(t / 9), hide = smooth((t - 13) / 5), end = smooth((t - dur + 10) / 10), blink = smooth(sin(t * 0.13f) * 3 - 1.9f) * hide; laid(m, t, p);
+        if (SITE.caster && Math.abs(m.eye(0) - SITE.cx) + Math.abs(m.eye(2) - SITE.cz) < 1.2f) { blink = Math.max(blink, 0.7f * hide); for (int i = 0; i < 5; i++) { float a = 1.2566f * i + 0.02f * t; m.streak(SOFT, true, 1.75f * p * cos(a), G + 0.1f, 1.75f * p * sin(a), 0, 1.1f + 0.3f * sin(t * 0.2f + i), 0, 0.06f, alpha(EMBER, 0.9f * hide * (1 - end)), alpha(COAL, 0)); } }      // the one who laid it sees where it lies, the others only a glint
         for (int i = 0, n = m.some(11, 6); i < n && in < 1; i++) {               // creeping in, close to the ground
             float a = i * 2.4f, q = clamp(in * 1.5f - 0.5f * rnd(i, 11)), r = mix(3.9f + rnd(i, 12), 0.9f, q * q) * p, b = a + 0.35f * q, on = smooth(q * 5) * (1 - smooth((q - 0.75f) * 4));
             drawn(m, cos(a) * (r + 1.5f * p), sin(a) * (r + 1.5f * p), cos(b) * r, sin(b) * r, 0.26f * p, 0.3f * p * (rnd(i, 13) - 0.5f), 1, 0.05f, ASH, false, alpha(ash(0.05f + 0.3f * rnd(i, 14)), on), i * 7 + 15); if (i % 2 == 0) card(m, PUFF, cos(b) * r, G + 0.16f * p, sin(b) * r, 0.24f * p, i + t * 0.1f, alpha(ash(0.15f), 0.8f * on));
@@ -216,6 +219,13 @@ final class AshSpells extends MagicArt {
         seal(m, 0, 0, 1.75f * p, smooth((t - 3) / 10), (1 - hide) * smooth((t - 7) / 3) + 0.75f * blink, (1 - hide * (1 - 0.55f * blink) * 0.93f) * (1 - end), 31); lit(m, 1.9f * p, smooth((t - 3) / 7), smooth((t - 3) / 3) * (1 - smooth((t - 12) / 5)), 35);
         for (int i = 0, n = m.some(6, 3); i < n; i++) { float q = frac(t * 0.018f + rnd(i, 41)), a = i * 2.4f + 0.6f * q; card(m, i % 2 == 0 ? CHIPS + i : PUFF, cos(a) * (0.6f + 1.4f * q) * p, G + (0.06f + 0.10f * sin(3.1416f * q)) * p, sin(a) * (0.6f + 1.4f * q) * p, 0.13f * p, i + t * 0.04f, alpha(ash(0.2f + 0.4f * rnd(i, 42)), smooth(q * 5) * (1 - q) * hide * (1 - end))); }
         air(m, t, 0, 0.5f, 0, smooth(t / 6) * (1 - 0.65f * hide) * (1 - end), 51);
+    }
+
+    /** The moment it is laid, to be seen from afar: ash comes down out of the air onto the place and splashes up all round. */
+    private static void laid(MagicMesh m, float t, float p) {
+        crown(m, 0, G, 0, 1.3f * p, 2.4f * p, 2.6f, t / 15, 13, 61); dust(m, 0, 0, t / 18, 3.2f * p, 0.9f, m.some(12, 6), 63);
+        for (int i = 0, n = m.some(9, 5); i < n; i++) { float q = clamp((t + 2 - 0.7f * i) / 7), a = 2.4f * i, on = smooth(q * 5) * smooth((1 - q) * 5), y = 5.5f * (1 - q * q); billow(m, 0.6f * p * cos(a) * (0.4f + q), G + 0.4f + y, 0.6f * p * sin(a) * (0.4f + q), 0.55f, 0.80f, alpha(ash(0.10f + 0.5f * rnd(i, 65)), 0.9f * on)); m.streak(SOFT, true, 0.5f * cos(a + 1), G + 0.3f + y, 0.5f * sin(a + 1), 0, 0.9f, 0, 0.05f, alpha(COAL, 0), alpha(EMBER, on)); }
+        chips(m, t, 0, G + 0.6f, 0, t / 24, 2.2f * p, 1.8f, 0.17f, m.some(10, 5), 67);
     }
 
     /** Somebody has stepped on it. The lines flare, two jaws of ash come up out of the ground and shut on them within two ticks, and ash climbs up and cakes. {@code hold}: it holds on and bites again; without it, one bite and gone (Revelation of the Cowardly). */
@@ -556,11 +566,11 @@ final class AshSpells extends MagicArt {
             float q = clamp((t + 1.5f - 3 * rnd(i, 1141)) / 6), a = i * 2.4f + 1.2f * q, d = mix(1.9f, 0.34f, smooth(q)), x = len - 1.3f * (1 - q) * (1 - q) + cos(a) * d, y = G + 0.15f + 1.6f * rnd(i, 1142) - 0.25f * q, z = sin(a) * d, v = smooth(q * 5) * smooth((1 - q) * 5); card(m, i % 3 == 0 ? PUFF : CHIPS + i, x, y, z, (i % 3 == 0 ? 0.20f : 0.13f) * p, a, alpha(ash(0.08f + 0.6f * rnd(i, 1143)), v)); if (i % 3 == 1) m.streak(SOFT, true, x, y, z, 0.12f * sin(a), 0.02f, -0.12f * cos(a), 0.028f, alpha(COAL, 0), alpha(EMBER, v));
         }
         for (int o = -1; o <= 1; o += 2) {                                       // what ran with him runs on, low at both sides
-            float q = clamp(t / 8), wave = smooth(t / 1.5f) * (1 - smooth((q - 0.4f) / 0.6f)), go = 4.2f * ease(q); for (int j = 0; j <= 3; j++) for (int i = 0; i <= 6; i++) { float f = j / 3f, s = i / 6f; m.node(len - 0.6f + (0.8f + go) * s + 0.4f * f, G + 0.03f + (0.75f + 0.75f * rnd(i, 1161 + o)) * f * sin(3.14f * smooth(0.25f + 0.75f * q)) * p, o * (0.70f + 2.1f * s * (0.4f + 0.6f * q) + 0.3f * f), strip(1, i * 0.5f), f * 0.5f - t * 0.1f, alpha(ash((o < 0 ? 0.42f : 0.12f) + 0.3f * rnd(i * 3 + j, 1163)), wave * (j == 3 || i == 0 || i == 6 ? 0 : 1 - 0.4f * f))); }
+            float q = clamp(t / 15), wave = smooth(t / 1.5f) * (1 - smooth((q - 0.4f) / 0.6f)), go = 6.0f * ease(q); for (int j = 0; j <= 3; j++) for (int i = 0; i <= 6; i++) { float f = j / 3f, s = i / 6f; m.node(len - 0.6f + (0.8f + go) * s + 0.4f * f, G + 0.03f + (1.05f + 0.95f * rnd(i, 1161 + o)) * f * sin(3.14f * smooth(0.25f + 0.75f * q)) * p, o * (0.70f + 2.1f * s * (0.4f + 0.6f * q) + 0.3f * f), strip(1, i * 0.5f), f * 0.5f - t * 0.1f, alpha(ash((o < 0 ? 0.42f : 0.12f) + 0.3f * rnd(i * 3 + j, 1163)), wave * (j == 3 || i == 0 || i == 6 ? 0 : 1 - 0.4f * f))); }
             m.net(ASH, false, 7);
             for (int i = 0; i < 5; i++) { float r1 = rnd(i, 1165 + o), r2 = rnd(i, 1168 + o), g = clamp(t / (6 + 3 * r1) - 0.12f * i - (o > 0 ? 0.10f : 0)); card(m, (i + (o > 0 ? 1 : 0)) % 2 == 0 ? CHIPS + i : PUFF, len + 0.9f + (2.6f + 1.6f * r2) * g, G + 0.45f + 1.3f * r1 + 0.5f * g - 0.6f * g * g, o * (0.62f + 0.08f * i * r2 + 1.7f * g), (i + (o > 0 ? 1 : 0)) % 2 == 0 ? 0.08f + 0.08f * r2 : 0.12f + 0.14f * r1, i * 2.1f + o + (2 + 2 * r1) * g, alpha(ash(0.1f + 0.6f * r2), smooth(g * 6) * smooth((1 - g) * 3))); }
         }
-        dust(m, len, 0, t / 9, 1.9f * p, 0.25f * p, m.some(11, 5), 1151); air(m, t, len + 6, 0, 0, smooth(t / 2) * on, 1153);
+        dust(m, len + 1.5f, 0, t / 16, 3.0f * p, 0.5f * p, m.some(16, 7), 1151); air(m, t, len + 6, 0, 0, smooth(t / 2) * on, 1153);
     }
 
     // ------------------------------------------------------------------ Smothering Ash

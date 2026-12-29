@@ -241,13 +241,14 @@ final class YamiWound {
     static final float UNDER = 2.8f, RUN = 3.6f, UP = 6.7f, HIT = 8.5f, HOME = 28, AWAY = 4.0f, BIG = 0.62f, SPAN = 8.6f;
     /** Hand on the grip, and he sinks into his own shadow. The dark runs through the ground, under everybody who stands there, and heaves it up. Behind the last one he stands up again, the sword still in the sheath. One breath. Then one cut, from him back over the whole way he came; it stands open and burns while the sword goes home, and at the click it closes. */
     static void strike(MagicMesh m, float t, float dur, float len, float p) {
-        CLICK = HOME; float ex = m.eye(0), ey = m.eye(1), ez = m.eye(2); float[] cam = YamiHand.cam; cam[1] = ey;
-        OX = 0; FL = 1; bow = 0; cam[0] = ex; cam[2] = ez;
-        if (t < 5) { CUT = UNDER + 0.7f; stance(m, t * 1.5f > CUT - 0.5f ? Math.max(t, CUT - 0.5f) : t * 1.5f); }
+        aim(YamiHand.roll); CLICK = HOME; float ex = m.eye(0), ey = m.eye(1), ez = m.eye(2); float[] cam = YamiHand.cam; cam[1] = ey;
+        boolean mine = t > 1 && Math.abs(ex - len) < 0.9f && Math.abs(ez) < 0.9f;     // the caster's own eye, already behind them: he looks away from them, so the wave comes out of the ground towards him and the cut opens before him
+        OX = mine ? 2 * len : 0; FL = mine ? -1 : 1; bow = 0; cam[0] = mine ? len : ex; cam[2] = mine ? -ez : ez;
+        if (t < 5 && !mine) { CUT = UNDER + 0.7f; stance(m, t * 1.5f > CUT - 0.5f ? Math.max(t, CUT - 0.5f) : t * 1.5f); }
         CUT = HIT; if (t > UNDER && t < UNDER + 4) swallow(m, t - UNDER, 0);
         jolt = t > HIT ? sin(3.1416f * clamp((t - HIT - 0.3f) / 6)) : 0; ground(m, (t - RUN) * 0.95f, len - 1.4f, 0.9f * p);
         if (t > RUN && t < UP + 1.5f) wave(m, t, len);
-        OX = len; FL = -1; cam[0] = len - ex; cam[2] = -ez;
+        OX = len; FL = mine ? 1 : -1; cam[0] = FL * (ex - len); cam[2] = FL * ez;
         if (t > UP - 0.4f && t < UP + 4) swallow(m, t - UP + 0.4f, 1);
         if (t > UP) stance(m, t < HIT - 0.5f ? 2.2f + (t - UP) * 2.2f : t);
         float q = BIG * p;

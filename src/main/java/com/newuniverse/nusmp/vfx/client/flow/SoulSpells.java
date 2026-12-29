@@ -13,7 +13,7 @@ final class SoulSpells extends MagicArt {
     private static final float W0 = 236, W1 = 300;
     @Override String[] pages() { return PAGES; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
-        G = -1.5f; if (len < 0.6f) { sparks(m, HX, HY, HZ, t, dur, 6, 0.4f, 0.3f, 0.025f, 3); return true; }
+        G = -1.5f; if (len < 0.6f || dur < 13 && len < 2.2f) { sparks(m, HX, HY, HZ, t, dur, 6, 0.4f, 0.3f, 0.025f, 3); return true; }
         switch (spell) { case BOLT -> orb(m, t, dur, len); case CUT -> sever(m, t, dur, len); case BIND -> { if (p >= 0.9f) shackle(m, t, dur, len); else stream(m, t, dur, len); } case CHILL -> chill(m, t, dur, len); case DRAIN -> drain(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {

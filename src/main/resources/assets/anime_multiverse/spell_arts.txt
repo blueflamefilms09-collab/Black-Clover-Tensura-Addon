@@ -144,21 +144,21 @@ black_blade_shadow_strike DARK_SLASH_BLADE=cast:36
 avidya_slash DARKFX_CAST=hide +cast@17:34 !prop
 avidya_wild_slash DARKFX_CAST=hide +cast@12*0.8:42 !prop
 black_hole DARKFX_ZONE=zone:60 !prop
-black_moon DARKFX_ZONE=zone:200 !prop
+black_moon DARKFX_ZONE=front:200 !prop
 dimension_slash DARKFX_CAST=hide DARKFX_BURST=hide +slope@18*1.5:46 !prop
 dimension_slash_equinox DARKFX_CAST=hide DARKFX_BURST=hide +slope@48*2.4:46 !prop
 crescent_barrage DARK_SLASH_BLADE=hide DARKFX_BURST=hide +run@9:36
 @ food book_food
 glutton_s_banquet FOOD_MAW=hide FOOD_FX2=front:60 FOOD_FX3=burst
 fork_skewer FOOD_FX1=cast FOOD_FX3=burst
-mana_munch FOOD_FX1=cast FOOD_FX3=burst*1.7
+mana_munch FOOD_FX1=cast*1.2 FOOD_FX3=burst*2.2
 midnight_feast FOOD_FX2=front:100 FOOD_FX3=burst
 silver_platter FOOD_FX2=front:100 FOOD_FX3=burst
 hearty_meal FOOD_FX2=front:40 FOOD_FX3=burst
-food_strike FOOD_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+food_strike FOOD_FX1=cast*1.4 MAGIC_CIRCLE_EXPLOSION=burst*3
 carving_cleave FOOD_FX1=cast FOOD_FX3=frontburst
-pie_barrage FOOD_FX1=cast FOOD_FX3=burst
-rotten_feast FOOD_FX1=cast FOOD_FX3=burst FOOD_FX2=zone
+pie_barrage FOOD_FX1=cast FOOD_FX3=burst*1.4
+rotten_feast FOOD_FX1=cast*1.4 FOOD_FX3=burst*1.5 FOOD_FX2=zone
 starving_rush FOOD_FX1=cast
 full_stomach FOOD_FX3=burst
 banquet_table FOOD_FX2=front FOOD_FX3=hide
@@ -167,8 +167,8 @@ spice_burst FOOD_FX3=zone*3
 syrup_flood FOOD_FX2=zone!*3:80
 ultimate_food FOOD_FX2=hide FOOD_MAW=hide FOOD_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +burst~0*0.3125:60
 @ food book_cotton
-gluttons_banquet FOOD_MAW=frontburst:40
-gourmets_bite FOOD_MAW=frontburst:20
+gluttons_banquet ANIME2_GRIMOIRE=hide FOOD_MAW=frontburst:40
+gourmets_bite ANIME2_GRIMOIRE=hide FOOD_MAW=frontburst:20
 @ storm book_storm
 downburst STORM_FX3=zone*3
 eye_of_the_storm STORM_FX2=zone MAGIC_CIRCLE=hide
@@ -205,15 +205,15 @@ volatile_ground EXPLOSION_FX2=zone:112 MAGIC_CIRCLE=hide
 ultimate_explosion FIRE_WILD=hide FLAME_EXPLOSION=hide FIRE_BURST=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide +front~s +frontburst~0:108
 @ dark book_dark
 abyssal_pit DARKFX_ZONE=zone:88 MAGIC_CIRCLE=hide
-black_star DARK_BLACK_HOLE=hide DARKFX_BURST=hide +cast@18:64
+black_star DARK_BLACK_HOLE=hide DARKFX_BURST=hide +cast@18*1.7:64
 eclipse_fall DARK_BLACK_MOON=zone*3:62
-shadow_embrace DARKFX_ZONE=zone
+shadow_embrace DARKFX_ZONE=front
 void_snare DARK_BLACK_HOLE=feet*1.5
 umbral_lance DARK_THRUST=hide DARKFX_BURST=hide +cast@24>:34
 midnight_wave DARK_SLASH_AVIDYA=hide +run@14:34
 devouring_shade DARK_BLACK_HOLE=hide +run@6:38
 black_crescent_moon DARK_SLASH_AVIDYA=hide DARK_SLASH_DIMENSION=hide DARK_BLACK_MOON=hide +run@22*3:46
-ultimate_dark DARKFX_ZONE=hide DARK_BLACK_MOON=hide DARKFX_BURST=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~-40:110
+ultimate_dark DARKFX_ZONE=hide DARK_BLACK_MOON=hide DARKFX_BURST=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-40:110
 black_hole_collapse DARKFX_ZONE=zone:104 DARKFX_BURST=hide !prop
 @ gravity book_gravity
 demon_king GRAVITY_FX2=front:120 MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide
@@ -398,7 +398,7 @@ constellation STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
 comet STAR_MAGIC=cast!
 star_shield SPIRIT_AURA=hide +zone:200
 supernova STAR_MAGIC=zone*3
-twinkle_dart STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+twinkle_dart STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
 star_beam STAR_MAGIC=cast
 star_chain STAR_MAGIC=cast
 orbit_barrage STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
@@ -727,7 +727,7 @@ mine_trap ASH_FX2=zone*1.636:40 ASH_FX3=zone*2.5:30 MAGIC_CIRCLE_EXPLOSION=hide
 ash_absorbing_formation ASH_FX2=zone*1.5
 revelation_of_the_cowardly ASH_FX3=zone*32:44
 ash_lash ASH_FX1=cast
-ash_step ASH_FX1=cast
+ash_step ASH_FX1=cast:22
 ash_barricade EARTH_SPIKES=front*1.25:160
 ash_sentinels MAGIC_CIRCLE=hide ASH_FX3=hide +zone*3.5:100
 ash_storm ASH_FX3=zone*3
@@ -1018,3 +1018,37 @@ cinder_jab FIRE_BURST=cast
 prison_kill_buckshot FLAME_TRAIL=cast!:36
 flame_lightning_explosive_cannon FIRE_SPEAR=cast:34
 ultimate_fire FLAMEFX_ZONE=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide +zone~s +zone~0:60
+@ bronze book_bronze
+bronze_strike BRONZE_FX1=cast:24 MAGIC_CIRCLE_EXPLOSION=burst:24
+verdigris_spit BRONZE_FX1=cast:14
+bronze_shrapnel BRONZE_FX1=cast:14 MAGIC_CIRCLE_EXPLOSION=hide
+sekke_poison_lizard BRONZE_FX1=cast:30 BRONZE_FX3=burst
+sekke_magnum_cannonball BRONZE_FX2=zone BRONZE_FX3=burst
+bronze_bulwark EARTH_SPIKES=cast:160
+bronze_statue BRONZE_FX2=zone BRONZE_FX3=burst
+sekke_shooting_star BRONZE_FX1=zone BRONZE_FX3=burst
+statue_garrison BRONZE_FX2=zone BRONZE_FX3=burst:240 BRONZE_FX1=cast
+molten_bronze BRONZE_FX2=zone BRONZE_FX3=burst
+super_sekke_magnum_cannonball BRONZE_FX1=cast BRONZE_FX2=zone BRONZE_FX3=burst
+bronze_colossus BRONZE_FX2=zone BRONZE_FX3=burst
+bronze_armour BRONZE_FX3=burst
+bronze_gong BRONZE_FX3=burst:36
+bronze_guardian BRONZE_FX2=zone
+ultimate_bronze BRONZE_FX2=hide BRONZE_FX3=hide +front~s:262
+@ key book_key
+key_strike KEY_FX1=cast:20 MAGIC_CIRCLE_EXPLOSION=frontburst*4:20
+skeleton_keys KEY_FX1=cast:20! MAGIC_CIRCLE_EXPLOSION=frontburst*4.6:24
+janus_baptism KEY_FX1=cast:18 KEY_FX3=frontburst*1.5:40
+keyhole_prison KEY_FX1=cast:14 KEY_FX2=zone*1.5 KEY_FX3=frontburst:20
+door_step KEY_FX1=cast:16 KEY_FX2=front
+master_key KEY_FX2=zone KEY_FX3=burst
+bolted_door KEY_FX2=zone KEY_FX3=hide
+unlock KEY_FX3=burst*1.22:30 KEY_FX2=zone*2:44
+locked_domain KEY_FX2=zone KEY_FX3=burst
+key_armory KEY_FX2=front KEY_FX1=cast*2:16 KEY_FX3=frontburst*2.8:20
+janus_abigail KEY_FX2=frontburst KEY_FX1=cast:22 KEY_FX3=burst*2:22
+doom_s_gate KEY_FX2=frontburst KEY_FX1=cast:30 KEY_FX3=frontburst
+gate_of_keys KEY_FX3=burst
+key_guard KEY_FX3=frontburst
+lock_pick KEY_FX1=cast KEY_FX2=frontburst*1.6:24
+ultimate_key SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
