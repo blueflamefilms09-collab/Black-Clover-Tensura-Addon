@@ -86,3 +86,41 @@ seal_stamp SEALING_FX1=hide SEALING_FX3=frontburst*1.6667:40 +cast@38>*0.9:/1.6 
 inverse_release SEAL_BASIC=hide SEAL_ORBIT=hide SEAL_BRANCH=hide +front*8:30 +frontburst~b:26 +mark~b:26
 seal_gate_closing SEALING_FX1=cast:28
 ultimate_sealing SEALING_FX2=hide SEALING_FX3=hide SEAL_ORBIT=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +burst~0:55
+@ fire book_fire
+exploding_fireball +cast@30>*1.5:33 !shot
+sol_linea +cast@20*1.5:24 !shot
+spiral_flame FLAMEFX_CAST=cast*1.5:24 FLAMEFX_BURST=burst
+wild_bursting_flame FLAMEFX_ZONE=zone:40 FLAMEFX_BURST=hide
+flame_armour FLAMEFX_BURST=hide FLAMEFX_ZONE=hide +frontburst:42
+calderos FLAMEFX_ZONE=zone!:34 FLAMEFX_BURST=hide
+mereoleona_brachium_barrage FLAMEFX_ZONE=burst:42 FLAME_TRAIL=hide FIRE_BURST=hide
+leopold_deep_spiral_flame FIRE_SPIRAL=cast*1.5 FIRE_BURST=zone*1.33:24
+leopold_crimson_eruption FLAMEFX_ZONE=zone:62 FX_FIRE_ERUPTION=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide
+exploding_buckshot FLAMEFX_CAST=cast:30 FLAME_TRAIL=hide FLAMEFX_BURST=hide
+grand_slam FLAMEFX_CAST=cast:24 FLAME_TRAIL=hide FLAMEFX_BURST=burst:26
+shining_flame_cross FIRE_BURST=front*2.286:44 FLAME_TRAIL=hide
+combo_eruption FLAME_TRAIL=hide FIRE_BURST=hide +cast@20>*1.5:34
+gamblers_base_run FLAME_TRAIL=cast*1.5:24
+cinder_jab FIRE_BURST=cast
+prison_kill_buckshot FLAME_TRAIL=cast!:36
+flame_lightning_explosive_cannon FIRE_SPEAR=cast:34
+ultimate_fire FLAMEFX_ZONE=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide +zone~s +zone~0:60
+@ blood book_blood
+red_beast BLOOD_FX1=front*2.78 BLOOD_ARCS=hide BLOOD_SIGIL=hide BLOOD_CRESCENT=cast*0.84
+scaffold_of_fresh_blood BLOOD_FX2=front:102 +run@4:22
+lifeblood_scythe BLOOD_FX2=hide +run@5:24
+curse_breaking_blood_cocoon BLOOD_FX3=hide +frontburst*0.6:45
+blood_bullet BLOOD_FX1=hide BLOOD_FX3=frontburst:18 +cast@32>*0.9:20
+crimson_rain BLOOD_FX3=front*3:80! MAGIC_CIRCLE=hide +run@4:22
+blood_pact BLOOD_FX3=front*3:30
+blood_whip BLOOD_FX1=cast*0.84:21
+herd_of_red_beasts BLOOD_SIGIL=front BLOOD_DOWNPOUR=hide BLOOD_FX1=hide BLOOD_LANCE=hide +run@4:22
+puppet_bloodflow BLOOD_FX1=cast
+blood_spikes BLOOD_FX2=cast*0.84:26
+jets_of_blood BLOOD_FX1=cast*0.84:22
+thorn_sigil BLOOD_FX2=front MAGIC_CIRCLE=hide +run@4:22
+hemorrhage BLOOD_FX3=front*3:36 +run@4:22
+blood_surge BLOOD_FX1=cast:22
+blood_frenzy SPIRIT_AURA=frontburst
+sanguine_eruption BLOOD_FX3=front*3:40 +run@4:22
+ultimate_blood BLOOD_SIGIL=hide BLOOD_DOWNPOUR=hide +front~s:262

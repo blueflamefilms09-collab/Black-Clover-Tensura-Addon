@@ -1275,6 +1275,10 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - RULE FOR ALL NEW LOOKS: clods, cubes and broken ice are not drawn within two blocks of the camera and grow to full size at three (`MagicArt.debris`). In Ice and Wind now, in every magic that follows.
 - `/anime_multiverse grimoire show` was refused for a second control spell within 12 s, although it promises "no cooldown" (that is why Ice Prison was missing in one take): it clears that wait first (`BalanceLaw.endControl`). Real casts keep it.
 - Pictures: Frozen Ground, Cage of Infinite Hail and Jotunn's Ice Floe are aimed at the foe's feet. `[trio:cast:wind|back:wind]` picks one magic. Not seen in a game yet.
+
+## Vortex Magic: do not touch (owner, typed, 2026-12-29)
+- KEPT: "the only ones I'm gonna say don't touch are Vortex was fine". Vortex stays in the mod as it is: look, damage and timing. Its redraw (`previews/epic_vortex_1-4.mp4`, 16 pages) stays a preview and is not built in unless the owner asks for it. Changes to shared drawing code must leave Vortex as it was.
+
 ## Light in its new look: 17 of 20 pages built in, switched off (`newLooks.light`, default false)
 - NEW: `LightSpells`, `LightPatry`, `LightPlain`, `LightLamps`, one picture `magic_kit_light.png`, seven models, 17 lines in `spell_arts.txt`, and the word `!prop`: the server's own models of a page (Judgment's shards, the whip, the lamp) are not shown beside the new drawing. KEPT: the old look and its models for everyone who does not switch; damage, cost, range, timing.
 - NUMBERS IN THE EFFECTS: Light sends none.
