@@ -1,21 +1,19 @@
-# Wing Magic (WingSpells)
+# Wing Magic drawings, wiring
 
-Figures (Blender, models.py): wing_feather, wing_blade, wing_one, wing_mailwing, wing_lite, wing_tiny, wing_hawk, wing_talon, wing_down, wing_mail, wing_mantle.
-Pictures: assets/anime_multiverse/paint_figures/wing_*.txt and tex/magic_kit_draft.png (build.sh makes both).
+Class: `HqWing.java` (package vfx.client.flow, all 16 pages of book_wing, the Ultimate included). Rows: `rows.txt`.
+It replaces the earlier `WingSpells.java` hand-over.
 
-## needs code
-- Do not also draw the castCircle WING_FX2 (worn, eye/feet following) on these pages, or cast and zone drawings get a second effect on the caster.
-- attribute_guard and feather_mantle: the frontburst has to keep turning with the wearer's body and stop when the buff is removed.
-- attribute_bolt: `!` keeps the first of the three casts, which is the left shot (0.12 rad off the aim); hand the drawing the middle one (k=1) instead.
-- WingProps sends WING_FX3 on spawn, hit and end of the hawk and blades: map hit -> hawk_strike burst / feather_flick burst, or keep the old look.
-- hawk and blade props still use their own geo models; they could use wing_hawk and wing_blade.
-- glide_grace: a small wing_tiny pair on each ally who got the buff would need a follow effect per ally.
+Figures and picture: `models.py` (Blender). Figures are the earlier ones; the texture is turned from sky blue to the
+card's white-lilac and has colour swatches in its bottom rows.
 
-## sources
-- blackclover.fandom.com/wiki/Wing_Magic: blocked (HTTP 402). English and Japanese searches found no canon Wing Magic.
-- .github/wiki: no wing page. docs/attributes/wing_rebuild.md (spells are the mod's own), WingBook.java, pages15/Batch3.java, WingProps.java, WingLayer.java.
+Needs code (nothing done, looks only):
+- Do not also draw the cast-circle WING_FX2 on top of the pages above (it is drawn as a ring of feathers, told apart by 22 ticks or less).
+- Wing Guard and Feather Mantle: keep turning with the wearer and stop when the buff is removed.
+- Feather Shot: `!` keeps the left one of the three casts (0.12 rad off the aim); hand the drawing the middle one instead.
+- Hawk and blade props keep their geo models; their WING_FX3 the old look unless mapped to the hawk_strike / feather_flick burst.
+- Glide Grace: a small pair of wings on each buffed ally would need a follow effect per ally.
 
-## not happy with
-- feather_flick: a 38-block shot, small from behind after the first third even with the curved path.
-- Impacts seen from straight behind at 10+ blocks are partly hidden by the target and read mostly from the side.
-- glide_grace and skyward_gale are busy from third person; wings are flat, so downbeat reads thin from the side.
+Sources: fandom Wing Magic page (not fetchable), English and Japanese searches: no canon Wing Magic. All pages are the mod's own.
+
+Not happy with: Feather Flick is very small at range; from the
+caster's eyes the Mantle and Guard show little. Stills only: movement, sound, feel and multiplayer were not checked.

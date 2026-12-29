@@ -175,3 +175,24 @@ row(r1, 8, 5, 3.6, 9, -3.9, 5, 'fur')
 row(r2, 3, 6, 3.8, 11, -4.6, 7.5, 'hair')
 row(r3, -2, 7, 3.8, 14, -5.2, 8.5, 'hair')
 finish(sys.argv[1], 'magic_kit_draft', 512)
+
+# the card asks white-lilac: turn the sky blues to lilac, then lay the swatches for the parts drawn in Java in the bottom 64 rows
+from PIL import Image
+im = np.array(Image.open(sys.argv[1] + '/magic_kit_draft.png').convert('RGBA')); assert not im[448:].any()
+r, g_, b = [im[..., i].astype(float) for i in range(3)]
+blue = (b > r + 18) & (b > 60)
+im[..., 0] = np.where(blue, np.clip(r * .55 + b * .42, 0, 255), r).astype(np.uint8)
+im[..., 1] = np.where(blue, np.clip(g_ * .78, 0, 255), g_).astype(np.uint8)
+def ramp2(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
+g = np.random.default_rng(3)
+y, x = np.mgrid[0:32, 0:32].astype(float)
+def put(u, pal, v):
+    p = ramp2(pal); o = np.zeros((32, 32, 4), np.uint8); o[..., :3] = p[np.clip((v * len(p)).astype(int), 0, len(p) - 1)]; o[..., 3] = 255; im[448:480, u:u + 32] = o
+barb = .62 + (g.random((32, 32)) - .5) * .16 - .3 * (((x + np.abs(y - 16)) % 6) < 1.5) - .25 * (np.abs(y - 16) < 1)
+put(0, 'B4ACD0 CFC8E6 E6E2F4 F6F4FF FFFFFF', barb + .15)                 # white feather
+put(32, '5A4A8A 7A68B0 9C8AD0 BCAEE6 DCD2F8', barb)                      # lilac
+put(64, '6E4A0E 9A7014 C89A26 ECC44A FFE486', barb)                      # gold
+put(96, 'E8E4FF F4F0FF FFFFFF', g.random((32, 32)))                      # light
+put(128, '24183E 372660 4E3884 6A50A8', barb)                            # deep violet
+put(192, 'FFFFFF', x * 0)
+Image.fromarray(im).save(sys.argv[1] + '/magic_kit_draft.png', optimize=True)
