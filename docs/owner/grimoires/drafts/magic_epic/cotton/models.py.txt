@@ -5,7 +5,7 @@ import spell_lib
 from spell_lib import *
 spell_lib.K = 2
 def ramp(s): return np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in s.split()], float)
-R.update({'wool': ramp('8E7462 B89E88 D8C3AC EBDDC8 F7EEDF FFFAF0'), 'woold': ramp('7C6252 A58B77 C6AF98 DCCAB3 EBDFCC F6EDE0'), 'face': ramp('5A3A32 85594A B07F69 D3A58B E9C6AC F6DECA'), 'hoof': ramp('1E1614 382A26 57433B 7A6154 9C8272'), 'horn': ramp('4E3A24 80613C AD8A58 D0B27E EAD6A8 FAEFCF'),
+R.update({'wool': ramp('8E7462 B89E88 D8C3AC EBDDC8 F7EEDF FFFAF0'), 'woold': ramp('7C6252 A58B77 C6AF98 DCCAB3 EBDFCC F6EDE0'), 'face': ramp('55402F 806650 AB8F72 D0B695 E7D3B6 F6E9D4'), 'hoof': ramp('1E1614 382A26 57433B 7A6154 9C8272'), 'horn': ramp('4E3A24 80613C AD8A58 D0B27E EAD6A8 FAEFCF'),
   'cap': ramp('4A1E34 742F4C A0466A C76A8C E596AE F8C4D0'), 'white': ramp('8C8894 B4B0B8 D6D3D6 ECEAEA FAF9F6 FFFFFF'), 'iron': ramp('16161C 2A2A34 44444F 666672 9090A0 C4C4D0'), 'copper': ramp('4A1C10 80381C B2602E D88C4A F2B878 FFE2B4'), 'red': ramp('4C1218 7E1E24 B03434 D65A4C F08C72 FFC0A4'),
   'wood': ramp('3A2212 603A1C 8A5A2C B8844A DCB278 F0D4A4'), 'soup': ramp('6E2C10 A44E18 D07A26 EEA440 FFCC6C FFECB0'), 'crust': ramp('5A2C10 8A4C1C B8742E DCA04C F4C878 FFE8B0'), 'meat': ramp('4A1A12 7A3020 A84E30 CC7446 E89E68 FAC898'), 'leaf': ramp('1C3A18 305E26 4C8636 74AC4C A4D070'), 'ink': ramp('1A1012 2A1C1E'), 'eye': ramp('FFFFFF FFFFFF')})
 def cells(g, h, w, s):
@@ -42,13 +42,13 @@ for s in (-1,1):
 bx(r, -6, 0, -17.6, 12, 14, 4, rot=(0,0,3)); bx(r, 7, 3, -17.4, 11, 12, 4, rot=(0,0,-4)); bx(r, 0, 9, 16, 21, 12, 5); bx(r, 0, 0, 16.6, 17, 11, 4, 'woold')
 tail = bone('tail', r, 0, 9, -19); bx(tail, 0, 6, -21.6, 7, 7, 6); bx(tail, 0, 5, -25, 4.4, 5, 3, 'woold')
 head = bone('head', r, 0, 11, 17)
-bx(head, 0, 4, 23, 13, 13.4, 13, 'face'); bx(head, 0, 2.6, 29.6, 9.4, 5.4, 4, 'face'); bx(head, 0, 13.6, 21.4, 16, 6, 14.4); bx(head, -4.4, 15.4, 28, 7, 4.4, 4, rot=(0,0,8)); bx(head, 3.4, 16, 28.2, 8, 4, 3.6, rot=(0,0,-6))      # face, muzzle, a mop of wool over the brow
+bx(head, 0, 4.6, 22, 13, 13.4, 12, 'face'); bx(head, 0, 3.4, 30, 7.4, 6, 5.6, 'face'); bx(head, 0, 3.0, 35, 5.8, 5, 6, 'face'); bx(head, 0, 6.2, 37.7, 3.8, 1.9, 1.2, 'ink', art='plain')      # the head, a long narrow muzzle, its dark nose
+bx(head, 0, 14.6, 21, 16, 5.4, 14); bx(head, -5, 15.6, 28, 6, 3.8, 3.6, rot=(0,0,8)); bx(head, 4.6, 15.8, 28, 6.4, 3.6, 3.4, rot=(0,0,-7)); bx(head, 0, 13.4, 28.6, 5.4, 6.4, 3.8, rot=(0,0,4)); bx(head, .5, 11.8, 29, 3, 3, 3, 'woold')                       # wool hangs over the forehead
 for s in (-1,1):
-    bx(head, s*3.7, 9, 29.4, 3.2, .8, .5, 'ink'); bx(head, s*1.8, 9.6, 29.4, .8, .9, .5, 'ink'); bx(head, s*5.6, 9.6, 29.4, .8, .9, .5, 'ink'); bx(head, s*4.8, 8.2, 29.4, .8, 1, .5, 'ink'); bx(head, s*3, 8.2, 29.4, .8, 1, .5, 'ink')                  # shut eyes, thick lashes
-    bx(head, s*4.0, 11.9, 29.9, 5.6, 1.8, 1.2, 'woold', rot=(0,0,s*15))                                                                                       # a stubborn brow, even asleep
-    bx(head, s*1.2, 6.5, 31.7, 1.1, .8, .5, 'red'); bx(head, s*5.6, 6.2, 29.6, 2.4, 1.8, 1.4, 'red', art='plain')
-bx(head, 0, 4.5, 31.7, 2.6, .8, .5, 'ink'); bx(head, -1.7, 3.9, 31.6, 1, .9, .5, 'ink'); bx(head, 1.7, 3.9, 31.6, 1, .9, .5, 'ink')      # it pouts
-for s, n in ((1,'earR'),(-1,'earL')): e = bone(n, head, s*7, 13, 21); bx(e, s*10.5, 11, 21, 8, 3, 5, 'face', rot=(0,0,-s*16)); bx(e, s*10.6, 10.5, 21.6, 6, .9, 3.4, 'red', rot=(0,0,-s*16)); horn(head, s, s*7.4, 13.5, 22, 1.25)
+    bx(head, s*4.4, 10.2, 28, 3.4, .9, .6, 'ink'); bx(head, s*2.5, 10.9, 28, .9, .9, .6, 'ink'); bx(head, s*6, 10.9, 28, .9, .9, .6, 'ink'); bx(head, s*5.3, 9.3, 28, .8, 1.1, .6, 'ink'); bx(head, s*3.6, 9.3, 28, .8, 1.1, .6, 'ink')                                    # shut eyes, thick lashes
+    bx(head, s*4.5, 12.9, 28.5, 4.4, 1.7, 1.4, 'woold', rot=(0,0,s*15)); bx(head, s*5.4, 7, 28, 1.8, 1.3, .8, 'red', art='plain')                               # a stubborn brow, even asleep
+bx(head, 0, 4.7, 38, 2.8, .8, .5, 'ink'); bx(head, -1.8, 4.1, 37.9, 1, .9, .5, 'ink'); bx(head, 1.8, 4.1, 37.9, 1, .9, .5, 'ink')      # it pouts
+for s, n in ((1,'earR'),(-1,'earL')): e = bone(n, head, s*6.4, 13.4, 18); bx(e, s*12.2, 12.4, 18.6, 12.4, 2.6, 5.4, 'face', rot=(0,0,-s*9)); bx(e, s*12.6, 12.6, 21.2, 9, 1.4, .6, 'cap', rot=(0,0,-s*9)); horn(head, s, s*7.2, 18.4, 16, 1.0)
 cap = bone('cap', head, 0, 19, 20)
 bx(cap, 0, 18.4, 20.4, 14.6, 3, 13, 'white'); bx(cap, 0, 21, 20, 12, 4.4, 10.4, 'cap'); bx(cap, 1.6, 25, 18, 8.4, 4, 8, 'cap', rot=(-14,0,-12)); tip = bone('tip', cap, 3, 28, 16)
 bx(tip, 4.6, 27, 14.4, 7, 4, 5.4, 'cap', rot=(0,0,-34)); bx(tip, 8.6, 22, 13.4, 3.6, 6, 3.6, 'cap', rot=(0,0,-10)); bx(tip, 9.4, 17.6, 13.4, 5.2, 5.2, 5.2, 'white')
@@ -60,14 +60,14 @@ def cook(name, chief):
     bx(b, 0, 5, 0, 12.4, 9.4, 10); bx(b, 0, 13, 0, 9.4, 2.4, 8, 'woold')
     bx(b, 0, 4.6, 5.2, 9.4, 8, .8, 'white'); bx(b, 0, 8.4, 5, 13, 1.1, .9, 'red' if chief else 'cap'); bx(b, 0, 6.2, 5.7, 5, 2.8, .5, 'white'); bx(b, 0, 14, 3.4, 7, 1.7, 3, 'red' if chief else 'cap'); bx(b, 1.8, 11.9, 5.2, 2, 2.6, .8, 'red' if chief else 'cap', rot=(0,0,16))
     h = bone('head', b, 0, 15, 0)
-    bx(h, 0, 15, 1, 8.6, 8, 8, 'face'); bx(h, 0, 15.4, 5.4, 6.4, 4.4, 2.2, 'face'); bx(h, 0, 21.4, .4, 10.6, 3.4, 9.4); bx(h, 0, 16, -2.8, 10, 6.4, 3)
+    bx(h, 0, 15, 1, 8.6, 8, 8, 'face'); bx(h, 0, 15.2, 6, 5, 4, 3.6, 'face'); bx(h, 0, 17.6, 7.6, 3.4, 1.6, 1, 'ink', art='plain'); bx(h, 0, 21.4, .4, 10.6, 3.4, 9.4); bx(h, 0, 16, -2.8, 10, 6.4, 3)
     for s in (-1,1):
-        bx(h, s*2.6, 19.2, 5, 2.2, 2.2, .5, 'eye'); bx(h, s*2.3, 19.2, 5.2, 1.2, 1.5, .5, 'ink'); bx(h, s*2.6, 20.7, 5.2, 2.8, .9, .7, 'face' if not chief else 'wool', rot=(0,0,-s*12)); bx(h, s*1.1, 18.2, 6.4, .8, .7, .4, 'ink'); bx(h, s*3.4, 17, 5.7, 1.3, 1, .9, 'red')
-        bx(h, s*6.6, 18.6, .8, 4.6, 1.6, 2.8, 'face', rot=(0,0,-s*20)); horn(h, s, s*4.6, 21, 0, .56)
-    bx(h, 0, 16.4, 6.4, 2.6, .5, .4, 'ink')
+        bx(h, s*2.6, 19.2, 5, 2.2, 2.2, .5, 'eye'); bx(h, s*2.3, 19.2, 5.2, 1.2, 1.5, .5, 'ink'); bx(h, s*2.6, 20.7, 5.2, 2.8, .9, .7, 'face' if not chief else 'wool', rot=(0,0,-s*12)); bx(h, s*3.4, 17, 5.7, 1.3, 1, .9, 'red')
+        bx(h, s*7.2, 18.2, 1.4, 6, 1.6, 2.8, 'face', rot=(0,0,-s*8)); horn(h, s, s*4.6, 21, 0, .56)
+    bx(h, 0, 16.2, 7.8, 2.2, .5, .4, 'ink')
     if chief:
-        for x, y, w, l in ((0,9.6,3.4,7),(-2.6,11,2.8,5.6),(2.6,11,2.8,5.6)): bx(h, x, y, 6.1, w, l, 2, 'white')
-        for s in (-1,1): bx(h, s*2.2, 16.8, 6.8, 3.4, 1.4, 1, 'white', rot=(0,0,-s*14))
+        for x, y, w, l in ((0,9.6,3.4,7),(-2.6,11,2.8,5.6),(2.6,11,2.8,5.6)): bx(h, x, y, 6.9, w, l, 2, 'white')
+        for s in (-1,1): bx(h, s*2.4, 16.6, 7.4, 3.2, 1.3, 1, 'white', rot=(0,0,-s*14))
     t = bone('hat', h, 0, 24, 0); k = 3.4 if chief else 0; bx(t, 0, 23.6, .2, 8.4, 3+k, 8, 'white'); bx(t, 0, 26.2+k, .2, 10.6, 4, 10, 'white'); bx(t, -1.4, 29.4+k, .4, 7, 2, 7, 'white', rot=(0,10,4))
     if chief: bx(t, 0, 23.8, .2, 8.8, 1.2, 8.4, 'red')
     for n, s in (('armR',1),('armL',-1)):
@@ -94,9 +94,29 @@ def lamb(name, bare):
     else:
         bx(r, 0, 4.4, -.6, 11.4, 10, 14); bx(r, -1, 13.6, -.6, 8, 2.4, 10); bx(r, 0, 5.6, -8.4, 5, 5, 3, 'woold')
         for s in (-1,1): bx(r, s*6, 6, .6, 2, 6, 9.4)
-    h = bone('head', r, 0, 11, 6); bx(h, 0, 8.6, 8.4, 6.6, 6.4, 6.6, 'face'); bx(h, 0, 8.8, 12, 4.8, 3.4, 1.6, 'face'); bx(h, 0, 14.2, 8, 7.4 if not bare else 4, 2.8 if not bare else 1.4, 6.6 if not bare else 4)
-    for s in (-1,1): bx(h, s*2, 11.9, 11.6, 1.8, 1.8, .4, 'eye'); bx(h, s*1.7, 11.9, 11.8, 1, 1.3, .4, 'ink'); bx(h, s*2, 13.3, 11.8, 2.6, .8, .6, 'hoof', rot=(0,0,-s*22)); bx(h, s*4.8, 12, 7.6, 3.6, 1.4, 2.4, 'face', rot=(0,0,-s*24))
-    bx(h, 0, 9.6, 12.7, 2, .5, .4, 'ink')
+    h = bone('head', r, 0, 11, 6); bx(h, 0, 8.6, 8.4, 6.6, 6.4, 6.6, 'face'); bx(h, 0, 9.4, 12.8, 4, 2.8, 3.4, 'face'); bx(h, 0, 11.2, 14.4, 2.8, 1.2, .7, 'ink', art='plain'); bx(h, 0, 14.2, 8, 7.4 if not bare else 4, 2.8 if not bare else 1.4, 6.6 if not bare else 4)
+    for s in (-1,1): bx(h, s*2, 11.9, 11.6, 1.8, 1.8, .4, 'eye'); bx(h, s*1.7, 11.9, 11.8, 1, 1.3, .4, 'ink'); bx(h, s*2, 13.3, 11.8, 2.6, .8, .6, 'hoof', rot=(0,0,-s*22)); bx(h, s*5.4, 12, 8, 5, 1.4, 2.4, 'face', rot=(0,0,-s*9))
     for n, s, z in (('legFR',1,4),('legFL',-1,4),('legBR',1,-5),('legBL',-1,-5)): l = bone(n, r, s*2.6, 6, z); bx(l, s*2.6, 1.6, z, 2.2, 4.4, 2.2, 'face'); bx(l, s*2.6, 0, z+.2, 2.6, 1.8, 2.8, 'hoof')
+    j = bone('jaw', h, 0, 9.6, 11); bx(j, 0, 8.5, 12.8, 3.4, 1.1, 3.2, 'face'); bx(j, 0, 9.5, 12.8, 2.6, .5, 2.8, 'red')
 lamb('cot_lamb', False); lamb('cot_shorn', True)
+# ---------------------------------------------------------------- a plain grown sheep, half asleep: no cap, no horns, no temper. Feet at 0, 30 long, 26 high
+model('cot_ewe'); r = bone('root', -1, 0, 12, 0)
+bx(r, 0, 7, -1, 17, 14, 23); bx(r, 0, 20, -1, 13, 3, 18); bx(r, 0, 9, -13, 8, 7, 4, 'woold')
+for s in (-1,1): bx(r, s*8.6, 9, 3, 3, 9, 9, rot=(0,0,s*3)); bx(r, s*8.6, 9.6, -7, 3, 8, 9, 'woold', rot=(0,0,s*3))
+h = bone('head', r, 0, 18, 10); bx(h, 0, 13.6, 13.6, 8.6, 9, 8.6, 'face'); bx(h, 0, 13.4, 19.6, 5.6, 4.8, 5, 'face'); bx(h, 0, 16.4, 22, 4, 1.8, .9, 'ink', art='plain'); bx(h, 0, 14.4, 22, 2.6, .5, .5, 'ink'); bx(h, 0, 21.4, 13, 10.4, 4, 9.4); bx(h, 0, 20.4, 17.4, 4.4, 3.4, 2.4)
+for s in (-1,1): bx(h, s*3, 18.4, 17.8, 2.2, 1.1, .5, 'ink'); bx(h, s*3, 19.4, 17.9, 2.8, 1.3, .8, 'face'); bx(h, s*7.6, 18.6, 13, 7.4, 1.8, 3.6, 'face', rot=(0,0,-s*9))
+for n, s, z in (('legFR',1,7),('legFL',-1,7),('legBR',1,-8),('legBL',-1,-8)): l = bone(n, r, s*5, 9, z); bx(l, s*5, 5, z, 5.4, 4, 5.4, 'woold'); bx(l, s*5, 1.6, z, 3.6, 5, 3.6, 'face'); bx(l, s*5, 0, z+.3, 4.2, 2.2, 4.6, 'hoof')
+# ---------------------------------------------------------------- small things: a stick for spun cotton, a knitting needle, a striped pillow, a hurdle to jump, the cross of a mobile
+model('cot_stick'); p = bone('root', -1, 0, 0, 0); bx(p, 0, 0, 0, 1.4, 16, 1.4, 'wood')
+model('cot_needle'); p = bone('root', -1, 0, 0, 0); bx(p, 0, 3, 0, 1.8, 42, 1.8, 'wood'); bx(p, 0, 1, 0, 1, 2.2, 1, 'wood'); bx(p, 0, 45, 0, 4.4, 4, 4.4, 'red')
+model('cot_pillow'); p = bone('root', -1, 0, 0, 0); bx(p, 0, 0, 0, 34, 9, 24, 'white'); bx(p, 0, -1.6, 0, 26, 12.4, 17, 'white')
+for x in (-11,-4,4,11): bx(p, x, -1.9, 0, 2.6, 13, 17.6 if abs(x) < 9 else 24.6, 'cap')
+for x in (-1,1):
+    for z in (-1,1): bx(p, x*18, 3, z*12.6, 3.4, 3.4, 3.4, 'cap', rot=(0,45,0))
+model('cot_fence'); p = bone('root', -1, 0, 0, 0)
+for x in (-13,13): bx(p, x, 0, 0, 3, 17, 3, 'wood')
+for y in (5,11): bx(p, 0, y, .4, 30, 2.4, 1.6, 'wood', rot=(0,0,2 if y > 6 else -1.5))
+model('cot_cross'); p = bone('root', -1, 0, 0, 0)
+for k in range(3): bx(p, 0, k*.3, 0, 60, 2.4, 2.4, 'wood', rot=(0,k*60,0))
+bx(p, 0, -1.4, 0, 7, 5.4, 7, 'red')
 finish(sys.argv[1], 'magic_kit_draft', 1024)

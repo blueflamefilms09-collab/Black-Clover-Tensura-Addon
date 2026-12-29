@@ -13,10 +13,10 @@ The sheep are the wool on the wolf: in the series they turn into wolves when Cha
 | sleeping_sheep_strike (drawn) | Charmy | known spell |
 | sheep_cook (drawn) | Charmy | known spell |
 | sheep_bondage (drawn) | Charmy | name from a Japanese search only; how it works is our guess |
-| cotton_cloud | Charmy | name from a Japanese search only |
-| fluffy_sheep_cushion | Charmy | name from a Japanese search only, effect guessed |
+| cotton_cloud (drawn) | Charmy | name from a Japanese search only |
+| fluffy_sheep_cushion (drawn) | Charmy | name from a Japanese search only, effect guessed |
 | gluttons_banquet | Charmy, Food Magic | known spell; belongs with the Food book |
 | gourmets_bite | Food Magic | no source found; original |
-| cotton_ball_toss, lamb_charge, wool_volley, cotton_spring, cotton_candy_snack, wool_wall, drowsy_wool_mist, warm_wool_blanket, sheep_stampede, cotton_meadow, sleepy_sheep_parade | basic | original |
-| ultimate_cotton (Cloud Sheep Dreamland) | original, ultimate | no source |
+| cotton_ball_toss, lamb_charge, wool_volley, cotton_spring, cotton_candy_snack, wool_wall, drowsy_wool_mist, warm_wool_blanket, sheep_stampede, cotton_meadow, sleepy_sheep_parade (all drawn) | basic | original |
+| ultimate_cotton (Cloud Sheep Dreamland, drawn) | original, ultimate | no source |
 Not confirmed: the English names of bondage, cloud and cushion; colours and faces of the sheep; Charmy's gestures.

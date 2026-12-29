@@ -1,3 +1,17 @@
 sleeping_sheep_strike +cast:60
 sheep_cook +zone:110
 sheep_bondage +cast:100
+cotton_cloud +zone:100
+fluffy_sheep_cushion COTTON_SHEEP=front*3.333:70 SPIRIT_AURA=hide MAGIC_CIRCLE_EXPLOSION=hide
+cotton_ball_toss COTTON_SHEEP=cast:20 WIKI_MAGIC_BURST=burst:24
+lamb_charge COTTON_SHEEP=cast:24
+wool_volley COTTON_SHEEP=cast:44
+cotton_spring COTTON_SHEEP=cast:30
+cotton_candy_snack COTTON_SHEEP=zone*3:44
+wool_wall EARTH_SPIKES=cast:160
+drowsy_wool_mist COTTON_SHEEP=zone*3:60
+warm_wool_blanket COTTON_SHEEP=zone*3:60
+sheep_stampede COTTON_SHEEP=cast:32
+cotton_meadow COTTON_SHEEP=zone*3
+sleepy_sheep_parade COTTON_SHEEP=cast:72 MAGIC_CIRCLE_EXPLOSION=hide
+ultimate_cotton COTTON_SHEEP=zone MAGIC_CIRCLE_EXPLOSION=burst

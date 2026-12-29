@@ -1,0 +1,22 @@
+from ed import edit
+s=open('HqCotton.java').read(); a='\n    // ------------------------------------------------------------------ what the other pages share'
+new=open('more.part').read()
+if a in s: s=s[:s.index(a)]+new+'}\n'
+else:
+    s=s.rstrip()[:-1]+new+'}\n'
+    def r(o,n):
+        global s
+        assert s.count(o)==1,o; s=s.replace(o,n)
+    r('"sheep_bondage"};','"sheep_bondage", "cotton_cloud", "fluffy_sheep_cushion", "cotton_ball_toss", "lamb_charge", "wool_volley", "cotton_spring", "cotton_candy_snack", "wool_wall", "drowsy_wool_mist", "warm_wool_blanket", "sheep_stampede", "cotton_meadow", "sleepy_sheep_parade", "ultimate_cotton"};')
+    r('if (spell != 1) return false; kitchen(m, t, dur, r); return true;','switch (spell) { case 1 -> kitchen(m, t, dur, r); case 3 -> raft(m, t, dur, r); case 4 -> cushion(m, t, dur, r); case 9 -> candy(m, t, dur, r); case 11 -> pillow(m, t, dur, r); case 12 -> poncho(m, t, dur, r); case 14 -> meadow(m, t, dur, r); case 16 -> { if (dur > 45) dreamland(m, t, dur, r); } default -> { return false; } } return true;')
+    r('case 2 -> bondage(m, t, dur, len); default','case 2 -> bondage(m, t, dur, len); case 5 -> toss(m, t, dur, len); case 6 -> charge(m, t, dur, len); case 7 -> burrs(m, t, dur, len); case 8 -> coil(m, t, dur, len); case 10 -> knit(m, t, dur, len); case 13 -> stampede(m, t, dur, len); case 15 -> parade(m, t, dur, len); default')
+    r('float p) { return false; }','float p) { switch (spell) { case 5 -> sprung(m, t, dur, p); case 16 -> dream(m, t, dur, p * 10 / 3); default -> { return false; } } return true; }')
+    # the third lamb of the bondage: seen at the side, lies down and yawns
+    r('LAP = {5.44f, 3.1416f, -5.44f}','LAP = {5.44f, 5.50f, -5.44f}')
+    r('back = pull * (0.30f + 0.30f * tug); boolean bare','back = pull * (0.30f + 0.30f * tug), rest = c == 1 ? smooth((t - 33) / 7) * (1 - smooth(end * 5)) : 0, yawn = c == 1 ? span(t, 44, 49, 55, 60) + span(t, 72, 76, 80, 84) : 0; boolean bare')
+    r('(i < 2 ? -0.75f : -0.45f) * pull, 0, 0);','mix((i < 2 ? -0.75f : -0.45f) * pull, i < 2 ? -1.45f : 1.45f, rest), 0, 0);')
+    r('0.35f - 0.25f * tug, 0.10f * sin(t * 0.5f + c), 0);','mix(0.35f - 0.25f * tug, 0.30f - 0.85f * yawn + 0.03f * sin(t * 0.2f), rest), (rest > 0 ? 0.25f : 0.10f) * sin(t * (rest > 0 ? 0.12f : 0.5f) + c) * (1 - yawn), 0); PaintFigure.bend(6, 0.75f * yawn, 0, 0);')
+    r('gy + 0.02f + 0.28f * hop, lz','gy + 0.02f + 0.28f * hop - 0.25f * rest, lz')
+    r('0.10f * cos(g) : -back,','0.10f * cos(g) : -back * (1 - rest),')
+s=s.replace('q = 1.55f + 0.75f * smooth((t - 23) / 3)','q = 1.55f + (c == 1 ? 1.75f : 0.75f) * smooth((t - 23) / 3)').replace('Math.atan2(-cos(a), -sin(a)); }','Math.atan2(-cos(a), -sin(a)) + (c == 1 ? 1.15f * smooth((t - 33) / 7) : 0); }').replace('5.44f, 7.05f','4.85f, 5.50f').replace('LAP = {5.44f,','LAP = {4.85f,')
+open('HqCotton.java','w').write(s)
