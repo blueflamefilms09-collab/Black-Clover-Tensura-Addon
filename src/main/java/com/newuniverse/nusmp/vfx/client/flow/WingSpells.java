@@ -22,12 +22,12 @@ final class WingSpells extends MagicArt {
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0.02f;
-        if (dur <= 22.5f && r < 1.79f) { tuft(m, 0, 0, t, dur); return true; }
+        if (dur <= 22.5f || spell == GRACE && r < 5.5f || spell == GALE && r < 3.5f) { tuft(m, 0, 0, t, 22); return true; }      // the cast circle, sent with the same effect
         switch (spell) { case FIELD -> draft(m, t, dur, Math.max(2.5f, Math.min(6, r))); case DOMAIN -> aloft(m, t, dur); case STORM -> storm(m, t, dur, Math.max(3, Math.min(6, r))); case DOWNBEAT -> downbeat(m, t, dur);
             case GRACE -> grace(m, t, dur, Math.max(4, Math.min(8, r))); case LEAP -> leap(m, t, dur); case GALE -> gale(m, t, dur); case ULTIMATE -> skyfall(m, t, dur); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
-        G = -0.97f;
+        G = -0.97f; if (spell == CLOAK && dur <= 22.5f) return true;      // the cast circle again
         switch (spell) { case BOLT -> quills(m, t, dur); case GUARD -> guard(m, t, dur); case HAWKS -> strike(m, t, dur); case FLICK -> puff(m, t, dur); case CLOAK -> cloak(m, t, dur); default -> { return false; } } return true;
     }
     @Override float blow(int spell, float dur) { return switch (spell) { case ULTIMATE -> dur > 180 ? 130 : -1; default -> -1; }; }
