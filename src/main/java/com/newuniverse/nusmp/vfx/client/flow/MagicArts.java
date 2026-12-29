@@ -76,7 +76,8 @@ final class MagicArts {
         Map.entry("tree", TreeSpells::new),
         Map.entry("creation", CreationSpells::new),
         Map.entry("kotodama", KotodamaSpells::new),
-        Map.entry("crystal", CrystalSpells::new));
+        Map.entry("crystal", CrystalSpells::new),
+        Map.entry("mineral", MineralSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];
