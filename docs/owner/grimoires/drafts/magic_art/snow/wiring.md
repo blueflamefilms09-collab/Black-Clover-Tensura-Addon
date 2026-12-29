@@ -1,19 +1,21 @@
-# Snow Magic (SnowSpells)
+# Snow Magic drawings, wiring
 
-Figures (boxes placed by script, unwrapped and baked in Blender as a Python module via tools/blender/spell_lib.py, models.py; snow faces are shaded by side, not by the bake): snow_ball, snow_block, snow_pine, snow_friend, snow_house.
-Copy out/*.txt (also in assets/anime_multiverse/paint_figures/) into the mod's paint_figures. Picture: tex/magic_kit_draft.png, snow figures use it (give it its own sheet name, other magics have a file of the same name). Rows: rows.txt.
+Class: `HqSnow.java` (package vfx.client.flow, all 16 pages of book_snow, the Ultimate included). Rows: `rows.txt`.
+It replaces the earlier 15-page `SnowSpells.java` hand-over.
 
-## Needs code
-- SnowBook.castCircle is itself a SNOW_FX2 (following, 22 t): filter it before rows.txt, or the SNOW_FX2 rows (Blizzard, Whiteout, Garden, Barrier) draw on every cast circle.
-- Golem and crystal props (SnowProps) send their own SNOW_FX3 / SNOW_FX2 (spawn, golem slam, crystal pulse every 80 t, end): hide them or let them take a drawing; they lie on top of the new ones. SnowPropPainter still draws golem and crystal.
-- snow_binding stays where the foe stood: should follow the target.
-- Snow Bullet and barrage: the trail is sent at full range and is not cut when the shot hits.
-- frost_crystal and the golem live longer with EP; the added drawing is a fixed 200 t.
+Figures (made in Blender from `models.py`): `assets/anime_multiverse/paint_figures/`. Picture: `tex/magic_kit_draft.png`
+(figure atlas plus snow, ice, snow-patch and flake swatches).
 
-## Sources
-No snow page in .github/wiki; fandom fetch refused (HTTP 402). Search summaries of the English Black Clover Wiki (Snow Magic, Neige, Fragil Tormenta, chapters 40-42); docs/magic/pages15_batch2.md; docs/attributes/snow_rebuild.md; SnowFlow.java. Powder Burst, Barrage, Frostbite Wind, Avalanche: original.
+Needs code (nothing done, looks only):
+- SnowBook.castCircle is itself a SNOW_FX2 (following, 22 t): filter it before rows.txt, or the SNOW_FX2 rows (Blizzard,
+  Whiteout, Garden, Barrier) also draw on every cast circle.
+- Golem and crystal props (SnowProps) send their own SNOW_FX3 / SNOW_FX2; SnowPropPainter still draws golem and crystal.
+- frost_crystal: the added drawing stands 20 blocks ahead even if the aim was nearer, and lasts a fixed 200 t.
+- snow_binding stays where the foe stood.
 
-## Not happy with
-- Bullet at long range is still small from behind (it is 16+ blocks off); the muzzle star, the ring and the orbiting balls carry the look.
-- Frost Crystal is still thin from behind compared with its side view; Snow Barrier's sweeping bands and flakes still stand in the sky (lower and thinner than before).
-- Frostbite Wind's ice blades are lost in its powder from behind.
+Sources: docs/magic/pages15_batch2.md, docs/attributes/snow_rebuild.md, book/SnowBook.java; the card: Black Clover wiki
+(Fragil Tormenta) and a soapcentral article on Neige, by search summaries. Powder Burst, Barrage, Frostbite Wind,
+Avalanche and the Ultimate are original.
+
+Not happy with: Snow Bullet and Barrage are still small from behind near the end of their range; the wind ribbons
+(Blizzard, Barrier, Ultimate) look flat up close. Movement, sound, feel and multiplayer were not checked (stills only).

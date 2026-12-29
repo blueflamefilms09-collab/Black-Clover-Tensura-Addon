@@ -71,3 +71,27 @@ cube(b, -6, 6, 11.3, 7, 12, .8, 'coal', art='plate'); cube(b, 6, 8.6, 11.3, 8, 7
 for a in (-1, 1): cube(b, a * 13.3, 8.6, 0, .8, 7, 8, 'warm', art=None); cube(b, a * 13.9, 8.6, 0, .4, .9, 8, 'wood', art=None)
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+
+# swatches in the bottom 64 rows: packed snow 0, shaded snow 64, ice 128, powder patch 192 (64x64), flake 256 (16x16), white spot 448
+import numpy as np
+from PIL import Image
+out = sys.argv[1] + '/magic_kit_draft.png'; im = np.array(Image.open(out).convert('RGBA')); assert not im[448:, :, 3].any()
+g = np.random.default_rng(7); y, x = np.mgrid[0:64, 0:64]
+def big(n): return np.kron(g.random((64 // n + 1, 64 // n + 1)), np.ones((n, n)))[:64, :64]
+def pick(cols, v): c = ramp(cols); return c[(np.clip(v, 0, .999) * len(c)).astype(int)]
+a = big(8) * .5 + big(4) * .3 + big(2) * .2
+im[448:, 0:64, :3] = pick('C9DCF2 DCEBF9 EDF6FD FBFEFF FFFFFF', .25 + a * .7 + .2 * (g.random((64, 64)) > .96))
+a = big(8) * .5 + big(4) * .3 + big(2) * .2
+im[448:, 64:128, :3] = pick('7C99C9 93B0D9 AEC8E8 C8DCF2', a)
+streak = np.kron(g.random((1, 16)), np.ones((64, 4)))
+im[448:, 128:192, :3] = pick('6FA8E0 93C6F0 BCE2FA E2F6FF FFFFFF', streak * .7 + big(4) * .3 + .25 * ((x + y) % 23 < 3))
+im[448:, 0:192, 3] = 255
+d = np.hypot(x - 31.5, y - 31.5); ang = np.arctan2(y - 31.5, x - 31.5); edge = 25 + 3 * np.sin(ang * 5) + 2 * np.sin(ang * 9 + 2) + (big(4) - .5) * 9
+im[448:, 192:256, :3] = pick('C3D8F0 D9E8F8 ECF5FD FFFFFF', big(4) * .6 + big(2) * .4)
+im[448:, 192:256, 3] = np.where(d < edge - 4, 255, np.where((d < edge + 3) & (big(2) > .5), 255, 0))
+FL = ["...X...", ".X.X.X.", "..XXX..", "XXXXXXX", "..XXX..", ".X.X.X.", "...X..."]
+for j, row in enumerate(FL):
+    for i, ch in enumerate(row):
+        if ch == 'X': im[448 + j * 2 + 1:450 + j * 2 + 1, 256 + i * 2 + 1:258 + i * 2 + 1] = (255, 255, 255, 255)
+im[448:464, 448:464] = 255
+Image.fromarray(im).save(out, optimize=True)
