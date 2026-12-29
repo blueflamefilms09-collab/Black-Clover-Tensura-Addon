@@ -22,7 +22,7 @@ stonehide|Stonehide|Headband|Stoneplate|Kilt|Boots|Slabs of rock on straps. Some
 aurora_maid|Aurora|Lace Headdress|Dress|Petticoat|Shoes|White lace, green silk and a ribbon of northern light.|I pressed it myself. Please do not bleed on it.
 cinder_sage|Cinder Sage|Circlet|Robe|Skirts|Boots|Black cloth with embers in the hem and burning pages round it.|I have read it. It is mostly warnings.
 gale_lancer|Gale Lancer|Feathered Circlet|Jacket|Skirt|Boots|White and green, with feathers that pull towards the sky.|Jump first. You can ask questions on the way down.
-emberwing_knight|Emberwing|Circlet|Winged Plate|Tassets|Boots|Dark plate and two wings of fire that do not quite fly.|They keep you warm. That is something.
+emberwing_knight|Emberwing|Circlet|Winged Plate|Tassets|Boots|Dark plate and two wings of fire that fly, if you do not ask too much of them.|They keep you warm. That is something.
 frostweaver|Frostweaver|Ice Crown|Mantle|Gown|Shoes|A crown of icicles and a coat of white feathers.|It never melts. Neither do I.
 sunpetal_cleric|Sunpetal|Sunflower Crown|Vestment|Skirts|Sandals|A whole sunflower behind the head, and it turns.|It follows the sun. On bad days it follows you.
 ravenshot|Ravenshot|Circlet|Feather Cloak|Skirt|Boots|Black feathers, violet silk and a quiver nobody ever sees you reach for.|The birds agreed to it. I asked twice.

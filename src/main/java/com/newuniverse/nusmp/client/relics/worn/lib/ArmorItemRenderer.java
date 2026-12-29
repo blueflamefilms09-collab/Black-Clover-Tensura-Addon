@@ -61,7 +61,8 @@ public final class ArmorItemRenderer extends BlockEntityWithoutLevelRenderer {
             @Override
             public net.minecraft.client.model.HumanoidModel<?> getHumanoidArmorModel(net.minecraft.world.entity.LivingEntity wearer, ItemStack stack,
                                                                                     net.minecraft.world.entity.EquipmentSlot slot, net.minecraft.client.model.HumanoidModel<?> original) {
-                return ArmorSlotClient.hidesPainted(wearer, stack, slot) ? ArmorItems.emptyModel() : original;
+                if (ArmorItems.lucifero(stack.getItem())) return com.newuniverse.nusmp.client.gachaarmour.RobeWorn.of("lucifero", false, wearer, stack, slot, original);
+                return ArmorSlotClient.hidesPainted(wearer, stack, slot) || ArmorItems.replaces(wearer, stack, slot) ? ArmorItems.emptyModel() : original;
             }
         };
         List<Item> items = new ArrayList<>();

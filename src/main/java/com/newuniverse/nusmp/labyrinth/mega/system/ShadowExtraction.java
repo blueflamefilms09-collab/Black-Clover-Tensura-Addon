@@ -61,7 +61,7 @@ public final class ShadowExtraction {
     /** Reads every fact the rules need off the creature. {@code byPlayer} says whether a player struck the last blow (the caller knows). */
     public static ExtractRules.Facts facts(LivingEntity dead, ServerLevel level, boolean byPlayer) {
         Polarity pol = MegaDungeon.polarityAt(level, dead.blockPosition());
-        boolean road = pol != null && SystemQuests.covers(pol);
+        boolean road = pol != null;
         boolean mob = dead instanceof Mob;
         boolean armed = dead instanceof Mob m && (m.getAttribute(Attributes.ATTACK_DAMAGE) != null || m instanceof RangedAttackMob);
         boolean persistent = dead instanceof Mob m && m.isPersistenceRequired();

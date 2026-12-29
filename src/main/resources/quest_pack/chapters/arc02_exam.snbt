@@ -200,6 +200,39 @@
 			]
 		}
 		{
+			id: "179A72F2FC84409B"
+			x: 7.5d
+			y: 3.0d
+			shape: "octagon"
+			size: 1.5d
+			icon: {
+				id: "minecraft:powder_snow_bucket"
+			}
+			dependencies: ["378513C9D380D828"]
+			optional: true
+			tasks: [
+				{
+					id: "16F1538DB7283804"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/defeated_heath_grice"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "15C03350D87C0D6E"
+					type: "xp"
+					xp: 150
+					auto: "enabled"
+				}
+				{
+					id: "61382A0D5AD4D917"
+					type: "loot"
+					table_id: 4358806230403059797L
+				}
+			]
+		}
+		{
 			id: "379E245E342D9647"
 			x: 7.5d
 			y: 1.5d
@@ -233,5 +266,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 3.75d
+			y: 1.5d
+			width: 13.299999999999999d
+			height: 8.049999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/arc02_exam.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

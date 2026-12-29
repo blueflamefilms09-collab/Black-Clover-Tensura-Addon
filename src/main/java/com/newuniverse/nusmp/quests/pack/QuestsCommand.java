@@ -75,7 +75,7 @@ public final class QuestsCommand {
         say(ctx, r.message(), r.ok());
         if (!r.ok()) return 0;
         if (r.message().startsWith("Already up to date")) return 1;
-        say(ctx, "Asking FTB Quests to reload. If the quests do not change, run /ftbquests reload yourself.", true);
+        say(ctx, "Asking FTB Quests to reload. If the quests do not change, run /ftbquests reload quests yourself. Without the word quests, progress since the last save is lost and its rewards are paid twice.", true);
         QuestsInstall.requestReload(ctx.getSource());
         return 1;
     }

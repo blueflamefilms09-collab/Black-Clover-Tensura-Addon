@@ -642,7 +642,10 @@ public enum VfxShape {
     KI3_AURA,
     // ---- the Black Cat's sword bond, appended after KI3_AURA, drawn by vfx.client.layer.BlackThunderLayer: follows her, power = which picture (blackcat.BlackCatBond: MEET .. BLADE; MOON below 0 = from the other side), seed = the foe's id
     // for a blow (to = its middle). visual.flowingMagic = false draws nothing: the bond had no look before.
-    CAT_SWORD_BOND;
+    CAT_SWORD_BOND,
+
+    // ---- the staff moves (docs/owner/handoff/staff_abilities_table.md), drawn by vfx.client.layer.StaffLayer: the seed is staffs.StaffFx.Kind, power its size. Looks only.
+    STAFF_MOVE;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

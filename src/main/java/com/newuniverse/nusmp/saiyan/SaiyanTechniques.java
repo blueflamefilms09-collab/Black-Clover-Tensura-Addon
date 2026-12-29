@@ -457,7 +457,7 @@ final class SaiyanTechniques {
                 * SaiyanRules.damageFactor(SaiyanConfig.bonuses(s.battlePower).strength()) * SaiyanFormEngine.damageFactor(s, r);
         boolean last = t.meteorLeft == 1;
         Vec3 dir = e.position().subtract(p.position());
-        if (SaiyanAbilities.hurtBlow(p, e, raw, growth) > 0f && !BalanceLaw.isBoss(e) && dir.lengthSqr() > 1.0e-6) e.knockback(last ? 1.2 : 0.15, -dir.x, -dir.z);
+        if (SaiyanAbilities.hurtBlow(p, e, raw, growth, SaiyanTechRules.meteorShare(i, t.meteorTotal)) > 0f && !BalanceLaw.isBoss(e) && dir.lengthSqr() > 1.0e-6) e.knockback(last ? 1.2 : 0.15, -dir.x, -dir.z);
         SaiyanCombat.trainOn(s, e, SaiyanTraining.Cat.MARTIAL, now);
         Fx.spray(level, FxThemes.SKILL_KI, last ? FxOld.SONIC_BOOM : FxOld.CRIT, e.getX(), e.getY() + e.getBbHeight() * 0.5, e.getZ(), last ? 1 : 4, 0.3, 0.3, 0.3, 0.1);
         if (last) SaiyanKiFx.send(level, VfxShape.KI_SHOCKWAVE, e.position(), e.position(), SaiyanKiFx.kiColor(p, SaiyanKiFx.BASE, true), 16, 3f);

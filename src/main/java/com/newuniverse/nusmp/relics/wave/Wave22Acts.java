@@ -414,6 +414,7 @@ final class Wave22Acts {
         if (!Wave22Rules.canSpend(s, 1)) { note(p, "The staff is out of charges (" + s.charges() + "/5)."); return; }
         if (!applySpell(p, school, which)) return;
         Wave22Charges.spend(p, stack, Wave22Rules.Kind.APPRENTICE, 1, false);
+        com.newuniverse.nusmp.staffs.StaffFx.school(p, school);
         note(p, Wave22Rules.SPELLS[school][which] + " (" + Wave22Rules.SCHOOLS[school] + ")");
     }
 

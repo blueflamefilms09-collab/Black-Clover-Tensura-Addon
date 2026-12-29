@@ -182,7 +182,7 @@ public final class RiftService {
                     pocket ? "The air tears open nearby: a hidden realm hums behind it." : "A tear in the air opens nearby. It leads further on.").withStyle(pocket ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.AQUA), true);
             if (SystemSync.hasConnection(q)) {
                 q.sendSystemMessage(Component.translatableWithFallback("message.anime_multiverse.mega.rift.hint",
-                        "[SYSTEM] A rift opened %s blocks to the %s. Walk into the tear, or right-click it, to step through; it closes in a few minutes.", (int) Math.round(Math.sqrt(dx * dx + dz * dz)),
+                        "[DUNGEON] A rift opened %s blocks to the %s. Walk into the tear, or right-click it, to step through; it closes in a few minutes.", (int) Math.round(Math.sqrt(dx * dx + dz * dz)),
                         RiftRules.compass(dx, dz)).withStyle(pocket ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.AQUA));
                 SystemSync.toast(q, ToastKind.INFO, SystemText.TOAST_RIFT_NEAR);
             }

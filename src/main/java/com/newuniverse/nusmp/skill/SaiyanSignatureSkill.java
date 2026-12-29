@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.skill;
 
+import com.newuniverse.nusmp.saiyan.SaiyanTreeConfig;
+import com.newuniverse.nusmp.saiyan.SaiyanKi;
 import com.newuniverse.nusmp.NUConfig;
 import com.newuniverse.nusmp.saiyan.SaiyanTree;
 import com.newuniverse.nusmp.skill.rules.DbRules;
@@ -73,8 +75,9 @@ public final class SaiyanSignatureSkill extends NUSkill {
         if (instance.onCoolDown(0)) { SkillUtil.fail(p, SkillMsg.t("db.cooldown", "%s is recharging (%ss).", m.name(), instance.getCoolDown(0))); return; }
         boolean mastered = instance.isMastered(p);
         double cost = p.isCreative() ? 0 : price(instance, p, DMUtil.cost(DbRules.cost(m, mastered, 1.0)));
+        if (SaiyanKi.aura()) cost = Math.min(cost, SaiyanKi.max(p) * SaiyanTreeConfig.get().signatureAuraCap / 100.0);          // a new Saiyan can pay for it too
         if (!charge(instance, p, 0, cost)) return;
-        if (!DbMoves.cast(signature.spec(), true, m, p, mastered ? 1.0 : 0.4)) { giveBack(instance, p, cost); return; }
+        if (!DbMoves.castKi(signature.spec(), true, m, p, mastered ? 1.0 : 0.4)) { giveBack(instance, p, cost); return; }
         int seconds = DbRules.cooldown(m, mastered);
         if (seconds > 0) instance.setCoolDown(seconds, 0);
         SkillUtil.castVfx(p, m.move().rgb());

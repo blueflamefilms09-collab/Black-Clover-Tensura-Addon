@@ -62,7 +62,8 @@ public final class GachaCards {
             new Card("grace_of_the_first_dawn", "Grace of the First Dawn", GachaRules.Rarity.SUR, 9999, 4));
 
     /** 6.81.0 (owner): the newer card designs are shown with stats but cannot be summoned yet (work in progress). A card is ready once it has its own model and kit (the World-Tree Guardian to the Grace). */
-    public static final int FIRST_WIP = 17;
+    /** 2026-12-28 (owner: all models are done, unlock them): no card is locked any more; a card whose own skills are still being made fights with its weapon. A new card without a model goes behind this number. */
+    public static final int FIRST_WIP = 47;
     public static boolean isWip(int idx) { return idx >= FIRST_WIP && com.newuniverse.nusmp.skill.kit.KitCatalog.of(ALL.get(idx).id()) == null; }
 
     public static int index(String id) { for (int i = 0; i < ALL.size(); i++) if (ALL.get(i).id().equals(id)) return i; return -1; }

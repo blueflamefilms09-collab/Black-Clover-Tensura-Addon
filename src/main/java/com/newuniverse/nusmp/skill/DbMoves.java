@@ -30,6 +30,11 @@ import java.util.List;
 final class DbMoves {
     private DbMoves() {}
 
+    /** {@link #cast} for a player's own skill: a Saiyan's hits are Ki (their own damage type). */
+    static boolean castKi(Spec spec, boolean ult, Mode mode, ServerPlayer p, double mastery) {
+        return com.newuniverse.nusmp.saiyan.SaiyanDamage.asKi(p, () -> cast(spec, ult, mode, p, mastery));
+    }
+
     /** Runs the move of a mode; false when it did nothing (the caller gives the cost back and starts no cooldown). */
     static boolean cast(Spec spec, boolean ult, Mode mode, ServerPlayer p, double mastery) {
         Move mv = mode.move();

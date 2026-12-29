@@ -1,6 +1,6 @@
 {
 	id: "3886C692FF81F0F5"
-	group: "0BCF8AD019395CF3"
+	group: "1121E490CC1AC584"
 	order_index: 16
 	filename: "arc11_diamond"
 	icon: {
@@ -201,7 +201,7 @@
 			shape: "octagon"
 			size: 1.5d
 			icon: {
-				id: "minecraft:barrier"
+				id: "minecraft:diamond"
 			}
 			dependencies: ["2F7EC4D8F0CB699B"]
 			tasks: [
@@ -221,6 +221,39 @@
 				}
 				{
 					id: "2FAE68BBA2E48D7D"
+					type: "loot"
+					table_id: 4358806230403059797L
+				}
+			]
+		}
+		{
+			id: "470E6BC5A600AEFB"
+			x: 7.5d
+			y: 0.0d
+			shape: "octagon"
+			size: 1.5d
+			icon: {
+				id: "minecraft:amethyst_shard"
+			}
+			dependencies: ["417E9427AE6E811F"]
+			optional: true
+			tasks: [
+				{
+					id: "76D92326EC798540"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/defeated_morris_libardirt"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "31C674A2352970F7"
+					type: "xp"
+					xp: 150
+					auto: "enabled"
+				}
+				{
+					id: "1F6524F94D88F7D2"
 					type: "loot"
 					table_id: 4358806230403059797L
 				}
@@ -260,5 +293,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 3.75d
+			y: 1.5d
+			width: 13.299999999999999d
+			height: 8.049999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/arc11_diamond.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

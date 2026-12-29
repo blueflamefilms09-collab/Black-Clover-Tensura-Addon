@@ -332,10 +332,9 @@ public final class GuiMove {
         GuiMoveOptions.store(e);
     }
 
-    /** Puts one element back where its own code puts it (the System window also forgets the offsets of its old config). */
+    /** Puts one element back where its own code puts it. */
     public static void reset(Element e) {
         e.state = null;
-        if (e.id.equals("system_hud")) com.newuniverse.nusmp.client.mega.system.SystemClientConfig.forgetLegacyPlace();
         GuiMoveOptions.store(e);
     }
 

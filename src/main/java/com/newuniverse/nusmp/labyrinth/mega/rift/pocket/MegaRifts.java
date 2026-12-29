@@ -97,7 +97,7 @@ public final class MegaRifts {
             if (q.isSpectator() || dx * dx + dy * dy + dz * dz > r2) continue;
             near.add(q);
             q.displayClientMessage(Component.translatableWithFallback("message.anime_multiverse.mega.rift.opened.mega", "The air SCREAMS open nearby: a tomb out of the old world, torn loose from its place.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD), true);
-            q.sendSystemMessage(Component.translatableWithFallback("message.anime_multiverse.mega.rift.hint.mega", "[SYSTEM] A great rift opened %s blocks to the %s. It leads to %s. It will not stay open long.", (int) Math.round(Math.sqrt(dx * dx + dz * dz)),
+            q.sendSystemMessage(Component.translatableWithFallback("message.anime_multiverse.mega.rift.hint.mega", "[DUNGEON] A great rift opened %s blocks to the %s. It leads to %s. It will not stay open long.", (int) Math.round(Math.sqrt(dx * dx + dz * dz)),
                     RiftRules.compass(dx, dz), Component.translatableWithFallback("pocket.anime_multiverse." + def.id() + ".name", def.name())).withStyle(ChatFormatting.LIGHT_PURPLE));
         }
         level.playSound(null, at, SoundEvents.END_PORTAL_SPAWN, SoundSource.AMBIENT, 2.5f, 0.5f);

@@ -123,7 +123,7 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
         // 5.25.0: the gauntlet's fist sat inside the grip of the real Djinn weapon; while that weapon is in the hand the hand shows the weapon (the vambrace stays)
         boolean realWeapon = p.getMainHandItem().getItem() instanceof com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponItem;
         float a = assembled(s, 3, 8, now);
-        DjinnAct act = DjinnAct.of(s);
+        DjinnAct act = DjinnAct.equip(s);
         move = act == null && hideMask == 0 && p instanceof AbstractClientPlayer ? DjinnMove.playing(p, s, partial) : null;
         if (move != null && s.phase() >= 3) a = DjinnMove.lit();
         boolean weaponLeaves = false;                                       // the act shows the dismissed weapon in the hand itself (DjinnActClient)
@@ -199,7 +199,7 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
             if (v > 0.02f) {
                 int rgb = DjinnLook.scale(dark ? DjinnLook.darkGlow(d.color(), d.glow()) : d.glow(), v);
                 var runes = buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(DjinnMeshes.rune(d, dark)));
-                if (body > 0.98f && DjinnMeshes.setOf(d, dark) == DjinnLook.BLENDER) m.head.render(pose, runes, DjinnDraw.FULL, OverlayTexture.NO_OVERLAY, 0xFF000000 | rgb);      // the plates close over the body: only scraps of its runes would show
+                if (body > 0.98f && DjinnLook.blender(DjinnMeshes.setOf(d, dark))) m.head.render(pose, runes, DjinnDraw.FULL, OverlayTexture.NO_OVERLAY, 0xFF000000 | rgb);      // the plates close over the body: only scraps of its runes would show
                 else m.renderToBuffer(pose, runes, DjinnDraw.FULL, OverlayTexture.NO_OVERLAY, 0xFF000000 | rgb);
             }
             if (s.phase() >= 3 && body > 0.05f && NUShaders.zagredAura() != null) {

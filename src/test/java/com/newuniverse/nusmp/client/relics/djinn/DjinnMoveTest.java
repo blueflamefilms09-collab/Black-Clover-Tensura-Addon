@@ -18,7 +18,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** The table of the custom Djinns' summoning moves is whole, every move lets the player go again, and the fist of the own view lies on the grip. */
+/** The table of the Djinns' summoning moves is whole, every move lets the player go again, and the fist of the own view lies on the grip. */
 class DjinnMoveTest {
     private static final Path ASSETS = Path.of("src", "main", "resources", "assets", "anime_multiverse");
 
@@ -30,8 +30,10 @@ class DjinnMoveTest {
     void theServerAndTheTableAgreeWhoMovesAndNoTwoMoveAlike() throws Exception {
         Map<String, DjinnMove> all = moves();
         Set<String> looks = new HashSet<>();
-        for (Djinn d : Djinn.values()) assertEquals(all.containsKey(d.id()), com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(d, false), d.id());
-        assertEquals(17, all.size());
+        for (Djinn d : Djinn.values()) assertEquals(all.containsKey(d.id()), com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(d, true), d.id());
+        for (Djinn d : Djinn.values()) assertTrue(com.newuniverse.nusmp.relics.djinn.DjinnLook.ownEntrance(d, true), d.id() + ": every Dark Djinn has an entrance of its own");
+        assertEquals(30, all.size());
+        assertEquals(17, java.util.Arrays.stream(Djinn.values()).filter(d -> com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(d, false)).count(), "the light armour of Magi's Djinns goes on as before");
         for (var e : all.entrySet()) for (int s = 0; s < 2; s++) assertTrue(looks.add(Arrays.toString(e.getValue().keys[s])), e.getKey() + " copies another move");
     }
 
@@ -83,8 +85,8 @@ class DjinnMoveTest {
 
     @Test
     void theFistOfTheOwnViewLiesOnTheGrip() throws Exception {
-        for (String id : moves().keySet()) {
-            if (id.equals("marchosias")) continue;                                       // a claw: no fist is drawn
+        for (var dj : com.newuniverse.nusmp.relics.djinn.Djinn.values()) for (String id : new String[]{dj.id(), dj.id() + "_dark"}) {
+            if (id.startsWith("marchosias")) continue;                                   // a claw: no fist is drawn
             var fp = JsonParser.parseString(Files.readString(ASSETS.resolve("models/item/djinn_weapon_" + id + ".json"))).getAsJsonObject().getAsJsonObject("display").getAsJsonObject("firstperson_righthand");
             JsonArray r = fp.getAsJsonArray("rotation"), t = fp.getAsJsonArray("translation");
             var d = new GripMath.Display(r.get(0).getAsFloat(), r.get(1).getAsFloat(), r.get(2).getAsFloat(), t.get(0).getAsFloat(), t.get(1).getAsFloat(), t.get(2).getAsFloat(), fp.getAsJsonArray("scale").get(0).getAsFloat());
@@ -94,6 +96,7 @@ class DjinnMoveTest {
                 if (l.startsWith("gripxyz ")) grip = numbers(l);
                 if (l.startsWith("fpgrip ")) hold = numbers(l);
             }
+            assertNotNull(hold, id);
             float[] s = GripMath.shift(place, hold, GripMath.firstPersonTarget(d, false)), g = GripMath.cubePoint(place[0], place[1], place[2], place[3], place[4], grip[0], grip[1], grip[2]);
             float[] at = GripMath.camera(d, false, g[0] + s[0], g[1] + s[1], g[2] + s[2]);
             for (int i = 0; i < 3; i++) assertEquals(DjinnFirstPerson.GRIP[i], at[i], 0.03f, id);

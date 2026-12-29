@@ -201,6 +201,39 @@
 			]
 		}
 		{
+			id: "48B3248EAF47AB83"
+			x: 6.0d
+			y: 0.0d
+			shape: "octagon"
+			size: 1.5d
+			icon: {
+				id: "minecraft:chain"
+			}
+			dependencies: ["5CD263E4872BA9BA"]
+			optional: true
+			tasks: [
+				{
+					id: "01E1182129448DC5"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/defeated_revchi_salik"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "1068561BFAD989C3"
+					type: "xp"
+					xp: 150
+					auto: "enabled"
+				}
+				{
+					id: "2ED096C439B2DA55"
+					type: "loot"
+					table_id: 4358806230403059797L
+				}
+			]
+		}
+		{
 			id: "65836F3A0D9FEDE2"
 			x: 7.5d
 			y: 1.5d
@@ -234,5 +267,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 3.75d
+			y: 1.5d
+			width: 13.299999999999999d
+			height: 8.049999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/arc01_hage.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

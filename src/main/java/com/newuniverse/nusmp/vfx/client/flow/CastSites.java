@@ -14,6 +14,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -54,6 +55,7 @@ final class CastSites {
             if (e != null) { inst.foeAt[i * 3] = Mth.lerp(ctx.partialTick, e.xOld, e.getX()); inst.foeAt[i * 3 + 1] = Mth.lerp(ctx.partialTick, e.yOld, e.getY()); inst.foeAt[i * 3 + 2] = Mth.lerp(ctx.partialTick, e.zOld, e.getZ()); s.high[i] = e.getBbHeight(); s.wide[i] = e.getBbWidth(); }
             back.transformPosition(V.set((float) (inst.foeAt[i * 3] - ctx.camPos.x), (float) (inst.foeAt[i * 3 + 1] - ctx.camPos.y), (float) (inst.foeAt[i * 3 + 2] - ctx.camPos.z)));
             s.x[i] = V.x; s.y[i] = V.y; s.z[i] = V.z;
+            s.friend[i] = caster != null && e instanceof Player p && p.isAlliedTo(caster);
             if (e == null) { s.high[i] = 1.8f; s.wide[i] = 0.6f; }                              // gone: its last place
             else s.turn[i] = angle(back, e instanceof LivingEntity l ? Mth.rotLerp(ctx.partialTick, l.yBodyRotO, l.yBodyRot) : e.getYRot());
         }

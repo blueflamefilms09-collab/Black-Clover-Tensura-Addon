@@ -38,7 +38,7 @@ class ModeArmorWindV2Test {
         String body = m.group(1).replaceAll("/\\*.*?\\*/", "").replaceAll("//[^\\n]*", "");
         java.util.List<String> names = new java.util.ArrayList<>();
         for (String t : body.split(",")) { String n = t.trim(); if (!n.isEmpty()) names.add(n); }
-        assertEquals("[NONE, WIND_SPIRIT_DIVE, FIRE_SPIRIT_DIVE, DEMON, LIGHTNING_GOD, VALKYRIE, DEVIL_EQUUS, DEVIL_CANIS, DEVIL_FELIS, DEVIL_GALLUS, WIND_SPIRIT_DIVE_YUNO, DEVIL_CANIS_EQUUS, WIND_ZEPHYR, WIND_ZEPHYR_YUNO]", names.toString(),
+        assertEquals("[NONE, WIND_SPIRIT_DIVE, FIRE_SPIRIT_DIVE, DEMON, LIGHTNING_GOD, VALKYRIE, DEVIL_EQUUS, DEVIL_CANIS, DEVIL_FELIS, DEVIL_GALLUS, WIND_SPIRIT_DIVE_YUNO, DEVIL_CANIS_EQUUS, WIND_ZEPHYR, WIND_ZEPHYR_YUNO, DEMON_HALF, DEMON_FULL]", names.toString(),
                 "the mode ordinal goes over the network: append only");
     }
 

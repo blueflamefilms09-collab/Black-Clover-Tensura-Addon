@@ -123,34 +123,40 @@ final class TreeBMoves {
     }
 
     // ------------------------------------------------------------------ Falling Bough
-    /** High over the spot hangs the shadow of a crown. One heavy crooked bough creaks in it, breaks off, turns over once and comes down butt first; its upper half springs off again and a nest with three eggs sails safely to the grass. */
+    /** Where the old tree stands beside the spot, and the way from it to the spot. */
+    private static final float EX = 3.9f, EZ = 1.7f, BX = -0.9167f, BZ = -0.3996f;
+    /** An old tree grows up beside the spot, one heavy crooked bough reaches from its fork over the foes. It creaks, cracks at the fork, its leaves go down first, and the whole bough comes down flat on the spot, breaks in two and springs up; a nest with three eggs sails safely to the grass. Then the tree sinks. */
     private static void bough(MagicMesh m, float t) {
         if (t >= 46) return;
-        final float Z = 8; m.hold(Z);
-        float crown = smooth(t / 5) * (1 - smooth((t - 16) / 11)), off = clamp((t - 8.5f) / 9.5f), creak = span(t, 2, 4, 7, 9) * sin(t * 2.6f) * 0.035f, end = smooth((t - 34) / 11);
-        m.sign(SOFT, false, 0, 0.05f, Z, 0, 1, 0, 2.2f + 3.2f * off, 0, alpha(DARK, 0.62f * smooth(t / 6) * (1 - smooth((t - 20) / 9))));
-        if (crown > 0.02f) { turn(0.2f, -2.9f, Z, 0.4f, creak * 0.5f, 0, 1.02f); stretch(1.35f, 1, 1.35f); sway = 0.10f; seen = crown; light = 0xFF1C3218; hot = 0.62f; show(m, TREE, 0b10000); }
+        final float Z = 8, S = 1.18f; m.hold(Z);
+        float up = back(t / 7.5f), creak = span(t, 6, 8, 10, 12) * sin(t * 2.6f) * 0.03f, off = clamp((t - 10.8f) / 7.2f), end = smooth((t - 33) / 12), kick = t > 11 ? 0.07f * sin((t - 11) * 1.1f) * (float) Math.exp(-(t - 11) * 0.22f) : 0, low = -10.5f * (1 - up) - 10.5f * end * end;
+        m.sign(SOFT, false, 0, 0.05f, Z, 0, 1, 0, 5.4f, 0, alpha(DARK, 0.60f * smooth(t / 6) * (1 - smooth((t - 22) / 9))));
+        if (t < 0.4f) { m.hold(-1); return; }                                                                                  // all of it is still under the ground
+        turn(EX, low, Z + EZ, (float) Math.atan2(-BZ, BX), 0, creak * 0.5f - kick, 1.06f); sway = 0.08f + 0.25f * Math.abs(kick) * 10; seen = 1 - smooth((end - 0.6f) / 0.4f); show(m, TreeBModels2.ELDER);
+        float fy = low + 5.05f, fx = EX + BX * 1.25f, fz = Z + EZ + BZ * 1.25f;                                                 // the torn end of the fork
         if (end < 1) {
-            // where it is and how it lies: level under the crown, then once over, at last upright with its butt in the ground
-            float f = off * off, hit = clamp((t - 18) / 2.5f), rock = t > 18 ? 0.10f * sin((t - 18) * 1.7f) * (float) Math.exp(-(t - 18) * 0.28f) : 0, roll = mix(1.42f, 0.16f - TAU, f) + creak + rock, y = mix(8.6f, 3.35f, f), s = 1.18f;
-            if (t < 18.5f) { turn(0, y, Z, -0.95f, 0, roll, s * back(t / 6)); hinge(0, 3.2f, 0); sway = 0.05f; show(m, BOUGH, 0b111); }
+            float sag = 0.34f * smooth((t - 7.5f) / 3.3f), f = off * off, lift = t < 10.8f ? 0.30f - sag + creak : mix(-0.04f, -0.62f, sin(PI * off) * 0.9f) * (1 - off * off) + 0.06f * off, hit = t - 18, rock = hit > 0 ? 0.05f * sin(hit * 1.8f) * (float) Math.exp(-hit * 0.30f) : 0;
+            float x = fx + BX * 0.55f * off, y = mix(fy, 0.42f, f), z = fz + BZ * 0.55f * off, spin = 1.2f + 0.9f * off, c = cos(lift + rock), s = sin(lift + rock);
+            if (hit < 0.4f) { grow(x, y, z, BX * c, s, BZ * c, spin, S); sway = 0.05f + 0.25f * off; show(m, TreeBModels2.BOUGH, 0b111); }
             else {
-                turn(0, -0.35f - 0.12f * hit, Z, -0.95f, 0, 0.16f - 1.35f * smooth((t - 23) / 8) * 0.12f + rock, s); seen = 1 - end; light = MOSS; hot = 0.35f * end; show(m, BOUGH, 0b1);
-                float j = clamp((t - 18.5f) / 11), k = clamp((t - 18.5f) / 13);                          // the break: up and over to one side
-                turn(1.5f * j, mix(3.05f, 0.75f, j * j) + 5.2f * j * (1 - j), Z + 1.7f * j, -0.95f + 0.3f * j, 0.25f * j, 0.16f - 1.62f * ease(j) + (j >= 1 ? 0.04f * sin((t - 29.5f) * 1.5f) * (float) Math.exp(-(t - 29.5f) * 0.3f) : 0), s); hinge(-0.1f, 2.7f, 0); sway = 0.05f; seen = 1 - end; light = MOSS; hot = 0.35f * end; show(m, BOUGH, 0b10);
-                turn(-0.6f - 2.2f * k, mix(5.0f, 0.42f, k * k) + 6 * k * (1 - k), Z - 0.9f * k, 0.3f + 2 * k, 0, 0.35f * sin(k * 7) * (1 - k), s * 1.15f); hinge(-0.75f, 4.2f, 0.15f); seen = 1 - end; show(m, BOUGH, 0b100);
+                float j = clamp((hit - 0.4f) / 10), k = clamp((hit - 0.4f) / 13), hop = 4 * j * (1 - j);
+                grow(x, y - 0.10f * clamp(hit / 3) - 0.8f * end, z, BX * c, s + 0.05f * hop, BZ * c, spin - 0.12f * j, S); seen = 1 - end; light = MOSS; hot = 0.35f * end; show(m, TreeBModels2.BOUGH, 0b1);
+                float d = lift + rock + 0.55f * hop * (1 - 0.4f * j) + 0.02f, a = 0.42f * ease(j), bx = BX * cos(a) - BZ * sin(a), bz = BZ * cos(a) + BX * sin(a);       // the leafy half springs up at the break, turns aside and lies down
+                grow(x + BX * 3.1f + 0.55f * bx * ease(j), y + 0.95f * hop - 0.8f * end, z + BZ * 3.1f + 0.55f * bz * ease(j), bx * cos(d), sin(d), bz * cos(d), spin + 0.5f * ease(j), S); hinge(-0.1f, 2.7f, 0); sway = 0.05f + 0.2f * hop; seen = 1 - end; light = MOSS; hot = 0.35f * end; show(m, TreeBModels2.BOUGH, 0b10);
+                turn(-1.9f - 1.6f * k, mix(1.5f, 0.42f, k * k) + 7 * k * (1 - k), Z - 1.0f - 1.8f * k, 0.3f + 2 * k, 0, 0.35f * sin(k * 7) * (1 - k), S * 1.15f); hinge(-0.75f, 4.2f, 0.15f); seen = 1 - end; show(m, TreeBModels2.BOUGH, 0b100);
             }
         }
-        // the crack above, the blow below
-        float c = (t - 7.6f) / 8; if (c > 0 && c < 1) for (int k = 0; k < 7; k++) puff(m, 1.4f * sin(k * 2.4f) * ease(c), 8.6f - 1.6f * c * rnd(k, 3), Z + 1.4f * cos(k * 2.4f) * ease(c), 0.75f, c, k, DUST, 0.8f);
-        leaves(m, 0, 5.6f, Z, 3.6f, 2.4f, (t - 7) / 22, 16, 11, 0.22f);
-        dust(m, 0, Z, 0.7f, 4.6f, 1.25f, (t - 17.8f) / 15, 18, 5, DUST);
-        leaves(m, 0, 1.2f, Z, 4.6f, 3.0f, (t - 18) / 26, 30, 17, 0.24f);
-        for (int k = 0; k < 14; k++) thrown(m, k % 4 == 3 ? SOD : CHIP, 0, Z, k * 2.39996f, 0.5f, 1.8f + 2.8f * rnd(k, 7), 1.2f + 1.6f * rnd(k, 8), (t - 17.6f) / (9 + 4 * rnd(k, 9)), k % 4 == 3 ? 0.65f : 0.95f, k);
-        float r = (t - 18) / 5; if (r > 0 && r < 1) m.sprite(SPARK, true, 0, 0.6f, Z, 2.6f * (1 - r * r), 0.3f, alpha(GOLD, 1 - r));
+        // the crack at the fork, the blow below
+        float c = (t - 9.8f) / 9; if (c > 0 && c < 1) { for (int k = 0; k < 6; k++) puff(m, fx + 0.9f * sin(k * 2.4f) * ease(c), fy + 0.2f - 1.2f * c * rnd(k, 3), fz + 0.9f * cos(k * 2.4f) * ease(c), 0.65f, c, k, 0xFFD8B47C, 0.8f); for (int k = 0; k < 7; k++) { float g = c * 1.1f; turn(fx + (0.4f + 1.5f * rnd(k, 1)) * sin(k * 0.9f) * g, fy + 2.2f * g - 6.5f * g * g, fz + (0.4f + 1.5f * rnd(k, 2)) * cos(k * 0.9f) * g, k + 5 * g, 6 * g, 3 * g, 1.2f * clamp((1.1f - g) * 5)); if (g < 1) show(m, CHIP); } }
+        leaves(m, fx + BX * 3.5f, 4.6f, fz + BZ * 3.5f, 3.4f, 1.8f, (t - 9) / 22, 14, 11, 0.24f);
+        dust(m, 0, Z, 0.9f, 5.0f, 1.25f, (t - 17.8f) / 15, 18, 5, DUST);
+        leaves(m, 0, 0.9f, Z, 5.0f, 3.0f, (t - 18) / 26, 30, 17, 0.26f);
+        for (int k = 0; k < 14; k++) thrown(m, k % 4 == 3 ? SOD : CHIP, 0, Z, k * 2.39996f, 0.8f, 2.2f + 2.8f * rnd(k, 7), 1.2f + 1.6f * rnd(k, 8), (t - 17.6f) / (9 + 4 * rnd(k, 9)), k % 4 == 3 ? 0.75f : 1.0f, k);
+        for (int k = 0; k < 6; k++) puff(m, EX + 1.7f * sin(k * 1.05f), 0.4f, Z + EZ + 1.7f * cos(k * 1.05f), 0.95f, (t - (t < 20 ? 0.5f : 33) - 0.6f * k) / 11, k, DUST, 0.8f);
+        for (int k = 0; k < 5; k++) thrown(m, SOD, EX, Z + EZ, k * 1.26f + 0.4f, 0.8f, 2.0f + 0.7f * rnd(k, 2), 1.0f, (t - 0.8f - 0.5f * k) / 10, 0.7f, k + 3);
+        float r = (t - 18) / 5; if (r > 0 && r < 1) m.sprite(SPARK, true, 0, 0.8f, Z, 2.6f * (1 - r * r), 0.3f, alpha(GOLD, 1 - r));
         m.hold(-1);
     }
-
     // ------------------------------------------------------------------ Thornwood Volley
     private static final float[] FOUR = {-3.2f, 0, 8.0f, -0.9f, 0, 10.0f, 1.6f, 0, 9.0f, 3.8f, 0, 7.4f};
     /** The slits on the shield, and how far out their thorns wait. */
@@ -278,6 +284,14 @@ final class TreeBMoves {
         }
         float glow = swell * (1 - end); m.sprite(SOFT, true, sin(turn_) * 1.1f, y + 0.5f, Z + cos(turn_) * 1.1f, 1.7f, 0, alpha(SICK, 0.38f * glow * (0.8f + 0.2f * sin(t * 0.7f))));
         for (int k = 0, n = m.some(26, 12); k < n && t > 21.5f; k++) { float f = (t - 21.5f - 9 * rnd(k, 11)) / 22, a = k * 2.39996f + f * 0.8f, r = 0.6f + 3.8f * rnd(k, 12) * ease(f * 1.4f); if (f <= 0 || f >= 1) continue; if (k % 3 == 0) m.sprite(SMOKE, false, sin(a) * r, 0.6f + 2.1f * f, Z + cos(a) * r, 0.8f + 0.9f * f, k + f, alpha(k % 2 == 0 ? 0xFFA6B048 : 0xFF6E8040, 0.62f * sin(PI * f) * (1 - end))); else m.sprite(SOFT, false, sin(a) * r, 0.4f + 2.9f * f, Z + cos(a) * r, 0.13f, 0, alpha(0xFFE4F06A, 0.98f * sin(PI * f) * (1 - end))); }
+        // the grudge itself: pale green spirits slip out of the mouth and go round and round the spot
+        for (int k = 0; k < 5; k++) {
+            float age = t - 22.5f - 1.6f * k, on = smooth(age / 3) * (1 - end); if (on <= 0) continue;
+            float run = age * 0.17f + k * 1.2566f, rad = 2.7f * ease(age / 9) + 0.25f * sin(k * 3 + t * 0.2f);
+            for (int p = 0; p < 2; p++) { for (int q = 0; q <= 9; q++) { float f = q / 9f, a = run - 1.15f * f, r = Math.max(0.15f, rad * (1 - 0.18f * f)), h = 1.35f + 0.55f * sin(a * 2 + k) + 0.25f * f; m.point(sin(a) * r, h, Z + cos(a) * r, (p == 0 ? 0.62f : 0.30f) * (0.55f + 0.45f * smooth(f * 6)) * (1 - f) + 0.02f, alpha(p == 0 ? blend(SICK, 0xFF2E6A2A, f) : 0xFFF0FFC0, on * (p == 0 ? 0.75f : 0.6f) * (1 - f))); } m.ribbon(p == 0 ? SOFT : STREAK, true, p == 0 ? 0 : 1, p == 0 ? 0.5f : -t * 0.06f + k * 0.3f); }
+            float hx = sin(run) * rad, hy = 1.35f + 0.55f * sin(run * 2 + k), hz = Z + cos(run) * rad; m.sprite(SOFT, true, hx, hy, hz, 0.55f, 0, alpha(0xFFD8F88A, 0.85f * on)); m.facing(hx, hy, hz, VIEW);
+            for (int o = -1; o <= 1; o++) { float u = o * 0.15f, v = o == 0 ? -0.17f : 0.07f; m.sprite(SOFT, false, hx + VIEW[3] * u + VIEW[6] * v + VIEW[0] * 0.25f, hy + VIEW[4] * u + VIEW[7] * v + VIEW[1] * 0.25f, hz + VIEW[5] * u + VIEW[8] * v + VIEW[2] * 0.25f, o == 0 ? 0.15f : 0.12f, 0, alpha(0xFF10240A, on)); }
+        }
         m.hold(-1);
     }
     /** Tips the thing round a hinge of its own that runs along its x axis. */
@@ -316,36 +330,48 @@ final class TreeBMoves {
     }
 
     // ------------------------------------------------------------------ Crownfall
-    /** At the far edge of the spot a whole giant tree stands up, sways back, cracks at the foot and falls over the field with all its crown. Leaves and earth go up along its whole length; then moss grows over the trunk and it sinks. */
+    private static final Props.Model[] HEAPS = {TreeBModels2.HEAP_A, TreeBModels2.HEAP_B, TreeBModels2.HEAP_C};
+    /** The heaps of the crown. Standing: towards the spot, to the side, up. Lying: along the trunk and to the side, seen from the middle of the spot, and how high; then its size. */
+    private static final float[] LEAFAGE = {0, 5.2f, 10.2f, -1.6f, 7.0f, 0.75f, 2.7f,  0, -5.2f, 10.4f, -1.2f, -7.2f, 0.75f, 2.8f,  4.6f, 2.9f, 9.6f, -5.0f, 4.1f, 0.6f, 2.4f,  4.6f, -2.9f, 9.9f, -4.8f, -4.0f, 0.7f, 2.5f,  -4.6f, 2.8f, 10.4f, -2.3f, 1.9f, 1.5f, 2.6f,  -4.6f, -2.8f, 10.1f, -1.2f, -2.8f, 1.7f, 2.6f,
+        2.7f, 2.9f, 13.0f, 2.0f, 3.8f, 0.9f, 2.4f,  2.7f, -2.9f, 12.8f, 3.4f, -6.4f, 0.7f, 2.7f,  -2.9f, 2.5f, 13.3f, 2.4f, -1.2f, 1.9f, 2.7f,  -2.4f, -2.9f, 13.5f, 6.0f, -3.4f, 0.7f, 2.5f,  0, 0, 15.2f, 6.6f, 0.9f, 0.9f, 2.6f,  0.2f, 0, 11.3f, 0.4f, 0.4f, 1.2f, 2.6f};
+    /** At the far edge of the spot a giant tree with a wide crown stands up, sways back, cracks at the foot and falls over the field. The crown bursts apart where it lands: its heaps of leaves lie over the whole spot, a wave of leaves and earth rolls to the edge of it; then moss grows over the trunk and all of it sinks. */
     private static void crownfall(MagicMesh m, float t) {
         if (t >= 84) return;
-        final float Z = 8, FX = 8.6f, FZ = Z + 5.2f, DX = -0.86f, DZ = -0.51f, S = 1.12f, BREAK = 1.5f * S; m.hold(Z);
-        float up = back((t - 1) / 14), over = clamp((t - 21) / 13), fall = 1.53f * (0.10f * over + 0.90f * (float) Math.pow(over, 2.6)), bounce = t > 34 ? 0.055f * Math.abs(sin((t - 34) * 0.55f)) * (float) Math.exp(-(t - 34) * 0.22f) : 0, sway_ = -0.09f * span(t, 14, 20, 21, 25), th = fall - bounce + sway_, end = smooth((t - 62) / 20), moss = smooth((t - 38) / 18);
+        final float Z = 8, DX = -0.86f, DZ = -0.51f, FAR = 12.6f, FX = -DX * FAR, FZ = Z - DZ * FAR, S = 1.22f, BREAK = 1.5f * S; m.hold(Z);
+        float up = back((t - 1) / 14), over = clamp((t - 21) / 13), fall = 1.53f * (0.10f * over + 0.90f * (float) Math.pow(over, 2.6)), bounce = t > 34 ? 0.045f * Math.abs(sin((t - 34) * 0.55f)) * (float) Math.exp(-(t - 34) * 0.22f) : 0, sway_ = -0.09f * span(t, 14, 20, 21, 25), th = fall - bounce + sway_, end = smooth((t - 62) / 20), moss = smooth((t - 38) / 18), big = 0.6f + 0.4f * up;
         if (t > 1 && end < 1) {
-            // its shadow lies ready before it
-            float sh = span(t, 14, 30, 34, 40); for (int q = 0; q <= 12; q++) { float f = q / 12f, b = smooth((f - 0.25f) / 0.3f) * (float) Math.sqrt(Math.max(0, 1 - f * f * f)); m.point(FX + DX * 18 * f, 0.05f, FZ + DZ * 18 * f, 1.1f + 5.0f * b, alpha(DARK, 0.60f * sh * Math.min(1, Math.min(f, 1 - f) * 6))); } m.blade(SOFT, false, 0, 0.5f, -DZ, 0, DX);
-            float sink = -15.0f * S * (1 - up) - 2.8f * end;
-            turn(FX, sink, FZ, 0.6f, 0, 0, S * (0.6f + 0.4f * up)); seen = 1 - smooth((end - 0.45f) / 0.55f); light = MOSS; hot = 0.45f * moss; show(m, TREE, 0b1);
-            float c = cos(th), s = sin(th), slip = 0.9f * smooth(fall);
-            grow(FX + DX * slip, sink + BREAK * (0.6f + 0.4f * up) - 0.55f * smooth(fall / 1.5f), FZ + DZ * slip, DX * s, c, DZ * s, 0.6f, S * (0.6f + 0.4f * up)); hinge(0, 1.5f, 0); sway = 0.08f + 0.25f * span(t, 24, 32, 34, 40); seen = 1 - smooth((end - 0.35f) / 0.65f); light = MOSS; hot = 0.12f * moss; show(m, TREE, 0b11100);
-            hot = 0.75f * moss; show(m, TREE, 0b10);
+            // its shadow lies ready on the whole spot
+            float sh = span(t, 14, 29, 34, 40); m.sign(SOFT, false, 0, 0.05f, Z, 0, 1, 0, 11.5f * (0.55f + 0.45f * over), 0, alpha(DARK, 0.75f * sh));
+            float sink = -17.0f * S * (1 - up) - 2.8f * end, c = cos(th), s = sin(th), slip = 0.9f * smooth(fall), bx = FX + DX * slip, by = sink + BREAK * big - 0.55f * smooth(fall / 1.5f), bz = FZ + DZ * slip;
+            turn(FX, sink, FZ, 0.6f, 0, 0, S * big); seen = 1 - smooth((end - 0.45f) / 0.55f); light = MOSS; hot = 0.45f * moss; show(m, TREE, 0b1);
+            grow(bx, by, bz, DX * s, c, DZ * s, 0.6f, S * big); hinge(0, 1.5f, 0); seen = 1 - smooth((end - 0.35f) / 0.65f); light = MOSS; hot = 0.75f * moss; show(m, TREE, 0b10);
+            float L = 8.6f * S * big; if (th < 1.40f) { grow(bx + DX * s * L, by + c * L, bz + DZ * s * L, DX * s, c, DZ * s, 0.2f, S * big); show(m, TreeBModels2.LIMBS); }
+            float lie = ease((t - 32.6f) / 5), jump = t > 33 ? 1.1f * Math.abs(sin((t - 33) * 0.5f)) * (float) Math.exp(-(t - 33) * 0.24f) : 0, wind = 0.10f + 0.30f * span(t, 24, 32, 34, 42);
+            for (int k = 0; k < 12; k++) {                                       // as one crown while it stands and falls; when it strikes every heap flies to its own place and settles flat
+                int o = k * 7; float d = LEAFAGE[o] * S * big, p = LEAFAGE[o + 1] * S * big, h = (LEAFAGE[o + 2] - 1.5f) * S * big, x = bx + DX * (s * h + c * d) - DZ * p, y = by + c * h - s * d, z = bz + DZ * (s * h + c * d) + DX * p, r = LEAFAGE[o + 6] * S * big;
+                float X = DX * LEAFAGE[o + 3] - DZ * LEAFAGE[o + 4], Y = LEAFAGE[o + 5] * (1 + 0.5f * jump * rnd(k, 3)) + 0.7f * jump * rnd(k, 4) - 2.8f * end, W = Z + DZ * LEAFAGE[o + 3] + DX * LEAFAGE[o + 4];
+                x = mix(x, X, lie); y = Math.max(mix(y, Y, lie), -9); z = mix(z, W, lie); float away = len(x, z, 0.01f), room = Math.max(0, r * 1.15f + 1.7f - away) * clamp((6 - y) / 3); x += x / away * room; z += z / away * room;   // never on the caster
+                turn(x, y, z, k * 1.7f + 0.5f * lie, 0.10f * sin(k * 2.0f) + 0.45f * s * (1 - lie), 0, r); stretch(1 + 0.05f * lie, 1.25f - 0.12f * lie, 1 + 0.05f * lie); sway = wind; seen = 1 - smooth((end - 0.35f - 0.02f * k) / 0.5f); light = MOSS; hot = 0.10f * moss; show(m, HEAPS[k % 3]);
+            }
         }
-        for (int k = 0; k < 8; k++) puff(m, FX + 2.4f * sin(k * 0.8f), 0.6f, FZ + 2.4f * cos(k * 0.8f), 1.4f, (t - 1 - k * 1.3f) / 14, k, DUST, 0.85f);
-        for (int k = 0; k < 9; k++) thrown(m, k % 3 == 0 ? BOULDER : SOD, FX, FZ, k * 0.7f, 1.4f, 2.6f + 1.6f * rnd(k, 1), 1.6f + rnd(k, 2), (t - 3 - k * 0.8f) / 12, 0.7f, k);
+        for (int k = 0; k < 8; k++) puff(m, FX + 2.6f * sin(k * 0.8f), 0.6f, FZ + 2.6f * cos(k * 0.8f), 1.5f, (t - 1 - k * 1.3f) / 14, k, DUST, 0.85f);
+        for (int k = 0; k < 9; k++) thrown(m, k % 3 == 0 ? BOULDER : SOD, FX, FZ, k * 0.7f, 1.4f, 2.8f + 1.6f * rnd(k, 1), 1.6f + rnd(k, 2), (t - 3 - k * 0.8f) / 12, 0.7f, k);
         float crack = (t - 20.5f) / 9; for (int k = 0; k < 8; k++) { thrown(m, CHIP, FX, FZ, k * 0.79f, 0.9f, 2.4f + rnd(k, 5), 2.2f, crack * 1.1f, 1.3f, k + 4); puff(m, FX + 1.2f * sin(k * 0.8f), 1.5f, FZ + 1.2f * cos(k * 0.8f), 0.8f, crack, k, 0xFFD8B47C, 0.8f); }
-        for (int k = 0, n = m.some(16, 6); k < n; k++) { float f = (t - 21 - 12 * rnd(k, 21)) / 12, l = 7 + 6 * rnd(k, 22), a = 1.53f * (float) Math.pow(clamp((t - 21) / 13), 2.6); if (f > 0 && f < 1) m.sprite(LEAF, false, FX + DX * l * sin(a) + 2 * sin(k * 2.4f), Math.max(0.3f, l * cos(a) + 1.5f - 2 * f), FZ + DZ * l * sin(a) + 2 * cos(k * 2.4f), 0.30f, t * 0.3f + k, alpha(LEAFY, sin(PI * f))); }
-        // the blow, all along the trunk and wide round the crown
-        for (int k = 0, n = m.some(46, 18); k < n; k++) {
-            float l = 2 + 15.5f * (k + 0.5f) / n, wide = l < 7 ? 1.6f : 5.6f * sin(PI * clamp((l - 5.0f) / 13.5f)), e = (t - 33.2f - 0.05f * (17 - l)) / (17 + 7 * rnd(k, 4)), side = (k % 2 == 0 ? 1 : -1) * wide * (0.55f + 0.75f * ease(e));
-            puff(m, FX + DX * l - DZ * side, 0.7f + 1.6f * e, FZ + DZ * l + DX * side, 2.0f + 0.8f * rnd(k, 6), e, k, k % 3 == 0 ? 0xFF8E9A5C : DUST, 0.88f);
+        for (int k = 0, n = m.some(16, 6); k < n; k++) { float f = (t - 21 - 12 * rnd(k, 21)) / 12, l = 9 + 7 * rnd(k, 22), a = 1.53f * (float) Math.pow(clamp((t - 21) / 13), 2.6); if (f > 0 && f < 1) m.sprite(LEAF, false, FX + DX * l * sin(a) + 4 * sin(k * 2.4f), Math.max(0.3f, l * cos(a) + 1.5f - 2 * f), FZ + DZ * l * sin(a) + 4 * cos(k * 2.4f), 0.34f, t * 0.3f + k, alpha(LEAFY, sin(PI * f))); }
+        // the blow: a low wave of earth, and before it a wall of leaves, from the crown to the edge of the spot
+        float e = (t - 33.4f) / 19;
+        if (e > 0 && e < 1) {
+            float front = mix(6.5f, 11.4f, ease(e * 1.3f)), on = smooth(e * 7) * (1 - smooth((e - 0.45f) / 0.55f));
+            for (int k = 0, n = m.some(38, 18); k < n; k++) { float a = TAU * (k + 0.5f * rnd(k, 4)) / n, r = front - 1.0f * (k % 2) - 0.6f * rnd(k, 5), h = 1.25f + 0.55f * rnd(k, 6) + 0.6f * e; puff(m, sin(a) * r, 0.45f * h + 0.8f * e, Z + cos(a) * r, h, e, k, k % 3 == 0 ? 0xFF8E9A5C : DUST, 0.85f); }
+            for (int k = 0, n = m.some(64, 24); k < n; k++) { float a = TAU * k / n + 0.2f * rnd(k, 7), g = rnd(k, 8), r = front + 0.5f - 2.2f * g, h = 0.35f + (2.6f - 1.4f * e) * sin(PI * clamp(e * 1.1f)) * rnd(k, 9) + 0.3f * sin(t * 0.7f + k); m.sprite(LEAF, false, sin(a) * r, Math.max(0.15f, h), Z + cos(a) * r, 0.34f + 0.22f * rnd(k, 10), t * 0.35f + k, alpha(k % 6 == 0 ? GOLD : k % 2 == 0 ? LEAFY : 0xFF4E8630, on)); }
         }
-        leaves(m, FX + DX * 12, 1.8f, FZ + DZ * 12, 9f, 6.0f, (t - 33.5f) / 34, 70, 33, 0.34f);
-        for (int k = 0; k < 12; k++) { float l = 3 + 10 * rnd(k, 14); thrown(m, k % 3 == 0 ? BOULDER : k % 3 == 1 ? SOD : CHIP, FX + DX * l, FZ + DZ * l, k * 2.4f, 0.8f, 3.2f + 2.4f * rnd(k, 15), 1.8f + 2.2f * rnd(k, 16), (t - 33.6f) / 14, k % 3 == 2 ? 1.5f : 0.8f, k + 9); }
+        leaves(m, 0, 2.2f, Z, 10f, 5.0f, (t - 33.5f) / 34, 44, 33, 0.36f);
+        for (int k = 0, n = m.some(26, 10); k < n; k++) { float a = k * 2.39996f, r = 11 * (float) Math.sqrt((k + 5f) / (n + 5f)), on = smooth((t - 44 - 8 * rnd(k, 31)) / 5) * (1 - smooth((t - 66) / 12)); if (on > 0.02f) m.sign(LEAF, false, sin(a) * r, 0.07f + 0.01f * (k % 5), Z + cos(a) * r, 0.2f * sin(k), 1, 0.2f * cos(k), 0.42f, k * 1.3f, alpha(k % 4 == 0 ? GOLD : k % 2 == 0 ? LEAFY : 0xFF4E8630, on)); }      // what the wave leaves on the grass
+        for (int k = 0; k < 12; k++) { float a = k * 2.4f, r = 5 + 3 * rnd(k, 14); thrown(m, k % 3 == 0 ? BOULDER : k % 3 == 1 ? SOD : CHIP, sin(a) * 1.5f, Z + cos(a) * 1.5f, a, 2.5f, r + 2.5f, 1.8f + 2.2f * rnd(k, 16), (t - 33.6f) / 14, k % 3 == 2 ? 1.5f : 0.9f, k + 9); }
         // moss, ferns and mushrooms on the fallen giant
-        for (int k = 0; k < 9; k++) { float g = back((t - 42 - 1.4f * k) / 8) * (1 - end), l = 3.6f + 1.0f * k, side = (k % 2 == 0 ? 1 : -1) * 1.0f; if (t < 42 + 1.4f * k || g <= 0.05f) continue; turn(FX + DX * l - DZ * side, (k % 3 == 1 ? 1.35f : 0.02f) - end, FZ + DZ * l + DX * side * (k % 3 == 1 ? 0.2f : 1), k * 1.3f, 0, 0, (k % 3 == 2 ? 1.5f : 1.25f) * g); show(m, k % 3 == 0 ? FERN : k % 3 == 1 ? MOUND : MUSHROOM); }
+        for (int k = 0; k < 7; k++) { float g = back((t - 42 - 1.4f * k) / 8) * (1 - end), l = 3.4f + 0.95f * k, side = (k % 2 == 0 ? 1 : -1) * 1.1f; if (t < 42 + 1.4f * k || g <= 0.05f) continue; turn(FX + DX * l - DZ * side, (k % 3 == 1 ? 1.45f : 0.02f) - end, FZ + DZ * l + DX * side * (k % 3 == 1 ? 0.2f : 1), k * 1.3f, 0, 0, (k % 3 == 2 ? 1.5f : 1.25f) * g); show(m, k % 3 == 0 ? FERN : k % 3 == 1 ? MOUND : MUSHROOM); }
         m.hold(-1);
     }
-
     // ------------------------------------------------------------------ Flood of Ages
     /** The wave seen from its side: how far behind (z) and how high, from its long back over the lip to its foot. */
     private static final float[] WZ = {-6.2f, -4.6f, -3.1f, -1.8f, -0.7f, 0.25f, 1.15f, 1.95f, 2.35f, 1.95f, 1.35f, 0.95f, 0.90f, 1.25f, 2.3f}, WY = {0.04f, 0.45f, 1.35f, 2.50f, 3.45f, 4.05f, 4.25f, 3.95f, 3.35f, 3.20f, 2.90f, 2.10f, 1.20f, 0.45f, 0.04f};

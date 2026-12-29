@@ -1,6 +1,6 @@
 {
 	id: "47F49E148FC2484D"
-	group: "0BCF8AD019395CF3"
+	group: "757F69346CF1A933"
 	order_index: 13
 	filename: "arc08_selection"
 	icon: {
@@ -218,7 +218,7 @@
 			shape: "octagon"
 			size: 1.5d
 			icon: {
-				id: "minecraft:barrier"
+				id: "minecraft:golden_sword"
 			}
 			dependencies: ["4C76D219FAA5C75C"]
 			tasks: [
@@ -277,5 +277,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 4.5d
+			y: 1.5d
+			width: 15.049999999999999d
+			height: 8.049999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/arc08_selection.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

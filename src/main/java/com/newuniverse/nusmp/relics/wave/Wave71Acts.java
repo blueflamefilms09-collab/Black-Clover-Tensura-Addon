@@ -27,7 +27,7 @@ import com.newuniverse.nusmp.particle.fx.FxThemes;
  * (hostile, never allies, pets, summons, creative or spectator players), deals every blow through {@link Fx} (the balance law and the cap on players), clamps
  * every radius, count and duration, and draws its effect with one of the mod's {@link VfxShape}s plus a few Rukh particles. Nothing here keeps state.
  */
-final class Wave71Acts {
+public final class Wave71Acts {
     private Wave71Acts() {}
 
     static final int MAX_HITS = 12;
@@ -50,6 +50,9 @@ final class Wave71Acts {
             }
         };
     }
+
+    /** A body written elsewhere whose blows are the act's own, like the bodies here (staffs.StaffActs). */
+    public static ActBody ownBlows(String key, ActBody body) { return guard(key, body); }
 
     // ================================================================ small helpers
     private static void fx(ServerLevel l, VfxShape s, Vec3 from, Vec3 to, int rgb, int ticks, float power) {

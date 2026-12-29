@@ -42,6 +42,18 @@ public final class ArmorEngravings {
             Map.entry("silver_eagle_cloak", List.of(e("magic_protection", 2), e("energy_protection", 1), e("swift", 1))),             // mercury and steel: quick and warded
             Map.entry("crimson_lion_mantle", List.of(e("elemental_resistance", 2), e("sturdy", 1), e("vigor", 1))),                   // flame and magma: a burning mane
             Map.entry("coral_peacock_robe", List.of(e("elemental_resistance", 1), e("breathing_support", 1), e("vitality", 1))),      // water and mist
+            Map.entry("blue_rose_robe", List.of(e("elemental_resistance", 1), e("severance_protection", 1), e("vitality", 1))),
+            Map.entry("green_mantis_robe", List.of(e("swift", 1), e("vigor", 2))),
+            Map.entry("purple_orca_robe", List.of(e("magic_capacity", 2), e("spiritual_protection", 1))),
+            Map.entry("aqua_deer_robe", List.of(e("magic_capacity", 1), e("restoration", 1), e("swift", 1))),
+            Map.entry("asta_robe", List.of(e("sturdy", 2), e("vigor", 2), e("vitality", 1))),
+            Map.entry("noelle_robe", List.of(e("magic_capacity", 2), e("breathing_support", 1), e("magic_protection", 1))),
+            Map.entry("vangeance_robe", List.of(e("holy_coat", 1), e("restoration", 2), e("magic_protection", 1))),
+            Map.entry("nozel_robe", List.of(e("magic_protection", 2), e("energy_protection", 1), e("swift", 1))),
+            Map.entry("fuegoleon_robe", List.of(e("elemental_resistance", 2), e("vigor", 1), e("sturdy", 1))),
+            Map.entry("charlotte_robe", List.of(e("severance_protection", 1), e("elemental_resistance", 1), e("vitality", 2))),
+            Map.entry("jack_robe", List.of(e("swift", 1), e("vigor", 2), e("severance_protection", 1))),
+            Map.entry("julius_robe", List.of(e("magic_capacity", 3), e("magicule_absorption", 1), e("magic_protection", 1))),
             Map.entry("heart_kingdom_uniform", List.of(e("magic_capacity", 2), e("restoration", 1), e("magic_protection", 1))),       // a healer's and a spender's uniform
             Map.entry("diamond_mage_coat", List.of(e("magic_capacity", 1), e("vigor", 1), e("sturdy", 2))),                           // hard as a crystal, quick to recover
             Map.entry("spade_war_coat", List.of(e("sturdy", 2), e("magic_protection", 1), e("severance_protection", 1))),             // a war coat of the Spade Kingdom

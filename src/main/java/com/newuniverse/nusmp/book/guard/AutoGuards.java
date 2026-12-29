@@ -134,6 +134,8 @@ public final class AutoGuards {
         if (worn != null) text.append(" ").append(worn);
         Component works = com.newuniverse.nusmp.book.MagicWork.line(key);
         if (works != null) text.append(" ").append(works);
+        Component union = com.newuniverse.nusmp.book.AstaUnion.line(p, key);
+        if (union != null) text.append(" ").append(union);
         String path = AutoGuardRules.bookOfKey(key);
         if (path == null || p == null || !enabled()) return text;
         ManasSkillInstance i = SkillAPI.getSkillsFrom(p).getSkill(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, path)).orElse(null);

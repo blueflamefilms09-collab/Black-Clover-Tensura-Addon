@@ -47,7 +47,7 @@ WORDS = {"KIMONO": "The first hit after 5 seconds without a fight does %s%% more
          "SWARM": "Whoever hits you is poisoned for %s seconds", "EMBER": "%s%% more fire damage, %s%% less from burning", "STORM": "%s%% more lightning damage", "STAR": "%s%% more magic damage at night",
          "HEX": "Whoever you hit does %s%% less damage for %s seconds"}
 STATS = {"L": ("LIGHT, 1, 0, 20, 25", "leather"), "M": ("MEDIUM, 1, 0, 15, 28", "iron_ingot"), "H": ("HEAVY, 2, 0, 15, 33", "diamond")}
-ENDS = ("_hood", "", "_leggings", "_boots"); SHAPES = (["MTM", "M M"], ["M M", "MTM", "MMM"], ["MMM", "MTM", "M M"], ["MTM", "M M"])
+ENDS = ("_hood", "", "_leggings", "_boots"); SHAPES = (["MTM", "M M"], ["M M", "MTM", "MMM"], ["MMM", "MTM", "M M"], ["M M", "MTM"])
 
 
 def write(path, d):

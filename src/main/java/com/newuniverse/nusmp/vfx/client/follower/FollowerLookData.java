@@ -117,6 +117,8 @@ public final class FollowerLookData {
         return out;
     }
 
+    /** The number of a group, or -1. */
+    public int find(String name) { for (int i = 0; i < groups.length; i++) if (groups[i].name.equals(name)) return i; return -1; }
     public int groups() { return groups.length; }
     public int limb(int group) { return groups[group].limb; }
     public String name(int group) { return groups[group].name; }

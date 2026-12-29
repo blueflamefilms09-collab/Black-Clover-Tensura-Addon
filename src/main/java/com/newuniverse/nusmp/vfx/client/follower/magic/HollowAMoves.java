@@ -177,40 +177,53 @@ final class HollowAMoves {
     }
 
     // ------------------------------------------------------------------ Constellation Snare
-    /** Seven uneven places, and the lines between them: like a real constellation. */
-    private static final float[] NAILS = {-4.4f, 0.9f, -2.3f, 3.7f, 0.3f, 1.5f, 3.4f, 3.4f, 4.3f, -1.2f, 0.9f, -3.6f, -2.9f, -3.0f};
+    /** Seven uneven places, once round: a constellation in the shape of a heart with one star low in its notch. */
+    private static final float[] NAILS = {-4.4f, 0.9f, -2.3f, 3.7f, 0.3f, 2.3f, 3.4f, 3.4f, 4.3f, -1.2f, 0.9f, -3.6f, -2.9f, -3.0f};
     private static final float[] TALL = {1.15f, 1.65f, 1.0f, 1.45f, 1.05f, 1.75f, 1.2f};
-    /** The lines that lie low and cross each other where the foes stand. */
-    private static final int[] SNARE = {0, 3, 1, 5, 6, 3, 4, 0, 6, 1, 5, 2, 4, 1};
-    private static final int[] LINES = {0, 1, 1, 2, 2, 5, 5, 6, 2, 3, 3, 4};
-    /** Silver nails with eight-pointed heads fall and drive into the ground; light runs from nail to nail as the lines of a star map and pulls tight round the ankles in between. */
+    /** The example foes, seen from the middle of the spot. */
+    private static final float[] HELD = {0, 0, 0, 1.8f, 0, -1.4f};
+    /** One link of silver, long along the way given; every second one lies across. */
+    private static void link(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, int k, float scale, float hot, float gone) { aim(dx, dy, dz, (k % 2) * PI * 0.5f + 0.35f); put(m, HollowAModels2.CHAIN, x, y, z, scale, hot, PALE, gone); }
+    /** Silver nails with eight-pointed heads fall and drive into the ground; a silver chain runs from head to head once round, the figure of a constellation, sags, and is pulled taut; at the same moment a loop of the same chain drops round every foe and closes on its ankles. */
     private static void snare(MagicMesh m, float t) {
         if (t >= 56) return;
-        m.hold(8); float all = 1 - smooth((t - 46) / 9), tight = smooth((t - 15) / 3), snap = span(t, 16.5f, 18, 18.5f, 25), night = smooth((t - 5) / 9) * all;
-        m.sign(SOFT, false, 0, 0.04f, 8, 0, 1, 0, 6.6f, 0.3f, alpha(INK, 0.95f * night)); m.sign(SOFT, false, 0, 0.05f, 8, 0, 1, 0, 6.0f, 0.9f, alpha(INK, 0.8f * night));
+        m.hold(-1); float farX = m.eye(2), farY = m.eye(1); m.hold(8); farX -= m.eye(2); farY -= m.eye(1);                 // how far the picture is moved to the real spot
+        float all = 1 - smooth((t - 46) / 9), tight = smooth((t - 15.5f) / 2.5f), snap = span(t, 16.5f, 18, 18.5f, 25), night = smooth((t - 5) / 9) * all, hum = snap * 0.05f * sin(t * 3.1f);
+        m.sign(SOFT, false, 0, 0.04f, 8, 0, 1, 0, 6.6f, 0.3f, alpha(INK, 0.80f * night));
         for (int i = 0; i < 7; i++) {
-            float x = NAILS[i * 2], z = 8 + NAILS[i * 2 + 1], land = 8 + i * 0.85f, f = clamp((t - land + 6.5f) / 6.5f), y = 13 * (1 - f * f), size = TALL[i], hit = t - land, lean = 0.12f * (rnd(i, 5) - 0.5f);
+            float x = NAILS[i * 2], z = 8 + NAILS[i * 2 + 1], land = 7 + i * 0.7f, f = clamp((t - land + 6.5f) / 6.5f), y = 13 * (1 - f * f), size = TALL[i], hit = t - land, lean = 0.12f * (rnd(i, 5) - 0.5f);
             if (f <= 0) { float g = smooth((t - 1 - i * 0.3f) / 3); m.sprite(SPARK, true, x, 13, z, 1.0f * g, i, alpha(PALE, g)); continue; }                  // first only stars that wake over the field
             float wob = hit > 0 ? 0.10f * (float) Math.exp(-hit * 0.45f) * sin(hit * 2.6f) : 0, sink = hit > 0 ? -0.18f : 0, up = smooth((t - 47 - i * 0.5f) / 6);
-            aim(lean + wob, 1, lean * 0.6f - wob * 0.4f, 0.5f * rnd(i, 7) - 0.25f + PI * (i % 2)); Props.thing(m, KIT, HollowAModels.NAIL, x, y + sink, z, ux, uy, uz, sx, sy, sz, size, hit > 0 ? 0.14f : -9, 9, 1, 0.35f * snap + 0.7f * up, PALE, up);
+            aim(lean + wob - 0.05f * NAILS[i * 2] / 4 * tight, 1, lean * 0.6f - wob * 0.4f - 0.05f * NAILS[i * 2 + 1] / 4 * tight, 0.5f * rnd(i, 7) - 0.25f + PI * (i % 2)); Props.thing(m, KIT, HollowAModels.NAIL, x, y + sink, z, ux, uy, uz, sx, sy, sz, size, hit > 0 ? 0.14f : -9, 9, 1, 0.35f * snap + 0.7f * up, PALE, up);
             float hy = y + sink + 2.18f * size, gleam = f * all * (0.8f + 0.2f * sin(t * 0.5f + i * 2) + 0.6f * snap);
             if (hit < 0) { m.point(x, y + 7 * f, z, 0.03f, alpha(VIOLET, 0)); m.point(x, y + 2.5f, z, 0.30f, alpha(VIOLET, 0.9f)); m.point(x, y + 0.2f, z, 0.10f, alpha(PALE, 0.9f)); m.ribbon(RIBBON, true, 1, -t * 0.1f); }
             else {
-                sparks(m, 5, i * 3, x, 0.3f, z, 1.2f, hit / 9); if (i % 2 == 0) dust(m, i, hit / 13, x, 0.25f, z, 0.8f, DUST, 0.7f);
+                sparks(m, 2, i * 3, x, 0.3f, z, 1.2f, hit / 9); if (i % 3 == 0) dust(m, i, hit / 13, x, 0.25f, z, 0.8f, DUST, 0.7f);
                 m.sign(CRACK, true, x, 0.07f, z, 0, 1, 0, 0.9f * ease(hit / 4), i, alpha(VIOLET, 0.8f * all));
             }
-            m.halo(x, hy, z, 0.3f, 1.15f * size, alpha(VIOLET, 0.8f * gleam)); m.sprite(SPARK, true, x, hy, z, 0.80f * size * gleam, 0, alpha(LILAC, 0.75f));
+            m.halo(x, hy, z, 0.3f, 1.05f * size, alpha(VIOLET, 0.7f * gleam)); m.sprite(SPARK, true, x, hy, z, 0.80f * size * gleam, 0, alpha(LILAC, 0.75f));
         }
-        for (int k = 0; k < 13; k++) {                                                                  // six lines from head to head are the figure; seven low ones are the snare
-            boolean low = k >= 6; int q = low ? k - 6 : k, a = low ? SNARE[q * 2] : LINES[q * 2], b = low ? SNARE[q * 2 + 1] : LINES[q * 2 + 1]; float x = NAILS[a * 2], z = 8 + NAILS[a * 2 + 1], X = NAILS[b * 2], Z = 8 + NAILS[b * 2 + 1], run = clamp((t - (low ? 13.2f + q * 0.35f : 10.5f + q * 0.9f)) / 2.6f), off = smooth((t - 45 - q * 0.6f) / 5); if (run <= 0 || off >= 1) continue;
-            float ya = low ? 0.55f : 2.18f * TALL[a] - 0.18f, yb = low ? 0.55f : 2.18f * TALL[b] - 0.18f, ex = mix(x, X, run), ey = mix(ya, yb, run), ez = mix(z, Z, run), on = (1 - off) * (0.85f + 0.15f * snap);
-            cord(m, x, ya, z, ex, ey, ez, low ? 0.15f + 0.10f * tight : 0.75f * (1 - tight) * run, 0.07f * snap * sin(t * 3 + k), low ? 0.10f : 0.12f, on);
-            if (run < 1) m.sprite(SPARK, true, ex, ey, ez, 0.75f, t, WHITE);
+        // the chain: it leaves the first nail, passes under every head and closes the figure again
+        final float S = 1.22f, STEP = 0.86f; int count = 0;
+        for (int i = 0; i < 7; i++) {
+            int j = (i + 1) % 7; float x = NAILS[i * 2], z = 8 + NAILS[i * 2 + 1], X = NAILS[j * 2], Z = 8 + NAILS[j * 2 + 1], y = 1.62f * TALL[i], Y = 1.62f * TALL[j], run = clamp((t - 8.6f - i * 0.95f) / 1.7f), off = smooth((t - 44.5f - i * 0.8f) / 4);
+            if (run <= 0 || off >= 1) { count += 3; continue; }
+            float dx = X - x, dy = Y - y, dz = Z - z, sag = (0.95f - 0.80f * tight) * run + hum, drop = 2.2f * off * off; int n = Math.round(len(dx, dy, dz) / STEP);
+            for (int k = 0; k < n; k++, count++) { float f = (k + 0.5f) / n; if (f > run) continue; link(m, x + dx * f, Math.max(0.12f, y + dy * f - 4 * sag * f * (1 - f) - drop), z + dz * f, dx, dy - 4 * sag * (1 - 2 * f), dz, count, S, 0.30f * snap + 0.8f * off, off); }
+            if (run < 1) m.sprite(SPARK, true, x + dx * run, y + dy * run - 4 * sag * run * (1 - run), z + dz * run, 0.9f, t, WHITE);
         }
-        for (int k = 0, n = m.some(16, 8); k < n; k++) { float a = k * 2.4f, r = 4.6f * (float) Math.sqrt((k + 0.5f) / n), b = 0.5f + 0.5f * sin(t * 0.35f + k * 2); m.sprite(SPARK, true, cos(a) * r, 0.25f + 2.4f * rnd(k, 8), 8 + sin(a) * r, 0.22f * (0.5f + 0.5f * b), k, alpha(k % 3 == 0 ? WHITE : LILAC, night * (0.35f + 0.65f * b))); }
+        // a loop for every foe: it falls from over the head, closes and holds
+        int foes = m.places < 0 ? 2 : Math.min(4, m.places);
+        for (int i = 0; i < foes; i++) {
+            float x = m.places < 0 ? HELD[i * 3] : m.place[i * 3], y = m.places < 0 ? 0 : m.place[i * 3 + 1] - farY, z = m.places < 0 ? 8 + HELD[i * 3 + 2] : m.place[i * 3 + 2] - farX, in = smooth((t - 11.5f) / 2), fall = clamp((t - 12.5f) / 5), close = smooth((t - 15.2f) / 2.8f), off = smooth((t - 46 - i) / 6);
+            if (in <= 0 || off >= 1) continue;
+            float r = mix(1.15f, 0.46f, close) * in, h = y + mix(2.5f, 0.24f, fall * fall) + 0.10f * snap * sin(t * 2.4f + i);
+            for (int k = 0, n = foes > 3 ? 4 : foes > 2 ? 5 : 8; k < n; k++) { float a = TAU * k / n + 0.5f * (1 - close) * (t - 18) * 0.3f + i, w = 0.10f * sin(2 * a + i); link(m, x + cos(a) * r, h + w, z + sin(a) * r, -sin(a), 0.15f * cos(2 * a + i), cos(a), k, (foes > 3 ? 0.80f : foes > 2 ? 0.68f : 0.50f) + 0.42f * (1 - close), 0.45f * snap + 0.8f * off, off); }
+            m.sprite(SPARK, true, x, h, z, 1.5f * snap, 0.4f, alpha(PALE, 0.8f * snap)); m.sign(SOFT, false, x, y + 0.06f, z, 0, 1, 0, 1.15f, 0, alpha(INK, 0.75f * close * all));
+        }
+        for (int k = 0, n = m.some(5, 4); k < n; k++) { float a = k * 2.4f, r = 4.6f * (float) Math.sqrt((k + 0.5f) / n), b = 0.5f + 0.5f * sin(t * 0.35f + k * 2); m.sprite(SPARK, true, cos(a) * r, 0.5f + 2.4f * rnd(k, 8), 8 + sin(a) * r, 0.22f * (0.5f + 0.5f * b), k, alpha(k % 3 == 0 ? WHITE : LILAC, night * (0.35f + 0.65f * b))); }
         m.hold(-1);
     }
-
     // ------------------------------------------------------------------ Void Step
     /** How far she is on her way: everything is drawn in her own moving frame. */
     private static float went(float t) { float f = 1 - clamp((t - 7.5f) / 8); return 11.5f * (1 - f * f); }

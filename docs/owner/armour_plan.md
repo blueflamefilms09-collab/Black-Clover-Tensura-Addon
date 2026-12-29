@@ -95,3 +95,62 @@ How: the worn model comes from the follower's or outfit's own model file, so it 
 | SUR | Primordial Dragon | 20 % stronger magic; 20 % less magic damage taken |
 | SUR | Veil-Dancer Empress | 40 % higher jumps, 12 % chance to dodge; 30 % more damage from behind |
 | SUR | World-Tree Guardian | 3 % health back every 3 s on grass, moss, leaves; 6 more armour, 30 % less knockback |
+
+## Part 3: the Black Clover robes (owner, 2026-12-28)
+
+**Built in 7.86.0.** Seventeen sets: the nine squads and eight people (Asta, Noelle, Vangeance, Nozel, Fuegoleon, Charlotte, Jack, Julius). Each has a recipe, icons, engravings, +15 % for its element (x1.5 with the full set) and one passive (table in the 7.86.0 changelog).
+Setting `robes.squadLook` (client, `flatprops-client.toml`) off = the five older robes look as before. Admin: `/classarmour give <player> <robe|robes>`. Self-test `classarmour.robes`.
+Cost: at most 45 boxes a wearer, no packet, nothing per tick beyond the set bonuses that were there. Armour stands show the 3D armour up to 32 blocks away (the same models as on a player, low detail beyond 12 blocks).
+
+The first drawings (`docs/previews/armour/older_1.jpg`) were **rejected**: they had horns, wings and other headgear the robes in the series do not have. The owner's rules now:
+- The robes look like the real ones: no horns on the hoods or anything like it. One for every squad, maybe also the ones the main characters wear, and maybe a way for players to make their own cloak.
+- Only the Black Clover armours are redrawn. The other older armours keep their looks; check that they fit on players and armour stands and that nothing is oddly big.
+
+Pictures, waiting for a yes: `docs/previews/armour/robes_squads.jpg` (nine squads), `docs/previews/armour/robes_heroes.jpg` (eight characters). Made by script with the skin kit (`tools/armour/older/robes.py`), not in Blender or Blockbench.
+
+| Robe | What the wiki says (read through search results, the pages refuse automated visits) |
+|---|---|
+| [Black Bull](https://blackclover.fandom.com/wiki/Black_Bull) | black, gold trim, hood, gold button on the right, badge on the left |
+| [Golden Dawn](https://blackclover.fandom.com/wiki/Klaus_Lunettes) | gold with a woven pattern, blue fur on the hood, blue cords to a gold button ([Vangeance](https://blackclover.fandom.com/wiki/William_Vangeance): red cords) |
+| [Silver Eagle](https://blackclover.fandom.com/wiki/Silver_Eagle) | silver, white fur collar, feather hem; [Nozel](https://blackclover.fandom.com/wiki/Nozel_Silva): short fur mantle with long panels |
+| [Crimson Lion](https://blackclover.fandom.com/wiki/Crimson_Lion) | red, split front, shoulder slits, scarf, badge on the back; [Fuegoleon](https://blackclover.fandom.com/wiki/Fuegoleon_Vermillion): gold work, ropes with purple stones |
+| [Blue Rose](https://blackclover.fandom.com/wiki/Blue_Rose) | blue, hood, split front, gold rose button, badge on the back; [Charlotte](https://blackclover.fandom.com/wiki/Charlotte_Roselei): a darker fur collar, a larger rose pin |
+| [Green Mantis](https://blackclover.fandom.com/wiki/Green_Mantis) | plain fern green, hood, badge on the left; [Jack](https://blackclover.fandom.com/wiki/Jack_the_Ripper): held by a chain, leather strands |
+| [Coral Peacock](https://blackclover.fandom.com/wiki/Coral_Peacock) | pink, white fur hood, scalloped hem, black diamonds in front, three black eyespots behind |
+| [Purple Orca](https://blackclover.fandom.com/wiki/Purple_Orca) | purple, two pointed ends, yellow lining, silver diamond brooch, badge on the left |
+| [Aqua Deer](https://blackclover.fandom.com/wiki/Aqua_Deer) | aqua fur, rounded collar, diamond pendant, badge on the left |
+| [Asta](https://blackclover.fandom.com/wiki/Asta), [Noelle](https://blackclover.fandom.com/wiki/Noelle_Silva), [Julius](https://blackclover.fandom.com/wiki/Julius_Novachrono) | over the left shoulder on a red cord; a turquoise cord; long red robe with white fur, necklace and medals |
+
+Our own: the plain clothes under the robes and how the badges are simplified. No picture of a squad robe was at hand (the owner's Spade pack shows only Dante, Zenon and Vanica).
+Silver Eagle, Crimson Lion and Aqua Deer have no hood, so their head piece would draw nothing.
+
+### The other six (owner: "Start on the other Black Clover armours", 2026-12-28; built in 7.88.0, owner: "Do both")
+
+Before and after: `docs/previews/armour/kingdoms.jpg`. Made by script (`tools/armour/older/kingdoms.py`), not in Blender or Blockbench. Put into the mod by `tools/armour/build_robes.py`; icons of before in `docs/owner/art/robe_icons_v1`; new recipes, one advancement (`squads/robe_kingdoms`). Cost: at most about 45 boxes a whole set, no packet, no tick work.
+
+| Armour | Drawn from |
+|---|---|
+| Spade War Coat | the owner's reference pictures of Dante and Zenon: navy fur coat, white fur mantle with the spade behind ([Zenon](https://blackclover.fandom.com/wiki/Zenon_Zogratis)), brown jacket, two belts, Dante's crown |
+| Diamond Mage Coat | the owner's pictures of the Shining Generals: long black fur coat with gems at the edges, white suit, knee plates, stud belt; headband with diamonds after [Ragus](https://blackclover.fandom.com/wiki/Ragus); blue gems and black arms after [Mars](https://blackclover.fandom.com/wiki/Mars) |
+| Heart Kingdom Uniform | [Potrof](https://blackclover.fandom.com/wiki/Potrof): dark green shirt and trousers, light green tunic, brown belt and wristbands with hearts, necklace, black fur collar, wide green hat. The boots are our own |
+| Devil-bound Coat | [Nacht](https://blackclover.fandom.com/wiki/Nacht_Faust): dark jacket, high collar, four blue belts, greyish hooded cloak. No horns (he only has them while he uses a devil's power) |
+| Magic Knight Robe, Junior and Senior | OUR OWN: in the series the ranks have no robe, everybody wears the squad's ([Magic Knights](https://blackclover.fandom.com/wiki/Magic_Knights)). The common cut of the squad robes in the colours these two had, a four-leaf clover, one star or three |
+
+Wiki texts read through search results. Lucifero: see below. Seen while drawing: the boot cuffs of Julius' robe (7.86.0) show a little through the sides of the robe; to fix with these.
+
+## Part 4: cloaks players make themselves (owner, 2026-12-28; PICTURES ONLY, not built before the owner's yes)
+Pictures: `docs/previews/cloaks/screen_1.jpg`, `screen_2.jpg` (the screen), `samples.jpg` (six designs). Made by `tools/cloak_ui/screen.py` and `tools/armour/older/cloak.py`.
+- **The block:** a Cloak Table. Pick a cut (6), a pattern (4), a collar (5), a clasp (5), four colours out of the 16 dyes, and draw a badge of 8 x 8 stitches (or start from one of 8). Pay wool, string and dye.
+- **How it is kept:** the design is a few small numbers on the item (four choices, four colours, a 64-bit badge), so nothing is uploaded and it looks the same for every player, on stands and on mobs. The server checks every number and takes the cost.
+- **Still the owner's to decide:** what a cloak gives. Proposal: looks only, worn over the chest armour you have, so nobody has to give up a set bonus.
+- **Cost to run:** no ticks; one small packet a cloak sewn; at most 70 boxes a wearer; each design's picture is made once and the 64 used last are kept.
+
+### Lucifero (owner: "Start on Lucifero's armour while that builds", 2026-12-28; built in 7.88.0, owner: "Build with wings")
+
+Before and after: `docs/previews/armour/lucifero.jpg`. Made by script (`tools/armour/older/lucifero.py`), not in Blender or Blockbench. Cost: about 65 boxes a whole set, no packet, no tick work.
+
+- Drawn from the owner's own reference picture of him (manga) and the English wiki's text (read through search): pale skin with dark creases that burst from the chest, pointed shoulders and elbows, four ringed horns, long white hair, pointed ears, black nails, a torn black waistcloth, four bat wings.
+- Helmet: horns, hair, ears (the face stays free). Chest: skin, spikes, wings. Leggings: the torn cloth. Boots: feet with black nails.
+- Left out: the third eye and the thicker horns, which he only has in his stronger form.
+- The wings are folded; the version without them is still in the script. In the game: `docs/previews/ingame/kingdoms_armour.jpg`. Seen there: while walking, the arm that swings back passes through a wing for a moment.
+- What players saw before was not the painted purple suit but a made-up outfit of the worn-model library; the library leaves this set alone now.

@@ -1,6 +1,8 @@
 # Owner lists (read this at the start of every new session or chat about skills)
 
 ## Removed / being reworked / to finish
+
+- **Removed in 7.90.0 (owner, 2026-12-29: "remove the solo leveling aspect ... the point system"):** the dungeon System (window, floor quests, stat points, screens, keys). Last version with it: 7.89.0. Shadow Cores have no source any more; the owner may want one.
 - **Removed (grimoire chat, owner 2026-12-28: "Scrap it completely"): the Mana Strike spell.** It is gone from every grimoire. Its page number stays as an empty hidden page so no saved slot or unlocked page moves.
 - **Removed (grimoire chat, owner 2026-12-27: "But do fully remove them"): Tongue, Hair and Skin Magic.** Books, spells, ultimates, effects, icons, models, quests and advancements are gone. Only the empty names and book ids stay, so old worlds load: at login a Tongue or Skin book becomes Body, a Hair book Thread (cover, opened pages and mastery kept), and its owner gets a Sigil of Affinity to pick another magic for free.
 - **Removed as a grimoire, back as crafted spells (same day): Reinforcement Magic.** Four pages crafted at a table (Iron, Magisteel, Adamantite, Hihi'irokane), each writes one buff spell into the player's own grimoire. A former Reinforcement book becomes Beast and its owner gets all four.

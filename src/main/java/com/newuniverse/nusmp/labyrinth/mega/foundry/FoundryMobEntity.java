@@ -340,6 +340,8 @@ public class FoundryMobEntity extends PathfinderMob implements Enemy, SoundFamil
         return switch (foundryId()) {
             case "swallower_slime" -> d.scale(3.0f, 1.0f);
             case "bonemask_wolf" -> d.scale(2.0f, 1.0f);
+            case "runestone_golem" -> d.scale(1.6f, 1.0f);
+            case "warcamp_orc", "lantern_bat" -> d.scale(1.4f, 1.0f);
             default -> d;
         };
     }
@@ -354,7 +356,7 @@ public class FoundryMobEntity extends PathfinderMob implements Enemy, SoundFamil
     public void die(DamageSource source) {
         if (!level().isClientSide && level() instanceof ServerLevel sl && !isDeadOrDying()) {
             FoundryAbilityRunner.onDeath(this, sl);
-            if (FoundryRoster.FRESH.containsValue(foundryId()) && !isMinion() && getKillCredit() instanceof net.minecraft.server.level.ServerPlayer p) com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "mega.new_monster", foundryId());
+            if ((FoundryRoster.FRESH.containsValue(foundryId()) || FoundryRoster.DEEP.containsValue(foundryId())) && !isMinion() && getKillCredit() instanceof net.minecraft.server.level.ServerPlayer p) com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "mega.new_monster", foundryId());
         }
         super.die(source);
     }

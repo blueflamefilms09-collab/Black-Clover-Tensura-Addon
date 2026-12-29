@@ -1,0 +1,126 @@
+{
+  "parent": "anime_multiverse:squads/joined",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:black_bull_robe"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.squads.robe_first.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.squads.robe_first.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_black_bull_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:black_bull_robe"
+          }
+        ]
+      }
+    },
+    "have_golden_dawn_mantle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:golden_dawn_mantle"
+          }
+        ]
+      }
+    },
+    "have_silver_eagle_cloak": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:silver_eagle_cloak"
+          }
+        ]
+      }
+    },
+    "have_crimson_lion_mantle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:crimson_lion_mantle"
+          }
+        ]
+      }
+    },
+    "have_blue_rose_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:blue_rose_robe"
+          }
+        ]
+      }
+    },
+    "have_green_mantis_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:green_mantis_robe"
+          }
+        ]
+      }
+    },
+    "have_coral_peacock_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:coral_peacock_robe"
+          }
+        ]
+      }
+    },
+    "have_purple_orca_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:purple_orca_robe"
+          }
+        ]
+      }
+    },
+    "have_aqua_deer_robe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:aqua_deer_robe"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_black_bull_robe",
+      "have_golden_dawn_mantle",
+      "have_silver_eagle_cloak",
+      "have_crimson_lion_mantle",
+      "have_blue_rose_robe",
+      "have_green_mantis_robe",
+      "have_coral_peacock_robe",
+      "have_purple_orca_robe",
+      "have_aqua_deer_robe"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

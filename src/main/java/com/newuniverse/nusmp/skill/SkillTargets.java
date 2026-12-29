@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.skill;
 
+import com.newuniverse.nusmp.saiyan.SaiyanDamage;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -45,8 +46,11 @@ final class SkillTargets {
         if (e instanceof Player o) return !o.isCreative() && p.canHarmPlayer(o);
         if (isSummon(e)) return false;
         if (e instanceof OwnableEntity own && own.getOwnerUUID() != null) return false;   // a tamed animal is nobody's target
-        if (e instanceof Enemy || e.getType().getCategory() == MobCategory.MONSTER) return true;
-        return e instanceof Mob m && m.getTarget() == p;
+        return isHostile(p, e) || SaiyanDamage.castingAtCalm(p, e);
+    }
+
+    private static boolean isHostile(ServerPlayer p, LivingEntity e) {
+        return e instanceof Player || e instanceof Enemy || e.getType().getCategory() == MobCategory.MONSTER || e instanceof Mob m && m.getTarget() == p;
     }
 
     /** Anything this player may hurt by a deliberate aimed single-target skill (also non-hostile creatures the player points at). */
@@ -64,6 +68,7 @@ final class SkillTargets {
         List<LivingEntity> found = p.serverLevel().getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(r),
                 e -> isFoe(p, e) && e.distanceToSqr(center) <= r * r);
         found.sort(Comparator.comparingDouble(e -> e.distanceToSqr(center)));
+        if (SaiyanDamage.casting()) found.sort(Comparator.comparing(e -> !isHostile(p, e)));          // a calm creature never draws the move away from an enemy
         return found.size() > MAX_FOES ? new ArrayList<>(found.subList(0, MAX_FOES)) : found;
     }
 
@@ -96,6 +101,7 @@ final class SkillTargets {
             return nearest.distanceTo(c) <= w + e.getBbWidth() * 0.5;
         });
         found.sort(Comparator.comparingDouble(e -> e.distanceToSqr(from)));
+        if (SaiyanDamage.casting()) found.sort(Comparator.comparing(e -> !isHostile(p, e)));          // a calm creature never draws the move away from an enemy
         return found.size() > MAX_FOES ? new ArrayList<>(found.subList(0, MAX_FOES)) : found;
     }
 
@@ -123,6 +129,7 @@ final class SkillTargets {
                 e -> e.isAlive() && !e.isSpectator() && e.distanceToSqr(center) <= r * r
                         && ((e instanceof Player) || isOwnedBy(e, me)));
         found.sort(Comparator.comparingDouble(e -> e.distanceToSqr(center)));
+        if (SaiyanDamage.casting()) found.sort(Comparator.comparing(e -> !isHostile(p, e)));          // a calm creature never draws the move away from an enemy
         return found.size() > MAX_FOES ? new ArrayList<>(found.subList(0, MAX_FOES)) : found;
     }
 

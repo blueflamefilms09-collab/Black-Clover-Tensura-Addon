@@ -1,6 +1,6 @@
 {
 	id: "70F57D4C5675AD23"
-	group: "0BCF8AD019395CF3"
+	group: "1121E490CC1AC584"
 	order_index: 15
 	filename: "arc10_heart"
 	icon: {
@@ -220,14 +220,14 @@
 			shape: "octagon"
 			size: 1.5d
 			icon: {
-				id: "minecraft:barrier"
+				id: "minecraft:glowstone_dust"
 			}
 			dependencies: ["26BCB82926113C87"]
 			tasks: [
 				{
 					id: "5FC0E32CD10295EE"
 					type: "advancement"
-					advancement: "anime_multiverse:future/heart_elf_boss"
+					advancement: "anime_multiverse:arc/defeated_patolli"
 					criterion: ""
 				}
 			]
@@ -279,5 +279,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 3.75d
+			y: 1.5d
+			width: 13.299999999999999d
+			height: 8.049999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/arc10_heart.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

@@ -31,7 +31,7 @@ public final class DjinnActClient {
         if (mc.level == null) return null;
         Snap s = DjinnClientState.of(e.getId());
         if (Math.max(s.phase(), s.prev()) < 2 || mc.level.getGameTime() - s.since() > 90) return null;
-        DjinnAct a = DjinnAct.of(s);
+        DjinnAct a = DjinnAct.equip(s);
         if (a != null) CLOCK.set(s, mc.level.getGameTime(), mc.getTimer().getGameTimeDeltaPartialTick(false));
         return a;
     }
@@ -137,7 +137,7 @@ public final class DjinnActClient {
     public static ItemStack held(LivingEntity e, HumanoidArm arm, ItemStack own) {
         if (arm != e.getMainArm() || DjinnWeaponItems.isDjinnWeapon(own)) return own;
         DjinnAct a = playing(e);
-        return a != null && a.ghostWeapon(CLOCK) ? DjinnWeaponItems.bare(DjinnClientState.of(e.getId()).djinn(), false) : own;
+        return a != null && a.ghostWeapon(CLOCK) ? DjinnWeaponItems.bare(DjinnClientState.of(e.getId()).djinn(), CLOCK.dark >= 0) : own;
     }
 
     /** The size of what {@link #held} shows: it grows out of the hand and runs back into it. */
@@ -153,7 +153,7 @@ public final class DjinnActClient {
      */
     static void underArmour(net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre e) {
         Snap s = DjinnClientState.of(e.getEntity().getId());
-        if (s.phase() < 3 || s.djinn() == null || DjinnMeshes.setOf(s.djinn(), s.dark()) != DjinnLook.BLENDER) return;
+        if (s.phase() < 3 || s.djinn() == null || !DjinnLook.blender(DjinnMeshes.setOf(s.djinn(), s.dark()))) return;
         if (s.prev() < 3 && e.getEntity().level().getGameTime() - s.since() < 40) return;       // still being put on
         PlayerModel<?> m = e.getRenderer().getModel();
         m.jacket.visible = m.leftSleeve.visible = m.rightSleeve.visible = m.leftPants.visible = m.rightPants.visible = false;

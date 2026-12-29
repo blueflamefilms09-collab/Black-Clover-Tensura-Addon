@@ -270,6 +270,10 @@ add(bo + "veldanava_great", bo + "nameless_lich", "He Stayed to Watch", "\"You d
     "minecraft:dragon_head", ev("nameless.great"), frame="challenge", xp=300)
 add(bo + "nameless_sceptre", bo + "nameless_lich", "The Hollow Sovereign's Sceptre", "\"A sceptre of bone and violet fire... it hums with every soul it ever took.\" - Jean du Vix. Take the Hollow Sovereign's Sceptre from the fallen lich.",
     "anime_multiverse:nameless_sceptre", have("anime_multiverse:nameless_sceptre"), frame="challenge", xp=400)
+add(bo + "soul_thrown", bo + "nameless_sceptre", "One More Errand", "\"Every soul I keep owes me one more errand.\" - Nameless. Throw a harvested soul from the Hollow Sovereign's Sceptre.",
+    "anime_multiverse:nameless_sceptre", ev("staff.soul"), xp=60)
+add(bo + "grave_call", bo + "nameless_ascend", "Better Listeners", "\"The dead are better listeners than the living.\" - Jean du Vix. Call the spectres with the Staff of the Dark Master.",
+    "anime_multiverse:dark_master_staff", ev("staff.spectre"), xp=60)
 add(bo + "triad", bo + "dante_zogratis", "The Dark Triad Falls", "\"Three heads, one fall. The Dark Triad is no more.\" - the Wizard King. Defeat Dante, Vanica and Zenon.", "anime_multiverse:charter_grimoire_dante",
     AND(boss_kill("dante_zogratis"), boss_kill("vanica_zogratis"), boss_kill("zenon_zogratis")), frame="challenge", xp=400)
 add(bo + "count_3", bo + "first", "Bounty Hunter", "\"Three down. The guild has a name for you now.\" - the guildmaster. Defeat three bosses.", "minecraft:crossbow", ev("boss.defeated", 3), xp=60)
@@ -319,6 +323,8 @@ SEALS_LATER = ["agares", "alloces", "amdusias", "andrealphus", "andromalius", "b
                "dantalion", "decarabia", "furcas", "glasya_labolas", "gusion", "haagenti", "kimaris", "murmur", "seere", "shax", "valefor", "vepar"]
 add(re_ + "djinn_seals_all", re_ + "djinn_seals", "Every Voice Answers", "Hold every one of the thirty-six Djinn seals. They need not be together.", "anime_multiverse:djinn_seal_agares",
     have(*["anime_multiverse:djinn_seal_" + x for x in sorted(SEALS + SEALS_LATER)], mode="all"), frame="challenge")
+add(re_ + "magi_staff", re_ + "djinn", "The Rukh Are With Me", "\"Rukh, lend me your strength!\" - Aladdin. Cast a spell with the Staff of the Magi.",
+    "anime_multiverse:staff_of_the_magi", ev("staff.magi"), frame="goal", xp=120)
 add(re_ + "pedestal", re_ + "first", "On a Pedestal", "Carry a Relic Pedestal.", "anime_multiverse:relic_pedestal", have("anime_multiverse:relic_pedestal"), xp=15)
 add(re_ + "ledger", re_ + "first", "In the Ledger", "Be entered in the Unique Ledger of the God of Order.", "anime_multiverse:notice_of_order",
     ev("relic.unique_ledger"), xp=40)
@@ -440,9 +446,7 @@ add(du + "mega_one_road", du + "mega_abyssal", "Two Roads, One Stair", "\"Holy, 
     "minecraft:compass", _crit("all", ev("mega.aligned", 1, "holy", name="holy")["list"] + ev("mega.aligned", 1, "abyssal", name="abyssal")["list"]), frame="goal", xp=150)
 add(du + "mega_decennial", du + "mega_hub", "Ten Floors", "Reach floor +10 or floor -10 of the Mega-Dungeon.",
     "minecraft:nether_star", _crit("any", ev("mega.floor", 1, "+10", name="floor_up_10")["list"] + ev("mega.floor", 1, "-10", name="floor_down_10")["list"]), frame="goal", xp=100)
-add(du + "mega_system", du + "mega_holy", "The System", "Finish a quest that the System gives you on a Holy floor.",
-    "minecraft:written_book", ev("mega.system_quest"), xp=40)
-add(du + "mega_shadow", du + "mega_system", "Arise", "Extract the shadow of a defeated Holy enemy with a Shadow Core.",
+add(du + "mega_shadow", du + "mega_holy", "Arise", "Extract the shadow of a defeated Holy enemy with a Shadow Core.",
     "minecraft:wither_skeleton_skull", ev("mega.shadow"), frame="goal", xp=80)
 add(du + "mega_gear", du + "mega", "Standard Issue", "Find a graded piece of standard gear in the Mega-Dungeon.",
     "minecraft:iron_sword", ev("mega.gear"), xp=20)
@@ -477,10 +481,14 @@ add(du + "mega_three_spirits", du + "mega_clue", "Two of Them Lied", "\"One of u
 # 7.69.0: the goals of locked rooms and the rule of every ten floors (labyrinth.mega.lockdown, labyrinth.mega.twist)
 add(du + "mega_twist", du + "mega", "House Rules", "\"Read the sign first. The last party did not.\" - an old dungeon explorer. Come into ten floors of the Mega-Dungeon that have their own rule.",
     "minecraft:warped_sign", ev("mega.twist"), xp=20)
-add(du + "mega_new_faces", du + "mega", "New Faces Downstairs", "\"The goblins got shields. The wolves got masks. I got a new route.\" - an old dungeon explorer. Defeat one of the monsters that moved into floors 1 to 20.",
+add(du + "mega_new_faces", du + "mega", "New Faces Downstairs", "\"The goblins got shields. The wolves got masks. I got a new route.\" - an old dungeon explorer. Defeat one of the monsters that moved into floors 1 to 50.",
     "minecraft:bone", ev("mega.new_monster"), xp=20)
 add(du + "mega_hollow_knight", du + "mega_new_faces", "Nobody Home", "\"I knocked on the helmet. Something in there knocked back.\" - a dungeon explorer. Defeat a Hollow Knight.",
     "minecraft:iron_helmet", ev("mega.new_monster", arg="hollow_knight"), xp=30)
+add(du + "mega_oathless_knight", du + "mega_new_faces", "An Oath Outlived", "\"He is still guarding something. I did not stay to ask what.\" - a dungeon explorer. Defeat an Oathless Knight.",
+    "minecraft:netherite_sword", ev("mega.new_monster", arg="oathless_knight"), xp=30)
+add(du + "mega_runestone_golem", du + "mega_new_faces", "The Wall Stood Up", "\"I rested my back on it. It had opinions.\" - a dungeon explorer. Defeat a Runestone Golem.",
+    "minecraft:mossy_stone_bricks", ev("mega.new_monster", arg="runestone_golem"), xp=30)
 add(du + "mega_goal_hold", du + "mega", "Stand Your Ground", "\"Everyone runs from the light. Try standing in it.\" - an old dungeon explorer. Open a locked room by holding its circle.",
     "minecraft:glowstone", ev("mega.room_goal", arg="hold"), xp=30)
 add(du + "mega_goal_crystals", du + "mega", "Bad for Business", "\"The crystals pay for the lock. So break the bank.\" - an old dungeon explorer. Open a locked room by breaking its crystals.",
@@ -512,6 +520,10 @@ add(spi + "devil_contract", "root", "A Devil's Contract", "Carry a devil contrac
     have("anime_multiverse:devil_contract"), xp=30)
 add(spi + "devil_union", spi + "devil_contract", "Devil Union", "Unite with a devil.", "anime_multiverse:devil_horn", ev("devil.union"), frame="challenge",
     xp=300)
+add(spi + "asta_half", spi + "devil_contract", "One Arm for the Devil", "\"My arm went black? So what! It can still hold a sword!\" - Asta. Reach 50% Anti-Magic mastery: the half Devil Union answers you, and your right hand stays black and red.",
+    "anime_multiverse:demon_slayer_sword", ev("asta.union.half"), frame="goal", xp=60)
+add(spi + "asta_full", spi + "asta_half", "Two as One", "\"You two are one now. Do not lose, both of you.\" - Nacht Faust. Beat Liebe, stand a minute against Nacht's Unite Mode and learn the full Devil Union.",
+    "anime_multiverse:devil_core_liebe", ev("asta.union.full"), frame="challenge", xp=300)
 add(spi + "devil_core", spi + "devil_contract", "A Devil's Core", "Carry a devil core.", "anime_multiverse:devils_core",
     have("anime_multiverse:devil_core_zagred", "anime_multiverse:devil_core_megicula", "anime_multiverse:devil_core_lucifero", "anime_multiverse:devil_core_astaroth",
          "anime_multiverse:devil_core_liebe", "anime_multiverse:devil_core_lilith", "anime_multiverse:devil_core_nahamah", "anime_multiverse:devil_core_walgner",
@@ -731,6 +743,18 @@ NEW_GIFTS = {   # the newer followers that have a kit: the first gift stands bet
     "granite_warden": "\"Took me a hundred years to learn. You have the afternoon.\"",
     "tempest_dancer": "\"One step of mine for you. Do not count, listen.\"",
     "runebound_scholar": "\"I have copied it out for you. Please, no fingerprints.\"",
+    "abyss_harpooner": "\"Took this off something down there. It will not want it back.\"",
+    "stormcaller_regent": "\"A little thunder, on loan. Do not drop it indoors.\"",
+    "phoenix_vestal": "\"Cup your hands. It is only hot if you are afraid of it.\"",
+    "obsidian_juggernaut": "\"Hold out your hand. No, the other way. It is still glowing.\"",
+    "shadow_ronin": "\"I owe no lord. This I give because I wish to.\"",
+    "starforge_artificer": "\"Fresh off the anvil! Mind the star, it is still settling.\"",
+    "dragonbane_templar": "\"The order had many heirs once. Kneel. No, that is a joke. Take it.\"",
+    "tempest_archon": "\"Open your window tonight. What blows in is yours.\"",
+    "verdant_oracle": "\"I planted this the day before you asked.\"",
+    "nightfall_huntress": "\"Take it, and do not light a lamp to look at it.\"",
+    "titan_of_ash": "\"The city left this in my care. Now it is in yours.\"",
+    "celestial_lancer": "\"First prize! You did not even have to throw a ring!\"",
 }
 for n_, (cid, nm, line, ic) in enumerate(FOLLOWERS):
     add(fo + cid, fo + ("first" if n_ < NEW_FROM else "first_new"), "Called: " + nm, line + " Call " + nm + " to your side.", ic, ev("gacha.summon", 1, cid), xp=15)
@@ -899,6 +923,11 @@ for card, nm, wid, wnm, sid, snm, line in GACHA_GEAR:
     add(fo + "weapon_" + card, fo + "gear", "Armed: " + wnm, line + " Hold the " + wnm + ", the weapon of " + nm + ".", "anime_multiverse:" + wid, have("anime_multiverse:" + wid), xp=30)
     pieces = ["anime_multiverse:" + sid + sfx for sfx in ("_hood", "", "_leggings", "_boots")]
     add(fo + "armour_" + card, fo + "weapon_" + card, "Dressed: " + snm, "Gather all four pieces of the " + snm + ", the armour of " + nm + ".", "anime_multiverse:" + sid, have(*pieces), frame="goal", xp=60)
+# 7.90.0: armour with wings (wings.WingFlight)
+add(fo + "wings_fly", fo + "armour_emberwing_knight", "Borrowed Wings", "\"They are not yours. So hold them as if someone will ask for them back.\" - Emberwing Knight. Fly with armour that has wings.",
+    "anime_multiverse:follower_emberwing_knight", ev("wings.fly"), xp=30)
+add(fo + "wings_top", fo + "wings_fly", "Older Than the Sky", "\"NOW THEY REMEMBER HOW.\" - Primordial Dragon. Fly with wings of the third level.",
+    "minecraft:elytra", ev("wings.fly", arg="3"), frame="goal", xp=80)
 add(fo + "arsenal", fo + "gear", "Arsenal of the Gacha", "\"Seven masters, seven weapons, and not one of them would lend you theirs.\" Hold the weapon of every UR and SUR follower.",
     "anime_multiverse:emberwake_staff", have(*["anime_multiverse:" + g[2] for g in GACHA_GEAR]), frame="challenge", xp=200)
 
@@ -1017,3 +1046,8 @@ import spec_blackcat  # noqa: E402  Black Cat lane: the Reincarnated as a Sword 
 spec_blackcat.build(S)
 
 adv_layout.apply(S)
+
+# 7.91.0: one contract per story character (npcquest.NpcContracts); the files are written by contracts.py
+import contracts as _contracts
+for _cid, _title, _quote, _task in _contracts.table():
+    add("arc/contract_" + _cid, "arc/met_" + _cid, _title, "\"%s\"" % _quote, "minecraft:writable_book", ev("npcquest.done", 1, _cid), frame="goal", xp=30)

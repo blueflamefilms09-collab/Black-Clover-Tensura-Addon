@@ -6,6 +6,7 @@ import com.newuniverse.nusmp.client.SafeAdditive;
 import com.newuniverse.nusmp.gacha.FollowerGear;
 import com.newuniverse.nusmp.gacha.GachaFollowerEntity;
 import com.newuniverse.nusmp.vfx.client.VfxManager;
+import com.newuniverse.nusmp.vfx.client.follower.BeastMotion;
 import com.newuniverse.nusmp.vfx.client.follower.FollowerFxData;
 import com.newuniverse.nusmp.vfx.client.follower.FollowerLookData;
 import com.newuniverse.nusmp.vfx.client.follower.FollowerLookPose;
@@ -61,13 +62,24 @@ public final class FollowerLook {
 
     public static void setOn(boolean v) { on = v; }
 
+    /** Followers that are animals: a body on four legs of its own ({@code follower_look/beast}, {@code textures/entity/gacha/look/beast}). {@code followers.animalForms} off = the same two on two legs. */
+    private static final Set<String> BEASTS = Set.of("fenrir", "primordial_dragon");
+    private static volatile boolean animals = true;
+    public static void setAnimals(boolean v) { animals = v; }
+    /** Whether this follower is drawn with an animal's body now. */
+    public static boolean beast(net.minecraft.world.entity.Entity e) { return e instanceof GachaFollowerEntity f && on && beast(f.cardInfo().id()); }
+    private static boolean beast(String card) { return animals && FollowerFxLayer.remade() && BEASTS.contains(card); }
+    private static ResourceLocation asset(String folder, String card, String file) {
+        return beast(card) ? ResourceLocation.fromNamespaceAndPath("anime_multiverse", folder + "/beast/" + file) : FollowerFxLayer.asset(Minecraft.getInstance().getResourceManager(), folder, file);
+    }
+
     /** Whether a card has a look of its own, whatever the setting says. */
     public static boolean has(String card) { return IDS.contains(card); }
 
     /** The look of a card, or null when it has none, it is still being read, or the setting is off. */
     static FollowerLookData get(String card) {
         if (!on || !IDS.contains(card)) return null;
-        return (FollowerFxLayer.remade() ? file(card) : file("first " + card, FollowerFxLayer.asset(Minecraft.getInstance().getResourceManager(), "follower_look", card + ".look.gz"))).getNow(null);
+        return (beast(card) ? file("beast " + card, asset("follower_look", card, card + ".look.gz")) : FollowerFxLayer.remade() ? file(card) : file("first " + card, asset("follower_look", card, card + ".look.gz"))).getNow(null);
     }
 
     /** What a card looks like now, whatever the settings say (its armour is drawn from it). */
@@ -90,9 +102,9 @@ public final class FollowerLook {
         return f;
     }
 
-    private static final Map<String, ResourceLocation> NEW = new HashMap<>(), FIRST = new HashMap<>();
-    private static ResourceLocation picture(String name) {
-        return (FollowerFxLayer.remade() ? NEW : FIRST).computeIfAbsent(name, k -> FollowerFxLayer.asset(Minecraft.getInstance().getResourceManager(), "textures/entity/gacha/look", k + ".png"));
+    private static final Map<String, ResourceLocation> NEW = new HashMap<>(), FIRST = new HashMap<>(), BEAST = new HashMap<>();
+    private static ResourceLocation picture(String card, String part) {
+        return (beast(card) ? BEAST : FollowerFxLayer.remade() ? NEW : FIRST).computeIfAbsent(card + part, k -> asset("textures/entity/gacha/look", card, k + ".png"));
     }
 
     /** The plain shot of an archer ({@code <card>_shoot}, 60 ticks): 0 the arrow leaves, 14 the next is laid on, 26 drawn, 30 as at 0, 34 to 48 back to rest. The hits come every 30 ticks, so shot follows shot without a seam. */
@@ -105,11 +117,43 @@ public final class FollowerLook {
     }
     /** How a follower stands ({@code <card>_idle}, a loop): added to the way it rests, gone while it walks or casts. */
     private static FollowerFxData idle(GachaFollowerEntity e) {
-        return !FollowerFxLayer.remade() || !IDS.contains(e.cardInfo().id()) || e.isPassenger() ? null : FollowerFxLayer.file(e.cardInfo().id() + "_idle").getNow(null);
+        return !FollowerFxLayer.remade() || !IDS.contains(e.cardInfo().id()) || e.isPassenger() || beast(e) ? null : FollowerFxLayer.file(e.cardInfo().id() + "_idle").getNow(null);
     }
     /** Two of the same card do not move as one. */
     private static float idleTime(GachaFollowerEntity e, FollowerFxData d, float partial) { return ((e.tickCount + e.getId() * 37L) % d.ticks) + partial; }
     private static float stands(float speed) { return 1f - Math.min(1f, speed * 2.5f); }
+
+    /** How the animals move: one {@link BeastMotion} each, gone with its entity. */
+    private static final Map<GachaFollowerEntity, Mover> MOVERS = new java.util.WeakHashMap<>();
+    private static final class Mover {
+        final BeastMotion motion;
+        final FollowerLookData look;
+        int at;
+        boolean swung, hurt;
+        /** The groups of the body, which a move with acts of its own leaves to {@link BeastMotion}. */
+        final boolean[] own;
+        Mover(FollowerLookData d, GachaFollowerEntity e) { look = d; motion = new BeastMotion(d, e.getId() * 7919); at = e.tickCount - 1; own = new boolean[d.groups()]; for (int g = 0; g < own.length; g++) own[g] = BeastMotion.owns(d.name(g)); }
+
+        /** Catches up with the ticks since the last frame, five at most. */
+        void follow(GachaFollowerEntity e, boolean casts) {
+            int n = Math.min(5, e.tickCount - at);
+            at = e.tickCount;
+            if (n <= 0) return;
+            if (e.swinging && !swung) motion.strike();
+            if (e.hurtTime > 0 && !hurt) motion.flinch();
+            swung = e.swinging;
+            hurt = e.hurtTime > 0;
+            boolean rides = e.isPassenger();
+            float x = (float) (e.getX() - e.xo), z = (float) (e.getZ() - e.zo), up = (float) (e.getY() - e.yo), turned = Mth.wrapDegrees(e.yBodyRot - e.yBodyRotO) * Mth.DEG_TO_RAD;
+            for (; n > 0; n--) motion.tick(rides ? 0f : Mth.sqrt(x * x + z * z), rides ? 0f : up, turned, rides || e.onGround(), e.isInWater() && !e.onGround(), !casts);
+        }
+    }
+    private static Mover mover(GachaFollowerEntity e, FollowerLookData d, boolean casts) {
+        Mover m = MOVERS.get(e);
+        if (m == null || m.look != d) MOVERS.put(e, m = new Mover(d, e));
+        m.follow(e, casts);
+        return m;
+    }
 
     /** How much of the pose of a move counts at a moment: it comes and goes within three ticks. */
     private static float share(float t, float ticks) { return Mth.clamp(Math.min(t, ticks - t) / 3f, 0f, 1f); }
@@ -192,7 +236,7 @@ public final class FollowerLook {
             addLayer(new ItemInHandLayer<>(this, ctx.getItemInHandRenderer()) {
                 @Override
                 protected void renderArmWithItem(LivingEntity e, ItemStack held, ItemDisplayContext how, HumanoidArm arm, PoseStack pose, MultiBufferSource buffers, int light) {
-                    if (e instanceof GachaFollowerEntity f && FollowerGear.ownWeapon(f.cardInfo(), held)) return;         // the look draws its own
+                    if (e instanceof GachaFollowerEntity f && (beast(f) || FollowerGear.ownWeapon(f.cardInfo(), held))) return;         // the look draws its own, and an animal has no hand for another
                     super.renderArmWithItem(e, held, how, arm, pose, buffers, light);
                 }
             });
@@ -217,7 +261,18 @@ public final class FollowerLook {
             pose.mulPose(com.mojang.math.Axis.YP.rotation(yaw));
         }
 
-        @Override public ResourceLocation getTextureLocation(GachaFollowerEntity e) { return picture(e.cardInfo().id()); }
+        @Override public ResourceLocation getTextureLocation(GachaFollowerEntity e) { return picture(e.cardInfo().id(), ""); }
+
+        @Override protected float getShadowRadius(GachaFollowerEntity e) { return beast(e) ? 1.1f : super.getShadowRadius(e); }
+
+        /** Above the horns and the ears. */
+        @Override
+        protected void renderNameTag(GachaFollowerEntity e, net.minecraft.network.chat.Component name, PoseStack pose, MultiBufferSource buffers, int light, float partial) {
+            pose.pushPose();
+            if (beast(e)) pose.translate(0f, 1.3f, 0f);
+            super.renderNameTag(e, name, pose, buffers, light, partial);
+            pose.popPose();
+        }
     }
 
     /** How far the followers, and those who wear their armour, of this frame are; the ranks of the last frame decide who is drawn whole. */
@@ -276,15 +331,24 @@ public final class FollowerLook {
             FollowerFxData fx = cast == null ? shot(e, partial) : cast.data();
             float t = fx == null ? 0f : cast == null ? e.sinceShot(partial) : cast.time(partial), w = fx == null ? 0f : cast == null ? e.shotShare(t) : share(t, fx.ticks);
             FollowerFxData stand = detail < 2 ? idle(e) : null;
+            Mover animal = beast(e) && d.find("beast") >= 0 ? mover(e, d, fx != null) : null;
+            if (animal != null) animal.motion.cast(cast == null || fx == null ? null : cast.id(), t, fx == null ? 0f : fx.lift(t));
+            boolean[] own = animal != null && animal.motion.acts() ? animal.own : null;
             boolean turns = fx != null && !fx.turns.isEmpty(), sways = stand != null && !stand.turns.isEmpty();
             float at0 = sways ? idleTime(e, stand, partial) : 0f, still = sways ? stands(speed) * (1f - w) : 0f;
             if (turns || sways) for (int g = 0; g < d.groups(); g++) {
-                float[] r = turns ? fx.turns.get(d.name(g)) : null, s = sways ? stand.turns.get(d.name(g)) : null;
+                float[] r = turns && (own == null || !own[g]) ? fx.turns.get(d.name(g)) : null, s = sways ? stand.turns.get(d.name(g)) : null;
                 for (int a = 0; a < 3; a++) moved.cast[g * 3 + a] = (r == null ? 0f : fx.slide(r, a, t) * w) + (s == null ? 0f : stand.slide(s, a, at0) * still);
             }
+            if (animal != null) {
+                animal.motion.apply(moved, partial, 1f - w);
+                java.util.Arrays.fill(limb, FollowerFxData.LEG_R * 3, FollowerFxData.LEG_R * 3 + 3, 0f);                // its legs are not the player model's
+                java.util.Arrays.fill(limb, FollowerFxData.LEG_L * 3, FollowerFxData.LEG_L * 3 + 3, 0f);
+            }
             moved.set(d, limb, age, Math.min(1f, speed), detail < 2);
-            if (turns || sways) java.util.Arrays.fill(moved.cast, 0f);
-            boolean mine = FollowerGear.ownWeapon(e.cardInfo(), e.getMainHandItem()), other = FollowerGear.ownWeapon(e.cardInfo(), e.getOffhandItem());
+            if (turns || sways || animal != null) java.util.Arrays.fill(moved.cast, 0f);
+            if (animal != null) java.util.Arrays.fill(moved.shift, 0f);
+            boolean mine = beast(e) || FollowerGear.ownWeapon(e.cardInfo(), e.getMainHandItem()), other = FollowerGear.ownWeapon(e.cardInfo(), e.getOffhandItem());
             for (int g = 0; g < d.groups(); g++) {
                 float[] m = moved.m;
                 int o = g * 12;
@@ -292,12 +356,13 @@ public final class FollowerLook {
                 limbs[d.limb(g)].mul(at[g], at[g]);
                 hidden[g] = d.held(g) == FollowerLookData.MAIN_HAND && !mine || d.held(g) == FollowerLookData.OFF_HAND && !other;
                 if (fx != null) for (FollowerFxData.Away a : fx.away) if (t >= a.from() && t <= a.to() && a.group().equals(d.name(g))) hidden[g] = true;
+                if (animal != null && animal.motion.mouth() > 0.3f && d.name(g).equals("jaw_blade")) hidden[g] = true;      // it lets go of the blade to howl and to bite
             }
             float[] bow = turns ? fx.turns.get("draw") : null;                                        // how far the string is back, and whether an arrow lies on it
             pull = bow == null ? 0f : fx.slide(bow, 0, t) * w;
             boolean arrow = bow != null && w > 0.5f && fx.slide(bow, 1, t) > 0.5f;
             if (d.bow) for (int g = 0; g < d.groups(); g++) if (!arrow && d.name(g).equals("arrow")) hidden[g] = true;
-            ResourceLocation tex = picture(e.cardInfo().id() + "_look");
+            ResourceLocation tex = picture(e.cardInfo().id(), "_look");
             int overlay = LivingEntityRenderer.getOverlayCoords(e, 0f);
             for (FollowerLookData.Run r : d.runs) {
                 if (r.add && detail == 2) continue;

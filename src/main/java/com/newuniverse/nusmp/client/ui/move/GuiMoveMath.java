@@ -44,7 +44,7 @@ public final class GuiMoveMath {
 
     /**
      * A saved place: the corner bits ({@code anchor}: 0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right), whether each axis is measured from the middle of the screen
-     * instead, and the offsets in own pixels, inwards from the edge (or from the middle). The same record as the System window's {@code OverlayDrag.Place}.
+     * instead, and the offsets in own pixels, inwards from the edge (or from the middle).
      */
     public record Place(int anchor, boolean centerX, boolean centerY, int offX, int offY) {
         public static final Place DEFAULT = new Place(0, false, false, 0, 0);
@@ -207,14 +207,6 @@ public final class GuiMoveMath {
     }
 
     // ================================================================ the old System window
-    /**
-     * The 1.58.0 System window place (corner bits, middle flags, offsets in the window's own pixels) as a place of the new store. The model is the same, so nothing is
-     * converted: the numbers are only forced into range. A saved offset of the old config therefore lands at exactly the same spot.
-     */
-    public static Place fromLegacy(int anchor, boolean centerX, boolean centerY, int offX, int offY) {
-        return new Place(safeAnchor(anchor), centerX, centerY, clampOffset(offX), clampOffset(offY));
-    }
-
     // ================================================================ a point in an element's own space
     /** A mouse coordinate of the screen in the space an element draws in, when its default corner {@code defPos} now sits at {@code newPos} at {@code total}. */
     public static double toLocal(double mouse, double newPos, double defPos, float total) { return (mouse - newPos) / total + defPos; }

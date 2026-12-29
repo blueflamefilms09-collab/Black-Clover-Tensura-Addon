@@ -72,6 +72,8 @@ EVENTS = [
     ("boss.phase", "<boss>:<stage>, e.g. lucius:2, lucius:3, zagred:2 (extra format)", "stage change of a boss"),
     ("spirit.contract", "-", "spirit contract signed"),
     ("devil.union", "-", "devil union"),
+    ("asta.union.half", "-", "Black Asta: 50% Anti-Magic mastery, the half Devil Union"),
+    ("asta.union.full", "-", "Black Asta: Nacht Faust's quest done, the full Devil Union"),
     ("squad.created", "-", "multiverse/Squads"),
     ("squad.joined", "-", "multiverse/Squads"),
     ("squad.captain", "-", "multiverse/Squads"),
@@ -296,7 +298,7 @@ def quests_doc():
            "## How the installer works (Java side, summary)", "",
            "The pack is bundled in the jar under `/quest_pack/` (FTB's files directly at its top level; `README.txt` is documentation and is not copied). "
            "`/anime_multiverse quests install|status|update|uninstall` (operators) copies the files into `config/ftbquests/quests/`, writes a marker "
-           "`.nusmp_pack` (pack version, hash, file list), and tells you to `/ftbquests reload`. Details and safety rules: `docs/quests_java.md`.", "",
+           "`.nusmp_pack` (pack version, hash, file list), and tells you to `/ftbquests reload quests`. Details and safety rules: `docs/quests_java.md`.", "",
            "## The format, derived from the FTB Quests source",
            "",
            "- `data.snbt` (`version: 13`), `chapter_groups.snbt`, `chapters/<name>.snbt` (the file name must equal the `filename` key and be lower case), "

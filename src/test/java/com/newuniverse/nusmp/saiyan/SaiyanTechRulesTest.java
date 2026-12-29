@@ -75,6 +75,11 @@ class SaiyanTechRulesTest {
         assertEquals(8, SaiyanTechRules.meteorHits(8));
         for (int i = 0; i < 7; i++) assertEquals(1.0, SaiyanTechRules.meteorHitFactor(i, 8), 1e-9);
         assertEquals(3.0, SaiyanTechRules.meteorHitFactor(7, 8), 1e-9);
+        for (int n : new int[]{1, 8, 16}) {          // a whole rush takes no more from a player than one hit may
+            double all = 0;
+            for (int i = 0; i < n; i++) all += SaiyanTechRules.meteorShare(i, n);
+            assertEquals(1.0, all, 1e-9);
+        }
         assertEquals(3.0, SaiyanTechRules.meteorHitFactor(0, 1), 1e-9, "a one-hit rush is the heavy hit");
         assertTrue(SaiyanTechRules.inReach(3.9, 4.0));
         assertFalse(SaiyanTechRules.inReach(4.1, 4.0));

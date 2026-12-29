@@ -31,7 +31,6 @@ labyrinth/mega/floors/FloorsClient.java
 labyrinth/mega/system/FloorInfoNet.java
 labyrinth/mega/theme/ThemeMist.java
 labyrinth/mega/system/SystemNet.java
-labyrinth/mega/system/SystemPointsNet.java
 mana/zone/ManaZoneBoot.java
 mana/zone/ManaZoneNet.java
 meteor/MeteorBoot.java
@@ -66,3 +65,4 @@ mana/method/RuneNet.java
 # Real Double stack packets: the client handler is named only inside a lambda that runs when a packet arrives on a client (like avatar/net/AvatarNet.java)
 doublesui/DoublesUiNet.java
 exam/ExamNet.java
+npcquest/NpcContractNet.java

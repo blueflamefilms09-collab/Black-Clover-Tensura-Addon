@@ -1238,5 +1238,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 8.25d
+			y: 9.375d
+			width: 23.8d
+			height: 26.425d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/weapons_relics.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

@@ -1,0 +1,5 @@
+"""Low Flight (dash, 36 ticks, lands at 8): they crouch on the back of the ember dragon, sword held out clear of its neck, a hand above the ground, and step off at the end. The magic is DragonAMoves.flight"""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dragona_lib import *
+DURATION = 36
+pose, turns = move(36, (4, smooth, dict(arm_r=(44, 44, -35), arm_l=(40, 24, 0), body=(16, 0, 0), head=(-8, 0, 0), leg_r=(30, 6, 0), leg_l=(-26, 6, 0), lift=(.55,), beat=(26,), wing=(-6,))), (8, smooth, dict(arm_r=(62, 50, -35), arm_l=(66, 20, 0), body=(26, 0, 0), head=(-16, 0, 0), leg_r=(36, 8, 0), leg_l=(-34, 8, 0), lift=(.72,), beat=(38,), wing=(-10,), jaw=(14,))), (17, smooth, dict(arm_r=(58, 48, -35), arm_l=(60, 20, 0), body=(24, 0, 0), head=(-14, 0, 0), leg_r=(34, 8, 0), leg_l=(-32, 8, 0), lift=(.72,), beat=(34,), wing=(-8,), jaw=(10,))), (24, smooth, dict(arm_r=(10, 26, -30), arm_l=(20, 26, 0), body=(6, 0, 0), leg_r=(12, 5, 0), leg_l=(-10, 5, 0), lift=(.0,), beat=(-10,), wing=(12,))))

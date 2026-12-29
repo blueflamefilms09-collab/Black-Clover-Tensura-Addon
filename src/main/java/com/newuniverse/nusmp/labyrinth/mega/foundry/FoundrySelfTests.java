@@ -169,7 +169,7 @@ public final class FoundrySelfTests {
         FoundryRoster r = FoundryData.roster();
         List<net.minecraft.world.entity.Entity> made = new ArrayList<>();
         try {
-            for (String id : FoundryRoster.FRESH.values()) {
+            for (String id : java.util.stream.Stream.concat(FoundryRoster.FRESH.values().stream(), FoundryRoster.DEEP.values().stream()).toList()) {
                 FoundryDef d = r.byId(id);
                 FoundryMobEntity m = FoundryRegistry.MOB.get().create(level);
                 if (d == null || m == null) return SelfTests.Result.fail(id + " is not in the roster");

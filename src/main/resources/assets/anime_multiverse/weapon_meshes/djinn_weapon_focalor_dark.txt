@@ -1,6 +1,7 @@
 # djinn_weapon_focalor_dark: the light weapon's model with a skin of its own (tools/blender/djinn/dark_weapons.py)
 place -0.29030 -0.29030 45.000 0.046457 -14.400
 gripxyz 0.000 -3.000 0.000
+fpgrip 0 -7.61 0
 orient manual
 glow FFFFFF 0.1 0.7 1.0
 qn 0 0.723 9.654 0.330 0.333 0.333 0.000 -0.000 1.000 -2.248 9.238 0.330 1.333 0.333 0.000 -0.000 1.000 -1.423 3.346 0.330 1.333 2.333 0.000 -0.000 1.000 1.548 3.762 0.330 0.333 2.333 0.000 -0.000 1.000

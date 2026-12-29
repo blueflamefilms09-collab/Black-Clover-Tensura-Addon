@@ -52,7 +52,19 @@ final class MagicArts {
         Map.entry("beast", BeastSpells::new),
         Map.entry("bone", BoneSpells::new),
         Map.entry("transmutation", TransmutationSpells::new),
-        Map.entry("recombination", RecombinationSpells::new));
+        Map.entry("recombination", RecombinationSpells::new),
+        Map.entry("demon_ice", DemonIceSpells::new),
+        Map.entry("glass", GlassSpells::new),
+        Map.entry("sound", SoundSpells::new),
+        Map.entry("water", WaterSpells::new),
+        Map.entry("spatial", SpatialSpells::new),
+        Map.entry("mercury", MercurySpells::new),
+        Map.entry("iron", IronSpells::new),
+        Map.entry("demon_water", DemonWaterSpells::new),
+        Map.entry("song", SongSpells::new),
+        Map.entry("dream", DreamSpells::new),
+        Map.entry("air", AirSpells::new),
+        Map.entry("barrier", BarrierSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];

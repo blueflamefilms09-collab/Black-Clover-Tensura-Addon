@@ -442,8 +442,9 @@ public final class DjinnEngine {
 
     /** The element's own sound for a step of an acted equip, moving with the player; false for a Djinn that has none. */
     private static boolean actSound(ServerPlayer p, DjinnState s, Djinn d, String step) {
-        if (!DjinnLook.actsItself(d, DarkDjinn.active(s))) return false;
-        p.serverLevel().playSound(null, p, com.newuniverse.nusmp.sound.NUSounds.DJINN_ACTS.get(d.id() + "_" + step).get(), SoundSource.PLAYERS, step.equals("charge") || step.equals("strike") ? 3.0f : 1.0f, 1.0f);      // an Extreme Magic is heard three times as far
+        boolean spell = step.equals("charge") || step.equals("strike");
+        if (!DjinnLook.actsItself(d, spell && DarkDjinn.active(s))) return false;
+        p.serverLevel().playSound(null, p, com.newuniverse.nusmp.sound.NUSounds.DJINN_ACTS.get(d.id() + "_" + step).get(), SoundSource.PLAYERS, spell ? 3.0f : 1.0f, 1.0f);      // an Extreme Magic is heard three times as far
         if (d == Djinn.BAAL && step.equals("strike")) p.serverLevel().playSound(null, p, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 3.0f, 0.8f);      // the bolt lands under the thunder (sounds.json: Minecraft's own)
         return true;
     }
@@ -739,18 +740,10 @@ public final class DjinnEngine {
     // ================================================================ trail
     private static void trail(ServerPlayer p, DjinnState s) {
         Djinn d = s.djinn();
-        if (d == null || DjinnLook.actsItself(d, DarkDjinn.active(s))) return;                                                   // its armour carries its own solid element; flat motes would cover it
+        if (d == null || s.phase() < DjinnPhaseRules.FULL || DjinnLook.actsItself(d, DarkDjinn.active(s))) return;               // its armour carries its own solid element; flat motes would cover it
         ServerLevel l = p.serverLevel();
-        boolean full = s.phase() >= DjinnPhaseRules.FULL;
-        if (!DjinnLook.ownEntrance(d, DarkDjinn.active(s))) {                                              // these motes pile up on the chest, over the plates and the weapon
-            Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.8)).add(0, -0.5, 0);
-            DjinnFx.tinted(l, d.glow(), hand.x, hand.y, hand.z, 2, 0.1, 0.1, 0.1, 0.0);
-            DjinnFx.themed(l, d.affinity(), hand.x, hand.y, hand.z, 1, 0.12, 0.12, 0.12, 0.01);
-        }
-        if (full) {
-            DjinnFx.themed(l, d.affinity(), p.getX(), p.getY() + 1.0, p.getZ(), 3, 0.4, 0.7, 0.4, 0.02);
-            DjinnFx.tinted(l, d.color(), p.getX(), p.getY() + 0.2, p.getZ(), 2, 0.3, 0.1, 0.3, 0.0);
-        }
+        DjinnFx.themed(l, d.affinity(), DarkDjinn.active(s), p.getX(), p.getY() + 1.0, p.getZ(), 3, 0.4, 0.7, 0.4, 0.02);
+        DjinnFx.tinted(l, d.color(), p.getX(), p.getY() + 0.2, p.getZ(), 2, 0.3, 0.1, 0.3, 0.0);
     }
 
     // ================================================================ Extreme Magic

@@ -48,6 +48,15 @@ def fit(path, i):
     return head, turn, k, head["gripxyz"][1] - lift / (k * head["place"][3]), cam, at
 
 
+OLD_TOP = .58                                                                    # how high the tip of an old look (the Classic Looks add-on) may stand
+
+
+def top(path, turn, k, held):
+    """How high a mesh reaches in the view when the point `held` lies at the hand (its `fpgrip`): 0.70 = the screen's edge."""
+    head, P = read(path); q = rot(*turn); c = (cube(head["place"], P) - cube(head["place"], np.array([held]))) @ (np.array(q).T * k) + np.array(HAND + T0 + q @ (HILT * S0))
+    return (c[:, 1] / -c[:, 2]).max()
+
+
 if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:]
     if argv[0] == "--fit":
