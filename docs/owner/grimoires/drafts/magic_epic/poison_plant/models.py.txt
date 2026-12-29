@@ -100,5 +100,36 @@ y, x = np.mgrid[0:32, 0:48]; g = np.random.default_rng(37); s = 1-y/31; a = full
 g = np.random.default_rng(38); a = full(DARK*.6+OCHRE*.4, .30+.34*s+(blur(g, 32, 48, 8)-.5)*.4); a[(x+3*np.round(s*2)) % 8 == 0, :3] = OCHRE[3]; m = blur(g, 32, 48, 4) > .72; a[m, :3] = VIOLET[2]; a[s > .92, :3] = VIOLET[2]; put(a, 360, 64)
 put(shape(16, 48, lambda x, y: np.abs(x-8-1.6*np.sin(y/48*2.2)+1.4) < .7+5.2*(y/48)**.9, lambda x, y: pick(np.concatenate([FLESH[2:5], OCHRE[4:6], BONE[4:6]]), .97-.93*(y/47)**.75+.10*(x < 7)), FLESH[1]), 0, 104)
 PUD = ramp('3E2A3C 5C4030 86682E B89A44 F2E4A8'); put(shape(18, 14, lambda x, y: np.hypot((x-9)/8.8, (y-7)/6.6) < .90+.10*np.sin(np.arctan2(y-7, x-9)*3+1), lambda x, y: PUD[np.clip((1.2+(np.hypot((x-6.5)/4, (y-5)/2.4) < 1)*1.6+((np.abs(x-6) < 1.6) & (y == 4))*2).astype(int), 0, 4)], VIOLET[0]), 120, 288)
+# ---------------------------------------------------------------- rows 104 on: nettle leaf, berry, thorn-apple skin, foxglove out and in, hemlock flowers, stem and leaf, the great bloom in and out
+def nettle(x, y): g = np.random.default_rng(41); a = leaf(24, 32, lambda x, y: np.abs(x-12) < 0, 41, 5)[..., :3]; h = g.random((32, 24)) > .90; a[h] = BONE[4]; return a
+put(shape(24, 32, lambda x, y: np.abs(x-12) < 11.8*np.sin(np.pi*np.clip((y/32)**.62*.97+.02, 0, 1))**.8-2.6*((y.astype(int) % 5)/5)*(y < 27), nettle, DARK[0]), 16, 104)
+g = np.random.default_rng(42); y, x = np.mgrid[0:32, 0:32]; NIGHT = ramp('0C0814 1C1028 30183E 4C2A5C 8A6896 E6DCE8'); a = full(NIGHT, .30+.26*(1-y/31)+(blur(g, 32, 32, 8)-.5)*.3); w = np.hypot((x-10)/3.4, (y-10)/4.6) < 1; a[w, :3] = NIGHT[4]; a[8:12, 9:11, :3] = NIGHT[5]; a[np.hypot(x-21, y-20) < 2, :3] = NIGHT[3]; put(a, 48, 104)
+g = np.random.default_rng(43); a = full(DARK*.55+OCHRE*.45, .36+.24*(1-y/31)+(blur(g, 32, 32, 8)-.5)*.5); q = ((x+4*((y//8) % 2)) % 8, y % 8); a[(np.abs(q[0]-3.5) < 2) & (np.abs(q[1]-3.5) < 2), :3] = OCHRE[3]; a[(np.abs(q[0]-3.5) < 1) & (np.abs(q[1]-3.5) < 1), :3] = OCHRE[5]; a[x == 0, :3] = VIOLET[1]; put(a, 48, 138)
+y, x = np.mgrid[0:64, 0:64]; s = y/63; FOX = ramp('3A1840 6A2F62 984C82 BE749C DCA4B4 F0D4C4'); g = np.random.default_rng(44); a = full(FOX, .80-.52*s+(blur(g, 64, 64, 8)-.5)*.34+.08*np.cos(x/64*math.tau*2)); w = (np.abs((x % 16)-8-1.2*np.sin(y*.13)) < .7) & (s > .1); a[w, :3] = FOX[1]; w = (np.abs(x-20-np.sin(y*.12)) < 1.2) & (s > .15) & (s < .6); a[w, :3] = FOX[5]; a[s < .05, :3] = FOX[5]; put(a[::-1][::-1], 96, 104)      # outside; row 0 = the mouth
+g = np.random.default_rng(45); a = full(FOX, .92-.62*s+(blur(g, 64, 64, 8)-.5)*.2)
+for k in range(26):
+    i, j = g.integers(5, 59), int(4+52*g.random()**1.3); d = np.hypot((x-i)/3.0, (y-j)/3.6)
+    a[d < 1.35, :3] = FOX[5]; a[d < .85, :3] = VIOLET[0]
+put(a, 160, 104)
+def florets(x, y): return np.min([np.hypot(x-12-9.0*np.cos(k*math.tau/9)*(k > 0), y-12-9.0*np.sin(k*math.tau/9)*(k > 0)) for k in range(0, 10)]+[np.hypot(x-12-5*np.cos(k*math.tau/5+.3), y-12-5*np.sin(k*math.tau/5+.3)) for k in range(5)], 0)
+WAX = ramp('6E6A48 9A9468 C6BE94 E2DCBC F6F2DE FFFFF6'); put(shape(24, 24, lambda x, y: florets(x, y) < 2.9, lambda x, y: WAX[np.clip((5.3-florets(x+.5, y+1)*1.3-((x*5+y*3) % 7 == 0)*1.5).astype(int), 0, 5)], WAX[0]), 224, 104)
+y, x = np.mgrid[0:64, 0:32]; g = np.random.default_rng(46); a = full(ramp('2A3A26 465C34 66803E 8A9C50 B0B870 D4D49A'), .48+.26*np.cos((x-9)/32*math.tau)+(blur(g, 64, 32, 4)-.5)*.2-.12*(x % 4 == 0)); w = blur(g, 64, 32, 4) > .66; a[w, :3] = VIOLET[2]; w = blur(g, 64, 32, 4) > .84; a[w, :3] = VIOLET[1]; put(a, 256, 104)
+RAF = ramp('241020 4A1A34 742C48 9C4A56 BE7464 DCA488'); WART = ramp('7A5234 B08A50 DCC088 F4E8C0'); y, x = np.mgrid[0:64, 0:64]; s = 1-y/63; g = np.random.default_rng(47); a = full(RAF, .30+.30*s+(blur(g, 64, 64, 8)-.5)*.44+.10*np.cos((x-32)/64*math.tau)); a[np.abs(x-32-np.sin(y*.15)) < 1, :3] = RAF[1]
+for k in range(58):
+    i, j, c = g.integers(3, 61), g.integers(3, 60), 1.6+3.4*g.random()**1.6; d = np.hypot(x-i, y-j)/c; e = np.hypot(x-i+.8, y-j+.9)/c; a[d < 1.25, :3] = RAF[0]; m = d < 1; a[m, :3] = WART[np.clip((3.6-3*e[m]).astype(int), 0, 3)]
+a[s > .965, :3] = WART[2]; put(a, 288, 104)
+g = np.random.default_rng(48); a = full(DARK, x*0+.1); HIDE = DARK*.45+VIOLET*.55
+for row in range(8, -2, -1):                      # pointed scales, each over the one below, 13 wide 9 high
+    for col in range(-1, 6):
+        i, j = col*13+6.5*(row % 2), row*9.0; u, v = (x-i)/7.4, (y-j)/17.0; w = (v > 0) & (v < 1) & (np.abs(u) < np.sqrt(np.clip(v, 0, 1))*1.02); tone = .20+.42*(1-v)+.10*g.random()-.18*(np.abs(u) > .62*np.sqrt(np.clip(v, 0, 1)))
+        a[w, :3] = pick(HIDE, tone)[w]; e = w & (np.abs(u) > np.sqrt(np.clip(v, 0, 1))*.86); a[e, :3] = VIOLET[0]; e = w & (np.abs(x-i) < .7) & (v > .1) & (v < .62); a[e, :3] = OCHRE[3]; e = w & (v < .10); a[e, :3] = OCHRE[4]
+put(a, 352, 104)
+put(shape(32, 64, lambda x, y: (np.abs(x-16) < 1.2) | ((np.abs(x-16) < 15.5*np.sin(np.pi*np.clip((1-y/64)*.88+.10, 0, 1))) & ((y+np.abs(x-16)*.8) % 9 < 5.6) & ((np.abs(x-16)+y*.5) % 5 < 4)), lambda x, y: pick(DARK, .34+.5*(np.abs(x-15.5) < 1.2)+.22*((x+y) % 3 == 0)+.10*(x < 15)), DARK[0]), 416, 104)
+# ---------------------------------------------------------------- row 200: husks of the castor pod and the thorn apple, a bean, a glass hair, one floret
+def husk(x, y): return np.abs(x-12) < 11.6*np.sin(np.pi*np.clip((1-y/32)*.86+.13, 0, 1))**.6
+def dots(R, a, b): return lambda x, y: np.where((((x+3*((y//6) % 2)) % 6 < 2) & (y % 6 < 2))[..., None], np.where((y % 6 < 1)[..., None], b[5], b[3]), pick(R, .30+.40*(1-y/32)+.22*(np.abs(x-12) < 1)-.2*(np.abs(x-12) > 8)))
+put(shape(24, 32, husk, dots(RAF, 0, WART.repeat(2, 0)), RAF[0]), 16, 200); put(shape(24, 32, husk, dots(DARK*.45+OCHRE*.55, 0, OCHRE), VIOLET[0]), 48, 200)
+BEAN = ramp('2A141C 5A3028 8E5A44 C8A488 EEDCC4 FFFFF4'); put(shape(12, 12, lambda x, y: np.hypot((x-6)/4.6, (y-6)/5.6) < 1, lambda x, y: BEAN[np.where(((x*7+y*11+(x*y).astype(int) % 5) % 7) < 3, 1, 4)-(y > 9)], BEAN[0]), 80, 200)
+put(shape(5, 24, lambda x, y: np.abs(x-2.5) < .4+2*(y/24), lambda x, y: WAX[np.where(x < 2.5, 5, 3)], WAX[1]), 96, 200); put(shape(6, 6, lambda x, y: np.minimum(np.abs(x-3), np.abs(y-3)) < 1.2, lambda x, y: WAX[np.where(np.hypot(x-3, y-3) < 1, 2, 5)], WAX[3]), 104, 200)
 im.paste(Image.open('/tmp/claude-0/s/965077976365/scratchpad/magic/work/hq_plant/tex/skin_steve.png').convert('RGBA'), (448, 448)); im.paste((255,)*4, (440, 448, 447, 455)); im.save(f)
-bg = Image.new('RGBA', im.size, (120, 140, 180, 255)); bg.alpha_composite(im); o = Image.new('RGBA', (1680, 1200)); o.paste(bg.crop((0, 0, 420, 100)).resize((1680, 400), 0), (0, 0)); o.paste(bg.crop((0, 256, 420, 344)).resize((1680, 352), 0), (0, 400)); o.paste(bg.crop((0, 384, 420, 496)).resize((1680, 448), 0), (0, 752)); o.save(sys.argv[1]+'/sheet_look.png')
+bg = Image.new('RGBA', im.size, (120, 140, 180, 255)); bg.alpha_composite(im); o = Image.new('RGBA', (1808, 1200)); o.paste(bg.crop((0, 90, 452, 190)).resize((1808, 400), 0), (0, 0)); o.paste(bg.crop((0, 256, 420, 344)).resize((1680, 352), 0), (0, 400)); o.paste(bg.crop((0, 384, 420, 496)).resize((1680, 448), 0), (0, 752)); o.save(sys.argv[1]+'/sheet_look.png')

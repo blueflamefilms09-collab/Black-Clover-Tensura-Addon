@@ -17,3 +17,15 @@
 | pitcher_swallow and the other 12 | basic, ours | nothing found |
 
 Plants used as models (general knowledge, no pictures copied): titan arum, Nepenthes, Venus flytrap, cobra lily (Darlingtonia), puffballs.
+
+## The last seven and the ultimate
+Nothing in Black Clover was found for them (sources and limits as above); they are the mod's own basic spells. Shapes from the real plants, general knowledge, no pictures copied:
+| page | plant | what was taken |
+|---|---|---|
+| thorn_volley | thorn apple (Datura) | spiny fruit that splits in four, long trumpet flower with five points |
+| nightshade_dart | deadly nightshade (Atropa) | one glossy black berry on a green five-pointed star |
+| stinging_nettle_whip | stinging nettle (Urtica) | leaves in pairs, sawn edge, glass-like hairs that break off |
+| venom_pod_burst | castor oil plant (Ricinus) | red pod with soft spines, speckled beans |
+| foxglove_seize | foxglove (Digitalis) | tall spire, hanging bells spotted inside; it acts on the heart, hence the slowing beat |
+| hemlock_haze | poison hemlock (Conium) | white umbels on rays, stems with purple blotches, fern-like leaves |
+| ultimate_poisonplant | corpse lily (Rafflesia) | five warty leaves round a throat, flat on the ground, rots within days |
