@@ -505,7 +505,8 @@ public abstract class GrimoireBook extends Skill {
     /** 0.45: {@link #hurt} through a chosen Tensura damage type (Dice elements, Light), same multipliers. */
     public void hurtAs(ManasSkillInstance i, ServerPlayer caster, LivingEntity target, int mode, float raw, ResourceKey<DamageType> type) {
         if (target == caster || target.isAlliedTo(caster)) return;
-        float dealt = pageDamage(i, caster, target, mode, MagicWork.raw(this, caster, mode, raw));
+        raw = MagicWork.raw(this, caster, mode, raw);
+        float dealt = pageDamage(i, caster, target, mode, raw);
         target.hurt(createSource(i, caster, type, mode), dealt);
         MagicWork.hit(this, i, caster, target, mode);
     }

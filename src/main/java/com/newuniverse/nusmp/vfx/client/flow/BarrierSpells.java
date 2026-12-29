@@ -399,7 +399,7 @@ final class BarrierSpells extends MagicArt {
 
     /** Barrier Lattice: a honeycomb is laid over the ground from its middle; every half second a ring of cells heaves up from the middle to the rim and presses down. */
     private void lattice(MagicMesh m, float t, float dur, float r) {
-        float cr = 0.82f, on = 1 - smooth((t - dur + 10) / 10);
+        float cr = 0.82f * Math.max(1, r / 6.2f), on = 1 - smooth((t - dur + 10) / 10);      // a wide field has larger cells, not more of them
         int span = (int) (r / (cr * 1.5f)) + 1;
         for (int i = -span; i <= span; i++) for (int j = -5; j <= 5; j++) {
             float x = i * cr * 1.5f, z = (j + (i & 1) * 0.5f) * cr * 1.732f, d = len(x, 0, z); if (d > r - cr * 0.4f) continue;
