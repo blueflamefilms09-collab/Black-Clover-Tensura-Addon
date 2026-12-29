@@ -25,11 +25,14 @@ abstract class DjinnAct {
 
     static DjinnAct of(Djinn d) { return ACTS.get(d); }
 
-    /** The act this state is played with, or null: a Dark Djinn, the classic look and a Djinn without an act keep the shared assembling. */
-    static DjinnAct of(Snap s) {
-        DjinnAct a = s.djinn() == null || s.dark() ? null : ACTS.get(s.djinn());
-        return a != null && DjinnLook.remade(DjinnMeshes.setOf(s.djinn(), false)) ? a : null;
+    /** The act this state is put on and taken off with, or null: the classic look and a Djinn without an act keep the shared assembling. */
+    static DjinnAct equip(Snap s) {
+        DjinnAct a = s.djinn() == null ? null : ACTS.get(s.djinn());
+        return a != null && DjinnLook.remade(DjinnMeshes.setOf(s.djinn(), s.dark())) ? a : null;
     }
+
+    /** The same for what goes on while it is worn (the way to fly, the element in a blow): a Dark Djinn has only its black rukh. */
+    static DjinnAct of(Snap s) { return s.dark() ? null : equip(s); }
 
     // ================================================================ the clock
     /** Ticks since each step began: hugely negative = it has not happened, hugely positive = long done. */
@@ -37,6 +40,8 @@ abstract class DjinnAct {
         static final float NEVER = -1e5f, DONE = 1e5f;
         float now, half, full, off;
         boolean halfGoes, fullGoes;
+        /** The colour of a Dark Djinn's light, or -1. */
+        int dark = -1;
 
         /** {@code t}: ticks since the phase changed; {@code now}: a running clock for what never stops moving. */
         Clock set(int phase, int prev, float t, float now) {
@@ -49,7 +54,10 @@ abstract class DjinnAct {
             return this;
         }
 
-        Clock set(Snap s, long gt, float partial) { return set(s.phase(), s.prev(), Math.max(0f, gt - s.since() + partial), gt % 24000L + partial); }
+        Clock set(Snap s, long gt, float partial) {
+            dark = s.dark() ? DjinnLook.darkGlow(s.djinn().color(), s.djinn().glow()) : -1;
+            return set(s.phase(), s.prev(), Math.max(0f, gt - s.since() + partial), gt % 24000L + partial);
+        }
     }
 
     static final Clock CLOCK = new Clock();
@@ -216,8 +224,9 @@ abstract class DjinnAct {
 
     private static final Pieces PIECES = new Pieces();
 
-    /** Scales the pose (pushed; the caller pops it) to model pixels and takes the body as it is posed. */
-    private Pieces open(PoseStack pose, MultiBufferSource buffers, int light, PlayerModel<?> m, Djinn d, boolean mainRight, float glow, int hide, boolean dark) {
+    /** The whole set of one body: the pieces, then the element. The pose is the model's own. */
+    final void draw(PoseStack pose, MultiBufferSource buffers, int light, PlayerModel<?> m, Djinn d, Clock c, boolean mainRight, boolean detail, float glow, int hide, float beat, boolean fold) {
+        if (c.off > end() && !(c.fullGoes && !c.halfGoes)) return;
         BODY.from(m, mainRight);
         pose.pushPose();
         pose.scale(1f / 16f, 1f / 16f, 1f / 16f);
@@ -228,25 +237,8 @@ abstract class DjinnAct {
         g.light = light;
         g.hide = hide;
         g.glow = glow;
-        g.dark = dark;
-        g.heatRgb = heatRgb();
-        return g;
-    }
-
-    /** Only what this Djinn has behind its back, in the dark set: a Dark Djinn is put together the shared way, with its black rukh. */
-    final void cape(PoseStack pose, MultiBufferSource buffers, int light, PlayerModel<?> m, Djinn d, Clock c, boolean mainRight, boolean detail, float glow, int hide, float beat, boolean fold) {
-        if (c.off > end() || c.full <= 0f) return;
-        Pieces g = open(pose, buffers, light, m, d, mainRight, glow, hide, true);
-        back(g, c, detail, beat, fold);
-        g.pose = null;
-        g.buffers = null;
-        pose.popPose();
-    }
-
-    /** The whole set of one body: the pieces, then the element. The pose is the model's own. */
-    final void draw(PoseStack pose, MultiBufferSource buffers, int light, PlayerModel<?> m, Djinn d, Clock c, boolean mainRight, boolean detail, float glow, int hide, float beat, boolean fold) {
-        if (c.off > end() && !(c.fullGoes && !c.halfGoes)) return;
-        Pieces g = open(pose, buffers, light, m, d, mainRight, glow, hide, false);
+        g.dark = c.dark >= 0;
+        g.heatRgb = g.dark ? c.dark : heatRgb();
         for (Piece p : WORN) {
             if (!detail && (p == Piece.CREST || p == Piece.EARS)) continue;
             Piece k = key(p, mainRight);
@@ -308,10 +300,10 @@ abstract class DjinnAct {
     /** Solid blocks first, light over them. {@code near}: close enough for {@link #worn}. */
     final void element(PoseStack pose, MultiBufferSource buffers, Clock c, boolean own, boolean near) {
         boolean idle = (c.half == Clock.NEVER || c.half > 90f) && (c.full == Clock.NEVER || c.full > 90f) && (c.off == Clock.NEVER || c.off > end());
-        near &= c.half > 0f && !c.halfGoes;
+        near &= c.half > 0f && !c.halfGoes && c.dark < 0;
         if (idle && !near) return;
         for (int pass = 0; pass < 2; pass++) {
-            DjinnSolid x = DjinnSolid.begin(pose, buffers, pass == 1);
+            DjinnSolid x = DjinnSolid.begin(pose, buffers, pass == 1).dark(c.dark);
             if (!idle) element(x, c, own);
             if (near) worn(x, c, own);
         }

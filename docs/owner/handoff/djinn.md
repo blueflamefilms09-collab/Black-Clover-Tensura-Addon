@@ -380,3 +380,21 @@ The owner on the smooth sets: "You went from having a cool looking one to choppy
 - **Seen in the real game** (one player, software renderer, by day): all 36 in the Half Equip and the Full Equip, front, back and from the own eyes (`docs/previews/djinn_armour/dark_armour_game_1..3.jpg`). Not seen: several players, the Dark Djinns' flight, putting on and taking off, a real graphics card.
 - The sparks a Dark Djinn's hand gave off piled up on the chest and hid the armour: gone for all 36 dark sets, as they already were for 23 light ones (`DjinnEngine.trail`). The other 13 light sets lost them on 2026-12-29 (owner: "Sure").
 - Approved by the owner for the merge on 2026-12-28 ("Merge the dark armour").
+
+## The Dark Djinns' entrances (2026-12-29)
+
+The owner: "Sure" to "Should I start on the Dark Djinns' entrances?" (each one its own, after its light Djinn's moves but in black; pictures before anything goes in).
+
+- **REPLACED:** what all 36 Dark Djinns shared when the Half and the Full Equip go on (a flare, a ring, plates flying in).
+  - Baal, Vinea, Amon, Focalor, Zagan and Zepar play their light act (`DjinnAct.equip`), putting on and taking off, with the dark plates; its solid parts are black and its light has the Djinn's dark glow (`DjinnSolid.dark`). They also have that act's sounds.
+  - The 17 customs play their light move (`DjinnMove`), its little pictures black with the glow round them.
+- **NEW:** 13 moves in `djinn/summon_moves.txt` and 13 little pictures in `summon.png` (its free cells) for the Djinns of Magi whose light armour goes on the shared way: Agares, Furfur, Paimon, Vassago, Valefor, Barbatos, Gusion, Vepar, Belial, Dantalion, Glasya-Labolas, Crocell, Alloces. Only the Dark Djinn uses them; the light ones are unchanged.
+- **Fixed:** the few white rukh round a summoned dark weapon are black now. The flash and the motes round a Dark Djinn are its element's shadowed ones. The motes a dark weapon gives off are small and in the Djinn's own colour (leaves for Zagan, Barbatos and Buer); they were white stars, bubbles or snowflakes, whichever its pale colour happened to pick. A rukh (light or black, every rukh in the mod) fades out when it flies closer than two blocks to the camera.
+- **KEPT:** the black rukh that gathers, the dark way to fly, the dark Extreme Magics, all numbers. With `djinnBlockyArmour` or `djinnLookClassic` the plates fly in as before.
+- Cost: the light entrances' (at most 34 pictures of two quads for three seconds, or the act's own bound in `DjinnActTest.noMomentOfAnActIsHeavy`); no entities, no packets, fewer particles than before.
+- Test: `/multiverse djinn dark on`, then `/multiverse djinn phase 1`, `2`, `3` and `0`; pictures: scene `djinn` with `CLIENTSHOT_VIDEO=darkmoves` and `CLIENTSHOT_DJINNS=<id,...>`; offline: `tools/blender/djinn/summon_film.py`.
+
+**Seen in the real client:** half and full equip of all 36, front view and own view (`docs/previews/djinn_armour/dark_entrances_1..6.jpg`); the last film has every change in it.
+**Not seen:** several players at once, taking the dark armour off, the sounds, a real graphics card.
+**Tests:** the targeted sweep (Djinn, visual upgrade, particle, ServerSafetyTest, PerfSourceScanTest) is green: 438 tests, 0 failed.
+**Not merged:** waits for the owner's yes.

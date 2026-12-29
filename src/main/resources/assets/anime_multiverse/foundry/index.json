@@ -399,6 +399,13 @@
    "size": 1.0,
    "tier": 1
   },
+  "censer_cultist": {
+   "anim": "censer_cultist",
+   "glow": 16738846,
+   "height": 2.4,
+   "size": 1.0,
+   "tier": 1
+  },
   "chained_warlock_of_the_spiral_pit": {
    "anim": "lanky__wand-none__auto-auto-auto",
    "glow": 12739435,
@@ -1512,6 +1519,13 @@
    "size": 1.3,
    "tier": 3
   },
+  "lantern_bat": {
+   "anim": "lantern_bat",
+   "glow": 16756794,
+   "height": 1.8,
+   "size": 1.0,
+   "tier": 1
+  },
   "lantern_hall_warlock": {
    "anim": "slim__wand-none__auto-auto-auto",
    "glow": 6316134,
@@ -1616,6 +1630,13 @@
    "height": 2.31,
    "size": 1.0,
    "tier": 4
+  },
+  "marsh_lizardman": {
+   "anim": "marsh_lizardman",
+   "glow": 16753182,
+   "height": 2.3,
+   "size": 1.0,
+   "tier": 1
   },
   "marsh_reed_piper": {
    "anim": "slim__staff-none__auto-auto-auto",
@@ -1784,6 +1805,13 @@
    "height": 2.0,
    "size": 1.0,
    "tier": 3
+  },
+  "oathless_knight": {
+   "anim": "oathless_knight",
+   "glow": 10120191,
+   "height": 2.55,
+   "size": 1.0,
+   "tier": 1
   },
   "obsidian_golem_siegebreaker": {
    "anim": "huge__axe-none__auto-auto-auto",
@@ -2050,6 +2078,13 @@
    "height": 3.09,
    "size": 1.4,
    "tier": 3
+  },
+  "runestone_golem": {
+   "anim": "runestone_golem",
+   "glow": 4573439,
+   "height": 2.85,
+   "size": 1.0,
+   "tier": 1
   },
   "rushlight_hunter": {
    "anim": "lanky__none-bow__auto-auto-auto",
@@ -2750,6 +2785,13 @@
    "height": 2.09,
    "size": 1.25,
    "tier": 2
+  },
+  "warcamp_orc": {
+   "anim": "warcamp_orc",
+   "glow": 16751918,
+   "height": 2.45,
+   "size": 1.0,
+   "tier": 1
   },
   "warden_golem_of_the_sunless_vault": {
    "anim": "huge__hammer-none__auto-auto-auto",

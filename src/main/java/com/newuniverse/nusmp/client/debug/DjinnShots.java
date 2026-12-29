@@ -25,8 +25,8 @@ final class DjinnShots {
     private static final boolean VIDEO = "1".equals(System.getenv("CLIENTSHOT_VIDEO"));
     /** CLIENTSHOT_VIDEO=grand: only the Extreme Magics from the front, a picture of every tick. */
     private static final boolean GRAND = "grand".equals(System.getenv("CLIENTSHOT_VIDEO"));
-    /** CLIENTSHOT_VIDEO=moves: the Half and the Full Equip of each Djinn in a few pictures, slowed down, from the front and from the own eyes, there with a blow. */
-    private static final boolean MOVES = "moves".equals(System.getenv("CLIENTSHOT_VIDEO"));
+    /** CLIENTSHOT_VIDEO=moves: the Half and the Full Equip of each Djinn in a few pictures, slowed down, from the front and from the own eyes, there with a blow; darkmoves: the same as a Dark Djinn, by day. */
+    private static final boolean DARKMOVES = "darkmoves".equals(System.getenv("CLIENTSHOT_VIDEO")), MOVES = DARKMOVES || "moves".equals(System.getenv("CLIENTSHOT_VIDEO"));
     private static final int[][] FILM = MOVES ? new int[][] {{2, 5, 11, 16, 22, 40}, {3, 6, 11, 16, 21, 28, 50}} : GRAND ? new int[][] {{2, 45}, {3, 70}, everyTick(4, 112)} : VIDEO ? new int[][] {everyTick(1, 50), everyTick(2, 50), everyTick(3, 90), everyTick(4, 125), everyTick(0, 45)}   // all four stages: the little Djinn, the Half Equip, the Full Equip, the Extreme Magic (3 s of charge, then the blow)
             : new int[][] {{2, 3, 7, 16}, {3, 5, 9, 11, 16, 24, 34, 60}, {4, 30, 56, 63, 70, 82, 96}, {0, 4, 12, 20, 28, 36}};
     /** CLIENTSHOT_VIDEO=speed: only how heavy the acts are, and a picture of each (commit token [shot-djinn-lag]). */
@@ -55,7 +55,7 @@ final class DjinnShots {
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent e) -> { if (away || far) e.setDistance(away ? 26f : 17f); });
             mc.options.fovEffectScale().set(0.0);                                            // rooted and charging must not zoom the picture
             mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
-            run(mc, p, "gamemode survival @s", "effect give @s minecraft:resistance infinite 4 true", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", DARK ? "time set 3000" : "time set 12900", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule nusmpGodOfOrder false", "weather clear");
+            run(mc, p, "gamemode survival @s", "effect give @s minecraft:resistance infinite 4 true", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", DARK || DARKMOVES ? "time set 3000" : "time set 12900", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule nusmpGodOfOrder false", "weather clear");
             ClientShot.onServer(mc, p, sp -> { for (int i = 0; i < 36; i++) sp.getInventory().items.set(i, i < DjinnItems.allSeals().size() ? new ItemStack(DjinnItems.allSeals().get(i).get()) : ItemStack.EMPTY); });
             return 80;
         }
@@ -114,7 +114,7 @@ final class DjinnShots {
             int view = MOVES ? v % 2 * 2 : v % VIEWS.length;
             String id = ACTS[v / VIEWS.length], n = "system_djinn_act_" + id + VIEWS[v % VIEWS.length];
             if (s-- == 0) {
-                run(mc, p, "multiverse djinn reset " + id, "multiverse djinn grant @s " + id + " bind", VIDEO ? "multiverse djinn phase 0" : "multiverse djinn phase 1");
+                run(mc, p, "multiverse djinn reset " + id, "multiverse djinn grant @s " + id + " bind", DARKMOVES ? "multiverse djinn dark on" : "multiverse djinn phase 0", VIDEO ? "multiverse djinn phase 0" : "multiverse djinn phase 1");
                 if (VIDEO || GRAND || MOVES) ClientShot.onServer(mc, p, sp -> sp.server.tickRateManager().setTickRate(MOVES ? 8f : 5f));
                 mc.options.hideGui = view != 2;                                                  // the own view needs its hands, which hide with the panel
                 mc.options.setCameraType(view == 0 ? CameraType.THIRD_PERSON_FRONT : view == 1 ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
@@ -130,7 +130,7 @@ final class DjinnShots {
                 if (s-- == 0) { p.swing(InteractionHand.MAIN_HAND); return 3; }
                 if (s-- == 0) { ClientShot.shot(mc, n + "9_blow"); return 5; }
             }
-            if (s-- == 0) { run(mc, p, "multiverse djinn release"); return 20; }
+            if (s-- == 0) { run(mc, p, "multiverse djinn phase 0", "multiverse djinn dark off", "multiverse djinn release"); return 20; }
         }
         return GRAND || MOVES ? 0 : flight(mc, p, s);
     }

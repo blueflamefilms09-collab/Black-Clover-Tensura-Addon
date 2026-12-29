@@ -13,19 +13,19 @@ import java.util.Map;
 public final class DjinnLook {
     private DjinnLook() {}
 
-    /** The Djinns whose equip is acted out on the client (client DjinnAct): the shared flare, ring and forging that every other Djinn gets would lie over it. A Dark Djinn keeps them. */
+    /** The Djinns whose equip is acted out on the client (client DjinnAct): the shared flare, ring and forging that every other Djinn gets would lie over it. {@code dark}: whether its spells are too; a Dark Djinn's are drawn the shared way. */
     public static boolean actsItself(Djinn d, boolean dark) { return !dark && d != null && ACTING.contains(d); }
 
     private static final java.util.Set<Djinn> ACTING = java.util.EnumSet.of(Djinn.BAAL, Djinn.VINEA, Djinn.AMON, Djinn.FOCALOR, Djinn.ZAGAN, Djinn.ZEPAR);
 
-    /** The custom Djinns that are called up with a move of their own (client DjinnMove, assets djinn/summon_moves.txt): the shared flare, ring and forging would hide it. A Dark Djinn keeps them. */
-    public static boolean movesItself(Djinn d, boolean dark) { return !dark && d != null && MOVING.contains(d); }
+    /** The custom Djinns that are called up with a move of their own (client DjinnMove, assets djinn/summon_moves.txt): the shared flare, ring and forging would hide it. As a Dark Djinn so are the 13 of Magi without an act. */
+    public static boolean movesItself(Djinn d, boolean dark) { return d != null && (dark ? !ACTING.contains(d) : MOVING.contains(d)); }
 
     private static final java.util.Set<Djinn> MOVING = java.util.EnumSet.of(Djinn.MARCHOSIAS, Djinn.SITRI, Djinn.BIFRON, Djinn.BAEL, Djinn.SHAX, Djinn.BUER, Djinn.ANDREALPHUS, Djinn.KIMARIS, Djinn.AMDUSIAS,
             Djinn.DECARABIA, Djinn.SEERE, Djinn.ANDROMALIUS, Djinn.HAAGENTI, Djinn.FURCAS, Djinn.BALAM, Djinn.CAMIO, Djinn.MURMUR);
 
     /** The Half and the Full Equip of this Djinn show what it is by themselves. */
-    static boolean ownEntrance(Djinn d, boolean dark) { return actsItself(d, dark) || movesItself(d, dark); }
+    public static boolean ownEntrance(Djinn d, boolean dark) { return actsItself(d, false) || movesItself(d, dark); }
 
     public enum Moment { CAST, ZONE, IMPACT, STRIKE }
 

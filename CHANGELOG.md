@@ -1,5 +1,25 @@
 # Changelog
 
+## 7.91.0: character contracts, painted quest book, six new monsters
+
+### Characters
+- **NEW:** shift + right-click a story character for their contract: a notice with their portrait, what you need (grimoire, magic, item or skill, each shown as met or missing), the goal, the reward and a wax seal to press. 36 characters have one. It works with or without FTB Quests and is the only way to take them. Ordinary right-click talks as before.
+- **NEW:** 36 advancements (one per contract) and a quest book chapter, "Contracts", that completes only when a contract is handed in.
+- Off: game rule `animeMultiverseNpcQuests false`. Admins: `/multiverse npcquest status | open <character> | complete <character> | reset <character>`.
+
+### Quest book
+- **NEW:** every chapter has its own painted picture. The Black Clover story is in its own sections (Clover Kingdom, Eye of the Midnight Sun, Spade Kingdom and Devils).
+- **REPLACED:** the "Awaiting the boss" quests of the story arcs: each names the boss that is in the game. Progress is kept. Get it with `/anime_multiverse quests update`.
+
+### Dungeon
+- **NEW:** six monsters with their own bodies and moves on floors 21 to 50: Warcamp Orc, Marsh Lizardman, Oathless Knight, Censer Cultist, Runestone Golem, Lantern Bat. Two advancements. They take the place of six look-alikes; `foundry.newMonsters = false` (server) brings the older ones back.
+- Made by script (models and contract window art), not in Blockbench or Blender.
+
+### Djinn
+- **NEW:** every Dark Djinn has its own entrance for the Half and Full Equip (23 use their light Djinn's moves, 13 are new moves).
+- **REPLACED:** the one shared dark entrance, and the white stars and bubbles of the dark weapons: small motes in the Djinn's colour (Zagan, Barbatos and Buer keep their leaves).
+- **CHANGED:** rukh birds fade out right before the camera.
+
 ## 7.90.0: no more point system, one question per boss, wings that fly
 
 ### Dungeon

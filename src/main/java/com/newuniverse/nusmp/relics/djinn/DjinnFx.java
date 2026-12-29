@@ -101,8 +101,13 @@ final class DjinnFx {
 
     /** Drop-in for {@code RukhFx.spray(l, align(affinity), ..)}: the element's motes, at most 12 a call like the Rukh. */
     static void themed(ServerLevel l, Affinity a, double x, double y, double z, int count, double dx, double dy, double dz, double speed) {
-        if (a != null && typed()) com.newuniverse.nusmp.particle.fx.Fx.spray(l, KEYS[a.ordinal()], FxTone.LIGHT, x, y, z, count, dx, dy, dz, speed);
-        else RukhFx.spray(l, align(a), x, y, z, count, dx, dy, dz, speed);
+        themed(l, a, false, x, y, z, count, dx, dy, dz, speed);
+    }
+
+    /** The same in the shadowed set of motes for a Dark Djinn. */
+    static void themed(ServerLevel l, Affinity a, boolean dark, double x, double y, double z, int count, double dx, double dy, double dz, double speed) {
+        if (a != null && typed()) com.newuniverse.nusmp.particle.fx.Fx.spray(l, KEYS[a.ordinal()], FxTone.of(dark), x, y, z, count, dx, dy, dz, speed);
+        else RukhFx.spray(l, dark ? RukhFx.Alignment.DARK : align(a), x, y, z, count, dx, dy, dz, speed);
     }
 
     /** Drop-in for {@code RukhFx.spray(l, Fx.align(rgb), ..)}: the colour's element, dyed; a Rukh for a colour no Djinn owns. */

@@ -123,7 +123,7 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
         // 5.25.0: the gauntlet's fist sat inside the grip of the real Djinn weapon; while that weapon is in the hand the hand shows the weapon (the vambrace stays)
         boolean realWeapon = p.getMainHandItem().getItem() instanceof com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponItem;
         float a = assembled(s, 3, 8, now);
-        DjinnAct act = DjinnAct.of(s);
+        DjinnAct act = DjinnAct.equip(s);
         move = act == null && hideMask == 0 && p instanceof AbstractClientPlayer ? DjinnMove.playing(p, s, partial) : null;
         if (move != null && s.phase() >= 3) a = DjinnMove.lit();
         boolean weaponLeaves = false;                                       // the act shows the dismissed weapon in the hand itself (DjinnActClient)
@@ -166,11 +166,7 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
             part(pose, buffers, m.rightLeg, d, dark, Piece.GREAVE_R, s, 3, 6, -3f, 14f, -6f, light, now, glow);
             part(pose, buffers, m.leftLeg, d, dark, Piece.GREAVE_L, s, 3, 7, 3f, 14f, -6f, light, now, glow);
             // ---- the back: wings, tail, halo, the piece behind the back
-            DjinnAct cape = dark && DjinnLook.remade(DjinnMeshes.setOf(d, true)) ? DjinnAct.of(d) : null;
-            if (cape != null) {                                             // these six have theirs placed by their act: a Dark Djinn wears it too, without the act itself
-                DjinnActClient.motion(p, partial);
-                cape.cape(pose, buffers, light, m, d, DjinnAct.CLOCK.set(s, gt, partial), mainRight, detail, glow, hideMask, beat(p, st, now), p.isFallFlying() || p.isSwimming());
-            } else if (a != 0f) {
+            if (a != 0f) {
                 wings(pose, buffers, p, m, d, dark, st, a, light, now, glow);
                 if (detail) tail(pose, buffers, p, m, d, dark, st, a, light, now, glow);
                 halo(pose, buffers, m, d, dark, st, a, light, now, glow);

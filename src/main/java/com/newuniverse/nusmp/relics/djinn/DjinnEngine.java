@@ -442,8 +442,9 @@ public final class DjinnEngine {
 
     /** The element's own sound for a step of an acted equip, moving with the player; false for a Djinn that has none. */
     private static boolean actSound(ServerPlayer p, DjinnState s, Djinn d, String step) {
-        if (!DjinnLook.actsItself(d, DarkDjinn.active(s))) return false;
-        p.serverLevel().playSound(null, p, com.newuniverse.nusmp.sound.NUSounds.DJINN_ACTS.get(d.id() + "_" + step).get(), SoundSource.PLAYERS, step.equals("charge") || step.equals("strike") ? 3.0f : 1.0f, 1.0f);      // an Extreme Magic is heard three times as far
+        boolean spell = step.equals("charge") || step.equals("strike");
+        if (!DjinnLook.actsItself(d, spell && DarkDjinn.active(s))) return false;
+        p.serverLevel().playSound(null, p, com.newuniverse.nusmp.sound.NUSounds.DJINN_ACTS.get(d.id() + "_" + step).get(), SoundSource.PLAYERS, spell ? 3.0f : 1.0f, 1.0f);      // an Extreme Magic is heard three times as far
         if (d == Djinn.BAAL && step.equals("strike")) p.serverLevel().playSound(null, p, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 3.0f, 0.8f);      // the bolt lands under the thunder (sounds.json: Minecraft's own)
         return true;
     }
@@ -741,7 +742,7 @@ public final class DjinnEngine {
         Djinn d = s.djinn();
         if (d == null || s.phase() < DjinnPhaseRules.FULL || DjinnLook.actsItself(d, DarkDjinn.active(s))) return;               // its armour carries its own solid element; flat motes would cover it
         ServerLevel l = p.serverLevel();
-        DjinnFx.themed(l, d.affinity(), p.getX(), p.getY() + 1.0, p.getZ(), 3, 0.4, 0.7, 0.4, 0.02);
+        DjinnFx.themed(l, d.affinity(), DarkDjinn.active(s), p.getX(), p.getY() + 1.0, p.getZ(), 3, 0.4, 0.7, 0.4, 0.02);
         DjinnFx.tinted(l, d.color(), p.getX(), p.getY() + 0.2, p.getZ(), 2, 0.3, 0.1, 0.3, 0.0);
     }
 
