@@ -116,3 +116,19 @@ Points for the owner / server (nothing changed here):
 - ultimate_fire: the packets allow 80 ticks and are sent again every 40. The page needs one start time for all 160 ticks (longer life or a start offset in the packet), otherwise the sun starts small again each time. The three pulses are drawn at 0, 10 and 20 as on the server.
 - none of these is a closed space, so Dome.glass is not used.
 - phoenix_flare, calderos, cinder_jab, smoulder_veil and ultimate_fire have no source in the story: original.
+
+## Group 6: two lions and the basic pillar
+| page | call | instead of | ticks |
+|---|---|---|---|
+| excelitius_leonum | FOUR casts, one for each lion, size .6, each with its own foe: start beside the caster at eye height (side offset (k - 1.5) * 1.5, .4 ahead), turned to the foe, len = distance to it | the four FIRE_LION volleys and the small hit shapes | len/1.8 + 17 (24 at 13 blocks) |
+| crimson_lion_king | ONE cast from the server's own start (2 ahead, 1.6 high), len 24, size 2.2*s | the FLAME_1 lion prop (hide it), FLAMEFX_CAST, _BURST, _ZONE | 52 (26 run, 26 burning print) |
+| basic_ignis_columna | ONE zone at the aim, size 2.64*s, 50 ticks. For everybody except Fuegoleon; his page ignis_columna keeps the whirl | FLAMEFX_ZONE, FLAMEFX_BURST | 50 |
+
+- excelitius_leonum: the real shots all start at one point, fly 1.8 a tick and curve to their foe; the drawn lions start up to 2.2 blocks to the side and run straight. The time of the hit is the same (distance / 1.8) within a tick. If two lions have the same foe they stand in each other: give the second one a turn of .3 round the foe. If there is no foe the server sends them 20 blocks ahead: draw them with len 20.
+- crimson_lion_king: the drawn lion follows the same slowing as the damage (1 - (1 - t/26)^3).
+- New model: out/fire_stray (194 faces, 30 boxes, own sheet rows), made by the same script as the others, not in Blender or Blockbench.
+
+## Fire pages still without a drawing
+- purgatory_cremation (Mereoleona): no source for the name, waits for the owner.
+- spirit_channeling: not a fire spell.
+Everybody on the list (Fuegoleon, Leopold, Mereoleona, Magna, Theresia, basic) has all their other pages.

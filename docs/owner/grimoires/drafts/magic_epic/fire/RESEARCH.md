@@ -71,3 +71,8 @@ Group 4 (Magna, Theresia), what is from a source and what is our own:
 - Fireball and Combo Eruption come from the story (side characters, not Vermillions): plain orange fire, no figure. The first bursts like a wet clod, the second swells, goes black and splits.
 - Calderos, Phoenix Flare, Cinder Jab, Smoulder Veil, Crimson Sun Descent: original, only the mod's own page texts were used.
 - Excelitius Leonum and Crimson Lion King are lions by name and text and are not drawn yet: they clash with "no lions" for the basic pages.
+
+## Group 6
+- excelitius_leonum: no source found for the name; the mod's own text ("the spirits of fallen comrades rise as four lions") is drawn: each lion runs its foe down, turns its head back to the caster and goes up as sparks. Original.
+- crimson_lion_king: no source. Original. Lion plainer than Leo Rugiens: lean, scruffy collar, orange, singed feet, no gold.
+- basic_ignis_columna: plain straight pillar for everybody; the whirl stays Fuegoleon's.

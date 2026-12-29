@@ -274,3 +274,10 @@ Left hand rests on the back the whole time.
 | +10 - +24 | arms down | upright |
 
 ## leo_parma, second repair: the move is the same. shining_flame_cross: the move is the same.
+
+## Group 6
+| page | body |
+|---|---|
+| excelitius_leonum | 0-1.6 both arms are thrown forward and up, weight on the front foot; 6-16 arms sink (same move as phoenix_flare) |
+| crimson_lion_king | 0-1.5 the right arm comes down from overhead and points; held to 14; 24 down (same move as salamanders_breath) |
+| basic_ignis_columna | 0-3 right hand up, left hand low behind; held until 14 before the end; down (same move as ignis_columna) |

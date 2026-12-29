@@ -1,0 +1,51 @@
+import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
+import spell_lib as L
+def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
+R['caked'] = ramp('464442 6A6865 868480 9E9B97 B3B0AC C6C3BF DAD7D3')      # grey ash, caked, soot in the cracks
+R['fang'] = ramp('8E8983 B9B4AC D9D5CD ECE9E2 F7F5F0 FFFFFC')              # teeth: the palest there is
+R['gum'] = ramp('35302D 4C4642 645D57 7E766F'); R['glow'] = ramp('6E1804 B8340A F0661C FF9A3C FFC978')
+_paint = L.paint
+def ashen(f, light):
+    if f['mat'] not in ('caked', 'fang', 'gum', 'glow'): return _paint(f, light)
+    h, w = light.shape; g = seed('ash', f['id']); y, x = np.mgrid[0:h, 0:w].astype(float)
+    def soft(k): a = g.random((int(h / k) + 3, int(w / k) + 3)); i, j = (y / k).astype(int), (x / k).astype(int); p, q = y / k - i, x / k - j; return (a[i, j] * (1 - p) + a[i + 1, j] * p) * (1 - q) + (a[i, j + 1] * (1 - p) + a[i + 1, j + 1] * p) * q
+    n = .55 * soft(3.3) + .30 * soft(1.7) + .15 * g.random((h, w)); c = np.abs(soft(4.1) - .5) < .022; ramp = R[f['mat']]
+    k = .12 + .80 * n + (light - .5) * .95 - .14 * (h - 1 - y < 1.2)
+    if f['mat'] == 'fang': k = k * .75 + .30 - .035 * y * (y > h * .55)
+    out = ramp[(np.clip(k, 0, .999) * len(ramp)).astype(int)].copy()
+    if f['mat'] == 'caked': out[c] = R['caked'][0]; hot = c & (soft(5) > .74); out[hot] = R['glow'][1 + (g.random() > .5)]
+    return out
+L.paint = ashen
+
+# ---------------- the grin: two bows of caked ash, hinge along z, lying open with the teeth up; radius 16. 1 = the jaw at +x, 2 = at -x
+g = np.random.default_rng(11)
+model('ash_jaws'); r = bone('root', -1, 0, 0, 0)
+for s in (1, -1):
+    j = bone('jaw' + ('a' if s > 0 else 'b'), r, 0, 0, 0)
+    for i in range(8):
+        b = math.radians(12 + 156 * (i + .5) / 8); wide, high, out = 5 + 2.4 * g.random(), 3.6 + 2 * g.random(), 15.6 + 1.6 * g.random(); X, Z = s * out * math.sin(b), out * math.cos(b); turn = math.degrees(math.atan2(math.cos(b), s * math.sin(b)))
+        box(j, X, -1.5 - g.random(), Z, wide, high, 7.4, 'caked', rot=(0, -turn, 0), art='chip')
+        if i % 2 == s % 2: box(j, X * 1.17, -2.2, Z * 1.17, 3 + 2 * g.random(), 2.6, 4 + 2 * g.random(), 'gum', rot=(0, -turn + 14, 0), art='chip')
+    for i in range(6):
+        if i == (4 if s > 0 else 1): continue      # one is missing
+        f = (i + (.72 if s > 0 else .28) + .16 * (g.random() - .5)) / 6; b = math.radians(16 + 148 * f); X, Z = s * 15 * math.sin(b), 15 * math.cos(b); turn = -math.degrees(math.atan2(math.cos(b), s * math.sin(b))); l = (5.4 + 6.0 * math.sin(math.pi * f)) * (.8 + .4 * g.random()); q = 14 * (g.random() - .5)
+        box(j, X, 1.6, Z, 5.0, 1.8, 5.2, 'gum', rot=(0, turn, q)); box(j, X, 2.4, Z, 4.0, l * .45, 4.4, 'fang', rot=(0, turn, q)); box(j, X * .985, 2.4 + l * .42, Z * .985, 2.8, l * .36, 3.0, 'fang', rot=(0, turn, q)); box(j, X * .96, 2.4 + l * .75, Z * .96, 1.5, l * .28, 1.6, 'fang', rot=(0, turn, q))
+    for i in range(4): b = math.radians(30 + 40 * i); box(j, s * 13.4 * math.sin(b), 1.3, 13.4 * math.cos(b), 1.6, 1, 5.4, 'glow', rot=(0, -math.degrees(math.atan2(math.cos(b), s * math.sin(b))), 0))
+
+# ---------------- ash caked round a body of 8 x 32 x 4 pixels, in three storeys that arrive one after another
+model('ash_crust')
+for n, y0, bs in (('low', 0, ((-3.4, 0, 1.6, 7, 9, 7), (3.8, 0, -1.4, 7, 7.4, 7.4), (0, 0, 4, 6, 5, 5), (.6, 0, -4.4, 7, 5.6, 4.6))), ('mid', 8, ((3.2, 7, 2.2, 6, 8.4, 5.6), (-3.8, 6, -1.8, 6, 9.4, 6), (.4, 8, -3.6, 5.6, 6, 3.4))), ('high', 15, ((-4.4, 14, 1.6, 5.4, 6.4, 6), (4.8, 14.4, -.6, 4.6, 7.6, 5.6), (1.4, 13, 3.2, 5.6, 5, 2.6)))):
+    k = bone(n, -1, 0, y0, 0)
+    for i, (x, y, z, w, h, d) in enumerate(bs): box(k, x, y, z, w, h, d, 'caked', rot=(5 * (i % 3 - 1), 16 * (i - 1), 6 * (i % 2) - 3), art='chip')
+
+# ---------------- clods that fly, each on its own joint, middle at 0
+model('ash_clod')
+for n, bs in (('a', ((0, 0, 0, 6, 4, 5), (1.8, 1.4, .8, 3.4, 3, 3.6))), ('b', ((0, 0, 0, 3.4, 6, 4),)), ('c', ((0, 0, 0, 5, 1.8, 4.4),)), ('d', ((0, -1.6, 0, 3, 3.4, 2.6), (.2, 1.4, 0, 1.8, 3, 1.6)))):
+    k = bone(n, -1, 0, 0, 0)
+    for x, y, z, w, q, d in bs: box(k, x, y - q / 2, z, w, q, d, 'fang' if n == 'd' else 'caked', art=None if n == 'd' else 'chip')
+
+finish(sys.argv[1], 'magic_kit_draft', 512)
+# it falls apart in patches, not all at once: the alpha says which pixels go first
+from PIL import Image
+p = sys.argv[1] + '/magic_kit_draft.png'; im = np.array(Image.open(p)); g = np.random.default_rng(5); n = sum(np.kron(g.random((512 // k, 512 // k)), np.ones((k, k))) * w for k, w in ((8, .45), (4, .35), (2, .2)))
+im[..., 3] = np.where(im[..., 3] > 0, 150 + 105 * np.clip((n - .2) / .6, 0, 1), 0); Image.fromarray(im).save(p)
