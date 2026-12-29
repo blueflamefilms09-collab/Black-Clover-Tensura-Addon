@@ -1258,3 +1258,21 @@ snowball_barrage SNOW_FX1=cast SNOW_FX3=burst
 frostbite_wind SNOW_FX1=cast:22
 snow_avalanche SNOW_FX3=front*3:44
 ultimate_snow SNOW_FX2=hide SNOW_FX3=hide +front~s:262
+@ body book_body
+body_strike BODY_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+bullet_fist BODY_FX1=cast BODY_FX3=burst*2.3
+rapid_barrage BODY_FX1=cast:9 BODY_FX3=burst*3
+body_compression BODY_FX1=cast BODY_FX3=burst
+tendon_sever BODY_FX1=cast BODY_FX3=burst
+hardened_frame BODY_FX3=zone
+tissue_mend BODY_FX2=zone BODY_FX3=burst*2
+leg_spring BODY_FX3=burst BODY_FX2=zone
+quake_stomp BODY_FX2=front BODY_FX3=burst*2
+titan_form BODY_FX2=zone BODY_FX3=front
+flesh_regrowth BODY_FX2=zone BODY_FX3=burst*1.5
+shoulder_tackle BODY_FX1=cast
+pressure_point_jab BODY_FX1=cast BODY_FX3=burst*2.4
+adrenaline_surge BODY_FX3=hide +zone*1.6:60
+second_wind BODY_FX3=zone*3
+titan_shockwave BODY_FX2=front*3
+ultimate_body SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
