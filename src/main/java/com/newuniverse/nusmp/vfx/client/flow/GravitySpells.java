@@ -18,10 +18,10 @@ final class GravitySpells extends MagicArt {
     private static float base;                                                 // how high the ground lies under the drawing's own zero
     /** Seen through his own eyes. */
     static boolean first;
-    /** The two colours of the place: the sky above the horizon and the ground. The game fills them in before it draws. */
+    /** The two colours of the place: the sky above the horizon and the ground under the middle of the drawing ({@link CastSite#ground(float, float, float, int)}). */
     static int sky = 0xFFABC9FF, ground = 0xFF5C8A38;
     /** Whether it is the caster who looks: then the middle of the view stays free. */
-    private static void looks(MagicMesh m) { first = Math.abs(m.eye(0)) + Math.abs(m.eye(2)) < 0.7f && Math.abs(m.eye(1)) < 2; }
+    private static void looks(MagicMesh m) { ground = SITE.ground(0, 0, 0, 0xFF5C8A38); first = Math.abs(m.eye(0)) + Math.abs(m.eye(2)) < 0.7f && Math.abs(m.eye(1)) < 2; }
     @Override String[] pages() { return PAGES; }
     @Override float blow(int spell, float dur) { return switch (PAGES[spell]) { case "demon_king" -> 12; case "heavy_infighting", "heavy_infighting_gladiator" -> 1; case "crushing_weight", "ground_slam", "falling_weight" -> 2; default -> -1; }; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { looks(m); switch (spell) { case 1 -> launched(m, t, dur, len, p); case 5 -> sphere(m, t, dur, len, p); case 10 -> jab(m, t, dur, len); case 15 -> anchor(m, t, dur, len); default -> { return false; } } return true; }

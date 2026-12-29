@@ -108,14 +108,20 @@ final class CastSites {
         return (float) Math.atan2(V.z, V.x);
     }
 
-    /** The colour on the map of the first block under a point, at most three blocks down; 0 = there is none. */
+    /** The colours of the map are brighter than the blocks look, grass and leaves most of all. */
+    private static int tone(int c) {
+        int r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255, k = g > r && g > b ? 195 : 230;
+        return r * k >> 8 << 16 | g * k >> 8 << 8 | b * k >> 8;
+    }
+
+    /** The colour of the first block under a point, at most three blocks down; 0 = there is none. */
     private static int ground(float x, float y, float z) {
         at.transformPosition(V.set(x, y, z));
         double wx = V.x + now.camPos.x, wy = V.y + now.camPos.y + 0.1, wz = V.z + now.camPos.z;
         for (int i = 0; i < 4; i++) {
             var block = now.level.getBlockState(UNDER.set(Mth.floor(wx), Mth.floor(wy) - i, Mth.floor(wz)));
             int c = block.isAir() ? 0 : block.getMapColor(now.level, UNDER).col;
-            if (c != 0) return c;
+            if (c != 0) return tone(c);
         }
         return 0;
     }

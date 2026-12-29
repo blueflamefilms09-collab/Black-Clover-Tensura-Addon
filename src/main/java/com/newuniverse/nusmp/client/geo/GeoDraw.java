@@ -117,6 +117,41 @@ public final class GeoDraw {
         pose.popPose();
     }
 
+    /**
+     * On a player, in vanilla's layer space: the clip {@code base} with two more on top of it, each turned and moved by its weight (0..1), so a body goes from standing to walking to running without a jump.
+     * Sizes come from {@code base} only; a bone it shrinks to nothing is left out with all that hangs on it. Allocation free like {@link #draw}.
+     */
+    public static void drawBlended(PoseStack pose, VertexConsumer vc, GeoModelData m, GeoAnim.Clip base, float t, GeoAnim.Clip a, float ta, float wa, GeoAnim.Clip b, float tb, float wb,
+                                   int light, int overlay, int argb) {
+        pose.pushPose();
+        pose.translate(0f, 24f * PX, 0f);
+        pose.scale(PX, PX, PX);
+        for (GeoModelData.Bone r : m.roots) blended(pose, vc, m, r, null, base, t, a, ta, wa, b, tb, wb, light, overlay, argb);
+        pose.popPose();
+    }
+
+    private static void blended(PoseStack pose, VertexConsumer vc, GeoModelData m, GeoModelData.Bone n, GeoModelData.Bone parent, GeoAnim.Clip base, float t, GeoAnim.Clip a, float ta, float wa,
+                                GeoAnim.Clip b, float tb, float wb, int light, int overlay, int argb) {
+        float x = n.px - (parent == null ? 0f : parent.px), y = -n.py + (parent == null ? 0f : parent.py), z = n.pz - (parent == null ? 0f : parent.pz);
+        float rx = n.rx, ry = n.ry, rz = n.rz, sx = 1f, sy = 1f, sz = 1f;
+        for (int i = 0; i < 3; i++) {
+            float w = i == 0 ? 1f : i == 1 ? wa : wb, at = i == 0 ? t : i == 1 ? ta : tb;
+            GeoAnim.BoneAnim k = w <= 0f ? null : (i == 0 ? base : i == 1 ? a : b).bones.get(n.name);
+            if (k == null) continue;
+            if (k.rotation != null && k.rotation.sampleInto(at, ROT)) { rx += ROT[0] * w; ry += ROT[1] * w; rz += ROT[2] * w; }
+            if (k.position != null && k.position.sampleInto(at, POS)) { x += POS[0] * w; y -= POS[1] * w; z += POS[2] * w; }
+            if (i == 0 && k.scale != null && k.scale.sampleInto(at, SCL)) { sx = SCL[0]; sy = SCL[1]; sz = SCL[2]; }
+        }
+        if (sx < 0.01f || sy < 0.01f || sz < 0.01f) return;
+        pose.pushPose();
+        pose.translate(x, y, z);
+        rotate(pose, rx, ry, rz);
+        if (sx != 1f || sy != 1f || sz != 1f) pose.scale(sx, sy, sz);
+        for (GeoModelData.Cube c : n.cubes) cube(pose, vc, m, n, c, light, overlay, argb);
+        for (GeoModelData.Bone child : n.children) blended(pose, vc, m, child, n, base, t, a, ta, wa, b, tb, wb, light, overlay, argb);
+        pose.popPose();
+    }
+
     /** File rotation (y-up frame, degrees) -> vanilla's ZYX rotation: the file's x and z angles change sign under the y flip. */
     private static void rotate(PoseStack pose, float rx, float ry, float rz) {
         if (rx != 0f || ry != 0f || rz != 0f) pose.mulPose(TURN.rotationZYX(-rz * DEG, ry * DEG, -rx * DEG));

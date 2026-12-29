@@ -15,6 +15,7 @@ final class YamiSpells extends MagicArt {
             HIGH = {0, .5f, 0, -.12f, 0, 0, 0, 0, 0, 0, .5f, 0, 0, 0, 0, 0, .5f, 0};
     @Override String[] pages() { return PAGES; }
     @Override float blow(int spell, float dur) { return BLOW[spell]; }
+    @Override float seek(int spell, int part, float size) { return spell == 12 ? 12 : 0; }
     /** The great cuts turn the world violet for a moment. */
     private static final int NIGHT = 0x12061E, DAY = 0xD6C2F6;
     @Override ScreenColours colours(int spell, float dur) { return switch (spell) { case 17 -> new ScreenColours(6, 22, NIGHT, DAY); case 5 -> new ScreenColours(10, 22, NIGHT, DAY); case 16 -> new ScreenColours(8, 14, NIGHT, DAY); case 1 -> new ScreenColours(4.5f, 12, NIGHT, DAY); default -> null; }; }

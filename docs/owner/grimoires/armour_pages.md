@@ -99,6 +99,8 @@ Today the suit is only the picture of the protection: same strength, same second
 **For the modeler:** the rhinoceros round the player is the summoned rhinoceros of the mod (`beast_spirit_rhino`), see-through and 1.35 times as large. It stands still and turns with the player; its legs do not step. A rhinoceros of its own can replace it in one line (`client/aura/BeastAura`, `RHINO`); then take `off` out of its entry in `tools/gen_armour_policy.py`. Admins can look at it with `/multiverse armour dress <player> rhinoceros_armor <seconds>`.
 Picture (drawn outside the game; row 1 = Unite Equus as before, row 2 = Canis x Equus, row 3 = Rhinoceros Armor): `docs/previews/dressed_pages.png`.
 
+**It has its own model now** (`client/aura/RhinoArmour`, drawn for aura BEAST style 2 when `newLooks.beast` is on; off = the borrowed one as before). The page itself still sends its old short effect: take `off` out of `rhinoceros_armor` in `armour_policy.json` (and its line in `ArmourPolicyTest`) once the owner has said yes; until then `/multiverse armour dress` shows it. Cost for each wearer: 494 faces near, 376 from 16 blocks, 82 from 32, nothing beyond the usual aura distance; no entities, no packets of its own.
+
 ## Sources
 
 `data/anime_multiverse/armour_policy.json` and `armour_limits.json`, `MOVES_RESEARCH.md`, `docs/magic/noelle_forms.md`, `docs/magic/basic_grimoires.md`, `docs/magic/character_spells*.md`, `docs/magic/light_bone_ja.md`, `docs/magic/pages15_batch*.md`, `docs/design/seabed_temple/SEABED_TEMPLE_WIKI_REFERENCE.md`. No wiki was opened for this list. "Not from the anime" means our saved sources call it the mod's own or name no worn armour for that magic; it is not proof that none exists.
