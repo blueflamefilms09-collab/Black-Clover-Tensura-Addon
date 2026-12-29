@@ -144,7 +144,7 @@ black_blade_shadow_strike DARK_SLASH_BLADE=cast:36
 avidya_slash DARKFX_CAST=hide +cast@17:34 !prop
 avidya_wild_slash DARKFX_CAST=hide +cast@12*0.8:42 !prop
 black_hole DARKFX_ZONE=zone:60 !prop
-black_moon DARKFX_ZONE=zone:200 !prop
+black_moon DARKFX_ZONE=front:200 !prop
 dimension_slash DARKFX_CAST=hide DARKFX_BURST=hide +slope@18*1.5:46 !prop
 dimension_slash_equinox DARKFX_CAST=hide DARKFX_BURST=hide +slope@48*2.4:46 !prop
 crescent_barrage DARK_SLASH_BLADE=hide DARKFX_BURST=hide +run@9:36
@@ -205,15 +205,15 @@ volatile_ground EXPLOSION_FX2=zone:112 MAGIC_CIRCLE=hide
 ultimate_explosion FIRE_WILD=hide FLAME_EXPLOSION=hide FIRE_BURST=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide +front~s +frontburst~0:108
 @ dark book_dark
 abyssal_pit DARKFX_ZONE=zone:88 MAGIC_CIRCLE=hide
-black_star DARK_BLACK_HOLE=hide DARKFX_BURST=hide +cast@18:64
+black_star DARK_BLACK_HOLE=hide DARKFX_BURST=hide +cast@18*1.7:64
 eclipse_fall DARK_BLACK_MOON=zone*3:62
-shadow_embrace DARKFX_ZONE=zone
+shadow_embrace DARKFX_ZONE=front
 void_snare DARK_BLACK_HOLE=feet*1.5
 umbral_lance DARK_THRUST=hide DARKFX_BURST=hide +cast@24>:34
 midnight_wave DARK_SLASH_AVIDYA=hide +run@14:34
 devouring_shade DARK_BLACK_HOLE=hide +run@6:38
 black_crescent_moon DARK_SLASH_AVIDYA=hide DARK_SLASH_DIMENSION=hide DARK_BLACK_MOON=hide +run@22*3:46
-ultimate_dark DARKFX_ZONE=hide DARK_BLACK_MOON=hide DARKFX_BURST=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~-40:110
+ultimate_dark DARKFX_ZONE=hide DARK_BLACK_MOON=hide DARKFX_BURST=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-40:110
 black_hole_collapse DARKFX_ZONE=zone:104 DARKFX_BURST=hide !prop
 @ gravity book_gravity
 demon_king GRAVITY_FX2=front:120 MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide
