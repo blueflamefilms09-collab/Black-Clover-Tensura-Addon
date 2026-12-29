@@ -429,6 +429,7 @@ public class NUSMP {
             modEventBus.addListener(com.newuniverse.nusmp.client.RougeCatLayer::addLayers);                            // 0.48: the Genesis Demon-Slayer's 3D model and shaders
             com.newuniverse.nusmp.client.remodel.RemodelRenderers.init(modEventBus);                       // the art-kit renderers of every remodelled mob (lowest priority: they replace the old renderers above, which stay as legacy)
             com.newuniverse.nusmp.client.playermodel.PlayerModelRegistry.init(modEventBus);                  // 1.94.0: the player-model kit: every person of the arcs, the Zogratis family, the Avatars and the Hub on the vanilla player model (registered after the remodel's, so it is the last renderer of those types)
+            com.newuniverse.nusmp.client.playermodel.PlayerModelRegistry.extend(com.newuniverse.nusmp.client.exam.ExamPersonBody::register);      // the people of the exam
             com.newuniverse.nusmp.client.playermodel.PlayerModelRegistry.extend(com.newuniverse.nusmp.client.corpse.CorpseClient::registerLooks);      // 3.7.1: the new looks of Jimmy, Alfredo and Carl are registered INSIDE the kit's own listener, after its dungeon puppets (the two LOWEST listeners ran in constructor order and the kit's won: docs/magic/rades_cast_fix.md)
             com.newuniverse.nusmp.client.perf.PerfClient.init(modEventBus, modContainer);                       // 1.99.0: performance pass: anime_multiverse/performance-client.toml, /anime_multiverse perf, the client probe
             com.newuniverse.nusmp.client.vupgrade.godb.GodBUpgrade.init(modEventBus, modContainer);              // 1.102.0: visual upgrade of the God melee weapons (slice god_melee_b): anime_multiverse/visualupgrade-god_melee_b-client.toml, ambient particles
@@ -477,6 +478,7 @@ public class NUSMP {
         com.newuniverse.nusmp.multiverse.KnightSystemSelfTests.register();
         com.newuniverse.nusmp.multiverse.ClassRulesBoot.register();                                              // 7.24.0: the social class numbers
         com.newuniverse.nusmp.wizard.tower.TowerLife.register(NeoForge.EVENT_BUS);                               // 7.26.0: the great Grimoire Tower
+        com.newuniverse.nusmp.exam.ExamBoot.init(modEventBus, modContainer);                                     // the Magic Knights Entrance Exam
         com.newuniverse.nusmp.wizard.TowerBoot.register();                                                       // 7.25.0: the shelves of the Chosen Path
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.wizard.WizardLibrary::onServerTick);             // 1.11.0: the flying books
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.wizard.WizardLibrary::onBreak);

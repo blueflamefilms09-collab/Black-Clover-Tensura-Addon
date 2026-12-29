@@ -1320,3 +1320,14 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - ADMIN / TEST: `/anime_multiverse colourswitch` (own screen only). `MagicArtsTest.theScreenTurnsOnceAndBack`.
 - The hand and the menus keep their colours. With a shader pack (Iris) it has not been looked at.
 - SEEDS: with a magic's new look off, an effect gets back what its seed said (roots, dice, words) and the older shape of Sand, Mist, Magma, Explosion, Storm, Steel and Sword (`SpellArts.plain`).
+
+## Magic Knights Entrance Exam, slice 5a and 5b (package `exam/`; plan: `docs/owner/wizard_tower_pack/04_EXAM.md`)
+- NEW: `/multiverse exam` opens the exam in one of four copies of the coliseum in the arena dimension (built once, 2,000 blocks a tick at most, from `coliseum.bin`). The duel: one of seven rivals (Sekke, Salim, Klaus, Leopold, Magna, Luck, Yuno; never the same twice), as strong as the player, casts the real pages of a real grimoire. Whoever is at one point of health first has lost; nobody dies.
+- NEW: the nine captains on their balcony, their hands, the result screen, one squad to choose, the stars once, and Yami's last question (a minute on your feet) when no hand goes up. Until the four small tests exist (slice 5c), the duel is the whole exam: it alone gives up to 40 of 100 points and the hand of the Black Bull at a win.
+- KEPT: health, magicule, effects and tools are given back after the duel. Items cannot be dropped in the coliseum. Leaving, a restart or a death ends it without a penalty and brings the player home.
+- SETTINGS: `anime_multiverse/exam-server.toml` (`exam.enabled` false = no exam, no "Applicant" label, nothing built). Players who had a grimoire before count as knights.
+- ADMIN: `/multiverse exam start <player> [test] | skip <player> | score <5 numbers> | pass <player> <squad> | squad <player> <squad or none> | reset <player> | rival <player> <name> | stopall | coliseum rebuild <1-4>`.
+- COST: at most 4 exams of 8 players; for each player one rival, for each exam nine still captains (at most 17 people in one place). Damage events ask one hash map. One packet per player and exam (the result). The screen: under 400 quads.
+- STAND-INS until their own looks are made: Sekke wears Finral's, Salim Gauche's, Rill Kiato's, Kaiser Marx's.
+- Self-tests: `exam.rules`, `exam.session`, `exam.build`. Pure: `ExamRulesTest`.
+- LIMITS: a healing spell or a push from a friend beside the ring is not blocked. A tool that breaks through something else than a blow (a bow at its last shot) is not given back.
