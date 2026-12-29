@@ -32,7 +32,7 @@ public final class ExamDirector {
     private ExamDirector() {}
 
     private static final Logger LOG = LogUtils.getLogger();
-    static final List<Test> ALL = List.of(Test.DUEL);
+    static final List<Test> ALL = List.of(Test.values());
     private static final int NEAR = 32, MAX_WAITING = 64;
 
     private static final ExamSession[] RUNNING = new ExamSession[ExamPlace.COPIES];
@@ -144,6 +144,8 @@ public final class ExamDirector {
     /** Takes one player out of an exam; {@code p} is null when they are gone for good. */
     static void drop(ExamSession s, Seat seat, ServerPlayer p) {
         if (seat.duel != null) { seat.duel.close(p); seat.duel = null; }
+        ExamSession.closeTask(seat, p);
+        if (p != null) ExamNet.send(p, ExamNet.State.OVER);
         s.seats.remove(seat.id);
         BY_PLAYER.remove(seat.id, s);
         if (p != null && !(p instanceof FakePlayer) && ArcArena.in(p) && ExamPlace.copyAt(p.getX(), p.getZ()) >= 0) ArcArenaTravel.leave(p);
@@ -222,9 +224,24 @@ public final class ExamDirector {
 
     static String forced(UUID id) { return FORCED.remove(id); }
 
-    static void onCast(ServerPlayer p) { ExamBook.countCast(p); }
+    static void onCast(ServerPlayer p) {
+        ExamBook.countCast(p);
+        if (task(p.getUUID()) instanceof ExamTask.Growing g) g.spell(p);
+    }
 
-    static void wallHit(ExamRivalEntity wall, float damage) { }
+    /** The small test this player is in now, or null. */
+    static ExamTask task(UUID id) {
+        ExamSession s = sessionOf(id);
+        ExamSession.Seat seat = s == null ? null : s.seats.get(id);
+        return seat == null ? null : seat.task;
+    }
+
+    static void act(ServerPlayer p, int what) {
+        if (what == ExamNet.READY) ready(p);
+        else if (what == ExamNet.SHOOT && task(p.getUUID()) instanceof ExamTask.Marks m) m.shoot(p);
+    }
+
+    static void wallHit(ExamRivalEntity wall, float damage) { if (task(wall.foe()) instanceof ExamTask.Wall w && w.wall == wall) w.hit(damage); }
 
     // ---------------------------------------------------------------- the tick
     static void tick(MinecraftServer server) {

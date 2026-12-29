@@ -79,6 +79,60 @@ class ExamRulesTest {
         }
     }
 
+    /** Nothing of the coliseum stands in the way of the flight, the wall and the marks. */
+    @Test
+    void theTestsHaveRoom() {
+        TowerPlan t = TowerPlan.read(ExamRules.PLACE);
+        double[] was = null;
+        for (int i = 0; i <= ExamRules.RINGS; i++) {
+            double[] r = ExamRules.flightRing(i % ExamRules.RINGS);
+            for (int k = 0; was != null && k <= 40; k++) for (int up = -3; up <= 3; up++) {
+                String n = t.name((int) Math.floor(was[0] + (r[0] - was[0]) * k / 40), (int) (ExamRules.FLOOR + was[1] + (r[1] - was[1]) * k / 40) + up, (int) Math.floor(was[2] + (r[2] - was[2]) * k / 40));
+                assertTrue(n.isEmpty() || n.equals("minecraft:air"), n + " between the rings " + (i - 1) + " and " + i);
+            }
+            was = r;
+        }
+        for (int ring = 0; ring < ExamRules.MAX_PLAYERS; ring++) for (int m = 0; m < ExamRules.MARKS; m++) for (int s = 0; s < 900; s += 3) {
+            double[] p = ExamRules.mark(m, s, ring), r = ExamRules.ring(ring);
+            assertTrue(p[1] > 1.4 && Math.hypot(p[0], p[2]) < 15, "a mark flies too far or into the sand");
+            String n = t.name((int) Math.floor(r[0] + p[0]), ExamRules.FLOOR + (int) p[1], (int) Math.floor(r[1] + p[2]));
+            assertTrue(n.isEmpty() || n.equals("minecraft:air"), n + " in the way of a mark of ring " + ring);
+        }
+    }
+
+    @Test
+    void aRingIsFlownThroughAndNotJumped() {
+        for (int i = 0; i < ExamRules.RINGS; i++) {
+            double[] r = ExamRules.flightRing(i), a = {r[0] - r[3] / 2, r[1], r[2] - r[4] / 2}, b = {r[0] + r[3] / 2, r[1] + 1, r[2] + r[4] / 2};
+            assertTrue(ExamRules.through(i, a, b, 1.6) && ExamRules.through(i, b, a, 1.6));
+            assertFalse(ExamRules.through(i, a, b, 0.9));                                       // too far for one tick
+            a[1] += 4; b[1] += 4;
+            assertFalse(ExamRules.through(i, a, b, 1.6));                                       // over it
+        }
+    }
+
+    @Test
+    void theWallTheMarksAndTheSeed() {
+        assertEquals(List.of(0, 1, 2, 3, 4, 5), java.util.stream.DoubleStream.of(59, 60, 99, 100, 129, 130).mapToObj(h -> ExamRules.wallRings(h, 100)).toList());
+        assertEquals(0, ExamRules.wallRings(0, 0));
+        assertEquals(10, ExamRules.leastPar(25000), 1e-9);
+        double[] eye = {0, 1.6, 7}, m = ExamRules.mark(3, 200, 2), d = {m[0] - eye[0], m[1] - eye[1], m[2] - eye[2]};
+        double l = Math.sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+        double[] look = {d[0] / l, d[1] / l, d[2] / l};
+        int only = (1 << ExamRules.MARKS) - 1 & ~(1 << 3);
+        assertEquals(3, ExamRules.shot(eye, look, 200, 0, 2, only));
+        assertEquals(3, ExamRules.shot(eye, look, 206, 6, 2, only));
+        assertEquals(-1, ExamRules.shot(eye, look, 200, 0, 2, only | 1 << 3));
+        assertEquals(-1, ExamRules.shot(eye, new double[]{0, 0, 1}, 200, 4, 2, 0));
+        Random dice = new Random(3);
+        ExamRules.Seed good = new ExamRules.Seed(dice::nextInt), greedy = new ExamRules.Seed(dice::nextInt);
+        int ticks = 0;
+        while (good.step < ExamRules.STEPS && ticks < 1200) { good.tick(good.thirsty); ticks++; }
+        assertTrue(good.step == ExamRules.STEPS && ticks < 800, "a careful player needs " + ticks + " ticks");
+        for (int i = 0; i < 1200; i++) greedy.tick(true);
+        assertTrue(greedy.step <= 1, "who only pours stays small: " + greedy.step);
+    }
+
     /** Each captain stands on something, with room for a body. */
     @Test
     void theCaptainsHaveAFloor() {

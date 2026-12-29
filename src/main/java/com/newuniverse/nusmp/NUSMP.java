@@ -318,6 +318,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.greed.GreedClient.init(modEventBus);      // 3.85.0 Black Sword Greed: the form key, the starvation vignette and the HUD
             com.newuniverse.nusmp.client.avatarpath.AvatarPathClient.init(modEventBus);   // Creator of Avatars: focus input and the Return key
             com.newuniverse.nusmp.client.neworder.OrderClient.init(modEventBus);      // New Order / Themis: the rule wheel, its key and the seals on the screen
+            com.newuniverse.nusmp.client.exam.ExamClient.init(modEventBus);                                        // the exam's line, cards, rings, wall, marks and pot
             com.newuniverse.nusmp.client.ofa.OfaClient.init(modEventBus);
             com.newuniverse.nusmp.client.hchh.HchhClient.init(modEventBus);
             com.newuniverse.nusmp.client.weaponpage.WeaponPageClient.init();      // the Weapon page of the Codex: keeps the one page the server sends, sends the clicks

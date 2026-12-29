@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.exam;
 
 import com.newuniverse.nusmp.arc.arena.ArcArena;
+import com.newuniverse.nusmp.avatar.TensuraBridge;
 import com.newuniverse.nusmp.exam.ExamRules.Test;
 import com.newuniverse.nusmp.quests.NusmpEvents;
 import net.minecraft.ChatFormatting;
@@ -29,6 +30,10 @@ final class ExamSession {
         boolean ready, done, last, graded;
         int away, hands;
         ExamDuel duel;
+        ExamTask task;
+        /** Magicules before the small test: the seed drinks, the exam gives back. */
+        double mana;
+        String told = "";
 
         Seat(UUID id, int ring) { this.id = id; this.ring = ring; }
     }
@@ -92,7 +97,8 @@ final class ExamSession {
             case RESULT -> { grade(); if (clock <= 0) go(Phase.OVER, 0); }
             default -> { }
         }
-        if (phase.ordinal() >= Phase.CARD.ordinal() && level.getGameTime() % 10 == 0) all(p -> hold(p));
+        if (phase.ordinal() >= Phase.CARD.ordinal() && level.getGameTime() % 10 == 0) all(this::hold);
+        if (level.getGameTime() % 5 == 0) for (Seat s : seats.values()) { ServerPlayer p = player(s); if (p != null) tell(s, p); }
     }
 
     /** Nobody leaves the coliseum by falling or flying over the wall. */
@@ -153,7 +159,10 @@ final class ExamSession {
             ServerPlayer p = player(s);
             if (p == null) continue;
             ExamDirector.put(p, level, middle(s).add(0, 0, 7), 180f);
-            if (test() == Test.DUEL) duel(s, p);
+            if (test() == Test.DUEL) { duel(s, p); continue; }
+            s.mana = TensuraBridge.magicule(p);
+            s.task = ExamTask.of(test(), level, copy, middle(s), s.ring, p);
+            s.task.start(p);
         }
     }
 
@@ -170,17 +179,60 @@ final class ExamSession {
             if (s.done) continue;
             ServerPlayer p = player(s);
             if (s.duel != null) duelTick(s, p);
+            else if (s.task != null) taskTick(s, p);
             else s.done = true;
         }
         if (!everybody(s -> s.done)) return;
         if (phase == Phase.LAST) result(); else next();
     }
 
+    private void taskTick(Seat s, ServerPlayer p) {
+        ExamTask t = s.task;
+        if (p != null && p.level() == level) {
+            t.age++;
+            t.tick(p);
+        }
+        if (t.done || clock <= 0) endTask(s, p);
+    }
+
+    /** The points of the test, and out of it with the magicules of before. */
+    private void endTask(Seat s, ServerPlayer p) {
+        s.percent[test().ordinal()] = s.task.percent();
+        s.done = true;
+        closeTask(s, p);
+        if (p != null) p.sendSystemMessage(Component.literal(test().title + ": " + Math.round(test().max * s.percent[test().ordinal()] / 100) + " of " + test().max + " points.").withStyle(ChatFormatting.GREEN));
+    }
+
+    static void closeTask(Seat s, ServerPlayer p) {
+        if (s.task == null) return;
+        s.task.close(p);
+        s.task = null;
+        if (p == null) return;
+        double lost = s.mana - TensuraBridge.magicule(p);
+        if (lost > 0) TensuraBridge.refundMagicule(p, lost);
+    }
+
+    /** What the player's screen shows: sent only when it changes (the seconds do), at most four times a second. */
+    private void tell(Seat s, ServerPlayer p) {
+        Test t = test();
+        int left = phase == Phase.CARD || phase == Phase.RUN ? Math.max(0, (clock + 19) / 20) : 0, a = 0, b = 0, c = 0;
+        if (s.duel != null) {
+            left = s.duel.secondsLeft();
+            a = Math.round(100 * s.duel.rival.getHealth() / s.duel.rival.getMaxHealth());
+            b = s.duel.countdown();
+            c = s.duel.last ? ExamRules.RIVALS.size() : ExamRules.RIVALS.indexOf(s.duel.who);
+        } else if (s.task != null) { a = s.task.a; b = s.task.b; c = s.task.c; }
+        else if (phase == Phase.CARD) a = s.ready ? 1 : 0;
+        int shown = t == null || phase == Phase.RUN && s.done ? 9 : t.ordinal();
+        String now = phase + "|" + shown + "|" + left + "|" + a + "|" + (s.task instanceof ExamTask.Marks ? 0 : b) + "|" + c;
+        if (now.equals(s.told)) return;
+        s.told = now;
+        ExamNet.send(p, new ExamNet.State(List.of(phase.ordinal(), shown, left, copy, s.ring, a, b, c)));
+    }
+
     private void duelTick(Seat s, ServerPlayer p) {
         ExamDuel d = s.duel;
         d.tick(p);
-        if (p != null && d.won == null && level.getGameTime() % 20 == 0) p.displayClientMessage(Component.literal(d.countdown() > 0 ? d.who.name() + " in " + d.countdown() : d.who.name() + ": "
-                + Math.round(100 * d.rival.getHealth() / d.rival.getMaxHealth()) + " %   time " + d.secondsLeft() / 60 + ":" + String.format("%02d", d.secondsLeft() % 60)).withStyle(ChatFormatting.GOLD), true);
         if (d.won == null) return;
         s.done = true;
         s.duel = null;
@@ -236,10 +288,13 @@ final class ExamSession {
 
     /** Takes everything of this exam out of the place. */
     void clear() {
-        for (Seat s : seats.values()) if (s.duel != null) { s.duel.close(player(s)); s.duel = null; }
+        for (Seat s : seats.values()) {
+            if (s.duel != null) { s.duel.close(player(s)); s.duel = null; }
+            closeTask(s, player(s));
+        }
         captains.forEach(ExamRivalEntity::discard);
         captains.clear();
     }
 
-    int entities() { return captains.size() + (int) seats.values().stream().filter(s -> s.duel != null).count(); }
+    int entities() { return captains.size() + (int) seats.values().stream().filter(s -> s.duel != null || s.task != null).count(); }
 }

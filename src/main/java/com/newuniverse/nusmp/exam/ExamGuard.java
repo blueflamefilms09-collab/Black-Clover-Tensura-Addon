@@ -4,6 +4,8 @@ import com.newuniverse.nusmp.avatar.cast.SimulatedPlayerCaster;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
@@ -11,6 +13,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.living.ArmorHurtEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerDestroyItemEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -29,6 +32,7 @@ final class ExamGuard {
         bus.addListener(EventPriority.HIGHEST, ExamGuard::onDeath);
         bus.addListener(EventPriority.HIGHEST, ExamGuard::onTotem);
         bus.addListener(EventPriority.HIGHEST, ExamGuard::onToss);
+        bus.addListener(EventPriority.HIGHEST, ExamGuard::onUse);
         bus.addListener((ArmorHurtEvent e) -> { if (ExamDuel.of(e.getEntity().getUUID()) != null) e.setCanceled(true); });
         bus.addListener((PlayerDestroyItemEvent e) -> { ExamDuel d = ExamDuel.of(e.getEntity().getUUID()); if (d != null && !e.getOriginal().isEmpty()) d.broken.add(e.getOriginal().copyWithCount(1)); });
     }
@@ -80,6 +84,14 @@ final class ExamGuard {
     }
 
     static void onTotem(LivingUseTotemEvent e) { if (inside(e.getEntity()) && !real(e.getSource())) e.setCanceled(true); }
+
+    /** The pot of the seed. */
+    static void onUse(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(ExamDirector.task(p.getUUID()) instanceof ExamTask.Growing g) || !g.pot.equals(e.getPos())) return;
+        if (e.getHand() == InteractionHand.MAIN_HAND) g.use();
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.CONSUME);
+    }
 
     static void onToss(ItemTossEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayer p) || !ExamDirector.inside(p.getUUID()) || e.isCanceled()) return;

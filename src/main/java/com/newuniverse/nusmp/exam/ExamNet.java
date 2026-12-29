@@ -24,6 +24,23 @@ public final class ExamNet {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    public static final int READY = 0, SHOOT = 1;
+
+    /** Phase, test (9: none), seconds left, copy, ring, and three numbers of the test ({@link ExamTask}). */
+    public record State(List<Integer> v) implements CustomPacketPayload {
+        static final State OVER = new State(List.of(ExamSession.Phase.OVER.ordinal(), 9, 0, 0, 0, 0, 0, 0));
+        public static final Type<State> TYPE = new Type<>(id("exam_state"));
+        public static final StreamCodec<FriendlyByteBuf, State> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(8)), State::v, State::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** {@link #READY} or {@link #SHOOT}: where the player looks is read on the server. */
+    public record Act(int what) implements CustomPacketPayload {
+        public static final Type<Act> TYPE = new Type<>(id("exam_act"));
+        public static final StreamCodec<FriendlyByteBuf, Act> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Act::what, Act::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** The squad whose hand is taken, 0 to 8. */
     public record Choose(int squad) implements CustomPacketPayload {
         public static final Type<Choose> TYPE = new Type<>(id("exam_squad"));
@@ -36,6 +53,8 @@ public final class ExamNet {
     static void register(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("1").optional();
         r.playToClient(Result.TYPE, Result.CODEC, (m, ctx) -> ctx.enqueueWork(() -> com.newuniverse.nusmp.client.exam.ExamResultScreen.open(m)));
+        r.playToClient(State.TYPE, State.CODEC, (m, ctx) -> ctx.enqueueWork(() -> com.newuniverse.nusmp.client.exam.ExamClient.state(m.v())));
+        r.playToServer(Act.TYPE, Act.CODEC, (m, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) ExamDirector.act(p, m.what()); }));
         r.playToServer(Choose.TYPE, Choose.CODEC, (m, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) ExamDirector.choose(p, m.squad()); }));
     }
 

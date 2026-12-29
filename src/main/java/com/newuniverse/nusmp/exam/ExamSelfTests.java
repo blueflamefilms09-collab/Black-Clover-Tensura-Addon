@@ -17,6 +17,7 @@ final class ExamSelfTests {
     static void register() {
         SelfTests.register("exam.rules", ExamSelfTests::rules);
         SelfTests.register("exam.session", ExamSelfTests::session);
+        SelfTests.register("exam.tests", ExamSelfTests::tests);
         SelfTests.register("exam.build", ExamSelfTests::build);
     }
 
@@ -79,6 +80,43 @@ final class ExamSelfTests {
             d.close(p);
             ExamBook.write(p, t -> { for (String k : java.util.List.copyOf(t.getAllKeys())) t.remove(k); });
         }
+    }
+
+    /** The four small tests with a stand-in: a ring flown, a wall hit, a mark shot, a seed fed, and nothing left behind. */
+    private static Result tests(MinecraftServer server) {
+        ServerLevel arena = server.getLevel(ArcArena.DIMENSION);
+        if (arena == null) return Result.fail("no arena dimension");
+        Vec3 mid = ExamPlace.at(3, 0, 0, 0);
+        ServerPlayer p = player(arena, "exam_tests", mid);
+        ExamTask.Rings rings = new ExamTask.Rings(arena, 3, mid);
+        double[] r = ExamRules.flightRing(0);
+        for (int i = -2; i <= 2; i++) {
+            Vec3 at = ExamPlace.at(3, r[0] + r[3] * (i + 0.5) * 0.4, r[1] - 0.9, r[2] + r[4] * (i + 0.5) * 0.4);
+            p.setPos(at);
+            rings.tick(p);
+        }
+        rings.close(p);
+        if (rings.a != 1) return Result.fail("flown through the first ring, " + rings.a + " counted");
+        ExamTask.Wall wall = new ExamTask.Wall(arena, 3, mid, p);
+        try {
+            for (int hit = 0; hit < 2; hit++) {
+                var blow = new LivingDamageEvent.Pre(wall.wall, new DamageContainer(arena.damageSources().playerAttack(p), 0));
+                blow.setNewDamage(1000 + 400 * hit);
+                ExamGuard.onDamage(blow);
+                if (blow.getNewDamage() != 0) return Result.fail("the wall was hurt");
+                wall.hit(1000 + 400 * hit);                                              // the stand-in sits in no exam, so the guard finds no test for it
+                for (int i = 0; i < ExamRules.HIT_TICKS; i++) wall.tick(p);
+            }
+            if (wall.b != 5) return Result.fail("a hit of 140 percent broke " + wall.b + " rings");
+        } finally { wall.close(p); }
+        if (!wall.wall.isRemoved()) return Result.fail("the wall is still there");
+        ExamTask.Growing seed = new ExamTask.Growing(arena, 3, mid, p);
+        try {
+            if (arena.getBlockState(seed.pot).isAir()) return Result.fail("no pot");
+            seed.use();
+            for (int i = 0; i < 1000 && !seed.done; i++) { if (seed.b == 1) seed.spell(p); seed.tick(p); }
+        } finally { seed.close(p); }
+        return seed.a == ExamRules.STEPS && arena.getBlockState(seed.pot).isAir() ? Result.ok("ring, wall and seed work and leave nothing behind") : Result.fail("the seed reached step " + seed.a);
     }
 
     /** A second and a half of building: it moves on, keeps to its budget and puts what the plan says. */
