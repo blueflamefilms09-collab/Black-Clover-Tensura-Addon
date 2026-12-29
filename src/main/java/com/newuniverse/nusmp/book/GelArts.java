@@ -235,6 +235,7 @@ public final class GelArts {
         p.addEffect(new MobEffectInstance(MobEffects.JUMP, ticks, 1));
         b.castCircle(p, 1f);
         VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.GEL_FX3, p, p.position().add(0, 1, 0), COLOR, 30, 1.2f);
+        VfxSpawn.extra(p.serverLevel(), com.newuniverse.nusmp.vfx.SpellArts.now(), com.newuniverse.nusmp.vfx.SpellLooks.ZONE, p, p.position(), ticks, 1.2f);      // the new look is worn as long as the skin holds
         return true;
     }
 
