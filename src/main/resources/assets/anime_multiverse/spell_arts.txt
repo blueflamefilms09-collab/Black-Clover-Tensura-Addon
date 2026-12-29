@@ -727,7 +727,7 @@ mine_trap ASH_FX2=zone*1.636:40 ASH_FX3=zone*2.5:30 MAGIC_CIRCLE_EXPLOSION=hide
 ash_absorbing_formation ASH_FX2=zone*1.5
 revelation_of_the_cowardly ASH_FX3=zone*32:44
 ash_lash ASH_FX1=cast
-ash_step ASH_FX1=cast
+ash_step ASH_FX1=cast:22
 ash_barricade EARTH_SPIKES=front*1.25:160
 ash_sentinels MAGIC_CIRCLE=hide ASH_FX3=hide +zone*3.5:100
 ash_storm ASH_FX3=zone*3
