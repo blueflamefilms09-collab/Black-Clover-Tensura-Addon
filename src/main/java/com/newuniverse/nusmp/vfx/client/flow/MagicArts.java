@@ -105,7 +105,8 @@ final class MagicArts {
         Map.entry("gel", GelSpells::new),
         Map.entry("ice_wedge", IceWedgeSpells::new),
         Map.entry("curse_warding", CurseWardingSpells::new),
-        Map.entry("spike", SpikeSpells::new));
+        Map.entry("spike", SpikeSpells::new),
+        Map.entry("mud", MudSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];
