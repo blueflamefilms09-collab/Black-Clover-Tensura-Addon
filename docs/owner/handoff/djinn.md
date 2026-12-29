@@ -397,7 +397,7 @@ The owner: "Sure" to "Should I start on the Dark Djinns' entrances?" (each one i
 **Seen in the real client:** half and full equip of all 36, front view and own view (`docs/previews/djinn_armour/dark_entrances_1..6.jpg`); the last film has every change in it.
 **Not seen:** several players at once, taking the dark armour off, the sounds, a real graphics card.
 **Tests:** the targeted sweep (Djinn, visual upgrade, particle, ServerSafetyTest, PerfSourceScanTest) is green: 438 tests, 0 failed.
-**Not merged:** waits for the owner's yes.
+**Merged:** the owner said yes (both sections of 2026-12-29).
 
 ## The 13 light entrances (2026-12-29)
 
@@ -406,4 +406,4 @@ Agares, Furfur, Paimon, Vassago, Valefor, Barbatos, Gusion, Vepar, Belial, Danta
 **Cost:** the same per player as the 17 that already moved. **Test:** `/multiverse djinn grant @s <id> bind`, then the Half and Full Equip.
 **Seen in the real client:** half and full equip of all 13 by day, the own view of 6 (`docs/previews/djinn_armour/light_entrances_1..2.jpg`). **Not seen:** sounds, taking off, several players.
 **Tests:** Djinn, ServerSafetyTest and PerfSourceScanTest green. The full sweep and server smoke test were not run here.
-**Not merged:** waits for the owner's yes.
+**Merged:** the owner said yes (both sections of 2026-12-29).
