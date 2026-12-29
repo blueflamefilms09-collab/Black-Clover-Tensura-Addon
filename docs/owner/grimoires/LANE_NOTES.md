@@ -1377,3 +1377,17 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - NOT BUILT: the crowd on the stands, watching a running exam, the Tower Keeper who takes you there, birds in the way, the robes of the other eight squads, own looks for Sekke, Salim, Rill and Kaiser.
 - COST: the building is written chunk by chunk with the world, once. Standing: one look at each player's place a second, one array look for a block change. No entities. The gifts are read at a kill of a mission, at a price and at the class bonus.
 - Admin: `/multiverse exam coliseum where|jump|place|forget|rebuild`, `/multiverse exam squad <player> <squad>` for a gift. Self-tests `exam.gifts`, `exam.coliseum`. Advancement "The Robe Fits".
+
+## 29 December, second delivery: the exam, more new looks, the ward drawing
+
+**NEW**
+- Magic Knights Entrance Exam, all tests, the empty road, the coliseum in the Overworld, seven of nine squad gifts (package `exam/`, settings `exam-server.toml`). Players: `/multiverse exam`, `/multiverse exam emptyroad yes|no`, `/multiverse path coliseum`. Admins: `/multiverse exam start|skip|score|pass|squad|reset|par|rival|stopall`, `emptyroad give|offer|clear`, `coliseum where|jump|place|forget|rebuild`.
+- New looks behind `newLooks.<magic>` (client): see the `@` lines of `spell_arts.txt`. Ice is on by default (seen in the real game); every other one is off until it was looked at.
+- Chrono Anastasis: twelve golden swords light up per blow taken and fall on the foes when it ends.
+- `/multiverse armour dress` shows armour pages too (look only).
+
+**REPLACED:** Ice's old look is the setting `newLooks.ice = false` now. **KEPT:** everything else.
+
+**Cost:** exam at most 4 at once with 8 players each, 2,000 blocks a tick while a copy is built; drawings at most 2,300 faces each and 10,000 for five at once.
+
+**Not done:** the gifts of Aqua Deer and Coral Peacock, the crowd on the stands, robes of eight squads, the looks of Sekke, Salim, Rill and Kaiser (they wait for the owner's word).
