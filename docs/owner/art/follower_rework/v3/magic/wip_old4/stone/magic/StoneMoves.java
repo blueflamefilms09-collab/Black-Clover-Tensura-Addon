@@ -91,9 +91,9 @@ final class StoneMoves {
     // ------------------------------------------------------------------ Club Quake
     /** Grip and head of the club at every tick, worked out from the pose (tools: Tips). */
     private static final float[] CLUB = {/*club_quake*/ -0.42f, 0.76f, -0.12f, -0.73f, 1.27f, 0.82f, -0.42f, 0.75f, 0.03f, -0.73f, 1.46f, 0.82f, -0.43f, 0.86f, 0.35f, -0.73f, 1.89f, 0.65f, -0.44f, 1.21f, 0.60f, -0.73f, 2.19f, 0.16f, -0.45f, 1.60f, 0.57f, -0.74f, 2.11f, -0.37f, -0.46f, 1.81f, 0.43f, -0.74f, 1.89f, -0.64f, -0.46f, 1.84f, 0.40f, -0.74f, 1.84f, -0.67f, -0.46f, 1.85f, 0.38f, -0.74f, 1.80f, -0.69f, -0.47f, 1.85f, 0.35f, -0.74f, 1.74f, -0.72f, -0.47f, 1.86f, 0.31f, -0.75f, 1.67f, -0.75f, -0.48f, 1.86f, 0.29f, -0.75f, 1.63f, -0.76f, -0.48f, 1.86f, 0.30f, -0.75f, 1.64f, -0.76f, -0.46f, 1.73f, 0.45f, -0.74f, 1.86f, -0.61f, -0.41f, 1.16f, 0.61f, -0.72f, 2.10f, 0.12f, -0.31f, 0.64f, -0.26f, -0.68f, 0.85f, 0.77f, -0.31f, 0.64f, -0.26f, -0.68f, 0.85f, 0.77f, -0.31f, 0.64f, -0.26f, -0.68f, 0.85f, 0.77f, -0.31f, 0.64f, -0.26f, -0.68f, 0.85f, 0.77f, -0.31f, 0.64f, -0.26f, -0.68f, 0.85f, 0.77f, -0.31f, 0.64f, -0.26f, -0.68f, 0.85f, 0.77f, -0.31f, 0.64f, -0.26f, -0.68f, 0.85f, 0.77f, -0.31f, 0.64f, -0.26f, -0.68f, 0.85f, 0.77f, -0.31f, 0.64f, -0.26f, -0.68f, 0.85f, 0.77f, -0.35f, 0.66f, 0.04f, -0.70f, 1.35f, 0.84f, -0.38f, 0.75f, 0.23f, -0.71f, 1.66f, 0.77f, -0.39f, 0.82f, 0.31f, -0.72f, 1.80f, 0.71f, -0.40f, 0.85f, 0.34f, -0.72f, 1.85f, 0.68f, -0.40f, 0.85f, 0.34f, -0.72f, 1.86f, 0.68f, -0.40f, 0.84f, 0.33f, -0.72f, 1.85f, 0.69f, -0.41f, 0.83f, 0.30f, -0.72f, 1.81f, 0.71f, -0.41f, 0.81f, 0.26f, -0.72f, 1.76f, 0.73f, -0.42f, 0.79f, 0.21f, -0.73f, 1.71f, 0.76f, -0.43f, 0.78f, 0.17f, -0.73f, 1.65f, 0.78f, -0.44f, 0.77f, 0.13f, -0.73f, 1.61f, 0.79f, -0.44f, 0.77f, 0.12f, -0.73f, 1.60f, 0.80f, -0.44f, 0.77f, 0.11f, -0.73f, 1.59f, 0.80f, -0.44f, 0.76f, 0.10f, -0.73f, 1.56f, 0.80f, -0.43f, 0.76f, 0.07f, -0.73f, 1.53f, 0.81f, -0.43f, 0.76f, 0.04f, -0.73f, 1.48f, 0.82f, -0.43f, 0.75f, 0.00f, -0.73f, 1.44f, 0.82f, -0.42f, 0.75f, -0.03f, -0.73f, 1.39f, 0.83f, -0.42f, 0.76f, -0.06f, -0.73f, 1.34f, 0.83f, -0.42f, 0.76f, -0.09f, -0.73f, 1.30f, 0.83f, -0.42f, 0.76f, -0.11f, -0.73f, 1.28f, 0.82f, -0.42f, 0.76f, -0.12f, -0.73f, 1.27f, 0.82f};
-    /** The four folded fingers of the fist, from his left to his right: aside, down, forward, size. */
-    private static final float[] FIST = {2.16f, 0, 0, 0.98f, 0.72f, 0, 0.14f, 1.07f, -0.72f, 0, 0.04f, 1.02f, -2.14f, 0.05f, -0.26f, 0.88f};
-    /** Pebbles hop, leave the ground and pack themselves round the club until a knob as big as a barrel hangs over his shoulder. It comes down: under the blow one giant fist of rock breaks out of the ground, knuckles, folded fingers and the thumb across them, in a torn rim. It stands half a second, then sinks back and the knob falls off the club. */
+    /** The four fingers of the fist, from his left to his right: aside and size. */
+    private static final float[] FIST = {1.23f, 0.96f, 0.41f, 1.04f, -0.41f, 1.0f, -1.23f, 0.88f};
+    /** Pebbles hop, leave the ground and pack themselves round the club until a knob as big as a barrel hangs over his shoulder. It comes down: under the blow one giant fist of rock is raised out of the ground before him, a step to his right so that he stays in sight: wrist, folded fingers with dark gaps, the thumb across them, in a torn rim. It stands half a second, then sinks back and the knob falls off the club. */
     private static void quake(MagicMesh m, float t) {
         if (t <= 0 || t >= 44) return;
         float gx = at(CLUB, t, 6, 0), gy = at(CLUB, t, 6, 1), gz = at(CLUB, t, 6, 2), dx = at(CLUB, t, 6, 3) - gx, dy = at(CLUB, t, 6, 4) - gy, dz = at(CLUB, t, 6, 5) - gz, kx = gx + 1.36f * dx, ky = gy + 1.36f * dy, kz = gz + 1.36f * dz;
@@ -108,25 +108,25 @@ final class StoneMoves {
         for (int i = 0; i < 5; i++) { float a = i * 1.35f + 0.4f, on = span(t, 2 + i, 4 + i, 8 + i, 13); puff(m, i, t, sin(a) * 1.7f, 0.2f, cos(a) * 1.7f, 0.42f, on * 0.7f, 0); }
         float e = t - 14; if (e <= -0.9f) return;
         float open = ease((e + 0.9f) / 3.2f), fade = 1 - smooth((t - 37) / 6.5f);
-        bed(m, 0, 1.6f, 4.6f * open, fade);
-        for (int i = 0; i < 7; i++) { float a = TAU * i / 7 + 0.25f, b = a + 0.3f * (rnd(i, 4) - 0.5f); crack(m, i, sin(a) * 2.4f, 1.6f + 2.4f * cos(a), sin(b) * 5.6f, 1.6f + cos(b) * 5.6f, 0.62f, ease(e / 4), 1 - smooth((t - 26) / 9)); }
+        bed(m, 0, 2.7f, 4.2f * open, fade);
+        for (int i = 0; i < 7; i++) { float a = TAU * i / 7 + 0.25f, b = a + 0.3f * (rnd(i, 4) - 0.5f); crack(m, i, sin(a) * 2.2f, 2.7f + 2.2f * cos(a), sin(b) * 5.4f, 2.7f + cos(b) * 5.4f, 0.62f, ease(e / 4), 1 - smooth((t - 26) / 9)); }
         glow(m, kx, 0.7f, kz, 3.4f, span(t, 13.5f, 14.4f, 15, 20));
         for (int i = 0; i < 10; i++) {                                           // the torn rim, thick pieces of lawn thrown up and tipped outward
             float a = TAU * (i + 0.6f * rnd(i, 8)) / 10, up = jump((e - 0.4f - 0.8f * rnd(i, 9)) / 4.5f), h = up * (1 - smooth((t - 29) / 8)); if (h <= 0.02f) continue;
-            turn(a, 0.65f + 0.35f * rnd(i, 10), 0.35f * (rnd(i, 11) - 0.5f)); float s = 0.95f + 0.40f * rnd(i, 12); put(m, CLODS[i % 2], sin(a) * 4.3f, -1.15f + 1.15f * h, 1.6f + cos(a) * 4.3f, s);
+            turn(a, 0.65f + 0.35f * rnd(i, 10), 0.35f * (rnd(i, 11) - 0.5f)); float s = 0.95f + 0.40f * rnd(i, 12); put(m, CLODS[i % 2], sin(a) * 3.9f, -1.15f + 1.15f * h, 2.7f + cos(a) * 3.9f, s);
         }
-        // the fist: it comes up as one, over its height and back, the fingers a blink after each other
-        float stay = 1 - 0.40f * smooth((t - 22) / 5) - 0.60f * smooth((t - 31) / 9), lean = 0.16f * (1 - ease((e + 0.5f) / 5)) - 0.10f * (1 - stay), size = 0.96f, fz = 2.35f;
+        // the fist: it punches up as one, over its height and back, the fingers a blink after each other, and shakes once
+        float stay = 1 - smooth((t - 22.5f) / 8), size = 1.12f, fx = -2.35f, fz = 3.3f, way = 0.72f;
         if (stay > 0.02f) {
-            float up = jump((e + 0.9f) / 2.8f), y = -3.1f * (1 - up * stay), way = 0.85f, c = cos(way), q = sin(way); turn(way, lean, 0); put(m, StoneModels.HAND, 0, y, fz, size); put(m, StoneModels.THUMB, 0, y - 0.25f * (1 - clamp(e / 3)), fz, size);
-            for (int i = 0; i < 4; i++) { float late = -3.1f * (1 - jump((e + 0.9f - 0.3f * i) / 2.8f) * stay), s = FIST[i * 4 + 3] * size, a = FIST[i * 4] * size, b = FIST[i * 4 + 2] * size; put(m, StoneModels.FINGER, a * c + b * q, late - FIST[i * 4 + 1], fz + b * c - a * q, s); }
+            float up = jump((e + 0.9f) / 2.8f), deep = 4.0f, y = -deep * (1 - up * stay); turn(way, 0, 0.05f * (float) Math.exp(-Math.max(0, e - 1.5f) * 0.35f) * sin(e * 2.4f)); put(m, StoneModels.HAND, fx, y, fz, size); put(m, StoneModels.THUMB, fx, y - 0.25f * (1 - clamp(e / 3)), fz, size);
+            for (int i = 0; i < 4; i++) { float a = FIST[i * 2] * size, late = -deep * (1 - jump((e + 0.9f - 0.1f * i) / 2.8f) * stay); put(m, StoneModels.FINGER, fx + a * sx, late + a * sy + 2.2f * size * (1 - FIST[i * 2 + 1]), fz + a * sz, size * FIST[i * 2 + 1]); }
         }
         float w = clamp(e / 13); if (e > 0 && w < 1) {                            // low dust runs out from under the rim, thin enough to leave the fist clear
-            float o = ease(w), on = clamp(e * 1.5f) * clamp((1 - w) * 2f), r = 4.2f + 2.6f * o;
-            for (int i = 0, n = m.some(13, 7); i < n; i++) { float a = TAU * (i + 0.5f * rnd(i, 17)) / n, q = r + 0.7f * rnd(i, 15); puff(m, i, t, sin(a) * q, 0.3f, 1.6f + cos(a) * q, (0.55f + 0.45f * o) * (0.7f + 0.6f * rnd(i, 13)), on * (0.8f + 0.2f * rnd(i, 16)), 0.6f - w); }
+            float o = ease(w), on = clamp(e * 1.5f) * clamp((1 - w) * 2f), r = 4.0f + 2.6f * o;
+            for (int i = 0, n = m.some(13, 7); i < n; i++) { float a = TAU * (i + 0.5f * rnd(i, 17)) / n, q = r + 0.7f * rnd(i, 15); puff(m, i, t, sin(a) * q, 0.3f, 2.7f + cos(a) * q, (0.55f + 0.45f * o) * (0.7f + 0.6f * rnd(i, 13)), on * (0.8f + 0.2f * rnd(i, 16)), 0.6f - w); }
         }
-        fling(m, 31, 0, 0.6f, 1.8f, 1.8f, 4.3f, 3.4f, 0.72f, 11, e / 19, true);
-        for (int i = 0; i < 6; i++) { float a = i * 1.05f, on = span(t, 28 + i * 0.4f, 31, 35, 43.5f); puff(m, i + 3, t, sin(a) * 3.3f, 0.4f, 1.6f + cos(a) * 3.3f, 0.7f, on * 0.8f, 0); }
+        fling(m, 31, fx, 0.6f, 3.2f, 1.8f, 4.3f, 3.4f, 0.72f, 11, e / 19, true);
+        for (int i = 0; i < 6; i++) { float a = i * 1.05f, on = span(t, 28 + i * 0.4f, 31, 35, 43.5f); puff(m, i + 3, t, sin(a) * 3.3f, 0.4f, 2.7f + cos(a) * 3.3f, 0.7f, on * 0.8f, 0); }
     }
 
     // ------------------------------------------------------------------ Boulder Toss
