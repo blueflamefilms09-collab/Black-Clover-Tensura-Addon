@@ -1207,3 +1207,89 @@ unseen_creation PERMEATION_FX1=cast:16 WIKI_MAGIC_BURST=burst*3.5
 seepage_trap PERMEATION_FX2=cast
 permeation_hollow_beam PERMEATION_FX1=cast:26
 ultimate_permeation SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ switching book_switching
+attribute_bolt WIKI_MAGIC_CAST=cast WIKI_MAGIC_BURST=burst*3
+attribute_cut WIKI_MAGIC_CAST=cast:24
+attribute_field WIKI_MAGIC_FIELD=hide MAGIC_CIRCLE=hide WIKI_MAGIC_CAST=cast +zone@24*4.5:84
+attribute_domain WIKI_MAGIC_BURST=hide WIKI_MAGIC_CAST=cast +zone@24*7:44
+attribute_guard WIKI_MAGIC_FIELD=hide WIKI_MAGIC_CAST=hide +zone*1.6:180
+switching_place_swap WIKI_MAGIC_CAST=hide WIKI_MAGIC_BURST=hide +frontburst@0.1:32 +frontburst*2:32
+blink_switch WIKI_MAGIC_CAST=cast:22
+switching_inversion_pulse WIKI_MAGIC_BURST=zone*3:30 WIKI_MAGIC_CAST=hide
+ailment_swap WIKI_MAGIC_BURST=cast:26 WIKI_MAGIC_CAST=hide
+aggro_switch WIKI_MAGIC_BURST=burst*1.6:40 WIKI_MAGIC_CAST=hide +zone*3:30
+foe_swap WIKI_MAGIC_BURST=burst*1.6:34 WIKI_MAGIC_CAST=cast +front@20*3.5:28
+up_down_switch WIKI_MAGIC_BURST=zone*3:40 WIKI_MAGIC_CAST=cast
+switching_tangle_field WIKI_MAGIC_FIELD=hide MAGIC_CIRCLE=hide WIKI_MAGIC_CAST=cast +front@24*5:84
+shuffling_barrage WIKI_MAGIC_CAST=cast:20 WIKI_MAGIC_BURST=frontburst*4:18
+grand_reversal WIKI_MAGIC_BURST=burst*1.6:36 WIKI_MAGIC_FIELD=zone*3:60 WIKI_MAGIC_CAST=hide
+ultimate_switching SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ smoke book_smoke
+attribute_bolt SMOKE_FX1=cast:24 SMOKE_FX3=burst SMOKE_FX2=zone*1.5
+attribute_cut !prop SMOKE_FX3=front*6
+attribute_field SMOKE_FX2=zone*1.5
+attribute_domain SMOKE_FX3=front*2.5:+14
+attribute_guard SMOKE_FX3=burst
+smoke_step SMOKE_FX1=cast:20 SMOKE_FX3=zone*3.6:24
+coiling_serpent !prop SMOKE_FX3=zone*2.6:+40
+smoke_wave SMOKE_FX1=cast:28 SMOKE_FX2=front*1.5
+smoke_bomb SMOKE_FX1=cast SMOKE_FX3=burst:26
+hermits_thick_smoke SMOKE_FX3=zone*3.85:60
+smoke_double SMOKE_FX3=front:40
+smoke_choking_fumes SMOKE_FX1=cast:30
+degenerate_kings_smoke_prison SMOKE_FX2=zone*1.6
+billowing_wall SMOKE_FX2=zone*1.5 MAGIC_CIRCLE=hide
+smoke_garden_of_usurpation SMOKE_FX2=zone*1.5 MAGIC_CIRCLE=hide
+ultimate_smoke SMOKE_FX2=hide SMOKE_FX3=hide +front~s:232
+@ snow book_snow
+attribute_bolt SNOW_FX1=cast SNOW_FX3=burst
+attribute_cut SNOW_FX1=cast
+attribute_field SNOW_FX2=zone*1.5
+attribute_domain SNOW_FX3=zone*3:34
+attribute_guard SNOW_FX3=burst:180
+snow_drift SNOW_FX1=cast:24
+frost_crystal +zone@20*4.5:200
+whiteout SNOW_FX2=zone*1.5:50 SNOW_FX3=hide
+miniature_snow_garden SNOW_FX2=zone*1.5 MAGIC_CIRCLE=hide
+snow_barrier SNOW_FX2=zone*1.5 MAGIC_CIRCLE=hide
+snow_binding SNOW_FX3=zone:60
+snow_powder_burst SNOW_FX3=zone*3
+snowball_barrage SNOW_FX1=cast SNOW_FX3=burst
+frostbite_wind SNOW_FX1=cast:22
+snow_avalanche SNOW_FX3=front*3:44
+ultimate_snow SNOW_FX2=hide SNOW_FX3=hide +front~s:262
+@ body book_body
+body_strike BODY_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+bullet_fist BODY_FX1=cast BODY_FX3=burst*2.3
+rapid_barrage BODY_FX1=cast:9 BODY_FX3=burst*3
+body_compression BODY_FX1=cast BODY_FX3=burst
+tendon_sever BODY_FX1=cast BODY_FX3=burst
+hardened_frame BODY_FX3=zone
+tissue_mend BODY_FX2=zone BODY_FX3=burst*2
+leg_spring BODY_FX3=burst BODY_FX2=zone
+quake_stomp BODY_FX2=front BODY_FX3=burst*2
+titan_form BODY_FX2=zone BODY_FX3=front
+flesh_regrowth BODY_FX2=zone BODY_FX3=burst*1.5
+shoulder_tackle BODY_FX1=cast
+pressure_point_jab BODY_FX1=cast BODY_FX3=burst*2.4
+adrenaline_surge BODY_FX3=hide +zone*1.6:60
+second_wind BODY_FX3=zone*3
+titan_shockwave BODY_FX2=front*3
+ultimate_body SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ rock book_rock
+attribute_bolt !prop EARTHFAM_CAST=hide EARTHFAM_BURST=burst +cast@24:17
+attribute_cut EARTHFAM_BURST=front!*17:36
+attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
+attribute_domain EARTHFAM_ZONE=zone*1.25:34 EARTHFAM_BURST=hide
+attribute_guard EARTHFAM_BURST=hide +zone*2:180
+boulder_titan EARTHFAM_BURST=burst EARTHFAM_ZONE=zone +front@2*4:40
+boulder_barrage !prop EARTHFAM_CAST=hide EARTHFAM_BURST=burst +cast@24:18
+gravel_spray EARTHFAM_BURST=cast:18
+flint_shards EARTHFAM_CAST=cast!:14 WIKI_MAGIC_BURST=burst
+rockslide_skate EARTHFAM_CAST=cast:22
+rock_fortress EARTH_SPIKES=hide +front@2.5:160
+rolling_boulder EARTHFAM_CAST=cast:24
+rock_hide EARTHFAM_ZONE=burst:200
+avalanche_crush EARTHFAM_ZONE=hide MAGIC_CIRCLE=front*1.6:64
+mountain_fall EARTHFAM_BURST=zone*3:50
+ultimate_rock EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:262

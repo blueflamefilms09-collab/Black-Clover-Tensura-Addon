@@ -131,7 +131,7 @@ final class DemonFireSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Demon Flame Strike: a lance that does not stop
     private static void lance(MagicMesh m, float t, float dur, float len) {
-        float end = 1 - smooth((t - 13.5f) / 2.5f), x = 0.9f + 1.6f * t, born = ease(t / 1.6f), long_ = Math.min(5.4f, 0.8f + 1.7f * t); sleeve(m, t, 2.5f, 1.2f); if (x > len + 6) return;
+        float end = 1 - smooth((t - 13.5f) / 2.5f), x = 0.9f + 1.6f * t, born = ease(t / 1.6f), long_ = Math.min(5.4f, 0.8f + 1.7f * t); if (x > len + 6) return;
         float hy = HY * (1 - smooth(t / 3)), hz = HZ * (1 - smooth(t / 3));
         for (int k = 0; k <= 8; k++) { float f = k / 8f; to(Math.max(0.8f, x - long_ * (1 - f)), hy + 0.05f * sin(k + t) * (1 - f), hz + 0.05f * sin(k * 1.7f + t * 1.3f) * (1 - f), born * (0.45f + 0.55f * smooth((x - 2) / 6)) * (f > 0.99f ? 0 : 0.34f * (float) Math.pow(Math.sin(PI * (0.12f + 0.84f * f)), 0.8)), end * (0.18f + 0.82f * smooth(f * 1.5f))); } tube(m, 7, t, 0.20f, 2, 0.42f, 1, 0.20f, 0.10f);
         for (int s = 0; s < 2; s++) { for (int k = 0; k <= 9; k++) { float f = k / 9f, a = s * PI + f * 7.5f - t * 1.1f, X = x - 0.7f - long_ * 0.95f * (1 - f), r = born * (0.24f + 0.52f * (1 - f)) * (0.15f + 0.85f * smooth((X - 1.5f) / 5)); to(Math.max(0.9f, X), hy + sin(a) * r, hz + cos(a) * r, 0.085f * born * (0.4f + 1.1f * sin(PI * f)), end * (0.15f + 0.85f * f)); } tube(m, 4, t, 0.18f, 1, 0.5f, s + 5, 0.26f, 0); }
@@ -139,7 +139,7 @@ final class DemonFireSpells extends MagicArt {
         for (int i = 0; i < 9; i++) { float X = 1.8f + 2.3f * i, e = t - (X - 0.9f) / 1.6f; if (e < 0 || X > len) continue; float live = span(e, 0, 1.4f, 4, 10); lick(m, X, G, (i % 2 == 0 ? 0.16f : -0.16f), 0.75f - 0.03f * i, t, i, live); lick(m, X + 0.5f, G, (i % 2 == 0 ? -0.28f : 0.24f), 0.45f, t, i + 9, live); }
     }
     private static void pierced(MagicMesh m, float t, float dur, float p) {
-        soot(m, 0, 0, 1.3f * ease(t / 3), 0.9f * (1 - smooth((t - dur + 7) / 7)), 1); blast(m, 0, 0.1f, 0, 1.35f, t + 0.6f, dur * 0.6f, 6, 3, false); clods(m, 0, 0, t, dur, 7, 0.3f, 1.8f, 1.2f, 0.13f, 4); sparks(m, 0, 0.2f, 0, t, 12, 16, 2.4f, 1.1f, 0.09f, 9); ringDust(m, 0, 0, 1.5f, t, 11, 7, 3); for (int i = 0; i < 6; i++) { float a = i * 1.05f; lick(m, cos(a) * 0.75f, G, sin(a) * 0.75f, 0.8f, t, i, span(t, 2 + i * 0.4f, 5, dur - 8, dur - 1)); }
+        soot(m, 0, 0, 1.3f * ease(t / 3), 0.9f * (1 - smooth((t - dur + 7) / 7)), 1); blast(m, 0, 0.1f, 0, 1.85f, t + 0.6f, dur * 0.7f, 7, 3, false); clods(m, 0, 0, t, dur, 7, 0.3f, 1.8f, 1.2f, 0.13f, 4); sparks(m, 0, 0.2f, 0, t, 12, 16, 2.4f, 1.1f, 0.09f, 9); ringDust(m, 0, 0, 1.5f, t, 11, 7, 3); for (int i = 0; i < 6; i++) { float a = i * 1.05f; lick(m, cos(a) * 0.75f, G, sin(a) * 0.75f, 0.8f, t, i, span(t, 2 + i * 0.4f, 5, dur - 8, dur - 1)); }
     }
 
     // ------------------------------------------------------------------ Black Flame Bullets: a spat ember, a small thing with teeth
@@ -148,11 +148,11 @@ final class DemonFireSpells extends MagicArt {
         for (int k = 0; k <= 5; k++) { float f = k / 5f; to(x - long_ * (1 - f), y + 0.10f * (1 - f) * sin(t * 1.4f + k * 1.3f), z + 0.10f * (1 - f) * cos(t * 1.4f + k * 1.3f), born * (f > 0.99f ? 0.03f : 0.05f + 0.20f * smooth(f * 1.2f)), end * (0.2f + 0.8f * f)); } tube(m, 6, t, 0.22f, 1, 0.8f, 2, 0.17f, 0.16f);
         m.light(x - 0.1f, y, z, 0.6f * born, WARM, 0.5f * end); for (int i = 0; i < 5; i++) { float q = frac(t * 0.21f + i * 0.2f); ember(m, x - 0.5f - 1.8f * q, y + 0.16f * sin(i * 2.1f) - 0.5f * q * q, z + 0.16f * cos(i * 2.1f), 0.055f * (1 - q) * end); }
     }
-    private static void spat(MagicMesh m, float t, float dur, float p) { blast(m, 0, 0, 0, 0.75f, t + 0.5f, 9, 5, 12, false); sparks(m, 0, 0, 0, t, 11, 12, 1.4f, 0.7f, 0.08f, 13); for (int i = 0; i < 4; i++) { float a = i * 1.6f + 0.4f; lick(m, cos(a) * 0.3f, -0.55f + 0.3f * i, sin(a) * 0.3f, 0.6f, t, i, span(t, 1, 4, dur - 6, dur)); } }
+    private static void spat(MagicMesh m, float t, float dur, float p) { blast(m, 0, 0, 0, 1.25f, t + 0.5f, 11, 6, 12, false); sparks(m, 0, 0, 0, t, 11, 12, 1.4f, 0.7f, 0.08f, 13); for (int i = 0; i < 4; i++) { float a = i * 1.6f + 0.4f; lick(m, cos(a) * 0.3f, -0.55f + 0.3f * i, sin(a) * 0.3f, 0.6f, t, i, span(t, 1, 4, dur - 6, dur)); } }
 
     // ------------------------------------------------------------------ Soul Scorch: a thread that finds the soul, and the claw that comes out of it
     private static void thread(MagicMesh m, float t, float dur, float len) {
-        float out = len * ease(t / 2.2f), left = 1 - smooth((t - dur + 6) / 6), eaten = len * smooth((t - dur + 7) / 7); sleeve(m, t, dur - 7, 1);
+        float out = len * ease(t / 2.2f), left = 1 - smooth((t - dur + 6) / 6), eaten = len * smooth((t - dur + 7) / 7);
         for (int s = 0; s < 3; s++) { for (int k = 0; k <= 14; k++) { float f = k / 14f, x = mix(Math.max(0.2f, eaten), out, f), g = clamp(x / len), swell = (float) Math.sin(PI * g), a = g * 9 + s * 2.1f - t * 0.7f, r = (0.05f + 0.16f * swell) * (s == 0 ? 0.3f : 1); to(x + (HX - 0.2f) * (1 - g) * 0.5f, HY * (1 - g) + sin(a) * r - 0.12f * swell, HZ * (1 - g) + cos(a) * r, (s == 0 ? 0.10f : 0.05f) * (1 + 0.3f * sin(x * 3 - t * 1.4f)), left * (s == 0 ? 1 : 0.72f)); } tube(m, s == 0 ? 6 : 4, t, 0.24f, 1, 0.6f, s, s == 0 ? 0.12f : 0.34f, 0.10f); }
         for (int i = 0; i < 7; i++) { float q = 1 - frac(t * 0.11f + i / 7f), x = len * q; if (x > out || x < eaten) continue; m.sprite(SOFT, true, x, HY * (1 - q) - 0.1f, HZ * (1 - q), 0.20f, 0, alpha(PALE, 0.8f * left)); ember(m, x, HY * (1 - q) - 0.1f, HZ * (1 - q), 0.06f * left); }
     }
@@ -168,7 +168,7 @@ final class DemonFireSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Ignition Blast: a black sun on a burning cord
     private static void fuse(MagicMesh m, float t, float dur, float len) {
-        float x = 1.0f + 1.3f * t, end = 1 - smooth((t - dur + 1.5f) / 1.5f), born = ease(t / 2.4f), k0 = 1 - smooth(t / 4), y = HY * k0, z = HZ * k0, spark = mix(0, 1, smooth(t / dur)), r = 0.40f * born * (1 + 0.08f * sin(t * 1.9f)); sleeve(m, t, 3, 1);
+        float x = 1.0f + 1.3f * t, end = 1 - smooth((t - dur + 1.5f) / 1.5f), born = ease(t / 2.4f), k0 = 1 - smooth(t / 4), y = HY * k0, z = HZ * k0, spark = mix(0, 1, smooth(t / dur)), r = 0.40f * born * (1 + 0.08f * sin(t * 1.9f));
         for (int k = 0; k <= 6; k++) { float g = PI * k / 6; to(x - cos(g) * r, y, z, Math.max(0.02f, sin(g) * r), end * 0.98f); } tube(m, 8, t, 0.10f, 2, 0.7f, 2, 0.12f, 0.05f); m.halo(x, y, z, 0.6f, 1.25f * born, alpha(WARM, 0.75f * end));
         for (int s = 0; s < 3; s++) { float a = s * 2.1f + t * 0.5f; for (int k = 0; k < 5; k++) { float f = k / 4f; to(x - 0.15f - 1.3f * f, y + sin(a + f * 2.4f) * (0.34f + 0.12f * f) * born, z + cos(a + f * 2.4f) * (0.34f + 0.12f * f) * born, 0.13f * born * (1.1f - f), end * (1 - 0.8f * f)); } tube(m, 4, t, 0.16f, 1, 0.5f, s, 0.25f, 0.1f); }
         for (int k = 0; k <= 16; k++) { float f = mix(spark, 1, k / 16f), X = mix(HX, x - 0.35f, f), sag = -0.45f * sin(PI * f) + 0.08f * sin(f * 14 + t * 0.3f); m.point(X, mix(HY, y, f) + sag, mix(HZ, z, f) + 0.10f * sin(f * 9 + t * 0.2f), 0.030f, alpha(0xFF08040E, end)); } m.ribbon(SOFT, false, 1, 0);
@@ -205,6 +205,8 @@ final class DemonFireSpells extends MagicArt {
         for (int k = 0; k <= 6; k++) { float f = k / 6f; to(0.12f * sin(f * 5 + t * 0.5f) * f - 0.10f * f, G + 1.95f * f + 0.25f * smooth(t / 9) * f, 0.10f * sin(f * 4 - t * 0.6f), 0.34f * (f < 0.2f ? 0.75f + f : f > 0.8f ? 0.72f * (1.9f - f) : 1) * (f > 0.99f ? 0.2f : 1), left * clamp(1.25f - 0.8f * f * smooth(t / 5)) - 0.05f); } if (mine) n = 0; tube(m, 9, t, 0.16f, 2, 0.6f, 1, 0.16f, 0.12f);
         for (int s = 0; s < 4; s++) { float z = -0.45f + 0.30f * s; for (int k = 0; k <= 9; k++) { float f = k / 9f, x = mix(tail, head, f); to(x, G + 0.18f + 0.22f * (s % 2) + 0.16f * sin(x * 1.6f + s * 2 - t) , z + 0.18f * sin(x * 1.1f + s), 0.20f * (float) Math.sin(PI * (0.08f + 0.86f * f)) * (mine ? 0.8f : 1.15f), (1 - smooth((t - 9) / 6)) * (0.35f + 0.6f * f)); } tube(m, 5, t, 0.28f, 1, 0.42f, s, 0.24f, 0.10f); }
         float e = t - 2.6f; if (e > 0) { for (int s = -1; s < 2; s += 2) for (int j = 0; j < 3; j++) { float open = ease(e / 3), a = 0.5f + 0.42f * j, l = (2.1f - 0.45f * j) * open; for (int k = 0; k < 6; k++) { float f = k / 5f; to(len - 0.35f - l * f * 0.75f, G + 1.0f + l * f * sin(a) * 0.75f - 0.3f * f * f, s * (0.28f + l * f * 0.62f), 0.22f * (1.08f - f), (1 - smooth((e - 3) / 6)) * (1 - 0.6f * f)); } tube(m, 5, t, 0.22f, 1, 0.55f, j, 0.24f, 0.1f); } blast(m, len, G + 0.2f, 0, 1.1f, e, 8, 0, 4, true); clods(m, len, 0, e, dur - 2.6f, 7, 0.3f, 1.3f, 0.9f, 0.13f, 2); ringDust(m, len, 0, 1.2f, e, 9, 6, 3); }
+        { float a = t + 0.9f, far = 2.6f + 3.4f * ease(a / 6); blast(m, len + 3.3f, G + 0.15f, 0, 1.55f, a, 11, 7, 6, true); soot(m, len + 3.3f, 0, 1.7f * ease(a / 4), 1 - smooth((t - dur + 5) / 5), 3);      // the fire he came in runs on ahead of him and bursts
+            for (int i = 0; i < 14; i++) { int s = i % 2 * 2 - 1; float X = 2.2f + 0.42f * i; if (X > far + 0.6f) continue; lick(m, len + X, G, s * (0.55f + 0.17f * X + 0.12f * (i % 3)), 1.15f - 0.045f * i, t, i, span(a - (X - 2.2f) * 0.8f, -0.5f, 1.2f, 7, 14)); } sparks(m, len + 3.3f, G + 0.5f, 0, a, 13, 16, 2.6f, 1.4f, 0.10f, 14); }
         soot(m, 0, 0, 0.8f * go, 1 - smooth((t - dur + 4) / 4), 2); if (!mine) embers(m, 0, G + 0.2f, 0, 0.5f, 2.6f, t, 14, 0.07f, 5, left); sparks(m, head, G + 0.5f, 0, t - 2, 9, 12, 1.8f, 0.8f, 0.08f, 8);
     }
     private static void footprint(MagicMesh m, float t, float dur, float r) {
@@ -276,7 +278,7 @@ final class DemonFireSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Cinder Lash: one crack across the cone
     private static void lash(MagicMesh m, float t, float dur, float len) {
-        float R = 6, hit = 6, left = 1 - smooth((t - 10) / 7); sleeve(m, t, 9, 1);
+        float R = 6, hit = 6, left = 1 - smooth((t - 10) / 7);
         if (left > 0) { for (int s = 0; s < 2; s++) { for (int k = 0; k <= 15; k++) { float f = k / 15f, e = t - f * 2.6f - s * 0.8f, a = mix(-1.25f, 0.95f, smooth(e / 5.5f)), out = R * f * (0.30f + 0.70f * smooth(t / 3.5f)) * (s == 0 ? 1 : 0.86f), curl = 0.45f * sin(f * 6 - t * 0.9f + s) * f * (1 - 0.5f * smooth(t / 7)); to(HX + out * cos(a) - 0.2f, HY * (1 - f) + (G + 0.35f) * smooth(f * 1.1f) * 0.75f * smooth(t / 5) + 0.9f * sin(PI * f) * (1 - smooth((t - 2) / 5)) + curl * 0.4f, HZ * (1 - f) + out * sin(a) + curl * cos(a), (s == 0 ? 0.20f : 0.10f) * (0.45f + 0.75f * (float) Math.sin(PI * (0.12f + 0.86f * f))) * smooth(0.3f + f * 4), left * (0.98f - (s == 0 ? 0.25f : 0.5f) * f)); } tube(m, 6, t, 0.22f, 1, 0.42f, s, s == 0 ? 0.17f : 0.28f, 0.12f); } }
         for (int i = 0; i < 17; i++) { float g = i / 16f, a = mix(-0.92f, 0.92f, g), e = t - 2.6f - 5.2f * g, d = R * (i % 3 == 0 ? 0.92f : i % 3 == 1 ? 0.74f : 0.55f); lick(m, d * cos(a), G, d * sin(a), 1.15f * (0.7f + 0.5f * rnd(i, 3)), t, i, span(e, 0, 1.6f, 5, 10)); if (i % 3 == 0) { soot(m, d * 0.9f * cos(a), d * 0.9f * sin(a), 0.95f * smooth(e / 3), 1 - smooth((t - dur + 4) / 4), i / 3); clods(m, d * cos(a), d * sin(a), e, 9, 4, 0.1f, 0.9f, 1.0f, 0.12f, i); } }
         float x = R * cos(0.9f) , z = R * sin(0.9f); sparks(m, x, G + 0.4f, z, t - 8, 9, 14, 1.7f, 1.0f, 0.09f, 6); if (t > 7.6f && t < 11) m.light(x, G + 0.6f, z, 1.0f, HOT, 1 - (t - 7.6f) / 3.4f);
@@ -284,7 +286,7 @@ final class DemonFireSpells extends MagicArt {
 
     // ------------------------------------------------------------------ Soul Brand: the iron flies, and the mark stays
     private static void iron(MagicMesh m, float t, float dur, float len) {
-        float x = 1.1f + 1.4f * t, end = 1 - smooth((t - dur + 1.5f) / 1.5f), born = ease(t / 3), k0 = 1 - smooth(t / 4), y = HY * k0, z = HZ * k0, r = 0.42f * born * (0.55f + 0.45f * smooth(t / 5)); sleeve(m, t, 3, 1);
+        float x = 1.1f + 1.4f * t, end = 1 - smooth((t - dur + 1.5f) / 1.5f), born = ease(t / 3), k0 = 1 - smooth(t / 4), y = HY * k0, z = HZ * k0, r = 0.42f * born * (0.55f + 0.45f * smooth(t / 5));
         for (int k = 0; k <= 10; k++) { float a = TAU * k / 10; to(x + 0.10f * sin(a * 2 + t), y + sin(a + t * 0.35f) * r, z + cos(a + t * 0.35f) * r, 0.105f * born, end * 0.95f); } tube(m, 5, t, 0.12f, 1, 0.8f, 1, 0.24f, 0.10f);
         for (int i = 0; i < 4; i++) { float a = t * 0.35f + i * PI / 2 + 0.78f, h = i < 2 ? 0.85f : 0.6f; for (int k = 0; k < 3; k++) { float f = k / 2f; to(x + 0.55f * f, y + sin(a) * r * (1 - h * f * 0.8f), z + cos(a) * r * (1 - h * f * 0.8f), 0.075f * born * (1.05f - f), end); } tube(m, 4, t, 0.1f, 1, 0.8f, i, 0.30f, 0); }
         for (int s = 0; s < 3; s++) { float a = s * 2.1f - t * 0.5f; for (int k = 0; k < 6; k++) { float f = k / 5f; to(Math.max(0.8f, x - 2.3f * f * born), y + sin(a + f * 2.6f) * r * (1 - 0.45f * f), z + cos(a + f * 2.6f) * r * (1 - 0.45f * f), 0.10f * (1.1f - f), end * (0.9f - 0.65f * f)); } tube(m, 4, t, 0.2f, 1, 0.5f, s, 0.26f, 0.1f); } m.light(x + 0.2f, y, z, 0.6f * born, HOT, 0.6f * end); embers(m, x - 1, y - 0.2f, z, 0.35f, 0.4f, t, 7, 0.05f, 3, end);

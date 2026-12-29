@@ -50,6 +50,7 @@ public final class SmokePropPainter {
         float s = Math.max(0.3f, e.scale());
         float maxL = Math.max(1f, e.maxLife());
         float left = maxL - age;
+        if (v == 0 && com.newuniverse.nusmp.vfx.SpellArts.shown("smoke") && (age -= 32) < 0) return;      // in the new look the drawing of the page raises the doubles; they take over where it ends
         if (v == 0) clone(e, partial, age, left, p, now, s, pose, buffers, light);
         else if (v == 1) serpent(age, left, p, now, partial, s, pose, buffers, light);
         else coil(e, age, left, s, pose, buffers, light);

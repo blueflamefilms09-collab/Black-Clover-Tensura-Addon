@@ -43,8 +43,9 @@ public final class SnowPropPainter {
         long now = e.level().getGameTime();
         float s = Math.max(0.3f, e.scale());
         float left = Math.max(1f, e.maxLife()) - age;
+        // in the new look the drawing of the page is the crystal, 200 ticks long; one that stands longer shows its own after that
         if (v == 0) golem(e, partial, age, left, p, now, s, pose, buffers, light);
-        else crystal(e, partial, age, left, p, now, s, pose, buffers, light);
+        else if (age >= 188 || !com.newuniverse.nusmp.vfx.SpellArts.shown("snow")) crystal(e, partial, age, left, p, now, s, pose, buffers, light);
     }
 
     private static void golem(MagicPropEntity e, float partial, float age, float left, int p, long now, float s, PoseStack pose, MultiBufferSource buffers, int light) {
