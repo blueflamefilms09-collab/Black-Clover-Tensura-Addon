@@ -73,18 +73,19 @@ def orbit(C):
 
 
 def particles(sp, length_blocks):
-    """The seven ambient particle layers of the Djinn (the token `fx` = the mod's own particles themed and tinted by the colour; the table is read by client/vupgrade/godb)."""
-    c, g = "%06X" % sp["color"], "%06X" % sp["glow"]
+    """The seven ambient particle layers of the Djinn (`mote` = the mod's own plain mote, in the Djinn's dark colour: `fx` picks its picture by the colour, so pale Djinns threw white stars; the table is read by client/vupgrade/godb)."""
+    c = "%06X" % sp["color"]
     rise = AFF[sp["affinity"]][2]
     spread = AFF[sp["affinity"]][3]
+    pic = "fx" if sp["affinity"] == "Life" else "mote"                                       # leaves for the plant Djinns
     layers = [
-        {"kind": "motes", "particle": "fx", "rgb": g, "rate": 1.1, "speed": rise if rise else 0.008, "size": 1.0},
-        {"kind": "halo_ring", "particle": "fx", "rgb": c, "rate": 1.3, "speed": 0.0, "size": 0.9},
-        {"kind": "edge_line", "particle": "fx", "rgb": g, "rate": 0.9, "speed": spread, "size": 0.9},
-        {"kind": "ground_cast", "particle": "fx", "rgb": c, "rate": 1.0, "speed": 0.0, "size": 1.1},
-        {"kind": "wrist_flare", "particle": "fx", "rgb": g, "rate": 0.5, "speed": 0.01, "size": 1.0},
-        {"kind": "light_shaft", "particle": "fx", "rgb": g, "rate": 1.1, "speed": 0.03, "size": 0.8},
-        {"kind": "accent_flare", "particle": "fx", "rgb": "FFFFFF", "rate": 0.12, "speed": 0.02, "size": 1.0},
+        {"kind": "motes", "particle": pic, "rgb": c, "rate": 1.1, "speed": rise if rise else 0.008, "size": 1.0},
+        {"kind": "halo_ring", "particle": pic, "rgb": c, "rate": 1.3, "speed": 0.0, "size": 0.9},
+        {"kind": "edge_line", "particle": pic, "rgb": c, "rate": 0.9, "speed": spread, "size": 0.9},
+        {"kind": "ground_cast", "particle": pic, "rgb": c, "rate": 1.0, "speed": 0.0, "size": 1.1},
+        {"kind": "wrist_flare", "particle": pic, "rgb": c, "rate": 0.5, "speed": 0.01, "size": 1.0},
+        {"kind": "light_shaft", "particle": pic, "rgb": c, "rate": 1.1, "speed": 0.03, "size": 0.8},
+        {"kind": "accent_flare", "particle": pic, "rgb": c, "rate": 0.12, "speed": 0.02, "size": 1.0},
     ]
     return layers
 
