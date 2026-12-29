@@ -1,0 +1,10 @@
+h=open('look/HqVortex.java').read()
+def rep(a,b,n=1):
+    global h
+    assert a in h,a[:90]; h=h.replace(a,b,n)
+h=h.replace("screw(m, 3, 11f, -spin, m.some(48, 28)","screw(m, 2, 23f, -spin, m.some(74, 44)")
+rep("core(m, -2.6f * spin, 14, on, 0.88f)","core(m, -2.6f * spin, 30, on, 0.88f)")
+rep("alpha(blend(TEAL, FOAM, clamp(0.25f + 0.6f * face)), on * smooth(face * 2.5f)","alpha(shape == 1 ? blend(DEEP, SEA, clamp(0.15f + 0.6f * face + (first ? 0.5f : 0))) : blend(TEAL, FOAM, clamp(0.25f + 0.6f * face)), on * (first ? 1 : smooth(face * 2.5f))")
+rep("(first ? 0.4f * smooth((hx - 1.7f) / 2) : near(m, hx, hy, hz))));\n        } m.net(WIND","(first ? 0.75f * smooth((hx - 1.7f) / 2) : near(m, hx, hy, hz))));\n        } m.net(WIND")
+rep("float f = j == 0 ? 0 : j == 1 ? 0.12f","float f = j == 0 ? shape == 1 ? 0.30f : 0 : j == 1 ? shape == 1 ? 0.24f : 0.12f")
+open('look/HqVortex.java','w').write(h)

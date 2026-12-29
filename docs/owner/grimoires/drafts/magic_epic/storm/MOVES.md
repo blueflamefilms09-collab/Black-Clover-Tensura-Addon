@@ -14,7 +14,7 @@ Row: tick | lift, forward | body turn, chest turn, lean | right arm turn, height
 - Downburst's movement is unchanged by the new outline.
 - **Storm Lance** (16 ticks): a javelin throw: 0-2.4 the right arm far back over the shoulder, a step, and through at 2.6; down by the end.
 - **Thunder Sphere** (24 ticks): both hands roll it between them, low at the hip, then push it off, heavily, at tick 4.
-- **Gust Jab** (14 ticks): a boxer's left lead: short, straight, and the hand is back at once.
+- **Gust Jab** (14 ticks): a boxer's left lead: short, straight; the arm comes in a little from the left (13 to 17 degrees) so that his own fist is seen in first person; it stays out to 4.6 and is back by 14.
 - **Static Snap** (26 ticks): a flick from the wrist with two fingers; at 8.3, when it bites, he shuts his fist.
 - **Squall Step** (16 ticks): he throws himself forward, low, both arms trailing, and brakes on one leg. The body runs with the dash (`HqStorm.stride(t)` is the way in parts of 8 blocks).
 - **Hailstone Volley** (14 ticks): he gathers the stones overhead and lets one after another go with a sweep of the flat hand.

@@ -47,7 +47,10 @@ Figures: storm_man (film only), storm_turf (the clods of Downburst), both on mag
 - squall_step: origin and direction must be frozen at the start of the dash (not following); the first-person spray is only drawn while the eye is near the running point.
 - ultimate_storm: zone and burst are one continuous picture. The burst must be drawn on the ground, y 0, at the same centre and turned the same way as the zone, else the sky jumps at tick 130. The server sends the charge for min(80, wind-up): the drawing needs the whole wind-up (130). If it stays at 80, pass t * 130 / 80.
 - ultimate_storm is 2.6 x r wide (about 50 blocks to each side) and hangs 11 to 17 blocks up: indoors and under trees it is cut by the blocks; its culling box must be that large.
-- rain_curtain: the arrows that are washed aside are ONLY A FILM EXAMPLE. The drawing shows them only without a game (`m.places < 0`); in the game no arrow is drawn, because the server (`empower`) gives fire resistance and absorption and does not turn shots aside. Giving the page that effect, or not, is a decision and is not made here.
-- rain_curtain: `HqStorm.swing` = how fast the caster turns, in degrees per tick, set by the game before the drawing of THIS caster (it is a static: set it for every effect, also to 0).
+- rain_curtain (new drawing): thin sheets of rain at four depths round the caster, driven by gusts; no arrows any more, not even in the film. The page gives fire resistance and absorption (`empower`) and does not turn shots aside; whether it should is the owner's decision.
+- rain_curtain in first person reads the look direction off a picture nobody sees (`gaze`: one face, alpha 4) and leaves 0.36 rad to each side of the middle free. It needs `m.pos` as `sprite` writes it: right = corner 1 - corner 0.
+- rain_curtain: `HqStorm.swing` = how fast the caster turns, in degrees per tick, set by the game before the drawing of THIS caster (it is a static: set it for every effect, also to 0). It now slants the rain.
 - thundercloud: leans and strikes toward the nearest foe in `m.place[]`; without places it uses examples. With `m.places == 0` it strikes straight ahead of itself.
 - HqStorm keeps its own drawing state in static fields: render thread only.
+
+- gust_jab (new drawing): no cloud heads. It reads the foes from `m.place` (feet, caster's frame, up to 3) and shoves a white outline of a plain player body out of each; for other creatures the outline is still that of a man, 1.9 high.
