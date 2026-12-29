@@ -152,5 +152,5 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 
 ### Added 29 December, evening
 - Creation Magic, Created Wall: the real wall is 4 wide and 3 high, 2.5 blocks ahead, for 8 seconds, so the caster cannot see over it. Make it 2 high? (gameplay, unchanged until the owner says yes)
-- Kotodama Magic: the spoken words are drawn in English block letters (HALT, SHATTER, SEAL ...). Keep English, or Japanese signs?
+- Kotodama Magic: the spoken words stay in English block letters (owner, 29 December: "Keep English words"). ANSWERED.
 - Extra chats A, B and C paused by the owner (18:26 UTC). Not redrawn: Mucus, Black Oil, Demon Light, Nail. First drafts only: Ice Wedge, Spike.
