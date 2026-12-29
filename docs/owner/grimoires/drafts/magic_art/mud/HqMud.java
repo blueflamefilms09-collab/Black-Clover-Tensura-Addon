@@ -7,9 +7,9 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Mud Magic: thick wet brown mud. Blocky clods and pixel mud surfaces, glinting ropes, crowns and globs, a great hand, a mud man, bog plates and a wall of packed mud. */
-final class MudSpells extends MagicArt {
+final class HqMud extends MagicArt {
     private static final String[] PAGES = {"attribute_bolt", "attribute_cut", "attribute_field", "attribute_domain", "attribute_guard", "mud_golem", "mud_spout", "mud_wall", "mud_shackle", "mud_barrage",
-        "mud_splash", "mud_slide", "grasping_mud", "mud_armor", "quagmire"};
+        "mud_splash", "mud_slide", "grasping_mud", "mud_armor", "quagmire", "ultimate_mud"};
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure BALL = new PaintFigure("mud_ball", KIT), BITS = new PaintFigure("mud_bits", KIT), HAND = new PaintFigure("mud_hand", KIT), MAN = new PaintFigure("mud_man", KIT),
         PLATE = new PaintFigure("mud_plate", KIT), WALL = new PaintFigure("mud_wall", KIT), CUFF = new PaintFigure("mud_cuff", KIT), SPIKE = new PaintFigure("mud_spike", KIT);
@@ -20,6 +20,8 @@ final class MudSpells extends MagicArt {
     private static final int[] C = new int[4];
 
     @Override String[] pages() { return PAGES; }
+    @Override float blow(int spell, float dur) { return spell == 15 && dur > 180 + 20 ? 180 : -1; }
+    static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 
     // ------------------------------------------------------------------ parts
     /** A corner of the next pixel face. */
@@ -378,6 +380,7 @@ final class MudSpells extends MagicArt {
             case 8 -> shackle(m, t, dur, r);
             case 9 -> rainCloud(m, t, dur, r);
             case 14 -> quagmire(m, t, dur, r);
+            case 15 -> ultimate(m, t, dur, r);
             default -> { return false; }
         }
         return true;
@@ -748,5 +751,40 @@ final class MudSpells extends MagicArt {
         blot(m, 0, ground + 0.02f, 0, 1.25f * grow * (1 - crumble * 0.6f), SOAKED, 8, 0.05f);
         splashRing(m, 0, ground, 0, 0, 1, 0, 1.6f, 1.2f, t / 18f, 10, 3, 1);
         if (crumble > 0) spray(m, 0, -0.2f, 0, 1.8f, 0.8f, crumble, 20, 5, ground, 0.26f);
+    }
+    // ------------------------------------------------------------------ Ultimate: Swamp of Despair
+    /** The field turns to bog, great hands and two mud giants drag themselves up out of it (0..170); at 180 the swamp heaves up in a ring and everything sinks. */
+    private static void ultimate(MagicMesh m, float t, float dur, float r) {
+        float age = t - 180, left = 1 - smooth((t - dur + 16) / 16f), in = ease(t / 40f), R = r * 0.8f, under = smooth((age - 14) / 30f);
+        pool(m, 1, SKIN, R, t, in * (0.45f + 0.55f * left));
+        boolean me = len(m.eye(0), 0, m.eye(2)) < 4;
+        for (int i = 0, n = m.some(5, 3); i < n; i++) {                        // great hands that clutch up out of it
+            float a = i * TAU / n + 0.5f, q = R * (i % 2 == 0 ? 0.82f : 0.5f), g = span(t, 24 + i * 14, 48 + i * 14, 170, 181), w = sin(t * 0.16f + i * 2.1f);
+            if (g < 0.03f || age >= 0) continue;                                    // the columns take their place at the strike
+            PaintFigure.rest(); for (int f = 0; f < 4; f++) { PaintFigure.bend(1 + f * 2, 0.4f + 0.5f * w + (age > 0 ? 0.6f : 0), 0, (f - 1.5f) * -0.2f); PaintFigure.bend(2 + f * 2, 0.45f + 0.5f * w, 0, 0); }
+            HAND.draw(m, cos(a) * q, -3.6f * (1 - g) + 0.3f, sin(a) * q, 0.1f, (float) Math.atan2(-cos(a), -sin(a)), 0.2f * w, -1.5f, 99, 0.12f, WHITE);
+            splashRing(m, cos(a) * q, 0.14f, sin(a) * q, 0, 1, 0, 2.2f, 1.6f, (t - 24 - i * 14) / 20f, 4, i, 1);
+        }
+        for (int k = -1; k <= 1; k += 2) {                                  // two giants of mud
+            float g = span(t, 80 + 16 * k, 130 + 16 * k, 180 + 12, 180 + 50), size = 0.2f, sink = -46 * size * (1 - g), x = R * 0.55f, z = k * R * 0.6f, lift = smooth((t - 180 + 40) / 30f) * (1 - smooth((age + 2) / 5f));
+            if (g < 0.03f) continue;
+            PaintFigure.rest(); PaintFigure.bend(2, -0.4f - 1.9f * lift, 0, 0.35f + 0.4f * lift); PaintFigure.bend(4, -0.4f - 1.9f * lift, 0, -0.35f - 0.4f * lift); PaintFigure.bend(3, -0.5f, 0, 0); PaintFigure.bend(5, -0.5f, 0, 0); PaintFigure.bend(1, 0.2f * sin(t * 0.08f + k), 0.2f * sin(t * 0.05f), 0);
+            MAN.draw(m, x, sink + 6 * size, z, size, (float) Math.atan2(-x, -z), 0, -sink - 6 * size - 0.05f, 99, 0.2f, WHITE);
+        }
+        for (int i = 0, n = m.some(3, 3); i < n && age < 0; i++) { float life = 24 + 3 * i, f = frac(t / life + 0.21f * i); int turn = (int) (t / life + 0.21f * i) * 7 + i; float a = rnd(turn, 3) * TAU, q = R * 0.9f * (float) Math.sqrt(rnd(turn, 4)); bubble(m, cos(a) * q, 0.15f, sin(a) * q, 0.9f * in, f, i, 1); }
+        for (int i = 0, n = m.some(6, 3); i < n; i++) {                      // cattails round the edge
+            float a = i * TAU / n, q = R * 0.93f, g = ease((t - 6 - i) / 9f) * left;
+            if (g < 0.03f || age >= 0 && age < 16) continue;
+            PaintFigure.rest(); PaintFigure.bend(REED, 0.08f * sin(t * 0.09f + i), i * 1.9f, 0); BITS.part(m, REED, cos(a) * q, 0.05f - 2.4f * (1 - g) - 2.4f * under, sin(a) * q, 0.1f);
+        }
+        if (age < 0) return;
+        float h = age / 34f;
+        for (int i = 0, n = m.some(4, 4); i < n; i++) {                      // the ring of columns that drags everything down
+            float a = i * TAU / n + 0.2f, q = R * 0.68f * (1 - 0.3f * under), up = ease(age / 8f) * (1 - smooth((age - 16) / 24f));
+            column(m, cos(a) * q, 0, sin(a) * q, 8.5f * up, 1.25f * up, t + i * 3, i, 1);
+        }
+        if (!me) column(m, 0, 0, 0, 13 * ease(age / 7f) * (1 - smooth((age - 14) / 24f)), 2.3f, t, 9, 1);
+        splashRing(m, 0, 0.1f, 0, 0, 1, 0, R * 1.05f, 5.0f, h, m.some(12, 8), 4, 1);
+        spray(m, 0, 1, 0, R * 1.1f, 6.0f, h, 12, 8, 0.1f, 0.9f);
     }
 }

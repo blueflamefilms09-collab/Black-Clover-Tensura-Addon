@@ -25,3 +25,6 @@
 * mud_shackle: small at 10 blocks and mostly behind the foe.
 * mud_golem and the domain's mud man read well from the front, less from the side.
 * The liquid ropes and globs are smooth tubes with a pixel skin, smoother than the block pieces.
+
+## This round
+The earlier drawings are kept unchanged; class renamed to HqMud. New: ultimate_mud: the field turns to bog, great hands and two mud giants rise, and at about 180 a ring of mud columns drags everything down. One 8-tick darkening at the strike. Earlier counts in the notes above (pages, 'all but the ultimate') are from before.

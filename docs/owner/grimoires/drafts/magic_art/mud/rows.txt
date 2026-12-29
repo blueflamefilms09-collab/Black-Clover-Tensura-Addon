@@ -13,3 +13,4 @@ mud_slide MUD_FX1=cast:30
 grasping_mud MUD_FX1=cast:24
 mud_armor MUD_FX2=burst:240!
 quagmire MUD_FX2=zone MAGIC_CIRCLE=hide
+ultimate_mud MUD_FX2=hide MUD_FX3=hide +front~s:242
