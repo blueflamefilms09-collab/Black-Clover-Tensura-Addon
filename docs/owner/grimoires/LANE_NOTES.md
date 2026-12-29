@@ -1420,3 +1420,5 @@ Every magic has its switch in `anime_multiverse/magic-functions-server.toml`, al
 - On top of the second delivery: Black Asta in two steps and Nacht's quest (`asta-union-server.toml`, `/devil union status|half|full|reset|binding|training <player>`); Cotton, Food and Blood functions, OFF until the owner has said yes to the numbers (`magic-functions-server.toml`, `/multiverse functions`).
 - Nacht has a contract in the main line and the quest here: a sneaking right click goes to the quest while it is open, else to the contract.
 - Yuno's five spirit forms wear the green redesign (`newLooks.yuno_forms`, on; off = the old coat). REPLACED: Spirit of Zephyr's halved cloth coat, by a half of that design. Weapons untouched. At most 876 faces near, 201 from 20 blocks.
+- REPLACED: the clean four-pointed stars that circled the casting circle (and flew out of its burst) are soft motes of light now, for every magic (owner: no clean four-pointed sparkles).
+- 567 spells looked at in real game pictures (run 52568855346); faults go back to their drawings before a magic is switched on.
