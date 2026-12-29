@@ -91,6 +91,7 @@ public final class UltimateManager {
         long releaseTick;
         int nextPulse, sneakTicks, packets;
         double damageTaken, cx, cy, cz;
+        SealCrush crush;      // only the crushing Grand Seal of Ages: it closes round a target instead of the caster
 
         Session(ServerPlayer p, UltimateDef def, GrimoireBook book, ManasSkillInstance instance, int mode, int windup, double radius, long now) {
             this.owner = p.getUUID();
@@ -181,12 +182,12 @@ public final class UltimateManager {
     private static boolean start(ServerPlayer p, UltimateDef def, GrimoireBook book, ManasSkillInstance inst, int mode, long now, int windupTicks, boolean test) {
         ServerLevel sl = p.serverLevel();
         int windup = UltimateRules.clampInt(windupTicks, 1, UltimateRules.MAX_WINDUP_TICKS);
-        double radius = UltimateRules.radius(def.radius(), UltimateConfig.radiusScale());
+        SealCrush crush = def.id().equals(SealCrushRules.PAGE) && UltimateConfig.sealingCrush() ? new SealCrush(p) : null;
+        double radius = crush != null ? SealCrushRules.radius(UltimateConfig.radiusScale()) : UltimateRules.radius(def.radius(), UltimateConfig.radiusScale());
         Session s = new Session(p, def, book, inst, mode, windup, radius, now);
+        s.crush = crush;
         s.test = test;
-        s.cx = p.getX();
-        s.cy = p.getY();
-        s.cz = p.getZ();
+        place(s);
         SESSIONS.put(p.getUUID(), s);
         lock(p);
         s.clips = UltimateAnim.choose(UltimateConfig.kingdomAnimations(), kingdomOf(p, inst));
@@ -196,6 +197,14 @@ public final class UltimateManager {
         warnNearby(sl, p, s);
         p.displayClientMessage(Component.translatableWithFallback("anime_multiverse.ultimate.gathering", "You gather everything you are... (sneak to let go)").withStyle(ChatFormatting.GOLD), true);
         return true;
+    }
+
+    /** The centre of the cast: the caster, or the crushing seal's target. */
+    private static void place(Session s) {
+        Vec3 c = s.crush != null ? s.crush.centre : s.player.position();
+        s.cx = c.x;
+        s.cy = c.y;
+        s.cz = c.z;
     }
 
     /** The caster's kingdom for the animation: the one they hail from (Heritage), else the kingdom of their grimoire's cover. Null when neither is known (a stand-in player, a grimoire without a cover). */
@@ -266,6 +275,10 @@ public final class UltimateManager {
             if (UltimateRules.sneakCancels(UltimateConfig.sneakCancel(), age, s.sneakTicks)) { cancel(s, Cancel.SNEAK); return; }
             if (age % 10 == 0 && !s.creative && !s.test && !reserveHeld(p)) { cancel(s, Cancel.LOW_MANA); return; }
             if (age % 20 == 0) lock(p);
+            if (s.crush != null) {
+                s.crush.follow(p, age);
+                place(s);
+            }
             if (age % UltimateRules.FX_EMIT_PERIOD == 0) emitCharge(s, age);
             if (UltimateRules.chargeFxDue(age, s.windup) && age > 0) sendCharge(p.serverLevel(), s);
             if (s.clips.loopDue(age)) CastAnim.play(p, s.clips.loop());      // the wind-up pose is over: the long hold begins (one packet, the existing cast-animation payload)
@@ -273,8 +286,8 @@ public final class UltimateManager {
         } else {
             if (p.isRemoved() || !p.isAlive() || p.level().dimension() != s.dim) { finish(s); return; }       // the magicule is already spent: the remaining pulses are simply lost
             int t = (int) (now - s.releaseTick);
-            while (s.nextPulse < UltimateRules.PULSES && t >= UltimateRules.pulseTick(s.nextPulse)) pulse(s, s.nextPulse++);
-            if (s.nextPulse >= UltimateRules.PULSES) finish(s);
+            while (s.nextPulse < UltimateRules.PULSES && t >= (s.crush != null ? SealCrushRules.tick(s.nextPulse) : UltimateRules.pulseTick(s.nextPulse))) pulse(s, s.nextPulse++);
+            if (s.nextPulse >= UltimateRules.PULSES && (s.crush == null || t >= SealCrushRules.END_TICK)) finish(s);
         }
     }
 
@@ -315,6 +328,7 @@ public final class UltimateManager {
     private static void finish(Session s) {
         if (SESSIONS.remove(s.owner) == null) return;
         unlock(s.player);
+        if (s.crush != null) s.crush.end();
         if (!s.player.isRemoved() && s.player.isAlive()) CastAnim.stop(s.player);
     }
 
@@ -387,9 +401,8 @@ public final class UltimateManager {
         }
         s.released = true;
         s.releaseTick = now;
-        s.cx = p.getX();
-        s.cy = p.getY();
-        s.cz = p.getZ();
+        place(s);
+        if (s.crush != null) s.crush.close(p, s.radius);
         released++;
         UltimatePlayer.countRelease(p);
         int cd = UltimateConfig.cooldownTicks();
@@ -414,13 +427,14 @@ public final class UltimateManager {
         ServerLevel sl = p.serverLevel();
         Vec3 c = new Vec3(s.cx, s.cy, s.cz);
         if (index > 0) send(sl, s, shape(s.def.echoShape()), c, c.add(0, 1, 0), 40, s.def.echoPower());
-        List<LivingEntity> foes = foes(p, c, s.radius);
+        List<LivingEntity> foes = s.crush != null ? s.crush.held(p, s.radius) : foes(p, c, s.radius);
         double damageScale = UltimateConfig.damageScale();
         for (LivingEntity t : foes) {
             double dist = Math.sqrt(t.distanceToSqr(c.x, c.y, c.z));
-            float raw = UltimateRules.pulseRaw(s.def.damage(), damageScale, index, dist, s.radius);
+            float raw = s.crush != null ? SealCrushRules.raw(index, damageScale) : UltimateRules.pulseRaw(s.def.damage(), damageScale, index, dist, s.radius);
             if (raw > 0f && s.book != null && s.instance != null) s.book.hurt(s.instance, p, t, s.mode, raw);
             if (index == 0) afflict(s, t, c);
+            if (s.crush != null) s.crush.press(p, t, index);
         }
     }
 
@@ -498,6 +512,11 @@ public final class UltimateManager {
 
     private static void sendCharge(ServerLevel sl, Session s) {
         Vec3 c = new Vec3(s.cx, s.cy, s.cz);
+        if (s.crush != null && s.crush.target != null && s.packets < UltimateRules.MAX_EFFECT_PACKETS) {      // the closing seal walks with the foe it is locked on
+            s.packets++;
+            VfxSpawn.sendFollowing(sl, shape(s.def.chargeShape()), s.crush.target, c.add(0, 1, 0), s.tint, Math.min(80, s.windup), chargePower(s));
+            return;
+        }
         send(sl, s, shape(s.def.chargeShape()), c, c.add(0, 1, 0), Math.min(80, s.windup), chargePower(s));
     }
 
@@ -511,7 +530,7 @@ public final class UltimateManager {
     }
 
     private static void warnNearby(ServerLevel sl, ServerPlayer p, Session s) {
-        double range = s.radius + UltimateRules.WARN_EXTRA_RANGE;
+        double range = (s.crush != null ? SealCrushRules.RANGE : 0) + s.radius + UltimateRules.WARN_EXTRA_RANGE;
         Component line = Component.translatableWithFallback("anime_multiverse.ultimate.warning", "%s gathers an Ultimate Magic! Get away or break their concentration!", p.getName()).withStyle(ChatFormatting.RED, ChatFormatting.BOLD);
         int sent = 0;
         for (ServerPlayer o : sl.players()) {

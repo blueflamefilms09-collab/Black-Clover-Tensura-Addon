@@ -92,9 +92,9 @@ class UltimateSourceScanTest {
         String m = code("UltimateManager.java");
         assertEquals(0, count(m, ".sendParticles("), "server particles only through PerfParticles (the per-tick budget)");
         assertTrue(m.contains("PerfParticles.send("));
-        assertEquals(2, count(m, "VfxSpawn.send"), "effect packets go through VfxSpawn (nearby players, per-tick budget): the capped helper + the follow circle");
+        assertEquals(3, count(m, "VfxSpawn.send"), "effect packets go through VfxSpawn (nearby players, per-tick budget): the capped helper + the follow circle + the crushing seal that follows its target");
         assertTrue(m.contains("s.packets >= UltimateRules.MAX_EFFECT_PACKETS"), "a cast cannot send more than the cap");
-        assertEquals(2, count(m, "s.packets++"), "the follow circle and the helper both count");
+        assertEquals(3, count(m, "s.packets++"), "the follow circle, the seal on its target and the helper all count");
         assertTrue(m.contains("UltimateRules.FX_EMIT_PERIOD"), "particles are emitted every 10 ticks, not every tick");
         assertTrue(m.contains("UltimateRules.CHARGE_PARTICLES"));
     }
