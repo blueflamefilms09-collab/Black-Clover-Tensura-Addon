@@ -54,7 +54,9 @@ abstract class RukhParticleBase extends TextureSheetParticle {
             return;
         }
         float life = (float) this.age / (float) this.lifetime;
-        this.alpha = RukhMath.alphaCurve(life);
+        // gone half a block from the eye and whole from two on: a bird that flies into the camera would cover the screen
+        double near = Math.sqrt(net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(this.x, this.y, this.z));
+        this.alpha = RukhMath.alphaCurve(life) * (float) Math.clamp((near - 0.5) / 1.5, 0.0, 1.0);
         steer();
         this.xd = RukhMath.clampSpeed(this.xd);
         this.yd = RukhMath.clampSpeed(this.yd);

@@ -1,6 +1,7 @@
 # djinn_weapon_crocell_dark: the light weapon's model with a skin of its own (tools/blender/djinn/dark_weapons.py)
 place -0.22790 -0.22790 45.000 0.042840 -14.050
 gripxyz 0.000 -3.000 0.000
+fpgrip 0 -8 0
 orient manual
 glow FFFFFF 0.1 0.7 1.0
 qn 0 0.818 10.730 0.442 0.333 0.333 0.000 -0.000 1.000 -2.552 10.281 0.442 1.333 0.333 0.000 -0.000 1.000 -1.618 3.270 0.442 1.333 2.667 0.000 -0.000 1.000 1.752 3.719 0.442 0.333 2.667 0.000 -0.000 1.000

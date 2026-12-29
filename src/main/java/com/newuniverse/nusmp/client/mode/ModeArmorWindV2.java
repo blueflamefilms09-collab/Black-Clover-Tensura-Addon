@@ -57,7 +57,18 @@ public final class ModeArmorWindV2 {
     public static void setArms(ArmStyle a) { arms = a == null ? ModeArmorWindV2Rules.DEFAULT_ARMS : a; }
 
     /** True when the overlay of {@code mode} is drawn by this class (Yuno's mode with the option on V2). */
-    public static boolean active(ModeArmor.Mode mode) { return mode == ModeArmor.Mode.WIND_SPIRIT_DIVE_YUNO && look == Look.V2; }
+    public static boolean active(ModeArmor.Mode mode) { return (mode == ModeArmor.Mode.WIND_SPIRIT_DIVE_YUNO || mode == ModeArmor.Mode.WIND_ZEPHYR_YUNO) && look == Look.V2; }
+
+    private static volatile boolean zephyrHalf = true;
+
+    /** The client option {@code modeArmor.zephyrHalf}: off = Spirit of Zephyr covers the whole body again, as it did before. */
+    public static void setZephyrHalf(boolean on) { zephyrHalf = on; }
+
+    /** What is drawn for a mode the server names: with the option off the two half modes are the whole ones. */
+    public static ModeArmor.Mode shown(ModeArmor.Mode m) {
+        if (zephyrHalf) return m;
+        return m == ModeArmor.Mode.WIND_ZEPHYR ? ModeArmor.Mode.WIND_SPIRIT_DIVE : m == ModeArmor.Mode.WIND_ZEPHYR_YUNO ? ModeArmor.Mode.WIND_SPIRIT_DIVE_YUNO : m;
+    }
 
     /**
      * True while the overlay v2 is what draws the wings and the crown of player {@code entityId}: the Spirit Dive aura of the Yuno tier ({@code client.aura.SpiritDiveWind}) asks this and then leaves out
@@ -66,7 +77,7 @@ public final class ModeArmorWindV2 {
     public static boolean replacesAuraPieces(int entityId) {
         if (look != Look.V2) return false;
         var level = net.minecraft.client.Minecraft.getInstance().level;
-        return level != null && ModeArmorClient.mode(entityId, level.getGameTime()) == ModeArmor.Mode.WIND_SPIRIT_DIVE_YUNO;
+        return level != null && active(ModeArmorClient.mode(entityId, level.getGameTime()));
     }
 
     private static final int FULL = LightTexture.FULL_BRIGHT;
@@ -78,7 +89,7 @@ public final class ModeArmorWindV2 {
     private static final PoseStack.Pose[] POSE = new PoseStack.Pose[Part.values().length];
     /** The wearer's wave scratch (the piece being drawn): amplitude of the sine wave, of the run flare, the speed and the phase scale. */
     private static float ax, ay, az, bx, by, bz, wave, phaseScale;
-    private static boolean swaying, wingsOn, crownOn;
+    private static boolean swaying, wingsOn, crownOn, half;
 
     private static void enter(PoseStack pose, ModelPart part) {
         pose.pushPose();
@@ -90,8 +101,10 @@ public final class ModeArmorWindV2 {
     /**
      * Draws one wearer. {@code k} = grow-in x fade-out (0..1), {@code u} = the transformation clock of the Spirit Dive ({@link SpiritDiveReelRules#clock}: 0 at the start .. 22 when the entry is over; the wings
      * unfold and the crown ignites on it exactly as in the aura), {@code swing} = limb swing amount (the coat tails flare as the wearer runs), {@code distSq} = squared distance to the camera.
+     * {@code left}: Spirit of Zephyr, only the wearer's left half of all of it (never more than half the vertices).
      */
-    public static void draw(PoseStack pose, MultiBufferSource buffers, int light, PlayerModel<AbstractClientPlayer> m, float now, float k, float u, float swing, double distSq) {
+    public static void draw(PoseStack pose, MultiBufferSource buffers, int light, PlayerModel<AbstractClientPlayer> m, float now, float k, float u, float swing, double distSq, boolean left) {
+        half = left;
         Lod lod = ModeArmorWindV2Rules.lod(distSq);
         if (lod == Lod.CULLED) return;
         lod = ModeArmorWindV2Rules.effective(lod, lod != Lod.FULL || SpiritDiveFrame.admitModeV2());
@@ -159,18 +172,18 @@ public final class ModeArmorWindV2 {
         }
         enter(pose, m.head);                                                                                // the crown floats over the head, bobbing and turning slowly
         pose.translate(0f, ModeArmorWindV2Rules.CROWN_Y - ModeArmorWindV2Rules.CROWN_BOB * Mth.sin(now * ModeArmorWindV2Rules.CROWN_BOB_SPEED), 0f);
-        pose.mulPose(Axis.YP.rotationDegrees(now * ModeArmorWindV2Rules.CROWN_SPIN_DEG));
+        if (!half) pose.mulPose(Axis.YP.rotationDegrees(now * ModeArmorWindV2Rules.CROWN_SPIN_DEG));                    // half a crown stays over its half of the head
         pose.scale(1f, 0.3f + 0.7f * Math.min(k, SpiritDiveReelRules.smooth(ignite * 1.5f)), 1f);
         POSE[Part.CROWN.ordinal()] = pose.last();
         pose.popPose();
     }
 
     private static void drawEntry(VertexConsumer vc, Entry e, float now, float swing, int light, int alpha, Pass pass) {
-        ModeArmorWindV2Mesh mesh = ModeArmorWindV2Mesh.get(e.piece(), e.detail());
+        ModeArmorWindV2Mesh mesh = half ? ModeArmorWindV2Mesh.half(e.piece(), e.detail()) : ModeArmorWindV2Mesh.get(e.piece(), e.detail());
         Part left = ModeArmorWindV2Rules.partOf(e.piece());
         if ((!wingsOn && left == Part.WING_L) || (!crownOn && left == Part.CROWN)) return;
         setSway(e.piece(), now);
-        for (int c = 0; c < e.copies(); c++) {
+        for (int c = 0; c < (half ? 1 : e.copies()); c++) {
             Part part = c == 0 ? left : right(left);
             PoseStack.Pose p = POSE[part.ordinal()];
             if (p == null) continue;
@@ -228,7 +241,7 @@ public final class ModeArmorWindV2 {
         for (int i = 0; i < count; i++) {
             float life = now * 0.012f + i * (1f / 6f) + 0.07f * (i % 3);
             float t = life - (float) Math.floor(life);
-            float side = (i & 1) == 0 ? 1f : -1f;
+            float side = half || (i & 1) == 0 ? 1f : -1f;
             float x = side * (3.5f + 17f * t + 2.5f * Mth.sin(now * 0.07f + i * 1.9f));
             float y = 3f - 26f * t + 1.5f * Mth.sin(now * 0.11f + i);
             float z = 4.5f + 8f * t + 2f * Mth.sin(now * 0.05f + i * 2.3f);

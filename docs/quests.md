@@ -6,7 +6,11 @@ Why: the owner asked for "a fully fleshed out questline with FTB Quests and Team
 
 ## What is in the book
 
-22 chapters in 3 groups, 333 quests (60 boss, 25 final, 23 intro, 65 mile, 48 side, 11 soon, 101 step), 10 reward tables. Nearly every task is an `advancement` task on the advancement tree (`docs/advancements.md`), plus `item` (obtain, squad treasuries), `kill` (hunters), `dimension` and `checkmark` tasks.
+24 chapters in 6 groups, 392 quests, 10 reward tables. Nearly every task is an `advancement` task on the advancement tree (`docs/advancements.md`), plus `item` (obtain, squad treasuries), `kill` (hunters), `dimension` and `checkmark` tasks.
+
+**Sections (7.91.0).** The Journey; Black Clover: Clover Kingdom (magics, squads, arcs 1-4); Black Clover: Eye of the Midnight Sun (arcs 5-8); Black Clover: Spade Kingdom and Devils (arcs 9-13, spirits and devils, Lucius); Reincarnated as a Sword; Bosses and Challenges. Ids did not change, so progress stays. Every arc ends in its real boss.
+**Pictures.** `python3 -B tools/quests/backgrounds.py [chapter ...]` paints `textures/gui/quests/<chapter>.png` from `tools/quests/backgrounds/scenes.js`; `cells()` places one behind each chapter. Client cost: one picture per open chapter.
+**Hand edits.** `chapters/magic_mastery.snbt` (quest `5AE5A46F058E1140`) and three texts of `lang/en_us.snbt` were fixed by hand; compare with git after running `gen_quests.py`.
 
 | Group | Chapter (file) | Title | Quests | Optional | Boss-kind quests |
 | --- | --- | --- | --- | --- | --- |
@@ -32,6 +36,7 @@ Why: the owner asked for "a fully fleshed out questline with FTB Quests and Team
 | Bosses and Challenges | `gauntlet` | The Boss Gauntlet | 25 | 6 | 12 |
 | Bosses and Challenges | `lucius_god` | Lucius: The God Tier | 18 | 8 | 4 |
 | Bosses and Challenges | `hard_mode` | Hard Mode | 14 | 13 | 7 |
+| The Journey | `black_cat` | The Black Cat | 18 | 9 | 0 |
 
 Quest kinds (shape and default reward): `intro` (rounded square, the welcome node), `step` (circle), `mile` (diamond, journey cache), `boss` (octagon, boss trophy), `final` (hexagon, a pick-one reward), `side` (square, optional), `soon` (octagon with a barrier icon: a locked placeholder). Arcs are visible and ordered but not hidden: chapter 2, 3 and 13 wait for the previous arc's final quest, the others wait only for the previous arc's (free) welcome node. `hide_until_deps_complete` is off everywhere.
 
@@ -143,6 +148,8 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `mega.stairs_earned` | (none) | A player opens a dungeon floor's sealed stairs by its goal (not by waiting): labyrinth/mega/goal/DungeonGoals |
 | `mega.elite` | (none) | A player defeats a dungeon elite: labyrinth/mega/enc/FloorElite |
 | `mega.path` | `hard`, `cursed` | A player takes a hard or cursed path at the stairs: labyrinth/mega/path/DungeonPaths |
+| `wings.fly` | level `0` to `3` | A player flies with armour that has wings: wings/WingFlight |
+| `npcquest.done` | the character id | A character's contract is handed in: npcquest/NpcContractService |
 | `mega.twist` | `sealed`, `restless`, `crowned`, `vengeful`, `bloodthirst` | A player comes into another ten floors of the dungeon: labyrinth/mega/twist/FloorTwists |
 | `mega.new_monster` | `goblin_raider`, `grave_guard`, `swallower_slime`, `bonemask_wolf`, `stair_cutpurse`, `hollow_knight` | A player defeats one of the six monsters of floors 1 to 20: labyrinth/mega/foundry/FoundryMobEntity |
 | `mega.room_goal` | `hold`, `crystals`, `survive`, `hunt` | A locked room opens because its goal was reached, for everybody in it: labyrinth/mega/lockdown/LockdownBarrierBlockEntity |
@@ -177,7 +184,7 @@ python tools/quests/gen_quests.py --check    # CI: nothing out of date
 
 ## How the installer works (Java side, summary)
 
-The pack is bundled in the jar under `/quest_pack/` (FTB's files directly at its top level; `README.txt` is documentation and is not copied). `/anime_multiverse quests install|status|update|uninstall` (operators) copies the files into `config/ftbquests/quests/`, writes a marker `.nusmp_pack` (pack version, hash, file list), and tells you to `/ftbquests reload`. Details and safety rules: `docs/quests_java.md`.
+The pack is bundled in the jar under `/quest_pack/` (FTB's files directly at its top level; `README.txt` is documentation and is not copied). `/anime_multiverse quests install|status|update|uninstall` (operators) copies the files into `config/ftbquests/quests/`, writes a marker `.nusmp_pack` (pack version, hash, file list), and tells you to `/ftbquests reload quests`. Details and safety rules: `docs/quests_java.md`.
 
 ## The format, derived from the FTB Quests source
 
@@ -190,7 +197,7 @@ The pack is bundled in the jar under `/quest_pack/` (FTB's files directly at its
 ## Validation result
 
 ```
-quest pack src/main/resources/quest_pack: 22 chapters, 3 groups, 333 quests, 464 tasks (412 advancement tasks), 528 rewards, 10 reward tables, 351 dependency edges, 1091 lang entries; 0 errors, 0 warnings
+quest pack src/main/resources/quest_pack: 24 chapters, 6 groups, 392 quests, 517 tasks (464 advancement tasks), 598 rewards, 10 reward tables, 373 dependency edges, 1276 lang entries; 0 errors, 0 warnings
 ```
 
 `validate_snbt.py` also ran with deliberately broken packs (unknown key, a missing dependency, an int `x`, a missing advancement) and reported each of them; `QuestPackTest` fails on the same mutations.
@@ -199,7 +206,7 @@ quest pack src/main/resources/quest_pack: 22 chapters, 3 groups, 333 quests, 464
 
 ## Unverified in the game
 
-- **FTB Quests never loaded this pack.** The format was derived by reading the FTB Quests 2101.1.x and FTB Library sources and checked with a re-implementation of their SNBT parser; a mistake the source reading missed would show as a log line at load or a missing field.
+- The pack was loaded and opened in the real client once (2026-12-28, FTB Quests 2101.1.42: 23 chapters, 351 quests, no error); only the Black Cat chapter was looked at. Before that: the format was derived by reading the FTB Quests 2101.1.x and FTB Library sources and checked with a re-implementation of their SNBT parser; a mistake the source reading missed would show as a log line at load or a missing field.
 - Layouts (x/y) were laid out by hand on a grid and checked for overlaps only; whether the lines read well on screen is untested.
 - Advancement tasks are detected on a 5-tick auto-submit per online member; a quest whose advancement was earned before the quest unlocked completes the moment it unlocks.
 - Team behaviour (shared progress, `team_reward`) is as the FTB Teams / FTB Quests source describes it; not tried with two players.

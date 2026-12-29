@@ -26,7 +26,14 @@ public class GachaWeaponItem extends SwordItem {
     }
 
     @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        var r = com.newuniverse.nusmp.staffs.StaffMoves.use(level, player, hand, id);       // null for every gacha weapon but the two staffs
+        return r != null ? r : super.use(level, player, hand);
+    }
+
+    @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.translatable("item.anime_multiverse." + id + ".desc").withStyle(colour));
+        com.newuniverse.nusmp.staffs.StaffMoves.tooltip(id, stack, tip);
     }
 }

@@ -161,6 +161,7 @@ public final class DjinnMeshes {
         if (!dark && !DjinnLookConfig.classic())
             for (int kind : DjinnLookConfig.blockyArmour() ? BLOCKY : REMADE)
                 if (exists("djinn/" + DjinnLook.dir(d.id(), kind) + "/" + DjinnLook.MARKER_PIECE + ".txt")) return SET[i][d.ordinal()] = kind;
+        if (dark && !DjinnLookConfig.classic() && !DjinnLookConfig.blockyArmour() && exists(DjinnLook.skinPath(d.id(), DjinnLook.BLENDER_DARK, false))) return SET[i][d.ordinal()] = DjinnLook.BLENDER_DARK;
         boolean bone = d == Djinn.BELIAL && com.newuniverse.nusmp.relics.djinn.BelialCanon.on();   // 4.24.1: the white bone dragon, only while the canon Belial is on
         int found = DjinnLook.pickSet(dark, bone, kind -> exists("djinn/" + DjinnLook.dir(d.id(), kind) + "/" + DjinnLook.MARKER_PIECE + ".txt"));
         return SET[i][d.ordinal()] = found;
@@ -173,7 +174,7 @@ public final class DjinnMeshes {
         Data cached = row[p.ordinal()];
         if (cached != null) return cached;
         int kind = setOf(d, dark);
-        if (DjinnLook.remade(kind) && p == Piece.WEAPON) kind = DjinnLook.UNIQUE;               // the remade armour keeps the Djinn's own weapon
+        if (DjinnLook.remade(kind) && p == Piece.WEAPON) kind = dark ? DjinnLook.DARK : DjinnLook.UNIQUE;               // the remade armour keeps the Djinn's own weapon
         Data data = load(DjinnLook.dir(d.id(), kind) + "/" + p.file(), kind);
         row[p.ordinal()] = data;
         return data;
@@ -207,7 +208,7 @@ public final class DjinnMeshes {
             if (layer == 0) body.add(q);
             else if (layer == 2) glow.add(q);
         }
-        if (kind == DjinnLook.BLENDER) {                                          // the largest first, so that far away the front part of the array is enough
+        if (DjinnLook.blender(kind)) {                                          // the largest first, so that far away the front part of the array is enough
             java.util.Comparator<float[]> bySize = java.util.Comparator.comparingDouble(q -> -area(q, 0));
             body.sort(bySize);
             glow.sort(bySize);
@@ -218,7 +219,7 @@ public final class DjinnMeshes {
     static final float FAR_SHARE = 0.85f;
 
     private static int far(float[] quads, int kind) {
-        if (kind != DjinnLook.BLENDER) return quads.length;
+        if (!DjinnLook.blender(kind)) return quads.length;
         double all = 0, sum = 0;
         for (int i = 0; i < quads.length; i += 32) all += area(quads, i);
         int n = 0;

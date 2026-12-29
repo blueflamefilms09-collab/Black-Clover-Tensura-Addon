@@ -33,24 +33,35 @@ public final class ModeArmor {
          */
         WIND_SPIRIT_DIVE_YUNO,
         /** Unite Mode: Canis x Equus: Gimodelo's head and claws on Slotos' plate. A look only (book.DressedPages); the stats of the two modes are not on. */
-        DEVIL_CANIS_EQUUS }
+        DEVIL_CANIS_EQUUS,
+        /** Spirit of Zephyr, the first form (owner: "half of his body", half a crown): the left half of WIND_SPIRIT_DIVE and of its Yuno variant. WIRE ONLY, like the Yuno variant: the server keeps WIND_SPIRIT_DIVE. */
+        WIND_ZEPHYR, WIND_ZEPHYR_YUNO }
 
-    public static final String KEY = "nusmp_mode_armor", UNTIL = "nusmp_mode_armor_until", YUNO = "nusmp_mode_armor_yuno";
+    public static final String KEY = "nusmp_mode_armor", UNTIL = "nusmp_mode_armor_until", YUNO = "nusmp_mode_armor_yuno", HALF = "nusmp_mode_armor_half";
 
     private ModeArmor() {}
 
     /** Put {@code mode} on for {@code ticks} (replaces any other mode). */
-    public static void start(ServerPlayer p, Mode mode, int ticks) {
+    public static void start(ServerPlayer p, Mode mode, int ticks) { start(p, mode, ticks, false); }
+
+    /** {@code half}: only the left half shows (Spirit of Zephyr); it means something for the wind overlay alone. */
+    public static void start(ServerPlayer p, Mode mode, int ticks, boolean half) {
         long until = p.level().getGameTime() + ticks;
         p.getPersistentData().putInt(KEY, mode.ordinal());
         p.getPersistentData().putLong(UNTIL, until);
         boolean yuno = mode == Mode.WIND_SPIRIT_DIVE && yunoTier(p);                         // one grimoire read; start() runs once a second while a dive holds
         p.getPersistentData().putBoolean(YUNO, yuno);
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new ModePayload(p.getId(), wire(mode, yuno).ordinal(), ticks));
+        p.getPersistentData().putBoolean(HALF, half);
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new ModePayload(p.getId(), wire(mode, yuno, half).ordinal(), ticks));
     }
 
     /** The mode the clients are told about: the Wind Spirit Dive of a Yuno-tier wearer is the Yuno variant, everything else is the mode itself. Pure. */
-    public static Mode wire(Mode mode, boolean yuno) { return Mode.valueOf(com.newuniverse.nusmp.book.ModeArmorWindV2Rules.wireName(mode.name(), yuno)); }
+    public static Mode wire(Mode mode, boolean yuno) { return wire(mode, yuno, false); }
+
+    public static Mode wire(Mode mode, boolean yuno, boolean half) { return Mode.valueOf(com.newuniverse.nusmp.book.ModeArmorWindV2Rules.wireName(mode.name(), yuno, half)); }
+
+    /** What a client is told about the mode a player wears. */
+    private static Mode wire(ServerPlayer p, Mode m) { return wire(m, p.getPersistentData().getBoolean(YUNO), p.getPersistentData().getBoolean(HALF)); }
 
     /** True when the wearer's Spirit Dive tier is Yuno's (the bound grimoire is Yuno's and the server allows the character tier); false on any failure. */
     private static boolean yunoTier(ServerPlayer p) {
@@ -81,13 +92,13 @@ public final class ModeArmor {
         Mode m = active(target);
         if (m == Mode.NONE) return;
         int left = (int) (target.getPersistentData().getLong(UNTIL) - target.level().getGameTime());
-        PacketDistributor.sendToPlayer(watcher, new ModePayload(target.getId(), wire(m, target.getPersistentData().getBoolean(YUNO)).ordinal(), left));
+        PacketDistributor.sendToPlayer(watcher, new ModePayload(target.getId(), wire(target, m).ordinal(), left));
     }
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         Mode m = active(p);
-        if (m != Mode.NONE) PacketDistributor.sendToPlayer(p, new ModePayload(p.getId(), wire(m, p.getPersistentData().getBoolean(YUNO)).ordinal(),
+        if (m != Mode.NONE) PacketDistributor.sendToPlayer(p, new ModePayload(p.getId(), wire(p, m).ordinal(),
                 (int) (p.getPersistentData().getLong(UNTIL) - p.level().getGameTime())));
     }
 

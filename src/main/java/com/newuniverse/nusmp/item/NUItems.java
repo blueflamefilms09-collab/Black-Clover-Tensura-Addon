@@ -66,6 +66,13 @@ public final class NUItems {
     public static final DeferredItem<RobeItem> SPADE_COAT = robe("spade_war_coat", RobeItem.Kind.SPADE, 6, 2f);
     public static final DeferredItem<RobeItem> DEVIL_COAT = robe("devil_bound_coat", RobeItem.Kind.DEVIL, 7, 2f);
 
+    /** 7.86.0: the robes that only have the look of the series (no model in the worn library): the other four squads, then the main characters' own. */
+    static {
+        Object[][] sets = {{"blue_rose_robe", RobeItem.Kind.BLUE_ROSE}, {"green_mantis_robe", RobeItem.Kind.GREEN_MANTIS}, {"purple_orca_robe", RobeItem.Kind.PURPLE_ORCA}, {"aqua_deer_robe", RobeItem.Kind.AQUA_DEER},
+                {"asta_robe", RobeItem.Kind.ASTA}, {"noelle_robe", RobeItem.Kind.NOELLE}, {"vangeance_robe", RobeItem.Kind.VANGEANCE}, {"nozel_robe", RobeItem.Kind.NOZEL}, {"fuegoleon_robe", RobeItem.Kind.FUEGOLEON}, {"charlotte_robe", RobeItem.Kind.CHARLOTTE}, {"jack_robe", RobeItem.Kind.JACK}, {"julius_robe", RobeItem.Kind.JULIUS}};
+        for (int i = 0; i < sets.length; i++) robe((String) sets[i][0], (RobeItem.Kind) sets[i][1], i < 4 ? 5 : 6, i < 4 ? 1f : 2f);
+    }
+
     // ---------------------------------------------------------------- relics
     private static DeferredItem<RelicItem> relic(String id, RelicItem.Kind kind, Rarity r) {
         return ITEMS.register(id, () -> new RelicItem(kind, new Item.Properties().stacksTo(kind.stack).rarity(r)));

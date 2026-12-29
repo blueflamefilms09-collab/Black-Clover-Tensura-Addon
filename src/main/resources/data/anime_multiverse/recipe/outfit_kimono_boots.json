@@ -10,8 +10,8 @@
     }
   },
   "pattern": [
-    "MTM",
-    "M M"
+    "M M",
+    "MTM"
   ],
   "result": {
     "id": "anime_multiverse:outfit_kimono_boots",

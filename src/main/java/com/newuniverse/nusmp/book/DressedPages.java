@@ -78,6 +78,12 @@ final class DressedPages {
                 .suggests((c, b) -> SharedSuggestionProvider.suggest(pages(), b)).then(Commands.argument("seconds", IntegerArgumentType.integer(1, 600)).executes(ctx -> {
                     ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
                     String page = StringArgumentType.getString(ctx, "page");
+                    for (ArmourPolicy.Entry e : ArmourPolicy.get().entries().values())
+                        if (e.armourPages().containsKey(page)) {
+                            ArmourState.preview(p, e, e.armourPages().get(page), IntegerArgumentType.getInteger(ctx, "seconds") * 20);
+                            ctx.getSource().sendSuccess(() -> Component.literal(p.getGameProfile().getName() + " shows the armour of " + page + " (look only)."), true);
+                            return 1;
+                        }
                     if (!pages().contains(page)) { ctx.getSource().sendFailure(Component.literal(page + " shows no suit.")); return 0; }
                     for (ArmourPolicy.Entry e : ArmourPolicy.get().entries().values())
                         if (e.lookPages().containsKey(page)) wear(p, e.lookPages().get(page), IntegerArgumentType.getInteger(ctx, "seconds") * 20);

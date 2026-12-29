@@ -5,6 +5,8 @@ import com.google.gson.JsonParser;
 import com.newuniverse.nusmp.client.vupgrade.godb.UpgradeMath;
 import com.newuniverse.nusmp.client.vupgrade.godb.UpgradeSpec;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
+import com.newuniverse.nusmp.particle.fx.FxCatalog;
+import com.newuniverse.nusmp.particle.fx.UpgradeParticleAlias;
 import com.newuniverse.nusmp.relics.djinn.Djinn;
 import com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponItems;
 import com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponRules;
@@ -21,7 +23,7 @@ import java.nio.charset.StandardCharsets;
  * Why: the visual upgrade of the 36 dark Djinn weapons (release 1.108.0, slice djinn_dark_weapons) is mostly files, and a file missing from the jar is only noticed by a player. The self-test
  * {@code visual.djinn_dark_weapons} (run by the CI server smoke test; it touches no client class, so it runs on the dedicated server) walks the 36 rows of the {@link Djinn} roster and checks,
  * inside the booted mod, that the dark weapon item of each is registered, that its data table, its mesh (as many quads as its light weapon has: it is the same model), its two skins and its icon are in the jar,
- * that the table says 'fx' for every particle layer (the mod's own particles) and that the old upgraded meshes stay in the add-on Classic Looks. The tables are read by {@code client/vupgrade/godb}.
+ * that every particle layer names 'fx' or one of the mod's own particles and that the old upgraded meshes stay in the add-on Classic Looks. The tables are read by {@code client/vupgrade/godb}.
  */
 public final class DjinnDarkSelfTests {
     private DjinnDarkSelfTests() {}
@@ -51,7 +53,8 @@ public final class DjinnDarkSelfTests {
             }
             if (exists("/assets/anime_multiverse/weapon_meshes/" + s.mesh() + ".txt")) return SelfTests.Result.fail(id + ": the old upgraded mesh is back in the main jar (it belongs to the add-on Classic Looks)");
             for (UpgradeSpec.Layer l : s.layers()) {
-                if (!l.particle().equals("fx")) return SelfTests.Result.fail(id + ": the particle layer " + l.kind() + " names '" + l.particle() + "', not the mod's own particle (fx)");
+                String p = l.particle();
+                if (!p.equals("fx") && !(p.startsWith("anime_multiverse:") && FxCatalog.has(UpgradeParticleAlias.resolve(p)))) return SelfTests.Result.fail(id + ": the particle layer " + l.kind() + " names '" + l.particle() + "', not the mod's own particle (fx)");
             }
             if (!UpgradeMath.meshFor(true, true, true, id, s.mesh()).equals(s.mesh())) return SelfTests.Result.fail(id + ": the switch does not pick the upgraded mesh");
             if (!UpgradeMath.meshFor(false, true, true, id, s.mesh()).equals(id)) return SelfTests.Result.fail(id + ": visual.upgrade=false does not fall back to the old mesh");

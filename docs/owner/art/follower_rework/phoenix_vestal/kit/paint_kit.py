@@ -22,7 +22,7 @@ def pack():
 AT = pack()
 H = lambda h: np.array((h >> 16 & 255, h >> 8 & 255, h & 255), int)
 FIRE = [H(c) for c in (0x6A1414, 0x9C2416, 0xC83C18, 0xE8641E, 0xF98A28, 0xFFAE3A, 0xFFCB58, 0xFFE28A, 0xFFF4C8)]
-def feather(w, h, seed, root=.30, wide=.42, tipped=8.2, cuts=5):
+def feather(w, h, seed, root=.30, wide=.42, tipped=7.2, cuts=5, tones=(1.0, 1.8, 2.8, 4.2, 5.6, 6.6)):
     """one feather, tip up: deep vermilion at the quill, gold in the middle, near white at the tip; barbs run up and out"""
     g = np.random.RandomState(seed); o = np.zeros((h, w, 4), np.uint8); c = (w - 1) / 2; notch = [(int(h * (.3 + .6 * i / cuts)), i % 2, 1 + i % 2) for i in range(cuts)]
     for r in range(h):
@@ -30,9 +30,9 @@ def feather(w, h, seed, root=.30, wide=.42, tipped=8.2, cuts=5):
         for x in range(w):
             d = abs(x - c); s = int(x > c); cut = max([k - abs(r - 1.3 * d + 4 - y) * .9 for y, z, k in notch if z == s and d > c - 2.2] + [0])
             if d > half - .15 - (cut > .4) or v < .05 and d > .6: continue
-            bar = int(r - 1.1 * d) + h; k = v - .05 * d / max(1, c); i = np.interp(k, (0, .10, .25, .45, .65, .82, 1), (1.2, 2.0, 3.0, 4.2, 5.4, 6.8, tipped)); i += (.9 if bar % 4 == 0 else -.5 if bar % 4 == 2 else 0) * (d > .9); i += 1.4 if d < .6 else 0
-            if d > half - 1.2: i += .9 if s else -.8
-            o[h - 1 - r, x] = (*FIRE[int(np.clip(round(i), 0, 8))], g.randint(178, 256))
+            bar = int(r - 1.1 * d) + h; k = v - .05 * d / max(1, c); i = np.interp(k, (0, .10, .25, .45, .65, .82, 1), (*tones, tipped)); i += (.9 if bar % 4 == 0 else -.5 if bar % 4 == 2 else 0) * (d > .9); i += 1.4 if d < .6 else 0
+            if d > half - 1.2: i = min(i - 1.6, 4.5)
+            o[h - 1 - r, x] = (*FIRE[int(np.clip(round(i), 0, 8))], g.randint(214, 256))
     return bleed(o)
 def bleed(o):
     """clear pixels take the colour beside them, so that no dark seam shines through"""
@@ -54,7 +54,7 @@ def paint(out):
     def put(n, a): w, h = SIZE[n]; assert a.shape[:2] == (h, w), (n, a.shape); x, y, W_, H_ = AT[n]; P[y:y + H_, x:x + W_] = np.repeat(np.repeat(a, K, 0), K, 1)
     grid = lambda n: np.mgrid[0:SIZE[n][1], 0:SIZE[n][0]]
     noise = lambda n, k=1.: (R.rand(SIZE[n][1], SIZE[n][0]) - .5) * k
-    put("feather", feather(14, 56, 3)); put("covert", feather(12, 24, 8, .5, .3, 6.4, 3))
+    put("feather", feather(14, 56, 3, tipped=7., tones=(.4, 1.0, 1.7, 2.4, 3.3, 5.2))); put("covert", feather(12, 24, 8, .5, .3, 7., 3, (1.6, 2.8, 4.0, 5.2, 6.2, 6.8)))
     # a tail plume: a slim band of barbs with a pale quill, open at both ends (it repeats)
     o = np.zeros((64, 10, 4), np.uint8)
     for r in range(64):
@@ -85,9 +85,9 @@ def paint(out):
     y, x = grid("pierced"); u = (x % 8) - 3.5; hole = (np.hypot(u / 2.2, (y - 7) / 4.2) < 1); rim = (np.hypot(u / 3.2, (y - 7) / 5.4) < 1) & ~hole; n = 2 + noise("pierced", 1.); n[0] = 4; n[-1] = 1; put("pierced", ramp(np.where(hole, 5 + (y > 7), np.where(rim, 4, n)), (0x2C1A16, 0x4C2C1C, 0x74441F, 0x9C6428, 0xDCA048, 0x3A0E0C, 0xE8501C)))
     y, x = grid("bark"); n = 1.6 + 1.1 * np.sin(x * 1.9 + .6 * np.sin(y * .5)) + noise("bark", 1.4); n = np.where((np.abs((x + y * .5) % 16 - 7) < 1.1), 5 + (y % 3 == 0), n); put("bark", ramp(n, (0x1E100E, 0x341B16, 0x4C2A1E, 0x6A3C28, 0x8A5434, 0xF0A83C, 0xFFE08A), 165))
     o = np.zeros((32, 16, 4), np.uint8); o[..., :3] = H(0xFF8A2A)                             # what glows in the bark when it burns
-    for i in range(7):
+    for i in range(15):
         a, b = R.randint(0, 16), R.randint(0, 32)
-        for s in range(11): o[b % 32, a % 16] = (*(FIRE[7] if s in (3, 4, 5, 6) else FIRE[5]), 255); b += 1; a += R.randint(-1, 2)
+        for s in range(13): o[b % 32, a % 16] = (*(FIRE[7] if s in (3, 4, 5, 6) else FIRE[5]), 255); b += 1; a += R.randint(-1, 2)
     put("crack", o)
     y, x = grid("ribbon"); n = 2 + np.sin(x * 1.2 + y * .1) * .9 + noise("ribbon", .6); n = np.where((x == 0) | (x == 11), 5, np.where((np.abs(x - 5.5) + np.abs((y % 11) - 5) < 2.2), 4, n)); put("ribbon", ramp(n, (0x7A1016, 0x9C161C, 0xC02424, 0xDC3A30, 0xF0A83C, 0xFFD468), 170))
     y, x = grid("paper"); n = 1.6 + noise("paper", 1.) + .5 * np.sin(y * .35); n = np.where((x == 0) | (x == 11), 0, np.where((x == 1) | (x == 10), 4, n)); n[:2] = 4; n[-2:] = 4; n[2:4, 2:10] = 0; put("paper", ramp(n, (0x7A1014, 0xA8181C, 0xC62626, 0xDA3A32, 0xF2B040), 150))
@@ -111,7 +111,11 @@ def paint(out):
     # white silk with folds, a red and gold hem along both long sides and a golden feather sewn on
     y, x = grid("silk"); n = 3.2 + 1.2 * np.sin(y * .5 + .5 * np.sin(x * .4)) + noise("silk", .5); a = ramp(n, (0xB8A8A0, 0xCFC2B8, 0xE4DAD0, 0xF2EBE2, 0xFFFAF2), 160)
     for w, c in ((0, 0xA01C20), (1, 0xD03028), (2, 0xE8A83C)): a[:, w, :3] = a[:, 29 - w, :3] = H(c)
-    for yy in range(6, 34): b = int(round(5 * math.sin((yy - 6) / 28 * math.pi))); [a.__setitem__((yy, 15 + s * j, slice(0, 3)), H(0xF0B040 if (yy - j) % 3 else 0xB4661E)) for j in range(b + 1) for s in (1, -1)]
+    for yy in range(6, 35):
+        f = (yy - 6) / 28; b = 5.4 * math.sin(min(1, f / .72) * math.pi / 2) ** .8 * math.sqrt(max(0, 1 - max(0, (f - .62) / .40) ** 2))        # a phoenix feather: narrow at the quill, a drop with an eye at its end
+        for xx in range(30):
+            e = math.hypot((xx - 14.5) * 1.0, yy - 26); q = abs(xx - 14.5)
+            if q <= b: a[yy, xx, :3] = H(0xFFF0B8 if e < 1.3 else 0xC8281E if e < 2.7 else 0xFFD468 if e < 3.8 else 0xFFE08A if q < .8 else 0xF2B23C if (yy + int(q)) % 3 else 0xDE8E2A)
     put("silk", a)
     # a paper lantern's side: cream paper on thin ribs, one red brush stroke that rises like a flame
     y, x = grid("lantern"); n = 3.0 + noise("lantern", .7) - (y % 8 == 0) * 1.5 - ((x == 0) | (x == 23)) * 2; a = ramp(n, (0xC89858, 0xDDB478, 0xF0D29C, 0xFAE2B4, 0xFFF0CC), 170)

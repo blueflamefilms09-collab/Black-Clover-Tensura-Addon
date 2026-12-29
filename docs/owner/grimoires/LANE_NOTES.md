@@ -1279,6 +1279,29 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 ## Vortex Magic: do not touch (owner, typed, 2026-12-29)
 - KEPT: "the only ones I'm gonna say don't touch are Vortex was fine". Vortex stays in the mod as it is: look, damage and timing. Its redraw (`previews/epic_vortex_1-4.mp4`, 16 pages) stays a preview and is not built in unless the owner asks for it. Changes to shared drawing code must leave Vortex as it was.
 
+## Spirit of Zephyr covers half the body (owner, typed, 2026-12-29)
+- REPLACED, only for Spirit of Zephyr: the spirit coat covers the wearer's left half, with one wing and half a crown that stands still, as in the anime (episodes 115, 118 to 120). It is the coat the mod already had, cut along the middle by code; nothing is redrawn. `modeArmor.zephyrHalf = false` (client) gives the whole coat back.
+- KEPT, by the owner's word: every weapon, Boreas, Euros, Notos and Saint Spirit of Zephyr, the Spirit Dive page, all numbers. The redrawn green forms are thrown out and are not built in.
+- Other Wind mages than Yuno get the left half of their plainer coat, too (two small models from `gen_worn_modes.py`: `wings_wind_left`, `crown_starblades_left`).
+- HOW: two names at the end of `ModeArmor.Mode`, `WIND_ZEPHYR` and `WIND_ZEPHYR_YUNO`, only on the wire and never saved. An old client does not know them, so server and client need the same version, as always.
+- COST: 1488 instead of 2792 vertices in the preview; no new packet, entity or tick work.
+- ADMIN: `/anime_multiverse grimoire show @s wind spirit_of_zephyr`. Self-test in the check of the wind armour; `ModeArmorWindV2Test`. Pictures: `docs/previews/mode_armor_wind_v2/zephyr_half.png` (drawn by the mod's own code outside the game), `[shot-trio] [trio:spirit_of_zephyr]` in the game.
+
+## Time Magic: gifts that stay, the ward of twelve swords, stolen seconds (owner, typed, 2026-12-29)
+- NEW Time steal: 15 % on a time mage's hit: 2 s stolen. Foe: Slowness III for 2 s, and a player's running cooldowns get 2 s longer. Mage: the grimoire pages' cooldowns run 2 s further (not the Ultimate), Speed IV for 2 s. Once per foe every 10 s, once a second per mage.
+- REPLACED the three buff pages by gifts (`TimeRules.Gift`): Time Acceleration (Speed II, Haste II; mastered III), Borrowed Future (Strength I, 10 % of blows miss; mastered II, 20 %), Borrowed Second (every 4 s 1 HP and 1 s off the grimoire's cooldowns; mastered every 3 s, 2 HP). 5 minutes per cast; with full mastery always on, casting switches one off and on. `timeMagic.gifts = false` = the old short buffs.
+- ADDED to Chrono Anastasis (the turning back of blocks, wounds and spells is as before): a ward of 6 s (mastered 10 s) with twelve swords: up to twelve blows that have an attacker are taken back. Cast again during it or up to 10 s after: every foe within 10 (14) blocks, ten at most, takes 4.5 per held blow, six at most = 27 (a signature hit is 26). Sneak + cast: the same with the blows received in the last 30 s, without ward and clock. `timeMagic.anastasisWard = false` = the plain spell.
+- SETTINGS `serverconfig/anime_multiverse/time-magic-server.toml`. ADMIN `/multiverse timemagic gifts|ward|blows|steal <player>`. Tests `TimeRulesTest`, self-tests `timemagic.gifts|ward|steal`. Advancement "Two Seconds, Thank You".
+- COST: a hit costs one random number, the look-up only when it comes up; three effects a second per time mage; no entity, no scan; a return draws ten swords at most.
+- NOT DONE: the new pictures (`previews/time_magic_old_new.jpg`) wait for the owner; until then the ward uses today's bands of numerals and swords.
+
+## Spirit forms fly, and the Flying Broom (owner, typed, 2026-12-29)
+- NEW: the wind forms with wings fly while worn (double jump, as every flight): Zephyr 1.2 times, Boreas 1.4, Spirit Dive 1.4, Saint 1.6 times the normal flying speed, sprinting doubles it. Euros and Notos have no wings and do not fly. When a form ends in the air its wearer floats down for 10 s. The Mega-Dungeon's flight ban holds.
+- NEW item and entity `flying_broom`: use it to sit on it, forward flies where you look (0.7 blocks a tick = 14 blocks a second), back brakes, sneak gets off and the broom goes back into the bag. Recipe: 2 sticks, amethyst shard, hay block, phantom membrane. The exam lends one with `BroomEntity.put(level, player, ItemStack.EMPTY)` + `startRiding`.
+- MODEL: 35 cubes, model, skin and sprite made by our own scripts, not in Blockbench. Picture `previews/flying_broom.jpg`.
+- SETTINGS `serverconfig/anime_multiverse/flight-server.toml` (`spiritWings`, `brooms`, `broomSpeed`). ADMIN: `/give`, `/multiverse armour`, the settings. Tests `FlightRulesTest`, self-tests `windflight.wings`, `broom.ride`. Advancements "The Wind Carries Me", "Mind Your Head on the Rafters".
+- COST: two small checks a second per player; one entity per rider, about 200 faces.
+
 ## Light in its new look: 17 of 20 pages built in, switched off (`newLooks.light`, default false)
 - NEW: `LightSpells`, `LightPatry`, `LightPlain`, `LightLamps`, one picture `magic_kit_light.png`, seven models, 17 lines in `spell_arts.txt`, and the word `!prop`: the server's own models of a page (Judgment's shards, the whip, the lamp) are not shown beside the new drawing. KEPT: the old look and its models for everyone who does not switch; damage, cost, range, timing.
 - NUMBERS IN THE EFFECTS: Light sends none.
@@ -1311,3 +1334,60 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - KNOWN: Closing Gate hurts at tick 0, the cube shuts at tick 10, and it runs its whole line through walls; Sealing Stamp's cube stays 40 ticks on a boss whose seal lasts 20; in first person the sealed player does not see the cracks on their own body; in Inverse Release the caster counts as one of the three friends shown.
 - ADMIN: `/anime_multiverse grimoire show <player> sealing <page>` with the switch on; `/multiverse ultimatetest ultimate_sealing 210`; `/sealcolor`. Pictures: `[shot-trio] [trio:cast:sealing|back:sealing]`. Tests `MagicArtsTest`, `SealCracksTest`, self-test `magic.ultimate.art`. Not seen in a game; `SealCracks` was not compiled against Minecraft here.
 - VORTEX (owner, 2026-12-29: don't touch): no line, no file and no number of it was changed; shared drawing code changed only for pages that have a line in `spell_arts.txt`.
+
+## The colour switch (owner: great cuts turn the screen to other colours for about a second and back)
+- NEW, shared: `ScreenColours` (the rules, tested without the game), `ColourSwitch` (draws it), shader `colour_switch`, `MagicArt.colours(spell, dur)`. No drawing asks for it yet; the slashes, Yami, Dimension Slash and Anti-Magic get their line when they are installed.
+- RULES: fast in (2 ticks), soft out, at most 22 ticks, once in 3 seconds for a player, never two at once, within 24 blocks of the caster or the foe. While it plays, and for a drawing that has it, `MagicScreen`'s short dim stays away, so the light changes only once.
+- OFF: `newLooks.colourSwitch` (default on, looks only) and the game's own "Hide Lightning Flashes". If the shader cannot be built or a draw fails once, the screen keeps its colours.
+- COST: only while it plays: one copy of the picture and one face a frame, about 8 MB of graphics memory at 1080p, given back at the end. No packet, no server work.
+- ADMIN / TEST: `/anime_multiverse colourswitch` (own screen only). `MagicArtsTest.theScreenTurnsOnceAndBack`.
+- The hand and the menus keep their colours. With a shader pack (Iris) it has not been looked at.
+- SEEDS: with a magic's new look off, an effect gets back what its seed said (roots, dice, words) and the older shape of Sand, Mist, Magma, Explosion, Storm, Steel and Sword (`SpellArts.plain`).
+
+## Magic Knights Entrance Exam, slice 5a and 5b (package `exam/`; plan: `docs/owner/wizard_tower_pack/04_EXAM.md`)
+- NEW: `/multiverse exam` opens the exam in one of four copies of the coliseum in the arena dimension (built once, 2,000 blocks a tick at most, from `coliseum.bin`). The duel: one of seven rivals (Sekke, Salim, Klaus, Leopold, Magna, Luck, Yuno; never the same twice), as strong as the player, casts the real pages of a real grimoire. Whoever is at one point of health first has lost; nobody dies.
+- NEW: the nine captains on their balcony, their hands, the result screen, one squad to choose, the stars once, and Yami's last question (a minute on your feet) when no hand goes up.
+- KEPT: health, magicule, effects and tools are given back after the duel. Items cannot be dropped in the coliseum. Leaving, a restart or a death ends it without a penalty and brings the player home.
+- SETTINGS: `anime_multiverse/exam-server.toml` (`exam.enabled` false = no exam, no "Applicant" label, nothing built). Players who had a grimoire before count as knights.
+- ADMIN: `/multiverse exam start <player> [test] | skip <player> | score <5 numbers> | pass <player> <squad> | squad <player> <squad or none> | reset <player> | par <player> | rival <player> <name> | stopall | coliseum rebuild <1-4>`.
+- COST: at most 4 exams of 8 players; for each player one rival, for each exam nine still captains (at most 17 people in one place). Damage events ask one hash map. One packet per player and exam (the result). The screen: under 400 quads.
+- STAND-INS until their own looks are made: Sekke wears Finral's, Salim Gauche's, Rill Kiato's, Kaiser Marx's.
+- Self-tests: `exam.rules`, `exam.session`, `exam.tests`, `exam.build`. Pure: `ExamRulesTest`.
+- LIMITS: a healing spell or a push from a friend beside the ring is not blocked. A tool that breaks through something else than a blow (a bow at its last shot) is not given back.
+
+### Slice 5c: the four small tests (before the duel, each with a card and a line at the top of the screen)
+- NEW, flight: eight rings, 90 seconds. Everybody who cannot fly, or likes one better, is lent a Flying Broom (`BroomEntity`; it goes away by itself). A ring counts only when it was flown through, not faster than one and a half times the broom. Five seconds outside: back at the last ring.
+- NEW, strength: one practice hit, then three tries. The rings break at 60, 80, 100, 115 and 130 percent of the practice hit (the plan's 40 to 125 percent need a table of usual hits, which has to be measured in a game first). A slap to begin with does not help much: the practice hit counts for at least 2 x root(EP / 1000). All damage of two seconds is one hit.
+- NEW, aim: ten marks on fixed ways, 45 seconds, the attack button shoots a bolt that is the same for everybody. The server decides from where the player looks, with the delay of their line allowed for.
+- NEW, seed: right click plants it, then hold right click or cast spells while the leaves are up. Pouring while they are down costs a step. The magicules come back afterwards. There is no seed item in the bag: nothing to lose or to leave behind.
+- LOOKS: ring, wall, mark and pot are the Modeler's scripted cube models (not made in Blender or Blockbench). Only the player who takes the test sees their own.
+- COST: at most ten models a frame for one player (the wall: about 1,070 faces), nothing outside the exam. One packet of eight small numbers when one of them changes (about one a second, at most four). The pot is one invisible block that is taken away again.
+- KEPT: magicules. LIMIT: a weapon used on the wall wears as usual.
+
+### Slice 5d: the empty road
+- NEW: of 100 players 3 have no feeling for mana (`exam.emptyRoadPercent`, 0 = off). Rolled once, at the seed test of the first exam a player takes themselves (not one an admin starts), and kept. Their seed never moves; if they win the duel or pass the last question, Yami's hand goes up in any case.
+- After the exam they are asked, and nothing changes until they say yes (`/multiverse exam emptyroad yes` or `no`, also as buttons in the chat). Yes: a new devil contract starts at 25 percent mastery (one that is held already is not touched), the bond grows twice as fast (the daily cap stays), Devil Awakening lasts a quarter longer, devils call three times as often, own spells cost 10 percent more. No magic is taken away, no anti-magic is given.
+- Admin: `/multiverse exam emptyroad give|offer|clear <player>`. Self-test `exam.empty`. Advancement "Not Even a Sprout" (hidden).
+
+### Slice 5e: the coliseum in the world and the squads' gifts
+- NEW, building: one coliseum in the Overworld, about 970 to 1,850 blocks from 0,0 (`worldgen/structure_set/exam_coliseum.json`), never beside the great tower. Only in land nobody has been to yet; an old world gets one with `/multiverse exam coliseum place`. Same plan and same writer as the great tower's (`TowerBuilder.build` takes any plan now). Settings `exam.coliseum`, `exam.coliseumUnbreakable`.
+- NEW, gate: whoever walks through the dark of the south gate is in the exam, and comes home to the same spot. Who has passed gets a question in the chat first. `/multiverse path coliseum` tells the way, `/multiverse exam` still works from anywhere.
+- NEW, gifts (`exam.squadGifts`, `exam.squadGiftPercent`): Golden Dawn a star more for a quick mission, Silver Eagle beasts of rank A or better count three times, Crimson Lions 10 percent more mastery for 15 minutes of play after a mission, Blue Rose half as much time again, Black Bull kills under half health count twice, Green Mantis every fourth kill counts twice, Purple Orca Hub prices 5 percent lower for a game day after a mission.
+- WAITS: the gifts of Aqua Deer (swap a task of the Mystic) and Coral Peacock (the Mystic's coin). The Mystic, the tasks and the coin are not in the mod; the texts say so.
+- NOT BUILT: the crowd on the stands, watching a running exam, the Tower Keeper who takes you there, birds in the way, the robes of the other eight squads, own looks for Sekke, Salim, Rill and Kaiser.
+- COST: the building is written chunk by chunk with the world, once. Standing: one look at each player's place a second, one array look for a block change. No entities. The gifts are read at a kill of a mission, at a price and at the class bonus.
+- Admin: `/multiverse exam coliseum where|jump|place|forget|rebuild`, `/multiverse exam squad <player> <squad>` for a gift. Self-tests `exam.gifts`, `exam.coliseum`. Advancement "The Robe Fits".
+
+## 29 December, second delivery: the exam, more new looks, the ward drawing
+
+**NEW**
+- Magic Knights Entrance Exam, all tests, the empty road, the coliseum in the Overworld, seven of nine squad gifts (package `exam/`, settings `exam-server.toml`). Players: `/multiverse exam`, `/multiverse exam emptyroad yes|no`, `/multiverse path coliseum`. Admins: `/multiverse exam start|skip|score|pass|squad|reset|par|rival|stopall`, `emptyroad give|offer|clear`, `coliseum where|jump|place|forget|rebuild`.
+- New looks behind `newLooks.<magic>` (client): see the `@` lines of `spell_arts.txt`. Ice is on by default (seen in the real game); every other one is off until it was looked at.
+- Chrono Anastasis: twelve golden swords light up per blow taken and fall on the foes when it ends.
+- `/multiverse armour dress` shows armour pages too (look only).
+
+**REPLACED:** Ice's old look is the setting `newLooks.ice = false` now. **KEPT:** everything else.
+
+**Cost:** exam at most 4 at once with 8 players each, 2,000 blocks a tick while a copy is built; drawings at most 2,300 faces each and 10,000 for five at once.
+
+**Not done:** the gifts of Aqua Deer and Coral Peacock, the crowd on the stands, robes of eight squads, the looks of Sekke, Salim, Rill and Kaiser (they wait for the owner's word).

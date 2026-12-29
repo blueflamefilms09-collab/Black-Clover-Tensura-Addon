@@ -3,6 +3,10 @@
 		"Three stages, a hit cap, and a clock that does not stop."
 	]
 	"chapter.0096A69B89242719.title": "Lucius: The God Tier"
+	"chapter.00D50ABC9EEF3A60.chapter_subtitle": [
+		"Shift + right-click a character to take their contract."
+	]
+	"chapter.00D50ABC9EEF3A60.title": "Contracts"
 	"chapter.079EBE56AF761B62.chapter_subtitle": [
 		"Long-term deeds for those who have done the rest."
 	]
@@ -53,6 +57,10 @@
 		"Contracts with spirits, bargains with devils, and what each one costs."
 	]
 	"chapter.523F27D303C24410.title": "Spirits and Devils"
+	"chapter.57DB2009F50658A9.chapter_subtitle": [
+		"\"They say Black Cats never evolve. Nn. Watch me.\""
+	]
+	"chapter.57DB2009F50658A9.title": "The Black Cat"
 	"chapter.5A9C33F38DE7305F.chapter_subtitle": [
 		"One chain for every family of magic: awaken, cast, sign, master."
 	]
@@ -75,9 +83,12 @@
 	"chapter.7E302F4D09971162.title": "Arc 7: The Underwater Temple"
 	"chapter.7E8A44EF0BA51197.chapter_subtitle": ["The dungeon opened, and it was alive."]
 	"chapter.7E8A44EF0BA51197.title": "Arc 3: The Dungeon Arc"
-	"chapter_group.0BCF8AD019395CF3.title": "The Anime Arcs"
+	"chapter_group.0BCF8AD019395CF3.title": "Black Clover: Clover Kingdom"
+	"chapter_group.1121E490CC1AC584.title": "Black Clover: Spade Kingdom and Devils"
+	"chapter_group.141667747F56F174.title": "Reincarnated as a Sword"
 	"chapter_group.5D0FDBAA39C60882.title": "The Journey"
 	"chapter_group.657C87ED5A27C2D7.title": "Bosses and Challenges"
+	"chapter_group.757F69346CF1A933.title": "Black Clover: Eye of the Midnight Sun"
 	"file.0000000000000001.title": "Multiverse of Anime"
 	"quest.00684DF180DA7D43.quest_desc": [
 		"The examiners watch your casting. Fifty spells, accurately aimed."
@@ -89,6 +100,11 @@
 	]
 	"quest.00AC19767ED79348.quest_subtitle": "Clover, Spade, Heart, Diamond"
 	"quest.00AC19767ED79348.title": "Four Kingdoms"
+	"quest.010B051803A5319D.quest_desc": [
+		"Shift + right-click Hestia to take this contract: Go down five dungeon stairs."
+	]
+	"quest.010B051803A5319D.quest_subtitle": "Hestia"
+	"quest.010B051803A5319D.title": "For the Familia"
 	"quest.01B51312B0858292.quest_desc": [
 		"Carry all nine devil cores at once. Choose what to do with a devil's whole choir."
 	]
@@ -119,6 +135,11 @@
 	]
 	"quest.02B8976CEF3700F2.quest_subtitle": "Read the last line first"
 	"quest.02B8976CEF3700F2.title": "A Devil's Contract"
+	"quest.02E631C450ABD411.quest_desc": [
+		"Shift + right-click William Vangeance to take this contract: Defeat Rhya the Disloyal."
+	]
+	"quest.02E631C450ABD411.quest_subtitle": "William Vangeance"
+	"quest.02E631C450ABD411.title": "Behind the Golden Mask"
 	"quest.03736C8E2E0232A3.quest_desc": [
 		"Studying happens in the Grimoire Library dimension, where the wizards keep their books. Sneak and right-click the Tower Wizard: he takes you there."
 	]
@@ -129,6 +150,11 @@
 	]
 	"quest.03CAED70D2019BE8.quest_subtitle": "The word that kills"
 	"quest.03CAED70D2019BE8.title": "Zagred, Devil of the Word"
+	"quest.03F80DE8FCE0482A.quest_desc": [
+		"Shift + right-click Liliruca Arde to take this contract: Bring 16 magic stones."
+	]
+	"quest.03F80DE8FCE0482A.quest_subtitle": "Liliruca Arde"
+	"quest.03F80DE8FCE0482A.title": "A Supporter's Cut"
 	"quest.042C15F19B71CECB.quest_desc": ["Carry a Shadow Key."]
 	"quest.042C15F19B71CECB.quest_subtitle": "A key from the dark"
 	"quest.042C15F19B71CECB.title": "The Shadow Key"
@@ -150,11 +176,27 @@
 	]
 	"quest.054034E25FC6DC8F.quest_subtitle": "Eat"
 	"quest.054034E25FC6DC8F.title": "Delicious in Dungeon"
+	"quest.057E990619F70A4A.quest_desc": [
+		"Everyone laughs at the Black Cats. This page is the way from the bottom of that joke to the top of the sky."
+		""
+		"How to become one: pick Black Cat when you choose your race, or evolve into it from Beastfolk."
+		""
+		"Follow the black lightning. The big heads are your ranks, the forks are the skills each rank gives you, and the sword below is your teacher."
+		""
+		"The numbers here are the normal ones. A server can change them, and your race screen always shows the real count."
+	]
+	"quest.057E990619F70A4A.quest_subtitle": "\"No Black Cat has evolved in five hundred years.\""
+	"quest.057E990619F70A4A.title": "The Weakest Tribe"
 	"quest.058E3D5BD1B4797F.quest_desc": [
 		"The Wind Spirit Lord has proven too stubborn to be called. Defeat it."
 	]
 	"quest.058E3D5BD1B4797F.quest_subtitle": "The Wind Spirit Lord"
 	"quest.058E3D5BD1B4797F.title": "Lord of the Gale"
+	"quest.05999516C551EEB6.quest_desc": [
+		"Shift + right-click Grey to take this contract: Solve three dungeon puzzles."
+	]
+	"quest.05999516C551EEB6.quest_subtitle": "Grey"
+	"quest.05999516C551EEB6.title": "Under the Mask"
 	"quest.062C7E0E10391892.quest_desc": [
 		"Every grimoire carries the suit of the kingdom that accepted it. Receive yours."
 	]
@@ -191,6 +233,11 @@
 	"quest.07924558FC4280E7.quest_desc": ["Set a socket core into a relic."]
 	"quest.07924558FC4280E7.quest_subtitle": "Socket a core"
 	"quest.07924558FC4280E7.title": "Set the Core"
+	"quest.07967553F7E36526.quest_desc": [
+		"Shift + right-click Marx Francois to take this contract: Bring 16 books."
+	]
+	"quest.07967553F7E36526.quest_subtitle": "Marx Francois"
+	"quest.07967553F7E36526.title": "Paper and Evidence"
 	"quest.0912E0796CC27B5F.quest_desc": [
 		"Every boss the Multiverse has, defeated. The gauntlet is closed."
 	]
@@ -223,6 +270,13 @@
 	]
 	"quest.0A63E1FF3E8D53A9.quest_subtitle": "Licht's white blades"
 	"quest.0A63E1FF3E8D53A9.title": "Blades of Light"
+	"quest.0A6E5A60F1651E01.quest_desc": [
+		"Fana comes to the forest with a salamander of fire on her shoulder and hatred in her voice."
+		""
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
+	]
+	"quest.0A6E5A60F1651E01.quest_subtitle": "The fire of the Third Eye"
+	"quest.0A6E5A60F1651E01.title": "Fana the Hateful"
 	"quest.0A8EBA2D11F49997.quest_desc": ["Kill fifteen living armours."]
 	"quest.0A8EBA2D11F49997.quest_subtitle": "Fifteen living armours"
 	"quest.0A8EBA2D11F49997.title": "Empty Armour"
@@ -239,11 +293,21 @@
 	"quest.0BB22C9D2134BCE9.quest_desc": ["Defeat Zagred."]
 	"quest.0BB22C9D2134BCE9.quest_subtitle": "The Devil of the Word"
 	"quest.0BB22C9D2134BCE9.title": "Zagred"
+	"quest.0C1260D899FD0516.quest_desc": [
+		"Shift + right-click Kahono to take this contract: Enter the Hidden Sea Temple and defeat what stirs there."
+	]
+	"quest.0C1260D899FD0516.quest_subtitle": "Kahono"
+	"quest.0C1260D899FD0516.title": "A Song for the Temple"
 	"quest.0CE258D497B87F0D.quest_desc": [
 		"Every magic of the branch cast, and a signature page after it. You are a master of this branch."
 	]
 	"quest.0CE258D497B87F0D.quest_subtitle": "Master of the branch"
 	"quest.0CE258D497B87F0D.title": "Thread, Seal and Chain: Mastery"
+	"quest.0CF66FA5E8436C71.quest_desc": [
+		"Shift + right-click Gordon Agrippa to take this contract: Bring 24 spider eyes."
+	]
+	"quest.0CF66FA5E8436C71.quest_subtitle": "Gordon Agrippa"
+	"quest.0CF66FA5E8436C71.title": "A Quiet Friend"
 	"quest.0D9FAA44EB97D5AA.quest_desc": [
 		"A signature page is the spell a mage is known for. Unlock and cast one of this branch's signature pages."
 	]
@@ -254,6 +318,11 @@
 	]
 	"quest.0EF2B1BB1C86CFCB.quest_subtitle": "Eight cores and one"
 	"quest.0EF2B1BB1C86CFCB.title": "A Devil's Core"
+	"quest.0F748F6960E0079D.quest_desc": [
+		"Shift + right-click Solid Silva to take this contract: Bring 16 prismarine shards."
+	]
+	"quest.0F748F6960E0079D.quest_subtitle": "Solid Silva"
+	"quest.0F748F6960E0079D.title": "Beneath My Notice"
 	"quest.0FAB31E2CA283C2D.quest_desc": ["Carry a Spirit Charm."]
 	"quest.0FAB31E2CA283C2D.quest_subtitle": "Carry a charm"
 	"quest.0FAB31E2CA283C2D.title": "Spirit Charm"
@@ -280,11 +349,28 @@
 	"quest.10344E83C0F3359B.quest_desc": ["Carry all nine devil cores."]
 	"quest.10344E83C0F3359B.quest_subtitle": "The whole choir"
 	"quest.10344E83C0F3359B.title": "Nine Devil Cores"
+	"quest.1078DB8D452B7F1D.quest_desc": [
+		"Strike a foe out of Shadow Prowl."
+		""
+		"Press the skill: for 8 seconds foes lose sight of you, but bosses do not. Your first hit does 50% more damage and ends it. 30 second wait."
+	]
+	"quest.1078DB8D452B7F1D.quest_subtitle": "\"Nn. Over here.\""
+	"quest.1078DB8D452B7F1D.title": "Behind You"
+	"quest.10B732EA689B6A73.quest_desc": [
+		"Shift + right-click Leopold Vermillion to take this contract: Cast 100 spells."
+	]
+	"quest.10B732EA689B6A73.quest_subtitle": "Leopold Vermillion"
+	"quest.10B732EA689B6A73.title": "A Burning Rivalry"
 	"quest.10D761F0E728ED4A.quest_desc": [
 		"Obtain a relic. The capital's armoury has opened its doors, in a manner of speaking."
 	]
 	"quest.10D761F0E728ED4A.quest_subtitle": "Arm yourself"
 	"quest.10D761F0E728ED4A.title": "A Relic of Many Worlds"
+	"quest.10E29DE4CC73598D.quest_desc": [
+		"Shift + right-click Nacht Faust to take this contract: Defeat the devil Megicula."
+	]
+	"quest.10E29DE4CC73598D.quest_subtitle": "Nacht Faust"
+	"quest.10E29DE4CC73598D.title": "Devil Union"
 	"quest.1174B7E8563F3C07.quest_desc": [
 		"Answer every question. Your answers do not pick your magic; they let the wizard see which magic you already are."
 	]
@@ -343,6 +429,13 @@
 	]
 	"quest.14F613CB9FFE1564.quest_subtitle": "Pool the lapis"
 	"quest.14F613CB9FFE1564.title": "Squad Library"
+	"quest.15CF72EEB78EDB74.quest_desc": [
+		"Evolve into a Shadow Cat."
+		""
+		"You need: 30,000 EP and 5 worthy foes beaten. A worthy foe is a hostile monster with at least 10 health."
+	]
+	"quest.15CF72EEB78EDB74.quest_subtitle": "\"They laughed at us. Not tonight.\""
+	"quest.15CF72EEB78EDB74.title": "Out of the Shadow"
 	"quest.15DADB4602A4328D.quest_desc": ["Eat a roast basilisk fillet."]
 	"quest.15DADB4602A4328D.quest_subtitle": "A delicacy"
 	"quest.15DADB4602A4328D.title": "Basilisk Fillet"
@@ -361,6 +454,13 @@
 	]
 	"quest.173E07CD4962BD52.quest_subtitle": "A signature page"
 	"quest.173E07CD4962BD52.title": "A Spell to Be Known By"
+	"quest.179A72F2FC84409B.quest_desc": [
+		"Your first mission ends in a village under a dome of mist. Heath Grice counts the seconds he gives you."
+		""
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
+	]
+	"quest.179A72F2FC84409B.quest_subtitle": "The first mission"
+	"quest.179A72F2FC84409B.title": "Heath Grice"
 	"quest.17B921B99B191EE1.quest_desc": [
 		"A single hit can never take more than a few percent of a stage's bar. Land fifty clean hits on a stage and tick this."
 	]
@@ -371,6 +471,13 @@
 	]
 	"quest.17C678B79B56BEF2.quest_subtitle": "Squad stars"
 	"quest.17C678B79B56BEF2.title": "On the Standings"
+	"quest.184495E9EAA73653.quest_desc": [
+		"The Diamond Kingdom sent its own men into the dungeon. Lotus Whomalt smiles, apologises, and fills the room with smoke."
+		""
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
+	]
+	"quest.184495E9EAA73653.quest_subtitle": "Smoke that puts you to sleep"
+	"quest.184495E9EAA73653.title": "Lotus Whomalt"
 	"quest.1861704332890F74.quest_desc": [
 		"Cast each of the 15 magics of this branch once. Not all of them are in the same grimoire: magics can be learned, merged and borrowed over a long career."
 	]
@@ -392,6 +499,11 @@
 	"quest.194C0DDFDDA2D435.quest_desc": ["Defeat ten bosses in total."]
 	"quest.194C0DDFDDA2D435.quest_subtitle": "Ten bosses"
 	"quest.194C0DDFDDA2D435.title": "Slayer of Legends"
+	"quest.19EF5B31283A19D0.quest_desc": [
+		"Shift + right-click Yuno to take this contract: Defeat the Royal Knights Examiner."
+	]
+	"quest.19EF5B31283A19D0.quest_subtitle": "Yuno"
+	"quest.19EF5B31283A19D0.title": "A Rival's Measure"
 	"quest.1A863147C651F461.quest_desc": [
 		"Cast Sword Magic, the first of this branch. The magics of this branch: Sword, Slash, Steel, Iron, Bronze, Copper, and more."
 	]
@@ -421,6 +533,13 @@
 	"quest.1C4F8762F1DD088A.quest_desc": ["Obtain ten relics over time."]
 	"quest.1C4F8762F1DD088A.quest_subtitle": "Ten relics"
 	"quest.1C4F8762F1DD088A.title": "A Small Hoard"
+	"quest.1CA92ED862BA550D.quest_desc": [
+		"Evolve into a Storm Tiger."
+		""
+		"You need: 220,000 EP and 2 edge-of-death survivals. One counts when a hit leaves you alive with a fifth of your health or less, at most once every 10 minutes."
+	]
+	"quest.1CA92ED862BA550D.quest_subtitle": "\"It hurts. Good. I am getting stronger.\""
+	"quest.1CA92ED862BA550D.title": "Walk Through the Storm"
 	"quest.1CC9FE61B2584BAA.quest_desc": [
 		"Every spell costs mana and mana refills slowly. Cast twenty-five times to learn the rhythm of spending and recovering."
 	]
@@ -481,6 +600,13 @@
 	]
 	"quest.20487F7B1236A431.quest_subtitle": "Grade 1 of 7"
 	"quest.20487F7B1236A431.title": "Normal Grade"
+	"quest.204BC75510FA158F.quest_desc": [
+		"Let go of a full Storm Charge."
+		""
+		"Sprint: every 10 blocks store a charge, up to 3. Your next hit lets them all go, 6 lightning damage each. They fade 15 seconds after you stop."
+	]
+	"quest.204BC75510FA158F.quest_subtitle": "\"Save it up. Then let it all go at once!\""
+	"quest.204BC75510FA158F.title": "Running With the Storm"
 	"quest.205E786854A6C9B8.quest_desc": [
 		"Carry both halves of the Twin Hook Swords, the Whirling Blades and the Twin Swords of Deflection."
 	]
@@ -493,6 +619,11 @@
 	]
 	"quest.206A73C4859A6CD8.quest_subtitle": "The book that chooses"
 	"quest.206A73C4859A6CD8.title": "A Grimoire of Your Own"
+	"quest.20BA8A6F4AB78633.quest_desc": [
+		"Shift + right-click Noelle Silva to take this contract: Defeat the Spawn of Charybdis."
+	]
+	"quest.20BA8A6F4AB78633.quest_subtitle": "Noelle Silva"
+	"quest.20BA8A6F4AB78633.title": "The Sea Temple's Trial"
 	"quest.20D535E4DFE7D67E.quest_desc": ["Carry the Severing Greatsword."]
 	"quest.20D535E4DFE7D67E.quest_subtitle": "A heavy cleaver"
 	"quest.20D535E4DFE7D67E.title": "Sword Rain"
@@ -525,6 +656,11 @@
 	]
 	"quest.233CBCC48387685C.quest_subtitle": "The slasher's katana"
 	"quest.233CBCC48387685C.title": "A Cut Through Magic"
+	"quest.23DDA91610D10B45.quest_desc": [
+		"Shift + right-click Kiato to take this contract: Bring 24 kelp."
+	]
+	"quest.23DDA91610D10B45.quest_subtitle": "Kiato"
+	"quest.23DDA91610D10B45.title": "The Dancer's Way"
 	"quest.253F7F65BBBF1618.quest_desc": [
 		"The forest answers to nature's magics. Cast Plant, Tree, Vine and Briar."
 	]
@@ -539,7 +675,7 @@
 	"quest.257AD6CE20B06BD0.quest_subtitle": "Zagred and the Avatar"
 	"quest.257AD6CE20B06BD0.title": "Squad Hunt: The Devils"
 	"quest.25A6E616276BBF0C.quest_desc": [
-		"Cast Mirror Magic, the first of this branch. The magics of this branch: Mirror, Painting, Dream, Creation, Copy, Memory, and more."
+		"Cast Mirror Magic, the first of this branch. The magics of this branch: Mirror, Painting, Dream, Creation, Copy, Eye."
 	]
 	"quest.25A6E616276BBF0C.quest_subtitle": "Images that become real"
 	"quest.25A6E616276BBF0C.title": "Mirror, Painting and Dream: Awaken"
@@ -554,6 +690,15 @@
 	"quest.263433EECDAF3480.quest_desc": ["Defeat Goliath in its pit."]
 	"quest.263433EECDAF3480.quest_subtitle": "The pit guardian"
 	"quest.263433EECDAF3480.title": "Goliath"
+	"quest.267AF7AF0E742461.quest_desc": [
+		"Become a Black Cat."
+		""
+		"Your body already helps you: you see in the dark, fall damage is halved, your steps make no sound and your aura comes back 10% faster. 1 hit in 8 sparks black lightning."
+		""
+		"Hunter's Nose: sneak for 2 seconds and foes within 12 blocks glow for you."
+	]
+	"quest.267AF7AF0E742461.quest_subtitle": "\"Small. Quick. Not weak.\""
+	"quest.267AF7AF0E742461.title": "Nn. A Black Cat"
 	"quest.26BCB82926113C87.quest_desc": ["Carry the four spirit cores."]
 	"quest.26BCB82926113C87.quest_subtitle": "Fire, water, wind, earth"
 	"quest.26BCB82926113C87.title": "Four Spirit Cores"
@@ -564,11 +709,11 @@
 	"quest.278818B4655A79C6.quest_subtitle": "Ten signatures"
 	"quest.278818B4655A79C6.title": "Known by Name"
 	"quest.279448F089680B0B.quest_desc": [
-		"Megicula is the first of the devils."
+		"Megicula studies those she curses, and is never in a hurry."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.279448F089680B0B.quest_subtitle": "Awaiting the boss"
+	"quest.279448F089680B0B.quest_subtitle": "The devil of curses"
 	"quest.279448F089680B0B.title": "Megicula"
 	"quest.27C1B4E77E23CFAF.quest_desc": [
 		"The temple let you go. Take something from its hoard."
@@ -616,6 +761,11 @@
 	]
 	"quest.2E1252FBC37C5B17.quest_subtitle": "Radiance, venom and the demons below"
 	"quest.2E1252FBC37C5B17.title": "Light and Dark: Awaken"
+	"quest.2E306ACDA0DCE25F.quest_desc": [
+		"Shift + right-click Jack The Ripper to take this contract: Defeat Morris Libardirt."
+	]
+	"quest.2E306ACDA0DCE25F.quest_subtitle": "Jack The Ripper"
+	"quest.2E306ACDA0DCE25F.title": "Something Sharp"
 	"quest.2E39D8D18F85BD9A.quest_desc": [
 		"Pitfalls, glyphs and riddle stones decorate the exam. Carry one."
 	]
@@ -627,6 +777,18 @@
 	"quest.2EBEA08212893E57.quest_desc": ["Cast Crystal Magic and Corundum Magic."]
 	"quest.2EBEA08212893E57.quest_subtitle": "Gem magics"
 	"quest.2EBEA08212893E57.title": "Crystal and Corundum"
+	"quest.2EE90C1318F273D9.quest_desc": [
+		"Slip out of a hit with Cat Reflex."
+		""
+		"It works by itself: 10% of the hits find only your shadow, at most one every 2 seconds."
+	]
+	"quest.2EE90C1318F273D9.quest_subtitle": "\"You missed.\""
+	"quest.2EE90C1318F273D9.title": "Too Slow"
+	"quest.2EF7C8BE19648482.quest_desc": [
+		"Shift + right-click Asta to take this contract: Cut down the chain mage Revchi Salik."
+	]
+	"quest.2EF7C8BE19648482.quest_subtitle": "Asta"
+	"quest.2EF7C8BE19648482.title": "Never Give Up"
 	"quest.2F7EC4D8F0CB699B.quest_desc": ["Merge magics five times."]
 	"quest.2F7EC4D8F0CB699B.quest_subtitle": "Five mergers"
 	"quest.2F7EC4D8F0CB699B.title": "Alchemist of Magic"
@@ -646,12 +808,12 @@
 	"quest.302F7ED8F14DC8E8.quest_subtitle": "The Genesis blade"
 	"quest.302F7ED8F14DC8E8.title": "The Demon-Slayer"
 	"quest.312B24F1CA507E57.quest_desc": [
-		"The temple has a guardian of its own."
+		"Something out of the deep has made the temple its nest."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"A Tide Gate Sigil opens the way to the Hidden Sea Temple, where it waits."
 	]
-	"quest.312B24F1CA507E57.quest_subtitle": "Awaiting the boss"
-	"quest.312B24F1CA507E57.title": "Guardian of the Temple"
+	"quest.312B24F1CA507E57.quest_subtitle": "What lives in the basin"
+	"quest.312B24F1CA507E57.title": "The Spawn of Charybdis"
 	"quest.314CA0DC36E8747F.quest_desc": [
 		"Engrave ten weapons at the forge. You are the owner of an armoury the ledger itself would envy."
 	]
@@ -693,6 +855,11 @@
 	]
 	"quest.32DD7D81636D3F72.quest_subtitle": "Seven canons"
 	"quest.32DD7D81636D3F72.title": "The Complete Canon"
+	"quest.32EDEDFC99E19FDA.quest_desc": [
+		"Shift + right-click Luck Voltia to take this contract: Defeat three floor wardens."
+	]
+	"quest.32EDEDFC99E19FDA.quest_subtitle": "Luck Voltia"
+	"quest.32EDEDFC99E19FDA.title": "Fight Me!"
 	"quest.3324A66A6EAD81BE.quest_desc": [
 		"You have a squad, a treasury and a place in the kingdoms. A bigger fight is waiting: the arena of the Final Hour has a chapter of its own in this book."
 	]
@@ -723,13 +890,6 @@
 	]
 	"quest.352F989AD5CC7E21.quest_subtitle": "One place, one rule: nothing is free"
 	"quest.352F989AD5CC7E21.title": "Where the Dungeon Is Alive"
-	"quest.3531C3DE8445B1C6.quest_desc": [
-		"The Dungeon Arc ends with Vetto."
-		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
-	]
-	"quest.3531C3DE8445B1C6.quest_subtitle": "Awaiting the boss"
-	"quest.3531C3DE8445B1C6.title": "Vetto"
 	"quest.35823B376DAEE62F.quest_desc": [
 		"Cast 25 different magics. Magic you have cast counts once however often you cast it."
 	]
@@ -766,6 +926,11 @@
 	]
 	"quest.3A0E8E4CB44A3CDE.quest_subtitle": "7 magics"
 	"quest.3A0E8E4CB44A3CDE.title": "Mirror, Painting and Dream: Every Magic"
+	"quest.3A1259DFB9AD9713.quest_desc": [
+		"Shift + right-click Dorothy Unsworth to take this contract: Bring 16 glowstone dust."
+	]
+	"quest.3A1259DFB9AD9713.quest_subtitle": "Dorothy Unsworth"
+	"quest.3A1259DFB9AD9713.title": "Sweet Dreams"
 	"quest.3A24CC4AAD3E4173.quest_desc": [
 		"A Dungeon appeared beneath the world, and the Magic Knights were sent to clear it. In this world the dungeon is a place that grows floor by floor, guards its stone, and feeds those who learn to cook."
 	]
@@ -781,6 +946,15 @@
 	]
 	"quest.3A89FB976233DA1E.quest_subtitle": "The last Zogratis"
 	"quest.3A89FB976233DA1E.title": "Lucius, the Final Hour"
+	"quest.3B5788A958C3CC7B.quest_desc": [
+		"Use Black Thunder."
+		""
+		"For 30 seconds you are faster and stronger, and lightning jumps from every hit. A Thunder Sovereign holds it for 45. 2 minute wait."
+		""
+		"While it burns you also have Blackbolt Step, a dash through your foe, and Thunder Fang, the bite of the storm."
+	]
+	"quest.3B5788A958C3CC7B.quest_subtitle": "\"Awaken. Black Thunder Advent.\""
+	"quest.3B5788A958C3CC7B.title": "Black Thunder"
 	"quest.3BAD16A73BAC8402.quest_desc": ["Cast a spell of Thread Magic."]
 	"quest.3BAD16A73BAC8402.quest_subtitle": "Cast it"
 	"quest.3BAD16A73BAC8402.title": "Thread Magic"
@@ -824,6 +998,11 @@
 	]
 	"quest.3DD4CA1F94B311C7.quest_subtitle": "Master of the branch"
 	"quest.3DD4CA1F94B311C7.title": "Nature and Whimsy: Mastery"
+	"quest.3E583C505400549C.quest_desc": [
+		"Shift + right-click Magna Swing to take this contract: Cast 60 spells."
+	]
+	"quest.3E583C505400549C.quest_subtitle": "Magna Swing"
+	"quest.3E583C505400549C.title": "A Delinquent's Lesson"
 	"quest.3E9465637CC9F145.quest_desc": [
 		"Dante bends the weight of everything around him. Defeat him."
 	]
@@ -863,6 +1042,15 @@
 	]
 	"quest.404DFE4F8D651CC6.quest_subtitle": "Pool the iron"
 	"quest.404DFE4F8D651CC6.title": "Squad Armoury"
+	"quest.40579EF70B5513D7.quest_desc": [
+		"Evolve into a Black Celestial Tiger."
+		""
+		"You need: 400,000 EP and 5 edge-of-death survivals as a Storm Tiger."
+		""
+		"Lightning cannot hurt you any more, and the black thunder answers when you call."
+	]
+	"quest.40579EF70B5513D7.quest_subtitle": "\"You did it yourself. I am so proud of you.\""
+	"quest.40579EF70B5513D7.title": "Black Celestial Tiger"
 	"quest.40696B24201ED87C.quest_desc": [
 		"Four spirit lords have true bodies, and only one mage per element can call each. Meet one."
 	]
@@ -874,12 +1062,12 @@
 	"quest.40FEEE418E713BE1.quest_subtitle": "Answer the wizard"
 	"quest.40FEEE418E713BE1.title": "Registration"
 	"quest.417E9427AE6E811F.quest_desc": [
-		"The Diamond Kingdom keeps a champion."
+		"Mars was made, not born: crystal over fire, and a boy somewhere underneath."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.417E9427AE6E811F.quest_subtitle": "Awaiting the boss"
-	"quest.417E9427AE6E811F.title": "The Diamond Kingdom's Champion"
+	"quest.417E9427AE6E811F.quest_subtitle": "The Diamond Kingdom's masterpiece"
+	"quest.417E9427AE6E811F.title": "Mars"
 	"quest.41E08F0487487078.quest_desc": [
 		"Enter a dungeon of the Multiverse by any door."
 	]
@@ -942,6 +1130,18 @@
 	]
 	"quest.45D41C2EF163B286.quest_subtitle": "Fuse with a devil"
 	"quest.45D41C2EF163B286.title": "Devil Union"
+	"quest.4650660DA7E95E01.quest_desc": [
+		"Fill Predator Mark on one foe."
+		""
+		"It works by itself: every hit in a row on the same foe adds 5% damage, up to 25%. Hit another foe or wait 10 seconds and it is gone."
+	]
+	"quest.4650660DA7E95E01.quest_subtitle": "\"I will not lose sight of you.\""
+	"quest.4650660DA7E95E01.title": "Prey"
+	"quest.469B4C586EFEF881.quest_desc": [
+		"Shift + right-click Zora Ideale to take this contract: Defeat the smoke mage Lotus Whomalt."
+	]
+	"quest.469B4C586EFEF881.quest_subtitle": "Zora Ideale"
+	"quest.469B4C586EFEF881.title": "Turn It Back On Them"
 	"quest.46A8AD51FDFB0705.quest_desc": ["Be marked a paladin."]
 	"quest.46A8AD51FDFB0705.quest_subtitle": "Marked a paladin"
 	"quest.46A8AD51FDFB0705.title": "Soul Paladin"
@@ -963,14 +1163,35 @@
 	"quest.46FA0A9E53413E6C.quest_desc": ["Carry the Spell-Forged Rapier."]
 	"quest.46FA0A9E53413E6C.quest_subtitle": "A spatial edge"
 	"quest.46FA0A9E53413E6C.title": "Spell-Forged Rapier"
+	"quest.470E6BC5A600AEFB.quest_desc": [
+		"The man who made Mars went on to the Spade Kingdom, and his experiments went with him."
+		""
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
+	]
+	"quest.470E6BC5A600AEFB.quest_subtitle": "The scientist"
+	"quest.470E6BC5A600AEFB.title": "Morris Libardirt"
 	"quest.48980B2BF6DE3AA5.quest_desc": ["Carry the Miasma-Infused Katana."]
 	"quest.48980B2BF6DE3AA5.quest_subtitle": "A dimension-cutting darkness"
 	"quest.48980B2BF6DE3AA5.title": "Miasma Katana"
+	"quest.48A0382C0715A85C.quest_desc": [
+		"Let Death's Edge keep you alive."
+		""
+		"A killing blow leaves you at 1 health instead, once every 10 minutes. Do not count on it twice."
+	]
+	"quest.48A0382C0715A85C.quest_subtitle": "\"Nn. Still standing.\""
+	"quest.48A0382C0715A85C.title": "Not Yet"
 	"quest.48A5656F3F70A587.quest_desc": [
 		"Ten pages. A grimoire that has grown with its master."
 	]
 	"quest.48A5656F3F70A587.quest_subtitle": "Ten pages"
 	"quest.48A5656F3F70A587.title": "A Full Grimoire"
+	"quest.48B3248EAF47AB83.quest_desc": [
+		"A mage thrown out of the Magic Knights waits outside the village, and chains are his magic. Grimoires sell well."
+		""
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
+	]
+	"quest.48B3248EAF47AB83.quest_subtitle": "He wants your grimoire"
+	"quest.48B3248EAF47AB83.title": "Revchi Salik"
 	"quest.48BC6A97E8D35F62.quest_desc": ["Carry a devil core."]
 	"quest.48BC6A97E8D35F62.quest_subtitle": "Take the core"
 	"quest.48BC6A97E8D35F62.title": "A Devil's Core"
@@ -1021,11 +1242,11 @@
 	"quest.4B468F86A70AB2FC.quest_subtitle": "Spawn of Charybdis"
 	"quest.4B468F86A70AB2FC.title": "The Whirlpool"
 	"quest.4BA060942E63EFA3.quest_desc": [
-		"The forest has a queen."
+		"The forest has a queen, and her blood is her magic."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"A Witch Gate Sigil opens the way to the Witches' Forest, where she waits."
 	]
-	"quest.4BA060942E63EFA3.quest_subtitle": "Awaiting the boss"
+	"quest.4BA060942E63EFA3.quest_subtitle": "She sees everything in her forest"
 	"quest.4BA060942E63EFA3.title": "The Witch Queen"
 	"quest.4C05E7A159C26483.quest_desc": [
 		"In a flooded basin the Spawn of Charybdis stirs the water. Defeat it."
@@ -1064,12 +1285,12 @@
 	"quest.4D64E761E338D942.quest_subtitle": "Honour system"
 	"quest.4D64E761E338D942.title": "Standings: Top Ten"
 	"quest.4DBFFAC5C8A6FA2E.quest_desc": [
-		"The raid on the capital ends with a champion."
+		"The dead that march on the capital have a master: Rades Spirito, thrown out of the Magic Knights for his Wraith Magic."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.4DBFFAC5C8A6FA2E.quest_subtitle": "Awaiting the boss"
-	"quest.4DBFFAC5C8A6FA2E.title": "The Capital Raid's Champion"
+	"quest.4DBFFAC5C8A6FA2E.quest_subtitle": "The dead walk the capital"
+	"quest.4DBFFAC5C8A6FA2E.title": "Rades Spirito"
 	"quest.4EBCB9931DEB3EBF.quest_desc": ["Carry the Rimeheart Runeblade."]
 	"quest.4EBCB9931DEB3EBF.quest_subtitle": "A cryo mana lattice"
 	"quest.4EBCB9931DEB3EBF.title": "Rimeheart Runeblade"
@@ -1093,6 +1314,11 @@
 	]
 	"quest.4FCBF6C04F8FEE73.quest_subtitle": "Arc 10"
 	"quest.4FCBF6C04F8FEE73.title": "Heart Kingdom: Elf Reincarnation"
+	"quest.502F0BB25BA6FF63.quest_desc": [
+		"Shift + right-click Secre Swallowtail to take this contract: Defeat the elf leader Patolli."
+	]
+	"quest.502F0BB25BA6FF63.quest_subtitle": "Secre Swallowtail"
+	"quest.502F0BB25BA6FF63.title": "The Sealed Past"
 	"quest.50584710DEEB6530.quest_desc": [
 		"Carry the Demon-Slayer, the Demon-Dweller and the Demon-Destroyer."
 	]
@@ -1104,6 +1330,13 @@
 	"quest.513DE0C789A51027.quest_desc": ["Kill ten Zogratis clones."]
 	"quest.513DE0C789A51027.quest_subtitle": "Zogratis clones"
 	"quest.513DE0C789A51027.title": "Echoes"
+	"quest.5156A4444F7344CB.quest_desc": [
+		"Let the sword wrap you in its armour."
+		""
+		"It happens by itself when you fall under 30% health: you take 30% less damage for 10 seconds. 3 minute wait."
+	]
+	"quest.5156A4444F7344CB.quest_subtitle": "\"Stay behind me. Or rather, inside me.\""
+	"quest.5156A4444F7344CB.title": "I Will Not Let You Fall"
 	"quest.519D28E29EE8273D.quest_desc": [
 		"The Royal Knights pick their next members in a tournament of squads and trials. In this world the trial is the Labyrinth: a dungeon with doors that open only to those who earned them."
 	]
@@ -1140,6 +1373,13 @@
 	"quest.52D84D4A7EB85132.quest_desc": ["Kill five basilisks of the dungeon."]
 	"quest.52D84D4A7EB85132.quest_subtitle": "Five basilisks"
 	"quest.52D84D4A7EB85132.title": "Basilisk Hunt"
+	"quest.5324F15384F0C83A.quest_desc": [
+		"Use Celestial Roar."
+		""
+		"Press the skill: every foe within 8 blocks is slowed and weakened for 5 seconds. 45 second wait."
+	]
+	"quest.5324F15384F0C83A.quest_subtitle": "\"They stopped laughing.\""
+	"quest.5324F15384F0C83A.title": "Hear Me"
 	"quest.5465D14C08E96C1C.quest_desc": [
 		"Feel your soul corrode. It is how a devil's price shows up."
 	]
@@ -1185,6 +1425,11 @@
 	]
 	"quest.56FC524EBCF5D391.quest_subtitle": "Sword, spear and bow"
 	"quest.56FC524EBCF5D391.title": "Forged of Mana"
+	"quest.57835B2F24FE1956.quest_desc": [
+		"Shift + right-click Bell Cranel to take this contract: Defeat two floor wardens."
+	]
+	"quest.57835B2F24FE1956.quest_subtitle": "Bell Cranel"
+	"quest.57835B2F24FE1956.title": "First Steps Forward"
 	"quest.5835165BDE8B2F7E.quest_desc": [
 		"Receive a grimoire from the Diamond Kingdom."
 	]
@@ -1212,6 +1457,11 @@
 	]
 	"quest.5892D072964202A8.quest_subtitle": "The Spade suit"
 	"quest.5892D072964202A8.title": "A Grimoire of Spades"
+	"quest.58A3FE5FCFD5A91F.quest_desc": [
+		"Shift + right-click Mimosa Vermillion to take this contract: Bring 24 sweet berries."
+	]
+	"quest.58A3FE5FCFD5A91F.quest_subtitle": "Mimosa Vermillion"
+	"quest.58A3FE5FCFD5A91F.title": "Field Medicine"
 	"quest.58A90EBAA105FDC0.quest_desc": [
 		"Hold a relic of Unique Grade. The higher the grade, the more it lifts the wearer's existence points."
 	]
@@ -1222,6 +1472,11 @@
 	]
 	"quest.59FAD28D06C4F72E.quest_subtitle": "A spell to be known by"
 	"quest.59FAD28D06C4F72E.title": "Body, Blood and Bone: Signature"
+	"quest.5A28A818766D66A0.quest_desc": [
+		"Shift + right-click Yami Sukehiro to take this contract: Defeat the Vice Captain Mars."
+	]
+	"quest.5A28A818766D66A0.quest_subtitle": "Yami Sukehiro"
+	"quest.5A28A818766D66A0.title": "Surpass Your Limits"
 	"quest.5A318125F3C5B252.quest_desc": [
 		"A relic is a treasure from another world. There is only one of each in the entire server, written in the Unique Ledger of the God of Order."
 		""
@@ -1239,6 +1494,13 @@
 	]
 	"quest.5A6CFCE0D9770B2B.quest_subtitle": "Arc 13"
 	"quest.5A6CFCE0D9770B2B.title": "The Devil Arc"
+	"quest.5AE24C3502309F33.quest_desc": [
+		"Evolve into a Thunder Sovereign, the last step of the line."
+		""
+		"You need: 1,000,000 EP, and you must be a True Demon Lord or a True Hero."
+	]
+	"quest.5AE24C3502309F33.quest_subtitle": "\"You went further than any Black Cat ever did.\""
+	"quest.5AE24C3502309F33.title": "The Thunder Kneels"
 	"quest.5AE5A46F058E1140.quest_desc": [
 		"Cast each of the 6 magics of this branch once. Not all of them are in the same grimoire: magics can be learned, merged and borrowed over a long career."
 	]
@@ -1248,11 +1510,11 @@
 	"quest.5B66BC36B528DAA1.quest_subtitle": "Hand and Eye"
 	"quest.5B66BC36B528DAA1.title": "The Pair of Vecna"
 	"quest.5B8A9A1EFAF712A7.quest_desc": [
-		"Lucifero is the devil of the third circle."
+		"Lucifero, the highest of the devils. Gravity kneels first, then everybody else."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.5B8A9A1EFAF712A7.quest_subtitle": "Awaiting the boss"
+	"quest.5B8A9A1EFAF712A7.quest_subtitle": "King of the underworld"
 	"quest.5B8A9A1EFAF712A7.title": "Lucifero"
 	"quest.5BF74C5A389D2DC1.quest_desc": ["Wear a relic and let it answer."]
 	"quest.5BF74C5A389D2DC1.quest_subtitle": "Attune"
@@ -1283,6 +1545,16 @@
 	]
 	"quest.5F39A23FC8DB81E9.quest_subtitle": "A grimoire that fights back"
 	"quest.5F39A23FC8DB81E9.title": "Daemon of the Grimoire"
+	"quest.5F4DC0FECC04FACA.quest_desc": [
+		"Shift + right-click Mereoleona Vermillion to take this contract: Defeat Vetto the Despair."
+	]
+	"quest.5F4DC0FECC04FACA.quest_subtitle": "Mereoleona Vermillion"
+	"quest.5F4DC0FECC04FACA.title": "Into the Wild"
+	"quest.5F68AA5795631AAA.quest_desc": [
+		"Shift + right-click Gauche Adlai to take this contract: Kill three dungeon elites."
+	]
+	"quest.5F68AA5795631AAA.quest_subtitle": "Gauche Adlai"
+	"quest.5F68AA5795631AAA.title": "For Marie"
 	"quest.6020F5E3513458D4.quest_desc": ["Defeat three bosses in total."]
 	"quest.6020F5E3513458D4.quest_subtitle": "Three bosses"
 	"quest.6020F5E3513458D4.title": "Tier I Cleared"
@@ -1308,6 +1580,13 @@
 	]
 	"quest.62BC305F4B28121F.quest_subtitle": "Arc 4"
 	"quest.62BC305F4B28121F.title": "Dark Triad: The Royal Capital"
+	"quest.6359E40481E3DE1D.quest_desc": [
+		"Vetto the Despair followed the magic stone down to the temple. He is stronger than all of you together, and he says so."
+		""
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
+	]
+	"quest.6359E40481E3DE1D.quest_subtitle": "The beast of the Third Eye"
+	"quest.6359E40481E3DE1D.title": "Vetto the Despair"
 	"quest.639C3B8BA9C544E8.quest_desc": [
 		"Cast Thread Magic, the first of this branch. The magics of this branch: Thread, Sealing, Chain, Key, Barrier, Switching, and more."
 	]
@@ -1326,21 +1605,36 @@
 	]
 	"quest.63E4656EBDF885BE.quest_subtitle": "All three"
 	"quest.63E4656EBDF885BE.title": "The Dark Triad Falls"
+	"quest.64104EE2FE80AF58.quest_desc": [
+		"Shift + right-click Vanessa Enoteca to take this contract: Defeat the Witch Queen."
+	]
+	"quest.64104EE2FE80AF58.quest_subtitle": "Vanessa Enoteca"
+	"quest.64104EE2FE80AF58.title": "The Red Thread"
 	"quest.64651FE09E0211B2.quest_desc": ["Kill ten dungeon direwolves."]
 	"quest.64651FE09E0211B2.quest_subtitle": "Ten direwolves"
 	"quest.64651FE09E0211B2.title": "Direwolf Pack"
 	"quest.646FF060A989B7AA.quest_desc": [
-		"The exam has an examiner."
+		"The exam has an examiner, and the examiner fights."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.646FF060A989B7AA.quest_subtitle": "Awaiting the boss"
-	"quest.646FF060A989B7AA.title": "The Examiner"
+	"quest.646FF060A989B7AA.quest_subtitle": "The last trial"
+	"quest.646FF060A989B7AA.title": "The Royal Knights Examiner"
 	"quest.6484E94955E79302.quest_desc": [
 		"On the day of the ceremony the grimoires choose. Some mages receive a three-leaf, a few a four-leaf, and now and then a mage receives something nobody has seen before."
 	]
 	"quest.6484E94955E79302.quest_subtitle": "A grimoire of your own"
 	"quest.6484E94955E79302.title": "The Grimoire Chooses"
+	"quest.65144F1C5E8C50AB.quest_desc": [
+		"Shift + right-click Welf Crozzo to take this contract: Bring 32 iron ingots."
+	]
+	"quest.65144F1C5E8C50AB.quest_subtitle": "Welf Crozzo"
+	"quest.65144F1C5E8C50AB.title": "Forged for You"
+	"quest.65667CF24FD8E220.quest_desc": [
+		"Shift + right-click Klaus Lunettes to take this contract: Go down five dungeon stairs."
+	]
+	"quest.65667CF24FD8E220.quest_subtitle": "Klaus Lunettes"
+	"quest.65667CF24FD8E220.title": "Proper Procedure"
 	"quest.65836F3A0D9FEDE2.quest_desc": [
 		"You have a grimoire, a first spell and the habit of training. The village is behind you; the capital is ahead."
 		""
@@ -1348,18 +1642,25 @@
 	]
 	"quest.65836F3A0D9FEDE2.quest_subtitle": "Five open pages"
 	"quest.65836F3A0D9FEDE2.title": "Bound by a Grimoire"
+	"quest.659E6088A463EE1F.quest_desc": [
+		"Strike a foe with Thunder Domain."
+		""
+		"It works by itself while Black Thunder is on: every second lightning strikes the nearest foe within 10 blocks for 8 damage."
+	]
+	"quest.659E6088A463EE1F.quest_subtitle": "\"Inside this ring, the sky listens to you.\""
+	"quest.659E6088A463EE1F.title": "Nobody Moves"
 	"quest.66D12DC0E20C983B.quest_desc": [
 		"Zagred and the avatar are down. The rest are still waiting; the book will tell you when they come."
 	]
 	"quest.66D12DC0E20C983B.quest_subtitle": "For now"
 	"quest.66D12DC0E20C983B.title": "The Devils Quelled"
 	"quest.66DBFBB09073A9BF.quest_desc": [
-		"The Eye of the Midnight Sun has a leader."
+		"One of the Third Eye, the three strongest of the Eye of the Midnight Sun. He yawns, and answers you with your own magic."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.66DBFBB09073A9BF.quest_subtitle": "Awaiting the boss"
-	"quest.66DBFBB09073A9BF.title": "The Eye of the Midnight Sun"
+	"quest.66DBFBB09073A9BF.quest_subtitle": "He copies what he sees"
+	"quest.66DBFBB09073A9BF.title": "Rhya the Disloyal"
 	"quest.670D9A20D2396885.quest_desc": ["Use a Relic Forge on a relic."]
 	"quest.670D9A20D2396885.quest_subtitle": "Work it at the forge"
 	"quest.670D9A20D2396885.title": "Reforged"
@@ -1368,6 +1669,20 @@
 	]
 	"quest.6801A5BA3BC1D657.quest_subtitle": "Right hand and left"
 	"quest.6801A5BA3BC1D657.title": "A Matched Pair"
+	"quest.68048CDBADF65F72.quest_desc": [
+		"Shift + right-click Finral Roulacase to take this contract: Go down ten dungeon stairs."
+	]
+	"quest.68048CDBADF65F72.quest_subtitle": "Finral Roulacase"
+	"quest.68048CDBADF65F72.title": "A Door Out of Trouble"
+	"quest.6823F1CC463CA754.quest_desc": [
+		"Evolve into a Black Tiger."
+		""
+		"You need: 100,000 EP, 10 worthy foes beaten, and 1 wicked foe beaten alone. Wicked foes are undead, daemons and their like with at least 100 health. If someone else hurts it, it does not count."
+		""
+		"From now on lightning does half damage to you, sprint jumps carry you 30% further, and 1 hit in 5 strikes with black lightning."
+	]
+	"quest.6823F1CC463CA754.quest_subtitle": "\"No Black Cat is weak. Not any more.\""
+	"quest.6823F1CC463CA754.title": "The Curse Is Broken"
 	"quest.6827079BC0B8F1DF.quest_desc": [
 		"A devil's avatar walks the world. Defeat it."
 	]
@@ -1436,6 +1751,15 @@
 	]
 	"quest.6B4E1318125129C6.quest_subtitle": "Victory"
 	"quest.6B4E1318125129C6.title": "Hour's End"
+	"quest.6B5520FA07012E46.quest_desc": [
+		"Strike with Twin Cast."
+		""
+		"When the sword casts a spell, hit a foe within 5 seconds: that hit does 50% more damage."
+		""
+		"A new sword cannot cast yet. Raise him to level 10 and buy Defence in his System screen."
+	]
+	"quest.6B5520FA07012E46.quest_subtitle": "\"Now, together!\""
+	"quest.6B5520FA07012E46.title": "Two as One"
 	"quest.6B668D1768BA4490.quest_desc": [
 		"The walls held. The capital knows your name now."
 	]
@@ -1447,12 +1771,22 @@
 	"quest.6C3AD3ADBBDD3B37.quest_desc": ["Be struck by a severing blow."]
 	"quest.6C3AD3ADBBDD3B37.quest_subtitle": "A severing blow"
 	"quest.6C3AD3ADBBDD3B37.title": "Severed"
+	"quest.6CBB452F5917843D.quest_desc": [
+		"Shift + right-click Charmy Pappitson to take this contract: Bring 32 cooked beef."
+	]
+	"quest.6CBB452F5917843D.quest_subtitle": "Charmy Pappitson"
+	"quest.6CBB452F5917843D.title": "A Feast Is Owed"
 	"quest.6CBBFDF3BB5C7E5A.quest_desc": ["Have your relics nullified by the arena."]
 	"quest.6CBBFDF3BB5C7E5A.quest_subtitle": "Your relics fail"
 	"quest.6CBBFDF3BB5C7E5A.title": "Nullified"
 	"quest.6CBF38CF531CDD43.quest_desc": ["Defeat twenty-five bosses in total."]
 	"quest.6CBF38CF531CDD43.quest_subtitle": "Twenty-five bosses"
 	"quest.6CBF38CF531CDD43.title": "Calamity"
+	"quest.6CCB885F1EDCA145.quest_desc": [
+		"Shift + right-click Eina Tulle to take this contract: Solve two dungeon puzzles."
+	]
+	"quest.6CCB885F1EDCA145.quest_subtitle": "Eina Tulle"
+	"quest.6CCB885F1EDCA145.title": "Adventurers Do Not Adventure"
 	"quest.6CCEF6EE6B61EC2B.quest_desc": ["Defeat the Devil Avatar."]
 	"quest.6CCEF6EE6B61EC2B.quest_subtitle": "A devil in a body"
 	"quest.6CCEF6EE6B61EC2B.title": "The Devil's Avatar"
@@ -1474,6 +1808,13 @@
 	]
 	"quest.6ED5F666577E6219.quest_subtitle": "Spirit Lord"
 	"quest.6ED5F666577E6219.title": "Pacts Kept"
+	"quest.6FB81593D7C73055.quest_desc": [
+		"Hold Shishou, the Shinso sword, as its wielder while you are a Black Cat."
+		""
+		"There is only one of him in the world, so somebody else may hold him already. You do not need him to reach any rank."
+	]
+	"quest.6FB81593D7C73055.quest_subtitle": "\"Teacher is my sword. I am Teacher's wielder.\""
+	"quest.6FB81593D7C73055.title": "Teacher and Student"
 	"quest.6FE45CBADABB0F3F.quest_desc": ["Enter the Dream dimension."]
 	"quest.6FE45CBADABB0F3F.quest_subtitle": "Dream Magic's place"
 	"quest.6FE45CBADABB0F3F.title": "The Dream World"
@@ -1498,12 +1839,12 @@
 	"quest.71E252E88C82E596.quest_subtitle": "A fist of stones"
 	"quest.71E252E88C82E596.title": "The Infinity Gauntlet"
 	"quest.71FBCFD3843F9EC2.quest_desc": [
-		"The elf's story ends in a fight."
+		"Patolli leads the Eye of the Midnight Sun and carries the grief of a whole people. Light Magic, five hundred years of it."
 		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Go to the Chronicle in the Hub, click its lectern, choose the name and hold a Chronicle Sigil there. Some names open only after an earlier boss of the story has fallen."
 	]
-	"quest.71FBCFD3843F9EC2.quest_subtitle": "Awaiting the boss"
-	"quest.71FBCFD3843F9EC2.title": "The Reincarnated Elf"
+	"quest.71FBCFD3843F9EC2.quest_subtitle": "The elf who remembers"
+	"quest.71FBCFD3843F9EC2.title": "Patolli"
 	"quest.7255FC8CE48C2825.quest_desc": [
 		"Monster meat is poison raw. Purify it, cook it, and eat. The dungeon feeds those who cook."
 	]
@@ -1514,6 +1855,11 @@
 	]
 	"quest.72A505BA5C9449EF.quest_subtitle": "Fifty casts"
 	"quest.72A505BA5C9449EF.title": "Practice Makes Perfect"
+	"quest.72F9A2256259A188.quest_desc": [
+		"Shift + right-click Charlotte Roselei to take this contract: Defeat Heath Grice."
+	]
+	"quest.72F9A2256259A188.quest_subtitle": "Charlotte Roselei"
+	"quest.72F9A2256259A188.title": "The Blue Rose's Order"
 	"quest.732CC8D0A6DA0143.quest_desc": [
 		"A sealed archway opens only when its trial is done. Carry one."
 	]
@@ -1546,16 +1892,24 @@
 	]
 	"quest.77CB18B021E27F38.quest_subtitle": "Fire, water, wind, earth"
 	"quest.77CB18B021E27F38.title": "Four Spirit Cores"
+	"quest.7816A17C6E63A78B.quest_desc": [
+		"Shift + right-click Nozel Silva to take this contract: Defeat Rades Spirito."
+	]
+	"quest.7816A17C6E63A78B.quest_subtitle": "Nozel Silva"
+	"quest.7816A17C6E63A78B.title": "Royal Standards"
+	"quest.79502DFE256F2654.quest_desc": [
+		"Shift + right-click Julius Novachrono to take this contract: Defeat the devil Lucifero."
+	]
+	"quest.79502DFE256F2654.quest_subtitle": "Julius Novachrono"
+	"quest.79502DFE256F2654.title": "The Wizard King's Request"
 	"quest.7999E3F291A4D5AD.quest_desc": ["Defeat Lucius Zogratis."]
 	"quest.7999E3F291A4D5AD.quest_subtitle": "The last Zogratis"
 	"quest.7999E3F291A4D5AD.title": "Lucius Falls"
 	"quest.79E0BD592400F38E.quest_desc": [
-		"Astaroth is the devil of the second."
-		""
-		"This boss is not in the Multiverse yet. The quest completes by itself on the day the boss is added and defeated."
+		"Nobody meets Astaroth himself: his time lives on in Lucius Zogratis. Defeat Lucius."
 	]
-	"quest.79E0BD592400F38E.quest_subtitle": "Awaiting the boss"
-	"quest.79E0BD592400F38E.title": "Astaroth"
+	"quest.79E0BD592400F38E.quest_subtitle": "The devil inside Lucius"
+	"quest.79E0BD592400F38E.title": "Astaroth's Time"
 	"quest.7A4CAE9F1A8A1507.quest_desc": ["Defeat Vanica Zogratis."]
 	"quest.7A4CAE9F1A8A1507.quest_subtitle": "Curses"
 	"quest.7A4CAE9F1A8A1507.title": "Vanica"
@@ -1614,11 +1968,21 @@
 	]
 	"quest.7E3BE6C88073F0B9.quest_subtitle": "All hundred"
 	"quest.7E3BE6C88073F0B9.title": "Every Magic There Is"
+	"quest.7E87049F0DDB3A89.quest_desc": [
+		"Shift + right-click Fuegoleon Vermillion to take this contract: Defeat Fana the Hateful."
+	]
+	"quest.7E87049F0DDB3A89.quest_subtitle": "Fuegoleon Vermillion"
+	"quest.7E87049F0DDB3A89.title": "The Lion's Flame"
 	"quest.7EE60E137FD2F3FC.quest_desc": [
 		"The Labyrinth speaks tabletop: pitfall tiles, snuffer glyphs, riddle stones. Carry one."
 	]
 	"quest.7EE60E137FD2F3FC.quest_subtitle": "Pitfalls, glyphs, riddles"
 	"quest.7EE60E137FD2F3FC.title": "Tabletop Traps"
+	"quest.7F4F68E03305017F.quest_desc": [
+		"Shift + right-click Ais Wallenstein to take this contract: Kill five dungeon elites."
+	]
+	"quest.7F4F68E03305017F.quest_subtitle": "Ais Wallenstein"
+	"quest.7F4F68E03305017F.title": "The Sword Princess"
 	"quest.7FA822BB8C73ED08.quest_desc": [
 		"You came back up. The Magic Knights have a new story to tell."
 	]
@@ -1654,6 +2018,7 @@
 	"task.3D688F253C80EABF.title": "Ready for the Final Hour"
 	"task.3DBD234AC99ADA13.title": "Begin the arc"
 	"task.3E9381141D45CFFF.title": "I am a legend"
+	"task.4036784C40FDF991.title": "I am ready to climb"
 	"task.410ABFB141116224.title": "Open the Four Kingdoms menu"
 	"task.4720B09FEF691D65.title": "Look over the branches"
 	"task.51E479CED1976118.title": "Open the Codex"

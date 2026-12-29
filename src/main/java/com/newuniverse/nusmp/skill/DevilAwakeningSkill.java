@@ -63,7 +63,7 @@ public class DevilAwakeningSkill extends NUSkill {
     }
 
     private static void read(ServerPlayer p, DevilContract c) {
-        p.displayClientMessage(Mastery.readout(c, DevilContracts.gameTime(p)).copy().withStyle(ChatFormatting.DARK_PURPLE), false);
+        p.displayClientMessage(Mastery.readout(p, c, DevilContracts.gameTime(p)).copy().withStyle(ChatFormatting.DARK_PURPLE), false);
         DevilKit.Kit k = DevilKit.of(c.devil);
         if (k == null) return;
         StringBuilder sb = new StringBuilder();

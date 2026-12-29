@@ -141,7 +141,6 @@ class GuiScaleTest {
         }
         assertEquals(e("codex"), GuiScaleRegistry.byClass("com.newuniverse.nusmp.client.ui.CodexScreen"));
         assertEquals(e("quest_tracker"), GuiScaleRegistry.byLayer("hub_quest_tracker"));
-        assertTrue(GuiScaleRegistry.exempt("com.newuniverse.nusmp.client.mega.system.SystemEditScreen"));
         assertFalse(GuiScaleRegistry.exempt("com.newuniverse.nusmp.client.ui.CodexScreen"));
     }
 

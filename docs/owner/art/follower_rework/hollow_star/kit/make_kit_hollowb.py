@@ -156,7 +156,7 @@ for i in range(8):
 turned([(.16, .56), (.16, .66), (.08, .72)], 6, "silver", cap=(None, "core")); done("mine", .35, .6)
 G = np.random.RandomState(5)
 for v in range(2):
-    p = [(math.sin(T * i / 7) * G.uniform(.38, .52), math.cos(T * i / 7) * G.uniform(.38, .52)) for i in range(7)]; hull([V(x, .16 + G.uniform(-.04, .04), z) for x, z in p] + [V(x * .62, -.34 - G.uniform(0, .1), z * .62) for x, z in p[::2]], "earth", W * 1.15, MATTE, k=20, out=(0, 1, 0)); hull([V(x * 1.04, .15, z * 1.04) for x, z in p] + [V(x * .9, .25, z * .9) for x, z in p], "grass", W * 1.05, MATTE, k=14); done(f"clod{v}", .2, .85)
+    p = [(math.sin(T * i / 7) * G.uniform(.38, .52), math.cos(T * i / 7) * G.uniform(.38, .52)) for i in range(7)]; hull([V(x, .16 + G.uniform(-.04, .04), z) for x, z in p] + [V(x * .62, -.34 - G.uniform(0, .1), z * .62) for x, z in p[::2]], "earth", W * 1.15, MATTE, k=20, out=(0, 1, 0)); hull([V(x * 1.04, .15, z * 1.04) for x, z in p] + [V(x * .9, .25, z * .9) for x, z in p], "black", W * 1.05, MATTE, k=14); done(f"clod{v}", .2, .85)
 
 # ================================================================== CONSTELLATION SEAL: a crane of night glass; the wings in two lengths, bent at the wrist
 def feather(root, tip, w, thick=.05, col=W, droop=0.):
@@ -235,9 +235,9 @@ SEAMS = ([(6, 3), (4, 3), (3.4, 3.7), (2.4, 3.2)], [(6, 5), (5, 5), (4, 4), (3.4
 for p in SEAMS: seam(p); seam(p, .05, True) if p[0][0] == 6 else None
 done("bowl", .5, .6)
 
-# ================================================================== CRACK OF STARS: three slabs of the lane. The hinge is at x 0, the broken edge at +x; they are 2.6 long along z
+# ================================================================== CRACK OF STARS: three slabs of the lane.  Their top is night glass with gold in its cracks (it was grass). The hinge is at x 0, the broken edge at +x; they are 2.6 long along z
 Z_ = [([(0, 1.28), (1.55, 1.30), (2.15, .86), (2.62, .30), (2.10, -.30), (2.42, -.84), (1.70, -1.28), (0, -1.28)]), ([(0, 1.28), (2.05, 1.28), (2.55, .72), (1.92, .22), (2.40, -.52), (2.02, -1.28), (0, -1.28)]), ([(0, 1.28), (1.72, 1.29), (2.36, .52), (2.70, -.10), (2.05, -.62), (2.20, -1.24), (0, -1.28)])]
-for v, poly in enumerate(Z_): slab(poly, -.42, 0, "grass", "earth", None, W * 1.05, MATTE, 13); p2 = [(x * .97 + .02 if x > 0 else .04, z * .96) for x, z in poly]; slab(p2, -.66, -.42, None, "black", "black", W * 1.25, METAL, 14); done(f"slab{v}", .3, .85)
+for v, poly in enumerate(Z_): slab(poly, -.42, 0, "black", "stone", None, W * 1.6, MATTE, 13); p2 = [(x * .97 + .02 if x > 0 else .04, z * .96) for x, z in poly]; slab(p2, -.66, -.42, None, "black", "black", W * 1.25, METAL, 14); done(f"slab{v}", .3, .85)
 
 # ------------------------------------------------------------------ into Blender: one object each with its unwrapping, the shade of joints and corners baked, the scene saved
 bpy.ops.wm.read_factory_settings(use_empty=True); PNG = os.path.abspath(sys.argv[2])

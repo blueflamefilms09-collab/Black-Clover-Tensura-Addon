@@ -1,0 +1,57 @@
+{
+ "bulwark_gate_slam": {
+  "len": 40,
+  "hits": [
+   12
+  ]
+ },
+ "bulwark_bannerfall": {
+  "len": 58,
+  "hits": [
+   16
+  ]
+ },
+ "bulwark_sigil_wall": {
+  "len": 54,
+  "hits": [
+   12
+  ]
+ },
+ "bulwark_rubble_quake": {
+  "len": 50,
+  "hits": [
+   16,
+   33
+  ]
+ },
+ "bulwark_bash": {
+  "len": 38,
+  "hits": [
+   8
+  ]
+ },
+ "bulwark_bannerstorm": {
+  "len": 62,
+  "hits": [
+   20
+  ]
+ },
+ "bulwark_siege_breaker": {
+  "len": 54,
+  "hits": [
+   22
+  ]
+ },
+ "bulwark_rampart": {
+  "len": 62,
+  "hits": [
+   18
+  ]
+ },
+ "bulwark_retaliation_pulse": {
+  "len": 50,
+  "hits": [
+   18
+  ]
+ }
+}

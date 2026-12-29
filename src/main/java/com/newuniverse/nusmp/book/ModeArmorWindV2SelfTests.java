@@ -55,6 +55,8 @@ public final class ModeArmorWindV2SelfTests {
         if (ModeArmor.wire(ModeArmor.Mode.WIND_SPIRIT_DIVE, true) != ModeArmor.Mode.WIND_SPIRIT_DIVE_YUNO || ModeArmor.wire(ModeArmor.Mode.WIND_SPIRIT_DIVE, false) != ModeArmor.Mode.WIND_SPIRIT_DIVE
                 || ModeArmor.wire(ModeArmor.Mode.FIRE_SPIRIT_DIVE, true) != ModeArmor.Mode.FIRE_SPIRIT_DIVE || ModeArmor.wire(ModeArmor.Mode.DEMON, true) != ModeArmor.Mode.DEMON)
             bad.add("the mode wire is wrong");
+        if (ModeArmor.wire(ModeArmor.Mode.WIND_SPIRIT_DIVE, true, true) != ModeArmor.Mode.WIND_ZEPHYR_YUNO || ModeArmor.wire(ModeArmor.Mode.WIND_SPIRIT_DIVE, false, true) != ModeArmor.Mode.WIND_ZEPHYR)
+            bad.add("Spirit of Zephyr is not sent as the half form");
         if (ModeArmorWindV2Rules.DEFAULT_LOOK != ModeArmorWindV2Rules.Look.V2 || ModeArmorWindV2Rules.parse("garbage") != ModeArmorWindV2Rules.Look.V2 || ModeArmorWindV2Rules.parse("classic") != ModeArmorWindV2Rules.Look.CLASSIC)
             bad.add("the windLook option does not default to V2 / parse");
         if (ModeArmorWindV2Rules.DEFAULT_ARMS != ModeArmorWindV2Rules.ArmStyle.BLOCKY || ModeArmorWindV2Rules.parseArms("garbage") != ModeArmorWindV2Rules.ArmStyle.BLOCKY || ModeArmorWindV2Rules.parseArms("smooth") != ModeArmorWindV2Rules.ArmStyle.SMOOTH)

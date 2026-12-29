@@ -21,6 +21,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 | Magics with a real thing in the hand (dice, Game) | partly | Painting has its easel and brush; dice are only drawn |
 | Sealing's crack marks on the target's own body; the new picture of the ultimate | built in, **switched off** (`newLooks.sealing`) | Not seen in a game; until it is on, the game shows the old picture with the new crush |
 | Salamander, big and small, like Veldanava's dragon | not done in the game | Second draft and its files are ready |
+| The Magic Knights Entrance Exam, finished and working | partly | All five tests, the captains' hands, the result screen, squads and stars, the empty road, the coliseum in the world and seven of nine squad gifts are in the code, not seen in a game. Open: two gifts that need the Mystic, four people's own looks, the crowd on the stands |
 
 ## 2. Waiting for your answer
 
@@ -121,3 +122,20 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 | Ideal Closer, Mineral guard and Canis x Equus wear their suit | 5d6f43b46 |
 | Weapons stored in a grimoire are never lost | 0f0aa9a17 |
 | A boss artifact calls its devil for certain; Dark and Shadow mages 25% | 5eacbcd17 |
+
+## Asked by the owner on 2026-12-29 (typed), and where it stands
+- Winged spirit forms fly; a real broomstick: BUILT (not seen in a game yet).
+- Chrono Anastasis with a meaning for its swords, both of the owner's versions: BUILT. Time buffs as lasting passives, always on with full mastery: BUILT. Time steal 15 %: BUILT.
+- Magic Knight Entrance Exam finished: built, not seen in a game (slices 5a to 5e of `docs/owner/wizard_tower_pack`).
+- Asta: half form at 50 %, full form through Nacht's quest, one hand always black and red: looks drawn (`previews/asta_black_red.jpg`), code in work.
+- Time Magic, a look of its own for every spell: drawn (`previews/time_magic_old_new.jpg`), waits for the owner's word, then it is switched on.
+- Research for every magic up front: DONE (`magic_cards/A.md`, `B.md`).
+
+## Questions from the installs (nobody changed anything; the old look stays until the answer)
+- Mirror: Mirrors Meteor Dragon, Glass Garb, Silver Backing and Mirrors Slash are not like Gauche. Drop them, or turn them into mirrors that throw rays and shots back?
+- Slash: is Ripper Cut white and gold (built) or pale with green fire?
+- Cherry: the doubles are figures of petals for now, real doubles in the player's skin follow when the shared code can do it.
+
+## 29 December, 17:01 (typed by the owner)
+- **Yuno's forms:** the newer all-green redesigns (drafts `hq_spirit`, sent 29 December 13:58) go into the mod for all forms. Spirit of Zephyr is a half of THAT design and has to look finished. The mod's old cloth coat cut in half is wrong ("it looks like it's half cloth") and is only kept behind a setting. Weapons stay as they are.
+- "Can you pull and push everything that you have so far to the main chat?": done the way of slice 46 (main line merged into this lane, tested, pushed, handed to the main chat).

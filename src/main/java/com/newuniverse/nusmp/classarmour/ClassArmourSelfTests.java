@@ -30,6 +30,7 @@ final class ClassArmourSelfTests {
         SelfTests.register("classarmour.six", ClassArmourSelfTests::six);
         SelfTests.register("classarmour.outfits", ClassArmourSelfTests::outfits);
         SelfTests.register("classarmour.followers", ClassArmourSelfTests::followers);
+        SelfTests.register("classarmour.robes", ClassArmourSelfTests::robes);
         SelfTests.register("classarmour.trust", ClassArmourSelfTests::trust);
     }
 
@@ -60,6 +61,27 @@ final class ClassArmourSelfTests {
         } finally {
             for (int k = 0; k < 4; k++) e.setItemSlot(slot(k), ItemStack.EMPTY);
             ClassArmourBonus.refresh(e);
+        }
+    }
+
+    /** Every Magic Knight robe set: its four pieces are worn as one set, and the newer ones strengthen their magic and no other. */
+    private static Result robes(MinecraftServer server) {
+        var p = FakePlayerFactory.get(server.overworld(), new GameProfile(UUID.nameUUIDFromBytes("robes_selftest".getBytes()), "[robes_selftest]"));
+        double el = com.newuniverse.nusmp.NUConfig.GEAR_ELEMENT_BONUS.get() / 100.0;
+        try {
+            for (var set : com.newuniverse.nusmp.item.NUItems.SETS) {
+                var chest = set.chest().get();
+                ClassArmourBoot.wear(p, chest.setId);
+                if (com.newuniverse.nusmp.item.MagicGear.robe(p) != chest.kind || com.newuniverse.nusmp.item.MagicGear.setScale(p) != 1.5) return Result.fail(chest.setId + " is not worn as a set");
+                if (chest.kind.extra == null) continue;
+                for (var m : com.newuniverse.nusmp.blackclover.MagicType.values()) {
+                    double want = chest.kind.types.contains(m) ? 1 + el * 1.5 : 1, got = com.newuniverse.nusmp.item.MagicGear.damageMult(p, m);
+                    if (Math.abs(want - got) > 1e-6) return Result.fail(chest.setId + " gives " + m + " x" + got);
+                }
+            }
+            return Result.ok(com.newuniverse.nusmp.item.NUItems.SETS.size() + " robe sets work");
+        } finally {
+            for (int k = 0; k < 4; k++) p.setItemSlot(slot(k), ItemStack.EMPTY);
         }
     }
 

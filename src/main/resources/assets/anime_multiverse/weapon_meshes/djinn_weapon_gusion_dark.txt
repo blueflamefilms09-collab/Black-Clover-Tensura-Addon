@@ -1,6 +1,7 @@
 # djinn_weapon_gusion_dark: the light weapon's model with a skin of its own (tools/blender/djinn/dark_weapons.py)
 place -0.22790 -0.22790 45.000 0.055792 -8.302
 gripxyz 0.000 -1.500 0.000
+fpgrip 0 -5.34 0
 orient manual
 glow FFFFFF 0.1 0.7 1.0
 qn 0 0.850 8.600 0.350 0.333 0.333 0.000 -0.000 1.000 -0.850 8.600 0.350 1.000 0.333 0.000 -0.000 1.000 -0.850 3.400 0.350 1.000 2.000 0.000 -0.000 1.000 0.850 3.400 0.350 0.333 2.000 0.000 -0.000 1.000

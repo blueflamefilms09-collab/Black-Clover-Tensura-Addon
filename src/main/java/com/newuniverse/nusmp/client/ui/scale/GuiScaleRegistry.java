@@ -55,7 +55,6 @@ public final class GuiScaleRegistry {
         screen("hub_shop", "client.elite.hub.ShopScreen", -1, -1, "Hub shop");
         screen("relic_forge", "client.relics.forge.ForgeScreen", -1, -1, "Relic forge");
         screen("grimoire_slot", "client.grimoire.GrimoireSlotScreen", -1, -1, "Grimoire slot");
-        screen("system_stats", "client.mega.system.SystemStatsScreen", 0, 0, "System stat points");
         screen("engraving_codex", "client.engraving.EngravingCodexScreen", 540, 300, "Engravement codex");
         screen("shishou_stomach", "client.shishou.ShishouStomachScreen", -1, -1, "Shishou Stomach");
         screen("weapon_tracker", "client.heroweapon.WeaponTrackerScreen", 360, 252, "Weapon tracker");
@@ -71,7 +70,7 @@ public final class GuiScaleRegistry {
         layer("saiyan_hud", "saiyan_hud", GuiScaleMath.Anchor.BOTTOM_RIGHT, "Saiyan HUD");
         layer("doubles_stack", "doubles_stack", GuiScaleMath.Anchor.TOP_LEFT, "Real Double stack");
         // HUD overlays that apply the scale themselves (they already have their own position, anchor or size)
-        site("system_hud", GuiScaleMath.Anchor.TOP_LEFT, "System window");
+        site("system_hud", GuiScaleMath.Anchor.TOP_LEFT, "Dungeon pop-ups");
         site("hero_hud", GuiScaleMath.Anchor.BOTTOM_LEFT, "Hero weapon HUD");
         site("djinn_panel", GuiScaleMath.Anchor.BOTTOM_CENTER, "Djinn panel");
         site("boss_bar", GuiScaleMath.Anchor.TOP_CENTER, "Boss bar");
@@ -111,7 +110,7 @@ public final class GuiScaleRegistry {
 
     /** Screens of the mod that are deliberately not scaled (they are the tools that place or size things, drawn in raw screen pixels). */
     public static boolean exempt(String className) {
-        return className.equals(P + "client.mega.system.SystemEditScreen") || className.equals(P + "client.ui.GuiSizeScreen");
+        return className.equals(P + "client.ui.GuiSizeScreen");
     }
 
     /** The overrides as the config file holds them: id to value (0 = follow global), parsed from raw config values; unknown ids are dropped. */

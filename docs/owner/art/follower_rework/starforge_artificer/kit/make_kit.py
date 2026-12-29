@@ -48,7 +48,7 @@ strap([(.875, 3.48, .09, 0, .10), (.86, 3.30, .10, 0, .11), (.845, 3.10, .09, 0,
 # ================================================================== half a horseshoe (the side of +x), flat in x-y, the toe up at y 1, the open end down; the hinge at the toe
 A = [(0, 1.0), (.33, .93), (.60, .72), (.76, .40), (.78, .02), (.70, -.38), (.54, -.74)]; rows = []
 for i, (x, y) in enumerate(A): rows.append((x, y, .17 - .012 * i, 0, .075))
-strap(rows, "iron", W * 1.5, k=20); hull([V(.52 + a, -.78 + b, c) for a in (-.14, .14) for b in (-.09, .08) for c in (-.12, .08)], "steel", W * 1.4)
+strap(rows, "ingot", W, k=20); hull([V(.52 + a, -.78 + b, c) for a in (-.14, .14) for b in (-.09, .08) for c in (-.12, .08)], "ingot", W * .92)
 for i in (1, 2, 3, 4): x, y = [(A[i][q] + A[i + 1][q]) / 2 for q in (0, 1)]; [quad([V(x - .045, y - .06, s * .079), V(x + .045, y - .06, s * .079), V(x + .045, y + .06, s * .079), V(x - .045, y + .06, s * .079)][::s], [(241, 49), (254, 49), (254, 62), (241, 62)]) for s in (1, -1)]
 done("shoe", .15, .7)
 
@@ -91,7 +91,8 @@ turned([(2.72, 0), (2.84, .05), (2.84, .20), (2.72, .26), (2.52, .26)], "band", 
 # the telescope: it looks along +z, turns round 0
 turned([(.30, -1.0), (.34, -.95), (.34, -.80), (.24, -.76), (.24, -.2), (.31, -.16), (.31, .02), (.27, .06), (.30, .9), (.40, .94), (.40, 1.10), (.36, 1.10)], "brass", 8, "z", caps=(True, False), kind=METAL); turned([(.12, -1.35), (.16, -1.28), (.16, -1.0)], "copper", 8, "z", caps=(True, False), kind=METAL)
 oc = [V(math.cos(T * (j + .5) / 8) * .37, math.sin(T * (j + .5) / 8) * .37, 1.08) for j in range(8)]; x, y, *_ = AT["lens"]; uv = lambda p: (x + 8 + p[0] / .37 * 7.6, y + 8 - p[1] / .37 * 7.6); [quad([oc[i] for i in f], [uv(oc[i]) for i in f], W * 1.2, GEM) for f in ((7, 0, 1, 2), (7, 2, 3, 6), (6, 3, 4, 5))]; done("scope", .2, .7)
-turned([(.45, 0), (.45, .10), (.16, .20), (.10, .9), (.16, 1.0), (.16, 1.12)], "steel", 6, col=W * 1.2); done("stand", .2, .7)
+# a leg of the observatory, 1.6 high: foot, slender shaft with a collar, a fork that carries the sill
+slab(-.24, .24, 0, .12, -.24, .24, "steel", .03, col=W * 1.2); turned([(.17, .12), (.09, .24), (.075, .75), (.13, .80), (.13, .90), (.075, .95), (.09, 1.32), (.18, 1.42), (.18, 1.62)], "copper", 6, kind=METAL); done("pillar", .3, .7)
 
 # ================================================================== the bellows: a board like a drop, 3 long (z 0 = the hinge at the nozzle, it goes back along -z), 2 wide; and the nozzle that looks along +z
 O = [(0, 0), (.30, -.05), (.62, -.60), (.98, -1.35), (1.02, -1.95), (.80, -2.55), (.40, -2.88), (0, -2.98)]; O = O + [(-x, z) for x, z in O[-2:0:-1]]
@@ -137,4 +138,46 @@ loft(path([((0, .30, 0), .25, .38), ((0, -.1, 0), .27, .36), ((0, -.50, .02), .1
 loft(path([((0, .35, .0), .27, .48), ((0, -.05, .02), .29, .46), ((0, -.45, -.04), .20, .27), ((0, -.76, -.10), .14, .16)], 8, 0, .5, .3), hide, W * 1.2, k=22); done("bull_hind", .25, .7)
 loft(path([((0, .06, 0), .135, .15), ((0, -.25, 0), .095, .11), ((0, -.55, 0), .09, .10), ((0, -.66, .02), .13, .14)], 7, 0, .5, .3), hide, W * 1.3, k=22, caps=(True, False)); hull([V(x, y, z) for s in (1, -1) for x, y, z in ((.12 * s, -.64, .13), (.12 * s, -.64, -.12), (.16 * s, -.90, .22), (.16 * s, -.90, -.13))], "hoof", kind=METAL); done("bull_shin", .15, .75)
 loft(path([((0, 0, 0), .06, .06), ((0, -.35, -.16), .05, .05), ((0, -.85, -.18), .04, .04), ((0, -1.0, -.17), .11, .11), ((0, -1.22, -.15), .09, .09), ((0, -1.42, -.12), .01, .01)], 6), hide, W * 1.5, k=22); done("bull_tail", .1, .8)
+
+# ================================================================== the second helping: what glows is modelled in the cell "ingot" (nearly white), its colour comes from the drawing
+def star5(cell, name, belly=.40, inner=.45, col=W, k=20):
+    """a thick five-pointed star standing in x-y, a point up; both faces rise from the sharp rim to the middle"""
+    P = [V(math.sin(T * j / 10) * (1 if j % 2 == 0 else inner), math.cos(T * j / 10) * (1 if j % 2 == 0 else inner), 0) for j in range(10)]
+    for s in (1, -1):
+        for j in range(10): a, b = P[j], P[(j + 1) % 10]; m = V(0, 0, s * belly); f = [b, m, m, a] if s > 0 else [a, m, m, b]; f = f if np.cross(f[2] - f[0], f[3] - f[1])[2] * s > 0 else f[::-1]; quad(f, skin(f, V(0, 0, s), cell, k), V(col) * (1.0 if (j % 2 == 0) == (s > 0) else .74))
+    done(name, .2, .9)
+star5("gold", "spark"); star5("ingot", "cast", .34); star5("night", "castnight", .34, col=W * 1.4, k=30)
+# the bar: one link of it, a block long along +y, its corners broken
+strap([(0, -.03, .5, 0, .5), (0, .5, .5, 0, .5), (0, 1.03, .5, 0, .5)], "ingot", k=14, caps=(True, True)); done("bar", .1, .9)
+# the horn once more, white-hot
+H2 = [[V(*p) for p in g] for g in H_]; loft(H2, "ingot", W, k=20); done("hornhot", .3, .7)
+# the great hammer of light: two heads and a haft in glowing metal, brass where it is held together
+for s in (1, -1):
+    o = lambda x, h, w, c=.12: [V(s * x, a, b) for a, b in ((-h + c, -w), (h - c, -w), (h, -w + c), (h, w - c), (h - c, w), (-h + c, w), (-h, w - c), (-h, -w + c))]
+    loft([o(.50, .70, .66), o(.70, .70, .66)], "brass", kind=METAL); loft([o(.70, .62, .58), o(1.42, .62, .58)], "ingot", caps=(False, False)); loft([o(1.42, .72, .68), o(1.64, .72, .68)], "brass", kind=METAL); loft([o(1.64, .60, .56), o(1.82, .52, .48)], "ingot")
+for y in (1, -1):
+    for z in (1, -1): loft(path([((-.56, y * .48, z * .44), .09, .09), ((-.28, y * .64, z * .58), .09, .09), ((.28, y * .64, z * .58), .09, .09), ((.56, y * .48, z * .44), .09, .09)], 4), "brass", kind=METAL)
+turned([(.19, -5.0), (.19, -.95), (.32, -.80), (.42, -.62)], "ingot", 6, caps=(False, True))
+for y in (-1.6, -3.0, -4.4): turned([(.19, y - .14), (.29, y - .08), (.29, y + .08), (.19, y + .14)], "brass", 6, caps=(False, False), kind=METAL)
+turned([(.10, -5.5), (.30, -5.38), (.30, -5.1), (.18, -4.98)], "brass", 6, kind=METAL); done("lighthammer", .35, .6)
+# the moulding box of the great star: a low five-cornered wall of brick with a copper rim, 1 = its points; open at the top
+wall = lambda k, y: [V(math.sin(T * j / 10) * (1 if j % 2 == 0 else .52) * k, y, math.cos(T * j / 10) * (1 if j % 2 == 0 else .52) * k) for j in range(10)]
+A_, B_, C_, D_ = wall(1.24, 0), wall(1.16, .22), wall(1.02, .22), wall(.98, .03)
+for lo_, hi_, cell_, c_ in ((A_, B_, "sand", 1.25), (B_, C_, "copper", 1.1), (C_, D_, "sand", .7)):
+    for j in range(10): i = (j + 1) % 10; f = [lo_[j], lo_[i], hi_[i], hi_[j]]; quad(f, skin(f, unit(np.cross(f[2] - f[0], f[3] - f[1])), cell_, 40), W * c_, METAL if cell_ == "copper" else MATTE)
+for j in range(0, 10, 2): p = (B_[j] + C_[j]) / 2; lump((p[0] * .97, .235, p[2] * .97), (.035, .03, .035), "brass", 6, kind=METAL)
+done("mould", .2, .7)
+# the draw bench: two sills, two posts with braces that hold the plate, a tray for the lump behind it. It looks along +z, the hole is at y 1.15, z 0
+for s in (1, -1):
+    slab(s * .98 - .13, s * .98 + .13, 0, .20, -1.35, .75, "oak", .03); slab(s * .92 - .10, s * .92 + .10, .20, 2.12, -.14, .14, "oak", .03, col=W * 1.05); slab(s * .92 - .13, s * .92 + .13, 1.98, 2.20, -.17, .17, "copper", .03, kind=METAL); slab(s * .92 - .12, s * .92 + .12, .20, .36, -.18, .18, "copper", .03, kind=METAL)
+    hull([(s * .92 + a, y, z + b) for a in (-.07, .07) for y, z in ((.20, -1.05), (1.35, -.12)) for b in (-.10, .06)], "oak", W * .9)
+slab(-.98, .98, .18, .32, -1.25, -1.0, "oak", .03, col=W * .85); slab(-.98, .98, 2.02, 2.16, -.09, .09, "band", .02, kind=METAL)
+hull([(x * a, y, z) for a in (1, -1) for x, y, z in ((.30, .62, -.85), (.42, .84, -.95), (.30, .62, -.38), (.42, .84, -.28))], "black", W * 1.5); slab(-.10, .10, .20, .64, -.72, -.52, "steel", .02)
+done("bench", .4, .6)
+# what the big tongs press together: a lump of star metal, 1 = its half height, a waist where the jaws bite
+rng_ = np.random.default_rng(5); L_ = []
+for y, r in ((-1, .45), (-.75, .85), (-.3, .80), (0, .66), (.35, .80), (.8, .72), (1.05, .30)): L_.append([V(math.cos(T * j / 8) * r * rng_.uniform(.86, 1.14), y + rng_.uniform(-.07, .07), math.sin(T * j / 8) * r * rng_.uniform(.86, 1.14)) for j in range(8)])
+loft(L_, "ingot", W, k=20); done("lump", .2, .8)
+# the glowing jaw of one half of the tongs: sits over the dark one
+strap([(-.735, -.90, .15, 0, .225), (-.74, -1.02, .155, 0, .23), (-.60, -1.42, .165, 0, .275), (-.26, -1.66, .175, 0, .325), (-.02, -1.745, .10, 0, .325)], "ingot", W); done("jaw", .1, .9)
 exec(END)

@@ -96,6 +96,7 @@ public final class MultiverseCommands {
         root.then(com.newuniverse.nusmp.item.WeaponClicks.node());   // /multiverse weaponclick check|reset <player> (admin)
         root.then(com.newuniverse.nusmp.book.BladeNeeds.node());   // /multiverse blades check|roll <player>, give <player> <sword> (admin)
         root.then(com.newuniverse.nusmp.book.AshTraps.node());   // /multiverse ashtraps list | clear <player> | age <player> <seconds> (admin)
+        root.then(com.newuniverse.nusmp.book.TimeGifts.node());   // /multiverse timemagic gifts|ward|blows|steal <player> (admin)
         root.then(com.newuniverse.nusmp.book.ArmourTimes.node());   // /multiverse armour left <player> | set <player> <seconds> (admin)
         root.then(com.newuniverse.nusmp.book.guard.AutoGuards.node());   // /multiverse autoguard force|test <player> (admin)
         root.then(com.newuniverse.nusmp.thread.RougeCommand.node());   // /multiverse rouge open|close|roll <player> (admin)
@@ -399,6 +400,7 @@ public final class MultiverseCommands {
         com.newuniverse.nusmp.dungeon.nexus.relic.RelicCommand.addTo(dungeonNode);                           // /multiverse dungeon relic give | attune | release | status
         root.then(dungeonNode);
         root.then(com.newuniverse.nusmp.labyrinth.mega.entrance.EntranceCommands.node());                      // 7.73.0: the way into the dungeon
+        root.then(com.newuniverse.nusmp.exam.ExamCommands.node());                                             // the Magic Knights Entrance Exam
         root.then(com.newuniverse.nusmp.wizard.tower.GreatTowerCommands.node());                               // 7.26.0: the great tower
         root.then(Commands.literal("wizard").requires(MultiverseCommands::admin)                              // 1.6.0: the Tower Wizard
                 .then(Commands.literal("summon").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
@@ -440,6 +442,7 @@ public final class MultiverseCommands {
             ServerPlayer p = ctx.getSource().getPlayerOrException();
             return com.newuniverse.nusmp.rebirth.AffinitySigilItem.setPick(p, StringArgumentType.getString(ctx, "magic")) ? 1 : fail(ctx, "Hold a Sigil of Affinity and pick a magic from its list.");
         })));
+        root.then(com.newuniverse.nusmp.cloak.CloakBoot.node());                                              // 7.87.0: /multiverse cloak <players> [1-6] [cores]
         root.then(MenuCommand.node());                                                                        // 7.51.0: /multiverse menu <name>: opens any menu for a test
         root.then(com.newuniverse.nusmp.heroweapon.tracker.WeaponTrackerService.node());                       // weapons: the Weapon Tracker screen (which hero weapons are free, taken, yours)
         d.register(root);

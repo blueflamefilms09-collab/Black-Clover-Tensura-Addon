@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.skill;
 
 import com.newuniverse.nusmp.NUConfig;
 import com.newuniverse.nusmp.balance.BalanceLaw;
+import com.newuniverse.nusmp.saiyan.SaiyanDamage;
 import com.newuniverse.nusmp.skill.rules.UltimateClass;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.tensura.ability.TensuraSkill;
@@ -81,6 +82,7 @@ final class SkillDamage {
     }
 
     static DamageSource source(ServerPlayer caster, Kind kind) {
+        if (SaiyanDamage.casting()) return SaiyanDamage.source(caster);
         return kind == Kind.MAGIC ? caster.damageSources().indirectMagic(caster, caster) : caster.damageSources().playerAttack(caster);
     }
 }

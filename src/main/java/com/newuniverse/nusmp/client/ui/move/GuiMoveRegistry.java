@@ -119,7 +119,6 @@ public final class GuiMoveRegistry {
 
     static {
         // ---------------- HUD overlays (in the order they are drawn: edit mode picks the last one under the mouse first)
-        hud("system_hud", "System window", How.SELF, new Place(1, false, false, 0, 48), 6, 164, 116, "client/mega/system/SystemClient.java", "client/mega/system/SystemOverlay.java", "client/mega/system/SystemClientConfig.java");
         hud("hero_hud", "Hero weapon HUD", How.BEGIN, BL, 6, 152, 70, "client/heroweapon/HeroClient.java", "client/heroweapon/HeroHud.java");
         hud("curse_bar", "Corruption bar", How.BEGIN, new Place(2, false, false, 0, 114), 6, 92, 26, "client/heroweapon/curse/CurseClient.java", "client/heroweapon/curse/CurseOverlay.java");
         hud("djinn_panel", "Djinn panel", How.BEGIN, BC, 62, 206, 68, "client/relics/djinn/DjinnClient.java", "client/relics/djinn/DjinnScreenFx.java", "client/relics/djinn/gui/DjinnGui.java");
@@ -155,6 +154,10 @@ public final class GuiMoveRegistry {
         panel("shishou_stomach", "Shishou Stomach", 176, 168, "client/shishou/ShishouStomachScreen.java");
 
         // ---------------- custom GUI classes that stay where they are, with the reason
+        fixed("client/mega/system/SystemClient.java", "the dungeon's pop-up lines: short lines at the top left, drawn under Tensura's bars");
+        fixed("client/mega/system/SystemOverlay.java", "the dungeon's pop-up lines: short lines at the top left, drawn under Tensura's bars");
+        fixed("client/npcquest/NpcContractScreen.java", "the contract window: one notice in the middle of the screen, scaled to fit, closed with Esc");
+        fixed("gui_scale:system_hud", "the dungeon's pop-up lines: short lines at the top left, drawn under Tensura's bars");
         fixed("client/saiyan/SaiyanStatusScreen.java", "the Saiyan status menu: a centred window opened by the Saiyan Prodigy, not a HUD");
         fixed("client/ui/move/GuiMove.java", "the framework itself: it moves the others");
         fixed("client/ui/move/GuiMoveScreen.java", "the edit tool, drawn in raw screen pixels");
@@ -173,6 +176,7 @@ public final class GuiMoveRegistry {
         fixed("client/pact/PactScreen.java", "the Silver Tongue / Mephisto scroll: a full-screen page opened by the skill key, scaled to the window, not a HUD");
         fixed("client/pact/PactVaultScreen.java", "the vault wheel and the contract vaults: a full-screen page opened by the Storage button, scaled to the window, not a HUD");
         fixed("client/pact/PactBookScreen.java", "the contract book a partner reads and signs: a full-screen page, not a HUD");
+        fixed("client/cloak/CloakScreen.java", "the Cloak Table: a full-screen page opened by the block, scaled to the window as a whole");
         fixed("client/soulforge/ForgeMenuScreen.java", "the Soul Forge: a full-screen page opened by the block, scaled to the window, not a HUD");
         fixed("client/gacha/menu/GachaMenuScreen.java", "the Gacha menu and the show after a roll: a full-screen page scaled to the window, not a HUD");
         fixed("client/gacha/GachaScreen.java", "a full-screen reveal and collection opened by the skill, not a HUD");
@@ -180,12 +184,10 @@ public final class GuiMoveRegistry {
         fixed("client/nameless/VeldanavaMenuScreen.java", "the Veldanava skill-pick menu: a centred modal window the server opens after a win, not a HUD element");
         fixed("client/shishou/system/SystemScreen.java", "a centred window that tilts toward the mouse; opened and closed by the player, not a HUD");
         fixed("client/ui/GuiSizeScreen.java", "the GUI Size settings screen, the tool that sizes things");
-        fixed("client/mega/system/SystemEditScreen.java", "the System window's own edit tool (kept; global edit mode moves the same place)");
         fixed("client/companion/TalkScreen.java", "the companion talk screen: a modal conversation window that opens centred and is laid out by TalkLayout (the GUI Size framework scales it)");
         fixed("client/greed/GreedClient.java", "the Black Sword Greed starvation vignette: a full-screen red edge tint plus one status line, nothing to move or size");
         fixed("client/lords/LordClient.java", "the Lord weapons' two thin bars (mastery and the named drawback) pinned above the hotbar corner, drawn only while one is wielded; the same state feeds the status menu's mastery bar");
         fixed("client/companion/gs/GsTalkScreen.java", "the Great Spirit companion talk screen: a modal conversation window that opens centred and is laid out by GsTalkLayout (the GUI Size framework scales it)");
-        fixed("client/mega/system/SystemStatsScreen.java", "a full-window stat screen: nothing to move");
         fixed("client/multiverse/MultiverseStatusScreen.java", "a full-window status book: nothing to move");
         fixed("client/skilltree/shop/ShopScreen.java", "a full-window shop: nothing to move");
         fixed("client/heroweapon/forms/WeaponBookScreen.java", "a full-window book: nothing to move");
@@ -206,7 +208,6 @@ public final class GuiMoveRegistry {
         fixed("gui_scale:skill_shop", "a full-window shop: nothing to move");
         fixed("gui_scale:weapon_book", "a full-window book: nothing to move");
         fixed("gui_scale:dungeon_map", "a full-window map: nothing to move");
-        fixed("gui_scale:system_stats", "a full-window stat screen: nothing to move");
         fixed("gui_scale:arts_bar", "no layer of this name is registered anywhere in this mod, so there is nothing to move");
         fixed("client/avatarpath/MindWebScreen.java", "the Mind Web: a centred full screen that scales to the window, so it is not moved");
         fixed("client/avatarpath/AvatarCreatorScreen.java", "the avatar workshop: a centred full screen that scales to the window, so it is not moved");

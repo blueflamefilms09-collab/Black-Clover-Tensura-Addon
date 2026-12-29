@@ -1,5 +1,6 @@
 # made in Blender by tools/blender (bl_lib.py) (djinn_weapon_belial_scythe); 26 parts
 place -0.32086 -0.32086 45.000 0.010929 0.000
+fpgrip 0 45.26 0
 grip 0.239
 orient manual
 glow FFFFFF 0.12 0.45 1.0

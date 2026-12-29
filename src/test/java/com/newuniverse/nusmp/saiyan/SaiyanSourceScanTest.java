@@ -77,7 +77,10 @@ class SaiyanSourceScanTest {
     @Test
     void targetsGoThroughTheFoeRuleDamageThroughTheBalanceLawAndParticlesThroughTheBudget() throws IOException {
         String a = code("SaiyanAbilities.java");
-        assertTrue(a.contains("SongTargets.isFoe") && a.contains("FtbTeamHelper.sameTeam") && a.contains("mayInteract"), "foes only, teams and protected places respected");
+        assertTrue(a.contains("SaiyanDamage.mayHit") && a.contains("FtbTeamHelper.sameTeam") && a.contains("mayInteract"), "foes only, teams and protected places respected");
+        String d = code("SaiyanDamage.java");
+        assertTrue(d.contains("SongTargets.isFoe") && d.contains("SongTargets.isAlly") && d.contains("OwnableEntity") && d.contains("SummonerSkill.OWNER_KEY") && d.contains("mayInteract"),
+                "calm creatures: never an ally, a pet, a summon or one in a protected place");
         assertTrue(a.contains("BalanceLaw.damage("), "damage goes through the balance law");
         assertTrue(a.contains("Fx.spray(") && !a.contains("sendParticles(") && !a.contains("ParticleTypes."), "particles go through the budget");
         assertTrue(a.contains("MAX_TRAIL") && a.contains("MAX_CANDIDATES"), "the trail and the candidate list are bounded");

@@ -5,6 +5,7 @@ import com.newuniverse.nusmp.skill.KitEngine;
 import com.newuniverse.nusmp.skill.kit.KitCatalog;
 import com.newuniverse.nusmp.skill.kit.KitRules;
 import com.newuniverse.nusmp.skill.kit.KitSpec.Active;
+import com.newuniverse.nusmp.skill.kit.KitSpec.Arch;
 import com.newuniverse.nusmp.skill.kit.KitSpec.Kit;
 import com.newuniverse.nusmp.skill.kit.KitSpec.Row;
 import io.github.manasmods.manascore.skill.api.ManasSkill;
@@ -97,6 +98,23 @@ final class KitFollower {
     static int pick(GachaFollowerEntity f, int[] cd, double dist, int foesNear, float ownerHp, int gapLeft) {
         Kit kit = kit(f);
         return kit == null ? -1 : KitRules.pick(kit.allActives(), cd, dist, foesNear, ownerHp, gapLeft);
+    }
+
+    /** As {@link #pick}, with its wits: a boost it still has is not cast again, and a fight opens with one. */
+    static int pickWisely(GachaFollowerEntity f, int[] cd, double dist, int foesNear, float lowestHp, int gapLeft, boolean opening) {
+        Kit kit = kit(f);
+        if (kit == null || gapLeft > 0) return -1;
+        List<Active> acts = kit.allActives();
+        int[] wait = cd.clone();
+        for (int i = 0; i < acts.size() && i < wait.length; i++) if (acts.get(i).arch() == Arch.BUFF && KitEngine.has(f, acts.get(i))) wait[i] = Math.max(wait[i], 1);
+        int first = opening && lowestHp >= 0.5f ? FollowerWitsRules.opening(acts, wait) : -1;
+        return first >= 0 ? first : KitRules.pick(acts, wait, dist, foesNear, lowestHp, gapLeft);
+    }
+
+    /** The healing move it can cast now, or -1. */
+    static int healing(GachaFollowerEntity f, int[] cd) {
+        Kit kit = kit(f);
+        return kit == null ? -1 : FollowerWitsRules.ready(kit.allActives(), cd, Arch.HEAL);
     }
 
     static int cooldown(GachaFollowerEntity f, int index) { return KitRules.followerCooldown(entries(kit(f)).get(index).active()); }

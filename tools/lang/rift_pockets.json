@@ -128,7 +128,7 @@
   "message.anime_multiverse.mega.rift.cmd.wp.nosave": "%s is not standing anywhere a waypoint is kept.",
   "message.anime_multiverse.mega.rift.cmd.wp.saved": "Saved a waypoint for %s.",
   "message.anime_multiverse.mega.rift.cmd.wp.show": "%s: floor %s (level %s, sector %s) at %s %s %s in %s, saved at tick %s.",
-  "message.anime_multiverse.mega.rift.hint.mega": "[SYSTEM] A great rift opened %s blocks to the %s. It leads to %s. It will not stay open long.",
+  "message.anime_multiverse.mega.rift.hint.mega": "[DUNGEON] A great rift opened %s blocks to the %s. It leads to %s. It will not stay open long.",
   "message.anime_multiverse.mega.rift.opened.mega": "The air SCREAMS open nearby: a tomb out of the old world, torn loose from its place.",
   "message.anime_multiverse.mega.rift.tomb.failed": "The tear shudders and lets go of you. (The tomb could not be raised; the cause is in the server log.)",
   "message.anime_multiverse.mega.rift.tomb.falling": "The tomb behind the tear is coming down. There is nothing to enter.",

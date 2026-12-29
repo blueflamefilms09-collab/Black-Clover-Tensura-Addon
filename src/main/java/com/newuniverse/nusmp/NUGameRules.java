@@ -19,6 +19,7 @@ import net.minecraft.world.level.Level;
 public final class NUGameRules {
     private NUGameRules() {}
 
+    public static GameRules.Key<GameRules.BooleanValue> NPC_QUESTS;
     public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS, ADMIN_SKILL_TEST, OFA_POSES, HCHH_ICE_BLOCKS, HCHH_HEAT_PENALTY,
             FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE, NEW_ORDER, THREAT_MATCH, EARNED_STAIRS, FOLLOWER_TREES, DUNGEON_NO_FLIGHT, BLACK_CAT_FAST_EVOLVE;
     public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, HCHH_MAX_ICE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT, OVERSTAY_MINUTES, FLOOR_RENEW_MINUTES;
@@ -84,6 +85,7 @@ public final class NUGameRules {
         if (ZAGRED_BOSS != null) return;
         GameRules.Category c = GameRules.Category.MISC;
         ADMIN_SKILL_TEST = GameRules.register("animeMultiverseAdminSkillTest", c, GameRules.BooleanValue.create(false));   // 6.28.0: true = operators get cooldowns cleared and magicule refilled each second (skill testing)
+        NPC_QUESTS = GameRules.register("animeMultiverseNpcQuests", c, GameRules.BooleanValue.create(true));   // 7.91.0: false = no shift + right-click contracts, characters only talk
         FOLLOWER_TREES = GameRules.register("animeMultiverseFollowerTrees", c, GameRules.BooleanValue.create(true));   // false = the World-Tree Guardian's tree of real blocks does not grow (its light still does)
         SKILL_ANNOUNCE = GameRules.register("animeMultiverseSkillAnnounce", c, GameRules.BooleanValue.create(true));   // 6.58.0: true = every player is told when someone first acquires an OP skill (skill.OpSkills)
         ZAGRED_BOSS = GameRules.register("animeMultiverseZagredBoss", c, GameRules.BooleanValue.create(false));
@@ -151,6 +153,7 @@ public final class NUGameRules {
     public static boolean announceThreeLeaf(Level l) { return NUConfig.ANNOUNCE_THREE_LEAF.get() || rule(l, ANNOUNCE_THREE_LEAF, false); }
 
     // ---------------------------------------------------------------- on by default: config AND gamerule
+    public static boolean npcQuests(Level l) { return rule(l, NPC_QUESTS, true); }
     public static boolean grimoireRolls(Level l) { return NUConfig.GRIMOIRE_ENABLED.get() && rule(l, GRIMOIRE_ROLLS, true); }
     public static boolean skillEvolution(Level l) { return NUConfig.EVOLUTION_ENABLED.get() && rule(l, SKILL_EVOLUTION, true); }
     public static boolean blackCatFastEvolve(Level l) { return rule(l, BLACK_CAT_FAST_EVOLVE, false); }

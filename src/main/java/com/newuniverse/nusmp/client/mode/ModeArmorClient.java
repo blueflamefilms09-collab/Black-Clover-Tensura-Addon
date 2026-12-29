@@ -52,7 +52,7 @@ public final class ModeArmorClient {
         long[] w = WORN.get(entityId);
         if (w == null) return ModeArmor.Mode.NONE;
         if (now >= w[2]) { WORN.remove(entityId); return ModeArmor.Mode.NONE; }
-        return ModeArmor.Mode.values()[(int) w[0]];
+        return ModeArmorWindV2.shown(ModeArmor.Mode.values()[(int) w[0]]);
     }
 
     /** Ticks since the mode went on (for the materialise-in growth). */

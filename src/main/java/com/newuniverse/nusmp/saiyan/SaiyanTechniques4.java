@@ -494,7 +494,8 @@ final class SaiyanTechniques4 {
         if (!SaiyanPhaseRules.waveBeat(now, t.waveBegin)) return;
         SaiyanAbilities.Hit h = SaiyanAbilities.ray(p, p.getLookAngle(), SaiyanPhaseConfig.waveRange());
         if (h.target() != null) {
-            SaiyanDamage.ki(p, h.target(), SaiyanPhaseConfig.waveDamage() * SaiyanDamage.formFactor(p), SaiyanRules.growth(s.battlePower));
+            SaiyanDamage.ki(p, h.target(), SaiyanPhaseConfig.waveDamage() * SaiyanDamage.formFactor(p), SaiyanRules.growth(s.battlePower),
+                    SaiyanPhaseRules.waveShare(t.waveEnd - t.waveBegin));
             SaiyanCombat.trainOn(s, h.target(), SaiyanTraining.Cat.KI, now);
         }
         r.lastCombat = now;

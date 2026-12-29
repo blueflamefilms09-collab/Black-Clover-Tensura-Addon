@@ -1,5 +1,3 @@
-import com.newuniverse.nusmp.client.mega.system.Op;
-import com.newuniverse.nusmp.client.mega.system.OverlayLayout;
 import com.newuniverse.nusmp.client.relics.djinn.gui.DjinnGuiPainter;
 import com.newuniverse.nusmp.client.relics.djinn.gui.GuiLayout;
 import com.newuniverse.nusmp.client.relics.djinn.gui.GuiSpec;
@@ -30,8 +28,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Renders GUI Move's edit mode without the game. What is REAL: the Djinn panel (the same DjinnGuiPainter the game calls), the System window (the same OverlayLayout.panel,
- * its marks replayed on a stand-in surface), and every position (GuiMoveMath, the registry's defaults, the saved places): the rectangles, the anchors, the snapping and the
+ * Renders GUI Move's edit mode without the game. What is REAL: the Djinn panel (the same DjinnGuiPainter the game calls) and every position (GuiMoveMath, the registry's defaults, the saved places): the rectangles, the anchors, the snapping and the
  * clamp are the game's own code. What is a STAND-IN: the surface (alpha blended rectangles, a monospace font of 6 pixels a character), the world behind, the HUD elements
  * that need Minecraft to draw (shown as dimmed outlines, as the edit screen shows an element that is not on screen), and the edit screen's own drawing (redone here with the
  * same geometry and colours as client/ui/move/GuiMoveScreen). Run through tools/gui/preview_gui_move.py.
@@ -49,7 +46,7 @@ public final class GuiMovePreview {
         Map<String, Place> placed = new HashMap<>();
         Map<String, Float> sizes = new HashMap<>();
         Set<String> hidden = new HashSet<>();
-        Set<String> live = new HashSet<>(Set.of("system_hud", "djinn_panel"));
+        Set<String> live = new HashSet<>(Set.of("djinn_panel"));
         String selected;
         double guideX = Double.NaN, guideY = Double.NaN;
         boolean edit;
@@ -72,25 +69,15 @@ public final class GuiMovePreview {
         return s;
     }
 
-    static OverlayLayout.Frame systemFrame(int guiW, int guiH) {
-        OverlayLayout lay = new OverlayLayout(s -> s.length() * 6);
-        OverlayLayout.Quest q = new OverlayLayout.Quest(OverlayLayout.Q_ACTIVE, OverlayLayout.MODE_COUNT, "Defeat 5 monsters", -1, false, "Unharmed", "Complete", "Failed", "", 2, 5, "Time", -1, 100, false);
-        OverlayLayout.Stats st = new OverlayLayout.Stats(new String[]{"STR", "AGI", "VIT", "INT", "SENSE"}, new int[]{12, 9, 14, 7, 5});
-        OverlayLayout.Panel p = new OverlayLayout.Panel("[ SYSTEM ]", "Floor", 3, 1, "Holy", "Threat", 3, false, "Boss floor", "No quest", q, st);
-        return lay.panel(p, new OverlayLayout.View(guiW, guiH, 1f, 0, 0.67f, 40f));
-    }
 
     // ------------------------------------------------------------ the rectangles (the logic of GuiMove.rectOf, on the same pure classes)
     static Rect rectOf(Element e, Scene sc) {
         int w = e.defW, h = e.defH;
         if (e.id.equals("djinn_panel")) { w = GuiLayout.W; h = GuiLayout.H; }
-        OverlayLayout.Frame sf = e.id.equals("system_hud") ? systemFrame(sc.guiW, sc.guiH) : null;
-        if (sf != null) { w = sf.w(); h = sf.h(); }
         float ms = sc.sizes.getOrDefault(e.id, 1f);
         Place p = sc.placed.get(e.id);
         if (p != null) return GuiMoveMath.rect(p, sc.guiW, sc.guiH, GuiMoveMath.total(ms, 1f), w, h, e.margin);
         if (sc.live.contains(e.id)) {
-            if (sf != null) return new Rect(sf.x(), sf.y(), sf.w(), sf.h());
             if (e.id.equals("djinn_panel")) return new Rect(GuiLayout.originX(GuiLayout.Anchor.BOTTOM_CENTER, sc.guiW), GuiLayout.originY(GuiLayout.Anchor.BOTTOM_CENTER, sc.guiH), w, h);
         }
         return GuiMoveMath.rect(e.defPlace, sc.guiW, sc.guiH, 1f, w, h, e.margin);
@@ -139,17 +126,6 @@ public final class GuiMovePreview {
         g.setTransform(keep);
     }
 
-    static void drawSystem(Graphics2D g, Rect r, float t, OverlayLayout.Frame f) {
-        AffineTransform keep = g.getTransform();
-        g.translate(r.x() * S, r.y() * S);
-        g.scale(t, t);
-        for (Op op : f.ops()) {
-            if (op instanceof Op.Fill o) fill(g, o.x1() - f.x(), o.y1() - f.y(), o.x2() - f.x(), o.y2() - f.y(), o.argb());
-            else if (op instanceof Op.Gradient o) fill(g, o.x1() - f.x(), o.y1() - f.y(), o.x2() - f.x(), o.y2() - f.y(), o.top());
-            else if (op instanceof Op.Text o) text(g, o.text(), o.x() - f.x(), o.y() - f.y(), o.argb(), o.shadow());
-        }
-        g.setTransform(keep);
-    }
 
     /** The canvas the Djinn painter draws on: fills are alpha rectangles, text a stand-in font. */
     static final class DjinnGuiPreviewCanvas implements com.newuniverse.nusmp.client.relics.djinn.gui.Canvas {
@@ -181,13 +157,12 @@ public final class GuiMovePreview {
     static BufferedImage render(Scene sc) {
         BufferedImage img = world(sc.guiW, sc.guiH);
         Graphics2D g = gfx(img);
-        // the HUD, as the game draws it: the real Djinn panel and System window where they are not hidden, at their saved places
+        // the HUD, as the game draws it: the real Djinn panel where it is not hidden, at its saved place
         for (Element e : GuiMoveRegistry.all()) {
             if (sc.hidden.contains(e.id) || !sc.live.contains(e.id)) continue;
             Rect r = rectOf(e, sc);
             float t = GuiMoveMath.total(sc.sizes.getOrDefault(e.id, 1f), 1f);
             if (e.id.equals("djinn_panel")) drawDjinn(g, r, sc.placed.containsKey(e.id) ? t : 1f);
-            if (e.id.equals("system_hud")) drawSystem(g, r, sc.placed.containsKey(e.id) ? t : 1f, systemFrame(sc.guiW, sc.guiH));
         }
         if (sc.edit) {
             fill(g, 0, 0, sc.guiW, sc.guiH, 0x60000000);                                   // the flat dim of the edit screen
@@ -283,7 +258,7 @@ public final class GuiMovePreview {
         for (java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"([^\"]+)\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"").matcher(java.nio.file.Files.readString(langFile)); m.find(); )
             lang.put(m.group(1), m.group(2).replace("\\\"", "\""));
 
-        // 1. edit mode, nothing moved yet: the Djinn panel and the System window are live (drawn for real), the rest dimmed
+        // 1. edit mode, nothing moved yet: the Djinn panel is live (drawn for real), the rest dimmed
         Scene s1 = new Scene();
         s1.edit = true;
         s1.selected = "djinn_panel";
@@ -319,19 +294,17 @@ public final class GuiMovePreview {
         s4.caption = "reset (R, or Reset all): everything is back in its normal place";
         save(render(s4), new File(dir, "reset.png"));
 
-        // 5. the same saved layout on three window sizes: the right-anchored Djinn panel and the bottom-left System window keep their edges
+        // 5. the same saved layout on three window sizes: the right-anchored Djinn panel keeps its edge
         Scene base = new Scene();
-        base.live = new HashSet<>(Set.of("system_hud", "djinn_panel"));
+        base.live = new HashSet<>(Set.of("djinn_panel"));
         int[][] sizes = {{320, 180}, {427, 240}, {640, 360}};
         List<BufferedImage> parts = new ArrayList<>();
         for (int[] z : sizes) {
             Scene s = new Scene();
             s.guiW = z[0];
             s.guiH = z[1];
-            OverlayLayout.Frame f = systemFrame(427, 240);
             s.placed.put("djinn_panel", GuiMoveMath.placeFromGui(427, 240, 1f, GuiLayout.W, GuiLayout.H, 62, 427 - GuiLayout.W - 6, 24));
-            s.placed.put("system_hud", GuiMoveMath.placeFromGui(427, 240, 1f, f.w(), f.h(), 6, 6, 240 - f.h() - 6));
-            s.caption = z[0] + " x " + z[1] + " GUI pixels: Djinn panel top-right, System window bottom-left (one saved layout)";
+            s.caption = z[0] + " x " + z[1] + " GUI pixels: Djinn panel top-right (one saved layout)";
             parts.add(render(s));
         }
         int totalW = 0, maxH = 0;

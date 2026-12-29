@@ -375,6 +375,14 @@
   "y": 77.296,
   "z": 0.0
  },
+ "black_sword_greed_staff_monster": {
+  "class": "staff",
+  "fraction": 0.291,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 77.296,
+  "z": 0.0
+ },
  "blackrazor": {
   "class": "greatsword",
   "fraction": 0.131,

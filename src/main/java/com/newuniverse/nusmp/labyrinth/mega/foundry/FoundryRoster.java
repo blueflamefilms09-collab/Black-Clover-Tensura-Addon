@@ -27,6 +27,10 @@ public final class FoundryRoster {
     public static final Map<String, String> FRESH = Map.of("torch_raid_goblin", "goblin_raider", "tomb_wight_sentry", "grave_guard", "dewdrop_slimeling", "swallower_slime",
             "black_wool_shepherd_dog", "bonemask_wolf", "tarnished_brigand_lieutenant", "stair_cutpurse", "hollow_squire", "hollow_knight");
     public static final int FRESH_FLOORS = 20;
+    /** 7.91.0, group 2: the same for floors 21 to {@link #DEEP_FLOORS}. */
+    public static final Map<String, String> DEEP = Map.of("boar_tusk_hunter", "warcamp_orc", "dripstone_skink_skulker", "marsh_lizardman", "burnt_parish_sexton", "oathless_knight",
+            "skull_lantern_penitent", "censer_cultist", "pebble_sentry", "runestone_golem", "pit_bat_swarmlord", "lantern_bat");
+    public static final int DEEP_FLOORS = 50;
 
     private final Map<String, FoundryDef> byId;
     private final Map<Polarity, Map<Integer, List<FoundryDef>>> byRoadTier = new EnumMap<>(Polarity.class);
@@ -37,7 +41,7 @@ public final class FoundryRoster {
         byId = Collections.unmodifiableMap(m);
         for (Polarity p : Polarity.values()) {
             Map<Integer, List<FoundryDef>> tiers = new java.util.TreeMap<>();
-            for (FoundryDef d : m.values()) if (d.road() == p && !FRESH.containsValue(d.id())) tiers.computeIfAbsent(d.tier(), k -> new ArrayList<>()).add(d);
+            for (FoundryDef d : m.values()) if (d.road() == p && !FRESH.containsValue(d.id()) && !DEEP.containsValue(d.id())) tiers.computeIfAbsent(d.tier(), k -> new ArrayList<>()).add(d);
             byRoadTier.put(p, tiers);
         }
     }
@@ -47,7 +51,8 @@ public final class FoundryRoster {
 
     /** The monster that really comes for a drawn one: on the first floors a look-alike gives its place to the new one, unless the server switched that off. */
     public FoundryDef fresh(FoundryDef drawn, int floor, boolean on) {
-        String id = !on || drawn == null || Math.abs(floor) > FRESH_FLOORS ? null : FRESH.get(drawn.id());
+        int f = Math.abs(floor);
+        String id = !on || drawn == null || f > DEEP_FLOORS ? null : (f <= FRESH_FLOORS ? FRESH : DEEP).get(drawn.id());
         FoundryDef d = id == null ? null : byId.get(id);
         return d == null ? drawn : d;
     }

@@ -442,6 +442,7 @@ public final class DevilRituals {
         for (Sacrifice s : Sacrifice.values()) if ((mask & s.bit()) != 0) c.sacrifices.add(s);
         if (!stacking) c.resetLive();
         DevilContracts.applySacrifices(p, c);
+        com.newuniverse.nusmp.exam.EmptyRoad.signed(p, c, d.id());                                    // the empty road starts higher; a won trial adds to it below
         if (Phase2.on() && kind != null) Phase2.joined(p, c, d, kind);                        // phase 2: the ledger, the other holders' shares, the trial's end (before the stats, which read the share)
         DevilContracts.applyStats(p, c);
         DevilContracts.syncNow(p, c);

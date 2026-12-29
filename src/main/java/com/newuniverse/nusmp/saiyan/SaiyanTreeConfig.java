@@ -39,6 +39,24 @@ public class SaiyanTreeConfig extends ManasConfig {
     @Comment("true = a Dragon Ball wish can move a Saiyan to another step of the same tier (another branch). The old branch's skills are lost.")
     public boolean branchWish = true;
 
+    @Comment("true = Ki attacks and signature moves deal their own damage type (anime_multiverse:saiyan_ki: ignores armour, is not magic). false = magic or a plain blow, as before.")
+    public boolean kiDamageType = true;
+
+    @Comment("true = Saiyan attacks also hurt creatures that are not hostile (animals, villagers, golems, target dummies), never pets, summons or team mates. false = hostile creatures only, as before.")
+    public boolean hitCalm = true;
+
+    @Comment("true = pressing a Saiyan move wakes the Ki of a Saiyan who never sat still for it. false = the move only answers that the Ki sleeps, as before.")
+    public boolean moveAwakens = true;
+
+    @Comment("A signature move never costs more than this percent of the Saiyan's full aura, so a new Saiyan can use it too. 100 = the full price, as before.")
+    public double signatureAuraCap = 25;
+
+    @Comment("true = each evolution step gives the Ki moves a least strength, however low the Battle Power is (one fifth of full strength per tier of the tree). false = Battle Power alone, as before.")
+    public boolean stepStrength = true;
+
+    @Comment("true = the active form also raises a hit on a player that the balance law had cut, up to the PvP limit per hit (animeMultiversePvpHitCapPercent). false = as before.")
+    public boolean formsInPvp = true;
+
     public Stats saiyan = new Stats(0);
     public Stats elite_saiyan = new Stats(1);
     public Stats super_saiyan_blood = new Stats(2);

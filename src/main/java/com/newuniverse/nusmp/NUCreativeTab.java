@@ -81,6 +81,7 @@ public final class NUCreativeTab {
                 for (var sw : com.newuniverse.nusmp.sinweapons.SinWeaponBoot.creativeItems()) o.apply(G.WEAPONS).accept(sw.get());                // the five other Berserk weapons (creative only)
                 for (var lf : com.newuniverse.nusmp.lords.LordItems.renderables()) o.apply(G.WEAPONS).accept(lf.get());                // the new forms of the four Lord weapons (creative only; a bare stack becomes THE weapon only if none exists)
                 for (net.minecraft.world.item.ItemStack sc : com.newuniverse.nusmp.spirithold.SpiritScrolls.creativeStacks()) o.apply(G.GRIM).accept(sc);                // the four Spirit Scrolls
+                o.apply(G.GRIM).accept(com.newuniverse.nusmp.flight.Flight.BROOM.get());                // the Flying Broom
                 o.apply(G.GRIM).accept(com.newuniverse.nusmp.block.NUBlocks.GRIMOIRE_ALTAR_ITEM.get());
                 o.apply(G.RELICS).accept(com.newuniverse.nusmp.block.NUBlocks.VORMIR_ALTAR_ITEM.get());                                  // Infinity Stones Phase B: the altar of Vormir (creative only)
                 for (net.minecraft.world.item.ItemStack bw : com.newuniverse.nusmp.beastwill.BeastWillItems.creativeStacks()) o.apply(G.RELICS).accept(bw);             // 3.45.0: one Beast Will core per shipped will
@@ -92,6 +93,7 @@ public final class NUCreativeTab {
                 com.newuniverse.nusmp.bossdrops.BossDropItems.addTo(o.apply(G.RELICS), o.apply(G.ARMOR));                         // the boss trophies (relic tab) and the Trophy Plate / Lucifero armour (armour tab)
                 com.newuniverse.nusmp.gachaarmour.GachaArmourItems.addTo(o.apply(G.ARMOR));                                       // ART-2 phase 5: the seven follower armour sets
                 com.newuniverse.nusmp.classarmour.ClassArmourItems.addTo(o.apply(G.ARMOR));                                       // the twelve class armours
+                com.newuniverse.nusmp.cloak.CloakBoot.addTo(o.apply(G.ARMOR)::accept);                                              // the Cloak Table and six sample cloaks
 
                 for (var relic : new net.neoforged.neoforge.registries.DeferredItem[]{com.newuniverse.nusmp.dungeon.nexus.relic.RelicItems.GLUTTON_CHALICE, com.newuniverse.nusmp.dungeon.nexus.relic.RelicItems.MANTLE_OF_THE_SCAVENGER,
                         com.newuniverse.nusmp.dungeon.nexus.relic.RelicItems.BAND_OF_THE_SPATIAL_ANCHOR, com.newuniverse.nusmp.dungeon.nexus.relic.RelicItems.DEVIL_BOUND_SHEATH, com.newuniverse.nusmp.dungeon.nexus.relic.RelicItems.GAMBLERS_GRIMOIRE_PAGE,

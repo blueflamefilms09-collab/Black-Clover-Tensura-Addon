@@ -24,6 +24,26 @@ class FollowerLookTest {
         }
         return out;
     }
+    /** The looks, and the animals' bodies as {@code beast <card>}. */
+    private static Map<String, FollowerLookData> every() throws IOException {
+        Map<String, FollowerLookData> out = all();
+        try (var files = Files.list(ASSETS.resolve("follower_look/beast"))) {
+            for (Path f : files.toList()) try (var in = Files.newInputStream(f)) { out.put("beast " + f.getFileName().toString().replace(".look.gz", ""), FollowerLookData.read(in)); }
+        }
+        return out;
+    }
+
+    @Test
+    void theAnimalsHaveTheirFilesAndTheirMoves() throws IOException {
+        Set<String> beasts = Set.of("beast fenrir", "beast primordial_dragon");
+        assertTrue(every().keySet().containsAll(beasts));
+        assertEquals(all().size() + beasts.size(), every().size());
+        for (String id : Set.of("fenrir", "primordial_dragon")) for (String part : Set.of(".png", "_look.png")) assertTrue(Files.exists(PICTURES.resolve("beast").resolve(id + part)), id);
+        try (var files = Files.list(ASSETS.resolve("follower_fx"))) {
+            Set<String> moves = files.map(f -> f.getFileName().toString().replace(".fx.gz", "")).collect(java.util.stream.Collectors.toSet());
+            for (var m = java.util.regex.Pattern.compile("entry\\(\"(\\w+)\"").matcher(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/vfx/client/follower/magic/BeastMoves.java"))); m.find(); ) assertTrue(moves.contains(m.group(1)), m.group(1));
+        }
+    }
 
     @Test
     void everyCardHasItsFiles() throws IOException {
@@ -38,7 +58,7 @@ class FollowerLookTest {
 
     @Test
     void facesStayWithinTheLimits() throws IOException {
-        for (var e : all().entrySet()) {
+        for (var e : every().entrySet()) {
             int whole = 0, far = 0;
             for (FollowerLookData.Run r : e.getValue().runs) {
                 assertTrue(r.far <= r.mid && r.mid <= r.count, e.getKey());
@@ -53,7 +73,7 @@ class FollowerLookTest {
     @Test
     void standsAsBakedAndNothingTearsWhileItMoves() throws IOException {
         FollowerLookPose p = new FollowerLookPose();
-        for (var e : all().entrySet()) {
+        for (var e : every().entrySet()) {
             FollowerLookData d = e.getValue();
             p.set(d, new float[18], 0f, 0f, false);
             for (int g = 0; g < d.groups(); g++) for (int k = 0; k < 12; k++) assertEquals(k % 5 == 0 ? 1f : 0f, p.m[g * 12 + k], 1e-5f, e.getKey() + " " + d.name(g));
@@ -81,7 +101,7 @@ class FollowerLookTest {
     /** A piece without thickness has two faces; in exactly one plane they flicker through each other. */
     @Test
     void noTwoSidesLieInOnePlane() throws IOException {
-        for (var e : all().entrySet()) for (FollowerLookData.Run r : e.getValue().runs) {
+        for (var e : every().entrySet()) for (FollowerLookData.Run r : e.getValue().runs) {
             java.util.Map<String, float[]> seen = new java.util.HashMap<>();
             if (!r.add) for (int q = 0; q < r.count; q++) {
                 double x = 0, y = 0, z = 0;
@@ -118,7 +138,7 @@ class FollowerLookTest {
     @Test
     void movesTakeAwayPiecesThatExist() throws IOException {
         Set<String> pieces = new HashSet<>();
-        for (FollowerLookData d : all().values()) for (int g = 0; g < d.groups(); g++) pieces.add(d.name(g));
+        for (FollowerLookData d : every().values()) for (int g = 0; g < d.groups(); g++) pieces.add(d.name(g));
         try (var files = Files.list(ASSETS.resolve("follower_fx"))) {
             for (Path f : files.filter(Files::isRegularFile).toList()) try (var in = Files.newInputStream(f)) {
                 FollowerFxData d = FollowerFxData.read(in);

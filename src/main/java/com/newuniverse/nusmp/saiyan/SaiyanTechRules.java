@@ -64,6 +64,13 @@ public final class SaiyanTechRules {
     /** The damage multiplier of hit i (0-based) of n: ordinary hits count 1, the last one 3. */
     public static double meteorHitFactor(int i, int n) { return i >= n - 1 ? 3.0 : 1.0; }
 
+    /** The part of a whole rush that this strike is (all parts together are 1). */
+    public static double meteorShare(int index, int total) {
+        double sum = 0;
+        for (int k = 0; k < total; k++) sum += meteorHitFactor(k, total);
+        return sum <= 0 ? 0 : meteorHitFactor(index, total) / sum;
+    }
+
     /** True if the target is still close enough for the next hit (otherwise the Saiyan flashes to it first). */
     public static boolean inReach(double distance, double reach) { return distance <= reach; }
 

@@ -1,6 +1,6 @@
 {
 	id: "7C7E4B9532FBD407"
-	group: "0BCF8AD019395CF3"
+	group: "757F69346CF1A933"
 	order_index: 11
 	filename: "arc06_witches"
 	icon: {
@@ -200,13 +200,45 @@
 			]
 		}
 		{
+			id: "0A6E5A60F1651E01"
+			x: 6.0d
+			y: 0.0d
+			shape: "octagon"
+			size: 1.5d
+			icon: {
+				id: "minecraft:fire_charge"
+			}
+			dependencies: ["0FAF75478A576986"]
+			tasks: [
+				{
+					id: "36B3889CA520CBA7"
+					type: "advancement"
+					advancement: "anime_multiverse:arc/defeated_fana"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "163D9CF3715255D8"
+					type: "xp"
+					xp: 150
+					auto: "enabled"
+				}
+				{
+					id: "5C58BDAE6A31EE5C"
+					type: "loot"
+					table_id: 4358806230403059797L
+				}
+			]
+		}
+		{
 			id: "4BA060942E63EFA3"
 			x: 7.5d
 			y: 0.0d
 			shape: "octagon"
 			size: 1.5d
 			icon: {
-				id: "minecraft:barrier"
+				id: "minecraft:redstone"
 			}
 			dependencies: ["425EC01E784FCDD0"]
 			tasks: [
@@ -265,5 +297,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 3.75d
+			y: 1.5d
+			width: 13.299999999999999d
+			height: 8.049999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/arc06_witches.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

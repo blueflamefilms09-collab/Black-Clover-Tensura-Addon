@@ -136,6 +136,8 @@ public final class SkillAdmin {
 
     /** Clears every cooldown of the player's skills; returns how many skills were touched. */
     public static int clearCooldowns(ServerPlayer p) {
+        var saiyan = com.newuniverse.nusmp.saiyan.SaiyanStore.peek(p);          // the Saiyan moves keep their own waits
+        if (saiyan != null) saiyan.clearCooldowns();
         Skills skills = SkillAPI.getSkillsFrom(p);
         if (skills == null) return 0;
         int n = 0;
@@ -150,6 +152,8 @@ public final class SkillAdmin {
     public static void refill(ServerPlayer p) {
         double max = TensuraBridge.maxMagicule(p), cur = TensuraBridge.magicule(p);
         if (max > cur) TensuraBridge.refundMagicule(p, max - cur);
+        var saiyan = com.newuniverse.nusmp.saiyan.SaiyanStore.peek(p);
+        if (saiyan != null) saiyan.stamina = com.newuniverse.nusmp.saiyan.SaiyanManager.staminaMax(saiyan);
     }
 
     private static void onTick(PlayerTickEvent.Post e) {

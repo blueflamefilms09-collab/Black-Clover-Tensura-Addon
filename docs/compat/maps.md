@@ -53,6 +53,7 @@ Data: `tools/compat/map_block_colours.json` (id -> `MapColor` constant), checked
 | anime_multiverse:snuffer_glyph | COLOR_BLACK | existing |
 | anime_multiverse:sigil_plate | COLOR_PURPLE | existing |
 | anime_multiverse:riddle_stone | COLOR_BLACK | existing |
+| anime_multiverse:cloak_table | WOOD | 7.87.0 |
 
 **Merge note (parallel builders).** Other builders add blocks under `elite/` (forge stations, crystals, crates, plushies, hub NPCs) in other worktrees; this
 worktree did not touch them. After the merge, RUN `MapBlockColourGuardTest`: it scans every block registration in `src/main/java`, so it will fail on any

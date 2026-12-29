@@ -4,7 +4,7 @@ import math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 AT = {"steel": (0, 0, 64, 64), "copper": (64, 0, 64, 48), "plate": (128, 0, 64, 64), "brass": (192, 0, 64, 32), "face": (192, 32, 32, 32), "white": (224, 32, 16, 16), "lens": (240, 32, 16, 16), "eye": (224, 48, 16, 16), "hole": (240, 48, 16, 16),
-      "oak": (0, 64, 96, 48), "oakend": (0, 112, 48, 16), "band": (64, 48, 64, 16), "leather": (96, 64, 48, 48), "black": (144, 64, 64, 64), "draw": (208, 64, 48, 48), "iron": (48, 112, 48, 16), "grip": (96, 112, 48, 16), "board": (208, 112, 48, 48), "night": (0, 128, 128, 128), "hoof": (128, 128, 32, 32), "badge": (160, 128, 48, 48), "seal": (128, 176, 64, 64)}
+      "oak": (0, 64, 96, 48), "oakend": (0, 112, 48, 16), "band": (64, 48, 64, 16), "leather": (96, 64, 48, 48), "black": (144, 64, 64, 64), "draw": (208, 64, 48, 48), "iron": (48, 112, 48, 16), "grip": (96, 112, 48, 16), "board": (208, 112, 48, 48), "night": (0, 128, 128, 128), "hoof": (128, 128, 32, 32), "badge": (160, 128, 48, 48), "seal": (128, 176, 64, 64), "ingot": (192, 176, 64, 64), "gold": (128, 176, 64, 48), "sand": (128, 224, 64, 32)}
 if __name__ == "__main__":
     OUT = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__)); P = np.zeros((256, 256, 4), np.uint8); P[..., 3] = 255; H = lambda h: np.array((h >> 16 & 255, h >> 8 & 255, h & 255), int)
     def put(n, idx, ramp): x, y, w, h = AT[n]; r = np.array([H(c) for c in ramp]); P[y:y + h, x:x + w, :3] = r[np.clip(np.round(idx).astype(int), 0, len(ramp) - 1)]
@@ -62,6 +62,14 @@ if __name__ == "__main__":
     # a badge for the anvil's side: a copper ring, in it the star
     y, x = grid(48, 48); d, a = np.hypot(x - 23.5, y - 23.5), np.arctan2(y - 23.5, x - 23.5); put("badge", 2.2 + (blobs(48, 48, 8, 73) - .5) * 2.4, STEEL); w = view("badge"); w[(d < 21) & (d > 17)] = H(0xC97A34); w[(d < 21) & (d > 19.6)] = H(0xEAA552); w[(d < 17) & (d > 16)] = H(0x3C1A10)
     s = 4.5 + 11 * np.abs(((a / math.tau * 8) % 1) * 2 - 1) ** 2.2 * (.72 + .28 * np.cos(a * 4)); w[d < s + 1] = H(0x3C1A10); w[d < s] = H(0xFFB347); w[d < s * .6] = H(0xFFF3B4)
+    # hot metal: almost white, with flakes of scale; its colour comes from the drawing (white, yellow, orange, cherry red, blue black)
+    INGOT = (0x8E8A88, 0xB4AEA8, 0xD2CCC4, 0xE8E4DC, 0xF8F6F0, 0xFFFFFF); y, x = grid(64, 64); n = 3.5 + (blobs(64, 64, 10, 81) - .5) * 3.0; g = np.random.RandomState(14)
+    for _ in range(26): a, b, l = g.randint(1, 62), g.randint(0, 54), g.randint(2, 7); n[a, b:b + l] = 1; n[a + 1, b:b + l] += .8
+    put("ingot", n, INGOT)
+    # star gold: warm, bright in the middle of every blot
+    put("gold", 2.0 + (blobs(64, 48, 12, 83) - .3) * 3.4, (0xC25A12, 0xE8841C, 0xFFAE34, 0xFFCF5E, 0xFFE99A, 0xFFF8D8))
+    # the moulding box: burnt black sand between small bricks
+    y, x = grid(64, 32); r = y // 8; n = 2.2 + (blobs(64, 32, 8, 85) - .5) * 2; n[y % 8 == 7] = .2; n[(x + 8 * (r % 2)) % 16 == 15] = .2; n[y % 8 == 0] += 1; put("sand", n, (0x1A1416, 0x2E2226, 0x46343A, 0x5E464A, 0x7A5C5A, 0x9A7870))
     Image.fromarray(P).save(os.path.join(OUT, "magic_kit_artificer.png"), optimize=True)
 
     # ------------------------------------------------------------------ the sigil: a workshop drawing. Outside a protractor with measures, between a scale with dividers' arcs and numbers, inside an anvil under a star, with its compass lines

@@ -63,6 +63,8 @@ public class NUSMP {
         com.newuniverse.nusmp.book.BladeNeeds.init(modContainer);                                              // pages that wait for a sword (self-tests blades.*)
         com.newuniverse.nusmp.book.SpellFixes.init(modContainer);                                              // repaired spells: magic.spellFixes (self-tests spellfix.*)
         com.newuniverse.nusmp.book.AshTraps.init(modContainer);                                                // ash traps wait by themselves for five minutes (self-test ashtrap.waiting)
+        com.newuniverse.nusmp.flight.Flight.init(modEventBus, modContainer);                                  // spirit wings and the Flying Broom (self-tests windflight.*, broom.*)
+        com.newuniverse.nusmp.book.TimeGifts.init(modContainer);                                              // Time Magic: gifts that stay, the ward of Chrono Anastasis, stolen seconds (self-tests timemagic.*)
         com.newuniverse.nusmp.book.ArmourTimes.init(modContainer);                                             // spell armours last 3 minutes, 15 with a mastered grimoire (self-test armourtime.forms)
         com.newuniverse.nusmp.book.guard.AutoGuards.init(modContainer);                                      // mastered guard spells go up by themselves (self-test autoguard.list)
         com.newuniverse.nusmp.grimoireone.OneGrimoire.init(modEventBus, modContainer);                          // the one Grimoire skill (server setting grimoire.oneSkill, self-test grimoire.one)
@@ -135,6 +137,7 @@ public class NUSMP {
         modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.danmachi.DanMachiConfig.SPEC, "anime_multiverse/danmachi-server.toml");   // 1.61.0: DanMachi: the Dungeon Level of the monsters
         com.newuniverse.nusmp.skilltree.SkillBookSystem.init(modEventBus, modContainer);                                    // 1.96.0: the Skill Books: one unique skill per book (the Skill Tree, SP and the Fairy Tail magics were removed), the loot, the Black Market (registers its own attachment, items, skills and configs)
         com.newuniverse.nusmp.fairytail.storm.StormBoot.init(modEventBus, modContainer);                                  // Storm Magic (Fairy Tail): the Stormcaller Staff, the storm cells, anime_multiverse/storm-server.toml (staffOnly), self-test magic.storm_staff
+        com.newuniverse.nusmp.staffs.StaffBoot.init(modEventBus, modContainer);                                           // the staff moves: anime_multiverse/staffs-server.toml, /multiverse staffs, self-test staffs.moves
         com.newuniverse.nusmp.undine.UndineBoot.init(modEventBus, modContainer);                                           // Undine: anime_multiverse/undine-server.toml (magic.undine), the sound events, the key packet, the events, self-test magic.undine
         com.newuniverse.nusmp.shishou.ShishouBoot.init(modEventBus, modContainer);      // Shishou, the talking sword (Akashic Relic): item, entity, components, Black Flame, anime_multiverse/shishou-server.toml (relic.shishouEnabled), the packets, the events, self-tests relic.shishou*
         com.newuniverse.nusmp.labyrinth.mega.cores.BossCoreBoot.init(modEventBus, modContainer);      // the Boss Cores: seven cores dropped by the deep Decennial bosses and four armour families (anime_multiverse/boss-cores-server.toml, self-tests cores.*; docs/boss_cores.md)
@@ -174,6 +177,9 @@ public class NUSMP {
         com.newuniverse.nusmp.bossdrops.BossDropBoot.init(modEventBus, modContainer);                                   // 3.x: data-driven boss drops, 23 trophies, Trophy Plate and Lucifero armour, anime_multiverse/bossdrops-server.toml, self-tests bossdrops.* (docs/bosses/boss_drops.md)
         com.newuniverse.nusmp.gachaarmour.GachaArmourItems.init(modEventBus);                                         // ART-2 phase 5: the seven follower armour sets as wearable items
         com.newuniverse.nusmp.classarmour.ClassArmourBoot.init(modEventBus, modContainer);                              // the twelve class armours with set bonuses, anime_multiverse/class-armour-server.toml
+        com.newuniverse.nusmp.npcquest.NpcContractService.init(modEventBus);                                              // 7.91.0: shift + right-click a story character for their contract
+        com.newuniverse.nusmp.wings.WingFlight.init(modEventBus, modContainer);                                          // 7.90.0: armour with wings flies (slowly, better at an anvil), anime_multiverse/wing-flight-server.toml
+        com.newuniverse.nusmp.cloak.CloakBoot.init(modEventBus, modContainer);                                           // 7.87.0: the Cloak Table and the players' own cloaks, anime_multiverse/cloak-server.toml
         com.newuniverse.nusmp.saiyan.SaiyanBoot.init(modEventBus, modContainer);                                        // 3.63.0: Saiyan race (Stage 1): Ki = magicule, stamina, Battle Power, Ki Blast / Barrage, anime_multiverse/saiyan-server.toml, the packets, the events, /saiyan, self-tests saiyan.*
         com.newuniverse.nusmp.blackcat.BlackCat.init(modEventBus, modContainer);                                                  // Black Cat beastkin race line (docs/owner/fran_race): config anime_multiverse/black_cat_race, /blackcat, self-tests blackcat.*
         com.newuniverse.nusmp.adaptability.AdaptabilityBoot.init(modEventBus, modContainer);                           // 3.70.0: Adaptability (Unique toggle skill): anime_multiverse/adaptability-server.toml, the damage and resistance-learning hooks, self-test adaptability.rules
@@ -316,6 +322,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.greed.GreedClient.init(modEventBus);      // 3.85.0 Black Sword Greed: the form key, the starvation vignette and the HUD
             com.newuniverse.nusmp.client.avatarpath.AvatarPathClient.init(modEventBus);   // Creator of Avatars: focus input and the Return key
             com.newuniverse.nusmp.client.neworder.OrderClient.init(modEventBus);      // New Order / Themis: the rule wheel, its key and the seals on the screen
+            com.newuniverse.nusmp.client.exam.ExamClient.init(modEventBus);                                        // the exam's line, cards, rings, wall, marks and pot
             com.newuniverse.nusmp.client.ofa.OfaClient.init(modEventBus);
             com.newuniverse.nusmp.client.hchh.HchhClient.init(modEventBus);
             com.newuniverse.nusmp.client.weaponpage.WeaponPageClient.init();      // the Weapon page of the Codex: keeps the one page the server sends, sends the clicks
@@ -360,6 +367,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.loot.LootClient.init(modEventBus);                                                  // 1.99.0: the dungeon armour hides its vanilla box under the worn 3D model
             com.newuniverse.nusmp.client.saiyan.SaiyanArmorClient.init(modEventBus);                                         // the craftable Saiyan alloy set hides its vanilla box under the worn Blender models
             com.newuniverse.nusmp.client.gachaarmour.GachaArmourClient.init(modEventBus);                                    // ART-2 phase 5: the follower armour is worn as the same 3D armour
+            com.newuniverse.nusmp.client.cloak.CloakClient.init(modEventBus);                                                // 7.87.0: the players' own cloaks and the Cloak Table screen
             com.newuniverse.nusmp.client.mega.system.SystemClient.init(modEventBus, modContainer);                           // 1.55.0: the System overlay layer, its key and client config
             com.newuniverse.nusmp.client.music.ThemedMusicEngine.init(modEventBus, modContainer);                            // 1.107.0: the themed dungeon music engine, anime_multiverse/music-client.toml (music.themed)
             com.newuniverse.nusmp.client.voice.VoiceClient.init(modContainer);                                               // 1.110.0: the spoken voices, anime_multiverse/voice-client.toml (voice.enabled, voice.volume)
@@ -416,6 +424,7 @@ public class NUSMP {
             NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.client.nexus.RelicKeys::onClientTick);
             modEventBus.addListener(com.newuniverse.nusmp.client.CottonSheepRenderer::register);        // 0.52: Cotton Magic's sheep and cloud
             modEventBus.addListener(com.newuniverse.nusmp.client.CottonSheepRenderer::layers);
+            modEventBus.addListener(com.newuniverse.nusmp.client.BroomRenderer::register);              // the Flying Broom
             modEventBus.addListener(com.newuniverse.nusmp.client.WindSpiritLordRenderer::register);          // 0.53: Sylph, the Wind Spirit Lord boss
             com.newuniverse.nusmp.client.DemonSlayerRenderer.init(modEventBus);
             com.newuniverse.nusmp.client.aura.PlayerAuraClient.init(modEventBus);                             // 0.53: player render layers
@@ -429,6 +438,7 @@ public class NUSMP {
             modEventBus.addListener(com.newuniverse.nusmp.client.RougeCatLayer::addLayers);                            // 0.48: the Genesis Demon-Slayer's 3D model and shaders
             com.newuniverse.nusmp.client.remodel.RemodelRenderers.init(modEventBus);                       // the art-kit renderers of every remodelled mob (lowest priority: they replace the old renderers above, which stay as legacy)
             com.newuniverse.nusmp.client.playermodel.PlayerModelRegistry.init(modEventBus);                  // 1.94.0: the player-model kit: every person of the arcs, the Zogratis family, the Avatars and the Hub on the vanilla player model (registered after the remodel's, so it is the last renderer of those types)
+            com.newuniverse.nusmp.client.playermodel.PlayerModelRegistry.extend(com.newuniverse.nusmp.client.exam.ExamPersonBody::register);      // the people of the exam
             com.newuniverse.nusmp.client.playermodel.PlayerModelRegistry.extend(com.newuniverse.nusmp.client.corpse.CorpseClient::registerLooks);      // 3.7.1: the new looks of Jimmy, Alfredo and Carl are registered INSIDE the kit's own listener, after its dungeon puppets (the two LOWEST listeners ran in constructor order and the kit's won: docs/magic/rades_cast_fix.md)
             com.newuniverse.nusmp.client.perf.PerfClient.init(modEventBus, modContainer);                       // 1.99.0: performance pass: anime_multiverse/performance-client.toml, /anime_multiverse perf, the client probe
             com.newuniverse.nusmp.client.vupgrade.godb.GodBUpgrade.init(modEventBus, modContainer);              // 1.102.0: visual upgrade of the God melee weapons (slice god_melee_b): anime_multiverse/visualupgrade-god_melee_b-client.toml, ambient particles
@@ -477,6 +487,7 @@ public class NUSMP {
         com.newuniverse.nusmp.multiverse.KnightSystemSelfTests.register();
         com.newuniverse.nusmp.multiverse.ClassRulesBoot.register();                                              // 7.24.0: the social class numbers
         com.newuniverse.nusmp.wizard.tower.TowerLife.register(NeoForge.EVENT_BUS);                               // 7.26.0: the great Grimoire Tower
+        com.newuniverse.nusmp.exam.ExamBoot.init(modEventBus, modContainer);                                     // the Magic Knights Entrance Exam
         com.newuniverse.nusmp.wizard.TowerBoot.register();                                                       // 7.25.0: the shelves of the Chosen Path
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.wizard.WizardLibrary::onServerTick);             // 1.11.0: the flying books
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.wizard.WizardLibrary::onBreak);

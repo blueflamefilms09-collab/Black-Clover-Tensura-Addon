@@ -43,7 +43,7 @@ final class KitRowsSssr {
                         a("rift_step", "Rift Step", "She steps through a tear in space along her look, dazzling foes at the exit.", DASH, 100, 140)
                                 .reach(8, 1.5).foe(SLOW, 20, 0).hurt(0, 3).shape("SPACE_PORTAL"),
                         a("void_net", "Void Net", "A net of void-thread settles over the spot she aims at and snares every foe in it.", CONTROL, 170, 280)
-                                .reach(18, 6).foe(SLOW, 80, 2).shape("THREAD_WEB"),
+                                .reach(18, 6).hurt(0.8, 8).foe(SLOW, 80, 2).shape("THREAD_WEB"),
                         a("singularity_arrow", "Singularity Arrow", "An arrow that opens a tiny singularity where it lands, dragging foes in towards it.", PULL, 240, 420)
                                 .reach(20, 5).hurt(2.0, 8).shove(0.8).shape("SEAL_TRINITY"),
                         a("cosmic_barrage", "Cosmic Barrage", "A hail of star-arrows on up to four foes in sight, each leaving a withering mark.", VOLLEY, 280, 500)

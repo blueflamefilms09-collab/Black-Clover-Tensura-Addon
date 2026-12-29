@@ -1,0 +1,7 @@
+{
+  "type": "anime_multiverse:exam_coliseum",
+  "biomes": "#anime_multiverse:has_structure/great_tower",
+  "step": "vegetal_decoration",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box"
+}

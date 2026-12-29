@@ -463,6 +463,7 @@ final class Wave1Casts {
         p.setDeltaMovement(flat.x, 0.72, flat.z);
         p.hurtMarked = true;
         p.fallDistance = 0.0f;
+        com.newuniverse.nusmp.staffs.StaffFx.leap(p, flat.normalize());
         p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.CAT_AMBIENT, SoundSource.PLAYERS, 1.6f, 1.1f);
         return true;
     }
@@ -474,6 +475,7 @@ final class Wave1Casts {
             if (++n > 6) break;
             if (!cat.isTame()) cat.tame(p);
             cat.heal(4.0f);
+            com.newuniverse.nusmp.staffs.StaffFx.on(cat, com.newuniverse.nusmp.staffs.StaffFx.Kind.CAT_SPEAK);
             com.newuniverse.nusmp.particle.fx.Fx.spray(l, FxThemes.RELIC_WAVE_1, FxTone.LIGHT, cat.getX(), cat.getY() + 0.7, cat.getZ(), 4, 0.25, 0.2, 0.25, 0.0);
         }
         if (n == 0) {
@@ -491,6 +493,7 @@ final class Wave1Casts {
         Fx.addEffect(p, "minecraft:jump_boost", 1800, 1);
         Fx.addEffect(p, "minecraft:night_vision", 1800, 0);
         Fx.lendSkill(p, SK_BEAST, 1800);                                               // the polymorph: Tensura's beast transformation, lent for the 90 s
+        com.newuniverse.nusmp.staffs.StaffFx.aura(p, com.newuniverse.nusmp.staffs.StaffFx.Kind.CAT_FORM, 1f);
         p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.CAT_AMBIENT, SoundSource.PLAYERS, 1.6f, 0.8f);
         com.newuniverse.nusmp.particle.fx.Fx.spray(((ServerLevel) p.level()), FxThemes.RELIC_WAVE_1, FxTone.LIGHT, p.getX(), p.getY() + 0.8, p.getZ(), 20, 0.4, 0.5, 0.4, 0.04);
         Fx.say(p, "Feline Form for 90 s: quick, springing and sure-eyed. Once a day.");

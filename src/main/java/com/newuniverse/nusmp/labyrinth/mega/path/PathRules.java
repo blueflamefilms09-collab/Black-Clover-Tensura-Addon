@@ -18,6 +18,13 @@ public final class PathRules {
 
         /** Extra rolls for standard gear in every chest the player opens on the floor. */
         public int extraRolls() { return ordinal(); }
+
+        /** What the path gives while it lasts (7.90.0): luck (better grades in chests), armour points, and melee damage as a part of one. */
+        public int luck() { return ordinal(); }
+
+        public int armour() { return 2 * ordinal(); }
+
+        public double damage() { return 0.1 * ordinal(); }
     }
 
     /** WOUNDS: health does not come back by itself (the food bar is never touched). DRAINED: half the magicule regeneration. WATCHED: monsters see the player from further away. Saved by name. */
@@ -30,12 +37,15 @@ public final class PathRules {
     /** How often a floor offers a cursed path, in percent: to everybody, and to a player on Hell or Heaven. */
     public static final int CURSED_PERCENT = 25, CURSED_PERCENT_DEEP = 50;
 
-    /** What a player carries: the path taken to {@code floor}, and the penalties with the last floor each one counts on (0 = none). */
+    /** What a player carries: the path taken to {@code floor} (it lasts until the next boss floor is behind the player), and the penalties with the last floor each one counts on (0 = none). */
     public record State(int floor, Path path, int weakUntil, Curse curse, int curseUntil) {
         public static final State NONE = new State(0, Path.SAFE, 0, null, 0);
 
-        /** The path the player is on while standing on this floor; any other floor is an ordinary one. */
-        public Path on(int f) { return f != 0 && Math.abs(f) == floor ? path : Path.SAFE; }
+        /** The path the player is on while standing on this floor: from the floor it was taken to up to the next boss floor; {@code single} = on that one floor only, as before 7.90.0. */
+        public Path on(int f, boolean single) {
+            int a = Math.abs(f);
+            return a != 0 && a >= floor && a <= (single ? floor : bossFloor(floor)) ? path : Path.SAFE;
+        }
 
         public boolean weak(int f) { return f != 0 && Math.abs(f) <= weakUntil; }
 
@@ -48,8 +58,8 @@ public final class PathRules {
         }
     }
 
-    /** The paths meet at boss floors: no choice on the way out of one or into one. */
-    public static boolean forks(int from, int to) { return !FloorMap.isBossFloor(from) && !FloorMap.isBossFloor(to); }
+    /** The player is asked on the stairs down from a boss floor, with the boss dead and its reward taken. {@code everyFloor}: on every floor but those around a boss, as before 7.90.0. */
+    public static boolean forks(int from, int to, boolean everyFloor) { return everyFloor ? !FloorMap.isBossFloor(from) && !FloorMap.isBossFloor(to) : FloorMap.isBossFloor(from); }
 
     /** The boss floor a penalty taken on this floor ends with. */
     public static int bossFloor(int floor) { return (Math.abs(floor) + FloorMap.BOSS_EVERY - 1) / FloorMap.BOSS_EVERY * FloorMap.BOSS_EVERY; }
