@@ -1547,3 +1547,5 @@ butoh_mirror_step BUTOH_FX1=cast:20 MAGIC_CIRCLE=hide
 butoh_serpent_arm BUTOH_FX1=cast:22 MAGIC_CIRCLE=hide
 butoh_echo_step BUTOH_AFTERIMAGE=zone*2 BUTOH_DANCE_RIPPLE=hide MAGIC_CIRCLE=hide
 butoh_crescendo BUTOH_FX2=hide MAGIC_CIRCLE=hide +zone*5:80
+@ air_ultimate book_air
+ultimate_air AIR_FX2=hide AIR_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s:220
