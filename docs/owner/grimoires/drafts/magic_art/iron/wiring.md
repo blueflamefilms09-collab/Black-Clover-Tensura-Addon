@@ -1,26 +1,26 @@
-# Iron Magic wiring
+# Wiring (nothing here is done; no damage, range, cost, timing or text was changed)
+Class HqIron, one picture: magic_kit_draft.png (8 tiles of 16 texels: forged, hammered, riveted, rust, leather, cast iron, mail, earth). No figures from files, no Blender models: every body is built, outlined and broken in code. `models.py` paints the picture.
 
-* `IronSpells.java` goes next to the other MagicArt classes; `MagicArts.ALL` gets `"iron" -> IronSpells::new`; `spell_arts.txt` gets the line `@ iron book_iron` and then the lines of `rows.txt`.
-* Copy `assets/anime_multiverse/paint_figures/iron_*.txt`; `tex/magic_kit_draft.png` is this folder's kit picture (no own see-through picture). Figures are made by `models.py` (Blender, `build.sh`).
-* Figures: iron_spike 71, casing 160, gauntlet 181, bits (9 loose pieces) 98, sword 68, cuff 167, ball 206, bell_lo/hi 26+43 (a twelfth each), crown 59, guardian relief 196, anvil 80, hammer 26, lodestone 66, war god 605 faces.
-* Server effects each row uses: iron_strike's burst is the MAGIC_CIRCLE_EXPLOSION of `impact`; iron_wall's IRON_FX3 is hidden (it starts inside the blocks); iron_curtain's own IRON_FX2 is hidden because it neither follows nor lasts as long as the guard.
+**No picture seen** (the anime could not be reached from this chat; drawn from the wiki text and the research card): iron_bullet, immovable_guardian_deity, iron_god_of_war. The other pages are the mod's own. The guardian figure on the bell is left out on purpose (plain bands and knobs instead).
 
-## needs code
-* iron_strike pierces: nothing is sent where it hits a body, only at the end of its flight or a wall.
-* iron_strike, iron_bullet: the flying drawing is not cut when the bolt stops early.
-* iron_fist: no hit effect on the 4 extra damage of a punch.
-* iron_wall: diagonal casts set the blocks in a staircase; the iron dressing stays straight.
-* iron_god_of_war: keeps the yaw of the cast, it does not turn with the player.
+| page | what the server sends | what draws it |
+|---|---|---|
+| iron_strike | IRON_FX1, end MAGIC_CIRCLE_EXPLOSION | cast, head at .9 + 1.6 x t; the hit: the spike sticks, tips over, breaks |
+| iron_bullet | IRON_FX1, end IRON_FX3 | cast, head at 1.75 + 1.8 x t; the hit peels the casing open, 2.5 blocks |
+| iron_shrapnel | IRON_FX1 | cast; the fist bursts at 1.6 (damage at 0), splinters to the end of the cone |
+| iron_sword_rain | IRON_FX2, 8 x IRON_FX1 (down), 8 x IRON_FX3 | eight swords hang in a ring and leave at 2, 5, 8 ... as the falling ones are sent; each lands at 5 and stands 44 ticks |
+| iron_shackles | IRON_FX1, IRON_FX2 (30 to 90 ticks) | chains fly to the foe in 3 ticks, cuffs shut at 2.8 (root at 0) |
+| iron_charge | IRON_FX1 from -> to | the ball rolls the way in 2.8 ticks to where the caster already stands and springs open round them |
+| iron_fist | IRON_FX3 on the body, 400 ticks | two fists for 18 ticks, struck together at 9, then three knuckle plates round the hips. The drawing keeps the direction of the cast, that is why nothing stays at the hands |
+| iron_wall | IRON_FX2, IRON_FX3 | 170 ticks, as long as the real blocks and a little thicker, so that they are hidden in it |
+| immovable_guardian_deity | IRON_FX2 160 ticks, IRON_FX3 | bell on the ground at 4 (protection from 0), lifts at 16 to 26 so that everybody sees and is seen, tolls at 40, 60, 80 ... like the damage |
+| rust_field | IRON_FX2 140 ticks, IRON_FX3 every 40 | girders rise and rot, broken from 106 on |
+| iron_god_of_war | IRON_FX2 240 ticks, IRON_FX3 every 20 | seven blocks tall, stands over the mage, foot and mace come down at 20, 40, 60 ... like the damage |
+| iron_anvil | IRON_FX2, IRON_FX1 (down), IRON_FX3 | lands at 20 like the damage; 70 ticks after it |
+| iron_filings | IRON_FX3 | cast, 5 blocks |
+| magnetic_pull | IRON_FX2 (sent as r / 2.5) | zone at its real radius |
+| iron_curtain | IRON_FX2 | 160 ticks at the place of the cast. The caster's own eyes see only the lower half |
+| ultimate_iron | IRON_FX2, IRON_FX3 | one drawing from the start of the wind-up, 240 ticks, turned to the look: forged 74 to 130, flung up 142, lands at 170, struck at 180 and 190 like the three pulses, breaks at 212. The anvil stands .86 r before the caster, never on them |
 
-## sources
-* repo `.github/wiki/iron_magic.txt`, `spell_iron_bullet.txt`, `spell_immovable_guardian_deity.txt` (English wiki copies).
-* Iron God of War: web search summaries only (blackclover.fandom.com pages Iron_God_of_War, Yosuga_Musyogatake; WebFetch of the fandom was refused). No picture or design described; the design is our own. The Japanese search gave nothing on these spells.
-* All other pages are the mod's own; drawn from their descriptions and code.
-
-## not happy with
-* Seen from straight behind, the two bolts are still small once far out (trail, spikelets and fire rails help only for the first half).
-* The war god is so big that from close behind only legs and hips are in view; the whole figure reads from 15+ blocks.
-* The bell's near wall is left out for whoever stands inside or just behind it, so up close it looks like half a bell.
-* iron_fist's gauntlets still read boxy from some sides.
-* The anvil's fall could not be filmed pointing down (the film only casts level); the turn is taken from FlowDraw's frame.
-* The rust crust is one busy orange-brown; the guardian's tolling is faint by day.
+- Darkening: bell 4, god of war 8, anvil 0, for 8 ticks each; the ultimate at 170. None other.
+- No memory per frame.
