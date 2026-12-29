@@ -360,19 +360,19 @@ for (int s = 0; s < 2; s++) { back(); if (s == 1) { sx = -sx; sy = -sy; sz = -sz
             turned(m, hx, hy, hz, 0.15f, 0.93f, -0.33f, 14, 0, 0, 256, 48, 2, t * 0.06f, 0.10f);
         }
         float out = ease((t - 4) / 3.2f), fall = clamp((t - 7.2f) / 2.5f); fall *= fall; float a = mix(1.78f, 0, fall) + (t > 9.7f && t < 12 ? 0.05f * sin((t - 9.7f) * 4) * (12 - t) / 2.3f : 0), size = 0.92f;
-        float fly = clamp((t - 12) / 4), sink = smooth((t - 27) / 13), len = 5.85f;
+        float fly = clamp((t - 12) / 2), sink = smooth((t - 27) / 13), len = 5.85f;
         if (t < 12) { float f = smooth((t - 9) / 2), h = smooth((t - 7) / 2); px = mix(mix(0.42f, 0.36f, h), nockX(f), fall); py = mix(1.88f, 1.443f, fall); pz = mix(-0.24f, nockZ(f), fall); }
-        else { size = mix(0.92f, 1.2f, smooth((t - 12) / 2)); px = mix(0.455f, 0, smooth((t - 12) / 3)); a = -0.05f * fly - 0.34f * smooth((t - 15) / 1.5f); pz = mix(-0.02f, 23.4f - len * size, fly * (0.8f + 0.2f * fly)) + (t > 16 ? 0.12f * sin((t - 16) * 3) * Math.max(0, 1 - (t - 16) / 4) : 0); py = 1.443f + 1.0f * smooth((t - 12) / 4) + 0.9f * smooth((t - 15) / 1.5f) - 1.6f * sink; }
+        else { size = mix(0.92f, 1.2f, smooth(t - 12)); px = mix(0.455f, 0, smooth((t - 12) / 1.5f)); a = -0.05f * fly - 0.34f * smooth((t - 13.4f) / 1.2f); pz = mix(-0.02f, 23.4f - len * size, fly * (0.8f + 0.2f * fly)) + (t > 14 ? 0.12f * sin((t - 14) * 3) * Math.max(0, 1 - (t - 14) / 4) : 0); py = 1.443f + 1.0f * smooth((t - 12) / 2) + 0.9f * smooth((t - 13.4f) / 1.2f) - 1.6f * sink; }
         // stars over her path: lit while she draws, each one goes out as the point passes it
         float head = pz + len * size * cos(a);
         for (int i = 0; i < 11; i++) {
-            float z = 5.2f + 1.75f * i, x = (i % 2 == 0 ? 1 : -1) * (0.35f + 0.8f * rnd(i, 71)), y = 1.5f + 2.6f * rnd(i, 73), lit = over((t - 1 - i * 0.55f) / 3), dead = t < 12 ? 0 : Math.max(clamp((head - z + 1) / 2.6f), clamp((t - 16) / 3)), s = 0.52f * lit * (1 - dead) * (0.9f + 0.1f * sin(t * 0.9f + i)); if (s <= 0.02f) continue;
+            float z = 5.2f + 1.75f * i, x = (i % 2 == 0 ? 1 : -1) * (0.35f + 0.8f * rnd(i, 71)), y = 1.5f + 2.6f * rnd(i, 73), lit = over((t - 1 - i * 0.55f) / 3), dead = t < 12 ? 0 : Math.max(clamp((head - z + 1) / 2.6f), clamp((t - 14) / 3)), s = 0.52f * lit * (1 - dead) * (0.9f + 0.1f * sin(t * 0.9f + i)); if (s <= 0.02f) continue;
             m.sprite(SOFT, false, x, y, z, s * 1.5f, 0, alpha(i % 3 == 0 ? AMBER : VIOLET, 0.55f)); m.sprite(SPARK, false, x, y, z, s * 1.5f, 0.1f * i, i % 3 == 0 ? GOLD : LILAC); m.sprite(SPARK, true, x, y, z, s * 1.4f, 0.1f * i, WHITE);
         }
-        if (t >= 12 && t < 38) wake(m, t, head);
+        if (t >= 12 && t < 42) wake(m, t, head);
         if (out > 0 && sink < 1) {
             m.hold(t < 12 ? -1 : pz + 3); along(0, sin(a), cos(a), 0, cos(a), -sin(a)); keep(); float hide = (1 - out) * len, gone = smooth((t - 30) / 9);
-            float ox = px, oy = py - uy * hide * size, oz = pz - uz * hide * size, hot = 0.55f * (1 - smooth((t - 6) / 4)) + 0.4f * span(t, 14.5f, 16, 17, 23);
+            float ox = px, oy = py - uy * hide * size, oz = pz - uz * hide * size, hot = 0.55f * (1 - smooth((t - 6) / 4)) + 0.4f * span(t, 13, 14, 15, 22);
             put(m, FletcherModels.OBELISK, ox, oy, oz, size, hide, 99, hot, VIOLET, gone);
             for (int i = 0; i < 4; i++) { back(); swing(i * 1.5708f + 0.785f); if (out > 0.9f) put(m, FletcherModels.VANE, px + ux * 0.62f * size, py + uy * 0.62f * size, pz + uz * 0.62f * size, size * 0.8f * over((t - 6.4f) / 2) * (1 - gone), -99, 99, 0, 0, 0); }
             // violet light runs through its cracks to the head
@@ -381,28 +381,39 @@ for (int s = 0; s < 2; s++) { back(); if (s == 1) { sx = -sx; sy = -sy; sz = -sz
             m.sprite(SOFT, false, cx, cy, cz, 1.9f * size, 0, alpha(DEEP, 0.55f * on));
         }
         // it strikes: the dark splashes up like a crown, violet light breaks out of the star
-        float hit = clamp((t - 15.4f) / 13), z = 22.4f;
+        float hit = clamp((t - 13.4f) / 14), z = 22.4f;
         if (hit > 0 && hit < 1) {
-            m.hold(z); float o = ease(hit * 1.7f), high = 4.2f * sin(PI * Math.min(1, 0.12f + hit * 0.95f)), b = clamp((t - 15.4f) / 7);
+            m.hold(z); float o = ease(hit * 1.7f), high = 4.2f * sin(PI * Math.min(1, 0.12f + hit * 0.95f)), b = clamp((t - 13.4f) / 7);
             for (int i = 0; i < 6; i++) ring((i == 0 ? 0 : i == 1 ? 0.35f : i == 2 ? 0.72f : i == 3 ? 1 : i == 4 ? 0.98f : 0.80f) * high, (i == 0 ? 0.55f : i == 1 ? 0.62f : i == 2 ? 0.80f : i == 3 ? 1.08f : i == 4 ? 1.20f : 1.26f) * (0.7f + 2.3f * o), i == 0 ? 0.95f : i == 1 ? 0.75f : i == 2 ? 0.45f : i == 3 ? 0.10f : i == 4 ? 0.05f : 0.35f, alpha(WHITE, (i == 5 ? 0.35f : i == 3 || i == 4 ? 0.62f : 1) * (1 - 0.75f * smooth(hit * 1.8f - 0.8f))));
             wavy = 0.30f; turned(m, 0, 0, z, 0, 1, 0, 26, 0, 0, 256, 48, 3, t * 0.02f, 0.07f);
             if (b < 1) rays(m, 16, 0, 2.6f, z - 0.3f, 0.6f, 5.0f * ease(b * 1.8f), 0.85f * (1 - b), 1 - b * b, 3, LILAC, VIOLET);
         }
         m.hold(-1);
     }
-    /** Two walls of dark night on both sides of the path: they rise where the point went by, lean apart, and clap together. */
+    /** How the lip on each side of the trench is cut: outward, up, and which height of the liquid's cell; from the inner foot over the crest to the hanging tip, then back under it to the outer foot. */
+    private static final float[] LIP = {0, 0, 0.97f,  0.10f, 0.55f, 0.66f,  0.30f, 0.94f, 0.40f,  0.66f, 1.10f, 0.24f,  1.12f, 0.98f, 0.17f,  1.40f, 0.62f, 0.02f,  0.92f, 0.70f, 0.42f,  0.62f, 0, 0.99f};
+    /** The lip hangs down in claws of different length. */
+    private static float tooth(int i) { return i % 2 == 0 ? 0 : 0.20f + 0.16f * rnd(i, 61); }
+    /** The arrow cuts a trench into the ground: dark liquid stands up along both edges in one straight curling lip, stays half a second, sinks, and the trench closes to a glowing seam. */
     private static void wake(MagicMesh m, float t, float head) {
-        int rows = m.some(20, 10);
-        for (int s = -1; s <= 1; s += 2) {
+        int rows = m.some(19, 11); float far = Math.min(21.4f, head - 1.2f); if (far < 2.2f) return;
+        for (int s = -1; s <= 1; s++) {
+            int k = s == 0 ? 2 : LIP.length / 3;
             for (int i = 0; i < rows; i++) {
-                float z = mix(1.6f, Math.min(22.6f, head - 0.2f), i / (rows - 1f)), age = t - 12.2f - 3.6f * clamp((z - 4) / 18), rise = ease(age / 4), shut = smooth((age - 5) / 6), end = smooth((age - 12) / 9), wave = 0.16f * sin(z * 1.3f - t * 0.6f + s), h = (2.1f + 0.35f * sin(z * 0.9f + s) + wave) * rise * (1 + 0.25f * span(age, 9, 11, 11.5f, 14)) * (1 - end) * (0.12f + 0.88f * smooth((z - 1.6f) / 3.4f)) * (1 - 0.8f * smooth((z - 20) / 2.6f)), open = 0.25f + 0.95f * rise * (1 - shut), a = clamp(age * 2) * (1 - end), u = (z * 11 + t * 3.0f) / 256f;
-                for (int j = 0; j < 5; j++) {
-                    float x = s * (j == 0 ? open + 1.15f : j == 1 ? open + 0.62f : j == 2 ? open + 0.10f + 0.2f * rise : j == 3 ? open - 0.20f : open - 0.10f), y = h * (j == 0 ? 0.01f : j == 1 ? 0.62f : j == 2 ? 1 : j == 3 ? 0.90f : 0.02f), v = j == 0 ? 0.98f : j == 1 ? 0.55f : j == 2 ? 0.08f : j == 3 ? 0.14f : 0.95f;
-                    m.node(x, Math.max(0.03f, y), z, u, 0.3f / 256 + v * 47.4f / 256, alpha(WHITE, a * (j == 0 ? 0.35f : j == 3 || j == 2 ? 0.72f : 1)));
+                float z = mix(1.5f, far, i / (rows - 1f)), age = t - 12 - 2 * (z - 1.5f) / 20, up = ease(age / 2.2f), low = smooth((age - 8) / 4), shut = smooth((age - 13) / 6), end = smooth((age - 16) / 6), taper = smooth((z - 1.5f) / 2.2f) * smooth((21.9f - z) / 2.5f + (t < 14.5f ? 0 : 0.35f)), h = 2.05f * up * (1 - 0.62f * low) * (1 - end) * taper, o = (0.15f + 0.95f * up) * (1 - shut) * (0.15f + 0.85f * taper), a = clamp(age * 3) * (1 - smooth((age - 19) / 4)), u = (z * 6 - t * 2.4f) / 256f;
+                for (int j = 0; j < k; j++) {
+                    if (s == 0) { m.node(j == 0 ? -o - 0.05f : o + 0.05f, 0.05f, z, u, (22 + 24 * j) / 256f, alpha(WHITE, a * (1 - shut))); continue; }
+                    float q = LIP[j * 3] + (j == 5 ? tooth(i) * 0.5f : 0), y = LIP[j * 3 + 1] - (j == 5 ? tooth(i) : 0), v = LIP[j * 3 + 2]; m.node(s * (o + q * (0.35f + 0.65f * up) * (1 - 0.5f * end)), 0.04f + y * h, z, u + 0.02f * y, (0.4f + v * 47.2f) / 256f, alpha(WHITE, a));
                 }
             }
-            m.net(KIT, false, 5);
+            m.net(KIT, false, k);
+            if (s != 0) for (int c = 0; c < 2; c++) {                         // the cutting edge of the lip, bright, one clean line
+                for (int i = 0; i < rows; i++) { float z = mix(1.5f, far, i / (rows - 1f)), age = t - 12 - 2 * (z - 1.5f) / 20, up = ease(age / 2.2f), low = smooth((age - 8) / 4), shut = smooth((age - 13) / 6), end = smooth((age - 16) / 6), taper = smooth((z - 1.5f) / 2.2f) * smooth((21.9f - z) / 2.5f + (t < 14.5f ? 0 : 0.35f)), h = 2.05f * up * (1 - 0.62f * low) * (1 - end) * taper, o = (0.15f + 0.95f * up) * (1 - shut) * (0.15f + 0.85f * taper);
+                    m.point(s * (o + (c == 0 ? 1.40f + 0.5f * tooth(i) : 0.66f) * (0.35f + 0.65f * up) * (1 - 0.5f * end)), 0.06f + (c == 0 ? 0.62f - tooth(i) : 1.10f) * h, z, c == 0 ? 0.10f : 0.07f, alpha(c == 0 ? LILAC : VIOLET, clamp(age * 3) * (1 - end))); }
+                m.ribbon(SOFT, false, 0, 0.5f);
+            }
         }
+        float seam = smooth((t - 27) / 4) * (1 - smooth((t - 34) / 8)); if (seam > 0.02f) { for (int c = 0; c < 2; c++) { for (int i = 0; i < 8; i++) { float f = i / 7f; m.point(0.10f * sin(f * 20), 0.09f, mix(1.5f, far, f), (c == 0 ? 0.26f : 0.10f) * sin(PI * mix(0.06f, 0.94f, f)), alpha(c == 0 ? VIOLET : PALE, seam)); } m.ribbon(SOFT, false, 0, 0.5f); } }
     }
 
     // ================================================================== Star Shot: a star of her cloak, laid on the string, draws itself long; a quick flight with a comb of light behind it; at the end it opens as a flower of thick rays
@@ -410,11 +421,12 @@ for (int s = 0; s < 2; s++) { back(); if (s == 1) { sx = -sx; sy = -sy; sz = -sz
     private static void shot(MagicMesh m, float t) {
         float fly = clamp((t - 8) / 2.8f), z, x, y = 1.443f, size; m.hold(-1);
         if (t < 8) {                                                               // between two fingers, then on the string
-            float g = clamp((t - 2) / 3) * 3; int i = Math.min(2, (int) g); g -= i; float f = smooth((t - 5) / 2.5f), lay = smooth((t - 4.4f) / 1.6f); size = 0.36f * over((t - 0.4f) / 1.6f) + 0.10f * lay;
-            float nx = nockX(f), nz = nockZ(f); x = mix(mix(PICK[i * 3], PICK[i * 3 + 3], g), nx, lay); y = mix(mix(PICK[i * 3 + 1], PICK[i * 3 + 4], g), 1.443f, lay); z = mix(mix(PICK[i * 3 + 2], PICK[i * 3 + 5], g), nz, lay); float reach = 1.75f * ease((t - 5) / 2);
-            if (reach > 0.05f) { for (int k = 0; k < 2; k++) { for (int j = 0; j <= 3; j++) m.point(x, y, z + reach * j / 3f, (k == 0 ? 0.10f : 0.045f) * (0.6f + 0.4f * j / 3f), k == 0 ? VIOLET : PALE); m.ribbon(SOFT, false, 0, 0.5f); } }
-            look(0, 0, 0); along(0, 0, 1, 0, 1, 0); swing(t * 0.5f); put(m, FletcherModels.STAR8, x, y, z + reach, size, -99, 99, 0.15f, WHITE, 0); m.sprite(SOFT, false, x, y, z + reach, size * 3.4f, 0, alpha(DEEP, 0.6f)); lamp(m, x, y, z + reach, size * 1.7f, VIOLET, 0.8f); m.sprite(SPARK, true, x, y, z + reach, size * (1.9f + 0.3f * sin(t * 1.7f)), t * 0.1f, LILAC);
-            for (int k = 0; k < 9; k++) { float q = clamp((t - 0.3f - 0.45f * k) / 2.6f); if (q <= 0 || q >= 1) continue; float a = TAU * k * 0.382f + 1.8f * q, b = 1.7f * (1 - q * q), X = x + cos(a) * b, Y = y + sin(a) * b * 0.9f, Z = z + reach + sin(a * 1.7f) * b * 0.8f; m.sprite(SPARK, false, X, Y, Z, 0.42f * sin(PI * q), k + t * 0.1f, k % 2 == 0 ? AMBER : VIOLET); m.sprite(SPARK, true, X, Y, Z, 0.30f * sin(PI * q), k + t * 0.1f, k % 2 == 0 ? GOLD : LILAC); }     // the small stars of the cloak run to it
+            float g = clamp((t - 2) / 3) * 3; int i = Math.min(2, (int) g); g -= i; float f = smooth((t - 5) / 2.5f), lay = smooth((t - 4.4f) / 1.6f); size = 0.42f * over((t - 0.4f) / 1.6f) + 0.62f * lay * over((t - 4.4f) / 2.6f); float big = smooth((t - 1) / 5);
+            float nx = nockX(f), nz = nockZ(f); x = mix(mix(PICK[i * 3], PICK[i * 3 + 3], g), nx, lay); y = mix(mix(PICK[i * 3 + 1], PICK[i * 3 + 4], g), 1.443f, lay); z = mix(mix(PICK[i * 3 + 2], PICK[i * 3 + 5], g), nz, lay); float reach = 2.1f * ease((t - 4.6f) / 2);
+            if (reach > 0.05f) { for (int k = 0; k < 2; k++) { for (int j = 0; j <= 3; j++) m.point(x, y, z + reach * j / 3f, (k == 0 ? 0.22f : 0.09f) * (0.4f + 0.6f * j / 3f), k == 0 ? VIOLET : PALE); m.ribbon(SOFT, false, 0, 0.5f); } }
+            look(0, 0, 0); along(0, 0, 1, 0, 1, 0); swing(t * 0.5f); put(m, FletcherModels.STAR8, x, y, z + reach, size, -99, 99, 0.15f, WHITE, 0); m.sprite(SOFT, false, x, y, z + reach, size * 3.0f, 0, alpha(DEEP, 0.6f)); lamp(m, x, y, z + reach, size * 1.5f, VIOLET, 0.8f);
+            for (int k = 0; k < 8; k++) { float a = TAU * k / 8 + 0.12f * t, l = (k % 2 == 0 ? 2.3f : 1.4f) * big * (0.92f + 0.08f * sin(t * 2.1f + k)), c = cos(a), q = sin(a); beam(m, x + 0.16f * c, y + 0.16f * q, z + reach - 0.05f, c * l * 0.55f, q * l, c * l * 0.75f, 0.30f * big, k % 2 == 0 ? VIOLET : AMBER, k % 2 == 0 ? PALE : CREAM, 0.95f * big); }      // it shines wider and wider, eight long rays m.sprite(SPARK, true, x, y, z + reach, size * (1.9f + 0.3f * sin(t * 1.7f)), t * 0.1f, LILAC);
+            for (int k = 0; k < 9; k++) { float q = clamp((t - 0.3f - 0.45f * k) / 2.6f); if (q <= 0 || q >= 1) continue; float a = TAU * k * 0.382f + 1.8f * q, b = 3.2f * (1 - q * q), X = x + cos(a) * b, Y = y + sin(a) * b * 0.9f, Z = z + reach + sin(a * 1.7f) * b * 0.8f; m.sprite(SPARK, false, X, Y, Z, 0.95f * sin(PI * q), k + t * 0.1f, k % 2 == 0 ? AMBER : VIOLET); m.sprite(SPARK, true, X, Y, Z, 0.7f * sin(PI * q), k + t * 0.1f, k % 2 == 0 ? GOLD : LILAC); }     // the small stars of the cloak run to it
             m.hold(-1); return;
         }
         z = mix(1.4f, 20.2f, fly * (0.85f + 0.15f * fly)); x = mix(0.455f, 0, fly); y = 1.443f + 1.05f * fly; size = mix(0.55f, 1.45f, smooth((t - 8) / 1.2f));
