@@ -62,5 +62,30 @@ Points for the owner / server (nothing changed here):
 - ignis_columna: in the story the column whirls round himself; the page throws it at the aim. Kept at the aim. Owner's decision.
 - salamanders_breath: the server hurts at tick 0, but the jaw of the mod's own dragon opens at tick 8 and it needs 8 ticks to appear. Either start the dragon's clip earlier or hurt at about tick 8: owner's decision. The drawn river comes from 0.8 ahead and 4.2 above the feet (the dragon's mouth). If only the small shoulder Salamander is there (page cost under 20 %, or cooldown), the start point must be its mouth instead.
 - purgatory-style first person rule also holds for spirit_dive and flame_armour: draw in the caster's yaw every frame.
+- salamanders_breath, own eyes: the drawing sees that the eye stands over the caster and lets the river come from the upper left edge instead of the mouth. For everybody else nothing changed. In the film the dragon is lit by its fire and burns away piece by piece at the end; the mod's own dragon still rises and fades. To get the same in the game its end clip and fade (and a brighter light value while it breathes) would have to change: suggestion.
+- leo_parma, redrawn: two paws instead of four (the story shows several; two read far better). The drawing cannot move the target; "pressed down" is shown by paws, ground and sparks only.
 - new model: out/fire_paw. geo/ holds baked copies of the mod's own dragon, armour and dive pieces for the film only: do not install them.
+- no closed space in this group, so Dome.glass is not used.
+
+## Group 4: Magna and Theresia
+| page | how it is called | replaces | ticks |
+|---|---|---|---|
+| exploding_buckshot | cast at the eye, len 11*s, size 1.2 | FLAMEFX_CAST, both FLAME_TRAILs, FLAMEFX_BURST | draws 30, server sends 16-18 |
+| prison_kill_buckshot | cast at the eye, len = distance to the (first) target, size .6 | the five FLAME_TRAILs | draws 36, server sends 14 |
+| grand_slam | cast at the eye, len 18, size 1.2; burst at every real hit, size 1.4 | FLAMEFX_CAST, FLAME_TRAIL, FLAMEFX_BURST | 24 and 26 |
+| soul_chain_deathmatch | cast from the caster's eye to the target's middle, size 1.5, start AND end follow both every frame | FLAMEFX_CAST, CHAIN_FX1, FLAMEFX_ZONE, SPIRIT_AURA | 160 (film shows 70) |
+| flame_rope_binding_formation | cast from the caster's eye to the target's middle, size 1.5, both ends follow | FLAME_TRAIL | as the server says (up to 60) |
+| gamblers_base_run | cast at the START point, 1 block above the feet, along the ground, len = blocks moved (8), size 1.5 | FLAME_TRAIL | draws 24, server sends 12 |
+| flame_lightning_explosive_cannon | cast at the eye, len 18*s, size 1.2 | FIRE_SPEAR | draws 34, server sends 18 |
+| shining_flame_cross | ONE zone at the aim on the ground, size 3.2*s, turned by the caster's yaw at the cast | FIRE_BURST, both FLAME_TRAILs | draws 44, server sends 18 |
+
+Points for the owner / server (nothing changed here):
+- With Magna's bat every page starts after the swing: tick 0 of the drawing is the contact (swing tick 8). The films of buckshot and Grand Slam start with the toss, so they show 8 ticks more. Without the bat the same drawing starts at once.
+- exploding_buckshot, prison_kill_buckshot, flame_lightning_explosive_cannon, shining_flame_cross: the server hurts at tick 0, the drawn hits land a little later (buckshot 4-7, prison bolts by distance, cannon 1.6, cross middle .4 to ends 5). Prison: the drawing bends five balls round ONE target; if the server spreads the bolts over several foes, call one short cast per foe or keep the bolts' own trails.
+- prison_kill_buckshot: the drawn balls land at 9 to 14.2, the real bolts (speed 1.8) at about distance / 1.8: at 14 blocks 7.8. Owner's decision whether the bolts should wait.
+- soul_chain_deathmatch: the pull in the drawing comes at 8, 28, 48 ...; the server tugs every 5 ticks only beyond 7 blocks. Purely a look. The even split of the mana from the story does not exist in the mod.
+- gamblers_base_run: the server moves the caster at once, the drawing (and the film) needs 4.2 ticks for the way. A real run of 4 ticks would be better: suggestion.
+- flame_lightning_explosive_cannon: in the story Magna and Luck do it together. Lightning is blue here like Luck's.
+- Theresia's guiding panther has no page: owner's list only.
+- new models: out/fire_shot, out/fire_link (pale, coloured by the drawing). fire_pitch is the ball of Exploding Fireball.
 - no closed space in this group, so Dome.glass is not used.

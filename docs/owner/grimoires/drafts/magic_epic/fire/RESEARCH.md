@@ -62,3 +62,7 @@ Which episode first shows Leo Rugiens; how long each movement takes in the anime
 - Salamander as a golden dragon with orange wings and white-gold breath: from the reference pictures and the model the mod already has.
 - Spirit Dive: only that he takes the spirit into himself and wears wings and a burning arm; the serpent of fire that goes round him first is our own idea.
 - Flame Armour: no source found, original. The plates that fly to him and the mane of fire at the end are our own.
+
+Group 4 (Magna, Theresia), what is from a source and what is our own:
+- From the sources above: ball and bat, the scattering shot, the chain with red-orange and blue ends, the binding rope, the dash over fire, the shared shot with Luck, the cross of flames.
+- Our own (no picture used): the five trails standing like the bars of a cage, the giant bat of turning fire, the soles burnt into the ground, the candles that go out from the ends inward.

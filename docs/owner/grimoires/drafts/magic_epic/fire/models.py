@@ -71,13 +71,17 @@ def fist(name, hot, crack):
     box(h, 5, -7.4, 9.6, 10, 3.4, 4.2, hot, rot=(0, -10, -7)); box(h, 7.6, -5, 5, 2.6, 6, 7, hot)
 fist('fire_fist_blue', 'cold', 'coldcrack'); fist('fire_fist_red', 'raw', 'gash')
 
-# ---------------- the paw of Leo Palma: wrist at 0,0,0, front +z, sole down
+# ---------------- the paw of Leo Palma: wrist at 0,0,0, front +z, sole down. Broad, four round toes, pads under it, hooked claws of different length
+R['pad'] = ramp('1C0406 3A080A 5E100C 8A1E10'); R['horn'] = ramp('4A1606 9A3C0A DE8A28 FFD488 FFF0C4')
 model('fire_paw')
 b = bone('paw', -1, 0, 0, 0)
-box(b, 0, -4.4, -2, 9, 8.8, 8, 'fur'); box(b, 0, -5.2, 5.4, 14, 9.6, 9, 'fur'); box(b, 0, 4, 4.6, 9, 1.6, 7, 'pelt'); box(b, 0, -6.2, 6, 9, 1.2, 6, 'mud')
-for i, x in enumerate((-5.4, -1.8, 1.8, 5.4)):
-    f = (0, 1.4, 1.4, 0)[i]; box(b, x, -5.6, 10.4 + f, 3.3, 8, 5, 'skin'); box(b, x, 2, 10 + f, 2.4, 1.2, 3, 'pelt'); box(b, x, -5.4, 14.6 + f, 1.5, 3.4, 3.6, 'fang'); box(b, x, -8.2, 16 + f, 1.2, 3.4, 1.8, 'fang')
-box(b, 7.6, -4.4, 3.4, 2, 4.4, 3.6, 'skin'); box(b, 8.2, -6.4, 5, 1.2, 2.6, 2, 'fang')
+box(b, 0, -5, -3, 11, 10.4, 9, 'fur'); box(b, 0, -6, 6, 17, 10, 12, 'fur'); box(b, 0, 3.6, 4.6, 11.6, 2.4, 9, 'pelt'); box(b, 0, -5.2, 12.6, 15.6, 6, 6, 'mud')
+box(b, 0, -7.4, 3.6, 8.4, 2, 7, 'pad'); box(b, -4.6, -7.1, 1.6, 4, 1.8, 5, 'pad'); box(b, 4.6, -7.1, 1.6, 4, 1.8, 5, 'pad')
+for i, x in enumerate((-6.6, -2.25, 2.25, 6.6)):
+    f, l, w = (-.6, 2.0, 2.6, .4)[i], (.75, 1.35, 1.05, .85)[i], (3.4, 3.7, 3.7, 3.4)[i]
+    box(b, x, -6.4, 14 + f, w, 8, 6.4, 'skin'); box(b, x, 1.2, 13 + f, w - 1.2, 1.8, 4.4, 'pelt'); box(b, x, -7.3, 14 + f, w - 1.2, 1.4, 4.2, 'pad'); box(b, x, -4.4, 17.4 + f, w - 1.2, 4, 1.6, 'skin')
+    box(b, x, -2.6, 18.9 + f, 1.9, 2.4, 3.4, 'horn', rot=(12, 0, 0)); box(b, x, -5.2, 20.9 + f, 1.6, 3.6, 2, 'horn', rot=(-16, 0, 0)); box(b, x, -5 - 3.6 * l, 20.4 + f, 1.1, 3.8 * l, 1.3, 'horn', rot=(16, 0, 0))
+box(b, 9.4, -5, 1.6, 3, 5.6, 4.6, 'skin'); box(b, 9.8, -7.6, 3.8, 1.2, 3.4, 1.8, 'horn', rot=(-14, 0, 0))
 
 # ---------------- Magna's ball: a baseball cut out of pixels, two burnt seams round it, middle at 0,0,0
 model('fire_pitch')
@@ -86,6 +90,18 @@ for w, q, d in ((12, 8, 8), (8, 12, 8), (8, 8, 12), (11, 11, 6), (6, 11, 11), (1
 for k in range(30):                                                 # the seam of a real baseball: one closed line that visits every side
     T = 4 * math.pi * k / 30; th = math.pi / 2 - (math.pi / 2 - .44) * math.cos(T); ph = T / 2 + .44 * math.sin(2 * T); x, y, z = math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th)
     f = min(6.2 / max(abs(x), abs(y), abs(z)), 6.9); w = 2.5 if k % 2 else 1.7; box(c, x * f, y * f - w / 2, z * f, w, w, w, 'seam')
+
+# the small one of the buckshot
+model('fire_shot')
+c = bone('ball', -1, 0, 0, 0)
+for w, q, d in ((11, 7, 7), (7, 11, 7), (7, 7, 11)): box(c, 0, -q / 2, 0, w, q, d, 'ball')
+for x, y, z in ((3.6, 3.6, 0), (-3.6, 3.6, 1), (3.4, -3.6, 1), (-3.6, -3.4, -1), (0, 3.6, 3.8), (0, -3.8, 3.6), (1, 3.4, -3.8), (-1, -3.6, -3.6)): box(c, x, y - 1.7, z, 3.4, 3.4, 3.4, 'seam')
+
+# ---------------- a link of the soul chain, middle at 0,0,0, long side +z. Pale: the spell gives it its colour
+R['iron'] = ramp('2E2624 6E625A B4A89C EEE6DA FFFFFF')
+model('fire_link')
+c = bone('link', -1, 0, 0, 0)
+for d in (-1, 1): box(c, d * 2.7, -.95, 0, 1.8, 1.9, 9.6, 'iron'); box(c, 0, -.95, d * 5.4, 6, 1.9, 1.9, 'iron')
 
 # ---------------- stones that fly: three kinds, each on its own joint, middle at 0,0,0
 model('fire_rock')

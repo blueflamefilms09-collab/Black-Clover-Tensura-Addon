@@ -129,6 +129,7 @@ Only turns of the six normal player parts.
 | 2.4-4 | comes down hard, palm at the foe (paws close at t 4) | same | turns in, leans forward |
 | 4, 22, 40 | dips a hand's width each time the paws press | same | leans a little more |
 | 51-58 | sinks | sinks | straight |
+The three presses of his hands belong to the paws at 4, 22 and 40 (two paws since the redraw).
 
 ## ignis_columna
 | t | right arm | left arm | body | legs |
@@ -161,3 +162,57 @@ Only turns of the six normal player parts.
 | 14-16 | pulled in, fists | - |
 | 16-18 | thrown down and apart (roar at 17) | upright |
 | end-4 | hang | upright |
+
+# Group 4: Magna and Theresia
+Magna never stands still: hip, shoulder and legs go with every throw.
+
+## exploding_buckshot, grand_slam (bat; swing clip 16 ticks, contact at 8)
+| t | arms | body |
+|---|---|---|
+| 0-4 | both hands on the grip, bat goes back over the right shoulder, ball hangs in the air | turns right, leans back, left foot lifts |
+| 4-6.6 | bat drops behind | left foot steps far forward |
+| 8 | arms straight ahead, CONTACT | hip whips to the left, sinks into the front leg |
+| 8-10 | bat goes right round to behind the left shoulder | leans into it |
+| 10-18 | bat stays there | holds the end of the swing |
+| end-4 | hang | upright |
+
+## prison_kill_buckshot (without bat)
+| t | arms | body |
+|---|---|---|
+| 0 | throwing arm far behind, other arm points | turned away, leans back |
+| 1.4 | arm comes over the top, balls leave | big step |
+| 3-9 | arm swings through down to the left hip | bent deep, back leg flies up |
+| 13-15 | right fist closes in front of him (the cage closes) | rises |
+| 24 | hang | upright |
+
+## soul_chain_deathmatch, flame_rope_binding_formation
+| t | arms | body |
+|---|---|---|
+| 0-1.5 | right arm throws forward from behind | step forward |
+| 5-8 | both hands take hold in front of the belly | leans back, back foot digs in |
+| every 20 | both hands jerk to the hip | turns and leans further back |
+| end-10 | let go | upright |
+
+## gamblers_base_run
+| t | arms | body |
+|---|---|---|
+| 0-4.2 | pump, elbows wide | bent far forward, legs run |
+| 4.4-8 | left arm back, right arm forward for balance | drops into a slide, right leg stretched ahead |
+| 16 | hang | upright |
+
+## flame_lightning_explosive_cannon
+| t | arms | body |
+|---|---|---|
+| 0 | both fists at the right hip | turned right |
+| 1.2 | both fists pushed forward together | deep step |
+| 5-14 | shake and are pushed up a little | slides back, back leg straight |
+| 22 | hang | upright |
+
+## shining_flame_cross (Theresia: one hand, no step)
+| t | arms | body |
+|---|---|---|
+| 0-1.6 | right hand from above straight down | does not move |
+| 2.6-4.4 | a short stroke from left to right | does not move |
+| 6 - end-14 | open hand held out, still | does not move |
+| end-11 | hand lowered: the flames go out | does not move |
+Left hand rests on the back the whole time.
