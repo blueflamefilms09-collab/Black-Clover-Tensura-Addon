@@ -106,7 +106,7 @@ final class Veil {
     static void tear(MagicMesh m, float sx, float sy, float sz, float open, float jag, int void0, int void1, int lipA, int lipB, float t, int seed) {
         int c = n; n = 0; if (c < 3 || open < 0.02f) return; float k = clamp(open * 2.5f);
         for (int i = 0; i < c; i++) m.point(X[i], Y[i], Z[i], R[i] * open * 1.9f + 0.12f, alpha(i * 2 < c ? lipA : lipB, 0.34f * k * near(m, X[i], Y[i], Z[i]) * smooth(i * 5f / c) * smooth((c - 1 - i) * 5f / c))); m.blade(SOFT, false, 0, 0.5f, sx, sy, sz);
-        for (int i = 0; i < c; i++) for (int j = -2; j < 3; j++) { float w = lip(i, j < 0 ? -1 : 1, seed, jag) * R[i] * open * (j == 0 ? 0 : Math.abs(j) == 1 ? 0.62f : 1) * (j < 0 ? -1 : 1); node(m, X[i] + sx * w, Y[i] + sy * w, Z[i] + sz * w, alpha(Math.abs(j) == 2 ? void1 : void0, 0.96f * k)); }
+        for (int i = 0; i < c; i++) for (int j = -2; j < 3; j++) { float w = lip(i, j < 0 ? -1 : 1, seed, jag) * R[i] * open * (j == 0 ? 0 : Math.abs(j) == 1 ? 0.62f : 1) * (j < 0 ? -1 : 1); node(m, X[i] + sx * w, Y[i] + sy * w, Z[i] + sz * w, alpha(Math.abs(j) == 2 ? void1 : blend(void0, 0xFF06040A, 0.55f * smooth((0.38f - i / (c - 1f)) * 9)), 0.96f * k)); }
         m.net(SOFT, false, 5);
         for (int i = 0, e = m.some(9, 4); i < e; i++) { float f = 1 + rnd(i, seed + 31) * (c - 3), w = (rnd(i, seed + 32) * 1.3f - 0.65f) * open; int a = (int) f; m.sprite(SOFT, true, X[a] + sx * w * R[a], Y[a] + sy * w * R[a], Z[a] + sz * w * R[a], (0.05f + 0.09f * rnd(i, seed + 33)) * (0.7f + 0.3f * sin(t * 0.5f + i)), 0, alpha(i % 2 == 0 ? lipA : 0xFFFFFFFF, k * near(m, X[a], Y[a], Z[a]))); }
         for (int side = -1; side < 2; side += 2) for (int l = 0; l < 2; l++) { for (int i = 0; i < c; i++) { float w = lip(i, side, seed, jag) * R[i] * open * side; m.point(X[i] + sx * w, Y[i] + sy * w, Z[i] + sz * w, (l == 0 ? 0.11f : 0.035f) * (0.35f + 0.65f * sin(PI * i / (c - 1f))) * (0.6f + 0.4f * Math.min(1.6f, R[i] * 2)), alpha(l == 0 ? side < 0 ? lipA : lipB : 0xFFFFFFFF, k * near(m, X[i], Y[i], Z[i]))); } m.ribbon(SOFT, l == 1, 0, 0.5f); }
@@ -114,8 +114,8 @@ final class Veil {
     private static float lip(int i, int side, int seed, float jag) { return 1 + jag * (rnd(i * 2 + (side > 0 ? 1 : 0), seed) * 1.5f - 0.6f) * (i % 2 == 0 ? 1 : -0.7f); }
     /** A standing tear: {@code h} high from y up, {@code w} wide to each side, seen across (sx, sz); leaning by {@code lean}. */
     static void gate(MagicMesh m, float x, float y, float z, float h, float w, float lean, float sx, float sz, float open, int void0, int void1, int lipA, int lipB, float t, int seed) {
-        n = 0; int c = 13; for (int i = 0; i < c; i++) { float f = i / (c - 1f), o = 2 * f - 1, b = 0.10f * h * (rnd(i, seed + 7) - 0.5f) * (1 - o * o); to(x + sx * (lean * o * h * 0.5f + b), y + h * f, z + sz * (lean * o * h * 0.5f + b), w * (float) Math.pow(Math.max(0, 1 - o * o), 0.75)); }
-        tear(m, sx, 0, sz, open, 0.45f, void0, void1, lipA, lipB, t, seed);
+        n = 0; int c = 13; for (int i = 0; i < c; i++) { float f = i / (c - 1f), o = 2 * f - 1, b = 0.05f * h * (rnd(i, seed + 7) - 0.5f) * (1 - o * o); to(x + sx * (lean * o * h * 0.5f + b), y + h * f, z + sz * (lean * o * h * 0.5f + b), w * (float) Math.pow(Math.max(0, 1 - o * o), 0.75)); }
+        tear(m, sx, 0, sz, open, 0.26f, void0, void1, lipA, lipB, t, seed);
     }
 
     /** What the caster sees of something that surrounds them: runs of magic at both edges of the view, the middle stays free. {@code k} how strong, colours for the left and the right. */
@@ -128,5 +128,20 @@ final class Veil {
         for (int s = -1; s < 2; s += 2) for (int i = 0; i < 3; i++) { float a = s * (0.74f + 0.13f * i + 0.03f * sin(t * 0.07f + i * 2 + s)), d = 2.7f + 0.25f * i, q = 0.55f + 0.45f * sin(t * 0.11f + i * 2.1f + s); n = 0;
             for (int j = 0; j <= 10; j++) { float f = j / 10f, w = a + s * 0.10f * sin(f * 5 + t * 0.13f + i * 1.9f + seed); to(cos(w) * d, y - 1.35f + 2.8f * f, sin(w) * d, (0.10f + 0.10f * q) * sin(PI * clamp(0.06f + 0.9f * f))); }
             flow(m, s < 0 ? deepA : deepB, s < 0 ? mainA : mainB, core, k * (0.55f + 0.45f * q), k * (0.35f + 0.5f * q), -t * 0.05f); }
+    }
+
+    /** The painted tiles every sheet of these magics has at the same place. */
+    static final int STONE = 0, SOD = 1, EARTH = 2, OWN = 3;
+    private static final float[] Q = new float[20]; private static final int[] C = new int[4];
+    /** A firm block of the ground, turned by yaw and tipped by tip; it shrinks away before the camera. */
+    static void block(MagicMesh m, int kit, float x, float y, float z, float half, float yaw, float tip, int tile, int lid) {
+        half *= MagicArt.debris(m, x, y, z); if (half < 0.02f) return; float c = cos(yaw), s = sin(yaw), a = cos(tip), b = sin(tip), Yx = -c * b, Yy = a, Yz = -s * b, Xx = c * a, Xy = b, Xz = s * a, Zx = Xy * Yz - Xz * Yy, Zy = Xz * Yx - Xx * Yz, Zz = Xx * Yy - Xy * Yx;
+        for (int i = 0; i < 6; i++) { int g = i / 2; float e = i % 2 * 2 - 1, nx = (g == 0 ? Xx : g == 1 ? Yx : Zx) * e, ny = (g == 0 ? Xy : g == 1 ? Yy : Zy) * e, nz = (g == 0 ? Xz : g == 1 ? Yz : Zz) * e; if (nx * (m.eye(0) - x) + ny * (m.eye(1) - y) + nz * (m.eye(2) - z) <= half) continue;
+            int t = i == 3 ? lid : tile, l = (int) (255 * (0.60f + 0.40f * clamp(0.45f + 0.5f * ny + 0.25f * nx + 0.12f * nz))), col = 0xFF000000 | l << 16 | l << 8 | l;
+            for (int k = 0; k < 4; k++) { float p = k == 1 || k == 2 ? 1 : -1, q = k > 1 ? 1 : -1, A = g == 0 ? e : p, B = g == 1 ? e : q, D = g == 2 ? e : g == 0 ? p : q; Q[k * 5] = x + (Xx * A + Yx * B + Zx * D) * half; Q[k * 5 + 1] = y + (Xy * A + Yy * B + Zy * D) * half; Q[k * 5 + 2] = z + (Xz * A + Yz * B + Zz * D) * half; Q[k * 5 + 3] = (64.5f + 32 * (t % 2) + 31 * (p + 1) / 2) / 512; Q[k * 5 + 4] = (256.5f + 32 * (t / 2) + 31 * (1 - q) / 2) / 512; C[k] = col; } m.face(kit, false, Q, C); }
+    }
+    /** A run of magic on an arc from one place to another, {@code high} over the straight line, from {@code q0} to {@code q1} of the way; it winds a little. */
+    static void arc(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, float high, float q0, float q1, float w, float wind, int deep, int main, int core, float k, float t) {
+        q0 = clamp(q0); q1 = clamp(q1); if (q1 - q0 < 0.01f) return; n = 0; for (int i = 0; i <= 14; i++) { float g = i / 14f, f = mix(q0, q1, g), b = sin(PI * f), a = f * 9 + t * 0.2f; to(mix(x0, x1, f) + wind * cos(a) * b * 0.4f, mix(y0, y1, f) + high * 4 * f * (1 - f) + wind * sin(a) * b, mix(z0, z1, f) + wind * cos(a) * b, w * (0.25f + 0.75f * g)); } flow(m, deep, main, core, 0, k, -t * 0.1f);
     }
 }
