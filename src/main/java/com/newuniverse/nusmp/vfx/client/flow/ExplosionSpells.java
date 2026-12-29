@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.flow;
 
+import com.newuniverse.nusmp.vfx.WardCores;
 import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
@@ -296,10 +297,9 @@ final class ExplosionSpells extends MagicArt {
         motes(m, t, 0, 0, r, 1.4f, m.some(30, 14), left, 859);
     }
     /** Blast Ward: seven glowing cores in black crust hover loosely round the caster, no two alike. One that something comes near goes off, away from the caster; the rest burn out at the end and crumble. */
-    static final float[] off = {999, 999, 999, 999, 999, 999, 999};            // the tick each one went off; the game fills it in before it draws
-    static float wardWay(int i, float t) { return TAU * (i + 0.5f * rnd(i, 860)) / off.length + 0.006f * t * (0.7f + 0.8f * rnd(i, 861)) + 0.30f * sin(0.031f * t * (1 + rnd(i, 862)) + 2 * i); }
-    private static void ward(MagicMesh m, float t, float dur) {
-        for (int i = 0; i < off.length; i++) { float w = rnd(i, 863), at = 0.8f * i, in = ease((t - at + 1) / 7), b = t - off[i], end = clamp((t - dur + 16 - 6 * w) / 9), now = b > 0 ? off[i] : t, a = wardWay(i, now), R = (1.22f + 0.36f * (0.5f + 0.5f * sin(0.043f * now + 1.7f * i))) * (0.3f + 0.7f * in), ahead = Math.max(0, cos(a)), s = (0.095f + 0.070f * w) * (0.4f + 0.6f * in), Y = 1.12f + 0.40f * rnd(i, 864) - 0.65f * smooth((ahead - 0.86f) * 8) + 0.09f * sin(0.11f * now + 3 * i), x = cos(a) * R, z = sin(a) * R; if (t < at - 1) continue;
+    private void ward(MagicMesh m, float t, float dur) {
+        float went = WardCores.TICKS - dur; int cores = went > 0 ? tint : 0; t += went; dur = WardCores.TICKS;      // sent again when a core went off, for the ticks that are left
+        for (int i = 0; i < WardCores.COUNT; i++) { float off = !WardCores.gone(cores, i) ? 999 : i == WardCores.last(cores) ? went : -99, w = rnd(i, 863), at = 0.8f * i, in = ease((t - at + 1) / 7), b = t - off, end = clamp((t - dur + 16 - 6 * w) / 9), now = b > 0 ? off : t, a = WardCores.way(i, now), R = (1.22f + 0.36f * (0.5f + 0.5f * sin(0.043f * now + 1.7f * i))) * (0.3f + 0.7f * in), ahead = Math.max(0, cos(a)), s = (0.095f + 0.070f * w) * (0.4f + 0.6f * in), Y = 1.12f + 0.40f * rnd(i, 864) - 0.65f * smooth((ahead - 0.86f) * 8) + 0.09f * sin(0.11f * now + 3 * i), x = cos(a) * R, z = sin(a) * R; if (t < at - 1) continue;
             if (b > 0) { if (b > 14) continue;                                  // it goes off outwards: a jet, not a ball
                 float X = cos(a), Z = sin(a), up = 0.12f; for (int k = -1; k < 2; k++) { float c = cos(a + 0.33f * k), d = sin(a + 0.33f * k), l = (1.1f + 0.7f * rnd(k + 4, 867 + i)) * ease(b / 3); finger(m, x, Y, z, c * l, up * l * (1 + k), d * l, 0.30f, (k + 4) % 3, 1 - smooth((b - 2) / 5)); }
                 for (int k = 0; k < 7; k++) { float v = rnd(k, 870 + i), g = a + 0.75f * (rnd(k, 877 + i) - 0.5f), l = (0.25f + 1.45f * v) * ease(b / 4), h = 0.17f + 0.20f * v, hot = 1 - smooth((b - 1 - v) / 2); float px = x + cos(g) * l, py = Y + 0.5f * (rnd(k, 884 + i) - 0.4f) * ease(b / 4) + 0.025f * b, pz = z + sin(g) * l; if (hot < 0.85f) smoke(m, px, py, pz, h * (1 + 0.05f * b), i + k, blend(0xFFFFB870, WHITE, clamp(b / 3)), 1 - smooth((b - 3 - 4 * v) / 6)); if (hot > 0.03f) fire(m, px, py, pz, h * 1.05f, i + k, WHITE, hot); }

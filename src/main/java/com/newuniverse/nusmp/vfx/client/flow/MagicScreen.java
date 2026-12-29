@@ -20,7 +20,7 @@ public final class MagicScreen {
     private static float strength;
 
     /** Written by the client config only. */
-    public static void set(boolean value) { on = value; }
+    public static void set(boolean value) { on = value; MirrorSpells.GLARE = value ? 1 : 0; ExplosionSpells.flash = value; }
 
     public static void tick(VfxInstance inst) {
         if (SpellArts.row(inst.payload.seed()) == null) return;

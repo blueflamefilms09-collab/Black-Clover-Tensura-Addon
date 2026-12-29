@@ -390,6 +390,7 @@ public class ElementBook extends GrimoireBook {
         if (owner.level().getGameTime() < i.getOrCreateTag().getLong("ThornsUntil") && source.getEntity() instanceof LivingEntity att
                 && att != owner && !source.is(net.minecraft.world.damagesource.DamageTypes.THORNS)) {
             att.hurt(owner.damageSources().thorns(owner), 2f);
+            if (owner instanceof ServerPlayer p) com.newuniverse.nusmp.book.pages15.BlastWard.struck(i, p, att, color);
         }
         return true;
     }

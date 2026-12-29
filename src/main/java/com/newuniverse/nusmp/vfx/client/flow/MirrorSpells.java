@@ -6,7 +6,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /**
  * Mirror Magic as Gauche fights with it: oval mirrors in gold-bronze frames that float beside him, and straight white rays with a lilac edge that fold sharply at every glass.
- * real_double, full_reflection and mirrors_meteorite have no line in the table yet: trading places, a mirror that turns with the look and the fall before the hit are not sent.
+ * full_reflection has no line in the table yet: it needs a mirror that turns with the look.
  */
 final class MirrorSpells extends MagicArt {
     private static final String[] PAGES = {"reflect_ray", "reflect_refrain", "large_reflect_ray", "real_double", "double_reflect_refrain", "full_reflection", "mirrors_brigade", "reflect_iris", "mirrors_meteorite", "large_reflect_refrain"};
@@ -23,7 +23,7 @@ final class MirrorSpells extends MagicArt {
         ground(spell == 4 || spell == 0 && dur > 20 ? -1.47f : -1.62f); ox = spell == 0 && dur <= 20 ? 1.3f : spell == 2 ? 1.2f : 0;
         switch (spell) { case 0 -> { if (dur > 20) shoulder(m, t, dur); else shot(m, t, len, p); } case 1 -> fold(m, t, 0, 0, len); case 2 -> large(m, t, dur, len, p); case 4 -> twice(m, t, dur, len); case 5, 6 -> thrown(m, t, 0, len, p); case 7 -> gaze(m, t, dur, len); case 9 -> lane(m, t, dur, len); default -> { return false; } } return true; }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { ground(0.03f); switch (spell) { case 1 -> fan(m, t, dur); case 5 -> wall(m, t, dur); case 6 -> brigade(m, t, dur, r); case 8 -> marked(m, t, dur, r); default -> { return false; } } return true; }
-    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { ground(spell == 1 ? -1.62f : -0.97f); switch (spell) { case 1 -> fold(m, t, -1.6f, -0.12f, 7); case 3 -> step(m, dur < 30 ? t + 9 : t, dur < 30 ? dur + 9 : dur); case 5, 6 -> thrown(m, t, 0.4f, 6, p); case 8 -> fall(m, dur < 30 ? t + 8 : t, p); default -> { return false; } } return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { ground(spell == 1 ? -1.62f : -0.97f); switch (spell) { case 1 -> fold(m, t, -1.6f, -0.12f, 7); case 3 -> step(m, dur < 30 ? t + 9 : t, dur < 30 ? dur + 9 : dur); case 5, 6 -> thrown(m, t, 0.4f, 6, p); case 8 -> fall(m, t, p); default -> { return false; } } return true; }
 
     // ------------------------------------------------------------------ the mirror
     private static final int SIDES = 10; private static final float[] OVAL = new float[SIDES * 2], Q = new float[20], F = new float[10]; private static final int[] C = new int[4];

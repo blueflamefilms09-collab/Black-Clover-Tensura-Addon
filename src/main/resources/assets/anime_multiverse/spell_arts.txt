@@ -142,12 +142,14 @@ bull_thrust ANTI_MAGIC_SLASH=cast:23
 infinite_slash_equinox ANTI_MAGIC_SLASH=cast:34
 @ mirror book_mirror
 reflect_ray MIRROR_FX1=cast +cast@24:30 !prop
-reflect_refrain MIRROR_FX3=frontburst +front@0:80 !prop
+reflect_refrain MIRROR_FX3=hide +front@0:80 !prop
 large_reflect_ray MIRROR_RAY=cast:20
 double_reflect_refrain MIRROR_ARRAY=hide MIRROR_RAY=hide MIRROR_SHATTER=hide +cast@18:22
 mirrors_brigade MIRROR_FRAME=zone*3.57 MIRROR_ARRAY=hide MIRROR_SHATTER=hide
 reflect_iris MIRROR_FX2=hide MIRROR_FX1=cast:60 !prop
 large_reflect_refrain MIRROR_RAY=cast
+real_double MIRROR_STEP=hide !prop
+mirrors_meteorite MIRROR_FX3=hide !prop
 @ yami book_dark
 death_thrust DARKFX_CAST=cast:36 DARKFX_BURST=hide
 iai_slash DARKFX_CAST=cast:32 DARKFX_BURST=hide

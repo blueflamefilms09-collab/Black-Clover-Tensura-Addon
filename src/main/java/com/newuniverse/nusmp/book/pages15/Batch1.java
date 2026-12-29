@@ -70,7 +70,7 @@ public final class Batch1 {
                 Pages15Kit.mid("cluster_bomb", "Cluster Bomb",
                         volley(Tier.MID, 4, false, VfxShape.FLAME_TRAIL, ignite(2))).withCooldown(220),
                 Pages15Kit.mid("blast_ward", "Blast Ward",
-                        empower(Tier.MID, 200, true, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.ABSORPTION, 200, 1))).withCooldown(360),
+                        BlastWard.ward(empower(Tier.MID, 200, true, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.ABSORPTION, 200, 1)))).withCooldown(360),
                 Pages15Kit.mid("blast_leap", "Blast Leap",
                         cast(Tier.MID, c -> leap(c, 0.85, 1.1, 3.5, VfxShape.FLAME_EXPLOSION, knock(0.8)))).withCooldown(180).withAnim("up"),
                 Pages15Kit.zone("carpet_blast", "Carpet Blast",
