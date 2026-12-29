@@ -1158,7 +1158,7 @@ prism_beam CRYSTAL_FX1=cast CRYSTAL_FX3=burst
 shatter_burst CRYSTAL_FX1=cast CRYSTAL_FX3=burst
 crystal_cage CRYSTAL_FX1=cast CRYSTAL_FX2=zone
 prism_step CRYSTAL_FX1=cast:18
-crystal_scope CRYSTAL_FX3=front:40
+crystal_scope CRYSTAL_FX3=front:400
 crystal_armor CRYSTAL_FX3=zone:30
 crystal_garden CRYSTAL_FX2=zone CRYSTAL_FX3=burst
 prism_dome CRYSTAL_FX2=zone CRYSTAL_FX3=burst
