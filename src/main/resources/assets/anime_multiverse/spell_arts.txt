@@ -151,3 +151,11 @@ blade_flurry SWORD_FX1=hide MAGIC_CIRCLE=hide +run@4>:26
 sword_step SWORD_FX1=hide MAGIC_CIRCLE=hide +run@6:28 +run@6>*0.5:26
 crescent_wave SWORD_FX1=hide SWORD_FX3=hide MAGIC_CIRCLE=hide +run@24>:34
 rising_cleave SWORD_FX1=hide MAGIC_CIRCLE=hide +run@4.5>:26
+@ anti_magic book_anti_magic
+black_divider ANTI_MAGIC_SLASH=cast:24
+black_hurricane ANTI_MAGIC_SLASH=hide MAGIC_CIRCLE=hide +zone*4.6:50
+infinite_slash ANTI_MAGIC_SLASH=cast:22
+demon_slayer_slash ANTI_MAGIC_SLASH=cast:22
+black_meteorite ANTI_MAGIC_SLASH=cast:23
+bull_thrust ANTI_MAGIC_SLASH=cast:23
+infinite_slash_equinox ANTI_MAGIC_SLASH=cast:34
