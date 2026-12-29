@@ -1,12 +1,18 @@
 package com.newuniverse.nusmp.prop;
 
 import com.newuniverse.nusmp.book.TreeKit;
+import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
+import com.newuniverse.nusmp.vfx.VfxSpawn;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * 1.93.0 Mud Magic: the server behaviours of PropKind.MUD_1 (variant = low byte of the param; painter client.prop.MudPropPainter):
@@ -19,15 +25,21 @@ import net.minecraft.world.phys.Vec3;
 public final class MudProps {
     private MudProps() {}
 
+    /** The page that made one, so that its later blows and its end show that page's look. Weak: one that is unloaded never ends. Server thread only. */
+    private static final Map<MagicPropEntity, SpellArts.Cast> PAGE = new WeakHashMap<>();
+
     public static void init() {
         MagicProps.register(PropKind.MUD_1, new MagicProps.Behavior() {
             @Override public void init(MagicPropEntity e, ServerLevel sl) {
+                SpellArts.Cast page = SpellArts.now();
+                if (page != null) PAGE.put(e, page);
+                if ((e.param() & TreeProps.VARIANT) == 1) VfxSpawn.extra(sl, page, SpellLooks.BURST, null, e.position(), 8, 1);      // the new look warns before the spout bursts, as the old model does
                 float s = e.scale();
                 if ((e.param() & TreeProps.VARIANT) == 0) { e.setSize(1.8f * s, 3.4f * s); e.setHittable(80); } else e.setSize(1.6f * s, 2.8f * s);
             }
-            @Override public void tick(MagicPropEntity e, ServerLevel sl) { if ((e.param() & TreeProps.VARIANT) == 0) golem(e, sl); else spout(e, sl); }
+            @Override public void tick(MagicPropEntity e, ServerLevel sl) { SpellArts.during(PAGE.get(e), () -> { if ((e.param() & TreeProps.VARIANT) == 0) golem(e, sl); else spout(e, sl); return true; }); }
             @Override public void end(MagicPropEntity e, ServerLevel sl) {
-                if ((e.param() & TreeProps.VARIANT) == 0) TreeProps.burst(e, sl, VfxShape.MUD_FX3, 1.1f);
+                SpellArts.during(PAGE.remove(e), () -> { if ((e.param() & TreeProps.VARIANT) == 0) TreeProps.burst(e, sl, VfxShape.MUD_FX3, 1.1f); return true; });
                 TreeKit.unbind(e);
             }
         });
