@@ -1178,3 +1178,12 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 
 ## List: which armour pages really dress the player
 - `docs/owner/grimoires/armour_pages.md` (list only, nothing changed): 21 pages, the Spirit Dives and Nacht's Unite modes dress the player; 36 pages promise a suit and draw none; Ideal Closer is the clearest gap. Four proposals wait for the owner.
+
+## Four guard pages wear what the anime shows (`book/DressedPages`)
+- **REPLACED (only the picture):** Ideal Closer wears the finished corundum suit, Mars's Mineral guard (Nemean Armor) the finished mineral suit, Rhinoceros Armor a see-through rhinoceros of aura round the body, Unite Canis x Equus the wolf's head and claws on the heavy plate. The suit lies over the worn armour and lasts **exactly as long as the protection already did** (20, 9, 12 and 15 seconds). Strength, cost and recharge are unchanged.
+- **KEPT:** Gem Plate Armour and its look. A worn spell armour (Flame Armour, ...) stays the one that shows.
+- Comes back after a relog or in a new dimension for the time that is left; gone on death.
+- What 3 / 15 minutes would change: table in `armour_pages.md`, part 5. Not switched on.
+- The rhinoceros is the summoned one of the mod; a model of its own can replace it later.
+- Setting `dressCanonPages` (`armour-times-server.toml`, false = the old flash). Admin `/multiverse armour dress <player> <page> <seconds>`. Self-test `armourtime.dressed`.
+- **Cost:** one small packet per cast to nearby players; one suit per player, the rhinoceros is 89 cubes. Seen only in a drawing outside the game (`docs/previews/dressed_pages.png`), not in a game.

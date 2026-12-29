@@ -138,6 +138,7 @@ DEVIL_PARTS = {
     "DEVIL_CANIS": ["canis_head", "canis_body", "canis_arm_r", "canis_arm_l"],
     "DEVIL_FELIS": ["felis_head", "felis_body", "felis_arm_r", "felis_arm_l", "felis_leg_r", "felis_leg_l"],
     "DEVIL_GALLUS": ["gallus_head", "gallus_body", "gallus_arm_r", "gallus_arm_l"],
+    "DEVIL_CANIS_EQUUS": ["canis_head", "equus_body", "canis_arm_r", "canis_arm_l", "equus_leg_r", "equus_leg_l"],
 }
 
 

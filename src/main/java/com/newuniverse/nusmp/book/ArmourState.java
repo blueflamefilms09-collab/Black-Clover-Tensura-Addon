@@ -57,9 +57,9 @@ public final class ArmourState {
         AttributeEvents.playerTick(ArmourState::tick);
         AttributeEvents.death(e -> { if (e.getEntity() instanceof ServerPlayer p) end(p, ArmourRules.Drop.DEATH); });
         AttributeEvents.logout(ArmourState::onLogout);
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) onLogin(p); });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { onLogin(p); DressedPages.sync(p); } });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) onRespawn(p, e.isEndConquered()); });
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) sync(p, held(p)); });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { sync(p, held(p)); DressedPages.sync(p); } });
     }
 
     // ------------------------------------------------------------------ reading the state
@@ -102,6 +102,7 @@ public final class ArmourState {
     public static void putOn(ServerPlayer p, ArmourPolicy.Entry e, int style, boolean form, float stage) {
         ArmourRules.Held old = held(p);
         if (old != null) removeBonus(p);
+        DressedPages.clear(p);                                                // one suit at a time: the one put on now is the one that shows
         boolean look = !e.aura().isEmpty() && (!form || e.formAura());
         CompoundTag a = new CompoundTag();
         a.putString("M", e.magic());
@@ -193,11 +194,11 @@ public final class ArmourState {
     }
 
     /** The render layer of the player changes; a fake player (self-tests, other mods) has no connection: the server table is written, there is nothing to send. */
-    private static void auraSet(ServerPlayer p, Aura a, int ticks, int style) {
+    static void auraSet(ServerPlayer p, Aura a, int ticks, int style) {
         try { PlayerAuras.set(p, a, ticks, style); } catch (NullPointerException noConnection) { /* see above */ }
     }
 
-    private static void auraClear(ServerPlayer p, Aura a) {
+    static void auraClear(ServerPlayer p, Aura a) {
         try { PlayerAuras.clear(p, a); } catch (NullPointerException noConnection) { /* see above */ }
     }
 

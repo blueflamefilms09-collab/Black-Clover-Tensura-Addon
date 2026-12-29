@@ -158,6 +158,25 @@ class ArmourPolicyTest {
     }
 
     @Test
+    void aGuardPageShowsItsSuitWithoutBecomingASpellArmour() throws IOException {
+        ArmourPolicy p = policy();
+        Set<String> pages = allPageIds();
+        String modes = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/blackclover/ModeArmor.java"));
+        String auras = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/aura/Aura.java"));
+        for (ArmourPolicy.Entry e : p.entries().values())
+            for (var l : e.lookPages().entrySet()) {
+                assertTrue(pages.contains(l.getKey()), e.magic() + ": " + l.getKey() + " is not a page of any book");
+                assertEquals(ArmourPolicy.Instruction.NONE, p.forCast(e.magic(), l.getKey()), "a look brings no stats and no upkeep");
+                assertTrue(p.dresses(e.magic(), l.getKey()));
+                assertTrue(l.getValue().overlay().isEmpty() || modes.contains(l.getValue().overlay()), l.getValue().overlay());
+                assertTrue(l.getValue().aura().isEmpty() || java.util.regex.Pattern.compile("\\b" + l.getValue().aura() + "\\b").matcher(auras).find(), l.getValue().aura());
+            }
+        assertEquals("CORUNDUM", p.look("CORUNDUM", "ideal_closer").aura());
+        assertNull(p.look("AIR", "attribute_guard"), "only Mars's guard is worn in the story");
+        assertFalse(p.dresses("MIRROR", "glass_garb"));
+    }
+
+    @Test
     void aCastOfANonArmourPageReturnsNoAuraInstruction() throws IOException {
         ArmourPolicy p = policy();
         // the bolts and zones that used to equip the armour: they answer NONE for the magic they belong to

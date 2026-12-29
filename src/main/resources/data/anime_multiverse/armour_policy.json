@@ -253,7 +253,12 @@
     "unite_felis"
    ],
    "new_pages": ["dark_hunting_ground", "atonement_monument"],
-   "canon": "Nacht Faust's Devil Unite modes with his devils (Slotos, Gimodelo, Plumede, Walgner): a body-wide transformation with its own armour overlay. The Unite pages (shadow.UniteState, blackclover.ModeArmor) are the explicit form pages and are left as they are."
+   "canon": "Nacht Faust's Devil Unite modes with his devils (Slotos, Gimodelo, Plumede, Walgner): a body-wide transformation with its own armour overlay. The Unite pages (shadow.UniteState, blackclover.ModeArmor) are the explicit form pages and are left as they are.",
+   "look_pages": {
+    "unite_canis_equus": {
+     "overlay": "DEVIL_CANIS_EQUUS"
+    }
+   }
   },
   "POISON": {
    "kind": "NONE",
@@ -318,7 +323,13 @@
     "upkeep": 0.004
    },
    "new_pages": ["bear_claw", "cheetah_charge", "rhinoceros_armor"],
-   "canon": "Beast Magic: Rhinoceros Armor (repo wiki spell page): a magic aura in the shape of a rhinoceros round the body, able to stop powerful impacts; the Beast spells (Bear Claw, Cheetah Charge ...) are animal forms. Primal Beast Form is the explicit page (sneak: the great beast)."
+   "canon": "Beast Magic: Rhinoceros Armor (repo wiki spell page): a magic aura in the shape of a rhinoceros round the body, able to stop powerful impacts; the Beast spells (Bear Claw, Cheetah Charge ...) are animal forms. Primal Beast Form is the explicit page (sneak: the great beast).",
+   "look_pages": {
+    "rhinoceros_armor": {
+     "aura": "BEAST",
+     "style": 2
+    }
+   }
   },
   "BONE": {
    "kind": "NONE",
@@ -421,7 +432,10 @@
     "SLASH"
    ],
    "shimmer": "SLASH_BLADES",
-   "canon": "Slash Magic (Jack the Ripper): jagged slashes of green mana; the forearm blades are a following effect again, not an armour."
+   "canon": "Slash Magic (Jack the Ripper): jagged slashes of green mana; the forearm blades are a following effect again, not an armour.",
+   "look_pages": {
+    "forearm_blades": {}
+   }
   },
   "COMPASS": {
    "kind": "NONE",
@@ -502,7 +516,10 @@
   "BRIAR": {
    "kind": "NONE",
    "new_pages": ["blue_rose_paradise", "scarlet_braided_spear"],
-   "canon": "Briar Magic: the Queen of Briars wears a dress and crown of briars (repo wiki), but the mod has no briar armour painter (client.aura.BriarAura is an empty stub); if one is built it becomes a TOGGLE on Queen of Briars (follow-up)."
+   "canon": "Briar Magic: the Queen of Briars wears a dress and crown of briars (repo wiki), but the mod has no briar armour painter (client.aura.BriarAura is an empty stub); if one is built it becomes a TOGGLE on Queen of Briars (follow-up).",
+   "look_pages": {
+    "queen_of_briars": {}
+   }
   },
   "CHERRY_BLOSSOM": {
    "kind": "NONE",
@@ -534,7 +551,13 @@
     "attack": 0.05,
     "upkeep": 0.005
    },
-   "canon": "Corundum Magic: Ideal Closer (repo wiki spell page): the user's body is completely covered by corundum with a Y-shaped opening for eyes and mouth; the armour takes a larger humanoid shape. Gem Plate Armour is the explicit armour page (a crystal crown and wings of shards once mastered)."
+   "canon": "Corundum Magic: Ideal Closer (repo wiki spell page): the user's body is completely covered by corundum with a Y-shaped opening for eyes and mouth; the armour takes a larger humanoid shape. Gem Plate Armour is the explicit armour page (a crystal crown and wings of shards once mastered).",
+   "look_pages": {
+    "ideal_closer": {
+     "aura": "CORUNDUM",
+     "style": 0
+    }
+   }
   },
   "BRONZE": {
    "kind": "NONE",
@@ -607,7 +630,13 @@
    ],
    "shimmer": "EARTHFAM_ZONE",
    "new_pages": ["laevateinn"],
-   "canon": "No worn armour or transformation exists for this attribute in the anime; its spells are shots, zones, constructs and summons."
+   "canon": "Mineral Magic makes ore shapes; only Mars's Nemean Armor (the guard page) is worn, for as long as it protects.",
+   "look_pages": {
+    "attribute_guard": {
+     "aura": "WIKI",
+     "style": 3
+    }
+   }
   },
   "MODIFICATION": {
    "kind": "NONE",

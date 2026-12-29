@@ -118,7 +118,7 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
             case LIGHTNING_GOD -> lightning(c, m);
             case VALKYRIE -> valkyrie(c, m);
             // 1.43.0: Nacht Faust's Devil Unite armours are GeoLite models attached to the same bones (client.shadow.DevilOverlay)
-            case DEVIL_EQUUS, DEVIL_CANIS, DEVIL_FELIS, DEVIL_GALLUS ->
+            case DEVIL_EQUUS, DEVIL_CANIS, DEVIL_FELIS, DEVIL_GALLUS, DEVIL_CANIS_EQUUS ->
                     com.newuniverse.nusmp.client.shadow.DevilOverlay.draw(mode, pose, buffers, light, m, now, k, limbSwingAmount);
             default -> { }
         }

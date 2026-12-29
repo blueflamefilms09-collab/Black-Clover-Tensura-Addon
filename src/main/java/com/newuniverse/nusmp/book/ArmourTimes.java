@@ -36,7 +36,7 @@ public final class ArmourTimes {
     static final String LIMIT = "L";
 
     private static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue ENABLED;
+    private static final ModConfigSpec.BooleanValue ENABLED, DRESS;
     private static final ModConfigSpec.IntValue NORMAL, MASTERED;
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -45,11 +45,15 @@ public final class ArmourTimes {
                 .define("timed", true);
         NORMAL = b.comment("Seconds a spell armour lasts.").defineInRange("seconds", ArmourTimeRules.NORMAL_SECONDS, 1, 86400);
         MASTERED = b.comment("Seconds it lasts with a mastered grimoire (75% mastery).").defineInRange("secondsMastered", ArmourTimeRules.MASTERED_SECONDS, 1, 86400);
+        DRESS = b.comment("Pages whose magic is worn in the story (Ideal Closer, Rhinoceros Armor, the Mineral guard, Unite Canis x Equus) show the suit while their protection lasts. false = only the old flash.")
+                .define("dressCanonPages", true);
         b.pop();
         SPEC = b.build();
     }
 
     static boolean on() { return read(ENABLED); }
+
+    static boolean dress() { return read(DRESS); }
 
     private static <T> T read(ModConfigSpec.ConfigValue<T> v) {
         try { return v.get(); } catch (IllegalStateException notLoaded) { return v.getDefault(); }
@@ -58,6 +62,7 @@ public final class ArmourTimes {
     public static void init(ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, SPEC, "anime_multiverse/armour-times-server.toml");
         SelfTests.register("armourtime.forms", ArmourTimes::selfTest);
+        SelfTests.register("armourtime.dressed", DressedPages::selfTest);
     }
 
     // ---------------------------------------------------------------- the limit
@@ -124,10 +129,11 @@ public final class ArmourTimes {
                 : Component.translatableWithFallback("anime_multiverse.armour_time.seconds", "%s seconds", seconds);
     }
 
-    // ---------------------------------------------------------------- admin: /multiverse armour left <player> | set <player> <seconds>
+    // ---------------------------------------------------------------- admin: /multiverse armour left <player> | set <player> <seconds> | dress <player> <page> <seconds>
     public static LiteralArgumentBuilder<CommandSourceStack> node() {
         return Commands.literal("armour").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("left").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> left(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), -1))))
+                .then(DressedPages.node())
                 .then(Commands.literal("set").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("seconds", IntegerArgumentType.integer(1, 86400))
                         .executes(ctx -> left(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "seconds"))))));
     }
