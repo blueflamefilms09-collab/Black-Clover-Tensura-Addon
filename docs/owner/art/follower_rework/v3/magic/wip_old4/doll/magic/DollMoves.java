@@ -275,16 +275,13 @@ final class DollMoves {
             float x = at[0], y = at[1], z = at[2], dx = at[3], dy = at[4], dz = at[5]; look(dx, dy, dz, 0, 1, 0); float X = sx, Z = sz, Y = sy;
             for (int i = 0; i < 5; i++) { float a = (i - 2) * 0.40f * open, c = cos(a), s = sin(a), b = 0.25f; look(dx * c + X * s, dy * c + Y * s, dz * c + Z * s, ux, uy, uz); hot = 0.5f * span(t, 10.5f, 12, 14, 20); tone = PALE; show(m, DollModels.FIN, x - dx * b, y - dy * b, z - dz * b, (0.95f + 0.25f * (2 - Math.abs(i - 2))) * (0.35f + 0.65f * open) * great); }
         }
-        // 2 the cut: one great blade of light bent round her from low on her right to high on her left, hollow like a bowl: gold with a porcelain edge, blue where it thins out
+        // 2 the cut: the way of the halberd's edge, a crescent that starts low on her right, dips before her and ends high on her left: thin, pointed at both ends, a white edge, gold behind it, blue where it thins out
         float cut = span(t, 10.4f, 11.6f, 16.5f, 24);
         if (cut > 0.02f) {
-            float to = mix(-1.9f, 1.5f, ease((t - 10.2f) / 4.2f)), from = mix(-1.9f, 0.5f, smooth((t - 14) / 9)); final int N = 16;
-            for (int j = 0; j <= N; j++) { float f = j / (float) N, a = mix(from, to, f), g = cut * smooth(f * 1.6f), wide = (1 - 0.55f * (1 - f) * (1 - f)) * (float) Math.sqrt(Math.max(0, 1 - Math.pow(f, 5))); for (int h = 0; h < 4; h++) { float r = h == 0 ? 5.05f - 3.9f * wide : h == 1 ? 5.05f - 2.1f * wide : h == 2 ? 5.05f - 0.33f * wide : 5.05f; m.node(sin(a) * r, bowl(a, r), cos(a) * r, 0.5f, 0.5f, alpha(h == 0 ? NAVY : h == 1 ? 0xFF1C5CD8 : 0xFFFFA516, g * (h == 0 ? 0 : h == 1 ? 0.62f : 0.95f))); } }
+            float to = mix(-1.95f, 1.60f, ease((t - 10.2f) / 4.2f)), from = mix(-1.95f, 0.2f, smooth((t - 15) / 9)); final int N = 24;
+            for (int j = 0; j <= N; j++) { float f = j / (float) N, a = mix(from, to, f), wide = blade(f); for (int h = 0; h < 4; h++) { float r = REACH - wide * (h == 0 ? 2.5f : h == 1 ? 1.35f : h == 2 ? 0.42f : 0); m.node(sin(a) * r, bowl(a, r), cos(a) * r, 0.5f, 0.5f, alpha(h == 0 ? NAVY : h == 1 ? 0xFF2C78F0 : h == 2 ? 0xFFFF9810 : 0xFFFFC23A, cut * (h == 0 ? 0 : h == 1 ? 0.42f : 0.92f) * (0.35f + 0.65f * f))); } }
             m.net(SOFT, false, 4);
-            for (int j = 0; j <= N; j++) { float f = j / (float) N, a = mix(from, to, f), g = cut * smooth(f * 1.6f), h = 0.30f * sin(PI * Math.min(1, 0.12f + f)) + 0.03f; for (int k = 0; k < 3; k++) { float r = k == 1 ? 5.32f : 5.0f; m.node(sin(a) * r, bowl(a, r) + (k - 1) * h, cos(a) * r, 0.5f, 0.5f, alpha(k == 1 ? IVORY : k == 0 ? GOLD : PALE, Math.min(1, g * 1.2f))); } }      // its edge has two bevels
-            m.net(SOFT, false, 3);
-            for (int k = 0; k < 2; k++) { for (int j = 0; j <= N; j++) { float f = j / (float) N, a = mix(from, to, f), g = cut * f, r = k == 0 ? 4.1f : 3.1f, z = smooth((1 - f) * 4) * smooth(f * 3); m.point(sin(a) * r, bowl(a, r) + 0.03f, cos(a) * r, (k == 0 ? 0.55f : 0.36f) * z + 0.01f, alpha(k == 0 ? PALE : FROST, 0.85f * g * z)); } m.blade(RIBBON, false, 2.2f, -t * 0.08f, 0.01f, 1, 0.01f); }
-            float a = to; mark(m, 1, false, sin(a) * 5.0f, bowl(a, 5), cos(a) * 5.0f, 0.55f * cut, 0.55f * cut, t * 0.3f, alpha(PALE, 0.95f * smooth((t - 11) / 1.5f) * (1 - smooth((t - 15) / 4))));
+            for (int k = 0; k < 3; k++) { for (int j = 0; j <= N; j++) { float f = j / (float) N, a = mix(from, to, f), wide = blade(f), r = REACH - wide * (k == 0 ? 0 : k == 1 ? 1.0f : 1.75f); m.point(sin(a) * r, bowl(a, r) + 0.02f, cos(a) * r, (k == 0 ? 0.13f : k == 1 ? 0.085f : 0.05f) * Math.min(1, wide * 1.6f) + 0.004f, alpha(k == 0 ? IVORY : k == 1 ? 0xFF1C5CD8 : FROST, cut * (k == 0 ? 1 : 0.9f * f))); } m.ribbon(SOFT, false, 0, 0.5f); }
         }
         // 3 behind the edge an organ comes out of the ground, pipe after pipe, taller to the middle; it speaks, then parts to both sides and lets her through
         float part = smooth((t - 20) / 5);
@@ -302,8 +299,10 @@ final class DollMoves {
         for (int i = 0; i < 6; i++) { float a = (i - 2.5f) * 0.42f; dust(m, i, sin(a) * 3.9f, 0.35f, cos(a) * 3.9f, 0.7f, IVORY, 0xFFB9A27A, span(t, 13 + i * 0.3f, 15 + i * 0.3f, 17, 24) * 0.8f); }
         sparks(m, m.some(10, 5), 31, 0.6f, 1.6f, 3.6f, 3.4f, 1.0f, 0.30f, (e + 0.5f) / 13);
     }
-    /** How high the cut runs at an angle and a distance from her: rising to her left, its rim lifted. */
-    private static float bowl(float a, float r) { return 1.30f + (0.42f * a - 0.10f) * r / 5 + 1.05f * (r / 5) * (r / 5) * (r / 5); }
+    /** The cut: how far the edge reaches, how broad the crescent is along its way 0..1 (fullest behind the edge's head), and how high it runs at an angle and a distance from her. */
+    private static final float REACH = 5.2f;
+    private static float blade(float f) { return (float) Math.pow(Math.max(0, sin(PI * (float) Math.pow(f, 1.25f))), 0.75f); }
+    private static float bowl(float a, float r) { float c = Math.max(0, cos(a)); return 2.35f + 0.36f * sin(a) * r - 0.85f * c * c - 0.32f * (REACH - r); }
 
     // ------------------------------------------------------------------ Halo Ring Throw: 50 ticks, a ring closes at 16 19 22 26
     private static final float[] FOUR = {-2.4f, 0, 8.4f, 0.4f, 0, 10.4f, 2.6f, 0, 8.0f, -0.6f, 0, 6.4f};
