@@ -617,18 +617,18 @@ First person (right arm only):
 | 38 | EASEINOUTSINE | -113/64/90 | 0.60 / 0.92 / 0.50 |
 | 42 | LINEAR | -113/64/90 | 0.60 / 0.51 / 0.56 |
 
-## Light Edge (summoning, empty hand; thrown on tick 9, lands on 13)
-`poses/light_edge.json`. 0-2 both hands to the open book, 2-6 the right hand draws the blade up without touching it, 6-8 back to the shoulder, 9-10 thrown with a long step, 13-26 arm down.
+## Light Edge (summoning, empty hand; thrown on tick 7, lands on 13)
+`poses/light_edge.json`. 0-2 both hands to the open book, 2-4 the right hand draws the blade up without touching it, 4-6 far back behind the shoulder, 7-8 hurled with a long step, 13-26 arm down.
 
 | Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
 |---|---|---|---|---|---|---|---|
 | 0 | EASEINOUTSINE | 0/0 | 0/0 | -3/0/6 | -3/0/-7 | 0 | 0 |
 | 2 | EASEINOUTSINE | 16/16 | 8/-8 | -42/-18/0 | -61/-7/0 | -4 | 6 |
-| 6 | EASEINOUTSINE | -4/-26 | -6/34 | -148/73/0 | -69/-8/0 | 8 | -8 |
-| 8 | EASEINQUAD | -4/-38 | -14/48 | -207/0/-33 | -84/-9/0 | 14 | -14 |
-| 9 | LINEAR | -2/-8 | 2/10 | -152/13/0 | -57/-23/0 | -10 | 10 |
-| 10 | EASEOUTCUBIC | -12/26 | 22/-30 | -93/-5/0 | -6/0/-18 | -34 | 28 |
-| 13 | EASEINOUTSINE | -16/34 | 28/-40 | -63/-25/0 | -12/0/-1 | -38 | 30 |
+| 4 | EASEINOUTSINE | -4/-22 | -6/30 | -139/58/0 | -69/-8/0 | 8 | -8 |
+| 6 | EASEINQUAD | -4/-42 | -16/52 | -213/0/-39 | -84/-9/0 | 16 | -16 |
+| 7 | EASEOUTCUBIC | -4/-6 | 6/6 | -146/10/0 | -48/-27/0 | -14 | 12 |
+| 8 | EASEOUTCUBIC | -14/30 | 26/-34 | -87/-6/0 | -6/0/-18 | -38 | 32 |
+| 13 | EASEINOUTSINE | -18/36 | 30/-42 | -63/-25/0 | -12/0/-1 | -42 | 34 |
 | 18 | EASEINOUTSINE | -14/28 | 24/-34 | -53/-26/0 | -12/0/-1 | -34 | 28 |
 | 26 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/0/-7 | 0 | 0 |
 

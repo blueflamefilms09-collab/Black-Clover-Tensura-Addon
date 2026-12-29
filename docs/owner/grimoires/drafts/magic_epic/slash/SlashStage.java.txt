@@ -1,0 +1,12 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+/** For the film only: hands the drawing his two arms, and the film the way he goes and turns. */
+public class SlashStage {
+    private static final float[] WAVE = {3.5f, 9}, SCYTHE = {5}, FLURRY = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20}, NONE = {999};
+    public static float[] hits(String page) { return switch (page) { case "slash_wave" -> WAVE; case "death_scythe" -> SCYTHE; case "lunatic_slash" -> FLURRY; default -> NONE; }; }
+    public static float go(String page, float t) { return 0; }
+    public static float whirl(String page, float t) { return page.equals("death_scythe") ? HqSlash.whirl(t) : 0; }
+    /** How the picture tips with the blow. */
+    public static float tip(String page, float t) { return page.equals("lunatic_slash") ? (HqSlash.nearest(t) % 2 == 0 ? 0.6f : -0.6f) : -0.9f; }
+    public static void arms(float[][][] a, float at, float lift, float go) { for (int i = 0; i < 2; i++) for (int j = 0; j < 4; j++) for (int c = 0; c < 3; c++) HqSlash.ARM[i][j][c] = a[i][j][c] - (j > 0 ? 0 : c == 0 ? at : c == 1 ? lift : 0); }
+}

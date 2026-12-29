@@ -1,0 +1,38 @@
+C, SN, PI = math.cos, math.sin, math.pi
+R0, L0 = ((.05, -1, .10), (1, 0, 0)), ((.05, -1, -.10), (1, 0, 0))
+def sw(b, a):
+    """the arm at the angle a of a swing that goes the way b (0 = to the right, a quarter turn = up): where it points, where its front looks (= the way it moves)"""
+    p = (C(a), SN(a) * SN(b), SN(a) * C(b)); return ((max(p[0], .22) if abs(a) < 1.45 else p[0], p[1] - .06, p[2]), (-SN(a), C(a) * SN(b), C(a) * C(b)))
+def go(name, keys, words): make(name, [(t, e, *r, l, tor, head, legs) for t, e, r, l, tor, head, legs in keys], words)
+W = .50; fling = ((-.55, -.70, -.45), (1, -.4, 0))
+go('slash_wave', [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0)), (2, IN, sw(W, -1.55), ((.30, -.75, -.60), (1, 0, 0)), (18, -46), (-12, 38), (-10, 18)), (3, LIN, sw(W, -1.0), ((.10, -.80, -.60), (1, 0, 0)), (14, -28), (-10, 24), (-22, 22)), (4, LIN, sw(W, .35), fling, (4, 8), (-4, -6), (-32, 28)), (5, OUTC, sw(W, 1.30), fling, (-6, 34), (0, -28), (-36, 30)), (7, IO, sw(W, 1.70), fling, (-8, 44), (2, -38), (-36, 30)), (15, IO, sw(W, 1.62), fling, (-4, 38), (0, -34), (-32, 28)), (24, LIN, R0, L0, (0, 0), (0, 0), (0, 0))],
+   'Slash Wave: crouched, the right arm crossed deep to the left, torn up and out to the right with the whole back behind it')
+out = ((.10, -.04, 1), (1, 0, 0)); bal = ((-.15, -.25, -1), (-1, 0, 0))
+go('death_scythe', [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0)), (2, IN, ((-.55, -.35, .80), (.8, 0, .5)), ((.55, -.45, .30), (.3, 0, 1)), (22, 26), (-16, -20), (-18, 26)), (4, LIN, out, bal, (14, 0), (-10, 0), (-34, 22)), (9, IO, out, bal, (10, 0), (-8, 0), (-34, 30)), (11, IO, ((.45, -.20, .90), (.9, 0, -.4)), bal, (20, -20), (-12, 16), (-40, 32)), (19, IO, ((.45, -.30, .85), (.9, 0, -.4)), ((-.15, -.50, -.90), (-1, 0, 0)), (16, -14), (-10, 12), (-34, 28)), (30, LIN, R0, L0, (0, 0), (0, 0), (0, 0))],
+   'Death Scythe: he sinks and turns his back in, then spins once round himself with the right arm stretched out')
+WAYS = [.45, PI - .40, PI + .55, -.60, .15, PI + .30, PI - .50, .50, -.75, PI + .75]; keys = []
+def limb(t, side):
+    ks = [k for k in range(side, 10, 2)]; k = min(ks, key=lambda k: abs(2 + 2 * k - t)); d = t - 2 - 2 * k
+    return sw(WAYS[k], 1.25 * max(-1, min(1, d)))
+for t in range(1, 22):
+    k = max(0, min(9, round((t - 2) / 2))) if t % 2 == 0 else max(0, min(9, (t - 1) // 2)); d = t - 2 - 2 * k; s = C(WAYS[k]); h = -SN(WAYS[k])
+    keys.append((t, LIN, limb(t, 0), limb(t, 1), (14 + 8 * h * d, 24 * s * d if d else 0), (-10, -18 * s * d if d else 0), (-24 - 6 * (t % 4 < 2), 24)))
+held = (sw(-.75, 1.45), sw(PI + .75, 1.45), (30, 0), (-22, 0), (-40, 34))
+go('lunatic_slash', [(0, IO, R0, L0, (0, 0), (0, 0), (0, 0))] + keys + [(23, IO, *held), (34, IO, *held), (44, LIN, R0, L0, (0, 0), (0, 0), (0, 0))],
+   'Lunatic Slash: both arms by turns, ten cuts in twenty ticks, every one another way; the last two cross, and he stays bent forward with the blades down')
+
+def seen(name, keys):
+    """his own view: the same swings held higher and further in front, so that the arms are seen"""
+    def lift(r, s): (p, b) = r; z = p[2] * .85; return ((max(p[0], .60), min(.04, p[1] + .08), max(z, -.30) if s > 0 else min(z, .30)), b)
+    make(name + '_first', [(t, e, *lift(r, 1), lift(l, -1), (0, 0), (0, 0), (0, 0)) for t, e, r, l, *_ in keys], 'the same, his own view')
+low = ((.75, -.55, -.15), (1, .5, 0)); rest = ((.45, -.95, -.1), (1, 0, 0)); restr = ((.45, -.95, .1), (1, 0, 0))
+seen('slash_wave', [(0, IO, restr, rest), (2, IN, sw(W, -1.35), low), (3, LIN, sw(W, -.9), low), (4, LIN, sw(W, .2), low), (5, OUTC, sw(W, .85), rest), (7, IO, sw(W, 1.05), rest), (14, IO, sw(W, 1.0), rest), (24, LIN, restr, rest)])
+sm = lambda x: (lambda x: x * x * (3 - 2 * x))(max(0, min(1, x))); turn = lambda t: -.6 * sm(t / 2.5) + (2 * PI + .6) * sm((t - 2.5) / 7) - PI / 2
+rows = [(0, IO, restr, rest)]
+for t in (2, 3, 4, 5): q = turn(t); rows.append((t, LIN, ((C(q), .06, -SN(q)), (-SN(q), 0, -C(q))), rest))
+under = ((.65, -.95, -.30), (0, 0, -1)); side = ((.60, -.30, .80), (.5, 0, -.8))
+seen('death_scythe', rows + [(6, IO, under, rest), (8, IO, ((.6, -.95, .6), (.5, 0, -.8)), rest), (10, IO, side, rest), (19, IO, side, rest), (30, LIN, restr, rest)])
+kk = []
+for t in range(1, 22): kk.append((t, LIN, limb(t, 0), limb(t, 1)))
+hr, hl = ((.85, -.10, .20), (.3, .9, -.3)), ((.85, -.10, -.20), (.3, .9, .3))
+seen('lunatic_slash', [(0, IO, restr, rest)] + kk + [(24, IO, hr, hl), (34, IO, hr, hl), (44, LIN, restr, rest)])
