@@ -1,0 +1,78 @@
+"""Mercury Magic: the Silver Eagle and the lance of the cage, blocky pixel models built, lit and baked in Blender through spell_lib; then the mirror pictures of the liquid itself.
+Run: python -W ignore models.py out     Front +z, up +y, one unit = one pixel = 1/16 block."""
+import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender')
+import spell_lib
+from spell_lib import *
+spell_lib.K = 1
+def ramp(s): return np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in s.split()], float)
+R['q'] = ramp('0B0E14 1C222C 39424F 66707F 98A3B1 CAD3DC F4F8FB'); R['qd'] = ramp('07090E 131820 262D38 444D5A 6C7785 9AA5B2 C6CFD8'); R['ink'] = ramp('07090E 0A0C12'); R['eye'] = ramp('E8F4FF FFFFFF')
+_paint = spell_lib.paint
+def metal(f, light):
+    """a mirror bent over a block: pale sky above, a hard black line of land that wanders, dark ground below; one thin glint along the upper edge"""
+    if f['mat'] == 'eye': return np.ones(light.shape + (3,)) * 250
+    h, w = light.shape; g = seed(f['id']); y, x = np.mgrid[0:h, 0:w]; side = f['side']; up = (h - y - .5) / h; ph = g.random() * 6
+    long = w > h * 1.6; a = (x if long else y) / max(w, h)
+    wave = .13 * np.sin(x * .55 + ph) + .07 * np.sin(x * 1.3 + ph * 2) + (noise(g, h, w, 5) - .5) * .16
+    if f['art'] == 'calm': v = np.full((h, w), .84 if side == 'top' else .34 if side == 'bottom' else .74); v = np.where((y >= h*.72) & (side not in ('top','bottom')), .44, v); v = np.where((y >= h-1) & (side not in ('top','bottom')), .16, v); v = np.where((x+y+int(ph*4)) % 23 < 2, v+.12, v)
+    elif f['art'] == 'feather' and side in ('top', 'bottom'):
+        c = np.abs(x-(w-1)/2); s = y/max(1,h-1); v = .46+.40*s if side == 'top' else .86-.40*s; v = v+.07*np.sin(y*.45+ph); v = np.where(x == 0, .14, np.where(x == w-1, np.minimum(.97, v+.16), v)); v = v-(.10 if side == 'bottom' else 0)
+    elif side == 'top': q = (x * .5 + y * .9 + 2.2 * np.sin(x * .5 + ph)) % 13; v = np.where(q < 2, .40, np.where(q < 3, .95, .74))
+    elif side == 'bottom': v = .22 + .10 * (noise(g, h, w, 4) > .55)
+    else:
+        e = up + wave; v = np.where(e > .80, .62, np.where(e > .60, .82, np.where(e > .47, .93, np.where(e > .30, .06, np.where(e > .16, .24, .40)))))
+        if h < 5: v = np.where(up > .6, .84, np.where(up > .3, .2, .4))
+    if side != 'bottom' and h > 2: v = np.where(y < 1, .97, v)
+    if h > 3 and side != 'top': v = np.where(y >= h - 1, .05, v)
+    v = v + (light - .5) * .34; k = np.clip(v, 0, .999) * len(R[f['mat']]); return R[f['mat']][k.astype(int)].copy()
+spell_lib.paint = metal
+def bx(b, x, y, z, w, h, d, mat='q', rot=(0,0,0), at=None): box(b, x, y, z, w, h, d, mat, rot=rot, at=at)
+# ---------------------------------------------------------------- the Silver Eagle: 104 from tip to tip, the rider's shins stand in its back at 0, 0, 0 (back at y 8)
+model('merc_eagle'); r = bone('root', -1, 0, 0, 0)
+bx(r, 0, -4, 1, 15, 12, 18); bx(r, 0, -2.5, 12, 12.4, 11.5, 8, rot=(-10,0,0)); bx(r, 0, -2, -11, 11, 9, 8, 'qd')      # breast like a ship's bow, loins
+bx(r, 0, -6.4, 7, 8, 4, 16, 'qd', rot=(-8,0,0)); bx(r, 0, -4.6, 17, 3.6, 9, 4, 'q', rot=(-24,0,0))                          # keel
+for s in (-1, 1):
+    for k in range(3): bx(r, s*7.8, 2.4-3.1*k, 6-5.2*k, 1.6, 4.6, 7.6, 'q' if k%2 else 'qd', rot=(-14,0,s*8))              # breast feathers, three plates a side
+def cx(b, x, y, z, w, h, d, mat='q', rot=(0,0,0)): box(b, x, y, z, w, h, d, mat, rot=rot, art='calm')
+neck = bone('neck', r, 0, 4, 13)
+bx(neck, 0, 2, 16, 11, 9, 9, rot=(-24,0,0), at=(0,4,14)); bx(neck, 0, 8, 19.4, 10, 8, 8.4, 'q', rot=(-12,0,0))
+for k in range(4): bx(neck, 0, 5.4+3.1*k, 11+1.7*k, 9-1.2*k, 2.6, 8, 'qd' if k%2 else 'q', rot=(38-5*k,0,0))           # hackles, swept back like blades
+for s in (-1, 1):
+    for k in range(2): bx(neck, s*(5.4-.4*k), 5+4.4*k, 14+1.6*k, 1.6, 5.4, 7, 'qd' if k else 'q', rot=(28,s*8,0))
+head = bone('head', neck, 0, 14, 20)
+cx(head, 0, 13.4, 24, 10.6, 8.2, 11); cx(head, 0, 21, 22, 8.4, 1.8, 11, 'q', rot=(6,0,0))
+bx(head, 0, 21.4, 14.6, 4, 2, 9, 'q', rot=(24,0,0)); bx(head, 0, 18.6, 13.4, 3, 1.8, 9, 'qd', rot=(12,0,0))
+for s in (-1, 1): cx(head, s*4.9, 19, 26.4, 2.8, 2.4, 10, 'q', rot=(14,-s*6,0)); box(head, s*5.2, 15.8, 26.6, .8, 3, 4.6, 'ink', art='calm'); box(head, s*5.5, 16.9, 27.6, .7, 1.2, 1.8, 'eye'); bx(head, s*4.4, 18.8, 16.4, 2, 1.8, 8, 'qd', rot=(22,s*16,0)); cx(head, s*4.6, 13, 22, 2.4, 3.4, 8, 'qd', rot=(16,0,0))
+cx(head, 0, 14.4, 31.6, 6.6, 6.4, 6, 'qd'); cx(head, 0, 13, 35.6, 5, 6.6, 4.6, 'qd', rot=(12,0,0)); cx(head, 0, 7.8, 37.4, 3.4, 7.4, 3.2, 'qd', rot=(16,0,0)); cx(head, 0, 11.6, 30.6, 5, 2, 6, 'qd', rot=(6,0,0))
+def wing(s):
+    """three joints; the feathers are blades that hang back, each longer than the one before, every second one darker and lower"""
+    n = 'R' if s > 0 else 'L'; a = bone('arm'+n, r, s*7, 6, 6); f = bone('fore'+n, a, s*20, 7, 7); h = bone('hand'+n, f, s*36, 7.6, 9)
+    bx(a, s*13.6, 4.4, 6, 14, 5, 8); bx(a, s*14, 5.2, -1, 13, 3, 8, 'qd')
+    bx(f, s*28, 5.4, 8.6, 17, 4.2, 6.4); bx(f, s*28, 6, 3, 16.4, 2.6, 7, 'qd'); bx(f, s*35.4, 5.6, 11, 4, 4.4, 5, 'qd')
+    bx(h, s*42.6, 6.4, 9.6, 13, 3, 4.6); bx(h, s*49, 6.8, 8.6, 5, 2, 3.2, 'qd')
+    def feather(j, x, y, z, w, l, q, mat, tip=True):
+        at = (x, y, z); box(j, x, y-.55, z-l/2, w, 1.1, l, mat, rot=(0,-s*q,0), at=at, art='feather')
+        if tip: box(j, x, y-.5, z-l-1.8, w*.62, 1, 4.2, mat, rot=(0,-s*q,0), at=at, art='feather')
+    for k in range(4): feather(a, s*(9.6+4*k), 5.2-.5*(k%2), -2, 4.9, 15+2*k, 1.5*k, 'q' if k%2 else 'qd')
+    for k in range(4): feather(f, s*(25+4.1*k), 5.9-.5*(k%2), 2, 5, 22+1.6*k, 5+2.5*k, 'q' if k%2 else 'qd')
+    for k, (l, q) in enumerate(((30,17),(33,27),(34,38),(33,50),(30,63),(24,77))): feather(h, s*(40+1.9*k), 6.9-.5*(k%2), 8, 5.4, l, q, 'q' if k%2 else 'qd')
+    for k in range(5): feather(f if k > 1 else a, s*(12+5.6*k), 7.6-.4*(k%2), 4, 5.4, 11, 3*k, 'qd' if k%2 else 'q', False)      # the short row over their roots
+wing(1); wing(-1)
+tail = bone('tail', r, 0, 3, -14)
+for k, q in enumerate((0, -13, 13, -27, 27)): l = 20-1.6*((k+1)//2); bx(tail, 0, 2.4-.7*((k+1)//2), -14-l/2, 4.4, 1.3, l, 'qd' if (k+1)//2 == 1 else 'q', rot=(0,q,0), at=(0,3,-13)); bx(tail, 0, 2.4-.7*((k+1)//2), -14-l-1.8, 2.4, 1.2, 4.6, 'q', rot=(0,q,0), at=(0,3,-13))
+# ---------------------------------------------------------------- the lance: point up, foot at y 0, its middle on the axis
+model('merc_lance'); b = bone('root', -1, 0, 0, 0)
+bx(b, 0, 0, 0, 1.6, 12, 1.6, 'qd', rot=(0,45,0)); bx(b, 0, 12, 0, 2.6, 13, 2.6, 'q', rot=(0,45,0)); bx(b, 0, 24, 0, 5, 3, 3.4, 'q', rot=(0,45,0))
+for w, y, h, d in ((6.4,26.6,5,2.4),(5,31.6,5,2.2),(3.4,36.6,5,1.8),(1.8,41.6,5,1.2)): bx(b, 0, y, 0, w, h, d)
+for s in (-1, 1): bx(b, s*4.2, 23, 0, 1.8, 8, 1.6, 'qd', rot=(0,0,s*24)); bx(b, 0, 14+5*s, 0, 3.4, 1.4, 3.4, 'qd')
+finish(sys.argv[1], 'magic_kit_draft', 512)
+# ---------------------------------------------------------------- the liquid: what a bent mirror shows. Across = how far the surface is turned sideways, down = how low it looks (sky, horizon, ground)
+from PIL import Image
+def seen(u, e):
+    w = .10*np.sin(u*7.3+.6)+.055*np.sin(u*17.1+2)+.03*np.sin(u*31+1); e2 = e+w; o = np.zeros(e.shape+(3,)); c = lambda s: np.array([int(s[i:i+2],16) for i in (0,2,4)], float)
+    w2 = .11*np.sin(u*5.1+3)+.05*np.sin(u*13+.4); o[:] = c('586374')                                       # zenith
+    o[e+w2 < .80] = c('2B3340'); o[e+w2 < .60] = c('7D8999'); o[e2 < .50] = c('B4BFCB'); o[e2 < .34] = c('E3EAF0'); o[(e2 < .20) & (e2 > .10)] = c('FFFFFF')
+    o[e2 < .05] = c('0A0C12'); o[e2 < -.17] = c('1D242E'); o[e+w2*.8 < -.38] = c('39424C'); o[e+w2 < -.62] = c('5E6974'); o[e+w2 < -.86] = c('8C98A5'); return o
+f = sys.argv[1]+'/magic_kit_draft.png'; im = Image.open(f).convert('RGBA'); assert im.crop((0, 352, 512, 512)).getbbox() is None, im.getbbox()
+n = 128; y, x = np.mgrid[0:n, 0:n]; a = np.full((n, n, 4), 255, np.uint8); a[..., :3] = seen((x+.5)/n*2-1, 1-(y+.5)/n*2); im.paste(Image.fromarray(a), (0, 384))
+n = 32; y, x = np.mgrid[0:n, 0:n]; u, v = (x+.5)/n*2-1, 1-(y+.5)/n*2; r2 = u*u+v*v; z = np.sqrt(np.clip(1-r2, 0, 1)); a = np.zeros((n, n, 4), np.uint8); a[..., :3] = seen(u*.8, 2*z*v+.10); a[r2 > .80, :3] = (10, 12, 18); a[(u+.36)**2+(v-.42)**2 < .035, :3] = 255; a[..., 3] = np.where(r2 <= 1, 255, 0); im.paste(Image.fromarray(a), (136, 384))
+im.paste(Image.open('/tmp/claude-0/s/965077976365/scratchpad/magic/work/hq_mercury/tex/skin_steve.png').convert('RGBA'), (448, 448)); im.paste((255,)*4, (440, 448, 447, 455)); im.save(f)
