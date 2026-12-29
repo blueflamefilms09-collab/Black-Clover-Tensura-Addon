@@ -204,22 +204,25 @@ final class MaidMoves {
         if (plop > 0 && plop < 1) mark(m, 1, false, 0, mouth, 0, 1.7f * (1 - plop), 1.7f * (1 - plop), plop, alpha(PALE, 0.95f));
         if (t > 11 && t < 38) for (int i = 0; i < 5; i++) { float f = frac(t * 0.045f + i * 0.2f), a = i * 2.4f; mark(m, 2, false, sin(a + f * 3) * 0.55f * f, mouth + 2.1f * f, cos(a + f * 3) * 0.55f * f, 0.12f + 0.16f * f, 0.12f + 0.16f * f, 0, alpha(i % 2 == 0 ? MINT : BLUSH, span(t, 11, 14, 32, 38) * sin(f * PI))); }
         // 3 a round drop with a small aurora in it for every friend: rolls out, floats over, breaks on the head like an egg of light
-        int n = guests(m); boolean lone = m.places > 1 && m.foes() == 1;
+        int n = guests(m); boolean lone = m.places > 1 && m.foes() == 1; float B = lone || n == 1 ? 1.65f : n == 2 ? 1.25f : 1, C = 1.88f + 0.67f * B;
         for (int i = 0; i < n; i++) {
             if (lone && i > 0) break; guest(m, DOSED, i); float X = p[0], Y = p[1], Z = p[2], a = 10.4f + 0.5f * i, f = clamp((t - a) / (16 - a)), e = t - 16; if (t < a) continue;
-            float g = f * f * (3 - 2 * f), ox = mix(0, X, g), oy = mix(mouth, Y + 2.55f, g) + 1.5f * sin(f * PI), oz = mix(0, Z, g), s = mix(0.24f, 0.82f, smooth(f * 1.5f)) * (1 + 0.05f * sin(t * 0.9f + i));
+            float g = f * f * (3 - 2 * f), ox = mix(0, X, g), oy = mix(mouth, Y + C, g) + 1.5f * sin(f * PI), oz = mix(0, Z, g), s = mix(0.24f, 0.82f * B, smooth(f * 1.5f)) * (1 + 0.05f * sin(t * 0.9f + i));
             if (e < 0) { mark(m, 0, false, ox, oy, oz, s * 1.9f, s * 1.9f, 0, alpha(i % 2 == 0 ? BLUE : ROSE, 0.45f)); face(m, ox, oy, oz, t * 0.14f + i); ux = sx * 0.3f * sin(t * 0.3f); uz = sz * 0.3f * sin(t * 0.3f); hot = 0.05f; show(m, MaidModels.ORB, ox, oy, oz, s); m.point(ox, oy, oz, 0.55f * s, alpha(BLUSH, 0.8f)); m.point(mix(ox, 0, 0.18f), oy + 0.25f, mix(oz, 0, 0.18f), 0.35f * s, alpha(MINT, 0.6f)); m.point(mix(ox, 0, 0.36f), oy + 0.35f, mix(oz, 0, 0.36f), 0.1f, alpha(MINT, 0)); m.ribbon(RIBBON, false, 1, -t * 0.1f); continue; }
             float open = ease(e / 6), out = smooth((e - 4) / 7);
-            if (out < 1) for (int h = 0; h < 2; h++) { float q = h == 0 ? -1 : 1; face(m, X, Y + 2.5f, Z, 0.3f); float rx = sx, rz = sz, A = fx, C = fz, turn = q * 1.15f * open; look(A, 0, C, rx * sin(turn), cos(turn), rz * sin(turn)); only = h; ghost = out > 0 ? 1 - out : 0; tone = h == 0 ? 0xFF7CC8F4 : 0xFFF09CD0; hot = 0.35f * (1 - clamp(e / 4)) * (out > 0 ? 0 : 1); show(m, MaidModels.ORB, X + rx * q * 0.85f * open, Y + 2.5f + (h == 0 ? -0.15f : 0.35f) * open - 0.05f * e * e * 0.35f, Z + rz * q * 0.85f * open, 0.82f); }
-            float o = clamp((e + 0.3f) / 9); if (o < 1) { float on = (1 - o * o) * smooth(o * 7), k = 0.65f + 0.5f * ease(o); m.halo(X, Y + 2.3f, Z, 0.8f, 2.6f * k, alpha(MINT, 0.45f * on)); mark(m, 1, false, X, Y + 2.3f, Z, 2.3f * k, 1.9f * k, 0, alpha(TEAL, 0.9f * on)); mark(m, 1, false, X, Y + 2.3f, Z, 1.5f * k, 1.5f * k, 0.78f, alpha(ROSE, 0.9f * on)); mark(m, 0, false, X, Y + 2.3f, Z, 0.8f * k, 0.8f * k, 0, alpha(WHITE, 0.9f * on)); sparks(m, 7, 41 + i, X, Y + 2.2f, Z, 2.4f, 0.9f, 0.26f, o); }
+            if (out < 1) for (int h = 0; h < 2; h++) { float q = h == 0 ? -1 : 1; face(m, X, Y + C, Z, 0.3f); float rx = sx, rz = sz, A = fx, F = fz, turn = q * 1.15f * open; look(A, 0, F, rx * sin(turn), cos(turn), rz * sin(turn)); only = h; ghost = out > 0 ? 1 - out : 0; tone = h == 0 ? 0xFF7CC8F4 : 0xFFF09CD0; hot = 0.35f * (1 - clamp(e / 4)) * (out > 0 ? 0 : 1); show(m, MaidModels.ORB, X + rx * q * 0.85f * B * open, Y + C + (h == 0 ? -0.15f : 0.35f) * open - 0.05f * e * e * 0.35f, Z + rz * q * 0.85f * B * open, 0.82f * B); }
+            float o = clamp((e + 0.3f) / 9); if (o < 1) { float on = (1 - o * o) * smooth(o * 7), k = (0.65f + 0.5f * ease(o)) * (0.5f + 0.5f * B); m.halo(X, Y + C - 0.25f, Z, 0.8f, 2.6f * k, alpha(MINT, 0.45f * on)); mark(m, 1, false, X, Y + C - 0.25f, Z, 2.3f * k, 1.9f * k, 0, alpha(TEAL, 0.9f * on)); mark(m, 1, false, X, Y + C - 0.25f, Z, 1.5f * k, 1.5f * k, 0.78f, alpha(ROSE, 0.9f * on)); mark(m, 0, false, X, Y + C - 0.25f, Z, 0.8f * k, 0.8f * k, 0, alpha(WHITE, 0.9f * on)); sparks(m, B > 1.5f ? 14 : 7, 41 + i, X, Y + C - 0.3f, Z, 2.4f * B, 0.9f, 0.26f * B, o); }
             // what was in it runs down over them like the white of an egg, thick, with a soft hem, and spreads at their feet
-            float run = smooth(e / 5), on = 1 - smooth((t - 32) / 9); if (on > 0.02f) { int c = i % 2 == 0 ? TEAL : BLUE, d = i % 2 == 0 ? ROSE : MINT; float low = mix(2.35f, 0.04f, run); float egg = 1 - smooth((t - 22) / 9); glass(m, X, Z, Y + 2.62f, 0.20f, alpha(d, 0.85f * egg), Y + mix(2.4f, 1.75f, run), 0.78f, alpha(d, 0.72f * egg)); glass(m, X, Z, Y + mix(2.4f, 1.75f, run), 0.78f, alpha(d, 0.72f * egg), Y + low, 1.05f, alpha(c, 0.78f * egg)); float pool = smooth((e - 3) / 7); lace(m, X, Y + 0.07f, Z, 1.9f * pool, t * 0.01f, alpha(c, 0.95f * on)); bless(m, t, i, X, Y, Z, on * smooth((e - 4) / 4) * 0.95f, c, d); }
+            float run = smooth(e / 5), on = 1 - smooth((t - 32) / 9); if (on > 0.02f) { int c = i % 2 == 0 ? TEAL : BLUE, d = i % 2 == 0 ? ROSE : MINT; float low = mix(2.35f, 0.04f, run); float w = 0.6f + 0.4f * B, egg = 1 - smooth((t - 22) / 9); glass(m, X, Z, Y + C + 0.1f, 0.20f * B, alpha(d, 0.85f * egg), Y + mix(C - 0.15f, 1.75f, run), 0.78f * w, alpha(d, 0.72f * egg)); glass(m, X, Z, Y + mix(C - 0.15f, 1.75f, run), 0.78f * w, alpha(d, 0.72f * egg), Y + low, 1.05f * w * w, alpha(c, 0.78f * egg)); float pool = smooth((e - 3) / 7); float R = 1.55f * pool * w; if (R > 0.05f) { glass(m, X, Z, Y + 0.05f, 0.02f, alpha(d, 0.55f * on), Y + 0.05f, R * 0.82f, alpha(c, 0.80f * on)); glass(m, X, Z, Y + 0.07f, R * 0.80f, alpha(blend(c, WHITE, 0.55f), 0.98f * on), Y + 0.05f, R, alpha(c, 0.92f * on)); } bless(m, t, i, X, Y, Z, on * smooth((e - 4) / 4) * 0.95f, c, d); }
         }
     }
 
     // ------------------------------------------------------------------ Lantern Flash: 50 ticks, it flares at 15
+    /** Where the fist of her raised arm is, from the film of the move: tick, x, y, z. */
+    private static final float[] FIST = {0, -0.66f, 0.96f, 0.26f, 2, -0.58f, 1.16f, 0.46f, 3, -0.51f, 1.42f, 0.49f, 5, -0.43f, 1.70f, 0.35f, 12, -0.41f, 1.73f, 0.32f, 16, -0.43f, 1.75f, 0.29f, 30, -0.43f, 1.75f, 0.29f, 34, -0.45f, 1.71f, 0.33f, 38, -0.48f, 1.62f, 0.40f, 42, -0.50f, 1.57f, 0.43f, 46, -0.58f, 1.22f, 0.46f, 50, -0.66f, 0.96f, 0.26f};
+    private static float held(float t, int k) { int i = 0; while (i < FIST.length - 8 && FIST[i + 4] <= t) i += 4; return mix(FIST[i + k], FIST[i + 4 + k], clamp((t - FIST[i]) / (FIST[i + 4] - FIST[i]))); }
     private static void lighthouse(MagicMesh m, float t) {
-        float up = smooth((t - 3) / 7) * (1 - smooth((t - 41) / 5.5f)), e = t - 15, S = mix(0.17f, 1.42f, up) * smooth((t - 1.5f) / 1.5f) * (1 - smooth((t - 46) / 1.5f)), hx = t < 25 ? mix(-0.62f, -0.39f, smooth(t / 5)) : mix(-0.39f, -0.6f, smooth((t - 36) / 9)), hy = t < 25 ? mix(1.0f, 1.95f, smooth(t / 5)) : mix(1.95f, 1.15f, smooth((t - 36) / 9)), x = mix(hx, 0, up), y = mix(hy - 0.45f, 2.55f, up), z = mix(0.3f, 0, up), rattle = 0.05f * sin(t * 5.1f) * span(t, 8, 9.5f, 12, 13.5f), open = click((t - 14.2f) / 1.8f) * (1 - smooth((t - 38) / 3)), sweep = 0.35f + 2.4f * smooth((t - 14) / 26), glow = span(t, 14.4f, 15.4f, 34, 40), blink = span(t, 10.5f, 12.5f, 13.8f, 15);
+        float up = smooth((t - 3) / 7) * (1 - smooth((t - 41) / 5.5f)), e = t - 15, S = mix(0.17f, 1.42f, up) * smooth((t - 1.5f) / 1.5f) * (1 - smooth((t - 46) / 1.5f)), hx = held(t, 1), hy = held(t, 2), hz = held(t, 3), x = hx, y = hy + mix(-0.45f, 1.42f, up), z = hz, rattle = 0.05f * sin(t * 5.1f) * span(t, 8, 9.5f, 12, 13.5f), open = click((t - 14.2f) / 1.8f) * (1 - smooth((t - 38) / 3)), sweep = 0.35f + 2.4f * smooth((t - 14) / 26), glow = span(t, 14.4f, 15.4f, 34, 40), blink = span(t, 10.5f, 12.5f, 13.8f, 15);
         // 1 for one blink everything is dark
         float dark = Math.max(blink, 0.55f * glow); if (dark > 0.02f) { m.sign(SOFT, false, 0, 0.05f, 0, 0, 1, 0, 9.5f, 0, alpha(0xFF080C2C, 0.85f * dark)); if (blink > 0.02f) m.sprite(SOFT, false, 0, 3.6f, 0, 6.8f, 0, alpha(0xFF0C1240, 0.62f * blink)); }
         // 2 the lantern room of a lighthouse round her raised hand: brass, teal roof, shutters that drop, eight lenses, the vane
@@ -229,6 +232,8 @@ final class MaidMoves {
             only = 1; hot = 0.75f * glow; tone = 0xFFFFF8E0; show(m, MaidModels.LANTERN, x, y, z, S);
             if (open < 0.97f) { only = 2; hot = 0; tall = 1 - open; show(m, MaidModels.LANTERN, x, y + 0.20f * S * open, z, S); tall = 1; }
             stand(0, 1, 0, t < 14 ? 0.8f + 0.5f * sin(t * 0.3f) : 0.8f + 0.5f * sin(4.2f) + 7 * ease(e / 16)); only = 3; show(m, MaidModels.LANTERN, x, y, z, S);
+            // the grip: a bar in her fist, its two arms carry the lantern's foot; it stands across your view
+            if (up > 0.05f) { face(m, x, y, z, 0.35f); wide = deep = 1.15f; tall = Math.max(0.05f, (y - 0.30f * S - hy) / 1.02f / Math.min(1, up * 1.6f)); show(m, MaidModels.GRIP, hx, hy, hz, Math.min(1, up * 1.6f)); }
             // the key at its foot, turned by her: three quarter turns with a stop
             float key = smooth((t - 4) / 2.5f) * (1 - smooth((t - 40) / 3)), wind = 0; for (int i = 0; i < 3; i++) wind += click((t - 5.5f - i * 1.7f) / 1.4f); if (key > 0.02f) { m.facing(x, y, z, see); float l = Math.max(0.05f, len(see[0], 0, see[2])), a = see[0] / l, b = see[2] / l, r = 1.10f * S + 0.5f * (1 - key), g = wind * PI / 2 - 0.5f * smooth((t - 16) / 20); a = a * 0.82f - b * 0.57f; b = b * 0.82f + see[0] / l * 0.57f; look(a, 0, b, b * sin(g), cos(g), -a * sin(g)); show(m, MaidModels.KEY, x + a * r, y + 0.06f * S, z + b * r, 1.75f * key); }
         }
@@ -237,15 +242,15 @@ final class MaidMoves {
             float far = 9.2f * ease((e + 0.6f) / 3.5f);
             for (int i = 0; i < 4; i++) {
                 float a = sweep + PI / 4 * 2 * i + PI / 8, ca = sin(a), sa = cos(a), dn = -0.27f, r = 0.9f * S; int c = i % 2 == 0 ? TEAL : ROSE, d = i % 2 == 0 ? MINT : BLUSH;
-                jet(m, ca * r, cy, sa * r, ca, dn, sa, 0, 0.52f, alpha(blend(c, WHITE, 0.4f), 0.98f * glow), far * 0.45f, 1.05f, alpha(c, 0.86f * glow), far, 1.95f, alpha(c, 0.05f * glow));
-                jet(m, ca * r, cy, sa * r, ca, dn, sa, 0, 0.32f, alpha(WHITE, 0.95f * glow), far * 0.36f, 0.42f, alpha(d, 0.9f * glow), far * 0.86f, 0.62f, alpha(d, 0));
+                jet(m, x + ca * r, cy, z + sa * r, ca, dn, sa, 0, 0.52f, alpha(blend(c, WHITE, 0.4f), 0.98f * glow), far * 0.45f, 1.05f, alpha(c, 0.86f * glow), far, 1.95f, alpha(c, 0.05f * glow));
+                jet(m, x + ca * r, cy, z + sa * r, ca, dn, sa, 0, 0.32f, alpha(WHITE, 0.95f * glow), far * 0.36f, 0.42f, alpha(d, 0.9f * glow), far * 0.86f, 0.62f, alpha(d, 0));
                 float R = far * 0.93f; m.sign(SOFT, false, ca * (R * 0.8f), 0.09f, sa * (R * 0.8f), 0, 1, 0, 2.6f, 0, alpha(c, 0.75f * glow * smooth(e / 3)));
                 float b = a + PI / 4, cb = sin(b), sb = cos(b), len = 7.8f * ease((e - 0.5f) / 5), w = 0.34f; m.node(cb * 2.0f - sb * 0.22f, 0.07f, sb * 2.0f + cb * 0.22f, 0.5f, 0.5f, alpha(NIGHT, 0.85f * glow)); m.node(cb * 2.0f + sb * 0.22f, 0.07f, sb * 2.0f - cb * 0.22f, 0.5f, 0.5f, alpha(NIGHT, 0.85f * glow)); m.node(cb * (2 + len) - sb * w * 3.4f, 0.07f, sb * (2 + len) + cb * w * 3.4f, 0.5f, 0.5f, alpha(NIGHT, 0)); m.node(cb * (2 + len) + sb * w * 3.4f, 0.07f, sb * (2 + len) - cb * w * 3.4f, 0.5f, 0.5f, alpha(NIGHT, 0)); m.net(SOFT, false, 2);
             }
-            m.halo(0, cy, 0, 1.7f * S, 4.6f, alpha(PALE, 0.55f * glow));
+            m.halo(x, cy, z, 1.7f * S, 4.6f, alpha(PALE, 0.55f * glow));
         }
-        float o = clamp((e + 0.5f) / 9); if (o > 0 && o < 1) { float on = (1 - o * o) * smooth(o * 8), k = 0.7f + 0.5f * ease(o), r = 1.5f + 6.2f * ease(o); mark(m, 1, false, 0, cy, 0, 6.2f * k, 4.2f * k, 0, alpha(GOLD, 0.8f * on)); mark(m, 1, false, 0, cy, 0, 3.6f * k, 3.6f * k, 0.78f, alpha(BLUSH, 0.8f * on)); mark(m, 1, false, 0, cy, 0, 2.6f * k, 2.0f * k, 0, alpha(WHITE, 0.9f * on)); hoop(m, SOFT, 0.9f, r, 1.0f, -0.3f, 6, 0, alpha(TEAL, 0.95f * on)); hoop(m, SOFT, 1.6f, r - 0.5f, 0.9f, -0.5f, 6, 0, alpha(ROSE, 0.92f * on)); }
-        sparks(m, m.some(12, 6), 9, 0, cy, 0, 7, 0.6f, 0.3f, e / 18);
+        float o = clamp((e + 0.5f) / 9); if (o > 0 && o < 1) { float on = (1 - o * o) * smooth(o * 8), k = 0.7f + 0.5f * ease(o), r = 1.5f + 6.2f * ease(o); mark(m, 1, false, x, cy, z, 6.2f * k, 4.2f * k, 0, alpha(GOLD, 0.8f * on)); mark(m, 1, false, x, cy, z, 3.6f * k, 3.6f * k, 0.78f, alpha(BLUSH, 0.8f * on)); mark(m, 1, false, x, cy, z, 2.6f * k, 2.0f * k, 0, alpha(WHITE, 0.9f * on)); hoop(m, SOFT, 0.9f, r, 1.0f, -0.3f, 6, 0, alpha(TEAL, 0.95f * on)); hoop(m, SOFT, 1.6f, r - 0.5f, 0.9f, -0.5f, 6, 0, alpha(ROSE, 0.92f * on)); }
+        sparks(m, m.some(12, 6), 9, x, cy, z, 7, 0.6f, 0.3f, e / 18);
     }
 
     // ------------------------------------------------------------------ Cleansing Tea: 66 ticks, the cups land at 18
@@ -272,7 +277,7 @@ final class MaidMoves {
         }
         // the pot steams too: the greatest curtain stands over the table
         float big = smooth((landed + 1) / 4) * (1 - smooth((t - 42) / 10)); curtain(m, t, 0, top + 1.5f, 0, 2.5f * (0.4f + 0.6f * ease(landed / 10)), 3.8f * ease((landed + 1) / 10), MINT, BLUE, ROSE, big, 5);
-        float o = clamp((landed + 0.4f) / 14); if (o > 0 && o < 1) { float r = 1.4f + 6.4f * ease(o), on = smooth(o * 6) * (1 - o * o); hoop(m, SOFT, 0.5f, r, 0.7f, -0.3f, 6, 0, alpha(TEAL, 0.75f * on)); hoop(m, SOFT, 0.95f, r - 0.35f, 0.5f, -0.6f, 6, 0, alpha(ROSE, 0.9f * on)); }
-        float lace = smooth((landed) / 6) * (1 - smooth((t - 46) / 12)); if (lace > 0.02f) lace(m, 0, 0.07f, 0, 4.6f, t * 0.006f, alpha(TEAL, 0.8f * lace));
+        // the whole ground is a cup that somebody has touched: rings run out over it, one after the other
+        for (int i = 0; i < 5; i++) { float o = clamp((landed + 0.4f - 5.5f * i) / 15); if (o <= 0 || o >= 1) continue; float r = 1.0f + 6.2f * (i == 0 ? ease(o) : o), on = smooth(o * 6) * (1 - o * o) * (1 - 0.10f * i); hoop(m, SOFT, 0.16f + 0.30f * (1 - o), r, 0.62f - 0.04f * i, 0.72f, 6, 0, alpha(i % 2 == 0 ? TEAL : ROSE, 0.95f * on)); }
     }
 }

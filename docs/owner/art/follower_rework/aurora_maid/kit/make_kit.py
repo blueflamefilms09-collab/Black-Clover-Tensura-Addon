@@ -112,4 +112,8 @@ wrap([(.24, .0, 1), (.46, .18, .7), (.46, .40, .2), (.40, .48, 0)], "aurora", 9,
 # her tray, radius 1, a beaded rim
 disc(.90, .02, "silver", 16, 1, METAL); disc(.86, -.05, "inside", 16, -1, METAL); wrap([(.86, -.05, 1), (1.04, .10, 0)], "rim", 16, 3, METAL); spin([(.90, .02, 1), (1.04, .10, 0)], "gold", 16, 2, METAL, inner=True); done("tray", .2, .85)
 
+# the grip under the lantern: a bar through her fist (y 0, along x), two arms that bow out round the hand and meet in a collar under the lantern's foot at y 1
+for q_ in (1, -1): loft(path([((q_ * .30, 0, 0), .05, .05), ((q_ * .46, .16, 0), .065, .065), ((q_ * .44, .50, 0), .065, .065), ((q_ * .20, .82, 0), .06, .06), ((0, .94, 0), .05, .05)], 4), "gold", kind=METAL)
+lathe([(.075, -.34), (.095, -.30), (.095, .30), (.075, .34)], "teal", 6, axis="x", kind=METAL); lathe([(.16, .86), (.24, .92), (.24, 1.02), (.34, 1.10)], "gold", 8, kind=METAL); hull([V(0, .80, 0) + V(*v) * .10 for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1.6, 0), (0, 0, 1), (0, 0, -1))], "pink", kind=GEM); done("grip", .2, .85)
+
 exec(END)
