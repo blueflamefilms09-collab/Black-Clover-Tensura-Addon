@@ -2,10 +2,12 @@ package com.newuniverse.nusmp.prop;
 
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.book.AshSpells;
+import com.newuniverse.nusmp.book.AshTraps;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.tensura.damage.TensuraDamageTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -46,19 +48,20 @@ public final class AshProps {
             if (v == SOLDIER) { e.setSize(0.8f * s, 2.0f * s); e.setHittable(30f); } else e.setSize(1.4f * s, 0.6f * s);
             int st = AirPropKit.state(e.param());
             e.setParam(AirPropKit.pack(v, st, sl.getGameTime()));
-            if (v != TRAP) VfxSpawn.send(sl, VfxShape.ASH_FX3, e.position(), e.position().add(0, 1, 0), COLOR, 20, (v == SOLDIER ? 0.7f : 0.6f) * s);
+            if (v != TRAP && v != AshTraps.PROP) VfxSpawn.send(sl, VfxShape.ASH_FX3, e.position(), e.position().add(0, 1, 0), COLOR, 20, (v == SOLDIER ? 0.7f : 0.6f) * s);
         }
 
         @Override
         public void tick(MagicPropEntity e, ServerLevel sl) {
-            LivingEntity owner = e.owner();
-            if (owner == null) { e.expire(); return; }
             int v = AirPropKit.variant(e.param());
+            LivingEntity owner = e.owner();
+            if (owner == null && v != AshTraps.PROP) { e.expire(); return; }
             long now = sl.getGameTime();
             if (v == SOLDIER && AirPropKit.state(e.param()) != AirPropKit.IDLE && AirPropKit.since(e.param(), now) > 18) AirPropKit.setState(e, AirPropKit.IDLE);
             switch (v) {
                 case SOLDIER -> soldier(e, sl, owner);
                 case TRAP -> trap(e, sl, owner, now);
+                case AshTraps.PROP -> { if (AirPropKit.state(e.param()) == AirPropKit.ACT && AirPropKit.since(e.param(), now) > 22) e.expire(); }      // AshTraps decides when it goes off
                 default -> e.setDeltaMovement(Vec3.ZERO);
             }
         }
@@ -108,6 +111,13 @@ public final class AshProps {
                 VfxSpawn.send(sl, VfxShape.ASH_FX3, at, at.add(0, 1, 0), COLOR, 22, 0.55f);
                 return;
             }
+        }
+
+        @Override
+        public boolean hurt(MagicPropEntity e, DamageSource source, float amount) {
+            if (AirPropKit.variant(e.param()) != AshTraps.PROP) return true;
+            AshTraps.hit(e, source.getEntity() instanceof LivingEntity by ? by : null);
+            return false;
         }
 
         @Override

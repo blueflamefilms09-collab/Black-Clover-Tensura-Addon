@@ -59,6 +59,7 @@ public class NUSMP {
         com.newuniverse.nusmp.devil.dual.LawGuard.register(NeoForge.EVENT_BUS);                                  // 6.93.0: Tensura Law Manipulation cannot strip this mod's effects
         com.newuniverse.nusmp.skill.admin.SkillAdminSelfTests.register();
         com.newuniverse.nusmp.spirithold.SpiritScrolls.init(modEventBus, modContainer);                       // spirit pages and summons need the spirit; the four Spirit Scrolls (self-tests spirithold.*)
+        com.newuniverse.nusmp.book.AshTraps.init(modContainer);                                                // ash traps wait by themselves for five minutes (self-test ashtrap.waiting)
         com.newuniverse.nusmp.book.ArmourTimes.init(modContainer);                                             // spell armours last 3 minutes, 15 with a mastered grimoire (self-test armourtime.forms)
         com.newuniverse.nusmp.book.guard.AutoGuards.init(modContainer);                                      // mastered guard spells go up by themselves (self-test autoguard.list)
         com.newuniverse.nusmp.grimoireone.OneGrimoire.init(modEventBus, modContainer);                          // the one Grimoire skill (server setting grimoire.oneSkill, self-test grimoire.one)

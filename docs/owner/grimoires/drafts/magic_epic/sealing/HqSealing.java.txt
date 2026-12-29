@@ -12,14 +12,14 @@ final class HqSealing extends MagicArt {
     static final float TAU = 6.2832f, PI = 3.1416f, PX = 1f / 1024;
     private static final PaintFigure BOOK = new PaintFigure("sealing_tome", KIT);
     /** Gold and white-blue of /sealcolor: palest light, light, the deep glow behind it, clear glass, smoke in the shut cube. */
-    private static final int[][] INKS = {{0xFFFFF3D6, 0xFFFFC65A, 0xFFC87410, 0xFFFFEFC8, 0xFF7E7468}, {0xFFEAF3FF, 0xFF86B8FF, 0xFF2456F0, 0xFFD8E8FF, 0xFF727A90}};
-    private static int PALE, LIGHT, GLOW, GLASS, FOG;
+    private static final int[][] INKS = {{0xFFFFF3D6, 0xFFFFC65A, 0xFFC87410, 0xFFFFEFC8, 0xFF7E7468, 0xFF7C4E1C, 0xFFF2C25A}, {0xFFEAF3FF, 0xFF86B8FF, 0xFF2456F0, 0xFFD8E8FF, 0xFF727A90, 0xFF153A8C, 0xFF6CB4FF}};
+    private static int PALE, LIGHT, GLOW, GLASS, FOG, IRON, STEEL;
     private static final float[] Q = new float[20], F = new float[10], A = new float[9];
     private static final int[] C = new int[4];
     /** The hand in first person; null in the game until the limbs are handed over. */
     static float[] hand;
     @Override String[] pages() { return PAGES; }
-    static void ink(int tint) { int[] c = INKS[com.newuniverse.nusmp.seal.SealTint.of(tint) == 0 ? 0 : 1]; PALE = c[0]; LIGHT = c[1]; GLOW = c[2]; GLASS = c[3]; FOG = c[4]; }
+    static void ink(int tint) { int[] c = INKS[com.newuniverse.nusmp.seal.SealTint.of(tint) == 0 ? 0 : 1]; PALE = c[0]; LIGHT = c[1]; GLOW = c[2]; GLASS = c[3]; FOG = c[4]; IRON = c[5]; STEEL = c[6]; }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { ink(tint); switch (spell) { case 0 -> opening(m, t, dur, r); case 3 -> ages(m, t, dur, r); default -> { return false; } } return true; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { ink(tint); switch (spell) { case 1 -> gate(m, t, dur, len, p); case 2 -> thrown(m, t, dur, len, p); default -> { return false; } } return true; }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { ink(tint); switch (spell) { case 0 -> freed(m, t, dur, p); case 2 -> marked(m, t, dur, p); case 3 -> shrink(m, t, dur, p); default -> { return false; } } return true; }
@@ -77,8 +77,8 @@ final class HqSealing extends MagicArt {
         for (int k = -1; k <= 1; k += 2) { float x = k * (0.125f + e), g = k * (0.25f + e), q = k; side(m, x, -0.5f * q, 0, q, -0.5f, 0.5f, feet, 0.75f, 1.5f, h, go, left, size); side(m, x, -0.25f * q, 0, q, -0.25f, 0.25f, feet, 0, 0.75f, h, go, left, size); side(m, g, -0.25f * q, 0, q, -0.25f, 0.25f, feet, 1.5f, 2, h, go, left, size);
             side(m, -0.125f, k * (0.5f + e), 1, 0, 0.5f, 0.75f, feet, 0.75f, 1.5f, h, go, left, size); side(m, -0.125f, k * (0.25f + e), 1, 0, 0.25f, 0.5f, feet, 0, 0.75f, h, go, left, size); side(m, -0.25f, k * (0.25f + e), 1, 0, 0.25f, 0.75f, feet, 1.5f, 2, h, go, left, size); }
     }
-    /** Crack sigils on the ground, as far as `go` blocks of `r`. */
-    private static void floor(MagicMesh m, float x, float y, float z, float r, float go, float left) { if (left < 0.02f) return; int n = 32; for (int k = 0; k < 2; k++) { for (int i = 0; i <= n; i++) for (int j = 0; j <= 5; j++) { float a = TAU * i / n, f = j / 5f, q = f * r, w = 254 * f; m.node(x + cos(a) * q, y + 0.01f * k, z + sin(a) * q, (256 + w * cos(a)) * PX, (256 + w * sin(a)) * PX, alpha(k == 0 ? GLOW : blend(LIGHT, WHITE, clamp(1 - Math.abs(go - f - 0.12f) / 0.3f)), left * (k == 0 ? 0.8f : 1) * clamp((go * 1.2f - f) / 0.2f))); } m.net(OWN, k == 1, 6); } }
+    /** Crack sigils on the ground, as far as `go` (0..1) of `r`; below 0 they run in from the rim. */
+    private static void floor(MagicMesh m, float x, float y, float z, float r, float go, float left) { if (left < 0.02f) return; int n = 32; for (int k = 0; k < 2; k++) { for (int i = 0; i <= n; i++) for (int j = 0; j <= 5; j++) { float a = TAU * i / n, f = j / 5f, q = f * r, w = 254 * f; m.node(x + cos(a) * q, y + 0.01f * k, z + sin(a) * q, (256 + w * cos(a)) * PX, (256 + w * sin(a)) * PX, alpha(k == 0 ? GLOW : blend(LIGHT, WHITE, clamp(1 - Math.abs(go < 0 ? -go - 1 + f - 0.12f : go - f - 0.12f) / 0.3f)), left * (k == 0 ? 0.8f : 1) * clamp(((go < 0 ? -go * 1.2f - 1 + f : go * 1.2f - f)) / 0.2f))); } m.net(OWN, k == 1, 6); } }
     /** A flat ring with curly signs between two lines, on the plane of two axes u and v; `wide` = its breadth, `of` = how many times the band goes round. */
     private static void ring(MagicMesh m, float x, float y, float z, float ux, float uy, float uz, float vx, float vy, float vz, float r, float wide, int of, float turn, int col, float left) {
         if (left < 0.02f || r < 0.02f) return; int n = Math.max(6, 48 / of); for (int k = 0; k < 2; k++) for (int q = 0; q < of; q++) { for (int i = 0; i <= n; i++) for (int j = 0; j < 2; j++) { float a = turn + TAU * (q + i / (float) n) / of, c = cos(a), s = sin(a), o = r + (j == 0 ? wide : -wide) * 0.5f; m.node(x + (ux * c + vx * s) * o, y + (uy * c + vy * s) * o, z + (uz * c + vz * s) * o, (0.5f + 1023 * i / n) * PX, (j == 0 ? 512.5f : 575.5f) * PX, alpha(k == 0 ? GLOW : col, (k == 0 ? 0.85f * left : left) * near(m, x + (ux * c + vx * s) * o, y + (uy * c + vy * s) * o, z + (uz * c + vz * s) * o))); } m.net(OWN, k == 1, 2); }
@@ -148,28 +148,63 @@ final class HqSealing extends MagicArt {
     }
 
     // ------------------------------------------------------------------ Grand Seal of Ages
-    private static final float FAR = 0.80f;
-    /** Three rings of signs round a middle, each a step wider, tilted against the ground and turning against each other. */
-    private static void rings(MagicMesh m, float x, float y, float z, float s, float lean, float t, float on, float left) { for (int i = 0; i < 3; i++) { float o = ease(on * 3 - i); if (o <= 0) continue; float a = lean, r = s * (1.62f + 0.52f * i) * (0.55f + 0.45f * o); ring(m, x, y, z, cos(a), sin(a), 0, 0, 0, 1, r, s * 0.34f, i < 2 ? 2 : 3, (i % 2 == 0 ? 1 : -1) * t * 0.02f + i, PALE, left * o); } }
-    /** The hands frame the field. Four corners of light fly out from them, grow into the edges of a cube as wide as the field, and its panes slide shut. Crack sigils run over the ground inside; one after another three rings of signs open round it. */
-    private static void ages(MagicMesh m, float t, float dur, float r) {
-        float h = r * 0.82f, g = 0.03f, fly = smooth((t - 14) / 18), edge = smooth((t - 26) / 20), shut = 50, j = jolt(t, shut, 9), glass = smooth((t - 40) / 10); boolean in = Math.abs(m.eye(0)) < h && Math.abs(m.eye(2)) < h; turn(0, 0, 0);
-        if (t < 34) { float x = mix(1.75f, h, fly * fly), hw = mix(1.15f, h, fly * fly), hh = mix(0.72f, h, fly * fly), y = mix(1.62f, g + h, fly * fly); for (int s = -1; s <= 1; s += 2) { frame(m, x * s, y, hw * (s < 0 ? -1 : 1), hh, smooth(0.4f + t / 4) * (1 - 0.7f * fly), s > 0 ? 1 - smooth((t - 28) / 6) : fly * (1 - smooth((t - 28) / 6))); } }
-        float strain = 0.004f * h * smooth((t - 180) / 30) * sin(t * 7), fog = (in ? 0.12f : 0.34f) * smooth((t - 120) / 80); cube(m, strain, g + h, 0, h, h, h, glass * (in ? 0.55f : 0.9f), fog, edge, 0, 0.045f, 1);
-        // each pane flashes as it falls into place
-        for (int k = 0; k < 4; k++) { float u = t - 40 - 2.5f * k; if (u > 0 && u < 9) { float b = k * PI / 2, c = cos(b), s = sin(b), up = 1 - ease(u / 4); sheet(m, c * h, g + h + 1.6f * h * up, s * h, -s * h, 0, c * h, 0, h, 0, smooth(u) * (1 - smooth((u - 4) / 5))); } }
-        dashes(m, 0, g + h, 0, h * 1.75f, in ? 0 : (t - shut) / 9, 16, 2);
-        floor(m, 0, 0.05f, 0, r, 0.9f * smooth((t - shut + 2) / 26), 0.62f + 0.38f * Math.max(j, 0.5f + 0.5f * sin(t * 0.16f))); ring(m, 0, 0.10f, 0, 1, 0, 0, 0, 0, 1, 5.4f * ease((t - 4) / 12), 0.80f, 1, t * 0.015f, PALE, smooth((t - 6) / 5));
-        rings(m, 0, g + h, 0, h, -0.30f, t, clamp((t - 66) / 78), 1);
+    static final float WIND = 210;
+    /** A crush: a jerk that goes a little too far and settles. */
+    private static float jerk(float u) { return u <= 0 ? 0 : 1 - (float) Math.exp(-0.75f * u) * cos(0.9f * u); }
+    /** Ticks between two crushes; the snap; the small dark cube breaks. The cast ends 55 ticks after the release (SealCrushRules). */
+    static final float GAP = 20, SNAP = WIND + 46, BREAK = SNAP + 5.2f;
+    /** How big whoever is caught still is: 80, 60, 40 percent after the three crushes, a boss half as much less. The first cube closes to match. `t` from the start of the wind-up. */
+    static float small(float t, boolean boss) { float u = t - WIND; return 1 - (boss ? 0.1f : 0.2f) * (jerk(u) + jerk(u - GAP) + jerk(u - 2 * GAP)); }
+    /** How big the cubes are: 1, then .70, .45 and .24 of the start (a boss 1, .85, .72, .60, or it would not fit). */
+    private static float cubes(float t, boolean boss) { float u = t - WIND, a = jerk(u), b = jerk(u - GAP), c = jerk(u - 2 * GAP); return boss ? 1 - 0.15f * a - 0.13f * b - 0.12f * c : 1 - 0.30f * a - 0.25f * b - 0.21f * c; }
+    /** Height of the middle of the cubes over the ground: they stay down round the foe, who stands on the ground all the time. `h` = half the first cube. */
+    static float middle(float t, float h, boolean boss) { return h * mix(1, 0.84f, clamp(jerk(t - WIND) * 0.4f + jerk(t - WIND - GAP) * 0.3f + jerk(t - WIND - 2 * GAP) * 0.3f)) * cubes(t, boss); }
+    /** The three cubes, each at its own angle; every crush gives all of them a new twist. */
+    private static void stand(int i, float t) { float b = GAP, u = t - WIND, c1 = jerk(u), c2 = jerk(u - b), c3 = jerk(u - 2 * b), w = 0.012f * Math.max(0, u); if (i == 0) turn(0.7f * c1 + 0.9f * c2 + 1.3f * c3 + w, 0.955f * (0.45f * c1 + 0.55f * c2), 0); else if (i == 1) turn(1.0f - 0.8f * c2 - 1.2f * c3 - w, 0.62f - 1.0f * c2, 0.5f); else turn(2.1f + 1.1f * c3 + w, -0.75f, -0.4f); }
+    private static void ages(MagicMesh m, float t, float dur, float r) { grand(m, t, r, 0); }
+    private static void shrink(MagicMesh m, float t, float dur, float r) { grand(m, WIND + t, r, -1); }
+    /** Round whoever the caster faces: corners of light close in and draw a big cube, its walls fold up out of the ground and shut, cracks run in to it, a ring of signs opens, a chain winds round. Then three crushes: each jerks everything smaller and round, the first two put one more cube, ring and chain on at a new angle (never more than three of each). The last is the hardest: cubes, rings and chains clap together and snap; a small dark cube stands for a breath and breaks into light. `h0` = half the first cube in blocks; 10 more = a boss, who shrinks half as much. */
+    private static void grand(MagicMesh m, float t, float h0, float g) {
+        boolean boss = h0 >= 10; if (boss) h0 -= 10;
+        float b = GAP, u = t - WIND, shut = 54, end = SNAP, last = jerk(u - 2 * b), pull = clamp((t - end + 2.2f) / 2.2f), s = cubes(t, boss) * (1 - 0.45f * pull * pull), h = h0 * s, y = g + middle(t, h0, boss) * (1 - 0.45f * pull * pull), line = 0.012f * h0 * (0.35f + 0.65f * s); boolean in = Math.abs(m.eye(0)) < h * 1.1f && Math.abs(m.eye(1) - y) < h * 1.1f && Math.abs(m.eye(2)) < h * 1.1f;
+        float hit = Math.max(jolt(t, shut, 9), Math.max(jolt(u, 0, 8), Math.max(jolt(u, b, 8), 1.4f * jolt(u, 2 * b, 8))));
+        // cracks run in from far round it
+        float fl = 0.95f * smooth((t - shut + 4) / 30), off = 1 - smooth((u - 6) / 12); if (fl > 0) floor(m, 0, g + 0.04f, 0, h0 * 2.7f, -fl, (0.6f + 0.4f * Math.max(hit, 0.5f + 0.5f * sin(t * 0.16f))) * off);
+        if (t < shut + 1) {                                                    // eight corners close in and draw the edges, then the walls fold up out of the ground, last the lid
+            float fly = smooth((t + 1) / 15), wide = mix(1.75f, 1, fly) * h0, edge = smooth((t - 8) / 18); turn(0, 0, 0); cube(m, 0, g + wide, 0, wide, wide, wide, 0, 0, Math.max(0.16f, edge), 0, line, smooth((t + 1) / 3)); if (t < 30) for (int i = 0; i < 8; i++) glint(m, (i & 1) == 0 ? -wide : wide, g + ((i & 2) == 0 ? 0 : 2 * wide), (i & 4) == 0 ? -wide : wide, 0.16f * h0, 0, 640, true, PALE, 1 - smooth((t - 22) / 8));
+            for (int k = 0; k < 5; k++) { float v = clamp((t - 28 - 3.5f * k) / 7), f = PI / 2 * v * v * (3 - 2 * v), a = k * PI / 2, c = cos(a), d = sin(a), lay = cos(f) * h0, up = sin(f) * h0; if (v <= 0) continue; if (k < 4) sheet(m, c * (h0 + lay), g + 0.02f + up, d * (h0 + lay), -d * h0, 0, c * h0, c * lay, up, d * lay, 1); else sheet(m, -h0 + up, g + 2 * h0 + lay, 0, 0, 0, h0, up, lay, 0, 1); } return;
+        }
+        float q = end - t;
+        if (q > 0) {
+            float fog = 0.10f * smooth((t - 120) / 80) + 0.06f * jerk(u) + 0.10f * jerk(u - b) + 0.30f * last, strain = 0.006f * h * smooth((t - 178) / 30) * sin(t * 7) * (u < 0 ? 1 : 0.5f);
+            for (int i = 0; i < 3; i++) { float at = u - (i - 1) * b, on = i == 0 ? 1 : smooth((at + 0.5f) / 1.5f); if (on <= 0) continue; float o = i == 0 ? 1 : mix(2.3f, i == 1 ? 1.10f : 1.20f, jerk(at)), H = h * o; stand(i, t);
+                cube(m, strain, y, 0, H, H, H, in ? 0.4f : i == 0 ? 0.85f - 0.25f * jerk(u) : 0.34f, in ? 0.05f : i == 0 ? fog : 0, 1, 0, line * (i == 0 ? 1.1f : 0.8f), on);
+                float grow = i == 0 ? smooth((t - 118) / 44) : smooth((at - 1) / 5), loose = i == 0 ? 1 - 0.75f * smooth((t - 186) / 22) - 0.25f * jerk(u) : 1 - jerk(at - 5); if (grow > 0) chain(m, 0, y, 0, H * 1.04f, i, grow, loose, i == 0 ? 36 : 34, Math.max(hit, 0.6f * jolt(t, 162, 12)), g + 1.0f * small(t, boss) * (boss ? 2.6f : 1));
+                float ro = i == 0 ? ease((t - 70) / 26) : jerk(at - 0.5f), lean = i == 0 ? 0.22f + 0.9f * jerk(u) : i == 1 ? -1.05f + 0.6f * jerk(u - b) : 1.35f, yaw = i * 1.05f + 0.5f * jerk(u - 2 * b), cl = cos(lean), sl = sin(lean), cy = cos(yaw), sy = sin(yaw), R = h * (i == 0 ? 1.85f - 0.25f * jerk(u) : i == 1 ? 1.85f : 2.10f) * mix(1.5f, 1, ro);
+                if (ro > 0) ring(m, 0, y, 0, cl * cy, sl, cl * sy, -sy, 0, cy, R, h * 0.40f + 0.05f, 2, (i % 2 == 0 ? 1 : -1) * (0.018f * t + 0.8f * (jerk(u) + jerk(u - b) + jerk(u - 2 * b))) + i, PALE, smooth(ro * 1.5f)); }
+            if (!in) for (int i = 0; i < 4; i++) { float at = i == 0 ? t - shut : u - (i - 1) * b; dashes(m, 0, y, 0, h * (i == 0 ? 1.6f : 2.2f), at / 7, i == 3 ? 16 : 12, 2 + i); }
+        }
+        // the snap and its flash, the quiet; then only a small dark cube, which breaks at the end of the cast
+        float w = t - end, z = h0 * (boss ? 0.52f : 0.17f); y = g + z * 1.05f; if (w > -2) core(m, 0, w < 0 ? g + h0 * 0.3f : y, 0, h0 * (0.10f * clamp((w + 2) / 2) * (w < 0 ? 1 : 0) + 0.55f * jolt(w, 0, 3.4f)), t, 1);
+        if (w >= 0) { float open = clamp((t - BREAK) / 3.6f); turn(0.5f + 0.05f * w, 0, 0); if (open <= 0) { cube(m, 0, y, 0, z, z, z, 0.12f, 0.35f, 1, smooth((w - 1.5f) / 3.4f), line, 1); for (int i = 0; i < 3; i++) for (int d = -1; d <= 1; d += 2) { int e = i * 3, j = (i + 1) % 3 * 3, n = (i + 2) % 3 * 3; float k = 0.97f * z; pane(m, MOON, false, A[e] * k * d, y + A[e + 1] * k * d, A[e + 2] * k * d, A[j] * k, A[j + 1] * k, A[j + 2] * k, A[n] * k, A[n + 1] * k, A[n + 2] * k, 409, 409, 2, 2, blend(0xFF20263A, 0xFF4A5470, 0.33f * i), 1); } glint(m, 0, y, 0, z * 3, 0, 512, false, GLOW, 0.35f); }
+            else { float o = z + 0.9f * h0 * ease(open), k = z * (1 - 0.6f * open); for (int i = 0; i < 3 && open < 1; i++) for (int d = -1; d <= 1; d += 2) { int e = i * 3, j = (i + 1) % 3 * 3, n = (i + 2) % 3 * 3; if (i == 1 && d < 0) continue; sheet(m, A[e] * o * d, y + A[e + 1] * o * d + 0.3f * open, A[e + 2] * o * d, A[j] * k, A[j + 1] * k, A[j + 2] * k, A[n] * k, A[n + 1] * k, A[n + 2] * k, 1 - open * open); } core(m, 0, y, 0, h0 * 0.30f * (1 - open) * (1 - open), t, 1); motes(m, 0, y + 0.3f, 0, 0.45f * h0, t - BREAK, 3.8f, 22); } }
     }
-    /** Three blows, ten ticks apart: with each the cube shrinks, tips up on its corner, goes greyer and pulls light out of the ground; it ends as a small dark cube hanging before the caster. The rings snap in round it, one last turn, it closes to a point and goes out. */
-    private static void shrink(MagicMesh m, float t, float dur, float r) {
-        float g = -1 + 0.03f, big = r * 0.82f, a = ease(t / 6), b = ease((t - 10) / 6), c = ease((t - 20) / 6), h = mix(mix(mix(big, 7.0f, a), 3.4f, b), 1.25f, c), end = clamp((t - 42) / 6), way = (a + b + c) / 3, x = r * FAR * (float) Math.sqrt(way), tip = 0.955f * smooth(way * 1.25f), y = g + mix(big, 4.7f, way) + 0.12f * sin(t * 0.3f) * c, hit = Math.max(jolt(t, 0, 7), Math.max(jolt(t, 10, 7), jolt(t, 20, 7))), q = 1 - end * end; boolean in = len(m.eye(0) - x, m.eye(1) - y, m.eye(2)) < h * 1.8f;
-        turn(1.1f * way + 0.05f * t, tip, 0); if (q > 0.02f) cube(m, x, y, 0, h * q, h * q, h * q, in ? 0.5f : 0.95f, in ? 0.12f : mix(0.34f, 0.86f, way), 1, 0, mix(0.045f, 0.022f, way), 1);
-        float snap = smooth((t - 30) / 8); rings(m, x, y, 0, h * mix(1, 0.80f, snap) * (1 - 0.9f * end), mix(-0.30f, -PI / 2, smooth((t - 4) / 24)), t * (1 + 2 * c), 1, 1 - smooth((t - 45) / 4)); if (!in) dashes(m, x, y, 0, h * 1.9f, (t < 10 ? t : t < 20 ? t - 10 : t - 20) / 8, 14, 6);
-        core(m, x, y, 0, 0.5f * hit * h * 0.5f * (in ? 0 : 1) + 0.8f * jolt(t, 47, 10) + 0.6f * end * (1 - smooth((t - 48) / 3)), t, 1); if (t > 47) { float o = (t - 47) / 9; if (o < 1) { ring(m, x, y, 0, 0, 1, 0, 0, 0, 1, 5.5f * ease(o), 0.8f * (1 - o), 2, t * 0.1f, PALE, 1 - o); motes(m, x, y, 0, 1.6f, t - 47, 11, 20); } }
-        // what is pulled out of everything inside
-        float beat = t < 10 ? t : t < 20 ? t - 10 : t - 20; if (t < 32) for (int i = 0, n = m.some(26, 12); i < n; i++) { float k = clamp((beat - 1 - 3 * rnd(i, 1)) / 6), w = TAU * i / n + (t < 10 ? 0 : t < 20 ? 0.4f : 0.8f), R = r * (0.35f + 0.55f * rnd(i, 2)), X = cos(w) * R, Z = sin(w) * R, k0 = Math.max(0, k - 0.22f); if (k > 0 && k < 1) wire(m, mix(X, x, k0 * k0), mix(g, y, k0), mix(Z, 0, k0 * k0), mix(X, x, k * k), mix(g, y, k), mix(Z, 0, k * k), 0.03f, 320, PALE, sin(k * PI)); }
-        float off = smooth((t - 34) / 16); floor(m, 0, g + 0.03f, 0, r, 0.9f + 0.3f * hit, (0.6f + 0.4f * hit) * (1 - off)); ring(m, 0, g + 0.07f, 0, 1, 0, 0, 0, 0, 1, 5.4f + 0.6f * hit, 0.80f, 1, 0.015f * (210 + t) + 0.6f * way, PALE, 1 - off);
+    /** One point of a chain that winds as a spiral round the cube on the axes A: taut it lies on the panes and bends over the edges, loose it hangs round in a wide bow. */
+    private static void way(float f, float h, int i, float loose) { float a = TAU * 1.3f * f + 0.4f, c = cos(a), s = sin(a), r = h * mix(1.10f * Math.min(1.30f, 1 / Math.max(Math.abs(c), Math.abs(s))), 1.95f, loose), w = h * (1.5f * f - 0.75f) * (1 + 0.3f * loose); int o = (i + 1) % 3 * 3, j = (i + 2) % 3 * 3, k = i * 3; for (int q = 0; q < 3; q++) { W[q] = A[j + q] * c * r + A[k + q] * s * r + A[o + q] * w; W[3 + q] = A[j + q] * c + A[k + q] * s; } }
+    private static final float[] W = new float[6];
+    /** Where a chain would hide the foe (`foe` = height of its middle) from the eye it is left open. The second and third have finer links. */
+    private static void chain(MagicMesh m, float x, float y, float z, float h, int i, float grow, float loose, int n, float hot, float foe) {
+        float ex = m.eye(0), ey = m.eye(1) - foe, ez = m.eye(2), far = len(ex, ey, ez), hole = Math.min(0.62f * h, 1.7f); ex /= far; ey /= far; ez /= far;
+        float pitch = h * mix(11.4f, 15.6f, loose) / n; for (int q = 0; q < n * grow; q++) { float f = (q + 0.5f) / n; way(f + 0.012f, h, i, loose); float tx = W[0], ty = W[1], tz = W[2]; way(f - 0.012f, h, i, loose); tx -= W[0]; ty -= W[1]; tz -= W[2]; float l = len(tx, ty, tz); way(f, h, i, loose);
+            float px = x + W[0], py = y + W[1] - foe, pz = z + W[2], on = px * ex + py * ey + pz * ez, side = len(px - ex * on, py - ey * on, pz - ez * on), k = on < 0 ? 1 : smooth((side - hole) / (0.35f * h)); if (k < 0.12f) continue; link(m, x + W[0], y + W[1], z + W[2], tx / l, ty / l, tz / l, W[3], W[4], W[5], q % 2 == 1, i == 0, 0.68f * pitch, 0.38f * pitch * k, 0.10f * pitch * k, clamp(0.75f * hot + 1 - Math.abs(f - grow) * 9 * (grow < 1 ? 1 : 99))); }
+    }
+    /** A solid link as in the approved Sealing Chains, bent from a square bar, with six corners; flat on the pane or on its edge. Twelve faces, six when it looks small. */
+    private static final float[] LU = {1, 0.52f, -0.52f, -1, -0.52f, 0.52f}, LV = {0, 1, 1, 0, -1, -1}, NU = {1, 0.45f, -0.45f, -1, -0.45f, 0.45f}, NV = {0, 0.9f, 0.9f, 0, -0.9f, -0.9f}, E = new float[9];
+    private static void link(MagicMesh m, float x, float y, float z, float tx, float ty, float tz, float nx, float ny, float nz, boolean edge, boolean fine, float half, float wide, float bar, float hot) {
+        float d = nx * tx + ny * ty + nz * tz; nx -= tx * d; ny -= ty * d; nz -= tz * d; float l = len(nx, ny, nz); if (l < 1e-4f) return; nx /= l; ny /= l; nz /= l; float bx = ty * nz - tz * ny, by = tz * nx - tx * nz, bz = tx * ny - ty * nx;
+        E[0] = tx; E[1] = ty; E[2] = tz; E[3] = edge ? nx : bx; E[4] = edge ? ny : by; E[5] = edge ? nz : bz; E[6] = edge ? -bx : nx; E[7] = edge ? -by : ny; E[8] = edge ? -bz : nz; fine &= half > 0.028f * len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z);
+        for (int i = 0; i < 6; i++) { int j = (i + 1) % 6; float ou = NU[i] + NU[j], ov = NV[i] + NV[j], o = len(ou, ov, 0); ou /= o; ov /= o; float cu = (LU[i] + LU[j]) * 0.5f * half, cv = (LV[i] + LV[j]) * 0.5f * wide, ex = m.eye(0) - x - E[0] * cu - E[3] * cv, ey = m.eye(1) - y - E[1] * cu - E[4] * cv, ez = m.eye(2) - z - E[2] * cu - E[5] * cv; float so = (E[0] * ou + E[3] * ov) * ex + (E[1] * ou + E[4] * ov) * ey + (E[2] * ou + E[5] * ov) * ez >= 0 ? 1 : -1, sz = E[6] * ex + E[7] * ey + E[8] * ez >= 0 ? 1 : -1;
+            for (int f = fine ? 0 : 1; f < 2; f++) { float up = f == 0 ? (E[1] * ou + E[4] * ov) * so : E[7] * sz, sd = f == 0 ? (E[0] * ou + E[3] * ov) * so : E[6] * sz; int c = blend(blend(IRON, STEEL, clamp(0.45f + 0.45f * up - 0.22f * sd)), PALE, clamp(hot * 0.8f + (f == 0 && so > 0 ? 0.16f : 0)));
+                for (int k = 0; k < 4; k++) { int g = k < 2 ? i : j; float e = k % 2 == 0 ? -bar : bar, n = f == 0 ? so * bar : e, w = f == 0 ? e : sz * bar, a = LU[g] * half + NU[g] * n, v = LV[g] * wide + NV[g] * n; m.node(x + E[0] * a + E[3] * v + E[6] * w, y + E[1] * a + E[4] * v + E[7] * w, z + E[2] * a + E[5] * v + E[8] * w, 0.4f, 0.4f, c); } m.net(MOON, false, 2); } }
     }
 }

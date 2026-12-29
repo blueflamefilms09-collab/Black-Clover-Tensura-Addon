@@ -38,7 +38,7 @@ final class KeyArts {
 
     /** Locks the grimoire of a mage target (players cannot chant for the time; mobs lose their magic through the jam). */
     private static void lock(LivingEntity t, int ticks) {
-        if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", t.level().getGameTime() + ticks);
+        if (t instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(t, t.level().getGameTime() + ticks);
         EnergyBridge.effect(t, "silence", ticks, 0);
     }
 
@@ -184,7 +184,7 @@ final class KeyArts {
             for (LivingEntity t : GrimoireBook.around(p, c, r)) {
                 t.addEffect(slow(30, BalanceLaw.isBoss(t) ? 1 : 3));
                 EnergyBridge.effect(t, "silence", 30, 0);
-                if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", t.level().getGameTime() + 30);
+                if (t instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(t, t.level().getGameTime() + 30);
                 if (age % 20 == 0) b.hurt(i, p, t, mode, safe(t, 2.5f));
             }
             if (age % 40 == 0) Nullification.shatterBarriers(p.serverLevel(), c, r, p);

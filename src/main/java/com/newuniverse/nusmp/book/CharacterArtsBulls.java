@@ -310,6 +310,15 @@ public final class CharacterArtsBulls {
         b.castCircle(p, 0.9f);
         fx(p, VfxShape.ASH_FORMATION, c, c.add(0, 0.2, 0), 160, r);
         fx(p, VfxShape.ASH_FX2, c, c.add(0, 1, 0), 30, r * 0.6f);
+        if (AshTraps.on()) return AshTraps.lay(b, i, p, c, new AshTraps.Kind("Ash Snare Trap", 1f, r, 0, 1, (o, inst, at, by, count) -> {
+            int n = 0;
+            for (LivingEntity t : GrimoireBook.around(o, at, r)) {
+                if (!AshTraps.foe(o, t)) continue;
+                if (n++ >= MAX_HITS) break;
+                snare(b, inst, o, t, mode);
+            }
+            fx(o, VfxShape.ASH_FX3, at, at.add(0, 1, 0), 24, r);
+        }));
         boolean[] sprung = {false};
         SpellRuntime.zone(p.serverLevel(), 160, 5, age -> {
             if (sprung[0] || gone(p)) return;
@@ -317,19 +326,40 @@ public final class CharacterArtsBulls {
             for (LivingEntity t : GrimoireBook.around(p, c, r)) {
                 if (n++ >= MAX_HITS) break;
                 sprung[0] = true;
-                b.hurt(i, p, t, mode, 6f);
-                t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 6));
-                t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
+                snare(b, i, p, t, mode);
             }
             if (sprung[0]) fx(p, VfxShape.ASH_FX3, c, c.add(0, 1, 0), 24, r);
         });
         return true;
     }
 
+    private static void snare(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, LivingEntity t, int mode) {
+        b.hurt(i, p, t, mode, 6f);
+        t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 6));
+        t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
+    }
+
     /** Counter Trap Magic (anime, Zora's best trap): for 10 s a circle under your feet swallows the spells that enter it; each one comes back at the nearest foe, doubled. */
     public static boolean counterTrapMagic(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         float r = 4.5f * GrimoireBook.size(i, p);
         b.castCircle(p, 1.5f);
+        if (AshTraps.on()) {
+            Vec3 c = p.position().add(0, 0.1, 0);
+            fx(p, VfxShape.ASH_FORMATION, c, c.add(0, 0.2, 0), 200, r * 0.45f);
+            fx(p, VfxShape.ASH_FX2, c, c.add(0, 1, 0), 40, r * 0.5f);
+            return AshTraps.lay(b, i, p, c, new AshTraps.Kind("Counter Trap Magic", 1.4f, 1.8, r, 3, (o, inst, at, by, count) -> {
+                LivingEntity foe = by;                              // who stepped on it or struck it; a spell that flew in goes back at the nearest foe
+                double best = 18 * 18;
+                if (foe == null) for (LivingEntity t : GrimoireBook.around(o, at, 18)) {
+                    double d = t.distanceToSqr(at);
+                    if (d < best && AshTraps.foe(o, t)) { best = d; foe = t; }
+                }
+                if (foe == null || !foe.isAlive() || foe.level() != o.level()) return;
+                b.hurt(inst, o, foe, mode, 14f * count);
+                fx(o, VfxShape.ASH_FX3, foe.position(), foe.position().add(0, 1, 0), 22, 1.2f);
+                fx(o, VfxShape.FX_SPIRIT_NOVA, at.add(0, 1, 0), foe.getBoundingBox().getCenter(), 14, 0.8f);
+            }));
+        }
         VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.ASH_FORMATION, p, p.position().add(0, 0.1, 0), 0, 200, r * 0.45f);
         fx(p, VfxShape.ASH_FX2, p.position(), p.position().add(0, 1, 0), 40, r * 0.5f);
         int[] left = {3};

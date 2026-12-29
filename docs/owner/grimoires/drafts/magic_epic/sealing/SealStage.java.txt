@@ -1,4 +1,12 @@
 package com.newuniverse.nusmp.vfx.client.flow;
 
-/** For the film only: in first person, where the hand is. */
-public class SealStage { public static void set(float[] right, float[] left, float[] hand, float[] handL) { HqSealing.hand = hand; } }
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+/** For the film only: in first person, where the hand is; and what the game's own layers do with a body inside the Grand Seal. */
+public class SealStage {
+    public static void set(float[] right, float[] left, float[] hand, float[] handL) { HqSealing.hand = hand; }
+    public static float small(float t, boolean boss) { return HqSealing.small(t, boss); }
+    public static float middle(float t, float h, boolean boss) { return HqSealing.middle(t, h, boss); }
+    public static final float SNAP = HqSealing.SNAP, BREAK = HqSealing.BREAK;
+    public static void body(MagicMesh m, float feet, float go, float left, float size) { HqSealing.ink(0); HqSealing.body(m, feet, go, left, size); }
+}

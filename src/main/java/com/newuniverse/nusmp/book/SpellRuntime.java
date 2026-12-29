@@ -75,6 +75,9 @@ public final class SpellRuntime {
         HitResult wall = b.level.clip(new ClipContext(b.pos, next, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, b.owner));
         if (wall.getType() != HitResult.Type.MISS) next = wall.getLocation();
         if (com.newuniverse.nusmp.star.StarProps.absorbBolt(b.level, b.pos, next, b.owner)) { end(b, b.pos); return; }      // Quartile Scutum: a pane stops it (nothing while no pane stands)
+        int trap = AshTraps.bolt(b.level, b.pos, next, b.owner);      // an ash trap in its way goes off, a counter trap swallows it (nothing while no trap lies)
+        if (trap == 1) { end(b, b.pos); return; }
+        if (trap == 2) { b.dead = true; return; }
         for (LivingEntity e : b.level.getEntitiesOfClass(LivingEntity.class, new AABB(b.pos, next).inflate(b.radius),
                 e -> e != b.owner && e.isAlive() && !e.isSpectator() && !e.isAlliedTo(b.owner))) {
             if (!b.hit.add(e)) continue;

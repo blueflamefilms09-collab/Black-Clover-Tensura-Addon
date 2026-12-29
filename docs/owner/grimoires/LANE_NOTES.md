@@ -1132,3 +1132,20 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 ## New slash and Cherry Blossom illusions (29 Dec; drawings, wait for the owner's yes)
 - `previews/epic_slash_new_1.mp4`, draft `drafts/magic_epic/slash2/` (`HqEdge`, 1,075 faces): white and gold, three directions, hit, glowing cut, furrow. To fix: four-pointed sparkle, seed-like sparks.
 - `previews/epic_cherry_illusions_1.mp4`, draft `drafts/magic_epic/cherry2/`: clones (426 faces), Blizzard (1,158), Petal Step (463), Petal Veil (2,342: too many, to be cut). Lists: `cherry_slash_proposals.md`.
+
+## Zora's ash traps wait by themselves (`book/AshTraps`)
+- **REPLACED:** Ash Snare Trap, Pitfall Trap, Mine Trap and Counter Trap Magic waited 5 to 10 seconds. Now a trap is laid once and **waits up to 5 minutes**, wherever its page went since. It goes off when a foe **steps on it, strikes it or hits it with a spell**. Damage, reach and effects are the old ones.
+- **Three per player**, a fourth replaces the oldest; 120 on the whole server.
+- **Counter Trap Magic** now lies where you stood instead of walking with you. It has three charges: each swallowed spell, step or blow uses one, for the old 14 damage.
+- **Revelation of the Cowardly** still answers the next three foes who strike YOU, now for 5 minutes instead of 30 seconds. These three are carried, not laid, so they do not count towards the three traps.
+- **Never fires on** you, your team, party, pets, summons, villagers, creative players, or anyone you cannot harm.
+- **Gone** at logout, dimension change and server stop. They stay when you die, and hold still while you are dead. A trap in an unloaded chunk is there again when the chunk comes back.
+- **What counts as a spell:** every bolt and beam of a grimoire in its way, a spell aimed at a place that covers it (up to 8 blocks), and every flying projectile, blow and explosion with a foe behind it. A foe's shield or search round their own body does not.
+- **KEPT:** the small trap Ash Cloud leaves (30 seconds), the Moon Trap (5 seconds).
+- **Settings** (`ash-traps-server.toml`): `waiting` (false = the old way), `seconds`, `perPlayer`, `serverCap`. **Admin:** `/multiverse ashtraps list | clear <player> | age <player> <seconds>`. Self-test `ashtrap.waiting`.
+- **Cost:** nothing while no trap lies. At most 120 small box searches every 5 ticks (240 if all were counter traps), only in loaded chunks; one prop entity per trap; two effect packets when laid, two or three when it goes off.
+
+## Sealing ultimate: the picture that goes with the new crush (29 Dec; a drawing, not in the mod: today the game still shows the old picture with the new crush)
+- `previews/epic_sealing_ultimate_2.mp4`, draft `drafts/magic_epic/sealing/` (1,440 faces, no new textures). At most three cubes, rings and chains. To come: glass stays in the walls, fewer links at crush 2 and 3.
+- To wire (see `wiring.md`): the wind-up picture as one piece with its age, one release picture of 55 ticks without the two extra ones, size 4 (boss 14), flash behind the flashing-effects setting.
+- Question for the owner: should the cube pull everyone inside to its middle? Today whoever stands at the edge ends up outside the closed cube.

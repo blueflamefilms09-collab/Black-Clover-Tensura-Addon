@@ -1,9 +1,11 @@
 package com.newuniverse.nusmp.book.pages15;
 
 import com.newuniverse.nusmp.balance.BalanceLaw;
+import com.newuniverse.nusmp.book.AshTraps;
 import com.newuniverse.nusmp.book.BookPage;
 import com.newuniverse.nusmp.book.ElementBook;
 import com.newuniverse.nusmp.book.ForbiddenMagic;
+import com.newuniverse.nusmp.book.GrimoireBook;
 import com.newuniverse.nusmp.book.pages15.Pages15Rules.Tier;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import net.minecraft.core.Holder;
@@ -122,6 +124,23 @@ public final class Batch5 {
     private static BookPage.Cast trap(Tier t, double triggerRadius, double blastRadius, VfxShape armed, VfxShape sprung, ElementBook.Rider rider) {
         return cast(t, c -> {
             Vec3 at = c.aim(18).add(0, 0.1, 0);
+            if (armed == VfxShape.ASH_FX2 && AshTraps.on()) {      // Zora's traps wait by themselves; the moon trap keeps its five seconds
+                boolean lies = AshTraps.lay(c.book, c.inst, c.caster, at, new AshTraps.Kind(blastRadius > 3 ? "Mine Trap" : "Pitfall Trap", 0.9f, triggerRadius, 0, 1, (o, inst, spot, by, count) -> {
+                    int n = 0;
+                    for (LivingEntity f : GrimoireBook.around(o, spot, blastRadius)) {
+                        if (!AshTraps.foe(o, f)) continue;
+                        if (n++ >= t.maxTargets) break;
+                        c.book.hurt(inst, o, f, c.mode, t.hit);
+                        rider.apply(f, o);
+                    }
+                    c.book.vfx(o, sprung, spot, spot.add(0, 1, 0), 24, 1.4f);
+                    c.book.impact(o, spot, 0.8f);
+                }));
+                if (!lies) return false;
+                c.circle(0.7f);
+                c.fx(armed, at, at.add(0, 1, 0), 100, 1.1f);
+                return true;
+            }
             AtomicBoolean done = new AtomicBoolean();
             boolean laid = c.zone(100, 4, age -> {
                 if (done.get() || c.foes(at, triggerRadius).isEmpty()) return;

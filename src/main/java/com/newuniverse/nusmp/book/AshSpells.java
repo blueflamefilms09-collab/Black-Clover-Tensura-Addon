@@ -92,7 +92,7 @@ public final class AshSpells {
 
     // ------------------------------------------------------------------ 3 Revelation of the Cowardly
     public static boolean revelation(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        i.getOrCreateTag().putLong("AshTrapUntil", p.level().getGameTime() + 600);
+        i.getOrCreateTag().putLong("AshTrapUntil", p.level().getGameTime() + (AshTraps.on() ? AshTraps.life() : 600));
         i.getOrCreateTag().putInt("AshTraps", 3);
         i.markDirty();
         b.castCircle(p, 1f);
@@ -105,7 +105,7 @@ public final class AshSpells {
     /** Springs one ash trap on an attacker (AshBook calls this from onTakenDamage): the old numbers, now with a trap of ash rising under the attacker. */
     static void trap(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, LivingEntity attacker) {
         var tag = i.getOrCreateTag();
-        if (p.level().getGameTime() > tag.getLong("AshTrapUntil") || tag.getInt("AshTraps") <= 0 || attacker == p) return;
+        if (p.level().getGameTime() > tag.getLong("AshTrapUntil") || tag.getInt("AshTraps") <= 0 || attacker == p || AshTraps.on() && !AshTraps.foe(p, attacker)) return;
         tag.putInt("AshTraps", tag.getInt("AshTraps") - 1);
         i.markDirty();
         b.hurt(i, p, attacker, 0, 8f);

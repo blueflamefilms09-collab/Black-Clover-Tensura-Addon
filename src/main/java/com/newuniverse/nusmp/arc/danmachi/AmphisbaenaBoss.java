@@ -219,7 +219,7 @@ public class AmphisbaenaBoss extends DanMachiBoss {
             for (LivingEntity e : foesAround(spot, radius + 1.0)) {
                 if (!(e instanceof Player p) || Math.hypot(p.getX() - spot.x, p.getZ() - spot.z) > radius + p.getBbWidth() / 2.0) continue;
                 if (AntiMagic.isUser(p)) continue;
-                p.getPersistentData().putLong(SpellSeal.SEALED_FLAG, now + 6);
+                com.newuniverse.nusmp.mana.ManaLaw.seal(p, now + 6);
                 if (p instanceof ServerPlayer sp && told.add(p.getId())) sp.displayClientMessage(Component.literal("The red mist eats your magic. Leave it, or cut the red head."), true);
             }
         }));
@@ -273,7 +273,7 @@ public class AmphisbaenaBoss extends DanMachiBoss {
                 if (!isAlive() || isRemoved() || heads.cut()) return;
                 long now = sl.getGameTime();
                 for (LivingEntity e : foesAround(centre, reach)) {
-                    if (e instanceof Player p && !AntiMagic.isUser(p)) p.getPersistentData().putLong(SpellSeal.SEALED_FLAG, now + 6);
+                    if (e instanceof Player p && !AntiMagic.isUser(p)) com.newuniverse.nusmp.mana.ManaLaw.seal(p, now + 6);
                 }
             }));
         }

@@ -128,7 +128,7 @@ final class SewingSkills {
         int ticks = BalanceLaw.controlTicks(t, Dur.t(SewingNumbers.BIND_TICKS));
         t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 9, false, true));
         Effects.named("tensura", "silence").ifPresent(h -> t.addEffect(new MobEffectInstance(h, ticks, 0, false, true)));
-        if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", now + ticks);
+        if (t instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(t, now + ticks);
         t.setDeltaMovement(0, Math.min(0, t.getDeltaMovement().y), 0);
         t.hurtMarked = true;
         c.hit(t, (float) SewingNumbers.BIND_WIRE.raw());

@@ -43,3 +43,7 @@ https://animesolution.com/wp-content/uploads/2020/01/Black-Clover-118_23.34_2020
 ## Signs
 Eight curly signs of our own, drawn as free curves (tex/magic_own_draft.png, lower band). Compared by eye with the picture so that none repeats one of its signs. No reader of a curly script has checked them.
 Older research and the dropped designs: old2/.
+
+## The crushing, looked at again (118: 08.31 - 09.55)
+What the stills show, in order: 08.35 hands as a frame; 08.37 both hands thrown forward, fingers spread; 08.40 a big clear cube round the whole devil, short strokes in threes, no signs yet; 08.46 only Secre's face, straining; 09.07 the cube is small, stands on its corner, is grey and smoky and hangs over the magic stones, only eyes and mouth still to be seen; 09.14 smaller still in the picture, three flat rings of signs round it; 09.20 it is over.
+So: ONE cube, three rings, no chains. Between big (08.40) and small (09.07) there is no still, so from stills it CANNOT be said whether it shrinks in steps or steadily. The three jerks are the owner's wish and ours. Second and third cube and the chains are the owner's own addition.

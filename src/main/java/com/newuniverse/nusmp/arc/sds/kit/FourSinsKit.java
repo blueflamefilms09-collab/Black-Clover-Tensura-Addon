@@ -183,7 +183,7 @@ public final class FourSinsKit {
         if (!(victim instanceof Player p) || !fair(victim) || DanteMoves.antiMagicHeld(p)) return 0;
         int t = BalanceLaw.controlTicks(victim, baseTicks);
         long until = victim.level().getGameTime() + t;
-        if (p.getPersistentData().getLong(SpellSeal.SEALED_FLAG) < until) p.getPersistentData().putLong(SpellSeal.SEALED_FLAG, until);
+        ManaLaw.seal(p, until);
         return t;
     }
 
