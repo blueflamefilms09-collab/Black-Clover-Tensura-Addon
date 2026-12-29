@@ -16,7 +16,7 @@ final class SoulCorpseSpells extends MagicArt {
     @Override String[] pages() { return PAGES; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -1.5f; if (len < 2.9f) { beckon(m, t, dur); return true; }
-        switch (spell) { case BOLT_ -> nail(m, t, dur, len); case CUT -> fan(m, t, dur, len); case RATTLE -> charm(m, t, dur, len); case STRINGS -> reel(m, t, dur, len); case RUSH -> rush(m, t, dur, len); default -> { return false; } } return true;
+        switch (spell) { case BOLT_ -> nail(m, t, dur, len); case CUT -> fan(m, t, dur, len); case RATTLE -> charm(m, t, dur, len); case STRINGS -> reel(m, t, dur, len); case RUSH -> { rush(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); } default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0.02f;
