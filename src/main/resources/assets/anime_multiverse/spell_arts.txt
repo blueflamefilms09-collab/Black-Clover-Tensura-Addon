@@ -1293,3 +1293,20 @@ rock_hide EARTHFAM_ZONE=burst:200
 avalanche_crush EARTHFAM_ZONE=hide MAGIC_CIRCLE=front*1.6:64
 mountain_fall EARTHFAM_BURST=zone*3:50
 ultimate_rock EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:262
+@ sandstone book_sandstone
+attribute_bolt EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+attribute_cut EARTHFAM_BURST=front!:36
+attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
+attribute_domain EARTHFAM_ZONE=zone*1.25:34 EARTHFAM_BURST=hide
+attribute_guard EARTHFAM_BURST=hide +zone:180
+sandstone_prison !prop EARTHFAM_CAST=cast:132 EARTHFAM_BURST=hide
+sandstone_slabs EARTHFAM_BURST=front!:160
+sandstone_sphinx EARTHFAM_BURST=frontburst
+grit_slash EARTHFAM_BURST=cast
+sandstone_hurl EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+sandstone_leap EARTHFAM_BURST=frontburst
+rock_fall EARTHFAM_ZONE=zone*1.6:56 EARTHFAM_BURST=hide
+sandstone_shell EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
+quarry_sweep EARTHFAM_BURST=front!:30 EARTHFAM_CAST=hide
+rock_storm MAGIC_CIRCLE=zone*1.6 EARTHFAM_ZONE=hide EARTHFAM_BURST=hide
+ultimate_sandstone EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:242
