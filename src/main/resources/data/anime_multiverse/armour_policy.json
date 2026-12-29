@@ -123,13 +123,19 @@
    "name": "Spirit of Zephyr",
    "aura": "",
    "form_name": "Spirit Dive: Sylph",
-   "armour_pages": {},
+   "armour_pages": {
+    "spirit_of_zephyr": 0,
+    "spirit_of_boreas": 1,
+    "spirit_of_euros": 2,
+    "spirit_of_notos": 3,
+    "saint_spirit_of_zephyr": 4
+   },
    "form_pages": [
     "spirit_dive"
    ],
-   "external_pages": [
-    "spirit_of_zephyr"
-   ],
+   "bonus": {
+    "upkeep": 0.004
+   },
    "form_bonus": {
     "cut": 0.1,
     "attack": 0.15,
@@ -138,7 +144,7 @@
     "absorb": 0.012
    },
    "new_pages": ["tornado_fang", "sylphs_breath", "spirits_hushed_dance", "liable_tempest", "gale_white_bow", "swift_white_hawk", "heavenly_wind_ark", "wind_blades_shower", "spirit_of_boreas", "slicing_wind_emperor_wintry_wind", "slicing_wind_emperor_gale", "slicing_wind_emperor_mountain_retreat", "slicing_wind_emperor_whirlwind", "killing_kakara_blade", "piercing_tornado_needle"],
-   "canon": "Yuno's Spirit Dive with the wind spirit Sylph (Spirit of Zephyr): the first dive transforms only the left half (one wing, half a crown, a ring round the wrist), the full dive has two wings and a full crown. Spirit Dive is the form; the Zephyr page is the older overlay (blackclover.ModeArmor)."
+   "canon": "Yuno's Spirit Dive with the wind spirit Sylph (Spirit of Zephyr): the first dive transforms only the left half (one wing, half a crown, a ring round the wrist), the full dive has two wings and a full crown. Spirit Dive is the form; the five Spirit of ... pages are worn forms (book.WindForms), drawn by the older overlay (blackclover.ModeArmor)."
   },
   "STAR": {
    "kind": "NONE",

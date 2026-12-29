@@ -132,20 +132,14 @@ public class WindBook extends GrimoireBook {
     /** Spirit of Zephyr: the wind spirit wraps you for 30 s: very fast, light as air, enemy spells blown away before they touch you. */
     static boolean zephyr(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         b.castCircle(p, 1.5f);
-        com.newuniverse.nusmp.vfx.VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.WIND_ZEPHYR, p, p.position().add(0, 1, 0), 0, 600, 1f);
+        WindForms.effects(p, WindForms.worn(p) ? 60 : 600);
+        if (WindForms.worn(p)) {                                          // the armour engine keeps the form up as long as it is worn (WindForms.tick)
+            WindForms.look(p, 100);
+            return true;
+        }
+        WindForms.look(p, 600);
         com.newuniverse.nusmp.blackclover.ModeArmor.start(p, com.newuniverse.nusmp.blackclover.ModeArmor.Mode.WIND_SPIRIT_DIVE, 600);   // 0.38: Yuno's Spirit Dive armour
-        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 2));
-        p.addEffect(new MobEffectInstance(MobEffects.JUMP, 600, 2));
-        p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 600, 0));
-        p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 600, 1));
-        SpellRuntime.zone(p.serverLevel(), 600, 4, age -> {
-            for (Projectile pr : p.serverLevel().getEntitiesOfClass(Projectile.class, p.getBoundingBox().inflate(3))) {
-                if (pr.getOwner() == p || (pr.getOwner() instanceof LivingEntity o && o.isAlliedTo(p))) continue;
-                Vec3 away = pr.position().subtract(p.position()).normalize().scale(1.2);
-                pr.setDeltaMovement(away);
-                pr.hurtMarked = true;
-            }
-        });
+        SpellRuntime.zone(p.serverLevel(), 600, 4, age -> WindForms.turnShots(p));
         return true;
     }
 }

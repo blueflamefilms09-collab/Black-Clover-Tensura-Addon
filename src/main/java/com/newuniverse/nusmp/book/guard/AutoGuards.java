@@ -128,6 +128,8 @@ public final class AutoGuards {
         MutableComponent text = Component.translatable(key);
         Component shut = com.newuniverse.nusmp.spirithold.SpiritHold.line(p, key);
         if (shut != null) return shut.copy().append(" ").append(text);      // a spirit's page without the spirit: first how to get it
+        Component worn = com.newuniverse.nusmp.book.ArmourTimes.line(p, key);
+        if (worn != null) text.append(" ").append(worn);
         String path = AutoGuardRules.bookOfKey(key);
         if (path == null || p == null || !enabled()) return text;
         ManasSkillInstance i = SkillAPI.getSkillsFrom(p).getSkill(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, path)).orElse(null);

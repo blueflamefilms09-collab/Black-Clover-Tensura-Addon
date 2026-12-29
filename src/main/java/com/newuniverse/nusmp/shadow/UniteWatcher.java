@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.shadow;
 
+import com.newuniverse.nusmp.book.ArmourTimes;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
@@ -31,7 +32,10 @@ public final class UniteWatcher {
             if (slot.expired(now)) { UniteState.stop(p); continue; }
             UniteKind kind = slot.running(now);
             if (kind == null) { UniteState.stop(p); continue; }
-            if (now % 20 == 0) UniteState.refresh(p);
+            if (now % 20 == 0) {
+                if (!ArmourTimes.payUnite(p)) { UniteState.stop(p); continue; }
+                UniteState.refresh(p);
+            }
             boolean old = UniteState.fromOldPage(p);
             UniteAbilities.tick(p, kind, now, old);
             if (kind == UniteKind.FELIS && now % 10 == 0) {
@@ -53,9 +57,10 @@ public final class UniteWatcher {
         put(fx, "resistance", p.getEffect(MobEffects.DAMAGE_RESISTANCE));
         UniteKind kind = UniteSignature.kind(UniteSignature.detect(fx));
         if (kind == null) return;
+        int ticks = ArmourTimes.uniteTicks(p, kind);
         UniteSlot slot = UniteState.slot(p);
-        if (slot.running(now) == kind && slot.ticksLeft(now) > UniteKind.TICKS - 40) return;     // this very cast was already seen
-        UniteState.start(p, kind, UniteKind.TICKS, true);
+        if (slot.running(now) == kind && slot.ticksLeft(now) > ticks - 40) return;     // this very cast was already seen
+        UniteState.start(p, kind, ticks, true);
         UniteAbilities.onStart(p, kind, true);
     }
 

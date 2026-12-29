@@ -94,7 +94,7 @@ public final class NoelleFormState {
         Form f = worn(p);
         if (f == null) return;
         long now = p.level().getGameTime(), since = t.getCompound(ArmourState.KEY).getLong("T");
-        if (NoelleFormRules.expired(f, since, now)) {
+        if (!(f == Form.SEA_DRAGON && ArmourTimes.on()) && NoelleFormRules.expired(f, since, now)) {      // the Sea Dragon's five minutes have no source: it follows the times of every spell armour
             ArmourState.takeOff(p);
             if (f == Form.BLACK_DRAGON) exhaust(p, now);
             else p.displayClientMessage(Component.translatableWithFallback("anime_multiverse.noelle.limit", "The form ends.").withStyle(ChatFormatting.GRAY), true);

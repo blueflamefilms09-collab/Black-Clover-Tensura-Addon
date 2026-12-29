@@ -37,10 +37,12 @@ ARMOURED = {
         canon="Noelle Silva's Valkyrie Armor / Valkyrie Dress (water armour of the Sea Dragon) and, with the water spirit Undine, the Saint Valkyrie Dress "
               "(feathered wing-like parts and a halo). Spirit Dive is the form; Valkyrie Dress and Sea Dragon's Scale Mail are the explicit armour pages."),
     'WIND': dict(
-        kind='FORM', name='Spirit of Zephyr', form_name='Spirit Dive: Sylph', aura='', armour_pages={}, form_pages=['spirit_dive'], external_pages=['spirit_of_zephyr'],
+        kind='FORM', name='Spirit of Zephyr', form_name='Spirit Dive: Sylph', aura='', armour_pages={'spirit_of_zephyr': 0, 'spirit_of_boreas': 1, 'spirit_of_euros': 2, 'spirit_of_notos': 3, 'saint_spirit_of_zephyr': 4}, form_pages=['spirit_dive'],
+        bonus=dict(upkeep=0.004),
         form_bonus=dict(cut=0.10, attack=0.15, speed=0.30, senses=True, absorb=0.012),
         canon="Yuno's Spirit Dive with the wind spirit Sylph (Spirit of Zephyr): the first dive transforms only the left half (one wing, half a crown, a ring "
-              "round the wrist), the full dive has two wings and a full crown. Spirit Dive is the form; the Zephyr page is the older overlay (blackclover.ModeArmor)."),
+              "round the wrist), the full dive has two wings and a full crown. Spirit Dive is the form; the five Spirit of ... pages are worn forms (book.WindForms), "
+              "drawn by the older overlay (blackclover.ModeArmor)."),
     'EARTH': dict(
         kind='FORM', name='Gnome Plate', form_name='Spirit Dive: the earth spirit', aura='WIKI', form_aura=True, armour_pages={'earth_armor': 100}, form_pages=['spirit_dive'],
         bonus=dict(cut=0.16, attack=0.04, knockback=0.4, upkeep=0.004),
