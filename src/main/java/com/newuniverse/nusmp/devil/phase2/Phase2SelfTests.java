@@ -136,6 +136,14 @@ public final class Phase2SelfTests {
             if (!Phase2.hasRelic(p, liebe)) return Result.fail("the core of Liebe in the inventory is not a relic of Liebe (tag anime_multiverse:devil_relics/liebe)");
             WorldDevil other = WorldDevil.byId("lucifero");
             if (other != null && Phase2.hasRelic(p, other)) return Result.fail("the core of Liebe counts as a relic of Lucifero");
+            if (Phase2Config.artifactCertain() && Phase2.callChance(p, liebe, false) != 1.0) return Result.fail("the core of Liebe does not bring Liebe for certain");
+            for (var e : java.util.Map.of("lucifero", "dante_zogratis", "megicula", "vanica_zogratis", "beelzebub", "zenon_zogratis", "astaroth", "lucius_zogratis").entrySet()) {
+                p.getInventory().setItem(0, com.newuniverse.nusmp.bossdrops2.BossSigItems.signature(e.getValue(), com.newuniverse.nusmp.bossdrops2.BossSigCatalog.tier(e.getValue()), 1));
+                if (!Phase2.hasRelic(p, WorldDevil.byId(e.getKey()))) return Result.fail("what " + e.getValue() + " leaves behind is no artifact of " + e.getKey());
+                if (Phase2.hasRelic(p, liebe)) return Result.fail("what " + e.getValue() + " leaves behind counts as an artifact of Liebe");
+            }
+            p.getInventory().setItem(0, ItemStack.EMPTY);
+            if (Phase2.callChance(p, liebe, true) != com.newuniverse.nusmp.devil.DevilConfig.darkCallChance()) return Result.fail("a Dark or Shadow mage without a contract is not answered with the set chance");
         } finally {
             for (int i = 0; i < p.getInventory().getContainerSize(); i++) p.getInventory().setItem(i, ItemStack.EMPTY);
         }

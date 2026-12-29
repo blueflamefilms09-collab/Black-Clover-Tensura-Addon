@@ -13,8 +13,8 @@ public final class DevilConfig {
     private static final ModConfigSpec.BooleanValue ENABLED, ALLOW_FLIGHT, HALF_HEALTH, EYE_REACH, DEATH_COOLDOWN, WORLDS, EFFECTS, CUSTOM_M1, BOOST_MAGIC;
     private static final ModConfigSpec.DoubleValue DRAIN_SCALE, STAT_SCALE, EFFECT_SCALE, BOOST_SCALE;
     private static final ModConfigSpec.IntValue UNION_SECONDS, COOLDOWN_HOURS;
-    private static final ModConfigSpec.BooleanValue NPC_ENABLED, CRAFTABLE, DARK_RULE;
-    private static final ModConfigSpec.IntValue DARK_LIGHT, DARK_RADIUS;
+    private static final ModConfigSpec.BooleanValue NPC_ENABLED, CRAFTABLE, DARK_RULE, DARK_CALL;
+    private static final ModConfigSpec.IntValue DARK_LIGHT, DARK_RADIUS, DARK_CALL_PERCENT;
     private static final ModConfigSpec.ConfigValue<?> DARK_DIMS;   // a config value, not state (the scan test bans static collections)
     private static final ModConfigSpec.IntValue NPC_MAX, NPC_LIFE;
     private static final ModConfigSpec.BooleanValue LEGACY, M_ENABLED, M_ARTS, M_PASSIVES, M_FUSIONS, M_DEEDS;
@@ -73,6 +73,9 @@ public final class DevilConfig {
         b.push("ritual");
         DARK_RULE = b.comment("4.40.0: a contract ritual needs a dark magic at the circle (devil_dark_magic.json) or a dark place (a dark dimension or biome, or light at or under maxLight). false = the old rituals, in any light.")
                 .define("darkRule", true);
+        DARK_CALL = b.comment("The owner's rule: a Dark or Shadow Magic user may begin the Devil-Binding Ritual (Black Clover) without an Infernal Contract; the devil then comes with darkCallPercent. false = the contract is needed, as before.")
+                .define("darkMagesCall", true);
+        DARK_CALL_PERCENT = b.comment("The chance, in percent, that a devil answers a Dark or Shadow mage who calls without a contract (one call a minute at most, like every ritual).").defineInRange("darkCallPercent", 25, 0, 100);
         DARK_LIGHT = b.comment("The highest light level (block and sky together, 0 to 15) that counts as a dark place; the default 4 is a night in the open or a cave.").defineInRange("maxLight", 4, 0, 15);
         DARK_RADIUS = b.comment("How far from the caller a player counts as a participant of the circle, in blocks (their dark magic lets the ritual begin).").defineInRange("participantRadius", 8, 0, 32);
         DARK_DIMS = b.comment("Dimensions that are dark enough for a ritual in any light (the End by default).").defineListAllowEmpty("darkDimensions", java.util.List.of("minecraft:the_end"), () -> "minecraft:the_end", o -> o instanceof String);
@@ -148,6 +151,8 @@ public final class DevilConfig {
     public static double boostScale() { return num(BOOST_SCALE, 1.0, 0, 3); }
     public static boolean contractCraftable() { return on(CRAFTABLE, true); }
     public static boolean darkRule() { return on(DARK_RULE, true); }
+    public static boolean darkMagesCall() { return on(DARK_CALL, true); }
+    public static double darkCallChance() { return whole(DARK_CALL_PERCENT, 25, 0, 100) / 100.0; }
     public static int darkMaxLight() { return whole(DARK_LIGHT, 4, 0, 15); }
     public static int darkRadius() { return whole(DARK_RADIUS, 8, 0, 32); }
     public static boolean darkDimension(String id) {

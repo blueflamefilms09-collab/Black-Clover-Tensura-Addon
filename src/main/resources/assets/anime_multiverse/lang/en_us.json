@@ -25446,5 +25446,6 @@
   "anime_multiverse.ash_trap.laid": "%1$s waits (%2$s of %3$s).",
   "anime_multiverse.blades.missing": "You do not have the %s; this page waits for it.",
   "anime_multiverse.blades.won": "The %s answers your grimoire.",
-  "anime_multiverse.blades.sword": "Needs a real sword in your hand."
+  "anime_multiverse.blades.sword": "Needs a real sword in your hand.",
+  "anime_multiverse.devil.phase2.summon.fail_artifact": "%s does not answer. The circle goes cold. (It answers %s percent of such calls. Who carries what its boss left behind is always answered.)"
 }

@@ -7,6 +7,7 @@
   "anime_multiverse.devil.phase2.deny.strong_cap": "You hold the most Supreme devils one body can carry (%s).",
   "anime_multiverse.devil.phase2.deny.ep_stack": "A second Supreme devil asks far more of you. Your existence points: %s. It asks: %s.",
   "anime_multiverse.devil.phase2.deny.ep": "The devil will not answer one so small. Your existence points: %s. It asks: %s.",
+  "anime_multiverse.devil.phase2.summon.fail_artifact": "%s does not answer. The circle goes cold. (It answers %s percent of such calls. Who carries what its boss left behind is always answered.)",
   "anime_multiverse.devil.phase2.summon.fail": "%s does not answer. The circle goes cold. (It answers about one call in %s. Carrying something of it raises the odds.)",
   "anime_multiverse.devil.phase2.summon.relic": "%s answers. What you carry of it drew it in. (%s percent)",
   "anime_multiverse.devil.phase2.summon.ok": "%s answers. (%s percent)",

@@ -55,6 +55,15 @@ public final class Phase2Rules {
         return clamp(clamp(base, 0, 1) + (relic ? clamp(relicBonus, 0, 1) : 0), clamp(min, 0, 1), 1.0);
     }
 
+    /**
+     * The owner's rule: something taken from the devil itself (or from its host) in a fight brings it for certain ({@code certain}, a setting); a Dark or Shadow mage who calls without an Infernal
+     * Contract gets {@code darkChance}; everybody else the old chance.
+     */
+    public static double callChance(double base, boolean artifact, boolean certain, boolean withoutContract, double darkChance, double relicBonus, double min) {
+        if (artifact && certain) return 1.0;
+        return withoutContract && !artifact ? clamp(darkChance, 0, 1) : chance(base, artifact, relicBonus, min);
+    }
+
     /** One roll: {@code r} is a number in [0, 1). A chance of 1 always succeeds, 0 never. */
     public static boolean roll(double chance, double r) { return chance >= 1.0 || r < chance; }
 

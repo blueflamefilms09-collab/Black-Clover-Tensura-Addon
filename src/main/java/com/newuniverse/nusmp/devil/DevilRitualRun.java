@@ -11,6 +11,8 @@ public final class DevilRitualRun {
     public final String dimension;
     /** 4.40.0: the ritual was allowed only because the place is dark (light level), so a bright light breaks it. Live, set by {@code DevilRituals.begin}. */
     public boolean lightBound;
+    /** No Infernal Contract was spent on this ritual (an artifact of the devil, or a Dark or Shadow mage, began it). Live, set by {@code DevilRituals.begin}. */
+    public boolean withoutContract;
 
     public DevilRitualRun(String devil, long start, double x, double y, double z, double faceX, double faceZ, String dimension) {
         this.devil = devil;

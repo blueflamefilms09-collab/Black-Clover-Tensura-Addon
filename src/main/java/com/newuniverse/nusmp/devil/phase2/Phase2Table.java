@@ -10,8 +10,10 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Why: the numbers of phase 2 that belong to a rank or to a devil are DATA, not code: the EP each rank asks for (Supreme about one billion, a tenth of that per rank down), the base summon chance of each rank,
@@ -20,9 +22,9 @@ import java.util.Map;
  * Pure (Gson only), unit tested by {@code Phase2TableTest}. The tables are instance data of one immutable record; the only static is the cached default.
  */
 public final class Phase2Table {
-    /** One devil's own data: whether it fights, its chance to turn on the circle (0 to 1) and an EP of its own (0 = the rank's). */
-    public record DevilData(boolean trial, double betray, double ep) {
-        public static final DevilData NONE = new DevilData(false, 0.0, 0.0);
+    /** One devil's own data: whether it fights, its chance to turn on the circle (0 to 1), an EP of its own (0 = the rank's) and the bosses whose signature drop is an artifact of it (the devil or its host). */
+    public record DevilData(boolean trial, double betray, double ep, Set<String> bosses) {
+        public static final DevilData NONE = new DevilData(false, 0.0, 0.0, Set.of());
     }
 
     private final double[] ep = new double[DevilTier.values().length], chance = new double[DevilTier.values().length];
@@ -56,10 +58,16 @@ public final class Phase2Table {
             for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("devils").entrySet()) {
                 if (!e.getValue().isJsonObject() || e.getKey().isEmpty() || e.getKey().length() > 64 || devils.size() >= 256) continue;
                 JsonObject o = e.getValue().getAsJsonObject();
-                devils.put(e.getKey().toLowerCase(Locale.ROOT), new DevilData(bool(o, "trial"), num(o, "betray", 0, 1), num(o, "ep", 0, Phase2Rules.MAX_EP)));
+                devils.put(e.getKey().toLowerCase(Locale.ROOT), new DevilData(bool(o, "trial"), num(o, "betray", 0, 1), num(o, "ep", 0, Phase2Rules.MAX_EP), names(o)));
             }
         }
         return new Phase2Table(ep, ch, num(root, "relicBonus", 0, 1, d.relicBonus), num(root, "minChance", 0, 1, d.minChance), devils);
+    }
+
+    private static Set<String> names(JsonObject o) {
+        Set<String> out = new HashSet<>();
+        if (o.has("bosses") && o.get("bosses").isJsonArray()) for (JsonElement e : o.getAsJsonArray("bosses")) if (e.isJsonPrimitive() && out.size() < 16) out.add(e.getAsString());
+        return Set.copyOf(out);
     }
 
     private static void read(JsonObject root, String key, double[] into, double lo, double hi) {
