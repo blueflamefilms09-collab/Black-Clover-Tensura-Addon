@@ -19,6 +19,19 @@ OUT_JSON = os.path.join(ROOT, 'src/main/resources/data/anime_multiverse/armour_p
 OUT_MD = os.path.join(ROOT, 'docs/rebuild/armour_policy.md')
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------
+# Pages that show a suit for exactly as long as their own protection lasts (book.DressedPages): the anime shows it, but it gives nothing extra. aura + style = the render
+# off = built but not shown (Rhinoceros Armor waits for a proper model: take it out here and in the page text). layer, overlay = an older blackclover.ModeArmor look, neither = the spell's own effect draws it.
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+LOOK_PAGES = {
+    'CORUNDUM': {'ideal_closer': dict(aura='CORUNDUM', style=0)},
+    'MINERAL': {'attribute_guard': dict(aura='WIKI', style=3)},
+    'BEAST': {'rhinoceros_armor': dict(aura='BEAST', style=2, off=True)},
+    'SHADOW': {'unite_canis_equus': dict(overlay='DEVIL_CANIS_EQUUS')},
+    'BRIAR': {'queen_of_briars': dict()},
+    'SLASH': {'forearm_blades': dict()},
+}
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
 # The magics that HAVE an armour or a form. Everything else is NONE.
 # bonus = what the armour gives while it is on (ArmourPolicy.Bonus): cut, attack, speed (multipliers added to the base), knockback (resistance),
 #         ward ("fire" / "lightning"), senses, upkeep (share of the magicule pool per second), absorb (ambient intake per second), hp_upkeep.
@@ -126,7 +139,7 @@ NONE_NOTES = {
     'BRONZE': "Bronze Magic (repo wiki: the Sekke spells) is shots and cannonballs of bronze; Bronze Armour keeps its resistance and thorns but is no render layer.",
     'COPPER': GENERIC, 'IRON': GENERIC, 'BLACK_OIL': GENERIC, 'GEL': GENERIC, 'GLASS': GENERIC, 'BUBBLE': GENERIC, 'ICE_WEDGE': GENERIC, 'LEGION': "Legion Magic makes chess-piece soldiers that look like suits of armour; they are summons, nothing is worn by the caster.",
     'AIR': "Air Magic compresses and cuts air; the Air Cushion keeps its fall protection and deflection but is no render layer.",
-    'HAIR': GENERIC, 'MEMORY': GENERIC, 'MINERAL': GENERIC, 'MODIFICATION': GENERIC, 'MUCUS': GENERIC, 'MUD': GENERIC, 'NAIL': GENERIC,
+    'HAIR': GENERIC, 'MEMORY': GENERIC, 'MINERAL': "Mineral Magic makes ore shapes; only Mars's Nemean Armor (the guard page) is worn, for as long as it protects.", 'MODIFICATION': GENERIC, 'MUCUS': GENERIC, 'MUD': GENERIC, 'NAIL': GENERIC,
     'PERMEATION': GENERIC, 'POISON_PLANT': GENERIC, 'RED_OCHRE': GENERIC, 'ROCK': GENERIC, 'SANDSTONE': GENERIC,
     'SCALE': GENERIC, 'SHAKUDO': "Shakudo Magic (the wiki: the magic of Cesc): shakudo constructs; the guard keeps its damage cut and answers but is no render layer.",
     'SKIN': GENERIC, 'SMOKE': GENERIC, 'SNOW': GENERIC, 'SONG': GENERIC, 'SOUL_CORPSE': GENERIC, 'SOUL': GENERIC, 'SOUND': GENERIC, 'SPIKE': GENERIC,
@@ -202,6 +215,8 @@ def build():
                 assert shim in shapes, 'no VfxShape ' + shim
                 e['shimmer'] = shim
             e['canon'] = NONE_NOTES.get(key, GENERIC)
+        if key in LOOK_PAGES:
+            e['look_pages'] = LOOK_PAGES[key]
         out[key] = e
     return {'version': '1.99.0', 'defaults': DEFAULTS, 'magics': out}
 
@@ -210,7 +225,7 @@ def table_md(policy):
     names = {n[0]: n[1] for n in magic_names()}
     rows = ['| Magic | Kind | Armour / form | Explicit page(s) | Canon |', '|---|---|---|---|---|']
     for key, e in policy['magics'].items():
-        pages = list(e.get('armour_pages', {}).keys()) + [p + ' (form)' for p in e.get('form_pages', [])] + [p + ' (older system)' for p in e.get('external_pages', [])]
+        pages = list(e.get('armour_pages', {}).keys()) + [p + ' (form)' for p in e.get('form_pages', [])] + [p + ' (older system)' for p in e.get('external_pages', [])] + [p + (' (suit switched off)' if l.get('off') else ' (only while its protection lasts)') for p, l in e.get('look_pages', {}).items()]
         rows.append('| %s (`%s`) | %s | %s | %s | %s |' % (names[key], key, e['kind'], e.get('name', 'none'), ', '.join('`%s`' % p for p in pages) or '-', e['canon'].replace('|', '/')))
     return '\n'.join(rows) + '\n'
 

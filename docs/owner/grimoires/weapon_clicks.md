@@ -46,3 +46,36 @@ Times are the base recharge; the server's cooldown rule shortens them.
 ## Open for the owner
 
 Spirit of Zephyr, Spirit of Boreas and Magna's bat have no right-click technique at all. That is missing content, not a fault; nothing was added.
+
+## Proposal: the missing techniques (nothing built, waits for the owner)
+
+Damage is the number before the server's balance rule, like for every other technique here; it grows with the player. Recharges are base times.
+
+**To compare with**
+
+| Weapon | Its hit | Right click | Sneak + right click |
+|---|---|---|---|
+| Cyclone Rapier | 62.5 | Cyclone Thrust: 5-block dash, 8 damage, throws up, 8 s | Gale Lance: 10-block cone, pushes away, 40 s |
+| Demon-Dweller (Licht) | 152.5 | Conquering Eon: 20-block cut, 12 (+3 per ally), 12 s | Eon Burst, 50 s |
+| Permafrost Sabre | 69 | Whirlwind Frost: 5 blocks round, 8 and slowness, 9 s | Permafrost Sweep: 10-block line, 10 damage, 40 s |
+| Thundercleave | 85 | Thunder Arc: 8-block half circle, 14, 13 s | Thunderstorm: three strikes of 11, 60 s |
+| Severing Greatsword | 175 | Sword Rain: eight blades of 5, 15 s | Severing Quake: 8-block ring, 60 s |
+
+**Proposed**
+
+| Weapon | Its hit | Right click | Sneak + right click | Why |
+|---|---|---|---|---|
+| **Spirit of Zephyr** (sword) | 8 | **Gale Cut:** a flying cut of pressed wind, 16 blocks, 10 damage, sweeps projectiles out of its way, 7 s | **Zephyr Dash:** 8 blocks through everything on the way, 9 damage, then Speed II for 3 s, 30 s | In the story a sword of pressed wind, fast and light. A little under the Demon-Dweller, whose cut also strips magic |
+| **Spirit of Boreas** (halberd) | 10 | **North Sweep:** half circle of 6 blocks, 12 damage, throws back, slowness for 2 s, 12 s | **Boreas Lance:** thrust 14 blocks ahead, 15 damage, pierces all, 45 s | Axe and spear in one: the axe on the click, the spear when sneaking. Slightly under Thundercleave, which hits harder |
+| **Magna's bat** | 7 | **Fire Pitch:** one fireball, 24 blocks, 9 damage, burst of 2 blocks, 3 s of fire, 7 s | **Shotgun Pitch:** five small balls in a fan, 10 blocks, 4 damage each, at most three on one foe, 35 s | Magna throws fireballs like a baseball pitcher; vanishing, shotgun, timed and giant ball are named in our notes |
+
+**Rules that would come with them:** the weapons belong to their owners in the story, so the techniques would work only with the fitting grimoire (Wind, Fire); without it the weapon stays a normal weapon. The names Gale Cut, Zephyr Dash, North Sweep, Boreas Lance and Fire Pitch are ours, not from the anime.
+
+**To know before deciding**
+- **Their plain hits are far behind:** 8, 10 and 7, while the weapons above follow the grade table (60 to 175). A technique alone does not make them equal. Whether they should get a grade (Yuno's two for example unique, the bat rare) is a second question; nothing was changed.
+- Magna's bat already matters without a click: Magna's spells are cast through it. A free fireball beside them makes the bat stronger. The smaller version is only the Shotgun Pitch.
+- Spirit of Zephyr and Boreas are items of the creative menu today. If Yuno's spirit forms put them into the hand later, the techniques go with them.
+- The Magic Tool sword and spear also have no technique. Not part of this proposal.
+- Cost if built: one cast per recharge; the Shotgun Pitch is the most, five short-lived bolts.
+
+**Question for the owner:** all three as above, only some, or none? Should they need the fitting grimoire? And should the three get a grade?

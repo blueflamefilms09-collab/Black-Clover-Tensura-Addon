@@ -51,6 +51,7 @@ public final class ArmourCast {
     public static void afterCast(ServerPlayer p, GrimoireBook b, ManasSkillInstance i, String pageId, int mode) {
         try {
             afterCastChecked(p, b, i, pageId, mode);
+            DressedPages.wear(p, ArmourPolicy.get().look(b.magicNow().name(), pageId), (int) (i.getOrCreateTag().getLong("EmpowerUntil") - p.level().getGameTime()));
         } catch (RuntimeException e) {
             LOG.error("[anime_multiverse] armour: afterCast failed for page {}", pageId, e);      // a bug here must never break the cast that already succeeded
         }

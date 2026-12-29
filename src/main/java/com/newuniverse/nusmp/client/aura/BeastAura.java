@@ -25,13 +25,14 @@ import net.minecraft.util.Mth;
  * </ol>
  * Style 1, the great beast: the same fur, tail and claws without the ears, and a ghost beast head and shoulders (geo beast_form_ghost: TRANSLUCENT body,
  * ADDITIVE glow) hovering over and behind the player, plus a halo of wisps; the ghost is not drawn for the local player in first person.
+ * Style 2, Rhinoceros Armor (Vetto): no fur; a see-through rhinoceros of mana (geo beast_spirit_rhino, the summoned one) stands round the player, who is inside its body.
  * Draw order is opaque, then translucent, then additive, and no two coplanar passes share a render type (the passes differ in scale or geometry).
  */
 public final class BeastAura {
     private BeastAura() {}
 
     private static final GeoSpec HEAD = GeoSpec.of("beast", "form_head"), BODY = GeoSpec.of("beast", "form_body"), CLAW = GeoSpec.of("beast", "form_claw"),
-            GHOST = GeoSpec.of("beast", "form_ghost");
+            GHOST = GeoSpec.of("beast", "form_ghost"), RHINO = GeoSpec.of("beast", "spirit_rhino");
     private static final int FB = PropDraw.FULL_BRIGHT;
     private static ResourceLocation skin, skinGlow, flame, licks, haze;
 
@@ -51,6 +52,10 @@ public final class BeastAura {
         boolean self1p = c.player() == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson();
         boolean great = c.style() == 1;
         PoseStack pose = c.pose();
+        if (c.style() == 2) {
+            if (!self1p) rhino(c, f);
+            return;
+        }
         float age = c.age(), pulse = 0.5f + 0.5f * Mth.sin(age * 0.2f);
         int white = AuraRender.alpha(0xFFFFFFFF, f);
         int glowTint = AuraRender.alpha(0xFFFFC890, (0.45f + 0.15f * pulse) * f);
@@ -86,6 +91,18 @@ public final class BeastAura {
         // 6. additive: the ember shell and the wisps
         AuraRender.modelBright(c, AuraRender.additive(skinGlow), 1.07f, 1.07f, 1.07f, AuraRender.alpha(0xFFFFFFFF, (0.55f + 0.25f * pulse) * f));
         wisps(c, f, great);
+    }
+
+    /** 1.35 times the summoned rhinoceros, about the feet: its back stands just over the player's head. */
+    private static void rhino(AuraContext c, float f) {
+        PoseStack pose = c.pose();
+        pose.pushPose();
+        pose.translate(0f, 1.5f, 0f);
+        pose.scale(1.35f, 1.35f, 1.35f);
+        pose.translate(0f, -1.5f, 0f);
+        GeoDraw.paint(pose, c.buffers(), RHINO, "idle", c.age() / 20f, GeoDraw.Space.PLAYER, GeoDraw.Layer.TRANSLUCENT, FB,
+                AuraRender.alpha(0xFFFFE0B0, 0.38f * f), AuraRender.alpha(0xFFFFC070, (0.45f + 0.15f * Mth.sin(c.age() * 0.15f)) * f));
+        pose.popPose();
     }
 
     private static void claw(AuraContext c, ModelPart arm, float dx, int white, int glowTint, GeoDraw.Layer solid) {

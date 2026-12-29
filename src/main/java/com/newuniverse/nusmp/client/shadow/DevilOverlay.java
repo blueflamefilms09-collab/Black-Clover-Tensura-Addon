@@ -57,6 +57,14 @@ public final class DevilOverlay {
                 part(pose, buf, m.rightArm, CA_ARM_R, t, layer, light, argb, glow, s);
                 part(pose, buf, m.leftArm, CA_ARM_L, t, layer, light, argb, glow, s);
             }
+            case DEVIL_CANIS_EQUUS -> {                                     // whole parts of either devil, so no two plates lie in one another
+                part(pose, buf, m.head, CA_HEAD, t, layer, light, argb, glow, s);
+                part(pose, buf, m.body, EQ_BODY, t, layer, light, argb, glow, s);
+                part(pose, buf, m.rightArm, CA_ARM_R, t, layer, light, argb, glow, s);
+                part(pose, buf, m.leftArm, CA_ARM_L, t, layer, light, argb, glow, s);
+                part(pose, buf, m.rightLeg, EQ_LEG_R, t, layer, light, argb, glow, s);
+                part(pose, buf, m.leftLeg, EQ_LEG_L, t, layer, light, argb, glow, s);
+            }
             case DEVIL_FELIS -> {
                 part(pose, buf, m.head, FE_HEAD, t, layer, light, argb, glow, s);
                 part(pose, buf, m.body, FE_BODY, t, layer, light, argb, glow, s);

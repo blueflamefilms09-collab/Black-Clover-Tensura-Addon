@@ -12,6 +12,8 @@ Read from the code, not seen in a game. Searched: every page whose id or text sa
 "Normal time" = 3 minutes, 15 minutes from 75% mastery on; it also ends when the page is cast again, the mana runs out, or the wearer dies or is knocked out.
 "Full set" = helm, chest, skirt, shoulders, forearms, hands, legs, wings, tail, halo and a sign behind the back.
 
+> **Since then built (29 Dec):** Ideal Closer, the Mineral guard and Unite Canis x Equus now show their suit for as long as they protect (part 5). The counts above and the rows in parts 1 and 2 describe how it was before. The texts of all other pages in parts 2 and 3 now say what the spell does (the magic guards or hardens the body for so many seconds) and promise no suit.
+
 ## 1. Pages that dress the player
 
 | Page | Pieces | How long | What our sources say |
@@ -78,6 +80,24 @@ Ash Cloud, Ash Absorbing Formation, Revelation of the Cowardly (Ash); Grand Tran
 2. **Take the promise out of the texts** of the invented ones in parts 2 and 3 (the spells and numbers stay). The other way is to switch their finished suits on again, but that is the "too many magics have armour" the owner once asked to end.
 3. **Yuno's forms:** show the weapon the story gives each one (Zephyr sword, Boreas axe and spear, Euros bow) and give each its own shade of green.
 4. **Dark Cloaked Guard:** more a coat of darkness than a horned suit.
+
+> Rhinoceros Armor is built as well but **switched off**: the borrowed rhinoceros does not read as one. It keeps its old effect until it has a proper model.
+
+## 5. The four pages that are dressed now, and what longer times would change
+
+Today the suit is only the picture of the protection: same strength, same seconds, same cost as before.
+
+| Page | Today (built) | With the times of the other armours, 3 minutes / 15 once mastered |
+|---|---|---|
+| Ideal Closer | 20 s, recharge 30 s: Resistance III, 8 extra hearts, Strength II, +5 damage by hand, 2 thorns, 6 damage every second to all within 3.6 blocks | A third of the way to unkillable for 15 minutes, and 180 (900) area pulses for one cast instead of 20. Would need: no pulse, Resistance I, mana per second |
+| Rhinoceros Armor | 12 s, recharge 25 s: 6 extra hearts, Resistance I | The hearts are gone after a few blows, so only Resistance I stays: mild. Would need: mana per second |
+| Mineral guard (Nemean Armor) | 9 s (up to 13.5 with much EP): Resistance II, +3 damage by hand, thorns, 6% aura | Resistance II all the time. Would need: Resistance I, mana per second |
+| Unite Canis x Equus | 15 s, recharge 35 s: Strength I, Resistance I, more damage by hand, thorns | Stronger than the single Unite modes (30 s, their longer time is an open question too). Best decided together with them |
+
+**Proposal:** leave the times as they are. If longer: Rhinoceros Armor first, it changes the least.
+
+**For the modeler:** the rhinoceros round the player is the summoned rhinoceros of the mod (`beast_spirit_rhino`), see-through and 1.35 times as large. It stands still and turns with the player; its legs do not step. A rhinoceros of its own can replace it in one line (`client/aura/BeastAura`, `RHINO`); then take `off` out of its entry in `tools/gen_armour_policy.py`. Admins can look at it with `/multiverse armour dress <player> rhinoceros_armor <seconds>`.
+Picture (drawn outside the game; row 1 = Unite Equus as before, row 2 = Canis x Equus, row 3 = Rhinoceros Armor): `docs/previews/dressed_pages.png`.
 
 ## Sources
 

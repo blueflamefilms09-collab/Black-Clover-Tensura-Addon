@@ -1,5 +1,5 @@
 {
-  "anime_multiverse.skill.book_memory.description": "A grimoire of Memory: a moment kept and shown again. Every cast puts the Reel Vestments on you for five seconds, blows come back as echoes, foes forget what they hunted and you can step back to where you were. Summon your grimoire, select a page, and press the skill key to cast.",
+  "anime_multiverse.skill.book_memory.description": "A grimoire of Memory: a moment kept and shown again. Blows come back as echoes, foes forget what they hunted and you can step back to where you were. Summon your grimoire, select a page, and press the skill key to cast.",
   "anime_multiverse.page.book_memory.attribute_bolt": "Recollection Bolt: an orb that bursts on the first foe or wall it meets. Sixteen ticks later the same blow lands again as an echo.",
   "anime_multiverse.page.book_memory.attribute_cut": "Replay Line: a line drawn straight ahead through every foe on it, and the same line replayed ten ticks later.",
   "anime_multiverse.page.book_memory.attribute_field": "Forgetting Field: a field laid at the aimed point for six seconds. Foes inside are hurt, blinded briefly and forget what they hunted; allies inside shake off a harmful effect and heal a little.",

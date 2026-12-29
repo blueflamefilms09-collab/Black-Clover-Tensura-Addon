@@ -31,7 +31,9 @@ public final class ModeArmor {
          * Wind Spirit Dive overlay v2: the overlay of the mage whose bound grimoire is Yuno's. WIRE ONLY: the server keeps (and {@link #active} returns) {@link #WIND_SPIRIT_DIVE}; {@link #start} sends this
          * ordinal to the clients instead when the wearer is Yuno-tier, so the client draws the new coat, crown and wings ({@code client.mode.ModeArmorWindV2}) and every other Wind user keeps the old overlay.
          */
-        WIND_SPIRIT_DIVE_YUNO }
+        WIND_SPIRIT_DIVE_YUNO,
+        /** Unite Mode: Canis x Equus: Gimodelo's head and claws on Slotos' plate. A look only (book.DressedPages); the stats of the two modes are not on. */
+        DEVIL_CANIS_EQUUS }
 
     public static final String KEY = "nusmp_mode_armor", UNTIL = "nusmp_mode_armor_until", YUNO = "nusmp_mode_armor_yuno";
 

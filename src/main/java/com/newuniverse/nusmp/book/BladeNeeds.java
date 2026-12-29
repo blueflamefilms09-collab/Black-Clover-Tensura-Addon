@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.book;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.newuniverse.nusmp.NUSMP;
+import com.newuniverse.nusmp.anim.WeaponStore;
 import com.newuniverse.nusmp.anim.SwordDraw;
 import com.newuniverse.nusmp.antimagic.AntiMagic;
 import com.newuniverse.nusmp.book.BladeRules.Need;
@@ -50,7 +51,7 @@ public final class BladeNeeds {
 
     private static final double PROPOSED = 0.15;                // docs/owner/grimoires/LANE_NOTES.md, waits for the owner
     private static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue ASTA, SWORD;
+    private static final ModConfigSpec.BooleanValue ASTA, SWORD, STORE;
     private static final ModConfigSpec.DoubleValue CHANCE;
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -61,6 +62,8 @@ public final class BladeNeeds {
                 + PROPOSED + " is proposed). While it is 0 full mastery still brings the three swords; above 0 it no longer does.").defineInRange("antiMagicSwordChance", 0.0, 0.0, 1.0);
         SWORD = b.comment("Sword Magic is cast with a real sword in either hand (any item in the minecraft:swords tag, and this mod's own blades). Without one the page says so and costs nothing.",
                 "false = the old way: no sword needed.").define("swordMagicNeedsASword", true);
+        STORE = b.comment("The Anti-Magic grimoire stores the Demon-Dweller, the Demon-Destroyer and the Demon-Slasher like the Demon-Slayer. false = the old way: only the Demon-Slayer.",
+                "Swords already in the book can always be drawn.").define("antiMagicStoresEverySword", true);
         b.pop();
         SPEC = b.build();
     }
@@ -84,13 +87,23 @@ public final class BladeNeeds {
         };
     }
 
+    /** One of Asta's later swords, which the Anti-Magic grimoire may store. By item, not by name. */
+    public static boolean storable(ItemStack s) {
+        if (read(STORE)) for (Need n : Need.values()) if (s.is(item(n))) return true;
+        return false;
+    }
+
     /** Carried, worn in a Curios slot, or stored in the grimoire. Both sides. */
     static boolean has(Player p, ManasSkillInstance i, Need n) {
         Item it = item(n);
         for (ItemStack s : p.getInventory().items) if (s.is(it) && MagicWeaponItem.usableBy(s, p)) return true;
         for (ItemStack s : p.getInventory().offhand) if (s.is(it) && MagicWeaponItem.usableBy(s, p)) return true;
         for (ItemStack s : CuriosLink.equippedCached(p, 20)) if (s.is(it) && MagicWeaponItem.usableBy(s, p)) return true;
-        if (i == null) return false;
+        return i != null && stored(i, it);
+    }
+
+    /** Is this weapon stored in the grimoire? */
+    static boolean stored(ManasSkillInstance i, Item it) {
         String id = BuiltInRegistries.ITEM.getKey(it).toString();
         for (Tag t : i.getOrCreateTag().getList("StoredWeapons", Tag.TAG_COMPOUND))
             if (t instanceof net.minecraft.nbt.CompoundTag c && c.getCompound("Item").getString("id").equals(id)) return true;
@@ -236,6 +249,18 @@ public final class BladeNeeds {
                 p.getInventory().clearContent();
                 waiting++;
             }
+            for (Need n : Need.values()) {
+                ItemStack sword = new ItemStack(item(n));
+                sword.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.literal("mine"));
+                if (!WeaponStore.fits(b, sword)) return Result.fail("the grimoire does not store the " + n.title);
+                boolean[] counts = {false};
+                ItemStack back = WeaponStore.roundTrip(p, i, sword.copy(), () -> counts[0] = has(p, i, n));
+                if (!counts[0]) return Result.fail("the stored " + n.title + " does not count for its pages");
+                if (!ItemStack.matches(back, sword)) return Result.fail("the " + n.title + " comes out of the grimoire changed");
+                if (has(p, i, n)) return Result.fail("the " + n.title + " is still in the grimoire after it was drawn");
+            }
+            if (WeaponStore.fits(b, new ItemStack(net.minecraft.world.item.Items.IRON_SWORD))) return Result.fail("the Anti-Magic grimoire stores any sword");
+            if (!WeaponStore.fits(NUSkills.BOOK_SWORD.get(), new ItemStack(NUItems.DEMON_DWELLER.get()))) return Result.fail("Sword Magic no longer stores the Demon-Dweller");
             openFirst(b, i);
             for (int m = 1; m < b.familyCount(); m++) if (b.page(m).id().equals(BladeRules.FIRST_PAGE))
                 return GrimoireBook.isUnlocked(i, m) && refuse(b, i, p, b.page(m)) == null ? Result.ok(waiting + " pages wait for their sword, Black Divider is open") : Result.fail("Black Divider is not open at the start");

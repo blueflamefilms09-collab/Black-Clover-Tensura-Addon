@@ -1197,3 +1197,27 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - To wire: darkening with a client off switch, drawn once however many cast; far-away version for several lions at once.
 - For the owner: Counter Trap Magic throws back a fixed 14 today; in the story Zora's trap returns the spell doubled. Proposal: twice the swallowed spell's own damage, at least 14, at most 40, bosses' spells swallowed but returned at most at 40.
 - Creatures to redo after these: Salamander's Breath, Lion's Roar, Herd of Red Beasts, Bear Claw; half good: Phoenix Flare, Thunderbird Cavalry, Red Beast, Sea Dragon's Wrath, Mirrors Meteor Dragon.
+
+## Three guard pages wear what the anime shows (`book/DressedPages`)
+- **REPLACED (only the picture):** Ideal Closer wears the finished corundum suit, Mars's Mineral guard (Nemean Armor) the finished mineral suit, Unite Canis x Equus the wolf's head and claws on the heavy plate. The suit lies over the worn armour and lasts **exactly as long as the protection already did** (20, 9 and 15 seconds). Strength, cost and recharge are unchanged.
+- **KEPT:** Gem Plate Armour and its look. A worn spell armour (Flame Armour, ...) stays the one that shows.
+- Comes back after a relog or in a new dimension for the time that is left; gone on death.
+- What 3 / 15 minutes would change: table in `armour_pages.md`, part 5. Not switched on.
+- **Rhinoceros Armor is built but switched off** (`off` in `armour_policy.json`): the borrowed model does not read as a rhinoceros. The old effect stays, the text promises no rhinoceros, until it has a model of its own.
+- Setting `dressCanonPages` (`armour-times-server.toml`, false = the old flash). Admin `/multiverse armour dress <player> <page> <seconds>`. Self-test `armourtime.dressed`.
+- **Cost:** one small packet per cast to nearby players; one suit per player, the rhinoceros is 89 cubes. Seen only in a drawing outside the game (`docs/previews/dressed_pages.png`), not in a game.
+
+## Spell texts no longer promise a suit that is not drawn
+- **REPLACED (words only):** 52 page texts and 19 book descriptions of invented armours (Glass Garb, House Armour, Dimensional Armour, the elemental guards and domains, ...) now say what the spell does: the magic guards or hardens the body for so many seconds. Copper Plating was found on the way and is fixed too. Names, numbers and effects are unchanged.
+- The descriptions of Song, Soul, Sound, Memory and Transmutation said that every cast dresses you; that ended with 1.99.0.
+- A test (`GrimoirePageTextTest`) now fails when a page text promises a suit and the page has none in `armour_policy.json`.
+
+## Asta can store all four swords in the grimoire (`anim/WeaponStore`)
+- **NEW:** Store Weapon of the Anti-Magic grimoire takes the Demon-Dweller, Demon-Destroyer and Demon-Slasher like the Demon-Slayer. The first weapon stored is the first drawn; the book holds eight. A stored sword still counts for its pages.
+- **KEPT:** Sword Magic stores its own Demon-Dweller and Demon-Destroyer as before.
+- **FIXED:** dying in the half second while a weapon was drawn out could lose it; now it stays in the book. A stored weapon whose mod is no longer installed was deleted on drawing; now it stays, and the next one comes out. Full mastery no longer brings a sword that lies in the book.
+- Stored swords live in the grimoire's own data: death and logout do not touch them. **Known gap, as before:** a player who gets another grimoire, or loses the magic, loses what was stored in the old one.
+- Setting `antiMagicStoresEverySword` (`blades-server.toml`, false = only the Demon-Slayer; swords already inside can always be drawn). Admin `/multiverse blades give <player> <sword>`, `check <player>`. Self-test `blades.asta` stores and draws each sword. Not seen in a game.
+
+## Proposal: techniques for Spirit of Zephyr, Spirit of Boreas and Magna's bat
+- Only a table with numbers, at the end of `docs/owner/grimoires/weapon_clicks.md`. Nothing built. Found on the way: their plain hits (8, 10, 7) never got a grade, while comparable weapons hit for 60 to 175.
