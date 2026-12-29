@@ -9,7 +9,7 @@ final class HqIron extends MagicArt {
     private static final String[] PAGES = {"iron_strike", "iron_bullet", "iron_shrapnel", "iron_sword_rain", "iron_shackles", "iron_charge", "iron_fist", "iron_wall", "immovable_guardian_deity", "rust_field", "iron_god_of_war", "iron_anvil", "iron_filings", "magnetic_pull", "iron_curtain", "ultimate_iron"};
     private static final int STRIKE = 0, BULLET = 1, SHRAPNEL = 2, RAIN = 3, SHACKLES = 4, CHARGE = 5, FIST = 6, WALL = 7, BELL = 8, RUST = 9, WAR = 10, ANVIL = 11, FILINGS = 12, PULL = 13, CURTAIN = 14, ULTIMATE = 15;
     @Override String[] pages() { return PAGES; }
-    @Override float blow(int spell, float dur) { return switch (spell) { case BELL -> dur > 100 ? 4 : -1; case WAR -> dur > 100 ? 8 : -1; case ANVIL -> dur > 40 ? 0 : -1; case ULTIMATE -> dur > 160 ? 170 : -1; default -> -1; }; }
+    @Override float blow(int spell, float dur) { return switch (spell) { case BELL -> dur > 100 ? 4 : -1; case WAR -> dur > 100 ? 8 : -1; case ANVIL -> dur > 40 ? 0.01f : -1; case ULTIMATE -> dur > 160 ? 170 : -1; default -> -1; }; }
     static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
     static final int IRON = 0xFFC2CAD6, DARK = 0xFF7C8592, EARTH = 0xFF9A7A58, DUST = 0xB0A09888, SMOG = 0xA0565860, HOT = 0xFFFF9A3A, EDGE = 0xFFF4F8FF;
     /** Tiles of the picture. */
