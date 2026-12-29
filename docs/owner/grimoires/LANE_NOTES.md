@@ -1149,3 +1149,8 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - `previews/epic_sealing_ultimate_2.mp4`, draft `drafts/magic_epic/sealing/` (1,440 faces, no new textures). At most three cubes, rings and chains. To come: glass stays in the walls, fewer links at crush 2 and 3.
 - To wire (see `wiring.md`): the wind-up picture as one piece with its age, one release picture of 55 ticks without the two extra ones, size 4 (boss 14), flash behind the flashing-effects setting.
 - Question for the owner: should the cube pull everyone inside to its middle? Today whoever stands at the edge ends up outside the closed cube.
+
+## Salamander rebuilt, big and small (29 Dec; a drawing, waits for the owner's yes)
+- `previews/salamander_big.jpg`, `salamander_small.jpg`, `salamander_moves.mp4`; sources and finished game files in `drafts/salamander/` (`all.sh` rebuilds, `out/` = files for the mod). Cubes placed and shadows baked by a script running in Blender, on the parts of Veldanava's dragon; not modelled by hand.
+- Faces near, with fire: big 638 -> 980, small 502 -> 693. Files smaller than today's.
+- To wire: face counts in FireCastLod and its tests, FRAME_QUADS with several dragons, the mouth point (new mouth 0.6 block higher idle, 0.5 lower mid-breath), call `look_round`, swap the five mood plates, setting for the old look. The Great Spirit entity (`spirit_salamander*`) keeps its old look for now.
