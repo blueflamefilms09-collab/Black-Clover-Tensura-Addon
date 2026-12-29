@@ -1,0 +1,64 @@
+{
+ "dawn_sunrise_reckoning": {
+  "len": 92,
+  "hits": [
+   34
+  ]
+ },
+ "dawn_solar_crown": {
+  "len": 88,
+  "hits": [
+   28
+  ]
+ },
+ "dawn_daybreak_cleave": {
+  "len": 44,
+  "hits": [
+   13
+  ]
+ },
+ "dawn_wingbeat_charge": {
+  "len": 36,
+  "hits": [
+   8
+  ]
+ },
+ "dawn_sunlance_volley": {
+  "len": 48,
+  "hits": [
+   16,
+   20,
+   24
+  ]
+ },
+ "dawn_radiant_smite": {
+  "len": 50,
+  "hits": [
+   19
+  ]
+ },
+ "dawn_solar_flare": {
+  "len": 46,
+  "hits": [
+   14
+  ]
+ },
+ "dawn_rally_of_dawn": {
+  "len": 66,
+  "hits": [
+   20
+  ]
+ },
+ "dawn_lightbringers_verdict": {
+  "len": 48,
+  "hits": [
+   17
+  ]
+ },
+ "dawn_morning_star_dive": {
+  "len": 54,
+  "hits": [
+   22
+  ]
+ }
+}

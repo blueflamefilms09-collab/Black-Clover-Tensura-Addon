@@ -28,7 +28,7 @@ public final class CcGokuMoveTable {
       new Row("kamehameha", "Kamehameha", "base", "", 2.5, 0.25, 14, false),
       new Row("zanzoken_cage", "Afterimage Cage", "kaioken", "", 1.4, 0.14, 22, false),
       new Row("kaioken_burst", "Kaio-ken Attack", "kaioken", "super_saiyan_3", 1.8, 0.18, 16, false),
-      new Row("transmit", "Instant Transmission", "super_saiyan", "", 1.2, 0.12, 10, false),
+      new Row("instant_transmission", "Instant Transmission", "super_saiyan", "", 1.2, 0.12, 10, false),
       new Row("explosive_wave", "Explosive Wave", "super_saiyan", "", 1.2, 0.12, 18, true),
       new Row("super_kamehameha", "Super Kamehameha", "super_saiyan_2", "", 3.2, 0.3, 24, true),
       new Row("dragon_fist", "Dragon Fist", "super_saiyan_3", "", 3.5, 0.32, 35, true),

@@ -1,5 +1,20 @@
 # Changelog
 
+## 7.92.0: follower attacks, squad armour at the Cloak Table, Goku's Instant Transmission
+
+### Followers
+- **NEW:** 90 older follower attacks get their own models, effects and sounds: no follower attack plays a borrowed effect any more. Off: client setting `followers.newEffects=false` (old effects), server setting `followerSounds=false`.
+- **REPLACED:** the drawing of five UR attacks (The Lyre Plays Itself, First Prize for Everyone, Hunter's Blind, Every Scale They Ever Took, One Barrel of Dragon Oil).
+- Fixed: the Crimson Sovereign's sword now sits in the hand. Admins: `/skilltest` and `/multiverse gacha effect <move>`.
+- Made by script (models run through Blender, not hand-modelled; sounds made by our own script).
+
+### Cloak Table
+- **NEW:** "Squad gear": sew your squad's hood, robe, leggings and boots, at the price of their crafting recipes. It opens on your squad; the arrows show the other eight. Off: `squadGear = false` in `cloak-server.toml`. Admins: `/multiverse menu cloak_table`; creative mode sews free.
+- Fixed: the core list has arrows to flip its pages (the mouse wheel still works).
+
+### Goku
+- **CHANGED:** Instant Transmission follows the owner's table (form, wait, damage limit). A move's own damage limit now also holds on Hard. Off: the old Goku setting `ccGoku = false`.
+
 ## 7.91.0: character contracts, painted quest book, six new monsters
 
 ### Characters

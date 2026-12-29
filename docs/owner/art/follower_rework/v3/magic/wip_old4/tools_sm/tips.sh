@@ -1,0 +1,3 @@
+# tips.sh card key move limb group x y z ...
+W=/tmp/claude-0/s/477939591718/scratchpad/old4; C=$(ls -td /tmp/film_* | head -1); cd /home/user/Black-Clover-Tensura-Addon; c=$1; k=$2; m=$3; shift 3
+java -cp $C $W/tools_sm/Tips.java src/main/resources/assets/anime_multiverse/follower_look/$c.look.gz $W/$k/fx/$m.fx.gz "$@" 2>&1 | grep -v Picked

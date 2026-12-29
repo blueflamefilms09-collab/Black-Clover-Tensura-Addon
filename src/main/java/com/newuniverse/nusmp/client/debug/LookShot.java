@@ -35,7 +35,10 @@ final class LookShot {
     private static final boolean ICONS = false;
     private static final String[] BOWS = {"heavenpiercer", "void_fletcher", "veil_empress", "thornbow", "nightfall_huntress", "mistwalker", "abyss_harpooner", "ravenshot"};
     /** What this run looks at (the newest followers); empty = all of them. All 47 with their 100 moves take most of an hour. */
-    private static final java.util.Set<String> ONLY = java.util.Set.of("dragonbane_templar", "tempest_archon", "verdant_oracle", "nightfall_huntress", "titan_of_ash", "celestial_lancer", "shadow_ronin", "starforge_artificer");
+    private static final java.util.Set<String> ONLY = java.util.Set.of("tempest_archon", "celestial_lancer", "nightfall_huntress", "dragonbane_templar", "stonehide", "moonblade", "gale_lancer", "cinder_sage", "aurora_maid", "void_fletcher", "war_doll", "dawnbreaker", "winterfang", "crimson_sovereign", "veil_empress");
+    /** Of the attacks: every one from this number on, and the redrawn ones. */
+    private static final int NEW_FROM = 446;
+    private static final java.util.Set<String> REDONE = java.util.Set.of("archon_the_lyre_plays_itself", "lancer_first_prize_for_everyone", "huntress_hunters_blind", "templar_every_scale_they_ever_took", "templar_one_barrel_of_dragon_oil");
     private static List<FollowerFx.Move> moves;
     private static int step = -1, part, bow;
 
@@ -45,7 +48,7 @@ final class LookShot {
             cards = KitCatalog.ALL.stream().map(k -> k.card()).filter(c -> GachaCards.index(c) >= 0).collect(java.util.stream.Collectors.toCollection(ArrayList::new));
             for (var c : GachaCards.ALL) if (!cards.contains(c.id()) && com.newuniverse.nusmp.client.gacha.FollowerLook.has(c.id())) cards.add(c.id());       // looks whose cards are still locked
             if (!ONLY.isEmpty()) cards.retainAll(ONLY);
-            moves = FollowerFx.moves().stream().filter(m -> ONLY.isEmpty() || ONLY.contains(owner(m))).toList();
+            moves = FollowerFx.moves().stream().filter(m -> ONLY.isEmpty() || m.index() >= NEW_FROM || REDONE.contains(m.id())).toList();
             if (!ICONS) { icons = 6; menuStep = -1; }
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             mc.options.hideGui = true;

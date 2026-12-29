@@ -159,7 +159,7 @@ L = {
 }
 
 STAFFS = ("eclipse_queen", "ember_archmage", "war_doll", "gale_lancer", "cinder_sage", "hollow_star", "fenrir",
-          "hearthguard", "dusk_acolyte", "ironvine", "sparkwright", "mistwalker", "abyss_harpooner", "stormcaller_regent", "phoenix_vestal", "obsidian_juggernaut", "shadow_ronin", "starforge_artificer", "dragonbane_templar", "tempest_archon", "titan_of_ash", "celestial_lancer", "emberwing_knight", "sunpetal_cleric", "granite_warden", "tempest_dancer", "runebound_scholar")
+          "hearthguard", "dusk_acolyte", "ironvine", "sparkwright", "mistwalker", "abyss_harpooner", "stormcaller_regent", "phoenix_vestal", "obsidian_juggernaut", "shadow_ronin", "starforge_artificer", "dragonbane_templar", "tempest_archon", "titan_of_ash", "celestial_lancer", "crimson_sovereign", "emberwing_knight", "sunpetal_cleric", "granite_warden", "tempest_dancer", "runebound_scholar")
 TWO = ("hearthguard", "sparkwright", "stormcaller_regent", "sunpetal_cleric", "granite_warden", "tempest_dancer", "runebound_scholar")      # something else in each hand: the left one is the group "weapon_l" and turns about its own fist                       # their weapon can be turned in the fist by a move (turns "weapon"), and what circles it goes along
 
 def module(card, path):

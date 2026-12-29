@@ -1,0 +1,61 @@
+{
+ "sovereign_crown_storm": {
+  "len": 90,
+  "hits": [
+   32
+  ]
+ },
+ "sovereign_blade_throne": {
+  "len": 94,
+  "hits": [
+   30
+  ]
+ },
+ "sovereign_throne_impact": {
+  "len": 88,
+  "hits": [
+   34
+  ]
+ },
+ "sovereign_last_command": {
+  "len": 90,
+  "hits": [
+   30
+  ]
+ },
+ "sovereign_blood_tithe": {
+  "len": 56,
+  "hits": [
+   18
+  ]
+ },
+ "sovereign_thousand_cut": {
+  "len": 46,
+  "hits": [
+   12,
+   14,
+   16,
+   18,
+   20,
+   22
+  ]
+ },
+ "sovereign_blood_banner": {
+  "len": 66,
+  "hits": [
+   18
+  ]
+ },
+ "sovereign_red_moon_slash": {
+  "len": 58,
+  "hits": [
+   20
+  ]
+ },
+ "sovereign_subjugation_order": {
+  "len": 58,
+  "hits": [
+   18
+  ]
+ }
+}
