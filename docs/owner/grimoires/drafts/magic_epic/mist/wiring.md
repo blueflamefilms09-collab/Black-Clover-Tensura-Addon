@@ -4,3 +4,9 @@
 - sea_of_fog: the field follows the caster, so the trees move along with them. Better: leave the drawing where it was cast, or accept it. The radius is the server's (8 at rest, grows with the player).
 - HqMist.hand: the hand in first person, only used to keep the doubles out of the caster's view.
 - rows.txt is written after the brief's form, not tried out.
+- mist_prison: the great hand now stands upright behind the foe (seen from the caster) and is 2.5 times the grip radius; loose=1 in its beat means its fingers come apart. The grip is still shut at tick 10.
+- concealing_fog: the field follows the caster; the shadows stand on its ring, so they move along. Needs the length of the field (100 ticks) as the drawing's length.
+- mist_bullets, dew_needles: drawn at 1.8 blocks a tick, the hit is at len / 1.8 ticks as on the server; the drawing makes its own burst at the end, so the old explosion shape is hidden. They fly straight; the homing curve is not drawn.
+- mist_ambush, mist_step: the cast is sent from 1 above the feet (ground at -1). The claws stand 2 blocks before the end of the dash, where the foe is when the dash ends behind it. If there is no foe, they still show.
+- ultimate_mist: the wind-up is sent again every 40 ticks (SOUL_VORTEX); the drawing wants ONE run of 140 ticks. The giant stands towards +x of the zone: rows.txt uses front and frontburst for that, both must be turned the same way or the giant jumps at the release (fix the direction at the cast). The burst of power 10 is the slam (60 ticks), the two of power 6 are the later swells (40 ticks).
+- tex/magic_own_draft.png is now 1024x256 (was 512x256): strips, four torn clouds, the hooded one, a sleeve, two shadows.

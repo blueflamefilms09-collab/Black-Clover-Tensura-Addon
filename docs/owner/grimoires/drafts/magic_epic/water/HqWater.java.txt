@@ -865,24 +865,24 @@ float k = (t - end - 5 * rnd(i, 175)) / 8, a = (rnd(i, 176) - 0.5f) * 2.6f; if (
     private static final float[] BREAK = {0.22f, 0, 0.02f, 0.30f, 0.10f, 0.66f, 0.62f, 0.78f, 0.52f, 0.97f, 0.12f, 1, -0.55f, 0.70f, -1.5f, 0.28f, -2.7f, 0};
     /** One broken front of a wave: an arc round the middle, highest in its middle, gone at both ends; it leans outward and its lip curls over and tears. */
     private static void breaker(MagicMesh m, float gy, float a0, float half, float run, float H, float curl, int salt, float t, float left) {
-        if (H < 0.05f || left < 0.02f) return; int n = m.some(H > 0.9f ? 13 : 10, 7);
+        if (H < 0.05f || left < 0.02f) return; int n = m.some(H > 0.9f ? 13 : 10, 7); boolean near = len(m.eye(0), m.eye(1) - 0.6f, m.eye(2)) < 0.9f;      // the caster's own eyes: the same drifting pattern as the flood, no upright streaks
         for (int o = 0; o < 3; o++) {
             for (int i = 0; i <= n; i++) {
                 float s = i * 2f / n - 1, a = a0 + half * s, h = H * (float) Math.pow(Math.max(0, 1 - Math.abs(s * s * s)), 1.15f) * (0.80f + 0.20f * sin(s * 3 + salt) + 0.10f * sin(s * 7 + salt * 2 - t * 0.2f)), q = run * (1 - 0.10f * s * s + 0.04f * sin(s * 6 + salt)), c = cos(a), d = sin(a), ends = smooth((1 - Math.abs(s)) * 4), rag = 0.5f + 0.5f * sin(s * 7.5f + salt * 1.7f + t * 0.12f);
                 for (int j = 0; j < 9; j++) {
                     float f = BREAK[j * 2] * (j == 3 || j == 4 ? 0.35f + 0.85f * curl : 1), y = BREAK[j * 2 + 1] - (j == 3 ? 0.22f * curl * (0.6f + rag) : 0), w = q + f * h + 0.02f * o, x = c * w, z = d * w, k = o == 0 ? j == 0 ? 0.30f : j < 3 ? 0.80f : j < 5 ? 0.62f : j == 5 ? 0.55f : j == 6 ? 0.34f : j == 7 ? 0.16f : 0 : o == 1 ? j < 6 ? 0.78f : j == 6 ? 0.42f : j == 7 ? 0.22f : 0 : j == 3 ? 0.42f + 0.40f * rag : j == 4 ? 0.10f + 0.22f * rag * rag : j == 0 ? 0.40f : 0;
-                    m.node(x, gy + 0.03f + Math.max(0, y) * h + 0.02f * o, z, o == 0 ? 0.5f : o == 1 ? comb(i * 0.5f) : j == 3 ? 0.60f : j == 4 ? 0.70f : 0.72f, o == 0 ? 0.5f : o == 1 ? 0.13f * j * Math.min(1.4f, 0.4f + H * 0.25f) - t * 0.035f + i % 3 * 0.03f : i * 0.21f + salt * 0.3f, alpha(o == 0 ? j < 2 ? NAVY : j < 4 ? DEEP : BLUE : o == 1 ? j < 2 ? BLUE : j == 3 ? PALE : SKY : FOAM, k * ends * left));
+                    m.node(x, gy + 0.03f + Math.max(0, y) * h + 0.02f * o, z, o == 0 ? 0.5f : o == 1 ? near ? 0.76f + 0.22f * Math.abs((i + 2) % 6 / 3f - 1) : comb(i * 0.5f) : j == 3 ? 0.60f : j == 4 ? 0.70f : 0.72f, o == 0 ? 0.5f : o == 1 ? 0.13f * j * Math.min(1.4f, 0.4f + H * 0.25f) - t * 0.035f + (near ? 0.08f * sin(s * 3 + salt) : i % 3 * 0.03f) : i * 0.21f + salt * 0.3f, alpha(o == 0 ? j < 2 ? NAVY : j < 4 ? DEEP : BLUE : o == 1 ? j < 2 ? BLUE : j == 3 ? PALE : SKY : FOAM, k * ends * left));
                 }
             }
             m.net(o == 0 ? SOFT : OWN, false, 9);
         }
     }
     /** The crown where the sky sea strikes: tall uneven tongues of water that lean outward, tear at their ends and come down again. */
-    private static void tower(MagicMesh m, float gy, float t, float q, float H, float left) {
+    private static void tower(MagicMesh m, float gy, float t, float q, float H, boolean in, float left) {
         if (H < 0.1f || left < 0.02f) return; int n = m.some(36, 24);
         for (int o = 0; o < 2; o++) {
             for (int i = 0; i <= n; i++) { int s = i % n; float a = TAU * s / n, tall = 0.62f + 0.30f * sin(a * 3 + 0.6f) + 0.20f * sin(a * 5 + 2) + 0.10f * sin(a * 11 + t * 0.2f), h = H * Math.max(0.12f, tall), c = cos(a), d = sin(a);
-                for (int j = 0; j <= 6; j++) { float f = j / 6f, y = h * (float) Math.sin(f * 1.75f), w = q * (1 + 0.10f * sin(a * 4)) + (0.10f + 0.42f * tall) * h * f * f + 0.03f * o, rim = edge(m, c * w, gy + y, d * w, c, 0.2f, d); m.node(c * w, gy + 0.03f + y, d * w, o == 0 ? 0.5f : comb(i * 0.5f), o == 0 ? 0.5f : f * h * 0.10f - t * 0.05f + i % 4 * 0.02f, alpha(o == 0 ? f < 0.4f ? NAVY : f < 0.7f ? DEEP : BLUE : f > 0.9f ? FOAM : f > 0.6f ? PALE : f < 0.2f ? BLUE : SKY, (o == 0 ? (0.30f + 0.55f * rim) * (1 - f * f) : f > 0.99f ? 0 : 0.74f - 0.14f * f) * left)); } }
+                for (int j = 0; j <= 6; j++) { float f = j / 6f, y = h * (float) Math.sin(f * 1.75f), w = q * (1 + 0.10f * sin(a * 4)) + (0.10f + 0.42f * tall) * h * f * f + 0.03f * o, rim = edge(m, c * w, gy + y, d * w, c, 0.2f, d); m.node(c * w, gy + 0.03f + y, d * w, o == 0 ? 0.5f : in ? 0.76f + 0.22f * Math.abs((i + 2) % 6 / 3f - 1) : comb(i * 0.5f), o == 0 ? 0.5f : in ? f * h * 0.13f - t * 0.05f + 0.1f * sin(a * 2) : f * h * 0.10f - t * 0.05f + i % 4 * 0.02f, alpha(o == 0 ? f < 0.4f ? NAVY : f < 0.7f ? DEEP : BLUE : f > 0.9f ? FOAM : f > 0.6f ? PALE : f < 0.2f ? BLUE : SKY, (o == 0 ? (0.30f + 0.55f * rim) * (1 - f * f) : f > 0.99f ? 0 : 0.74f - 0.14f * f) * left)); } }
             m.net(o == 0 ? SOFT : OWN, false, 7);
         }
     }
@@ -906,7 +906,7 @@ float k = (t - end - 5 * rnd(i, 175)) / 8, a = (rnd(i, 176) - 0.5f) * 2.6f; if (
         }
         if (!first) return; float dry = 1 - smooth((t - dur + 24) / 22), wide = Math.min(1, (t + 1) / 17) * r * 0.86f;
         for (int o = 0; o < 2; o++) { int w = m.some(30, 18); w -= w % 6; for (int i = 0; i <= w; i++) for (int j = 0; j <= 4; j++) { float a = TAU * (i % w) / w, f = j / 4f, q = mix(1.6f + (r - 4) * 0.70f * (1 - dry), Math.max(2, wide * (1 + 0.10f * sin(a * 3 + 1) + 0.07f * sin(a * 7))), f); m.node(cos(a) * q, gy + 0.03f + 0.012f * o + 0.06f * (1 + sin(q - t * 0.25f + a * 3)) * dry, sin(a) * q, o == 0 ? 0.5f : 0.76f + 0.22f * Math.abs(i % 6 / 3f - 1), o == 0 ? 0.5f : q * 0.11f - t * 0.02f, alpha(o == 0 ? DEEP : SKY, (j == 0 || j == 4 ? 0 : o == 0 ? 0.42f : 0.50f) * dry * smooth(t + 0.5f))); } m.net(o == 0 ? SOFT : OWN, false, 5); }      // clear water stands behind the wave
-        float up = clamp((t + 2) / 17); if (up < 1) tower(m, gy, t, (in ? 5.5f : 3.0f) * z + 3.8f * z * ease(t / 14), (in ? 7.5f : 11.5f) * z * (float) Math.sin(PI * Math.pow(up, 0.72f)), in ? 0.72f : 1);
+        float up = clamp((t + 2) / 17); if (up < 1) tower(m, gy, t, (in ? 5.5f : 3.0f) * z + 3.8f * z * ease(t / 14), (in ? 7.5f : 11.5f) * z * (float) Math.sin(PI * Math.pow(up, 0.72f)), in, in ? 0.72f : 1);
         for (int i = 0, w = m.some(34, 12); i < w; i++) { float b = t - 3 - 5 * rnd(i, 1001), a = TAU * rnd(i, 1002), v = 0.55f * rnd(i, 1003), y = (4 + 5.5f * rnd(i, 1006)) * z + v * b - 0.045f * b * b, d = (4.5f + 2.5f * rnd(i, 1007)) * z + (0.10f + 0.22f * rnd(i, 1004)) * b; if (b > 0 && y > 0) drop(m, cos(a) * d, gy + y, sin(a) * d, cos(a) * 0.3f, v - 0.09f * b, sin(a) * 0.3f, 0.09f + 0.13f * rnd(i, 1005), 1.8f, i); }      // the crown's ends tear off
     }
 }

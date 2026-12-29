@@ -5,7 +5,7 @@ import java.awt.*; import java.awt.image.BufferedImage; import java.io.*; import
 /** Copy of EpicFilm with the Valkyrie's stance and full size stills. One slash, filmed from the eyes and from behind, with what the screen itself does. class texfolder "roll:cam:speed:label;..." (cam 1 = first person, 3 = third) [still t,t,t out.png] */
 public class MistFilm extends MagicFilm {
     static final float DUR = 34, LEN = Float.parseFloat(System.getProperty("len", "16"));
-    static final boolean ride = Boolean.getBoolean("ride"); static final float DOLL = LEN + (ride ? 7 : 0);
+    static final boolean ride = Boolean.getBoolean("ride"); static final float DOLL = LEN + Float.parseFloat(System.getProperty("doll", ride ? "7" : "0"));
     static float roll; static String page = System.getProperty("page", "dimension_slash"); static float weight = Float.parseFloat(System.getProperty("weight", "1")), last = Float.parseFloat(System.getProperty("dur", "34")), END = Float.parseFloat(System.getProperty("last", System.getProperty("dur", "34"))), begin = Float.parseFloat(System.getProperty("begin", "0")), start = Float.parseFloat(System.getProperty("start", "0"));
     static float ease2(float x) { return 1 - (float) Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
     static float sm(float x) { return step(0, 1, x); }
@@ -30,7 +30,7 @@ public class MistFilm extends MagicFilm {
         if (first) { set(eye, 0, 1.62f + sy * .5f, sx * .5f); set(fw, 1, -.02f + sy * .3f, sx * .3f); } else { float a = .34f, d = back + (near - back) * sm((t - 15) / 9) - .8f * punch; set(eye, -d * .93f, tall + sy, d * a + 1.0f + sx); set(fw, 7f - eye[0], 1.35f - eye[1], -.2f - eye[2]); }
         if (front) { float o = (back + (near - back) * sm((t - 15) / 9)) / 7.5f; set(eye, 4.6f * o, 1.2f + .9f * o, 2.3f * o); set(fw, -4.6f * o, -.05f - .75f * o + (o - 1) * .4f, -2.3f * o); } unit(fw); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw); focal = (first ? .72f : .80f) * W * (1 + .05f * punch);
         float go = ride ? LEN * (first && t > 0 ? 1 : first ? 0 : sm((t + .8f) / 4.6f)) : 0; eye[0] += first ? go : go * .55f;
-        sky(); float dim = sm((t - start * .3f) / 1.8f) * (1 - sm((t - last * .6f) / (last * .26f))) * weight; // the world goes dark round the stroke
+        sky(); float dim = sm((t - seen) / 1.5f) * (1 - sm((t - seen - 4) / 4)) * weight; // the world goes dark round the stroke
         List<Q> q = new ArrayList<>(); boolean valk = pose.equals("valk"); float[] d = valk ? stance(t, 0) : pose.equals("sword") ? arm(t) : pose.equals("up") ? lerp(n(.2f, -1, .1f), n(.35f, 1, .1f), sm(t / 3) * (1 - sm((t - END * .75f) / 6))) : lerp(n(.2f, -1, .1f), n(1, .08f, -.12f), sm(t / 2.5f) * (1 - sm((t - last * .7f) / 6))), side = n(0, .02f, 1);
         if (!gone || t < (weight >= 1 ? 6.5f : 9.6f) + start * .85f) { box(q, DOLL - .25f, 1.5f, -.25f, DOLL + .25f, 2, .25f, 0xFFC9A66B); box(q, DOLL - .12f, .75f, -.25f, DOLL + .12f, 1.5f, .25f, 0xFF9A7B4C); box(q, DOLL - .12f, .8f, -.5f, DOLL + .12f, 1.5f, -.25f, 0xFF9A7B4C); box(q, DOLL - .12f, .8f, .25f, DOLL + .12f, 1.5f, .5f, 0xFF9A7B4C); box(q, DOLL - .12f, 0, -.24f, DOLL + .12f, .75f, -.01f, 0xFF7A6040); box(q, DOLL - .12f, 0, .01f, DOLL + .12f, .75f, .24f, 0xFF7A6040); }
         float[] hand; float size = .034f;

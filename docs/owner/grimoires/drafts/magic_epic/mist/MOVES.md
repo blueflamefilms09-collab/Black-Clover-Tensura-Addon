@@ -5,3 +5,17 @@
 0-3 both arms cross before the chest, head down. 3-6 arms open downwards, palms back; the body leans 10 degrees back into the fog. 6 on: free, the caster is unseen (server: 60 ticks).
 ## sea_of_fog
 0-3 R up to the sky, L stays low. 3-9 R sinks level to the side as if smoothing a cloth, body turns with it. 9 on: free.
+## concealing_fog
+0-4 both arms swing up and out from the hips, palms up. 4-10 R stays up, L sinks. Free after that; the shadows throw out an arm by themselves.
+## mist_bullets
+0-2 R stretched to the foe, palm open, L holds the right wrist. 2, 4, 6 (each bullet) R kicks back 8 degrees. 10 R sinks.
+## mist_ambush
+0-1 crouch, body 35 degrees forward, both arms back. 1-5 the dash, R drawn behind the left shoulder. 4-7 R rakes from upper left to lower right, fingers spread, body turns with it 60 degrees. 8-14 low stance with the back to the foe, R hangs out to the side; then up.
+## mist_veil
+0-3 both arms flung out to the sides, fingers spread, head low. 3-10 arms sink slowly as if letting threads run through the fingers. 14 on: free.
+## ultimate_mist
+0-60 both arms rise slowly from the sides, palms up. 60-135 arms wide above the head, the body leans back 10 degrees; the giant does the same. 140-143 both arms strike down before the body, knees bend 25 degrees. 143-165 stays down. Then up.
+## mist_step
+0-1 body 30 degrees forward, arms back. 1-6 the dash. 6-10 upright.
+## dew_needles
+0-2 R across the chest, 2-4 R flicks out flat to the foe, fingers closed. 8 R sinks.
