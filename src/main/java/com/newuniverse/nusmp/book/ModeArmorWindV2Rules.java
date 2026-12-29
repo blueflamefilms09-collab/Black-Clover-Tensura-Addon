@@ -221,6 +221,11 @@ public final class ModeArmorWindV2Rules {
     /** The name of the mode the server sends for a mode it keeps: the Wind Spirit Dive of a Yuno-tier wearer goes out as the Yuno variant (append only in {@code ModeArmor.Mode}), everything else as itself. Pure. */
     public static String wireName(String modeName, boolean yuno) { return yuno && "WIND_SPIRIT_DIVE".equals(modeName) ? "WIND_SPIRIT_DIVE_YUNO" : modeName; }
 
+    /** The same with {@code half} = Spirit of Zephyr, the first form: it goes out as the half variant of either overlay (WIND_ZEPHYR, WIND_ZEPHYR_YUNO). Pure. */
+    public static String wireName(String modeName, boolean yuno, boolean half) {
+        return half && "WIND_SPIRIT_DIVE".equals(modeName) ? yuno ? "WIND_ZEPHYR_YUNO" : "WIND_ZEPHYR" : wireName(modeName, yuno);
+    }
+
     // ------------------------------------------------------------------ the motion constants (pure so the test can pin them)
     /** The crown: bob (px) and its speed, turn (degrees a tick), the height of the ring above the head top (px, head y is down so negative is up), the radius and the arrow heights (60 to 65 percent of the old crown). */
     public static final float CROWN_BOB = 0.45f, CROWN_BOB_SPEED = 0.1f, CROWN_SPIN_DEG = 1.0f, CROWN_Y = -10.2f;

@@ -138,7 +138,7 @@ public class WindBook extends GrimoireBook {
             return true;
         }
         WindForms.look(p, 600);
-        com.newuniverse.nusmp.blackclover.ModeArmor.start(p, com.newuniverse.nusmp.blackclover.ModeArmor.Mode.WIND_SPIRIT_DIVE, 600);   // 0.38: Yuno's Spirit Dive armour
+        com.newuniverse.nusmp.blackclover.ModeArmor.start(p, com.newuniverse.nusmp.blackclover.ModeArmor.Mode.WIND_SPIRIT_DIVE, 600, true);   // 0.38: Yuno's Spirit Dive armour
         SpellRuntime.zone(p.serverLevel(), 600, 4, age -> WindForms.turnShots(p));
         return true;
     }

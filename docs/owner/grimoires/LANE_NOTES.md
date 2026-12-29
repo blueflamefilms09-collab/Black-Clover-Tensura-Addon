@@ -1278,3 +1278,11 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 
 ## Vortex Magic: do not touch (owner, typed, 2026-12-29)
 - KEPT: "the only ones I'm gonna say don't touch are Vortex was fine". Vortex stays in the mod as it is: look, damage and timing. Its redraw (`previews/epic_vortex_1-4.mp4`, 16 pages) stays a preview and is not built in unless the owner asks for it. Changes to shared drawing code must leave Vortex as it was.
+
+## Spirit of Zephyr covers half the body (owner, typed, 2026-12-29)
+- REPLACED, only for Spirit of Zephyr: the spirit coat covers the wearer's left half, with one wing and half a crown that stands still, as in the anime (episodes 115, 118 to 120). It is the coat the mod already had, cut along the middle by code; nothing is redrawn. `modeArmor.zephyrHalf = false` (client) gives the whole coat back.
+- KEPT, by the owner's word: every weapon, Boreas, Euros, Notos and Saint Spirit of Zephyr, the Spirit Dive page, all numbers. The redrawn green forms are thrown out and are not built in.
+- Other Wind mages than Yuno get the left half of their plainer coat, too (two small models from `gen_worn_modes.py`: `wings_wind_left`, `crown_starblades_left`).
+- HOW: two names at the end of `ModeArmor.Mode`, `WIND_ZEPHYR` and `WIND_ZEPHYR_YUNO`, only on the wire and never saved. An old client does not know them, so server and client need the same version, as always.
+- COST: 1488 instead of 2792 vertices in the preview; no new packet, entity or tick work.
+- ADMIN: `/anime_multiverse grimoire show @s wind spirit_of_zephyr`. Self-test in the check of the wind armour; `ModeArmorWindV2Test`. Pictures: `docs/previews/mode_armor_wind_v2/zephyr_half.png` (drawn by the mod's own code outside the game), `[shot-trio] [trio:spirit_of_zephyr]` in the game.

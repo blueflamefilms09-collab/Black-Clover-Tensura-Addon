@@ -103,6 +103,7 @@ final class TrioShots {
     /** Every page of spell_arts.txt, cast for real, in its new look, from the eyes and from behind, and the same page in the old look right after it. Only with [trio:new_|was_]. A new magic needs no line here. */
     private static String[] withNewLooks(String[] all) {
         var takes = new java.util.ArrayList<>(java.util.Arrays.asList(all));
+        takes.add("front:wind:spirit_of_zephyr 40"); takes.add("back:wind:spirit_of_zephyr 40");      // the half form of the first spirit: [trio:spirit_of_zephyr]
         for (var row : com.newuniverse.nusmp.vfx.SpellArts.ROWS)
             for (String view : new String[]{"new_cast:", "new_back:", "was_back:"}) takes.add(view + row.book().replaceFirst("^book_", "") + ":" + row.page() + (row.page().startsWith("ultimate_") ? " 40 74 92 101 112 122 135" : view.startsWith("was_") ? " 8 14 40" : " 3 8 14 26 40 90"));
         return takes.toArray(String[]::new);
