@@ -189,7 +189,7 @@ public final class GokuArts {
         BossFx.spark(sl, FxOld.FLASH, head, 1, 0.1, 0.0);
         BossFx.spark(sl, FxOld.END_ROD, head, 6, 1.2, 0.35);
         sl.playSound(null, g.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 3.0f, 1.7f);
-        for (LivingEntity f : blinded) {                                                                        // failing the check has a price: he follows up on whoever was blinded
+        if (!g.cc() || CcGokuMoveTable.allowedAt(GokuMoves.TRANSMIT, g.rank())) for (LivingEntity f : blinded) {                                                                        // failing the check has a price: he follows up on whoever was blinded
             g.later(14, () -> {
                 if (f.isAlive() && g.distanceTo(f) < 24.0) g.transmit(f);
             });

@@ -160,6 +160,11 @@ class CcGokuRulesTest {
             assertTrue(r.share() <= 0.5 + 1e-9 && r.hit() >= 0.0 && r.waitSeconds() >= 3, "numbers of " + r.id());
             assertEquals(r.hit() == 0.0, r.share() == 0.0, "no hit = no share " + r.id());
         }
+        // Instant Transmission: the row has the move's real id, from Super Saiyan on, 10 s, at most 12 %
+        assertFalse(CcGokuMoveTable.allowedAt(GokuMoves.TRANSMIT, CcGokuRules.indexOfId("super_saiyan") - 1));
+        assertTrue(CcGokuMoveTable.allowedAt(GokuMoves.TRANSMIT, CcGokuRules.indexOfId("super_saiyan")));
+        assertEquals(200, CcGokuMoveTable.row(GokuMoves.TRANSMIT).waitTicks());
+        assertEquals(0.12, CcGokuMoveTable.hitShare(GokuMoves.TRANSMIT, 0.3), 1e-12);
         // windows by place of play
         assertTrue(CcGokuMoveTable.allowedAt("kamehameha", 0) && CcGokuMoveTable.allowedAt("kamehameha", 13));
         assertFalse(CcGokuMoveTable.allowedAt("zanzoken_cage", 0));

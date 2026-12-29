@@ -11,8 +11,7 @@ Brief: `dragon_ball_rework_prompt.txt` (7 slices). This file covers slice 1, "th
 - The generator run also added the missing constant `RELIC_WAVE_106` to `FxThemes` (map.json already had it).
 
 ## Found, not changed (needs the owner's yes, because it changes numbers)
-- `CcGokuMoveTable` calls the move `transmit`, the real id is `instant_transmission`. So the owner's table row is never used: Goku can use Instant Transmission from Base (not Super Saiyan), every 7.5 s (not 10 s),
-  for up to 30 % (not 12 %). `/multiverse goku_boss cast transmit` does not work either.
+- FIXED in slice 11: Goku's Instant Transmission did not follow the owner's table.
 
 ## The honest list (seen in a real client, one player, flat world)
 **Works**
@@ -230,3 +229,12 @@ NEW: a Saiyan at tier 4 or 5 can wish for another step of the same tier by name 
 - Picture: `docs/previews/ingame/saiyan_fight_forms.jpg`.
 - Cost: one check per hit on a player; no packet, entity or tick work.
 - Not tested: bosses, Tensura monsters with their own resistances, other mods' target dummies.
+
+## Slice 11: Goku's Instant Transmission follows the owner's table (owner said yes)
+- FIXED (CC Goku only; `ccGoku = false` keeps the old move): from Super Saiyan on (was Base), waits 10 s (was 7.5), one blow of 1.2 (was 1.3), takes at most 12% of a player's health (was 30%). The table had a wrong id, and its wait and limit were never read for this move.
+- CHANGED with it: his teleport after a Solar Flare also needs Super Saiyan now.
+- FIXED in the shared blow: on Hard the game multiplies his physical hits by 1.5 after the limit, so a move's own limit could be passed by half (Dragon Fist and Ultra Instinct Counter too). The limit now holds on Hard.
+- The self-test now fails when a row of the table has no real move. Admin: `/multiverse goku_boss cast instant_transmission`.
+- MEASURED on a server: at most 12.0% on Easy, 12% or less on Hard (17 casts). Cost: none (numbers only).
+- Villagers and animals stay hittable by Saiyan attacks (owner, `hitCalm = true`).
+- FOUND, not changed, needs the owner's yes: his other seven old moves use the table only for the form, not for wait and limit. Wait now -> table: Combo 3.5 -> 3 s, Kamehameha 10 -> 14, Destructo Disc 11 -> 14, Afterimage Cage 13 -> 22, Solar Flare 18 -> 25, Kaio-ken 25 -> 16, Spirit Bomb 45 -> 60. Their limit per hit is the general 30%, not 10 / 25 / 18 / 14 / - / 18 / 45%.
