@@ -103,9 +103,16 @@ final class TrioShots {
     /** Every page of spell_arts.txt, cast for real, in its new look, from the eyes and from behind, and the same page in the old look right after it. Only with [trio:new_|was_]. A new magic needs no line here. */
     private static String[] withNewLooks(String[] all) {
         var takes = new java.util.ArrayList<>(java.util.Arrays.asList(all));
+        takes.add("front:wind:spirit_of_zephyr 40"); takes.add("back:wind:spirit_of_zephyr 40");      // the half form of the first spirit: [trio:spirit_of_zephyr]
         for (var row : com.newuniverse.nusmp.vfx.SpellArts.ROWS) if (row.page().indexOf('/') < 0)              // the look of one character needs that grimoire in the hand
             for (String view : new String[]{"new_cast:", "new_back:", "was_back:"}) takes.add(view + row.book().replaceFirst("^book_", "") + ":" + row.page() + (row.page().startsWith("ultimate_") ? " 40 74 92 101 112 122 135" : view.startsWith("was_") ? " 8 14 40" : " 3 8 14 26 40 90"));
         return takes.toArray(String[]::new);
+    }
+
+    /** Several games may share the takes ([shards:8]): this one's share. */
+    private static boolean mine() {
+        String part = System.getenv("CLIENTSHOT_PART"), parts = System.getenv("CLIENTSHOT_PARTS");
+        return part == null || parts == null || part.isEmpty() || parts.isEmpty() || take % Integer.parseInt(parts) == Integer.parseInt(part);
     }
 
     private static void run(Minecraft mc, String... commands) { for (String c : commands) mc.player.connection.sendCommand(c); }
@@ -149,7 +156,7 @@ final class TrioShots {
         }
         if (s == 0) { target(mc, false); return 40; }
         String only = System.getenv("CLIENTSHOT_ONLY");
-        while (pic == 0 && take < TAKES.length && (only == null ? TAKES[take].startsWith("new_") || TAKES[take].startsWith("was_") : !java.util.regex.Pattern.compile(only).matcher(TAKES[take]).find())) take++;      // the new looks only when asked for: they alone fill the time
+        while (pic == 0 && take < TAKES.length && (!mine() || (only == null ? TAKES[take].startsWith("new_") || TAKES[take].startsWith("was_") : !java.util.regex.Pattern.compile(only).matcher(TAKES[take]).find()))) take++;      // the new looks only when asked for: they alone fill the time
         if (take >= TAKES.length) { SolidSpells.setFlowing(true); com.newuniverse.nusmp.vfx.client.NewLooks.apply(); mc.options.setCameraType(CameraType.FIRST_PERSON); return 0; }
         String[] f = TAKES[take].split(" ");
         String what = f[0].replace("old_", "").replace("night_", "").replace("fresh_", "").replaceFirst("^(new|was)_", "");

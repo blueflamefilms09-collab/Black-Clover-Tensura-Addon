@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:magic/cast_wind",
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.grimoire.spirit_wings.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.grimoire.spirit_wings.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wings": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "page.unlocked",
+        "arg": "spirit_wings"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wings"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

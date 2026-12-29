@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:magic/cast_time",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.grimoire.time_thief.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.grimoire.time_thief.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "steal": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "page.unlocked",
+        "arg": "time_thief"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steal"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

@@ -85,7 +85,7 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
 
     private static String libraryKey(ModeArmor.Mode mode) {
         String k = LIBRARY_KEYS[mode.ordinal()];
-        if (k == null) LIBRARY_KEYS[mode.ordinal()] = k = "mode_" + (mode == ModeArmor.Mode.WIND_SPIRIT_DIVE_YUNO ? ModeArmor.Mode.WIND_SPIRIT_DIVE : mode).name().toLowerCase(Locale.ROOT);   // Yuno's variant shares the library pieces of the classic overlay
+        if (k == null) LIBRARY_KEYS[mode.ordinal()] = k = "mode_" + (mode == ModeArmor.Mode.WIND_SPIRIT_DIVE_YUNO ? ModeArmor.Mode.WIND_SPIRIT_DIVE : mode == ModeArmor.Mode.WIND_ZEPHYR_YUNO ? ModeArmor.Mode.WIND_ZEPHYR : mode).name().toLowerCase(Locale.ROOT);   // Yuno's variant shares the library pieces of the classic overlay
         return k;
     }
 
@@ -102,7 +102,7 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         PlayerModel<AbstractClientPlayer> m = getParentModel();
         if (ModeArmorWindV2.active(mode)) {                                             // Yuno's Wind Spirit Dive, version 2: the layered coat, the crown and the leaf wings (client option modeArmor.windLook = CLASSIC keeps the cards below)
             float u = com.newuniverse.nusmp.book.SpiritDiveReelRules.clock(ModeArmorClient.age(player.getId(), now), ModeArmorClient.left(player.getId(), now));      // the entry clock of the dive: the wings unfold and the crown ignites on it
-            ModeArmorWindV2.draw(pose, buffers, light, m, now, k, u, limbSwingAmount, player.distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()));
+            ModeArmorWindV2.draw(pose, buffers, light, m, now, k, u, limbSwingAmount, player.distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()), mode == ModeArmor.Mode.WIND_ZEPHYR_YUNO);
             return;
         }
         if (ModeArmorValkyrieV2.active(mode)) {                                         // Noelle's Valkyrie Dress, version 2: the player-fitted armour, its Saint / Mermaid looks and the drill lance (client option modeArmor.valkyrieLook = CLASSIC keeps the old overlay below)
@@ -113,6 +113,7 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         Ctx c = new Ctx(pose, buffers, light, now, k, limbSwingAmount, lib != null);
         switch (mode) {
             case WIND_SPIRIT_DIVE, WIND_SPIRIT_DIVE_YUNO -> wind(c, m);
+            case WIND_ZEPHYR, WIND_ZEPHYR_YUNO -> zephyr(c, m);
             case FIRE_SPIRIT_DIVE -> fire(c, m);
             case DEMON -> demon(c, m);
             case LIGHTNING_GOD -> lightning(c, m);
@@ -193,6 +194,56 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
             pose.popPose();
         }
         pose.popPose();
+    }
+
+    /** Spirit of Zephyr, the first form: the wearer's left half (+x) of {@link #wind}, the same pieces cut along the middle; one wing and half a crown (relic_worn wings_wind_left, crown_starblades_left). */
+    private static void zephyr(Ctx c, PlayerModel<AbstractClientPlayer> m) {
+        PoseStack pose = c.pose;
+        int a = c.alpha(1f);
+        enter(pose, m.body);
+        leftBox(c.solid(WIND_PLATE), pose, -0.2f, -2.45f, 4.45f, 12.3f, 2.45f, a, c.light);
+        leftBox(c.glow(WIND_GLOW), pose, -0.25f, -2.5f, 4.5f, 12.35f, 2.5f, c.alpha(0.8f), FULL);
+        leftBox(c.solid(WIND_FUR), pose, -2.2f, -3.0f, 4.9f, 0.9f, -2.3f, a, c.light);
+        leftBox(c.solid(WIND_FUR), pose, -3.6f, 2.3f, 4.9f, 0.9f, 3.0f, a, c.light);
+        box(c.solid(WIND_FUR), pose, 4.2f, -3.0f, -2.3f, 4.9f, 0.9f, 2.3f, 255, a, c.light);
+        float tail = 6f + 2.5f * c.swing;
+        flap(c.solid(WIND_PLATE), pose, 0f, 11.5f, 2.45f, 4.45f, 11.5f + 8f, 2.45f + tail * 0.35f, a, c.light);
+        flap(c.solid(WIND_PLATE), pose, 0.6f, 11.5f, -2.45f, 4.45f, 11.5f + 7f, -2.45f - tail * 0.2f, a, c.light);
+        if (!c.lib) {
+            float beat = Mth.sin(c.now * 0.18f) * 9f;
+            wings(c, pose, c.clear(WIND_WING), 27f * c.k, 25f * c.k, 30f + beat, -4f + beat * 0.5f, c.alpha(0.75f), FULL, false);
+        }
+        pose.popPose();
+        enter(pose, m.leftArm);
+        box(c.solid(WIND_PLATE), pose, -1.3f, -2.3f, -2.3f, 3.3f, 6.6f, 2.3f, 255, a, c.light);
+        box(c.solid(WIND_FUR), pose, -1.8f, 6.4f, -2.8f, 3.8f, 8.6f, 2.8f, 255, a, c.light);
+        pose.popPose();
+        if (c.lib) return;
+        enter(pose, m.head);
+        pose.translate(0, -9.2f - 0.5f * Mth.sin(c.now * 0.1f), 0);
+        for (int i = 4; i <= 8; i++) {                                              // -z turned by 180..360 degrees: the five blades of the left side
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(i * 45f));
+            pose.translate(0, 0, -4.6f);
+            card(c.glow(WIND_CREST), pose, -1.6f, 0f, 1.6f, -(i % 2 == 0 ? 7f : 5f) * c.k, 0, c.alpha(1f), FULL);
+            pose.popPose();
+        }
+        pose.popPose();
+    }
+
+    /** The left half (x from 0 to {@code x1}) of a box that reaches from -x1 to x1: front, back, outer side, top and bottom with their half of the texture, no wall along the cut. */
+    private static void leftBox(VertexConsumer vc, PoseStack pose, float y0, float z0, float x1, float y1, float z1, int alpha, int light) {
+        PoseStack.Pose p = pose.last();
+        v(vc, p, 0, y1, z0, 0.5f, 1, alpha, light, 0, 0, -1); v(vc, p, x1, y1, z0, 1, 1, alpha, light, 0, 0, -1);
+        v(vc, p, x1, y0, z0, 1, 0, alpha, light, 0, 0, -1); v(vc, p, 0, y0, z0, 0.5f, 0, alpha, light, 0, 0, -1);
+        v(vc, p, x1, y1, z1, 0, 1, alpha, light, 0, 0, 1); v(vc, p, 0, y1, z1, 0.5f, 1, alpha, light, 0, 0, 1);
+        v(vc, p, 0, y0, z1, 0.5f, 0, alpha, light, 0, 0, 1); v(vc, p, x1, y0, z1, 0, 0, alpha, light, 0, 0, 1);
+        v(vc, p, x1, y1, z0, 0, 1, alpha, light, 1, 0, 0); v(vc, p, x1, y1, z1, 1, 1, alpha, light, 1, 0, 0);
+        v(vc, p, x1, y0, z1, 1, 0, alpha, light, 1, 0, 0); v(vc, p, x1, y0, z0, 0, 0, alpha, light, 1, 0, 0);
+        v(vc, p, 0, y0, z0, 0.5f, 1, alpha, light, 0, -1, 0); v(vc, p, x1, y0, z0, 1, 1, alpha, light, 0, -1, 0);
+        v(vc, p, x1, y0, z1, 1, 0, alpha, light, 0, -1, 0); v(vc, p, 0, y0, z1, 0.5f, 0, alpha, light, 0, -1, 0);
+        v(vc, p, 0, y1, z1, 0.5f, 1, alpha, light, 0, 1, 0); v(vc, p, x1, y1, z1, 1, 1, alpha, light, 0, 1, 0);
+        v(vc, p, x1, y1, z0, 1, 0, alpha, light, 0, 1, 0); v(vc, p, 0, y1, z0, 0.5f, 0, alpha, light, 0, 1, 0);
     }
 
     // ================================================================ Fire Spirit Dive (Salamander)

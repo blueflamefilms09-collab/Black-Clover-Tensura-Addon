@@ -96,6 +96,7 @@ public final class MultiverseCommands {
         root.then(com.newuniverse.nusmp.item.WeaponClicks.node());   // /multiverse weaponclick check|reset <player> (admin)
         root.then(com.newuniverse.nusmp.book.BladeNeeds.node());   // /multiverse blades check|roll <player>, give <player> <sword> (admin)
         root.then(com.newuniverse.nusmp.book.AshTraps.node());   // /multiverse ashtraps list | clear <player> | age <player> <seconds> (admin)
+        root.then(com.newuniverse.nusmp.book.TimeGifts.node());   // /multiverse timemagic gifts|ward|blows|steal <player> (admin)
         root.then(com.newuniverse.nusmp.book.ArmourTimes.node());   // /multiverse armour left <player> | set <player> <seconds> (admin)
         root.then(com.newuniverse.nusmp.book.guard.AutoGuards.node());   // /multiverse autoguard force|test <player> (admin)
         root.then(com.newuniverse.nusmp.thread.RougeCommand.node());   // /multiverse rouge open|close|roll <player> (admin)

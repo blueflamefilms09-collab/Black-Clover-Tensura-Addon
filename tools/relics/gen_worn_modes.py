@@ -35,23 +35,33 @@ def _spread_wing(m, sx, group, root, span, height, ranks=3, per=5, slot=MAIN, sl
             m.add(f, slot if (r + k) % 2 == 0 else slot2, tile, flags, group=group, uv="fit")
 
 
-@model
-def wings_wind():
-    """Wind Spirit Dive wings: a pair of wide open wings of long blade feathers, pale wind-green with lit tips, beating slowly."""
-    m = WModel("wings_wind", "body")
-    for sx in (-1, 1):
+def _wind_wings(name, sides):
+    m = WModel(name, "body")
+    for sx in sides:
         g = m.group("wing%d" % sx, "sway", (sx * 1.6, -2.0, 2.6), 5.0 * sx, 0.1, 0.0)
         _spread_wing(m, sx, g, (sx * 1.6, -2.0, 2.6), 13.0, 8.0, ranks=3, per=4)
     return m
 
 
 @model
-def crown_starblades():
-    """Eight star blades standing in a ring over the head, point up, slowly turning: Yuno's crown of wind."""
-    m = WModel("crown_starblades", "head")
-    g = m.group("ring", "orbit", (0, 11.0, 0), 1.2, 0.0, 0.0)
+def wings_wind():
+    """Wind Spirit Dive wings: a pair of wide open wings of long blade feathers, pale wind-green with lit tips, beating slowly."""
+    return _wind_wings("wings_wind", (-1, 1))
+
+
+@model
+def wings_wind_left():
+    """Spirit of Zephyr, the first form: the left wing of wings_wind alone."""
+    return _wind_wings("wings_wind_left", (1,))
+
+
+def _starblades(name, half):
+    m = WModel(name, "head")
+    g = 0 if half else m.group("ring", "orbit", (0, 11.0, 0), 1.2, 0.0, 0.0)
     for k in range(8):
         a = 2 * math.pi * k / 8
+        if half and math.cos(a) < -1e-6:
+            continue
         h = 7.0 if k % 2 == 0 else 5.0
         x, z = 4.8 * math.cos(a), 4.8 * math.sin(a)
         b = Part("blade%d" % k)
@@ -61,8 +71,22 @@ def crown_starblades():
         m.add(b, GLOW, "gem", EMIT | HOT, group=g, uv="fit")
     r = Part("halo")
     L.torus(r, (0, 11.0, 0), 4.8, 0.18, 16, 4, plane="xz")
+    if half:
+        r.F = [f for f in r.F if sum(r.V[i][0] for i in f) > 0]
     m.add(r, TRIM, "gilt", EMIT, group=g, uv="fit")
     return m
+
+
+@model
+def crown_starblades():
+    """Eight star blades standing in a ring over the head, point up, slowly turning: Yuno's crown of wind."""
+    return _starblades("crown_starblades", False)
+
+
+@model
+def crown_starblades_left():
+    """Spirit of Zephyr, the first form: half of crown_starblades, over the left side of the head, standing still."""
+    return _starblades("crown_starblades_left", True)
 
 
 @model
@@ -218,6 +242,7 @@ def helm_valk():
 
 MODES = [
     ("mode_wind_spirit_dive", ("wings_wind", "crown_starblades"), (0x7FD8B0, 0xF0FFF4, 0xB8FFE0), 5, "leaf"),
+    ("mode_wind_zephyr", ("wings_wind_left", "crown_starblades_left"), (0x7FD8B0, 0xF0FFF4, 0xB8FFE0), 5, "leaf"),
     ("mode_fire_spirit_dive", ("wings_dragon", "flame_hair"), (0x8A2A10, 0xFF9A30, 0xFF5A18), 5, "ember"),
     ("mode_demon", ("horn_demon", "wing_demon"), (0x0C0C10, 0x3A0A12, 0xE02030), 6, "wisp"),
     ("mode_lightning_god", ("crown_bolts",), (0xD8D060, 0xFFF8B0, 0xFFF060), 5, "spark"),

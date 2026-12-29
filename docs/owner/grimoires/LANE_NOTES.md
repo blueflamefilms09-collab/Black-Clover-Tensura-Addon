@@ -1279,6 +1279,29 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 ## Vortex Magic: do not touch (owner, typed, 2026-12-29)
 - KEPT: "the only ones I'm gonna say don't touch are Vortex was fine". Vortex stays in the mod as it is: look, damage and timing. Its redraw (`previews/epic_vortex_1-4.mp4`, 16 pages) stays a preview and is not built in unless the owner asks for it. Changes to shared drawing code must leave Vortex as it was.
 
+## Spirit of Zephyr covers half the body (owner, typed, 2026-12-29)
+- REPLACED, only for Spirit of Zephyr: the spirit coat covers the wearer's left half, with one wing and half a crown that stands still, as in the anime (episodes 115, 118 to 120). It is the coat the mod already had, cut along the middle by code; nothing is redrawn. `modeArmor.zephyrHalf = false` (client) gives the whole coat back.
+- KEPT, by the owner's word: every weapon, Boreas, Euros, Notos and Saint Spirit of Zephyr, the Spirit Dive page, all numbers. The redrawn green forms are thrown out and are not built in.
+- Other Wind mages than Yuno get the left half of their plainer coat, too (two small models from `gen_worn_modes.py`: `wings_wind_left`, `crown_starblades_left`).
+- HOW: two names at the end of `ModeArmor.Mode`, `WIND_ZEPHYR` and `WIND_ZEPHYR_YUNO`, only on the wire and never saved. An old client does not know them, so server and client need the same version, as always.
+- COST: 1488 instead of 2792 vertices in the preview; no new packet, entity or tick work.
+- ADMIN: `/anime_multiverse grimoire show @s wind spirit_of_zephyr`. Self-test in the check of the wind armour; `ModeArmorWindV2Test`. Pictures: `docs/previews/mode_armor_wind_v2/zephyr_half.png` (drawn by the mod's own code outside the game), `[shot-trio] [trio:spirit_of_zephyr]` in the game.
+
+## Time Magic: gifts that stay, the ward of twelve swords, stolen seconds (owner, typed, 2026-12-29)
+- NEW Time steal: 15 % on a time mage's hit: 2 s stolen. Foe: Slowness III for 2 s, and a player's running cooldowns get 2 s longer. Mage: the grimoire pages' cooldowns run 2 s further (not the Ultimate), Speed IV for 2 s. Once per foe every 10 s, once a second per mage.
+- REPLACED the three buff pages by gifts (`TimeRules.Gift`): Time Acceleration (Speed II, Haste II; mastered III), Borrowed Future (Strength I, 10 % of blows miss; mastered II, 20 %), Borrowed Second (every 4 s 1 HP and 1 s off the grimoire's cooldowns; mastered every 3 s, 2 HP). 5 minutes per cast; with full mastery always on, casting switches one off and on. `timeMagic.gifts = false` = the old short buffs.
+- ADDED to Chrono Anastasis (the turning back of blocks, wounds and spells is as before): a ward of 6 s (mastered 10 s) with twelve swords: up to twelve blows that have an attacker are taken back. Cast again during it or up to 10 s after: every foe within 10 (14) blocks, ten at most, takes 4.5 per held blow, six at most = 27 (a signature hit is 26). Sneak + cast: the same with the blows received in the last 30 s, without ward and clock. `timeMagic.anastasisWard = false` = the plain spell.
+- SETTINGS `serverconfig/anime_multiverse/time-magic-server.toml`. ADMIN `/multiverse timemagic gifts|ward|blows|steal <player>`. Tests `TimeRulesTest`, self-tests `timemagic.gifts|ward|steal`. Advancement "Two Seconds, Thank You".
+- COST: a hit costs one random number, the look-up only when it comes up; three effects a second per time mage; no entity, no scan; a return draws ten swords at most.
+- NOT DONE: the new pictures (`previews/time_magic_old_new.jpg`) wait for the owner; until then the ward uses today's bands of numerals and swords.
+
+## Spirit forms fly, and the Flying Broom (owner, typed, 2026-12-29)
+- NEW: the wind forms with wings fly while worn (double jump, as every flight): Zephyr 1.2 times, Boreas 1.4, Spirit Dive 1.4, Saint 1.6 times the normal flying speed, sprinting doubles it. Euros and Notos have no wings and do not fly. When a form ends in the air its wearer floats down for 10 s. The Mega-Dungeon's flight ban holds.
+- NEW item and entity `flying_broom`: use it to sit on it, forward flies where you look (0.7 blocks a tick = 14 blocks a second), back brakes, sneak gets off and the broom goes back into the bag. Recipe: 2 sticks, amethyst shard, hay block, phantom membrane. The exam lends one with `BroomEntity.put(level, player, ItemStack.EMPTY)` + `startRiding`.
+- MODEL: 35 cubes, model, skin and sprite made by our own scripts, not in Blockbench. Picture `previews/flying_broom.jpg`.
+- SETTINGS `serverconfig/anime_multiverse/flight-server.toml` (`spiritWings`, `brooms`, `broomSpeed`). ADMIN: `/give`, `/multiverse armour`, the settings. Tests `FlightRulesTest`, self-tests `windflight.wings`, `broom.ride`. Advancements "The Wind Carries Me", "Mind Your Head on the Rafters".
+- COST: two small checks a second per player; one entity per rider, about 200 faces.
+
 ## Light in its new look: 17 of 20 pages built in, switched off (`newLooks.light`, default false)
 - NEW: `LightSpells`, `LightPatry`, `LightPlain`, `LightLamps`, one picture `magic_kit_light.png`, seven models, 17 lines in `spell_arts.txt`, and the word `!prop`: the server's own models of a page (Judgment's shards, the whip, the lamp) are not shown beside the new drawing. KEPT: the old look and its models for everyone who does not switch; damage, cost, range, timing.
 - NUMBERS IN THE EFFECTS: Light sends none.

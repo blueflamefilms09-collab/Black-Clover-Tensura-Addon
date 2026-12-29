@@ -122,3 +122,16 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 | Ideal Closer, Mineral guard and Canis x Equus wear their suit | 5d6f43b46 |
 | Weapons stored in a grimoire are never lost | 0f0aa9a17 |
 | A boss artifact calls its devil for certain; Dark and Shadow mages 25% | 5eacbcd17 |
+
+## Asked by the owner on 2026-12-29 (typed), and where it stands
+- Winged spirit forms fly; a real broomstick: BUILT (not seen in a game yet).
+- Chrono Anastasis with a meaning for its swords, both of the owner's versions: BUILT. Time buffs as lasting passives, always on with full mastery: BUILT. Time steal 15 %: BUILT.
+- Magic Knight Entrance Exam finished: in work (slices 5a to 5e of `docs/owner/wizard_tower_pack`).
+- Asta: half form at 50 %, full form through Nacht's quest, one hand always black and red: looks drawn (`previews/asta_black_red.jpg`), code in work.
+- Time Magic, a look of its own for every spell: drawn (`previews/time_magic_old_new.jpg`), waits for the owner's word, then it is switched on.
+- Research for every magic up front: DONE (`magic_cards/A.md`, `B.md`).
+
+## Questions from the installs (nobody changed anything; the old look stays until the answer)
+- Mirror: Mirrors Meteor Dragon, Glass Garb, Silver Backing and Mirrors Slash are not like Gauche. Drop them, or turn them into mirrors that throw rays and shots back?
+- Slash: is Ripper Cut white and gold (built) or pale with green fire?
+- Cherry: the doubles are figures of petals for now, real doubles in the player's skin follow when the shared code can do it.

@@ -51,6 +51,48 @@ public final class ModeArmorWindV2Mesh {
         return m;
     }
 
+    /** What is left of the middle on the half crown (px): the blades standing on the line stay whole. */
+    private static final float CROWN_CUT = -0.55f;
+    private static final ModeArmorWindV2Mesh[][] HALVES = new ModeArmorWindV2Mesh[Piece.values().length][3];
+
+    /** Spirit of Zephyr, the first form (owner): the wearer's left half of the same mesh, cut along the middle of the body; nothing is drawn anew. Pieces of one side only come back as they are. */
+    public static ModeArmorWindV2Mesh half(Piece p, int detail) {
+        ModeArmorWindV2Mesh m = HALVES[p.ordinal()][detail];
+        return m != null ? m : get(p, detail);
+    }
+
+    /** The part of a mesh with x >= {@code cut}. A quad across the line is cut there (positions, texture, sway go along); what has five corners then becomes two quads. */
+    private static ModeArmorWindV2Mesh cut(ModeArmorWindV2Mesh m, float cut) {
+        B b = new B();
+        float[][] in = new float[4][], out = new float[6][];
+        for (int q = 0; q < m.verts; q += 4) {
+            for (int k = 0; k < 4; k++) {
+                int i = q + k;
+                in[k] = new float[]{m.pos[i * 3], m.pos[i * 3 + 1], m.pos[i * 3 + 2], m.uv[i * 2], m.uv[i * 2 + 1], m.nrm[i * 3], m.nrm[i * 3 + 1], m.nrm[i * 3 + 2], m.sw[i], m.ph[i]};
+            }
+            int n = 0;
+            for (int k = 0; k < 4; k++) {
+                float[] a = in[k], c = in[(k + 1) & 3];
+                boolean on = a[0] > cut + 1e-4f, next = c[0] > cut + 1e-4f;                                    // a corner on the line itself is made by the edge that leaves it, never twice
+                if (on) out[n++] = a;
+                if (on != next) {
+                    float t = (cut - a[0]) / (c[0] - a[0]);
+                    float[] e = new float[10];
+                    for (int j = 0; j < 10; j++) e[j] = lerp(a[j], c[j], t);
+                    float[] nn = norm(e[5], e[6], e[7]);
+                    e[5] = nn[0]; e[6] = nn[1]; e[7] = nn[2];
+                    out[n++] = e;
+                }
+            }
+            if (n < 3) continue;
+            for (int k : new int[]{0, 1, 2, Math.min(3, n - 1)}) put(b, out[k]);
+            if (n > 4) for (int k : new int[]{0, 3, 4, 4}) put(b, out[k]);
+        }
+        return new ModeArmorWindV2Mesh(b);
+    }
+
+    private static void put(B b, float[] v) { b.v(v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9]); }
+
     public static boolean has(Piece p, int detail) { return MESHES[p.ordinal()][detail] != null; }
 
     // ------------------------------------------------------------------ the build helpers
@@ -697,5 +739,10 @@ public final class ModeArmorWindV2Mesh {
         }
         MESHES[Piece.MANTLE_BOX.ordinal()][0] = mantleBox();
         MESHES[Piece.MANTLE_TRIM_BOX.ordinal()][0] = mantleTrimBox();
+        for (Piece p : Piece.values()) {                                                                       // the first form: only what crosses the middle needs a cut copy
+            ModeArmorWindV2Rules.Part part = ModeArmorWindV2Rules.partOf(p);
+            boolean middle = part == ModeArmorWindV2Rules.Part.BODY && p != Piece.RIBBON_TAIL || part == ModeArmorWindV2Rules.Part.HEAD || part == ModeArmorWindV2Rules.Part.CROWN;
+            if (middle) for (int d = 0; d < 3; d++) if (MESHES[p.ordinal()][d] != null) HALVES[p.ordinal()][d] = cut(MESHES[p.ordinal()][d], p == Piece.CROWN ? CROWN_CUT : 0f);
+        }
     }
 }

@@ -17,9 +17,29 @@ final class MagicArts {
         Map.entry("wind", WindSpells::new),
         Map.entry("light", LightSpells::new),
         Map.entry("lightning", LightningSpells::new),
-        Map.entry("sealing", SealingSpells::new),
         Map.entry("fire", FireSpells::new),
-        Map.entry("blood", BloodSpells::new));
+        Map.entry("blood", BloodSpells::new),
+        Map.entry("sealing", SealingSpells::new),
+        Map.entry("slash", SlashSpells::new),
+        Map.entry("sword", SwordSpells::new),
+        Map.entry("anti_magic", AntiMagicSpells::new),
+        Map.entry("mirror", MirrorSpells::new),
+        Map.entry("star", StarSpells::new),
+        Map.entry("yami", YamiSpells::new),
+        Map.entry("ash", AshSpells::new),
+        Map.entry("cherry_blossom", CherryBlossomSpells::new),
+        Map.entry("briar", BriarSpells::new),
+        Map.entry("plant", PlantSpells::new),
+        Map.entry("cotton", CottonSpells::new),
+        Map.entry("food", FoodSpells::new),
+        Map.entry("storm", StormSpells::new),
+        Map.entry("explosion", ExplosionSpells::new),
+        Map.entry("dark", DarkSpells::new),
+        Map.entry("gravity", GravitySpells::new),
+        Map.entry("curse", CurseSpells::new),
+        Map.entry("mist", MistSpells::new),
+        Map.entry("shadow", ShadowSpells::new),
+        Map.entry("poison_plant", PoisonPlantSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];
