@@ -200,3 +200,16 @@ cinder_jab FIRE_BURST=cast
 prison_kill_buckshot FLAME_TRAIL=cast!:36
 flame_lightning_explosive_cannon FIRE_SPEAR=cast:34
 ultimate_fire FLAMEFX_ZONE=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide +zone~s +zone~0:60
+@ ash book_ash
+ash_bullets ASH_FX1=cast ASH_FX3=burst
+ash_snare_trap ASH_FORMATION=zone:40 ASH_FX2=hide ASH_FX3=zone:80
+counter_trap_magic ASH_FORMATION=zone*2.222:60 ASH_FX2=hide ASH_FX3=hide FX_SPIRIT_NOVA=cast*1.875:28
+pitfall_trap ASH_FX2=zone*1.818:40 ASH_FX3=zone*1.786:80 MAGIC_CIRCLE_EXPLOSION=hide
+mine_trap ASH_FX2=zone*1.636:40 ASH_FX3=zone*2.5:30 MAGIC_CIRCLE_EXPLOSION=hide
+ash_absorbing_formation ASH_FX2=zone*1.5
+revelation_of_the_cowardly ASH_FX3=zone*32:44
+ash_lash ASH_FX1=cast
+ash_step ASH_FX1=cast
+ash_barricade EARTH_SPIKES=front*1.25:160
+ash_sentinels MAGIC_CIRCLE=hide ASH_FX3=hide +zone*3.5:100
+ultimate_ash ASH_FX2=hide ASH_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
