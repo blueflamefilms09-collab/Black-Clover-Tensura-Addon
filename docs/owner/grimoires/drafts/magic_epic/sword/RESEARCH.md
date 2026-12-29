@@ -36,12 +36,16 @@ Sources: [ja] Japanese Wikipedia, page of the series; [on] otakusnotes.com "powe
 Nothing is removed; every move needs the owner's yes.
 
 **Missing in A**: Protecting Light, Spirit Light Tree, one real cut for the Demon-Destroyer (it undoes spells), a guard with the sword that cuts a spell in two, and an ultimate (half A has none once Thousand Blades Heaven moves).
-**Missing in B**: a wall of swords as a shield, a sword that pins one enemy to the ground, changing places with a sword that stands in the field, a slit that swallows an attack and gives it back.
+**Missing in B (ideas only, no page, nothing drawn)**: a wall of swords as a shield, a sword that pins one enemy to the ground, changing places with a sword that stands in the field, a slit that swallows an attack and gives it back.
 
 ## Wiring notes (drawings only so far, nothing is in the mod)
 - **Demon-Destroyer**: the blue ball is `HqSword.foreign`, drawn only while `HqSword.film` is true (the film sets it; in the game it stays false). What the sword does is `undone(m, s, dur, x0, y0, R, len, p)` and works on whatever was cancelled. From the server it needs: the tick of the cancel (s = 0), the place of the cancelled spell seen from the user (now fixed at 4.4 blocks ahead, 0.1 above the hand), its size R (half its height; hold it between 0.4 and 1.6), and one main colour for the threads (now SKY / BLUE / ICE: main, darker, lighter). The spell's own picture must stop on that tick. Today's page only gives the sword, so without a cancel only the sword coming out of the book may be drawn; the swing belongs to the cancel.
 - **Sword Step**: the picture stays where he started, he moves with the page's own 6 block dash. The film moves him on ticks 3-6; if the server moves him on tick 0, start the picture at t = 3.
 - **Crescent Wave**: flight (ticks 5-14) and burst are one drawing over the length of the shot. With the page's real bolt, draw the flight at the bolt and start the burst where it lands.
+- **Light Edge**: one drawing over the whole shot (out of the book 2-8, thrown on 9, in flight 9-13). With the page's real bolt, draw the flight at the bolt and the hit where it lands. If the server shoots on tick 0 the picture comes 9 ticks late.
+- **Skyfall Blades**: the five places use the page's own ring formula (3.0, 0.8, angle k * 2.4), but the server counts the angle in world directions, so this drawing must not be turned with the caster. Server hits: ticks 1, 4, 8, 12, 16; blades land on 8, 11, 15, 19, 24.
+- **Blade Ward**: the page lasts 200 ticks, the film 100; everything is counted from the start and from the end, so it stretches. The blow that is answered (`STRUCK` = 54) is drawn only while `film` is true; in the game the counter needs the tick and the side of each real hit, sent to the drawing. The attacker's ball is `foreign`, film only.
+- **Thousand Blades Heaven**: `LOOSE` = 150 is the page's own wind-up (150 ticks); a server setting can stretch it between 100 and 400, then the drawing needs the real release tick; the three beats 150, 160, 170 follow the page's own pulses 0, 10, 20 after the release. A cancelled wind-up needs an early end, which is not drawn.
 - **Damage falls on tick 0** for the hand pages, the cuts are seen on ticks 4-9. Nothing was changed; it is a question for later.
 - The steel sword (`sword_steel`) and the leather sheath are props of the films; in the game it is the sword in the hand.
 

@@ -22,7 +22,7 @@ public class SwordFilm extends MagicFilm {
     static final Map<String, Move> MOVES = new HashMap<>();
     static Move moveOf() { String n = moveName(); return MOVES.computeIfAbsent(n, x -> { try {
         List<String> l = java.nio.file.Files.readAllLines(java.nio.file.Path.of(HERE + "/poses/" + x + ".txt")); int k = l.size(); float[] t = new float[k]; String[] e = new String[k]; float[][] v = new float[k][18]; for (int i = 0; i < k; i++) { String[] w = l.get(i).split(" "); t[i] = f(w[0]); e[i] = w[1]; for (int j = 0; j < 18; j++) v[i][j] = f(w[j + 2]); }
-        return new Move(t, e, v, f(System.getProperty("out", x.equals("sword_storm") || BOOK ? "-1" : "2.5")), f(System.getProperty("in", x.equals("sword_storm") || BOOK ? "999" : "" + t[k - 4]))); } catch (IOException e) { throw new RuntimeException(e); } }); }
+        return new Move(t, e, v, f(System.getProperty("out", CALLER || BOOK ? "-1" : "2.5")), f(System.getProperty("in", CALLER || BOOK ? "999" : "" + t[k - 4]))); } catch (IOException e) { throw new RuntimeException(e); } }); }
     static final String HERE = System.getProperty("here", ".");
     static float[] angles(Move v, float t) { int i = 0; while (i < v.tick.length - 2 && t >= v.tick[i + 1]) i++; float x = Math.max(0, Math.min(1, (t - v.tick[i]) / (v.tick[i + 1] - v.tick[i]))), y = switch (v.ease[i]) { case "EASEINOUTSINE" -> .5f - .5f * (float) Math.cos(Math.PI * x); case "EASEINQUAD" -> x * x; case "EASEOUTCUBIC" -> 1 - (1 - x) * (1 - x) * (1 - x); default -> x; }; float[] o = new float[18]; for (int j = 0; j < 18; j++) o[j] = v.key[i][j] + (v.key[i + 1][j] - v.key[i][j]) * y; return o; }
     /** Rz * Ry * Rx of a point in pixels, as a vanilla ModelPart does it. */
@@ -50,7 +50,7 @@ public class SwordFilm extends MagicFilm {
         float[] a = angles(mv, t), at = {-a[11] / PX, 24 - a[10] / PX, -a[9] / PX}, g = spin(a, 6, -1, 9.6f, -2.6f); part(q, a, 2, at, 8); hand = world(plus(at, g[0], g[1], g[2])); blade = way(spin(a, 6, 0, .174f, -.985f)); turnEdge(way(spin(a, 6, 0, 1, 0)));
         if (!BOOK) { float end = moveOf().in, in = t < 20 ? soft(t) * (1 - soft((t - (pose.equals("barrage") ? 1.4f : 4.4f)) / 1.8f)) : soft((t - end + 6) / 3) * (1 - soft((t - end - 2) / 4)); if (in > 0) scabbard(q, new float[]{go + .75f, 1.36f - .42f * (1 - in), .12f}, n(-.10f, -.20f, -.97f), way(spin(mv.key[1], 6, 0, 1, 0))); }
         return true; }
-    static String moveName() { return System.getProperty("anim", PLAIN ? page : pose.equals("eon") ? "conquering_eon" : pose.equals("call") ? "sword_storm" : pose.equals("barrage") ? "origin_flash_barrage" : BOOK ? page.equals("summon_demon_dweller") ? "demon_dweller" : "demon_destroyer" : roll == 0 ? "origin_flash_level" : "origin_flash"); }
+    static String moveName() { return System.getProperty("anim", PLAIN ? page : pose.equals("eon") ? "conquering_eon" : pose.equals("call") ? page : pose.equals("barrage") ? "origin_flash_barrage" : BOOK ? page.equals("summon_demon_dweller") ? "demon_dweller" : "demon_destroyer" : roll == 0 ? "origin_flash_level" : "origin_flash"); }
     /** The whole player at one moment; only the arms are seen from his own eyes. */
     static void figure(List<Q> q, float t, boolean first) {
         if (first && own(q, t)) return;

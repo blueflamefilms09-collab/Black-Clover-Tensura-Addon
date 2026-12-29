@@ -57,6 +57,21 @@ model('sword_call_leaf'); b = bone('root', -1, 0, 0, 0)               # short, l
 for z, w, l in ((3, 4.4, 5), (8, 5.6, 6), (14, 7.2, 7), (20.5, 6.0, 6)): box(b, 0, -w / 2, z + l / 2 - 1, 1.4, w, l, 'steel', art='plate')
 tip(b, 25.5, 6, 1.3, 'edge'); box(b, 0, -.6, 13, 2.0, 1.2, 24, 'brass'); box(b, 0, -4.6, 0, 3, 9.2, 2.4, 'brass', art='plate'); box(b, 0, -1.2, -4.6, 2.2, 2.4, 7, 'hide', art='bands'); box(b, 0, -2.4, -9, 3.4, 4.8, 2, 'brass')
 
+# three more, the worst of the lot: snapped off and rusty, bitten and hooked, an old white one with worn gold
+R['rust'] = ramp('26110A 48200F 703619 95572C B07C4C')
+model('sword_call_snapped'); b = bone('root', -1, 0, 0, 0)
+for z, l, y, w in ((4, 6, -4.4, 8.8), (10, 6, -4.4, 8.2), (15.5, 5, -4.4, 6.6), (19.5, 3, -4.0, 4.2), (22, 2, -3.4, 2.2)): box(b, 0, y, z, 1.6, w, l, 'rust' if z in (10, 19.5) else 'iron', art='chip')
+box(b, 0, -.7, 9, 2.0, 1.4, 15, 'rust'); box(b, 0, -7, 0, 2.8, 10.5, 2.4, 'rust', art='plate'); box(b, 0, -1.2, -6, 2.4, 2.4, 10, 'hide', art='bands'); box(b, 0, -1.9, -12.2, 3.6, 3.8, 2.6, 'rust')
+model('sword_call_hooked'); b = bone('root', -1, 0, 0, 0)
+box(b, 0, -2, 6, 1.4, 4, 11, 'iron', art='chip'); box(b, 0, -2, 15.5, 1.4, 5, 8, 'plain', art='chip'); box(b, 0, -1.6, 23, 1.4, 7.4, 7, 'plain', art='chip'); box(b, 0, .6, 29, 1.4, 6.8, 5, 'iron', art='chip'); box(b, 0, 3.6, 32.6, 1.2, 4.4, 2.4, 'edge'); box(b, 0, -2.6, 21, .9, .9, 10, 'edge')
+box(b, 0, -3.4, 0, 3, 6.8, 2, 'rust', art='plate'); box(b, 0, -1.2, -6, 2.2, 2.4, 10, 'wine', art='bands'); box(b, 0, -3, -12, 2.8, 4.2, 2.4, 'iron')
+model('sword_call_gilt'); b = bone('root', -1, 0, 0, 0)
+box(b, 0, -3.2, 7, 1.3, 6.4, 13, 'white', art='chip'); box(b, 0, -3.2, 17, 1.3, 5.2, 7, 'white', art='chip'); box(b, 0, -3.2, 26, 1.3, 6.4, 11, 'white', art='chip'); tip(b, 31.5, 6.0, 1.2, 'white', ((.8, 3), (.5, 2.6), (.2, 2)))
+box(b, 0, -.6, 8, 1.7, 1.2, 14, 'gold'); box(b, 0, -.6, 23, 1.7, 1.2, 6, 'gold')
+box(b, 0, -5.6, 0, 2.8, 11.2, 2.4, 'gold', art='plate')
+for s in (1, -1): box(b, 0, s * 6.2 - .9, 1.6, 2.4, 1.8, 4, 'gold', art='plate')
+box(b, 0, -1.2, -6, 2.2, 2.4, 10, 'bone', art='bands'); box(b, 0, -2, -12.4, 3.4, 4, 2.8, 'gold')
+
 # Licht's white Demon-Destroyer: slim, one side straight, the other bitten out, three dark windows, four gold leaves for a guard
 model('sword_destroyer_white'); b = bone('root', -1, 0, 0, 0)
 box(b, 0, -3.4, 14, 1.4, 6.8, 28, 'white', art='plate'); box(b, 0, -3.4, 31, 1.4, 4.6, 6, 'white', art='plate'); box(b, 0, -3.4, 37.5, 1.4, 6.0, 7, 'white', art='plate')

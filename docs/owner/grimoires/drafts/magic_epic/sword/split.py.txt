@@ -1,6 +1,6 @@
 """cuts long faces of the summoned swords into short ones, so that a sword can be hidden behind its tear row by row; run once after models.py"""
 import sys, math
-for name, most in (('sword_call_great', 4), ('sword_call_long', 10), ('sword_call_thorn', 10)):
+for name, most in (('sword_call_great', 4), ('sword_call_long', 10), ('sword_call_thorn', 10), ('sword_call_gilt', 9)):
     f = 'assets/anime_multiverse/paint_figures/%s.txt' % name; out = []
     for row in open(f).read().split('\n'):
         s = row.split(' ')

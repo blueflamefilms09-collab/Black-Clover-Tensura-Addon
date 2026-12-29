@@ -323,23 +323,23 @@ First person (right arm only):
 | 44 | LINEAR | 169/163/87 | 0.47 / 0.90 / 0.83 |
 
 ## Blade Flurry (steel; cuts on ticks 4, 7, 11)
-`poses/blade_flurry.json`. 0-2 grip and draw, one steep cut down to the right, one back up to the left, one across to the upper right, 11-18 hold, 18-30 sheathe.
+`poses/blade_flurry.json`. 0-2 grip and draw, one cut straight down, one level cut back to the left, one rising cut to the upper right, 11-18 hold, 18-30 sheathe.
 
 | Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
 |---|---|---|---|---|---|---|---|
 | 0 | EASEINOUTSINE | 4/16 | 6/-24 | -53/-65/0 | -12/0/-1 | 0 | 0 |
 | 2 | EASEINQUAD | 2/24 | 8/-30 | -124/-30/83 | -12/0/-1 | -6 | 8 |
-| 3 | EASEINQUAD | 2/14 | -2/-19 | -160/-4/37 | -12/0/-1 | -12 | 12 |
-| 4 | LINEAR | 2/1 | 8/-1 | -85/-4/26 | -12/0/-1 | -18 | 18 |
-| 5 | EASEOUTCUBIC | 2/-14 | 17/18 | -16/0/28 | 33/0/-27 | -25 | 25 |
-| 6 | EASEINQUAD | 2/-30 | 11/40 | -14/-0/70 | -12/0/-1 | -12 | 12 |
-| 7 | LINEAR | 2/-1 | 8/1 | -85/-8/73 | -12/0/-1 | -6 | 6 |
-| 8 | EASEOUTCUBIC | 2/29 | 5/-39 | -164/-5/86 | 33/0/-27 | 1 | -1 |
-| 10 | EASEINQUAD | 2/28 | 12/-38 | -166/-1/117 | -12/0/-1 | -12 | 12 |
-| 11 | LINEAR | 2/1 | 8/-1 | -96/-8/113 | -12/0/-1 | -21 | 21 |
-| 12 | EASEOUTCUBIC | 2/-27 | 4/37 | -17/-1/101 | 33/0/-27 | -30 | 30 |
-| 14 | EASEINOUTSINE | 2/-33 | 13/42 | 3/1/108 | 33/0/-27 | -34 | 30 |
-| 18 | EASEINOUTSINE | 2/-33 | 13/42 | 3/1/108 | 33/0/-27 | -34 | 30 |
+| 3 | EASEINQUAD | 2/6 | -3/-8 | -159/-2/16 | -12/0/-1 | -12 | 12 |
+| 4 | LINEAR | 2/0 | 8/-0 | -84/-2/11 | -12/0/-1 | -18 | 18 |
+| 5 | EASEOUTCUBIC | 2/-6 | 18/8 | -16/0/11 | 33/0/-27 | -25 | 25 |
+| 6 | EASEINQUAD | 2/-31 | 8/42 | -14/-0/79 | -12/0/-1 | -12 | 12 |
+| 7 | LINEAR | 2/-1 | 8/2 | -87/-8/86 | -12/0/-1 | -6 | 6 |
+| 8 | EASEOUTCUBIC | 2/30 | 8/-40 | -165/-4/96 | 33/0/-27 | 1 | -1 |
+| 10 | EASEINQUAD | 2/22 | 16/-30 | -166/-0/135 | -12/0/-1 | -12 | 12 |
+| 11 | LINEAR | 2/1 | 8/-1 | -98/-6/134 | -12/0/-1 | -21 | 21 |
+| 12 | EASEOUTCUBIC | 2/-21 | 1/28 | -19/-1/120 | 33/0/-27 | -30 | 30 |
+| 14 | EASEINOUTSINE | 2/-26 | 10/33 | 3/1/129 | 33/0/-27 | -34 | 30 |
+| 18 | EASEINOUTSINE | 2/-26 | 10/33 | 3/1/129 | 33/0/-27 | -34 | 30 |
 | 23 | EASEINOUTSINE | 4/4 | 4/-6 | -56/-7/20 | -12/0/-1 | -12 | 12 |
 | 27 | EASEINOUTSINE | 12/22 | 6/-30 | -136/-8/106 | -12/0/-1 | -8 | 10 |
 | 30 | EASEINOUTSINE | 14/18 | 8/-26 | -158/25/139 | -12/0/-1 | -4 | 6 |
@@ -353,35 +353,35 @@ First person (right arm only):
 |---|---|---|---|
 | 0 | EASEINOUTSINE | -107/31/98 | 0.36 / 0.74 / 0.51 |
 | 1 | LINEAR | -107/31/98 | 0.35 / 1.16 / 0.75 |
-| 2.15 | LINEAR | -100/30/77 | 0.30 / 1.06 / 0.45 |
-| 2.63 | LINEAR | -92/47/58 | 0.37 / 0.97 / 0.06 |
-| 3 | EASEINQUAD | -84/51/40 | 0.38 / 1.06 / -0.28 |
-| 4 | LINEAR | -85/48/38 | 0.36 / 0.96 / -0.16 |
-| 4.33 | LINEAR | -51/41/64 | 0.33 / 1.04 / -0.20 |
-| 4.67 | LINEAR | -28/25/80 | 0.37 / 1.10 / -0.24 |
-| 5 | EASEOUTCUBIC | -5/0/204 | 0.50 / 0.72 / 0.54 |
-| 6 | LINEAR | 4/18/204 | 0.61 / 0.81 / 0.69 |
-| 6.71 | LINEAR | 13/47/196 | 0.73 / 0.77 / 0.46 |
-| 7 | LINEAR | -71/69/103 | 0.55 / 0.77 / 0.22 |
-| 7.5 | LINEAR | -35/55/136 | 0.49 / 0.80 / 0.03 |
-| 8 | LINEAR | -19/37/151 | 0.48 / 0.83 / -0.15 |
-| 8.41 | LINEAR | -50/46/140 | 0.37 / 0.86 / 0.06 |
-| 10 | EASEINQUAD | -86/46/124 | 0.34 / 0.97 / 0.26 |
-| 11 | LINEAR | -86/46/124 | 0.34 / 1.02 / 0.48 |
-| 11.3 | LINEAR | -52/40/150 | 0.33 / 0.96 / 0.45 |
-| 11.7 | LINEAR | -25/27/173 | 0.39 / 0.90 / 0.48 |
-| 12 | LINEAR | -11/5/192 | 0.45 / 0.89 / 0.58 |
-| 12.4 | LINEAR | -12/-17/201 | 0.41 / 0.80 / 0.61 |
-| 14 | EASEINOUTSINE | -26/-37/220 | 0.32 / 0.75 / 0.64 |
-| 18 | LINEAR | -26/-37/220 | 0.32 / 0.75 / 0.64 |
-| 19.6 | LINEAR | -21/-10/208 | 0.33 / 0.81 / 0.70 |
-| 20.4 | LINEAR | -23/18/200 | 0.37 / 0.88 / 0.76 |
-| 22 | LINEAR | -34/44/185 | 0.43 / 0.93 / 0.80 |
-| 24 | LINEAR | -60/62/150 | 0.50 / 0.97 / 0.83 |
-| 26 | EASEINOUTSINE | -112/61/91 | 0.56 / 1.02 / 0.86 |
-| 30 | EASEINOUTSINE | -112/61/91 | 0.57 / 0.93 / 0.50 |
-| 32 | EASEINOUTSINE | -112/61/91 | 0.57 / 0.93 / 0.50 |
-| 36 | LINEAR | -112/61/91 | 0.57 / 0.52 / 0.56 |
+| 2.15 | LINEAR | -100/30/72 | 0.30 / 1.05 / 0.43 |
+| 2.63 | LINEAR | -91/52/49 | 0.41 / 0.98 / 0.00 |
+| 3 | EASEINQUAD | -84/-52/-2 | 0.30 / 1.35 / 0.51 |
+| 4 | LINEAR | -84/-52/-2 | 0.30 / 1.23 / 0.55 |
+| 4.33 | LINEAR | -48/-44/-31 | 0.28 / 1.35 / 0.56 |
+| 4.67 | LINEAR | -23/-28/-52 | 0.35 / 1.42 / 0.61 |
+| 5 | EASEOUTCUBIC | -11/-5/-72 | 0.44 / 1.38 / 0.68 |
+| 6 | LINEAR | 13/-1/-90 | 0.67 / 1.38 / 0.96 |
+| 6.71 | LINEAR | 20/44/-142 | 0.78 / 0.87 / 0.62 |
+| 7 | LINEAR | 110/110/-64 | 0.55 / 0.80 / 0.34 |
+| 7.5 | LINEAR | 144/125/-33 | 0.49 / 0.80 / 0.14 |
+| 8 | LINEAR | 161/143/-17 | 0.47 / 0.80 / -0.05 |
+| 8.41 | LINEAR | 129/136/-24 | 0.36 / 0.90 / 0.19 |
+| 10 | EASEINQUAD | 94/135/-35 | 0.34 / 1.07 / 0.40 |
+| 11 | LINEAR | 94/135/-35 | 0.34 / 1.16 / 0.57 |
+| 11.3 | LINEAR | 128/140/-10 | 0.32 / 1.07 / 0.55 |
+| 11.7 | LINEAR | 153/154/10 | 0.37 / 1.01 / 0.56 |
+| 12 | LINEAR | 168/175/27 | 0.44 / 1.00 / 0.65 |
+| 12.4 | LINEAR | 162/196/37 | 0.36 / 0.91 / 0.69 |
+| 14 | EASEINOUTSINE | 146/213/54 | 0.26 / 0.82 / 0.70 |
+| 18 | LINEAR | 146/213/54 | 0.26 / 0.82 / 0.70 |
+| 19.6 | LINEAR | 158/187/40 | 0.31 / 0.88 / 0.78 |
+| 20.4 | LINEAR | 160/160/29 | 0.39 / 0.92 / 0.83 |
+| 22 | LINEAR | 152/134/13 | 0.47 / 0.94 / 0.84 |
+| 24 | LINEAR | 124/116/-26 | 0.53 / 0.96 / 0.84 |
+| 26 | EASEINOUTSINE | 67/116/-90 | 0.59 / 1.01 / 0.86 |
+| 30 | EASEINOUTSINE | 67/116/-90 | 0.60 / 0.92 / 0.50 |
+| 32 | EASEINOUTSINE | 67/116/-90 | 0.60 / 0.92 / 0.50 |
+| 36 | LINEAR | 67/116/-90 | 0.60 / 0.51 / 0.56 |
 
 ## Sword Step (steel; he runs on ticks 3-6, the cut strikes on 5)
 `poses/sword_step.json`. 0-3 crouch with the hand on the grip, 3-4 drawn while running, 4-6 level cut in passing, 6-13 low stance, 13-25 sheathe; the way itself is the dash of the page.
@@ -616,3 +616,77 @@ First person (right arm only):
 | 36 | EASEINOUTSINE | -113/64/90 | 0.60 / 0.92 / 0.50 |
 | 38 | EASEINOUTSINE | -113/64/90 | 0.60 / 0.92 / 0.50 |
 | 42 | LINEAR | -113/64/90 | 0.60 / 0.51 / 0.56 |
+
+## Light Edge (summoning, empty hand; thrown on tick 9, lands on 13)
+`poses/light_edge.json`. 0-2 both hands to the open book, 2-6 the right hand draws the blade up without touching it, 6-8 back to the shoulder, 9-10 thrown with a long step, 13-26 arm down.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 0/0 | 0/0 | -3/0/6 | -3/0/-7 | 0 | 0 |
+| 2 | EASEINOUTSINE | 16/16 | 8/-8 | -42/-18/0 | -61/-7/0 | -4 | 6 |
+| 6 | EASEINOUTSINE | -4/-26 | -6/34 | -148/73/0 | -69/-8/0 | 8 | -8 |
+| 8 | EASEINQUAD | -4/-38 | -14/48 | -207/0/-33 | -84/-9/0 | 14 | -14 |
+| 9 | LINEAR | -2/-8 | 2/10 | -152/13/0 | -57/-23/0 | -10 | 10 |
+| 10 | EASEOUTCUBIC | -12/26 | 22/-30 | -93/-5/0 | -6/0/-18 | -34 | 28 |
+| 13 | EASEINOUTSINE | -16/34 | 28/-40 | -63/-25/0 | -12/0/-1 | -38 | 30 |
+| 18 | EASEINOUTSINE | -14/28 | 24/-34 | -53/-26/0 | -12/0/-1 | -34 | 28 |
+| 26 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/0/-7 | 0 | 0 |
+
+## Skyfall Blades (summoning, empty hands; blades land on 8, 11, 15, 19, 24)
+`poses/skyfall_blades.json`. 0-5 both hands up into the wound, then right, left, right, left pull one blade down each, 22-24 both hands bring down the great one, 32-40 up again.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 0/0 | 0/0 | -3/0/6 | -3/0/-7 | 0 | 0 |
+| 3 | EASEINOUTSINE | -28/0 | -14/0 | -162/18/0 | -164/-42/0 | 4 | -4 |
+| 5 | EASEINQUAD | -32/0 | -18/0 | -169/58/0 | -177/0/12 | 6 | -6 |
+| 8 | EASEOUTCUBIC | -4/14 | 12/-18 | -46/11/0 | -139/-20/0 | -22 | 18 |
+| 10 | EASEINQUAD | -6/6 | 6/-8 | -52/12/0 | -150/-26/0 | -20 | 16 |
+| 11 | EASEOUTCUBIC | -4/-14 | 12/18 | -139/20/0 | -46/-11/0 | -22 | 18 |
+| 13 | EASEINQUAD | -6/-6 | 6/8 | -150/26/0 | -52/-12/0 | -20 | 16 |
+| 15 | EASEOUTCUBIC | -4/14 | 12/-18 | -46/11/0 | -139/-20/0 | -24 | 20 |
+| 17 | EASEINQUAD | -6/6 | 6/-8 | -52/12/0 | -150/-26/0 | -20 | 16 |
+| 19 | EASEOUTCUBIC | -4/-14 | 12/18 | -139/20/0 | -46/-11/0 | -22 | 18 |
+| 22 | EASEINQUAD | -26/0 | -18/0 | -171/50/0 | -171/-50/0 | -8 | 8 |
+| 24 | EASEOUTCUBIC | -20/0 | 34/0 | -47/8/0 | -47/-8/0 | -44 | 34 |
+| 32 | EASEINOUTSINE | -14/0 | 28/0 | -38/0/9 | -38/0/-9 | -38 | 30 |
+| 40 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/0/-7 | 0 | 0 |
+
+## Blade Ward (summoning, empty hands)
+`poses/blade_ward.json`. 0-5 forearms crossed before the chest, 5-8 pushed out and down, held low while the blades walk; when he is hit (tick 54 in the film) the left arm turns the blow aside.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 0/0 | 0/0 | -3/0/6 | -3/0/-7 | 0 | 0 |
+| 2 | EASEINOUTSINE | -2/0 | 4/0 | -75/-32/0 | -71/32/0 | 0 | 0 |
+| 5 | EASEINQUAD | -6/0 | -4/0 | -84/-26/0 | -79/26/0 | 4 | -4 |
+| 8 | EASEOUTCUBIC | -8/0 | 14/0 | -42/63/0 | -42/-63/0 | -12 | 12 |
+| 12 | EASEINOUTSINE | -4/0 | 8/0 | -14/0/35 | -14/0/-35 | -10 | 10 |
+| 50 | EASEINOUTSINE | -4/0 | 8/0 | -14/0/35 | -14/0/-35 | -10 | 10 |
+| 52 | EASEINQUAD | 0/-14 | 4/18 | -18/0/32 | -105/41/0 | -4 | 8 |
+| 54 | EASEOUTCUBIC | 0/-18 | 6/22 | -11/0/24 | -108/36/0 | -14 | 12 |
+| 56 | EASEOUTCUBIC | -4/20 | 10/-24 | -6/0/27 | -96/-46/0 | -18 | 14 |
+| 62 | EASEINOUTSINE | -4/0 | 8/0 | -14/0/35 | -14/0/-35 | -10 | 10 |
+| 92 | EASEINOUTSINE | -4/0 | 8/0 | -14/0/35 | -14/0/-35 | -10 | 10 |
+| 100 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/0/-7 | 0 | 0 |
+
+## Thousand Blades Heaven (summoning, empty hands; released on 150, beats at 150, 160, 170)
+`poses/ultimate_sword.json`. 0-138 both arms rise slowly, 138-147 leaning back, 150, 160 and 170 thrown down three times, each time deeper, 186-200 up again.
+
+| Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
+|---|---|---|---|---|---|---|---|
+| 0 | EASEINOUTSINE | 0/0 | 0/0 | -3/0/6 | -3/0/-7 | 0 | 0 |
+| 10 | EASEINOUTSINE | -4/0 | 6/0 | -52/16/0 | -52/-16/0 | -6 | 8 |
+| 60 | EASEINOUTSINE | -12/0 | -2/0 | -82/22/0 | -82/-22/0 | -6 | 8 |
+| 110 | EASEINOUTSINE | -22/0 | -10/0 | -146/36/0 | -146/-36/0 | -6 | 8 |
+| 138 | EASEINOUTSINE | -28/0 | -16/0 | -164/56/0 | -164/-56/0 | -6 | 8 |
+| 147 | EASEINQUAD | -32/0 | -22/0 | -186/0/-12 | -186/0/12 | 6 | -6 |
+| 150 | EASEOUTCUBIC | -12/0 | 20/0 | -51/15/0 | -51/-15/0 | -24 | 20 |
+| 156 | EASEINOUTSINE | -12/0 | -6/0 | -145/16/0 | -145/-16/0 | -16 | 14 |
+| 158 | EASEINQUAD | -12/0 | -6/0 | -145/16/0 | -145/-16/0 | -16 | 14 |
+| 160 | EASEOUTCUBIC | -15/0 | 26/0 | -51/15/0 | -51/-15/0 | -34 | 28 |
+| 165 | EASEINOUTSINE | -24/0 | -16/0 | -171/50/0 | -171/-50/0 | -10 | 10 |
+| 168 | EASEINQUAD | -28/0 | -20/0 | -183/0/-7 | -183/0/7 | -6 | 8 |
+| 170 | EASEOUTCUBIC | -20/0 | 34/0 | -51/15/0 | -51/-15/0 | -50 | 40 |
+| 186 | EASEINOUTSINE | -20/0 | 34/0 | -51/15/0 | -51/-15/0 | -50 | 40 |
+| 200 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/0/-7 | 0 | 0 |
