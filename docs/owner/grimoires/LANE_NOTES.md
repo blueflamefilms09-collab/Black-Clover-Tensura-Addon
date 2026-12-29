@@ -1075,3 +1075,4 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - SLASHES (all magics): real anime slashes drawn along the swing, never a flat picture hanging in the air ("Not like PNGs just pasted in the air").
 - STAY CLOSE to how a magic works and to its character's spells; extra spells may exist but must not stray. No domes without a source. Mirror = Gauche: rays, bounced rays, throwing back, the double. Glass Garb is the mod's own (no source): on the list for the owner, not removed.
 - SPATIAL GATES rejected: real gates that split and bend space and time to open.
+- "A lot of the spells look amazing"; the ones that stray too far from the character's magic get fixed. LIQUIDS must look and move like liquid (stylised, not realistic). FUEGOLEON'S FIRE rejected, all of it again; SALAMANDER small and big rebuilt to the quality of Veldanava's dragon (rule 29).
