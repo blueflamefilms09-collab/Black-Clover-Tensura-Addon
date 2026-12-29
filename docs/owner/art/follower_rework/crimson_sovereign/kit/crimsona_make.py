@@ -52,8 +52,8 @@ for k in range(2):                                                              
     hull([unit(V(cos(T * j / 5), .0, sin(T * j / 5))) * g_.uniform(.30, .48) * V(1, 1, .5) + V(0, g_.uniform(-.14, .10), 0) for j in range(5)] + [V(.05, .62 + .2 * k, .02), V(-.04, -.40, 0)], "glass", W * 1.15, GEM); done(f"chip{k}", .2, .9)
 
 # ================================================================== the crown: a high gold band that opens upwards, ermine round its foot, four rubies, four lilies between four sockets; its daggers, point down
-lathe(12, [(.93, .10), (1.0, .62)], "frieze", 4, W * 1.1, METAL); lathe(12, [(.86, .10), (.92, .62)], "velvet", 2, W * .8, MATTE, -1); lathe(12, [(1.0, .62), (1.06, .70), (.92, .74)], "gold", 4, W * 1.08, METAL)
-lathe(12, [(.86, .06), (.95, -.05), (1.05, .06), (.95, .19)], "ermine", 2, W * 1.05)
+lathe(10, [(.93, .10), (1.0, .62)], "frieze", 4, W * 1.1, METAL); lathe(10, [(.86, .10), (.92, .62)], "velvet", 2, W * .8, MATTE, -1); lathe(10, [(1.0, .62), (1.06, .70), (.92, .74)], "gold", 4, W * 1.08, METAL)
+lathe(10, [(.86, .06), (.95, -.05), (1.05, .06), (.95, .19)], "ermine", 2, W * 1.05)
 for i in range(4):
     a = T * i / 4; d = V(sin(a), 0, cos(a)); x = V(cos(a), 0, -sin(a)); c = d * 1.0; octa(c + V(0, .40, 0), .17, "ruby", W * 1.1, GEM, (1, 1.2, 1)); q = lambda u, y, o=0.: c * 1.02 + x * u + V(0, y, 0) + d * o
     hull([q(-.10, .70, -.05), q(.10, .70, -.05), q(-.10, .70, .05), q(.10, .70, .05), q(-.17, .95, .06), q(.17, .95, .06), q(0, 1.36, .10), q(0, 1.0, .14), q(0, 1.0, 0)], "gold", W * 1.12, METAL)          # the middle leaf of a lily
@@ -143,7 +143,7 @@ def lip(p0, p1, inward, spin=0.):                                               
     c, k = cos(spin), sin(spin); q = [p0, p1, p1 * .955 + V(inward) * .02, p0 * .955 + V(inward) * .02]; q = [V(p[0] * c - p[2] * k, p[1], p[0] * k + p[2] * c) for p in q]; face(q, [spot("fx_sky", *z) for z in ((.2, .2), (.4, .2), (.4, .4), (.2, .4))], inward, [LIT * 1.2, LIT * 1.2, DEEP, DEEP], GEM)
 N = 20
 for i in range(N):
-    a0, a1 = T * i / N, T * (i + 1) / N; rows = [(line, 0.), (lambda a: 3.1 + .20 * sin(a + .5), .4), (lambda a: 4.0, .75), (lambda a: 4.52, .95), (lambda a: BOWL, 1.)]
+    a0, a1 = T * i / N, T * (i + 1) / N; rows = [(line, 0.), (lambda a: 2.85 + .24 * sin(a + .5), .3), (lambda a: 3.55 + .08 * sin(a + .5), .55), (lambda a: 4.12, .75), (lambda a: 4.46, .9), (lambda a: BOWL, 1.)]
     for (f0, w0), (f1, w1) in zip(rows, rows[1:]): t0, t1 = (mix(RUB, LIT, .55 - .5 * w) for w in (w0, w1)); skin_([on(a0, f0(a0)), on(a1, f0(a1)), on(a1, f1(a1)), on(a0, f1(a0))], [t0, t0, t1, t1])
     lip(on(a0, line(a0)), on(a1, line(a1)), (0, -1, 0))
 done("skycap", .01, 1.)

@@ -115,7 +115,7 @@ if __name__ == "__main__":
     # ruby glass you can see through: a thin body, brighter facets, light along the edge of the picture
     x, y = grid(64, 64); d = np.minimum.reduce([x, 63 - x, y, 63 - y]); g_ = .22 + .10 * (noise(64, 64, 24, 91) - .5) + .30 * np.exp(-(d / 2.4) ** 2) + .16 * ((x * .7 + y) % 30 < 3) + .10 * ((x * .7 + y - 5) % 30 < 2); lay("glassy", g_)
     # evening sky blown in glass: broad soft bands of cloud, nothing hard
-    x, y = grid(64, 64); c = noise(64, 64, 32, 93); lay("sky", .56 + .16 * np.sin(y / 64 * math.tau * 2.2 + 4 * (c - .5) + .5 * np.sin(x / 64 * math.tau)) * (.4 + .6 * c))
+    x, y = grid(64, 64); c = noise(64, 64, 32, 93); lay("sky", .64 + .09 * np.sin(y / 64 * math.tau * 2.2 + 4 * (c - .5) + .5 * np.sin(x / 64 * math.tau)) * (.4 + .6 * c))
     x, y = grid(64, 64); lay("bust", (.34 + .18 * (noise(64, 64, 16, 95) - .3)) + .07 * np.sin(y * .5 + 3 * noise(64, 64, 32, 96)))
-    x, y = grid(64, 64); lay("veil", (.24 + .20 * np.abs(np.sin(x / 64 * math.tau * 2.5 + .6 * np.sin(y * .12)))) * edge(64, 64, 9))
+    x, y = grid(64, 64); lay("veil", (.30 + .13 * np.abs(np.sin(x / 64 * math.tau * 2.5 + .6 * np.sin(y * .12)))) * edge(64, 64, 9))
     o = np.full((256, 256, 4), 255, np.uint8); o[..., 3] = np.round(F * 255); Image.fromarray(o).save(os.path.join(OUT, "magic_sign_crimsona.png"))

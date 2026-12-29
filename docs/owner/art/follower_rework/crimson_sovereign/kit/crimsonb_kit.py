@@ -120,16 +120,20 @@ for n, sd in (("slab0", 3), ("slab1", 5), ("slab2", 8)):
 lump((0, 0, 0), (.62, .46, .54), "stone", 10, W * 1.05, k=12, wild=.2); done("rock0", .3, .8); hull([(-.8, -.25, -.3), (-.7, .3, -.28), (-.75, -.2, .3), (-.5, .32, .26), (.7, -.28, -.2), (.82, .16, -.12), (.6, .28, .2), (.75, -.15, .26)], "carved", k=12); done("rock1", .3, .8)
 # ================================================================== Last Command: a guard of the king, 3.1 high without the helmet's plume; five helmets, one arm, one sword; the cloak is a cloth of the game's own
 hull_ = hull; hull = lambda *x, **y: hull_(*x, **{"melt": .38, **y})                    # ten guards at once: near-flat faces are joined
-for s in (1, -1):
-    x = .25 * s; hull([(x + a, y, z) for a in (-.15, .15) for y, z in ((0, -.18), (0, .36), (.14, .38), (.24, .10), (.24, -.17))], "helm", kind=METAL); loft(rings([(.18, .16, .17, x, -.02), (1.02, .18, .19, x, -.02)], 5), "helm", kind=METAL, caps=(False, False)); hull([(x + a, y, z) for a, y, z in ((-.12, .92, .14), (.12, .92, .14), (0, 1.20, .16), (0, .78, .17), (0, 1.0, .26))], "gold", kind=METAL | 8); face([(x - .17, 1.0, .17), (x + .17, 1.0, .17), (x + .2, 1.5, .24), (x - .2, 1.5, .24)], "black", out=(0, 0, 1), kind=METAL); face([(.42 * s, 1.0, .17), (.42 * s, 1.0, -.17), (.45 * s, 1.5, -.24), (.45 * s, 1.5, .24)], "black", out=(s, 0, 0), kind=METAL)
-hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((.40, 1.42, .27), (.40, 1.42, -.27), (.34, 1.72, .24), (.34, 1.72, -.24))], "black", kind=METAL); face([(-.36, 1.64, .30), (.36, 1.64, .30), (.36, 1.80, .30), (-.36, 1.80, .30)], "strap", out=(0, 0, 1), k=40)
-face([(-.24, .52, .34), (.24, .52, .34), (.21, 1.68, .33), (-.21, 1.68, .33)], "cloak", out=(0, 0, 1), k=20, along=(0, 1, 0)); face([(-.25, .50, .345), (.25, .50, .345), (.24, .62, .35), (-.24, .62, .35)], "band", out=(0, 0, 1), k=60)
-hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((.32, 1.72, .22), (.32, 1.72, -.24), (.46, 2.28, .30), (.46, 2.28, -.26), (.30, 2.58, .16), (.30, 2.58, -.20), (0, 2.18, .42), (0, 1.80, .32))], "engraved", kind=METAL, k=22)
-for s in (1, -1):
-    hull([(s * x, y, z) for x, y, z in ((.36, 2.62, .24), (.36, 2.62, -.26), (.78, 2.52, .20), (.78, 2.52, -.22), (.88, 2.20, .22), (.88, 2.20, -.24), (.46, 2.24, .26), (.46, 2.24, -.28))], "black", kind=METAL); hull([(s * x, y, z) for x, y, z in ((.86, 2.20, .24), (.86, 2.20, -.26), (.92, 2.12, 0), (.50, 2.20, .30), (.50, 2.20, -.32), (.88, 2.30, 0))], "gold", kind=METAL | 8)
-loft(rings([(2.46, .52, .40, 0, 0), (2.80, .27, .25, 0, 0)], 7), "ermine", k=22, caps=(False, False)); tube([((.62, 2.36, 0), .15), ((.74, 1.98, .08), .13), ((.52, 1.72, .34), .11)], "helm", n=4, kind=METAL); hull([(x, y, z) for x in (.34, .60) for y in (1.62, 1.86) for z in (.28, .50)], "gold", kind=METAL); Q[:] = [f for f in Q if not (unit(np.cross(f[0][1] - f[0][0], f[0][2] - f[0][0]) + np.cross(f[0][2] - f[0][0], f[0][3] - f[0][0]))[2] < -.75 and .2 < sum(f[0])[1] / 4 < 2.35 and abs(sum(f[0])[0] / 4) < .5)]; done("guard", .8, .5)
-tube([((0, .02, 0), .16), ((0, -.42, .02), .14), ((0, -.86, .04), .105)], "helm", n=5, kind=METAL); hull([(x, y, z) for x in (-.12, .12) for y in (-1.10, -.84) for z in (-.10, .16)], "gold", kind=METAL); done("guard_arm", .5, .6)
-blade([(.28, .13, .13, .05), (2.0, .11, .11, .04), (2.35, 0, 0, .01)], "blade1"); hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((.34, .32, 0), (.32, .20, .04), (.32, .20, -.04), (0, .16, .06), (0, .16, -.06), (0, .30, .06), (0, .30, -.06))], "gold", kind=METAL); hull([(x, y, z) for x, y, z in ((-.045, .2, 0), (.045, .2, 0), (0, .2, .045), (-.04, -.16, 0), (.04, -.16, 0), (0, -.16, .04))], "grip"); hull([(0, -.14, 0), (.07, -.21, 0), (-.07, -.21, 0), (0, -.21, .07), (0, -.21, -.07), (0, -.30, 0)], "gold", kind=METAL | 8); done("guard_sword", .4, .7)
+def guard(name, near):
+    if near: both([(.25 + a, y, z) for a in (-.15, .15) for y, z in ((0, -.10), (0, .36), (.24, .16), (.24, -.10))], "helm", kind=METAL)
+    loft(rings([(.12 if near else 0, .34, .26, 0, 0), (1.62, .38, .27, 0, 0)], 5), "black", kind=METAL, caps=(False, False))
+    face([(-.26, .30, .36), (.26, .30, .36), (.21, 1.70, .33), (-.21, 1.70, .33)], "cloak", out=(0, 0, 1), k=20, along=(0, 1, 0)); face([(-.27, .28, .365), (.27, .28, .365), (.26, .42, .37), (-.26, .42, .37)], "band", out=(0, 0, 1), k=60)
+    hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((.34, 1.66, .22), (.34, 1.66, -.24), (.48, 2.30, .28), (.48, 2.30, -.26), (0, 2.18, .44), (0, 1.80, .32), (.26, 2.56, .14))], "engraved", kind=METAL, k=22)
+    both([(x, y, z) for x, y, z in ((.36, 2.62, .24), (.36, 2.62, -.26), (.80, 2.52, .20), (.80, 2.52, -.22), (.90, 2.18, .22), (.90, 2.18, -.24), (.46, 2.24, .26))], "black", kind=METAL)
+    if near: [face([(s * .50, 2.17, .29), (s * .93, 2.13, .245), (s * .92, 2.25, .245), (s * .50, 2.29, .29)], "gold", out=(0, 0, 1), kind=METAL) for s in (1, -1)]; hull([(x, y, z) for x in (.36, .60) for y in (1.62, 1.86) for z in (.28, .48)], "gold", kind=METAL)
+    loft(rings([(2.46, .52, .40, 0, 0), (2.80, .27, .25, 0, 0)], 7 if near else 5), "ermine", k=22, caps=(False, False)); tube([((.62, 2.36, 0), .15), ((.76, 1.98, .08), .13), ((.52, 1.72, .34), .11)], "helm", n=4 if near else 3, kind=METAL, caps=(False, True))
+    Q[:] = [f for f in Q if not (unit(np.cross(f[0][1] - f[0][0], f[0][2] - f[0][0]) + np.cross(f[0][2] - f[0][0], f[0][3] - f[0][0]))[2] < -.75 and .2 < sum(f[0])[1] / 4 < 2.35 and abs(sum(f[0])[0] / 4) < .5)]; done(name, .8, .5)
+    tube([((0, .02, 0), .16), ((0, -.86, .04), .115)], "helm", n=5 if near else 4, kind=METAL, caps=(False, False)); hull([(x, y, z) for x in (-.12, .12) for y in (-1.10, -.84) for z in (-.10, .16)], "gold", kind=METAL); done(name + "_arm", .5, .6)
+    blade([(.20, .12, .12, .05), (2.0, .10, .10, .04), (2.35, 0, 0, .01)], "blade1"); hull([(s * x, y, z) for s in (1, -1) for x, y, z in ((.34, .32, 0), (0, .16, .07), (0, .16, -.07), (0, .30, .0))], "gold", kind=METAL)
+    if near: hull([(0, .16, 0), (.08, -.21, 0), (-.08, -.21, 0), (0, -.21, .08), (0, -.21, -.08), (0, -.32, 0)], "gold", kind=METAL)
+    done(name + "_sword", .4, .7)
+guard("guard", True); guard("far", False)
 def plume(way, w=.13): tube([(p, r * w) for p, r in way], "plume", n=3, k=18)
 def helmet(rows, cell="helm", n=6, sq=.25): loft(rings(rows, n, sq=sq), cell, kind=METAL, k=20)
 def slit(y, w, h, z, cell="dark"): face([(-w, y, z), (w, y, z), (w, y + h, z), (-w, y + h, z)], cell, out=(0, 0, 1))
@@ -188,11 +192,28 @@ def corners(planes):
                 x = np.linalg.solve(M, [planes[i][1], planes[j][1], planes[k][1]])
                 if all(n @ x <= d + 1e-6 for n, d in planes) and not any(np.linalg.norm(x - y) < 1e-4 for y in out): out.append(x)
     return out
-g = np.random.RandomState(12); rough = [(unit(V(cos(a) * .9, h, sin(a) * .9)), 1.20 + g.uniform(-.06, .08)) for a, h in ((.2, .25), (1.3, -.2), (2.4, .3), (3.5, -.25), (4.5, .2), (5.6, -.15))] + [(unit(V(.25, 1, .15)), 1.74), (unit(V(-.2, -1, .2)), 1.72), (unit(V(-.7, .9, .4)), 1.52), (unit(V(.7, -.9, -.4)), 1.54), (unit(V(.6, .9, -.7)), 1.50), (unit(V(-.6, -.9, .7)), 1.52)]
-hull(corners(rough), "ruby", W * .95, kind=GEM, melt=.02, k=9); done("ruby_rough", .8, 1)
-cuts = [(unit(V(cos(a) * .86, s_ * .50, sin(a) * .86)), 1.045) for s_ in (1, -1) for a in [T * (i + (0 if s_ > 0 else .5)) / 6 + .3 for i in range(6)]]; order = [0, 7, 3, 10, 5, 8, 1, 11, 4, 6, 2, 9]; now = list(rough)
+def jewel(pts, wide=.065, seed=0):
+    """a cut stone: every facet has its own depth of red, a dark bevel along its edges, and a bright line where its upper edge takes the light; the shade is all the game needs (0 = black red, 1 = white)"""
+    bm = bmesh.new(); [bm.verts.new(tuple(p)) for p in pts]; r = bmesh.ops.convex_hull(bm, input=bm.verts[:]); bmesh.ops.delete(bm, geom=list({g for g in r["geom_interior"] + r["geom_unused"] if isinstance(g, bmesh.types.BMVert)}), context="VERTS")
+    bmesh.ops.dissolve_limit(bm, angle_limit=.03, verts=bm.verts[:], edges=bm.edges[:]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); old = set(bm.verts); info = {f: (V(*f.normal), V(*f.calc_center_median())) for f in bm.faces}; g_ = np.random.RandomState(40 + seed)
+    size = max(np.linalg.norm(V(*v.co)) for v in bm.verts); rims = bmesh.ops.inset_individual(bm, faces=bm.faces[:], thickness=wide * min(1, size), use_even_offset=True)["faces"]; uv = [(AT["ruby"][0] + 4, AT["ruby"][1] + 4)] * 4; keep = {}
+    for f in rims:
+        n = unit(V(*f.normal)); vs = list(f.verts); p = [V(*v.co) for v in vs]; mid = sum(p) / len(p); fn, fc = min(info.values(), key=lambda q: abs(q[0] @ (mid - q[1])) + 3 * (1 - q[0] @ n)); top = unit(mid - fc)[1]; hot = top > .72 and fn[1] > .1 or fn[1] > .95 and unit(mid - fc)[0] < -.3
+        c = [(.98 if hot else .06) if v in old else (.80 if hot else .20) for v in vs]; p, c = (p, c) if len(p) == 4 else ([*p, p[2]], [*c, c[2]]); quad(p, uv, [W * x for x in c], GEM)
+    inner = [f for f in bm.faces if f not in set(rims)]; tone = {}
+    for f in inner: n = unit(V(*f.normal)); tone[f] = (.36 + .20 * g_.rand() + .20 * max(0, n @ unit(V(-.5, .65, .55))) + .10 * n[1], V(*f.calc_center_median()), g_.uniform(-1, 1), max(.2, max(np.linalg.norm(V(*v.co) - V(*f.calc_center_median())) for v in f.verts)))
+    for f, (k, c0, w, big) in tone.items():
+        vs = [V(*v.co) for v in f.verts]; sh = lambda x: W * np.clip(k + .20 * ((c0 - x)[1] + w * (x - c0)[0]) / big, .22, .84); n = len(vs)
+        for i in range(1, n - 1, 2): q = [vs[0], vs[i], vs[i + 1], vs[min(i + 2, n - 1)]]; quad(q, uv, [sh(x) for x in q], GEM)
+    bm.free()
+ring_ = [T * (i + .5) / 6 for i in range(6)]; crown_ = [(V(cos(a) * .776, .631, sin(a) * .776), 1.47) for a in ring_]; deep_ = [(V(cos(a) * .755, -.656, sin(a) * .755), 1.18) for a in ring_]; crown_, deep_ = ([(n / np.linalg.norm(n), d / np.linalg.norm(n)) for n, d in x] for x in (crown_, deep_))
+g = np.random.RandomState(12); cut_ = corners([(V(0, 1, 0), 1.1), *crown_, *deep_]); far_ = lambda n: max(n @ x for x in cut_)
+rough = [(V(0, 1, 0), 1.1)] + [(n, far_(n) + g.uniform(.05, .20)) for n in [unit(V(cos(a), h, sin(a))) for a, h in ((.1, .25), (1.2, -.2), (2.2, .3), (3.3, -.25), (4.3, .2), (5.3, -.15))] + [unit(V(.3, -1, .1)), unit(V(-.6, -.8, .5)), unit(V(.4, -.8, -.7)), unit(V(-.6, .9, -.5)), unit(V(.7, .8, .5))]]
+jewel(corners(rough), .05); done("ruby_rough", .8, 1); cuts = [*crown_, *deep_]; order = [0, 9, 4, 7, 2, 11, 5, 8, 1, 10, 3, 6]; now = list(rough)
 for n, k in enumerate(order):
-    c, d = cuts[k]; i0 = len(Q); pts = corners(now + [(-c, -d)]); hull(pts, "ruby", kind=GEM, melt=.02, k=9); mid = sum(pts) / len(pts); shift(i0, -mid); print("SLICE", n, [round(float(x), 2) for x in (*mid, *c)]); done(f"slice{n}", .3, 1); now.append((c, d)); hull(corners(now), "gem", kind=GEM, melt=.02, k=9); done(f"ruby{n}", .8, 1)
+    c, d = cuts[k]; i0 = len(Q); pts = corners(now + [(-c, -d)]); jewel(pts, .05, n); mid = sum(pts) / len(pts); shift(i0, -mid); print("SLICE", n, [round(float(x), 2) for x in (*mid, *c)]); done(f"slice{n}", .3, 1); now.append((c, d))
+    if n == 11: now += [(m, far_(m) - .10) for a in ring_ for m in (unit(V(cos(a + T / 12) * .66, .75, sin(a + T / 12) * .66)), unit(V(cos(a + T / 12) * .80, -.60, sin(a + T / 12) * .80)))]                    # the last cut also polishes the corners: a brilliant
+    jewel(corners(now), .05, 20 + n); done(f"ruby{n}", .8, 1)
 loft(rings([(.02, .062, .085), (-.95, .05, .07), (-1.28, .02, .03)], 6), "black", kind=METAL, k=22); loft(rings([(.05, .075, .10), (-.16, .075, .10)], 6), "gold", kind=METAL); loft(rings([(-.52, .07, .09), (-.60, .07, .09)], 6), "gold", kind=METAL); loft(rings([(-1.08, .058, .075), (-1.34, .01, .015)], 6), "gold", kind=METAL); hull([(.07, -.05, 0), (.10, -.10, 0), (.07, -.15, 0), (.08, -.10, .04), (.08, -.10, -.04)], "ruby", kind=GEM); done("sheath", .3, 1)
 # ================================================================== Blood Banner: the gonfalon frame, 8 high; a war drum (its skins along z, 1 = half its width); a stick (its grip at 0)
 for s in (1, -1):
@@ -214,16 +235,13 @@ E1 = lambda c: carve(lambda u, v: V(sin(u) * cos(v), sin(v), cos(u) * cos(v)) * 
 carve(lambda u, v: V(sin(u) * cos(v), sin(v), cos(u) * cos(v)), 9, 9, "moon", W, GEM, u=(pi / 2, 3 * pi / 2), v=(-pi / 2, pi / 2), deep=1.0, sub=(.5, 0, .5, 1)); q = [V(cos(T * j / 18), sin(T * j / 18), 0) for j in range(18)]; x, y, a, b = AT["seam"]
 for j in range(18): p0, p1 = q[j], q[(j + 1) % 18]; c0, c1, e0, e1, m0 = p0 * .93, p1 * .93, p0 * .52 + V(0, 0, -.05), p1 * .52 + V(0, 0, -.05), V(0, 0, .04); face([p0, p1, c1, c0], "gold", W * 1.1, out=(0, 0, 1), kind=GEM); uv = lambda n, z: (AT[n][0] + AT[n][2] / 2 + z[0] * AT[n][2] * .46, AT[n][1] + AT[n][3] / 2 - z[1] * AT[n][3] * .46); fit([c0, c1, e1, e0], [uv("wine", z) for z in (c0, c1, e1, e0)], (0, 0, 1), W * 1.1, GEM); fit([e0, e1, m0, m0], [uv("hot", z * 1.8) for z in (e0, e1, m0, m0)], (0, 0, 1), W * 1.1, GEM)
 done("moon_rear", .8, 1)
-H, L = rad(116), rad(21)
-def bowl(u, v, inner):
-    r = min(1, math.hypot(u, v)); k = (1 - r ** 2.2); a, h = u * H, v * L; d = V(sin(a) * cos(h), sin(h), cos(a) * cos(h)); return d * (1 - (.40 * k + .012) * inner) - V(0, 0, .16) * inner * k
-def dish(inner, cell, col, kind):
-    N, M_ = 18, 4; grid = [[bowl(cos(T * i / N) * m / M_, sin(T * i / N) * m / M_, inner) for i in range(N)] for m in range(M_ + 1)]; x, y, a, b = AT[cell]
-    uvp = lambda i, m: (x + a * (.5 + .235 * (2 if a <= 48 else 1) * .98 * cos(T * i / N) * m / M_), y + b * (.5 - .47 * sin(T * i / N) * m / M_))
-    for m in range(M_):
-        for i in range(N): c = [(i, m), (i + 1, m), (i + 1, m + 1), (i, m + 1)]; c = c if m else c[1:]; pp = [grid[mm][ii % N] for ii, mm in c]; mid = sum(pp) / len(pp); pp2 = pp if len(pp) == 4 else [*pp, pp[2]]; uu = [uvp(*z) for z in c]; uu = uu if len(uu) == 4 else [*uu, uu[2]]; fit(pp2, uu, mid * (1 if not inner else -1), col * (1 + .25 * (m - 2) / 4), kind)
-dish(0, "moon", W, GEM); dish(1, "gem", W * 1.0, GEM)
-for i in range(18): a0, a1 = T * i / 18, T * (i + 1) / 18; o0, o1 = bowl(cos(a0), sin(a0), 0), bowl(cos(a1), sin(a1), 0); face([o0 * .985, o1 * .985, o1 * 1.055, o0 * 1.055], "gold", W * 1.2, out=(0, 0, 1), kind=GEM); face([o0 * .985, o1 * .985, o1 * 1.055, o0 * 1.055], "gold", W * 1.2, out=(0, 0, -1), kind=GEM)
+A_, N_ = rad(120), 18; tip_ = V(0, sin(A_), -cos(A_)); C_ = V(0, 0, .40); r_ = np.linalg.norm(tip_ - C_); B_ = math.atan2(tip_[1], C_[2] - tip_[2])                    # seen from the side a clean crescent: razor edges behind and in front, thick in the middle, both horns forward
+def sickle(i): f = i / N_ * 2 - 1; o = V(0, sin(A_ * f), -cos(A_ * f)); q = C_ + V(0, sin(B_ * f), -cos(B_ * f)) * r_; return o, q, o * .45 + q * .55, .30 * max(0, cos(pi / 2 * f)) ** .8
+HOT = (AT["hot"][0] + AT["hot"][2] / 2, AT["hot"][1] + AT["hot"][3] / 2)                    # one place of the picture: its colours are its own, smooth from edge to edge
+for i in range(N_):
+    (o0, q0, m0, h0), (o1, q1, m1, h1) = sickle(i), sickle(i + 1); k = [1.0 - .35 * abs(j / N_ * 2 - 1) for j in (i, i + 1)]
+    for s in (1, -1):
+        x0, x1 = m0 + V(s * h0, 0, 0), m1 + V(s * h1, 0, 0); shin = lambda P, C: (lambda n: quad(*((P, [HOT] * 4, C) if n[0] * s > 0 else (P[::-1], [HOT] * 4, C[::-1])), GEM))(np.cross(P[2] - P[0], P[3] - P[1])); lo, hi, inn = V(.42, .05, .08), V(1, .42, .36), V(.80, .16, .18); shin([o0, o1, x1, x0], [lo, lo, hi * k[1], hi * k[0]]); shin([x0, x1, q1, q0], [hi * k[0], hi * k[1], inn, inn]); face([o0 * 1.045, o1 * 1.045, o1, o0], "gold", W * 1.25, GEM, out=(s, 0, 0))
 done("crescent", .9, 1)
 # ================================================================== Subjugation Order: a gauntlet of black steel; its fingers point along +y, the back of the hand looks along -z, the wrist at 0; every part of a finger starts at its joint
 def plate(w0, w1, y0, y1, t0, t1, cell="black", col=W, bulge=.10): hull([(s * w, y, z) for s in (1, -1) for w, y, t in ((w0, y0, t0), (w1, y1, t1)) for z in (t, -t)] + [(s * w * .55, y, -t - bulge) for s in (1, -1) for w, y, t in ((w0, y0 + .02, t0), (w1, y1 - .02, t1))], cell, col, kind=METAL, k=20)
