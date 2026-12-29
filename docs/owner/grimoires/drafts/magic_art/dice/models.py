@@ -2,6 +2,7 @@ import sys, math
 sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender')
 import spell_lib
 from spell_lib import *
+spell_lib.K = 0.9
 from mathutils import Vector as V, Euler
 import numpy as np
 
@@ -145,7 +146,7 @@ def die20(name, kind, mat, extra=''):
         quad(b, [A, B, C, C], mat, (32, 32))
         F[-1]['art'] = '%s:%d:%s' % (kind, number[i], mat); F[-1]['n'] = normals[i]
         TRI[F[-1]['id']] = (tuple(A), tuple(B), tuple(C), tuple(normals[i]))
-die20('dice_d20', 'num', 'violet'); die20('dice_d20g', 'numg', 'gold'); die20('dice_d20r', 'num', 'crimson'); die20('dice_rune', 'rune', 'violet'); die20('dice_runec', 'rune', 'crimson')
+die20('dice_d20', 'num', 'violet'); die20('dice_d20g', 'numg', 'gold'); die20('dice_d20r', 'num', 'crimson')
 
 # the turn (round x, then round z) that lays face n on top: printed for the Java side
 rows = {}
@@ -232,3 +233,13 @@ for i, wide in enumerate((12.0, 9.0, 6.2, 3.4)):
     a = math.radians(134 + i * 7.2); box(b, 20 * math.cos(a), -1.0 - .03 * i, 20 * math.sin(a), wide, 2.0, 2.8, 'green', rot=(0, -(134 + i * 7.2), 0), art='plate')
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+import numpy as np
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from sheet import Sheet, metal
+def silk(u, e, R):
+    q = e + .10 * np.sin(u * 5 + 1) + .04 * np.sin(u * 11); o = np.zeros(e.shape + (3,)); o[:] = R[2]
+    for lo, k in ((-.6, 3), (.05, 4), (.62, 5)): o[q > lo] = R[k]
+    o[np.abs(q + .2) < .07] = R[1]; o[np.abs(q - .42) < .05] = R[5]; o[np.abs(u) > .88] = R[1]; return o
+s = Sheet(sys.argv[1] + '/magic_kit_draft.png')
+s.env(0, silk, '16063A 3A1470 6C2CC0 A050FF C890FF F0E0FF'); s.env(1, metal, '5A3A02 946202 D09204 FFD868 FFE8A0 FFFCE6'); s.env(2, silk, '32040E 6A0A18 A81824 E0323C F86A5A FFB0A0'); s.env(3, silk, '6A6478 9C96AC C8C4D8 E4E2F0 F6F4FF FFFFFF')
+own = np.full((32, 32, 4), 255.); own[..., :3] = (170, 170, 170); own[2:30, 2:30, :3] = (236, 236, 236); own[5:27, 5:27, :3] = (255, 255, 255); own[13:19, 13:19, :3] = (214, 214, 214)
+s.tiles(own); s.smear('3A1470 6C2CC0 A050FF E0C0FF FFFFFF'); s.save()

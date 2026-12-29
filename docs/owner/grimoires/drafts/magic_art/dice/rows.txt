@@ -13,3 +13,4 @@ snare_roll DICE_D20=cast
 reroll DICE_FX1=burst:34
 craps_table DICE_FX2=zone*3:80!
 rain_of_dice DICE_D6=cast:22 MAGIC_CIRCLE_EXPLOSION=burst
+ultimate_dice SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220

@@ -1,15 +1,18 @@
-# Dice Magic: DiceSpells
+# Dice Magic: wiring (nothing here is done; no damage, timing or text was changed)
+Class HqDice. Figures dice_d6 (four colours), dice_d20 (three), dice_chip (three), dice_cup, dice_pin, dice_seven, dice_clover, dice_table, dice_arrow (the draft's Blender models, texels at 0.9, the two unused rune dice left out), one sheet, tex/magic_kit_draft.png (nearest, whole). rows.txt is ready to use (the draft's rows, plus the Ultimate).
 
-Art name `dice`, book `book_dice`, 15 pages, rows in `rows.txt` (checked with `test/RowsCheck.java`: 15 rows, 0 bad).
-`ultimate_dice` is left to the other system.
+| page | rows.txt | what the server could do better |
+|---|---|---|
+| elemental_dice, fate_die, gamblers_fallacy, snake_eyes, pip_toss, critical_roll, rain_of_dice | a cast and a burst | the faces shown are fixed, not the rolled ones |
+| dice_cup_shake, bowling_roll, snare_roll | a cast | bowling's die runs a fixed length |
+| double_or_nothing, reroll | a burst | |
+| loaded_dice, lucky_seven, craps_table | one zone | Loaded Dice lasts 30 s, drawn once |
+| ultimate_dice | one zone, 220 ticks | still from 100; the die falls to 1 at 130 |
 
-## Figures and pictures
-- 18 own Blender figures (`models.py`), in `assets/anime_multiverse/paint_figures/dice_*.txt`: d6, d6r, d6g, d6s (slit snake eyes as pips),
-  d20, d20g, d20r, rune, runec, chipr, chipg, chipk, cup, pin, seven, clover, table, arrow.
-- One sheet: `tex/magic_kit_draft.png` (kit index `NAMES.length - 1`).
-- `models.py` also writes `d20.txt`: the turns that lay each d20 face on top (copied into `DiceSpells.D20`).
-- Rolls read from the effect: Elemental Dice shows the higher d6 face (from the element colour); a d20 shows 20 (gold) or 1 (red),
-  otherwise runes, so a wrong number is never shown.
+No page is left out.
+
+## Cost at most
+Under 1100 faces for every drawing (checked). No memory taken while drawing, no new entities.
 
 ## Needs code
 - Give MagicArt the VfxPayload seed: the d20 model has all 20 faces and the d6 all 6, but only the colour arrives now.
@@ -28,11 +31,8 @@ Art name `dice`, book `book_dice`, 15 pages, rows in `rows.txt` (checked with `t
 - The other 14 pages are the mod's own spells, drawn from what their code does.
 
 ## Not happy with
-- From right behind the caster at 10 blocks the player model still hides much of the small hits (pip_toss, rain_of_dice) and
-  the landing of casts; side views are fine.
-- craps_table is flat by nature; the two thrown dice carry it from behind.
-- bowling_roll's die goes behind the caster's body for part of the run; the pins are small.
-- pip_toss hit: a standing die face; its three pips are small from 14 blocks.
-- double_or_nothing's two thrown dice are large in the caster's side view.
-- The element eruption of elemental_dice is timed inside the cast (16 to 34), not by the server's blast.
-- Nothing was seen in the game: movement, sound, first person, several casts at once and real frame cost are unchecked.
+- From right behind the caster the small hits and self effects (reroll, snare) are partly hidden by the body.
+- First person: loaded_dice and craps_table show little; the table's rim is the main sign.
+
+## Not seen
+Nothing was seen in the real game: only stills in the film tool (first person, from behind, from the front). Repo tests not run.
