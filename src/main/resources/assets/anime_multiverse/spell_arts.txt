@@ -16,3 +16,23 @@ jotunns_ice_floe ICE_FX2=zone:44 ICE_FX3=hide
 cage_of_infinite_hail ICE_FX2=zone MAGIC_CIRCLE=hide
 endless_ice_fangs ICE_FX3=hide +run@10>:46
 ultimate_ice ICE_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~-34:80
+@ wind book_wind
+tornado_fang WIND_GALE=hide WIND_TORNADO=hide +run@16*1.4:40
+spirits_hushed_dance WIND_ZEPHYR=zone SPIRIT_AURA=hide WIND_RING=hide
+gale_white_bow WIND_SLASH=hide WIND_GALE=hide +cast@40*1.4:36
+heavenly_wind_ark WIND_TORNADO=front*1.15:60 WIND_RING=hide WIND_ZEPHYR=hide
+wind_blades_shower WIND_RING=zone:52 WIND_SLASH=hide
+slicing_wind_emperor WIND_EMPEROR=cast
+slicing_wind_emperor_wintry_wind WIND_SLASH=hide +cast@20>*0.7:14
+slicing_wind_emperor_gale WIND_GALE=cast WIND_RING=hide
+slicing_wind_emperor_mountain_retreat WIND_GALE=cast FX_WIND_GUST=hide WIND_RING=hide
+slicing_wind_emperor_whirlwind WIND_TORNADO=hide +cast@14>:60
+kamaitachi +cast@24>:20 !shot
+towering_tornado WIND_TORNADO=zone
+gust_lane WIND_GALE=cast
+cutting_breeze WIND_SLASH=hide +cast@20>*0.6:14
+thiefs_wind_cloud WIND_GALE=cast
+piercing_tornado_needle WIND_GALE=cast:22 WIND_TORNADO=hide
+killing_kakara_blade WIND_SLASH=cast:14 WIND_GALE=hide WIND_RING=hide
+liable_tempest WIND_TORNADO=zone WIND_RING=hide
+ultimate_wind WIND_TORNADO=hide WIND_RING=hide +zone~s +burst~0:100

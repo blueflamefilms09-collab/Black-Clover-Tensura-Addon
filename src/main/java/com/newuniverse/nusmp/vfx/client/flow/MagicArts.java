@@ -13,8 +13,8 @@ final class MagicArts {
     private MagicArts() {}
 
     /** The name after the {@code @} in spell_arts.txt; its figures are read when the first of its spells is seen. */
-    static final Map<String, Supplier<MagicArt>> ALL = Map.ofEntries(
-        Map.entry("ice", IceSpells::new));
+    static final Map<String, Supplier<MagicArt>> ALL = Map.ofEntries(Map.entry("ice", IceSpells::new),
+        Map.entry("wind", WindSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];
@@ -23,6 +23,9 @@ final class MagicArts {
 
     /** The tick of the spell's blow ({@link MagicArt#blow}), or -1. */
     static float blow(int row, float dur) { ready(row); return SPELL[row] < 0 ? -1 : ART[row].blow(SPELL[row], dur); }
+
+    /** {@link MagicArt#lift} of a row. */
+    static float lift(int row) { ready(row); return SPELL[row] < 0 ? 1 : ART[row].lift(SPELL[row]); }
 
     static final int DARK_TICKS = 8;
     /** How dark the screen is, 0 to a quarter, {@code t} ticks after it began ({@link MagicScreen}). */

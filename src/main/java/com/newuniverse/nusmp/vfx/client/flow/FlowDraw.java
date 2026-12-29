@@ -184,7 +184,7 @@ public final class FlowDraw {
             else if (worn && id / 3 < FlowTrios.SPELLS) AT.rotateY(t * 0.03f);
             else if (id / 3 == FlowTrios.SPELLS + com.newuniverse.nusmp.vfx.SpellLooks.GODS_GAME && ctx.level.getEntity(inst.payload.followEntity()) instanceof net.minecraft.world.entity.LivingEntity god)
                 AT.rotateY(-god.yBodyRot * ((float) Math.PI / 180));                       // the painted god floats ahead of him, to the side
-            else if (!(art && worn) && !ctx.level.getBlockState(BlockPos.containing(a.x, a.y - 0.3, a.z)).isAir()) AT.translate(0, art ? 1 : 0.45f * Math.min(size, 2.5f), 0);      // sent from the ground: not half under it
+            else if (!(art && worn) && !ctx.level.getBlockState(BlockPos.containing(a.x, a.y - 0.3, a.z)).isAir()) AT.translate(0, art ? MagicArts.lift(id / 3 - FlowTrios.SPELLS - com.newuniverse.nusmp.vfx.SpellLooks.COUNT) : 0.45f * Math.min(size, 2.5f), 0);      // sent from the ground: not half under it
         }
         int nth = puff ? 9 : nth(art ? ARTS : TRIOS + id);                                         // the drawings of single spells share one count (SpellArts.MAX_AT_ONCE)
         double far = Math.min(a.distanceTo(cam), b.distanceTo(cam)) - 3 * size;

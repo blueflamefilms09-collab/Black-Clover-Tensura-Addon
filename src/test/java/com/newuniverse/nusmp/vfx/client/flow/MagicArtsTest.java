@@ -133,4 +133,14 @@ class MagicArtsTest {
         for (float t = -5; t < 30; t += 0.25f) { float d = MagicArts.dark(t, 1); assertTrue(d >= 0 && d <= 0.25f, "at " + t); if (t >= 8) assertEquals(0, d); }
         for (int row = 0; row < SpellArts.ROWS.size(); row++) { float b = MagicArts.blow(row, 74); assertTrue(b == -1 || b > 0 && b < 74); }
     }
+
+    /** An Ultimate is drawn as wide as it hits: its radius in blocks is not cut, and one that rises from the ground is not lifted off it. */
+    @Test void anUltimateKeepsItsRadius() {
+        for (int row = 0; row < SpellArts.ROWS.size(); row++) {
+            int id = (FlowTrios.SPELLS + SpellLooks.COUNT + row) * 3;
+            for (int part : new int[]{SpellLooks.ZONE, SpellLooks.BURST}) assertEquals(20, FlowTrios.size(id + part, 20, 100, 1));
+            assertEquals(4, FlowTrios.size(id + SpellLooks.CAST, 20, 100, 24));
+            assertEquals(SpellArts.ROWS.get(row).page().equals("ultimate_wind") ? 0 : 1, MagicArts.lift(row));
+        }
+    }
 }

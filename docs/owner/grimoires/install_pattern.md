@@ -1,6 +1,6 @@
 # How a new look of a magic goes into the mod
 
-Ice is the first. It is built in and **switched off**: every player still sees the old look. The next magics (Light, Luck's lightning, Sea Dragon's Nest, Sealing) take the same road: a class, a picture and lines in a table. No other code.
+Ice was the first, Wind the second. Both are built in and **switched off**: every player still sees the old look. The next magics (Light, Luck's lightning, Sea Dragon's Nest, Sealing) take the same road: a class, a picture and lines in a table. No other code.
 
 ## The switches (each player's own, `config/anime_multiverse/new-looks-client.toml`)
 | Setting | Now | What it does |
@@ -37,6 +37,8 @@ Ice is the first. It is built in and **switched off**: every player still sees t
 ## Ultimates
 `UltimateManager` keeps the cast of the page and sends its pictures under it. Drawings of a closing seal follow the foe; if the wind-up breaks off, one packet ends them. At most 10 packets more for one cast, usually 1 or 2. Self-test `magic.ultimate.art`; in the game `/multiverse ultimatetest <id> <ticks>`.
 
+A drawing of an Ultimate is sent in blocks (its radius, up to 24). A `burst` stands one block over the ground; a class whose burst rises from the ground says so with `lift(spell)` = 0 (Ultimate Wind).
+
 ## Cost
 - Network: one small packet more per cast for a page with `+` (Ice: 6 of 15 pages), to nearby players. It is sent whether or not a player has the new look on. Server: for each of these one block ray, with `>` one search for bodies along it. Nothing per tick, no entity.
 - Drawing: the heaviest Ice page has 2163 faces, the lightest 380. At most five of these drawings at once on a screen (9659 faces, a frame may have 10000); then the farthest one ends. Farther away they are thinned, past 256 blocks (Low: 96) not drawn.
@@ -46,4 +48,4 @@ Ice is the first. It is built in and **switched off**: every player still sees t
 ## Known, still to do
 - **Hits can come before the picture.** Lines and rings hurt at tick 0, the picture strikes at tick 2 to 10. A bolt may reach a near foe before the drawn one does. Changing that means changing the timing of the spell: a question for the owner.
 - `follower_magic.fsh`, line 20 (`if (d <= 0.0) discard;`) should be `d <= 0.004`: rounding leaves thin specks of pieces that are already gone. It is the shader of all magic, so it is not changed here.
-- Magics whose shared look carries a number in the seed of its effects (Sand, Mist, Magma, Explosion, Storm, Steel, Sword, and the mixed signature spells) lose it when their page gets a line and the player keeps the old look. Check these before giving them a line. Ice has none.
+- Magics whose shared look carries a number in the seed of its effects (Sand, Mist, Magma, Explosion, Storm, Steel, Sword, and the mixed signature spells) lose it when their page gets a line and the player keeps the old look. Check these before giving them a line. Ice and Wind have none.

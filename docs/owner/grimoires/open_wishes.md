@@ -8,7 +8,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 |---|---|---|
 | Small faults found while drawing | done in the code, not seen in a game | The six confirmed ones and the reported ones are repaired (`LANE_NOTES.md`, "Repaired spells"). Left: a flying picture is not cut short when the bolt meets a foe, and Magna's chain keeps its first two ends; both come with the new looks. Texts with a wrong number: `fault_numbers.md` |
 | Seal Ward Mark, Inverse Release and Key's Unlock help against a seal on yourself | not done | A sealed player cannot cast them, so the text promises too much (`quiet_spells.md`, part A). Which way to fix it is question 6 below |
-| Every magic its own look at the Wind level | partly | One line per magic in part 4. Ice is the first one built in, switched off until you say yes; how the next ones follow: `install_pattern.md` |
+| Every magic its own look at the Wind level | partly | One line per magic in part 4. Ice and Wind are built in, switched off until you say yes; how the next ones follow: `install_pattern.md` |
 | Space and time split and bend in every space cut; real spatial gates | not done | Only a draft (`drafts/magic_epic/SpaceCut`) |
 | Real slashes along the swing, not flat pictures in the air | not done in the game | New slash drawn, not wired |
 | Nacht's forms, Spirit Dives and all spell armours at the quality of the newer armours | not done | Only how long they last was changed |
@@ -69,7 +69,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 
 | Magic | In the game | Open |
 |---|---|---|
-| Wind | older look | films; your bar for the rest |
+| Wind | older look | new look built in for 19 of 28 pages, **switched off** (`newLooks.wind`), not seen in a game. Waits for your yes. Still on the old look: Yuno's four spirit forms and Saint Spirit of Zephyr (being drawn), Spirit Storm, Sylph's Breath, Swift White Hawk, Wind Veil (need code) |
 | Star | older look | rejected; the new star waits for your yes |
 | Shadow (Nacht) | flowing look | rejected; the four devils must carry it |
 | Slash, Spatial | flowing look | rejected; new slash drawn, gates not |
