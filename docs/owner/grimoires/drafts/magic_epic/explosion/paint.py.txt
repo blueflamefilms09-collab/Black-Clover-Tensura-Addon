@@ -37,4 +37,13 @@ for i in range(3):
     a=((np.abs(d)<1)&(Y<top[None,:])&~((n>.80)&(Y>.45))).astype(float); lit=.55*n+.30*(-d*.5+.5)+.22*Y; rgb=EARTH[np.digitize(rank(lit),[.34,.66,.90])]; c,A=small(rgb,a,52,190); yy=np.linspace(1,0,190)[:,None]*np.ones((1,52)); put(344+52*i,240,c,A,np.clip(.75-.5*yy+.5*(rank(noise(190,52,4,2))-.3),0,1))
 # the edge of the pressure: a low ragged roll of pale dust, 150 x 42
 W,Hh=150*S,42*S; y=1-(np.arange(Hh)+.5)/Hh; x=np.arange(W); n=rank(noise(Hh,W,3*S,9*S)); top=.28+.70*rank(noise(4,W,1,4*S))[1]; Y=y[:,None]*np.ones((1,W)); a=((Y<top[None,:])&~(n>.86)).astype(float); k=.6*n+.5*Y/top[None,:]; rgb=np.array([[92,70,46],[150,118,76],[214,184,130],[250,236,200]],float)[np.digitize(k,[.40,.70,.93])]; c,A=small(rgb,a,150,42); put(190,390,c,A,rank(noise(42,150,2,4)))
+# the flash and the pale dust once more, from their own dice, so that all other cells stay as they were
+r2=np.random.RandomState(5)
+def noise2(h,w,sy,sx): n=G(r2.rand(h,w),(sy,sx),mode='reflect'); return (n-n.min())/(n.max()-n.min())
+w=150*S; r,t=polar(w); e=.27+.17*rank(G(r2.rand(720),9,mode='wrap')[None])[0]+.10*rank(G(r2.rand(720),2.5,mode='wrap')[None])[0]*r2.choice([.3,1],720)
+for i in range(26): d=np.abs((th-r2.rand()+.5)%1-.5); e=np.maximum(e,r2.uniform(.36,.60)*np.clip(1-d/r2.uniform(.008,.045),0,1)**.8)
+for c,l,b in ((.70,.97,.030),(.955,.78,.040),(.44,.62,.022)): d=np.abs((th-c+.5)%1-.5); e=np.maximum(e,l*np.clip(1-d/b,0,1)**1.3)
+E=e[(t*720).astype(int)%720]*(1-.22*noise2(w,w,2.2*S,2.2*S)); k=r/E; a=((k<1)&~((noise2(w,w,1.6*S,1.6*S)>.70)&(k>.70)&(r>.30))).astype(float); rgb=np.where((k<.84)[...,None],[255,253,244],np.where((k<.94)[...,None],[255,214,110],[196,92,30])).astype(float); c,A=small(rgb,a,150,150); rr=np.hypot(*np.meshgrid(np.linspace(-1,1,150),np.linspace(-1,1,150))); put(190,240,c,A,np.clip(1-rr,0,1))
+for y0 in (128,184):
+    W,Hh=64*S,56*S; X,Y=np.meshgrid((np.arange(W)+.5)/W*2-1,(np.arange(Hh)+.5)/Hh*2-1); n=rank(.6*noise2(Hh,W,3*S,9*S)+.5*noise2(Hh,W,1.4*S,3.5*S)); d=np.hypot(X,Y); a=((n*.75+.62*(1-d))>.44).astype(float)*(d<.97); lit=.55*n-.38*Y+.25; T=np.array([[186,154,112],[206,176,132],[224,198,156],[240,222,186]],float); rgb=T[np.digitize(lit,[.22,.50,.80])]; c,A=small(rgb,a,64,56); o=rank(noise2(56,64,3,6)*.7+noise2(56,64,1,2)*.5-.55*np.hypot(*np.meshgrid(np.linspace(-1,1,64),np.linspace(-1,1,56)))); put(448,y0,c,A,o)
 im=Image.fromarray(kit.clip(0,255).astype(np.uint8),'RGBA'); im.save('tex/magic_kit_draft.png'); hard=im.copy(); hard.putalpha(im.getchannel('A').point(lambda q:255 if q>0 else 0)); v=Image.new('RGB',(1024,512),(150,185,235)); v.paste((92,138,56),(512,0,1024,512)); v.paste(im,(0,0),hard); v.paste(im,(512,0),hard); v.save('st/paint.png')

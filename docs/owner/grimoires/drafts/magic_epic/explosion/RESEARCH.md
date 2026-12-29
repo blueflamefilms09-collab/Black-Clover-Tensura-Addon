@@ -28,21 +28,21 @@ Fire burns on, flows, is red and gold. Explosion is over at once: white flash (1
 ## Every page its own kind of blast
 | page | kind | server | picture |
 | --- | --- | --- | --- |
-| burst_shot | thrown, small | shot 10 | spark on a smoke thread, one dry crack |
-| heat_sphere | thrown, slow | shot 12 | glowing ball that swells and bursts late |
-| grand_explosion | thrown, great | bolt 18, area 5 | a barrel-like charge, tall mushroom |
-| cluster_bomb | thrown, splitting | volley of 4 | one shell opens into four bangs |
-| powder_burst | shaped, forward | cone 6 | a flat fan of black powder smoke |
-| flash_bang | shaped, light only | nova 4, blinds | white star, no fire, a ring of dust |
+| burst_shot | thrown, small | shot 10 | a black grain on a smoke thread, one dry crack, a torn ring of dust across the way |
+| heat_sphere | thrown, slow | shot 12 | crusted ball that swells and scorches the grass, throws off its crust |
+| grand_explosion | thrown, great | bolt 18, area 5 | iron shell; three blasts on top of each other: a tower |
+| cluster_bomb | thrown, splitting | volley of 4 | four shells, five little ones hop out of each and pop |
+| powder_burst | shaped, forward | cone 6 | black powder in a fan, the fire runs through it |
+| flash_bang | shaped, light only | nova 4, blinds | no fire: the light burns a print into the grass |
 | **chain_detonation** | chained | field 4, every 10 ticks, 5 times | flagship |
-| carpet_blast | chained in a line | 5 strikes, 5 ticks apart | a row that walks away from the caster |
+| carpet_blast | chained in a line | 5 strikes, 5 ticks apart | a powder line; each blast tears up a wall of earth across the way |
 | **delayed_charge** | delayed | 40 ticks, then 4.5 | flagship |
 | **megaton_crater** | underground | nova 7 | flagship |
 | volatile_ground | underground, many | field 5.5, every 25 ticks | blisters in the turf that pop |
-| shockwave_ring | pressure only | nova 6, lifts | no fire at all: the wave and the grass |
-| blast_step | at the body | dash 7 | kick-off blast behind the feet |
-| blast_leap | at the body, down | 3.5, slow fall | blast under the soles, a hole left behind |
-| blast_ward | at the body, armour | strengthens 200 ticks | small charges strapped round the body |
-| ultimate_explosion | all of them | wind-up 150, radius 17 | silence, white, wave, mountain of smoke |
+| shockwave_ring | pressure only | nova 6, lifts | no fire: the turf itself runs out as a wave |
+| blast_step | at the body | dash 7 | blast where the feet were, dust overtakes the caster |
+| blast_leap | at the body, down | 3.5, slow fall | flat blast under the soles, an arm of smoke follows the caster up |
+| blast_ward | at the body, armour | strengthens 200 ticks | two belts of charges round the body, a spark on the cord |
+| ultimate_explosion | all of them | wind-up 150, radius 17 | six growing blasts walk together, all light is drawn into one grain, then a second sunrise and a cloud on a stem |
 
 blast_ward's answer to a blow sends no picture today; that would need code.

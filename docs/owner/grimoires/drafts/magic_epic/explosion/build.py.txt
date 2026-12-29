@@ -10,7 +10,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Explosion magic: a hard flash, a push of air that runs over the grass, black and ochre smoke, earth with weight, then silence and falling dust. */
 final class HqExplosion extends MagicArt {
-    private static final String[] PAGES = {"delayed_charge", "chain_detonation", "megaton_crater"};
+    private static final String[] PAGES = {"delayed_charge", "chain_detonation", "megaton_crater", "burst_shot", "heat_sphere", "grand_explosion", "cluster_bomb", "powder_burst", "flash_bang", "shockwave_ring", "blast_step", "blast_leap", "blast_ward", "carpet_blast", "volatile_ground", "ultimate_explosion"};
     private static final int KIT = NAMES.length - 1, WHITE = 0xFFFFFFFF;
     private static final int LOAM = 0xFF80553A, CLAY = 0xFF9A7650, ROCK = 0xFF6C6A74, SOOT = 0xFF1A1412, EMBER = 0xFFF08A1E, HOT = 0xFFFFF2CE;
     private static final float TAU = 6.2832f, PI = 3.1416f;
@@ -23,8 +23,15 @@ final class HqExplosion extends MagicArt {
     /** The two colours of the place: the sky above the horizon and the ground. The game fills them in before it draws. */
     static int sky = 0xFFABC9FF, ground = 0xFF5C8A38;
     @Override String[] pages() { return PAGES; }
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { base = 0; if (spell == 0) fuse(m, t, dur, r); else chain(m, t, dur, r); return true; }
-    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { base = 0; if (spell == 0) goes(m, t, dur, p); else crater(m, t, dur, p); return true; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
+        base = spell == 10 ? -1 : -1.5f; switch (spell) { case 3 -> crack(m, t, dur, len); case 4 -> heat(m, t, dur, len); case 5 -> lob(m, t, dur, len, 1); case 6 -> toss(m, t, dur, len); case 7 -> fan(m, t, dur, len); case 10 -> kick(m, t, dur, len); default -> { return false; } } base = 0; return true;
+    }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
+        base = 0; switch (spell) { case 0 -> fuse(m, t, dur, r); case 1 -> chain(m, t, dur, r); case 12 -> ward(m, t, dur); case 13 -> line(m, t, dur); case 14 -> blisters(m, t, dur, r); case 15 -> walk(m, t, dur); default -> { return false; } } return true;
+    }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
+        base = spell == 5 || spell == 6 ? -1 : 0; switch (spell) { case 0 -> goes(m, t, dur, p); case 2 -> crater(m, t, dur, p); case 5 -> tower(m, t, dur, p); case 6 -> popcorn(m, t, dur, p); case 8 -> print(m, t, dur, p); case 9 -> swell(m, t, dur, p); case 11 -> ride(m, t, dur, p); case 13 -> furrow(m, t, dur, p); case 15 -> dawn(m, t, dur); default -> { return false; } } base = 0; return true;
+    }
 
     // ------------------------------------------------------------------ tools
 '''

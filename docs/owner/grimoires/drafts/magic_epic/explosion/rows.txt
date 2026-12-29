@@ -1,3 +1,16 @@
 delayed_charge EXPLOSION_FX3=burst*3:38 MAGIC_CIRCLE=zone*1.6:40
 chain_detonation EXPLOSION_FX2=zone:58 MAGIC_CIRCLE=hide
 megaton_crater EXPLOSION_FX3=burst*3:60 MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide
+burst_shot +cast@24:34
+heat_sphere +cast@28:44
+grand_explosion EXPLOSION_FX1=cast EXPLOSION_FX3=burst*3:50
+cluster_bomb EXPLOSION_FX1=cast:11 MAGIC_CIRCLE_EXPLOSION=burst*5:24
+powder_burst EXPLOSION_FX1=cast:22
+flash_bang EXPLOSION_FX3=burst*3:30
+shockwave_ring EXPLOSION_FX3=burst*3:32
+blast_step EXPLOSION_FX1=cast:20
+blast_leap EXPLOSION_FX3=frontburst*3:34
+blast_ward SPIRIT_AURA=zone
+carpet_blast EXPLOSION_FX3=frontburst*3:28 +front@0.1:40
+volatile_ground EXPLOSION_FX2=zone:112
+ultimate_explosion FIRE_WILD=front!:150 FLAME_EXPLOSION=frontburst!:108 FIRE_BURST=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide
