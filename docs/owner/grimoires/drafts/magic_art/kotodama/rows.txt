@@ -14,3 +14,4 @@ cower KOTO_WORDS=cast KOTO_AURA=zone*6:50
 banish KOTO_WORDS=cast KOTO_AURA=zone*6:36 KOTO_SHATTER=burst*2
 reverse KOTO_WORDS=cast KOTO_AURA=zone*6:180
 drain KOTO_WORDS=cast KOTO_SHATTER=cast*0.5:28 +zone*4:36
+ultimate_kotodama SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220

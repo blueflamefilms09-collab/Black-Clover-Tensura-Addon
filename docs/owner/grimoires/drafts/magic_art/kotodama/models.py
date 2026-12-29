@@ -128,3 +128,14 @@ for rot in (0, 90):
 b(st, 0, 30, 0, 10, 4.4, 10, 'iron'); b(st, 0, 34, 0, 6, 2.0, 6, 'silver')
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+
+import numpy as np
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from sheet import Sheet, metal
+def silk(u, e, R):
+    q = e + .10 * np.sin(u * 5 + 1) + .04 * np.sin(u * 11); o = np.zeros(e.shape + (3,)); o[:] = R[2]
+    for lo, k in ((-.6, 3), (.05, 4), (.62, 5)): o[q > lo] = R[k]
+    o[np.abs(q + .2) < .07] = R[1]; o[np.abs(q - .42) < .05] = R[5]; o[np.abs(u) > .88] = R[1]; return o
+s = Sheet(sys.argv[1] + '/magic_kit_draft.png')
+s.env(0, silk, '07030F 140A28 2A1660 4A28A8 8A4CFF E4D8FF'); s.env(1, metal, '030207 0D0818 1D1234 34206A 8A4CFF E4D8FF'); s.env(2, metal, '1A0A40 3A1478 6A30D8 A070FF D8C4FF FFFFFF'); s.env(3, silk, '1C1A22 3A3842 66636E 8C8894 B4B0BC E8E6EE')
+H = lambda h: np.array([int(h[i:i+2], 16) for i in (0, 2, 4)], float); own = np.full((32, 32, 4), 255.); own[..., :3] = H('B088FF'); own[2:30, 2:30, :3] = H('4A24A0'); own[4:28, 4:28, :3] = H('1D1234'); own[6:26, 6:26, :3] = H('130C22'); own[4:6, 4:28, :3] = H('8A4CFF')
+s.tiles(own); s.smear('140A28 4A28A8 8A4CFF D8C4FF FFFFFF'); s.save()
