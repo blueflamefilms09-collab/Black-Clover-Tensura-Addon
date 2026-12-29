@@ -8,8 +8,9 @@ abyssal_ward DEMON_WATER_FX3=burst
 abyssal_whirlpool DEMON_WATER_FX2=zone
 hydra_of_darkneros DEMON_WATER_FX2=zone DEMON_WATER_FX1=cast DEMON_WATER_FX3=burst:24
 tide_rebirth DEMON_WATER_FX3=burst DEMON_WATER_FX2=zone
-brine_lash DEMON_WATER_FX1=cast
+brine_lash DEMON_WATER_FX1=cast:18
 drowned_chains DEMON_WATER_FX2=cast
 abyssal_ambush DEMON_WATER_FX1=cast:24
 black_deluge DEMON_WATER_FX2=zone*3:100! MAGIC_CIRCLE=hide
 depth_pressure DEMON_WATER_FX3=zone*3:32
+ultimate_demonwater DEMON_WATER_FX2=hide DEMON_WATER_FX3=hide +front~s:272
