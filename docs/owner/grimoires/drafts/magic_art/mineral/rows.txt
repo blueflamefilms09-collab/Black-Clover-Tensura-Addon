@@ -14,3 +14,4 @@ heavy_armored_titan EARTHFAM_ZONE=front:240 EARTHFAM_BURST=burst
 geode_burst EARTHFAM_CAST=cast EARTHFAM_BURST=burst
 talos_doll_army EARTHFAM_ZONE=hide MAGIC_CIRCLE=hide EARTHFAM_BURST=burst +zone:80
 colossal_ore_fist EARTHFAM_BURST=hide +front@0.1:36
+ultimate_mineral EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:232

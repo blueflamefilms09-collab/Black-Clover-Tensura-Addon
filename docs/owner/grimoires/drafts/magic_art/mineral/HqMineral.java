@@ -8,23 +8,25 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Mineral Magic, one drawing for every spell: raw many-coloured minerals in dark host rock, grown out of the body and the ground. */
-final class MineralSpells extends MagicArt {
+final class HqMineral extends MagicArt {
     private static final String[] PAGES = {"attribute_bolt", "attribute_cut", "attribute_field", "attribute_domain", "attribute_guard", "mineral_spire", "lance_volley", "laevateinn",
-        "ore_shard_shot", "mineral_assault", "ore_sight", "talos_doll", "heavy_armored_titan", "geode_burst", "talos_doll_army", "colossal_ore_fist"};
-    private static final int BOLT = 0, ROW = 1, GARDEN = 2, DOMAIN = 3, GUARD = 4, SPIRE = 5, HARPE = 6, LAEVA = 7, SHARD = 8, ASSAULT = 9, SIGHT = 10, DOLL = 11, TITAN = 12, GEODE = 13, ARMY = 14, FIST = 15;
+        "ore_shard_shot", "mineral_assault", "ore_sight", "talos_doll", "heavy_armored_titan", "geode_burst", "talos_doll_army", "colossal_ore_fist", "ultimate_mineral"};
+    private static final int BOLT = 0, ROW = 1, GARDEN = 2, DOMAIN = 3, GUARD = 4, SPIRE = 5, HARPE = 6, LAEVA = 7, SHARD = 8, ASSAULT = 9, SIGHT = 10, DOLL = 11, TITAN = 12, GEODE = 13, ARMY = 14, FIST = 15, ULTIMATE = 16;
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure TALOS = new PaintFigure("mineral_talos", KIT), SUIT = new PaintFigure("mineral_titan", KIT), KNUCKLE = new PaintFigure("mineral_fist", KIT),
         BLADE = new PaintFigure("mineral_blade", KIT), KNIFEA = new PaintFigure("mineral_harpea", KIT), KNIFEB = new PaintFigure("mineral_harpeb", KIT), KNIFEC = new PaintFigure("mineral_harpec", KIT),
         NODULE = new PaintFigure("mineral_geode", KIT);
     /** Tiles of the sheet: the five minerals and pyrite, host rock, rock with every mineral in it, ore of one mineral (8 + colour), pale quartz. */
     private static final int AZ = 0, TEAL = 1, VIO = 2, AMB = 3, ROSE = 4, BRASS = 5, HOST = 6, MIXED = 7, ORE = 8, PALE = 14;
-    private static final int[] GLOW = {0xFF3C82E8, 0xFF25B482, 0xFF9E54E4, 0xFFF2A424, 0xFFE4528C, 0xFFD8BC5C};
-    private static final int[] LIGHT = {0xFFB8E0FF, 0xFFBCFFE2, 0xFFE4C8FF, 0xFFFFEAA8, 0xFFFFD0E2, 0xFFFFF4C0};
+    private static final int[] GLOW = {0xFF3C82E8, 0xFF2AB8B0, 0xFF5C70D8, 0xFF2496C8, 0xFF54C8E4, 0xFF9CC0D0};
+    private static final int[] LIGHT = {0xFFB8E0FF, 0xFFBCFFF2, 0xFFD0D8FF, 0xFFB0ECFF, 0xFFD4F8FF, 0xFFF0FCFF};
     private static final int DUST0 = 0xFF4A4452, DUST1 = 0xFFB4ACB8, SHADOW = 0xFF100C18;
     private static final float[] B = new float[9], Q = new float[20];
     private static final int[] C = new int[4];
 
     @Override String[] pages() { return PAGES; }
+    @Override float blow(int spell, float dur) { return spell == ULTIMATE && dur > 190 ? 170 : -1; }
+    static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 
     // ------------------------------------------------------------------ parts
     /** One face of the sheet: corners are already in Q's x, y, z; a piece of tile {@code t}, lit by {@code k}. */
@@ -271,7 +273,7 @@ final class MineralSpells extends MagicArt {
         float z = 1.1f * (1 - ease(t / 6)), y = 0.3f + arc;
         if (on > 0) {
             PaintFigure.rest(); PaintFigure.bend(1, 0, 0, -0.13f); PaintFigure.bend(2, 0, 0, 0.13f);
-            float big = (1 + x / 30) * made * on;
+            float big = (1 + x / 30) * made * on * ((Math.abs(m.eye(0)) < 0.7f && Math.abs(m.eye(2)) < 0.6f) ? 0.3f + 0.7f * smooth((x - 2) / 8) : 1);
             NODULE.draw(m, x, y, z, 0.15f * big, PI / 2, t * 0.55f, -99, 99, .1f, 0xFFFFFFFF);
             m.halo(x, y, z, 1.9f * big, 1.9f * big, alpha(GLOW[VIO], 0.55f * on));
             for (int k = 0; k < 6; k++) { float a = k * TAU / 6 - t * 0.45f, q = 1.25f * big; crystal(m, k % 3 == 0 ? VIO : k % 3 == 1 ? AZ : ROSE, x - 0.2f, y + cos(a) * q, z + sin(a) * q, -0.35f, cos(a), sin(a), 0.95f * big, 0.24f * big, a); }
@@ -558,7 +560,8 @@ final class MineralSpells extends MagicArt {
         PaintFigure.bend(5, 0.02f * breath, 0, 0);                                              // torso
         PaintFigure.bend(6, -0.32f - 0.25f * stamp - 0.04f * breath, 0, 0.10f + 0.03f * breath); PaintFigure.bend(8, -0.32f - 0.25f * stamp - 0.04f * breath, 0, -0.10f - 0.03f * breath);
         PaintFigure.bend(7, -0.75f - 0.45f * stamp, 0, 0); PaintFigure.bend(9, -0.75f - 0.45f * stamp, 0, 0);
-        if (top > 0.05f) SUIT.draw(m, -0.1f, 0, 0, size, PI / 2, 0, -99, top, 0.25f, 0xFFFFFFFF);
+        if (top > 0.05f && (Math.abs(m.eye(0)) < 0.7f && Math.abs(m.eye(2)) < 0.6f)) for (int i = -1; i <= 1; i += 2) for (int k = 0; k < 3; k++) sprout(m, k, 3.2f + 0.7f * k, 0, i * (2.3f + 0.2f * k), i * 1.57f, 0.5f, (1.7f - 0.35f * k) * build * (1 - fall), 0.2f, 1);
+        else if (top > 0.05f) SUIT.draw(m, -0.1f, 0, 0, size, PI / 2, 0, -99, top, 0.25f, 0xFFFFFFFF);
         for (int i = 0, n = m.some(22, 12); i < n; i++) {                                       // rock climbing into it as it builds
             float e = clamp((t - i * 0.8f) / 9), a = i * 2.39996f + e * 2.4f; if (e <= 0 || e >= 1) continue;
             float q = mix(3.4f, 1.0f, e), s = 0.45f * (1 - e * 0.6f);
@@ -578,7 +581,7 @@ final class MineralSpells extends MagicArt {
 
     // ------------------------------------------------------------------ 15 Colossal Ore Fist: a fist as big as a house bursts past him and ploughs the lane
     private static void fist(MagicMesh m, float t, float dur) {
-        float go = smooth((t - 1) / 13), x = mix(5.6f, 14.6f, go), y = mix(-0.8f, 2.95f, ease(t / 4)), made = 0.45f + 0.55f * ease(t / 4), gone = smooth((t - dur + 12) / 9), size = 0.092f * made * (1 - gone);
+        float go = smooth((t - 1) / 13), x = mix((Math.abs(m.eye(0)) < 0.7f && Math.abs(m.eye(2)) < 0.6f) ? 9.5f : 5.6f, 14.6f, go), y = mix(-0.8f, 2.95f, ease(t / 4)), made = 0.45f + 0.55f * ease(t / 4), gone = smooth((t - dur + 12) / 9), size = 0.092f * made * (1 - gone);
         PaintFigure.rest();
         KNUCKLE.draw(m, x, y, 0, size, PI / 2, -0.06f, -99, 99, .1f, 0xFFFFFFFF);
         chips(m, 3.6f, 0, 0, 3.0f, 2.6f, 0.45f, t / 14, 14, 4, 0);
@@ -650,6 +653,7 @@ final class MineralSpells extends MagicArt {
             case TITAN -> titan(m, t, dur);
             case ARMY -> army(m, t, dur, r);
             case FIST -> fist(m, t, dur);
+            case ULTIMATE -> ultimate(m, t, dur, r);
             default -> { return false; }
         }
         return true;
@@ -676,4 +680,22 @@ final class MineralSpells extends MagicArt {
         }
         return true;
     }
+    // ------------------------------------------------------------------ Ultimate: Vein Eruption
+    /** Ore veins crawl over the whole field (0..170) and studs push up along them; at 170 every vein erupts, ring after ring, then the spikes break. */
+    private static void ultimate(MagicMesh m, float t, float dur, float r) {
+        float e = t - 170, gone = 1 - smooth((t - dur + 8) / 7), g = 0.03f, reach = ease((t - 4) / 120);
+        for (int i = 0; i < 9; i++) { float a = TAU * i / 9 + 0.2f, px = 0, pz = 0; int c = i % 5;
+            for (int j = 1; j <= 3; j++) { float q = reach * 3 - (j - 1); if (q <= 0) break; float aj = a + (j % 2 == 0 ? -0.16f : 0.16f), x = cos(aj) * r * j / 3, z = sin(aj) * r * j / 3;
+                vein(m, px, pz, x, z, g, 0.6f + 0.4f * smooth((t - 130) / 40), c, Math.min(1, q), i * 5 + j, gone * (0.7f + 0.3f * sin(t * (t > 130 ? 0.9f : 0.25f) - j))); px = x; pz = z;
+                if (q >= 1 && e < 0 && far(m, x, 0.3f, z) > 2) sprout(m, c, x, g, z, aj, 0.5f, 1.5f + 1.2f * smooth((t - 130) / 40), 0.3f, pop((t - 40 * j) / 8)); } }
+        if (e < 0) return;
+        for (int k = 0; k < 3; k++) { float b = e - 4 * k; if (b < 0) continue; int n = 6 + 3 * k; float o = r * (0.3f + 0.3f * k), up = pop(b / 4) * (1 - smooth((e - 34) / 6));
+            for (int i = 0; i < n; i++) { float a = TAU * (i + 0.5f) / n + 0.7f * k, x = cos(a) * o, z = sin(a) * o; if (far(m, x, 1.5f, z) < 2.5f) continue;
+                if (up > 0.03f) { sprout(m, (i + k) % 5, x, g, z, a, 0.18f, (7.0f - 1.3f * k) * (0.8f + 0.4f * rnd(i, k)), 0.75f - 0.12f * k, up); sprout(m, HOST, x + cos(a) * 0.6f, g, z + sin(a) * 0.6f, a, 1.0f, 1.5f, 0.3f, up); sprout(m, (i + k + 2) % 5, x - cos(a + 1.3f) * 0.6f, g, z - sin(a + 1.3f) * 0.6f, a + 2.5f, 0.7f, 2.0f, 0.22f, up);
+                    if (b < 12) glint(m, x, g + 3.5f - k, z, 1.0f, LIGHT[(i + k) % 5], sin(PI * clamp(b / 12))); }
+                if (e > 34) chips(m, x, g + 2, z, 1.6f, 1.2f, 0.3f, (e - 34) / 24, 5, i + 20 * k, g); }
+            dust(m, 0, g + 0.2f, 0, o, 0.9f, b / 24, 10, 60 + k); }
+    }
+    private static float far(MagicMesh m, float x, float y, float z) { float dx = m.eye(0) - x, dy = m.eye(1) - y, dz = m.eye(2) - z; return (float) Math.sqrt(dx * dx + dy * dy + dz * dz); }
+    private static float pop(float k) { k = clamp(k) - 1; return 1 + k * k * (2.7f * k + 1.7f); }
 }

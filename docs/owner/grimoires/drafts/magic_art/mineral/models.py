@@ -180,3 +180,17 @@ for i in range(16):
     t = np.kron(tile(i, GEMS[i] if i < 6 else None), np.ones((4, 4, 1), np.uint8)); u, v = i % 8 * 64, 384 + i // 8 * 64
     im[v:v + 64, u:u + 64] = t
 Image.fromarray(im).save(sys.argv[1] + '/magic_kit_draft.png', optimize=True)
+
+
+# ---- follow-up: the sheet built above is then pulled into one blue-teal family (run on tex/magic_kit_draft.png)
+def one_family(path="tex/magic_kit_draft.png"):
+    # mineral: the earlier draft's sheet (figure paint and tiles) pulled into one family, blue-teal crystal on dull ore
+    import numpy as np
+    from PIL import Image
+    a = np.array(Image.open(path).convert('RGBA')); h = np.array(Image.fromarray(a[..., :3]).convert('HSV')).astype(float)
+    hue, sat = h[..., 0] / 255, h[..., 1] / 255
+    new = 0.47 + 0.15 * ((hue + 0.35) % 1)                       # every mineral lands between teal and blue
+    h[..., 0] = np.where(sat > 0.25, new, 0.58) * 255
+    h[..., 1] = np.where(sat > 0.25, np.minimum(sat, 0.78), sat * 0.8) * 255
+    rgb = np.array(Image.fromarray(h.astype(np.uint8), 'HSV').convert('RGB'))
+    Image.fromarray(np.dstack([rgb, a[..., 3]])).save(path, optimize=True)

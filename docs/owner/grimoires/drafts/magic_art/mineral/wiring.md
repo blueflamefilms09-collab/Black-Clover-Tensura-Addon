@@ -1,11 +1,11 @@
 # Mineral Magic wiring
 
-Class `MineralSpells.java`; rows in `rows.txt`.
+Class HqMineral (the earlier draft's drawings, reworked). Rows in rows.txt. Picture: tex/magic_kit_draft.png: the earlier figure paint and tiles
+pulled from six rainbow colours into one family (blue-teal crystal on dull ore), as the research card asks. Figures (paint_figures, built earlier with Blender): talos, titan, fist, blade, three knives, geode.
 
-Figures (`assets/anime_multiverse/paint_figures/`, built with Blender by `models.py`, `bash build.sh`): mineral_talos, mineral_titan, mineral_fist,
-mineral_blade, mineral_harpea, mineral_harpeb, mineral_harpec, mineral_geode. Picture: `tex/magic_kit_draft.png` (figure paint, mineral tiles in its bottom two rows). No own see-through picture.
-
-The book sends EARTHFAM_BURST both for the stones at the caster's feet (castCircle, p .49 to .84) and for blows and growths: `burst()` tells them apart by strength.
+The book sends EARTHFAM_BURST both for the stones at the caster's feet and for blows and growths: burst() tells them apart by strength.
+New this round: ultimate_mineral (veins over the field 0..170, eruption at 170, one 8-tick darkening); the titan suit, the fist and the geode keep the caster's own view clearer.
+Not looked at again: the source list and the older notes below.
 
 ## Needs code
 - The lance prop's own hit bursts and the spire/garden prop's break bursts are sent from prop ticks: they keep the old look.
@@ -25,6 +25,6 @@ The colours of his minerals are not described in any of them: the palette is my 
 ## Not happy with
 - Ore Shard Shot and Geode Burst shrink fast seen from straight behind after about 8 ticks.
 - Attribute Cut and Mineral Assault run straight away from the caster, so from behind the near pieces cover the far ones.
-- Laevateinn reads colourful and a bit toy-like; its swing crosses the first-person view for a couple of ticks.
+- Laevateinn's swing crosses the first-person view for a couple of ticks.
 - Attribute Domain's short crystal armour is not drawn (only the resonance and rings).
-- First person was not viewed; movement and feel cannot be judged from stills.
+- The geode covers the middle of the caster's view for its first ticks. Movement and feel cannot be judged from stills.
