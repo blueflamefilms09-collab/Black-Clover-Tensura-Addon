@@ -625,3 +625,10 @@ sinking_dune SAND_FX2=zone MAGIC_CIRCLE=hide
 sand_cyclone SAND_FX2=zone:60
 dune_collapse SAND_FX3=zone*3:50
 ultimate_sand ASH_FORMATION=hide SAND_MAGIC=hide SAND_FX1=hide SAND_FX2=hide SAND_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
+@ beast book_beast
+bear_claw BEAST_FX1=hide BEAST_FX3=hide +slope@3.6:20
+holy_howling BEAST_FX2=hide +slope@10:30
+cheetah_charge BEAST_FX2=cast:22 BEAST_FX1=hide +zone:62
+holy_hunting BEAST_FX1=cast:24
+bogeyman BEAST_FX3=front*3:32
+lions_roar WIND_RING=hide +slope@6:26
