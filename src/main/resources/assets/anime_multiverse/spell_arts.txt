@@ -454,3 +454,22 @@ root_eruption TREE_ROOTS=zone*3:40
 mana_drinking_field TREE_DRAIN=zone*3:92
 world_tree_awakening WORLD_TREE_FX2=front*3:124
 ultimate_worldtree TREE_ROOTS=hide TREE_CANOPY=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:90
+@ time book_time
+chrono_stasis TIME_STASIS=burst*2
+grigora MAGIC_CIRCLE=zone*1.6 TIME_STASIS=burst*2
+acceleration TIME_ACCEL=zone:60
+reversal TIME_REWIND=zone
+stolen_time WIND_SLASH=cast
+chrono_anastasis TIME_CLOCK=zone
+hourglass_step TIME_REWIND=cast
+future_sight TIME_ACCEL=zone:160
+pendulum_ward TIME_CLOCK=zone*1.43
+age_breaker TIME_REWIND=cast
+moment_reprise TIME_REWIND=zone*2.73
+hourglass_storm TIME_CLOCK=zone LIGHTNING_SPEAR=zone
+stopwatch_strike TIME_REWIND=zone
+borrowed_second TIME_ACCEL=zone:40
+frozen_instant TIME_STASIS=burst*0.715
+dial_back TIME_REWIND=zone*3
+slow_hour TIME_CLOCK=zone*1.43
+chrono_anastasis_ward TIME_ACCEL=zone TIME_REWIND=burst
