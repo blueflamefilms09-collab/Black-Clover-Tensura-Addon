@@ -252,7 +252,7 @@ final class HqKotodama extends MagicArt {
     private static void clink(MagicMesh m, float x, float y, float z, float r, float e) { flash(m, x, y, z, r, e, WHITE, VIOLET, 3); burstCubes(m, x, y, z, e, 12, 9, 0.16f, 0.11f, 9); }
     /** Heal: a halo comes down over him and pale strands climb; crosses of light rise. */
     private static void mend(MagicMesh m, float t, float dur, float r) {
-        float out = clamp((t - dur + 8) / 8), in = ease(clamp(t / 8)); boolean own = own(m, 0, 0); float R = own ? 2.2f : 1.1f;
+        float out = clamp((t - dur + 8) / 8), in = ease(clamp(t / 8)); boolean own = own(m, 0, 0); float R = own ? 2.6f : 1.1f;
         for (int k = 0; k < 2; k++) { float y = G + (k == 0 ? (own ? 2.3f : 2.7f) : 0.06f); hoop(m, 0, y - (k == 0 ? 0.4f * (1 - in) : 0), 0, 0, 1, 0, R * (k == 0 ? 0.75f : 1.15f) * in, 0.02f, 6, t * 0.1f, 0.07f * (1 - out)); }
         for (int i = 0; i < 4; i++) strand(m, 0, 0, G + 0.05f, G + (own ? 1.1f : 2.5f), R, R * (own ? 0.9f : 0.55f), TAU * i / 4 + t * 0.09f, 2.4f, (own ? 0.05f : 0.09f) * (1 - out), clamp(t / 14), t, i % 2 == 0 ? 2 : 0);
         for (int i = 0, c = m.some(16, 9); i < c; i++) { float q = (t * 0.035f + rnd(i, 2)) % 1, a = TAU * i / c, d = R * (0.8f + 0.9f * rnd(i, 4)), x = cos(a) * d, z = sin(a) * d, y = G + 0.2f + 2.3f * q, s = 0.17f * sin(PI * q) * in * (1 - out); if (s < 0.02f) continue; float ex = m.eye(2) - z, ez = -(m.eye(0) - x), l = 1 / Math.max(1e-4f, far(ex, 0, ez)); ex *= l; ez *= l; block(m, x, y, z, ex, 0, ez, 0, 1, 0, s * 0.55f, s * 2, s * 0.3f, OWN, OWN, WHITE); block(m, x, y, z, ex, 0, ez, 0, 1, 0, s * 2, s * 0.55f, s * 0.3f, OWN, OWN, WHITE); }

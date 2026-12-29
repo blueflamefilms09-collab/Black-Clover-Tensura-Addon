@@ -243,10 +243,10 @@ final class HqCreation extends MagicArt {
     }
     /** Crystal Armour: plates of crystal made out of the air close on him. */
     private static void armor(MagicMesh m, float t, float dur, float r) {
-        float in = ease(clamp(t / 12)), out = clamp((t - dur + 8) / 8); boolean own = own(m, 0, 0); float far = own ? 1.55f : 0.36f, s = 0.062f; if (out < 1) { float d = mix(2.4f, far, in), y = G, spin = (1 - in) * 3 + (own ? t * 0.04f : 0);
+        float in = ease(clamp(t / 12)), out = clamp((t - dur + 8) / 8); boolean own = own(m, 0, 0); float far = own ? 2.2f : 0.36f, s = 0.062f; if (out < 1) { float d = mix(2.4f, far, in), y = G, spin = (1 - in) * 3 + (own ? t * 0.04f : 0);
             for (int i = 0; i < 2; i++) { float a = spin + (i == 0 ? 0 : PI), c = cos(a), sn = sin(a); make(m, CUIRASS, c * d * (own ? 1 : 0.25f), y + (own ? 1.15f : 0.78f), sn * d * (own ? 1 : 0.25f), c, sn, s * (1 - out), clamp(t / 10), 0.3f, 0.75f, i + 1); }
             for (int i = 0; i < 2; i++) { float a = spin + PI / 2 + i * PI, c = cos(a), sn = sin(a); make(m, PAULDRON, c * d * (own ? 1 : 1.1f), y + (own ? 1.65f : 1.35f), sn * d * (own ? 1 : 1.1f), 1, 0, s * (1 - out), clamp((t - 3) / 9), 0.2f, 0.5f, i + 5); make(m, GREAVE, c * d * 0.55f * (own ? 1 : 1.0f), y + (own ? 0.7f : 0), sn * d * 0.55f, 1, 0, s * (1 - out), clamp((t - 1) / 9), 0.18f, 0.55f, i + 9); } }
-        for (int i = 0; i < 2; i++) frame(m, 0, G + 0.04f + (own ? 0 : 1.95f * (((t * 0.04f) + i * 0.5f) % 1)), 0, own ? 1.1f : 0.55f, own ? 1.1f : 0.55f, 0.025f * in * (1 - out), t * 0.07f + i); clink(m, own ? 1.4f : 0, G + 1.0f, 0, 0.8f, t - 12); unmake(m, 0, G + 0.3f, 0, far, 1.3f, t - dur + 8, 0.09f, 18, 8, 4);
+        for (int i = 0; i < 2; i++) frame(m, 0, G + 0.04f + (own ? 0 : 1.95f * (((t * 0.04f) + i * 0.5f) % 1)), 0, own ? 2.1f : 0.55f, own ? 2.1f : 0.55f, 0.025f * in * (1 - out), t * 0.07f + i); clink(m, own ? 1.4f : 0, G + 1.0f, 0, 0.8f, t - 12); unmake(m, 0, G + 0.3f, 0, far, 1.3f, t - dur + 8, 0.09f, 18, 8, 4);
     }
     /** Wind Hawks: two hawks of wind streams are made above the hand and hunt, one high, one low. */
     private static void hawks(MagicMesh m, float t, float dur, float len) {
