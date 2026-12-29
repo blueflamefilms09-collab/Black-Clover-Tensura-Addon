@@ -91,7 +91,7 @@ A counter waits for a hit and answers it. Today these only give a small thorn (2
 Suggestion: they stay and work as cover; each gets one small effect of its own when it falls (glass cuts, wool catches falls, sand blinds).
 
 ## H. Not broken, but the text says nothing
-38 pages still have the empty text "a page of ... Magic. Summon the grimoire, chant, and release." They all do something. They are in the Explosion, Magma, Mist, Star, Storm, Sand, Poison, Beast, Blood, Creation, Copy, Illusion and Dream books. Suggestion: write real texts.
+Done: every one of these has a real text now. 38 pages had the empty text "a page of ... Magic. Summon the grimoire, chant, and release." They all do something. They are in the Explosion, Magma, Mist, Star, Storm, Sand, Poison, Beast, Blood, Creation, Copy, Illusion and Dream books.
 
 ## Questions for you
 1. Magic Jamming against a grimoire: should it (a) make every spell wait 1 second longer while it lasts, (b) shut the grimoire like a seal, or (c) stay as it is? Recommendation: (a). With (b) dozens of small spells would shut a player's magic.
