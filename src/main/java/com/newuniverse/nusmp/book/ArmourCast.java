@@ -37,7 +37,6 @@ public final class ArmourCast {
     public static boolean beforeCast(ServerPlayer p, GrimoireBook b, ManasSkillInstance i, String pageId) {
         try {
             String magic = b.magicNow().name();
-            if (p.isShiftKeyDown() && ArmourTimes.unitePage(magic, pageId) && ArmourTimes.leaveUnite(p, pageId)) return true;
             if (instruction(magic, pageId) != ArmourPolicy.Instruction.ARMOUR) return false;
             if (!ArmourRules.onlyTakesOff(ArmourState.held(p), magic, styleOf(b, i, p, magic, pageId))) return false;
             ArmourState.takeOff(p);

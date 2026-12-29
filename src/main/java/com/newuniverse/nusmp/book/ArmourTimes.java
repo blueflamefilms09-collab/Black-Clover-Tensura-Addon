@@ -6,13 +6,9 @@ import com.newuniverse.nusmp.NUSMP;
 import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
-import com.newuniverse.nusmp.shadow.UniteKind;
-import com.newuniverse.nusmp.shadow.UniteState;
 import com.newuniverse.nusmp.skill.NUSkills;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
-import io.github.manasmods.tensura.storage.TensuraStorages;
-import io.github.manasmods.tensura.util.EnergyHelper;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -108,41 +104,6 @@ public final class ArmourTimes {
         return ArmourTimeRules.over(a.getLong("T"), now, a.getInt(LIMIT));
     }
 
-    // ---------------------------------------------------------------- Nacht's Unite modes (shadow.UniteState keeps them; the times and the upkeep are the ones of every spell armour)
-    private static final String SHADOW = "SHADOW";
-    /** The share of the pool a Unite mode costs every second: what the other spell armours cost. */
-    private static final double UNITE_UPKEEP = 0.004;
-
-    static boolean unitePage(String magic, String pageId) {
-        ArmourPolicy.Entry e = SHADOW.equals(magic) && on() ? ArmourPolicy.get().entry(magic) : null;
-        return e != null && e.externalPages().contains(pageId);
-    }
-
-    public static int uniteTicks(ServerPlayer p, UniteKind kind) {
-        if (!on()) return UniteKind.TICKS;
-        return ArmourTimeRules.ticks(Table.OWN.get(SHADOW + ":unite_" + kind.id), mastery(p, SHADOW) >= ArmourTimeRules.MASTERED, read(NORMAL), read(MASTERED));
-    }
-
-    /** Sneaking and casting the page of the running mode leaves it, free. */
-    static boolean leaveUnite(ServerPlayer p, String pageId) {
-        UniteKind k = UniteState.active(p);
-        if (k == null || !pageId.startsWith("unite_" + k.id)) return false;
-        UniteState.stop(p);
-        return true;
-    }
-
-    /** Once a second while a mode runs: pays for it; false = the mana cannot. */
-    public static boolean payUnite(ServerPlayer p) {
-        var ex = on() && !p.isCreative() ? TensuraStorages.getExistenceFrom(p) : null;
-        if (ex == null) return true;
-        double max = EnergyHelper.getMaxMagicule(p), cost = max * UNITE_UPKEEP * ArmourConfig.upkeepScale(), mana = ex.getMagicule();
-        if (cost <= 0) return true;
-        if (mana < cost) return false;
-        ex.setMagicule(ArmourRules.manaAfterSecond(mana, max, cost, 0.0));
-        ex.markDirty();
-        return true;
-    }
-
     // ---------------------------------------------------------------- the text
     /** The line a spell armour's description ends with, or null for any other page. */
     public static Component line(Player p, String key) {
@@ -151,7 +112,7 @@ public final class ArmourTimes {
         ManasSkillInstance i = SkillAPI.getSkillsFrom(p).getSkill(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, part[2])).orElse(null);
         if (i == null || !(i.getSkill() instanceof GrimoireBook book)) return null;
         String magic = book.magicNow().name();
-        if (ArmourPolicy.get().forCast(magic, part[3]) == ArmourPolicy.Instruction.NONE && !unitePage(magic, part[3]) || "black_dragon_form".equals(part[3])) return null;      // that form has its own ninety seconds
+        if (ArmourPolicy.get().forCast(magic, part[3]) == ArmourPolicy.Instruction.NONE || "black_dragon_form".equals(part[3])) return null;      // that form has its own ninety seconds
         Integer own = Table.OWN.get(magic + ":" + part[3]);
         if (own != null) return Component.translatableWithFallback("anime_multiverse.armour_time.own", "Lasts at most %s, or until your mana runs out.", span(own));
         return Component.translatableWithFallback("anime_multiverse.armour_time.line", "Lasts at most %1$s, %2$s from %3$s%% mastery on (yours: %4$s%%), or until your mana runs out.",
@@ -174,13 +135,6 @@ public final class ArmourTimes {
     private static int left(CommandSourceStack src, ServerPlayer p, int set) {
         ArmourRules.Held h = ArmourState.held(p);
         String who = p.getGameProfile().getName();
-        UniteKind unite = UniteState.active(p);
-        if (h == null && unite != null) {
-            if (set > 0) UniteState.start(p, unite, set * 20, UniteState.fromOldPage(p));
-            int s = UniteState.slot(p).ticksLeft(p.level().getGameTime()) / 20;
-            src.sendSuccess(() -> Component.literal(who + ": Unite " + unite.id + ", " + s + " seconds left."), set > 0);
-            return 1;
-        }
         if (h == null) { src.sendFailure(Component.literal(who + " wears no spell armour.")); return 0; }
         CompoundTag a = p.getPersistentData().getCompound(ArmourState.KEY);
         long now = p.level().getGameTime();

@@ -147,7 +147,7 @@ LEGACY = {
 
 # The light effect that carries the look of a NONE magic that lost its armour (a VfxShape name: the magic's own zone effect, drawn small and short).
 SHIMMER_EARTH = 'EARTHFAM_ZONE'
-SHIMMER_SPECIAL = {'SANDSTONE': SHIMMER_EARTH, 'ROCK': SHIMMER_EARTH, 'RED_OCHRE': SHIMMER_EARTH, 'STONE': SHIMMER_EARTH, 'MINERAL': SHIMMER_EARTH,
+SHIMMER_SPECIAL = {'SLASH': 'SLASH_BLADES', 'SLASH': 'SLASH_BLADES', 'SANDSTONE': SHIMMER_EARTH, 'ROCK': SHIMMER_EARTH, 'RED_OCHRE': SHIMMER_EARTH, 'STONE': SHIMMER_EARTH, 'MINERAL': SHIMMER_EARTH,
                    'SWITCHING': 'WIKI_MAGIC_FIELD', 'SKIN': 'WIKI_MAGIC_FIELD', 'TONGUE': 'WIKI_MAGIC_FIELD'}
 
 DEFAULTS = {
@@ -281,15 +281,36 @@ def append_notes(policy):
     print('notes appended to', n, 'docs')
 
 
+def keep_hand_added(policy):
+    """new_pages is written by hand into the json (the pages later releases appended to a book): it stays, and so does the key order of an entry."""
+    if not os.path.exists(OUT_JSON):
+        return
+    old = json.load(open(OUT_JSON, encoding='utf-8'))['magics']
+    for key, e in policy['magics'].items():
+        was = old.get(key, {})
+        if 'new_pages' in was:
+            e['new_pages'] = was['new_pages']
+        policy['magics'][key] = {k: e[k] for k in [k for k in was if k in e] + [k for k in e if k not in was]}
+
+
+def text(policy):
+    s = json.dumps(policy, indent=1, ensure_ascii=False) + '\n'
+    return re.sub(r'"new_pages": \[[^\]]*\]', lambda m: re.sub(r'\s*\n\s*', ' ', m.group()).replace('[ ', '[').replace(' ]', ']'), s)
+
+
 def main():
     policy = build()
+    keep_hand_added(policy)
+    if '--check' in sys.argv:       # nothing is written; 1 = the json is not what the tables above give
+        same = open(OUT_JSON, encoding='utf-8').read() == text(policy)
+        print('up to date' if same else 'out of date: run tools/gen_armour_policy.py')
+        return 0 if same else 1
     if '--notes' in sys.argv:
         append_notes(policy)
         return 0
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, 'w', encoding='utf-8') as f:
-        json.dump(policy, f, indent=1, ensure_ascii=False)
-        f.write('\n')
+        f.write(text(policy))
     write_table(table_md(policy))
     kinds = {}
     for e in policy['magics'].values():

@@ -32,7 +32,7 @@ public final class UnitePages {
     private static boolean unite(GrimoireBook b, ServerPlayer p, UniteKind kind, float size) {
         b.castCircle(p, 1.3f);
         VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.SHADOW_UNITE, p, p.position().add(0, 1, 0), 0, UniteKind.TICKS, size);
-        UniteState.start(p, kind, com.newuniverse.nusmp.book.ArmourTimes.uniteTicks(p, kind));
+        UniteState.start(p, kind, UniteKind.TICKS);
         UniteAbilities.onStart(p, kind, false);
         return true;
     }
