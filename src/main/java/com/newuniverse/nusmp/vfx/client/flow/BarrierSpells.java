@@ -354,7 +354,7 @@ final class BarrierSpells extends MagicArt {
     private static void merlon(MagicMesh m, float x, float z, float w, float high, float turn, float left) {
         if (high < 0.05f) return;
         for (int i = 0; i < 2; i++) for (int k = 0; k <= 6; k++) { float a = turn + (k % 6) * TAU / 6; m.node(x + cos(a) * w, 0.02f + i * high, z + sin(a) * w, 0.5f, 0.5f, alpha(DEEP, left * (i == 0 ? 0.6f : 0.95f) * (k % 2 == 0 ? 1 : 0.7f))); } m.net(SOFT, false, 7);
-        frame(m, x, high, z, 0, 1, 0, turn, w, w * 0.98f, alpha(RIM, left), false); frame(m, x, high + 0.01f, z, 0, 1, 0, turn, w, 0.14f, alpha(PINK, left), false);
+        frame(m, x, high, z, 0, 1, 0, turn, w, w * 0.98f, alpha(RIM, left), false); if (m.detail() > 0.6f) frame(m, x, high + 0.01f, z, 0, 1, 0, turn, w, 0.14f, alpha(PINK, left), false);
     }
 
     /** Voodoo Kingdom: a greater dome with a battlement wall, four towers that rise out of the ground, an armoury of weapons hanging point down and the crown over all. */
@@ -363,7 +363,7 @@ final class BarrierSpells extends MagicArt {
         gloom(m, r * ease(t / 12), alpha(INK, 0.65f * on));
         dome(m, BIG, t, dur, r, 0x484A1C9E, 0x58200636, PINK);
         frame(m, 0, 0.05f, 0, 0, 1, 0, 0, r * ease(t / 12), 0.55f, alpha(PINK, on), false); frame(m, 0, 0.06f, 0, 0, 1, 0, PI / 6, r * 0.6f * ease(t / 16), 0.3f, alpha(HEX, on), false); frame(m, 0, 0.07f, 0, 0, 1, 0, 0, r * 0.3f * ease(t / 20), 0.2f, alpha(HOT, on), false);
-        for (int i = 0, n = 20; i < n; i++) { float a = i * TAU / n + TAU / 40; merlon(m, cos(a) * r * 0.97f, sin(a) * r * 0.97f, 0.65f, (i % 2 == 0 ? 1.6f : 0.9f) * rise, a, on); }
+        for (int i = 0, n = m.some(20, 10); i < n; i++) { float a = i * TAU / n + TAU / 40; merlon(m, cos(a) * r * 0.97f, sin(a) * r * 0.97f, 0.65f, (i % 2 == 0 ? 1.6f : 0.9f) * rise, a, on); }
         for (int i = 0; i < 4; i++) {
             float a = i * TAU / 4 + TAU / 8, x = cos(a) * r * 0.82f, z = sin(a) * r * 0.82f;
             TOWER.draw(m, x, -3.9f * (1 - rise) * 1.6f, z, 1.7f / 16, -a, 0, 0, 99, 0.3f, alpha(WHITE, on));
@@ -399,7 +399,7 @@ final class BarrierSpells extends MagicArt {
 
     /** Barrier Lattice: a honeycomb is laid over the ground from its middle; every half second a ring of cells heaves up from the middle to the rim and presses down. */
     private void lattice(MagicMesh m, float t, float dur, float r) {
-        float cr = 0.82f * Math.max(1, r / 6.2f), on = 1 - smooth((t - dur + 10) / 10);      // a wide field has larger cells, not more of them
+        float cr = 0.82f * (m.detail() < 0.6f ? 1.25f : 1) * Math.max(1, r / 6.2f), on = 1 - smooth((t - dur + 10) / 10);      // a wide field has larger cells, not more of them
         int span = (int) (r / (cr * 1.5f)) + 1;
         for (int i = -span; i <= span; i++) for (int j = -5; j <= 5; j++) {
             float x = i * cr * 1.5f, z = (j + (i & 1) * 0.5f) * cr * 1.732f, d = len(x, 0, z); if (d > r - cr * 0.4f) continue;
