@@ -1294,8 +1294,8 @@ attribute_bolt EARTHFAM_CAST=cast EARTHFAM_BURST=burst
 attribute_cut EARTHFAM_BURST=front!:36
 attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
 attribute_domain EARTHFAM_ZONE=zone*1.25:34 EARTHFAM_BURST=hide
-attribute_guard EARTHFAM_BURST=hide +zone:180
-sandstone_prison !prop EARTHFAM_CAST=cast:132 EARTHFAM_BURST=hide
+attribute_guard EARTHFAM_BURST=hide +zone~b
+sandstone_prison !prop EARTHFAM_CAST=cast:18 EARTHFAM_BURST=hide +zone~b +burst~b
 sandstone_slabs EARTHFAM_BURST=front!:160
 sandstone_sphinx EARTHFAM_BURST=frontburst
 grit_slash EARTHFAM_BURST=cast
