@@ -44,3 +44,20 @@ Flagships: withering_hex (basic, one foe), curse_workers_neighbor (Gordon, over 
 
 ## Sources
 English wiki: fandom refuses reading; used the copy in the repository (.github/wiki/curse_magic.txt, curse_warding_magic.txt, spell_aufwachen_dachs, spell_sekke_poison_lizard, spell_ash_absorbing_formation, spell_ultra_giant_bull, spell_decaying_world, spell_exploding_life). Search summaries (not the full pages) of anibase.net (Gordon, Catherine), otakusnotes.com (Gordon), sportskeeda.com and animehunch.com (Megicula's curse), epicdope.com (Asta's arms), zilliongamer.com (Catherine in the mobile game), blackclover.fandom.com (Loropechika, chapter 223). Japanese / Chinese as fallback: renote.net, gamerch.com, zh.moegirl.org.cn (Megicula's spells).
+
+## Second order: the letters and the six named pages
+**Letters.** All nine drawn large and looked at one by one. No two strokes cross or meet, so no cross, hooked cross or star can come out.
+Changed: letter 4 (it was an angular S, too near to a rune with a political past; now a sagging brow with two drips), letter 9 (read as a Latin G; now two claws turned to each other), and the big word of Withering Hex (its first form looked like the Om sign; now an arch with hanging claws).
+Left with a faint likeness to plain letters, none religious or political: 1 (n/z), 5 (n), 6 (a), 7 (3). This is a look by eye, not a check by a reader of all scripts.
+
+**What the six are built on**
+| page | from the source | our own |
+|---|---|---|
+| dwelling_poison_cloud | Gordon; a poison cloud that stays | heavy fume like porridge, three eyeless neighbours living in it |
+| effigy_curse | Gordon's dolls | the page itself (name and effect original), doll, nail, yarn |
+| aufwachen_dachs | poison badgers that home in on the foe | they wake by two knocks, hang on by the teeth, melt |
+| joyful_destructive_ash | Catherine; ash that blinds, then a blast | the empty dress of ash |
+| ash_absorbing_formation | Catherine; ash that drinks mana | sashes, writing flowing back, the train behind the caster |
+| sekke_poison_lizard | Sekke, bronze and poison, a lizard | small and vain, somersault, hangs on the nose |
+
+Not confirmed: how any of the six looks in the manga or anime (no pictures were found or used); who casts Aufwachen Dachs.

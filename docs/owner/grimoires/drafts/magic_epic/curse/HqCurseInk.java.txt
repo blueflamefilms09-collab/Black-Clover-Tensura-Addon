@@ -15,17 +15,17 @@ final class HqCurseInk {
     static float ex(MagicMesh m) { return m.eye(0); } static float ey(MagicMesh m) { return m.eye(1) - DROP; } static float ez(MagicMesh m) { return m.eye(2); }
     static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
 
-    /** Nine letters of our own: strokes as x, y pairs (x -.5 to .5, y 0 to 1, tails hang below). Hooks and hanging ends, no ring, no star, no real alphabet. */
+    /** Nine letters of our own: strokes as x, y pairs (x -.5 to .5, y 0 to 1, tails hang below). They sag, curl and claw. No stroke may cross or meet another one: so no cross, no hooked cross, no rune, no star, no sickle can come out. */
     static final float[][][] ABC = {
-        {{-.06f, 1.02f, .04f, .60f, -.02f, .14f, -.30f, -.16f}, {-.40f, .66f, .02f, .74f, .40f, .70f}, {.10f, .36f, .34f, .20f}},
-        {{.34f, .98f, -.18f, .84f, -.30f, .36f, .10f, .06f, .36f, .22f}, {.02f, .58f, .20f, .46f}},
-        {{-.34f, .94f, -.26f, .30f, -.40f, -.10f}, {.02f, .98f, .06f, .44f, -.06f, .12f}, {.36f, .88f, .30f, .20f, .44f, -.24f}},
-        {{0, 1.04f, -.04f, .52f, .06f, -.20f}, {-.02f, .62f, -.34f, .34f, -.38f, .04f}, {0, .56f, .32f, .40f, .30f, .02f}},
-        {{-.36f, .92f, .30f, .86f, -.20f, .46f, .34f, .36f, -.10f, -.12f}},
-        {{-.40f, .82f, .42f, .92f}, {-.24f, .86f, -.28f, .36f, -.18f, .10f}, {.06f, .88f, .02f, .20f, .12f, -.22f}, {.32f, .90f, .34f, .54f}},
-        {{.12f, 1.0f, -.28f, .56f, .04f, .30f, -.16f, -.18f}, {-.40f, .24f, .06f, .30f, .42f, .16f}},
-        {{-.30f, .96f, -.34f, .10f}, {.26f, 1.0f, .34f, .30f, .18f, -.22f}, {-.32f, .52f, .30f, .62f}},
-        {{-.20f, .98f, .28f, .70f, .22f, .30f, -.24f, .20f, -.34f, .52f}, {.24f, .30f, .40f, -.16f}}};
+        {{-.44f, .60f, -.22f, .92f, .04f, .70f, .04f, .34f, .26f, .14f, .46f, .40f}, {-.26f, .40f, -.34f, .12f, -.24f, -.18f}},
+        {{-.46f, .84f, -.34f, .44f, 0, .32f, .32f, .50f, .36f, .98f}, {.08f, .12f, -.04f, -.06f, .02f, -.28f}},
+        {{-.40f, .96f, -.18f, .56f, -.28f, .02f}, {.02f, .78f, .16f, .46f, .04f, .22f}, {.34f, 1.02f, .46f, .58f, .28f, -.20f}},
+        {{-.44f, .60f, -.18f, .88f, .16f, .84f, .42f, .56f}, {-.16f, .56f, .08f, .42f, -.04f, .08f}, {.32f, .30f, .24f, -.02f}},
+        {{-.44f, .24f, -.38f, .74f, -.04f, .98f, .30f, .76f, .26f, .30f, .44f, -.14f}, {-.06f, .54f, -.14f, .22f, .02f, -.08f}},
+        {{.40f, .52f, .18f, .92f, -.26f, .86f, -.40f, .46f, -.14f, .20f, .14f, .36f, .02f, .58f}, {.40f, .24f, .34f, -.20f}},
+        {{-.30f, 1.02f, -.08f, .74f, -.34f, .46f, -.30f, -.12f}, {.04f, .26f, .32f, .12f, .46f, .44f, .22f, .72f, .30f, 1.0f}},
+        {{-.46f, .74f, -.12f, .90f, .16f, .76f, .46f, .94f}, {-.36f, .40f, .02f, .54f, .38f, .34f}, {-.10f, .16f, -.02f, -.06f, -.14f, -.26f}},
+        {{-.10f, 1.02f, -.40f, .72f, -.34f, .26f, -.12f, -.06f}, {.08f, .84f, .42f, .64f, .36f, .28f, .08f, .34f}}};
     /** The page the next letters are written on: a point, the way of the line, up, and out of the page. */
     static float ox, oy, oz, ux, uy, uz, vx, vy, vz, nx, ny, nz;
     static void page(float x, float y, float z, float a, float b, float c, float d, float e, float f) { ox = x; oy = y; oz = z; ux = a; uy = b; uz = c; vx = d; vy = e; vz = f; nx = uy * vz - uz * vy; ny = uz * vx - ux * vz; nz = ux * vy - uy * vx; }
@@ -69,5 +69,7 @@ final class HqCurseInk {
         float X = (float) Math.floor(x / .125f) * .125f, Z = (float) Math.floor(z / .125f) * .125f, y = .008f + h + .0006f * (id % 17);
         n(m, X, y, Z, c); n(m, X + g, y, Z, c); n(m, X, y, Z + g, c); n(m, X + g, y, Z + g, c); m.net(SOFT, false, 2);
     }
+    /** A crumb: a small square that looks at you, the way the game throws its own. */
+    static void bit(MagicMesh m, float x, float y, float z, float s, int c) { float a = ex(m) - x, b = ez(m) - z, l = Math.max(.01f, len(a, 0, b)), X = b / l * s, Z = -a / l * s; n(m, x - X, y - s, z - Z, c); n(m, x + X, y - s, z + Z, c); n(m, x - X, y + s, z - Z, c); n(m, x + X, y + s, z + Z, c); m.net(SOFT, false, 2); }
     static void smoke(MagicMesh m, float x, float y, float z, float s, float turn, float k, int c) { if (k > 0 && k < 1) m.sprite(CLOUD, false, x, y + DROP, z, s, turn, alpha(c, .5f * sin(3.1416f * k))); }
 }

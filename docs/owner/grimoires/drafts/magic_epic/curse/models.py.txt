@@ -1,12 +1,23 @@
 import sys; sys.path.insert(0,'/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
 import spell_lib
 def ramp(s): return np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in s.split()],float)
-R['hide']=ramp('33292A 51433F 6F6055 8A7A66 A3927A BCAB8F'); R['mouth']=ramp('14060A 220A10 340F18'); R['nail']=ramp('2A1A18 4A3A30 6E5C46')
+R['hide']=ramp('2C282B 474345 63605E 7D7976 96918A AEA89D'); R['turf']=ramp('1E120C 2E1C12 422A1A 583A24 6E4A2E 86603E'); R['slime']=ramp('08060A 140E16 221723 332333 4A3644 7A7450'); R['stripe']=ramp('5A5140 857A60 AEA484 CFC7A6 ECE6CC'); R['claw']=ramp('5A5040 8E8264 BDB08A E4DAB4')
+R['bronze']=ramp('22140E 3E2616 603E1F 86592C B08244 E4C07A'); R['goo']=ramp('0C0A0E 181420 2A2030 44344A'); R['sack']=ramp('3A2C20 5C4832 80684A A08864 BCA680 D4C29C'); R['yarn']=ramp('2A0A12 4A1220 6E1C2E 8E3040'); R['button']=ramp('14100E 2A2220 4A3E38 8A7A68'); R['rust']=ramp('16110F 2A1F1B 43302A 5E4336 7E5A44 A88A70')
+R['mouth']=ramp('14060A 220A10 340F18'); R['nail']=ramp('2A1A18 4A3A30 6E5C46')
 WINE=np.array((86,15,32),float); PLUM=np.array((96,62,74),float); OCH=np.array((150,121,42),float)
 base=spell_lib.paint
+def art_top(f): return f['art']=='sod'
 def paint(f,light):
     """old skin with bruises: plum in the middle, dirty yellow round it, and rows of scratches that could be writing"""
     out=base(f,light)
+    if f['mat']=='turf':      # a sod: grass on top, a green fringe that hangs over dark earth, wet and stony underneath
+        h,w=light.shape; g=seed(f['id'],'t'); y,x=np.mgrid[0:h,0:w]; k=(.5+.65*light)[...,None]; q=lambda s:np.array([[int(c[i:i+2],16) for i in (0,2,4)] for c in s.split()],float)
+        gr=q('2E4A1C 3E6226 4F7A30 63903C 7AA54A'); ea=q('20130C 301D12 432A1A 57391F 6B4A2C'); wet=q('3A1C14 4E281C 623526 754430 8A563C')
+        n=(noise(g,h,w,4)*.8+g.random((h,w))*.2); pick=lambda r,v:r[np.clip((v*len(r)).astype(int),0,len(r)-1)]
+        if f['side']=='top': return pick(gr,n)*k
+        if f['side']=='bottom':
+            o=pick(wet,n)*k; o=np.where((g.random((h,w))>.99)[...,None],np.array((196,168,132.)),o); o=np.where((noise(g,h,w,2)>.86)[...,None],np.array((22,10,10.)),o); return o
+        o=pick(ea,n)*k; fr=(2.6+2.4*g.random(w)).astype(int); o=np.where((y<fr[None,:])[...,None] if art_top(f) else False,pick(gr,n*.8)*k,o); return o
     if f['mat']!='hide' or min(out.shape[:2])<4: return out
     h,w=light.shape; g=seed(f['id'],'b'); y,x=np.mgrid[0:h,0:w]; n=noise(g,h,w,7); k=(.55+.6*light)[...,None]
     out=np.where((n>.62)[...,None],out*.45+OCH*k*.55,out); out=np.where((n>.72)[...,None],PLUM*k,out)
@@ -33,4 +44,44 @@ model('cu_hand'); b=bone('palm',-1,0,0,0); box(b,0,-.8,2.2,4.6,1.6,4.8,H)
 for k in range(4):
     x=-1.75+1.17*k; l=(3.0,3.9,3.7,2.8)[k]; p=bone('f%d'%k,b,x,0,4.4); box(p,x,-.55,4.4+l/2,.95,1.1,l,H); t=bone('t%d'%k,p,x,0,4.4+l); box(t,x,-.45,4.4+l*1.42,.8,.9,l*.86,H); box(t,x,-.3,4.4+l*1.95,.7,.6,1.1,'nail')
 p=bone('thumb',b,2.2,0,1.4); box(p,3.2,-.55,3.0,1.0,1.1,3.6,H,rot=(0,24,0))
-finish(sys.argv[1],'magic_kit_draft',256)
+# a strip of sod: ten pieces that lie on along +z, each a joint, grass on top; rough lumps of earth stand out at the edges
+rn=np.random.default_rng(5); model('cu_turf'); b=-1
+for k in range(10):
+    b=bone('s%d'%k,b,0,0,5*k); w=(13,15,12,16,13,15,11,13,9,6)[k]; x=(0,.8,-.6,.4,-1,.6,0,-1.2,.8,0)[k]; n0=len(F)
+    box(b,x,-4.6,5*k+2.6,w,4.8,6.6,'turf',art='sod'); 
+    if k<9: F[n0:]=[f for f in F[n0:] if f['side'] not in ('front','back')]
+    if k%2:
+     s=(1,-1)[k//2%2]; n0=len(F); box(b,x+s*(w/2+.4),-4.2,5*k+1.5+2*rn.random(),2.6+2*rn.random(),3.0,3.4,'turf',rot=(0,20*s,8*s)); F[n0:]=[f for f in F[n0:] if f['side']!=('left' if s>0 else 'right')]
+    else:
+     s=(1,-1)[k//2%2]; n0=len(F); box(b,x-s*(w*.28),-6.0,5*k+2.6,3.2+2*rn.random(),1.8,3,'turf',rot=(0,15*k,0)); F[n0:]=[f for f in F[n0:] if f['side']!='top']
+# badger of poison: long low body, striped wedge of a head, claws; drips hang under it
+model('cu_badger'); S='slime'; r=bone('body',-1,0,8,0); box(r,0,4.6,-3.4,11,8,9,S,rot=(4,0,0)); box(r,0,4.4,4,9.6,7.4,8,S,rot=(-3,0,0)); box(r,0,12.0,-2,6.5,1.6,11,S); 
+for i,(a,c,l) in enumerate(((-3.6,-5,2.6),(3.2,-1,3.4),(-2.6,3,2.8),(3.8,6,2.2))): box(r,a,4.8-l,c,1.3,l+.6,1.3,S)
+h=bone('head',r,0,9,8); box(h,0,5.2,10.6,8,6.4,6,'stripe'); box(h,0,5.4,15,5.2,4.2,4.4,'stripe'); mirror(lambda s:box(h,s*2.4,7.4,11.8,1.9,4.7,7.0,S)); mirror(lambda s:box(h,s*1.8,7.2,15.4,1.3,2.8,3.8,S)); box(h,0,4.8,10.6,8.4,1.6,6.4,S); mirror(lambda s:box(h,s*3.4,11.0,8.8,2,2,1.4,S)); box(h,0,7.6,17.2,2.2,1.6,1,'button'); mirror(lambda s:box(h,s*3.2,9.0,13.6,.8,1.1,1.2,'yarn'))
+j=bone('jaw',h,0,6,10); box(j,0,3.8,13,4.6,1.6,7.4,S); mirror(lambda s:box(j,s*1.7,5.2,16,.8,1.8,.8,'claw')); mirror(lambda s:box(h,s*2.0,3.9,16.6,.8,1.8,.8,'claw'))
+for nme,x,z in (('fr',4.2,5.5),('fl',-4.2,5.5),('br',4.4,-5),('bl',-4.4,-5)):
+    q=bone(nme,r,x,6,z); box(q,x,0,z,3.2,6.6,3.6,S); box(q,x,0,z+2.6,3.4,1.5,2.4,'claw')
+q=bone('tail',r,0,10,-7.6); box(q,0,8.6,-10.4,3.4,3,6,S,rot=(18,0,0))
+# the doll: a sack with a head too big, one button for an eye, a sewn mouth; arms and legs of different length
+model('cu_doll'); K0='sack'; r=bone('body',-1,0,5,0); box(r,0,4.6,0,6,7,4,K0); box(r,.6,6,2.1,2.6,3.2,.4,'yarn'); box(r,0,4.2,0,6.8,1.2,4.6,'button')
+h=bone('head',r,0,11.4,0); box(h,.3,11.2,0,8.6,7.4,6.6,K0,rot=(0,0,-5)); box(h,-2,14.4,3.4,2.4,2.4,.7,'button'); box(h,2.3,14.8,3.4,1.6,.8,.5,'yarn'); 
+for i in range(4): box(h,-2.2+1.5*i,12.4+.35*(i%2),3.4,.7,1.4,.5,'yarn')
+for i in range(5): box(h,-3+1.5*i,18.0,-.4+(i%2),1.1,2.2+1.3*(i%3),1.1,'yarn',rot=(8*(i%3)-8,0,14*(2-i)))
+q=bone('armR',r,3.2,10.6,0); box(q,4.2,4.0,0,2.2,7,2.2,K0); box(q,4.2,3.0,0,2.6,1.4,2.6,'yarn'); q=bone('armL',r,-3.2,10.6,0); box(q,-4.2,5.6,0,2.4,5.4,2.4,K0)
+q=bone('legR',r,1.7,5,0); box(q,1.7,.4,0,2.4,4.8,2.6,K0); q=bone('legL',r,-1.7,5,0); box(q,-1.7,-1.2,.2,2.2,6.2,2.4,K0); box(q,-1.7,-1.4,.6,2.8,1.4,3.4,'button')
+# a nail as long as a tree is thick: crooked, square, rusty; its point is at 0
+model('cu_pin'); r=bone('nail',-1,0,0,0); y=0; x=0
+for i,(w,l,t) in enumerate(((1.0,5,3),(2.0,7,-2),(3.0,9,4),(3.8,10,-3),(4.4,10,3))): box(r,x,y,0,w,l+.8,w,'rust',rot=(0,0,t),at=(x,y,0)); x-=math.sin(math.radians(t))*l; y+=math.cos(math.radians(t))*l
+box(r,x,y,0,9.4,2.6,8.6,'rust',rot=(6,0,-7)); box(r,x+.5,y+2.2,.3,6.2,1.4,5.6,'rust',rot=(6,20,-7)); box(r,x,y-4.5,0,5.4,1.2,5.4,'yarn',rot=(0,10,9)); box(r,x,y-6.2,0,5.2,1.0,5.2,'yarn',rot=(0,-6,-8))
+# the lizard: bronze plates, black goo on its back, two wings that are only there to look good
+model('cu_lizard'); Z='bronze'; r=bone('body',-1,0,3.2,0); box(r,0,2.0,1.8,5.4,3.4,6.2,Z); box(r,0,2.1,-3.2,4.6,3.0,5.4,Z); box(r,0,5.2,.4,3.8,1.0,8.4,'goo')
+for i in range(5): box(r,0,5.8,4-2.2*i,1.0,1.6-.2*(i%2),1.2,'goo',rot=(-14,0,0))
+for i,(a,c) in enumerate(((2.5,3),(-2.6,.6),(2.3,-3.6),(-2.2,-2.6))): box(r,a,3.0-1.0*(i%2),c,.7,2.8,.9,'goo')
+h=bone('head',r,0,4,4.6); box(h,0,3.2,6.6,5.6,3.6,4.4,Z); box(h,0,3.6,9.8,4.4,2.4,3.2,Z); mirror(lambda s:box(h,s*2.3,5.8,6.8,1.9,2.0,1.9,'stripe')); mirror(lambda s:box(h,s*2.7,6.3,7.4,1.0,1.0,1.1,'button')); box(h,.2,7.0,4.8,2.6,2.6,2.0,'stripe',rot=(-24,0,10)); box(h,.8,9.0,4.0,1.6,2.0,1.4,'stripe',rot=(-40,0,14))
+j=bone('jaw',h,0,3.6,5.4); box(j,0,2.2,8.4,4.2,1.3,6.0,Z); box(j,0,3.4,11,3.0,.8,.8,'claw')
+for nme,x,z in (('fr',2.8,3.4),('fl',-2.8,3.4),('br',2.6,-3.8),('bl',-2.6,-3.8)):
+    s=1 if x>0 else -1; q=bone(nme,r,x,3.4,z); box(q,x+s*1.5,2.2,z,3.6,1.5,1.7,Z); box(q,x+s*3.0,0,z,1.4,2.8,1.5,Z); box(q,x+s*3.3,0,z+.9,2.4,.7,2.4,'claw')
+t=bone('t1',r,0,3.6,-5.6); box(t,0,2.4,-7.8,3.4,2.4,4.8,Z); t2=bone('t2',t,0,3.6,-10); box(t2,0,2.8,-12,2.4,1.7,4.6,Z); t3=bone('t3',t2,0,3.6,-14); box(t3,0,3.1,-15.8,1.4,1.1,4.4,Z)
+for s,nme in ((1,'wr'),(-1,'wl')):
+    q=bone(nme,r,s*1.8,5.6,1); box(q,s*2.2,5.6,.6,.8,4.6,1.6,Z,rot=(0,0,-s*28)); box(q,s*4.0,7.4,-1.2,.7,3.4,3.4,Z,rot=(-20,0,-s*30)); box(q,s*3.4,6.2,-2.0,.6,2.4,2.6,Z,rot=(-34,0,-s*24))
+finish(sys.argv[1],'magic_kit_draft',512)
