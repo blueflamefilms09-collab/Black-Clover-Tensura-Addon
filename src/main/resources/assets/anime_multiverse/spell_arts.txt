@@ -171,19 +171,6 @@ cinder_jab FIRE_BURST=cast
 prison_kill_buckshot FLAME_TRAIL=cast!:36
 flame_lightning_explosive_cannon FIRE_SPEAR=cast:34
 ultimate_fire FLAMEFX_ZONE=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide +zone~s +zone~0:60
-@ ash book_ash
-ash_bullets ASH_FX1=cast ASH_FX3=burst
-ash_snare_trap ASH_FORMATION=zone:40 ASH_FX2=hide ASH_FX3=zone:80
-counter_trap_magic ASH_FORMATION=zone*2.222:60 ASH_FX2=hide ASH_FX3=hide FX_SPIRIT_NOVA=cast*1.875:28
-pitfall_trap ASH_FX2=zone*1.818:40 ASH_FX3=zone*1.786:80 MAGIC_CIRCLE_EXPLOSION=hide
-mine_trap ASH_FX2=zone*1.636:40 ASH_FX3=zone*2.5:30 MAGIC_CIRCLE_EXPLOSION=hide
-ash_absorbing_formation ASH_FX2=zone*1.5
-revelation_of_the_cowardly ASH_FX3=zone*32:44
-ash_lash ASH_FX1=cast
-ash_step ASH_FX1=cast
-ash_barricade EARTH_SPIKES=front*1.25:160
-ash_sentinels MAGIC_CIRCLE=hide ASH_FX3=hide +zone*3.5:100
-ultimate_ash ASH_FX2=hide ASH_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
 @ cherry_blossom book_cherry_blossom
 cherry_blossom_strike CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24:36 +run@24>*0.5:28
 razor_petal_stream CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24>:42
@@ -785,3 +772,23 @@ liquid_metal_tide MERCURY_FX1=cast:28
 mercury_vortex MAGIC_CIRCLE=hide MERCURY_FX2=zone*2.5:36
 silver_wing_barrage MERCURY_SPEAR=cast:22 MAGIC_CIRCLE_EXPLOSION=burst +cast@20*2:12
 ultimate_mercury MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide MERCURY_FX2=hide MERCURY_FX3=hide MERCURY_DOME=hide +zone~s +zone~0:78
+@ ash book_ash
+ash_bullets ASH_FX1=cast ASH_FX3=burst
+ash_snare_trap ASH_FORMATION=zone:40 ASH_FX2=hide ASH_FX3=zone:80
+counter_trap_magic ASH_FORMATION=zone*2.222:60 ASH_FX2=hide ASH_FX3=hide FX_SPIRIT_NOVA=cast*1.875:28
+pitfall_trap ASH_FX2=zone*1.818:40 ASH_FX3=zone*1.786:80 MAGIC_CIRCLE_EXPLOSION=hide
+mine_trap ASH_FX2=zone*1.636:40 ASH_FX3=zone*2.5:30 MAGIC_CIRCLE_EXPLOSION=hide
+ash_absorbing_formation ASH_FX2=zone*1.5
+revelation_of_the_cowardly ASH_FX3=zone*32:44
+ash_lash ASH_FX1=cast
+ash_step ASH_FX1=cast
+ash_barricade EARTH_SPIKES=front*1.25:160
+ash_sentinels MAGIC_CIRCLE=hide ASH_FX3=hide +zone*3.5:100
+ash_storm ASH_FX3=zone*3
+ash_cloud ASH_FX2=zone*1.5
+cinder_rain ASH_FX1=cast:26 MAGIC_CIRCLE_EXPLOSION=burst:20
+smothering_ash ASH_FX1=cast:20
+smoldering_ground MAGIC_CIRCLE=zone*1.6 ASH_FX2=hide
+cursed_ash ASH_FX1=cast ASH_FX3=zone*2.222
+ash_shroud ASH_FX3=zone*2:74
+ultimate_ash ASH_FX2=hide ASH_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
