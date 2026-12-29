@@ -63,17 +63,6 @@ final class VeilAMoves {
         if (k <= 0.01f) return;
         m.sprite(SOFT, false, x, y, z, r, 0, alpha(body, 0.85f * k)); m.sprite(SOFT, true, x, y, z, r * 0.72f, 0, alpha(lit, 0.8f * k)); m.sprite(SOFT, true, x, y, z, r * 0.3f, 0, alpha(WHITE, 0.75f * k));
     }
-    /** Tongues of light that shoot out of a place and stay rooted in it, {@code flat} 0 all round .. 1 only upward; body and light. */
-    private static void rays(MagicMesh m, float x, float y, float z, int n, float to, float half, float flat, int salt, int body, int lit, float k) {
-        if (k <= 0.01f) return;
-        for (int i = 0; i < n; i++) {
-            float a = TAU * (i + 0.35f * rnd(i, salt)) / n, e = mix(-0.25f, 1.25f, rnd(i, salt + 1)) * (1 - flat) + flat * (0.55f + 0.7f * rnd(i, salt + 1)), l = to * (0.7f + 0.5f * rnd(i, salt + 2)), c = cos(e), X = cos(a) * c, Y = sin(e), Z = sin(a) * c;
-            for (int b = 0; b < 2; b++) {
-                for (int j = 0; j < 5; j++) { float g = j / 4f, r = 0.12f + l * g; m.point(x + X * r, Math.max(0.05f, y + Y * r - 0.10f * r * r / Math.max(1, l)), z + Z * r, half * (b == 0 ? 1 : 0.6f) * (0.25f + 2.1f * g * (1 - g) + 0.12f * (1 - g)) * (0.5f + 0.5f * k), alpha(b == 0 ? body : lit, k * (j == 4 ? 0.1f : b == 0 ? 1 : 0.45f))); }
-                m.ribbon(RIBBON, b == 1, 1, 0);
-            }
-        }
-    }
     /** A firm round disc that faces you. */
     private static void disc(MagicMesh m, float x, float y, float z, float r, int argb) {
         if (r <= 0.004f) return;
@@ -101,11 +90,10 @@ final class VeilAMoves {
     private static final float[] PS_NOCK = @N:petal_shot:0:9@;
     private static final float[] PS_HIT = {14, 15.5f, 17, 18.5f, 20};
     private static void petals(MagicMesh m, float t) {
-        if (t > 1.5f && t < 10.2f) {                                             // the bud: five rolled petals held together by their calyx
-            float fly = clamp((t - 8) / 2.2f), grow = smooth((t - 1.5f) / 2.5f), open = 0.03f + 0.09f * fly, sc = 0.56f * grow + 0.16f * fly;
+        if (t > 1.5f && t < 10.2f) {                                             // five arrows, each one rolled petal, lie on the string in one bundle
+            float fly = clamp((t - 8) / 2.2f), grow = smooth((t - 1.5f) / 2.5f), open = 0.03f + 0.09f * fly, sc = 0.54f * grow + 0.18f * fly;
             at(PS_NOCK, Math.min(t, 8), p); float z = p[2] + 2.4f * fly;
-            for (int i = 0; i < 5; i++) { float a = TAU * i / 5 + 0.3f + fly, c = cos(a), e = sin(a); along(m, ROLLED, p[0] + c * open, p[1] + e * open, z, c * (0.10f + 0.5f * fly), e * (0.10f + 0.5f * fly), 1, a, sc, 1.5f, -99, 99, 0, 0, 0); }
-            along(m, PEONY, p[0], p[1], z + 0.10f, 0, 0, 1, fly, 0.42f * grow, 0.7f + 0.8f * fly, -99, 0.42f, 0, 0, smooth((fly - 0.7f) / 0.3f));
+            for (int i = 0; i < 5; i++) { float a = TAU * i / 5 + 0.3f + fly, c = cos(a), e = sin(a); along(m, ROLLED, p[0] + c * open, p[1] + e * open, z, c * (0.05f + 0.5f * fly), e * (0.05f + 0.5f * fly), 1, a, sc, 1.05f, -99, 99, 0, 0, 0); }
             if (t > 4) puff(m, p[0], p[1], z + 0.75f, 0.34f + 0.7f * fly, 0xFF8E1245, 0xFFFF8FB8, 0.55f * smooth((t - 4) / 3));
         }
         int n = Math.max(1, m.places < 0 ? 3 : m.foes());
@@ -114,16 +102,16 @@ final class VeilAMoves {
             if (t < 9.6f || tail >= 1) continue;
             foe(m, i, 8); float a = TAU * i / 5 + 1.5708f, rx = cos(a) * 3.4f, ry = sin(a) * 2.6f + 1.0f;
             for (int j = 0; j < 7; j++) {                                        // its trail: a broad rose band that thins out backwards
-                float v = Math.max(0, u - 0.34f * (1 - tail) * (6 - j) / 6f); curve(v, rx, ry); m.point(d[0], d[1], d[2], 0.05f + 0.27f * j / 6f * (1 - tail), alpha(blend(0xFF6E0E38, 0xFFE0487E, j / 6f), (0.2f + 0.8f * j / 6f) * (1 - tail)));
+                float v = Math.max(0, u - 0.34f * (1 - tail) * (6 - j) / 6f); curve(v, rx, ry); m.point(d[0], d[1], d[2], 0.03f + 0.17f * j / 6f * (1 - tail), alpha(blend(0xFF6E0E38, 0xFFE0487E, j / 6f), (0.2f + 0.8f * j / 6f) * (1 - tail)));
             }
             m.ribbon(RIBBON, false, 1, -t * 0.1f);
             if (u >= 1) continue;
             curve(u, rx, ry); float x = d[0], y = d[1], z = d[2]; curve(Math.min(1, u + 0.03f), rx, ry); s[0] = d[0] - x; s[1] = d[1] - y; s[2] = d[2] - z;
             if (u > 0.97f) { curve(u - 0.05f, rx, ry); s[0] = x - d[0]; s[1] = y - d[1]; s[2] = z - d[2]; }
             float l = Math.max(1e-3f, len(s[0], s[1], s[2])), sc = 0.72f + 0.38f * smooth(u * 3);
-            along(m, ROLLED, x - s[0] / l * 1.7f * sc, y - s[1] / l * 1.7f * sc, z - s[2] / l * 1.7f * sc, s[0], s[1], s[2], t * 0.5f, sc, 1.35f, -99, 99, 0, 0, 0);
+            along(m, ROLLED, x - s[0] / l * 2.2f * sc, y - s[1] / l * 2.2f * sc, z - s[2] / l * 2.2f * sc, s[0], s[1], s[2], t * 0.5f, sc * 1.05f, 0.95f, -99, 99, 0, 0, 0);
         }
-        for (int k = 0; k < Math.min(n, 4); k++) {                               // where they hit each unrolls to a thick petal; all five close round the foe, then the blossom bursts open
+        for (int k = 0; k < Math.min(n, 5); k++) {                               // where they hit each unrolls to a thick petal; they fold round the foe like a rose, one over the edge of the next, burst a hand wide open and stay
             float first = PS_HIT[k], last = first; for (int i = k; i < 5; i += n) last = PS_HIT[i];
             if (n > 1) last = Math.max(last, first + 3.5f);
             if (t < first) continue;
@@ -131,20 +119,16 @@ final class VeilAMoves {
             for (int i = 0; i < 5; i++) {
                 float born = n == 1 ? PS_HIT[i] : first + i * 0.35f, g = clamp((t - born) / 2.2f);
                 if (g <= 0) continue;
-                float a = TAU * i / 5 + 0.5f, lean = mix(mix(0.75f, -0.10f, smooth(g)), 0.80f + 0.10f * (i % 2) + 0.05f * sin(t * 0.3f + i), open) + 0.75f * smooth(old), big = n == 1 ? 1.12f : 0.9f;
-                put(m, PETAL, x + sin(a) * 0.28f, y + 0.03f - 0.25f * old, z + cos(a) * 0.28f, a, lean, big * (0.35f + 0.65f * ease(g)) * (1 + 0.12f * span(t, last + 0.8f, last + 2, last + 3, last + 6)), 0.18f + 0.82f * smooth(g * 1.3f), -99, 99, 0.45f * (1 - g) + 0.35f * span(t, last + 0.4f, last + 1.2f, last + 1.8f, last + 4), 0xFFFFB4CC, smooth((old - 0.35f) / 0.65f));
+                float a = TAU * i / 5 + 0.5f, lean = mix(mix(0.75f, -0.30f, smooth(g)), 0.10f + 0.06f * (i % 2) + 0.03f * sin(t * 0.3f + i), open) + 0.30f * span(t, last + 0.8f, last + 2, last + 2.6f, last + 7) + 0.35f * smooth(old), big = n == 1 ? 1.02f : 0.88f;
+                put(m, PETAL, x + sin(a) * 0.28f, y + 0.03f - 0.25f * old, z + cos(a) * 0.28f, a + 0.38f, lean, big * (0.35f + 0.65f * ease(g)) * (1 + 0.12f * span(t, last + 0.8f, last + 2, last + 3, last + 6)), 0.18f + 0.82f * smooth(g * 1.3f), -99, 99, 0.45f * (1 - g) + 0.35f * span(t, last + 0.4f, last + 1.2f, last + 1.8f, last + 4), 0xFFFFB4CC, smooth((old - 0.35f) / 0.65f));
             }
-            if (n == 1 && open > 0 && old < 1) for (int i = 0; i < 5; i++) {      // the inner petals of the blossom
-                float a = TAU * (i + 0.5f) / 5 + 0.5f; put(m, PETAL, x + sin(a) * 0.2f, y + 0.06f - 0.25f * old, z + cos(a) * 0.2f, a, 0.30f * open + 0.9f * smooth(old) + 0.04f * sin(t * 0.33f + i * 2), 0.88f * open, 0.92f, -99, 99, 0.30f * (1 - open) + 0.10f, 0xFFFFB4CC, smooth((old - 0.35f) / 0.65f));
+            if (n == 1 && open > 0 && old < 1) for (int i = 0; i < 5; i++) {      // a second fold stays shut round the foe
+                float a = TAU * (i + 0.5f) / 5 + 0.5f; put(m, PETAL, x + sin(a) * 0.2f, y + 0.06f - 0.25f * old, z + cos(a) * 0.2f, a + 0.5f, -0.34f * open + 0.45f * smooth(old) + 0.03f * sin(t * 0.33f + i * 2), 0.76f * open, 0.92f, -99, 99, 0.30f * (1 - open) + 0.06f, 0xFFFFB4CC, smooth((old - 0.35f) / 0.65f));
             }
-            if (open > 0 && old < 1) along(m, BLOOM, x, y + 0.12f - 0.4f * old, z, 0, 1, 0, 0.4f, (n == 1 ? 2.0f : 1.6f) * (0.4f + 0.6f * open) * (1 - 0.3f * old), 0.45f + 0.55f * open, -99, 99, 0.25f * (1 - open), 0xFFFF9CC0, smooth((old - 0.35f) / 0.65f));
             for (int i = 0; i < 5; i++) if (i % n == k) { float b = t - PS_HIT[i], a = TAU * i / 5 + 0.5f; if (b >= 0 && b < 4) puff(m, x + sin(a) * 0.9f, y + 1.3f, z + cos(a) * 0.9f, 0.6f + 0.35f * b, 0xFFA3164E, 0xFFFF7FA8, 1 - b / 4); }
             float b = t - last - 0.8f;
             if (b > 0 && b < 9) {
                 float on = 1 - smooth(b / 9); puff(m, x, y + 1.5f, z, 1.4f + 2.2f * ease(b / 3), 0xFFC01C58, 0xFFFF9C7A, on * 0.6f);
-            }
-            if (t > last + 1 && old < 1) for (int i = 0; i < 6; i++) {            // gold stamens stand in the heart of it
-                float a = TAU * i / 6 + 0.2f, h = 0.95f * open * (1 - old), X = x + sin(a) * 0.34f, Z = z + cos(a) * 0.34f; m.point(X, y + 0.1f, Z, 0.05f, 0xFF9A5A12); m.point(X + sin(a) * 0.14f, y + h * 0.6f, Z + cos(a) * 0.14f, 0.05f, 0xFFD8931F); m.point(X + sin(a) * 0.42f, y + h, Z + cos(a) * 0.42f, 0.13f, 0xFFFFC23C); m.ribbon(MOON, false, 1, 0);
             }
         }
     }
@@ -218,38 +202,43 @@ final class VeilAMoves {
                 }
             }
         }
-        float X = px + wind; int gold = 0xFFFFC58A;
+        float X = px + wind; int gold = 0xFFFFBCB4;
         put(m, BUSH, px, -0.3f * (1 - pot), pz, 1.2f, wind, sc * (0.4f + 0.6f * pot), 1, -99, mix(0.96f, 3.4f, grow), 0.5f * (1 - smooth((t - 1) / 3)) + 0.5f * end, gold, smooth(end * 1.5f - 0.5f));
         for (int i = 0; i < 5; i++) {                                            // one after the other they open
             float born = 10.5f + i * 1.6f, bud = smooth((t - born + 2.2f) / 2.2f), open = ease((t - born) / 3.6f) * (1 - 0.8f * smooth((t - 41 - i * 0.7f) / 6)), c = cos(1.2f), e = sin(1.2f), ox = ROSE[i * 3], oy = ROSE[i * 3 + 1], oz = ROSE[i * 3 + 2];
             if (bud <= 0) continue;
             float rx = X + (ox * c + oz * e) * sc, ry = oy * sc - 0.18f, rz = pz + (oz * c - ox * e) * sc, dx = (ox * c + oz * e) * 0.9f, dz = (oz * c - ox * e) * 0.9f + 0.45f, pop = 1 + 0.18f * span(t, born + 1.5f, born + 3, born + 3.5f, born + 6);
             m.facing(rx, ry, rz, f); dx += f[0] * 0.55f; dz += f[2] * 0.55f;    // a flower turns its face a little to who looks at it
-            along(m, BLOOM, rx, ry, rz, dx, 0.95f, dz, i * 1.3f, (0.55f + 0.72f * open) * bud * pop, 0.34f + 0.66f * open, -99, 99, 0.35f * span(t, born + 1, born + 2.5f, born + 3, born + 7) + 0.6f * end, 0xFFFFD0A0, smooth(end * 2.4f));
+            along(m, BLOOM, rx, ry, rz, dx, 0.95f, dz, i * 1.3f, (0.55f + 0.72f * open) * bud * pop, 0.34f + 0.66f * open, -99, 99, 0.35f * span(t, born + 1, born + 2.5f, born + 3, born + 7) + 0.6f * end, 0xFFFFC8BC, smooth(end * 2.4f));
             float l = len(dx, 0.95f, dz), hx = rx + dx / l * 0.55f, hy = ry + 0.52f / l, hz = rz + dz / l * 0.55f, glow = span(t, born + 1, born + 3, 34, 44);
-            puff(m, hx, hy, hz, 0.42f + 0.10f * sin(t * 0.4f + i), 0xFFE0662E, 0xFFFFC070, 0.55f * glow);
+            puff(m, hx, hy, hz, 0.42f + 0.10f * sin(t * 0.4f + i), 0xFFD23E6C, 0xFFFFB49C, 0.5f * glow);
             if (i > 0 && m.places >= 0 && i > m.foes()) continue;                // the light of its heart: to herself (0) and one friend each
             float fx = 0, fy = 0, fz = 0; if (i > 0 && m.places > 0) { fx = m.place[i * 3 - 3]; fy = m.place[i * 3 - 2]; fz = m.place[i * 3 - 1]; } else if (i > 0) { fx = i % 2 == 0 ? 2.7f : -2.4f; fz = i < 3 ? 2.4f : -1.8f; }
             shawl(m, t, i, hx, hy, hz, fx, fy, fz);
         }
-        float b = t - 17.5f; if (b > 0 && b < 9) { float on = 1 - smooth(b / 9); puff(m, px, 2.7f, pz, 1.5f + 1.2f * ease(b / 4), 0xFFD2542E, 0xFFFFB87A, 0.55f * on); }
+        float b = t - 17.5f; if (b > 0 && b < 9) { float on = 1 - smooth(b / 9); puff(m, px, 2.7f, pz, 1.5f + 1.2f * ease(b / 4), 0xFFCC3E70, 0xFFFFB4A4, 0.55f * on); }
     }
-    /** One broad soft band: out of the rose, over in a bow, twice as slow at the end, and round the shoulders. The end that left the rose follows later. */
+    /** One wide veil of light with fine threads in it: out of the rose all the while, over in a bow, round the friend's shoulders, and there it melts. */
     private static void shawl(MagicMesh m, float t, int i, float hx, float hy, float hz, float x, float y, float z) {
-        float go = 14.5f + 0.5f * i, head = smooth((t - go) / 5), tail = smooth((t - 27 - i) / 8), on = 1 - smooth((t - 43 - i * 0.6f) / 7), way = 0.62f, a0 = (float) Math.atan2(hx - x, hz - z), dist = len(hx - x, 0, hz - z);
+        float go = 14.5f + 0.5f * i, head = smooth((t - go) / 5.5f), tail = 0.55f * smooth((t - 35 - 0.7f * i) / 9), on = 1 - smooth((t - 41 - i * 0.6f) / 8), way = 0.55f, a0 = (float) Math.atan2(hx - x, hz - z), dist = len(hx - x, 0, hz - z), turn = i % 2 == 0 ? 1 : -1;
         if (head <= 0 || on <= 0) return;
         final int n = m.some(20, 12);
         for (int l = 0; l < 2; l++) {
             for (int k = 0; k <= n; k++) {
-                float u = mix(tail * way, head, k / (float) n), X, Y, Z, w;
-                float g = Math.min(1, u / way), o = Math.max(0, (u - way) / (1 - way)), a = a0 + 1.7f * g * g * g + 4.6f * o, r = mix(dist, 0.50f, smooth(g)) + 0.05f * o, lift = sin(PI * (float) Math.pow(g, 0.8f));   // it comes in on a bow, so it runs on into the shawl without a kink
-                X = x + sin(a) * r; Z = z + cos(a) * r; Y = mix(hy, y + 1.42f, smooth(g)) + (1.1f + 0.16f * dist) * lift + 0.10f * sin(g * 9 - t * 0.35f + i) * lift - 0.28f * o * o; w = o > 0 ? 0.24f * (1 - 0.5f * o * o) : 0.14f + 0.26f * sin(PI * Math.min(1, g * 0.75f + 0.1f));
-                float edge = Math.min(1, Math.min(k, n - k) / 3f + (l == 0 ? 0.1f : 0));
-                m.point(X, Y, Z, w * (l == 0 ? 1.15f : 0.75f), alpha(l == 0 ? 0xFFE27A58 : 0xFFFFB878, on * edge * (l == 0 ? 0.95f : 0.18f)));
+                float u = mix(tail, head, k / (float) n), o = Math.max(0, (u - way) / (1 - way)), wide = u < way ? 0.18f + 0.62f * smooth(u / way * 2.2f) - 0.42f * smooth(u / way * 2 - 1) : 0.38f - 0.12f * o;
+                drape(u + 0.01f, way, a0, turn, dist, hx, hy, hz, x, y, z, i, t); s[0] = d[0]; s[1] = d[1]; s[2] = d[2]; drape(u, way, a0, turn, dist, hx, hy, hz, x, y, z, i, t);
+                float tx = s[0] - d[0], ty = s[1] - d[1], tz = s[2] - d[2], h = Math.max(1e-4f, len(tx, 0, tz)), T = Math.max(1e-4f, len(tx, ty, tz)), sx = tz / h, sz = -tx / h, ux = -tx / h * ty / T, uy = h / T, uz = -tz / h * ty / T, lie = 0.45f * (1 - smooth((u / way - 0.5f) * 2)) * turn, c = cos(lie), e = sin(lie);
+                float X = (ux * c + sx * e) * wide, Y = uy * c * wide, Z = (uz * c + sz * e) * wide, soft = Math.min(1, k / 2.5f + (tail < 0.01f ? 0.35f : 0)) * Math.min(1, (n - k) / 5f) * (1 - 0.6f * o); int col = alpha(l == 0 ? 0xFFE87A92 : 0xFFFFC08C, on * soft * (l == 0 ? 0.80f : 0.24f)); float U = u * 1.1f - t * 0.028f + i * 0.21f + l * 0.37f;
+                m.node(d[0] - X, d[1] - Y, d[2] - Z, U, 0.502f, col); m.node(d[0] + X, d[1] + Y, d[2] + Z, U, 0.748f, col);
             }
-            m.ribbon(RIBBON, l == 1, 2.2f, -t * 0.09f);
+            m.net(SIGN_VEILA, l == 1, 2);
         }
-        float b = t - go - 4.5f; if (b > 0 && b < 8) puff(m, x, y + 1.3f, z, 0.6f + 0.6f * ease(b / 3), 0xFFD8643C, 0xFFFFC890, 0.5f * (1 - smooth(b / 8)));
+        float b = t - go - 5; if (b > 0 && b < 12) puff(m, x, y + 1.3f, z, 0.7f + 0.5f * ease(b / 4), 0xFFD2487A, 0xFFFFB8B0, 0.42f * (1 - smooth(b / 12)));
+    }
+    /** The middle of the veil at u: a bow over to the friend up to {@code way}, then once round the shoulders, falling a little. */
+    private static void drape(float u, float way, float a0, float turn, float dist, float hx, float hy, float hz, float x, float y, float z, int i, float t) {
+        float g = Math.min(1, u / way), o = Math.max(0, (u - way) / (1 - way)), a = a0 + turn * (1.5f * g * g * g + 5.2f * o), r = mix(dist, 0.58f, smooth(g)) + 0.10f * o, lift = sin(PI * (float) Math.pow(g, 0.8f));
+        d[0] = x + sin(a) * r; d[2] = z + cos(a) * r; d[1] = mix(hy, y + 1.36f, smooth(g)) + (0.9f + 0.16f * dist) * lift + 0.09f * sin(g * 8 - t * 0.3f + i) * lift - 0.22f * o;
     }
 
     // ================================================================== Light-Woven Volley
@@ -257,7 +246,7 @@ final class VeilAMoves {
     private static final int COLS = 7, ROWS = 4;
     private static final float[] LW_HIT = {22, 26, 30, 34};
     private static void loom(MagicMesh m, float t) {
-        spot(m, 9); float X = p[0], G = p[1], Z = p[2], Y = G + 5.75f, sc = 0.80f, yaw = seen(m, X, Z), cy = cos(yaw), sy = sin(yaw), up = 0.766f, fw = 0.643f, end = clamp((t - 43) / 13);
+        spot(m, 9); float X = p[0], G = p[1], Z = p[2], Y = G + 4.25f, sc = 0.80f, yaw = seen(m, X, Z), cy = cos(yaw), sy = sin(yaw), up = 0.766f, fw = 0.643f, end = clamp((t - 43) / 13);
         int gold = 0xFFFFE2A0;
         at(LW_NOCK, Math.min(t, 8), p); float nx = p[0], ny = p[1], nz = p[2];
         if (t > 2 && t < 12.6f) {                                                // the arrow with the thread on it
@@ -297,20 +286,21 @@ final class VeilAMoves {
             }
         }
         for (int r = 0; r < ROWS; r++) {                                          // row by row the arrows come loose and fall
-            float from = drop(r), hit = LW_HIT[r], u = (t - from) / (hit - from); if (u <= 0 || t > hit + 7) continue;
+            float from = drop(r), hit = LW_HIT[r], u = (t - from) / (hit - from); if (u <= 0 || t > 53) continue;
             float y0 = Y + mix(top, low, (ROWS - 0.5f - r) / ROWS);
             for (int c = 0; c < COLS; c++) {
                 if (m.detail() < 0.6f && c % 2 == 1) continue;
-                float late = 0.7f * rnd(c, r + 3), g = clamp(u * 1.0f - late * 0.12f * (1 - clamp(u))), x0 = mix(-wide, wide, (c + 0.5f) / COLS), ax = X + cy * x0, az = Z - sy * x0; foe(m, c + r, Z);
-                if (m.places < 0) { q[0] = X + (c % 3 - 1) * 1.5f; q[1] = G; }
-                float a = c * 2.4f + r * 1.1f, R = 0.35f + 0.85f * rnd(c, r + 11), tx = q[0] + cos(a) * R, ty = q[1], tz = q[2] + sin(a) * R, fall = g * g * (1.6f - 0.6f * g), x = mix(ax, tx, smooth(g)), z = mix(az, tz, smooth(g)), y = mix(y0 + 0.2f, ty + 1.38f, fall), old = clamp((t - hit - 1.5f - 2 * rnd(c, r)) / 3.5f);
+                float late = 0.7f * rnd(c, r + 3), g = clamp(u * 1.0f - late * 0.12f * (1 - clamp(u))), x0 = mix(-wide, wide, (c + 0.5f) / COLS), ax = X + cy * x0, az = Z - sy * x0; int n = Math.max(1, m.foes()); foe(m, c, Z); if (m.foes() <= 0) { q[0] = X; q[1] = G; q[2] = Z; }
+                float A = (c / n - ((COLS - 1 - c % n) / n) * 0.5f) * (n == 1 ? 0.56f : 0.62f) + 0.14f * (r % 2) - 0.07f, B = (1.5f - r) * 0.52f, tx = q[0] + cy * A + sy * B, ty = q[1], tz = q[2] - sy * A + cy * B,      /* they stand in rows, as they were woven */ fall = g * g * (1.6f - 0.6f * g), x = mix(ax, tx, smooth(g)), z = mix(az, tz, smooth(g)), y = mix(y0 + 0.2f, ty + 1.38f, fall), old = clamp((t - 45 - 0.5f * c - 0.8f * r) / 3);
                 if (old >= 1) continue;
-                along(m, LIGHT, x, y, z, (tx - ax) * 0.22f * sin(PI * g), -1, (tz - az) * 0.22f * sin(PI * g), c, 0.86f, 1, -99, 99, 0.12f + 0.8f * old, gold, old);
+                float ring = g < 1 ? 0 : 0.10f * sin((t - hit) * 2.6f + c) * (1 - clamp((t - hit) / 4)), flash = g < 1 ? 0 : 1 - smooth((t - hit) / 5);        // it quivers in the ground
+                along(m, g < 1 ? LIGHT : STUCK, x, y, z, (tx - ax) * 0.22f * sin(PI * g) + cy * ring, -1, (tz - az) * 0.22f * sin(PI * g) - sy * ring, c, 0.86f, 1.15f, -99, 99, 0.12f + 0.5f * flash + 0.8f * old, gold, old);
+                if (flash > 0.01f) for (int l = 0; l < 2; l++) { float h = 2.9f * ease((t - hit + 0.6f) / 2); m.point(tx, ty, tz, l == 0 ? 0.26f : 0.10f, alpha(l == 0 ? 0xFFCE3A66 : 0xFFFFD890, flash)); m.point(tx, ty + h * 0.55f, tz, l == 0 ? 0.20f : 0.07f, alpha(l == 0 ? 0xFFD8743C : 0xFFFFD890, 0.8f * flash)); m.point(tx, ty + h, tz, 0.03f, 0x00D8743C); m.ribbon(SOFT, l == 1, 1, 0); }       // its thread of light springs back up
                 if (g > 0.1f && g < 1) for (int l = 0; l < 2; l++) { m.point(x, y + 0.1f, z, l == 0 ? 0.17f : 0.07f, alpha(l == 0 ? 0xFFC2571C : 0xFFFFE9A6, 0.85f)); m.point(x, y + 1.0f, z, l == 0 ? 0.12f : 0.05f, alpha(l == 0 ? 0xFF9E3A2A : 0xFFFFD488, 0.6f)); m.point(x, y + 2.3f * g + 0.4f, z, 0.02f, 0x00FFFFFF & 0xFF9E3A2A); m.ribbon(STREAK, l == 1, 1, 0); }
             }
             float b = t - hit; if (b >= 0 && b < 6) for (int k = 0; k < Math.max(1, Math.min(4, m.foes())); k++) {
                 foe(m, k, Z); if (m.places < 0) q[0] = X;
-                float on = 1 - smooth(b / 6), one = m.foes() > 1 ? 0.75f : 1; puff(m, q[0], q[1] + 0.9f, q[2], (1.1f + 0.9f * ease(b / 3)) * one, 0xFFB85A14, 0xFFFFCB6E, 0.75f * on); rays(m, q[0], q[1] + 0.15f, q[2], m.some(m.foes() > 1 ? 3 : 8, 3), 2.3f * ease((b + 0.4f) / 2.5f) * one, 0.26f, 0.7f, 40 + r, 0xFFC4641A, 0xFFFFE9A6, on);
+                float on = 1 - smooth(b / 6), one = m.foes() > 1 ? 0.75f : 1; puff(m, q[0], q[1] + 0.9f, q[2], (1.4f + 1.1f * ease(b / 3)) * one, 0xFFC03864, 0xFFFFC08A, 0.7f * on);
             }
         }
     }
@@ -395,9 +385,8 @@ final class VeilAMoves {
 
     // ================================================================== Moonbeam Arrow
     private static final float[] MB_NOCK = @N:moonbeam_arrow:0:11@, MB_HAND = @L:moonbeam_arrow:0:11@;
-    /** The band of moonlight from its lower to its upper edge: dark blue, then moon silver. */
-    private static final float[] BAND_AT = {-1, -0.92f, -0.66f, 0, 0.66f, 0.92f, 1};
-    private static final int[] BAND_IN = {0x00101A60, 0xF0121C6A, 0xE09CB0EA, 0xE0FAF6E2, 0xE09CB0EA, 0xF0121C6A, 0x00101A60};
+    /** The rows of the curtain from its foot to its upper rim: how high, how strong the light, and the thin dark blue hem. */
+    private static final float[] HEM_AT = {0, 0.022f, 0.05f, 0.5f, 0.93f, 1}, HEM_ON = {1, 1, 0.56f, 0.50f, 0.40f, 0};
     private static void moonbeam(MagicMesh m, float t) {
         float X = 0, G = 0, Z = 8; if (m.places > 0) { X = m.place[0]; G = m.place[1]; Z = m.place[2]; }
         at(MB_HAND, Math.min(t, 4), q); at(MB_NOCK, Math.min(t, 10), p);
@@ -410,20 +399,24 @@ final class VeilAMoves {
             if (k > 0.02f) for (int l = 0; l < 2; l++) { for (int i = 0; i <= 10; i++) { float a = i / 10f; m.point(mix(x, p[0], smooth(a)), mix(my, p[1], a) - 0.24f * sin(PI * a) * (1.2f - pour), mix(z, p[2] + 0.35f, a), (l == 0 ? 0.075f : 0.032f) * (1 - 0.55f * sin(PI * a)) * k, l == 0 ? 0xFF3C58A8 : 0xFFFFF6D8); } m.ribbon(MOON, false, 1, 0); }
         }
         float fly = Math.max(0, t - 10), speed = (Z - 0.9f) / 2, head = 1.6f + fly * speed, far = Z + 9, made = smooth((t - 5.6f) / 3.6f), end = clamp((t - 21) / 16);
-        if (made > 0 && head < far + 3) {
+        if (made > 0 && t < 12) {
             float size = mix(0.42f, 0.98f, smooth(fly / 1.4f)), k = clamp(fly * speed / Math.max(1, Z)), z = p[2] + 0.12f + fly * speed; float dx = (X - p[0]) / Z, dy = (G + 1.35f - p[1]) / Z;
-            along(m, NEEDLE, p[0] + dx * fly * speed, p[1] + dy * fly * speed, z, dx, dy, 1, 0.785f + fly * 0.12f, size, 1.25f, -99, mix(-0.4f, 4, made), 0.7f * (1 - made), 0xFFE8F0FF, smooth((head - far) / 3));
-            puff(m, p[0] + dx * fly * speed, p[1] + dy * fly * speed, z + 3.4f * size, 0.30f + 0.5f * smooth(fly), 0xFF2A3C8E, 0xFFAFC4FF, 0.7f * made * (1 - smooth((head - far) / 3)));
+            along(m, NEEDLE, p[0] + dx * fly * speed, p[1] + dy * fly * speed, z, dx, dy, 1, 0.785f + fly * 0.12f, size, 1.25f, -99, mix(-0.4f, 4, made), 0.7f * (1 - made), 0xFFE8F0FF, 0);
+            puff(m, p[0] + dx * fly * speed, p[1] + dy * fly * speed, z + 3.4f * size, 0.30f + 0.5f * smooth(fly), 0xFF2A3C8E, 0xFFAFC4FF, 0.7f * made);
         }
         if (fly <= 0) return;
         if (end >= 1) return;
-        float to = Math.min(head - 0.3f, far); final int n = 18;                  // the band it leaves: tall, narrow, dark blue at the edges, moonlight in the middle
-        if (to > 1.6f) for (int side = -1; side <= 1; side += 2) {
+        float to = Math.min(head + 0.6f, far); final int n = 26;                 // the curtain it leaves on its line: a straight hem where the arrow went, folds of light that drift, a rim you see through
+        if (to > 1.6f) for (int l = 0; l < 2; l++) {
             for (int i = 0; i <= n; i++) {
-                float g = i / (float) n, z = mix(1.3f, to, g), x = mix(0.39f, X, Math.min(1, z / Z)), age = clamp(fly - (z - 1.6f) / speed), high = (0.10f + 1.6f * ease(age / 1.8f)) * (1 - 0.35f * end) * (0.35f + 0.65f * smooth((far + 1.0f - z) / 3)) * (0.22f + 0.78f * smooth((z - 1.0f) / 3.4f)) * (1 + 0.13f * sin(z * 1.15f - t * 0.32f)), on = smooth((z - 1.2f) / 1.6f) * smooth((n - i) / 1.6f + 0.1f) * (1 - smooth(end * 1.4f - 0.35f * g));
-                for (int k = 0; k < BAND_AT.length; k++) { float v = BAND_AT[k]; m.node(x + side * 0.20f * (1 - v * v), Math.max(0.03f, mix(1.45f, G + 1.85f, Math.min(1, z / Z)) + v * high + 0.04f * sin(z * 0.9f - t * 0.25f)), z, 0.5f, 0.5f, alpha(k > 1 && k < 5 ? blend(BAND_IN[k], 0xE06E8AE0, 0.55f * (0.5f + 0.5f * sin(z * 2.1f + v * 1.2f - t * 0.35f))) : BAND_IN[k], on)); }       // the light shimmers in it as on water
+                float g = i / (float) n, z = mix(1.25f, to, g), k = Math.min(1, z / Z), age = clamp(fly - (z - 2.2f) / speed), high = 2.9f * ease(age / 3.2f) * smooth((z - 0.6f) / 2.2f), on = smooth((z - 1.0f) / 1.2f) * smooth((n - i) / 3f) * (1 - smooth(end * 1.4f - 0.35f * g)), x = mix(0.39f, X, k), y = mix(1.45f, G + 1.35f, k), U = z * 0.085f - t * (l == 0 ? 0.0022f : -0.0035f);
+                for (int r = 0; r < HEM_AT.length; r++) {
+                    float v = HEM_AT[r], fold = smooth(v * 3) * (0.17f * sin(z * 2.3f - t * 0.10f) + 0.09f * sin(z * 5.1f + t * 0.07f + v));
+                    int col = r < 2 ? 0xFF18246E : blend(0xFF7C8CDC, 0xFFE9E6FA, 0.5f + 0.5f * sin(z * 2.3f - t * 0.10f + 0.9f)); if (l == 1) col = 0xFFD4DCFF;
+                    m.node(x + fold, y + high * v, z, U, r < 2 && l == 0 ? 0.80f : 0.78f + 0.19f * v, alpha(col, on * HEM_ON[r] * (l == 0 ? 1 : r < 2 ? 0 : 0.22f)));
+                }
             }
-            m.net(SOFT, false, BAND_AT.length);
+            m.net(SIGN_VEILA, l == 1, HEM_AT.length);
         }
         for (int i = 0; i < m.some(11, 6); i++) {                                // moths flutter up in it
             float z = 1.9f + (far - 3) * (i + 0.5f * rnd(i, 2)) / 11, born = 10.5f + (z - 1.6f) / speed + 2.2f * rnd(i, 3), a = t - born, life = clamp(a / 20); if (a <= 0 || life >= 1 || t > 38.5f) continue;
@@ -431,11 +424,15 @@ final class VeilAMoves {
             for (int h = -1; h <= 1; h += 2) { float cy = cos(yaw + h * beat * 0.9f) * h, sy = sin(yaw + h * beat * 0.9f) * h; Props.thing(m, KIT, MOTH, x, y, z + 0.0f, 0.10f, 0.995f, 0, cy, 0, -sy, sc * 1.35f, -99, 99, 1, 0, 0, 0); }
         }
         float b = t - 12;
-        if (b >= 0 && b < 9) {                                                   // the hit: moonlight stands up out of the foe
-            float on = 1 - smooth(b / 9), h = 2.3f * ease(b / 2.5f); puff(m, X, G + 1.4f, Z, 1.3f + 0.9f * ease(b / 3), 0xFF22348A, 0xFFB6C8FF, 0.8f * on);
-            float a = seen(m, X, Z);                                             // one shaft as high as a house, of the same light as the band
-            for (int j = 0; j < 7; j++) { float g = j / 6f; for (int k = 0; k < BAND_AT.length; k++) { float w = BAND_AT[k] * (0.75f + 0.65f * ease(b / 4)) * (1.1f - 0.45f * g); m.node(X + cos(a) * w, G + 0.03f + 2.7f * h * g, Z - sin(a) * w, 0.5f, 0.5f, alpha(BAND_IN[k], on * (1 - g * g * g))); } }
-            m.net(SOFT, false, BAND_AT.length);
+        if (b >= 0 && b < 21) {                                                  // the hit: the needle rears up and stands in the foe's shadow, in one slim shaft of moon
+            float up = ease(b / 2.2f), lean = PI * 0.5f * (1 - up), on = smooth(b * 2) * (1 - smooth((b - 13) / 8)), a = seen(m, X, Z), big = 1.08f, bx = X - sin(a) * 0.42f, bz = Z - cos(a) * 0.42f, tip = 3.75f * big;
+            along(m, NEEDLE, bx, G + mix(1.35f, tip, up), bz - 2.0f * (1 - up), 0, -cos(lean), sin(lean), 0.785f, big, 1.25f, -99, 99, 0.6f * (1 - smooth(b / 4)) + 0.6f * smooth((b - 14) / 6), 0xFFE8F0FF, smooth((b - 14) / 6.5f));
+            float h = 5.6f * ease(b / 3), wide = 0.62f + 0.75f * (1 - smooth(b / 5));
+            for (int l = 0; l < 2; l++) {
+                for (int j = 0; j < 7; j++) for (int k = -2; k <= 2; k++) { float g = j / 6f, w = k * 0.5f * wide * (1 - 0.25f * g); m.node(bx + cos(a) * w, G + 0.03f + h * g, bz - sin(a) * w, 0.13f * k + 0.3f + t * 0.004f * (l == 0 ? 1 : -1), 0.78f + 0.19f * g, alpha(l == 0 ? blend(0xFFF0EEFC, 0xFF5468C8, Math.abs(k) * 0.5f) : 0xFFC8D4FF, on * (k == -2 || k == 2 ? 0 : 1) * (1 - g * g * g) * (l == 0 ? 0.62f : 0.45f))); }
+                m.net(SIGN_VEILA, l == 1, 5);
+            }
+            if (b < 7) { float o = 1 - smooth(b / 7); puff(m, X, G + 1.3f, Z, 0.9f + 1.5f * ease(b / 3), 0xFF3A4EB0, 0xFFC4D2FF, 0.62f * o); for (int l = 0; l < 2; l++) { m.ring(0, 0.5f + 1.9f * ease(b / 4), alpha(l == 0 ? 0xFF24348C : 0xFFC8D6FF, o * (l == 0 ? 0.9f : 0.5f))); m.ring(0.7f * sin(PI * clamp(b / 7)), 0.8f + 2.3f * ease(b / 4), 0x0024348C); m.turned(SOFT, l == 1, X, G + 0.06f, Z, 0, 1, 0, 18, 0, 0, 0.5f, 0.5f, 0, EVEN); } }
         }
     }
 
@@ -443,7 +440,7 @@ final class VeilAMoves {
     private static final float[] PR_HAND = @L:pearl_rain:0:12@;
     private static final float[] PR_HIT = {18, 21, 24, 27, 30, 32};
     private static void pearls(MagicMesh m, float t) {
-        spot(m, 8.6f); float X = p[0], G = p[1], Z = p[2], yaw = seen(m, X, Z) + 0.72f, sy = sin(yaw), cy = cos(yaw), sc = 0.70f, Y = G + 5.35f + 0.08f * sin(t * 0.15f), HX = X - sy * 2.1f, HZ = Z - cy * 2.1f;
+        spot(m, 8.6f); float X = p[0], G = p[1], Z = p[2], yaw = seen(m, X, Z) + 0.72f, sy = sin(yaw), cy = cos(yaw), sc = 0.90f, Y = G + 5.0f + 0.08f * sin(t * 0.15f), HX = X - sy * 2.7f, HZ = Z - cy * 2.7f;
         if (t > 2 && t < 11.5f) {                                                // the string: taken from the neck, swung, thrown
             float g = smooth((t - 2) / 1.2f), fly = clamp((t - 6.4f) / 4.6f); at(PR_HAND, Math.min(t, 6.4f), q); float x = mix(q[0], X, smooth(fly)), y = mix(q[1], Y + 0.4f, ease(fly)), z = mix(q[2], Z, fly * (0.6f + 0.4f * fly)), size = 0.26f + 1.0f * smooth(fly * 1.3f);
             for (int i = 0; i < 14; i++) {
@@ -451,28 +448,34 @@ final class VeilAMoves {
                 float bx = x + f[3] * X0 + f[6] * Y0, by = y + f[7] * Y0 + X0 * 0.2f, bz = z + f[5] * X0 + f[8] * Y0; disc(m, bx, by, bz, r * 1.28f, 0xFF8A3A64); disc(m, bx + f[0] * 0.03f, by + f[1] * 0.03f, bz + f[2] * 0.03f, r, 0xFFF4DCE4); m.sprite(SOFT, true, bx + f[0] * 0.04f - f[3] * r * 0.3f, by + r * 0.35f + f[1] * 0.04f, bz + f[2] * 0.04f - f[5] * r * 0.3f, r * 0.5f, 0, 0xD0FFFFFF);
             }
         }
-        float born = ease((t - 9.6f) / 3), open = 0.98f * ease((t - 11.5f) / 5) * (1 - (float) Math.pow(clamp((t - 34) / 2.4f), 3)), end = clamp((t - 40) / 11), pant = 0.035f * sin(t * 0.45f) * (open > 0.2f ? 1 : 0), jolt = 0.10f * span(t, 36.2f, 36.6f, 36.8f, 39);
+        float born = ease((t - 9.6f) / 3), open = 1.22f * ease((t - 11.5f) / 4.5f) * (1 - (float) Math.pow(clamp((t - 40) / 3), 3)), end = clamp((t - 45) / 7), pant = 0.035f * sin(t * 0.45f) * (open > 0.2f ? 1 : 0), jolt = 0.12f * span(t, 42.8f, 43.2f, 43.4f, 45.5f);
         if (born > 0 && end < 1) {
-            float size = sc * (0.15f + 0.85f * born), hot = 0.8f * (1 - smooth((t - 10.5f) / 3)) + 0.7f * end, y = Y - jolt + 1.2f * end * end; int rose = 0xFFFFD0DE;
+            float size = sc * (0.15f + 0.85f * born), hot = 0.8f * (1 - smooth((t - 10.5f) / 3)) + 0.7f * end, y = Y - jolt + 0.7f * end * end; int rose = 0xFFFFD0DE;
             if (t < 16) puff(m, X, Y, Z, 1.1f + 2.2f * born, 0xFF8E3066, 0xFFFFC0D8, 0.55f * (1 - smooth((t - 11) / 5)));
             put(m, OYSTERLOW, HX, y, HZ, yaw, 0.20f * born, size, 1, -99, 99, hot, rose, smooth(end)); put(m, OYSTER, HX, y + 0.03f, HZ, yaw, -open - pant + 0.16f * born, size, 1, -99, 99, hot, rose, smooth(end));
-            if (open > 0.1f) puff(m, HX + sy * 1.7f, y + 0.55f, HZ + cy * 1.7f, 1.0f, 0xFFC24C80, 0xFFFFC4D8, 0.35f * open);
+            if (open > 0.1f) puff(m, HX + sy * 2.2f, y + 0.6f, HZ + cy * 2.2f, 1.3f, 0xFFC24C80, 0xFFFFC4D8, 0.35f * open);
         }
-        float snap = t - 36.2f; if (snap > 0 && snap < 4) for (int i = 0; i < 9; i++) {       // clack: air is pressed out along the rim
-            float a = yaw + (i - 4) * 0.33f, r = 3.0f + 1.0f * ease(snap / 3); m.sprite(SMOKE, false, HX + sin(a) * r, Y - 0.3f, HZ + cos(a) * r, 0.30f + 0.12f * snap, a, alpha(0xFFD0A6C0, 0.8f * (1 - snap / 4)));
+        float snap = t - 42.8f; if (snap > 0 && snap < 4) for (int i = 0; i < 9; i++) {       // clack: air is pressed out along the rim
+            float a = yaw + (i - 4) * 0.33f, r = 3.7f + 1.1f * ease(snap / 3); m.sprite(SMOKE, false, HX + sin(a) * r, Y - 0.3f, HZ + cos(a) * r, 0.30f + 0.12f * snap, a, alpha(0xFFD0A6C0, 0.8f * (1 - snap / 4)));
         }
         for (int i = 0; i < 6; i++) {                                            // the six pearls
-            float hit = PR_HIT[i], t0 = hit - 7.4f, t1 = hit - 4.6f, t2 = hit - 1.7f; if (t < Math.max(t0, 12) || t > hit + 7) continue;
-            foe(m, i, 8.6f); if (m.places < 0) q[0] = -1.6f + 1.6f * (i % 3); float side = (i % 3 - 1) * 0.95f, lx = HX + sy * 3.05f + cy * side, lz = HZ + cy * 3.05f - sy * side, ly = Y - 0.12f, a = i * 2.1f + 0.6f, gx = q[0] + sin(a) * 0.85f, gz = q[2] + cos(a) * 0.85f, r = 0.86f, x, y, z, dark = 1;
-            if (t < t1) { float g = smooth((t - t0) / (t1 - t0)); x = mix(HX + sy * 1.3f + cy * side * 0.6f, lx, g); z = mix(HZ + cy * 1.3f - sy * side * 0.6f, lz, g); y = Y - 0.02f + 0.30f * g * g; r *= smooth((t - t0) / 1.4f); }
-            else if (t < t2) { float g = (t - t1) / (t2 - t1); x = mix(lx, gx, g); z = mix(lz, gz, g); y = mix(ly + 0.4f, q[1] + 0.40f, g * g); }
-            else if (t < hit) { float g = (t - t2) / (hit - t2); x = mix(gx, q[0] + sin(a) * 0.3f, g); z = mix(gz, q[2] + cos(a) * 0.3f, g); y = mix(q[1] + 0.40f, q[1] + 1.35f, g) + 0.55f * sin(PI * g); }
-            else { float g = clamp((t - hit) / 7); x = q[0] + sin(a) * (0.3f + 1.9f * ease(g)); z = q[2] + cos(a) * (0.3f + 1.9f * ease(g)); y = q[1] + 0.42f + 0.95f * (1 - g) * Math.abs(cos(g * 5)); dark = 1 - smooth((g - 0.55f) / 0.45f); }
+            float hit = PR_HIT[i], t0 = hit - 7.4f, t1 = hit - 4.6f, t2 = hit - 1.7f; if (t < Math.max(t0, 12) || t > 48) continue;
+            foe(m, i, 8.6f); if (m.places < 0) q[0] = -1.6f + 1.6f * (i % 3); float side = (i % 3 - 1) * 1.15f, lx = HX + sy * 3.95f + cy * side, lz = HZ + cy * 3.95f - sy * side, ly = Y + 0.05f, a = i * 2.1f + 0.6f, gx = q[0] + sin(a) * 0.85f, gz = q[2] + cos(a) * 0.85f, r = 1.38f, x, y, z, dark = 1;
+            if (t < t1) { float g = smooth((t - t0) / (t1 - t0)); x = mix(HX + sy * 1.7f + cy * side * 0.6f, lx, g); z = mix(HZ + cy * 1.7f - sy * side * 0.6f, lz, g); y = Y + 0.12f + 0.33f * g * g; r *= smooth((t - t0) / 1.4f); }
+            else if (t < t2) { float g = (t - t1) / (t2 - t1); x = mix(lx, gx, g); z = mix(lz, gz, g); y = mix(ly + 0.4f, q[1] + 0.62f, g * g); }
+            else if (t < hit) { float g = (t - t2) / (hit - t2); x = mix(gx, q[0] + sin(a) * 0.3f, g); z = mix(gz, q[2] + cos(a) * 0.3f, g); y = mix(q[1] + 0.62f, q[1] + 1.5f, g) + 0.55f * sin(PI * g); }
+            else { float g = clamp((t - hit) / 7); x = q[0] + sin(a) * (0.3f + 2.1f * ease(g)); z = q[2] + cos(a) * (0.3f + 2.1f * ease(g)); y = q[1] + 0.68f + 0.9f * (1 - g) * Math.abs(cos(g * 5)); dark = 1 - smooth((t - 41 - 0.7f * i) / 3.2f); }
             float squash = t > t2 - 0.3f && t < t2 + 0.4f ? 0.78f : 1, dist = Math.max(0.5f, len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z)), bk = 0.45f / dist;
             if (r > 0.02f) { disc(m, x - (m.eye(0) - x) * bk, y - (m.eye(1) - y) * bk, z - (m.eye(2) - z) * bk, r * 0.57f * dark, 0xFF7E2E5E); Props.thing(m, KIT, PEARL, x, y, z, sin(t * 0.5f) * sy * squash, cos(t * 0.5f) * squash, sin(t * 0.5f) * cy * squash, cy, 0, -sy, r * dark, -99, 99, 1, 0, 0, 0); }
-            if (t > t1 && t < t2) for (int l = 0; l < 2; l++) { float v = Math.min(2.4f, (t - t1) * 1.1f); m.point(x, y + 0.2f, z, l == 0 ? 0.36f : 0.15f, alpha(l == 0 ? 0xFFA83266 : 0xFFFFD6E4, 0.85f)); m.point(x, y + 0.2f + v * 0.5f, z, l == 0 ? 0.28f : 0.10f, alpha(l == 0 ? 0xFF8E2A66 : 0xFFFFD6E4, 0.5f)); m.point(x, y + 0.3f + v, z, 0.05f, 0x008E2A66); m.ribbon(RIBBON, l == 1, 1, 0); }
-            float b = t - t2; if (b > 0 && b < 4) { float on = 1 - smooth(b / 4); for (int l = 0; l < 2; l++) { m.ring(0, 0.35f + 0.6f * ease(b / 3), alpha(l == 0 ? 0xFFB02A62 : 0xFFFFA8C8, on * (l == 0 ? 1 : 0.5f))); m.ring(0.55f * sin(PI * clamp(b / 4)) + 0.02f, 0.6f + 1.0f * ease(b / 3), 0x00B02A62); m.turned(RIBBON, l == 1, gx, q[1] + 0.05f, gz, 0, 1, 0, 14, 0, 0, 0.5f, 0.5f, 0, EVEN); } }
-            b = t - hit; if (b >= 0 && b < 6) { float on = 1 - smooth(b / 6), one = m.foes() > 1 ? 0.8f : 1; puff(m, q[0], q[1] + 1.2f, q[2], (1.0f + 1.0f * ease(b / 3)) * one, 0xFFA8285E, 0xFFFFB6CC, 0.85f * on); if (b < 5) for (int l = 0; l < 2; l++) m.orb(SOFT, l == 1, q[0], q[1] + 1.2f, q[2], (0.8f + 1.5f * ease(b / 3.2f)) * one * (l == 0 ? 1 : 0.94f), 0, alpha(l == 0 ? 0xFF9C2060 : 0xFFFFC6DC, 1 - smooth(b / 5)), RIM, 16); }
+            if (t > t1 && t < t2) for (int l = 0; l < 2; l++) { float v = Math.min(2.4f, (t - t1) * 1.1f); m.point(x, y + 0.2f, z, l == 0 ? 0.55f : 0.22f, alpha(l == 0 ? 0xFFA83266 : 0xFFFFD6E4, 0.85f)); m.point(x, y + 0.2f + v * 0.5f, z, l == 0 ? 0.42f : 0.15f, alpha(l == 0 ? 0xFF8E2A66 : 0xFFFFD6E4, 0.5f)); m.point(x, y + 0.3f + v, z, 0.05f, 0x008E2A66); m.ribbon(RIBBON, l == 1, 1, 0); }
+            float b = t - t2; if (b > 0 && b < 3) puff(m, gx, q[1] + 0.35f, gz, 0.8f + 0.5f * b, 0xFFA82C62, 0xFFFFB0C8, 0.6f * (1 - b / 3));
+            b = t - hit; float gone = i == 5 ? smooth((t - 46) / 4.5f) : smooth((b - 3.2f) / 2); if (b < 0 || gone >= 1) continue;
+            float wide = 2.45f * (m.foes() > 1 ? 0.85f : 1) * ease((b + 0.5f) / 2.4f), flat = 1.44f * ease(b / 2.6f) * (1 - (i == 5 ? 0.95f * smooth((t - 42) / 4) : 0)), glint = 0.5f + 0.5f * sin(t * 0.55f + i); int sea = blend(0xFFFF9CC0, 0xFF7CE4DC, glint);
+            for (int h = 0; h < 2; h++) put(m, PLATE, q[0], q[1] + 0.05f, q[2], yaw + i * 0.4f + h * PI, flat, wide, 1, -99, 99, 0.7f * (1 - smooth(b / 4)) + 0.16f, sea, gone);        // the ground answers with a shell of mother-of-pearl that claps open under the foe
+            if (b < 7) {
+                float on = 1 - smooth(b / 7); puff(m, q[0], q[1] + 1.2f, q[2], 1.3f + 1.2f * ease(b / 3), 0xFFB02C64, 0xFFFFB6CC, 0.7f * on);
+                { int l = 0; m.ring(0, 0.7f * wide, alpha(l == 0 ? 0xFFC43C78 : 0xFFFFB4D0, on * (l == 0 ? 0.9f : 0.5f))); m.ring(0.30f * sin(PI * clamp(b / 7)), wide * 1.08f + 0.08f * b, alpha(l == 0 ? 0xFF2C9C9C : 0xFF9CF4E8, 0.55f * on)); m.ring(0.15f, wide * 1.34f + 0.12f * b, 0x002C9C9C); m.turned(SOFT, false, q[0], q[1] + 0.05f, q[2], 0, 1, 0, 16, 0, 0, 0.5f, 0.5f, 0, EVEN); }
+            }
         }
     }
 
@@ -526,7 +529,7 @@ final class VeilAMoves {
             m.net(KIT, false, n + 1);
             for (int i = 0; i <= n; i++) for (int r = 0; r < 2; r++) { float a = TAU * i / n, R = cr * shore(a) * (r == 0 ? 1.0f : 0.90f) ; m.node(sin(a) * R, LAKE + 0.02f - (r == 0 ? 0.05f : 0), cz + cos(a) * R, r, i * 0.5f + t * 0.01f, alpha(0xFFEAF4FF, r == 0 ? 0.85f : 0)); }
             m.net(RIBBON, false, 2);                                              // a line of light along the bank
-            m.sign(SIGN_VEILA, true, 0, LAKE + 0.07f, cz, 0, 1, 0, cr * 0.72f, yaw, alpha(0xFFB8C8FF, 0.45f * k));
+            for (int i = 0; i < 4; i++) { float a = yaw + PI * 0.25f + PI * 0.5f * (i == 2 ? 3 : i == 3 ? 2 : i); m.node(sin(a) * cr * 1.02f, LAKE + 0.07f, cz + cos(a) * cr * 1.02f, i % 2 * 0.499f, i / 2 * 0.499f, alpha(0xFFB8C8FF, 0.45f * k)); } m.net(SIGN_VEILA, true, 2);
         }
         float toe = span(t, 2.6f, 4, 9, 14); if (toe > 0) {                       // the ground answers her toe
             for (int l = 0; l < 2; l++) { m.ring(0, 0.06f, alpha(l == 0 ? 0xFF2C4C96 : 0xFFD8E8FF, toe)); m.ring(0.05f, 0.30f + 0.09f * (t - 2.6f), alpha(l == 0 ? 0xFF3A62B4 : 0xFFA8C4FF, 0.7f * toe)); m.ring(0, 0.5f + 0.16f * (t - 2.6f), 0x003A62B4); m.turned(SOFT, l == 1, 0.02f, 0.12f, 0.55f, 0, 1, 0, 16, 0, 0, 0.5f, 0.5f, 0, EVEN); }
