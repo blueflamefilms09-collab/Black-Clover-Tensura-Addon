@@ -3,7 +3,7 @@
 Class `SandstoneSpells` (15 pages). Rows: `rows.txt` (checked with `test/RowsCheck.java`: 15 rows, 0 bad). Ultimate skipped.
 
 ## Files to take
-- `SandstoneSpells.java`
+- `HqSandstone.java`
 - figures `assets/anime_multiverse/paint_figures/sandstone_*.txt` (from `models.py`, Blender, block pixel textures): block, cube, chunk, stele, dart, drum, capital, pylon, obelisk, wall, cell, lid, tile, tile_sun, tile_temple, quarry, plate, band, tasset, pauldron, shellseg, sphinx
 - `tex/magic_kit_draft.png` (the figures' sheet) and `tex/magic_own_draft.png` (grit grain, from `grain.py`)
 
@@ -34,3 +34,6 @@ Class `SandstoneSpells` (15 pages). Rows: `rows.txt` (checked with `test/RowsChe
 - sandstone_slabs: the drawn wall is straight; on a diagonal look the real blocks under it stand in steps and may poke through. It hides the real sandstone blocks for the whole 8 seconds.
 - attribute_guard reads more as stacked stone plates than as worn armour (it cannot turn with the body).
 - Seen only in the preview tool, not in the game.
+
+## This round
+The earlier drawings are kept unchanged; class renamed to HqSandstone. New: ultimate_sandstone: a tomb of walls, obelisks and a stepped roof builds round the field and caves in at about 180. Also: tumbling blocks are no longer drawn within 3.4 blocks of the viewer's eye. One 8-tick darkening at the strike. Earlier counts in the notes above (pages, 'all but the ultimate') are from before.

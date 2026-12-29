@@ -13,3 +13,4 @@ rock_fall EARTHFAM_ZONE=zone*1.6:56 EARTHFAM_BURST=hide
 sandstone_shell EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
 quarry_sweep EARTHFAM_BURST=front!:30 EARTHFAM_CAST=hide
 rock_storm MAGIC_CIRCLE=zone*1.6 EARTHFAM_ZONE=hide EARTHFAM_BURST=hide
+ultimate_sandstone EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:242

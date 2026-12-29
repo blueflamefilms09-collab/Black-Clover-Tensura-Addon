@@ -7,9 +7,9 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Sandstone Magic: cut yellow stone in layered bands and chiselled reliefs, desert temple inlays of orange and blue. */
-final class SandstoneSpells extends MagicArt {
+final class HqSandstone extends MagicArt {
     private static final String[] PAGES = {"attribute_bolt", "attribute_cut", "attribute_field", "attribute_domain", "attribute_guard", "sandstone_prison", "sandstone_slabs", "sandstone_sphinx",
-        "grit_slash", "sandstone_hurl", "sandstone_leap", "rock_fall", "sandstone_shell", "quarry_sweep", "rock_storm"};
+        "grit_slash", "sandstone_hurl", "sandstone_leap", "rock_fall", "sandstone_shell", "quarry_sweep", "rock_storm", "ultimate_sandstone"};
     private static final int KIT = NAMES.length - 1, GRAIN = NAMES.length - 2;
     private static final PaintFigure BLOCK = fig("block"), CUBE = fig("cube"), CHUNK = fig("chunk"), STELE = fig("stele"), DART = fig("dart"), DRUM = fig("drum"), CAPITAL = fig("capital"), PYLON = fig("pylon"),
         OBELISK = fig("obelisk"), WALL = fig("wall"), CELL = fig("cell"), LID = fig("lid"), TILE = fig("tile"), SUN = fig("tile_sun"), TEMPLE = fig("tile_temple"), QUARRY = fig("quarry"),
@@ -20,6 +20,8 @@ final class SandstoneSpells extends MagicArt {
         DUSTD = 0xFFA5814C, DUSTL = 0xFFEFD9A2;
 
     @Override String[] pages() { return PAGES; }
+    @Override float blow(int spell, float dur) { return spell == 15 && dur > 180 + 20 ? 180 : -1; }
+    static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 
     // ------------------------------------------------------------------ parts
     /** A figure with its foot (or, for the loose stones, its middle) at x y z; {@code s} blocks for 16 pixels; {@code left} below 1 crumbles it pixel by pixel. */
@@ -31,6 +33,7 @@ final class SandstoneSpells extends MagicArt {
     /** A loose stone that tumbles about its middle. */
     private static void toss(MagicMesh m, PaintFigure f, float x, float y, float z, float s, float rx, float ry, float rz, float left) {
         if (s < 0.03f || left < 0.03f) return;
+        float ex = x - m.eye(0), ey = y - m.eye(1), ez = z - m.eye(2); if (ex * ex + ey * ey + ez * ez < 3.4f * 3.4f) return;      // nothing tumbles in the face
         PaintFigure.rest(); PaintFigure.bend(0, rx, ry, rz); f.draw(m, x, y, z, s / 16, 0, 0, -99, 99, 0.1f, alpha(WHITE, left));
     }
 
@@ -255,6 +258,7 @@ final class SandstoneSpells extends MagicArt {
             case 12 -> shell(m, t, dur);
             case 13 -> quarry(m, t, dur);
             case 14 -> storm(m, t, dur, r);
+            case 15 -> ultimate(m, t, dur, r);
             default -> { return false; }
         }
         return true;
@@ -575,5 +579,31 @@ final class SandstoneSpells extends MagicArt {
         }
         for (int i = 0, n = m.some(4, 3); i < n; i++) { float a = i * TAU / n; dust(m, cos(a) * s * 0.6f * g, 0.35f + 0.4f * sin(a), sin(a) * s * 0.6f * g, 0.35f + 0.35f * h, 0.8f * (1 - h), i, t, -1); }
         sparks(m, 0, 0.2f, 0, s, h, 10, 2, PALE, GOLD);
+    }
+    // ------------------------------------------------------------------ Ultimate: Pharaoh's Tomb Collapse
+    /** A tomb builds itself round the field (0..150): walls and obelisks rise, a stepped roof gathers overhead; at about 180 the roof drops and the whole tomb caves in. */
+    private void ultimate(MagicMesh m, float t, float dur, float r) {
+        float fall = 180 - 7, drop = clamp((t - fall) / 7), age = t - 180, end = clamp((t - 180 - 14) / (dur - 180 - 15)), mark = 1 - smooth((t - 180) / 20), R = r * 0.8f;
+        square(m, 0, 0.03f, 0, R * ease(t / 30), 0.22f, ORANGE, 0, mark); square(m, 0, 0.05f, 0, R * 0.82f * ease(t / 30), 0.12f, BLUE, 0, mark); square(m, 0, 0.07f, 0, R * 0.6f * ease(t / 40), 0.12f, GOLD, PI / 4, mark);
+        for (int i = 0; i < 8; i++) {                                     // walls on the four sides, two to a side
+            float a = (i / 2) * PI / 2, side = i % 2 == 0 ? -1 : 1, x = cos(a) * R - sin(a) * side * R * 0.45f, z = sin(a) * R + cos(a) * side * R * 0.45f, up = ease((t - 16 - i * 9) / 30);
+            rise(m, WALL, x, 0, z, 2.4f, PI / 2 - a, 0.5f * smooth(age / 9) * (i % 3 == 0 ? -1 : 1), up * (1 - smooth(end * 1.3f - 0.04f * i)), 49, 1);
+            if (up > 0 && up < 1) dust(m, x, 0.4f, z, 1.6f, 0.8f * (1 - up), i, t, 0);
+        }
+        for (int i = 0; i < 4; i++) { float a = i * PI / 2 + PI / 4, x = cos(a) * R * 1.3f, z = sin(a) * R * 1.3f, up = ease((t - 70 - i * 10) / 34);
+            rise(m, OBELISK, x, 0, z, 2.2f, a, 0.35f * smooth((age - 3) / 10), up * (1 - smooth(end * 1.3f)), 53, 1); }
+        for (int k = 0; k < 4; k++) {                                     // the stepped roof, tier by tier
+            float g = ease((t - 50 - k * 24) / 30); if (g <= 0) continue; float half = R * (0.55f - 0.14f * k), high = mix(8.5f + 1.7f * k + 8 * (1 - g), 0.5f + 0.9f * k, drop * drop); int n = k == 3 ? 1 : 8 - 2 * k;
+            for (int i = 0; i < n; i++) { float a = i * 2 * PI / n + k * 0.4f, d = k == 3 ? 0 : half, x = cos(a) * d, z = sin(a) * d; if (Math.abs(m.eye(0) - x) < 3 && Math.abs(m.eye(2) - z) < 3 && drop > 0) continue;
+                if (age < 0) put(m, k == 3 ? CAPITAL : i % 2 == 0 ? BLOCK : LID, x, high, z, k == 3 ? 2.6f : 2.2f * g, -a, 0, 1);
+                else toss(m, i % 2 == 0 ? BLOCK : CHUNK, x * (1 + age * 0.02f), Math.max(0.3f, high - age * 0.02f * age), z * (1 + age * 0.02f), 2.0f * (1 - smooth(end)), age * 0.06f * (i % 3 - 1), i, age * 0.05f, 1); }
+        }
+        if (age >= 0) {
+            float h = age / 24;
+            seal(m, 0.02f, r * 0.7f * ease(age / 5), age, dur - 180);
+            for (int i = 0; i < 10; i++) { float a = i * 2 * PI / 10, q = r * (0.3f + 0.6f * ease(h)); dust(m, cos(a) * q, 0.8f, sin(a) * q, 1.6f + 2.0f * clamp(h), 0.95f * (1 - clamp(h)), i + 20, t, 0); }
+            rubble(m, 0, 0.6f, 0, r * 1.1f, 4.0f, 1.3f, h, 26, 9, 0);
+            rubble(m, 0, 1.0f, 0, r * 0.7f, 3.0f, 0.9f, end, 14, 31, 0);
+        }
     }
 }
