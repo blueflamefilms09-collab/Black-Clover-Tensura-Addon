@@ -7,7 +7,8 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /** Shadow Magic: cut-outs of black paper. A shadow lies flat on the ground, belongs to a body, and stands up; crisp edges with one pale side towards the light, no smoke. The only colour is in the eyes, one for each devil. */
 final class HqShadow extends MagicArt {
     private static final String[] PAGES = {"atonement_monument", "shadow_travel", "unite_canis", "unite_equus", "unite_felis", "unite_gallus", "unite_canis_felis", "unite_canis_equus", "walpurgis_night",
-        "shadow_step", "unite_gallus_call", "heavens_shadow_second_sight", "dark_hunting_ground", "shadow_bind", "shadow_needles", "grasping_hands", "shadow_slip", "umbral_shroud"};
+        "shadow_step", "unite_gallus_call", "heavens_shadow_second_sight", "dark_hunting_ground", "shadow_bind", "shadow_needles", "grasping_hands", "shadow_slip", "umbral_shroud",
+        "doppelganger", "shadow_eruption", "veil_of_night", "shadow_double", "shadow_realm", "endless_night", "shadow_prison", "ultimate_shadow"};
     static final int KIT = NAMES.length - 1;
     static final int INK = 0xFF060507, PALE = 0xFFCEC6B6;
     static final float TAU = 6.2832f, UP = 1.5708f;
@@ -16,9 +17,9 @@ final class HqShadow extends MagicArt {
     static final PaintFigure BITS = new PaintFigure("sh_bits", KIT), MAN = new PaintFigure("sh_man", KIT), LORD = new PaintFigure("sh_lord", KIT), HAND = new PaintFigure("sh_hand", KIT), HOUND = new PaintFigure("sh_hound", KIT), HELM = new PaintFigure("cn_helm", KIT), JAW = new PaintFigure("cn_jaw", KIT);
     @Override String[] pages() { return PAGES; }
 
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { switch (spell) { case 0 -> tomb(m, t, dur, r); case 2 -> canis(m, t, dur); case 3, 4, 5, 6, 7 -> unite(m, spell - 2, t, dur); case 8 -> walpurgis(m, t, dur, r); case 9 -> HqShadowMore.garden(m, t, dur, r); case 10 -> HqShadowMore.foot(m, t, dur, r); case 11 -> HqShadowMore.sight(m, t, dur, r); case 12 -> HqShadowMore.hunt(m, t, dur, r); case 13 -> HqShadowMore.kids(m, t, dur, r); case 15 -> HqShadowMore.grasp(m, t, dur, r); case 17 -> HqShadowMore.shroud(m, t, dur); default -> { return false; } } return true; }
-    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { switch (spell) { case 1 -> travel(m, t, dur, len); case 14 -> HqShadowMore.needle(m, t, dur, len); case 16 -> HqShadowMore.slip(m, t, dur, len); default -> { return false; } } return true; }
-    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { switch (spell) { case 0 -> call(m, t, dur, 2.5f * p); case 10 -> HqShadowMore.crow(m, t, dur, 2.5f * p); default -> { return false; } } return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { switch (spell) { case 0 -> tomb(m, t, dur, r); case 2 -> canis(m, t, dur); case 3, 4, 5, 6, 7 -> unite(m, spell - 2, t, dur); case 8 -> walpurgis(m, t, dur, r); case 9 -> HqShadowMore.garden(m, t, dur, r); case 10 -> HqShadowMore.foot(m, t, dur, r); case 11 -> HqShadowMore.sight(m, t, dur, r); case 12 -> HqShadowMore.hunt(m, t, dur, r); case 13 -> HqShadowMore.kids(m, t, dur, r); case 14 -> HqShadowPlain.pin(m, t, dur, r); case 15 -> HqShadowPlain.grasp(m, t, dur, r); case 17 -> HqShadowPlain.shroud(m, t, dur); case 19 -> HqShadowPlain.erupt(m, t, dur, r); case 22 -> HqShadowPlain.realm(m, t, dur, r); case 23 -> HqShadowPlain.night(m, t, dur, r); case 24 -> HqShadowPlain.prison(m, t, dur, r); case 25 -> HqShadowPlain.banquet(m, t, dur, r); default -> { return false; } } return true; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { switch (spell) { case 1 -> travel(m, t, dur, len); case 14 -> HqShadowPlain.needle(m, t, dur, len); case 16 -> HqShadowPlain.slip(m, t, dur, len); case 18 -> HqShadowPlain.doubles(m, t, dur, len); case 20 -> HqShadowPlain.veil(m, t, dur, len); default -> { return false; } } return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { switch (spell) { case 0 -> call(m, t, dur, 2.5f * p); case 10 -> HqShadowMore.crow(m, t, dur, 2.5f * p); case 15, 23, 24 -> HqShadowPlain.self(m, t, dur); case 21 -> HqShadowPlain.decoy(m, t, dur, p); default -> { return false; } } return true; }
 
     // ------------------------------------------------------------------ the hand of this magic
     static final float[] SX = new float[16], SZ = new float[16], SW = new float[16];

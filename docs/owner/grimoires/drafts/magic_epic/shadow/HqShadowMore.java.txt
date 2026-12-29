@@ -5,7 +5,7 @@ import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 import static com.newuniverse.nusmp.vfx.client.flow.HqShadow.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
-/** Shadow Magic, the smaller pages. The first five are Nacht's and may show the devils; the plain ones after them have only the caster's own shadow: no devils, no horns. */
+/** Shadow Magic, the smaller pages. These five are Nacht's and may show the devils. */
 final class HqShadowMore {
     private HqShadowMore() {}
     private static PaintFigure f(String n) { return new PaintFigure(n, NAMES.length - 1); }
@@ -137,50 +137,6 @@ final class HqShadowMore {
         if (end > 0 && end < 9) for (int i = 0, n = m.some(16, 8); i < n; i++) { float a = TAU * rnd(i, 227), D = 0.6f + 1.3f * rnd(i, 228) * ease(end / 5); scrap(m, cos(a) * D, Math.max(0.04f, 0.4f + 1.5f * rnd(i, 229) - 0.03f * end * end), sin(a) * D, (0.10f + 0.13f * rnd(i, 230)) * (1 - smooth((end - 4) / 5)), i + end * 0.3f, i + end * 0.4f); }
     }
 
-    // ================================================================== the plain pages: only the caster's own shadow
-    /** The shadow of the caster, flat on the ground from their feet along the way a; reach = its right arm points ahead. */
-    private static void own(MagicMesh m, float x, float y, float z, float a, float S, float tip, float reach) { PaintFigure.rest(); PaintFigure.bend(3, 0, 0, -2.75f * reach); PaintFigure.bend(2, 0, 0, 0.25f * reach); PaintFigure.bend(4, 0, 0, 0.10f); PaintFigure.bend(5, 0, 0, -0.10f); MAN.draw(m, x, y, z, S, UP - a, tip * UP, -99, 99, 0.1f, 0xFFFFFFFF); }
-
-    /** Shadow Needles, one of the three: the caster's shadow on the ground stretches an arm out ahead; the arm runs on as a black line, lifts off the grass and is a long needle, true on the crosshair, with its own small shadow under it. */
-    static void needle(MagicMesh m, float t, float dur, float len) {
-        float G = -1.47f, tip = Math.min(len, 1.2f + 1.8f * t), late = smooth((t - dur + 5) / 5), hit = tip >= len ? t - (len - 1.2f) / 1.8f : -1, tail = Math.max(1.6f, tip - 5.6f) + (hit > 0 ? 2.6f * smooth(hit / 4) : 0);
-        own(m, 0.05f, G + 0.03f, 0, 0, 0.0625f * smooth(t / 1.2f) * (1 - late), 1, smooth(t / 1.5f)); if (t < 0.6f) return;
-        for (int o = 0; o < 2; o++) { for (int i = 0; i <= 6; i++) { float f = i / 6f, x = mix(1.6f, Math.min(tip, 4.5f), f), y = mix(G + 0.05f, 0, smooth((x - 1.6f) / 2.6f)), w = (0.20f - 0.15f * f) * (1 - smooth((t - 3.5f) / 3)); int c = o == 0 ? PALE : INK; m.node(x, y - w, 0.28f * (1 - f), 0.5f, 0.5f, c); m.node(x, y + w + (o == 0 ? 0.1f * w : 0), 0.28f * (1 - f), 0.5f, 0.5f, c); } m.net(SOFT, false, 2); }     // the arm that lets go of it
-        float thick = 0.13f * (1 - late); for (int k = 0; k < 2; k++) for (int o = 0; o < 2; o++) { for (int i = 0; i <= 5; i++) { float f = i / 5f, x = mix(tail, tip, f), w = thick * (i == 0 ? 0.05f : i == 1 ? 0.45f : i == 2 ? 0.75f : i == 3 ? 1 : i == 4 ? 0.62f : 0) + 0.002f, e = o == 0 && i < 5 && i > 0 ? 0.028f : 0; int c = o == 0 ? PALE : INK; float off = (1 - o) * 0.004f; m.node(x, k == 0 ? -w : off, k == 0 ? off : -w, 0.5f, 0.5f, c); m.node(x, k == 0 ? w + e : off, k == 0 ? off : w + e, 0.5f, 0.5f, c); } m.net(SOFT, false, 2); }
-        for (int i = 0, n = m.some(6, 3); i < n; i++) { float x = len * (i + 0.6f * rnd(i, 241)) / n + 2, q = t - (x - 1.2f) / 1.8f - 1.5f; if (q < 0 || q > 6 || x > len) continue; scrap(m, x, 0.12f * (rnd(i, 242) - 0.5f) - 0.03f * q * q, 0.5f * (rnd(i, 243) - 0.5f) * ease(q / 4), 0.09f * (1 - smooth((q - 2) / 4)), i + q * 0.4f, i + q * 0.5f); }
-        if (hit > 0 && hit < 7) for (int i = 0; i < 7; i++) { float a = TAU * (i + 0.6f * rnd(i, 244)) / 7, o = ease(hit / 3), l = (0.3f + 0.5f * rnd(i, 245)) * o * (1 - smooth((hit - 2) / 5)); scrap(m, len - 0.25f * o, sin(a) * l, cos(a) * l, 0.6f * l, a, hit * 0.2f + i); }
-    }
-
-    /** Grasping Hands: the shadow of the one it is meant for lies down behind them; its two arms come up out of the ground as great plain hands and hold their owner fast. */
-    static void grasp(MagicMesh m, float t, float dur, float r) {
-        float k0 = r / 1.5f * 1.12f, end = t - (dur - 9), up = ease((t - 0.8f) / 2.6f), off = smooth((end - 1) / 6), grip = smooth((t - 2.6f) / 1.6f) * (1 - smooth(end / 2.5f)), sq = grip * 0.05f * Math.max(0, sin(t * 0.55f)); patch(m, 0, 0.011f, 0, 1.15f * k0 * smooth(t / 2) * (1 - off), 251);
-        own(m, 0.1f, 0.03f, 0.05f, 0.75f, 0.066f * k0 * smooth(t / 1.6f) * (1 - smooth((end - 3) / 6)), 1, 0);
-        for (int s = -1; s <= 1; s += 2) { float a = s * 1.35f + 0.35f; for (int o = 0; o < 1; o++) { dot(0, 0, 0.12f); dot(sin(a) * 0.6f * k0, cos(a) * 0.6f * k0, 0.20f * up * (1 - off)); dot(sin(a) * 1.35f * k0, cos(a) * 1.35f * k0, 0.12f * up * (1 - off)); floor(m, 0.02f, 0.03f); }
-            hand(m, sin(a) * 1.12f * k0, 0.03f, cos(a) * 1.12f * k0, (s > 0 ? 0.072f : 0.062f) * k0 * (0.4f + 0.6f * up), a + PI, mix(-UP, mix(-0.32f, 0.20f, grip) + sq, up * (1 - off)), grip + sq, 0); }
-        hop(m, t - 1.1f, 0, 0, 0, 1.3f * k0, 0.4f, m.some(6, 3), 252); hop(m, t - 3.8f, 0, 0, 0, 0.9f * k0, 0.25f, m.some(4, 2), 253);
-    }
-
-    /** Shadow Slip: the one who goes is nothing but their own shadow for a moment: it drops flat, shoots along the ground and stands up again as a cut-out that they step out of. */
-    static void slip(MagicMesh m, float t, float dur, float len) {
-        float G = -1.47f, fall = clamp(t / 1.6f), run = smooth((t - 1) / 4), x = mix(0, len, run), up = clamp((t - 4.6f) / 1.8f), over = clamp((t - 8) / 3), out = smooth((t - dur + 4) / 4); boolean me = len(m.eye(0) - len, m.eye(1) - 0.12f, m.eye(2)) < 0.8f; int first = m.quads(); fall *= fall; over *= over; up = 1 - (1 - up) * (1 - up);
-        patch(m, 0, G + 0.012f, 0, 0.85f * smooth(t / 1.2f) * (1 - smooth((t - 5) / 4)), 261); patch(m, len, G + 0.013f, 0, 0.95f * smooth((t - 3) / 2) * (1 - out), 262);
-        if (run > 0.02f && t < 9) { float a = mix(0, len, smooth((t - 3) / 4.5f)); for (int k = 0; k <= 6; k++) { float f = k / 6f; dot(mix(a, x + 1.2f * (1 - run), f), 0.10f * sin(f * 9 + t) * sin(PI * f), 0.27f * (0.15f + 0.85f * f)); } if (x - a > 0.1f) floor(m, G + 0.02f, 0.05f); else dots = 0; }
-        float tip = t < 4.6f ? fall : over > 0 ? over : 1 - up; if (!me || t > 9) { own(m, x + (over > 0 ? 0.3f : 0.17f * run), G + 0.035f, 0, 0, 0.0655f * (1 + 0.35f * sin(PI * run)) * (1 - out), tip, 0.55f * sin(PI * run)); under(m, first, G); }
-        for (int i = 0, n = m.some(10, 5); i < n; i++) { float at = len * (i + rnd(i, 263)) / n, q = (x - at) / 3; if (q <= 0 || q >= 1 || run >= 1 && t > 8) continue; int s = i % 2 == 0 ? 1 : -1; knife(m, at, G + 0.014f, s * 0.15f, s * (2.5f - 0.4f * q), 0.05f, 0.2f + (0.4f + 0.5f * rnd(i, 264)) * sin(PI * smooth(q)), 0.09f * (1 - q), 0); }
-        float q = t - 8; if (q > 0 && q < 7) for (int i = 0, n = m.some(10, 5); i < n; i++) { int s = i % 2 == 0 ? 1 : -1; float o = ease(q / 5); scrap(m, len + (me ? 1.8f : 0.4f) + 0.5f * o, Math.max(G + 0.03f, G + 0.3f + 1.5f * rnd(i, 265) - 0.02f * q * q), s * (0.3f + (0.4f + 0.9f * rnd(i, 266)) * o), (0.07f + 0.10f * rnd(i, 267)) * (1 - smooth((q - 3) / 4)), i + q * 0.3f, i + q * 0.5f); }
-        hop(m, t - 5, len, G, 0, 1.1f, 0.25f, m.some(4, 2), 268); if (me && t < 6) lip(m, len, G, mix(-0.02f, G - 0.2f, smooth((t - 1) / 4.5f)));
-    }
-
-    /** Umbral Shroud: the caster's own shadow comes up their legs in long strips and winds them in from foot to crown; the wound up figure is pressed flat as paper, turns its edge and is gone into the ground. After that nothing shows where they are. */
-    static void shroud(MagicMesh m, float t, float dur) {
-        float wind = smooth((t - 2) / 9), flat = smooth((t - 13) / 2.2f), drop = clamp((t - 16.5f) / 4), rim = smooth((t - 21) / 5); boolean me = len(m.eye(0), m.eye(1) - 1.6f, m.eye(2)) < 0.7f; drop *= drop;
-        patch(m, 0, 0.012f, 0, 1.0f * smooth(t / 3) * (1 - rim), 271); if (t < 4) own(m, 0.15f * smooth(t / 3), 0.03f, 0, 0.75f, 0.0625f * smooth(t / 1.5f) * (1 - smooth((t - 2) / 2)), 1, 0);
-        if (t > 2 && t < 15.5f) for (int s = 0; s < 3; s++) for (int o = 0; o < 2; o++) {   // three strips, wide and overlapping
-            int n = 22; for (int i = 0; i <= n; i++) { float f = i / (float) n, a = TAU * (s / 3f + 1.9f * f * wind) - t * 0.22f * (1 - flat), y = 0.05f + 1.98f * f * wind, half = 0.46f - 0.06f * Math.abs(f * wind - 0.55f) + (f * wind > 0.75f ? -0.06f : 0), w = (me && y > 1.0f ? 0 : 0.19f + 0.02f * sin(4 * f + s)) * (i == n ? 0.1f : 1), e = o == 0 && w > 0.01f ? 0.03f : 0; int c = o == 0 ? PALE : INK; float x = cos(a) * (half * 0.72f + 0.05f * s) * (1 - 0.96f * flat), z = sin(a) * (half + 0.03f * s); m.node(x, y - w, z, 0.5f, 0.5f, c); m.node(x, y + w + e, z, 0.5f, 0.5f, c); } m.net(SOFT, false, 2); }
-        if (t > 14 && t < 21 && !me) { int first = m.quads(); PaintFigure.rest(); MAN.draw(m, 0, 0.03f - 2.05f * drop, 0, 0.0640f, UP + 1.45f * smooth((t - 15.4f) / 2.4f), 0, -99, 99, 0.1f, 0xFFFFFFFF); under(m, first, 0); }
-        hop(m, t - 17, 0, 0, 0, 0.8f, 0.2f, m.some(4, 2), 272);
-        float q = t - 14; if (q > 0 && q < 9) for (int i = 0, n = m.some(10, 5); i < n; i++) { float a = TAU * rnd(i, 273), D = 0.5f + 0.8f * rnd(i, 274) * ease(q / 5); if (me && cos(a) > 0.4f) continue; scrap(m, cos(a) * D, Math.max(0.03f, 0.2f + 1.7f * rnd(i, 275) - 0.03f * q * q), sin(a) * D, (0.06f + 0.09f * rnd(i, 276)) * (1 - smooth((q - 4) / 5)), i + q * 0.3f, i + q * 0.4f); }
-    }
     /** In your own eyes: you come up out of the ground, its torn edge sinks past you. */
     static void lip(MagicMesh m, float len, float G, float y) { for (int o = 0; o < 2; o++) { for (int i = 0; i <= 14; i++) { float a = TAU * i / 14, c = len + cos(a) * 0.7f, z = sin(a) * 0.7f, e = y + 0.35f * rnd(i % 14, 70) * (i % 2 == 0 ? 1 : 0.3f) + (o == 0 ? 0.035f : 0); m.node(c, G - 1, z, 0.5f, 0.5f, o == 0 ? PALE : INK); m.node(c, e, z, 0.5f, 0.5f, o == 0 ? PALE : INK); } m.net(SOFT, false, 2); } }
 }
