@@ -494,7 +494,7 @@ final class StoneSpells extends MagicArt {
         if (dur > 15 && dur < 17 && spell != 11) { seal(m, -1, t, dur, clamp(p * 1.6f)); return true; }      // the cast mark every page sends
         switch (spell) {
             case 0 -> boltHit(m, t, dur, p);
-            case 5 -> sentinel(m, t, dur, p);
+            case 5 -> { if (dur < 15) parry(m, t, dur); else if (dur > 19 && dur < 21) boltHit(m, t, dur, p); else sentinel(m, t, dur, p); }      // 14 a shot turned back, 20 the hammer
             case 7 -> pebbleHit(m, t, dur, p);
             case 11 -> pillars(m, t, dur, p);
             case 12 -> landing(m, t, dur, p);
@@ -521,6 +521,12 @@ final class StoneSpells extends MagicArt {
     }
 
     /** The pebble flies apart: sharp splinters of stone stand out of the hit for a moment and chips scatter. */
+    private void parry(MagicMesh m, float t, float dur) {
+        float h = t / dur, o = ease(t / 6), left = 1 - smooth((h - 0.6f) / 0.4f);
+        for (int i = 0, n = m.some(8, 5); i < n; i++) { float a = i * 2 * PI / n, d = 0.3f + 1.0f * o; toss(m, i % 2 == 0 ? CHIP : PEBBLE, cos(a) * d, (rnd(i, 3) - 0.3f) * d, sin(a) * d, 0.55f * (1 - 0.5f * h), h * 8, i, h * 5, left); }
+        square(m, 0, 0, 0, 0.3f + 0.8f * o, 0.07f, RUNE, PI / 4 + h, left);
+    }
+
     private void pebbleHit(MagicMesh m, float t, float dur, float p) {
         float h = t / dur, o = ease(t / 4), left = 1 - smooth((h - 0.6f) / 0.4f), w = 1 - smooth((t - 6) / 8);
         for (int i = 0; i < 9; i++) {                                      // splinters pointing out of the blow
