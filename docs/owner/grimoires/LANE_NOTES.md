@@ -1153,3 +1153,18 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 ## Right click and sneak + right click of the weapons (`item/WeaponClicks`)
 - **FIXED for all magic weapons at once.** Causes and the table per weapon: `weapon_clicks.md`. Main one: with your own grimoire in the off hand the right click did nothing; and the sneak technique was locked while the first one recharged.
 - Setting `weaponClicks.reliable` (`weapon-clicks-server.toml`, false = the old way). Admin `/multiverse weaponclick check|reset <player>`. Self-test `weaponclick.rules`. Not seen in a game.
+
+## Asta's swords (`book/BladeNeeds`)
+- **As it was:** the grimoire gave the Demon-Slayer at the start and the other three at full mastery; all pages worked without any sword.
+- **NEW:** a page named after a later sword works only for a player who has it (carried, in a Curios slot or stored in the grimoire). Without it: a red line in the spell text, a message on casting, no cost, no recharge. Demon-Dweller: Black Slash, Flight. Demon-Destroyer: Causality Break. Demon-Slasher: Infinite Slash, Infinite Slash Equinox. Swords a player already owns stay theirs.
+- **Black Divider is open from the start** (also for existing players) and never waits for a sword: the first page of the book belongs to the Demon-Dweller, so a new Asta would have had no spell to train with.
+- **Where the others come from.** The Demon-Slasher Katana already lies in Grimoire Towers (2 in 15 per chest). For all three a drop is built and **switched off**: one roll for each Anti-Magic holder near the altar of a cleared dungeon (Guardian of the Mega Dungeon, Peak boss of the Labyrinth), next missing sword in story order.
+
+| Chance per cleared dungeon | Clears for one sword (average) | Clears for all three |
+|---|---|---|
+| 10% | 10 | 30 |
+| **15% (proposed)** | 7 | 20 |
+| 25% | 4 | 12 |
+
+- **Until the owner picks a chance, full mastery still brings the three swords**, otherwise nobody could get the Dweller and the Destroyer. As soon as `antiMagicSwordChance` is above 0, mastery no longer does.
+- Settings `antiMagicPagesNeedTheirSword`, `antiMagicSwordChance` (`blades-server.toml`). Admin `/multiverse blades check|roll <player>`, `give <player> <sword>`. Self-test `blades.asta`. Not seen in a game.

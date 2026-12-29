@@ -25443,5 +25443,7 @@
   "anime_multiverse.armour_time.line": "Lasts at most %1$s, %2$s from %3$s%% mastery on (yours: %4$s%%), or until your mana runs out.",
   "anime_multiverse.armour_time.minutes": "%s minutes",
   "anime_multiverse.armour_time.seconds": "%s seconds",
-  "anime_multiverse.ash_trap.laid": "%1$s waits (%2$s of %3$s)."
+  "anime_multiverse.ash_trap.laid": "%1$s waits (%2$s of %3$s).",
+  "anime_multiverse.blades.missing": "You do not have the %s; this page waits for it.",
+  "anime_multiverse.blades.won": "The %s answers your grimoire."
 }
