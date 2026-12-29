@@ -1035,3 +1035,20 @@ bronze_armour BRONZE_FX3=burst
 bronze_gong BRONZE_FX3=burst:36
 bronze_guardian BRONZE_FX2=zone
 ultimate_bronze BRONZE_FX2=hide BRONZE_FX3=hide +front~s:262
+@ key book_key
+key_strike KEY_FX1=cast:20 MAGIC_CIRCLE_EXPLOSION=frontburst*4:20
+skeleton_keys KEY_FX1=cast:20! MAGIC_CIRCLE_EXPLOSION=frontburst*4.6:24
+janus_baptism KEY_FX1=cast:18 KEY_FX3=frontburst*1.5:40
+keyhole_prison KEY_FX1=cast:14 KEY_FX2=zone*1.5 KEY_FX3=frontburst:20
+door_step KEY_FX1=cast:16 KEY_FX2=front
+master_key KEY_FX2=zone KEY_FX3=burst
+bolted_door KEY_FX2=zone KEY_FX3=hide
+unlock KEY_FX3=burst*1.22:30 KEY_FX2=zone*2:44
+locked_domain KEY_FX2=zone KEY_FX3=burst
+key_armory KEY_FX2=front KEY_FX1=cast*2:16 KEY_FX3=frontburst*2.8:20
+janus_abigail KEY_FX2=frontburst KEY_FX1=cast:22 KEY_FX3=burst*2:22
+doom_s_gate KEY_FX2=frontburst KEY_FX1=cast:30 KEY_FX3=frontburst
+gate_of_keys KEY_FX3=burst
+key_guard KEY_FX3=frontburst
+lock_pick KEY_FX1=cast KEY_FX2=frontburst*1.6:24
+ultimate_key SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
