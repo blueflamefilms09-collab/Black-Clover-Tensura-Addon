@@ -1,0 +1,103 @@
+"""Blood Magic: the Red Beast (own creature), the reaping scythe and the thorny frame, blocky models built, lit and baked in Blender through spell_lib; then the pictures of the liquid, the glass and the thin sheet.
+Run: python -W ignore models.py out     Front +z, up +y, one unit = one pixel = 1/16 block."""
+import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender')
+import spell_lib
+from spell_lib import *
+spell_lib.K = 1
+def ramp(s): return np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in s.split()], float)
+WET = ramp('16040A 2C060E 480914 6E0E1C 98162A C42A3A F07C74 FFE9DF'); GLASS = ramp('0C0408 1A060C 2C0A14 44101C 641A28 8E2C38 D46C6A FFE4DC')
+R['wet'] = WET; R['glass'] = GLASS; R['edge'] = ramp('2C060E 5A0C18 9A1826 D02C3A F0685E FFC2AE'); R['maw'] = ramp('080204 12040A 200810'); R['lamp'] = ramp('FF9A7A FFD8B0 FFFFF0')
+def skin(f, light):
+    """wet: a lit upper lip that runs down in drips, a dark belly, one hard window of light. glass: planes broken across with sharp seams. edge: brighter towards one side"""
+    h, w = light.shape; g = seed(f['id']); y, x = np.mgrid[0:h, 0:w]; m, side = f['mat'], f['side']; n1 = noise(g, h, w, 5); c = (x+.5)/w; s = 1-(y+.5)/h
+    if m == 'lamp': return R[m][np.minimum(2, (n1*3).astype(int))].copy()
+    if m == 'maw': return R[m][np.clip((n1*3).astype(int), 0, 2)].copy()
+    if m == 'wet':
+        run = h*(.26+.16*np.sin(x*.9+g.random()*6)+.12*np.sin(x*2.1+g.random()*6)); v = np.where(y < run, .56, .34)-.10*(np.abs(y-run) < .8)+(n1-.5)*.16
+        if side == 'top': v = .60+.12*(n1 > .55)
+        if side == 'bottom': v = v*0+.18
+        if side not in ('top', 'bottom') and h > 3: v = np.where(y < 1, .78, v); v = np.where(y >= h-1, .10, v)
+        if min(w, h) > 5 and side != 'bottom': v = np.where((np.abs(x-w*.28) < 1.1) & (np.abs(y-h*.24) < min(2.4, h*.16)), .70, v); v = np.where((np.abs(x-w*.28) < .6) & (np.abs(y-h*.20) < 1.1), .97, v); v = np.where((np.abs(x-w*.28) < 1.1) & (np.abs(y-h*.24-min(2.4, h*.16)-1.2) < .7), .80, v)
+    elif m == 'glass':
+        k = (x*.8+y*.55+g.random()*9); q = np.floor(k/6.5); v = .20+.34*((q*.618+g.random()) % 1)+.10*s; v = np.where(k % 6.5 < .9, .80, v); v = np.where(y < 1, .74, v) if side != 'bottom' else v*.5; v = np.where(x == w-1, .06, v)
+    else: v = .22+.62*(1-c)**1.6*(side != 'bottom'); v = np.where(x == 0, .95, v); v = v-.08*(((x+y) % 7) == 0)
+    v = v+(light-.55)*.5; return R[m][(np.clip(v, 0, .999)*len(R[m])).astype(int)].copy()
+spell_lib.paint = skin
+def bx(b, x, y, z, w, h, d, mat='wet', rot=(0,0,0), at=None): box(b, x, y, z, w, h, d, mat, rot=rot, at=at)
+# ---------------------------------------------------------------- the Red Beast, upper half only. foot (where the liquid takes over) at y 0, it leans forward
+model('blood_body'); r = bone('root', -1, 0, 0, 0)
+bx(r, 0, 0, -2, 16, 10, 12); bx(r, 0, 8, 0, 24, 11, 15, rot=(10,0,0)); bx(r, 0, 17, 2, 32, 12, 17, rot=(16,0,0))                 # waist, ribs, the great yoke of the shoulders
+bx(r, 0, 12, 9.5, 14, 13, 4, 'glass', rot=(18,0,0)); bx(r, 0, 5, 7, 9, 8, 3, 'glass', rot=(8,0,0))                                  # breastplate of hardened blood
+def back(s): bx(r, s*13, 23, 0, 10, 9, 13, 'glass', rot=(8,0,-s*18)); bx(r, s*15.5, 29, -2, 4, 11, 4, 'glass', rot=(-22,0,-s*30)); bx(r, s*9.5, 30, -5, 3.4, 9, 3.4, 'glass', rot=(-34,0,-s*12))
+mirror(back)
+for k in range(5): bx(r, 0, 26-6*k, -8.5-1.0*(k % 2), 5-.4*k, 8, 4, 'glass', rot=(-34,0,0))                                      # ridge
+neck = bone('neck', r, 0, 26, 8); bx(neck, 0, 24, 11, 14, 9, 12, rot=(28,0,0)); bx(neck, 0, 31, 7, 10, 5, 11, 'glass', rot=(24,0,0))
+head = bone('head', neck, 0, 30, 16)
+bx(head, 0, 27, 20, 14, 9, 11); bx(head, 0, 28.4, 30, 10, 6, 13); bx(head, 0, 34, 28.5, 7, 2.2, 15, 'glass', rot=(5,0,0)); bx(head, 0, 29.6, 37, 7.4, 4, 3, 'glass')   # long flat muzzle under a plate, no eyes in front
+def face(s):
+    bx(head, s*6.2, 33, 23, 3, 2.6, 9, 'glass', rot=(8,s*12,0)); bx(head, s*7.1, 30.8, 24.4, .8, 1.5, 4.4, 'lamp', rot=(6,0,0))
+    bx(head, s*7, 34, 15, 4, 4, 11, 'glass', rot=(-26,-s*18,0)); bx(head, s*9.4, 38.4, 5.4, 2.8, 2.8, 11, 'glass', rot=(-10,-s*26,0)); bx(head, s*10.8, 38.6, -3, 1.6, 1.6, 8, 'edge', rot=(14,-s*8,0))      # horns laid back
+    for k in range(4): bx(head, s*4.6, 25.6-.5*(k % 2), 26+3.4*k, 1.4, 3.4+.7*(k == 3), 1.8, 'edge')
+    for k in range(3): bx(head, s*(7.6+.4*k), 20+2*k, 20-3.4*k, 1.8, 12-1.5*k, 3, rot=(-12-6*k,0,-s*8))                               # hanging drips of a mane
+mirror(face)
+jaw = bone('jaw', head, 0, 27, 19); bx(jaw, 0, 22.6, 26, 10.6, 3.6, 17, rot=(6,0,0)); bx(jaw, 0, 25.8, 26, 7.4, .8, 14, 'maw', rot=(6,0,0))
+for s in (-1, 1):
+    for k in range(3): bx(jaw, s*4.2, 25, 26.5+3.2*k, 1.3, 3.2, 1.6, 'edge', rot=(6,0,0))
+for x, l in ((-2.6,7),(1.2,10),(3.4,5)): bx(jaw, x, 22.6-l, 28+x, 1.4, l, 1.4)
+# the arm lies along +y from its joint, the outside is +x
+model('blood_upper'); r = bone('root', -1, 0, 0, 0); bx(r, 0, -3, 0, 9, 14, 10); bx(r, 0, 9, 0, 7, 13, 7.4); bx(r, 4, -2, 0, 3, 12, 8, 'glass', rot=(0,0,8)); bx(r, 4.6, 8, 0, 2, 6, 3, 'glass', rot=(0,0,-34))
+model('blood_fore'); r = bone('root', -1, 0, 0, 0); bx(r, 0, -3, 0, 7.4, 8, 7.4); bx(r, 0, 4, 0, 9.4, 12, 9.4); bx(r, 0, 15, 0, 7, 10, 7.4); bx(r, 4.8, 3, 0, 2.4, 15, 7, 'glass', rot=(0,0,6)); bx(r, 6.4, -1, 0, 2, 9, 3, 'glass', rot=(0,0,40)); bx(r, 6.8, 8, 0, 1.8, 7, 2.6, 'glass', rot=(0,0,34))
+# the hand: palm +z, three scythes and a thumb, each three pieces that hook towards +z
+model('blood_hand'); r = bone('root', -1, 0, 0, 0); bx(r, 0, -2, 0, 11, 9, 5.4); bx(r, 0, 0, -3, 9, 6, 2, 'glass')
+for k, (x, q) in enumerate(((-4.4,13),(0,0),(4.4,-13))):
+    bx(r, x*1.05, 6, .2, 3.4, 7, 4, rot=(8,0,q), at=(x,6,0)); X = x+math.sin(math.radians(-q))*7
+    bx(r, X, 11.6, 1.4, 2.8, 8, 3.4, 'glass', rot=(26,0,q)); bx(r, X*1.18, 17.6, 5.4, 2, 8, 2.6, 'edge', rot=(48,0,q)); bx(r, X*1.24, 21.6, 10.4, 1.1, 6, 1.5, 'edge', rot=(72,0,q))
+bx(r, -6.4, 1, 2.4, 2.8, 7, 3, rot=(34,0,30)); bx(r, -8.4, 5, 6.4, 1.6, 6, 2, 'edge', rot=(56,0,30))
+# ---------------------------------------------------------------- the scythe: the shaft is +y with the hand at 0, the blade leaves the top towards +z and hooks back down over it
+model('blood_scythe'); r = bone('root', -1, 0, 0, 0)
+for k in range(7): bx(r, 0, -14+9*k, .8*math.sin(k*1.9), 2.4 if k % 2 else 2.9, 9.8, 2.4 if k % 2 else 2.9, 'glass', rot=(3*math.cos(k*1.9),45*(k % 2),0))
+bx(r, 0, -17, 0, 4, 4, 4, 'wet', rot=(0,45,0)); bx(r, 0, -23, 0, 1.6, 7, 1.6, 'edge', rot=(0,45,0))
+bx(r, 0, 44, 1, 5.4, 11, 8, 'wet'); bx(r, 0, 46, 0, 6.4, 5, 5, 'glass', rot=(0,45,0)); bx(r, 0, 52, -5, 2.6, 4, 9, 'glass', rot=(24,0,0)); bx(r, 0, 55.6, -11, 1.4, 2.2, 7, 'edge', rot=(12,0,0))
+P = [(6,52.4,13),(17,54.4,12),(28,53.4,10.6),(38,49.4,8.8),(46,43.4,6.6),(51.6,36.4,4.2),(54.6,29.6,2)]            # z, y of the middle, breadth
+for (z0,y0,b0), (z1,y1,b1) in zip(P, P[1:]):
+    L = math.hypot(z1-z0, y1-y0)+2.4; a = -math.degrees(math.atan2(y1-y0, z1-z0)); zm, ym, bm = (z0+z1)/2, (y0+y1)/2, (b0+b1)/2; q = math.radians(-a)
+    up = lambda d: (ym+math.cos(q)*d, zm-math.sin(q)*d)
+    yy, zz = up(bm*.22); bx(r, 0, yy-bm*.28, zz, 2.2, bm*.56, L, 'glass', rot=(a,0,0)); yy, zz = up(-bm*.24); bx(r, 0, yy-bm*.26, zz, 1.0, bm*.52, L, 'edge', rot=(a,0,0))
+bx(r, 0, 24.6, 55.2, .8, 6, 1.4, 'edge', rot=(-10,0,0))
+for z, y, t in ((14,60,-30),(26,59.6,-10),(36,56,14)): bx(r, 0, y, z, 1.6, 6, 2.4, 'glass', rot=(t,0,0))
+# ---------------------------------------------------------------- the frame: two crooked posts that lean different ways, joined high over the head by a broken beam; thorns outwards. The foe stands at 0, 0, 0, his arms go to the posts by cords
+model('blood_frame'); r = bone('root', -1, 0, 0, 0)
+def chain(p, mat='glass'):
+    for (x0,y0,z0,w0), (x1,y1,z1,w1) in zip(p, p[1:]):
+        d = V((x1-x0, y1-y0, z1-z0)); L = d.length; tz = -math.degrees(math.atan2(d.x, d.y)); tx = math.degrees(math.asin(d.z/L)); w = (w0+w1)/2; bx(r, (x0+x1)/2, (y0+y1)/2-L/2-1, (z0+z1)/2, w, L+2, w, mat, rot=(tx,0,tz))
+chain([(-17,-2,-3,7),(-19,10,-5,6),(-16,22,-8,5),(-18,33,-10,4.4),(-13,43,-11,3.4)]); chain([(15,-2,-2,7.6),(20,9,-5,6.4),(18,20,-9,5.4),(21,29,-12,4),(19,38,-14,2.6),(22,45,-15,1.2)])
+chain([(-16,39,-11,3.6),(-4,43.4,-12,3.2),(7,41,-13,2.2),(12,42.6,-13,1)])
+for x, y, z, l, a, t in ((-20,8,-5,9,58,0),(-18,20,-8,8,74,-14),(-20,31,-10,10,48,0),(-13,43,-11,10,16,-20),(22,7,-4,9,-62,0),(20,17,-8,8,-40,10),(22,27,-11,9,-70,0),(-4,45,-12,8,8,-24),(-15,14,-4,6,30,50),(16,13,-4,6,-30,50)): bx(r, x, y, z, 2.2, l*.6, 2.2, 'glass', rot=(t,0,a), at=(x,y,z)); q = V((x,y,z))+Euler((math.radians(t),0,math.radians(a))).to_matrix() @ V((0,l*.55,0)); bx(r, q.x, q.y, q.z, 1.1, l*.6, 1.1, 'edge', rot=(t,0,a), at=tuple(q))
+finish(sys.argv[1], 'magic_kit_draft', 512)
+# ---------------------------------------------------------------- pictures. across = how far the surface is turned sideways, down = how high the mirrored ray looks
+from PIL import Image
+c = lambda s: np.array([int(s[i:i+2],16) for i in (0,2,4)], float)
+def liquid(u, e):
+    """thick blood: almost black in the depth, a hard torn window of sky, a second small one, warm light from the ground underneath, scarlet where the edge is thin"""
+    w = .09*np.sin(u*6.3+.8)+.05*np.sin(u*15+2); o = np.zeros(e.shape+(3,)); o[:] = c('4A0813')
+    o[e+w > .10] = c('6A0C1A'); o[e+w > .34] = c('8E1422'); o[(e+w > .50) & (np.abs(u+.05) < .74)] = c('B82432'); o[(e+w > .60) & (e+w < .86) & (np.abs(u+.12+.2*e) < .50)] = c('EE7A70'); o[(e+w*1.3 > .66) & (e+w*1.3 < .80) & (np.abs(u+.14+.2*e) < .36)] = c('FFEDE4')
+    o[(e > .16) & (e < .25) & (np.abs(u-.45-w) < .18)] = c('E86A64')
+    o[np.abs(e+w) < .09] = c('1C030A'); o[e+w < -.14] = c('34060F'); o[e+w < -.42] = c('580A16'); o[e+w*1.4 < -.70] = c('8A1220'); o[np.abs(u) > .83] = c('A01624'); o[np.abs(u) > .91] = c('E0303A'); return o
+def hard(u, e):
+    """the same set hard: flat planes that jump from one tone to the next"""
+    A, B = (u*3.1+e*1.7)*.95, (e*2.7-u*1.1)*.9; k = np.floor(A); j = np.floor(B); q = (np.abs(np.sin(k*12.9+j*78.2))*43.7) % 1; t = np.clip(1.2+q*2.6+(e > .2)*1.0, 0, 5).astype(int); o = GLASS[t].copy(); o[A % 1 < .045] = GLASS[5]; o[B % 1 < .03] = GLASS[4]; o[(e > .52) & (e < .70) & (np.abs(u+.2) < .22)] = GLASS[7]; o[np.abs(u) > .92] = c('8E2230'); return o
+f = sys.argv[1]+'/magic_kit_draft.png'; im = Image.open(f).convert('RGBA'); print('models end', im.getbbox()); assert im.crop((0, 384, 512, 512)).getbbox() is None, im.getbbox()
+def put(a, x, y): im.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), (x, y))
+n = 128; y, x = np.mgrid[0:n, 0:n]; u, e = (x+.5)/n*2-1, 1-(y+.5)/n*2
+for at, fn in ((0, liquid), (176, hard)): a = np.full((n, n, 4), 255.); a[..., :3] = fn(u, e); put(a, at, 384)
+n = 32; y, x = np.mgrid[0:n, 0:n]; u, v = (x+.5)/n*2-1, 1-(y+.5)/n*2; r2 = u*u+v*v; a = np.zeros((n, n, 4)); a[..., :3] = c('5E0A16'); a[v > .25-.3*u*u, :3] = c('8E1422'); a[(v < -.35), :3] = c('360610'); a[(v < -.62), :3] = c('8A1220'); a[r2 > .62, :3] = c('A81826'); a[r2 > .80, :3] = c('1C030A'); a[(u+.34)**2+(v-.40)**2 < .05, :3] = c('FFEDE4'); a[(u+.05)**2+(v-.52)**2 < .010, :3] = c('F08A7E'); a[..., 3] = np.where(r2 <= 1, 255, 0); put(a, 136, 384)
+# the thin sheet, light falls through it: scarlet, thick dark veins that run along it, small windows, one end torn into fingers (row 0 = the torn end)
+g = np.random.default_rng(5); y, x = np.mgrid[0:64, 0:64]; T = lambda k: x*math.tau/64*k; wv = 2.2*np.sin(T(1)+y*.10)+1.2*np.sin(T(3)+y*.17); a = np.full((64, 64, 4), 255.); s = y/63
+a[..., :3] = c('D41E2C'); a[(y+wv) % 13 < 5, :3] = c('B41624'); a[(y+wv*1.6+4) % 13 < 1.4, :3] = c('FF6A58'); a[(y+wv+7) % 21 < 2.4, :3] = c('6A0C1A'); a[s > .84+.03*np.sin(T(4)), :3] = c('8E1422'); a[s > .93, :3] = c('3A0610')
+reach = 9+7*np.sin(T(2)+.7)*np.sin(T(5))+4*np.sin(T(9)); a[y < reach, 3] = 0; a[(y >= reach) & (y < reach+2), :3] = c('7E101E')
+for k in range(7): i, j = g.integers(4, 60), g.integers(16, 44); d = np.hypot((x-i)/3.2, (y-j)/1.7); a[d < 1, 3] = 0; a[(d >= 1) & (d < 1.7), :3] = c('FF6A58')
+put(a, 312, 384)
+# a plane of broken glass for the spikes, foot = row 63
+y, x = np.mgrid[0:64, 0:32]; k = x*.9+y*.42; a = np.full((64, 32, 4), 255.); a[..., :3] = GLASS[np.clip(2+((np.floor(k/7)*.618) % 1)*2.6+(1-y/63)*1.4, 0, 5).astype(int)]; a[k % 7 < .9, :3] = GLASS[6]; a[y > 58, :3] = GLASS[1]; put(a, 380, 384)
+im.paste(Image.open('/tmp/claude-0/s/965077976365/scratchpad/magic/work/hq_blood/tex/skin_steve.png').convert('RGBA'), (448, 448)); im.paste((255,)*4, (440, 448, 447, 455)); im.save(f)
+bg = Image.new('RGBA', im.size, (120, 140, 180, 255)); bg.alpha_composite(im); bg.resize((1024, 1024), 0).save('/tmp/claude-0/s/965077976365/scratchpad/magic/work/hq_blood/tmp/sheet_look.png')
