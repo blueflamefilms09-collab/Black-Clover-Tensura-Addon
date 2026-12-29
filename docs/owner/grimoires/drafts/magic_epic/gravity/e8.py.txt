@@ -1,0 +1,54 @@
+s=open('HqGravity.java').read()
+def rep(a,b,n=1):
+    global s; assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+# fist: no forearm before one's own eyes
+rep('bit(m, -1.02f, -0.04f, 0.03f,','if (first) return; bit(m, -1.02f, -0.04f, 0.03f,')
+rep('        if (gap > 0) return; for (int i = 0; i < 3; i++) { float w = (i - 1) * 0.275f','        for (int i = 0; i < 3 && gap == 0; i++) { float w = (i - 1) * 0.275f')
+# move red lines before the early return
+a=s.index('        for (int i = 0; i < 3 && gap == 0; i++)'); b=s.index('\n',a)+1; line=s[a:b]; s=s[:a]+s[b:]
+rep('        bit(m, 0.28f, -0.16f, 0.62f,',line+'        bit(m, 0.28f, -0.16f, 0.62f,')
+# heavy infighting
+rep('fist(m, mix(-3.4f, -1.18f, hit) * p, 1.22f * p, 0, 0.88f * p, 0.10f, b + 0.2f, 210);','fist(m, mix(-3.2f, -0.92f, hit) * p, mix(3.1f, 1.62f, hit) * p, 0.10f * p, 0.80f * p, 0.62f, b + 0.2f, 210);')
+i=s.index('        for (int i = 0; i < 5; i++) { if (b <= 0) break; float z = (i - 2) * 0.86f'); j=s.index('\n',i)
+s=s[:i]+'''        for (int i = 0; i < 5; i++) { if (b <= 0) break; float z = (i - 2) * 0.86f + 0.12f * (rnd(i, 211) - 0.5f), x = 0.92f + 0.12f * rnd(i, 212), y = -(1 - left) * 0.9f, a = 0;               // the broken plate: rows of turf that curl up like a wave
+            for (int k = 0, n = i == 2 ? 4 : 2 + (int) (2 * rnd(i, 213)); k < n; k++) { a = (0.20f + 0.42f * k + 0.18f * (rnd(i + 5 * k, 214) - 0.5f) - 0.05f * Math.abs(i - 2)) * go * left; float l = 0.40f + 0.12f * rnd(i + 5 * k, 215), th = 0.26f + 0.12f * rnd(i + 5 * k, 216); block(m, (x + l * cos(a) + th * sin(a)) * p, (y + l * sin(a) - th * cos(a)) * p, (z + 0.10f * k * (rnd(i + k, 217) - 0.5f)) * p, l * 1.02f * p, th * p, (0.42f - 0.03f * k) * p, 0, -a, true, (i + k) % 3 == 0 ? ROCK : (i + k) % 3 == 1 ? LOAM : CLAY, 1.08f - 0.05f * k, i + 5 * k); x += 2 * l * cos(a); y += 2 * l * sin(a); } }'''+s[j:]
+i=s.index('        for (int i = 0; i < 6; i++) { float q = b / 2.6f;'); j=s.index('\n',i)+1; s=s[:i]+s[j:]
+# gladiator
+i=s.index('if (k == 2) { fist(m, 0.15f * p'); j=s.index('\n',i)
+s=s[:i]+'float x = (-0.75f - 2.4f * (1 - down)) * p; if (k == 2) { fist(m, x, y, -0.55f * p, big * 0.90f, 0.95f, off, 230); fist(m, x, y + 0.10f, 0.55f * p, big * 0.90f, 0.95f, off, 245); } else fist(m, x + 0.35f * p, y, z, big, 0.95f, off, 230 + 15 * k); }'+s[j:]
+rep('mix(6.5f, k == 2 ? 2.05f : 0.95f, down)','mix(5.5f, k == 2 ? 1.95f : 1.05f, down)')
+rep('if (c < 2 || c == 5 && w < 0.45f ||','if (c < 2 || i < 0 && (c == 5 || i < -2 && w < 0.6f) || c == 5 && w < 0.45f ||')
+rep('(c - 1 > j ? 0.40f : 0.05f)','(c - 1 > j ? 0.46f : 0.04f)')
+# sphere
+rep('Math.min(1, t) * left, yy','ease((t + 1) / 1.5f) * left, yy')
+rep('hole(m, 0, 0, 0.98f * p, 0.62f * ease(b / 1.0f) * left, 4);','hole(m, 0, 0, 1.30f * p, 0.75f * ease(b / 1.0f) * left, 4);')
+rep('0.75f + 0.35f * rnd(i, 258), f * f)','1.05f + 0.75f * rnd(i, 258), f * f)')
+rep('a, 0.8f * f, true, i % 2 == 0 ? LOAM : ROCK, 1, i); if (f < 1)','a, 0.8f * f * (rnd(i, 259) - 0.2f), i % 3 == 0, i % 3 == 0 ? LOAM : i % 3 == 1 ? ROCK : CLAY, 1, i); if (f < 1)')
+rep('float at = 0.9f + i * 1.0f, age','float at = 1.4f + i * 1.0f, age')
+rep('for (int d = -1; d < 2; d += 2) pull(m, at - 0.2f, 0.05f','if (i % 4 != 2) hole(m, at + 0.3f * rnd(i, 264), 0.5f * (rnd(i, 265) - 0.5f), 0.20f + 0.16f * rnd(i, 266), 0.24f * w, i); for (int d = -1; d < 2; d += 2) pull(m, at - 0.2f, 0.05f')
+# well
+rep('mix(-0.55f, 0.42f,','mix(-0.95f, 0.42f,')
+rep('float r0 = k == 0 ? 0.09f : 0.09f + 1.03f * k / rows, r1 = 0.09f + 1.03f * (k + 1) / rows;','float r0 = 1.12f * k / rows, r1 = 1.12f * (k + 1) / rows;')
+rep('e = r > 1.05f ? 1 :','e = r > 1.05f ? 0.90f + 0.14f * rnd(i % n, 269) : r < 0.05f ? 1 :')
+rep('clamp((0.62f + 0.35f * (rnd(i % n, 271) - 0.5f) - r) * 5) * D); px(','clamp((0.62f + 0.45f * (rnd(i % n, 271) - 0.5f) - r) * 5) * D); c = blend(c, 0xFF15100F, clamp((0.30f - r) * 5) * D); px(')
+rep('dug = false; hole(m, 0, 0, 0.62f, 2.2f * D, 5);','''dug = false;
+        for (int i = 0; i < 6; i++) { float a = 1.05f * i + 0.55f * rnd(i, 267), slide = smooth((t - 18 - 11 * i) / 9), tip = (0.18f + 0.055f * Math.min(18 + 11 * i, (float) Math.floor(t / 10) * 10 + 10 * ease(beat / 3)) / 10) * D + 0.5f * slide, r = R * mix(0.98f, 0.30f, slide * slide), h = (0.95f + 0.75f * rnd(i, 268)) * ease((t - 0.6f * i) / 4) * left * (1 - smooth((t - 24 - 11 * i) / 5)); if (h < 0.05f) continue; if (first && r * cos(a) < -R * 0.5f) h *= 0.4f;
+            block(m, cos(a) * r - cos(a) * sin(tip) * h, sag(r / R, a, D) + h * cos(tip) * 0.85f, sin(a) * r - sin(a) * sin(tip) * h, 0.30f, h, 0.42f + 0.2f * rnd(i, 266), a, tip, i % 2 == 0, i % 2 == 0 ? CLAY : ROCK, 1.05f, i + 20); float q = 2 * h; thread(m, cos(a) * (r - sin(tip) * q), sag(r / R, a, D) + q * cos(tip) * 0.8f, sin(a) * (r - sin(tip) * q), 0, 0.05f, 0, 0.016f + 0.012f * jerk); }''')
+# rain
+i=s.index('        if (l > 0.05f) { pull(m, x, head + l, z'); j=s.index('\n',i)
+s=s[:i]+'        if (q < 1.6f) { float k = q < 1 ? 1 : 1 - (q - 1) / 0.6f, h = w * (q < 1 ? 1.25f : 0.8f); block(m, x, head + h * k, z, w * 0.62f, h, w * 0.62f, 0.5f * seed, 0, false, seed % 3 == 0 ? 0xFF77727B : seed % 3 == 1 ? 0xFF57525B : 0xFF413D45, 1.15f, seed); if (l > 0.1f) pull(m, x, head + 2 * h + l, z, x, head + 2 * h, z, w * 0.22f, bright(LEAD, 0.8f), 0xFF2F2B31, 1); }'+s[j:]
+rep('i < n * 0.62f ?','i < n * 0.55f ?'); rep('2 + 11 * rnd(i, 282)','2 + 13 * rnd(i, 282)')
+# weighted blows: tight threads to the fists, then all of it drops
+rep('else if (t > 2) thread(m, cos(a) * r, 0.03f, sin(a) * r, cos(a) * r, Y, sin(a) * r, 0.008f);','else if (t > 1 && t < 6 && i % 2 == 0) thread(m, cos(a) * (r - s), Y + s * 0.6f, sin(a) * (r - s), 0.62f, y, sin(a) < 0 ? -0.42f : 0.42f, 0.009f);')
+# jab
+rep('float z = (i - 1.5f) * 2.15f * s, h','float g = i == 1 ? 1.15f : i == 2 ? 1.05f : i == 0 ? 0.92f : 0.82f, z = (i - 1.5f) * 1.92f * s, h')
+rep('X = x - 0.12f * Math.abs(i - 1.5f);','X = x - (i == 1 ? 0 : i == 2 ? 0.06f : i == 0 ? 0.16f : 0.28f);')
+rep('s * 1.25f, s * 1.1f, s * 0.95f, 0.12f * (i - 1.5f) * f, 0.25f * f * (rnd(i, 330) - 0.3f), false, i % 2 == 0 ? 0xFF6A656E : 0xFF56515A, 1.12f, i);','s * 1.1f * g, s * 1.15f * g, s * 0.94f, 0.25f * (i - 1.5f) * f, 0.5f * f * (rnd(i, 330) - 0.3f), false, i % 2 == 0 ? 0xFF6E6972 : 0xFF625D66, 1.12f, i);')
+rep('block(m, X - s * 1.3f, h - 0.03f - 0.5f * (1 - left), z * (1 + 0.15f * f), s * 0.5f, s * 0.8f, s * 0.7f, 0, 0.2f, false, i % 2 == 0 ? CLAY : ROCK, 0.95f, i + 4);','block(m, X - s * 1.9f, h + 0.25f * s - 0.5f * (1 - left), z * (1 + 0.10f * f) * 0.92f, s * 1.0f, s * 0.75f * g, s * 0.80f, 0.15f * (i - 1.5f) * f, -0.22f * (1 - f), false, i % 2 == 0 ? 0xFF4C4850 : 0xFF57525B, 1, i + 4);')
+# slam
+rep('r1 = R * (0.84f + 0.18f * rnd(i, 340)), lit = 0.86f + 0.22f * rnd(i, 341);','r1 = R * (i % 2 == 0 ? 0.98f : 0.70f + 0.16f * rnd(i, 340)), lit = 1.08f - 0.42f * d0;')
+rep('r1 * (0.95f + 0.10f * rnd(3 * i + k + e, 342))','r1 * (0.88f + 0.18f * rnd(3 * i + k + e, 342))',2)
+rep('float r = o == 0 ? r0 : R * 0.92f; px(','float r = o == 0 ? r0 : R * 0.88f; px(')
+rep('return (0.22f + 0.72f * rnd(i % n, 353))','return (i % 2 == 0 ? 0.80f + 0.35f * rnd(i % n, 353) : 0.16f + 0.25f * rnd(i % n, 353))')
+rep('r = R * (1.02f + 0.08f * w), s = 0.30f + 0.26f * rnd(i, 344); if (w < 0.25f','r = R * (0.96f + 0.20f * w), s = 0.24f + 0.34f * rnd(i, 344); if (w < 0.35f')
+open('HqGravity.java','w').write(s)

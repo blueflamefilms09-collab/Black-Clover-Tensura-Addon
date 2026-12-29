@@ -1,3 +1,12 @@
 demon_king GRAVITY_FX2=front:120 MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide
 evil_gods_pressure_craft GRAVITY_FX2=front:36 GRAVITY_FX1=cast:20 GRAVITY_FX3=burst
 gravity_singularity GRAVITY_SINGULARITY=burst:60 MAGIC_CIRCLE_EXPLOSION=hide
+heavy_infighting GRAVITY_FX3=frontburst EARTH_SPIKES=hide MAGIC_CIRCLE=hide
+heavy_infighting_gladiator GRAVITY_FX3=frontburst:32! GRAVITY_FX1=hide MAGIC_CIRCLE=hide
+gravity_sphere GRAVITY_FX1=cast:20 GRAVITY_FX3=burst MAGIC_CIRCLE=hide
+gravity_well GRAVITY_FX2=zone SPATIAL_RIFT=hide MAGIC_CIRCLE=hide
+crushing_weight GRAVITY_FX3=zone*2.6 EARTH_SPIKES=hide MAGIC_CIRCLE=hide
+lightened_step GRAVITY_FX2=front*1.6 MAGIC_CIRCLE=hide
+weighted_blows GRAVITY_FX3=frontburst MAGIC_CIRCLE=hide
+gravity_jab GRAVITY_FX1=cast MAGIC_CIRCLE=hide
+ground_slam GRAVITY_IMPACT=zone*3 MAGIC_CIRCLE=hide

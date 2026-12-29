@@ -1,0 +1,43 @@
+s=open('wiring.md').read()
+s=s.replace("\n## Cost (faces","""- **heavy_infighting, gladiator, weighted_blows** need `frontburst` (+x = away from the caster), so the fists come from the caster's side.
+- **heavy_infighting_gladiator**: one drawing of 32 ticks holds all three blows (0, 5, 10); it must start only with the first of the three GRAVITY_FX3 and stay where the foe stood. The old GRAVITY_FX1 is hidden.
+- **gravity_sphere**: the old orb prop GRAVITY_1 has to be hidden for this page. The lump flies 1.2 blocks a tick from 0.9 ahead, as the bolt does; the server's line is 10.9 long but the bolt can fly up to 26, so a far shot is seen only for the first part of its way. For the whole way the drawing needs the bolt's real path (or has to ride on the bolt). `GRAVITY_FX1=cast:20` lets it run to the end of the line (10 ticks were too short). If the bolt strikes earlier, this flight must be stopped there. The end is drawn as 1.3 above the ground.
+- **gravity_well**: pulls at every tenth tick, as on the server.
+- **weighted_blows**: 20 ticks = the cast, 14 ticks = a weighted hit (told apart by length). The hit is sent outside a cast and needs its page name given along, otherwise it keeps its old look. The stones sit where the fists are in OUR movement; without that movement they hang beside the hands.
+- **lightened_step**: the steps in the air are only a picture, nobody can stand on them. The floating of the caster in the film is the movement, not a rule.
+- **gravity_jab, gravity_sphere**: take the eye at 1.62 (jab) and 1.37 (sphere) above the ground; aimed steeply up or down the falling pieces land wrong.
+
+## Cost (faces""")
+s=s.rstrip()+"\n"+"\n".join(f"| {a} | {b} | {b} |" for a,b in [("heavy_infighting",207),("heavy_infighting_gladiator",748),("gravity_sphere",124),("gravity_well",309),("crushing_weight",285),("lightened_step",275),("weighted_blows",222),("gravity_jab",141),("ground_slam",201)])+"\n"
+open('wiring.md','w').write(s)
+s=open('MOVES.md').read()
+s=s.replace("\nThe foe: is pressed","""| Heavy Infighting, 0-2 | drawn back beside the ribs, elbow high | leans back, turns right | step |
+| ... 2-4 | thrown straight out: it lands at 4 | turns in, bends in | long step |
+| ... 4-8.6 | does not move at all: the beat of silence | still | still |
+| ... 8.6-10.5 | pressed down; the ground breaks | bends deeper | long step |
+| ... 10.5-34 | sinks | straight | together |
+| Gladiator, 0-4 | the LEFT is raised and thrown down (first blow) | turns left, then in | step left |
+| ... 4.5-9 | the RIGHT is raised and thrown down (second) | turns right, then in | step right |
+| ... 9-14 | BOTH over the head, both down (third) | leans back, bends deep | wide |
+| ... 14-40 | both stay low, then sink | straightens | together |
+| Gravity Sphere, 0-3.2 | hand drawn in, then opened forward | turns in | step |
+| ... 3.2-26 | held, the hand drops with the lump, sinks | straight | together |
+| Gravity Well, 0-4 | lifted, then the flat hand pressed down | bends in | step |
+| ... 4-30 | stays pressed, sinks | straightens | together |
+| Crushing Weight, 0-4 | raised high, pulled down hard | leans back, bends in | step |
+| ... 4-30 | stays low, sinks | straightens | together |
+| Lightened Step, 0-8 | both hands open downward, then spread | crouches a little, rises | stands |
+| ... 8-36 | both spread like on water | lifts off, up to 0.6 | hang loose |
+| ... 36-52 | sink | comes down softly, knees give | together |
+| Weighted Blows, 0-8.4 | both fists held out while the stones come | still | wide |
+| ... 8.4-10 | both arms are dragged down to the ground | is pulled into a stoop | wide, knees bent |
+| ... 10-27 | right one hauled back up, heavy | straightens, turns right | step |
+| ... 27-30 | swung from low into the foe | turns in | long step |
+| Gravity Jab, 0-3 | short pull back, straight out | turns in | step |
+| ... 3-18 | held till the ram drops, sinks | straight | together |
+| Ground Slam, 0-2.6 | both over the head, on the toes | leans back | heels up |
+| ... 2.6-4 | both down beside the feet | bends deep | wide |
+| ... 4-28 | held, then up | straightens | together |
+
+The foe: is pressed""")
+open('MOVES.md','w').write(s)
