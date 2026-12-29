@@ -178,6 +178,17 @@ def giant(name,kind,half):
     if kind=='cock':
         box(h,0,33,.4,12,15,1.8,P); box(h,0,41,1.7,10,6.4,1.2,'sign'); box(h,0,35,2.8,4.2,7,2.6,'sign'); box(h,0,31.6,3.4,2.4,4.4,2,'tooth'); mirror(lambda s:[box(h,s*3.2,43,2.6,3.6,1.8,1,'e_cock',rot=(0,0,s*24)),box(j,s*2.2,27,1,2.8,8,1.2,P,rot=(0,0,s*6))]); [box(h,x,46,0,3.4,l,1.3,P,rot=(0,0,-x*4.4)) for x,l in ((-6,8),(-3,12),(0,15),(3,12),(6,8))]
 giant('wg_dog','dog',14); giant('wg_horse','horse',17); giant('wg_cat','cat',11); giant('wg_cock','cock',12)
+# ---- the children of Kids' Playground: small flat shadows, big heads, each with the ears of its devil. Then one toe of the rooster's foot, bent at three joints
+def kid(k):
+    model('sh_kid%d'%k); b=bone('body',-1,0,6,0); box(b,0,6,0,6,7,1,P); h=bone('head',b,0,13,0); box(h,0,12.6,0,9,8,1.4,P); e=('e_dog','e_horse','e_cat','e_cock')[k]; mirror(lambda s:box(h,s*2.2,15.6,.8,1.9,1.5,.5,e))
+    if k==0: mirror(lambda s:box(h,s*4.2,17,0,2.2,6,1,P,rot=(0,0,-s*22)))
+    if k==1: mirror(lambda s:box(h,s*2.8,20,0,1.8,4,1,P)); box(h,0,20,0,2,3,1,P)
+    if k==2: mirror(lambda s:box(h,s*3,19.6,0,3,3.6,1,P,rot=(0,0,-s*14)))
+    if k==3: [box(h,x,20,0,1.8,l,1,P,rot=(0,0,-x*6)) for x,l in ((-2,3),(0,5),(2,3))]
+    for s,n in ((1,'L'),(-1,'R')): a=bone('arm'+n,b,s*3.8,12.4,0); box(a,s*4.2,5.6,0,2.2,7,.9,P)
+    for s,n in ((1,'L'),(-1,'R')): a=bone('leg'+n,b,s*1.7,6.4,0); box(a,s*1.7,0,0,2.4,6.6,.9,P)
+[kid(k) for k in range(4)]
+model('sh_toe'); a=bone('a',-1,0,0,0); box(a,0,-2,0,5.4,13,4.4,P); b=bone('b',a,0,10.4,0); box(b,0,9.4,0,4.8,10.4,3.9,P); box(b,0,11,-2.4,3,3,1.2,'sign'); c=bone('c',b,0,19,0); box(c,0,18.2,0,4.0,8.4,3.3,P); box(c,0,19.6,-2,2.4,2.6,1.1,'sign'); d=bone('d',c,0,26,0); box(d,0,25.6,0,2.5,5,2.2,'toothu'); box(d,0,30.2,.6,1.4,3.6,1.3,'toothu',rot=(16,0,0))
 model('cn_jaw'); b=bone('root',-1,0,0,0); box(b,0,-2.4,3,9.4,2.6,12,P); box(b,0,-2.2,10.4,6.4,2.2,4,P); mirror(lambda s:[box(b,4.2*s,-1,1,1.4,3,9,P),box(b,2.6*s,0,11,1,2.8,1,'toothu'),box(b,3.6*s,0,7.4,.9,2,.9,'toothu'),box(b,3.9*s,0,4.4,.8,1.5,.8,'toothu')]); box(b,0,-.2,4,3.4,.7,10,'plain')
 # faces nobody sees: the backs of the signs, the joints between flat pieces, the thin sides of scratches
 def keep(f):
@@ -186,6 +197,8 @@ def keep(f):
     if m.startswith('wg_'): return s=='front' if t!='shade' else s!='bottom'
     if t=='sign' and m[:2] in ('eq','fe','ga','ce','cf'): return s!='bottom'
     if m in ('ga_tail','ga_chest') and f['size'][0]>1 and f['size'][1]>1 and min(f['size'])<2: return False
+    if m=='sh_toe': return s not in ('bottom','top') if t!='sign' else s in ('back','top')
+    if m.startswith('sh_kid'): return s!='bottom' and (t=='shade' or s=='front')
     if m in ('sh_hand','sh_lord'): return s!='bottom' and not (t=='tooth' and s!='front')
     if m=='sh_hound': return s!='bottom' and not (t=='tooth' and s not in ('left','right')) and not (t.startswith('e_') and s in ('front','back','top'))
     return True

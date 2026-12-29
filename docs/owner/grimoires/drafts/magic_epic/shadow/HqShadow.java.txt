@@ -6,26 +6,27 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Shadow Magic: cut-outs of black paper. A shadow lies flat on the ground, belongs to a body, and stands up; crisp edges with one pale side towards the light, no smoke. The only colour is in the eyes, one for each devil. */
 final class HqShadow extends MagicArt {
-    private static final String[] PAGES = {"atonement_monument", "shadow_travel", "unite_canis", "unite_equus", "unite_felis", "unite_gallus", "unite_canis_felis", "unite_canis_equus", "walpurgis_night"};
-    private static final int KIT = NAMES.length - 1;
-    private static final int INK = 0xFF060507, PALE = 0xFFCEC6B6;
-    private static final float TAU = 6.2832f, UP = 1.5708f;
-    private static final PaintFigure[] SLAB = {new PaintFigure("sh_slab0", KIT), new PaintFigure("sh_slab1", KIT), new PaintFigure("sh_slab2", KIT), new PaintFigure("sh_slab3", KIT)};
-    private static final PaintFigure[] DEVIL = {new PaintFigure("wg_dog", KIT), new PaintFigure("wg_horse", KIT), new PaintFigure("wg_cat", KIT), new PaintFigure("wg_cock", KIT)};
-    private static final PaintFigure BITS = new PaintFigure("sh_bits", KIT), MAN = new PaintFigure("sh_man", KIT), LORD = new PaintFigure("sh_lord", KIT), HAND = new PaintFigure("sh_hand", KIT), HOUND = new PaintFigure("sh_hound", KIT), HELM = new PaintFigure("cn_helm", KIT), JAW = new PaintFigure("cn_jaw", KIT);
+    private static final String[] PAGES = {"atonement_monument", "shadow_travel", "unite_canis", "unite_equus", "unite_felis", "unite_gallus", "unite_canis_felis", "unite_canis_equus", "walpurgis_night",
+        "shadow_step", "unite_gallus_call", "heavens_shadow_second_sight", "dark_hunting_ground", "shadow_bind", "shadow_needles", "grasping_hands", "shadow_slip", "umbral_shroud"};
+    static final int KIT = NAMES.length - 1;
+    static final int INK = 0xFF060507, PALE = 0xFFCEC6B6;
+    static final float TAU = 6.2832f, UP = 1.5708f;
+    static final PaintFigure[] SLAB = {new PaintFigure("sh_slab0", KIT), new PaintFigure("sh_slab1", KIT), new PaintFigure("sh_slab2", KIT), new PaintFigure("sh_slab3", KIT)};
+    static final PaintFigure[] DEVIL = {new PaintFigure("wg_dog", KIT), new PaintFigure("wg_horse", KIT), new PaintFigure("wg_cat", KIT), new PaintFigure("wg_cock", KIT)};
+    static final PaintFigure BITS = new PaintFigure("sh_bits", KIT), MAN = new PaintFigure("sh_man", KIT), LORD = new PaintFigure("sh_lord", KIT), HAND = new PaintFigure("sh_hand", KIT), HOUND = new PaintFigure("sh_hound", KIT), HELM = new PaintFigure("cn_helm", KIT), JAW = new PaintFigure("cn_jaw", KIT);
     @Override String[] pages() { return PAGES; }
 
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { switch (spell) { case 0 -> tomb(m, t, dur, r); case 2 -> canis(m, t, dur); case 3, 4, 5, 6, 7 -> unite(m, spell - 2, t, dur); case 8 -> walpurgis(m, t, dur, r); default -> { return false; } } return true; }
-    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { if (spell != 1) return false; travel(m, t, dur, len); return true; }
-    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { if (spell != 0) return false; call(m, t, dur, 2.5f * p); return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { switch (spell) { case 0 -> tomb(m, t, dur, r); case 2 -> canis(m, t, dur); case 3, 4, 5, 6, 7 -> unite(m, spell - 2, t, dur); case 8 -> walpurgis(m, t, dur, r); case 9 -> HqShadowMore.garden(m, t, dur, r); case 10 -> HqShadowMore.foot(m, t, dur, r); case 11 -> HqShadowMore.sight(m, t, dur, r); case 12 -> HqShadowMore.hunt(m, t, dur, r); case 13 -> HqShadowMore.kids(m, t, dur, r); case 15 -> HqShadowMore.grasp(m, t, dur, r); case 17 -> HqShadowMore.shroud(m, t, dur); default -> { return false; } } return true; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { switch (spell) { case 1 -> travel(m, t, dur, len); case 14 -> HqShadowMore.needle(m, t, dur, len); case 16 -> HqShadowMore.slip(m, t, dur, len); default -> { return false; } } return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { switch (spell) { case 0 -> call(m, t, dur, 2.5f * p); case 10 -> HqShadowMore.crow(m, t, dur, 2.5f * p); default -> { return false; } } return true; }
 
     // ------------------------------------------------------------------ the hand of this magic
-    private static final float[] SX = new float[16], SZ = new float[16], SW = new float[16];
-    private static int dots;
-    private static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
-    private static void dot(float x, float z, float w) { SX[dots] = x; SZ[dots] = z; SW[dots++] = w; }
+    static final float[] SX = new float[16], SZ = new float[16], SW = new float[16];
+    static int dots;
+    static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
+    static void dot(float x, float z, float w) { SX[dots] = x; SZ[dots] = z; SW[dots++] = w; }
     /** The dots as one flat cut-out on the ground; the pale edge looks out on the side of the light only. */
-    private static void floor(MagicMesh m, float y, float edge) {
+    static void floor(MagicMesh m, float y, float edge) {
         for (int o = 0; o < 2; o++) {
             for (int i = 0; i < dots; i++) { int a = Math.max(0, i - 1), b = Math.min(dots - 1, i + 1); float dx = SX[b] - SX[a], dz = SZ[b] - SZ[a], k = SW[i] / Math.max(1e-4f, len(dx, 0, dz)), ox = o == 0 ? -edge : 0, oz = o == 0 ? -edge * 0.8f : 0; int c = o == 0 ? PALE : INK;
                 m.node(SX[i] + ox - dz * k, y + o * 0.006f, SZ[i] + oz + dx * k, 0.5f, 0.5f, c); m.node(SX[i] + ox + dz * k, y + o * 0.006f, SZ[i] + oz - dx * k, 0.5f, 0.5f, c); }
@@ -34,36 +35,36 @@ final class HqShadow extends MagicArt {
         dots = 0;
     }
     /** A long knife of shadow on the ground, from d0 to d1 in the direction a. */
-    private static void knife(MagicMesh m, float x, float y, float z, float a, float d0, float d1, float w, float bow) { if (d1 - d0 < 0.05f || w < 0.01f) return; for (int k = 0; k <= 4; k++) { float f = k / 4f, D = mix(d0, d1, f), b = a + bow * f * f; dot(x + cos(b) * D, z + sin(b) * D, w * (k == 0 ? 0.55f : k == 1 ? 1 : k == 4 ? 0 : 0.85f - 0.25f * k + 0.25f)); } floor(m, y, 0.035f); }
+    static void knife(MagicMesh m, float x, float y, float z, float a, float d0, float d1, float w, float bow) { if (d1 - d0 < 0.05f || w < 0.01f) return; for (int k = 0; k <= 4; k++) { float f = k / 4f, D = mix(d0, d1, f), b = a + bow * f * f; dot(x + cos(b) * D, z + sin(b) * D, w * (k == 0 ? 0.55f : k == 1 ? 1 : k == 4 ? 0 : 0.85f - 0.25f * k + 0.25f)); } floor(m, y, 0.035f); }
     /** The pool under a body: straight cuts, no two alike. */
-    private static void patch(MagicMesh m, float x, float y, float z, float R, int salt) { patch(m, INK, x, y, z, R, salt); }
-    private static void patch(MagicMesh m, int tone, float x, float y, float z, float R, int salt) {
+    static void patch(MagicMesh m, float x, float y, float z, float R, int salt) { patch(m, INK, x, y, z, R, salt); }
+    static void patch(MagicMesh m, int tone, float x, float y, float z, float R, int salt) {
         if (R < 0.05f) return;
         for (int o = 0; o < 2; o++) { for (int i = 0; i <= 15; i++) { int j = i % 15; float a = TAU * (j + 0.55f * rnd(j, salt)) / 15, w = R * (0.62f + 0.42f * rnd(j, salt + 1)) * (j % 4 == 0 ? 1.18f : 1), e = o == 0 ? 0.045f : 0; int c = o == 0 ? PALE : tone; m.node(x, y + o * 0.006f, z, 0.5f, 0.5f, c); m.node(x + cos(a) * w - e, y + o * 0.006f, z + sin(a) * w - e * 0.8f, 0.5f, 0.5f, c); } m.net(SOFT, false, 2); }
     }
     /** One loose scrap of shadow in the air: a sharp triangle with one pale side. */
-    private static void scrap(MagicMesh m, float x, float y, float z, float s, float a, float b) {
+    static void scrap(MagicMesh m, float x, float y, float z, float s, float a, float b) {
         if (s < 0.02f) return; float c = cos(a), d = sin(a), e = cos(b), f = sin(b), ux = c * e, uy = f, uz = d * e, vx = -c * f, vy = e, vz = -d * f;
         for (int o = 0; o < 2; o++) { float g = o == 0 ? 1.14f : 1, h = o == 0 ? 0.5f * s * 0.14f : 0, k = o * 0.004f; int q = o == 0 ? PALE : INK;
             m.node(x + (ux * 1.1f * g) * s - vx * h, y + uy * 1.1f * g * s - vy * h, z + uz * 1.1f * g * s - vz * h, 0.5f, 0.5f, q); m.node(x + (vx * 0.45f) * s, y + k + vy * 0.45f * s, z + vz * 0.45f * s, 0.5f, 0.5f, q);
             m.node(x - (ux * 0.2f + vx * 0.5f) * s * g, y - (uy * 0.2f + vy * 0.5f) * s * g, z - (uz * 0.2f + vz * 0.5f) * s * g, 0.5f, 0.5f, q); m.node(x - ux * 0.7f * s, y + k - uy * 0.7f * s, z - uz * 0.7f * s, 0.5f, 0.5f, q); m.net(SOFT, false, 2); }
     }
-    private static void bit(MagicMesh m, int kind, float x, float y, float z, float s, float a, float b) { if (s < 0.02f) return; PaintFigure.bend(kind, a, b, a * 0.6f); BITS.part(m, kind, x, y, z, s * 0.125f); }
+    static void bit(MagicMesh m, int kind, float x, float y, float z, float s, float a, float b) { if (s < 0.02f) return; PaintFigure.bend(kind, a, b, a * 0.6f); BITS.part(m, kind, x, y, z, s * 0.125f); }
     /** The turf hops up in a ring. */
-    private static void hop(MagicMesh m, float q, float x, float y, float z, float far, float high, int n, int salt) {
+    static void hop(MagicMesh m, float q, float x, float y, float z, float far, float high, int n, int salt) {
         float out = ease(q / 9), left = 1 - smooth((q - 4) / 6); if (q < 0 || left <= 0) return;
         for (int i = 0; i < n; i++) { float a = TAU * (i + 0.7f * rnd(i, salt)) / n, D = far * (0.35f + 0.65f * out) * (0.85f + 0.3f * rnd(i, salt + 1)), up = high * (0.3f + 0.8f * rnd(i, salt + 2)) * left * smooth(q); bit(m, rnd(i, salt + 3) < 0.65f ? 0 : 1, x + cos(a) * D, y - 0.22f + up, z + sin(a) * D, 0.5f, 0.9f * up * sin(a), i - 0.5f * up); }
     }
     /** What lies under the ground is not drawn. */
-    private static void under(MagicMesh m, int first, float y) { for (int i = first; i < m.quads(); i++) { boolean over = false; for (int k = 0; k < 4; k++) over |= m.pos[i * 12 + k * 3 + 1] > y; if (!over) for (int k = 0; k < 4; k++) m.col[i * 4 + k] &= 0xFFFFFF; } }
+    static void under(MagicMesh m, int first, float y) { for (int i = first; i < m.quads(); i++) { boolean over = false; for (int k = 0; k < 4; k++) over |= m.pos[i * 12 + k * 3 + 1] > y; if (!over) for (int k = 0; k < 4; k++) m.col[i * 4 + k] &= 0xFFFFFF; } }
 
     // ------------------------------------------------------------------ Atonement Monument
-    private static final float SLAM = 20, FREE = 50;
+    static final float SLAM = 20, FREE = 50;
     /** How deep the tomb has been driven in: three blows, each time it lifts a little first; then it is thrown out again. */
-    private static float deep(float t) { float d = 0.18f * clamp(t - SLAM); for (int i = 0; i < 3; i++) { float q = t - 28 - 8 * i; d += 0.62f * clamp(q / 1.3f + 1) * clamp(q / 1.3f + 1) - 0.14f * smooth((q + 5) / 3) * (1 - smooth(q + 1.3f)); } return d * (1 - ease((t - FREE + 1) / 2)); }
+    static float deep(float t) { float d = 0.18f * clamp(t - SLAM); for (int i = 0; i < 3; i++) { float q = t - 28 - 8 * i; d += 0.62f * clamp(q / 1.3f + 1) * clamp(q / 1.3f + 1) - 0.14f * smooth((q + 5) / 3) * (1 - smooth(q + 1.3f)); } return d * (1 - ease((t - FREE + 1) / 2)); }
 
     /** On one foe: a paper-flat cross lies down round its feet, hands hold it, the four arms of the cross fold up and slam shut into a horned tomb, one devil's sign on each side. Three blows drive it into the ground; then the seal breaks and it falls apart into scraps. */
-    private static void tomb(MagicMesh m, float t, float dur, float r) {
+    static void tomb(MagicMesh m, float t, float dur, float r) {
         float S = 0.075f * r / 1.1f * 1.25f, half = 8.2f * S, down = deep(t), open = t - FREE, spill = t - FREE - 3.4f; int first = m.quads();
         if (spill < 0) for (int k = 0; k < 4; k++) {
             float grow = ease((t - 1.5f - 0.6f * k) / 5), s0 = 10.5f + 0.7f * k, u = clamp((t - s0) / (SLAM - 0.2f * (3 - k) - s0)), up = u * u * u * 0.94f + 0.06f * smooth((t - s0) / 2) * (1 - 0.0f * u) + (u < 0.6f && u > 0 ? 0.012f * sin(t * 5 + k) : 0), o = clamp((open - 0.4f * k) / 3); if (grow <= 0) continue;
@@ -88,7 +89,7 @@ final class HqShadow extends MagicArt {
             patch(m, 0, 0.016f, 0, 1.3f * r * (1 - in), 47); }
     }
     /** At the caster: their own shadow runs out in long blades to everyone round, and comes back. */
-    private static void call(MagicMesh m, float t, float dur, float r) {
+    static void call(MagicMesh m, float t, float dur, float r) {
         float out = ease((t - 3) / 5), back = smooth((t - 17) / 9), y = -0.965f; patch(m, 0, y, 0, 1.25f * smooth(t / 4) * (1 - smooth((t - 22) / 7)), 51); if (t < 3) return;
         for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = TAU * (i + 0.7f * rnd(i, 52)) / n; knife(m, 0, y + 0.002f, 0, a, 0.5f, 0.6f + (0.45f + 0.5f * rnd(i, 53)) * r * out * (1 - back), (0.10f + 0.16f * rnd(i, 54)) * (1 - 0.5f * back), 0.35f * (rnd(i, 55) - 0.5f)); }
         hop(m, t - 5, 0, y, 0, 1.4f, 0.4f, m.some(6, 3), 56);
@@ -96,7 +97,7 @@ final class HqShadow extends MagicArt {
 
     // ------------------------------------------------------------------ Shadow Travel
     /** The one who travels turns into their own shadow, falls flat and races over the ground; at the other end it stands up, twice as tall and horned, and opens like a coat: there they are. */
-    private static void travel(MagicMesh m, float t, float dur, float len) {
+    static void travel(MagicMesh m, float t, float dur, float len) {
         float G = -1.47f, X = len + 0.62f; boolean own = len(m.eye(0) - len, m.eye(1) - 0.12f, m.eye(2)) < 0.8f; int first = m.quads();
         float fall = clamp((t - 0.8f) / 2.6f), run = smooth((t - 2.6f) / 7), x = mix(0, X - 2.6f, run); fall *= fall;
         patch(m, 0, G + 0.012f, 0, 1.15f * smooth(t / 2) * (1 - smooth((t - 8) / 6)), 61);
@@ -116,17 +117,17 @@ final class HqShadow extends MagicArt {
         if (own && t > 11.5f) for (int i = 0, n = m.some(34, 16); i < n; i++) {           // and the torn paper blows away past you on both sides
             float s = t - 11.5f - 4 * rnd(i, 71), side = i % 2 == 0 ? 1 : -1, o = clamp(s / 15) * (0.6f + 0.4f * clamp(s / 15)); if (s <= 0) continue; float X1 = len + 1.5f + 2.6f * rnd(i, 72) - 0.4f * o, z = side * (0.45f + 0.5f * rnd(i, 73) + (1.2f + 1.6f * rnd(i, 74)) * o), y = -1.0f + 1.5f * rnd(i, 75) + 1.1f * o * rnd(i, 76) + 0.10f * sin(s * 0.8f + i); scrap(m, X1, y, z, (0.07f + 0.12f * rnd(i, 77)) * (1 - smooth((s - 11) / 4)), i + s * 0.35f, i + s * 0.5f); }
         if (own && t < 7) {                                                          // in your own eyes: you come up out of the ground, its torn edge sinks past you
-            float y = mix(1.0f, G - 0.2f, smooth((t - 0.5f) / 5.5f)); for (int o = 0; o < 2; o++) { for (int i = 0; i <= 14; i++) { float a = TAU * i / 14, c = len + cos(a) * 0.7f, z = sin(a) * 0.7f, e = y + 0.35f * rnd(i % 14, 70) * (i % 2 == 0 ? 1 : 0.3f) + (o == 0 ? 0.035f : 0); m.node(c, G - 1, z, 0.5f, 0.5f, o == 0 ? PALE : INK); m.node(c, e, z, 0.5f, 0.5f, o == 0 ? PALE : INK); } m.net(SOFT, false, 2); } }
+            HqShadowMore.lip(m, len, G, mix(1.0f, G - 0.2f, smooth((t - 0.5f) / 5.5f))); }
     }
 
     // ------------------------------------------------------------------ Unite Mode: Canis
     /** One hound of the pack: flat 1 = lies on the ground as a shadow, 0 = stands. */
-    private static void hound(MagicMesh m, float x, float z, float S, float yaw, float flat, float step, float jaw) {
+    static void hound(MagicMesh m, float x, float z, float S, float yaw, float flat, float step, float jaw) {
         PaintFigure.rest(); float w = sin(step), v = sin(step + 1.3f); PaintFigure.bend(0, 0.06f * w, 0, flat * UP); PaintFigure.bend(1, -0.1f * w, 0, 0); PaintFigure.bend(2, jaw, 0, 0); PaintFigure.bend(3, -0.75f * w, 0, 0); PaintFigure.bend(4, 0.5f + 0.4f * w, 0, 0); PaintFigure.bend(5, -0.75f * v, 0, 0); PaintFigure.bend(6, 0.5f + 0.4f * v, 0, 0); PaintFigure.bend(7, 0.75f * v, 0, 0); PaintFigure.bend(8, 0.45f - 0.4f * v, 0, 0); PaintFigure.bend(9, 0.75f * w, 0, 0); PaintFigure.bend(10, 0.45f - 0.4f * w, 0, 0); PaintFigure.bend(11, 0.2f * v, 0.25f * w * (1 - flat), 0);
         HOUND.draw(m, x, 0.04f + 0.05f * Math.abs(w) * (1 - flat) - 14 * S * flat, z, S, yaw, 0, -99, 99, 0.1f, 0xFFFFFFFF);
     }
     /** The caster's shadow grows a muzzle and horns, stands up behind them as Gimodelo, and shuts its jaws over them. What is left when the jaws are closed is worn; the pack breaks out and stays near. */
-    private static void canis(MagicMesh m, float t, float dur) {
+    static void canis(MagicMesh m, float t, float dur) {
         float end = t - (dur - 14), bite = HqShadowHand.SHUT, q = t - bite; boolean own = len(m.eye(0), m.eye(1) - 1.6f, m.eye(2)) < 0.7f; int first;
         patch(m, 0, 0.012f, 0, (0.75f + 0.55f * smooth((t - 3) / 6) * (1 - 0.8f * smooth((q - 3) / 8)) + 0.6f * smooth((t - 10) / 5) * (1 - smooth(q / 4))) * smooth(t / 3) * (1 - smooth((end - 4) / 9)), 81);
         float lie = smooth((t - 3) / 6) * (1 - smooth((t - 11) / 4)), stay = smooth((q - 6) / 6) * (1 - smooth(end / 6));
@@ -144,38 +145,38 @@ final class HqShadow extends MagicArt {
         snap(m, q, own, 1); pack(m, t, q, end, 4); fall(m, end);
     }
     /** The devil is shut round its wearer: the ground jumps, blades run out, scraps fly. */
-    private static void snap(MagicMesh m, float q, boolean own, float hard) {
+    static void snap(MagicMesh m, float q, boolean own, float hard) {
         if (q > 0 && q < 12) {
             hop(m, q, 0, 0, 0, 2.6f * hard, 0.8f * hard, m.some(12, 6), 82); float o = ease(q / 3), back = smooth((q - 3) / 6);
             for (int i = 0, n = m.some(12, 6); i < n; i++) knife(m, 0, 0.02f, 0, TAU * (i + 0.8f * rnd(i, 83)) / n, 0.7f, 0.8f + (1.4f + 2.2f * rnd(i, 84)) * o * (1 - back), 0.2f * (1 - 0.6f * back), 0.3f * (rnd(i, 85) - 0.5f));
             for (int i = 0, n = m.some(22, 10); i < n; i++) { float a = TAU * rnd(i, 86), D = 0.7f + 2.2f * ease(q / 7) * rnd(i, 87), y = Math.max(0.03f, 0.6f + 1.6f * rnd(i, 88) + 0.15f * q - 0.03f * q * q); if (own && D < 1.5f) continue; scrap(m, cos(a) * D, y, sin(a) * D, (0.14f + 0.28f * rnd(i, 89)) * (1 - smooth((q - 5) / 6)), i + 0.3f * q, i + 0.4f * q); } }
     }
     /** n hounds of the pack round the feet. */
-    private static void pack(MagicMesh m, float t, float q, float end, int n) {
+    static void pack(MagicMesh m, float t, float q, float end, int n) {
         for (int i = 0; i < n && q > 0; i++) {                                          // the pack: out of the feet, once round, then down again as shadows; one after the other stands up for a while
             float s = q - 1 - 1.2f * i, out = ease(s / 7), in = smooth(end / 8), a0 = TAU * i / n + 0.7f; if (s <= 0 || in >= 1) continue;
             float a = a0 + 0.085f * Math.min(s, 34) + 0.030f * Math.max(0, s - 34), D = (0.6f + (2.35f + 0.35f * (i % 2)) * out) * (1 - in), turn = (t * 0.0125f + i * 0.25f) % 1, up = s < 26 ? smooth((s - 1) / 3) : Math.max(1 - smooth((s - 26) / 4), smooth(turn / 0.06f) * (1 - smooth((turn - 0.30f) / 0.06f)) * smooth((s - 40) / 6)); up *= 1 - smooth(end / 3);
             if (i > 1 && s > 34 && up < 0.02f) continue; float fast = s < 34 ? 1.15f * s : 39 + 0.42f * (s - 34); hound(m, cos(a) * D, sin(a) * D, 0.058f * smooth(s / 2) * (1 - 0.6f * in), out < 0.9f && s < 7 ? UP - a : -a, 1 - up, fast + i, 0.25f + 0.2f * sin(t * 0.9f + i)); }
     }
     /** The end: everything comes off as scraps. */
-    private static void fall(MagicMesh m, float end) {
+    static void fall(MagicMesh m, float end) {
         if (end > 4 && end < 14) for (int i = 0, n = m.some(16, 8); i < n; i++) { float a = TAU * rnd(i, 91), k = (end - 4) / 10, D = (0.4f + 0.9f * rnd(i, 92)) * (1 - 0.6f * k); scrap(m, cos(a) * D, Math.max(0.03f, 1.7f * rnd(i, 93) * (1 - k * k * 1.6f)), sin(a) * D, 0.22f * (1 - smooth(k)), i + end * 0.2f, i + end * 0.3f); }
     }
 
     // ------------------------------------------------------------------ the other forms of Unite Mode
     /** One devil as a giant of flat paper. tip -1 = lies on its back behind its foot, 0 = stands, 1 = lies on its face; raise = arms out to the sides and up, reach = arms to the front. */
-    private static void devil(MagicMesh m, int kind, float x, float y, float z, float S, float yaw, float tip, float raise, float reach, float jaw) {
+    static void devil(MagicMesh m, int kind, float x, float y, float z, float S, float yaw, float tip, float raise, float reach, float jaw) {
         PaintFigure.rest(); PaintFigure.bend(1, 0.10f * reach, 0, 0); PaintFigure.bend(2, 0.5f * jaw, 0, 0); PaintFigure.bend(3, -reach, 0, -raise); PaintFigure.bend(5, -reach, 0, raise); PaintFigure.bend(4, -0.35f * reach, 0, 0.35f * raise); PaintFigure.bend(6, -0.35f * reach, 0, -0.35f * raise);
         DEVIL[kind].draw(m, x, y, z, S, yaw, tip * UP, -99, 99, 0.1f, 0xFFFFFFFF);
     }
-    private static final int[][] WHO = {{0}, {1}, {2}, {3}, {0, 2}, {0, 1}};
+    static final int[][] WHO = {{0}, {1}, {2}, {3}, {0, 2}, {0, 1}};
     /** Three parallel cuts of a cat's hand through the air in front of the body, from the side s. */
-    private static void cuts(MagicMesh m, float q, int s) {
+    static void cuts(MagicMesh m, float q, int s) {
         if (q <= 0 || q > 6) return; float far = ease(q / 1.6f), thin = 1 - smooth((q - 1.5f) / 4.5f);
         for (int k = 0; k < 3; k++) for (int o = 0; o < 2; o++) { for (int i = 0; i <= 6; i++) { float f = i / 6f * far, a = -1.15f + 2.3f * f, x = 0.55f + 0.85f * cos(a), z = s * (-1.5f + 3.0f * f), y = 2.5f - 0.36f * k - 1.7f * f, w = (0.10f - 0.018f * k) * sin(3.1416f * i / 6f) * thin; int c = o == 0 ? PALE : INK; float e = o == 0 ? 0.030f * thin * sin(3.1416f * i / 6f) : 0; m.node(x + o * 0.004f, y - w, z, 0.5f, 0.5f, c); m.node(x + o * 0.004f, y + w + e, z, 0.5f, 0.5f, c); } m.net(SOFT, false, 2); }
     }
     /** The devil's shadow lies behind the caster, stands up, does what is its own and shuts round them: the horse comes down with both hooves, the cat cuts across, the rooster folds its wings. Two devils come from both sides at once. */
-    private static void unite(MagicMesh m, int form, float t, float dur) {
+    static void unite(MagicMesh m, int form, float t, float dur) {
         float end = t - (dur - 14), bite = HqShadowHand.SHUT, q = t - bite; boolean own = len(m.eye(0), m.eye(1) - 1.6f, m.eye(2)) < 0.7f, horse = form == 1 || form == 5; int[] who = WHO[form]; int two = who.length - 1;
         patch(m, 0, 0.012f, 0, (0.75f + 0.55f * smooth((t - 3) / 6) * (1 - 0.8f * smooth((q - 3) / 8))) * (horse ? 1.25f : 1) * smooth(t / 3) * (1 - smooth((end - 4) / 9)), 81 + form);
         float up = clamp((t - 8.5f) / 6), in = clamp((q + 2.4f) / 2.4f), left = q > 0 ? 1 - smooth(q / 1.6f) : 1, stay = smooth((q - 6) / 6) * (1 - smooth(end / 6)); up = 1 - (1 - up) * (1 - up) * (1 - up) * cos(up * 3.8f); in *= in;
@@ -199,17 +200,17 @@ final class HqShadow extends MagicArt {
         snap(m, q, own, horse ? 1.35f : 1); if (who[0] == 0) pack(m, t, q, end, 2); fall(m, end);
     }
     /** A long blade of a feather, cut from paper. */
-    private static void feather(MagicMesh m, float x, float y, float z, float l, float a, float b) {
+    static void feather(MagicMesh m, float x, float y, float z, float l, float a, float b) {
         if (l < 0.03f) return; float ux = cos(a) * cos(b), uy = sin(b), uz = sin(a) * cos(b), vx = -sin(a), vz = cos(a);
         for (int o = 0; o < 2; o++) { for (int i = 0; i <= 3; i++) { float f = i / 3f - 0.5f, w = l * (i == 0 ? 0.03f : i == 1 ? 0.17f : i == 2 ? 0.15f : 0); m.node(x + ux * f * 2 * l - vx * (w + (o == 0 ? 0.02f : 0)), y + uy * f * 2 * l + o * 0.004f, z + uz * f * 2 * l - vz * (w + (o == 0 ? 0.02f : 0)), 0.5f, 0.5f, o == 0 ? PALE : INK); m.node(x + ux * f * 2 * l + vx * w, y + uy * f * 2 * l + o * 0.004f, z + uz * f * 2 * l + vz * w, 0.5f, 0.5f, o == 0 ? PALE : INK); } m.net(SOFT, false, 2); }
     }
 
     // ------------------------------------------------------------------ Walpurgis Night
     /** Where each devil stands: the middle in front stays free. */
-    private static final float[] PLACE = {0.60f, -0.60f, 2.30f, -2.30f};
-    private static final int[] TURN = {0, 3, 1, 2};
+    static final float[] PLACE = {0.60f, -0.60f, 2.30f, -2.30f};
+    static final int[] TURN = {0, 3, 1, 2};
     /** The whole field turns to shadow and the four devils stand up out of it, one after the other. Every ten ticks one of them strikes; then all four strike together, fall on their faces over the field and tear. */
-    private static void walpurgis(MagicMesh m, float t, float dur, float r) {
+    static void walpurgis(MagicMesh m, float t, float dur, float r) {
         float R = 0.93f * r, S = 0.0108f * r, end = t - (dur - 12), grow = ease((t - 2) / 9), shrink = smooth((end - 3) / 8); boolean own = len(m.eye(0), m.eye(1) - 1.6f, m.eye(2)) < 0.7f;
         field(m, 1.06f * r * grow * (1 - shrink)); patch(m, 0, 0.022f, 0, 1.15f * smooth(t / 4) * (1 - shrink), 120);
         for (int k = 0; k < 4; k++) {
@@ -223,12 +224,12 @@ final class HqShadow extends MagicArt {
         float all = t - 90; if (all > 0 && all < 9) { for (int i = 0, n = m.some(26, 12); i < n; i++) { float a = TAU * rnd(i, 141), D = (0.18f + 0.75f * rnd(i, 142)) * r, y = Math.max(0.04f, (0.6f + 2.2f * rnd(i, 143)) * sin(3.1416f * clamp(all / 7))); if (own && D < 1.8f) continue; scrap(m, cos(a) * D, y, sin(a) * D, (0.3f + 0.55f * rnd(i, 144)) * (1 - smooth((all - 4) / 5)), i + 0.3f * all, i + 0.4f * all); } hop(m, all, 0, 0, 0, 0.62f * r, 1.1f, m.some(12, 6), 145); }
     }
     /** The ground of the night: three torn rings, a little lighter than the devils so that they stand out from it. */
-    private static void field(MagicMesh m, float R) {
+    static void field(MagicMesh m, float R) {
         if (R < 0.4f) return;
         for (int k = -1; k < 3; k++) { for (int i = 0; i <= 18; i++) { int j = i % 18; float a = TAU * (j + 0.55f * rnd(j, 121)) / 18, w = R * (0.70f + 0.34f * rnd(j, 122)) * (j % 4 == 0 ? 1.14f : 1), in = k < 0 ? 0.96f : new float[]{0.06f, 0.24f, 0.55f}[k], out = k < 0 ? 1.0f : new float[]{0.24f, 0.55f, 1}[k], e = k < 0 ? 0.06f : 0, y = k < 0 ? 0.010f : 0.014f; int c = k < 0 ? PALE : k == 2 ? 0xFF2B2731 : k == 1 ? 0xFF27232D : 0xFF221F28; m.node(cos(a) * w * in - e, y, sin(a) * w * in - e, 0.5f, 0.5f, c); m.node(cos(a) * w * out - e, y, sin(a) * w * out - e, 0.5f, 0.5f, c); } m.net(SOFT, false, 2); }
     }
     /** A blade of shadow that stands out of the ground, leaning the way a: two flat faces and one pale edge. */
-    private static void spike(MagicMesh m, float x, float z, float a, float h) {
+    static void spike(MagicMesh m, float x, float z, float a, float h) {
         if (h < 0.05f) return; float c = cos(a), s = sin(a), w = 0.10f + 0.10f * h;
         for (int o = 0; o < 2; o++) { float e = o == 0 ? 0.035f : 0; int col = o == 0 ? PALE : INK; m.node(x + s * (w + e), 0.02f, z - c * (w + e), 0.5f, 0.5f, col); m.node(x - s * w, 0.02f, z + c * w, 0.5f, 0.5f, col); m.node(x + c * 0.18f * h + s * (0.6f * w + e), 0.55f * h, z + s * 0.18f * h - c * (0.6f * w + e), 0.5f, 0.5f, col); m.node(x + c * 0.18f * h - s * 0.6f * w, 0.55f * h, z + s * 0.18f * h + c * 0.6f * w, 0.5f, 0.5f, col); m.node(x + c * 0.5f * h, h + e, z + s * 0.5f * h, 0.5f, 0.5f, col); m.node(x + c * 0.5f * h, h, z + s * 0.5f * h, 0.5f, 0.5f, col); m.net(SOFT, false, 2); }
     }

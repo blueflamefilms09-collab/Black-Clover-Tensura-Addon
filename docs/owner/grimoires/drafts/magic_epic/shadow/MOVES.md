@@ -88,3 +88,81 @@ Body as unite_canis. Both devils come at once, one from each side: 14-21 the arm
 | 91-100 | sinks | sinks | upright | together |
 
 Sound marks: Equus 14-20 paper creaks upwards, 22.5 two hooves on stone, every 30 ticks one dull hoof beat. Felis 7-14 nothing at all, 20.3 and 22.1 a triple paper cut, 22.5 snap. Gallus 8-14 fan opens, 18-22 rush of feathers, 22.5 shut, 25 wing beat. Walpurgis 6 / 8.6 / 11.2 / 13.8 one voice each (growl, crow, snort, hiss), 18 shut, 30-80 a blow every ten ticks, 81-89 all four breathe in, 90 four slabs fall, 91 paper torn, then silence.
+
+# The next nine pages
+All angles and ticks are the keys in HqShadowFilm (keys by page name); "right arm" = main hand.
+
+## shadow_step (Dark Garden Invitation) - "press down, sink, stand up, open the arms" (30 ticks; the body is moved by the server at 0, the drawing hides it until 5.5)
+| tick | right arm | left arm | body and head | legs |
+|---|---|---|---|---|
+| 0-9 | hands pressed down in front, coming up out of the ground from 5.5 | the same | bent 6-17 degrees | together |
+| 9-12 | hands low in front of the hips | the same | bent 14 degrees | small step |
+| 14.5 | pushed open to the side: the flower opens | the same | leans back 7 degrees | step |
+| 22-30 | sinks | sinks | upright | together |
+
+## unite_gallus_call (Walgner's Call) - "chest out, throw the wings back" (caster 24 ticks)
+| tick | right arm | left arm | body and head | legs |
+|---|---|---|---|---|
+| 0-1.2 | level to the side, then thrown back | the same | leans back 19 degrees, chin up | wide |
+| 1.2-9 | held behind the shoulders, one jerk at 1.2 / 3.8 / 6.4 / 9 | the same | leans back 22 degrees | wide |
+| 13-18 | sinks | the same | upright | together |
+
+## heavens_shadow_second_sight - "cover the eye, take the hand away" (60 ticks)
+| tick | right arm | left arm | body and head | legs |
+|---|---|---|---|---|
+| 0-3 | hand goes to the face | hangs | bows a little | together |
+| 3-9 | flat over the right eye | hangs | still | together |
+| 9-11 | swept away sideways: the great eye opens (9-11) | hangs | lifts the head | small step |
+| 24-46 | arm stays half out; head follows the great eye (left 13, right 19, left 29) | hangs | slow turn of the head | firm |
+| 46-60 | sinks | hangs | upright | together |
+
+## dark_hunting_ground - "hand to the ground, then lead the hunt" (120 ticks, strikes at 20, 40, 60, 80, 100)
+| tick | right arm | left arm | body and head | legs |
+|---|---|---|---|---|
+| 0-7 | palm on the ground | on the knee | kneels, bent 35 degrees | deep |
+| 11 | both arms up: the dome shuts (9) | the same | stands, leans back | firm |
+| 16-20 / 56-60 | raised, then cut down in front | hangs | turns into it, 11 degrees | long step |
+| 36-40 / 76-80 | hangs | raised, then cut down in front | the same | long step |
+| 96-100 | both raised, both cut down | the same | 17 degrees | wide |
+| 113-120 | opened to the side: the dome tears | the same | upright | together |
+
+## shadow_bind (Kids' Playground) - "stir, then pull tight" (70 ticks)
+| tick | right arm | left arm | body and head | legs |
+|---|---|---|---|---|
+| 2-4 | points at the foe | hangs | bows a little | step |
+| 4-13 | hand draws two circles, as if stirring | hangs | still | step |
+| 15.5 | fist pulled to the hip: ribbons tight (16.6) | hangs | leans back 7 degrees | long step |
+| 15.5-58 | holds; a tug at 18, 27, 36, 45, 54 | hangs | leans back | long step |
+| 61-70 | opens the hand to the side, sinks | hangs | upright | together |
+
+## shadow_needles - "point" (14 ticks)
+| tick | right arm | left arm | body and head | legs |
+|---|---|---|---|---|
+| 0-0.8 | snaps from the hip to straight ahead | thrown back | turned side on | long step |
+| 0.8-7 | dead still on the crosshair | behind | 7 degrees forward | long step |
+| 7-14 | sinks | sinks | upright | together |
+
+## grasping_hands - "clap them shut" (60 ticks)
+| tick | right arm | left arm | body and head | legs |
+|---|---|---|---|---|
+| 1-3 | both arms open in front | the same | upright | step |
+| 4.4 | both hands brought together: the big hands shut (4.2) | the same | 8 degrees forward | step |
+| 4.4-48 | held | held | still | step |
+| 52-60 | opened, sink | the same | upright | together |
+
+## shadow_slip - "drop, slide, rise" (16 ticks; body out of sight 0-4.6)
+| tick | right arm | left arm | body and head | legs |
+|---|---|---|---|---|
+| 0-4.6 | along the body | the same | unseen, only the shadow | - |
+| 4.6-7 | along the body | the same | comes up bent 13-20 degrees | long step |
+| 8-11 | steps out through the cut-out, which falls forward | loose | upright | step to stand |
+
+## umbral_shroud - "the finger sign, then straight as a post" (34 ticks)
+| tick | right arm | left arm | body and head | legs |
+|---|---|---|---|---|
+| 0-3 | both hands together before the chest | the same | bows a little | together |
+| 5-8 | arms down to the thighs | the same | head down | together |
+| 8-14 | pressed to the body while the strips go up | the same | straight | together |
+| 14 | body gone (server makes it unseen; the drawing takes over) | - | - | - |
+
+Sound marks: Dark Garden 0 earth breaks, 3.5-6.5 six dull claps, 11.5 one paper fan opens, 23-29 sheets laid down. Walgner's Call 1.2 / 3.8 / 6.4 / 9 crow, the last one long; 2 claws in earth. Second Sight 1.5 sail goes up, 9 a wet blink, 25 blink, from 10 many small ones further and further out. Hunting Ground 9 glass shuts, 13-20 paws from all sides, 20 / 40 / 60 / 80 / 100 four paper cuts, 111 dome tears. Kids' Playground 0.5-3 eight pops, 4-15 small running feet and a hummed tune, 16.6 rope creaks, 59 giggle, silence. Needles 0.8 three thin whips, 6.5 three taps. Grasping Hands 1 earth, 4.2 one heavy clap. Slip 1.5 a sheet falls, 4.6 it is snapped upright. Shroud 2-11 cloth wound, 14 pressed flat, 17-20 a card pushed into a slot.
