@@ -20,6 +20,16 @@ Ice was the first, Wind the second. Both are built in and **switched off**: ever
 
 `Dome` (the glass dome with the glowing rim) is one class for all magics.
 
+## What a drawing may ask of its place
+Methods of `MagicArt`, all off by default; without a game `SITE.foes` is -1 and the drawing uses its own examples.
+
+| Method | What it gives |
+|---|---|
+| `seek(spell, part, size)` returns a radius | the foes near the end of a cast, or round a zone or burst: `SITE.foes` (at most 12), `x y z` (feet), `high`, `wide`, `turn`, live, in the drawing's own frame. One search every ten ticks for each drawing |
+| `caster(spell)` returns true | the caster: feet `cx cy cz`, `body`, `head`, `nod`, walk and blow; `CasterDouble.draw(m, x, y, z, turn, tone, CasterDouble.ALL, true)` puts a second one there, in their own skin and pose |
+| `turns(spell)` returns true | a worn zone or burst turns with the wearer's body (+x = where it looks) and ends if they die |
+| always | `SITE.ground(x, y, z, none)` the colour of the block under a point; `SITE.shot` the number in a volley (0, 1, ...) |
+
 ## A line of the table
 `<page> <EFFECT>=<part> ... +<part>...`, under `@ <art> <book>`
 
@@ -28,6 +38,8 @@ Ice was the first, Wind the second. Both are built in and **switched off**: ever
 | `cast`, `zone`, `burst`, `hide` | flying forward, standing on the ground, at one point, not shown (its sound stays) |
 | `front` | turned to where the caster looks |
 | `run` | like `cast`, but level over the ground |
+| `slope@18>` | a `run` that climbs or falls to the foe if the caster aims up or down; what stands in it stays upright. Level on level ground |
+| `feet`, `frontfeet` | an area at the feet of the target: `SHAPE=feet` under the end of that effect, `+feet@18>` under the first body the caster looks at |
 | `*1.6` / `:46` / `:+14` | size / lasts 46 ticks / 14 ticks longer than the spell sends |
 | `+cast@24` | an extra drawing the spell does not send itself: up to 24 blocks, ends at a wall |
 | `>` | that extra drawing also ends at the first body |

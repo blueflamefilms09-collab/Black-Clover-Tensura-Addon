@@ -2,6 +2,9 @@ package com.newuniverse.nusmp.book;
 
 import com.newuniverse.nusmp.entity.MirrorDoubleEntity;
 import com.newuniverse.nusmp.entity.NUEntities;
+import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.SpellExtras;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -178,8 +181,12 @@ public final class MirrorWorks {
             MirrorDoubleEntity d = com.newuniverse.nusmp.doublesui.DoublesRoster.chosen(p.getUUID(), p.level());         // the double picked on the stack (docs/doubles_ui.md); none picked: the nearest, as before
             if (d == null || !out.contains(d)) d = out.stream().min((x, y) -> Double.compare(x.distanceToSqr(p), y.distanceToSqr(p))).get();
             Vec3 me = p.position(), it = d.position();
-            mirror(p, me.add(0, 1, 0), me.add(p.getLookAngle()).add(0, 1, 0), 14, 1.3f);
-            mirror(p, it.add(0, 1, 0), it.add(d.getLookAngle()).add(0, 1, 0), 14, 1.3f);
+            Vec3 mine = me.add(p.getLookAngle()).add(0, 1, 0), its = it.add(d.getLookAngle()).add(0, 1, 0);
+            SpellArts.during(null, () -> {                                              // the new look draws the way out of the glass only: these two mirrors stay to be seen
+                mirror(p, me.add(0, 1, 0), mine, 14, 1.3f);
+                mirror(p, it.add(0, 1, 0), its, 14, 1.3f);
+                return true;
+            });
             d.teleportTo(me.x, me.y, me.z);
             p.teleportTo(it.x, it.y, it.z);
             level.playSound(null, p.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.7f, 1.6f);
@@ -205,6 +212,7 @@ public final class MirrorWorks {
             float off = n == 1 ? 0 : (k - (n - 1) / 2f) * 2.2f;
             Vec3 at = p.position().add(fwd.scale(2)).add(side.scale(off));
             mirror(p, at.add(0, 1.1, 0), at.add(0, 1.1, 0).add(fwd.scale(-1)), 30, 1.5f);
+            SpellExtras.send(level, SpellLooks.BURST | SpellLooks.FRONT, at.add(0, 1, 0), at.add(0, 2, 0), VIOLET, 36, 1, null, p);
             int lifeTicks = 1200;
             SpellRuntime.later(level, 10, () -> {
                 VfxSpawn.send(level, VfxShape.MIRROR_STEP, at, at.add(0, 2, 0), VIOLET, 20, 1.9f);
@@ -238,20 +246,32 @@ public final class MirrorWorks {
         float pw = power(p);
         mirror(p, pane, pane.add(p.getViewVector(1f)), 80, 1.1f * Math.min(1.6f, pw));
         int[] holds = {2 + tier(pw)};
+        Vec3 glass = p.position().add(0, 1.5, 0);
         SpellRuntime.zone(p.serverLevel(), 80, 1, age -> {
             if (holds[0] <= 0) return;
             for (Projectile pr : WikiSpells.enemyShots(p, new net.minecraft.world.phys.AABB(pane, pane).inflate(1.8))) {
                 pr.setDeltaMovement(pr.getDeltaMovement().scale(-1.3));
+                thrownBack(p.serverLevel(), glass, pr, 0);
                 if (pr.getOwner() instanceof LivingEntity shooter) tensuraEffect(shooter, "silence", 60, 0);
                 pr.setOwner(p);
                 pr.hurtMarked = true;
                 if (--holds[0] <= 0) {
                     VfxSpawn.send(p.serverLevel(), VfxShape.MIRROR_FX3, pane, pane.add(0, 1, 0), VIOLET, 24, 1f);
+                    SpellRuntime.later(p.serverLevel(), 14, () -> VfxSpawn.stop(p.serverLevel(), SpellArts.now(), glass, null, VIOLET));      // all used up: the mirrors go
                     return;
                 }
             }
         });
         return true;
+    }
+
+    /** For the new look only: the light that goes back with a shot, from the glass ({@code off} blocks from {@code middle} on that side) to whoever sent it. Call it before the shot changes its owner. */
+    static void thrownBack(ServerLevel level, Vec3 middle, Projectile shot, double off) {
+        Vec3 to = shot.getOwner() instanceof LivingEntity shooter ? shooter.getBoundingBox().getCenter() : middle.add(shot.getDeltaMovement().normalize().scale(10));
+        Vec3 way = to.subtract(middle);
+        double far = way.length();
+        if (far < 1 || far > 64) return;
+        SpellExtras.send(level, SpellLooks.CAST, middle.add(way.scale(Math.min(off, far / 2) / far)), to, VIOLET, 20, 1, null);
     }
 
     /** Reflect Ray (0.42): a mirror opens and looses a volley of rays through it (3-5 by power), and your doubles fire too. */
@@ -280,10 +300,13 @@ public final class MirrorWorks {
         b.castCircle(p, 1.2f);
         p.getPersistentData().putLong("nusmp_full_reflect", p.level().getGameTime() + 160);
         MirrorRebuild.followingMirror(p.serverLevel(), p, 160, 1.6f);                                          // 1.93.0: the great mirror stands before you (it follows you)
+        SpellExtras.send(p.serverLevel(), SpellLooks.ZONE, p.position(), p.position().add(0, 1, 0), VIOLET, 160, 1, p);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 1));
+        int[] last = {-5};
         SpellRuntime.zone(p.serverLevel(), 160, 1, age -> {
             for (Projectile pr : WikiSpells.enemyShots(p, p.getBoundingBox().inflate(3.5))) {
                 pr.setDeltaMovement(pr.getDeltaMovement().scale(-1.25));
+                if (age - last[0] >= 5) { last[0] = age; thrownBack(p.serverLevel(), p.position().add(0, 1.5, 0), pr, 1.9); }      // the light of one shot in five ticks is enough
                 if (pr.getOwner() instanceof LivingEntity shooter) tensuraEffect(shooter, "silence", 80, 0);
                 pr.setOwner(p);
                 pr.hurtMarked = true;
@@ -334,11 +357,13 @@ public final class MirrorWorks {
         b.castCircle(p, 1.6f);
         ServerLevel level = p.serverLevel();
         int n = 6 + 2 * tier(pw);
+        SpellExtras.send(level, SpellLooks.ZONE, c, c.add(0, 1, 0), VIOLET, 4 * n + 16, 4.5f, null);
         var r = p.getRandom();
         for (int k = 0; k < n; k++) {
             Vec3 hit = c.add((r.nextDouble() - 0.5) * 9, 0, (r.nextDouble() - 0.5) * 9);
             SpellRuntime.later(level, 4 + k * 4, () -> {
                 MirrorRebuild.bladeProp(level, hit.add(0, 9, 0), 0f, 9, 1.5f, 1, p);                   // 1.93.0: a blade-edged mirror falls
+                SpellExtras.send(level, SpellLooks.BURST, hit.add(0, 1, 0), hit.add(0, 2, 0), VIOLET, 20, 1.5f, null);
                 SpellRuntime.later(level, 8, () -> {
                     VfxSpawn.send(level, VfxShape.MIRROR_FX3, hit.add(0, 0.5, 0), hit.add(0, 1.5, 0), VIOLET, 24, 1.5f);
                     level.playSound(null, net.minecraft.core.BlockPos.containing(hit), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.3f, 0.8f);

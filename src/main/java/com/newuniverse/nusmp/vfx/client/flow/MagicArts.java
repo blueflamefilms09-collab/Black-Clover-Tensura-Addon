@@ -39,7 +39,12 @@ final class MagicArts {
         Map.entry("curse", CurseSpells::new),
         Map.entry("mist", MistSpells::new),
         Map.entry("shadow", ShadowSpells::new),
-        Map.entry("poison_plant", PoisonPlantSpells::new));
+        Map.entry("poison_plant", PoisonPlantSpells::new),
+        Map.entry("steel", SteelSpells::new),
+        Map.entry("world_tree", WorldTreeSpells::new),
+        Map.entry("time", TimeSpells::new),
+        Map.entry("bubble", BubbleSpells::new),
+        Map.entry("thread", ThreadSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];
@@ -54,6 +59,11 @@ final class MagicArts {
 
     /** {@link MagicArt#lift} of a row. */
     static float lift(int row) { ready(row); return SPELL[row] < 0 ? 1 : ART[row].lift(SPELL[row]); }
+
+    /** {@link MagicArt#seek}, {@link MagicArt#caster} and {@link MagicArt#turns} of a row. */
+    static float seek(int row, int part, float size) { ready(row); return SPELL[row] < 0 ? 0 : ART[row].seek(SPELL[row], part, size); }
+    static boolean caster(int row) { ready(row); return SPELL[row] >= 0 && ART[row].caster(SPELL[row]); }
+    static boolean turns(int row) { ready(row); return SPELL[row] >= 0 && ART[row].turns(SPELL[row]); }
 
     static final int DARK_TICKS = 8;
     /** How dark the screen is, 0 to a quarter, {@code t} ticks after it began ({@link MagicScreen}). */

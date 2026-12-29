@@ -17,6 +17,8 @@ import java.util.function.BooleanSupplier;
  * {@code :} other ticks, {@code !} only the first of the cast, the rest is hidden. {@code +part[@blocks][*power][:ticks]}: one effect more, sent when the page is cast; a cast flies that far from the eye,
  * a zone or burst stands where the caster looks, at most that far away; without {@code @} it follows the caster.
  * {@code run} = a cast that goes level over the ground, whatever the look's height. {@code >} (after the blocks): it ends at the first body on its way. {@code :+n}: n ticks longer than it is sent.
+ * {@code slope} = a {@code run} that climbs or falls to the foe it meets (or to the block) if the caster aims up or down; trees and walls in it stay upright. {@code feet} (turned: {@code frontfeet}) = a zone at the feet of the one it
+ * is sent to: the end of the effect it stands for, or with {@code @n>} the first body the caster looks at.
  * The word {@code !shot}: the page fires a Tensura projectile, which is not shown beside the drawing. {@code !prop}: the same for the props it puts into the world ({@code prop.MagicPropEntity}).
  * {@code ~} is for the Ultimates ({@code ultimate.UltimateManager} sends these, the page's cast does not): {@code +zone~s} from the start of the wind-up, as long as it lasts; {@code +zone~-34:80} 34 ticks before the
  * release, {@code ~0} with it. They stand at the middle of the cast (on the foe it follows), and the power they are sent with is its radius in blocks.
@@ -36,6 +38,10 @@ public final class SpellArts {
         public static final int CAST = Integer.MIN_VALUE, START = CAST + 1, BODY = CAST + 2;
         /** Is it time, {@code age} ticks into a wind-up of {@code windup}? A wind-up shorter than its lead starts it at once. */
         public boolean due(int age, int windup) { return at == START || at != CAST && at != BODY && age >= windup + at; }
+        /** A zone at the feet of the target. */
+        public boolean feet() { return level && (part & 3) == SpellLooks.ZONE; }
+        /** A cast that climbs or falls to its foe. */
+        public boolean slope() { return (part & ~SpellLooks.EXTRA) == (SpellLooks.CAST | SpellLooks.FRONT); }
         public int lasts(int sent) { return ticks > 0 ? ticks : sent - ticks; }
     }
     /** One page: {@code uses} by the ordinal of the shape (null = left alone), {@code more} = sent in addition. */
@@ -144,10 +150,10 @@ public final class SpellArts {
             switch (w[i].charAt(0)) { case '*' -> scale = v; case '@' -> blocks = v; default -> ticks = w[i].charAt(1) == '+' ? (int) -v : (int) v; }
         }
         int part = switch (w[0]) {
-            case "cast", "run" -> SpellLooks.CAST; case "zone" -> SpellLooks.ZONE; case "burst" -> SpellLooks.BURST; case "hide" -> SpellLooks.HIDE;
-            case "mark" -> SpellLooks.MARK_BODY; case "front" -> SpellLooks.ZONE | SpellLooks.FRONT; case "frontburst" -> SpellLooks.BURST | SpellLooks.FRONT; default -> throw new IllegalArgumentException(s);
+            case "cast", "run" -> SpellLooks.CAST; case "slope" -> SpellLooks.CAST | SpellLooks.FRONT; case "zone", "feet" -> SpellLooks.ZONE; case "burst" -> SpellLooks.BURST; case "hide" -> SpellLooks.HIDE;
+            case "mark" -> SpellLooks.MARK_BODY; case "front", "frontfeet" -> SpellLooks.ZONE | SpellLooks.FRONT; case "frontburst" -> SpellLooks.BURST | SpellLooks.FRONT; default -> throw new IllegalArgumentException(s);
         };
-        return new Use(part, scale, ticks, once, blocks, body, w[0].equals("run"), at, pace);
+        return new Use(part, scale, ticks, once, blocks, body, w[0].equals("run") || w[0].endsWith("feet"), at, pace);
     }
 
     private static List<Row> read() {

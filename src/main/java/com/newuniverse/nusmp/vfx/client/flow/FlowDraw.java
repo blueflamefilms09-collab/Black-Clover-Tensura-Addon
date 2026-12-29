@@ -161,14 +161,24 @@ public final class FlowDraw {
             len = (float) Math.sqrt(x * x + y * y + z * z);
             if (len < 0.3f) { x = 0; y = 1; z = flat = 0; len = 1.5f; } else { x /= len; y /= len; z /= len; flat /= len; }
             float sx = flat < 0.02f ? 1 : -z / flat, sz = flat < 0.02f ? 0 : x / flat;               // sideways, level; up = sideways x forward
-            AT.set(x, y, z, 0, -sz * y, sz * x - sx * z, sx * y, 0, sx, 0, sz, 0, (float) (a.x - cam.x), (float) (a.y - cam.y), (float) (a.z - cam.z), 1);
+            float ux = -sz * y, uy = sz * x - sx * z, uz = sx * y;
+            if (art && (com.newuniverse.nusmp.vfx.SpellLooks.part(inst.payload.seed()) & com.newuniverse.nusmp.vfx.SpellLooks.FRONT) != 0) {      // slope: what stands in it stays upright, up to 60 degrees
+                float k = Math.min(1, flat * 2), l;
+                ux *= 1 - k; uy = uy * (1 - k) + k; uz *= 1 - k;
+                l = (float) Math.sqrt(ux * ux + uy * uy + uz * uz); ux /= l; uy /= l; uz /= l;
+            }
+            AT.set(x, y, z, 0, ux, uy, uz, 0, sx, 0, sz, 0, (float) (a.x - cam.x), (float) (a.y - cam.y), (float) (a.z - cam.z), 1);
         } else {
             double y = other && id / 3 == FlowTrios.KEY ? Math.max(a.y, floor(ctx, a, 99) + 0.5 * KeyFlow.high(inst.payload.power())) : id % 3 != FlowTrios.ZONE ? worn ? a.y + 1 : a.y : worn ? Math.min(a.y, b.y) : floor(ctx, b.y < a.y ? b : a, 0);      // a bolt may open an area at the height of a chest: it stands on the ground under it
             Entity on = art && worn && id % 3 == FlowTrios.BURST ? ctx.level.getEntity(inst.payload.followEntity()) : null;
             if (on != null) y = on.getPosition(ctx.partialTick).y + 1;                            // a drawing on a body: always one block over the feet, from wherever it was sent
             AT.translation((float) (a.x - cam.x), (float) (y - cam.y), (float) (a.z - cam.z));
         }
-        if (art && (com.newuniverse.nusmp.vfx.SpellLooks.part(inst.payload.seed()) & com.newuniverse.nusmp.vfx.SpellLooks.FRONT) != 0) turn = com.newuniverse.nusmp.vfx.SpellLooks.turn(inst.payload.seed());
+        int row = id / 3 - FlowTrios.SPELLS - com.newuniverse.nusmp.vfx.SpellLooks.COUNT;
+        if (art && worn && id % 3 != FlowTrios.CAST && MagicArts.turns(row)) {
+            if (!(ctx.level.getEntity(inst.payload.followEntity()) instanceof net.minecraft.world.entity.LivingEntity wearer) || wearer.isDeadOrDying()) return;      // nobody wears it any more
+            turn = CastSites.turn(net.minecraft.util.Mth.rotLerp(ctx.partialTick, wearer.yBodyRotO, wearer.yBodyRot));
+        } else if (art && id % 3 != FlowTrios.CAST && (com.newuniverse.nusmp.vfx.SpellLooks.part(inst.payload.seed()) & com.newuniverse.nusmp.vfx.SpellLooks.FRONT) != 0) turn = com.newuniverse.nusmp.vfx.SpellLooks.turn(inst.payload.seed());
         if (turn != 0) AT.rotateY(turn);
         int kind = look != 0 ? look : FlowTrios.kind(id, inst.payload.color(), inst.seed, worn);
         float power = (inst.payload.power() <= 0 ? 1 : inst.payload.power()) * (art ? 1 : FlowTrios.factor(inst.shape, id));
@@ -200,8 +210,10 @@ public final class FlowDraw {
             }
         }
         float pace = ring ? 1.6f : 1;                                                           // a whole field, opened and closed within a cast
+        if (art) CastSites.fill(inst, ctx, row, id % 3, size, id % 3 == FlowTrios.CAST ? b : a, AT, BACK);
         if (t < dur) FlowTrios.draw(MESH, id, t * pace, dur * pace, len, size, kind);
         put(AT, buf, !inside, 1);
+        if (art) MagicArt.SITE.clear();
     }
 
     /** The ground under a point, at most two blocks down; without any, {@code none} blocks under it. */
@@ -238,7 +250,7 @@ public final class FlowDraw {
             if (near < 0.02f) continue;
             if (near < 1) for (int k = i * 4; k < i * 4 + 4; k++) MESH.col[k] = MESH.col[k] & 0xFFFFFF | (int) ((MESH.col[k] >>> 24) * near) << 24;
             int p = MESH.tex[i];
-            buf.quad(FollowerFxLayer.picture(p), MESH.add[i] ? VfxBlend.ADD : hides && MagicMesh.firm(p) ? VfxBlend.SOLID : VfxBlend.ALPHA, p != MagicMesh.SOFT, QUAD, MESH.uv, i * 8, MESH.col, i * 4);
+            buf.quad(p == CasterDouble.SKIN && CastSites.skin != null ? CastSites.skin : FollowerFxLayer.picture(p), MESH.add[i] ? VfxBlend.ADD : hides && MagicMesh.firm(p) ? VfxBlend.SOLID : VfxBlend.ALPHA, p != MagicMesh.SOFT, QUAD, MESH.uv, i * 8, MESH.col, i * 4);
         }
     }
 }

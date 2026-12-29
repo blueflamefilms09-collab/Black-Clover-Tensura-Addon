@@ -6,7 +6,6 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /**
  * Mirror Magic as Gauche fights with it: oval mirrors in gold-bronze frames that float beside him, and straight white rays with a lilac edge that fold sharply at every glass.
- * real_double, full_reflection and mirrors_meteorite have no line in the table yet: trading places, a mirror that turns with the look and the fall before the hit are not sent.
  */
 final class MirrorSpells extends MagicArt {
     private static final String[] PAGES = {"reflect_ray", "reflect_refrain", "large_reflect_ray", "real_double", "double_reflect_refrain", "full_reflection", "mirrors_brigade", "reflect_iris", "mirrors_meteorite", "large_reflect_refrain"};
@@ -15,6 +14,9 @@ final class MirrorSpells extends MagicArt {
     /** 0 = no bright moments (the setting for flashing effects), 1 = all of it. */
     static float GLARE = 1;
     @Override String[] pages() { return PAGES; }
+    @Override boolean caster(int spell) { return spell == 3; }
+    @Override boolean turns(int spell) { return spell == 5; }
+    @Override float seek(int spell, int part, float size) { return spell == 5 && part == com.newuniverse.nusmp.vfx.SpellLooks.ZONE ? 14 : 0; }
     private static float ox;
     /** The tick the light strikes; the one long drawing of Reflect Ray speaks for all its rays. */
     @Override float blow(int spell, float dur) { return switch (spell) { case 0 -> dur > 20 ? 2.3f : -1; case 1 -> dur < 40 ? 2.9f : -1; case 2 -> 4.4f; case 4 -> 3; case 9 -> 4.8f; default -> -1; }; }
@@ -23,7 +25,7 @@ final class MirrorSpells extends MagicArt {
         ground(spell == 4 || spell == 0 && dur > 20 ? -1.47f : -1.62f); ox = spell == 0 && dur <= 20 ? 1.3f : spell == 2 ? 1.2f : 0;
         switch (spell) { case 0 -> { if (dur > 20) shoulder(m, t, dur); else shot(m, t, len, p); } case 1 -> fold(m, t, 0, 0, len); case 2 -> large(m, t, dur, len, p); case 4 -> twice(m, t, dur, len); case 5, 6 -> thrown(m, t, 0, len, p); case 7 -> gaze(m, t, dur, len); case 9 -> lane(m, t, dur, len); default -> { return false; } } return true; }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { ground(0.03f); switch (spell) { case 1 -> fan(m, t, dur); case 5 -> wall(m, t, dur); case 6 -> brigade(m, t, dur, r); case 8 -> marked(m, t, dur, r); default -> { return false; } } return true; }
-    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { ground(spell == 1 ? -1.62f : -0.97f); switch (spell) { case 1 -> fold(m, t, -1.6f, -0.12f, 7); case 3 -> step(m, dur < 30 ? t + 9 : t, dur < 30 ? dur + 9 : dur); case 5, 6 -> thrown(m, t, 0.4f, 6, p); case 8 -> fall(m, dur < 30 ? t + 8 : t, p); default -> { return false; } } return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { ground(spell == 1 ? -1.62f : -0.97f); switch (spell) { case 1 -> fold(m, t, -1.6f, -0.12f, 7); case 3 -> step(m, dur < 30 ? t + 9 : t, dur < 30 ? dur + 9 : dur); case 5, 6 -> thrown(m, t, 0.4f, 6, p); case 8 -> fall(m, t, p); default -> { return false; } } return true; }
 
     // ------------------------------------------------------------------ the mirror
     private static final int SIDES = 10; private static final float[] OVAL = new float[SIDES * 2], Q = new float[20], F = new float[10]; private static final int[] C = new int[4];
@@ -144,7 +146,7 @@ final class MirrorSpells extends MagicArt {
         hit(m, len - 0.35f, 0, 0, 2.0f, t - 4.8f, 197); }
 
     // ------------------------------------------------------------------ Full Reflection: one great mirror before him; from behind the glass is clear
-    private static void wall(MagicMesh m, float t, float dur) { if (mirror(m, 1.9f, 1.72f, 0, PI / 2, 0, 1.95f, there(t, 0, dur), 0, t, CLEAR)) Glass.foe(m, m.places > 0 ? m.place[0] : 8.4f, m.places > 0 ? m.place[2] : 0, PI); frame(m, t, CLEAR); motes(m, 1.9f, 1.7f, 0, 1.9f, t, there(t, 0, dur), 8, 120); }
+    private static void wall(MagicMesh m, float t, float dur) { if (mirror(m, 1.9f, 1.72f, 0, PI / 2, 0, 1.95f, there(t, 0, dur), 0, t, CLEAR)) { if (SITE.foes < 0) Glass.foe(m, 8.4f, 0, PI); for (int i = 0, n = 0; i < SITE.foes && n < 3; i++) if (SITE.x[i] > 2.4f) { Glass.foe(m, SITE.x[i], SITE.z[i], SITE.turn[i]); n++; } } frame(m, t, CLEAR); motes(m, 1.9f, 1.7f, 0, 1.9f, t, there(t, 0, dur), 8, 120); }
     /** What came is thrown back the way it came, twice as strong. */
     private static void thrown(MagicMesh m, float t, float oy, float len, float p) {
         ray(m, len, oy, 0, 0.1f, oy, 0, 0.10f, hold(t, 0, 0.7f, 1.6f), grow(t, -0.3f, 0.6f), t); flash(m, 0.12f, oy - 0.25f, 0, own(m) ? 0.4f : 1.0f, t - 0.4f, 131); float e = t - 0.4f; if (e > 0 && e < 7) for (int i = 0; i <= 16; i++) { float a = TAU * i / 16, r = 0.3f + 1.5f * ease(e / 6), k = 1 - e / 7; m.node(0.08f, oy + 1.25f * r * sin(a), 0.8f * r * cos(a), .5f, .5f, alpha(WHITE, 0.9f * k)); m.node(0.08f, oy + 1.25f * (r + 0.16f * k) * sin(a), 0.8f * (r + 0.16f * k) * cos(a), .5f, .5f, alpha(LILAC, 0)); if (i == 16) m.net(SOFT, false, 2); }
@@ -207,10 +209,10 @@ final class MirrorSpells extends MagicArt {
         static void lay(MagicMesh m, int tone, float dim) {
             for (int i = 1; i + 1 < n; i += 2) {
                 for (int k = 0; k < 4; k++) { int j = k == 0 ? 0 : Math.min(n - 1, i + k - 1), o = j * 4; float a = P[o], b = P[o + 1]; for (int q = 0; q < 3; q++) Q[k * 5 + q] = O[q] + A[q] * a + B[q] * b + N[q] * lift; Q[k * 5 + 3] = P[o + 2]; Q[k * 5 + 4] = P[o + 3]; C[k] = tone != 0 ? tone : world(Q[k * 5] - V[0], Q[k * 5 + 1] - V[1], Q[k * 5 + 2] - V[2], dim); }
-                m.face(KIT, false, Q, C);
+                m.face(sheet, false, Q, C);
             }
         }
-        private static final float[] AT = {-1, -0.42f, -0.12f, -0.012f, 0.012f, 0.16f, 0.45f, 1}; private static final int[] SEEN = {0xFF46663A, 0xFF5E8448, 0xFF86A46C, 0xFF5B7560, 0xFFEFEAFB, 0xFFB4C6F2, 0xFF7698E2, 0xFF4C6CC4};
+        private static int sheet = KIT; private static final float[] AT = {-1, -0.42f, -0.12f, -0.012f, 0.012f, 0.16f, 0.45f, 1}; private static final int[] SEEN = {0xFF46663A, 0xFF5E8448, 0xFF86A46C, 0xFF5B7560, 0xFFEFEAFB, 0xFFB4C6F2, 0xFF7698E2, 0xFF4C6CC4};
         /** What lies in that direction: grass, a dark line of land, pale air, blue. The silver behind the glass makes it a little cooler than it is. */
         private static int world(float x, float y, float z, float dim) { float e = y / Math.max(1e-4f, (float) Math.sqrt(x * x + y * y + z * z)); int i = 1; while (i < AT.length - 1 && e > AT[i]) i++; int c = blend(SEEN[i - 1], SEEN[i], (e - AT[i - 1]) / (AT[i] - AT[i - 1])); return blend(blend(c, TINT, 0.22f), DEEP, dim); }
         private static final float[] H = {-99, 0, 0, 0, 0, 0, 0, 99}, BAND = {0, -0.50f, -0.13f, -0.013f, 0.013f, 0.17f, 0.52f, 0};
@@ -242,16 +244,16 @@ final class MirrorSpells extends MagicArt {
 
         // ------------------------------------------------------------------ the plain player, mirrored
         private static final float[] K = new float[24], SD = new float[3], FW = new float[3]; private static final int[][] SIDES = {{1, 0, 2, 3}, {4, 5, 7, 6}, {5, 1, 3, 7}, {0, 4, 6, 2}, {5, 4, 0, 1}, {3, 2, 6, 7}};
-        /** One box of the skin, w x h x d pixels at u, v, hung at x, y, z along {@code down}, seen in the pane. */
-        private static void part(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float sx, float sz, int w, int h, int d, int u, int v, int tone) {
+        /** One box of the caster's skin, w x h x d pixels at u, v ({@code more} wider all round for the outer layer), hung at x, y, z along {@code down}, seen in the pane. */
+        private static void part(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float sx, float sz, int w, int h, int d, int u, int v, int tone, float more) {
             float px = 0.0586f, dot = dx * sx + dz * sz; SD[0] = sx - dx * dot; SD[1] = -dy * dot; SD[2] = sz - dz * dot; float l = (float) Math.sqrt(SD[0] * SD[0] + SD[1] * SD[1] + SD[2] * SD[2]); for (int i = 0; i < 3; i++) SD[i] /= l;
             FW[0] = dy * SD[2] - dz * SD[1]; FW[1] = dz * SD[0] - dx * SD[2]; FW[2] = dx * SD[1] - dy * SD[0]; if (head != 0) { float c = cos(head), q = sin(head), X = dx; around(SD, c, q); around(FW, c, q); dx = X * c - dz * q; dz = X * q + dz * c; X = x - HX; float W = z - HZ; x = HX + X * c - W * q; z = HZ + X * q + W * c; }
-            for (int i = 0; i < 8; i++) { float a = w * px * ((i & 1) == 0 ? -0.5f : 0.5f), b = h * px * ((i & 2) == 0 ? 0 : 1), c = d * px * ((i & 4) == 0 ? -0.5f : 0.5f); K[i * 3] = x + SD[0] * a + dx * b + FW[0] * c; K[i * 3 + 1] = y + SD[1] * a + dy * b + FW[1] * c; K[i * 3 + 2] = z + SD[2] * a + dz * b + FW[2] * c; }
+            for (int i = 0; i < 8; i++) { float a = (w + 2 * more) * px * ((i & 1) == 0 ? -0.5f : 0.5f), b = px * ((i & 2) == 0 ? -more : h + more), c = (d + 2 * more) * px * ((i & 4) == 0 ? -0.5f : 0.5f); K[i * 3] = x + SD[0] * a + dx * b + FW[0] * c; K[i * 3 + 1] = y + SD[1] * a + dy * b + FW[1] * c; K[i * 3 + 2] = z + SD[2] * a + dz * b + FW[2] * c; }
             for (int j = 0; j < 6; j++) {
                 float s = j == 0 ? -1 : 1; float[] o = j < 2 ? FW : j < 4 ? SD : null; if (j == 0) s = -1; if (j == 2) s = 1; if (j == 3) s = -1; if (j == 1) s = 1;
                 float nx = o == null ? (j == 4 ? -dx : dx) : o[0] * s, ny = o == null ? (j == 4 ? -dy : dy) : o[1] * s, nz = o == null ? (j == 4 ? -dz : dz) : o[2] * s; int c0 = SIDES[j][0] * 3; if ((V[0] - K[c0]) * nx + (V[1] - K[c0 + 1]) * ny + (V[2] - K[c0 + 2]) * nz <= 0) continue;
                 int ru = j == 0 ? u + d : j == 1 ? u + d + w + d : j == 2 ? u : j == 3 ? u + d + w : j == 4 ? u + d : u + d + w, rv = j < 4 ? v + d : v, rw = j < 2 || j > 3 ? w : d, rh = j < 4 ? h : d; boolean ok = true;
-                for (int k = 0; k < 4; k++) { int q = SIDES[j][k] * 3; ok &= seen(k, K[q], K[q + 1], K[q + 2], (448 + ru + (k == 1 || k == 2 ? rw - 0.02f : 0.02f)) / 512f, (448 + rv + (k > 1 ? rh - 0.02f : 0.02f)) / 512f); } if (!ok) continue;
+                for (int k = 0; k < 4; k++) { int q = SIDES[j][k] * 3; ok &= seen(k, K[q], K[q + 1], K[q + 2], (ru + (k == 1 || k == 2 ? rw - 0.02f : 0.02f)) / 64f, (rv + (k > 1 ? rh - 0.02f : 0.02f)) / 64f); } if (!ok) continue;
                 if (flat) for (int k = 0; k < 4; k++) { P[k * 4 + 2] = WU; P[k * 4 + 3] = WV; } n = 4; float t0 = j == 0 ? 1 : j == 4 ? 1 : 0.78f; int c = blend(INK, tone, t0); if (turnedOver()) flip(); within(IN, in); if (n > 2) { lay(m, c, 0); }
             }
             lift += 0.0015f;
@@ -266,8 +268,10 @@ final class MirrorSpells extends MagicArt {
         /** He stands with his feet at x, z, looks along +x ({@code way} 1) or -x, his right arm raised by {@code arm}, his step {@code walk}. */
         static void player(MagicMesh m, float x, float z, float way, float arm, float walk, int tone) {
             float s = 0.0586f, h = G + 24 * s, bob = 0; float ax = way * sin(arm), ay = -cos(arm);
-            part(m, x + way * 0.02f, G + 12 * s, z + way * 2 * s, way * sin(walk), -cos(walk), 0, 0, way, 4, 12, 4, 0, 16, flat ? FOE[0] : tone); part(m, x - way * 0.02f, G + 12 * s, z - way * 2 * s, -way * sin(walk), -cos(walk), 0, 0, way, 4, 12, 4, 16, 48, flat ? FOE[0] : tone);
-            part(m, x, h, z - way * 6 * s, way * sin(-walk * 0.7f), -cos(walk * 0.7f), 0, 0, way, 4, 12, 4, 32, 48, flat ? FOE[1] : tone); part(m, x, h, z, 0, -1, 0, 0, way, 8, 12, 4, 16, 16, flat ? FOE[1] : tone); part(m, x, h + 8 * s, z, 0, -1, 0, 0, way, 8, 8, 8, 0, 0, flat ? FOE[2] : tone); part(m, x, h, z + way * 6 * s, ax, ay, 0, 0, way, 4, 12, 4, 40, 16, flat ? FOE[1] : tone);
+            int arms = !flat && SITE.caster && SITE.slim ? 3 : 4; if (!flat) sheet = CasterDouble.SKIN;
+            for (int o = 0; o < (flat ? 1 : 2); o++) { float e = o * 0.25f; boolean b = o == 0; part(m, x + way * 0.02f, G + 12 * s, z + way * 2 * s, way * sin(walk), -cos(walk), 0, 0, way, 4, 12, 4, 0, b ? 16 : 32, flat ? FOE[0] : tone, e); part(m, x - way * 0.02f, G + 12 * s, z - way * 2 * s, -way * sin(walk), -cos(walk), 0, 0, way, 4, 12, 4, b ? 16 : 0, 48, flat ? FOE[0] : tone, e);
+                part(m, x, h, z - way * 6 * s, way * sin(-walk * 0.7f), -cos(walk * 0.7f), 0, 0, way, arms, 12, 4, b ? 32 : 48, 48, flat ? FOE[1] : tone, e); part(m, x, h, z, 0, -1, 0, 0, way, 8, 12, 4, 16, b ? 16 : 32, flat ? FOE[1] : tone, e); part(m, x, h + 8 * s, z, 0, -1, 0, 0, way, 8, 8, 8, b ? 0 : 32, 0, flat ? FOE[2] : tone, 2 * e); part(m, x, h, z + way * 6 * s, ax, ay, 0, 0, way, arms, 12, 4, 40, b ? 16 : 32, flat ? FOE[1] : tone, e); }
+            sheet = KIT;
         }
 
         static void veil(MagicMesh m, int c) { for (int f = 1; f + 1 < n; f += 2) { for (int k = 0; k < 4; k++) { int q = (k == 0 ? 0 : Math.min(n - 1, f + k - 1)) * 4; for (int i = 0; i < 3; i++) Q[k * 5 + i] = O[i] + A[i] * P[q] + B[i] * P[q + 1] + N[i] * lift; Q[k * 5 + 3] = Q[k * 5 + 4] = 0.5f; C[k] = c; } m.face(SOFT, false, Q, C); } }

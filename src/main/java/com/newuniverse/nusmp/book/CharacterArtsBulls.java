@@ -250,6 +250,7 @@ public final class CharacterArtsBulls {
                 if (pr.getOwner() == p || (pr.getOwner() instanceof LivingEntity o && o.isAlliedTo(p))) continue;
                 n++;
                 pr.setDeltaMovement(pr.getDeltaMovement().scale(-1.0));
+                if (n == 1) MirrorWorks.thrownBack(p.serverLevel(), p.position().add(0, 1.5, 0), pr, r);
                 pr.setOwner(p);
                 pr.hurtMarked = true;
             }

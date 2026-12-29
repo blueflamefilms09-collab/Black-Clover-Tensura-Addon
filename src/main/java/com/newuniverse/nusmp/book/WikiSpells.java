@@ -629,6 +629,7 @@ public final class WikiSpells {
         Vec3 base = p.position().add(0, -0.05, 0);
         CottonCloudEntity.spawn(sl, CottonCloudEntity.PLATFORM, base, 1.5f, 110);
         CottonSheepEntity.cooks(sl, base.add(0, 0.4, 0), 3, 1.5, 110);
+        com.newuniverse.nusmp.vfx.VfxSpawn.moment(sl, com.newuniverse.nusmp.vfx.SpellArts.now(), new java.util.BitSet(), 0, 110, p.position(), null, 1.5f, 0xFFF4E6);   // its own drawing stands where it was cooked
         for (Player a : p.serverLevel().getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(7), x -> x == p || x.isAlliedTo(p))) {
             BalanceLaw.heal(a, a.getMaxHealth() * 0.2f);
             a.getFoodData().eat(8, 0.8f);
@@ -664,6 +665,7 @@ public final class WikiSpells {
         CottonCloudEntity cloud = CottonCloudEntity.spawn(sl, CottonCloudEntity.RIDE, p.position().add(0, -0.1, 0), 1.2f, 300);
         if (cloud == null) return false;
         p.startRiding(cloud, true);
+        com.newuniverse.nusmp.vfx.VfxSpawn.moment(sl, com.newuniverse.nusmp.vfx.SpellArts.now(), new java.util.BitSet(), 0, 300, cloud.position().add(0, 0.65, 0), cloud, 1.2f, 0xFFF4E6);   // its own drawing hangs on the cloud, 0 = the seat
         int seats = 1;
         for (Player a : sl.getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(5), x -> x != p && x.isAlliedTo(p))) {
             if (seats >= 4) break;

@@ -12,7 +12,7 @@ public final class SpellLooks {
     public static final int CAST = 0, ZONE = 1, BURST = 2, HIDE = 3;
     /** Added to a part: an effect the old look never had, so with the setting off nothing of it is shown. */
     public static final int EXTRA = 4;
-    /** Added to a part: it is turned to where its caster looked ({@link #turn}). */
+    /** Added to a part: it is turned to where its caster looked ({@link #turn}); on a CAST: it climbs or falls to its end, but what stands in it stays upright. */
     public static final int FRONT = 8;
     /** Not a drawing: the body it follows wears cracks of light for that long ({@code SealCracks}). */
     public static final int MARK_BODY = HIDE | EXTRA | FRONT;
@@ -37,6 +37,11 @@ public final class SpellLooks {
     public static long turned(float yaw, long random) { return random & 0xFFFFL | (long) (Math.round(yaw * 256 / 360) & 255) << 16; }
     /** Radians round the upright axis that turn +x to where the caster looked. */
     public static float turn(long seed) { double yaw = (seed >>> 16 & 255) * Math.PI / 128; return (float) Math.atan2(-Math.cos(yaw), -Math.sin(yaw)); }
+
+    /** For an effect sent as {@link #EXTRA}, whose low bits say nothing else: who cast it. */
+    public static long by(int entity, long random) { return random & ~0xFFFFL | entity & 0xFFFF; }
+    /** Is it this entity? Only for a seed with {@link #EXTRA}. */
+    public static boolean by(long seed, int entity) { return (seed & 0xFFFF) == (entity & 0xFFFF); }
 
     /** Sent as the colour of a drawing that stands level but shoots where its painter looks: the degrees up + 90, then the blocks it reaches ({@code PaintLegends} reads it). */
     public static int aim(float xRot, double reach) { return Math.round(90 - Math.max(-90, Math.min(90, xRot))) | (int) Math.max(0, Math.min(255, reach)) << 8; }
