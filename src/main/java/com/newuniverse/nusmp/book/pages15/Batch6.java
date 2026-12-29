@@ -389,6 +389,7 @@ public final class Batch6 {
                 return true;
             })).withCooldown(100).withAnim("thrust"),
             Pages15Kit.starter("borrowed_second", "Borrowed Second", Pages15Kit.cast(Tier.STARTER, c -> {
+                if (com.newuniverse.nusmp.book.TimeGifts.borrowedSecond(c.book, c.inst, c.caster)) return true;
                 Pages15Kit.leech(3f).apply(c.caster, c.caster);
                 c.caster.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0));
                 c.circle(0.7f);

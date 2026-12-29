@@ -98,6 +98,7 @@ public class TimeBook extends GrimoireBook {
     }
 
     static boolean accel(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
+        if (TimeGifts.cast(b, i, p, TimeRules.Gift.ACCELERATION)) return true;
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 240, 0));
         p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 240, 0));
         b.castCircle(p, 0.8f);
@@ -135,6 +136,8 @@ public class TimeBook extends GrimoireBook {
      * uncast. 12 blocks (16 mastered).
      */
     static boolean anastasis(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
+        Boolean recalled = TimeGifts.recall(b, i, p);      // sneaking: the wounds of the last thirty seconds go back
+        if (recalled != null) return recalled;
         ServerLevel level = p.serverLevel();
         Vec3 at = aim(p, 24);
         double r = i.isMastered(p) ? 16 : 12;
@@ -159,6 +162,7 @@ public class TimeBook extends GrimoireBook {
         level.playSound(null, BlockPos.containing(at), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 2.0f, 0.5f);
         p.displayClientMessage(net.minecraft.network.chat.Component.literal("Time turns back: " + blocks + " blocks, " + healed + " wounds, "
                 + uncast + " spells undone.").withStyle(net.minecraft.ChatFormatting.GOLD), true);
+        TimeGifts.openWard(i, p);
         return true;
     }
 
@@ -189,6 +193,7 @@ public class TimeBook extends GrimoireBook {
 
     /** Briefly accelerates the caster's reactions without granting damage immunity. */
     static boolean futureSight(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
+        if (TimeGifts.cast(b, i, p, TimeRules.Gift.FUTURE)) return true;
         int duration = i.isMastered(p) ? 220 : 160;
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, duration, 1));
         p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, duration, 1));
@@ -313,6 +318,7 @@ public class TimeBook extends GrimoireBook {
         CompoundTag tag = i.getOrCreateTag();
         if (tag.getLong("PassiveAt") == now) return;                          // 0.49: once a tick, whoever drives it (see passiveTick)
         tag.putLong("PassiveAt", now);
+        TimeGifts.tick(i, p);
         // Reversal: the wound from 3 s ago is partly undone
         long at = tag.getLong("RewindAt");
         if (at > 0 && now >= at) {

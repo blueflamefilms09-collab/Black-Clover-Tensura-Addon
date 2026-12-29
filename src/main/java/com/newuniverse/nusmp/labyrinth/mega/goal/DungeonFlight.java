@@ -46,6 +46,9 @@ public final class DungeonFlight {
 
     static boolean on(Level level) { return DepthConfig.get(DepthConfig.NO_FLIGHT) && NUGameRules.dungeonNoFlight(level); }
 
+    /** Is flying banned here? For things that fly without the flight ability (brooms). */
+    public static boolean forbids(Level level) { return MegaDungeon.in(level) && on(level); }
+
     static void onServerTick(ServerTickEvent.Post e) {
         if (e.getServer().getTickCount() % EVERY != 2) return;
         ServerLevel level = MegaDungeon.level(e.getServer());

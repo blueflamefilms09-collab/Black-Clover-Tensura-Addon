@@ -408,7 +408,7 @@ public abstract class GrimoireBook extends Skill {
         if (p.weaponTag() != null && !com.newuniverse.nusmp.item.WeaponMagicHelper.holdsAny(player, p.weaponTag())) return false;
         if (BladeNeeds.refuse(this, instance, player, p) != null) return false;
         if (player.getPersistentData().getLong("nusmp_sealed_until") > player.level().getGameTime()) return false;
-        return !instance.onCoolDown(mode);
+        return !instance.onCoolDown(mode) || TimeGifts.canRecast(player, p.id());
     }
 
     /** Fire casting: whether the page could be cast right now (the hold's check), for the styles in {@code firecast}. */
@@ -433,6 +433,7 @@ public abstract class GrimoireBook extends Skill {
         String styleRefusal = com.newuniverse.nusmp.firecast.FireCasting.refuse(this, player, mode);      // fire casting: Magna needs his bat (nothing for every other caster)
         if (styleRefusal != null) { fail(player, styleRefusal); return; }
         if (ArmourCast.beforeCast(player, this, instance, p.id())) return;      // 1.99.0: the armour page of a worn armour only takes it off (free, no cooldown, no spell)
+        if (TimeGifts.recast(this, instance, player, p.id())) return;      // Chrono Anastasis again: the blows it holds go back (free)
         if (instance.onCoolDown(mode)) { fail(player, p.name() + " is recharging (" + instance.getCoolDown(mode) + "s)."); return; }
         // 1.27.0: a magic whose code faulted is on a short recovery cooldown (checked BEFORE any mana is spent), and its cast runs
         // inside SafeCast: an exception in one magic's spell or effect code can not crash the server tick (core.magic.profile.SafeCast)

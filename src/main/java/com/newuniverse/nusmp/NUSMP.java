@@ -63,6 +63,8 @@ public class NUSMP {
         com.newuniverse.nusmp.book.BladeNeeds.init(modContainer);                                              // pages that wait for a sword (self-tests blades.*)
         com.newuniverse.nusmp.book.SpellFixes.init(modContainer);                                              // repaired spells: magic.spellFixes (self-tests spellfix.*)
         com.newuniverse.nusmp.book.AshTraps.init(modContainer);                                                // ash traps wait by themselves for five minutes (self-test ashtrap.waiting)
+        com.newuniverse.nusmp.flight.Flight.init(modEventBus, modContainer);                                  // spirit wings and the Flying Broom (self-tests windflight.*, broom.*)
+        com.newuniverse.nusmp.book.TimeGifts.init(modContainer);                                              // Time Magic: gifts that stay, the ward of Chrono Anastasis, stolen seconds (self-tests timemagic.*)
         com.newuniverse.nusmp.book.ArmourTimes.init(modContainer);                                             // spell armours last 3 minutes, 15 with a mastered grimoire (self-test armourtime.forms)
         com.newuniverse.nusmp.book.guard.AutoGuards.init(modContainer);                                      // mastered guard spells go up by themselves (self-test autoguard.list)
         com.newuniverse.nusmp.grimoireone.OneGrimoire.init(modEventBus, modContainer);                          // the one Grimoire skill (server setting grimoire.oneSkill, self-test grimoire.one)
@@ -416,6 +418,7 @@ public class NUSMP {
             NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.client.nexus.RelicKeys::onClientTick);
             modEventBus.addListener(com.newuniverse.nusmp.client.CottonSheepRenderer::register);        // 0.52: Cotton Magic's sheep and cloud
             modEventBus.addListener(com.newuniverse.nusmp.client.CottonSheepRenderer::layers);
+            modEventBus.addListener(com.newuniverse.nusmp.client.BroomRenderer::register);              // the Flying Broom
             modEventBus.addListener(com.newuniverse.nusmp.client.WindSpiritLordRenderer::register);          // 0.53: Sylph, the Wind Spirit Lord boss
             com.newuniverse.nusmp.client.DemonSlayerRenderer.init(modEventBus);
             com.newuniverse.nusmp.client.aura.PlayerAuraClient.init(modEventBus);                             // 0.53: player render layers

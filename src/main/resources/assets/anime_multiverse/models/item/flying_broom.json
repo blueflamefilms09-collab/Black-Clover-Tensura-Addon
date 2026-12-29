@@ -1,0 +1,15 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "anime_multiverse:item/flying_broom"
+  },
+  "base": {
+    "parent": "anime_multiverse:item/flying_broom_3d"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "anime_multiverse:item/flying_broom_icon"
+    }
+  }
+}
