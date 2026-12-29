@@ -922,3 +922,21 @@ clones_of_the_beautiful_me CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX3=hide MAGIC
 dance_of_100_million_cherry_blossoms CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX2=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +zone:100
 blossom_blessing CHERRY_BLOSSOM_FX2=hide MAGIC_CIRCLE=hide +zone:400
 scent_of_spring CHERRY_BLOSSOM_FX3=zone:76 MAGIC_CIRCLE=hide
+@ compass book_compass
+useless_north !prop COMPASS_ARRAY=frontburst*1.0 COMPASS_LOCK=zone*1.6 COMPASS_NEEDLE=cast
+willful_compass !prop COMPASS_ARRAY=burst COMPASS_LOCK=burst*2.5:20
+another_atlas !prop COMPASS_LOCK=zone*2 COMPASS_ARRAY=frontburst COMPASS_NEEDLE=cast
+compass_rose !prop COMPASS_LOCK=zone*2 COMPASS_ARRAY=hide COMPASS_NEEDLE=cast MAGIC_CIRCLE=hide
+needle_flick COMPASS_NEEDLE=hide MAGIC_CIRCLE_EXPLOSION=burst*1.6 +cast@38>:26
+bearing_step COMPASS_LOCK=cast:18
+magnet_draw COMPASS_NEEDLE=cast:22 COMPASS_LOCK=hide MAGIC_CIRCLE=hide
+true_heading COMPASS_FX2=frontburst
+lodestone_snare COMPASS_NEEDLE=cast
+cardinal_volley COMPASS_NEEDLE=cast!:18 MAGIC_CIRCLE_EXPLOSION=burst*3!
+declination_wave COMPASS_FX1=cast:20
+dead_reckoning COMPASS_NEEDLE=cast:20
+safe_bearing ELF_CIRCLE=zone*3:50
+magnetic_storm COMPASS_FX3=zone*3:80! MAGIC_CIRCLE=hide
+meridian_lance COMPASS_NEEDLE=cast:22
+cardinal_burst COMPASS_FX2=zone*3:28
+ultimate_compass SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:250
