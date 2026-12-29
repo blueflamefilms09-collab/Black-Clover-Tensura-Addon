@@ -1,0 +1,6 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+/** For the film only. */
+public class PlantStage { public static float dark(float t, float hit) { return HqPlant.dark(t, hit, 0.22f); } public static final float FREE = 1; public static float[] grip(float t, boolean first) { return new float[5]; }
+    public static void sword(MagicMesh m, String pose, float[] h, float[] d, float size, float t) { }
+}

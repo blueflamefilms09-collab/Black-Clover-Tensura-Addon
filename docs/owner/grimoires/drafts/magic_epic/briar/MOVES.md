@@ -27,3 +27,7 @@ The whip never leaves the right hand: it is drawn back (5-12) and from tick 12 t
 **Healing Rose** (`cup`) - 0-9 both hands like a bowl before the belly (.6, -.72, +-.02), head bowed. 9-20 lifted to the chest (.78, .05, +-.08), so to 60. 74 hang.
 **Wild Rose Thicket** (`lift`) - 0-2 hand low, palm up (.75, -.65, .2), 2-9 lifted above the shoulder (.72, .6, .35), so to 24. 38 hangs.
 **Thorn Empress Garden** (`empress`) - held in place. 0-20 arms hang, fingers spread to the ground. 20-112 slowly opened low (.45, -.62, +-.52). 112-150 **both arms rise wide, and she behind the caster raises hers alike** (.12, .8, +-.58). 168 the breath before it. 168-171 **both fists torn down** (.92, -.40, +-.12), held to 205. 226 hang.
+
+## Empress, Garden, Javelin after the correction
+**Thorn Empress** - she stands behind the caster, bowed over them; her arms still do what the caster's do. New: her hands with the reins and three tips of the crown hang in at the upper edge of the caster's own view from about tick 112 on.
+**Briar Garden** (`stir`) and **Thorn Javelin** (`javelin`) - unchanged. For the throw let the javelin leave the hand level: it is 5.6 long and its tail passes beside the head.

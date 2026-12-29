@@ -64,3 +64,9 @@ New model briar_empress (640 faces, 11 joints: root, chest, head, right arm / fo
 - **Ultimate**: she stands 9.6 blocks behind the caster and is 15 high: under a roof or before a wall she is cut by the blocks. She needs a draw distance of 48 at least. The caster's own eyes do not see her unless they turn round; they see her two reins come down over the head.
 - Darkening: ultimate `HqBriar.gloom(t)`, at most 0.26 (less than a third), slowly from tick 30, daylight 8 ticks after 170. Cage (hit 3.4), spike row (2), javelin (arrival) and whirl (2.5) 0.15. The others none.
 - Most faces in the picture: garden 1063, cage 785, thicket 1789, spike row 475, javelin 362, whirl 459, healing rose 588, rose garden 1482, ultimate 2293 (near; far away `m.some` halves petals, dust and field roses). Two ultimates near each other are more than one mesh holds (2600 each, so each needs its own).
+
+## Empress, Garden, Javelin after the correction (this replaces what the lines above say of them)
+- briar_empress is a new model: 366 faces, **9 joints** (0 root, 1 chest, 2 head, 3/4/5 right arm / forearm / hand, 6/7/8 left); no ruff any more.
+- **Ultimate**: she now stands 8.4 blocks behind the caster and bows forward; hands and crown tips are drawn in the caster's own view. Zone, size 17 and 262 ticks as before.
+- **Garden**: zone as before. **New, wanted**: a burst GARDEN on each foe the pulse holds, about 20 ticks (`grip`, a runner round the legs). Without it the runners strike but do not grip. The film shows it.
+- **Javelin**: cast as before; the shaft is 5.6 long. In the caster's own view fewer burst thorns are drawn so that the foe stays visible.

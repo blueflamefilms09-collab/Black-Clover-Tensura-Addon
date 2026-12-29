@@ -1,0 +1,104 @@
+"""Plant Magic: the barrel of the Magic Flower Cannon and the woven cradle, built, lit and baked in Blender through spell_lib; then the pictures of the living plants (stem, root, petals, leaves, meadow).
+Run: python -W ignore models.py out     Front +z, up +y, one unit = one pixel = 1/16 block."""
+import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender')
+import spell_lib
+from spell_lib import *
+spell_lib.K = 1
+def ramp(s): return np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in s.split()], float)
+GREEN = ramp('163A1C 23582A 37803A 58A84A 8CCC5E C8EC8C'); WOOD = ramp('4E281C 7A402A A65E3A C8844E E4B07A F6D8A8')
+CREAM = ramp('A4601A DC9224 F8BE40 FFDC74 FFF0A8 FFFBDC'); ORANGE = ramp('8E2A06 D0500A F47808 FF981C FFB434 FFD46C'); CORAL = ramp('962640 D8485E F87480 FF9A98 FFBCB0 FFE0D4'); WHITE = ramp('9CB06C D0DEA4 EEF4D6 F2F6E2 FFFFF6 FFFFFF')
+R['green'] = R['sepal'] = GREEN; R['wood'] = WOOD; R['wicker'] = ramp('1C4420 2E6A2C 4C943A 78B84C B0D868 E4F4A0'); R['gold'] = ramp('6A4210 A8701C DCA22E F6CC54 FFE890 FFFAD8')
+def plant(f, light):
+    h, w = light.shape; g = seed(f['id']); y, x = np.mgrid[0:h, 0:w]; m = f['mat']
+    if m == 'wicker':                                                                    # basket work: rods that go over and under each other
+        a, b = x//4, y//4; over = (a+b) % 2 == 0; q, p = x % 4, y % 4; v = np.where(over, .74-.16*np.abs(p-1.4)-.12*(q == 3), .46-.16*np.abs(q-1.4)-.10*(p == 3)); v = v+(noise(g, h, w, 6)-.5)*.24
+    elif m in ('green', 'sepal'):
+        v = (.40 if m == 'green' else .34+.44*y[::-1]/max(1, h-1))+(noise(g, h, w, 4)-.5)*.12; v = np.where((np.abs(x-(w-1)/2) < .8) & (m == 'sepal'), v+.16, v); v = np.where(((x == 0) | (x == w-1)) & (m == 'sepal'), .16, v)
+    elif m == 'wood': v = .46+(noise(g, h, w, 4)-.5)*.3; v = np.where((x+(g.random()*3)) % 4 < 1, v-.24, v); v = np.where(x == 1, v+.2, v)
+    else: v = .60+.25*(y == 0)-.30*(y == h-1)+(noise(g, h, w, 4)-.5)*.14
+    v = v+(light-.55)*.6; return R[m][(np.clip(v, 0, .999)*len(R[m])).astype(int)].copy()
+spell_lib.paint = plant
+def loft(b, rings, n, mat, ph=0.):
+    """rings of (middle, one half axis, other half axis); every side a tapering face"""
+    at = lambda q, i: V(q[0])+V(q[1])*math.sin(math.tau*(i+ph)/n)+V(q[2])*math.cos(math.tau*(i+ph)/n)
+    for lo, hi in zip(rings, rings[1:]):
+        for i in range(n):
+            p = [at(lo, i), at(lo, i+1), at(hi, i+1), at(hi, i)]; w = max((p[1]-p[0]).length, (p[2]-p[3]).length); h = (p[3]-p[0]).length; quad(b, p, mat, (max(1, round(w)), max(1, round(h))))
+# ---------------------------------------------------------------- the barrel of the cannon, 0,0,0 where the stalk holds it, the mouth +z: a swollen green calyx, sepals that lap over it like armour, a gold collar
+model('plant_cannon'); r = bone('barrel', -1, 0, 0, 0)
+ring = lambda z, a: ((0, 0, z), (a, 0, 0), (0, a, 0))
+loft(r, [ring(z, a) for z, a in ((-15,1.5),(-13,4.6),(-8,8.0),(-1,9.0),(6,7.6),(11,6.2),(14,7.4))], 10, 'green'); loft(r, [ring(z, a) for z, a in ((10,7.4),(12.6,7.8))], 10, 'gold')
+loft(r, [ring(z, a) for z, a in ((14,6.4),(9,5.0),(4,3.0))], 8, 'gold')                      # down the throat
+for k in range(3):                                                                       # sepals in three rows, the tips stand off
+    for i in range(6):
+        a = math.tau*(i+.5*k)/6; c, s = math.sin(a), math.cos(a); o = V((c, s, 0)); t = V((s, -c, 0)); z0, z1, z2 = (-13+6*k, -5+6*k, 2.5+6*k); r0, r1, r2 = ((4.4,9.2,12.2),(8.4,9.9,13.0),(9.2,9.0,12.4))[k]; w = (3.4, 4.6, 4.2)[k]
+        p = [V((0,0,z0))+o*(r0+.3)+t*-w*.6, V((0,0,z0))+o*(r0+.3)+t*w*.6, V((0,0,z1))+o*(r1+.5)+t*w, V((0,0,z1))+o*(r1+.5)-t*w]; quad(r, p, 'sepal', (8, 9)); tip = V((0,0,z2))+o*r2; quad(r, [p[3], p[2], tip+t*.4, tip-t*.4], 'sepal', (8, 9))
+# ---------------------------------------------------------------- the cradle, 0,0,0 the ground: root claws, a bowl of basket work with a rolled rim, inside and outside
+model('plant_cradle'); r = bone('bowl', -1, 0, 0, 0)
+up = lambda y, a: ((0, y, 0), (a, 0, 0), (0, 0, a))
+loft(r, [up(y, a) for y, a in ((0,8),(3,12.4),(8,16),(14,17.6))], 14, 'wicker'); loft(r, [up(y, a) for y, a in ((14,16.6),(7,14.8),(2,11))], 14, 'wicker'); loft(r, [up(y, a) for y, a in ((13,18.4),(15.4,18.8),(15.6,16.6))], 14, 'wood')
+for i in range(7):
+    a = math.tau*(i+.3)/7; c, s = math.sin(a), math.cos(a); o = V((c, 0, s)); t = V((s, 0, -c)); d = V((0,1,0)); pts = ((9.5,4.5,1.9),(14.5,4.4,1.6),(20,1.9,1.2),(27,-.4,.2)); loft(r, [(o*q+d*y+t*(2.2*math.sin(j*1.5+i)), d*w, t*w) for j, (q, y, w) in enumerate(pts)], 5, 'wood')
+finish(sys.argv[1], 'magic_kit_draft', 512)
+# ---------------------------------------------------------------- the living things, painted pixel by pixel
+from PIL import Image
+f = sys.argv[1]+'/magic_kit_draft.png'; im = Image.open(f).convert('RGBA'); assert im.crop((0, 352, 512, 512)).getbbox() is None, im.getbbox()
+def put(a, x, y): im.paste(Image.fromarray(a.astype(np.uint8)), (x, y))
+def stem(turn, rows, sd, q, ribs):
+    """once round the stem, twice side by side; the rows close on themselves"""
+    g = np.random.default_rng(sd); y, x = np.mgrid[0:rows, 0:turn]; w = turn/ribs; u = ((x+1.2*np.sin(y*math.tau/rows*2)) / w) % 1; v = np.where(u < .16, .12, np.where(u < .45, .80, .50))+(g.random((rows, turn))-.5)*.10; v = np.where((y+(x//w).astype(int)*11) % 32 < 2, v-.26, v); v = np.where((y+(x//w).astype(int)*11) % 32 == 2, .95, v)
+    a = np.full((rows, turn*2, 4), 255.); a[..., :3] = np.concatenate([q[(np.clip(v, 0, .999)*len(q)).astype(int)]]*2, 1); return a
+put(stem(32, 64, 3, GREEN, 5), 0, 384); put(stem(16, 64, 5, GREEN, 3), 64, 384); put(stem(32, 64, 7, WOOD, 6), 328, 384); put(stem(16, 64, 8, WOOD, 3), 392, 384)
+def shape(n, m, inside, color, ink):
+    a = np.zeros((m, n, 4)); y, x = np.mgrid[0:m, 0:n]; i = inside(x+.5, y+.5); p = np.pad(i, 1); edge = i & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); a[..., :3] = color(x, y); a[edge, :3] = ink; a[..., 3] = np.where(i, 255, 0); return a
+def petal(q, sd, tip):
+    """24 x 32, its root below: deep at the foot, a warm middle, a pale lip; veins that fan out"""
+    g = np.random.default_rng(sd); n1 = noise(g, 32, 24, 5)
+    def inside(x, y): s = 1-y/32; e = np.abs(x-12)/11.8; return e < (.34+1.0*np.sin(np.pi*np.clip(s*.80+.06, 0, 1)))*np.where(s > 1-tip, np.sqrt(np.clip((1-s)/tip, 0, 1)), 1)-(np.abs(np.sin(x*.7+sd)) < .16)*(s > .8)*.12
+    def color(x, y): s = 1-y/31; fan = np.abs(((x-11.5)/(3+9*s)*2.6+.5) % 1-.5) < .09; v = .16+.80*s**.75-.13*fan*(s < .9)+(n1-.5)*.16+.12*(s > .84); return q[(np.clip(v, 0, .999)*6).astype(int)]
+    return shape(24, 32, inside, color, q[0])
+for i, (q, tip) in enumerate(((CREAM, .22), (ORANGE, .22), (CORAL, .22), (WHITE, .22), (ORANGE, .62), (WHITE, .62))): put(petal(q, i+1, tip), 96+24*i, 384)
+LEAF = ramp('184620 28662C 3E8C3A 64B048 A0D860 DCF69C')
+def leaf(n, m): return shape(n, m, lambda x, y: np.abs(x-n/2) < n*.48*np.sin(np.pi*np.clip((y/m)**.75, 0, 1))+((y.astype(int) % 4 == 0)*.8), lambda x, y: LEAF[np.where(np.abs(x-(n-1)/2) < 1, 5, np.where((y+np.abs(x-n//2)).astype(int) % 6 == 0, 1, np.where(x < n/2, 3, 2)))], LEAF[0])
+put(leaf(24, 32), 240, 384); put(leaf(12, 16), 264, 384)
+EARTH = ramp('2E2014 4C3420 6C4C2E 8E683E B08A56 CCAA74'); g = np.random.default_rng(8); n1 = g.random((12, 12))
+put(shape(12, 12, lambda x, y: np.maximum(np.abs(x-6)*1.0, np.abs(y-6)*1.1)+(np.abs(x-6)+np.abs(y-6))*.28 < 6.6, lambda x, y: EARTH[np.clip((2.6+(5-y)*.22+n1[y, x]*1.8).astype(int), 0, 5)], EARTH[0]), 280, 384)
+a = np.full((32, 32, 4), 255.); a[..., :3] = EARTH[np.clip((np.kron(g.random((16, 16)), np.ones((2, 2)))*2.4+g.random((32, 32))*1.6).astype(int), 0, 4)]; put(a, 296, 384)
+TURF = ramp('2A6A2C 3C8A36 54A840 78C450 A8DC6C'); a = np.full((32, 32, 4), 255.); v = np.kron(g.random((16, 16)), np.ones((2, 2)))*2.6+g.random((32, 32))*2.0; a[..., :3] = TURF[np.clip(v.astype(int), 0, 4)]; put(a, 296, 416)
+for i, q in enumerate((CREAM, ORANGE, CORAL, WHITE)): put(shape(8, 8, lambda x, y: (np.abs(x-4) < 1.2+2.8*np.sin(np.pi*(y/8)**.7)), lambda x, y: q[np.clip(5-y//2, 1, 5)], q[1]), 264+8*(i % 2), 402+9*(i//2))
+def heart(q):
+    y, x = np.mgrid[0:12, 0:12]; d = np.hypot(x-5.5, y-5.5); a = np.arctan2(y-5.5, x-5.5); v = ((d*.55-a/6.2832) % 1); z = np.zeros((12, 12, 4)); z[..., :3] = q[np.where(v < .28, 1, np.where(v < .7, 3, 4)) + (d > 4.4)*1]; z[..., 3] = np.where(d < 5.9, 255, 0); return z
+for i, q in enumerate((CREAM, ORANGE, CORAL, WHITE)): put(heart(q), 96+13*i, 418)
+GOLD = ramp('6A4210 A8701C DCA22E F6CC54 FFE890 FFFAD8')
+def daisy(q, n, core, size=16):
+    y, x = np.mgrid[0:size, 0:size]; c = (size-1)/2; dx, dy = x-c, y-c; d = np.hypot(dx, dy); a = (np.arctan2(dy, dx)/6.2832*n+.25) % 1; b = np.abs(a-.5)*2; Rm = c+.5-(c*.62)*np.clip(b-.45, 0, 1)*1.5; i = d < Rm; v = np.clip(1.5+3.4*d/c-(b > .78)*1.6+(d > Rm-1)*-1.2, 0, 5); z = np.zeros((size, size, 4)); z[..., :3] = q[v.astype(int)]; h = d < size*.17; z[h, :3] = core[np.where((x+y) % 2 == 0, 4, 2)][h]; z[..., 3] = np.where(i | h, 255, 0); return z
+BLUE = ramp('24408C 3C64C4 6490EC 94B8FC C4DCFF F4FAFF')
+for i, (q, n, c) in enumerate(((WHITE, 8, GOLD), (ORANGE, 5, CREAM), (CORAL, 5, GOLD), (BLUE, 6, WHITE), (GOLD, 7, WOOD), (CREAM, 6, ORANGE))): put(daisy(q, n, c), 150+17*i, 418)
+# a clump of the meadow, 42 x 30: blades that lean every way, flowers of two or three kinds on thin stems
+def clump(sd, kinds):
+    g = np.random.default_rng(sd); z = np.zeros((30, 42, 4))
+    def dot(x, y, c):
+        if 0 <= x < 42 and 0 <= y < 30: z[int(y), int(x), :3] = c; z[int(y), int(x), 3] = 255
+    for k in range(26):
+        x0 = 6+30*g.random(); l = 7+13*g.random()*(1-abs(x0-21)/30); lean = (x0-21)*.028+(g.random()-.5)*.5; c = g.integers(1, 4)
+        for s in range(int(l)): dot(x0+lean*s*(1+s*.03), 29-s, LEAF[min(5, c+(s > l*.7))]); s < l*.45 and dot(x0+1+lean*s*(1+s*.03), 29-s, LEAF[c-1])
+    for k in range(6):
+        x0 = 6+30*(k+.5*g.random())/6; l = 12+13*g.random(); lean = (x0-21)*.02; q, n, c = kinds[k % len(kinds)]
+        for s in range(int(l)): dot(x0+lean*s, 29-s, LEAF[3])
+        d = daisy(q, n, c, 9 if k % 2 else 7); m = d.shape[0]; X, Y = int(np.clip(x0+lean*l-m/2, 0, 42-m)), int(np.clip(29-l-m/2, 0, 30-m)); i = d[..., 3] > 0; z[Y:Y+m, X:X+m][i] = d[i]
+    return z
+for i, k in enumerate((((WHITE, 6, GOLD), (ORANGE, 5, CREAM)), ((CORAL, 5, GOLD), (GOLD, 6, WOOD)), ((BLUE, 5, WHITE), (WHITE, 6, GOLD), (CREAM, 5, ORANGE)), ((ORANGE, 5, GOLD), (CORAL, 6, CREAM), (WHITE, 5, GOLD)))): put(clump(i+3, k), 42*i, 450)
+# the stream out of the cannon, 128 x 32, closes on itself along u: white-hot pollen in the middle, gold, orange, torn green light at the rim
+g = np.random.default_rng(5); y, x = np.mgrid[0:32, 0:128]; n = sum(np.sin(x*math.tau/128*k*2+y*o+k)*w for k, o, w in ((1,.5,.5),(3,-.7,.3),(5,1.3,.25),(9,-.4,.2))); e = np.abs(y-15.5)/16+n*.13+(np.kron(g.random((16, 64)), np.ones((2, 2)))-.5)*.16
+S = ramp('FFFFF0 FFF4B4 FFD860 FFA82C F07818 5AA83C 2E7A34'); a = np.zeros((32, 128, 4)); k = np.clip(np.digitize(e, (.20, .34, .50, .64, .74, .84)), 0, 6); a[..., :3] = S[k]; a[..., 3] = np.where(e < .94, 255, 0); put(a, 170, 450)
+# a seed with its parachute 12 x 16, a grain of pollen 6 x 6
+def seedling():
+    z = np.zeros((16, 12, 4))
+    for k in range(9):
+        a = math.radians(-90+(k-4)*21)
+        for s in np.arange(1, 6.5, .5): z[int(8+math.sin(a)*s), int(6+math.cos(a)*s)] = (*((255, 255, 246) if s > 4 else (214, 220, 190)), 255)
+    z[8:14, 6] = (150, 130, 80, 255); z[13:16, 5:7] = (110, 72, 34, 255); return z
+put(seedling(), 0, 484); a = np.zeros((6, 6, 4)); a[1:5, 0:6] = (248, 206, 84, 255); a[0:6, 1:5] = (248, 206, 84, 255); a[1:4, 1:4] = (255, 248, 196, 255); put(a, 14, 484)
+# earth-brown of a dead leaf is only a tone; the plain player and a white field for ink
+im.paste(Image.open(sys.argv[1]+'/../tex/skin_steve.png').convert('RGBA'), (448, 448)); im.paste((255,)*4, (440, 448, 447, 455)); im.save(f)
+im.crop((0, 384, 440, 512)).resize((1760, 512), 0).save(sys.argv[1]+'/sprites.png'); im.crop((0, 0, 512, 352)).resize((1024, 704), 0).save(sys.argv[1]+'/sheet.png')

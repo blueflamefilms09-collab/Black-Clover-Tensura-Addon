@@ -6,7 +6,7 @@ from spell_lib import *
 spell_lib.K = 1
 def ramp(s): return np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in s.split()], float)
 BARK = ramp('080E10 101B1C 1A2D2A 28443A 3D6049 5E8058 8FA66E'); BLUE = ramp('081232 0F2468 1A44A8 2B6EDC 5AA4F4 B4E0FF'); RED = ramp('25040C 540A1A 8E1224 C8202E EC4A44 FFA08A')
-R['iron'] = ramp('05080C 0C1418 14211F 1E3430 35564A 7FA890'); R['bark'] = BARK; R['root'] = ramp('0A1214 13211F 1C312C 2A473A 40654A 648A5A'); R['blue'] = BLUE; R['red'] = RED; R['brass'] = ramp('2C1A08 5C3A12 94641E C8963A F0CC6A FFF2B4'); R['steel'] = ramp('1A2230 3A4658 66768C 9CAEC2 D2DEEA FFFFFF'); R['hide'] = ramp('140E10 2A1C1E 463034 6A4A4A'); R['scar'] = ramp('16040A 340912 5E1020 8E1C2C BE3440 EE8878'); R['mint'] = ramp('58E0C8 A8FFE8 F0FFFA'); R['helm'] = ramp('0A1020 121C38 1E3058 34508A 5C80C0 A8C8F0')
+R['iron'] = ramp('05080C 0C1418 14211F 1E3430 35564A 7FA890'); R['bark'] = BARK; R['root'] = ramp('0A1214 13211F 1C312C 2A473A 40654A 648A5A'); R['blue'] = BLUE; R['queen'] = ramp('0E1816 1A2C28 294238 3A5C48 5A8258 A6C486'); R['mask'] = ramp('0C1416 16241F 24382E 385442 5C7E5C 90AE80'); R['gilt'] = ramp('34462E 5C7644 8CA45C BCC884 E8ECB8'); R['thorn'] = ramp('16241E 2A4232 48684A 7C9860 B8C888 E8EAC0'); R['lit'] = ramp('F4FFF8 FFFFFF'); R['socket'] = ramp('04070A 060A0E'); R['red'] = RED; R['brass'] = ramp('2C1A08 5C3A12 94641E C8963A F0CC6A FFF2B4'); R['steel'] = ramp('1A2230 3A4658 66768C 9CAEC2 D2DEEA FFFFFF'); R['hide'] = ramp('140E10 2A1C1E 463034 6A4A4A'); R['scar'] = ramp('16040A 340912 5E1020 8E1C2C BE3440 EE8878'); R['mint'] = ramp('58E0C8 A8FFE8 F0FFFA'); R['helm'] = ramp('0A1020 121C38 1E3058 34508A 5C80C0 A8C8F0')
 def briar(f, light):
     h, w = light.shape; g = seed(f['id']); y, x = np.mgrid[0:h, 0:w]; side = f['side']; m = f['mat']; long = w > h
     if m in ('bark', 'scar'):
@@ -20,6 +20,9 @@ def briar(f, light):
         if f['art'] == 'heart': v = np.where((np.maximum(np.abs(x-(w-1)/2), np.abs(y-(h-1)/2)).astype(int)) % 2 == 0, .10, .46)
     elif m == 'root':                                                                    # calm: laid lengthwise, a lit ridge, a dark groove, a joint here and there
         a, b, n = (y, x, h) if long else (x, y, w); q = a % 4; v = np.where(q == 0, .66, np.where(q == 3, .14, .44)) if n > 2 else np.where(a == 0, .62, .34); v = np.where((b+3*(a//4)+int(g.random()*9)) % 11 == 0, v-.20, v)
+    elif m in ('queen', 'mask', 'gilt', 'thorn'):                                      # smooth old bark: fine grain along it, its edges worn pale
+        v = .47+(noise(g, h, w, 3)-.5)*.10-.10*((x*3+int(g.random()*5)) % 7 == 0)*(w > 4); v = np.where((x == 0) | (x == w-1), v+(.20 if m != 'mask' else .10), v); v = np.where((y == 0), v+.08, v)
+    elif m in ('lit', 'socket'): v = np.full((h, w), .7)
     elif m == 'steel': v = .62+.24*(x < w/2)-.22*((x-y*.4).astype(int) % 11 == 0); v = np.where(x == w-1, .25, v)
     elif m == 'hide': v = np.where((y+x//2) % 3 == 0, .15, .65)
     elif m == 'helm': v = .50+.3*(y == 0)-.35*(y == h-1)+(noise(g, h, w, 5)-.5)*.2
@@ -88,36 +91,32 @@ for s, j in ((1, pr), (-1, pl)):
 for k, (x, y, l, a, b) in enumerate(((0,22,13,0,-46),(-2.6,19,10,30,-66),(2.6,19,10,-30,-66),(0,16,11,0,-80),(-2.6,13.5,8,36,-92),(2.6,13.5,8,-36,-92))):
     q = Euler((math.radians(b),0,math.radians(a))).to_matrix(); f0 = V((x, y, -3))
     for w, u, h in ((2.4,0,.44),(1.6,.40,.36),(.8,.72,.30)): c = f0+q @ V((0, (u+h/2)*l, 0)); bx(sp, c.x, c.y-h*l/2, c.z, w, h*l, w, 'bark' if u == 0 else 'iron', rot=(b,0,a))
-# ---------------------------------------------------------------- the Thorn Empress, from the waist up (0, 0, 0 = the waist): a queen of plaited old briar, a blank mask of dark iron with two lit slits, a crown of thorns, a ruff of blades like folded wings
-model('briar_empress'); r = bone('root', -1, 0, 0, 0); ch = bone('chest', r, 0, 4, 0); hd = bone('head', ch, 0, 27, 0); ar = bone('armR', ch, 9, 22, 0); fr = bone('foreR', ar, 9, 8, 0); hr = bone('handR', fr, 9, -6, 0); al = bone('armL', ch, -9, 22, 0); fl = bone('foreL', al, -9, 8, 0); hl = bone('handL', fl, -9, -6, 0); w1 = bone('ruffR', ch, 5, 21, -4); w2 = bone('ruffL', ch, -5, 21, -4)
-bx(r, 0, -4, 0, 12, 5, 9, 'helm'); bx(r, 0, 0, 0, 9, 7, 7, 'helm'); bx(r, 0, -3, 0, 13.4, 2.4, 10.2, 'root', rot=(0,0,4)); bx(r, 0, .5, 0, 10.6, 2, 8.4, 'root', rot=(0,0,-6))
-bx(ch, 0, 6, 0, 11, 8, 7.4, 'helm'); bx(ch, 0, 13, 0, 14, 9, 8.4, 'helm')
-for k in range(5):
-    for s in (-1, 1): bx(ch, s*(2.4+.25*k), 5.4+3.5*k, 4.1+.12*k, 7.6+.4*k, 2, 1.7, 'root', rot=(0,0,s*30)); 
-    if k < 4: bx(ch, 0, 6.5+4*k, -4.2, 12, 2, 1.6, 'root', rot=(0,0,(-1)**k*20))
-for s in (-1, 1): bx(ch, s*6.6, 7, 0, 2, 13, 5, 'root', rot=(0,0,-s*9)); bx(ch, s*7.4, 20.6, 0, 6.4, 3.6, 7, 'root', rot=(0,0,-s*14)); 
-for x, y, l, a in ((9.5,22.6,11,40),(7.2,23.4,15,18)):
-    for s in (-1, 1):
-        q = Euler((0,0,math.radians(-s*a))).to_matrix(); f0 = V((s*x, y, -1))
-        for w, u, h in ((3.2,0,.44),(2.1,.40,.36),(1,.72,.30)): c = f0+q @ V((0, (u+h/2)*l, 0)); bx(ch, c.x, c.y-h*l/2, c.z, w, h*l, w, 'iron', rot=(0,0,-s*a))
-bx(ch, 0, 21.5, 0, 5, 6, 5, 'root'); bx(ch, 0, 21, 0, 9, 2.4, 8, 'root', rot=(0,20,0))
-bx(hd, 0, 27, 0, 10, 12, 10, 'helm'); bx(hd, 0, 26.2, .8, 6, 2, 8.6, 'iron')                # the mask
-bx(hd, 0, 34.6, 5, 11, 1.6, 1.4, 'iron'); bx(hd, 0, 28, 5.3, 1.6, 7, 1.2, 'iron')
-for s in (-1, 1): bx(hd, s*2.8, 32, 5.1, 3, 1.1, .8, 'steel', rot=(0,0,s*12)); bx(hd, s*4.6, 27.5, 4.6, 2, 9, 1.8, 'iron', rot=(0,0,-s*6))
-for s in (-1, 1):                                                                       # hair: ropes of briar
-    for k, (x, z, l, a) in enumerate(((5.6,2,15,-5),(5.8,-2,21,-7),(3.6,-5,25,-3))): bx(hd, s*x, 37-l, z, 2.4, l, 2.4, 'root', rot=(0,20,s*a))
-bx(hd, 0, 14, -5.4, 3, 23, 2.4, 'root'); bx(hd, 0, 37.4, 0, 12.4, 2.6, 12.4, 'root', rot=(0,0,2)); bx(hd, 0, 39.4, 0, 11, 1.6, 11, 'root', rot=(0,22,0))
-for k in range(9):
-    a = math.tau*(k+.25)/9; c, s = math.sin(a), math.cos(a); l = (19, 12, 15)[k % 3]; t = 14+4*(k % 2); q = Euler((math.radians(t*s), 0, math.radians(-t*c))).to_matrix(); f0 = V((c*5.6, 38.6, s*5.6))
-    for w, u, h in ((2.8,0,.46),(1.1,.42,.58)): e = f0+q @ V((0, (u+h/2)*l, 0)); bx(hd, e.x, e.y-h*l/2, e.z, w, h*l, w, 'iron', rot=(t*s, 0, -t*c))
+# ---------------------------------------------------------------- the Thorn Empress, from the waist up (0, 0, 0 = the waist): slim, smooth, tapering; a narrow mask of dark bark with two lit eyes under seven long thorns
+def loft(b, rings, n, mat, art=None, ph=0.):
+    """a body through rings (x, y, z, half width, half depth), n sides, every side one tapering face"""
+    at = lambda q, i: V((q[0]+math.sin(math.tau*(i+ph)/n)*q[3], q[1], q[2]+math.cos(math.tau*(i+ph)/n)*q[4]))
+    for lo, hi in zip(rings, rings[1:]):
+        if lo[1] > hi[1]: lo, hi = hi, lo
+        for i in range(n):
+            p = [at(lo, i), at(lo, i+1), at(hi, i+1), at(hi, i)]; w = max((p[1]-p[0]).length, (p[2]-p[3]).length); h = (p[3]-p[0]).length; quad(b, p, mat, (max(1, round(w)), max(1, round(h)))); F[-1]['art'] = art
+model('briar_empress'); r = bone('root', -1, 0, 0, 0); ch = bone('chest', r, 0, 4, 0); hd = bone('head', ch, 0, 28, 0); ar = bone('armR', ch, 9, 22, 0); fr = bone('foreR', ar, 9, 8, 0); hr = bone('handR', fr, 9, -6, 0); al = bone('armL', ch, -9, 22, 0); fl = bone('foreL', al, -9, 8, 0); hl = bone('handL', fl, -9, -6, 0)
+loft(r, ((0,-5,0,7.4,6),(0,-1,0,5.4,4.4),(0,3.5,0,4,3.4)), 8, 'queen')
+loft(ch, ((0,3,0,4,3.4),(0,9,0,5.4,4.2),(0,15,.9,7.4,5.6),(0,20,.2,9.6,4.6),(0,23.4,-.2,6,3.6),(0,25.4,0,2.5,2.4),(0,31,.4,2,2.1)), 8, 'queen')
+loft(ch, ((0,18.6,.5,9.4,5.7),(0,21.4,.3,10.2,5.4)), 8, 'gilt')                                 # the edge of the dress, pale
+for s in (-1, 1):                                                                        # two leaves of bark stand up from each shoulder
+    for x, y, l, o in ((8.4,20.5,11,7.5),(6.2,22,13,3.4)): p = V((s*x, y, -2)); tip = V((s*(x+o), y+l, -3.5)); mid = p.lerp(tip, .5)+V((s*1.6,-.6,0)); quad(ch, [p+V((-s*2.6,0,1.4)), p+V((s*1.8,-1,-1)), mid+V((s*1.6,0,0)), mid+V((-s*1.4,.8,.8))] if s > 0 else [p+V((s*1.8,-1,-1)), p+V((-s*2.6,0,1.4)), mid+V((-s*1.4,.8,.8)), mid+V((s*1.6,0,0))], 'queen', (5, 6)); quad(ch, [mid+V((-s*1.4,.8,.8)), mid+V((s*1.6,0,0)), tip, tip] if s > 0 else [mid+V((s*1.6,0,0)), mid+V((-s*1.4,.8,.8)), tip, tip], 'queen', (4, 6))
+loft(hd, ((0,29.6,2.2,1.1,1.5),(0,32,1,3.1,3.7),(0,36,.4,4.3,4.6),(0,40.5,0,4.6,4.8),(0,44.5,-.4,3.6,4),(0,46.4,-.6,1.4,1.6)), 8, 'mask')
+loft(hd, ((0,41.4,-.1,5,5.2),(0,43.4,-.3,4.9,5.1)), 8, 'gilt')                                        # the band under the thorns
+for s in (-1, 1):
+    for z, m_, q in ((.10,'socket',((.35,36.6),(3.5,37.6),(3.7,40.0),(.5,38.5))),(.24,'lit',((.8,37.1),(3.0,37.9),(3.2,39.3),(1.0,38.1)))):
+        f = [V((s*x, y, 4.75-.42*x+z)) for x, y in q]; quad(hd, f if s > 0 else [f[1], f[0], f[3], f[2]], m_, (4, 3))
+for a, l, o in ((180,25,1.5),(128,20,4),(-128,20,4),(78,16,5.5),(-78,16,5.5),(36,9,3.5),(-36,9,3.5)):   # seven thorns: out, then up and in again like the arms of a lyre
+    c, q = math.sin(math.radians(a)), math.cos(math.radians(a)); loft(hd, [(c*(4.4+o*math.sin(math.pi*u*.86)), 42.4+l*u, q*(4.6+o*math.sin(math.pi*u*.86)*.6)-.3-2*u*u, w, w) for u, w in ((0,1.75),(.36,1.35))], 4, 'queen', ph=.5); loft(hd, [(c*(4.4+o*math.sin(math.pi*u*.86)), 42.4+l*u, q*(4.6+o*math.sin(math.pi*u*.86)*.6)-.3-2*u*u, w, w) for u, w in ((.36,1.35),(.70,.72),(1,.02))], 4, 'thorn', ph=.5)
 for s, a, f_, h_ in ((1, ar, fr, hr), (-1, al, fl, hl)):
-    x = s*9; bx(a, x, 8, 0, 4.4, 14, 4.4, 'root'); bx(a, x+s*.8, 9, 1, 3, 12, 4, 'root', rot=(0,0,14)); bx(f_, x, -6, 0, 3.6, 15, 3.6, 'root'); bx(f_, x, -4, 0, 5, 3, 5, 'iron', rot=(0,25,0)); bx(f_, x, 5, -3.4, 1.8, 7, 1.8, 'iron', rot=(-40,0,0))
-    bx(h_, x, -10, 0, 4.6, 5, 3, 'root'); bx(h_, x-s*2.6, -12, 1.4, 1.4, 6, 1.4, 'iron', rot=(-10,0,s*24))
-    for k in range(4): z = -1.9+1.25*k; bx(h_, x+(k-1.5)*1.55, -19, .5, 1.25, 9.8, 1.3, 'root' if k % 2 else 'iron', rot=(-5,0,(k-1.5)*3))
-for s, j in ((1, w1), (-1, w2)):
-    for k, (l, a, b) in enumerate(((15,22,-6),(24,40,-12),(28,58,-20),(23,76,-28),(15,94,-34))):
-        q = Euler((math.radians(b),0,math.radians(-s*a))).to_matrix(); f0 = V((s*4.6, 20.6, -4.4-.4*k))
-        for w, u, h, d in ((4.4,0,.50,1.7),(1.8,.46,.54,1.1)): c = f0+q @ V((0, (u+h/2)*l, 0)); bx(j, c.x, c.y-h*l/2, c.z, w, h*l, d, 'iron', rot=(b,0,-s*a))
+    x = s*9; loft(a, ((x-s*.6,23.4,0,1.6,1.8),(x,21.4,0,3,3),(x,17,0,2.2,2.3),(x,7.4,0,1.7,1.8)), 6, 'queen'); loft(f_, ((x,8.6,0,1.8,1.9),(x,5,0,2.3,2.4),(x,-6.4,0,1.15,1.25)), 6, 'queen'); loft(f_, ((x,-3.4,0,2.3,2.4),(x,-5.6,0,1.9,2)), 6, 'gilt')
+    loft(h_, ((x,-5.8,0,1.2,1.2),(x,-9,.2,2.3,1.4),(x,-11,.4,2,1.2)), 6, 'queen')
+    for k in range(4): e = k-1.5; loft(h_, ((x+e*1.1,-10.6,.4,.75,.75),(x+e*1.7,-15.4,1.2,.6,.6),(x+e*2.0,-20.6+abs(e),.2,.02,.02)), 3, 'queen')
+    loft(h_, ((x-s*2,-8.4,.6,.75,.75),(x-s*3.6,-13.6,1.8,.02,.02)), 3, 'queen')
 finish(sys.argv[1], 'magic_kit_draft', 512)
 # ---------------------------------------------------------------- the living briar, painted pixel by pixel
 from PIL import Image
@@ -169,5 +168,7 @@ WILD = ramp('6E3A4C B07484 DDA9AE F2D0CC FFF1EA')
 def wild(whole):
     y, x = np.mgrid[0:18, 0:18]; dx, dy = x-8.5, y-8.5; d = np.hypot(dx, dy); a = (np.arctan2(dy, dx)/6.2832*5+5.25) % 1; b = np.abs(a-.5); R = 8.8-5.6*np.clip(b-.30, 0, 1)*2.2-np.where(b < .07, 1.1, 0); i = d < R; v = np.where(d > R-1.2, 3, np.where(d < 4, 2, 4))-(b > .40)*2; z = np.zeros((18, 18, 4)); z[..., :3] = WILD[np.clip(v, 0, 4)]; c = d < 2.9; z[c, :3] = np.where(((x+y) % 2 == 0)[c][:, None], (240, 200, 84), (176, 120, 40)); z[d < 1.1, :3] = (110, 140, 60); z[..., 3] = np.where(i | c, 255, 0); return z
 put(wild(True), 238, 410)
+# one pleat of the Empress's gown, 32 x 60: long leaves laid over each other, dark in the fold, pale on the ridge
+g = np.random.default_rng(31); y, x = np.mgrid[0:60, 0:32]; LV = ramp('0E1C1A 183028 264A38 386648 548458 80A870 B4CE90'); q = 1-np.abs(x-15.5)/16; row = (y+np.abs((x % 16)-7.5)*1.1+8*((x//16) % 2)) % 15; v = .10+.52*q**.8+.20*(row < 2)-.22*((row >= 2) & (row < 3.4))+(g.random((60, 32))-.5)*.08-.12*(np.abs((x % 16)-7.5) < .6); v = v+.16*(y > 55); a = np.full((60, 32, 4), 255.); a[..., :3] = LV[(np.clip(v, 0, .999)*len(LV)).astype(int)]; put(a, 0, 450)
 im.paste(Image.open(sys.argv[1]+'/../tex/skin_steve.png').convert('RGBA'), (448, 448)); im.paste((255,)*4, (440, 448, 447, 455)); im.save(f)
 im.crop((0, 384, 440, 448)).resize((1760, 256), 0).save(sys.argv[1]+'/sprites.png'); im.crop((0, 0, 512, 352)).resize((1024, 704), 0).save(sys.argv[1]+'/sheet.png')
