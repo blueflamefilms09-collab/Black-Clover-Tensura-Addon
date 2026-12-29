@@ -1,0 +1,4 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+/** For the film only: in first person, where the hand is. */
+public class MistStage { public static void set(float[] right, float[] left, float[] hand, float[] handL) { HqMist.hand = hand; } }

@@ -1,0 +1,41 @@
+"""Mist's two sheets, painted pixel by pixel. kit = firm silhouettes (dead trees, white: the drawing tints them); own = four see-through strips of 64x256 that run on along v. Run: python cards.py"""
+import numpy as np
+from PIL import Image, ImageDraw
+g = np.random.default_rng(5)
+# ---- kit 512x256: four trees of 128x256, root at the bottom
+S = Image.new('L', (512, 256), 0); d = ImageDraw.Draw(S)
+def path(x, y, a, l, w0, w1, lo, hi, wild):
+    """a branch that thins out; gives its points"""
+    n = max(4, int(l / 5)); out = [(x, y, a, w0)]
+    for i in range(1, n + 1):
+        a += (g.random() - .5) * wild; x2, y2 = x + np.sin(a) * l / n, y - np.cos(a) * l / n; w = w0 + (w1 - w0) * i / n
+        if x2 < lo + 3 or x2 > hi - 4 or y2 < 2: break
+        d.line([(x, y), (x2, y2)], fill=255, width=max(1, int(round(w))))
+        if w > 2: d.ellipse([x2 - w / 2 + .5, y2 - w / 2 + .5, x2 + w / 2 - .5, y2 + w / 2 - .5], fill=255)
+        x, y = x2, y2; out.append((x, y, a, w))
+    return out
+for k in range(4):
+    lo, hi = k * 128, k * 128 + 128; P = path(lo + 64, 256, 0, 225, 13 + 3 * (k % 2), 2, lo, hi, .20 + .05 * k)
+    P = [p for p in P]; s = 1 if k % 2 else -1
+    for i in range(int(len(P) * (.30 + .06 * k)), len(P) - 2, 3):
+        x, y, a, w = P[i]; f = i / len(P); s = -s; Q = path(x, y, s * (.75 + .5 * g.random()), 74 * (1.25 - f), max(1.4, w * .55), 1, lo, hi, .42)
+        for j in range(2, len(Q) - 1, 3): qx, qy, qa, qw = Q[j]; path(qx, qy, qa + (1 if g.random() < .5 else -1) * (.5 + .5 * g.random()), 26 * (1.2 - f), max(1, qw * .6), 1, lo, hi, .5)
+    for s in (-1, 1): d.polygon([(lo + 64 + s * 4, 232), (lo + 64 + s * (13 + 8 * g.random()), 256), (lo + 64 - s * 4, 256)], fill=255)
+a = np.where(np.array(S) > 0, 255, 0).astype(np.uint8)
+def grain(k, kx, n=512, h=256):
+    a_ = g.random((k, kx)); y, x = np.mgrid[0:h, 0:n].astype(float); fy, fx = y * k / h, x * kx / n; i, j = fy.astype(int), fx.astype(int); u, v = fx - j, fy - i; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (a_[i % k, j % kx] * (1 - u) + a_[i % k, (j + 1) % kx] * u) * (1 - v) + (a_[(i + 1) % k, j % kx] * (1 - u) + a_[(i + 1) % k, (j + 1) % kx] * u) * v
+skin = np.clip(.62 + .50 * (grain(34, 6) * .5 + grain(16, 4) * .3 + grain(70, 12) * .2), 0, 1)      # the lower half: condensed mist in level layers, it comes apart along them
+kit = np.dstack([np.full((512, 512, 3), 255, np.uint8), np.concatenate([a, (skin * 255).astype(np.uint8)])]); Image.fromarray(kit).save('tex/magic_kit_draft.png', optimize=True)
+# ---- own: BANK (u: foot to torn top), WISP (long thin layers), VEIL (even, soft), TATTER (dense line that hangs out in threads)
+N, W = 256, 64
+def wrap(k, kx):
+    a_ = g.random((k, kx)); y, x = np.mgrid[0:N, 0:W].astype(float); fy, fx = y * k / N, x * kx / W; i, j = fy.astype(int), fx.astype(int); u, v = fx - j, fy - i; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (a_[i % k, j % kx] * (1 - u) + a_[i % k, (j + 1) % kx] * u) * (1 - v) + (a_[(i + 1) % k, j % kx] * (1 - u) + a_[(i + 1) % k, (j + 1) % kx] * u) * v
+def smooth(f): f = np.clip(f, 0, 1); return f * f * (3 - 2 * f)
+y, x = np.mgrid[0:N, 0:W].astype(float); u = x / (W - 1)
+low = wrap(4, 2) * .6 + wrap(9, 3) * .4; lay = wrap(3, 7) * .65 + wrap(6, 14) * .35
+top = .45 + .75 * (wrap(5, 1) * .65 + wrap(13, 1) * .35); bank = smooth((top - u) * 2.4 + (lay - .5) * .9) * (.72 + .28 * lay) ; bank *= smooth((1 - u) * 5)
+wisp = smooth((lay - .30) * 1.9) * smooth(np.minimum(u, 1 - u) * 6) * (.45 + .55 * smooth(low * 1.7 - .3))
+veil = .42 + .42 * smooth(low * 1.8 - .4) + .22 * (lay - .5)
+th = wrap(26, 2) * .6 + wrap(52, 2) * .4; tat = smooth((.25 + .95 * th - u) * 3.2) * (.8 + .2 * lay) * smooth((1 - u) * 6)
+im = np.clip(np.concatenate([bank, wisp, veil, tat], 1), 0, 1); Image.fromarray(np.dstack([np.full((N, 256, 3), 255, np.uint8), (im * 255).astype(np.uint8)])).save('tex/magic_own_draft.png', optimize=True)
+z = Image.new('L', (768, 256)); z.paste(S, (0, 0)); z.paste(Image.fromarray((im * 255).astype(np.uint8)), (512, 0)); z.resize((1536, 512)).save('ref/cards.png')
