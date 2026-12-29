@@ -1,2 +1,16 @@
-bronze_strike BRONZE_FX1=cast:24 MAGIC_CIRCLE_EXPLOSION=frontburst*2.4:22
-bronze_gong BRONZE_FX3=front*3:36
+bronze_strike BRONZE_FX1=cast:24 MAGIC_CIRCLE_EXPLOSION=burst:24
+verdigris_spit BRONZE_FX1=cast:14
+bronze_shrapnel BRONZE_FX1=cast:14 MAGIC_CIRCLE_EXPLOSION=hide
+sekke_poison_lizard BRONZE_FX1=cast:30 BRONZE_FX3=burst
+sekke_magnum_cannonball BRONZE_FX2=zone BRONZE_FX3=burst
+bronze_bulwark EARTH_SPIKES=cast:160
+bronze_statue BRONZE_FX2=zone BRONZE_FX3=burst
+sekke_shooting_star BRONZE_FX1=cast BRONZE_FX3=burst
+statue_garrison BRONZE_FX2=zone BRONZE_FX3=burst:240 BRONZE_FX1=cast
+molten_bronze BRONZE_FX2=zone BRONZE_FX3=burst
+super_sekke_magnum_cannonball BRONZE_FX1=cast BRONZE_FX2=zone BRONZE_FX3=burst
+bronze_colossus BRONZE_FX2=zone BRONZE_FX3=burst
+bronze_armour BRONZE_FX3=burst
+bronze_gong BRONZE_FX3=burst:36
+bronze_guardian BRONZE_FX2=zone
+ultimate_bronze BRONZE_FX2=hide BRONZE_FX3=hide +front~s:262
