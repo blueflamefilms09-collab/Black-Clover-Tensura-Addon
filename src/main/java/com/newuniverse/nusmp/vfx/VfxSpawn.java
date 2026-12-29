@@ -100,6 +100,7 @@ public final class VfxSpawn {
 
     private static VfxPayload tagged(VfxPayload p) {
         long seed = SpellArts.seed(p.shape(), p.seed());
+        if (seed != p.seed() && p.shape() == VfxShape.WIKI_MAGIC_CAST.ordinal() && p.from().x == p.to().x && p.from().z == p.to().z) seed = SpellArts.tag(SpellArts.now(), SpellLooks.HIDE, p.seed() & 0xFFFF);      // the wiki books' cast circle, feet to eyes: not the attack the line means
         return seed == p.seed() ? p : new VfxPayload(p.shape(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), seed);
     }
 
