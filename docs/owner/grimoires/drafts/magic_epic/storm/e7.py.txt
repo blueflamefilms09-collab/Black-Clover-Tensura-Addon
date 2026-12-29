@@ -1,0 +1,35 @@
+import sys
+p='look/HqStorm.java'; h=open(p).read()
+def rep(a,b):
+    global h
+    assert a in h,a[:80]; h=h.replace(a,b,1)
+rep('"tempest_ring"};','"tempest_ring",\n        "storm_lance", "thunder_sphere", "gust_jab", "static_snap", "squall_step", "hailstone_volley", "tempest_barrage", "ultimate_storm"};')
+i=h.index("    @Override boolean cast("); j=h.index("\n",i)
+h=h[:i]+'''    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
+        if (spell != 6 && (spell < 10 || spell > 15)) return false; eyes(m, 1.48f); waiting = 0; drag(0, 0); layers(m);
+        switch (spell) { case 6 -> { first = false; front(m, t, dur, len, p); } case 10 -> lance(m, t, dur, len); case 11 -> sphere(m, t, dur, len); case 12 -> jab(m, t, dur, len); case 13 -> snap(m, t, dur, len); case 14 -> step(m, t, dur, len); default -> hail(m, t, dur, len); } pour(m, t); return true;
+    }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { if (spell != 17) return false; eyes(m, 0); waiting = 0; drag(0, 0); layers(m); typhoon(m, WIND_UP + t, WIND_UP, dur, 19); pour(m, t); return true; }'''+h[j:]
+rep("default -> { return false; } } pour(m, t); return true;","case 16 -> { layers(m); crown(m, t, dur, r); } case 17 -> { layers(m); typhoon(m, t, dur, 60, r); } default -> { return false; } } pour(m, t); return true;")
+k=h.rindex("}")
+h=h[:k]+open('new.txt').read()+"}\n"
+rep('''        {   // Tempest Ring: arms''','''        {   // Tempest Ring: arms''')
+i=h.index("    };\n    private static final float[] P =")
+h=h[:i]+'''        {   // Storm Lance: a javelin throw: the right arm far back over the shoulder, a step, and through
+            {0, 0, 0, 0, 0, 0, 20, -60, -10, -30, 4, -4}, {2, .04f, -.14f, 0, 34, -14, 150, 38, -4, 14, -22, 24}, {3.4f, -.10f, .28f, 0, -30, 20, -8, 4, -80, -46, 42, -40}, {8, -.08f, .24f, 0, -24, 15, -4, -14, -76, -52, 36, -34}, {16, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Thunder Sphere: both hands roll it between them, low at the hip, then push it off, heavy
+            {0, 0, 0, 0, 20, 8, 44, -40, 8, -46, 12, -14}, {3, -.10f, -.06f, 0, 30, 10, 60, -34, 24, -38, 16, -20}, {5, -.06f, .20f, 0, -4, 16, 5, 0, -5, 0, 34, -34}, {11, -.04f, .16f, 0, 0, 10, 6, -6, -6, -6, 28, -28}, {24, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Gust Jab: a boxer's left lead: short, straight, and the hand is back at once
+            {0, -.04f, 0, 0, -14, 4, 40, -10, 6, 4, 14, -16}, {1, -.06f, .04f, 0, -20, 6, 46, -6, -20, 6, 16, -18}, {2.2f, -.08f, .24f, 0, 34, 12, 60, -30, 0, 2, 26, -30}, {4.4f, -.05f, .14f, 0, 10, 7, 40, -10, 4, -6, 20, -22}, {14, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Static Snap: a flick from the wrist, two fingers; when it bites he shuts his fist
+            {0, 0, 0, 0, 10, -2, 40, 30, -20, -74, 2, -2}, {1.6f, 0, .06f, 0, -12, 5, -4, 4, -30, -66, 12, -12}, {6.4f, 0, .06f, 0, -10, 4, 0, 6, -30, -66, 12, -12}, {8, -.05f, .02f, 0, 6, -2, 14, -12, -30, -66, 8, -8}, {22, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Squall Step: he throws himself forward, low, both arms trailing, and brakes on one leg
+            {0, -.10f, 0, 0, 0, 14, 40, -60, -40, -60, 20, -24}, {1.5f, -.22f, 0, 0, 0, 34, 160, -30, -160, -30, 46, -50}, {5.5f, -.16f, 0, 0, 0, 38, 164, -20, -164, -20, -44, 48}, {7.5f, -.14f, 0, 0, 24, -10, 70, -30, -110, -40, 40, -34}, {16, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Hailstone Volley: he gathers the stones overhead and lets one after another go with a sweep of the flat hand
+            {0, 0, 0, 0, 10, -6, 30, 60, -20, -60, 4, -4}, {1.6f, .04f, -.06f, 0, 34, -10, 110, 44, -30, -40, -10, 12}, {3.4f, -.06f, .16f, 0, -26, 12, -40, 8, -80, -40, 28, -28}, {8, -.04f, .12f, 0, -22, 8, -44, -8, -76, -50, 24, -24}, {18, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Tempest Barrage: he beats time: every drop falls on a blow of his raised fist, right and left in turn
+            {0, 0, 0, 0, 0, -6, 20, 70, -20, 20, 6, -6}, {2.5f, -.08f, .04f, 0, -14, 10, 10, -10, -20, 74, 20, -20}, {6.5f, -.08f, .04f, 0, 14, 10, 20, 74, -10, -10, 20, -20}, {10.5f, -.08f, .04f, 0, -14, 10, 10, -10, -20, 74, 20, -20}, {14.5f, -.08f, .04f, 0, 14, 10, 20, 40, -10, -10, 18, -18}, {26, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+        {   // Heaven's Wrath Typhoon: one arm goes up and begins to stir the sky, slowly, wider; then both hands take hold of it and pull it down
+            {0, 0, 0, 0, 0, 0, 20, -80, -20, -80, 2, -2}, {10, 0, 0, 0, 0, -8, 14, 84, -24, -66, 6, -6}, {30, .02f, 0, 0, 14, -8, 50, 74, -24, -66, 8, -8}, {48, .02f, 0, 0, -14, -10, -30, 74, -30, -60, 8, -8}, {66, .04f, 0, 0, 14, -10, 60, 70, -40, -50, 10, -10}, {84, .04f, 0, 0, -10, -12, -30, 72, -60, 20, 12, -12}, {104, .08f, 0, 0, 0, -16, 40, 70, -40, 70, 14, -14}, {126, .12f, 0, 0, 0, -20, 34, 80, -34, 80, 16, -16}, {131, -.30f, .10f, 0, 0, 26, 40, -40, -40, -40, 50, -46}, {152, -.28f, .10f, 0, 0, 22, 44, -46, -44, -46, 48, -44}, {190, 0, 0, 0, 0, 0, 20, -78, -20, -78, 2, -2}},
+'''+h[i:]
+open(p,'w').write(h)

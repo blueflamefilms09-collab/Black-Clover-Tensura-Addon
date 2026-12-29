@@ -1,0 +1,68 @@
+"""Paints Storm Magic's own sheet (magic_own_draft.png, 1024x1024, 4x4 cells of 256), light from the upper left.
+Row 0: four storm heads. Row 1: four heads the wind has torn and combed to the right. Row 2: two long rags (2 cells each). Row 3: heavy rain, spray, gust, pressed foam."""
+import sys, numpy as np
+from PIL import Image
+from scipy.ndimage import gaussian_filter as G, map_coordinates
+N=256; S=2; R=np.random.RandomState
+def noise(h,w,fx,fy,seed):
+    g=R(seed).rand(int(fy)+3,int(fx)+3); y=np.linspace(0,fy,h)[:,None]*np.ones((1,w)); x=np.linspace(0,fx,w)[None,:]*np.ones((h,1))
+    return map_coordinates(g,[y+.5,x+.5],order=3,mode='reflect')
+def fbm(h,w,fx,fy,seed,o=5,g=.5):
+    s=0;a=1;t=0
+    for i in range(o): s=s+a*noise(h,w,fx*2**i,fy*2**i,seed+i*17); t+=a; a*=g
+    return s/t
+def st(a,b,x): x=np.clip((x-a)/(b-a),0,1); return x*x*(3-2*x)
+def colour(l): return np.repeat(np.clip(l,0,1)[...,None]*255,3,2)   # the light; it goes into the alpha at the end
+def cloud(seed,comb=0.,flat=1.):
+    """Built up like paint: big dark heaps first, then ever smaller lit ones over them, each round, soft and torn; the wind draws the right side out."""
+    r=R(seed); H=W=N*S; Y,X=np.mgrid[0:H,0:W].astype(float); x=(X/H-.5)*.86-.045*comb; y=(Y/H-.5)*.80+.01
+    wx=fbm(H,W,9,9,seed+1,5,.6)-.5; wy=fbm(H,W,9,9,seed+2,5,.6)-.5; tear=fbm(H,W,16,16,seed+3,4,.6); streak=fbm(H,W,2.2,34,seed+4,4,.55)
+    L=np.zeros((H,W)); A=np.zeros((H,W)); hub=[(r.uniform(-.20,.16),r.uniform(-.10,.10)*flat,r.uniform(.13,.20)) for _ in range(4)]+[(r.uniform(-.1,.05),r.uniform(-.20,-.12)*flat,r.uniform(.10,.15))]
+    sp=[(a,b,c,0) for a,b,c in hub]
+    for n,(lo,hi),lev in ((16,(.075,.12),1),(46,(.040,.072),2),(110,(.018,.038),3)):
+        for _ in range(n):
+            a,b,c=hub[r.randint(len(hub))]; an=r.uniform(0,2*np.pi); q=c*(np.sqrt(r.rand())*1.02 if lev<3 else r.uniform(.55,1.12)); sp.append((a+q*np.cos(an),b+q*np.sin(an)*.9,r.uniform(lo,hi),lev))
+    order=sorted(range(len(sp)),key=lambda i:(sp[i][3]*.10-sp[i][1]*0+sp[i][1]*.55+r.rand()*.12))
+    for i in order:
+        a,b,c,lev=sp[i]; lee=st(-.05,.28,a)*comb; ln=1+2.4*lee; hh=1-.35*lee
+        dx=(x-a-.35*c*(ln-1)+wx*c*1.1)/(c*ln); dy=(y-b+wy*c*1.1)/(c*hh); d=np.sqrt(dx*dx+dy*dy)
+        t=tear*(1-lee)+streak*lee; al=st(1.06,.52,d+(t-.5)*(.7+.5*lev/3+.6*lee))
+        if lev==0: al=al*1.0
+        up=np.clip(-(dx*.50+dy*.80),-1,1); g=.42-1.0*(b+.02)-.42*a          # where it stands: high and left is in the sun
+        l=np.clip(g,.10,.74)+(.17+.05*lev)*up*(.45+1.1*np.clip(g,0,.6))+.05*(t-.5)
+        k=al*(.96 if lev<2 else .86 if lev==2 else .74); L=L*(1-k)+l*k; A=A*(1-k)+k
+    L=L/np.maximum(A,1e-3); L-=.16*st(.02,.30,y+wy*.1); fr=np.minimum(np.minimum(X,W-1-X),np.minimum(Y,H-1-Y))/H; A*=st(0,.05,fr)*(1-comb*st(.24,.46,x+.35*(streak-.5)))
+    L+=.08*(tear-.5)*A+.07*st(.95,.4,A)*st(.1,-.2,y)
+    return np.dstack([colour(L),np.clip(A,0,1)*255])
+def rag(seed):
+    w,h=2*N,N; W,H=w*S,h*S; Y,X=np.mgrid[0:H,0:W].astype(float); x=X/W; y=Y/H-.5
+    bend=(noise(H,W,3,1,seed)-.5)*.35; yy=y+bend*x; f=.75*fbm(H,W,3.0,16,seed+1,4)+.25*fbm(H,W,14,14,seed+2,4)
+    body=1-np.abs(yy)/(.30*(1-.75*x)*st(-.02,.16,x)+.02); a=st(.18,.62,body*.55+(f-.36)*1.25)*st(0,.05,x)*st(1,.72,x+.25*(f-.5))*st(.5,.40,np.abs(y))
+    l=.16+.62*st(.62,.30,f)*st(.18,-.22,yy)+.22*st(.2,-.25,yy)
+    return np.dstack([colour(l),a*255])
+def rain(seed):
+    H=W=N*S; f=.65*fbm(H,W,46,1.6,seed,3)+.35*fbm(H,W,14,1.0,seed+1,2); x=np.linspace(0,1,W)[None,:]; y=np.linspace(0,1,H)[:,None]
+    a=st(.36,.70,f)*.95; hard=st(.60,.74,f); return np.dstack([colour(.30+.62*hard+.10*(f-.5)),a*255*np.ones((H,W))])
+def spray(seed):
+    H=W=N*S; Y,X=np.mgrid[0:H,0:W].astype(float); x=X/W-.5; y=1-Y/H; r=np.hypot(x*1.0,y); an=np.arctan2(x,y+.02)
+    ray=.6*fbm(H,W,3,3,seed,3); g=R(seed).rand(400); ang=np.interp((an+np.pi)/(2*np.pi)*399,np.arange(400),G(g,1.6)); ang=(ang-ang.min())/(np.ptp(ang)+1e-6)
+    reach=.30+.62*ang; a=st(reach,reach*.45,r)*st(0,.04,y); drops=(fbm(H,W,60,60,seed+4,1)>.80)*st(.95,.5,r); a=np.clip(a*(.35+.9*fbm(H,W,18,18,seed+3,4))+drops*.9,0,1)*st(.5,.40,np.abs(x))
+    return np.dstack([colour(.50+.48*st(.2,.8,fbm(H,W,12,12,seed+5,4))+.1*y),a*255])
+def gust(seed):   # combed flat: along x the way of the wind, y 0 its torn front edge, 1 the soft tail
+    H=W=N*S; Y,X=np.mgrid[0:H,0:W].astype(float); x=X/W; y=Y/H; f=.7*fbm(H,W,26,2.2,seed,4)+.3*fbm(H,W,9,9,seed+1,4); lead=.10+.22*fbm(H,W,16,1,seed+2,3)[:1]
+    a=st(lead-.03,lead+.02,y)*st(1.0,.35,y+.5*(f-.5))*(.25+1.1*st(.30,.66,f)); l=.30+.75*st(lead+.16,lead,y)*st(.3,.6,f)+.35*(f-.4)
+    return np.dstack([colour(l),np.clip(a,0,1)*255])
+def foam(seed):
+    H=W=N*S; f=fbm(H,W,7,7,seed,5,.6); v=1-np.abs(2*f-1)*3.2; g=fbm(H,W,20,20,seed+3,4); a=np.clip(st(.25,.9,v)+st(.56,.72,g)*.6,0,1); return np.dstack([colour(.42+.55*st(.3,1,v)),a*255])
+sheet=np.zeros((4*N,4*N,4))
+def put(im,r,c):
+    h,w=im.shape[:2]; im=im.astype(float); al=im[...,3:]/255; pre=np.dstack([im[...,:3]*al,al]); pre=pre.reshape(h//S,S,w//S,S,4).mean((1,3)); al=pre[...,3:]; rgb=np.where(al>1e-3,pre[...,:3]/np.maximum(al,1e-3),im.reshape(h//S,S,w//S,S,4).mean((1,3))[...,:3]); sheet[r*N:r*N+h//S,c*N:c*N+w//S]=np.dstack([rgb,al*255])
+for i,s in enumerate((11,23,37,52)): put(cloud(s),0,i)
+for i,s in enumerate((61,75,83,97)): put(cloud(s,1.,.75),1,i)
+put(rag(5),2,0); put(rag(19),2,2)
+put(rain(3),3,0); put(spray(8),3,1); put(gust(14),3,2); put(foam(21),3,3)
+# The magic shader reads only the alpha, as a height: thin = deep colour, thick = light, there from 0.3 on. So the light is painted into it; the colour comes from the face.
+l=sheet[...,0]/255; a=sheet[...,3]/255; lo=np.zeros_like(l); lo[:2*N]=.13; hi=np.ones_like(l); hi[:2*N]=.80; l=np.clip((l-lo)/(hi-lo),0,1)
+l=np.clip(l+.45*st(.75,.25,a)*l,0,1); sheet[...,3]=255*st(.12,.42,a)*(.29+.53*l); sheet[...,:3]=255
+soft=a**1.15*(.10+.62*np.clip(l,0,1)**1.1)*255; sheet[2*N:,:,3]=soft[2*N:]; k=sheet[3*N:,N:2*N,3]/255; sheet[3*N:,N:2*N,3]=255*np.clip(k*1.0,0,.74)
+Image.fromarray(np.clip(sheet,0,255).astype('uint8'),'RGBA').save(sys.argv[1],optimize=True)

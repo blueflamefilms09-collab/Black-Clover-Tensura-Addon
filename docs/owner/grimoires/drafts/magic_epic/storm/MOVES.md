@@ -12,3 +12,12 @@ Row: tick | lift, forward | body turn, chest turn, lean | right arm turn, height
 - **Thundercloud** (first 22 ticks of 100): 0-3 he bends and gets the flat right hand under it; 3-8 he pushes it up over his head; down by 22.
 - **Tempest Ring** (24 ticks): 0-2.6 crouched, arms crossed tight; 4 he throws them open and comes up on his toes; down by 17.
 - Downburst's movement is unchanged by the new outline.
+- **Storm Lance** (16 ticks): a javelin throw: 0-2.4 the right arm far back over the shoulder, a step, and through at 2.6; down by the end.
+- **Thunder Sphere** (24 ticks): both hands roll it between them, low at the hip, then push it off, heavily, at tick 4.
+- **Gust Jab** (14 ticks): a boxer's left lead: short, straight, and the hand is back at once.
+- **Static Snap** (26 ticks): a flick from the wrist with two fingers; at 8.3, when it bites, he shuts his fist.
+- **Squall Step** (16 ticks): he throws himself forward, low, both arms trailing, and brakes on one leg. The body runs with the dash (`HqStorm.stride(t)` is the way in parts of 8 blocks).
+- **Hailstone Volley** (14 ticks): he gathers the stones overhead and lets one after another go with a sweep of the flat hand.
+- **Tempest Barrage** (27 ticks): he beats time: every drop falls on a blow of his raised fist, right and left in turn.
+- **Heaven's Wrath Typhoon** (130 + 60 ticks): one arm goes up and begins to stir the sky, slowly, wider; at the end of the wind-up both hands take hold of it and pull it down.
+Exact numbers of all eighteen: `HqStorm.MOVES`, same order as `PAGES`.

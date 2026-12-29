@@ -1,0 +1,14 @@
+p='look/HqStorm.java'; h=open(p).read()
+def rep(a,b,n=1):
+    global h
+    assert a in h,a[:90]; h=h.replace(a,b,n)
+rep("        for (int i = 0; i < 16; i++) { float a = i * 2.39996f, q = 0.30f * (float) Math.sqrt(rnd(i, 472))","        for (int i = 0; i < 10; i++) { float a = i * 2.39996f, q = 0.20f * (float) Math.sqrt(rnd(i, 472))")
+rep("(0.15f + 0.14f * rnd(i, 473)) * (1 + 0.6f * end)","(0.11f + 0.11f * rnd(i, 473)) * (1 + 0.6f * end)")
+rep("        for (int i = 0; i < 34; i++) { float a = i * 2.39996f + turn * 1.25f","""        for (int i = 0; i < 40; i++) {                                            // the wall of the eye: a closed ring of lit heads that leans inwards and turns
+            float a = i * TAU / 40 + turn * 1.15f + 0.10f * (rnd(i, 565) - 0.5f), row = i & 1, q = eyeR * (1.00f + 0.16f * row + 0.05f * rnd(i, 566)), grow = smooth(low * 1.8f - 0.5f * rnd(i, 567)), s = (1.35f + 1.3f * rnd(i, 568) * rnd(i, 569)) * grow; drag(sin(a), -cos(a)); head(m, q * cos(a), high + 1.5f - 1.7f * row + 0.5f * rnd(i, 566), q * sin(a), s, 0.30f + 0.18f * rnd(i, 568) + 0.12f * (cos(a) * 0.6f - sin(a) * 0.8f), grow * (1 - smooth(end * 1.8f)), i + 2300, t);
+        }
+        for (int i = 0; i < 34; i++) { float a = i * 2.39996f + turn * 1.25f""")
+rep("c = m.some(400, 150); i < c; i++) {                       // heads along the arms","c = m.some(360, 140); i < c; i++) {                       // heads along the arms")
+rep("i * 14f / n - 0.10f * u, pass == 0 ? 0.5f : v, pass == 0 ? alpha(blend(0xFF17222F, 0xFF587390, sun), e * (j == 4 ? 0 : 0.80f)) : alpha(blend(STEEL, WHITE, sun * 0.9f), e * (j == 4 ? 0 : 0.75f))","i * 22f / n - 0.10f * u + 0.10f * sin(v * 4 + a * 6), pass == 0 ? 0.5f : v, pass == 0 ? alpha(blend(0xFF17222F, 0xFF587390, sun), e * (j == 4 ? 0 : 0.86f)) : alpha(blend(0xFF3C566F, RAIN, sun * sun), e * (j == 4 ? 0 : 0.62f - 0.25f * v))")
+open(p,'w').write(h)
+s=open('look/StormFilm.java').read(); s=s.replace("-58 * (float) Math.cos(a), 7, 58 *","-84 * (float) Math.cos(a), 9, 84 *").replace("set(fw, -eye[0], 2.5f, -eye[2])","set(fw, -eye[0], 1.5f, -eye[2])"); open('look/StormFilm.java','w').write(s)

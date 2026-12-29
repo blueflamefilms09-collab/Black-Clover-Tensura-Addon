@@ -1,0 +1,8 @@
+p='look/HqStorm.java'; h=open(p).read()
+def rep(a,b,n=1):
+    global h
+    assert a in h,a[:90]; h=h.replace(a,b,n)
+rep("* (1 + 0.24f * sin(a * 2 + s * 1.9f - t)) * (1 - 0.5f * end)","* (u < 0 ? 0.42f : mix(0.42f, 1, smooth(u / 2))) * (1 + 0.24f * sin(a * 2 + s * 1.9f - t)) * (1 - 0.5f * end)")
+rep("mix(2.6f, 7.5f, smooth(u / 2))","mix(3.6f, 7.5f, smooth(u / 2))")
+rep("e = on * (first ? 0.55f * smooth((f - 1.5f) / 2) : 1);","e = on * (1 - smooth((u - 2.8f) / 2.4f)) * (first ? 0.55f * smooth((f - 1.5f) / 2) : 1); if (e < 0.35f) continue;")
+open(p,'w').write(h)

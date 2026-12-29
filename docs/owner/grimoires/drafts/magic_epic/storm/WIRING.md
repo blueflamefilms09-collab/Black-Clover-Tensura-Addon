@@ -24,3 +24,30 @@ Figures: storm_man (film only), storm_turf (the clods of Downburst), both on mag
 - thunderhead_strike: today the effect goes from 16 blocks up down to the foe; this drawing wants the foe's feet as its origin.
 - squall_front: line() sends size 1.2; the drawing takes its width (3.3 to each side, the server hits 2.5) by itself and keeps the ground 1.48 under the start. On a slope it stays level.
 - `layers()`: the game draws picture by picture in the order they are first used. The new pages fix that order (soft, flame, cloud, smoke), otherwise the light of a cloud can land under its dark and the heads get black outlines.
+
+## Second half: the shared cloud, the three repairs, the last eight pages
+**The shared cloud.** One own picture, made by `paint/cloud_sheet.py` (1024 x 1024, 4 x 4 cells: storm heads, wind-combed heads, long rags, rain, spray, gust, foam). It needs its own name in the game: append it at the END of `MagicMesh.NAMES` (not starting with `magic_kit_`, it must not count as "firm") and point `HqStorm.SHEET` at its index. In the film it stands on `NAMES.length - 2`.
+- The magic shader (`follower_magic.fsh`) reads only the ALPHA of such a picture, as a height map; its colours are ignored. The light is therefore painted into the alpha and the slate tone comes from the vertex colour. A normal coloured picture drawn this way comes out white.
+- Order: `layers()` now fixes SOFT, FLAME, STREAK, CLOUD, SMOKE, SHEET; additive light last. The heads are sorted far to near by the drawing itself (at most 420 a frame, no allocation).
+
+| page | method | origin | ticks | r / len | hit | camera shake | world |
+|---|---|---|---|---|---|---|---|
+| storm_lance | cast | hand line, x forward | 16 | len to the hit (15 in the film) | leaves at tick 2.6, is there at 7.4 | 7.4 for 7 | 7-14, weak |
+| thunder_sphere | cast | hand line | 24 | len to the hit (13 in the film) | hit at 0.66 of the time (15.8) | 15.8 for 8 | 16-24 |
+| gust_jab | cast | hand line | 14 | 5 (server cone 5) | server hits at once, the push is out at tick 3-4 | 2.6 for 6 | weak |
+| static_snap | cast | hand line | 26 | len to the foe (11 in the film) | there at 6, snaps shut at 8.3 | 8.3 for 6 | 8-14, weak |
+| squall_step | cast, from where the dash BEGAN | hand line at the start | 16 | 8 | none | 3 for 5 | weak |
+| hailstone_volley | cast | hand line | 14 | 16 in the film | 0.55 of the time (7.7) | 8 for 5 | weak |
+| tempest_barrage | zone | the foe's feet, y 0 | 27 for all, 14 for one | not used (7.4 high) | the drop is down 2.6 ticks after its start | 2.8 for 14 | 3-11 |
+| ultimate_storm | zone for the wind-up (130), burst for the release (60) | under his feet, y 0 | 130 + 60 | 19 | release at 0, 10, 20 | 131.5 for 26 | at most a third in the wind-up, then daylight |
+
+- storm_lance, thunder_sphere: today real projectiles with their own flight. Either hide the projectile and pass the true distance as len, or play the flight part up to the real hit: the drawing takes its hit time from dur and len.
+- hailstone_volley: the server sends five effects, one per stone. With `m.places >= 0` the drawing shows ONE stone per send; without a game it shows all five.
+- tempest_barrage: the server sends one effect per foe, 4 ticks apart, from 14 up down to the foe. This drawing wants the foe's FEET. With `m.places >= 0` one blow per send.
+- squall_step: origin and direction must be frozen at the start of the dash (not following); the first-person spray is only drawn while the eye is near the running point.
+- ultimate_storm: zone and burst are one continuous picture. The burst must be drawn on the ground, y 0, at the same centre and turned the same way as the zone, else the sky jumps at tick 130. The server sends the charge for min(80, wind-up): the drawing needs the whole wind-up (130). If it stays at 80, pass t * 130 / 80.
+- ultimate_storm is 2.6 x r wide (about 50 blocks to each side) and hangs 11 to 17 blocks up: indoors and under trees it is cut by the blocks; its culling box must be that large.
+- rain_curtain: the arrows that are washed aside are ONLY A FILM EXAMPLE. The drawing shows them only without a game (`m.places < 0`); in the game no arrow is drawn, because the server (`empower`) gives fire resistance and absorption and does not turn shots aside. Giving the page that effect, or not, is a decision and is not made here.
+- rain_curtain: `HqStorm.swing` = how fast the caster turns, in degrees per tick, set by the game before the drawing of THIS caster (it is a static: set it for every effect, also to 0).
+- thundercloud: leans and strikes toward the nearest foe in `m.place[]`; without places it uses examples. With `m.places == 0` it strikes straight ahead of itself.
+- HqStorm keeps its own drawing state in static fields: render thread only.

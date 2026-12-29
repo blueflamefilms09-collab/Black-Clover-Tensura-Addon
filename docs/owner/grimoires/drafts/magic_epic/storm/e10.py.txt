@@ -1,0 +1,25 @@
+p='look/HqStorm.java'; h=open(p).read()
+def rep(a,b,n=1):
+    global h
+    assert a in h,a[:90]; h=h.replace(a,b,n)
+# lance: only water bursts out of the back
+i=h.index("            for (int i = 0; i < 10; i++) { float a = i * 2.39996f, q = 0.3f + 1.3f * run * rnd(i, 418)"); j=h.index("\n",i); h=h[:i]+"        }"+h[j:]
+rep("for (int i = 0; i < 7; i++) { float a = i * 2.39996f, q = (0.2f + 0.7f * rnd(i, 416)) * run, s = 0.55f + 0.75f * run","for (int i = 0; i < 9; i++) { float a = i * 2.39996f, q = (0.2f + 0.9f * rnd(i, 416)) * run, s = 0.75f + 1.0f * run")
+rep("m.streak(SOFT, false, x, y, q * sin(a), -0.9f * v, -0.9f * v * o * cos(a), -0.9f * v * o * sin(a), 0.024f + 0.04f * rnd(i, 415)","m.streak(SOFT, false, x, y, q * sin(a), -1.5f * v, -1.5f * v * o * cos(a), -1.5f * v * o * sin(a), 0.030f + 0.055f * rnd(i, 415)")
+rep("o = 0.32f * rnd(i, 414)","o = 0.45f * rnd(i, 414)")
+# jab
+rep("float big = (0.45f + 0.65f * smooth(u / 3)) * (1 + 0.25f * end), roll = 0.35f - 0.25f * smooth(u / 2.5f);","float gone = smooth((u - 2.6f) / 3.6f), big = (0.42f + 0.50f * smooth(u / 3)) * (1 + 0.35f * gone), roll = 0.35f - 0.25f * smooth(u / 2.5f);")
+rep("for (int i = 0; i < 34; i++) {                                            // a clenched","for (int i = 0, c = first ? 15 : 34; i < c; i++) {                       // a clenched")
+rep("x = 0.42f; y = 0.36f - 0.05f * Math.abs(i - 1.5f); z = (i - 1.5f) * 0.42f; s = 0.31f; l = 0.42f;","x = 0.50f; y = 0.40f - 0.06f * Math.abs(i - 1.5f); z = (i - 1.5f) * 0.50f; s = 0.30f; l = 0.48f;")
+rep("x = 0.52f; y = -0.08f; z = (i - 5.5f) * 0.40f; s = 0.27f; l = 0.24f;","x = 0.56f; y = -0.10f; z = (i - 5.5f) * 0.48f; s = 0.26f; l = 0.20f;")
+rep("go = (i < 15 ? 0.5f : 0.9f) * end;","go = (i < 15 ? 0.6f : 1.0f) * gone;")
+rep("s * big * (1 + 0.8f * end), l + 0.06f * rnd(i, 457), (1 - smooth(end * 1.5f - 0.4f * rnd(i, 458)))","s * big * (1 + 0.8f * gone), l + 0.06f * rnd(i, 457), (1 - smooth(gone * 1.5f - 0.4f * rnd(i, 458)))")
+# snap: a trap, not a set of teeth
+i=h.index("            for (int i = 0; i < 11; i++) { float f = (i + 0.5f) / 11"); j=h.index("\n",i)
+h=h[:i]+"""            for (int i = 0; i < 6; i++) { float f = (i + 0.5f + 0.25f * jaw + 0.3f * (rnd(i + 9 * jaw, 477) - 0.5f)) / 6, a = (f - 0.5f) * 3.0f, px0 = big * cos(a) * 0.98f, h = (0.62f + 0.62f * rnd(i + 20 * jaw, 472)) * smooth(u / 0.8f) * (1 - end), x = len + big * 0.75f - (px0 + big * 0.2f) * c, y = Math.max(DOWN + 0.05f, y0 + (px0 + big * 0.2f) * s * 0.95f + 0.12f * jaw), z = big * sin(a), in = 0.25f * h * sin(a);
+                for (int k = 0; k < 6; k++) { float g = k / 5f; int col = blend(blend(0xFF101A28, 0xFF56728E, g), WHITE, smooth((g - 0.6f) / 0.4f) * 0.8f); m.point(x + 0.30f * h * g * g - h * s * jaw * 0.35f * g, y - h * c * jaw * g, z - in * g * g, 0.13f * (1 - g) * (1 + 0.3f * sin(k * 2f + i)) + 0.006f, alpha(col, on)); } m.ribbon(LICK, false, 0, 0.5f); }"""+h[j:]
+# step
+rep("pass == 0 ? 0.5f : g * 2.2f + 0.08f * sin(x * 1.7f + s)","pass == 0 ? 0.5f : g * 0.85f + 0.16f * sin(x * 1.3f + s) + 0.05f * sin(x * 3.7f)")
+rep("        float at = len * stride(t), end = smooth((t - dur * 0.52f)","        float at = len * stride(t); first = Math.abs(m.eye(0) - at) < 1.6f && Math.abs(m.eye(1) - 0.14f) < 0.6f && Math.abs(m.eye(2)) < 0.6f; float end = smooth((t - dur * 0.52f)")
+rep("        if (first && t < 9) for (int i = 0; i < 60; i++)","        if (first && t < 9) for (int i = 0; i < 5; i++) { float v = frac(t * 0.3f + i * 0.2f), s0 = (i & 1) * 2 - 1; splash(m, at + 3.2f - 1.2f * v, DOWN, s0 * (0.9f + 1.4f * v), 0.7f, 0.55f * sin(PI * (0.15f + 0.85f * v)), (i & 2) == 0, alpha(RAIN, (1 - v) * (1 - smooth((t - 5) / 3)))); }\n        if (first && t < 9) for (int i = 0; i < 60; i++)")
+open(p,'w').write(h)

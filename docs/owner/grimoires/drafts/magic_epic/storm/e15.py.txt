@@ -1,0 +1,8 @@
+p='look/HqStorm.java'; h=open(p).read()
+def rep(a,b,n=1):
+    global h
+    assert a in h,a[:90]; h=h.replace(a,b,n)
+rep("(0.07f + 0.09f * rnd(i, 509))","(0.11f + 0.13f * rnd(i, 509))")
+rep("0.02f + 0.03f * rnd(i, 512)","0.035f + 0.05f * rnd(i, 512)")
+rep("splash(m, x, y - 0.25f - 0.1f * u, z, 0.5f + 0.16f * u, 0.55f,","splash(m, x, y - 0.45f - 0.1f * u, z, 0.9f + 0.26f * u, 1.0f,")
+open(p,'w').write(h)

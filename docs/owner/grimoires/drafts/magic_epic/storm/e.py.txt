@@ -1,0 +1,51 @@
+import re
+s=open('HqStorm.java').read()
+def rep(a,b):
+    global s
+    assert a in s,a[:90]
+    s=s.replace(a,b)
+rep("INK = 0xFF080B11, NIGHT = 0xFF18212C, SLATE = 0xFF36454F, STEEL = 0xFF667A83, FOG = 0xFFA9BABD, RAIN = 0xFFD3E2E4,","INK = 0xFF121924, NIGHT = 0xFF263342, SLATE = 0xFF435668, STEEL = 0xFF6D8398, FOG = 0xFFA6B7C6, RAIN = 0xFFD3DFE8,")
+rep('    private static final PaintFigure TURF','    /** The painted sheet of this magic, 4 by 4: storm heads (row 0), heads the wind has combed (row 1), two long rags (row 2), rain, spray, gust, foam (row 3). */\n    private static final int SHEET = NAMES.length - 2;\n    private static final PaintFigure TURF')
+i=s.index("    /** One head of the cloud, laid like paint"); j=s.index("    // ------------------------------------------------------------------ Downburst")
+s=s[:i]+'''    /** The heads of a cloud wait here and are drawn from the far one to the near one, so that they lie on each other like painted ones. */
+    private static final int HEADS = 420; private static final float[] HX = new float[HEADS], HY = new float[HEADS], HZ = new float[HEADS], HS = new float[HEADS], HL = new float[HEADS], HA = new float[HEADS], HD = new float[HEADS], HW = new float[HEADS]; private static final int[] HI = new int[HEADS], ORDER = new int[HEADS]; private static int waiting;
+    private static float dragX, dragZ;                                             // where the wind drags the heads that come now; 0, 0 = still air
+    private static void drag(float x, float z) { dragX = x; dragZ = z; }
+    /** One head of the cloud. l = how much of the sun it gets: 0 belly, 0.6 the lit top, more = lightning inside it. */
+    private static void head(MagicMesh m, float x, float y, float z, float s, float l, float on, int i, float t) {
+        on *= near(m, x, y, z); if (on < 0.03f || s < 0.03f || waiting >= HEADS) return; int n = waiting++; float ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, d = Math.max(0.1f, len(ex, ey, ez));
+        HX[n] = x; HY[n] = y; HZ[n] = z; HS[n] = s * (1 + 0.05f * sin(t * 0.13f + i)); HL[n] = l; HA[n] = on; HD[n] = d - 0.35f * s; HI[n] = i; ORDER[n] = n; HW[n] = (ez * dragX - ex * dragZ) / d;
+    }
+    /** Lays the waiting heads down, 1 face each, and lets one of them flicker from inside now and then. */
+    private static void pour(MagicMesh m, float t) {
+        for (int i = 1; i < waiting; i++) { int o = ORDER[i], j = i - 1; while (j >= 0 && HD[ORDER[j]] < HD[o]) { ORDER[j + 1] = ORDER[j]; j--; } ORDER[j + 1] = o; }
+        int beat = (int) (t / 7); float spark = Math.max(0, 1 - Math.abs(t - beat * 7 - 2.2f) / 1.4f) + 0.6f * Math.max(0, 1 - Math.abs(t - beat * 7 - 4.6f) / 0.9f), shut = 1.5f * waiting;
+        for (int k = 0; k < waiting; k++) {
+            int n = ORDER[k], i = HI[n]; float ex = m.eye(0) - HX[n], ey = m.eye(1) - HY[n], ez = m.eye(2) - HZ[n], w = Math.max(0.05f, len(ex, 0, ez)), rx = ez / w, rz = -ex / w, d = len(ex, ey, ez), ux = -ex / d * ey / w, uy = w / d, uz = -ez / d * ey / w, s = HS[n] * 1.75f; boolean blown = Math.abs(HW[n]) > 0.3f && rnd(i, 82) < 0.62f, over = blown ? HW[n] < 0 : rx * 0.6f - rz * 0.8f > 0; float g = 0.30f * (rnd(i, 80) - 0.5f) + 0.05f * sin(t * 0.05f + i), c = cos(g), q = sin(g), wide = blown ? 1.35f : 1.12f;
+            int lit = blend(0xFF77879C, 0xFFFFFFFF, clamp(0.12f + HL[n] * 1.9f)); cell(m, (int) (rnd(i, 81) * 4) & 3, blown ? 1 : 0, 1, 1, HX[n], HY[n], HZ[n], (rx * c + ux * q) * s * wide, uy * q * s * wide, (rz * c + uz * q) * s * wide, (ux * c - rx * q) * s, uy * c * s, (uz * c - rz * q) * s, over, alpha(lit, HA[n]), alpha(blend(lit, 0xFF55647A, 0.35f), HA[n]));
+            float in = clamp((HL[n] - 0.50f) * 1.8f) + 0.75f * spark * (rnd(i + 131 * beat, 83) * shut < 5 ? 1 : 0); if (in > 0.02f) m.sprite(SOFT, true, HX[n], HY[n] - 0.1f * HS[n], HZ[n], HS[n] * 1.5f, 0, alpha(GLOW, 0.55f * Math.min(1, in) * HA[n]));
+        }
+        waiting = 0; drag(0, 0);
+    }
+    private static final float[] FACE = new float[20]; private static final int[] FOUR = new int[4];
+    /** One picture of the sheet, col and row, w by h cells: middle, half its width (ax..), half its height (bx..), mirrored or not, colour above and below. */
+    private static void cell(MagicMesh m, int col, int row, int w, int h, float x, float y, float z, float ax, float ay, float az, float bx, float by, float bz, boolean over, int above, int below) {
+        float u0 = (col + 0.01f) / 4, u1 = (col + w - 0.01f) / 4, v0 = (row + 0.01f) / 4, v1 = (row + h - 0.01f) / 4; if (over) { float k = u0; u0 = u1; u1 = k; }
+        corner(0, x - ax - bx, y - ay - by, z - az - bz, u0, v1, below); corner(1, x + ax - bx, y + ay - by, z + az - bz, u1, v1, below); corner(2, x + ax + bx, y + ay + by, z + az + bz, u1, v0, above); corner(3, x - ax + bx, y - ay + by, z - az + bz, u0, v0, above); m.face(SHEET, false, FACE, FOUR);
+    }
+    private static void corner(int k, float x, float y, float z, float u, float v, int c) { FACE[k * 5] = x; FACE[k * 5 + 1] = y; FACE[k * 5 + 2] = z; FACE[k * 5 + 3] = u; FACE[k * 5 + 4] = v; FOUR[k] = c; }
+    /** A long torn rag of cloud from its thick head along d; it turns its side to you. */
+    private static void rag(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float half, int which, int tint) {
+        float ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, bx = dy * ez - dz * ey, by = dz * ex - dx * ez, bz = dx * ey - dy * ex, l = half / Math.max(0.01f, len(bx, by, bz)); if (by < 0) l = -l;
+        cell(m, which % 2 * 2, 2, 2, 1, x + dx / 2, y + dy / 2, z + dz / 2, dx / 2, dy / 2, dz / 2, bx * l, by * l, bz * l, false, tint, tint);
+    }
+    /** Water that beats up from the ground at x, z: one upright picture. */
+    private static void splash(MagicMesh m, float x, float y, float z, float wide, float high, boolean over, int tint) { float ex = m.eye(0) - x, ez = m.eye(2) - z, w = Math.max(0.05f, len(ex, 0, ez)); cell(m, 1, 3, 1, 1, x, y + high, z, ez / w * wide, 0, -ex / w * wide, 0, high, 0, over, tint, tint); }
+
+'''+s[j:]
+# frame: pour at the end
+rep("        first = false; switch (spell) {","        first = false; waiting = 0; drag(0, 0); switch (spell) {")
+rep("default -> { return false; } } return true;\n    }","default -> { return false; } } pour(m, t); return true;\n    }")
+rep("layers(m); front(m, t, dur, len, p); return true; }","waiting = 0; drag(0, 0); layers(m); front(m, t, dur, len, p); pour(m, t); return true; }")
+rep("float grow = ease(t / 2.6f), flash = Math.max(0,","drag(cos(SIDE), sin(SIDE)); float grow = ease(t / 2.6f), flash = Math.max(0,")
+open('HqStorm.java','w').write(s)
