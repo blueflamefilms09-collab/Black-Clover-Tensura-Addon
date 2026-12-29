@@ -2,10 +2,10 @@
 python loose.py tex/magic_kit_draft.png"""
 import sys, math, numpy as np
 from PIL import Image, ImageDraw
-Z = 4; W = np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in '7A6052 9A7F6C BDA48C D8C4AC EADBC6 F6ECDC FDF7EC FFFFFF'.split()], float)
+Z = 4; W = np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in '646F88 8894AE AEB9CE CBD4E3 E1E8F2 F1F5FB FBFCFF FFFFFF'.split()], float)
 def tone(v): v = min(6.99, max(0, v*7)); i = int(v); return tuple(int(c) for c in W[i]+(W[i+1]-W[i])*(v-i))
 class Page:
-    def __init__(s, w, h): s.w, s.h = w, h; s.c = Image.new('RGB', (w*Z, h*Z), (126,100,83)); s.a = Image.new('L', (w*Z, h*Z), 0); s.dc = ImageDraw.Draw(s.c); s.da = ImageDraw.Draw(s.a)
+    def __init__(s, w, h): s.w, s.h = w, h; s.c = Image.new('RGB', (w*Z, h*Z), (108,120,146)); s.a = Image.new('L', (w*Z, h*Z), 0); s.dc = ImageDraw.Draw(s.c); s.da = ImageDraw.Draw(s.a)
     def hair(s, P, v, wide, a):
         P = [(x*Z, y*Z) for x, y in P]; s.dc.line(P, fill=tone(v), width=max(1, round(wide*Z)), joint='curve'); s.da.line(P, fill=int(a*255), width=max(1, round(wide*Z)), joint='curve')
     def disc(s, x, y, r, v, a): b = [(x-r)*Z, (y-r)*Z, (x+r)*Z, (y+r)*Z]; s.dc.ellipse(b, fill=tone(v)); s.da.ellipse(b, fill=int(a*255))
@@ -71,6 +71,26 @@ def fringe(w=512, h=128):
                     for i in range(46): t = -math.pi/2+(g.random()-.5)*2.4; p.hair(curl(g, x+d+math.cos(t)*r*.8, y+math.sin(t)*r*.8, t+.6*(g.random()-.5), r*(.4+.8*g.random()), 5*(g.random()-.5), 10), .80+.16*g.random(), 1.0, .25)
                 else: lobe(p, g, x+d, y, r, .80-.22*(k > 10), .95 if k > 10 else .7)
     return p.done()
+def pad(s, n=160):
+    """one plump cushion of fleece: a few great soft swellings, short dense fur, lit from above, cool blue in the folds and below"""
+    g = np.random.default_rng(s); p = Page(n, n); c = n/2; R = n*.43; q0 = .5+g.random()*.5; B = [(-.10, -.30, .62), (.46, -.12, .50), (-.52, .06, .46), (.10, .30, .60), (-.30, .46, .44), (.52, .40, .42)]; B = [((a+.10*(g.random()-.5))*(1 if s%2 else -1), b+.10*(g.random()-.5), r) for a, b, r in B]
+    def deep(x, y): return sorted(((math.sqrt(max(0, r*r-(x-a)**2-(y-b)**2))+.28*(b > .1)-.05*i*0, a, b, r) for i, (a, b, r) in enumerate(B) if (x-a)**2+(y-b)**2 < r*r*1.02), reverse=True)
+    for a, b, r in B: p.disc(c+a*R, c+b*R, r*R*.97, .55, .7)
+    for i in range(15000):
+        x, y = 2.1*g.random(2)-1.05; D = deep(x, y)
+        if not D: continue
+        z, a, b, r = D[0]; nx, ny = (x-a)/r, (y-b)/r; q = math.hypot(nx, ny); edge = max(0, q-.70)/.32; other = len(D) > 1; v = .74-.24*ny-.08*nx-(.42*math.exp(-(z-D[1][0])/.07) if other else 0)-.10*edge**1.5-.20*max(0, y+.1)+.10*(g.random()-.5)
+        p.hair(curl(g, c+x*R, c+y*R, math.atan2(ny, nx)*.0+math.atan2(ny+.6*(g.random()-.5), nx+.6*(g.random()-.5))+1.2*(g.random()-.5), R*(.07+.05*g.random()), 1.8*(g.random()-.5), 4), v, 1.0, .95-.40*math.hypot(x, y)**2)
+    return p.done()
+def plush(n=256):
+    """the same short fur laid flat, soft swellings, runs on in both directions"""
+    g = np.random.default_rng(12); p = Page(n, n); p.disc(n/2, n/2, n, .70, .9); W2 = 2*math.pi/n
+    for i in range(9000):
+        x, y = g.random(2)*n; v = .72+.16*math.sin(x*W2*2+1.3*math.sin(y*W2))*math.sin(y*W2*2+.8)+.05*math.sin(x*W2*3+y*W2)+.10*(g.random()-.5); P = curl(g, x, y, math.sin(x*W2)+2*math.sin(y*W2*2)+1.6*(g.random()-.5), 7+6*g.random(), 2*(g.random()-.5), 4)
+        for dx in (-n, 0, n):
+            for dy in (-n, 0, n):
+                if -16 < x+dx < n+16 and -16 < y+dy < n+16: p.hair([(a+dx, b+dy) for a, b in P], v, 1.0, .9)
+    return p.done()
 def hairs(s, n=128):
     g = np.random.default_rng(s); p = Page(n, n)
     for i in range(9): p.hair(curl(g, n*(.3+.4*g.random()), n*(.3+.4*g.random()), g.random()*6.3, n*(.25+.4*g.random()), 5*(g.random()-.5), 12), .72+.25*g.random(), 1.1, .5+.4*g.random())
@@ -80,4 +100,6 @@ if __name__ == '__main__':
     put = lambda a, x, y: im.paste(Image.fromarray(a), (x, y))
     for k in range(4): put(boll(31+k), 192*k, 448)
     put(fleece(), 768, 448); put(wisp(1, 320, 96), 0, 640); put(wisp(2, 320, 96), 320, 640); put(yarn(), 648, 656); put(fringe(), 0, 736); put(hairs(4), 512, 736); put(hairs(9), 640, 736)
+    for k in range(4): put(pad(61+k), 160*k, 864)
+    put(plush(), 768, 768)
     im.paste((255,255,255,255), (768, 720, 784, 736)); im.save(f, optimize=True)

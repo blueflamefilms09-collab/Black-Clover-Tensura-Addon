@@ -1,0 +1,3 @@
+glutton_s_banquet FOOD_MAW=hide FOOD_FX2=front:60 FOOD_FX3=burst
+ultimate_food FOOD_FX2=zone:190 FOOD_MAW=burst:60 FOOD_FX3=hide
+fork_skewer FOOD_FX1=cast FOOD_FX3=burst

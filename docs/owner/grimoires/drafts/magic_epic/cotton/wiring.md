@@ -20,3 +20,10 @@
 - cotton_meadow: the four percent come every 20 ticks; the husks open at the same beat. If someone breaks the spell off, stop the zone.
 - ultimate_cotton: only the long zone (dur over 45) draws the land; the small echo zones draw nothing. The burst belongs to the release and must be sent once, not for each of the three pulses. It pulls foes in: they are drawn standing in the wool, up to their knees or hips.
 - None of this was seen in the game.
+
+## Second round: Dreamland, Cushion, Volley; tufts in first person
+- All wool is a step whiter and cooler in the shared sheet. The other films still show the older, warmer wool.
+- wool_volley: five balls with threads, one hit after the other (still one cast for all five shots). The foe is drawn wrapped to the chin; the wrap is only a drawing, the server's slowness was not changed.
+- fluffy_sheep_cushion: a curled sheep, its ear reaches into the caster's own view at the left edge.
+- ultimate_cotton: head at the left behind the rim, mobile at the right, hills low and outside. Nothing stands across the middle.
+- drowsy_wool_mist, cotton_meadow: tufts and a lamb at the edges of the caster's own view, drawn only while HqCotton.hand is set (first person). In the game nothing of it shows until the limbs are handed over.

@@ -1,0 +1,71 @@
+"""What Food Magic draws loose: table cloth, broth, iron, a crown of splashing broth, steam, and the shreds of a foreign spell. Drawn stroke by stroke with loose.py's pens, own colour scales, into the free places of the sheet.
+python pantry.py tex/magic_kit_draft.png"""
+import sys, math, numpy as np, loose
+from loose import Page, curl
+from PIL import Image
+def ramp(s): return np.array([[int(h[i:i+2], 16) for i in (0, 2, 4)] for h in s.split()], float)
+BROTH = ramp('8A4E1C B4762E D49E4A E8BE68 F4D688 FBE6AA FFF3CC FFFCEC'); IRON = ramp('0E0F16 1C1E2A 2E3242 464C60 646C84 8C96AE BCC6D8 EEF3FA'); STEAM = ramp('7A86A4 98A4BE B6C1D4 CFD8E6 E2E9F3 F1F5FA FBFCFF FFFFFF'); RAW = ramp('2A1458 46248C 6A3CC0 8E5EE4 B088F6 CFB2FF E8D8FF FFFFFF')
+def cloth(n=88):
+    g = np.random.default_rng(2); y, x = np.mgrid[0:n, 0:n]; a = (x//22) % 2; b = (y//22) % 2; weave = .06*((x+y) % 2)+.05*(g.random((n, n))-.5)
+    c = np.where((a+b == 0)[..., None], (252, 248, 240), np.where((a+b == 1)[..., None], (232, 142, 150), (196, 52, 70)))*(1-weave)[..., None]; k = (np.abs((x % 22)-10.5) < 1)*(np.abs((y % 22)-10.5) < 3) | (np.abs((x % 22)-10.5) < 3)*(np.abs((y % 22)-10.5) < 1); c = np.where((k & (a+b != 1))[..., None], np.where((a+b == 0)[..., None], (226, 160, 166), (236, 190, 150)), c)
+    return np.dstack([np.clip(c, 0, 255), np.full((n, n), 255)]).astype(np.uint8)
+def broth(n=88):
+    loose.W = BROTH; g = np.random.default_rng(6); p = Page(n, n); p.disc(n/2, n/2, n, .44, .95); w = 2*math.pi/n
+    for i in range(1500):
+        x, y = g.random(2)*n; s = math.sin(x*w+1.5*math.sin(y*w))+math.sin(y*w*2+x*w); P = curl(g, x, y, .5*math.sin(y*w), 9+6*g.random(), .7, 4)
+        for dx in (-n, 0, n):
+            for dy in (-n, 0, n): p.hair([(a+dx, b+dy) for a, b in P], .50+.055*s+.08*(g.random()-.5), 1.4, .95)
+    for i in range(30):      # beads of fat with a glint
+        x, y, r = g.random()*n, g.random()*n, 1.5+3.5*g.random()**2
+        for dx in (-n, 0, n):
+            for dy in (-n, 0, n): p.disc(x+dx, y+dy, r, .74, .95); p.disc(x+dx, y+dy, r*.72, .60, .95); p.disc(x+dx-r*.3, y+dy-r*.35, r*.26, .98, .95)
+    for i in range(46):      # herbs
+        x, y = g.random(2)*n; P = curl(g, x, y, g.random()*6.3, 2.5+2*g.random(), .8, 3); q = [(int(v[0]*4), int(v[1]*4)) for v in P]; p.dc.line(q, fill=((74, 122, 44), (110, 158, 60), (196, 74, 40))[i % 3 if i % 6 else 2], width=6)
+    return p.done()
+def iron(n=88):
+    g = np.random.default_rng(9); y, x = np.mgrid[0:n, 0:n]; v = .34+.10*(np.kron(g.random((n//4, n//4)), np.ones((4, 4)))-.5)+.05*(g.random((n, n))-.5)+.42*np.exp(-((y-10)/5.)**2)+.16*(np.abs(y-24) < 1.5)-.20*(np.abs(y-27) < 1.5)-.22*(y > 70)*(y-70)/18
+    for cx in (11, 33, 55, 77): d = np.hypot(x-cx, y-44); v = np.where(d < 5, .50-.05*(x-cx+y-44), v)
+    k = np.clip(v, 0, .999)*8; return np.dstack([IRON[k.astype(int)], np.full((n, n), 255)]).astype(np.uint8)
+def crown(w=256, h=88):
+    """broth thrown up in a ring: a wall that thins into fingers with round heads, runs on along x"""
+    loose.W = BROTH; g = np.random.default_rng(5); p = Page(w, h); F = [((i+.5+.5*(g.random()-.5))*w/9, h*(.30+.42*g.random()), h*(.055+.05*g.random())) for i in range(9)]
+    for x, top, r in F:
+        for d in (-w, 0, w):
+            for k in range(60): f = k/59; q = r*(.55+2.6*f**2.6); y = top+(h-top)*f; p.disc(x+d, y, q, .66-.20*f, .45+.5*f)
+    for x, top, r in F:
+        for d in (-w, 0, w):
+            for i in range(26): u = (g.random()-.5)*1.6; p.hair([(x+d+u*r*(.4+2.4*(j/7)**2.2), top+(h-top)*(j/7)) for j in range(8)], .62-.26*u+.12*(g.random()-.5), 1.0, .55+.3*g.random())
+            p.disc(x+d, top, r*1.35, .58, .8); p.disc(x+d-r*.3, top-r*.35, r*.7, .74, .85); p.disc(x+d-r*.45, top-r*.5, r*.28, .97, .95)
+            for q in range(2): t = top-h*(.08+.12*g.random()); p.disc(x+d+(g.random()-.5)*r*4, max(4, t), r*(.3+.3*g.random()), .66, .7)
+    return p.done()
+def steam(s, w, h):
+    """one rising curl of steam, as a cook would draw it: a long S that rolls up at its head"""
+    loose.W = STEAM; g = np.random.default_rng(s); p = Page(w, h); side = 1 if s % 2 else -1
+    for i in range(170):
+        off = (g.random()-.5); f0 = .55*g.random(); f1 = min(1, f0+.25+.3*g.random()); P = []
+        for k in range(14):
+            f = f0+(f1-f0)*k/13; thick = w*.15*math.sin(math.pi*min(1, f*1.05+.04))**.7
+            if f < .62: q = f/.62; x = w*(.5+side*.20*math.sin(q*4.4)); y = h*(.97-.60*q); nx, ny = 1, .1
+            else: q = (f-.62)/.38; a = q*5.2; r = w*.24*(1-.62*q); x = w*(.5+side*.20*math.sin(4.4))-side*w*.24*(1-1)+side*(math.sin(a)*r+0); y = h*.37-(1-math.cos(a))*r*1.0; nx, ny = side*math.sin(a+1.57), -math.cos(a+1.57)
+            P.append((x+nx*off*thick, y+ny*off*thick))
+        p.hair(P, .80-.34*off*side+.12*(g.random()-.5), 1.5, .34+.6*(1-abs(off)*1.5)*g.random()**.5)
+    return p.done()
+def bits():
+    """four scraps of food as coarse pixels: a crust, a tomato cube, a carrot slice, a leaf"""
+    g = np.random.default_rng(8); y, x = np.mgrid[0:11, 0:11]-5.; r = np.hypot(x, y); jag = .8*g.random((11, 11)); out = np.zeros((22, 22, 4), np.uint8)
+    B = ((r < 4.6-1.4*jag, ('7E4A1A', 'B8772E', 'E0A852', 'F6D592')), ((abs(x) < 3.6+jag*.6) & (abs(y) < 3.4+jag*.6), ('7E1C28', 'B4303C', 'DA5450', 'F59A84')), (r < 4.7, ('A8480E', 'D86A16', 'F28E2A', 'FFC062')), (abs(x*.7+y*.7) < 2.6-.09*(x-y)**2*.6, ('27521C', '3F7A2A', '62A53C', '9CD060')))
+    for i, (on, c) in enumerate(B):
+        light = 1.7-.24*(x+y)+.9*(g.random((11, 11))-.5)-(1.2*(np.abs(r-2.4) < .6) if i == 2 else 0); k = np.clip(light, 0, 3).astype(int); C = np.array([[int(h[q:q+2], 16) for q in (0, 2, 4)] for h in c]); a = i//2*11, i % 2*11
+        out[a[0]:a[0]+11, a[1]:a[1]+11] = np.dstack([C[k], np.where(on, 255, 0)])
+    return np.kron(out, np.ones((4, 4, 1), np.uint8))
+def shred(w, h, s=4):
+    """a shred of someone else's spell: raw mana, a comet of strands with a bright core at the left"""
+    loose.W = RAW; g = np.random.default_rng(s); p = Page(w, h); c = h/2
+    for i in range(300):
+        v = (g.random()-.5)*2; u = g.random()**1.7; x = w*(.10+.80*u); l = w*(.10+.16*g.random()); amp = h*.38*(1-u)**.6; P = [(x+l*(k/6-.3), c+v*amp*(1-.5*abs(k/6))+h*.10*math.sin((x+l*k/6)*9/w+s)) for k in range(7)]; p.hair(P, .84-.55*abs(v)-.20*u+.14*(g.random()-.5), 1.2, .30+.65*(1-u)*(1-.5*abs(v)))
+    p.disc(w*.15, c, h*.26, .80, .95); p.disc(w*.15, c, h*.17, .96, 1)
+    return p.done()
+if __name__ == '__main__':
+    f = sys.argv[1]; im = Image.open(f).convert('RGBA'); assert im.crop((0, 357, 1024, 447)).getbbox() is None and im.crop((640, 864, 768, 1024)).getbbox() is None
+    for a, x, y in ((cloth(), 0, 358), (broth(), 90, 358), (iron(), 180, 358), (crown(), 270, 358), (shred(200, 88), 528, 358), (shred(200, 88, 7), 730, 358), (bits(), 932, 358), (steam(1, 64, 160), 640, 864), (steam(2, 64, 160), 704, 864)): im.paste(Image.fromarray(a), (x, y))
+    im.save(f, optimize=True)

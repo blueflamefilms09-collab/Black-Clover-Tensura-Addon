@@ -20,3 +20,5 @@ The sheep are the wool on the wolf: in the series they turn into wolves when Cha
 | cotton_ball_toss, lamb_charge, wool_volley, cotton_spring, cotton_candy_snack, wool_wall, drowsy_wool_mist, warm_wool_blanket, sheep_stampede, cotton_meadow, sleepy_sheep_parade (all drawn) | basic | original |
 | ultimate_cotton (Cloud Sheep Dreamland, drawn) | original, ultimate | no source |
 Not confirmed: the English names of bondage, cloud and cushion; colours and faces of the sheep; Charmy's gestures.
+
+Second round: Dreamland, Cushion and Volley redrawn; sorting unchanged. The wolf for the two food pages now exists in hq_food (food_wolf).

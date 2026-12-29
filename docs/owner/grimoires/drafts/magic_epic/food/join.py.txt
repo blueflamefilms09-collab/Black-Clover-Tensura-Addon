@@ -1,0 +1,1 @@
+open('HqFood.java','w').write(open('base.part').read()+open('food.part').read()+'}\n')

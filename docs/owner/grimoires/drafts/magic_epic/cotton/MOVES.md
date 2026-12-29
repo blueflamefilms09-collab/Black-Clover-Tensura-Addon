@@ -8,7 +8,7 @@
 ## cotton_cloud
 0-3 a small hop, knees drawn up. 3-6 lands on the sheep's back, sinks in, knees give. From 6 on stands loosely, weight going from leg to leg, R rests forward. At the end 90-100 both arms out for balance until the feet touch ground.
 ## fluffy_sheep_cushion
-0-3 both arms flung wide, head back. 3-8 sinks to the hips into the bed, bounces twice. 8-56 leans back, arms on the wool. 56-70 sits up, stretches L.
+0-3 both arms flung wide, head back. 3-8 sinks to the hips into the sheep's back, bounces twice. 8-56 leans against its neck, L scratches it behind the ear. 56-70 sits up, stretches L.
 ## cotton_ball_toss
 0-1 R back behind the ear, L points at the foe. 1-3 overarm throw, body turns 40 degrees. 3-8 R stays out and lets the thread run. 9 (hit) a short tug. 10-14 winds the thread back in with small circles.
 ## lamb_charge
