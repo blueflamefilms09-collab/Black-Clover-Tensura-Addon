@@ -123,14 +123,14 @@ final class CrimsonAMoves {
     }
     private static void puff(MagicMesh m, float x, float y, float z, float half, float turn, int argb) { pic(m, false, 96, 32, 64, 64, x, y, z, half, half, turn, argb); }
     /** A round drop of ruby liquid with its own highlight, {@code tall} times as high as wide. */
-    private static void bead(MagicMesh m, float x, float y, float z, float half, float tall, int argb) { pic(m, false, 64, 232, 24, 24, x, y, z, half, half * tall, 0, argb); }
-    /** Drops thrown up in a short ring that fall back: r how far, high how high, h 0..1 its time. */
+    /** Drops thrown up in a short ring that fall back: r how far, high how high, h 0..1 its time. Each is drawn along its own flight, a fat head and a thin tail, so it is never a ball. */
     private static void drops(MagicMesh m, int many, float x, float y, float z, float r, float high, float h, float half, int seed) {
         if (h <= 0 || h >= 1) return;
         for (int i = 0; i < many; i++) {
-            float own = rnd(i + seed, 5), a = h * (1.15f + 0.9f * rnd(i + seed, 9)); if (a >= 1) continue;      // each its own size, height and end; long while it is fast, round only at the top
-            float g = TAU * (i + 0.8f * rnd(i + seed, 3)) / many, d = r * (0.35f + 0.65f * a) * (0.7f + 0.6f * own), fast = Math.abs(1 - 2 * a);
-            bead(m, x + sin(g) * d, y + 0.08f + high * (0.35f + 0.9f * own) * 4 * a * (1 - a), z + cos(g) * d, half * (0.35f + 0.65f * rnd(i + seed, 7)) * (1 - 0.35f * fast), 1.1f + 1.5f * fast, blend(0xFFC81830, BLOOD, 0.5f * rnd(i + seed, 11)));
+            float own = rnd(i + seed, 5), a = h * (1.15f + 0.9f * rnd(i + seed, 9)); if (a >= 1) continue;      // each its own size, height and end
+            float g = TAU * (i + 0.8f * rnd(i + seed, 3)) / many, far = r * (0.7f + 0.6f * own), top = high * (0.35f + 0.9f * own), w = half * (0.35f + 0.5f * rnd(i + seed, 7)) * Math.min(1, (1 - a) * 5); int c = blend(0xFFC81830, BLOOD, 0.5f * rnd(i + seed, 11));
+            for (int k = 0; k < 5; k++) { float b = Math.max(0, a - 0.24f * (1 - k / 4f)), d = far * (0.35f + 0.65f * b); at(x + sin(g) * d, y + 0.08f + top * 4 * b * (1 - b), z + cos(g) * d, w * (k == 0 ? 0.03f : k == 1 ? 0.22f : k == 2 ? 0.50f : k == 3 ? 0.68f : 0.34f), c); }
+            pour(m, 0.2f, 0.1f * i);
         }
     }
 
@@ -138,11 +138,11 @@ final class CrimsonAMoves {
     private static final float[] DX = new float[KNOTS], DY = new float[KNOTS], DZ = new float[KNOTS], UP = {0, 1, 0}, P = new float[40 * 12 * 3];
     /** A thin wall that leans out and rolls its rim over; how far out and how high, foot first. */
     private static final float[] LIP = {0, 0, 0.08f, 0.36f, 0.24f, 0.72f, 0.50f, 1, 0.78f, 0.98f, 0.86f, 0.76f};
-    /** A fat swell that is pressed outwards: up from inside, over, rolled in under its own rim, down to the ground. */
-    private static final float[] SWELL = {-0.9f, 0, -0.45f, 0.58f, 0, 0.92f, 0.36f, 1, 0.70f, 0.94f, 0.93f, 0.76f, 0.92f, 0.54f, 0.72f, 0.32f, 0.80f, 0};
-    /** A whole breaker: up its back, over the crest, down its hollow face. */
-    private static final float[] BREAKER = {-1.7f, 0, -1.05f, 0.34f, -0.5f, 0.68f, 0.05f, 0.93f, 0.60f, 1, 1.10f, 0.84f, 1.32f, 0.56f, 0.98f, 0.70f, 0.55f, 0.66f, 0.26f, 0.36f, 0.42f, 0};
-    private static void wall(MagicMesh m, float[] cut, float out, float on, int foot, int body, int crest) {
+    /** A low spill pressed outwards from the middle: a shallow pool, one soft swell round it, a rim that droops to the ground. */
+    private static final float[] SPILL = {0, 0.42f, 0.42f, 0.50f, 0.56f, 1, 0.70f, 0.90f, 0.86f, 0.64f, 0.97f, 0.38f, 1, 0};
+    /** A breaker cut through: up its back, over the crest to the falling tip (8), then back under it and down its hollow face (7). */
+    private static final float[] BREAKER = {-1.9f, 0, -1.10f, 0.26f, -0.52f, 0.62f, -0.02f, 0.91f, 0.50f, 1, 1.00f, 0.90f, 1.34f, 0.62f, 1.46f, 0.28f, 1.16f, 0.56f, 0.84f, 0.75f, 0.48f, 0.81f, 0.16f, 0.70f, -0.04f, 0.48f, -0.04f, 0.22f, 0.20f, 0}, CURL = new float[30];
+    private static void wall(MagicMesh m, float[] cut, float out, float on, int hollow, int foot, int body, int crest) {
         int k = n, rows = cut.length / 2; n = 0; if (k < 2 || on <= 0.4f) return;
         for (int i = 0; i < k; i++) for (int r = 0; r < rows; r++) { float o = cut[r * 2] * out * (0.35f + 0.65f * H[i]), up = cut[r * 2 + 1] * H[i]; int a = (i * rows + r) * 3; P[a] = X[i] + DX[i] * o + UP[0] * up; P[a + 1] = Y[i] + DY[i] * o + UP[1] * up; P[a + 2] = Z[i] + DZ[i] * o + UP[2] * up; }
         for (int i = 0; i < k; i++) for (int r = 0; r < rows; r++) {             // shaded like molten glass: deep where you look into it, dark and thinner where it turns away, a soft light on what faces the sky
@@ -150,17 +150,18 @@ final class CrimsonAMoves {
             float ax = P[c1] - P[c0], ay = P[c1 + 1] - P[c0 + 1], az = P[c1 + 2] - P[c0 + 2], bx = P[r1] - P[r0], by = P[r1 + 1] - P[r0 + 1], bz = P[r1 + 2] - P[r0 + 2], nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, l = 1 / Math.max(1e-5f, len(nx, ny, nz)), vx = m.eye(0) - P[a], vy = m.eye(1) - P[a + 1], vz = m.eye(2) - P[a + 2], v = 1 / Math.max(1e-3f, len(vx, vy, vz)), see = (nx * vx + ny * vy + nz * vz) * l * v;
             if (see < 0) { l = -l; see = -see; } nx *= l; ny *= l; nz *= l; float hx = vx * v + 0.36f, hy = vy * v + 0.90f, hz = vz * v - 0.45f, sun = Math.max(0, (nx * hx + ny * hy + nz * hz) / Math.max(0.01f, len(hx, hy, hz))), rim = 1 - see, h = cut[r * 2 + 1]; sun *= sun; sun *= sun; sun *= sun; sun *= sun;
             int deep = blend(blend(h < 0.7f ? blend(foot, body, h / 0.7f) : blend(body, crest, (h - 0.7f) / 0.3f), foot, 0.80f * rim * rim + 0.35f * Math.max(0, -ny)), 0xFFFF9A88, 0.60f * sun);
+            if (r >= hollow) deep = blend(deep, foot, 0.60f);
             m.node(P[a], P[a + 1], P[a + 2], (128.4f + 63.2f * (1 - Math.abs(i / 4f % 2 - 1))) / 256f, (168.4f + 63.2f * (0.93f - 0.86f * Math.min(1, h))) / 256f, alpha(deep, on * (0.94f - 0.10f * rim * rim)));
         }
         m.net(FX, false, rows);
     }
-    /** A ring of it round a middle, the far side first; its height swings slowly, never to a point. */
-    private static void well(MagicMesh m, float x, float y, float z, float r, float high, float out, int half, float on, float seed) {
+    /** A low spill of it round a middle, r out to its rim, the far side first; uneven, its far rim now near, now far, all of it round. */
+    private static void well(MagicMesh m, float x, float y, float z, float r, float high, int half, float on, float seed) {
         if (r <= 0.02f || high <= 0.02f) return;
         float far = (float) Math.atan2(x - m.eye(0), z - m.eye(2));
         for (int s = -1; s <= 1; s += 2) {
-            for (int i = 0; i <= half; i++) { float g = far + s * PI * i / half; DX[n] = sin(g); DY[n] = 0; DZ[n] = cos(g); at(x + sin(g) * r, y, z + cos(g) * r, high * (1 + 0.20f * sin(3 * g + seed) + 0.12f * sin(5 * g + seed * 2.3f)), 0); }
-            wall(m, SWELL, out, on, WINE, 0xFFA80E22, 0xFFE0283A);
+            for (int i = 0; i <= half; i++) { float g = far + s * PI * i / half; float tongue = 1 + 0.22f * sin(2 * g + seed) + 0.20f * sin(3 * g + seed * 2.3f) + 0.10f * sin(5 * g - seed); DX[n] = sin(g) * tongue; DY[n] = 0; DZ[n] = cos(g) * tongue; at(x, y, z, high * (1 + 0.20f * sin(3 * g + seed) + 0.12f * sin(5 * g + seed * 2.3f)), 0); }
+            wall(m, SPILL, r / (0.35f + 0.65f * high), on, 99, 0xFF5A0614, 0xFFA80E22, 0xFFE0283A);
         }
     }
 
@@ -222,8 +223,8 @@ final class CrimsonAMoves {
                 for (int k = 0; k <= 12; k++) { float th = (c == 2 ? -0.75f : -1.25f) + (c == 2 ? 2.0f : 2.5f) * k / 12f, r = 3.55f * sizeUp + 0.5f * hit, y = sin(th) * r, z = cos(th) * r; at(ux * y, cy + uy * y, cz + z, (0.05f + 0.36f * cos(th * 1.2f)) * on * clamp((a - 1.5f * (12 - k) / 12f) * 2), alpha(ROSE, on)); } pour(m, 0.4f, c * 0.3f - t * 0.03f);
                 // where it strikes the glass is still soft: it swells back towards him in a thick ring and throws drops
                 float bz = cz + 3.7f, by = cy - (c == 2 ? 0.9f : 0.2f), grow = ease(hit * 1.9f), r = (c == 2 ? 0.45f : 0.3f) + (c == 2 ? 1.15f : 0.7f) * grow;
-                UP[1] = 0; UP[2] = -1; for (int k = 0; k <= 16; k++) { float g = TAU * k / 16; DX[n] = sin(g); DY[n] = cos(g); DZ[n] = 0; at(sin(g) * r, Math.max(0.05f, by + cos(g) * r), bz, (c == 2 ? 1.25f : 0.85f) * (1 + 0.2f * sin(3 * g + c)) * grow * (1 - 0.8f * hit * hit), 0); } wall(m, LIP, c == 2 ? 0.8f : 0.5f, on, WINE, 0xFFA80E22, 0xFFE0283A); UP[1] = 1; UP[2] = 0;
-                drops(m, c == 2 ? 11 : 7, 0, by - 0.3f, bz - 0.4f, c == 2 ? 2.3f : 1.5f, 1.4f, hit, 0.20f, c * 13);
+                UP[1] = 0; UP[2] = -1; for (int k = 0; k <= 16; k++) { float g = TAU * k / 16; DX[n] = sin(g); DY[n] = cos(g); DZ[n] = 0; at(sin(g) * r, Math.max(0.05f, by + cos(g) * r), bz, (c == 2 ? 1.25f : 0.85f) * (1 + 0.2f * sin(3 * g + c)) * grow * (1 - 0.8f * hit * hit), 0); } wall(m, LIP, c == 2 ? 0.8f : 0.5f, on, 99, WINE, 0xFFA80E22, 0xFFE0283A); UP[1] = 1; UP[2] = 0;
+                drops(m, c == 2 ? 7 : 4, 0, by - 0.3f, bz - 0.4f, c == 2 ? 2.3f : 1.5f, 1.4f, hit, 0.20f, c * 13);
                 int chips = m.some(c == 2 ? 12 : 7, 4);
                 for (int k = 0; k < chips; k++) { float g = TAU * rnd(k + 20 * c, 11), v = 1.2f + 2.4f * rnd(k + 20 * c, 13), f = ease(hit); look(g + t * 0.3f, g * 2 + t * 0.4f, g); put(m, k % 2 == 0 ? CrimsonAModels.CHIP0 : CrimsonAModels.CHIP1, cos(g) * v * f, Math.max(0.1f, cy - 0.3f + sin(g) * v * f * 0.8f - 1.6f * hit * hit), bz + (0.4f + 2.2f * rnd(k + 20 * c, 17)) * f, (0.30f + 0.35f * rnd(k, 19)) * (1 - hit * hit)); }
             }
@@ -279,7 +280,7 @@ final class CrimsonAMoves {
             float s = t - IN[k], jolt = (1 - clamp(s / 7)) * 0.16f * sin(s * 2.6f), shut = over((t - 26) / 3), tight = all == 1 ? mix(1, 0.86f, shut) : 1, up = lift * 1.6f + ((1 - ease(s / 2)) * 0.5f);
             along(sin(g) * 0.16f + jolt * cos(g), 1, cos(g) * 0.16f - jolt * sin(g), sin(g), 0, cos(g)); put(m, DAG[k], px + sin(g) * wide * tight, ey + up, pz + cos(g) * wide * tight, big, -99, 99, 0.7f * (1 - clamp(s / 5)) + 0.35f * span(t, 26, 27, 28, 33), 0xFFFFA080, gone);
             if (s < 9) {
-                drops(m, 7, ex, py, ez, 1.0f, 1.5f, s / 9, 0.30f, 7 * k); drops(m, 4, ex, py, ez, 1.75f, 0.9f, s / 8, 0.20f, 7 * k + 40);      // a short ring of heavy drops round the blade
+                drops(m, 2, ex, py, ez, 1.0f, 1.5f, s / 9, 0.30f, 7 * k); drops(m, 1, ex, py, ez, 1.75f, 0.9f, s / 8, 0.20f, 7 * k + 40);      // a short ring of heavy drops round the blade
             }
         }
         // the crown they make: a gold band round the waist, rising out of the ground with the blades
@@ -287,10 +288,10 @@ final class CrimsonAMoves {
         float grow = over(shut / 2.6f), flash = 1 - clamp((shut - 1.2f) / 9);
         if (all == 1) {
             float px = own < 1 ? 0 : m.place[0], py = own < 1 ? 0 : m.place[1], pz = own < 1 ? 6 : m.place[2]; look(0.35f, 0, 0); put(m, CrimsonAModels.CROWN, px, py + 0.15f + lift * 1.6f + 0.35f * grow, pz, 1.62f * (0.6f + 0.4f * grow), -99, 99, 0.8f * (1 - clamp(shut / 5)), 0xFFFFD890, gone);
-            if (flash > 0) { float h = 1 - flash; well(m, px, py + 0.02f, pz, 1.9f + 0.9f * ease(h * 2), 1.25f * ease(h * 4) * (1 - 0.85f * smooth((h - 0.25f) / 0.7f)), 0.9f, 10, 1 - smooth((h - 0.4f) / 0.45f), 1); drops(m, 14, px, py + 0.4f, pz, 3.0f, 1.9f, h, 0.30f, 90); }
+            if (flash > 0) { float h = 1 - flash; well(m, px, py + 0.02f, pz, 2.2f + 1.0f * ease(h * 2), 0.5f * ease(h * 4) * (1 - 0.7f * smooth((h - 0.25f) / 0.7f)), 9, 1 - smooth((h - 0.4f) / 0.45f), 1); drops(m, 5, px, py + 0.4f, pz, 3.0f, 1.9f, h, 0.30f, 90); }
         } else for (int f = 0; f < all; f++) {
             float px = own < 1 ? EXAMPLE[f * 3] : m.place[f * 3], py = own < 1 ? 0 : m.place[f * 3 + 1], pz = own < 1 ? EXAMPLE[f * 3 + 2] : m.place[f * 3 + 2]; look(0.5f + f, 0, 0); put(m, CrimsonAModels.CROWN, px, py + 0.45f * grow + lift * 1.6f, pz, 1.12f * grow, -99, 99, 0.8f * (1 - clamp(shut / 5)), 0xFFFFD890, gone);
-            if (flash > 0) drops(m, 7, px, py + 0.5f, pz, 1.9f, 1.7f, 1 - flash, 0.26f, 90 + 11 * f);
+            if (flash > 0) drops(m, 2, px, py + 0.5f, pz, 1.9f, 1.7f, 1 - flash, 0.26f, 90 + 11 * f);
         }
     }
 
@@ -337,9 +338,13 @@ final class CrimsonAMoves {
         // the wax under it
         float hit = (t - 15.8f) / 8.5f;
         if (hit > 0 && hit < 1) {
-            float q = ease(hit * 3.2f), slump = smooth((hit - 0.22f) / 0.70f);   // pressed out all round: one fat wave with a rolled rim, that sinks back into itself, cooling
-            well(m, 0, 0.03f, fz, 1.30f + 1.35f * ease(hit * 1.6f), 2.3f * q * (1 - 0.86f * slump), 1.25f + 0.5f * slump, 16, 1 - sq((hit - 0.45f) / 0.55f), 0.7f);
-            drops(m, m.some(9, 5), 0, 0.5f, fz, 3.4f, 1.9f, hit, 0.32f, 21);
+            float q = ease(hit * 3.2f), in = smooth((hit - 0.62f) / 0.36f), run = ease(hit * 1.5f);   // pressed out all round, low and uneven; at the end it is drawn in again under the stamp and becomes the seal
+            for (int c = 0; c < 5 && in < 0.9f; c++) {                            // thick runs that go on over the ground
+                float g = 0.5f + TAU * c / 5 + 0.7f * rnd(c, 71), far = (3.7f + 1.4f * rnd(c, 73)) * run * (1 - in);
+                for (int i = 0; i <= 5; i++) { float h = i / 5f, d = mix(1.4f * (1 - in), far, h), b = g + 0.10f * sin(h * 4 + c); at(sin(b) * d, 0.16f, fz + cos(b) * d, (0.03f + 0.36f * (float) Math.sqrt(1 - h * h)) * q * (1 - in), blend(0xFFB01024, 0xFF6A0818, h)); } pour(m, 0.4f, c * 0.23f);
+            }
+            well(m, 0, 0.03f, fz, (1.5f + 1.7f * run) * (1 - 0.8f * in), 0.62f * q * (1 - 0.40f * smooth(hit * 1.6f)), 18, 1, 0.7f);
+            drops(m, m.some(7, 4), 0, 0.4f, fz, 3.6f, 1.7f, hit * 1.15f, 0.26f, 21);
         }
         // the seal: it comes out from under the stamp, turns up and hangs above him; its light lies on him
         float s = t - 21.6f; if (s <= 0) return;
@@ -389,11 +394,17 @@ final class CrimsonAMoves {
         // the blow
         float hit = (t - 7.6f) / 10;
         if (hit > 0 && hit < 1) {
-            // the liquid hem of the carpet breaks over the roll: a round breaker, up behind it, over its crest and down, first in the middle, then to both sides
-            float bz = 12.0f - here, down = smooth((hit - 0.22f) / 0.62f), on = 1 - sq((hit - 0.5f) / 0.5f);
-            for (int i = 0; i <= 12; i++) { float u = (i / 6f - 1) * (m.eye(0) > 0 ? 1 : -1), late = clamp(hit * 4.5f - 0.35f * Math.abs(u)), dome = 0.50f + 0.50f * (float) Math.pow(Math.max(0, cos(u * PI / 2)), 0.62f); DX[n] = 0.25f * u; DY[n] = 0; DZ[n] = 1; at(u * (2.1f + 0.5f * down), 0.03f, bz + 2.0f * ease(hit * 1.3f) - 0.3f * u * u, dome * 3.1f * ease(late) * (1 - 0.88f * down) * (1 + 0.07f * sin(u * 5 + t * 0.5f)), 0); }
-            wall(m, BREAKER, 1.5f + 0.9f * down, on, WINE, 0xFFA00C20, 0xFFE0283A);
-            drops(m, m.some(7, 4), 0, 1.6f, bz + 2.8f, 3.0f, 1.5f, hit * 1.2f - 0.16f, 0.26f, 5);
+            // the liquid hem of the carpet breaks over the roll like a sea wave: up its back, a thin crest that curls over a hollow, and down
+            float bz = 12.4f - here + 1.6f * ease(hit * 1.3f), up = ease(hit * 4.5f), curl = smooth((hit - 0.02f) / 0.24f), down = smooth((hit - 0.30f) / 0.55f), on = 1 - sq((hit - 0.5f) / 0.5f), high = 3.3f * up * (1 - 0.86f * down), out = 0.72f + 1.1f * down, side = m.eye(0) > 0 ? 1 : -1;
+            for (int r = 0; r < 15; r++) { float w = r < 4 ? 0 : r < 8 ? (r - 3) / 4f : clamp((12 - r) / 4f); CURL[r * 2] = mix(BREAKER[r * 2], 0.05f, w * (1 - curl)); CURL[r * 2 + 1] = Math.max(0, mix(BREAKER[r * 2 + 1], 0.96f, w * (1 - curl)) - 0.28f * w * down); }
+            for (int i = 0; i <= 6; i++) { float u = (i / 3f - 1) * side; DX[n] = 0; DY[n] = 0; DZ[n] = 1; at(u * (2.3f + 0.4f * down), 0.03f, bz - 0.35f * u * u, high * (1 - 0.14f * u * u) * (1 + 0.05f * sin(u * 4 + t * 0.5f)), 0); }
+            wall(m, CURL, out, on, 8, WINE, 0xFFA00C20, 0xFFF0404A);
+            if (on > 0.4f) for (int e = -1; e <= 1; e += 2) {                    // its two ends: the body of the wave, streaked along the way it flows
+                float x = e * side * (2.3f + 0.4f * down), h = high * 0.86f * (1 + 0.05f * sin(e * side * 4 + t * 0.5f)), wide = out * (0.35f + 0.65f * h);
+                for (int r = 0; r < 8; r++) for (int k = 0; k < 4; k++) { int b = r == 7 ? 7 : 14 - r; float f = k / 3f, o = mix(CURL[r * 2], CURL[b * 2], f), y = mix(CURL[r * 2 + 1], CURL[b * 2 + 1], f); m.node(x, 0.03f + y * h, bz - 0.35f + o * wide, (128.4f + 63.2f * f) / 256f, (232 - 60 * r / 7f) / 256f, alpha(k == 0 ? blend(0xFFB01024, 0xFFFF7A68, clamp((r - 1) / 3f)) : blend(k == 1 ? 0xFFD0203A : k == 2 ? 0xFF98081C : 0xFF5A0614, WINE, 0.6f * clamp(1 - r / 3f)), on)); }
+                m.net(FX, false, 4);
+            }
+            drops(m, m.some(3, 2), 0, 0.72f * high, bz + 1.2f, 2.8f, 1.1f, hit * 1.3f - 0.20f, 0.24f, 5);
         }
         // candelabra at both sides: up as he passes, lit, blown out one pair after the other
         for (int k = 0; k < 4; k++) {
@@ -403,7 +414,6 @@ final class CrimsonAMoves {
                 if (k == 3 && s > 0) continue;
                 float x = s * 2.15f, y = -3.3f * (1 - Math.min(1, up)) + 0.12f * (up - 1) * 8, big2 = 1.18f; look(s * 1.05f + 0.5f, 0, 0); roll(s * 0.10f * (1 - clamp(a / 7)) * sin(a * 1.8f));
                 put(m, k == 1 || k == 2 ? CrimsonAModels.CANDEL : CrimsonAModels.CANDELFAR, x, y, z, big2, y < 0 ? -y / big2 : -99, 99, 0.6f * (1 - clamp(a / 4)), 0xFFFFD890, gone);
-drops(m, 3, x, 0.1f, z, 0.8f, 0.8f, a / 6, 0.16f, k * 5 + s);
                 if (lit > 0.03f) for (int c = -1; c <= 1; c++) {
                     float cx = x + sx * c * 0.60f * big2, cy = y + (c == 0 ? 3.02f : 2.68f) * big2, cz = z + sz * c * 0.60f * big2, bend = 0.5f * clamp(1 - Math.abs(z + 0.4f) / 1.8f); keep(); along(0.05f * sin(t * 1.3f + c + k), 1, -bend + 0.08f * sin(t * 1.7f + c * 2 + k), 1, 0, 0);
                     put(m, CrimsonAModels.FLAME, cx, cy, cz, 0.85f * lit); if (c == 0) lamp(m, cx, cy + 0.10f, cz, 0.42f + 0.03f * sin(t * 2.1f + k), 0xFFFF9A28, 0.6f * lit); back();
@@ -421,7 +431,7 @@ drops(m, 3, x, 0.1f, z, 0.8f, 0.8f, a / 6, 0.16f, k * 5 + s);
         float fold = smooth((t - 32) / 6), shut = smooth((t - 38) / 5), sink = sq((t - 40) / 8), thud = t >= 24 ? 0.12f * sin((t - 24) * 2.2f) * (1 - clamp((t - 24) / 6)) : 0;
         // the knock: it runs through the ground towards the foe, clods jump where the next step will come
         float knock = (t - 2.6f) / 6;
-        if (knock > 0 && knock < 1) well(m, 0, 0.02f, 0.75f, 0.25f + 1.3f * ease(knock), 0.75f * ease(knock * 4) * (1 - knock), 0.35f, 8, 1 - sq(knock), 0);
+        if (knock > 0 && knock < 1) well(m, 0, 0.02f, 0.75f, 0.5f + 1.5f * ease(knock), 0.45f * ease(knock * 4) * (1 - knock), 8, 1 - sq(knock), 0);
         int posts = 0;
         for (int k = 0; k < 7; k++) {
             float a = t - (3.6f + 2.0f * k); if (a <= 0) break;
@@ -459,17 +469,17 @@ drops(m, 3, x, 0.1f, z, 0.8f, 0.8f, a / 6, 0.16f, k * 5 + s);
         // the red sheet it draws through the air
         float cut = t - 21.4f;
         if (cut > 0 && cut < 9) {
-            float on = 1 - clamp((cut - 2.5f) / 2.6f), back = Math.max(-0.1f, ang - 1.9f * smooth(cut / 2.4f)); int n = 9;
-            for (int j = 0; j < 3; j++) for (int i = 0; i <= n; i++) { float h = i / (float) n, q = mix(ang, back, h), r = mix(1.9f, l * 1.05f, j / 2f); m.node(0, Math.max(0.05f, py + cos(q) * r), pz + sin(q) * r, (161 + 31f * j / 2f) / 256f, (127.6f - 95.2f * h) / 256f, alpha(blend(0xFFFF6A50, RUBY, h), on * (1 - 0.7f * h))); }
+            float on = 1 - clamp((cut - 2.4f) / 1.5f), back = Math.max(-0.1f, ang - 1.9f * smooth(cut / 2.4f)); int n = 9;
+            for (int j = 0; j < 3; j++) for (int i = 0; i <= n; i++) { float h = i / (float) n, q = mix(ang, back, h), r = l * 1.05f * mix(mix(0.42f, 0.96f, h), 1, j / 2f); m.node(0, Math.max(0.05f, py + cos(q) * r), pz + sin(q) * r, (161 + 31f * j / 2f) / 256f, (124 - 34f * h) / 256f, alpha(blend(0xFFFF5040, 0xFFB00C22, h), on * (1 - 0.35f * h))); }
             m.net(FX, false, n + 1);
         }
         // the blow: the blade splits the ground along its whole length, ruby light stands in the slit
         slit(m, t);
         float hit = (t - 23.7f) / 9;
         if (hit > 0 && hit < 1) {
-            float on = 1 - sq(hit), v = ease(hit * 1.8f); int bits = m.some(7, 4);
+            float on = 1 - sq(hit), v = ease(hit * 1.8f); int bits = m.some(5, 3);
             // the palace floor itself breaks: heavy slabs are prised up left and right of the blade and topple outwards
-            for (int i = 0; i < 8; i++) { float sd = i % 2 * 2 - 1, q0 = (i / 2) / 3f, lift2 = ease(hit * 2.6f), fallen = sq((hit - 0.35f) / 0.65f), z = 8.7f + 1.05f * (i / 2); look(PI / 2 * sd, 0.55f + 0.75f * lift2 - 0.2f * rnd(i, 3), 0.25f * (rnd(i, 5) - 0.5f)); put(m, CrimsonAModels.TREAD, sd * (0.75f + 1.1f * lift2), -0.3f + (1.35f + 0.8f * sin(PI * q0) + 0.4f * rnd(i, 7)) * lift2 - 2.6f * fallen, z + 0.3f * (rnd(i, 9) - 0.5f), 0.82f, -99, 99, 0.7f * (1 - clamp(hit * 2.5f)), 0xFFFF6A50, 0); }
+            for (int i = 0; i < 6; i++) { float sd = i % 2 * 2 - 1, q0 = (i / 2) / 2f, lift2 = ease(hit * 2.6f), fallen = sq((hit - 0.35f) / 0.65f), z = 8.9f + 1.55f * (i / 2); look(PI / 2 * sd, 0.55f + 0.75f * lift2 - 0.2f * rnd(i, 3), 0.25f * (rnd(i, 5) - 0.5f)); put(m, CrimsonAModels.TREAD, sd * (0.95f + 1.0f * lift2), -0.3f + (0.75f + 0.25f * sin(PI * q0) + 0.3f * rnd(i, 7)) * lift2 - 2.6f * fallen, z + 0.3f * (rnd(i, 9) - 0.5f), 0.82f, -99, 99, 0.7f * (1 - clamp(hit * 2.5f)), 0xFFFF6A50, 0); }
             for (int i = 0; i < bits; i++) { float b = TAU * rnd(i, 11), r = (0.8f + 2.4f * rnd(i, 13)) * v; look(b + t * 0.3f, t * 0.35f + b, b); put(m, i % 2 == 0 ? CrimsonAModels.CLOD1 : CrimsonAModels.CLOD0, cos(b) * r, Math.max(0.1f, (3.2f + 3 * rnd(i, 17)) * hit * (1 - hit) * 2.2f), 10.6f + sin(b) * r, (0.40f + 0.35f * rnd(i, 19)) * (1 - hit * hit)); }
             for (int i = 0; i < 6; i++) { float b = TAU * i / 6; puff(m, cos(b) * 2.2f * v, 0.7f + 0.8f * hit, 10.6f + sin(b) * 2.0f * v, 0.9f + 1.1f * hit, i, alpha(DUST, 0.6f * on)); }
         }
@@ -477,11 +487,14 @@ drops(m, 3, x, 0.1f, z, 0.8f, 0.8f, a / 6, 0.16f, k * 5 + s);
     /** The cut in the ground from z 8.3 to 13.4: two low lips of molten stone, between them a standing sheet of light that breathes and sinks back. */
     private static void slit(MagicMesh m, float t) {
         float a = t - 23.6f; if (a <= 0 || a >= 15) return;
-        float open = ease(a / 2.2f), on = 1 - smooth((a - 7) / 8), high = 4.2f * over(a / 3) * (1 - 0.9f * smooth((a - 4) / 10));
-        for (int s = -1; s <= 1; s += 2) { for (int i = 0; i <= 6; i++) { float q = i / 6f, w = sin(PI * q); DX[n] = s; DY[n] = 0; DZ[n] = 0; at(s * (0.06f + 0.34f * w * open), 0.02f, 8.3f + 5.1f * q, 0.10f + 0.42f * w * open, 0); } wall(m, LIP, 0.6f, on, WINE, 0xFFB01024, 0xFFFF6A50); }
-        for (int s = -1; s <= 1; s++) {                                          // three skins of light, hot at the foot, gone in the air above
-            for (int i = 0; i <= 8; i++) { float q = i / 8f, w = (float) Math.pow(Math.max(0, sin(PI * q)), 0.4f), top = high * (0.55f + 0.45f * w) * (1 - 0.16f * Math.abs(s)); for (int j = 0; j < 4; j++) { float h = j / 3f; m.node(s * 0.24f * w * open * (1 + 0.6f * h) + 0.12f * h * sin(q * 6 + t * 0.35f), 0.02f + top * h, 8.4f + 4.9f * q, (192.4f + 63.2f * (s == 0 ? 0.95f - 0.9f * q : 0.05f + 0.9f * q)) / 256f, (248 - 54f * h) / 256f, alpha(blend(blend(0xFFFFB070, 0xFFFF4A40, h * 2.5f), 0xFFF0384A, h), on * (0.97f - 0.22f * smooth(h * 3) + 0.05f * sin(q * 9 + s * 2 + t * 0.3f)) * Math.min(1, 0.72f + 0.6f * w))); } }
-            m.net(FX, false, 4);
+        float open = ease(a / 2.2f), on = 1 - smooth((a - 7) / 8), high = 6.2f * over(a / 3) * (1 - 0.75f * smooth((a - 4.5f) / 7));
+        for (int s = -1; s <= 1; s += 2) { for (int i = 0; i <= 6; i++) { float q = i / 6f, w = sin(PI * q); DX[n] = s; DY[n] = 0; DZ[n] = 0; at(s * (0.06f + 0.34f * w * open), 0.02f, 8.3f + 5.1f * q, 0.10f + 0.42f * w * open, 0); } wall(m, LIP, 0.6f, on, 99, WINE, 0xFFB01024, 0xFFFF6A50); }
+        for (int i = 0; i <= 6; i++) { float q = i / 6f, w = sin(PI * q); for (int k = 0; k < 3; k++) m.node((k - 1) * (0.05f + 0.42f * w * open), 0.05f, 8.2f + 5.3f * q, 192 / 256f, 110 / 256f, alpha(k == 1 ? 0xFFFFB878 : 0xFFB00C20, on)); } m.net(FX, false, 3);      // the gash itself, hot in its middle
+        for (int i = 0; i < 6; i++) {                                            // blades of light stand upright in it: hard edges below, gone in the air above
+            float q = (i + 0.5f) / 6, own = rnd(i, 61), late = clamp((a - 0.9f * Math.abs(q - 0.45f)) / 1.6f), tall = high * (0.50f + 0.50f * sin(PI * q)) * (0.75f + 0.65f * own) * ease(late) * (1 + 0.06f * sin(t * 0.7f + i * 2.1f)), half = (0.11f + 0.13f * rnd(i, 63)) * open * on, z = 8.5f + 4.7f * q, x = 0.10f * (i % 2 * 2 - 1);
+            m.facing(x, tall * 0.5f, z, O);
+            for (int j = 0; j < 4; j++) { float h = j / 3f, w = half * (j == 0 ? 1 : j == 1 ? 0.94f : j == 2 ? 0.80f : 0.50f); for (int k = -1; k <= 1; k++) m.node(x + O[3] * w * k, 0.05f + tall * h, z + O[5] * w * k, (160.4f + 63.2f * (k == 0 ? 0.5f : 0.38f)) / 256f, (124 - 30 * h) / 256f, alpha(k == 0 ? blend(0xFFFF9A60, 0xFFFF4038, h * 1.5f) : blend(0xFFD01830, 0xFFA00A1E, h), Math.min(1, on * 1.6f) * (1 - smooth(h * 1.3f - 0.3f)))); }
+            m.net(FX, false, 3);
         }
     }
 
