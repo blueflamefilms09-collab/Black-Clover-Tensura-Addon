@@ -44,3 +44,10 @@ Figures made in Blender (models.py): water_dragon 467 faces, water_fin 22, water
 - holy_water_assassination_bullet: 16 ticks for 34 blocks; the bolt pierces, the drawing flies to the aim point. Hit = burst (pierced strokes + crash).
 - cascade_destroyer: ONE cast draws all four boulders (starts at ticks 0, 2, 4, 6 like the server's) and must live 26 ticks instead of the 14 of today's javelin; the server's balls home, the drawn ones fly straight with the server's spread. Needs code if they shall follow: draw each ball on its projectile. Four hits = four bursts. Only a cast longer than 30 ticks (the film) brings its own hits.
 - aqua_curtain: zone 3.5 blocks, 80 ticks, must follow the player. Closed space = the shared Dome.glass. The last 13 ticks are the falling ring.
+
+## Sixth round (falling water, first basic pages)
+- aqua_curtain, first person: the free window lies along +x of the zone. Needs code: turn the zone with the view of its caster (for their own eyes only), otherwise a caster who turns round has the strands in front.
+- cascade_destroyer: faces are highest with four balls and both falls, 1820. The rest of the notes of the fifth round stays.
+- aqua_javelin: the drawing flies 2.6 blocks a tick like the bolt and starts beside the shoulder. Needs code: hide the model of WaterProps.javelin. The hit is the server's burst (power .5); only a cast longer than 20 ticks (the film) brings its own.
+- riptide_undertow: ticks = control time (up to 60). The current lies on flat ground from caster to target and does not follow a target that is moved, nor steps in the ground. The water is out after len/1.9 ticks, so with a very short control time (under about 20 ticks) the pull is hardly seen.
+- riptide_dash: the server moves the player to the end at once. The drawing leaves the pipe out for an eye inside it, so the caster sees only the two bow waves and the wave in front.

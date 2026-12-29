@@ -172,3 +172,25 @@
 | 15-66 | free: she can walk and cast, only the hands are a little out | the same | free | free |
 | 67-71 (the ring drops) | both hands press down | the same | bends 10 degrees | knees dip |
 | 72-80 | sinks | sinks | upright | standing |
+
+## aqua_javelin: a quick throw
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0 | back beside the ear, hand open | points at the target | turned 25 degrees right | weight behind |
+| 1-2 | whips straight forward | swings down | turns through | short step |
+| 3-10 | held out, sinks slowly | hangs | upright | standing |
+
+## riptide_undertow: push, then pull
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-5 (the current runs out) | low, palm pushes along the ground | the same | bends 25 degrees | wide, knees deep |
+| 6-9 | closes to a fist | the same | leans back | weight goes behind |
+| 10-50 (the water runs back) | pulls in to the hip, small jerks | the same | leans back 10 degrees | braced |
+| last 10 | opens, sinks | the same | upright | standing |
+
+## riptide_dash: carried by the wave
+| tick | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-4 | trails behind | trails behind | flat forward, 40 degrees | front knee bent, rear leg long, feet do not run |
+| 5-7 | swings forward for balance | out to the side | comes up | slides on the front foot |
+| 8-12 | sinks | sinks | upright | standing |
