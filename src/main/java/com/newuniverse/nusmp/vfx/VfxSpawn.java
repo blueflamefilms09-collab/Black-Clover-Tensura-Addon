@@ -68,6 +68,12 @@ public final class VfxSpawn {
         return out;
     }
 
+    /** A drawing only the new look has ({@link SpellLooks#ZONE}, {@link SpellLooks#BURST}): players with the old look see nothing of it. {@code power} is whatever number the drawing reads. */
+    public static void extra(ServerLevel level, SpellArts.Cast cast, int part, Entity follow, Vec3 at, int ticks, float power) {
+        if (cast != null) send(level, new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), at, at.add(0, 1, 0), 0, ticks, power, follow == null ? -1 : follow.getId(),
+                SpellArts.tag(cast, part | SpellLooks.EXTRA, level.random.nextLong())));
+    }
+
     /** That cast broke off: its drawings at this place (or on this entity) end. */
     public static void stop(ServerLevel level, SpellArts.Cast cast, Vec3 middle, Entity follow, int color) {
         if (cast != null) send(level, new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), middle, middle.add(0, 1, 0), color, 1, 1, follow == null ? -1 : follow.getId(), SpellArts.tag(cast, SpellArts.STOP, 0)));

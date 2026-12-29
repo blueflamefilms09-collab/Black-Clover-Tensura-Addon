@@ -6,6 +6,8 @@ import com.newuniverse.nusmp.book.TimeRules.Gift;
 import com.newuniverse.nusmp.book.ext.AttributeEvents;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
 import com.newuniverse.nusmp.skill.NUSkills;
+import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -177,8 +179,14 @@ public final class TimeGifts {
         w.putLong(UNTIL, p.level().getGameTime() + ticks);
         w.putInt(LEFT, TimeRules.SWORDS);
         p.getPersistentData().put(WARD_TAG, w);
-        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.TIME_ACCEL, p, p.position().add(0, 1, 0), 0, ticks, 1.2f);
+        art(p, c -> VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.TIME_ACCEL, p, p.position().add(0, 1, 0), 0, ticks, 1f));
         tell(p, Component.translatable("anime_multiverse.time_ward.open", ticks / 20));
+    }
+
+    /** Runs the ward's effects as those of its own line in spell_arts.txt; the drawing with the twelve swords belongs to the new look (newLooks.time). */
+    private static void art(ServerPlayer p, java.util.function.Consumer<SpellArts.Cast> send) {
+        SpellArts.Cast cast = SpellArts.of("book_time", "chrono_anastasis_ward", p.getYRot());
+        SpellArts.during(cast, () -> { send.accept(cast); return true; });
     }
 
     private static boolean warded(CompoundTag w, long now) { return now < w.getLong(UNTIL) && w.getInt(LEFT) > 0; }
@@ -215,13 +223,21 @@ public final class TimeGifts {
         List<BookPage> pages = b.pages();
         for (int m = 0; m < pages.size() && mode < 0; m++) if ("chrono_anastasis".equals(pages.get(m).id())) mode = m;
         b.castCircle(p, 1.2f);
-        VfxSpawn.send(level, VfxShape.TIME_REWIND, p.position().add(0, 0.1, 0), p.position().add(0, 2, 0), 0, 30, 2.2f);
+        int swords = Math.min(TimeRules.SWORDS, blows);
+        art(p, c -> {
+            VfxSpawn.send(level, VfxShape.TIME_REWIND, p.position().add(0, 0.1, 0), p.position().add(0, 2, 0), 0, 30, 2.2f);
+            VfxSpawn.stop(level, c, p.position(), p, 0);
+            VfxSpawn.extra(level, c, SpellLooks.BURST, null, p.position().add(0, 1, 0), 20, 12 + swords);
+        });
         level.playSound(null, p.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1.6f, 0.8f);
         int hit = 0;
         for (LivingEntity t : GrimoireBook.around(p, p.position(), i.isMastered(p) ? 14 : 10)) {
             if (hit++ >= TimeRules.RETURN_FOES) break;
             Vec3 at = t.getBoundingBox().getCenter();
-            VfxSpawn.send(level, VfxShape.LIGHTNING_SPEAR, at.add(0, 7, 0), at, 0xFFFFD66E, 10, 1.0f);
+            art(p, c -> {
+                VfxSpawn.send(level, VfxShape.LIGHTNING_SPEAR, at.add(0, 7, 0), at, 0xFFFFD66E, 10, 1.0f);
+                VfxSpawn.extra(level, c, SpellLooks.BURST, null, t.position().add(0, 1, 0), 26, swords);
+            });
             b.hurt(i, p, t, mode, TimeRules.returned(blows));
         }
         tell(p, Component.translatable("anime_multiverse.time_ward.back", Math.min(blows, TimeRules.RETURN_BLOWS), Math.min(hit, TimeRules.RETURN_FOES)));
@@ -239,7 +255,11 @@ public final class TimeGifts {
                 w.putInt(LEFT, w.getInt(LEFT) - 1);
                 w.putInt(HELD, w.getInt(HELD) + 1);
                 e.setCanceled(true);
-                VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.TIME_REWIND, p, p.position().add(0, 1, 0), 0, 14, 0.7f);
+                art(p, c -> {
+                    VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.TIME_REWIND, p, p.position().add(0, 1, 0), 0, 14, 0.7f);
+                    VfxSpawn.stop(p.serverLevel(), c, p.position(), p, 0);
+                    VfxSpawn.extra(p.serverLevel(), c, SpellLooks.ZONE, p, p.position(), (int) (w.getLong(UNTIL) - now), 1 + w.getInt(HELD));
+                });
                 p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0f, 0.6f);
                 if (w.getInt(LEFT) == 0) tell(p, Component.translatable("anime_multiverse.time_ward.spent"));
                 return;
