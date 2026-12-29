@@ -157,7 +157,7 @@ final class CorundumSpells extends MagicArt {
             case SHARDS -> shards(m, t, len);
             case LANCE -> lance(m, t, dur, len);
             case FRACTURE -> wedge(m, t, len);
-            case RUSH -> rush(m, t, dur, len);
+            case RUSH -> { int q = m.quads(); rush(m, t, dur, len); OwnEye.ahead(m, q, len, 1.6f); }
             case FIST -> drive(m, t, dur, len);
             default -> { return false; }
         }
