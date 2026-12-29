@@ -2,7 +2,7 @@
 Keys lie along +z (tip forward, bow behind), bits down. Doors and walls stand on y 0 and look along +z. Run: bv/bin/python -W ignore models.py out"""
 import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
 import spell_lib as L
-L.K = 2.0
+L.K = 1.45
 
 def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
 R['bone'] = ramp('4A3E30 7E6E56 B0A084 D8CAAA F0E6CC FFFBEC')
@@ -200,3 +200,24 @@ for x, z, ht in ((-6, -5, 5), (-6, 0, 7), (-6, 5, 5), (6, -5, 5), (6, 0, 7), (6,
 cube(h, 0, 9.4, 0, 15, 2.0, 13, 'gold', 'bands')
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from sheet import Sheet, metal, noise
+from PIL import Image
+TAU_ = 2 * math.pi
+def well(u, e, R):
+    """the space behind a lock, as a skin mirrors it: bands running, one bright window"""
+    q = e+.14*np.sin(u*4+.5)+.05*np.sin(u*13); o = np.zeros(e.shape+(3,)); o[:] = R[1]
+    for lo, k in ((-.55, 2), (-.05, 3), (.50, 4), (.86, 5)): o[q > lo] = R[k]
+    o[np.abs(q+.55) < .05] = R[0]; o[np.abs(q-.20) < .05] = R[4]; o[np.abs(q+.25) < .05] = R[1]; return o
+s = Sheet(sys.argv[1] + '/magic_kit_draft.png')
+s.env(0, metal, '3A2206 7A4A0C C08618 F0BE3C FFE68A FFFFF0'); s.env(1, well, '03202C 0A5A72 14A6B4 38F0E0 A8FFF6 FFFFFF'); s.env(2, well, '07040E 1E1236 473270 7C4CC0 C8A0FF FFF0FF'); s.env(3, well, '1C0412 6E0E44 B41E70 F04A9C FF9CCB FFFFFF')
+a = np.array(s.im); H = lambda h: np.array([int(h[i:i+2], 16) for i in (0, 2, 4)], float)
+# the whirlpool of the space behind, 128 x 128, one for each of the three wells
+g = np.random.default_rng(11)
+for q, t in enumerate(('03202C 0A5A72 14A6B4 38F0E0 F4FFFF', '07040E 241446 55368A 9A6CE0 F4E8FF', '1C0412 6E0E44 B41E70 F04A9C FFE0F0')):
+    R = [H(h) for h in t.split()]; y, x = np.mgrid[0:64, 0:64]; u, v = (x-31.5)/32, (y-31.5)/32; d = np.hypot(u, v); w = np.arctan2(v, u); z = np.sin(w*3 + d*11 + .6*np.sin(w*2+d*5)) + .35*np.sin(w*7 - d*19); nz = noise(g, 64, 64, 6)
+    f = np.full((64, 64, 4), 255.); f[..., :3] = R[1]; f[z > .1, :3] = R[2]; f[z > .85, :3] = R[3]; f[z < -.8, :3] = R[0]; f[d < .22, :3] = R[3]; f[d < .12, :3] = R[4]; f[(nz > .80) & (d > .35), :3] = R[4]
+    a[256:384, 128+128*q:256+128*q] = np.kron(f, np.ones((2, 2, 1)))
+s.im = Image.fromarray(a.astype(np.uint8))
+own = np.full((32, 32, 4), 255.); own[..., :3] = H('5A3408'); own[2:30, 2:30, :3] = H('D09624'); own[2:20, 2:28, :3] = H('F4C440'); own[4:8, 4:24, :3] = H('FFE278'); own[4:6, 4:14, :3] = H('FFF8C8')
+s.tiles(own); s.smear('5A3408 C08618 F4C440 FFE278 FFFFF0'); s.save()
