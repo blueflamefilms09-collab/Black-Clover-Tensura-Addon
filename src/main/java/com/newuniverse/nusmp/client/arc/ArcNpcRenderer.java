@@ -92,9 +92,13 @@ public class ArcNpcRenderer extends ZogratisRenderer<ArcNpcEntity> {
         super.render(e, yaw, partial, pose, buffers, light);                   // the name tag
     }
 
+    /** True while a screen draws a character as a picture (render thread only). */
+    public static boolean portrait;
+
     /** The character's name shows over its head from 20 blocks (a custom name keeps vanilla's rule: it shows when you look at it). */
     @Override
     protected boolean shouldShowName(ArcNpcEntity e) {
+        if (portrait) return false;                                            // the contract window writes the name under the picture itself
         if (super.shouldShowName(e)) return true;
         return !e.isInvisible() && e.character() != null && this.entityRenderDispatcher.distanceToSqr(e) < NAME_RANGE_SQR;
     }

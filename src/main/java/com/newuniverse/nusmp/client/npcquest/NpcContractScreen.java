@@ -76,7 +76,9 @@ public final class NpcContractScreen extends Screen {
         g.fill(21, 21, 89, 103, 0xFF261E2C);
         pose.popPose();
         if (minecraft.level != null && minecraft.level.getEntity(view.entity()) instanceof LivingEntity who) {
+            com.newuniverse.nusmp.client.arc.ArcNpcRenderer.portrait = true;
             InventoryScreen.renderEntityInInventoryFollowsMouse(g, (int) (ox + 21 * s), (int) (oy + 21 * s), (int) (ox + 89 * s), (int) (oy + 103 * s), (int) (40 * s), 0.35f, mx, my, who);
+            com.newuniverse.nusmp.client.arc.ArcNpcRenderer.portrait = false;
         }
         pose.pushPose();
         pose.translate(ox, oy, 400);
