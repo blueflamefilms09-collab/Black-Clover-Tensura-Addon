@@ -1432,3 +1432,9 @@ Every magic has its switch in `anime_multiverse/magic-functions-server.toml`, al
 - NEW, admin: with `animeMultiverseAdminSkillTest` an operator can cast Black Neverland and Quintile without stars and heirs.
 - KEPT: every old look (switch off = as before), damage, cost and timing; Vortex untouched; Time not switched on until the owner has answered.
 - Found by looking at real pictures: faces nearer than 0.7 blocks to the eye are invisible and whole from 1.7 blocks on (`FlowTrios.near`); drawings for the caster's own eyes sit 1.8 blocks away.
+
+### Hand-over version 4b463576a (29 December, 18:53)
+- FIXED (test tool only): `tools/page_counts.py` took a drawing for a book of the same class name (Scale, Shakudo, Spike, Ash, Thread, Soul Corpse) and counted 10 pages instead of 15. No page was missing. It skips `vfx/client` now and reads in a fixed order.
+- NEW, switched off: 92 redrawn magics in `spell_arts.txt`, one switch each in `new-looks-client.toml`; only Ice is on.
+- After it, on this branch only until its own checks are green: Gel, Mud, Curse Warding, Spike, Ice Wedge (the last two first drafts), new looks for Body, Creation, Kotodama (words stay English, owner), Permeation, Switching, and the fixes for the caster's own eyes. All 1,450 pages are inside the drawing budget (2,300 faces; 1,925 at half detail).
+- Seen in pictures of the real game (361 spells of 23 magics). Being fixed: skull heads in Choking Fumes, an old star circle in Venom Rain, old gold bells beside Scale, about nine spells whose caster sees next to nothing.
