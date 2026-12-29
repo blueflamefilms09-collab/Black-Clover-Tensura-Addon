@@ -164,6 +164,12 @@ final class AirSpells extends MagicArt {
     /** Air Step: a disc of air stamped behind you as a springboard, then hard six-cornered pads that pop up under each stride and ring as they are trodden. */
     private static void step(MagicMesh m, float t, float dur, float L) {
         float out = 1 - smooth((t - dur + 4) / 4), e = ease(t / 8);
+        if (L > 3 && Math.abs(m.eye(0) - L) < 0.9f && Math.abs(m.eye(2)) < 0.7f) {                // he who stepped stands at its end already: the air he brought along runs on ahead of him, and a pad gives way at each side
+            for (int k = 0; k < 3; k++) { float q = clamp((t - 2.2f * k) / 11); if (q > 0 && q < 1) donut(m, L + 2.4f + 6.5f * ease(q), 0.35f, 0, 1, 0.08f, 0, 1.5f + 1.1f * ease(q), 0.13f * (1 - 0.6f * q), smooth(q * 6) * (1 - q) * out); }
+            for (int k = -1; k <= 1; k += 2) { float age = t - 1.2f * (k + 1); if (age > 0) { pad(m, L + 2.6f, -0.72f, k * 1.7f, 0.95f * ease(age / 3), smooth(age) * (1 - smooth((age - 7) / 6)) * out); float ring = clamp((age - 1) / 8); donut(m, L + 2.6f, -0.8f - 0.1f * ring, k * 1.7f, 0, 1, 0, 0.7f + 0.8f * ring, 0.13f * (1 - ring), (1 - ring) * out); }
+                for (int j = 0; j <= 9; j++) { float f = j / 9f; m.point(L + 1.9f + 7 * f * ease(t / 6), -0.45f + 0.35f * sin(f * 7 + k), k * (2.2f + 0.25f * sin(f * 5 + t * 0.3f)), 0.2f * sin(PI * (0.06f + 0.9f * f)), alpha(blend(DEEP, PALE, f), 0.85f * out)); } m.ribbon(SOFT, false, 0, 0.5f); }
+            floorRing(m, L, -0.97f, 0, 2 + 2.4f * e, 0.8f, 1 - smooth((t - 6) / 7)); return;
+        }
         donut(m, -0.1f, -0.1f, 0, 1, 0.15f, 0, 0.45f + 1.0f * e, 0.24f * (1 - 0.6f * e), 1 - smooth((t - 3) / 4));
         floorRing(m, 0, -0.97f, 0, 0.5f + 2.2f * e, 0.8f, 1 - smooth((t - 5) / 6));
         for (int i = 0, n = m.some(8, 4); i < n; i++) { float a = 1.9f + i * 2.5f / n, q = 0.4f + 1.8f * e * (0.6f + rnd(i, 1)); if (e < 0.95f) { dust(m, cos(a) * q, -0.75f, sin(a) * q, 0.25f + 0.3f * e, 1 - e, i, t); clod(m, i, cos(a) * q * 1.15f, -0.9f + 1.4f * sin(PI * e) * rnd(i, 2), sin(a) * q * 1.15f, 0.032f * (1 - e), t * 0.4f + i); } }
