@@ -32,6 +32,9 @@ Ice was the first, Wind the second. Both are built in and **switched off**: ever
 | `+cast@24` | an extra drawing the spell does not send itself: up to 24 blocks, ends at a wall |
 | `>` | that extra drawing also ends at the first body |
 | `+zone~s` | only for an Ultimate: from the start of the wind-up, as long as it lasts |
+| `+burst~b` | on every body the page's own code names with `VfxSpawn.body(target, colour, ticks)`, round its middle |
+| `+mark~b` | the same, but not a drawing: cracks of light on the body itself (`SealCracks`) |
+| `+cast@38>:/1.6` | a flight at 1.6 blocks a tick: it lasts as long as its way |
 | `+zone~-34:80` / `~0` | only for an Ultimate: 34 ticks before the release / with it. Its size is the radius of the spell in blocks |
 | `!shot` | the Tensura projectile of this page is not shown beside the drawing; it still flies and hits on the server |
 | `!prop` | the model this page puts into the world (swords, whip, lamp, bird) is not shown beside the drawing, on clients that show the drawing |

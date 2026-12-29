@@ -73,6 +73,18 @@ public final class VfxSpawn {
         if (cast != null) send(level, new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), middle, middle.add(0, 1, 0), color, 1, 1, follow == null ? -1 : follow.getId(), SpellArts.tag(cast, SpellArts.STOP, 0)));
     }
 
+    /** What the page that is cast now draws on this body ({@link SpellArts.Use#BODY}); nothing if its line asks for nothing. At most two small packets. */
+    public static void body(net.minecraft.world.entity.LivingEntity on, int color, int ticks) {
+        SpellArts.Cast cast = SpellArts.now();
+        if (cast == null || !(on.level() instanceof ServerLevel level)) return;
+        for (SpellArts.Use u : SpellArts.ROWS.get(cast.row).more()) {
+            if (u.at() != SpellArts.Use.BODY) continue;
+            Vec3 middle = on.position().add(0, 1, 0);
+            send(level, new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), middle, middle.add(0, 1, 0), color, u.lasts(ticks), u.scale(), u.part() == SpellLooks.MARK_BODY ? on.getId() : -1,
+                    SpellArts.tag(cast, u.part() | SpellLooks.EXTRA, level.random.nextLong())));
+        }
+    }
+
     private static VfxPayload tagged(VfxPayload p) {
         long seed = SpellArts.seed(p.shape(), p.seed());
         return seed == p.seed() ? p : new VfxPayload(p.shape(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), seed);
@@ -83,6 +95,7 @@ public final class VfxSpawn {
         for (SpellArts.Use u : SpellArts.ROWS.get(cast.row).more()) {
             if (u.at() != SpellArts.Use.CAST) continue;                                       // an Ultimate's: see moment
             Vec3 a = from, b = from.add(0, 1, 0);
+            int ticks = u.ticks() > 0 ? u.ticks() : 20;
             if (u.blocks() >= 0) {
                 boolean flies = (u.part() & 3) == SpellLooks.CAST;
                 Vec3 eye = from.add(0, p.getEyeHeight(), 0), way = u.level() && look.horizontalDistanceSqr() > 1e-4 ? new Vec3(look.x, 0, look.z).normalize() : look;
@@ -93,11 +106,12 @@ public final class VfxSpawn {
                     var met = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(p.serverLevel(), p, start, hit, new net.minecraft.world.phys.AABB(start, hit).inflate(1), e -> e instanceof net.minecraft.world.entity.LivingEntity && !e.isSpectator(), 0.6f);
                     if (met != null) far = Math.min(far, Math.max(2, met.getEntity().getBoundingBox().getCenter().subtract(start).dot(way)));
                 }
+                if (u.pace() > 0) ticks = Math.max(2, (int) Math.round(far / u.pace()));
                 Vec3 hand = from.add(0, 1.5, 0);                                               // a cast is drawn from one and a half blocks over the ground
                 a = flies ? hand : hit;
                 b = flies ? u.level() ? hand.add(way.scale(far)) : start.add(way.scale(far)) : hit.add(0, 1, 0);
             }
-            send(p.serverLevel(), new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), a, b, color, u.ticks() > 0 ? u.ticks() : 20, u.scale(), u.blocks() < 0 ? p.getId() : -1,
+            send(p.serverLevel(), new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), a, b, color, ticks, u.scale(), u.blocks() < 0 ? p.getId() : -1,
                     SpellArts.tag(cast, u.part() | SpellLooks.EXTRA, p.serverLevel().random.nextLong())));
         }
     }

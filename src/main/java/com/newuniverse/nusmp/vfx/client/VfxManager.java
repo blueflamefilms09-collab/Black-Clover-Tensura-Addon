@@ -357,7 +357,8 @@ public final class VfxManager {
             int part = com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed());
             if (com.newuniverse.nusmp.vfx.SpellArts.shown(art)) {
                 if (com.newuniverse.nusmp.vfx.SpellArts.stops(p.seed())) { endArt(p, art); return; }
-                if ((part & 3) == com.newuniverse.nusmp.vfx.SpellLooks.HIDE) VfxSounds.play(p.shapeType(), p.from(), (p.power() <= 0 ? 1 : p.power()) * VfxInstance.scaleFor(p.shapeType()));      // not seen, still heard
+                if (part == com.newuniverse.nusmp.vfx.SpellLooks.MARK_BODY) com.newuniverse.nusmp.vfx.client.flow.SealCracks.on(p.followEntity(), mc.level.getGameTime(), p.duration(), p.color());
+                else if ((part & 3) == com.newuniverse.nusmp.vfx.SpellLooks.HIDE) VfxSounds.play(p.shapeType(), p.from(), (p.power() <= 0 ? 1 : p.power()) * VfxInstance.scaleFor(p.shapeType()));      // not seen, still heard
                 else spawnArt(p, art);
                 return;
             }

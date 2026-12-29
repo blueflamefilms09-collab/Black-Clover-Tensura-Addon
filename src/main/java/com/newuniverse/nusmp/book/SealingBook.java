@@ -49,6 +49,7 @@ public class SealingBook extends GrimoireBook {
         b.hurt(i, p, t, mode, 6f);
         t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, dur, 1));
         b.vfx(p, shape, SealColor.of(p).argb(), t.position().add(0, t.getBbHeight() / 2, 0), t.position(), dur, Math.max(0.8f, t.getBbHeight() / 1.8f));   // 0.34
+        VfxSpawn.body(t, SealColor.of(p).argb(), dur);
     }
 
     private static int orbit(ServerPlayer p) { return SealColor.of(p) == SealTint.GOLD ? 0xFFFFD580 : SealColor.of(p).argb(); }

@@ -120,6 +120,17 @@ class MagicArtsTest {
         assertEquals("chain", SpellArts.of("book_lightning", "chain", "luck", 0).page());
         assertNull(SpellArts.of("book_lightning", "thunder_fiend", "luck", 0));
     }
+
+    /** What a page draws on the bodies it names, and a flight that lasts as long as its way. */
+    @Test void onABody() {
+        SpellArts.Use mark = row("seal").more().get(0);
+        assertTrue(mark.part() == SpellLooks.MARK_BODY && mark.at() == SpellArts.Use.BODY && !mark.due(500, 100), "sent by the page for each body, never by a wind-up");
+        assertEquals(100, mark.lasts(100)); assertEquals(20, mark.lasts(20));
+        long seed = SpellLooks.tag(SpellLooks.COUNT, SpellLooks.MARK_BODY, 5);
+        assertTrue(SpellLooks.part(seed) == SpellLooks.MARK_BODY && !SpellArts.stops(seed));
+        assertEquals(1.6f, row("seal_stamp").more().get(0).pace());
+        assertTrue(java.util.Arrays.stream(row("seal").uses()).allMatch(java.util.Objects::isNull), "the approved Seal is left alone");
+    }
     private static SpellArts.Row row(String page) { return SpellArts.ROWS.stream().filter(r -> r.page().equals(page)).findFirst().orElseThrow(); }
 
     /** At most 2300 faces for one cast, no memory taken while drawing, and as many at once as are allowed within what one frame may have. */
@@ -139,6 +150,7 @@ class MagicArtsTest {
                 assertTrue(least <= 256, SpellArts.ROWS.get(row).page() + " takes memory for every frame: " + least);
             }
             System.out.println("art " + SpellArts.ROWS.get(row).page() + " " + full[row] + " " + half[row] + " " + fifth[row]);
+            if (!asks(SpellArts.ROWS.get(row), 0) && !asks(SpellArts.ROWS.get(row), 1) && !asks(SpellArts.ROWS.get(row), 2)) continue;      // only marks bodies (SealCracks: 24 faces each)
             assertTrue(full[row] > 0 && full[row] < 2300, SpellArts.ROWS.get(row).page() + ": " + full[row] + " faces");
         }
         int f = Arrays.stream(full).max().orElse(0), h = Arrays.stream(half).max().orElse(0);
