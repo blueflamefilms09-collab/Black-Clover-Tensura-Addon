@@ -640,3 +640,20 @@ bone_spear BONE_FX1=hide BONE_FX3=burst*3:20 +cast@3:30
 bone_armor WEAPON_CONSTRUCTS=front
 rib_cage BONE_FX2=feet*1.9
 bone_rain BONE_FX1=zone*3:80!
+@ transmutation book_transmutation
+iron_spikes TRANSMUTATION_FX2=hide TRANSMUTATION_FX1=hide !prop
+magic_convert TRANSMUTATION_FX2=hide TRANSMUTATION_FX1=cast:40 TRANSMUTATION_FX3=burst*2:40
+quagmire TRANSMUTATION_FX2=zone*1.5 TRANSMUTATION_FX3=hide
+grand_transmutation TRANSMUTATION_FX2=zone*1.5:60 TRANSMUTATION_FX3=hide
+alchemic_blades TRANSMUTATION_FX3=burst*1.5:32
+flowering TRANSMUTATION_FX2=zone*2.25:78 TRANSMUTATION_FX3=hide +run@3:30
+transmuted_sentinel TRANSMUTATION_FX2=zone*1.5:50 TRANSMUTATION_FX3=burst*2
+transformation_guise ALCHEMY_CIRCLE=hide TRANSMUTATION_FX1=hide MAGIC_CIRCLE_EXPLOSION=burst:34
+alchemic_copper_bolts TRANSMUTATION_FX1=cast*1.5 TRANSMUTATION_FX3=burst*2
+alchemic_sand_shower TRANSMUTATION_FX1=cast:22
+alchemic_rubber_spring TRANSMUTATION_FX2=front*1.8:26
+alchemic_lead_weights TRANSMUTATION_FX1=cast
+alchemic_brass_whips TRANSMUTATION_FX1=cast:24
+alchemic_salt_flats MAGIC_CIRCLE=hide TRANSMUTATION_FX2=zone*1.5
+alchemic_iron_rain MAGIC_CIRCLE=hide TRANSMUTATION_FX2=zone*1.5
+living_statue TRANSMUTATION_FX2=zone*1.667:80 TRANSMUTATION_FX3=burst*2:60
