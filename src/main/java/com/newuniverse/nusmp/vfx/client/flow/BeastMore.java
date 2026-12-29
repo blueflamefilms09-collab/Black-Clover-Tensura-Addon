@@ -15,7 +15,7 @@ final class BeastMore extends MagicArt {
     @Override String[] pages() { return PAGES; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { switch (spell) { case CHARGE -> { G = -1; charge(m, t, dur, len); } case FERAL -> { G = -1.5f; feral(m, t, dur, len); } default -> { return false; } } return true; }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { G = 0.03f; switch (spell) { case TIGER -> { if (dur < 25) spring(m, t, dur); else pounce(m, t, dur, r); } case HAWK -> hawk(m, t, dur, r); case SPIRIT -> rise(m, t, dur, r); case KING -> king(m, dur > 99 ? t + KINGS - dur : t + KINGS, dur > 99 ? KINGS : KINGS + dur, r); default -> { return false; } } return true; }
-    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { G = -0.97f; switch (spell) { case FORM -> form(m, t, dur); case PACK -> pack(m, t, dur, p); case PRIMAL -> primal(m, t, dur); default -> { return false; } } return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { G = -0.97f; switch (spell) { case FORM -> form(m, t, dur); case PACK -> pack(m, t, dur, p); case PRIMAL -> primal(m, t, dur); case HAWK -> brow(m, t, dur); default -> { return false; } } return true; }
     @Override boolean turns(int spell) { return spell == FORM || spell == HAWK || spell == PRIMAL; }
     @Override boolean caster(int spell) { return spell == FORM; }
     @Override float seek(int spell, int part, float size) { return switch (spell) { case CHARGE -> 8; case FERAL -> 5; case PACK -> 4; case TIGER -> size; case HAWK -> size; default -> 0; }; }
@@ -49,7 +49,7 @@ final class BeastMore extends MagicArt {
         if (mine) { for (int s = -1; s <= 1; s += 2) for (int j = 0; j < 6; j++) lock(m, 0.95f, -0.16f - 0.10f * j + 0.02f * sin(t * 0.2f + j), s * (1.12f - 0.05f * j), 0.25f, 0.55f, -s * (0.35f + 0.08f * (j % 3)), 0.30f * k * breathe, 0.17f, 0.1f, j % 3 == 1 ? UNDER : GOLD, WHITE); }
         else {
             for (int s = -1; s <= 1; s += 2) { limb(m, s > 0 ? 2 : 3, 6 * s, 22, 11, 0.155f, 4, 6, k * breathe, t); limb(m, s > 0 ? 4 : 5, 2.1f * s, 12, 11, 0.150f, 3, 5, k * breathe, t);
-                for (int j = 0; j < 3; j++) lock(m, 0.05f - 0.10f * j, G + 1.72f, s * (0.17f + 0.025f * j), -0.25f, 1, s * 0.35f, 0.34f * k - 0.05f * j, 0.20f, 0.05f, j == 1 ? UNDER : GOLD, WHITE);                             // ears
+                for (int j = 0; j < 3; j++) lock(m, 0.05f - 0.10f * j, G + 1.84f, s * (0.17f + 0.025f * j), -0.25f, 1, s * 0.35f, 0.34f * k - 0.05f * j, 0.20f, 0.05f, j == 1 ? UNDER : GOLD, WHITE);                             // ears
                 for (int j = 0; j < 5; j++) lock(m, -0.05f + 0.05f * (j % 2), G + 1.44f - 0.04f * j, s * (0.13f + 0.075f * j), -0.55f, 0.65f, s * (0.3f + 0.15f * j), 0.30f * k * breathe, 0.24f, 0.25f, j % 2 == 0 ? GOLD : UNDER, WHITE); }     // the collar
             for (int j = 0; j < 10; j++) lock(m, -0.13f, G + 1.40f - 0.075f * j, 0.05f * (j % 2 == 0 ? 1 : -1), -1, 0.40f, 0.25f * sin(j * 2.1f), (0.40f - 0.018f * j) * k * breathe, 0.26f, 0.3f, j % 3 == 0 ? UNDER : GOLD, WHITE);
             float X0 = -0.13f, Y0 = G + 0.74f, Z0 = 0; for (int j = 1; j <= 6; j++) { float f = j / 6f, X = -0.13f - 0.85f * f * k, Y = G + 0.74f + 0.34f * sin(f * 3.2f) - 0.20f * f, Z = 0.34f * f * sin(t * 0.24f - f * 2.2f); pelt(m, X0, Y0, Z0, X, Y, Z, 0.05f, 0.05f, 2, 4, 0.24f * k, j > 4 ? UNDER : GOLD, 0.18f, 0); X0 = X; Y0 = Y; Z0 = Z; } }
@@ -121,11 +121,13 @@ final class BeastMore extends MagicArt {
 
     // ------------------------------------------------------------------ Hawk Eye
     /** A hawk's brow and beak lie over the caster's face; above every foe in reach an eye of the same gold opens, looks down, narrows and is gone. */
-    private static void hawk(MagicMesh m, float t, float dur, float r) {
+    private static void brow(MagicMesh m, float t, float dur) {
         boolean mine = own(m, 0, 0); float k = ease((t + 0.6f) / 2), end = clamp((t - dur + 9) / 8); int from = m.quads();
-        if (mine) { float o = smooth((t - 12) / 8); for (int s = -1; s <= 1; s += 2) for (int j = 0; j < 7; j++) lock(m, 1.4f, 1.62f + 0.98f + 0.02f * j + 0.5f * (1 - k) + 0.7f * o - 0.16f * Math.max(0, j - 3), s * (0.25f + 0.26f * j), 0.1f, -0.75f, s * 0.55f, 0.40f + 0.05f * j, 0.32f, 0, j % 3 == 1 ? UNDER : GOLD, WHITE); }
+        if (mine) { float o = smooth((t - 12) / 8); for (int s = -1; s <= 1; s += 2) for (int j = 0; j < 7; j++) lock(m, 1.4f, G + 1.62f + 0.98f + 0.02f * j + 0.5f * (1 - k) + 0.7f * o - 0.16f * Math.max(0, j - 3), s * (0.25f + 0.26f * j), 0.1f, -0.75f, s * 0.55f, 0.40f + 0.05f * j, 0.32f, 0, j % 3 == 1 ? UNDER : GOLD, WHITE); }
         else { fig(m, BROW, 0.03f, G + 1.42f, 0, 1, -0.05f, 0, 0, 1, 0, 0.064f, 1); for (int s = -1; s <= 1; s += 2) for (int j = 0; j < 5; j++) lock(m, -0.18f, G + 1.80f - 0.10f * j, s * (0.14f + 0.05f * j), -1, 0.55f - 0.16f * j + 0.06f * sin(t * 0.5f + j), s * 0.55f, 0.55f, 0.26f, 0.15f, j % 2 == 0 ? GOLD : UNDER, WHITE); }
         if (t < 1.4f) tear(m, from, 1 - k, -0.4f, 0.2f, 0); tear(m, from, end, -0.5f, 0.3f, 0); tufts(m, 0, G + 1.6f, 0, t, 13, 7, 0.9f, 0.26f, GOLD, 291);
+    }
+    private static void hawk(MagicMesh m, float t, float dur, float r) {
         // the look: rings of torn air that run out low over the ground
         for (int w = 0; w < 2; w++) { float f = (t + 0.5f - 3 * w) / 9; if (f <= 0 || f >= 1) continue; float R = 0.9f + (r - 0.9f) * ease(f); for (int s = 0; s < 7; s++) { for (int j = 0; j <= 4; j++) { float a = TAU * (s + 0.62f * j / 4) / 7 + w; to(cos(a) * R, G + 0.35f + 0.08f * sin(a * 9 + w), sin(a) * R, 0.16f * sin(PI * (0.12f + 0.8f * j / 4f))); } stroke(m, HOLY, clamp((f - 0.5f) * 2), WHITE); } }
         int n = SITE.foes; if (n < 0) { eye(m, 3.6f, 2.55f, 1.2f, t - 1.5f, dur, 1, 0); eye(m, 5.4f, 2.55f, -2, t - 2.2f, dur, 1, 1); }

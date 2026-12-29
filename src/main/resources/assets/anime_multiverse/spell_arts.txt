@@ -505,7 +505,7 @@ beast_form SPIRIT_AURA=burst
 feral_claws WIND_SLASH=cast:18
 pack_hunt WEAPON_CONSTRUCTS=burst
 tiger_pounce BEAST_FX3=front*3.5:+10
-hawk_eye BEAST_FX1=front*3:40
+hawk_eye BEAST_FX1=front*3:40 +burst:40
 spirit_beast_summon BEAST_FX3=front*2:30
 primal_beast_form BEAST_FX3=burst:34
 ultimate_beast BEAST_FX2=hide BEAST_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
@@ -518,6 +518,18 @@ bone_spear BONE_FX1=hide BONE_FX3=burst*3:20 +cast@3:30
 bone_armor WEAPON_CONSTRUCTS=front
 rib_cage BONE_FX2=feet*1.9
 bone_rain BONE_FX1=zone*3:80!
+bone_sprout BONE_FX2=hide +slope@6:30
+bone_blade BONE_FX1=hide +cast@3.5:22
+branching_bone BONE_FX1=hide +cast@14>:26
+bone_thicket BONE_FX2=front*3:70!
+bone_extension BONE_FX1=hide +cast@14:26
+bone_wall BONE_FX2=front:170
+splinter_burst BONE_FX3=zone*3:26
+bone_regrowth BONE_FX2=hide +burst:40
+bone_forest BONE_FX2=zone*3:110!
+bone_cage BONE_FX2=front*3:100
+thousand_bone_grave BONE_FX3=zone*3:112!
+ultimate_bone BONE_FX2=hide BONE_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
 @ transmutation book_transmutation
 iron_spikes TRANSMUTATION_FX2=hide TRANSMUTATION_FX1=hide !prop
 magic_convert TRANSMUTATION_FX2=hide TRANSMUTATION_FX1=cast:40 TRANSMUTATION_FX3=burst*2:40
