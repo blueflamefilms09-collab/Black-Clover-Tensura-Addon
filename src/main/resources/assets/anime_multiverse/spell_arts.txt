@@ -1557,7 +1557,7 @@ attribute_cut SOUL_CORPSE_FX1=cast
 attribute_field SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX1=hide !prop
 attribute_domain SOUL_CORPSE_FX3=zone! SOUL_CORPSE_FX1=hide
 attribute_guard SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX1=hide
-corpse_reanimate SOUL_CORPSE_FX1=burst:24 CORPSE_RAISE=zone
+corpse_reanimate SOUL_CORPSE_FX1=hide +burst:24 CORPSE_RAISE=zone
 corpse_marionette SOUL_CORPSE_FX3=zone! SOUL_CORPSE_FX1=hide
 corpse_swap SOUL_CORPSE_FX3=zone*1.4:60! SOUL_CORPSE_FX1=hide !prop
 corpse_legion SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX3=hide SOUL_CORPSE_FX1=hide
