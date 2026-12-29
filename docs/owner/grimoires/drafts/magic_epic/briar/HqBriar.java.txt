@@ -1,0 +1,249 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Briar Magic as Charlotte Roselei fights with it: her sword comes apart into old thorn vines, thick as an arm, black-green and heavy. They break the ground, hunt, coil and squeeze; roses open where they have bitten. */
+final class HqBriar extends MagicArt {
+    private static final String[] PAGES = {"briar_strike", "thorn_lash", "creeping_vines", "bleeding_thorn_wall", "rose_scent", "thorn_reflect", "briar_leap", "briar_garden", "corpse_hunting_briar_tree", "queen_of_briars", "rose_garden_bloom", "blue_rose_paradise", "scarlet_braided_spear", "thorn_spike_row", "thorn_javelin", "bramble_cage", "briar_whirl", "healing_rose", "wild_rose_thicket", "ultimate_briar"};
+    private static final int TREE = 8, QUEEN = 9, PARADISE = 11;
+    static final int WHITE = 0xFFFFFFFF, INK = 0xFF080A10, DUST = 0xFF8A7A62, MUD = 0xFF4A3A2A, DEAD = 0xFFB08E6A, MINT = 0xFF8CF6E0, SKY = 0xFF8CC8FF, CURSE = 0xFF2A1036;
+    static final float TAU = 6.2832f, PI = 3.1416f;
+    static final int KIT = NAMES.length - 1;
+    static float G = -1.47f;
+    private static final PaintFigure SWORD = new PaintFigure("briar_sword", KIT), ROSE = new PaintFigure("briar_rose", KIT), CROWN = new PaintFigure("briar_crown", KIT), GOWN = new PaintFigure("briar_gown", KIT);
+    @Override String[] pages() { return PAGES; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { G = -1.12f; switch (spell) { case TREE -> hunt(m, t, dur, len, (int) (len * 37) % 11, p < 0.97f ? 1 : 2); case QUEEN -> lash(m, t, dur, len); default -> { return false; } } return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { G = 0.03f; switch (spell) { case TREE -> tree(m, t, dur, r); case QUEEN -> queen(m, t, dur); case PARADISE -> paradise(m, t, dur, r); default -> { return false; } } return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { G = -0.97f; if (spell != QUEEN || p < 1.5f) return false; bind(m, t, dur); return true; }
+    /** How much darker the screen is, 0..1: a blink at the hit and daylight again (never more than a quarter, never longer than eight ticks). {@code hit} = tick of the blow. */
+    static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
+
+    // ------------------------------------------------------------------ the briar
+    private static final int MOST = 40;
+    static final float[] PX = new float[MOST], PY = new float[MOST], PZ = new float[MOST], PW = new float[MOST]; private static int n;
+    private static final float WU = 443.5f / 512, WV = 451.5f / 512;
+    private static void to(float x, float y, float z, float w) { if (n < MOST) { PX[n] = x; PY[n] = y; PZ[n] = z; PW[n++] = Math.max(0, w); } }
+    private static float tx, ty, tz;
+    private static float along(int i, int c) { int a = Math.max(0, i - 1), b = Math.min(c - 1, i + 1); tx = PX[b] - PX[a]; ty = PY[b] - PY[a]; tz = PZ[b] - PZ[a]; float l = Math.max(1e-4f, (float) Math.sqrt(tx * tx + ty * ty + tz * tz)); tx /= l; ty /= l; tz /= l; return (PW[a] - PW[b]) / l; }
+    /** A vine through the points given: the half you see, {@code seg} flat sides, before a line of ink. The bark is fixed to the wood (it does not turn with the eye). {@code old} = the coarse bark of a thick vine. */
+    private static void vine(MagicMesh m, int seg, boolean old, int tone) {
+        int c = n; n = 0; if (c < 2) return; float run = 0, last = 0, turn = old ? 32 : 16, left = old ? 0 : 64;
+        float ax = Math.abs(PX[c - 1] - PX[0]), ay = Math.abs(PY[c - 1] - PY[0]), az = Math.abs(PZ[c - 1] - PZ[0]), rx = 0.12f, ry = 0.08f, rz = 0.1f; if (ax <= ay && ax <= az) rx = 1; else if (ay <= az) ry = 1; else rz = 1;
+        for (int pass = 0; pass < 2; pass++) {
+            for (int i = 0; i < c; i++) {
+                float tilt = along(i, c), dx = tx, dy = ty, dz = tz, vx = m.eye(0) - PX[i], vy = m.eye(1) - PY[i], vz = m.eye(2) - PZ[i], sx = dy * vz - dz * vy, sy = dz * vx - dx * vz, sz = dx * vy - dy * vx, l = 1 / Math.max(1e-4f, (float) Math.sqrt(sx * sx + sy * sy + sz * sz)); sx *= l; sy *= l; sz *= l;
+                float ox = sy * dz - sz * dy, oy = sz * dx - sx * dz, oz = sx * dy - sy * dx, r = PW[i];
+                if (pass == 0) { float w = r <= 0.004f ? 0 : r + Math.min(0.012f, 0.4f * r) + 0.09f * r; for (int k = -1; k <= 1; k += 2) m.node(PX[i] + sx * w * k, PY[i] + sy * w * k, PZ[i] + sz * w * k, WU, WV, INK); continue; }
+                if (i > 0) run += (float) Math.sqrt((PX[i] - PX[i - 1]) * (PX[i] - PX[i - 1]) + (PY[i] - PY[i - 1]) * (PY[i] - PY[i - 1]) + (PZ[i] - PZ[i - 1]) * (PZ[i] - PZ[i - 1]));
+                float d = rx * dx + ry * dy + rz * dz, ex = rx - dx * d, ey = ry - dy * d, ez = rz - dz * d, a = (float) Math.atan2(ox * (dy * ez - dz * ey) + oy * (dz * ex - dx * ez) + oz * (dx * ey - dy * ex), ox * ex + oy * ey + oz * ez);
+                if (i == 0) a = a < 0 ? a + TAU + PI * 0.5f : a + PI * 0.5f; else { while (a < last - PI) a += TAU; while (a > last + PI) a -= TAU; } last = a = Math.max(PI * 0.5f, Math.min(PI * 3.5f, a));
+                float v = run * 16 / 64f; v -= 2 * (float) Math.floor(v * 0.5f); v = (384.5f + 63 * (v > 1 ? 2 - v : v)) / 512;
+                for (int k = 0; k <= seg; k++) { float g = -PI / 2 + PI * k / seg, s = sin(g), o = cos(g), nx = sx * s + ox * o + dx * tilt, ny = sy * s + oy * o + dy * tilt, nz = sz * s + oz * o + dz * tilt;
+                    m.node(PX[i] + (sx * s + ox * o) * r, PY[i] + (sy * s + oy * o) * r, PZ[i] + (sz * s + oz * o) * r, (left + 0.2f + (turn - 0.2f) * (a + g) / TAU) / 512, v, shade(tone, 0.64f + 0.36f * clamp(-0.30f * nx + 0.82f * ny + 0.40f * nz + 0.35f))); }
+            }
+            m.net(KIT, false, pass == 0 ? 2 : seg + 1);
+        }
+    }
+    private static int shade(int c, float k) { return c & 0xFF000000 | Math.min(255, (int) ((c >> 16 & 255) * k)) << 16 | Math.min(255, (int) ((c >> 8 & 255) * k)) << 8 | Math.min(255, (int) ((c & 255) * k)); }
+    private static final float[] Q = new float[20]; private static final int[] C = new int[4];
+    /** One picture of the sheet, standing in the world: its middle, its half width as a vector, its half height as a vector. */
+    private static void pic(MagicMesh m, int u, int v, int w, int h, float x, float y, float z, float ax, float ay, float az, float bx, float by, float bz, int tone) {
+        for (int k = 0; k < 4; k++) { int i = k == 1 || k == 2 ? 1 : -1, j = k > 1 ? 1 : -1, o = k * 5; Q[o] = x + ax * i + bx * j; Q[o + 1] = y + ay * i + by * j; Q[o + 2] = z + az * i + bz * j; Q[o + 3] = (u + (i > 0 ? w - 0.03f : 0.03f)) / 512; Q[o + 4] = (v + (j > 0 ? 0.03f : h - 0.03f)) / 512; C[k] = tone; } m.face(KIT, false, Q, C);
+    }
+    /** Thorns on the vine whose points are still there: hooked, turned back towards its root, one every {@code gap} blocks. Call before {@link #vine}. */
+    private static void thorns(MagicMesh m, float gap, float size, int salt, int tone) {
+        float run = gap * 0.6f, at = 0; int k = 0;
+        for (int i = 1; i < n; i++) { float dx = PX[i] - PX[i - 1], dy = PY[i] - PY[i - 1], dz = PZ[i] - PZ[i - 1], l = (float) Math.sqrt(dx * dx + dy * dy + dz * dz); if (l < 1e-4f) continue;
+            while (at + l > run) { float f = (run - at) / l, w = mix(PW[i - 1], PW[i], f), a = k * 2.4f + salt, h = size * (0.75f + 0.5f * rnd(k, salt)) * Math.min(1, w * 9); k++; run += gap * (0.75f + 0.5f * rnd(k, salt + 1)); if (h < 0.03f) continue;
+                float X = dx / l, Y = dy / l, Z = dz / l, hz = Math.abs(Y) > 0.9f ? 1 : 0, ex = Y * hz - Z * (1 - hz), ey = -X * hz, ez = X * (1 - hz), q = 1 / Math.max(1e-3f, (float) Math.sqrt(ex * ex + ey * ey + ez * ez)); ex *= q; ey *= q; ez *= q;
+                float fx = Y * ez - Z * ey, fy = Z * ex - X * ez, fz = X * ey - Y * ex, c = cos(a), s = sin(a), nx = ex * c + fx * s, ny = ey * c + fy * s, nz = ez * c + fz * s, px = PX[i - 1] + dx * f, py = PY[i - 1] + dy * f, pz = PZ[i - 1] + dz * f; if (py + ny * w < G) continue;
+                spike(m, px + nx * w * 0.75f, py + ny * w * 0.75f, pz + nz * w * 0.75f, nx - X * 0.45f, ny - Y * 0.45f, nz - Z * 0.45f, h, tone); }
+            at += l; }
+    }
+    /** One thorn from its foot along a direction. */
+    private static void spike(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float h, int tone) {
+        float vx = m.eye(0) - x, vy = m.eye(1) - y, vz = m.eye(2) - z, sx = dy * vz - dz * vy, sy = dz * vx - dx * vz, sz = dx * vy - dy * vx, l = 1 / Math.max(1e-4f, (float) Math.sqrt(sx * sx + sy * sy + sz * sz)), w = h * 0.34f * l; if (sy < 0) w = -w;
+        h *= 0.5f; pic(m, 136, 384, 12, 20, x + dx * h, y + dy * h, z + dz * h, sx * w, sy * w, sz * w, dx * h, dy * h, dz * h, tone);
+    }
+    private static final float[] SEE = new float[10];
+    /** A rose: an outer round of petals and an inner one lifted off it. It looks along nx, ny, nz and a little to you; {@code open} 0 a bud .. 1. */
+    private static void rose(MagicMesh m, float x, float y, float z, float nx, float ny, float nz, float r, float open, boolean red, int tone) {
+        if (r < 0.02f || open < 0.03f) return; m.facing(x, y, z, SEE); float s = 0.75f; nx += SEE[0] * s; ny += SEE[1] * s; nz += SEE[2] * s; float l = 1 / Math.max(1e-3f, (float) Math.sqrt(nx * nx + ny * ny + nz * nz)); nx *= l; ny *= l; nz *= l;
+        float ax = -nz, az = nx, q = (float) Math.sqrt(ax * ax + az * az); if (q < 1e-3f) { ax = 1; az = 0; q = 1; } ax /= q; az /= q; float bx = -az * ny, by = az * nx - ax * nz, bz = ax * ny; int u = red ? 200 : 152; float R = r * (0.35f + 0.65f * open), I = r * (0.42f + 0.24f * open), h = r * 0.34f;
+        pic(m, u, 384, 24, 24, x, y, z, ax * R, 0, az * R, bx * R, by * R, bz * R, tone);
+        float c = 0.8f, d = 0.6f; pic(m, u + 24, 384, 24, 24, x + nx * h, y + ny * h, z + nz * h, (ax * c + bx * d) * I, by * d * I, (az * c + bz * d) * I, (bx * c - ax * d) * I, by * c * I, (bz * c - az * d) * I, tone);
+    }
+    private static void leaf(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float h, int tone) { m.facing(x, y, z, SEE); float ax = dy * SEE[2] - dz * SEE[1], ay = dz * SEE[0] - dx * SEE[2], az = dx * SEE[1] - dy * SEE[0], l = h * 0.38f / Math.max(1e-3f, (float) Math.sqrt(ax * ax + ay * ay + az * az)); h *= 0.5f; pic(m, 248, 384, 12, 16, x + dx * h, y + dy * h, z + dz * h, ax * l, ay * l, az * l, dx * h, dy * h, dz * h, tone); }
+    /** Petals let go: thrown a little, then they rock down and lie on the ground until they curl up. */
+    private static void petals(MagicMesh m, float x, float y, float z, float far, float up, float e, float stay, int many, boolean red, int salt) {
+        for (int i = 0, k = m.some(many, many / 2); i < k; i++) { float g = e - 2.5f * rnd(i, salt); if (g <= 0) continue; float a = TAU * (i + rnd(i, salt + 1)) / k, v = 0.35f + 0.65f * rnd(i, salt + 2), rise = up * (0.4f + 0.6f * rnd(i, salt + 3)), Y = y + rise * ease(g / 4) - Math.max(0, g - 2) * (0.085f + 0.05f * rnd(i, salt + 4)), d = far * v * ease(g / 9), rock = sin(g * 0.55f + i), s = (0.075f + 0.05f * rnd(i, salt + 5)) * (1 - smooth((g - stay * (0.7f + 0.3f * rnd(i, salt + 6)) + 4) / 4)); boolean down = Y < G + 0.02f; if (down) { Y = G + 0.015f; rock = 0.6f * sin(i * 2.1f); } if (s < 0.01f) continue; float X = x + cos(a) * d + (down ? 0 : 0.12f * rock), Z = z + sin(a) * d, c = cos(a + rock), w = sin(a + rock);
+            if (down) pic(m, red ? 268 : 260, 384, 8, 8, X, Y, Z, c * s, 0, w * s, -w * s, 0, c * s, WHITE); else { m.facing(X, Y, Z, SEE); if (SEE[9] < 1.7f) continue; float t = 0.45f + 0.55f * Math.abs(cos(g * 0.4f + i * 1.7f)); pic(m, red ? 268 : 260, 384, 8, 8, X, Y, Z, (SEE[3] * c + SEE[6] * w) * s * t, SEE[7] * w * s * t, (SEE[5] * c + SEE[8] * w) * s * t, (SEE[6] * c - SEE[3] * w) * s, SEE[7] * c * s, (SEE[8] * c - SEE[5] * w) * s, WHITE); } }
+    }
+    // ------------------------------------------------------------------ the ground it breaks
+    private static void dust(MagicMesh m, float x, float y, float z, float half, int i, float left) { m.sprite(SMOKE, false, x, y, z, half, i * 1.7f, alpha(blend(DUST, MUD, rnd(i, 9)), left)); }
+    private static void ringDust(MagicMesh m, float x, float z, float r, float e, float life, int many, int salt) { for (int i = 0, k = m.some(many, many / 2); i < k; i++) { float q = e / (life * (0.7f + 0.3f * rnd(i, salt))); if (q >= 1 || q <= 0) continue; float a = TAU * (i + rnd(i, salt + 1)) / k, d = r * (0.6f + 0.6f * ease(q)); dust(m, x + cos(a) * d, G + 0.15f + 0.5f * q, z + sin(a) * d, r * (0.12f + 0.20f * q), i, 0.7f * (1 - q)); } }
+    /** Turf and earth lifted by something thick that comes through: slabs that lean outward round the hole, and clods thrown. */
+    private static void hole(MagicMesh m, float x, float z, float r, float e, float left, int clods, int salt) {
+        if (e <= 0 || left <= 0) return; float up = ease(e / 2.2f) * left; int s = r > 0.5f ? 7 : 5;
+        for (int i = 0; i < s; i++) { float a = TAU * (i + 0.5f * rnd(i, salt)) / s, c = cos(a), d = sin(a), w = r * 0.42f * (0.7f + 0.6f * rnd(i, salt + 1)), in = r * 0.72f, out = r * (1.25f + 0.35f * rnd(i, salt + 2)), h = r * 0.55f * (0.5f + 0.8f * rnd(i, salt + 3)) * up; int u = 296 + 4 * (i % 4);
+            for (int k = 0; k < 4; k++) { boolean o = k > 1, q = k == 1 || k == 2; float R = o ? out : in, W = w * (q ? 1 : -1) * (o ? 1 : 0.6f), f = q ? 15 : 0; Q[k * 5] = x + c * R - d * W; Q[k * 5 + 1] = G + (o ? 0 : h); Q[k * 5 + 2] = z + d * R + c * W; Q[k * 5 + 3] = (u + f) / 512; Q[k * 5 + 4] = (384.2f + 4 * (i % 5) + (o ? 11 : 0)) / 512; C[k] = o ? 0xFFB0B0B0 : WHITE; } m.face(KIT, false, Q, C); }
+        for (int i = 0, k = m.some(clods, clods / 2); i < k; i++) { float a = TAU * (i + rnd(i, salt + 5)) / k, T = 6 + 5 * rnd(i, salt + 6), q = e / T, d = r * (0.6f + 2.2f * rnd(i, salt + 7)) * Math.min(1.15f, q), Y = q < 1 ? 4 * q * (1 - q) * (0.7f + 1.5f * rnd(i, salt + 8)) : 0, h = (0.06f + 0.09f * rnd(i, salt + 9)) * (q < 1 ? 1 : left); if (h < 0.02f) continue; clod(m, x + cos(a) * d, G + Y + h * 0.7f, z + sin(a) * d, h, e * 0.5f * Math.min(1, Math.max(0, 1.1f - q)) + i); }
+    }
+    private static void clod(MagicMesh m, float x, float y, float z, float h, float a) { m.facing(x, y, z, SEE); float c = cos(a) * h, s = sin(a) * h; pic(m, 280, 384, 12, 12, x, y, z, SEE[3] * c + SEE[6] * s, SEE[7] * s, SEE[5] * c + SEE[8] * s, SEE[6] * c - SEE[3] * s, SEE[7] * c, SEE[8] * c - SEE[5] * s, WHITE); }
+    /** Hard strokes out of the place of a hit: ink, and one light colour in it. */
+    private static void wedge(MagicMesh m, float x, float y, float z, float r, float e, int light) {
+        float f = ease(e / 1.6f), left = 1 - smooth((e - 1) / 4); if (left <= 0 || e < 0) return; m.facing(x, y, z, SEE); for (int o = 0; o < 2; o++) { for (int i = 0; i < 9; i++) { float a = TAU * (i + 0.7f * rnd(i, 121)) / 9, l = r * (0.4f + 0.9f * rnd(i, 122)) * f * (o == 0 ? 1.1f : 0.8f), from = l * 0.8f * smooth((e - 0.8f) / 4), w = r * 0.07f * left * (o == 0 ? 1.8f : 0.8f), c = cos(a), s = sin(a); for (int k = 0; k <= 2; k++) { float d = k == 0 ? from : k == 1 ? mix(from, l, 0.35f) : l, h = k == 1 ? w : 0; for (int q = -1; q <= 1; q += 2) m.node(x + SEE[0] * 0.03f * o + SEE[3] * (c * d - s * h * q) + SEE[6] * (s * d + c * h * q), y + SEE[1] * 0.03f * o + SEE[7] * (s * d + c * h * q), z + SEE[2] * 0.03f * o + SEE[5] * (c * d - s * h * q) + SEE[8] * (s * d + c * h * q), .5f, .5f, o == 0 ? INK : light); } m.net(SOFT, false, 2); } }
+    }
+
+    // ------------------------------------------------------------------ Corpse-Hunting Briar Tree
+    /** Her sword in the hand at x, y, z, the blade along dx, dy, dz: {@code blade} 1 = steel .. 0 = it is gone into the vines and light stands on the guard. */
+    static void sword(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float size, float blade) {
+        float rx = (float) Math.asin(clamp((dz + 1) * 0.5f) * 2 - 1), rz = (float) Math.atan2(-dx, dy); PaintFigure.rest(); PaintFigure.bend(0, rx, 0, rz); PaintFigure.bend(1, rx, 0, rz); SWORD.part(m, 0, x, y, z, size); if (blade > 0.05f) SWORD.part(m, 1, x, y, z, size * (0.3f + 0.7f * blade));
+        if (blade < 0.98f) { float d = 7 * size; m.sprite(SOFT, true, x + dx * d, y + dy * d, z + dz * d, size * 11, 0, alpha(MINT, 0.75f * (1 - blade))); m.sprite(SPARK, true, x + dx * d, y + dy * d, z + dz * d, size * 7, 0.4f, alpha(WHITE, 1 - blade)); }
+    }
+    private static float hx, hy, hz;
+    /** Where vine {@code k} of the hunt lies, {@code f} 0 the hilt .. 1 the prey: a wide loop round her, then over and under the ground. */
+    private static final float[][] LOOP = {{0, 0, 0, 0.35f, 0.05f, 0.9f, 1.3f, -0.35f, 2.2f, 2.9f, -0.80f, 2.1f, 4.2f, -0.98f, 0.7f}, {0, 0, 0, -0.5f, 0.10f, 0.9f, -2.0f, -0.55f, -0.2f, -0.6f, -0.80f, -2.2f, 2.6f, -0.96f, -1.5f}};
+    private static float spline(float[] p, int axis, float f) { float x = f * 4; int i = Math.min(3, (int) x); x -= i; float a = p[Math.max(0, i - 1) * 3 + axis], b = p[i * 3 + axis], c = p[i * 3 + 3 + axis], d = p[Math.min(4, i + 2) * 3 + axis]; return b + 0.5f * x * (c - a + x * (2 * a - 5 * b + 4 * c - d + x * (3 * (b - c) + d - a))); }
+    private static void way(int k, float f, float len, float t, float tight, int salt) {
+        float loop = k == 0 ? 0.40f : 0.55f; float[] p = LOOP[k]; if (f <= loop) { float a = f / loop; float own = sin(PI * Math.min(1, a * 1.15f)); hx = spline(p, 0, a) + 0.5f * (rnd(salt, 24) - 0.5f) * own; hy = spline(p, 1, a) + 0.35f * rnd(salt, 25) * own; hz = spline(p, 2, a) * (1 + 0.45f * (rnd(salt, 26) - 0.5f) * own); return; }
+        float b = (f - loop) / (1 - loop), sway = sin(b * 7.5f + k * 2.1f + salt - t * 0.25f) * 0.6f * sin(PI * b) * (1 - 0.7f * tight), hump = sin(b * 9.5f + k * 1.9f + salt * 0.7f - t * 0.12f); hx = mix(p[12], len, b); hz = p[14] * (1 - b) + sway; hy = G + 0.14f + (hump > 0 ? 0.80f : 0.45f) * hump * sin(PI * b) * (1 - 0.5f * tight);
+    }
+    /** {@code vines} 1 for the fourth prey (sent a little smaller), so that all four stay in the budget. For one prey: the blade comes apart into two vines, one thick, one that takes the way behind her back; they swing round her, dive through the earth like snakes and are on it. When it is caught they stand taut; then they dry, break and fall. */
+    private static void hunt(MagicMesh m, float t, float dur, float len, int salt, int vines) {
+        float arrive = Math.max(4, len / 1.3f), head = clamp((t + 0.6f) / arrive), tight = smooth((t - arrive) / 4), dead = smooth((t - dur + 13) / 5), brk = t - dur + 9; int c = 13;
+        for (int k = 0; k < vines; k++) {
+            float own = Math.min(1, head * (1.0f - 0.05f * k) + (head >= 1 ? 1 : 0)), w = k == 0 ? 0.17f : 0.115f; int tone = blend(WHITE, DEAD, dead);
+            for (int part = 0; part < (brk > 0 ? 3 : 1); part++) {
+                int from = brk > 0 ? part * 4 : 0, till = brk > 0 ? from + 4 : c - 1; float e = Math.max(0, brk - 1.2f * rnd(part + k * 3, 21)), drop = 0.05f * e * e;
+                for (int i = from; i <= till; i++) { float f = i / (c - 1f); way(k, f * own, len, t, tight, salt + k); float r = w * (0.75f + 0.5f * sin(PI * Math.min(1, f * 1.4f))) * (own < 1 || head < 1 ? Math.min(1, (1 - f) * 5 + 0.02f) : 1) * (1 - smooth((t - dur + 4) / 4)); if (i == 0) r *= 0.5f; to(hx, brk > 0 ? Math.max(G + r * 0.7f - 0.30f * smooth((t - dur + 5) / 5), hy - drop) : hy, hz + (brk > 0 ? 0.05f * e * (part - 1) : 0), r); }
+                thorns(m, k == 0 ? 0.80f : 1.0f, k == 0 ? 0.36f : 0.27f, k + 3, tone); vine(m, 3, k == 0, tone);
+            }
+        }
+        // where they go into the earth and come out
+        for (int k = 0; k < vines; k++) for (int i = 0; i < 2; i++) { float f = 0.60f + 0.22f * i + 0.06f * k; if (head < f) continue; float e = t + 0.6f - f * arrive; way(k, f, len, t, tight, salt + k); hole(m, hx, hz, 0.34f, e, 1 - smooth((t - dur + 6) / 5), 4, 30 + i + 5 * k); if (e < 7) dust(m, hx, G + 0.2f + 0.05f * e, hz, 0.35f + 0.07f * e, i, 0.7f * (1 - e / 7)); }
+        for (int i = 0; i < 3; i++) { way(0, 0.24f + 0.22f * i, len, t, tight, salt); float o = ease((t - arrive - 1 - i) / 4) * (1 - smooth((t - dur + 12) / 3)); if (hy > G) rose(m, hx, hy + 0.16f, hz, 0, 1, 0, 0.24f, o, false, WHITE); }
+        if (brk > -3) petals(m, len * 0.35f, G + 0.7f, 0, len * 0.35f, 0.3f, brk + 3, 14, 6, false, 41);
+    }
+    private static final int VINES = 6, KNOTS = 13; private static final int[] JABS = {22, 32, 42, 52, 62};
+    private static float jab(float t) { float best = 0; for (int j : JABS) { float e = t - j; if (e > -1.2f && e < 5) best = Math.max(best, e < 0 ? 1 + e / 1.2f : 1 - ease(e / 5)); } return best; }
+    /** Vine {@code i} of the tree at {@code s} 0 its root .. 1 its thorny end. First the claw that holds the prey, then the braided trunk with its crown of hooks. */
+    private static void bough(int i, float s, float t, float r, float jab) {
+        float a = TAU * i / VINES + 0.3f, q = clamp((s - 0.16f) / 0.84f), up = ease((t - 19.4f - 1.6f * s) / 3.0f), in = clamp(s / 0.16f), k = r / 3;
+        float R0 = s < 0.16f ? mix(2.1f, 1.25f, in) : mix(1.25f, 0.42f, q * q) + 0.35f * sin(PI * q), Y0 = s < 0.16f ? 0.15f * in : 2.15f * sin(q * PI * 0.55f), A0 = a + 0.9f * q;
+        float u = clamp((q - 0.52f) / 0.48f), tall = 3.9f + 0.7f * rnd(i, 51), R1 = s < 0.16f ? mix(2.7f, 1.45f, in) : mix(1.45f, 0.74f, smooth(q / 0.40f)) + (1.9f + 0.9f * rnd(i, 52)) * (float) Math.pow(u, 1.25), Y1 = s < 0.16f ? 0.18f * in : tall * Math.min(1, q / 0.52f) + (1.25f + 0.5f * rnd(i, 53)) * sin(u * PI * 0.94f) + (0.25f - 0.9f * rnd(i, 57)) * u * u, A1 = a + (i % 2 == 0 ? 3.6f : 2.7f) * Math.min(q, 0.62f) + 0.55f * u;
+        float R = mix(R0, R1, up) * (1 - 0.16f * jab * sin(PI * clamp(q * 1.6f))), A = mix(A0, A1, up), Y = mix(Y0, Y1, up); R += 0.06f * sin(t * 0.13f + i * 2 + s * 6) * u; hx = cos(A) * R * k; hz = sin(A) * R * k; hy = G - 0.12f + 0.14f * Math.min(1, s * 20) + Y * k;
+    }
+    private static void tree(MagicMesh m, float t, float dur, float r) {
+        float own = ease((t + 0.4f) / 4.2f), dead = smooth((t - 74) / 9), brk = t - dur + 22, jab = jab(t), left = 1 - smooth((t - dur + 6) / 6), sparse = r < 2.95f ? 2.2f : 1; int tone = blend(WHITE, DEAD, dead);
+        for (int i = 0; i < VINES; i++) {
+            float e0 = brk - 3 * rnd(i, 54);
+            for (int part = 0; part < (e0 > 0 ? 4 : 1); part++) {
+                int from = e0 > 0 ? part * 3 : 0, till = e0 > 0 ? from + 3 : KNOTS - 1; float e = Math.max(0, e0 - 1.4f * (3 - part)), fall = 0.045f * e * e, out = 0.07f * e * (0.6f + part * 0.4f), a = TAU * i / VINES + 1.2f * part;
+                for (int j = from; j <= till; j++) { float s = j / (KNOTS - 1f); bough(i, s * own, t, r, jab); float up = ease((t - 19.4f) / 3), q = s, w = (i % 2 == 0 ? 1.12f : 0.78f) * (q < 0.2f ? mix(0.14f, 0.29f, q * 5) : q < 0.6f ? mix(0.29f, 0.23f, (q - 0.2f) * 2.5f) : mix(0.23f, 0.09f, (q - 0.6f) * 2.5f)) * mix(0.62f, 1, up) * (1 + 0.12f * jab * sin(q * 17)) * left * (r / 3); if (j == KNOTS - 1 && e0 <= 0) w = 0; if (j == KNOTS - 2 && e0 <= 0) w *= 0.7f; float lie = G + w * 0.75f; to(hx + cos(a) * out, e0 > 0 ? Math.max(Math.min(hy, lie + 0.02f * part), hy - fall) < lie ? lie : Math.max(lie, hy - fall) : hy, hz + sin(a) * out, w); }
+                thorns(m, 0.80f * sparse, 0.56f * mix(0.8f, 1, ease((t - 19) / 4)) * (r / 3) * Math.min(1, left * 1.5f), i * 3 + part, tone); vine(m, sparse > 1 ? 2 : 3, true, tone);
+            }
+            // a side shoot with its own hook
+            float g = i % 2 == 1 || sparse > 1 ? 0 : ease((t - 21.5f - 0.6f * rnd(i, 55)) / 3.5f) * (1 - smooth((t - dur + 23) / 4)); if (g > 0.05f) { float s = 0.60f + 0.16f * rnd(i, 56); bough(i, s, t, r, jab); float x = hx, y = hy, z = hz, a = TAU * (i + 0.5f) / VINES + 2.6f, l = (1.5f + 0.8f * rnd(i, 57)) * g; for (int j = 0; j <= 4; j++) { float f = j / 4f; to(x + cos(a + f * 0.7f) * l * f, y + l * (0.75f * f - 0.55f * f * f * f), z + sin(a + f * 0.7f) * l * f, 0.13f * (1 - f) + 0.002f); } thorns(m, 0.5f, 0.3f, i + 60, tone); vine(m, 3, false, tone); }
+        }
+        // roses open where it has bitten: two at every squeeze
+        for (int i = 0; i < 10; i++) { float s = 0.34f + 0.05f * i, o = ease((t - 24 - 10 * (i / 2)) / 5) * (1 - smooth((t - dur + 26 - rnd(i, 58) * 4) / 3)); if (o < 0.04f) continue; bough(i % VINES, s, t, r, jab); float l = (float) Math.sqrt(hx * hx + hz * hz) + 1e-3f, b = 0.26f; rose(m, hx + hx / l * b, hy, hz + hz / l * b, hx / l, 0.35f, hz / l, 0.40f + 0.12f * rnd(i, 59), o, false, WHITE); }
+        for (int i = 0; i < VINES; i++) { bough(i, 0.02f, 0, r, 0); hole(m, hx, hz, 0.42f, t + 0.8f - 0.4f * (i % 3), left, t > 19 ? 0 : 4, 70 + i); }
+        if (t > 19) { for (int i = 0; i < 12; i++) { float e = t - 19.4f, a = TAU * (i + rnd(i, 80)) / 12, T = 9 + 6 * rnd(i, 81), q = e / T, d = (1.2f + 2.0f * Math.min(1, q) * rnd(i, 82)) * r / 3, s = (0.09f + 0.10f * rnd(i, 83)) * left; if (e > 0) clod(m, cos(a) * d, G + s * 0.7f + (q < 1 ? 4 * q * (1 - q) * (1.4f + 1.6f * rnd(i, 85)) : 0), sin(a) * d, s, e * 0.4f * Math.min(1, Math.max(0, 1.1f - q)) + i); } ringDust(m, 0, 0, 2.4f * r / 3, t - 19.6f, 13, 12, 84); }
+        ringDust(m, 0, 0, 1.7f, t, 9, 8, 86); if (brk > 4) ringDust(m, 0, 0, 2.8f, brk - 5, 13, 12, 88);
+        for (int j : JABS) wedge(m, 0, G + 1.35f, 0, j == 22 ? 2.2f : 1.4f, t - j, SKY);
+        petals(m, 0, G + 5.0f * r / 3, 0, 3.0f, 0.4f, brk + 5, 26, 20, false, 90);
+        if (t > 24 && brk < 0) for (int i = 0; i < 5; i++) { float q = frac(t * 0.03f + rnd(i, 95)), a = TAU * rnd(i + 5 * (int) (t * 0.03f + rnd(i, 95)), 96); petal(m, cos(a) * (0.8f + 1.5f * q), G + 4.8f * (1 - q), sin(a) * (0.8f + 1.5f * q), 0.10f * Math.min(1, 6 * q * (1 - q)), t * 0.3f + i, false); }
+    }
+    private static void petal(MagicMesh m, float x, float y, float z, float s, float a, boolean red) { if (s < 0.01f) return; m.facing(x, y, z, SEE); if (SEE[9] < 1.7f) return; float c = cos(a), w = sin(a), k = 0.4f + 0.6f * Math.abs(cos(a * 1.3f)); pic(m, red ? 268 : 260, 384, 8, 8, x, y, z, (SEE[3] * c + SEE[6] * w) * s * k, SEE[7] * w * s * k, (SEE[5] * c + SEE[8] * w) * s * k, (SEE[6] * c - SEE[3] * w) * s, SEE[7] * c * s, (SEE[8] * c - SEE[5] * w) * s, WHITE); }
+
+    // ------------------------------------------------------------------ Blue Rose Paradise
+    private static float beat(float t, float end) { float e = t % 20; return t < 12 || t > end ? 0 : e < 6 ? 1 - ease(e / 6) : e > 18 ? (e - 18) / 2 : 0; }
+    /** A thick vine that heaves itself out of the ground and dives again, {@code f} 0..1 along it. */
+    private static void arch(float a, float span, float R0, float R1, float high, float f) { float A = a + span * f, R = mix(R0, R1, sin(PI * f)); hx = cos(A) * R; hz = sin(A) * R; hy = G - 0.30f + (high + 0.30f) * (float) Math.pow(Math.max(0, sin(PI * f)), 0.8); }
+    private static void paradise(MagicMesh m, float t, float dur, float r) {
+        float end = dur - 16, beat = beat(t, end), sink = smooth((t - end - 3) / 11), left = 1 - smooth((t - dur + 5) / 5), k = r / 5; int tone = blend(WHITE, DEAD, smooth((t - end) / 6));
+        // two circles, one in the other: the ground opens along them, first light, then earth
+        for (int c = 0; c < 2; c++) { float R = (c == 0 ? 4.6f : 2.25f) * k, o = ease((t - 0.8f * c) / 3), w = (0.12f + 0.34f * ease((t - 2) / 5)) * left; int s = m.some(c == 0 ? 30 : 20, 14); if (o <= 0) continue; for (int i = 0; i <= s; i++) { float a = TAU * i / s, j = 0.6f + 0.8f * rnd(i % s, 101 + c); for (int q = -1; q <= 1; q += 2) { float R2 = R + q * w * j; m.node(cos(a) * R2, G + 0.012f, sin(a) * R2, (296 + (i % 2) * 31) / 512f, (q < 0 ? 384.5f : 399) / 512, shade(WHITE, 0.62f)); } } m.net(KIT, false, 2);
+            float glow = (1 - smooth((t - 5) / 7)) * o + 0.5f * beat; if (glow > 0.02f) { for (int i = 0; i <= s; i++) { float a = TAU * i / s; for (int q = -1; q <= 1; q += 2) m.node(cos(a) * (R + q * 0.10f), G + 0.03f, sin(a) * (R + q * 0.10f), q < 0 ? 0.3f : 0.7f, 0.5f, alpha(SKY, 0.9f * glow)); } m.net(SOFT, true, 2); } }
+        // the outer circle: a crown of heavy arches, each over the root of the next
+        for (int i = 0; i < 9; i++) { float a = TAU * i / 9, own = ease((t - 1.8f - 2.2f * rnd(i, 104)) / 6), high = (1.25f + 0.85f * rnd(i, 105)) * k * (1 - 0.14f * beat), w = (0.25f + 0.07f * rnd(i, 106)) * k; if (own <= 0.02f || left <= 0) continue; for (int j = 0; j <= 8; j++) { float f = j / 8f * own; arch(a, 1.02f, 4.55f * k, (4.9f - 1.1f * (i % 2)) * k * (1 - 0.10f * beat), high, f); to(hx, hy - 3.0f * sink * k, hz, w * (0.85f + 0.3f * sin(PI * f)) * (own < 1 ? Math.min(1, (8 - j) / 2.5f + 0.02f) : 1)); }
+            thorns(m, 0.66f, 0.46f * k, i, tone); vine(m, 4, true, tone); arch(a, 1.02f, 4.55f * k, 4.9f * k, 1, 0.03f); hole(m, hx, hz, 0.42f * k, t - 1.6f - 2 * rnd(i, 104), left, 4, 110 + i); if (own >= 1) { arch(a, 1.02f, 4.55f * k, 4.9f * k, 1, 0.97f); if (i % 2 == 0) hole(m, hx, hz, 0.36f * k, t - 8, left, 3, 120 + i); }
+            float o = ease((t - 9 - 5 * rnd(i, 107)) / 5) * (1 - smooth((t - end - 2 * rnd(i, 108)) / 4)); arch(a, 1.02f, 4.55f * k, (4.9f - 1.1f * (i % 2)) * k * (1 - 0.10f * beat), high, 0.42f + 0.2f * rnd(i, 109)); rose(m, hx * 1.05f, hy + w * 0.8f - 3.0f * sink * k, hz * 1.05f, hx * 0.2f, 0.7f, hz * 0.2f, 0.42f * k, o, false, WHITE); }
+        // the inner circle: claws that hold the great rose like a cup
+        for (int i = 0; i < 6; i++) { float a = TAU * (i + 0.5f) / 6, own = ease((t - 3 - 1.5f * rnd(i, 124)) / 6); if (own <= 0.02f) continue; for (int j = 0; j <= 7; j++) { float f = j / 7f * own, R = (2.25f - 0.75f * sin(PI * Math.min(1, f * 1.3f)) + 1.15f * f * f * f) * k * (1 - 0.07f * beat), A = a + 0.9f * f; to(cos(A) * R, G - 0.2f + 2.75f * k * sin(f * PI * 0.56f) - 3.2f * sink * k, sin(A) * R, 0.21f * k * (1 - 0.55f * f) * (j == 7 ? 0.02f : 1)); } thorns(m, 0.6f, 0.38f * k, i + 20, tone); vine(m, 3, true, tone); hole(m, cos(a) * 2.25f * k, sin(a) * 2.25f * k, 0.36f * k, t - 2.8f, left, 3, 130 + i); }
+        // low shoots over the ground between them, small roses on them
+        for (int i = 0; i < 7; i++) { float a = TAU * (i + 0.4f * rnd(i, 140)) / 7, own = ease((t - 5 - 3 * rnd(i, 141)) / 8); if (own <= 0.02f || left <= 0) continue; for (int j = 0; j <= 6; j++) { float f = j / 6f * own, R = mix(2.2f, 4.5f, f) * k, A = a + 0.55f * sin(f * 5 + i) ; to(cos(A) * R, G + 0.07f + 0.20f * Math.abs(sin(f * 8 + i)) * (1 - sink), sin(A) * R, 0.095f * k * left * (j == 6 ? 0.02f : 1)); if (j == 3 || j == 5) { hx = cos(A) * R; hz = sin(A) * R; float o = ease((t - 11 - 6 * rnd(i + j, 142)) / 5) * (1 - smooth((t - end - 1 - 3 * rnd(i + j, 143)) / 4)); rose(m, hx, G + 0.34f, hz, 0, 1, 0, 0.30f * k, o, false, WHITE); } } thorns(m, 0.55f, 0.22f * k, i + 40, tone); vine(m, 3, false, tone); }
+        great(m, t, dur, end, beat, k, tone);
+        // the curse of what stands here is drawn out of it, dark, into the heart of the rose
+        if (t > 14 && t < end) for (int i = 0; i < 9; i++) { float q = (t % 20) / 13 - 0.25f * rnd(i, 150); if (q <= 0 || q >= 1.25f) continue; int go = i + 9 * (int) (t / 20); float a = TAU * (i + 0.8f * rnd(go, 151)) / 9, R = (2.6f + 1.8f * rnd(go, 152)) * k; for (int j = 0; j <= 6; j++) { float f = clamp(q * 1.25f - 0.42f * (1 - j / 6f)), d = R * (1 - f) + 0.25f, y = G + 0.9f + 2.9f * k * f + 2.3f * k * sin(PI * f); m.point(cos(a + 0.9f * f) * d, y, sin(a + 0.9f * f) * d, 0.30f * sin(PI * j / 6f) + 0.002f, j < 3 ? INK : CURSE); } m.ribbon(SOFT, false, 0, 0.5f); }
+        if (t > 1 && t < 16) ringDust(m, 0, 0, 4.6f * k, t - 2, 12, 16, 154); if (t > end) ringDust(m, 0, 0, 4.4f * k, t - end - 4, 11, 14, 156);
+        petals(m, 0, G + 3.0f * k, 0, 4.6f * k, 0.8f, t - end - 1, 16, 34, false, 158);
+        if (t > 15 && t < end) for (int i = 0; i < 9; i++) { float q = frac(t * 0.022f + rnd(i, 160)), a = TAU * rnd(i + 9 * (int) (t * 0.022f + rnd(i, 160)), 161) + q; petal(m, cos(a) * (1.2f + 3 * q) * k, G + 0.3f + 3.4f * (1 - q) * k, sin(a) * (1.2f + 3 * q) * k, 0.12f * Math.min(1, 7 * q * (1 - q)), t * 0.25f + i, false); }
+    }
+    /** One rose, three blocks across, on a braided stem. Bud, bloom, a jolt at every draught; at the end its petals come off one by one and fall as the heavy things they are. */
+    private static void great(MagicMesh m, float t, float dur, float end, float beat, float k, int tone) {
+        float up = ease((t - 3) / 6), open = ease((t - 8.5f) / 7), off = t - end, left = 1 - smooth((t - dur + 4) / 4), y = G + 1.75f * up * k, size = 0.098f * k * up * (1 + 0.07f * beat); if (up <= 0) return;
+        for (int i = 0; i < 3; i++) { for (int j = 0; j <= 5; j++) { float f = j / 5f, a = TAU * i / 3 + 3.4f * f; to(cos(a) * (0.42f - 0.2f * f) * k, G - 0.1f + (y - G + 0.1f) * f * (1 - 0.9f * smooth((off - 6) / 7)), sin(a) * (0.42f - 0.2f * f) * k, 0.19f * k * up * left); } thorns(m, 0.5f, 0.28f * k, i + 80, tone); vine(m, 3, true, tone); }
+        float ax = m.eye(0), az = m.eye(2), al = 1 / Math.max(1, (float) Math.sqrt(ax * ax + az * az)), lean = (0.62f + 0.04f * sin(t * 0.12f)) * smooth((t - 6) / 7); ax *= al; az *= al;
+        for (int j = 0; j < ROSE.joints; j++) {
+            float a, o, late; if (j < 6) { a = TAU * j / 6; o = mix(-0.52f, 0.02f, open) + 0.10f * beat; late = 0.5f * j; } else if (j < 11) { a = TAU * (j - 6 + 0.5f) / 5; o = mix(-0.28f, 0.0f, open) + 0.08f * beat; late = 3 + 0.6f * (j - 6); } else if (j < 14) { a = TAU * (j - 11 + 0.2f) / 3; o = mix(-0.08f, 0.04f, open); late = 6 + 0.6f * (j - 11); } else { a = 0; o = 0; late = 8; }
+            float e = Math.max(0, off - late), fall = 0.040f * e * e, out = 0.10f * e, X = sin(a) * out, Z = cos(a) * out, Y = Math.max(G + 0.12f, y - fall), S = size * (j == 14 ? 1 - smooth((off - 8) / 4) : left); if (S < 0.004f) continue; o += e * 0.16f; if (Y <= G + 0.13f) o = Math.min(o, 1.5f);
+            float c = cos(a), s = sin(a), co = cos(o), si = sin(o), ln = lean * (1 - clamp(e / 3)), cl = cos(ln), sl = sin(ln);      // lean towards the eye, after Ry(a) Rx(o) Ry(-a)
+            float m00 = c * c + s * co * s, m01 = s * si, m02 = -c * s + s * co * c, m10 = si * s, m11 = co, m12 = -si * c, m20 = -s * c + c * co * s, m21 = c * si, m22 = s * s + c * co * c;
+            // axis (az, 0, -ax): up turns towards (ax, 0, az)
+            float ox = az, oz = -ax, h = 1 - cl, r00 = cl + ox * ox * h, r01 = -oz * sl, r02 = ox * oz * h, r10 = oz * sl, r11 = cl, r12 = -ox * sl, r20 = ox * oz * h, r21 = ox * sl, r22 = cl + oz * oz * h;
+            float p00 = r00 * m00 + r01 * m10 + r02 * m20, p10 = r10 * m00 + r11 * m10 + r12 * m20, p20 = r20 * m00 + r21 * m10 + r22 * m20, p21 = r20 * m01 + r21 * m11 + r22 * m21, p22 = r20 * m02 + r21 * m12 + r22 * m22;
+            PaintFigure.bend(j, (float) Math.atan2(p21, p22), (float) -Math.asin(clamp((p20 + 1) * 0.5f) * 2 - 1), (float) Math.atan2(p10, p00)); ROSE.part(m, j, X, Y, Z, S);
+        }
+    }
+
+    // ------------------------------------------------------------------ Queen of Briars
+    /** Worn: +x is where she looks, +z her right hand. Vines break out round her feet, climb and plait themselves; roses open row by row, blue on her right, red on her left; at last the crown. */
+    private static void queen(MagicMesh m, float t, float dur) {
+        float end = dur - 16, gone = smooth((t - end) / 9), left = 1 - smooth((t - dur + 5) / 5); boolean mine = Math.abs(m.eye(0)) < 0.7f && Math.abs(m.eye(2)) < 0.7f && m.eye(1) > 1 && m.eye(1) < 2.2f; int tone = blend(WHITE, DEAD, smooth((t - end) / 5));
+        array(m, t, dur);
+        // the climbing vines: out of the ground, twice round, and into the gown
+        float climb = ease(t / 6.5f), in = smooth((t - 7) / 6), e = Math.max(0, t - end - 2), wear = t < end ? 1 - in : smooth((t - end) / 3); if (wear > 0.02f && left > 0) for (int i = 0; i < 4; i++) { for (int j = 0; j <= 10; j++) { float f = j / 10f * climb, a = TAU * i / 4 + 0.4f + 4.6f * f, R = mix(1.35f - 0.35f * f, 0.34f, t < end ? in : 0) + (t > end ? 0.05f * e : 0) + 0.45f * (1 - f) * (1 - f), y = G + 0.04f + 1.62f * f; if (mine) { R = Math.max(R, 0.95f); y = Math.min(y, G + 0.95f); } to(cos(a) * R, Math.max(G + 0.09f, y - 0.045f * e * e), sin(a) * R, 0.135f * wear * left * (j == 10 ? 0.02f : 1 - 0.35f * f)); } thorns(m, 0.45f, 0.26f, i + 5, tone); vine(m, 3, true, tone); }
+        for (int i = 0; i < 4; i++) { float a = TAU * i / 4 + 0.4f; hole(m, cos(a) * 1.8f, sin(a) * 1.8f, 0.40f, t + 0.6f, 1 - smooth((t - 16) / 8), 5, 170 + i); } ringDust(m, 0, 0, 1.9f, t, 10, 10, 175);
+        // the gown: bodice, a ruff of blades that snaps open, the crown out of the helmet
+        float grown = smooth((t - 4.5f) / 6), high = mix(-0.1f, 2.6f, grown) - 3.2f * gone; if (!mine && high > 0.6f) { PaintFigure.rest(); float snap = ease((t - 10.5f) / 1.8f), idle = 0.04f * sin(t * 0.10f); PaintFigure.bend(1, 0.10f * idle, 0, 1.15f * (1 - snap) + idle); PaintFigure.bend(2, 0.10f * idle, 0, -1.15f * (1 - snap) - idle); GOWN.draw(m, 0, G - 0.03f, 0, 0.0625f, PI / 2, 0, -99, high, 0.10f, tone); }
+        float reign = 1.9f * smooth((t - 11.5f) / 5) * (1 - smooth((t - end) / 6)); if (!mine && reign > 0.02f) { PaintFigure.rest(); CROWN.draw(m, 0, G + 1.47f, 0, 0.0625f, PI / 2, 0, -99, 0.25f + reign, 0.08f, tone); for (int i = 0; i < 8; i++) { float a = TAU * (i + 0.5f) / 8, o = ease((t - 14 - 0.5f * i) / 4) * (1 - smooth((t - end - 0.4f * i) / 3)); rose(m, cos(a) * 0.37f, G + 2.10f + 0.05f * (i % 2), sin(a) * 0.37f, cos(a), 0.35f, sin(a), 0.135f, o, sin(a) < 0, WHITE); } }
+        skirt(m, t, end, left, mine, tone);
+        if (t > 18 && t < end) for (int i = 0; i < 6; i++) { float q = frac(t * 0.028f + rnd(i, 180)), a = TAU * rnd(i + 6 * (int) (t * 0.028f + rnd(i, 180)), 181) + q; petal(m, cos(a) * (0.7f + 1.1f * q), G + 1.2f * (1 - q), sin(a) * (0.7f + 1.1f * q), 0.08f * Math.min(1, 7 * q * (1 - q)), t * 0.3f + i, sin(a) < 0); }
+        petals(m, 0, G + 0.9f, 0.3f, 1.8f, 0.6f, t - end, 16, 16, false, 183); petals(m, 0, G + 0.9f, -0.3f, 1.8f, 0.6f, t - end, 16, 16, true, 187);
+    }
+    /** A round of living mana in the ground: thin roots draw the figure, then real roses come up on it and go again (they stand where the cast was made only while she stands there). */
+    private static void array(MagicMesh m, float t, float dur) {
+        float o = ease(t / 3), out = 1 - smooth((t - 20) / 6); if (out <= 0) return;
+        for (int c = 0; c < 2; c++) { float R = c == 0 ? 2.6f : 1.75f; for (int i = 0; i <= 26; i++) { float a = TAU * i / 26 * o + c, w = 0.035f + 0.02f * sin(i * 2.3f); for (int q = -1; q <= 1; q += 2) m.node(cos(a) * (R + q * w), G + 0.02f, sin(a) * (R + q * w), q < 0 ? 0.35f : 0.65f, 0.5f, alpha(blend(MINT, SKY, c), out)); } m.net(SOFT, true, 2); }
+        for (int i = 0; i < 10; i++) { float a = TAU * i / 10 + 0.3f, g = ease((t - 2 - 0.4f * i) / 4) * out, R = 2.18f + 0.35f * (i % 2 == 0 ? 1 : -1), h = (0.38f + 0.22f * rnd(i, 190)) * g; if (g < 0.05f) continue; float x = cos(a) * R, z = sin(a) * R; to(x, G - 0.05f, z, 0.045f); to(x + 0.05f, G + h * 0.55f, z + 0.03f, 0.04f); to(x, G + h, z, 0.03f); vine(m, 2, false, WHITE); leaf(m, x + 0.03f, G + h * 0.5f, z, cos(a + 1) * 0.8f, 0.5f, sin(a + 1) * 0.8f, 0.26f * g, WHITE); rose(m, x, G + h, z, cos(a) * 0.3f, 0.8f, sin(a) * 0.3f, 0.21f, ease((t - 5 - 0.4f * i) / 4) * out, sin(a) < 0, WHITE); }
+    }
+    private static void skirt(MagicMesh m, float t, float end, float left, boolean mine, int tone) {
+        float g = smooth((t - 5) / 6) * (1 - smooth((t - end - 3) / 6)); if (g <= 0.03f) return; int s = 14; float gap = 0.42f;
+        // the cloth of briar under it, open in front
+        for (int j = 0; j <= 2; j++) for (int i = 0; i <= s; i++) { float f = j / 2f * g, a = gap + (TAU - 2 * gap) * i / s, R = 0.30f + 0.62f * (float) Math.pow(f, 1.3) + 0.04f * sin(i * 2.6f + t * 0.10f) * f; m.node(cos(a) * R * 1.02f - 0.10f * f, G + 0.74f - 0.68f * f, sin(a) * R, (1 + 5.6f * (i % 6)) / 512, (385 + 18 * j) / 512f, shade(tone, 0.80f - 0.22f * f)); } m.net(KIT, false, s + 1);
+        // four rows of roses, each over the edge of the next
+        for (int row = 3; row >= 0; row--) { int k = 6 + 2 * row; float f = (row + 0.45f) / 4, R = 0.34f + 0.62f * (float) Math.pow(f, 1.2), y = G + 0.72f - 0.62f * f; for (int i = 0; i < k; i++) { float a = gap + (TAU - 2 * gap) * (i + 0.5f) / k + 0.05f * sin(row * 9 + i), o = ease((t - 7.5f - 1.1f * (3 - row) - 0.8f * rnd(i + 9 * row, 194)) / 4) * (1 - smooth((t - end - 4 * rnd(i + 9 * row, 195)) / 3)); rose(m, cos(a) * R * 1.02f - 0.10f * f, y + 0.012f * sin(t * 0.2f + i), sin(a) * R, cos(a), 0.45f, sin(a), 0.165f + 0.035f * row, o, sin(a) < 0, WHITE); } }
+        // its train: vines that drag over the ground behind and beside her
+        for (int i = 0; i < 6; i++) { float a = 1.35f + (TAU - 2.7f) * i / 5, l = (0.75f + 0.5f * rnd(i, 196)) * ease((t - 9) / 6) * left; if (l < 0.1f) continue; for (int j = 0; j <= 4; j++) { float f = j / 4f, A = a + 0.35f * sin(f * 4 + i + t * 0.05f), R = 0.80f + l * f; to(cos(A) * R - 0.1f, G + 0.10f + 0.08f * sin(f * 6 + i), sin(A) * R, 0.065f * (1 - f) + 0.002f); } thorns(m, 0.36f, 0.17f, i + 30, tone); vine(m, 3, false, tone); }
+    }
+    /** The whip: four vines side by side, thrown in one sweep. At the crack red roses open along it all at once; then it is drawn home over the ground. */
+    private static void lash(MagicMesh m, float t, float dur, float len) {
+        float head = ease((t + 0.7f) / 2.6f), hit = t - 1.6f, back = smooth((t - 8) / 9), L = len * head * (1 - 0.86f * back), sweep = (1 - head) + 0.35f * back, left = 1 - smooth((t - 12.5f) / 4.5f); int k = m.some(4, 2), c = 11;
+        for (int i = 0; i < k; i++) { for (int j = 0; j <= c; j++) { lie(j / (float) c, i, k, L, t, sweep, back); to(hx, hy, hz, (0.075f - 0.03f * j / c) * left * (j == c ? 0.02f : 1)); } thorns(m, 0.55f, 0.21f, i + 7, WHITE); vine(m, 3, false, WHITE); }
+        for (int i = 0; i < 6; i++) { float f = 0.30f + 0.135f * i, o = ease((hit - 0.25f * i) / 1.8f) * (1 - smooth((t - 9 - i * 0.5f) / 3)); lie(f, 0, 1, L, t, sweep, back); rose(m, hx, hy + 0.08f, hz, 0.1f, 0.7f, sin(i * 2.4f), 0.24f + 0.05f * (i % 2), o, true, WHITE); }
+        if (hit > 0) { wedge(m, len, 0, 0, 1.6f, hit, 0xFFFF6A5A); petals(m, len, 0.1f, 0, 1.5f, 0.6f, hit, 18, 13, true, 200); for (int i = 0; i < 7; i++) { float a = TAU * (i + rnd(i, 204)) / 7, g = ease(hit / 1.5f) * (1 - smooth((hit - 3) / 3)); if (g > 0.05f) spike(m, len, 0.1f * sin(a), 0.1f * cos(a), -0.35f, sin(a), cos(a), 0.65f * g, WHITE); } }
+    }
+    private static void lie(float f, int i, int k, float L, float t, float sweep, float back) { float off = (i - (k - 1) * 0.5f) * 0.10f, wide = 1 + 1.6f * sin(PI * f); hx = L * f; hz = (off * wide) * (1 - f * 0.8f) + sweep * 2.4f * sin(PI * f * 0.85f) + 0.16f * sin(f * 9 - t * 1.1f) * f * (1 - back); hy = off * 0.5f * wide * (1 - f) + sweep * 1.3f * sin(PI * f) * (1 - back) - (0.25f + 0.55f * back) * sin(PI * f) * (t > 3 ? smooth((t - 3) / 4) : 0); hy = Math.max(hy, G + 0.08f); }
+    /** Blue roses for the strongest: vines wind up round the body and draw together, tighter with every turn. */
+    private static void bind(MagicMesh m, float t, float dur) {
+        float own = ease(t / 5), dead = smooth((t - dur + 14) / 5), e = Math.max(0, t - dur + 10), left = 1 - smooth((t - dur + 4) / 4), pull = smooth((t - 5) / 14) + 0.10f * sin(t * 0.5f) * smooth((t - 6) / 4); int tone = blend(WHITE, DEAD, dead);
+        for (int i = 0; i < 3; i++) { for (int j = 0; j <= 13; j++) { spire(i, j / 13f * own, pull); to(hx * (1 + 0.10f * e), Math.max(G + 0.1f, hy - 0.045f * e * e), hz * (1 + 0.10f * e), 0.125f * left * (j == 13 ? 0.02f : 1 - 0.3f * j / 13)); } thorns(m, 0.42f, 0.26f, i + 9, tone); vine(m, 3, true, tone); spire(i, 0, pull); hole(m, hx, hz, 0.38f, t + 0.6f, left, 4, 210 + i); }
+        for (int i = 0; i < 9; i++) { float f = 0.16f + 0.09f * i, o = ease((t - 6 - 1.3f * i) / 4) * (1 - smooth((t - dur + 13 - 2 * rnd(i, 214)) / 3)); spire(i % 3, f, pull); float l = 1 / Math.max(0.1f, (float) Math.sqrt(hx * hx + hz * hz)); rose(m, hx * (1 + 0.13f * l), hy, hz * (1 + 0.13f * l), hx * l, 0.25f, hz * l, 0.24f, o, false, WHITE); }
+        petals(m, 0, 0, 0, 1.5f, 0.3f, t - dur + 12, 12, 12, false, 217); ringDust(m, 0, 0, 1.1f, t, 9, 6, 219);
+    }
+    private static void spire(int i, float f, float pull) { float a = TAU * i / 3 + 6.6f * f, R = f < 0.12f ? mix(1.25f, 0.72f, f / 0.12f) : 0.72f - 0.16f * pull; hx = cos(a) * R; hz = sin(a) * R; hy = G - 0.05f + 1.95f * f + 0.05f; }
+}

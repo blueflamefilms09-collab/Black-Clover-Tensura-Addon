@@ -18,6 +18,9 @@ final class HqMercury extends MagicArt {
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { G = 0.03f; switch (spell) { case 2 -> rain(m, t, dur, r); case 7 -> star(m, t, dur, r); default -> { return false; } } return true; }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { G = -0.97f; switch (spell) { case 2 -> splash(m, t, dur, 0.55f, 0); case 3 -> { if (p > 1.5f) landing(m, t, dur); else if (p > 1) start(m, t, dur); else cut(m, t, dur); } case 7 -> { if (p > 1) spread(m, t, dur, p); else splash(m, t, dur, 0.5f, 1); } default -> { return false; } } return true; }
 
+    /** How much darker the screen is, 0..1: a blink at the hit and daylight again (never more than a quarter, never longer than eight ticks). Read by the screen effect; {@code hit} = tick of the blow. */
+    static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
+
     // ------------------------------------------------------------------ the metal
     private static final float WU = 443.5f / 512, WV = 451.5f / 512;
     private static float U, W;
@@ -94,11 +97,11 @@ final class HqMercury extends MagicArt {
     private static void eagle(MagicMesh m, float t, float dur, float len, float p) {
         float x = along(t, len), out = smooth(t / 3.4f), gone = smooth((t - 25.5f) / 3.2f), size = 0.0625f; if (gone >= 1) { wake(m, t, dur, len); return; }
         float beat = beat(t), stroke = beat(t - 1.4f), stroke2 = beat(t - 2.8f), y = G + 0.06f + 0.03f * sin(t * 0.5f) + 0.05f * beat, sink = 1.5f * gone, open = smooth((t - 0.8f) / 3.2f) * (1 - gone);
+        boolean mine = Math.abs(m.eye(2)) < 0.8f && Math.abs(m.eye(0) - x) < 0.8f; float reach = mine ? 1 : 0.45f;      // a bird throws its wings forward as it strikes down; the rider sees their ends come in left and right
         PaintFigure.rest();
-        for (int s = -1; s <= 1; s += 2) { boolean r = s > 0; float fold = (1 - open); PaintFigure.bend(r ? ARM_R : ARM_L, 0, s * 0.75f * fold, s * (0.62f + 0.42f * beat - 0.3f * fold)); PaintFigure.bend(r ? FORE_R : FORE_L, 0, s * 1.0f * fold, s * (-0.02f + 0.30f * stroke)); PaintFigure.bend(r ? HAND_R : HAND_L, 0, s * 0.7f * fold, s * (-0.06f + 0.28f * stroke2)); }
+        for (int s = -1; s <= 1; s += 2) { boolean r = s > 0; float fold = (1 - open), fa = reach * open * front(t), fb = reach * open * front(t - 0.7f), fc = reach * open * front(t - 1.4f); PaintFigure.bend(r ? ARM_R : ARM_L, 0, s * (0.75f * fold - 0.42f * fa), s * (0.62f + 0.42f * beat - 0.3f * fold)); PaintFigure.bend(r ? FORE_R : FORE_L, 0, s * (1.0f * fold - 0.40f * fb), s * (-0.02f + 0.30f * stroke)); PaintFigure.bend(r ? HAND_R : HAND_L, 0, s * (0.7f * fold - 0.48f * fc), s * (-0.06f + 0.28f * stroke2)); }
         PaintFigure.bend(NECK, 0.36f + 0.06f * beat + 0.9f * gone, 0, 0); PaintFigure.bend(HEAD, -0.22f - 0.04f * beat + 0.2f * gone, 0, 0); PaintFigure.bend(TAIL, 0.10f + 0.12f * beat, 0, 0);
         int from = m.quads(); EAGLE.draw(m, x, y - 0.5f * (1 - out) - sink, 0, size, PI / 2, 0, -0.42f - 0.5f * (1 - out) + sink, 99, 0.02f, WHITE); sheen(m, from, 1);
-        boolean mine = Math.abs(m.eye(2)) < 0.8f && Math.abs(m.eye(0) - x) < 0.8f;
         // the metal holds his shins
         for (int s = -1; s <= 1; s += 2) { float a = (1 - gone) * out; to(x - 0.05f, y + 0.46f, s * 0.13f, 0.27f * a); to(x, y + 0.60f, s * 0.13f, 0.21f * a); to(x + 0.02f, y + 0.72f, s * 0.13f, 0.175f * a); to(x + 0.02f, y + 0.79f, s * 0.13f, 0.02f); rope(m, 5, t, 0, s + 3); }
         // the bow wave: two thick lips of metal and torn earth thrown aside where the breast ploughs
@@ -114,6 +117,8 @@ final class HqMercury extends MagicArt {
     }
     /** Height (by) and distance (bz) of a wing's end over the back, {@code k} = how far the hand reaches. */
     private static void tip(float t, float k) { float a = 0.62f + 0.42f * beat(t), b = a - 0.02f + 0.30f * beat(t - 1.4f), c = b - 0.06f + 0.28f * beat(t - 2.8f); by = 0.40f + 0.81f * sin(a) + sin(b) + 1.35f * k * sin(c); bz = 0.44f + 0.81f * cos(a) + cos(b) + 1.35f * k * cos(c); }
+    /** 1 while the wings strike down. */
+    private static float front(float t) { return span(frac((t + 1.5f) / 11.5f), 0.46f, 0.70f, 0.86f, 1); }
     /** Up and down again: up slowly, down hard. -1 low .. 1 high. */
     private static float beat(float t) { float f = frac((t + 1.5f) / 11.5f); return f < 0.58f ? -1 + 2 * smooth(f / 0.58f) : 1 - 2 * smooth((f - 0.58f) / 0.42f); }
     /** The furrow it ploughs: dark earth, a vein of metal in it that draws together into beads. */

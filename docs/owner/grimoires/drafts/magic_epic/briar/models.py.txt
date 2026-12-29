@@ -1,0 +1,100 @@
+"""Briar Magic: Charlotte's sword, the great blue rose, crown and gown of the Queen of Briars: blocky pixel models built, lit and baked in Blender through spell_lib; then the pictures of the living briar (bark, thorn, roses, leaf, earth).
+Run: python -W ignore models.py out     Front +z, up +y, one unit = one pixel = 1/16 block."""
+import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender')
+import spell_lib
+from spell_lib import *
+spell_lib.K = 1
+def ramp(s): return np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in s.split()], float)
+BARK = ramp('080E10 101B1C 1A2D2A 28443A 3D6049 5E8058 8FA66E'); BLUE = ramp('081232 0F2468 1A44A8 2B6EDC 5AA4F4 B4E0FF'); RED = ramp('25040C 540A1A 8E1224 C8202E EC4A44 FFA08A')
+R['iron'] = ramp('05080C 0C1418 14211F 1E3430 35564A 7FA890'); R['bark'] = BARK; R['blue'] = BLUE; R['red'] = RED; R['brass'] = ramp('2C1A08 5C3A12 94641E C8963A F0CC6A FFF2B4'); R['steel'] = ramp('1A2230 3A4658 66768C 9CAEC2 D2DEEA FFFFFF'); R['hide'] = ramp('140E10 2A1C1E 463034 6A4A4A'); R['mint'] = ramp('58E0C8 A8FFE8 F0FFFA'); R['helm'] = ramp('0A1020 121C38 1E3058 34508A 5C80C0 A8C8F0')
+def briar(f, light):
+    h, w = light.shape; g = seed(f['id']); y, x = np.mgrid[0:h, 0:w]; side = f['side']; m = f['mat']; long = w > h
+    if m == 'bark':
+        a, b = (y, x) if long else (x, y); wob = 1.3*np.sin(b*.5+g.random()*6)+.7*np.sin(b*1.1+g.random()*6); q = (a+wob) % 3.4
+        v = np.where(q < .9, .14, np.where(q < 2, .52, .72))+(noise(g, h, w, 4)-.5)*.22; v = np.where(noise(g, h, w, 5) > .80, .95, v); 
+        if side == 'top' and not long: v = v+.1
+    elif m == 'iron': v = np.where(x < max(1, w*.3), .80 if side in ('front', 'right') else .55, np.where(x >= w-max(1, w*.3), .10, .42)) if w > 1 else np.full((h, w), .5); v = np.where((y % 5 == 0) & (x > 0), v-.18, v)+(noise(g, h, w, 4)-.5)*.10
+    elif m in ('blue', 'red'):
+        s = y/max(1, h-1); c = np.abs(x-(w-1)/2)/max(1, w/2); v = (.80-.52*s if side != 'back' else .50-.30*s)+(noise(g, h, w, 4)-.5)*.16; v = np.where((y == 0) & (h > 2), .97 if side != 'back' else .6, v); v = np.where(((x*3+y) % 9 == 0) & (s > .3), v-.12, v); v = v-.10*c; v = np.where((w > 5) & ((x == 0) | (x == w-1)), .03, v)
+        if side == 'top': v = np.full((h, w), .92)
+        if f['art'] == 'heart': v = np.where((np.maximum(np.abs(x-(w-1)/2), np.abs(y-(h-1)/2)).astype(int)) % 2 == 0, .10, .46)
+    elif m == 'steel': v = .62+.24*(x < w/2)-.22*((x-y*.4).astype(int) % 11 == 0); v = np.where(x == w-1, .25, v)
+    elif m == 'hide': v = np.where((y+x//2) % 3 == 0, .15, .65)
+    elif m == 'helm': v = .50+.3*(y == 0)-.35*(y == h-1)+(noise(g, h, w, 5)-.5)*.2
+    else: v = .60+.30*(y == 0)-.35*(y == h-1)-.15*(x == w-1)+(noise(g, h, w, 4)-.5)*.1
+    v = v+(light-.55)*(.55 if m != 'mint' else 0); return R[m][(np.clip(v, 0, .999)*len(R[m])).astype(int)].copy()
+spell_lib.paint = briar
+def bx(b, x, y, z, w, h, d, mat='bark', rot=(0,0,0), at=None, art=None): box(b, x, y, z, w, h, d, mat, rot=rot, at=at, art=art)
+# ---------------------------------------------------------------- her sword: plain knight's sword; grip in the hand at 0,0,0, point up
+model('briar_sword'); g = bone('hilt', -1, 0, 0, 0); b = bone('blade', -1, 0, 0, 0)
+bx(g, 0, -4, 0, 2, 9, 2, 'hide'); bx(g, 0, -7, 0, 3.4, 3, 3.4, 'brass', rot=(0,45,0)); bx(g, 0, 5, 0, 13, 2.2, 3, 'brass'); bx(g, 0, 4.2, 0, 4, 4, 3.8, 'brass')
+for s in (-1, 1): bx(g, s*7, 5.4, 0, 3, 3, 3.4, 'brass', rot=(0,0,s*30))
+bx(g, 0, 5.4, 2, 2, 2, 1, 'blue', rot=(0,0,45))
+bx(b, 0, 8, 0, 3.4, 12, 1.4, 'steel'); bx(b, 0, 20, 0, 3, 11, 1.2, 'steel'); bx(b, 0, 31, 0, 1.8, 4, 1, 'steel')
+# ---------------------------------------------------------------- the great rose: every petal a joint, foot at 0, 0, 0; heart up
+model('briar_rose'); 
+def petal(n, a, r, y, w, h, lean, roll):
+    c, s = math.sin(a), math.cos(a); j = bone(n, -1, c*r*.35, 0, s*r*.35); q = math.degrees(a)
+    def p(w, h, d, up, out, tilt):
+        m = Euler((math.radians(tilt), 0, 0)).to_matrix(); m = Euler((0, a, 0)).to_matrix() @ m; e = [math.degrees(v) for v in m.to_euler()]; o = Euler((0, a, 0)).to_matrix() @ V((0, up, out)); box(j, o.x, o.y-h/2, o.z, w, h, d, 'blue', rot=tuple(e))
+    L = math.radians(lean); p(w*.62, h*.40, 2, y+h*.20*math.cos(L), r+h*.20*math.sin(L), lean); p(w, h*.44, 1.8, y+h*.58*math.cos(L), r+h*.58*math.sin(L), lean+2); L2 = math.radians(lean+roll); p(w*.66, h*.26, 1.4, y+h*.78*math.cos(L)+h*.12*math.cos(L2), r+h*.78*math.sin(L)+h*.12*math.sin(L2), lean+roll)
+for k in range(6): petal('o%d' % k, math.tau*k/6, 5, 0, 17, 22, 30, 46)
+for k in range(5): petal('m%d' % k, math.tau*(k+.5)/5, 4, 3, 13, 20, 14, 34)
+for k in range(3): petal('i%d' % k, math.tau*(k+.2)/3, 2.4, 6, 9, 18, 4, 22)
+h = bone('heart', -1, 0, 0, 0); bx(h, 0, 5, 0, 5, 18, 5, 'blue', rot=(0,20,0), art='heart'); bx(h, 0, -2, 0, 8, 6, 8, 'bark')
+# ---------------------------------------------------------------- crown: origin = middle of the neck line, head 8 x 8 x 8 above it
+model('briar_crown'); r = bone('root', -1, 0, 0, 0)
+bx(r, 0, 5.4, 0, 9.4, 3.2, 9.4, 'helm'); bx(r, 0, 8, 0, 8.6, 1.4, 8.6, 'helm'); bx(r, 0, 5, 4.9, 3, 4.2, 1, 'steel', rot=(0,0,0)); bx(r, 0, 4.6, 4.8, 9.8, 1, 1.2, 'steel')
+bx(r, 0, 9.0, 0, 10.4, 1.6, 10.4, 'bark')
+for k in range(8):      # tall thorns of black wood: highest over the brow and at the back, each in three pieces to a point
+    a = math.tau*k/8; c, s = math.sin(a), math.cos(a); l = 15 if k == 0 else (12.5, 8, 10)[k % 3]; t = 13+3*(k % 2); q = Euler((math.radians(t*s), 0, math.radians(-t*c))).to_matrix(); f0 = V((c*4.7, 9.6, s*4.7))
+    for w, u, h in ((2.5,0,.42),(1.7,.38,.36),(.8,.70,.32)): e = f0+q @ V((0, (u+h/2)*l, 0)); bx(r, e.x, e.y-h*l/2, e.z, w, h*l, w, 'iron', rot=(t*s, 0, -t*c))
+    a += math.tau/16; c, s = math.sin(a), math.cos(a); bx(r, c*5.2, 9.8, s*5.2, 1.4, 3.6, 1.4, 'iron', rot=(34*s, 0, -34*c))
+# ---------------------------------------------------------------- gown: origin = between the feet. Bodice of plaited briar, a ruff of thorn blades, sleeves are left to the arms
+model('briar_gown'); r = bone('root', -1, 0, 0, 0); cl = bone('ruffR', r, 3, 23, -1); c2 = bone('ruffL', r, -3, 23, -1)
+bx(r, 0, 12, 0, 9, 4, 5.2, 'helm'); bx(r, 0, 16, 0, 9.2, 7.6, 5, 'helm')
+for k in range(5): 
+    for s in (-1, 1): bx(r, s*1.9, 12.6+2.1*k, 2.9, 5.4, 1.3, 1.2, 'bark', rot=(0,0,s*28)); 
+for k in range(3):
+    for s in (-1, 1): bx(r, s*1.9, 13+3.4*k, -2.9, 5.4, 1.3, 1.2, 'bark', rot=(0,0,-s*28))
+bx(r, 0, 11, 0, 10, 1.8, 6.2, 'bark'); bx(r, 0, 23, 0, 8.6, 1.4, 5.6, 'bark')
+for s, j in ((1, cl), (-1, c2)):      # each blade three pieces, broad, narrower, a point; the longest reach over the head like wings
+    for k, (l, a, b) in enumerate(((8,12,30),(12,26,8),(15,42,-10),(13,60,-24),(9,80,-36))):
+        q = Euler((math.radians(b*.6),0,math.radians(-s*a))).to_matrix(); f0 = V((s*3.4, 22.6, -1.0-.25*k))
+        for w, u, h, d in ((3.4,0,.44,1.3),(2.6,.40,.36,1.1),(1.3,.72,.30,.9)): c = f0+q @ V((0, (u+h/2)*l, 0)); bx(j, c.x, c.y-h*l/2, c.z, w, h*l, d, 'iron', rot=(b*.6,0,-s*a))
+finish(sys.argv[1], 'magic_kit_draft', 512)
+# ---------------------------------------------------------------- the living briar, painted pixel by pixel
+from PIL import Image
+f = sys.argv[1]+'/magic_kit_draft.png'; im = Image.open(f).convert('RGBA'); assert im.crop((0, 352, 512, 512)).getbbox() is None, im.getbbox()
+def put(a, x, y): im.paste(Image.fromarray(a.astype(np.uint8)), (x, y))
+def bark(turn, n, rows, sd):
+    """bark once round the vine, twice side by side: ropes of old wood that wander, black clefts between them, worn pale ridges, a scar here and there"""
+    g = np.random.default_rng(sd); y, x = np.mgrid[0:rows, 0:turn]; w = turn/n; bend = w*.45*np.sin(y*.17+1)+w*.25*np.sin(y*.41+2); lane = ((x+bend)/w) % n; k = lane.astype(int) % n; q = lane % 1; lift = g.random(n)[k]*.22
+    v = np.where(q < .22, .02, np.where(q < .40, .34, np.where(q < .72, .60, .44)))+lift*(q > .22); cut = (y+(g.random(n)*30)[k].astype(int)) % 17; v = np.where((cut == 0) & (q > .3), .10, np.where((cut == 1) & (q > .3), v+.20, v)); v = v+(g.random((rows, turn))-.5)*.10; v = np.where((noise(g, rows, turn, 6) > .84) & (q > .3), .93, v)
+    a = np.full((rows, turn*2, 4), 255.); a[..., :3] = np.concatenate([BARK[(np.clip(v, 0, .999)*len(BARK)).astype(int)]]*2, 1); return a
+put(bark(32, 5, 64, 3), 0, 384); put(bark(16, 3, 64, 5), 64, 384)
+INK = np.array((8, 10, 16))
+def shape(n, m, inside, color):
+    a = np.zeros((m, n, 4)); y, x = np.mgrid[0:m, 0:n]; i = inside(x+.5, y+.5); p = np.pad(i, 1); edge = i & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); a[..., :3] = color(x, y); a[edge, :3] = INK; a[..., 3] = np.where(i, 255, 0); return a
+# thorn, 12 x 20: broad foot below, hooked point above
+hook = lambda y: 6+4.2*((20-y)/20)**2.2*1.0-1.2
+put(shape(12, 20, lambda x, y: np.abs(x-hook(y)) < .5+4.6*(y/20)**.8, lambda x, y: BARK[np.clip((np.where(x+.5 < hook(y), 5.4, 3)+(6-y)*.14).astype(int), 1, 6)]), 136, 384)
+def rose(ramp_, sd, whole):
+    """seen from above: 24 px, a ragged round of petals, each with a pale lip and a dark root, turning inward"""
+    g = np.random.default_rng(sd); y, x = np.mgrid[0:24, 0:24]; dx, dy = x-11.5, y-11.5; r = np.hypot(dx, dy); a = np.arctan2(dy, dx); v = np.full((24, 24), .02); who = np.zeros((24, 24), bool)
+    for R0, n, o in (((11.4, 6, .2), (8.6, 5, .8)) if whole else ((11.4, 5, .1), (8, 4, .7), (4.6, 3, .2))):
+        for k in range(n):
+            c = o+math.tau*k/n; px, py = math.cos(c)*R0*.50, math.sin(c)*R0*.50; d = np.hypot(dx-px, dy-py)/(R0*.56); i = (d < 1) & (r < R0); out = r/R0
+            v = np.where(i, np.where(d > .86, .05, np.where((out > .80) & (d <= .86), .93, .22+.50*out+(((x*2+y) % 5) == 0)*-.06)), v); who |= i
+    if not whole: v = np.where(r < 2, .10, np.where(r < 3, .55, v))
+    z = np.zeros((24, 24, 4)); z[..., :3] = ramp_[(np.clip(v, 0, .999)*6).astype(int)]; p = np.pad(who, 1); z[who & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]), :3] = INK; z[..., 3] = np.where(who, 255, 0); return z
+for i, q in enumerate((BLUE, RED)): put(rose(q, 1, True), 152+48*i, 384); put(rose(q, 2, False), 176+48*i, 384)
+# leaf 12 x 16, petals 8 x 8, a clod of earth 12 x 12, broken ground 32 x 32
+LEAF = ramp('0C1C1A 18382E 28563E 46804C 7CA85C')
+put(shape(12, 16, lambda x, y: np.abs(x-6) < 5.6*np.sin(np.pi*np.clip((y/16)**.8, 0, 1))+((y.astype(int) % 3 == 0)*.9), lambda x, y: LEAF[np.where(np.abs(x-5.5) < 1, 4, np.where((y+np.abs(x-6)).astype(int) % 4 == 0, 1, np.where(x < 6, 3, 2)))]), 248, 384)
+for i, q in enumerate((BLUE, RED)): put(shape(8, 8, lambda x, y: (np.abs(x-4) < 1.2+2.6*np.sin(np.pi*(y/8)**.7)), lambda x, y: q[np.clip(5-y//2, 1, 5)]), 260+8*i, 384)
+EARTH = ramp('1C1410 34251A 4E3826 6A4E34 86663F A5834F'); g = np.random.default_rng(8)
+n1 = g.random((12, 12)); put(shape(12, 12, lambda x, y: np.maximum(np.abs(x-6)*1.0, np.abs(y-6)*1.1)+(np.abs(x-6)+np.abs(y-6))*.28 < 6.6, lambda x, y: EARTH[np.clip((2.6+(5-y)*.22+n1[y, x]*1.8).astype(int), 0, 5)]), 280, 384)
+a = np.full((32, 32, 4), 255.); a[..., :3] = EARTH[np.clip((np.kron(g.random((16, 16)), np.ones((2, 2)))*2.4+g.random((32, 32))*1.6).astype(int), 0, 4)]; put(a, 296, 384)
+im.paste(Image.open(sys.argv[1]+'/../tex/skin_steve.png').convert('RGBA'), (448, 448)); im.paste((255,)*4, (440, 448, 447, 455)); im.save(f)
+im.crop((0, 384, 336, 448)).resize((1344*1, 256), 0).save(sys.argv[1]+'/sprites.png'); im.crop((0, 0, 512, 352)).resize((1024, 704), 0).save(sys.argv[1]+'/sheet.png')

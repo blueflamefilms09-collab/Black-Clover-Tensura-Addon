@@ -19,3 +19,6 @@ Class HqMercury, pages as in the list; models assets/anime_multiverse/paint_figu
 
 Wishes that would change the game, for the owner to decide, not needed: the eagle flies as low as the server carries you (at level look the feet stay at ground height), so it ploughs over the ground; lifting the rider by a block at the start would let it fly free.
 The rider needs the `ride` movement while the 26 ticks run.
+
+## Light (rule for every page)
+The screen darkens only through `HqMercury.dark(t, hit, most)`: at most 0.22, eight ticks from the hit, then daylight. Nothing in the drawing itself darkens the world. Hit ticks: eagle 1.5, star 6.2, rain 8.
