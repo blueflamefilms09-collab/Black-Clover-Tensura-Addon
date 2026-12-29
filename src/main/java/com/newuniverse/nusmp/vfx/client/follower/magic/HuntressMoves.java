@@ -474,17 +474,19 @@ final class HuntressMoves {
 
     // ================================================================== Hunter's Blind
     private static void blind(MagicMesh m, float t) {
-        float fall = smooth((t - 45) / 8), up = ease((t - 1.5f) / 11), step = -0.0f; turn(0, 0, 0); if (fall < 1) put(m, HuntressModels.HIDE, 0, -0.5f * fall, step, 1, -99, 0.05f + 2.95f * up, 0, 0, fall);
-        float lush = ease((t - 4) / 10); if (fall < 0.9f) put(m, HuntressModels.FOLIAGE, 0, -0.9f * fall, step, 1 + 0.04f * sin(t * 0.3f) * (1 - fall), -99, 0.05f + 2.95f * lush, 0, 0, Math.max(0.015f, smooth(fall * 1.4f)))        /* never quite whole: rounding would let the empty parts of a cut-out through */;
-        float hook = smooth((t - 9) / 3) * (1 - smooth((t - 44) / 4)); turn(0, 0, 0.12f * sin(t * 0.4f) * hook); put(m, HuntressModels.CROOK, 0.0f, 1.86f, 1.72f, 0.95f, -99, 99, 0, 0, 1 - hook); glint(m, 0.1f, 2.0f, 1.85f, 0.75f * span(t, 11, 13, 15, 20), t * 0.05f, 1);
-        // the twigs were held back; at 14 they spring out all round
-        float u = t - 13, whip = u <= 0 ? -1.15f * smooth((t - 5) / 7) : 1.30f * (1 - cos(Math.min(u, 30) * 0.85f) * (float) Math.exp(-u * 0.16f)) * 0.72f - 1.15f * (float) Math.exp(-u * 0.9f);
-        for (int k = 0; k < 8; k++) { float g = (k + 0.5f) * TAU / 8, s = smooth((t - 3 - 0.4f * k) / 5) * (1 - smooth((t - 45 - 0.4f * k) / 6)); if (s <= 0) continue; spine(1.8f, 0.35f * whip + 0.2f, whip, 1.1f); bent(m, HuntressModels.TWIG, sin(g) * 1.70f, 0.25f + 0.55f * (k % 2), cos(g) * 1.70f, sin(g), cos(g), 1.8f, 1.45f * s, 0); }
+        // posts and wattle rise out of the ground, the roof of leaves is laid from the eaves to the ridge, at last the gold crescent is hung on it
+        float fall = smooth((t - 45) / 8), up = ease((t - 1.0f) / 9), roof = ease((t - 5) / 8.5f), thud = t > 13 ? 0.05f * (float) Math.exp(-(t - 13) * 0.35f) * sin((t - 13) * 1.9f) : 0; turn(0, 0, thud);
+        if (fall < 1) { put(m, HuntressModels.HIDE, 0, -0.5f * fall, 0, 1, -99, 0.02f + 4.7f * up, 0, 0, fall); put(m, HuntressModels.THATCH, 0, 0.7f * (1 - roof) - 0.9f * fall, 0, 1, -99, 0.4f + 4.2f * roof * (t < 5 ? 0 : 1), 0, 0, t < 5 ? 1 : fall); }
+        if (fall < 0.9f && t > 5) put(m, HuntressModels.FOLIAGE, 0, 0.7f * (1 - roof) - 0.9f * fall, 0, 1 + 0.008f * sin(t * 0.3f) * (1 - fall), -99, 0.4f + 4.2f * roof, 0, 0, Math.max(0.015f, smooth(fall * 1.4f)))        /* never quite whole: rounding would let the empty parts of a cut-out through */;
+        float hook = smooth((t - 10) / 3) * (1 - smooth((t - 44) / 4)); turn((float) Math.atan2(m.eye(0), m.eye(2)), 0, PI + 0.10f * sin(t * 0.4f) * hook); put(m, HuntressModels.CROOK, 0, 4.88f, -0.35f, 2.5f * hook, -99, 99, 0, 0, 1 - hook); glint(m, 0.2f, 5.3f, -0.2f, 1.5f * span(t, 12, 14, 16, 22), t * 0.05f, 1);
+        // six twigs were held back; at 14 they spring out all round, and creep back when their work is done
+        float u = t - 13, whip = u <= 0 ? -1.0f * smooth((t - 5) / 7) : 1.20f * (1 - cos(Math.min(u, 30) * 0.85f) * (float) Math.exp(-u * 0.16f)) * 0.72f - 1.0f * (float) Math.exp(-u * 0.9f);
+        for (int k = 0; k < 6; k++) { float g = (k + 0.5f) * TAU / 6, s = smooth((t - 4 - 0.4f * k) / 5) * (1 - smooth((t - 24 - 0.6f * k) / 6)); if (s <= 0) continue; spine(1.8f, 0.35f * whip + 0.3f, whip, 1.1f); bent(m, HuntressModels.TWIG, sin(g) * 2.25f, 0.15f, cos(g) * 2.25f, sin(g), cos(g), 1.8f, 1.6f * s, 0); }
         float b = u / 12; if (b > 0 && b < 1) {
-            float o = ease(b), a = 1 - b; for (int i = 0; i < 16; i++) { float g = i * TAU / 16 + 0.2f, d = 1.8f + 2.7f * o * (0.7f + 0.3f * rnd(i, 3)), h = 0.4f + 2.0f * rnd(i, 9) + 0.7f * o; dash(m, sin(g) * d, h, cos(g) * d, sin(g) * 2.2f * a, (h - 1) * 0.8f * a, cos(g) * 2.2f * a, 0.26f, i % 3 == 0 ? GOLD : i % 3 == 1 ? VIOLET : LILAC, smooth(a * 2)); leaf(m, sin(g + 0.2f) * (d + 0.4f), h + 0.4f * o - 1.2f * b * b, cos(g + 0.2f) * (d + 0.4f), 0.36f, g + b * 7, i + b * 9, smooth(a * 3)); }
+            float o = ease(b), a = 1 - b; for (int i = 0; i < 16; i++) { float g = i * TAU / 16 + 0.2f, d = 2.6f + 3.2f * o * (0.7f + 0.3f * rnd(i, 3)), h = 0.4f + 2.0f * rnd(i, 9) + 0.7f * o; dash(m, sin(g) * d, h, cos(g) * d, sin(g) * 2.4f * a, (h - 1) * 0.8f * a, cos(g) * 2.4f * a, 0.30f, i % 3 == 0 ? GOLD : i % 3 == 1 ? VIOLET : LILAC, smooth(a * 2)); leaf(m, sin(g + 0.2f) * (d + 0.4f), h + 0.4f * o - 1.2f * b * b, cos(g + 0.2f) * (d + 0.4f), 0.42f, g + b * 7, i + b * 9, smooth(a * 3)); }
         }
-        // leaves blow off it all the while, and at the end it is nothing but leaves
-        for (int i = 0; i < 46; i++) { float at = i < 6 ? 16 + 4.5f * i : 44.5f + 0.04f * (i - 6), q = (t - at) / 9.5f; if (q <= 0 || q >= 1) continue; float g = i * 2.4f, r = 1.6f + 0.9f * q, h = (0.5f + 2.1f * rnd(i, 6)) * (1 - q * q) + 0.05f; leaf(m, sin(g) * r + 0.3f * sin(q * 8 + i), h, cos(g) * r, 0.38f, g + 0.8f * sin(q * 7), 0.8f + 0.9f * sin(q * 9 + i), smooth((1 - q) * 4) * smooth((55.9f - t) * 0.8f)); }
+        // leaves blow off the roof all the while, and at the end it is nothing but leaves
+        for (int i = 0; i < 52; i++) { float at = i < 8 ? 16 + 3.6f * i : 44.5f + 0.04f * (i - 8), q = (t - at) / 9.5f; if (q <= 0 || q >= 1) continue; float g = i * 2.4f, r = 1.9f + 1.2f * q, h = ((i < 8 ? 3 : 0.6f) + (i < 8 ? 1 : 3.4f) * rnd(i, 6)) * (1 - q * q) + 0.05f; leaf(m, sin(g) * r + 0.3f * sin(q * 8 + i), h, cos(g) * r, 0.44f, g + 0.8f * sin(q * 7), 0.8f + 0.9f * sin(q * 9 + i), smooth((1 - q) * 4) * smooth((55.9f - t) * 0.8f)); }
     }
 
     // ================================================================== Moon in the Well

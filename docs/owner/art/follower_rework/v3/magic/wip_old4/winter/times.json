@@ -1,0 +1,12 @@
+{
+ "winter_eternal_frost": {"len": 92, "hits": [34]},
+ "winter_winters_judgement": {"len": 90, "hits": [32]},
+ "winter_fang_rend": {"len": 40, "hits": [12]},
+ "winter_howl_of_the_white": {"len": 52, "hits": [16]},
+ "winter_glacier_fang_slash": {"len": 38, "hits": [8]},
+ "winter_frost_barrage": {"len": 50, "hits": [16, 20, 24, 28]},
+ "winter_blizzard_circle": {"len": 64, "hits": [20]},
+ "winter_pounce_rend": {"len": 44, "hits": [13, 17, 21]},
+ "winter_ice_prison": {"len": 62, "hits": [17]},
+ "winter_pack_call": {"len": 60, "hits": [18]}
+}
