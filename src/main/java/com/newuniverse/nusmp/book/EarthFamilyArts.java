@@ -92,6 +92,7 @@ final class EarthFamilyArts {
         }
         b.castCircle(p, 1.3f);
         EarthKit.fx(b, p.serverLevel(), VfxShape.EARTHFAM_ZONE, p.position(), p.position().add(0, 1, 0), 30, 3.5f);
+        VfxSpawn.extra(p.serverLevel(), SpellArts.now(), SpellLooks.ZONE, p, p.position(), ticks, 1);      // the new look is worn as long as the paint
         return true;
     }
 

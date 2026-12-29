@@ -1377,23 +1377,6 @@ scale_cyclone SCALE_FX3=zone*5:34
 scale_dragon_tail SCALE_FX1=cast:26
 scale_reef SCALE_FX2=zone MAGIC_CIRCLE=hide
 ultimate_scale SCALE_FX2=hide SCALE_FX3=hide +front~s:252
-@ wing book_wing
-attribute_bolt WING_FX1=cast! WING_FX3=burst
-attribute_cut WING_FX1=cast:26
-attribute_field WING_FX2=zone*4
-attribute_domain WING_FX3=front*6:40
-attribute_guard WING_FX3=frontburst:180
-wing_dash WING_FX1=cast:22
-feather_storm WING_FX3=zone*5:40
-hawk_strike +cast@24*1:24 +burst@24*1:26
-feather_flick WING_FX1=cast WING_FX3=burst
-wing_downbeat WING_FX3=front*3:36
-glide_grace WING_FX2=front*7:42
-wing_soaring_leap WING_FX3=front*3:30
-wing_talon_rake WING_FX1=cast:26
-feather_mantle WING_FX2=frontburst:200
-skyward_gale WING_FX2=front*3:38 MAGIC_CIRCLE=hide
-ultimate_wing WING_FX2=hide WING_FX3=hide +front~s:222
 @ eyeball book_eyeball
 eyeball_strike EYEBALL_FX1=cast EYEBALL_FX3=burst
 sniper_eye EYEBALL_FX1=cast:24 EYEBALL_FX3=burst:22
@@ -1428,3 +1411,183 @@ vine_whirl VINE_FX2=zone*3
 sapping_vine VINE_FX1=cast VINE_FX3=frontburst:26 VINE_FX2=hide
 creeping_overgrowth MAGIC_CIRCLE=zone*1.6:100 VINE_FX2=hide
 ultimate_vine VINE_FX2=hide VINE_FX3=hide +front~s:262
+@ red_ochre book_red_ochre
+attribute_bolt EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+attribute_cut EARTHFAM_CAST=cast:24 EARTHFAM_BURST=burst
+attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=burst
+attribute_domain EARTHFAM_ZONE=zone*1.25:44 EARTHFAM_BURST=burst
+attribute_guard EARTHFAM_BURST=burst +zone~b
+ochre_totem EARTHFAM_CAST=cast EARTHFAM_BURST=burst +zone@24*1:60
+war_paint EARTHFAM_ZONE=zone*2.3:36 EARTHFAM_BURST=burst +zone~b
+ochre_dust EARTHFAM_BURST=burst
+pigment_darts EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+red_handprint EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+ancestral_dance EARTHFAM_BURST=burst ELF_CIRCLE=zone*3:60
+ochre_spear EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+ochre_wall EARTHFAM_BURST=burst EARTH_SPIKES=front:170
+ochre_mire EARTHFAM_BURST=burst EARTHFAM_ZONE=zone*3:80! MAGIC_CIRCLE=hide
+red_earth_rite EARTHFAM_BURST=burst EARTHFAM_ZONE=zone*3:70
+ultimate_redochre EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:242
+@ shakudo book_shakudo
+attribute_bolt SHAKUDO_FX1=cast SHAKUDO_FX3=burst*3
+attribute_cut SHAKUDO_FX1=cast
+attribute_field SHAKUDO_FX2=zone MAGIC_CIRCLE=hide
+attribute_domain SHAKUDO_FX3=burst:44
+attribute_guard SHAKUDO_FX3=zone
+shakudo_lance SHAKUDO_FX1=cast:22 SHAKUDO_FX3=burst*3
+shakudo_golem SHAKUDO_FX2=front:40 SHAKUDO_FX3=burst
+shakudo_bulwark SHAKUDO_FX2=front:36 SHAKUDO_FX3=burst
+shakudo_plate_armor SHAKUDO_FX3=hide +zone~b
+shakudo_colossus SHAKUDO_FX2=front:48 SHAKUDO_FX3=burst
+gilded_darts SHAKUDO_FX1=cast SHAKUDO_FX3=burst*5
+patina_step SHAKUDO_FX1=cast:22
+inlay_snare SHAKUDO_FX2=zone
+black_gold_wave SHAKUDO_FX3=front*4:24
+gilded_kiln SHAKUDO_FX2=zone MAGIC_CIRCLE=hide
+ultimate_shakudo SHAKUDO_FX2=hide SHAKUDO_FX3=hide +front~s:212
+@ eye book_eye
+eye_strike EYE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+piercing_glance EYE_FX1=cast:12 EYE_FX3=burst:24
+seeker_eyes EYE_FX1=cast:20! MAGIC_CIRCLE_EXPLOSION=burst*3
+mark_of_sight EYE_FX1=cast:16 EYE_FX3=burst:48
+blinding_flash EYE_FX3=cast:24 EYE_FX1=hide
+evil_eye EYE_FX1=cast:30 EYE_FX3=burst:36
+keen_sight EYE_FX3=burst:30
+iris_ward EYE_FX2=zone EYE_FX3=burst*2:16
+sight_step EYE_FX1=cast:22 EYE_FX3=burst:24
+field_of_eyes EYE_FX2=zone
+reflect_iris EYE_FX2=zone MIRROR_PANE=hide EYE_FX1=cast:14 EYE_FX3=burst:24
+all_seeing_eye EYE_FX3=burst:40 EYE_FX2=zone:50
+hypnotic_gaze EYE_FX2=cast:30
+dazzle_sweep EYE_FX1=cast:22
+silencing_gaze EYE_FX1=cast:26
+watchful_circle EYE_FX2=zone*3:80!
+ultimate_eye EYE_FX2=hide EYE_FX3=hide +front~s:252
+@ wing book_wing
+attribute_bolt WING_FX1=cast! WING_FX3=burst
+attribute_cut WING_FX1=cast:26
+attribute_field WING_FX2=zone*4
+attribute_domain WING_FX3=front*6:40
+attribute_guard WING_FX3=frontburst:180
+wing_dash WING_FX1=cast:22
+feather_storm WING_FX3=zone*5:40
+hawk_strike +cast@24*1:24 +burst@24*1:26
+feather_flick WING_FX1=cast WING_FX3=burst
+wing_downbeat WING_FX3=front*3:36
+glide_grace WING_FX2=front*7:42
+wing_soaring_leap WING_FX3=front*3:30
+wing_talon_rake WING_FX1=cast:26
+feather_mantle WING_FX2=frontburst
+skyward_gale WING_FX2=front*3:38 MAGIC_CIRCLE=hide
+ultimate_wing WING_FX2=hide WING_FX3=hide +front~s:222
+@ game book_game
+game_board GAME_BOARD=zone MAGIC_CIRCLE=hide
+monster_toy +zone@16*3:40 MAGIC_CIRCLE=hide
+temple_shuffle SPATIAL_RIFT=zone*2.6:18 +zone*6:36 MAGIC_CIRCLE=hide
+initiative KOTO_SHATTER=zone*3:32 +zone*5:36 MAGIC_CIRCLE=hide
+dm_verdict LIGHTNING_SPEAR=zone*2.5:26 +zone*6:36 MAGIC_CIRCLE=hide
+trap_squares GAME_BOARD=zone*2:30 +zone*4:34 MAGIC_CIRCLE=hide
+health_potion ELF_CIRCLE=zone*3:40 MAGIC_CIRCLE=hide
+warp_tile GAME_BOARD=cast:22 MAGIC_CIRCLE=hide
+button_mash DICE_D20=cast*2:16 MAGIC_CIRCLE_EXPLOSION=burst*4:18 MAGIC_CIRCLE=hide
+skip_turn WIKI_MAGIC_CAST=cast MAGIC_CIRCLE=hide
+fog_of_war WIKI_MAGIC_BURST=zone*3:50 MAGIC_CIRCLE=hide
+combo_chain WIKI_MAGIC_CAST=cast:26 MAGIC_CIRCLE=hide
+loot_drop WIKI_MAGIC_BURST=zone*3:36 MAGIC_CIRCLE=hide
+boss_arena WIKI_MAGIC_FIELD=zone*3:104! MAGIC_CIRCLE=hide
+random_encounter GAME_BOARD=zone:40 MAGIC_CIRCLE=hide
+@ dice book_dice
+elemental_dice DICE_D6=cast MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
+fate_die DICE_D20=cast:30 MAGIC_CIRCLE_EXPLOSION=burst LIGHT_FLARE=burst MAGIC_CIRCLE=hide
+gamblers_fallacy DICE_D20=cast:30 MAGIC_CIRCLE_EXPLOSION=burst LIGHT_FLARE=burst MAGIC_CIRCLE=hide
+loaded_dice DICE_D20=hide +zone*2.5:60 MAGIC_CIRCLE=hide
+snake_eyes DICE_D6=cast DICE_FX1=burst MAGIC_CIRCLE=hide
+pip_toss DICE_D6=cast MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
+lucky_seven DICE_FX2=zone*1.5 MAGIC_CIRCLE=hide
+dice_cup_shake DICE_FX3=cast:24 MAGIC_CIRCLE=hide
+critical_roll DICE_FX2=cast MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
+double_or_nothing DICE_FX3=burst:36 MAGIC_CIRCLE=hide
+bowling_roll DICE_D6=cast:28 MAGIC_CIRCLE=hide
+snare_roll DICE_D20=cast MAGIC_CIRCLE=hide
+reroll DICE_FX1=burst:34 MAGIC_CIRCLE=hide
+craps_table DICE_FX2=zone*3:80! MAGIC_CIRCLE=hide
+rain_of_dice DICE_D6=cast:22 MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
+@ legion book_legion
+legion_strike LEGION_FX1=cast:18 LEGION_FX3=burst MAGIC_CIRCLE=hide
+pawn_march LEGION_FX1=cast:24 LEGION_FX3=burst MAGIC_CIRCLE=hide
+muster_soldiers LEGION_FX2=front:34 MAGIC_CIRCLE=hide
+knight_gambit LEGION_FX1=cast:20! LEGION_FX3=burst:24 MAGIC_CIRCLE=hide
+soldier_snare LEGION_FX1=hide LEGION_FX2=zone MAGIC_CIRCLE=hide
+commanders_banner LEGION_FX2=front:80 LEGION_FX3=hide MAGIC_CIRCLE=hide
+rook_barricade LEGION_FX2=front:44 LEGION_FX3=hide MAGIC_CIRCLE=hide
+blink_castling LEGION_FX1=cast:18 LEGION_FX3=zone*3:22 MAGIC_CIRCLE=hide
+gehenna_game LEGION_FX2=zone LEGION_FX3=hide !prop MAGIC_CIRCLE=hide
+endless_domination LEGION_FX1=cast LEGION_FX2=hide LEGION_FX3=hide +zone*4:300 MAGIC_CIRCLE=hide
+end_empress LEGION_FX1=cast:30 LEGION_FX2=hide LEGION_FX3=hide +front@28*8:196 MAGIC_CIRCLE_EXPLOSION=hide !prop MAGIC_CIRCLE=hide
+bishops_reach LEGION_FX1=cast:22 MAGIC_CIRCLE=hide
+queens_charge LEGION_FX2=cast:26 MAGIC_CIRCLE=hide
+checkmate_field LEGION_FX3=zone*3:80! MAGIC_CIRCLE=hide
+@ butoh book_butoh
+butoh_strike BUTOH_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2 MAGIC_CIRCLE=hide
+butoh_flowing_blade BUTOH_FX1=cast:24! MAGIC_CIRCLE=hide
+butoh_rhythm_wave BUTOH_FX3=zone*5 MAGIC_CIRCLE=hide
+butoh_sea_god_slash BUTOH_FX1=cast:22! BUTOH_FX3=burst*1.4 MAGIC_CIRCLE=hide
+butoh_ebb_step BUTOH_FX1=cast:18 BUTOH_FX3=front:26 MAGIC_CIRCLE=hide
+butoh_trance_dance BUTOH_FX2=zone MAGIC_CIRCLE=hide
+butoh_tidal_veil BUTOH_FX2=zone MAGIC_CIRCLE=hide
+butoh_undertow BUTOH_FX2=zone BUTOH_FX3=zone*1.6 MAGIC_CIRCLE=hide
+butoh_metronome_field BUTOH_FX2=zone BUTOH_FX3=hide MAGIC_CIRCLE=hide
+butoh_sea_god_descent BUTOH_FX2=zone BUTOH_FX3=zone*2:44! MAGIC_CIRCLE=hide
+butoh_seabed_hymn BUTOH_FX2=front:80 BUTOH_FX3=hide MAGIC_CIRCLE=hide
+butoh_dance +zone*2.5:40 MAGIC_CIRCLE=hide
+butoh_dash_deflect BUTOH_AFTERIMAGE=hide BUTOH_FX1=cast:16 BUTOH_FX3=burst*2 MAGIC_CIRCLE=hide
+butoh_hand_sway BUTOH_FX1=cast:20 MAGIC_CIRCLE=hide
+butoh_heel_stamp BUTOH_FX3=front*3 MAGIC_CIRCLE=hide
+butoh_mirror_step BUTOH_FX1=cast:20 MAGIC_CIRCLE=hide
+butoh_serpent_arm BUTOH_FX1=cast:22 MAGIC_CIRCLE=hide
+butoh_echo_step BUTOH_AFTERIMAGE=zone*2 BUTOH_DANCE_RIPPLE=hide MAGIC_CIRCLE=hide
+butoh_crescendo BUTOH_FX2=hide MAGIC_CIRCLE=hide +zone*5:80
+@ air_ultimate book_air
+ultimate_air AIR_FX2=hide AIR_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s:220
+@ barrier_ultimate book_barrier
+ultimate_barrier BARRIER_FX2=hide BARRIER_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s:280
+@ soul_corpse book_soul_corpse
+attribute_bolt SOUL_CORPSE_FX1=hide +cast@28>:24 !prop
+attribute_cut SOUL_CORPSE_FX1=cast
+attribute_field SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX1=hide !prop
+attribute_domain SOUL_CORPSE_FX3=zone! SOUL_CORPSE_FX1=hide
+attribute_guard SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX1=hide
+corpse_reanimate SOUL_CORPSE_FX1=burst:24 CORPSE_RAISE=zone
+corpse_marionette SOUL_CORPSE_FX3=zone! SOUL_CORPSE_FX1=hide
+corpse_swap SOUL_CORPSE_FX3=zone*1.4:60! SOUL_CORPSE_FX1=hide !prop
+corpse_legion SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX3=hide SOUL_CORPSE_FX1=hide
+corpse_jimmy CORPSE_RAISE=zone
+corpse_david CORPSE_RAISE=zone
+corpse_alfredo CORPSE_RAISE=zone
+corpse_carl CORPSE_RAISE=zone
+corpse_michael_caesal CORPSE_RAISE=zone
+true_soul_corpse CORPSE_PACT=zone SOUL_CORPSE_FX1=hide
+grasping_dead SOUL_CORPSE_FX3=zone*1.2!
+corpse_bone_rattle SOUL_CORPSE_FX1=cast*1.7
+corpse_puppet_strings SOUL_CORPSE_FX1=cast
+corpse_death_rattle SOUL_CORPSE_FX3=zone*1.2! SOUL_CORPSE_FX1=hide
+corpse_revenant_rush SOUL_CORPSE_FX1=cast
+soul_abductor SOUL_CORPSE_FX2=zone*3 SOUL_CORPSE_FX1=hide
+ultimate_soulcorpse SOUL_CORPSE_FX2=hide SOUL_CORPSE_FX3=hide CORPSE_RAISE=hide +front~s:282
+@ gel book_gel
+gel_strike GEL_FX1=cast GEL_FX3=burst*1.6
+sticky_gel GEL_FX1=cast GEL_FX3=burst*1.3 GEL_FX2=zone
+gel_burst GEL_FX2=zone GEL_FX3=hide
+bouncy_gel_pad GEL_FX2=zone GEL_FX3=burst*2
+gel_smother GEL_FX1=cast GEL_FX2=zone
+gel_antidote GEL_FX2=zone GEL_FX3=burst*2
+absorbing_gel GEL_FX2=zone GEL_FX3=burst
+gel_skin GEL_FX3=hide +zone~b
+gel_mire GEL_FX2=zone
+sticky_salamander GEL_FX1=cast:5 GEL_FX3=burst GEL_FX2=zone
+huge_sticky_salamander GEL_FX1=cast:5 GEL_FX3=burst GEL_FX2=zone
+jelly_cocoon GEL_FX2=zone GEL_FX3=burst
+gel_whip GEL_FX1=cast
+gel_mortar GEL_FX1=cast GEL_FX3=burst*1.2
+gel_flood GEL_FX2=zone MAGIC_CIRCLE=hide
+ultimate_gel GEL_FX2=hide GEL_FX3=hide +front~s:212

@@ -91,7 +91,18 @@ final class MagicArts {
         Map.entry("vine", VineSpells::new),
         Map.entry("scale", ScaleSpells::new),
         Map.entry("wing", WingSpells::new),
-        Map.entry("eyeball", EyeballSpells::new));
+        Map.entry("eyeball", EyeballSpells::new),
+        Map.entry("red_ochre", RedOchreSpells::new),
+        Map.entry("shakudo", ShakudoSpells::new),
+        Map.entry("eye", EyeSpells::new),
+        Map.entry("game", GameSpells::new),
+        Map.entry("dice", DiceSpells::new),
+        Map.entry("legion", LegionSpells::new),
+        Map.entry("butoh", ButohSpells::new),
+        Map.entry("air_ultimate", AirUltimateSpells::new),
+        Map.entry("barrier_ultimate", BarrierUltimateSpells::new),
+        Map.entry("soul_corpse", SoulCorpseSpells::new),
+        Map.entry("gel", GelSpells::new));
     private static final Map<String, MagicArt> READY = new HashMap<>();
     private static final MagicArt[] ART = new MagicArt[SpellArts.ROWS.size()];
     private static final int[] SPELL = new int[ART.length];

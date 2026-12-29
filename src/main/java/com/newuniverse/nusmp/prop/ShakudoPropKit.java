@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.prop;
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.book.SpellRuntime;
 import com.newuniverse.nusmp.core.magic.profile.SafeCast;
+import com.newuniverse.nusmp.vfx.SpellArts;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import net.minecraft.core.registries.Registries;
@@ -25,6 +26,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * 1.93.0: the four prop behaviours the constructs of Shakudo, Scale, Spike, Nail and Hair Magic are made from. Each magic's {@code prop.<Name>Props}
@@ -141,11 +144,14 @@ public final class ShakudoPropKit {
     public static final class Companion implements MagicProps.Behavior {
         private final CompanionCfg c;
         private final String key;
+        /** The page that made one, so that what it sends later and its end show that page's look. Weak: one that is unloaded never ends. Server thread only. */
+        private final Map<MagicPropEntity, SpellArts.Cast> page = new WeakHashMap<>();
 
         public Companion(CompanionCfg c) { this.c = c; this.key = "prop-" + c.name(); }
 
         @Override
         public void init(MagicPropEntity e, ServerLevel sl) {
+            if (SpellArts.now() != null) page.put(e, SpellArts.now());
             float s = e.scale();
             e.setSize(c.w() * s, c.h() * s);
             e.setParam(pack(variant(e.param()), IDLE, sl.getGameTime()));
@@ -153,7 +159,7 @@ public final class ShakudoPropKit {
         }
 
         @Override
-        public void tick(MagicPropEntity e, ServerLevel sl) { SafeCast.tick(key, () -> run(e, sl)); }
+        public void tick(MagicPropEntity e, ServerLevel sl) { SpellArts.during(page.get(e), () -> { SafeCast.tick(key, () -> run(e, sl)); return true; }); }
 
         private void run(MagicPropEntity e, ServerLevel sl) {
             LivingEntity owner = e.owner();
@@ -197,7 +203,7 @@ public final class ShakudoPropKit {
         @Override
         public void end(MagicPropEntity e, ServerLevel sl) {
             float s = e.scale();
-            VfxSpawn.send(sl, c.fx(), e.position().add(0, 0.3, 0), e.position().add(0, 1.5, 0), c.color(), 26, 1.1f * s);
+            SpellArts.during(page.remove(e), () -> { VfxSpawn.send(sl, c.fx(), e.position().add(0, 0.3, 0), e.position().add(0, 1.5, 0), c.color(), 26, 1.1f * s); return true; });
         }
     }
 
@@ -214,11 +220,14 @@ public final class ShakudoPropKit {
     public static final class Guard implements MagicProps.Behavior {
         private final GuardCfg c;
         private final String key;
+        /** The page that made one, so that what it sends later and its end show that page's look. Weak: one that is unloaded never ends. Server thread only. */
+        private final Map<MagicPropEntity, SpellArts.Cast> page = new WeakHashMap<>();
 
         public Guard(GuardCfg c) { this.c = c; this.key = "prop-" + c.name(); }
 
         @Override
         public void init(MagicPropEntity e, ServerLevel sl) {
+            if (SpellArts.now() != null) page.put(e, SpellArts.now());
             float s = e.scale();
             e.setSize(c.w() * s, c.h() * s);
             e.setSolid(c.solid());
@@ -228,7 +237,7 @@ public final class ShakudoPropKit {
         }
 
         @Override
-        public void tick(MagicPropEntity e, ServerLevel sl) { SafeCast.tick(key, () -> run(e, sl)); }
+        public void tick(MagicPropEntity e, ServerLevel sl) { SpellArts.during(page.get(e), () -> { SafeCast.tick(key, () -> run(e, sl)); return true; }); }
 
         private void run(MagicPropEntity e, ServerLevel sl) {
             LivingEntity owner = e.owner();
@@ -266,7 +275,7 @@ public final class ShakudoPropKit {
         public void end(MagicPropEntity e, ServerLevel sl) {
             LivingEntity owner = e.owner();
             if (c.mend() > 0 && owner != null) BalanceLaw.heal(owner, c.mend() * 3f * (float) Math.min(3.0, BalanceLaw.epScale(owner)));
-            VfxSpawn.send(sl, c.fx(), e.position().add(0, 0.3, 0), e.position().add(0, 1.5, 0), c.color(), 26, 1.2f * e.scale());
+            SpellArts.during(page.remove(e), () -> { VfxSpawn.send(sl, c.fx(), e.position().add(0, 0.3, 0), e.position().add(0, 1.5, 0), c.color(), 26, 1.2f * e.scale()); return true; });
         }
     }
 

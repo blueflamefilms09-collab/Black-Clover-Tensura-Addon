@@ -134,6 +134,7 @@ public final class ShakudoKit {
         if (resistance >= 0) p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, t, resistance));
         b.castCircle(p, 1.4f);
         VfxSpawn.sendFollowing(p.serverLevel(), fx(m, 3), p, p.position().add(0, 1, 0), b.color, 40, 1.4f);
+        if (m == MagicType.SHAKUDO) VfxSpawn.extra(p.serverLevel(), com.newuniverse.nusmp.vfx.SpellArts.now(), com.newuniverse.nusmp.vfx.SpellLooks.ZONE, p, p.position(), t, 1);      // the new look is worn as long as the armour holds
         return true;
     }
 
