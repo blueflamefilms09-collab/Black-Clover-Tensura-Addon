@@ -1496,3 +1496,19 @@ combo_chain WIKI_MAGIC_CAST=cast:26 MAGIC_CIRCLE=hide
 loot_drop WIKI_MAGIC_BURST=zone*3:36 MAGIC_CIRCLE=hide
 boss_arena WIKI_MAGIC_FIELD=zone*3:104! MAGIC_CIRCLE=hide
 random_encounter GAME_BOARD=zone:40 MAGIC_CIRCLE=hide
+@ dice book_dice
+elemental_dice DICE_D6=cast MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
+fate_die DICE_D20=cast:30 MAGIC_CIRCLE_EXPLOSION=burst LIGHT_FLARE=burst MAGIC_CIRCLE=hide
+gamblers_fallacy DICE_D20=cast:30 MAGIC_CIRCLE_EXPLOSION=burst LIGHT_FLARE=burst MAGIC_CIRCLE=hide
+loaded_dice DICE_D20=hide +zone*2.5:60 MAGIC_CIRCLE=hide
+snake_eyes DICE_D6=cast DICE_FX1=burst MAGIC_CIRCLE=hide
+pip_toss DICE_D6=cast MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
+lucky_seven DICE_FX2=zone*1.5 MAGIC_CIRCLE=hide
+dice_cup_shake DICE_FX3=cast:24 MAGIC_CIRCLE=hide
+critical_roll DICE_FX2=cast MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
+double_or_nothing DICE_FX3=burst:36 MAGIC_CIRCLE=hide
+bowling_roll DICE_D6=cast:28 MAGIC_CIRCLE=hide
+snare_roll DICE_D20=cast MAGIC_CIRCLE=hide
+reroll DICE_FX1=burst:34 MAGIC_CIRCLE=hide
+craps_table DICE_FX2=zone*3:80! MAGIC_CIRCLE=hide
+rain_of_dice DICE_D6=cast:22 MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
