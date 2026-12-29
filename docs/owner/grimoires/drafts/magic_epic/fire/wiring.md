@@ -89,3 +89,30 @@ Points for the owner / server (nothing changed here):
 - Theresia's guiding panther has no page: owner's list only.
 - new models: out/fire_shot, out/fire_link (pale, coloured by the drawing). fire_pitch is the ball of Exploding Fireball.
 - no closed space in this group, so Dome.glass is not used.
+
+## Light, for ALL fire pages (old and new)
+Nothing in HqFire darkens the screen. If the game gets a darkening: at most a quarter darker, only round the hit, 8 ticks in all (1 up, 2 full, 5 down), then daylight. Lasting forms do not darken at all. This replaces every older remark here about darkness.
+
+## Second repairs
+- leo_parma: call as before (zone at the target, size 1.6, +x away from the caster). New paw model out/fire_paw (own bones for the four claws). Two legs from the sky behind the target; the caster sees the backs of the paws.
+- shining_flame_cross: call as before; it MUST be turned by the caster's yaw, the standing cross faces him. Damage area and time unchanged. The upright cross is 7 blocks high at size 3.2.
+
+## Group 5: basic pages
+| page | call | instead of | ticks |
+|---|---|---|---|
+| basic_fireball | cast at the eye, len = blocks to the hit (max 16 to 30), size 1.5; tick 0 = the shot | FLAME_TRAIL + FLAME_EXPLOSION of exploding_fireball, for everybody who is not on Magna's page; hide the entity's own model | way (len-.9)/1.6 + 14 |
+| combo_eruption | ONE cast at the eye, len = blocks to the aim, size 1.5*s | FLAME_TRAIL and the 4 FIRE_BURST | len/1.4 + 9 + 11 |
+| calderos | ONE zone at the middle, size 1.5*s, NOT turned (the cross lies along the world's axes) | 5 FLAMEFX_ZONE, 5 FLAMEFX_BURST | 34 |
+| phoenix_flare | cast at the eye, len 22 or blocks to the hit, size 1.3*s; the mod's own bird stays | FLAMEFX_CAST and FLAMEFX_BURST | (len-1.5)/1.1 + 24 |
+| cinder_jab | cast at the eye, len 4*s, size 1*s | FIRE_BURST | 14 |
+| smoulder_veil | burst on the body, follows the caster, size 1 | SPIRIT_AURA | 200 |
+| ultimate_fire | zone at the caster's feet, size 16, ONE call for the whole gathering | FLAMEFX_ZONE of the charge | 160 |
+| ultimate_fire_release | zone at the caster's feet, size 16, once at the release | FIRE_PILLAR and both FLAMEFX_BURST | 60 |
+
+Points for the owner / server (nothing changed here):
+- basic_fireball: the drawing flies at the real speed (1.6). The hit of the entity is not known at the cast; either call with the ray's length, or call the flight and stop it. If the target steps aside, picture and hit differ.
+- combo_eruption: the four real bolts end at their own distance, the drawing uses one length for all; each ball swells 1.6 ticks before it bursts, the server hurts at the touch.
+- phoenix_flare: the bird model sits about 2 blocks above its own position, so today it flies over the crosshair. The film shows it 2.2 blocks lower, its body on the crosshair. That is only where the model is drawn; the hit is on the crosshair already. Needs a yes.
+- ultimate_fire: the packets allow 80 ticks and are sent again every 40. The page needs one start time for all 160 ticks (longer life or a start offset in the packet), otherwise the sun starts small again each time. The three pulses are drawn at 0, 10 and 20 as on the server.
+- none of these is a closed space, so Dome.glass is not used.
+- phoenix_flare, calderos, cinder_jab, smoulder_veil and ultimate_fire have no source in the story: original.

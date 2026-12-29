@@ -66,3 +66,8 @@ Which episode first shows Leo Rugiens; how long each movement takes in the anime
 Group 4 (Magna, Theresia), what is from a source and what is our own:
 - From the sources above: ball and bat, the scattering shot, the chain with red-orange and blue ends, the binding rope, the dash over fire, the shared shot with Luck, the cross of flames.
 - Our own (no picture used): the five trails standing like the bars of a cage, the giant bat of turning fire, the soles burnt into the ground, the candles that go out from the ends inward.
+
+## Group 5, basic pages: what they are built on
+- Fireball and Combo Eruption come from the story (side characters, not Vermillions): plain orange fire, no figure. The first bursts like a wet clod, the second swells, goes black and splits.
+- Calderos, Phoenix Flare, Cinder Jab, Smoulder Veil, Crimson Sun Descent: original, only the mod's own page texts were used.
+- Excelitius Leonum and Crimson Lion King are lions by name and text and are not drawn yet: they clash with "no lions" for the basic pages.

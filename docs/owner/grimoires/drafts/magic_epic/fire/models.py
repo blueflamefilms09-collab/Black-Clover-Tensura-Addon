@@ -71,17 +71,18 @@ def fist(name, hot, crack):
     box(h, 5, -7.4, 9.6, 10, 3.4, 4.2, hot, rot=(0, -10, -7)); box(h, 7.6, -5, 5, 2.6, 6, 7, hot)
 fist('fire_fist_blue', 'cold', 'coldcrack'); fist('fire_fist_red', 'raw', 'gash')
 
-# ---------------- the paw of Leo Palma: wrist at 0,0,0, front +z, sole down. Broad, four round toes, pads under it, hooked claws of different length
-R['pad'] = ramp('1C0406 3A080A 5E100C 8A1E10'); R['horn'] = ramp('4A1606 9A3C0A DE8A28 FFD488 FFF0C4')
+# ---------------- the paw of Leo Palma: wrist at 0,0,0, front +z, sole down. Broad and round, four short toes side by side, a claw in each that can be drawn in (own bone)
+R['pad'] = ramp('1C0406 3A080A 5E100C 8A1E10'); R['horn'] = ramp('6A2A08 E8B060 FFE8B8 FFF8E0 FFFFFF'); R['toe'] = ramp('B8400A DE620C F27C12 FF9420 FFAC34')
 model('fire_paw')
 b = bone('paw', -1, 0, 0, 0)
-box(b, 0, -5, -3, 11, 10.4, 9, 'fur'); box(b, 0, -6, 6, 17, 10, 12, 'fur'); box(b, 0, 3.6, 4.6, 11.6, 2.4, 9, 'pelt'); box(b, 0, -5.2, 12.6, 15.6, 6, 6, 'mud')
-box(b, 0, -7.4, 3.6, 8.4, 2, 7, 'pad'); box(b, -4.6, -7.1, 1.6, 4, 1.8, 5, 'pad'); box(b, 4.6, -7.1, 1.6, 4, 1.8, 5, 'pad')
-for i, x in enumerate((-6.6, -2.25, 2.25, 6.6)):
-    f, l, w = (-.6, 2.0, 2.6, .4)[i], (.75, 1.35, 1.05, .85)[i], (3.4, 3.7, 3.7, 3.4)[i]
-    box(b, x, -6.4, 14 + f, w, 8, 6.4, 'skin'); box(b, x, 1.2, 13 + f, w - 1.2, 1.8, 4.4, 'pelt'); box(b, x, -7.3, 14 + f, w - 1.2, 1.4, 4.2, 'pad'); box(b, x, -4.4, 17.4 + f, w - 1.2, 4, 1.6, 'skin')
-    box(b, x, -2.6, 18.9 + f, 1.9, 2.4, 3.4, 'horn', rot=(12, 0, 0)); box(b, x, -5.2, 20.9 + f, 1.6, 3.6, 2, 'horn', rot=(-16, 0, 0)); box(b, x, -5 - 3.6 * l, 20.4 + f, 1.1, 3.8 * l, 1.3, 'horn', rot=(16, 0, 0))
-box(b, 9.4, -5, 1.6, 3, 5.6, 4.6, 'skin'); box(b, 9.8, -7.6, 3.8, 1.2, 3.4, 1.8, 'horn', rot=(-14, 0, 0))
+box(b, 0, -5.4, -2, 13, 9.4, 8, 'pelt'); box(b, 0, -6.4, 4, 19, 8.4, 9, 'fur'); box(b, 0, 1.8, 4.4, 15, 2, 8, 'fur'); box(b, 0, 3.6, 3, 10, 1.4, 6, 'pelt'); box(b, 0, -6.8, 4, 12, 1, 8, 'pad')
+for i, x in enumerate((-7.8, -2.6, 2.6, 7.8)):
+    f = (0, 1.7, 1.7, 0)[i]
+    box(b, x, -6.6, 9.4 + f, 5.2, 7.4, 6, 'toe'); box(b, x, .7, 9 + f, 4.2, 1.5, 4.6, 'toe'); box(b, x, -6, 12.8 + f, 4.2, 5.4, 1.6, 'toe'); box(b, x, -7, 10 + f, 3.6, .8, 4, 'pad')
+    if i: box(b, x - 2.6, -5.8, 10.6 + min(f, (0, 1.7, 1.7, 0)[i - 1]), 1.0, 7.6, 4.4, 'mud')
+for i, x in enumerate((-7.8, -2.6, 2.6, 7.8)):
+    f = (0, 1.7, 1.7, 0)[i]; c = bone('claw%d' % i, b, x, -4, 11 + f)
+    box(c, x, -4.9, 13.8 + f, 2.2, 2.4, 3.2, 'horn'); box(c, x, -8.6, 15.0 + f, 1.7, 4.4, 1.8, 'horn', rot=(14, 0, 0))
 
 # ---------------- Magna's ball: a baseball cut out of pixels, two burnt seams round it, middle at 0,0,0
 model('fire_pitch')

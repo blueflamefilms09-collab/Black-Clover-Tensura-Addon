@@ -216,3 +216,61 @@ Magna never stands still: hip, shoulder and legs go with every throw.
 | 6 - end-14 | open hand held out, still | does not move |
 | end-11 | hand lowered: the flames go out | does not move |
 Left hand rests on the back the whole time.
+
+## Group 5: the basic pages (turns of the six parts of the normal player, ticks)
+
+### basic_fireball (everybody but Magna)
+| ticks | arms | body and legs |
+|---|---|---|
+| 0-1.4 | right open palm pushed straight forward, left arm back | turned a little in, half a step |
+| 1.4-7 | arm stays out and gives a little | lean goes back |
+| 7-15 | arm down | upright |
+
+### combo_eruption
+| ticks | arms | body and legs |
+|---|---|---|
+| 0-1.2 | right hand throws from the side | legs apart, turned left |
+| 2.6-4 | left hand throws, right arm swings wide out | turned right |
+| 5-7 | right hand throws | turned left |
+| 8.6-10 | left hand throws | turned right |
+| 10-19 | both arms wide, then down | upright |
+
+### calderos
+| ticks | arms | body and legs |
+|---|---|---|
+| 0-9.4 | both hands low in front, palms down, pressing | leans forward, knees give |
+| 9.4-11 | both arms thrown up in front | springs upright, leans back |
+| 11-22 | arms stay up | still |
+| 22-30 | arms down | upright |
+
+### phoenix_flare
+| ticks | arms | body and legs |
+|---|---|---|
+| 0-1.6 | arms from the sides forward and up, as if letting a bird go | from leaning back into a step |
+| 1.6-6 | hands open outward | stands in the step |
+| 6-16 | arms down | upright |
+
+### cinder_jab
+| ticks | arms | body and legs |
+|---|---|---|
+| 0-.7 | right fist straight forward, left arm back | whole body turns in, long low step |
+| .7-4 | fist stays out | held |
+| 4-11 | arm down | upright |
+
+### smoulder_veil (200 ticks, the move is only at the start)
+| ticks | arms | body and legs |
+|---|---|---|
+| 0-6 | right hand to the left shoulder, left hand to the right hip, as if pulling a cloak shut | leans forward |
+| 6-11 | both arms open and sink | upright |
+| 11-end | arms hang a little away from the body | breathes, legs free to walk |
+
+### ultimate_fire (the film shows 60 ticks of gathering; the real one is 160)
+| ticks | arms | body and legs |
+|---|---|---|
+| 0-8 | both arms up | leans back |
+| 8 - release-4 | arms up, open | still |
+| release-4 - release | both arms strike down | leans far forward, one foot ahead, knees give |
+| release - +10 | held | held |
+| +10 - +24 | arms down | upright |
+
+## leo_parma, second repair: the move is the same. shining_flame_cross: the move is the same.
