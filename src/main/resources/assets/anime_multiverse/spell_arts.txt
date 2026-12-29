@@ -1591,3 +1591,19 @@ gel_whip GEL_FX1=cast
 gel_mortar GEL_FX1=cast GEL_FX3=burst*1.2
 gel_flood GEL_FX2=zone MAGIC_CIRCLE=hide
 ultimate_gel GEL_FX2=hide GEL_FX3=hide +front~s:212
+@ ice_wedge book_ice_wedge
+ice_wedge_strike ICE_WEDGE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2.4 MAGIC_CIRCLE=hide
+wedge_volley ICE_WEDGE_FX1=cast! MAGIC_CIRCLE_EXPLOSION=burst*3 MAGIC_CIRCLE=hide
+wedge_driver ICE_WEDGE_FX1=cast:10 ICE_WEDGE_FX3=burst MAGIC_CIRCLE=hide
+wedge_fan ICE_WEDGE_FX1=cast:18 MAGIC_CIRCLE=hide
+splitting_wedge ICE_WEDGE_FX1=cast ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=burst MAGIC_CIRCLE=hide
+frost_brand ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=burst MAGIC_CIRCLE=hide
+wedge_aegis ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=burst MAGIC_CIRCLE=hide
+wedge_wall ICE_WEDGE_FX2=front:200 ICE_WEDGE_FX3=frontburst MAGIC_CIRCLE=hide
+wedge_step ICE_WEDGE_FX1=cast:16 MAGIC_CIRCLE=hide
+wedge_field ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone MAGIC_CIRCLE=hide
+world_end_martyr ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone ICE_WEDGE_FX1=cast MAGIC_CIRCLE=hide
+world_end_church ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone MAGIC_CIRCLE=hide
+wedge_anchor ICE_WEDGE_FX3=cast MAGIC_CIRCLE=hide
+wedge_spiral ICE_WEDGE_FX1=cast MAGIC_CIRCLE=hide
+wedge_cataclysm ICE_WEDGE_FX1=zone*3:16 ICE_WEDGE_FX3=zone MAGIC_CIRCLE=hide
