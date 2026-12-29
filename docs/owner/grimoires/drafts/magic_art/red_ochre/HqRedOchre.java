@@ -6,9 +6,9 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowSolids.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Red Ochre Magic: cave paintings drawn flat in the air and on the ground, next to solid blocks of painted clay: boars, totems, plates, a spear, a great wet hand. */
-final class RedOchreSpells extends MagicArt {
+final class HqRedOchre extends MagicArt {
     private static final String[] PAGES = {"attribute_bolt", "attribute_cut", "attribute_field", "attribute_domain", "attribute_guard", "ochre_totem", "war_paint", "ochre_dust", "pigment_darts", "red_handprint",
-        "ancestral_dance", "ochre_spear", "ochre_wall", "ochre_mire", "red_earth_rite"};
+        "ancestral_dance", "ochre_spear", "ochre_wall", "ochre_mire", "red_earth_rite", "ultimate_red_ochre"};
     private static final int KIT = NAMES.length - 1, ART = NAMES.length - 2;
     private static final PaintFigure BOAR = new PaintFigure("red_ochre_boar", KIT), TOTEM = new PaintFigure("red_ochre_totem", KIT), HAND = new PaintFigure("red_ochre_hand", KIT), BREAST = new PaintFigure("red_ochre_breast", KIT),
         PAULDRON = new PaintFigure("red_ochre_pauldron", KIT), GREAVE = new PaintFigure("red_ochre_greave", KIT), SPEAR = new PaintFigure("red_ochre_spear", KIT), DART = new PaintFigure("red_ochre_dart", KIT),
@@ -18,6 +18,8 @@ final class RedOchreSpells extends MagicArt {
     private static final float[] G = new float[10], SX = new float[24], SY = new float[24], SZ = new float[24], DX = new float[24], DY = new float[24], DZ = new float[24];
 
     @Override String[] pages() { return PAGES; }
+    @Override float blow(int spell, float dur) { return spell == 15 && dur > 180 + 20 ? 180 : -1; }
+    static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 
     // ------------------------------------------------------------------ flat paint
     private static void knot(MagicMesh m, int cell, float u, float v, float x, float y, float z, int c) {
@@ -299,6 +301,7 @@ final class RedOchreSpells extends MagicArt {
             case 12 -> wall(m, t, dur);
             case 13 -> mire(m, t, dur, r);
             case 14 -> rite(m, t, dur, r);
+            case 15 -> ultimate(m, t, dur, r);
             default -> { return false; }
         }
         return true;
@@ -520,7 +523,7 @@ final class RedOchreSpells extends MagicArt {
         for (int ring = 0; ring < 3; ring++) {
             float q = 3.0f + ring * (r - 4.1f) / 2, born = 2 + ring * 6, k = (t - born) / 20;
             if (k <= 0 || k >= 1) continue;
-            int n = 6 + ring * 3; float up = k < 0.25f ? ease(k / 0.25f) : 1 - smooth((k - 0.6f) / 0.4f);
+            int n = m.some(6 + ring * 3, 4 + ring); float up = k < 0.25f ? ease(k / 0.25f) : 1 - smooth((k - 0.6f) / 0.4f);
             for (int i = 0; i < n; i++) {
                 float a = i * TAU / n + ring * 0.5f;
                 put(m, SLAB, sin(a) * q, -2.2f * (1 - up), cos(a) * q, 0.036f + 0.01f * ((i + ring) % 3), a, 0.28f);
@@ -638,5 +641,47 @@ final class RedOchreSpells extends MagicArt {
         for (int i = 0; i < m.some(9, 5); i++) { float a = i * TAU / 9 + 0.3f, q = 1.0f + 1.8f * ease(h * 1.6f); dust(m, sin(a) * q, -0.4f, cos(a) * q, 0.65f + 0.9f * h, 0.95f * (1 - h), i, t, -1); }
         for (int i = 0; i < 3; i++) dust(m, 0, -0.3f + 1.2f * i * up, (i - 1) * 0.35f, (0.9f - 0.15f * i) * up, 0.9f * (1 - smooth(h * 1.5f)), i + 30, t, -1);
         m.wave(0, -0.75f, 0, 0, 1, 0, 3.0f, clamp(h * 1.6f), 0xFFFFA050);
+    }
+    // ------------------------------------------------------------------ Ultimate: Crimson Earth Rite
+    /** Huge brush strokes and handprints are painted over the field, totems and dancing clay slabs rise (0..180); then the painted earth erupts. */
+    private void ultimate(MagicMesh m, float t, float dur, float r) {
+        float age = t - 180, left = 1 - smooth((t - dur + 16) / 16), h = clamp(age / 26);
+        for (int i = 0; i < 4; i++)                                        // four great strokes, one after the other, each a ring further out
+            circle(m, r * (0.28f + 0.22f * i), 0.03f + 0.012f * i, 0.55f + 0.2f * i, i * 1.7f + t * (i % 2 == 0 ? 0.004f : -0.004f), i % 2 == 0 ? RED : i == 1 ? ORANGE : CHALK, ease((t - 8 - i * 30) / 26), left * (1 - smooth((age - 10) / 20)));
+        lie(m, SUN, 0, 0.09f, 0, r * 0.22f * ease((t - 100) / 30), -t * 0.02f, YEL, left);
+        for (int i = 0; i < m.some(14, 8); i++) {                               // handprints slapped down across the field
+            float born = 20 + i * 10.5f, a = i * 2.39996f, q = r * (0.25f + 0.65f * rnd(i, 3)), k = ease((t - born) / 4);
+            if (k <= 0) continue;
+            lie(m, PRINT, sin(a) * q, 0.1f, cos(a) * q, (1.6f - 0.5f * k) * (0.8f + 0.4f * rnd(i, 4)), a, i % 3 == 0 ? CHALK : i % 3 == 1 ? ORANGE : RED, left);
+            if (t - born < 12) dust(m, sin(a) * q, 0.4f, cos(a) * q, 0.6f + (t - born) * 0.12f, 0.9f * (1 - (t - born) / 12), i, t, 0);
+        }
+        for (int i = 0; i < 6; i++) {
+            float a = i * TAU / 6, up = ease((t - 70 - i * 9) / 16) * (1 - smooth((age - 30) / 20)), x = sin(a) * r * 0.82f, z = cos(a) * r * 0.82f;
+            if (up > 0.02f) put(m, TOTEM, x, -5.5f * (1 - up), z, 0.075f, a + PI, age > 0 ? 0.35f * h : 0);
+            if (up > 0.02f && up < 1) dust(m, x, 0.5f, z, 1.6f, 0.8f * (1 - up), i + 40, t, 0);
+            float fire = span(t, 100 + i * 5, 112 + i * 5, 180 + 20, 180 + 40), b = a + PI / 6, fx = sin(b) * r * 0.62f, fz = cos(b) * r * 0.62f;
+            if (fire > 0.05f) for (int f = 0; f < 2; f++) tongue(m, fx + 0.3f * sin(f * 3.1f), fz + 0.3f * cos(f * 3.1f), (3.2f - f) * fire, 0.6f * fire, t, i * 3 + f, 0xFFB02406, 0xFFFFB830);
+        }
+        float big = span(t, 40, 90, 180 + 24, 180 + 48);
+        view(m, SUN, 0, 9 + 0.4f * sin(t * 0.07f), 0, 4.2f * big, t * 0.03f, ORANGE, big);
+        view(m, MASK, 0, 9.02f + 0.4f * sin(t * 0.07f), 0, 2.6f * big, 0, CHALK, big);
+        if (age < 0) return;
+        float open = ease(age / 8);
+        pool(m, r * 0.5f * open, t, 0.7f * (1 - h), 0xFF5A1204, 0xFFD0481C, left);
+        for (int ring = 0; ring < 3; ring++) {                             // the earth erupts outward, ring after ring
+            float k = (age - ring * 4) / 26; if (k <= 0 || k >= 1) continue;
+            int n = m.some(5 + ring * 2, 3 + ring); float q = r * (0.28f + 0.3f * ring), up = k < 0.2f ? ease(k / 0.2f) : 1 - smooth((k - 0.6f) / 0.4f);
+            for (int i = 0; i < n; i++) {
+                float a = i * TAU / n + ring * 0.5f;
+                put(m, SLAB, sin(a) * q, -4.0f * (1 - up), cos(a) * q, 0.07f + 0.02f * ((i + ring) % 3), a, 0.35f);
+                if (i % 2 == 1) clod(m, sin(a) * (q + 3 * k), Math.max(0.2f, 1 + 22 * k * (1 - k)), cos(a) * (q + 3 * k), 1.0f * (1 - k), k * 9 + i);
+                if (i % 2 == 0) dust(m, sin(a) * (q + 1), 0.8f, cos(a) * (q + 1), 1.0f + 2.2f * k, 0.95f * (1 - k), i + ring * 9, t, 0);
+            }
+        }
+        for (int i = 0; i < m.some(16, 8); i++) {                               // gouts of wet paint
+            float a = i * 2.39996f, v = 0.25f + 0.35f * rnd(i, 8), up = 0.8f + 0.7f * rnd(i, 9), y = 1 + up * age - 0.045f * age * age;
+            if (y > 0.1f && age < 34) drop(m, sin(a) * v * age, y, cos(a) * v * age, sin(a) * v, up - 0.09f * age, cos(a) * v, 0.45f, t, i);
+        }
+        circle(m, r * ease(age / 10), 0.14f, 1.4f * (1 - h) + 0.2f, age * 0.02f, ORANGE, 1, 1 - h);
     }
 }

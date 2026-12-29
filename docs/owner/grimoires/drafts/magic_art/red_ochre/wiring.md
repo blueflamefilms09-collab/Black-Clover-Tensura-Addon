@@ -14,3 +14,6 @@ Not happy with
 - ochre_wall seen along its own length is crowded by the slabs; not seen against real terracotta blocks.
 - the film tool drops ground paintings that reach behind its camera, so large circles were judged from the side views.
 - Red Ochre Magic. The chant circle of this book is EARTHFAM_BURST too: burst() knows it by its 16 ticks and draws a small painted mark.
+
+## This round
+The earlier drawings are kept unchanged; class renamed to HqRedOchre. New: ultimate_red_ochre: painted strokes, handprints, totems and clay slabs over the field, erupting at about 180. One 8-tick darkening at the strike. Earlier counts in the notes above (pages, 'all but the ultimate') are from before.
