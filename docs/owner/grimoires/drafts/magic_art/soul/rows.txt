@@ -3,13 +3,14 @@ attribute_cut SOUL_FX1=cast
 attribute_field SOUL_FX2=zone
 attribute_domain SOUL_FX3=burst
 attribute_guard SOUL_FX2=hide +front*1.6:50
-soul_wisps SOUL_FX2=hide +zone*2.2:34
+soul_wisps SOUL_FX2=hide +zone:34
 soul_bind SOUL_FX1=cast SOUL_FX2=zone
 soul_harvest SOUL_FX2=hide +zone*4.5:200
-soul_ascension SOUL_FX2=hide +zone*8:70
+soul_ascension SOUL_FX2=hide +zone:70
 soul_chill SOUL_FX1=cast
 soul_spirit_drain SOUL_FX1=cast SOUL_FX3=frontburst*3
-soul_ward SOUL_FX2=hide +zone*2.4:36
+soul_ward SOUL_FX2=hide +zone:40
 soul_mend SOUL_FX2=zone:40
 imprint_of_ideals SOUL_FX2=zone
 grimoire_tower_link SOUL_VORTEX=zone*3:60
+ultimate_soul SOUL_FX2=hide SOUL_FX3=hide +front~s:272

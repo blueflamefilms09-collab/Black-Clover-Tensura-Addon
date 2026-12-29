@@ -84,4 +84,24 @@ for sx, n in ((1, 'right'), (-1, 'left')):
     for z in (-5.2, -2.6, 0, 2.6, 5.2): box(w, sx * 6.2, 1.4, z, 7.6, .3, .9, 'spirit')
     for z in (-8, 8): box(w, sx * 12, -1.8, z, 2.4, 1.6, 2.4, 'gild')
 
+# ---------------------------------------------------------------- a spirit: hollow eyes, open mouth, reaching arms, a tail instead of legs (foot 0, 31 tall, front +z)
+R['hood'] = ramp('052430 0A3A46 10545C 1A747A 2C9A98 56C4B8')
+model('soul_spirit')
+b = bone('body', -1, 0, 0, 0)
+box(b, 0, 20, 0, 10, 10, 9, 'spirit', art='flow'); box(b, 0, 29.4, -.8, 11.4, 2, 10.4, 'hood', art='flow'); box(b, 0, 19.4, -4.8, 11.4, 11, 2, 'hood', art='flow')
+for sx in (1, -1): box(b, sx * 2.4, 24.6, 4.5, 2.6, 3.4, .7, 'ink'); box(b, sx * 2.2, 24.8, 4.9, .9, 1, .4, 'ivory')
+box(b, 0, 21, 4.5, 3.2, 2.6, .7, 'ink')
+box(b, 0, 12, -.6, 8.4, 8, 5, 'spirit', art='flow'); box(b, 0, 6.6, -1.6, 6, 5.6, 4, 'spirit', art='flow'); box(b, .6, 2.6, -3.2, 3.8, 4.2, 3, 'spirit', art='flow'); box(b, -.4, -.4, -5.4, 2, 3.2, 2.2, 'spirit'); box(b, .8, -2.4, -8, 1.1, 2.2, 1.6, 'ivory')
+for sx, n in ((1, 'armr'), (-1, 'arml')):
+    a = bone(n, b, sx * 5, 18, 0)
+    box(a, sx * 5.6, 16, 2.4, 2.8, 2.8, 7, 'spirit', art='flow'); box(a, sx * 5.4, 16.2, 8, 2.2, 2.2, 5, 'spirit')
+    for k in (-1, 0, 1): box(a, sx * 5.4 + k * 1.1, 16.4 + abs(k) * -.3, 11.4, .7, .9, 2.6, 'ivory')
+# ---------------------------------------------------------------- one link of a soul chain (long along z, thin in x)
+model('soul_link')
+b = bone('body', -1, 0, 0, 0)
+for y in (-3, 1.4): box(b, 0, y, 0, 1.8, 1.6, 9, 'spirit', art='flow')
+for z in (-4.6, 4.6): box(b, 0, -1.6, z, 1.8, 3.2, 1.7, 'ivory')
 finish(sys.argv[1], 'magic_kit_draft', 512)
+from PIL import Image
+f = sys.argv[1]+'/magic_kit_draft.png'; im = Image.open(f).convert('RGBA'); print('models end', im.getbbox()); assert im.getbbox()[3] <= 256
+exec(open(__file__.replace('models.py','pictures.py')).read())
