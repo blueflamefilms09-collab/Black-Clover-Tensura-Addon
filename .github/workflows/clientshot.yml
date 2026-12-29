@@ -158,7 +158,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-stands]"* ]]; then export CLIENTSHOT_SCENE=stands; LIMIT=30m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-flow]"* ]]; then export CLIENTSHOT_SCENE=flow; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-trio]"* ]]; then export CLIENTSHOT_SCENE=trio; LIMIT=30m; fi
-          if [[ "$COMMIT_MESSAGE" =~ \[trio:([a-z_|]+)\] ]]; then export CLIENTSHOT_ONLY="${BASH_REMATCH[1]}"; fi      # with [shot-trio]: only the takes with one of these words in them, e.g. [trio:soul_bind|mud]
+          if [[ "$COMMIT_MESSAGE" =~ \[trio:([a-z_:|]+)\] ]]; then export CLIENTSHOT_ONLY="${BASH_REMATCH[1]}"; fi      # with [shot-trio]: only the takes with one of these words in them, e.g. [trio:soul_bind|mud]
           if [[ "$COMMIT_MESSAGE" == *"[shot-djinn]"* ]]; then export CLIENTSHOT_SCENE=djinn; LIMIT=45m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-djinn-lag]"* ]]; then export CLIENTSHOT_SCENE=djinn CLIENTSHOT_VIDEO=speed; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-djinn-film]"* ]]; then export CLIENTSHOT_SCENE=djinn CLIENTSHOT_VIDEO=1; LIMIT=45m; fi      # a picture of every tick, joined into films below
