@@ -19,3 +19,15 @@
 0-1 body 30 degrees forward, arms back. 1-6 the dash. 6-10 upright.
 ## dew_needles
 0-2 R across the chest, 2-4 R flicks out flat to the foe, fingers closed. 8 R sinks.
+## rolling_fog
+0-2 both hands low before the body, palms up. 2-6 both hands push forward and roll over each other, knees bend 15 degrees. 14 (it slaps down) both palms down. 18 up.
+## chilling_haze
+0-3 shoulders up, arms crossed, breathing in. 3-6 both arms fall open to the sides, palms down. 6-20 still, head low.
+## vapor_lance
+0-2 R drawn back beside the hip, L stretched to the foe. 2-4 R thrust, body turns 40 degrees. 7 (hit) R opens. 12 back.
+## morning_mist
+0-12 both arms rise slowly from the sides to shoulder height, palms up, head back 15 degrees. 12-40 still. 40-50 sink.
+## mist_cloak
+0-6 R draws the cloak from the left hip over the shoulder, head bows. 6-9 crouch 15 degrees. 9 on: free, unseen.
+## steam_ball
+0-2 both hands press the ball before the chest. 2-4 both push out. 10 sink.

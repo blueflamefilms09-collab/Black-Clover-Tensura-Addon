@@ -1,0 +1,155 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Bubble Magic after Paplo Espuma, healer of House Silva: a great shell full of bubbles. A bubble here is a film of soap as thin as breath: nothing in its middle, slow colours that sag through it, a hard dark line round it and one light. It never fades: it tears from its top down and throws drops. */
+final class HqBubble extends MagicArt {
+    private static final String[] PAGES = {"bubble_refresher", "great_bubble", "ultimate_bubble"};
+    static final int KIT = NAMES.length - 1, OWN = NAMES.length - 2;
+    static final int PEARL = 0xFFF1F6F8, SEA = 0xFF4C9DB4, LILAC = 0xFF8D84C6, ROSE = 0xFFD488A8, GOLD = 0xFFEBCB82, INK = 0xFF2B3A66, SHADE = 0xFF6F86A8;
+    static final float TAU = 6.2832f, PI = 3.1416f;
+    private static final int[] FILM = {SEA, LILAC, ROSE, GOLD};
+    private static final float[] Q = new float[20], F = new float[10];
+    private static final int[] C = new int[4];
+    /** The hand in first person; null in the game until the limbs are handed over. */
+    static float[] hand;
+    @Override String[] pages() { return PAGES; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { switch (spell) { case 0 -> shell(m, t, dur, r); case 1 -> great(m, t, dur, r); case 2 -> { if (dur > 45) million(m, t, dur, r); else inward(m, t, dur, r * 15 / 7); } default -> { return false; } } return true; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { if (spell != 1) return false; blown(m, t, dur, len); return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { switch (spell) { case 1 -> pop(m, t, dur, 3.75f * p); case 2 -> release(m, t, dur, p * 10 / 3); default -> { return false; } } return true; }
+
+    // ------------------------------------------------------------------ what everything is made of
+    static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
+    /** 0..1..0 along whole numbers: a picture that is run through forwards and backwards has no seam. */
+    private static float fold(float x) { x = Math.abs(x) % 2; return x > 1 ? 2 - x : x; }
+    private static float off(MagicMesh m, float x, float y, float z, float from, float to) { return smooth((len(m.eye(0) - x, m.eye(1) - y, m.eye(2) - z) - from) / (to - from)); }
+    /** The slow colours of the film. */
+    private static int hue(float k) { k = frac(k) * 4; int i = (int) k & 3; return blend(FILM[i], FILM[i + 1 & 3], smooth(k - (int) k)); }
+    /** A soft wide patch without an edge, always level. */
+    private static void haze(MagicMesh m, float x, float y, float z, float wide, float high, int col, float left) {
+        float dx = m.eye(0) - x, dz = m.eye(2) - z, l = Math.max(0.01f, len(dx, 0, dz)); left *= off(m, x, y, z, 1.2f + wide * 0.3f, 2 + wide); if (left < 0.02f) return; dx /= l; dz /= l;
+        Q[0] = Q[15] = x - dz * wide; Q[2] = Q[17] = z + dx * wide; Q[5] = Q[10] = x + dz * wide; Q[7] = Q[12] = z - dx * wide; Q[1] = Q[6] = y - high; Q[11] = Q[16] = y + high; Q[3] = Q[18] = 0; Q[8] = Q[13] = 1; Q[4] = Q[9] = 1; Q[14] = Q[19] = 0; C[0] = C[1] = C[2] = C[3] = alpha(col, left); m.face(SOFT, false, Q, C);
+    }
+    private static void puff(MagicMesh m, float x, float y, float z, float half, int col, float left) { left *= off(m, x, y, z, 0.8f + half * 0.5f, 1.5f + half); if (left > 0.02f) m.sprite(SOFT, false, x, y, z, half, 0, alpha(col, left)); }
+    /** A picture turned to the eye and rolled by turn, u0..u1, v0..v1, its corners in the colours of the film from k on. */
+    private static void card(MagicMesh m, float x, float y, float z, float half, float turn, float u0, float u1, float v0, float v1, float k, float pale, float left) {
+        m.facing(x, y, z, F); float c = cos(turn) * half * 1.4142f, e = sin(turn) * half * 1.4142f;
+        for (int i = 0; i < 4; i++) { float a = PI * (0.25f + 0.5f * (i + 2)), p = cos(a) * c - sin(a) * e, q = sin(a) * c + cos(a) * e; Q[i * 5] = x + F[3] * p + F[6] * q; Q[i * 5 + 1] = y + F[4] * p + F[7] * q; Q[i * 5 + 2] = z + F[5] * p + F[8] * q; Q[i * 5 + 3] = i == 0 || i == 3 ? u0 : u1; Q[i * 5 + 4] = i < 2 ? v1 : v0; C[i] = alpha(blend(hue(k + 0.21f * i), PEARL, pale), left); } m.face(OWN, false, Q, C);
+    }
+    /** One bubble. left burns its film away first, its rim last. */
+    private static void bubble(MagicMesh m, float x, float y, float z, float r, int salt, float t, float left) {
+        left *= off(m, x, y, z, 0.7f + r, 1.3f + 1.6f * r); if (left < 0.05f || r < 0.01f) return; int k = salt & 3; float u = 0.125f * (k & 1), v = 0.5f * (k >> 1); card(m, x, y, z, r * 1.04f, 0.10f * sin(t * 0.07f + salt), u + 0.001f, u + 0.124f, v + 0.002f, v + 0.498f, rnd(salt, 5) + t * 0.006f, 0.12f, left);
+    }
+    /** A bubble that bursts, k 0..1: a rag of film and a few drops. */
+    private static void burstOne(MagicMesh m, float x, float y, float z, float r, float k, int salt) {
+        if (k <= 0 || k >= 1) return; float e = ease(k), l = off(m, x, y, z, 0.9f, 1.8f); if (l < 0.1f) return; if (k < 0.5f) card(m, x, y, z, r * (1 + 0.4f * e), salt, 0.626f, 0.749f, 0.02f, 0.98f, rnd(salt, 6), 0.4f, l * (1 - k * 1.4f));
+        for (int i = 0; i < 4; i++) { float a = TAU * (i + rnd(salt, 7)) / 4, d = r * (0.9f + 1.1f * e); m.facing(x, y, z, F); drop(m, x + (F[3] * cos(a) + F[6] * sin(a)) * d, y + F[7] * sin(a) * d - 0.9f * k * k, z + (F[5] * cos(a) + F[8] * sin(a)) * d, (0.03f + 0.05f * r) * (1 - k)); }
+    }
+    /** A drop: dark below, one light above. */
+    private static void drop(MagicMesh m, float x, float y, float z, float r) { r *= off(m, x, y, z, 1.6f, 4); if (r < 0.012f) return; puff(m, x, y, z, r * 1.6f, INK, 0.70f); puff(m, x, y + 0.3f * r, z, r, PEARL, 1); }
+    /** A bank of froth along an arc round x, z: bubbles pressed against each other, small ones on top. lean = how far its top hangs over. */
+    private static void suds(MagicMesh m, float x, float y, float z, float r, float from, float to, float high, float lean, int salt, float t, float left) {
+        if (left < 0.03f || Math.abs(high) < 0.04f) return; int n = Math.max(4, Math.round(Math.abs(to - from) * r / Math.max(0.3f, Math.abs(high)) / 0.5f)); n = m.some(Math.min(n, 30), 4); boolean round = Math.abs(to - from) > 6.2f; if (round) n = Math.max(8, n / 4 * 4);
+        for (int i = 0; i <= n; i++) for (int j = 0; j <= 2; j++) { float f = i / (float) n, a = mix(from, to, f), k = j / 2f, h = high * (0.86f + 0.16f * sin(a * 5 + salt)) * (round ? 1 : 0.12f + 0.88f * (float) Math.sqrt(Math.max(0, 4 * f * (1 - f)))), q = r + lean * k * k + 0.05f * r * sin(a * 3 + salt * 2f) * (round ? 1 : 0), px = x + cos(a) * q, pz = z + sin(a) * q, py = y + h * k; m.node(px, py, pz, 0.251f + 0.248f * fold(0.5f * i + (salt & 1) * 0.5f), 0.995f - 0.99f * k, alpha(blend(j == 0 ? SHADE : hue(a * 0.32f + salt * 0.27f + t * 0.004f), PEARL, j == 0 ? 0.15f : j == 1 ? 0.45f : 0.62f), left * (round ? 1 : smooth(f * 6) * smooth((1 - f) * 6)) * off(m, px, py, pz, 1.0f, 2.2f))); }
+        m.net(OWN, false, 3);
+    }
+    /** The living film on a great ball: bands of colour that sag and are drawn into each other, stronger towards its outline; close 0..1 as for the glass itself. */
+    private static void skin(MagicMesh m, float cy, float r, float close, float t, float left) {
+        float top = PI * close, foot = (float) Math.acos(clamp(cy / r)); if (top <= foot + 0.05f || left < 0.03f) return; boolean in = len(m.eye(0), m.eye(1) - cy, m.eye(2)) < r; int n = m.some(20, 12), h = 9;
+        for (int i = 0; i <= h; i++) for (int j = 0; j <= n; j++) { float g = mix(foot, top, i / (float) h), a = TAU * j / n + 0.012f * t, q = sin(g), nx = cos(a) * q, ny = -cos(g), nz = sin(a) * q, w = r * (0.985f + 0.008f * sin(a * 2 + g * 3 + t * 0.16f)), x = nx * w, y = cy + ny * w, z = nz * w, dx = m.eye(0) - x, dy = m.eye(1) - y, dz = m.eye(2) - z, see = (nx * dx + ny * dy + nz * dz) / Math.max(0.01f, len(dx, dy, dz)); if (in) see = -see;
+            float show = see < 0 ? 0 : mix(1, in ? 0.72f : 0.70f, smooth(see * 1.3f)) * smooth(see * 9); m.node(x, y, z, 0.501f + 0.123f * fold(6f * j / n + 0.35f * sin(g * 3 + t * 0.03f)), i * 0.11f - t * 0.004f, alpha(blend(hue(ny * 0.55f + 0.10f * sin(a * 2 + t * 0.03f) + t * 0.007f), PEARL, in ? 0.38f : 0.10f), show * left * (i == h && close < 0.98f ? 0.5f : 1))); }
+        m.net(OWN, false, n + 1);
+    }
+
+    // ------------------------------------------------------------------ Bubble Healing Magic: Bubble Refresher
+    /** One half of the great scallop. Its hinge stands at the angle side, the lip opposite; open turns it up round the hinge (0 = it lies as a dish, for the lid 0 = shut). in = its mother-of-pearl side. */
+    private static void valve(MagicMesh m, float r, float side, float open, boolean lid, boolean in, float grow, float sink) {
+        int n = 30, h = 6; float fx = -cos(side), fz = -sin(side), sx = -fz, sz = fx, deep = 0.26f * r, c = cos(open), s = sin(open);
+        for (int i = 0; i <= h; i++) for (int j = 0; j <= n; j++) {
+            float f = i / (float) h, a = 1.36f * (j * 2f / n - 1), rib = cos(PI * j), l = 2 * r * cos(a) * (1 + 0.022f * rib) * f * grow, u = cos(a) * l, w = sin(a) * l, e = Math.min(1.1f, len(u - r * grow, 0, w) / (r * grow)), y = lid ? 0.30f * r * (1 - e * e) : -deep * (1 - e * e); y += 0.022f * r * rib * f * (lid ? 1 : -1) * 0.8f + (in ? (lid ? -0.02f : 0.02f) * r : 0);
+            float u2 = u * c - y * s, y2 = u * s + y * c; float light = lid ? 0.74f + 0.26f * smooth(f * 1.4f) : 0.70f + 0.30f * smooth(e * 1.1f); if (!in) light *= 0.88f; light *= rib > 0 ? 1 : 0.86f; int k = (int) (255 * light);
+            m.node(-fx * r + fx * u2 + sx * w, deep + 0.04f + y2 - sink, -fz * r + fz * u2 + sz * w, (j + 0.5f) / (n + 1), (in ? 0.505f : 0.005f) + 0.49f * f, 0xFF000000 | k << 16 | (int) (k * 0.985f) << 8 | (int) (k * 0.97f)); }
+        m.net(KIT, false, n + 1);
+    }
+    /** A great shell opens under the wounded, wide enough for many; it foams up in it and countless bubbles climb, turn slowly in the light and burst softly on whoever stands there. At the end they all rise at once, the lid falls back and the empty shell sinks into the ground. */
+    private static void shell(MagicMesh m, float t, float dur, float r) {
+        float R = r * 1.08f, up = ease((t + 1) / 8), open = mix(0.10f, 1.78f, smooth((t - 2) / 13)) + 0.02f * sin(t * 0.08f), end = clamp((t - dur + 22) / 22), sink = 0.95f * r * smooth(end * 1.7f - 0.7f), side = -1.05f, foam = smooth((t - 5) / 14) * (1 - smooth(end * 2.6f)); open += 1.15f * smooth(end * 1.6f);
+        float low = -0.8f * r * (1 - up) + 0; haze(m, 0, 0.12f, 0, R * 1.5f, 0.22f, SHADE, 0.55f * up * (1 - end));
+        valve(m, R, side, 0, false, true, up, sink - low * 0.4f); valve(m, R, side, 0, false, false, up, sink - low * 0.4f); valve(m, R, side, open, true, true, up, sink); valve(m, R, side, open, true, false, up, sink);
+        for (int i = 0; i < 4; i++) { float q = R * (0.86f - 0.17f * i), h = r * (0.20f - 0.015f * i) * foam; suds(m, 0, 0.30f * r - 0.05f * r * i - 0.2f * r * (1 - foam) - sink, 0, q, 0, TAU, h, 0.12f * r, i * 3 + 1, t, 0.97f * smooth(foam * 3)); }      // it foams up between the lips
+        for (int i = 0, n = m.some(48, 20); i < n; i++) { float at = (t - 13 - 5 * rnd(i, 21)) / (26 + 16 * rnd(i, 22)); if (at < 0 || end > 0.45f) continue; int turn = (int) at; float k = at - turn; int id = i + 57 * turn; float a = TAU * rnd(id, 23), b = r * (0.035f + 0.06f * rnd(id, 24)), over = clamp(k * 2.2f), roll = clamp(k * 2.2f - 1); bubble(m, cos(a) * R * (0.94f + 0.13f * over + 0.16f * roll), Math.max(b, 0.34f * r * (1 - over * over) + b), sin(a) * R * (0.94f + 0.13f * over + 0.16f * roll), b * smooth(k * 8) * (1 - smooth(k * 14 - 13)), id, t, 1); }      // and runs over: bubbles roll off the lip and lie round the shell
+        for (int i = 0, n = m.some(74, 30); i < n; i++) { float a = TAU * i * 0.382f, q = R * 0.88f * (float) Math.sqrt((i + 0.5f) / n), b = r * (0.045f + 0.085f * rnd(i, 23) * rnd(i, 24)), on = smooth((t - 6 - 12 * rnd(i, 25)) / 6); bubble(m, cos(a) * q, 0.30f * r + b * 0.6f + 0.05f * r * rnd(i, 26) + 0.02f * sin(t * 0.13f + i) + 5 * r * 0.25f * end * end * rnd(i, 27) - 0.05f * r, sin(a) * q, b * on, i, t, end > 0.6f + 0.4f * rnd(i, 28) ? 0 : 1); }      // countless ones lie on the foam
+        for (int i = 0, n = m.some(64, 26); i < n; i++) {                          // and climb
+            float life = 34 + 26 * rnd(i, 31), at = t - 10 - 40 * rnd(i, 32); if (at < 0) continue; int turn = (int) (at / life); float k = at / life - turn; if (end > 0 && at - k * life > dur - 30) continue; int id = i + turn * 71; float a = TAU * rnd(id, 33) + 0.8f * k * (rnd(id, 34) - 0.5f), q = R * (0.18f + 0.74f * (float) Math.sqrt(rnd(id, 35))), b = r * (0.03f + 0.10f * rnd(id, 36) * rnd(id, 37)) * smooth(k * 6), y = 0.30f * r + r * (1.0f + 0.7f * rnd(id, 38)) * k * (1 + end) + 0.05f * sin(t * 0.2f + i), x = cos(a) * q, z = sin(a) * q; if (k < 0.88f) bubble(m, x, y, z, b, id, t, 1); else burstOne(m, x, y, z, b, (k - 0.88f) / 0.12f, id); }
+        for (int i = 0; i < 7; i++) { float a = side + 0.9f + TAU * i / 7, k = frac(t / 46 + i * 0.37f), b = r * (0.13f + 0.06f * (i % 3)); if (t < 14 + 4 * i || end > 0.5f) continue; bubble(m, cos(a + k) * R * (0.95f + 0.2f * k), r * (0.45f + 1.25f * k), sin(a + k) * R * (0.95f + 0.2f * k), b * smooth(k * 6) * (1 - smooth(k * 12 - 11)), i + 90, t, 1); }      // a few great ones round it all
+        for (int i = 0, n = m.some(20, 8); i < n; i++) { float k = frac(t / 22 + rnd(i, 41)), a = TAU * rnd(i, 42), q = 0.55f + 0.7f * rnd(i, 43); if (t > 16 && end < 0.4f) puff(m, cos(a) * q, 0.4f + 1.9f * k, sin(a) * q, 0.055f * sin(PI * k), GOLD, 0.95f); }      // where one bursts on somebody a warm light stays a moment
+    }
+
+    // ------------------------------------------------------------------ Great Bubble
+    /** What the caster blows: bubbles from beside their head that run together on the way and grow. */
+    private static void blown(MagicMesh m, float t, float dur, float len) {
+        for (int i = 0, n = m.some(26, 12); i < n; i++) { float k = clamp((t + 1.5f - 0.32f * i) / 11); if (k <= 0 || k >= 1) continue; float s = i % 2 == 0 ? 1 : -1, w = (1 - k) * (1 - k); bubble(m, 1.5f + (len - 1.5f) * k * k + 0.4f, (0.55f - 1.1f * rnd(i, 51)) * w * 1.6f - 1.0f * k * k, s * (0.85f + 0.9f * rnd(i, 52)) * w + 0.3f * sin(i * 2.4f + t * 0.2f) * k, (0.08f + 0.16f * rnd(i, 53)) * (0.6f + 1.8f * k), i, t, 1 - smooth(k * 10 - 9)); }
+    }
+    /** Froth boils up in a ring, out of it a film is drawn and closes over the whole crowd, and the great bubble lifts off the ground with everybody in it. It sways, colours sag through it, water gathers at its lowest point and drips. */
+    private static void great(MagicMesh m, float t, float dur, float r) {
+        float close = 0.05f + 0.95f * smooth((t - 1) / 12), lift = smooth((t - 9) / 12), cy = r * mix(0.42f, 1.13f, lift) + 0.05f * r * sin(t * 0.13f) * lift, late = smooth((t - dur + 12) / 12), wob = 1 + 0.012f * sin(t * 0.5f) * (1 + 3 * late), R = r * wob * 0.98f;
+        haze(m, 0, 0.06f, 0, r * 0.95f, 0.12f, INK, 0.42f * smooth(t / 6));
+        Dome.glass(m, cy, R, close, 0.35f * late, 1, blend(INK, SEA, 0.35f), 0x14B9D6E8, PEARL); skin(m, cy, R, close, t, 1);
+        float ring = r * mix(1.02f, 0.55f, lift), h = r * 0.17f * smooth((t + 0.5f) / 3); for (int i = 0; i < 2; i++) suds(m, 0, 0.0f, 0, ring * (1 - 0.13f * i), 0, TAU, h * (1 + 0.35f * i) * (1 - 0.35f * lift), -0.05f * r, i * 5 + 2, t, 0.97f);
+        for (int i = 0, n = m.some(26, 12); i < n; i++) { float a = TAU * i * 0.382f, q = ring * (0.85f + 0.35f * rnd(i, 61)), b = r * (0.025f + 0.05f * rnd(i, 62)); bubble(m, cos(a) * q, b + h * 0.6f * rnd(i, 63), sin(a) * q, b * smooth((t - 3 * rnd(i, 64)) / 4), i, t, 1); }
+        float in = smooth((t - 8) / 8); for (int i = 0, n = m.some(40, 18); i < n; i++) { float k = frac(t / (30 + 20 * rnd(i, 65)) + rnd(i, 66)), a = TAU * rnd(i, 67) + 0.5f * k, y = -0.82f + 1.62f * k, q = (float) Math.sqrt(Math.max(0, 0.80f - y * y)) * (float) Math.sqrt(rnd(i, 68)), b = r * (0.022f + 0.075f * rnd(i, 69) * rnd(i, 70)); bubble(m, cos(a) * q * R, cy + y * R, sin(a) * q * R, b * in * smooth(k * 7) * smooth((1 - k) * 7), i + 3, t, 1); }      // inside it is full of small ones that climb
+        for (int i = 0, n = m.some(22, 10); i < n; i++) { float a = TAU * i * 0.382f + t * 0.012f, g = 0.25f + 0.85f * rnd(i, 71), b = r * (0.045f + 0.08f * rnd(i, 72)); bubble(m, cos(a) * sin(g) * R * 1.02f, cy - cos(g) * R * 1.02f, sin(a) * sin(g) * R * 1.02f, b * lift, i + 7, t, 1); }      // a cluster clings to its foot
+        for (int i = 0; i < 8; i++) { float k = frac(t / 15 + i * 0.127f), y0 = cy - R, y = y0 * (1 - k * k); if (lift > 0.8f && y > 0.05f) { drop(m, 0.35f * r * 0.3f * sin(i * 2.4f), y, 0.35f * r * 0.3f * cos(i * 2.4f), 0.075f); } }
+    }
+    /** It bursts: the film tears at its top and runs down the ball faster than one can see, throwing drops from its edge; where it meets the ground a crown of water stands up, and a few small bubbles stay in the air. */
+    private static void pop(MagicMesh m, float t, float dur, float r) {
+        float gy = -1, cy = gy + r * 1.13f, tear = clamp((t + 0.6f) / 5), close = 1 - 0.93f * tear * tear, end = smooth((t - dur + 9) / 9);
+        if (tear < 1) { Dome.glass(m, cy, r, close, 1, 1, blend(INK, SEA, 0.35f), 0x18C9E2F0, 0xFFFFFFFF); skin(m, cy, r, close, t, 1); }
+        for (int i = 0, n = m.some(120, 50); i < n; i++) { float born = 4.6f * rnd(i, 81), at = t - born; if (at < 0 || at > 16) continue; float b = clamp((born + 0.6f) / 5), g = PI * (1 - 0.93f * b * b), a = TAU * i * 0.382f, v = 0.30f + 0.35f * rnd(i, 82), q = sin(g) * r + (0.45f + 0.8f * sin(g)) * v * at * (1 - 0.018f * at), y = cy - cos(g) * r + 0.10f * at * (rnd(i, 83) - 0.2f) - 0.045f * at * at; if (y < gy + 0.05f) continue; drop(m, cos(a) * q, y, sin(a) * q, 0.05f + 0.10f * rnd(i, 84)); }
+        for (int i = 0, n = m.some(26, 12); i < n; i++) { float k = clamp((t - 4 * rnd(i, 85)) / 7), g = 0.4f + 2.2f * rnd(i, 86), a = TAU * i * 0.382f, q = r * (1 + 0.35f * ease(k)); if (k > 0 && k < 1) card(m, cos(a) * sin(g) * q, Math.max(gy + 0.4f, cy + cos(g) * q - 1.5f * k * k), sin(a) * sin(g) * q, r * (0.16f + 0.12f * rnd(i, 87)), i * 1.7f + 0.1f * t, 0.626f, 0.749f, 0.02f, 0.98f, rnd(i, 88), 0.45f, 1 - 0.85f * k); }      // rags of film
+        for (int o = 0; o < 2; o++) { float k = clamp((t - 3.5f - 1.5f * o) / 13), e = ease(k), q = r * (0.45f + (0.75f + 0.35f * o) * e), h = r * (0.42f - 0.14f * o) * sin(PI * Math.min(1, k * 1.15f + 0.04f)); if (k > 0 && k < 0.86f) { int n = 16; for (int i = 0; i <= n; i++) for (int j = 0; j <= 1; j++) { float a = TAU * i / n + o * 0.2f, w = q + (j == 0 ? 0 : 0.18f * r); m.node(cos(a) * w, gy + (j == 0 ? 0 : h), sin(a) * w, 0.751f + 0.248f * fold(i * 0.5f), 0.995f - 0.99f * j, alpha(blend(hue(0.16f * i + 0.3f * o), PEARL, 0.6f), 1 - smooth(k * 1.6f - 0.5f))); } m.net(OWN, false, 2); }
+            for (int i = 0; i < 10; i++) { float a = TAU * i / 10; if (k > 0 && k < 1) haze(m, cos(a) * q, gy + 0.12f, sin(a) * q, r * 0.32f, r * 0.05f, i % 2 == 0 ? PEARL : SEA, 0.6f * (1 - smooth(k))); } }
+        for (int i = 0, n = m.some(34, 14); i < n; i++) { float on = clamp((t - 2 - 3 * rnd(i, 91)) / 3), a = TAU * i * 0.382f, q = r * (0.25f + 1.1f * rnd(i, 92)) * (0.7f + 0.5f * ease(t / 14)), y = gy + r * (0.2f + 1.5f * rnd(i, 93)) + 0.05f * t, go = dur * (0.55f + 0.42f * rnd(i, 94)), b = r * (0.03f + 0.06f * rnd(i, 95)); if (t < go) bubble(m, cos(a) * q, y, sin(a) * q, b * on, i, t, 1); else burstOne(m, cos(a) * q, y, sin(a) * q, b, (t - go) / 5, i); }
+    }
+
+    // ------------------------------------------------------------------ Ultimate: Million Bubble Prison
+    /** The bubbles of the prison: n of them climb from the froth to the vault, crowd = how thick they stand, haste = how fast. */
+    private static float under;      // where the ground is: a burst is measured from the middle of the body
+    private static void crowd(MagicMesh m, float R, float cy, float r, float crowd, float t, float shift, int n, float left) {
+        for (int i = 0; i < n; i++) { float on = smooth((crowd * 1.15f - rnd(i, 101)) * 7); if (on < 0.05f) continue; float at = (t + shift * 9) / (60 + 50 * rnd(i, 102)) + rnd(i, 103); int turn = (int) at; float k = at - turn; int id = i + 13 * turn; float a = TAU * rnd(id, 104) + 0.6f * k, q0 = 0.14f + 0.84f * (float) Math.sqrt(rnd(id, 105)), y = under + (cy + r - under) * 0.93f * k, dy = (y - cy) / r, wide = (float) Math.sqrt(Math.max(0, 0.93f - dy * dy)) * r, q = Math.min(q0 * R, wide), b = R * (0.008f + 0.064f * rnd(id, 106) * rnd(id, 107) * rnd(id, 108) + 0.006f * k); if (q < 2.2f && y < under + 3.2f) q += 2.2f; bubble(m, cos(a) * q, 0.3f + y, sin(a) * q, b * on * smooth(k * 9) * smooth((1 - k) * 8), id, t, left); }
+    }
+    /** The froth on the ground, ring within ring: rise 0..1 how high it stands, in = how far it has come towards the middle. */
+    private static void sea(MagicMesh m, float R, float in, float rise, float t, float left) {
+        float edge = R * mix(0.98f, 0.17f, in); int n = m.some(32, 16) / 4 * 4; for (int i = 0; i <= 7; i++) for (int j = 0; j <= n; j++) { float a = TAU * j / n, f = i / 7f, q = edge * (float) Math.pow(R / edge, f), w = q * (1 + 0.035f * sin(a * 4 + i * 1.7f)), h = R * 0.030f * rise * (1 + 0.55f * sin(a * 3 + i * 2.1f + t * 0.03f) + 0.4f * sin(a * 7 + i)) * smooth(f * 6), x = cos(a) * w, z = sin(a) * w; m.node(x, under + Math.max(0.03f, h), z, 0.251f + 0.248f * fold(j * 0.5f * (i % 2 == 0 ? 1 : 1)), 0.30f + 0.52f * fold(i), alpha(blend(blend(hue(a * 0.16f * 2 + f * 0.9f + t * 0.002f), SHADE, 0.35f * (i % 2)), PEARL, 0.42f), 0.97f * left * smooth(in * 9) * off(m, x, under + h, z, 1.6f, 3))); }
+        m.net(OWN, false, n + 1);      // the sea of it
+        for (int i = 0; i < 23; i++) { float a = TAU * i * 0.382f, f = (i + 0.5f) / 23, q = R * (0.24f + 0.76f * (float) Math.sqrt(f)), on = smooth((in * 1.25f - 1 + q / R) * 5); if (on < 0.05f) continue; float half = (1.3f + 1.6f * rnd(i, 141)) / q * (0.6f + q / R), h = R * (0.030f + 0.075f * rnd(i, 142) * (0.35f + q / R)) * rise * on * (1 + 0.06f * sin(t * 0.12f + i * 2)); suds(m, 0, under - 0.02f, 0, q, a - half, a + half, h, -0.03f * R * rnd(i, 143), i * 3 + 1, t, 0.98f * left); }      // and heaps that stand up out of it
+        for (int i = 0; i < 18; i++) { float a = TAU * i * 0.382f, q = R * (0.22f + 0.72f * (i + 0.5f) / 18), on = smooth(in * 5 - 4 * (1 - q / R)); haze(m, cos(a) * q, under + 0.10f, sin(a) * q, R * 0.20f, 0.20f, i % 3 == 0 ? SEA : i % 3 == 1 ? PEARL : LILAC, 0.55f * on * rise * left); }
+    }
+    /** What hangs under the vault: froth upside down and great bubbles, thicker and thicker. */
+    private static void vault(MagicMesh m, float cy, float r, float k, float t, float left) {
+        for (int i = 0; i < 3; i++) { float g = 0.95f - 0.27f * i, on = smooth(k * 5 - 3.9f + 0.4f * i); if (on > 0.04f) suds(m, 0, cy + cos(g) * r * 0.97f, 0, sin(g) * r * 0.97f, 0, TAU, -r * 0.16f * on * (1 - 0.15f * i), -0.03f * r, i * 3 + 2, t, 0.97f * left); }
+        for (int i = 0, n = m.some(34, 14); i < n; i++) { float a = TAU * i * 0.382f, g = 1.0f * (float) Math.sqrt((i + 0.5f) / n), b = r * (0.04f + 0.07f * rnd(i, 111)); bubble(m, cos(a) * sin(g) * r * 0.92f, cy + cos(g) * r * 0.92f - b, sin(a) * sin(g) * r * 0.92f, b * smooth(k * 5 - 3 - rnd(i, 112)), i, t, left); }
+    }
+    /** The wind-up (140 ticks): froth boils up at the rim and comes in ring by ring; a film climbs out of it on all sides and shuts high above; more and more bubbles rise through it and gather under the vault, until there is hardly a gap. */
+    private static void million(MagicMesh m, float t, float dur, float R) {
+        float k = t / dur, cy = 0.30f * R, close = 0.05f + 0.95f * smooth((k - 0.10f) / 0.62f); if (t < 1) close = 0;
+        Dome.glass(m, cy, R, close, 0.3f * smooth(k * 6 - 5), 1, blend(INK, SEA, 0.35f), 0x12B9D6E8, PEARL); skin(m, cy, R, close, t, 1);
+        sea(m, R, smooth(k * 1.6f + 0.05f), smooth(k * 3 + 0.12f), t, 1); vault(m, cy, R, k, t, 1); crowd(m, R, cy, R, k * k * 0.75f + 0.18f * smooth(k * 4), t, 0, m.some(215, 100), 1);
+    }
+    /** The release (60 ticks): everything that swims shoots up at once and takes everybody with it. After the third blow the vault tears from its top down, the prison bursts bubble by bubble from outside inwards, and it rains. */
+    private static void release(MagicMesh m, float t, float dur, float R) {
+        under = -1; float cy = 0.30f * R + under, tear = clamp((t - 22) / 8), end = smooth((t - 30) / 22);
+        if (tear < 1) { float close = 1 - 0.93f * tear * tear; Dome.glass(m, cy, R, close, 1 - 0.7f * smooth(t / 5) + tear, 1, blend(INK, SEA, 0.35f), 0x18C9E2F0, 0xFFFFFFFF); skin(m, cy, R, close, t + 140, 1); vault(m, cy, R, 1, t + 140, 1 - smooth(tear * 3)); }
+        sea(m, R, 1, 1 - 0.6f * end, t + 140, 1 - smooth((t - 32) / 25)); if (tear < 1) crowd(m, R, cy, R, 0.93f * (1 - tear), t + 140, 6.0f * ease(t / 14), m.some(215, 100), 1);
+        for (int i = 0, n = m.some(80, 36); i < n; i++) { float at = t - 23 - 9 * rnd(i, 121); if (at < 0) continue; float a = TAU * i * 0.382f, q = R * (float) Math.sqrt(rnd(i, 122)), y = (cy + R) * (0.35f + 0.55f * rnd(i, 123)) * (float) Math.sqrt(1 - 0.75f * q * q / R / R) - 0.03f * at * at - 0.1f * at; if (y > under + 0.05f) drop(m, cos(a) * q, y, sin(a) * q, 0.07f + 0.09f * rnd(i, 124)); }      // the rain
+        for (int i = 0, n = m.some(34, 14); i < n; i++) { float a = TAU * i * 0.382f, q = R * (float) Math.sqrt((i + 0.5f) / n), k = (t - 23 - 12 * (1 - q / R)) / 6; burstOne(m, cos(a) * q, 1.5f + 6 * rnd(i, 125), sin(a) * q, R * (0.03f + 0.04f * rnd(i, 126)), k, i); }
+        inward(m, t, 40, R); under = 0;
+    }
+    /** Each blow (40 ticks): a ring of bursting bubbles runs from the rim to the middle and draws everything in; behind it small bubbles are flung up. */
+    private static void inward(MagicMesh m, float t, float dur, float R) {
+        float k = clamp((t + 1) / 15), q = R * (1.02f - 0.72f * ease(k)); if (k < 1) { suds(m, 0, under, 0, q, 0, TAU, R * 0.13f * (1 - 0.6f * k) * sin(PI * Math.min(1, k + 0.12f)), -0.10f * R, 3, t, 1 - smooth(k * 4 - 3)); for (int i = 0; i < 10; i++) { float a = TAU * i / 10; haze(m, cos(a) * q, under + 0.3f, sin(a) * q, R * 0.20f, 0.35f, i % 2 == 0 ? PEARL : SEA, 0.65f * (1 - smooth(k * 3 - 2))); } }
+        for (int i = 0, n = m.some(26, 12); i < n; i++) { float born = 14 * rnd(i, 131), at = t - born; if (at < 0 || at > 9) continue; float q0 = R * (1.02f - 0.72f * ease((born + 1) / 15)), a = TAU * i * 0.382f; burstOne(m, cos(a) * q0, under + 0.4f + 1.6f * rnd(i, 132) + 0.12f * at, sin(a) * q0, R * (0.030f + 0.035f * rnd(i, 133)), at / 9, i); }
+    }
+}

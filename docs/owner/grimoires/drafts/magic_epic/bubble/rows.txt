@@ -1,0 +1,3 @@
+bubble_refresher BUBBLE_FX2=front:160 BUBBLE_FX3=hide
+great_bubble +cast*1:18 BUBBLE_FX2=zone:70 BUBBLE_FX3=burst:30
+ultimate_bubble BUBBLE_FX2=zone BUBBLE_FX3=burst

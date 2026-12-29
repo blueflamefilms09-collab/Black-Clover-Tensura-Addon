@@ -26,3 +26,5 @@ Spreads mist wide so that nobody finds him, makes many phantoms, strikes over a 
 | mist_step, dew_needles, rolling_fog, chilling_haze, vapor_lance, morning_mist, mist_cloak | basic | original |
 | steam_ball | basic; steam is hot, it fits Water or Fire better (owner decides, nothing removed) | original |
 Unknown: how the forest looks in chapter 373, gestures of both, whether Nebra has a mana zone.
+## The six basic pages (original, one idea each)
+rolling_fog: a carpet that rolls itself up. chilling_haze: cold that pours off and grows rime. vapor_lance: a wound-up lance through rings of pressure. morning_mist: the low sun behind level fog, dew (heals). mist_cloak: a cloak that stays standing empty. steam_ball: a ball under pressure that whistles and bursts.

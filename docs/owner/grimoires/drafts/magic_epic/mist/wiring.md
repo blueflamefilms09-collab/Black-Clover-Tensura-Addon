@@ -9,4 +9,11 @@
 - mist_bullets, dew_needles: drawn at 1.8 blocks a tick, the hit is at len / 1.8 ticks as on the server; the drawing makes its own burst at the end, so the old explosion shape is hidden. They fly straight; the homing curve is not drawn.
 - mist_ambush, mist_step: the cast is sent from 1 above the feet (ground at -1). The claws stand 2 blocks before the end of the dash, where the foe is when the dash ends behind it. If there is no foe, they still show.
 - ultimate_mist: the wind-up is sent again every 40 ticks (SOUL_VORTEX); the drawing wants ONE run of 140 ticks. The giant stands towards +x of the zone: rows.txt uses front and frontburst for that, both must be turned the same way or the giant jumps at the release (fix the direction at the cast). The burst of power 10 is the slam (60 ticks), the two of power 6 are the later swells (40 ticks).
-- tex/magic_own_draft.png is now 1024x256 (was 512x256): strips, four torn clouds, the hooded one, a sleeve, two shadows.
+- tex/magic_own_draft.png is now 2048x256: left half as before, right half a painted hand, a standing figure, a feather of rime, the end of a fog roll, a wound-up shell.
+- ultimate_mist: the giant now stands 1.32 times the radius away, beyond the edge of the field, so that its hood fits into the view. Check that the drawing is not cut off at that distance.
+- mist_step: the fog figure stands where the dash began for about 3.5 ticks; it has the caster's outline, not their skin. In the film the caster vanishes at the start only by the dash itself.
+- morning_mist, mist_cloak: need the direction the caster looks in (front). The torn rim of the hood stays where it was cast: if the caster turns while it closes, they look out of its side.
+- mist_cloak: drawn for 44 ticks at radius 1.6; the caster should be unseen from tick 9 on (server: invisible 60).
+- morning_mist: filmed with radius 6.
+- chilling_haze: the drawing wants 26 ticks.
+- steam_ball: a Tensura projectile that sends no shape. The row draws it along the crosshair at 1.4 blocks a tick; if the real ball curves or hits earlier, the two part. The original ball would have to be hidden in the game.

@@ -1,0 +1,58 @@
+"""Bubble's two sheets, painted pixel by pixel. own 1024x256 (only its height counts, the colours come from the drawing): four bubbles of 128, a bank of froth 256x256, a sheet of soap film that runs on along v 128x256, a torn piece of film 128x256, a crown of water 256x256. kit 512x512: the scallop, u across its fan, v from the hinge to the lip; upper half outside, lower half inside. Run: python cards.py"""
+import numpy as np
+from PIL import Image, ImageFilter
+def smooth(f): f = np.clip(f, 0, 1); return f * f * (3 - 2 * f)
+def fine(s, h, w, fy=4, fx=4, octs=4, wrap=False):
+    y, x = np.mgrid[0:h, 0:w].astype(float); y /= h; x /= w; o = 0; tot = 0
+    for k in range(octs):
+        a = .5 ** k; ny, nx = int(fy * 2 ** k), int(fx * 2 ** k); r = np.random.default_rng(s + 31 * k).random((ny + 1, nx + 1))
+        if wrap: r[-1] = r[0]
+        Y, X = y * ny, x * nx; i, j = Y.astype(int), X.astype(int); u, v = X - j, Y - i; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v)
+        o = o + a * ((r[i, j] * (1 - u) + r[i, j + 1] * u) * (1 - v) + (r[i + 1, j] * (1 - u) + r[i + 1, j + 1] * u) * v); tot += a
+    return np.clip((o / tot - .5) * 1.8 + .5, 0, 1)
+def bend(f, dx, dy):
+    h, w = f.shape; y, x = np.mgrid[0:h, 0:w]; return f[np.clip(y + dy, 0, h - 1).astype(int), np.clip(x + dx, 0, w - 1).astype(int)]
+# ---- a bubble: hardly anything in its middle, bands of film that sag and swirl, a dark line and a bright one at its rim, a window mirrored above and once more, upside down, below
+def bubble(s):
+    n = 256; y, x = (np.mgrid[0:n, 0:n] - 127.5) / 122.; q = np.hypot(x, y); z = np.sqrt(np.clip(1 - q * q, 0, 1)); n1 = fine(s, n, n, 3, 3); n2 = fine(s + 9, n, n, 3, 3)
+    th = y * 2.1 + .9 * (n1 - .5) + .5 * np.sin(x * 2.5 + s) * z + (1 - z) * 1.6; band = .5 + .5 * np.sin(th * 5.2 + 1.8 * n2); a = .05 + .26 * band ** 2 * (.40 + .60 * q * q) + .12 * smooth((q - .55) * 2.2) * band
+    a += .50 * np.exp(-((q - .955) / .030) ** 2) + .20 * np.exp(-((q - .87) / .06) ** 2) * (.5 + .5 * band)
+    ang = np.arctan2(y, x)
+    def window(cx, cy, w, h, tilt, k):                      # a mirrored window: a bent four-cornered light with its cross
+        r0 = np.hypot(cx, cy); a0 = np.arctan2(cy, cx); da = (ang - a0 + np.pi) % (2 * np.pi) - np.pi; u = da * r0 / w; v = (q - r0) / h; f = smooth((1 - np.abs(u)) * 5) * smooth((1 - np.abs(v)) * 4); return k * f * (.75 + .25 * smooth(-v + .5))
+    a += window(-.44, -.50, .24, .13, 0, .95) + window(.46, .52, .13, .055, 0, .50) + .35 * np.exp(-((q - .80) / .035) ** 2) * smooth(np.cos(ang - .85) * 3 - 1.9)
+    a = a * smooth((1 - q) * 26); return np.array(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).resize((128, 128), Image.LANCZOS)) / 255.
+B = np.concatenate([np.concatenate([bubble(3), bubble(14)], 1), np.concatenate([bubble(25), bubble(36)], 1)], 0)
+# ---- froth: bubbles pressed against each other, small ones on top; walls bright, cells nearly clear, a little light in each
+def froth(s, w=512, h=512):
+    r = np.random.default_rng(s); P = []
+    for i in range(420):
+        f = r.random(); y = 1 - f ** 1.0 * .92; P.append((r.random(), y, (.020 + .085 * r.random() ** 2.2) * (.55 + .75 * y)))
+    y, x = np.mgrid[0:h, 0:w].astype(float); x /= w; y /= h; best = np.full((h, w), 9.); sec = np.full((h, w), 9.); own = np.zeros((h, w)); cx = np.zeros((h, w)); cy = np.zeros((h, w)); cr = np.ones((h, w))
+    for i, (px, py, pr) in enumerate(P):
+        dx = np.abs(x - px); dx = np.minimum(dx, 1 - dx); d = (np.hypot(dx, y - py) - pr) ; m_ = d < best; sec = np.where(m_, best, np.minimum(sec, d)); best = np.where(m_, d, best); ddx = (x - px + .5) % 1 - .5; cx = np.where(m_, ddx, cx); cy = np.where(m_, y - py, cy); cr = np.where(m_, pr, cr); own = np.where(m_, r.random(), own)
+    wall = np.exp(-(np.minimum(np.abs(sec - best), 9) / .0055) ** 2); rim = np.exp(-(best / .0050) ** 2); q = np.hypot(cx, cy) / cr; inside = smooth(-best * 180)
+    lit = np.exp(-(((cx / cr + .36) / .20) ** 2 + ((cy / cr + .42) / .15) ** 2)); a = inside * (.20 + .22 * own + .20 * smooth(q * 1.3 - .3)) + .55 * np.maximum(wall * inside, rim) + .75 * lit * inside
+    a *= smooth((1 - y) * 7) ; return np.array(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).resize((256, 256), Image.LANCZOS)) / 255.
+F = froth(5)
+# ---- soap film: long bands that sag and are drawn into each other; runs on along v
+n1 = fine(51, 256, 128, 3, 2, 4, True); n2 = fine(52, 256, 128, 4, 2, 4, True); y, x = np.mgrid[0:256, 0:128].astype(float); band = .5 + .5 * np.sin(2 * np.pi * (x / 128 * 3 + 1.5 * (n1 - .5)) + 3 * n2); film = .14 + .46 * band ** 2 * (.45 + .55 * n2) + .30 * np.exp(-((band - .97) / .03) ** 2) * n1
+# ---- a torn piece of film: threads and drops
+n3 = fine(61, 256, 128, 3, 2, 3); n4 = fine(62, 256, 128, 6, 3, 3); y2, x2 = (y - 127.5) / 127.5, (x - 63.5) / 63.5; edge = .80 - np.hypot(x2 * 1.05, y2 * 1.02) + .75 * (n3 - .5) + .12 * (n4 - .5); hole = np.minimum.reduce([np.hypot(x - hx, y - hy) / hr for hx, hy, hr in ((44, 92, 15), (78, 150, 21), (60, 196, 10), (84, 70, 9))]); edge = np.minimum(edge, (hole - 1) * .35)
+torn = smooth(edge * 9) * (.10 + .30 * n4 * smooth(1 - edge * 2)) + .80 * np.exp(-((edge - .035) / .030) ** 2) * (.55 + .45 * n3); torn *= smooth(np.minimum(np.minimum(x, 127 - x), np.minimum(y, 255 - y)) / 6)
+# ---- a crown of water: jets that thin out and carry a bead each
+y, x = np.mgrid[0:512, 0:512] / 511.; r = np.random.default_rng(8); up = 1 - y; top = np.full(512, .30); xs = np.arange(512) / 511.; beads = np.zeros((512, 512))
+for i in range(9):
+    c = (i + .5) / 9 + .05 * (r.random() - .5); hgt = .10 + .34 * r.random() ** 1.3; w = .030 + .02 * r.random(); top = np.maximum(top, .30 + hgt * np.exp(-np.abs((xs - c) / w) ** 1.15)); by = .30 + hgt + .035; br = .009 + .012 * r.random(); beads = np.maximum(beads, smooth((br - np.hypot(x - c, up - by)) / .004 + .5)); by += .05 + .10 * r.random(); beads = np.maximum(beads, smooth((br * .6 - np.hypot(x - c - .02, up - by)) / .004 + .5))
+top += .02 * np.sin(xs * 2 * np.pi * 4) * np.sin(xs * np.pi); d = top[None, :] - up; run = fine(71, 512, 512, 2, 26); S = smooth(d / .006) * (.20 + .34 * run * smooth(1 - up * 1.3) + .62 * np.exp(-(d / .016) ** 2) + .25 * np.exp(-((run - .55) / .05) ** 2)); S = np.maximum(S, beads * .95) * smooth(up * 12); crown = np.array(Image.fromarray((np.clip(S, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)).resize((256, 256), Image.LANCZOS)) / 255.
+im = np.clip(np.concatenate([B, F, film, torn, crown], 1), 0, 1); Image.fromarray(np.dstack([np.full((256, 1024, 3), 255, np.uint8), (im * 255).astype(np.uint8)])).save('tex/magic_own_draft.png', optimize=True)
+# ---- the scallop
+def paint(inside):
+    h, w = 256, 512; y, x = np.mgrid[0:h, 0:w].astype(float); u = x / w; v = y / h; n = fine(81 + inside, h, w, 6, 12); g = fine(91 + inside, h, w, 40, 6, 2); rib = .5 + .5 * np.cos(u * 2 * np.pi * 15); grow = .5 + .5 * np.sin(v * 46 + 2.5 * n + 1.2 * rib)
+    if inside:                                             # mother of pearl: pale, with slow colours, darker towards the hinge
+        ph = v * 5 + 2.2 * n + 1.1 * np.sin(u * 9); c = np.dstack([.90 + .06 * np.sin(ph), .88 + .05 * np.sin(ph + 2.0), .90 + .06 * np.sin(ph + 4.1)]); c *= (.88 + .12 * smooth(rib * 1.3))[..., None] * (.80 + .20 * smooth(v * 3))[..., None]
+    else:                                                  # outside: sand and dusty rose in rings, ribs worn pale
+        a, b, d = np.array([.93, .84, .74]), np.array([.80, .50, .50]), np.array([.55, .30, .38]); k = smooth(np.clip(.55 * grow + .5 * n - .15 + .25 * (1 - v), 0, 1))[..., None]; c = a * (1 - k) + b * k; c = c * (1 - .55 * smooth(1 - v * 3.5)[..., None]) + d * .55 * smooth(1 - v * 3.5)[..., None]; c *= (.78 + .22 * smooth(rib * 1.2))[..., None] * (.90 + .10 * grow)[..., None]
+    c *= (.95 + .10 * (g - .5))[..., None]; return np.clip(c, 0, 1)
+k = np.concatenate([paint(0), paint(1)], 0); k = (np.round(k * 40) / 40 * 255).astype(np.uint8); Image.fromarray(np.dstack([k, np.full((512, 512), 255, np.uint8)])).save('tex/magic_kit_draft.png', optimize=True)
+A = Image.new('RGB', (2048, 1024), (110, 150, 215)); b = Image.fromarray((im * 255).astype(np.uint8)).resize((2048, 512)); A.paste((255, 255, 255), (0, 0), b); A.paste(Image.fromarray(k).resize((1024, 512)), (0, 512)); A.save('ref/cards.png')
