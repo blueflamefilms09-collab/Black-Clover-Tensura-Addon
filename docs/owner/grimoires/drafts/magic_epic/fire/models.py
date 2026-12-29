@@ -6,7 +6,8 @@ R['skin'] = ramp('B8400C E46812 FF8E1E FFAE34 FFCC56 FFE890')           # muzzle
 R['mud'] = ramp('1A0403 3A0805 680E06 9E1C08 D23A0A')                   # burnt: nose, lips, brow, throat
 R['eye'] = ramp('FFF4C0 FFFFFF FFFFFF'); R['fang'] = ramp('F0C890 FFF0D0 FFFFFF FFFFFF')
 R['hot'] = ramp('FF8A14 FFB02A FFD45C FFEDA0 FFFBE6 FFFFFF')            # the fist: white-hot
-R['crack'] = ramp('B41E04 E8480A FF7A14 FF9A24')
+R['crack'] = ramp('B41E04 E8480A FF7A14 FF9A24'); R['raw'] = ramp('6E1204 AC2806 E0500A FF7E18 FFAC34 FFE08C'); R['gash'] = ramp('1E0504 3E0A05 7A1406 B82A08')
+R['cold'] = ramp('040830 081668 0E2CA4 1646D8 2468F4 4694FF'); R['coldcrack'] = ramp('5CB8FF A8E4FF F2FDFF FFFFFF')
 R['ball'] = ramp('FFB02A FFD050 FFE88C FFF6CC FFFFFF'); R['seam'] = ramp('2A0503 4C0A04 7E1406')
 R['rock'] = ramp('1C1512 2E241F 453730 5F4D43 7D675A')
 
@@ -14,10 +15,10 @@ R['rock'] = ramp('1C1512 2E241F 453730 5F4D43 7D675A')
 import spell_lib as L
 _paint = L.paint
 def brush(f, light):
-    if f['mat'] not in ('fur', 'pelt', 'skin', 'hot'): return _paint(f, light)
-    h, w = light.shape; g = seed(f['id']); y, x = np.mgrid[0:h, 0:w].astype(float); s = {'left': 1, 'right': -1}.get(f['side'], .3); ax, ay = (.5 * s, .86) if f['mat'] != 'hot' else (.2 * s, .97)
+    if f['mat'] not in ('fur', 'pelt', 'skin', 'hot', 'cold', 'raw'): return _paint(f, light)
+    h, w = light.shape; g = seed(f['id']); y, x = np.mgrid[0:h, 0:w].astype(float); s = {'left': 1, 'right': -1}.get(f['side'], .3); ax, ay = (.5 * s, .86) if f['mat'] not in ('hot', 'cold', 'raw') else (.2 * s, .97)
     u, v = (x * ax + y * ay + 60) / 15, (x * ay - y * ax + 60) / 3.1; a = g.random((int(u.max()) + 3, int(v.max()) + 3)); i, j = u.astype(int), v.astype(int); p, q = u - i, v - j; p = p * p * (3 - 2 * p)
-    n = (a[i, j] * (1 - p) + a[i + 1, j] * p) * (1 - q) + (a[i, j + 1] * (1 - p) + a[i + 1, j + 1] * p) * q; cut = {'fur': .30, 'pelt': .36, 'skin': .12, 'hot': .25}[f['mat']]
+    n = (a[i, j] * (1 - p) + a[i + 1, j] * p) * (1 - q) + (a[i, j + 1] * (1 - p) + a[i + 1, j + 1] * p) * q; cut = {'fur': .30, 'pelt': .36, 'skin': .12, 'hot': .25, 'cold': .07, 'raw': .12}[f['mat']]
     k = np.where(n < cut, .10, np.where(n < cut + .07, .30, .50 + .42 * n)) + (light - .5) * .85 - .16 * (h - 1 - y < 1.5) + .10 * (y < 1); ramp = R[f['mat']]
     return ramp[(np.clip(k, 0, .999) * len(ramp)).astype(int)].copy()
 L.paint = brush
@@ -31,17 +32,17 @@ box(r, 0, 11, -5, 10.4, 11, 11, 'pelt'); box(r, 0, 10.6, -13, 12, 12.6, 9, 'fur'
 h = bone('head', b, 0, 20, 10)
 box(h, 0, 13.4, 13.5, 14, 15, 8, 'pelt')                            # the collar the mane burns out of
 box(h, 0, 15.4, 20.5, 14, 13, 9, 'fur')                             # skull
-box(h, 0, 16.4, 28.6, 9, 6.4, 8.4, 'skin'); box(h, 0, 22.6, 27.6, 5, 2.4, 7.4, 'fur')       # muzzle, bridge of the nose
-box(h, 0, 21.2, 32.4, 5.6, 2.8, 1.8, 'mud')                         # nose
-box(h, 0, 15.2, 27, 7.8, 1.4, 9, 'mud')                             # roof of the mouth
+box(h, 0, 17, 30.4, 9, 5.8, 12, 'skin'); box(h, 0, 22.4, 29.4, 5, 2.4, 11, 'fur')       # muzzle, bridge of the nose
+box(h, 0, 20.6, 36.2, 6, 3, 1.8, 'mud')                         # nose
+box(h, 0, 15.8, 29, 7.8, 1.4, 13, 'mud')                             # roof of the mouth
 for s in (-1, 1):
     box(h, s * 5.6, 22.2, 24.6, 3.6, 2.4, 2.2, 'eye'); box(h, s * 5.4, 24.3, 24.6, 5, 2.2, 4.4, 'mud', rot=(14, 0, s * 14)); box(h, s * 6.2, 20.8, 25, 2.4, 1.2, 1.6, 'mud')
     box(h, s * 6, 27.4, 18.6, 4, 5, 2.6, 'fur', rot=(-12, 0, -s * 16)); box(h, s * 6, 28, 20, 2, 3, .7, 'mud', rot=(-12, 0, -s * 16))
-    box(h, s * 3.4, 12.4, 31.4, 1.8, 4.6, 1.8, 'fang'); box(h, s * 3.7, 14.2, 27.4, 1.2, 2.4, 4.4, 'fang'); box(h, s * 1.2, 14.6, 32, 1.4, 1.8, 1, 'fang')
+    box(h, s * 3.5, 11.4, 35.2, 2, 6, 2, 'fang'); box(h, s * 3.8, 13.8, 31, 1.2, 3, 2, 'fang'); box(h, s * 3.8, 14.2, 27.4, 1.2, 2.6, 2.6, 'fang'); box(h, s * 1.3, 14.2, 35.8, 1.6, 2.8, 1, 'fang')
     box(h, s * 6.6, 12.6, 20.6, 2.6, 8, 6, 'fur')                    # cheeks: the jaw hangs between them
 j = bone('jaw', h, 0, 15.6, 20)
-box(j, 0, 10.6, 26.4, 8, 3.6, 13, 'skin'); box(j, 0, 14, 26, 6, .8, 11, 'mud'); box(j, 0, 14.6, 27, 3.6, .8, 8, 'crack'); box(j, 0, 9, 30, 5.4, 3.6, 4, 'fur'); box(j, 0, 11, 21.4, 9.6, 5, 4.4, 'fur')
-for s in (-1, 1): box(j, s * 3, 14, 31.8, 1.6, 3.8, 1.6, 'fang'); box(j, s * 3.4, 14, 27.4, 1, 1.7, 4.6, 'fang')
+box(j, 0, 10.6, 28.4, 8, 3.6, 17, 'skin'); box(j, 0, 14, 28, 6, .8, 15, 'mud'); box(j, 0, 14.6, 28.6, 3.6, .8, 11, 'crack'); box(j, 0, 8.4, 34, 5.4, 4, 4.4, 'fur'); box(j, 0, 11, 21.4, 9.6, 5, 4.4, 'fur')
+for s in (-1, 1): box(j, s * 2.9, 14, 35.6, 1.8, 5, 1.8, 'fang'); box(j, s * 3.4, 14, 30, 1, 2.4, 2.4, 'fang'); box(j, s * 1, 14, 36, 1.2, 2, 1, 'fang')
 for nm, x, z in (('fl', 4.8, 7), ('fr', -4.8, 7)):
     g = bone(nm, b, x, 14, z); box(g, x, 7, z, 5.6, 9, 6.6, 'fur'); k = bone(nm + '2', g, x, 7.4, z); box(k, x, 2, z + .2, 4.6, 6, 5, 'pelt'); box(k, x, 0, z + 1.6, 6.4, 3.2, 7.4, 'skin')
     for c in (-2, 0, 2): box(k, x + c, .1, z + 5.8, 1.1, 1.5, 1.7, 'fang')
@@ -62,6 +63,21 @@ for i, x in enumerate((-5.3, -1.75, 1.8, 5.3)):
     box(h, x, 5.6 + up, 8.6, 2.2, 1.2, 3, 'hot')
 box(h, 5, -7.4, 9.6, 10, 3.4, 4.2, 'hot', rot=(0, -10, -7)); box(h, 7.6, -5, 5, 2.6, 6, 7, 'hot')
 for x, y, z, w, q, d in ((-3.4, 6, 3, .8, .4, 7), (.2, 6, 2, .8, .4, 6), (3.6, 6, 3.4, .8, .4, 7), (-7.1, 0, 4, .4, 1, 7), (7.1, 1, 3, .4, 1, 6), (-7.1, -3.6, 5, .4, .8, 5)): box(h, x, y - .1, z, w, q, d, 'crack')
+
+def fist(name, hot, crack):
+    model(name); a = bone('fore', -1, 0, 0, -4); box(a, 0, -4, -3.6, 8, 8, 4, hot); h = bone('fist', a, 0, 0, 0); box(h, 0, -6, 4.4, 14, 12, 9.4, hot); box(h, 0, -5.4, 9, 13.4, 10.8, 3, crack)
+    for i, x in enumerate((-5.3, -1.75, 1.8, 5.3)):
+        up = (0, .7, .5, -.4)[i]; box(h, x, .4 + up, 11.2, 3.1, 6, 5.4, hot); box(h, x, -5.8, 10.8 + up * .4, 3.1, 5.7, 4.6, hot); box(h, x, 5.6 + up, 8.6, 2.2, 1.2, 3, hot)
+    box(h, 5, -7.4, 9.6, 10, 3.4, 4.2, hot, rot=(0, -10, -7)); box(h, 7.6, -5, 5, 2.6, 6, 7, hot)
+fist('fire_fist_blue', 'cold', 'coldcrack'); fist('fire_fist_red', 'raw', 'gash')
+
+# ---------------- the paw of Leo Palma: wrist at 0,0,0, front +z, sole down
+model('fire_paw')
+b = bone('paw', -1, 0, 0, 0)
+box(b, 0, -4.4, -2, 9, 8.8, 8, 'fur'); box(b, 0, -5.2, 5.4, 14, 9.6, 9, 'fur'); box(b, 0, 4, 4.6, 9, 1.6, 7, 'pelt'); box(b, 0, -6.2, 6, 9, 1.2, 6, 'mud')
+for i, x in enumerate((-5.4, -1.8, 1.8, 5.4)):
+    f = (0, 1.4, 1.4, 0)[i]; box(b, x, -5.6, 10.4 + f, 3.3, 8, 5, 'skin'); box(b, x, 2, 10 + f, 2.4, 1.2, 3, 'pelt'); box(b, x, -5.4, 14.6 + f, 1.5, 3.4, 3.6, 'fang'); box(b, x, -8.2, 16 + f, 1.2, 3.4, 1.8, 'fang')
+box(b, 7.6, -4.4, 3.4, 2, 4.4, 3.6, 'skin'); box(b, 8.2, -6.4, 5, 1.2, 2.6, 2, 'fang')
 
 # ---------------- Magna's ball: a baseball cut out of pixels, two burnt seams round it, middle at 0,0,0
 model('fire_pitch')

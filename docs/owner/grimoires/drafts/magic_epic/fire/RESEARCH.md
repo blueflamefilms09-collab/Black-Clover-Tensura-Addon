@@ -56,3 +56,9 @@ Missing pages with a canon source: Theresia's guiding panther.
 
 ## (c) Unknown
 Which episode first shows Leo Rugiens; how long each movement takes in the anime (only stills were seen); whether Calderos, Crimson Lion King, Phoenix Flare, Flame Armour, Excelitius Leonum and Cremation have any source.
+
+## Group 3, what comes from where
+- Sol Linea (a small sun that sends a piercing ray), Leo Palma (several lion paws that hold the foe), Ignis Columna (a whirling column): names and effects from the Japanese Wikipedia.
+- Salamander as a golden dragon with orange wings and white-gold breath: from the reference pictures and the model the mod already has.
+- Spirit Dive: only that he takes the spirit into himself and wears wings and a burning arm; the serpent of fire that goes round him first is our own idea.
+- Flame Armour: no source found, original. The plates that fly to him and the mane of fire at the end are our own.

@@ -35,9 +35,32 @@ Points for the owner / server (nothing changed here):
 - crimson_eruption: hit at tick 24 = the drawn eruption. Send ONE zone of 62 ticks.
 - wild_bursting_flame: hits at 0, 6, 12; the lumps come down 3 to 5 ticks after each stamp. Best: 3 ticks later.
 - the mantles (purgatory, abyss, hellfire, burial) end with their last 8 ticks: if the spell is cancelled early, send the remaining time as 8.
-- purgatory_cremation was not in the order given and is not drawn yet.
+- purgatory_cremation: NOT drawn, on purpose. For the owner's list only: no source was found for this name; the page exists and stays as it is until the owner decides.
 - new model: out/fire_fist_blue.
 - no dome, bubble or closed space in any fire page so far, so Dome.glass is not used yet.
 
 - all pages: a darkening of the world (if the game gets one) ends when the fire ends, not when the effect does: deep_spiral_flame at about tick 9 to 14.
 - first person: HqFire draws flames at the lower edge when the eye is the caster's own (eye within 0.8 blocks of feet + 1.6). The effect must be drawn in the caster's yaw every frame while it lasts (follow turn, not only place), or the flames slide out of view when the caster turns.
+
+# Repairs of groups 1 and 2
+- leopold_deep_spiral_flame: the picture sends two drills forward (0.30 rad to each side of the look) and two backward (2.36 and 3.93 rad). The server still hits in four directions at 45 degrees + 90k. Only the drawing changed; to make both agree the four server directions would have to change: owner's decision.
+- new models: out/fire_fist_red (Barrage, Hellfire); fire_fist_blue is darker. Sheet tex/magic_kit_draft.png now uses 225 rows.
+
+# Group 3, Fuegoleon
+| page | main drawing | hide | ticks |
+|---|---|---|---|
+| sol_linea | cast 24 ticks, len = real distance (about 20) ; burst 16 ticks size .45 on each pierced target | the look of the Tensura fire lance | 24 / 16 |
+| leo_parma | ONE zone at the TARGET's feet, size 1.6, turned so that +x points away from the caster | FIRE_LION, FIRE_PILLAR, FIRE_BURST, the zones of the repeat | 60 |
+| ignis_columna | zone at the aim, size 2.64*s | the burst | 50 |
+| salamanders_breath | ONE zone at the caster's feet, turned by the caster's yaw at the cast, size = reach 14*s | the old cone effects | draws 30, server sends 20 |
+| spirit_dive | burst that follows the caster, size 1, contact at tick 14.5 like the existing merge | the ghost of the spirit for fire (suggestion) ; the worn pieces stay | 44 |
+| flame_armour | ONE burst that follows, about 42 ticks | its burst 26 and zone 40 ; the worn armour stays | 42 |
+
+Points for the owner / server (nothing changed here):
+- sol_linea: today no cast effect is sent for this page; one is needed. The lance flies 2.4 blocks a tick, the drawn ray is there at about the same time; the burst belongs to each real hit.
+- leo_parma: server hurts at ticks 0, 20, 40; the paws press at 4, 22, 40. Best: first hurt 4 ticks later, second 2 later.
+- ignis_columna: in the story the column whirls round himself; the page throws it at the aim. Kept at the aim. Owner's decision.
+- salamanders_breath: the server hurts at tick 0, but the jaw of the mod's own dragon opens at tick 8 and it needs 8 ticks to appear. Either start the dragon's clip earlier or hurt at about tick 8: owner's decision. The drawn river comes from 0.8 ahead and 4.2 above the feet (the dragon's mouth). If only the small shoulder Salamander is there (page cost under 20 %, or cooldown), the start point must be its mouth instead.
+- purgatory-style first person rule also holds for spirit_dive and flame_armour: draw in the caster's yaw every frame.
+- new model: out/fire_paw. geo/ holds baked copies of the mod's own dragon, armour and dive pieces for the film only: do not install them.
+- no closed space in this group, so Dome.glass is not used.

@@ -111,3 +111,53 @@ All movements are turns of the six normal player parts.
 | 5.4-7 | left knee up, stamps (wave 2) | swing up to the sides | rocks to the right |
 | 11.4-13 | right knee up, stamps hardest (wave 3) | thrown up, then down and open | sinks into the stand |
 | 20-26 | together | sink | straight |
+
+# Group 3, Fuegoleon: upright, sparing, like an officer giving orders
+Only turns of the six normal player parts.
+
+## sol_linea
+| t | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-3 | straight out at the aim | bent behind the back, stays there | shoulder first, side on | right leg back, left bent |
+| 3-12 | stays exactly on the crosshair, no shaking | same | still | holds |
+| 12-20 | sinks | comes to the side | turns to the front | feet together |
+
+## leo_parma
+| t | right arm | left arm | body |
+|---|---|---|---|
+| 0-2.4 | up, palm open | low, a little back | leans back a little |
+| 2.4-4 | comes down hard, palm at the foe (paws close at t 4) | same | turns in, leans forward |
+| 4, 22, 40 | dips a hand's width each time the paws press | same | leans a little more |
+| 51-58 | sinks | sinks | straight |
+
+## ignis_columna
+| t | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-3 | from low outside straight up in one stroke | swings back and down | leans in, then back | wide stand |
+| 3 to end-14 | stays up | stays back | still, looks up | holds |
+| end-14 to end-5 | sinks | sinks | straight | together |
+
+## salamanders_breath
+| t | right arm | left arm | body | legs |
+|---|---|---|---|---|
+| 0-1.5 | from straight up down to the front: the order to the dragon | low, a little back | steps in | right leg back |
+| 1.5-14 | stays out | same | leans forward | holds |
+| 14-24 | sinks | sinks | straight | together |
+
+## spirit_dive
+| t | arms | body | legs |
+|---|---|---|---|
+| 0-8 | open slowly to both sides | straight | still |
+| 8-13 | wide open, chest free | leans back | still |
+| 13-15 | pulled in front of the chest (contact at 14.5) | bends, sinks a hand's width | knees bent |
+| 15-17 | thrown apart with the wings | leans back | straighten |
+| 24 to end | sink | straight | together |
+
+## flame_armour
+| t | arms | body |
+|---|---|---|
+| 0-4 | open a little from the sides, palms down | still: the plates come to him |
+| 4-14 | stay | still |
+| 14-16 | pulled in, fists | - |
+| 16-18 | thrown down and apart (roar at 17) | upright |
+| end-4 | hang | upright |
