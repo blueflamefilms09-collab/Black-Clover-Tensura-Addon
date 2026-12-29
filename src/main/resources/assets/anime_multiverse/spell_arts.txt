@@ -367,3 +367,8 @@ anchor_weight GRAVITY_LANES=cast MAGIC_CIRCLE=hide
 weightless_burst GRAVITY_FX2=zone*3 MAGIC_CIRCLE=hide
 falling_weight GRAVITY_IMPACT=zone*3:30 MAGIC_CIRCLE=hide
 ultimate_gravity GRAVITY_WELL=front!:200 GRAVITY_SINGULARITY=frontburst! GRAVITY_IMPACT=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide
+@ curse book_curse
+withering_hex CURSE_FX1=hide CURSE_FX3=hide +run@18>:48
+joyful_destructive_ash CURSE_FX1=hide CURSE_FX2=hide CURSE_FX3=hide +run@21>:62
+effigy_curse CURSE_FX3=hide +run@16>:52
+aufwachen_dachs CURSE_FX1=hide CURSE_FX3=hide +run@16>:50
