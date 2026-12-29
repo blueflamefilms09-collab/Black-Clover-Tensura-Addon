@@ -1,18 +1,18 @@
-# Game Magic wiring
+# Game Magic: wiring (nothing here is done; no damage, timing or text was changed)
+Class HqGame. Figures game_pieces, game_fish, game_chest, game_potion, game_gavel, game_stamp, game_button, game_minis, game_hourglass (the draft's Blender models), one sheet, tex/magic_kit_draft.png (nearest, whole). rows.txt is ready to use (the draft's rows, plus the Ultimate). The d20 and the board squares are drawn in code.
 
-Table of effects: rows.txt. Class: GameSpells (15 pages; ultimate_game is drawn by the ultimate system, not here).
+| page | rows.txt | what the server could do better |
+|---|---|---|
+| game_board, monster_toy, trap_squares, health_potion, fog_of_war, loot_drop, boss_arena, random_encounter | one zone | see Needs code |
+| temple_shuffle, initiative, dm_verdict | two zones, told apart by radius (under 4: the foe's mark) | marks do not follow the foe |
+| warp_tile, skip_turn, combo_chain | a cast | hits are on a timer |
+| button_mash | a cast and a burst | |
+| ultimate_game | one zone, 220 ticks | still from 100, the pulses from 130 are drawn only |
 
-## Pictures used
-- Paint figures (models.py, built in Blender by build.sh): game_pieces, game_fish, game_chest, game_potion, game_gavel, game_stamp, game_button, game_minis, game_hourglass.
-  Copy assets/anime_multiverse/paint_figures/* and merge the kit sheet tex/magic_kit_draft.png as for the other magics (build.sh makes it).
-- Kit textures only otherwise (MOON, SOFT, FLAME). Pixel digits and signs are drawn from bit rows in the class.
+No page is left out.
 
-## Left alone on purpose
-- DICE_D20 roll of monster_toy, initiative and dm_verdict: it shows the real rolled number.
-- castCircle everywhere, except boss_arena where MAGIC_CIRCLE=hide also hides it (same shape as the field's circle).
-
-## One effect, two drawings
-temple_shuffle, initiative, dm_verdict, trap_squares: the zone method picks by radius (above 3.5 = round the caster, else on the foe or the square). Keep the numbers in rows.txt.
+## Cost at most
+Under 1500 faces for every drawing (checked). No memory taken while drawing, no new entities.
 
 ## Needs code
 - monster_toy: the entity that rises (PaintedConstruct giant / beast / knight) is not the toy fish; give it the toy look if it should stay after tick 20 (game_fish can serve).
@@ -33,9 +33,9 @@ temple_shuffle, initiative, dm_verdict, trap_squares: the zone method picks by r
 - docs/magic/pages15_batch6.md (nine pages are the mod's own, no canon), GameBook.java, pages15/Batch6.java
 
 ## Not happy with
-- game_board: at radius 16 the rim pieces are small from the middle of the board.
-- fog_of_war: low blocks with soft billows on the outer squares; movement unseen.
-- warp_tile: the gates hide behind the caster's body late in the leap; the two tiles carry it.
-- initiative (foe): the red ban cards are crowded seen from very close.
-- health_potion: still modest seen from far.
-- Nothing seen in the game; movement judged from five stills per drawing.
+- game_board: at radius 16 the rim is far from the pieces; small seen from the middle.
+- fog_of_war: the fog is flat soft cubes; movement unseen.
+- First person: several zones show only their near squares and rim at the bottom of the view.
+
+## Not seen
+Nothing was seen in the real game: only stills in the film tool (first person, from behind, from the front). Repo tests not run.
