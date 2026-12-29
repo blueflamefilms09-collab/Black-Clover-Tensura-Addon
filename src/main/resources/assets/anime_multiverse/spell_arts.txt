@@ -1613,11 +1613,11 @@ attribute_cut SPIKE_FX1=cast
 attribute_field SPIKE_FX2=zone! MAGIC_CIRCLE=hide SPIKE_FX1=hide
 attribute_domain SPIKE_FX3=zone*3:36 SPIKE_FX1=hide
 attribute_guard SPIKE_FX3=zone SPIKE_FX1=hide
-spike_eruption SPIKE_FX1=front:36 SPIKE_FX3=burst*2 !prop
-spike_wall SPIKE_FX2=front!:170 SPIKE_FX3=hide SPIKE_FX1=hide !prop
-spike_urchin SPIKE_FX1=cast SPIKE_FX3=burst*.75:24
+spike_eruption SPIKE_FX1=front:36 SPIKE_FX3=hide !prop
+spike_wall SPIKE_FX2=hide SPIKE_FX3=hide SPIKE_FX1=hide +front~b !prop
+spike_urchin SPIKE_FX1=hide SPIKE_FX3=burst*.75:24 +zone~b !prop
 spike_armor SPIKE_FX3=zone:400 SPIKE_FX1=hide
-spike_impaling_field SPIKE_FX2=zone!:100 SPIKE_FX3=burst*2 SPIKE_FX1=hide
+spike_impaling_field SPIKE_FX2=zone!:100 SPIKE_FX3=burst*2:9 SPIKE_FX1=hide
 spike_jab SPIKE_FX1=cast
 spike_vault SPIKE_FX2=front!:22 SPIKE_FX1=hide
 spike_lance SPIKE_FX1=cast

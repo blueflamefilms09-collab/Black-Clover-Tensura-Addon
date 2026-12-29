@@ -4,6 +4,8 @@ import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.prop.MagicPropEntity;
 import com.newuniverse.nusmp.prop.PropKind;
+import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -65,10 +67,12 @@ public final class SpikeSpells {
         Vec3 look = ShakudoKit.flatLook(p), side = new Vec3(-look.z, 0, look.x), centre = p.position().add(look.scale(3.2));
         float s = ShakudoKit.scaleFor(p, 1.0f);
         int made = 0;
-        for (int n = -3; n <= 3; n++) if (pillar(p, centre.add(side.scale(n * 1.2)), s, ShakudoKit.span(WALL_TICKS, p)) != null) made++;
+        int life = ShakudoKit.span(WALL_TICKS, p);
+        for (int n = -3; n <= 3; n++) if (pillar(p, centre.add(side.scale(n * 1.2)), s, life) != null) made++;
         if (made == 0) { GrimoireBook.fail(p, "The earth would not answer."); return false; }
         b.castCircle(p, 1.0f);
         VfxSpawn.send(p.serverLevel(), VfxShape.SPIKE_FX2, centre, centre.add(0, 1, 0), b.color, 30, 2.4f);
+        VfxSpawn.extra(p.serverLevel(), SpellArts.now(), SpellLooks.ZONE | SpellLooks.FRONT, null, centre, life, 2.4f);      // the new look stands as long as the pillars hurt
         return true;
     }
 
@@ -81,6 +85,7 @@ public final class SpikeSpells {
         u.setDeltaMovement(p.getViewVector(1f).scale(0.55));
         b.castCircle(p, 0.8f);
         b.vfx(p, VfxShape.SPIKE_FX1, start, start.add(p.getViewVector(1f).scale(8)), 14, 0.6f);
+        VfxSpawn.extra(p.serverLevel(), SpellArts.now(), SpellLooks.ZONE, u, u.position(), URCHIN_TICKS, 1);      // the new look flies with the urchin itself; its end ends it (ShakudoPropKit.Missile)
         return true;
     }
 
