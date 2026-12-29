@@ -1150,6 +1150,18 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - To wire (see `wiring.md`): the wind-up picture as one piece with its age, one release picture of 55 ticks without the two extra ones, size 4 (boss 14), flash behind the flashing-effects setting.
 - Question for the owner: should the cube pull everyone inside to its middle? Today whoever stands at the edge ends up outside the closed cube.
 
+## Salamander rebuilt, big and small (29 Dec; a drawing, waits for the owner's yes)
+- `previews/salamander_big.jpg`, `salamander_small.jpg`, `salamander_moves.mp4`; sources and finished game files in `drafts/salamander/` (`all.sh` rebuilds, `out/` = files for the mod). Cubes placed and shadows baked by a script running in Blender, on the parts of Veldanava's dragon; not modelled by hand.
+- Faces near, with fire: big 638 -> 980, small 502 -> 693. Files smaller than today's.
+- To wire: face counts in FireCastLod and its tests, FRAME_QUADS with several dragons, the mouth point (new mouth 0.6 block higher idle, 0.5 lower mid-breath), call `look_round`, swap the five mood plates, setting for the old look. The Great Spirit entity (`spirit_salamander*`) keeps its old look for now.
+
+## Yami's Black Blade Shadow Strike redone, Curse with bandages (29 Dec; drawings, wait for the owner's yes)
+- `previews/epic_yami_shadow_strike.mp4`, draft `drafts/magic_epic/yami2/` (2,227 faces): sinks into the shadow, rises behind the foes, draws and cuts, the picture blinks in two colours and splits, the wound closes with the click of the sheath. Only the name is known from the story.
+- `previews/epic_curse_bandages.mp4`, draft `drafts/magic_epic/curse2/` (2,226 faces): bandages with black and red runes, marked hand, no cape.
+- To wire: the server turns the player round at about tick 6 of the dash; darkening, blink, split and the closing ground as screen effects, each with a client off switch; foes are not really cut in the game.
+- Which Yami pages cut space: Dimension Slash (as approved), Equinox (full), Shadow Strike (.6), Iai (.5). Black Hole and Black Moon only bend the picture. No proof in the story for the armour of Dark Cloak and the mantle of Gloom Cloak (for the owner).
+- Salamander, second draft (same day): forked antlers with gold tips, gold-edged plates, shaped legs, thinner tail on the small one, fire deep orange. `previews/salamander_{big,small,daylight}_2.jpg`; `drafts/salamander/out/` holds the new files. Faces near with fire and face: big 1,004, small about 700. To wire as well: FireCastDraw must draw the fire on the TRANSLUCENT layer at full brightness (with today's ADDITIVE layer it turns pale against the sky). `salamander_moves.mp4` still shows the first draft.
+
 ## Right click and sneak + right click of the weapons (`item/WeaponClicks`)
 - **FIXED for all magic weapons at once.** Causes and the table per weapon: `weapon_clicks.md`. Main one: with your own grimoire in the off hand the right click did nothing; and the sneak technique was locked while the first one recharged.
 - Setting `weaponClicks.reliable` (`weapon-clicks-server.toml`, false = the old way). Admin `/multiverse weaponclick check|reset <player>`. Self-test `weaponclick.rules`. Not seen in a game.
