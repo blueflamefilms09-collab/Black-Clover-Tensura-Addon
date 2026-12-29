@@ -242,6 +242,19 @@ effigy_curse CURSE_FX3=hide +slope@16>:52
 aufwachen_dachs CURSE_FX1=hide CURSE_FX3=hide +slope@16>:50
 curse_epidemic CURSE_FX2=front CURSE_FX1=hide CURSE_FX3=hide
 ash_absorbing_formation CURSE_FX1=hide +zone*12:100
+curse_workers_neighbor CURSE_FX1=hide +slope@18>:120
+sekke_poison_lizard CURSE_FX1=hide CURSE_FX3=hide +slope@22>:74
+dwelling_poison_cloud CURSE_FX3=hide CURSE_FX2=zone:160 +slope@16:36
+curse_strike CURSE_FX1=hide +slope@22>:30
+hex_needle CURSE_FX1=hide CURSE_FX3=hide +slope@24>:46
+wasting_touch CURSE_FX1=hide +slope@3>:48
+jinx CURSE_FX3=hide +slope@16>:62
+cursed_step CURSE_FX1=run:84 CURSE_FX2=hide
+hex_aegis CURSE_FX2=zone CURSE_FX3=hide
+plague_wind CURSE_FX1=hide +slope@8:44
+hex_swarm CURSE_FX1=hide +slope@16:62
+rotting_ground CURSE_FX2=zone*3:112! +slope@16:44
+ultimate_curse CURSE_FX2=hide CURSE_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
 @ mist book_mist
 mist_veil MIST_FX2=zone:30
 mist_step MIST_FX1=cast:18
