@@ -1,6 +1,6 @@
 # Which effects of a page are drawn as that spell's own art (vfx/SpellArts.java). @ <art> <book>, then: <page> <SHAPE>=<cast|zone|burst|hide>[*scale] ...
 @ ice book_ice
-frost_lance ICE_FX1=hide +cast@24>:36 !shot
+frost_lance ICE_FX1=hide +cast@24>:45 !shot
 ice_prison ICE_FX2=zone:+14 ICE_FX3=hide
 frost_ball ICE_FX3=hide +cast@24>:38 !shot
 frozen_ground ICE_FX2=zone MAGIC_CIRCLE=hide
@@ -11,7 +11,7 @@ dissolve ICE_FX3=zone*5:38 WATER_RING=hide
 crystal_ice_shield ICE_FX2=zone*2.4 ICE_FX3=hide
 ice_funeral ICE_FX3=zone*3.1:46
 ice_slicer ICE_FX1=hide ICE_FX3=hide +cast@24>:40
-ice_needle ICE_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@20>:32
+ice_needle ICE_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@20>:43
 jotunns_ice_floe ICE_FX2=zone:44 ICE_FX3=hide
 cage_of_infinite_hail ICE_FX2=zone MAGIC_CIRCLE=hide
 endless_ice_fangs ICE_FX3=hide +run@10>:46

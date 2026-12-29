@@ -27,4 +27,10 @@ abstract class MagicArt {
 
     /** Round 0,0,0, the middle of a body; the ground is about one block lower. {@code p} 1 reaches two and a half blocks. */
     boolean burst(MagicMesh m, int spell, float t, float dur, float p) { return false; }
+
+    /** What a flying clod or splinter is multiplied with: 0 within two blocks of the camera, whole from three on, so that debris never fills the picture. */
+    static float debris(MagicMesh m, float x, float y, float z) {
+        float a = x - m.eye(0), b = y - m.eye(1), c = z - m.eye(2);
+        return MagicMesh.clamp((float) Math.sqrt(a * a + b * b + c * c) - 2);
+    }
 }

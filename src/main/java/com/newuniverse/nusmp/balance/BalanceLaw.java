@@ -160,6 +160,9 @@ public final class BalanceLaw {
         return true;
     }
 
+    /** An admin shows a page: the last control spell does not stand in its way. */
+    public static void endControl(LivingEntity caster) { caster.getPersistentData().remove(ICD); }
+
     public static int controlCooldownLeft(LivingEntity caster) {
         return (int) Math.max(0, caster.getPersistentData().getLong(ICD) - caster.level().getGameTime());
     }

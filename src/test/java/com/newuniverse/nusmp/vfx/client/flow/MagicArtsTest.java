@@ -79,7 +79,7 @@ class MagicArtsTest {
         assertTrue(lance.more().get(0).body() && !lance.more().get(0).level() && lance.more().get(0).blocks() == 24);
         assertTrue(fangs.more().get(0).level());
         SpellArts.Use held = prison.uses()[com.newuniverse.nusmp.vfx.VfxShape.ICE_FX2.ordinal()];
-        assertEquals(74, held.lasts(60)); assertEquals(36, lance.more().get(0).lasts(20)); assertEquals(18, new SpellArts.Use(0, 1, 0, false, -1, false, false, SpellArts.Use.CAST).lasts(18));
+        assertEquals(74, held.lasts(60)); assertEquals(45, lance.more().get(0).lasts(20)); assertEquals(18, new SpellArts.Use(0, 1, 0, false, -1, false, false, SpellArts.Use.CAST).lasts(18));
         SpellArts.Use coffin = row("ultimate_ice").more().get(0);
         assertTrue(!coffin.due(135, 170) && coffin.due(136, 170) && coffin.due(0, 20), "34 ticks before the release, at once if the wind-up is shorter");
         assertTrue(!lance.more().get(0).due(500, 100), "sent with the cast of its page, never by a wind-up");

@@ -198,7 +198,7 @@ spread = wings * (1 + 0.03f * sin(t * 0.3f)); float shut = 1 - spread, beat = (0
         float b = a * 0.7f + i, ux = cos(a) * cos(b), uy = sin(b), uz = sin(a) * cos(b);
         m.point(x - ux * s, y - uy * s, z - uz * s, s * 0.62f, alpha(i % 4 == 0 ? LEAFY : i % 4 == 1 ? 0xFFB8C23A : GREEN, on)); m.point(x + ux * s, y + uy * s, z + uz * s, s * 0.62f, alpha(i % 4 == 0 ? PALE : i % 4 == 1 ? 0xFFE6DE6A : LEAFY, on)); m.blade(LEAF, false, 1, 0, sin(a + i), cos(a * 1.3f), cos(b + 1));
     }
-    private static void clod(MagicMesh m, float x, float y, float z, float s, float a, int i) { int j = 1 + i % 5; PaintFigure.bend(j, a, a * 0.7f + i, a * 0.4f); TURF.part(m, j, x, y, z, s / 16); }
+    private static void clod(MagicMesh m, float x, float y, float z, float s, float a, int i) { s *= debris(m, x, y, z); if (s < 0.01f) return; int j = 1 + i % 5; PaintFigure.bend(j, a, a * 0.7f + i, a * 0.4f); TURF.part(m, j, x, y, z, s / 16); }
 
     // ------------------------------------------------------------------ Spirit Storm
     private static final float PALM = 8.6f;

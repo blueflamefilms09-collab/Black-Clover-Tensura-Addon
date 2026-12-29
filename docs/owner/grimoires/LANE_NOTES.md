@@ -1270,3 +1270,8 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - JAR: about 196 KB (picture 124, class 54, models 21). NETWORK: one small packet more per cast on 6 pages, two for the Ultimate; no entity, nothing per tick.
 - KNOWN: the plain sword of the five Slicing Wind Emperor pages is drawn beside the item in the player's hand; Wintry Wind and Cutting Breeze are drawn along the look, a homing blade may bend off; Whirlwind stands 60 ticks also on a boss that is held shorter.
 - ADMIN: `/anime_multiverse grimoire show <player> wind <page>` with the switch on; `/multiverse ultimatetest ultimate_wind 100`. Pictures: `[shot-trio] [trio:new_|was_]`. Test `MagicArtsTest`. Not seen in a game.
+## Repairs after the first real pictures of Ice (still switched off)
+- Endless Ice Fangs: the upper jaw is deep blue ice with a white rim, no longer a black cut-out. Frost Lance and Ice Needle: the ice on the foe is a third larger and breaks at tick 30, not 21.
+- RULE FOR ALL NEW LOOKS: clods, cubes and broken ice are not drawn within two blocks of the camera and grow to full size at three (`MagicArt.debris`). In Ice and Wind now, in every magic that follows.
+- `/anime_multiverse grimoire show` was refused for a second control spell within 12 s, although it promises "no cooldown" (that is why Ice Prison was missing in one take): it clears that wait first (`BalanceLaw.endControl`). Real casts keep it.
+- Pictures: Frozen Ground, Cage of Infinite Hail and Jotunn's Ice Floe are aimed at the foe's feet. `[trio:cast:wind|back:wind]` picks one magic. Not seen in a game yet.
