@@ -66,3 +66,61 @@ Rest of the body after every hard blow: 10 % too far, swings back within about 3
 | 11.5-20 | stays down | on the hilt | low | lunge | rolls to the horizon |
 | 20-30 | comes up, flick | to the sheath | upright | closer | |
 | 30-38 | sheathes; at 38 the cut closes | sheath | | together | plain click, 38 |
+
+
+## black_blade - level, left to right (40 ticks, cut at 14)
+| tick | right arm and blade | left arm | body | legs | sound mark |
+|---|---|---|---|---|---|
+| 0-3.2 | draws, blade across before the chest | leaves the sheath | upright | step | draw, 1 |
+| 4.4-9.4 | holds it still | palm strokes from the guard to the point; behind it the steel is black | turns in a little | small | low hiss along the steel |
+| 9.4-10.6 | | hand thrown open past the point | | | the dark shoots out, 10 |
+| 10.6-12.9 | wound up far to the left | forward for balance | 49 deg to the left | wide | |
+| 12.9-14.5 | level cut from left to right | thrown back | 43 deg to the right | full step | one wide cut, 14 |
+| 22-29 | blade sinks beside him, **stays long, not sheathed** | hangs | upright | closer | |
+
+## avidya_wild_slash - six ways (42 ticks; 4, 7, 10, 13, 16, 19)
+Every three ticks one cut, from one end of its way to the other: high left > low right, low right > high left, up the left side, up steeply, down across, last one straight down with full weight. Shoulders swing 43 deg each time to the other side, the front foot changes long and short. Left arm out for balance. 25-30 breath out, 30-38 sheathes, click at 38. Sound: six cuts, no two at the same pitch, the last one deep.
+
+## dark_cloak - point down, both hands (66 ticks in the film; put on at 7, taken off at 44)
+| tick | right arm and blade | left arm | body | legs | sound mark |
+|---|---|---|---|---|---|
+| 0-3 | draws, turns the point down | free | upright | step | draw, 1 |
+| 3-5.6 | lifts it high, point down | second hand on the hilt | leans back 7 deg | | breath |
+| 5.6-7.2 | drives it into the ground | on the hilt | bends 19 deg over it | knees give | dull stroke, 7 |
+| 7.2-20 | holds on; ink climbs: legs 8.5, body 11, arms 14, hood 17 | on the hilt | 16 deg | firm | wet tearing, plates close one after another 13-24 |
+| 20-23 | tears it out, down to the right | spreads | opens | wide | cape falls open, 23 |
+| 23-42 | waits (**in the game: free to move; the armour stays**) | | | | |
+| taking off 44-55 | sword upright before him, everything runs back into it; hood first, boots last | hangs, then to the sheath | upright | | the same tearing backwards |
+| 55-62 | sheathes | sheath | | together | click, 62 |
+
+## deep_black_blade - dragged from behind, both hands, upwards (44 ticks, cut at 13.2)
+| tick | right arm and blade | left arm | body | legs | sound mark |
+|---|---|---|---|---|---|
+| 0-3.6 | draws, lets the point fall behind him | | 26 deg to the right | step | draw, 1 |
+| 3.6-12 | drags it through the grass, it grows heavier | comes to the hilt | 57 deg turned, bent 26 deg | deeper and deeper | scraping, getting deeper |
+| 12-13.7 | from the ground up over the head | on the hilt | snaps open, 9 deg back | rises | the ground bursts, 13 |
+| 19-25 | lets it fall over the right shoulder | lets go | upright | closer | heavy thud, 25 |
+| 25-44 | **stays on the shoulder, not sheathed** | hangs | | | |
+
+## dark_cloaked_afterimage - reverse grip, right to left in passing (34 ticks, 5)
+| tick | right arm and blade | left arm | body | legs | sound mark |
+|---|---|---|---|---|---|
+| 0-2.6 | draws, turns the hilt in the fist, blade along the forearm | forward | 26 deg bent | wide | draw, 1 |
+| 2.6-4.4 | blade back | forward | 34 deg, 49 deg turned | lowest | silence |
+| 4.4-5.6 | hook from right to left while he runs through | back | 46 deg the other way | flying step | short hiss, 5 |
+| 5.6-11 | stays out | back | low | wide | the doubles cut at 8.2, 10.6, 13 |
+| 11-15 | turns the sword over again, flick | hangs | upright | closer | |
+| 20-28 | sheathes | sheath | | together | click, 28 |
+
+## dark_cloaked_crossing_slash - two cuts and a turn (34 ticks; 4.6 and 9)
+| tick | right arm and blade | left arm | body | legs | sound mark |
+|---|---|---|---|---|---|
+| 0-3.4 | draws up to the left shoulder | across | 40 deg to the left | step | draw, 1 |
+| 3.4-5 | down to the lower right | thrown back | 40 deg to the right | long step | first cut, 4.6 |
+| 5-8.6 | goes round with it, up over the head | close to the body | **once round on the heel** | narrow | cloth, wind |
+| 8.6-9.6 | down to the lower left | back | lands low, 19 deg | full lunge | second cut, 9, and the air bursts |
+| 15-18 | up, flick | | upright | closer | |
+| 22-30 | sheathes | sheath | | together | click, 30 |
+
+## Changed on the first six
+From his own eyes the hand with the sword goes down to the right right after the cut (avidya_slash 5, wild 19.5, afterimage 5.4, crossing 9.4, deep 14.4) and is back 13 ticks later. Third person is unchanged.

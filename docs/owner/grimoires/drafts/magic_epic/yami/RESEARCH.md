@@ -12,6 +12,12 @@ Search order: English wiki, then the Japanese one. **Both wikis (and the Tales o
 | black_moon | canon (ep. 163) | Mana Zone pressed into one small black ball that pulls like a black hole and lifts what is heavy [1]; in the clip pictures a small hard plain black disc straight above Yami, black specks, orange sky | disc above him, specks, floating stones taken over; the torn strands and the sword on the shoulder are own; **no orange sky** (light rule, Yami purple) |
 | death_thrust | canon (ep. 166) | the katana drawn back, Mana Zone gathered in one point, a thrust "like a cannon" through the chest [2]; in the clip picture a black ball at the sword's tip and level speed lines | taken over: ball at the tip, lines, hole; the torn blades round the shot are own |
 | black_hole | canon | catches the light whip and the one who holds it, then the big cut follows [3] | close to Yami, eats arrows of light; the bursting end is own |
+| black_blade | canon | the dark is laid round the katana and makes the blade longer; the Chinese fan encyclopedia puts it at chapter 49, an English fan page at chapter 51 [6][7] | blade that grows taken over; the palm that strokes the steel black, and the half circle in the grass: own |
+| avidya_wild_slash | canon | the coated sword swung without order, many Avidya cuts at once; used against two elves, chapter 168 [6]; Japanese name 闇纏・無明乱れ斬り known from a game [8] | wild swing and many cuts taken over; the six ways, each other: own |
+| dark_cloak | original (only the prefix "Dark Cloaked" is canon) | he coats body and blade in the dark [repo notes] | the armour is the mod's own (17 parts dark_arm_*, unchanged); how it is called out of the ground: own |
+| deep_black_blade | **not confirmed**, treated as original | nothing found | dug out of the ground, two hands, upwards: own |
+| dark_cloaked_afterimage | original | - | three black doubles that finish the cut late: own |
+| dark_cloaked_crossing_slash | original | - | two cuts and a turn on the heel: own |
 | dimension_slash_equinox | canon name | first shown about ep. 151 (**sources disagree**); only a weak fan source says "wider area" | half the picture is night, half is day: own, from the word equinox; the wall to the horizon: own |
 
 ## Not confirmed
@@ -23,4 +29,8 @@ Avidya Slash and Equinox: exact look and movement. Colour of the edges in the ma
 3. comicbook.com on Yami against Licht
 4. en.wikipedia.org, Yami Sukehiro; renote.net/articles/14074 (Japanese: gravity-like dark laid on the sword)
 5. ../hq_dark/RESEARCH.md
+6. otakusnotes.com/power-of-yami-sukehiro-explained-in-black-clover (search summary)
+7. zh.moegirl.org.cn, Yami Sukehiro (search summary)
+8. aselia.fandom.com, game page on Yami Sukehiro (search summary)
+The English wiki (blackclover.fandom.com) answers HTTP 402; no Japanese list with these pages was found. 6-8 were read as search summaries only, not page by page.
 Pictures in ref/ are for study only.

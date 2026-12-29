@@ -9,9 +9,9 @@ final class HqYamiInk {
     private HqYamiInk() {}
     static final int BLACK = 0xFF020103, INK = 0xFF0B0710, GREY = 0xFF3A3340, VIOLET = 0xFF6A3AA8, PALE = 0xFFE9DCFF, GLOW = 0xFF7A2BE8, DEEP = 0xFF2E0F5C, EARTH = 0xFF4A3322, TURF = 0xFF3E5A26, STONE = 0xFF6E6A70;
     static final float TAU = 6.2832f;
-    static float ly, lz, ny, nz, px, py, pz, ps, FLOOR = -1.44f;
+    static float YAW, ly, lz, ny, nz, px, py, pz, ps, FLOOR = -1.44f;
     /** The way of the blade through the picture: 0 = left to right, a quarter turn = upwards. */
-    static void way(float roll) { ly = sin(roll); lz = cos(roll); ny = cos(roll); nz = -sin(roll); }
+    static void way(float roll) { YAW = 0; ly = sin(roll); lz = cos(roll); ny = cos(roll); nz = -sin(roll); }
     static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
     private static final float[] D = new float[24 * 4]; private static final int[] DC = new int[24]; private static int dots;
     /** One point of a stroke, and then the stroke (what fades gets thinner, never see-through): it always turns its flat side to the viewer, and its edge is hard, as if cut out of paper. */
@@ -22,7 +22,7 @@ final class HqYamiInk {
     }
     static int edge(int o) { return o == 0 ? GLOW : o == 1 ? PALE : BLACK; }
     /** What would lie under the ground is laid onto it, along the line from the eyes of the one who looks: the cut runs on through the ground, one straight line for every viewer. */
-    static void put(float x, float w, float d) { px = x; py = ly * w + ny * d; pz = lz * w + nz * d; ps = 1; float[] c = HqYamiHand.cam; if (py < FLOOR && c[1] > FLOOR + 0.2f) { ps = (FLOOR - c[1]) / (py - c[1]); px = c[0] + (px - c[0]) * ps; pz = c[2] + (pz - c[2]) * ps; py = FLOOR; } }
+    static void put(float x, float w, float d) { px = x; py = ly * w + ny * d; pz = lz * w + nz * d; ps = 1; if (YAW != 0) { float a = px; px = a * cos(YAW) - pz * sin(YAW); pz = a * sin(YAW) + pz * cos(YAW); } float[] c = HqYamiHand.cam; if (py < FLOOR && c[1] > FLOOR + 0.2f) { ps = (FLOOR - c[1]) / (py - c[1]); px = c[0] + (px - c[0]) * ps; pz = c[2] + (pz - c[2]) * ps; py = FLOOR; } }
     static void node(MagicMesh m, float x, float w, float d, float u, float v, int c) { put(x, w, d); m.node(px, py, pz, u, v, c); }
     static void point(MagicMesh m, float x, float w, float d, float half, int c) { put(x, w, d); pt(px, py, pz, half * ps, c); }
     /** One hair of the brush: a dry black line from a to b along the cut, {@code d} off its middle; thin at both ends. */
@@ -65,7 +65,7 @@ final class HqYamiInk {
 
     /** A slab of turf as big as a block, thrown up by its inner edge: hinge at {@code z0}, small squares of green on top, earth below. */
     static void slab(MagicMesh m, float x, float z0, float side, float l, float w, float tilt, int i, float left) {
-        float c = cos(tilt), s = sin(tilt), th = 0.30f * w + 0.10f, y0 = -1.47f;
+        float c = cos(tilt), s = sin(tilt), th = 0.30f * w + 0.10f, y0 = FLOOR - 0.03f;
         for (int a = 0; a < 2; a++) for (int b = 0; b < 2; b++) { quad(m, x, z0, side, l, c, s, y0, a - 1, a, w * b / 2, w * (b + 1) / 2, 0, 0, alpha(blend(0xFF2C4419, 0xFF5C8236, rnd(i * 4 + a * 2 + b, 85)), left)); }
         quad(m, x, z0, side, l, c, s, y0, -1, 1, w, w, 0, -0.3f * th, alpha(0xFF46682A, left)); quad(m, x, z0, side, l, c, s, y0, -1, 1, w, w, -0.3f * th, -th, alpha(blend(0xFF3A2718, 0xFF5C412B, rnd(i, 86)), left));
         for (int a = -1; a <= 1; a += 2) quad(m, x, z0, side, l, c, s, y0, a, a, 0, w, 0, -th, alpha(0xFF3A2718, left));
@@ -106,6 +106,14 @@ final class HqYamiInk {
         for (int o = 0; o < 3; o++) { for (int i = 0; i <= 18; i++) for (int j = 0; j <= 1; j++) { float f = i / 18f, k = mix(a, b, f), fat = sin(3.1416f * (float) Math.pow(f, 1.5f)) * (0.85f + 0.3f * rnd(i, 91)) * fatness, out = R + (o == 0 ? 0.14f : o == 1 ? 0.045f : 0) * fat, r = j == 0 ? out : out - (1.5f + 0.25f * rnd(i, 92)) * fat * (1 - 0.8f * gone), w = sin(k) * r; m.node(0.15f + cos(k) * r - 0.01f * o, y0 + ly * w, lz * w, 0.5f, 0.5f, edge(o)); } m.net(SOFT, false, 2); }
         for (int i = 0, n = m.some(8, 4); i < n; i++) { float r = R * (0.62f + 0.42f * rnd(i, 93)), e = b - 0.3f * rnd(i, 94), s = mix(a, e, 0.25f * rnd(i, 95)); for (int q = 0; q <= 8; q++) { float k = mix(s, e, q / 8f), w = sin(k) * r; pt(0.15f + cos(k) * r, y0 + ly * w, lz * w, 0.045f * sin(3.1416f * q / 8f), alpha(i % 4 == 0 ? GLOW : BLACK, 1 - gone)); } hard(m); }
     }
+    /** The ground gives way: one long crooked crack that runs past the middle, two or three short ones that leave it at uneven places, and broken pieces of turf along it. a = its direction, grow and old 0..1. */
+    static void crack(MagicMesh m, float X, float Z, float r, float a, float grow, float old, int salt) {
+        if (grow <= 0 || old <= 0) return; float ca = cos(a), sa = sin(a);
+        for (int o = 0; o < 2; o++) for (int l = 0; l < 4; l++) { float from = l == 0 ? 0 : 0.22f + 0.24f * l - 0.10f * rnd(l, salt), L = l == 0 ? 1 : (l == 2 ? 0.52f : 0.17f + 0.10f * rnd(l, salt + 1)), side = l == 2 ? -1 : 1, turn = l == 0 ? 0 : side * (0.6f + 0.4f * rnd(l, salt + 2)), g = l == 0 ? grow : clamp(grow * 2 - 1); if (g <= 0) continue; int n = l == 0 ? 14 : 6; float u0 = r * (from * 1.55f - 0.62f), v0 = bent(from, r, salt);
+            for (int i = 0; i <= n; i++) { float f = i / (float) n * g, u = l == 0 ? r * (f * 1.55f - 0.62f) : u0 + r * L * f * cos(turn), v = l == 0 ? bent(f, r, salt) : v0 + r * L * f * sin(turn) + 0.10f * r * L * (rnd(i, salt + 3 + l) - 0.5f) * Math.min(1, i), w = old * ((l == 0 ? 0.15f : 0.09f) * (0.35f + 1.1f * rnd(i, salt + 8 + l)) * smooth(f * (l == 0 ? 6 : 99) + 0.1f) * (1 - (float) Math.pow(i / (float) n, 3)) + (o == 0 ? 0.035f : 0)); m.node(X + ca * u - sa * (v - w), FLOOR - 0.012f + 0.005f * o, Z + sa * u + ca * (v - w), 0.5f, 0.5f, o == 0 ? DEEP : BLACK); m.node(X + ca * u - sa * (v + w), FLOOR - 0.012f + 0.005f * o, Z + sa * u + ca * (v + w), 0.5f, 0.5f, o == 0 ? DEEP : BLACK); } m.net(SOFT, false, 2); }
+        for (int i = 0, n = m.some(11, 6); i < n; i++) { float f = 0.06f + 0.86f * rnd(i, salt + 14), q = clamp((grow - f) * 5); if (q <= 0) continue; float s = i % 2 * 2 - 1, u = r * (f * 1.55f - 0.62f), w = 0.10f + 0.24f * rnd(i, salt + 15) * rnd(i, salt + 16), v = bent(f, r, salt) + s * (0.16f + w); turn = a + 0.8f * (rnd(i, salt + 17) - 0.5f); slab(m, X + ca * u - sa * v, Z + sa * u + ca * v, s, 0.10f + 0.20f * rnd(i, salt + 18), w, (0.12f + 0.55f * rnd(i, salt + 19)) * ease(q) * old, i, old); }
+    }
+    private static float bent(float f, float r, int salt) { float x = f * 9; int i = (int) x; return r * (0.16f * (mix(rnd(i, salt + 20), rnd(i + 1, salt + 20), x - i) - 0.5f) + 0.10f * sin(f * 3.1f)); }
     /** Turf and earth thrown up at a place: v = how hard, along (dx, dz) and to all sides. They fall back and stay lying. */
     static void thrown(MagicMesh m, float t, float x, float z, float v, float dx, int many, int salt, float left) {
         if (t <= 0 || left <= 0) return; for (int i = 0, n = m.some(many, many / 2); i < n; i++) { float a = TAU * rnd(i, salt), u = v * (0.4f + 0.7f * rnd(i, salt + 1)), s = 0.05f + 0.13f * rnd(i, salt + 2) * rnd(i, salt + 3), fly = Math.min(t, u * 62), y = Math.max(FLOOR + s * 0.7f, FLOOR + u * t * 1.3f - 0.024f * t * t); clod(m, x + (cos(a) * 0.5f * u + dx * u) * fly, y, z + sin(a) * 0.5f * u * fly, s, y > FLOOR + s ? t * 0.35f + i : i, i % 3 == 0 ? TURF : i % 3 == 1 ? EARTH : STONE, left); }
