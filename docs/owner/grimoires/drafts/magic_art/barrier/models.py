@@ -3,6 +3,7 @@
 import sys; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender')
 import numpy as np, spell_lib
 from spell_lib import *
+import spell_lib; spell_lib.K = 0.7
 spell_lib.K = 1
 for k, c in {'vdark': '0B0314 190828 2A1048 3E1A66 562882', 'vmid': '2A1260 46229A 6A3FC0 9262DE B68AF0 DCC4FF',
              'vlight': 'B470E8 D690FA E9A0FF F6D0FF FBE8FF FFFFFF', 'vbone': '6A5A70 9C8AA0 CDBCD0 EDE2EE FFFAFF', 'vred': '3A0420 70083A AE1460 E02C8C FF70C0 FFB8E4'}.items():
@@ -77,3 +78,13 @@ for s in (-1, 1):
         plate(b, x, 8, s * 14, 6, h * .5, 3); plate(b, x, 8 + h * .5, s * 14, 3.6, h * .32, 3); lit(b, x, 8 + h * .82, s * 14, 2, h * .24, 2)
     plate(b, s * 14, 8, 0, 3, 8, 6); plate(b, s * 14, 16, 0, 3, 5, 3.6); lit(b, s * 14, 21, 0, 2, 3, 2)
 finish(sys.argv[1], 'magic_kit_draft', 512)
+import numpy as np
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from sheet import Sheet, metal
+def silk(u, e, R):
+    q = e + .10 * np.sin(u * 5 + 1) + .04 * np.sin(u * 11); o = np.zeros(e.shape + (3,)); o[:] = R[2]
+    for lo, k in ((-.6, 3), (.05, 4), (.62, 5)): o[q > lo] = R[k]
+    o[np.abs(q + .2) < .07] = R[1]; o[np.abs(q - .42) < .05] = R[5]; o[np.abs(u) > .88] = R[1]; return o
+s = Sheet(sys.argv[1] + '/magic_kit_draft.png')
+s.env(0, silk, '1A0840 34147A 541FB0 7A3CE0 A868F8 D0A8FF'); s.env(1, silk, '5A24B0 8244E0 A870FA C8A0FF E4CCFF FFFFFF'); s.env(2, silk, '701060 A82090 E040BC F878D8 FFB0EC FFE4F8'); s.env(3, silk, 'C8B0F0 DCC8FA ECDEFF F8F0FF FFFFFF FFFFFF')
+own = np.full((32, 32, 4), 255.); own[..., :3] = (170, 170, 170); own[2:30, 2:30, :3] = (236, 236, 236); own[5:27, 5:27, :3] = (255, 255, 255); own[13:19, 13:19, :3] = (214, 214, 214)
+s.tiles(own); s.smear('541FB0 7A3CE0 A868F8 E4CCFF FFFFFF'); s.save()
