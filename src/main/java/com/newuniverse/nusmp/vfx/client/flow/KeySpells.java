@@ -305,7 +305,7 @@ final class KeySpells extends MagicArt {
     }
     private static void door(MagicMesh m, float t, float dur, float r) {
         float up = ease(clamp(t / 4)), open = ease(clamp((t - 3) / 5)) * (1 - smooth(clamp((t - dur + 10) / 6))), sink = smooth(clamp((t - dur + 5) / 5)), s = 0.078f, y = G - 2.7f * (1 - up) - 2.7f * sink; boolean own = own(m, 0.2f, 0);
-        float x = own ? 1.5f : 0.35f; DOOR.bend(1, 0, open * 105, 0); DOOR.bend(2, 0, -open * 105, 0); place(m, DOOR, x, Math.max(G - 2.6f, y), 0, 0, 0, -1, 0, 1, 0, s, WHITE);
+        float x = own ? 2.4f : 0.35f; DOOR.bend(1, 0, open * 105, 0); DOOR.bend(2, 0, -open * 105, 0); place(m, DOOR, x, Math.max(G - 2.6f, y), 0, 0, 0, -1, 0, 1, 0, s, WHITE);
         if (open > 0.05f && !own) { keyhole(m, x + 0.06f, G + 1.0f, 0, -1, 0, 0.9f * open, 1, t * 0.4f, 0, -1); pool(m, x + 0.12f, G + 1.1f, 0, -1, 0, 0, 0.72f * open, t * 0.3f, 0, WHITE); }
         twist(m, x, G + 0.05f, 0, 0, 1, 0, 1.15f, t * 0.3f, 4.5f * up * (1 - sink), 0.05f, 1); ringDust(m, x, 0, 1.0f, t, 10, 8, 3); if (t < dur - 6) grains(m, x - 0.1f, G + 0.2f, -0.6f, x - 0.1f, G + 2.0f, 0.6f, t, 10, 0.09f, 9); scar(m, x, 0, 0.9f, t, 1 - sink, 5, 4);
     }

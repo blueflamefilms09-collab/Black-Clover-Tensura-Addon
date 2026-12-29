@@ -161,6 +161,7 @@ final class SoundSpells extends MagicArt {
      * {@code star} points in the lip, {@code spike} deep.
      */
     private static void bell(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float r0, float r1, float sweep, float amp, float many, float ph, int star, float spike, int salt) {
+        if (G < -1.2f && dx > 0.7f && own(m, 0, 0)) { float k = 0.45f + 0.55f * clamp((x - 2) / 6); r1 *= k; r0 = r1 * 0.9f; sweep *= 0.25f; amp *= 0.3f; spike *= 0.4f; }
         axes(dx, dy, dz); int c = star > 0 ? star * 2 : m.some(24, 12), rows = m.detail() > 0.6f ? 7 : 5;
         for (int j = 0; j < rows; j++) { for (int i = 0; i <= c; i++) { float a = TAU * (i % c) / c + salt, q = mix(hair(i % c, salt), 1, j / (rows - 1f)), up = star > 0 ? (i % 2 == 0 ? spike * (0.5f + 0.7f * rnd(i % c, salt)) : -0.35f * spike) * q * q : 0, r = mix(r0, r1, q) * (1 + up), o = -sweep * q * q * (1 + 0.5f * up) + amp * sin(q * many * TAU - ph) * (0.35f + 0.65f * q), u = cos(a) * r, v = sin(a) * r; put(x + DX * o + AAX * u + BBX * v, y + DY * o + AAY * u + BBY * v, z + DZ * o + AAZ * u + BBZ * v); } }
         skin(m, c + 1, true, 0.03f + 0.035f * r1, r0 > 0.1f ? 0.02f + 0.02f * r1 : 0, WHITE, salt);
@@ -191,7 +192,7 @@ final class SoundSpells extends MagicArt {
     // ------------------------------------------------------------------ Sonic Bolt: the flying fork drags its own note behind it
     private static void bolt(MagicMesh m, float t, float dur, float len) {
         float head = 0.9f + 2.4f * t, over = Math.max(0, head - len); TEAR = smooth((t - dur + 3.5f) / 3.5f);
-        for (int i = 0; i < 5; i++) { float x = head - 0.9f - 2.1f * i - over * 0.4f, age = i * 0.9f; if (x < 0.8f || x > len) continue; float r = 0.42f + 0.26f * age, k = 0.25f + 0.75f * smooth((x - 0.8f) / 5), y = HY * (1 - x / len), z = HZ * (1 - x / len); MAT = 0; bell(m, x, y, z, 1, 0, 0, r * 0.45f * k, r * k, 0.55f + 0.12f * i, 0.13f, 1.5f, t * 1.6f + i, 0, 0, i + 2); }
+        for (int i = 0; i < 5; i++) { float x = head - 0.9f - 2.1f * i - over * 0.4f, age = i * 0.9f; if (x < 0.8f || x > len) continue; float r = (0.42f + 0.26f * age) * (own(m, 0, 0) ? 1.7f : 1), k = 0.25f + 0.75f * smooth((x - 0.8f) / 5), y = HY * (1 - x / len), z = HZ * (1 - x / len); MAT = 0; bell(m, x, y, z, 1, 0, 0, r * 0.45f * k, r * k, 0.55f + 0.12f * i, 0.13f, 1.5f, t * 1.6f + i, 0, 0, i + 2); }
         float tail = Math.max(HX + 0.3f, head - 11); if (head > 2.5f) trace(m, tail, HY * (1 - tail / len), HZ, Math.min(len, head - 0.8f), 0, 0, 0.34f, t * 1.5f, 0.035f, 30, 4);
         float e = t * 1.2f; TEAR = clamp((e - 2) / 3); if (e < 5) bell(m, HX + 0.5f + 0.25f * e, HY, HZ, 1, 0, 0, 0.10f + 0.05f * e, 0.22f + 0.11f * e, 0.2f, 0.05f, 1, e, 0, 0, 9); TEAR = 0; bits(m, HX + 0.5f, HY, HZ, 0.9f, 0, 0, t, 6, 10, 0.24f, 0.6f, BLUE, PALE, 4);
     }
@@ -233,11 +234,11 @@ final class SoundSpells extends MagicArt {
     }
     // ------------------------------------------------------------------ Echo Plate: four fluted plates of held sound walk round him and answer each other
     private static void plate(MagicMesh m, float t, float dur, float r) {
-        HAIR = 0; float in = ease(t / 8), end = clamp((t - dur + 9) / 9); for (int i = 0; i < 4; i++) { HAIR = 0; float a = TAU * i / 4 + t * 0.035f + 0.75f * (1 - in), c = cos(a), s = sin(a), d = 1.55f * in, y = (own(m, 0, 0) ? 0.62f : 0.86f) + 0.07f * sin(t * 0.11f + i * 1.6f), hit = ((t - i * 15) % 60 + 60) % 60, ring = t > 10 ? (float) Math.exp(-hit * 0.16f) : 0; TEAR = clamp(end * 1.3f - 0.1f * i);
+        HAIR = 0; float in = ease(t / 8), end = clamp((t - dur + 9) / 9); for (int i = 0; i < 4; i++) { HAIR = 0; float a = TAU * i / 4 + t * 0.035f + 0.75f * (1 - in), c = cos(a), s = sin(a), d = (own(m, 0, 0) ? 2.3f : 1.55f) * in, y = (own(m, 0, 0) ? 0.62f : 0.86f) + 0.07f * sin(t * 0.11f + i * 1.6f), hit = ((t - i * 15) % 60 + 60) % 60, ring = t > 10 ? (float) Math.exp(-hit * 0.16f) : 0; TEAR = clamp(end * 1.3f - 0.1f * i);
             if (TEAR < 1) { bell(m, c * d, y, s * d, c, 0.10f, s, 0.05f, 0.60f * in, 0.22f, 0.035f + 0.05f * ring, 2.5f, ring > 0.05f ? t * 2.2f : i, 0, 0, i + 2); bell(m, c * (d + 0.10f), y, s * (d + 0.10f), c, 0.10f, s, 0.03f, 0.20f * in, -0.05f, 0, 1, 0, 0, 0, i + 8); }
             HAIR = 0.6f; TEAR = clamp((hit - 3) / 7); if (t > 10 && hit < 10 && end <= 0) { float q = hit / 10; bell(m, c * (d + 0.5f + 1.3f * q), y, s * (d + 0.5f + 1.3f * q), c, 0.05f, s, 0.35f + 0.5f * q, 0.62f + 0.75f * q, 0.35f, 0.07f, 1, t, 0, 0, i + 20); }
             TEAR = 0; if (end > 0) bits(m, c * d, y, s * d, c * 0.6f, 0, s * 0.6f, t - dur + 9 - i * 0.7f, 8, 8, 0.2f, 0.7f, BLUE, SKY, i + 30); }
-        TEAR = Math.max(1 - in, end); if (TEAR < 1) hoop(m, 0, 0.10f, 0, 0, 1, 0, 1.55f * in, 0.05f, 12, t * 1.2f, 0.030f);
+        TEAR = Math.max(1 - in, end); if (TEAR < 1) hoop(m, 0, 0.10f, 0, 0, 1, 0, (own(m, 0, 0) ? 2.3f : 1.55f) * in, 0.05f, 12, t * 1.2f, 0.030f);
     }
     // ------------------------------------------------------------------ Speaker Stack: the first beat of the two towers
     private static void stack(MagicMesh m, float t, float dur, float r) {
