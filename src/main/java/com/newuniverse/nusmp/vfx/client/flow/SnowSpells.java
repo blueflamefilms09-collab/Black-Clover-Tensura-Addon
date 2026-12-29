@@ -13,7 +13,7 @@ final class SnowSpells extends MagicArt {
     @Override String[] pages() { return PAGES; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -1.5f; if (len < 0.6f) { flurry(m, HX, HY, HZ, 0.35f, t, dur, 10, 3); return true; }
-        switch (spell) { case BOLT -> bullet(m, t, dur, len, 0.040f); case BARRAGE -> bullet(m, t, dur, len, 0.028f); case CUT -> crescent(m, t, dur, len); case DRIFT -> drift(m, t, dur, len); case WIND -> wind(m, t, dur, len); default -> { return false; } } return true;
+        switch (spell) { case BOLT -> bullet(m, t, dur, len, 0.040f); case BARRAGE -> bullet(m, t, dur, len, 0.028f); case CUT -> crescent(m, t, dur, len); case DRIFT -> { drift(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); } case WIND -> wind(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0.02f; if (r < 2 && (spell == BLIZZARD || spell == WHITEOUT || spell == GARDEN || spell == BARRIER)) { flurry(m, 0, G + 0.5f, 0, 0.8f, t, Math.min(dur, 22), 12, 5); return true; }      // the small circle of the cast

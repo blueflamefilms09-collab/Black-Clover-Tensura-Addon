@@ -18,7 +18,7 @@ final class EyeSpells extends MagicArt {
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -1.5f; if (len < 0.6f) { if (spell == KEEN) keen(m, t, dur); else small(m, t, dur); return true; }
         switch (spell) { case STRIKE -> lance(m, t, dur, len); case GLANCE -> glance(m, t, dur, len); case SEEK -> seek(m, t, dur, len); case MARK -> brand(m, t, dur, len); case FLASH -> flash(m, t, dur, len);
-            case EVIL -> stare(m, t, dur, len); case STEP -> step(m, t, dur, len); case REFLECT -> glint(m, t, dur, len); case HYPNO -> hypno(m, t, dur, len); case DAZZLE -> sweep(m, t, dur, len); case SILENCE -> hush(m, t, dur, len); default -> { return false; } } return true;
+            case EVIL -> stare(m, t, dur, len); case STEP -> { step(m, t, dur, len); if (OwnEye.arrived(m, len)) { OwnEye.ahead(m, 0, len, 1.6f); for (int i = 1, n = m.quads() * 12; i < n; i += 3) m.pos[i] -= 0.7f; } } case REFLECT -> glint(m, t, dur, len); case HYPNO -> hypno(m, t, dur, len); case DAZZLE -> sweep(m, t, dur, len); case SILENCE -> hush(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0.02f;

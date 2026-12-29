@@ -32,9 +32,9 @@ final class SpikeSpells extends MagicArt {
         else if (spell == ERUPTION) eruption(m, t, dur);
         else if (spell == WALL) wall(m, t, dur);
         else if (spell == URCHIN) urchin(m, t, dur);
-        else if (spell == ARMOR) armor(m, t, dur);
+        else if (spell == ARMOR) { armor(m, t, dur); OwnEye.worn(m, 0, t, dur); }
         else if (spell == IMPALE) impale(m, t, dur, r);
-        else if (spell == VAULT) vault(m, t, dur);
+        else if (spell == VAULT) { vault(m, t, dur); OwnEye.round(m, 0); }
         else if (spell == SNARE) snare(m, t, dur, r);
         else if (spell == GARDEN) garden(m, t, dur, r);
         else return false;

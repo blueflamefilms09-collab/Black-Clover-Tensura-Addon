@@ -19,7 +19,7 @@ final class PoisonSpells extends MagicArt {
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0.02f;
-        switch (spell) { case CURSE -> neighbors(m, t, dur, Math.max(3, Math.min(8, r))); case ABODE -> abode(m, t, dur); case MANTLE -> mantle(m, t, dur); case ANTIDOTE -> draught(m, t, dur); case STING -> sting(m, t, dur); case BOMB -> bomb(m, t, dur);
+        switch (spell) { case CURSE -> neighbors(m, t, dur, Math.max(3, Math.min(8, r))); case ABODE -> abode(m, t, dur); case MANTLE -> { mantle(m, t, dur); OwnEye.calm(m, t, dur); } case ANTIDOTE -> draught(m, t, dur); case STING -> sting(m, t, dur); case BOMB -> bomb(m, t, dur);
             case RAIN -> rain(m, t, dur, Math.max(3, Math.min(9, r))); case DELUGE -> deluge(m, t, dur); case ULTIMATE -> venoms(m, t, dur); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {

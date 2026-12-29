@@ -278,7 +278,7 @@ final class ButohSpells extends MagicArt {
             case RHYTHM: rhythm(m, t, dur, r); return true;
             case EBB: afterTide(m, t, dur, r); return true;
             case TRANCE: trance(m, t, dur, r); return true;
-            case VEIL: veil(m, t, dur, r); return true;
+            case VEIL: veil(m, t, dur, r); OwnEye.calm(m, t, dur); return true;
             case UNDERTOW: if (r < 3) surge(m, t, dur, r); else undertow(m, t, dur, r); return true;
             case METRONOME: metronome(m, t, dur, r); return true;
             case DESCENT: if (r < 4) godFalls(m, t, dur, r); else godComes(m, t, dur, r); return true;
@@ -286,7 +286,7 @@ final class ButohSpells extends MagicArt {
             case DANCE: if (r < 2) step(m, t, dur, r); else dance(m, t, dur, r); return true;
             case STAMP: stamp(m, t, dur, r); return true;
             case ECHO: echo(m, t, dur, r); return true;
-            case CRESCENDO: crescendo(m, t, dur, r); return true;
+            case CRESCENDO: crescendo(m, t, dur, r); OwnEye.calm(m, t, dur); return true;
             default: return false;
         }
     }

@@ -47,7 +47,7 @@ class SlashSpells extends MagicArt {
         begin(m, -1.465f); if (t <= 0 || t >= dur) return true; boolean wound = on(n) && p <= WOUND; met = (wound || !on(n)) && len < REACH[n] - 0.05f;
         if (wound) wound(m, n, t, len); else if (n >= FINAL) great(m, n, t, dur, len); else page(m, n, t, dur, len); return true;
     }
-    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { begin(m, 0.015f); met = false; if (t > 0 && t < dur) { if (spell == 0) heaven(m, t, dur, r); else if (spell == GUARDS) arms(m, t, dur); else if (spell == GUARDS + 1) guard(m, t, dur); else if (spell == GUARDS + 2) parry(m, t, dur); else page(m, spell, t, dur, r); } return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { begin(m, 0.015f); met = false; if (t > 0 && t < dur) { if (spell == 0) heaven(m, t, dur, r); else if (spell == GUARDS) arms(m, t, dur); else if (spell == GUARDS + 1) guard(m, t, dur); else if (spell == GUARDS + 2) { parry(m, t, dur); OwnEye.calm(m, t, dur); } else page(m, spell, t, dur, r); } return true; }
     /** What a cut that runs on leaves in the first body on its way, the moment it gets there. */
     private static void wound(MagicMesh m, int n, float t, float len) {
         if (!met) return; if (n == SOVEREIGN || n == SWORD_STEP) ink = STEEL; float[] c = n < FINAL ? CUTS[n][0] : GREAT[n - FINAL + 1][0]; float k = t - c[0], chest = low + 1.27f; aim(c);

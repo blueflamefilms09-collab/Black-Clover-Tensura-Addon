@@ -14,7 +14,7 @@ final class SmokeSpells extends MagicArt {
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         int from = m.quads();
         G = -1.5f; if (len < 0.6f) { wisp(m, HX, HY, HZ, 0.28f, t, dur, 8, 3); return true; }
-        switch (spell) { case BOLT -> bullet(m, t, dur, len); case STEP -> streak(m, t, dur, len); case WAVE -> wave(m, t, dur, len); case BOMB -> bombFly(m, t, dur, len); case FUMES -> fumes(m, t, dur, len); default -> { return false; } } if (spell == WAVE) part(m, from); return true;
+        switch (spell) { case BOLT -> bullet(m, t, dur, len); case STEP -> { streak(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); } case WAVE -> wave(m, t, dur, len); case BOMB -> bombFly(m, t, dur, len); case FUMES -> fumes(m, t, dur, len); default -> { return false; } } if (spell == WAVE) part(m, from); return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         int from = m.quads();

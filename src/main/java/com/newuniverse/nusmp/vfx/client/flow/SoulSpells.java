@@ -17,7 +17,7 @@ final class SoulSpells extends MagicArt {
         switch (spell) { case BOLT -> orb(m, t, dur, len); case CUT -> sever(m, t, dur, len); case BIND -> { if (p >= 0.9f) shackle(m, t, dur, len); else stream(m, t, dur, len); } case CHILL -> chill(m, t, dur, len); case DRAIN -> drain(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
-        G = 0.02f; switch (spell) { case VORTEX -> vortex(m, t, dur, r); case MANTLE -> mantle(m, t, dur); case WISPS -> wisps(m, t, dur); case BIND -> bound(m, t, dur, r); case HARVEST -> harvest(m, t, dur, r); case ASCEND -> ascend(m, t, dur); case WARD -> ward(m, t, dur); case MEND -> mend(m, t, dur); case IMPRINT -> imprint(m, t, dur, r); case TOWER -> towers(m, t, dur, r); case ULTIMATE -> reaper(m, t, dur); default -> { return false; } } return true;
+        G = 0.02f; switch (spell) { case VORTEX -> vortex(m, t, dur, r); case MANTLE -> mantle(m, t, dur); case WISPS -> wisps(m, t, dur); case BIND -> bound(m, t, dur, r); case HARVEST -> { harvest(m, t, dur, r); OwnEye.calm(m, t, dur); } case ASCEND -> { ascend(m, t, dur); OwnEye.calm(m, t, dur); } case WARD -> ward(m, t, dur); case MEND -> mend(m, t, dur); case IMPRINT -> imprint(m, t, dur, r); case TOWER -> towers(m, t, dur, r); case ULTIMATE -> reaper(m, t, dur); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         G = -0.97f; switch (spell) { case BOLT -> boltHit(m, t, dur); case RELEASE -> { if (p > 1.5f) release(m, t, dur, p * 2.3f); else torn(m, t, dur); } case DRAIN -> drainHit(m, t, dur); default -> torn(m, t, dur); } return true;

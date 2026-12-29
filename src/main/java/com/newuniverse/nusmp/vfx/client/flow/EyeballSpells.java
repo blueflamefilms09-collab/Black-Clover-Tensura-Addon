@@ -16,7 +16,7 @@ final class EyeballSpells extends MagicArt {
     @Override String[] pages() { return PAGES; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -1.5f; if (len < 0.6f) { small(m, t, dur); return true; }
-        switch (spell) { case STRIKE -> fly(m, t, dur, len); case SNIPER -> snipe(m, t, dur, len); case ROVING -> rove(m, t, dur, len); case PETRIFY -> gaze(m, t, dur, len); case SCAN -> ping(m, t, dur, len); case SWAP -> cross(m, t, dur, len);
+        switch (spell) { case STRIKE -> fly(m, t, dur, len); case SNIPER -> snipe(m, t, dur, len); case ROVING -> rove(m, t, dur, len); case PETRIFY -> gaze(m, t, dur, len); case SCAN -> ping(m, t, dur, len); case SWAP -> { cross(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); }
             case GUARD -> shoot(m, t, dur, len); case SCOUT -> send(m, t, dur, len); case JAM -> jolt(m, t, dur, len); case EVIL -> foresee(m, t, dur, len); case SWARM -> dart(m, t, dur, len); case VOLLEY -> volley(m, t, dur, len); case OPTIC -> optic(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {

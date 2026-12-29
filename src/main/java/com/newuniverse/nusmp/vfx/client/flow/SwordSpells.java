@@ -22,7 +22,7 @@ final class SwordSpells extends MagicArt {
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         if (spell < WARD) return false; begin(m, 0.015f); ink = STEEL; if (t <= 0 || t >= dur) return true;
-        switch (spell) { case WARD -> ward(m, t, dur); case STORM -> storm(m, t, dur, r); case SKYFALL -> skyfall(m, t, dur, r); case ULTIMATE -> thousand(m, t, dur, r); default -> drawn(m, spell == DWELLER, t, dur); }
+        switch (spell) { case WARD -> ward(m, t, dur); case STORM -> { storm(m, t, dur, r); OwnEye.calm(m, t, dur); } case SKYFALL -> skyfall(m, t, dur, r); case ULTIMATE -> thousand(m, t, dur, r); default -> drawn(m, spell == DWELLER, t, dur); }
         met = false; return true;
     }
 

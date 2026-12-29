@@ -28,7 +28,7 @@ final class SteelSpells extends MagicArt {
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float p) {
         G = 0.02f; m.sprite(SOFT, false, 0, -0.1f, 0, 0.02f, 0, 0x10000000); if (t <= 0 || t >= dur) return true;
-        switch (spell) { case 2 -> castle(m, t, dur); case 6 -> cage(m, t, dur); case 12 -> landing(m, t, dur); case 13 -> coffin(m, t, dur); case 14 -> bars(m, t, dur, p); case 15 -> plating(m, t, dur); case 16 -> downpour(m, t, dur, p); case 19 -> fortress(m, t, dur, p);
+        switch (spell) { case 2 -> castle(m, t, dur); case 6 -> cage(m, t, dur); case 12 -> landing(m, t, dur); case 13 -> coffin(m, t, dur); case 14 -> bars(m, t, dur, p); case 15 -> { plating(m, t, dur); OwnEye.calm(m, t, dur); } case 16 -> downpour(m, t, dur, p); case 19 -> fortress(m, t, dur, p);
             default -> { return false; } } return true;
     }
 

@@ -13,7 +13,7 @@ final class FungusSpells extends MagicArt {
     @Override String[] pages() { return PAGES; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         G = -1.5f; if (len < 0.6f) { wisp(m, HX, HY, HZ, 0.28f, t, dur, 8, 3, GOLD); return true; }
-        switch (spell) { case STRIKE -> strikeFly(m, t, dur, len); case SPORE -> podFly(m, t, dur, len); case HEAVYP -> heavyFly(m, t, dur, len); case RUN -> runFly(m, t, dur, len); case CLOUD -> cloudFly(m, t, dur, len); case TOWER -> towerFly(m, t, dur, len); case BARRAGE -> puffFly(m, t, dur, len); default -> { return false; } } return true;
+        switch (spell) { case STRIKE -> strikeFly(m, t, dur, len); case SPORE -> podFly(m, t, dur, len); case HEAVYP -> heavyFly(m, t, dur, len); case RUN -> { runFly(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); } case CLOUD -> cloudFly(m, t, dur, len); case TOWER -> towerFly(m, t, dur, len); case BARRAGE -> puffFly(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         int from = m.quads();
@@ -25,7 +25,7 @@ final class FungusSpells extends MagicArt {
         int from = m.quads();
         G = -0.97f;
         switch (spell) { case STRIKE -> strikeHit(m, t, dur); case SPORE -> sporeBoom(m, t, dur); case HEAVYP -> heavyHit(m, t, dur); case RUN -> runHit(m, t, dur); case TALKP -> shout(m, t, dur); case ARMOUR -> armourUp(m, t, dur); case WALL -> wallUp(m, t, dur);
-            case MEND -> mendUp(m, t, dur); case CLOUD -> cloudBoom(m, t, dur); case TOWER -> towerHit(m, t, dur); case BLOOM -> bloomUp(m, t, dur); case BOUNCE -> bounce(m, t, dur); case BARRAGE -> puffPop(m, t, dur); default -> { return false; } } if (spell == WALL) part(m, from); return true;
+            case MEND -> { mendUp(m, t, dur); OwnEye.round(m, G); } case CLOUD -> cloudBoom(m, t, dur); case TOWER -> towerHit(m, t, dur); case BLOOM -> bloomUp(m, t, dur); case BOUNCE -> bounce(m, t, dur); case BARRAGE -> puffPop(m, t, dur); default -> { return false; } } if (spell == WALL) part(m, from); return true;
     }
     @Override float blow(int spell, float dur) { return switch (spell) { case ULTIMATE -> dur > 200 ? 180 : -1; default -> -1; }; }
     static final int WHITE = 0xFFFFFFFF, DUST = 0xFF8E7F70, MUD = 0xFF5A4238, SOIL = 0xFF6B4A32, TURF = 0xFF5C8A3A;
