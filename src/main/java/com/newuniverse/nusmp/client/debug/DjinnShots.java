@@ -55,7 +55,7 @@ final class DjinnShots {
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent e) -> { if (away || far) e.setDistance(away ? 26f : 17f); });
             mc.options.fovEffectScale().set(0.0);                                            // rooted and charging must not zoom the picture
             mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
-            run(mc, p, "gamemode survival @s", "effect give @s minecraft:resistance infinite 4 true", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", DARK || DARKMOVES ? "time set 3000" : "time set 12900", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule nusmpGodOfOrder false", "weather clear");
+            run(mc, p, "gamemode survival @s", "effect give @s minecraft:resistance infinite 4 true", "clear @s", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", DARK || MOVES ? "time set 3000" : "time set 12900", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule nusmpGodOfOrder false", "weather clear");
             ClientShot.onServer(mc, p, sp -> { for (int i = 0; i < 36; i++) sp.getInventory().items.set(i, i < DjinnItems.allSeals().size() ? new ItemStack(DjinnItems.allSeals().get(i).get()) : ItemStack.EMPTY); });
             return 80;
         }

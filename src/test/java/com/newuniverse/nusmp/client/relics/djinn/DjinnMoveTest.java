@@ -31,9 +31,9 @@ class DjinnMoveTest {
         Map<String, DjinnMove> all = moves();
         Set<String> looks = new HashSet<>();
         for (Djinn d : Djinn.values()) assertEquals(all.containsKey(d.id()), com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(d, true), d.id());
+        for (Djinn d : Djinn.values()) assertEquals(all.containsKey(d.id()), com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(d, false), d.id() + " light");
         for (Djinn d : Djinn.values()) assertTrue(com.newuniverse.nusmp.relics.djinn.DjinnLook.ownEntrance(d, true), d.id() + ": every Dark Djinn has an entrance of its own");
         assertEquals(30, all.size());
-        assertEquals(17, java.util.Arrays.stream(Djinn.values()).filter(d -> com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(d, false)).count(), "the light armour of Magi's Djinns goes on as before");
         for (var e : all.entrySet()) for (int s = 0; s < 2; s++) assertTrue(looks.add(Arrays.toString(e.getValue().keys[s])), e.getKey() + " copies another move");
     }
 
