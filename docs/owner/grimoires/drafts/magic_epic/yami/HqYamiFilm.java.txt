@@ -1,0 +1,110 @@
+import com.newuniverse.nusmp.vfx.client.follower.*;
+import com.newuniverse.nusmp.vfx.client.flow.*;
+import java.awt.*; import java.awt.image.BufferedImage; import java.io.*; import java.util.*; import java.util.List;
+
+/** Yami's pages: a plain Steve with the real katana, filmed from the eyes and from outside, with what the screen itself does. class texfolder "camera:view:speed:label;..." (view 1 = first person, 3 = third; camera 0 or 1) [still t,t,t out.png] */
+public class HqYamiFilm extends MagicFilm {
+    static final String page = System.getProperty("page"); static final float last = P("dur", 40), LEN = P("len", 12), size = P("size", 1), hit = P("hit", 5); static final boolean zone = Boolean.getBoolean("zone"); static float raw; static int view;
+    static float P(String k, float d) { return Float.parseFloat(System.getProperty(k, "" + d)); }
+    static final boolean avidya = page.equals("avidya_slash"), iai = page.equals("iai_slash"), moon = page.equals("black_moon"), thrust = page.equals("death_thrust"), hole = page.equals("black_hole"), equinox = page.equals("dimension_slash_equinox");
+    static float ease2(float x) { return 1 - (float) Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+    static float sm(float x) { return step(0, 1, x); }
+    static List<Q> quads(boolean firmOnly) {
+        List<Q> firm = new ArrayList<>(); LinkedHashMap<Integer, List<Q>> batch = new LinkedHashMap<>();
+        for (int i = 0; i < m.quads(); i++) { int x = m.tex[i]; boolean add = m.add[i]; float[] v = new float[20]; int[] c = new int[4];
+            for (int k = 0; k < 4; k++) { c[k] = m.col[i * 4 + k]; v[k * 5 + 3] = m.uv[i * 8 + k * 2]; v[k * 5 + 4] = m.uv[i * 8 + k * 2 + 1]; System.arraycopy(m.pos, i * 12 + k * 3, v, k * 5, 3); }
+            if (!add && MagicMesh.firm(x)) firm.add(new Q(v, c, magic[x], Mode.FIRM, false, false, 1)); else batch.computeIfAbsent(x * 2 + (add ? 1 : 0), z -> new ArrayList<>()).add(new Q(v, c, magic[x], x == MagicMesh.SOFT ? Mode.SOFT : Mode.MAGIC, add, true, 1)); }
+        for (int p = 0; p < 2; p++) for (var b : batch.entrySet()) if (b.getKey() % 2 == p) firm.addAll(b.getValue()); return firm; }
+    /** A turned box of a player, eight corners from a joint. */
+    static void limb(List<Q> q, float[] at, float[] down, float[] side, float w, float l, float d, int col, int low) {
+        float[] f = {down[1] * side[2] - down[2] * side[1], down[2] * side[0] - down[0] * side[2], down[0] * side[1] - down[1] * side[0]}; float[][] c = new float[8][3];
+        for (int i = 0; i < 8; i++) for (int k = 0; k < 3; k++) c[i][k] = at[k] + side[k] * w * ((i & 1) == 0 ? -.5f : .5f) + down[k] * l * ((i & 2) == 0 ? 0 : 1) + f[k] * d * ((i & 4) == 0 ? -.5f : .5f);
+        int[][] F = {{0, 1, 3, 2}, {4, 5, 7, 6}, {0, 4, 6, 2}, {1, 5, 7, 3}, {0, 1, 5, 4}, {2, 3, 7, 6}}; float[] s = {.72f, .95f, .8f, .62f, 1f, .5f};
+        for (int j = 0; j < 6; j++) { float[] v = new float[20]; int[] cc = new int[4]; for (int k = 0; k < 4; k++) { System.arraycopy(c[F[j][k]], 0, v, k * 5, 3); cc[k] = (F[j][k] & 2) == 0 ? col : low; } q.add(new Q(v, cc, null, Mode.SOLID, false, false, s[j])); } }
+    static final Tex STEVE = any2("/home/user/Black-Clover-Tensura-Addon/tools/render_preview/assets/textures/preview/skin_steve.png");
+    static Tex any2(String f) { try { return load(f); } catch (Exception e) { throw new RuntimeException(e); } }
+    /** One of the six parts of the player: a box with its place on the 64 x 64 skin. */
+    static void part(List<Q> q, float[] at, float[] down, float[] side, int U, int V, int w, int h, int d) {
+        int n0 = q.size(); limb(q, at, down, side, w / 16f, h / 16f, d / 16f, -1, -1); int[][] R = {{U + d, V + d, w, h}, {U + 2 * d + w, V + d, w, h}, {U + d + w, V + d, d, h}, {U, V + d, d, h}, {U + d, V, w, d}, {U + d + w, V, w, d}}; int[][] C = {{1, 0, 0, 0, 0, 1, 1, 1}, {0, 0, 1, 0, 1, 1, 0, 1}, {0, 0, 1, 0, 1, 1, 0, 1}, {1, 0, 0, 0, 0, 1, 1, 1}, {1, 1, 0, 1, 0, 0, 1, 0}, {1, 0, 0, 0, 0, 1, 1, 1}};
+        for (int j = 0; j < 6; j++) { Q o = q.get(n0 + j); for (int k = 0; k < 4; k++) { o.p()[k * 5 + 3] = (R[j][0] + .02f + C[j][k * 2] * (R[j][2] - .04f)) / 64; o.p()[k * 5 + 4] = (R[j][1] + .02f + C[j][k * 2 + 1] * (R[j][3] - .04f)) / 64; } q.set(n0 + j, new Q(o.p(), o.c(), STEVE, Mode.SOLID, false, false, o.shade())); } }
+    static float[] n(float x, float y, float z) { float l = (float) Math.sqrt(x * x + y * y + z * z); return new float[]{x / l, y / l, z / l}; }
+    /** Steps through the picture: where the viewer stands. camera 1 = the slow one from another side. */
+    static void camera(float t, boolean first, float sx, float sy, float punch, float trip) {
+        if (first) { float up1 = moon ? .62f * sm((t - 9) / 6) * (1 - sm((t - 30) / 8)) + .62f * sm((t - 180) / 5) * (1 - sm((t - 193) / 4)) : 0, drop = .75f - HqYamiHand.hips[1]; set(eye, trip, 1.62f - drop * .35f + sy * .5f, sx * .5f); set(fw, 1 - .82f * sm(up1 / .62f), -.02f + sy * .3f + sm(up1 / .62f), sx * .3f); return; }
+        float d = 1 - .07f * punch;
+        if (iai) { if (view == 0) look(3.4f + .8f * sm((t - 5) / 6), 2.1f, 8.2f * d, 3.8f, 1.15f, 0, sx, sy); else look(10.6f, 1.7f, 4.6f * d, 4.6f, 1.15f, -.2f, sx, sy); }
+        else if (moon) { float w = 2.65f - .9f * sm(t / 200) - (view == 1 ? 1.9f : 0), D = view == 1 ? 17 : 12.5f; look(D * (float) Math.cos(w), view == 1 ? 5.5f : 1.5f, D * (float) Math.sin(w), 0, view == 1 ? 3.6f : 4.7f, 0, sx, sy); }
+        else if (thrust) { if (view == 0) look(-3.9f * d, 2.3f, 4.3f * d, 4.6f, 1.25f, -.3f, sx, sy); else look(5.2f, 2.4f, 13.5f * d, 6.2f, 1.5f, 0, sx, sy); }
+        else if (hole) { if (view == 0) look(5.9f, 2.3f, 3.3f, 1.3f, 1.25f, -.6f, sx, sy); else look(-2.4f, 2.4f, -5.9f, 1.7f, 1.3f, -.3f, sx, sy); }
+        else if (equinox) { if (view == 0) look(-7.6f * d, 3.4f, 4.6f * d, 9, 3.9f, -.6f, sx, sy); else look(-3f, 7.5f, 27 * d, 13, 4.6f, 0, sx, sy); }
+        else if (view == 0) look(-5.6f * d, 2.9f, 3.4f * d, 7, 1.5f, 0, sx, sy); else look(4.2f, 2.8f, 12f * d, 5.0f, 1.6f, 0, sx, sy);
+    }
+    static void look(float x, float y, float z, float a, float b, float c, float sx, float sy) { set(eye, x + sx, y + sy, z + sx); set(fw, a - x, b - y, c - z); }
+    static void one(MagicStage st, float t, boolean first, int[] words) throws Exception {
+        float cut = t - hit, click = t - HqYamiHand.click, second = iai ? t - 18 : hole ? t - 50 : moon ? t - 191 : 99, amp = equinox ? .24f : thrust ? .21f : iai ? .13f : avidya ? .14f : .10f;
+        float shake = cut > 0 && cut < 10 ? (float) Math.pow(1 - cut / 10, 2) * amp : 0; if (second > 0 && second < 9) shake = Math.max(shake, (iai ? .19f : .10f) * (float) Math.pow(1 - second / 9, 2)); if (!iai && click > 0 && click < 6) shake = Math.max(shake, .03f * (1 - click / 6)); if (raw < hit && (thrust || equinox)) shake = Math.max(shake, .012f * sm(t / hit));
+        float sx = shake * (float) Math.sin(t * 9.1), sy = shake * (float) Math.cos(t * 7.7), punch = cut > 0 ? 1 - ease2(cut / 7) : thrust || equinox || iai ? .8f * sm(t / hit) : 0;
+        HqYamiHand.roll = avidya ? 2.62f : equinox ? -1.5708f : .10f; HqYamiHand.pose(page, Math.max(0, t), first); float trip = iai ? LEN * sm((t - 4.75f) / .7f) * (raw < 0 || raw > last ? 0 : 1) : 0; camera(t, first, sx, sy, punch, trip);
+        unit(fw); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw); if (cut > -.3f && cut < 9 && (avidya || iai || thrust)) { float a = (first ? .12f : .05f) * (avidya ? -1 : thrust ? .5f : 1) * (cut < .6f ? sm((cut + .3f) / .9f) : 1 - sm((cut - .6f) / 8)), ca = (float) Math.cos(a), sa = (float) Math.sin(a); for (int i = 0; i < 3; i++) { float R = rt[i], U = up[i]; rt[i] = R * ca + U * sa; up[i] = U * ca - R * sa; } } focal = (first ? .72f : .80f) * W * (1 + (thrust ? .10f : .05f) * punch);
+        sky(); List<Q> q = new ArrayList<>();
+        for (int who = 0; who < 3; who++) { float[] D = doll(t, who); if (D == null) continue; float X = D[0], Y = D[1], Z = D[2]; float[][] b = {{-.25f, 1.5f, -.25f, .25f, 2f, .25f}, {-.12f, 1.12f, -.25f, .12f, 1.5f, .25f}, {-.12f, 1.12f, -.5f, .12f, 1.5f, -.25f}, {-.12f, 1.12f, .25f, .12f, 1.5f, .5f}, {-.12f, .75f, -.25f, .12f, 1.12f, .25f}, {-.12f, .8f, -.5f, .12f, 1.12f, -.25f}, {-.12f, .8f, .25f, .12f, 1.12f, .5f}, {-.12f, 0, -.24f, .12f, .75f, -.01f}, {-.12f, 0, .01f, .12f, .75f, .24f}};
+            for (int i = 0; i < 9; i++) { int n0 = q.size(); box(q, b[i][0], b[i][1], b[i][2], b[i][3], b[i][4], b[i][5], i == 0 ? 0xFFC9A66B : i < 7 ? 0xFF9A7B4C : 0xFF7A6040); boolean top = i < 4; float lean = top ? D[4] : D[3], c = (float) Math.cos(lean), sn = (float) Math.sin(lean), py = top && D[5] > 0 ? 1.12f : 0; for (int k = n0; k < q.size(); k++) { float[] v = q.get(k).p(); for (int e = 0; e < 4; e++) { float a = v[e * 5], y = v[e * 5 + 1] - py; v[e * 5] = X + a * c + y * sn + (top ? D[5] : 0); v[e * 5 + 1] = Math.max(.02f, Y + py - a * sn + y * c - (top ? D[6] : 0)); v[e * 5 + 2] += Z; } } } }
+        int from = q.size(); float[] z1 = {0, 0, 1}, R = HqYamiHand.armR, L = HqYamiHand.armL, S = HqYamiHand.across;
+        if (first) { float[] h = HqYamiHand.hand, b = HqYamiHand.dir, g = {h[0] - b[0] * .15f, h[1] - b[1] * .15f, h[2] - b[2] * .15f}, s = {-.35f, .62f, .52f}, d = n(g[0] - s[0], g[1] - s[1], g[2] - s[2]); slim(q, g, d, 40, 16);
+            boolean grip = (equinox || page.endsWith("blade")) && L[0] * (g[0] - HqYamiHand.left[0]) > 0 && t > 6 && t < 23; float[] tip = grip ? new float[]{h[0] - b[0] * .32f, h[1] - b[1] * .32f, h[2] - b[2] * .32f - .04f} : new float[]{.32f + .50f * L[0], 1.26f + .40f * L[1], -.34f + .40f * L[2]}; if (grip || L[1] > -.60f && L[2] < 0 && !iai) { float[] s2 = {-.35f, .62f, -.52f}, e = n(tip[0] - s2[0], tip[1] - s2[1], tip[2] - s2[2]); slim(q, tip, e, 32, 48); } }
+        else { float a = HqYamiHand.lean, h = a * .35f; float[] nk = HqYamiHand.neck, hp = HqYamiHand.hips, dn = {-(float) Math.sin(a), -(float) Math.cos(a), 0}, hu = {(float) Math.sin(h), (float) Math.cos(h), 0}, face = n(S[0] * .35f, 0, S[2]); part(q, new float[]{nk[0] + .5f * hu[0], nk[1] + .5f * hu[1], 0}, new float[]{-hu[0], -hu[1], 0}, face, 0, 0, 8, 8, 8); part(q, nk, dn, square(S, dn), 16, 16, 8, 12, 4);
+            part(q, HqYamiHand.right, R, square(S, R), 40, 16, 4, 12, 4); part(q, HqYamiHand.left, L, square(S, L), 32, 48, 4, 12, 4); float[] hs = n(S[0] * .4f, 0, S[2]); part(q, new float[]{hp[0] + hs[0] * .125f, hp[1], hs[2] * .125f}, n((float) Math.sin(HqYamiHand.legF), -(float) Math.cos(HqYamiHand.legF), .05f), z1, 0, 16, 4, 12, 4); part(q, new float[]{hp[0] - hs[0] * .125f, hp[1], -hs[2] * .125f}, n(-(float) Math.sin(HqYamiHand.legB), -(float) Math.cos(HqYamiHand.legB), -.05f), z1, 16, 48, 4, 12, 4); }
+        for (int i = from; i < q.size(); i++) { float[] v = q.get(i).p(); for (int e = 0; e < 4; e++) v[e * 5] += trip; } draw(q);
+        begin(0, 0); int sum; HqYamiHand.sword(m, t, first, coat(t) * (first ? .5f : 1)); sum = m.quads(); for (int i = 0; i < m.quads() * 12; i += 3) m.pos[i] += trip; draw(quads(false)); float dim = dark(t);
+        if (dim > 0) for (int i = 0; i < rgb.length; i += 3) { float g = rgb[i] * .3f + rgb[i + 1] * .55f + rgb[i + 2] * .15f, k = Math.min(1, dim * 2.6f); for (int c = 0; c < 3; c++) rgb[i + c] = (rgb[i + c] + (g * (c == 1 ? .74f : c == 2 ? 1.62f : 1.06f) - rgb[i + c]) * k) * (1 - dim); }
+        if (raw >= 0 && raw < last) { float lift = zone ? 0 : 1.5f; HqYamiHand.cam = new float[]{eye[0], eye[1] - lift, eye[2]}; if (iai) for (int i = 0; i < 1; i++) { HqYamiHand.pose(page, t, false); }
+            begin(0, lift); st.draw(m, page, zone ? "zone" : "cast", t, last, size, LEN, 0); sum += m.quads(); for (int i = 1; i < m.quads() * 12; i += 3) m.pos[i] += lift; draw(quads(false)); if (hole || moon) { begin(0, 0); if (hole) HqYamiHand.arrows(m, t, 2, 42, 2.45f, 1.45f, -1.35f, 11); else HqYamiHand.arrows(m, t, 24, 175, 0, 7.5f, 0, 14); draw(quads(false)); } } most = Math.max(most, sum);
+        screen(t, cut, first); if (words != null) lay(words);
+    }
+    static void begin(float x, float lift) { m.begin(eye[0] - x, eye[1] - lift, eye[2], rt[0], rt[1], rt[2], up[0], up[1], up[2], 1, 1); }
+    static float[] square(float[] s, float[] d) { float k = s[0] * d[0] + s[1] * d[1] + s[2] * d[2], x = s[0] - d[0] * k, y = s[1] - d[1] * k, z = s[2] - d[2] * k; return x * x + y * y + z * z < .02f ? n(d[1], -d[0], .01f) : n(x, y, z); }
+    /** The arm as the own eyes see it: thinner and lower, so that the middle stays free. */
+    static void slim(List<Q> q, float[] hand, float[] d, int U, int V) { int n0 = q.size(); float s = .52f, l = .75f; part(q, new float[]{0, 0, 0}, d, square(new float[]{.25f, 0, 1}, d), U, V, 4, 12, 4); for (int i = n0; i < q.size(); i++) { float[] v = q.get(i).p(); for (int e = 0; e < 4; e++) { float a = 0; for (int j = 0; j < 3; j++) a += v[e * 5 + j] * d[j]; for (int j = 0; j < 3; j++) { float along = a * d[j], off = v[e * 5 + j] - along; v[e * 5 + j] = hand[j] + d[j] * .05f + (along - l * d[j]) * 1.15f + off * s; } } } }
+    /** How much dark burns on the blade. */
+    static float coat(float t) { float in = sm((t - HqYamiHand.draw - .3f) / 2), out = 1 - sm((t - HqYamiHand.home + (iai ? 3 : 3)) / (iai ? 2.5f : 5)); if (moon) return .55f * in * (1 - sm((t - 20) / 6)) + sm((t - 186) / 4) * (1 - sm((t - 192) / 3)); return in * out; }
+    /** Where the practice dolls are: x, y, z, lean of the whole, lean of the upper half, how far the upper half has slid, sunk. */
+    static float[] doll(float t, int who) {
+        if (raw < 0) t = 0; if (avidya) { if (who > 0) return null; float h = t - hit - 6.3f, k = sm(h / 6); return new float[]{9 + 3.4f * k, h > 0 ? 1.5f * (float) Math.sin(3.1416 * k) : 0, .1f - .9f * k, 1.5f * sm(h / 5), 1.5f * sm(h / 5), 0, 0}; }
+        if (iai) { if (who > 0) return null; float h = t - 18, a = sm((h - .6f) / 6), b = sm((h - 4) / 5); return new float[]{LEN - 1.5f, 0, 0, -1.4f * b, .9f * a, h > .5f ? .12f + .75f * a : 0, 1.0f * a * a}; }
+        if (thrust) { if (who > 0) return null; float h = t - hit - .9f, k = ease2(h / 7); return new float[]{10 + (h > 0 ? 6.5f * k : 0), h > 0 ? 1.4f * (float) Math.sin(3.1416 * k) : 0, 0, 1.5f * sm(h / 3), 1.5f * sm(h / 3), 0, 0}; }
+        if (equinox) { float X = new float[]{12, 21, 31}[who], h = t - hit - X / 9, s = who % 2 == 0 ? 1 : -1, k = sm(h / 9); return new float[]{X + 1.2f * k, h > 0 ? 3.2f * (float) Math.sin(3.1416 * k) : 0, (who == 0 ? 0 : s * .6f) + s * 4.2f * k, 1.5f * k, 1.5f * k, 0, 0}; }
+        if (hole) { if (who > 0) return null; return new float[]{11, 0, 0, .10f * sm((t - 8) / 4) * (1 - sm((t - 50) / 4)) * (1 + .4f * (float) Math.sin(t * .9)), .10f * sm((t - 8) / 4) * (1 - sm((t - 50) / 4)), 0, 0}; }
+        return who > 1 ? null : new float[]{who == 0 ? 7.5f : 5.5f, 0, who == 0 ? -2.2f : 4.6f, 0, 0, 0, 0};
+    }
+    /** Light rule: daylight; a quarter darker (and violet) for eight ticks at the hit. Black Moon and Equinox a third while they wind up. */
+    static float dark(float t) { if (raw < 0) return 0; float h = sm(t - hit + .6f) * (1 - sm((t - hit - 2.5f) / 5.5f)) * .25f, u = 0; if (iai) h = Math.max(h * .6f, .25f * sm(t - 17.4f) * (1 - sm((t - 20) / 6))); if (hole) h = Math.max(h * .7f, .2f * sm((t - 49.5f) * 2) * (1 - sm((t - 51) / 5))); if (moon) u = .33f * sm((t - 3) / 6) * (1 - sm((t - 17.5f) / 6)); if (equinox) u = .33f * sm(t / 6) * (1 - sm((t - hit) / 1.5f)); return Math.max(h, u); }
+    static void lay(int[] w) { for (int i = 0; i < W * H; i++) { int a = w[i] >>> 24; if (a > 0) for (int c = 0; c < 3; c++) rgb[i * 3 + c] = rgb[i * 3 + c] * (255 - a) / 255f + (w[i] >> (16 - 8 * c) & 255) * a / 255f; } }
+    static int[] words(String s) { BufferedImage b = new BufferedImage(W, H, BufferedImage.TYPE_INT_ARGB); Graphics2D g = b.createGraphics(); g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON); g.setFont(new Font("SansSerif", Font.BOLD, H / 26)); MagicVideo.text(g, s, W / 40, H - H / 24, Color.WHITE); g.dispose(); return b.getRGB(0, 0, W, H, null, 0, W); }
+    static float[] copy; static int most;
+    static float[] seen3(float x, float y, float z) { float a = x - eye[0], b = y - eye[1], c = z - eye[2], d = a * fw[0] + b * fw[1] + c * fw[2]; return new float[]{W * .5f + (a * rt[0] + b * rt[1] + c * rt[2]) / d * focal, H * .5f - (a * up[0] + b * up[1] + c * up[2]) / d * focal}; }
+    static int fold(int v, int n) { v = v < 0 ? -v : v >= n ? 2 * n - 2 - v : v; return Math.max(0, Math.min(n - 1, v)); }
+    static float noise(int i) { int h = i * 374761393 + 668265263; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) & 1023) / 1023f; }
+    /** What the picture itself does. A blink of ink on paper at the cut; then the picture lies in two pieces along the cut that slide back together. Iai: it stays cut until the click. Equinox: one half is night for a moment. Death Thrust: hard lines run into the middle. */
+    static void screen(float t, float c, boolean first) {
+        if (moon || hole || raw < 0) return; float k2 = t - 18; if (copy == null) copy = new float[rgb.length];
+        boolean paper = c >= .15f && c < .75f || iai && k2 >= 0 && k2 < .5f; float slide = iai ? c > .7f && k2 < 1.6f ? .020f * (1 - sm(k2 / 1.6f)) : 0 : c > .7f && c < 11 && !thrust ? (equinox ? .055f : .040f) * (float) Math.pow(1 - (c - .7f) / 10.3f, 2) : 0, night = equinox && c > .7f ? 1 - sm((c - 5) / 3.5f) : 0, rays = thrust && c > .2f ? 1 - sm((c - 2) / 5) : 0; if (!paper && slide <= 0 && night <= 0 && rays <= 0) return;
+        System.arraycopy(rgb, 0, copy, 0, rgb.length); float roll = HqYamiHand.roll; float[] a = iai ? new float[]{W * .5f, H * .52f} : seen3(LEN, 1.5f, 0), b = iai ? new float[]{a[0] + 1, a[1] - (first ? -.05f : .03f)} : seen3(LEN, 1.5f + (float) Math.sin(roll), (float) Math.cos(roll)), a1 = seen3(LEN, 1.5f, 0); float dx = b[0] - (iai ? a[0] : a1[0]), dy = b[1] - (iai ? a[1] : a1[1]), l = (float) Math.sqrt(dx * dx + dy * dy); dx /= l; dy /= l; float nx = -dy, ny = dx, gap = (paper ? .004f : iai ? .0028f : slide * .16f * (1 - sm((c - 2) / 3))) * W, s2 = slide * W;
+        for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { float A = (x - a[0]) * dx + (y - a[1]) * dy, B = (x - a[0]) * nx + (y - a[1]) * ny, sd = B > 0 ? 1 : -1; int o = (y * W + x) * 3, X = fold(Math.round(x - dx * s2 * sd * .5f - nx * gap * sd), W), Y = fold(Math.round(y - dy * s2 * sd * .5f - ny * gap * sd), H), s = (Y * W + X) * 3; float lum = copy[s] * .3f + copy[s + 1] * .55f + copy[s + 2] * .15f;
+            if (paper) { boolean lit = lum > (equinox ? 24 : 34) && !(copy[s + 2] > copy[s + 1] * 1.6f && lum < 90); if (thrust) { double w = Math.atan2(y - a[1], x - a[0]); float d = (float) Math.hypot(x - a[0], y - a[1]) / W; if (noise((int) (w * 60)) > .80f && d > .16f + .22f * noise((int) (w * 60) + 9)) lit = !lit; } else if (Math.abs(B) > gap && noise(Math.round(B / (H * .006f))) > .84f && Math.abs(B) < H * .42f) lit = !lit; rgb[o] = lit ? 240 : 6; rgb[o + 1] = lit ? 230 : 4; rgb[o + 2] = lit ? 255 : 10; continue; }
+            for (int k = 0; k < 3; k++) { float v = copy[s + k]; if (night > 0 && B * nx > 0) v += (lum * (k == 0 ? .62f : k == 1 ? .42f : 1.12f) - v) * night; rgb[o + k] = v; }
+            if (rays > 0) { double w = Math.atan2(y - a[1], x - a[0]); float d = (float) Math.hypot(x - a[0], y - a[1]) / W, nn = noise((int) (w * 90 + 400) + 31 * (int) (t * 1.5f)); if (nn > .86f && d > .30f + .25f * (1 - rays) + .3f * noise((int) (w * 90 + 400) + 7)) { float dark = nn > .95f ? 1 : 0; rgb[o] = 60 * dark + 6; rgb[o + 1] = 20 * dark + 4; rgb[o + 2] = 130 * dark + 10; } }
+            if (slide > 0 && gap > .5f) { float e = gap * (.72f + .5f * noise(Math.round(A / (W * .004f)))); if (Math.abs(B) < e) { rgb[o] = rgb[o + 1] = 2; rgb[o + 2] = 5; } else if (Math.abs(B) < e + W * .0012f) { rgb[o] = 150; rgb[o + 1] = 70; rgb[o + 2] = 255; } } }
+    }
+    public static void main(String[] a) throws Exception {
+        PrintStream log = System.err; W = a.length > 3 ? 960 : 1600; H = W * 9 / 16; rgb = new float[W * H * 3]; depth = new float[W * H];
+        magic = new Tex[MagicMesh.NAMES.length]; for (int i = 0; i < magic.length; i++) { String n = MagicMesh.NAMES[i] + ".png"; magic[i] = new File(a[1] + "/" + n).exists() ? load(a[1] + "/" + n) : any(System.getProperty("paint") + n); }
+        MagicStage st = MagicStage.of(a[0]); String[] shots = a[2].split(";");
+        if (a.length > 3) { String[] ts = a[4].split(","); BufferedImage all = new BufferedImage(W * ts.length / 2, H * shots.length / 2, BufferedImage.TYPE_INT_RGB); Graphics2D g = all.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            for (int r = 0; r < shots.length; r++) { String[] s = shots[r].split(":"); view = (int) f(s[0]); for (int c = 0; c < ts.length; c++) { raw = f(ts[c]); one(st, Math.max(0, raw), s[1].equals("1"), null); BufferedImage b = new BufferedImage(W, H, 1); for (int i = 0; i < W * H; i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c * W / 2, r * H / 2, W / 2, H / 2, null); } }
+            javax.imageio.ImageIO.write(all, "png", new File(a[5])); log.println("most faces " + most); return; }
+        OutputStream out = new BufferedOutputStream(new FileOutputStream(FileDescriptor.out), 1 << 22); System.setOut(log); byte[] b = new byte[W * H * 3];
+        for (String x : shots) { String[] s = x.split(":"); view = (int) f(s[0]); int[] w = words(s[3]); float st1 = 20f / 30 * f(s[2]); for (float t = -6 * f(s[2]) - 2; t < last + 4 * f(s[2]); t += st1) { raw = t; one(st, Math.max(0, t), s[1].equals("1"), w); for (int i = 0; i < b.length; i++) b[i] = (byte) (int) Math.max(0, Math.min(255, rgb[i])); out.write(b); } }
+        out.flush(); log.println("most faces " + most);
+    }
+    static int pix(int i) { return q(rgb[i * 3]) << 16 | q(rgb[i * 3 + 1]) << 8 | q(rgb[i * 3 + 2]); } static int q(float v) { return (int) Math.max(0, Math.min(255, v)); }
+}

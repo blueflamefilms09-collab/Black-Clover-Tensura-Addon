@@ -1,0 +1,87 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** How Yami moves: the katana, the sheath at the left hip, both arms, the turn of the shoulders, the legs. One table per page; everything in blocks, feet at 0, looking along +x, z to the right. */
+public final class HqYamiHand {
+    private HqYamiHand() {}
+    /** What the magic needs to know: the way of the cut, the eye of the viewer (counted from the cast), the guard, the blade, the mouth of the sheath, the left palm. */
+    public static float roll; public static float[] cam = {0, 0.12f, 0}, hand = {.6f, 1.4f, .3f}, dir = {1, 0, 0}, hip = {.2f, .95f, -.27f}, saya = {-.8f, -.3f, -.44f}, palm = {.7f, 1.4f, -.4f};
+    public static final float LONG = 33 * .026f;
+    /** Body of this moment: hips, neck, the line of the shoulders, both shoulders, both arms, the legs. */
+    public static float[] hips = new float[3], neck = new float[3], across = {0, 0, 1}, right = new float[3], left = new float[3], armR = new float[3], armL = new float[3]; public static float lean, yaw, legF, legB;
+    private static final PaintFigure SWORD = new PaintFigure("dark_katana", NAMES.length - 1), SHEATH = new PaintFigure("dark_sheath", NAMES.length - 1);
+    /** Left arm: a direction, or HILT = both hands on the grip, or SAYA = it holds the sheath. */
+    private static final float HILT = 9, SAYA = 8;
+    /** draw = the blade leaves the sheath, home = it starts to go back, click = it is home. */
+    public static float draw, home, click; private static float[][] K = {}; private static String now = "";
+    // tick, how (0 smooth, 1 thrown and settling, 2 faster and faster), right arm x y z, blade x y z, left arm x y z, lean, turn of the shoulders (+ = right shoulder back), front leg, back leg
+    private static float[][] k(float d, float h, float c, float... v) { draw = d; home = h; click = c; float[][] o = new float[v.length / 15][15]; for (int i = 0; i < v.length; i++) o[i / 15][i % 15] = v[i]; return o; }
+    private static void table(String page) {
+        now = page; K = switch (page) {
+            case "avidya_slash" -> k(1.2f, 19, 27,                                                        // one hand, lazy: out low to the right behind him, then up across to the left, and the sword stays there, on nobody's side
+                0, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .10f, -.60f, .2f, .2f,   3.4f, 1, -.25f, -.80f, .60f, -.55f, -.70f, .55f, SAYA, 0, 0, .34f, .62f, .55f, .45f,   4.3f, 2, .10f, -.90f, .55f, -.10f, -.85f, .60f, SAYA, 0, 0, .30f, .50f, .60f, .50f,
+                5.6f, 1, .72f, .62f, -.50f, .35f, .72f, -.75f, -.3f, -.8f, -.3f, -.06f, -.62f, .62f, .55f,   12, 0, .70f, .62f, -.48f, .25f, .80f, -.70f, -.25f, -.85f, -.3f, -.04f, -.55f, .55f, .50f,   15.5f, 1, .60f, -.62f, .45f, .62f, -.48f, .60f, .05f, -.95f, -.2f, .06f, -.05f, .32f, .30f,   19, 0, .60f, -.60f, .45f, .62f, -.45f, .60f, SAYA, 0, 0, .06f, -.05f, .25f, .22f,   27, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .06f, -.55f, .12f, .12f);
+            case "iai_slash" -> k(4.7f, 9.5f, 18,                                                         // nearly on his knees, does not move at all; then he is somewhere else
+                0, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .10f, -.55f, .2f, .2f,   3.6f, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .74f, -.95f, .95f, .85f,   4.7f, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .78f, -1.0f, .98f, .90f,
+                5.5f, 1, .45f, .02f, .88f, .30f, .04f, .95f, SAYA, 0, 0, .46f, .70f, 1.0f, .85f,   9.5f, 0, .40f, .0f, .90f, .22f, -.05f, .95f, SAYA, 0, 0, .40f, .60f, .92f, .80f,   18, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .10f, -.55f, .28f, .25f,   30, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .04f, -.45f, .10f, .10f);
+            case "black_moon" -> k(2, 191.5f, 197,                                                        // slowly out, straight up over the head; then the sword on his shoulder, he waits
+                0, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .08f, -.55f, .15f, .15f,   5, 0, .80f, .05f, .55f, .35f, .85f, .35f, .05f, -.95f, -.25f, .04f, .15f, .30f, .28f,   9, 0, .22f, .97f, -.05f, .02f, 1, -.03f, .05f, -.95f, -.3f, -.10f, .05f, .34f, .30f,   15.4f, 2, .16f, 1, -.05f, .0f, 1, -.02f, -.1f, -.95f, -.35f, -.14f, .0f, .36f, .34f,   17, 1, .20f, .98f, -.05f, .02f, 1, -.02f, .1f, -.95f, -.4f, .02f, .05f, .44f, .40f,   23, 0, .20f, .98f, -.05f, .02f, 1, -.02f, .1f, -.95f, -.4f, -.05f, .05f, .40f, .36f,
+                32, 0, .60f, -.72f, .28f, -.42f, .88f, .20f, .06f, -.98f, -.12f, -.02f, .18f, .20f, .18f,   100, 0, .57f, -.74f, .28f, -.46f, .86f, .20f, .06f, -.98f, -.12f, .01f, .20f, .20f, .18f,   180, 0, .60f, -.72f, .28f, -.42f, .88f, .20f, .06f, -.98f, -.12f, -.02f, .18f, .20f, .18f,   185, 0, .20f, .98f, -.05f, .02f, 1, -.02f, .1f, -.95f, -.35f, -.10f, .05f, .34f, .30f,   189.5f, 0, .30f, .93f, -.05f, .10f, .98f, -.02f, .1f, -.95f, -.35f, -.02f, .0f, .34f, .30f,   197, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .06f, -.55f, .12f, .12f);
+            case "death_thrust" -> k(.8f, 24, 32,                                                         // the blade level at the right hip, the left palm laid along it; everything behind one point
+                0, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .10f, -.60f, .2f, .2f,   3.2f, 0, -.50f, -.80f, .25f, 1, .06f, -.12f, .92f, -.10f, .16f, .30f, .85f, .65f, .55f,   7, 0, -.66f, -.72f, .20f, 1, .03f, -.10f, .94f, -.06f, .20f, .40f, 1.05f, .78f, .66f,   8.2f, 0, -.70f, -.70f, .18f, 1, .02f, -.09f, .95f, -.04f, .20f, .44f, 1.10f, .80f, .68f,
+                8.9f, 1, .98f, .04f, -.28f, 1, .0f, -.02f, -.75f, -.45f, -.45f, .46f, -.95f, .95f, .95f,   14, 0, .97f, .06f, -.26f, 1, .02f, -.02f, -.70f, -.50f, -.45f, .36f, -.88f, .90f, .90f,   19, 0, .85f, -.35f, .20f, .85f, -.45f, .25f, -.2f, -.9f, -.3f, .16f, -.20f, .50f, .50f,   24, 0, .62f, -.60f, .42f, .65f, -.42f, .58f, SAYA, 0, 0, .08f, -.05f, .28f, .28f,   32, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .06f, -.55f, .12f, .12f);
+            case "black_hole" -> k(1, 53, 60,                                                             // the left palm calls it, close before him; the sword waits over his right shoulder
+                0, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .08f, -.50f, .15f, .15f,   3.2f, 0, .30f, .20f, .92f, -.55f, .75f, .35f, .30f, -.75f, -.45f, .02f, .20f, .35f, .35f,   5.2f, 1, -.10f, .10f, .98f, .55f, .80f, .15f, .90f, .06f, -.36f, .12f, .62f, .62f, .55f,   28, 0, -.12f, .06f, .98f, .58f, .78f, .15f, .90f, .02f, -.36f, .16f, .66f, .66f, .60f,   47.5f, 0, -.10f, .10f, .98f, .55f, .80f, .15f, .90f, .06f, -.36f, .10f, .60f, .60f, .55f,
+                49, 1, .10f, -.35f, .90f, .75f, -.10f, .60f, .55f, -.35f, -.55f, .22f, .10f, .62f, .55f,   53, 0, .60f, -.60f, .45f, .62f, -.45f, .60f, SAYA, 0, 0, .08f, -.05f, .30f, .28f,   60, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .06f, -.55f, .12f, .12f);
+            default -> k(1.2f, 30, 38,                                                                    // Equinox: both hands, high over the head, one straight cut down to the ground
+                0, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .10f, -.60f, .2f, .2f,   4, 0, .75f, .20f, .20f, .30f, .92f, .10f, .75f, .10f, -.45f, .04f, .10f, .35f, .35f,   8.5f, 0, .22f, .96f, -.22f, -.72f, .68f, .0f, HILT, 0, 0, -.24f, .02f, .50f, .55f,   10.6f, 0, .10f, .98f, -.22f, -.88f, .46f, .0f, HILT, 0, 0, -.30f, .0f, .52f, .60f,
+                11.5f, 1, .86f, -.44f, -.24f, .90f, -.42f, .0f, HILT, 0, 0, .52f, -.05f, .90f, .85f,   20, 0, .86f, -.40f, -.24f, .92f, -.36f, .0f, HILT, 0, 0, .44f, -.04f, .84f, .80f,   25, 0, .70f, -.45f, .40f, .55f, -.30f, .78f, .1f, -.9f, -.3f, .12f, .15f, .40f, .40f,   30, 0, .60f, -.60f, .45f, .62f, -.45f, .60f, SAYA, 0, 0, .08f, -.05f, .28f, .28f,   38, 0, .5f, -.7f, -.6f, -.8f, -.3f, -.44f, SAYA, 0, 0, .06f, -.55f, .12f, .12f);
+        };
+    }
+    private static float soft(float x) { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); }
+    private static float sway(float x) { x = Math.max(0, x); return x > 6 ? 1 : 1 - (float) Math.exp(-3.4f * x) * cos(4.0f * x); }
+    private static void to(float[] o, float x, float y, float z, float l) { float n = Math.max(1e-4f, len(x, y, z)) / l; o[0] = x / n; o[1] = y / n; o[2] = z / n; }
+    private static float row(float[] a, float[] b, int i, float k) { return a[i] + (b[i] - a[i]) * k; }
+    private static final float[] A = new float[3], B = new float[3], C = new float[3];
+    private static void arm(float[] o, float[] key) { if (key[8] == HILT) to(o, hand[0] - dir[0] * .30f - left[0], hand[1] - dir[1] * .30f - left[1], hand[2] - dir[2] * .30f - left[2], 1); else if (key[8] == SAYA) to(o, hip[0] + saya[0] * .12f - left[0], hip[1] + saya[1] * .12f - left[1], hip[2] + saya[2] * .12f - left[2], 1); else to(o, key[8], key[9], key[10], 1); }
+    /** Everything above for this tick. first = from his own eyes: the hip is out of sight there, so the sheath stands a little higher, at the lower left. */
+    public static void pose(String page, float t, boolean first) {
+        if (!page.equals(now)) table(page);
+        int i = 0; while (i < K.length - 2 && K[i + 1][0] <= t) i++; float[] a = K[i], b = K[i + 1]; float x = (t - a[0]) / (b[0] - a[0]), q, late, hold = 1;
+        if (b[1] == 1) { q = x * x * (3 - 2 * x); late = q; } else if (b[1] == 2) { q = clamp(x) * clamp(x); late = q; } else { q = soft(x); late = soft(x * 1.15f - .15f); }
+        if (a[1] == 1 && x < 1) hold = 1; float settle = a[1] == 1 ? (1 - sway((t - a[0]) / 1.6f)) : 0;                 // after a throw the body runs a little past the pose and comes back
+        lean = row(a, b, 11, q) - settle * .10f; yaw = row(a, b, 12, late) + settle * (i > 0 ? (a[12] - K[i - 1][12]) * .18f : 0); legF = row(a, b, 13, q); legB = row(a, b, 14, q);
+        float y0 = .75f * Math.min(cos(legF), cos(legB)); hips[0] = 0; hips[1] = y0; hips[2] = 0; neck[0] = .75f * sin(lean); neck[1] = y0 + .75f * cos(lean); neck[2] = 0; across[0] = -sin(yaw); across[2] = cos(yaw);
+        for (int s = 0; s < 2; s++) { float[] o = s == 0 ? right : left; float e = s == 0 ? .375f : -.375f; o[0] = neck[0] - .09f * sin(lean) + across[0] * e; o[1] = neck[1] - .09f * cos(lean); o[2] = across[2] * e; }
+        to(saya, first ? -.80f : -.78f, first ? -.28f : -.34f, -.42f, 1); if (first) { hip[0] = .62f; hip[1] = 1.27f - (.75f - y0) * .25f; hip[2] = -.06f; } else { hip[0] = .20f + .10f * sin(lean) - across[0] * .27f; hip[1] = y0 + .16f; hip[2] = -across[2] * .30f; }
+        float L = first ? 33 * .024f : LONG; float bx = saya[0], by = saya[1], bz = saya[2];
+        // the free hand and the free blade, straight from the table
+        to(A, a[2], a[3], a[4], 1); to(B, b[2], b[3], b[4], 1); to(armR, A[0] + (B[0] - A[0]) * q, A[1] + (B[1] - A[1]) * q, A[2] + (B[2] - A[2]) * q, 1); float over = settle * .16f;
+        to(A, a[5], a[6], a[7], 1); to(B, b[5], b[6], b[7], 1); to(dir, A[0] + (B[0] - A[0]) * q, A[1] + (B[1] - A[1]) * q, A[2] + (B[2] - A[2]) * q, 1);
+        if (settle != 0 && i > 0) { to(C, K[i - 1][5], K[i - 1][6], K[i - 1][7], 1); to(dir, dir[0] + (A[0] - C[0]) * over, dir[1] + (A[1] - C[1]) * over, dir[2] + (A[2] - C[2]) * over, 1); }
+        if (first) { hand[0] = Math.max(.40f, .42f + .42f * armR[0] + dir[0] * .10f); hand[1] = Math.max(1.12f, 1.14f + .40f * armR[1] + dir[1] * .08f); hand[2] = .44f + .34f * armR[2] + dir[2] * .08f; } else for (int c = 0; c < 3; c++) hand[c] = right[c] + armR[c] * .68f + dir[c] * .15f;
+        // the rail of the sheath
+        if (t < draw || t >= click) { for (int c = 0; c < 3; c++) { hand[c] = hip[c]; dir[c] = saya[c]; } if (t < draw && t > draw - 1.5f) hand[1] += .006f * sin(t * 9); }
+        else if (t < draw + 1.1f) { float k = soft((t - draw) / 1.1f); for (int c = 0; c < 3; c++) hand[c] = mix(hip[c], hand[c], k); to(dir, mix(bx, dir[0], k), mix(by, dir[1], k) + .5f * sin(3.1416f * k), mix(bz, dir[2], k), 1); }
+        else if (t > home) { float n = (t - home) / (click - home), find = soft(n / .42f), slide = .80f * soft((n - .40f) / .42f) + .20f * smooth((n - .93f) / .07f); float ux = mix(dir[0], .45f, soft(find * 2)), uy = mix(dir[1], .80f, soft(find * 2)), uz = mix(dir[2], -.1f, soft(find * 2)), g = soft(find * 2 - 1); to(dir, mix(ux, bx, g), mix(uy, by, g), mix(uz, bz, g), 1); for (int c = 0; c < 3; c++) hand[c] = slide > 0 ? hip[c] - saya[c] * L * (1 - slide) : mix(hand[c], hip[c] - saya[c] * L, find); }
+        to(armR, hand[0] - dir[0] * .15f - right[0], hand[1] - dir[1] * .15f - right[1], hand[2] - dir[2] * .15f - right[2], 1);
+        arm(A, a); arm(B, b); to(armL, A[0] + (B[0] - A[0]) * q, A[1] + (B[1] - A[1]) * q, A[2] + (B[2] - A[2]) * q, 1); for (int c = 0; c < 3; c++) palm[c] = left[c] + armL[c] * .74f;
+    }
+    /** The sheath, the sword, and the dark on the blade: a wet black coat that burns, violet behind it. coat 0..1. */
+    public static void sword(MagicMesh m, float t, boolean first, float coat) {
+        float size = first ? .024f : .026f, l = 33 * size;
+        PaintFigure.rest(); SHEATH.draw(m, hip[0], hip[1], hip[2], size, (float) Math.atan2(saya[0], saya[2]), -(float) Math.asin(saya[1]), -99, 99, 0.1f, 0xFFFFFFFF);
+        PaintFigure.rest(); SWORD.draw(m, hand[0], hand[1], hand[2], size, (float) Math.atan2(dir[0], dir[2]), -(float) Math.asin(dir[1]), -99, 99, 0.1f, 0xFFFFFFFF); if (coat <= 0.02f) return;
+        float ux = 0, uy = 1, uz = 0, k = dir[1]; ux -= dir[0] * k; uy -= dir[1] * k; uz -= dir[2] * k; float n = len(ux, uy, uz); if (n < .2f) { ux = -1; uy = 0; uz = 0; n = 1; } ux /= n; uy /= n; uz /= n; float vx = dir[1] * uz - dir[2] * uy, vy = dir[2] * ux - dir[0] * uz, vz = dir[0] * uy - dir[1] * ux;
+        for (int o = 0; o < 2; o++) for (int i = 0, c = m.some(9, 5); i < c; i++) { float a = i * 2.4f, from = 0.05f + 0.55f * i / c, L = l * (0.45f + 0.45f * rnd(i, 3)) * coat, s = size * (first ? 1.3f : 2.2f); for (int q = 0; q <= 6; q++) { float f = q / 6f, w = f * f, e = s * sin(a) * (0.6f + 0.9f * f), g = s * cos(a) * (0.6f + 0.9f * f), along = l * from + L * f; HqYamiInk.pt(hand[0] + dir[0] * along + ux * e + vx * g - 0.10f * w, hand[1] + dir[1] * along + uy * e + vy * g + 0.14f * w * (0.4f + rnd(i, 5)) + 0.03f * sin(t * 0.9f + i + f * 4), hand[2] + dir[2] * along + uz * e + vz * g, size * (first ? 0.55f : 1) * (o == 0 ? 3.1f : 2.3f) * (0.4f + f) * (1 - f * f), alpha(o == 0 ? HqYamiInk.GLOW : i == 8 ? HqYamiInk.GREY : HqYamiInk.BLACK, clamp(coat * 1.5f))); } HqYamiInk.hard(m); }
+    }
+    private static float len(float x, float y, float z) { return (float) Math.sqrt(x * x + y * y + z * z); }
+    /** Only for the film: somebody shoots arrows of light at him, so that one sees what the magic does with them. They fly at his chest, are caught at 0.62 of their way, bent, pulled thin and drunk at (x, y, z). Feet at 0. */
+    public static void arrows(MagicMesh m, float t, float from, float to, float x, float y, float z, float far) {
+        for (int i = 0; i < 40; i++) { float b = from + 5.5f * i, q = (t - b) / 9; if (b > to || q <= 0 || q >= 1.2f) continue; float sy = 1.3f + 1.4f * (i % 3 - 1) * .5f, sz = 2.6f * ((i * 5) % 7 - 3) / 3f;
+            for (int j = 0; j <= 8; j++) { float g = clamp(q - .16f * (1 - j / 8f)), k = smooth((g - .30f) / .70f), ax = far * (1 - g * 1.0f), ay = sy, az = sz * (1 - .6f * g); m.point(mix(ax, x, k * k), mix(ay, y, k), mix(az, z, k), (.045f + .05f * (j / 8f)) * (1 - k * .6f) * (j == 8 ? .3f : 1), alpha(0xFFFFD676, 1)); } m.ribbon(SOFT, true, 0, .5f); }
+    }
+}

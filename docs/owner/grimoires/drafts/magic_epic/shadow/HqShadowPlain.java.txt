@@ -9,7 +9,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 public final class HqShadowPlain {
     private HqShadowPlain() {}
     private static PaintFigure f(String n) { return new PaintFigure(n, NAMES.length - 1); }
-    private static final PaintFigure PALM = f("sh_palm"), FORK = f("sh_fork"), KNIFE = f("sh_knife"), CUP = f("sh_cup"), CANDLE = f("sh_candle");
+    private static final PaintFigure PALM = f("sh_grip"), FORK = f("sh_fork"), KNIFE = f("sh_knife"), CUP = f("sh_cup"), CANDLE = f("sh_candle");
     private static final float PI = 3.1416f;
     private static final int COLD0 = 0xFF0C1016, COLD1 = 0xFF18202A, COLD2 = 0xFF2A3743, COLD3 = 0xFF44586A;
     /** Half the width and half the height of the picture at one block from the eye: the renderer sets them to the player's field of view, so that what lies at the edge of the view stays there. */
@@ -61,7 +61,7 @@ public final class HqShadowPlain {
     private static void at(MagicMesh m, float x, float y, float d, int c) { x *= wide * d; y *= high * d; m.node(m.eye(0) + V[6] * d + V[0] * x + V[3] * y, m.eye(1) + V[7] * d + V[1] * x + V[4] * y, m.eye(2) + V[8] * d + V[2] * x + V[5] * y, 0.5f, 0.5f, c); }
     /** A torn hole in shadow: X, Y = how far its rim is from the middle (1 = the edge of the picture), up = moved up; outside it all is dark. */
     private static void frame(MagicMesh m, float X, float Y, float up, float d, int tone, int salt, float t) {
-        if (X > 1.45f && Y > 1.45f) return; int n = 26; if (tone == INK) { X *= 1.07f; Y *= 1.06f; }
+        if (X > 1.45f && Y > 1.45f) return; int n = 26;
         for (int o = tone >>> 24 < 255 ? 1 : -1; o < 2; o++) { for (int i = 0; i <= n; i++) { int j = i % n; float a = TAU * j / n, c = cos(a), s = sin(a), g = (0.93f + 0.13f * rnd(j, salt)) * (j % 3 == 0 ? 0.95f : 1) + 0.015f * sin(t * 0.7f + 3 * j), x = Math.signum(c) * (float) Math.pow(Math.abs(c), 0.74) * X * g, y = Math.signum(s) * (float) Math.pow(Math.abs(s), 0.74) * Y * g + up, e = 1 - 0.016f * (1 - o) * (1 + s) * 0.5f; if (o < 0) { at(m, x * 0.90f, y * 0.88f, d + 0.01f, 0x00141C25); at(m, x * 1.02f, y * 1.02f, d + 0.01f, 0xC0141C25); continue; } at(m, x * e, y * e, d + 0.004f * (1 - o), o == 0 ? PALE : tone); at(m, Math.signum(c) * (float) Math.pow(Math.abs(c), 0.74) * (o == 0 ? X * g * 1.02f : Math.max(2.4f, X * 1.3f)), Math.signum(s) * (float) Math.pow(Math.abs(s), 0.74) * (o == 0 ? Y * g * 1.02f : Math.max(2.4f, Y * 1.3f)) + up, d + 0.004f * (1 - o), o == 0 ? PALE : tone); } m.net(SOFT, false, 2); }
     }
     /** A strip across the picture from one place to the other, bowed; g = how much of it is there. */
@@ -69,11 +69,32 @@ public final class HqShadowPlain {
         if (g < 0.03f) return; int n = 7; float dx = x1 - x0, dy = y1 - y0, l = Math.max(0.01f, len(dx, dy, 0)), nx = -dy / l, ny = dx / l;
         for (int o = 0; o < 3; o++) { for (int i = 0; i <= n; i++) { float f = g * i / n, b = bow * 4 * f * (1 - f), W = w * (0.85f + 0.3f * rnd(i, salt)) * (i == n && g < 1 ? 0.15f : 1), lo = o == 1 ? -W : o == 0 ? -W : -0.55f * W, hi = o == 1 ? W : o == 0 ? W + Math.min(0.016f, 0.3f * W) : -0.15f * W; int c = o == 0 ? PALE : o == 1 ? INK : COLD2; at(m, x0 + dx * f + nx * (b + lo), y0 + dy * f + ny * (b + lo), d - 0.003f * o, c); at(m, x0 + dx * f + nx * (b + hi), y0 + dy * f + ny * (b + hi), d - 0.003f * o, c); } m.net(SOFT, false, 2); }
     }
-    /** The two arms of the own shadow that reach into the picture from its lower corners, and the torn rim that comes with them. k 0..1. */
-    private static void reach(MagicMesh m, float k, float t, int salt) { if (k < 0.02f || !view(m)) return; frame(m, mix(1.5f, 0.97f, k), mix(1.6f, 0.93f, k), 0.04f, 0.46f, INK, salt, t); for (int s = -1; s <= 1; s += 2) { sash(m, s * 1.12f, -1.05f, s * 0.50f, -0.60f, s * 0.10f, 0.085f, k, 0.45f, salt + 1); for (int i = 0; i < 4; i++) { float a = 0.35f + 0.42f * i + 0.08f * sin(t * 0.6f + i); sash(m, s * 0.51f, -0.61f, s * (0.51f - 0.17f * cos(a)), -0.61f + 0.28f * sin(a), s * 0.02f, 0.020f, clamp(k * 2 - 1), 0.448f, salt + 2 + i); } } }
+    /** A tooth at the edge of the picture: from its root outside to its tip, cold down the middle; blunt 0 = a point. */
+    private static void fang(MagicMesh m, float x0, float y0, float x1, float y1, float bow, float w, float blunt, float g, int salt) {
+        if (g < 0.03f) return; int n = 5; float dx = (x1 - x0) * g, dy = (y1 - y0) * g, l = Math.max(0.01f, len(dx, dy, 0)), nx = -dy / l, ny = dx / l;
+        for (int o = 0; o < 3; o++) { for (int i = 0; i <= n; i++) { float f = i / (float) n, b = bow * 4 * f * (1 - f), W = w * (i == n ? blunt * 0.8f : 1 - (1 - blunt) * f) * (0.82f + 0.36f * rnd(i, salt)), lo = o == 2 ? -0.35f * W : -W, hi = o == 2 ? 0.35f * W : o == 0 ? W + Math.min(0.012f, 0.3f * W) : W; int c = o == 0 ? PALE : o == 1 ? INK : f > 0.6f ? COLD3 : COLD1; at(m, x0 + dx * f + nx * (b + lo), y0 + dy * f + ny * (b + lo), 0.46f - 0.003f * o, c); at(m, x0 + dx * f + nx * (b + hi), y0 + dy * f + ny * (b + hi), 0.46f - 0.003f * o, c); } m.net(SOFT, false, 2); }
+    }
+    private static final int THORNS = 0, FINGERS = 1, RAGS = 2, BARS = 3, STRIPS = 4, STREAKS = 5, ROOTS = 6, CLOTH = 7, CORNERS = 8, LANTERN = 9, CURTAINS = 10;
+    /** What the caster has at the edge of the own view: thin, never all the way round, and another thing on every page. k 0..1 = how far it has come in. */
+    private static void edge(MagicMesh m, int kind, float k, float t, int salt) {
+        if (k < 0.02f || !view(m)) return;
+        switch (kind) {
+            case THORNS -> { for (int i = 0; i < 8; i++) { int s = i % 2 * 2 - 1, j = i / 2; fang(m, s * 1.12f, -1.0f + 0.42f * j, s * (0.76f + 0.05f * j + 0.12f * rnd(i, salt + 3)), -0.72f + 0.46f * j + 0.22f * rnd(i, salt), 0.03f * s, 0.05f + 0.04f * rnd(i, salt + 5), 0, k, salt + i); } }
+            case FINGERS -> { for (int i = 0; i < 8; i++) { int s = i % 2 * 2 - 1, j = i / 2; float in = 0.04f * sin(t * 0.5f + j); fang(m, s * 1.14f, 0.46f - 0.34f * j, s * (0.70f + 0.06f * Math.abs(j - 1) + in), 0.30f - 0.29f * j, s * 0.06f, 0.080f, 0.72f, k, salt + i); } }
+            case RAGS -> { for (int i = 0; i < 9; i++) { float x = -1.02f + 0.255f * i, L = 0.12f + 0.26f * rnd(i, salt) + 0.12f * Math.abs(x); fang(m, x, 1.1f, x + 0.05f * sin(t * 0.2f + i), 1.02f - L, 0.02f * sin(t * 0.16f + 2 * i), 0.075f, 0.15f, k, salt + i); } }
+            case BARS -> { for (int s = -1; s <= 1; s += 2) for (int i = 0; i < 2; i++) sash(m, s * (0.90f + 0.13f * i), -1.15f, s * (0.86f + 0.13f * i), 1.15f, s * 0.035f, 0.028f, clamp(k * 1.3f - 0.2f * i), 0.46f, salt + i); }
+            case STRIPS -> { float o = 0.012f * sin(t * 0.15f); sash(m, -1.12f, 0.60f + o, -0.58f, 1.12f, -0.04f, 0.06f, k, 0.46f, salt); sash(m, -1.12f, 0.30f - o, -0.80f, 1.12f, -0.03f, 0.028f, k, 0.455f, salt + 1); sash(m, 1.12f, 0.52f - o, 0.66f, 1.12f, 0.04f, 0.055f, k, 0.46f, salt + 2); sash(m, 1.04f + o, 1.1f, 0.97f, -0.45f, -0.03f, 0.030f, k, 0.455f, salt + 3); }
+            case STREAKS -> { for (int i = 0; i < 10; i++) { int s = i % 2 * 2 - 1; float q = frac(t * 0.22f + rnd(i, salt)), y = -0.85f + 0.19f * i; fang(m, s * 1.12f, y, s * (1.02f - 0.30f * sin(3.1416f * q)), y * 0.96f, 0, 0.030f, 0, k, salt + i); } }
+            case ROOTS -> { for (int i = 0; i < 9; i++) { float x = -1.0f + 0.25f * i; fang(m, x, -1.12f, x * 1.02f + 0.06f * (rnd(i, salt) - 0.5f), -1.0f + (0.10f + 0.42f * Math.abs(x)) * (0.7f + 0.5f * rnd(i, salt + 1)), 0.02f, 0.06f, 0, k, salt + i); } }
+            case CLOTH -> { for (int i = 0; i < 4; i++) sash(m, 1.02f - 0.05f * i, 1.12f, 1.12f - 0.03f * i, -0.75f + 0.45f * i, -0.07f - 0.03f * i, 0.055f, k, 0.46f - 0.004f * i, salt + i); sash(m, 1.1f, 0.98f, 0.1f, 1.08f, 0.05f, 0.04f, k, 0.44f, salt + 5); }
+            case CORNERS -> { for (int s = -1; s <= 1; s += 2) { sash(m, s * -1.12f, s * 0.42f, s * -0.62f, s * 1.12f, 0, 0.085f, k, 0.46f, salt); sash(m, s * -1.12f, s * 0.66f, s * -0.80f, s * 1.12f, 0, 0.06f, k, 0.45f, salt + 1); } }
+            case LANTERN -> { for (int i = 0; i < 9; i++) { float x = -1.15f + 2.3f * frac(i / 9f + t * 0.012f); fang(m, x - 0.05f, 1.1f, x + 0.05f, 0.88f - 0.05f * (i % 2), 0, 0.085f, 0.1f, k * smooth(5 * (1.15f - Math.abs(x))), salt + i); } }
+            default -> { for (int s = -1; s <= 1; s += 2) for (int i = 0; i < 3; i++) sash(m, s * (0.62f + 0.17f * i), 1.13f, s * 1.10f, 0.62f - 0.50f * i, s * -0.10f, 0.050f, k, 0.46f - 0.004f * i, salt + i); }
+        }
+    }
     /** The part at the caster for pages that happen somewhere else: their shadow falls the wrong way, towards the foe, and moves before they do. */
-    static void self(MagicMesh m, float t, float dur) {
-        float G = -0.965f, in = ease(t / 2.5f), out = smooth((t - dur + 6) / 6), k = in * (1 - out); boolean me = len(m.eye(0), m.eye(1) - 0.65f, m.eye(2)) < 0.8f; pool(m, 0, G + 0.01f, 0, 0.62f * k, 301, t, 0.22f * k); pose(2.75f + 0.12f * sin(t * 0.8f), 2.75f - 0.12f * sin(t * 0.8f), 0.15f, 0.15f, 0.1f * sin(t * 0.5f), 0); stray(m, 0.05f, G + 0.05f, 0, 0, 0.062f * k, 1 + 0.9f * in * (1 - out)); hop(m, t - 0.6f, 0, G, 0, 1.2f, 0.25f, 4, 302); if (me) reach(m, k * (1 - 0.6f * smooth((t - 8) / 5)), t, 303);
+    static void self(MagicMesh m, float t, float dur, int kind) {
+        float G = -0.965f, in = ease(t / 2.5f), out = smooth((t - dur + 6) / 6), k = in * (1 - out); boolean me = len(m.eye(0), m.eye(1) - 0.65f, m.eye(2)) < 0.8f; pool(m, 0, G + 0.01f, 0, 0.62f * k, 301, t, 0.22f * k); pose(2.75f + 0.12f * sin(t * 0.8f), 2.75f - 0.12f * sin(t * 0.8f), 0.15f, 0.15f, 0.1f * sin(t * 0.5f), 0); stray(m, 0.05f, G + 0.05f, 0, 0, 0.062f * k, 1 + 0.9f * in * (1 - out)); hop(m, t - 0.6f, 0, G, 0, 1.2f, 0.25f, 4, 302); if (me) edge(m, kind, k, t, 303);
     }
 
     // ------------------------------------------------------------------ Shadow Needles
@@ -84,7 +105,7 @@ public final class HqShadowPlain {
         if (tip - tail > 0.3f) { for (int i = 0; i < 9; i++) { float f = i / 8f, x = mix(tail, tip, f), low = 1 - smooth((x - 1.2f) / (me ? 6.5f : 3.2f)); knot(x, mix(0, G + 0.03f, low) + (i > 0 && i < 7 ? 0.10f * (rnd(i, 312) - 0.5f) : 0), i > 0 && i < 7 ? 0.10f * (rnd(i, 313) - 0.5f) : 0, 0.21f * (i == 0 ? 0.12f : i == 1 ? 0.55f : i == 2 ? 0.85f : i == 3 ? 1.05f : i == 4 ? 0.85f : i == 5 ? 0.92f : i == 6 ? 0.55f : i == 7 ? 0.42f : 0.01f) * (1 - 0.4f * low) * (me ? 0.62f : 1.1f)); } thorn(m, m.some(8, 4), 314); }
         float rip = Math.min(tip - 0.6f, 6.5f), shut = mix(1.0f, 6.5f, smooth((t - 5) / 7)); if (rip > shut + 0.2f) { for (int o = 0; o < 2; o++) { for (int i = 0; i <= 6; i++) { float f = i / 6f; dot(mix(shut, rip, f), 0.10f * (rnd(i, 315) - 0.5f), (o == 0 ? 0.24f : 0.13f) * (i == 0 || i == 6 ? 0.05f : 0.6f + 0.7f * rnd(i, 316))); } if (o == 0) floor(m, G + 0.02f, 0.03f); else { for (int i = 0; i < dots; i++) { m.node(SX[i], G + 0.034f, SZ[i] - SW[i], 0.5f, 0.5f, COLD2); m.node(SX[i], G + 0.034f, SZ[i] + SW[i], 0.5f, 0.5f, COLD0); } m.net(SOFT, false, 2); dots = 0; } } rags(m, mix(shut, rip, 0.5f), G, 0, 0.42f, 5, 0.35f, 317, t); }
         for (int i = 0, n = m.some(12, 6); i < n; i++) { float x = 1.4f + (len - 2) * (i + 0.8f * rnd(i, 318)) / n, q = t - (x - 1.6f) / 1.8f; if (q < 0 || q > 7 || x > len) continue; float a = TAU * rnd(i, 319), o = ease(q / 5), y = mix(0, G + 0.5f, 1 - smooth((x - 1.2f) / 3.2f)); if (me && Math.abs(cos(a)) < 0.5f && x < 3) continue; if (i % 3 == 0 && x < 7) { if (!me) bit(m, i % 2, x + 0.6f * o, Math.max(G, y - 0.05f * q * q + 0.3f * o), cos(a) * (0.3f + 0.7f * o), 0.28f * (1 - smooth((q - 4) / 3)), q, i); } else scrap(m, x + 1.1f * o, Math.max(G + 0.03f, y + sin(a) * 0.6f * o - 0.03f * q * q), cos(a) * (0.2f + 0.6f * o), (0.14f + 0.16f * rnd(i, 320)) * (1 - smooth((q - 3) / 4)), i + q * 0.4f, i + q * 0.5f); }
-        if (me) { float k = smooth(t / 1.2f) * (1 - smooth((t - 3.5f) / 5)); reach(m, k, t, 321); }
+        if (me) { float k = smooth(t / 1.2f) * (1 - smooth((t - 3.5f) / 5)); edge(m, THORNS, k, t, 321); }
     }
     /** Where the needles hit: the foe's shadow falls out behind it, the three thorns go through its hands and its heart and nail it to the ground; it jerks, and so does its owner. */
     static void pin(MagicMesh m, float t, float dur, float r) {
@@ -94,18 +115,19 @@ public final class HqShadowPlain {
     }
 
     // ------------------------------------------------------------------ Grasping Hands
-    private static void palm(MagicMesh m, PaintFigure fig, float x, float y, float z, float S, float yaw, float tip, float grip, float t, int salt) {
-        int first = m.quads(); PaintFigure.rest(); PaintFigure.bend(0, 0.22f * grip, 0, 0.05f * sin(t * 0.21f + salt)); PaintFigure.bend(1, 0.55f * grip - 0.12f * (1 - grip), 0.10f * sin(t * 0.17f + salt), 0); for (int k = 0; k < 4; k++) { float play = 0.17f * sin(t * 0.42f - 0.9f * k + salt); PaintFigure.bend(2 + 2 * k, -0.25f + 0.95f * grip + play, 0, (1.5f - k) * 0.17f * (1 - 0.7f * grip)); PaintFigure.bend(3 + 2 * k, 0.15f + 0.95f * grip + 1.2f * play, 0, 0); } PaintFigure.bend(10, 0.7f * grip, 0, -0.35f * (1 - grip) + 0.08f * sin(t * 0.33f + salt)); fig.draw(m, x, y, z, S, yaw, tip, -99, 99, 0.1f, 0xFFFFFFFF); under(m, first, 0.01f);
-    }
     /** How hard the hands pull just now: three times, slowly down, slowly up again. The foe sinks with it. */
     public static float tug(float t, float dur) { float s = 0; for (int i = 0; i < 3; i++) { float q = t - 10 - 13 * i; if (q < dur - 14 - 10 - 13 * i) s = Math.max(s, smooth(q / 2.5f) * (1 - smooth((q - 6) / 5))); } return s; }
-    /** The foe's own shadow is too long and raises its arms before its owner can: two great hands with knuckles and torn cuffs shut round it, small ones hold its legs. Now and then they pull, and it sinks a little into the dark. */
+    /** Two giant hands of shadow, taller than the foe, get up left and right of it, open, every finger apart; cold light stands inside them and shows in the gaps. Then they bend over and close round it, one high, one low. Three times they pull, and it sinks a little into the dark. */
     static void grasp(MagicMesh m, float t, float dur, float r) {
-        float k0 = r / 1.5f * 1.1f, end = t - (dur - 9), up = ease((t - 0.8f) / 2.6f), off = smooth((end - 1) / 6), grip = smooth((t - 2.6f) / 1.6f) * (1 - smooth(end / 2.5f)), pull = tug(t, dur); pool(m, 0, 0.01f, 0, 1.12f * k0 * smooth(t / 2) * (1 - off) * (1 + 0.10f * pull), 351, t, (0.34f + 0.25f * pull) * (1 - off));
-        pose(1.2f + 1.0f * smooth(t / 2), 1.2f + 1.0f * smooth(t / 2), 0.2f, 0.2f, 0.12f * sin(t * 0.3f), 0); stray(m, 0.2f, 0.045f, 0.1f, 0.55f, 0.066f * k0 * smooth((t + 0.5f) / 1.5f) * (1 - smooth((end - 3) / 6)), 1.5f + 0.15f * sin(t * 0.21f));
-        for (int s = -1; s <= 1; s += 2) { float a = s * 1.35f + 0.35f, D = (1.12f - 0.12f * pull) * k0; palm(m, PALM, sin(a) * D, 0.03f - 0.42f * pull, cos(a) * D, (s > 0 ? 0.074f : 0.066f) * k0 * (0.4f + 0.6f * up), a + PI, mix(-UP, mix(-0.32f, 0.20f, grip) + 0.10f * pull, up * (1 - off)), Math.min(1, grip * (0.93f + 0.12f * pull)), t, s); rags(m, sin(a) * D, 0.02f, cos(a) * D, 0.36f * k0 * up * (1 - off), 5, 0.4f * (1 - off), 352 + s, t); }
-        for (int i = 0, n = m.some(4, 2); i < n; i++) { float a = i * UP + 0.95f + 0.3f * rnd(i, 354), b = smooth((t - 3 - 0.8f * i) / 2.5f) * (1 - smooth((end + 1 - 0.5f * i) / 4)); palm(m, HAND, sin(a) * 0.62f * k0, 0.02f - 0.15f * pull, cos(a) * 0.62f * k0, 0.030f * k0, a + PI, mix(-UP, 0.18f, b), 0.75f * b, t * 1.4f, i * 2); }
-        for (int i = 0; i < 3; i++) hop(m, t - 11 - 13 * i, 0, 0, 0, 1.2f * k0, 0.22f, 4, 355 + i); hop(m, t - 1.1f, 0, 0, 0, 1.4f * k0, 0.45f, m.some(7, 3), 358); burstOf(m, t - 4, 0, 0.2f, 0, 1.5f * k0, 1.9f, 0.18f, m.some(12, 6), 359); burstOf(m, end, 0, 0.1f, 0, 1.4f * k0, 1.8f, 0.2f, m.some(14, 6), 363);
+        float k = r / 1.5f, end = t - (dur - 9), up = ease((t - 0.6f) / 2.4f), off = smooth((end - 1.5f) / 5), shut = smooth((t - 5) / 2.2f) * (1 - smooth(end / 2.5f)), pull = tug(t, dur); pool(m, 0, 0.01f, 0, 1.05f * k * smooth(t / 2) * (1 - off) * (1 + 0.10f * pull), 351, t, (0.30f + 0.22f * pull) * (1 - off));
+        for (int s = -1; s <= 1; s += 2) {
+            float S = (s > 0 ? 0.092f : 0.084f) * k * (0.35f + 0.65f * up), z = s * mix(1.95f, 1.50f, shut) * k, x = mix(-0.25f, s > 0 ? -0.36f : -0.66f, shut) * k, y = 0.05f + (s > 0 ? 0.10f * shut : -0.62f * shut) * k - 0.40f * pull * k, yaw = UP + s * mix(0.42f, 0.10f, shut), c = cos(yaw), q = sin(yaw), glow = up * (1 - off) * (0.75f + 0.25f * pull);
+            float cy = y + mix(1.75f, 1.30f, shut) * k, cz = z - s * 1.2f * shut * k, R = 0.80f * k; for (int i = 0; i <= 12; i++) { float a = TAU * i / 12; m.node(x + 0.22f * k, cy, cz, 0.5f, 0.5f, alpha(0xFF8FC0DA, 0.62f * glow)); m.node(x + 0.22f * k + c * cos(a) * R, Math.max(0.04f, cy + sin(a) * R * 1.25f), cz + q * cos(a) * R, 0.5f, 0.5f, 0x008FC0DA); } m.net(SOFT, false, 2);     // the cold inside
+            int first = m.quads(); PaintFigure.rest(); PaintFigure.bend(0, 0.10f * shut, 0, 0.05f * sin(t * 0.2f)); PaintFigure.bend(1, 0.12f * shut - 0.10f * (1 - shut), 0, 0.12f * (1 - shut) - 0.78f * shut + 0.04f * sin(t * 0.17f));
+            for (int i = 0; i < 4; i++) { float play = 0.10f * sin(t * 0.42f - 0.9f * i + s); PaintFigure.bend(2 + 2 * i, -0.12f + 0.26f * shut + 0.14f * pull + play, 0, (1.5f - i) * mix(0.25f, 0.20f, shut)); PaintFigure.bend(3 + 2 * i, 0.12f + 0.55f * shut + 0.15f * pull + play, 0, 0); } PaintFigure.bend(10, 0.45f * shut, 0, -0.12f + 0.25f * shut);
+            PALM.draw(m, x, y, z, S, yaw, mix(-UP, 0.10f * shut, up * (1 - off)), -99, 99, 0.1f, 0xFFFFFFFF); under(m, first, 0.01f); if (s < 0) for (int i = first * 12; i < m.quads() * 12; i += 3) { float d = (m.pos[i] - x) * c - (m.pos[i + 2] - z) * q; m.pos[i] -= 2 * d * c; m.pos[i + 2] += 2 * d * q; }     // the left one is the right one in the mirror
+            rags(m, x, 0.02f, z, 0.42f * k * up * (1 - off), 5, 0.45f * (1 - off), 352 + s, t); }
+        for (int i = 0; i < 3; i++) hop(m, t - 11 - 13 * i, 0, 0, 0, 1.3f * k, 0.22f, 4, 355 + i); hop(m, t - 0.9f, 0, 0, 1.9f * k, 0.9f * k, 0.45f, 4, 358); hop(m, t - 0.9f, 0, 0, -1.9f * k, 0.9f * k, 0.45f, 4, 360); burstOf(m, t - 6.5f, 0, 0.4f, 0, 1.5f * k, 1.9f, 0.16f, m.some(10, 5), 359); burstOf(m, end, 0, 0.1f, 0, 1.6f * k, 2.2f, 0.24f, m.some(16, 7), 363);
     }
 
     // ------------------------------------------------------------------ Shadow Slip
@@ -135,7 +157,7 @@ public final class HqShadowPlain {
         if (t > 14 && t < 21 && !me) { PaintFigure.rest(); stand(m, 0, 0.03f - 2.05f * drop, 0, 0.0640f, UP + 1.45f * smooth((t - 15.4f) / 2.4f), 0, 1); under(m, 0, 0.005f); }
         hop(m, t - 2, 0, 0, 0, 1.1f, 0.2f, 4, 397); hop(m, t - 17, 0, 0, 0, 1.0f, 0.25f, m.some(5, 2), 398); if (!me) burstOf(m, t - 14, 0, 0.3f, 0, 1.2f, 2.0f, 0.16f, m.some(16, 7), 399);
         if (me && view(m)) {
-            float hid = smooth((t - 9) / 5) * (1 - smooth((t - dur + 6) / 6)), loose = smooth((t - 14) / 3); frame(m, mix(1.5f, 1.015f + 0.012f * sin(t * 0.17f), hid), mix(1.7f, 1.0f + 0.015f * sin(t * 0.13f), hid), 0, 0.47f, INK, 401, t * 0.3f);
+            float hid = smooth((t - 9) / 5) * (1 - smooth((t - dur + 6) / 6)), loose = smooth((t - 14) / 3); edge(m, STRIPS, hid, t, 401);
             if (loose < 1) for (int i = 0; i < 8; i++) { int s = i % 2 == 0 ? 1 : -1; float g = smooth((t - 2.2f - 1.05f * i) / 2.4f), h = i / 2 * 0.42f, sl = 0.5f * loose; if (i < 6) sash(m, s * (1.12f + sl), -0.98f + h, s * (0.42f + 0.12f * (i / 2) + sl), -0.90f + 0.13f * i + (i > 3 ? 0.4f : 0), s * 0.10f, 0.10f, g, 0.43f - 0.004f * i, 402 + i); else sash(m, s * (1.1f + sl), 0.35f, s * (0.25f + sl), 1.12f + sl, -s * 0.08f, 0.11f, g, 0.41f, 402 + i); }
         }
     }
@@ -152,7 +174,7 @@ public final class HqShadowPlain {
             float q = t - 8.2f - 0.3f * i; if (q > 0 && q < 5) for (int o = 0; o < 2; o++) { float e = ease(q / 1.3f), th = 0.14f * (1 - smooth((q - 1) / 4)), c = cos(a + UP), s = sin(a + UP); for (int k = 0; k <= 6; k++) { float f = k / 6f * e, u = -1.1f + 2.2f * f, w = th * sin(PI * k / 6f); m.node(foe + c * u + cos(a) * 0.55f, G + 1.95f - 1.25f * f - w, s * u + sin(a) * 0.55f, 0.5f, 0.5f, o == 0 ? PALE : INK); m.node(foe + c * u + cos(a) * 0.55f, G + 1.95f - 1.25f * f + w + (o == 0 ? 0.03f * sin(PI * k / 6f) : 0), s * u + sin(a) * 0.55f, 0.5f, 0.5f, o == 0 ? PALE : INK); } m.net(SOFT, false, 2); }
         }
         hop(m, t - 8, foe, G, 0, 1.9f, 0.6f, m.some(8, 4), 422); burstOf(m, t - 8, foe, G + 0.4f, 0, 1.9f, 1.8f, 0.22f, m.some(16, 7), 423); burstOf(m, t - 13, foe, G, 0, 2.0f, 1.0f, 0.2f, m.some(12, 5), 427);
-        if (me) { float k = smooth(t / 1.5f) * (1 - smooth((t - 9) / 5)); if (view(m)) frame(m, mix(1.5f, 0.98f, k), mix(1.6f, 0.95f, k), 0, 0.47f, INK, 428, t); for (int s = -1; s <= 1; s += 2) { float q = t - 1 - (s > 0 ? 0 : 1.2f), down = clamp((q - 6) / 2); if (q <= 0) continue; running(q * 1.3f + s); PaintFigure.bend(0, 0, 0, 0.1f); int first = m.quads(); stand(m, len + 1.6f + 0.62f * Math.min(q, 7), G + 0.05f, s * (1.75f + 0.12f * q), 0.066f * (1 - smooth((q - 9) / 3)), UP - s * 0.9f, down * down * UP, 1); under(m, first, G); } }     // two of them run past you, left and right
+        if (me) { float k = smooth(t / 1.5f) * (1 - smooth((t - 9) / 5)); edge(m, STREAKS, k, t, 428); for (int s = -1; s <= 1; s += 2) { float q = t - 1 - (s > 0 ? 0 : 1.2f), down = clamp((q - 6) / 2); if (q <= 0) continue; running(q * 1.3f + s); PaintFigure.bend(0, 0, 0, 0.1f); int first = m.quads(); stand(m, len + 1.6f + 0.62f * Math.min(q, 7), G + 0.05f, s * (1.75f + 0.12f * q), 0.066f * (1 - smooth((q - 9) / 3)), UP - s * 0.9f, down * down * UP, 1); under(m, first, G); } }     // two of them run past you, left and right
     }
 
     // ------------------------------------------------------------------ Shadow Eruption
@@ -160,7 +182,7 @@ public final class HqShadowPlain {
     static void erupt(MagicMesh m, float t, float dur, float r) {
         float end = t - (dur - 8), out = smooth((end - 1) / 7), G0 = ease((t + 0.6f) / 3.5f); boolean me = len(m.eye(0), m.eye(1) - 1.6f, m.eye(2)) < 0.7f; pool(m, 0, 0.01f, 0, 0.98f * r * G0 * (1 - out), 431, t, 0.55f * (1 - out)); for (int i = 0; i < 3; i++) { float a = 2.6f + i * TAU / 3; pose(2.6f + 0.2f * sin(t * 1.7f + i), 2.6f - 0.2f * sin(t * 1.7f + i), 0.3f, 0.3f, 0, 0); stray(m, 0.2f * cos(a), 0.06f, 0.2f * sin(a), a, 0.07f * smooth((t + 0.6f) / 1.2f) * (1 - out), 1 + 0.9f * G0); }
         for (int k = 0; k < 3; k++) for (int i = 0, n = m.some(5 + 3 * k, 3 + 2 * k); i < n; i++) { float a = TAU * (i + 0.5f * rnd(i, 432 + k) + 0.5f * k) / n, D = r * (0.27f + 0.27f * k + 0.08f * rnd(i, 435 + k)), b = t - 0.2f - 1.25f * k - 0.6f * rnd(i, 438 + k), rise = clamp(b / 1.2f), back = 0.5f - 0.5f * cos(a), H = r * (0.24f + 0.22f * k) * (0.75f + 0.5f * rnd(i, 441 + k)) * (0.62f + 0.75f * back), fall = clamp((end - 0.25f * i % 2) / 5); if (b <= 0) continue; rise = 1 - (1 - rise) * (1 - rise) * cos(rise * 4); if (me) H *= Math.min(1, 0.42f + 1.1f * Math.abs(sin(a))) ; root(m, cos(a) * D, sin(a) * D, a, H * rise * (1 - fall * fall), 0.34f + 0.12f * k, (0.15f + 0.055f * H) * (1 - 0.5f * fall), k == 2 ? 3 : 1, 444 + i + 20 * k); if (k == 2 && i % 2 == 0) rags(m, cos(a) * D, 0.02f, sin(a) * D, 0.45f * (1 - fall), 3, 0.4f, 500 + i, t); }
-        for (int k = 0; k < 3; k++) hop(m, t - 0.5f - 1.25f * k, 0, 0, 0, r * (0.4f + 0.33f * k), 0.7f + 0.3f * k, m.some(6 + k, 3), 505 + k); if (!me) burstOf(m, t - 1.5f, 0, 0.4f, 0, 0.9f * r, 3.6f, 0.34f, m.some(22, 9), 508); burstOf(m, end, 0, 0.6f, 0, 0.95f * r, 2.6f, 0.36f, m.some(24, 10), 512); if (me && view(m)) { float k = smooth(t / 1.2f) * (1 - smooth((t - 6) / 6)); frame(m, mix(1.5f, 0.95f, k), mix(1.6f, 0.92f, k), 0.05f, 0.47f, INK, 516, t); }
+        for (int k = 0; k < 3; k++) hop(m, t - 0.5f - 1.25f * k, 0, 0, 0, r * (0.4f + 0.33f * k), 0.7f + 0.3f * k, m.some(6 + k, 3), 505 + k); if (!me) burstOf(m, t - 1.5f, 0, 0.4f, 0, 0.9f * r, 3.6f, 0.34f, m.some(22, 9), 508); burstOf(m, end, 0, 0.6f, 0, 0.95f * r, 2.6f, 0.36f, m.some(24, 10), 512); if (me) edge(m, ROOTS, smooth(t / 1.2f) * (1 - smooth((t - 6) / 6)), t, 516);
     }
 
     // ------------------------------------------------------------------ Veil of Night
@@ -172,7 +194,7 @@ public final class HqShadowPlain {
             m.net(SOFT, false, o == 2 ? 2 : W); }
         float q = t - 9.5f; hop(m, q, 0.62f * len, G, 0, 0.55f * len, 0.5f, m.some(10, 5), 525); if (q > 0 && q < 8) for (int i = 0, n = m.some(9, 5); i < n; i++) { float a = -1.05f + 2.1f * (i + 0.5f * rnd(i, 526)) / n; rags(m, cos(a) * len * 0.96f, G + 0.02f, sin(a) * len * 0.96f, 0.5f, 2, 0.7f * sin(PI * clamp(q / 8)), 527 + i, t); }     // the hem slaps the ground
         if (end > 0) for (int i = 0, n = m.some(26, 11); i < n; i++) { float a = -1.1f + 2.2f * rnd(i, 536), D = len * (0.25f + 0.75f * (float) Math.sqrt(rnd(i, 537))), b = end - 2.5f * rnd(i, 538); if (b > 0) scrap(m, cos(a) * D, Math.max(G + 0.03f, G + 0.9f * sin(PI * clamp(b / 7)) * (0.4f + rnd(i, 539))), sin(a) * D, 0.42f * (1 - smooth((b - 2) / 4)), i + 0.3f * b, i + 0.4f * b); }
-        if (me && view(m)) { float k = smooth(t / 1.5f) * (1 - smooth((t - 6) / 5)); frame(m, mix(1.5f, 0.96f, k), mix(1.6f, 0.93f, k), 0, 0.47f, INK, 540, t); float g = smooth(t / 2) , of = smooth((t - 4.5f) / 3); if (of < 1) for (int i = 0; i < 3; i++) sash(m, 1.15f + of, -0.95f + 0.62f * i, 0.52f + 0.12f * i + of, -1.15f + 0.75f * i, 0.14f, 0.13f, g, 0.44f - 0.004f * i, 541 + i); }
+        if (me && view(m)) { float k = smooth(t / 1.5f) * (1 - smooth((t - 6) / 5)); edge(m, CLOTH, k, t, 540); float g = smooth(t / 2) , of = smooth((t - 4.5f) / 3); if (of < 1) for (int i = 0; i < 3; i++) sash(m, 1.15f + of, -0.95f + 0.62f * i, 0.52f + 0.12f * i + of, -1.15f + 0.75f * i, 0.14f, 0.13f, g, 0.44f - 0.004f * i, 541 + i); }
     }
 
     // ------------------------------------------------------------------ Shadow Double
@@ -184,7 +206,7 @@ public final class HqShadowPlain {
             float sy = G + 0.05f - 0.75f * fl - 1.2f * drop * drop + 0.55f * fl * (1 - drop); int first = m.quads(); stand(m, X, sy, Z, 0.0660f, me ? -UP + 0.5f : UP - 0.45f * fb + 5 * drop, -(1 - rise) * UP, 1); if (fb > 0) for (int i = first * 12; i < m.quads() * 12; i += 3) { float mid = sy + 1.2f; m.pos[i + 1] = mid + (m.pos[i + 1] - mid) * (1 - 0.55f * fb); m.pos[i + 2] = Z + (m.pos[i + 2] - Z) * (1 - 0.45f * fb); } under(m, first, G); }
         for (int s = -1; s <= 1; s += 2) { float q = t - 2, d = 0.4f + 0.55f * q, a = s * 1.25f + (s > 0 ? 0.5f : 0); if (q <= 0 || q > 13) continue; running(q * 1.2f); int first = m.quads(); stray(m, cos(a) * d, G + 0.05f, sin(a) * d, a, 0.060f * smooth(q) * (1 - smooth((q - 8) / 5)), 1.25f); for (int k = 0; k <= 5; k++) dot(cos(a) * d * k / 5f + 0.12f * sin(k * 2.1f), sin(a) * d * k / 5f, 0.11f * sin(PI * k / 5f) * (1 - smooth((q - 6) / 5)) + 0.004f); floor(m, G + 0.025f, 0.02f); }     // false tracks
         hop(m, t - 0.4f, X, G, Z, 1.3f, 0.35f, m.some(6, 3), 556); hop(m, t - 24.5f, X, G, Z, 0.9f, 0.25f, 4, 557); burstOf(m, t - 24, X, G, Z, 1.1f, 1.2f, 0.16f, m.some(12, 6), 558);
-        if (me && view(m)) { float k = smooth(t / 3) * (1 - smooth((t - dur + 5) / 5)); frame(m, mix(1.5f, 0.965f, k), mix(1.6f, 0.945f, k), 0, 0.47f, INK, 562, t * 0.3f); }
+        if (me && view(m)) { float k = smooth(t / 3) * (1 - smooth((t - dur + 5) / 5)); edge(m, CORNERS, k, t, 562); }
     }
 
     // ------------------------------------------------------------------ Shadow Realm
@@ -197,7 +219,7 @@ public final class HqShadowPlain {
             if (hit < 9) { float o = ease(hit / 2), g = smooth((hit - 3) / 5); knife(m, 0, 0.045f, 0, a, mix(D, 0.9f, o) + 0.0f, mix(D, 0.9f, g) + 0.02f, 0.20f, 0.12f); if (i % 2 == c % 2) root(m, x * 0.45f * r, z * 0.45f * r, a + PI, 0.30f * r * ease((hit - 0.6f) / 1.4f) * (1 - smooth((hit - 3.5f) / 4)) * (me && x > 0.7f ? 0.55f : 1), 0.4f, 0.15f, 2, 575 + i); } }
         float early = t + 4, g = clamp((t - 5) / 6), ph = early % 20, arm = early > 16 ? smooth((ph - 13) / 4) + 1 - smooth(ph / 2) : 0; g = 1 - (1 - g) * (1 - g) * cos(g * 3); if (!me && end < 8) { pose(0.3f + 2.3f * arm, 0.3f + 2.3f * arm, 0.12f, 0.12f, 0.12f * sin(early * 0.2f), 0); int first = m.quads(); stand(m, -0.66f * r, 0.05f, 0, 0.0265f * r, UP, -(1 - g) * UP + 0.06f * sin(early * 0.15f) - 1.5f * out, 1); under(m, first, 0); }
         if (hit < 9 && end < 0) hop(m, hit - 1, 0, 0, 0, 0.55f * r, 0.45f, m.some(6, 3), 590); if (end > 0) for (int i = 0, n = m.some(24, 11); i < n; i++) { float a = TAU * rnd(i, 591), b = 1.35f * rnd(i, 592), q = end - 0.3f, D = r * cos(b) * (1 + 0.03f * q), y = Math.max(0.04f, 0.18f * r + r * sin(b) * 0.95f - 0.075f * q * q); if (q > 0) scrap(m, cos(a) * D, y, sin(a) * D, (0.22f + 0.35f * rnd(i, 593)) * (1 - smooth((q - 4) / 5)), i + 0.3f * q, i + 0.4f * q); }
-        if (me && view(m)) { float k = smooth(t / 4) * (1 - smooth(end / 5)) * (0.55f + (hit < 6 ? 0.45f * (1 - hit / 6) : 0)); frame(m, mix(1.4f, 0.95f, k), mix(1.5f, 0.92f, k), 0, 0.47f, INK, 594, t); }
+        if (me && view(m)) { float k = smooth(t / 4) * (1 - smooth(end / 5)) * (0.55f + (hit < 6 ? 0.45f * (1 - hit / 6) : 0)); edge(m, LANTERN, k, t, 594); }
     }
 
     // ------------------------------------------------------------------ Endless Night
@@ -244,6 +266,6 @@ public final class HqShadowPlain {
         for (int k = 0; k < 3; k++) { float h = q - 10 * k; if (h < 0 || h > 12) continue; if (k == 0) for (int s = -1; s <= 1; s += 2) { float x = 0.40f * r, z = s * 0.27f * r; hop(m, h, x, 0, z, 3.4f, 1.5f, m.some(7, 3), 770 + s); rags(m, x, 0.06f, z, 1.5f * ease(h / 2) * (1 - smooth((h - 6) / 6)), 7, 1.5f, 772 + s, t); burstOf(m, h, x, 0.2f, z, 3.6f, 3.4f, 0.5f, m.some(10, 5), 775 + 4 * s); }
             if (k > 0) hop(m, h, 0, 0, 0, (k == 1 ? 0.72f : 0.5f) * r, 1.4f, m.some(14, 6), 784 + k); if (k == 1) for (int i = 0, n = m.some(12, 7); i < n; i++) { float a = TAU * (i + 0.5f) / n; root(m, cos(a) * 0.62f * r, sin(a) * 0.62f * r, a + PI, 0.17f * r * (0.7f + 0.6f * rnd(i, 787)) * ease(h / 1.6f) * (1 - smooth((h - 5) / 5)) * (me && cos(a) > 0.8f ? 0.5f : 1), 0.4f, 0.24f, 2, 788 + i); } if (k == 2) burstOf(m, h, 0, 0.4f, 0, 0.95f * r, 5.5f, 0.75f, m.some(30, 12), 805); }
         if (end > 0) burstOf(m, 10 * end, 0, 0.2f, 0, r, 4, 0.6f, m.some(26, 10), 810);
-        if (me && view(m)) { float k = Math.max(0.75f * smooth(t / 6) * (1 - smooth((q - 26) / 10)), q > -2 && q < 8 ? 1 - smooth((q - 2) / 6) : 0); frame(m, mix(1.5f, 0.99f, k), mix(1.6f, 0.96f, k), 0.03f, 0.47f, INK, 815, t); }
+        if (me && view(m)) { float k = Math.max(0.75f * smooth(t / 6) * (1 - smooth((q - 26) / 10)), q > -2 && q < 8 ? 1 - smooth((q - 2) / 6) : 0); edge(m, CURTAINS, k, t, 815); }
     }
 }
