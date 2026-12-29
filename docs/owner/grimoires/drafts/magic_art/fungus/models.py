@@ -176,3 +176,39 @@ for s in (1, -1): b(r, s * 2, 3.6, 3.4, 2.4, 2.4, .6, 'ink'); b(r, s * 2, 4.2, 3
 b(r, 0, 2.6, 3.4, 1, 1.2, .6, 'ink')
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+
+# painted swatches below the figures: four pixel clouds (64x64 at y 384), a wisp band (256), an ember (320), the white spot (448,448)
+import numpy as np
+from PIL import Image
+out = sys.argv[1] + '/magic_kit_draft.png'; im = np.array(Image.open(out).convert('RGBA')); assert not im[384:, :, 3].any()
+g = np.random.default_rng(23); pal = ramp('6E6A60 8A857A A6A094 BEB8AC D4CFC4 E8E4DA F8F5EC')
+def cloud(k):
+    # one soft body: a few broad lobes merged, lit from above, edges torn into pixels and short tongues
+    y, x = np.mgrid[0:32, 0:32] + .5
+    def noise(c): return np.kron(g.random((32 // c, 32 // c)), np.ones((c, c)))
+    wx = x + (noise(4) - .5) * 5 + np.sin(y * .45 + k) * 1.6; wy = y + (noise(4) - .5) * 4 + np.sin(x * .38 + 2 * k) * 1.4
+    f = np.zeros((32, 32))
+    for cx, cy, r in [(16, 17, 9.5), (10.5, 19, 6.5), (21.5, 18, 6.8), (13, 11.5, 6), (20, 11, 5.2)]:
+        cx += g.uniform(-1.5, 1.5); cy += g.uniform(-1.5, 1.5); f += np.clip(1 - np.hypot(wx - cx, wy - cy) / (r * 1.25), 0, 1) ** 1.5
+    above = np.roll(f, 3, 0); v = .50 + (f - above) * .55 - (y - 16) / 55 + (noise(2) - .5) * .22 + (noise(4) - .5) * .18
+    c = pal[(np.clip(v, 0, .999) * len(pal)).astype(int)]
+    h = np.clip((f - .10) / .45 + (noise(2) - .5) * .7, 0, 1); a = np.where(h > .06, 70 + 185 * h, 0)
+    a[[0, -1]] = 0; a[:, [0, -1]] = 0
+    up = lambda q: np.kron(q, np.ones((2, 2) + (1,) * (q.ndim - 2)))
+    im[384:448, k * 64:k * 64 + 64, :3] = up(c); im[384:448, k * 64:k * 64 + 64, 3] = up(a)
+for k in range(4): cloud(k)
+# mycelium: crooked white hyphae across the band (u along), and a round spore
+im[384:448, 256:320] = 0
+for k in range(7):
+    y = 32.0 + (k - 3) * 3
+    for x in range(64):
+        y = np.clip(y + g.uniform(-2.4, 2.4) + (32 - y) * .12, 5, 58); w = 4 if k in (2, 3, 4) else 2
+        im[384 + int(y) - w // 2:384 + int(y) + (w + 1) // 2, 256 + x] = (250, 246, 232, 255) if k != 3 else (255, 255, 250, 255)
+        if g.random() < .09:
+            d = 1 if g.random() < .5 else -1
+            for j in range(int(g.integers(4, 11))): im[384 + int(np.clip(y + d * j, 0, 62)), 256 + min(63, x + j // 2)] = (216, 208, 184, 255)
+yy, xx = np.mgrid[0:16, 0:16] + .5; d = np.hypot(xx - 8, yy - 8)
+sp = np.zeros((16, 16, 4), np.uint8); sp[d < 7] = (168, 160, 120, 255); sp[d < 5.2] = (240, 232, 180, 255); sp[np.hypot(xx - 6, yy - 6) < 2.4] = (255, 255, 236, 255)
+im[384:400, 320:336] = sp
+im[448:464, 448:464] = 255
+Image.fromarray(im).save(out, optimize=True)
