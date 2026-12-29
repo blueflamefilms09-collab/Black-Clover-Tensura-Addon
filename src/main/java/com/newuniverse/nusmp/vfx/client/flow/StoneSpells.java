@@ -201,7 +201,7 @@ final class StoneSpells extends MagicArt {
             case 3 -> domain(m, t, dur, r);
             case 4 -> guard(m, t, dur);
             case 6 -> wall(m, t, dur);
-            case 9 -> skin(m, t, dur);
+            case 9 -> { skin(m, t, dur); OwnEye.worn(m, 0, t, dur); }
             case 10 -> lances(m, t, dur, r);
             case 12 -> drop(m, t, dur, r);
             case 13 -> quarry(m, t, dur, r);
