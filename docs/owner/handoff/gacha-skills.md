@@ -311,3 +311,8 @@ COST: most faces at once 683 / 799 / 1175 / 646 (limits 800, 800, 1200 for the U
 - MADE WITH: models by scripts run in Blender (`<card>/kit/`, `.blend` beside them), not modelled by hand in its window; silk, water, light, smoke and flames are drawn in code. Sounds made with our own script (`v3/sounds/make_sounds_old4.py`), no ElevenLabs.
 - NOT CHECKED: the sounds by ear, movement, damage feel and multiplayer in the game.
 - Changelog line: 90 older follower attacks get their own models, effects and sounds: no follower attack plays a borrowed effect any more.
+
+CHECKED IN GAME (commit 446cf3001): server smoke test, unit tests and client pictures green; all 95 new/redrawn attacks and 15 cards pictured.
+Weak in the pictures, not fixed yet: Star Shot barely visible; Dark Star Arrow reads as a flat purple strip; Daybreak Cleave cloth looks like a blue hill;
+Full Moon Draw like a purple mound; Rekindle and Rose Thorn Snare very small; Thousand Cut chunky red shards; Petal Shot blossom hides the foe;
+Silver Gale curtain can fill the view of someone standing close on that side.
