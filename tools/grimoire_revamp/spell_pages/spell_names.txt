@@ -1075,7 +1075,7 @@ CRYSTAL reinforce_hihiirokane Hihi'irokane Reinforcement
 CURSE curse_strike Curse Strike
 CURSE aufwachen_dachs Aufwachen Dachs
 CURSE withering_hex Withering Hex
-CURSE sekke_poison_lizard Sekke Poison Lizard
+CURSE sekke_poison_lizard Cursed Lizard
 CURSE ash_absorbing_formation Ash Absorbing Formation
 CURSE joyful_destructive_ash Joyful Destructive Ash
 CURSE curse_workers_neighbor Curse-Worker's Neighbor

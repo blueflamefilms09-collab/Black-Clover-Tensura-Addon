@@ -17,7 +17,7 @@ public class CurseBook extends GrimoireBook {
             // the real book (appended)
             BookPage.starter("aufwachen_dachs", "Aufwachen Dachs", CurseArts::dachs),
             BookPage.starter("withering_hex", "Withering Hex", CurseArts::witheringHex),
-            BookPage.mid("sekke_poison_lizard", "Sekke Poison Lizard", CurseArts::lizard),
+            BookPage.mid("sekke_poison_lizard", "Cursed Lizard", CurseArts::lizard),
             BookPage.mid("ash_absorbing_formation", "Ash Absorbing Formation", CurseArts::ashFormation).withAnim("out"),
             BookPage.mid("joyful_destructive_ash", "Joyful Destructive Ash", CurseArts::joyfulAsh),
             BookPage.mid("curse_workers_neighbor", "Curse-Worker's Neighbor", CurseArts::neighbor),
