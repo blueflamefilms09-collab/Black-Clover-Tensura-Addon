@@ -1191,6 +1191,13 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 ## List: which armour pages really dress the player
 - `docs/owner/grimoires/armour_pages.md` (list only, nothing changed): 21 pages, the Spirit Dives and Nacht's Unite modes dress the player; 36 pages promise a suit and draw none; Ideal Closer is the clearest gap. Four proposals wait for the owner.
 
+## Fuegoleon's fire: the lions (29 Dec; drawings, wait for the owner's yes)
+- `previews/epic_fire_lions.mp4` (Leo Rugiens, the same from the front, Crimson Lion King, Sol Linea), draft `drafts/magic_epic/fire2/`. Faces 2,175 / 2,003 / 1,340; 67 KB of textures. Damage and timing unchanged.
+- "Crimson Lion King" is the squad's name, no spell of the story; the page stays as an own spell. Leo Rugiens is Fuegoleon's, not Mereoleona's (`docs/attributes/flame_rebuild.md` says otherwise). That the small sun with the ray is Sol Linea is our reading.
+- To wire: darkening with a client off switch, drawn once however many cast; far-away version for several lions at once.
+- For the owner: Counter Trap Magic throws back a fixed 14 today; in the story Zora's trap returns the spell doubled. Proposal: twice the swallowed spell's own damage, at least 14, at most 40, bosses' spells swallowed but returned at most at 40.
+- Creatures to redo after these: Salamander's Breath, Lion's Roar, Herd of Red Beasts, Bear Claw; half good: Phoenix Flare, Thunderbird Cavalry, Red Beast, Sea Dragon's Wrath, Mirrors Meteor Dragon.
+
 ## Three guard pages wear what the anime shows (`book/DressedPages`)
 - **REPLACED (only the picture):** Ideal Closer wears the finished corundum suit, Mars's Mineral guard (Nemean Armor) the finished mineral suit, Unite Canis x Equus the wolf's head and claws on the heavy plate. The suit lies over the worn armour and lasts **exactly as long as the protection already did** (20, 9 and 15 seconds). Strength, cost and recharge are unchanged.
 - **KEPT:** Gem Plate Armour and its look. A worn spell armour (Flame Armour, ...) stays the one that shows.

@@ -91,7 +91,7 @@ public final class SpiritDiveForm {
     static ArmourPolicy.Entry withoutAura(ArmourPolicy.Entry e) {
         if (!e.formAura()) return e;
         return new ArmourPolicy.Entry(e.magic(), e.kind(), e.name(), e.formName(), e.aura(), false, e.armourPages(), e.formPages(), e.externalPages(), e.styleBy(), e.bonus(), e.formBonus(),
-                e.legacyAuras(), e.shimmer(), e.newPages(), e.canon());
+                e.legacyAuras(), e.shimmer(), e.newPages(), e.canon(), e.lookPages());
     }
 
     // ------------------------------------------------------------------ the look: Aura.SPIRIT_DIVE

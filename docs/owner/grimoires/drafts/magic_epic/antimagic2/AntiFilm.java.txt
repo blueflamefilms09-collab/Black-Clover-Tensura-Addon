@@ -1,0 +1,245 @@
+import com.newuniverse.nusmp.vfx.client.follower.*;
+import com.newuniverse.nusmp.vfx.client.flow.*;
+import java.awt.*; import java.awt.image.BufferedImage; import java.io.*; import java.util.*; import java.util.List;
+
+/** Asta's sword magic on the plain Minecraft player, with the mod's own sword models in the hand. Args as EpicFilm. */
+public class AntiFilm extends EpicFilm {
+    record Ev(String part, float t0, float x, float y, float z, float len, float size, float dur) {}
+    /** An enemy's spell on its way: from, to, start, arrival; thrown back at the end of it (else it goes out there), its size. */
+    record Orb(float x, float y, float z, float X, float Y, float Z, float t0, float t1, boolean back, float r) {}
+    /** One page as it is played: name, sword, length, moves, drawings, blows (tick, weight), foes {x, z, struck, x after, z after, sinks 0..1}, spells, side camera {x, distance, height}. */
+    record Scene(String name, String sword, float size, float dur, float[][] moves, Ev[] ev, float[][] hits, float[][] foes, Orb[] orbs, float[] side) {}
+    static Tex STEVE, STEEL, SAYA; static Scene sc; static int view; static float mostAt; static boolean first1;
+    static final int N = 24;
+    // t | crouch lean twist head | arm right xyz | arm left xyz | foot right xz, foot left xz | their heights | blade xyz | its edge xyz | left hand on the grip
+    static final Map<String, Scene> ALL = new HashMap<>();
+    static Scene scene(String p) { return switch (p) {
+        case "black_divider" -> new Scene("Black Divider", "demon_slayer_sword", 2.75f, 26, new float[][]{
+            {-6, .02f, .04f, -.1f, 0, .80f, -.35f, .10f, .70f, -.45f, -.05f, -.10f, .20f, .12f, -.18f, 0, 0, .10f, .98f, -.10f, 0, .1f, 1, 1},
+            {0, .10f, .02f, -.15f, 0, .92f, -.10f, -.30f, .80f, -.30f, .10f, -.22f, .24f, .22f, -.20f, 0, 0, .06f, .99f, -.16f, 0, .1f, 1, 1},
+            {1.0f, .14f, -.06f, -.05f, 0, .84f, -.12f, -.26f, .80f, -.30f, .20f, -.30f, .26f, .20f, -.20f, 0, 0, -.12f, .99f, .06f, 0, .1f, 1, 1},
+            {3.1f, .22f, .10f, .95f, .1f, .10f, -.30f, .95f, .55f, -.35f, .75f, -.36f, .30f, .24f, -.24f, 0, 0, -.18f, .45f, .87f, .95f, -.1f, .25f, 1},
+            {5.4f, .30f, .26f, -.95f, .2f, .45f, -.35f, -.82f, .05f, -.55f, -.85f, -.30f, .22f, .50f, -.30f, 0, 0, .02f, -.33f, -.94f, -1, 0, 0, 1},
+            {8, .32f, .28f, -1.10f, .1f, .25f, -.55f, -.80f, -.1f, -.65f, -.75f, -.30f, .22f, .52f, -.30f, 0, 0, -.40f, -.28f, -.87f, -.9f, 0, .4f, 1},
+            {15, .22f, .20f, -.85f, .1f, .40f, -.72f, -.55f, .1f, -.85f, -.50f, -.26f, .22f, .44f, -.28f, 0, 0, .05f, -.55f, -.83f, 0, -.83f, .55f, 1},
+            {26, .06f, .06f, -.20f, 0, .45f, -.85f, .15f, .10f, -.99f, -.10f, -.12f, .20f, .16f, -.20f, 0, 0, .70f, -.60f, .20f, .6f, .7f, 0, 0}},
+            new Ev[]{new Ev("cast", 0, 0, 1.5f, 0, 9, 2.4f, 24), new Ev("burst", 4.35f, 5.2f, 1.75f, .2f, 1, .75f, 13)}, new float[][]{{4.3f, 1.2f}, {1.0f, .35f}}, new float[][]{{7.2f, 2.1f, 3.9f, 8.6f, 1.4f, 1}, {7.0f, -2.4f, 4.7f, 8.0f, -3.9f, 1}},
+            new Orb[]{new Orb(7, 1.5f, -.3f, 1.05f, 1.62f, 0, 0, 1.0f, true, .34f), new Orb(12, 2.1f, .8f, 5.2f, 1.75f, .2f, 0, 4.35f, false, .5f)}, new float[]{3.8f, 14.5f, 4.4f});
+        case "black_hurricane" -> { float[] go = {3, .20f, .12f, .25f, 0, .55f, .06f, .83f, .92f, .02f, .30f, .02f, .30f, .02f, -.30f, 0, 0, .28f, .06f, .96f, .96f, 0, -.28f, 1}, st = go.clone(); st[0] = 39;
+          yield new Scene("Black Hurricane", "demon_slayer_sword", 2.75f, 52, new float[][]{
+            {-6, .02f, .04f, .1f, 0, .30f, -.85f, .30f, .20f, -.95f, -.20f, -.10f, .20f, .10f, -.18f, 0, 0, .35f, -.80f, .45f, .8f, .5f, 0, 0},
+            {0, .22f, .16f, .75f, 0, .10f, -.35f, .93f, .60f, -.35f, .70f, -.30f, .30f, .24f, -.24f, 0, 0, -.35f, .10f, .93f, .93f, 0, .35f, 1}, go, st,
+            {45, .30f, .22f, -.30f, .1f, .75f, -.45f, .30f, .85f, -.45f, .05f, -.34f, .26f, .40f, -.28f, 0, 0, .60f, -.45f, .55f, .5f, 0, -.7f, 1},
+            {52, .24f, .18f, -.20f, .1f, .55f, -.78f, .25f, .60f, -.75f, .0f, -.30f, .26f, .36f, -.28f, 0, 0, .50f, -.86f, .10f, .8f, .5f, 0, 1}},
+            new Ev[]{new Ev("zone", 0, 0, 0, 0, 1, 4.6f, 50), new Ev("burst", 5, 5.0f, 1.9f, -1.6f, 1, .6f, 12), new Ev("burst", 10, 3.6f, 1.6f, 3.4f, 1, .6f, 12), new Ev("burst", 20, 4.6f, 2.0f, .9f, 1, .8f, 13), new Ev("burst", 30, 3.4f, 1.5f, -3.0f, 1, .6f, 12)}, new float[][]{{5, .3f}, {10, .3f}, {15, .35f}, {20, .5f}, {25, .35f}, {30, .4f}, {35, .4f}, {40, .8f}},
+            new float[][]{{4.4f, .7f, 10, 6.4f, 1.6f, 1}}, new Orb[]{new Orb(11, 2.6f, -3, 5.0f, 1.9f, -1.6f, 0, 5, false, .42f), new Orb(9, 2.4f, 9, 3.6f, 1.6f, 3.4f, 3, 10, false, .42f), new Orb(15, 3.2f, 2, 4.6f, 2.0f, .9f, 10, 20, false, .6f), new Orb(9, 2.0f, -9, 3.4f, 1.5f, -3.0f, 22, 30, false, .42f)}, new float[]{.8f, 13, 5.2f}); }
+        case "infinite_slash" -> new Scene("Infinite Slash", "demon_slasher_katana", 1.95f, 28, new float[][]{
+            {-9, .02f, .04f, .05f, 0, .60f, -.60f, -.10f, .55f, -.65f, .35f, -.12f, .18f, .16f, -.16f, 0, 0, .75f, .65f, 0, .65f, -.75f, 0, 1},
+            {-3, .06f, -.04f, .08f, 0, .55f, .72f, -.12f, .50f, .72f, .40f, -.20f, .18f, .20f, -.16f, 0, 0, -.30f, .95f, 0, .95f, .30f, 0, 1},
+            {1.3f, .04f, -.14f, .06f, -.05f, .20f, .95f, -.14f, .15f, .92f, .45f, -.20f, .16f, .28f, -.14f, 0, .05f, -.54f, .84f, 0, .84f, .54f, 0, 1},
+            {2.8f, .30f, .42f, .04f, .1f, .70f, -.62f, -.16f, .66f, -.66f, .36f, -.34f, .16f, .52f, -.16f, 0, 0, .58f, -.81f, 0, -.81f, -.58f, 0, 1},
+            {10, .32f, .44f, .04f, .1f, .66f, -.68f, -.16f, .62f, -.70f, .36f, -.34f, .16f, .52f, -.16f, 0, 0, .62f, -.78f, 0, -.78f, -.62f, 0, 1},
+            {18, .14f, .14f, .20f, 0, .45f, -.80f, .30f, .10f, -.98f, -.10f, -.20f, .18f, .30f, -.18f, 0, 0, .60f, -.55f, .58f, .3f, -.8f, 0, 0},
+            {28, .02f, .02f, .06f, 0, .20f, -.95f, .22f, .1f, -1, -.15f, 0, .16f, 0, -.16f, 0, 0, .75f, -.62f, .20f, -.6f, -.75f, 0, 0}},
+            new Ev[]{new Ev("cast", 0, 0, 1.5f, 0, 24, 1.6f, 22), new Ev("burst", 3.1f, 8.5f, 1.7f, 0, 1, .8f, 13)}, new float[][]{{2.6f, 1.1f}, {4.2f, .5f}}, new float[][]{{13, .5f, 3.9f, 14.0f, 1.9f, 1}, {17, -.8f, 4.5f, 18, -2.4f, 1}},
+            new Orb[]{new Orb(14, 2.4f, 0, 8.5f, 1.7f, 0, 0, 3.1f, false, .55f)}, new float[]{7.6f, 15, 4.2f});
+        case "demon_slayer_slash" -> new Scene("Black Slash", "demon_dweller_sword", 2.35f, 28, new float[][]{
+            {-8, .04f, .04f, .2f, 0, .72f, -.40f, .25f, .1f, -.95f, -.25f, -.16f, .20f, .16f, -.18f, 0, 0, .20f, .97f, -.05f, 0, .05f, 1, 0},
+            {-.6f, .14f, -.02f, .10f, 0, .92f, -.20f, .10f, .25f, -.85f, -.45f, -.30f, .24f, .26f, -.20f, 0, 0, .10f, .97f, -.18f, 0, .18f, 1, 0},
+            {1.2f, .20f, -.10f, .22f, 0, .80f, -.12f, .25f, .25f, -.80f, -.55f, -.36f, .24f, .24f, -.20f, 0, 0, .02f, .99f, -.10f, 0, .1f, 1, 0},
+            {4.5f, .20f, -.12f, .90f, 0, -.15f, .72f, .68f, .70f, -.45f, -.55f, -.38f, .26f, .26f, -.22f, 0, 0, -.42f, .69f, .59f, .9f, .32f, .27f, 0},
+            {6.0f, .32f, .36f, -.70f, .1f, .62f, -.52f, -.58f, -.35f, -.55f, -.75f, -.34f, .20f, .52f, -.24f, 0, 0, .32f, -.72f, -.62f, -.9f, -.3f, -.2f, 0},
+            {9, .34f, .38f, -.95f, .1f, .35f, -.66f, -.66f, -.45f, -.60f, -.65f, -.34f, .20f, .54f, -.24f, 0, 0, -.25f, -.62f, -.74f, -.9f, .3f, 0, 0},
+            {17, .20f, .18f, -.50f, 0, .45f, -.85f, -.25f, -.10f, -.95f, -.30f, -.26f, .20f, .40f, -.22f, 0, 0, .30f, -.75f, -.55f, -.9f, -.3f, 0, 0},
+            {28, .04f, .04f, 0, 0, .30f, -.92f, .20f, .10f, -.99f, -.15f, -.10f, .20f, .12f, -.18f, 0, 0, .62f, -.70f, .25f, -.6f, -.7f, 0, 0}},
+            new Ev[]{new Ev("cast", 0, 0, 1.5f, 0, 19.2f, 1.3f, 22), new Ev("burst", 9.2f, 13.6f, 1.6f, .1f, 1, .7f, 12)}, new float[][]{{5.3f, 1.0f}, {0, .35f}, {8.2f, .4f}}, new float[][]{{10.5f, .4f, 7.9f, 12.6f, .8f, 1}, {16.5f, -1.0f, 10.4f, 18f, -1.9f, 1}},
+            new Orb[]{new Orb(11, 1.8f, .6f, 1.75f, 1.75f, .25f, -7, 0, false, .42f), new Orb(16.2f, 1.9f, .1f, 13.6f, 1.6f, .1f, 4, 9.2f, false, .45f)}, new float[]{6.2f, 13.5f, 3.8f});
+        case "black_meteorite" -> new Scene("Black Meteorite", "demon_slayer_sword", 2.75f, 30, new float[][]{
+            {-8, .04f, .06f, .2f, 0, .30f, -.85f, .35f, .30f, -.90f, -.10f, -.14f, .20f, .16f, -.18f, 0, 0, .45f, -.80f, .35f, .7f, .5f, 0, 1},
+            {0, .30f, .42f, .75f, 0, -.25f, -.70f, .65f, .20f, -.75f, .60f, -.45f, .26f, .28f, -.22f, 0, 0, -.88f, -.05f, .46f, 0, -1, 0, 1},
+            {1.2f, .40f, .62f, .85f, 0, -.35f, -.66f, .66f, .10f, -.75f, .60f, -.55f, .24f, .24f, -.22f, 0, 0, -.90f, .02f, .43f, 0, -1, 0, 1},
+            {2.4f, .02f, .98f, .55f, 0, -.45f, -.55f, .62f, .00f, -.70f, .62f, -.98f, .16f, -.80f, -.12f, .52f, .30f, -.95f, .10f, .28f, 0, -1, 0, 1},
+            {4.8f, .10f, .85f, .85f, 0, -.05f, -.60f, .80f, .30f, -.60f, .75f, -.90f, .18f, -.10f, -.16f, .35f, .05f, -.55f, -.12f, .83f, .8f, 0, .5f, 1},
+            {6.6f, .34f, .22f, -.90f, -.1f, .35f, .55f, -.75f, .05f, .30f, -.95f, -.52f, .24f, .42f, -.26f, 0, 0, .02f, .58f, -.81f, -1, 0, 0, 1},
+            {9, .48f, .62f, -1.15f, .25f, -.55f, -.35f, -.76f, .55f, -.80f, -.20f, -.70f, .26f, .46f, -.28f, 0, 0, -.82f, .05f, -.57f, -.9f, 0, .4f, 1},
+            {18, .18f, .14f, -.60f, 0, .40f, -.45f, -.60f, .05f, -.70f, -.60f, -.34f, .22f, .32f, -.22f, 0, 0, .35f, .20f, -.90f, -.9f, 0, -.3f, 1},
+            {30, .05f, .05f, .10f, 0, .30f, -.92f, .25f, .10f, -.99f, -.10f, -.12f, .20f, .14f, -.18f, 0, 0, .60f, -.75f, .25f, .6f, .6f, 0, 0}},
+            new Ev[]{new Ev("cast", 0, 0, 1f, 0, 12.5f, 1.8f, 26), new Ev("burst", 3.3f, 6.2f, 1.5f, .1f, 1, .6f, 12), new Ev("burst", 5.9f, 14.2f, 1.2f, 0, 1, .8f, 13)}, new float[][]{{5.8f, 1.3f}, {1.4f, .4f}, {3.3f, .3f}}, new float[][]{{14.1f, 0, 5.8f, 17.2f, -1.6f, 1}},
+            new Orb[]{new Orb(13.4f, 1.6f, 0, 6.2f, 1.5f, .1f, 0, 3.3f, false, .5f)}, new float[]{7.5f, 14, 4.0f});
+        case "bull_thrust" -> new Scene("Bull Thrust", "demon_slayer_sword", 2.75f, 28, new float[][]{
+            {-8, .04f, .06f, 0, 0, .25f, -.85f, .45f, .25f, -.85f, -.45f, -.14f, .20f, .16f, -.18f, 0, 0, .55f, -.75f, .35f, .7f, .5f, 0, 0},
+            {0, .30f, .55f, 0, -.1f, .10f, -.60f, .50f, .10f, -.60f, -.50f, -.50f, .20f, .26f, -.20f, 0, 0, .97f, -.02f, .10f, 0, -1, 0, 0},
+            {1.3f, .42f, .80f, 0, -.1f, -.05f, -.65f, .45f, -.05f, -.65f, -.45f, -.62f, .18f, .20f, -.20f, 0, 0, .99f, .02f, .06f, 0, -1, 0, 0},
+            {2.2f, -.02f, 1.16f, 0, -.2f, .96f, -.12f, .20f, .96f, -.12f, -.20f, -1.02f, .12f, -1.0f, -.14f, .62f, .48f, 1, .02f, -.02f, 0, -1, 0, 0},
+            {5.6f, .0f, 1.10f, 0, -.2f, .97f, -.10f, .18f, .97f, -.10f, -.18f, -1.02f, .12f, -1.0f, -.14f, .55f, .52f, 1, .02f, -.02f, 0, -1, 0, 0},
+            {7.6f, .42f, .60f, 0, -.1f, .90f, -.30f, .30f, .90f, -.30f, -.30f, -.62f, .22f, .46f, -.24f, 0, 0, .98f, .10f, .08f, 0, -1, 0, 0},
+            {14, .36f, .46f, 0, 0, .75f, -.50f, .38f, .75f, -.50f, -.38f, -.55f, .22f, .42f, -.24f, 0, 0, .95f, -.15f, .15f, 0, -1, 0, 0},
+            {28, .06f, .08f, 0, 0, .25f, -.88f, .40f, .25f, -.88f, -.40f, -.14f, .20f, .16f, -.18f, 0, 0, .55f, -.75f, .35f, .7f, .5f, 0, 0}},
+            new Ev[]{new Ev("cast", 0, 0, 1f, 0, 14, 1.4f, 26), new Ev("burst", 2.0f, 7.4f, 1.5f, 0, 1, .7f, 12), new Ev("burst", 3.6f, 14.6f, 1.6f, .1f, 1, .9f, 13)}, new float[][]{{2.1f, .7f}, {3.4f, .9f}, {5.8f, .7f}}, new float[][]{{10.2f, .9f, 2.4f, 11.6f, 3.4f, 1}, {13.8f, -.9f, 3.3f, 15.2f, -3.4f, 1}},
+            new Orb[]{new Orb(13.4f, 1.6f, .3f, 7.4f, 1.5f, 0, -1, 2.0f, false, .5f), new Orb(19, 1.9f, -.2f, 14.6f, 1.6f, .1f, 0, 3.6f, false, .65f)}, new float[]{8, 14.5f, 4.2f});
+        case "causality_break" -> new Scene("Causality Break", "demon_destroyer_sword", 2.2f, 30, new float[][]{
+            {-22, .04f, .04f, .1f, 0, .35f, -.88f, .25f, .20f, -.95f, -.15f, -.14f, .20f, .16f, -.18f, 0, 0, .65f, -.65f, .3f, .7f, .65f, 0, 0},
+            {-14, .04f, .04f, .1f, 0, .35f, -.88f, .25f, .20f, -.95f, -.15f, -.14f, .20f, .16f, -.18f, 0, 0, .65f, -.65f, .3f, .7f, .65f, 0, 0},
+            {-12, .10f, -.24f, .2f, 0, .20f, -.80f, .55f, .30f, -.75f, -.60f, -.36f, .20f, .10f, -.18f, 0, 0, .40f, -.75f, .50f, .8f, .5f, 0, 0},
+            {-6, .22f, .42f, .1f, .3f, .30f, -.94f, .05f, .40f, -.88f, .10f, -.20f, .18f, .20f, -.18f, 0, 0, .50f, -.85f, .10f, .85f, .5f, 0, 0},
+            {-1, .22f, .40f, .0f, .2f, .32f, -.94f, .00f, .40f, -.88f, .10f, -.20f, .18f, .20f, -.18f, 0, 0, .50f, -.85f, .10f, .85f, .5f, 0, 0},
+            {1.8f, .22f, .22f, -.85f, 0, .45f, -.30f, -.84f, -.10f, -.85f, -.45f, -.26f, .22f, .32f, -.22f, 0, 0, -.12f, .30f, -.95f, 1, 0, 0, 0},
+            {3.4f, .24f, .08f, .55f, 0, .55f, .05f, .83f, .30f, -.75f, -.55f, -.26f, .24f, .34f, -.24f, 0, 0, .50f, .25f, .83f, -.8f, 0, .5f, 0},
+            {6.5f, .16f, .00f, .38f, 0, .80f, .02f, .58f, .35f, -.80f, -.45f, -.26f, .24f, .34f, -.24f, 0, 0, .74f, .42f, .52f, -.5f, .85f, 0, 0},
+            {13, .12f, -.02f, .35f, 0, .82f, .06f, .55f, .30f, -.85f, -.40f, -.26f, .24f, .34f, -.24f, 0, 0, .74f, .46f, .49f, -.5f, .85f, 0, 0},
+            {15, .20f, .06f, .75f, 0, .20f, -.30f, .92f, .30f, -.80f, -.50f, -.26f, .24f, .34f, -.24f, 0, 0, .55f, .60f, .58f, -.6f, .8f, 0, 0},
+            {30, .04f, .03f, .1f, 0, .35f, -.88f, .28f, .20f, -.95f, -.15f, -.14f, .20f, .16f, -.18f, 0, 0, .65f, -.65f, .3f, .7f, .65f, 0, 0}},
+            new Ev[]{new Ev("cast", 0, 0, 1.5f, 0, 6, 1.4f, 20), new Ev("burst", 5, 0, 1f, 0, 1, 1f, 18), new Ev("burst", 6, 5.6f, 1f, -1.0f, 2, 1f, 18)}, new float[][]{{3.0f, .7f}, {-13, .7f}, {14.5f, .3f}}, new float[][]{{5.6f, -1.0f, 14.5f, 6.4f, -1.5f, .8f}},
+            new Orb[]{new Orb(9, 1.6f, 0, .95f, 1.15f, 0, -20, -13, false, .30f)}, new float[]{2.2f, 9.5f, 3.4f});
+        case "infinite_slash_equinox" -> new Scene("Infinite Slash Equinox", "demon_slasher_katana", 1.95f, 38, new float[][]{
+            {-8, .02f, .04f, .05f, 0, .60f, -.60f, -.10f, .55f, -.65f, .35f, -.12f, .18f, .16f, -.16f, 0, 0, .75f, .65f, 0, .65f, -.75f, 0, 1},
+            {0, .10f, .04f, .05f, 0, .72f, -.20f, -.12f, .66f, -.25f, .38f, -.30f, .20f, .24f, -.18f, 0, 0, .35f, .94f, 0, .94f, -.35f, 0, 1},
+            {2.0f, .16f, -.10f, .08f, -.05f, .42f, .86f, -.14f, .36f, .86f, .42f, -.42f, .20f, .30f, -.18f, 0, 0, -.40f, .92f, 0, .92f, .40f, 0, 1},
+            {4.2f, .12f, -.24f, .06f, -.10f, .10f, .98f, -.14f, .08f, .95f, .45f, -.44f, .18f, .40f, -.16f, 0, .08f, -.66f, .75f, 0, .75f, .66f, 0, 1},
+            {5.7f, .44f, .62f, .04f, .1f, .72f, -.62f, -.16f, .68f, -.66f, .36f, -.55f, .18f, .62f, -.18f, 0, 0, .58f, -.81f, 0, -.81f, -.58f, 0, 1},
+            {17, .46f, .62f, .04f, .1f, .68f, -.68f, -.16f, .64f, -.70f, .36f, -.55f, .18f, .62f, -.18f, 0, 0, .62f, -.78f, 0, -.78f, -.62f, 0, 1},
+            {27, .18f, .18f, .20f, 0, .45f, -.80f, .30f, .10f, -.98f, -.10f, -.26f, .18f, .34f, -.18f, 0, 0, .60f, -.55f, .58f, .3f, -.8f, 0, 0},
+            {38, .02f, .02f, .06f, 0, .20f, -.95f, .22f, .1f, -1, -.15f, 0, .16f, 0, -.16f, 0, 0, .75f, -.62f, .20f, -.6f, -.75f, 0, 0}},
+            new Ev[]{new Ev("cast", 0, 0, 1.5f, 0, 48, 2.5f, 34), new Ev("burst", 7.7f, 19, 2.4f, 0, 1, 1.3f, 14)}, new float[][]{{5.4f, 1.5f}, {7.6f, .8f}, {9.6f, .6f}}, new float[][]{{8.5f, .12f, 999, 0, 0, 0}, {13.5f, -.1f, 999, 0, 0, 0}, {22, .3f, 8.2f, 23.5f, 2.6f, 1}, {28, -.8f, 8.9f, 29, -3.4f, 1}, {36, .5f, 9.5f, 37, 3, 1}},
+            new Orb[]{new Orb(30, 4.2f, 0, 19, 2.4f, 0, 0, 7.7f, false, 1.0f)}, new float[]{16, 30, 8.5f});
+        case "black_form" -> new Scene("Black Asta", "demon_slayer_sword", 2.75f, 72, new float[][]{
+            {-8, .02f, .03f, 0, 0, .15f, -.95f, .30f, .10f, -.97f, -.25f, -.10f, .20f, .10f, -.18f, 0, 0, .45f, -.86f, .22f, .8f, .45f, 0, 0},
+            {0, .10f, .15f, .1f, .1f, .25f, -.90f, .40f, .20f, -.92f, -.35f, -.24f, .24f, .22f, -.22f, 0, 0, .40f, -.86f, .30f, .8f, .45f, 0, 0},
+            {5, .26f, .52f, .25f, .5f, .35f, -.90f, .30f, .45f, -.80f, -.10f, -.32f, .30f, .28f, -.28f, 0, 0, .55f, -.80f, .20f, .8f, .5f, 0, 0},
+            {13.4f, .30f, .60f, .20f, .55f, .35f, -.90f, .30f, .50f, -.80f, -.05f, -.32f, .30f, .28f, -.28f, 0, 0, .55f, -.80f, .20f, .8f, .5f, 0, 0},
+            {15.6f, .08f, -.24f, 0, -.3f, .05f, -.70f, .72f, .05f, -.70f, -.72f, -.30f, .32f, .26f, -.30f, 0, 0, .35f, -.40f, .85f, .8f, .4f, 0, 0},
+            {22, .12f, -.06f, .22f, 0, .10f, -.82f, .55f, .20f, -.90f, -.40f, -.28f, .30f, .26f, -.28f, 0, 0, .40f, -.62f, .67f, .8f, .5f, 0, 0},
+            {50, .12f, .02f, .26f, 0, .12f, -.84f, .50f, .22f, -.90f, -.38f, -.28f, .30f, .26f, -.28f, 0, 0, .44f, -.62f, .64f, .8f, .5f, 0, 0},
+            {72, .12f, -.02f, .22f, 0, .10f, -.82f, .55f, .20f, -.90f, -.40f, -.28f, .30f, .26f, -.28f, 0, 0, .40f, -.62f, .67f, .8f, .5f, 0, 0}},
+            new Ev[]{new Ev("zone", 0, 0, 0, 0, 1, 2.5f, 600), new Ev("burst", 34, 2.5f, 1.6f, .5f, 1, .6f, 14), new Ev("burst", 52, 2.1f, 1.8f, -1.3f, 1, .7f, 14)}, new float[][]{{14.4f, 1.0f}, {3, .3f}, {9, .3f}}, new float[][]{{9, -1.5f, 999, 0, 0, 0, 1}},
+            new Orb[]{new Orb(12, 2.2f, 1.5f, 2.5f, 1.6f, .5f, 26, 34, false, .42f), new Orb(11, 2.6f, -3, 2.1f, 1.8f, -1.3f, 43, 52, false, .5f)}, new float[]{.3f, 4.6f, 2.6f});
+        default -> throw new IllegalArgumentException(p); }; }
+
+    static void skin(List<Q> q, float[] at, float[] down, float[] side, float w, float l, float d, int u, int v, int pw, int ph, int pd) {
+        float[] D = n(down[0], down[1], down[2]), f = cr(side, D), s = cr(D, f); float[][] c = new float[8][3];      // f looks where he looks, s is his right
+        for (int i = 0; i < 8; i++) for (int k = 0; k < 3; k++) c[i][k] = at[k] + s[k] * w * ((i & 1) == 0 ? .5f : -.5f) + D[k] * l * ((i & 2) == 0 ? 0 : 1) + f[k] * d * ((i & 4) == 0 ? .5f : -.5f);
+        int[][] F = {{0, 1, 3, 2, pd, pd, pw, ph}, {4, 0, 2, 6, 0, pd, pd, ph}, {1, 5, 7, 3, pd + pw, pd, pd, ph}, {5, 4, 6, 7, 2 * pd + pw, pd, pw, ph}, {4, 5, 1, 0, pd, 0, pw, pd}, {2, 3, 7, 6, pd + pw, 0, pw, pd}}; float[] g = {.95f, .72f, .72f, .85f, 1, .5f};
+        for (int j = 0; j < 6; j++) { float[] p = new float[20]; for (int k = 0; k < 4; k++) { System.arraycopy(c[F[j][k]], 0, p, k * 5, 3); p[k * 5 + 3] = (u + F[j][4] + (k == 1 || k == 2 ? F[j][6] - .02f : .02f)) / 64; p[k * 5 + 4] = (v + F[j][5] + (k > 1 ? F[j][7] - .02f : .02f)) / 64; } q.add(new Q(p, new int[]{-1, -1, -1, -1}, STEVE, Mode.SOLID, false, false, g[j])); }
+    }
+    static final float[] P = new float[N];
+    static void move(float t) { float[][] k = sc.moves; int i = 0; while (i + 2 < k.length && k[i + 1][0] <= t) i++; float gap = k[i + 1][0] - k[i][0], f = gap < 3 ? sm((t - k[i][0]) / gap) : sm((t - k[i][0]) / gap); for (int j = 1; j < N; j++) P[j] = k[i][j] + (k[i + 1][j] - k[i][j]) * f; }
+    static float[] plus(float[] a, float[] b, float k) { return new float[]{a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k}; }
+    static float[] cr(float[] a, float[] b) { return n(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]); }
+    static float[] v(int i) { return new float[]{P[i], P[i + 1], P[i + 2]}; }
+    static float dist(float[] a, float[] b) { return (float) Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])); }
+    /** The mod's own model file: body faces only, blade along +y, cutting edge along -x. */
+    static float[][] mesh, mesh2; static float gripAt, scale, grip2, scale2; static Tex STEEL2;
+    static void swap() { float[][] a = mesh; mesh = mesh2; mesh2 = a; Tex b = STEEL; STEEL = STEEL2; STEEL2 = b; float c = gripAt; gripAt = grip2; grip2 = c; c = scale; scale = scale2; scale2 = c; }
+    // the black form: an overlay on the player's own boxes, cubes for horn and wing (form/)
+    static Tex BLACK, LIP, PARTS; static final List<float[]> CUBES = new ArrayList<>(); static final List<String> BONE = new ArrayList<>();
+    static void form() throws IOException { BLACK = load("form/black_form.png"); LIP = load("form/black_form_lip.png"); PARTS = load("form/black_form_parts.png"); for (String l : java.nio.file.Files.readAllLines(java.nio.file.Path.of("form/parts.txt"))) { String[] w = l.split(" "); BONE.add(w[0]); float[] v = new float[11]; for (int i = 0; i < 11; i++) v[i] = f(w[i + 1]); CUBES.add(v); } }
+    /** The same box a hair larger, painted with the overlay as far as the black has run; the red runs just ahead of it. */
+    static void over(List<Q> q, float t, float[] at, float[] down, float[] side, float w, float l, float d, int u, int v, int pw, int ph, int pd) { float k = AntiStage.runs(t); if (k <= 0) return; float need = 1 - .60f * k; Tex keep = STEVE;
+        for (int o = 0; o < 2; o++) { if (o == 0 && k >= 1) continue; float g = o == 0 ? .012f : .022f; int n = q.size(); STEVE = o == 0 ? LIP : BLACK; skin(q, plus(at, down, -g / 2), down, side, w + g, l + g, d + g, u, v, pw, ph, pd); int c = (int) (255 * clamp01(1 - need + (o == 0 ? .03f : 0))) << 24 | 0xFFFFFF; for (int i = n; i < q.size(); i++) { Q z = q.get(i); q.set(i, new Q(z.p(), new int[]{c, c, c, c}, z.t(), Mode.FIRM, false, false, 1)); } } STEVE = keep; }
+    static float clamp01(float x) { return Math.max(0, Math.min(1, x)); }
+    /** All cubes of one bone in the frame O (R his right, U up, F ahead), 16 to a block, grown by k. */
+    static void cubes(List<Q> q, String bone, float[] O, float[] R, float[] U, float[] F, float k) { if (k < .02f) return; for (int i = 0; i < CUBES.size(); i++) if (BONE.get(i).equals(bone)) { float[] a = CUBES.get(i); float[][] c = new float[8][3]; for (int j = 0; j < 8; j++) for (int e = 0; e < 3; e++) c[j][e] = O[e] + k / 16 * (R[e] * (a[0] + ((j & 1) == 0 ? a[3] : 0)) + U[e] * (a[1] + ((j & 2) == 0 ? a[4] : 0)) + F[e] * (a[2] + ((j & 4) == 0 ? a[5] : 0)));
+        int u = (int) a[6], v = (int) a[7], W = (int) a[8], HH = (int) a[9], D = (int) a[10]; int[][] f = {{0, 1, 3, 2, D, D, W, HH}, {4, 0, 2, 6, 0, D, D, HH}, {1, 5, 7, 3, D + W, D, D, HH}, {5, 4, 6, 7, 2 * D + W, D, W, HH}, {4, 5, 1, 0, D, 0, W, D}, {2, 3, 7, 6, D + W, 0, W, D}}; float[] g = {1.25f, 1.0f, .95f, 1.15f, 1.5f, .8f};
+        for (int j = 0; j < 6; j++) { float[] p = new float[20]; for (int e = 0; e < 4; e++) { System.arraycopy(c[f[j][e]], 0, p, e * 5, 3); p[e * 5 + 3] = (u + f[j][4] + (e == 1 || e == 2 ? f[j][6] - .02f : .02f)) / 256; p[e * 5 + 4] = (v + f[j][5] + (e > 1 ? f[j][7] - .02f : .02f)) / 256; } q.add(new Q(p, new int[]{-1, -1, -1, -1}, PARTS, a[5] < .3f ? Mode.FIRM : Mode.SOLID, false, false, g[j])); } } }
+    static float[] spin(float[] a, float[] ax, float g) { float c = (float) Math.cos(g), s = (float) Math.sin(g), d = (a[0] * ax[0] + a[1] * ax[1] + a[2] * ax[2]) * (1 - c); return new float[]{a[0] * c + (ax[1] * a[2] - ax[2] * a[1]) * s + ax[0] * d, a[1] * c + (ax[2] * a[0] - ax[0] * a[2]) * s + ax[1] * d, a[2] * c + (ax[0] * a[1] - ax[1] * a[0]) * s + ax[2] * d}; }
+    static float[] off(float[] O, float[] R, float[] U, float[] F, float x, float y, float z) { return plus(plus(plus(O, R, x / 16), U, y / 16), F, z / 16); }
+    /** The wing: three limbs, each folded against the one before it; k = 0 folded behind his back, 1 open. */
+    static void wing(List<Q> q, float t, float[] neck, float[] R, float[] U, float[] F) { float k = AntiStage.wing(t); if (t < 13) return; float beat = .10f * (float) Math.sin((t - 17) * .13f) * sm((t - 18) / 8), size = .35f + .65f * clamp01(k); float[] O = off(neck, R, U, F, 2, -3, -2.4f), r = R, u = U, f = F;
+        String[] n = {"wing1", "wing2", "wing3"}; float[] yaw = {-.42f - 1.0f * (1 - k), .20f + 1.7f * (1 - k), .16f + 1.7f * (1 - k)}, up = {.80f * clamp01(k) - .25f * (1 - k) + beat, -.12f + beat * .5f, -.42f + beat}, x = {10.5f, 10.5f, 0}, y = {3.2f, 2.6f, 0};
+        for (int i = 0; i < 3; i++) { f = spin(f, u, yaw[i]); r = spin(r, u, yaw[i]); r = spin(r, f, -up[i]); u = spin(u, f, -up[i]); cubes(q, n[i], O, r, u, f, size); O = off(O, r, u, f, x[i] * size, y[i] * size, 0); } }
+    static void sword(String name, float size) throws IOException {
+        boolean vu = name.equals("demon_slayer_sword"); String r = System.getProperty("assets") + "/"; STEEL = load(r + "textures/entity/weapon" + (vu ? "_vu/" : "/") + name + ".png"); List<float[]> l = new ArrayList<>(); String g = "-"; float lo = 99, hi = -99; gripAt = -13;
+        for (String s : java.nio.file.Files.readAllLines(java.nio.file.Path.of(r + "weapon_meshes" + (vu ? "_vu/" : "/") + name + ".txt"))) { String[] w = s.split(" "); if (w[0].equals("g")) g = w[1]; if (w[0].equals("gripxyz")) gripAt = f(w[2]); if (!w[0].startsWith("q") || !w[1].equals("0") || !(g.equals("-") || g.matches("s[123]|clover"))) continue; int k = w[0].equals("qn") ? 8 : 5; float[] v = new float[20]; for (int i = 0; i < 4; i++) for (int j = 0; j < 5; j++) v[i * 5 + j] = f(w[2 + i * k + j]) / (j > 2 ? 128 : 1); for (int i = 0; i < 4; i++) { lo = Math.min(lo, v[i * 5 + 1]); hi = Math.max(hi, v[i * 5 + 1]); } l.add(v); }
+        mesh = l.toArray(new float[0][]); scale = size / (hi - lo); }
+    static void steel(List<Q> q, float[] h, float[] d, float[] e) { float[] s = cr(e, d); for (float[] v : mesh) { float[] o = new float[20]; for (int i = 0; i < 4; i++) { int k = i * 5; float x = -v[k] * scale, y = (v[k + 1] - gripAt) * scale, z = v[k + 2] * scale; for (int j = 0; j < 3; j++) o[k + j] = h[j] + e[j] * x + d[j] * y + s[j] * z; o[k + 3] = v[k + 3]; o[k + 4] = v[k + 4]; }
+        float[] a = {o[5] - o[0], o[6] - o[1], o[7] - o[2]}, b = {o[10] - o[0], o[11] - o[1], o[12] - o[2]}; float nx = a[1] * b[2] - a[2] * b[1], ny = a[2] * b[0] - a[0] * b[2], nz = a[0] * b[1] - a[1] * b[0], l = (float) Math.sqrt(nx * nx + ny * ny + nz * nz); q.add(new Q(o, new int[]{-1, -1, -1, -1}, STEEL, Mode.SOLID, false, false, l < 1e-9f ? .9f : .95f + .25f * ny / l + .12f * nz / l)); } }
+    static final float[] H = new float[3]; static float[] blade, cutting;
+    /** The six turned boxes of the player and the sword, all in his own frame, then turned by {@code g} on the spot. */
+    static void him(List<Q> q, float t, float g, boolean first) {
+        int from = q.size(); float lean = P[2], yaw = P[3]; float[] S = n(-(float) Math.sin(yaw), 0, (float) Math.cos(yaw)), U = n((float) (Math.sin(lean) * Math.cos(yaw)), (float) Math.cos(lean), (float) (Math.sin(lean) * Math.sin(yaw))), F = cr(U, S); S = cr(F, U);
+        float[] hip = {0, .75f - P[1], 0}, neck = plus(hip, U, .75f), sR = plus(plus(hip, U, .67f), S, .375f), sL = plus(plus(hip, U, .67f), S, -.375f), D = {-U[0], -U[1], -U[2]}, aR = n(P[5], P[6], P[7]), aL = n(P[8], P[9], P[10]);
+        blade = n(P[17], P[18], P[19]); cutting = v(20);
+        if (page.equals("black_divider") && t > 3.1f && t < 5.5f) { float a = AntiStage.sweep(t), c = (float) Math.cos(a), s = (float) Math.sin(a); blade = lerp(blade, n(c, s * .34f - .03f, s), sm((t - 3.1f) * 3) * (1 - sm((t - 5.2f) * 3))); cutting = new float[]{s, 0, -c}; aR = n(c * .9f + .1f, -.32f + .25f * s, s * .9f); }
+        if (page.equals("infinite_slash") && t > 1.3f && t < 2.8f) { float a = AntiStage.fall(t), c = (float) Math.cos(a), s = (float) Math.sin(a); blade = new float[]{c, s, 0}; cutting = new float[]{s, -c, 0}; }
+        if (page.equals("demon_slayer_slash") && t > 4.5f && t < 6.1f) { float a = AntiStage.across(t), c = (float) Math.cos(a), s = (float) Math.sin(a); blade = n(c, s * .76f, s * .65f); cutting = new float[]{s, -c * .76f, -c * .65f}; }
+        if (page.equals("black_meteorite") && t > 4.8f && t < 6.8f) { float a = AntiStage.rise(t), c = (float) Math.cos(a), s = (float) Math.sin(a), k = sm((t - 4.8f) * 4) * (1 - sm((t - 6.55f) * 4)); blade = lerp(blade, n(c, -.62f * s, s), k); cutting = new float[]{s, .62f * c, -c}; aR = lerp(aR, n(c * .8f + .2f, -.45f * s - .15f, s * .9f), k); }
+        if (page.equals("infinite_slash_equinox") && t > 4.2f && t < 5.7f) { float a = AntiStage.fall(t - 2.9f), c = (float) Math.cos(a), s = (float) Math.sin(a); blade = new float[]{c, s, 0}; cutting = new float[]{s, -c, 0}; }
+        float dot = cutting[0] * blade[0] + cutting[1] * blade[1] + cutting[2] * blade[2]; cutting = n(cutting[0] - blade[0] * dot, cutting[1] - blade[1] * dot, cutting[2] - blade[2] * dot);
+        float[] hand = plus(sR, aR, .68f); if (P[23] > .01f) { float[] to = plus(hand, blade, -.24f), w = n(to[0] - sL[0], to[1] - sL[1], to[2] - sL[2]); aL = lerp(aL, w, P[23]); }
+        float[] hu = n(U[0] * .5f, 1, U[2] * .5f), side = n(-(float) Math.sin(yaw * .35f), 0, (float) Math.cos(yaw * .35f));      // the head stays on the enemy
+        if (!first) { skin(q, plus(neck, hu, .5f), n(-hu[0], -hu[1], -hu[2]), side, .5f, .5f, .5f, 0, 0, 8, 8, 8); skin(q, neck, D, S, .5f, .75f, .25f, 16, 16, 8, 12, 4); float[] fw1 = n(0, .02f, 1), fR = {P[11], P[15], P[12]}, fL = {P[13], P[16], P[14]}, hR = plus(hip, S, .125f), hL = plus(hip, S, -.125f);
+            skin(q, hR, n(fR[0] - hR[0], fR[1] - hR[1], fR[2] - hR[2]), fw1, .25f, .75f, .25f, 0, 16, 4, 12, 4); skin(q, hL, n(fL[0] - hL[0], fL[1] - hL[1], fL[2] - hL[2]), fw1, .25f, .75f, .25f, 16, 48, 4, 12, 4); }
+        if (first && page.equals("black_divider")) { float k = 1 - sm((t - 2.4f) / .8f); hand[1] -= .42f * k; hand[2] += .42f * k; hand[0] += .10f * k; sR[1] -= .42f * k; sR[2] += .42f * k; sL[1] -= .5f * k; blade = n(blade[0] + .25f * k, blade[1], blade[2] + .55f * k); float w = cutting[0] * blade[0] + cutting[1] * blade[1] + cutting[2] * blade[2]; cutting = n(cutting[0] - blade[0] * w, cutting[1] - blade[1] * w, cutting[2] - blade[2] * w); }      // seen through his eyes the guard stands low and to the right
+        boolean bare = first && page.startsWith("infinite_slash") && t < (page.equals("infinite_slash") ? 2.1f : 5.0f), near = false;      // his arms are over his head, out of sight
+        if (first && (page.startsWith("infinite_slash"))) { float late = page.equals("infinite_slash") ? 0 : 2.9f, k = sm((t - late + 5) / 2.5f) * (1 - sm((t - late - 1.35f) * 4)); if (late > 0) k *= sm(t / 2); near = bare && k < .6f; hand = lerp3(hand, new float[]{.95f, 1.97f, .50f}, k); blade = lerp(blade, n(.86f, -.02f, -.50f), k); cutting = lerp(cutting, n(.12f, -1, 0), k); float w = cutting[0] * blade[0] + cutting[1] * blade[1] + cutting[2] * blade[2]; cutting = n(cutting[0] - blade[0] * w, cutting[1] - blade[1] * w, cutting[2] - blade[2] * w); }      // the edge stays in sight along the upper rim while it is up
+        if (first && page.equals("demon_slayer_slash")) { float k = sm((t + 8) / 3) * (1 - sm((t - 4.2f) / .5f)); hand = lerp3(hand, new float[]{.95f, 1.12f, .52f}, k); blade = lerp(blade, n(.80f, .46f, -.16f), k); cutting = lerp(cutting, n(-.3f, .5f, .8f), k); float w = cutting[0] * blade[0] + cutting[1] * blade[1] + cutting[2] * blade[2]; cutting = n(cutting[0] - blade[0] * w, cutting[1] - blade[1] * w, cutting[2] - blade[2] * w); sR = plus(sR, new float[]{.32f, -.12f, -.16f}, k); }
+        if (first && page.equals("black_meteorite")) { float k = sm((t - 6) / .8f); hand[1] -= .55f * k; sR[1] -= .55f * k; sL[1] -= .6f * k; }
+        if (first && page.equals("black_form")) { float k = sm((t + 1) / 3), late = sm((t - 13) / 2.5f); near = k > .1f && late < .5f; aR = lerp(aR, lerp(n(.90f, .06f, -.36f), n(.94f, -.22f, .04f), late), k); sR = plus(sR, new float[]{.20f + .27f * late, .27f - .33f * late, .05f * late}, k); hand = plus(sR, aR, .68f); blade = lerp(blade, lerp(n(.35f, -.55f, .75f), n(.50f, -.10f, .86f), late), k); float w = cutting[0] * blade[0] + cutting[1] * blade[1] + cutting[2] * blade[2]; cutting = n(cutting[0] - blade[0] * w, cutting[1] - blade[1] * w, cutting[2] - blade[2] * w); }      // he looks at his own arm while it turns black
+        if (first && page.equals("bull_thrust")) { sR[1] -= .2f; sL[1] -= .2f; hand[1] -= .2f; sR[2] += .25f; sL[2] -= .25f; hand[2] += .25f; }
+        if (first && page.equals("black_hurricane")) { sR[1] -= .25f; sL[1] -= .25f; hand[1] -= .25f; }
+        if (!bare && (!first || hand[1] < 1.85f)) { skin(q, sL, aL, S, .25f, .75f, .25f, 32, 48, 4, 12, 4); skin(q, sR, aR, S, .25f, .75f, .25f, 40, 16, 4, 12, 4); }
+        if (page.equals("black_form")) { over(q, t, sR, aR, S, .25f, .75f, .25f, 40, 16, 4, 12, 4); if (!first) { float[] fw1 = n(0, .02f, 1), hR = plus(hip, S, .125f), fR = {P[11], P[15], P[12]}, hd = n(-hu[0], -hu[1], -hu[2]), hf = cr(side, hd), hs = cr(hd, hf); hf = new float[]{hf[0], hf[1], hf[2]}; over(q, t, neck, D, S, .5f, .75f, .25f, 16, 16, 8, 12, 4); over(q, t, plus(neck, hu, .5f), hd, side, .5f, .5f, .5f, 0, 0, 8, 8, 8); over(q, t, hR, n(fR[0] - hR[0], fR[1] - hR[1], fR[2] - hR[2]), fw1, .25f, .75f, .25f, 0, 16, 4, 12, 4); cubes(q, "horn", neck, hs, hu, hf, AntiStage.horn(t)); } if (!first || t > 14) wing(q, t, neck, S, U, F); }
+        if (!near) steel(q, hand, blade, cutting);
+        if (mesh2 != null) { swap(); steel(q, plus(sL, aL, .68f), n(blade[0], blade[1], -blade[2]), n(cutting[0], cutting[1], -cutting[2])); swap(); }
+        float c = (float) Math.cos(g), s = (float) Math.sin(g); for (int i = from; i < q.size(); i++) { float[] p = q.get(i).p(); for (int k = 0; k < 20; k += 5) { float x = p[k], z = p[k + 2]; p[k] = x * c + z * s + GO; p[k + 2] = z * c - x * s; } } turn(hand, c, s); turn(blade, c, s); turn(cutting, c, s); hand[0] += GO; System.arraycopy(hand, 0, H, 0, 3); }
+    static float GO; static float[] lerp3(float[] a, float[] b, float f) { return new float[]{a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f}; }
+    static void turn(float[] v, float c, float s) { float x = v[0], z = v[2]; v[0] = x * c + z * s; v[2] = z * c - x * s; }
+    /** The foe: a plain jointed body, k = 1 on its knees. */
+    static void foe(List<Q> q, float x, float z, float k, float hop) {
+        float l = 1.25f * k, y = .75f - .37f * k + hop; float[] S = {0, 0, 1}, U = n(-(float) Math.sin(l * .72f), (float) Math.cos(l * .72f), 0), D = {-U[0], -U[1], -U[2]}, hip = {x + .12f * k, y, z}, neck = plus(hip, U, .75f), sR = plus(plus(hip, U, .67f), S, .375f), sL = plus(plus(hip, U, .67f), S, -.375f), A = n(-.25f * k, -1, .05f), h = n(U[0] - .9f * k, U[1], 0);
+        for (int d = -1; d < 2; d += 2) { float[] a = plus(hip, S, .125f * d), kn = {a[0] - .22f * k, a[1] - .375f + .12f * k, a[2] + .05f * d * k}, thigh = n(kn[0] - a[0], kn[1] - a[1], kn[2] - a[2]), shin = n(k, -1 + .98f * k, 0); part(q, a, thigh, S, .25f, .40f, .25f, 0xFF7A6040); part(q, plus(kn, thigh, .02f), shin, S, .25f, .38f, .25f, 0xFF6B5436); }
+        part(q, neck, D, S, .5f, .75f, .25f, 0xFF9A7B4C); part(q, plus(neck, h, .5f), n(-h[0], -h[1], 0), S, .5f, .5f, .5f, 0xFFC9A66B); part(q, sR, A, S, .25f, .75f, .25f, 0xFF8A6E44); part(q, sL, A, S, .25f, .75f, .25f, 0xFF8A6E44); }
+    static boolean ally;
+    static void part(List<Q> q, float[] at, float[] down, float[] side, float w, float l, float d, int c) { if (ally) c = 0xFF000000 | (c >> 16 & 255) * 5 / 10 << 16 | (c >> 8 & 255) * 9 / 10 << 8 | Math.min(255, (c & 255) * 9 / 4); int n = q.size(); skin(q, at, down, side, w, l, d, 0, 16, 4, 12, 4); for (int i = n; i < q.size(); i++) { Q o = q.get(i); q.set(i, new Q(o.p(), new int[]{c, c, c, c}, null, Mode.SOLID, false, false, o.shade())); } }
+    static final Map<Orb, Float> DONE = new HashMap<>();
+    static void one(MagicStage st, float t, boolean first, int[] words) throws Exception {
+        first1 = first; move(t); float shake = 0, punch = 0; for (float[] h : sc.hits) { float c = t - h[0], big = h[1]; if (c > 0 && c < 9) { shake = Math.max(shake, big * (float) Math.pow(1 - c / 9, 2)); punch = Math.max(punch, big * (1 - ease2(c / 7))); } }
+        GO = AntiStage.went(page, t, sc.ev[0].len); float h0 = sc.hits[0][0];
+        float sx = shake * .13f * (float) Math.sin(t * 9.1), sy = shake * .13f * (float) Math.cos(t * 7.7), g = page.equals("black_hurricane") ? AntiStage.turned(t) : 0;
+        if (first) { set(eye, .06f + GO, 1.62f - P[1] * .5f + sy * .5f, sx * .5f); set(fw, 1, -.02f + sy * .3f, sx * .3f); }
+        else if (view == 0) { float d = (page.equals("black_hurricane") ? 9.5f : 6.2f) - .8f * punch; if (page.equals("infinite_slash_equinox")) d += 3; set(eye, -d * .92f + GO * .85f, 3.1f + sy, 2.6f + sx); set(fw, 7 + d * .92f, 1.5f - 3.1f, -2.6f); }
+        else { float[] c = sc.side.clone(); if (view == 2) { set(eye, c[0] + c[1] * 1.0f, 2.5f + sy, c[1] * .55f + sx); set(fw, -c[1] * 1.6f + 1, -1.1f, -c[1] * .85f); } else { set(eye, c[0] - c[1] * .25f + sx, c[2] + sy, c[1]); set(fw, c[1] * .25f, 1.1f - c[2], -c[1]); } }
+        unit(fw); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw);
+        if (sc.hits[0][1] > .95f && !page.equals("black_form") && !page.equals("bull_thrust")) { float c = t - h0, r0 = (first ? .08f : .03f) * (c < .4f ? sm((c + 1.4f) / 1.8f) : 1 - sm((c - .4f) / 8)) * (page.startsWith("infinite_slash") ? 0 : page.equals("black_meteorite") ? -1 : 1), ca = (float) Math.cos(r0), sa = (float) Math.sin(r0); for (int i = 0; i < 3; i++) { float R = rt[i], V = up[i]; rt[i] = R * ca + V * sa; up[i] = V * ca - R * sa; } }
+        focal = (first ? .72f : .82f) * W * (1 + .05f * punch); sky();
+        List<Q> q = new ArrayList<>(); for (float[] o : sc.foes) { ally = o[2] > 900 && o.length < 7; float d = sm((t - o[2]) / 9), f = d * (2 - d); foe(q, o[0] + (o[3] - o[0]) * f, o[1] + (o[4] - o[1]) * f, o[5] * sm((t - o[2] - 1) / 6), 2.2f * d * (1 - d)); }
+        draw(q); q.clear(); him(q, t, g, first); draw(q); float k = air(t); float[] w = AIR.get(page); AntiStage.dusk(.72f * k, w != null && w[3] == 2); boolean blink = w != null && t - w[4] < 1.15f; if (blink) draw(q0(st, t));      // the blink takes everything; after it the world stands split behind the wound
+        if (w != null && w[3] == 2) { float[] a = seen3(w[6], w[7], w[8]), b = seen3(w[9], w[10], w[11]); SpaceCut.cut(rgb, W, h(), a[0], a[1], b[0] - a[0], b[1] - a[1], heal(t - w[4], w[2] + 2 - w[4], w[5]), w[5], SpaceCut.ANTI); } if (!blink) draw(q0(st, t)); vignette(k); if (words != null) lay(words);
+    }
+    static List<Q> q0(MagicStage st, float t) {
+        List<Q> all = new ArrayList<>(); int sum = 0; AntiStage.hand(H, blade, cutting, first1);
+        for (Ev e : sc.ev) { float a = t - e.t0; if (a < (page.equals("infinite_slash") && e.part.equals("cast") ? -4 : 0) || a > e.dur) continue; AntiStage.colour(page.equals("causality_break") ? e.len == 2 ? 0xFFE6B84A : 0xFF5A62FF : page.equals("demon_slayer_slash") ? 0xFF5AB4FF : 0); if (page.equals("infinite_slash_equinox")) AntiStage.allies(8.5f, 13.5f); if (page.equals("causality_break")) AntiStage.marks(.25f, -.45f, 0, 5.4f, -.4f, -1.0f); float[] h = {H[0] - e.x, H[1] - e.y, H[2] - e.z}; AntiStage.hand(h, blade, cutting, first1);
+            m.begin(eye[0] - e.x, eye[1] - e.y, eye[2] - e.z, rt[0], rt[1], rt[2], up[0], up[1], up[2], 1, 1); st.draw(m, page, e.part, a, e.dur, e.size, e.len, 0); sum += m.quads(); for (int i = 0; i < m.quads() * 12; i += 3) { m.pos[i] += e.x; m.pos[i + 1] += e.y; m.pos[i + 2] += e.z; } all.addAll(quads(false)); }
+        if (sum > most) { most = sum; mostAt = t; }
+        m.begin(eye[0], eye[1], eye[2], rt[0], rt[1], rt[2], up[0], up[1], up[2], 1, 1);
+        for (Orb o : sc.orbs) { float f = (t - o.t0) / (o.t1 - o.t0); if (f < 0) continue; if (f > 1 && !o.back) continue; if (f > 1) { float b = (t - o.t1) / 2.6f; if (b > 1) continue; float[] d = n(6.2f, .1f, 2.0f); AntiStage.orb(m, o.X + 6.2f * b, o.Y - .3f * b, o.Z + 2.0f * b, d[0], d[1], d[2], o.r, t); } else { float[] d = n(o.X - o.x, o.Y - o.y, o.Z - o.z); AntiStage.orb(m, o.x + (o.X - o.x) * f, o.y + (o.Y - o.y) * f, o.z + (o.Z - o.z) * f, d[0], d[1], d[2], o.r, t); } }
+        if (page.equals("causality_break")) { if (t > -13 && t <= 5) AntiStage.crust(m, 0, 1, 0, Math.min(1, (t + 13) / 6), 0xFF5A62FF); if (t <= 6) { all.addAll(quads(false)); m.begin(eye[0] - 5.6f, eye[1] - 1, eye[2] + 1, rt[0], rt[1], rt[2], up[0], up[1], up[2], 1, 1); AntiStage.crust(m, 5.6f, 1, -1.0f, 1, 0xFFE6B84A); } }      // what the spells have done, before he comes
+        all.addAll(quads(false)); return all;
+    }
+    /** What the world does: from, full, until (ticks), 1 = its colour goes out from the line of the blade on, 2 = it turns dark red and space is cut; tick of the cut, power of it, two points of the stroke. */
+    static final Map<String, float[]> AIR = Map.of("black_divider", new float[]{-.5f, 2.6f, 11, 2, 4.4f, .6f, 6, 2.6f, 3.4f, 6, .7f, -3.4f}, "infinite_slash_equinox", new float[]{-.5f, 3, 17, 2, 7.0f, 1, 22, 1.5f, 0, 22, 5, 0},
+        "infinite_slash", new float[]{-4, 0, 9.5f, 1, 2.2f, 0, 12, 1.5f, 0, 12, 4, 0}, "demon_slayer_slash", new float[]{0, 4, 13.5f, 1, 5.3f, 0, 12, 1.55f, 0, 12, 2.31f, .65f}, "black_meteorite", new float[]{-.5f, 5, 13, 1, 5.4f, 0, 14, 1.45f, 0, 14, .83f, 1}, "bull_thrust", new float[]{-.5f, 3, 12, 1, 3.4f, 0, 12, 1.2f, 0, 12, 1.2f, 1}, "black_hurricane", new float[]{-1, 3, 41, 1, 0, 0, 5, 1.2f, 0, 5, 1.2f, 1}, "black_form", new float[]{10, 14, 19, 1, 14.4f, 0, 1, 1.2f, 0, 1, 1.2f, 1});
+    static float[] seen3(float x, float y, float z) { float a = x - eye[0], b = y - eye[1], c = z - eye[2], d = Math.max(.1f, a * fw[0] + b * fw[1] + c * fw[2]); return new float[]{W * .5f + (a * rt[0] + b * rt[1] + c * rt[2]) / d * focal, h() * .5f - (a * up[0] + b * up[1] + c * up[2]) / d * focal}; }
+    /** The split heals when the world comes back, whatever its own length. */
+    static float heal(float c, float shut, float power) { float last = 9 + 7 * power; return c < 1.15f ? c : 1.15f + (c - 1.15f) * (last - 1.15f) / (shut - 1.15f); }
+    static float air(float t) {
+        float[] w = AIR.get(page); if (w == null) return 0; float k = sm((t - w[0]) / (w[1] - w[0])) * (1 - sm((t - w[2]) / 3.5f)); if (k <= 0) return 0; if (w[3] == 2) { for (int i = 0; i < rgb.length; i += 3) { float l = rgb[i] * .3f + rgb[i + 1] * .55f + rgb[i + 2] * .15f; rgb[i] += (l * .52f + 6 - rgb[i]) * k; rgb[i + 1] += (l * .035f - rgb[i + 1]) * k; rgb[i + 2] += (l * .075f - rgb[i + 2]) * k; } return k; }
+        // the colour leaves from the cut or the hit outward, drawn out along the stroke, its front torn like the black flames; the whole picture within two ticks, then it comes back everywhere at once
+        float[] a = seen3(w[6], w[7], w[8]), b = seen3(w[9], w[10], w[11]); float dx = b[0] - a[0], dy = b[1] - a[1], l = Math.max(1, (float) Math.sqrt(dx * dx + dy * dy)), c0 = t - w[4]; dx /= l; dy /= l; if (c0 < 0) k *= .35f;
+        float back = 1 - sm((t - Math.max(w[4] + 3, w[2] - 7)) / (w[2] + 3.5f - Math.max(w[4] + 3, w[2] - 7))), front = c0 < 0 ? -1 : 1.5f * W * (float) Math.pow(Math.min(1, c0 / 2), 1.4), edge = W * .012f;
+        for (int y = 0; y < h(); y++) for (int x = 0; x < W; x++) { int o = (y * W + x) * 3; float p = x - a[0], q = y - a[1], along = p * dx + q * dy, perp = p * dy - q * dx, d = (float) Math.sqrt(along * along * .22f + perp * perp);
+            if (front > 0 && front < 1.45f * W) { double v = Math.atan2(perp, along * .47f); float tooth = (float) (Math.abs((v * 5.1 + .8 * Math.sin(v * 9)) % 1) * .6 + Math.abs((v * 13.7) % 1) * .4); d *= 1 + .55f * tooth; }
+            float off = front <= 0 ? 0 : sm((front - d) / edge) * back, rim = front <= 0 || front > 1.45f * W ? 0 : Math.max(0, 1 - Math.abs(front - d - edge) / (edge * 2.2f)), dark = 1 - .58f * Math.max(off, k * .6f), lum = (rgb[o] * .3f + rgb[o + 1] * .55f + rgb[o + 2] * .15f) * dark; for (int c = 0; c < 3; c++) rgb[o + c] = (rgb[o + c] * dark * (1 - off) + lum * (c == 0 ? 1.04f : .97f) * off) * (1 - .9f * rim); } return k; }
+    public static void main(String[] a) throws Exception {
+        PrintStream log = System.err; W = a.length > 3 ? 960 : 1600; H1(); sc = scene(page); last = sc.dur; STEVE = load(System.getProperty("skin")); if (page.equals("bull_thrust")) { sword("demon_dweller_sword", 2.35f); mesh2 = mesh; STEEL2 = STEEL; grip2 = gripAt; scale2 = scale; } sword(sc.sword, sc.size); if (page.equals("black_form")) form();
+        magic = new Tex[MagicMesh.NAMES.length]; for (int i = 0; i < magic.length; i++) { String n = MagicMesh.NAMES[i] + ".png"; magic[i] = new File(a[1] + "/" + n).exists() ? load(a[1] + "/" + n) : any(System.getProperty("paint") + n); }
+        MagicStage st = MagicStage.of(a[0]); String[] shots = a[2].split(";");
+        if (a.length > 3) { String[] ts = a[4].split(","); int cols = Integer.getInteger("cols", ts.length), rows = (ts.length + cols - 1) / cols; BufferedImage all = new BufferedImage(W * cols / 2, h() * shots.length * rows / 2, BufferedImage.TYPE_INT_RGB); Graphics2D g = all.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            for (int r = 0; r < shots.length; r++) { String[] s = shots[r].split(":"); for (int c = 0; c < ts.length; c++) { view = s[1].equals("1") ? 0 : (int) f(s[1]); one(st, f(ts[c]), s[1].equals("1"), null); BufferedImage b = new BufferedImage(W, h(), 1); for (int i = 0; i < W * h(); i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c % cols * W / 2, (c / cols * shots.length + r) * h() / 2, W / 2, h() / 2, null); } }
+            javax.imageio.ImageIO.write(all, "png", new File(a[5])); log.println("most faces " + most + " at " + mostAt); return; }
+        OutputStream out = new BufferedOutputStream(new FileOutputStream(FileDescriptor.out), 1 << 22); System.setOut(log); byte[] b = new byte[W * h() * 3];
+        for (String x : shots) { String[] s = x.split(":"); int[] w = words(s[3].replace("%", sc.name)); view = s[1].equals("1") ? 0 : (int) f(s[1]); float st1 = 20f / 30 * f(s[2]); for (float t = s.length > 4 ? f(s[4]) : -9; t < (s.length > 5 ? f(s[5]) : last); t += st1) { one(st, t, s[1].equals("1"), w); for (int i = 0; i < b.length; i++) b[i] = (byte) (int) Math.max(0, Math.min(255, rgb[i])); out.write(b); } }
+        out.flush(); log.println("most faces " + most + " at " + mostAt);
+    }
+    static int h() { return EpicFilm.H; } static void H1() { EpicFilm.H = W * 9 / 16; rgb = new float[W * h() * 3]; depth = new float[W * h()]; }
+}

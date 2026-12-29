@@ -1,0 +1,9 @@
+black_divider ANTI_MAGIC_SLASH=cast:24
+black_hurricane ANTI_MAGIC_SLASH=hide +zone*4.6:50
+infinite_slash ANTI_MAGIC_SLASH=cast:22
+demon_slayer_slash ANTI_MAGIC_SLASH=cast:22
+black_meteorite ANTI_MAGIC_SLASH=cast:26
+bull_thrust ANTI_MAGIC_SLASH=cast:26
+causality_break ANTI_MAGIC_SLASH=cast:20
+infinite_slash_equinox ANTI_MAGIC_SLASH=cast:34
+black_form ANTI_MAGIC_SLASH=hide +zone*2.5:600

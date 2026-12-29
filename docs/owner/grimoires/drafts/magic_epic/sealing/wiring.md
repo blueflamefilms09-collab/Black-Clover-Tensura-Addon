@@ -27,3 +27,7 @@ Take HqSealing.java, assets/anime_multiverse/paint_figures/sealing_tome.txt, tex
   - Flash and colour switch (tick 46 to 48.6 after the release): a screen effect of the client for players nearby, off when flashing effects are turned off.
   - Never more than 3 cubes, 3 sign rings, 3 chains; no server particles.
 - Flat ground is assumed by rings and cracks on the ground.
+
+
+### ultimate_sealing, sizes (second round)
+The cubes close to 1, .70, .45 and then .24 of the first cube (boss 1, .85, .72, .60, or it would not fit inside); the bodies follow SealCrush (.80, .60, .40). A chain leaves its links out where they would stand between the eye and the foe. The glass stays in all three cubes.

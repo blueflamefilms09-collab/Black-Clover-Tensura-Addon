@@ -24,6 +24,8 @@ class SignatureSourceScanTest {
     private static final Path PKG = SRC.resolve("com/newuniverse/nusmp/bossdrops2");
     /** The only files outside the package that may name it: one appended line each. */
     private static final Set<String> APPENDS = Set.of("NUSMP.java", "NUCreativeTab.java", "MultiverseCommands.java");
+    /** Only read which boss a drop came from: an artifact of the devil calls it for certain (owner). */
+    private static final Set<String> READERS = Set.of("Phase2.java", "Phase2SelfTests.java");
 
     private static List<Path> java(Path root) throws IOException {
         try (Stream<Path> s = Files.walk(root)) {
@@ -37,9 +39,9 @@ class SignatureSourceScanTest {
         for (Path p : java(SRC)) {
             if (p.startsWith(PKG)) continue;
             String text = Files.readString(p);
-            if (text.contains("bossdrops2")) users.add(p.getFileName().toString());
+            if (text.contains("bossdrops2") && !READERS.contains(p.getFileName().toString())) users.add(p.getFileName().toString());
         }
-        assertEquals(APPENDS, Set.copyOf(users), "only the boot, the creative tab and the command tree may name the package; a boss class must not");
+        assertEquals(APPENDS, Set.copyOf(users), "only the boot, the creative tab and the command tree (and the devil call, which reads a drop) may name the package; a boss class must not");
         for (Path p : java(SRC)) {
             String n = p.getFileName().toString();
             if (n.equals("GokuBoss.java") || n.equals("ZogratisBoss.java") || n.equals("ZagredBoss.java")) {
