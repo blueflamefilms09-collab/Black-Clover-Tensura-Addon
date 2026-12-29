@@ -142,3 +142,12 @@ death_scythe !prop SLASH_FX2=hide SLASH_FX3=hide MAGIC_CIRCLE=hide +run@7>:38
 ultimate_slash SLASH_FX2=hide SLASH_FX3=hide SLASH_SCYTHE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-140:196
 @ slash book_sword
 ripper_cut SWORD_FX1=hide MAGIC_CIRCLE=hide +run@7>:34
+@ sword book_sword
+flying_blade SWORD_FX1=hide MAGIC_CIRCLE=hide +run@16:34 +run@16>*0.5:26
+thousand_swords SWORD_FX1=hide SWORD_FX2=hide MAGIC_CIRCLE=hide +run@18:42 +run@18>*0.5:26
+blade_domain SWORD_FX1=hide SWORD_FX3=hide MAGIC_CIRCLE=hide +run@28:48 +run@28>*0.5:26
+sovereign_blade LIGHT_BLADE=hide MAGIC_CIRCLE=hide +run@20:38 +run@20>*0.5:26
+blade_flurry SWORD_FX1=hide MAGIC_CIRCLE=hide +run@4>:26
+sword_step SWORD_FX1=hide MAGIC_CIRCLE=hide +run@6:28 +run@6>*0.5:26
+crescent_wave SWORD_FX1=hide SWORD_FX3=hide MAGIC_CIRCLE=hide +run@24>:34
+rising_cleave SWORD_FX1=hide MAGIC_CIRCLE=hide +run@4.5>:26
