@@ -103,7 +103,7 @@ public final class TransmutationArts {
         b.castCircle(p, 0.7f);
         VfxSpawn.send(level, VfxShape.TRANSMUTATION_FX2, a.add(0, 0.05, 0), a.add(0, 1, 0), b.color, 24, 1.1f);
         VfxSpawn.send(level, VfxShape.TRANSMUTATION_FX1, p.getEyePosition().add(0, -0.3, 0), a.add(dir.scale(n)).add(0, 0.6, 0), b.color, 14, 0.9f);
-        com.newuniverse.nusmp.vfx.SpellExtras.send(level, com.newuniverse.nusmp.vfx.SpellLooks.CAST, a.add(0, 1.5, 0), a.add(dir.scale(n)).add(0, 1.5, 0), b.color, 2 * n + 30, 1f, null, p);      // new look only: as far as this cast really reaches
+        com.newuniverse.nusmp.vfx.SpellExtras.send(level, com.newuniverse.nusmp.vfx.SpellLooks.CAST, a.add(0, 1.5, 0), groundAt(level, a.add(dir.scale(n))).add(0, 1.5, 0), b.color, 2 * n + 30, 1f, null, p);      // new look only: as far as this cast really reaches, tipped to where its last spike stands
         float scale = Math.max(0.7f, Math.min(1.3f, 0.75f + 0.25f * size));
         for (int k = 1; k <= n; k++) {
             Vec3 pt = a.add(dir.scale(k));

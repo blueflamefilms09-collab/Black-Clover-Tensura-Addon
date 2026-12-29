@@ -115,7 +115,7 @@ public final class RecombinationArts {
         if (!BULWARK_BLOCKS.tryAdd(p.getUUID(), level.getGameTime(), spots.size(), 205)) { GrimoireBook.fail(p, "The house cannot raise more walls right now."); return false; }       // caps: 64 per caster, 512 on the server
         for (int from = 0, batch = 0; from < spots.size(); from += RecombinationBudget.BULWARK_BLOCKS_PER_TICK, batch++) {
             final java.util.List<BlockPos> part = spots.subList(from, Math.min(spots.size(), from + RecombinationBudget.BULWARK_BLOCKS_PER_TICK));
-            Runnable place = () -> { for (BlockPos at : part) SpellRuntime.tempBlock(level, at, Blocks.DARK_OAK_PLANKS.defaultBlockState(), 200); };
+            Runnable place = () -> { for (BlockPos at : part) SpellRuntime.tempBlock(level, at, (at.getY() > c.getY() && Math.abs(at.getX() - c.getX()) + Math.abs(at.getZ() - c.getZ()) < 4 ? Blocks.GLASS : Blocks.DARK_OAK_PLANKS).defaultBlockState(), 200); };       // windows at eye height: just as solid, but the caster sees out
             if (batch == 0) place.run(); else SpellRuntime.later(level, batch, place);
         }
         b.castCircle(p, 0.9f);

@@ -6,7 +6,8 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Bone Magic: pale hard staves that shoot out in jerks, straight, with thick ends, throwing spurs at right angles; dark and hollow inside. Nothing bends, nothing glows; it cracks and falls in pieces. */
 final class BoneSpells extends MagicArt {
-    private static final String[] PAGES = {"ossuary", "demon_sword_dainsleif", "bone_spear", "spatial_rupture", "bone_armor", "rib_cage", "bone_rain"};
+    private static final String[] PAGES = {"ossuary", "demon_sword_dainsleif", "bone_spear", "spatial_rupture", "bone_armor", "rib_cage", "bone_rain",
+        "bone_sprout", "bone_blade", "branching_bone", "bone_thicket", "bone_extension", "bone_wall", "splinter_burst", "bone_regrowth", "bone_forest", "bone_cage", "thousand_bone_grave", "ultimate_bone"};
     private static final int FANGS = 0, SWORD = 1, BULLETS = 2, RUPTURE = 3, ARMOUR = 4, BIND = 5, RAIN = 6;
     static final int WHITE = 0xFFFFFFFF, INK = 0xFF1E1A18, CHALK = 0xFFF4F1E8;
     static final float TAU = 6.2832f, PI = 3.1416f;
@@ -15,18 +16,20 @@ final class BoneSpells extends MagicArt {
     /** Where the open palm is. */
     static final float[] hand = {0.6f, -0.2f, 0.35f};
     static float G;
+    private final BoneMore more = new BoneMore();
     @Override String[] pages() { return PAGES; }
+    @Override float seek(int spell, int part, float size) { return spell > RAIN ? more.seek(spell - RAIN - 1, part, size) : 0; }
     /** The plates are worn: they turn with the body. */
     @Override boolean turns(int spell) { return spell == ARMOUR; }
-    @Override float blow(int spell, float dur) { return switch (spell) { case FANGS -> 2; case SWORD -> 15; default -> -1; }; }
+    @Override float blow(int spell, float dur) { return switch (spell) { case FANGS -> 2; case SWORD -> 15; default -> spell > RAIN ? more.blow(spell - RAIN - 1, dur) : -1; }; }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
-        G = -1.5f; switch (spell) { case SWORD -> BoneCuts.dainsleif(m, t, dur, p); case RUPTURE -> BoneCuts.rupture(m, t, dur, len, p); case BULLETS -> bullets(m, t, dur, len); default -> { return false; } } return true;
+        if (spell > RAIN) return more.cast(m, spell - RAIN - 1, t, dur, len, p); G = -1.5f; switch (spell) { case SWORD -> BoneCuts.dainsleif(m, t, dur, p); case RUPTURE -> BoneCuts.rupture(m, t, dur, len, p); case BULLETS -> bullets(m, t, dur, len); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
-        G = 0.02f; switch (spell) { case FANGS -> fangs(m, t, dur, r); case ARMOUR -> BoneFrames.armour(m, t, dur, r); case BIND -> BoneFrames.bind(m, t, dur, r); case RAIN -> BoneFrames.rain(m, t, dur, r); default -> { return false; } } return true;
+        if (spell > RAIN) return more.zone(m, spell - RAIN - 1, t, dur, r); G = 0.02f; switch (spell) { case FANGS -> fangs(m, t, dur, r); case ARMOUR -> BoneFrames.armour(m, t, dur, r); case BIND -> BoneFrames.bind(m, t, dur, r); case RAIN -> BoneFrames.rain(m, t, dur, r); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
-        G = -0.95f; switch (spell) { case BULLETS -> bored(m, t, dur, p); case RUPTURE -> BoneCuts.passed(m, t, dur, p); default -> { return false; } } return true;
+        if (spell > RAIN) return more.burst(m, spell - RAIN - 1, t, dur, p); G = -0.95f; switch (spell) { case BULLETS -> bored(m, t, dur, p); case RUPTURE -> BoneCuts.passed(m, t, dur, p); default -> { return false; } } return true;
     }
 
     // ------------------------------------------------------------------ bone

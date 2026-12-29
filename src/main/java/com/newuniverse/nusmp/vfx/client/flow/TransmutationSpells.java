@@ -8,7 +8,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /** Transmutation Magic: every spell shows one material becoming another, in blocks of the game: ground to iron, sand, rubber, salt and stone, air to copper, brass and lead. */
 final class TransmutationSpells extends MagicArt {
     private static final String[] PAGES = {"iron_spikes", "magic_convert", "quagmire", "grand_transmutation", "alchemic_blades", "flowering", "transmuted_sentinel", "alchemist_armour", "transformation_guise",
-        "alchemic_copper_bolts", "alchemic_sand_shower", "alchemic_rubber_spring", "alchemic_lead_weights", "alchemic_brass_whips", "alchemic_salt_flats", "alchemic_iron_rain", "living_statue"};
+        "alchemic_copper_bolts", "alchemic_sand_shower", "alchemic_rubber_spring", "alchemic_lead_weights", "alchemic_brass_whips", "alchemic_salt_flats", "alchemic_iron_rain", "living_statue", "ultimate_transmutation"};
     private static final int KIT = picture("magic_kit_transmutation");
     private static PaintFigure fig(String n) { return new PaintFigure("transmutation_" + n, KIT); }
     private static final PaintFigure GRASS = fig("grass"), STONE = fig("stone"), COBBLE = fig("cobble"), IRON = fig("iron"), COPPER = fig("copper"), VERD = fig("verd"), BRASS = fig("brass"), LEAD = fig("lead"),
@@ -42,10 +42,13 @@ final class TransmutationSpells extends MagicArt {
 
     /** A thin square of light that faces you: the mark of the change. */
     private static void square(MagicMesh m, float x, float y, float z, float half, float turn, int argb) {
-        float dx = m.eye(0) - x, dy = m.eye(1) - y, dz = m.eye(2) - z; axes(dx, dy, dz);
+        float dx = m.eye(0) - x, dy = m.eye(1) - y, dz = m.eye(2) - z, far = smooth((len(dx, dy, dz) - 3) / 3); if (far <= 0) return; axes(dx, dy, dz); argb = alpha(argb, far);      // not a white frame right before the eyes
         for (int i = 0; i <= 4; i++) { float a = turn + i * PI / 2 + PI / 4, u = cos(a) * half * 1.4f, v = sin(a) * half * 1.4f; m.point(x + F[3] * u + F[6] * v, y + F[4] * u + F[7] * v, z + F[5] * u + F[8] * v, 0.02f + half * 0.07f, argb); }
         m.ribbon(RIBBON, true, 0, 0.5f);
     }
+
+    /** Seen through the caster's own eyes. */
+    private static boolean own(MagicMesh m) { return Math.abs(m.eye(0)) < .9f && Math.abs(m.eye(2)) < .9f; }
 
     /** A bar of metal from one point to another. */
     private static void bar(MagicMesh m, float x0, float y0, float z0, float x1, float y1, float z1, float half, int dark, int light, float left) {
@@ -166,13 +169,13 @@ final class TransmutationSpells extends MagicArt {
             float f = frac(rnd(i, 7) + t * 0.045f) * go, a = i * 2.4f;
             dust(m, 1.5f + (reach - 1.2f) * f, sin(a) * 0.7f * f - 0.3f * f, cos(a) * 2.3f * f, (0.25f + 1.0f * f) * go, alpha(i % 3 != 0 ? SAND_L : 0xFFD0A860, 0.6f * left), i);
         }
-        ripple(m, 1.3f, -0.1f, 0, 1, 0, 0, 1.6f, t / 8, SAND_L);
+        if (!own(m)) ripple(m, 1.3f, -0.1f, 0, 1, 0, 0, 1.6f, t / 8, SAND_L);
     }
 
     /** Lead Weights: dirt flies at the foe and comes down on it as blocks of lead with rings and chains; it is pressed into cracked ground. */
     private static void leadWeights(MagicMesh m, float t, float dur, float len, float p) {
         float left = 1 - smooth((t - dur + 6) / 6), hit = t - 7, gy = -0.95f;
-        ripple(m, 1.2f, 0, 0, 1, 0, 0, 2.0f, t / 9, 0xFF9DB0E0); ripple(m, 1.2f, 0, 0, 1, 0, 0, 1.3f, (t - 1) / 9, WHITE);
+        if (!own(m)) ripple(m, 1.2f, 0, 0, 1, 0, 0, 2.0f, t / 9, 0xFF9DB0E0); if (!own(m)) ripple(m, 1.2f, 0, 0, 1, 0, 0, 1.3f, (t - 1) / 9, WHITE);
         if (t < 9) for (int i = 0, n = m.some(10, 6); i < n; i++) {
             float go = clamp((t - i * 0.35f) / 6); if (go <= 0 || go >= 1) continue;
             float a = i * 2.4f + t, q = 1.1f * sin(PI * go) * (0.5f + rnd(i, 1));
@@ -239,7 +242,7 @@ final class TransmutationSpells extends MagicArt {
         switch (spell) {
             case 2 -> quagmire(m, t, dur, r, left);
             case 3 -> grand(m, t, dur, r, left);
-            case 5 -> { return anime.zone(m, spell, t, dur, r); }
+            case 5, 17 -> { return anime.zone(m, spell, t, dur, r); }
             case 6 -> sentinel(m, t, dur, r, left);
             case 11 -> rubber(m, t, dur, r, left);
             case 14 -> salt(m, t, dur, r, left);
@@ -352,6 +355,10 @@ final class TransmutationSpells extends MagicArt {
             put(m, RUBBERTILE, tx, ty, 0, 1.15f / 16 * left, 0, t * 0.1f, -0.25f);
         }
         hoop(m, 0, 0.14f, 0, 0, 1, 0, r * 1.05f * ease(t / 5), 0.09f, 0.08f, 0, 32, RUB_D, RUB_L, left);
+        for (int i = 0, n = m.some(16, 8); i < n; i++) {             // lumps of turf turned to rubber are flung up round him, wobbling, each on a stretching string: what he sees while he flies
+            float q = t - 1.5f - 0.1f * i; if (q <= 0 || q > 26) continue; float side = i % 2 == 0 ? 1 : -1, X = 3.2f + 3.5f * rnd(i, 42) + 5 * (1 - (float) Math.exp(-0.094f * t)), Y = smooth(q / 2.5f) * (1.6f + (t < 13 ? 1.25f * t - 0.047f * t * t : 9.6f - 0.1f * t) + 4.4f * (rnd(i, 43) - 0.55f)), Z = side * (1.3f + 2.6f * rnd(i, 44) + 0.05f * q), w = 0.25f * sin(q * 1.1f + i), s = (0.5f + 0.35f * rnd(i, 45)) * ease(q / 2) * clamp((28 - q) / 6); if (Y < 0) continue;
+            block(m, RUBBERTILE, X, Y, Z, s * (1 + w), q * 0.2f + i, q * 0.13f); block(m, RUBBERTILE, X, Y + 0.25f * s, Z, s * (0.8f - w), q * 0.2f + i + 0.8f, q * 0.13f);
+            float l = clamp((12 - q) / 5); if (l > 0) { m.point(X, Math.max(0, Y - 2.2f), Z * 0.9f, 0.02f, alpha(RUB_L, 0)); m.point(X, Y, Z, 0.09f, alpha(TEAL, l)); m.ribbon(RIBBON, false, 0, 0.5f); } }
         for (int i = 0; i < 3; i++) ripple(m, 0, 0.2f + 0.02f * i, 0, 0, 1, 0, r * (1.7f + 0.35f * i), (t - 4 - i * 2.5f) / 11, i == 1 ? TEAL : WHITE);
         for (int i = 0, n = m.some(10, 6); i < n; i++) { float f = (t - 4) / 12; if (f <= 0 || f >= 1) break; float a = i * TAU / n, q = r * (0.9f + 0.6f * ease(f));
             m.streak(STREAK, false, cos(a) * q, 0.2f + 1.4f * f, sin(a) * q, 0, 1.0f, 0, 0.09f, alpha(RUB_D, 0), alpha(RUB_D, (1 - f) * left)); }

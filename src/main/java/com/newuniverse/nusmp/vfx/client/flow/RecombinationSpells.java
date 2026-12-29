@@ -8,7 +8,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 /** Recombination Magic (Henry Legolant): the Black Bulls' house taken apart and put together again. Blocky pieces of it, the orange light that joins them, dust. */
 final class RecombinationSpells extends MagicArt {
     private static final String[] PAGES = {"mana_corkscrew", "bulwark", "room_swap", "raging_black_bull", "house_armour", "room_rebuild", "ultra_giant_bull", "plank_snare", "mana_rocket_punch", "mini_bull",
-            "house_door_slam", "house_plank_volley", "house_stair_leap", "house_chimney_cannon", "house_trapdoor", "house_scaffold_span", "house_roof_slam", "house_hallway_maze", "house_collapse"};
+            "house_door_slam", "house_plank_volley", "house_stair_leap", "house_chimney_cannon", "house_trapdoor", "house_scaffold_span", "house_roof_slam", "house_hallway_maze", "house_collapse", "ultimate_recombination"};
     private static final int KIT = picture("magic_kit_recombination");
     private static PaintFigure fig(String n) { return new PaintFigure("recombination_" + n, KIT); }
     private static final PaintFigure PLANKS = fig("planks"), COBBLE = fig("cobble"), BRICKS = fig("brickblock"), SHINGLE = fig("shingle"), LOG = fig("log"), PANE = fig("pane"), BOARD = fig("board"),
@@ -113,8 +113,9 @@ final class RecombinationSpells extends MagicArt {
     private boolean door(MagicMesh m, float t, float dur, float len) {
         float s = .1f * (.5f + .5f * ease(t / 1.5f)), x = 2.7f, ground = -1.6f, half = 8 * s, shut = smooth((t - 1) / 2.5f), open = 1.9f * (1 - shut), fade = clamp((dur - t) / 3);
         float yaw = PI / 2 + open, grow = .4f + .6f * fade;
-        put(m, FRAME, x, ground - 1.6f * (1 - fade), half, s, PI / 2, 0);
-        put(m, DOOR, x, ground - 1.6f * (1 - fade), half, s, yaw, 0);
+        float under = smooth((t - 4.5f) / 3); if (under < 1) put(m, FRAME, x, ground - 4.2f * under, half, s, PI / 2, 0);      // the frame goes back into the ground at once
+        float off = Math.max(0, t - 4), go = ease(off / 6), away = x + (Math.max(4, len) - x + .6f) * go;      // it slams, tears off its hinges and flies at the foe flat on, so that it is only for a blink before the caster's eyes
+        if (off <= 0) put(m, DOOR, x, ground - 1.6f * (1 - fade), half, s, yaw, 0); else if (fade > .05f) put(m, DOOR, away, ground + .35f * sin(PI * clamp(off / 8)), half * (1 + .1f * go), s * (.35f + .65f * fade), PI / 2 + .25f * sin(off * .5f), -.10f * off);
         if (open > .05f) for (int i = 0; i < 3; i++) {                                          // the arc the door sweeps
             float h = ground + .6f + i * 1.2f;
             for (int k = 0; k <= 8; k++) { float a = PI / 2 + mix(open, 1.9f, k / 8f * .9f); m.point(x + cos(a) * 16 * s, h, half - sin(a) * 16 * s, .2f * (1 - k / 9f), alpha(GOLD, shut * (1 - k / 9f))); }
@@ -192,6 +193,7 @@ final class RecombinationSpells extends MagicArt {
             case 16 -> roof(m, t, dur, r, fade);
             case 17 -> maze(m, t, dur, r, fade);
             case 18 -> collapse(m, t, dur, r);
+            case 19 -> { return anime.zone(m, spell, t, dur, r); }
             default -> { return false; }
         }
         return true;
@@ -332,6 +334,10 @@ final class RecombinationSpells extends MagicArt {
             float f = frac(i / 6f + t * .09f), x = -.2f + f * 5.2f, y = .9f + f * 4.4f, a = clamp(t / 2) * clamp((dur - t) / 8) * sin(PI * f);
             m.point(x - .5f, y - .25f, -.95f, .03f, alpha(ORANGE, a)); m.point(x, y + .25f, 0, .16f, alpha(HOT, a)); m.point(x - .5f, y - .25f, .95f, .03f, alpha(ORANGE, a)); m.ribbon(RIBBON, false, 0, .5f);
         }
+        for (int i = 0, n = m.some(18, 10); i < n; i++) {                                           // the steps he leaps from break loose behind him and fly up with him: through his own eyes he rides in the middle of them
+            float q = t - .8f - .12f * i, w = rnd(i, 41); if (q <= 0 || q > 24) continue; float side = i % 2 == 0 ? 1 : -1, X = 2.6f + 3.2f * rnd(i, 42) + (.55f + .35f * w) * q * (1 - .012f * q), Y = .6f + (.62f + .55f * rnd(i, 43)) * q - .036f * q * q, Z = side * (1.3f + 2.4f * rnd(i, 44) + .05f * q); if (Y < 0) continue;
+            turned(m, i % 3 == 0 ? BOARD : BITS[i % BITS.length], X, Y, Z, (i % 3 == 0 ? 1.0f : 1.5f) * P * ease(q / 2) * clamp((26 - q) / 6), q * .22f + i, q * .17f + 2 * i, q * .12f);
+            m.point(X - .35f, Y - 1.1f, Z, .01f, alpha(ORANGE, 0)); m.point(X, Y, Z, .07f, alpha(GOLD, .8f * clamp((14 - q) / 8))); m.ribbon(RIBBON, false, 0, .5f); }
         ripple(m, 0, .12f, 0, 0, 1, 0, 2.6f, t / 10, GOLD);
         dust(m, 0, 0, 0, 2.2f, t, 16, .6f, 8, 4);
         debris(m, 1.6f, 1.6f, 0, 0, .12f, .1f, t - 20, dur - 20, 8, 1, 3.5f);

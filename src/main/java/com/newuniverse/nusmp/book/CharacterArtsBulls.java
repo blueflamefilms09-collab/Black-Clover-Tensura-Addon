@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.book;
 
+import com.newuniverse.nusmp.vfx.SpellExtras;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -415,10 +417,16 @@ public final class CharacterArtsBulls {
         b.castCircle(p, 1.2f);
         b.vfx(p, VfxShape.RECOMBINE_CONSTRUCT, eye, eye.add(dir.scale(24)), 16, 1.3f * s);
         fx(p, VfxShape.RECOMBINATION_FX1, eye, eye.add(dir.scale(24)), 16, 1.0f * s);
+        // new look only: the fist flies to the wall that stops the bolt, or as far as the bolt goes (at least 3 blocks, shorter ones are drawn as the hit)
+        double far = p.serverLevel().clip(new net.minecraft.world.level.ClipContext(eye, eye.add(dir.scale(2.2 * 14)), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getLocation().distanceTo(eye);
+        SpellExtras.send(p.serverLevel(), SpellLooks.CAST, eye, eye.add(dir.scale(Math.max(3, far))), b.color, 26, 1.0f * s, null, p);
         SpellRuntime.bolt(p, eye, dir.scale(2.2), 1.5 * s, 14, true, null, (bolt, t) -> {
             b.hurt(i, p, t, mode, 14f);
             t.knockback(1.4, -bolt.vel.x, -bolt.vel.z);
-        }, (bolt, at) -> fx(p, VfxShape.RECOMBINATION_FX1, at, at.add(0, 1, 0), 18, 1.4f * s));
+        }, (bolt, at) -> {
+            fx(p, VfxShape.RECOMBINATION_FX1, at, at.add(0, 1, 0), 18, 1.4f * s);
+            SpellExtras.send(p.serverLevel(), SpellLooks.CAST, at, at.add(0, 1, 0), b.color, 18, 1.4f * s, null, p);
+        });
         return true;
     }
 

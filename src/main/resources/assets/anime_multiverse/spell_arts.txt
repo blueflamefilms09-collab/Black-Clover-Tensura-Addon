@@ -505,7 +505,7 @@ beast_form SPIRIT_AURA=burst
 feral_claws WIND_SLASH=cast:18
 pack_hunt WEAPON_CONSTRUCTS=burst
 tiger_pounce BEAST_FX3=front*3.5:+10
-hawk_eye BEAST_FX1=front*3:40
+hawk_eye BEAST_FX1=front*3:40 +burst:40
 spirit_beast_summon BEAST_FX3=front*2:30
 primal_beast_form BEAST_FX3=burst:34
 ultimate_beast BEAST_FX2=hide BEAST_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
@@ -518,6 +518,18 @@ bone_spear BONE_FX1=hide BONE_FX3=burst*3:20 +cast@3:30
 bone_armor WEAPON_CONSTRUCTS=front
 rib_cage BONE_FX2=feet*1.9
 bone_rain BONE_FX1=zone*3:80!
+bone_sprout BONE_FX2=hide +slope@6:30
+bone_blade BONE_FX1=hide +cast@3.5:22
+branching_bone BONE_FX1=hide +cast@14>:26
+bone_thicket BONE_FX2=front*3:70!
+bone_extension BONE_FX1=hide +cast@14:26
+bone_wall BONE_FX2=front:170
+splinter_burst BONE_FX3=zone*3:26
+bone_regrowth BONE_FX2=hide +burst:40
+bone_forest BONE_FX2=zone*3:110!
+bone_cage BONE_FX2=front*3:100
+thousand_bone_grave BONE_FX3=zone*3:112!
+ultimate_bone BONE_FX2=hide BONE_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
 @ transmutation book_transmutation
 iron_spikes TRANSMUTATION_FX2=hide TRANSMUTATION_FX1=hide !prop
 magic_convert TRANSMUTATION_FX2=hide TRANSMUTATION_FX1=cast:40 TRANSMUTATION_FX3=burst*2:40
@@ -526,7 +538,7 @@ grand_transmutation TRANSMUTATION_FX2=zone*1.5:60 TRANSMUTATION_FX3=hide
 alchemic_blades TRANSMUTATION_FX3=burst*1.5:32
 flowering TRANSMUTATION_FX2=zone*2.25:78 TRANSMUTATION_FX3=hide +run@3:30
 transmuted_sentinel TRANSMUTATION_FX2=zone*1.5:50 TRANSMUTATION_FX3=burst*2
-transformation_guise ALCHEMY_CIRCLE=hide TRANSMUTATION_FX1=hide MAGIC_CIRCLE_EXPLOSION=burst:34
+transformation_guise ALCHEMY_CIRCLE=hide TRANSMUTATION_FX1=hide MAGIC_CIRCLE_EXPLOSION=frontburst:34
 alchemic_copper_bolts TRANSMUTATION_FX1=cast*1.5 TRANSMUTATION_FX3=burst*2
 alchemic_sand_shower TRANSMUTATION_FX1=cast:22
 alchemic_rubber_spring TRANSMUTATION_FX2=front*1.8:26
@@ -535,6 +547,7 @@ alchemic_brass_whips TRANSMUTATION_FX1=cast:24
 alchemic_salt_flats MAGIC_CIRCLE=hide TRANSMUTATION_FX2=zone*1.5
 alchemic_iron_rain MAGIC_CIRCLE=hide TRANSMUTATION_FX2=zone*1.5
 living_statue TRANSMUTATION_FX2=zone*1.667:80 TRANSMUTATION_FX3=burst*2:60
+ultimate_transmutation TRANSMUTATION_FX2=hide TRANSMUTATION_FX3=hide ALCHEMY_CIRCLE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s:272
 @ recombination book_recombination
 mana_corkscrew RECOMBINATION_FX1=hide +cast@20:26 !prop
 bulwark RECOMBINATION_FX2=zone*1.5:200 !prop
@@ -542,7 +555,7 @@ room_swap RECOMBINATION_FX3=zone*2 !prop
 raging_black_bull RECOMBINATION_FX2=front*1.5 RECOMBINATION_FX3=burst
 room_rebuild RECOMBINATION_FX2=zone*1.5:90 RECOMBINATION_FX3=burst !prop
 plank_snare RECOMBINATION_FX2=zone RECOMBINATION_FX3=burst !prop
-mana_rocket_punch RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=cast:26 !prop
+mana_rocket_punch RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=hide !prop
 mini_bull RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=cast:30 EARTH_SPIKES=hide !prop
 house_door_slam RECOMBINATION_FX3=cast
 house_plank_volley RECOMBINATION_FX1=cast
@@ -553,6 +566,7 @@ house_scaffold_span RECOMBINATION_FX2=zone*2.5
 house_roof_slam RECOMBINATION_FX3=zone*3
 house_hallway_maze RECOMBINATION_FX2=zone*3:84!
 house_collapse RECOMBINATION_FX2=zone*1.5:36 RECOMBINATION_FX1=hide RECOMBINATION_FX3=burst
+ultimate_recombination RECOMBINATION_FX2=hide RECOMBINATION_FX3=hide RECOMBINE_CONSTRUCT=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:262
 @ plant book_plant
 mimosa_flower_princess_utopia PLANT_FX2=zone PLANT_FX3=hide TREE_FX2=hide LIGHT_FLARE=hide
 mimosa_magic_flower_cannon PLANT_FX1=cast:40 PLANT_FX3=burst:34 PLANT_FX2=hide LIGHT_FLARE=hide
@@ -935,6 +949,23 @@ spark_coil COPPER_FX1=cast COPPER_FX3=burst*1.5
 voltaic_pulse COPPER_FX3=burst*1.2:26
 lightning_rod COPPER_FX2=zone*1.6 COPPER_FX3=burst*1.2 MAGIC_CIRCLE_EXPLOSION=hide
 ultimate_copper COPPER_FX2=hide COPPER_FX3=hide +front~s:182
+@ soul book_soul
+attribute_bolt SOUL_FX3=burst*2.6 +cast@24:18
+attribute_cut SOUL_FX1=cast
+attribute_field SOUL_FX2=zone
+attribute_domain SOUL_FX3=burst
+attribute_guard SOUL_FX2=hide +front*1.6:50
+soul_wisps SOUL_FX2=hide +zone:34
+soul_bind SOUL_FX1=cast SOUL_FX2=zone
+soul_harvest SOUL_FX2=hide +zone*4.5:200
+soul_ascension SOUL_FX2=hide +zone:70
+soul_chill SOUL_FX1=cast
+soul_spirit_drain SOUL_FX1=cast SOUL_FX3=frontburst*3
+soul_ward SOUL_FX2=hide +zone:40
+soul_mend SOUL_FX2=zone:40
+imprint_of_ideals SOUL_FX2=zone
+grimoire_tower_link SOUL_VORTEX=zone*3:60
+ultimate_soul SOUL_FX2=hide SOUL_FX3=hide +front~s:272
 @ demon_beast book_demon_beast
 demon_beast_strike DEMON_BEAST_FX1=cast:20 MAGIC_CIRCLE_EXPLOSION=frontburst:22
 chimera_claw_rend DEMON_BEAST_FX1=cast!:20 DEMON_BEAST_FX3=frontburst
@@ -959,6 +990,14 @@ leo_rugiens FLAMEFX_CAST=hide FLAMEFX_BURST=hide +run@20>:50 !prop
 crimson_lion_king FLAMEFX_CAST=cast:52 FLAMEFX_BURST=hide FLAMEFX_ZONE=hide !prop
 ignis_columna FLAMEFX_ZONE=zone FLAMEFX_BURST=hide
 ignis_columna/fuegoleon FLAMEFX_ZONE=zone FLAMEFX_BURST=hide
+mereoleona_purgatory FLAMEFX_ZONE=frontburst SPIRIT_AURA=hide FLAMEFX_BURST=hide FIRE_PILLAR=hide
+mereoleona_purgatory_abyss FLAMEFX_ZONE=frontburst SPIRIT_AURA=hide FLAMEFX_BURST=hide FX_FIRE_ERUPTION=hide
+mereoleona_hellfire_incarnate FLAMEFX_ZONE=frontburst SPIRIT_AURA=hide FLAMEFX_BURST=hide FX_FIRE_ERUPTION=hide FIRE_PILLAR=hide
+purgatory_flame_burial SPIRIT_AURA=frontburst
+smoulder_veil SPIRIT_AURA=frontburst
+soul_chain_deathmatch CHAIN_FX1=run*1.5 FLAMEFX_CAST=hide FLAMEFX_ZONE=hide SPIRIT_AURA=hide
+flame_rope_binding_formation FLAME_TRAIL=run*1.5
+excelitius_leonum FIRE_LION=cast:32 MAGIC_CIRCLE_EXPLOSION=hide
 leo_parma FIRE_PILLAR=zone:62 FIRE_LION=hide FIRE_BURST=hide
 calidos_brachium +cast@8*1.5:34 FLAMEFX_CAST=hide FLAMEFX_BURST=hide
 phoenix_flare FLAMEFX_CAST=cast:24 FLAMEFX_BURST=burst:30 !prop
