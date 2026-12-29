@@ -337,7 +337,7 @@ final class GelSpells extends MagicArt {
             case 7 -> skin(m, t, dur, r);
             case 8 -> mire(m, t, dur, r);
             case 9, 10 -> puddle(m, t, dur, r, spell == 10);
-            case 11 -> cocoon(m, t, dur, r);
+            case 11 -> { cocoon(m, t, dur, r); OwnEye.calm(m, t, dur); }
             case 14 -> flood(m, t, dur, r);
             case 15 -> ultimate(m, t, dur, r);
             default -> { return false; }
