@@ -238,7 +238,7 @@ final class LightningSpells extends MagicArt {
     private static void look(int spell) { poor = false; slim = spell == 7 || (spell == 9 || spell == 11) && !luck; real = spell > 15 || slim || spell >= 8 && spell < 12 && !luck; thin = spell == 0 || spell == 3; black = spell == 3; rim = spell == 1 || spell == 2 || spell > 11 ? INK : 0xFF0F52C4; }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         PaintFigure.rest(); luck = spell >= LUCK; spell = page(spell); first = own(m, 1.62f); look(spell);
-        switch (spell) { case 10 -> drumfield(m, t, dur, r); case 11 -> stomp(m, t, dur, r); case 15 -> salim(m, t, dur, r); case 16 -> storm(m, t, dur, r); case 22 -> aegis(m, t, dur); case 24 -> verdict(m, t, dur, r); default -> { return false; } }
+        switch (spell) { case 10 -> drumfield(m, t, dur, r); case 11 -> stomp(m, t, dur, r); case 15 -> salim(m, t, dur, r); case 16 -> storm(m, t, dur, r); case 22 -> { aegis(m, t, dur); OwnEye.calm(m, t, dur); } case 24 -> verdict(m, t, dur, r); default -> { return false; } }
         return true;
     }
 
