@@ -848,10 +848,11 @@ public final class ClientShot {
             case 2712 -> { shot(mc, "cloak_31_screen_cores"); com.newuniverse.nusmp.client.cloak.CloakScreen.shot(mc, 2); stage = 2713; wait = 15; }
             case 2713 -> { shot(mc, "cloak_32_screen_long"); closeScreen(mc); towerCmd(mc, p, "clear @s", "multiverse cloak @s 2 devil_core_liebe spirit_core_fire"); stage = 2714; wait = 20; }
             case 2714 -> { mc.setScreen(new com.newuniverse.nusmp.client.cloak.CloakScreen(p.blockPosition())); stage = 2715; wait = 20; }
-            case 2715 -> { shot(mc, "cloak_33_screen_change"); com.newuniverse.nusmp.client.cloak.CloakScreen.shot(mc, 3); stage = 2716; wait = 20; }
+            case 2715 -> { shot(mc, "cloak_33_screen_change"); onServer(mc, p, sp -> { sp.getInventory().clearContent(); for (String id : com.newuniverse.nusmp.cloak.CloakCores.all().keySet()) sp.getInventory().add(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id)))); }); com.newuniverse.nusmp.client.cloak.CloakScreen.shot(mc, 3); stage = 2716; wait = 20; }
             case 2716 -> { shot(mc, "cloak_34_squad_gear"); com.newuniverse.nusmp.client.cloak.CloakScreen.shot(mc, 4); stage = 2717; wait = 20; }
             case 2717 -> { shot(mc, "cloak_35_squad_next"); com.newuniverse.nusmp.client.cloak.CloakScreen.shot(mc, 5); stage = 2718; wait = 15; }
-            case 2718 -> { shot(mc, "cloak_36_cores_page_two"); stage = 99; wait = 10; }
+            case 2718 -> { mc.getToasts().clear(); stage = 2719; wait = 4; }
+            case 2719 -> { shot(mc, "cloak_36_cores_page_two"); stage = 99; wait = 10; }
             case 2300 -> {      // one dungeon hall of every theme, as the generator builds it (commit token [shot-themes])
                 closeScreen(mc); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(90);
                 towerCmd(mc, p, "gamemode creative @s", "time set midnight", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "weather clear");
