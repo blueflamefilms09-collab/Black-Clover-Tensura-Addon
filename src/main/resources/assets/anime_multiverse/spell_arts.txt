@@ -302,3 +302,20 @@ ultimate_food FOOD_FX2=hide FOOD_MAW=hide FOOD_FX3=hide MAGIC_CIRCLE_EXPLOSION=h
 @ food book_cotton
 gluttons_banquet FOOD_MAW=frontburst:40
 gourmets_bite FOOD_MAW=frontburst:20
+@ storm book_storm
+downburst STORM_FX3=zone*3
+eye_of_the_storm STORM_FX2=zone MAGIC_CIRCLE=hide
+storm_maelstrom STORM_FX3=zone*3
+thunderhead_strike STORM_BOLT=zone MAGIC_CIRCLE_EXPLOSION=hide
+squall_front STORM_FX1=cast
+rain_curtain WIND_RING=zone
+thundercloud STORM_FX2=zone MAGIC_CIRCLE=hide
+tempest_ring STORM_FX3=zone*3
+storm_lance +cast@24>:16 !shot
+thunder_sphere +cast@24>:24 !shot
+gust_jab STORM_FX1=cast
+static_snap STORM_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@24>:26
+squall_step STORM_FX1=cast:16
+hailstone_volley STORM_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@20>:14
+tempest_barrage STORM_BOLT=zone
+ultimate_storm WATER_NEST=hide LIGHTNING_GOD=hide WIND_RING=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide +zone~s +burst~0:60
