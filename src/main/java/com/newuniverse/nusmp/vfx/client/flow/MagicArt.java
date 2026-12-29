@@ -16,6 +16,9 @@ abstract class MagicArt {
     /** The tick the spell strikes: the screen darkens a little before it and shakes with it ({@link MagicScreen}). -1 = neither. */
     float blow(int spell, float dur) { return -1; }
 
+    /** The screen in two colours for about a second ({@link ColourSwitch}): from which tick, how long, the dark and the light tone. Only for the great cuts the owner named; null = none. */
+    ScreenColours colours(int spell, float dur) { return null; }
+
     /** How far over the ground a {@link #burst} stands that is sent from the ground: a body's middle, or 0 = it is drawn from the ground up. */
     float lift(int spell) { return 1; }
 

@@ -14,6 +14,8 @@ public final class SpellLooks {
     public static final int EXTRA = 4;
     /** Added to a part: it is turned to where its caster looked ({@link #turn}). */
     public static final int FRONT = 8;
+    /** Not a drawing: the body it follows wears cracks of light for that long ({@code SealCracks}). */
+    public static final int MARK_BODY = HIDE | EXTRA | FRONT;
     /** Looks from {@link #COUNT} on are the rows of {@link SpellArts}. Layout: mark 16 bits, look 12, part 4, check 8, random 24. */
     private static final long MARK = 0x5AB1L, CHECK = 0xC7000000L;
 

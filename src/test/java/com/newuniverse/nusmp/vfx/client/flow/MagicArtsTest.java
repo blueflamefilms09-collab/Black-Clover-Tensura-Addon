@@ -3,7 +3,9 @@ package com.newuniverse.nusmp.vfx.client.flow;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.ElementFlow;
 import com.newuniverse.nusmp.vfx.SpellLooks;
+import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -62,9 +64,10 @@ class MagicArtsTest {
     /** What the server sends with a drawing is undone on a client that keeps the old look: a seed nobody takes for a tag or for a marked one. */
     @Test void withTheOldLookTheTagIsGone() {
         for (int low = 0; low < 65536; low++) {
-            long s = SpellArts.plain(SpellLooks.tag(SpellLooks.COUNT, SpellLooks.BURST, SpellLooks.turned(123, low)));
+            long s = SpellArts.plain(VfxShape.TREE_ROOTS.ordinal(), SpellLooks.tag(SpellLooks.COUNT, SpellLooks.BURST, SpellLooks.turned(123, low)));
             assertEquals(-1, SpellLooks.look(s));
             assertNotEquals(1, s >> 40, "read as a mark of ElementFlow");
+            assertEquals(low, s & 0xFFFF, "what a seed says in its low bits (roots, dice, words) stays");
             if (low < 16) assertEquals(low, s); else assertTrue(s < 0 || s >= 65536);
         }
         SpellArts.Row r = SpellArts.ROWS.get(0);
@@ -73,11 +76,34 @@ class MagicArtsTest {
         try { assertTrue(SpellArts.shown(r)); } finally { SpellArts.show(java.util.Set.of()); }
     }
 
+    /** A tagged effect of ElementFlow plays the very same older shape, as often as before, on a client that keeps the old look. */
+    @Test void theOlderShapeComesBack() {
+        assertTrue(VfxShape.values().length <= 1024, "ten bits for the older shape in SpellArts.bits");
+        for (VfxShape own : VfxShape.values()) {
+            if (!ElementFlow.owns(own)) continue;
+            long[] sent = {ElementFlow.seed(VfxShape.FLAME_TRAIL, 0), ElementFlow.seed(VfxShape.values()[VfxShape.values().length - 1], 25), 0x123456789ABCDEFL};      // an attack, a field every 25 ticks, a command that names the new shape
+            for (long seed : sent) {
+                long back = SpellArts.plain(own.ordinal(), SpellLooks.tag(SpellLooks.COUNT, SpellLooks.ZONE, SpellLooks.turned(123, SpellArts.bits(own.ordinal(), seed))));
+                assertEquals(ElementFlow.before(own, seed), ElementFlow.before(own, back), own.name());
+                assertEquals(ElementFlow.every(seed), ElementFlow.every(back), own.name());
+            }
+        }
+    }
+
     @Test void theWordsOfARow() throws Exception {
         SpellArts.Row lance = row("frost_lance"), prison = row("ice_prison"), fangs = row("endless_ice_fangs");
         assertTrue(lance.shot() && !prison.shot());
         assertTrue(lance.more().get(0).body() && !lance.more().get(0).level() && lance.more().get(0).blocks() == 24);
         assertTrue(fangs.more().get(0).level());
+        SpellArts.Row blades = row("judgment"), speed = row("light_speed");                    // !prop: the drawing takes the place of what the page puts into the world, on clients that show it
+        assertTrue(blades.prop() && !speed.prop());
+        int at = SpellArts.ROWS.indexOf(blades);
+        SpellArts.during(SpellArts.of("book_light", "judgment", 0), () -> { assertEquals(at, SpellArts.propRow()); return true; });
+        SpellArts.during(SpellArts.of("book_light", "light_speed", 0), () -> { assertEquals(-1, SpellArts.propRow()); return true; });
+        assertEquals(-1, SpellArts.propRow());
+        assertFalse(SpellArts.hidesProp(at) || SpellArts.hidesProp(-1) || SpellArts.hidesProp(9999));
+        SpellArts.show(SpellArts.arts());
+        try { assertTrue(SpellArts.hidesProp(at)); } finally { SpellArts.show(java.util.Set.of()); }
         SpellArts.Use held = prison.uses()[com.newuniverse.nusmp.vfx.VfxShape.ICE_FX2.ordinal()];
         assertEquals(74, held.lasts(60)); assertEquals(45, lance.more().get(0).lasts(20)); assertEquals(18, new SpellArts.Use(0, 1, 0, false, -1, false, false, SpellArts.Use.CAST).lasts(18));
         SpellArts.Use coffin = row("ultimate_ice").more().get(0);
@@ -85,6 +111,25 @@ class MagicArtsTest {
         assertTrue(!lance.more().get(0).due(500, 100), "sent with the cast of its page, never by a wind-up");
         assertTrue(new SpellArts.Use(0, 1, 0, false, -1, false, false, SpellArts.Use.START).due(0, 170));
         assertTrue(SpellArts.stops(SpellLooks.tag(SpellLooks.COUNT, SpellLooks.HIDE | SpellLooks.EXTRA, 5)) && !SpellArts.stops(SpellLooks.tag(SpellLooks.COUNT, SpellLooks.HIDE, 5)));
+    }
+
+    /** Luck's look of a shared page comes with his grimoire only; a page without a look of his is the same for everybody. */
+    @Test void aCharactersOwnLook() {
+        assertEquals("lightning_surge/luck", SpellArts.of("book_lightning", "lightning_surge", "luck", 0).page());
+        for (String who : new String[]{null, "gadjah", "noelle"}) assertEquals("lightning_surge", SpellArts.of("book_lightning", "lightning_surge", who, 0).page());
+        assertEquals("chain", SpellArts.of("book_lightning", "chain", "luck", 0).page());
+        assertNull(SpellArts.of("book_lightning", "thunder_fiend", "luck", 0));
+    }
+
+    /** What a page draws on the bodies it names, and a flight that lasts as long as its way. */
+    @Test void onABody() {
+        SpellArts.Use mark = row("seal").more().get(0);
+        assertTrue(mark.part() == SpellLooks.MARK_BODY && mark.at() == SpellArts.Use.BODY && !mark.due(500, 100), "sent by the page for each body, never by a wind-up");
+        assertEquals(100, mark.lasts(100)); assertEquals(20, mark.lasts(20));
+        long seed = SpellLooks.tag(SpellLooks.COUNT, SpellLooks.MARK_BODY, 5);
+        assertTrue(SpellLooks.part(seed) == SpellLooks.MARK_BODY && !SpellArts.stops(seed));
+        assertEquals(1.6f, row("seal_stamp").more().get(0).pace());
+        assertTrue(java.util.Arrays.stream(row("seal").uses()).allMatch(java.util.Objects::isNull), "the approved Seal is left alone");
     }
     private static SpellArts.Row row(String page) { return SpellArts.ROWS.stream().filter(r -> r.page().equals(page)).findFirst().orElseThrow(); }
 
@@ -105,6 +150,7 @@ class MagicArtsTest {
                 assertTrue(least <= 256, SpellArts.ROWS.get(row).page() + " takes memory for every frame: " + least);
             }
             System.out.println("art " + SpellArts.ROWS.get(row).page() + " " + full[row] + " " + half[row] + " " + fifth[row]);
+            if (!asks(SpellArts.ROWS.get(row), 0) && !asks(SpellArts.ROWS.get(row), 1) && !asks(SpellArts.ROWS.get(row), 2)) continue;      // only marks bodies (SealCracks: 24 faces each)
             assertTrue(full[row] > 0 && full[row] < 2300, SpellArts.ROWS.get(row).page() + ": " + full[row] + " faces");
         }
         int f = Arrays.stream(full).max().orElse(0), h = Arrays.stream(half).max().orElse(0);
@@ -134,13 +180,34 @@ class MagicArtsTest {
         for (int row = 0; row < SpellArts.ROWS.size(); row++) { float b = MagicArts.blow(row, 74); assertTrue(b == -1 || b > 0 && b < 74); }
     }
 
+    /** The colour switch: up once and down once, at most 22 ticks, never two within three seconds, only near; and what the drawings ask for fits in them. */
+    @Test void theScreenTurnsOnceAndBack() {
+        for (int ticks = 0; ticks <= 40; ticks++) {
+            var c = new ScreenColours(0, ticks, 0, 0xFFFFFF);
+            assertTrue(c.ticks() <= ScreenColours.MOST && ScreenColours.MOST < ScreenColours.PAUSE);
+            float before = 0, step = 0; int turns = 0; boolean up = true;
+            for (float t = -1; t < 30; t += 0.1f) {
+                float k = c.strength(t), d = k - before;
+                assertTrue(k >= 0 && k <= 1 && (t < c.ticks() || k == 0), ticks + " at " + t);
+                if (d != 0 && d > 0 != up) { up = !up; turns++; }
+                if (d < 0) step = Math.max(step, -d);
+                before = k;
+            }
+            assertEquals(1, turns, "one wave, no flicker: " + ticks);
+            assertEquals(1, c.strength(ScreenColours.IN), 1e-6);
+            assertTrue(step < 0.06f, "soft out: " + ticks + " " + step);
+        }
+        assertTrue(ScreenColours.may(40, 24, 60) && ScreenColours.may(3, 40, 60) && !ScreenColours.may(25, 25, 60) && !ScreenColours.may(3, 3, 59));
+        for (int row = 0; row < SpellArts.ROWS.size(); row++) { var c = MagicArts.colours(row, 74); assertTrue(c == null || c.at() >= 0 && c.at() < 74, SpellArts.ROWS.get(row).page()); }
+    }
+
     /** An Ultimate is drawn as wide as it hits: its radius in blocks is not cut, and one that rises from the ground is not lifted off it. */
     @Test void anUltimateKeepsItsRadius() {
         for (int row = 0; row < SpellArts.ROWS.size(); row++) {
             int id = (FlowTrios.SPELLS + SpellLooks.COUNT + row) * 3;
             for (int part : new int[]{SpellLooks.ZONE, SpellLooks.BURST}) assertEquals(20, FlowTrios.size(id + part, 20, 100, 1));
             assertEquals(4, FlowTrios.size(id + SpellLooks.CAST, 20, 100, 24));
-            assertEquals(SpellArts.ROWS.get(row).page().equals("ultimate_wind") ? 0 : 1, MagicArts.lift(row));
+            assertEquals(SpellArts.ROWS.get(row).page().equals("ultimate_wind") || SpellArts.ROWS.get(row).page().equals("ultimate_lightning") ? 0 : 1, MagicArts.lift(row));
         }
     }
 }

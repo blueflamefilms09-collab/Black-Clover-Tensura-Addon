@@ -357,12 +357,13 @@ public final class VfxManager {
             int part = com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed());
             if (com.newuniverse.nusmp.vfx.SpellArts.shown(art)) {
                 if (com.newuniverse.nusmp.vfx.SpellArts.stops(p.seed())) { endArt(p, art); return; }
-                if ((part & 3) == com.newuniverse.nusmp.vfx.SpellLooks.HIDE) VfxSounds.play(p.shapeType(), p.from(), (p.power() <= 0 ? 1 : p.power()) * VfxInstance.scaleFor(p.shapeType()));      // not seen, still heard
+                if (part == com.newuniverse.nusmp.vfx.SpellLooks.MARK_BODY) com.newuniverse.nusmp.vfx.client.flow.SealCracks.on(p.followEntity(), mc.level.getGameTime(), p.duration(), p.color());
+                else if ((part & 3) == com.newuniverse.nusmp.vfx.SpellLooks.HIDE) VfxSounds.play(p.shapeType(), p.from(), (p.power() <= 0 ? 1 : p.power()) * VfxInstance.scaleFor(p.shapeType()));      // not seen, still heard
                 else spawnArt(p, art);
                 return;
             }
             if ((part & com.newuniverse.nusmp.vfx.SpellLooks.EXTRA) != 0) return;                // the old look: as if the effect had never been tagged
-            p = new VfxPayload(p.shape(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), com.newuniverse.nusmp.vfx.SpellArts.plain(p.seed()));
+            p = new VfxPayload(p.shape(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), com.newuniverse.nusmp.vfx.SpellArts.plain(p.shape(), p.seed()));
         }
         if (SolidSpells.flowing() && com.newuniverse.nusmp.vfx.SpellLooks.look(p.seed()) >= 0 && com.newuniverse.nusmp.vfx.SpellLooks.part(p.seed()) == com.newuniverse.nusmp.vfx.SpellLooks.HIDE) return;
         if (p.shapeType() == VfxShape.FOLLOWER_FX && com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.asClassic(p)) {      // setting off, or Minimal particles: the shapes these moves had before

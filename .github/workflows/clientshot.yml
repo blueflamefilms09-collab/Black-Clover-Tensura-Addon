@@ -30,10 +30,32 @@ jobs:
       - if: always()
         run: ls -l build/libs
 
-  shot:
+  # [shards:8] in the commit message splits the takes of [shot-trio] over eight games at once; their pictures stay in the artifacts, nothing is committed
+  parts:
     if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[clientshot]') }}
     runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+      n: ${{ steps.p.outputs.n }}
+    steps:
+      - id: p
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          N=1; if [[ "$COMMIT_MESSAGE" =~ \[shards:([0-9]+)\] ]]; then N=${BASH_REMATCH[1]}; fi; if (( N > 12 )); then N=12; fi
+          echo "n=$N" >> "$GITHUB_OUTPUT"; echo "list=$(seq 0 $((N - 1)) | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  shot:
+    needs: parts
+    runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.parts.outputs.list) }}
+    env:
+      CLIENTSHOT_PART: ${{ matrix.part }}
+      CLIENTSHOT_PARTS: ${{ needs.parts.outputs.n }}
     steps:
       - uses: actions/checkout@v4
 
@@ -166,6 +188,17 @@ jobs:
           timeout --signal=KILL $LIMIT xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
           if [ -f run/client/clientshot/heard.wav ]; then ffmpeg -loglevel error -y -ignore_length 1 -i run/client/clientshot/heard.wav -c:a libvorbis -q:a 5 run/client/clientshot/heard.ogg; rm run/client/clientshot/heard.wav; fi
+
+      - name: Pictures of a split run, small and only in the artifact
+        if: ${{ always() && needs.parts.outputs.n != '1' }}
+        run: |
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          for p in glob.glob('run/client/clientshot/*.png'):
+              Image.open(p).convert('RGB').resize((960, 540), Image.LANCZOS).save(p[:-4] + '.jpg', quality=88)
+              os.remove(p)
+          PY
 
       - name: Join recorded frames into videos (artifact only, nothing is committed)
         if: always()
@@ -379,7 +412,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: client-shots
+          name: client-shots${{ needs.parts.outputs.n != '1' && format('-{0}', matrix.part) || '' }}
           path: |
             client.log
             run/client/clientshot/
