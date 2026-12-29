@@ -20,6 +20,12 @@ public final class ArmourCast {
     static final int SHIMMER_TICKS = 14;
     static final float SHIMMER_POWER = 0.4f;
 
+    /** The policy's answer; with the times switched off Yuno's spirit pages are plain spells again. */
+    private static ArmourPolicy.Instruction instruction(String magic, String pageId) {
+        if (WindForms.MAGIC.equals(magic) && !SpiritDiveForm.PAGE.equals(pageId) && !ArmourTimes.on()) return ArmourPolicy.Instruction.NONE;
+        return ArmourPolicy.get().forCast(magic, pageId);
+    }
+
     private static int styleOf(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, String magic, String pageId) {
         boolean mastered = b.masteryFrac(i) >= 0.75 || GrimoireBook.inDevilState(p);
         ArmourPolicy.Entry e = ArmourPolicy.get().entry(magic);
@@ -31,7 +37,7 @@ public final class ArmourCast {
     public static boolean beforeCast(ServerPlayer p, GrimoireBook b, ManasSkillInstance i, String pageId) {
         try {
             String magic = b.magicNow().name();
-            if (ArmourPolicy.get().forCast(magic, pageId) != ArmourPolicy.Instruction.ARMOUR) return false;
+            if (instruction(magic, pageId) != ArmourPolicy.Instruction.ARMOUR) return false;
             if (!ArmourRules.onlyTakesOff(ArmourState.held(p), magic, styleOf(b, i, p, magic, pageId))) return false;
             ArmourState.takeOff(p);
             return true;
@@ -55,7 +61,7 @@ public final class ArmourCast {
     private static void afterCastChecked(ServerPlayer p, GrimoireBook b, ManasSkillInstance i, String pageId, int mode) {
         String magic = b.magicNow().name();
         ArmourPolicy.Entry e = ArmourPolicy.get().entry(magic);
-        ArmourPolicy.Instruction ins = ArmourPolicy.get().forCast(magic, pageId);
+        ArmourPolicy.Instruction ins = instruction(magic, pageId);
         if (ins == ArmourPolicy.Instruction.NONE) {                       // the usual case: the armour layer is not touched
             if (e != null && !e.shimmer().isEmpty() && mode < b.familyCount()) shimmer(p, b, e.shimmer());
             return;

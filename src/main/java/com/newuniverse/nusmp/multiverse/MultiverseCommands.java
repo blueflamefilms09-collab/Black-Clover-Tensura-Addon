@@ -93,6 +93,7 @@ public final class MultiverseCommands {
         root.then(com.newuniverse.nusmp.guide.GuideBook.node());                                                            // 7.9.0: /multiverse guidebook give|reset (admin)
         root.then(com.newuniverse.nusmp.hall.HallServer.admin());                                                            // 7.52.0: /multiverse hall_grimoires
         root.then(com.newuniverse.nusmp.realm.RealmCommand.node());                                                          // 5.33.0: /multiverse realm status|enter|home|tear|boss
+        root.then(com.newuniverse.nusmp.book.ArmourTimes.node());   // /multiverse armour left <player> | set <player> <seconds> (admin)
         root.then(com.newuniverse.nusmp.book.guard.AutoGuards.node());   // /multiverse autoguard force|test <player> (admin)
         root.then(com.newuniverse.nusmp.thread.RougeCommand.node());   // /multiverse rouge open|close|roll <player> (admin)
         root.then(com.newuniverse.nusmp.elf.ElfCommand.node());   // 5.47.0: /multiverse elves status|join|decline|bond|release|start|stop
@@ -189,6 +190,7 @@ public final class MultiverseCommands {
         spirit.then(Commands.literal("info").executes(ctx -> spiritInfo(ctx, false))
                 .then(Commands.argument("player", EntityArgument.player()).requires(MultiverseCommands::admin).executes(ctx -> spiritInfo(ctx, true))));
         com.newuniverse.nusmp.spiritcontrol.SpiritControlCommand.addTo(spirit);      // 3.0.0: summon, release, status, combat on|off, ability <name> (the spirit control plane; also /spirit)
+        com.newuniverse.nusmp.spirithold.SpiritScrolls.addTo(spirit);      // /multiverse spirit holders | scroll | take | droproll (admin)
         root.then(spirit);
 
         // ---------------------------------------------------------------- anti-magic

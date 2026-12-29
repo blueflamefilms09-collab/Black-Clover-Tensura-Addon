@@ -1100,3 +1100,27 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 
 ## Spirit Scroll icons (29 Dec)
 - NEW: four 32 px icons (Sylph, Undine, Salamander, Gnome), own designs, painted by `tools/grimoire_revamp/spirit_scrolls/paint.py <out dir>`; preview `previews/spirit_scrolls.png`. They replace the helper's recoloured placeholders when the spirit change is merged. Not seen in the game yet.
+
+## The four spirits have to be won (`spirithold/`)
+- **NEW rule:** Sylph, Undine, Salamander and Gnome answer only a player who really holds them. One server check, `SpiritHold.held`: the spirit's slot is theirs; or, while the slot is free, the bond on record or a Tensura spirit of the element (any level). A spirit that chose somebody else answers nobody else.
+- **It gates:** the summon (key, spirit pages, command), the big forms, casting through the spirit, Spirit Dive and Spirit Burst, and these pages in every grimoire that has them: Wind `sylphs_breath`, `spirit_storm`, `spirits_hushed_dance`, `liable_tempest`, `spirit_of_zephyr`, `spirit_of_boreas`, `spirit_of_euros`, `spirit_of_notos`, `saint_spirit_of_zephyr`; Fire `salamanders_breath`. Water and Earth have no page of their own that belongs to the spirit (Gnome Plate is a plain guard page with that name, left open).
+- **Losing the spirit** shuts the pages within a second and ends the summon; the unlock is remembered and comes back with the spirit. Holders of a slot or a bond keep everything.
+- **Shut pages** are listed in the Codex with how to get the spirit in front of the text, and are called "Sealed Page (Sylph)" in the slot.
+- **Fuegoleon's flaming arm** comes from the Salamander in the sources and `FuegoleonArm` already asks for it, so nothing was locked there.
+- **NEW: four Spirit Scrolls** (`spirit_scroll_*`), one per spirit, tradeable, refused and kept when the spirit is taken, already yours, or you hold another bond. Same result as the first Spirit Dive, without the Spirit Charm. TEMPORARY ICONS: the old spirit scroll recoloured; real art to come.
+- **The drop:** one 10% roll per cleared dungeon, then an even pick of the four, dropped at the altar. Cleared = the Guardian of a Mega Dungeon sector (`GuardianAltarBlockEntity.finish`) or the Peak boss of the Labyrinth (`PeakAltarBlockEntity.finish`). Not included: Decennial bosses, Rift Pockets, lockdown rooms, the Crucible vault, the realms, the arena (none of them ends a dungeon run).
+- **Fixed on the way:** `GrimoireBook.hasSpirit` ignored a LESSER spirit (the first level has number 0), so such a player could not dive.
+- **Settings** (`spirits-server.toml`): `needTheSpirit` (false = the grimoire alone is enough, the old way), `scrollChance`. **Admin:** `/multiverse spirit holders | scroll <player> <spirit> | take <player> <spirit> | droproll [force]`. Self-tests `spirithold.rules`, `spirithold.gate`.
+- **Cost:** per player once a second four map look-ups; the grimoire is synced only when an answer changes. At most one item entity per cleared dungeon.
+
+## Spell armours are temporary, and a mastered grimoire keeps them longer (`book/ArmourTimes`)
+- **NEW rule:** a spell armour lasts **3 minutes**, **15 minutes** from 75% mastery of its grimoire on. It still ends when the mana runs out, at death, when knocked out, or when its page is cast again. It is drawn over the armour that is worn and takes no slot. An armour already worn when the update comes gets its time from that moment.
+- **For:** Flame Armour, Valkyrie Dress, Sea Dragon's Scale Mail, Mermaid Form, Sea Dragon God Form, Silver Guardian, Thunder Fiend, Black Lightning Battle Fiend, Raging Lightning, Dark Cloaked, Gem Plate Armour (Ideal Closer), Gnome Plate, Primal Beast Form, and the four Spirit Dives.
+- **REPLACED:** Yuno's Spirit of Zephyr (a 30 second overlay), Boreas, Euros, Notos and Saint Zephyr (one moment each) are now **worn forms**. The spell of the page happens once, as the form goes on, with its old numbers. Zephyr keeps its speed, jump, glide and its wind against shots for as long as it is worn. The other four give the look only; no new bonus was invented.
+- **REPLACED:** the Sea Dragon God Form's own five minutes: they had no source, so it follows the normal times.
+- **KEPT, open question for the owner:** Nacht's Unite modes stay at 30 seconds and free. Longer times would also keep Equus' 40% physical cut up for minutes.
+- **KEPT:** Devil Union (five minutes, from the story), the Djinn's 90 seconds, the Black Dragon Form (90 seconds and the exhaustion, the mod's own balance).
+- **The story's own limits** live in `data/anime_multiverse/armour_limits.json` with their source. Only Devil Union has one; for all others no source was found.
+- **Left out:** the 94 magics that wear no armour in the anime (`armour_policy.json`, NONE), the guard pages of basic grimoires, Unite Canis x Equus (a 15 second burst). Already in the mod but not from the anime: Gnome Plate, Mermaid Form's land tail, Black Dragon Form, Primal Beast Form as an armour.
+- **Settings** (`armour-times-server.toml`): `timed` (false = the old way for all of it), `seconds`, `secondsMastered`. **Admin:** `/multiverse armour left <player> | set <player> <seconds>`. Self-test `armourtime.forms`.
+- **Cost:** one number compared per wearer per second. A worn Zephyr: one small box search for shots every 4 ticks and one effect packet per 5 seconds, as before while it ran.

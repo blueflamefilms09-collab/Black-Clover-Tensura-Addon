@@ -1,0 +1,7 @@
+{
+ "anime_multiverse.armour.time": "The %s has held as long as it can and falls away.",
+ "anime_multiverse.armour_time.own": "Lasts at most %s, or until your mana runs out.",
+ "anime_multiverse.armour_time.line": "Lasts at most %1$s, %2$s from %3$s%% mastery on (yours: %4$s%%), or until your mana runs out.",
+ "anime_multiverse.armour_time.minutes": "%s minutes",
+ "anime_multiverse.armour_time.seconds": "%s seconds"
+}

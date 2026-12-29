@@ -1,0 +1,7 @@
+{
+ "why": "Forms whose own time limit is known from the story. It wins over the normal times of spell armour (3 minutes, 15 with a mastered grimoire; server settings). No source = not in this table = the normal times.",
+ "limits": [
+  {"magic": "ANTI_MAGIC", "page": "black_form", "name": "Devil Union (Asta and Liebe)", "seconds": 300, "source": "armour_policy.json, ANTI_MAGIC canon text: a strict limit of five minutes, then the form shatters. Kept by antimagic / DevilFormLimit, not by this table's reader."}
+ ],
+ "no_source_found": ["Flame Armour", "Spirit Dive (all four)", "Valkyrie Dress and its forms", "Silver Guardian", "Thunder Fiend, Black Lightning Battle Fiend, Raging Lightning", "Dark Cloaked", "Ideal Closer (Gem Plate Armour)", "Spirit of Zephyr, Boreas, Euros, Notos, Saint Zephyr"]
+}

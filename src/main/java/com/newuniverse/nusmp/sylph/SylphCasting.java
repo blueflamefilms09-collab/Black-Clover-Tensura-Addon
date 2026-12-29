@@ -58,8 +58,9 @@ public final class SylphCasting {
 
     private static State state(UUID id) { return STATES.computeIfAbsent(id, k -> new State()); }
 
-    /** Is this player one the Sylph applies to: the switch is on and the grimoire bound to them is Yuno's? */
-    static boolean applies(ServerPlayer p) { return SylphConfig.enabled() && CharacterSpells.characterOf(p) == CanonBook.YUNO; }
+    /** Is this player one the Sylph applies to: the switch is on and the grimoire bound to them is Yuno's and Sylph answers them? */
+    static boolean applies(ServerPlayer p) { return yuno(p) && com.newuniverse.nusmp.spirithold.SpiritHold.open(p, com.newuniverse.nusmp.spirithold.SpiritHoldRules.Spirit.SYLPH); }
+    private static boolean yuno(ServerPlayer p) { return SylphConfig.enabled() && CharacterSpells.characterOf(p) == CanonBook.YUNO; }
 
     // ================================================================================================ the link
     /** Toggles the small Sylph (the key). Validated: the switch, Yuno's grimoire, a rate limit. */
@@ -69,6 +70,7 @@ public final class SylphCasting {
         if (!SylphRules.gapOk(now, s.lastPacket, SylphRules.PACKET_GAP)) return;
         s.lastPacket = now;
         if (!applies(p)) {
+            if (yuno(p)) com.newuniverse.nusmp.spirithold.SpiritHold.explain(p, com.newuniverse.nusmp.spirithold.SpiritHoldRules.Spirit.SYLPH);
             if (s.spirit == null && s.powered == null) STATES.remove(p.getUUID(), s);
             return;
         }

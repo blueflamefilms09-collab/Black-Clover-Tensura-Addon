@@ -75,10 +75,12 @@ public final class Gnome {
     private static State state(UUID id) { return STATES.computeIfAbsent(id, k -> new State()); }
 
     // ================================================================================================ who may link
-    /** May this player have a Gnome: the switch is on and the player holds the Earth grimoire skill. (The canon host, Feremena, has no grimoire of her own in the mod yet: see GnomeRules#isHostCanon.) */
+    /** May this player have a Gnome: the switch is on, the player holds the Earth grimoire skill and Gnome really answers them. (The canon host, Feremena, has no grimoire of her own in the mod yet: see GnomeRules#isHostCanon.) */
     public static boolean eligible(ServerPlayer p) {
-        return GnomeConfig.enabled() && SkillAPI.getSkillsFrom(p).getSkill(NUSkills.BOOK_EARTH.getId()).isPresent();
+        return earthMage(p) && com.newuniverse.nusmp.spirithold.SpiritHold.open(p, com.newuniverse.nusmp.spirithold.SpiritHoldRules.Spirit.GNOME);
     }
+
+    private static boolean earthMage(ServerPlayer p) { return GnomeConfig.enabled() && SkillAPI.getSkillsFrom(p).getSkill(NUSkills.BOOK_EARTH.getId()).isPresent(); }
 
     private static void say(ServerPlayer p, State s, String key, String fallback, ChatFormatting color) {
         long now = p.level().getGameTime();
@@ -96,7 +98,8 @@ public final class Gnome {
         s.lastPacket = now;
         if (s.spirit != null) { unlink(p, s, true); return; }
         if (!eligible(p)) {
-            say(p, s, "anime_multiverse.gnome.need_earth", "The Gnome answers only an Earth Magic mage.", ChatFormatting.GRAY);
+            if (earthMage(p)) com.newuniverse.nusmp.spirithold.SpiritHold.explain(p, com.newuniverse.nusmp.spirithold.SpiritHoldRules.Spirit.GNOME);
+            else say(p, s, "anime_multiverse.gnome.need_earth", "The Gnome answers only an Earth Magic mage.", ChatFormatting.GRAY);
             if (!LIVE.contains(p.getUUID())) STATES.remove(p.getUUID(), s);
             return;
         }

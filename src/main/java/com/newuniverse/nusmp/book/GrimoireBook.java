@@ -177,6 +177,8 @@ public abstract class GrimoireBook extends Skill {
      * Cotton / Food half. Null = nothing; otherwise who or what it waits for, shown to the player once.
      */
     public String pageBlock(ServerPlayer p, ManasSkillInstance inst, int mode) {
+        com.newuniverse.nusmp.spirithold.SpiritHoldRules.Spirit spirit = com.newuniverse.nusmp.spirithold.SpiritHold.spiritOf(this, mode);
+        if (spirit != null && !com.newuniverse.nusmp.spirithold.SpiritHold.open(p, spirit)) return "the spirit " + spirit.title;      // a spirit's page waits for the spirit itself
         String ultimateBlock = com.newuniverse.nusmp.ultimate.UltimatePages.block(this, page(mode), p, inst);      // Ultimate Magic: the late-game gate of its page
         if (ultimateBlock != null) return ultimateBlock;
         String block = CharacterSpells.block(this, page(mode), p);
@@ -217,7 +219,7 @@ public abstract class GrimoireBook extends Skill {
     }
 
     public static boolean isUnlocked(ManasSkillInstance i, int mode) {
-        return (mode == 0 || PageBits.has(i.getOrCreateTag(), PageBits.UNLOCKED, mode)) && !com.newuniverse.nusmp.charset.CharacterSets.hidden(i, mode);      // character spell sets: a page the bound character never used (or a signature spell, in the basic book) is not in the grimoire
+        return (mode == 0 || PageBits.has(i.getOrCreateTag(), PageBits.UNLOCKED, mode)) && !(i.getSkill() instanceof GrimoireBook b && com.newuniverse.nusmp.spirithold.SpiritHold.shut(i, b, mode)) && !com.newuniverse.nusmp.charset.CharacterSets.hidden(i, mode);      // character spell sets: a page the bound character never used (or a signature spell, in the basic book) is not in the grimoire
     }
 
     public static void unlock(ManasSkillInstance i, int mode) {
@@ -234,7 +236,7 @@ public abstract class GrimoireBook extends Skill {
     /** Can this mode be selected/cast right now? */
     public boolean usable(ManasSkillInstance i, LivingEntity e, int mode) {
         if (mode < familyCount()) return isUnlocked(i, mode);
-        if (isDive(mode)) return e instanceof ServerPlayer p ? spiritGateOpen(p) : (e instanceof net.minecraft.world.entity.player.Player cp ? hasSpirit(cp) : true);      // 5.87.0: the client's own player asks hasSpirit too, so the page is not drawn without the spirit
+        if (isDive(mode)) return e instanceof ServerPlayer p ? spiritGateOpen(p) : (e instanceof net.minecraft.world.entity.player.Player cp ? hasSpirit(cp) || com.newuniverse.nusmp.spirithold.SpiritHold.answered(i) : true);      // 5.87.0: the client's own player asks hasSpirit too, so the page is not drawn without the spirit
         if (isUnion(mode)) return cover(i).isForbidden();
         if (isMethodPage(mode)) return com.newuniverse.nusmp.mana.method.ManaMethodPages.usable(this, i, e, page(mode).id());      // Mana Method: the Mana Method pages: 3.8.0 the server setting manaMethod.access (mastery of this grimoire / the Rune State / the Mana Zone gate) and the user's own element; manaMethod.enabled
         if (com.newuniverse.nusmp.mana.method.ManaMethodConfig.paused() && isRuneRework(mode)) return false;      // 5.23.0: the rune spells are paused while they are remade
@@ -280,6 +282,7 @@ public abstract class GrimoireBook extends Skill {
         if (p == null) return Component.literal("?");
         if (p.id().equals(STRIKE_ID)) return Component.literal("-").withStyle(ChatFormatting.DARK_GRAY);
         if (com.newuniverse.nusmp.charset.CharacterSets.hidden(instance, mode)) return Component.literal("-").withStyle(ChatFormatting.DARK_GRAY);      // character spell sets: not a page of this grimoire at all
+        if (com.newuniverse.nusmp.spirithold.SpiritHold.shut(instance, this, mode)) return Component.literal("Sealed Page (" + spiritName() + ")").withStyle(ChatFormatting.DARK_GRAY);
         if (mode < familyCount() && !isUnlocked(instance, mode)) return Component.literal("Sealed Page").withStyle(ChatFormatting.DARK_GRAY);
         if (mode >= familyCount() && !usable(instance, null, mode)) return Component.literal(com.newuniverse.nusmp.core.discovery.DiscoveryRules.QUESTION).withStyle(ChatFormatting.DARK_GRAY);   // 1.27.0: a base page that cannot be used yet stays hidden
         int cd = instance.getCoolDown(mode);   // ManasCore cooldowns are in seconds
@@ -622,9 +625,8 @@ public abstract class GrimoireBook extends Skill {
         if (el == null) return false;
         var spirit = TensuraStorages.getSpiritFrom(p);
         if (SpiritDiveConfig.requireLord() && (spirit == null || spirit.getSpiritLevel(el) != SpiritualMagic.SpiritLevel.LORD)) return false;   // 4.99.0: the Lord level is only required with spiritDive.requireLordLevel
-        if (!hasSpirit(p)) return false;                                                  // 5.87.0: the dive page shows and works only for a player who really has a spirit of this element (before, an unclaimed spirit opened it for everyone)
-        var owner = SpiritSlots.get(p.getServer()).owner(spiritName());
-        return owner == null || owner.equals(p.getUUID());
+        com.newuniverse.nusmp.spirithold.SpiritHoldRules.Spirit s = com.newuniverse.nusmp.spirithold.SpiritHoldRules.byName(spiritName());
+        return s != null && com.newuniverse.nusmp.spirithold.SpiritHold.held(p, s);                                               // the spirit's own slot or bond, or a Tensura spirit of the element nobody else has claimed (5.87.0: never the grimoire alone)
     }
 
     /** 5.87.0: does this player hold a spirit of this book's element (any level above none)? Safe on the client for the own player (the storage is synced). */
@@ -634,7 +636,7 @@ public abstract class GrimoireBook extends Skill {
         var spirit = TensuraStorages.getSpiritFrom(p);
         if (spirit == null) return false;
         var lv = spirit.getSpiritLevel(el);
-        return lv != null && lv.ordinal() > 0;
+        return lv != null;                                                                // none is null; ordinal 0 is LESSER, a real spirit
     }
 
     /** 0.38: the transformation armour this book's Spirit Dive puts on (null = none): Sylph's wind, Salamander's fire. */

@@ -1,7 +1,5 @@
 package com.newuniverse.nusmp.firecast;
 
-import com.newuniverse.nusmp.book.CharacterSpells;
-import com.newuniverse.nusmp.grimoire.CanonBook;
 import com.newuniverse.nusmp.prop.MagicPropEntity;
 import com.newuniverse.nusmp.spiritcontrol.AbstractSpirit;
 import com.newuniverse.nusmp.spiritcontrol.SpiritCatalog;
@@ -17,7 +15,7 @@ final class SalamanderSpirit extends AbstractSpirit {
     SalamanderSpirit() { super(SpiritCatalog.SALAMANDER); }
 
     @Override
-    protected boolean packageAllows(ServerPlayer p) { return FireCastConfig.enabled() && CharacterSpells.characterOf(p) == CanonBook.FUEGOLEON; }
+    protected boolean packageAllows(ServerPlayer p) { return Salamander.mayLink(p); }
 
     private static MagicPropEntity body(ServerPlayer p) {
         FireCasting.State s = FireCasting.STATES.get(p.getUUID());

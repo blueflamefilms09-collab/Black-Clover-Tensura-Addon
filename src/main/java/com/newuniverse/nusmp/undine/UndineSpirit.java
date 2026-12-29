@@ -1,7 +1,5 @@
 package com.newuniverse.nusmp.undine;
 
-import com.newuniverse.nusmp.book.CharacterSpells;
-import com.newuniverse.nusmp.grimoire.CanonBook;
 import com.newuniverse.nusmp.prop.MagicPropEntity;
 import com.newuniverse.nusmp.spiritcontrol.AbstractSpirit;
 import com.newuniverse.nusmp.spiritcontrol.SpiritCatalog;
@@ -17,7 +15,7 @@ final class UndineSpirit extends AbstractSpirit {
     UndineSpirit() { super(SpiritCatalog.UNDINE); }
 
     @Override
-    protected boolean packageAllows(ServerPlayer p) { return UndineConfig.enabled() && CharacterSpells.characterOf(p) == CanonBook.NOELLE; }
+    protected boolean packageAllows(ServerPlayer p) { return UndineCasting.mayLink(p); }
 
     private static MagicPropEntity body(ServerPlayer p) {
         UndineCasting.State s = UndineCasting.STATES.get(p.getUUID());

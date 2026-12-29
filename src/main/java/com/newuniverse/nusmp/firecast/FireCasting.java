@@ -357,7 +357,8 @@ public final class FireCasting {
         long now = p.level().getGameTime();
         if (!FireCastRules.gapOk(now, s.lastPacket, FireCastRules.PACKET_GAP)) return;
         s.lastPacket = now;
-        if (!FireCastConfig.enabled() || CharacterSpells.characterOf(p) != CanonBook.FUEGOLEON) {
+        if (!Salamander.mayLink(p)) {
+            if (FireCastConfig.enabled() && CharacterSpells.characterOf(p) == CanonBook.FUEGOLEON) com.newuniverse.nusmp.spirithold.SpiritHold.explain(p, com.newuniverse.nusmp.spirithold.SpiritHoldRules.Spirit.SALAMANDER);
             STATES.remove(p.getUUID(), s);
             return;
         }
