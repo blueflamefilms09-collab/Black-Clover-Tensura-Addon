@@ -341,7 +341,7 @@ final class EyeSpells extends MagicArt {
     private static void watch(MagicMesh m, float t, float dur, float r) {
         float left = out(t, dur, 10);
         flat(m, 0, G + 0.03f, 0, r * ease(t / 9), 0.08f, m.some(44, 22), S_GOLD, t * 0.012f, left); flat(m, 0, G + 0.035f, 0, r * 0.55f * ease(t / 9), 0.05f, m.some(24, 12), S_PLUM, -t * 0.02f, left);
-        for (int i = 0, k = 8; i < k; i++) { float a = i * TAU / k + t * 0.012f, on = pop((t - i * 2) / 6) * left, x = cos(a) * r, z = sin(a) * r, y = G + 1.2f + 0.12f * sin(t * 0.08f + i * 1.7f); boolean shut = ((int) (t / 6) + i) % k == 0;
+        for (int i = 0, k = m.some(8, 6); i < k; i++) { float a = i * TAU / k + t * 0.012f, on = pop((t - i * 2) / 6) * left, x = cos(a) * r, z = sin(a) * r, y = G + 1.2f + 0.12f * sin(t * 0.08f + i * 1.7f); boolean shut = ((int) (t / 6) + i) % k == 0;
             on *= near(m, x, y, z); eye(m, x, y, z, 1.45f * on, -PI / 2 - a, 0, shut ? 0 : 1); beam(m, x, G + 0.03f, z, x * 0.75f, G + 0.03f, z * 0.75f, 0.14f, 0.01f, S_ROSE, 0.8f * left, 0, false);
             if (!shut) beam(m, x, y, z, x * 0.6f, G + 0.05f, z * 0.6f, 0.02f, 0.22f, S_LIT, 0.35f * on, 0, false); }
     }

@@ -314,7 +314,7 @@ final class FungusSpells extends MagicArt {
     private static float atanYaw(float x, float z) { return (float) Math.atan2(x, z); }
     /** Spore Apocalypse: the land webs over, giant mushrooms heave up, swell, and burst into one great rising spore cloud. */
     private static void apocalypse(MagicMesh m, float t, float dur) {
-        float left = 1 - smooth((t - dur + 22) / 22), e = t - 180; web(m, 0, 0, 19, ease(t / 120), 18, 0.45f, left, PALE, 25); web(m, 0, 0, 9, ease(t / 60), 12, 0.25f, left, PALE, 27);
+        float left = 1 - smooth((t - dur + 22) / 22), e = t - 180; web(m, 0, 0, 19, ease(t / 120), m.some(18, 11), 0.45f, left, PALE, 25); web(m, 0, 0, 9, ease(t / 60), m.some(12, 8), 0.25f, left, PALE, 27);
         for (int i = 0; i < 13; i++) { float a = i * 2.4f, d = 6 + 12 * (float) Math.sqrt((i + 0.5f) / 13f), x = cos(a) * d, z = sin(a) * d, born = t - 14 - i * 7, swell = 1 + 0.18f * smooth((t - 150) / 30) + 0.03f * sin(t * 0.5f + i) * smooth((t - 130) / 30);
             if (e > 4) swell *= 1 - 0.25f * smooth((e - 4) / 30);
             grow(m, i % 4 == 0 ? RED : i % 4 == 1 ? DEATH : i % 4 == 2 ? MOREL : TAN, i % 4 == 2 ? MOREL_H : i % 4 == 1 ? DEATH_H : RED_H, x, z, (2.6f + 3.6f * rnd(i, 1)) * swell, atanYaw(-x, -z), born * 0.5f, left, i);
