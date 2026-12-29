@@ -93,7 +93,7 @@ public class DbSkill extends NUSkill {
         if (instance.onCoolDown(idx)) { SkillUtil.fail(p, SkillMsg.t("db.cooldown", "%s is recharging (%ss).", m.name(), instance.getCoolDown(idx))); return; }
         double cost = p.isCreative() ? 0 : price(instance, p, DMUtil.cost(DbRules.cost(m, mastered, 1.0) * (ult ? 1.0 : DbRules.UNIQUE_FACTOR + 0.5)));
         if (!charge(instance, p, idx, cost)) return;
-        if (!DbMoves.cast(spec, ult, m, p, mastered ? 1.0 : 0.4)) { giveBack(instance, p, cost); return; }
+        if (!DbMoves.castKi(spec, ult, m, p, mastered ? 1.0 : 0.4)) { giveBack(instance, p, cost); return; }
         int seconds = DbPassives.cooldownSeconds(DbRules.cooldown(m, mastered), p, spec);
         if (seconds > 0) instance.setCoolDown(seconds, idx);
         SkillUtil.castVfx(p, m.move().rgb() == 0xFFFFFFFF ? 0xFFE0F0FF : m.move().rgb());

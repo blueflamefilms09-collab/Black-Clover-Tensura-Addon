@@ -25,6 +25,7 @@ public final class WornLibClient {
                 }));
         modBus.addListener(ArmorItemRenderer::registerExtensions);
         modBus.addListener(ArmorItemRenderer::registerModels);
+        ArmorStandWorn.init(modBus);
         com.newuniverse.nusmp.client.relics.hand.HandClient.init(modBus);                  // 1.48.0: relics as held objects
         RelicFxClient.init();
         com.newuniverse.nusmp.client.relics.vu.VuFxClient.init();                           // visual upgrade: the particle layers and the draw animation clock

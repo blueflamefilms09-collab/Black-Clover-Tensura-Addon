@@ -113,9 +113,9 @@ final class BlackCatTraits {
 
     private static void upkeep(ServerPlayer p) {
         int step = step(p);
-        if (step > 0) {                                               // advancements: once each
-            com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.step", String.valueOf(step));
-            com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.rank", String.valueOf(BlackCat.rankOf(p)));
+        if (step > 0) {                                               // advancements: once each, and the ranks below too: a rank passed between two looks (or set by an admin) would lock the quest page
+            for (int i = 1; i <= step; i++) com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.step", String.valueOf(i));
+            for (int i = 1, rank = BlackCat.rankOf(p); i <= rank; i++) com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.rank", String.valueOf(i));
             if (BlackCatBond.active(p)) com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.bond", null);
         }
         BlackCatConfig c = BlackCatConfig.get();

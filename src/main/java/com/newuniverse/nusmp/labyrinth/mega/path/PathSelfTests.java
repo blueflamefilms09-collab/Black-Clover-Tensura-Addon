@@ -34,9 +34,13 @@ public final class PathSelfTests {
                 DungeonPaths.save(p, State.NONE);
                 if (DungeonPaths.on(p, floor) != Path.SAFE || DungeonPaths.healed(p, 4f) != 4f) return fail("a player without a path has a penalty");
                 DungeonPaths.take(p, Path.HARD, null, floor);
+                var luck = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.LUCK);
+                double lucky = luck == null ? 0 : luck.getValue();
+                if (luck != null && lucky < Path.HARD.luck()) return fail("a hard path gives " + lucky + " luck");
                 float weak = (float) (4.0 * (1.0 - DepthConfig.get(DepthConfig.PATH_WEAK_HEALING)));
                 if (DungeonPaths.on(p, floor) != Path.HARD || Math.abs(DungeonPaths.healed(p, 4f) - weak) > 0.001f) return fail("a hard path heals 4 as " + DungeonPaths.healed(p, 4f));
                 DungeonPaths.save(p, State.NONE);
+                if (luck != null && luck.getValue() != lucky - Path.HARD.luck()) return fail("the luck of a path stayed after it was cleared");
                 DungeonPaths.take(p, Path.CURSED, Curse.WOUNDS, floor);
                 if (DungeonPaths.healed(p, 1f) != 0f || DungeonPaths.healed(p, 4f) != 4f) return fail("open wounds heal " + DungeonPaths.healed(p, 1f) + " of 1 and " + DungeonPaths.healed(p, 4f) + " of 4");
                 var regen = p.getAttribute(TensuraAttributes.MAGICULE_REGENERATION_MULTIPLIER);

@@ -31,9 +31,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Why: each of the 17 custom Djinns is called up with a move of its own (the owner's rule: where the hands go, whether they crouch), not with one shared fly-in. All 17 stand in one table,
- * {@code assets/anime_multiverse/djinn/summon_moves.txt}, which {@code tools/blender/djinn/summon_film.py} films offline; its maths is this class's, line by line. The Djinns of Magi keep their acts
- * ({@link DjinnAct}); a Dark Djinn, a boss and the older looks keep {@link DjinnArmorLayer}'s shared assembling, and so does taking the armour off.
+ * Why: each of the 17 custom Djinns is called up with a move of its own (the owner's rule: where the hands go, whether they crouch), not with one shared fly-in, and so is every Dark Djinn. All stand in one table,
+ * {@code assets/anime_multiverse/djinn/summon_moves.txt}, which {@code tools/blender/djinn/summon_film.py} films offline; its maths is this class's, line by line. Six Djinns of Magi have an act instead
+ * ({@link DjinnAct}), dark too; the light armour of the other 13, a boss and the older looks keep {@link DjinnArmorLayer}'s shared assembling, and so does taking the armour off.
  *
  * <p>Numbers are ticks, degrees and model pixels (y down, -z the front). Bounded: at most {@link #COUNT} little pictures of two quads each round one wearer, for {@link #OVER} ticks. Render thread only.
  */
@@ -110,8 +110,11 @@ final class DjinnMove {
         return table.get(d.id());
     }
 
-    /** The move this state is put on with, or null: only the second look has one. */
-    static DjinnMove of(Snap s) { return s.djinn() == null || s.dark() || DjinnMeshes.setOf(s.djinn(), false) != DjinnLook.BLENDER ? null : of(s.djinn()); }
+    /** The move this state is put on with, or null: only the second look has one, and the light armour of 13 Djinns of Magi has none. */
+    static DjinnMove of(Snap s) {
+        Djinn d = s.djinn();
+        return d == null || !com.newuniverse.nusmp.relics.djinn.DjinnLook.movesItself(d, s.dark()) || !DjinnLook.blender(DjinnMeshes.setOf(d, s.dark())) ? null : of(d);
+    }
 
     /** The step a state is in: -1 when it is not putting anything on. */
     static int step(int phase, int prev) { return phase >= 3 && prev < 3 ? FULL : phase == 2 && prev < 2 ? HALF : -1; }
@@ -120,6 +123,8 @@ final class DjinnMove {
 
     // ================================================================ one moment of one body
     private static int now;                                                          // the step, and the ticks since it began
+    /** The colour of a Dark Djinn's light, or -1. */
+    private static int dark;
     private static float t;
     /** How strongly the move holds the arms, and the legs and the leaning body (less when the player walks). */
     private static float w, k;
@@ -148,6 +153,7 @@ final class DjinnMove {
         DjinnMove m = of(s);
         if (m == null) return null;
         now = st;
+        dark = s.dark() ? DjinnLook.darkGlow(s.djinn().color(), s.djinn().glow()) : -1;
         t = at;
         w = m.at(st, at, V);
         if (e.isCrouching() || e.isPassenger() || e.isFallFlying() || e.isVisuallySwimming() || e.isSleeping()) w = 0f;      // these poses hold the body themselves
@@ -254,7 +260,7 @@ final class DjinnMove {
     /** One plate on its way to its limb, white-hot until it has settled. After {@link #playing}. */
     void plate(PoseStack pose, MultiBufferSource buffers, ModelPart limb, Djinn d, Piece p, int step, int light, float glow) {
         float x = (t - when(p, step)) / ARRIVE;
-        if (x <= 0f || DjinnMeshes.get(d, p, false).isEmpty()) return;
+        if (x <= 0f || DjinnMeshes.get(d, p, dark >= 0).isEmpty()) return;
         pose.pushPose();
         pose.scale(1f / 16f, 1f / 16f, 1f / 16f);
         if (x < 1f) {
@@ -271,8 +277,8 @@ final class DjinnMove {
         limb.translateAndRotate(pose);
         float size = (x < 1f ? 0.35f + 0.65f * DjinnAct.ease(x) : 1f) / 16f, alpha = Math.min(1f, x * 2f), hot = DjinnAct.clamp(1.3f - x * 0.8f);
         pose.scale(size, size, size);
-        DjinnDraw.piece(pose, buffers, d, p, false, light, alpha, glow * alpha);
-        if (hot > 0.15f) DjinnDraw.heat(pose, buffers, d, p, hot * hot * 0.8f * alpha, d.glow());
+        DjinnDraw.piece(pose, buffers, d, p, dark >= 0, light, alpha, glow * alpha);
+        if (hot > 0.15f) DjinnDraw.heat(pose, buffers, d, p, hot * hot * 0.8f * alpha, dark >= 0 ? dark : d.glow());
         pose.popPose();
     }
 
@@ -343,7 +349,7 @@ final class DjinnMove {
                 if (own) size *= 0.6f * DjinnAct.clamp(P.length() - 0.7f);
                 if (size <= 0.02f) continue;
                 float r = 4f * unit * grain * (1f + 0.5f * (i * 0.37f % 1f)) * size * (pass == 0 ? 1f : 1.5f), turn = 0.35f * DjinnAct.sin(i + t * 0.15f), c = r * DjinnAct.cos(turn), s = r * DjinnAct.sin(turn);
-                int v = pass == 0 ? 255 : 128;
+                int v = dark < 0 ? pass == 0 ? 0xFFFFFF : 0x808080 : pass == 0 ? 0x282828 : dark >> 1 & 0x7F7F7F;       // a Dark Djinn's is black, with its colour round it
                 corner(vc, -c + s, -s - c, 0, 1, v);
                 corner(vc, c + s, s - c, 1, 1, v);
                 corner(vc, c - s, s + c, 1, 0, v);
@@ -353,7 +359,7 @@ final class DjinnMove {
     }
 
     private void corner(VertexConsumer vc, float x, float y, int u, int v, int shade) {
-        vc.addVertex(P.x + RIGHT.x * x + UP.x * y, P.y + RIGHT.y * x + UP.y * y, P.z + RIGHT.z * x + UP.z * y).setColor(shade, shade, shade, 255)
+        vc.addVertex(P.x + RIGHT.x * x + UP.x * y, P.y + RIGHT.y * x + UP.y * y, P.z + RIGHT.z * x + UP.z * y).setColor(shade | 0xFF000000)
                 .setUv((cell % 8 + u) / 8f, (cell / 8 + v) / 4f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(DjinnDraw.FULL).setNormal(0f, 1f, 0f);
     }
 }

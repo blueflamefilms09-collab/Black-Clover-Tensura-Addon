@@ -317,7 +317,6 @@ class PerfSourceScanTest {
         PROBES.put("labyrinth/mega/mechanics/MechanicsDirector.java", "s.mega.mechanics");
         PROBES.put("labyrinth/mega/floors/FloorTracker.java", "s.mega.floor_tracker");
         PROBES.put("labyrinth/mega/system/FloorInfo.java", "s.mega.floor_info");
-        PROBES.put("labyrinth/mega/system/SystemSync.java", "s.mega.system_sync");
         PROBES.put("boss/bar/BossBarSync.java", "s.boss.bar_sync");
         PROBES.put("compat/create/CreateTrapDirector.java", "s.create.traps");
         PROBES.put("vfx/VfxSpawn.java", "s.vfx.send");

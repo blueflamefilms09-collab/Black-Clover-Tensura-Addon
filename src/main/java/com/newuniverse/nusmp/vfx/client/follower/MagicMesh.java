@@ -40,7 +40,13 @@ public final class MagicMesh {
     /** The second round of them. */
     public static final int KIT_HOLLOWA = 91, SIGN_HOLLOWA = 92, KIT_HOLLOWB = 93, SIGN_HOLLOWB = 94, KIT_TREEA = 95, KIT_TREEB = 97, SIGN_TREEB = 98, KIT_ECLIPSEA = 99, KIT_ECLIPSEB = 101, SIGN_ECLIPSEB = 102;
     /** Painting Magic's great spells (client.flow.PaintGrand): the pixel sheet of its figures (firm), a splat of wet paint, and four painted bands of storm that repeat along {@code u} (firm). */
-    public static final int KIT_PAINTING = 103, PAINT_SPLASH = 104, STORM_PAINTING = 105, FLOW_PAINTING = 106, KIT_PAINTING_TWO = 107;
+    public static final int KIT_PAINTING = 103, PAINT_SPLASH = 104, STORM_PAINTING = 105, FLOW_PAINTING = 106, KIT_PAINTING_TWO = 143;
+    /** The third round of them. */
+    public static final int KIT_PIERCERA = 107, SIGN_PIERCERA = 108, KIT_PIERCERB = 109, SIGN_PIERCERB = 110, KIT_DRAGONA = 111, SIGN_DRAGONA = 112, KIT_DRAGONB = 113, SIGN_DRAGONB = 114, KIT_BULWARKA = 115, SIGN_BULWARKA = 116, KIT_BULWARKB = 117, SIGN_BULWARKB = 118;
+    /** The six newer SSSR followers: solid sheet, then the light drawing of their one sigil. */
+    public static final int KIT_HARPOONER = 119, SIGN_HARPOONER = 120, KIT_STORMCALLER = 121, SIGN_STORMCALLER = 122, KIT_VESTAL = 123, SIGN_VESTAL = 124, KIT_JUGGERNAUT = 125, SIGN_JUGGERNAUT = 126, KIT_RONIN = 127, SIGN_RONIN = 128, KIT_ARTIFICER = 129, SIGN_ARTIFICER = 130;
+    /** The six newer UR followers: solid sheet, then the light drawing of their one sigil. */
+    public static final int KIT_TEMPLAR = 131, SIGN_TEMPLAR = 132, KIT_ARCHON = 133, SIGN_ARCHON = 134, KIT_ORACLE = 135, SIGN_ORACLE = 136, KIT_HUNTRESS = 137, SIGN_HUNTRESS = 138, KIT_TITAN = 139, SIGN_TITAN = 140, KIT_LANCER = 141, SIGN_LANCER = 142;
     public static final String[] NAMES = {"magic_flame", "magic_streak", "magic_ribbon", "magic_smoke", "magic_lick", "magic_spark", "glow_soft", "magic_sign_sun", "magic_sign_dragon", "magic_sign_tree", "magic_sign_sky", "magic_sign_lotus", "magic_crack", "magic_leaf", "magic_moon", "magic_moon_face",
         "magic_sigil_heaven", "magic_sigil_eclipse", "magic_sigil_dragon", "magic_sigil_nature", "magic_sigil_dawn", "magic_sigil_void", "magic_sigil_frost", "magic_sigil_storm", "magic_sigil_book", "magic_cloud", "magic_galaxy", "magic_aurora", "magic_milky", "magic_sigil_moon", "magic_chain", "magic_rime", "magic_crown", "magic_silk", "magic_ice", "magic_star_runes",
         "magic_sigil_star", "magic_sigil_thorn", "magic_sigil_clock", "magic_numerals", "magic_sigil_seal", "magic_runes_seal", "magic_props",
@@ -50,7 +56,11 @@ public final class MagicMesh {
         "magic_kit_emberwing", "magic_sign_emberwing", "magic_kit_frostweaver", "magic_sign_frostweaver", "magic_kit_sunpetal", "magic_sign_sunpetal", "magic_kit_ravenshot", "magic_sign_ravenshot", "magic_kit_granite", "magic_sign_granite", "magic_kit_fandance", "magic_sign_fandance", "magic_kit_runebound", "magic_sign_runebound",
         "magic_kit_ember", "magic_sign_ember", "magic_kit_fenrira", "magic_spark", "magic_kit_fenrirb", "magic_spark", "magic_kit_gracea", "magic_sign_gracea", "magic_kit_graceb", "magic_spark", "magic_kit_clock", "magic_sign_clock",
         "magic_kit_hollowa", "magic_sign_hollowa", "magic_kit_hollowb", "magic_sign_hollowb", "magic_kit_treea", "magic_spark", "magic_kit_treeb", "magic_sign_treeb", "magic_kit_eclipsea", "magic_spark", "magic_kit_eclipseb", "magic_sign_eclipseb",
-        "magic_kit_painting", "magic_paint_splash", "magic_storm_painting", "magic_flow_painting", "magic_kit_painting_two", "magic_kit_ice", "magic_kit_wind", "magic_kit_light", "magic_kit_lightning", "magic_own_lightning", "magic_kit_fire", "magic_own_fire", "magic_kit_blood", "magic_kit_sealing", "magic_own_sealing", "magic_own_slash", "magic_kit_anti_magic", "magic_kit_mirror", "magic_kit_star", "magic_own_star", "magic_own_wind", "magic_kit_ash", "magic_own_ash", "magic_own_cherry_blossom", "magic_kit_briar", "magic_kit_plant", "magic_kit_cotton", "magic_kit_food", "magic_own_food", "magic_kit_storm", "magic_own_storm", "magic_kit_explosion", "magic_kit_dark", "magic_kit_gravity", "magic_kit_curse", "magic_kit_mist", "magic_own_mist", "magic_kit_shadow", "magic_kit_poison_plant", "magic_kit_steel", "magic_own_steel", "magic_kit_world_tree", "magic_kit_skin", "magic_kit_bubble", "magic_own_bubble", "magic_own_thread", "magic_kit_magma", "magic_kit_magma_crust", "magic_kit_magma_melt", "magic_kit_magma_ash", "magic_kit_demon_fire", "magic_kit_chain", "magic_kit_sand", "magic_own_sand", "magic_kit_sand_fall", "magic_kit_sand_guard", "magic_kit_sand_loose", "magic_kit_sand_pressed", "magic_kit_beast", "magic_kit_bone", "magic_kit_transmutation", "magic_kit_transmutation_anime", "magic_kit_recombination", "magic_kit_recombination_anime", "magic_kit_demon_ice", "magic_kit_glass", "magic_own_glass", "magic_kit_sound", "magic_kit_water", "magic_own_water", "magic_kit_spatial", "magic_own_spatial", "magic_kit_mercury", "magic_kit_iron", "magic_kit_demon_water", "magic_kit_song", "magic_kit_dream", "magic_kit_dream_toys", "magic_kit_air", "magic_kit_barrier"};
+        "magic_kit_painting", "magic_paint_splash", "magic_storm_painting", "magic_flow_painting",
+        "magic_kit_piercera", "magic_sign_piercera", "magic_kit_piercerb", "magic_sign_piercerb", "magic_kit_dragona", "magic_sign_dragona", "magic_kit_dragonb", "magic_sign_dragonb", "magic_kit_bulwarka", "magic_sign_bulwarka", "magic_kit_bulwarkb", "magic_sign_bulwarkb",
+        "magic_kit_harpooner", "magic_sign_harpooner", "magic_kit_stormcaller", "magic_sign_stormcaller", "magic_kit_vestal", "magic_sign_vestal", "magic_kit_juggernaut", "magic_sign_juggernaut", "magic_kit_ronin", "magic_sign_ronin", "magic_kit_artificer", "magic_sign_artificer",
+        "magic_kit_templar", "magic_sign_templar", "magic_kit_archon", "magic_sign_archon", "magic_kit_oracle", "magic_sign_oracle", "magic_kit_huntress", "magic_sign_huntress", "magic_kit_titan", "magic_sign_titan", "magic_kit_lancer", "magic_sign_lancer", "magic_kit_painting_two",
+        "magic_kit_ice", "magic_kit_wind", "magic_kit_light", "magic_kit_lightning", "magic_own_lightning", "magic_kit_fire", "magic_own_fire", "magic_kit_blood", "magic_kit_sealing", "magic_own_sealing", "magic_own_slash", "magic_kit_anti_magic", "magic_kit_mirror", "magic_kit_star", "magic_own_star", "magic_own_wind", "magic_kit_ash", "magic_own_ash", "magic_own_cherry_blossom", "magic_kit_briar", "magic_kit_plant", "magic_kit_cotton", "magic_kit_food", "magic_own_food", "magic_kit_storm", "magic_own_storm", "magic_kit_explosion", "magic_kit_dark", "magic_kit_gravity", "magic_kit_curse", "magic_kit_mist", "magic_own_mist", "magic_kit_shadow", "magic_kit_poison_plant", "magic_kit_steel", "magic_own_steel", "magic_kit_world_tree", "magic_kit_skin", "magic_kit_bubble", "magic_own_bubble", "magic_own_thread", "magic_kit_magma", "magic_kit_magma_crust", "magic_kit_magma_melt", "magic_kit_magma_ash", "magic_kit_demon_fire", "magic_kit_chain", "magic_kit_sand", "magic_own_sand", "magic_kit_sand_fall", "magic_kit_sand_guard", "magic_kit_sand_loose", "magic_kit_sand_pressed", "magic_kit_beast", "magic_kit_bone", "magic_kit_transmutation", "magic_kit_transmutation_anime", "magic_kit_recombination", "magic_kit_recombination_anime", "magic_kit_demon_ice", "magic_kit_glass", "magic_own_glass", "magic_kit_sound", "magic_kit_water", "magic_own_water", "magic_kit_spatial", "magic_own_spatial", "magic_kit_mercury", "magic_kit_iron", "magic_kit_demon_water", "magic_kit_song", "magic_kit_dream", "magic_kit_dream_toys", "magic_kit_air", "magic_kit_barrier"};
     /** The picture of that name; the drawings of single spells (client.flow.MagicArt) bring theirs. */
     public static int picture(String name) { int i = java.util.Arrays.asList(NAMES).indexOf(name); if (i < 0) throw new IllegalArgumentException(name); return i; }
     /** How a turned body is lit: evenly, brightest where it faces you (a beam), only along its outline (a bubble, a hologram), or by the lamp of {@link #lamp}. */
@@ -68,6 +78,11 @@ public final class MagicMesh {
     /** Where the entities of the cast stand (x, y, z each): foes, or allies of a healing move. -1 of them: a picture without a game, the move uses its own examples. */
     public final float[] place = new float[FollowerFxMesh.MARKS * 3];
     public int places = -1;
+    /** How many different ones the places stand for: a volley at fewer foes than places gets them again from the first on (FollowerFxData.SHARE), so one foe alone fills them all. */
+    public int foes() {
+        for (int k = 1; k < places; k++) if (place[k * 3] == place[0] && place[k * 3 + 1] == place[1] && place[k * 3 + 2] == place[2]) return k;
+        return places;
+    }
 
     private float eyeX, eyeY, eyeZ, ex, ey, ez, rx, ry, rz, ux, uy, uz, fade, detail;
     private float target, rigid, dist, rise, held;
@@ -88,12 +103,16 @@ public final class MagicMesh {
         this.eyeX = ex = eyeX; this.eyeY = ey = eyeY; this.eyeZ = ez = eyeZ; rx = rightX; ry = rightY; rz = rightZ; ux = upX; uy = upY; uz = upZ;
         this.fade = clamp(fade); this.detail = clamp(detail);
         count = points = 0;
-        target = 0; held = -1;
+        target = 0; held = -1; body = null;
         return this;
     }
 
     /** Stretches the picture's distance to the real one, as {@link FollowerFxMesh} does with the solids. */
     public void reach(float target, float rigid, float dist, float rise) { this.target = target; this.rigid = rigid; this.dist = dist; this.rise = rise; }
+
+    /** A caster with an animal's body ({@link com.newuniverse.nusmp.vfx.client.follower.magic.BeastMoves}): the magic round it is made wider, and what leaves the mouth or the paws starts there. Null = a body on two legs. After {@link #begin}. */
+    public void body(float[] body) { this.body = body; }
+    private float[] body;
 
     /** What follows is stretched to the real distance as one stiff piece that hangs at {@code z}, so round things stay round. Below 0 = every point for itself again. What turns to the eye is worked out for where the piece really hangs. */
     public void hold(float z) { held = z; warp(0, 0, 0); ex = eyeX; ey = eyeY - w[1]; ez = eyeZ - w[2]; }
@@ -113,6 +132,9 @@ public final class MagicMesh {
         float ax = rx * c + ux * s, ay = ry * c + uy * s, az = rz * c + uz * s, bx = ux * c - rx * s, by = uy * c - ry * s, bz = uz * c - rz * s;
         warp(x, y, z);
         x = w[0]; y = w[1]; z = w[2];
+        if ((t == CLOUD || t == SMOKE) && half > 0.7f) {                                   // a big cloud right at your eye thins out, or it would fill the whole screen
+            float near = clamp((len(ex - x, ey - y, ez - z) / half - 1.2f) / 2.2f); if (near < 1) { argb = Math.round((argb >>> 24) * near) << 24 | argb & 0xFFFFFF; if (argb >>> 24 < 3) return; }
+        }
         raw(t, light, x - ax - bx, y - ay - by, z - az - bz, x + ax - bx, y + ay - by, z + az - bz, x + ax + bx, y + ay + by, z + az + bz, x - ax + bx, y - ay + by, z - az + bz, 0, 1, 1, 1, 1, 0, 0, 0, argb, argb, argb, argb);
     }
 
@@ -368,6 +390,10 @@ public final class MagicMesh {
     }
 
     private void warp(float x, float y, float z) {
+        if (body != null) {
+            float r = (float) Math.sqrt(x * x + z * z), k = 1f + (body[0] - 1f) * Math.min(r, body[2]) / Math.max(r, 1e-4f), near = clamp(z + 0.5f) * (1f - smooth(z / body[5])) * clamp((y - body[6]) * 2f);      // wider near the caster, only further out behind that; moved at the mouth, in its place at the foe
+            x *= k; z = z * k + body[4] * near; y = y * body[1] + body[3] * near * clamp(y / 1.2f);
+        }
         w[0] = x; w[1] = y; w[2] = z;
         float real = z;
         if (held >= 0f) z = held;

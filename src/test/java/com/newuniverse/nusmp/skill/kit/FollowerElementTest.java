@@ -26,6 +26,10 @@ class FollowerElementTest {
         assertEquals(FollowerElement.ICE, FollowerElement.ofMove("gleipnir_ice_spear_rain"));
         assertEquals(FollowerElement.WATER, FollowerElement.ofMove("mistwalker_rain_bolt"));
         assertEquals(FollowerElement.WIND, FollowerElement.ofMove("fandance_borrowed_fan"));
+        assertEquals(FollowerElement.WATER, FollowerElement.ofMove("harpooner_krakens_anchor"));
+        assertEquals(FollowerElement.SPACE, FollowerElement.ofMove("artificer_pour_the_night"));
+        assertEquals(FollowerElement.ICE, FollowerElement.ofMove("archon_old_north_wind"));
+        assertEquals(FollowerElement.EARTH, FollowerElement.ofMove("titan_the_buried_head_speaks"));
         assertEquals(FollowerElement.MAGIC, FollowerElement.ofMove("no_such_move"));
     }
 }

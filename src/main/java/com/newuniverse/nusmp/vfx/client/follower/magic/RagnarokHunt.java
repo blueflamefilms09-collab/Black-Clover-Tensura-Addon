@@ -7,7 +7,7 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /**
  * Ragnarok Hunt: Gleipnir is written round the field link by link, four more chains of light run up into the storm and hold the wolf by the neck, who looks down out of it over the middle of the ring. He tears loose, howls, and hunts: he turns to one foe after the other, his cold breath pours down on it and three claws of light rake it.
- * At the end he snaps once more and sinks back into the storm while the chain springs apart. Only the wolf's head is solid (ragnarok_hunt_solids.py).
+ * At the end he snaps once more and sinks back into the storm while the chain springs apart. The wolf's head is a Blender model ({@link GreatWolf#hunter}).
  */
 final class RagnarokHunt {
     private static final int WHITE = 0xFFF2FEFF, CYAN = 0xFF58E8FF, SKY = 0xFF3AB4F0, DEEP = 0xFF1C78C8, FUR = 0xFFDCE6FA, FUR_MID = 0xFF8E9CD6, FUR_DARK = 0xFF46508E, NIGHT = 0xFF20264A, GOLD_PALE = 0xFFFFE9A8, GOLD = 0xFFF0B040, GOLD_DARK = 0xFFA8641C;
@@ -29,14 +29,21 @@ final class RagnarokHunt {
         storm(m, t);
         gleipnir(m, t);
         if (t < BREAK + 11) bonds(m, t);
-        if (h[12] > 0.3f) { collar(m, t); mouth(m, t); }
+        if (h[12] > 0.3f) { GreatWolf.hunter(m, h, jaw(t), 0.10f + 0.5f * smooth((t - 60) / 4), clamp((t - 62) / 2.5f)); collar(m, t); mouth(m, t); }
         howl(m, t);
         for (int i = 0; i < HIT.length; i++) if (t > HIT[i] - 4) hunt(m, t, i);
         snow(m, t);
     }
 
-    /** The solid head of the file goes where he really looks. */
+    /** The solid head of the file goes where he really looks. (The head is a model of its own now, {@link GreatWolf#hunter}; the file holds no shapes.) */
     static void hang(FollowerFxMesh solid) { solid.hang(baked, h); }
+
+    /** How far his jaws are open: half all the time, wide for the howl and before each blow. */
+    private static float jaw(float t) {
+        float wide = clamp((t - 23) / 3) * (1 - clamp((t - 33) / 5));
+        for (float hit : HIT) wide = Math.max(wide, Math.min(clamp((t - hit + 5.5f) / 3), 1 - clamp((t - hit - 1) / 6)));
+        return 0.16f + 0.42f * smooth(wide);
+    }
 
     /**
      * He hangs out of the storm over the caster and looks down. {@code baked} are the same sums as in ragnarok_hunt_solids.py. Over that he turns to the foe of each blow: the turns to all of them are blended by weights that add up to one,
@@ -195,7 +202,7 @@ final class RagnarokHunt {
     private static void mane(MagicMesh m, float t, float on) {
         float grow = smooth((t - 6) / 11) * (1 - smooth((t - 57.5f) / 6));
         if (grow <= 0) return;
-        for (int layer = near ? 0 : 1; layer < 3; layer++) for (int i = 0, most = layer == 1 ? 12 : 9, n = m.some(most, most / 2); i < n; i++) {
+        for (int layer = near ? 0 : 1; layer < 3; layer++) for (int i = 0, most = layer == 1 ? 8 : 6, n = m.some(most, most / 2); i < n; i++) {
             float g = -0.75f + 4.64f * (i + 0.5f * (layer % 2)) / (n - 0.5f), c = cos(g), s = sin(g), back = (3.2f + 1.6f * rnd(i, 11 + layer)) * grow, wide = (3.2f + 2.6f * rnd(i, 14 + layer)) * grow;
             float X = h[3] * c + h[6] * s, Y = h[4] * c + h[7] * s, Z = h[5] * c + h[8] * s, l = Math.max(0.2f, (float) Math.sqrt(X * X + Z * Z)), ox = X / l, oz = Z / l, dx = 0.7f * ox - 0.7f * h[9], dy = -0.7f * h[10], dz = 0.7f * oz - 0.7f * h[11];      // X, Y, Z: out of the neck; ox, oz: level, out over the field; d: the way the lock runs
             float x0 = on(0, 0, -0.1f, -0.9f), y0 = on(1, 0, -0.1f, -0.9f), z0 = on(2, 0, -0.1f, -0.9f), tx = h[6] * c - h[3] * s, ty = h[7] * c - h[4] * s, tz = h[8] * c - h[5] * s;
@@ -233,7 +240,7 @@ final class RagnarokHunt {
             m.sprite(SMOKE, true, on(0, x, y, z), on(1, x, y, z), on(2, x, y, z), 0.5f + 1.5f * e, i + e, alpha(blend(CYAN, DEEP, e), on * 0.5f * (1 - e) * clamp(e * 5)));
         }
         for (int s = -1; s <= 1; s += 2) {
-            for (int q = 0; q <= 5; q++) { float f = q / 5f; m.point(on(0, s * (0.5f + 0.24f * f), 0.22f + 0.22f * f + 0.05f * sin(t * 0.3f + 5 * f), 0.3f - 1.05f * f), on(1, s * (0.5f + 0.24f * f), 0.22f + 0.22f * f, 0.3f - 1.05f * f), on(2, s * (0.5f + 0.24f * f), 0.22f + 0.22f * f, 0.3f - 1.05f * f), 0.3f * (1 - f) * k + 0.01f, alpha(blend(CYAN, DEEP, f), on * 0.8f * (1 - f))); }
+            for (int q = 0; q <= 5; q++) { float f = q / 5f; m.point(on(0, s * (0.27f + 0.40f * f), 0.19f + 0.22f * f + 0.05f * sin(t * 0.3f + 5 * f), 0.48f - 1.20f * f), on(1, s * (0.27f + 0.40f * f), 0.19f + 0.22f * f, 0.48f - 1.20f * f), on(2, s * (0.27f + 0.40f * f), 0.19f + 0.22f * f, 0.48f - 1.20f * f), 0.3f * (1 - f) * k + 0.01f, alpha(blend(CYAN, DEEP, f), on * 0.8f * (1 - f))); }
             m.ribbon(RIBBON, true, 0.6f, -t * 0.05f);
         }
     }

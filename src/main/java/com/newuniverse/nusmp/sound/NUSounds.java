@@ -28,6 +28,10 @@ public final class NUSounds {
     public static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> HALL = java.util.stream.Stream.of("music", "rumble", "candle", "wing", "flutter", "breath", "tap", "sneeze", "stand", "hover", "choose", "refuse", "gift")
             .collect(java.util.stream.Collectors.toUnmodifiableMap(n -> n, n -> register("veldanava." + n)));
 
+    /** The staff moves (tools/gen_staff_sounds.py); names as staffs.StaffFx asks for them. */
+    public static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> STAFF = java.util.Arrays.stream(com.newuniverse.nusmp.staffs.StaffFx.SOUNDS)
+            .collect(java.util.stream.Collectors.toUnmodifiableMap(n -> n, n -> register("staff." + n)));
+
     /** The acted Djinn equips (tools/audio/djinn_act_sounds.py): one sound for a whole step, timed to the picture. Keys: <djinn>_half, _full, _off, _charge (the Extreme Magic gathers) and _strike. */
     public static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> DJINN_ACTS = new java.util.HashMap<>();
 

@@ -69,6 +69,15 @@ public class ArtInk {
         float px = size * c.pixels(); int f = 0; while (f < letters.size.length - 1 && letters.size[f] < px * .9f) f++;
         glyphs(s, x, y, size, f, true, 0x05020C, 0x05020C, a); glyphs(s, x, y, size, f, false, mix(rgb, 0xFFFFFF, .35f), mix(rgb, 0, .16f), a);
     }
+    /** Like {@link #text} without the dark edge and the shine: ink on cloth or paper. */
+    public void ink(String s, float x, float y, float size, int rgb, int at, float a, float room) {
+        if (a <= .01f || s.isEmpty()) return;
+        s = tidy(s); float w = width(s, size); if (w > room) { size *= room / w; w = room; }
+        x -= at < 0 ? 0 : at == 0 ? w / 2 : w;
+        if (!known(s)) { c.plain(s, x, y - size * .85f, size * 1.05f, argb(rgb, a)); return; }
+        float px = size * c.pixels(); int f = 0; while (f < letters.size.length - 1 && letters.size[f] < px * .9f) f++;
+        glyphs(s, x, y, size, f, false, rgb, rgb, a);
+    }
     private void glyphs(String s, float x, float y, float size, int f, boolean edge, int hi, int lo, float a) {
         int[] g = letters.font[f]; float k = size / letters.size[f], cap = letters.cap[f]; Sheet t = letters.sheet;
         for (int i = 0; i < s.length(); i++) {

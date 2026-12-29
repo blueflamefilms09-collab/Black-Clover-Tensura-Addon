@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.labyrinth.mega.FloorListener;
 import com.newuniverse.nusmp.labyrinth.mega.MegaDungeon;
 import com.newuniverse.nusmp.labyrinth.mega.RegionTheme;
+import com.newuniverse.nusmp.labyrinth.mega.Room;
 import com.newuniverse.nusmp.labyrinth.mega.Sector;
 import com.newuniverse.nusmp.labyrinth.mega.enc.DepthConfig;
 import com.newuniverse.nusmp.labyrinth.mega.enc.DepthRules;
@@ -76,7 +77,7 @@ public final class FloorInfo implements FloorListener {
      * read it from {@link #last}).
      */
     public static boolean show(ServerPlayer p, int floor, int previous, FloorInfoRules.Reason reason) {
-        if (p == null || floor == 0 || !FloorInfoConfig.enabled() || !SystemConfig.enabled()) return false;
+        if (p == null || floor == 0 || !FloorInfoConfig.enabled()) return false;
         FloorInfoRules.Throttle t = THROTTLE.computeIfAbsent(p.getUUID(), k -> new FloorInfoRules.Throttle());
         long now = p.serverLevel().getGameTime();
         if (!t.offer(reason, floor, now, FloorInfoConfig.gap())) return false;
@@ -110,8 +111,11 @@ public final class FloorInfo implements FloorListener {
     public static int floorOf(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
         if (!MegaDungeon.in(level)) return 0;
-        int floor = SystemQuests.currentFloor(level, p);
-        return floor != 0 ? floor : SystemQuests.lastFloor(p);
+        Room r = MegaDungeon.roomAt(level, p.blockPosition());
+        if (r != null && r.floor != 0) return r.floor;
+        FloorCard last = LAST.get(p.getUUID());                                        // in a doorway or the air beside the rooms: the floor last reported
+        if (r == null && last != null && last.floor() != 0) return last.floor();
+        return MegaDungeon.floorAt(level, p.blockPosition());
     }
 
     /** The last card built for a player, or null. */

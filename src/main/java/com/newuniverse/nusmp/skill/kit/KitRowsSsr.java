@@ -76,7 +76,7 @@ final class KitRowsSsr {
                                 .reach(14, 1.6).hurt(1.7, 6).shove(0.5).shape("WIND_EMPEROR"),
                         a("cyclone_ring", "Cyclone Ring", "He spins the spear overhead: a ring of wind lifts foes off the ground and flings them outward.", NOVA, 160, 220)
                                 .reach(5, 5).hurt(1.2, 8).foe(LEVITATE, 20, 0).shove(1.2).shape("WIND_TORNADO"),
-                        a("winds_blessing", "Wind's Blessing", "He calls the tailwind for himself and the allies near him: Speed II for ten seconds.", BUFF, 140, 500)
+                        a("winds_blessing", "Wind's Blessing", "He calls the tailwind for himself and the allies near him: Speed II for a good while.", BUFF, 140, 500)
                                 .reach(0, 6).own(SPEED, 200, 1).shape("WIND_ZEPHYR"),
                         a("tempest_impale", "Tempest Impale", "The big one: he hurls the spear into the sky and a storm comes down on the spot he points at, lifting and crushing foes.", BURST, 340, 650)
                                 .reach(13, 4.5).hurt(2.5, 8).foe(LEVITATE, 40, 0).shove(0.8).shape("WIND_GALE")));
@@ -109,7 +109,7 @@ final class KitRowsSsr {
                                 .reach(4, 4).own(RESIST, 100, 0).shove(0.5).shape("DREAM_DOME"),
                         a("lantern_flash", "Lantern Flash", "The lantern flares: every foe round her is dazzled and singed by the light.", CONTROL, 130, 240)
                                 .reach(0, 7).hurt(0.4, 8).foe(BLIND, 50, 0).own(REGEN, 40, 0).shape("LIGHT_FLARE"),
-                        a("cleansing_tea", "Cleansing Tea", "A cup of tea for everyone near her: Regeneration II for eight seconds.", BUFF, 150, 400)
+                        a("cleansing_tea", "Cleansing Tea", "A cup of tea for everyone near her: Regeneration II for a good while.", BUFF, 150, 400)
                                 .reach(0, 8).own(REGEN, 160, 1).shape("ELF_CIRCLE"),
                         a("aurora_borealis_blessing", "Aurora Borealis Blessing", "The whole sky answers: a vast share of health returns to everyone within ten blocks and a long Resistance settles on her.", HEAL, 380, 800)
                                 .reach(0, 10).heal(40).own(RESIST, 200, 0).shape("DREAM_TRANSITION")));

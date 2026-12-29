@@ -1,6 +1,6 @@
 {
 	id: "08DC0EE3C780711A"
-	group: "5D0FDBAA39C60882"
+	group: "0BCF8AD019395CF3"
 	order_index: 5
 	filename: "squads_kingdoms"
 	icon: {
@@ -871,5 +871,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 7.125d
+			y: 5.25d
+			width: 21.175d
+			height: 16.8d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/squads_kingdoms.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

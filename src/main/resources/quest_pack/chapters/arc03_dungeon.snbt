@@ -124,32 +124,32 @@
 			]
 		}
 		{
-			id: "3531C3DE8445B1C6"
+			id: "184495E9EAA73653"
 			x: 7.5d
 			y: 0.0d
 			shape: "octagon"
 			size: 1.5d
 			icon: {
-				id: "minecraft:barrier"
+				id: "minecraft:glass_bottle"
 			}
 			dependencies: ["11F6197A86647FF1"]
 			tasks: [
 				{
-					id: "77E06F0A4CDEE940"
+					id: "37D8DFADC8FC67B6"
 					type: "advancement"
-					advancement: "anime_multiverse:future/dungeon_arc_vetto"
+					advancement: "anime_multiverse:arc/defeated_lotus_whomalt"
 					criterion: ""
 				}
 			]
 			rewards: [
 				{
-					id: "4D76AA8F35FC1408"
+					id: "7543BF3EA0D054AE"
 					type: "xp"
 					xp: 150
 					auto: "enabled"
 				}
 				{
-					id: "3D8DDFB2B03F8BCF"
+					id: "242C5718E4B7DC3D"
 					type: "loot"
 					table_id: 4358806230403059797L
 				}
@@ -189,5 +189,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 3.75d
+			y: 1.5d
+			width: 13.299999999999999d
+			height: 8.049999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/arc03_dungeon.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

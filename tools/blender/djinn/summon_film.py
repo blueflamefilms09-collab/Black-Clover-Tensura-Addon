@@ -1,6 +1,6 @@
 """The custom Djinns called up, each with a move of its own (summon_moves.txt): python summon_film.py -- <weapon dir> <out dir> <keys|film> <id> ...   Offline preview, not the game.
 
-keys: one picture at every key of the move; film: every second tick; atlas: the 17 little pictures of the elements for the game (textures/entity/djinn/summon.png). PART / PARTS share the pictures between processes."""
+keys: one picture at every key of the move; film: every second tick; atlas: the 30 little pictures of the elements for the game (textures/entity/djinn/summon.png). PART / PARTS share the pictures between processes."""
 import colorsys, math, os, random, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
@@ -46,7 +46,11 @@ def body(v, w):
 ART = {"ember": "...c.|..cb.|.cwb.|.bcb.|..a..", "light": "..c..|..c..|ccwcc|..c..|..c..", "ghost": "..c...|.cb..c|.cwb.b|cbwwb.|bwawab|.bwwb.|..bb..", "crown": "c..c..c|cb.b.bc|cbbbbbc|bwbwbwb|aaaaaaa",
        "feather": "....cw|...cwb|..cwb.|.cwbb.|.wbb..|.ab...|a.....", "leaf": "...cc|.cbbc|cbabb|bab..|a....", "eye": "..cc..|.cbbc.|cbwwbc|cbaabc|.cbbc.|..cc..|..b...|..b...", "hoof": ".cbbb.|cb..bb|b....b|b....b|bb..bb|.w..w.",
        "note": "..ccc|..c.c|..b.b|.bb.b|bbbbb|bb.bb", "star": "...c...|...c...|ccbwbcc|.cbwbc.|..bbb..|.cb.bc.|c.....c", "sand": ".c.|cwb|.b.", "scale": ".ccc.|cwbbc|cbbbb|.bab.|..a..", "ingot": "..cccc|.cwwcb|cccccb|bbbbab|bbbba.",
-       "snow": "c..w..c|.c.c.c.|..cwc..|wcwwwcw|..cwc..|.c.c.c.|c..w..c", "flame": "...c..|..cc..|.cwc.c|.cwwcb|cbwwcb|bbccbb|.bbbb.", "plume": "....ab|...abb|..aabc|.aabc.|.abb..|.ab...|c.....", "soul": ".cccc.|cwwwwc|caawac|cwwwwc|.cawc.|..cc..|.b..b."}
+       "snow": "c..w..c|.c.c.c.|..cwc..|wcwwwcw|..cwc..|.c.c.c.|c..w..c", "flame": "...c..|..cc..|.cwc.c|.cwwcb|cbwwcb|bbccbb|.bbbb.", "plume": "....ab|...abb|..aabc|.aabc.|.abb..|.ab...|c.....", "soul": ".cccc.|cwwwwc|caawac|cwwwwc|.cawc.|..cc..|.b..b.",
+       "tooth": "cwwc|cwbc|.wb.|.wb.|..b.", "arc": "..ccc|.c...|c..bb|c.b..|c..bb|.c...|..ccc", "gust": ".ccc..|c...c.|....c.|bbbbb.|......|bbb...", "drop": "..c..|..c..|.cwb.|cwbbb|cbbba|.baa.",
+       "bolt": "..cw|.cw.|cwwc|..wb|.wb.|wb..|b...", "arrow": "....wcc|.....cc|....b.c|...b...|b.b....|bb.....|.bb....", "mirror": "..c..|.cwc.|cwwbc|cwbbc|cbbwc|.cbc.|..c..", "bubble": ".ccc.|c.w.c|cw..b|c...b|.bbb.",
+       "crescent": "..ccc|.cwb.|cwb..|cwb..|cwb..|.cwb.|..ccc", "gate": "cccccc|cbbbbc|cb..wc|cb..wc|cbbbbc|cccccc", "shard": "c.c.c|.cwc.|ccwcc|.bwb.|b.b.b", "icicle": "cwwwc|.cwb.|.cwb.|.cb..|..b..|..b..",
+       "claw": "..c..c|.cw.cw|.cb.cb|cb.cb.|b..b.."}
 
 
 def sprite(art, dark, mid, light):

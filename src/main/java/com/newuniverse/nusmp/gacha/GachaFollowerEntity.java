@@ -61,7 +61,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
 
     /** The bow of the archers who have their own; the others draw and loose like any of them. */
     private void bowSound(String card, String what) {
-        String bow = switch (card) { case "heavenpiercer" -> "bow_feather"; case "void_fletcher" -> "bow_void"; case "veil_empress" -> "bow_veil"; case "thornbow" -> "bow_briar"; case "mistwalker" -> "bow_rain"; case "ravenshot" -> "bow_raven"; default -> "bow"; };
+        String bow = switch (card) { case "heavenpiercer" -> "bow_feather"; case "void_fletcher" -> "bow_void"; case "veil_empress" -> "bow_veil"; case "thornbow" -> "bow_briar"; case "mistwalker" -> "bow_rain"; case "ravenshot" -> "bow_raven"; case "abyss_harpooner" -> "harpoon"; default -> "bow"; };
         if (level() instanceof net.minecraft.server.level.ServerLevel l) FollowerSounds.play(l, position(), bow + what, 0.6f);
     }
 
@@ -159,7 +159,12 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
         };
     }
 
-    @Override protected void registerGoals() { goalSelector.addGoal(1, new Brain()); }
+    private FollowerWits wits;
+    FollowerWits wits() { return wits == null ? wits = new FollowerWits(this) : wits; }
+    /** For the admin command: every move is ready again. */
+    void readyAll() { java.util.Arrays.fill(castCd, 0); castGap = 0; }
+
+    @Override protected void registerGoals() { goalSelector.addGoal(0, new net.minecraft.world.entity.ai.goal.FloatGoal(this)); goalSelector.addGoal(1, new Brain()); }
     @Override public boolean shouldBeSaved() { return false; }
     @Override public boolean removeWhenFarAway(double d) { return false; }
     @Override protected boolean shouldDespawnInPeaceful() { return false; }                     // a summoned follower stays on Peaceful too
@@ -220,6 +225,8 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
 
     private final class Brain extends Goal {
         private LivingEntity target;
+        /** Since when it has been fighting, and when it last had a foe. */
+        private int fightFrom, foughtAt = -1000;
         Brain() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
         @Override public boolean canUse() { return owner != null; }
         @Override public boolean requiresUpdateEveryTick() { return true; }
@@ -230,11 +237,19 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
             if (o == null) return;
             if (swing > 0) swing--;
             if (target != null && !target.isAlive()) { if (distanceToSqr(o) <= 576) FollowerTrust.assisted(GachaFollowerEntity.this); target = null; }
-            if (tickCount % 10 == 0) pick(o);
+            boolean wise = FollowerWits.on();
+            if (wise) wits().tick(o);
+            if (tickCount % 10 == 0) pick(o, wise);
+            if (target != null) { if (tickCount - foughtAt > 100) fightFrom = tickCount; foughtAt = tickCount; }
             if (castGap > 0) castGap--;
             if (tickCount % 10 == 0) for (int k = 0; k < castCd.length; k++) castCd[k] = Math.max(0, castCd[k] - 10);
             if (target != null && order != 3 && tickCount % 10 == 0 && AdeptCasting.enabled(GachaFollowerEntity.this)) tryCast(o);
             else if (target != null && order != 3 && tickCount % 10 == 0 && KitFollower.enabled(GachaFollowerEntity.this)) tryKit(o);
+            if (wise) {
+                if (target == null && tickCount % 20 == 0 && KitFollower.enabled(GachaFollowerEntity.this)) tend(o);
+                if (wits().eat(target, order != 3)) return;
+                if (target != null && order != 3 && wits().fallBack(o, target)) return;
+            }
             if (target != null && order != 3) {
                 double d = distanceToSqr(target);
                 getLookControl().setLookAt(target);
@@ -265,6 +280,8 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
                 return;
             }
             if (c4() && tickCount % 20 == 0) o.heal(1.5f);
+            if (wise && order == 0 && distanceToSqr(o) < 100 && wits().stroll(o)) return;
+            if (wise && order == 1 && tickCount % 20 == 0 && distanceToSqr(homeX, homeY, homeZ) > 16) getNavigation().moveTo(homeX, homeY, homeZ, 1.0);      // a guard goes back to its post
             if (order == 0 && tickCount % 10 == 0) {
                 double d = distanceToSqr(o);
                 if (d > 576) { moveTo(o.getX(), o.getY(), o.getZ()); getNavigation().stop(); }
@@ -287,10 +304,21 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
             double dist = Math.sqrt(distanceToSqr(target));
             if (dist > com.newuniverse.nusmp.skill.kit.KitRules.SEARCH) return;
             int near = KitFollower.foesNear(GachaFollowerEntity.this, target.position(), 5.0);
-            int m = KitFollower.pick(GachaFollowerEntity.this, castCd, dist, near, o.getHealth() / Math.max(1f, o.getMaxHealth()), castGap);
+            float hp = o.getHealth() / Math.max(1f, o.getMaxHealth());
+            int m = FollowerWits.on() ? KitFollower.pickWisely(GachaFollowerEntity.this, castCd, dist, near, Math.min(hp, wits().hp()), castGap, tickCount - fightFrom < 60)
+                    : KitFollower.pick(GachaFollowerEntity.this, castCd, dist, near, hp, castGap);
             if (m < 0) return;
             castGap = com.newuniverse.nusmp.skill.kit.KitRules.GAP; castCd[m] = KitFollower.cooldown(GachaFollowerEntity.this, m);
             KitFollower.cast(GachaFollowerEntity.this, o, target, m);
+        }
+
+        /** Out of a fight: the healing move when it or its owner is hurt. */
+        private void tend(Player o) {
+            if (castGap > 0 || distanceToSqr(o) > 24 * 24 || Math.min(o.getHealth() / Math.max(1f, o.getMaxHealth()), wits().hp()) >= FollowerWitsRules.HURT) return;
+            int m = KitFollower.healing(GachaFollowerEntity.this, castCd);
+            if (m < 0) return;
+            castGap = com.newuniverse.nusmp.skill.kit.KitRules.GAP; castCd[m] = KitFollower.cooldown(GachaFollowerEntity.this, m);
+            KitFollower.cast(GachaFollowerEntity.this, o, null, m);
         }
 
         /** Steps about 6 blocks directly away from a threat (one path request per call, every 10 ticks at most). */
@@ -303,13 +331,17 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
 
         private boolean c4() { return cardInfo().role() == 4 && order != 3; }
 
-        private void pick(Player o) {
+        private void pick(Player o, boolean wise) {
             LivingEntity t = cardInfo().role() == 3 && o.getLastHurtByMob() != null && o.getLastHurtByMob().isAlive() && o.tickCount - o.getLastHurtByMobTimestamp() < 200 ? o.getLastHurtByMob() : o.getLastHurtMob();      // a tank answers whoever hit the owner
             if (t == null || !t.isAlive() || o.tickCount - o.getLastHurtMobTimestamp() > 200) t = o.getLastHurtByMob();
-            if (t == null || !t.isAlive() || t instanceof Player || t instanceof GachaFollowerEntity || distanceToSqr(t) > 576) { target = null; return; }
+            if (t == null || !t.isAlive() || t instanceof Player || t instanceof GachaFollowerEntity || distanceToSqr(t) > 576) t = wise ? wits().danger(o) : null;
+            if (t == null) { target = null; return; }
             if (order == 1 && t.distanceToSqr(homeX, homeY, homeZ) > 64) { target = null; return; }
             target = t;
         }
 
     }
+
+    /** Wings, tails and the animals' bodies reach past the hitbox: the follower stays in the picture while any of it can be seen. */
+    @Override public net.minecraft.world.phys.AABB getBoundingBoxForCulling() { return super.getBoundingBoxForCulling().inflate(2.0); }
 }

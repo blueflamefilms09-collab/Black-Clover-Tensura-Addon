@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "minecraft:pink_wool"
+    },
+    "T": {
+      "item": "minecraft:prismarine_crystals"
+    }
+  },
+  "pattern": [
+    "M M",
+    "MTM",
+    "MMM"
+  ],
+  "result": {
+    "id": "anime_multiverse:coral_peacock_robe",
+    "count": 1
+  }
+}

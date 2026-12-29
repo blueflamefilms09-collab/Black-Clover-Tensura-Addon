@@ -1,0 +1,69 @@
+{
+ "vestal_house_call": {
+  "len": 56,
+  "hits": [
+   18
+  ]
+ },
+ "vestal_burnt_offerings": {
+  "len": 46,
+  "hits": [
+   15
+  ]
+ },
+ "vestal_temple_censer": {
+  "len": 62,
+  "hits": [
+   17
+  ]
+ },
+ "vestal_burning_sleeves": {
+  "len": 42,
+  "hits": [
+   10,
+   18
+  ]
+ },
+ "vestal_lifted_by_the_shoulders": {
+  "len": 36,
+  "hits": [
+   8
+  ]
+ },
+ "vestal_eggshell": {
+  "len": 56,
+  "hits": [
+   14
+  ]
+ },
+ "vestal_sky_lanterns": {
+  "len": 56,
+  "hits": [
+   16
+  ]
+ },
+ "vestal_ashes_sing_again": {
+  "len": 100,
+  "hits": [
+   44
+  ]
+ },
+ "vestal_nest_of_a_thousand_years": {
+  "len": 84,
+  "hits": [
+   34
+  ]
+ },
+ "vestal_seven_tail_feathers": {
+  "len": 78,
+  "hits": [
+   20,
+   23,
+   26,
+   29,
+   32,
+   35,
+   38
+  ]
+ }
+}

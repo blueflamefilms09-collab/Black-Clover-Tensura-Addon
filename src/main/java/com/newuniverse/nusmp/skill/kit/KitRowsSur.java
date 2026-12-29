@@ -58,7 +58,7 @@ final class KitRowsSur {
                         a("hollow_star_tether", "Star Tether", "A silver chain of light yanks one foe to her side.", PULL, 120, 240)
                                 .reach(20, 1.5).hurt(0.8, 1).foe(SLOW, 20, 4).shape("STAR_WHIP"),
                         a("hollow_eclipse", "Eclipse", "The light goes out over a wide area: foes inside cannot see.", CONTROL, 190, 600)
-                                .reach(16, 12).foe(BLIND, 120, 0).shape("DARK_BLACK_MOON"),
+                                .reach(16, 12).hurt(1.0, 8).foe(BLIND, 120, 0).shape("DARK_BLACK_MOON"),
                         a("hollow_nova_collapse", "Nova Collapse", "A star contracts to a point and bursts in a ring.", NOVA, 260, 520)
                                 .reach(0, 8).hurt(3.0, 8).shove(1.2).shape("STAR_DOME"),
                         a("hollow_firmament", "Hollow Firmament", "The domain: the sky turns to a starfield void. Foes inside are slowed hard and pulsed by dead stars.", CONTROL, 400, 2000)
@@ -139,7 +139,7 @@ final class KitRowsSur {
                         a("bulwark_gate_of_judgement", "Gate of Judgement", "A gate of light stands in front of him: absorption hearts, foes close to it are shoved back.", GUARD, 220, 440)
                                 .reach(3, 3).hurt(0, 1).shove(0.5).shape("BARRIER_FX1"),
                         a("bulwark_bannerstorm", "Bannerstorm", "Banners whip up round him: foes nearby weaken and he stands firm.", CONTROL, 240, 600)
-                                .reach(0, 12).foe(WEAK, 100, 1).own(RESIST, 100, 2).shape("CMD_BANNERS"),
+                                .reach(0, 12).hurt(1.0, 8).foe(WEAK, 100, 1).own(RESIST, 100, 2).shape("CMD_BANNERS"),
                         a("bulwark_siege_breaker", "Siege Breaker", "An overhead slam that cracks the ground in a ring.", NOVA, 260, 320)
                                 .reach(0, 5).hurt(2.4, 8).shove(1.0).shape("BOSS_STONE_COLUMN"),
                         a("bulwark_rampart", "Rampart", "A dome of iron over him and his allies near him: absorption hearts.", BUFF, 300, 800)

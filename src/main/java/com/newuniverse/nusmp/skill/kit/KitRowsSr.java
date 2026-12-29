@@ -40,7 +40,7 @@ final class KitRowsSr {
                         a("shield_bash", "Shield Bash", "Charges behind the monolith: foes on the path are hurled and dazed.", DASH, 90, 160)
                                 .reach(7, 1.6).hurt(1.0, 4).foe(SLOW, 30, 1).shove(1.0).shape("EARTH_RISE"),
                         a("stonewall_bellow", "Stonewall Bellow", "A roar that rattles every foe close by: they weaken and he stiffens like stone.", CONTROL, 150, 300)
-                                .reach(0, 8).foe(WEAK, 100, 1).own(RESIST, 80, 0).shape("FX_SPIRIT_NOVA"),
+                                .reach(0, 8).hurt(0.5, 8).foe(WEAK, 100, 1).own(RESIST, 80, 0).shape("FX_SPIRIT_NOVA"),
                         a("fault_line", "Fault Line", "A crack races along the ground ahead of him and heaves up under foes in its path.", LINE, 130, 180)
                                 .reach(12, 1.8).hurt(1.5, 6).shove(0.6).shape("EARTH_FISSURE"),
                         a("avalanche_fall", "Avalanche Fall", "The big one: a landslide of stone drops on the spot he points at, crushing and burying foes in slowness.", BURST, 320, 600)

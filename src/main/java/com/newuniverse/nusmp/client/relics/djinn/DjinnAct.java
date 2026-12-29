@@ -25,11 +25,14 @@ abstract class DjinnAct {
 
     static DjinnAct of(Djinn d) { return ACTS.get(d); }
 
-    /** The act this state is played with, or null: a Dark Djinn, the classic look and a Djinn without an act keep the shared assembling. */
-    static DjinnAct of(Snap s) {
-        DjinnAct a = s.djinn() == null || s.dark() ? null : ACTS.get(s.djinn());
-        return a != null && DjinnLook.remade(DjinnMeshes.setOf(s.djinn(), false)) ? a : null;
+    /** The act this state is put on and taken off with, or null: the classic look and a Djinn without an act keep the shared assembling. */
+    static DjinnAct equip(Snap s) {
+        DjinnAct a = s.djinn() == null ? null : ACTS.get(s.djinn());
+        return a != null && DjinnLook.remade(DjinnMeshes.setOf(s.djinn(), s.dark())) ? a : null;
     }
+
+    /** The same for what goes on while it is worn (the way to fly, the element in a blow): a Dark Djinn has only its black rukh. */
+    static DjinnAct of(Snap s) { return s.dark() ? null : equip(s); }
 
     // ================================================================ the clock
     /** Ticks since each step began: hugely negative = it has not happened, hugely positive = long done. */
@@ -37,6 +40,8 @@ abstract class DjinnAct {
         static final float NEVER = -1e5f, DONE = 1e5f;
         float now, half, full, off;
         boolean halfGoes, fullGoes;
+        /** The colour of a Dark Djinn's light, or -1. */
+        int dark = -1;
 
         /** {@code t}: ticks since the phase changed; {@code now}: a running clock for what never stops moving. */
         Clock set(int phase, int prev, float t, float now) {
@@ -49,7 +54,10 @@ abstract class DjinnAct {
             return this;
         }
 
-        Clock set(Snap s, long gt, float partial) { return set(s.phase(), s.prev(), Math.max(0f, gt - s.since() + partial), gt % 24000L + partial); }
+        Clock set(Snap s, long gt, float partial) {
+            dark = s.dark() ? DjinnLook.darkGlow(s.djinn().color(), s.djinn().glow()) : -1;
+            return set(s.phase(), s.prev(), Math.max(0f, gt - s.since() + partial), gt % 24000L + partial);
+        }
     }
 
     static final Clock CLOCK = new Clock();
@@ -196,10 +204,11 @@ abstract class DjinnAct {
         MultiBufferSource buffers;
         Djinn d;
         int light, hide, heatRgb;
+        boolean dark;
         float glow;
 
         void put(Piece p, Matrix4f m, float k, float alpha, float heat, float glowK) {
-            if (k <= 0.01f || alpha <= 0.02f || DjinnMeshes.get(d, p, false).isEmpty()) return;
+            if (k <= 0.01f || alpha <= 0.02f || DjinnMeshes.get(d, p, dark).isEmpty()) return;
             if ((hide & (1 << p.ordinal())) != 0) {                       // the body's own gear stands in for it once it has cooled
                 alpha *= Math.min(1f, heat * 2f);
                 if (alpha <= 0.02f) return;
@@ -207,7 +216,7 @@ abstract class DjinnAct {
             pose.pushPose();
             pose.mulPose(m);
             pose.scale(k, k, k);
-            DjinnDraw.piece(pose, buffers, d, p, false, light, alpha, glow * glowK);
+            DjinnDraw.piece(pose, buffers, d, p, dark, light, alpha, glow * glowK);
             if (heat > 0.02f) DjinnDraw.heat(pose, buffers, d, p, Math.min(1f, heat) * alpha, heatRgb);
             pose.popPose();
         }
@@ -228,7 +237,8 @@ abstract class DjinnAct {
         g.light = light;
         g.hide = hide;
         g.glow = glow;
-        g.heatRgb = heatRgb();
+        g.dark = c.dark >= 0;
+        g.heatRgb = g.dark ? c.dark : heatRgb();
         for (Piece p : WORN) {
             if (!detail && (p == Piece.CREST || p == Piece.EARS)) continue;
             Piece k = key(p, mainRight);
@@ -290,10 +300,10 @@ abstract class DjinnAct {
     /** Solid blocks first, light over them. {@code near}: close enough for {@link #worn}. */
     final void element(PoseStack pose, MultiBufferSource buffers, Clock c, boolean own, boolean near) {
         boolean idle = (c.half == Clock.NEVER || c.half > 90f) && (c.full == Clock.NEVER || c.full > 90f) && (c.off == Clock.NEVER || c.off > end());
-        near &= c.half > 0f && !c.halfGoes;
+        near &= c.half > 0f && !c.halfGoes && c.dark < 0;
         if (idle && !near) return;
         for (int pass = 0; pass < 2; pass++) {
-            DjinnSolid x = DjinnSolid.begin(pose, buffers, pass == 1);
+            DjinnSolid x = DjinnSolid.begin(pose, buffers, pass == 1).dark(c.dark);
             if (!idle) element(x, c, own);
             if (near) worn(x, c, own);
         }

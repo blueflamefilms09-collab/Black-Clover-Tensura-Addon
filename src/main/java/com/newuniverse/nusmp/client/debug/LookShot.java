@@ -35,7 +35,7 @@ final class LookShot {
     private static final boolean ICONS = false;
     private static final String[] BOWS = {"heavenpiercer", "void_fletcher", "veil_empress", "thornbow", "nightfall_huntress", "mistwalker", "abyss_harpooner", "ravenshot"};
     /** What this run looks at (the newest followers); empty = all of them. All 47 with their 100 moves take most of an hour. */
-    private static final java.util.Set<String> ONLY = java.util.Set.of("hollow_star", "world_tree_guardian", "eclipse_queen", "fenrir", "grace_of_the_first_dawn");
+    private static final java.util.Set<String> ONLY = java.util.Set.of("dragonbane_templar", "tempest_archon", "verdant_oracle", "nightfall_huntress", "titan_of_ash", "celestial_lancer", "shadow_ronin", "starforge_artificer");
     private static List<FollowerFx.Move> moves;
     private static int step = -1, part, bow;
 
@@ -68,7 +68,7 @@ final class LookShot {
             if (++step >= cards.size() + moves.size()) return -1;
             if (step < cards.size()) {
                 String card = cards.get(step);
-                server(mc, sp -> { sp.teleportTo(sp.serverLevel(), 0.5, sp.getY(), 0.5, 0f, 10f); clear(); place(sp, card, 1.5, 3.4, 150f); place(sp, card, -1.5, 3.4, -30f); });
+                server(mc, sp -> { sp.teleportTo(sp.serverLevel(), 0.5, sp.getY(), 0.5, 0f, 10f); clear(); boolean big = card.equals("fenrir") || card.equals("primordial_dragon"); place(sp, card, big ? 3 : 1.5, big ? 7 : 3.4, 150f); place(sp, card, big ? -3 : -1.5, big ? 7 : 3.4, big ? 60f : -30f); });
                 part = 1;
                 return 16;
             }

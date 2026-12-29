@@ -468,5 +468,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 5.25d
+			y: 2.25d
+			width: 16.8d
+			height: 9.799999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/hard_mode.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

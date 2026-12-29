@@ -1,4 +1,6 @@
-# Safe, hard and cursed paths (7.67.0)
+# Safe, hard and cursed paths (7.67.0; after a boss only since 7.90.0)
+
+**7.90.0 (owner):** the question comes only on the stairs down from a boss floor, when the boss is dead; the next floor normally forms once the reward is taken, so it comes after it (whoever walks past the reward is asked too) ("Would you like to add a modification?"), and the choice lasts up to and with the next boss floor. Before the first boss nobody is asked. A hard path also gives +1 luck, +10 % melee damage and +2 armour, a cursed one +2, +20 % and +4, while it lasts and only inside the dungeon (luck raises the grade of gear in chests). Asked on every floor, for one floor, as before: `[noSkipping] pathsEveryFloor = true`.
 
 Step 2 of `docs/owner/dungeon_rework_2_plan.md`. On open stairs Veldanava's hall opens with the paths (`hall/HallServer.paths`): the chosen one leads down when the hall has closed, Esc stays on the floor until the player steps on the stairs again. With `noSkipping.pathHallScreen = false`, or for a player whose game cannot show it, the lines in chat are used: click one, or stand still for 15 seconds for the safe path. No choice on the way into or out of a boss floor (every 10th).
 

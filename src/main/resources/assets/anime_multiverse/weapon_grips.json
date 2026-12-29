@@ -1,6 +1,7 @@
 {
  "_doc": "assets/anime_multiverse/weapon_grips.json, written by tools/weapon_grip/grip_table.py (docs/weapon_grip.md): classOf = grip class of weapons weapon_classes.json does not list; points = grip point (mesh space) of the upgraded meshes; fractions = per-weapon grip fraction (share of the length from the butt)",
  "classOf": {
+  "black_sword_greed_staff_monster": "staff",
   "demon_slayer_sword": "greatsword",
   "djinn_weapon_agares": "longsword",
   "djinn_weapon_agares_dark": "longsword",

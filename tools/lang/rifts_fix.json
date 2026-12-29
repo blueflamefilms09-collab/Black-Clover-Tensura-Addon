@@ -1,5 +1,5 @@
 {
-  "message.anime_multiverse.mega.rift.hint": "[SYSTEM] A rift opened %s blocks to the %s. Walk into the tear, or right-click it, to step through; it closes in a few minutes.",
+  "message.anime_multiverse.mega.rift.hint": "[DUNGEON] A rift opened %s blocks to the %s. Walk into the tear, or right-click it, to step through; it closes in a few minutes.",
   "message.anime_multiverse.mega.rift.pocket.nodim": "The hidden realm has no ground to stand on: the dungeon's dimension is not loaded.",
   "message.anime_multiverse.mega.rift.shortcut.settled": "The tear steadies: it leads %s floors on.",
   "message.anime_multiverse.mega.rift.failed": "The tear shudders and lets go of you. (The error is in the server log.)",

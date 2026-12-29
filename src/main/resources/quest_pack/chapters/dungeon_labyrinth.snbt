@@ -507,5 +507,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 6.0d
+			y: 5.625d
+			width: 18.55d
+			height: 15.924999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/dungeon_labyrinth.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

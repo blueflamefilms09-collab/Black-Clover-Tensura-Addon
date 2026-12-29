@@ -27,7 +27,7 @@ public final class SkillIconIndex {
     public static final int MAX_OLD = 640;
     public static final String OLD_INDEX_RESOURCE = "/assets/anime_multiverse/skill_icons_old.json";
     /** The most icons the index may name (bounds the client's once-a-second check). */
-    public static final int MAX_STYLED = 256;
+    public static final int MAX_STYLED = 512;
     public static final int DEFAULT_FRAMETIME = 6;
     public static final String INDEX_RESOURCE = "/assets/anime_multiverse/skill_icons.json";
 

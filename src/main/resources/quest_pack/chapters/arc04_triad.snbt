@@ -173,14 +173,14 @@
 			shape: "octagon"
 			size: 1.5d
 			icon: {
-				id: "minecraft:barrier"
+				id: "minecraft:wither_skeleton_skull"
 			}
 			dependencies: ["20295F93FA69C162"]
 			tasks: [
 				{
 					id: "67E397F581298CAF"
 					type: "advancement"
-					advancement: "anime_multiverse:future/dark_triad_boss"
+					advancement: "anime_multiverse:arc/defeated_rades_spirito"
 					criterion: ""
 				}
 			]
@@ -232,5 +232,16 @@
 		}
 	]
 	quest_links: [ ]
-	images: [ ]
+	images: [
+		{
+			x: 3.75d
+			y: 1.5d
+			width: 13.299999999999999d
+			height: 8.049999999999999d
+			rotation: 0.0d
+			image: "anime_multiverse:textures/gui/quests/arc04_triad.png"
+			order: -1
+			position_locked: true
+		}
+	]
 }

@@ -1,6 +1,7 @@
 # djinn_weapon_barbatos_dark: the light weapon's model with a skin of its own (tools/blender/djinn/dark_weapons.py)
 place -0.29030 -0.29030 45.000 0.061702 -18.114
 gripxyz 0.000 0.000 0.000
+fpgrip 0 -3.47 0
 orient manual
 glow FFFFFF 0.1 0.7 1.0
 qn 0 -0.908 6.880 0.600 0.333 0.333 0.000 -0.000 1.000 -3.029 5.757 0.600 1.000 0.333 0.000 -0.000 1.000 -0.892 1.720 0.600 1.000 2.000 0.000 -0.000 1.000 1.229 2.843 0.600 0.333 2.000 0.000 -0.000 1.000

@@ -54,7 +54,7 @@ class DjinnDarkBudgetTest {
             assertTrue(s.ambientLayers().size() >= 8, id + ": ambient layers " + s.ambientLayers());
             assertTrue(s.animations().size() >= 6, id + ": idle animations " + s.animations());
             for (String k : UpgradeSpec.LAYER_KINDS) assertTrue(s.ambientLayers().contains(k), id + " lists " + k);
-            for (UpgradeSpec.Layer l : s.layers()) assertEquals("fx", l.particle(), id + ": layer " + l.kind() + " must use the mod's own particle");
+            for (UpgradeSpec.Layer l : s.layers()) assertEquals(java.util.List.of("djinn_weapon_zagan_dark", "djinn_weapon_barbatos_dark", "djinn_weapon_buer_dark").contains(id) ? "fx" : "anime_multiverse:mote", l.particle(), id + ": layer " + l.kind() + " must use the mod's own particle, leaves only for the plant Djinns");
         }
     }
 

@@ -323,7 +323,7 @@ public final class SaiyanManager {
                 if (e.isCanceled()) return;                              // dodged
             }
         }
-        if (src.is(DamageTypes.PLAYER_ATTACK) && src.getEntity() instanceof ServerPlayer hitter && src.getDirectEntity() == hitter) {
+        if ((src.is(DamageTypes.PLAYER_ATTACK) || SaiyanDamage.casting()) && src.getEntity() instanceof ServerPlayer hitter && src.getDirectEntity() == hitter) {
             SaiyanState s = SaiyanStore.peek(hitter);
             if (s != null && s.saiyan) SaiyanCombat.attack(e, hitter, s, runOf(hitter), hitter.level().getGameTime());
         }

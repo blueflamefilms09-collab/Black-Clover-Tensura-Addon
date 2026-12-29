@@ -95,7 +95,6 @@ Everything else is the mod's own trigger `anime_multiverse:event` (implemented i
 | `mega.rested` | ? | 1 | 1 | ? |
 | `mega.sector_cleared` | ? | 2 | 1, 3 | ? |
 | `mega.shadow` | ? | 1 | 1 | ? |
-| `mega.system_quest` | ? | 1 | 1 | ? |
 | `mega.wanderer_survived` | ? | 1 | 1 | ? |
 | `page.unlocked` | page id (e.g. thread_trap, paladin_conversion) | 64 | 1, 5, 10 | multiverse/MasteryPages when a page opens |
 | `paladin.converted` | - | 3 | 1, 5 | soul/Paladins |

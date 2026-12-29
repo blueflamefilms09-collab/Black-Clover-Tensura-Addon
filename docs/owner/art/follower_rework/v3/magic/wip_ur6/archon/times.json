@@ -1,0 +1,69 @@
+{
+ "archon_eye_of_the_tempest": {
+  "len": 112,
+  "hits": [
+   50,
+   86
+  ]
+ },
+ "archon_serpent_made_of_weather": {
+  "len": 86,
+  "hits": [
+   30,
+   46
+  ]
+ },
+ "archon_old_north_wind": {
+  "len": 80,
+  "hits": [
+   34,
+   56
+  ]
+ },
+ "archon_one_column_then_the_next": {
+  "len": 56,
+  "hits": [
+   16,
+   30
+  ]
+ },
+ "archon_it_rains_upwards": {
+  "len": 62,
+  "hits": [
+   18
+  ]
+ },
+ "archon_storm_kept_in_jars": {
+  "len": 48,
+  "hits": [
+   17,
+   27
+  ]
+ },
+ "archon_rainbow_out_of_turn": {
+  "len": 38,
+  "hits": [
+   7
+  ]
+ },
+ "archon_wool_of_the_golden_ram": {
+  "len": 60,
+  "hits": [
+   15
+  ]
+ },
+ "archon_a_windmill_no_hill": {
+  "len": 64,
+  "hits": [
+   22
+  ]
+ },
+ "archon_the_lyre_plays_itself": {
+  "len": 56,
+  "hits": [
+   16,
+   24,
+   32
+  ]
+ }
+}

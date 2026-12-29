@@ -12,7 +12,7 @@ import java.util.List;
 
 /**
  * Why: the Staff of the Dark Master, the weapon of Jean du Vix (3D mesh built in Blender, tools/blender/jean_staff.py): a necromancer's staff, held by the NPC in his main hand and usable by players
- * (a plain melee staff with engravings, WeaponEngravings, and a Better Combat file). No per-tick work, no packets, no state.
+ * (a plain melee staff with engravings, WeaponEngravings, and a Better Combat file). The player's moves (Spectre Call, Grave Chill) are in staffs.StaffMoves.
  */
 public class DarkMasterStaffItem extends SwordItem {
     public DarkMasterStaffItem() {
@@ -21,7 +21,14 @@ public class DarkMasterStaffItem extends SwordItem {
     }
 
     @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        var r = com.newuniverse.nusmp.staffs.StaffMoves.use(level, player, hand, "dark_master_staff");
+        return r != null ? r : super.use(level, player, hand);
+    }
+
+    @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.translatable("item.anime_multiverse.dark_master_staff.desc").withStyle(ChatFormatting.LIGHT_PURPLE));
+        com.newuniverse.nusmp.staffs.StaffMoves.tooltip("dark_master_staff", stack, tip);
     }
 }

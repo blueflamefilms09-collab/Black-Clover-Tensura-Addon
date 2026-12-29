@@ -229,40 +229,60 @@ final class HollowBMoves {
     }
 
     // ------------------------------------------------------------------ Gravity Well Mine
-    private static final float MZ = 8;
+    private static final float MZ = 8, WIDE = 4.25f;
     private static final float[] TICKS = {15, 20.5f, 25};
-    /** How high the cloth of the ground lies {@code r} from the mine. */
+    /** The rings of the ground that bends: three of turf, the others of star cloth; and the two knots of a fold. */
+    private static final float[] RINGS = {WIDE, 3.85f, 3.42f, 3.05f, 2.70f, 2.30f, 1.85f, 1.35f, 0.80f, 0.02f};
+    /** Its folds: 1 on a crest, -1 in a valley. They run inward and turn a little, like cloth pulled into a drain. */
+    private static float fold(float r, float a, float t) { float s = 0.55f * (WIDE - r) + 0.012f * t; return 0.62f * sin(9 * (a + 0.42f * s)) + 0.38f * sin(5 * (a - 0.10f) + 2.6f * s); }
+    /** How high the ground lies {@code r} from the mine: up to a soft rim, then down into the dent. */
     private static float cloth(float t, float r) {
-        float q = r / 4.1f, dent = smooth((t - 7) / 7) * (1 + 0.5f * smooth((t - 14) / 14)) * (1 - ease((t - 28.5f) / 2)), rim = (q - 0.60f) / 0.23f, h = 0.05f + 0.50f * dent * (float) Math.exp(-rim * rim);
-        float e = t - 28.5f; if (e > 0) { float up = 3.0f * ease(e / 2.2f) * (1 - smooth((e - 1.6f) / 7)), w = (q - clamp(e / 11) * 1.1f) / 0.16f; h += up * (float) Math.exp(-q * q / 0.055f) + 0.75f * (float) Math.exp(-w * w) * clamp(1 - e / 14) * clamp(e); }
-        return h * clamp((1.06f - q) * 6);
+        float q = r / WIDE, dent = smooth((t - 6.5f) / 8) * (1 + 0.35f * smooth((t - 14) / 14)) * (1 - ease((t - 28.5f) / 2)), rim = (q - 0.66f) / (q > 0.66f ? 0.17f : 0.27f), h = 0.04f + 0.74f * dent * (float) Math.exp(-rim * rim);
+        float e = t - 28.5f; if (e > 0) { float up = 2.5f * ease(e / 2.0f) * (1 - smooth((e - 1.8f) / 6)), w = (q - clamp(e / 11) * 1.1f) / 0.18f; h += up * (float) Math.exp(-q * q / 0.10f) + 0.70f * (float) Math.exp(-w * w) * clamp(1 - e / 14) * clamp(e); }
+        return h * clamp((1.0f - q) * 8);
     }
-    /** An iron ball with blunt silver horns comes down and sinks in; the ground dents round it like cloth with its lines bent, pebbles creep to it, it ticks three times, and the dent snaps up. */
+    private static float ground(float t, float r, float a) { return cloth(t, r) * (1 + 0.30f * fold(r, a, t) * smooth((WIDE - r) / 1.2f) * clamp(r / 1.2f)); }
+    /** An iron ball with blunt silver horns comes down and sinks in; the turf round it bends, tears and slides into a dent of dark star cloth that lies in soft folds; stars, sods and pebbles run in, it ticks three times, and the dent snaps up. */
     private static void mine(MagicMesh m, float t) {
         m.hold(MZ);
-        float in = clamp(t / 3), drop = clamp((t - 4) / 4), y = 2.6f + 0.12f * sin(t * 0.8f) - 2.2f * drop * drop - 0.28f * smooth((t - 8) / 6), beat = 0, blow = t - 28.5f;
+        float in = clamp(t / 3), drop = clamp((t - 4) / 4), y = 2.6f + 0.12f * sin(t * 0.8f) - 2.2f * drop * drop - 0.20f * smooth((t - 8) / 6), beat = 0, blow = t - 28.5f;
         for (float b : TICKS) beat = Math.max(beat, clamp((t - b) * 2) * clamp(1 - (t - b) / 3.2f));
-        float spread = 4.3f * ease((t - 6) / 7), left = 4.3f * (1 - smooth((t - 42) / 17));
-        if (t > 6 && left > 0.1f) for (int i = 0; i < 16; i++) for (int j = 0; j < 16; j++) {      // one square of the cloth for every square of the picture
-            float edge = Math.min(spread, left), x = (i - 7.5f) * 0.54f, z = (j - 7.5f) * 0.54f, r = (float) Math.sqrt(x * x + z * z); if (r > edge + 0.12f) continue;
-            float u = (i % 4) / 16f, v = (160 / 16f + j % 4) / 16f, w = 1 / 16f; int c = blend(0xFFB8A8D8, 0xFFFFFFFF, beat); if (blow > 0) c = blend(c, 0xFFFFFFFF, clamp(1 - blow / 6));
-            for (int k = 0; k < 4; k++) { float X = x + (k % 2 - 0.5f) * 0.54f, Z = z + (k / 2 - 0.5f) * 0.54f, d = (float) Math.sqrt(X * X + Z * Z), in2 = Math.min(1, edge / Math.max(0.01f, d)), pull = 1 - 0.16f * smooth((t - 8) / 8) * (blow > 0 ? 0 : 1) * (float) Math.exp(-(d - 1.3f) * (d - 1.3f)); X *= in2; Z *= in2; d *= in2; m.node(X * pull, cloth(t, d) * clamp((edge - d) * 3 + 0.05f) + 0.03f, MZ + Z * pull, u + w * (k % 2), v + w * (k / 2), c); }
-            m.net(KIT_HOLLOWB, false, 2);
+        float open = ease((t - 5.5f) / 9) * (1 - smooth((t - 41) / 14)), flash = blow > 0 ? clamp(1 - blow / 6) : 0;
+        if (open > 0.03f) for (int half = 0; half < 2; half++) for (int p = 0; p < 2; p++) {                 // two halves, so the strip of the picture ends where it begins; turf outside, star cloth inside
+            for (int i = p == 0 ? 0 : 2, last = p == 0 ? 2 : 9; i <= last; i++) for (int j = 0; j <= 14; j++) {
+                float a = PI * (half + j / 14f), r = RINGS[i] * open * (i == 2 ? 1 + 0.045f * sin(a * 11) + 0.03f * sin(a * 23) : i == 0 ? 1 + 0.05f * sin(a * 7) : 1), k = fold(r, a, t), h = ground(t, r, a), far = open < 1 ? smooth((open - 0.05f) * 3) : 1;
+                float side = 0.5f * (ground(t, r, a + 0.12f) - ground(t, r, a - 0.12f)) / Math.max(0.3f, 0.24f * r), slope = (cloth(t, r + 0.2f) - cloth(t, r - 0.2f)) / 0.4f, lit = 0.80f + 0.26f * k + 0.9f * side - 0.30f * slope * (sin(a) * -0.8f + cos(a) * 0.5f);
+                int c = p == 0 ? alpha(blend(0xFF000000, 0xFFFFFFE0, clamp(1.0f + 0.30f * (lit - 0.8f) - (i == 2 ? 0.30f : 0))), i == 0 ? 0 : 1) : blend(blend(0xFF141026, 0xFFF4ECFF, clamp(lit)), 0xFFFFFFFF, 0.5f * beat * clamp(1.2f - r / 2.2f) + 0.6f * flash);
+                float u, v;
+                if (p == 0) { u = (0.5f + 15.5f * (j % 2) * 0.96f + 16 * (i % 2)) / 256f; v = (112.5f + 15 * i) / 256f; } else { u = (64.5f + 95 * j / 14f) / 256f; v = (240.4f + 15.2f * (i - 2) / 7f) / 256f; }
+                m.node(cos(a) * r, h * far + 0.02f, MZ + sin(a) * r, u, v, c);
+            }
+            m.net(KIT_HOLLOWB, false, 15);
         }
-        if (blow < 0.8f) {
+        if (blow < 0.2f) {
             tumble(0.4f + t * 0.10f * (1 - drop), 0.2f * (1 - drop), 0); put(m, HollowBModels.MINE, 0, y, MZ, in * (1 + 0.07f * beat), 0.35f * beat, VIOLET, 0);
             m.halo(0, y, MZ, 0.7f, 1.7f * in + 0.8f * beat, alpha(VIOLET, 0.35f * in + 0.5f * beat));
             if (beat > 0) { star(m, 0, y + 0.75f, MZ, 0.9f * beat, 0, beat); }
         }
-        for (int i = 0, n = m.some(22, 12); i < n && t > 9 && blow < 0; i++) {     // pebbles creep to it
-            float f = clamp((t - 9 - 5 * rnd(i, 5)) / 17), a = i * 2.4f, r = mix(4.2f - rnd(i, 6), 0.75f, f * f), s = (0.16f + 0.16f * rnd(i, 7)) * clamp(f * 8); tumble(a, -f * 9, i);
-            put(m, i % 3 == 0 ? HollowBModels.STARSTONE : i % 3 == 1 ? HollowBModels.CLOD0 : HollowBModels.CLOD1, cos(a) * r, cloth(t, r) + s * 0.4f, MZ + sin(a) * r, s);
+        for (int i = 0; i < 11; i++) {                                             // torn sods lie over the edge of the dent and slip down it
+            float a = TAU * (i + 0.35f * rnd(i, 3)) / 11, g = smooth((t - 9 - 3 * rnd(i, 4)) / 4), slip = clamp((t - 12 - 5 * rnd(i, 5)) / 16), r = mix(3.55f, i % 3 == 0 ? 1.5f : 2.75f, slip * slip); if (g <= 0 || blow > 1) continue;
+            float tilt = -0.9f * (cloth(t, r - 0.5f) - cloth(t, r + 0.1f)); face(a + PI, tilt); put(m, i % 2 == 0 ? HollowBModels2.TURF0 : HollowBModels2.TURF1, sin(a) * (r + 0.35f), ground(t, r, PI * 0.5f - a) + 0.04f, MZ + cos(a) * (r + 0.35f), g * (0.85f + 0.3f * rnd(i, 6)));
         }
-        for (int i = 0, n = 9; i < n && t > 11 && blow < 0; i++) {                 // and the light of the place with them
-            float f = frac(t * 0.06f + i / 9f), a = i * 2.4f + f * 0.9f, r = 4.0f * (1 - f) + 0.4f, a2 = a + 0.14f, r2 = r - 0.55f; m.streak(RIBBON, true, cos(a) * r, cloth(t, r) + 0.10f, MZ + sin(a) * r, cos(a2) * r2 - cos(a) * r, cloth(t, r2) - cloth(t, r), sin(a2) * r2 - sin(a) * r, 0.12f, alpha(VIOLET, 0), alpha(LILAC, sin(PI * f)));
+        for (int i = 0, n = m.some(14, 8); i < n && t > 9 && blow < 0; i++) {     // pebbles and clods roll after them
+            float f = clamp((t - 9 - 5 * rnd(i, 5)) / 17), a = i * 2.4f + 0.7f * f * f, r = mix(4.1f - rnd(i, 6), 0.75f, f * f), s = (0.20f + 0.18f * rnd(i, 7)) * clamp(f * 8); tumble(a, -f * 9, i);
+            put(m, i % 3 == 0 ? HollowBModels.CLOD0 : HollowBModels2.PEBBLE, cos(a) * r, ground(t, r, a) + s * 0.4f, MZ + sin(a) * r, s);
+        }
+        for (int i = 0, n = m.some(6, 4); i < n && t > 10 && blow < 0; i++) {     // star dust is drawn in over the folds, long soft arms that turn
+            float a0 = TAU * i / n + t * 0.045f, on = smooth((t - 10) / 5) * clamp(-blow / 2);
+            for (int j = 0; j <= 8; j++) { float q = j / 8f, r = mix(3.5f, 0.55f, q), a = a0 + 1.5f * q * q; m.point(cos(a) * r, ground(t, r, a) + 0.13f, MZ + sin(a) * r, 0.34f * sin(PI * clamp(0.08f + 0.88f * q)), alpha(i % 2 == 0 ? VIOLET : 0xFF6E5AD8, 0.75f * on * sin(PI * clamp(q * 0.9f + 0.05f)))); }
+            m.ribbon(SMOKE, false, 1.0f, -t * 0.05f);
+        }
+        for (int i = 0, n = m.some(20, 10); i < n && t > 9 && blow < 0; i++) {     // and its stars with it
+            float f = frac(t * 0.045f + i * 0.618f), a = i * 2.4f + 1.4f * f * f, r = mix(3.4f, 0.5f, f), on = sin(PI * f) * smooth((t - 9) / 4); m.sprite(SPARK, true, cos(a) * r, ground(t, r, a) + 0.14f, MZ + sin(a) * r, 0.17f + 0.20f * rnd(i, 9) * (1 + beat), a, alpha(i % 4 == 0 ? GOLD : PALE, on));
         }
         if (blow > 0) {
-            float e = clamp(blow / 20); rubble(m, HollowBModels.CLOD0, HollowBModels.CLOD1, 5, 0, 0.6f, MZ, 0.6f, 4.0f, 3.4f, 0.85f, 16, blow / 21);
+            float e = clamp(blow / 20); rubble(m, HollowBModels.CLOD0, HollowBModels2.PEBBLE, 5, 0, 0.6f, MZ, 0.6f, 4.0f, 3.4f, 0.85f, 16, blow / 21);
+            for (int i = 0; i < 9 && blow < 15; i++) { float g = blow / 15, a = TAU * i / 9 + 0.3f, r = 1.4f + 3.2f * ease(g); tumble(a, 7 * g, 2 * g + i); put(m, i % 2 == 0 ? HollowBModels2.TURF0 : HollowBModels2.TURF1, sin(a) * r, 0.3f + (3.4f + 1.4f * rnd(i, 2)) * 4 * g * (1 - g) * 0.8f, MZ + cos(a) * r, 1.05f * clamp((1 - g) * 5)); }
             float f = clamp(1 - blow / 6); star(m, 0, 2.6f, MZ, 3.2f * f, 0.4f, f); m.halo(0, 2.2f, MZ, 0.5f, 4.2f * f, alpha(VIOLET, 0.8f * f));
             for (int i = 0, n = m.some(12, 8); i < n && blow < 12; i++) {           // violet weight that shoots up with the cone and opens
                 float a = TAU * i / n + 0.2f * rnd(i, 8), g = ease(blow / 5), k = clamp(1 - blow / 12); for (int j = 0; j <= 4; j++) { float q = j / 4f, r = 0.35f + (0.6f + 1.7f * g) * q * q, h = (3.4f + 1.2f * rnd(i, 9)) * g * q; m.point(cos(a) * r, 0.2f + h, MZ + sin(a) * r, 0.34f * sin(PI * clamp(0.12f + 0.8f * q)), alpha(q > 0.6f ? LILAC : VIOLET, k * (1 - 0.4f * q))); }
@@ -273,7 +293,6 @@ final class HollowBMoves {
         }
         m.hold(-1);
     }
-
     // ------------------------------------------------------------------ Constellation Seal
     /** The stars of the crane, in its own directions: head, neck, breast, tail; then of the left wing along its two joints. */
     private static final float[] BODY = {0, 2.24f, 2.7f, 0, 2.30f, 1.85f, 0, 1.15f, 1.65f, 0, 0.32f, 1.1f, 0, 0.1f, 0, 0, 0.0f, -1.1f, 0, 0, -2.2f};
@@ -474,11 +493,22 @@ final class HollowBMoves {
             float z = 2.4f + 2.6f * i, o0 = lid(t, i, 0), o1 = lid(t, i, 1), o = Math.min(o0, o1); if (o0 <= 0 && o1 <= 0) continue;
             for (int s = 0; s < 2; s++) {
                 float th = (s == 0 ? o0 : o1) * (1.02f + 0.42f * (rnd(i * 2 + s, 5) - 0.5f)) + (t < 40 ? 0.012f * sin(t * 1.7f + i * 2 + s) * o : 0), c = cos(th), d = sin(th), q = s == 0 ? 1 : -1; if (th <= 0.004f) continue;
-                axes(-q * c, d, 0, q * d, c, 0); put(m, (i + s) % 3 == 0 ? HollowBModels.SLAB0 : (i + s) % 3 == 1 ? HollowBModels.SLAB1 : HollowBModels.SLAB2, q * 2.72f, 0.03f, z, 0.99f + 0.10f * (rnd(i + 9 * s, 6) - 0.5f));
+                axes(-q * c, d, 0, q * d, c, 0); Props.thing(m, KIT_HOLLOWB, (i + s) % 3 == 0 ? HollowBModels.SLAB0 : (i + s) % 3 == 1 ? HollowBModels.SLAB1 : HollowBModels.SLAB2, q * 2.72f, 0.03f, z, ux, uy, uz, sx, sy, sz, 0.99f + 0.10f * (rnd(i + 9 * s, 6) - 0.5f), -99, 99, 1, 0, 0, 0);
             }
             float slam = t - 48 - 1.35f * i; if (slam > 0 && slam < 7) for (int k = 0; k < 3; k++) puff(m, k + i, t, (k - 1) * 1.8f, 0.2f + 0.08f * slam, z, 0.45f + 0.08f * slam, k == 1 ? AMBER : DUST, 0.6f * (1 - slam / 7));
         }
+        for (int s = 0; s < 2; s++) for (int p = 0; p < 2; p++) {                                                        // the lips of the wound burn white-gold
+            float q = s == 0 ? 1 : -1; for (int i = 0; i <= ROWS * 2; i++) { int k = Math.min(ROWS - 1, i / 2); float o = lid(t, k, s), th = o * (1.02f + 0.42f * (rnd(k * 2 + s, 5) - 0.5f)), l = 2.36f + 0.14f * sin(i * 2.7f + s); m.point(q * (2.72f - l * cos(th)), 0.08f + l * sin(th), 1.1f + 1.3f * i, p == 0 ? 0.34f : 0.10f, alpha(p == 0 ? AMBER : CREAM, clamp(o * 3) * (p == 0 ? 0.6f : 0.95f) * (i == 0 || i == ROWS * 2 ? 0 : 1))); } m.ribbon(SOFT, true, 0, 0.5f);
+        }
         river(m, t);
+        // the light that was under the field: white-gold curtains shoot up out of the crack behind its running tip, sink, and glow on until it shuts
+        float glow = smooth((t - 7) / 3) * (1 - smooth((t - 44) / 9)), jet = (float) Math.exp(-Math.max(0, t - 12) * 0.10f);
+        if (glow > 0) for (int p = 0; p < 3; p++) {                                                                       // tall enough to stand well over the slabs from the side; the two outer ones are solid gold, so they also show in daylight
+            for (int i = 0; i <= 26; i++) { float z = 1.2f + 22.6f * i / 26f, came = clamp((far - z) / 3) * smooth(Math.min(i, 26 - i) / 3f + 0.02f), h = came * (3.9f + 1.7f * jet + (1.3f + 1.2f * jet) * sin(i * 1.15f + t * 0.22f + p * 2.1f) * sin(i * 0.43f - t * 0.13f + p)) * (1 - smooth((t - 42 - i * 0.2f) / 8)), x = 0.55f * (p - 1) + 0.18f * sin(i * 1.7f + p); for (int j = 0; j < 4; j++) { float f = j / 3f; m.node(x * (1 + 0.8f * f) + 0.30f * f * sin(i * 0.9f + t * 0.2f), 0.02f + h * f, z, p == 1 ? 0.03f + 0.94f * (0.5f + 0.5f * sin(i * 0.62f - t * 0.05f)) : 0.5f, p == 1 ? 1 - f : 0.5f, alpha(p == 1 ? (j < 2 ? GOLD : AMBER) : j == 0 ? CREAM : j == 1 ? 0xFFFFDC7A : j == 2 ? GOLD : AMBER, glow * came * (j == 3 ? 0 : p == 1 ? 0.62f : j == 0 ? 0.80f : j == 1 ? 0.62f : 0.38f))); } }
+            m.net(p == 1 ? AURORA : SOFT, p == 1, 4);
+        }
+        float tip = clamp((t - 6) / 7); if (tip > 0 && t < 17) { float left = 1 - smooth((t - 12.5f) / 4); m.light(0, 0.7f, Math.min(far, 24), 1.9f, CREAM, left); for (int i = 0; i < 12; i++) { float a = 3.1416f * (i + 0.5f) / 12, l = 1.6f + 1.8f * rnd(i, 81); m.streak(STREAK, true, 0, 0.2f, Math.min(far, 24), cos(a) * l * 0.8f, sin(a) * l, -0.8f, 0.13f, alpha(PALE, left), alpha(GOLD, 0)); } }
+        for (int i = 0, n = m.some(20, 10); i < n && glow > 0; i++) { float z = 1.6f + 21.5f * rnd(i, 82), f = frac(t * 0.045f + rnd(i, 83)); if (z > far) continue; m.sprite(SPARK, true, 1.5f * (rnd(i, 84) - 0.5f) + 0.3f * sin(f * 6 + i), 0.3f + 4.2f * f, z, 0.30f * (1 - 0.6f * f), i, alpha(i % 3 == 0 ? LILAC : CREAM, glow * sin(3.1416f * f))); }
     }
     /** The river of stars in the open lane: a dark deep, bands of gold that flow away from her, white threads in the middle, light that stands up out of it, stars that ride on it. */
     private static void river(MagicMesh m, float t) {

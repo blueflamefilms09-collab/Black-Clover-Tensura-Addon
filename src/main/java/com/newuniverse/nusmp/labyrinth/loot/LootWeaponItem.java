@@ -75,6 +75,12 @@ public class LootWeaponItem extends Item implements LootGear {
     static int depthOf(Level level, Entity holder) { return MegaDungeon.in(level) ? Math.abs(MegaDungeon.floorAt(level, holder.blockPosition())) : 0; }
 
     @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        var r = com.newuniverse.nusmp.staffs.StaffMoves.use(level, player, hand, def.id());  // null for every dropped weapon but the Wisp Staff
+        return r != null ? r : super.use(level, player, hand);
+    }
+
+    @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
         return true;
@@ -83,6 +89,7 @@ public class LootWeaponItem extends Item implements LootGear {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.translatableWithFallback("item.anime_multiverse." + def.id() + ".lore", def.lore()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        com.newuniverse.nusmp.staffs.StaffMoves.tooltip(def.id(), stack, tip);
         GearTooltip.gear(stack, this, tip);
     }
 }

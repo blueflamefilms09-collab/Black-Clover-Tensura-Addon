@@ -65,5 +65,7 @@
   "anime_multiverse.skill.untapped_reserve": "Untapped Reserve",
   "anime_multiverse.skill.untapped_reserve.description": "Passive, always on. Below half health you take 25% less damage.",
   "anime_multiverse.skill.beast_awakening": "Beast Awakening",
-  "anime_multiverse.skill.beast_awakening.description": "Passive, always on. Below 30% health you deal 50% more damage."
+  "anime_multiverse.skill.beast_awakening.description": "Passive, always on. Below 30% health you deal 50% more damage.",
+  "death.attack.anime_multiverse.saiyan_ki": "%1$s was blown away by %2$s's Ki",
+  "death.attack.anime_multiverse.saiyan_ki.item": "%1$s was blown away by %2$s's Ki"
 }

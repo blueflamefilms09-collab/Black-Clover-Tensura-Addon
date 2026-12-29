@@ -1,5 +1,124 @@
 # Changelog
 
+## 7.91.0: character contracts, painted quest book, six new monsters
+
+### Characters
+- **NEW:** shift + right-click a story character for their contract: a notice with their portrait, what you need (grimoire, magic, item or skill, each shown as met or missing), the goal, the reward and a wax seal to press. 36 characters have one. It works with or without FTB Quests and is the only way to take them. Ordinary right-click talks as before.
+- **NEW:** 36 advancements (one per contract) and a quest book chapter, "Contracts", that completes only when a contract is handed in.
+- Off: game rule `animeMultiverseNpcQuests false`. Admins: `/multiverse npcquest status | open <character> | complete <character> | reset <character>`.
+
+### Quest book
+- **NEW:** every chapter has its own painted picture. The Black Clover story is in its own sections (Clover Kingdom, Eye of the Midnight Sun, Spade Kingdom and Devils).
+- **REPLACED:** the "Awaiting the boss" quests of the story arcs: each names the boss that is in the game. Progress is kept. Get it with `/anime_multiverse quests update`.
+
+### Dungeon
+- **NEW:** six monsters with their own bodies and moves on floors 21 to 50: Warcamp Orc, Marsh Lizardman, Oathless Knight, Censer Cultist, Runestone Golem, Lantern Bat. Two advancements. They take the place of six look-alikes; `foundry.newMonsters = false` (server) brings the older ones back.
+- Made by script (models and contract window art), not in Blockbench or Blender.
+
+### Djinn
+- **NEW:** every Dark Djinn has its own entrance for the Half and Full Equip (23 use their light Djinn's moves, 13 are new moves).
+- **REPLACED:** the one shared dark entrance, and the white stars and bubbles of the dark weapons: small motes in the Djinn's colour (Zagan, Barbatos and Buer keep their leaves).
+- **CHANGED:** rukh birds fade out right before the camera.
+
+## 7.90.0: no more point system, one question per boss, wings that fly
+
+### Dungeon
+- **REMOVED (owner):** the System: its window, floor quests, stat points, both screens and its three keys. The floor report, the pop-up lines and the Shadow Cores players own stay. Old worlds load.
+- **CHANGED:** the path question no longer comes on every floor. It comes once, on the stairs down after a boss, when you have your reward: "Would you like to add a modification?" It lasts up to the next boss. On every floor as before: `pathsEveryFloor = true`.
+- **NEW:** a hard path also gives +1 luck, +10 % melee damage and +2 armour; a cursed one +2 luck, +20 % and +4. The penalties stay as they were.
+
+### Armour
+- **NEW:** armour with wings flies: Lucifero's, Emberwing, First Dawn and Primordial Dragon. At first at 40 % speed for 10 seconds; three upgrades at an anvil (Phantom Membranes, Breeze Rods, an Elytra) end at 90 % without a limit. Real flying races stay faster. Off: `wing-flight-server.toml`.
+- **NEW:** two advancements, "Borrowed Wings" and "Older Than the Sky".
+- Admins: `/multiverse wings status | level <0-3> | rest`, `/multiverse mega path status | set | clear`, `/multiverse mega system floor | core give | minions clear`.
+
+## 7.89.0: all 47 Gacha cards can be called, stronger Saiyans
+
+### Gacha followers
+- **NEW:** the last twelve cards have skills, so no card says "Coming soon" any more. SSSR: Abyss Harpooner, Stormcaller Regent, Phoenix Vestal, Obsidian Juggernaut, Shadow Ronin, Starforge Artificer. UR: Dragonbane Templar, Tempest Archon, Verdant Oracle, Nightfall Huntress, Titan of Ash, Celestial Lancer. 120 attacks with models, effects and sounds of their own, 174 icons, twelve advancements.
+- **NEW:** followers look after themselves: they defend you and themselves, heal, eat, fall back when badly hurt (tanks never) and swim. Off: `followerWits = false` (server).
+- **REPLACED (body):** Primordial Dragon is a four-legged dragon and Fenrir a giant wolf, both walking, resting and fighting like animals. Moves, damage, names and hitbox stay. The two-legged bodies: `followers.animalForms = false`.
+- **REPLACED (looks and sounds):** 60 more attacks of Heavenpiercer, Primordial Dragon and The Last Bulwark have effects of their own, and about twenty weak ones were drawn again. The first effects: `followers.newEffects = false`.
+- **CHANGED:** boosts, wards and holding moves of followers last longer, by rarity: from 30 seconds (SR) to about two minutes (SUR); before 2 to 15 seconds. Strong ones half as long. As before: `followerLongBuffs = false` (server).
+- Admins: `/multiverse gacha card <player> <card>`, `/multiverse gacha effect <move>`, `/multiverse gacha health <player> <percent>`.
+
+### Saiyans
+- **NEW:** Ki is its own kind of damage: it ignores armour, is not magic and has its own death message. As before: `kiDamageType = false`.
+- **FIXED:** Ki moves did nothing to calm creatures (animals, villagers, golems, target dummies). Pets, summons, team mates and creatures in protected places stay safe.
+- **FIXED:** a new Saiyan could not use the moves: the first press now wakes the Ki, and a signature move costs at most a quarter of the aura. Silver Kamehameha, Hakai and Special Beam Cannon now grow with strength and form.
+- **CHANGED:** forms count in fights between players, never past 40 % of the other's health with one press. A whole held Ki Wave keeps to that limit too. As before: `formsInPvp = false`.
+- Admins: `/saiyan transform <player> <form|base>`. All settings: `config/anime_multiverse/saiyan_races.toml`.
+
+### Djinns
+- **FIXED:** the last 13 light Djinns no longer have hand sparks piling up over the chest. Their other effects stay.
+
+## 7.88.0: the kingdoms' and Lucifero's armours, dark Djinn armour, fair Saiyan fights
+
+### Armour
+- **REPLACED (looks and icons):** the Junior and Senior Magic Knight robes and the Heart Kingdom, Diamond Mage, Spade War and Devil-bound outfits look as in Black Clover, on players, mobs and armour stands. Names, ids, bonuses and engravings stay. The old look: `robes.squadLook = false` in `flatprops-client.toml`.
+- **REPLACED (look and icons):** Lucifero's armour looks like Lucifero: pale skin with dark creases, four ringed horns, long white hair, a torn black waistcloth and four folded bat wings. Numbers and drops stay; the same switch brings the old look back.
+- **NEW:** these six sets can be crafted (they had no recipe), in the shapes of the other robes: gray wool + book, white wool + the Junior piece, lime wool + glistering melon, black wool + diamond, blue wool + netherite scrap, gray wool + echo shard.
+- **NEW:** one advancement, "Beyond the Clover Kingdom" (The Squads).
+- **FIXED:** the boot cuffs that showed through the sides of the Magic Emperor's robe, and the legs that showed through its long back while walking (the lower back now walks with the legs).
+
+### Relics
+- **NEW:** while Twilight Healing is cast, the black staff turns into a demon arm for 3 seconds. Off: `staffs.newMoves`. Admins: hold the staff, `/multiverse staffs show twilight`.
+
+### Djinn
+- **REPLACED:** all 36 Dark Djinns wear dark armour on the new models. The old ones: `djinnBlockyArmour` / `djinnLookClassic`.
+
+### Saiyan
+- **FIXED:** Ki moves did no damage to other players; Saiyan bonuses passed the 40 % limit between players; Meteor Rush could kill a healthy player with one press. `/skilltest` cooldowns and refill cover Saiyan waits and stamina.
+
+### Black Cat
+- One hint more in the quest "Two as One". A server that has the quest book already: `/anime_multiverse quests update` (nothing else: a bare `/ftbquests reload` after it can pay rewards twice).
+
+## 7.87.0: sew your own cloak
+
+### Armour
+- **NEW:** the Cloak Table (string, wool, planks). Six shapes, four patterns, five collars, five clasps, 16 dyes for cloth, trim, lining and thread, and a badge you draw yourself or pick from eight. 8 wool, 4 string and the dyes make a cloak; a cloak in your hand can be changed later.
+- **NEW:** up to three cores or rare monster parts go into a cloak, and each gives it a passive effect: Spirit Cores, Devil Cores, Boss Cores, Mana Cores, the slime, golem and shadow cores, and Tensura's daemon core, Charybdis scale, unicorn horn and others. The full list: `docs/owner/cloaks.md`.
+- **NEW:** a cloak place in Curios, so a cloak goes over any armour. Cloaks also hang on armour stands. Sneak + right-click puts the hood up or down.
+- **NEW:** two advancements (The Squads).
+- Settings: `anime_multiverse/cloak-server.toml` (price, number and strength of cores, off), `robes.ownCloaks` in `flatprops-client.toml` (do not show them).
+- Admins: `/multiverse cloak <players> [1-6] [cores]`, `/multiverse menu cloak_table`.
+- Cost: at most 12 boxes a wearer, one look a second per player, one small packet per sewing.
+
+## 7.86.0: the Magic Knight robes as in Black Clover, one for every squad
+
+### Armour
+- **REPLACED (look only):** the robes of Black Bull, Golden Dawn, Silver Eagle, Crimson Lion and Coral Peacock are drawn after the series: short robes over plain clothes, the hood down the back, no horns or other headgear. The head piece pulls the hood up; Silver Eagle and Crimson Lion have no hood, so theirs shows nothing. New icons.
+- **NEW:** the robes of Blue Rose, Green Mantis, Purple Orca and Aqua Deer, and the robes of Asta, Noelle, Vangeance, Nozel, Fuegoleon, Charlotte, Jack the Ripper and the Magic Emperor: 12 sets, 48 pieces, each with set bonuses and engravings.
+- **NEW:** recipes for all 17 sets, three advancements (The Squads).
+- **FIXED:** a robe on an armour stand or a mob looks like the robe on a player.
+- **FIXED:** the Boss Core armours and the Trophy Plate drew a second, plain suit over their own 3D armour, which made them look too big.
+- **FIXED:** armour stands show the 3D armour (Boss Core, Drakescale, Shadowsteel, Trophy Plate, Saiyan alloy, Lucifero and the others) instead of a plain suit, up to 32 blocks away.
+- **FIXED:** the boots of the 48 class armours and outfits had the same recipe as the hood, so only one of the two could be made. Boots are now made with the open side up.
+- **KEPT:** ids, armour and bonuses of the five older robes. Their look of before: `robes.squadLook` off in `anime_multiverse/flatprops-client.toml`.
+- Admins: `/classarmour give <player> <robe id|robes>`.
+- Cost: under 70 boxes for a whole set, nothing per tick beyond the once-a-second look at the robe that was there, no packets.
+
+## 7.85.0: the Black Cat's own quest page, Djinn weapons held where you can see them
+
+### Black Cat
+- **NEW:** a chapter "The Black Cat" in the quest book, the last one of The Journey: 18 quests for the start, the six ranks, six race skills, Black Thunder, Death's Edge and the sword bond, on a painted page of its own. It uses the advancements that exist.
+- **FIXED:** a rank passed within two seconds, or set by an admin, never gave its advancement. Being at a rank now also counts the ranks below it, once each.
+- Servers that already installed the quest book: `/anime_multiverse quests update` (nothing else: a bare `/ftbquests reload` after it can pay rewards twice).
+- Cost: at most 9 small checks per Black Cat every 2 seconds, no new packets.
+
+### Djinns
+- **REPLACED (first person only):** 20 more Djinn weapons, light and dark, are held higher, with the fist closed round the grip like the 17 custom ones. Their old looks follow. Models, damage, reach, price, cooldowns and the third-person hold are as before.
+
+## 7.84.0: the staffs have moves of their own
+
+### Relics
+- **NEW:** moves for five staffs that had none. Wisp Staff: Wisp Light. Cantor's Cinderstaff: Ash Hymn. Emberwake Staff: Ember Wake. Staff of the Dark Master: Spectre Call, sneaking: Grave Chill. Hollow Sovereign's Sceptre: Soul Harvest (kills store up to 5 souls, use throws one).
+- **REPLACED:** the Staff of the Magi fights like Aladdin: Har-Har Rasas, Borg and Har-Har Infigar take the place of Retributive Strike, Spell Turning and Arcane Tempest, with the same keys, damage, cooldown, cost and uses. The strike sets foes on fire for 4 s and no longer weakens them. The sparks of the birch wand and the oak staff are drawn anew.
+- **NEW:** effects for the moves of the Staff of the Apprentice, Paradox, Catstaff and the Greed staff on top of their old ones, 16 sounds made by us, three advancements.
+- **KEPT:** every other staff move and number. `newMoves` in `anime_multiverse/staffs-server.toml` off brings the old behaviour back.
+- Admins: `/multiverse staffs reset <player>`, `souls <player> <0-5>`, `cast <player> <move>`, `show <effect>`.
+- Cost: at most 16 spectre calls and 32 embers on the whole server, one packet for an effect (Rasas and Infigar at most 8), under 100 quads an effect.
+
 ## 7.83.0: six painted legends, a lost Saiyan tail is gone for everyone
 
 ### Grimoires
