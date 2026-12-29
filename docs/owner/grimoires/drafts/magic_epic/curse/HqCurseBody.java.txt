@@ -1,0 +1,64 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** The bodies of Curse Magic: the caster with bare hands, and the ones who are cursed. Six turned boxes each, so that writing can lie on their skin. Feet at 0, blocks. */
+public final class HqCurseBody {
+    private HqCurseBody() {}
+    public static final int HEAD = 0, CHEST = 1, ARM_R = 2, ARM_L = 3, LEG_R = 4, LEG_L = 5;
+    /** One body of this moment: for each part its joint, the way it hangs, its right side, and its size (wide, long, deep). */
+    public static final class Man {
+        public final float[][] at = new float[6][3], down = new float[6][3], side = new float[6][3], size = {{.5f, .5f, .5f}, {.5f, .75f, .25f}, {.25f, .75f, .25f}, {.25f, .75f, .25f}, {.25f, .75f, .25f}, {.25f, .75f, .25f}};
+        public float hips;
+    }
+    public static final Man ME = new Man(), FOE = new Man();
+    private static void unit(float[] o, float x, float y, float z) { float l = Math.max(1e-4f, (float) Math.sqrt(x * x + y * y + z * z)); o[0] = x / l; o[1] = y / l; o[2] = z / l; }
+    /** The side of a box that hangs along d, as close to s as it goes. */
+    private static void square(float[] o, float sx, float sy, float sz, float[] d) { float k = sx * d[0] + sy * d[1] + sz * d[2], x = sx - d[0] * k, y = sy - d[1] * k, z = sz - d[2] * k; if (x * x + y * y + z * z < .02f) unit(o, d[1], -d[0], .01f); else unit(o, x, y, z); }
+    // right arm x y z, left arm x y z, lean, turn of the shoulders, front leg, back leg, nod of the head, tilt of the head
+    static final float[] V = new float[12];
+    /** Puts the parts together from V, at X, Y, Z, looking along the angle a (0 = +x). */
+    static void build(Man b, float X, float Y, float Z, float a) {
+        float lean = V[6], yaw = V[7], y0 = .75f * Math.min(cos(V[8]), cos(V[9])), nx = .75f * sin(lean), ny = y0 + .75f * cos(lean), sx = -sin(yaw), sz = cos(yaw), nod = lean * .35f + V[10]; b.hips = y0;
+        unit(b.down[CHEST], -sin(lean), -cos(lean), 0); square(b.side[CHEST], sx, 0, sz, b.down[CHEST]); b.at[CHEST][0] = nx; b.at[CHEST][1] = ny; b.at[CHEST][2] = 0;
+        unit(b.down[HEAD], -sin(nod), -cos(nod), -V[11]); square(b.side[HEAD], sx * .35f, 0, sz, b.down[HEAD]); for (int c = 0; c < 3; c++) b.at[HEAD][c] = b.at[CHEST][c] - .5f * b.down[HEAD][c];
+        for (int s = 0; s < 2; s++) { float e = s == 0 ? .375f : -.375f; float[] o = b.at[ARM_R + s]; o[0] = nx - .09f * sin(lean) + sx * e; o[1] = ny - .09f * cos(lean); o[2] = sz * e; unit(b.down[ARM_R + s], V[s * 3], V[s * 3 + 1], V[s * 3 + 2]); square(b.side[ARM_R + s], sx, 0, sz, b.down[ARM_R + s]);
+            float hx = -sin(yaw * .4f), hz = cos(yaw * .4f), g = s == 0 ? .125f : -.125f, l = s == 0 ? V[8] : -V[9]; o = b.at[LEG_R + s]; o[0] = hx * g; o[1] = y0; o[2] = hz * g; unit(b.down[LEG_R + s], sin(l), -cos(l), s == 0 ? .05f : -.05f); square(b.side[LEG_R + s], 0, 0, 1, b.down[LEG_R + s]); }
+        float ca = cos(a), sa = sin(a); for (int i = 0; i < 6; i++) { turn(b.at[i], ca, sa); turn(b.down[i], ca, sa); turn(b.side[i], ca, sa); b.at[i][0] += X; b.at[i][1] += Y; b.at[i][2] += Z; }
+    }
+    private static void turn(float[] v, float ca, float sa) { float x = v[0]; v[0] = x * ca - v[2] * sa; v[2] = x * sa + v[2] * ca; }
+
+    // tick, how (0 smooth, 1 thrown and settling, 2 faster and faster), then the twelve numbers of V
+    private static final float[] REST = {.06f, -1, .10f, .06f, -1, -.10f, 0, 0, .04f, .04f, 0, 0};
+    private static final float[][] HEX = {
+        {0, 0, .06f, -1, .10f, .06f, -1, -.10f, 0, 0, .04f, .04f, 0, 0}, {2.6f, 0, .60f, .16f, -.36f, .10f, -.95f, -.25f, .22f, .42f, .30f, .28f, .22f, .16f}, {4.4f, 0, .62f, .18f, -.36f, .10f, -.95f, -.28f, .28f, .46f, .34f, .32f, .26f, .20f},      // the hand beside the mouth, one word behind it
+        {6.2f, 1, .96f, .02f, .10f, -.25f, -.92f, -.30f, .16f, -.10f, .40f, .36f, .02f, .0f}, {13, 0, .95f, .06f, .12f, -.22f, -.94f, -.28f, .12f, -.06f, .36f, .33f, .04f, .06f}, {15, 1, .60f, -.55f, .05f, -.05f, -.98f, -.20f, .20f, .22f, .34f, .32f, .18f, .16f},      // the open hand after it; then he draws the word shut
+        {24, 0, .52f, -.66f, .05f, .0f, -.98f, -.18f, .12f, .16f, .24f, .24f, .14f, .18f}, {36, 0, .06f, -1, .10f, .06f, -1, -.10f, 0, 0, .04f, .04f, 0, 0}},
+    NEXT = {
+        {0, 0, .06f, -1, .10f, .06f, -1, -.10f, 0, 0, .04f, .04f, 0, 0}, {5, 0, .80f, -.30f, .12f, .10f, -.92f, -.30f, .04f, .18f, .16f, .20f, .05f, .10f}, {11, 0, .92f, -.20f, .10f, .55f, -.55f, .42f, .10f, .24f, .24f, .26f, .06f, .14f},      // he holds out his palm, the other hand closes round his own wrist
+        {60, 0, .90f, -.24f, .10f, .56f, -.55f, .44f, .06f, .22f, .22f, .26f, .10f, .12f}, {110, 0, .92f, -.20f, .10f, .55f, -.55f, .42f, .10f, .24f, .24f, .26f, .06f, .14f}, {114, 1, .55f, -.80f, .35f, .25f, -.90f, -.10f, -.05f, .05f, .14f, .20f, -.04f, .0f}, {126, 0, .06f, -1, .10f, .06f, -1, -.10f, 0, 0, .04f, .04f, 0, 0}},
+    PLAGUE = {
+        {0, 0, .06f, -1, .10f, .06f, -1, -.10f, 0, 0, .04f, .04f, 0, 0}, {4, 0, .55f, .42f, -.40f, .05f, -.95f, -.25f, -.06f, .20f, .20f, .22f, -.12f, .10f}, {6.2f, 0, .50f, .60f, -.36f, .0f, -.95f, -.30f, -.10f, .24f, .24f, .26f, -.16f, .12f},      // the palm over his own face, as if he took it off
+        {8, 1, .34f, -.94f, .06f, -.35f, -.60f, -.70f, .74f, .20f, 1.12f, 1.16f, .20f, .0f}, {104, 0, .32f, -.95f, .05f, .20f, -.96f, -.18f, .70f, .16f, 1.10f, 1.15f, .30f, .06f}, {122, 0, .06f, -1, .10f, .06f, -1, -.10f, 0, 0, .04f, .04f, 0, 0}};      // down on one knee, the palm into the grass
+    private static float soft(float x) { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); }
+    private static float sway(float x) { x = Math.max(0, x); return x > 6 ? 1 : 1 - (float) Math.exp(-3.4f * x) * cos(4 * x); }
+    /** The caster of this tick. */
+    public static void pose(String page, float t) {
+        float[][] K = page.equals("withering_hex") ? HEX : page.equals("curse_workers_neighbor") ? NEXT : PLAGUE; int i = 0; while (i < K.length - 2 && K[i + 1][0] <= t) i++; float[] a = K[i], b = K[i + 1]; float x = clamp((t - a[0]) / (b[0] - a[0])), q = b[1] == 1 ? x * x * (3 - 2 * x) : b[1] == 2 ? x * x : soft(x), over = a[1] == 1 && i > 0 ? .18f * (1 - sway((t - a[0]) / 1.6f)) : 0;
+        for (int c = 0; c < 12; c++) V[c] = mix(a[c + 2], b[c + 2], q) + (over != 0 && c > 5 ? over * (a[c + 2] - K[i - 1][c + 2]) : 0);
+        if (page.equals("curse_workers_neighbor")) { float s = swallow(t); V[1] -= .22f * s; V[6] += .10f * s; V[10] += .16f * s; }
+        else V[6] += .012f * sin(t * .35f);
+        build(ME, 0, 0, 0, 0);
+    }
+    /** The beat of the neighbour: every twenty ticks something goes down. */
+    static float swallow(float t) { float b = frac(t / 20); return t < 19 || t > 112 ? 0 : smooth(b / .06f) * (1 - smooth((b - .06f) / .22f)); }
+    static final float[] FX = {8.2f, 6.4f, 10.5f}, FZ = {-.6f, 3.4f, -4.6f};
+    /** The cursed of this tick, who = 0, 1, 2. len = how far away the first one stands. */
+    public static void foe(String page, float t, int who, float len) {
+        System.arraycopy(REST, 0, V, 0, 12); float X = len, Z = 0;
+        if (page.equals("withering_hex")) { float h = t - 7.2f, fold = soft(h / 9), up = soft((t - 34) / 12); float w = fold * (1 - .55f * up); V[6] = .62f * w + .03f * sin(t * .3f) * w; V[10] = .55f * w; V[11] = .25f * w; V[8] = .62f * w; V[9] = .70f * w; V[0] = .40f * w; V[3] = .55f * w; V[2] = .10f - .12f * w; V[5] = -.10f + .25f * w; if (h > 0 && h < 2.2f) { float s = sin(3.1416f * h / 2.2f); V[10] -= .5f * s; V[6] -= .18f * s; V[0] = V[3] = -.35f * s; } }      // the head goes back, then all of it hangs
+        else if (page.equals("curse_workers_neighbor")) { float w = soft((t - 3) / 10) * (1 - soft((t - 114) / 10)), s = swallow(t); V[6] = .30f * w + .10f * s + .02f * sin(t * .21f); V[10] = .30f * w + .14f * s; V[11] = -.35f * w; V[8] = .36f * w; V[9] = .42f * w; V[0] = .16f * w; V[3] = .10f * w; V[7] = .10f * w; }
+        else { X = FX[who]; Z = FZ[who]; float w = soft((t - HqCurse.reach(X, Z) - 3) / 12) * (1 - .8f * soft((t - 112) / 10)); V[6] = (.45f + .15f * who) * w + .03f * w * sin(t * .22f + who * 2); V[10] = .45f * w; V[11] = (who - 1) * .22f * w; V[8] = (.45f + .2f * who) * w; V[9] = (.60f + .1f * who) * w; V[0] = .5f * w; V[3] = .3f * w; }
+        build(FOE, X, 0, Z, 3.1416f + (page.equals("curse_epidemic") ? (float) Math.atan2(Z, X) : 0));
+    }
+}

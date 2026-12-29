@@ -1,0 +1,36 @@
+import sys; sys.path.insert(0,'/home/user/Black-Clover-Tensura-Addon/tools/blender'); from spell_lib import *
+import spell_lib
+def ramp(s): return np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in s.split()],float)
+R['hide']=ramp('33292A 51433F 6F6055 8A7A66 A3927A BCAB8F'); R['mouth']=ramp('14060A 220A10 340F18'); R['nail']=ramp('2A1A18 4A3A30 6E5C46')
+WINE=np.array((86,15,32),float); PLUM=np.array((96,62,74),float); OCH=np.array((150,121,42),float)
+base=spell_lib.paint
+def paint(f,light):
+    """old skin with bruises: plum in the middle, dirty yellow round it, and rows of scratches that could be writing"""
+    out=base(f,light)
+    if f['mat']!='hide' or min(out.shape[:2])<4: return out
+    h,w=light.shape; g=seed(f['id'],'b'); y,x=np.mgrid[0:h,0:w]; n=noise(g,h,w,7); k=(.55+.6*light)[...,None]
+    out=np.where((n>.62)[...,None],out*.45+OCH*k*.55,out); out=np.where((n>.72)[...,None],PLUM*k,out)
+    if f['side'] in ('front','back','left','right') and h>8:
+        for r in range(2,h-3,6):
+            c=1+int(g.integers(0,3))
+            while c<w-2:
+                l=int(g.integers(2,5)); s=int(g.integers(0,3)); out[r:min(h,r+l),c]=WINE; 
+                if s: out[r+(s-1)*2 if r+(s-1)*2<h else r,c:min(w,c+2)]=WINE
+                c+=int(g.integers(3,5))
+    return out
+spell_lib.paint=paint
+H='hide'
+# the neighbour: grows out of a back, hunched, thin, a head without eyes that lies to one side; units 16 = 1 block, front +z
+model('cu_next'); r=bone('root',-1,0,0,0); box(r,0,0,1,3,9,2.4,H); box(r,0,8,.6,5,7,3,H,rot=(6,0,0)); c=bone('chest',r,0,14,0)
+box(c,0,14,0,8,5,4,H,rot=(10,0,0)); box(c,0,18.4,.6,11,5.4,4.6,H,rot=(22,0,0)); mirror(lambda s:box(c,s*6.2,21,1.2,4,3.4,3.6,H,rot=(0,0,-s*18)))
+for k in range(4): box(c,0,13.4+2.7*k,-2.4+.2*k,1.6,1.7,1.8,'nail',rot=(-14+9*k,0,0))
+b=bone('neck',c,0,23,2); box(b,0,22.4,1.6,2.8,5.4,2.8,H,rot=(34,0,0)); h=bone('head',b,0,26.4,4); box(h,0,24.6,5.4,6.4,9.4,6.4,H); box(h,0,24.9,8.5,4.6,1.0,.8,'mouth'); box(h,0,23.2,6.2,4.6,1.8,4.6,H); j=bone('jaw',h,0,25,3.6); box(j,0,22.0,6.4,4.2,1.6,4.4,H)
+a=bone('armL',c,-7.4,22.6,1.6); box(a,-7.4,13.8,1.6,2.6,9,2.6,H); e=bone('foreL',a,-7.4,14,1.6); box(e,-7.4,5.4,1.6,2.2,9,2.2,H); q=bone('handL',e,-7.4,5.6,1.6); box(q,-7.4,3.2,1.6,3.6,2.8,1.4,H)
+for k in range(4): box(q,-9+1.07*k,-.6-(k in (1,2))*.9,1.6,.75,4.2+(k in (1,2))*.9,.8,'nail' if k==3 else H)
+# one joint of the arm that is much too long, along +z, and the hand at its end (palm down, fingers are joints)
+model('cu_joint'); b=bone('a',-1,0,0,0); box(b,0,-1,3,2.0,2.0,7,H); box(b,0,-1.4,0,2.9,2.8,2.4,H)
+model('cu_hand'); b=bone('palm',-1,0,0,0); box(b,0,-.8,2.2,4.6,1.6,4.8,H)
+for k in range(4):
+    x=-1.75+1.17*k; l=(3.0,3.9,3.7,2.8)[k]; p=bone('f%d'%k,b,x,0,4.4); box(p,x,-.55,4.4+l/2,.95,1.1,l,H); t=bone('t%d'%k,p,x,0,4.4+l); box(t,x,-.45,4.4+l*1.42,.8,.9,l*.86,H); box(t,x,-.3,4.4+l*1.95,.7,.6,1.1,'nail')
+p=bone('thumb',b,2.2,0,1.4); box(p,3.2,-.55,3.0,1.0,1.1,3.6,H,rot=(0,24,0))
+finish(sys.argv[1],'magic_kit_draft',256)

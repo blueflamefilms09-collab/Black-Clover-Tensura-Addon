@@ -1,0 +1,73 @@
+import com.newuniverse.nusmp.vfx.client.follower.*;
+import com.newuniverse.nusmp.vfx.client.flow.*;
+import java.awt.*; import java.awt.image.BufferedImage; import java.io.*; import java.util.*; import java.util.List;
+
+/** Curse pages: a plain Steve with bare hands, filmed from the eyes and from outside, with what the screen itself does. class texfolder "camera:view:speed:label;..." (view 1 = first person, 3 = third; camera 0 or 1) [still t,t,t out.png] */
+public class HqCurseFilm extends MagicFilm {
+    static final String page = System.getProperty("page"); static final float last = P("dur", 40), LEN = P("len", 12), size = P("size", 1), hit = P("hit", 5); static final boolean zone = Boolean.getBoolean("zone"); static float raw; static int view;
+    static float P(String k, float d) { return Float.parseFloat(System.getProperty(k, "" + d)); }
+    static final boolean HEX = page.equals("withering_hex"), NEXT = page.equals("curse_workers_neighbor");
+    static float ease2(float x) { return 1 - (float) Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+    static float sm(float x) { return step(0, 1, x); }
+    static List<Q> quads(boolean firmOnly) {
+        List<Q> firm = new ArrayList<>(); LinkedHashMap<Integer, List<Q>> batch = new LinkedHashMap<>();
+        for (int i = 0; i < m.quads(); i++) { int x = m.tex[i]; boolean add = m.add[i]; float[] v = new float[20]; int[] c = new int[4];
+            for (int k = 0; k < 4; k++) { c[k] = m.col[i * 4 + k]; v[k * 5 + 3] = m.uv[i * 8 + k * 2]; v[k * 5 + 4] = m.uv[i * 8 + k * 2 + 1]; System.arraycopy(m.pos, i * 12 + k * 3, v, k * 5, 3); }
+            if (!add && MagicMesh.firm(x)) firm.add(new Q(v, c, magic[x], Mode.FIRM, false, false, 1)); else batch.computeIfAbsent(x * 2 + (add ? 1 : 0), z -> new ArrayList<>()).add(new Q(v, c, magic[x], x == MagicMesh.SOFT ? Mode.SOFT : Mode.MAGIC, add, true, 1)); }
+        for (int p = 0; p < 2; p++) for (var b : batch.entrySet()) if (b.getKey() % 2 == p) firm.addAll(b.getValue()); return firm; }
+    /** A turned box of a player, eight corners from a joint. */
+    static void limb(List<Q> q, float[] at, float[] down, float[] side, float w, float l, float d, int col, int low) {
+        float[] f = {down[1] * side[2] - down[2] * side[1], down[2] * side[0] - down[0] * side[2], down[0] * side[1] - down[1] * side[0]}; float[][] c = new float[8][3];
+        for (int i = 0; i < 8; i++) for (int k = 0; k < 3; k++) c[i][k] = at[k] + side[k] * w * ((i & 1) == 0 ? -.5f : .5f) + down[k] * l * ((i & 2) == 0 ? 0 : 1) + f[k] * d * ((i & 4) == 0 ? -.5f : .5f);
+        int[][] F = {{0, 1, 3, 2}, {4, 5, 7, 6}, {0, 4, 6, 2}, {1, 5, 7, 3}, {0, 1, 5, 4}, {2, 3, 7, 6}}; float[] s = {.72f, .95f, .8f, .62f, 1f, .5f};
+        for (int j = 0; j < 6; j++) { float[] v = new float[20]; int[] cc = new int[4]; for (int k = 0; k < 4; k++) { System.arraycopy(c[F[j][k]], 0, v, k * 5, 3); cc[k] = (F[j][k] & 2) == 0 ? col : low; } q.add(new Q(v, cc, null, Mode.SOLID, false, false, s[j])); } }
+    static final Tex STEVE = any2("/home/user/Black-Clover-Tensura-Addon/tools/render_preview/assets/textures/preview/skin_steve.png");
+    static Tex any2(String f) { try { return load(f); } catch (Exception e) { throw new RuntimeException(e); } }
+    /** One of the six parts of the player: a box with its place on the 64 x 64 skin. */
+    static void part(List<Q> q, float[] at, float[] down, float[] side, int U, int V, int w, int h, int d) {
+        int n0 = q.size(); limb(q, at, down, side, w / 16f, h / 16f, d / 16f, -1, -1); int[][] R = {{U + d, V + d, w, h}, {U + 2 * d + w, V + d, w, h}, {U + d + w, V + d, d, h}, {U, V + d, d, h}, {U + d, V, w, d}, {U + d + w, V, w, d}}; int[][] C = {{1, 0, 0, 0, 0, 1, 1, 1}, {0, 0, 1, 0, 1, 1, 0, 1}, {0, 0, 1, 0, 1, 1, 0, 1}, {1, 0, 0, 0, 0, 1, 1, 1}, {1, 1, 0, 1, 0, 0, 1, 0}, {1, 0, 0, 0, 0, 1, 1, 1}};
+        for (int j = 0; j < 6; j++) { Q o = q.get(n0 + j); for (int k = 0; k < 4; k++) { o.p()[k * 5 + 3] = (R[j][0] + .02f + C[j][k * 2] * (R[j][2] - .04f)) / 64; o.p()[k * 5 + 4] = (R[j][1] + .02f + C[j][k * 2 + 1] * (R[j][3] - .04f)) / 64; } q.set(n0 + j, new Q(o.p(), o.c(), STEVE, Mode.SOLID, false, false, o.shade())); } }
+    static float[] n(float x, float y, float z) { float l = (float) Math.sqrt(x * x + y * y + z * z); return new float[]{x / l, y / l, z / l}; }
+    static void man(List<Q> q, HqCurseBody.Man b, boolean steve, boolean arms) {
+        int[][] UV = {{0, 0, 8, 8, 8}, {16, 16, 8, 12, 4}, {40, 16, 4, 12, 4}, {32, 48, 4, 12, 4}, {0, 16, 4, 12, 4}, {16, 48, 4, 12, 4}}; int[] wood = {0xFFC9A66B, 0xFF9A7B4C, 0xFFA5865A, 0xFFA5865A, 0xFF7A6040, 0xFF7A6040};
+        for (int i = 0; i < 6; i++) { if (arms && i != 2 && i != 3) continue; int n0 = q.size(); if (!steve) { limb(q, b.at[i], b.down[i], b.side[i], b.size[i][0], b.size[i][1], b.size[i][2], wood[i], wood[i]); continue; } part(q, new float[]{0, 0, 0}, b.down[i], b.side[i], UV[i][0], UV[i][1], UV[i][2], UV[i][3], UV[i][4]); float w = b.size[i][0] / (UV[i][2] / 16f), l = b.size[i][1] / (UV[i][3] / 16f); float[] d = b.down[i];
+            for (int j = n0; j < q.size(); j++) { float[] v = q.get(j).p(); for (int e = 0; e < 4; e++) { float a = v[e * 5] * d[0] + v[e * 5 + 1] * d[1] + v[e * 5 + 2] * d[2]; for (int c = 0; c < 3; c++) v[e * 5 + c] = b.at[i][c] + (v[e * 5 + c] - a * d[c]) * w + a * d[c] * l; } } } }
+    /** The arms as the own eyes see them: thinner and lower, so that the middle stays free. */
+    static void mine() { HqCurseBody.Man b = HqCurseBody.ME; float[] d = {0, 0, 0}; for (int s = 0; s < 2; s++) { int i = 2 + s; float g = s == 0 ? 1 : -1; float[] D = b.down[i], tip = {.42f + .40f * D[0], eye[1] - .30f + .30f * D[1], g * .36f + .34f * D[2]}, from = {-.30f, eye[1] - 1.05f, g * .50f}, n = n(tip[0] - from[0], tip[1] - from[1], tip[2] - from[2]); if (D[1] < -.86f && !(b.hips < .5f && s == 0)) { tip[1] -= .8f; } b.size[i] = new float[]{.13f, .86f, .13f}; for (int c = 0; c < 3; c++) { b.at[i][c] = tip[c] - n[c] * .86f; D[c] = n[c]; } float[] q = square(new float[]{.25f, 0, 1}, n); System.arraycopy(q, 0, b.side[i], 0, 3); } }
+    static float[] square(float[] s, float[] d) { float k = s[0] * d[0] + s[1] * d[1] + s[2] * d[2], x = s[0] - d[0] * k, y = s[1] - d[1] * k, z = s[2] - d[2] * k; return x * x + y * y + z * z < .02f ? n(d[1], -d[0], .01f) : n(x, y, z); }
+    static void look(float x, float y, float z, float a, float b, float c, float sx, float sy) { set(eye, x + sx, y + sy, z + sx); set(fw, a - x, b - y, c - z); }
+    static void camera(float t, boolean first, float sx, float sy) {
+        if (first) { set(eye, 0, 1.62f - .55f * (.75f - HqCurseBody.ME.hips) + sy * .5f, sx * .5f); set(fw, 1, HEX || NEXT ? -.02f + sy * .3f : -.05f + sy * .3f, sx * .3f); return; }
+        if (HEX) { if (view == 0) look(-3.3f, 2.6f, 2.9f, 4.4f, 1.25f, -.6f, sx, sy); else look(LEN * .62f, 2.0f, 7.0f, LEN * .74f, 1.45f, -.2f, sx, sy); }
+        else if (NEXT) { if (view == 0) look(-2.9f, 2.5f, 5.2f, 3.9f, 1.2f, 0, sx, sy); else look(LEN * .52f, 2.0f, 8.6f, LEN * .57f, 1.25f, 0, sx, sy); }
+        else if (view == 0) look(-5.2f, 3.6f, 3.6f, 5, 1.0f, -.4f, sx, sy); else { float w = 2.85f - .0035f * t; look(15.5f * (float) Math.cos(w), 5.5f, 15.5f * (float) Math.sin(w), 2.0f, .9f, 0, sx, sy); }
+    }
+    /** Light rule: daylight; a little darker and sallow for eight ticks at the hit, a third at most while the great one winds up. */
+    static float dark(float t) { if (raw < 0) return 0; if (HEX) return .22f * sm((t - 6.4f) / 1) * (1 - sm((t - 9.5f) / 5)); if (NEXT) { float b = HqCurseBodySwallow(t); return .10f * b; } return .32f * sm((t - 6) / 2) * (1 - sm((t - 9) / 5)); }
+    static float HqCurseBodySwallow(float t) { float b = t / 20 - (float) Math.floor(t / 20); return t < 19 || t > 112 ? 0 : sm(b / .06f) * (1 - sm((b - .06f) / .22f)); }
+    static void one(MagicStage st, float t, boolean first, int[] words) throws Exception {
+        float c = t - hit, shake = c > 0 && c < 9 ? (float) Math.pow(1 - c / 9, 2) * (HEX ? .05f : NEXT ? .02f : .13f) : 0; if (NEXT) shake = Math.max(shake, .022f * HqCurseBodySwallow(t)); float sx = shake * (float) Math.sin(t * 9.1), sy = shake * (float) Math.cos(t * 7.7);
+        HqCurseBody.pose(page, Math.max(0, t)); HqCurseBody.Man me = HqCurseBody.ME; for (int i = 2; i < 4; i++) me.size[i] = new float[]{.25f, .75f, .25f}; camera(t, first, sx, sy); if (first) mine();
+        unit(fw); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw); focal = (first ? .72f : .80f) * W; sky(); List<Q> q = new ArrayList<>();
+        for (int who = 0; who < (HEX || NEXT ? 1 : 3); who++) { HqCurseBody.foe(page, raw < 0 ? 0 : t, who, LEN); man(q, HqCurseBody.FOE, false, false); } man(q, me, true, first); draw(q);
+        float dim = .76f * dark(t); if (dim > 0) for (int i = 0; i < rgb.length; i += 3) { float g = rgb[i] * .3f + rgb[i + 1] * .55f + rgb[i + 2] * .15f, k = Math.min(1, dim * 2.4f); for (int e = 0; e < 3; e++) rgb[i + e] = (rgb[i + e] + (g * (e == 0 ? 1.12f : e == 1 ? 1.0f : .74f) - rgb[i + e]) * k) * (1 - dim); }
+        if (raw >= 0 && raw < last) { float lift = zone ? 0 : 1.5f; begin(0, lift); st.draw(m, page, zone ? "zone" : "cast", t, last, size, LEN, 0); most = Math.max(most, m.quads()); for (int i = 1; i < m.quads() * 12; i += 3) m.pos[i] += lift; draw(quads(false)); }
+        if (words != null) lay(words);
+    }
+    static void begin(float x, float lift) { m.begin(eye[0] - x, eye[1] - lift, eye[2], rt[0], rt[1], rt[2], up[0], up[1], up[2], 1, 1); }
+    static void lay(int[] w) { for (int i = 0; i < W * H; i++) { int a = w[i] >>> 24; if (a > 0) for (int c = 0; c < 3; c++) rgb[i * 3 + c] = rgb[i * 3 + c] * (255 - a) / 255f + (w[i] >> (16 - 8 * c) & 255) * a / 255f; } }
+    static int[] words(String s) { BufferedImage b = new BufferedImage(W, H, BufferedImage.TYPE_INT_ARGB); Graphics2D g = b.createGraphics(); g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON); g.setFont(new Font("SansSerif", Font.BOLD, H / 26)); MagicVideo.text(g, s, W / 40, H - H / 24, Color.WHITE); g.dispose(); return b.getRGB(0, 0, W, H, null, 0, W); }
+    static float[] copy; static int most;
+    public static void main(String[] a) throws Exception {
+        PrintStream log = System.err; W = a.length > 3 ? 960 : 1600; H = W * 9 / 16; rgb = new float[W * H * 3]; depth = new float[W * H];
+        magic = new Tex[MagicMesh.NAMES.length]; for (int i = 0; i < magic.length; i++) { String n = MagicMesh.NAMES[i] + ".png"; magic[i] = new File(a[1] + "/" + n).exists() ? load(a[1] + "/" + n) : any(System.getProperty("paint") + n); }
+        MagicStage st = MagicStage.of(a[0]); String[] shots = a[2].split(";");
+        if (a.length > 3) { String[] ts = a[4].split(","); BufferedImage all = new BufferedImage(W * ts.length / 2, H * shots.length / 2, BufferedImage.TYPE_INT_RGB); Graphics2D g = all.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            for (int r = 0; r < shots.length; r++) { String[] s = shots[r].split(":"); view = (int) f(s[0]); for (int c = 0; c < ts.length; c++) { raw = f(ts[c]); one(st, Math.max(0, raw), s[1].equals("1"), null); BufferedImage b = new BufferedImage(W, H, 1); for (int i = 0; i < W * H; i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c * W / 2, r * H / 2, W / 2, H / 2, null); } }
+            javax.imageio.ImageIO.write(all, "png", new File(a[5])); log.println("most faces " + most); return; }
+        OutputStream out = new BufferedOutputStream(new FileOutputStream(FileDescriptor.out), 1 << 22); System.setOut(log); byte[] b = new byte[W * H * 3];
+        for (String x : shots) { String[] s = x.split(":"); view = (int) f(s[0]); int[] w = words(s[3]); float st1 = 20f / 30 * f(s[2]); for (float t = -6 * f(s[2]) - 2; t < last + 4 * f(s[2]); t += st1) { raw = t; one(st, Math.max(0, t), s[1].equals("1"), w); for (int i = 0; i < b.length; i++) b[i] = (byte) (int) Math.max(0, Math.min(255, rgb[i])); out.write(b); } }
+        out.flush(); log.println("most faces " + most);
+    }
+    static int pix(int i) { return q(rgb[i * 3]) << 16 | q(rgb[i * 3 + 1]) << 8 | q(rgb[i * 3 + 2]); } static int q(float v) { return (int) Math.max(0, Math.min(255, v)); }
+}

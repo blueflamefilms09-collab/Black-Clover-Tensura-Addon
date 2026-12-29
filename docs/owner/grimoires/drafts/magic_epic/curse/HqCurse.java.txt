@@ -1,0 +1,143 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.flow.HqCurseInk.*;
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** Curse Magic: a handwriting nobody can read. It is said or written once, and then it goes on by itself, slowly, over skin and ground; what it has eaten turns the colours of an old bruise. No light, no noise. */
+final class HqCurse extends MagicArt {
+    private static final String[] PAGES = {"withering_hex", "curse_workers_neighbor", "curse_epidemic"};
+    static final int KIT = NAMES.length - 1;
+    private static final PaintFigure NEXT = new PaintFigure("cu_next", KIT), JOINT = new PaintFigure("cu_joint", KIT), HAND = new PaintFigure("cu_hand", KIT);
+    @Override String[] pages() { return PAGES; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { DROP = -1.5f; switch (spell) { case 0 -> hex(m, t, dur, len); case 1 -> neighbour(m, t, dur, len); default -> { return false; } } return true; }
+    @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) { DROP = 0; if (spell != 2) return false; plague(m, t, dur, r); return true; }
+    @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) { return false; }
+    /** Is it the caster who looks? */
+    private static boolean own(MagicMesh m) { return Math.abs(ex(m)) + Math.abs(ez(m)) < .7f && ey(m) > .6f && ey(m) < 2; }
+    private static final float[] P = new float[3], Q = new float[3];
+
+    // ------------------------------------------------------------------ writing on a body
+    /** Rows of letters over a whole body, from one place outwards. since = ticks from the first letter, speed = blocks in a tick, top..low = the heights it may take, cold 0..1. */
+    private static void written(MagicMesh m, HqCurseBody.Man b, float since, float speed, float fromY, float s, float cold, float left, int faces, int salt) {
+        for (int part = 0; part < 6; part++) { float[] Z = b.size[part]; for (int face = 0; face < faces; face++) { float wide = face < 2 ? Z[0] : Z[2]; int cols = Math.max(1, Math.round(wide / (s * 1.05f))), rows = Math.max(2, Math.round(Z[1] / (s * 1.45f)));
+            for (int r = 0; r < rows; r++) for (int c = 0; c < cols; c++) { int id = part * 97 + face * 41 + r * 13 + c * 5 + salt; if (rnd(id, 3) < .16f) continue; float d = (r + .78f) / rows, a = (c + .5f) / cols - .5f + .10f * (rnd(id, 4) - .5f); skin(b, part, face, a, d, .012f); if (oy < .06f) continue;
+                float far = Math.abs(oy - fromY) + .5f * Math.abs(a) * wide + (face == 0 ? 0 : .25f) + .25f * rnd(id, 5), age = since - far / speed; if (age <= 0) continue; float grow = clamp(age / 3) * (rnd(id, 6) < left ? 1 : 0); if (grow <= 0) continue;
+                letter(m, id, s * (.85f + .3f * rnd(id, 7)), grow, Math.max(0, 1 - age / 9) * .9f + .30f * (1 - cold), age < 7 && s > .13f); } } }
+    }
+    /** Bruises come up under the writing. */
+    private static void bruised(MagicMesh m, HqCurseBody.Man b, float since, float left, int salt, int many) {
+        for (int i = 0; i < many; i++) { int part = WHERE[i]; float k = smooth((since - 1.6f * i) / 9) * left; if (k <= .02f) continue; skin(b, part, i % 4 == 3 ? 3 : 0, .5f * (rnd(i, salt) - .5f), .2f + .6f * rnd(i, salt + 1), .004f + .0004f * i); bruise(m, k * (part == 1 ? .17f : .10f), 1.25f, i * 3 + salt, 0, 3); }
+    }
+    private static final int[] WHERE = {0, 1, 1, 2, 3, 1, 4, 5, 2, 1, 3};
+    /** The grass at a place dies: an uneven patch of straw with a bruise in it, and blades that bend and lie down. */
+    private static void dead(MagicMesh m, float x, float z, float r, float grow, float left, int salt) {
+        if (grow <= 0 || left <= 0) return; for (int i = 0, k = m.some(190, 80); i < k; i++) { float a = TAU * rnd(i, salt), e = (float) Math.sqrt(rnd(i, salt + 1)) * (.55f + .75f * rnd(i, salt + 2)), d = e * r * (1 + .30f * sin(a * 2 + salt) + .22f * sin(a * 5 + salt * 2)); if (e > grow * 1.35f || rnd(i, salt + 3) > left) continue; pixel(m, x + cos(a) * d, z + sin(a) * d, i % 3 == 0 ? .375f : .1875f, clamp(e * .85f + .25f * rnd(i, salt + 4) - .1f), i, 0); }
+        for (int i = 0, k = m.some(20, 10); i < k; i++) { float a = TAU * rnd(i, salt + 5), d = r * (.25f + .8f * rnd(i, salt + 6)), g = clamp(grow * 2.2f - d / r) * left, l = .16f + .20f * rnd(i, salt + 7), e = 1.25f * g + .10f * rnd(i, 8), bx = x + cos(a) * d, bz = z + sin(a) * d, w = TAU * rnd(i, salt + 8); if (g <= 0) continue; for (int q = 0; q <= 2; q++) { float f = q / 2f, h = e * (.75f + .35f * f); pt(bx + cos(w) * sin(h) * l * f, .01f + cos(h) * l * f, bz + sin(w) * sin(h) * l * f, .028f * (1 - .8f * f), i % 3 == 0 ? PLUM : i % 3 == 1 ? STRAW : SALLOW); } hard(m); }
+    }
+    private static void scabs(MagicMesh m, float since, float x, float y, float z, float wide, float tall, int many, float span, int salt) {
+        for (int i = 0, k = m.some(many, many / 2); i < k; i++) { float u = since - span * rnd(i, salt); if (u <= 0) continue; float a = TAU * rnd(i, salt + 1), y0 = y + tall * (rnd(i, salt + 2) - .5f), fall = .5f * .018f * u * u, Y = Math.max(.03f, y0 - fall), d = wide * (.6f + .5f * rnd(i, salt + 3)) + .012f * Math.min(u, 16), s = (.035f + .05f * rnd(i, salt + 4)) * (1 - smooth((u - 18) / 8)); if (s > .004f) scab(m, x + cos(a) * d + .05f * sin(u * .5f + i), Y, z + sin(a) * d, s, Y > .04f ? u * .33f + i : i, i); }
+    }
+
+    // ------------------------------------------------------------------ Withering Hex
+    /** One sentence, whispered behind the hand. It swings out in one long line, closes round the head of the foe like a collar and is pulled in there, letter by letter; then it comes out again all over the skin, from the brow down, and the grass under the feet goes with it. */
+    private static void hex(MagicMesh m, float t, float dur, float len) {
+        HqCurseBody.foe("withering_hex", t, 0, len); HqCurseBody.Man f = HqCurseBody.FOE; float hx = f.at[0][0] + f.down[0][0] * .22f, hy = f.at[0][1] + f.down[0][1] * .22f, hz = f.at[0][2] + f.down[0][2] * .22f; boolean me = own(m);
+        float head = 1.02f * smooth((t - 1.2f) / 5.4f), shut = smooth((t - 6.2f) / 1.8f), drawn = (float) Math.pow(clamp((t - 7.4f) / 9.5f), 1.4f) * 1.08f, left = 1 - smooth((t - dur + 9) / 8); int N = m.some(me ? 28 : 34, 20);
+        for (int i = 0; i < N; i++) {
+            float s0 = (i + .5f) / N, s = s0 + drawn, g = clamp((head - s0) * N / 4f); if (g <= 0 || s >= 1) continue; line(s, len, hx, hy, hz, mix(1.25f, .47f, shut), me); System.arraycopy(P, 0, Q, 0, 3); line(Math.min(1, s + .01f), len, hx, hy, hz, mix(1.25f, .47f, shut), me);
+            float big = s < .55f ? mix(me ? .16f : .26f, me ? .74f : .92f, smooth(s / .40f)) : mix(.92f, .62f, smooth((s - .55f) / .12f)); big *= (1 - .52f * shut * smooth((s - .50f) / .1f)) * (.80f + .4f * rnd(i, 11)); float end = smooth((1 - s) / .05f); if (end < .1f) continue;
+            float tx = P[0] - Q[0], ty = P[1] - Q[1], tz = P[2] - Q[2], a = ex(m) - Q[0], c = ez(m) - Q[2], l = Math.max(.01f, len(a, 0, c)), rx = c / l, rz = -a / l, along = (tx * rx + tz * rz) / Math.max(1e-4f, len(tx, 0, tz)); float lean = .22f * (rnd(i, 12) - .5f) + .35f * clamp(ty * 30) * along;      // the letters turn their face to whoever looks, and hang crooked on the line
+            page(Q[0], Q[1] - .4f * big + .05f * sin(t * .5f + i * 1.3f), Q[2], rx * cos(lean), sin(lean), rz * cos(lean), -rx * sin(lean), cos(lean), -rz * sin(lean)); letter(m, i * 5 + 3, big * end, g, .35f + .65f * Math.max(1 - clamp((t - 2 - 5 * s0) / 5), smooth((s - .9f) * 12)), true);
+            if (i % 3 == 0 && g >= 1) for (int q = 0; q <= 3; q++) { float e = q / 3f; pt(Q[0] + .06f * sin(t * .4f + i + e * 3), Q[1] - .45f * big - .55f * big * e, Q[2], .028f * big * (1.4f - e), q == 0 ? OCHRE : WINE); if (q == 3) hard(m); }      // it drips
+        }
+        float in = t - 7.2f; if (in > 0) { bruised(m, f, in, left, 60, 11); written(m, f, in, .16f, 1.72f, .135f, clamp((t - 24) / 10), left, 4, 0); dead(m, len, 0, 1.7f, smooth((in - 7) / 14), left, 21); if (t > 33) scabs(m, t - 33, f.at[1][0], 2.1f, 0, .45f, 1.5f, 22, 5, 47); scabs(m, in - 9, f.at[1][0], 1.0f, f.at[1][2], .34f, 1.1f, 26, 15, 41); }
+        if (in > 2) yoke(m, f, t, in - 2, left, me);
+        HqCurseBody.Man b = HqCurseBody.ME; hand(m, b, t - .5f, 1 - smooth((t - 22) / 8), .55f, me);                                        // what he says also stays on his own hand
+    }
+    /** The last word does not go in. It sits down on his neck, taller than he is, and stays there; that is the weight he now carries. */
+    private static void yoke(MagicMesh m, HqCurseBody.Man f, float t, float u, float left, boolean me) {
+        float g = clamp(u / 7), press = .16f * smooth((u - 6) / 16), beat = .5f + .5f * sin(t * .42f), x = f.at[1][0] - f.down[1][0] * .02f, y = f.at[1][1], z = f.at[1][2], a = ex(m) - x, c = ez(m) - z, l = Math.max(.01f, len(a, 0, c)), rx = c / l, rz = -a / l, big = 2.15f, lean = -.16f + .05f * sin(t * .19f); if (t > 45) return;
+        float heat = Math.max(1 - u / 9, .30f + .25f * beat);
+        for (int o = 0; o < 3; o++) for (int i = 0; i < WORD.length; i++) { float k = clamp(g * WORD.length * 1.05f - i * .95f); float off = Math.max(0, t - 31 - 1.1f * (i > 4 ? i - 4 : i > 0 ? i : 3.4f)), tip = lean + (i % 2 == 0 ? -1 : 1) * .07f * off, dn = .035f * off * off, thin = 1 - smooth((off - 3) / 6); if (k <= 0 || thin <= .02f) continue; page(x, y - .02f - press - Math.min(dn, y - .1f), z, rx * cos(tip), sin(tip), rz * cos(tip), -rx * sin(tip), cos(tip), -rz * sin(tip)); stroke(m, WORD[i], big * (.6f + .4f * thin), (i > 4 ? .022f : i > 2 ? .055f : .085f) * (o == 2 ? .30f : 1), k, o * .010f, o == 0 ? blend(OCHRE, PALE, clamp(heat * 1.6f - .5f)) : o == 1 ? blend(CHAR, WINE, .5f + .5f * heat) : blend(CHAR, 0xFF8A2034, heat), 900 + i * 7, o == 0 ? i > 4 ? .008f : .024f : 0); }
+        for (int i = 0, k = m.some(9, 5); i < k; i++) { float q = frac(u * .045f + rnd(i, 71)), s = (rnd(i, 72) - .5f) * .8f * big, h0 = (.35f + .5f * rnd(i, 73)) * big, y0 = y + h0 - .8f * q * q * big; if (u < 4 || y0 < .1f || t > 34) continue; pt(x + rx * s, y0 + .16f, z + rz * s, .006f, WINE); pt(x + rx * s, y0 + .05f, z + rz * s, .022f * (1 - q * .5f), WINE); pt(x + rx * s, y0, z + rz * s, .012f, CHAR); hard(m); }
+    }
+    /** One letter as tall as a man: a crooked stem that stands in the nape, two arms that hang down on both sides like a yoke, a hook. */
+private static final float[][] WORD = {{.12f, 1.12f, .02f, .94f, -.04f, .74f, .04f, .52f, .02f, .30f, -.05f, .12f, .02f, -.08f}, {.03f, .80f, -.18f, .82f, -.36f, .68f, -.44f, .46f, -.38f, .24f, -.42f, .06f}, {.03f, .62f, .16f, .70f, .34f, .66f, .46f, .46f, .42f, .18f, .50f, -.20f}, {-.26f, 1.02f, -.10f, .92f, .10f, .96f, .30f, .86f, .40f, .90f}, {-.18f, .46f, .02f, .38f, .22f, .30f, .20f, .16f}, {-.10f, .79f, -.24f, .72f, -.31f, .56f}, {.18f, .66f, .33f, .56f, .36f, .36f, .33f, .22f}};
+    /** Where the sentence hangs: s 0 at the mouth, from .55 on round the head. */
+    private static void line(float s, float len, float hx, float hy, float hz, float r, boolean me) {
+        float a0 = 3.1416f + .95f, X = hx + cos(a0) * r, Z = hz + sin(a0) * r, Y = hy - .10f; if (s < .55f) { float f = s / .55f, g = 1 - f, x0 = me ? .75f : .42f, y0 = me ? 1.18f : 1.56f, z0 = me ? -.62f : -.02f; P[0] = g * g * x0 + 2 * f * g * len * .42f + f * f * X; P[1] = g * g * y0 + 2 * f * g * (me ? 1.0f : 1.35f) + f * f * Y + .16f * sin(f * 9) * g; P[2] = g * g * z0 + 2 * f * g * -3.1f + f * f * Z; }
+        else { float f = (s - .55f) / .45f, a = a0 + f * TAU * 1.12f; P[0] = hx + cos(a) * r; P[2] = hz + sin(a) * r; P[1] = Y + .28f * r * sin(a * 1.0f + .8f) + .10f * f; }
+    }
+    /** Writing on the caster's own right arm, from the fingers up. */
+    private static void hand(MagicMesh m, HqCurseBody.Man b, float since, float left, float far, boolean me) {
+        if (left <= 0) return; for (int face = 0; face < 4; face++) for (int r = 0; r < 6; r++) for (int c = 0; c < 2; c++) { float d = .97f - .15f * r, up = (1 - d) / Math.max(.01f, far); int id = face * 31 + r * 7 + c * 3 + 500; if (up > 1 || rnd(id, 3) < .12f || rnd(id, 8) > left) continue; float age = since - up * 6; if (age <= 0) continue; skin(b, 2, face, c - .5f + (c == 0 ? .26f : -.26f), d, .008f); letter(m, id, me ? .085f : .115f, clamp(age / 2.5f), Math.max(.25f, 1 - age / 9), false); }
+    }
+
+    // ------------------------------------------------------------------ Curse-Worker's Neighbor
+    private static void arm(float f, float len, float drop, boolean me) {
+        float[] a = HqCurseBody.ME.at[2], d = HqCurseBody.ME.down[2]; float l = HqCurseBody.ME.size[2][1], x3 = a[0] + d[0] * (l + .10f), y3 = a[1] + d[1] * (l + .02f) + .13f, z3 = a[2] + d[2] * (l + .10f), g = 1 - f, x0 = len + .06f, y0 = 1.80f, z0 = .86f;
+        float b0 = g * g * g, b1 = 3 * g * g * f, b2 = 3 * g * f * f, b3 = f * f * f, kink = .16f * (Math.abs(frac(f * 2.5f + .15f) * 2 - 1) - .5f) * Math.min(1, 4 * f * g);
+        P[0] = b0 * x0 + b1 * (len - 1.8f) + b2 * (x3 + 2.4f) + b3 * x3; P[1] = Math.max(.10f, b0 * y0 + b1 * 2.5f + b2 * (y3 - .75f) + b3 * y3 + 2.2f * kink - drop * smooth(f * 1.6f) * 2.6f); P[2] = b0 * z0 + b1 * 1.9f + b2 * (z3 + 1.1f) + b3 * z3 + 1.4f * kink;
+    }
+    /** Somebody has always lived next to the cursed one. It gets up behind him, lays its head beside his and reaches over to the caster, with an arm that has far too many joints; and hands on, swallow by swallow, what it takes from him. Every swallow leaves a row more on the caster's own arm. */
+    private static void neighbour(MagicMesh m, float t, float dur, float len) {
+        HqCurseBody.foe("curse_workers_neighbor", t, 0, len); HqCurseBody.Man f = HqCurseBody.FOE, b = HqCurseBody.ME; boolean me = own(m);
+        float up = smooth((t - 1) / 8), over = t - 112, left = 1 - smooth((t - dur + 10) / 9), reach = smooth((t - 7) / 6), s = HqCurseBody.swallow(t), beat = frac(t / 20), lump = t > 19 && t < 112 ? 1 - beat / .42f : -9, size = .078f;
+        dead(m, len + .15f, 0, 1.9f, smooth(t / 26), left, 23);
+        if (over < 16) {                                                                     // the neighbour itself
+            float sink = over > 0 ? 2.8f * smooth((over - 5) / 11) : 0; PaintFigure.rest(); PaintFigure.bend(1, .30f + .10f * s + .03f * sin(t * .13f), .12f * sin(t * .07f), 0); PaintFigure.bend(2, .35f * up - .30f * (1 - up), 0, 0); PaintFigure.bend(3, .10f + .10f * s, -.25f, -.52f * up + .05f * sin(t * .11f)); PaintFigure.bend(4, .22f + .55f * s + .06f * sin(t * .4f), 0, 0);
+            PaintFigure.bend(5, -1.30f * up, .10f, -.30f); PaintFigure.bend(6, -.55f, 0, .75f * up); PaintFigure.bend(7, .30f, 0, .20f * sin(t * .15f));
+            NEXT.draw(m, len + .44f, DROP + .02f - 2.7f * (1 - up) - sink, .34f, size, -1.5708f, 0, 2.7f * (1 - up) + sink, 99, .06f, 0xFFFFFFFF);
+        }
+        int J = 26; float drop = over > 0 ? smooth(over / 5) : 0, crumble = over > 0 ? smooth((over - 5) / 10) : 0; if (reach > 0) {
+            for (int i = 0; i < J; i++) { float a = i / (float) J, c = (i + 1f) / J; if (a > reach || 1 - a <= crumble + .001f) continue; arm(a, len, drop, me); System.arraycopy(P, 0, Q, 0, 3); arm(c, len, drop, me); float dx = P[0] - Q[0], dy = P[1] - Q[1], dz = P[2] - Q[2], l = Math.max(.02f, len(dx, dy, dz)), fat = 1 + .95f * (float) Math.exp(-Math.pow((a - lump) * 9, 2)); PaintFigure.rest(); JOINT.draw(m, Q[0], Q[1] + DROP, Q[2], Math.min(l / 6.2f, .062f) * mix(1.15f, me ? .62f : .85f, a) * fat, (float) Math.atan2(dx, dz), -(float) Math.asin(clamp((dy / l + 1) / 2) * 2 - 1), -99, 99, .1f, 0xFFFFFFFF); }
+            if (crumble <= 0) { arm(reach, len, drop, me); System.arraycopy(P, 0, Q, 0, 3); arm(reach - .03f, len, drop, me); float dx = Q[0] - P[0], dy = Q[1] - P[1], dz = Q[2] - P[2], l = Math.max(.02f, len(dx, dy, dz)), grip = smooth((t - 13) / 3) * (1 - smooth(over / 2)); PaintFigure.rest(); for (int k = 0; k < 4; k++) { PaintFigure.bend(1 + 2 * k, .20f + (me ? .95f : .60f) * grip + .10f * sin(t * .3f + k * 1.4f), (k - 1.5f) * .16f * (1 - grip), 0); PaintFigure.bend(2 + 2 * k, .25f + (me ? 1.15f : .85f) * grip + .08f * sin(t * .3f + k), 0, 0); } PaintFigure.bend(9, .3f * grip, .3f, 0); HAND.draw(m, Q[0], Q[1] + DROP, Q[2], me ? .027f : .058f, (float) Math.atan2(dx, dz), -(float) Math.asin(dy / l) * .6f, -99, 99, .1f, 0xFFFFFFFF); }
+            for (int i = 0, k = m.some(30, 16); i < k && drop <= .3f; i++) { float q = frac((i + .5f) / k + .0022f * t + .10f * ((int) (t / 20) + smooth(beat / .42f))), g = q * reach; if (q > .97f) continue; arm(g, len, drop, me); System.arraycopy(P, 0, Q, 0, 3); arm(g + .01f, len, drop, me); float dx = P[0] - Q[0], dy = P[1] - Q[1], dz = P[2] - Q[2], l = Math.max(1e-4f, len(dx, dy, dz)), hot = (float) Math.exp(-Math.pow((q - lump) * 7, 2)); dx /= l; dy /= l; dz /= l;      // the letters crawl along it, and rise off the skin where the swallow goes by
+                float x = ex(m) - Q[0], y = ey(m) - Q[1], z = ez(m) - Q[2], vx = y * dz - z * dy, vy = z * dx - x * dz, vz = x * dy - y * dx, n = Math.max(1e-3f, len(vx, vy, vz)), e = Math.max(.01f, len(x, y, z)), th = (.10f + .10f * hot) * mix(1.1f, me ? .6f : .9f, q), sg = vy < 0 ? -1 : 1, h = (.20f + .26f * hot) * mix(1.25f, me ? .5f : .9f, q); page(Q[0] + x / e * th, Q[1] + y / e * th - .45f * h, Q[2] + z / e * th, dx * sg, dy * sg, dz * sg, sg * vx / n, sg * vy / n, sg * vz / n); letter(m, i * 11 + 1, h, 1, .15f + .85f * hot, hot > .15f); }
+            if (over > 5) scabs(m, over - 5, len * .5f, .5f, .7f, len * .42f, .7f, 40, 9, 71);
+        }
+        float worn = 1 - smooth((t - dur + 9) / 8); bruised(m, f, t - 4, worn, 90, 11); written(m, f, t - 5, .045f, 1.42f, .135f, .4f, worn, 1, 50);
+        int beats = Math.max(0, Math.min(5, (int) ((t + 12) / 20))); hand(m, b, 99, over > 0 ? 1 - smooth((over - 2) / 12) : t > 15 ? 1 : 0, .12f + .17f * beats, me);
+    }
+
+    // ------------------------------------------------------------------ Curse Epidemic
+    static final float PALM = 8;
+    /** When the writing has crept to a place. */
+    static float reach(float x, float z) { return PALM + len(x, 0, z) * 1.05f; }
+private static final int LINES = 11;
+    private static final float[] TRUNK = {.42f, 1.75f, 3.45f, 5.62f}, FORK = {0, .62f, -.50f};
+    /** Where a line leaves the one it came out of. */
+    private static float leaves(int i) { return i < 4 ? 0 : i < 8 ? 2.2f + 2.4f * rnd(i, 106) : 4.6f + 2.2f * rnd(i, 106); }
+    /** One of the lines on the ground, d blocks from the palm: four go out from it, crooked, and they fork like water. */
+    private static void row(int i, float d) { int k = i % 4; float o = Math.max(0, d - leaves(i)), a = TRUNK[k] + .26f * sin(d * .42f + k * 2.1f) * Math.min(1, d / 4) + FORK[i / 4] * (1 + .4f * rnd(i, 107)) * o / (o + 2.6f) * (k % 2 == 0 ? 1 : -1) + (i < 4 ? 0 : .10f * sin(d * .7f + i) * Math.min(1, o)); P[0] = .55f + cos(a) * d; P[1] = 0; P[2] = .30f + sin(a) * d; }
+    /** He takes the curse off his own face and lays it into the ground. It runs out in lines of writing; where they have passed, the ground lets go of its skin: strips of it stand up, higher than a house, written all over inside. Who is reached is written on from the feet up, and hands it on. At the end everything is dry and falls off. */
+    private static void plague(MagicMesh m, float t, float dur, float R) {
+        boolean me = own(m); HqCurseBody.Man b = HqCurseBody.ME; float u = t - PALM, end = t - (dur - 26), wide = 1 - smooth((end - 12) / 12);
+        if (t > 1 && t < 40) { for (int r = 0; r < 4; r++) for (int c = 0; c < 4; c++) { float age = t - 1 - .5f * r, go = smooth((t - 6 - .4f * r) / 2); if (age <= 0 || go > .8f || own(m) && (c == 1 || c == 2)) continue; skin(b, 0, 0, (c - 1.5f) * (own(m) ? .42f : .25f) + .08f * (rnd(r * 4 + c, 109) - .5f), .24f + .22f * r + .10f * rnd(r * 4 + c, 110), .012f); letter(m, r * 7 + c * 3 + 11, .09f + .05f * rnd(r * 4 + c, 108), clamp(age / 2) * (1 - go), .8f, false); } }
+        hand(m, b, t - 4, 1 - smooth((end - 4) / 14), 1.0f, me);
+        if (u > 0) for (int i = 0; i < LINES; i++) {
+            float L = R * (.66f + .34f * rnd(i, 102)), go = Math.min(L, u / 1.05f), from = Math.max(leaves(i), end > 0 ? L * smooth((end - 6) / 18) : 0); if (go < from + .3f) continue;
+            for (int k = 0, c = m.some(30, 18); k < c; k++) { float q = rnd(k, 103 + i), d = leaves(i) + .15f + (L - leaves(i)) * (k + q) / c; if (d > go || d < from) continue; row(i, d); float e = 2 * rnd(k, 104 + i) - 1, w = (.36f + .035f * d) * e * Math.abs(e) * 1.5f, a = TAU * rnd(k, 105 + i); pixel(m, P[0] + cos(a) * w, P[2] + sin(a) * w, k % 3 == 0 ? .5f : .3125f, clamp(Math.abs(e) * .9f + .30f * smooth((d - go + 1.6f) / 1.6f) + .08f), k + i * 50, .001f * (i % 5)); }
+            int N = Math.max(3, Math.round((L - leaves(i)) * m.some(80, 50) / 100f)); for (int k = 0; k < N; k++) { float d = Math.max(.8f, leaves(i) + .5f) + (L - Math.max(.8f, leaves(i) + .5f)) * (k + .3f + .4f * rnd(k, 105 + i)) / N, age = (go - d) * 1.05f; if (age <= 0 || d < from) continue; row(i, d); System.arraycopy(P, 0, Q, 0, 3); row(i, d + .1f); float dx = P[0] - Q[0], dz = P[2] - Q[2], l = Math.max(1e-3f, len(dx, 0, dz)), h = (.60f + .055f * d) * (.75f + .5f * rnd(k, 108 + i)); page(Q[0], .022f, Q[2], -dz / l, 0, dx / l, dx / l, 0, dz / l); ny = 1; nx = nz = 0; float wake = .5f + .5f * sin(t * .20f - d * .55f); letter(m, i * 17 + k * 5, h, clamp(age / 3), Math.max(1 - age / 10, .45f * wake * wake) * (1 - clamp(end / 8)), age < 6); }
+        }
+        if (u > 0) for (int i = 0, k = m.some(SKIN.length, 5); i < k; i++) { float[] q = SKIN[i]; float x = q[1] * cos(q[0]) * R / 14, z = q[1] * sin(q[0]) * R / 14, up = (t - reach(x, z) - 2) / 15; if (up > 0) sheet(m, x, z, q[0] + q[4], q[2], q[3], ease(up), t, end - 2 * rnd(i, 114), i); }      // the skin of the ground
+        for (int who = 0; who < 3; who++) { HqCurseBody.foe("curse_epidemic", t, who, 0); HqCurseBody.Man f = HqCurseBody.FOE; float x = HqCurseBody.FX[who], z = HqCurseBody.FZ[who], in = t - reach(x, z); if (in <= 0) continue; float left = 1 - smooth((end - 10) / 12); bruised(m, f, in - 3, left, 120 + who, 4); written(m, f, in, .085f, 0, .23f, .5f, left, 1, 300 + who * 7); }
+        for (int j = 0; j < 3; j++) { float q = (t - 44 - 21 * j) / 13; if (q <= 0 || q >= 1.25f) continue; int A = j % 3, B = (j + 1) % 3; float x0 = HqCurseBody.FX[A], z0 = HqCurseBody.FZ[A], x1 = HqCurseBody.FX[B], z1 = HqCurseBody.FZ[B]; for (int i = 0; i < 12; i++) { float g = clamp(q - .022f * i); if (g <= 0 || g >= 1) continue; float e = g * g * (3 - 2 * g), X = mix(x0, x1, e), Y = 1.3f + 3.0f * g * (1 - g) + .3f * sin(i * 2.4f), Z = mix(z0, z1, e) + .3f * cos(i * 1.7f), c = ex(m) - X, v = ez(m) - Z, l = Math.max(.01f, len(c, 0, v)), tip = .5f * sin(i * 3 + t * .3f); page(X, Y, Z, v / l * cos(tip), sin(tip), -c / l * cos(tip), -v / l * sin(tip), cos(tip), c / l * sin(tip)); letter(m, i * 7 + j, .42f, 1, .7f, false); } }      // it jumps over to the next one
+    }
+    /** angle, distance, height, half width, how far it is turned away */
+    private static final float[][] SKIN = {{-.62f, 5.2f, 5.4f, .80f, .35f}, {.86f, 7.4f, 5.0f, .72f, -.5f}, {-.27f, 11.6f, 6.2f, 1.05f, .15f}, {2.02f, 9.4f, 5.4f, .82f, .3f}, {3.75f, 6.2f, 5.2f, .85f, -.3f}, {.22f, 13.0f, 4.6f, .7f, .4f}, {-1.45f, 8.4f, 5.8f, .9f, .1f}, {1.30f, 11.2f, 5.6f, .95f, .2f}};
+    /** One strip of ground skin: lies flat, lets go at its outer end and rolls up on itself; grass outside, old skin and writing inside. */
+    private static void sheet(MagicMesh m, float x, float z, float a, float l, float w, float up, float t, float end, int id) {
+        float ca = cos(a), sa = sin(a), gone = clamp((end - 3) / 14), sway = .05f * sin(t * .13f + id * 1.7f); int K = 11; float seg = l / K; if (gone >= 1) return;
+        float X = 0, Y = .02f, ang; for (int i = 0; i <= K; i++) { float f = i / (float) K; ang = smooth(up * 2.1f - 1.1f * (1 - f)) * (1.05f + .55f * f + (2.0f + 1.3f * rnd(id, 115)) * f * f * f * f) + sway * f * 3; SX[i] = X; SY[i] = Y; SN[i] = ang; X += cos(ang) * seg; Y += sin(ang) * seg; }
+        int last = Math.max(1, Math.round(K * (1 - gone)));
+        for (int o = 0; o < 2; o++) { for (int i = 0; i <= last; i++) { float f = i / (float) K, h = w * (rnd(i + id * 9, 126) < .22f ? .58f : .90f + .16f * rnd(i + id * 9, 116)) * (i == last ? .25f : 1 - .22f * f) * smooth(up * 3), h2 = w * (rnd(i + id * 9, 127) < .22f ? .62f : .90f + .16f * rnd(i + id * 9, 117)) * (i == last ? .6f : 1 - .22f * f) * smooth(up * 3), lift = o == 0 ? .05f : 0, X0 = SX[i] + sin(SN[i]) * lift, Y0 = SY[i] - cos(SN[i]) * lift; int c = o == 0 ? blend(rnd(i, 118 + id) < .5f ? 0xFF3E5A26 : 0xFF50702F, STRAW, clamp(.2f + .5f * f + end * .1f)) : blend(blend(SALLOW, rnd(i, 119 + id) < .35f ? PLUM : OCHRE, .35f * rnd(i, 120 + id) + .25f * (1 - f)), GREY, clamp(end / 10));
+                n(m, x + ca * X0 - sa * h, Y0, z + sa * X0 + ca * h, c); n(m, x + ca * X0 + sa * h2, Y0, z + sa * X0 - ca * h2, blend(c, 0xFF2A1A18, .22f)); } m.net(SOFT, false, 2); }
+        for (int i = 0; i < 11; i++) if (rnd(i + id * 12, 125) > clamp((end - 8) / 12)) { float d = l * .60f * (i + .5f) / 11 * smooth(up * 2), e = w * 1.7f * (rnd(i + id * 12, 123) - .5f); ground(m, x + ca * d - sa * e, z + sa * d + ca * e, i % 2 == 0 ? .5f : .375f, i % 3 == 0 ? 0xFF4A3322 : i % 3 == 1 ? 0xFF5E432C : 0xFF3A2718, i, .010f); }      // bare earth where it lay
+        for (int i = 1; i < (gone > 0 ? last - 1 : last); i++) { int s = (i + id) % 2; if (rnd(i, 121 + id) < .10f) continue; float an = SN[i] + .1f, C = cos(an), S = sin(an), off = (s - .5f) * w * .85f; page(x + ca * (SX[i] - S * .02f) - sa * off, SY[i] + C * .02f, z + sa * (SX[i] - S * .02f) + ca * off, -sa, 0, ca, ca * C, S, sa * C); if (nx * -ca * S + ny * C + nz * -sa * S < 0) { nx = -nx; ny = -ny; nz = -nz; } float age = up * 14 - i * 1.4f; if (age > 0) letter(m, id * 13 + i * 3 + s, seg * (1.25f + .4f * rnd(i, 128 + id)), clamp(age / 3), Math.max(.15f, 1 - age / 9) * (1 - clamp(end / 8)), false); }
+        if (end > 3) scabs(m, end - 3, x + ca * SX[K] * .6f, SY[K / 2] + .3f, z + sa * SX[K] * .6f, w, l * .7f, 7, 10, 130 + id);
+    }
+    private static final float[] SX = new float[12], SY = new float[12], SN = new float[12];
+}
