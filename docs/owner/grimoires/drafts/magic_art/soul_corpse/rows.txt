@@ -19,3 +19,4 @@ corpse_puppet_strings SOUL_CORPSE_FX1=cast
 corpse_death_rattle SOUL_CORPSE_FX3=zone*1.2! SOUL_CORPSE_FX1=hide
 corpse_revenant_rush SOUL_CORPSE_FX1=cast
 soul_abductor SOUL_CORPSE_FX2=zone*3 SOUL_CORPSE_FX1=hide
+ultimate_soulcorpse SOUL_CORPSE_FX2=hide SOUL_CORPSE_FX3=hide CORPSE_RAISE=hide VORTEX=hide +front~s:282

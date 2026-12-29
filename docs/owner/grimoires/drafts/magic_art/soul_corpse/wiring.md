@@ -1,27 +1,20 @@
-# Soul Corpse Magic: wiring (rows.txt says which effect becomes which drawing; sheet soul_corpse.sheet)
+# Soul Corpse Magic drawings, wiring
 
-Class `SoulCorpseSpells` (art name `soul_corpse`, book `book_soul_corpse`), 21 pages drawn. Uses `SoulCorpseFlow` for `attribute_bolt` and `attribute_field`.
+Class: `HqSoulCorpse.java` (package vfx.client.flow, all 22 pages of book_soul_corpse, the Ultimate included). Rows: `rows.txt`
+(the earlier rows plus the Ultimate). It replaces the earlier `SoulCorpseSpells.java` hand-over: no skulls, coffins or crosses,
+stitched dead, cloth, threads, puppet bars and blue-grey wisps instead.
 
-## Figures and pictures
-`assets/anime_multiverse/paint_figures/soul_corpse_*.txt` (11: coffin, arm, skull, bone, grave, rood, crypt, spike, book, revenant, soul), painted on the kit sheet `tex/magic_kit_draft.png`.
-Sources: `models.py` (tools/blender/spell_lib, run in Blender's `bpy`).
+Figures (Blender, `models.py`): stitched zombie, No.0 to No.4, grave arm, cloth doll, puppet bar, stitched plate, coffin nail,
+bone charm, soul.
 
-## Needs code
-Nothing is needed for the pages to draw. Would be better:
-- `attribute_bolt`: do not render the nail prop with the new drawing on (two nails show, slightly out of step).
-- `corpse_marionette`: send FX3 at the puppet's spot (2 blocks from the caster).
-- `corpse_swap`: a second send from the old body to the new one (20 ticks) would show the pale after-images (the `cast` drawing has them).
-- `soul_abductor`: one effect per healed player, so a soul dives into each real ally.
-- Bone Rattle's drawn bone does not stop at a hit (the old trail did not either).
+Needs code (nothing done, looks only):
+- `attribute_bolt`: the nail prop flies too, so two nails can show slightly out of step.
+- `corpse_legion`, `attribute_field`: the real zombies and hand props also stand up; positions do not line up exactly.
+- `soul_abductor`: one effect per healed player would send a soul into each real ally.
+- `true_soul_corpse`: the thread cuffs stand on a ring, not on real wrists.
 
-## Sources
-en-wiki Soul Corpse Magic, No.0 to No.4, Soul Abductor, from search summaries only (the pages themselves answered HTTP 402); the Japanese wiki gave only names. The rest is the mod's own.
+Sources: the card (Black Clover fandom "Soul Abductor", en wiki "Fana"); looks of No.0 to No.4 are the mod's own text.
+Japanese wiki not used.
 
-## Server values worth knowing
-`castCircle` of this book is `SOUL_CORPSE_FX1` following the caster (12 ticks, 0.6 x power), the same shape as the beams; the beam drawings show nothing under 3 blocks, so the circle vanishes where a page's row is `cast`.
-Faces: legion 2151 (cooldown 90 s), domain 1687, david 1654, grasp 1582, the rest under 1600; bone rattle 439 x 3, reanimation raise 398 per body (server caps the bodies).
-
-## Not happy with
-- Bone Rattle is small at the far end of its 20 blocks.
-- The strings (Puppet Strings, Marionette Thread) look like flat pale cords from the side.
-- The named undead's drawings (No.0 to No.4) are small when the body rises more than a few blocks away; the number over them carries it.
+Not happy with: the ground hands (Grasping Dead) sit below the view when looking level; Corpse Plate is small on
+the body; the Ultimate's dead are small from far behind. Stills only: movement, sound, feel and multiplayer were not checked.

@@ -14,24 +14,6 @@ R['stone'] = ramp('22222E 3A3D52 565B74 7A819B A3AAC4')
 R['soul'] = ramp('6A52C0 8C74DC A890EC C8B4F8 E8DEFF FFFFFF')
 R['wrap'] = ramp('5E5446 8A8070 B8AE9A DAD2BE F2ECDC')
 
-# ---------------------------------------------------------------- the coffin (foot 0, 38 tall, open side +z); the lid hangs on its foot edge
-model('soul_corpse_coffin')
-b = bone('body', -1, 0, 0, 0)
-SEG = ((0, 5, 11), (5, 6, 13), (11, 6, 15), (17, 7, 17), (24, 5, 18), (29, 5, 15), (34, 4, 11))
-for y, h, w in SEG:
-    box(b, 0, y, -3.6, w, h, 1.6, 'wood', art='plates')
-    for s in (1, -1): box(b, s * (w / 2 - .7), y, 0, 1.6, h, 7, 'wood', art='bands')
-    box(b, 0, y, -2.6, w - 3, h, .5, 'iron')
-box(b, 0, -1, 0, 12, 1.6, 8, 'iron', art='chip'); box(b, 0, 37.6, 0, 12, 1.4, 8, 'iron', art='chip')
-box(b, 0, 12, -5.0, 2.4, 20, .8, 'bone'); box(b, 0, 25, -5.1, 9.4, 2.4, .8, 'bone')
-for y in (5, 33): box(b, 0, y, -4.8, 10, 1.6, .8, 'iron', art='chip')
-lid = bone('lid', b, 0, 0, 3.6)
-for y, h, w in SEG:
-    box(lid, 0, y, 4.4, w + .6, h, 1.6, 'wood', art='plates')
-    for s in (1, -1): box(lid, s * (w / 2), y, 4.6, 1.2, h, 1.8, 'iron')
-box(lid, 0, 10, 5.6, 2.4, 22, .8, 'bone'); box(lid, 0, 24, 5.7, 10, 2.4, .8, 'bone')
-for y in (4, 33): box(lid, 0, y, 5.4, 9, 1.4, .8, 'iron', art='chip')
-
 # ---------------------------------------------------------------- an arm of the dead out of the ground (26 tall)
 model('soul_corpse_arm')
 a = bone('arm', -1, 0, 0, 0)
@@ -46,104 +28,111 @@ for k, l in enumerate((3.6, 4.6, 4.2)):
     x = -2.4 + k * 2.4
     box(f, x, 22.4, 0, 1.9, l, 2.2, 'zombie'); box(f, x, 22.2 + l, .9, 1.7, 3, 1.9, 'zombie', rot=(34, 0, 0), at=(x, 22.4 + l, .2)); box(f, x, 24.4 + l, 2.6, 1.1, 1.8, 1.1, 'iron', rot=(52, 0, 0))
 
-# ---------------------------------------------------------------- a screaming skull (origin in its middle)
-model('soul_corpse_skull')
-k = bone('head', -1, 0, 0, 0)
-box(k, 0, -1, -.6, 11, 8, 10.4, 'bone', art='chip')
-box(k, 0, 7, -.8, 9, 1.4, 8.4, 'bone', art='chip')
+R['skin'] = ramp('2A3634 45594F 667A6C 8C9E8C B4C0AC')
+R['robe'] = ramp('7C7A74 A8A49A CCC8BC E8E4D8 FAF8F0')
+R['strap'] = ramp('1A0E0A 32201A 4E342A 6E4E3E 8E6E5A')
+R['patch'] = ramp('201A2C 342A44 4C4060 6A5A80 8A7AA0')
+R['soul'] = ramp('3E5078 5A709C 7E94BC A8BCDA D4E2F4 FFFFFF')
+
+def stitch(b, x, y, z, n, dx=0, dy=1.6):
+    for k in range(n): box(b, x + dx * k, y + dy * k, z, 1.8, .45, .4, 'iron')
+
+# one blocky dead body, 32 tall, front +z   joints 0 body, 1 head, 2 armR, 3 armL, 4 legR, 5 legL
+def dead(name, skin='skin', cloth='rag', tw=8, th=12, aw=4, lw=4, lh=12, head=8, eyes='soul'):
+    model(name); b = bone('body', -1, 0, lh, 0)
+    box(b, 0, lh, 0, tw, th, 4.4, cloth, art='web')
+    top = lh + th
+    h = bone('head', b, 0, top, 0); box(h, 0, top, 0, head, head, head, skin, art='chip')
+    for s in (1, -1): box(h, s * head * .2, top + head * .42, head / 2 + .1, head * .2, head * .13, .4, eyes)
+    for s, n in ((1, 'armR'), (-1, 'armL')):
+        x = s * (tw + aw) / 2; a = bone(n, b, x, top - 1, 0)
+        box(a, x, top - 6, 0, aw, 6, aw, cloth, art='web'); box(a, x, top - 13, 0, aw * .9, 7, aw * .9, skin, art='chip'); box(a, x, top - 10, 0, aw * 1.08, 2.4, aw * 1.08, 'wrap', art='bands')
+    for s, n in ((1, 'legR'), (-1, 'legL')):
+        g = bone(n, b, s * lw / 2, lh, 0); box(g, s * lw / 2, 0, 0, lw - .1, lh, lw, cloth, art='web'); box(g, s * lw / 2, lh * .2, 0, lw * 1.08, 2.2, lw * 1.08, 'wrap', art='bands')
+    return b, h, top
+
+# the ordinary stitched zombie
+b, h, top = dead('soul_corpse_zombie')
+box(h, 0, top + 6, 0, 8.5, 1.6, 8.5, 'wrap', art='bands', rot=(0, 0, 10)); box(b, 0, 16, 0, 8.6, 2, 5, 'wrap', art='bands', rot=(0, 0, -18)); stitch(b, 1.4, 13, 2.4, 5); stitch(h, -2.2, top + 1, 4.3, 3)
+# No.4: bandaged, gold ringed eyes
+b, h, top = dead('soul_corpse_jimmy', skin='wrap', cloth='wrap', eyes='iron')
 for s in (1, -1):
-    box(k, s * 2.6, 1, 4.4, 3.8, 3.6, 1, 'iron'); box(k, s * 2.4, 1.8, 4.9, 1.6, 1.6, .5, 'soul')
-    box(k, s * 4.6, -3, 2.6, 2, 2.4, 4, 'bone')
-box(k, 0, -1, 4.6, 1.6, 2, .8, 'iron')
-box(k, 0, -2.8, 3.6, 7.4, 2, 2.6, 'bone')
-for x in (-2.6, -.9, .9, 2.6): box(k, x, -4.2, 4.2, 1.1, 1.5, 1, 'bone')
-j = bone('jaw', k, 0, -2, -2)
-box(j, 0, -8.2, 1, 7.6, 2.2, 7, 'bone', art='chip')
-for s in (1, -1): box(j, s * 3.4, -6.4, -1.4, 1.2, 4, 2, 'bone')
-for x in (-2.6, -.9, .9, 2.6): box(j, x, -6.1, 4, 1.1, 1.5, 1, 'bone')
-
-# ---------------------------------------------------------------- a big thigh bone along +z (front)
-model('soul_corpse_bone')
-b = bone('body', -1, 0, 0, 0)
-box(b, 0, -1.8, 0, 3.6, 3.6, 18, 'bone', art='chip')
-for z in (-10, 10):
-    for s in (1, -1): box(b, s * 2.2, -2.6, z + (1 if z > 0 else -1) * .4, 4.2, 5.2, 4.6, 'bone', art='chip')
-    box(b, 0, -2.2, z - (2 if z > 0 else -2), 5, 4.4, 2, 'bone')
-box(b, 0, -2.3, -3, 4.4, 4.6, 2, 'rag', art='web'); box(b, 0, -2.4, 2.6, 4.6, 4.8, 1.2, 'wrap')
-
-# ---------------------------------------------------------------- a headstone on its mound, and a wooden grave cross
-model('soul_corpse_grave')
-b = bone('body', -1, 0, 0, 0)
-box(b, 0, 0, 0, 11, 13, 3, 'stone', art='chip'); box(b, 0, 13, 0, 8.6, 2.2, 3, 'stone', art='chip'); box(b, 0, 15, 0, 5, 1.4, 3, 'stone')
-box(b, 0, 6, 1.7, 1.6, 7, .6, 'iron'); box(b, 0, 9.6, 1.7, 5.4, 1.6, .6, 'iron')
-box(b, 0, 0, 1.4, 12.4, 2.4, 3.6, 'stone', art='chip'); box(b, 2.6, 2.4, 1.7, 3, 1.4, .8, 'zombie', art='chip')
-model('soul_corpse_rood')
-b = bone('body', -1, 0, 0, 0)
-box(b, 0, 0, 0, 2.6, 24, 2.2, 'wood', art='bands'); box(b, 0, 15, .2, 12.4, 2.6, 2.4, 'wood', art='bands', rot=(0, 0, 4))
-box(b, 0, 14.8, .4, 3.4, 3, 2.8, 'wrap', art='bands')
-for s in (1, -1): box(b, s * 6.6, 15, .2, 1.2, 3.4, 3, 'iron', rot=(0, 0, 4), at=(0, 16.3, 0))
-
-# ---------------------------------------------------------------- the gate of the necropolis (42 tall, 26 wide), a violet door
-model('soul_corpse_crypt')
-b = bone('body', -1, 0, 0, 0)
-for s in (1, -1):
-    box(b, s * 10, 0, 0, 8, 3, 9, 'stone', art='chip'); box(b, s * 10, 3, 0, 6, 22, 7, 'stone', art='plates'); box(b, s * 10, 25, 0, 8, 3, 9, 'stone', art='chip')
-    box(b, s * 10, 28, 0, 3.4, 6, 3.4, 'stone'); box(b, s * 10, 34, 0, 1.8, 3, 1.8, 'iron')
-    box(b, s * 6, 3, 1, 2, 21, 4, 'iron', art='chip')
-box(b, 0, 24, 0, 14, 5, 7.6, 'stone', art='chip'); box(b, 0, 29, 0, 10, 3.6, 6.6, 'stone', art='chip'); box(b, 0, 32.6, 0, 6, 3.2, 5.6, 'stone'); box(b, 0, 35.8, 0, 2, 6, 2, 'iron'); box(b, 0, 37.6, 0, 6, 1.8, 1.8, 'iron')
-box(b, 0, 0, -1.2, 11, 24, 1, 'soul', art='flow')
-box(b, 0, 25, 4.4, 5.4, 5, 2, 'bone', art='chip')
-for s in (1, -1): box(b, s * 1.3, 27, 5.6, 1.6, 1.6, .5, 'iron')
-box(b, 0, 23.6, 4.2, 3.6, 1.6, 1.6, 'bone')
-
-# ---------------------------------------------------------------- an open grimoire (lies in the x z plane, spine along z)
-model('soul_corpse_book')
-b = bone('body', -1, 0, 0, 0)
-box(b, 0, -1.6, 0, 1.6, 1.4, 17, 'iron', art='chip')
-for s, n in ((1, 'right'), (-1, 'left')):
-    w = bone(n, b, 0, -.8, 0)
-    box(w, s * 6.6, -1.6, 0, 12.6, 1.2, 17, 'wood', art='plates')
-    box(w, s * 6, -.4, 0, 11, 1.8, 15.4, 'wrap', art='clay')
-    for z in (-5.2, -2.6, 0, 2.6, 5.2): box(w, s * 6.2, 1.4, z, 7.6, .3, .9, 'soul')
-    for z in (-8, 8): box(w, s * 12, -1.8, z, 2.4, 1.6, 2.4, 'gold')
-
-# ---------------------------------------------------------------- the revenant: a lunging, wrapped corpse with long claws (front +z)
-model('soul_corpse_revenant')
-hip = bone('hips', -1, 0, 14, 0)
-box(hip, 0, 13, 0, 9, 4, 5, 'rag', art='web')
-ch = bone('chest', hip, 0, 16, 0)
-box(ch, 0, 16, 2, 11, 12, 6, 'rag', art='web', rot=(30, 0, 0), at=(0, 16, 0)); box(ch, 0, 20, 2.2, 11.6, 2, 6.6, 'wrap', art='bands', rot=(30, 0, 0), at=(0, 16, 0))
-box(ch, -2, 16, 2, 2.2, 10, 6.8, 'wrap', art='bands', rot=(30, 0, 20), at=(0, 16, 0))
-hd = bone('head', ch, 0, 26, 7)
-box(hd, 0, 25, 8.4, 9, 9, 9, 'zombie', art='chip', rot=(12, 0, -8)); box(hd, 0, 29.4, 8.4, 9.6, 2.2, 9.6, 'wrap', art='bands', rot=(12, 0, -8), at=(0, 29.5, 8.4))
-for s in (1, -1): box(hd, s * 2.2, 29.2 - s * .4, 13.2, 2.4, 1.4, .8, 'soul', rot=(12, 0, -8), at=(0, 29.5, 8.4))
-box(hd, 0, 26, 12.6, 5, 2.2, .8, 'iron', rot=(12, 0, -8), at=(0, 29.5, 8.4))
+    for off, sz, m, z in ((0, 3.6, 'gold', 4.3), (0, 2.4, 'iron', 4.45), (.3, 1.3, 'gold', 4.6), (.3, .5, 'iron', 4.75)): box(h, s * 2.1 + off * s, top + 4.2 - sz / 2, z, sz, sz, .3, m)
+for y in (14, 18, 22): box(b, 0, y, 0, 8.6, 1.2, 5, 'rag', rot=(0, 0, 14 if y % 4 else -12))
+box(h, 3, top + 6.5, -1, 1, 4, 3, 'wrap', art='bands', rot=(0, 0, -34))
+# No.3: huge, patched, humped
+b, h, top = dead('soul_corpse_david', tw=15, th=13, aw=7, lw=6, lh=9, head=7)
+box(b, 0, 18, -3, 14, 10, 6, 'skin', art='chip', rot=(20, 0, 0)); box(b, -3.6, 12, 2.2, 6, 6, .6, 'patch', art='clay'); box(b, 4, 17, 2.3, 5, 5, .6, 'wrap', art='clay'); box(b, 3, 10, 2.2, 4, 4, .6, 'strap')
+stitch(b, -.6, 10, 2.8, 8); stitch(b, -6.6, 12, 2.8, 4)
+for s in (1, -1): box(b, s * 11, 21, 0, 8, 5, 8, 'patch', art='clay', rot=(0, 0, -s * 12))
+# No.2: hooded, plated and strapped
+b, h, top = dead('soul_corpse_alfredo', cloth='iron', tw=9)
+box(h, 0, top + 7, -.4, 10, 2.4, 10, 'patch', art='web'); box(h, 0, top - 1, -4.4, 10, 9, 1.6, 'patch', art='web')
+for s in (1, -1): box(h, s * 4.6, top - 1, -.4, 1.4, 9, 9, 'patch', art='web'); box(b, s * 6.6, 21, 0, 5, 4, 6, 'iron', art='plates')
+box(h, 0, top + .2, 4.2, 7.4, 2.8, .8, 'iron', art='chip')
+for y, t in ((14, 16), (19, -16)): box(b, 0, y, 0, 9.6, 1.6, 5.2, 'strap', rot=(0, 0, t))
+box(b, 0, 16, 2.5, 3, 3, .6, 'soul')
+# No.1: tall, thin, white robe and a plain tall hat
+model('soul_corpse_carl'); b = bone('body', -1, 0, 16, 0)
+for y, hh, w, d in ((0, 6, 10, 8), (6, 6, 8.6, 6.6), (12, 8, 7, 5), (20, 10, 6, 4)): box(b, 0, y, 0, w, hh, d, 'robe', art='web')
+box(b, 0, 2, 4.1, 1.4, 26, .4, 'soul'); box(b, 0, 28, 0, 8.4, 2.4, 5.6, 'robe', art='bands')
+h = bone('head', b, 0, 30, 0); box(h, 0, 30, 0, 6.4, 7, 6, 'skin', art='chip')
+for s in (1, -1): box(h, s * 1.4, 33, 3.1, 1.6, .7, .4, 'soul')
+for y, hh, w in ((36.4, 3, 7.2), (39.4, 3, 6), (42.4, 2.6, 4.4), (45, 2, 2.6)): box(h, 0, y, 0, w, hh, 4, 'robe', art='web')
 for s, n in ((1, 'armR'), (-1, 'armL')):
-    u = bone(n, ch, s * 7, 25, 5)
-    box(u, s * 7.6, 15, 5, 4.4, 11, 4.4, 'rag', art='web', at=(s * 7, 25, 5)); box(u, s * 7.6, 4, 5, 3.8, 11, 3.8, 'zombie', art='chip'); box(u, s * 7.6, 9, 5, 4.4, 3, 4.4, 'wrap', art='bands')
-    box(u, s * 7.6, .4, 5.4, 5, 4, 4, 'zombie')
-    for k in range(3): box(u, s * 7.6 + (k - 1) * 1.7, -4.6, 6.6, 1.1, 6, 1.2, 'bone', rot=(-22, 0, (k - 1) * 9), at=(s * 7.6 + (k - 1) * 1.7, 1, 6))
-for s, n, a in ((1, 'legR', -30), (-1, 'legL', 34)):
-    g = bone(n, hip, s * 2.6, 14, 0)
-    box(g, s * 2.6, 0, 0, 4, 14, 4, 'rag', art='web', rot=(a, 0, 0), at=(s * 2.6, 14, 0)); box(g, s * 2.6, 3, 0, 4.6, 2.4, 4.6, 'wrap', art='bands', rot=(a, 0, 0), at=(s * 2.6, 14, 0))
-tl = bone('tail', ch, 0, 25, -2)
-for k, (x, l) in enumerate(((-3.6, 14), (0, 18), (3.6, 12))): box(tl, x, 24, -3 - l / 2, 1.8, .7, l, 'wrap', art='bands', rot=(-8 - k * 5, (k - 1) * 9, 0), at=(x, 24, -2))
-
-# ---------------------------------------------------------------- a soul: a pale head with a tail that thins away below
-model('soul_corpse_soul')
-b = bone('body', -1, 0, 0, 0)
-box(b, 0, 0, 0, 9, 8, 8, 'soul', art='flow')
-for s in (1, -1): box(b, s * 2.1, 3, 4, 2.2, 2.8, .6, 'iron')
-box(b, 0, .8, 4, 2.6, 1.8, .6, 'iron')
+    a = bone(n, b, s * 4.6, 29, 0); box(a, s * 4.8, 16, 0, 2.8, 13, 3, 'robe', art='web'); box(a, s * 4.8, 10, 0, 2, 6, 2, 'skin', art='chip')
+# No.0: blank white mask, grey tail of hair, dark coat
+b, h, top = dead('soul_corpse_michael', cloth='iron', tw=9, th=13)
+box(h, 0, top + .4, 4.2, 7.4, 7.2, .9, 'robe'); box(h, 0, top + 7, -.3, 8.8, 2, 8.8, 'hair', art='chip'); box(h, 0, top, -4.2, 8.8, 7, 1, 'hair', art='chip')
+t = bone('tail', h, 0, top + 6, -4.6)
+box(t, 0, top - 1, -5.6, 2.8, 7, 2.6, 'hair', art='flow', rot=(18, 0, 0)); box(t, 0, top - 8, -7.6, 2, 8, 2, 'hair', art='flow', rot=(12, 0, 0))
+for s in (1, -1): box(b, s * 3.2, 3, -1.6, 3.6, 11, 1.4, 'iron', art='web', rot=(0, 0, s * 8)); box(b, s * 5.6, 24, 0, 4, 2, 6, 'strap')
+box(b, 0, 12, 2.3, 1, 13, .3, 'soul')
+# a small cloth doll with button eyes
+model('soul_corpse_doll'); b = bone('body', -1, 0, 10, 0)
+box(b, 0, 10, 0, 9, 12, 5, 'wrap', art='web'); h = bone('head', b, 0, 22, 0); box(h, 0, 21.4, 0, 11, 10, 8, 'wrap', art='web')
+for s in (1, -1): box(h, s * 2.5, 25.6, 4.2, 2.4, 2.4, .5, 'iron')
+stitch(h, -2.4, 23, 4.3, 4, 1.6, 0); stitch(b, 0, 12, 2.7, 5)
+for s, n in ((1, 'armR'), (-1, 'armL')): a = bone(n, b, s * 5.6, 20, 0); box(a, s * 6, 10, 0, 3, 11, 3, 'patch', art='web')
+for s, n in ((1, 'legR'), (-1, 'legL')): g = bone(n, b, s * 2.4, 10, 0); box(g, s * 2.4, 0, 0, 3.4, 10, 3.6, 'wrap', art='web')
+# the puppeteer's bar: two long rails tied by one short one (origin in the middle)
+model('soul_corpse_bar'); b = bone('body', -1, 0, 0, 0)
+for x in (-6, 6):
+    box(b, x, -1, 0, 2.4, 2, 20, 'wood', art='plates')
+    for z in (-9, 9): box(b, x, -1.3, z, 3, 2.6, 1.4, 'soul')
+box(b, 0, -.8, 0, 14, 1.6, 2.4, 'wood', art='plates'); box(b, 0, 1, 0, 3, 2, 3, 'wrap', art='bands')
+# a plate of stitched cloth (front +z, origin in the middle)
+model('soul_corpse_plate'); b = bone('body', -1, 0, 0, 0)
+box(b, 0, -8, 0, 12, 16, 1.4, 'patch', art='clay'); box(b, -2, -6, .8, 6, 7, .4, 'wrap', art='clay'); box(b, 2.4, 1, .8, 5, 5, .4, 'rag', art='clay')
+for x in (-6, 6): box(b, x, -8, .2, 1.2, 16, 1.8, 'wrap', art='bands')
+stitch(b, -4.6, -6.6, 1.2, 8, 0, 1.8); stitch(b, 4.8, -6.4, 1.2, 8, 0, 1.8)
+# a coffin nail, point +z
+model('soul_corpse_nail'); b = bone('body', -1, 0, 0, 0)
+box(b, 0, -1, -2, 2, 2, 14, 'iron', art='chip'); box(b, 0, -.6, 6.4, 1.2, 1.2, 3, 'iron'); box(b, 0, -.3, 8.6, .6, .6, 2, 'robe'); box(b, 0, -2.6, -9.6, 5.2, 5.2, 1.6, 'iron', art='chip'); box(b, 0, -1.6, -6, 3.2, 3.2, 3, 'wrap', art='bands')
+# a rattling charm: three bone pieces tied together
+model('soul_corpse_charm'); b = bone('body', -1, 0, 0, 0)
+for x, y, z, l, a in ((-2.6, -5, 0, 10, 24), (2.6, -4, .6, 9, -30), (0, -7, -1.4, 12, 4)):
+    box(b, x, y, z, 1.6, l, 1.6, 'bone', rot=(0, 0, a))
+    for e in (-.4, l - 1.4): box(b, x, y + e, z, 2.6, 1.8, 2.2, 'bone', rot=(0, 0, a), at=(x, y + l / 2, z))
+box(b, 0, -1.4, 0, 4, 2.6, 3.6, 'wrap', art='bands'); box(b, 0, -.8, 2, 1.2, 1.2, .6, 'soul')
+# a soul: a soft light with a thinning tail below, no face
+model('soul_corpse_soul'); b = bone('body', -1, 0, 0, 0)
+box(b, 0, 0, 0, 8, 8, 8, 'soul', art='flow'); box(b, 0, 2, 0, 9.4, 4, 4, 'soul'); box(b, 0, 2, 0, 4, 4, 9.4, 'soul')
 t = bone('tail', b, 0, 0, 0)
-box(t, 0, -5, -.6, 7, 5.4, 6, 'soul', art='flow'); box(t, .8, -9.4, -1.8, 4.6, 4.6, 4, 'soul', art='flow'); box(t, -.4, -12.8, -3.4, 2.6, 3.8, 2.4, 'soul'); box(t, .6, -15.4, -4.8, 1.4, 2.8, 1.4, 'soul')
-for s in (1, -1): box(t, s * 5, -4, -.6, 1.8, 5, 2, 'soul', rot=(0, 0, s * 34))
-
-# ---------------------------------------------------------------- a spike of stone torn out of the ground (30 tall), blocky steps
-model('soul_corpse_spike')
-b = bone('body', -1, 0, 0, 0)
-for k, (y, h, w) in enumerate(((0, 8, 9), (8, 7, 7), (15, 6, 5), (21, 5, 3.2), (26, 4, 1.6))):
-    box(b, (k % 2) * .7 - .3, y, (k % 3) * .5 - .5, w, h + .2, w, 'stone', art='chip', rot=(0, k * 17, 0))
-box(b, 3.6, 0, 2.6, 4, 7, 4, 'stone', art='chip', rot=(0, 30, -18), at=(3.6, 0, 2.6))
+box(t, 0, -5, -.6, 6, 5.4, 5, 'soul', art='flow'); box(t, .8, -9.4, -1.8, 3.8, 4.6, 3.4, 'soul', art='flow'); box(t, -.4, -12.8, -3.4, 2.2, 3.8, 2, 'soul'); box(t, .6, -15.4, -4.8, 1.2, 2.8, 1.2, 'soul')
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+from PIL import Image
+im = np.array(Image.open(sys.argv[1] + '/magic_kit_draft.png').convert('RGBA')); assert not im[448:].any()
+g = np.random.default_rng(3); y, x = np.mgrid[0:32, 0:32].astype(float)
+def put(u, pal, v):
+    p = ramp(pal); o = np.zeros((32, 32, 4), np.uint8); o[..., :3] = p[np.clip((v * len(p)).astype(int), 0, len(p) - 1)]; o[..., 3] = 255; im[448:480, u:u + 32] = o
+v = .62 + (g.random((32, 32)) - .5) * .2 - .22 * (((x + y) % 8) < 2)
+put(0, '7C8AA8 A8B8D4 D8E4F6 FFFFFF', v)              # thread
+put(32, '2A3450 44547A 6C7899 8C9CC0', v)             # wisp blue-grey
+put(64, '0C1020 161C34 242C4A', v)                    # deep
+put(96, 'E8F4FF F4FAFF FFFFFF', g.random((32, 32)))   # light
+put(128, '8A8070 B8AE9A DAD2BE F2ECDC', .5 + (g.random((32, 32)) - .5) * .8)   # cloth
+put(160, '8A5510 C98A1C F0BC34 FFE070', v)            # gold
+put(192, 'FFFFFF', x * 0)
+Image.fromarray(im).save(sys.argv[1] + '/magic_kit_draft.png', optimize=True)
