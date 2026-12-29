@@ -13,10 +13,10 @@ final class CreationSpells extends MagicArt {
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
         clear(); G = -1.55f; switch (spell) {
             case BLADE -> blade(m, t, dur, len); case WALLP -> wall(m, t, dur, len); case HAWK -> hawks(m, t, dur, len); case FISH -> fish(m, t, dur, len); case SPEARP -> spear(m, t, dur, len); case ARROWS -> arrows(m, t, dur, len); case CHAINS -> chains(m, t, dur, len); case STEED -> steed(m, t, dur, len); default -> { return false; }
-        } return true;
+        } if (spell != WALLP) OwnEye.out(m, 0, G); return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
-        clear(); G = 0.03f; switch (spell) { case ARSENAL -> arsenal(m, t, dur, r); case ARMOR -> armor(m, t, dur, r); case SHIELDP -> shield(m, t, dur, r); case HAMMERP -> hammer(m, t, dur, r); case CAGE -> cage(m, t, dur, r); case REPAIRS -> repairs(m, t, dur, r); case COLOSSUS -> colossus(m, t, dur, r); case ULTIMATE -> genesis(m, t, dur, r); default -> { return false; } } return true;
+        clear(); G = 0.03f; switch (spell) { case ARSENAL -> arsenal(m, t, dur, r); case ARMOR -> { armor(m, t, dur, r); OwnEye.out(m, 0, G); OwnEye.calm(m, t, dur); } case SHIELDP -> shield(m, t, dur, r); case HAMMERP -> hammer(m, t, dur, r); case CAGE -> cage(m, t, dur, r); case REPAIRS -> repairs(m, t, dur, r); case COLOSSUS -> colossus(m, t, dur, r); case ULTIMATE -> genesis(m, t, dur, r); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         clear(); G = -0.95f; switch (spell) { case HAWK -> struck(m, t, dur, p, false); case ARROWS -> struck(m, t, dur, p, true); default -> { return false; } } return true;
