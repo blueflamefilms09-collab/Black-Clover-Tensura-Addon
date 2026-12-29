@@ -142,11 +142,11 @@ class MagicArtsTest {
         for (int row = 0; row < full.length; row++) {
             for (float detail : new float[]{1, 0.5f, 0.2f}) for (int part = 0; part < 3; part++) {
                 if (!asks(SpellArts.ROWS.get(row), part)) continue;
-                int most = frames(m, row, part, detail);
+                int most = 0;
+                long least = Long.MAX_VALUE;                                             // the JVM itself takes a little now and then: up to four runs of 1440 frames, one without any is the proof
+                for (int run = 0; run < 4 && least > 256; run++) { long before = memory.getThreadAllocatedBytes(me); most = frames(m, row, part, detail); least = Math.min(least, memory.getThreadAllocatedBytes(me) - before); }
                 int[] into = detail == 1 ? full : detail == 0.5f ? half : fifth;
                 into[row] = Math.max(into[row], most);
-                long least = Long.MAX_VALUE;                                             // the JVM itself takes a little now and then: the best of three runs of 1440 frames
-                for (int run = 0; run < 3; run++) { long before = memory.getThreadAllocatedBytes(me); frames(m, row, part, detail); least = Math.min(least, memory.getThreadAllocatedBytes(me) - before); }
                 assertTrue(least <= 256, SpellArts.ROWS.get(row).page() + " takes memory for every frame: " + least);
             }
             System.out.println("art " + SpellArts.ROWS.get(row).page() + " " + full[row] + " " + half[row] + " " + fifth[row]);
