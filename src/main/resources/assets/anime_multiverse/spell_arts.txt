@@ -180,3 +180,19 @@ star_chain STAR_MAGIC=cast
 orbit_barrage STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
 stardust_field STAR_MAGIC=zone*3
 ultimate_star BORN_NOVA=hide STAR_MAGIC=hide LIGHT_FLARE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:60
+@ yami book_dark
+death_thrust DARKFX_CAST=cast:36 DARKFX_BURST=hide
+iai_slash DARKFX_CAST=cast:32 DARKFX_BURST=hide
+deep_black_blade DARK_SLASH_BLADE=hide DARK_SLASH_AVIDYA=hide +run@6*1.2:44
+dark_cloaked_afterimage DARK_IAI=cast:34
+dark_cloaked_crossing_slash DARK_SLASH_WILD=hide +run@5*1.25:34
+avidya_blunt_strike DARK_SLASH_AVIDYA=hide +run@3.5:34
+black_cocoon DARKFX_ZONE=hide +zone*1.2:114
+dusk DARKFX_BURST=hide +zone*7:114
+black_blade_shadow_strike DARK_SLASH_BLADE=cast:36
+avidya_slash DARKFX_CAST=hide +cast@17:34 !prop
+avidya_wild_slash DARKFX_CAST=hide +cast@12*0.8:42 !prop
+black_hole DARKFX_ZONE=zone:60 !prop
+black_moon DARKFX_ZONE=zone:200 !prop
+dimension_slash DARKFX_CAST=hide DARKFX_BURST=hide +run@18*1.5:46 !prop
+dimension_slash_equinox DARKFX_CAST=hide DARKFX_BURST=hide +run@48*2.4:46 !prop
