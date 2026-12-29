@@ -613,7 +613,9 @@ public final class WikiSpells {
             CottonCloudEntity.spawn(sl, CottonCloudEntity.BURST, to.add(0, 0.2, 0), 1.0f, 24);
             for (LivingEntity e : GrimoireBook.around(p, to, 2.2)) {
                 b.hurt(i, p, e, mode, 6f);
-                int ticks = BalanceLaw.controlTicks(e, 60);
+                int ticks = CottonWork.on() ? CottonWork.sleep(e, MagicWorkRules.sleep("sleeping_sheep_strike"), true) : 0;
+                if (ticks > 0) continue;
+                ticks = BalanceLaw.controlTicks(e, 60);
                 e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 4));
                 e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, ticks, 0));
                 e.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, ticks, 2));
@@ -630,12 +632,16 @@ public final class WikiSpells {
         CottonCloudEntity.spawn(sl, CottonCloudEntity.PLATFORM, base, 1.5f, 110);
         CottonSheepEntity.cooks(sl, base.add(0, 0.4, 0), 3, 1.5, 110);
         com.newuniverse.nusmp.vfx.VfxSpawn.moment(sl, com.newuniverse.nusmp.vfx.SpellArts.now(), new java.util.BitSet(), 0, 110, p.position(), null, 1.5f, 0xFFF4E6);   // its own drawing stands where it was cooked
-        for (Player a : p.serverLevel().getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(7), x -> x == p || x.isAlliedTo(p))) {
-            BalanceLaw.heal(a, a.getMaxHealth() * 0.2f);
-            a.getFoodData().eat(8, 0.8f);
-            a.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
-        }
+        List<Player> friends = p.serverLevel().getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(7), x -> x == p || x.isAlliedTo(p));
+        if (CottonWork.on()) CottonWork.serve(sl, base.add(0, 0.4, 0), friends, f -> { meal((Player) f); CottonWork.refresh(f, MagicWorkRules.PLATE_MANA); });
+        else friends.forEach(WikiSpells::meal);
         return true;
+    }
+
+    private static void meal(Player a) {
+        BalanceLaw.heal(a, a.getMaxHealth() * 0.2f);
+        a.getFoodData().eat(8, 0.8f);
+        a.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
     }
 
     /** Sheep Bondage: a cotton sheep leaps at the foe, hugs it, and a cocoon of cotton holds it. */

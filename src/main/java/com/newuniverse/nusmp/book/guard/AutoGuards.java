@@ -132,6 +132,8 @@ public final class AutoGuards {
         if (blade != null) text = Component.empty().append(blade).append(" ").append(text);
         Component worn = com.newuniverse.nusmp.book.ArmourTimes.line(p, key);
         if (worn != null) text.append(" ").append(worn);
+        Component works = com.newuniverse.nusmp.book.MagicWork.line(key);
+        if (works != null) text.append(" ").append(works);
         String path = AutoGuardRules.bookOfKey(key);
         if (path == null || p == null || !enabled()) return text;
         ManasSkillInstance i = SkillAPI.getSkillsFrom(p).getSkill(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, path)).orElse(null);

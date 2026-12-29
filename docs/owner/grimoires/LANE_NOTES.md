@@ -1377,3 +1377,13 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - NOT BUILT: the crowd on the stands, watching a running exam, the Tower Keeper who takes you there, birds in the way, the robes of the other eight squads, own looks for Sekke, Salim, Rill and Kaiser.
 - COST: the building is written chunk by chunk with the world, once. Standing: one look at each player's place a second, one array look for a block change. No entities. The gifts are read at a kill of a mission, at a price and at the class bonus.
 - Admin: `/multiverse exam coliseum where|jump|place|forget|rebuild`, `/multiverse exam squad <player> <squad>` for a gift. Self-tests `exam.gifts`, `exam.coliseum`. Advancement "The Robe Fits".
+
+## What Cotton, Food and Blood Magic do (2026-12-29; `book/MagicWork*`, `CottonWork`, `FoodWork`, `BloodWork`)
+Every magic has its switch in `anime_multiverse/magic-functions-server.toml`, all OFF until the owner has said yes to the numbers. Off = every page is what it was. The looks stay. Admin: `/multiverse functions` (what is on), `functions <magic> <true|false>`, `functions try <what>` (shows one function without the switch or a cooldown). Texts: a page says one line more while its switch is on (`tools/lang/magic_works.json`). Numbers: `MagicWorkRules`, and the table in `cotton_food_functions.md`. No advancement: nothing new is learned.
+### Cotton
+- NEW: Sheep Cook: a cook sheep carries a plate to each friend; healing and food come with the plate, plus mana, and the friend blazes for 3 seconds in the colour of their own magic. Cotton Candy Snack is handed over the same way.
+- NEW: real sleep (Sleeping Sheep Strike, Drowsy Wool Mist, Sleepy Sheep Parade, the Ultimate): no walking, striking or casting; any damage wakes; ten seconds of rest after it. The shared law of control still cuts it (players 3 s, bosses 1 s, less when repeated).
+- NEW: Cotton Ball Toss and Wool Volley stick and hold, once in about six seconds for one foe.
+- KEPT: Sheep Bondage, Wool Wall and Warm Wool Blanket already hold and shield; every other page.
+- COST: at most 8 sheep of 2.5 seconds for a cast, one cocoon for a sleeper (none for the Ultimate). No scan and no tick of its own; one small task per hit of a sleep page.
+- Self-test `works.cotton`; pure `MagicWorkRulesTest`.

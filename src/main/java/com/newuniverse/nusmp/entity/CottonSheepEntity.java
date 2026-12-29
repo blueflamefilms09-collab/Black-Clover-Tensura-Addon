@@ -98,6 +98,16 @@ public class CottonSheepEntity extends PathfinderMob {
         return s;
     }
 
+    /** Sheep Cook that serves: a cook leaps to a friend with a plate and runs 'onArrive' there. It stays a sheep also where the kitchen is a drawing: the drawing shows nobody walking. */
+    public static CottonSheepEntity serve(ServerLevel sl, Vec3 from, Vec3 to, Runnable onArrive) {
+        CottonSheepEntity s = make(sl, COOK, from, yawTo(from, to));
+        if (s == null) return null;
+        s.entityData.set(ART, -1);
+        s.from = from; s.to = to; s.arrive = com.newuniverse.nusmp.vfx.SpellArts.kept(onArrive); s.maxLife = 50;
+        sl.addFreshEntity(s);
+        return s;
+    }
+
     /** Sheep Cook: 'count' chefs stand in a ring round 'center' (the top of the kitchen cloud), facing outward. */
     public static void cooks(ServerLevel sl, Vec3 center, int count, double radius, int lifeTicks) {
         for (int k = 0; k < count; k++) {
@@ -120,7 +130,7 @@ public class CottonSheepEntity extends PathfinderMob {
             return;
         }
         life++;
-        if (role() != COOK) fly(sl);
+        if (role() != COOK || arrive != null) fly(sl);
         else { setYRot(facing); yBodyRot = facing; yHeadRot = facing; }
         if (life >= maxLife) {
             Fx.spray(sl, FxThemes.MAGIC_COTTON, FxOld.CLOUD, getX(), getY() + 1, getZ(), 14, 0.5, 0.7, 0.5, 0.04);
@@ -151,7 +161,7 @@ public class CottonSheepEntity extends PathfinderMob {
         entityData.set(ANIM, LEAP);
         if (t >= 1) {
             arrived = true;
-            if (role() == STRIKER) life = Math.max(life, maxLife - 10);                                     // lands, then pops
+            if (role() != BINDER) life = Math.max(life, maxLife - 10);                                     // lands, then pops
             else entityData.set(ANIM, HUG);
             sl.playSound(null, blockPosition(), SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 1.5f, 0.8f);
             Fx.spray(sl, FxThemes.MAGIC_COTTON, FxOld.CLOUD, to.x, to.y + 0.6, to.z, 12, 0.5, 0.4, 0.5, 0.05);
