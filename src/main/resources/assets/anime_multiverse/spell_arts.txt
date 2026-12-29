@@ -657,3 +657,21 @@ alchemic_brass_whips TRANSMUTATION_FX1=cast:24
 alchemic_salt_flats MAGIC_CIRCLE=hide TRANSMUTATION_FX2=zone*1.5
 alchemic_iron_rain MAGIC_CIRCLE=hide TRANSMUTATION_FX2=zone*1.5
 living_statue TRANSMUTATION_FX2=zone*1.667:80 TRANSMUTATION_FX3=burst*2:60
+@ recombination book_recombination
+mana_corkscrew RECOMBINATION_FX1=hide +cast@20:26 !prop
+bulwark RECOMBINATION_FX2=zone*1.5:200 !prop
+room_swap RECOMBINATION_FX3=zone*2 !prop
+raging_black_bull RECOMBINATION_FX2=front*1.5 RECOMBINATION_FX3=burst
+room_rebuild RECOMBINATION_FX2=zone*1.5:90 RECOMBINATION_FX3=burst !prop
+plank_snare RECOMBINATION_FX2=zone RECOMBINATION_FX3=burst !prop
+mana_rocket_punch RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=cast:26 !prop
+mini_bull RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=cast:30 EARTH_SPIKES=hide !prop
+house_door_slam RECOMBINATION_FX3=cast
+house_plank_volley RECOMBINATION_FX1=cast
+house_stair_leap RECOMBINATION_FX2=front*2:30
+house_chimney_cannon RECOMBINATION_FX1=cast
+house_trapdoor RECOMBINATION_FX2=zone*3
+house_scaffold_span RECOMBINATION_FX2=zone*2.5
+house_roof_slam RECOMBINATION_FX3=zone*3
+house_hallway_maze RECOMBINATION_FX2=zone*3:84!
+house_collapse RECOMBINATION_FX2=zone*1.5:36 RECOMBINATION_FX1=hide RECOMBINATION_FX3=burst
