@@ -1,6 +1,7 @@
 """Blocky figures of the Butoh drawings (dancer, hands, sea blade, foot, metronome, temple, Sea God), built and baked in Blender through spell_lib. Run: python -W ignore models.py out"""
 import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender')
 from spell_lib import *
+import spell_lib; spell_lib.K = 0.62
 def ramp(s): return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in s.split()], float)
 R['deep'] = ramp('081C52 0E3280 1650AE 2272D0 3C96E6 6CC0F6')
 R['aqua'] = ramp('0E5AA8 1C86D6 34AEEE 66D0FA A6E8FF DCF8FF')
@@ -101,3 +102,13 @@ for a, f, s in ((ar, fr, -1), (al, fl, 1)):
     box(f, s * 18 - s * 4.4, 7, 1.4, 2.4, 5, 2.4, 'pearl', rot=(0, 0, -s * 30))
 
 finish(sys.argv[1], 'magic_kit_draft', 512)
+import numpy as np
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from sheet import Sheet, metal
+def silk(u, e, R):
+    q = e + .10 * np.sin(u * 5 + 1) + .04 * np.sin(u * 11); o = np.zeros(e.shape + (3,)); o[:] = R[2]
+    for lo, k in ((-.6, 3), (.05, 4), (.62, 5)): o[q > lo] = R[k]
+    o[np.abs(q + .2) < .07] = R[1]; o[np.abs(q - .42) < .05] = R[5]; o[np.abs(u) > .88] = R[1]; return o
+s = Sheet(sys.argv[1] + '/magic_kit_draft.png')
+s.env(0, silk, '081C52 0E3280 1650AE 2272D0 3C96E6 A6E8FF'); s.env(1, silk, '0E5AA8 1C86D6 34AEEE 66D0FA A6E8FF FFFFFF'); s.env(2, silk, '5A1030 9A1E48 D8385E F86A78 FFA89C FFE0D8'); s.env(3, silk, '7FC0E8 AEDCF6 D6F0FF EEFAFF FFFFFF FFFFFF')
+own = np.full((32, 32, 4), 255.); own[..., :3] = (170, 170, 170); own[2:30, 2:30, :3] = (236, 236, 236); own[5:27, 5:27, :3] = (255, 255, 255); own[13:19, 13:19, :3] = (214, 214, 214)
+s.tiles(own); s.smear('1650AE 2272D0 3C96E6 A6E8FF FFFFFF'); s.save()
