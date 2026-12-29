@@ -441,6 +441,7 @@ public final class UltimateManager {
         ServerPlayer p = s.player;
         ServerLevel sl = p.serverLevel();
         Vec3 c = new Vec3(s.cx, s.cy, s.cz);
+        if (s.def.id().equals("ultimate_food")) com.newuniverse.nusmp.book.FoodWork.feast(p, c, s.radius);
         if (index > 0) send(sl, s, shape(s.def.echoShape()), c, c.add(0, 1, 0), 40, s.def.echoPower());
         List<LivingEntity> foes = s.crush != null ? s.crush.held(p, s.radius) : foes(p, c, s.radius);
         double damageScale = UltimateConfig.damageScale();

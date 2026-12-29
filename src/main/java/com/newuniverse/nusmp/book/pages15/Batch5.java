@@ -376,7 +376,7 @@ public final class Batch5 {
             mid("puppet_bloodflow", "Puppet Bloodflow",
                     bind(Tier.MID, 16, false, VfxShape.THREAD_LINE, NONE)).withCooldown(300),
             mid("curse_breaking_blood_cocoon", "Curse-Breaking Blood Cocoon",
-                    selfHeal(Tier.MID, 0.25f, true, VfxShape.WATER_SPLASH, 1.4f)).withCooldown(400).withAnim("up"),
+                    com.newuniverse.nusmp.book.BloodWork.cocoon(selfHeal(Tier.MID, 0.25f, true, VfxShape.WATER_SPLASH, 1.4f))).withCooldown(400).withAnim("up"),
             mid("lifeblood_scythe", "Lifeblood Scythe",
                     cone(Tier.MID, 5, 0.1, VfxShape.WIND_RING, leech(1))).withAnim("sweep"),
             mid("blood_frenzy", "Blood Frenzy",

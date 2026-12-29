@@ -43,6 +43,8 @@ public class CottonCloudEntity extends Entity {
 
     private int life;
     private UUID follow;
+    /** A cocoon of a sleeper: it opens when the sleeper wakes. */
+    private boolean sleeper;
 
     public CottonCloudEntity(EntityType<? extends CottonCloudEntity> type, Level level) {
         super(type, level);
@@ -85,6 +87,13 @@ public class CottonCloudEntity extends Entity {
         return c;
     }
 
+    /** The same round somebody who sleeps in it: it opens when they wake. */
+    public static CottonCloudEntity asleep(ServerLevel sl, LivingEntity who, int lifeTicks) {
+        CottonCloudEntity c = wrap(sl, who, lifeTicks);
+        if (c != null) c.sleeper = true;
+        return c;
+    }
+
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
@@ -112,7 +121,7 @@ public class CottonCloudEntity extends Entity {
         switch (mode()) {
             case RIDE -> ride();
             case WRAP -> {
-                if (follow != null && sl.getEntity(follow) instanceof LivingEntity t && t.isAlive()) setPos(t.getX(), t.getY(), t.getZ());
+                if (follow != null && sl.getEntity(follow) instanceof LivingEntity t && t.isAlive() && (!sleeper || com.newuniverse.nusmp.book.CottonWork.asleep(t))) setPos(t.getX(), t.getY(), t.getZ());
                 else if (life > 4) end(sl);
             }
             default -> { }

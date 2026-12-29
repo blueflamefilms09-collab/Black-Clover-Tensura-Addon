@@ -107,7 +107,7 @@ public final class VfxSpawn {
     public static void more(net.minecraft.server.level.ServerPlayer p, SpellArts.Cast cast, Vec3 from, Vec3 look, int color) {
         for (SpellArts.Use u : SpellArts.ROWS.get(cast.row).more()) {
             if (u.at() != SpellArts.Use.CAST) continue;                                       // an Ultimate's: see moment
-            Vec3 a = from, b = from.add(0, 1, 0);
+            Vec3 a = cast.on < 0 ? from : new Vec3(cast.x, cast.y, cast.z), b = a.add(0, 1, 0);
             int ticks = u.ticks() > 0 ? u.ticks() : 20;
             if (u.blocks() >= 0) {
                 boolean flies = (u.part() & 3) == SpellLooks.CAST;
@@ -133,7 +133,7 @@ public final class VfxSpawn {
                 a = flies ? hand : hit;
                 b = flies ? u.level() ? hand.add(way.scale(far)) : start.add(way.scale(far)) : hit.add(0, 1, 0);
             }
-            send(p.serverLevel(), new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), a, b, color, ticks, u.scale(), u.blocks() < 0 ? p.getId() : -1,
+            send(p.serverLevel(), new VfxPayload(VfxShape.PAINT_TRAIL.ordinal(), a, b, color, ticks, u.scale(), u.blocks() < 0 ? cast.on < 0 ? p.getId() : cast.on : -1,
                     SpellArts.tag(cast, u.part() | SpellLooks.EXTRA, SpellLooks.by(p.getId(), p.serverLevel().random.nextLong()))));
         }
     }

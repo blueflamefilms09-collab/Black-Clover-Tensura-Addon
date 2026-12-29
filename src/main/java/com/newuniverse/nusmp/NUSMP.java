@@ -488,6 +488,7 @@ public class NUSMP {
         com.newuniverse.nusmp.multiverse.KnightSystemSelfTests.register();
         com.newuniverse.nusmp.multiverse.ClassRulesBoot.register();                                              // 7.24.0: the social class numbers
         com.newuniverse.nusmp.wizard.tower.TowerLife.register(NeoForge.EVENT_BUS);                               // 7.26.0: the great Grimoire Tower
+        com.newuniverse.nusmp.book.MagicWork.init(modContainer);                                                 // what Cotton, Food and Blood Magic do, each behind its switch
         com.newuniverse.nusmp.exam.ExamBoot.init(modEventBus, modContainer);                                     // the Magic Knights Entrance Exam
         com.newuniverse.nusmp.wizard.TowerBoot.register();                                                       // 7.25.0: the shelves of the Chosen Path
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.wizard.WizardLibrary::onServerTick);             // 1.11.0: the flying books
