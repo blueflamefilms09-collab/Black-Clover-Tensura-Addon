@@ -3,7 +3,7 @@
 Class `GelSpells` (package `com.newuniverse.nusmp.vfx.client.flow`), 15 pages. Colours are fixed in the class (the lilac of the approved `GelFlow`); the book colour is not read.
 
 ## Files to take
-- `GelSpells.java`
+- `HqGel.java`
 - `assets/anime_multiverse/paint_figures/gel_{salamander,fist}.txt` (modelled and painted by script in Blender: `models.py`, run with `build.sh`)
 - `tex/magic_kit_draft.png` (the firm kit sheet the two models are painted on, read as `NAMES.length - 1`; merge it with the other lanes' kit sheets or rename it)
 
@@ -29,3 +29,6 @@ Class `GelSpells` (package `com.newuniverse.nusmp.vfx.client.flow`), 15 pages. C
 - Gel Burst and Jelly Cocoon's shove pass close by the eye in the behind view.
 - The huge salamander is about 5 blocks long, not larger, so it does not swallow the caster's view.
 - Not seen in the game: first person, night, motion.
+
+## This round
+The earlier drawings are kept unchanged; class renamed to HqGel. New: ultimate_gel: gel gathers into one great slime that drops at about 150 and engulfs the field in a settling dome. Also: the flood's spring, breakers and the strike's fist no longer cover the caster's view. One 8-tick darkening at the strike. Earlier counts in the notes above (pages, 'all but the ultimate') are from before.

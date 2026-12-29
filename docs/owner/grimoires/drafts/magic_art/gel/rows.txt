@@ -13,3 +13,4 @@ jelly_cocoon GEL_FX2=zone GEL_FX3=burst
 gel_whip GEL_FX1=cast
 gel_mortar GEL_FX1=cast GEL_FX3=burst*1.2
 gel_flood GEL_FX2=zone MAGIC_CIRCLE=hide
+ultimate_gel GEL_FX2=hide GEL_FX3=hide +front~s:212

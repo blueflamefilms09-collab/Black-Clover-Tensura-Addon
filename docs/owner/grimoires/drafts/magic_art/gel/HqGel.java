@@ -8,9 +8,9 @@ import static com.newuniverse.nusmp.vfx.client.flow.FlowWet.*;
 import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Gel Magic: clear lilac jelly that wobbles, stretches and sticks, a solid cube inside each lump, white light on it. */
-final class GelSpells extends MagicArt {
+final class HqGel extends MagicArt {
     private static final String[] PAGES = {"gel_strike", "sticky_gel", "gel_burst", "bouncy_gel_pad", "gel_smother", "gel_antidote", "absorbing_gel", "gel_skin", "gel_mire",
-        "sticky_salamander", "huge_sticky_salamander", "jelly_cocoon", "gel_whip", "gel_mortar", "gel_flood"};
+        "sticky_salamander", "huge_sticky_salamander", "jelly_cocoon", "gel_whip", "gel_mortar", "gel_flood", "ultimate_gel"};
     private static final int KIT = NAMES.length - 1;
     private static final PaintFigure SAL = new PaintFigure("gel_salamander", KIT), FIST = new PaintFigure("gel_fist", KIT);
     private static final int LOW = 0xFF432A84, HIGH = 0xFFC4A8F8, WHITE = 0xFFFFFFFF, ROSE = 0xFFEAC0FF, DEEP = 0xFF2A1266, CORE = 0xFF8456E0, RIM = 0xFF3C2090, EDGE = 0xFF22095A;
@@ -18,6 +18,8 @@ final class GelSpells extends MagicArt {
     private static final float[] E = new float[9];                                  // the way a lump is turned: ahead, up, side
 
     @Override String[] pages() { return PAGES; }
+    @Override float blow(int spell, float dur) { return spell == 15 && dur > 150 + 20 ? 150 : -1; }
+    static float dark(float t, float hit, float most) { float e = t - hit; return e < 0 || e > 8 ? 0 : most * smooth(e / 1.2f) * (1 - smooth((e - 2.5f) / 5.5f)); }
 
     // ------------------------------------------------------------------ the gel itself
     /** Turns the next lumps: {@code yaw} round y, {@code tip} rolls them forward. */
@@ -189,6 +191,7 @@ final class GelSpells extends MagicArt {
 
     /** Gel Strike: a great fist of gel punches down the line, a bow wave of crumbs peeling off to both sides. */
     private static void fist(MagicMesh m, float t, float dur, float len, float p) {
+        nearFrom = 2.2f;
         float far = Math.max(2, len), x = 1.3f + (far - 1.3f) * clamp(t / dur), s = 1.3f * p * ease(0.45f + t / 4), gone = 1 - smooth((t - dur + 2) / 2);
         float ring = t / 6f;
         if (ring < 1) for (int i = 0, n = m.some(14, 8); i < n; i++) { float a = i * TAU / n, q = (0.6f + 1.5f * ease(ring)) * p; bit(m, 1.5f, sin(a) * q * 0.85f, cos(a) * q, 0.17f * p * (1 - ring * 0.7f), a + t); }
@@ -213,7 +216,7 @@ final class GelSpells extends MagicArt {
                 dye(LOW, HIGH, WHITE); rope(m, n, 6, gone);
             }
         }
-        FIST.draw(m, x, 0, 0, 0.102f * s, PI / 2, 0, -99, 99, 0.1f, 0xFFFFFFFF);
+        if (near(m, x, 0, 0) > 0.5f) FIST.draw(m, x, 0, 0, 0.102f * s, PI / 2, 0, -99, 99, 0.1f, 0xFFFFFFFF);
         face(0, 0); lump(m, x - 0.15f * s, 0, 0, 1.02f * s, 0.78f * s, 0.98f * s, 0, 0.14f, t, 1, gone);
         for (int i = 1; i < 4; i++) { float bx = x - (0.9f + 0.95f * i) * p; if (bx < 1.5f) break; face(0, t * 0.5f + i); float q = (0.42f - 0.09f * i) * p; lump(m, bx, 0.28f * p * sin(t + i * 2.2f), 0.5f * p * cos(t * 0.8f + i * 2), q * 1.3f, q, q, 0.5f, 0.3f, t, i, gone); }
     }
@@ -335,6 +338,7 @@ final class GelSpells extends MagicArt {
             case 9, 10 -> puddle(m, t, dur, r, spell == 10);
             case 11 -> cocoon(m, t, dur, r);
             case 14 -> flood(m, t, dur, r);
+            case 15 -> ultimate(m, t, dur, r);
             default -> { return false; }
         }
         return true;
@@ -522,6 +526,7 @@ final class GelSpells extends MagicArt {
 
     /** Gel Flood: it wells up in the middle and rolls outward wave after wave, curling over. */
     private static void flood(MagicMesh m, float t, float dur, float r) {
+        nearFrom = 3.6f;                                                                // the wave starts at your feet: keep it out of your sight
         float up = ease(t / 10), left = 1 - smooth((t - dur + 10) / 10), q = r * up;
         pool(m, q, 0.14f, 0.10f, 0.35f, t, 0.66f, left);
         for (int k = 0; k < 3; k++) {
@@ -536,7 +541,7 @@ final class GelSpells extends MagicArt {
             for (int i = 0, c = m.some(14, 8); i < c; i++) { float a = i * TAU / c + k * 0.7f, wild = 0.82f + 0.36f * sin(a * 5 + k * 2.1f + t * 0.12f) + 0.18f * sin(a * 11 - k * 1.7f), e = frac(t / 7f + rnd(i, k)); bit(m, cos(a) * (o + 0.6f + 0.6f * e), high * wild * (0.7f + 0.9f * e - 1.5f * e * e), sin(a) * (o + 0.6f + 0.6f * e), 0.17f * gone * (1 - e * 0.6f), a + t * 0.4f + i); }
         }
         for (int i = 0, n = m.some(6, 4); i < n; i++) { float a = i * 2.4f + t * 0.015f, o = q * (0.25f + 0.65f * rnd(i, 3)), s = 0.30f + 0.18f * rnd(i, 4); face(a + t * 0.05f, 0.25f * sin(t * 0.2f + i)); lump(m, cos(a) * o, 0.25f + s * 0.5f + 0.35f * sin(t * 0.22f + i * 2), sin(a) * o, s * up, s * up * 0.85f, s * up, 0.6f, 0.34f, t, i, left); }
-        if (t < 18) {                                                                   // the spring it comes from
+        if (t < 18 && len(m.eye(0), 0, m.eye(2)) > 3.5f) {                              // the spring it comes from
             float e = t / 18f, h = 3.4f * sin(PI * clamp(e * 0.85f + 0.1f)); int n = 8;
             for (int i = 0; i < n; i++) { float f = i / (n - 1f); X[i] = 0.2f * sin(f * 7 - t); Y[i] = h * f; Z[i] = 0.2f * cos(f * 6 - t); W[i] = (0.85f - 0.55f * f) * (1 - smooth((e - 0.7f) / 0.3f)); }
             dye(LOW, HIGH, WHITE); rope(m, n, 9, 1); face(t * 0.3f, 0.3f); float s = 0.85f * (1 - smooth((e - 0.7f) / 0.3f)); lump(m, 0, h, 0, s, s * 0.8f, s, 0.55f, 0.36f, t, 2, 1);
@@ -678,5 +683,37 @@ final class GelSpells extends MagicArt {
         thread(m, 0, -0.9f, 0, 0, -0.5f + 2.4f * up * p, 0, 0, 0.55f * p * (1 - e), left);
         for (int i = 0, n = m.some(6, 5); i < n; i++) { float a = i * TAU / n + 0.5f, q = R * (0.62f + 0.3f * rnd(i, 2)) * out, w = (0.55f + 0.25f * rnd(i, 3)) * p * out; face(a, 0); lump(m, cos(a) * q, -0.86f, sin(a) * q, w, 0.17f * p * (1 - 0.5f * e), w, 0.55f, 0.55f, t, i, left); }
         spray(m, 0, -0.4f, 0, R, 0.22f * p, e, 22, 9, -0.95f, t);
+    }
+    // ------------------------------------------------------------------ Ultimate: Great Slime Engulf
+    /** Gel wells up over the field and gathers into one great slime overhead (0..140); it drops, strikes at 150 and swallows the field in a dome that settles. */
+    private static void ultimate(MagicMesh m, float t, float dur, float r) {
+        dye(LOW, HIGH, WHITE); nearFrom = 3.6f;
+        float age = t - 150, left = 1 - smooth((t - dur + 14) / 14), open = ease(t / 40), grow = ease((t - 16) / 100), fall = clamp((t - 150 + 10) / 10);
+        pool(m, r * (0.9f * open + 0.15f * ease(age / 14)), 0.12f, 0.22f, age >= 0 ? 0.7f : -0.3f, t, 0.66f, left);
+        if (age < 0) {
+            float S = 4.2f * grow, y = mix(11 + 0.5f * sin(t * 0.09f), S * 0.7f, fall * fall), sq = 1 + 0.07f * sin(t * 0.23f);
+            if (S > 0.1f) { face(PI / 4 + 0.1f * sin(t * 0.03f), 0.04f * sin(t * 0.11f)); lump(m, 0, y, 0, S * sq, S * 0.82f / sq, S * sq, 0.55f, 0.4f, t, 3, 1);
+                for (int e = -1; e <= 1; e += 2) box(m, S * sq * 0.72f + e * S * 0.2f, y + S * 0.12f, S * sq * 0.72f - e * S * 0.2f, S * 0.09f, 0, S * 0.09f, 0, S * 0.13f, 0, -S * 0.09f, 0, S * 0.09f, EDGE, RIM, 1); }
+            for (int i = 0; i < 8; i++) {                                   // strands and drops that climb to it
+                float a = i * TAU / 8 + 0.4f, q = r * 0.7f, up = span(t, 10 + i * 4, 30 + i * 4, 150 - 22, 150 - 6), x = cos(a) * q, z = sin(a) * q;
+                if (up > 0.05f && fall <= 0) thread(m, x, 0.15f, z, x * 0.12f, y - S * 0.6f, z * 0.12f, -1.5f, 0.34f * up, up);
+                if (up > 0.02f) { face(a, 0); float s = 0.9f * up; lump(m, x, s * 0.6f, z, s, s * 0.7f, s, 0.55f, 0.4f, t, i, 1); }
+                float f = frac(t / 36f + i / 8f); if (t > 30) bit(m, x * (1 - f), mix(0.3f, y - S, f) + 2.5f * sin(PI * f), z * (1 - f), 0.3f * sin(PI * f), t * 0.2f + i);
+            }
+            return;
+        }
+        float h = clamp(age / 24), up = ease(age / 9), R = r * 0.92f * up, H = r * 0.55f * up * (1 - 0.75f * smooth((age - 16) / 34)) * (1 + 0.09f * sin(age * 0.8f) * (1 - h));
+        int n = m.some(32, 18);                                              // the dome that engulfs, settling
+        for (int j = 0; j <= 7; j++) for (int i = 0; i <= n; i++) {
+            float a = TAU * (i % n) / n, b = PI / 2 * j / 7, wave = 1 + 0.06f * sin(a * 5 + t * 0.4f + j) + 0.04f * sin(a * 9 - t * 0.3f), q = R * cos(b) * wave, px = cos(a) * q, pz = sin(a) * q, y = 0.05f + H * sin(b) * wave;
+            m.node(px, y, pz, 0.5f, 0.5f, alpha(j == 0 ? EDGE : j % 3 == 0 ? ROSE : j % 3 == 1 ? 0xFF6A4CB4 : 0xFFAE92E6, left * (j == 0 ? 0.95f : 0.5f) * near(m, px, y, pz)));
+        }
+        m.net(SOFT, false, n + 1);
+        for (int i = 0, c = m.some(14, 8); i < c; i++) {                     // lumps riding on its skin
+            float a = i * 2.39996f, b = 0.15f + 1.1f * rnd(i, 3), s = (0.5f + 0.5f * rnd(i, 4)) * up;
+            face(a, 0.3f * sin(t * 0.2f + i)); lump(m, cos(a) * R * cos(b), H * sin(b) + 0.2f, sin(a) * R * cos(b), s, s * 0.8f, s, 0.55f, 0.4f, t, i, left);
+        }
+        wall(m, 0.02f, r * ease(age / 13), 2.6f * (1 - h) + 0.15f, 0.3f * (1 - h), t, 5, left * (1 - smooth((age - 20) / 14)));
+        spray(m, 0, 3, 0, r * 1.05f, 0.75f, clamp(age / 30), 30, 3, 0.1f, t);
     }
 }
