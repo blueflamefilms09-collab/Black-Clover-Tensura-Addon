@@ -181,7 +181,7 @@ public final class BoneJaPropPainter {
         }
         sprite(pose, buf, glow, 0f, 0f, 2.9f * s, 0.5f * s, 0f, 0.6f * k, VIOLET);
         pose.popPose();
-        if (swinging) {                                                                          // the arc of the swing: a crescent of violet light at the tip
+        if (swinging && !com.newuniverse.nusmp.vfx.SpellArts.shown("bone")) {                     // (the new look cuts space itself, no arc then) the arc of the swing: a crescent of violet light at the tip
             pose.pushPose();
             SealDraw.camera(pose);
             sprite(pose, buf, crescent, 0f, 0.1f, 1.9f * s, 1.8f * s, Mth.TWO_PI * (ph - (float) Math.floor(ph)), 0.7f * k, VIOLET);

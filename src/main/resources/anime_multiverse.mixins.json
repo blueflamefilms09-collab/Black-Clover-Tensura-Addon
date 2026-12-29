@@ -28,7 +28,8 @@
     "client.OneGrimoireListMixin",
     "client.AttackIconMixin",
     "client.StormCloudMixin",
-    "client.StormFogMixin"
+    "client.StormFogMixin",
+    "client.HiddenShotHitMixin"
   ],
   "injectors": {
     "defaultRequire": 0

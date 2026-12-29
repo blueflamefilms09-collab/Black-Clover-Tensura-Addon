@@ -89,22 +89,22 @@ blood_bullet BLOOD_FX1=hide BLOOD_FX3=frontburst:18 +cast@32>*0.9:20
 crimson_rain BLOOD_FX3=front*3:80! MAGIC_CIRCLE=hide +run@4:22
 blood_pact BLOOD_FX3=front*3:30
 blood_whip BLOOD_FX1=cast*0.84:21
-herd_of_red_beasts BLOOD_SIGIL=front BLOOD_DOWNPOUR=hide BLOOD_FX1=hide BLOOD_LANCE=hide +run@4:22
+herd_of_red_beasts BLOOD_SIGIL=front BLOOD_DOWNPOUR=hide BLOOD_FX1=hide BLOOD_LANCE=hide
 puppet_bloodflow BLOOD_FX1=cast
 blood_spikes BLOOD_FX2=cast*0.84:26
 jets_of_blood BLOOD_FX1=cast*0.84:22
 thorn_sigil BLOOD_FX2=front MAGIC_CIRCLE=hide +run@4:22
-hemorrhage BLOOD_FX3=front*3:36 +run@4:22
+hemorrhage BLOOD_FX3=front*3:36
 blood_surge BLOOD_FX1=cast:22
 blood_frenzy SPIRIT_AURA=frontburst
 sanguine_eruption BLOOD_FX3=front*3:40 +run@4:22
 ultimate_blood BLOOD_SIGIL=hide BLOOD_DOWNPOUR=hide +front~s:262
 @ sealing book_sealing
 seal +mark~b
-seal_stamp SEALING_FX1=hide SEALING_FX3=frontburst*1.6667:40 +cast@38>*0.9:/1.6 +mark~b
-inverse_release SEAL_BASIC=hide SEAL_ORBIT=hide SEAL_BRANCH=hide +front*8:30 +frontburst~b:26 +mark~b:26
-seal_gate_closing SEALING_FX1=cast:28
-ultimate_sealing SEALING_FX2=hide SEALING_FX3=hide SEAL_ORBIT=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +burst~0:55
+seal_stamp ANIME2_GRIMOIRE=hide SEALING_FX1=hide SEALING_FX3=frontburst*1.6667:40 +cast@38>*0.9:/1.6 +mark~b
+inverse_release ANIME2_GRIMOIRE=hide SEAL_BASIC=hide SEAL_ORBIT=hide SEAL_BRANCH=hide +front*8:30 +frontburst~b:26 +mark~b:26
+seal_gate_closing ANIME2_GRIMOIRE=hide SEALING_FX1=cast:28
+ultimate_sealing ANIME2_GRIMOIRE=hide SEALING_FX2=hide SEALING_FX3=hide SEAL_ORBIT=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +burst~0:55
 @ anti_magic book_anti_magic
 black_divider ANTI_MAGIC_SLASH=cast:24
 black_hurricane ANTI_MAGIC_SLASH=hide MAGIC_CIRCLE=hide +zone*4.6:50
@@ -287,7 +287,7 @@ william_great_tree_mistilteinn TREE_ROOTS=front:150 TREE_CANOPY=hide WORLD_TREE_
 william_mistilteinn_blade WORLD_TREE_FX1=cast:26 TREE_FX3=burst TREE_DRAIN=cast
 dracaena_formation WORLD_TREE_FX3=zone*3:60
 sapling_lance WORLD_TREE_FX1=cast WORLD_TREE_FX3=burst*2
-mana_root_sip TREE_DRAIN=cast
+mana_root_sip TREE_DRAIN=cast:30
 mistilteinn_thorn_barrage WORLD_TREE_FX1=cast:24 MAGIC_CIRCLE_EXPLOSION=burst*4:24
 branch_sweep TREE_CANOPY=cast:22
 root_spring TREE_ROOTS=cast:30
@@ -600,7 +600,7 @@ briar_garden BLOOM_GARDEN=zone +run@20:40
 corpse_hunting_briar_tree BLOOM_VINES=cast BLOOM_TREE=zone*3
 rose_garden_bloom BLOOM_ROSES=zone
 blue_rose_paradise BLUE_ROSE_PARADISE=zone*0.667 +run@22:40
-scarlet_braided_spear BLOOM_SPEAR=cast:34
+scarlet_braided_spear BLOOM_SPEAR=hide +cast@30>:34
 thorn_spike_row BLOOM_SPIKES=cast
 thorn_javelin BLOOM_JAVELIN=cast MAGIC_CIRCLE_EXPLOSION=hide
 bramble_cage BLOOM_CAGE=zone +run@16:40
@@ -809,25 +809,25 @@ song_forte_bubbles SONG_FX1=cast SONG_FX3=burst*1.5:24
 song_silver_spiral SONG_FX1=cast:20
 ultimate_song SONG_FX2=hide SONG_FX3=hide SONG_RING=hide +zone~s:200
 @ thread book_thread
-red_thread THREAD_STRINGS=hide +slope@16>:84
-arachnes_web THREAD_WEB=hide +slope@18:140
-dancing_doll THREAD_STRINGS=hide +slope@16>:80
-thread_mending THREAD_STRINGS=cast:62
-arresting_dark_weave THREAD_STRINGS=hide THREAD_COCOON=hide +slope@18>:86
-dancing_doll_recall THREAD_STRINGS=hide THREAD_LINE=hide +slope@24>:53
-thread_whip THREAD_LINE=cast:34
-tripwire_snare THREAD_TRAP_LINE=hide +slope@5>:46
-thread_needle THREAD_LINE=hide +cast@24>:58
-thread_cocoon THREAD_COCOON=frontburst:84
-puppet_strings THREAD_STRINGS=hide +slope@16>:76
-razor_weave THREAD_LINE=hide +slope@7>:34
-thousand_threads THREAD_LINE=hide +slope@20>:64
-thread_cage THREAD_COCOON=hide +slope@24:94
-crimson_loom THREAD_WEB=hide +slope@24:81
-ultimate_thread THREAD_WEB=hide THREAD_COCOON=hide ROUGE_CAT=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:216
-reinforcement MAGIC_CIRCLE=burst:60
-stitching_threads ELF_CIRCLE=front:56
-silk_swing THREAD_LINE=cast:24
+red_thread ANIME2_GRIMOIRE=hide THREAD_STRINGS=hide +slope@16>:84
+arachnes_web ANIME2_GRIMOIRE=hide THREAD_WEB=hide +slope@18:140
+dancing_doll ANIME2_GRIMOIRE=hide THREAD_STRINGS=hide +slope@16>:80
+thread_mending ANIME2_GRIMOIRE=hide THREAD_STRINGS=cast:62 +burst:50
+arresting_dark_weave ANIME2_GRIMOIRE=hide THREAD_STRINGS=hide THREAD_COCOON=hide +slope@18>:86
+dancing_doll_recall ANIME2_GRIMOIRE=hide THREAD_STRINGS=hide THREAD_LINE=hide +slope@24>:53
+thread_whip ANIME2_GRIMOIRE=hide THREAD_LINE=cast:34
+tripwire_snare ANIME2_GRIMOIRE=hide THREAD_TRAP_LINE=hide +slope@5>:46
+thread_needle ANIME2_GRIMOIRE=hide THREAD_LINE=hide +cast@24>:58
+thread_cocoon ANIME2_GRIMOIRE=hide THREAD_COCOON=frontburst:84
+puppet_strings ANIME2_GRIMOIRE=hide THREAD_STRINGS=hide +slope@16>:76
+razor_weave ANIME2_GRIMOIRE=hide THREAD_LINE=hide +slope@7>:34
+thousand_threads ANIME2_GRIMOIRE=hide THREAD_LINE=hide +slope@20>:64
+thread_cage ANIME2_GRIMOIRE=hide THREAD_COCOON=hide +slope@24:94
+crimson_loom ANIME2_GRIMOIRE=hide THREAD_WEB=hide +slope@24:81
+ultimate_thread ANIME2_GRIMOIRE=hide THREAD_WEB=hide THREAD_COCOON=hide ROUGE_CAT=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:216
+reinforcement ANIME2_GRIMOIRE=hide MAGIC_CIRCLE=burst:60
+stitching_threads ANIME2_GRIMOIRE=hide ELF_CIRCLE=front:56
+silk_swing ANIME2_GRIMOIRE=hide THREAD_LINE=cast:24
 @ poison_plant book_poison_plant
 attribute_cut POISON_PLANT_FX1=cast:38 POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide
 attribute_field !prop POISON_PLANT_FX1=cast:26 POISON_PLANT_FX2=zone POISON_PLANT_FX3=hide
@@ -1052,3 +1052,54 @@ gate_of_keys KEY_FX3=burst
 key_guard KEY_FX3=frontburst
 lock_pick KEY_FX1=cast KEY_FX2=frontburst*1.6:24
 ultimate_key SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ copy book_copy
+echo_bolt +cast@24:22
+copy MIRROR_PANE=frontburst:40
+mimic_volley MIRROR_PANE=cast:16! MAGIC_CIRCLE_EXPLOSION=burst*3:16
+reflection_double MIRROR_PANE=frontburst:60
+borrowed_strike IMITATION_FX1=cast:20
+echo_step IMITATION_FX2=cast:36
+touch_and_learn IMITATION_FX1=zone*3:32
+returned_blow IMITATION_FX2=burst
+delayed_echo IMITATION_FX1=cast:18 IMITATION_FX3=zone*2.5:26
+mimic_fan IMITATION_FX3=cast:24
+imitated_fetters IMITATION_FX2=cast
+copycat_pounce IMITATION_FX1=cast:26
+hall_of_echoes IMITATION_FX3=zone*3:88! MAGIC_CIRCLE=hide
+chorus_of_copies IMITATION_FX3=zone*3:40
+perfect_reproduction IMITATION_FX3=zone*3:48
+ultimate_copy SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ corundum book_corundum
+corundum_strike CORUNDUM_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
+ruby_shards CORUNDUM_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
+sapphire_lance CORUNDUM_FX1=cast:24
+corundum_fracture CORUNDUM_FX1=cast CORUNDUM_FX3=burst
+hard_blast CORUNDUM_FX3=zone*3:32
+corundum_rush CORUNDUM_FX1=cast:24
+gem_wall CORUNDUM_FX3=front:150 EARTH_SPIKES=hide
+gem_armour CORUNDUM_FX3=zone:30
+corundum_bastion CORUNDUM_FX2=zone CORUNDUM_FX3=burst*4
+ideal_closer CORUNDUM_FX3=burst CORUNDUM_FX2=front
+star_corundum CORUNDUM_FX2=zone CORUNDUM_FX3=hide
+ideal_closer_fist CORUNDUM_FX3=burst CORUNDUM_FX2=zone CORUNDUM_FX1=cast +burst@22:40
+ruby_flare CORUNDUM_FX3=zone*3
+sapphire_salve ELF_CIRCLE=zone*3:40
+gem_plate_armour CORUNDUM_FX3=burst
+ultimate_corundum CORUNDUM_FX2=hide CORUNDUM_FX3=hide +front~s:202
+@ tree book_tree
+attribute_bolt TREE_FX1=cast TREE_FX3=burst
+attribute_cut TREE_FX1=cast:36
+attribute_field TREE_FX2=zone
+attribute_domain TREE_FX2=zone:80 TREE_FX3=burst
+attribute_guard TREE_FX3=zone:200
+heartwood_guardian TREE_FX3=burst:36
+seedling_volley TREE_FX1=cast TREE_FX3=burst
+timber_wall TREE_FX2=front:200 TREE_FX3=frontburst
+verdant_canopy TREE_FX2=zone
+heartwood_fist TREE_FX3=cast:20
+acorn_barrage TREE_FX1=cast TREE_FX3=burst
+branch_snap TREE_FX3=cast:18
+sap_trap TREE_FX2=zone
+rooted_stance TREE_FX3=zone
+whirling_leaf_storm TREE_FX2=hide MAGIC_CIRCLE=hide +zone*6:100
+ultimate_tree TREE_FX2=hide TREE_FX3=hide +front~s:292

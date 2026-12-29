@@ -242,7 +242,9 @@ final class CherryBlossomSpells extends MagicArt {
         private static boolean bald(int k) { return k == 4 || k == 11 || k == 12 || k == 17; }
         static final float VEILED = 12; static float LIFTED = 104;
         /** Veil: a weeping cherry without a trunk. Thin black twigs spring up over him and hang down all round, hung with petals; petals close over him, and when they fall he is not there any more. At the end the twigs let go of everything at once. */
-        static void veil(MagicMesh m, float t, float dur) {
+        /** The beginning is quick: d ticks ahead at once, back in step again by the twenty-sixth. */
+        static float soon(float t, float d) { return t + d * clamp(t / 1.5f) * (1 - smooth((t - 8) / 18)); }
+        static void veil(MagicMesh m, float t, float dur) { t = soon(t, 4);
             float open = ease((t - 1) / 11), let = clamp((t - LIFTED) / 12), gone = 1 - smooth((t - dur + 7) / 6); boolean own = mine(m);
             // the false images leave it one after the other; the far half of the bank, then the twigs
             float bank = ease((t - 3) / 8) * (1 - smooth((t - LIFTED - 2) / 14)); Illusion.bank(m, t, bank, false, own); for (int k = 0; k < 3; k++) Illusion.decoy(m, k == 0 ? -0.52f : k == 1 ? 0.34f : -0.98f, t - 24 - 22 * k, 60 + 7 * k);
@@ -408,7 +410,7 @@ final class CherryBlossomSpells extends MagicArt {
         // ---- Falling Petal Rain
         /** Rain: a brush full of grey water wipes a cloud on the sky over the foes, and it rains the way rain is cut in old woodblocks, in long thin slanting lines; at the end of each line is a petal, point down. They stick in the ground like thrown knives, then tip over. */
         static final float RAIN = 88;
-        static void rain(MagicMesh m, float t, float dur, float len) {
+        static void rain(MagicMesh m, float t, float dur, float len) { t = Basic.soon(t, 3);
             float gone = 1 - smooth((t - dur + 7) / 6), cloud = smooth((t - RAIN + 6) / 14);
             for (int b = 0; b < 18 && cloud < 1; b++) { int n = 10; float h = b / 17f, on = ease((t - 0.4f - 0.28f * b) / 4), x = len - 5.0f + 10 * ((b * 7) % 18) / 17f, y = 3.55f + 1.75f * h * h + 0.2f * rnd(b, 661), l = 6.6f * (float) Math.sqrt(Math.max(0.15f, 1 - (x - len) * (x - len) / 36)) * (1 - 0.35f * h) * (0.75f + 0.35f * rnd(b, 662)), z0 = 2.2f * (rnd(b, 663) - 0.5f) + 0.012f * t; if (on <= 0.05f) continue; for (int i = 0; i < n; i++) { float f = 2 * i / (n - 1f) * on - 1; X[i] = x + 0.5f * sin(2.2f * f + b); Y[i] = y + 0.55f * (1 - f * f) * (0.4f + 0.6f * h) + 0.10f * sin(4 * f + b); Z[i] = z0 + l * f * (b % 2 == 0 ? 1 : -1); } gust(m, n, 0.50f, 0.36f + 0.25f * h, 1.7f + rnd(b, 664), 0.2f * b, true, h < 0.28f ? 0xFF2C2830 : h < 0.55f ? 0xFF6F6873 : h < 0.8f ? 0xFFB3A5AE : 0xFFF3E4E4, 1.0f - cloud); }
             // its lower rim is torn: dry strokes of ink that break off, some dragged along, some hanging down
@@ -496,7 +498,7 @@ final class CherryBlossomSpells extends MagicArt {
         /** How far the bank stands open at the angle a round its middle: 0 shut, 1 a wide tear. Two tears, they wander against the wind; both shut when the storm closes and once more in its middle. */
         private static float tear(float a, float eye, float t) { float shut = Math.max(1 - smooth((t - 20) / 9), Math.max(smooth((t - 84) / 6) * (1 - smooth((t - 96) / 7)), smooth((t - 158) / 5))), b = a - eye - 0.32f * sin(0.06f * t); b -= TAU * Math.round(b / TAU); return (1 - smooth((Math.abs(b) - 0.52f - 0.10f * sin(0.11f * t)) / 0.26f)) * (1 - shut); }
         static float broad = 7;
-        static void blizzard(MagicMesh m, float t, float dur, float len) {
+        static void blizzard(MagicMesh m, float t, float dur, float len) { t = Basic.soon(t, 5);
             boolean own = own(m); float w = wind(t), rise = ease((t - 5) / 12), sink = smooth((t - CALM) / 17), Rr = broad, H = 5.2f * rise * (1 - sink), eye = (float) Math.atan2(eye(m, 2), eye(m, 0) - len), full = clamp((t - 5) / 7) * (1 - smooth((t - CALM - 7) / 13)), gone = 1 - smooth((t - dur + 9) / 8);
             // the floor of petals, turning like the storm above it
             if (full > 0.05f) for (int k = 0; k < 9; k++) { float r = 0.9f + 0.75f * k; int n = 13; for (int i = 0; i < n; i++) { float f = i / (n - 1f), a = TAU * rnd(k, 31) - 0.05f * w * (1.4f - 0.09f * k) - 2.7f * f; X[i] = len + cos(a) * r * (1 - 0.14f * f); Z[i] = sin(a) * r * (1 - 0.14f * f); Y[i] = G; } for (int i = 0; i < n; i++) { float f = i / (n - 1f), c = (X[i] - len) / r, s = Z[i] / r; for (int q = 0; q < 2; q++) node(m, X[i] + c * (q == 0 ? -0.55f : 0.55f), G + 0.012f + 0.003f * k, Z[i] + s * (q == 0 ? -0.55f : 0.55f), q == 0 ? 0.7515f : 0.8735f, r * 0.35f * f + 0.1f * k, alpha(k % 3 == 0 ? LILAC : PINK, full * 0.95f * smooth(f * 5) * smooth((1 - f) * 5))); } m.net(OWN, false, 2); }

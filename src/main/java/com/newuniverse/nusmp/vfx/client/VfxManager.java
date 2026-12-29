@@ -465,6 +465,19 @@ public final class VfxManager {
         if (near != null) level.removeEntity(near.getId(), net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
     }
 
+    /** Whether particles the server sends to this point are the hit of a Tensura projectile that this client hides ({@link #hideShot}): within 2.5 blocks of the way of its drawing. The drawing has its own hit. */
+    public boolean hiddenHit(double x, double y, double z) {
+        for (int i = 0; i < active.size(); i++) {
+            VfxPayload p = active.get(i).payload;
+            var row = com.newuniverse.nusmp.vfx.SpellArts.row(p.seed());
+            if (row == null || !row.shot()) continue;
+            double ax = p.from().x, ay = p.from().y, az = p.from().z, bx = p.to().x - ax, by = p.to().y - ay, bz = p.to().z - az, l = bx * bx + by * by + bz * bz;
+            double f = l < 1e-6 ? 0 : Math.max(0, Math.min(1, ((x - ax) * bx + (y - ay) * by + (z - az) * bz) / l)), dx = ax + bx * f - x, dy = ay + by * f - y, dz = az + bz * f - z;
+            if (dx * dx + dy * dy + dz * dz < 6.25) return true;
+        }
+        return false;
+    }
+
     public void tick() {
         long t0 = PerfProbe.begin();
         VfxShake.tick();
