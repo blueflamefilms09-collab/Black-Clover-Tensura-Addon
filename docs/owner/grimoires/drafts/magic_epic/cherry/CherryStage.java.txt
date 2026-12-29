@@ -1,0 +1,23 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+/** For the film only: hands the drawing both arms, and the film the way the foe moves. */
+public class CherryStage {
+    public static float hit(String page) { return switch (page) { case "magic_cherry_blossom_blizzard" -> 12; case "dance_of_100_million_cherry_blossoms" -> 7; case "clones_of_the_beautiful_me" -> 17; default -> 999; }; }
+    public static float shade(String page, float t) { return HqCherry.shade(t, hit(page)); }
+    public static float go(String page, float t) { return 0; }
+    public static float rise(String page, float t) { return 0; }
+    public static float[] crowd(String page, float t, float len) { return page.startsWith("magic") ? new float[]{-2.6f, 3.2f, 1.8f, -3.0f} : page.startsWith("dance") ? new float[]{1.5f, 3.6f, 2.5f, -4.0f} : new float[0]; }
+    public static float look(String page, float t) { return 0; }
+    public static float walked(String page, float t) { return 0; }
+    public static void arms(float[][][] a, float at, float lift, float turn) { limbs(a, HqCherry.ARM, at, lift); }
+    public static void legs(float[][][] a, float at, float lift, float turn) { }
+    private static void limbs(float[][][] a, float[][][] to, float at, float lift) { for (int i = 0; i < 2; i++) for (int j = 0; j < 4; j++) { float[] o = to[i][j]; o[0] = a[i][j][0] - (j == 0 ? at : 0); o[1] = a[i][j][1] - (j == 0 ? lift : 0); o[2] = a[i][j][2]; } }
+    public static void shot(float t, float len, float[] o) { }
+    static final float[] HANG = new float[6];
+    private static float s(float x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+    /** Arms to the side (part of a half turn), lift, lean, knees: the foe ducks behind its arms and is shaken by every blow. */
+    public static float[] doll(String page, float t) {
+        boolean storm = page.startsWith("magic"), dance = page.startsWith("dance"); float a = storm ? 9 : dance ? 6 : 16, z = storm ? 160 : dance ? 88 : 112, step = dance ? 4 : 10, on = s((t - a) / 4) * (1 - s((t - z) / 10)), q = t > a ? (t - a) % step : 9, jolt = on * (1 - s(q / 4));
+        HANG[0] = on * 0.24f + 0.10f * jolt; HANG[1] = on * 0.18f + 0.12f * jolt; HANG[2] = 0; HANG[3] = on * (0.05f * (float) Math.sin(t * 0.7f) + 0.07f * jolt); HANG[4] = on * 0.20f; HANG[5] = on * 0.10f; return HANG; }
+    public static float moved(String page, float t, float len) { return 0; }
+}

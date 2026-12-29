@@ -1,0 +1,123 @@
+import com.newuniverse.nusmp.vfx.client.follower.*;
+import com.newuniverse.nusmp.vfx.client.flow.*;
+import java.awt.*; import java.awt.image.BufferedImage; import java.io.*; import java.util.*; import java.util.List;
+
+/** Cherry Blossom Magic: one spell, filmed from the eyes and from behind, with what the screen itself does. class texfolder "roll:cam:speed:label;..." (cam 1 = first person, 3 = third) [still t,t,t out.png] */
+public class CherryFilm extends MagicFilm {
+    static final float DUR = 34, LEN = Float.parseFloat(System.getProperty("len", "16")), MARK = Float.parseFloat(System.getProperty("mark", System.getProperty("len", "16"))), LENS = Float.parseFloat(System.getProperty("lens", "0.8")), GONE = Float.parseFloat(System.getProperty("vanish", "14"));
+    static float roll; static String page = System.getProperty("page", "dimension_slash"); static float weight = Float.parseFloat(System.getProperty("weight", "1")), last = Float.parseFloat(System.getProperty("dur", "34")), start = Float.parseFloat(System.getProperty("start", "0"));
+    static float ease2(float x) { return 1 - (float) Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+    static float sm(float x) { return step(0, 1, x); }
+    static List<Q> quads(boolean firmOnly) {
+        List<Q> firm = new ArrayList<>(); LinkedHashMap<Integer, List<Q>> batch = new LinkedHashMap<>();
+        for (int i = 0; i < m.quads(); i++) { int x = m.tex[i]; boolean add = m.add[i]; float[] v = new float[20]; int[] c = new int[4];
+            for (int k = 0; k < 4; k++) { c[k] = m.col[i * 4 + k]; v[k * 5 + 3] = m.uv[i * 8 + k * 2]; v[k * 5 + 4] = m.uv[i * 8 + k * 2 + 1]; System.arraycopy(m.pos, i * 12 + k * 3, v, k * 5, 3); }
+            if (!add && MagicMesh.firm(x)) firm.add(new Q(v, c, magic[x], Mode.FIRM, false, false, 1)); else batch.computeIfAbsent(x * 2 + (add ? 1 : 0), z -> new ArrayList<>()).add(new Q(v, c, magic[x], x == MagicMesh.SOFT ? Mode.SOFT : Mode.MAGIC, add, true, 1)); }
+        for (int p = 0; p < 2; p++) for (var b : batch.entrySet()) if (b.getKey() % 2 == p) firm.addAll(b.getValue()); return firm; }
+    static float soft(float x) { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10); }
+    // ---- the plain Minecraft player: six parts, turned only (key frames in poses/, tables in MOVES.md)
+    static float[] hand = new float[3], blade = {1, 0, 0}; static float edge; static Tex skin; static final float PX = .9375f / 16;
+    /** a move from poses/<name>.txt: per key the tick and six times pitch, yaw, roll; drawn = ticks at which the sword leaves and enters the sheath */
+    record Move(float[] tick, String[] ease, float[][] key, float out, float in) {}
+    static final Map<String, Move> MOVES = new HashMap<>();
+    static Move moveOf() { String n = moveName(); return MOVES.computeIfAbsent(n, x -> { try {
+        List<String> l = java.nio.file.Files.readAllLines(java.nio.file.Path.of(HERE + "/poses/" + x + ".txt")); int k = l.size(); float[] t = new float[k]; String[] e = new String[k]; float[][] v = new float[k][18]; for (int i = 0; i < k; i++) { String[] w = l.get(i).split(" "); t[i] = f(w[0]); e[i] = w[1]; for (int j = 0; j < 18; j++) v[i][j] = f(w[j + 2]); }
+        return new Move(t, e, v, f(System.getProperty("out", CALLER || BOOK ? "-1" : "2.5")), f(System.getProperty("in", CALLER || BOOK ? "999" : "" + t[k - 4]))); } catch (IOException e) { throw new RuntimeException(e); } }); }
+    static final String HERE = System.getProperty("here", ".");
+    static float[] angles(Move v, float t) { int i = 0; while (i < v.tick.length - 2 && t >= v.tick[i + 1]) i++; float x = Math.max(0, Math.min(1, (t - v.tick[i]) / (v.tick[i + 1] - v.tick[i]))), y = switch (v.ease[i]) { case "EASEINOUTSINE" -> .5f - .5f * (float) Math.cos(Math.PI * x); case "EASEINQUAD" -> x * x; case "EASEOUTCUBIC" -> 1 - (1 - x) * (1 - x) * (1 - x); default -> x; }; float[] o = new float[18]; for (int j = 0; j < 18; j++) o[j] = v.key[i][j] + (v.key[i + 1][j] - v.key[i][j]) * y; return o; }
+    /** Rz * Ry * Rx of a point in pixels, as a vanilla ModelPart does it. */
+    static float[] spin(float[] a, int o, float x, float y, float z) { double p = Math.toRadians(a[o]), q = Math.toRadians(a[o + 1]), r = Math.toRadians(a[o + 2]); double y1 = y * Math.cos(p) - z * Math.sin(p), z1 = y * Math.sin(p) + z * Math.cos(p), x2 = x * Math.cos(q) + z1 * Math.sin(q), z2 = -x * Math.sin(q) + z1 * Math.cos(q); return new float[]{(float) (x2 * Math.cos(r) - y1 * Math.sin(r)), (float) (x2 * Math.sin(r) + y1 * Math.cos(r)), (float) z2}; }
+    static float[] plus(float[] a, float x, float y, float z) { return new float[]{a[0] + x, a[1] + y, a[2] + z}; }
+    static float go, rise;      // Sword Step carries him forward
+    static final boolean PLAIN = System.getProperty("sword", "").equals("sword_steel");
+    static float whirl;      // the turn of the whole body
+    static float[] turned(float x, float y, float z) { float c = (float) Math.cos(whirl), s = (float) Math.sin(whirl); return new float[]{x * c + z * s, y, z * c - x * s}; }
+    static float[] world(float[] p) { float[] w = turned(-p[2] * PX, (24 - p[1]) * PX, -p[0] * PX); w[0] += go; w[1] += rise; return w; }
+    static float[] way(float[] p) { float[] w = turned(-p[2], -p[1], -p[0]); return n(w[0], w[1], w[2]); }
+    static final float[][] BOX = {{-4, -8, -4, 8, 8, 8, 0, 0, 32, 0}, {-4, 0, -2, 8, 12, 4, 16, 16, 16, 32}, {-3, -2, -2, 4, 12, 4, 40, 16, 40, 32}, {-1, -2, -2, 4, 12, 4, 32, 48, 48, 48}, {-2, 0, -2, 4, 12, 4, 0, 16, 0, 32}, {-2, 0, -2, 4, 12, 4, 16, 48, 0, 48}};
+    /** where the six parts hang: the torso turns round the hips and carries head and arms, the hips sink when the legs are apart */
+    static float[][] joints(float[] a) { float drop = 12 * (1 - (float) Math.max(Math.cos(Math.toRadians(a[12])), Math.cos(Math.toRadians(a[15])))); float[] nk = plus(spin(a, 3, 0, -12, 0), 0, 12 + drop, 0), r = spin(a, 3, -5, 2, 0), l = spin(a, 3, 5, 2, 0), h = spin(a, 3, -1.9f, 0, 0); return new float[][]{nk, nk, plus(nk, r[0], r[1], r[2]), plus(nk, l[0], l[1], l[2]), {h[0], 12 + drop, h[2]}, {-h[0], 12 + drop, -h[2]}}; }
+    static void part(List<Q> q, float[] a, int i, float[] at, int cuts) {
+        for (int over = 0; over < 1; over++) { float[] b = BOX[i]; float g = over == 0 ? 0 : i == 0 ? .5f : .25f, w = b[3], h = b[4], d = b[5], u = b[6 + over * 2], v = b[7 + over * 2], x0 = b[0] - g, y0 = b[1] - g, z0 = b[2] - g, x1 = b[0] + w + g, y1 = b[1] + h + g, z1 = b[2] + d + g;
+            side(q, a, i, at, new float[]{x0, y0, z0, x1, y0, z0, x1, y1, z0, x0, y1, z0}, u + d, v + d, w, h, cuts, .92f); side(q, a, i, at, new float[]{x1, y0, z1, x0, y0, z1, x0, y1, z1, x1, y1, z1}, u + 2 * d + w, v + d, w, h, cuts, .86f);
+            side(q, a, i, at, new float[]{x0, y0, z1, x0, y0, z0, x0, y1, z0, x0, y1, z1}, u, v + d, d, h, cuts, .74f); side(q, a, i, at, new float[]{x1, y0, z0, x1, y0, z1, x1, y1, z1, x1, y1, z0}, u + d + w, v + d, d, h, cuts, .74f);
+            side(q, a, i, at, new float[]{x0, y0, z1, x1, y0, z1, x1, y0, z0, x0, y0, z0}, u + d, v, w, d, 1, 1); side(q, a, i, at, new float[]{x0, y1, z1, x1, y1, z1, x1, y1, z0, x0, y1, z0}, u + d + w, v, w, d, 1, .6f); } }
+    static void side(List<Q> q, float[] a, int i, float[] at, float[] c, float u, float v, float w, float h, int cuts, float shade) {
+        for (int k = 0; k < cuts; k++) { float f0 = k / (float) cuts, f1 = (k + 1f) / cuts; float[] o = new float[20]; for (int j = 0; j < 4; j++) { int top = j == 0 || j == 3 ? 0 : 3, bot = j == 0 || j == 3 ? 9 : 6; float f = j < 2 ? f0 : f1; float[] p = spin(a, i * 3, c[top] + (c[bot] - c[top]) * f, c[top + 1] + (c[bot + 1] - c[top + 1]) * f, c[top + 2] + (c[bot + 2] - c[top + 2]) * f), z = world(plus(p, at[0], at[1], at[2])); System.arraycopy(z, 0, o, j * 5, 3); o[j * 5 + 3] = (u + (j == 0 || j == 3 ? .02f : w - .02f)) / 64; o[j * 5 + 4] = (v + .02f + (h - .04f) * f) / 64; }
+            q.add(new Q(o, null, skin, Mode.SOLID, false, false, shade)); } }
+    static float[][] hold(float[] a) { float[][] j = joints(a); float[] g = spin(a, 6, -1, 9.6f, -2.6f); return new float[][]{world(plus(j[2], g[0], g[1], g[2])), way(spin(a, 6, 0, .174f, -.985f)), way(spin(a, 6, 0, 1, 0))}; }
+    /** His own view: one straight right arm that comes in from the lower right, keys in poses/<move>_first.txt: tick, ease, pitch yaw roll of the arm, its shoulder in blocks. The left arm is not shown. */
+    static boolean own(List<Q> q, float t) {
+        File file = new File(HERE + "/poses/" + moveName() + "_first.txt"); if (!file.exists()) return false; Move mv = MOVES.computeIfAbsent(moveName() + "_first", x -> { try { List<String> l = java.nio.file.Files.readAllLines(file.toPath()); int k = l.size(); float[] tt = new float[k]; String[] e = new String[k]; float[][] v = new float[k][18]; for (int i = 0; i < k; i++) { String[] w = l.get(i).split(" "); tt[i] = f(w[0]); e[i] = w[1]; for (int j = 0; j < 6; j++) v[i][6 + j] = f(w[j + 2]); } return new Move(tt, e, v, 0, 0); } catch (IOException e) { throw new RuntimeException(e); } });
+        float[] a = angles(mv, t), at = {-a[11] / PX, 24 - a[10] / PX, -a[9] / PX}, g = spin(a, 6, -1, 9.6f, -2.6f); part(q, a, 2, at, 8); hand = world(plus(at, g[0], g[1], g[2])); blade = way(spin(a, 6, 0, .174f, -.985f)); turnEdge(way(spin(a, 6, 0, 1, 0)));
+        if (!BOOK) { float end = moveOf().in, in = t < 20 ? soft(t) * (1 - soft((t - (pose.equals("barrage") ? 1.4f : 4.4f)) / 1.8f)) : soft((t - end + 6) / 3) * (1 - soft((t - end - 2) / 4)); if (in > 0) scabbard(q, new float[]{go + .75f, 1.36f - .42f * (1 - in), .12f}, n(-.10f, -.20f, -.97f), way(spin(mv.key[1], 6, 0, 1, 0))); }
+        return true; }
+    static String moveName() { return FIRST && new File(HERE + "/poses/" + page + "_first.json").exists() ? page + "_first" : page; }
+    static String moveNameOld() { return System.getProperty("anim", PLAIN ? page : pose.equals("eon") ? "conquering_eon" : pose.equals("call") ? page : pose.equals("barrage") ? "origin_flash_barrage" : BOOK ? page.equals("summon_demon_dweller") ? "demon_dweller" : "demon_destroyer" : roll == 0 ? "origin_flash_level" : "origin_flash"); }
+    /** The whole player at one moment; only the arms are seen from his own eyes. */
+    static void figure(List<Q> q, float t, boolean first) {
+        
+        Move mv = moveOf(); float[] a = angles(mv, t); float[][] j = joints(a), h = hold(a); for (int i = 0; i < 6; i++) if (!first || i == 2 || i == 3) part(q, a, i, j[i], first ? 8 : 1);
+        for (int i = 0; i < 2; i++) { int o = 6 + 3 * i; float[] e = spin(a, o, i == 0 ? -1 : 1, 10, 0), at = world(plus(j[2 + i], e[0], e[1], e[2])); ARM[i] = new float[][]{at, way(spin(a, o, 1, 0, 0)), way(spin(a, o, 0, -1, 0)), way(spin(a, o, 0, 0, -1))}; }
+        for (int i = 0; i < 2; i++) { int o = 12 + 3 * i; float[] e = spin(a, o, 0, 12, 0), at = world(plus(j[4 + i], e[0], e[1], e[2])); LEGS[i] = new float[][]{at, way(spin(a, o, 1, 0, 0)), way(spin(a, o, 0, -1, 0)), way(spin(a, o, 0, 0, -1))}; }
+    }
+    /** End of the arm, his left, up the arm, the front of the arm; for the right and the left one. */
+    static final float[][][] ARM = new float[2][][], LEGS = new float[2][][];
+    static float in(float[] a, float[] b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    static int gear; static boolean FIRST;
+    static void turnEdge(float[] w) {
+        float yaw = (float) Math.atan2(blade[0], blade[2]), tip = -(float) Math.asin(blade[1]), c = (float) Math.cos(yaw), s = (float) Math.sin(yaw), ct = (float) Math.cos(tip), st = (float) Math.sin(tip); edge = (float) Math.atan2(-(w[0] * c - w[2] * s), w[0] * st * s + w[1] * ct + w[2] * st * c); }
+    static float[] turnBack(float[] a, float[] v) { float[] x = spin(a, 3, 1, 0, 0), y = spin(a, 3, 0, 1, 0), z = spin(a, 3, 0, 0, 1); return new float[]{v[0] * x[0] + v[1] * x[1] + v[2] * x[2], v[0] * y[0] + v[1] * y[1] + v[2] * y[2], v[0] * z[0] + v[1] * z[1] + v[2] * z[2]}; }
+    /** The sheath at the left hip: a white wooden case with three gold bands (a prop of the film). */
+    static void scabbard(List<Q> q, float[] at, float[] d, float[] w) { float[] s = n(w[1] * d[2] - w[2] * d[1], w[2] * d[0] - w[0] * d[2], w[0] * d[1] - w[1] * d[0]), u = {s[2] * d[1] - s[1] * d[2], s[0] * d[2] - s[2] * d[0], s[1] * d[0] - s[0] * d[1]}; case1(q, at, d, s, u, .10f, 1.42f, .045f, .135f, PLAIN ? 0xFF4E3827 : 0xFFE9E4D8); for (int i = 0; i < 3; i++) case1(q, at, d, s, u, i == 0 ? .10f : i == 1 ? .42f : 1.30f, i == 0 ? .17f : i == 1 ? .47f : 1.44f, .055f, .147f, PLAIN ? 0xFF97A3B0 : 0xFFD9A92E); }
+    static void case1(List<Q> q, float[] at, float[] d, float[] s, float[] u, float a, float b, float w, float h, int col) { float[][] c = new float[8][3]; for (int i = 0; i < 8; i++) for (int k = 0; k < 3; k++) c[i][k] = at[k] + d[k] * ((i & 2) == 0 ? a : b) + s[k] * w * ((i & 1) == 0 ? -1 : 1) + u[k] * h * ((i & 4) == 0 ? -1 : 1);
+        int[][] F = {{0, 1, 3, 2}, {4, 5, 7, 6}, {0, 4, 6, 2}, {1, 5, 7, 3}, {0, 1, 5, 4}, {2, 3, 7, 6}}; float[] sh = {.62f, .98f, .84f, .74f, .3f, .7f}; for (int j = 0; j < 6; j++) { float[] v = new float[20]; for (int k = 0; k < 4; k++) System.arraycopy(c[F[j][k]], 0, v, k * 5, 3); q.add(new Q(v, new int[]{col, col, col, col}, null, Mode.SOLID, false, false, sh[j])); } }
+    static float[] n(float x, float y, float z) { float l = (float) Math.sqrt(x * x + y * y + z * z); return new float[]{x / l, y / l, z / l}; }
+    static float[] lerp(float[] a, float[] b, float k) { return n(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k); }
+    static float[] mix3(float[] a, float[] b, float k) { return new float[]{a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k}; }
+    static final boolean BOOK = System.getProperty("book", "false").equals("true"); static boolean bare; static int view;
+    static float mix1(float a, float b, float k) { return a + (b - a) * k; }
+    static void one(MagicStage st, float t, boolean first, int[] words) throws Exception { FIRST = first;
+CherryStage.shade(page, t); go = CherryStage.go(page, t); rise = CherryStage.rise(page, t); float look = CherryStage.look(page, t), walk = CherryStage.walked(page, t), cut = t - CherryStage.hit(page); whirl = -look; float shake = cut > 0 && cut < 9 ? (float) Math.pow(1 - cut / 9, 2) : 0, sx = shake * .10f * (float) Math.sin(t * 9.1), sy = shake * .10f * (float) Math.cos(t * 7.7), punch = cut > 0 ? (1 - ease2(cut / 7)) : 0;
+        if (first) { set(eye, go, 1.62f + rise + sy * .5f, sx * .5f); set(fw, (float) Math.cos(look), -.02f + sy * .3f, (float) Math.sin(look) + sx * .3f); } else { float a = .34f, d = back - .8f * punch; if (bare) { set(eye, go + (view == 4 ? 3.6f : view == 5 ? .3f : -3.7f), 1.7f, view == 4 ? 1.5f : view == 5 ? 4.0f : 1.2f); set(fw, go + .1f - eye[0], 1.10f - eye[1], -eye[2]); } else { float follow = .6f * go; set(eye, follow - d * .93f, 3.0f + sy, d * a + 1.0f + sx); set(fw, 7f + follow - eye[0], 1.35f - eye[1], -.2f - eye[2]); } }
+        unit(fw); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw); if (!bare && cut > -1.2f) { float r0 = (first ? .07f : .03f) * (cut < .5f ? sm((cut + 1.2f) / 1.7f) : 1 - sm((cut - .5f) / 8)) * .4f, ca = (float) Math.cos(r0), sa = (float) Math.sin(r0); for (int i = 0; i < 3; i++) { float R = rt[i], U = up[i]; rt[i] = R * ca + U * sa; up[i] = U * ca - R * sa; } } focal = (bare ? 1.15f : first ? LENS * .9f : LENS) * W * (1 + .05f * punch);
+        sky(); float dim = bare ? 0 : CherryStage.shade(page, t);      // the light rule: at most a quarter, eight ticks
+        if (bare) dim = 0; List<Q> q = new ArrayList<>();
+        doll(q, t, MARK + (bare ? 0 : CherryStage.moved(page, t, LEN)), 0, !bare); float[] cr = CherryStage.crowd(page, t, LEN); for (int i = 0; i < cr.length; i += 2) doll(q, t, MARK + cr[i] + (bare ? 0 : CherryStage.moved(page, t, LEN)), cr[i + 1], !bare); for (Q x : q) for (int k = 0; k < 4; k++) swung(x.p(), k * 5, walk);
+        float size = .030f; draw(q); if (dim > 0) for (int i = 0; i < rgb.length; i++) rgb[i] *= 1 - dim * (page.equals("rouge") ? i % 3 == 0 ? .25f : 1.35f : 1);
+        q.clear(); if (page.equals("rouge") && !bare) arrow(q, t); figure(q, t, first); draw(q); // he himself keeps his colours
+        CherryStage.arms(ARM, at, lift, walk); CherryStage.legs(LEGS, at, lift, walk);
+        float[] E = eye.clone(), A = rt.clone(), B = up.clone(); swung(E, 0, -walk); swung(A, 0, -walk); swung(B, 0, -walk); m.begin(E[0] - at, E[1] - lift, E[2], A[0], A[1], A[2], B[0], B[1], B[2], 1, 1); if (!bare) st.draw(m, page, part, t, last, CherryFilm.size, LEN, 0); most = Math.max(most, m.quads() + gear);
+        for (int i = 0; i < m.quads() * 12; i += 3) { m.pos[i] += at; m.pos[i + 1] += lift; swung(m.pos, i, walk); } draw(quads(false)); if (!bare) flashFrame(t - seen);  if (words != null) lay(words);
+    }
+    static final boolean CALLER = System.getProperty("pose", "cut").equals("call");
+    static final float CALM = Float.parseFloat(System.getProperty("calm", "13")), DARK = Float.parseFloat(System.getProperty("dark", ".45")); static final float[] TONE = {.93f, 1.02f, .97f};
+    /** One drawn frame at the moment of the cut: the world is dark and only the light is left, then it is over. */
+    static void flashFrame(float cut) { if (System.getProperty("negative", "true").equals("false") || cut < 0 || cut >= 1.1f) return; for (int i = 0; i < rgb.length; i += 3) { float g = (rgb[i] * .3f + rgb[i + 1] * .55f + rgb[i + 2] * .15f) / 255, k = step(.74f, .90f, g), w = g * 105; rgb[i] = w * 1.04f + (255 - w) * k; rgb[i + 1] = w + (253 - w) * k; rgb[i + 2] = w * .94f + (246 - w) * k; } }
+    static int most; static final String part = System.getProperty("part", "cast"), pose = System.getProperty("pose", "cut"); static final float at = Float.parseFloat(System.getProperty("at", part.equals("cast") ? "0" : "16")), size = Float.parseFloat(System.getProperty("size", "1.5")), lift = part.equals("zone") ? 0 : part.equals("burst") ? 1 : 1.5f, seen = Float.parseFloat(System.getProperty("shake", "2.2")), back = Float.parseFloat(System.getProperty("back", "6.4")); static final boolean gone = Boolean.parseBoolean(System.getProperty("gone", "true"));
+    static void vignette(float k) { if (k <= 0) return; for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { float a = (x - W / 2f) / (W / 2f), b = (y - H / 2f) / (H / 2f), v = 1 - .5f * k * step(.5f, 1.6f, a * a + b * b); int o = (y * W + x) * 3; rgb[o] *= v; rgb[o + 1] *= v; rgb[o + 2] *= v; } }
+    static void lay(int[] w) { for (int i = 0; i < W * H; i++) { int a = w[i] >>> 24; if (a > 0) for (int c = 0; c < 3; c++) rgb[i * 3 + c] = rgb[i * 3 + c] * (255 - a) / 255f + (w[i] >> (16 - 8 * c) & 255) * a / 255f; } }
+    static int[] words(String s) { BufferedImage b = new BufferedImage(W, H, BufferedImage.TYPE_INT_ARGB); Graphics2D g = b.createGraphics(); g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON); g.setFont(new Font("SansSerif", Font.BOLD, H / 26)); MagicVideo.text(g, s, W / 40, H - H / 24, Color.WHITE); g.dispose(); return b.getRGB(0, 0, W, H, null, 0, W); }
+    public static void main(String[] a) throws Exception {
+        PrintStream log = System.err; W = a.length > 3 ? 960 : 1600; H = W * 9 / 16; rgb = new float[W * H * 3]; depth = new float[W * H];
+        magic = new Tex[MagicMesh.NAMES.length]; for (int i = 0; i < magic.length; i++) { String n = MagicMesh.NAMES[i] + ".png"; magic[i] = new File(a[1] + "/" + n).exists() ? load(a[1] + "/" + n) : any(System.getProperty("paint") + n); }
+        skin = load(a[1] + "/skin_steve.png"); MagicStage st = MagicStage.of(a[0]); String[] shots = a[2].split(";");
+        if (a.length > 3) { String[] ts = a[4].split(","); BufferedImage all = new BufferedImage(W * ts.length / 2, H * shots.length / 2, BufferedImage.TYPE_INT_RGB); Graphics2D g = all.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            for (int r = 0; r < shots.length; r++) { String[] s = shots[r].split(":"); roll = f(s[0]); view = Integer.parseInt(s[1]); bare = view > 3; for (int c = 0; c < ts.length; c++) { one(st, f(ts[c]), s[1].equals("1"), null); if (r == 0) log.print(ts[c] + ":" + m.quads() + " "); BufferedImage b = new BufferedImage(W, H, 1); for (int i = 0; i < W * H; i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c * W / 2, r * H / 2, W / 2, H / 2, null); } }
+            javax.imageio.ImageIO.write(all, "png", new File(a[5])); log.println("most faces " + most); return; }
+        OutputStream out = new BufferedOutputStream(new FileOutputStream(FileDescriptor.out), 1 << 22); System.setOut(log); byte[] b = new byte[W * H * 3];
+        for (String x : shots) { String[] s = x.split(":"); roll = f(s[0]); view = Integer.parseInt(s[1]); bare = view > 3; int[] w = words(s[3]); float st1 = 20f / 30 * f(s[2]); for (float t = -6 * f(s[2]) - 2; t < last + 4 * f(s[2]); t += st1) { one(st, Math.max(0, t), s[1].equals("1"), w); for (int i = 0; i < b.length; i++) b[i] = (byte) (int) Math.max(0, Math.min(255, rgb[i])); out.write(b); } }
+        out.flush(); log.println("most faces " + most);
+    }
+    static int pix(int i) { return q(rgb[i * 3]) << 16 | q(rgb[i * 3 + 1]) << 8 | q(rgb[i * 3 + 2]); } static int q(float v) { return (int) Math.max(0, Math.min(255, v)); }
+    /** The foe of the film: a wooden man whose limbs can be pulled. */
+    static void doll(List<Q> q, float t, float x, float z, boolean pulled) {
+        float[] d = pulled ? CherryStage.doll(page, t) : new float[6]; float y = d[2], k = d[3]; float[] w = {0, k, 1}, u = {0, 1, -k}, f = {1, 0, 0};
+        case1(q, new float[]{x, y + .75f, z}, u, w, f, 0, .75f, .27f, .13f, 0xFF9A7B4C); case1(q, new float[]{x, y + .75f, z}, u, w, f, .77f, 1.25f, .25f, .25f, 0xFFC9A66B);
+        for (int s = 0; s < 2; s++) { float e = s == 0 ? 1 : -1, a = (float) Math.PI * d[s], c = (float) Math.cos(a), n = (float) Math.sin(a) * e; case1(q, new float[]{x, y + 1.40f, z + .38f * e - 1.4f * k + .0f}, new float[]{0, -c, n}, new float[]{0, n, c}, f, -.08f, .66f, .11f, .12f, 0xFF8E7043);
+            float b = 1.1f * d[4 + s]; float[] g = {-(float) Math.sin(b), -(float) Math.cos(b), 0}; case1(q, new float[]{x, y + .75f, z + .13f * e}, g, new float[]{0, 0, 1}, new float[]{(float) Math.cos(b), -(float) Math.sin(b), 0}, 0, .74f, .12f, .12f, 0xFF7A6040); } }
+    static final float[] SHOT = new float[6];
+    static void arrow(List<Q> q, float t) { if (t < 65.2f) return; CherryStage.shot(t, LEN, SHOT); float[] at = {SHOT[0], SHOT[1] + 1.5f, SHOT[2]}, d = {SHOT[3], SHOT[4], SHOT[5]}, s = n(-d[2], 0, d[0]), u = {s[1] * d[2] - s[2] * d[1], s[2] * d[0] - s[0] * d[2], s[0] * d[1] - s[1] * d[0]}; case1(q, at, d, s, u, -.55f, .4f, .025f, .025f, 0xFF8A6A42); case1(q, at, d, s, u, .4f, .54f, .05f, .05f, 0xFFC9CED6); case1(q, at, d, s, u, -.6f, -.36f, .012f, .10f, 0xFFF0F0F0); case1(q, at, d, s, u, -.6f, -.36f, .10f, .012f, 0xFFF0F0F0); }
+    /** Turns quads round the caster: the foe is walked about. */
+    static void swung(float[] p, int o, float a) { float c = (float) Math.cos(a), s = (float) Math.sin(a), x = p[o], z = p[o + 2]; p[o] = x * c - z * s; p[o + 2] = z * c + x * s; }
+}

@@ -398,7 +398,7 @@ Her own view:
 | 57 | LINEAR | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
 
 ## Thread Cocoon (`poses/thread_cocoon`)
-Arms wide, lifted together over the crown, then crossed hard before the chest as it closes; when it opens she lets them sink, open.
+Arms wide, lifted together over the crown, then crossed hard before the chest as it closes; then she lets them sink, open.
 
 | Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
 |---|---|---|---|---|---|---|---|
@@ -606,23 +606,24 @@ Her own view:
 | 93 | LINEAR | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
 
 ## Crimson Loom (`poses/crimson_loom`)
-Arms up, the hands pass the boat to and fro, right, left; then both arms come down from over the head into a deep lunge, and the fists are crossed as the bundle is tied.
+Arms up, the hands pass the boat to and fro, right, left; both arms come down from over the head as the cloth comes loose and follow it down low; then the fists take the threads and are hauled back to the hips, the whole back in it, and hold until 80.
 
 | Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
 |---|---|---|---|---|---|---|---|
 | 0 | EASEINOUTSINE | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
-| 3 | EASEOUTCUBIC | -22/0 | -10/0 | -122/45/19 | -122/-45/-19 | -10 | 10 |
-| 6 | EASEINOUTSINE | -22/0 | -8/8 | -96/59/38 | -136/-3/-1 | -12 | 12 |
-| 8 | EASEINOUTSINE | -22/0 | -8/-8 | -136/3/1 | -96/-59/-38 | -12 | 12 |
-| 10 | EASEINOUTSINE | -22/0 | -8/8 | -96/59/38 | -136/-3/-1 | -12 | 12 |
-| 12 | EASEINOUTSINE | -22/0 | -8/-8 | -136/3/1 | -96/-59/-38 | -12 | 12 |
-| 14 | EASEINOUTSINE | -22/0 | -8/8 | -96/59/38 | -136/-3/-1 | -12 | 12 |
-| 17 | EASEINQUAD | -16/0 | -14/0 | -113/65/47 | -113/-65/-47 | -14 | 14 |
-| 21 | EASEOUTCUBIC | -14/0 | 32/0 | -49/18/6 | -49/-18/-6 | -46 | 40 |
-| 25 | EASEINQUAD | -8/0 | 14/0 | -78/32/12 | -78/-32/-12 | -36 | 30 |
-| 28 | EASEOUTCUBIC | 0/0 | 4/0 | -79/-26/-10 | -79/26/10 | -32 | 28 |
-| 80 | EASEINOUTSINE | 0/0 | 2/0 | -78/-23/-8 | -78/23/8 | -28 | 24 |
-| 85 | EASEOUTCUBIC | 0/0 | 0/0 | -59/55/29 | -59/-55/-29 | -14 | 12 |
+| 2 | EASEOUTCUBIC | -22/0 | -10/0 | -122/45/19 | -122/-45/-19 | -10 | 10 |
+| 4 | EASEINOUTSINE | -22/0 | -8/8 | -96/59/38 | -136/-3/-1 | -12 | 12 |
+| 6 | EASEINOUTSINE | -22/0 | -8/-8 | -136/3/1 | -96/-59/-38 | -12 | 12 |
+| 8 | EASEINOUTSINE | -22/0 | -8/8 | -96/59/38 | -136/-3/-1 | -12 | 12 |
+| 10 | EASEINOUTSINE | -22/0 | -8/-8 | -136/3/1 | -96/-59/-38 | -12 | 12 |
+| 12 | EASEINQUAD | -16/0 | -14/0 | -113/65/47 | -113/-65/-47 | -14 | 14 |
+| 15 | EASEOUTCUBIC | -12/0 | 24/0 | -58/19/7 | -58/-19/-7 | -40 | 34 |
+| 23 | EASEINOUTSINE | -10/0 | 18/0 | -64/20/7 | -64/-20/-7 | -36 | 30 |
+| 27 | EASEINOUTSINE | -8/0 | 14/0 | -82/19/7 | -82/-19/-7 | -34 | 28 |
+| 30 | EASEINQUAD | -6/0 | 10/0 | -85/19/6 | -85/-19/-6 | -34 | 28 |
+| 36 | EASEOUTCUBIC | 8/0 | -15/0 | -39/45/20 | -39/-45/-20 | -36 | 30 |
+| 80 | EASEINOUTSINE | 6/0 | -12/0 | -43/40/16 | -43/-40/-16 | -32 | 26 |
+| 85 | EASEOUTCUBIC | 0/0 | 0/0 | -42/50/23 | -42/-50/-23 | -14 | 12 |
 | 99 | LINEAR | 0/0 | 0/0 | -3/0/6 | -3/-0/-6 | 0 | 0 |
 
 Her own view:
@@ -630,18 +631,19 @@ Her own view:
 | Tick | Easing | Head p/y | Torso p/y | Right arm p/y/r | Left arm p/y/r | Right leg p | Left leg p |
 |---|---|---|---|---|---|---|---|
 | 0 | EASEINOUTSINE | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
-| 3 | EASEOUTCUBIC | 0/0 | 0/0 | -88/29/11 | -88/-29/-11 | 0 | 0 |
-| 6 | EASEINOUTSINE | 0/0 | 0/0 | -78/44/21 | -93/-1/-1 | 0 | 0 |
-| 8 | EASEINOUTSINE | 0/0 | 0/0 | -93/1/1 | -78/-44/-21 | 0 | 0 |
-| 10 | EASEINOUTSINE | 0/0 | 0/0 | -78/44/21 | -93/-1/-1 | 0 | 0 |
-| 12 | EASEINOUTSINE | 0/0 | 0/0 | -93/1/1 | -78/-44/-21 | 0 | 0 |
-| 14 | EASEINOUTSINE | 0/0 | 0/0 | -78/44/21 | -93/-1/-1 | 0 | 0 |
-| 17 | EASEINQUAD | 0/0 | 0/0 | -90/23/8 | -90/-23/-8 | 0 | 0 |
-| 21 | EASEOUTCUBIC | 0/0 | 0/0 | -53/16/5 | -53/-16/-5 | 0 | 0 |
-| 25 | EASEINQUAD | 0/0 | 0/0 | -84/29/11 | -84/-29/-11 | 0 | 0 |
-| 28 | EASEOUTCUBIC | 0/0 | 0/0 | -85/-24/-8 | -85/24/8 | 0 | 0 |
-| 80 | EASEINOUTSINE | 0/0 | 0/0 | -83/-20/-7 | -83/20/7 | 0 | 0 |
-| 85 | EASEOUTCUBIC | 0/0 | 0/0 | -74/46/20 | -74/-46/-20 | 0 | 0 |
+| 2 | EASEOUTCUBIC | 0/0 | 0/0 | -88/29/11 | -88/-29/-11 | 0 | 0 |
+| 4 | EASEINOUTSINE | 0/0 | 0/0 | -78/44/21 | -93/-1/-1 | 0 | 0 |
+| 6 | EASEINOUTSINE | 0/0 | 0/0 | -93/1/1 | -78/-44/-21 | 0 | 0 |
+| 8 | EASEINOUTSINE | 0/0 | 0/0 | -78/44/21 | -93/-1/-1 | 0 | 0 |
+| 10 | EASEINOUTSINE | 0/0 | 0/0 | -93/1/1 | -78/-44/-21 | 0 | 0 |
+| 12 | EASEINQUAD | 0/0 | 0/0 | -90/23/8 | -90/-23/-8 | 0 | 0 |
+| 15 | EASEOUTCUBIC | 0/0 | 0/0 | -62/17/6 | -62/-17/-6 | 0 | 0 |
+| 23 | EASEINOUTSINE | 0/0 | 0/0 | -68/18/6 | -68/-18/-6 | 0 | 0 |
+| 27 | EASEINOUTSINE | 0/0 | 0/0 | -87/17/6 | -87/-17/-6 | 0 | 0 |
+| 30 | EASEINQUAD | 0/0 | 0/0 | -90/17/6 | -90/-17/-6 | 0 | 0 |
+| 36 | EASEOUTCUBIC | 0/0 | 0/0 | -53/34/13 | -53/-34/-13 | 0 | 0 |
+| 80 | EASEINOUTSINE | 0/0 | 0/0 | -53/32/12 | -53/-32/-12 | 0 | 0 |
+| 85 | EASEOUTCUBIC | 0/0 | 0/0 | -53/41/17 | -53/-41/-17 | 0 | 0 |
 | 99 | LINEAR | 0/0 | 0/0 | -33/0/5 | -33/-0/-5 | 0 | 0 |
 
 ## Crimson Loom of Fate (`poses/ultimate_thread`)

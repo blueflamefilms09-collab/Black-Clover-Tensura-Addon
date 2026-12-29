@@ -43,14 +43,14 @@ Does not belong: none. Close to each other: puppet_strings and dancing_doll, sti
 | thread_whip | line 8 by 1, pull 0.7 | hits at tick 8, hauled in until 14, loose at 18; 34 ticks |
 | tripwire_snare | cone 5, slow 60 | fan of nine lines, 5.2 to 5.7 long; trips at tick 5; 46 ticks. The server hits at the cast |
 | thread_needle | a bolt, weak 60 | needle at the foe at tick 7.6, back through it at 14.8 and 22, tight at 29; 58 ticks. One hit on the server: the first one |
-| thread_cocoon | on herself, 160 ticks, resistance, absorption, thorns | closed at 15, open in front from 20 to 26, then still until 70; 84 ticks in the film. In the game the still part runs as long as the effect |
+| thread_cocoon | on herself, 160 ticks, resistance, absorption, thorns | closed at 15, still until 70 (from his own eyes a window stays free all the time); 84 ticks in the film. In the game the still part runs as long as the effect |
 | puppet_strings | target up to 16, weak 80 | strings bite at 10.5, picked up at 12, shaken at 30 and 46, dropped at 62; 76 ticks |
 | silk_swing | dash 10, no hit; the server sets her down at the far end at once | in the film she is carried over from tick 3.5 to 10.5, 1.7 blocks high. In the game either the player is moved in the same seven ticks, or only the rope and the streamers are seen |
 | razor_weave | cone 7, slow 40 | six crossings from 2.3 to 7 blocks; whipped up from tick 2, closed at 8.5 to 11, loose at 17; 34 ticks. The server hits at the cast |
 | stitching_threads | self and allies within 6, 15 % healed at once | ring of 5.6 blocks sewn by tick 8, friends stitched 9 to 16, drawn tight at 19, light at 21; 56 ticks. Three friends in the film: `ALLY` holds their places |
 | thousand_threads | five homing bolts, pull 0.4 | five sheaves; at the foe at tick 9.5, straight at 12 to 14.5, loose at 45; 64 ticks. All five find one foe in the film |
 | thread_cage | nova radius 5 at the aim, slow and weak 60 | radius 5; nailed down at tick 6, wrung 11 to 17, loose at 78; 94 ticks |
-| crimson_loom | nova radius 8 at the aim, slow 80, pull 0.8 | cloth of 12.8 by 12.8 blocks (its corners reach 9); woven 5 to 20, on the ground at 21, drawn together until 27, loose at 84; 100 ticks. The server hits at the cast |
+| crimson_loom | nova radius 8 at the aim, slow 80, pull 0.8 | cloth of 12.8 by 12.8 blocks (its corners reach 9); woven 3 to 12, comes loose at 13, touches the head at 21, lies at 29, drawn tight 29 to 36, loose at 84; 100 ticks. The server hits at the cast |
 | ultimate_thread | wind-up 160, radius 17, three blows at 0, 10 and 20 ticks after it, slow and weak 220, pulls in | the same: loom up by 44, warp over the field by 66, cloth 56 to 155; blows at 160, 170, 180; loose at 192; 216 ticks. `HqThread.woven` holds the time of the weaving: another wind-up only changes that line |
 
 ## Wiring, when the owner says yes
