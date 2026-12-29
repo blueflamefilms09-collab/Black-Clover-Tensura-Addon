@@ -1,6 +1,8 @@
 package com.newuniverse.nusmp.heroweapon.rules;
 
 import com.newuniverse.nusmp.heroweapon.HeroConfig;
+import com.newuniverse.nusmp.item.WeaponClickRules;
+import com.newuniverse.nusmp.item.WeaponClicks;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -29,6 +31,7 @@ public final class UtilityYieldEvents {
         if (off.isEmpty() || main.isEmpty()) return;
         boolean offUtility = HeroRules.utilityTagged(off) || (HeroRules.utility(off) && !HeroRules.weaponLike(off));
         if (!UtilityItems.mainYields(true, p.isShiftKeyDown(), HeroRules.weaponLike(main), HeroRules.utility(main), offUtility, !p.getCooldowns().isOnCooldown(off.getItem()))) return;
+        if (!WeaponClickRules.yieldsTo(WeaponClicks.on(), WeaponClicks.answers(off))) return;                 // an owned grimoire does nothing with a click: the weapon keeps it
         e.setCancellationResult(InteractionResult.PASS);
         e.setCanceled(true);
     }

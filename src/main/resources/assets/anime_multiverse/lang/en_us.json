@@ -371,7 +371,7 @@
   "anime_multiverse.page.forbidden_magic.mana_devour": "Everything inside the circle starves - including you.",
   "anime_multiverse.page.forbidden_magic.curse_misfortune": "Misfortune, delivered by hand. A Diamond grimoire cracks under it; anyone else simply becomes unlucky.",
   "anime_multiverse.page.forbidden_magic.reincarnation": "You write your soul into this place. Die within three days and you will return here - lighter by a page and some mana.",
-  "anime_multiverse.page.book_sword.flying_blade": "Origin Flash - a sword appears in your hand; one swing releases a giant slash that cuts everything in its path.",
+  "anime_multiverse.page.book_sword.flying_blade": "Origin Flash - one swing of the sword in your hand releases a giant slash that cuts everything in its path.",
   "anime_multiverse.page.book_sword.thousand_swords": "Origin Flash Barrage - five giant slashes released at once, fanned out.",
   "anime_multiverse.page.book_sword.blade_domain": "Demon-Dweller Sword: Conquering Eon - the sword drinks your allies' magic: one devastating slash that grows with every ally near you, and heals you.",
   "anime_multiverse.page.book_explosion.burst_shot": "Burst Shot - a ball of packed fire flies where you look: 10 base damage, and a hard shove. Every foe within 4 blocks of its path catches fire for 2 seconds (original).",
@@ -25443,5 +25443,8 @@
   "anime_multiverse.armour_time.line": "Lasts at most %1$s, %2$s from %3$s%% mastery on (yours: %4$s%%), or until your mana runs out.",
   "anime_multiverse.armour_time.minutes": "%s minutes",
   "anime_multiverse.armour_time.seconds": "%s seconds",
-  "anime_multiverse.ash_trap.laid": "%1$s waits (%2$s of %3$s)."
+  "anime_multiverse.ash_trap.laid": "%1$s waits (%2$s of %3$s).",
+  "anime_multiverse.blades.missing": "You do not have the %s; this page waits for it.",
+  "anime_multiverse.blades.won": "The %s answers your grimoire.",
+  "anime_multiverse.blades.sword": "Needs a real sword in your hand."
 }

@@ -68,7 +68,7 @@ public class AntiMagicLordSkill extends Skill {
     @Override
     public void onSkillMastered(ManasSkillInstance i, LivingEntity e) {
         super.onSkillMastered(i, e);
-        if (e instanceof ServerPlayer p) {
+        if (e instanceof ServerPlayer p && com.newuniverse.nusmp.book.BladeNeeds.byMastery()) {
             com.newuniverse.nusmp.anim.SwordDraw.draw(p, com.newuniverse.nusmp.anim.SwordDraw.ANTI_MAGIC,                         // 0.52
                     MagicWeaponItem.bound(NUItems.DEMON_DWELLER.get(), p), MagicWeaponItem.bound(NUItems.DEMON_DESTROYER.get(), p),
                     MagicWeaponItem.bound(NUItems.DEMON_SLASHER_KATANA.get(), p));

@@ -210,15 +210,18 @@ public class MagicWeaponItem extends SwordItem {
             player.startUsingItem(hand);
             return InteractionResultHolder.consume(stack);
         }
-        if (level.isClientSide || !(player instanceof ServerPlayer p)) return InteractionResultHolder.pass(stack);
+        if (level.isClientSide || !(player instanceof ServerPlayer p)) return WeaponClicks.mainKeeps(player, hand, kind) ? InteractionResultHolder.consume(stack) : InteractionResultHolder.pass(stack);
         if (!usableBy(stack, p)) { GrimoireBook.fail(p, "This sword answers only to its owner."); return InteractionResultHolder.fail(stack); }
+        if (p.isShiftKeyDown()) WeaponClicks.answered(p, hand, kind);
         if (kind == Kind.ELSDOCIA && ElsdociaArts.use(p, stack, this)) return InteractionResultHolder.success(stack);   // 1.97.0: lineage claim, learned magics (shift cycles, click casts)
         if (p.isShiftKeyDown() && WeaponArts.alt(kind) != null) {                    // 0.52: the second technique (sneak + right-click)
             WeaponArts.tryAlt(p, kind);
             return InteractionResultHolder.success(stack);
         }
+        if (WeaponClicks.recharging(p, kind)) return InteractionResultHolder.fail(stack);
+        WeaponClicks.answered(p, hand, kind);
         if (!technique(p, stack)) return InteractionResultHolder.fail(stack);
-        p.getCooldowns().addCooldown(this, cooldownFor(p));
+        WeaponClicks.recharge(p, this, cooldownFor(p));
         p.displayClientMessage(Component.literal(kind.ability + "!").withStyle(kind.demon ? ChatFormatting.DARK_GRAY : ChatFormatting.AQUA, ChatFormatting.BOLD), true);
         return InteractionResultHolder.success(stack);
     }

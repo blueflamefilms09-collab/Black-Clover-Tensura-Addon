@@ -128,6 +128,8 @@ public final class AutoGuards {
         MutableComponent text = Component.translatable(key);
         Component shut = com.newuniverse.nusmp.spirithold.SpiritHold.line(p, key);
         if (shut != null) return shut.copy().append(" ").append(text);      // a spirit's page without the spirit: first how to get it
+        Component blade = com.newuniverse.nusmp.book.BladeNeeds.line(p, key);
+        if (blade != null) text = Component.empty().append(blade).append(" ").append(text);
         Component worn = com.newuniverse.nusmp.book.ArmourTimes.line(p, key);
         if (worn != null) text.append(" ").append(worn);
         String path = AutoGuardRules.bookOfKey(key);

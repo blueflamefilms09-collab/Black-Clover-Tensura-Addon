@@ -1161,3 +1161,32 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - To wire: the server turns the player round at about tick 6 of the dash; darkening, blink, split and the closing ground as screen effects, each with a client off switch; foes are not really cut in the game.
 - Which Yami pages cut space: Dimension Slash (as approved), Equinox (full), Shadow Strike (.6), Iai (.5). Black Hole and Black Moon only bend the picture. No proof in the story for the armour of Dark Cloak and the mantle of Gloom Cloak (for the owner).
 - Salamander, second draft (same day): forked antlers with gold tips, gold-edged plates, shaped legs, thinner tail on the small one, fire deep orange. `previews/salamander_{big,small,daylight}_2.jpg`; `drafts/salamander/out/` holds the new files. Faces near with fire and face: big 1,004, small about 700. To wire as well: FireCastDraw must draw the fire on the TRANSLUCENT layer at full brightness (with today's ADDITIVE layer it turns pale against the sky). `salamander_moves.mp4` still shows the first draft.
+
+## Right click and sneak + right click of the weapons (`item/WeaponClicks`)
+- **FIXED for all magic weapons at once.** Causes and the table per weapon: `weapon_clicks.md`. Main one: with your own grimoire in the off hand the right click did nothing; and the sneak technique was locked while the first one recharged.
+- Setting `weaponClicks.reliable` (`weapon-clicks-server.toml`, false = the old way). Admin `/multiverse weaponclick check|reset <player>`. Self-test `weaponclick.rules`. Not seen in a game.
+
+## Asta's swords (`book/BladeNeeds`)
+- **As it was:** the grimoire gave the Demon-Slayer at the start and the other three at full mastery; all pages worked without any sword.
+- **NEW:** a page named after a later sword works only for a player who has it (carried, in a Curios slot or stored in the grimoire). Without it: a red line in the spell text, a message on casting, no cost, no recharge. Demon-Dweller: Black Slash, Flight. Demon-Destroyer: Causality Break. Demon-Slasher: Infinite Slash, Infinite Slash Equinox. Swords a player already owns stay theirs.
+- **Black Divider is open from the start** (also for existing players) and never waits for a sword: the first page of the book belongs to the Demon-Dweller, so a new Asta would have had no spell to train with.
+- **Where the others come from.** The Demon-Slasher Katana already lies in Grimoire Towers (2 in 15 per chest). For all three a drop is built and **switched off**: one roll for each Anti-Magic holder near the altar of a cleared dungeon (Guardian of the Mega Dungeon, Peak boss of the Labyrinth), next missing sword in story order.
+
+| Chance per cleared dungeon | Clears for one sword (average) | Clears for all three |
+|---|---|---|
+| 10% | 10 | 30 |
+| **15% (proposed)** | 7 | 20 |
+| 25% | 4 | 12 |
+
+- **Until the owner picks a chance, full mastery still brings the three swords**, otherwise nobody could get the Dweller and the Destroyer. As soon as `antiMagicSwordChance` is above 0, mastery no longer does.
+- Settings `antiMagicPagesNeedTheirSword`, `antiMagicSwordChance` (`blades-server.toml`). Admin `/multiverse blades check|roll <player>`, `give <player> <sword>`. Self-test `blades.asta`. Not seen in a game.
+
+## Sword Magic needs a real sword in the hand (`book/BladeNeeds`)
+- **NEW:** Origin Flash, Origin Flash Barrage, Conquering Eon, Blade Flurry, Sword Step, Crescent Wave, Light Thrust, Rising Cleave and Sovereign Blade are cast only with a sword in either hand. Without one: a message, no cost, no recharge; the spell text says it.
+- **Counts as a sword:** everything in the game's sword tag (also from other mods), this mod's sword and greatsword tags, and this mod's own blades (katanas, rapiers, daggers, relic swords). Not: staffs, spears, halberds, clubs, axes, bows, shields; and not a sword bound to someone else.
+- **Without the rule:** the five pages that move to Sword Summoning; the two pages that draw Licht's swords (they are how one gets a sword); Ripper Cut (Jack's own Slash Magic: his blades grow from his limbs).
+- Origin Flash no longer says that a sword appears in the hand.
+- Setting `swordMagicNeedsASword` (`blades-server.toml`, false = the old way). Admin `/multiverse blades check <player>`. Self-test `blades.sword`. Not seen in a game.
+
+## List: which armour pages really dress the player
+- `docs/owner/grimoires/armour_pages.md` (list only, nothing changed): 21 pages, the Spirit Dives and Nacht's Unite modes dress the player; 36 pages promise a suit and draw none; Ideal Closer is the clearest gap. Four proposals wait for the owner.

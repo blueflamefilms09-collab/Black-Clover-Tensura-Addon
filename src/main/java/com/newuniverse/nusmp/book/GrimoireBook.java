@@ -406,6 +406,7 @@ public abstract class GrimoireBook extends Skill {
         if (p == null) return false;
         if (com.newuniverse.nusmp.entity.zogratis.SpellSeal.sealed(player) || !usable(instance, player, mode) || !holdingBook(player)) return false;
         if (p.weaponTag() != null && !com.newuniverse.nusmp.item.WeaponMagicHelper.holdsAny(player, p.weaponTag())) return false;
+        if (BladeNeeds.refuse(this, instance, player, p) != null) return false;
         if (player.getPersistentData().getLong("nusmp_sealed_until") > player.level().getGameTime()) return false;
         return !instance.onCoolDown(mode);
     }
@@ -426,6 +427,8 @@ public abstract class GrimoireBook extends Skill {
             fail(player, "You must hold the required weapon to cast " + p.name() + ".");
             return;
         }
+        String blade = BladeNeeds.refuse(this, instance, player, p);      // a page of a sword the player does not have
+        if (blade != null) { fail(player, blade); return; }
         if (player.getPersistentData().getLong("nusmp_sealed_until") > player.level().getGameTime()) { fail(player, "Your grimoire has been sealed!"); return; }
         String styleRefusal = com.newuniverse.nusmp.firecast.FireCasting.refuse(this, player, mode);      // fire casting: Magna needs his bat (nothing for every other caster)
         if (styleRefusal != null) { fail(player, styleRefusal); return; }
