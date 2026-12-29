@@ -359,10 +359,11 @@ final class CopperSpells extends MagicArt {
     }
     // ------------------------------------------------------------------ Copper Plating
     /** Twelve bent plates fly in and are welded round the body one after the other, sparks at every seam; then they shut with a clang and are pressed into the skin. */
+    /** Through his own eyes the plates hang two blocks round him until they shut: nearer nothing is drawn. */
     private static void plating(MagicMesh m, float t, float dur) {
         float shut = dur * 0.55f, e = t - shut;
         for (int i = 0; i < 12; i++) {
-            int row = i / 4; float at = 0.3f + 0.75f * i, q = clamp((t - at) / 3.2f), a = TAU * (i % 4 + 0.5f * (row % 2)) / 4 + 0.6f, y = (row == 0 ? -0.62f : row == 1 ? -0.12f : 0.32f); if (q <= 0) continue; float in = ease(q), R = mix(2.1f, 0.60f, in) - 0.16f * smooth(e / 2.5f), s = 1 - smooth((e - 3) / 3), Y = y + (1 - in) * (0.7f - 0.3f * row); if (s < 0.05f || row == 2 && cos(a) > 0.3f && q > 0.75f && own(m, 0, 0)) continue;
+            int row = i / 4; float at = 0.3f + 0.75f * i, q = clamp((t - at) / 3.2f), a = TAU * (i % 4 + 0.5f * (row % 2)) / 4 + 0.6f, y = (row == 0 ? -0.62f : row == 1 ? -0.12f : 0.32f); if (q <= 0) continue; float in = ease(q), R = own(m, 0, 0) ? mix(mix(3.4f, 2.1f, in), 0.44f, smooth((e + 1.5f) / 3.5f)) : mix(2.1f, 0.60f, in) - 0.16f * smooth(e / 2.5f), s = 1 - smooth((e - 3) / 3), Y = y + (1 - in) * (0.7f - 0.3f * row); if (s < 0.05f || row == 2 && cos(a) > 0.3f && q > 0.75f && own(m, 0, 0)) continue;
             up(a + 1.5708f); float g = (1 - in) * 2.5f; nx = cos(a); ny = 0; nz = sin(a); sx = -sin(a); sy = 0; sz = cos(a); dx = 0; dy = 1; dz = 0; if (g > 0.05f) { float c = cos(g), o = sin(g), ax = nx, az = nz; nx = ax * c; nz = az * c; ny = o; dx = -ax * o; dz = -az * o; dy = c; } heat = 0.7f * clamp(1 - Math.abs(t - at - 4.2f) / 2.5f) + 0.5f * clamp(1 - Math.abs(e - 1) / 2);
             curved(m, cos(a) * R, Y, sin(a) * R, 0.24f * s, 0.46f * s, 0.55f, row == 1 ? RIVETS : HAMMERED, i * 3, COPPER); if (t > at + 3) sparks(m, cos(a + 0.7f) * R, y, sin(a + 0.7f) * R, t - at - 3, 6, 6, 0.10f, 0.12f, i, HOT);
         }
