@@ -1052,3 +1052,20 @@ gate_of_keys KEY_FX3=burst
 key_guard KEY_FX3=frontburst
 lock_pick KEY_FX1=cast KEY_FX2=frontburst*1.6:24
 ultimate_key SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ copy book_copy
+echo_bolt +cast@24:22
+copy MIRROR_PANE=frontburst:40
+mimic_volley MIRROR_PANE=cast:16! MAGIC_CIRCLE_EXPLOSION=burst*3:16
+reflection_double MIRROR_PANE=frontburst:60
+borrowed_strike IMITATION_FX1=cast:20
+echo_step IMITATION_FX2=cast:36
+touch_and_learn IMITATION_FX1=zone*3:32
+returned_blow IMITATION_FX2=burst
+delayed_echo IMITATION_FX1=cast:18 IMITATION_FX3=zone*2.5:26
+mimic_fan IMITATION_FX3=cast:24
+imitated_fetters IMITATION_FX2=cast
+copycat_pounce IMITATION_FX1=cast:26
+hall_of_echoes IMITATION_FX3=zone*3:88! MAGIC_CIRCLE=hide
+chorus_of_copies IMITATION_FX3=zone*3:40
+perfect_reproduction IMITATION_FX3=zone*3:48
+ultimate_copy SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
