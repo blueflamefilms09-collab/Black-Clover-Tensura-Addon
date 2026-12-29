@@ -8,6 +8,10 @@ spell_lib.K = 2
 def ramp(s): return np.array([[int(h[i:i+2], 16) for i in (0,2,4)] for h in s.split()], float)
 R.update({'metal': ramp('0A1848 143078 2350B4 3F7EDC 6CB0F8 B4DCFF F2FAFF'), 'navy': ramp('050A22 0A1540 122560 1D3A8C 2F58B8 5488E0'), 'glow': ramp('3C90F4 78BEFF B8E2FF E8F6FF FFFFFF FFFFFF'), 'silver': ramp('3A4A72 6A7EA8 9CB0D0 C8D8EC EEF6FF FFFFFF'), 'page': ramp('9A8C74 C8BA9C E4D8BC F6EEDA FFFCF0'),
   'stone': ramp('34383F 545A63 757C86 989FA8 B9BFC6 D6DADE'), 'hide': ramp('1E1210 38221A 5A3828 7E5238 A87650 CCA078'), 'dark': ramp('02030A 060A1C 0C1430 142048'), 'soap': ramp('5C5A48 8A8870 B4B296 D4D2B8 ECEAD6 FCFAEE'), 'wood': ramp('24120A 40200F 663618 8C5228 B67A44 DCA76C'), 'rope': ramp('5C4420 8A6A34 B8944E D8B872 F0DCA0'), 'cinnabar': ramp('4A060E 80101A B41E22 DA3A2C F4684A FFA884'), 'silk': ramp('4E0A16 8A1422 BC2830 E04E48 FF8C78')})
+import os
+GOLD = dict(metal='2E1606 5C3410 9A6420 D69A38 F2C25A FFE49A FFF8DC', silver='5E4428 96703C C8A468 E8D2A0 FAF0D4 FFFFFF')      # the other three colours of /sealcolor; the blue ones keep blue light
+LOOK = {'gold': dict(GOLD, navy='1A0C04 34190A 5A2E10 824818 AE6C28 DCA050', glow='FFA62E FFC45C FFE09A FFF2CC FFFFFF FFFFFF', dark='0A0502 140A04 241206 382010'), 'blue_gold': GOLD, 'blue_silver': dict(metal='2A3244 4A5670 76859E A8B4C8 CDD6E4 EEF2F8 FFFFFF')}.get(os.environ.get('LOOK'), {})
+R.update({k: ramp(v) for k, v in LOOK.items()})
 def field(w, h, seedn, ring=None):
     """right-angled branching lines with a square node at every end, one pixel wide, over a field of w x h pixels: 0 nothing, 1 line, 2 node"""
     g = np.random.default_rng(seedn); a = np.zeros((h, w), int)
@@ -63,7 +67,7 @@ def paint(f, light):
         if art == 'text' and min(h, w) > 10:
             for r in range(6, h-6, 5):
                 for c in range(4, w-4):
-                    if g.random() < .72 and (c+r) % 9 < 7: o[r:r+2, c] = (70, 96, 168)
+                    if g.random() < .72 and (c+r) % 9 < 7: o[r:r+2, c] = (150, 92, 36) if os.environ.get('LOOK') == 'gold' else (70, 96, 168)
         return o
     if m == 'stone':      # a body turned to stone: mottled, chipped, hairline cracks, moss-free
         v = .54+.34*(noise(g,h,w,5)-.5)+.22*(noise(g,h,w,2)-.5); q = noise(g,h,w,6); c = np.abs(q-.5) < .045; v = np.where(c, .10, v); v = np.where(np.roll(c,1,0) & ~c, .80, v); return out(v)

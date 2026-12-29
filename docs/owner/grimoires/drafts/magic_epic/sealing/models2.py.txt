@@ -1,0 +1,43 @@
+"""The second half of the models: needle, hatch, key with its strike plate and bolt; brush of the paper seals. Same hand as models.py, its own strip of the sheet (pics.py puts it at y 736).
+python -W ignore models2.py out"""
+import sys; exec(open('models.py').read().split('# ---------------------------------------------------------------- the gate')[0])
+old = paint
+R.update({'ink': ramp('050507 0C0C10 17171E 2A2A34 4A4A58 8A8A9C'), 'cane': ramp('4E3A14 86682A BC9A48 DEC474 F4E4AC')})
+def paint2(f, light):
+    h, w = light.shape; g = seed(f['id']); m = f['mat']; y, x = np.mgrid[0:h, 0:w]
+    def out(v, name): return R[name][(np.clip(v+(light-.62)*.85, 0, .999)*len(R[name])).astype(int)].copy()
+    if m == 'cane': return out(.60+.25*(grain(g,h,w,20,2)-.5)-.35*(y % 22 == 0)+.2*(y % 22 == 1), 'cane')
+    if m == 'ink': return out(.45+.7*(grain(g,h,w,16,1.6)-.5)+.25*(x == w//3), 'ink')
+    if m == 'hide' and f['art'] == 'hair':      # bristles, wet and black towards the tip
+        wet = h-1-y < h*.55+6*noise(g,h,w,2); o = out(.70+.7*(grain(g,h,w,16,1.4)-.5), 'hide'); o[wet] = out(.45+.7*(grain(g,h,w,16,1.6)-.5), 'ink')[wet]; return o
+    return old(f, light)
+spell_lib.paint = paint2
+# ---- a sewing needle, point to +z, 34 long, the eye at -z
+model('sealing_needle'); b = bone('needle', -1, 0, 0, 0)
+bx(b, 0, -1.3, 1, 2.6, 2.6, 16, 'silver'); bx(b, 0, -.9, 12, 1.8, 1.8, 8, 'silver'); bx(b, 0, -.5, 17, 1, 1, 5, 'glow'); bx(b, 0, -1.6, -7.6, 3.6, 3.2, 1.6, 'metal')
+for s in (1, -1): bx(b, s*1.4, -.9, -11.5, 1.1, 1.8, 7, 'silver')
+bx(b, 0, -1.2, -15.4, 3.4, 2.4, 1.6, 'silver')
+# ---- a trapdoor in the ground: 32 square; joints 0 frame, 1 left lid, 2 right lid (hinges outside); open = lids turned up and out
+model('sealing_hatch'); f = bone('frame', -1, 0, 0, 0); l = bone('left', f, -13, 2.4, 0); r = bone('right', f, 13, 2.4, 0)
+for s in (1, -1): bx(f, s*14.5, 0, 0, 3, 3, 32, 'navy', art='studs'); bx(f, 0, 0, s*14.5, 26, 3, 3, 'navy', art='studs')
+for a in (1, -1):
+    for c in (1, -1): bx(f, a*14.6, -.2, c*14.6, 4, 4.2, 4, 'silver')
+for b, s in ((l, -1), (r, 1)):
+    bx(b, s*6.5, 1.4, 0, 13, 2, 26, 'metal', art='lines')
+    for z in (-9, 9): bx(b, s*6.6, 1, z, 13.2, 3, 3, 'silver', art='studs')
+    bx(b, s*2.2, 3.2, 0, 1.4, 2.4, 6, 'silver'); bx(b, s*12.6, 1.2, 0, 2, 3, 25, 'navy')
+# ---- a key as tall as a house door: joints 0 foot plate, 1 the key (turns round the upright); bit to +x
+model('sealing_key'); f = bone('foot', -1, 0, 0, 0); k = bone('key', f, 0, 0, 0)
+for q in range(8):
+    a = math.radians(45*q); bx(f, 9*math.cos(a), 0, 9*math.sin(a), 4, 3, 8, 'navy', rot=(0, -45*q, 0))
+bx(k, 0, -4, 0, 7, 50, 7, 'metal', art='groove')
+for y in (4, 26, 44): bx(k, 0, y, 0, 10, 3, 10, 'silver', art='studs')
+bx(k, 8, 29, 0, 11, 14, 4, 'metal', art='groove'); bx(k, 15.4, 29, 0, 5, 5, 4, 'silver'); bx(k, 15.4, 37, 0, 5, 6, 4, 'silver'); bx(k, -6.5, 33, 0, 7, 6, 4, 'silver'); bx(k, 0, 47, 0, 5, 4, 5, 'glow')
+# ---- the post on the other side, open towards -x, and the bolt that shoots into it: 36 long, along x
+model('sealing_strike'); b = bone('post', -1, 0, 0, 0); bx(b, 3.5, 0, 0, 4, 15, 14, 'navy', art='studs'); bx(b, -1, 0, 0, 6, 4, 14, 'metal'); bx(b, -1, 11, 0, 6, 4, 14, 'metal', art='studs')
+for s in (1, -1): bx(b, -1, 3.8, s*5.8, 6, 7.4, 2.4, 'silver')
+model('sealing_bolt'); b = bone('bolt', -1, 0, 0, 0); bx(b, 0, 0, 0, 36, 6, 6, 'metal', art='studs'); bx(b, 17, .8, 0, 5, 4.4, 4.4, 'glow'); bx(b, -13, -1, 0, 4, 8, 8, 'silver'); bx(b, -4, -.6, 0, 2.4, 7.2, 7.2, 'silver')
+# ---- the writing brush: tip at 0, handle up; joints 0 brush, 1 its cord
+model('sealing_brush'); b = bone('brush', -1, 0, 0, 0); c = bone('cord', b, 0, 58, 0)
+bx(b, 0, 0, 0, 1.4, 3, 1.4, 'ink'); bx(b, 0, 2.6, 0, 3.6, 4, 3.6, 'ink'); bx(b, 0, 6, 0, 6, 9, 6, 'hide', art='hair'); bx(b, 0, 14.6, 0, 5, 3.4, 5, 'rope'); bx(b, 0, 17.6, 0, 3.6, 40, 3.6, 'cane'); bx(b, 0, 57, 0, 4.4, 2.4, 4.4, 'cinnabar'); bx(c, 0, 58, 0, 1, 1, 7, 'rope'); bx(c, 0, 50, 3.4, 1, 9, 1, 'rope'); bx(c, 0, 45, 3.4, 2.4, 6, 2.4, 'silk')
+finish(sys.argv[1], 'magic_kit_two', 1024)

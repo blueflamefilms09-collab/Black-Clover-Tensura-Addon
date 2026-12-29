@@ -1,12 +1,12 @@
 """The flat pictures: into the lower part of the kit sheet (hard pixels: chain, paper, ink, chips) and the see-through sheet of its own (seal circle, wall, running lines). python pics.py"""
-import math, numpy as np, signs; from PIL import Image, ImageDraw
+import math, os, sys, numpy as np, signs; from PIL import Image, ImageDraw
 from importlib import util
-K = 'tex/magic_kit_draft.png'; O = 'tex/magic_own_draft.png'
+LOOK = os.environ.get('LOOK', ''); K = 'tex/magic_kit_%s.png' % ('sealing_'+LOOK if LOOK else 'draft'); O = 'tex/magic_own_draft.png'
 def ramp(s): return np.array([[int(h[i:i+2], 16) for i in (0,2,4)] for h in s.split()], float)
-METAL = ramp('0A1848 143078 2350B4 3F7EDC 6CB0F8 B4DCFF F2FAFF'); PAPER = ramp('8E7A56 B8A47A DCCBA2 EFE3C4 FAF3E0 FFFDF4'); INK = ramp('0A0808 16110F 2A211C 4A3A30'); RED = ramp('4A060E 80101A B41E22 DA3A2C F4684A FF9A78'); ROPE = ramp('5C4420 8A6A34 B8944E D8B872 F0DCA0'); STONE = ramp('34383F 545A63 757C86 989FA8 B9BFC6 D6DADE')
+METAL = ramp({'gold': '2E1606 5C3410 9A6420 D69A38 F2C25A FFE49A FFF8DC', 'blue_gold': '2E1606 5C3410 9A6420 D69A38 F2C25A FFE49A FFF8DC', 'blue_silver': '2A3244 4A5670 76859E A8B4C8 CDD6E4 EEF2F8 FFFFFF'}.get(LOOK, '0A1848 143078 2350B4 3F7EDC 6CB0F8 B4DCFF F2FAFF')); PAPER = ramp('8E7A56 B8A47A DCCBA2 EFE3C4 FAF3E0 FFFDF4'); INK = ramp('0A0808 16110F 2A211C 4A3A30'); RED = ramp('4A060E 80101A B41E22 DA3A2C F4684A FF9A78'); ROPE = ramp('5C4420 8A6A34 B8944E D8B872 F0DCA0'); STONE = ramp('34383F 545A63 757C86 989FA8 B9BFC6 D6DADE')
 def pick(R, v): return R[(np.clip(v, 0, .999)*len(R)).astype(int)]
 def soft(g, h, w, k): a = g.random((h//k+2, w//k+2)); y, x = np.mgrid[0:h, 0:w]/k; i, j = y.astype(int), x.astype(int); fy, fx = y-i, x-j; return (a[i,j]*(1-fy)+a[i+1,j]*fy)*(1-fx)+(a[i,j+1]*(1-fy)+a[i+1,j+1]*fy)*fx
-im = np.asarray(Image.open('out/magic_kit_draft.png').convert('RGBA')).copy(); assert im[320:].max() == 0
+im = np.asarray(Image.open('out/magic_kit_draft.png').convert('RGBA')).copy(); assert im[320:].max() == 0; two = np.asarray(Image.open('out/magic_kit_two.png').convert('RGBA')); assert two[264:].max() == 0; im[736:1000] = two[:264]
 def put(a, x, y): assert im[y:y+a.shape[0], x:x+a.shape[1], 3].max() == 0, (x, y); im[y:y+a.shape[0], x:x+a.shape[1]] = a
 def rgba(c, a): return np.dstack([np.clip(c, 0, 255), a*255]).astype(np.uint8)
 def chain(shift):
@@ -57,9 +57,20 @@ for i in range(4):      # scraps of paper, chips of stone, splinters of glass
     k = (y > 1.5*np.abs(x-7.5)-2+i) & (y < 15-i) ; put(rgba(pick(METAL, .72+.02*(8-y)+.2*(x < 7)), k*1.), 608+16*i, 512)
 g = np.random.default_rng(77); n = 128; a = np.tile(np.hstack([soft(g,n//2,n//2,8)]*2), (1,1)); w = np.concatenate([np.concatenate([a[:64,:64], a[:64,:64][:, ::-1]], 1), np.concatenate([a[:64,:64][::-1], a[:64,:64][::-1, ::-1]], 1)]); crack = np.abs(w-.5) < .035
 v = .52+.55*(w-.5)+.18*(g.random((n,n))-.5); v[crack] = .06; v[np.roll(crack,1,0) & ~crack] = .82; put(rgba(pick(STONE, v), np.ones((n,n))), 0, 544)      # ground turned to stone, mirrors on every side
+# ---- what a foreign mage's seal looks like (black slip, sick violet signs), black ink: a long pull and four splashes, a small dry flake
+DUSK = ramp('0E0814 1A1024 2A1A38 3C2850'); VIOLET = ramp('7A3CB0 A45CE0 CC8CFF'); BLACK = ramp('050507 0C0C10 17171E 2A2A34 4A4A58')
+def slip_():
+    a = paper(48, 112, 25); g = np.random.default_rng(9); y, x = np.mgrid[0:112, 0:48]; e = np.minimum(np.minimum(x, 47-x), np.minimum(y, 111-y)); c = pick(DUSK, .55+.4*(soft(g,112,48,7)-.5)); c[np.abs(e-4) < .6] = VIOLET[0]
+    for i in range(3): k = signs.sign((i*2+1) % 5, 32, i, .4) > .40; c[8+i*33:40+i*33, 8:40][k] = VIOLET[1+(i == 1)]
+    return rgba(c, (a[..., 3] > 0)*1.)
+put(slip_(), 672, 416)
+RED_, RED = RED, BLACK; put(smear(256, 48, 11), 720, 416)
+for i in range(4): put(blot(64, 50+i, BLACK), 720+64*i, 464)
+RED = RED_
 im[1000:1016, 0:16] = 255
 Image.fromarray(im).save(K, optimize=True)
 
+if LOOK: sys.exit()
 # ---------------------------------------------------------------- the see-through sheet
 Z = 3; o = Image.new('L', (1024*Z, 1024*Z)); d = ImageDraw.Draw(o)
 class Pen:
@@ -108,5 +119,10 @@ for k in range(17): x = 14+k*29; s = 1 if k%2 else -1; branch(p, g, x, 64, 0, s,
 p.done()
 p = Pen(768, 0, 256, 32); p.line([(0, 16), (256, 16)], 255, 4); p.done()      # a plain line of light
 yy, xx = np.mgrid[0:64, 0:64]+.5; own[64:128, 768:832] = np.clip(1.25-np.hypot(xx-32, yy-32)/32*1.25, 0, 1)**1.6      # a soft light
+sh = Image.new('L', (1024, 1024)); D = ImageDraw.Draw(sh)      # the shadow of the great lock, and the light that falls through its keyhole
+D.rounded_rectangle([200, 430, 824, 940], 40, fill=255); D.arc([300, 90, 724, 640], 180, 360, fill=255, width=90); D.rectangle([300, 360, 390, 470], fill=255); D.rectangle([634, 360, 724, 470], fill=255)
+def hole(D, v): D.ellipse([442, 540, 582, 680], fill=v); D.polygon([(485, 640), (539, 640), (580, 830), (444, 830)], fill=v)
+hole(D, 0); from PIL import ImageFilter as IF; own[560:816, 0:256] = np.asarray(sh.filter(IF.GaussianBlur(9)).resize((256, 256), Image.BOX))/255.
+sh = Image.new('L', (1024, 1024)); hole(ImageDraw.Draw(sh), 255); a = np.asarray(sh.filter(IF.GaussianBlur(6)).resize((256, 256), Image.BOX))/255.; b = np.asarray(sh.filter(IF.GaussianBlur(60)).resize((256, 256), Image.BOX))/255.; own[560:816, 256:512] = np.clip(a+.9*b, 0, 1)
 own[900:916, 900:916] = 1
 Image.fromarray(np.dstack([np.full((1024,1024,3), 255, np.uint8), (own*255).astype(np.uint8)])).save(O, optimize=True)

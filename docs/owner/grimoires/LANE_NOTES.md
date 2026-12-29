@@ -1080,3 +1080,9 @@ Owner: every spell gets the upgraded VFX style and a shape that matches the spel
 - EVERY MAGIC LOOKS LIKE WHAT IT IS: light like (bending) light, shadow like dark shadows, water like water, and so on (owner). First rule for all drawings.
 - ARMOUR FORMS such as Yuno's Spirit of Zephyr and Boreas must be real armour equips that last a while, unless the anime says otherwise (then the story's limit wins). Today Spirit of Zephyr is a 30 second wind effect round the player, not a worn form of its own.
 - All 143 films checked against Wind: `film_check.md`.
+- SPIRITS (owner, 29 Dec): characters with a spirit have none of its spells, summons or forms until they have really acquired the spirit. Ways: the Tensura way, or a scroll from a cleared dungeon of the mod (10% chance, a random one of four; each spirit its own scroll). Found: Sylph, Undine and Salamander appear for whoever holds the character's book, Gnome for whoever has the Earth book; no check of the spirit. Being built.
+- YUNO'S SPIRITS (owner): weapons must match the anime, all green in different hues, armour and weapons half solid and half glowing wind.
+- LIGHTNING (owner): Raging Lightning looks like real lightning and stays; Chain Lightning, Thunder Arrow and Static Aegis look weird and get redone, the rest of the book is compared with the anime page by page.
+- SIZE (owner): good looking, but the mod must not grow absurdly; release 7.89.0 is 431 MB. New magic is drawn by code and reuses pictures.
+- APPROVED (owner, 29 Dec): spell armour 3 minutes, 15 when mastered (limits from the anime win); Ash traps wait 5 minutes, react on their own, 3 per player, damage unchanged.
+- SEALING redrawn after Secre: Inverse Release, Grand Seal of Ages (ultimate), Closing Gate, Sealing Stamp; the approved Seal once as today and once with crack sigils to choose. Drawings only. `previews/epic_sealing_2.mp4`.
