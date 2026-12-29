@@ -1,0 +1,264 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.flow.HqStar.*;
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** The plain pages of Star Magic, for everybody who is not a Grinberryall: small cut stars in warm white and blue, no strings, no burr stars, no spirits. HqStar hands them on. */
+final class HqStarPlain {
+    private HqStarPlain() {}
+    private static final int WARM = 0xFFFFF3D2, SAND = 0xFFE8B968, SKY = 0xFF8FB4FF, SEA = 0xFF2F57C8, DEEP = 0xFF12235E, DUSK = 0xFF0A1030, DARK = 0xFF04060F;
+    /** 0 star_shot, 1 starfall, 2 constellation, 3 comet, 4 star_shield, 5 supernova, 6 twinkle_dart */
+    static boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
+        switch (spell) {
+            case 0 -> shot(m, t, len);
+            case 2 -> hawk(m, t, dur, len);
+            case 3 -> comet(m, t, dur, len);
+            case 6 -> dart(m, t, dur, len);
+            default -> { return false; }
+        }
+        return true;
+    }
+    static boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
+        switch (spell) {
+            case 1 -> starfall(m, t, dur, r);
+            case 4 -> shield(m, t, dur, r);
+            case 5 -> supernova(m, t, dur, r);
+            default -> { return false; }
+        }
+        return true;
+    }
+    static boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
+        switch (spell) {
+            case 0 -> shotHit(m, t, dur);
+            case 2 -> hawkHit(m, t, dur);
+            case 3 -> cometHit(m, t, dur);
+            case 6 -> dartHit(m, t, dur);
+            default -> { return false; }
+        }
+        return true;
+    }
+
+    /** The casts of one volley are sent alike and drawn one after the other with the same t: this counts them, so that each can look a little different. Two volleys of the same tick only share the numbers. */
+    private static float volleyAt = -1; private static int volleySpell, volleyNext;
+    private static int number(int spell, float t, int of) { if (t != volleyAt || spell != volleySpell) { volleyAt = t; volleySpell = spell; volleyNext = 0; } return volleyNext++ % of; }
+
+    // ------------------------------------------------------------------ the pieces
+    /** A cut star of n points lying across the axis (ax, ay, az, length 1): every point has a lit and a dark half, the middle stands out, a dark edge lies behind it. */
+    private static void gem(MagicMesh m, float x, float y, float z, float ax, float ay, float az, float r, float turn, int n, float waist, int lit, int dim, float left) {
+        if (r < 0.01f || left <= 0) return;
+        float ux = Math.abs(ay) < 0.9f ? -az : 1, uy = 0, uz = Math.abs(ay) < 0.9f ? ax : 0, q = ux * ax + uz * az; ux -= q * ax; uy -= q * ay; uz -= q * az; q = (float) Math.sqrt(ux * ux + uy * uy + uz * uz) + 1e-4f; ux /= q; uy /= q; uz /= q;
+        float vx = ay * uz - az * uy, vy = az * ux - ax * uz, vz = ax * uy - ay * ux, s = (m.eye(0) - x) * ax + (m.eye(1) - y) * ay + (m.eye(2) - z) * az < 0 ? -1 : 1;
+        for (int o = 0; o < 2; o++) for (int i = 0; i < n; i++) for (int h = -1; h <= 1; h += 2) {
+            float R = r * (o == 0 ? 1.12f : 1), w = r * waist * (o == 0 ? 1.28f : 1), a = turn + TAU * i / n, b = a + h * TAU * 0.5f / n, up = o == 0 ? 0 : 0.26f * r * s, ca = cos(a) * R, sa = sin(a) * R, cb = cos(b) * w, sb = sin(b) * w; int c = alpha(o == 0 ? DARK : h > 0 ? lit : dim, left);
+            m.node(x + ax * up, y + ay * up, z + az * up, .5f, .5f, o == 0 ? c : alpha(blend(h > 0 ? lit : dim, WHITE, 0.45f), left)); m.node(x + ux * cb + vx * sb, y + uy * cb + vy * sb, z + uz * cb + vz * sb, .5f, .5f, c); m.node(x + ux * ca + vx * sa, y + uy * ca + vy * sa, z + uz * ca + vz * sa, .5f, .5f, c); m.node(x + ux * ca + vx * sa, y + uy * ca + vy * sa, z + uz * ca + vz * sa, .5f, .5f, c); m.net(SOFT, false, 2);
+        }
+    }
+    /** The same star turned to whoever looks. */
+    private static void face(MagicMesh m, float x, float y, float z, float r, float turn, int n, float waist, int lit, int dim, float left) {
+        float ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, d = (float) Math.sqrt(ex * ex + ey * ey + ez * ez) + 1e-4f; gem(m, x, y, z, ex / d, ey / d, ez / d, r, turn, n, waist, lit, dim, left);
+    }
+    /** A feather, a ray, a splinter: dark edge, a lit and a dark half. */
+    private static void quill(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float l, float w, int lit, int dim, float left) {
+        float d = (float) Math.sqrt(dx * dx + dy * dy + dz * dz) + 1e-4f; dx /= d; dy /= d; dz /= d; if (l < 0.02f || left <= 0) return;
+        thorn(m, x, y, z, dx, dy, dz, l * 1.07f, w * 1.45f, alpha(DARK, left), alpha(DARK, left)); thorn(m, x, y, z, dx, dy, dz, l, w, alpha(lit, left), alpha(dim, left), alpha(lit, left), alpha(blend(dim, DARK, 0.5f), left));
+    }
+    /** Light left in the air behind something that flies along +x: from back to head, laid on in three strokes. */
+    private static void tail(MagicMesh m, float back, float head, float y, float z, float w, float t, int seed, float left) {
+        if (head - back < 0.05f || left <= 0) return;
+        for (int o = 0; o < 4; o++) { for (int i = 0; i <= 10; i++) { float f = i / 10f; m.point(mix(back, head, f), y, z, w * (float) Math.pow(f, 1.3f) * (0.75f + 0.5f * rnd(i, seed + o)) * (o == 0 ? 1.5f : o == 1 ? 1.0f : o == 2 ? 0.55f : 0.20f), alpha(o == 0 ? DARK : o == 1 ? DEEP : o == 2 ? SEA : WARM, left)); } m.ribbon(SOFT, false, 0, 0.5f); }
+    }
+    /** A burning lump of a star: broad uneven points, white where it flies to (+x) or all round (even), blue and dark behind; one dark edge round all of it. */
+    private static void lump(MagicMesh m, float x, float y, float z, float r, float t, int seed, boolean even, int n) {
+        if (r < 0.02f) return; float a = t * 0.16f + seed, ca = cos(a), sa = sin(a);
+        for (int o = 0; o < 2; o++) for (int i = 0; i < n; i++) {
+            float X = 1 - 2 * (i + 0.5f) / n, u = (float) Math.sqrt(1 - X * X), g = i * 2.39996f + a, Y = sin(g) * u, Z = cos(g) * u, f = even ? 0.55f + 0.45f * Y : i % 4 == 2 ? 0.8f : 0.5f + 0.5f * X, l = r * (0.95f + (even ? 0.9f * rnd(i, seed + 1) * rnd(i, seed + 2) : 0.55f * rnd(i, seed + 1) * (1.2f - X))) * (1 + 0.08f * sin(t * 1.3f + i * 2)), w = r * (0.34f + 0.12f * rnd(i, seed + 3));
+            if (o == 0) red(m, x, y, z, X, Y, Z, l * 1.05f, w + 0.06f * r, DARK);
+            else thorn(m, x, y, z, X, Y, Z, l, w, f > 0.6f ? WHITE : f > 0.3f ? SKY : SEA, f > 0.6f ? WARM : f > 0.3f ? SEA : DEEP, f > 0.45f ? WARM : SEA, f > 0.6f ? SKY : DEEP);
+        }
+    }
+
+    // ------------------------------------------------------------------ Star Shot
+    /** One of three thrown stars: it leaves the hand spinning like a throwing blade, lying aslant, with two sickles of light at its points. */
+    private static void shot(MagicMesh m, float t, float len) {
+        int no = number(0, t, 3); float x = Math.min(len, 1.3f + 1.8f * t), end = (len - 0.7f) / 1.8f, left = 1 - clamp((t - end) / 3), flash = 1 - clamp(t / 3);
+        if (flash > 0 && no == 1) for (int i = 0; i < 5; i++) { float a = TAU * i / 5 + 0.3f, R = 0.35f + 1.0f * ease(t / 2); quill(m, 1.5f, sin(a) * R, cos(a) * R, 0.35f, sin(a), cos(a), 0.9f * flash, 0.07f, WARM, SKY, 1); }
+        tail(m, Math.max(0.8f, x - 4.6f * left), x, 0, 0, 0.30f * left, t, 300, 1);
+        if (t > end) return;
+        float w = t * 2.3f + 2.1f * no, k = 0.22f + 0.78f * smooth(t / 3), nx = 0.55f, ny = no == 1 ? 0.80f : 0.50f, nz = no == 1 ? 0.24f : no == 0 ? 0.67f : -0.67f;
+        for (int s = 0; s < 2; s++) for (int o = 0; o < 2; o++) { for (int i = 0; i <= 8; i++) { float f = i / 8f, a = w + 3.1416f * s - 1.9f * f, R = 0.66f * k; m.point(x + nyPart(a, R, 0, nx, ny, nz), nyPart(a, R, 1, nx, ny, nz), nyPart(a, R, 2, nx, ny, nz), 0.13f * (1 - f) * (o == 0 ? 1.8f : 0.8f) * k, o == 0 ? DARK : blend(WARM, SEA, f)); } m.ribbon(SOFT, false, 0, 0.5f); }
+        gem(m, x, 0, 0, nx, ny, nz, 0.62f * k, w, 5, 0.27f, WARM, SEA, 1);
+    }
+    /** One coordinate of a point on the circle that lies across the axis (nx, ny, nz). */
+    private static float nyPart(float a, float r, int axis, float nx, float ny, float nz) {
+        float q = (float) Math.sqrt(nx * nx + nz * nz), ux = -nz / q, uz = nx / q, vx = ny * uz, vy = nz * ux - nx * uz, vz = -ny * ux; return r * (axis == 0 ? cos(a) * ux + sin(a) * vx : axis == 1 ? sin(a) * vy : cos(a) * uz + sin(a) * vz);
+    }
+    /** It breaks on what it hits: the five points fly apart, for a moment they still stand as a star. */
+    private static void shotHit(MagicMesh m, float t, float dur) {
+        int no = number(100, t, 3); float go = ease(t / 6), left = 1 - smooth((t - 2) / 5);
+        for (int i = 0; i < 5; i++) { float a = TAU * i / 5 + 1.5708f + 0.7f * no + 0.9f * go * (0.4f + rnd(i, 307)), R = 0.12f + (0.7f + 1.3f * rnd(i, 308)) * go, b = a + 2.6f * go * (rnd(i, 309) - 0.3f); quill(m, -0.35f - 0.7f * go * rnd(i, 310), sin(a) * R, cos(a) * R, -0.3f, sin(b), cos(b), (0.75f + 0.6f * rnd(i, 311)) * ease(t / 1.2f) * left, 0.17f * left, i % 2 == 0 ? WARM : SKY, SEA, 1); }
+        if (t < 3) face(m, -0.4f, 0, 0, 0.75f * (1 - t / 3), t, 5, 0.5f, WHITE, WARM, 1);
+        for (int i = 0, n = m.some(14, 6); i < n; i++) { float a = TAU * rnd(i, 301), v = 0.10f + 0.22f * rnd(i, 302); chip(m, -0.3f, 0, 0, -0.16f * rnd(i, 303), 0.10f + 0.3f * rnd(i, 304), cos(a) * v, t - 0.2f, 0.18f + 0.22f * rnd(i, 305), i, i % 2 == 0 ? WARM : SKY, SEA); }
+        for (int i = 0, n = m.some(12, 6); i < n; i++) { float a = TAU * (i + rnd(i, 306)) / n, R = 0.5f + 2.2f * ease(t / 6), l = 0.8f * (1 - clamp(t / 6)); if (l > 0) m.streak(SOFT, false, -0.3f, sin(a) * R, cos(a) * R, 0, sin(a) * l, cos(a) * l, 0.035f, alpha(DARK, 0), i % 3 == 0 ? DARK : WARM); }
+    }
+
+    // ------------------------------------------------------------------ Twinkle Dart
+    /** A needle of light. It is gone before one has seen it; what stays is a row of glints along its way, they blink and go out one after the other. */
+    private static void dart(MagicMesh m, float t, float dur, float len) {
+        float x = Math.min(len, 0.6f + 1.6f * t), end = len / 1.6f, thin = 1 - clamp((t - end) / 3);
+        tail(m, Math.max(0.8f, x - 7 * thin), x, 0, 0, 0.13f * thin, t, 310, 1);
+        for (int i = 0; i < 34; i++) {                                              // the glints: four points, tall ones and small ones, a little beside the line
+            float at = 2.4f + 0.85f * i, since = t - at / 1.6f, life = 6.5f + 3 * rnd(i, 311); if (since <= 0 || since >= life || at > len) continue;
+            float f = since / life, blink = ease(since / 0.8f) * (0.45f + 0.55f * Math.abs(cos(since * (0.8f + 0.5f * rnd(i, 312))))) * (1 - f * f), a = TAU * rnd(i, 313), off = 0.25f + 0.55f * rnd(i, 314), r = (i % 3 == 0 ? 0.70f : 0.38f) * blink * Math.min(1, at * 0.18f);
+            face(m, at, sin(a) * off - 0.35f * f * f, cos(a) * off, r, 1.5708f + 0.2f * (rnd(i, 315) - 0.5f), 4, 0.17f, i % 2 == 0 ? WARM : SKY, i % 2 == 0 ? SAND : SEA, 1);
+        }
+        float flash = 1 - clamp(t / 4);
+        if (flash > 0) for (int i = 0; i < 4; i++) { float a = 0.7854f + 1.5708f * i, R = 1.25f * ease(t / 2.5f); face(m, 1.0f, sin(a) * R, cos(a) * R, 0.40f * flash, 1.5708f, 4, 0.17f, WARM, SKY, 1); }
+        if (t > end) return;
+        float w = t * 0.9f, g = 0.25f + 0.75f * smooth(t / 3);                                                         // the dart: a long point, four swept fins
+        for (int i = 0; i < 4; i++) { float a = w + 1.5708f * i; quill(m, x - 0.5f, 0, 0, -0.80f, 0.45f * sin(a), 0.45f * cos(a), 1.15f * g, 0.09f * g, SKY, SEA, 1); }
+        quill(m, x - 1.0f, 0, 0, 1, 0, 0, 2.5f, 0.13f * g, WARM, SKY, 1); face(m, x - 0.45f, 0, 0, 0.26f * g, w, 4, 0.30f, WHITE, WARM, 1);
+    }
+    /** One tall glint, four rays thin as a blade, closes, opens once more and is gone; three small stars stay over the marked one for a moment. */
+    private static void dartHit(MagicMesh m, float t, float dur) {
+        float r = 3.0f * ease(t / 0.9f) * (float) Math.exp(-t * 0.35f) + 1.5f * smooth((t - 4.5f) / 1.2f) * (1 - smooth((t - 6) / 3.5f));
+        face(m, -0.3f, 0, 0, r * 0.45f, 0.7854f, 4, 0.20f, SKY, SEA, 1); face(m, -0.4f, 0, 0, r, 1.5708f, 4, 0.085f, WARM, SAND, 1);
+        for (int i = 0; i < 3; i++) { float on = smooth((t - 2 - i) / 2) * (1 - smooth((t - 14 - i) / 4)), a = t * 0.16f + TAU * i / 3; face(m, cos(a) * 0.55f, 1.05f + 0.06f * sin(t * 0.4f + i), sin(a) * 0.55f, 0.24f * on * (0.8f + 0.2f * sin(t * 0.9f + i * 2)), 1.5708f, 4, 0.24f, WARM, SEA, 1); }
+        for (int i = 0, n = m.some(16, 7); i < n; i++) { float a = TAU * rnd(i, 316), v = 0.05f + 0.16f * rnd(i, 317); chip(m, 0, 0, 0, 0.18f * rnd(i, 318), 0.12f + sin(a) * v, cos(a) * v, t - 0.2f, 0.14f + 0.16f * rnd(i, 319), i, i % 2 == 0 ? WARM : SKY, SEA); }
+    }
+
+    // ------------------------------------------------------------------ Constellation
+    /** One of five: a small star opens into a bird cut out of the night, a star in the head and one at each wing tip. The five fly as a flock, beat their wings once, glide and stoop on the foe together. */
+    private static void hawk(MagicMesh m, float t, float dur, float len) {
+        int no = number(2, t, 5); float side = no - 2, ring = TAU * no / 5 + 1.5708f;
+        float end = Math.min(len / 1.2f, dur - 2), f = clamp(t / end), go = smooth(f * 2.2f), home = 1 - smooth((f - 0.55f) / 0.45f), oy = mix(1.05f * sin(ring), 0.45f * Math.abs(side), go) * home, z0 = mix(1.35f * cos(ring), 0.35f * side, go) * home, g = 0.25f * f + 0.75f * f * f, x = mix(1.2f, len - 0.6f, 0.65f * f + 0.35f * g) - 0.75f * Math.abs(side) * go * home, y = 1.6f * sin(3.1416f * (float) Math.pow(f, 0.8f)) + oy, slope = 3.1416f * 1.9f * cos(3.1416f * (float) Math.pow(f, 0.8f)) / Math.max(4, len), left = 1 - clamp((t - end) / 1.6f), open = smooth((t - 0.6f) / 3.6f), q = (float) Math.sqrt(1 + slope * slope), fx = 1 / q, fy = slope / q;
+        if (t < 4) face(m, 1.1f + 0.4f * t, oy, z0, 0.34f * ease(t / 1.2f) * (1 - smooth((t - 1.8f) / 2)), t * 0.5f, 5, 0.27f, WARM, SEA, 1);
+        if (left <= 0) return;
+        float beat = t < 5 ? 0.75f * cos((t - 1) * 1.15f + 0.9f * side) : mix(0.30f, 0.95f, smooth((f - 0.6f) / 0.35f)) + 0.35f * sin(t * 0.9f + 2 * side) * home, sweep = 0.25f + 1.15f * smooth((f - 0.55f) / 0.35f), k = (no == 2 ? 0.66f : 0.40f + 0.04f * no) * open * left;
+        for (int i = 0; i < 6; i += 2) { float s = i < 3 ? 1 : -1; m.point(0, 0, 0, 0, 0); m.point(x - fx * 0.4f, y, z0 + 0.3f * s, 0.05f * k, alpha(SKY, 0.8f)); m.point(x - fx * (1.6f + 1.1f * (i % 3)), y - fy * 2 + 0.25f * (i % 3) * sin(beat), z0 + s * (0.5f + 0.95f * (i % 3)), 0.004f, alpha(DEEP, 0)); m.ribbon(SOFT, false, 0, 0.5f); }
+        for (int j = -1; j <= 1; j++) quill(m, x - fx * 0.9f * k, y - fy * 0.9f * k, z0 + 0.08f * j, -fx, -fy + 0.05f, 0.30f * j, (j == 0 ? 1.7f : 1.45f) * k, 0.22f * k, SEA, DEEP, 1);   // tail
+        for (int s = -1; s <= 1; s += 2) {
+            float up = sin(beat), out = cos(beat), ex = x - fx * 0.55f * sweep * k, ey = y - fy * 0.5f * sweep * k + 1.25f * up * k, ez = z0 + s * 1.35f * out * k, tx = ex - fx * 1.0f * sweep * k, ty = ey - fy * sweep * k + 0.55f * (up - 0.35f) * k, tz = ez + s * 1.45f * k * (0.55f + 0.45f * out);
+            for (int i = 0; i < 7; i++) {                                           // feathers: short at the body, long fingers at the tip
+                float h = i / 6f, a = h < 0.5f ? h * 2 : h * 2 - 1, X = h < 0.5f ? mix(x, ex, a) : mix(ex, tx, a), Y = h < 0.5f ? mix(y, ey, a) : mix(ey, ty, a), Z = h < 0.5f ? mix(z0 + 0.12f * s, ez, a) : mix(ez, tz, a), fan = h * h * 1.5f, l = (0.95f + 0.75f * h + 0.25f * rnd(i, 321)) * k;
+                quill(m, X, Y, Z, -fx, -fy - 0.10f, s * fan * (1.15f - 0.5f * sweep), l, (0.32f - 0.10f * h) * k, i % 2 == 0 ? SEA : blend(SEA, SKY, 0.35f), DEEP, 1);
+            }
+            quill(m, x + fx * 0.15f, y, z0, ex - x - fx * 0.15f, ey - y, ez - z0, 1.75f * k, 0.20f * k, SKY, SEA, 1); quill(m, ex, ey, ez, tx - ex, ty - ey, tz - ez, 1.75f * k, 0.15f * k, SKY, SEA, 1);   // the arm of the wing
+            face(m, tx, ty, tz, 0.42f * k, 1 + t * 0.1f, 5, 0.27f, WARM, SAND, 1);
+        }
+        quill(m, x - fx * 0.95f * k, y - fy * 0.95f * k, z0, fx, fy, 0, 2.3f * k, 0.42f * k, SKY, SEA, 1); quill(m, x + fx * 0.9f * k, y + fy * 0.9f * k, z0, fx, fy - 0.45f, 0, 0.55f * k, 0.12f * k, WARM, SAND, 1);   // body and beak
+        face(m, x + fx * 0.75f * k, y + fy * 0.75f * k + 0.10f, z0, 0.34f * k, t * 0.1f, 5, 0.27f, WHITE, WARM, 1);
+    }
+    /** The stoop: five stars strike from five sides, one right after the other, feathers of night burst out behind them and sink. */
+    private static void hawkHit(MagicMesh m, float t, float dur) {
+        for (int i = 0; i < 5; i++) {
+            float T = t - 0.7f * i, a = TAU * i / 5 + 0.9f, in = clamp(T / 1.3f), out = clamp((T - 1.3f) / 3.5f), R = mix(2.6f, 0.25f, in * in), dy = sin(a), dz = cos(a); if (T <= 0 || out >= 1) continue;
+            if (in < 1) { quill(m, -0.2f, dy * R, dz * R, 0, dy, dz, 1.9f * (1 - 0.3f * in), 0.20f, SKY, DEEP, 1); face(m, -0.3f, dy * R, dz * R, 0.42f, t + i, 5, 0.27f, WARM, SAND, 1); }
+            else { quill(m, -0.2f, -dy * 0.3f, -dz * 0.3f, -0.2f, -dy, -dz, 2.7f * ease(out * 3), 0.26f * (1 - out), WARM, SEA, 1); face(m, -0.4f, 0, 0, 0.75f * (1 - out), a, 5, 0.27f, WHITE, WARM, 1); }
+        }
+        for (int i = 0, n = m.some(22, 10); i < n; i++) {                           // feathers: thrown up, then they rock down
+            float T = t - 1.5f - 2.5f * rnd(i, 322), life = 9 + 4 * rnd(i, 323); if (T <= 0 || T >= life) continue; float a = TAU * rnd(i, 324), v = ease(T / 5) * (0.7f + 1.7f * rnd(i, 325)), y = 1.1f * ease(T / 4) * rnd(i, 326) - 0.020f * T * T, rock = sin(T * 0.8f + i);
+            quill(m, 0.4f * v + cos(a) * v * 0.6f, Math.max(-1.4f, y), sin(a) * v, cos(a + rock), 0.35f * rock, sin(a + rock), 0.50f + 0.35f * rnd(i, 327), 0.11f, i % 3 == 0 ? SKY : SEA, DEEP, 1 - smooth((T / life - 0.7f) / 0.3f));
+        }
+    }
+
+    // ------------------------------------------------------------------ Comet
+    /** One heavy stone of starlight: a glowing face, a dark crust, the air stands before it as a bow and streams off behind in three long torn tails. */
+    private static void comet(MagicMesh m, float t, float dur, float len) {
+        float x = Math.min(len, 1.4f + 1.4f * t), end = (len - 0.5f) / 1.4f, k = 0.14f + 0.86f * smooth(t / 4.5f), out = clamp((t - end) / 5), back = Math.max(0.9f, x - 9 * ease(t / 6));
+        if (out < 1) for (int b = 0; b < 3; b++) for (int o = 0; o < 4; o++) {     // the tails: they part behind it, the outer ones fall
+            float a = b * 2.0944f + 0.5f, l = b == 0 ? 1 : 0.70f + 0.12f * b, B = mix(mix(x, back, l), x, out);
+            for (int i = 0; i <= 12; i++) { float f = i / 12f, off = (0.55f + 1.0f * (1 - f)) * smooth((1 - f) * 2) * 0.55f; m.point(mix(B, x + 0.2f, f), sin(a) * off - 0.4f * (1 - f) * (1 - f) + 0.10f * sin(f * 7 - t * 0.9f + b) * (1 - f), cos(a) * off, k * (0.15f + 0.85f * (float) Math.pow(f, 0.8f)) * (b == 0 ? 0.85f : 0.6f) * (0.75f + 0.5f * rnd(i, 330 + o + b * 4)) * (o == 0 ? 1.15f : o == 1 ? 0.85f : o == 2 ? 0.5f : 0.16f) * (1 - out), alpha(o == 0 ? DARK : o == 1 ? DEEP : o == 2 ? blend(SEA, SKY, f) : WARM, smooth(f * 5))); }
+            m.ribbon(FLAME, false, 1.5f, -t * 0.22f + b * 0.3f + o * 0.17f);
+        }
+        for (int i = 0, n = m.some(20, 8); i < n; i++) { float at = 0.9f + 1.4f * (end * rnd(i, 331)), T = t - (at - 0.9f) / 1.4f, a = TAU * rnd(i, 332), v = 0.05f + 0.12f * rnd(i, 333); if (T > 0) chip(m, at, sin(a) * 0.4f, cos(a) * 0.4f, 0.25f, sin(a) * v, cos(a) * v, T, 0.20f + 0.25f * rnd(i, 334), i, i % 2 == 0 ? WARM : SKY, SEA); }
+        for (int i = 0, n = m.some(14, 6); i < n; i++) { float at = 2 + (len - 2) * i / n, q = (t - at / 1.4f) / 7; if (q > 0 && q < 1) m.sprite(SMOKE, false, at, base + 0.3f + 0.4f * q, (i % 2 == 0 ? 1 : -1) * (0.3f + 1.4f * ease(q)), 0.3f + 0.6f * q, i, alpha(EARTH, 0.6f * (1 - q))); }
+        float flash = 1 - clamp(t / 3.5f); if (flash > 0) for (int i = 0; i < 9; i++) { float a = TAU * (i + 0.6f * rnd(i, 335)) / 9, R = 0.6f + 1.1f * ease(t / 3); quill(m, 1.3f, sin(a) * R, cos(a) * R, -0.4f, sin(a), cos(a), (0.6f + 1.0f * rnd(i, 336)) * flash, 0.12f, i % 2 == 0 ? WARM : SKY, SEA, 1); }
+        if (t > end) return;
+        for (int i = 0; i < 9; i++) { float a = i * 2.4f, s = 0.35f + 0.55f * rnd(i, 337), c = (float) Math.sqrt(1 - s * s); quill(m, x + 0.25f, sin(a) * s * 0.55f * k, cos(a) * s * 0.55f * k, -c, sin(a) * s, cos(a) * s, (1.1f + 0.9f * rnd(i, 338)) * k, 0.30f * k, SEA, DUSK, 1); }   // the crust, swept back
+        lump(m, x, 0, 0, 0.80f * k, t, 5, false, 18);
+        for (int o = 0; o < 2; o++) for (int b = 0; b < 3; b++) { float a0 = b * 2.0944f + t * 0.5f; for (int i = 0; i <= 6; i++) { float f = i / 3f - 1, a = a0 + f * 0.50f, R = 1.15f * k; m.point(x + 0.55f - 0.25f * f * f, sin(a) * R, cos(a) * R, (1 - f * f) * k * (o == 0 ? 0.16f : 0.06f), o == 0 ? DARK : WARM); } m.ribbon(SOFT, false, 0, 0.5f); }   // the bow of pressed air
+    }
+    /** It drives into the ground: a crown of blue fire and stone stands up as wide as it hurts, tears open and falls, glowing stones hop away. */
+    private static void cometHit(MagicMesh m, float t, float dur) {
+        float up = ease(t / 2.2f), down = smooth((t - 4) / 8), left = 1 - smooth((t - dur + 6) / 6);
+        wound(m, 0, t + 0.3f, 0.85f, 1.2f, left);
+        if (down < 1) for (int side = 0; side < 2; side++) for (int o = 0; o < 3; o++) for (int i = 0; i < 13; i++) {   // the crown, far half first
+            float a = TAU * (i + 0.7f * rnd(i, 340)) / 13, ca = cos(a), sa = sin(a); if ((ca * m.eye(0) + sa * m.eye(2) > 0) != (side == 1)) continue;
+            float R = 0.9f + 1.1f * rnd(i, 350) + 1.2f * up, h = (0.7f + 3.9f * rnd(i, 341) * rnd(i, 342) + 0.8f * rnd(i, 343)) * up * (1 - 0.85f * down) * (o == 0 ? 1.12f : o == 1 ? 0.9f : 0.55f), w = (0.35f + 0.60f * rnd(i, 344)) * (1 - down) * (o == 0 ? 1.5f : o == 1 ? 1.15f : 0.6f), curl = 0.7f + 1.5f * rnd(i, 351) + 1.2f * down;
+            for (int q = 0; q <= 5; q++) { float f = q / 5f, r = R + curl * f * f * (0.6f + 0.6f * rnd(i, 345)), W = w * (1 - f * f) * (0.9f + 0.3f * sin(f * 5 + i)); int c = alpha(o == 0 ? DARK : o == 1 ? blend(SEA, DEEP, f) : blend(WARM, SKY, f), 1 - down * down); float sway = 0.22f * f * sin(f * 5 + t * 0.7f + i * 2), u0 = 0.13f * i, v0 = 0.95f - 0.9f * f; m.node(ca * r - sa * (W + sway), base + h * f, sa * r + ca * (W + sway), u0, v0, c); m.node(ca * r + sa * (W - sway), base + h * f, sa * r - ca * (W - sway), u0 + 0.45f, v0, c); }
+            m.net(FLAME, false, 2);
+        }
+        if (t < 4) face(m, 0, -0.2f, 0, 2.6f * ease(t / 0.8f) * (1 - t / 4), 0.4f, 8, 0.22f, WHITE, SKY, 1);
+        for (int i = 0, n = m.some(26, 12); i < n; i++) { float a = TAU * rnd(i, 346), v = 0.12f + 0.30f * rnd(i, 347); chip(m, 0, -0.6f, 0, cos(a) * v + 0.08f, 0.3f + 0.55f * rnd(i, 348), sin(a) * v, t, 0.28f + 0.45f * rnd(i, 349), i, i % 3 == 0 ? WARM : SKY, i % 3 == 0 ? SAND : DEEP); }
+    }
+
+    // ------------------------------------------------------------------ Starfall
+    /** A shower in four waves, one for each time it hurts (ticks 1, 15, 30, 45): the stars come down aslant like hail, stick in the ground and glow there; at the end all of them go out and crumble. */
+    private static void starfall(MagicMesh m, float t, float dur, float r) {
+        float end = t - (dur - 12), on = ease(t / 6) * (1 - smooth(end / 10));
+        for (int o = 0; o < 2; o++) { for (int i = 0; i <= 48; i++) { float a = TAU * i / 48, R = r * (0.98f + 0.04f * rnd(i % 48, 350)), w = clamp(on * 1.3f - 0.3f * rnd(i % 48, 351)) * (0.4f + 0.9f * rnd(i % 48, 352)); m.point(cos(a) * R, 0.05f + 0.012f * o, sin(a) * R, w * (o == 0 ? 0.26f : 0.05f), o == 0 ? DUSK : SKY); } m.ribbon(SOFT, false, 0, 0.5f); }   // how far it reaches
+        for (int w = 0; w < 4; w++) for (int i = 0; i < 8; i++) {
+            int s = w * 8 + i; float hit = (w == 0 ? 1 : w * 15) + (i == 0 ? 0 : 3.2f * rnd(s, 353)), T = t - hit, way = w == 0 && i == 0 ? 1.2f : 5.5f, a = i * 2.39996f + w * 0.9f, d = i == 0 ? r * 0.25f * w / 3 : r * 0.92f * (float) Math.sqrt((i + rnd(s, 354)) / 8.5f), x = cos(a) * d, z = sin(a) * d, R = i == 0 ? 0.62f : 0.30f + 0.16f * rnd(s, 355); if (T < -way) continue;
+            if (T < 0) {                                                            // on its way: 9 blocks up, from the left behind
+                float f = -T / way, h = 9.5f * f, X = x - h * 0.42f, Z = z - h * 0.20f, l = 2.6f + 1.8f * rnd(s, 356);
+                quill(m, X, h + 0.1f, Z, -0.42f, 1, -0.20f, l * 1.7f, R * 0.24f, SEA, DEEP, 1); thorn(m, X, h + 0.1f, Z, -0.385f, 0.916f, -0.183f, l * 0.9f, R * 0.12f, WHITE, WARM);
+                face(m, X, h + 0.1f, Z, R * 1.0f, t * 0.6f + s, 5, 0.27f, WARM, SEA, 1); continue;
+            }
+            float gone = end - 5 * rnd(s, 357), glow = 0.45f + 0.55f * (float) Math.exp(-T * 0.15f), out = gone > 0 ? 1 - clamp(gone / 5) : 1, open = ease(T / 1.2f), cool = clamp(1 - T / 14);
+            if (cool > 0) for (int o = 0; o < 2; o++) for (int j = 0; j < 5; j++) { float g = TAU * (j + 0.4f * rnd(j + s, 358)) / 5 + s, l = R * (2.0f + 1.6f * rnd(j + s * 5, 359)) * open, W = R * (o == 0 ? 0.24f : 0.07f * cool) * smooth(cool * 3); m.node(x + sin(g) * W, 0.03f + 0.012f * o, z - cos(g) * W, .5f, .5f, o == 0 ? DARK : WARM); m.node(x - sin(g) * W, 0.03f + 0.012f * o, z + cos(g) * W, .5f, .5f, o == 0 ? DARK : WARM); m.node(x + cos(g) * l, 0.03f + 0.012f * o, z + sin(g) * l, .5f, .5f, o == 0 ? DARK : SKY); m.node(x + cos(g) * l, 0.03f + 0.012f * o, z + sin(g) * l, .5f, .5f, o == 0 ? DARK : SKY); m.net(SOFT, false, 2); }   // the ground cracks as a small star
+            if (T < 5) { float k = 1 - T / 5; quill(m, x, 0, z, -0.10f, 1, 0.05f, (0.9f + 3.2f * R) * open * (0.4f + 0.6f * k), R * 0.34f * k, WARM, SKY, 1); }   // where it strikes a shaft of light stands up
+            if (out > 0) { float lean = 0.35f + 0.3f * rnd(s, 360), g = TAU * rnd(s, 361), q = (float) Math.sqrt(1 + lean * lean); gem(m, x, R * 0.55f * out, z, cos(g) / q, lean / q, sin(g) / q, R * (1 + 0.5f * (float) Math.exp(-T)) * out, 0.5f + s, 5, 0.27f, blend(SKY, WARM, glow), blend(DEEP, SEA, glow), 1); }
+            for (int j = 0, n = i == 0 ? 7 : 3; j < n; j++) { float g = TAU * rnd(j + s * 7, 362), v = 0.05f + 0.13f * rnd(j + s * 7, 363); chip(m, x, 0.1f, z, cos(g) * v, 0.18f + 0.3f * rnd(j + s * 7, 364), sin(g) * v, T, R * (0.35f + 0.4f * rnd(j + s * 7, 365)), j + s, j % 2 == 0 ? WARM : EARTH, j % 2 == 0 ? SEA : CLAY); }
+            if (T < 9) { float q = T / 9; m.sprite(SMOKE, false, x, 0.25f + 0.5f * q, z, R * (0.9f + 1.6f * ease(q)), s, alpha(EARTH, 0.55f * (1 - q))); }
+        }
+    }
+
+    // ------------------------------------------------------------------ Star Shield
+    /** Starlight hardens round him: eight small stars fly in, the glass closes upwards between them (the mod's own dome, clear and pale blue), each star turns a point outwards. At the end it cracks and falls. */
+    private static void shield(MagicMesh m, float t, float dur, float r) {
+        float R = 1.75f * r, cy = 0.95f * r, close = smooth((t - 2) / 7), end = t - (dur - 16), left = 1 - smooth((end - BREAK) / 1.6f), heat = t < 11 ? smooth((t - 6) / 4) : Math.max(1 - smooth((t - 11) / 5), 0.35f * (float) Math.exp(-(t % 40) * 0.25f)); if (end > BREAK - 1.5f) heat = 1;
+        float ex = m.eye(0), ey = m.eye(1) - cy, ez = m.eye(2); boolean in = ex * ex + ey * ey + ez * ez < R * R;
+        for (int side = in ? 1 : -1; side <= 1; side += 2) {
+            if (side == 1) Dome.glass(m, cy, R, close, heat, left, 0xFF9DBBFF, in ? 0x18203C8C : 0x3C1B3480, 0xFFFFF3D2);
+            for (int i = 0; i < 8; i++) {
+                float fly = ease((t - 0.5f * i) / 7), a = TAU * i / 8 + t * 0.030f + (1 - fly) * 2.6f, up = i % 2 == 0 ? in ? -0.26f : -0.10f : 0.44f + 0.14f * (i % 4), d = R * mix(2.3f, 1.03f, fly), y = cy + sin(up) * d, c = cos(up) * d, x = cos(a) * c, z = sin(a) * c, gone = end - BREAK; if (t < 0.5f * i || !in && (x * ex + z * ez > 0) != (side == 1)) continue;
+                float k = (in ? 0.17f : i % 2 == 0 ? 0.36f : 0.27f) * ease((t - 0.5f * i) / 2) * (1 + 0.35f * heat), nx = cos(a) * cos(up), ny = sin(up), nz = sin(a) * cos(up);
+                if (gone > 0) { for (int j = 0; j < 5; j++) { float g = TAU * j / 5; chip(m, x, y, z, nx * 0.18f + 0.1f * cos(g), 0.2f + 0.1f * sin(g), nz * 0.18f, gone, 0.34f, i * 5 + j, j % 2 == 0 ? WARM : SKY, SEA); } continue; }
+                if (fly < 1) { for (int q = 0; q <= 6; q++) { float f = q / 6f, aa = a + 0.8f * f * (1 - fly * 0.6f), dd = d * (1 + 0.25f * f); m.point(cos(aa) * cos(up) * dd, y + 0.2f * f, sin(aa) * cos(up) * dd, 0.09f * (1 - f) * (1 - fly * fly) + 0.002f, blend(WARM, SEA, f)); } m.ribbon(SOFT, false, 0, 0.5f); }
+                float spike = ease((t - 11 - 0.4f * i) / 2) * (0.75f + 0.25f * heat); quill(m, x, y, z, nx, ny * 0.5f, nz, 0.75f * r * spike, 0.13f, SKY, SEA, 1); gem(m, x, y, z, nx, ny, nz, k, t * 0.05f + i, 5, 0.27f, WARM, SEA, 1);
+            }
+        }
+        if (t < 14) { float q = clamp((t - 2) / 10); if (q > 0 && q < 1) { for (int i = 0; i <= 36; i++) { float a = TAU * i / 36; m.point(cos(a) * R * (0.95f + 0.6f * ease(q)), 0.05f, sin(a) * R * (0.95f + 0.6f * ease(q)), 0.16f * (1 - q) * (0.4f + rnd(i % 36, 370)), i % 2 == 0 ? SEA : DEEP); } m.ribbon(SOFT, false, 0, 0.5f); } }
+        if (end > 0) shatter(m, end, R * 1.001f, cy);
+    }
+
+    // ------------------------------------------------------------------ Supernova
+    /** He flares like a dying star: a wall of torn light runs out over the ground from him, rays shoot past the foes; what is left over his head shrinks to a small blue star, and the dust hangs with sparks in it. */
+    private static void supernova(MagicMesh m, float t, float dur, float r) {
+        float go = ease(t / 6), W = mix(1.0f, r, go), thin = 1 - smooth((t - 4) / 7), left = 1 - smooth((t - dur + 7) / 7), hx = 0, hy = 3.3f;
+        wound(m, 0, t + 0.4f, r * 0.21f, 1, left);
+        for (int side = 0; side < 2; side++) {
+            if (thin > 0) for (int o = 0; o < 3; o++) {                             // the wall of light: torn upwards, high where it begins, low and thin where it ends
+                for (int i = 0; i <= 26; i++) for (int j = 0; j <= 2; j++) {
+                    float a = (float) Math.atan2(m.eye(2), m.eye(0)) + (side == 1 ? 0 : 3.1416f) + 3.1416f * (i / 26f - 0.5f), wild = 0.6f + 0.8f * rnd(i % 26 + side * 26, 380), f = j / 2f, h = (1.9f - 0.9f * go) * wild * thin * (o == 0 ? 1.15f : o == 1 ? 0.95f : 0.5f), R = W * (1 - 0.035f * o) + 0.7f * f * f * h - 0.5f * (1 - f) * (1 - go);
+                    m.node(cos(a) * R, 0.03f + h * f, sin(a) * R, i * 0.23f + o * 0.3f, 0.95f - 0.9f * f, alpha(o == 0 ? j == 0 ? DUSK : DARK : o == 1 ? blend(SKY, DEEP, f) : blend(WHITE, WARM, f), (1 - 0.9f * f * (o == 0 ? 0.7f : 1)) * Math.min(1, thin * 1.6f)));
+                }
+                m.net(o == 2 ? RIBBON : FLAME, false, 3);
+            }
+            if (t < 9) for (int i = 0; i < 15; i++) {                               // the rays, low and uneven; they tear off and fly out
+                float a = TAU * (i + 0.8f * rnd(i, 381)) / 15, ca = cos(a), sa = sin(a); if ((ca * m.eye(0) + sa * m.eye(2) > 0) != (side == 1)) continue;
+                if (ca * m.eye(0) + sa * m.eye(2) > 0.80f * (float) Math.sqrt(m.eye(0) * m.eye(0) + m.eye(2) * m.eye(2)) && m.eye(0) * m.eye(0) + m.eye(2) * m.eye(2) > 4) continue;   // none straight at the camera
+                float l = r * (0.30f + 0.65f * rnd(i, 382) * rnd(i, 383)) * ease(t / 1.2f), off = 1.7f + (r - 1.7f) * smooth((t - 1) / 6), slim = 1 - smooth((t - 3) / 5); quill(m, ca * off, 0.7f + 0.9f * rnd(i, 384), sa * off, ca, 0.12f + 0.45f * rnd(i, 385), sa, l * slim, (0.16f + 0.24f * rnd(i, 386)) * slim, i % 3 == 0 ? SKY : WARM, SEA, 1);
+            }
+        }
+        float big = t < 1 ? 1.05f * ease(t + 0.4f) : mix(1.05f, 0.26f, smooth((t - 1) / 6)) * (1 - smooth((t - 17) / 5));   // the star over his head: it bursts and shrinks
+        lump(m, hx, hy, 0, big, t, 9, true, 20);
+        for (int i = 0, n = m.some(44, 18); i < n; i++) {                           // dust and sparks that hang where the wall went out
+            float T = t - 3 - 3 * rnd(i, 387), a = TAU * (i + rnd(i, 388)) / n, R = r * (0.62f + 0.36f * rnd(i, 389)) + 0.05f * T, y = 0.5f + 1.3f * rnd(i, 390) + 0.03f * T, s = smooth(T / 3) * left; if (T <= 0) continue;
+            if (i % 2 == 0) m.sprite(SMOKE, false, cos(a) * R, y * 0.7f, sin(a) * R, 0.7f + 0.8f * rnd(i, 391), i + T * 0.02f, alpha(i % 4 == 0 ? DEEP : DUSK, 0.55f * s)); else face(m, cos(a) * R, y, sin(a) * R, 0.32f * s * (0.6f + 0.4f * sin(T * 1.1f + i)), 1.5708f, 4, 0.24f, i % 4 == 1 ? WARM : SKY, SEA, 1);
+        }
+        for (int i = 0, n = m.some(24, 10); i < n; i++) { float a = TAU * rnd(i, 392), v = 0.25f + 0.35f * rnd(i, 393); chip(m, cos(a) * 1.4f, 0.8f, sin(a) * 1.4f, cos(a) * v, 0.15f + 0.3f * rnd(i, 394), sin(a) * v, t, 0.25f + 0.3f * rnd(i, 395), i, i % 2 == 0 ? WARM : SKY, SEA); }
+    }
+}

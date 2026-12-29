@@ -95,6 +95,62 @@ As quartile_scutum, but heavy: both arms from the start, the fists cross before 
 | 11.6-16 | stays down, shakes twice | sinks | jolt of 6 degrees | planted |
 | 16-24 | lets go, sinks | sinks | upright | feet together |
 
+# The plain pages, first seven
+## star_shot (three stars leave at 0, hits when they arrive)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-1 | flat across the body, back of the hand forward | elbow back | turned 30 degrees left | right foot forward |
+| 1-3 | sweeps out to the right as if dealing three cards, open hand at the crosshair | swings behind | turns to 15 degrees right | weight on the front foot |
+| 3-7 | held out, wrist drops | sinks | settles to the front | held |
+| 7-12 | sinks | hangs | upright | feet together |
+
+## starfall (60 ticks, waves at 1, 15, 30, 45)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-2 | thrown straight up, fingers spread | down and back | leans back 10 degrees, looks up | feet apart |
+| 2-6 | pulls down to shoulder height, points at the place | out for balance | bends forward 8 degrees | front knee bends |
+| at 15, 30 and 45 | a short tug down of 15 degrees, back in 5 ticks | follows by 5 degrees | nods 4 degrees | front knee gives a little |
+| 60-66 | sinks | sinks | upright | feet together |
+
+## constellation (five birds leave at 0)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-2 | both hands together before the chest | the same | head bowed 10 degrees | feet together |
+| 2-5 | opens upwards and out, palm up, as if letting birds go | mirrors it | leans back 8 degrees, looks up | up on the toes |
+| 5-9 | comes forward, points at the target | sinks to the hip | leans forward 8 degrees | half a step forward |
+| 9-14 | sinks | hangs | upright | feet together |
+
+## comet (leaves at 0, heavy)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-1 | drawn back at the shoulder, fist | stretched forward | turned 40 degrees right | weight on the back leg |
+| 1-3 | pushed out with an open palm | torn back | snaps to the front, leans 12 degrees | long step forward |
+| 3-7 | kicked up 12 degrees and back | behind | thrown back 6 degrees | slides back a quarter of a block |
+| 7-14 | sinks | sinks | upright | feet together |
+
+## star_shield (200 ticks; the caster is free from tick 14)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-3 | crossed before the chest | crossed over it | bowed 10 degrees | knees bend |
+| 3-9 | opens slowly to the side, palm out | mirrors it | rises to upright as the glass closes | straighten |
+| 9-14 | sinks | sinks | upright | normal walking again |
+
+## supernova (24 ticks, hits at 0)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-1 | flung out to the side and up, 60 degrees | mirrors it | chest out, head back 20 degrees | wide, knees bent |
+| 1-7 | held, trembles | held, trembles | leans back 8 degrees | held |
+| 7-18 | one hand rises under the small star over the head | sinks | looks up at it | feet closer |
+| 18-24 | closes the hand, sinks | hangs | upright | feet together |
+
+## twinkle_dart (leaves at 0)
+| Tick | Right arm | Left arm | Body and head | Legs |
+|---|---|---|---|---|
+| 0-1 | two fingers at the temple, elbow high | hangs | head tilted 8 degrees | normal |
+| 1-2.5 | flicks out straight at the crosshair | hangs | turns 15 degrees left | half a step forward |
+| 2.5-6 | held, fingers point | hangs | held | held |
+| 6-10 | sinks | hangs | upright | feet together |
+
 # What the game has to send (not wired yet)
 - hasta: one effect at the start of the charge (30 ticks, length = distance to the hit, shot at 9), instead of one effect at the shot.
 - flagellum: one effect of 27 ticks, length 8 to 9, with the place of the hand each frame in `HqStar.hand` (from the drawing's zero).
@@ -106,4 +162,9 @@ As quartile_scutum, but heavy: both arms from the start, the fists cross before 
 - both scutum: as today (4 blocks ahead, 100 and 140 ticks). The picture is always full size (6x5 and 8x6); a wall cut short by terrain needs its real width and height.
 - quintile_atrum_hasta: like hasta, one effect at the start of the charge (30 ticks, shot at 9).
 - quintile_atrum_flagellum: one effect of 27 ticks instead of 16, hits stay at 4, 8 and 12; the rest is only the picture breaking up. Place of the hand each frame.
+- star_shot, constellation, comet, twinkle_dart: the bolts as today (`cast`, hits `burst`), length = distance. Bolts of one volley are told apart by the order in which they are drawn at the same tick.
+- starfall: one zone of 72 ticks with the radius of the field at the start (waves at 1, 15, 30, 45), instead of a new 21-tick picture at every pulse.
+- star_shield: a zone that follows the caster, 200 ticks, size 1 (the glass is 1.75 blocks wide each way, middle 0.95 over the feet), instead of a burst.
+- supernova: as today (zone, radius 7, 24 ticks).
 All movements are turns of the six normal parts of the player.
+- Darkness: at most a quarter darker for up to eight ticks at the hit, no page keeps the screen dark. Exception: inside a closed star dome.
