@@ -67,4 +67,16 @@ for i in range(nu):
     for j in range(nv):
         p = [pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)]; front = sum(q[2] for q in p) > 0; g = lambda q: math.acos(min(1, abs(q[2]))) / (math.pi / 2) / max(1e-6, math.hypot(q[0], q[1])); uv = [cuv("moon", .5 + .5 * q[0] * g(q) * (1 if front else -1), .5 - .5 * q[1] * g(q)) for q in p]; quad(p, uv, [W] * 4, GEM)
 done("moon", .1, 1)
+# ================================================================== Waxing Flourish again, over the two sheaves above: one tall stem of rice each, two leaves, and an ear of single grains in pairs that hangs in a bow towards +z (the old loop stays so that the dice for the rest fall the same)
+for nr, (h, bow, pairs) in enumerate(((1.95, .95, 5), (1.75, .80, 5))):
+    way = [V(0, 0, 0), V(.03, h * .55, .05), V(0, h * .92, .22), V(0, h, .22 + bow * .42), V(0, h * .84, .22 + bow * .85), V(0, h * .58, .22 + bow)]
+    tube([(way[0], .055), (way[1], .045), (way[2], .035), (way[3], .02)], "leaf", W * .92, n=3, k=26, caps=(False, False))
+    def bend(f): f = min(2.999, max(0, f) * 3); i = int(f); return way[2 + i] * (1 - f + i) + way[3 + i] * (f - i)
+    for i in range(pairs):
+        f = .02 + .84 * i / (pairs - 1); c = bend(f); d = unit(bend(f + .12) - bend(f - .05))
+        for s in (1, -1):
+            o = unit(d + V(s * .75, .10, .25 * s)); g = c + V(s * .04, 0, 0); m = g + o * .17; t = unit(np.cross(o, V(.2, 1, .3))); b = np.cross(o, t); hull([g, g + o * .42, *[m + (t * math.cos(T * j / 3) + b * math.sin(T * j / 3)) * .098 for j in range(3)]], "gold", W * (1.12 if s > 0 else 1.0), k=22)
+    for x, y, z, u in ((-.62, h * .74, -.12, .18), (.55, h * .60, .30, .30)):
+        face([(x * .02 - .05, u, 0), (x * .02 + .05, u, 0), (x * .55 + .05, y, z * .5), (x * .55 - .05, y, z * .5)], "leaf", W * 1.1, out=(0, 0, 1)); face([(x * .55 - .05, y, z * .5), (x * .55 + .05, y, z * .5), (x, y * .82, z)], "leaf", W * 1.1, out=(0, 0, 1))
+    done(f"rice{nr}", .4, .7)
 write(sys.argv[1], sys.argv[2], "The things of the Moonblade Dancer's four newer attacks")

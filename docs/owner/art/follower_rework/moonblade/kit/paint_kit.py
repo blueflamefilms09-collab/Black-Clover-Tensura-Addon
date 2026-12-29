@@ -76,9 +76,17 @@ if __name__ == "__main__":
     y, x = np.mgrid[0:32, 0:256]; u = x / 255.; wide = 14.5 * np.sin(np.clip(u, 0, 1) ** .62 * math.pi) ** .7; d = np.abs(y - 15.5 - 1.5 * np.sin(u * 5)) / np.maximum(.6, wide); hair = wrap(3, 256, 32, 1, 125); hair = np.tile(np.random.RandomState(3).rand(32, 1), (1, 256)) * .7 + .3 * hair; F[96:128] = np.clip((1 - d) * 3, 0, 1) * np.clip(.55 + .45 * (1 - d) - np.clip(u - .55, 0, 1) * 2.4 * hair, 0, 1)
     # a curl of milk: a soft round cloud with one fat spiral in it
     y, x = np.mgrid[0:128, 0:128].astype(float); a, b = (x - 63.5) / 60, (y - 63.5) / 60; q, t = np.hypot(a, b), np.arctan2(b, a); lobes = .84 + .15 * np.abs(np.sin(t * 3.5 + .6)); s = .5 + .5 * np.sin(t + 9.5 * np.sqrt(q)); F[128:256, 0:128] = np.clip((lobes - q) * 4.5, 0, 1) * np.clip(.34 + .56 * s ** 1.5, 0, 1)
-    # a splash: petals of light of every length thrown out of a fat middle, each with a bright rib, a few come loose
-    L = np.zeros((128, 128)); r = np.random.RandomState(15)
-    for i in range(10):
-        k = 2 * math.pi * (i + r.uniform(-.2, .2)) / 10; l = r.uniform(.62, .84) if i % 2 else r.uniform(.88, 1.0); bow = r.uniform(-.5, .5); f = np.clip(q / l, 0, 1); dd = np.abs((t - k - bow * f * f * .5 + math.pi) % (2 * math.pi) - math.pi) * q; w = .185 * np.sin(np.pi * f ** 1.15) ** .75 + .002; h = np.clip((w - dd) * 26, 0, 1) * (q < l) * (.62 + .38 * np.clip(1 - dd / w * 1.3, 0, 1)); L = np.maximum(L, h)
-    F[128:256, 128:256] = np.maximum(L, np.clip((.30 - q) * 7, 0, 1) * .95)
+    # four blows, one for each attack (64 x 64 each): the bow of the moon, flying grains of rice, a splash of rice dough, the rings of a clear tone
+    big = 256; y, x = np.mgrid[0:big, 0:big].astype(float); a, b = (x - 127.5) / 122, (y - 127.5) / 122; q, t = np.hypot(a, b), np.arctan2(b, a); small = lambda g: np.clip(g, 0, 1).reshape(64, 4, 64, 4).mean((1, 3)); r = np.random.RandomState(15)
+    ou, inn = .97 - q, np.hypot(a - .44, b) - .82; k = np.minimum(ou, inn); F[128:192, 128:192] = small(np.clip(k * 16, 0, 1) * (.55 + .45 * np.clip(1 - ou * 5, 0, 1)))
+    g = np.zeros((big, big))
+    for many, far, l, w, tw in ((6, .36, .20, .075, .5), (10, .74, .23, .080, .35)):
+        for i in range(many):
+            u = 2 * math.pi * (i + r.uniform(-.18, .18)) / many; f = far + r.uniform(-.06, .05); cx, cy = f * math.cos(u), f * math.sin(u); p = u + tw; s, c = (a - cx) * math.cos(p) + (b - cy) * math.sin(p), -(a - cx) * math.sin(p) + (b - cy) * math.cos(p); d = np.clip(1 - (np.abs(s) / l) ** 1.6, 0, 1) * w - np.abs(c); g = np.maximum(g, np.clip(d * 34, 0, 1) * (.62 + .38 * np.clip(1 - np.abs(c + .02) / w * 1.6, 0, 1)))
+    F[128:192, 192:256] = small(g)
+    ph = (t * 7 / (2 * math.pi)) % 1 - .5; which = np.floor(t * 7 / (2 * math.pi)).astype(int) % 7; high = np.array([.44, .30, .40, .26, .46, .32, .38])[which]; edge = .46 + high * np.exp(-(ph / .17) ** 2); g = np.clip((edge - q) * 18, 0, 1) * (.50 + .5 * np.clip((q - .28) * 3, 0, 1))
+    for i in range(7): u = 2 * math.pi * (i + .02) / 7; f = .80 + .10 * (i % 2); g = np.maximum(g, np.clip((.065 + .02 * (i % 3) - np.hypot(a - f * math.cos(u), b - f * math.sin(u))) * 24, 0, 1) * .95)
+    F[192:256, 128:192] = small(g); ring = lambda rr, w: np.clip((w - np.abs(q - rr)) * 30, 0, 1); g = np.maximum(ring(.90, .045), np.maximum(ring(.66, .030) * .85, ring(.44, .022) * .7))
+    for i in range(12): u = 2 * math.pi * i / 12; g = np.maximum(g, np.clip((.045 - np.hypot(a - .78 * math.cos(u), b - .78 * math.sin(u))) * 40, 0, 1))
+    F[192:256, 192:256] = small(g)
     S = np.full((256, 256, 4), 255, np.uint8); S[..., 3] = np.clip(F * 255, 0, 255); Image.fromarray(S).save(f"{OUT}/magic_sign_moonblade.png")

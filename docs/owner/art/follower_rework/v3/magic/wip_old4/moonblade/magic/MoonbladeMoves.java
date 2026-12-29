@@ -56,12 +56,12 @@ final class MoonbladeMoves {
         for (int i = 0; i < n; i++) { float q = mix(t, a, i / (n - 1f)), gx = at(way, q, 0), gy = at(way, q, 1), gz = at(way, q, 2), x = at(way, q, 3) - gx, y = at(way, q, 4) - gy, z = at(way, q, 5) - gz, w = (over - in) * 0.5f * (1 - 0.45f * i / n), c = (over + in) * 0.5f, sink = 0.012f * (t - q) * (t - q); row(i, gx + x * c, Math.max(0.1f, gy + y * c - sink), gz + z * c, x * w, y * w, z * w); }
         band(m, n, t * 0.04f, 0.9f, 0.01f, 0.24f, rim, body, core, on, 0.12f);
     }
-    /** A picture of the lower half that faces you: 0 the curl of milk, 1 the splash. */
+    /** A picture of the lower half that faces you: 0 the curl of milk; the four blows: 1 the bow of the moon, 2 flying grains, 3 a splash of rice dough, 4 the rings of a tone. */
     private static void mark(MagicMesh m, int cell, float x, float y, float z, float r, float turn, int c) {
         if (r < 0.03f || (c >>> 24) < 6) return;
         m.facing(x, y, z, see); float near = clamp((see[9] / r - 1.1f) / 2); if (near <= 0) return; if (near < 1) c = alpha(c, near);
         float cs = cos(turn) * r, s = sin(turn) * r;
-        for (int k = 0; k < 4; k++) { float a = k % 2 == 0 ? -1 : 1, b = k < 2 ? -1 : 1, p = a * cs - b * s, q = a * s + b * cs; m.node(x + see[3] * p + see[6] * q, y + see[7] * q, z + see[5] * p + see[8] * q, 0.5f * cell + 0.25f + 0.246f * a, 0.75f - 0.246f * b, c); }
+        for (int k = 0; k < 4; k++) { float a = k % 2 == 0 ? -1 : 1, b = k < 2 ? -1 : 1, p = a * cs - b * s, q = a * s + b * cs; m.node(x + see[3] * p + see[6] * q, y + see[7] * q, z + see[5] * p + see[8] * q, cell == 0 ? 0.25f + 0.246f * a : 0.625f + 0.25f * ((cell - 1) % 2) + 0.121f * a, cell == 0 ? 0.75f - 0.246f * b : 0.625f + 0.25f * ((cell - 1) / 2) - 0.121f * b, c); }
         m.net(SIGN_MOONBLADE, false, 2);
     }
     /** A curl of thick light: dark behind, bright on it. */
@@ -69,10 +69,16 @@ final class MoonbladeMoves {
         if (on <= 0.03f) return; float g = (k % 2 == 0 ? 1 : -1) * t * 0.07f + k * 1.7f;
         mark(m, 0, x, y - 0.06f * r, z, r * 1.12f, g, alpha(gold ? AMBER : DEEP, 0.9f * on)); mark(m, 0, x, y + 0.05f * r, z, r * 0.92f, g + 0.25f, alpha(gold ? HONEY : LILAC, 0.92f * on));
     }
-    /** The blow: a dark splash, a bright one turned in it, a short flash. {@code e} 0..1. */
-    private static void burst(MagicMesh m, int k, float x, float y, float z, float r, float e, boolean gold) {
-        if (e <= 0 || e >= 1) return; float o = ease(e * 1.5f), on = clamp((1 - e) * 1.9f), g = k * 1.3f + 0.25f * e;
-        mark(m, 1, x, y, z, r * (0.35f + 0.75f * o), g, alpha(gold ? AMBER : NIGHT, 0.92f * on)); mark(m, 1, x, y, z, r * (0.30f + 0.62f * o), g + 0.32f, alpha(gold ? HONEY : LILAC, on)); mark(m, 1, x, y, z, r * (0.18f + 0.36f * o), g + 0.7f, alpha(gold ? CREAM : SILVER, on));
+    private static final int BOW = 1, GRAIN = 2, DOUGH = 3, TONE = 4;
+    /** The blow of an attack, each with its own picture ({@code kind}): dark behind, bright on it, a short flash. {@code e} 0..1. */
+    private static void burst(MagicMesh m, int kind, int k, float x, float y, float z, float r, float e, boolean gold) {
+        if (e <= 0 || e >= 1) return; float o = ease(e * 1.5f), on = clamp((1 - e) * 1.9f), g = k * 1.3f; int dark = gold ? AMBER : NIGHT, body = gold ? HONEY : LILAC, light = gold ? CREAM : SILVER;
+        switch (kind) {
+            case BOW -> { float a = 0.5f + g + 1.5f * o, b = 3.4f + g - 1.2f * o, w = r * (0.55f + 0.65f * o); mark(m, BOW, x, y, z, w * 1.12f, a, alpha(dark, 0.95f * on)); mark(m, BOW, x, y, z, w, a + 0.10f, alpha(light, on)); mark(m, BOW, x, y, z, w * 0.72f, b, alpha(dark, 0.9f * on)); mark(m, BOW, x, y, z, w * 0.64f, b - 0.1f, alpha(body, on)); }                          // two bows of the moon that cut across each other
+            case GRAIN -> { mark(m, GRAIN, x, y - 0.5f * e * e, z, r * (0.45f + 0.85f * o), g + 0.5f * e, alpha(dark, on)); mark(m, GRAIN, x, y - 0.4f * e * e, z, r * (0.42f + 0.80f * o), g + 0.5f * e + 0.05f, alpha(body, on)); mark(m, GRAIN, x, y, z, r * (0.22f + 0.45f * o), g - 0.6f * e, alpha(light, on)); }
+            case DOUGH -> { float w = r * (0.35f + 0.70f * o); mark(m, DOUGH, x, y, z, w * 1.13f, g, alpha(dark, 0.95f * on)); mark(m, DOUGH, x, y, z, w, g, alpha(body, on)); mark(m, DOUGH, x, y + 0.05f * r, z, w * 0.70f, g + 0.35f, alpha(light, on)); }
+            default -> { mark(m, TONE, x, y, z, r * (0.20f + 1.05f * o), g, alpha(dark, 0.8f * on)); mark(m, TONE, x, y, z, r * (0.18f + 1.0f * o), g, alpha(body, on)); mark(m, TONE, x, y, z, r * (0.10f + 0.60f * smooth(e * 1.3f)), -g, alpha(light, on)); }
+        }
         m.sprite(SOFT, true, x, y, z, r * 0.9f, 0, alpha(gold ? GOLD : VIOLET, 0.6f * (1 - e) * (1 - e)));
     }
     /** Thick petals of moon-metal thrown out of a place; they turn, sink and are gone. */
@@ -116,39 +122,39 @@ final class MoonbladeMoves {
             for (int side = -1; side < 2; side += 2) { for (int i = 0; i < n; i++) { float f = i / (n - 1f), zz = 1.6f + (len - 0.4f) * f; row(i, side * (0.06f + 0.36f * slit(f, len, open, t)), mid(zz, t), zz, 0, 0.36f * open, 0); } band(m, n, 0, Math.max(1, Math.round(len / 5)), 0.36f, 0.265f, NIGHT, VIOLET, SILVER, 0.95f * open, 0.1f); }      // what the moon wrote there
         }
         // where it goes through somebody: a blow on each part of the line
-        for (int i = 0; i < 4; i++) { float at = 2.9f + 2.7f * i, hit = CUT + (at - 1.25f) / 1.42f, e = (t - hit) / 9; if (e <= 0 || e >= 1) continue; m.hold(at); burst(m, i, 0.15f * (i % 2 * 2 - 1), 1.7f, at, 2.0f, e * 1.25f, false); chips(m, i * 7 + 2, 0, 1.7f, at, 2.7f, 1.3f, 0.95f, 5, e, false); m.hold(-1); }
+        for (int i = 0; i < 4; i++) { float at = 2.9f + 2.7f * i, hit = CUT + (at - 1.25f) / 1.42f, e = (t - hit) / 9; if (e <= 0 || e >= 1) continue; m.hold(at); burst(m, BOW, i, 0.15f * (i % 2 * 2 - 1), 1.85f, at, 1.6f, e * 1.25f, false); chips(m, i * 7 + 2, 0, 1.7f, at, 2.7f, 1.3f, 0.95f, 5, e, false); m.hold(-1); }
         for (int i = 0; i < 10; i++) { float e = (t - 22 - i) / 10; if (e <= 0 || e >= 1) continue; turn(i + 2 * e, 1 + 3 * e, 2 * e * (i % 3 - 1)); part(m, MoonbladeModels.CHIP, 0.8f * sin(i * 2.3f + 2 * e), 2.5f - 2.2f * e + 0.2f * sin(e * 9), 2 + i * 1.05f, 0.6f * clamp(e * 6) * clamp((1 - e) * 4), -99, 99, 0, 0, 0); }      // petals fall out of it as it closes
     }
 
     // ------------------------------------------------------------------ Waxing Flourish
     private static final float[] FLOUR = {/*waxing_flourish*/ -0.66f, 0.93f, 0.20f, -0.71f, 1.20f, 1.30f, -0.68f, 0.87f, 0.08f, -0.81f, 1.00f, 1.20f, -0.67f, 0.78f, -0.16f, -0.98f, 0.60f, 0.91f, -0.60f, 0.73f, -0.36f, -1.05f, 0.29f, 0.59f, -0.59f, 0.72f, -0.40f, -1.05f, 0.23f, 0.51f, -0.59f, 0.70f, -0.40f, -1.05f, 0.21f, 0.51f, -0.60f, 0.71f, -0.40f, -1.09f, 0.26f, 0.52f, -0.65f, 0.79f, -0.41f, -1.30f, 0.58f, 0.50f, -0.69f, 0.95f, -0.49f, -1.50f, 1.10f, 0.30f, -0.65f, 1.14f, -0.61f, -1.51f, 1.61f, -0.04f, -0.58f, 1.25f, -0.70f, -1.40f, 1.91f, -0.28f, -0.57f, 1.26f, -0.71f, -1.38f, 1.94f, -0.30f, -0.59f, 1.25f, -0.70f, -1.40f, 1.92f, -0.27f, -0.72f, 1.16f, -0.52f, -1.46f, 1.81f, 0.05f, -0.78f, 0.96f, -0.02f, -1.22f, 1.54f, 0.85f, -0.20f, 0.78f, 0.42f, 0.12f, 1.26f, 1.40f, 0.23f, 0.83f, 0.13f, 1.11f, 1.26f, 0.69f, 0.24f, 0.83f, 0.12f, 1.16f, 1.26f, 0.61f, 0.24f, 0.83f, 0.11f, 1.17f, 1.26f, 0.58f, 0.24f, 0.83f, 0.11f, 1.18f, 1.26f, 0.58f, 0.25f, 0.85f, 0.14f, 1.14f, 1.33f, 0.65f, 0.26f, 0.89f, 0.22f, 1.01f, 1.49f, 0.82f, 0.23f, 0.97f, 0.33f, 0.78f, 1.71f, 0.98f, 0.16f, 1.06f, 0.44f, 0.49f, 1.95f, 1.06f, 0.06f, 1.16f, 0.51f, 0.22f, 2.15f, 1.04f, -0.03f, 1.24f, 0.54f, 0.04f, 2.29f, 0.97f, -0.07f, 1.27f, 0.54f, -0.02f, 2.34f, 0.93f, -0.07f, 1.27f, 0.54f, -0.02f, 2.34f, 0.93f, -0.07f, 1.27f, 0.54f, -0.02f, 2.34f, 0.93f, -0.07f, 1.27f, 0.54f, -0.02f, 2.34f, 0.93f, -0.07f, 1.27f, 0.54f, -0.02f, 2.34f, 0.93f, -0.07f, 1.27f, 0.54f, -0.02f, 2.34f, 0.93f, -0.07f, 1.27f, 0.54f, -0.02f, 2.34f, 0.93f, -0.07f, 1.27f, 0.54f, -0.02f, 2.34f, 0.93f, -0.07f, 1.27f, 0.54f, -0.02f, 2.34f, 0.93f, -0.07f, 1.27f, 0.54f, -0.02f, 2.34f, 0.93f, -0.07f, 1.27f, 0.54f, -0.02f, 2.34f, 0.93f, -0.09f, 1.25f, 0.55f, -0.05f, 2.29f, 0.98f, -0.16f, 1.18f, 0.55f, -0.12f, 2.17f, 1.10f, -0.26f, 1.08f, 0.53f, -0.24f, 1.98f, 1.23f, -0.37f, 0.99f, 0.47f, -0.37f, 1.75f, 1.32f, -0.49f, 0.94f, 0.38f, -0.50f, 1.52f, 1.35f, -0.58f, 0.92f, 0.29f, -0.61f, 1.35f, 1.33f, -0.64f, 0.92f, 0.22f, -0.68f, 1.24f, 1.31f, -0.66f, 0.93f, 0.20f, -0.71f, 1.20f, 1.30f};
-    private static final int EARS = 12;
+    private static final int EARS = 10;
     /** The golden blade is dipped into a bowl of moonlight and comes up dripping. Where the drops fall a rice field stands up before him in a fan, golden, heavy, bending in the wind. One broad sweep mows it from right to left in a single go; the cut sheaves turn to light and run back along the blade into his wounds. */
     private static void flourish(MagicMesh m, float t) {
         if (t <= 0 || t >= 44) return;
         float bx = FLOUR[4 * 6 + 3], bz = FLOUR[4 * 6 + 5], bowl = jump(t / 2.4f) * (1 - smooth((t - 9) / 3)); turn(0.3f, 0.05f * sin(t * 1.4f) * bowl, 0); put(m, MoonbladeModels.BOWL, bx, 0, bz, 1.15f * bowl);
-        float dip = span(t, 0.6f, 3, 6, 9.5f); for (int i = 0; i < 3; i++) curl(m, i, t, bx + 0.32f * cos(i * 2.1f + t * 0.3f), 0.72f + 0.18f * i, bz + 0.32f * sin(i * 2.1f + t * 0.3f), 0.42f, dip * 0.95f, true); burst(m, 1, bx, 0.8f, bz, 1.2f, (t - 3.4f) / 6, true);
+        float dip = span(t, 0.6f, 3, 6, 9.5f); for (int i = 0; i < 3; i++) curl(m, i, t, bx + 0.32f * cos(i * 2.1f + t * 0.3f), 0.72f + 0.18f * i, bz + 0.32f * sin(i * 2.1f + t * 0.3f), 0.42f, dip * 0.95f, true); burst(m, TONE, 1, bx, 0.8f, bz, 1.2f, (t - 3.4f) / 6, true);
         cloth(m, FLOUR, t, 4.2f, t < 12 ? 6 : 4.2f, 0.15f, 1.5f, AMBER, GOLD, CREAM, span(t, 4.4f, 6, 17, 21));
         for (int i = 0; i < 12; i++) { float go = 5.6f + 0.55f * i, e = (t - go) / 4.2f; if (e <= 0 || e >= 1) continue; float f = 0.45f + 0.55f * rnd(i, 1), x = mix(at(FLOUR, go, 0), at(FLOUR, go, 3), f), y = mix(at(FLOUR, go, 1), at(FLOUR, go, 4), f), z = mix(at(FLOUR, go, 2), at(FLOUR, go, 5), f); x += (sin(i * 2.4f) * 2.2f) * e; z += 2.0f * rnd(i, 2) * e; y = y + 1.2f * e - (y + 1.2f) * e * e; m.sprite(SOFT, false, x, y, z, 0.17f, 0, AMBER); m.sprite(SOFT, false, x, y + 0.02f, z, 0.12f, 0, CREAM); }      // it drips
-        // the field
+        // the field: tidy rows on both sides of a path, so that he is seen from the front; every stem bows to the blade before it comes and falls in the same direction after it
         float sweep = clamp((t - 12.6f) / 3.0f), edge = -1.12f + 2.35f * sweep;
         for (int i = 0; i < EARS; i++) {
-            boolean back = i >= 6; int k = back ? i - 6 : i; float a = back ? -1.02f + 2.04f * k / 5 : -0.92f + 1.84f * k / 5, r = (back ? 4.35f : 2.55f) + 0.35f * (rnd(i, 5) - 0.5f), x = sin(a) * r, z = 0.35f + cos(a) * r, born = 5.0f + 0.9f * r * 0.8f + 0.5f * rnd(i, 6), up = jump((t - born) / 3.6f); if (up <= 0) continue;
-            float cut = 12.6f + 3.0f * (a + 1.12f) / 2.35f, e = t - cut, size = (back ? 1.32f : 1.12f) * (0.92f + 0.2f * rnd(i, 7)), wind = 0.10f * sin(t * 0.42f - a * 1.6f + r * 0.5f) + 0.05f * sin(t * 0.9f + i), pull = e < 0 ? -0.30f * clamp(1 + e / 2.5f) : 0; Props.Model rice = i % 2 == 0 ? MoonbladeModels.RICE0 : MoonbladeModels.RICE1;
-            if (e < 0) { turn(a + 0.5f * (rnd(i, 8) - 0.5f), 0.12f + wind, pull + wind * 0.5f); part(m, rice, x, -1.6f * (1 - up), z, size * (0.5f + 0.5f * up), -99, 99, 0, 0, 0); continue; }
-            turn(a + 0.5f * (rnd(i, 8) - 0.5f), 0.12f, 0); float stub = 1 - smooth((t - 32 - 2 * rnd(i, 9)) / 8); if (stub > 0) part(m, rice, x, -0.55f * (1 - stub), z, size, -99, 0.42f, 0, 0, 0);
-            float f = clamp(e / 11), back2 = smooth((e - 5) / 9), lx = x + 1.5f * ease(f * 1.4f), ly = 0.75f + 1.45f * sin(Math.min(1, f * 1.15f) * PI * 0.62f), lz = z + 0.4f * ease(f); if (back2 >= 1) continue;
-            float px = mix(lx, at(FLOUR, t, 0), back2 * back2), py = mix(ly, 1.45f, back2), pz = mix(lz, at(FLOUR, t, 2) + 0.2f, back2 * back2); turn(a + 0.9f * f * 3, 0.3f + 1.6f * f, 0.9f * ease(f * 1.5f) + 0.6f * f); float s = size * (1 - 0.8f * back2);
-            part(m, rice, px - ux * 0.9f * s, py - uy * 0.9f * s, pz - uz * 0.9f * s, s, 0.42f, 99, 0.85f * smooth((e - 3) / 6), HONEY, clamp((back2 - 0.55f) * 2.2f));
+            boolean outer = i >= 6; int line = outer ? i - 6 >> 1 : i >> 1; float x = (i % 2 == 0 ? -1 : 1) * (outer ? 2.55f : 1.25f), z = outer ? 1.95f + 1.25f * line : 1.75f + 1.25f * line, a = (float) Math.atan2(x, z), born = 5.2f + 0.8f * line + (outer ? 0.6f : 0), up = jump((t - born) / 3.6f); if (up <= 0) continue;
+            float cut = 12.6f + 3.0f * clamp((a + 1.12f) / 2.35f), e = t - cut, size = 1.22f + 0.10f * line, wind = 0.09f * sin(t * 0.42f - z * 0.9f) + 0.03f * sin(t * 0.9f + i), bow = e < 0 ? 0.42f * smooth(1 + e / 2.2f) * (t > 11 ? 1 : 0) : 0; Props.Model rice = line % 2 == 0 ? MoonbladeModels.RICE0 : MoonbladeModels.RICE1;
+            if (e < 0) { turn(0.12f * (i % 2 == 0 ? 1 : -1), 0.06f + wind, wind * 0.5f - bow); part(m, rice, x, -1.9f * (1 - up), z, size * (0.5f + 0.5f * up), -99, 99, 0, 0, 0); continue; }
+            turn(0.12f * (i % 2 == 0 ? 1 : -1), 0.06f, 0); float stub = 1 - smooth((t - 31 - line) / 8); if (stub > 0) part(m, rice, x, -0.45f * (1 - stub), z, size, -99, 0.34f, 0, 0, 0);
+            // the cut sheaves go over to his left together, hang a moment in one row, then stream to him
+            float f = clamp(e / 11), back = smooth((e - 6) / 8), fly = ease(f * 1.4f); if (back >= 1) continue;
+            float s = size * (1 - 0.8f * back), px = mix(x + 1.1f * fly, at(FLOUR, t, 0), back * back), py = mix(0.45f + 1.25f * sin(Math.min(1, f * 1.2f) * PI * 0.6f), 1.35f, back), pz = mix(z, at(FLOUR, t, 2) + 0.2f, back * back); turn(0.15f, 0.1f, 1.15f * fly);
+            part(m, rice, px - ux * 0.4f * s, py - uy * 0.4f * s, pz - uz * 0.4f * s, s, 0.34f, 99, 0.7f * smooth((e - 4) / 6), HONEY, clamp((back - 0.55f) * 2.2f));
         }
-        for (int i = 0; i < 6; i++) { float a = -1 + 0.4f * i; curl(m, i, t, sin(a) * 3.4f, 0.35f, 0.35f + cos(a) * 3.4f, 0.55f, span(t, 5.5f + 0.4f * i, 8, 10, 14) * 0.85f, true); }
         // the sweep: one stroke of the brush through the whole field
         float show = clamp((t - 12.6f) / 0.6f) * (1 - smooth((t - 17) / 5));
         if (show > 0) {
             float a0 = -1.32f, a1 = Math.max(a0 + 0.05f, edge + 0.18f); int n = 13;
             for (int layer = 0; layer < 2; layer++) { for (int i = 0; i < n; i++) { float a = mix(a1, a0, i / (n - 1f)), r = 3.35f + 0.25f * ease((t - 12.6f) / 6) + 0.5f * layer, w = (layer == 0 ? 1.55f : 0.55f) * (0.3f + 0.7f * show); row(i, sin(a) * r, 0.95f + 0.25f * sin(a * 1.4f) + 0.16f * layer, 0.3f + cos(a) * r, sin(a) * w, layer == 0 ? 0.34f : 0.5f, cos(a) * w); } band(m, n, 0, 1, 0.38f, 0.495f, AMBER, GOLD, CREAM, show, 0); }
         }
-        for (int i = 0; i < 4; i++) { float a = -0.85f + 0.57f * i, e = (t - 12.7f - 3.0f * (a + 1.12f) / 2.35f) / 8; burst(m, i, sin(a) * 3.5f, 1.25f, 0.35f + cos(a) * 3.5f, 1.55f, e, true); chips(m, 11 + i * 5, sin(a) * 3.3f, 1.2f, 0.3f + cos(a) * 3.3f, 1.9f, 1.3f, 0.75f, 2, e * 0.8f, true); }
+        for (int i = 0; i < 4; i++) { float a = -0.85f + 0.57f * i, e = (t - 12.7f - 3.0f * (a + 1.12f) / 2.35f) / 8; burst(m, GRAIN, i, sin(a) * 3.5f, 1.45f, 0.35f + cos(a) * 3.5f, 1.45f, e, true); chips(m, 11 + i * 5, sin(a) * 3.3f, 1.2f, 0.3f + cos(a) * 3.3f, 1.9f, 1.3f, 0.75f, 2, e * 0.8f, true); }
         // the light runs back over the blade into him
         float home = span(t, 18, 21, 30, 35); if (home > 0) for (int s = 0; s < 4; s++) {
             float a = -0.9f + 0.6f * s, x0 = sin(a) * 4.0f + 0.8f, z0 = 0.3f + cos(a) * 4.0f, hx = at(FLOUR, t, 0), hy = at(FLOUR, t, 1), hz = at(FLOUR, t, 2), head = smooth((t - 17.5f - 0.5f * s) / 6), tail = smooth((t - 25 - 0.6f * s) / 8); if (head <= tail) continue; int n = 10;
@@ -167,7 +173,7 @@ final class MoonbladeMoves {
         if (t <= 0 || t >= 46) return;
         float f = clamp((t - 1.6f) / 5.2f), ly = 2.2f + 2.1f * (1 - (1 - f) * (1 - f)) - 0.4f * f * f, lx = 0.55f - 0.5f * f, lz = 0.35f + 0.55f * f;
         if (t > 1.4f && t < 8) { turn(t * 0.7f, 0.5f * sin(t), t * 0.95f); part(m, MoonbladeModels.LETTER, lx, ly, lz, 1.4f * clamp((t - 1.4f) * 2), -99, 99, smooth((t - 5.5f) / 2), SILVER, clamp((t - 6.6f) / 1.4f)); for (int i = 0; i < 9; i++) { float q = f - 0.05f * i; if (q < 0) q = 0; row(i, 0.55f - 0.5f * q, 2.1f + 2.1f * (1 - (1 - q) * (1 - q)) - 0.4f * q * q, 0.35f + 0.55f * q, 0.20f, 0, 0.12f); } band(m, 9, 0, 0.6f, 0.02f, 0.23f, DEEP, VIOLET, SILVER, clamp((t - 1.8f) / 1) * (1 - smooth((t - 6) / 2)), 0.3f); }
-        burst(m, 2, lx, ly, lz, 1.7f, (t - 6.8f) / 7, false); chips(m, 3, lx, ly, lz, 1.6f, 0.6f, 0.55f, 5, (t - 6.8f) / 10, false);
+        burst(m, BOW, 2, lx, ly, lz, 1.7f, (t - 6.8f) / 7, false); chips(m, 3, lx, ly, lz, 1.6f, 0.6f, 0.55f, 5, (t - 6.8f) / 10, false);
         for (int i = 0; i < 4; i++) { float on = span(t, 5 + 0.4f * i, 7, 9 + 2 * i, 12 + 2.4f * i), a = i * 1.57f + t * 0.16f; curl(m, i, t, 1.0f * cos(a), 1.5f + 0.35f * sin(a * 1.3f), 0.55f + 0.45f * sin(a), 0.46f, on * 0.9f, false); }
         // the four cuts: one stroke each, in front of him
         for (int i = 0; i < 4; i++) {
@@ -194,7 +200,7 @@ final class MoonbladeMoves {
                 turn(yaw, pitch * 0.4f + swing, 0); part(m, MoonbladeModels.MALLET, wx, wy, wz, s, -99, 99, hot * 0.6f, SILVER, after);
             }
             if (k > 0.02f) { int n = 10; float fade = 1 - smooth((t - hit) / 3.5f); for (int q = 0; q < n; q++) { float p = Math.max(0, k - 0.055f * q), h = 1 - p, w = 0.36f * (1 - 0.7f * q / n); row(q, h * h * ox + 2 * h * p * cx + p * p * ex, h * h * oy + 2 * h * p * cy + p * p * (ty + 1.15f) - 0.05f, h * h * oz + 2 * h * p * cz + p * p * ez, 0.35f * w * cos(side), w, -0.35f * w * sin(side)); } band(m, n, -t * 0.06f, 0.7f, 0.02f, 0.23f, DEEP, VIOLET, SILVER, 0.9f * fade * clamp(k * 6), 0.12f); }      // a band of moonlight after it
-            float e = (t - hit) / 11, bx = tx - 0.25f * sin(side), bz = tz - 0.25f * cos(side), by = ty + 1.5f; burst(m, i, bx, by, bz, 1.85f, e * 1.2f, false); chips(m, 40 + i * 3, bx, by, bz, 2.3f, 1.1f, 1.0f, m.some(8, 5), e, false);
+            float e = (t - hit) / 11, bx = tx - 0.25f * sin(side), bz = tz - 0.25f * cos(side), by = ty + 1.5f; burst(m, DOUGH, i, bx, by, bz, 1.85f, e * 1.2f, false); chips(m, 40 + i * 3, bx, by, bz, 2.3f, 1.1f, 1.0f, m.some(8, 5), e, false);
             for (int q = 0; q < 3 && e > 0 && e < 1; q++) { float a = q * 2.1f + i; curl(m, q, t, bx + 1.3f * ease(e) * cos(a), ty + 0.5f + 0.4f * e, bz + 1.3f * ease(e) * sin(a), 0.55f, clamp((1 - e) * 1.6f) * 0.85f, false); }
             m.hold(-1);
         }
@@ -223,7 +229,7 @@ final class MoonbladeMoves {
         for (int i = 0; i < 6; i++) { float x = -2.2f + 0.88f * i; curl(m, i, t, x, 0.35f, tz + 0.5f * cos(i * 2), 0.62f, Math.max(span(t, 0.5f + 0.3f * i, 3, 8, 13), span(t, 46, 49, 54, 60)) * 0.85f, false); }
         // the blades touch: a clear tone, and the light comes down to them
         float hx = 0, hy = 2.62f, hz = -0.28f, pour = clamp((t - 17.4f) / 2.8f), ebb = smooth((t - 41) / 9);
-        burst(m, 3, hx, hy, hz, 0.9f, (t - 12.4f) / 6, true); burst(m, 5, hx, hy, hz, 2.3f, (t - 19.4f) / 9, true); chips(m, 21, hx, hy, hz, 2.6f, 0.9f, 0.6f, 9, (t - 19.6f) / 14, true);
+        burst(m, TONE, 3, hx, hy, hz, 0.9f, (t - 12.4f) / 6, true); burst(m, TONE, 5, hx, hy, hz, 2.3f, (t - 19.4f) / 9, true); chips(m, 21, hx, hy, hz, 2.6f, 0.9f, 0.6f, 9, (t - 19.6f) / 14, true);
         if (pour > 0 && ebb < 1) {
             m.facing(MX, 4, -2, see); int n = 10; for (int i = 0; i < n; i++) { float f = mix(0.80f * smooth((t - 36) / 7), pour, i / (n - 1f)), g = 1 - f, x = g * MX + f * hx + 0.10f * sin(f * 5 + t * 0.3f), y = g * (my - 1.3f) + f * hy + 0.9f * g * f, z = g * (MZ + MR * 0.72f) + f * hz, w = 1.35f * g + 0.24f * f; row(i, x, y, z, see[3] * w, 0, see[5] * w); }
             band(m, n, -t * 0.02f, 0.16f, 0.02f, 0.23f, GOLD, SILK, PALE, 0.95f * (1 - ebb), 0.07f);
@@ -234,7 +240,7 @@ final class MoonbladeMoves {
             float x = k < 0 ? 0 : m.places < 0 ? FRIENDS[k * 2] : m.place[k * 3], y = k < 0 || m.places < 0 ? 0 : m.place[k * 3 + 1], z = k < 0 ? 0 : m.places < 0 ? FRIENDS[k * 2 + 1] : m.place[k * 3 + 2], go = 20.6f + 1.4f * (k + 1), q = smooth((t - go) / 5), end = smooth((t - 39 - k) / 10); if (q <= 0 || end >= 1) continue;
             m.facing(x, y + 1.2f, z, see); float l = Math.max(0.2f, (float) Math.sqrt(see[0] * see[0] + see[2] * see[2])), bx = x - see[0] / l * 0.6f, bz = z - see[2] / l * 0.6f; int n = 9;
             for (int i = 0; i < n; i++) { float f = mix(end, q, i / (n - 1f)), w = (0.50f + 0.45f * f * f) * smooth(q * 2.2f); row(i, bx + (1 - f) * 0.35f * (MX - x) * 0.3f, y + 3.9f - 3.82f * f, bz + (1 - f) * 0.35f * (MZ - z) * 0.3f, see[3] * w, 0, see[5] * w); }
-            band(m, n, k * 0.31f - t * 0.02f, 0.13f, 0.02f, 0.23f, GOLD, SILK, PALE, 0.92f * (1 - end), 0.07f); burst(m, k + 1, x, y + 0.9f, z, 1.5f, (t - go - 4) / 8, true);
+            band(m, n, k * 0.31f - t * 0.02f, 0.13f, 0.02f, 0.23f, GOLD, SILK, PALE, 0.92f * (1 - end), 0.07f); burst(m, TONE, k + 1, x, y + 0.9f, z, 1.5f, (t - go - 4) / 8, true);
         }
         for (int k = -1; k < friends; k++) {                                     // the strength that rises in them
             float x = k < 0 ? 0 : m.places < 0 ? FRIENDS[k * 2] : m.place[k * 3], y = k < 0 || m.places < 0 ? 0 : m.place[k * 3 + 1], z = k < 0 ? 0 : m.places < 0 ? FRIENDS[k * 2 + 1] : m.place[k * 3 + 2], on = span(t, 25 + k, 29 + k, 43, 53); if (on <= 0) continue;
