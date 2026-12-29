@@ -28,11 +28,11 @@ public class ThreadFilm extends MagicFilm {
     /** Rz * Ry * Rx of a point in pixels, as a vanilla ModelPart does it. */
     static float[] spin(float[] a, int o, float x, float y, float z) { double p = Math.toRadians(a[o]), q = Math.toRadians(a[o + 1]), r = Math.toRadians(a[o + 2]); double y1 = y * Math.cos(p) - z * Math.sin(p), z1 = y * Math.sin(p) + z * Math.cos(p), x2 = x * Math.cos(q) + z1 * Math.sin(q), z2 = -x * Math.sin(q) + z1 * Math.cos(q); return new float[]{(float) (x2 * Math.cos(r) - y1 * Math.sin(r)), (float) (x2 * Math.sin(r) + y1 * Math.cos(r)), (float) z2}; }
     static float[] plus(float[] a, float x, float y, float z) { return new float[]{a[0] + x, a[1] + y, a[2] + z}; }
-    static float go;      // Sword Step carries him forward
+    static float go, rise;      // Sword Step carries him forward
     static final boolean PLAIN = System.getProperty("sword", "").equals("sword_steel");
     static float whirl;      // the turn of the whole body
     static float[] turned(float x, float y, float z) { float c = (float) Math.cos(whirl), s = (float) Math.sin(whirl); return new float[]{x * c + z * s, y, z * c - x * s}; }
-    static float[] world(float[] p) { float[] w = turned(-p[2] * PX, (24 - p[1]) * PX, -p[0] * PX); w[0] += go; return w; }
+    static float[] world(float[] p) { float[] w = turned(-p[2] * PX, (24 - p[1]) * PX, -p[0] * PX); w[0] += go; w[1] += rise; return w; }
     static float[] way(float[] p) { float[] w = turned(-p[2], -p[1], -p[0]); return n(w[0], w[1], w[2]); }
     static final float[][] BOX = {{-4, -8, -4, 8, 8, 8, 0, 0, 32, 0}, {-4, 0, -2, 8, 12, 4, 16, 16, 16, 32}, {-3, -2, -2, 4, 12, 4, 40, 16, 40, 32}, {-1, -2, -2, 4, 12, 4, 32, 48, 48, 48}, {-2, 0, -2, 4, 12, 4, 0, 16, 0, 32}, {-2, 0, -2, 4, 12, 4, 16, 48, 0, 48}};
     /** where the six parts hang: the torso turns round the hips and carries head and arms, the hips sink when the legs are apart */
@@ -59,9 +59,10 @@ public class ThreadFilm extends MagicFilm {
         
         Move mv = moveOf(); float[] a = angles(mv, t); float[][] j = joints(a), h = hold(a); for (int i = 0; i < 6; i++) if (!first || i == 2 || i == 3) part(q, a, i, j[i], first ? 8 : 1);
         for (int i = 0; i < 2; i++) { int o = 6 + 3 * i; float[] e = spin(a, o, i == 0 ? -1 : 1, 10, 0), at = world(plus(j[2 + i], e[0], e[1], e[2])); ARM[i] = new float[][]{at, way(spin(a, o, 1, 0, 0)), way(spin(a, o, 0, -1, 0)), way(spin(a, o, 0, 0, -1))}; }
+        for (int i = 0; i < 2; i++) { int o = 12 + 3 * i; float[] e = spin(a, o, 0, 12, 0), at = world(plus(j[4 + i], e[0], e[1], e[2])); LEGS[i] = new float[][]{at, way(spin(a, o, 1, 0, 0)), way(spin(a, o, 0, -1, 0)), way(spin(a, o, 0, 0, -1))}; }
     }
     /** End of the arm, his left, up the arm, the front of the arm; for the right and the left one. */
-    static final float[][][] ARM = new float[2][][];
+    static final float[][][] ARM = new float[2][][], LEGS = new float[2][][];
     static float in(float[] a, float[] b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
     static int gear; static boolean FIRST;
     static void turnEdge(float[] w) {
@@ -77,15 +78,15 @@ public class ThreadFilm extends MagicFilm {
     static final boolean BOOK = System.getProperty("book", "false").equals("true"); static boolean bare; static int view;
     static float mix1(float a, float b, float k) { return a + (b - a) * k; }
     static void one(MagicStage st, float t, boolean first, int[] words) throws Exception { FIRST = first;
-go = 0; float look = ThreadStage.look(page, t), walk = ThreadStage.walked(page, t), cut = t - ThreadStage.hit(page); whirl = -look; float shake = cut > 0 && cut < 9 ? (float) Math.pow(1 - cut / 9, 2) : 0, sx = shake * .10f * (float) Math.sin(t * 9.1), sy = shake * .10f * (float) Math.cos(t * 7.7), punch = cut > 0 ? (1 - ease2(cut / 7)) : 0;
-        if (first) { set(eye, go, 1.62f + sy * .5f, sx * .5f); set(fw, (float) Math.cos(look), -.02f + sy * .3f, (float) Math.sin(look) + sx * .3f); } else { float a = .34f, d = back - .8f * punch; if (bare) { set(eye, go + (view == 4 ? 3.6f : view == 5 ? .3f : -3.7f), 1.7f, view == 4 ? 1.5f : view == 5 ? 4.0f : 1.2f); set(fw, go + .1f - eye[0], 1.10f - eye[1], -eye[2]); } else { float follow = .6f * go; set(eye, follow - d * .93f, 3.0f + sy, d * a + 1.0f + sx); set(fw, 7f + follow - eye[0], 1.35f - eye[1], -.2f - eye[2]); } }
+ThreadStage.shade(page, t); go = ThreadStage.go(page, t); rise = ThreadStage.rise(page, t); float look = ThreadStage.look(page, t), walk = ThreadStage.walked(page, t), cut = t - ThreadStage.hit(page); whirl = -look; float shake = cut > 0 && cut < 9 ? (float) Math.pow(1 - cut / 9, 2) : 0, sx = shake * .10f * (float) Math.sin(t * 9.1), sy = shake * .10f * (float) Math.cos(t * 7.7), punch = cut > 0 ? (1 - ease2(cut / 7)) : 0;
+        if (first) { set(eye, go, 1.62f + rise + sy * .5f, sx * .5f); set(fw, (float) Math.cos(look), -.02f + sy * .3f, (float) Math.sin(look) + sx * .3f); } else { float a = .34f, d = back - .8f * punch; if (bare) { set(eye, go + (view == 4 ? 3.6f : view == 5 ? .3f : -3.7f), 1.7f, view == 4 ? 1.5f : view == 5 ? 4.0f : 1.2f); set(fw, go + .1f - eye[0], 1.10f - eye[1], -eye[2]); } else { float follow = .6f * go; set(eye, follow - d * .93f, 3.0f + sy, d * a + 1.0f + sx); set(fw, 7f + follow - eye[0], 1.35f - eye[1], -.2f - eye[2]); } }
         unit(fw); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw); if (!bare && cut > -1.2f) { float r0 = (first ? .07f : .03f) * (cut < .5f ? sm((cut + 1.2f) / 1.7f) : 1 - sm((cut - .5f) / 8)) * .4f, ca = (float) Math.cos(r0), sa = (float) Math.sin(r0); for (int i = 0; i < 3; i++) { float R = rt[i], U = up[i]; rt[i] = R * ca + U * sa; up[i] = U * ca - R * sa; } } focal = (bare ? 1.15f : first ? LENS * .9f : LENS) * W * (1 + .05f * punch);
         sky(); float dim = bare ? 0 : ThreadStage.shade(page, t);      // the light rule: at most a quarter, eight ticks
         if (bare) dim = 0; List<Q> q = new ArrayList<>();
-        doll(q, t, MARK + (bare ? 0 : ThreadStage.moved(page, t, LEN)), 0, !bare); for (Q x : q) for (int k = 0; k < 4; k++) swung(x.p(), k * 5, walk);
+        doll(q, t, MARK + (bare ? 0 : ThreadStage.moved(page, t, LEN)), 0, !bare); float[] cr = ThreadStage.crowd(page, t, LEN); for (int i = 0; i < cr.length; i += 2) doll(q, t, MARK + cr[i] + (bare ? 0 : ThreadStage.moved(page, t, LEN)), cr[i + 1], !bare); for (Q x : q) for (int k = 0; k < 4; k++) swung(x.p(), k * 5, walk);
         float size = .030f; draw(q); if (dim > 0) for (int i = 0; i < rgb.length; i++) rgb[i] *= 1 - dim * (page.equals("rouge") ? i % 3 == 0 ? .25f : 1.35f : 1);
         q.clear(); if (page.equals("rouge") && !bare) arrow(q, t); figure(q, t, first); draw(q); // he himself keeps his colours
-        ThreadStage.arms(ARM, at, lift, walk);
+        ThreadStage.arms(ARM, at, lift, walk); ThreadStage.legs(LEGS, at, lift, walk);
         float[] E = eye.clone(), A = rt.clone(), B = up.clone(); swung(E, 0, -walk); swung(A, 0, -walk); swung(B, 0, -walk); m.begin(E[0] - at, E[1] - lift, E[2], A[0], A[1], A[2], B[0], B[1], B[2], 1, 1); if (!bare) st.draw(m, page, part, t, last, ThreadFilm.size, LEN, 0); most = Math.max(most, m.quads() + gear);
         for (int i = 0; i < m.quads() * 12; i += 3) { m.pos[i] += at; m.pos[i + 1] += lift; swung(m.pos, i, walk); } draw(quads(false)); if (!bare) flashFrame(t - seen);  if (words != null) lay(words);
     }
@@ -102,7 +103,7 @@ go = 0; float look = ThreadStage.look(page, t), walk = ThreadStage.walked(page, 
         magic = new Tex[MagicMesh.NAMES.length]; for (int i = 0; i < magic.length; i++) { String n = MagicMesh.NAMES[i] + ".png"; magic[i] = new File(a[1] + "/" + n).exists() ? load(a[1] + "/" + n) : any(System.getProperty("paint") + n); }
         skin = load(a[1] + "/skin_steve.png"); MagicStage st = MagicStage.of(a[0]); String[] shots = a[2].split(";");
         if (a.length > 3) { String[] ts = a[4].split(","); BufferedImage all = new BufferedImage(W * ts.length / 2, H * shots.length / 2, BufferedImage.TYPE_INT_RGB); Graphics2D g = all.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            for (int r = 0; r < shots.length; r++) { String[] s = shots[r].split(":"); roll = f(s[0]); view = Integer.parseInt(s[1]); bare = view > 3; for (int c = 0; c < ts.length; c++) { one(st, f(ts[c]), s[1].equals("1"), null); BufferedImage b = new BufferedImage(W, H, 1); for (int i = 0; i < W * H; i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c * W / 2, r * H / 2, W / 2, H / 2, null); } }
+            for (int r = 0; r < shots.length; r++) { String[] s = shots[r].split(":"); roll = f(s[0]); view = Integer.parseInt(s[1]); bare = view > 3; for (int c = 0; c < ts.length; c++) { one(st, f(ts[c]), s[1].equals("1"), null); if (r == 0) log.print(ts[c] + ":" + m.quads() + " "); BufferedImage b = new BufferedImage(W, H, 1); for (int i = 0; i < W * H; i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c * W / 2, r * H / 2, W / 2, H / 2, null); } }
             javax.imageio.ImageIO.write(all, "png", new File(a[5])); log.println("most faces " + most); return; }
         OutputStream out = new BufferedOutputStream(new FileOutputStream(FileDescriptor.out), 1 << 22); System.setOut(log); byte[] b = new byte[W * H * 3];
         for (String x : shots) { String[] s = x.split(":"); roll = f(s[0]); view = Integer.parseInt(s[1]); bare = view > 3; int[] w = words(s[3]); float st1 = 20f / 30 * f(s[2]); for (float t = -6 * f(s[2]) - 2; t < last + 4 * f(s[2]); t += st1) { one(st, Math.max(0, t), s[1].equals("1"), w); for (int i = 0; i < b.length; i++) b[i] = (byte) (int) Math.max(0, Math.min(255, rgb[i])); out.write(b); } }
