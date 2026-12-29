@@ -6,16 +6,19 @@ import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
 
 /** Magma Magic: heavy, slow, never a flame. Every body is melt with a crust of basalt over it; where the crust is thin or torn the red shows, and what lies still turns to stone. */
 final class MagmaSpells extends MagicArt {
-    private static final String[] PAGES = {"magma_pool", "eruption", "ultimate_magma", "magma_bullet", "lava_lance", "volcanic_bomb", "ember_splash", "lava_whip", "molten_stride", "lava_flow", "pyroclastic_surge", "magma_geyser", "slag_shower", "molten_fist", "supervolcano"};
+    private static final String[] PAGES = {"magma_pool", "eruption", "ultimate_magma", "magma_bullet", "lava_lance", "volcanic_bomb", "ember_splash", "lava_whip", "molten_stride", "lava_flow", "pyroclastic_surge", "magma_geyser", "slag_shower", "molten_fist", "supervolcano", "obsidian_crust"};
     private static final float TAU = 6.2832f, PI = 3.1416f, G = -1.48f, WIND_UP = 190;
     /** Three painted firm pictures (they hide what is behind them): plates of basalt, ropes of melt, and the sheet with the six blocks. */
     private static final int CRUST = picture("magic_kit_magma_crust"), MELT = picture("magic_kit_magma_melt"), ASH = picture("magic_kit_magma_ash");
     private static final int SOOT = 0xFF2A2422, SMOG = 0xFF4A4441, EMBER = 0xFFFF6A22, BURNT = 0xFF120D0A;
     private static final int BASALT = picture("magic_kit_magma");
-    private static final PaintFigure ROCK = new PaintFigure("magma_rocks", picture("magic_kit_magma"));
+    private static final PaintFigure ROCK = new PaintFigure("magma_rocks", picture("magic_kit_magma")), GLASS = new PaintFigure("obsidian_skin", picture("magic_kit_magma"));
     @Override String[] pages() { return PAGES; }
+    /** Obsidian Crust is worn: it turns, walks and strikes with its wearer. */
+    @Override boolean caster(int spell) { return spell == 15; }
+    @Override boolean turns(int spell) { return spell == 15; }
     /** The tick of the hit for each page, -1 = the screen stays still. The Ultimate strikes with its release, not in its wind-up. */
-    private static final float[] HITS = {6, 2.8f, 1, -1, -1, 12, 2.4f, 4.6f, 2, 1.4f, 2, 1.4f, -1, 4.8f, 2.4f};
+    private static final float[] HITS = {6, 2.8f, 1, -1, -1, 12, 2.4f, 4.6f, 2, 1.4f, 2, 1.4f, -1, 4.8f, 2.4f, -1};
     @Override float blow(int spell, float dur) { return spell == 2 && dur > 80 || HITS[spell] >= dur ? -1 : HITS[spell]; }
 
     // ------------------------------------------------------------------ the movement of the body
@@ -74,7 +77,7 @@ final class MagmaSpells extends MagicArt {
     private static boolean eyes(MagicMesh m, float up) { float a = m.eye(0), b = m.eye(1) - 1.62f + up, c = m.eye(2); return first = a * a + b * b + c * c < 0.5f; }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         first = false;
-        switch (spell) { case 0 -> pool(m, t, dur, r); case 2 -> { eyes(m, 0); core(m, dur < 100 ? WIND_UP + t : t, 60, r); } case 11 -> geyser(m, t, dur, r); case 14 -> { eyes(m, 0); ring(m, t, dur, r); } default -> { return false; } }
+        switch (spell) { case 0 -> pool(m, t, dur, r); case 2 -> { eyes(m, 0); core(m, dur < 100 ? WIND_UP + t : t, 60, r); } case 11 -> geyser(m, t, dur, r); case 14 -> { eyes(m, 0); ring(m, t, dur, r); } case 15 -> { eyes(m, 0); crust(m, t, dur); } default -> { return false; } }
         return true;
     }
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
@@ -525,4 +528,36 @@ final class MagmaSpells extends MagicArt {
             for (int i = 0; i < 2; i++) { float g = clamp((w - 5 - 5 * i) / 17); soot(m, (mx + 0.3f + 1.2f * g) * ca, my + 0.5f + 2.8f * g, (mx + 0.3f + 1.2f * g) * sa, 0.7f + 1.4f * g, k + i + g, 0.62f * sin(PI * g)); }
         }
     }
+
+    // ------------------------------------------------------------------ Obsidian Crust
+    /** The seven parts of the crust in the pose the wearer holds now, as the game swings the limbs. */
+    private static void worn() {
+        CastSite s = SITE; PaintFigure.rest(); if (!s.caster) return;
+        float a = cos(s.step * 0.6662f) * s.stride, h = 1 - s.blow, lean = s.sneaks ? 0.5f : 0, back = s.sneaks ? 0.4f : 0; h = sin((1 - h * h * h * h) * PI) * 1.2f;
+        PaintFigure.bend(1, lean, 0, 0); PaintFigure.bend(2, s.nod - lean, -s.head, 0); PaintFigure.bend(3, back - lean - a - h, 0, 0); PaintFigure.bend(4, back - lean + a, 0, 0); PaintFigure.bend(5, 1.4f * a, 0, 0); PaintFigure.bend(6, -1.4f * a, 0, 0);
+    }
+    /** It runs down him from the shoulders, red and slow; where it has been it is black glass. With a jerk what is loose breaks off; at the end it all cracks off him from the head down. */
+    private static void crust(MagicMesh m, float t, float dur) {
+        float y1 = mix(2.0f, -0.1f, smooth(t / 9)), y2 = mix(2.05f, -0.1f, smooth((t - 3) / 9.5f)), jerk = t - 14, off = smooth((t - dur + 13) / 9);
+        if (!first) {
+            worn(); GLASS.draw(m, SITE.caster && SITE.sneaks ? -0.23f : 0, 0, 0, 0.9375f / 16, PI / 2, 0, y2, off > 0 ? mix(2.5f, -0.2f, off) : 9, 0.05f, 0xFFFFFFFF);
+            for (int k = 0, many = m.some(9, 5); k < many && t < 14; k++) {      // the streams that run down him
+                float a = k * TAU / many + 0.3f, w = (k % 3) * 0.13f, rx = 0.20f + 0.05f * sin(k * 2), rz = 0.38f, yb = Math.max(0.03f, y1 - w - 0.25f * rnd(k, 140)), yt = Math.min(1.45f - 0.12f * Math.abs(sin(a)), Math.max(yb, y2 - 0.15f)); if (yt - yb < 0.05f) continue;
+                for (int j = 0; j <= 10; j++) { float f = j / 10f, y = mix(yt, yb, f); link(rx * cos(a) * (y < 0.7f ? 0.8f : 1.1f), y, rz * sin(a) * (y < 0.7f ? 0.72f : 1) + 0.02f * sin(y * 9 + k), (0.050f + 0.028f * sin(y * 7 + k)) * (f > 0.86f ? 1.5f : 1), 0.98f - 0.5f * (1 - f), 0.15f + 0.75f * (1 - f) * (1 - f), 1); }
+                rope(m, 6, 0.8f, k * 0.3f, 0.018f);
+            }
+            glow(m, 0.1f, Math.min(1.2f, y1 + 0.2f), 0, 1, 0.40f * smooth(t / 2) * (1 - smooth((t - 9) / 5)));
+            if (t < 30) for (int i = 0; i < 7; i++) clot(m, (0.18f + 0.40f * rnd(i, 139)) * cos(i * 2.4f), 0.012f, (0.22f + 0.40f * rnd(i, 139)) * sin(i * 2.4f), (0.16f + 0.24f * rnd(i, 138)) * smooth((t - 6 - 0.4f * i) / 3), 0.95f - 0.09f * (t - 7), 1 - smooth((t - 24) / 6), i);
+        } else if (t < 26) {      // his own eyes: glass grows in from both edges of the view and breaks off with the jerk; after that nothing stands before them
+            float in = ease((t - 1) / 7), out = jerk > 0 ? jerk : 0;
+            for (int i = 0; i < 16; i++) { float s = i % 2 * 2 - 1, y = 0.95f + 0.084f * i, x = 1.55f + 0.25f * rnd(i, 141), z = s * (1.62f - (0.46f + 0.24f * rnd(i, 142)) * in * smooth((t - 1 - 0.3f * (i % 5)) / 5)) * x / 1.5f, yy = y + 0.05f * out - 0.030f * out * out; if (yy <= 0) continue;
+                PaintFigure.bend(6 + i % 2, s * (1.2f + 0.5f * rnd(i, 143)) + 0.25f * out, i * 1.7f, s * (1 + 0.7f * sin(i * 2)) + 0.3f * out); ROCK.part(m, 6 + i % 2, x + 0.05f * out, yy, z + s * 0.05f * out, (0.036f + 0.024f * rnd(i, 144)) * smooth(t / 2)); }
+            if (t < 11) for (int i = 0; i < 8; i++) { float s = i % 2 * 2 - 1, g = frac(t * 0.09f + i * 0.31f); drop(m, 1.7f, 2.45f - 1.7f * g, s * (1.05f + 0.35f * rnd(i, 145)), 0, -0.14f, 0, 0.035f, 0.95f, 1); }
+        }
+        if (jerk > 0 && jerk < 14) for (int i = 0; i < 26; i++) chip(m, i, 0.4f + (0.13f + 0.17f * rnd(i, 146)) * jerk, 0.5f + 1.2f * rnd(i, 147) + (0.12f + 0.22f * rnd(i, 148)) * jerk - 0.043f * jerk * jerk, jerk * 0.7f + i, 0.010f + 0.013f * rnd(i, 149));
+        if (off > 0) for (int i = 0; i < 34; i++) { float w = t - dur + 13 - 0.21f * i, y = 1.85f * (1 - i / 34f) + 0.05f * w - 0.040f * w * w; if (w > 0) chip(m, i, 0.34f + 0.05f * w, Math.max(0.05f, y), y < 0.05f ? 1.5f : w * 0.5f + i, (0.012f + 0.012f * rnd(i, 150)) * (1 - smooth((t - dur + 3) / 3))); }
+        if (jerk > 0 && jerk < 6) burnt(m, 0, 0.012f, 0, 1.1f, 1.1f, 0.5f * (1 - jerk / 6));
+    }
+    /** One splinter of the crust, {@code d} away from him. */
+    private static void chip(MagicMesh m, int i, float d, float y, float roll, float size) { float a = i * 2.39996f; if (y < 0.05f || near(m, d * cos(a), y, d * sin(a)) < 0.6f) return; PaintFigure.bend(6 + i % 2, roll, i, roll * 0.7f); ROCK.part(m, 6 + i % 2, d * cos(a), y, d * sin(a), size); }
 }

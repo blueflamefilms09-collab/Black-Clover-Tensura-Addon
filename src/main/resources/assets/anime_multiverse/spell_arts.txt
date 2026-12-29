@@ -390,6 +390,7 @@ molten_fist MAGMA_FX1=cast:26
 lava_flow MAGMA_FX3=hide +run@14:46
 pyroclastic_surge MAGMA_FX1=hide +run@9:32
 supervolcano MAGMA_FX3=zone*3:46
+obsidian_crust SPIRIT_AURA=zone
 ultimate_magma EARTHFAM_ZONE=hide FIRE_PILLAR=hide FLAME_EXPLOSION=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:60
 @ slash book_slash
 rending_cut SLASH_WAVE=hide MAGIC_CIRCLE=hide +run@4>:20
@@ -506,6 +507,7 @@ kunai_chains CHAIN_FX1=cast:24! MAGIC_CIRCLE_EXPLOSION=hide
 heavy_chain CHAIN_FX1=cast:14 CHAIN_FX3=zone*2.7:32
 grapple_chain CHAIN_FX1=cast:18 CHAIN_FX3=burst*1.5:18
 chain_aegis CHAIN_FX2=zone
+chain_armament CHAIN_FX3=zone
 chain_cage CHAIN_FX2=zone
 iron_chain_formation CHAIN_FX1=cast:18! CHAIN_FX2=zone CHAIN_FX3=hide
 chain_reckoning CHAIN_FX2=zone CHAIN_FX1=cast:20 CHAIN_FX3=burst*1.25:24
