@@ -15,7 +15,8 @@ final class PoisonSpells extends MagicArt {
         int from = m.quads();
         G = -1.5f; if (len < 0.6f) { wisp(m, HX, HY, HZ, 0.28f, t, dur, 8, 3, VIOL); return true; }
         switch (spell) { case BOLT -> badgers(m, t, dur, len); case CURTAIN -> curtain(m, t, dur); case NOVA -> basilisk(m, t, dur, len); case ACID -> acid(m, t, dur, len); case FRUIT -> fruit(m, t, dur, len); case NEEDLE -> needles(m, t, dur, len);
-            case SPIT -> spit(m, t, dur, len); case BURROW -> burrow(m, t, dur, len); case WITHER -> wither(m, t, dur, len); case STREAM -> stream(m, t, dur, len); default -> { return false; } } if (spell == CURTAIN) part(m, from); return true;
+            case SPIT -> spit(m, t, dur, len); case BURROW -> { G = -0.98f; burrow(m, t, dur, len); OwnEye.ahead(m, 0, len, 1.6f); }      // a dash is sent one block over the feet
+            case WITHER -> wither(m, t, dur, len); case STREAM -> stream(m, t, dur, len); default -> { return false; } } if (spell == CURTAIN) part(m, from); return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
         G = 0.02f;

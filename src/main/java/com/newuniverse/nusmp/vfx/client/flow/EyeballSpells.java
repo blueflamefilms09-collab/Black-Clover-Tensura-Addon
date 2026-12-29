@@ -27,7 +27,7 @@ final class EyeballSpells extends MagicArt {
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         G = -0.97f;
-        switch (spell) { case STRIKE -> smash(m, t, dur); case SNIPER -> scoped(m, t, dur); case ROVING -> circled(m, t, dur); case PETRIFY -> stoned(m, t, dur); case SWAP -> swapped(m, t, dur); case SHARE -> shared(m, t, dur);
+        switch (spell) { case STRIKE -> smash(m, t, dur); case SNIPER -> scoped(m, t, dur); case ROVING -> circled(m, t, dur); case PETRIFY -> stoned(m, t, dur); case SWAP -> swapped(m, t, dur); case SHARE -> { G = -1.58f; shared(m, t, dur); }
             case GUARD -> broke(m, t, dur); case EVIL -> pinned(m, t, dur); case SWARM -> nipped(m, t, dur); case VOLLEY -> volleyHit(m, t, dur); default -> { return false; } } return true;
     }
     @Override float blow(int spell, float dur) { return switch (spell) { case ULTIMATE -> dur > 220 ? 180 : -1; default -> -1; }; }
@@ -269,7 +269,7 @@ final class EyeballSpells extends MagicArt {
     private static void shared(MagicMesh m, float t, float dur) {
         float left = out(t, dur, 8), o = pop(t / 5); boolean me = own(m, 0, 0); float y = 1.55f + 0.06f * sin(t * 0.25f);
         if (!me) { orb(m, MID, 0, y, 0, 0.26f * o * left, -1, -0.2f, 0.4f * sin(t * 0.1f), t * 0.3f, 0); for (int i = 0; i < 6; i++) { float q = frac(t * 0.05f + i / 6f), a = i * TAU / 6 + t * 0.07f; gem(m, cos(a) * 0.7f * q, y - 0.25f - (y - 0.35f - G) * q, sin(a) * 0.7f * q, 0.11f * left * sin(PI * q), t + i, i % 2 == 0 ? S_LIT : S_RED); } }
-        else orb(m, TINY, 1.5f, 1.05f, -0.8f, 0.1f * o * left, -1, -0.3f, 0.5f, t * 0.3f, 0);
+        else for (int s = -1; s < 2; s += 2) { orb(m, MID, 2.6f, 0.25f + 0.05f * sin(t * 0.25f + s), s * 1.75f, 0.26f * o * left, -0.8f, -0.1f, -s * 0.6f, t * 0.3f, 0); for (int i = 0; i < 4; i++) { float q = frac(t * 0.05f + i / 4f); gem(m, 2.6f + 3.5f * q, 0.2f - 0.6f * q, s * (1.75f - 0.6f * q), 0.10f * left * sin(PI * q), t + i, i % 2 == 0 ? S_LIT : S_RED); } }      // the shared eyes float at both edges
         flat(m, 0, G + 0.04f, 0, 0.8f * o, 0.07f, 18, S_RED, t * 0.08f, left); flat(m, 0, G + 0.3f + 1.6f * clamp(t / 16), 0, 0.6f, 0.05f, 14, S_LIT, -t * 0.1f, left * (1 - clamp(t / 16)));
     }
     private static void broke(MagicMesh m, float t, float dur) { float left = out(t, dur, 4); hoop(m, 0, 0, 0, 0.2f + 0.9f * ease(t / 7), 0.1f * left, 14, S_RED, t, left); ring(m, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15f + 0.7f * ease(t / 7), 0.07f * left, 12, S_LIT, -t, left); sparks(m, 0, 0, 0, t, 10, 14, 1.4f, 6); }

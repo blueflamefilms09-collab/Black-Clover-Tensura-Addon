@@ -260,7 +260,7 @@ final class DiceSpells extends MagicArt {
     /** Critical Roll: a crimson die thrown like a blade, two cuts of light scissoring round it. */
     private void critical(MagicMesh m, float t, float dur, float len) {
         float out = 1 - smooth((t - dur + 4) / 4), fly = clamp(t / (0.55f * dur)), x = mix(2.6f, len, fly), y = 2.1f * sin(PI * fly), side = 2.3f * sin(PI * fly), spin = 13 * (1 - fly) * (1 - fly);
-        if (t < 7) for (int k = -1; k <= 1; k += 2) { float o = ease(t / 4), gone = 1 - smooth((t - 3) / 4); for (int i = 0; i <= 8; i++) { float u = (i / 8f - 0.5f) * 2 * o; m.point(2.5f + 0.3f * u * u, u * 1.35f, k * u * 1.6f, 0.16f * (1 - u * u * 0.9f) * gone, i < 3 || i > 5 ? SCARLET : SUN); } m.blade(MOON, false, 1, 0, 0, 1, -k); }
+        if (t < 7) jag(m, 2.6f, 0, 0, 0, 1, 1.5f * ease(t / 3), 1 - smooth((t - 3) / 4), SCARLET, SUN, 5);
         for (int k = -1; k <= 1; k += 2) {
             for (int i = 0; i <= 14; i++) { float u = i / 14f, bx = x + 0.6f - u * Math.min(3.8f, x - 1.3f), a = k * (u * 4.4f - t * 0.9f) + (k > 0 ? 0 : PI); float q = clamp((bx - 1.2f) / Math.max(1, len - 1.2f)); m.point(bx, 2.1f * sin(PI * q) + sin(a) * (1.4f + 0.18f * x) * sin(PI * clamp(u * 0.9f + 0.1f)), 2.3f * sin(PI * q) + cos(a) * (1.4f + 0.18f * x) * sin(PI * clamp(u * 0.9f + 0.1f)), 0.56f * sin(PI * clamp(u + 0.06f)) * out, blend(SUN, SCARLET, clamp(u * 2.2f))); }
             m.ribbon(STREAK, false, 1, -t * 0.2f);
@@ -537,19 +537,18 @@ final class DiceSpells extends MagicArt {
         m.light(0, 0.2f, 0, 1.4f, VIOLET, clamp(1 - e * 2.5f));
     }
 
+    /** A torn impact in the upright plane along sx, sz: thirteen splinters, no two alike, never a cross. */
+    private static void jag(MagicMesh m, float x, float y, float z, float sx, float sz, float r, float on, int dark, int light, int salt) {
+        if (r < 0.05f || on < 0.03f) return;
+        for (int i = 0; i < 13; i++) { float a = (i + 0.7f * rnd(i, salt)) * TAU / 13, l = r * (0.35f + 0.75f * rnd(i, salt + 1)), c = cos(a), d = sin(a);
+            FlowSolids.point3(m, x + sx * c * r * 0.1f, y + d * r * 0.1f, z + sz * c * r * 0.1f, sx * c * l, d * l * 0.85f, sz * c * l, r * (0.06f + 0.06f * rnd(i, salt + 2)) * on, 0.01f, 0.3f, 1, 4, i * 1.3f, dark, i % 3 == 0 ? SUN : light, on); }
+    }
     /** Critical Roll lands: two cuts cross through the foe; a natural twenty (sent stronger) throws the golden die up over a starburst. */
     private void criticalCut(MagicMesh m, float t, float dur, float p) {
         boolean crit = p > 0.7f; float e = clamp(t / dur), left = 1 - smooth((e - 0.6f) / 0.4f), R = crit ? 3.2f : 2.5f;
-        for (int k = -1; k <= 1; k += 2) {
-            float g = clamp((t - (k < 0 ? 0 : 2.5f)) / 5);
-            if (g <= 0) continue;
-            float head = -1 + 2.2f * ease(g), nx = m.eye(0), nz = m.eye(2), l = Math.max(0.1f, (float) Math.sqrt(nx * nx + nz * nz)), sx = -nz / l, sz = nx / l; nx /= l; nz /= l;
-            for (int layer = 0; layer < 3; layer++) {
-                for (int i = 0; i <= 12; i++) { float u = mix(-1.15f, Math.min(1.15f, head * 1.15f), i / 12f), w = Math.max(0, 1 - u * u / 1.33f), o = 0.55f + 0.04f * layer;
-                    m.point(sx * u * R * k + nx * o, 0.35f - u * R * 0.72f, sz * u * R * k + nz * o, (layer == 0 ? 0.55f : layer == 1 ? 0.2f : 0.07f) * w * w * left, layer == 0 ? alpha(crit ? GOLD : SCARLET, 0.6f * left) : layer == 1 ? (crit ? DEEP : SCARLET) : WHITE); }
-                if (layer == 0) m.ribbon(SOFT, false, 1, 0); else m.ribbon(MOON, false, 1, 0);
-            }
-        }
+        float nx = m.eye(0), nz = m.eye(2), l = Math.max(0.1f, (float) Math.sqrt(nx * nx + nz * nz)), g = clamp(t / 4), h = clamp((t - 2.5f) / 4); nx /= l; nz /= l;
+        jag(m, nx * 0.5f, 0.35f, nz * 0.5f, -nz, nx, R * ease(g), left, crit ? DEEP : WINE, crit ? GOLD : SCARLET, 3);
+        jag(m, nx * 0.6f, 0.35f, nz * 0.6f, -nz, nx, R * 0.6f * ease(h), left, crit ? GOLD : SCARLET, SUN, 8);
         for (int i = 0, n = m.some(10, 6); i < n; i++) { float a = i * 2.4f, q = R * ease(e * 2); point3(m, cos(a) * q, 0.3f + sin(a * 1.7f) * q * 0.6f, sin(a) * q, cos(a), sin(a * 1.7f) * 0.6f, sin(a), 0.09f * left, 0.08f, 0.3f, 1, 4, a + t * 0.4f, crit ? AMBER : WINE, crit ? SUN : SCARLET, left); }
         m.wave(0, -0.85f, 0, 0, 1, 0, R, e, crit ? GOLD : SCARLET);
         if (crit) {

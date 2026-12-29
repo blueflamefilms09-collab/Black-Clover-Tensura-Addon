@@ -144,7 +144,7 @@ final class RockSpells extends MagicArt {
             case 6 -> barrage(m, t, dur, len);
             case 7 -> gravel(m, t, dur, len);
             case 8 -> flint(m, t, dur, len);
-            case 9 -> skate(m, t, dur, len);
+            case 9 -> { int q = m.quads(); skate(m, t, dur, len); OwnEye.ahead(m, q, len, 1.6f); }
             case 11 -> roller(m, t, dur, len);
             default -> { return false; }
         }
@@ -301,7 +301,7 @@ final class RockSpells extends MagicArt {
 
     /** Rockslide Skate: a sheet of rock tears loose and rushes along the ground with a curled lip, throwing a wake of broken plates to both sides. */
     private static void skate(MagicMesh m, float t, float dur, float len) {
-        final float G = -1.02f;                                                                  // its line is sent one block over the feet
+        final float G = -1.02f; boolean me = OwnEye.arrived(m, len);                                                                  // its line is sent one block over the feet
         float go = smooth(t / 10) * 0.6f + 0.4f * clamp(t / 10), x = 0.6f + (len - 0.6f) * go, left = 1 - smooth((t - dur + 7) / 7), up = ease(t / 2);
         for (int i = 0, n = m.some(10, 6); i < n; i++) {                                         // the wake, two rows of tipped plates
             float at = 0.5f + i * (len - 0.5f) / n; if (at > x - 0.5f) continue;
@@ -309,7 +309,7 @@ final class RockSpells extends MagicArt {
             for (int s = -1; s <= 1; s += 2) {
                 float z = s * (1.0f + 0.65f * age + 0.2f * rnd(i, s + 3));
                 block(m, i % 2 == 0 ? STONE : COBBLE, at, G - 0.1f + 0.34f * fall, z, 0.42f, 0.11f, 0.36f, -s * PI / 2 + 0.3f * rnd(i, 5), 0.85f * fall, i * 3 + s, fall);
-                if (i % 2 == 0) dust(m, at, G + 0.35f, z * 1.25f, 0.45f + 0.5f * age, 0.8f * left * fall, i + s * 7, t, G);
+                if (i % 2 == 0 && !me) dust(m, at, G + 0.35f, z * 1.25f, 0.45f + 0.5f * age, 0.8f * left * fall, i + s * 7, t, G);
             }
             if (i % 2 == 1) rock(m, LUMP, at, G + 0.2f * fall, 0.3f * (i % 4 - 2), 0.5f * fall, i, i * 2, i, WHITE);
             float hop = sin(PI * clamp((x - at) / 4.5f));                                        // rubble thrown up in two standing waves
@@ -326,7 +326,8 @@ final class RockSpells extends MagicArt {
             rock(m, CRAG, x + 1.05f * cos(a), lift - 0.25f - 0.1f * Math.abs(i), sin(a) * 1.3f, 0.52f * up * fade, a * 0.5f, i, -0.95f, WHITE);
         }
         for (int i = 0, n = m.some(6, 3); i < n; i++) { float f = frac(t * 0.13f + i / 6f); rock(m, bit(i), x - 0.2f - 1.8f * f, G + 0.3f + 1.5f * sin(PI * f), (i % 2 == 0 ? 1 : -1) * (0.9f + f), 0.24f * fade, t + i, i, t, WHITE); }
-        for (int s = -1; s <= 1; s += 2) thread(m, Math.max(0.3f, x - 3.5f), G + 0.1f, s * 1.1f, x + 0.4f, G + 0.25f, s * 1.05f, 0.06f, up * fade * (1 - smooth((t - 9) / 5)));
+        for (int s = -1; s <= 1 && !me; s += 2) thread(m, Math.max(0.3f, x - 3.5f), G + 0.1f, s * 1.1f, x + 0.4f, G + 0.25f, s * 1.05f, 0.06f, up * fade * (1 - smooth((t - 9) / 5)));
+        if (me) return;                                                                         // flat clouds are turned to the eye: moved ahead they would stand slanted
         dust(m, x + 0.9f, G + 0.35f, 0.9f, 0.6f, 0.6f * fade, 61, t, G); dust(m, x + 0.9f, G + 0.35f, -0.9f, 0.6f, 0.6f * fade, 62, t, G);
     }
 

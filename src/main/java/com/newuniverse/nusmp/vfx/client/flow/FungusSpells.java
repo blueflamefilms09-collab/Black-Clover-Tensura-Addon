@@ -81,7 +81,7 @@ final class FungusSpells extends MagicArt {
             if (x > 0 && Math.abs(z) < x * 0.28f) for (int k = 3; k < 12; k++) m.pos[i + k] = m.pos[i + k % 3]; }
     }
     private static final PaintFigure RED = fg("red"), BROWN = fg("brown"), TAN = fg("tan"), GLOW = fg("glow"), DEATH = fg("death"), HEAVY = fg("heavy"), TALK = fg("talk"), RUNNER = fg("runner"),
-        GIANT = fg("giant"), PUFF = fg("puff"), FLAP = fg("flap"), POD = fg("pod"), SHELF = fg("shelf"), SKULL = fg("skull"), MOREL = fg("morel");
+        GIANT = fg("giant"), PUFF = fg("puff"), FLAP = fg("flap"), POD = fg("pod"), SHELF = fg("shelf"), MOREL = fg("morel");
     private static PaintFigure fg(String n) { return new PaintFigure("fungus_" + n, KIT); }
     /** How tall each figure is, in its own units. */
     private static final float RED_H = 19.5f, BROWN_H = 15, TAN_H = 16.2f, GLOW_H = 16.6f, DEATH_H = 22, HEAVY_H = 23.4f, TALK_H = 22.4f, GIANT_H = 40.8f, MOREL_H = 25.2f;
@@ -311,11 +311,11 @@ final class FungusSpells extends MagicArt {
         for (int i = 0; i < 4; i++) { float a = i * TAU / 4 + 0.6f, e = t - i * 2; if (e < 0) continue; float x = cos(a) * 1.1f, z = sin(a) * 1.1f, y = 0.2f * (i % 2); puff(m, x, y, z, 0.3f + 0.5f * ease(e / 7), i + 2, left * (1.2f - e / 16f), i % 2 == 0 ? PALE : VENOM);
             for (int k = 0; k < 4; k++) fig(m, FLAP, x + cos(k * PI / 2) * e * 0.08f, y - e * e * 0.003f, z + sin(k * PI / 2) * e * 0.08f, 0.018f * (1 - smooth((e - 8) / 8)), PI / 2 - k * PI / 2, e * 0.2f, left); }
     }
-    /** Deathcap Garden: white death caps in a sick green haze, little skulls in what they breathe out. */
+    /** Deathcap Garden: white death caps in a sick green haze that they breathe out. */
     private static void deathGarden(MagicMesh m, float t, float dur, float r) {
         float left = 1 - smooth((t - dur + 14) / 14); web(m, 0, 0, r * 1.05f, ease(t / 14), 13, 0.15f, left, PLUM, 23);
         for (int i = 0; i < 9; i++) { float d = i == 0 ? 0.8f : r * (i < 5 ? 0.45f : 0.85f), a = i * 2.4f, x = cos(a) * d, z = sin(a) * d; grow(m, DEATH, DEATH_H, x, z, 0.9f + 0.6f * rnd(i, 1), atanYaw(-x, -z), t - 2 - i * 2, left, i);
-            if (i % 2 == 0 && t > 20) { float q = frac(t * 0.022f + rnd(i, 2)); fig(m, SKULL, x, G + 1.6f + 1.2f * q, z, 0.035f * sin(PI * q), t * 0.06f + i, 0, left * clear(m, x, G + 2, z, 0.8f)); puff(m, x, G + 1.45f + 1.2f * q, z, 0.3f, i, (1 - q) * left, VENOM); } }
+            if (i % 2 == 0 && t > 20) { float q = frac(t * 0.022f + rnd(i, 2)); puff(m, x, G + 1.45f + 1.2f * q, z, 0.3f, i, (1 - q) * left, VENOM); } }
         for (int i = 0, k = m.some(36, 24); i < k; i++) { float a = i * 2.4f - t * 0.018f, d = r * (float) Math.sqrt((i + 0.5f) / k); puff(m, cos(a) * d, G + 0.2f, sin(a) * d, 0.55f, i, left * ease((t - d * 2) / 10) * 0.8f, i % 3 == 0 ? PLUM : VENOM); }
         motes(m, 0, G, 0, r, 2.0f, 0.07f, 22, 23, t, left, VENOM);
     }

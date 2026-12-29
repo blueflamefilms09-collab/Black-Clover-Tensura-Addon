@@ -101,7 +101,7 @@ final class ButohSpells extends MagicArt {
             case EBB: ebb(m, t, dur, len, p); return true;
             case DEFLECT: deflect(m, t, dur, len, p); return true;
             case SWAY: sway(m, t, dur, len, p); return true;
-            case MIRROR: mirrorStep(m, t, dur, len, p); return true;
+            case MIRROR: { int q = m.quads(); mirrorStep(m, t, dur, len, p); OwnEye.ahead(m, q, len, 7 - len); return true; }      // the glass stands 5.5 blocks before who stepped through it
             case SERPENT: serpentArm(m, t, dur, len, p); return true;
             default: return false;
         }
