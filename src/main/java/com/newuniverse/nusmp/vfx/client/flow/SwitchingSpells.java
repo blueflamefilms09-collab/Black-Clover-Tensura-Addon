@@ -20,10 +20,10 @@ final class SwitchingSpells extends MagicArt {
     @Override float blow(int spell, float dur) { return spell == ULTIMATE && dur > 180 ? 130 : -1; }
 
     @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) {
-        n = 0; switch (spell) { case BOLT -> bolt(m, t, dur, len); case CUT -> cut(m, t, dur, len); case BLINK -> blink(m, t, dur, len); case AILMENT -> ailment(m, t, dur, len); case BARRAGE -> barrage(m, t, dur, len); case FIELD, DOMAIN, UPDOWN, TANGLE, FOES -> hands(m, t, dur); default -> { return false; } } return true;
+        n = 0; switch (spell) { case BOLT -> bolt(m, t, dur, len); case CUT -> cut(m, t, dur, len); case BLINK -> blink(m, t, dur, len); case AILMENT -> { ailment(m, t, dur, len); OwnEye.out(m, 0, -1.5f); } case BARRAGE -> barrage(m, t, dur, len); case FIELD, DOMAIN, UPDOWN, TANGLE, FOES -> hands(m, t, dur); default -> { return false; } } return true;
     }
     @Override boolean zone(MagicMesh m, int spell, float t, float dur, float r) {
-        n = 0; switch (spell) { case FIELD -> field(m, t, dur, r); case DOMAIN -> domain(m, t, dur, r); case GUARD -> guard(m, t, dur); case PULSE -> pulse(m, t, dur, r); case AGGRO -> glare(m, t, dur, r); case FOES -> foes(m, t, dur, r); case UPDOWN -> upDown(m, t, dur, r); case TANGLE -> tangle(m, t, dur, r); case REVERSAL -> reversal(m, t, dur, r); case ULTIMATE -> total(m, t, dur, r); default -> { return false; } } return true;
+        n = 0; switch (spell) { case FIELD -> field(m, t, dur, r); case DOMAIN -> domain(m, t, dur, r); case GUARD -> { guard(m, t, dur); OwnEye.calm(m, t, dur); } case PULSE -> pulse(m, t, dur, r); case AGGRO -> glare(m, t, dur, r); case FOES -> foes(m, t, dur, r); case UPDOWN -> upDown(m, t, dur, r); case TANGLE -> tangle(m, t, dur, r); case REVERSAL -> reversal(m, t, dur, r); case ULTIMATE -> total(m, t, dur, r); default -> { return false; } } return true;
     }
     @Override boolean burst(MagicMesh m, int spell, float t, float dur, float p) {
         n = 0; switch (spell) { case BOLT -> struck(m, t, dur, p); case SWAP -> swap(m, t, dur, p); case AGGRO -> anger(m, t, dur, p); case FOES -> traded(m, t, dur, p); case BARRAGE -> cardHit(m, t, dur, p); case REVERSAL -> turned(m, t, dur, p); default -> { return false; } } return true;
