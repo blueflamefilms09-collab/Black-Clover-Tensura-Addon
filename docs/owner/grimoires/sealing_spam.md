@@ -26,7 +26,7 @@ What a seal does: the player cannot cast any grimoire spell and gets "Your grimo
 **The two worst together:** Seal for 5 seconds, Stamp for 2, about one second free, then again.
 
 **Four more things that were found**
-- A short seal **replaces** a long one: a Stamp right after a Trinity Seal shortens it from 6 to 2 seconds. That is a mistake.
+- A short seal **replaces** a long one: a Stamp right after a Trinity Seal shortens it from 6 to 2 seconds. That was a mistake; fixed: the seal that ends later stays (`ManaLaw.seal`).
 - A player with 300 health or more counts as a boss, so a very strong player is shut for 1 second only. The problem above hits weaker players.
 - **Key Magic is even worse than Sealing:** Janus Baptism shuts a player for 5 seconds and can be cast every 5 seconds. One page is enough to shut somebody the whole time, and it also stops the player's other skills.
 - Other pages can shut a grimoire too: Locked Domain (Key Magic: as long as you stand in it, 7 s), and Iron Chain Formation (Chain Magic, has the 12 s pause). A rule should count for all of them.

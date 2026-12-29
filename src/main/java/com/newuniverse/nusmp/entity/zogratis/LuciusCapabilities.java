@@ -143,8 +143,7 @@ public final class LuciusCapabilities {
     public static void interruptCast(ServerPlayer p, int ticks) {
         long now = p.level().getGameTime(), until = now + Math.max(1, ticks);
         INTERRUPT_UNTIL.put(p.getUUID(), until);
-        var data = p.getPersistentData();
-        if (data.getLong(SpellSeal.SEALED_FLAG) < until) data.putLong(SpellSeal.SEALED_FLAG, until);
+        ManaLaw.seal(p, until);
         if (ManaLaw.zoneActive(p)) ManaLaw.toggleZone(p);
         p.stopUsingItem();
         CounterRules.ChannelWatch w = WATCH.get(p.getUUID());

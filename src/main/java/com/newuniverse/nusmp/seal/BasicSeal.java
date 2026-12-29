@@ -84,7 +84,7 @@ public record BasicSeal(int shape, int tint, int orbs) {
                 t.addEffect(new MobEffectInstance(MobEffects.JUMP, dur, 128, false, false));
             }
             case 1 -> {                                                   // rings: silences
-                if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", until);
+                if (t instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(t, until);
                 else t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, dur, 1));
             }
             default -> EnergyBridge.drain(t, null, (0.08 + 0.04 * orbs) * (boss ? 0.3 : 1.0));   // star: drains mana

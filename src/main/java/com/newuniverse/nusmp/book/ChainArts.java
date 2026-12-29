@@ -207,7 +207,7 @@ final class ChainArts {
         slow(t, ticks, 9);
         t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 1));
         EnergyBridge.effect(t, "silence", ticks, 0);
-        if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", t.level().getGameTime() + ticks);
+        if (t instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(t, t.level().getGameTime() + ticks);
         Nullification.jamAll(t, Math.max(1, ticks / 20), 0.6f);
         b.hurt(i, p, t, mode, 10f);
         SpellRuntime.zone(p.serverLevel(), ticks, 4, age -> {

@@ -144,7 +144,7 @@ public final class WikiSpells {
         if (!GrimoireBook.control(p)) return false;
         int ticks = BalanceLaw.controlTicks(t, 70);
         root(t, 70);
-        if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", t.level().getGameTime() + ticks);
+        if (t instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(t, t.level().getGameTime() + ticks);
         b.hurt(i, p, t, mode, 5f);
         b.castCircle(p, 0.8f);
         b.vfx(p, VfxShape.SEAL_CHAINS, com.newuniverse.nusmp.seal.SealColor.of(p).argb(), t.position().add(0, t.getBbHeight() / 2, 0), t.position(), ticks, Math.max(0.8f, t.getBbHeight() / 1.8f));
@@ -160,7 +160,7 @@ public final class WikiSpells {
         SpellRuntime.later(p.serverLevel(), 24, () -> {
             if (!t.isAlive()) return;
             drainMana(t, BalanceLaw.isBoss(t) ? 0.1 : 0.3);
-            if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", t.level().getGameTime() + (BalanceLaw.isBoss(t) ? 20 : 120));
+            if (t instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(t, t.level().getGameTime() + (BalanceLaw.isBoss(t) ? 20 : 120));
             t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 1));
             b.hurt(i, p, t, mode, 14f);
         });
