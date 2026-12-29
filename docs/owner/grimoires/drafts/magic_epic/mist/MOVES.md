@@ -8,7 +8,7 @@
 ## concealing_fog
 0-4 both arms swing up and out from the hips, palms up. 4-10 R stays up, L sinks. Free after that; the shadows throw out an arm by themselves.
 ## mist_bullets
-0-2 R stretched to the foe, palm open, L holds the right wrist. 2, 4, 6 (each bullet) R kicks back 8 degrees. 10 R sinks.
+0-1 R stretched out, palm up, fingers slowly closing while the fog runs in. 1 R turns to the foe. 1, 2.5, 4, 5.5 (each shell) R kicks back 8 degrees. 10 R sinks.
 ## mist_ambush
 0-1 crouch, body 35 degrees forward, both arms back. 1-5 the dash, R drawn behind the left shoulder. 4-7 R rakes from upper left to lower right, fingers spread, body turns with it 60 degrees. 8-14 low stance with the back to the foe, R hangs out to the side; then up.
 ## mist_veil
@@ -22,12 +22,12 @@
 ## rolling_fog
 0-2 both hands low before the body, palms up. 2-6 both hands push forward and roll over each other, knees bend 15 degrees. 14 (it slaps down) both palms down. 18 up.
 ## chilling_haze
-0-3 shoulders up, arms crossed, breathing in. 3-6 both arms fall open to the sides, palms down. 6-20 still, head low.
+0-3 shoulders up, one deep breath. 3-12 both arms hang and open a little, palms to the ground, the head sinks: the cold runs off the shoulders. 20 up.
 ## vapor_lance
 0-2 R drawn back beside the hip, L stretched to the foe. 2-4 R thrust, body turns 40 degrees. 7 (hit) R opens. 12 back.
 ## morning_mist
-0-12 both arms rise slowly from the sides to shoulder height, palms up, head back 15 degrees. 12-40 still. 40-50 sink.
+0-9 both hands low, palms down, spread slowly to the sides as if smoothing a cloth. 9-40 still, face to the light. 40-50 hands sink.
 ## mist_cloak
-0-6 R draws the cloak from the left hip over the shoulder, head bows. 6-9 crouch 15 degrees. 9 on: free, unseen.
+0-7 both hands reach back over the shoulders and draw the hood up. 7-22 arms cross before the chest, head bowed, while the body goes. 22 on: free, unseen.
 ## steam_ball
 0-2 both hands press the ball before the chest. 2-4 both push out. 10 sink.

@@ -1,3 +1,10 @@
 bubble_refresher BUBBLE_FX2=front:160 BUBBLE_FX3=hide
 great_bubble +cast*1:18 BUBBLE_FX2=zone:70 BUBBLE_FX3=burst:30
 ultimate_bubble BUBBLE_FX2=zone BUBBLE_FX3=burst
+bubble_strike BUBBLE_FX1=cast:24 MAGIC_CIRCLE_EXPLOSION=hide
+bubble_barrage BUBBLE_FX1=hide +cast@20:26
+foam_blind BUBBLE_FX1=cast:30
+bubble_trap BUBBLE_FX1=cast:12 BUBBLE_FX2=zone BUBBLE_FX3=burst:22
+bubble_burst BUBBLE_FX2=zone:16 BUBBLE_FX3=burst
+bubble_ride BUBBLE_FX3=burst:22 BUBBLE_FX1=cast:16 +front:60
+bubble_barrier BUBBLE_FX2=front:200 BUBBLE_FX3=burst

@@ -13,7 +13,8 @@
 - ultimate_mist: the giant now stands 1.32 times the radius away, beyond the edge of the field, so that its hood fits into the view. Check that the drawing is not cut off at that distance.
 - mist_step: the fog figure stands where the dash began for about 3.5 ticks; it has the caster's outline, not their skin. In the film the caster vanishes at the start only by the dash itself.
 - morning_mist, mist_cloak: need the direction the caster looks in (front). The torn rim of the hood stays where it was cast: if the caster turns while it closes, they look out of its side.
-- mist_cloak: drawn for 44 ticks at radius 1.6; the caster should be unseen from tick 9 on (server: invisible 60).
+- mist_cloak: drawn for 44 ticks at radius 1.6. The caster should fade from the feet up between ticks 8 and 22 (the film shows it so). The server makes them invisible at once (60 ticks): without a fade in the game only the cloak is seen, standing empty.
 - morning_mist: filmed with radius 6.
-- chilling_haze: the drawing wants 26 ticks.
+- chilling_haze: the drawing wants 28 ticks. The breath at the foes' mouths is its own small effect (burst, 25 ticks, one for each foe hit, +x = where the foe looks): the server sends nothing there today, it has to be added.
 - steam_ball: a Tensura projectile that sends no shape. The row draws it along the crosshair at 1.4 blocks a tick; if the real ball curves or hits earlier, the two part. The original ball would have to be hidden in the game.
+- mist_bullets, dew_needles: the whole volley is now ONE drawing (shared gathering, shells of different size and winding). The server sends one shape for each projectile: these must be hidden and one sent along the crosshair (rows.txt: hide +cast). Drawn: mist_bullets leave at 0, 1.5, 3, 4.5 ticks and all strike the point on the crosshair; the real ones leave together in a narrow fan and home on several foes, so drawing and hit can part by up to 4 ticks or by some blocks. dew_needles follow the server's fan (0.12 to the side for each block).

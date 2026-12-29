@@ -1,0 +1,7 @@
+from ed import edit
+edit('plain.part',[
+('0.37675f + 0.0585f * fold(i * 0.2f)','0.37675f + fold(i * 0.4f)'),
+('1.3f + 1.5f * rnd(i, 443), 0.24f + 0.20f * rnd(i, 444)','1.6f + 1.5f * rnd(i, 443), 0.36f + 0.26f * rnd(i, 444)'),
+('(0.52f + 0.16f * rnd(i, 445))','(0.62f + 0.14f * rnd(i, 445))'),
+('puff(m, -0.02f, 1.76f, 0, 0.30f, NIGHT, 0.9f','puff(m, 0.08f, 1.74f, 0, 0.36f, NIGHT, 0.9f'),
+])

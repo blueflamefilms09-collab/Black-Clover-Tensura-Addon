@@ -8,3 +8,11 @@
 - The blows come at 0, 10 and 20 ticks after the release; the vault tears at 22.
 - All closed spaces are the finished dome (Dome.glass), recoloured, with the soap film drawn just inside it.
 - The scallop is drawn in code (its shape is a formula), painted sheet tex/magic_kit_draft.png. It is not a Blender model.
+- The soap film on the dome is drawn anew: its bands follow the outline as the watcher sees it, so it turns with them (nothing to wire).
+- bubble_strike: 1.6 blocks a tick for 22.4 blocks, like the real bolt; it pierces, so the drawn pop comes only at the end of its way. If the bolt hits a wall earlier the drawing flies on: hide it there, or send the pop where it stopped.
+- bubble_barrage: the five bubbles and the hoop are ONE drawing; the server sends one shape for each: hide those, send one along the crosshair for 20 blocks (rows.txt). They leave 1.15 ticks apart, the real ones together: up to 4.6 ticks late.
+- foam_blind: 30 ticks wanted (server 14, old row 24). The lather does not know where foes stand, it strikes the whole fan.
+- bubble_trap: throw 12 ticks, the dome shuts from tick 7 on and is shut at 13; the foe floats by the server's levitation. Radius from the server (1.2 and up).
+- bubble_burst: FX2 (16 ticks) and FX3 (26 ticks) start together; the FX3 of 16 ticks is the second pop. The first FX3 is sent at ground height, the drawing takes a burst's ground as 1 below its middle: send it 1 higher. The hit is at tick 0 on the server, the bubble tears at 3.6.
+- bubble_ride: the zone of 60 ticks must follow the caster at the feet and be turned with them (front). FX1 is sent 1 above the feet. BUBBLE_FX3 is taken as sent at ground height + 1.
+- bubble_barrier: front, because the pearly rim for the caster's own eyes lies before them. The drawing always shows four pearls; it is not told how many skins are left. The small burst (16 ticks) comes from the damage hook outside a cast: it needs the page name, else the old look stays.

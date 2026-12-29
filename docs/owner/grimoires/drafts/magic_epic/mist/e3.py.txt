@@ -1,0 +1,12 @@
+from ed import edit
+edit('plain.part',[
+('0.37675f + fold(i * 0.4f), 0.10f + 0.06f * j','0.5f, 0.5f'),
+('q = (o == 0 ? 0.43f : 0.40f) * (1 + 0.05f * sin(a * 3 + j))','q = (o == 0 ? 0.40f : 0.43f) * (1 + 0.04f * sin(a * 3 + j) + 0.07f * Math.abs(sin(2 * a)))'),
+('x = 0.02f + back * q * 1.12f - 0.30f * lost','x = 0.04f + back * q * 1.12f - 0.16f * (1 - ring) - 0.30f * lost'),
+('smooth(0.5f + 0.5f * sin(a) - 0.2f * j / 6f)), (o == 0 ? 0.9f : 0.80f)','clamp(0.45f + 0.4f * sin(a) + 0.22f * sin(a * 5 + j * 0.9f)))), (o == 0 ? 0.85f : j == 6 ? 0.25f : 0.55f)') if False else ('smooth(0.5f + 0.5f * sin(a) - 0.2f * j / 6f)), (o == 0 ? 0.9f : 0.80f)','clamp(0.45f + 0.4f * sin(a) + 0.22f * sin(a * 5 + j * 0.9f))), (o == 0 ? 0.85f : 0.55f)'),
+('cape(m, 1.52f, 1.38f, 0.07f, 1.95f, SLATE, COLD, t, on, lost, 0.92f); cape(m, 1.54f, 1.22f, 0.02f, 1.75f, COLD, PALE, t + 4, on, lost, 0.88f); cape(m, 1.57f, 0.52f, 0.10f, 2.35f, PALE, COLD, t + 9, on, lost, 0.95f);','cape(m, 1.52f, 1.38f, 0.07f, 1.95f, SLATE, COLD, t, on, lost, 0.80f); cape(m, 1.54f, 1.22f, 0.02f, 1.75f, COLD, PALE, t + 4, on, lost, 0.74f); cape(m, 1.57f, 0.52f, 0.10f, 2.35f, PALE, COLD, t + 9, on, lost, 0.80f);'),
+('i < 22 && !me; i++) { float f = frac(t * 0.045f','i < 40 && !me; i++) { float f = frac(t * 0.045f'),
+('haze(m, -0.5f - 1.7f * f, 0.30f + 0.75f','haze(m, -0.42f - 1.9f * f, 0.25f + 1.05f'),
+('i < 13; i++) { float a = TAU * (i + 0.6f * rnd(i, salt + 371)) / 13','i < 10; i++) { float a = TAU * (i + 0.8f * rnd(i, salt + 371)) / 10'),
+('s * (0.55f + 0.75f * rnd(i, salt + 373))','s * (0.35f + 1.05f * rnd(i, salt + 373))'),('s * 0.20f * (j == 3','s * 0.30f * (j == 3'),
+])

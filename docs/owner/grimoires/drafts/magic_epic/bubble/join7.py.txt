@@ -1,0 +1,13 @@
+import sys,re; sys.path.insert(0,'../hq_mist')
+from ed import edit
+f='HqBubble.java'; s=open(f).read(); a='    // ------------------------------------------------------------------ what the plain pages share'
+new=open('seven.part').read()
+if a in s: s=s[:s.index(a)-1]+new+'}\n'
+else:
+    s=s.rstrip(); assert s.endswith('}'); s=s[:-1]+new+'}\n'
+    s=s.replace('"ultimate_bubble"};','"ultimate_bubble", "bubble_strike", "bubble_barrage", "foam_blind", "bubble_trap", "bubble_burst", "bubble_ride", "bubble_barrier"};')
+    s=s.replace('inward(m, t, dur, r * 15 / 7); } default','inward(m, t, dur, r * 15 / 7); } case 6 -> trap(m, t, dur, r); case 7 -> swell(m, t, dur, r); case 8 -> ride(m, t, dur, r); case 9 -> barrier(m, t, dur, r); default')
+    s=s.replace('if (spell != 1) return false; blown(m, t, dur, len); return true;','switch (spell) { case 1 -> blown(m, t, dur, len); case 3 -> strike(m, t, dur, len); case 4 -> barrage(m, t, dur, len); case 5 -> foam(m, t, dur, len); case 6 -> toss(m, t, dur, len); case 8 -> trail(m, t, dur, len); default -> { return false; } } return true;')
+    s=s.replace('case 2 -> release(m, t, dur, p * 10 / 3); default','case 2 -> release(m, t, dur, p * 10 / 3); case 6 -> sprung(m, t, dur, p); case 7 -> { if (dur > 20) geyser(m, t, dur, p); else again(m, t, dur, p); } case 8 -> leap(m, t, dur, p); case 9 -> { if (dur > 19) raise(m, t, dur, p); else taken(m, t, dur, p); } default')
+    s=s.replace('0.62f * f + flow','(0.52f + 0.024f * Math.min(r, 18)) * f + flow')
+open(f,'w').write(s)

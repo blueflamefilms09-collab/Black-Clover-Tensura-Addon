@@ -9,6 +9,7 @@ Mild, avoids fighting, loyal. Three-leaf grimoire. Bubble Magic comes from Water
 | bubble_refresher (drawn) | Paplo | the one spell known |
 | great_bubble (drawn) | original, strong | the biggest attack: closes round a crowd |
 | ultimate_bubble (drawn) | original, ultimate | |
-| bubble_bath, bubble_skin, rainbow_cocoon, bubble_barrier | could be Paplo's (healing, guarding) | original |
-| bubble_strike, bubble_barrage, foam_blind, bubble_trap, bubble_burst, bubble_mines, bubble_ride, soap_slide, bubble_whirl | basic | original |
+| bubble_bath, bubble_skin, rainbow_cocoon, bubble_barrier (drawn, mother of pearl) | could be Paplo's (healing, guarding) | original |
+| bubble_strike, bubble_barrage, foam_blind, bubble_trap, bubble_burst, bubble_ride (drawn) | basic | original, own ideas: a bubble with three skins; a hoop one punches through; lather; a bunch of balloons; a blister that becomes a geyser; a bubble one rides |
+| bubble_mines, soap_slide, bubble_whirl | basic | original |
 Unknown: the look and colour of the shell in the series, Paplo's gesture.

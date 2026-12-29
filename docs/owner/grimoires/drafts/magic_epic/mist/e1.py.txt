@@ -1,0 +1,72 @@
+from ed import edit
+exec(open('new2.py').read().split("swap('bullet.part'")[0])
+edit('bullet.part',[
+('clamp((t + 1.5f) / 7.5f), far','clamp((t + 0.6f) / 8.5f), far'),
+('n = m.some(16, 9); i < n && t < 8','n = m.some(18, 9); i < n && t < 8.5f'),
+('(0.75f + 0.16f * q) * (1 - 0.6f * up), (0.16f + 0.03f * q) * (1 + up)','(0.95f + 0.18f * q) * (1 - 0.6f * up), (0.24f + 0.05f * q) * (1 + 0.6f * up)'),
+('0.56f * smooth(t + 0.6f) * smooth(q * 2) * (1 - smooth(k * 4 - 3))','0.66f * smooth(t + 0.6f) * smooth(q * 2) * (1 - smooth(k * 4 - 3))'),
+('s = 0.36f *','s = 0.44f *'),
+('puff(m, x, y, z, s * 2.1f, SLATE, 0.62f); puff(m, x, y, z, s * 1.3f, NIGHT, 1);','puff(m, x, y, z, s * 2.6f, SLATE, 0.66f); puff(m, x, y, z, s * 1.4f, NIGHT, 1); for (int i = 0; i < 6; i++) { float a = way * (t * 0.9f) + i * 1.05f; puff(m, x - 0.2f * i * s, y + sin(a) * s * 0.95f, z + cos(a) * s * 0.95f, s * 0.85f, i % 3 == 0 ? COLD : i % 3 == 1 ? PALE : WHITE, 0.55f); }'),
+('0.5f + 0.09f * age, 0.16f + 0.02f * age','0.75f + 0.12f * age, 0.24f + 0.035f * age'),
+('0.50f * (1 - smooth(age / 8))','0.66f * (1 - smooth(age / 8))'),
+('0.85f + 0.55f * FOUR','1.05f + 0.60f * FOUR'),
+])
+s=open('bullet.part').read(); i=s.index('        for (int o = 0; o < 2; o++) { for (int i = 0; i <= 20; i++)'); j=s.index('\n',i)
+s=s[:i]+'''        for (int i = 0; i < 20; i++) { float a = TAU * i / 20, w = q * (1 + 0.09f * sin(a * 3 + salt * 2)), c = cos(a), v = sin(a); puff(m, x + (ux * c + vx * v) * w, y + vy * v * w, z + (uz * c + vz * v) * w, wide * (0.46f + 0.18f * e), v < -0.2f ? DUSK : v < 0.4f ? SLATE : COLD, 0.72f * go); puff(m, x + (ux * c + vx * v) * w * 0.9f, y + vy * v * w * 0.9f + 0.1f, z + (uz * c + vz * v) * w * 0.9f, wide * (0.25f + 0.12f * e), i % 3 == 0 ? PALE : WHITE, 0.80f * go); }
+        if (k < 0.3f) { puff(m, x - 0.2f, y, z, wide * 0.9f, WHITE, 0.95f * (1 - k * 3.3f)); puff(m, x - 0.25f, y, z, wide * 0.45f, 0xFFFFFFFF, 1 - k * 3.3f); }'''+s[j:]
+open('bullet.part','w').write(s)
+edit('plain.part',[
+('{2.6f, 0.95f, -1.35f, 2.2f, 0, 0.06f, -0.12f, 2.1f, -0.50f, 0.95f, 1.2f, 1.3f, 0, 0, 3.0f, 0.35f, 2.05f, 1.7f, 2.4f, 0.06f, 0.12f}','{2.9f, 0.80f, -1.45f, 3.4f, 0, 0.06f, -0.12f, 2.4f, -0.45f, 0.90f, 1.9f, 1.3f, 0, 0, 3.4f, 0.30f, 2.0f, 2.6f, 2.4f, 0.06f, 0.12f}'),
+('w = 0.165f * (0.8f + 0.12f * full)','w = 0.13f * (0.8f + 0.12f * full)'),
+('else body(m, 9, 8, 1, 0.1f, 0.75f, false, t, 1);','else clear(m, 9);'),
+('rope(m, 9, false, 1.8f, 0, 0, 0, SLATE, NIGHT, 0.85f)','rope(m, 9, false, 1.7f, 0, 0, 0, SLATE, DUSK, 0.45f)'),
+('s * 0.13f * (j == 3','s * 0.20f * (j == 3'),('(0.06f + 0.05f * rnd(i, salt + 374))','(0.09f + 0.08f * rnd(i, salt + 374))'),
+('float k = clamp((hit + 0.2f) / 7), e','float k = clamp((hit + 0.2f) / 8), e'),
+('    /** Water that breaks on something hard','''    /** Clear water along the first n points: one sees through its middle, its rim is dark, its back is lit. */
+    private static void clear(MagicMesh m, int n) {
+        for (int i = 0; i < n; i++) { int a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); float dx = X[b] - X[a], dy = Y[b] - Y[a], dz = Z[b] - Z[a], l = Math.max(1e-5f, len(dx, dy, dz)); dx /= l; dy /= l; dz /= l; float sx = -dz, sz = dx, h = Math.max(1e-4f, len(sx, 0, sz)); sx /= h; sz /= h; float ux = -dy * sz, uy = dx * sz - dz * sx, uz = dy * sx; if (uy < 0) { ux = -ux; uy = -uy; uz = -uz; }
+            for (int s = 0; s <= 8; s++) { float g = TAU * (s % 8) / 8, c = cos(g), e = sin(g), nx = ux * c + sx * e, ny = uy * c, nz = uz * c + sz * e, x = X[i] + nx * R[i], y = Y[i] + ny * R[i], z = Z[i] + nz * R[i], ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, see = Math.abs(nx * ex + ny * ey + nz * ez) / Math.max(0.1f, len(ex, ey, ez)), rim = smooth(1.15f - see * 1.3f); m.node(x, y, z, 0.5f, 0.5f, alpha(blend(blend(0xFF9FC6D6, 0xFFE8F6FA, clamp(ny)), 0xFF2F5468, rim * (ny > 0.3f ? 0.55f : 0.95f)), mix(0.34f, 0.92f, rim) * off(m, x, y, z, 0.7f, 1.5f))); } }
+        m.net(SOFT, false, 9);
+    }
+    /** Water that breaks on something hard'''),
+# chill
+('A[j] = j == 0 ? 0.3f : j == 8 ? 0.45f : 1; D[j] = o == 0 ? 0.6f : 0.35f * f;','A[j] = j == 0 ? 0.2f : j == 8 ? 0.2f : 0.9f; D[j] = o == 0 ? 0.6f : 0.35f * f;'),
+('o == 0 ? 1.9f : 1, 0, 0, 0, o == 0 ? blue : ice, o == 0 ? deep : PALE, (o == 0 ? 0.50f : 0.66f) * pour)','o == 0 ? 2.6f : 1.8f, 0, 0, 0, o == 0 ? blue : ice, o == 0 ? deep : PALE, (o == 0 ? 0.34f : 0.36f) * pour)'),
+('for (int j = 0; j < 4; j++) { float g = frac(t * 0.13f + j / 4f + 0.31f * i), y = 1.5f * (1 - g * g) + 0.1f, q = 0.32f + 0.55f * g * g; if (t > 9 * g - 1) haze(m, c * q, y, s * q, 0.26f + 0.20f * g, 0.15f + 0.08f * g, j % 2 == 0 ? ice : blue, 0.60f','for (int j = 0; j < 6; j++) { float g = frac(t * 0.10f + j / 6f + 0.31f * i), y = 1.5f * (1 - g * g) + 0.1f, q = 0.32f + 0.75f * g * g; if (t > 9 * g - 1) haze(m, c * q, y, s * q, 0.34f + 0.36f * g, 0.22f + 0.12f * g, (i + j) % 3 == 0 ? blue : ice, 0.62f'),
+('h = (0.13f + 0.13f * rnd(i, 415)) * (1 - 0.4f * end)','h = (0.24f + 0.22f * rnd(i, 415)) * (1 - 0.5f * end)'),
+('(0.55f + 0.75f * rnd(i, 416))','(0.95f + 0.85f * rnd(i, 416))'),
+('n = m.some(84, 34); i < n; i++) { float a = TAU * i * 0.382f, f','n = m.some(120, 46); i < n; i++) { float a = TAU * i * 0.382f, f'),
+('ice, 0.55f * smooth((t - 1.5f) / 3)','ice, 0.64f * smooth((t - 1.5f) / 3)'),
+('h = (0.20f + 0.14f * rnd(i, 418))','h = (0.30f + 0.20f * rnd(i, 418))'),
+('0.30f + 0.20f * q, h, i % 2 == 0 ? deep : blue, 0.62f','0.45f + 0.24f * q, h, i % 2 == 0 ? deep : blue, 0.66f'),('0.25f + 0.16f * q, h * 0.55f, ice, 0.68f','0.40f + 0.20f * q, h * 0.8f, ice, 0.74f'),
+# roll
+('h = 0.16f + 0.20f * rnd(i, 403)','h = 0.26f + 0.24f * rnd(i, 403)'),('0.8f + 0.7f * rnd(i, 404), h, i % 4 == 0 ? SLATE : i % 4 == 1 ? COLD : i % 4 == 2 ? PALE : WHITE, 0.55f','1.1f + 0.9f * rnd(i, 404), h, i % 4 == 0 ? SLATE : i % 4 == 1 ? COLD : i % 4 == 2 ? PALE : WHITE, 0.62f'),
+('mix(0.50f, 1.55f, k)','mix(0.60f, 1.85f, k)'),('broad = half / n * 1.9f + 0.25f','broad = half / n * 2.6f + 0.35f'),
+('h * 0.44f, NIGHT, 0.62f','h * 0.46f, DUSK, 0.62f'),('h * 0.30f, DUSK, 0.60f','h * 0.40f, SLATE, 0.62f'),
+('broad * 0.85f, h * 0.26f','broad * 0.95f, h * 0.36f'),
+('broad * 0.95f, h * 0.24f, PALE, 0.62f','broad * 1.05f, h * 0.36f, i % 2 == 0 ? COLD : PALE, 0.66f'),
+('broad * (0.8f - 0.2f * j), h * (0.17f - 0.03f * j), WHITE, 0.72f','broad * (0.95f - 0.2f * j), h * (0.28f - 0.05f * j), j == 0 ? WHITE : 0xFFFFFFFF, 0.74f'),
+('* (1 - 0.72f * fall)','* (1 - 0.55f * fall)'),
+('- 0.35f * fall) * h, q * half','- 0.25f * fall) * h, q * half'),
+# morning
+('for (int i = 0; i < 6; i++) { float y = 0.10f + 0.17f * i','for (int i = 0; i < 3; i++) { float y = 0.12f + 0.22f * i'),
+('(0.80f - 0.05f * i) * left)','(0.52f - 0.08f * i) * left)'),
+('m.some(110, 44)','m.some(150, 60)'),('y = (0.10f + 0.80f * rnd(i, 442)) * in + 0.35f * end','y = (0.16f + 0.74f * rnd(i, 442)) * in + 0.35f * end'),
+('0.9f + 1.3f * rnd(i, 443), 0.13f + 0.12f * rnd(i, 444)','1.3f + 1.5f * rnd(i, 443), 0.24f + 0.20f * rnd(i, 444)'),
+('(0.40f + 0.18f * rnd(i, 445))','(0.52f + 0.16f * rnd(i, 445))'),
+('for (int i = 0; i < 9; i++) {                                              // the light','for (int i = 0; i < 6; i++) {                                              // the light'),
+('float s = i / 4f - 1 + 0.05f','float s = i / 2.5f - 1 + 0.16f * (i % 2) + 0.05f'),
+('hx = ux * far * 0.92f - uz * s * 1.5f, hz = uz * far * 0.92f + ux * s * 1.5f, fx = -uz * s * r * 0.95f - ux * r * 0.10f * (i % 3), fz = ux * s * r * 0.95f - uz * r * 0.10f * (i % 3)','hx = ux * far * 0.9f - uz * s * 4.4f, hz = uz * far * 0.9f + ux * s * 4.4f, fx = -uz * s * r * 0.95f + ux * r * (0.30f - 0.22f * (i % 3)), fz = ux * s * r * 0.95f + uz * r * (0.30f - 0.22f * (i % 3))'),
+('mix(2.9f, 0.05f, f)','mix(3.4f, 0.05f, f)'),('0.10f + 0.36f * f); A[j] = j == 0 || j == 5 ? 0 : 1','0.40f + 0.45f * f); A[j] = j == 0 || j == 5 ? 0 : j == 1 ? 0.6f : 1'),
+('gold, 0.42f * on','gold, 0.36f * on'),
+# cloak
+('lost = smooth((t - 20) / 11), end = smooth((t - 28)','lost = smooth((t - 25) / 13), end = smooth((t - 31)'),
+('(1 - smooth((t - 20) / 9)), y0','(1 - smooth((t - 26) / 10)), y0'),
+('VEIL + fold(i * 0.4f), j * 0.09f','0.37675f + 0.0585f * fold(i * 0.2f), 0.10f + 0.06f * j'),
+('blend(o == 0 ? DUSK : COLD, o == 0 ? SLATE : WHITE,','blend(o == 0 ? SLATE : COLD, o == 0 ? COLD : PALE,'),
+('i < 17; i++) { float a = PI * (-0.18f + 1.36f * i / 16)','i < 21; i++) { float a = PI * (-0.18f + 1.36f * i / 20)'),
+('0.40f + 0.12f * o, 0, alpha(o == 0','0.78f + 0.14f * o, 0, alpha(o == 0'),('(0.80f + 0.1f * o) * q - 0.02f, cos(a) * 1.45f * q','(0.98f + 0.1f * o) * q - 0.02f, cos(a) * 1.75f * q'),
+('0.28f + 0.45f * f, 0.12f + 0.12f * f','0.40f + 0.60f * f, 0.22f + 0.20f * f'),
+('0.30f + 0.12f * f, 0.16f, i % 2','0.42f + 0.16f * f, 0.24f, i % 2'),
+('h = 0.13f + 0.10f * rnd(i, 458)','h = 0.24f + 0.16f * rnd(i, 458)'),('0.6f + 0.5f * rnd(i, 459)','0.9f + 0.6f * rnd(i, 459)'),
+])

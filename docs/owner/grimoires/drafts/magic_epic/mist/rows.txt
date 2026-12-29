@@ -2,14 +2,14 @@ mist_prison MIST_FX3=zone*1.7:60
 mist_doubles MIRROR_PANE=hide +zone@0*5:60
 sea_of_fog MIST_FX2=zone
 concealing_fog MIST_FX2=zone:100
-mist_bullets MIST_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=hide
+mist_bullets MIST_FX1=hide +cast@20:22 MAGIC_CIRCLE_EXPLOSION=hide
 mist_ambush MIST_FX1=cast:22
 mist_veil MIST_FX2=zone:30
 ultimate_mist SOUL_VORTEX=front:140 MIST_MAGIC=frontburst
 mist_step MIST_FX1=cast:18
-dew_needles MIST_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=hide
+dew_needles MIST_FX1=hide +cast@20:20 MAGIC_CIRCLE_EXPLOSION=hide
 rolling_fog MIST_FX1=cast:24
-chilling_haze MIST_FX2=zone
+chilling_haze MIST_FX2=zone:28
 vapor_lance MIST_FX1=cast*1.25:22
 morning_mist ELF_CIRCLE=front*3:50
 mist_cloak MIST_FX2=hide +front*1.6:44

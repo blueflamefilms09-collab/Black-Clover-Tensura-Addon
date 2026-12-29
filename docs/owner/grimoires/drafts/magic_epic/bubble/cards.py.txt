@@ -35,8 +35,10 @@ def froth(s, w=512, h=512):
     lit = np.exp(-(((cx / cr + .36) / .20) ** 2 + ((cy / cr + .42) / .15) ** 2)); a = inside * (.20 + .22 * own + .20 * smooth(q * 1.3 - .3)) + .55 * np.maximum(wall * inside, rim) + .75 * lit * inside
     a *= smooth((1 - y) * 7) ; return np.array(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).resize((256, 256), Image.LANCZOS)) / 255.
 F = froth(5)
-# ---- soap film: long bands that sag and are drawn into each other; runs on along v
-n1 = fine(51, 256, 128, 3, 2, 4, True); n2 = fine(52, 256, 128, 4, 2, 4, True); y, x = np.mgrid[0:256, 0:128].astype(float); band = .5 + .5 * np.sin(2 * np.pi * (x / 128 * 3 + 1.5 * (n1 - .5)) + 3 * n2); film = .14 + .46 * band ** 2 * (.45 + .55 * n2) + .30 * np.exp(-((band - .97) / .03) ** 2) * n1
+# ---- soap film: many fine bands that lie along the curve (one under the other along v) and flow into each other in long waves; runs on along v
+y, x = np.mgrid[0:256, 0:128].astype(float); X = np.pi * x / 127; n1 = fine(51, 256, 128, 3, 2, 3, True) - .5; n2 = fine(52, 256, 128, 4, 1, 3, True)
+ph = 2 * np.pi * y / 256; w = 1.0 * np.cos(X) * np.sin(ph) + .7 * np.cos(2 * X + .6) * np.sin(2 * ph + 1) + 2.6 * n1; band = .5 + .5 * np.sin(11 * ph + 2.2 * w); thin = .5 + .5 * np.sin(23 * ph + 4.1 * w + 1)
+film = .10 + .62 * band ** 2.2 * (.35 + .65 * n2) + .22 * thin ** 4 * (1 - .6 * band)
 # ---- a torn piece of film: threads and drops
 n3 = fine(61, 256, 128, 3, 2, 3); n4 = fine(62, 256, 128, 6, 3, 3); y2, x2 = (y - 127.5) / 127.5, (x - 63.5) / 63.5; edge = .80 - np.hypot(x2 * 1.05, y2 * 1.02) + .75 * (n3 - .5) + .12 * (n4 - .5); hole = np.minimum.reduce([np.hypot(x - hx, y - hy) / hr for hx, hy, hr in ((44, 92, 15), (78, 150, 21), (60, 196, 10), (84, 70, 9))]); edge = np.minimum(edge, (hole - 1) * .35)
 torn = smooth(edge * 9) * (.10 + .30 * n4 * smooth(1 - edge * 2)) + .80 * np.exp(-((edge - .035) / .030) ** 2) * (.55 + .45 * n3); torn *= smooth(np.minimum(np.minimum(x, 127 - x), np.minimum(y, 255 - y)) / 6)

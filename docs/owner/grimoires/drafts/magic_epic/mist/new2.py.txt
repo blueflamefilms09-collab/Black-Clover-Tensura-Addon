@@ -1,0 +1,153 @@
+import re
+def swap(fn, name, new, keep=False):
+    s=open(fn).read(); i=s.index('    private static void %s('%name); j=s.index('\n    }\n',i)+7
+    d=s.rfind('    /**',0,i)
+    if d>=0 and '\n    }\n' not in s[d:i] and s[d:i].count('\n')==1: i=d
+    s=s[:i]+new.strip('\n')+'\n'+s[j:]; open(fn,'w').write(s)
+swap('bullet.part','bullet','''
+    /** Where each of the four waits round the palm (up, right), how big it is and which way it is wound. */
+    private static final float[] FOUR = {0.16f, -1.00f, 1.00f, 1, -0.34f, 0.92f, 0.78f, -1, 0.66f, 0.55f, 1.18f, -1, -0.62f, -0.42f, 0.66f, 1};
+    /** Condensed Mist Bullets, the whole volley in one: the fog of the place runs in over the ground, once, and up into the palm; out of it four shells are wound, none like the other. One after the other they leave, swing round each other and strike the same foe, blow on blow. */
+    private static void bullet(MagicMesh m, float t, float dur, float len, float p) {
+        for (int i = 0, n = m.some(16, 9); i < n && t < 8; i++) for (int j = 0; j < 7; j++) {      // the ground fog draws together in long low streams
+            float a = TAU * (i + 0.4f * rnd(i, 231)) / n, k = clamp((t + 1.5f) / 7.5f), far = 6.5f + 1.5f * rnd(i, 232), q = far * (1 - ease(clamp(k * 1.9f - 0.9f * (1 - j / 6f) * 0.8f))) * (0.35f + 0.65f * j / 6f), w = a + 0.9f * (1 - q / far), up = smooth(1 - q / 1.5f); if (q < 0.12f) continue;
+            haze(m, 1.5f + cos(w) * q, mix(-1.38f + 0.03f * q, -0.25f, up), sin(w) * q, (0.75f + 0.16f * q) * (1 - 0.6f * up), (0.16f + 0.03f * q) * (1 + up), (i + j) % 4 == 0 ? SLATE : (i + j) % 4 == 1 ? COLD : (i + j) % 4 == 2 ? PALE : WHITE, 0.56f * smooth(t + 0.6f) * smooth(q * 2) * (1 - smooth(k * 4 - 3))); }
+        for (int o = 0; o < 4; o++) {
+            float late = 1.5f * o, u = t + 0.6f - late, x = Math.min(len, Math.max(2.3f, 1.8f * u)), f = clamp((x - 2.3f) / (len - 2.3f)), y0 = FOUR[o * 4], z0 = FOUR[o * 4 + 1], way = FOUR[o * 4 + 3], s = 0.36f * FOUR[o * 4 + 2] * (0.25f + 0.75f * smooth((t + 1.2f - 0.4f * o) / 3)), hit = u - len / 1.8f, turn = 2.6f * f * way, y = (y0 * cos(turn) - z0 * sin(turn)) * (1 - f) + 0.25f * y0 * f, z = (z0 * cos(turn) + y0 * sin(turn)) * (1 - f) + 0.25f * z0 * f;
+            if (hit < 0.3f && s > 0.05f) {
+                if (f > 0) for (int g = 0; g < 2; g++) { int n = 10; float tail = (1.8f + 0.7f * (o % 3)) * Math.min(1, 6 * f); for (int i = 0; i < n; i++) { float e = i / (n - 1f), a = way * (e * (4 + o) - t * 1.6f) + g * PI, q = s * (0.55f + 0.5f * e); at(i, Math.max(1.4f, x - tail * e), y + sin(a) * q, z + cos(a) * q, s * (0.85f - 0.55f * e)); A[i] = 1 - e * e; D[i] = 1 - e; L[i] = 0; } rope(m, n, false, 1, 0, 0, 0, g == 0 ? COLD : WHITE, DUSK, 0.66f); }
+                puff(m, x, y, z, s * 2.1f, SLATE, 0.62f); puff(m, x, y, z, s * 1.3f, NIGHT, 1);
+                if (o != 1) coil(m, x, y, z, s * 1.55f, way * (-t * 1.1f + o), way, o == 2 ? 0.66f : 1, SLATE, 0.90f); coil(m, x, y, z, s * (o == 1 ? 1.55f : 1.25f), way * (-t * (1.5f + 0.25f * o) + 2), way, 1, o == 3 ? COLD : PALE, 0.92f); if (o != 3) coil(m, x + 0.1f, y, z, s * 0.85f, way * (-t * 2.2f + 4 + o), o == 2 ? -way : way, 1, 0xFFFFFFFF, 0.80f);
+            }
+            for (int i = 0; i < 6; i++) { float from = 3 + (len - 4) * (i + 0.17f * o) / 6, age = (x - from) / 1.8f + Math.max(0, hit); if (age < 0 || age > 8 || x <= 2.3f) continue; haze(m, from, 0.3f * y0 * (1 - from / len), 0.5f * z0 * (1 - from / len), 0.5f + 0.09f * age, 0.16f + 0.02f * age, i % 2 == 0 ? COLD : PALE, 0.50f * (1 - smooth(age / 8))); }
+            if (hit > -0.2f) gust(m, len - 0.1f * o, 0.25f * y0, 0.25f * z0, -1.5f, hit, 0.85f + 0.55f * FOUR[o * 4 + 2], 8, o);
+        }
+    }
+    /** A round blast of pressure in fog, hollow in its middle: a dense ring that thins as it widens, fog thrown outward round it, the grass laid flat below. */
+    private static void gust(MagicMesh m, float x, float y, float z, float gy, float hit, float wide, float life, int salt) {
+        float k = clamp((hit + 0.3f) / life); if (k >= 1) return; float e = ease(k * 1.15f), go = 1 - smooth(k * 1.4f - 0.4f), q = wide * (0.22f + 1.0f * e); m.facing(x, y, z, F); float ux = F[3], uz = F[5], vx = F[6], vy = F[7], vz = F[8];
+        for (int o = 0; o < 2; o++) { for (int i = 0; i <= 20; i++) { float a = TAU * (i % 20) / 20, w = q * (1 + 0.07f * sin(a * 3 + salt * 2) + 0.05f * sin(a * 7 + salt)); at(i, x + (ux * cos(a) + vx * sin(a)) * w, y + vy * sin(a) * w, z + (uz * cos(a) + vz * sin(a)) * w, wide * (o == 0 ? 0.42f : 0.17f) * (1 - 0.45f * e)); A[i] = 0.8f + 0.2f * sin(a * 2 + salt); D[i] = 0.5f - 0.5f * sin(a); L[i] = 0; } rope(m, 21, false, 1, 0, 0, 0, o == 0 ? COLD : 0xFFFFFFFF, o == 0 ? DUSK : PALE, (o == 0 ? 0.80f : 0.92f) * go); }
+        for (int i = 0; i < 10; i++) { float a = TAU * (i + 0.5f * rnd(i, salt + 236)) / 10, w = q * (1.15f + 0.35f * rnd(i, salt + 237)); haze(m, x + (ux * cos(a) + vx * sin(a)) * w, Math.max(gy + 0.2f, y + vy * sin(a) * w), z + (uz * cos(a) + vz * sin(a)) * w, wide * (0.45f + 0.45f * e), wide * (0.24f + 0.10f * e), i % 3 == 0 ? SLATE : i % 3 == 1 ? PALE : WHITE, 0.58f * go); }
+        if (salt % 2 == 0) for (int i = 0; i < 10; i++) { float a = TAU * (i + 0.5f) / 10, w = wide * (0.5f + 1.7f * e); haze(m, x + cos(a) * w, gy + 0.18f, z + sin(a) * w, wide * (0.6f + 0.4f * e), 0.20f + 0.1f * e, i % 2 == 0 ? COLD : WHITE, 0.60f * go * smooth(hit + 0.6f)); lie(m, x + cos(a) * w * 0.8f, gy + 0.03f, z + sin(a) * w * 0.8f, cos(a) * wide * 0.6f, sin(a) * wide * 0.6f, 0.16f, PALE, 0.62f * go); }
+    }
+    /** A soft patch that lies on the ground: its long half axis dx, dz and how broad it is. */
+    private static void lie(MagicMesh m, float x, float y, float z, float dx, float dz, float broad, int col, float left) {
+        left *= off(m, x, y, z, 0.9f, 2); if (left < 0.02f) return; float l = Math.max(0.01f, len(dx, 0, dz)), wx = -dz / l * broad, wz = dx / l * broad; for (int i = 0; i < 4; i++) { float a = i == 0 || i == 3 ? -1 : 1, b = i < 2 ? -1 : 1; Q[i * 5] = x + dx * a + wx * b; Q[i * 5 + 1] = y; Q[i * 5 + 2] = z + dz * a + wz * b; Q[i * 5 + 3] = a < 0 ? 0 : 1; Q[i * 5 + 4] = b < 0 ? 0 : 1; C[i] = alpha(col, left); } m.face(SOFT, false, Q, C);
+    }
+''')
+s=open('bullet.part').read(); i=s.index('    private static void coil('); j=s.index('\n    }\n',i)+7
+s=s[:i]+'''    private static void coil(MagicMesh m, float x, float y, float z, float half, float turn, float way, float thin, int col, float left) {
+        left *= off(m, x, y, z, 0.7f + half * 0.5f, 1.4f + half); if (left < 0.02f) return; m.facing(x, y, z, F); float c = cos(turn) * half, e = sin(turn) * half; plate(m, x, y, z, (F[3] * c + F[6] * e) * way, F[4] * c * way + F[7] * e * way, (F[5] * c + F[8] * e) * way, (F[6] * c - F[3] * e) * thin, (F[7] * c - F[4] * e) * thin, (F[8] * c - F[5] * e) * thin, 0.8755f, 0.9995f, col, left);
+    }
+'''+s[j:]; open('bullet.part','w').write(s)
+p=open('plain.part').read()
+p=p.replace('* s, -t * (1.2f + 0.3f * o) + o * 2, o == 0','* s, -t * (1.2f + 0.3f * o) + o * 2, 1, 1, o == 0'); assert '+ o * 2, 1, 1, o == 0' in p; open('plain.part','w').write(p)
+swap('plain.part','needle','''
+    /** Each needle: where it condenses (forward, up, right), its length, when it flies, where it strikes (rise and side for each block of the way). */
+    private static final float[] DEW = {2.6f, 0.95f, -1.35f, 2.2f, 0, 0.06f, -0.12f, 2.1f, -0.50f, 0.95f, 1.2f, 1.3f, 0, 0, 3.0f, 0.35f, 2.05f, 1.7f, 2.4f, 0.06f, 0.12f};
+    /** Dew Needles, the volley in one: at three places in the air the wet gathers, drop to drop, and is drawn out into a needle as long as an arm and as thick as a wrist, each of its own length. They fly one after the other, and each breaks on what it strikes with one hard splash. */
+    private static void needle(MagicMesh m, float t, float dur, float len, float p) {
+        for (int o = 0; o < 3; o++) {
+            int b = o * 7; float x0 = DEW[b], y0 = DEW[b + 1], z0 = DEW[b + 2], full = DEW[b + 3], u = t + 0.6f - DEW[b + 4], x1 = len, y1 = DEW[b + 5] * len, z1 = DEW[b + 6] * len, dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, far = len(dx, dy, dz); dx /= far; dy /= far; dz /= far; float go = clamp(1.9f * (u - 0.8f) / far) * far, grow = smooth((u + 1.6f) / 2.6f), l = full * grow, hit = u - 0.8f - far / 1.9f, w = 0.165f * (0.8f + 0.12f * full) * (1.6f - 0.6f * grow);
+            for (int i = 0; i < 9; i++) { float k = clamp((t + 1.4f - 0.16f * i - 0.5f * DEW[b + 4]) / 3.4f), a = i * 2.4f + o, q = (1.1f + 0.7f * rnd(i, 361 + o)) * (1 - k * k), f = i / 8f - 0.6f; if (k > 0 && k < 1) drop(m, x0 + dx * full * f + 0.3f * q, y0 + dy * full * f + sin(a) * q, z0 + dz * full * f + cos(a) * q, 0.05f + 0.10f * k); }      // the wet comes out of the air
+            if (hit < 0.1f && l > 0.1f) { float x = x0 + dx * go, y = y0 + dy * go, z = z0 + dz * go;
+                for (int c = 0; c < 2; c++) { for (int i = 0; i < 9; i++) { float f = i / 8f, e = (f - 0.62f) * l; at(i, x + dx * e, y + dy * e, z + dz * e, w * (f < 0.62f ? 0.10f + 0.90f * (float) Math.sin(f / 0.62f * 1.57f) : 1.02f * (float) Math.pow((1.001f - f) / 0.38f, 0.8f))); A[i] = 1; D[i] = 1 - f; L[i] = 0; } if (c == 0) rope(m, 9, false, 1.8f, 0, 0, 0, SLATE, NIGHT, 0.85f); else body(m, 9, 8, 1, 0.1f, 0.75f, false, t, 1); }
+                rope(m, 9, false, 0.42f, 0.9f, 0, 0, 0xFFFFFFFF, WHITE, 1); rope(m, 9, false, 0.22f, -1.1f, 0, 0, PALE, COLD, 0.9f); float g = frac(t * 0.21f + o * 0.3f) - 0.5f; puff(m, x + dx * l * g, y + dy * l * g + 0.05f, z + dz * l * g, 0.16f, 0xFFFFFFFF, 0.95f);
+                if (go > 1) { for (int i = 0; i < 6; i++) { float f = i / 5f, e = -0.6f * l - Math.min(go, 2.6f) * (1 - f); at(i, x + dx * e, y + dy * e, z + dz * e, 0.10f * f); A[i] = f; D[i] = L[i] = 0; } rope(m, 6, false, 1, 0, 0, 0, WHITE, PALE, 0.6f); } }
+            for (int i = 0; i < 7; i++) { float at = (i + 0.7f) / 7 * far, age = (go - at) / 1.9f + Math.max(0, hit); if (age > 0 && age < 8 && go > 0) drop(m, x0 + dx * at + 0.15f * age, y0 + dy * at - 0.022f * age * age, z0 + dz * at + 0.03f * age * sin(i * 3f + o), 0.085f * (1 - age / 9)); }
+            if (hit > -0.1f && hit < 8) splash(m, x1, y1, z1, hit, 0.75f + 0.2f * full, o);
+        }
+    }
+    /** Water that breaks on something hard: a white blow, spikes to all sides that shoot out and tear into drops. */
+    private static void splash(MagicMesh m, float x, float y, float z, float hit, float s, int salt) {
+        float k = clamp((hit + 0.2f) / 7), e = ease(k * 1.25f); if (k < 0.32f) { puff(m, x - 0.2f, y, z, s * 0.85f, SLATE, 0.8f * (1 - k * 2)); puff(m, x - 0.3f, y, z, s * 0.55f, 0xFFFFFFFF, 1 - k * 2.4f); }
+        for (int i = 0; i < 13; i++) { float a = TAU * (i + 0.6f * rnd(i, salt + 371)) / 13, back = 0.15f + 0.55f * rnd(i, salt + 372), q = s * (0.55f + 0.75f * rnd(i, salt + 373)), c = cos(a), v = sin(a);
+            if (k < 0.62f) { float in = q * smooth(k * 2.2f - 0.35f), out = q * e * 1.15f + 0.12f; for (int j = 0; j < 4; j++) { float g = mix(in, out, j / 3f); at(j, x - 0.15f - back * g, y + v * g - 0.6f * k * k, z + c * g, s * 0.13f * (j == 3 ? 0.1f : 1 - 0.22f * j) * (1 - k)); A[j] = 1; D[j] = 1 - j / 3f; L[j] = 0; } rope(m, 4, false, 1.5f, 0, 0, 0, COLD, DUSK, 0.9f); rope(m, 4, false, 0.8f, 0, 0, 0, 0xFFFFFFFF, WHITE, 1); }
+            float g = q * (0.4f + 1.05f * e); drop(m, x - 0.15f - back * g, y + v * g + 0.3f * k - 1.6f * k * k, z + c * g, (0.06f + 0.05f * rnd(i, salt + 374)) * smooth(k * 5) * (1 - k)); }
+    }
+''')
+swap('plain.part','roll','''
+    /** Rolling Fog: a low wall of fog runs off and breaks over itself like slow surf, a second and a third behind it. Its crest is pale and topples forward, its belly is dark, and where it has gone over, the ground is no longer there. At the end the wall falls flat and runs out. */
+    private static void roll(MagicMesh m, float t, float dur, float len) {
+        float gy = -1.5f, go = clamp((t + 0.8f) / 15), fall = smooth((t - 14) / 6), end = smooth((t - 17) / (dur - 17)), left = 1 - end;
+        for (int i = 0, n = m.some(64, 26); i < n; i++) { float f = rnd(i, 401), px = 1.2f + (1.9f + (len - 1.9f) * go - 1.2f) * f, wide = mix(1.2f, 3.9f, (px - 1.2f) / (len - 1.2f)), h = 0.16f + 0.20f * rnd(i, 403); haze(m, px + 1.2f * end * rnd(i, 402), gy + h * 0.8f, (rnd(i, 402) * 2 - 1) * wide, 0.8f + 0.7f * rnd(i, 404), h, i % 4 == 0 ? SLATE : i % 4 == 1 ? COLD : i % 4 == 2 ? PALE : WHITE, 0.55f * smooth(t / 3 + 0.3f) * left); }      // the ground it has swallowed
+        for (int w = 2; w >= 0; w--) {
+            float k = clamp(go * 1.05f - 0.16f * w); if (k <= 0) continue; float x = 1.7f + (len - 1.7f) * k * (1.45f - 0.45f * k), beat = sin(t * 0.55f - w * 2.1f), H = mix(0.50f, 1.55f, k) * (1 - 0.24f * w) * (1 + 0.10f * beat) * (1 - 0.72f * fall), half = mix(0.8f, 3.9f, k), topple = 0.35f + 0.25f * beat + 0.8f * fall; int n = m.some(9, 5);
+            for (int o = 0; o < 4; o++) for (int i = 0; i < n; i++) {                // belly, back, shoulder, crest
+                float q = (i + 0.5f) * 2 / n - 1, arc = -0.16f * half * q * q, thin = 1 - 0.45f * q * q, bump = 1 + 0.16f * sin(i * 2.4f + w * 2 + t * 0.13f), h = H * thin * bump, broad = half / n * 1.9f + 0.25f;
+                if (o == 0) { haze(m, x + arc + 0.10f * h, gy + 0.34f * h, q * half, broad * 1.15f, h * 0.44f, NIGHT, 0.62f * left); haze(m, x + arc - 0.45f * h, gy + 0.22f * h, q * half, broad, h * 0.30f, DUSK, 0.60f * left); }
+                else if (o == 1) for (int j = 0; j < 3; j++) { float g = frac(t * 0.075f + j / 3f + 0.37f * i), a = PI * (1 - g); haze(m, x + arc + cos(a) * 0.62f * h - 0.1f * h, gy + (0.18f + 0.68f * sin(a)) * h, q * half + 0.12f * sin(i * 3 + j), broad * 0.85f, h * 0.26f, g < 0.3f ? SLATE : g < 0.6f ? COLD : PALE, 0.60f * sin(PI * g) * left); }      // it climbs up its own back
+                else if (o == 2) haze(m, x + arc + 0.12f * h, gy + 0.80f * h, q * half + 0.1f * sin(t * 0.2f + i), broad * 0.95f, h * 0.24f, PALE, 0.62f * left);
+                else for (int j = 0; j < 2; j++) haze(m, x + arc + (0.30f + 0.55f * topple * (0.4f + j * 0.6f)) * h, gy + (1.0f - 0.30f * topple * j - 0.35f * fall) * h, q * half + 0.3f * (j - 0.5f) * broad, broad * (0.8f - 0.2f * j), h * (0.17f - 0.03f * j), WHITE, 0.72f * left); }      // and over it falls the crest
+        }
+        for (int s = -1; s <= 1; s += 2) for (int i = 0; i < 6; i++) { float q = clamp((t + 1 - 1.1f * i) / 10); if (q > 0 && q < 1) haze(m, 1.6f + 4.5f * q, gy + 0.35f + 0.10f * i, s * (1.75f + 0.12f * i), 0.75f, 0.26f, i % 2 == 0 ? COLD : WHITE, 0.55f * sin(PI * q)); }      // on both sides of the caster it runs past
+    }
+''')
+swap('plain.part','chill','''
+    /** Chilling Haze: white cold, heavier than air, wells up at the shoulders, falls, strikes the ground and runs out over it in one low rim that rolls. Behind it the grass is pale. */
+    private static void chill(MagicMesh m, float t, float dur, float r) {
+        float out = ease((t - 2.5f) / 11), end = smooth((t - dur * 0.66f) / (dur * 0.34f)), pour = smooth(t + 0.8f) * (1 - smooth((t - 12) / 6)); boolean me = len(m.eye(0), 0, m.eye(2)) < 0.8f; int ice = 0xFFEAF6FC, blue = 0xFF86ABC4, deep = 0xFF4F7690;
+        for (int i = 0, n = m.some(46, 20); i < n; i++) { float a = TAU * i * 0.382f, q = r * 0.96f * (float) Math.sqrt((i + 0.6f) / n), on = smooth((out * r * 1.05f - q) * 2) * (1 - smooth(end * 1.7f - 0.7f * rnd(i, 411))), g = 0.35f + 0.35f * rnd(i, 412); lie(m, cos(a) * q, 0.025f + 0.0004f * i, sin(a) * q, cos(i * 1.7f) * g * 1.5f, sin(i * 1.7f) * g * 1.5f, g, i % 3 == 0 ? 0xFFB9D3DC : 0xFFDCECEF, 0.44f * on); }      // the grass turns pale
+        for (int i = 0; i < 15; i++) { float a = TAU * (i + 0.3f * rnd(i, 413)) / 15, c = cos(a), s = sin(a); if (me && c > 0.35f && Math.abs(s) < 0.75f) continue;
+            for (int o = 0; o < 2; o++) { for (int j = 0; j < 9; j++) { float f = j / 8f, reach = clamp((t + 1) / 4.5f), g = f * reach, y = 1.52f * (1 - (float) Math.pow(g, 1.9f)) + 0.12f, q = 0.27f + 0.36f * g + 0.30f * g * g * g; at(j, c * q, me ? Math.min(y, 1.15f) : y, s * q * 1.1f, (0.13f + 0.17f * g) * (1 + 0.15f * sin(j * 2.1f - t * 0.9f + i))); A[j] = j == 0 ? 0.3f : j == 8 ? 0.45f : 1; D[j] = o == 0 ? 0.6f : 0.35f * f; L[j] = 0; } rope(m, 9, false, o == 0 ? 1.9f : 1, 0, 0, 0, o == 0 ? blue : ice, o == 0 ? deep : PALE, (o == 0 ? 0.50f : 0.66f) * pour); }
+            for (int j = 0; j < 4; j++) { float g = frac(t * 0.13f + j / 4f + 0.31f * i), y = 1.5f * (1 - g * g) + 0.1f, q = 0.32f + 0.55f * g * g; if (t > 9 * g - 1) haze(m, c * q, y, s * q, 0.26f + 0.20f * g, 0.15f + 0.08f * g, j % 2 == 0 ? ice : blue, 0.60f * sin(PI * clamp(g + 0.08f)) * pour); } }      // it falls
+        for (int i = 0, n = m.some(84, 34); i < n; i++) { float a = TAU * i * 0.382f, f = (float) Math.sqrt(rnd(i, 414)), q = (0.35f + (r * 1.02f - 0.35f) * f) * Math.max(0.08f, out), h = (0.13f + 0.13f * rnd(i, 415)) * (1 - 0.4f * end); haze(m, cos(a) * q, h * 0.9f, sin(a) * q, (0.55f + 0.75f * rnd(i, 416)) * (0.4f + 0.6f * out), h, i % 4 == 0 ? deep : i % 4 == 1 ? blue : ice, 0.55f * smooth((t - 1.5f) / 3) * (1 - smooth(end * 1.5f - 0.5f * f))); }      // lies
+        for (int i = 0; i < 26; i++) { float a = TAU * (i + 0.4f * rnd(i, 417)) / 26, q = 0.5f + (r - 0.35f) * out, h = (0.20f + 0.14f * rnd(i, 418)) * smooth((t - 2) / 3) * (1 - 0.7f * end), roll = t * 0.35f + i; if (h < 0.03f) continue; haze(m, cos(a) * q, h * 0.8f, sin(a) * q, 0.30f + 0.20f * q, h, i % 2 == 0 ? deep : blue, 0.62f * (1 - end)); haze(m, cos(a) * (q + 0.16f * cos(roll)), h * (1.2f + 0.45f * sin(roll)), sin(a) * (q + 0.16f * cos(roll)), 0.25f + 0.16f * q, h * 0.55f, ice, 0.68f * (1 - end)); }      // and its rim rolls outward
+    }
+    /** What the cold does at a foe's mouth (burst 24, one for each foe, +x = where the foe looks): three breaths that smoke and are drawn down by the cold. */
+    private static void breath(MagicMesh m, float t, float dur) {
+        for (int o = 0; o < 3; o++) for (int i = 0; i < 7; i++) { float k = clamp((t - 7.5f * o - 0.45f * i) / 9); if (k <= 0 || k >= 1) continue; float e = ease(k); haze(m, 0.30f + (0.35f + 0.10f * i) * e, 0.58f + 0.10f * sin(i * 2.4f) * e + 0.10f * e - 0.35f * k * k, 0.22f * sin(i * 1.9f + o) * e, 0.10f + 0.28f * e, 0.08f + 0.16f * e, i % 3 == 0 ? COLD : 0xFFFFFFFF, 0.72f * smooth(k * 6) * (1 - smooth(k * 1.6f - 0.6f))); }
+    }
+''')
+swap('plain.part','morning','''
+    /** Morning Mist: silver mist lies over the meadow up to the hips, layer on layer, and breathes. Somewhere behind it, to the left of where the caster looks, is a sun nobody sees, only a dull glow; its light combs through the layers in long slanting strands and wanders. On the grass hangs dew. */
+    private static void morning(MagicMesh m, float t, float dur, float r) {
+        float in = smooth((t + 2) / 9), end = smooth((t - dur * 0.70f) / (dur * 0.30f)), left = in * (1 - end), ux = 0.87f, uz = -0.49f, far = r * 1.25f; boolean me = len(m.eye(0), 0, m.eye(2)) < 0.8f; int silver = 0xFFD5DEE2, grey = 0xFF9AAAB3, gold = 0xFFF0CF8C;
+        m.sprite(SOFT, false, ux * far, 1.5f, uz * far, r * 0.80f, 0, alpha(0xFFE9D9B6, 0.42f * left)); m.sprite(SOFT, false, ux * far, 1.35f, uz * far, r * 0.30f, 0, alpha(0xFFFFEBBE, 0.50f * left));
+        for (int i = 0; i < 6; i++) { float y = 0.10f + 0.17f * i, d = i % 2 == 0 ? 1 : -1; layer(m, d * (0.25f * sin(t * 0.04f + i) + 1.4f * end), y * in + 0.25f * end, 0.2f * d * cos(t * 0.05f + i), r * (1.15f - 0.05f * i), me ? 0.30f : i < 2 ? 0 : 0.12f, 0.07f, t + 27 * i, i % 3 == 0 ? grey : i % 3 == 1 ? silver : PALE, (0.80f - 0.05f * i) * left); }
+        for (int i = 0, n = m.some(110, 44); i < n; i++) { float a = TAU * i * 0.382f + t * 0.002f * (i % 2 == 0 ? 1 : -1), q = r * (0.16f + 1.0f * (float) Math.sqrt((i + 0.5f) / n)), y = (0.10f + 0.80f * rnd(i, 442)) * in + 0.35f * end, lit = smooth(0.35f + 0.65f * cos(a + 0.51f)); haze(m, cos(a) * q, y, sin(a) * q, 0.9f + 1.3f * rnd(i, 443), 0.13f + 0.12f * rnd(i, 444), i % 4 == 0 ? COLD : i % 4 == 1 ? grey : i % 4 == 2 && lit > 0.4f ? blend(silver, gold, 0.6f) : silver, (0.40f + 0.18f * rnd(i, 445)) * left); }
+        for (int i = 0; i < 9; i++) {                                              // the light that combs through
+            float s = i / 4f - 1 + 0.05f * sin(t * 0.04f + i * 2), on = (0.55f + 0.45f * sin(t * 0.09f + i * 2.1f)) * left, hx = ux * far * 0.92f - uz * s * 1.5f, hz = uz * far * 0.92f + ux * s * 1.5f, fx = -uz * s * r * 0.95f - ux * r * 0.10f * (i % 3), fz = ux * s * r * 0.95f - uz * r * 0.10f * (i % 3); for (int j = 0; j < 6; j++) { float f = j / 5f; at(j, mix(hx, fx, f), mix(2.9f, 0.05f, f), mix(hz, fz, f), 0.10f + 0.36f * f); A[j] = j == 0 || j == 5 ? 0 : 1; D[j] = f; L[j] = 0; } rope(m, 6, false, 1, 0, 0, 0, 0xFFFFE9B8, gold, 0.42f * on); }
+        for (int i = 0, n = m.some(64, 26); i < n; i++) { float a = TAU * i * 0.382f + 0.7f, q = 1.3f + (r - 1.0f) * (float) Math.sqrt((i + 0.5f) / n), wink = 0.55f + 0.45f * sin(t * 0.25f + i * 2.7f), y = 0.09f + 0.12f * rnd(i, 446); puff(m, cos(a) * q, y, sin(a) * q, 0.10f, 0xFF7F98A0, 0.62f * left); puff(m, cos(a) * q, y + 0.03f, sin(a) * q, 0.055f * wink, i % 3 == 0 ? 0xFFFFE2A0 : 0xFFFFFFFF, left); }      // dew on the blades
+        for (int i = 0, n = m.some(18, 8); i < n; i++) { float k = frac(t / 40 + rnd(i, 447)), a = TAU * rnd(i, 448), q = 1.7f + (r - 2) * rnd(i, 449); puff(m, cos(a) * q, 0.3f + 1.3f * k, sin(a) * q, 0.045f, 0xFFFFE2A0, 0.9f * sin(PI * k) * left); }
+    }
+''')
+swap('plain.part','cloak','''
+    /** A cloth of fog round the caster's back: from neck height down to its torn hem, open in front. top, long = where it begins and how far it falls; out = how far it stands off; lost = how far it has come apart, from the hem up. */
+    private static void cape(MagicMesh m, float top, float hang, float out, float half, int high, int low, float t, float on, float lost, float left) {
+        for (int j = 0; j <= 8; j++) for (int i = 0; i <= 10; i++) { float f = j / 8f, q = i / 5f - 1, a = q * half, wave = f * f * (0.13f * sin(q * 5 - t * 0.35f + f * 3) + 0.06f * sin(q * 11 + t * 0.5f)), w = 0.36f + out + (0.20f + 0.16f * out) * f + wave, d = 0.21f + out + 0.24f * f + wave, x = -cos(a) * d - 0.55f * f * f * cos(a) * cos(a) - 0.7f * lost * f, z = sin(a) * w, y = top - (j == 0 ? 0 : 0.05f) - 0.10f * Math.abs(sin(a)) * (1 - f) - hang * f * (1 - 0.10f * sin(q * 7 + 1)) + 0.25f * lost * f; float fold = 0.5f + 0.5f * sin(q * 13 + f * 2);
+            m.node(x, y, z, 0.37675f + 0.0585f * i / 10f, 0.01f + 0.97f * f, alpha(blend(blend(high, low, f), i % 2 == 0 ? NIGHT : WHITE, 0.22f * fold), left * smooth((on * 1.2f - f) * 6) * (1 - smooth(lost * 2 - 1 + f * 0.9f)) * (i == 0 || i == 10 ? 0.75f : 1) * off(m, x, y, z, 0.5f, 1))); }
+        m.net(OWN, false, 11);
+    }
+    /** Mist Cloak: fog climbs the caster's back, lies down over the shoulders as a ragged hooded cloak and trails behind them. Under it the body goes, from the feet up; the hood is last, and then the cloak itself drifts off the shoulders and nobody was in it. */
+    private static void cloak(MagicMesh m, float t, float dur, float r) {
+        float on = ease((t + 1) / 8), fade = clamp((t - 8) / 14), lost = smooth((t - 20) / 11), end = smooth((t - 28) / (dur - 28)), ex = m.eye(0), ez = m.eye(2); boolean me = len(ex, 0, ez) < 0.9f;
+        if (!me && lost < 1) {
+            cape(m, 1.52f, 1.38f, 0.07f, 1.95f, SLATE, COLD, t, on, lost, 0.92f); cape(m, 1.54f, 1.22f, 0.02f, 1.75f, COLD, PALE, t + 4, on, lost, 0.88f); cape(m, 1.57f, 0.52f, 0.10f, 2.35f, PALE, COLD, t + 9, on, lost, 0.95f);      // two long ones and a short one over the shoulders
+            float hood = smooth((t - 2) / 5); for (int o = 0; o < 2; o++) { for (int j = 0; j <= 6; j++) for (int i = 0; i <= 10; i++) { float g = PI * (0.02f + 0.60f * j / 6f), a = TAU * i / 10, q = (o == 0 ? 0.43f : 0.40f) * (1 + 0.05f * sin(a * 3 + j)), back = -cos(g), ring = sin(g); float x = 0.02f + back * q * 1.12f - 0.30f * lost, y = 1.77f + sin(a) * ring * q * (sin(a) > 0 ? 1.12f : 0.92f) + 0.10f * (1 - ring) + 0.2f * lost, z = cos(a) * ring * q; m.node(x, y, z, VEIL + fold(i * 0.4f), j * 0.09f, alpha(blend(o == 0 ? DUSK : COLD, o == 0 ? SLATE : WHITE, smooth(0.5f + 0.5f * sin(a) - 0.2f * j / 6f)), (o == 0 ? 0.9f : 0.80f) * hood * (1 - smooth(lost * 1.6f - 0.3f)) * (j == 6 ? 0.8f : 1))); } m.net(OWN, false, 11); }
+            puff(m, -0.02f, 1.76f, 0, 0.30f, NIGHT, 0.9f * smooth(fade * 5 - 4) * (1 - lost)); }      // when the face is gone the hood is dark
+        for (int i = 0; i < 22 && !me; i++) { float f = frac(t * 0.045f + rnd(i, 451)), z = (rnd(i, 452) * 2 - 1) * 0.65f; haze(m, -0.5f - 1.7f * f, 0.30f + 0.75f * rnd(i, 453) - 0.2f * f + 0.6f * lost * rnd(i, 454), z * (1 + 0.4f * f), 0.28f + 0.45f * f, 0.12f + 0.12f * f, i % 3 == 0 ? COLD : i % 3 == 1 ? PALE : WHITE, 0.56f * on * sin(PI * f) * (1 - end)); }      // its hem smokes away behind them
+        for (int i = 0; i < 16 && !me; i++) { float f = frac(rnd(i, 455) + t * 0.05f), y = 1.45f * fade * f, a = i * 2.4f + t * 0.12f; haze(m, cos(a) * 0.24f, 0.10f + y, sin(a) * 0.30f, 0.30f + 0.12f * f, 0.16f, i % 2 == 0 ? PALE : COLD, 0.55f * smooth(fade * 6) * (1 - smooth((t - 22) / 8))); }      // where the body is going
+        if (me) { float shut = smooth((t - 1) / 7) * (1 - smooth((t - 20) / 9)), y0 = m.eye(1); for (int o = 0; o < 3; o++) for (int i = 0; i < 17; i++) { float a = PI * (-0.18f + 1.36f * i / 16), q = 1 + 0.20f * o + 0.05f * sin(i * 2.7f + t * 0.15f + o) + 0.5f * (1 - shut); m.sprite(SOFT, false, 2.0f - 0.15f * o, y0 + sin(a) * (0.80f + 0.1f * o) * q - 0.02f, cos(a) * 1.45f * q, 0.40f + 0.12f * o, 0, alpha(o == 0 ? i % 2 == 0 ? WHITE : PALE : o == 1 ? COLD : DUSK, (o == 0 ? 0.42f : 0.62f) * shut)); } }      // for the caster's own eyes: the hood's soft edge round the view
+        for (int i = 0, n = m.some(34, 14); i < n; i++) { float a = TAU * i * 0.382f + t * 0.01f, q = (0.35f + 1.3f * rnd(i, 456)) * mix(1.7f, 1, on) + 1.8f * end * rnd(i, 457), h = 0.13f + 0.10f * rnd(i, 458); haze(m, cos(a) * q - 0.3f, h, sin(a) * q, 0.6f + 0.5f * rnd(i, 459), h, i % 4 == 0 ? SLATE : i % 4 == 1 ? COLD : i % 4 == 2 ? PALE : WHITE, 0.56f * smooth(t / 4 + 0.2f) * (1 - end)); }
+    }
+''')
+h=open('HqMist.tmpl').read()
+a='if (spell != 7) return false; if (dur > 50)'; assert a in h
+h=h.replace(a,'if (spell == 11) { breath(m, t, dur); return true; } if (spell != 7) return false; if (dur > 50)'); open('HqMist.tmpl','w').write(h)
+f=open('MistFilm.java').read()
+a='if (!first && t >= f(System.getProperty("vanish", "999"))'; assert a in f
+f=f.replace(a,'if (!first && System.getProperty("fade") != null) { String[] w = System.getProperty("fade").split(":"); float up = 2.1f * Math.min(1, (t - f(w[0])) / (f(w[1]) - f(w[0]))); if (t < last - 6) q.subList(doll, q.size()).removeIf(x -> { float y = 0, z = 0; for (int k = 0; k < 4; k++) { y += x.p()[k * 5 + 1] / 4; z += x.p()[k * 5 + 2] + x.p()[k * 5]; } return y + .22f * Math.abs(Math.sin(z * 37 + y * 91)) < up; }); } '+a)
+a='l = w[0].equals("burst") ? 1 : 0; if (u < 0 || u >= T) continue; m.begin(eye[0], eye[1] - l, eye[2],'; assert a in f
+f=f.replace(a,'l = w[0].equals("burst") ? 1 : 0, sx = w.length > 4 ? f(w[4]) : 0, sg = w.length > 5 ? -1 : 1; if (u < 0 || u >= T) continue; m.begin((eye[0] - sx) * sg, eye[1] - l, eye[2] * sg,').replace('st.draw(m, page, w[0], u, T, f(w[3]), LEN, 0); most','st.draw(m, page, w[0], u, T, f(w[3]), LEN, 0); if (sx != 0 || sg < 0) for (int i = 0; i < m.quads() * 12; i += 3) { m.pos[i] = m.pos[i] * sg + sx; m.pos[i + 2] *= sg; } most')
+i=f.index('m.begin((eye[0] - sx) * sg'); j=f.index(';',i); print(f[i:j])
+f=f[:i]+'m.begin((eye[0] - sx) * sg, eye[1] - l, eye[2] * sg, rt[0] * sg, rt[1], rt[2] * sg, up[0] * sg, up[1], up[2] * sg, 1, 1)'+f[j:]
+open('MistFilm.java','w').write(f)
+o=open('opts.sh').read()
+def opt(p,s):
+    global o; o=re.sub(r'(?m)^%s\).*$'%p, '%s) echo "%s";;'%(p,s), o)
+opt('mist_bullets','-Dpart=cast -Ddur=22 -Dlen=14 -Dsize=0.6 -Dpose=cast -Dweight=0.12 -Dshake=7.5 -Dgone=false -Dback=7')
+opt('dew_needles','-Dpart=cast -Ddur=20 -Dlen=14 -Dsize=0.6 -Dpose=cast -Dweight=0 -Dshake=99 -Dgone=false -Dback=7')
+opt('chilling_haze','-Dpart=zone -Dat=0 -Dlen=3.4 -Ddur=28 -Dsize=4 -Dthen=burst:3:25:1:3.4:-1 -Dpose=up -Dweight=0.12 -Dshake=6 -Dgone=false -Dback=9')
+opt('mist_cloak','-Dpart=zone -Dat=0 -Dlen=5 -Ddur=44 -Dsize=1.6 -Dpose=cast -Dweight=0 -Dshake=99 -Dgone=false -Dback=5.5 -Dfade=8:22')
+open('opts.sh','w').write(o)
