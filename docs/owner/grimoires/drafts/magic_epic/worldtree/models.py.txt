@@ -1,0 +1,78 @@
+"""World Tree Magic: two leaf masses of the great crown, the cloud the roots come down from, lifted land, a splintered stump: blocky pixel models built, lit and baked in Blender through spell_lib; then the pictures of the tree itself (bark, sap light, leaves, garland, berry, earth).
+Run: python -W ignore models.py out     Front +z, up +y, one unit = one pixel."""
+import sys, math; sys.path.insert(0, '/home/user/Black-Clover-Tensura-Addon/tools/blender')
+import spell_lib
+from spell_lib import *
+spell_lib.K = 1
+def ramp(s): return np.array([[int(h[i:i+2],16) for i in (0,2,4)] for h in s.split()], float)
+BARK = ramp('33291F 5A4A3A 857462 AA9A85 C9BCA7 E0D6C4 F4EFE2'); LEAF = ramp('1F3A34 35594A 56805E 86A874 BBCB92 E3E6BC FBFAE6'); EARTH = ramp('1C1410 34251A 4E3826 6A4E34 86663F A5834F')
+R['bark'] = BARK; R['leaf'] = LEAF; R['cloud'] = ramp('8C9CB4 AEBBCD CCD6E2 E4EAF1 F6F8FA FFFFFF'); R['earth'] = EARTH; R['turf'] = ramp('2C3A22 40542C 587038 728A48 90A65C'); R['stone'] = ramp('3A3A3C 58585A 7A7A7A 9A9A98 B8B8B4'); R['wood'] = ramp('6A4E30 94703F BC9658 DDBE7E F2E0AE')
+def tree(f, light):
+    h, w = light.shape; g = seed(f['id']); y, x = np.mgrid[0:h, 0:w]; side = f['side']; m = f['mat']
+    if m == 'leaf':      # tufts of small leaves: each a pale tip over a dark hollow
+        v = np.full((h, w), .22); n = max(6, h*w//13)
+        for k in range(n): cx, cy, b = g.random()*w, g.random()*h, .34+.36*k/n; d = np.abs(x+.5-cx)*.9+np.abs(y+.5-cy); v = np.where(d < 1.4, b+.12, np.where((d < 3.0) & (y+.5 > cy-.9), b, np.where((d < 4.0) & (y+.5 > cy), .20, v)))
+        v = v+(light-.55)*1.0+(.16 if side == 'top' else .05)
+    elif m == 'cloud': v = .62+(noise(g, h, w, 9)-.5)*.30+(light-.55)*.9
+    elif m == 'bark': q = (x+1.2*np.sin(y*.5)) % 4; v = np.where(q < 1, .10, np.where(q < 2.4, .62, .80))+(noise(g, h, w, 4)-.5)*.2+(light-.55)*.5
+    elif m == 'wood': q = np.hypot(x-w/2+.5, (y-h/2+.5)*w/h); v = .45+.35*((q.astype(int)) % 2)+(g.random((h, w))-.5)*.15
+    elif m == 'turf' and side != 'top':
+        v = .5+(noise(g, h, w, 3)-.5)*.4; q = R['turf'][(np.clip(v+(light-.55)*.4, 0, .999)*5).astype(int)]; e = EARTH[(np.clip(.42+(noise(g, h, w, 3)-.5)*.5+(light-.55)*.4, 0, .999)*6).astype(int)]; edge = 2+(g.random(w)*3).astype(int); return np.where((y < edge[None, :])[..., None] & (side != 'bottom'), q, e).copy()
+    else: v = .46+(noise(g, h, w, 3)-.5)*.55+(g.random((h, w))-.5)*.12+(light-.55)*.5
+    return R[m][(np.clip(v, 0, .999)*len(R[m])).astype(int)].copy()
+spell_lib.paint = tree
+def bx(b, x, y, z, w, h, d, mat, rot=(0,0,0)): box(b, x, y, z, w, h, d, mat, rot=rot)
+# broad flat tier of leaves: origin = where the bough carries it
+model('wt_pad'); r = bone('root', -1, 0, 0, 0)
+for x, y, z, w, h, d, a in ((0,-3,0,46,11,42,8),(-17,-6,9,30,9,28,-14),(18,-5,-8,30,10,30,20),(4,5,-3,30,9,28,31),(-7,12,2,17,7,17,10),(9,-9,17,20,8,18,-24)): bx(r, x, y, z, w, h, d, 'leaf', rot=(0,a,0))
+# smaller tuft for the ends, with loose corners
+model('wt_tuft'); r = bone('root', -1, 0, 0, 0)
+for x, y, z, w, h, d, a in ((0,-3,0,26,9,24,20),(9,-6,7,16,7,15,-18),(-10,-5,-6,17,8,16,40),(1,5,-1,15,6,15,-8)): bx(r, x, y, z, w, h, d, 'leaf', rot=(0,a,0))
+# one heap of cloud
+model('wt_cloud'); r = bone('root', -1, 0, 0, 0)
+for x, y, z, w, h, d in ((0,0,0,44,12,26),(-15,-4,6,24,10,22),(16,-3,-5,26,11,20),(5,9,-1,24,9,17)): bx(r, x, y, z, w, h, d, 'cloud')
+# lifted land: three clods of turf, each a joint, origin in its middle
+model('wt_land')
+for k, (w, h, d) in enumerate(((22,12,17),(15,9,13),(10,8,9))): b = bone('s%d' % k, -1, 0, 0, 0); bx(b, 0, -h/2, 0, w, h, d, 'turf'); bx(b, w*.18, -h/2-4, -d*.1, w*.55, 5, d*.6, 'earth', rot=(0,18,0)); bx(b, -w*.3, -h/2-1, d*.3, w*.35, h*.6, d*.5, 'stone', rot=(12,30,0))
+finish(sys.argv[1], 'magic_kit_draft', 512)
+# ---------------------------------------------------------------- the sheet again: holes between the leaves, then the painted pictures
+from PIL import Image
+f = sys.argv[1]+'/magic_kit_draft.png'; im = Image.open(f).convert('RGBA'); A = np.array(im); assert not A[352:].any(), im.getbbox()
+for q in F:
+    if q['mat'] != 'leaf' or 'same' in q: continue
+    (u, v), (w, h) = q['uv'], q['size']; p = A[v:v+h, u:u+w]; g = seed(q['id'], 7); y, x = np.mgrid[0:h, 0:w]; e = np.minimum(np.minimum(x, w-1-x), np.minimum(y, h-1-y)); n = noise(g, h, w, 3); p[..., 3] = np.where((n < .13) | ((e < 2) & (n < .52)) | ((e < 4) & (n < .30)), 0, 255)
+im = Image.fromarray(A)
+def put(a, x, y): im.paste(Image.fromarray(a.astype(np.uint8)), (x, y))
+def strips():
+    """eight planks of bark, 16 x 64: a pale worn ridge on the left, the deep furrow on the right, a smaller furrow that wanders between; and the sap light that runs in the furrows (its alpha = how early it is seen)"""
+    b = np.full((64, 128, 4), 255.); s = np.zeros((64, 128, 4)); y, x = np.mgrid[0:64, 0:16]; S = ramp('1E5A3A 3E8E4A 8CC452 E6DC78 FFF6CC FFFFFF')
+    for k in range(8):
+        g = np.random.default_rng(40+k); way = 7+2.6*np.sin(y*math.tau/64*(1+k % 2)+k)+1.2*np.sin(y*math.tau/21+k*2); way = np.round(way); deep = 15.2-.6*(np.sin(y*math.tau/32+k*1.3) > .3); open_ = noise(g, 64, 16, 11) > .38
+        d1 = np.abs(x-way); d2 = np.maximum(0, deep-x); v = .56+.16*(x < 4)+(noise(g, 64, 16, 4)-.5)*.30+(g.random((64, 16))-.5)*.10
+        for r0 in np.cumsum(g.integers(6, 12, 8)): side = g.random() < .5; line = (y == (r0+(x//5) % 2) % 64) & ((x < way) if side else (x > way)); v = np.where(line, .14, v); v = np.where(np.roll(line, 1, 0), v+.20, v)
+        v = np.where((d1 < .6) & open_, .06, np.where((x == way+1) & open_, .30, np.where((x == way-1) & open_, v+.16, v))); v = np.where(d2 < 1, .02, np.where(d2 < 2, .16, np.where(d2 < 3, v-.10, v))); v = np.where(x == 0, v+.12, v)
+        b[:, k*16:k*16+16, :3] = BARK[(np.clip(v, 0, .999)*7).astype(int)]
+        d = np.minimum(d2, np.where(open_, d1+.5, 9))+(noise(g, 64, 16, 3)-.5)*1.4; i = np.select([d < .7, d < 1.4, d < 2.3, d < 3.4, d < 4.6], [4, 3, 3, 2, 1], 0); i = np.where((d < .5) & (d2 > 1), 5, i); a = np.select([d < .7, d < 1.4, d < 2.3, d < 3.4, d < 4.6], [1, .92, .78, .60, .44], 0)
+        s[:, k*16:k*16+16, :3] = S[i]; s[:, k*16:k*16+16, 3] = a*255
+    return b, s
+b, s = strips(); put(b, 0, 384); put(s, 128, 384)
+INK = np.array((24, 26, 24))
+def shape(n, m, inside, color, ink=True):
+    a = np.zeros((m, n, 4)); y, x = np.mgrid[0:m, 0:n]; i = inside(x+.5, y+.5); p = np.pad(i, 1); edge = i & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); a[..., :3] = color(x, y); 
+    if ink: a[edge, :3] = a[edge, :3]*.45
+    a[..., 3] = np.where(i, 255, 0); return a
+# leaf 10 x 16 (256), gold leaf (266), mistletoe pair 24 x 16 (280), berry 12 x 12 (304), clod 12 x 12 (316), garland 14 x 64 (330), light leaf (350)
+def ash(rp): return shape(10, 16, lambda x, y: np.abs(x-5) < .4+4.2*np.sin(np.pi*np.clip((y/16)**.85, 0, 1)), lambda x, y: rp[np.clip(np.where(np.abs(x-4.5) < 1, 6, np.where((y+np.abs(x-5)).astype(int) % 4 == 0, 2, np.where(x < 5, 5, 3))), 0, 6)])
+GOLD = ramp('4E3A14 7E6220 B08C30 D8B84C F0D878 FBF0B4 FFFFF0'); put(ash(LEAF), 256, 384); put(ash(GOLD), 266, 384)
+def pair(x, y):
+    o = np.zeros_like(x, bool)
+    for s in (-1, 1): X = (x-12)*s; q = np.clip(X/11.5, 0, 1); o |= (X > 0) & (X < 11.5) & (np.abs(y-(12-9*q**.8)) < .7+3.0*np.sin(np.pi*q**.75))
+    return o | ((np.abs(x-12) < 1.3) & (y > 9))
+put(shape(24, 16, pair, lambda x, y: LEAF[np.clip((np.where((y+x//3) % 3 == 0, 4, 5)-(y > 10)).astype(int), 0, 6)]), 280, 384)
+put(shape(12, 12, lambda x, y: np.maximum(np.abs(x-6), np.abs(y-6))+.45*np.minimum(np.abs(x-6), np.abs(y-6)) < 5.6, lambda x, y: ramp('6E6A4A A8A070 D8D09C F2ECC4 FFFDEE FFFFFF')[np.clip(5-((x+y*1.4)/4.2).astype(int), 0, 5)]), 304, 384)
+g = np.random.default_rng(8); n1 = g.random((12, 12)); put(shape(12, 12, lambda x, y: np.maximum(np.abs(x-6), np.abs(y-6)*1.1)+(np.abs(x-6)+np.abs(y-6))*.28 < 6.6, lambda x, y: EARTH[np.clip((2.6+(5-y)*.22+n1[y, x]*1.8).astype(int), 0, 5)]), 316, 384)
+a = np.zeros((64, 14, 4)); y, x = np.mgrid[0:64, 0:14]; mid = 7+1.4*np.sin(y*.21); a[np.abs(x+.5-mid) < .6] = (*LEAF[1], 255)
+for k in range(19):
+    cy = 2+k*3.2; s = 1 if k % 2 else -1; l = 5.6*(1-.55*(k/19)**2); X = (x+.5-(7+1.4*math.sin(cy*.21)))*s; q = np.clip(X/l, 0, 1); i = (X > 0) & (X < l) & (np.abs(y-(cy+3.4*q)) < .5+1.5*np.sin(np.pi*q**.8)); a[i] = np.concatenate([LEAF[np.clip((3+2*(y-cy-3.4*q < 0)+(k*7 % 3 == 0)).astype(int), 0, 6)], np.full((64, 14, 1), 255.)], -1)[i]
+put(a, 330, 384)
+im.paste((255,)*4, (440, 448, 447, 455)); im.save(f); im.crop((0, 384, 440, 448)).resize((1760, 256), 0).save(sys.argv[1]+'/sprites.png'); im.crop((0, 0, 512, 352)).resize((1024, 704), 0).save(sys.argv[1]+'/sheet.png')
