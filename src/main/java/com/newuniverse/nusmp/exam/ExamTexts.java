@@ -27,10 +27,10 @@ public final class ExamTexts {
             case 2 -> "Mastery +10 % for 15 minutes after each finished mission.";
             case 3 -> "Your missions have half as much time again.";
             case 4 -> "Below half health your kills count twice in missions.";
-            case 5 -> "Once a week you may swap one of the Mystic's tasks for a new one.";
+            case 5 -> "Once a week you may swap one of the Mystic's tasks for a new one. It waits until the Mystic has moved into the tower.";
             case 6 -> "Every fourth kill in a mission counts twice.";
             case 7 -> "Hub prices 5 % lower for one game day after a finished mission.";
-            default -> "The Mystic's coin never costs you marks.";
+            default -> "The Mystic's coin never costs you marks. It waits until the Mystic has moved into the tower.";
         };
     }
 

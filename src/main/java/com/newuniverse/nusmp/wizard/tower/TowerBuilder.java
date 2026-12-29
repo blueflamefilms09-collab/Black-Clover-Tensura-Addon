@@ -40,12 +40,17 @@ public final class TowerBuilder {
 
     /** The columns x0..x1, z0..z1 (world) of the tower at this anchor. */
     static void build(LevelAccessor level, BlockPos anchor, int x0, int z0, int x1, int z1, int flags) {
-        TowerPlan plan = TowerPlan.get();
-        BlockState[] states = states();
+        build(level, TowerPlan.get(), states(), TowerPlan.HELD_RADIUS, anchor, x0, z0, x1, z1, flags);
+        BlockPos secret = anchor.offset(TowerPlan.SECRET[0], TowerPlan.SECRET[1], TowerPlan.SECRET[2]);
+        if (secret.getX() >= x0 && secret.getX() <= x1 && secret.getZ() >= z0 && secret.getZ() <= z1) fillSecret(level, anchor);
+    }
+
+    /** The same for any building of this form (the exam's coliseum). {@code states}: the blocks of the plan's names; {@code held}: how far round the anchor the land above the ground is cleared. */
+    public static void build(LevelAccessor level, TowerPlan plan, BlockState[] states, int held, BlockPos anchor, int x0, int z0, int x1, int z1, int flags) {
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
             int dx = x - anchor.getX(), dz = z - anchor.getZ();
-            boolean yard = dx * dx + dz * dz <= TowerPlan.HELD_RADIUS * TowerPlan.HELD_RADIUS;
+            boolean yard = dx * dx + dz * dz <= held * held;
             int[] lowest = {Integer.MAX_VALUE};
             plan.column(dx, dz, (y, id) -> {
                 at.set(anchor.getX() + dx, anchor.getY() + y, anchor.getZ() + dz);
@@ -61,8 +66,6 @@ public final class TowerBuilder {
                 level.setBlock(at, (bare && n == 0 ? Blocks.GRASS_BLOCK : n < 4 ? Blocks.DIRT : Blocks.STONE).defaultBlockState(), flags);
             }
         }
-        BlockPos secret = anchor.offset(TowerPlan.SECRET[0], TowerPlan.SECRET[1], TowerPlan.SECRET[2]);
-        if (secret.getX() >= x0 && secret.getX() <= x1 && secret.getZ() >= z0 && secret.getZ() <= z1) fillSecret(level, anchor);
     }
 
     private static final net.minecraft.world.level.block.state.BlockState GLOW = Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 15);
@@ -123,19 +126,28 @@ public final class TowerBuilder {
 
     /** Puts a tower into a world that has none, one chunk every second tick. {@code done} runs at the end. */
     static void place(ServerLevel level, BlockPos anchor, Runnable done) {
-        TowerPlan t = TowerPlan.get();
-        step(level, anchor, (anchor.getX() + t.x0) >> 4, (anchor.getZ() + t.z0) >> 4, done);
+        place(level, TowerPlan.get(), anchor, (x0, z0, x1, z1) -> build(level, anchor, x0, z0, x1, z1, FLAGS), done);
     }
 
-    private static void step(ServerLevel level, BlockPos anchor, int cx, int cz, Runnable done) {
-        TowerPlan t = TowerPlan.get();
+    /** The coliseum, the same way. */
+    public static void place(ServerLevel level, TowerPlan plan, BlockState[] states, int held, BlockPos anchor, Runnable done) {
+        place(level, plan, anchor, (x0, z0, x1, z1) -> build(level, plan, states, held, anchor, x0, z0, x1, z1, FLAGS), done);
+    }
+
+    private interface Columns { void build(int x0, int z0, int x1, int z1); }
+
+    private static void place(ServerLevel level, TowerPlan t, BlockPos anchor, Columns part, Runnable done) {
+        step(level, t, anchor, part, (anchor.getX() + t.x0) >> 4, (anchor.getZ() + t.z0) >> 4, done);
+    }
+
+    private static void step(ServerLevel level, TowerPlan t, BlockPos anchor, Columns part, int cx, int cz, Runnable done) {
         int x0 = anchor.getX() + t.x0, z0 = anchor.getZ() + t.z0, x1 = anchor.getX() + t.x1, z1 = anchor.getZ() + t.z1;
         level.getChunk(cx, cz);
-        DungeonGuard.internal(() -> build(level, anchor, Math.max(x0, cx << 4), Math.max(z0, cz << 4), Math.min(x1, (cx << 4) + 15), Math.min(z1, (cz << 4) + 15), FLAGS));
+        DungeonGuard.internal(() -> part.build(Math.max(x0, cx << 4), Math.max(z0, cz << 4), Math.min(x1, (cx << 4) + 15), Math.min(z1, (cz << 4) + 15)));
         int nx = cx + 1, nz = cz;
         if (nx << 4 > x1) { nx = x0 >> 4; nz++; }
         if (nz << 4 > z1) { done.run(); return; }
         int fx = nx, fz = nz;
-        com.newuniverse.nusmp.book.SpellRuntime.later(level, TICKS_PER_CHUNK, () -> step(level, anchor, fx, fz, done));
+        com.newuniverse.nusmp.book.SpellRuntime.later(level, TICKS_PER_CHUNK, () -> step(level, t, anchor, part, fx, fz, done));
     }
 }

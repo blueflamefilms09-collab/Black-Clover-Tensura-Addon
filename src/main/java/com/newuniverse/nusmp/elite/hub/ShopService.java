@@ -25,7 +25,7 @@ public final class ShopService {
 
     /** The server's price scale times what the player's social class pays (7.24.0): the screen and the purchase both ask here. */
     static double priceScale(ServerPlayer sp) {
-        return HubConfig.get(HubConfig.PRICE_SCALE) * com.newuniverse.nusmp.mana.Heritage.social(sp, com.newuniverse.nusmp.multiverse.ClassRules.Effect.HUB_PRICE);
+        return HubConfig.get(HubConfig.PRICE_SCALE) * (com.newuniverse.nusmp.mana.Heritage.social(sp, com.newuniverse.nusmp.multiverse.ClassRules.Effect.HUB_PRICE) - com.newuniverse.nusmp.exam.SquadGifts.discount(sp));
     }
 
     /** A purchase request of the open shop screen. */

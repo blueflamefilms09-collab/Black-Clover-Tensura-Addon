@@ -81,6 +81,24 @@ class ExamRulesTest {
 
     /** Nothing of the coliseum stands in the way of the flight, the wall and the marks. */
     @Test
+    void theGateIsOpenAndTheGiftsAreThoseOfThePlan() throws Exception {
+        TowerPlan plan = TowerPlan.read(ExamRules.PLACE);
+        for (int x = -5; x <= 5; x++) for (int z = 48; z <= 61; z++) for (int y = ExamRules.FLOOR; y < ExamRules.FLOOR + 4; y++) {
+            assertTrue(ExamRules.inGate(x, y, z));
+            assertTrue(plan.name(x, y, z).endsWith("air"), "the gate is shut at " + x + " " + y + " " + z);
+        }
+        assertFalse(ExamRules.inGate(0, ExamRules.FLOOR, 72));
+        for (int x = plan.x0; x <= plan.x1; x++) for (int z = plan.z0; z <= plan.z1; z++) if (!ExamRules.held(x, z)) assertEquals(0, plan.id(x, 0, z), "a stone outside the held ground");
+        assertEquals(3, ExamRules.giftKills("silver_eagle", 1, true, 1, 1));
+        assertEquals(2, ExamRules.giftKills("black_bull", 1, false, 0.4, 1));
+        assertEquals(1, ExamRules.giftKills("black_bull", 1, false, 0.5, 1));
+        assertEquals(2, ExamRules.giftKills("green_praying_mantis", 8, false, 1, 1));
+        assertEquals(3, ExamRules.giftKills("green_praying_mantis", 8, false, 1, 2));
+        for (ExamRules.Captain c : ExamRules.CAPTAINS) assertEquals(1, ExamRules.giftKills(c.squad(), 4, true, 0.1, 0));
+        assertEquals(1, ExamRules.giftKills("golden_dawn", 4, true, 0.1, 1));
+    }
+
+    @Test
     void yamiTakesWhoWonWithoutASprout() {
         double[] won = {0, 0, 0, 0, 100}, lost = {100, 100, 100, 0, 40};
         assertEquals(1, ExamRules.hands(won, true) >> ExamRules.BLACK_BULL & 1);

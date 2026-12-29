@@ -21,7 +21,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 | Magics with a real thing in the hand (dice, Game) | partly | Painting has its easel and brush; dice are only drawn |
 | Sealing's crack marks on the target's own body; the new picture of the ultimate | built in, **switched off** (`newLooks.sealing`) | Not seen in a game; until it is on, the game shows the old picture with the new crush |
 | Salamander, big and small, like Veldanava's dragon | not done in the game | Second draft and its files are ready |
-| The Magic Knights Entrance Exam, finished and working | partly | All five tests, the captains' hands, the result screen, squads and stars and the empty road are in the code, not seen in a game. The coliseum in the world and the squad gifts follow |
+| The Magic Knights Entrance Exam, finished and working | partly | All five tests, the captains' hands, the result screen, squads and stars, the empty road, the coliseum in the world and seven of nine squad gifts are in the code, not seen in a game. Open: two gifts that need the Mystic, four people's own looks, the crowd on the stands |
 
 ## 2. Waiting for your answer
 
@@ -126,7 +126,7 @@ Made from `LANE_NOTES.md` and the lists in this folder, and checked against the 
 ## Asked by the owner on 2026-12-29 (typed), and where it stands
 - Winged spirit forms fly; a real broomstick: BUILT (not seen in a game yet).
 - Chrono Anastasis with a meaning for its swords, both of the owner's versions: BUILT. Time buffs as lasting passives, always on with full mastery: BUILT. Time steal 15 %: BUILT.
-- Magic Knight Entrance Exam finished: in work (slices 5a to 5e of `docs/owner/wizard_tower_pack`).
+- Magic Knight Entrance Exam finished: built, not seen in a game (slices 5a to 5e of `docs/owner/wizard_tower_pack`).
 - Asta: half form at 50 %, full form through Nacht's quest, one hand always black and red: looks drawn (`previews/asta_black_red.jpg`), code in work.
 - Time Magic, a look of its own for every spell: drawn (`previews/time_magic_old_new.jpg`), waits for the owner's word, then it is switched on.
 - Research for every magic up front: DONE (`magic_cards/A.md`, `B.md`).

@@ -69,6 +69,12 @@ public final class PathGuide {
         return d < 100 ? "You are at the Grimoire Tower. Walk in through the gate." : "The Grimoire Tower is " + roughDistance(d) + " blocks to the " + compass(dx, dz) + ".";
     }
 
+    /** The way to the coliseum of the entrance exam. */
+    public static String coliseumHint(int dx, int dz) {
+        double d = Math.sqrt((double) dx * dx + (double) dz * dz);
+        return d < 110 ? "You are at the coliseum. The gate is in the south: walk in to take the exam." : "The coliseum is " + roughDistance(d) + " blocks to the " + compass(dx, dz) + ".";
+    }
+
     /** The one-line pointer to a Gateway at this offset from the player. */
     public static String gatewayHint(int dx, int dz) {
         return "The nearest Gateway is " + roughDistance(Math.sqrt((double) dx * dx + (double) dz * dz)) + " blocks to the " + compass(dx, dz) + ".";
