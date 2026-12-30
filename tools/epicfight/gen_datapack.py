@@ -18,6 +18,7 @@ KINDS = {
     "dagger": ("dagger", both({"armor_negation": 10.0, "impact": 0.7, "max_strikes": 0}, {"armor_negation": 10.0, "impact": 0.7, "max_strikes": 1})),
     "axe": ("axe", common(armor_negation=20.0, impact=1.3)),
     "trident": ("trident", common(impact=1.3, max_strikes=3)),
+    "bow": ("bow", common()),
     "fist": ("fist", common(impact=0.7)),
 }
 # Better Combat form -> Epic Fight weapon type (Epic Fight has no hammer, scythe or staff moves: the closest is used)
@@ -26,7 +27,7 @@ BY_FORM = {
     "claymore": "greatsword", "heavy_axe": "greatsword", "double_axe": "greatsword", "hammer": "greatsword",
     "katana": "tachi", "scythe": "longsword", "twin_blade": "longsword",
     "spear": "spear", "glaive": "spear", "staff": "spear",
-    "dagger": "dagger", "axe": "axe", "mace": "axe", "trident": "trident", "claw": "fist", "fist": "fist",
+    "dagger": "dagger", "axe": "axe", "mace": "axe", "trident": "trident", "claw": "fist", "fist": "fist", "bow_two_handed_light": "bow",
 }
 
 def build(out):
