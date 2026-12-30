@@ -52,6 +52,7 @@ def from_jar(path, z, counts):
         lang = json.loads(j.read("assets/" + ns + "/lang/en_us.json"))
         items = sorted(k.split(".", 2)[2] for k in lang if k.startswith("item." + ns + ".") and k.count(".") == 2)
         for item in items:
+            if "data/" + ns + "/capabilities/weapons/" + item + ".json" in names: continue      # the mod ships its own, keep it
             f = "data/" + ns + "/weapon_attributes/" + item + ".json"
             form = json.loads(j.read(f)).get("parent", "").split(":")[-1] if f in names else ""
             kind = "longsword" if item.endswith("long_sword") else BY_FORM.get(form) or by_name(item)
