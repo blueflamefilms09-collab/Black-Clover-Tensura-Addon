@@ -93,7 +93,7 @@ public final class OneGrimoire {
             return;
         }
         if (front == null) {
-            skills.learnSkill(FreeLearn.of(OneGrimoireSkill.self()), Component.translatableWithFallback("anime_multiverse.grimoire.one", "Your grimoires are one skill now: Grimoire."));
+            com.newuniverse.nusmp.blackclover.GrimoireGuard.teach(skills, FreeLearn.of(OneGrimoireSkill.self()), Component.translatableWithFallback("anime_multiverse.grimoire.one", "Your grimoires are one skill now: Grimoire."));
             front = skills.getSkill(id).orElse(null);
             if (front == null) return;
             OneGrimoireSkill.open(front, books.get(0));
@@ -136,8 +136,8 @@ public final class OneGrimoire {
         Skills skills = SkillAPI.getSkillsFrom(p);
         ResourceLocation front = NUSkills.GRIMOIRE.getId(), fire = NUSkills.BOOK_FIRE.getId(), wind = NUSkills.BOOK_WIND.getId();
         try {
-            skills.learnSkill(FreeLearn.of(NUSkills.BOOK_FIRE.get()), Component.empty());
-            skills.learnSkill(FreeLearn.of(NUSkills.BOOK_WIND.get()), Component.empty());
+            com.newuniverse.nusmp.blackclover.GrimoireGuard.teach(skills, FreeLearn.of(NUSkills.BOOK_FIRE.get()), Component.empty());
+            com.newuniverse.nusmp.blackclover.GrimoireGuard.teach(skills, FreeLearn.of(NUSkills.BOOK_WIND.get()), Component.empty());
             sync(p, skills, true);
             ManasSkillInstance g = skills.getSkill(front).orElse(null);
             if (g == null) return SelfTests.Result.fail("the Grimoire skill was not learned beside two books");

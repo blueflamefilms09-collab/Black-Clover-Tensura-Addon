@@ -75,7 +75,7 @@ public final class GrimoireKeeper {
             inst.getOrCreateTag().putString("Cover", GrimoireItem.cover(s).name());
             inst.getOrCreateTag().putInt("Leaves", GrimoireItem.cover(s).tier);
             if (d.contains("Devil")) inst.getOrCreateTag().putString("Devil", d.getString("Devil"));
-            if (SkillAPI.getSkillsFrom(p).learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(inst), Component.literal("Your grimoire restores its magic.").withStyle(ChatFormatting.GOLD))) return;
+            if (com.newuniverse.nusmp.blackclover.GrimoireGuard.teach(SkillAPI.getSkillsFrom(p), com.newuniverse.nusmp.skill.FreeLearn.of(inst), Component.literal("Your grimoire restores its magic.").withStyle(ChatFormatting.GOLD))) return;
             if (p.tickCount % 12000 == 0) {
                 p.displayClientMessage(Component.literal("Your grimoire's magic could not return: another mod or a server rule refused it. "
                         + "Ask an admin.").withStyle(ChatFormatting.RED), false);

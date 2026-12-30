@@ -131,7 +131,7 @@ public final class ForbiddenMagic {
         // The Forbidden grimoire skill: Devil Dive and Five-Leaf Whisper are written at once.
         ManasSkillInstance fb = NUSkills.BOOK_FORBIDDEN.get().createDefaultInstance();
         GrimoireBook.unlock(fb, 1);
-        SkillAPI.getSkillsFrom(p).learnSkill(fb, Component.literal("Forbidden pages bleed into your grimoire.").withStyle(ChatFormatting.DARK_RED));
+        com.newuniverse.nusmp.blackclover.GrimoireGuard.teach(SkillAPI.getSkillsFrom(p), fb, Component.literal("Forbidden pages bleed into your grimoire.").withStyle(ChatFormatting.DARK_RED));
         subtitle(p, Component.literal(p.getName().getString() + " has bound " + devil.displayName + ", " + devil.title + "."));
         com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "spirit.contract", "devil");
         com.newuniverse.nusmp.devil.DevilContracts.grant(p, price, magic.name());                                       // 3.48.0: the Devil Contract system: tier from the price, attribute from the magic

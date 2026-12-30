@@ -93,7 +93,7 @@ public final class SpellPick {
         ServerPlayer p = FakePlayerFactory.get(server.overworld(), new GameProfile(UUID.nameUUIDFromBytes("spell_pick_selftest".getBytes()), "[spell_pick_selftest]"));
         var skills = SkillAPI.getSkillsFrom(p);
         try {
-            skills.learnSkill(FreeLearn.of(NUSkills.BOOK_FIRE.get()), Component.empty());
+            com.newuniverse.nusmp.blackclover.GrimoireGuard.teach(skills, FreeLearn.of(NUSkills.BOOK_FIRE.get()), Component.empty());
             var a = TensuraStorages.getAbilityFrom(p);
             a.setAbilitySlot(a.getActivePreset(), 0, NUSkills.BOOK_FIRE.get(), 0);
             ManasSkillInstance book = bookOf(front(p, 0));

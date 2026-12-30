@@ -31,6 +31,6 @@ public final class FreeLearn {
 
     /** 7.67.0: a grimoire is a gift: never soul energy, and who is too poor for Tensura's price in magicules gets it for nothing instead of being refused. */
     public static boolean grimoire(Skills skills, ManasSkillInstance instance, MutableComponent message) {
-        return skills.learnSkill(noSoulEnergy(instance), message) || skills.learnSkill(of(instance), message);
+        return com.newuniverse.nusmp.blackclover.GrimoireGuard.teach(skills, noSoulEnergy(instance), message) || com.newuniverse.nusmp.blackclover.GrimoireGuard.teach(skills, of(instance), message);
     }
 }

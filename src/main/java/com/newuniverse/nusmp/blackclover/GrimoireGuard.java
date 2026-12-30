@@ -57,11 +57,17 @@ public final class GrimoireGuard {
      */
     static dev.architectury.event.EventResult onUnlock(io.github.manasmods.manascore.skill.api.ManasSkillInstance inst, LivingEntity owner) {
         if (!(owner instanceof ServerPlayer p) || inst == null || !blocksCopy(inst.getSkillId())) return dev.architectury.event.EventResult.pass();
+        if (GrimoireGuardRules.teaching(inst.getSkillId().toString())) return dev.architectury.event.EventResult.pass();
         boolean cat = isCatSkill(inst.getSkillId());
         if (cat && (BlackCatAwakening.brings(p, inst.getSkillId()) || StackWalker.getInstance().walk(s -> GrimoireGuardRules.byRace(s.map(StackWalker.StackFrame::getClassName))))) return dev.architectury.event.EventResult.pass();
         if (StackWalker.getInstance().walk(s -> GrimoireGuardRules.given(s.map(StackWalker.StackFrame::getClassName)))) return dev.architectury.event.EventResult.pass();
         refused(p, inst.getSkillId());
         return dev.architectury.event.EventResult.interruptFalse();
+    }
+
+    /** Every grimoire this mod itself hands out goes through here, so the guard never mistakes it for a theft. */
+    public static boolean teach(io.github.manasmods.manascore.skill.api.Skills skills, io.github.manasmods.manascore.skill.api.ManasSkillInstance inst, net.minecraft.network.chat.MutableComponent message) {
+        return GrimoireGuardRules.teach(inst.getSkillId().toString(), () -> skills.learnSkill(inst, message));
     }
 
     private static void refused(Player thief, ResourceLocation id) {

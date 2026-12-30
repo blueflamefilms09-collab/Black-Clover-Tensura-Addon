@@ -6,6 +6,17 @@ import java.util.stream.Stream;
 public final class GrimoireGuardRules {
     private GrimoireGuardRules() {}
 
+    private static final ThreadLocal<String> TEACHING = new ThreadLocal<>();
+
+    /** 7.93.1: this mod's own gift is marked while it is made. The call stack alone failed in large packs where another mod's code sits between us and the skill API. */
+    static boolean teach(String id, java.util.function.BooleanSupplier learn) {
+        String before = TEACHING.get();
+        TEACHING.set(id);
+        try { return learn.getAsBoolean(); } finally { if (before == null) TEACHING.remove(); else TEACHING.set(before); }
+    }
+
+    static boolean teaching(String id) { return id.equals(TEACHING.get()); }
+
     static boolean ours(String namespace, String path) { return namespace.equals("anime_multiverse") && (path.startsWith("grimoire") || path.startsWith("book_") || path.startsWith("page_") || path.equals("forbidden_magic")); }
 
     /** 7.59.0: the My Hero Academia quirks that cannot be stolen or copied (the owner's design: One For All has one holder, Half-Cold Half-Hot is not for stealing). */

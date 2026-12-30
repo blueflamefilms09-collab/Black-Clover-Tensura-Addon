@@ -53,4 +53,11 @@ class GrimoireGuardRulesTest {
         assertTrue(GrimoireGuardRules.byRace(Stream.of("io.github.manasmods.manascore.skill.impl.SkillStorage", "io.github.manasmods.tensura.race.RaceHelper")));
         assertFalse(GrimoireGuardRules.byRace(Stream.of("io.github.manasmods.manascore.skill.impl.SkillStorage", "io.github.manasmods.tensura.ability.SkillHelper", "io.github.manasmods.tensura.entity.magic.beam.PredatorMistProjectile")));
     }
+
+    /** 7.93.1: a marked gift passes whatever the stack looks like, and only that skill, only while it is made. */
+    @Test
+    void ourOwnGiftIsMarked() {
+        assertTrue(GrimoireGuardRules.teach("a:book_game", () -> GrimoireGuardRules.teaching("a:book_game") && !GrimoireGuardRules.teaching("a:book_fire")));
+        assertFalse(GrimoireGuardRules.teaching("a:book_game"));
+    }
 }

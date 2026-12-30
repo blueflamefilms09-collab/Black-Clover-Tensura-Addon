@@ -240,7 +240,7 @@ public final class BladeNeeds {
         net.minecraft.world.entity.item.ItemEntity drop = null;
         try {
             skills.forgetSkill(id);
-            if (!skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(NUSkills.BOOK_SWORD.get()))) return Result.fail("the stand-in could not learn Sword Magic");
+            if (!com.newuniverse.nusmp.blackclover.GrimoireGuard.teach(skills, com.newuniverse.nusmp.skill.FreeLearn.of(NUSkills.BOOK_SWORD.get()))) return Result.fail("the stand-in could not learn Sword Magic");
             ManasSkillInstance i = skills.getSkill(id).orElseThrow();
             p.getInventory().clearContent();
             ItemStack mine = new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD), other = new ItemStack(net.minecraft.world.item.Items.IRON_SWORD);

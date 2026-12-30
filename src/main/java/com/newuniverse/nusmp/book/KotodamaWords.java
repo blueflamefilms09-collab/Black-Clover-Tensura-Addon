@@ -584,6 +584,6 @@ public final class KotodamaWords {
         t.putInt("Leaves", GrimoireCover.FIVE_LEAF.tier);
         t.putString("Devil", Devil.ZAGRED.name());
         // the grimoire itself arrives through GrimoireBook.onLearnSkill
-        skills.learnSkill(inst, Component.literal("The Word Soul is yours. Kotodama Magic awakens.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
+        com.newuniverse.nusmp.blackclover.GrimoireGuard.teach(skills, inst, Component.literal("The Word Soul is yours. Kotodama Magic awakens.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
     }
 }

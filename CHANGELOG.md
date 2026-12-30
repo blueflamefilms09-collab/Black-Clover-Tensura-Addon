@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.93.1: grimoires can be received again in large modpacks
+
+- Fixed: the Tower Wizard (and other ways to a grimoire) could answer "... could not be bound: another mod or a server rule refused the skill" even in single player. The mod's own anti-theft guard refused its own gift when another mod's code stood between them. The mod's gifts are now marked directly; copy and steal skills are still blocked.
+
 ## 7.93.0: 75 magics redrawn
 
 - **REPLACED:** the spells of 75 magics have a new look, always on: Air, Anti-Magic, Ash, Barrier, Beast, Blood, Bone, Briar, Bubble, Butoh, Chain, Cherry Blossom, Compass, Copper, Cotton, Curse, Dark, Demon Fire, Demon Ice, Demon Water, Dice, Dream, Explosion, Eye, Eyeball, Food, Fungus, Game, Gel, Glass, Gravity, Ice, Iron, Key, Legion, Light, Lightning, Magma, Mercury, Mirror, Mist, Mud, Plant, Poison, Poison Plant, Recombination, Red Ochre, Rock, Sand, Sandstone, Scale, Sealing, Shadow, Shakudo, Slash, Smoke, Snow, Song, Soul, Sound, Spatial, Spike, Star, Steel, Stone, Storm, Sword, Thread, Transmutation, Tree, Vine, Water, Wind, Wing, World Tree.
