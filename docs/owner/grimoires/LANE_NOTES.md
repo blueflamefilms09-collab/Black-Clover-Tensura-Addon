@@ -1476,3 +1476,4 @@ Every magic has its switch in `anime_multiverse/magic-functions-server.toml`, al
   - Five-leaf: the devil's book, with something extra: a devil to unlock or a risky power-up (today: about x6.6, devil inside, Devil Union page).
   - God-Tier: the earned capstone (trial): one unique spell or passive per magic, golden casting effects, better mana efficiency, and BELOW the character grimoires in power (today x16 and x3.4 mana, so its numbers come down or the character books go up).
   - The numbers themselves are not approved: a short table goes to the owner first.
+- Exam, squads, Coliseum, kingdom capitals, traits: the owner's big list of 31 December is in `exam_squads_kingdoms_plan.md` (after the reset, plan first).
