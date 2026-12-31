@@ -1470,4 +1470,4 @@ Every magic has its switch in `anime_multiverse/magic-functions-server.toml`, al
   - Every character of one magic has a style of their own, in looks AND in the way they attack: Magna's, Mereoleona's and each other Crimson Lion King's fire all differ from each other.
   - The basic (generic) grimoires have one specific style of their own per magic, and hold the generic spells.
   - Owner's words: "character exclusive ones should have the same amount as a basic one, but in a certain style. And then classic ones should be in a specific style."
-  - Suggested order (not decided): Fire first (Magna, Mereoleona, Fuegoleon, Leopold, basic) as the pattern, shown to the owner, then the other magics.
+  - DECIDED order (owner, typed, 31 December: "Start with Fire"), after the reset: Fire first (Magna, Mereoleona, Fuegoleon, Leopold, basic) as the pattern, shown to the owner, then the other magics.
