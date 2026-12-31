@@ -1471,3 +1471,8 @@ Every magic has its switch in `anime_multiverse/magic-functions-server.toml`, al
   - The basic (generic) grimoires have one specific style of their own per magic, and hold the generic spells.
   - Owner's words: "character exclusive ones should have the same amount as a basic one, but in a certain style. And then classic ones should be in a specific style."
   - DECIDED order (owner, typed, 31 December: "Start with Fire"), after the reset: Fire first (Magna, Mereoleona, Fuegoleon, Leopold, basic) as the pattern, shown to the owner, then the other magics.
+- FOUR-LEAF, FIVE-LEAF AND GOD-TIER APART (owner typed "Sure." on 31 December, to the voice assistant's offer to add this split to the notes for the trial plan). After the reset:
+  - Four-leaf: a strong, lucky ordinary book: same spells, more power, a nicer look (today: about x2.6 and a 6% lucky hit of x1.5).
+  - Five-leaf: the devil's book, with something extra: a devil to unlock or a risky power-up (today: about x6.6, devil inside, Devil Union page).
+  - God-Tier: the earned capstone (trial): one unique spell or passive per magic, golden casting effects, better mana efficiency, and BELOW the character grimoires in power (today x16 and x3.4 mana, so its numbers come down or the character books go up).
+  - The numbers themselves are not approved: a short table goes to the owner first.
