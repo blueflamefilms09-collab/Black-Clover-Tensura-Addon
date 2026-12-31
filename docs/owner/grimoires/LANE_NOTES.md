@@ -1464,3 +1464,10 @@ Every magic has its switch in `anime_multiverse/magic-functions-server.toml`, al
   - Getting one: weight 0.1 of about 100 in the old ceremony roll (`Ceremony.rollTier`), Clover only, with a magic from `starterMagics`. The Tower Wizard (on by default) gives three or four leaves only, although his third road (Fate) shows a god-tier book on its page (`TowerPage.ROAD_COVERS`).
   - PROPOSED, nothing decided by the owner: a real way to earn it; a power of its own; its own cast look and book effects; power numbers looked at again together with the character grimoires (a character's basic book must not be worthless next to x16); the Fate page not promising a book it cannot give; does it mix with character grimoires or not.
   - DECIDED (owner, typed, 31 December: "Earn it in a trial"): a God-Tier grimoire is earned in a trial, not rolled. For after the reset. First show the owner a short trial design (where, how hard, what it costs to fail) before building; server-side, bounded cost, admin command to start and skip it, advancement. The other proposed fixes above are still open.
+- DECIDED (owner, typed, 31 December), CHARACTER GRIMOIRES, for every character of every magic, not only the ones named so far. After the reset:
+  - FIRST research how each character's magic looks, how it works and how they attack; THEN build.
+  - Each character's grimoire has the SAME NUMBER of spells as a basic one: the anime spells first, the rest custom spells made in that character's own style.
+  - Every character of one magic has a style of their own, in looks AND in the way they attack: Magna's, Mereoleona's and each other Crimson Lion King's fire all differ from each other.
+  - The basic (generic) grimoires have one specific style of their own per magic, and hold the generic spells.
+  - Owner's words: "character exclusive ones should have the same amount as a basic one, but in a certain style. And then classic ones should be in a specific style."
+  - Suggested order (not decided): Fire first (Magna, Mereoleona, Fuegoleon, Leopold, basic) as the pattern, shown to the owner, then the other magics.
