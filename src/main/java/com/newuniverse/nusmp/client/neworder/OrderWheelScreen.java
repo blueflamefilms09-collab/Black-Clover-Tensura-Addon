@@ -140,7 +140,8 @@ final class OrderWheelScreen extends Screen {
     public boolean mouseClicked(double mx, double my, int button) {
         if (onBook(mx, my) && minecraft != null && skill != null) { minecraft.setScreen(new OrderBookScreen(OrderRules.rule(chosen))); return true; }
         int i = under(mx, my);
-        if (i >= 0) chosen = i;
+        if (i < 0) return super.mouseClicked(mx, my, button);          // empty space: a stray click must not set or drop a rule
+        chosen = i;
         send(button == 1 || hasShiftDown());
         return true;
     }
