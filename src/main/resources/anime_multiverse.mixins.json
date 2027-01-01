@@ -18,7 +18,9 @@
     "ResearcherEngravingMixin",
     "SynthesisEngravingMixin",
     "SkillShopBlacklistMixin",
-    "EnergyCostMixin"
+    "EnergyCostMixin",
+    "NightmareCopyGuardMixin",
+    "LuciferVictimMixin"
   ],
   "client": [
     "client.ComingSoonTextMixin",

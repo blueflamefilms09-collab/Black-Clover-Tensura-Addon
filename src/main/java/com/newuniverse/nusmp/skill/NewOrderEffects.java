@@ -523,6 +523,10 @@ public final class NewOrderEffects {
     /** Rebel, always on. Tensura asks this before a skill is taken or copied (predation, usurping, analysing): the victim, the thief, true for a theft, the skill. New Order stays with its owner. */
     public static EventResult onPlunder(Entity victim, Entity thief, boolean steal, Changeable<ManasSkill> skill) {
         if (!(victim instanceof ServerPlayer p) || !(skill.get() instanceof NewOrderSkill) || !OrderConfig.enabled(p.level()) || !OrderConfig.rebel()) return EventResult.pass();
+        // one blow every 2 s: Lucifer copies what hurts it, so the Rebel blow itself would otherwise call Rebel again
+        long now = p.level().getGameTime();
+        if (now - thief.getPersistentData().getLong("nusmp_rebel_at") < 40) return EventResult.interruptFalse();
+        thief.getPersistentData().putLong("nusmp_rebel_at", now);
         SpellRuntime.later(p.serverLevel(), 1, () -> { if (thief instanceof LivingEntity t && t != p) rebel(p, t); });      // one tick later: the thief's skill list is being walked right now
         return EventResult.interruptFalse();
     }
