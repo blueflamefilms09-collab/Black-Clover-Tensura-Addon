@@ -170,18 +170,15 @@ public final class CanonSpells {
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0));
         if (uses == 2) p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 1200, 0));
         SpellRuntime.zone(p.serverLevel(), 600, 10, age -> cutSpells(p, p.getBoundingBox().inflate(2.5)));   // magic near you erodes
-        com.newuniverse.nusmp.blackclover.ModeArmor.start(p, com.newuniverse.nusmp.blackclover.ModeArmor.Mode.DEMON, 600);              // 0.38: Asta's Anti-Magic Demon Mode armour
+        com.newuniverse.nusmp.blackclover.ModeArmor.start(p, AstaUnion.look(p, i), 600);              // 0.38: Asta's Anti-Magic Demon Mode armour
         b.vfx(p, VfxShape.ANTI_MAGIC_SLASH, p.position().add(0, 1, 0), p.position().add(0, 2, 0), 30, 2f);
         return true;
     }
 
     /** Bull Thrust - both swords pointed ahead, hurled forward: every spell in front is dispelled on contact. */
     public static boolean bullThrust(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0, 1).normalize(), dest = null;
-        for (double d = 14; d >= 1; d -= 0.5) {
-            Vec3 c = from.add(dir.scale(d));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0, 1).normalize();
+        Vec3 dest = SpellFixes.dashEnd(p, dir, 14, 1);
         if (dest == null) { GrimoireBook.fail(p, "No room to charge."); return false; }
         cutSpells(p, new AABB(from, dest).inflate(2));
         for (LivingEntity t : GrimoireBook.along(p, from.add(0, 1, 0), dest.add(0, 1, 0), 1.5)) {
@@ -221,9 +218,13 @@ public final class CanonSpells {
             Vec3 dir = new Vec3(look.x * Math.cos(a) - look.z * Math.sin(a), look.y, look.x * Math.sin(a) + look.z * Math.cos(a));
             flyingSlash(b, i, p, mode, dir, 8, 1.8, 10, VfxShape.WIND_SLASH, false);
         }
+        own(b, p, VfxShape.SWORD_FX2, p.position(), p.position().add(0, 1, 0), 26, 3f);                                  // Licht's swords stand round the caster while the slashes fly
         b.castCircle(p, 1f);
         return true;
     }
+
+    /** A picture Sword Magic had not before: with visual.flowingMagic off nothing is shown for it (its older look is itself, ElementFlowLayer). */
+    private static void own(GrimoireBook b, ServerPlayer p, VfxShape shape, Vec3 from, Vec3 to, int ticks, float power) { b.vfx(p, shape, b.colorFor(p), from, to, ticks, power, com.newuniverse.nusmp.vfx.ElementFlow.seed(shape, 0)); }
 
     /** Demon-Dweller Sword: Conquering Eon - the sword drinks your allies' magic, then one devastating slash; it heals you. */
     public static boolean conqueringEon(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
@@ -231,6 +232,9 @@ public final class CanonSpells {
         for (var other : p.serverLevel().players()) if (other != p && other.distanceToSqr(p) < 16 * 16 && other.isAlliedTo(p)) allies++;
         float dmg = 20 + 4 * Math.min(5, allies);
         longCut(b, i, p, mode, 28, 2.6, dmg, VfxShape.WIND_SLASH, false, true);
+        LivingEntity first = GrimoireBook.target(p, 28);
+        Vec3 at = first != null ? first.position() : p.position().add(p.getViewVector(1f).multiply(1, 0, 1).normalize().scale(8));
+        own(b, p, VfxShape.SWORD_FX3, at.add(0, 1, 0), at.add(0, 1, 0), 26, 1.5f);                                       // the great sword comes down where the slash cuts
         BalanceLaw.heal(p, 6 + 2 * Math.min(5, allies));
         return true;
     }
@@ -306,7 +310,7 @@ public final class CanonSpells {
         return true;
     }
 
-    private static final net.minecraft.resources.ResourceLocation BLACK_BLADE = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("nusmp", "black_blade_reach");
+    private static final net.minecraft.resources.ResourceLocation BLACK_BLADE = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "black_blade_reach");
 
     /** Dark Cloaked Black Blade - darkness coats the sword and forms a longer blade: more reach and bite for 30 s. */
     public static boolean blackBlade(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {

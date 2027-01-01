@@ -1,0 +1,20 @@
+guidepost PLANT_FX1=cast PLANT_FX3=burst
+hundred_flowers PLANT_FX2=zone
+yggdrasil ELF_CIRCLE=zone*2.2 EARTH_RISE=hide
+briar_prison THREAD_WEB=zone SEAL_CHAINS=hide
+seed_bloom PLANT_FX1=cast PLANT_FX3=burst
+healing_bloom PLANT_FX1=cast PLANT_FX2=zone
+flower_sprite PLANT_FX3=burst
+ivy_barrier PLANT_FX2=front
+petal_storm PLANT_FX2=zone
+mimosa_magic_flower_cannon PLANT_FX1=cast PLANT_FX3=burst PLANT_FX2=hide LIGHT_FLARE=hide
+mimosa_dream_healing_cradle PLANT_FX3=burst PLANT_FX2=hide PLANT_FX1=hide
+mimosa_princess_healing_robe PLANT_FX3=burst PLANT_FX2=hide PLANT_FX1=hide
+mimosa_flower_princess_utopia PLANT_FX2=zone PLANT_FX3=hide TREE_FX2=hide LIGHT_FLARE=hide
+magic_flower_bullet PLANT_FX1=cast PLANT_FX3=burst
+pollen_puff PLANT_FX3=cast
+bloom_leap PLANT_FX3=burst
+sunflower_beam PLANT_FX1=cast
+wisteria_ward PLANT_FX3=burst
+lullaby_blossom PLANT_FX2=zone
+princess_healing_flower_garden PLANT_FX2=zone

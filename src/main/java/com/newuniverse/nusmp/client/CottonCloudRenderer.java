@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
  * heaps round the foe for Sheep Bondage; a puff that swells and fades for a strike's landing.
  */
 public class CottonCloudRenderer extends EntityRenderer<CottonCloudEntity> {
-    static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("nusmp", "textures/entity/cotton_cloud.png");
+    static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/cotton_cloud.png");
     private final CottonCloudModel model;
 
     public CottonCloudRenderer(EntityRendererProvider.Context ctx) {
@@ -28,6 +28,7 @@ public class CottonCloudRenderer extends EntityRenderer<CottonCloudEntity> {
 
     @Override
     public void render(CottonCloudEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (e.hidden()) return;
         float age = e.tickCount + partial, s = e.cloudScale() * 0.0625f * 1.25f;
         int mode = e.mode();
         int alpha = 255;

@@ -1,0 +1,55 @@
+{
+ "name": "AFTER (proposal, not in the mod): Celestial Lancer with the crystal lance First Light",
+ "skin": "../model/celestial_lancer.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   60,
+   0,
+   -42
+  ],
+  "arm_l": [
+   -6,
+   16,
+   0
+  ],
+  "leg_r": [
+   -5,
+   2,
+   0
+  ],
+  "leg_l": [
+   6,
+   2,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/celestial_lancer_parts.geo.json",
+   "tex": "../model/celestial_lancer_parts.png",
+   "glow": "../model/celestial_lancer_parts_glow.png"
+  },
+  {
+   "geo": "../model/celestial_lancer_armour.geo.json",
+   "tex": "../model/celestial_lancer_armour.png",
+   "glow": "../model/celestial_lancer_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/first_light.txt",
+   "tex": "../weapon/first_light.png",
+   "glow": "../weapon/first_light_glow.png",
+   "length": 3.2,
+   "grip": 0.2083,
+   "tilt": 84,
+   "at": [
+    -5.5,
+    13,
+    0
+   ]
+  }
+ ]
+}

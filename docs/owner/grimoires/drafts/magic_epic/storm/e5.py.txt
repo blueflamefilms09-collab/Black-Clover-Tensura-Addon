@@ -1,0 +1,20 @@
+h=open('HqStorm.java').read()
+def rep(a,b):
+    global h
+    assert a in h,a[:80]; h=h.replace(a,b)
+rep("        for (int k = 0; k < 3; k++) {                                             // three thin sheets","""        for (int j = 0; j < 5; j++) for (int i = 0; i <= n; i++) {               // the body of the blade: a hard edge in front, thinning out behind
+            float a = i % n * TAU / n, f = j / 4f, mid = 0.5f + 0.5f * cos(a - FAST); leaf(0, a, f, out, len * 1.05f, 1.0f, 0.75f * (0.6f + 0.6f * mid) * (1 - 0.55f * end), spin); float tear = 0.65f + 0.35f * sin(a * 9 + 3 * f + spin);
+            m.node(FACE[0], FACE[1], FACE[2], 0.5f, 0.5f, alpha(blend(j == 0 ? 0xFFE6EEF4 : 0xFF6F8AA6, 0xFF2E4058, smooth(f * 1.3f)), on * gone * (j == 0 ? 0.9f : 0.78f * (1 - f) * tear) * near(m, FACE[0], FACE[1], FACE[2])));
+        }
+        m.net(SOFT, false, n + 1);
+        for (int k = 0; k < 3; k++) {                                             // three thin sheets""")
+rep("wind = (u < 0 ? 0.8f : 0.95f) + 0.22f * k","wind = (u < 0 ? 0.9f : 1.15f) + 0.22f * k")
+rep("s = r * (0.15f + 0.30f * rnd(i, 307) * rnd(i, 308) + 0.10f * thick) * smooth((drawn - w) * 12) * (1 - smooth(end))","s = r * (0.15f + 0.30f * rnd(i, 307) * rnd(i, 308) + 0.10f * thick) * smooth((drawn - w) * 12) * (1 + 0.5f * end)")
+rep("0.08f * (cos(b) * 0.6f - sin(b) * 0.8f), 1, i + 1000","0.08f * (cos(b) * 0.6f - sin(b) * 0.8f), 1 - smooth(end * 1.7f - 0.6f * rnd(i, 310)), i + 1000")
+i=h.index("        for (int i = 0, c = m.some(26, 14); i < c; i++) { float a = TAU"); j=h.index("        for (int i = 0, c = m.some(150, 50)",i)
+h=h[:i]+"""        float ox = foeX * (1 - run), oz = foeZ * (1 - run);                       // the water runs from under the foe until it has covered the whole ground round him
+        for (int i = 0, c = m.some(40, 18); i < c; i++) { float a = i * 2.39996f + no, q = (0.4f + (r - 0.4f) * run) * (0.62f + 0.42f * rnd(i + no, 352)), w = (0.7f + 1.5f * rnd(i, 355)) * (0.4f + 0.9f * run), l = (0.9f + 1.5f * rnd(i, 353)) * (1 - 0.4f * g); surge(m, ox, oz, a, q, l, w, 0.10f + 0.34f * sin(PI * g) * rnd(i, 356), alpha(blend(0xFF5C7690, RAIN, rnd(i, 354)), (1 - smooth((g - 0.40f) / 0.60f)) * near(m, ox + q * cos(a), 0, oz + q * sin(a))), (i & 1) == 0); }
+"""+h[j:]
+rep("private static void surge(MagicMesh m, float a,","private static void surge(MagicMesh m, float x, float z, float a,")
+rep("cell(m, 2, 3, 1, 1, o * c, 0.03f + h / 2, o * s,","cell(m, 2, 3, 1, 1, x + o * c, 0.03f + h / 2, z + o * s,")
+open('HqStorm.java','w').write(h)

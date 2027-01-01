@@ -1,0 +1,16 @@
+created_blade +cast@24:22
+created_wall EARTH_SPIKES=cast:44
+arsenal WEAPON_CONSTRUCTS=zone*3:160
+painted_menagerie ALCHEMY_CIRCLE=zone:40
+created_crystal_armor WIKI_MAGIC_FIELD=front:50
+wind_hawk WIKI_MAGIC_CAST=cast:20! MAGIC_CIRCLE_EXPLOSION=burst*3
+climbing_coelacanth WIKI_MAGIC_CAST=cast:24
+created_spear WIKI_MAGIC_CAST=cast:20
+created_shield WIKI_MAGIC_FIELD=zone*3:200
+created_arrows WIKI_MAGIC_CAST=cast:22! MAGIC_CIRCLE_EXPLOSION=burst*3
+created_chains WIKI_MAGIC_CAST=cast
+created_hammer WIKI_MAGIC_BURST=front*3:36
+created_steed WIKI_MAGIC_CAST=cast:20
+created_cage WIKI_MAGIC_FIELD=zone*3:80! MAGIC_CIRCLE=hide
+created_repairs ELF_CIRCLE=front*3:40
+created_colossus WIKI_MAGIC_BURST=front*3:44

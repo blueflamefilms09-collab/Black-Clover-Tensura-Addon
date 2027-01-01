@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:dungeon/mega_overstay_escape",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:juggernaut_heart"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_overstay_slain.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_overstay_slain.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_mega_overstay_slain": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mega.overstay_slain"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_mega_overstay_slain"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

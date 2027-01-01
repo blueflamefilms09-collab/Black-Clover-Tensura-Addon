@@ -1,0 +1,15 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+/** The door from the film to the drawing. */
+public final class SpaceStage {
+    private SpaceStage() {}
+    private static final float[] LIMB = new float[72], PAST = new float[48];
+    public static float[] limbs() { return LIMB; }
+    public static float[] past() { return PAST; }
+    public static void place(int sky, int ground) { HqSpatial.sky = HqGate.sky = sky; HqSpatial.ground = HqGate.ground = ground; }
+    public static void first(boolean yes) { HqSpatial.first = yes; }
+    /** The gates drawn since the last call with {@code clear}: eight numbers each (HqGate.BENDS). */
+    public static float[] bends() { return HqGate.BENDS; }
+    public static int bent(boolean clear) { int n = HqGate.bends; if (clear) HqGate.bends = 0; return n; }
+    public static float edge(float a, float t) { return HqGate.edge(a, t); }
+}

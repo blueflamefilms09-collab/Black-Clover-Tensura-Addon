@@ -1,0 +1,26 @@
+"""The slash sheet, 1024 x 1024, a height map in alpha: left half the body of a cut (across: razor edge -> torn inside, down: the way it was drawn), then hair streaks, then the breath of light outside the edge."""
+import numpy as np
+from PIL import Image
+N = 1024; rg = np.random.default_rng(7); out = np.zeros((N, N))
+def strand(w, along, cross):
+    """noise drawn out along the stroke"""
+    a = rg.random((N // along + 3, w // cross + 3)); y = np.linspace(0, a.shape[0] - 2.001, N); x = np.linspace(0, a.shape[1] - 2.001, w)
+    i, j = y.astype(int), x.astype(int); f, g = (y - i)[:, None], (x - j)[None]; f = f * f * (3 - 2 * f)
+    return (a[i][:, j] * (1 - g) + a[i][:, j + 1] * g) * (1 - f) + (a[i + 1][:, j] * (1 - g) + a[i + 1][:, j + 1] * g) * f
+w = 512; u = np.linspace(0, 1, w)[None]
+s = .45 * strand(w, 260, 14) + .33 * strand(w, 170, 5) + .22 * strand(w, 90, 2)
+s = np.clip((s - .30) / .42, 0, 1)
+body = 1.0 - .58 * u ** .62                       # high at the edge, lower inside
+body = body * (.55 + .45 * s) - np.clip((u - .45) / .55, 0, 1) ** 1.4 * (1.05 - .85 * s)     # the inside is open between the strands
+body = np.maximum(body, np.exp(-(u / .055) ** 2))    # the razor edge itself
+body *= np.clip(u / .006, 0, 1) * np.clip((1 - u) / .02, 0, 1)
+out[:, :512] = np.clip(body, 0, 1)
+w = 256; x = np.arange(w)[None]; y = np.arange(N)[:, None]; h = np.zeros((N, w))
+for k in range(26):
+    c, l, m, t = rg.uniform(10, w - 10), rg.uniform(160, 560), rg.uniform(0, N), rg.uniform(.8, 3.2)
+    for q in (-N, 0, N):
+        f = np.clip(1 - np.abs(y - m - q) / l, 0, 1); h = np.maximum(h, np.exp(-((x - c) / (t * f ** .6 + .3)) ** 2) * f ** .5)
+out[:, 512:768] = h
+out[:, 768:] = (1 - np.linspace(0, 1, 256)[None]) ** 2.2 * (.75 + .25 * strand(256, 200, 30))
+Image.merge('RGBA', [Image.new('L', (N, N), 255)] * 3 + [Image.fromarray((out * 255).astype('uint8'))]).save('tex/magic_own_draft.png')
+Image.fromarray((out * 255).astype('uint8')).resize((512, 512)).save('sheet.png')

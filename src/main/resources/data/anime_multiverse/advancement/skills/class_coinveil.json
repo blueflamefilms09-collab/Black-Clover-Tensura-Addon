@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:coinveil"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_coinveil.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_coinveil.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_coinveil_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:coinveil_hood"
+          }
+        ]
+      }
+    },
+    "have_coinveil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:coinveil"
+          }
+        ]
+      }
+    },
+    "have_coinveil_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:coinveil_leggings"
+          }
+        ]
+      }
+    },
+    "have_coinveil_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:coinveil_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_coinveil_hood"
+    ],
+    [
+      "have_coinveil"
+    ],
+    [
+      "have_coinveil_leggings"
+    ],
+    [
+      "have_coinveil_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

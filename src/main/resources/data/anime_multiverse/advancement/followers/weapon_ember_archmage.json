@@ -1,0 +1,38 @@
+{
+  "parent": "anime_multiverse:followers/gear",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:emberwake_staff"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.weapon_ember_archmage.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.weapon_ember_archmage.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "have_emberwake_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:emberwake_staff"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_emberwake_staff"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

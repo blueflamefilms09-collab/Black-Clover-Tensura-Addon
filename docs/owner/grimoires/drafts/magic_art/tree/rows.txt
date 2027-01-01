@@ -1,0 +1,15 @@
+attribute_bolt TREE_FX1=cast TREE_FX3=burst
+attribute_cut TREE_FX1=cast:36
+attribute_field TREE_FX2=zone
+attribute_domain TREE_FX2=zone:80 TREE_FX3=burst*2
+attribute_guard TREE_FX3=zone:200
+heartwood_guardian TREE_FX3=burst:36
+seedling_volley TREE_FX1=cast TREE_FX3=burst
+timber_wall TREE_FX2=front:200 TREE_FX3=frontburst
+verdant_canopy TREE_FX2=zone
+heartwood_fist TREE_FX3=cast:20
+acorn_barrage TREE_FX1=cast TREE_FX3=burst
+branch_snap TREE_FX3=cast:18
+sap_trap TREE_FX2=cast
+rooted_stance TREE_FX3=zone
+whirling_leaf_storm TREE_FX2=hide MAGIC_CIRCLE=hide +zone*6:100

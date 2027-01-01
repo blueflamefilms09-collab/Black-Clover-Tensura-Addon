@@ -1,0 +1,35 @@
+{
+ "id": "mametaro",
+ "plan": "plant",
+ "material": "leaf",
+ "colors": {
+  "main": "#b1db56",
+  "accent": "#27562c",
+  "belly": "#f9ec73",
+  "dark": "#1b3a1f",
+  "eye": "#72ffac",
+  "glow": "#72ffac",
+  "horn": "#f2e8d0",
+  "membrane": "#f9ec73",
+  "shell": "#b1db56",
+  "leaf": "#6daa3d"
+ },
+ "options": {
+  "height": 5,
+  "width": 17,
+  "tall": 18,
+  "leaves": 5,
+  "leaf": 9,
+  "profile": [
+   0.62,
+   0.9,
+   1,
+   1,
+   0.9,
+   0.66
+  ],
+  "face": 0.55
+ },
+ "extras": [],
+ "scale": 0.656
+}

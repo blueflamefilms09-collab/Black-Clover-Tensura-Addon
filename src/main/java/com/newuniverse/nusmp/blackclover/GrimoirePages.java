@@ -54,7 +54,7 @@ public final class GrimoirePages {
     }
 
     public static MagicType magicOf(ManasSkillInstance i) {
-        if (i.getSkill() instanceof com.newuniverse.nusmp.book.GrimoireBook b) return b.magic;
+        if (i.getSkill() instanceof com.newuniverse.nusmp.book.GrimoireBook b) return b.magicNow();
         if (i.getSkill() instanceof com.newuniverse.nusmp.skill.GrimoireMagicSkill g && g.fixedMagic() != null) return g.fixedMagic();
         return MagicType.byName(i.getOrCreateTag().getString("Magic"));
     }
@@ -70,7 +70,7 @@ public final class GrimoirePages {
 
     public static boolean grant(ServerPlayer p, ManasSkill page) {
         if (has(p, page)) return false;
-        boolean ok = SkillAPI.getSkillsFrom(p).learnSkill(page.createDefaultInstance(),
+        boolean ok = GrimoireGuard.teach(SkillAPI.getSkillsFrom(p), page.createDefaultInstance(),
                 Component.literal("A new page writes itself into your grimoire.").withStyle(ChatFormatting.GOLD));
         if (ok) {
             p.displayClientMessage(Component.literal("New page: ").withStyle(ChatFormatting.GOLD)
@@ -122,7 +122,7 @@ public final class GrimoirePages {
                 }
             }
             skills.forgetSkill(legacy.get().getSkillId());
-            skills.learnSkill(inst, Component.literal("Your grimoire awakens as a Unique skill.").withStyle(ChatFormatting.GOLD));
+            GrimoireGuard.teach(skills, inst, Component.literal("Your grimoire awakens as a Unique skill.").withStyle(ChatFormatting.GOLD));
         }
     }
 }

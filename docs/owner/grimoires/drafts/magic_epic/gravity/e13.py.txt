@@ -1,0 +1,17 @@
+s=open('HqGravity.java').read()
+def one(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:70]); s=s.replace(a,b)
+one("if (d < 0.02f || s < 0.02f) return; dug = true; pit = -s;","if (d < 0.02f || s < 0.02f) return; float full = clamp(d / 0.30f); s *= mix(0.30f, 1, full); dug = true; pit = -s;       // what closes up gets smaller and turns to soft earth, it leaves no black tile\n       ")
+one("soil(seed % 3 == 0 ? ROCK : LOAM, 0.42f * gloom)","blend(bright(ground, 0.85f), soil(seed % 3 == 0 ? ROCK : LOAM, mix(0.95f, 0.50f * gloom, full)), clamp(d * 7))")
+one("gloom = mix(2.1f, 0.5f, up); hole(m, x, z, s * mix(0.35f, 1, up), d * up, seed)","gloom = 0.55f; hole(m, x, z, s, d * up, seed)")
+one("float e = r + l * out, y = 0.05f;","float e = r + l * out, y = lay;")
+one("    private static void combed(","    private static float lay = 0.05f;\n    private static void combed(")
+one("stroke(m, 4, 0.34f + 0.22f * w, i % 2, 0.95f)","stroke(m, 4, (0.42f + 0.24f * w) * clamp((top - foot) / 5), i % 2, 0.95f)")
+one("        combed(m, R * 0.12f, R * 0.90f, jerk * left, 1, m.some(150, 60), 507);","        lay = 0.13f; combed(m, R * 0.12f, R * 0.88f, jerk * left, 1.25f, m.some(210, 80), 507); lay = 0.05f;")
+a=s.index("        float air = ease("); b=s.index("        lay = 0.13f;")
+s=s[:a]+'''        float air = ease((b + 0.3f) / 1.2f) * left, high = 1.95f + 2.2f * (1 - ease(b / 1.3f)); if (air > 0.03f) { int c = 20;               // the bent air: a low lens, through which ground and sky change places
+            for (int s = 0; s < 2; s++) for (int k = 0; k < 4; k++) { for (int i = 0; i <= c; i++) for (int o = 0; o < 2; o++) { float f = (k + o) / 4f, a = TAU * i / c, r = R * 0.96f * f; flat(m, cos(a) * r, high + (s == 0 ? 0.85f : -0.30f) * (1 - f * f) * air, sin(a) * r, alpha(s == 0 ? blend(bright(ground, 0.75f), LEAD, 0.55f) : blend(sky, LEAD, 0.25f), (0.10f + 0.34f * f * f) * air)); } m.net(SOFT, false, 2); }
+            for (int i = 0; i < 4; i++) { float w = rnd(i, 506), r = R * (0.97f - 0.03f * i), a0 = 1.65f * i + 0.5f * w; int k = 10; for (int j = 0; j < k; j++) { float a = a0 + (0.9f + 0.6f * w) * j / (k - 1f); line(j, cos(a) * r, high + 0.03f * i, sin(a) * r); } stroke(m, k, 0.10f + 0.06f * w, 0, 0.9f * air); } }
+'''+s[b:]
+open('HqGravity.java','w').write(s)

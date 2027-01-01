@@ -1,0 +1,71 @@
+{
+ "name": "AFTER (proposal): Hearthguard Squire with hearth shield and fire-hammer",
+ "skin": "../model/hearthguard.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   88,
+   0,
+   10
+  ],
+  "arm_l": [
+   55,
+   0,
+   -25
+  ],
+  "leg_r": [
+   -4,
+   3,
+   0
+  ],
+  "leg_l": [
+   5,
+   3,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/hearthguard_parts.geo.json",
+   "tex": "../model/hearthguard_parts.png",
+   "glow": "../model/hearthguard_parts_glow.png"
+  },
+  {
+   "geo": "../model/hearthguard_armour.geo.json",
+   "tex": "../model/hearthguard_armour.png",
+   "glow": "../model/hearthguard_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/hearth_hammer.txt",
+   "tex": "../weapon/hearth_hammer.png",
+   "glow": "../weapon/hearth_hammer_glow.png",
+   "length": 1.9188,
+   "grip": 0.21173,
+   "tilt": 31.0,
+   "twist": 5.5,
+   "at": [
+    -6.0,
+    12.9,
+    0.0
+   ]
+  },
+  {
+   "hand": "l",
+   "mesh": "../weapon/hearth_shield.txt",
+   "tex": "../weapon/hearth_shield.png",
+   "glow": "../weapon/hearth_shield_glow.png",
+   "length": 1.425,
+   "grip": 0.66886,
+   "tilt": 55.0,
+   "twist": 105.0,
+   "at": [
+    6.019,
+    10.585,
+    1.621
+   ]
+  }
+ ]
+}

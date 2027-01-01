@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dragonball/taught",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dragonball.taught_5.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dragonball.taught_5.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_db_skill_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "db.skill",
+        "count": 5
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_db_skill_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

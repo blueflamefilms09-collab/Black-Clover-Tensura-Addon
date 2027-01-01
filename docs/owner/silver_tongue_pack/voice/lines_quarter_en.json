@@ -1,0 +1,182 @@
+[
+ {
+  "id": "pact_gent_awaken",
+  "en": "Welcome to my table. Every wish has a price, and I am very good at prices."
+ },
+ {
+  "id": "pact_lady_awaken",
+  "en": "Oh my. A new master who wants everything. I do love greedy people."
+ },
+ {
+  "id": "pact_elder_awaken",
+  "en": "A long road begins with one step. You tripped on it. I saw. Everyone saw. Anyway, welcome, I am your teacher now."
+ },
+ {
+  "id": "pact_gent_how_1",
+  "en": "It is simple. You name what you want, you name what you give, and the other one signs."
+ },
+ {
+  "id": "pact_lady_how_1",
+  "en": "Listen closely. You choose what they give and what they get. Then they sign, all by themselves."
+ },
+ {
+  "id": "pact_elder_how_1",
+  "en": "You want a thing. They want a thing. You write it down, they sign. A goat could do it. A goat did do it. Nice goat, terrible lawyer."
+ },
+ {
+  "id": "pact_gent_unfair_target",
+  "en": "They lose badly here. I will have to warn them, house rules."
+ },
+ {
+  "id": "pact_lady_unfair_target",
+  "en": "So cruel. I have to warn them, you know. Pity."
+ },
+ {
+  "id": "pact_elder_unfair_target",
+  "en": "He who takes everything stands alone. Very rich, but alone. Fine, it does sound good. I still have to warn them."
+ },
+ {
+  "id": "pact_gent_offer_sent",
+  "en": "The cards are on the table. Now we wait."
+ },
+ {
+  "id": "pact_lady_offer_sent",
+  "en": "It is sent. Watch their hands. Hands never lie."
+ },
+ {
+  "id": "pact_elder_offer_sent",
+  "en": "Patience is a quiet river. So now we wait. Quietly. Did they answer? No? What about now?"
+ },
+ {
+  "id": "pact_gent_offer_received",
+  "en": "Someone wants something from you. Read every line before you sign."
+ },
+ {
+  "id": "pact_lady_offer_received",
+  "en": "An offer, just for you. Read it all, dear. I bite when you skip lines."
+ },
+ {
+  "id": "pact_elder_offer_received",
+  "en": "A wise student reads before signing. Every line. Yes, the small ones too. Especially the small ones. Why do you think they are small?"
+ },
+ {
+  "id": "pact_gent_signed",
+  "en": "Signed. The game has begun."
+ },
+ {
+  "id": "pact_lady_signed",
+  "en": "Signed and sealed. Now you belong to your word."
+ },
+ {
+  "id": "pact_elder_signed",
+  "en": "Two hands, one promise. Beautiful. I give it a week. No, no, I believe in you. Four days."
+ },
+ {
+  "id": "pact_gent_refused",
+  "en": "They fold. A wise player, perhaps."
+ },
+ {
+  "id": "pact_lady_refused",
+  "en": "Rejected. Oh, your face. I will treasure it."
+ },
+ {
+  "id": "pact_elder_refused",
+  "en": "When one door closes, another one opens. This one closed on your face. Loudly. I am not laughing, that is a cough."
+ },
+ {
+  "id": "pact_gent_task_done",
+  "en": "One promise kept. Keep going."
+ },
+ {
+  "id": "pact_lady_task_done",
+  "en": "Good. You can obey after all."
+ },
+ {
+  "id": "pact_elder_task_done",
+  "en": "Great things are built from small steps. That was a very small step. But it was a step! I am so proud. Mildly."
+ },
+ {
+  "id": "pact_gent_warning",
+  "en": "That was close to cheating. You have one chance to repair it."
+ },
+ {
+  "id": "pact_lady_warning",
+  "en": "Naughty. Fix it quickly, or I get to enjoy myself."
+ },
+ {
+  "id": "pact_elder_warning",
+  "en": "Everybody makes mistakes. I never did, but I heard about it. Fix this one quickly, the clock is not as nice as I am."
+ },
+ {
+  "id": "pact_gent_broken_by_target",
+  "en": "They cheated. Everything on the table is yours."
+ },
+ {
+  "id": "pact_lady_broken_by_target",
+  "en": "They broke their word. Take everything. I will watch."
+ },
+ {
+  "id": "pact_elder_broken_by_target",
+  "en": "Trust is a glass cup. They dropped it. On purpose. Good news, you keep all the cups. And the table. And their stuff."
+ },
+ {
+  "id": "pact_gent_ended_agreed",
+  "en": "Both sides stand up from the table. Clean."
+ },
+ {
+  "id": "pact_lady_ended_agreed",
+  "en": "You both let go. How grown up."
+ },
+ {
+  "id": "pact_elder_ended_agreed",
+  "en": "To let go is also strength. Look at you two, talking like adults. I do not like it. It is weird."
+ },
+ {
+  "id": "pact_gent_done",
+  "en": "A promise fulfilled to the last letter. Beautiful."
+ },
+ {
+  "id": "pact_lady_done",
+  "en": "All promises kept. I am almost disappointed."
+ },
+ {
+  "id": "pact_elder_done",
+  "en": "A promise kept is worth more than gold. Not to the shop, I tried. But still, well done."
+ },
+ {
+  "id": "pact_gent_win",
+  "en": "Well played. Will you stop now? No. They never do."
+ },
+ {
+  "id": "pact_lady_win",
+  "en": "You won. Your heart is racing. I can hear it."
+ },
+ {
+  "id": "pact_elder_win",
+  "en": "Victory teaches us nothing. But wow! Did you see that? I mean, hm. Stay humble. That was pure luck."
+ },
+ {
+  "id": "pact_gent_lose",
+  "en": "The cards do not hate you. They simply do not care."
+ },
+ {
+  "id": "pact_lady_lose",
+  "en": "Gone. Do that sad face again for me."
+ },
+ {
+  "id": "pact_elder_lose",
+  "en": "Defeat is the best teacher. You must be a genius by now."
+ },
+ {
+  "id": "pact_gent_evolve",
+  "en": "The table is yours now. So are the rules, and so is the house."
+ },
+ {
+  "id": "pact_lady_evolve",
+  "en": "The whole house kneels. Good. So shall the world."
+ },
+ {
+  "id": "pact_elder_evolve",
+  "en": "The student has become the master. I always knew. Fine, I did not. I had a bet on the goat."
+ }
+]

@@ -1,0 +1,16 @@
+red_thread THREAD_STRINGS=cast
+rouge ROUGE_FATE_TAP=burst
+arachnes_web THREAD_WEB=zone
+dancing_doll THREAD_STRINGS=cast
+thread_mending THREAD_STRINGS=cast +burst:30
+thread_whip THREAD_LINE=cast
+tripwire_snare THREAD_TRAP_LINE=cast
+thread_needle THREAD_LINE=cast MAGIC_CIRCLE_EXPLOSION=burst*2.4
+thread_cocoon THREAD_COCOON=burst
+puppet_strings THREAD_STRINGS=cast
+silk_swing THREAD_LINE=cast
+razor_weave THREAD_LINE=cast
+stitching_threads ELF_CIRCLE=zone*3:40
+thousand_threads THREAD_LINE=cast! MAGIC_CIRCLE_EXPLOSION=burst*3.5
+thread_cage THREAD_COCOON=zone*3:50
+crimson_loom THREAD_WEB=zone*3:50

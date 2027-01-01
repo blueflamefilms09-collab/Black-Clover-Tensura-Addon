@@ -1,0 +1,31 @@
+{
+  "parent": "anime_multiverse:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:written_book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.start.guidebook.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.start.guidebook.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "read": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "read"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

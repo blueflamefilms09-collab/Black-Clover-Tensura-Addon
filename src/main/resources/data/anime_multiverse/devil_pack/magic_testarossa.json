@@ -1,0 +1,99 @@
+{
+  "devil": "testarossa",
+  "magic_name": "White Underworld Magic",
+  "theme": "Blanc's pale ending: white flame that freezes instead of burns, a lash of fire and a white nihility that sends souls below. Death Streak is left out on purpose (Tensura Reincarnated has Death Blessing) and there is no gene-death or instant kill; life control is buff/debuff, not Lust-style draining.",
+  "colours": { "primary": "#F2F2F5", "secondary": "#1A1A22", "accent": "#D11A3A" },
+  "own_magic_buff": { "stat": "status effect duration", "percent": 0.30, "why": "Testarossa is the patient strategist who wins by control, and Belial gives her command over life itself; the holder's debuffs last longer." },
+  "arts": [
+    {
+      "id": "freezing_white_flame", "name": "Freezing White Flame", "type": "projectile",
+      "canon_basis": "Freezing White Flame: white fire that freezes the target instead of burning it",
+      "damage_scale": "mid", "mana_cost": "low", "cooldown_s": 5, "range_blocks": 20, "max_targets": 4,
+      "effect": "A white fire bolt hits one enemy and splashes frost on up to 3 within 2 blocks. Puts out fire on anything it hits.",
+      "status_effects": ["slowness III 3s", "freeze visual (powder-snow frost) 3s"],
+      "counter": "Standing in fire or lava halves the slow; Anti-Magic.",
+      "chant": "",
+      "worst_case_cost": "One projectile, one small splash check, 4 hits."
+    },
+    {
+      "id": "whip_of_flame", "name": "Whip of Flame", "type": "cone",
+      "canon_basis": "Whip of Flame, a legend-grade whip she made with Material Creation, carrying Freezing White Flame",
+      "damage_scale": "mid", "mana_cost": "low", "cooldown_s": 7, "range_blocks": 8, "max_targets": 5,
+      "effect": "A long white lash in a narrow 30 degree arc. The first enemy hit is pulled 3 blocks toward the holder.",
+      "status_effects": ["slowness I 2s"],
+      "counter": "Shield block stops the pull; knockback resistance.",
+      "chant": "",
+      "worst_case_cost": "One cone check, 5 hits, one pull."
+    },
+    {
+      "id": "white_fire_wall", "name": "White Fire Wall", "type": "zone",
+      "canon_basis": "Fire Wall, a fire-magic wall Testarossa cast; here it burns white and cold",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 20, "range_blocks": 6, "max_targets": 8,
+      "effect": "A wall of white flame 7 wide and 3 high for 8s. Enemies crossing it take damage and frost; projectiles passing through are destroyed.",
+      "status_effects": ["slowness II 3s"],
+      "counter": "Go around it; ender pearls over it.",
+      "chant": "Do mind the line, darling.",
+      "worst_case_cost": "One box check every 10 ticks for 8s, 8 targets, projectile check on the same box."
+    },
+    {
+      "id": "white_flare", "name": "White Flare", "type": "projectile",
+      "canon_basis": "White Flare: white flame hotter than Nuclear Flame that harms only its target and sends the soul to Belial's underworld",
+      "damage_scale": "high", "mana_cost": "high", "cooldown_s": 22, "range_blocks": 24, "max_targets": 1,
+      "effect": "A homing white star locks onto one enemy and bursts into a narrow white pillar on it. Hurts nothing else. If the target dies within 3s, the holder gains absorption (the soul is 'taken below').",
+      "status_effects": ["absorption II 10s (holder, on kill)"],
+      "counter": "Break line of sight before lock (0.5s); Anti-Magic shields.",
+      "chant": "No escape once chosen.",
+      "worst_case_cost": "One homing projectile, one damage event."
+    },
+    {
+      "id": "life_domination", "name": "Life Domination", "type": "aura",
+      "canon_basis": "Life Domination, part of her ultimate skill Belial",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 30, "range_blocks": 6, "max_targets": 8,
+      "effect": "A 6-block pale aura for 6s: allies regenerate, enemies are weakened. Grants, never steals: no EP or health drain, so it does not copy Tensura Reincarnated's Lust.",
+      "status_effects": ["regeneration I 6s (allies)", "weakness I 6s (enemies)"],
+      "counter": "Distance; Anti-Magic zone stops the aura.",
+      "chant": "Live, or do not. I decide.",
+      "worst_case_cost": "Sphere query once a second for 6s, 8 entities."
+    },
+    {
+      "id": "nihilistic_world", "name": "Nihilistic World", "type": "zone",
+      "canon_basis": "Nihilistic World, the white world she spreads to sense hidden enemies before Nihilistic End",
+      "damage_scale": "low", "mana_cost": "low", "cooldown_s": 25, "range_blocks": 16, "max_targets": 8,
+      "effect": "One white pulse out to 16 blocks: up to 8 enemies glow for 8s and lose invisibility.",
+      "status_effects": ["glowing 8s"],
+      "counter": "Be out of range or behind the holder's 16-block reach.",
+      "chant": "",
+      "worst_case_cost": "One sphere query, 8 effect applications."
+    },
+    {
+      "id": "magic_canceler", "name": "Magic Canceler", "type": "cone",
+      "canon_basis": "Magic Canceler, a magicule-disrupting device she once used",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 20, "range_blocks": 6, "max_targets": 4,
+      "effect": "A cone of pale static: each enemy loses 1 positive effect and cannot cast for 2s (owner to confirm a silence rule).",
+      "status_effects": ["mining fatigue I 2s"],
+      "counter": "Anti-Magic users are immune; bosses only lose the buff, never the casting.",
+      "chant": "",
+      "worst_case_cost": "One cone check, 4 effect removals."
+    },
+    {
+      "id": "hihiirokane_shell", "name": "Hihi'irokane Shell", "type": "buff",
+      "canon_basis": "Her host body, a Hihi'irokane bone golem she possesses",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 35, "range_blocks": 0, "max_targets": 0,
+      "effect": "The holder's skin takes a red-metal sheen for 8s: heavy armour and no knockback.",
+      "status_effects": ["resistance II 8s", "slowness I 8s"],
+      "counter": "Armour-piercing and status damage; outlast it.",
+      "chant": "",
+      "worst_case_cost": "Two effects on the holder."
+    }
+  ],
+  "ultimate": {
+    "id": "nihilistic_end", "name": "Nihilistic End", "type": "ultimate",
+    "canon_basis": "Nihilistic End: White world expanded, then released as a white darkness that erases life while sparing allies",
+    "damage_scale": "extreme", "mana_cost": "high", "cooldown_s": 300, "range_blocks": 12, "max_targets": 8,
+    "effect": "Stage 1 (3s): a white field spreads to 12 blocks; enemies glow, allies get resistance I. Stage 2: the field turns into white darkness and hits up to 8 enemies; for 5s afterwards they cannot regenerate (regeneration removed). Allies are untouched. Bosses take 40%. No blocks touched.",
+    "status_effects": ["glowing 3s", "wither II 5s", "blindness 2s"],
+    "counter": "Leave 12 blocks during stage 1; Anti-Magic halves it.",
+    "chant": "Rest in white.",
+    "worst_case_cost": "Two sphere queries, 8 damage events, client-side white screen tint."
+  }
+}

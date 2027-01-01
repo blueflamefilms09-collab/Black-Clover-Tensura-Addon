@@ -1,0 +1,15 @@
+demon_water_strike DEMON_WATER_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst*2:22
+tidal_push DEMON_WATER_FX3=cast:24
+dark_tide_wave DEMON_WATER_FX1=cast:28
+drowning_grasp DEMON_WATER_FX1=cast:16 DEMON_WATER_FX2=zone DEMON_WATER_FX3=hide
+healing_mist DEMON_WATER_FX2=zone
+serpent_surge DEMON_WATER_FX1=cast:20 DEMON_WATER_FX3=burst
+abyssal_ward DEMON_WATER_FX3=burst
+abyssal_whirlpool DEMON_WATER_FX2=zone
+hydra_of_darkneros DEMON_WATER_FX2=zone DEMON_WATER_FX1=cast DEMON_WATER_FX3=burst:24
+tide_rebirth DEMON_WATER_FX3=burst DEMON_WATER_FX2=zone
+brine_lash DEMON_WATER_FX1=cast
+drowned_chains DEMON_WATER_FX2=cast
+abyssal_ambush DEMON_WATER_FX1=cast:24
+black_deluge DEMON_WATER_FX2=zone*3:100! MAGIC_CIRCLE=hide
+depth_pressure DEMON_WATER_FX3=zone*3:32

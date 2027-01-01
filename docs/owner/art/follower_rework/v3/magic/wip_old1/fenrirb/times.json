@@ -1,0 +1,83 @@
+{
+ "gleipnir_gjallar_howl": {
+  "len": 54,
+  "hits": [
+   16,
+   28
+  ]
+ },
+ "gleipnir_iron_fang_bite": {
+  "len": 34,
+  "hits": [
+   12
+  ]
+ },
+ "gleipnir_skolls_chase": {
+  "len": 34,
+  "hits": [
+   8
+  ]
+ },
+ "gleipnir_ice_spear_rain": {
+  "len": 56,
+  "hits": [
+   20,
+   23,
+   26,
+   29,
+   32,
+   35
+  ]
+ },
+ "gleipnir_chain_web": {
+  "len": 58,
+  "hits": [
+   16
+  ]
+ },
+ "gleipnir_chain_snap_nova": {
+  "len": 72,
+  "hits": [
+   30
+  ]
+ },
+ "gleipnir_fenrir_unleashed": {
+  "len": 60,
+  "hits": [
+   20
+  ]
+ },
+ "gleipnir_storm_and_blizzard": {
+  "len": 86,
+  "hits": [
+   20,
+   25,
+   30,
+   35,
+   42,
+   48,
+   54,
+   60,
+   66
+  ]
+ },
+ "gleipnir_ragnarok_bolts": {
+  "len": 70,
+  "hits": [
+   18,
+   22,
+   26.5,
+   31,
+   35,
+   39.5,
+   44,
+   48
+  ]
+ },
+ "gleipnir_world_ending_howl": {
+  "len": 90,
+  "hits": [
+   36
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+p='look/HqStorm.java'; h=open(p).read()
+def rep(a,b,n=1):
+    global h
+    assert a in h,a[:90]; h=h.replace(a,b,n)
+# lance
+rep("for (int i = 0; i < 9; i++) { float a = i * 2.39996f - 0.12f * t, s = 1.7f","for (int i = 0, c = first ? 4 : 9; i < c; i++) { float a = i * 2.39996f - 0.12f * t, s = 1.7f")
+# sphere burst
+rep("nd(i, 422)) * grow * (1 + 0.5f * open)","nd(i, 422)) * grow * (1 + (0.6f + 1.5f * f) * open)")
+rep("on = u > 0 ? 1 - smooth((u - 3) / (dur - hitT - 3.5f)) : 1, throb","on = u > 0 ? 1 - smooth((u - 1.5f) / (dur - hitT - 2.5f)) : 1, throb")
+rep("drag(-1, -0.2f); if (f < 0.55f) drag(0, 0);","if (u > 0) drag(cos(a), 0.8f * cos(a)); else if (f > 0.55f) drag(-1, -0.2f); else drag(0, 0);")
+rep("(1 - 0.65f * smooth((f - 0.72f) / 0.28f))","(1 - 0.40f * smooth((f - 0.72f) / 0.28f))")
+# jab: a fist
+rep("            int lit = there(blend(STEEL, WHITE, 0.30f + 0.5f * rnd(k, 443)), e), dark = there(blend(NIGHT, SLATE, rnd(k, 444)), e * 0.9f);","            int lit = there(blend(0xFF46607A, FOG, rnd(k, 443)), e * 0.9f), dark = there(blend(NIGHT, SLATE, rnd(k, 444)), e * 0.9f); f = Math.min(f, front * 0.93f);")
+rep("cell(m, 2, 3, 1, 1, x, y, z, -s * wide * 0.35f, wide * 0.95f, c * wide * 0.35f, c * l / 2, pit * l / 2, s * l / 2, (k & 1) == 1, lit, lit);","if ((k & 1) == 0) cell(m, 2, 3, 1, 1, x, y, z, -s * wide * 0.35f, wide * 0.8f, c * wide * 0.35f, c * l / 2, pit * l / 2, s * l / 2, (k & 2) == 0, lit, lit);")
+rep("        int n = m.some(20, 12); for (int j = 0; j < 5; j++)","""        float big = (0.45f + 0.65f * smooth(u / 3)) * (1 + 0.25f * end), roll = 0.35f - 0.25f * smooth(u / 2.5f);
+        for (int i = 0; i < 34; i++) {                                            // a clenched fist of cloud: four knuckles, the fingers folded under them, a thumb across, the wrist torn off
+            float x, y, z, s, l = 0.10f; if (i < 4) { x = 0.42f; y = 0.36f - 0.05f * Math.abs(i - 1.5f); z = (i - 1.5f) * 0.42f; s = 0.31f; l = 0.42f; } else if (i < 8) { x = 0.52f; y = -0.08f; z = (i - 5.5f) * 0.40f; s = 0.27f; l = 0.24f; } else if (i < 12) { x = 0.22f; y = -0.38f; z = (i - 9.5f) * 0.36f; s = 0.24f; l = 0.05f; } else if (i < 15) { x = 0.36f - 0.10f * (i - 12); y = -0.30f + 0.10f * (i - 12); z = -0.35f - 0.28f * (i - 12); s = 0.25f; l = 0.20f; } else if (i < 24) { float a = i * 2.39996f; x = -0.15f - 0.35f * rnd(i, 452); y = 0.34f * cos(a); z = 0.62f * sin(a); s = 0.38f; l = 0.14f + 0.2f * cos(a); } else { float a = i * 2.39996f; x = -0.7f - 1.3f * rnd(i, 453); y = 0.25f * cos(a); z = 0.30f * sin(a); s = 0.22f + 0.18f * rnd(i, 454); l = 0.10f; }
+            float yy = y * cos(roll) - z * sin(roll), zz = y * sin(roll) + z * cos(roll), go = (i < 15 ? 0.5f : 0.9f) * end; drag(-1, 0); if (i < 12) drag(0, 0); float X = front - 0.45f + x * big + 0.5f * go * (rnd(i, 455) - 0.2f), Y = yy * big + go * 0.6f * (rnd(i, 456) - 0.3f), Z = zz * big * (1 + go); head(m, X, Math.max(DOWN + 0.2f, Y), Z, s * big * (1 + 0.8f * end), l + 0.06f * rnd(i, 457), (1 - smooth(end * 1.5f - 0.4f * rnd(i, 458))) * (first ? smooth((X - 1.6f) / 1.2f) : 1), i + 1700, t);
+        }
+        int n = m.some(20, 12); for (int j = 0; j < 5; j++)""")
+rep("float f = front * cup + 0.15f, x" if "float f = front * cup + 0.15f, x" in h else "f = front * cup + 0.15f, x","f = front * cup + 0.75f, x")
+rep("(first ? 0.16f : 0.42f) * (1 - smooth((u - 4) / 3))","(first ? 0.10f : 0.26f) * (1 - smooth((u - 4) / 3))")
+# snap: jaws open a crack, fangs over the cloud
+rep("1.15f * (1 - clamp((u - 1.4f) / 0.9f)) + 0.08f","0.27f + 0.88f * (1 - clamp((u - 1.4f) / 0.9f)) + 0.08f")
+rep("th = 0.17f + 0.13f * rnd(i + 50 * jaw, 470) + 0.12f * cos(a * 0.5f)","th = 0.15f + 0.10f * rnd(i + 50 * jaw, 470) + 0.07f * cos(a * 0.5f)")
+i=h.index("            for (int i = 0; i < 11; i++) { float f = (i + 0.5f) / 11"); j=h.index("\n",i)
+fang=h[i:j+1]; h=h[:i]+h[j+1:]
+fang=fang[:fang.index("m.streak(")]+"m.streak(LICK, false, x, y - 0.06f * jaw, z, -h * s * jaw * 0.4f, -h * c * jaw, 0, 0.17f, alpha(blend(0xFF4C6A88, FOG, rnd(i, 473)), on), alpha(WHITE, on)); m.streak(SPARK_, false, x, y, z, -h * s * jaw * 0.4f, -h * c * jaw, 0, 0.05f, alpha(WHITE, 0.8f * on), alpha(WHITE, 0.1f * on)); }\n"
+rep("        float flash = clamp(1 - Math.abs(u - 2.5f) / 1.4f); if (flash > 0) {","        pour(m, t);                                                                // the cloud first, the fangs over it\n        for (int jaw = -1; jaw <= 1; jaw += 2) { float tip = jaw * (gape + 0.13f), c = cos(tip), s = sin(tip);\n"+fang+"        }\n        float flash = clamp(1 - Math.abs(u - 2.5f) / 1.4f); if (flash > 0) {")
+rep(" m.streak(SPARK_, false, x, y, z, -h * s * jaw * 0.4f, -h * c * jaw, 0, 0.05f, alpha(WHITE, 0.8f * on), alpha(WHITE, 0.1f * on));","")
+rep("h = (0.42f + 0.30f * rnd(i + 20 * jaw, 472))","h = (0.55f + 0.30f * rnd(i + 20 * jaw, 472))")
+# step
+rep("high = 2.0f * sin(PI","high = 1.55f * sin(PI")
+rep("pass == 0 ? 0.5f : x * 0.55f - 0.10f * t, pass == 0 ? 0.5f : g * 1.3f - 0.10f * t,","pass == 0 ? 0.5f : g * 2.2f + 0.08f * sin(x * 1.7f + s), pass == 0 ? 0.5f : x * 0.2f,")
+rep("alpha(blend(STEEL, WHITE, g), e * (0.35f + 0.55f * g) * (j == 5 ? 0 : 1)));\n            }\n            m.net(pass == 0 ? SOFT : FLAME, false, n + 1);","alpha(blend(0xFF4B6681, WHITE, g * g), e * (0.55f + 0.40f * g) * (j == 5 ? 0.5f : 1)));\n            }\n            m.net(pass == 0 ? SOFT : STREAK, false, n + 1);")
+rep("float a = i * 2.39996f, q = 0.85f * (float) Math.sqrt(rnd(i, 485)), y = DOWN + 0.2f + 1.9f * rnd(i, 486), go = 0.10f * t, x = q * cos(a) + go * 0.8f, z = q * sin(a) * (1 + 0.06f * t), s = (0.22f + 0.35f * rnd(i, 487))","float a = i * 2.39996f, q = 0.75f * (float) Math.sqrt(rnd(i, 485)), y = DOWN + 0.2f + 1.5f * rnd(i, 486), go = 0.10f * t, x = q * cos(a) + go * 0.8f - 0.75f, z = q * sin(a) * (1.3f + 0.10f * t), s = (0.18f + 0.30f * rnd(i, 487))")
+rep("(1 - smooth((t - 3 - 3 * rnd(i, 489)) / 6)) * (first ? 0 : 1)","(1 - smooth((t - 2 - 3 * rnd(i, 489)) / 6)) * (first ? 0 : smooth((t - 0.8f) / 1.5f))")
+rep("        for (int i = 0; i < 14; i++) { float x = len * (i + 0.6f * rnd(i, 493)) / 14","""        if (first && t < 9) for (int i = 0; i < 60; i++) { float a = i * 2.39996f, life = frac(t * 0.33f + rnd(i, 494)), q = 0.75f + 1.3f * rnd(i, 495), x = at + 6.5f - 6 * life; m.streak(SOFT, false, x, q * cos(a) * 0.8f, q * sin(a) * 1.2f, 1.3f, 0, 0, 0.012f, alpha(i % 3 == 0 ? STEEL : WHITE, smooth(t / 1.5f) * (1 - smooth((t - 5) / 4)) * smooth(life * 3) * 0.85f), alpha(FOG, 0)); }
+        for (int i = 0; i < 14; i++) { float x = len * (i + 0.6f * rnd(i, 493)) / 14""")
+# hail
+rep("            float e = lineOf(m, x, y, z); lump(m, x, y, z, 0.34f","            float e = first && x < 2.6f ? 0 : 1; lump(m, x, y, z, 0.34f")
+rep("blend(0xFF46607D, 0xFFF4FAFD, smooth(sun * 1.15f)), 0xFF8FA9C2, 0.35f * smooth(ring * 1.6f - 0.6f))","blend(0xFF2A3D54, 0xFFE9F2F7, smooth(sun * 1.05f - 0.08f)), 0xFF5D7C9B, 0.60f * smooth(ring * 2.2f - 1.1f))")
+rep("dent = 1 + 0.16f * sin(px * 4 + id) * sin(py * 3.4f + 1) + 0.12f * sin(pz * 5 + 2 * id)","dent = 1 + 0.20f * sin(px * 4.6f + id) * sin(py * 4.2f + 1) + 0.16f * sin(pz * 6 + 2 * id) * sin(px * 5)")
+open(p,'w').write(h)
+for f in ('StormFilm.java','look/StormFilm.java'):
+    s=open(f).read()
+    a=s.index("m.begin(eye[0], eye[1], eye[2], rt[0]"); 
+    s=s[:a]+s[a:].replace("if (stand == 0 || !first) {","float stand = ride ? -StormStage.ride(page, t) : StormFilm.stand; if (StormFilm.stand == 0 || !first) {",1)
+    open('look/StormFilm.java' if f[0]=='l' else 'f_new.txt','w').write(s)

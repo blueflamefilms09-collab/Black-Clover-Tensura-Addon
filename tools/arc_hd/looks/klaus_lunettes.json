@@ -1,0 +1,20 @@
+{
+ "id": "klaus_lunettes",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/klaus_lunettes.py",
+ "look": {
+  "skin": "klaus_lunettes",
+  "slim": true,
+  "scale": 1.0613,
+  "hair": "anime_bangs_long",
+  "hair_color": "#6fa4ee",
+  "extras": [
+   {
+    "model": "pmx_klaus_lunettes",
+    "texture": "pmx_klaus_lunettes",
+    "glow": true
+   }
+  ]
+ }
+}

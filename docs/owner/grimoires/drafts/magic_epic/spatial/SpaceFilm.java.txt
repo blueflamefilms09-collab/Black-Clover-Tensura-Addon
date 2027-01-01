@@ -1,0 +1,182 @@
+import com.newuniverse.nusmp.vfx.client.follower.*;
+import com.newuniverse.nusmp.vfx.client.flow.*;
+import java.awt.*; import java.awt.image.BufferedImage; import java.io.*; import java.util.*; import java.util.List;
+
+/** The spatial spells with the movement of the body: EpicFilm's stage with a whole jointed body. Args as EpicFilm. */
+public class SpaceFilm extends EpicFilm {
+    static final int FINRAL = 0, LANGRIS = 1, PLAIN = 2;
+    /** One drawing the server sends: which part, when, where (down = it falls from above), how long, how strong; follow = it goes with him. */
+    record Ev(String part, float t0, float x, float y, float z, boolean down, boolean follow, float len, float size, float dur, float yaw) { Ev(String part, float t0, float x, float y, float z, boolean down, boolean follow, float len, float size, float dur) { this(part, t0, x, y, z, down, follow, len, size, dur, 0); } }
+    /** One page as it is played: who, how long, camera, his movement, his way, the drawings, the hits (tick, weight), the ticks of ink, the foes (x, z, struck at). */
+    record Scene(String name, int who, float dur, float back, boolean near, float[][] moves, float[][] way, Ev[] ev, float[][] hits, float[] inks, float[][] foes) {}
+    static Ev cast(float t0, float x, float y, float z, float len, float size, float dur) { return new Ev("cast", t0, x, y, z, false, false, len, size, dur); }
+    static Ev fall(float t0, float x, float y, float z, float len, float size, float dur) { return new Ev("cast", t0, x, y, z, true, false, len, size, dur); }
+    static Ev burst(float t0, float x, float y, float z, float size, float dur) { return new Ev("burst", t0, x, y, z, false, false, 1, size, dur); }
+    static Ev worn(float dur, float size) { return new Ev("zone", 0, 0, 0, 0, false, true, 1, size, dur); }
+    static int own;
+    static boolean first1, near;
+    static float[] guard(float[] a, int s) { return new float[]{Math.max(.25f, a[0]), Math.max(-.55f, a[1]), s * Math.max(-.2f, Math.min(.45f, s * a[2]))}; }
+    static Tex STEVE;
+    /** One part of the plain player: a box with its piece of the skin (u, v and its size in pixels). */
+    static void skin(List<Q> q, float[] at, float[] down, float[] side, float w, float l, float d, int u, int v, int pw, int ph, int pd) {
+        float[] D = n(down[0], down[1], down[2]), f = cr(side, D), s = cr(D, f); float[][] c = new float[8][3];      // f looks where he looks, s is his right
+        for (int i = 0; i < 8; i++) for (int k = 0; k < 3; k++) c[i][k] = at[k] + s[k] * w * ((i & 1) == 0 ? .5f : -.5f) + D[k] * l * ((i & 2) == 0 ? 0 : 1) + f[k] * d * ((i & 4) == 0 ? .5f : -.5f);
+        int[][] F = {{0, 1, 3, 2, pd, pd, pw, ph}, {4, 0, 2, 6, 0, pd, pd, ph}, {1, 5, 7, 3, pd + pw, pd, pd, ph}, {5, 4, 6, 7, 2 * pd + pw, pd, pw, ph}, {4, 5, 1, 0, pd, 0, pw, pd}, {2, 3, 7, 6, pd + pw, 0, pw, pd}}; float[] g = {.95f, .72f, .72f, .85f, 1, .5f};
+        for (int j = 0; j < 6; j++) { float[] p = new float[20]; for (int k = 0; k < 4; k++) { System.arraycopy(c[F[j][k]], 0, p, k * 5, 3); p[k * 5 + 3] = (u + F[j][4] + (k == 1 || k == 2 ? F[j][6] - .02f : .02f)) / 64; p[k * 5 + 4] = (v + F[j][5] + (k > 1 ? F[j][7] - .02f : .02f)) / 64; } q.add(new Q(p, new int[]{-1, -1, -1, -1}, STEVE, Mode.SOLID, false, false, g[j])); }
+    }
+    static final float[][] STILL = {{0, 0, 0}, {1, 0, 0}};
+    static Scene sc;
+    static Scene scene(String p) {
+        return switch (p) {
+            case "fallen_angel_gate" -> new Scene("Fallen Angel Gate", FINRAL, 130, 6.6f, false, new float[][]{STAND, {2, .04f, -.02f, -.25f, 0, .55f, -.25f, .30f, .1f, -.95f, -.25f, .15f, .20f, -.18f, -.18f, 0, 0}, {5, .06f, .10f, -.45f, 0, 1, .06f, -.02f, 0, -.9f, -.35f, .26f, .20f, -.24f, -.18f, 0, 0}, {14, .03f, .04f, -.35f, 0, .95f, .04f, .05f, 0, -.9f, -.35f, .24f, .20f, -.22f, -.18f, 0, 0}, {24, 0, 0, 0, 0, .1f, -1, .15f, .1f, -1, -.18f, 0, .16f, 0, -.16f, 0, 0},
+                {30, .02f, -.02f, .15f, 0, .3f, -.8f, .2f, .4f, -.3f, -.45f, .1f, .18f, -.1f, -.18f, 0, 0}, {34, .06f, .10f, .45f, 0, 0, -.9f, .35f, 1, .06f, -.05f, -.22f, .20f, .26f, -.20f, 0, 0}, {44, .03f, .04f, .30f, 0, 0, -.9f, .35f, .95f, .05f, -.10f, -.20f, .20f, .22f, -.20f, 0, 0}, {54, 0, 0, 0, 0, .1f, -1, .15f, .1f, -1, -.18f, 0, .16f, 0, -.16f, 0, 0}, {60, 0, -.04f, -.2f, -.1f, .6f, -.2f, .7f, .1f, -.95f, -.2f, 0, .16f, 0, -.16f, 0, 0}, {74, 0, -.04f, -.2f, -.1f, .75f, .15f, .4f, .1f, -.95f, -.2f, 0, .16f, 0, -.16f, 0, 0}, at(90, STAND)},
+                STILL, new Ev[]{door(0, 6.2f, 2.3f, 122), door(30, 7.4f, -3.0f, 92)}, new float[][]{}, new float[]{}, new float[][]{{4.6f, 5.4f, 72, 0, 6.2f, 2.3f, 52, 72}, {7.4f, -3.0f, 999, 72, 4.6f, -2.4f, 73, 92}});
+            case "langris_archangel_crash" -> new Scene("Archangel's Crash", LANGRIS, 20, 6.2f, false, new float[][]{STAND, {.01f, .02f, .02f, .55f, -.10f, .55f, .05f, -.85f, 0, -.95f, -.30f, .16f, .18f, -.16f, -.18f, 0, 0}, {1.6f, .03f, .05f, -.55f, -.12f, .60f, .10f, .85f, 0, -.95f, -.30f, .20f, .20f, -.20f, -.18f, 0, 0}, {9, .02f, .02f, -.45f, -.12f, .45f, -.05f, .90f, 0, -.95f, -.30f, .20f, .20f, -.20f, -.18f, 0, 0}, {15, 0, 0, -.1f, -.12f, .1f, -.95f, .25f, 0, -.95f, -.30f, .08f, .18f, -.08f, -.18f, 0, 0}, at(19, STAND)},
+                STILL, new Ev[]{cast(0, 0, 1.46f, 0, 16, 1.5f, 16)}, new float[][]{}, new float[]{0}, foes(16, 0, .6f));
+            case "dimension_collapse" -> new Scene("Dimension Collapse", PLAIN, 78, 9, false, new float[][]{STAND, {4, .08f, .06f, 0, .1f, .7f, -.5f, .45f, .7f, -.5f, -.45f, .14f, .26f, -.16f, -.26f, 0, 0}, {11, .06f, -.10f, 0, -.15f, .35f, .55f, .75f, .35f, .55f, -.75f, .14f, .26f, -.16f, -.26f, 0, 0}, {16, .08f, -.04f, 0, -.05f, .7f, .25f, .7f, .7f, .25f, -.7f, .16f, .28f, -.18f, -.28f, 0, 0}, {40, .14f, .02f, 0, 0, .85f, .1f, .45f, .85f, .1f, -.45f, .20f, .30f, -.24f, -.30f, 0, 0}, {42, .10f, -.08f, 0, 0, .6f, .15f, .9f, .6f, .15f, -.9f, .20f, .30f, -.24f, -.30f, 0, 0}, {44, .22f, .20f, 0, .1f, 1, -.05f, -.10f, 1, -.05f, .10f, .26f, .30f, -.28f, -.30f, 0, 0}, {54, .18f, .16f, 0, .1f, .95f, -.1f, -.08f, .95f, -.1f, .08f, .24f, .28f, -.26f, -.28f, 0, 0}, at(70, STAND)},
+                STILL, new Ev[]{new Ev("zone", 0, 14, 0, 0, false, false, 1, 6, 50), burst(44, 14, .3f, 0, 2.73f, 30)}, new float[][]{{44, 1}}, new float[]{44}, new float[][]{{17.5f, 1.5f, 44, 0, 14.4f, .2f, 10, 40}, {12, -3, 44, 0, 13.7f, -.4f, 12, 41}, {13, 3.4f, 44, 0, 13.9f, .5f, 14, 42}});
+            case "fallen_angel_wingbeat" -> new Scene("Fallen Angel Wingbeat", FINRAL, 30, 6.2f, false, new float[][]{STAND, {.01f, .03f, 0, .30f, 0, .55f, .20f, .75f, .1f, -.95f, -.25f, .10f, .20f, -.12f, -.18f, 0, 0}, {1.3f, .07f, .14f, -.40f, 0, 1, .05f, -.05f, -.1f, -.9f, -.40f, .30f, .20f, -.26f, -.18f, 0, 0}, {4, .07f, .12f, -.35f, 0, .95f, .25f, .05f, -.1f, -.9f, -.40f, .30f, .20f, -.26f, -.18f, 0, 0}, {8, .06f, .10f, -.30f, 0, .90f, -.35f, .10f, 0, -.9f, -.35f, .28f, .20f, -.24f, -.18f, 0, 0}, {16, .03f, .04f, -.1f, 0, .5f, -.7f, .15f, .1f, -.95f, -.25f, .15f, .18f, -.12f, -.18f, 0, 0}, at(26, STAND)},
+                STILL, new Ev[]{cast(0, 0, 1.46f, 0, 9, 1, 14), burst(0, 9, .02f, 0, 1.4f, 24), burst(0, 18, .02f, -8.5f, 1.4f, 24)}, new float[][]{}, new float[]{}, new float[][]{{9, 0, 1.2f}, {18, -8.5f, 999, 2.5f}});
+            case "door_of_fate" -> new Scene("Door of Fate", FINRAL, 88, 6, false, new float[][]{STAND, {4, .02f, 0, 0, 0, .8f, .1f, -.25f, .8f, .1f, .25f, .12f, .18f, -.12f, -.18f, 0, 0}, {12, .05f, .06f, 0, 0, .95f, .05f, -.12f, .95f, .05f, .12f, .20f, .20f, -.18f, -.20f, 0, 0}, {24, .03f, -.04f, 0, 0, .55f, .15f, .85f, .55f, .15f, -.85f, .16f, .20f, -.16f, -.20f, 0, 0}, {40, .02f, -.02f, 0, 0, .40f, -.1f, .75f, .40f, -.1f, -.75f, .14f, .20f, -.14f, -.20f, 0, 0}, {54, 0, .04f, 0, 0, .3f, -.8f, .3f, .2f, -.8f, -.3f, .20f, .16f, -.05f, -.16f, 0, 0}, at(80, STAND)},
+                new float[][]{{0, 0, 0}, {60, 0, 0}, {60.01f, 400, 0}, {61, 400, 0}}, new Ev[]{new Ev("cast", 0, 2.2f, .1f, 0, false, false, 2.2f, 1.4f, 80, (float) Math.PI)}, new float[][]{}, new float[]{}, new float[][]{{-.5f, -1.5f, 60}, {-.7f, 1.4f, 60}});
+            case "langris_archangel_annihilation" -> new Scene("Archangel's Annihilation", LANGRIS, 44, 7, false, new float[][]{STAND, {.01f, .02f, .02f, .55f, -.10f, .55f, .05f, -.85f, 0, -.95f, -.30f, .16f, .18f, -.16f, -.18f, 0, 0}, {1.5f, .03f, .05f, -.55f, -.10f, .60f, .10f, .85f, 0, -.95f, -.30f, .20f, .20f, -.20f, -.18f, 0, 0}, {5.6f, .03f, .05f, -.60f, -.10f, .50f, .15f, .90f, 0, -.95f, -.30f, .20f, .20f, -.20f, -.18f, 0, 0}, {7.2f, .04f, .06f, .55f, -.10f, .60f, .05f, -.85f, 0, -.95f, -.30f, .22f, .20f, -.20f, -.18f, 0, 0}, {11.6f, .02f, -.05f, .2f, -.15f, .25f, 1, .15f, 0, -.95f, -.30f, .22f, .20f, -.20f, -.18f, 0, 0}, {13, .08f, .14f, -.15f, 0, .85f, -.55f, .05f, 0, -.9f, -.40f, .28f, .20f, -.24f, -.18f, 0, 0}, {24, .04f, .06f, -.1f, -.10f, .6f, -.7f, .1f, 0, -.95f, -.30f, .22f, .20f, -.20f, -.18f, 0, 0}, at(38, STAND)},
+                STILL, new Ev[]{ray(0, -.384f), ray(6, 0), ray(12, .384f), burst(14, 20, 1.46f, 0, 1.8f, 24)}, new float[][]{{14, .3f}}, new float[]{14}, new float[][]{{13, -5.25f, .8f}, {15, 0, 6.8f}, {13, 5.25f, 12.8f}, {20, .3f, 14.4f}});
+            case "langris_spatial_auto_guard" -> new Scene("Spatial Auto-Guard", LANGRIS, 104, 6.4f, false, new float[][]{STAND, {4, 0, -.03f, 0, -.12f, .25f, -.8f, .55f, .1f, -1, -.18f, .02f, .17f, -.04f, -.17f, 0, 0}, {14, 0, -.02f, .10f, -.12f, .12f, -.98f, .20f, .1f, -1, -.18f, .02f, .17f, -.04f, -.17f, 0, 0}, {60, 0, -.02f, -.08f, -.12f, .12f, -.98f, .20f, .1f, -1, -.18f, .02f, .17f, -.04f, -.17f, 0, 0}, at(98, STAND)},
+                STILL, new Ev[]{worn(100, 1.4f), burst(34, 4.7f, 1.35f, .9f, 1, 14), burst(52, 4.6f, 1.6f, -1.3f, 1, 14), burst(70, 4.8f, 1.2f, .2f, 1, 14)}, new float[][]{}, new float[]{}, foes(17, 0, 999));
+            case "archangel_shootdown" -> new Scene("Archangel Shootdown", LANGRIS, 32, 6, false, new float[][]{STAND, {.01f, .02f, 0, .25f, -.08f, .35f, .55f, .20f, 0, -.95f, -.30f, .14f, .18f, -.14f, -.18f, 0, 0}, {1.4f, .03f, .06f, -.20f, -.08f, 1, .02f, .02f, 0, -.95f, -.30f, .20f, .20f, -.20f, -.18f, 0, 0}, {9, .03f, .05f, -.18f, -.08f, .97f, -.05f, .05f, 0, -.95f, -.30f, .20f, .20f, -.20f, -.18f, 0, 0}, {18, 0, 0, 0, -.1f, .3f, -.9f, .15f, 0, -.95f, -.25f, .08f, .18f, -.08f, -.18f, 0, 0}, at(26, STAND)},
+                STILL, new Ev[]{cast(0, 0, 1.46f, 0, 15.6f, .9f, 24), burst(9.4f, 15.7f, 1.3f, 0, 2, 20)}, new float[][]{}, new float[]{9.4f}, foes(16, 0, 10));
+            case "archangel_destruction" -> new Scene("Archangel Destruction", LANGRIS, 32, 7, false, new float[][]{STAND, {.01f, .02f, -.05f, .1f, -.18f, .15f, 1, .15f, 0, -.95f, -.30f, .16f, .18f, -.16f, -.18f, 0, 0}, {3, .02f, -.05f, .1f, -.18f, .20f, 1, .10f, 0, -.95f, -.30f, .18f, .18f, -.16f, -.18f, 0, 0}, {5, .07f, .12f, -.12f, 0, .95f, -.25f, .05f, 0, -.9f, -.40f, .28f, .20f, -.22f, -.18f, 0, 0}, {14, .05f, .08f, -.10f, -.05f, .85f, -.45f, .08f, 0, -.9f, -.35f, .24f, .20f, -.20f, -.18f, 0, 0}, at(28, STAND)},
+                STILL, new Ev[]{at(12, 0), at(9.5f, 4.6f), at(10.5f, -4.4f), at(15, 2.0f), at(15.5f, -2.6f), end(12, 0), end(9.5f, 4.6f), end(10.5f, -4.4f), end(15, 2.0f), end(15.5f, -2.6f)}, new float[][]{}, new float[]{}, new float[][]{{12, 0, 7}, {9.5f, 4.6f, 6.2f}, {10.5f, -4.4f, 6.6f}, {15, 2, 8.7f}, {15.5f, -2.6f, 9}});
+            case "blackout" -> new Scene("Blackout", PLAIN, 34, 7, false, new float[][]{STAND, {2, .10f, .10f, 0, .15f, .30f, -.8f, -.35f, .30f, -.8f, .35f, .10f, .18f, -.10f, -.18f, 0, 0}, {5, .14f, .12f, 0, .15f, .35f, -.7f, -.45f, .35f, -.7f, .45f, .12f, .20f, -.12f, -.20f, 0, 0}, {10, .02f, -.05f, 0, -.05f, .35f, -.35f, .85f, .35f, -.35f, -.85f, .10f, .22f, -.12f, -.22f, 0, 0}, {18, .01f, -.02f, 0, 0, .2f, -.8f, .5f, .2f, -.8f, -.5f, .08f, .20f, -.08f, -.20f, 0, 0}, at(28, STAND)},
+                new float[][]{{0, 0, 0}, {.01f, 13, 0}, {1, 13, 0}}, new Ev[]{new Ev("cast", 0, 0, 1, 0, false, false, 13, 1.2f, 24, 0)}, new float[][]{}, new float[]{}, new float[][]{{12.8f, -.8f, 999, .3f}, {12.6f, .8f, 999, .3f}, {19, -1.5f, 999}});
+            case "myriad_black" -> new Scene("Myriad Black", PLAIN, 34, 6, false, new float[][]{STAND, {.01f, .04f, .04f, .25f, .05f, .30f, -.75f, -.45f, .25f, -.8f, .4f, .12f, .18f, -.14f, -.18f, 0, 0}, {2, .06f, .10f, -.20f, .05f, .85f, .02f, .25f, .25f, -.8f, .4f, .20f, .20f, -.18f, -.18f, 0, 0}, {12, .06f, .10f, .10f, .05f, .95f, .05f, -.20f, .25f, -.8f, .4f, .20f, .20f, -.18f, -.18f, 0, 0}, {16, .05f, .08f, .05f, .05f, .80f, -.25f, .05f, .25f, -.8f, .4f, .20f, .20f, -.18f, -.18f, 0, 0}, at(28, STAND)},
+                STILL, new Ev[]{dark(0), dark(1), dark(2), dark(3), dark(4)}, new float[][]{}, new float[]{}, new float[][]{{6, .7f, 6}, {9.5f, -.6f, 12}, {12, .2f, 16}});
+            case "domination" -> new Scene("Sacred Mana Domination", PLAIN, 52, 6, false, new float[][]{STAND, {.01f, .02f, 0, .20f, 0, .60f, -.20f, .45f, .1f, -.95f, -.25f, .10f, .18f, -.10f, -.18f, 0, 0}, {1.5f, .06f, .08f, -.25f, 0, .98f, .06f, .05f, .1f, -.95f, -.25f, .20f, .20f, -.18f, -.18f, 0, 0}, {5, .05f, -.06f, .15f, 0, .45f, -.15f, .30f, .1f, -.95f, -.25f, .16f, .20f, -.18f, -.18f, 0, 0}, {14, 0, 0, 0, 0, .2f, -.9f, .2f, .1f, -.95f, -.2f, .04f, .16f, -.04f, -.16f, 0, 0},
+                {27.5f, .02f, 0, 0, 0, .2f, -.9f, .2f, .3f, -.6f, -.4f, .06f, .16f, -.06f, -.16f, 0, 0}, {29, .04f, .02f, .2f, 0, .1f, -.9f, .2f, .97f, .12f, -.10f, .10f, .18f, -.10f, -.18f, 0, 0}, {35, .02f, 0, .1f, 0, .1f, -.95f, .2f, .7f, -.3f, -.10f, .08f, .18f, -.08f, -.18f, 0, 0}, at(46, STAND)},
+                STILL, new Ev[]{burst(0, 9.5f, 0, .8f, .6f, 14), burst(0, 5.51f, 0, .46f, .6f, 14), burst(28, 4.4f, 1.5f, -.7f, .5f, 14)}, new float[][]{{0, .2f}}, new float[]{}, new float[][]{{9.5f, .8f, .4f}, {5.51f, .46f, 999, .4f}, {17, -2.5f, 999}});
+            case "space_cut" -> new Scene("Spatial Cut", PLAIN, 30, 6, false, new float[][]{STAND, {.01f, .03f, .02f, .30f, 0, .20f, .75f, -.45f, .1f, -.95f, -.25f, .10f, .18f, -.12f, -.18f, 0, 0}, {1.6f, .08f, .12f, -.30f, 0, .85f, -.35f, .55f, .0f, -.9f, -.35f, .24f, .20f, -.20f, -.18f, 0, 0}, {7, .06f, .10f, -.28f, 0, .75f, -.50f, .60f, 0, -.9f, -.35f, .22f, .20f, -.18f, -.18f, 0, 0}, {15, 0, 0, 0, 0, .2f, -.95f, .2f, .1f, -.95f, -.2f, .04f, .16f, -.04f, -.16f, 0, 0}, at(26, STAND)},
+                STILL, new Ev[]{cast(0, 0, 1.37f, 0, 13.6f, 1, 14)}, new float[][]{{5, .3f}}, new float[]{}, foes(14, 0, 6));
+            case "gate_strike" -> new Scene("Gate Strike", PLAIN, 36, 6, false, new float[][]{STAND, {.01f, .02f, 0, .15f, 0, .55f, .25f, .10f, .1f, -.95f, -.25f, .08f, .18f, -.10f, -.18f, 0, 0}, {1.2f, .05f, .05f, -.10f, 0, .95f, .10f, 0, .1f, -.95f, -.25f, .16f, .20f, -.16f, -.18f, 0, 0}, {2.6f, .06f, .04f, .10f, 0, .55f, -.10f, .30f, .1f, -.95f, -.25f, .16f, .20f, -.16f, -.18f, 0, 0}, {10, .02f, 0, 0, 0, .3f, -.85f, .2f, .1f, -.95f, -.2f, .06f, .16f, -.06f, -.16f, 0, 0}, at(28, STAND)},
+                STILL, new Ev[]{new Ev("cast", 0, 8.7f, 1.2f, .8f, false, false, 1.75f, 1.1f, 12, (float) Math.PI), burst(1, 7, .95f, .8f, .9f, 22)}, new float[][]{{1.6f, .4f}}, new float[]{}, foes(7, .8f, 999));
+            case "gate_swap" -> new Scene("Gate Swap", PLAIN, 34, 7, false, new float[][]{STAND, {.01f, .02f, 0, .2f, 0, .55f, -.55f, -.35f, .55f, -.55f, .35f, .08f, .18f, -.10f, -.18f, 0, 0}, {5, .03f, .02f, -.1f, 0, .5f, -.35f, .60f, .5f, -.35f, -.60f, .10f, .20f, -.12f, -.18f, 0, 0}, {16, .01f, 0, 0, 0, .2f, -.9f, .2f, .2f, -.9f, -.2f, .06f, .16f, -.06f, -.16f, 0, 0}, at(28, STAND)},
+                new float[][]{{0, 0, 0}, {.01f, 10, 0}, {1, 10, 0}}, new Ev[]{new Ev("cast", 0, 0, 1, 0, false, false, 10, .9f, 20, 0)}, new float[][]{}, new float[]{}, new float[][]{{0, 0, 999, .4f}, {15, -1.6f, 999}});
+            case "rift_step" -> new Scene("Rift Step", PLAIN, 34, 7, false, new float[][]{STAND, {.01f, .12f, .20f, 0, -.1f, .3f, -.75f, .3f, .3f, -.75f, -.3f, .34f, .16f, -.34f, -.16f, 0, 0}, {4, .10f, .10f, 0, -.05f, -.2f, -.85f, .35f, -.2f, -.85f, -.35f, .28f, .18f, -.26f, -.18f, 0, 0}, {12, .01f, 0, 0, 0, .1f, -.95f, .2f, .1f, -.95f, -.2f, .06f, .16f, -.06f, -.16f, 0, 0}, at(28, STAND)},
+                new float[][]{{0, 0, 0}, {.01f, 8, 0}, {1, 8, 0}}, new Ev[]{new Ev("cast", 0, 0, 1, 0, false, false, 8, 1, 26, 0)}, new float[][]{}, new float[]{}, new float[][]{{14, -1.4f, 999}});
+            case "rift_burst" -> new Scene("Rift Burst", PLAIN, 36, 7, false, new float[][]{STAND, {.01f, .06f, .05f, 0, .2f, .55f, -.75f, .15f, .55f, -.75f, -.15f, .10f, .20f, -.12f, -.20f, 0, 0}, {2, .02f, -.08f, 0, -.1f, .75f, .55f, .30f, .75f, .55f, -.30f, .10f, .24f, -.12f, -.24f, 0, 0}, {8, .02f, -.04f, 0, 0, .7f, .30f, .30f, .7f, .30f, -.30f, .10f, .24f, -.12f, -.24f, 0, 0}, {18, 0, 0, 0, 0, .2f, -.9f, .2f, .2f, -.9f, -.2f, .04f, .16f, -.04f, -.16f, 0, 0}, at(30, STAND)},
+                STILL, new Ev[]{burst(0, 9.5f, 0, 0, 1.33f, 24)}, new float[][]{{.6f, .7f}}, new float[]{}, new float[][]{{9.5f, .6f, 999, 0, 13, 2.5f, .5f, 3}, {17, -2, 999}});
+            case "unopening_red_room" -> new Scene("Unopening Red Room", PLAIN, 74, 6, false, new float[][]{STAND, {.01f, .02f, 0, .1f, 0, .75f, .10f, .55f, .75f, .10f, -.55f, .08f, .18f, -.10f, -.18f, 0, 0}, {2.5f, .05f, .05f, 0, 0, .95f, .05f, -.12f, .95f, .05f, .12f, .14f, .20f, -.14f, -.18f, 0, 0}, {12, .04f, .03f, 0, 0, .9f, -.10f, -.10f, .9f, -.10f, .10f, .12f, .20f, -.12f, -.18f, 0, 0}, {24, 0, 0, 0, 0, .2f, -.9f, .2f, .2f, -.9f, -.2f, .04f, .16f, -.04f, -.16f, 0, 0}, at(66, STAND)},
+                STILL, new Ev[]{new Ev("zone", 0, 8.5f, 0, .5f, false, false, 1, 1.5f, 66, .35f)}, new float[][]{{3, .3f}}, new float[]{}, foes(8.5f, .5f, 999));
+            case "crevice_men" -> new Scene("Crevice Men", PLAIN, 30, 6, false, new float[][]{STAND, {.01f, .05f, .06f, 0, .15f, .45f, -.80f, .15f, .1f, -.95f, -.25f, .12f, .18f, -.14f, -.18f, 0, 0}, {2.5f, .06f, .02f, -.1f, 0, .80f, .30f, .10f, .1f, -.95f, -.25f, .18f, .20f, -.18f, -.18f, 0, 0}, {11, .05f, .02f, -.1f, 0, .80f, .20f, .10f, .1f, -.95f, -.25f, .18f, .20f, -.18f, -.18f, 0, 0}, {14, .04f, .05f, 0, .1f, .55f, -.75f, .15f, .1f, -.95f, -.25f, .14f, .18f, -.14f, -.18f, 0, 0}, at(26, STAND)},
+                STILL, new Ev[]{cast(0, 0, 1.6f, 0, 16, 1.2f, 18)}, new float[][]{}, new float[]{}, foes(9.6f, 0, 999));
+            case "different_dimension_sphere" -> new Scene("Different Dimension Sphere", PLAIN, 68, 6, false, new float[][]{STAND, {.01f, .02f, 0, .1f, 0, .80f, .05f, .40f, .1f, -.95f, -.25f, .08f, .18f, -.10f, -.18f, 0, 0}, {2.5f, .05f, .05f, -.15f, 0, .95f, .10f, -.02f, .1f, -.95f, -.25f, .16f, .20f, -.16f, -.18f, 0, 0}, {12, .03f, .02f, -.1f, 0, .85f, .05f, .05f, .1f, -.95f, -.25f, .14f, .20f, -.14f, -.18f, 0, 0}, {50, .03f, .02f, -.1f, 0, .85f, .05f, .05f, .1f, -.95f, -.25f, .14f, .20f, -.14f, -.18f, 0, 0}, {55, .06f, .06f, .1f, .1f, .70f, -.55f, .10f, .1f, -.95f, -.25f, .16f, .20f, -.16f, -.18f, 0, 0}, at(64, STAND)},
+                STILL, new Ev[]{new Ev("zone", 0, 8.5f, 0, .5f, false, false, 1, 1.5f, 60, 0)}, new float[][]{{57, .4f}}, new float[]{}, foes(8.5f, .5f, 999));
+            case "ultimate_spatial" -> new Scene("World's Edge Collapse", PLAIN, 232, 7, false, new float[][]{STAND, {6, .06f, .10f, 0, .2f, .35f, -.90f, .10f, .35f, -.90f, -.10f, .10f, .22f, -.12f, -.22f, 0, 0}, {18, .10f, .06f, 0, .1f, .45f, -.75f, .30f, .45f, -.75f, -.30f, .12f, .26f, -.12f, -.26f, 0, 0}, {95, .04f, -.05f, 0, -.1f, .55f, .30f, .75f, .55f, .30f, -.75f, .12f, .26f, -.12f, -.26f, 0, 0}, {150, .02f, -.12f, 0, -.25f, .30f, .92f, .30f, .30f, .92f, -.30f, .12f, .26f, -.12f, -.26f, 0, 0}, {168, .02f, -.14f, 0, -.25f, .10f, .98f, .12f, .10f, .98f, -.12f, .12f, .26f, -.12f, -.26f, 0, 0}, {171, .22f, .22f, 0, .2f, .55f, -.80f, .20f, .55f, -.80f, -.20f, .16f, .28f, -.16f, -.28f, 0, 0}, {195, .16f, .14f, 0, .1f, .50f, -.80f, .25f, .50f, -.80f, -.25f, .16f, .28f, -.16f, -.28f, 0, 0}, at(226, STAND)},
+                STILL, new Ev[]{new Ev("zone", 0, 0, 0, 0, false, false, 1, 12, 170, 0), burst(170, 0, 0, 0, 18, 60)}, new float[][]{{171.5f, 1f}, {180, .5f}, {190, .35f}}, new float[]{}, new float[][]{{7, 1.5f, 999}, {5.5f, -4, 999}, {11, 4, 999}, {-6, 3, 999}, {-4, -7, 999}});
+            default -> throw new IllegalArgumentException(p);
+        };
+    }
+    static Ev ray(float t0, float yaw) { return new Ev("cast", t0, 0, 1.46f, 0, false, false, 20, 1.6f, 14, yaw); }
+    static Ev at(float x, float z) { return new Ev("cast", 0, 0, 1.46f, 0, false, false, (float) Math.sqrt(x * x + z * z), .6f, 14, (float) Math.atan2(z, x)); }
+    static Ev end(float x, float z) { return burst((float) Math.sqrt(x * x + z * z) / 1.8f, x, 1, z, .35f, 20); }
+    static Ev dark(int k) { return new Ev("cast", 3 * k, 0, 1.37f, 0, false, false, 4 + 2 * k, .9f, 10, 0); }
+    static float[][] foes(float x, float z, float at) { return new float[][]{{x, z, at}}; }
+    static Ev door(float t0, float x, float z, float dur) { return new Ev("cast", t0, x, .1f, z, false, false, (float) Math.sqrt(x * x + z * z), 1, dur, (float) Math.atan2(-z, -x)); }
+    static Ev line(float t0, float x, float z, float X, float Z, float size, float dur) { float dx = X - x, dz = Z - z; return new Ev("cast", t0, x, 1.35f, z, false, false, (float) Math.sqrt(dx * dx + dz * dz), size, dur, (float) Math.atan2(dz, dx)); }
+    static Ev line(float t0, float x, float z, float X, float Z) { return line(t0, x, z, X, Z, .7f, 12); }
+    static Ev surge(float t0, float x, float z, float X, float Z) { float dx = X - x, dz = Z - z; return new Ev("cast", t0, x, 1, z, false, false, (float) Math.sqrt(dx * dx + dz * dz), .7f, 16, (float) Math.atan2(dz, dx)); }
+    /** t, crouch, lean, twist, head | arm right xyz | arm left xyz | foot right xz | foot left xz, foot heights */
+    static final float[] STAND = {0, 0, 0, 0, 0, .1f, -1, .15f, .1f, -1, -.15f, 0, .16f, 0, -.16f, 0, 0};
+    static float[] at(float t, float[] k) { float[] c = k.clone(); c[0] = t; return c; }
+    static final float[] P = new float[17];
+    static void move(float t) { float[][] k = sc.moves; int i = 0; while (i + 2 < k.length && k[i + 1][0] <= t) i++; float gap = k[i + 1][0] - k[i][0], f = gap < 2 ? ease2((t - k[i][0]) / gap) : sm((t - k[i][0]) / gap); for (int j = 1; j < 17; j++) P[j] = k[i][j] + (k[i + 1][j] - k[i][j]) * f; }
+    /** Where he stands: from place to place in short bursts. */
+    static float root(float t, int c) { float[][] k = sc.way; int i = 0; while (i + 2 < k.length && k[i + 1][0] <= t) i++; return k[i][c] + (k[i + 1][c] - k[i][c]) * ease2((t - k[i][0]) / (k[i + 1][0] - k[i][0])); }
+    static float rootX(float t) { return root(t, 1); } static float rootZ(float t) { return root(t, 2); }
+
+    static void put(float[] L, int i, float[] at, float[] down, float[] side) { for (int k = 0; k < 3; k++) { L[i * 9 + k] = at[k]; L[i * 9 + 3 + k] = down[k]; L[i * 9 + 6 + k] = side[k]; } }
+    static float[] plus(float[] a, float[] b, float k) { return new float[]{a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k}; }
+    static float[] cr(float[] a, float[] b) { return n(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]); }
+    /** A colour of the place as it looks now, darkened like the picture. */
+    static int tone(float r, float g, float b, float dim) { float y = r * .3f + g * .55f + b * .15f, k = dim * .85f, l = 1 - .66f * dim, c = 0; int o = 0xFF; float[] v = {r, g, b}; for (int i = 0; i < 3; i++) o = o << 8 | (int) Math.min(255, (v[i] + (y * TONE[sc.who][i] - v[i]) * k) * l); return o; }
+    /** The light rule: a quarter darker at the most, only round the hit and for eight ticks, then it is day again. */
+    static float dark(float t) { if (page.startsWith("ultimate")) return .27f * sm((t - 90) / 60) * (1 - sm((t - 173) / 5)); float h = sc.hits.length > 0 ? sc.hits[0][0] : sc.inks.length > 0 ? sc.inks[0] : 999; if (h == 999) for (float[] o : sc.foes) if (o[2] < 900) h = Math.min(h, o[2]); if (h == 999) h = 1; return .21f * sm((t - h + 1) / 1.5f) * (1 - sm((t - h - 3) / 4)); }
+    static float ink;                                                          // how much of the picture is turned to ink
+    static void one(MagicStage st, float t, boolean first, int[] words) throws Exception {
+        first1 = first; move(t); float X = rootX(t), Z = rootZ(t), shake = 0, punch = 0; ink = 0;
+        for (float[] h : sc.hits) { float c = t - h[0], big = h[1]; if (c > 0 && c < 9) { shake = Math.max(shake, big * (float) Math.pow(1 - c / 9, 2)); punch = Math.max(punch, big * (1 - ease2(c / 7))); } }
+        
+        float sx = shake * .12f * (float) Math.sin(t * 9.1), sy = shake * .12f * (float) Math.cos(t * 7.7), eh = 1.62f - P[1] * .7f;
+        if (first) { set(eye, X, eh + sy * .5f, Z * .5f + sx * .5f); set(fw, 1, -.02f + sy * .3f + (sc.near && sc.way == STILL ? -.12f : 0), sx * .3f); } else { float a = .34f, d = sc.back - .8f * punch, fx = X * .72f; set(eye, fx - d * .93f, 3.0f + sy - (sc.near ? .6f : 0), d * a + 1.0f + sx + Z * .2f); set(fw, fx + (sc.near ? 3.2f : 7f) - eye[0], (sc.near ? 1.2f : 1.35f) - eye[1], (sc.near ? .1f : -.2f) - eye[2] + Z * .2f); }
+        if (!first && page.startsWith("fallen")) { set(eye, -3.9f, 2.0f, 3.3f); set(fw, 10.4f, -.46f, -3.7f); }                 // at the height of the eyes: that is how one looks through a gate
+        if (!first && page.startsWith("dimension")) { set(eye, -8.6f, 5.8f + sy, 7.4f + sx); set(fw, 18f, -4.3f, -6.6f); }        // from above, to see into the hole
+        if (!first && (page.equals("gate_swap") || page.equals("rift_step"))) { set(eye, -1.8f, 3.2f, 9.5f); set(fw, 8.2f, -2.5f, -9.8f); }
+        if (!first && page.equals("rift_burst")) { set(eye, -5.0f, 6.6f + sy, 5.8f + sx); set(fw, 13.0f, -5.9f, -5.2f); }                  // from above, to see into the shaft
+        if (!first && page.equals("crevice_men")) { set(eye, -4.0f, 3.9f, 7.2f); set(fw, 10.6f, -3.1f, -7.0f); }
+        if (!first && page.equals("ultimate_spatial")) { if (near) { set(eye, -5.6f, 3.0f + sy, 2.4f + sx); set(fw, 13, -.35f + 3.2f * sm((t - 60) / 60) * (1 - sm((t - 169) / 3)), -3.2f); } else { set(eye, -27, 17 + sy, 21 + sx); set(fw, 28, -13.5f, -20.5f); } }
+        if (first && page.equals("ultimate_spatial")) fw[1] += .75f * sm((t - 105) / 45) * (1 - sm((t - 169.5f) / 2.5f));                          // he looks up as they close over him
+        if (!first && page.equals("different_dimension_sphere")) { set(eye, -.4f, 2.7f, 5.6f); set(fw, 8.9f, -.9f, -5.1f); }
+        if (!first && page.equals("blackout")) { set(eye, -2.0f, 4.4f, 12.5f); set(fw, 9.2f, -3.6f, -12.5f); }
+        if (!first && page.startsWith("door")) { set(eye, -4.6f, 2.6f, 4.2f); set(fw, 6.6f, -.75f, -4.3f); }
+        if (!first && (page.endsWith("wingbeat") || page.endsWith("destruction"))) { set(eye, -5.6f, 3.4f, 3.6f); set(fw, 15, -1.7f, -5.6f); }
+        if (!first && page.endsWith("destruction")) { set(eye, -4.6f, 6.2f, 4.6f); set(fw, 15, -5.2f, -5.2f); }
+        unit(fw); cross(rt, fw, new float[]{0, 1, 0}); unit(rt); cross(up, rt, fw); focal = (first ? .72f : .80f) * W * (1 + .05f * punch);
+        sky(); float dim = dark(t);
+        List<Q> q = new ArrayList<>(); for (float[] o : sc.foes) if (t < o[2] && (o.length < 4 || t >= o[3])) { float f = o.length < 8 ? 0 : sm((t - o[6]) / (o[7] - o[6])); if (o.length < 8) foe(q, o[0], o[1]); else foe(q, o[0] + (o[4] - o[0]) * f, o[1] + (o[5] - o[1]) * f); }
+        if (page.equals("langris_spatial_auto_guard") || page.equals("domination")) for (Ev e : sc.ev) if (e.dur == 14 && e.y > .5f && t > e.t0 - 10 && t < e.t0 + .3f) { float k = (e.t0 - t) / 10, x = e.x + (16.5f - e.x) * k, y = e.y + .1f, z = e.z * (1 - k); box(q, x - .28f, y - .16f, z - .16f, x + .28f, y + .16f, z + .16f, 0xFFFF8A2A); box(q, x + .28f, y - .10f, z - .10f, x + .75f, y + .10f, z + .10f, 0xFFD2481A); }      // spells that come at him
+        float[] L = SpaceStage.limbs(); float lean = P[2], yaw = P[3]; float[] S = n(-(float) Math.sin(yaw), 0, (float) Math.cos(yaw)), U = n((float) Math.sin(lean), (float) Math.cos(lean), 0), F = cr(U, S); S = cr(F, U);
+        float[] hip = {X, .75f - P[1], Z}, neck = plus(hip, U, .75f), aR = n(P[5], P[6], P[7]), aL = n(P[8], P[9], P[10]), sR = plus(plus(hip, U, .67f), S, .375f), sL = plus(plus(hip, U, .67f), S, -.375f), D = {-U[0], -U[1], -U[2]};
+        float[] hu = n(U[0] - P[4] * F[0] * -1f, U[1], U[2]), side = n(0, .02f, 1);
+        float[] fR = {X + P[11], P[15], Z + P[12]}, fL = {X + P[13], P[16], Z + P[14]}, hR = plus(hip, S, .125f), hL = plus(hip, S, -.125f), lR = n(fR[0] - hR[0], fR[1] - hR[1], fR[2] - hR[2]), lL = n(fL[0] - hL[0], fL[1] - hL[1], fL[2] - hL[2]);
+        float dR = dist(fR, hR), dL = dist(fL, hL);
+        if (first) { float[] a = {X + .56f + .25f * aR[0], eh - .30f + .30f * aR[1], Z * .5f + .30f + .30f * aR[2]}, b = n(-.55f - aR[0] * .2f, -.75f, .35f), c = {X + .56f + .25f * aL[0], eh - .30f + .30f * aL[1], Z * .5f - .30f + .30f * aL[2]}, e = n(-.55f - aL[0] * .2f, -.75f, -.35f);
+            float[] hR1 = plus(a, b, .72f), hL1 = plus(c, e, .72f), dR1 = n(-b[0], -b[1], -b[2]), dL1 = n(-e[0], -e[1], -e[2]); skin(q, hR1, dR1, n(.3f, .2f, 1), .15f, .72f, .15f, 40, 16, 4, 12, 4); skin(q, hL1, dL1, n(-.3f, -.2f, 1), .15f, .72f, .15f, 32, 48, 4, 12, 4);
+
+            
+            put(L, 0, a, n(-b[0], -b[1], -b[2]), n(.3f, .2f, 1)); put(L, 1, c, n(-e[0], -e[1], -e[2]), n(-.3f, -.2f, 1)); }
+        if (first) { if (P[15] > .3f) { skin(q, hR, lR, side, .25f, dR, .25f, 0, 16, 4, 12, 4); } }
+        else { skin(q, plus(neck, hu, .5f), n(-hu[0], -hu[1], -hu[2]), S, .5f, .5f, .5f, 0, 0, 8, 8, 8); skin(q, neck, D, S, .5f, .75f, .25f, 16, 16, 8, 12, 4); skin(q, sL, aL, S, .25f, .75f, .25f, 32, 48, 4, 12, 4); skin(q, sR, aR, S, .25f, .75f, .25f, 40, 16, 4, 12, 4); skin(q, hR, lR, side, .25f, dR, .25f, 0, 16, 4, 12, 4); skin(q, hL, lL, side, .25f, dL, .25f, 16, 48, 4, 12, 4);
+
+            
+            put(L, 0, plus(sR, aR, .72f), aR, S); put(L, 1, plus(sL, aL, .72f), aL, S); }
+
+            
+        put(L, 2, fR, lR, side); put(L, 3, fL, lL, side); put(L, 4, sR, D, S); put(L, 5, sL, D, S); put(L, 6, plus(hip, U, .45f), D, S); put(L, 7, plus(neck, hu, .25f), n(-hu[0], -hu[1], -hu[2]), S);
+        for (int i = 0; i < 8; i++) { L[i * 9] -= X; L[i * 9 + 2] -= Z; }
+        float[] past = SpaceStage.past(); for (int i = 0; i < past.length / 2; i++) { past[i * 2] = rootX(t - i * .45f) - X; past[i * 2 + 1] = rootZ(t - i * .45f) - Z; }
+        SpaceStage.first(first); SpaceStage.place(tone(171, 201, 255, dim), tone(92, 138, 56, dim));
+        draw(q); if (dim > 0) for (int i = 0; i < rgb.length; i += 3) { float g = (rgb[i] * .3f + rgb[i + 1] * .55f + rgb[i + 2] * .15f), k = dim * .85f, l = 1 - .66f * dim; for (int c = 0; c < 3; c++) rgb[i + c] = (rgb[i + c] + (g * TONE[sc.who][c] - rgb[i + c]) * k) * l; }
+        draw(q0(m, st, t, X, Z)); if (ink > 0) inked(false); vignette(dim * .4f); if (words != null) lay(words);
+    }
+    static float[] in(float[] v, Ev e, float yaw) { float c = (float) Math.cos(yaw), s = (float) Math.sin(yaw), x = v[0] * c + v[2] * s, z = v[2] * c - v[0] * s; return e.down ? new float[]{-v[1], x, z} : new float[]{x, v[1], z}; }
+    /** All drawings that run now, each in its own frame, brought back into the world. */
+    static List<Q> q0(MagicMesh m, MagicStage st, float t, float X, float Z) {
+        List<Q> all = new ArrayList<>(); int sum = 0;
+        for (Ev e : sc.ev) {
+            float a = t - e.t0; if (a < 0 || a > e.dur) continue; float yaw = e.yaw, z = e.z;
+            float ox = e.follow ? X : e.x, oz = e.follow ? Z : z; float[] E = in(new float[]{eye[0] - ox, eye[1] - e.y, eye[2] - oz}, e, yaw), Rr = in(rt, e, yaw), Uu = in(up, e, yaw);
+            m.begin(E[0], E[1], E[2], Rr[0], Rr[1], Rr[2], Uu[0], Uu[1], Uu[2], 1, 1); st.draw(m, page, e.part, a, e.dur, e.size, e.len, 0); sum += m.quads(); own = sum; if (m.quads() > one) { one = m.quads(); oneAt = t; }
+            float c = (float) Math.cos(yaw), s = (float) Math.sin(yaw);
+            for (int i = 0; i < m.quads() * 12; i += 3) { float x = m.pos[i], y = m.pos[i + 1], w = m.pos[i + 2]; if (e.down) { float k = x; x = y; y = -k; } m.pos[i] = x * c - w * s + ox; m.pos[i + 1] = y + e.y; m.pos[i + 2] = x * s + w * c + oz; }
+            all.addAll(quads(false));
+        }
+        if (sum > most) { most = sum; mostAt = t; } return all;
+    }
+    static int one; static float oneAt;
+    static void foe(List<Q> q, float x, float z) { box(q, x - .25f, 1.5f, z - .25f, x + .25f, 2, z + .25f, 0xFFC9A66B); box(q, x - .12f, .75f, z - .25f, x + .12f, 1.5f, z + .25f, 0xFF9A7B4C); box(q, x - .12f, .8f, z - .5f, x + .12f, 1.5f, z - .25f, 0xFF9A7B4C); box(q, x - .12f, .8f, z + .25f, x + .12f, 1.5f, z + .5f, 0xFF9A7B4C); box(q, x - .12f, 0, z - .24f, x + .12f, .75f, z - .01f, 0xFF7A6040); box(q, x - .12f, 0, z + .01f, x + .12f, .75f, z + .24f, 0xFF7A6040); }
+    static float mostAt; static final float[][] TONE = {{1.0f, .98f, .92f}, {.80f, .98f, 1.10f}, {.92f, .86f, 1.18f}};
+    static float dist(float[] a, float[] b) { return (float) Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])); }
+    /** One frame of ink at the hit: the picture is pushed to black and paper, only a breath of colour is left. */
+    static void inked(boolean soft) { for (int i = 0; i < rgb.length; i += 3) { float g = (rgb[i] * .3f + rgb[i + 1] * .5f + rgb[i + 2] * .2f) / 255, v = (1 - step(.30f, .50f, g)) * 236 + 8; for (int c = 0; c < 3; c++) rgb[i + c] = rgb[i + c] * .16f + v * .84f; } }
+
+    public static void main(String[] a) throws Exception {
+        PrintStream log = System.err; W = a.length > 3 ? 960 : 1600; H = W * 9 / 16; rgb = new float[W * H * 3]; depth = new float[W * H]; sc = scene(page); last = sc.dur; STEVE = load(System.getProperty("skin"));
+        magic = new Tex[MagicMesh.NAMES.length]; for (int i = 0; i < magic.length; i++) { String n = MagicMesh.NAMES[i] + ".png"; magic[i] = new File(a[1] + "/" + n).exists() ? load(a[1] + "/" + n) : any(System.getProperty("paint") + n); }
+        MagicStage st = MagicStage.of(a[0]); String[] shots = a[2].split(";");
+        if (a.length > 3) { String[] ts = a[4].split(","); int cols = Integer.getInteger("cols", ts.length), rows = (ts.length + cols - 1) / cols; BufferedImage all = new BufferedImage(W * cols / 2, H * shots.length * rows / 2, BufferedImage.TYPE_INT_RGB); Graphics2D g = all.createGraphics(); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            for (int r = 0; r < shots.length; r++) { String[] s = shots[r].split(":"); for (int c = 0; c < ts.length; c++) { near = s[1].equals("2"); one(st, f(ts[c]), s[1].equals("1"), null); BufferedImage b = new BufferedImage(W, H, 1); for (int i = 0; i < W * H; i++) b.setRGB(i % W, i / W, pix(i)); g.drawImage(b, c % cols * W / 2, (c / cols * shots.length + r) * H / 2, W / 2, H / 2, null); } }
+            javax.imageio.ImageIO.write(all, "png", new File(a[5])); log.println("most faces " + most + " at " + mostAt + ", one drawing " + one + " at " + oneAt); return; }
+        OutputStream out = new BufferedOutputStream(new FileOutputStream(FileDescriptor.out), 1 << 22); System.setOut(log); byte[] b = new byte[W * H * 3];
+        for (String x : shots) { String[] s = x.split(":"); int[] w = words(s[3].replace("%", sc.name)); near = s[1].equals("2"); float st1 = 20f / 30 * f(s[2]); for (float t = s.length > 4 ? f(s[4]) : -6 * f(s[2]) - 2; t < (s.length > 5 ? f(s[5]) : last + 4 * f(s[2])); t += st1) { one(st, Math.max(0, t), s[1].equals("1"), w); for (int i = 0; i < b.length; i++) b[i] = (byte) (int) Math.max(0, Math.min(255, rgb[i])); out.write(b); } }
+        out.flush(); log.println("most faces " + most + " at " + mostAt + ", one drawing " + one + " at " + oneAt);
+    }
+}

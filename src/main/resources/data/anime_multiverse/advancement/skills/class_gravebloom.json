@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:gravebloom"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_gravebloom.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_gravebloom.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_gravebloom_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:gravebloom_hood"
+          }
+        ]
+      }
+    },
+    "have_gravebloom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:gravebloom"
+          }
+        ]
+      }
+    },
+    "have_gravebloom_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:gravebloom_leggings"
+          }
+        ]
+      }
+    },
+    "have_gravebloom_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:gravebloom_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_gravebloom_hood"
+    ],
+    [
+      "have_gravebloom"
+    ],
+    [
+      "have_gravebloom_leggings"
+    ],
+    [
+      "have_gravebloom_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

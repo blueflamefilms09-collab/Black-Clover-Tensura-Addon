@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first_new",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.heavenpiercer.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.heavenpiercer.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_heavenpiercer": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "heavenpiercer"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_heavenpiercer"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/weapon_winterfang",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:frost_hunter"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_winterfang.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_winterfang.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_frost_hunter_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:frost_hunter_hood"
+          }
+        ]
+      }
+    },
+    "have_frost_hunter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:frost_hunter"
+          }
+        ]
+      }
+    },
+    "have_frost_hunter_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:frost_hunter_leggings"
+          }
+        ]
+      }
+    },
+    "have_frost_hunter_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:frost_hunter_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_frost_hunter_hood"
+    ],
+    [
+      "have_frost_hunter"
+    ],
+    [
+      "have_frost_hunter_leggings"
+    ],
+    [
+      "have_frost_hunter_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

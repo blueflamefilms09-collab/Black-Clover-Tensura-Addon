@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:stillpeak"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_stillpeak.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_stillpeak.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_stillpeak_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:stillpeak_hood"
+          }
+        ]
+      }
+    },
+    "have_stillpeak": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:stillpeak"
+          }
+        ]
+      }
+    },
+    "have_stillpeak_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:stillpeak_leggings"
+          }
+        ]
+      }
+    },
+    "have_stillpeak_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:stillpeak_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_stillpeak_hood"
+    ],
+    [
+      "have_stillpeak"
+    ],
+    [
+      "have_stillpeak_leggings"
+    ],
+    [
+      "have_stillpeak_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

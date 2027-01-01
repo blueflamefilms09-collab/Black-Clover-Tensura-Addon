@@ -1,0 +1,3 @@
+black_divider ANTI_MAGIC_SLASH=cast:24
+black_hurricane ANTI_MAGIC_SLASH=hide +zone*4.6:50
+infinite_slash ANTI_MAGIC_SLASH=cast:22

@@ -1,0 +1,17 @@
+import subprocess,glob; from PIL import Image,ImageDraw,ImageFont
+D='/tmp/claude-0/s/965077976365/scratchpad/flow/boxes/v/'; f=ImageFont.truetype(glob.glob('/usr/share/fonts/**/DejaVuSans-Bold.ttf',recursive=True)[0],24); N=921600
+def load(k,x,parts): return [b[i*N:(i+1)*N] for h in parts for b in [open(f'{D}{k}_{x}_{h}.rgb','rb').read()] for i in range(len(b)//N)]
+def lab(t):
+    i=Image.new('RGBA',(640,480)); ImageDraw.Draw(i).text((14,12),t,font=f,fill='white',stroke_width=3,stroke_fill='black'); return i
+o=subprocess.Popen('ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1280x960 -r 30 -i - -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart /home/user/Black-Clover-Tensura-Addon/docs/owner/grimoires/previews/slice40_sealing.mp4'.split(),stdin=subprocess.PIPE)
+for k,names,parts,name,plays in (('t',['trinity0','tri0','tri2','tri3'],['0','13.667','27.667'],'Trinity Seal',(1,2)),('b',['barrier0','wardnew0','wardnew2','wardnew3'],['0','18.667','96'],'Sealing Barrier',(1,))):
+    A=[load(k,x,parts) for x in names]
+    for slow in plays:
+        L=[lab(name+': '+w+(' (half speed)' if slow==2 else '')) for w in ('now in the mod','new, gold','new, blue and gold','new, blue and silver')]
+        for i in range(len(A[0])):
+            m=Image.new('RGB',(1280,960))
+            for j in range(4): q=Image.frombytes('RGB',(640,480),A[j][i]); q.paste(L[j],(0,0),L[j]); m.paste(q,(j%2*640,j//2*480))
+            rep=slow+(25 if k=='b' and i==55 else 0)+(12 if i==len(A[0])-1 else 0)
+            o.stdin.write(m.tobytes()*rep)
+            if i==22 and slow==1: m.save(D+k+'.jpg')
+o.stdin.close(); o.wait()

@@ -153,7 +153,7 @@ public class DiceBook extends GrimoireBook {
         boolean crit = roll == 20;
         float pw = crit ? 1.5f : EnergyBridge.scale(p);                       // a critical uses the top of the EP curve
         float potency = crit ? 2.5f : total < 10 ? 0.5f : 0.5f + (total - 9) / 15f;
-        b.vfx(p, crit ? VfxShape.LIGHT_FLARE : VfxShape.MAGIC_CIRCLE_EXPLOSION, at, at.add(0, 1, 0), 20, crit ? 2.2f : 0.8f + 0.6f * potency);
+        b.vfx(p, crit ? VfxShape.LIGHT_FLARE : VfxShape.MAGIC_CIRCLE_EXPLOSION, at, at.add(0, 1, 0), 20, crit ? 2.2f : 0.8f + 0.6f * potency, level.random.nextLong() & ~31L | roll);      // the drawing shows the roll
         for (LivingEntity v : around(p, at, crit ? 4 : 2.5)) {
             float dmg = 12f * base * potency * pw;
             if (crit) {
@@ -181,7 +181,7 @@ public class DiceBook extends GrimoireBook {
         for (int k = 0; k < 3; k++) {
             int kk = k;
             SpellRuntime.later(p.serverLevel(), k * 20, () -> {
-                if (!t.isAlive() || !p.isAlive()) return;
+                if (!t.isAlive() || !p.isAlive() || bonus[0] < 0 && SpellFixes.on()) return;      // a 1 ended the streak: no more dice
                 int roll = d20(p), total = roll + mod + bonus[0];
                 showD20(p, t.position().add(0, 0.6 + kk * 0.3, 0), roll, 0.9f);
                 p.displayClientMessage(Component.literal("🎲 #" + (kk + 1) + ": " + roll + " +" + (mod + bonus[0]) + " = " + total

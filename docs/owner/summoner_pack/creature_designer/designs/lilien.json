@@ -1,0 +1,98 @@
+{
+ "id": "lilien",
+ "plan": "person",
+ "scale": 1.15,
+ "colors": {
+  "main": "#2b3268",
+  "accent": "#2b3268",
+  "dark": "#1c2148",
+  "white": "#f3f1f4",
+  "skin": "#f3e6e1",
+  "hair": "#e6c15c",
+  "brow": "#b8923c",
+  "eye": "#3fb8ae",
+  "wax": "#f6ecd2",
+  "glow": "#8fd8ff"
+ },
+ "options": {
+  "outfit": "doll"
+ },
+ "split": {
+  "main": "#b23342",
+  "dark": "#5a1420",
+  "white": "#f4efe8",
+  "hair": "#e3ddec",
+  "brow": "#8d7f9c",
+  "eye": "#d23a4a"
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    -2.6,
+    33,
+    -2
+   ],
+   "to": [
+    -2.6,
+    38,
+    -2
+   ],
+   "w": 1.8,
+   "d": 1.8,
+   "color": "wax",
+   "pattern": "plain"
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    2.6,
+    33,
+    -2
+   ],
+   "to": [
+    2.6,
+    38,
+    -2
+   ],
+   "w": 1.8,
+   "d": 1.8,
+   "color": "wax",
+   "pattern": "plain"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -2.6,
+    40,
+    -2
+   ],
+   "box": [
+    2.2,
+    3.4,
+    2.2
+   ],
+   "color": "glow",
+   "pattern": "plain"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    2.6,
+    40,
+    -2
+   ],
+   "box": [
+    2.2,
+    3.4,
+    2.2
+   ],
+   "color": "glow",
+   "pattern": "plain"
+  }
+ ]
+}

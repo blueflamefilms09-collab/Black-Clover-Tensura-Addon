@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:sword/black_tiger",
+  "display": {
+    "icon": {
+      "id": "minecraft:trident"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.sword.storm_tiger.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.sword.storm_tiger.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_blackcat_rank_4": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "blackcat.rank",
+        "arg": "4"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_blackcat_rank_4"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "structures": [
+    {
+      "structure": "anime_multiverse:exam_coliseum",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:concentric_rings",
+    "distance": 22,
+    "spread": 1,
+    "count": 1,
+    "preferred_biomes": "#anime_multiverse:has_structure/great_tower_preferred",
+    "salt": 2607261,
+    "exclusion_zone": {
+      "other_set": "anime_multiverse:great_tower",
+      "chunk_count": 13
+    }
+  }
+}

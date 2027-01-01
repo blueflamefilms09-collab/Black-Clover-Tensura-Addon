@@ -1,0 +1,15 @@
+attribute_bolt WIKI_MAGIC_CAST=cast WIKI_MAGIC_BURST=burst*3
+attribute_cut WIKI_MAGIC_CAST=cast:24
+attribute_field WIKI_MAGIC_FIELD=hide MAGIC_CIRCLE=hide WIKI_MAGIC_CAST=cast +zone@24*4.5:84
+attribute_domain WIKI_MAGIC_BURST=hide WIKI_MAGIC_CAST=cast +zone@24*7:44
+attribute_guard WIKI_MAGIC_FIELD=hide WIKI_MAGIC_CAST=hide +zone*1.6:180
+switching_place_swap WIKI_MAGIC_CAST=hide WIKI_MAGIC_BURST=hide +frontburst@0.1:32 +frontburst*2:32
+blink_switch WIKI_MAGIC_CAST=cast:22
+switching_inversion_pulse WIKI_MAGIC_BURST=zone*3:30 WIKI_MAGIC_CAST=hide
+ailment_swap WIKI_MAGIC_BURST=cast:26 WIKI_MAGIC_CAST=hide
+aggro_switch WIKI_MAGIC_BURST=burst*1.6:40 WIKI_MAGIC_CAST=hide +zone*3:30
+foe_swap WIKI_MAGIC_BURST=burst*1.6:34 WIKI_MAGIC_CAST=cast +front@20*3.5:28
+up_down_switch WIKI_MAGIC_BURST=zone*3:40 WIKI_MAGIC_CAST=cast
+switching_tangle_field WIKI_MAGIC_FIELD=hide MAGIC_CIRCLE=hide WIKI_MAGIC_CAST=cast +front@24*5:84
+shuffling_barrage WIKI_MAGIC_CAST=cast:20 WIKI_MAGIC_BURST=frontburst*4:18
+grand_reversal WIKI_MAGIC_BURST=burst*1.6:36 WIKI_MAGIC_FIELD=zone*3:60 WIKI_MAGIC_CAST=hide

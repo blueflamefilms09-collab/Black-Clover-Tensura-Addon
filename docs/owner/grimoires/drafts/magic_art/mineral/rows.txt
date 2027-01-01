@@ -1,0 +1,16 @@
+attribute_bolt EARTHFAM_BURST=burst! EARTHFAM_CAST=hide +cast@30:16
+attribute_cut EARTHFAM_BURST=hide +front@0.1:44
+attribute_field EARTHFAM_ZONE=zone*1.5:200 EARTHFAM_BURST=burst
+attribute_domain EARTHFAM_BURST=burst EARTHFAM_ZONE=zone*1.25:36
+attribute_guard EARTHFAM_BURST=hide +front:180
+mineral_spire EARTHFAM_BURST=burst +zone@18*4:300
+lance_volley EARTHFAM_BURST=burst! EARTHFAM_CAST=hide +cast@28:16
+laevateinn EARTHFAM_CAST=hide CRYSTAL_FX1=hide EARTHFAM_BURST=hide +front@0.1:34
+ore_shard_shot EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+mineral_assault EARTHFAM_CAST=hide EARTHFAM_BURST=burst +front@0.1:30
+ore_sight EARTHFAM_BURST=burst EARTHFAM_CAST=zone*3:40
+talos_doll MIRROR_PANE=frontburst:60 EARTHFAM_BURST=hide
+heavy_armored_titan EARTHFAM_ZONE=front:240 EARTHFAM_BURST=burst
+geode_burst EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+talos_doll_army EARTHFAM_ZONE=hide MAGIC_CIRCLE=hide EARTHFAM_BURST=burst +zone:80
+colossal_ore_fist EARTHFAM_BURST=hide +front@0.1:36

@@ -144,11 +144,7 @@ final class ButohArts {
         Vec3 back = p.getViewVector(1f).multiply(1, 0, 1);
         if (back.lengthSqr() < 1e-4) back = new Vec3(0, 0, 1);
         back = back.normalize().scale(-1);
-        Vec3 dest = null;
-        for (double d = 7; d >= 2; d -= 0.5) {
-            Vec3 c = from.add(back.scale(d));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 dest = SpellFixes.dashEnd(p, back, 7, 2);
         if (dest == null) { GrimoireBook.fail(p, "No room to slip away."); return false; }
         for (LivingEntity t : GrimoireBook.around(p, from, 2.8)) { slow(t, 40, 1); knock(from, t, 0.7); }
         for (Mob m : p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16))) if (m.getTarget() == p) m.setTarget(null);
@@ -159,6 +155,7 @@ final class ButohArts {
         b.vfx(p, VfxShape.BUTOH_FX1, from.add(0, 1, 0), dest.add(0, 1, 0), 14, 1.0f);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 30, 2));
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1));
+        com.newuniverse.nusmp.boss.god.DodgeEvents.record(p);                           // 1.45.0: a dodge, for the god-tier Lucius's Time Stasis Traps
         return true;
     }
 
@@ -309,5 +306,21 @@ final class ButohArts {
             jam(t, 100);
         }
         return true;
+    }
+
+    // ------------------------------------------------------------------ Butoh Dance (1.43.0, Kiato)
+    /** The dance state: cast to begin, cast again to stop. Upkeep, evasion and the shrinking hitbox are in butoh.ButohDance. */
+    static boolean dance(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
+        boolean wasDancing = com.newuniverse.nusmp.butoh.ButohDance.dancing(p);
+        b.castCircle(p, wasDancing ? 0.6f : 1.1f);
+        // 1.46.0: the dance is a passive now; the page only switches it between resting and dancing (butoh.passive=false keeps the toggle)
+        if (com.newuniverse.nusmp.butoh.ButohConfig.passive()) return com.newuniverse.nusmp.butoh.ButohDance.toggleRest(p, i);
+        return com.newuniverse.nusmp.butoh.ButohDance.toggle(p);
+    }
+
+    // ------------------------------------------------------------------ Deflect Dash (1.43.0, Kiato)
+    /** A dash that turns missiles back on their shooter for 12 ticks (stronger while dancing). Ebb Step is untouched. */
+    static boolean dashDeflect(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
+        return com.newuniverse.nusmp.butoh.ButohDash.cast(b, i, p, mode);
     }
 }

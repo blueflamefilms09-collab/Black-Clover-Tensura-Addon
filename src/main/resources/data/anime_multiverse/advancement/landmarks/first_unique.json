@@ -1,0 +1,227 @@
+{
+  "parent": "anime_multiverse:tab/skills",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.landmarks.first_unique.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.landmarks.first_unique.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "summoner": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "summoner"
+      }
+    },
+    "argonaut": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "argonaut"
+      }
+    },
+    "hell_walker": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "hell_walker"
+      }
+    },
+    "unbreakable_will": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "unbreakable_will"
+      }
+    },
+    "book_maker": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "book_maker"
+      }
+    },
+    "shinso_system": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "shinso_system"
+      }
+    },
+    "unlimited_gacha": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "unlimited_gacha"
+      }
+    },
+    "adaptability": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "adaptability"
+      }
+    },
+    "sharingan": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "sharingan"
+      }
+    },
+    "silver_tongue": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "silver_tongue"
+      }
+    },
+    "creator_of_avatars": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "creator_of_avatars"
+      }
+    },
+    "hestia": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "hestia"
+      }
+    },
+    "freya": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "freya"
+      }
+    },
+    "hephaestus": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "hephaestus"
+      }
+    },
+    "loki": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "loki"
+      }
+    },
+    "sword_saint": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "sword_saint"
+      }
+    },
+    "berserk_axe": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "berserk_axe"
+      }
+    },
+    "great_mage": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "great_mage"
+      }
+    },
+    "saint": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "saint"
+      }
+    },
+    "spirit_caller": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "spirit_caller"
+      }
+    },
+    "eagle_bow": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "eagle_bow"
+      }
+    },
+    "golem_pilot": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "golem_pilot"
+      }
+    },
+    "curse_spirit_user": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "curse_spirit_user"
+      }
+    },
+    "song_princess": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "song_princess"
+      }
+    },
+    "fish_world_king": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "fish_world_king"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "summoner",
+      "argonaut",
+      "hell_walker",
+      "unbreakable_will",
+      "book_maker",
+      "shinso_system",
+      "unlimited_gacha",
+      "adaptability",
+      "sharingan",
+      "silver_tongue",
+      "creator_of_avatars",
+      "hestia",
+      "freya",
+      "hephaestus",
+      "loki",
+      "sword_saint",
+      "berserk_axe",
+      "great_mage",
+      "saint",
+      "spirit_caller",
+      "eagle_bow",
+      "golem_pilot",
+      "curse_spirit_user",
+      "song_princess",
+      "fish_world_king"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

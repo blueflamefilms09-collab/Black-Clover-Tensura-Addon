@@ -1,0 +1,15 @@
+fungus_strike FUNGUS_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+spore_burst FUNGUS_FX1=cast FUNGUS_FX3=burst FUNGUS_FX2=zone
+mycelium_roots FUNGUS_FX1=hide FUNGUS_FX2=front*6.25!
+heavy_mr_mushroom FUNGUS_FX1=cast FUNGUS_FX3=burst FUNGUS_FX2=zone
+running_mr_mushroom FUNGUS_FX1=cast:24 FUNGUS_FX2=front FUNGUS_FX3=burst
+talking_mr_mushroom FUNGUS_FX2=zone:60 FUNGUS_FX3=frontburst:60
+spore_armor FUNGUS_FX3=burst FUNGUS_FX2=zone
+mushroom_wall FUNGUS_FX2=front:200 FUNGUS_FX3=frontburst
+mycelium_mending FUNGUS_FX2=zone:50 FUNGUS_FX3=burst:30
+spore_cloud FUNGUS_FX1=cast FUNGUS_FX2=zone FUNGUS_FX3=burst
+towering_mr_mushroom FUNGUS_FX1=cast FUNGUS_FX2=zone FUNGUS_FX3=burst
+mycelium_bloom FUNGUS_FX2=zone FUNGUS_FX3=burst
+mushroom_cap_bounce FUNGUS_FX3=burst
+puffball_barrage FUNGUS_FX1=cast! MAGIC_CIRCLE_EXPLOSION=burst*3
+deathcap_garden FUNGUS_FX2=zone

@@ -1,0 +1,38 @@
+{
+  "parent": "anime_multiverse:followers/gear",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:sanguine_regalia"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.weapon_crimson_sovereign.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.weapon_crimson_sovereign.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "have_sanguine_regalia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:sanguine_regalia"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_sanguine_regalia"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}

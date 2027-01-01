@@ -1,0 +1,81 @@
+{
+ "id": "astrel",
+ "plan": "beast",
+ "material": "scale",
+ "colors": {
+  "main": "#2b2a5e",
+  "accent": "#ffd36a",
+  "belly": "#6a5fc0",
+  "dark": "#15143a",
+  "horn": "#fff0c0",
+  "eye": "#ffffff",
+  "membrane": "#4a3fb0",
+  "glow": "#ffe9a0"
+ },
+ "options": {
+  "height": 23,
+  "length": 34,
+  "girth": 13,
+  "neck": 18,
+  "neck_up": 1.05,
+  "head": 10,
+  "muzzle": 1.05,
+  "ears": false,
+  "horns": "curved",
+  "tail": 42,
+  "tail_girth": 6,
+  "tail_up": 0.2,
+  "tail_drop": 0.25,
+  "tail_blade": true,
+  "wings": "bat",
+  "span": 66,
+  "wing_depth": 34,
+  "leg": 5,
+  "marks": "spots"
+ },
+ "scale": 1.2,
+ "extras": [
+  {
+   "kind": "halo",
+   "bone": "head",
+   "at": [
+    0,
+    53,
+    -34
+   ],
+   "radius": 8,
+   "size": 2,
+   "color": "glow"
+  },
+  {
+   "kind": "orbs",
+   "bone": "body",
+   "at": [
+    0,
+    44,
+    4
+   ],
+   "radius": 20,
+   "count": 8,
+   "size": 2.6,
+   "color": "glow"
+  },
+  {
+   "kind": "spikes",
+   "bone": "body",
+   "at": [
+    0,
+    30,
+    -14
+   ],
+   "to": [
+    0,
+    28,
+    14
+   ],
+   "count": 7,
+   "size": 3.4,
+   "color": "accent"
+  }
+ ]
+}

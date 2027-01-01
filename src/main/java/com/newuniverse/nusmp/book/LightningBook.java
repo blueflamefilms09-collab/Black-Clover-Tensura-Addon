@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.book;
 
+import com.newuniverse.nusmp.aura.Aura;
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.blackclover.TimeStop;
@@ -26,20 +27,26 @@ import java.util.List;
 
 /** Lightning Magic. */
 public class LightningBook extends GrimoireBook {
+    // 1.93.0 (the Lightning rebuild, after Luck Voltia): the eight pages that existed keep their ids, order, names and cost tiers and are re-implemented in LightningArts (numbers kept; the
+    // thunderbird and the lance are models, the VFX are the new LIGHTNINGFX_* shapes, 1.99.0: no cast puts the Lightning armour on, only the Fiend pages and Raging Lightning do (book.ArmourPolicy)); three pages are appended.
     private final List<BookPage> pages = List.of(
-            BookPage.starter("chain", "Chain Lightning", LightningBook::chain),
-            BookPage.mid("thunder_boots", "Thunder God's Boots", LightningBook::boots),
-            BookPage.zone("thunder_lance", "Thunder Lance", TensuraShots.shot(TensuraShots.Shot.THUNDER_LANCE, 13, 2.4f, 0.6f, 0)),
+            BookPage.starter("chain", "Chain Lightning", LightningArts::chain),
+            BookPage.mid("thunder_boots", "Thunder God's Boots", LightningArts::boots),
+            BookPage.zone("thunder_lance", "Thunder Lance", LightningArts::thunderLance),
             // 0.34: wiki spells, appended
-            BookPage.mid("thunder_fiend", "Thunder Fiend", WikiSpells::thunderFiend).withCooldown(900),
-            BookPage.mid("pulsaranta", "Pulsaranta", WikiSpells::pulsaranta),
-            BookPage.signature("rising_salim", "God of Lightning Rising Salim", WikiSpells::risingSalim),
-            BookPage.zone("thunderbird_cavalry", "Thunderbird Cavalry: Sky-Splitting Magic Bow Armament",
-                    ElementBook.volley(5, 8, 2.2, true, VfxShape.LIGHTNING_SPEAR, ElementBook.NONE)),
-            BookPage.signature("black_lightning_battle_fiend", "Black Lightning Battle Fiend", WikiSpells::blackLightningFiend).withCooldown(1200));
+            BookPage.mid("thunder_fiend", "Thunder Fiend", LightningArts::thunderFiend).withCooldown(900),
+            BookPage.mid("pulsaranta", "Pulsaranta", LightningArts::pulsaranta),
+            BookPage.signature("rising_salim", "God of Lightning Rising Salim", LightningArts::risingSalim),
+            BookPage.zone("thunderbird_cavalry", "Thunderbird Cavalry: Sky-Splitting Magic Bow Armament", LightningArts::thunderbirdCavalry),
+            BookPage.signature("black_lightning_battle_fiend", "Black Lightning Battle Fiend", LightningArts::blackLightningFiend).withCooldown(1200),
+            // 1.93.0: appended
+            BookPage.mid("raging_lightning", "Raging Lightning", LightningArts::ragingLightning).withCooldown(900),
+            BookPage.zone("thunder_drum", "Raijin's Thunder Drums", LightningArts::thunderDrum).withCooldown(600),
+            BookPage.mid("lightning_surge", "Lightning Surge", LightningArts::lightningSurge).withCooldown(200));
 
     public LightningBook() { super(MagicType.LIGHTNING, 0xFFFFE14A); }
-    @Override protected List<BookPage> familyPages() { return pages; }
+    private List<BookPage> withBulls;           // Black Bulls character spell sets: the pages that belong to one squad member are appended after the shared pages (book.CharacterPagesBulls)
+    @Override protected List<BookPage> familyPages() { if (withBulls == null) withBulls = CharacterPagesBulls.lightning(pages); return withBulls; }
     @Override public ResourceKey<DamageType> damageType() { return TensuraDamageTypes.LIGHTNING_ELEMENTAL; }
 
     /** Strikes the target, then arcs to two more within 5 blocks. */
@@ -65,11 +72,7 @@ public class LightningBook extends GrimoireBook {
     /** Dash 6 blocks; your next melee hit within 5 s releases the stored charge. */
     static boolean boots(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         Vec3 from = p.position(), dir = p.getViewVector(1f).multiply(1, 0, 1).normalize();
-        Vec3 dest = null;
-        for (double d = 6; d >= 1; d -= 0.5) {
-            Vec3 c = from.add(dir.scale(d));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 dest = SpellFixes.dashEnd(p, dir, 6, 1);
         if (dest == null) { fail(p, "No room to dash."); return false; }
         b.castCircle(p, 0.6f);
         p.teleportTo(dest.x, dest.y, dest.z);

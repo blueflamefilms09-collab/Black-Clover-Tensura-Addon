@@ -1,0 +1,26 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "item/written_book"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "anime_multiverse:item/manga/kakashi_1"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "anime_multiverse:item/manga/kakashi_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "anime_multiverse:item/manga/kakashi_3"
+    }
+  ]
+}

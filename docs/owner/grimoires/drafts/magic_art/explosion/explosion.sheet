@@ -1,0 +1,20 @@
+# page part dur size len
+burst_shot cast 34 1.0 16
+chain_detonation zone 50 4 10
+grand_explosion cast 30 1.0 30
+grand_explosion burst 50 2.0 14
+heat_sphere cast 38 1.0 16
+blast_step cast 20 1.0 7
+flash_bang burst 24 1.6 0
+powder_burst cast 22 1.5 6
+delayed_charge zone 40 4.5 10
+delayed_charge burst 34 1.8 11
+shockwave_ring burst 30 2.4 0
+cluster_bomb cast 11 0.6 20
+cluster_bomb burst 24 1.225 9
+blast_ward zone 200 1.0 0
+blast_leap burst 30 1.4 0
+carpet_blast zone 40 1.0 0
+carpet_blast burst 28 1.2 10
+volatile_ground zone 100 5.5 11
+megaton_crater burst 60 2.8 17

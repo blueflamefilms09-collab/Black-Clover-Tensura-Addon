@@ -1,0 +1,166 @@
+{
+ "id": "pion",
+ "plan": "insect",
+ "material": "chitin",
+ "colors": {
+  "main": "#256b5c",
+  "accent": "#489679",
+  "belly": "#e3ddc6",
+  "dark": "#1c2b2a",
+  "eye": "#eeff1e",
+  "glow": "#eeff1e",
+  "horn": "#e3ddc6",
+  "membrane": "#e3ddc6",
+  "shell": "#256b5c",
+  "leaf": "#4f9a35",
+  "sting": "#eeff1e"
+ },
+ "options": {
+  "height": 9,
+  "abdomen": 11,
+  "length": 6,
+  "head": 8,
+  "wings": false,
+  "reach": 13,
+  "stinger": false
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    0,
+    10,
+    9
+   ],
+   "to": [
+    0,
+    14,
+    17
+   ],
+   "w": 4.6,
+   "d": 4.6,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    0,
+    14,
+    17
+   ],
+   "to": [
+    0,
+    24,
+    17
+   ],
+   "w": 4,
+   "d": 4,
+   "color": "accent"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    0,
+    24,
+    17
+   ],
+   "to": [
+    0,
+    29,
+    9
+   ],
+   "w": 3.6,
+   "d": 3.6,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    0,
+    29,
+    9
+   ],
+   "to": [
+    0,
+    26,
+    1
+   ],
+   "w": 3,
+   "d": 3,
+   "color": "eye"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    -4,
+    9,
+    -5
+   ],
+   "to": [
+    -13,
+    8,
+    -12
+   ],
+   "w": 2.6,
+   "d": 2.6,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    4,
+    9,
+    -5
+   ],
+   "to": [
+    13,
+    8,
+    -12
+   ],
+   "w": 2.6,
+   "d": 2.6,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    -13,
+    8,
+    -12
+   ],
+   "to": [
+    -12,
+    8,
+    -21
+   ],
+   "w": 5,
+   "d": 4,
+   "color": "horn"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    13,
+    8,
+    -12
+   ],
+   "to": [
+    12,
+    8,
+    -21
+   ],
+   "w": 5,
+   "d": 4,
+   "color": "horn"
+  }
+ ],
+ "scale": 1.048
+}

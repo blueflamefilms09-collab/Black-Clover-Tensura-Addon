@@ -3,6 +3,8 @@ package com.newuniverse.nusmp.book;
 import com.newuniverse.nusmp.antimagic.Nullification;
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.blackclover.TimeStop;
+import com.newuniverse.nusmp.vfx.SpellArts;
+import com.newuniverse.nusmp.vfx.SpellLooks;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -32,6 +34,15 @@ final class IceWedgeArts {
     /** Creative and spectator players are never touched. */
     static boolean valid(LivingEntity t) { return !(t instanceof Player pl && (pl.isCreative() || pl.isSpectator())); }
 
+    /** The new look of a brand's or an aegis' hit on that body, at most four a second for each caster; the old look has none. */
+    static void hitShown(ManasSkillInstance i, LivingEntity owner, LivingEntity on, String page) {
+        if (!(owner.level() instanceof ServerLevel sl)) return;
+        var tag = i.getOrCreateTag();
+        if (Math.abs(sl.getGameTime() - tag.getLong("WedgeHitShown")) < 5) return;
+        tag.putLong("WedgeHitShown", sl.getGameTime());
+        VfxSpawn.extra(sl, SpellArts.of("book_ice_wedge", page, owner.getYRot()), SpellLooks.BURST, on, on.position(), 14, 0.5f);
+    }
+
     /** Slowness plus frozen ticks; bosses get a third of the frost and a milder slow. */
     static void chill(LivingEntity t, int slowTicks, int slowAmp, int frozenTicks) {
         boolean boss = BalanceLaw.isBoss(t);
@@ -58,7 +69,7 @@ final class IceWedgeArts {
         b.castCircle(p, 0.6f);
         Vec3 c = t.getBoundingBox().getCenter();
         send(p, b, VfxShape.ICE_WEDGE_FX1, p.getEyePosition(), c, 8, 1f);
-        send(p, b, VfxShape.ICE_WEDGE_FX3, c, c.subtract(p.position()), 22, 1f);
+        send(p, b, VfxShape.ICE_WEDGE_FX3, c, c.add(c.subtract(p.getEyePosition()).normalize()), 22, 1f);
         return true;
     }
 
@@ -131,7 +142,7 @@ final class IceWedgeArts {
         Vec3 base = p.position().add(dir.scale(2.5));
         int placed = 0;
         for (int w = -3; w <= 3; w++) for (int h = 0; h < 3; h++) {
-            BlockPos pos = BlockPos.containing(base.add(side.scale(w)).add(dir.scale(Math.abs(w) * 0.7)).add(0, h, 0));
+            BlockPos pos = BlockPos.containing(base.add(side.scale(w)).add(dir.scale((SpellFixes.on() ? 3 - Math.abs(w) : Math.abs(w)) * 0.7)).add(0, h, 0));
             if (sl.isLoaded(pos) && SpellRuntime.tempBlock(sl, pos, Blocks.PACKED_ICE.defaultBlockState(), 200)) placed++;
         }
         if (placed == 0) { GrimoireBook.fail(p, "No room for a wall."); return false; }

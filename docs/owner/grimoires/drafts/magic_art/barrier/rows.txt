@@ -1,0 +1,15 @@
+barrier_strike BARRIER_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+hex_shards BARRIER_FX1=cast!:18 MAGIC_CIRCLE_EXPLOSION=burst*4.3
+barrier_step BARRIER_FX3=cast:24 +burst*1:20
+voodoo_regalia BARRIER_FX1=cast!:24 BARRIER_FX3=burst*2:18 +burst*1:140
+barrier_cannon BARRIER_FX1=cast:28 BARRIER_FX3=burst*1.2
+hexagon_wall BARRIER_FX2=front:240 BARRIER_FX3=hide
+deflecting_pane BARRIER_FX2=zone BARRIER_FX3=burst*2.2:14
+barrier_armour BARRIER_FX3=burst:40
+spatial_lock BARRIER_FX2=front BARRIER_FX3=hide
+voodoo_shangrila BARRIER_FX2=zone BARRIER_FX3=burst
+voodoo_kingdom BARRIER_FX2=zone BARRIER_FX1=cast:14 BARRIER_FX3=burst
+barrier_reclaim BARRIER_FX3=burst:48
+barrier_shove BARRIER_FX3=cast:18
+barrier_stairs BARRIER_FX2=front:30
+barrier_lattice MAGIC_CIRCLE=zone*1.6 BARRIER_FX2=hide

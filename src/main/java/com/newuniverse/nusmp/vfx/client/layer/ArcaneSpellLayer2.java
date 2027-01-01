@@ -1,7 +1,9 @@
 package com.newuniverse.nusmp.vfx.client.layer;
 
+import com.newuniverse.nusmp.vfx.FlatProps;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
@@ -82,6 +84,7 @@ public class ArcaneSpellLayer2 extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = the look below
         switch (inst.shape) {
             case SPACE_CUBE -> cube(inst, ctx, buf);
             case ASH_FORMATION -> ash(inst, ctx, buf);
@@ -98,12 +101,16 @@ public class ArcaneSpellLayer2 extends AbstractVfxLayer {
     }
 
     // ------------------------------------------------------------------ Unopening Red Room
+    /** The colour the Unopening Red Room is sent in. */
+    private static final int RED_ROOM = 0xFF2A3C;
+
     private void cube(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         float age = inst.ageTicks(ctx.partialTick), hs = inst.power;
         float fold = VfxAnim.easeOutBack(Mth.clamp(age / 10f, 0, 1));
         float fade = life(inst, age, 0, 12);
         Vector3f c = ctx.rel(inst.from(ctx)).add(0, hs, 0);
-        int col = inst.color, light = VfxVertexBuffer.whiten(col, 0.5f);
+        boolean red = (inst.color & 0xFFFFFF) == RED_ROOM;
+        int col = inst.color, light = VfxVertexBuffer.whiten(col, red ? 0.15f : 0.5f);
         float h = hs * fold;
         float spin = age * 0.01f;
         Vector3f x = new Vector3f(Mth.cos(spin), 0, Mth.sin(spin)), z = new Vector3f(-Mth.sin(spin), 0, Mth.cos(spin)), y = new Vector3f(0, 1, 0);
@@ -111,6 +118,12 @@ public class ArcaneSpellLayer2 extends AbstractVfxLayer {
         Vector3f[][] faces = {{x, y, z}, {new Vector3f(x).negate(), y, z}, {z, y, x}, {new Vector3f(z).negate(), y, x}, {y, x, z}, {new Vector3f(y).negate(), x, z}};
         for (Vector3f[] f : faces) {
             Vector3f centre = new Vector3f(c).add(new Vector3f(f[0]).mul(h));
+            if (red) {                                                                           // walls of red glass: the flat middle of the soft light, over the whole wall
+                Vector3f a = new Vector3f(f[2]).mul(h), b = new Vector3f(f[1]).mul(h);
+                int glass = VfxVertexBuffer.withAlpha(ElementFx.mulRgb(col, 0.8f), 0.40f * fade);
+                buf.quad(VfxTextures.GLOW_SOFT, VfxBlend.ALPHA, new Vector3f(centre).sub(a).sub(b), new Vector3f(centre).add(a).sub(b), new Vector3f(centre).add(a).add(b), new Vector3f(centre).sub(a).add(b),
+                        0.5f, 0.5f, 0.5f, 0.5f, glass, glass);
+            }
             panel(buf, PORTAL, VfxBlend.ALPHA, centre, f[2], f[1], h, h, VfxVertexBuffer.withAlpha(ElementFx.mulRgb(col, 0.5f), 0.35f * fade));
         }
         // the twelve edges of light
@@ -118,6 +131,8 @@ public class ArcaneSpellLayer2 extends AbstractVfxLayer {
             int axis = i / 4, a = (i & 1) == 0 ? -1 : 1, b = (i & 2) == 0 ? -1 : 1;
             Vector3f ax = axis == 0 ? x : axis == 1 ? y : z, u = axis == 0 ? y : x, v = axis == 2 ? y : z;
             Vector3f base = new Vector3f(c).add(new Vector3f(u).mul(a * h)).add(new Vector3f(v).mul(b * h));
+            if (red) streak(buf, ctx, WIND_STREAK, VfxBlend.ALPHA, new Vector3f(base).sub(new Vector3f(ax).mul(h * 1.05f)), new Vector3f(base).add(new Vector3f(ax).mul(h * 1.05f)), 0.26f * hs,
+                    VfxVertexBuffer.withAlpha(ElementFx.mulRgb(col, 0.7f), fade));
             streak(buf, ctx, WIND_STREAK, VfxBlend.ADD, new Vector3f(base).sub(new Vector3f(ax).mul(h)), new Vector3f(base).add(new Vector3f(ax).mul(h)), 0.12f * hs,
                     VfxVertexBuffer.withAlpha(light, fade));
         }
@@ -203,12 +218,18 @@ public class ArcaneSpellLayer2 extends AbstractVfxLayer {
             float a = Mth.TWO_PI * k / count + age * 0.02f, rad = 1.6f * appear;
             Vector3f foot = new Vector3f(g).add(Mth.cos(a) * rad, 0.02f + 0.05f * Mth.sin(age * 0.1f + k), Mth.sin(a) * rad);
             float shimmer = 0.75f + 0.25f * Mth.sin(age * 0.25f + k * 2);
-            stand(ctx, buf, SILHOUETTE, VfxBlend.ALPHA, foot, 0.9f, 1.85f, VfxVertexBuffer.withAlpha(light, 0.55f * fade * shimmer));
-            stand(ctx, buf, SILHOUETTE, VfxBlend.ADD, foot, 0.95f, 1.9f, VfxVertexBuffer.withAlpha(col, 0.35f * fade));
+            boolean flat = FlatProps.drawFlat();
+            if (flat) {                                                              // the old paper figure, only when visual.flatProps is on
+                stand(ctx, buf, SILHOUETTE, VfxBlend.ALPHA, foot, 0.9f, 1.85f, VfxVertexBuffer.withAlpha(light, 0.55f * fade * shimmer));
+                stand(ctx, buf, SILHOUETTE, VfxBlend.ADD, foot, 0.95f, 1.9f, VfxVertexBuffer.withAlpha(col, 0.35f * fade));
+            } else {                                                                 // a solid glass figure (about 15 quads) turned to the caster at the middle
+                SolidModels.figure(buf, foot, (float) Mth.atan2(g.x - foot.x, g.z - foot.z), 1.85f / 1.7f, 0.85f * fade * shimmer, light);
+                VfxBloom.glow(ctx, buf, new Vector3f(foot.x, foot.y + 0.95f, foot.z), 0.8f, col, 0.5f * fade * shimmer);      // the glass lit from inside
+            }
             // a glint sweeping up the glass
             float gy = ((age * 0.04f) + k * 0.25f) % 1f;
             buf.billboard(ctx, VfxTextures.SPARK, VfxBlend.ADD, new Vector3f(foot).add(0, 0.2f + 1.6f * gy, 0), 0.35f, age * 0.2f, VfxVertexBuffer.withAlpha(WHITE, fade * Mth.sin(gy * Mth.PI)));
-            buf.ring(VfxTextures.GLOW, VfxBlend.ADD, VfxPose.ground(new Vector3f(foot).add(0, 0.03f, 0)), 0.35f, 0.5f, ctx.seg(10, 8), 1, 0, VfxVertexBuffer.withAlpha(col, 0.6f * fade));
+            buf.ring(VfxTextures.GLOW, VfxBlend.ADD, VfxPose.ground(new Vector3f(foot).add(0, 0.03f, 0)), 0.35f, 0.5f, flat ? ctx.seg(10, 8) : ctx.seg(8, 6), 1, 0, VfxVertexBuffer.withAlpha(col, 0.6f * fade));
         }
     }
 
@@ -442,4 +463,8 @@ public class ArcaneSpellLayer2 extends AbstractVfxLayer {
         }
         VfxBloom.glow(ctx, buf, new Vector3f(seat).add(0, 0.35f, 0), 0.5f, col, 0.4f * fade);
     }
+
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : super.planCost(inst, distance); }
 }

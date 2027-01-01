@@ -31,6 +31,8 @@ public class MagicPropEntity extends Entity {
     private static final EntityDataAccessor<Float> H = SynchedEntityData.defineId(MagicPropEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> HEALTH = SynchedEntityData.defineId(MagicPropEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Byte> FLAGS = SynchedEntityData.defineId(MagicPropEntity.class, EntityDataSerializers.BYTE);
+    /** The row of spell_arts.txt whose drawing takes this prop's place on clients that show it, -1 = none. */
+    private static final EntityDataAccessor<Integer> ART = SynchedEntityData.defineId(MagicPropEntity.class, EntityDataSerializers.INT);
     private static final int SOLID = 1, HITTABLE = 2, GRAVITY = 4;
 
     private int life;
@@ -53,6 +55,7 @@ public class MagicPropEntity extends Entity {
         b.define(H, 1f);
         b.define(HEALTH, 0f);
         b.define(FLAGS, (byte) 0);
+        b.define(ART, -1);
     }
 
     void setup(PropKind kind, float scale, int lifeTicks, int param, Entity owner) {
@@ -61,6 +64,7 @@ public class MagicPropEntity extends Entity {
         entityData.set(LIFE_MAX, lifeTicks);
         entityData.set(PARAM, param);
         entityData.set(SEED, random.nextInt());
+        entityData.set(ART, com.newuniverse.nusmp.vfx.SpellArts.propRow());
         entityData.set(W, scale);
         entityData.set(H, scale);
         if (owner != null) this.owner = owner.getUUID();
@@ -80,6 +84,7 @@ public class MagicPropEntity extends Entity {
     public float lifeFrac() { return Math.min(1f, life / (float) Math.max(1, maxLife())); }
     public int param() { return entityData.get(PARAM); }
     public void setParam(int v) { entityData.set(PARAM, v); }
+    public int art() { return entityData.get(ART); }
     public int seed() { return entityData.get(SEED); }
     public float health() { return entityData.get(HEALTH); }
     public UUID ownerId() { return owner; }

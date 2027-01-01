@@ -1,0 +1,15 @@
+attribute_bolt SMOKE_FX1=cast*3:24 SMOKE_FX3=burst*2.5 SMOKE_FX2=zone*1.5
+attribute_cut SMOKE_FX3=front*6:24
+attribute_field SMOKE_FX2=zone*1.5
+attribute_domain SMOKE_FX3=front*2.5:34
+attribute_guard SMOKE_FX3=burst*2
+smoke_step SMOKE_FX1=cast:20 SMOKE_FX3=zone*3.6:24
+coiling_serpent SMOKE_FX3=zone*2.6:60
+smoke_wave SMOKE_FX1=cast:28 SMOKE_FX2=front*1.5
+smoke_bomb SMOKE_FX1=cast SMOKE_FX3=burst*1.2:26
+hermits_thick_smoke SMOKE_FX3=zone*3.85:60
+smoke_double SMOKE_FX3=front*1:40
+smoke_choking_fumes SMOKE_FX1=cast:30
+degenerate_kings_smoke_prison SMOKE_FX2=zone*1.6
+billowing_wall SMOKE_FX2=zone*1.5 MAGIC_CIRCLE=hide
+smoke_garden_of_usurpation SMOKE_FX2=zone*1.5 MAGIC_CIRCLE=hide

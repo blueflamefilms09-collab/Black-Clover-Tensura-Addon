@@ -1,0 +1,5 @@
+{"name": "Clockwork Golem, arms and legs at 45 degrees", "skin": "../model/clockwork.png", "slim": false,
+ "pose": {"arm_r": [45, 0, 0], "arm_l": [-45, 0, 0], "leg_r": [-45,0,0], "leg_l":[45,0,0]},
+ "pieces": [{"geo": "../model/clockwork_parts.geo.json", "tex": "../model/clockwork_parts.png", "glow": "../model/clockwork_parts_glow.png"},
+            {"geo": "../model/clockwork_armour.geo.json", "tex": "../model/clockwork_armour.png"}],
+ "weapons": []}

@@ -4,6 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.newuniverse.nusmp.blackclover.ModeArmor;
+import com.newuniverse.nusmp.client.relics.fx.RelicFxOptions;
+import com.newuniverse.nusmp.client.relics.worn.lib.WornLibDraw;
+import com.newuniverse.nusmp.client.relics.worn.lib.WornLibrary;
+import com.newuniverse.nusmp.vfx.client.flow.SpiritForms;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -17,6 +21,10 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 /**
  * The transformation armour overlays (0.38), drawn on the player model while a mode is active ({@link ModeArmor}). Each piece
@@ -35,6 +43,8 @@ import org.joml.Vector3f;
  *       bolts that re-strikes every two ticks.</li>
  *   <li>Valkyrie Dress (Noelle): crystalline water plating (chest, skirt plates, gauntlets, greaves), helmet wings, avian
  *       water wings and the spinning drill lance in the right hand.</li>
+ *   <li>1.43.0, the Devil Unite modes of Nacht Faust (Equus, Canis, Felis, Gallus): drawn by {@code client.shadow.DevilOverlay} from
+ *       .geo.json models attached to the same bones.</li>
  * </ul>
  * The overlay grows in over 6 ticks when the mode starts and fades over the last 10.
  */
@@ -46,7 +56,7 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
     }
 
     static ResourceLocation tex(String name) {
-        return ResourceLocation.fromNamespaceAndPath("nusmp", "textures/entity/mode/" + name + ".png");
+        return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/mode/" + name + ".png");
     }
 
     private static final ResourceLocation WIND_PLATE = tex("wind_plate"), WIND_GLOW = tex("wind_glow"), WIND_FUR = tex("wind_fur"),
@@ -59,9 +69,28 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
     private static final ResourceLocation VALK_PLATE = tex("valkyrie_plate"), VALK_GLOW = tex("valkyrie_glow"), VALK_WING = tex("valkyrie_wing"),
             VALK_CREST = tex("valkyrie_crest"), VALK_LANCE = tex("valkyrie_lance");
 
+    private static final com.newuniverse.nusmp.perf.PerfProbe.Section PROBE_C_MODE_ARMOR_LAYER = com.newuniverse.nusmp.perf.PerfProbe.section("c.mode.armor_layer");   // 1.99.0: performance probe (off by default: one flag read)
+
     @Override
-    public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, float limbSwing, float limbSwingAmount,
-                       float partial, float ageInTicks, float netHeadYaw, float headPitch) {
+    public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, float limbSwing, float limbSwingAmount, float partial, float ageInTicks, float netHeadYaw, float headPitch) {
+        long t0 = com.newuniverse.nusmp.perf.PerfProbe.begin();
+        try {
+            render0(pose, buffers, light, player, limbSwing, limbSwingAmount, partial, ageInTicks, netHeadYaw, headPitch);
+        } finally {
+            com.newuniverse.nusmp.perf.PerfProbe.end(PROBE_C_MODE_ARMOR_LAYER, t0);
+        }
+    }
+
+    /** 1.99.0 (performance pass): {@code "mode_" + name.toLowerCase()} built once per mode (it was a lower-cased copy and a concatenation per frame per player in a mode). */
+    private static final String[] LIBRARY_KEYS = new String[ModeArmor.Mode.values().length];
+
+    private static String libraryKey(ModeArmor.Mode mode) {
+        String k = LIBRARY_KEYS[mode.ordinal()];
+        if (k == null) LIBRARY_KEYS[mode.ordinal()] = k = "mode_" + (mode == ModeArmor.Mode.WIND_SPIRIT_DIVE_YUNO ? ModeArmor.Mode.WIND_SPIRIT_DIVE : mode == ModeArmor.Mode.WIND_ZEPHYR_YUNO ? ModeArmor.Mode.WIND_ZEPHYR : mode).name().toLowerCase(Locale.ROOT);   // Yuno's variant shares the library pieces of the classic overlay
+        return k;
+    }
+
+    private void render0(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, float limbSwing, float limbSwingAmount, float partial, float ageInTicks, float netHeadYaw, float headPitch) {
         if (player.isInvisible() || Minecraft.getInstance().level == null) return;
         long gt = Minecraft.getInstance().level.getGameTime();
         ModeArmor.Mode mode = ModeArmorClient.mode(player.getId(), gt);
@@ -72,22 +101,55 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         float k = grow * fade;
         if (k <= 0.01f) return;
         PlayerModel<AbstractClientPlayer> m = getParentModel();
-        Ctx c = new Ctx(pose, buffers, light, now, k, limbSwingAmount);
+        int form = ModeArmorClient.form(player.getId(), gt);
+        if (form >= 0) {                                                                // Yuno's five worn forms, the green armour of wind (client option newLooks.yuno_forms, off = the coat below)
+            double dist = player.distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
+            if (com.newuniverse.nusmp.book.ModeArmorWindV2Rules.lod(dist) == com.newuniverse.nusmp.book.SpiritDiveTier.Lod.CULLED) return;
+            boolean far = dist > SpiritForms.FAR * SpiritForms.FAR || !com.newuniverse.nusmp.client.aura.SpiritDiveFrame.admitModeV2();
+            SpiritForms.draw(pose, buffers, m, form, now, Mth.clamp(ModeArmorClient.age(player.getId(), now) / 11f, 0f, 1f), 1 - fade, limbSwingAmount, ModeArmorClient.air(player, now), far);
+            return;
+        }
+        if (ModeArmorWindV2.active(mode)) {                                             // Yuno's Wind Spirit Dive, version 2: the layered coat, the crown and the leaf wings (client option modeArmor.windLook = CLASSIC keeps the cards below)
+            float u = com.newuniverse.nusmp.book.SpiritDiveReelRules.clock(ModeArmorClient.age(player.getId(), now), ModeArmorClient.left(player.getId(), now));      // the entry clock of the dive: the wings unfold and the crown ignites on it
+            ModeArmorWindV2.draw(pose, buffers, light, m, now, k, u, limbSwingAmount, player.distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()), mode == ModeArmor.Mode.WIND_ZEPHYR_YUNO);
+            return;
+        }
+        if (ModeArmorValkyrieV2.active(mode)) {                                         // Noelle's Valkyrie Dress, version 2: the player-fitted armour, its Saint / Mermaid looks and the drill lance (client option modeArmor.valkyrieLook = CLASSIC keeps the old overlay below)
+            ModeArmorValkyrieV2.draw(pose, buffers, light, m, player, now, k, limbSwingAmount, player.distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()));
+            return;
+        }
+        WornLibrary.Ensemble lib = RelicFxOptions.models() ? WornLibrary.ofKey(libraryKey(mode)) : null;     // 1.34.0: 3D wings, crowns and horns
+        Ctx c = new Ctx(pose, buffers, light, now, k, limbSwingAmount, lib != null);
         switch (mode) {
-            case WIND_SPIRIT_DIVE -> wind(c, m);
+            case WIND_SPIRIT_DIVE, WIND_SPIRIT_DIVE_YUNO -> wind(c, m);
+            case WIND_ZEPHYR, WIND_ZEPHYR_YUNO -> zephyr(c, m);
             case FIRE_SPIRIT_DIVE -> fire(c, m);
             case DEMON -> demon(c, m);
+            case DEMON_HALF, DEMON_FULL -> AstaOverlay.draw(mode == ModeArmor.Mode.DEMON_FULL, pose, buffers, light, player, m, now, ModeArmorClient.age(player.getId(), now), k);
             case LIGHTNING_GOD -> lightning(c, m);
             case VALKYRIE -> valkyrie(c, m);
+            // 1.43.0: Nacht Faust's Devil Unite armours are GeoLite models attached to the same bones (client.shadow.DevilOverlay)
+            case DEVIL_EQUUS, DEVIL_CANIS, DEVIL_FELIS, DEVIL_GALLUS, DEVIL_CANIS_EQUUS ->
+                    com.newuniverse.nusmp.client.shadow.DevilOverlay.draw(mode, pose, buffers, light, m, now, k, limbSwingAmount);
             default -> { }
+        }
+        if (lib != null && k > 0.35f) {                                                  // the library's 3D pieces of the mode (wings, crowns, horns, skirt), after the plates
+            MODE_SETS.clear();
+            MODE_SETS.add(lib);
+            double dist = player.distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
+            WornLibDraw.draw(MODE_SETS, pose, buffers, light, m, player.isCrouching(), dist, now, limbSwingAmount, RelicFxOptions.quality());
+            MODE_SETS.clear();
         }
     }
 
+    /** The one ensemble drawn for the player being rendered (the render thread draws one player at a time). */
+    private static final List<WornLibrary.Ensemble> MODE_SETS = new ArrayList<>(1);
+
     /** What every piece needs. {@code k} = grow-in x fade-out (0..1). */
-    private record Ctx(PoseStack pose, MultiBufferSource buffers, int light, float now, float k, float swing) {
+    private record Ctx(PoseStack pose, MultiBufferSource buffers, int light, float now, float k, float swing, boolean lib) {
         VertexConsumer solid(ResourceLocation t) { return buffers.getBuffer(RenderType.entityCutoutNoCull(t)); }
         VertexConsumer clear(ResourceLocation t) { return buffers.getBuffer(RenderType.entityTranslucent(t)); }
-        VertexConsumer glow(ResourceLocation t) { return buffers.getBuffer(RenderType.eyes(t)); }
+        VertexConsumer glow(ResourceLocation t) { return buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(t)); }
         int alpha(float a) { return (int) (255 * Mth.clamp(a * k, 0f, 1f)); }
     }
 
@@ -115,8 +177,10 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         flap(c.solid(WIND_PLATE), pose, -4.45f, 11.5f, -2.45f, -0.6f, 11.5f + 7f, -2.45f - tail * 0.2f, a, c.light);
         flap(c.solid(WIND_PLATE), pose, 0.6f, 11.5f, -2.45f, 4.45f, 11.5f + 7f, -2.45f - tail * 0.2f, a, c.light);
         // the wings: blade feathers of wind, semi-transparent
-        float beat = Mth.sin(c.now * 0.18f) * 9f;
-        wings(c, pose, c.clear(WIND_WING), 27f * c.k, 25f * c.k, 30f + beat, -4f + beat * 0.5f, c.alpha(0.75f), FULL, true);
+        if (!c.lib) {                                                               // with the model library on, the 3D wings stand in for the cards
+            float beat = Mth.sin(c.now * 0.18f) * 9f;
+            wings(c, pose, c.clear(WIND_WING), 27f * c.k, 25f * c.k, 30f + beat, -4f + beat * 0.5f, c.alpha(0.75f), FULL, true);
+        }
         pose.popPose();
         // sleeves and fur cuffs
         for (ModelPart arm : new ModelPart[]{m.rightArm, m.leftArm}) {
@@ -127,6 +191,7 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
             pose.popPose();
         }
         // the crown: eight star blades floating over the head, slowly turning
+        if (c.lib) return;
         enter(pose, m.head);
         pose.translate(0, -9.2f - 0.5f * Mth.sin(c.now * 0.1f), 0);
         pose.mulPose(Axis.YP.rotationDegrees(c.now * 1.2f));
@@ -139,6 +204,56 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
             pose.popPose();
         }
         pose.popPose();
+    }
+
+    /** Spirit of Zephyr, the first form: the wearer's left half (+x) of {@link #wind}, the same pieces cut along the middle; one wing and half a crown (relic_worn wings_wind_left, crown_starblades_left). */
+    private static void zephyr(Ctx c, PlayerModel<AbstractClientPlayer> m) {
+        PoseStack pose = c.pose;
+        int a = c.alpha(1f);
+        enter(pose, m.body);
+        leftBox(c.solid(WIND_PLATE), pose, -0.2f, -2.45f, 4.45f, 12.3f, 2.45f, a, c.light);
+        leftBox(c.glow(WIND_GLOW), pose, -0.25f, -2.5f, 4.5f, 12.35f, 2.5f, c.alpha(0.8f), FULL);
+        leftBox(c.solid(WIND_FUR), pose, -2.2f, -3.0f, 4.9f, 0.9f, -2.3f, a, c.light);
+        leftBox(c.solid(WIND_FUR), pose, -3.6f, 2.3f, 4.9f, 0.9f, 3.0f, a, c.light);
+        box(c.solid(WIND_FUR), pose, 4.2f, -3.0f, -2.3f, 4.9f, 0.9f, 2.3f, 255, a, c.light);
+        float tail = 6f + 2.5f * c.swing;
+        flap(c.solid(WIND_PLATE), pose, 0f, 11.5f, 2.45f, 4.45f, 11.5f + 8f, 2.45f + tail * 0.35f, a, c.light);
+        flap(c.solid(WIND_PLATE), pose, 0.6f, 11.5f, -2.45f, 4.45f, 11.5f + 7f, -2.45f - tail * 0.2f, a, c.light);
+        if (!c.lib) {
+            float beat = Mth.sin(c.now * 0.18f) * 9f;
+            wings(c, pose, c.clear(WIND_WING), 27f * c.k, 25f * c.k, 30f + beat, -4f + beat * 0.5f, c.alpha(0.75f), FULL, false);
+        }
+        pose.popPose();
+        enter(pose, m.leftArm);
+        box(c.solid(WIND_PLATE), pose, -1.3f, -2.3f, -2.3f, 3.3f, 6.6f, 2.3f, 255, a, c.light);
+        box(c.solid(WIND_FUR), pose, -1.8f, 6.4f, -2.8f, 3.8f, 8.6f, 2.8f, 255, a, c.light);
+        pose.popPose();
+        if (c.lib) return;
+        enter(pose, m.head);
+        pose.translate(0, -9.2f - 0.5f * Mth.sin(c.now * 0.1f), 0);
+        for (int i = 4; i <= 8; i++) {                                              // -z turned by 180..360 degrees: the five blades of the left side
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(i * 45f));
+            pose.translate(0, 0, -4.6f);
+            card(c.glow(WIND_CREST), pose, -1.6f, 0f, 1.6f, -(i % 2 == 0 ? 7f : 5f) * c.k, 0, c.alpha(1f), FULL);
+            pose.popPose();
+        }
+        pose.popPose();
+    }
+
+    /** The left half (x from 0 to {@code x1}) of a box that reaches from -x1 to x1: front, back, outer side, top and bottom with their half of the texture, no wall along the cut. */
+    private static void leftBox(VertexConsumer vc, PoseStack pose, float y0, float z0, float x1, float y1, float z1, int alpha, int light) {
+        PoseStack.Pose p = pose.last();
+        v(vc, p, 0, y1, z0, 0.5f, 1, alpha, light, 0, 0, -1); v(vc, p, x1, y1, z0, 1, 1, alpha, light, 0, 0, -1);
+        v(vc, p, x1, y0, z0, 1, 0, alpha, light, 0, 0, -1); v(vc, p, 0, y0, z0, 0.5f, 0, alpha, light, 0, 0, -1);
+        v(vc, p, x1, y1, z1, 0, 1, alpha, light, 0, 0, 1); v(vc, p, 0, y1, z1, 0.5f, 1, alpha, light, 0, 0, 1);
+        v(vc, p, 0, y0, z1, 0.5f, 0, alpha, light, 0, 0, 1); v(vc, p, x1, y0, z1, 0, 0, alpha, light, 0, 0, 1);
+        v(vc, p, x1, y1, z0, 0, 1, alpha, light, 1, 0, 0); v(vc, p, x1, y1, z1, 1, 1, alpha, light, 1, 0, 0);
+        v(vc, p, x1, y0, z1, 1, 0, alpha, light, 1, 0, 0); v(vc, p, x1, y0, z0, 0, 0, alpha, light, 1, 0, 0);
+        v(vc, p, 0, y0, z0, 0.5f, 1, alpha, light, 0, -1, 0); v(vc, p, x1, y0, z0, 1, 1, alpha, light, 0, -1, 0);
+        v(vc, p, x1, y0, z1, 1, 0, alpha, light, 0, -1, 0); v(vc, p, 0, y0, z1, 0.5f, 0, alpha, light, 0, -1, 0);
+        v(vc, p, 0, y1, z1, 0.5f, 1, alpha, light, 0, 1, 0); v(vc, p, x1, y1, z1, 1, 1, alpha, light, 0, 1, 0);
+        v(vc, p, x1, y1, z0, 1, 0, alpha, light, 0, 1, 0); v(vc, p, 0, y1, z0, 0.5f, 0, alpha, light, 0, 1, 0);
     }
 
     // ================================================================ Fire Spirit Dive (Salamander)
@@ -168,6 +283,7 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         }
         pose.popPose();
         // the dragon wing frame, flame membranes glowing
+        if (c.lib) return;                                                          // the 3D dragon wings and flame hair of the model library stand in for the cards
         enter(pose, m.body);
         float beat = Mth.sin(c.now * 0.22f) * 7f;
         wings(c, pose, c.clear(FIRE_WING), 18f * c.k, 18f * c.k, 38f + beat, 4f, c.alpha(0.95f), FULL, true);
@@ -192,22 +308,24 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
     private static void demon(Ctx c, PlayerModel<AbstractClientPlayer> m) {
         PoseStack pose = c.pose;
         int a = c.alpha(1f);
-        // the horn: four jagged segments from the left of the forehead, curving out and up
-        enter(pose, m.head);
-        pose.translate(2.4f, -7.4f, -2.2f);
-        pose.mulPose(Axis.ZP.rotationDegrees(18f));
-        pose.mulPose(Axis.XP.rotationDegrees(-12f));
-        float w = 1.6f;
-        for (int i = 0; i < 4; i++) {
-            float len = (3.2f - i * 0.3f) * c.k;
-            box(c.solid(DEMON_PLATE), pose, -w, -len, -w, w, 0.2f, w, 255, a, c.light);
-            pose.translate(0, -len, 0);
-            pose.mulPose(Axis.ZP.rotationDegrees(i % 2 == 0 ? 16f : 6f));
-            pose.mulPose(Axis.XP.rotationDegrees(i % 2 == 0 ? -6f : 8f));
-            w *= 0.74f;
+        // the horn: four jagged segments from the left of the forehead, curving out and up (with the model library on, its 3D horn stands in)
+        if (!c.lib) {
+            enter(pose, m.head);
+            pose.translate(2.4f, -7.4f, -2.2f);
+            pose.mulPose(Axis.ZP.rotationDegrees(18f));
+            pose.mulPose(Axis.XP.rotationDegrees(-12f));
+            float w = 1.6f;
+            for (int i = 0; i < 4; i++) {
+                float len = (3.2f - i * 0.3f) * c.k;
+                box(c.solid(DEMON_PLATE), pose, -w, -len, -w, w, 0.2f, w, 255, a, c.light);
+                pose.translate(0, -len, 0);
+                pose.mulPose(Axis.ZP.rotationDegrees(i % 2 == 0 ? 16f : 6f));
+                pose.mulPose(Axis.XP.rotationDegrees(i % 2 == 0 ? -6f : 8f));
+                w *= 0.74f;
+            }
+            spike(c.solid(DEMON_PLATE), pose, 0, 0.2f, 0, w, 0.5f, -3.4f * c.k, 0, a, c.light);
+            pose.popPose();
         }
-        spike(c.solid(DEMON_PLATE), pose, 0, 0.2f, 0, w, 0.5f, -3.4f * c.k, 0, a, c.light);
-        pose.popPose();
         // the black arm (right) with red veins
         enter(pose, m.rightArm);
         box(c.solid(DEMON_PLATE), pose, -3.35f, -2.35f, -2.35f, 1.35f, 10.35f, 2.35f, 255, a, c.light);
@@ -215,13 +333,15 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         pose.popPose();
         // one tattered wing on the left shoulder
         enter(pose, m.body);
-        float beat = Mth.sin(c.now * 0.12f) * 6f;
-        pose.pushPose();
-        pose.translate(2.2f, 1.5f, 2.2f);
-        pose.mulPose(Axis.YP.rotationDegrees(-(32f + beat)));
-        pose.mulPose(Axis.ZP.rotationDegrees(-6f));
-        card(c.solid(DEMON_WING), pose, 0f, 0f, 24f * c.k, -23f * c.k, 0, a, c.light);
-        pose.popPose();
+        if (!c.lib) {
+            float beat = Mth.sin(c.now * 0.12f) * 6f;
+            pose.pushPose();
+            pose.translate(2.2f, 1.5f, 2.2f);
+            pose.mulPose(Axis.YP.rotationDegrees(-(32f + beat)));
+            pose.mulPose(Axis.ZP.rotationDegrees(-6f));
+            card(c.solid(DEMON_WING), pose, 0f, 0f, 24f * c.k, -23f * c.k, 0, a, c.light);
+            pose.popPose();
+        }
         // dark pixel wisps rising and drifting round the body
         for (int i = 0; i < 14; i++) {
             float t = (c.now * 0.04f + i * 0.137f) % 1f;
@@ -256,7 +376,8 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
             spike(c.solid(BOLT_PLATE), pose, cx, -2.9f, 1.4f, 0.8f, cx + out * 2.0f, -2.9f - 3.6f * c.k, 1.9f, a, c.light);
             pose.popPose();
         }
-        // the crown of crackling bolts, re-striking every two ticks
+        // the crown of crackling bolts, re-striking every two ticks (the library's 3D crown stands in when it is on)
+        if (c.lib) return;
         enter(pose, m.head);
         pose.translate(0, -8.6f, 0);
         int strike = (int) (c.now / 2f);
@@ -281,18 +402,20 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
         enter(pose, m.body);
         box(c.clear(VALK_PLATE), pose, -4.5f, -0.4f, -2.6f, 4.5f, 7.2f, 2.6f, 255, a, c.light);
         box(c.glow(VALK_GLOW), pose, -4.55f, -0.45f, -2.65f, 4.55f, 7.25f, 2.65f, 255, c.alpha(0.7f), FULL);
-        for (int i = 0; i < 6; i++) {
-            pose.pushPose();
-            pose.translate(0, 10f, 0);
-            pose.mulPose(Axis.YP.rotationDegrees(i * 60f + 30f));
-            pose.translate(0, 0, -3.4f);
-            pose.mulPose(Axis.XP.rotationDegrees(-22f - 6f * c.swing));     // flared out, more when running
-            card(c.clear(VALK_PLATE), pose, -2.6f, 0f, 2.6f, 6.5f * c.k, 0, a, c.light);
-            pose.popPose();
+        if (!c.lib) {                                                               // with the model library on, its 3D skirt and wings stand in for these cards
+            for (int i = 0; i < 6; i++) {
+                pose.pushPose();
+                pose.translate(0, 10f, 0);
+                pose.mulPose(Axis.YP.rotationDegrees(i * 60f + 30f));
+                pose.translate(0, 0, -3.4f);
+                pose.mulPose(Axis.XP.rotationDegrees(-22f - 6f * c.swing));     // flared out, more when running
+                card(c.clear(VALK_PLATE), pose, -2.6f, 0f, 2.6f, 6.5f * c.k, 0, a, c.light);
+                pose.popPose();
+            }
+            // avian water wings
+            float beat = Mth.sin(c.now * 0.2f) * 8f;
+            wings(c, pose, c.clear(VALK_WING), 29f * c.k, 27f * c.k, 34f + beat, -2f + beat * 0.4f, c.alpha(0.8f), FULL, true);
         }
-        // avian water wings
-        float beat = Mth.sin(c.now * 0.2f) * 8f;
-        wings(c, pose, c.clear(VALK_WING), 29f * c.k, 27f * c.k, 34f + beat, -2f + beat * 0.4f, c.alpha(0.8f), FULL, true);
         pose.popPose();
         // gauntlets
         for (ModelPart arm : new ModelPart[]{m.rightArm, m.leftArm}) {
@@ -318,6 +441,7 @@ public class ModeArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
             pose.popPose();
         }
         // helmet wings
+        if (c.lib) return;
         enter(pose, m.head);
         for (int side : new int[]{-1, 1}) {
             pose.pushPose();

@@ -47,7 +47,7 @@ public final class SecreSeals {
     private SecreSeals() {}
 
     public static final int CYAN = 0xFF5AD8FF;
-    private static final ResourceLocation BIND_MOD = ResourceLocation.fromNamespaceAndPath("nusmp", "orbital_bind");
+    private static final ResourceLocation BIND_MOD = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "orbital_bind");
     private static boolean registered;
 
     /** The four pages, appended to the Sealing book (the page ids are save keys). */
@@ -110,7 +110,7 @@ public final class SecreSeals {
             int ticks = BalanceLaw.isBoss(t) ? 20 : 100;
             t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 1));
             t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 1));
-            if (t instanceof Player) t.getPersistentData().putLong("nusmp_sealed_until", level.getGameTime() + ticks);
+            if (t instanceof Player) com.newuniverse.nusmp.mana.ManaLaw.seal(t, level.getGameTime() + ticks);
         }
         b.castCircle(p, 1.2f);
         VfxSpawn.send(level, VfxShape.SEAL_BRANCH, hands(p), p.position().add(0, 1, 0), CYAN, 36, 8f);
@@ -164,7 +164,7 @@ public final class SecreSeals {
         } else if (t instanceof ServerPlayer sp) {
             sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 9, false, false));
             sp.addEffect(new MobEffectInstance(MobEffects.JUMP, ticks, 128, false, false));
-            d.putLong("nusmp_sealed_until", now + ticks);
+            com.newuniverse.nusmp.mana.ManaLaw.seal(t, now + ticks);
         }
         SpellRuntime.zone(level, ticks, 1, age -> {
             if (!t.isAlive()) return;
@@ -219,7 +219,6 @@ public final class SecreSeals {
         } else {
             ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, ticks, 0));
         }
-        if (ally instanceof ServerPlayer sp) PlayerAuras.set(sp, Aura.SEALING, ticks, 1);
         b.castCircle(p, 0.9f);
         final float radius = Math.max(1.2f, ally.getBbHeight() * 0.9f);
         SpellRuntime.zone(level, ticks, 80, age -> {

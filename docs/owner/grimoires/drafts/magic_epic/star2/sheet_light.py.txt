@@ -1,0 +1,28 @@
+# the light of the stars: heights in the alpha, all white. thin = deep colour, thick = white (magic shader). 1024 x 1024
+import numpy as np; from PIL import Image
+N=1024; A=np.zeros((N,N)); rg=np.random.default_rng(7)
+def grid(n): v=(np.arange(n)+.5)/n*2-1; X,Y=np.meshgrid(v,v); return X,Y,np.hypot(X,Y),np.arctan2(Y,X)
+def burst(n,rays,lo,hi,wide,core,s):
+    X,Y,R,T=grid(n); g=np.random.default_rng(s); H=np.zeros((n,n))
+    for i in range(rays):
+        a=2*np.pi*(i+g.uniform(-.45,.45))/rays; L=lo+(hi-lo)*g.random()**1.8; w=wide*g.uniform(.5,1.5); al=X*np.cos(a)+Y*np.sin(a); ac=-X*np.sin(a)+Y*np.cos(a)
+        f=np.clip(1-al/L,0,1); H=np.maximum(H,np.where(al>0,np.exp(-(ac/(w*(.12+f)))**2)*(f**.75)*g.uniform(.45,.95),0))
+    H=H+np.exp(-(R/core)**2)*1.1+.30*np.exp(-(R/(core*2.6))**2); return np.clip(H*np.clip((1-R)/.06,0,1),0,1)
+A[0:512,0:512]=burst(512,190,.42,.97,.010,.055,1)          # many needles
+A[0:512,512:1024]=burst(512,46,.35,.99,.007,.04,2)         # few long hairs
+u=(np.arange(64)+.5)/64*2-1; v=(np.arange(512)+.5)/512; U,V=np.meshgrid(u,v); f=1-V                     # one needle, root above
+A[512:1024,0:64]=np.clip(np.exp(-(U/(.10+.42*f**.8))**2)*(.10+.95*f**.7)*np.clip(f/.05,0,1)*np.clip((1-abs(U))/.15,0,1),0,1)
+u=(np.arange(256)+.5)/256*2-1; v=(np.arange(512)+.5)/512; U,V=np.meshgrid(u,v); H=np.zeros((512,256))    # the trail: threads of light that run apart, dust between them. head above
+for i in range(34):
+    c0=rg.uniform(-.4,.4); c1=rg.uniform(-.85,.85); ph=rg.uniform(0,6); c=c0+(c1-c0)*V**.8+.05*np.sin(V*rg.uniform(6,14)+ph)*V; e=rg.uniform(.45,1); w=rg.uniform(.007,.02)
+    H=np.maximum(H,np.exp(-((U-c)/w)**2)*np.clip(1-V/e,0,1)**.8*rg.uniform(.08,.36))
+for i in range(420):
+    y=rg.random()**.8; x=rg.normal(0,.16+.36*y); s=rg.uniform(.006,.016); d=((U-x)**2+((V-y)*4)**2)/s**2; H=np.maximum(H,np.exp(-d)*(1-y)**.5*rg.uniform(.3,.8))
+A[512:1024,64:320]=np.clip((H+np.exp(-(U/.16)**2)*np.clip(1-V*3,0,1)**2*.2)*np.clip((1-abs(U))/.1,0,1),0,1)
+X,Y,R,T=grid(512); H=np.zeros_like(R)                                                                   # light on the ground: soft, streaked outward
+for i in range(80):
+    a=rg.uniform(-np.pi,np.pi); d=np.angle(np.exp(1j*(T-a))); H+=np.exp(-(d/rg.uniform(.015,.06))**2)*rg.uniform(-.5,.6)
+A[512:1024,320:832]=np.clip(np.clip(1-R,0,1)**1.6*.62*(1+.35*H*np.clip(R*3,0,1)),0,1)
+X,Y,R,T=grid(192); A[512:704,832:1024]=np.clip(np.exp(-(R/.16)**2)+.35*np.exp(-(R/.42)**2)*np.clip((1-R)/.3,0,1),0,1)   # one grain of dust
+g=.5+.5*np.sin(T*9+1)*np.sin(T*5); A[704:896,832:1024]=np.clip((np.exp(-((R-.80)/.05)**2)*.42+.22*np.exp(-((R-.72)/.16)**2))*(.45+.55*g)*np.clip((1-R)/.1,0,1),0,1)     # a ring of light
+o=np.full((N,N,4),255,np.uint8); o[...,3]=(A*255).astype(np.uint8); Image.fromarray(o).save('tex/magic_own_draft.png',optimize=True)

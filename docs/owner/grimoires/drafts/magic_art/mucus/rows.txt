@@ -1,0 +1,15 @@
+attribute_bolt MUCUS_FX1=cast MUCUS_FX3=burst
+attribute_cut MUCUS_FX1=cast MUCUS_FX3=frontburst
+attribute_field MUCUS_FX1=cast MUCUS_FX2=zone
+attribute_domain MUCUS_FX3=burst MUCUS_FX2=zone*1.43
+attribute_guard MUCUS_FX3=burst:200
+mucus_construct MUCUS_FX3=frontburst:44
+smother MUCUS_FX1=cast MUCUS_FX3=burst
+absorption_wall MUCUS_FX2=front:160
+sticky_trail MUCUS_FX2=zone*1.3
+mucus_burst +cast@18:14 MUCUS_FX2=zone MUCUS_FX3=burst
+mucus_spit MUCUS_FX1=cast
+mucus_siphon MUCUS_FX1=cast MUCUS_FX3=frontburst
+mucus_cocoon MUCUS_FX2=hide +burst:160
+glob_slam MUCUS_FX3=burst
+mucus_whirl MUCUS_FX2=zone*3

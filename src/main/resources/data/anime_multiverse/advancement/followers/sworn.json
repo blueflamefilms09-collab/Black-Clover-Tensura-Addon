@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:followers/first_gift",
+  "display": {
+    "icon": {
+      "id": "minecraft:lead"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_sworn": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.sworn"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_sworn"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

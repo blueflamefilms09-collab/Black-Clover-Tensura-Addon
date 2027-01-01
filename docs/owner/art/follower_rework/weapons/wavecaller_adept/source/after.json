@@ -1,0 +1,5 @@
+{"name": "AFTER (proposal, not in the mod): the Wavecaller Adept, new skin, wave hat, hair, coral, coat",
+ "skin": "../model/wavecaller.png", "slim": false, "pose": {},
+ "pieces": [{"geo": "../model/wavecaller_parts.geo.json", "tex": "../model/wavecaller_parts.png", "glow": "../model/wavecaller_parts_glow.png"},
+            {"geo": "../model/wavecaller_armour.geo.json", "tex": "../model/wavecaller_armour.png", "glow": "../model/wavecaller_armour_glow.png"}],
+ "weapons": []}

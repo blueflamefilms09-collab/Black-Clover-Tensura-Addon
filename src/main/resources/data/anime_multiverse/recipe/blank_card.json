@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "anime_multiverse:magic_stone"
+    },
+    {
+      "item": "anime_multiverse:magic_stone"
+    },
+    {
+      "item": "anime_multiverse:magic_stone"
+    },
+    {
+      "item": "anime_multiverse:magic_stone"
+    }
+  ],
+  "result": {
+    "id": "anime_multiverse:blank_card",
+    "count": 1
+  }
+}

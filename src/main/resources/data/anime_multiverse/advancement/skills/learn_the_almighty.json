@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_3",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_the_almighty.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_the_almighty.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_the_almighty": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "the_almighty"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_the_almighty"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

@@ -1,0 +1,5 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+public class SealTry {
+    public static void play(String s, MagicMesh m, float t) { int c = Integer.getInteger("look", 0); switch (s) { case "tri" -> SealBoxes.trinity(m, t, 40, 1.12f, c); case "wardnew" -> SealBoxes.ward(m, t, 110, 2.4f, c); case "one" -> SealBoxes.one(m, t, 80, 1f, c); default -> SealBoxes.orb(m, t, 80, 1f, c); } }
+}

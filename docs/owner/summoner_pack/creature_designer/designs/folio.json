@@ -1,0 +1,24 @@
+{
+ "id": "folio",
+ "plan": "person",
+ "scale": 0.82,
+ "colors": {
+  "main": "#7a4b34",
+  "cloth": "#7a4b34",
+  "accent": "#c9a24b",
+  "skin": "#f3d3b8",
+  "hair": "#a8613a",
+  "brow": "#7d4426",
+  "eye": "#5aa05a",
+  "dark": "#40281d",
+  "paper": "#f2e8cc",
+  "glow": "#ffe08a"
+ },
+ "options": {
+  "outfit": "custom",
+  "face": "doll",
+  "hair": "braid",
+  "skirt": 9.5,
+  "weapon": "book"
+ }
+}

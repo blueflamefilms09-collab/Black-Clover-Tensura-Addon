@@ -1,0 +1,41 @@
+{
+ "name": "Cinder Sage AFTER (proposal): today's look kept (shin plates became the skirts), plus hair, crimson half-cloak, burning robe, last book, censer, hearthwood crook",
+ "skin": "../model/cinder_sage.png",
+ "pose": {
+  "arm_r": [
+   18,
+   6,
+   0
+  ],
+  "arm_l": [
+   4,
+   4,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/cinder_sage_parts.geo.json",
+   "tex": "../model/cinder_sage_parts.png",
+   "glow": "../model/cinder_sage_parts_glow.png"
+  },
+  {
+   "geo": "../model/cinder_sage_armour.geo.json",
+   "tex": "../model/cinder_sage_armour.png",
+   "glow": "../model/cinder_sage_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../model/hearthwood_crook.txt",
+   "tex": "../model/hearthwood_crook.png",
+   "glow": "../model/hearthwood_crook_glow.png",
+   "length": 2.1,
+   "grip": 0.381,
+   "tilt": 103,
+   "twist": 0,
+   "outward": 3
+  }
+ ]
+}

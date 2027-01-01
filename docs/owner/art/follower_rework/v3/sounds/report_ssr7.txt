@@ -1,0 +1,53 @@
+sound                                move s file s   LUFS peak dB quiet ms    KB  hits: tick (ms off)
+emberwing_trimmed_wick                 1.70   2.60  -16.1   -1.77       10    25  11(-1)   loudest at 12.5, starts 10 ms
+emberwing_feather_fuses                2.20   3.20  -16.1   -2.01        0    30  14(+3)   loudest at 15.5, starts 0 ms
+emberwing_ember_wake                   1.50   2.30  -16.1   -1.98       30    23  7(-1)   loudest at 8.5, starts 30 ms
+emberwing_flint_and_steel              1.90   2.90  -16.1   -1.58        0    28  12(-1)   loudest at 13.5, starts 0 ms
+emberwing_lantern_of_wings             2.50   3.50  -16.1   -1.88        0    31  13(-1) 41(+0)   loudest at 14.5, starts 0 ms
+emberwing_thermal                      2.40   3.60  -16.1   -2.00       50    30  14(-2)   loudest at 15.5, starts 50 ms
+emberwing_falling_embers               3.80   5.10  -16.1   -1.55       50    44  28(-3)   loudest at 29.5, starts 50 ms
+frostweaver_running_stitch             1.80   2.70  -16.1   -1.91       10    27  10(+4) 19(+3)   loudest at 20.5, starts 10 ms
+frostweaver_snow_globe                 3.10   4.40  -16.1   -1.79       40    37  15(-2)   loudest at 16.5, starts 40 ms
+frostweaver_cross_stitch               1.90   2.80  -16.1   -1.77        0    26  13(+4) 23(+2)   loudest at 14.5, starts 0 ms
+frostweaver_frost_shawl                2.50   3.50  -16.1   -1.82       30    34  13(-1) 41(+0)   loudest at 14.5, starts 30 ms
+frostweaver_skaters_figure             1.50   2.30  -16.2   -1.72        0    23  7(-1) 16(+3)   loudest at 8.5, starts 0 ms
+frostweaver_warp_and_weft              2.30   3.30  -16.2   -1.54       20    31  16(-2) 21(+3)   loudest at 17.5, starts 20 ms
+frostweaver_winters_weave              3.90   5.30  -16.1   -1.70       20    47  28(+2) 57(+4)   loudest at 29.5, starts 20 ms
+sunpetal_golden_pour                   2.40   3.50  -16.1   -1.85       60    31  15(-2)   loudest at 16.3, starts 60 ms
+sunpetal_seed_spitter                  1.80   2.60  -16.1   -1.86       10    25  11(-1) 12.55(+6) 14.1(+3) 15.65(+1)   loudest at 13.5, starts 10 ms
+sunpetal_turning_heads                 2.90   4.10  -16.1   -1.79        0    34  17(-2)   loudest at 18.5, starts 0 ms
+sunpetal_bee_line                      1.90   2.80  -16.2   -2.29       10    25  11(-1)   loudest at 12.3, starts 10 ms
+sunpetal_honeycomb_shelter             2.70   3.80  -16.1   -1.82       20    30  14(-2)   loudest at 15.5, starts 20 ms
+sunpetal_petal_parasol                 2.40   3.40  -16.1   -1.78        0    30  13(-1)   loudest at 14.5, starts 0 ms
+sunpetal_sunflower_field               4.00   5.50  -16.1   -1.55       30    44  30(+2)   loudest at 31.5, starts 30 ms
+ravenshot_black_quill                  1.60   2.70  -16.1   -1.60        0    24  8(-1 0.9)   loudest at 8.5, starts 0 ms
+ravenshot_thiefs_errand                2.30   3.30  -16.1   -1.70       30    28  13(-1) 18.5(+3) 24(+2) 29.6(+2)   loudest at 14.5, starts 30 ms
+ravenshot_one_feather_falls            2.70   3.90  -16.1   -1.73        0    33  8(-1) 19(+3)   loudest at 20.5, starts 0 ms
+ravenshot_dead_tree_roost              3.00   4.20  -16.1   -1.85        0    35  16(-2)   loudest at 17.5, starts 0 ms
+ravenshot_folded_cloak                 1.50   2.40  -16.1   -1.79       20    22  7(-1)   loudest at 8.5, starts 20 ms
+ravenshot_shiny_thing                  2.60   3.70  -16.2   -2.07       30    34  16(-2) 38.2(+1)   loudest at 17.5, starts 30 ms
+ravenshot_unkindness_of_ravens         3.90   5.30  -16.1   -1.71        0    45  28(-3)   loudest at 29.5, starts 0 ms
+granite_quarry_blow                    1.80   2.70  -16.1   -1.86       40    25  12(-1)   loudest at 13.5, starts 40 ms
+granite_runaway_millstone              2.20   3.20  -16.1   -1.78       20    28  12(-1) 19.6(-2) 33(-4)   loudest at 13.5, starts 20 ms
+granite_keystone_drop                  2.70   3.70  -16.1   -1.98       30    32  13.2(+3) 20(-2)   loudest at 21.5, starts 30 ms
+granite_purple_vein                    2.20   3.50  -16.2   -1.67       50    31  4.4(-0) 13(-1)   loudest at 14.5, starts 50 ms
+granite_lions_greeting                 2.50   3.70  -16.1   -2.25        0    27  15(-2)   loudest at 16.5, starts 0 ms
+granite_the_old_road                   1.60   2.40  -16.1   -1.73       10    22  8(-1) 18(-2)   loudest at 9.5, starts 10 ms
+granite_lion_of_the_mountain           4.10   5.50  -16.1   -2.02       60    41  6.5(-1) 10.4(-1) 14.4(-2) 30(-3)   loudest at 31.5, starts 60 ms
+fandance_opening_bow                   1.60   2.50  -16.1   -1.98       40    24  10(-1)   loudest at 11.5, starts 40 ms
+fandance_borrowed_fan                  2.00   2.90  -16.1   -1.56       30    28  10(-1) 24(-3)   loudest at 11.5, starts 30 ms
+fandance_peacocks_eyes                 2.20   3.20  -16.1   -1.52       20    30  14(-2)   loudest at 15.5, starts 20 ms
+fandance_sash_draw                     2.10   3.00  -16.4   -1.55       30    28  13(+4)   loudest at 14.5, starts 30 ms
+fandance_behind_the_fan                2.30   3.20  -16.2   -1.94       50    30  11(+4) 38(+1)   loudest at 12.5, starts 50 ms
+fandance_turn_on_one_foot              1.50   2.30  -16.2   -1.78       20    22  7(-1)   loudest at 8.3, starts 20 ms
+fandance_nine_fan_waltz                3.90   5.30  -16.2   -1.89       10    47  26(-3)   loudest at 27.5, starts 10 ms
+runebound_underline                    1.70   2.70  -16.1   -1.88       10    24  11(-1)   loudest at 12.5, starts 10 ms
+runebound_ink_blot                     2.60   3.70  -16.1   -1.81       10    32  16(+3)   loudest at 17.5, starts 10 ms
+runebound_bookmark                     1.50   2.30  -16.2   -1.77       20    21  7(-1)   loudest at 8.5, starts 20 ms
+runebound_in_brackets                  1.90   2.80  -16.3   -2.14       20    25  13(-1)   loudest at 14.5, starts 20 ms
+runebound_dust_jacket                  2.50   3.50  -16.2   -1.82       40    31  4.6(-1) 13(-1) 43.5(+0)   loudest at 14.5, starts 30 ms
+runebound_pop_up_chapter               2.80   3.80  -16.2   -1.75       50    32  7(-1) 18(+3) 46(-0)   loudest at 19.5, starts 50 ms
+runebound_unwritten_page               4.10   5.60  -16.2   -1.89       40    45  32(+1)   loudest at 33.5, starts 40 ms
+bow_raven_draw                         0.80   1.10  -16.2   -2.72        0    15     loudest at 9.7, starts 0 ms
+bow_raven_loose                        0.60   1.40  -16.1   -1.51        0    14  1(-30)   loudest at 1.9, starts 0 ms
+51 files, 1531 KB, problems: 0

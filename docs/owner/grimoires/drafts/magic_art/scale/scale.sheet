@@ -1,0 +1,19 @@
+# page part dur size len
+attribute_bolt cast 24 0.9 43
+attribute_bolt burst 20 2.4 8
+attribute_cut cast 18 1.2 9
+attribute_field zone 80 4.5 9
+attribute_domain zone 36 7 14
+attribute_guard burst 180 0.9 0
+scale_volley cast 14 0.7 16
+scale_volley burst 14 1.6 7
+scale_serpent zone 30 2.4 2
+scale_shield zone 40 1.4 0
+scale_mail burst 400 1.4 0
+scale_tide zone 36 6 0
+scale_dart cast 24 0.9 38
+scale_dart burst 24 1.8 8
+scale_slide cast 16 1 8
+scale_cyclone zone 30 4.5 0
+scale_dragon_tail cast 18 1.2 8
+scale_reef zone 80 5 11

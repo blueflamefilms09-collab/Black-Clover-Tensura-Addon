@@ -1,0 +1,36 @@
+{
+ "id": "kinton",
+ "plan": "plant",
+ "material": "leaf",
+ "colors": {
+  "main": "#79361e",
+  "accent": "#b2653c",
+  "belly": "#ddb48c",
+  "dark": "#4a2012",
+  "eye": "#72ffac",
+  "glow": "#72ffac",
+  "horn": "#f2e8d0",
+  "membrane": "#ddb48c",
+  "shell": "#79361e",
+  "leaf": "#548525"
+ },
+ "options": {
+  "height": 5,
+  "width": 18,
+  "tall": 18,
+  "leaves": 4,
+  "leaf": 6,
+  "profile": [
+   0.8,
+   1,
+   1,
+   0.88,
+   0.68,
+   0.45,
+   0.2
+  ],
+  "face": 0.45
+ },
+ "extras": [],
+ "scale": 0.419
+}

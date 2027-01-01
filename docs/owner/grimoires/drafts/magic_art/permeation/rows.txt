@@ -1,0 +1,15 @@
+attribute_bolt WIKI_MAGIC_CAST=cast WIKI_MAGIC_BURST=burst*2
+attribute_cut WIKI_MAGIC_CAST=cast:22
+attribute_field WIKI_MAGIC_FIELD=hide MAGIC_CIRCLE=hide +zone@24*4.5:80
+attribute_domain WIKI_MAGIC_BURST=hide +zone@24*7:44
+attribute_guard WIKI_MAGIC_FIELD=hide +zone*1.6:180
+phase_step PERMEATION_FX3=burst +zone*1.2:60
+phase_through PERMEATION_FX3=frontburst
+permeating_strike PERMEATION_FX1=cast:14 PERMEATION_FX3=frontburst*1.5
+ghost_zone PERMEATION_FX2=zone
+magic_slip PERMEATION_FX3=frontburst*1.2:36
+seeping_touch PERMEATION_FX1=cast:24
+vanish_from_sight PERMEATION_FX3=hide +zone*1:40
+unseen_creation PERMEATION_FX1=cast:16 WIKI_MAGIC_BURST=burst*3.5
+seepage_trap PERMEATION_FX2=cast
+permeation_hollow_beam PERMEATION_FX1=cast:26

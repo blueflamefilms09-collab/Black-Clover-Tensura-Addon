@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/sharingan_tomoe_3",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_mangekyo_sharingan.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_mangekyo_sharingan.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_mangekyo_sharingan": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "mangekyo_sharingan"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_mangekyo_sharingan"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

@@ -1,0 +1,26 @@
+# page part dur size len [tint]
+avidya_slash cast 14 0.9 14.4
+black_hole zone 60 5 9
+dimension_slash cast 20 1.5 18
+dimension_slash burst 24 1.2 10
+death_thrust cast 20 0.9 8
+death_thrust burst 24 0.72 6
+black_blade burst 22 0.7 0
+avidya_wild_slash cast 12 0.72 14.4
+black_moon zone 200 9 14
+iai_slash cast 14 1.3 7
+iai_slash burst 22 0.8 0
+dimension_slash_equinox cast 20 2.4 48
+dimension_slash_equinox burst 24 1.9 14
+dark_cloak burst 22 0.9 0
+black_hole_collapse zone 76 8 15
+black_hole_collapse burst 30 2.0 16
+black_star zone 24 4.5 9
+black_star burst 20 0.8 7
+deep_black_blade cast 40 1.2 5
+black_crescent_moon cast 20 3 22
+black_crescent_moon burst 30 2.4 14
+black_cocoon zone 60 1.4 0
+dusk burst 30 2 0
+avidya_blunt_strike cast 14 0.875 3.5
+black_blade_shadow_strike cast 12 1 8

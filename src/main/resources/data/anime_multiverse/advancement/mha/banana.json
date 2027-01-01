@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/say_the_word",
+  "display": {
+    "icon": {
+      "id": "minecraft:slime_ball"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.banana.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.banana.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_neworder_deed_banana": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "neworder.deed",
+        "arg": "banana"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_neworder_deed_banana"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "parent": "anime_multiverse:squads/robe_first",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:spade_war_coat"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.squads.robe_kingdoms.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.squads.robe_kingdoms.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_heart_kingdom_uniform": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:heart_kingdom_uniform"
+          }
+        ]
+      }
+    },
+    "have_diamond_mage_coat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:diamond_mage_coat"
+          }
+        ]
+      }
+    },
+    "have_spade_war_coat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:spade_war_coat"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_heart_kingdom_uniform"
+    ],
+    [
+      "have_diamond_mage_coat"
+    ],
+    [
+      "have_spade_war_coat"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -18,6 +18,12 @@ public final class VfxInstance {
     public final long seed;
     private final Vec3 followOffsetFrom, followOffsetTo;
     private int age;
+    /** The foes a spell's own drawing asked for ({@code CastSites}): their ids, always in the same place, their last feet (x, y, z), how many, and when they were last looked for. */
+    public int[] foes;
+    public double[] foeAt;
+    public int foeCount, foesSeen = Integer.MIN_VALUE;
+    /** Which one of a volley a spell's own drawing is: 0, 1, ... in the order the server sent them in one tick. */
+    public int shot;
 
     VfxInstance(VfxPayload payload, AbstractVfxLayer layer, int color, int duration, ClientLevel level) {
         this.payload = payload;
@@ -45,6 +51,8 @@ public final class VfxInstance {
 
     public int age() { return age; }
     void tick() { age++; }
+    /** 1.27.0: ends the effect at the next tick (its layer threw while drawing, or a newer one took its place). */
+    public void expire() { age = duration; }
     public boolean done() { return age >= duration; }
 
     /** 0..1 progress, smooth between ticks. */

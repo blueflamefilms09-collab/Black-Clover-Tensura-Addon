@@ -1,0 +1,15 @@
+attribute_bolt EARTHFAM_CAST=hide EARTHFAM_BURST=burst +cast@24:17
+attribute_cut EARTHFAM_BURST=front!*17:36
+attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
+attribute_domain EARTHFAM_ZONE=zone*1.25:34 EARTHFAM_BURST=hide
+attribute_guard EARTHFAM_BURST=hide +zone*2:180
+boulder_titan EARTHFAM_BURST=burst EARTHFAM_ZONE=zone +front@2*4:40
+boulder_barrage EARTHFAM_CAST=hide EARTHFAM_BURST=burst +cast@24:18
+gravel_spray EARTHFAM_BURST=cast:18
+flint_shards EARTHFAM_CAST=cast!:14 WIKI_MAGIC_BURST=burst
+rockslide_skate EARTHFAM_CAST=cast:22
+rock_fortress EARTH_SPIKES=hide +front@2.5:160
+rolling_boulder EARTHFAM_CAST=cast:24
+rock_hide EARTHFAM_ZONE=burst:200
+avalanche_crush EARTHFAM_ZONE=hide MAGIC_CIRCLE=front*1.6:64
+mountain_fall EARTHFAM_BURST=zone*3:50

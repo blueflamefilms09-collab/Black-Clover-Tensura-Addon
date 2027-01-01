@@ -1,0 +1,6 @@
+import sys
+from PIL import Image
+a=[Image.open('ref/s_%s.png'%p).convert('RGB').resize((1000,843)) for p in sys.argv[1:]]
+S=Image.new('RGB',(2000,843*((len(a)+1)//2)))
+for k,i in enumerate(a): S.paste(i,(k%2*1000,k//2*843))
+S.save('ref/four.png')

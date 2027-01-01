@@ -36,7 +36,8 @@ public class WindBook extends GrimoireBook {
             BookPage.signature("spirit_of_zephyr", "Spirit of Zephyr", WindBook::zephyr).withCooldown(1800));
 
     public WindBook() { super(MagicType.WIND, 0xFF8CFFC2); }
-    @Override protected List<BookPage> familyPages() { return pages; }
+    private List<BookPage> withCharacters;      // character spell sets: the pages that belong to one character are appended after the shared pages (book.CharacterPages)
+    @Override protected List<BookPage> familyPages() { if (withCharacters == null) withCharacters = CharacterPages.wind(pages); return withCharacters; }
     @Override public ResourceKey<DamageType> damageType() { return TensuraDamageTypes.WIND_ELEMENTAL; }
     @Override public Element spiritElement() { return Element.WIND; }
     @Override public String spiritName() { return "Sylph"; }
@@ -66,7 +67,7 @@ public class WindBook extends GrimoireBook {
         for (Player ally : p.serverLevel().getEntitiesOfClass(Player.class, new AABB(a, end).inflate(1.5))) {
             if (ally == p || ally.isAlliedTo(p)) ally.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0));
         }
-        com.newuniverse.nusmp.vfx.VfxSpawn.send(p.serverLevel(), VfxShape.WIND_GALE, a, end, 0, 24, 1f);
+        com.newuniverse.nusmp.vfx.VfxSpawn.send(p.serverLevel(), VfxShape.WIND_GALE, com.newuniverse.nusmp.sylph.SylphCasting.origin(p, a), end, 0, 24, 1f);      // the Sylph: the gale leaves her hand (the picture only; the hits are the caster's)
         return true;
     }
 
@@ -114,7 +115,7 @@ public class WindBook extends GrimoireBook {
         float s = size(i, p);
         Vec3 a = p.getEyePosition(), dir = p.getViewVector(1f), end = a.add(dir.scale(28));
         b.castCircle(p, 1.5f);
-        com.newuniverse.nusmp.vfx.VfxSpawn.send(p.serverLevel(), VfxShape.WIND_EMPEROR, a, end, 0, 20, 1.8f * s);
+        com.newuniverse.nusmp.vfx.VfxSpawn.send(p.serverLevel(), VfxShape.WIND_EMPEROR, com.newuniverse.nusmp.sylph.SylphCasting.origin(p, a), end, 0, 20, 1.8f * s);      // the Sylph: the crescent leaves her hands (the picture only)
         for (Projectile pr : p.serverLevel().getEntitiesOfClass(Projectile.class, new AABB(a, end).inflate(3 * s))) if (pr.getOwner() != p) pr.discard();
         for (LivingEntity t : along(p, a, end, 3.0 * s)) {
             double f = Math.min(1, t.position().distanceTo(a) / 28);
@@ -131,20 +132,14 @@ public class WindBook extends GrimoireBook {
     /** Spirit of Zephyr: the wind spirit wraps you for 30 s: very fast, light as air, enemy spells blown away before they touch you. */
     static boolean zephyr(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         b.castCircle(p, 1.5f);
-        com.newuniverse.nusmp.vfx.VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.WIND_ZEPHYR, p, p.position().add(0, 1, 0), 0, 600, 1f);
-        com.newuniverse.nusmp.blackclover.ModeArmor.start(p, com.newuniverse.nusmp.blackclover.ModeArmor.Mode.WIND_SPIRIT_DIVE, 600);   // 0.38: Yuno's Spirit Dive armour
-        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 2));
-        p.addEffect(new MobEffectInstance(MobEffects.JUMP, 600, 2));
-        p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 600, 0));
-        p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 600, 1));
-        SpellRuntime.zone(p.serverLevel(), 600, 4, age -> {
-            for (Projectile pr : p.serverLevel().getEntitiesOfClass(Projectile.class, p.getBoundingBox().inflate(3))) {
-                if (pr.getOwner() == p || (pr.getOwner() instanceof LivingEntity o && o.isAlliedTo(p))) continue;
-                Vec3 away = pr.position().subtract(p.position()).normalize().scale(1.2);
-                pr.setDeltaMovement(away);
-                pr.hurtMarked = true;
-            }
-        });
+        WindForms.effects(p, WindForms.worn(p) ? 60 : 600);
+        if (WindForms.worn(p)) {                                          // the armour engine keeps the form up as long as it is worn (WindForms.tick)
+            WindForms.look(p, 100);
+            return true;
+        }
+        WindForms.look(p, 600);
+        com.newuniverse.nusmp.blackclover.ModeArmor.start(p, com.newuniverse.nusmp.blackclover.ModeArmor.Mode.WIND_SPIRIT_DIVE, 600, 1);   // 0.38: Yuno's Spirit Dive armour
+        SpellRuntime.zone(p.serverLevel(), 600, 4, age -> WindForms.turnShots(p));
         return true;
     }
 }

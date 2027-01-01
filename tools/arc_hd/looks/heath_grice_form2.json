@@ -1,0 +1,21 @@
+{
+ "id": "heath_grice_form2",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/heath_grice_form2.py",
+ "look": {
+  "skin": "heath_grice_form2",
+  "slim": true,
+  "scale": 1.1093,
+  "glow": true,
+  "hair": "anime_short_open",
+  "hair_color": "#f6f6fc",
+  "extras": [
+   {
+    "model": "pmx_heath_grice_form2",
+    "texture": "pmx_heath_grice_form2",
+    "glow": true
+   }
+  ]
+ }
+}

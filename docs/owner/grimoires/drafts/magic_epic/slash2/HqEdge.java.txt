@@ -1,0 +1,101 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+
+import static com.newuniverse.nusmp.vfx.client.flow.FlowParts.*;
+import static com.newuniverse.nusmp.vfx.client.follower.MagicMesh.*;
+
+/** What a cut is made of. The edge runs along the way of the hand in two or three ticks and leaves a hollow blade of light behind it, bent round the one who swings; white where it cuts, gold in the strands that trail, torn open from its tail. What it met keeps the line. */
+final class HqEdge extends MagicArt {
+    private static final String[] PAGES = {"slash_plain"};
+    private static final float TAU = 6.2832f, PI = 3.1416f, LOW = -1.465f;
+    private static final int OWN = NAMES.length - 2, WHITE = 0xFFFFFFFF, PALE = 0xFFFFF3C4, GOLD = 0xFFFFC640, AMBER = 0xFFF09A1C, EMBER = 0xFFB8480C, SOIL = 0xFF3A2A1C, DUST = 0xFFCDBFA4;
+    /** Which way: 0 level from right to left, 1 down from the right shoulder, 2 up from the right foot. */
+    static int turn;
+    private static final float[][] WAY = {{0, 0.12f, -0.993f}, {0, -0.74f, -0.673f}, {0, 0.82f, -0.572f}};
+
+    @Override String[] pages() { return PAGES; }
+    @Override boolean cast(MagicMesh m, int spell, float t, float dur, float len, float p) { m.sprite(SOFT, false, 0, -1.6f, 0, 0.02f, 0, 0x10000000); if (t > 0 && t < dur) plain(m, t, dur, len); return true; }
+
+    // ------------------------------------------------------------------ the plane of the swing
+    private static float cx, cy, cz, vx, vy, vz, nx, ny, nz;
+    /** The middle of the swing and the way it goes; it always opens straight ahead (x). */
+    private static void swing(float x, float y, float z, float[] way) { cx = x; cy = y; cz = z; vx = way[0]; vy = way[1]; vz = way[2]; nx = 0; ny = -vz; nz = vy; }
+    private static float reach(float a, float r) { float dy = sin(a) * vy; if (dy >= -0.05f) return r; float g = (cy - LOW) / -dy; return r * g / (float) Math.pow(Math.pow(r, 7) + Math.pow(g, 7), 1 / 7f); }
+    /** A point of the swing: angle a (0 = straight ahead), r out from the middle, n off the plane. Where the ground is in the way it slides along it. */
+    private static float px, py, pz;
+    private static void at(float a, float r, float n) { float c = cos(a) * r, s = sin(a) * r; px = cx + c + vx * s; py = Math.max(LOW, cy + vy * s + ny * n); pz = cz + vz * s + nz * n; }
+    static final float FROM = -2.05f, TO = 1.85f, GO = 3, SPAN = 2.4f, HIT = 3.75f;
+    /** Where the hand is: drawn back, one breath still, through in two and a half ticks, and it carries on a little. */
+    static float hand(float t) { float x = clamp((t - GO) / SPAN); return mix(FROM, TO, 1 - (float) Math.pow(1 - x, 2.2f)); }
+
+    /** The hollow blade of light between the angles a0 (tail) and a1 (edge): out = its cutting side, wide = how deep it is, dish = how far the inside lies off the plane, belly = half its thickness. gone 0..1 tears it open, from the tail. */
+    private static void body(MagicMesh m, float a0, float a1, float out, float wide, float dish, float belly, float gone, int edge, int inside, float strength, int cols) {
+        if (a1 - a0 < 0.05f || gone >= 1) return;
+        for (int i = 0; i <= cols; i++) {
+            float f = i / (float) cols, a = mix(a0, a1, f), s = (float) Math.pow(Math.max(0, sin(PI * (0.015f + 0.97f * (float) Math.pow(f, 1.25f)))), 0.75f), r = reach(a, out * (0.93f + 0.07f * s)), w = Math.min(r * 0.8f, wide * s), v = 0.04f + 0.92f * (a - FROM) / (TO - FROM), al = strength * clamp(1.05f - gone * (1.9f - 1.0f * f)) * smooth(f * 7);
+            for (int q = 0; q < 4; q++) { float d = q == 0 ? 0 : q == 1 ? 0.16f : q == 2 ? 0.52f : 1; at(a, r - w * d, dish * d * s + belly * s * sin(PI * (float) Math.sqrt(d))); m.node(px, py, pz, 0.004f + 0.49f * d, v, alpha(blend(edge, inside, d * 1.3f), al)); }
+        }
+        m.net(OWN, false, 4);
+    }
+    /** The line that cuts: a hair of white along the outside, and the breath of light round it. */
+    private static void razor(MagicMesh m, float a0, float a1, float out, float half, float gone, int cols) {
+        if (a1 - a0 < 0.05f || gone >= 1) return;
+        for (int pass = 0; pass < 2; pass++) { for (int i = 0; i <= cols; i++) { float f = i / (float) cols, a = mix(a0, a1, f), s = (float) Math.pow(Math.max(0, sin(PI * (0.01f + 0.98f * (float) Math.pow(f, 1.6f)))), 0.6f), r = reach(a, out * (0.93f + 0.07f * s)), w = half * s * (1 - gone) * (pass == 0 ? 1 : 7);
+                if (pass == 0) { edgeOn(m, a, r, w, .5f, WHITE); } else { at(a, r - 0.02f, 0); m.node(px, py, pz, 0.5f, 0.5f, alpha(GOLD, 0.55f * (1 - gone))); at(a, r + 1.6f * w, 0); m.node(px, py, pz, 0.98f, 0.5f, alpha(AMBER, 0.55f * (1 - gone))); } }
+            m.net(SOFT, pass == 1, 2); }
+    }
+    /** Two corners of a line at the angle a that always shows its breadth. */
+    private static void edgeOn(MagicMesh m, float a, float r, float w, float u, int c) { at(a, r, 0); float x = px, y = py, z = pz; at(a + 0.01f, r, 0); float dx = px - x, dy = py - y, dz = pz - z; wide(m, x, y, z, dx, dy, dz, w, c); }
+    private static void wide(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float w, int c) { float ex = m.eye(0) - x, ey = m.eye(1) - y, ez = m.eye(2) - z, ax = dy * ez - dz * ey, ay = dz * ex - dx * ez, az = dx * ey - dy * ex, l = Math.max(1e-5f, len(ax, ay, az)), k = w / l; m.node(x - ax * k, y - ay * k, z - az * k, .5f, .5f, c); m.node(x + ax * k, y + ay * k, z + az * k, .5f, .5f, c); }
+    /** A needle of light from one place to another, thickest in its middle. */
+    private static void needle(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float w, float thick, int ends, int heart, boolean light) { for (int i = 0; i < 7; i++) { float f = i / 6f, s = (float) Math.pow(Math.max(0, 1 - Math.abs(f - thick) / (f < thick ? thick : 1 - thick)), 1.3f); wide(m, x + dx * f, y + dy * f, z + dz * f, dx, dy, dz, w * s, blend(ends, heart, s)); } m.net(SOFT, light, 2); }
+    /** Air that the edge drags along: hair streaks before and behind it, off the plane to both sides. */
+    private static void drag(MagicMesh m, float t, float a1, float out, float gone, int many, int salt) {
+        if (gone >= 1) return; for (int k = 0; k < many; k++) { float long1 = 0.5f + 0.9f * rnd(k, salt), lead = a1 + 0.10f - 0.9f * rnd(k, salt + 1) * rnd(k, salt + 1), r0 = out * (0.62f + 0.50f * rnd(k, salt + 2)), n = 0.75f * (rnd(k, salt + 3) - 0.5f), w = (0.008f + 0.016f * rnd(k, salt + 4)) * (1 - gone), a0 = Math.max(FROM, lead - long1); if (lead - a0 < 0.1f) continue;
+            for (int i = 0; i < 9; i++) { float f = i / 8f, a = mix(a0, lead, f); edgeOnN(m, a, reach(a, r0 * (1 + 0.05f * f)), n, w * sin(PI * Math.min(1, 0.04f + 0.94f * f * f)), k % 3 == 0 ? WHITE : k % 3 == 1 ? PALE : GOLD); } m.net(SOFT, false, 2); }
+    }
+    private static void edgeOnN(MagicMesh m, float a, float r, float n, float w, int c) { at(a, r, n); float x = px, y = py, z = pz; at(a + 0.01f, r, n); wide(m, x, y, z, px - x, py - y, pz - z, w, c); }
+
+    // ------------------------------------------------------------------ what it leaves
+    /** The moment it bites: a white needle along the cut, a thin one across, and a breath of light. */
+    private static void bite(MagicMesh m, float x, float y, float z, float k, float big) { if (k < 0 || k > 3.2f) return; float g = ease(k / 1.1f), end = 1 - smooth((k - 0.8f) / 2.4f), l = big * (1.2f + 1.5f * g); m.sprite(SOFT, true, x - 0.3f, y, z, big * 1.15f * end, 0, alpha(GOLD, 0.85f * end)); needle(m, x - 0.32f, y - vy * l, z - vz * l, 0, 2 * vy * l, 2 * vz * l, 0.085f * big * end, 0.5f, PALE, WHITE, false); needle(m, x - 0.34f, y - ny * l * 0.34f, z - nz * l * 0.34f, 0, 2 * ny * l * 0.34f, 2 * nz * l * 0.34f, 0.07f * big * end, 0.5f, GOLD, WHITE, false); }
+    /** A long line of even breadth, pointed at both ends. */
+    private static void line(MagicMesh m, float x, float y, float z, float dx, float dy, float dz, float w, int ends, int heart, int salt) { for (int i = 0; i < 11; i++) { float f = i / 10f, s = (float) Math.pow(Math.max(0, sin(PI * f)), 0.45f) * (0.72f + 0.5f * rnd(i, salt)); wide(m, x + dx * f, y + dy * f, z + dz * f, dx, dy, dz, w * s, blend(ends, heart, sin(PI * f))); } m.net(SOFT, false, 2); }
+    /** The line that stays in what was cut: white, gold, dark ember; it closes from both ends. */
+    private static void seam(MagicMesh m, float x, float y, float z, float half, float k, float life) {
+        if (k <= 0 || k >= life) return; float open = ease(k / 0.8f), end = smooth((k - 0.45f * life) / (0.55f * life)), h = half * open * (1 - 0.75f * end), w = 0.055f * (1 - end) + 0.012f; int hot = k < 2.5f ? WHITE : blend(WHITE, k < 7 ? GOLD : AMBER, (k - 2.5f) / 5), rim = blend(GOLD, EMBER, k / life);
+        line(m, x, y - vy * h, z - vz * h, 0, 2 * vy * h, 2 * vz * h, 0.75f * w, rim, rim, 81); line(m, x - 0.012f, y - vy * h * 0.96f, z - vz * h * 0.96f, 0, 1.92f * vy * h, 1.92f * vz * h, 0.34f * w, rim, hot, 82); m.sprite(SOFT, true, x - 0.05f, y, z, 0.8f * half * (1 - end), 0, alpha(AMBER, 0.45f * (1 - end)));
+    }
+    /** Sparks that leave with the edge, drawn long, bent down by their weight. */
+    private static void sparks(MagicMesh m, float x, float y, float z, float k, int many, int few, float speed, int salt) {
+        if (k <= 0 || k > 13) return; for (int i = 0, n = m.some(many, few); i < n; i++) { float life = 5 + 8 * rnd(i, salt), q = k - 0.5f * rnd(i, salt + 1); if (q <= 0 || q >= life) continue; float v = speed * (0.25f + 0.95f * rnd(i, salt + 2)), sx = 0.55f * (rnd(i, salt + 3) - 0.35f), sn = 0.55f * (rnd(i, salt + 4) - 0.5f), dx = sx, dy = vy + ny * sn + 0.15f, dz = vz + nz * sn, go = v * (1 - (float) Math.exp(-0.32f * q)) / 0.32f, slow = v * (float) Math.exp(-0.32f * q), X0 = x + dx * go, Y0 = y + dy * go - 0.012f * q * q, Z0 = z + dz * go, l = 1.15f, fy = dy * slow - 0.024f * q; if (Y0 < LOW) continue;
+            needle(m, X0 - dx * slow * l, Math.max(LOW, Y0 - fy * l), Z0 - dz * slow * l, dx * slow * l, fy * l, dz * slow * l, (0.016f + 0.022f * rnd(i, salt + 5)) * (1 - q / life), 0.8f, AMBER, q < 3 ? WHITE : PALE, false); }
+    }
+    /** Where the edge went through the ground: a narrow dark cut with fire in it, and the earth thrown out along the way. */
+    private static void furrow(MagicMesh m, float t, float out, float shut) {
+        float a0 = 9, a1 = -9; for (int i = 0; i <= 60; i++) { float a = mix(FROM, TO, i / 60f); if (cy + sin(a) * vy * out < LOW) { a0 = Math.min(a0, a); a1 = Math.max(a1, a); } } if (a0 > a1) return; float front = Math.min(a1, hand(t)); if (front <= a0 + 0.02f || shut >= 1) return; float k = t - GO, heat = 1 - smooth((t - 6) / 9);
+        for (int pass = 0; pass < 2; pass++) { for (int i = 0; i <= 16; i++) { float f = i / 16f, a = mix(a0, front, f), s = (float) Math.pow(Math.max(0, sin(PI * (0.02f + 0.96f * f))), 0.6f) * (1 - shut); at(a, reach(a, out), 0); float j = 0.05f * (rnd(i, 41) - 0.5f), w = (pass == 0 ? 0.075f + 0.05f * rnd(i, 42) : 0.030f * heat) * s; m.node(px - w, LOW - 0.012f + 0.003f * pass, pz + j, .5f, .5f, pass == 0 ? SOIL : blend(EMBER, k < 5 ? WHITE : GOLD, heat)); m.node(px + w, LOW - 0.012f + 0.003f * pass, pz + j, .5f, .5f, pass == 0 ? SOIL : blend(EMBER, k < 5 ? WHITE : GOLD, heat)); } m.net(SOFT, false, 2); }
+        for (int i = 0, n = m.some(26, 12); i < n; i++) { float a = mix(a0, a1, rnd(i, 43)), q = 0; float x = clamp((a - FROM) / (TO - FROM)), when = GO + SPAN * (1 - (float) Math.pow(1 - x, 1 / 2.2f)); q = (t - when) / (7 + 6 * rnd(i, 44)); if (q <= 0 || q >= 1) continue; at(a, reach(a, out), 0); float side = i % 2 == 0 ? 1 : -1, o = ease(q) * (0.4f + 0.9f * rnd(i, 45)), h = 0.9f * rnd(i, 46) * 4 * q * (1 - q);
+            if (i % 3 > 0) m.sprite(SMOKE, false, px + side * o, LOW + 0.15f + 0.45f * h + 0.3f * q, pz + vz * o * 0.6f, 0.16f + 0.40f * ease(q), i + side * q, alpha(DUST, 0.75f * smooth(q * 9) * (1 - q * q))); else needle(m, px + side * o, LOW + 0.05f + h, pz + vz * o, 0.07f * side, 0.10f - 0.2f * q, 0.05f, 0.035f, 0.4f, SOIL, 0xFF7A5A3A, false); }
+    }
+    /** Wind of the blow over the grass: dust that runs away to both sides under the edge, and cut blades of grass. */
+    private static void gust(MagicMesh m, float t, float out, int many, int few) {
+        for (int i = 0, n = m.some(many, few); i < n; i++) { float a = mix(-1.25f, 1.35f, rnd(i, 51)), x = clamp((a - FROM) / (TO - FROM)), when = GO + 0.4f + SPAN * (1 - (float) Math.pow(1 - x, 1 / 2.2f)), q = (t - when) / (7 + 6 * rnd(i, 52)); if (q <= 0 || q >= 1) continue; float r = out * (0.75f + 0.35f * rnd(i, 53)) + 1.6f * ease(q), side = 0.9f * ease(q), X0 = cos(a) * r, Z0 = vz * sin(a) * r + vz * side * cos(a);
+            if (i % 5 < 2) m.sprite(SMOKE, false, X0, LOW + 0.16f + 0.35f * q, Z0, 0.18f + 0.42f * ease(q), i + q, alpha(DUST, 0.5f * smooth(q * 9) * (1 - q * q))); else { float h = 1.1f * rnd(i, 54) * 3.4f * q * (1 - q), b = 6 * q + i; needle(m, X0, LOW + 0.04f + h, Z0, 0.16f * cos(b), 0.12f * sin(b * 1.7f), 0.16f * sin(b), 0.022f, 0.4f, 0xFF4E7A2A, 0xFF8FBE4C, false); } }
+    }
+
+    // ------------------------------------------------------------------ one simple cut
+    private static void plain(MagicMesh m, float t, float dur, float len) {
+        boolean own = Math.abs(m.eye(0)) < 1 && Math.abs(m.eye(2)) < 1 && Math.abs(m.eye(1)) < 1; swing(0, own ? -0.22f : -0.12f, turn == 0 ? 0 : 0.05f, WAY[turn]); float a1 = hand(t), out = 3.25f * (1 + 0.07f * ease((t - 4.5f) / 4)), chase = smooth((t - 4.3f) / 4.2f), a0 = mix(FROM, TO, 0.80f * chase), gone = smooth((t - 5.2f) / 4.2f), shut = smooth((t - dur + 7) / 6); float dish = own ? -0.62f : -0.30f;
+        gust(m, t, 2.9f, 44, 20); furrow(m, t, 3.25f, shut);
+        if (t > GO) {
+            body(m, a0, a1, out, 1.55f, dish, -0.13f, gone, GOLD, AMBER, 1, 38); body(m, a0, a1, out, 1.55f, dish, 0.10f, gone, WHITE, GOLD, 0.92f, 38);
+            body(m, mix(a0, a1, 0.12f), a1, out + 0.01f, 0.62f, dish * 0.42f, 0.05f, gone * 1.15f, WHITE, WHITE, 1, 30);
+            drag(m, t, a1 + 0.12f * (t - GO - SPAN > 0 ? Math.min(3, t - GO - SPAN) : 0), out, smooth((t - 5.0f) / 3.5f), m.some(16, 8), 61); razor(m, mix(a0, a1, 0.05f), a1, out + 0.01f, 0.028f, smooth((t - 6) / 3.8f), 34);
+        }
+        // the edge itself, at the hand, while it cuts
+        float on = smooth((t - 1.2f) / 1.6f) * (1 - smooth((t - 4.3f) / 0.6f)); if (on > 0 && !own) { at(a1, 0.72f, 0); float x = px, y = py, z = pz; at(a1, reach(a1, mix(0.9f, 3.25f, on * smooth((t - 2.2f) / 1.2f) * 0.97f + 0.03f)), 0); needle(m, x, y, z, px - x, py - y, pz - z, 0.075f * on, 0.25f, AMBER, GOLD, false); needle(m, x, y, z, px - x, py - y, pz - z, 0.040f * on, 0.25f, PALE, WHITE, false); }
+        float k = t - HIT; seam(m, len - 0.262f, -0.12f, 0, turn == 0 ? 0.50f : 0.66f, k, 16); bite(m, len, -0.12f, 0, k, 1); sparks(m, len - 0.3f, -0.12f, 0, k, 40, 18, 0.62f, 71);
+    }
+}

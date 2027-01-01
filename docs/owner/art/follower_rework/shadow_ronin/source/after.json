@@ -1,0 +1,13 @@
+{
+ "name": "Shadow Ronin AFTER (proposal)",
+ "skin": "../model/shadow_ronin.png",
+ "slim": false,
+ "pose": {"arm_r": [28, 14, -46], "arm_l": [8, 5, 0], "leg_r": [-6, 5, 0], "leg_l": [8, 4, 0]},
+ "pieces": [
+  {"geo": "../model/shadow_ronin_parts.geo.json", "tex": "../model/shadow_ronin_parts.png", "glow": "../model/shadow_ronin_parts_glow.png"},
+  {"geo": "../model/shadow_ronin_armour.geo.json", "tex": "../model/shadow_ronin_armour.png", "glow": "../model/shadow_ronin_armour_glow.png"}
+ ],
+ "weapons": [
+  {"hand": "r", "mesh": "../weapon/moonset.txt", "tex": "../weapon/moonset.png", "glow": "../weapon/moonset_glow.png", "length": 1.95, "grip": 0.18, "tilt": 94, "twist": 0}
+ ]
+}

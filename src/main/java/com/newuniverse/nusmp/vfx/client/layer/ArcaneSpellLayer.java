@@ -1,7 +1,9 @@
 package com.newuniverse.nusmp.vfx.client.layer;
 
+import com.newuniverse.nusmp.vfx.RobloxMath;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
@@ -38,7 +40,8 @@ public class ArcaneSpellLayer extends AbstractVfxLayer {
     @Override
     public Set<VfxShape> shapes() {
         return EnumSet.of(VfxShape.THREAD_WEB, VfxShape.THREAD_STRINGS, VfxShape.SEAL_CHAINS, VfxShape.SEAL_TRINITY, VfxShape.LIGHTNING_FIEND,
-                VfxShape.LIGHTNING_GOD, VfxShape.ALCHEMY_CIRCLE, VfxShape.POISON_CURTAIN, VfxShape.POISON_BREATH, VfxShape.SPACE_PORTAL);
+                VfxShape.LIGHTNING_GOD, VfxShape.ALCHEMY_CIRCLE, VfxShape.POISON_CURTAIN, VfxShape.POISON_BREATH, VfxShape.SPACE_PORTAL,
+                VfxShape.SEAL_STAR, VfxShape.SEAL_WARD, VfxShape.SEAL_ORB, VfxShape.SEAL_BOX);
     }
 
     @Override
@@ -46,8 +49,9 @@ public class ArcaneSpellLayer extends AbstractVfxLayer {
         return switch (s) {
             case THREAD_WEB -> 120;
             case THREAD_STRINGS -> 60;
-            case SEAL_CHAINS -> 80;
-            case SEAL_TRINITY -> 40;
+            case SEAL_CHAINS, SEAL_ORB, SEAL_BOX -> 80;
+            case SEAL_WARD -> 160;
+            case SEAL_TRINITY, SEAL_STAR -> 40;
             case LIGHTNING_FIEND -> 400;
             case LIGHTNING_GOD -> 26;
             case ALCHEMY_CIRCLE -> 30;
@@ -62,7 +66,7 @@ public class ArcaneSpellLayer extends AbstractVfxLayer {
     public int defaultColor(VfxShape s) {
         return switch (s) {
             case THREAD_WEB, THREAD_STRINGS -> 0xFFFF5070;
-            case SEAL_CHAINS, SEAL_TRINITY -> 0xFFFFC870;
+            case SEAL_CHAINS, SEAL_TRINITY, SEAL_STAR, SEAL_WARD, SEAL_ORB, SEAL_BOX -> 0xFFFFC870;
             case LIGHTNING_FIEND, LIGHTNING_GOD -> 0xFF8CE8FF;
             case ALCHEMY_CIRCLE -> 0xFF7AF0D8;
             case POISON_CURTAIN, POISON_BREATH -> 0xFFB050E0;
@@ -74,16 +78,28 @@ public class ArcaneSpellLayer extends AbstractVfxLayer {
     @Override
     public void onSpawn(VfxInstance inst) {
         if (inst.shape == VfxShape.LIGHTNING_GOD) VfxShake.add(inst.payload.from(), 1.3f, 14);
-        else if (inst.shape == VfxShape.SEAL_TRINITY) VfxShake.add(inst.payload.from(), 0.5f, 8);
+        else if (inst.shape == VfxShape.SEAL_TRINITY || inst.shape == VfxShape.SEAL_STAR) VfxShake.add(inst.payload.from(), 0.5f, 8);
+        else if (inst.shape == VfxShape.SPACE_PORTAL && SpatialPortalLayer.active()) SpatialPortalLayer.onSpawn(inst);      // 1.43.0: the 3D gate
     }
 
     @Override
+    public void onTick(VfxInstance inst) {
+        if (inst.shape == VfxShape.SPACE_PORTAL && SpatialPortalLayer.active()) SpatialPortalLayer.onTick(inst);
+    }
+
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    private static boolean poison(VfxInstance inst) { return inst.shape == VfxShape.POISON_BREATH || inst.shape == VfxShape.POISON_CURTAIN; }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? poison(inst) ? FlowDraw.planCostTrio(distance) : FlowDraw.planCost(distance) : Math.min(400, super.planCost(inst, distance)); }
+
+    @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // Sealing and Poison Magic; visual.flowingMagic off = what follows
         switch (inst.shape) {
             case THREAD_WEB -> web(inst, ctx, buf);
             case THREAD_STRINGS -> strings(inst, ctx, buf);
-            case SEAL_CHAINS -> chains(inst, ctx, buf);
-            case SEAL_TRINITY -> trinity(inst, ctx, buf);
+            case SEAL_CHAINS, SEAL_WARD, SEAL_ORB, SEAL_BOX -> chains(inst, ctx, buf);
+            case SEAL_TRINITY, SEAL_STAR -> trinity(inst, ctx, buf);
             case LIGHTNING_FIEND -> fiend(inst, ctx, buf);
             case LIGHTNING_GOD -> god(inst, ctx, buf);
             case ALCHEMY_CIRCLE -> alchemy(inst, ctx, buf);
@@ -300,6 +316,10 @@ public class ArcaneSpellLayer extends AbstractVfxLayer {
         }
         VfxBloom.glow(ctx, buf, new Vector3f(g).add(0, 0.6f, 0), 2.2f * r, col, fade);
         buf.billboard(ctx, VfxTextures.GLOW, VfxBlend.ADD, new Vector3f(g).add(0, 1, 0), 7 * r * (1 - after), 0, VfxVertexBuffer.withAlpha(WHITE, (1 - after) * (1 - after)));
+        if (RobloxMath.layered()) {                                                                  // 5.16.0: the layered strike (glow, rim, mid, core flipbooks) standing on the impact, +4 quads
+            float size = Math.min(26f, 8f * r);
+            RobloxStyle.layeredStrike(buf, ctx, g.x, g.y + size * 0.45f, g.z, size, 0f, Mth.clamp(age / (inst.duration * 0.7f), 0f, 1f), col, fade);
+        }
     }
 
     // ------------------------------------------------------------------ Magic Convert
@@ -402,6 +422,8 @@ public class ArcaneSpellLayer extends AbstractVfxLayer {
 
     // ------------------------------------------------------------------ Fallen Angel Gate
     private void portal(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        // 1.43.0: spatial.portal3d (default on) draws the 3D animated gate; off keeps the flat portal below exactly as it was
+        if (SpatialPortalLayer.active()) { SpatialPortalLayer.render(inst, ctx, buf); return; }
         float age = inst.ageTicks(ctx.partialTick), r = inst.power;
         float open = VfxAnim.easeOutBack(Mth.clamp(age / 10f, 0, 1));
         float fade = life(inst, age, 0, 12);

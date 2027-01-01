@@ -1,0 +1,15 @@
+mist_veil MIST_FX2=zone
+mist_step MIST_FX1=cast:18
+mist_prison MIST_FX3=burst*1.7
+steam_ball +cast@24*1.3:26
+mist_doubles MIST_FX2=front:44
+mist_bullets MIST_FX1=cast*2:18 MAGIC_CIRCLE_EXPLOSION=burst*4
+concealing_fog MIST_FX2=zone
+dew_needles MIST_FX1=cast*2:18! MAGIC_CIRCLE_EXPLOSION=burst*4
+rolling_fog MIST_FX1=cast:24
+chilling_haze MIST_FX2=zone
+vapor_lance MIST_FX1=cast*1.25:22
+morning_mist ELF_CIRCLE=front*3:50
+mist_ambush MIST_FX1=cast:20
+mist_cloak MIST_FX2=hide +front*1.6:60
+sea_of_fog MIST_FX2=zone

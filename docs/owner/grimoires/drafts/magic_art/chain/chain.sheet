@@ -1,0 +1,27 @@
+# page part dur size len
+chain_strike cast 24 0.9 22
+chain_strike burst 20 1.2 10
+chain_whip cast 20 1.6 6.5
+scorpio_chain cast 20 1.0 12
+scorpio_chain burst 24 1.2 10
+pitless_viper cast 14 0.9 3.8
+pitless_viper burst 26 1.3 10
+kunai_chains cast 24 0.6 16
+kunai_chains burst 18 1.0 10
+heavy_chain cast 12 1.2 14
+heavy_chain zone 30 3.5 10
+grapple_chain cast 16 1.0 16
+grapple_chain burst 18 1.05 10
+chain_aegis zone 160 3.5 0
+chain_armament zone 400 1.0 0
+chain_cage zone 100 4.5 9
+iron_chain_formation cast 18 1.2 12
+iron_chain_formation zone 140 2.1 8
+iron_chain_formation burst 26 1.2 10
+chain_reckoning zone 40 12 0
+chain_reckoning cast 20 1.0 9
+chain_reckoning burst 24 1.2 10
+chain_hook_throw cast 24 0.9 30
+chain_hook_throw burst 20 1.0 10
+chain_whirl zone 24 5 0
+chain_downpour zone 80 5 9

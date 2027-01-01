@@ -1,0 +1,19 @@
+# page part dur size len
+sand_spear cast 24 1.0 20
+sand_spear burst 22 1.0 8
+sandstorm zone 80 4 10
+quicksand_tomb zone 60 1 8
+sand_blast cast 18 1.5 6
+desert_coffin zone 70 5 12
+sand_bullets cast 16 1.0 20
+sand_bullets burst 20 1.05 8
+dust_veil zone 40 4 0
+dune_step cast 26 1.0 9
+sand_whip cast 24 1.2 9
+sand_wall zone 190 2.4 4
+sand_wall zone 40 2.4 4
+sand_mirage burst 62 1.0 0
+scouring_sand cast 24 1.75 7
+sinking_dune zone 80 5 12
+sand_cyclone zone 60 5 14
+dune_collapse zone 50 7 16

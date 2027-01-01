@@ -1,0 +1,44 @@
+{
+ "thornbow_briar_shot": {
+  "len": 34,
+  "hits": [
+   8
+  ]
+ },
+ "thornbow_three_wild_roses": {
+  "len": 40,
+  "hits": [
+   12
+  ]
+ },
+ "thornbow_snare_root": {
+  "len": 50,
+  "hits": [
+   13
+  ]
+ },
+ "thornbow_hedge_gap": {
+  "len": 30,
+  "hits": [
+   7
+  ]
+ },
+ "thornbow_thistledown": {
+  "len": 44,
+  "hits": [
+   14
+  ]
+ },
+ "thornbow_berry_poultice": {
+  "len": 46,
+  "hits": [
+   14
+  ]
+ },
+ "thornbow_bramble_volley": {
+  "len": 74,
+  "hits": [
+   24
+  ]
+ }
+}

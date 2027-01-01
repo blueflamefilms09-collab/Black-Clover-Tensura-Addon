@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "anime_multiverse:devil_core_megicula",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:trophy_vanica",
+      "required": false
+    }
+  ]
+}

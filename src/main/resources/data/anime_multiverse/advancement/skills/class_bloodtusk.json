@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:bloodtusk"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_bloodtusk.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_bloodtusk.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_bloodtusk_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:bloodtusk_hood"
+          }
+        ]
+      }
+    },
+    "have_bloodtusk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:bloodtusk"
+          }
+        ]
+      }
+    },
+    "have_bloodtusk_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:bloodtusk_leggings"
+          }
+        ]
+      }
+    },
+    "have_bloodtusk_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:bloodtusk_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_bloodtusk_hood"
+    ],
+    [
+      "have_bloodtusk"
+    ],
+    [
+      "have_bloodtusk_leggings"
+    ],
+    [
+      "have_bloodtusk_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

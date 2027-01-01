@@ -1,0 +1,19 @@
+reflect_refrain MIRROR_FX3=burst +front@0:80
+real_double MIRROR_STEP=frontburst:36
+reflect_ray MIRROR_FX1=cast
+large_reflect_ray MIRROR_RAY=cast
+full_reflection +front:160
+mirror_array MIRROR_ARRAY=zone
+mirror_step MIRROR_STEP=frontburst +front@0:18
+mirrors_slash MIRROR_FX1=cast*2
+mirrors_meteorite MIRROR_FX3=burst +zone@32*4.5:48
+reflect_iris MIRROR_FX2=zone MIRROR_FX1=cast:30
+double_reflect_refrain MIRROR_ARRAY=cast MIRROR_RAY=hide MIRROR_SHATTER=hide
+mirrors_brigade MIRROR_FRAME=zone*3.57 MIRROR_ARRAY=hide MIRROR_SHATTER=burst
+shard_shot MIRROR_RAY=cast MIRROR_SHATTER=burst*2
+glint_flash MIRROR_FX1=burst
+silver_backing MIRROR_FX2=zone
+prism_split MIRROR_RAY=cast*1.7
+large_reflect_refrain MIRROR_RAY=cast
+hall_of_mirrors MIRROR_FX3=hide +zone@24*5:80
+mirrors_meteor_dragon MIRROR_RAY=cast MIRROR_SHATTER=burst MAGIC_CIRCLE_EXPLOSION=hide

@@ -1,0 +1,6 @@
+"""Broken Shackles: the great fist is lowered over the ground, the chain grows out of its cuff into the earth; when the shackles have bitten he takes the chain, turns away and hauls it over his shoulder out of the legs, once, and again. The magic is JuggernautMoves.shackles (HAUL there has the same arm)."""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from jg import *
+DURATION = 52
+LOW = dict(arm_r=(48, 16, 0), arm_l=(40, 20, 0), body=(-9, 0, 0), head=(-6, 0, 0), leg_l=(30, 9, 0), leg_r=(-24, 9, 0), root=(-.12,)); BACK = dict(leg_l=(40, 9, 0), leg_r=(-22, 9, 0), root=(-.14,), body=(9, 0, 0), head=(6, 0, 0))
+pose, turns = move(52, (4, smooth, LOW), (14, smooth, LOW), (18, snap, {**LOW, "arm_r": (30, 14, 0), "root": (-.18,)}), (20, smooth, {**LOW, "arm_r": (52, 14, 0), "arm_l": (62, -10, 0)}), (25, snap, dict(arm_r=(104, 26, 0), arm_l=(70, 0, 0), spines=(-6, 0, 0), yaw=(0, -26, 0), **BACK)), (28, smooth, dict(arm_r=(84, 16, 0), arm_l=(76, -10, 0), yaw=(0, -8, 0), leg_l=(28, 9, 0), leg_r=(-20, 9, 0), root=(-.10,))), (33, snap, dict(arm_r=(128, 30, 0), arm_l=(60, 8, 0), spines=(-8, 0, 0), yaw=(0, -38, 0), **BACK)), (38, smooth, dict(arm_r=(112, 28, 0), arm_l=(50, 12, 0), yaw=(0, -30, 0), **BACK)), (41, snap, dict(arm_r=(60, 30, 0), arm_l=(20, 26, 0), head=(4, 0, 0))))

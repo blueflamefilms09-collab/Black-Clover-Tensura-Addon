@@ -1,0 +1,34 @@
+{
+  "_why": "5.43.0: a resident of the design-pack realms; plain wording of my own, not quotes.",
+  "character": "village_elvira",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Hm? Are you real, or one of mine? Never mind, stay a moment.",
+        "key": "arc.dialogue.village_elvira.1",
+        "first": true
+      },
+      {
+        "text": "I make three of me when it gets rough. Only one of us is telling the truth.",
+        "key": "arc.dialogue.village_elvira.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "Samantha and I keep mending the golems that attack the beasts. They are rather silly.",
+        "key": "arc.dialogue.village_elvira.3"
+      },
+      {
+        "text": "If you cannot find the Queen's hall, look for the trees with the glowing crowns.",
+        "key": "arc.dialogue.village_elvira.4"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Do not trust your eyes on the way out.",
+        "key": "arc.dialogue.village_elvira.5"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1660 @@
+# Which effects of a page are drawn as that spell's own art (vfx/SpellArts.java). @ <art> <book>, then: <page> <SHAPE>=<cast|zone|burst|hide>[*scale] ...
+@ ice book_ice
+frost_lance ICE_FX1=hide +cast@24>:45 !shot
+ice_prison ICE_FX2=zone:+14 ICE_FX3=hide
+frost_ball ICE_FX3=hide +cast@24>:38 !shot
+frozen_ground ICE_FX2=zone MAGIC_CIRCLE=hide
+blizzard_crown ICE_FX3=zone*3:42
+heavenly_ice_fang ICE_FX1=hide ICE_FX3=front*1.65:46
+icicle_bridge ICE_FX1=hide ICE_FX3=hide +cast@16>:42
+dissolve ICE_FX3=zone*5:38 WATER_RING=hide
+crystal_ice_shield ICE_FX2=zone*2.4 ICE_FX3=hide
+ice_funeral ICE_FX3=zone*3.1:46
+ice_slicer ICE_FX1=hide ICE_FX3=hide +cast@24>:40
+ice_needle ICE_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@20>:43
+jotunns_ice_floe ICE_FX2=zone:44 ICE_FX3=hide
+cage_of_infinite_hail ICE_FX2=zone MAGIC_CIRCLE=hide
+endless_ice_fangs ICE_FX3=hide +run@10>:46
+ultimate_ice ICE_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~-34:80
+@ wind book_wind
+tornado_fang WIND_GALE=hide WIND_TORNADO=hide +run@16*1.4:40
+spirits_hushed_dance WIND_ZEPHYR=zone SPIRIT_AURA=hide WIND_RING=hide
+gale_white_bow WIND_SLASH=hide WIND_GALE=hide +cast@40*1.4:36
+heavenly_wind_ark WIND_TORNADO=front*1.15:60 WIND_RING=hide WIND_ZEPHYR=hide
+wind_blades_shower WIND_RING=zone:52 WIND_SLASH=hide
+slicing_wind_emperor WIND_EMPEROR=cast
+slicing_wind_emperor_wintry_wind WIND_SLASH=hide +cast@20>*0.7:14
+slicing_wind_emperor_gale WIND_GALE=cast WIND_RING=hide
+slicing_wind_emperor_mountain_retreat WIND_GALE=cast FX_WIND_GUST=hide WIND_RING=hide
+slicing_wind_emperor_whirlwind WIND_TORNADO=hide +cast@14>:60
+kamaitachi +cast@24>:20 !shot
+towering_tornado WIND_TORNADO=zone
+gust_lane WIND_GALE=cast
+cutting_breeze WIND_SLASH=hide +cast@20>*0.6:14
+thiefs_wind_cloud WIND_GALE=cast
+piercing_tornado_needle WIND_GALE=cast:22 WIND_TORNADO=hide
+killing_kakara_blade WIND_SLASH=cast:14 WIND_GALE=hide WIND_RING=hide
+liable_tempest WIND_TORNADO=zone WIND_RING=hide
+ultimate_wind WIND_TORNADO=hide WIND_RING=hide +zone~s +burst~0:100
+@ light book_light
+judgment LIGHT_BLADE=cast*1.67:24! LIGHT_FLARE=hide !prop
+divine_punishment ELF_CIRCLE=zone*3.25:40 LIGHT_BLADE=hide LIGHT_FLARE=hide !prop
+healing_ray LIGHT_FLARE=burst:46! !prop
+lamp_of_avior LIGHT_FLARE=hide +zone*14:44 !prop
+light_speed LIGHT_BLADE=cast LIGHT_FLARE=burst
+bright_judgment_whip LIGHT_BLADE=hide +cast@13*1.5:20 !prop
+heaven_splitting_flash LIGHT_BLADE=hide LIGHT_FLARE=hide +cast@30*1.5:26 !prop
+arrows_of_judgment ELF_CIRCLE=zone*6.67:40 LIGHT_FLARE=hide !prop
+avior_lamp LIGHT_BLADE=hide LIGHT_FLARE=burst*0.45:18 +cast@18>*1.5:15 !prop
+photon_lance LIGHT_BLADE=hide LIGHT_FLARE=burst*2.17 +cast@38>:24
+radiant_flare LIGHT_FLARE=zone*3
+radiant_ward LIGHT_FLARE=hide +burst*1.2:120
+dawn_beam DIVINE_RAY=cast
+protecting_light LIGHT_FLARE=hide +zone*8:40 +burst:40
+storm_of_light_imperial_swords LIGHT_BLADE=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@24>*1.5:48
+quintet_sword_of_judgment LIGHT_BLADE=cast*1.25:32
+ultimate_light DIVINE_SIGIL=hide DIVINE_PILLAR=hide LIGHT_FLARE=hide +zone~s +burst~0:60
+@ lightning book_lightning
+apocalypra_astrauza ELF_CIRCLE=hide LIGHTNING_GOD=hide FX_LIGHTNING_ARC=hide LIGHTNINGFX_BURST=hide +cast@40*2:44
+thunderbird_cavalry LIGHTNINGFX_CAST=hide LIGHTNINGFX_BURST=hide +cast@39>:40 !prop
+thunderclap_crumbling_orb LIGHTNINGFX_CAST=hide FX_LIGHTNING_ARC=hide LIGHTNINGFX_BURST=burst:26 +cast@22>:16
+keraunos LIGHTNINGFX_CAST=cast:34 LIGHTNING_SPEAR=hide LIGHTNINGFX_BURST=hide
+raging_lightning LIGHTNINGFX_BURST=burst:22 LIGHTNINGFX_CAST=cast:16
+raging_lightning/luck LIGHTNINGFX_BURST=burst:22 LIGHTNINGFX_CAST=cast:16
+lightning_surge LIGHTNINGFX_CAST=cast:16 LIGHTNINGFX_BURST=burst:22
+lightning_surge/luck LIGHTNINGFX_CAST=cast:16 LIGHTNINGFX_BURST=burst:22
+thunder_drum LIGHTNINGFX_ZONE=zone LIGHTNINGFX_CAST=cast:14
+thunder_drum/luck LIGHTNINGFX_ZONE=zone LIGHTNINGFX_CAST=cast:14
+lightning_stomp LIGHTNINGFX_BURST=zone*3:32
+lightning_stomp/luck LIGHTNINGFX_BURST=zone*3:32
+tenjiolia LIGHTNING_SPEAR=cast:20 FX_LIGHTNING_ARC=hide LIGHTNINGFX_CAST=hide LIGHTNINGFX_BURST=burst:24
+pulsaranta LIGHTNINGFX_CAST=cast:20 LIGHTNINGFX_BURST=burst:22
+judgment_bolt LIGHTNING_SPEAR=cast:44
+rising_salim LIGHTNINGFX_ZONE=zone:40 LIGHTNINGFX_CAST=cast:14 LIGHTNINGFX_BURST=burst:26
+chain LIGHTNINGFX_CAST=cast LIGHTNINGFX_BURST=burst
+thunder_lance LIGHTNINGFX_CAST=hide LIGHTNINGFX_BURST=burst:18 +cast@28>*0.8:12 !prop
+spark_shot LIGHTNING_SPEAR=hide MAGIC_CIRCLE_EXPLOSION=burst*1.6:20 +cast@38>*0.9:24
+volt_step FX_LIGHTNING_ARC=cast:12
+thunder_arrow LIGHTNING_SPEAR=cast:18
+static_aegis LIGHTNING_FIEND=hide +zone:200
+volt_barrage LIGHTNING_SPEAR=cast:14 MAGIC_CIRCLE_EXPLOSION=hide
+thunderstorm_field LIGHTNINGFX_ZONE=zone MAGIC_CIRCLE=hide
+ultimate_lightning LIGHTNINGFX_ZONE=hide LIGHTNING_GOD=hide LIGHTNINGFX_BURST=burst*4.5:30 MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide +zone~s +burst~0:60
+@ blood book_blood
+red_beast BLOOD_FX1=front*2.78 BLOOD_ARCS=hide BLOOD_SIGIL=hide BLOOD_CRESCENT=cast*0.84
+scaffold_of_fresh_blood BLOOD_FX2=front:102 +run@4:22
+lifeblood_scythe BLOOD_FX2=hide +run@5:24
+curse_breaking_blood_cocoon BLOOD_FX3=hide +frontburst*0.6:45
+blood_bullet BLOOD_FX1=hide BLOOD_FX3=frontburst:18 +cast@32>*0.9:20
+crimson_rain BLOOD_FX3=front*3:80! MAGIC_CIRCLE=hide +run@4:22
+blood_pact BLOOD_FX3=front*3:30
+blood_whip BLOOD_FX1=cast*0.84:21
+herd_of_red_beasts BLOOD_SIGIL=front BLOOD_DOWNPOUR=hide BLOOD_FX1=hide BLOOD_LANCE=hide
+puppet_bloodflow BLOOD_FX1=cast
+blood_spikes BLOOD_FX2=cast*0.84:26
+jets_of_blood BLOOD_FX1=cast*0.84:22
+thorn_sigil BLOOD_FX2=front MAGIC_CIRCLE=hide +run@4:22
+hemorrhage BLOOD_FX3=front*3:36
+blood_surge BLOOD_FX1=cast:22
+blood_frenzy SPIRIT_AURA=frontburst
+sanguine_eruption BLOOD_FX3=front*3:40 +run@4:22
+ultimate_blood BLOOD_SIGIL=hide BLOOD_DOWNPOUR=hide +front~s:262
+@ sealing book_sealing
+seal +mark~b
+seal_stamp ANIME2_GRIMOIRE=hide SEALING_FX1=hide SEALING_FX3=frontburst*1.6667:40 +cast@38>*0.9:/1.6 +mark~b
+inverse_release ANIME2_GRIMOIRE=hide SEAL_BASIC=hide SEAL_ORBIT=hide SEAL_BRANCH=hide +front*8:30 +frontburst~b:26 +mark~b:26
+seal_gate_closing ANIME2_GRIMOIRE=hide SEALING_FX1=cast:28
+ultimate_sealing ANIME2_GRIMOIRE=hide SEALING_FX2=hide SEALING_FX3=hide SEAL_ORBIT=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +burst~0:55
+@ anti_magic book_anti_magic
+black_divider ANTI_MAGIC_SLASH=cast:24
+black_hurricane ANTI_MAGIC_SLASH=hide MAGIC_CIRCLE=hide +zone*4.6:50
+infinite_slash ANTI_MAGIC_SLASH=cast:22
+demon_slayer_slash ANTI_MAGIC_SLASH=cast:22
+black_meteorite ANTI_MAGIC_SLASH=cast:23
+bull_thrust ANTI_MAGIC_SLASH=cast:23
+infinite_slash_equinox ANTI_MAGIC_SLASH=cast:34
+dispelling_thrust ANTI_MAGIC_SLASH=cast:20
+black_sweep ANTI_MAGIC_SLASH=cast:20
+black_guard ANTI_MAGIC_SLASH=cast:26
+ultimate_antimagic NIHILITY_ZONE=hide ANTI_MAGIC_SLASH=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:60
+dweller_flight ANTI_MAGIC_SLASH=cast:20
+black_slash_barrage ANTI_MAGIC_SLASH=cast:18
+magic_negating_barrier NIHILITY_ZONE=hide
+@ mirror book_mirror
+reflect_ray MIRROR_FX1=cast +cast@24:30 !prop
+reflect_refrain MIRROR_FX3=hide +front@0:80 !prop
+large_reflect_ray MIRROR_RAY=cast:20
+double_reflect_refrain MIRROR_ARRAY=hide MIRROR_RAY=hide MIRROR_SHATTER=hide +cast@18:22
+mirrors_brigade MIRROR_FRAME=zone*3.57 MIRROR_ARRAY=hide MIRROR_SHATTER=hide
+reflect_iris MIRROR_FX2=hide MIRROR_FX1=cast:60 !prop
+large_reflect_refrain MIRROR_RAY=cast
+real_double MIRROR_STEP=hide !prop
+full_reflection !prop
+mirrors_meteorite MIRROR_FX3=hide !prop
+@ yami book_dark
+death_thrust DARKFX_CAST=cast:36 DARKFX_BURST=hide
+iai_slash DARKFX_CAST=cast:32 DARKFX_BURST=hide
+deep_black_blade DARK_SLASH_BLADE=hide DARK_SLASH_AVIDYA=hide +run@6*1.2:44
+dark_cloaked_afterimage DARK_IAI=cast:34
+dark_cloaked_crossing_slash DARK_SLASH_WILD=hide +run@5*1.25:34
+avidya_blunt_strike DARK_SLASH_AVIDYA=hide +run@3.5:34
+black_cocoon DARKFX_ZONE=hide +zone*1.2:114
+dusk DARKFX_BURST=hide +zone*7:114
+black_blade_shadow_strike DARK_SLASH_BLADE=cast:36
+avidya_slash DARKFX_CAST=hide +cast@17:34 !prop
+avidya_wild_slash DARKFX_CAST=hide +cast@12*0.8:42 !prop
+black_hole DARKFX_ZONE=zone:60 !prop
+black_moon DARKFX_ZONE=front:200 !prop
+dimension_slash DARKFX_CAST=hide DARKFX_BURST=hide +slope@18*1.5:46 !prop
+dimension_slash_equinox DARKFX_CAST=hide DARKFX_BURST=hide +slope@48*2.4:46 !prop
+crescent_barrage DARK_SLASH_BLADE=hide DARKFX_BURST=hide +run@9:36
+@ food book_food
+glutton_s_banquet FOOD_MAW=hide FOOD_FX2=front:60 FOOD_FX3=burst
+fork_skewer FOOD_FX1=cast FOOD_FX3=burst
+mana_munch FOOD_FX1=cast*1.2 FOOD_FX3=burst*2.2
+midnight_feast FOOD_FX2=front:100 FOOD_FX3=burst
+silver_platter FOOD_FX2=front:100 FOOD_FX3=burst
+hearty_meal FOOD_FX2=front:40 FOOD_FX3=burst
+food_strike FOOD_FX1=cast*1.4 MAGIC_CIRCLE_EXPLOSION=burst*3
+carving_cleave FOOD_FX1=cast FOOD_FX3=frontburst
+pie_barrage FOOD_FX1=cast FOOD_FX3=burst*1.4
+rotten_feast FOOD_FX1=cast*1.4 FOOD_FX3=burst*1.5 FOOD_FX2=zone
+starving_rush FOOD_FX1=cast
+full_stomach FOOD_FX3=burst
+banquet_table FOOD_FX2=front FOOD_FX3=hide
+restoring_plate ELF_CIRCLE=front*3:30
+spice_burst FOOD_FX3=zone*3
+syrup_flood FOOD_FX2=zone!*3:80 MAGIC_CIRCLE=hide
+ultimate_food FOOD_FX2=hide FOOD_MAW=hide FOOD_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +burst~0*0.3125:60
+@ food book_cotton
+gluttons_banquet ANIME2_GRIMOIRE=hide FOOD_MAW=frontburst:40
+gourmets_bite ANIME2_GRIMOIRE=hide FOOD_MAW=frontburst:20
+@ storm book_storm
+downburst STORM_FX3=zone*3
+eye_of_the_storm STORM_FX2=zone MAGIC_CIRCLE=hide
+storm_maelstrom STORM_FX3=zone*3
+thunderhead_strike STORM_BOLT=zone MAGIC_CIRCLE_EXPLOSION=hide
+squall_front STORM_FX1=cast
+rain_curtain WIND_RING=zone
+thundercloud STORM_FX2=zone MAGIC_CIRCLE=hide
+tempest_ring STORM_FX3=zone*3
+storm_lance +cast@24>:16 !shot
+thunder_sphere +cast@24>:24 !shot
+gust_jab STORM_FX1=cast
+static_snap STORM_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@24>:26
+squall_step STORM_FX1=cast:16
+hailstone_volley STORM_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@20>:14
+tempest_barrage STORM_BOLT=zone
+ultimate_storm WATER_NEST=hide LIGHTNING_GOD=hide WIND_RING=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide +zone~s +burst~0:60
+@ explosion book_explosion
+delayed_charge EXPLOSION_FX3=burst*3:38 MAGIC_CIRCLE=zone*1.6:40
+chain_detonation EXPLOSION_FX2=zone:58 MAGIC_CIRCLE=hide
+megaton_crater EXPLOSION_FX3=burst*3:60 MAGIC_CIRCLE=hide
+burst_shot +cast@24>:34 !shot
+heat_sphere +cast@24>:44 !shot
+grand_explosion EXPLOSION_FX1=hide EXPLOSION_FX3=burst*3:50 +cast@30>:30
+cluster_bomb EXPLOSION_FX1=cast:11 MAGIC_CIRCLE_EXPLOSION=burst*5:24
+powder_burst EXPLOSION_FX1=cast:22
+flash_bang EXPLOSION_FX3=burst*3:30
+shockwave_ring EXPLOSION_FX3=burst*3:32
+blast_step EXPLOSION_FX1=cast:20
+blast_leap EXPLOSION_FX3=frontburst*3:34
+blast_ward SPIRIT_AURA=zone
+carpet_blast EXPLOSION_FX3=frontburst*3:28 +front@0:40
+volatile_ground EXPLOSION_FX2=zone:112 MAGIC_CIRCLE=hide
+ultimate_explosion FIRE_WILD=hide FLAME_EXPLOSION=hide FIRE_BURST=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide +front~s +frontburst~0:108
+@ dark book_dark
+abyssal_pit DARKFX_ZONE=zone:88 MAGIC_CIRCLE=hide
+black_star DARK_BLACK_HOLE=hide DARKFX_BURST=hide +cast@18*1.7:64
+eclipse_fall DARK_BLACK_MOON=zone*3:62
+shadow_embrace DARKFX_ZONE=front
+void_snare DARK_BLACK_HOLE=feet*1.5
+umbral_lance DARK_THRUST=hide DARKFX_BURST=hide +cast@24>:34
+midnight_wave DARK_SLASH_AVIDYA=hide +run@14:34
+devouring_shade DARK_BLACK_HOLE=hide +run@6:38
+black_crescent_moon DARK_SLASH_AVIDYA=hide DARK_SLASH_DIMENSION=hide DARK_BLACK_MOON=hide +run@22*3:46
+ultimate_dark DARKFX_ZONE=hide DARK_BLACK_MOON=hide DARKFX_BURST=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-40:110
+black_hole_collapse DARKFX_ZONE=zone:104 DARKFX_BURST=hide !prop
+@ gravity book_gravity
+demon_king GRAVITY_FX2=front:120 MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide
+evil_gods_pressure_craft GRAVITY_FX2=front:36 GRAVITY_FX1=cast:20 GRAVITY_FX3=burst !prop
+gravity_singularity GRAVITY_SINGULARITY=burst:60 MAGIC_CIRCLE_EXPLOSION=hide
+heavy_infighting GRAVITY_FX3=frontburst EARTH_SPIKES=hide MAGIC_CIRCLE=hide
+heavy_infighting_gladiator GRAVITY_FX3=frontburst:32! GRAVITY_FX1=hide MAGIC_CIRCLE=hide
+gravity_sphere GRAVITY_FX1=cast:20 GRAVITY_FX3=burst MAGIC_CIRCLE=hide !prop
+gravity_well GRAVITY_FX2=zone SPATIAL_RIFT=hide MAGIC_CIRCLE=hide
+crushing_weight GRAVITY_FX3=zone*2.6 EARTH_SPIKES=hide MAGIC_CIRCLE=hide
+lightened_step GRAVITY_FX2=front*1.6 MAGIC_CIRCLE=hide
+weighted_blows GRAVITY_FX3=frontburst MAGIC_CIRCLE=hide
+gravity_jab GRAVITY_FX1=cast MAGIC_CIRCLE=hide
+ground_slam GRAVITY_IMPACT=zone*3 MAGIC_CIRCLE=hide
+featherfall GRAVITY_AURA=zone:200 MAGIC_CIRCLE=hide
+pressure_lane GRAVITY_LANES=front:30 MAGIC_CIRCLE=hide
+inward_pull GRAVITY_WELL=zone*3 MAGIC_CIRCLE=hide
+anchor_weight GRAVITY_LANES=cast MAGIC_CIRCLE=hide
+weightless_burst GRAVITY_FX2=zone*3 MAGIC_CIRCLE=hide
+falling_weight GRAVITY_IMPACT=zone*3:30 MAGIC_CIRCLE=hide
+ultimate_gravity GRAVITY_WELL=front!:200 GRAVITY_SINGULARITY=frontburst! GRAVITY_IMPACT=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide
+@ curse book_curse
+withering_hex CURSE_FX1=hide CURSE_FX3=hide +slope@18>:48
+joyful_destructive_ash CURSE_FX1=hide CURSE_FX2=hide CURSE_FX3=hide +slope@21>:62
+effigy_curse CURSE_FX3=hide +slope@16>:52
+aufwachen_dachs CURSE_FX1=hide CURSE_FX3=hide +slope@16>:50
+curse_epidemic CURSE_FX2=front CURSE_FX1=hide CURSE_FX3=hide
+ash_absorbing_formation CURSE_FX1=hide +zone*12:100
+curse_workers_neighbor CURSE_FX1=hide +slope@18>:120
+sekke_poison_lizard CURSE_FX1=hide CURSE_FX3=hide +slope@22>:74
+dwelling_poison_cloud CURSE_FX3=hide CURSE_FX2=zone:160 +slope@16:36
+curse_strike CURSE_FX1=hide +slope@22>:30
+hex_needle CURSE_FX1=hide CURSE_FX3=hide +slope@24>:46
+wasting_touch CURSE_FX1=hide +slope@3>:48
+jinx CURSE_FX3=hide +slope@16>:62
+cursed_step CURSE_FX1=run:84 CURSE_FX2=hide
+hex_aegis CURSE_FX2=zone CURSE_FX3=hide
+plague_wind CURSE_FX1=hide +slope@8:44
+hex_swarm CURSE_FX1=hide +slope@16:62
+rotting_ground CURSE_FX2=zone*3:112! +slope@16:44 MAGIC_CIRCLE=hide
+ultimate_curse CURSE_FX2=hide CURSE_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
+@ mist book_mist
+mist_veil MIST_FX2=zone:30
+mist_step MIST_FX1=cast:18
+mist_prison MIST_FX3=zone*1.7
+steam_ball +cast@24>*1.3:28 !shot
+mist_doubles MIRROR_PANE=hide +zone*5:60
+mist_bullets MIST_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@20>*0.6:22
+concealing_fog MIST_FX2=zone MAGIC_CIRCLE=hide
+dew_needles MIST_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@20>*0.6:20
+rolling_fog MIST_FX1=cast:24
+chilling_haze MIST_FX2=zone:28
+vapor_lance MIST_FX1=cast:22
+morning_mist ELF_CIRCLE=front*3:50
+mist_ambush MIST_FX1=cast:22
+mist_cloak MIST_FX2=hide +front*1.6:44
+sea_of_fog MIST_FX2=zone MAGIC_CIRCLE=hide
+ultimate_mist SOUL_VORTEX=hide MIST_MAGIC=hide +front~s*0.9 +frontburst~0*0.5:60 +frontburst~10*0.3:40 +frontburst~20*0.3:40
+@ cotton book_cotton
+fluffy_sheep_cushion COTTON_SHEEP=front*3.333:70 SPIRIT_AURA=hide MAGIC_CIRCLE_EXPLOSION=hide
+cotton_ball_toss COTTON_SHEEP=cast:20 WIKI_MAGIC_BURST=burst:24
+lamb_charge COTTON_SHEEP=cast:24
+wool_volley COTTON_SHEEP=cast!:44
+cotton_spring COTTON_SHEEP=cast:30
+cotton_candy_snack COTTON_SHEEP=zone*3:44
+wool_wall EARTH_SPIKES=cast:160
+drowsy_wool_mist COTTON_SHEEP=zone*3:60
+warm_wool_blanket COTTON_SHEEP=zone*3:60
+sheep_stampede COTTON_SHEEP=cast:32
+cotton_meadow COTTON_SHEEP=zone*3
+sleepy_sheep_parade COTTON_SHEEP=cast!:72 MAGIC_CIRCLE_EXPLOSION=hide
+ultimate_cotton ELF_CIRCLE=hide COTTON_SHEEP=hide DREAM_TRANSITION=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +burst~0*0.3:60
+sleeping_sheep_strike !prop +run@18>:60
+sheep_cook !prop +zone~s:110
+sheep_bondage !prop +run@16>:100
+cotton_cloud !prop +zone~s:300
+@ world_tree book_world_tree
+mistilteinn_seed TREE_ROOTS=zone*1.5:60 TREE_DRAIN=cast
+root_bind TREE_ROOTS=front*1.5 TREE_DRAIN=cast
+magic_tree_descent TREE_ROOTS=front TREE_DRAIN=cast
+budding_of_yggdrasil TREE_ROOTS=front:140 TREE_DRAIN=cast
+william_magic_warding_ash TREE_CANOPY=zone*1.5 WORLD_TREE_FX2=hide TREE_ROOTS=hide
+william_great_tree_mistilteinn TREE_ROOTS=front:150 TREE_CANOPY=hide WORLD_TREE_FX1=hide TREE_DRAIN=cast
+william_mistilteinn_blade WORLD_TREE_FX1=cast:26 TREE_FX3=burst TREE_DRAIN=cast
+dracaena_formation WORLD_TREE_FX3=zone*3:60
+sapling_lance WORLD_TREE_FX1=cast WORLD_TREE_FX3=burst*2
+mana_root_sip TREE_DRAIN=cast:30
+mistilteinn_thorn_barrage WORLD_TREE_FX1=cast:24 MAGIC_CIRCLE_EXPLOSION=burst*4:24
+branch_sweep TREE_CANOPY=cast:22
+root_spring TREE_ROOTS=cast:30
+canopy_shelter TREE_CANOPY=zone*3:160
+heartroot_mending ELF_CIRCLE=front*3:56
+warding_root_net TREE_ROOTS=front*3:80
+living_root_wall EARTH_SPIKES=cast:160
+spirit_light_tree WORLD_TREE_FX2=front*3
+root_eruption TREE_ROOTS=zone*3:40
+mana_drinking_field TREE_DRAIN=zone*3:92
+world_tree_awakening WORLD_TREE_FX2=front*3:124
+ultimate_worldtree TREE_ROOTS=hide TREE_CANOPY=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:90
+@ time book_time
+chrono_stasis TIME_STASIS=burst*2
+grigora MAGIC_CIRCLE=zone*1.6 TIME_STASIS=burst*2
+acceleration TIME_ACCEL=zone:60
+reversal TIME_REWIND=zone
+stolen_time WIND_SLASH=cast
+chrono_anastasis TIME_CLOCK=zone
+hourglass_step TIME_REWIND=cast
+future_sight TIME_ACCEL=zone:160
+pendulum_ward TIME_CLOCK=zone*1.43
+age_breaker TIME_REWIND=cast
+moment_reprise TIME_REWIND=zone*2.73
+hourglass_storm TIME_CLOCK=zone LIGHTNING_SPEAR=zone
+stopwatch_strike TIME_REWIND=zone
+borrowed_second TIME_ACCEL=zone:40
+frozen_instant TIME_STASIS=burst*0.715
+dial_back TIME_REWIND=zone*3
+slow_hour TIME_CLOCK=zone*1.43
+chrono_anastasis_ward TIME_ACCEL=zone TIME_REWIND=burst
+@ bubble book_bubble
+bubble_strike BUBBLE_FX1=cast:20 MAGIC_CIRCLE_EXPLOSION=hide
+bubble_barrage BUBBLE_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@20>*0.6:24
+bubble_trap BUBBLE_FX1=cast:12 BUBBLE_FX2=zone BUBBLE_FX3=burst:22
+bubble_burst BUBBLE_FX2=zone:16 BUBBLE_FX3=burst
+bubble_ride BUBBLE_FX3=burst:22 BUBBLE_FX1=cast:16 +front:60
+bubble_barrier BUBBLE_FX2=front BUBBLE_FX3=burst
+foam_blind BUBBLE_FX1=cast:30
+bubble_skin BUBBLE_FX3=burst:30
+bubble_refresher BUBBLE_FX2=front BUBBLE_FX3=hide
+bubble_mines BUBBLE_FX2=zone BUBBLE_FX3=burst
+great_bubble BUBBLE_FX2=zone! BUBBLE_FX3=burst +cast@20:18
+rainbow_cocoon BUBBLE_FX2=zone BUBBLE_FX3=burst
+soap_slide BUBBLE_FX1=cast:30
+bubble_whirl BUBBLE_FX2=zone*3
+bubble_bath ELF_CIRCLE=zone*3:40
+ultimate_bubble BUBBLE_FX2=hide BUBBLE_FX3=hide +zone~s +burst~0*0.3:60 +zone~10*0.4667:40 +zone~20*0.4667:40
+@ magma book_magma
+magma_bullet +cast@28>:26 !shot
+magma_pool MAGMA_FX2=zone MAGIC_CIRCLE=hide
+eruption MAGMA_FX3=hide +run@10:36
+lava_lance +cast@40>:28 !shot
+volcanic_bomb MAGMA_FX1=hide MAGMA_FX3=hide +cast@28>:40
+ember_splash MAGMA_FX1=cast:26
+lava_whip MAGMA_FX1=cast:28
+molten_stride MAGMA_FX1=cast:26
+magma_geyser MAGMA_FX3=zone*3:42
+slag_shower MAGMA_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@24>*0.6:28
+molten_fist MAGMA_FX1=cast:26
+lava_flow MAGMA_FX3=hide +run@14:46
+pyroclastic_surge MAGMA_FX1=hide +run@9:32
+supervolcano MAGMA_FX3=zone*3:46
+obsidian_crust SPIRIT_AURA=zone
+ultimate_magma EARTHFAM_ZONE=hide FIRE_PILLAR=hide FLAME_EXPLOSION=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:60
+@ slash book_slash
+rending_cut SLASH_WAVE=hide MAGIC_CIRCLE=hide +run@4>:20
+razor_flurry SLASH_FX2=hide MAGIC_CIRCLE=hide +run@3>:26
+lunatic_slash !prop SLASH_FX1=hide SLASH_FX2=hide MAGIC_CIRCLE=hide +run@10>:40
+ripper_dash !prop SLASH_FX1=hide +run@10:28 +run@10>*0.5:26
+adaptive_edge SLASH_FX1=cast:28 SLASH_FX3=hide MAGIC_CIRCLE=hide
+slash_wave !prop SLASH_FX1=hide +run@24>:32
+cross_slash SLASH_WAVE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@20>:32
+crescent_salvo SLASH_WAVE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@20>:34
+severing_line SLASH_WAVE=hide MAGIC_CIRCLE=hide +run@14:28 +run@14>*0.5:26
+blade_cyclone SLASH_FX3=hide MAGIC_CIRCLE=hide +run@5>:28
+hamstring_cut SLASH_WAVE=hide SLASH_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24>:34
+reaper_field SLASH_FX2=front:66 MAGIC_CIRCLE=hide
+final_slash SLASH_WAVE=hide MAGIC_CIRCLE=hide +run@20:44 +run@20>*0.5:26
+death_scythe !prop SLASH_FX2=hide SLASH_FX3=hide MAGIC_CIRCLE=hide +run@7>:38
+ultimate_slash SLASH_FX2=hide SLASH_FX3=hide SLASH_SCYTHE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-140:196
+forearm_blades SLASH_FX3=hide +front:22
+edge_guard SLASH_BLADES=hide MAGIC_CIRCLE=hide +front:120
+parrying_blades SLASH_FX2=hide MAGIC_CIRCLE=hide +front:60
+@ slash book_sword
+ripper_cut SWORD_FX1=hide MAGIC_CIRCLE=hide +run@7>:34
+@ sword book_sword
+flying_blade SWORD_FX1=hide MAGIC_CIRCLE=hide +run@16:34 +run@16>*0.5:26
+thousand_swords SWORD_FX1=hide SWORD_FX2=hide MAGIC_CIRCLE=hide +run@18:42 +run@18>*0.5:26
+blade_domain SWORD_FX1=hide SWORD_FX3=hide MAGIC_CIRCLE=hide +run@28:48 +run@28>*0.5:26
+sovereign_blade LIGHT_BLADE=hide MAGIC_CIRCLE=hide +run@20:38 +run@20>*0.5:26
+blade_flurry SWORD_FX1=hide MAGIC_CIRCLE=hide +run@4>:26
+sword_step SWORD_FX1=hide MAGIC_CIRCLE=hide +run@6:28 +run@6>*0.5:26
+crescent_wave SWORD_FX1=hide SWORD_FX3=hide MAGIC_CIRCLE=hide +run@24>:34
+rising_cleave SWORD_FX1=hide MAGIC_CIRCLE=hide +run@4.5>:26
+light_edge LIGHT_BLADE=hide MAGIC_CIRCLE=hide +cast@24>:30
+light_thrust LIGHT_BLADE=hide MAGIC_CIRCLE=hide +cast@9:18 +cast@9>*0.5:20
+blade_ward WEAPON_CONSTRUCTS=hide MAGIC_CIRCLE=hide +zone:200
+sword_storm SWORD_FX2=hide WEAPON_CONSTRUCTS=hide MAGIC_CIRCLE=hide +zone*5:108
+skyfall_blades SWORD_FX3=hide KOTO_SWORDS=hide MAGIC_CIRCLE=hide +zone@24*3:62
+summon_demon_dweller MAGIC_CIRCLE=hide +front:26
+summon_demon_destroyer MAGIC_CIRCLE=hide +front:26
+ultimate_sword WEAPON_CONSTRUCTS=hide KOTO_SWORDS=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-150:226
+@ star book_star
+star_shot STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+starfall STAR_MAGIC=zone*3 MAGIC_CIRCLE=hide
+constellation STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+comet STAR_MAGIC=cast!
+star_shield SPIRIT_AURA=hide +zone:200
+supernova STAR_MAGIC=zone*3
+twinkle_dart STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+star_beam STAR_MAGIC=cast
+star_chain STAR_MAGIC=cast
+orbit_barrage STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+stardust_field STAR_MAGIC=zone*3 MAGIC_CIRCLE=hide
+ultimate_star BORN_NOVA=hide STAR_MAGIC=hide LIGHT_FLARE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:60
+meteor_swarm !prop STAR_MAGIC=hide MAGIC_CIRCLE_EXPLOSION=hide +zone@24*2.6:70
+star_seed STAR_NODE=cast
+star_conjunction STAR_CONJ=cast STAR_MAGIC=cast
+quartile_scutum !prop STAR_LINK=hide +frontburst~s
+quintile_atrum_scutum !prop STAR_LINK=hide +frontburst~s
+quartile_hasta STAR_LINK=cast:9 STAR_LANCE=cast:24 MAGIC_CIRCLE_EXPLOSION=hide
+quintile_atrum_hasta STAR_LINK=cast:9 STAR_LANCE=cast:24 MAGIC_CIRCLE_EXPLOSION=hide
+quartile_flagellum STAR_WHIP=cast:22 STAR_MAGIC=cast MAGIC_CIRCLE_EXPLOSION=hide
+quintile_atrum_flagellum STAR_WHIP=cast:22 MAGIC_CIRCLE_EXPLOSION=hide
+never_never_land STAR_MAGIC=zone*3.1:100
+black_neverland STAR_DOME=zone*2
+@ shadow book_shadow
+shadow_needles THREAD_LINE=hide +cast@20>:14
+grasping_hands SHADOW_POOL=zone +burst:20
+shadow_slip SHADOW_UNITE=cast:16
+umbral_shroud SHADOW_UNITE=zone
+doppelganger SHADOW_POOL=cast:20
+shadow_eruption SHADOW_POOL=zone
+veil_of_night DARKFX_BURST=cast:26
+shadow_double MIRROR_PANE=burst
+shadow_realm SHADOW_POOL=zone
+endless_night DARKFX_ZONE=zone MAGIC_CIRCLE=hide +burst:20
+shadow_prison SHADOW_POOL=zone +burst:20
+ultimate_shadow SHADOW_POOL=hide SHADOW_UNITE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~-40:110
+shadow_step SHADOW_POOL=zone
+shadow_travel SHADOW_POOL=zone
+shadow_bind SHADOW_POOL=zone
+heavens_shadow_second_sight SHADOW_POOL=zone*3:60
+walpurgis_night MAGIC_CIRCLE=hide SHADOW_UNITE=hide +zone*8:100
+dark_hunting_ground SHADOW_POOL=zone DARKFX_ZONE=hide SHADOW_UNITE=hide
+atonement_monument SHADOW_POOL=zone DARKFX_BURST=hide SHADOW_UNITE=burst
+unite_canis SHADOW_UNITE=zone:118
+unite_equus SHADOW_UNITE=zone:118
+unite_felis SHADOW_UNITE=zone:118
+unite_gallus SHADOW_UNITE=zone:118
+unite_canis_felis SHADOW_UNITE=zone:118
+unite_canis_equus SHADOW_UNITE=zone:118
+unite_gallus_call SHADOW_UNITE=burst*2 SHADOW_POOL=zone
+@ demon_fire book_demon_fire
+demon_fire_strike DEMON_FIRE_FX1=cast:16 MAGIC_CIRCLE_EXPLOSION=burst
+black_flame_bullets DEMON_FIRE_FX1=cast DEMON_FIRE_FX3=burst
+soul_scorch DEMON_FIRE_FX1=cast:18 DEMON_FIRE_FX3=frontburst:30
+ignition_blast DEMON_FIRE_FX1=cast DEMON_FIRE_FX3=burst*1.1
+black_flame_pillar DEMON_FIRE_FX2=zone:44 DEMON_FIRE_FX1=hide DEMON_FIRE_FX3=hide
+hellfire_wave DEMON_FIRE_FX1=cast:24 DEMON_FIRE_FX3=hide
+flame_step DEMON_FIRE_FX1=cast:16 DEMON_FIRE_FX2=zone*1.2
+flame_body DEMON_FIRE_FX3=burst DEMON_FIRE_FX2=zone*1.2
+black_flame_twister DEMON_FIRE_FX2=zone DEMON_FIRE_FX3=hide
+black_flame_veil DEMON_FIRE_FX2=zone
+demon_fire_apocalypse DEMON_FIRE_FX2=zone:80 DEMON_FIRE_FX1=hide DEMON_FIRE_FX3=burst
+cinder_rebirth DEMON_FIRE_FX2=zone:44 DEMON_FIRE_FX3=frontburst:40
+cinder_lash DEMON_FIRE_FX1=cast:18
+soul_brand DEMON_FIRE_FX1=cast DEMON_FIRE_FX3=burst*1.2:26
+inferno_gate DEMON_FIRE_FX2=front*3!:104 MAGIC_CIRCLE=hide
+ultimate_demonfire DEMON_FIRE_FX2=hide DEMON_FIRE_FX3=hide +front~s:262
+@ chain book_chain
+chain_strike CHAIN_FX1=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@22:26
+chain_whip CHAIN_FX1=cast:20
+scorpio_chain CHAIN_FX1=cast:20 CHAIN_FX3=burst*1.5:26
+pitless_viper CHAIN_FX1=cast:14 CHAIN_FX3=burst*1.3:26
+kunai_chains CHAIN_FX1=cast:24! MAGIC_CIRCLE_EXPLOSION=hide
+heavy_chain CHAIN_FX1=cast:14 CHAIN_FX3=zone*2.7:32
+grapple_chain CHAIN_FX1=cast:18 CHAIN_FX3=burst*1.5:18
+chain_aegis CHAIN_FX2=zone
+chain_armament CHAIN_FX3=zone
+chain_cage CHAIN_FX2=zone
+iron_chain_formation CHAIN_FX1=cast:18! CHAIN_FX2=zone CHAIN_FX3=hide
+chain_reckoning CHAIN_FX2=zone CHAIN_FX1=cast:20 CHAIN_FX3=burst*1.25:24
+chain_hook_throw CHAIN_FX1=hide CHAIN_FX3=hide +cast@24>:30
+chain_whirl CHAIN_FX3=zone*3:30
+chain_downpour CHAIN_FX2=zone MAGIC_CIRCLE=hide
+ultimate_chain CHAIN_FX2=hide CHAIN_FX3=hide +zone~s:250
+@ sand book_sand
+sand_spear +cast@24>:24 !shot
+sandstorm SAND_FX2=zone MAGIC_CIRCLE=hide
+quicksand_tomb SAND_FX3=zone
+sand_blast SAND_FX1=cast:18
+desert_coffin SAND_FX3=front*3:70
+sand_bullets SAND_FX1=cast!*1.67:16 MAGIC_CIRCLE_EXPLOSION=burst*3
+dust_veil SAND_FX2=zone
+dune_step SAND_FX1=cast:26
+sand_whip SAND_FX1=cast:24
+sand_wall SAND_FX2=front:190
+sand_mirage SAND_FX2=frontburst*0.333:62
+scouring_sand SAND_FX1=cast:24
+sinking_dune SAND_FX2=zone MAGIC_CIRCLE=hide
+sand_cyclone SAND_FX2=zone:60
+dune_collapse SAND_FX3=zone*3:50
+ultimate_sand ASH_FORMATION=hide SAND_MAGIC=hide SAND_FX1=hide SAND_FX2=hide SAND_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
+@ beast book_beast
+bear_claw BEAST_FX1=hide BEAST_FX3=hide +slope@3.6:20
+holy_howling BEAST_FX2=hide +slope@10:30
+cheetah_charge BEAST_FX2=cast:22 BEAST_FX1=hide +zone:62
+holy_hunting BEAST_FX1=cast:24
+bogeyman BEAST_FX3=front*3:32
+lions_roar WIND_RING=hide +slope@6:26
+beast_charge WIND_SLASH=cast:20
+beast_form SPIRIT_AURA=burst
+feral_claws WIND_SLASH=cast:18
+pack_hunt WEAPON_CONSTRUCTS=burst
+tiger_pounce BEAST_FX3=front*3.5:+10
+hawk_eye BEAST_FX1=front*3:40 +burst:40
+spirit_beast_summon BEAST_FX3=front*2:30
+primal_beast_form BEAST_FX3=burst:34
+ultimate_beast BEAST_FX2=hide BEAST_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
+# when the owner says yes: rhinoceros_armor BEAST_FX1=hide BEAST_FX3=hide
+@ bone book_bone
+ossuary BONE_FX2=front*6:46! !prop
+demon_sword_dainsleif BONE_FX2=hide +cast@5:44 !prop
+spatial_rupture BONE_FX3=burst*2:16 !prop
+bone_spear BONE_FX1=hide BONE_FX3=burst*3:20 +cast@3:30
+bone_armor WEAPON_CONSTRUCTS=front
+rib_cage BONE_FX2=feet*1.9
+bone_rain BONE_FX1=zone*3:80! MAGIC_CIRCLE=hide
+bone_sprout BONE_FX2=hide +slope@6:30
+bone_blade BONE_FX1=hide +cast@3.5:22
+branching_bone BONE_FX1=hide +cast@14>:26
+bone_thicket BONE_FX2=front*3:70! MAGIC_CIRCLE=hide
+bone_extension BONE_FX1=hide +cast@14:26
+bone_wall BONE_FX2=front:170
+splinter_burst BONE_FX3=zone*3:26
+bone_regrowth BONE_FX2=hide +burst:40
+bone_forest BONE_FX2=zone*3:110! MAGIC_CIRCLE=hide
+bone_cage BONE_FX2=front*3:100
+thousand_bone_grave BONE_FX3=zone*3:112! MAGIC_CIRCLE=hide
+ultimate_bone BONE_FX2=hide BONE_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
+@ transmutation book_transmutation
+iron_spikes TRANSMUTATION_FX2=hide TRANSMUTATION_FX1=hide !prop
+magic_convert TRANSMUTATION_FX2=hide TRANSMUTATION_FX1=cast:40 TRANSMUTATION_FX3=burst*2:40
+quagmire TRANSMUTATION_FX2=zone*1.5 TRANSMUTATION_FX3=hide
+grand_transmutation TRANSMUTATION_FX2=zone*1.5:60 TRANSMUTATION_FX3=hide
+alchemic_blades TRANSMUTATION_FX3=burst*1.5:32
+flowering TRANSMUTATION_FX2=zone*2.25:78 TRANSMUTATION_FX3=hide +run@3:30
+transmuted_sentinel TRANSMUTATION_FX2=zone*1.5:50 TRANSMUTATION_FX3=burst*2
+transformation_guise ALCHEMY_CIRCLE=hide TRANSMUTATION_FX1=hide MAGIC_CIRCLE_EXPLOSION=frontburst:34
+alchemic_copper_bolts TRANSMUTATION_FX1=cast*1.5 TRANSMUTATION_FX3=burst*2
+alchemic_sand_shower TRANSMUTATION_FX1=cast:22
+alchemic_rubber_spring TRANSMUTATION_FX2=front*1.8:26
+alchemic_lead_weights TRANSMUTATION_FX1=cast
+alchemic_brass_whips TRANSMUTATION_FX1=cast:24
+alchemic_salt_flats MAGIC_CIRCLE=hide TRANSMUTATION_FX2=zone*1.5
+alchemic_iron_rain MAGIC_CIRCLE=hide TRANSMUTATION_FX2=zone*1.5
+living_statue TRANSMUTATION_FX2=zone*1.667:80 TRANSMUTATION_FX3=burst*2:60
+ultimate_transmutation TRANSMUTATION_FX2=hide TRANSMUTATION_FX3=hide ALCHEMY_CIRCLE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s:272
+@ recombination book_recombination
+mana_corkscrew RECOMBINATION_FX1=hide +cast@20:26 !prop
+bulwark RECOMBINATION_FX2=zone*1.5:200 !prop
+room_swap RECOMBINATION_FX3=zone*2 !prop
+raging_black_bull RECOMBINATION_FX2=front*1.5 RECOMBINATION_FX3=burst
+room_rebuild RECOMBINATION_FX2=zone*1.5:90 RECOMBINATION_FX3=burst !prop
+plank_snare RECOMBINATION_FX2=zone RECOMBINATION_FX3=burst !prop
+mana_rocket_punch RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=hide !prop
+mini_bull RECOMBINE_CONSTRUCT=hide RECOMBINATION_FX1=cast:30 EARTH_SPIKES=hide !prop
+house_door_slam RECOMBINATION_FX3=cast
+house_plank_volley RECOMBINATION_FX1=cast
+house_stair_leap RECOMBINATION_FX2=front*2:30
+house_chimney_cannon RECOMBINATION_FX1=cast
+house_trapdoor RECOMBINATION_FX2=zone*3
+house_scaffold_span RECOMBINATION_FX2=zone*2.5
+house_roof_slam RECOMBINATION_FX3=zone*3
+house_hallway_maze RECOMBINATION_FX2=zone*3:84!
+house_collapse RECOMBINATION_FX2=zone*1.5:36 RECOMBINATION_FX1=hide RECOMBINATION_FX3=burst
+ultimate_recombination RECOMBINATION_FX2=hide RECOMBINATION_FX3=hide RECOMBINE_CONSTRUCT=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:262
+@ plant book_plant
+mimosa_flower_princess_utopia PLANT_FX2=zone PLANT_FX3=hide TREE_FX2=hide LIGHT_FLARE=hide
+mimosa_magic_flower_cannon PLANT_FX1=cast:40 PLANT_FX3=burst:34 PLANT_FX2=hide LIGHT_FLARE=hide
+mimosa_dream_healing_cradle PLANT_FX1=cast PLANT_FX3=frontburst PLANT_FX2=hide
+guidepost PLANT_FX1=cast:46 PLANT_FX3=burst:54 PLANT_FX2=hide
+princess_healing_flower_garden PLANT_FX2=zone
+hundred_flowers PLANT_FX2=zone
+seed_bloom PLANT_FX1=hide PLANT_FX3=burst:30 PLANT_FX2=hide +cast@40>*0.9:28
+healing_bloom !prop PLANT_FX1=cast:22 PLANT_FX2=zone
+flower_sprite !prop PLANT_FX3=frontburst PLANT_FX2=hide +zone:600
+ivy_barrier PLANT_FX2=front:240
+petal_storm PLANT_FX2=zone
+magic_flower_bullet PLANT_FX1=hide PLANT_FX3=burst:32 PLANT_FX2=hide +cast@38>*0.9:28
+pollen_puff PLANT_FX3=cast:44 PLANT_FX2=hide
+bloom_leap PLANT_FX3=burst:+14 PLANT_FX2=hide +run@5:26
+sunflower_beam PLANT_FX1=cast:46 PLANT_FX2=hide
+wisteria_ward PLANT_FX3=hide PLANT_FX2=hide +zone@0.1*5:110
+lullaby_blossom PLANT_FX2=zone +cast@16>:40
+ultimate_plant PLANT_FX2=hide PLANT_FX3=hide +front~s:282
+mimosa_princess_healing_robe PLANT_FX1=cast:40 PLANT_FX3=burst:160 PLANT_FX2=hide
+blossom_dress PLANT_FX3=burst:34
+@ briar book_briar
+briar_strike BLOOM_STRIKE=cast:+20 MAGIC_CIRCLE_EXPLOSION=burst*1.5:20
+thorn_lash BLOOM_LASH=cast:26
+creeping_vines BLOOM_VINES=cast*0.9:74 +zone@18*3.2:74 +run@2:74
+bleeding_thorn_wall BLOOM_WALL=front*3.5
+rose_scent BLOOM_SCENT=zone:84
+thorn_reflect BLOOM_COAT=zone
+briar_leap BLOOM_LEAP=cast BLOOM_LAND=zone*3.2:32
+briar_garden BLOOM_GARDEN=zone +run@20:40
+corpse_hunting_briar_tree BLOOM_VINES=cast BLOOM_TREE=zone*3
+rose_garden_bloom BLOOM_ROSES=zone
+blue_rose_paradise BLUE_ROSE_PARADISE=zone*0.667 +run@22:40
+scarlet_braided_spear BLOOM_SPEAR=hide +cast@30>:34
+thorn_spike_row BLOOM_SPIKES=cast
+thorn_javelin BLOOM_JAVELIN=cast MAGIC_CIRCLE_EXPLOSION=hide
+bramble_cage BLOOM_CAGE=zone +run@16:40
+briar_whirl BLOOM_WHIRL=burst
+healing_rose BLOOM_HEAL=zone
+wild_rose_thicket BLOOM_THICKET=zone +run@24:40
+queen_of_briars BLOOM_QUEEN=burst:1200 BLOOM_LASH=cast
+ultimate_briar BRIAR_FX2=hide BRIAR_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:262
+@ demon_ice book_demon_ice
+demon_ice_strike DEMON_ICE_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst*2.6
+demon_ice_shards DEMON_ICE_FX1=cast!:16 MAGIC_CIRCLE_EXPLOSION=burst*3
+demon_ice_lance DEMON_ICE_FX1=cast:18 DEMON_ICE_FX3=frontburst
+demon_ice_wave DEMON_ICE_FX1=cast:24 DEMON_ICE_FX3=hide
+demon_ice_soul DEMON_ICE_FX1=cast:14 DEMON_ICE_FX2=zone DEMON_ICE_FX3=burst
+demon_ice_shatter DEMON_ICE_FX3=burst:28
+demon_ice_wall DEMON_ICE_FX2=front:200 DEMON_ICE_FX3=hide
+demon_ice_slide DEMON_ICE_FX1=cast:36 DEMON_ICE_FX2=zone*1.4 DEMON_ICE_FX3=frontburst
+demon_ice_body DEMON_ICE_FX2=burst DEMON_ICE_FX3=hide
+demon_ice_blizzard DEMON_ICE_FX2=zone DEMON_ICE_FX3=hide
+demon_ice_zero DEMON_ICE_FX2=zone DEMON_ICE_FX3=burst
+demon_ice_winter DEMON_ICE_FX2=zone DEMON_ICE_FX3=hide
+demon_ice_fangs DEMON_ICE_FX1=cast!:18 MAGIC_CIRCLE_EXPLOSION=frontburst*3
+demon_ice_chains DEMON_ICE_FX2=cast
+demon_ice_comet DEMON_ICE_FX1=zone*3:30 DEMON_ICE_FX3=burst
+ultimate_demonice DEMON_ICE_FX2=hide DEMON_ICE_FX3=hide +front~s:272
+@ glass book_glass
+glass_strike GLASS_FX1=cast MAGIC_CIRCLE_EXPLOSION=frontburst:18
+shard_volley GLASS_FX1=cast GLASS_FX3=frontburst:14
+glass_lance GLASS_FX1=cast GLASS_FX3=frontburst:20
+verre_epee GLASS_FX3=frontburst GLASS_FX2=zone
+pane_step GLASS_FX1=cast:20 GLASS_FX3=burst*0.5:16
+verre_detection GLASS_FX2=zone GLASS_FX1=hide GLASS_FX3=burst +run@4:18
+prism_barrier GLASS_FX2=zone GLASS_FX3=burst
+glass_shatter GLASS_FX2=zone:28 GLASS_FX3=burst +run@4:18
+shard_rain GLASS_FX2=zone GLASS_FX1=hide GLASS_FX3=hide +run@4:18
+verre_fleur GLASS_FX2=zone GLASS_FX3=hide +run@4:18
+le_chateau_de_verre GLASS_FX2=front GLASS_FX3=hide +run@4:18
+crystal_carapace GLASS_FX2=zone GLASS_FX3=hide
+lens_flare GLASS_FX3=frontburst
+glass_wall EARTH_SPIKES=cast:160
+stained_glass_field GLASS_FX2=front MAGIC_CIRCLE=hide +run@4:18
+ultimate_glass GLASS_FX2=hide GLASS_FX3=hide +front~s:232
+@ sound book_sound
+attribute_bolt SOUND_FX1=hide SOUND_FX3=frontburst*1.5:18 +cast@24:10
+attribute_cut SOUND_FX1=cast
+attribute_field SOUND_FX1=hide SOUND_FX2=zone
+attribute_domain SOUND_FX1=hide SOUND_FX3=zone*2.3
+attribute_guard SOUND_FX1=hide SOUND_FX2=hide +zone:180
+sound_speaker SOUND_FX1=hide SOUND_FX3=front
+sound_silence SOUND_FX1=hide SOUND_FX2=zone:80
+sound_resonance SOUND_FX1=hide SOUND_FX3=zone*1.3:20
+sound_boom SOUND_FX1=cast SOUND_FX3=zone
+tuning_fork_strike SOUND_FX1=hide SOUND_FX3=burst*1.6 +cast@24:24
+piercing_shriek SOUND_FX1=cast
+sonic_echolocation SOUND_FX1=hide SOUND_FX2=zone*6:42
+bass_drop SOUND_FX1=hide SOUND_FX3=zone*3
+subsonic_lance SOUND_FX1=cast
+sound_barrier SOUND_FX1=hide SOUND_FX3=hide +zone*4.5:60
+ultimate_sound SOUND_FX2=hide SOUND_FX3=hide +zone~s:200
+@ water book_water
+sea_dragons_nest WATERFX_ZONE=zone
+waterball +cast@24>:45 !shot
+cradle WATERFX_ZONE=zone
+torrent WATERFX_CAST=hide WATERFX_BURST=hide +run@9*1.1:30
+point_blank_roar WATER_DRAGON=cast FX_WATER_CRASH=hide WATER_BURST=burst:+8
+sea_dragon_god_vortex WATERFX_ZONE=zone*3
+sea_dragon_god_tail WATER_BURST=hide +run@7*1.1:30
+holy_water_assassination_bullet WATER_JAVELIN=cast*1.4:16 WATER_BURST=burst:20
+cascade_destroyer WATER_JAVELIN=cast*1.6:26 WATER_SPLASH=burst*1.6
+aqua_curtain WATER_CRADLE=hide WATER_RING=hide +zone*3.5:80
+riptide_undertow WATERFX_CAST=hide +run@16>:60
+riptide_dash WATERFX_CAST=cast:26
+tidal_geyser WATERFX_BURST=burst
+ultimate_water MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide WATERFX_ZONE=hide WATER_BURST=hide WATERFX_BURST=burst +zone~s +burst~0*0.3333:60
+roar WATERFX_CAST=cast WATERFX_BURST=burst !prop
+sea_dragons_wrath WATERFX_CAST=cast WATERFX_BURST=burst !prop
+tide_lance WATERFX_CAST=cast:30 WATERFX_BURST=burst !prop
+aqua_javelin WATERFX_CAST=cast:22 WATERFX_BURST=burst !prop
+@ spatial book_spatial
+fallen_angel_gate SPACE_PORTAL=cast !prop
+langris_archangel_crash SPACE_CRACK=cast SPACE_TEAR=hide SPATIAL_FX1=hide
+fallen_angel_wingbeat SPACE_PORTAL=cast SPACE_RINGGATE=burst SPACE_CRACK=hide
+door_of_fate SPACE_PORTAL=cast !prop
+langris_archangel_annihilation SPACE_CRACK=cast SPACE_SHATTER=burst SPACE_RINGGATE=hide
+langris_spatial_auto_guard SPATIAL_FX2=zone SPACE_RINGGATE=hide SPACE_CUBE=hide
+archangel_shootdown SPATIAL_FX1=hide +cast@38>*0.9:24 SPATIAL_FX2=burst
+archangel_destruction SPATIAL_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst
+blackout SPATIAL_RIFT=cast!
+myriad_black SPATIAL_FX1=cast !shot !prop
+domination SPATIAL_RIFT=burst
+gate_strike SPATIAL_FX1=cast SPATIAL_FX3=burst !prop
+gate_swap SPATIAL_FX3=cast! !prop
+rift_step SPATIAL_RIFT=cast:26
+rift_burst SPATIAL_FX3=burst
+unopening_red_room SPACE_CUBE=zone SPATIAL_FX2=hide !prop
+crevice_men SPATIAL_FX1=cast
+different_dimension_sphere SPATIAL_FX2=zone
+ultimate_spatial SPACE_CRACK=hide SPACE_SHATTER=hide MAGIC_CIRCLE_EXPLOSION=hide MAGIC_CIRCLE=hide +zone~s*0.6667 +zone~0:60
+@ mercury book_mercury
+silver_blade MERCURY_FX1=cast:24 MERCURY_FX3=burst:14 +cast@14*2:8 !prop
+mercury_rain MERCURY_FX2=zone*1.5:70 MERCURY_DOME=hide MERCURY_FX1=cast MERCURY_FX3=burst*3
+silver_eagle MERCURY_FX3=burst +run@28:34 !prop
+silver_bullet MERCURY_FX1=cast:14 MERCURY_FX3=burst:12 +cast@22*2:7
+silver_spear MERCURY_FX1=cast:24 MERCURY_FX3=burst:14 +cast@14*2:8 !prop
+silver_star_of_execution MERCURY_FX2=zone*1.5 MERCURY_FX1=cast MERCURY_FX3=burst !prop
+quicksilver_pool MAGIC_CIRCLE=hide MERCURY_FX2=zone*1.5
+silver_needles MERCURY_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst +cast@20*2:3
+mercury_whip MERCURY_FX1=cast:20
+silver_skate MERCURY_FX1=cast:24
+silver_dome MERCURY_DOME=zone:120
+silver_shackles MERCURY_FX1=cast:+11
+silver_wave MERCURY_FX3=hide +cast@8:22
+toxic_quicksilver MERCURY_FX1=hide +cast@38>:20 MERCURY_FX3=burst:40
+liquid_metal_tide MERCURY_FX1=cast:28
+mercury_vortex MAGIC_CIRCLE=hide MERCURY_FX2=zone*2.5:36
+silver_wing_barrage MERCURY_SPEAR=cast:22 MAGIC_CIRCLE_EXPLOSION=burst +cast@20*2:12
+ultimate_mercury MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide MERCURY_FX2=hide MERCURY_FX3=hide MERCURY_DOME=hide +zone~s +zone~0:78
+@ ash book_ash
+ash_bullets ASH_FX1=cast ASH_FX3=burst
+ash_snare_trap ASH_FORMATION=zone:40 ASH_FX2=hide ASH_FX3=zone:80
+counter_trap_magic ASH_FORMATION=zone*2.222:60 ASH_FX2=hide ASH_FX3=hide FX_SPIRIT_NOVA=cast*1.875:28
+pitfall_trap ASH_FX2=zone*1.818:40 ASH_FX3=zone*1.786:80 MAGIC_CIRCLE_EXPLOSION=hide
+mine_trap ASH_FX2=zone*1.636:40 ASH_FX3=zone*2.5:30 MAGIC_CIRCLE_EXPLOSION=hide
+ash_absorbing_formation ASH_FX2=zone*1.5
+revelation_of_the_cowardly ASH_FX3=zone*32:44
+ash_lash ASH_FX1=cast
+ash_step ASH_FX1=cast:22
+ash_barricade EARTH_SPIKES=front*1.25:160
+ash_sentinels MAGIC_CIRCLE=hide ASH_FX3=hide +zone*3.5:100
+ash_storm ASH_FX3=zone*3
+ash_cloud ASH_FX2=zone*1.5
+cinder_rain ASH_FX1=cast:26 MAGIC_CIRCLE_EXPLOSION=burst:20
+smothering_ash ASH_FX1=cast:20
+smoldering_ground MAGIC_CIRCLE=zone*1.6 ASH_FX2=hide
+cursed_ash ASH_FX1=cast ASH_FX3=zone*2.222
+ash_shroud ASH_FX3=zone*2:74
+ultimate_ash ASH_FX2=hide ASH_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s +front~0:60
+@ steel book_steel
+klaus_piercing_lance WEAPON_CONSTRUCTS=hide STEEL_FX1=hide THREAD_LINE=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@29:48
+klaus_spiral_lance WEAPON_CONSTRUCTS=hide STEEL_FX1=hide THREAD_LINE=hide WIND_GALE=hide EARTH_SPIKES=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@22:46
+klaus_castle_wall STEEL_FX2=zone:+28 WEAPON_CONSTRUCTS=zone:+28 MAGIC_CIRCLE=hide
+klaus_thunder_arrow LIGHTNING_SPEAR=hide STEEL_FX1=hide THREAD_LINE=hide FX_LIGHTNING_ARC=hide LIGHTNINGFX_BURST=hide MAGIC_CIRCLE=hide +run@40:44
+returning_lance STEEL_FX1=hide THREAD_LINE=hide MAGIC_CIRCLE=hide +run@16:40
+steel_chariot STEEL_FX1=hide EARTHFAM_CAST=hide MAGIC_CIRCLE=hide +run@12:44
+iron_maiden STEEL_FX3=zone:+20 WEAPON_CONSTRUCTS=zone:+20 MAGIC_CIRCLE=hide
+steel_shot STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide THREAD_LINE=hide +cast@24>:24
+obsidian_shot MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +cast@30>:34 !shot
+steel_spikes STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTH_SPIKES=hide +run@10:42
+steel_needle STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTHFAM_CAST=hide +cast@16:16
+steel_strike STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTHFAM_BURST=hide +run@4:36
+lance_vault STEEL_FX3=hide EARTHFAM_BURST=zone:36 MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@2:18
+steel_coffin STEEL_FX3=zone:+20 EARTHFAM_ZONE=zone:+20 MAGIC_CIRCLE=hide
+restraining_steel STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTHFAM_ZONE=hide +zone@24*4:70
+steel_plating STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide EARTHFAM_ZONE=hide +zone:70
+lance_downpour STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTHFAM_CAST=hide +zone@24*5:78
+steel_blade_storm STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide EARTHFAM_BURST=hide +cast@9:24
+thousand_lances STEEL_FX1=cast:26 STEEL_FX3=hide EARTHFAM_CAST=cast:26 MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide
+ultimate_steel SEAL_CUBE=hide EARTH_CLAWS=hide WEAPON_CONSTRUCTS=hide STEEL_FX1=hide STEEL_FX2=hide STEEL_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-170:252
+@ iron book_iron
+iron_strike IRON_FX1=cast MAGIC_CIRCLE_EXPLOSION=frontburst:22
+iron_bullet IRON_FX1=cast IRON_FX3=burst:22
+iron_shrapnel IRON_FX1=cast
+iron_sword_rain IRON_FX2=zone IRON_FX1=cast IRON_FX3=burst:44
+iron_shackles IRON_FX1=cast IRON_FX2=zone
+iron_charge IRON_FX1=cast
+iron_fist IRON_FX3=frontburst
+iron_wall IRON_FX2=front:170 IRON_FX3=hide
+immovable_guardian_deity IRON_FX2=zone IRON_FX3=hide
+rust_field IRON_FX2=zone IRON_FX3=burst
+iron_god_of_war IRON_FX2=front IRON_FX3=burst
+iron_anvil IRON_FX2=zone IRON_FX1=cast IRON_FX3=burst:70
+iron_filings IRON_FX3=cast
+magnetic_pull IRON_FX2=zone*2.5
+iron_curtain IRON_FX2=hide +zone*1.8:160
+ultimate_iron IRON_FX2=hide IRON_FX3=hide +front~s:240
+@ demon_water book_demon_water
+demon_water_strike DEMON_WATER_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst*2:22
+tidal_push DEMON_WATER_FX3=cast:24
+dark_tide_wave DEMON_WATER_FX1=cast:28
+drowning_grasp DEMON_WATER_FX1=cast:16 DEMON_WATER_FX2=zone DEMON_WATER_FX3=hide
+healing_mist DEMON_WATER_FX2=zone
+serpent_surge DEMON_WATER_FX1=cast:20 DEMON_WATER_FX3=burst
+abyssal_ward DEMON_WATER_FX3=burst
+abyssal_whirlpool DEMON_WATER_FX2=zone
+hydra_of_darkneros DEMON_WATER_FX2=zone DEMON_WATER_FX1=cast DEMON_WATER_FX3=burst:24
+tide_rebirth DEMON_WATER_FX3=burst DEMON_WATER_FX2=zone
+brine_lash DEMON_WATER_FX1=cast:18
+drowned_chains DEMON_WATER_FX2=cast
+abyssal_ambush DEMON_WATER_FX1=cast:24
+black_deluge DEMON_WATER_FX2=zone*3:100! MAGIC_CIRCLE=hide
+depth_pressure DEMON_WATER_FX3=zone*3:32
+ultimate_demonwater DEMON_WATER_FX2=hide DEMON_WATER_FX3=hide +front~s:272
+@ song book_song
+attribute_bolt SONG_FX1=hide SONG_FX3=burst*1.7:20 +cast@36>:24
+attribute_cut SONG_FX1=cast:24
+attribute_field SONG_FX1=hide SONG_FX2=zone
+attribute_domain SONG_FX1=hide SONG_RING=zone:32 SONG_FX3=hide
+attribute_guard SONG_FX1=hide SONG_NOTES=zone:180
+song_choir SONG_FX1=hide SONG_FX2=zone:44
+song_metronome SONG_FX1=hide SONG_FX2=zone
+song_harmony SONG_FX1=hide SONG_RING=zone:36 SONG_NOTES=burst:60
+song_finale SONG_FX1=hide SONG_FX3=hide SONG_RING=zone:50 SONG_NOTES=hide
+heal_lullaby SONG_FX1=hide SONG_NOTES=hide SONG_RING=zone:64 ELF_CIRCLE=hide
+mother_lullaby SONG_FX1=hide SONG_RING=zone SONG_NOTES=frontburst:40 DREAM_TRANSITION=hide
+song_forte_bubbles SONG_FX1=cast SONG_FX3=burst*1.5:24
+song_silver_spiral SONG_FX1=cast:20
+ultimate_song SONG_FX2=hide SONG_FX3=hide SONG_RING=hide +zone~s:200
+@ thread book_thread
+red_thread ANIME2_GRIMOIRE=hide THREAD_STRINGS=hide +slope@16>:84
+arachnes_web ANIME2_GRIMOIRE=hide THREAD_WEB=hide +slope@18:140
+dancing_doll ANIME2_GRIMOIRE=hide THREAD_STRINGS=hide +slope@16>:80
+thread_mending ANIME2_GRIMOIRE=hide THREAD_STRINGS=cast:62 +burst:50
+arresting_dark_weave ANIME2_GRIMOIRE=hide THREAD_STRINGS=hide THREAD_COCOON=hide +slope@18>:86
+dancing_doll_recall ANIME2_GRIMOIRE=hide THREAD_STRINGS=hide THREAD_LINE=hide +slope@24>:53
+thread_whip ANIME2_GRIMOIRE=hide THREAD_LINE=cast:34
+tripwire_snare ANIME2_GRIMOIRE=hide THREAD_TRAP_LINE=hide +slope@5>:46
+thread_needle ANIME2_GRIMOIRE=hide THREAD_LINE=hide +cast@24>:58
+thread_cocoon ANIME2_GRIMOIRE=hide THREAD_COCOON=frontburst:84
+puppet_strings ANIME2_GRIMOIRE=hide THREAD_STRINGS=hide +slope@16>:76
+razor_weave ANIME2_GRIMOIRE=hide THREAD_LINE=hide +slope@7>:34
+thousand_threads ANIME2_GRIMOIRE=hide THREAD_LINE=hide +slope@20>:64
+thread_cage ANIME2_GRIMOIRE=hide THREAD_COCOON=hide +slope@24:94
+crimson_loom ANIME2_GRIMOIRE=hide THREAD_WEB=hide +slope@24:81
+ultimate_thread ANIME2_GRIMOIRE=hide THREAD_WEB=hide THREAD_COCOON=hide ROUGE_CAT=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:216
+reinforcement ANIME2_GRIMOIRE=hide MAGIC_CIRCLE=burst:60
+stitching_threads ANIME2_GRIMOIRE=hide ELF_CIRCLE=front:56
+silk_swing ANIME2_GRIMOIRE=hide THREAD_LINE=cast:24
+@ poison_plant book_poison_plant
+attribute_cut POISON_PLANT_FX1=cast:38 POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide
+attribute_field !prop POISON_PLANT_FX1=cast:26 POISON_PLANT_FX2=zone POISON_PLANT_FX3=hide
+pitcher_swallow POISON_PLANT_FX1=cast:40 POISON_PLANT_FX2=zone
+attribute_bolt POISON_PLANT_FX1=hide +cast@43:26 POISON_PLANT_FX3=burst:22 POISON_PLANT_FX2=hide
+attribute_domain !prop POISON_PLANT_FX2=zone POISON_PLANT_FX3=hide
+attribute_guard POISON_PLANT_FX3=frontburst:34 POISON_PLANT_FX2=hide
+spore_burst POISON_PLANT_FX1=cast:36 POISON_PLANT_FX3=hide POISON_PLANT_FX2=hide
+antivenom_graft POISON_PLANT_FX2=zone:46
+thorn_volley POISON_PLANT_FX1=cast:18 POISON_PLANT_FX3=burst*1.7:22 POISON_PLANT_FX2=hide +cast@14*1.2:28
+nightshade_dart POISON_PLANT_FX1=hide +cast@38>:26 POISON_PLANT_FX3=burst:22 POISON_PLANT_FX2=hide
+stinging_nettle_whip POISON_PLANT_FX1=cast:20 POISON_PLANT_FX2=hide
+venom_pod_burst POISON_PLANT_FX3=burst:30 POISON_PLANT_FX2=hide +cast@24:26
+foxglove_seize POISON_PLANT_FX2=zone:+2 +cast@14:28
+hemlock_haze MAGIC_CIRCLE=zone*1.6:100 POISON_PLANT_FX2=hide +cast@24:30
+ultimate_poisonplant POISON_PLANT_FX2=hide POISON_PLANT_FX3=hide MAGIC_CIRCLE_EXPLOSION=hide +front~s:262
+@ dream book_dream
+dream_haze ELF_CIRCLE=cast:62
+sweet_dream ELF_CIRCLE=front*3:40
+dream_world DREAM_TRANSITION=front DREAM_DOME=zone DREAM_MANIFEST=burst DREAM_SHATTER=burst
+glamour_world DREAM_TRANSITION=front DREAM_DOME=zone DREAM_MANIFEST=burst DREAM_SHATTER=burst
+imagination_manifestation DREAM_MANIFEST=front:36
+drowsy_mist DREAM_TRANSITION=cast:24
+counting_sheep DREAM_MANIFEST=cast:18! MAGIC_CIRCLE_EXPLOSION=burst*2.8
+pillow_burst DREAM_MANIFEST=zone*3
+lucid_step DREAM_TRANSITION=cast:24
+dreamcatcher_ward DREAM_DOME=front*7:60
+mind_read DREAM_TRANSITION=front*4.8:40
+dream_nightmare_seed DREAM_MANIFEST=cast DREAM_SHATTER=burst*2
+slumber_field DREAM_TRANSITION=zone*3:80! MAGIC_CIRCLE=hide
+pastel_garden DREAM_DOME=zone*3.125
+sleepwalker DREAM_MANIFEST=front:40
+eternal_slumber DREAM_DOME=front*3:70
+ultimate_dream DREAM_DOME=hide DREAM_SHATTER=hide DREAM_MANIFEST=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s +zone~0:40
+@ air book_air
+attribute_bolt AIR_FX1=cast AIR_FX3=burst*1.7 AIR_FX2=hide
+attribute_cut +cast@18:20 AIR_FX3=burst*3.5 AIR_FX2=hide !prop
+attribute_field AIR_FX2=hide +zone@22*4.5:100
+attribute_domain AIR_FX3=burst*4 AIR_FX2=hide !prop
+attribute_guard AIR_FX3=burst*2 AIR_FX2=hide +zone:180
+air_step AIR_FX1=cast AIR_FX2=hide
+pressure_burst +zone@18:30 AIR_FX3=burst*1.65 AIR_FX2=hide !prop
+vacuum_seal AIR_FX2=hide
+air_gust_jab AIR_FX1=cast AIR_FX2=hide
+air_needles AIR_FX1=cast! AIR_FX3=burst*6.5 AIR_FX2=hide
+featherfall_gift AIR_FX2=hide +zone*8:60
+air_updraft AIR_FX3=zone*3:30 AIR_FX2=hide
+compression_lance AIR_FX1=cast AIR_FX2=hide
+air_pressure_wall AIR_FX3=front*2.3:30 AIR_FX2=hide
+pressure_rampart MAGIC_CIRCLE=hide AIR_FX2=hide +zone*4:80
+@ barrier book_barrier
+barrier_strike BARRIER_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*3
+hex_shards BARRIER_FX1=cast!:18 MAGIC_CIRCLE_EXPLOSION=burst*4.3
+barrier_step BARRIER_FX3=cast:24 +burst*1:20
+voodoo_regalia BARRIER_FX1=cast!:24 BARRIER_FX3=burst*2:18 +burst*1:140
+barrier_cannon BARRIER_FX1=cast:28 BARRIER_FX3=burst*1.2
+hexagon_wall BARRIER_FX2=front:240 BARRIER_FX3=hide
+deflecting_pane BARRIER_FX2=zone BARRIER_FX3=burst*2.2:14
+barrier_armour BARRIER_FX3=hide +burst*1.2:40
+spatial_lock BARRIER_FX2=zone BARRIER_FX3=hide
+voodoo_shangrila BARRIER_FX2=zone BARRIER_FX3=burst
+voodoo_kingdom BARRIER_FX2=zone BARRIER_FX1=cast:14 BARRIER_FX3=burst
+barrier_reclaim BARRIER_FX3=hide +burst*1.6:48
+barrier_shove BARRIER_FX3=cast:18
+barrier_stairs BARRIER_FX2=front:30
+barrier_lattice MAGIC_CIRCLE=hide BARRIER_FX2=hide +zone@24*5:100
+@ cherry_blossom book_cherry_blossom
+cherry_blossom_strike CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24:36 +run@24>*0.5:28
+razor_petal_stream CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +run@24>:42
+petal_fan CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@9:50
+blossom_snare CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX2=zone:+36 CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@18>:16
+petal_veil CHERRY_BLOSSOM_FX2=front:+22 CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide
+petal_step CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@9:42
+beautifying_bloom CHERRY_BLOSSOM_FX2=front:74 CHERRY_BLOSSOM_FX3=burst:50 MAGIC_CIRCLE=hide
+magic_cherry_blossom_blizzard CHERRY_BLOSSOM_FX2=zone:+28 CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide
+everlasting_sakura_grove CHERRY_BLOSSOM_FX2=zone CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide
+petal_burst CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@4>:44
+blossom_spring CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +run@8:40
+sakura_lance CHERRY_BLOSSOM_FX1=hide MAGIC_CIRCLE=hide +run@17:46 +run@17>*0.5:20
+petal_cyclone CHERRY_BLOSSOM_FX2=hide MAGIC_CIRCLE=hide +run@5>:44
+falling_petal_rain CHERRY_BLOSSOM_FX2=zone:+36 MAGIC_CIRCLE=hide
+ultimate_cherryblossom CHERRY_BLOSSOM_FX2=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +front~-140:206
+clones_of_the_beautiful_me CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +zone:250
+dance_of_100_million_cherry_blossoms CHERRY_BLOSSOM_FX1=hide CHERRY_BLOSSOM_FX2=hide CHERRY_BLOSSOM_FX3=hide MAGIC_CIRCLE=hide +zone:100
+blossom_blessing CHERRY_BLOSSOM_FX2=hide MAGIC_CIRCLE=hide +zone:400
+scent_of_spring CHERRY_BLOSSOM_FX3=zone:76 MAGIC_CIRCLE=hide
+@ compass book_compass
+useless_north !prop COMPASS_ARRAY=frontburst*1.0 COMPASS_LOCK=zone*1.6 COMPASS_NEEDLE=cast
+willful_compass !prop COMPASS_ARRAY=burst COMPASS_LOCK=burst*2.5:20
+another_atlas !prop COMPASS_LOCK=zone*2 COMPASS_ARRAY=frontburst COMPASS_NEEDLE=cast
+compass_rose !prop COMPASS_LOCK=zone*2 COMPASS_ARRAY=hide COMPASS_NEEDLE=cast MAGIC_CIRCLE=hide
+needle_flick COMPASS_NEEDLE=hide MAGIC_CIRCLE_EXPLOSION=burst*1.6 +cast@38>:26
+bearing_step COMPASS_LOCK=cast:18
+magnet_draw COMPASS_NEEDLE=cast:22 COMPASS_LOCK=hide MAGIC_CIRCLE=hide
+true_heading COMPASS_FX2=frontburst
+lodestone_snare COMPASS_NEEDLE=cast
+cardinal_volley COMPASS_NEEDLE=cast!:18 MAGIC_CIRCLE_EXPLOSION=burst*3!
+declination_wave COMPASS_FX1=cast:20
+dead_reckoning COMPASS_NEEDLE=cast:20
+safe_bearing ELF_CIRCLE=zone*3:50
+magnetic_storm COMPASS_FX3=zone*3:80! MAGIC_CIRCLE=hide
+meridian_lance COMPASS_NEEDLE=cast:22
+cardinal_burst COMPASS_FX2=zone*3:28
+ultimate_compass SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:250
+@ copper book_copper
+copper_strike COPPER_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:24
+conduction_arc COPPER_FX1=cast:10 COPPER_FX3=burst
+red_shine_mace COPPER_FX1=cast:11 COPPER_FX3=frontburst COPPER_FX2=zone
+copper_wire_bind COPPER_FX1=cast:50
+verdigris_blight COPPER_FX2=zone COPPER_FX3=burst
+rail_dash COPPER_FX1=cast:24 COPPER_FX3=burst*1.7
+galvanic_edge COPPER_FX3=burst:30
+copper_plating COPPER_FX3=burst:32
+copper_bulwark COPPER_FX2=front:200 COPPER_FX3=frontburst COPPER_FX1=cast:8
+conduction_field COPPER_FX2=zone COPPER_FX1=cast COPPER_FX3=burst*3
+copper_tempest COPPER_FX2=zone COPPER_FX1=cast COPPER_FX3=burst*2
+plating_restoration COPPER_FX2=zone COPPER_FX1=cast COPPER_FX3=burst:40
+spark_coil COPPER_FX1=cast COPPER_FX3=burst*1.5
+voltaic_pulse COPPER_FX3=burst*1.2:26
+lightning_rod COPPER_FX2=zone*1.6 COPPER_FX3=burst*1.2 MAGIC_CIRCLE_EXPLOSION=hide
+ultimate_copper COPPER_FX2=hide COPPER_FX3=hide +front~s:182
+@ soul book_soul
+attribute_bolt SOUL_FX3=burst*2.6 +cast@24:18
+attribute_cut SOUL_FX1=cast
+attribute_field SOUL_FX2=zone
+attribute_domain SOUL_FX3=burst
+attribute_guard SOUL_FX2=hide +front*1.6:50
+soul_wisps SOUL_FX2=hide +zone:34
+soul_bind SOUL_FX1=cast SOUL_FX2=zone
+soul_harvest SOUL_FX2=hide +zone*4.5:200
+soul_ascension SOUL_FX2=hide +zone:70
+soul_chill SOUL_FX1=cast
+soul_spirit_drain SOUL_FX1=cast SOUL_FX3=frontburst*3
+soul_ward SOUL_FX2=hide +zone:40
+soul_mend SOUL_FX2=zone:40
+imprint_of_ideals SOUL_FX2=zone
+grimoire_tower_link SOUL_VORTEX=zone*3:60
+ultimate_soul SOUL_FX2=hide SOUL_FX3=hide +front~s:272
+@ demon_beast book_demon_beast
+demon_beast_strike DEMON_BEAST_FX1=cast:20 MAGIC_CIRCLE_EXPLOSION=frontburst:22
+chimera_claw_rend DEMON_BEAST_FX1=cast!:20 DEMON_BEAST_FX3=frontburst
+demon_porcupine_stingers DEMON_BEAST_FX1=hide DEMON_BEAST_FX3=frontburst +cast@20:18
+chimeras_roar DEMON_BEAST_FX1=cast:30 DEMON_BEAST_FX3=frontburst
+chimera_fang_lunge DEMON_BEAST_FX1=cast:14 DEMON_BEAST_FX3=frontburst
+terror_howl DEMON_BEAST_FX2=front:40 DEMON_BEAST_FX3=hide
+horned_spirit_rush DEMON_BEAST_FX1=cast:18 DEMON_BEAST_FX3=frontburst
+chimera_hunting_ground DEMON_BEAST_FX2=zone DEMON_BEAST_FX3=frontburst
+demon_beast_mantle DEMON_BEAST_FX3=frontburst:46
+underworld_hide DEMON_BEAST_FX3=frontburst:44
+hydras_many_heads DEMON_BEAST_FX2=zone DEMON_BEAST_FX1=cast DEMON_BEAST_FX3=frontburst
+hydras_regrowth DEMON_BEAST_FX2=hide DEMON_BEAST_FX3=frontburst:50
+chimera_tail_lash DEMON_BEAST_FX1=cast:22
+cerberus_triple_bite DEMON_BEAST_FX1=cast!:18 MAGIC_CIRCLE_EXPLOSION=frontburst
+underworld_stampede DEMON_BEAST_FX2=cast:34
+ultimate_demonbeast DEMON_BEAST_FX2=hide DEMON_BEAST_FX3=hide +front~s:262
+@ fire book_fire
+exploding_fireball +cast@30>*1.5:33 !shot
+sol_linea +cast@20*1.5:24 !shot
+leo_rugiens FLAMEFX_CAST=hide FLAMEFX_BURST=hide +run@20>:50 !prop
+crimson_lion_king FLAMEFX_CAST=cast:52 FLAMEFX_BURST=hide FLAMEFX_ZONE=hide !prop
+ignis_columna FLAMEFX_ZONE=zone FLAMEFX_BURST=hide
+ignis_columna/fuegoleon FLAMEFX_ZONE=zone FLAMEFX_BURST=hide
+mereoleona_purgatory FLAMEFX_ZONE=frontburst SPIRIT_AURA=hide FLAMEFX_BURST=hide FIRE_PILLAR=hide
+mereoleona_purgatory_abyss FLAMEFX_ZONE=frontburst SPIRIT_AURA=hide FLAMEFX_BURST=hide FX_FIRE_ERUPTION=hide
+mereoleona_hellfire_incarnate FLAMEFX_ZONE=frontburst SPIRIT_AURA=hide FLAMEFX_BURST=hide FX_FIRE_ERUPTION=hide FIRE_PILLAR=hide
+purgatory_flame_burial SPIRIT_AURA=frontburst
+smoulder_veil SPIRIT_AURA=frontburst
+soul_chain_deathmatch CHAIN_FX1=run*1.5 FLAMEFX_CAST=hide FLAMEFX_ZONE=hide SPIRIT_AURA=hide
+flame_rope_binding_formation FLAME_TRAIL=run*1.5
+excelitius_leonum FIRE_LION=cast:32 MAGIC_CIRCLE_EXPLOSION=hide
+leo_parma FIRE_PILLAR=zone:62 FIRE_LION=hide FIRE_BURST=hide
+calidos_brachium +cast@8*1.5:34 FLAMEFX_CAST=hide FLAMEFX_BURST=hide
+phoenix_flare FLAMEFX_CAST=cast:24 FLAMEFX_BURST=burst:30 !prop
+exploding_fireball/magna +cast@16*1.5:36 !shot
+spiral_flame FLAMEFX_CAST=cast*1.5:24 FLAMEFX_BURST=burst
+wild_bursting_flame FLAMEFX_ZONE=zone:40 FLAMEFX_BURST=hide
+flame_armour FLAMEFX_BURST=hide FLAMEFX_ZONE=hide +frontburst:42
+calderos FLAMEFX_ZONE=zone!:34 FLAMEFX_BURST=hide
+mereoleona_brachium_barrage FLAMEFX_ZONE=burst:42 FLAME_TRAIL=hide FIRE_BURST=hide
+leopold_deep_spiral_flame FIRE_SPIRAL=cast*1.5 FIRE_BURST=zone*1.33:24
+leopold_crimson_eruption FLAMEFX_ZONE=zone:62 FX_FIRE_ERUPTION=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide
+exploding_buckshot FLAMEFX_CAST=cast:30 FLAME_TRAIL=hide FLAMEFX_BURST=hide
+grand_slam FLAMEFX_CAST=cast:24 FLAME_TRAIL=hide FLAMEFX_BURST=burst:26
+shining_flame_cross FIRE_BURST=front*2.286:44 FLAME_TRAIL=hide
+combo_eruption FLAME_TRAIL=hide FIRE_BURST=hide +cast@20>*1.5:34
+gamblers_base_run FLAME_TRAIL=cast*1.5:24
+cinder_jab FIRE_BURST=cast
+prison_kill_buckshot FLAME_TRAIL=cast!:36
+flame_lightning_explosive_cannon FIRE_SPEAR=cast:34
+ultimate_fire FLAMEFX_ZONE=hide FIRE_PILLAR=hide FLAMEFX_BURST=hide +zone~s +zone~0:60
+@ bronze book_bronze
+bronze_strike BRONZE_FX1=cast:24 MAGIC_CIRCLE_EXPLOSION=burst:24
+verdigris_spit BRONZE_FX1=cast:14
+bronze_shrapnel BRONZE_FX1=cast:14 MAGIC_CIRCLE_EXPLOSION=hide
+sekke_poison_lizard BRONZE_FX1=cast:30 BRONZE_FX3=burst
+sekke_magnum_cannonball BRONZE_FX2=zone BRONZE_FX3=burst
+bronze_bulwark EARTH_SPIKES=cast:160
+bronze_statue BRONZE_FX2=zone BRONZE_FX3=burst
+sekke_shooting_star BRONZE_FX1=zone BRONZE_FX3=burst
+statue_garrison BRONZE_FX2=zone BRONZE_FX3=burst:240 BRONZE_FX1=cast
+molten_bronze BRONZE_FX2=zone BRONZE_FX3=burst
+super_sekke_magnum_cannonball BRONZE_FX1=cast BRONZE_FX2=zone BRONZE_FX3=burst
+bronze_colossus BRONZE_FX2=zone BRONZE_FX3=burst
+bronze_armour BRONZE_FX3=burst
+bronze_gong BRONZE_FX3=burst:36
+bronze_guardian BRONZE_FX2=zone
+ultimate_bronze BRONZE_FX2=hide BRONZE_FX3=hide +front~s:262
+@ key book_key
+key_strike KEY_FX1=cast:20 MAGIC_CIRCLE_EXPLOSION=frontburst*4:20
+skeleton_keys KEY_FX1=cast:20! MAGIC_CIRCLE_EXPLOSION=frontburst*4.6:24
+janus_baptism KEY_FX1=cast:18 KEY_FX3=frontburst*1.5:40
+keyhole_prison KEY_FX1=cast:14 KEY_FX2=zone*1.5 KEY_FX3=frontburst:20
+door_step KEY_FX1=cast:16 KEY_FX2=front
+master_key KEY_FX2=zone KEY_FX3=burst
+bolted_door KEY_FX2=zone KEY_FX3=hide
+unlock KEY_FX3=burst*1.22:30 KEY_FX2=zone*2:44
+locked_domain KEY_FX2=zone KEY_FX3=burst
+key_armory KEY_FX2=front KEY_FX1=cast*2:16 KEY_FX3=frontburst*2.8:20
+janus_abigail KEY_FX2=frontburst KEY_FX1=cast:22 KEY_FX3=burst*2:22
+doom_s_gate KEY_FX2=frontburst KEY_FX1=cast:30 KEY_FX3=frontburst
+gate_of_keys KEY_FX3=burst
+key_guard KEY_FX3=frontburst
+lock_pick KEY_FX1=cast KEY_FX2=frontburst*1.6:24
+ultimate_key SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ copy book_copy
+echo_bolt +cast@24:22
+copy MIRROR_PANE=frontburst:40
+mimic_volley MIRROR_PANE=cast:16! MAGIC_CIRCLE_EXPLOSION=burst*3:16
+reflection_double MIRROR_PANE=frontburst:60
+borrowed_strike IMITATION_FX1=cast:20
+echo_step IMITATION_FX2=cast:36
+touch_and_learn IMITATION_FX1=zone*3:32
+returned_blow IMITATION_FX2=burst
+delayed_echo IMITATION_FX1=cast:18 IMITATION_FX3=zone*2.5:26
+mimic_fan IMITATION_FX3=cast:24
+imitated_fetters IMITATION_FX2=cast
+copycat_pounce IMITATION_FX1=cast:26
+hall_of_echoes IMITATION_FX3=zone*3:88! MAGIC_CIRCLE=hide
+chorus_of_copies IMITATION_FX3=zone*3:40
+perfect_reproduction IMITATION_FX3=zone*3:48
+ultimate_copy SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ corundum book_corundum
+corundum_strike CORUNDUM_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
+ruby_shards CORUNDUM_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
+sapphire_lance CORUNDUM_FX1=cast:24
+corundum_fracture CORUNDUM_FX1=cast CORUNDUM_FX3=burst
+hard_blast CORUNDUM_FX3=zone*3:32
+corundum_rush CORUNDUM_FX1=cast:24
+gem_wall CORUNDUM_FX3=front:150 EARTH_SPIKES=hide
+gem_armour CORUNDUM_FX3=zone:30
+corundum_bastion CORUNDUM_FX2=zone CORUNDUM_FX3=burst*4
+ideal_closer CORUNDUM_FX3=burst CORUNDUM_FX2=front
+star_corundum CORUNDUM_FX2=zone CORUNDUM_FX3=hide
+ideal_closer_fist !prop CORUNDUM_FX3=burst CORUNDUM_FX2=zone CORUNDUM_FX1=cast +burst@22:40
+ruby_flare CORUNDUM_FX3=zone*3
+sapphire_salve ELF_CIRCLE=zone*3:40
+gem_plate_armour CORUNDUM_FX3=burst
+ultimate_corundum CORUNDUM_FX2=hide CORUNDUM_FX3=hide +front~s:202
+@ tree book_tree
+attribute_bolt TREE_FX1=cast TREE_FX3=burst
+attribute_cut TREE_FX1=cast:36
+attribute_field TREE_FX2=zone
+attribute_domain TREE_FX2=zone:80 TREE_FX3=burst
+attribute_guard TREE_FX3=zone:200
+heartwood_guardian TREE_FX3=burst:36
+seedling_volley TREE_FX1=cast TREE_FX3=burst
+timber_wall TREE_FX2=front:200 TREE_FX3=frontburst
+verdant_canopy TREE_FX2=zone
+heartwood_fist TREE_FX3=cast:20
+acorn_barrage TREE_FX1=cast TREE_FX3=burst
+branch_snap TREE_FX3=cast:18
+sap_trap TREE_FX2=zone
+rooted_stance TREE_FX3=zone
+whirling_leaf_storm TREE_FX2=hide MAGIC_CIRCLE=hide +zone*6:100
+ultimate_tree TREE_FX2=hide TREE_FX3=hide +front~s:292
+@ creation book_creation
+created_blade +cast@24:22
+created_wall EARTH_SPIKES=cast:160
+arsenal WEAPON_CONSTRUCTS=zone*3:160
+created_crystal_armor WIKI_MAGIC_FIELD=front:50
+wind_hawk WIKI_MAGIC_CAST=cast:20! MAGIC_CIRCLE_EXPLOSION=burst*3
+climbing_coelacanth WIKI_MAGIC_CAST=cast:24
+created_spear WIKI_MAGIC_CAST=cast:20
+created_shield WIKI_MAGIC_FIELD=zone*3:200
+created_arrows WIKI_MAGIC_CAST=cast:22! MAGIC_CIRCLE_EXPLOSION=burst*3
+created_chains WIKI_MAGIC_CAST=cast
+created_hammer WIKI_MAGIC_BURST=front*3:36
+created_steed WIKI_MAGIC_CAST=cast:20
+created_cage WIKI_MAGIC_FIELD=zone*3:80! MAGIC_CIRCLE=hide
+created_repairs ELF_CIRCLE=front*3:40
+created_colossus WIKI_MAGIC_BURST=front*3:44
+ultimate_creation SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ kotodama book_kotodama
+halt KOTO_WORDS=cast KOTO_AURA=zone*6:40 KOTO_SHATTER=burst
+shatter KOTO_WORDS=cast KOTO_SHATTER=cast*0.5 +zone*6:36
+heal KOTO_WORDS=cast KOTO_AURA=zone*2:36
+underworld KOTO_WORDS=cast KOTO_SLUDGE=zone*4:300 KOTO_SHATTER=burst
+trident KOTO_WORDS=cast KOTO_TRIDENT=front:40
+demon_swords KOTO_WORDS=cast KOTO_SWORDS=cast*0.5:30 KOTO_SHATTER=burst +zone@32*7:60
+seal KOTO_WORDS=cast KOTO_AURA=zone*6:40 KOTO_SHATTER=burst*2
+reject KOTO_WORDS=cast KOTO_AURA=zone*6:40
+fall KOTO_WORDS=cast KOTO_AURA=zone*6:40
+reveal KOTO_WORDS=cast KOTO_AURA=front*6:50
+sleep KOTO_WORDS=cast KOTO_AURA=zone*6:60 KOTO_SHATTER=burst
+petrify KOTO_WORDS=cast KOTO_AURA=zone*6:50 KOTO_SHATTER=burst
+cower KOTO_WORDS=cast KOTO_AURA=zone*6:50
+banish KOTO_WORDS=cast KOTO_AURA=zone*6:36 KOTO_SHATTER=burst*2
+reverse KOTO_WORDS=cast KOTO_AURA=zone*6:180
+drain KOTO_WORDS=cast KOTO_SHATTER=cast*0.5:28 +zone*4:36
+ultimate_kotodama SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ crystal book_crystal
+crystal_strike CRYSTAL_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
+crystal_shards CRYSTAL_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst:20
+prism_beam CRYSTAL_FX1=cast CRYSTAL_FX3=burst
+shatter_burst CRYSTAL_FX1=cast CRYSTAL_FX3=burst
+crystal_cage CRYSTAL_FX1=cast CRYSTAL_FX2=zone
+prism_step CRYSTAL_FX1=cast:18
+crystal_scope CRYSTAL_FX3=front:400
+crystal_armor CRYSTAL_FX3=zone:30
+crystal_garden CRYSTAL_FX2=zone CRYSTAL_FX3=burst
+prism_dome CRYSTAL_FX2=zone CRYSTAL_FX3=burst
+grand_prism CRYSTAL_FX2=front CRYSTAL_FX3=burst CRYSTAL_FX1=cast
+crystal_resonance CRYSTAL_FX2=zone CRYSTAL_FX3=burst
+refraction_veil MIRROR_PANE=zone:30
+geode_trap CRYSTAL_FX2=zone CRYSTAL_FX3=burst MAGIC_CIRCLE_EXPLOSION=hide
+crystal_tide CRYSTAL_FX1=front*14:34
+ultimate_crystal CRYSTAL_FX2=hide CRYSTAL_FX3=hide +front~s:222
+@ mineral book_mineral
+attribute_bolt !prop EARTHFAM_BURST=burst EARTHFAM_CAST=hide +cast@30:16
+attribute_cut EARTHFAM_BURST=hide +front@0.1:44
+attribute_field EARTHFAM_ZONE=hide EARTHFAM_BURST=burst +zone~b
+attribute_domain EARTHFAM_BURST=burst EARTHFAM_ZONE=zone*1.25:36
+attribute_guard EARTHFAM_BURST=hide +front~b
+mineral_spire EARTHFAM_BURST=burst EARTHFAM_ZONE=zone*1.15:20
+lance_volley !prop EARTHFAM_BURST=burst EARTHFAM_CAST=hide +cast@28:16
+laevateinn EARTHFAM_CAST=hide CRYSTAL_FX1=hide EARTHFAM_BURST=hide +front@0.1:34
+ore_shard_shot EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+mineral_assault EARTHFAM_CAST=hide EARTHFAM_BURST=burst +front@0.1:30
+ore_sight EARTHFAM_BURST=burst EARTHFAM_CAST=zone*3:40
+talos_doll MIRROR_PANE=frontburst:60 EARTHFAM_BURST=hide
+heavy_armored_titan EARTHFAM_ZONE=front:240 EARTHFAM_BURST=burst
+geode_burst EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+talos_doll_army EARTHFAM_ZONE=hide MAGIC_CIRCLE=hide EARTHFAM_BURST=burst +zone:80
+colossal_ore_fist EARTHFAM_BURST=hide +front@0.1:36
+ultimate_mineral EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:232
+@ stone book_stone
+attribute_bolt EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+attribute_cut EARTHFAM_BURST=front!*15:36
+attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=burst
+attribute_domain EARTHFAM_ZONE=zone*1.25:34 EARTHFAM_BURST=burst
+attribute_guard EARTHFAM_BURST=hide +zone~b
+stone_sentinel EARTHFAM_BURST=burst
+stone_wall EARTHFAM_BURST=front!:200
+pebble_shot EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+stone_fist EARTHFAM_BURST=cast
+stone_skin EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
+granite_lance STONE_SPIKES=front*11.7:30 EARTHFAM_BURST=burst
+pillar_burst STONE_SPIKES=burst:30 EARTHFAM_BURST=burst
+boulder_drop EARTHFAM_ZONE=zone*1.6:22 EARTHFAM_BURST=burst
+quarry_collapse MAGIC_CIRCLE=zone*1.6 STONE_SPIKES=hide EARTHFAM_BURST=burst
+colossus_stampede STONE_SPIKES=front*11.7:40 EARTHFAM_BURST=burst
+ultimate_stone EARTHFAM_ZONE=hide BOSS_STONE_COLUMN=hide EARTHFAM_BURST=hide +front~s:232
+@ permeation book_permeation
+attribute_bolt WIKI_MAGIC_CAST=cast WIKI_MAGIC_BURST=burst*2
+attribute_cut WIKI_MAGIC_CAST=cast:22
+attribute_field WIKI_MAGIC_FIELD=hide MAGIC_CIRCLE=hide +zone@24*4.5:80
+attribute_domain WIKI_MAGIC_BURST=hide +zone@24*7:44
+attribute_guard WIKI_MAGIC_FIELD=hide +zone*1.6:180
+phase_step PERMEATION_FX3=burst +zone*1.2:60 !prop
+phase_through PERMEATION_FX3=frontburst !prop
+permeating_strike PERMEATION_FX1=cast:14 PERMEATION_FX3=frontburst*1.5 !prop
+ghost_zone PERMEATION_FX2=zone
+magic_slip PERMEATION_FX3=frontburst*1.2:36
+seeping_touch PERMEATION_FX1=cast:24
+vanish_from_sight PERMEATION_FX3=hide +zone*1:40
+unseen_creation PERMEATION_FX1=cast:16 WIKI_MAGIC_BURST=burst*3.5
+seepage_trap PERMEATION_FX2=cast
+permeation_hollow_beam PERMEATION_FX1=cast:26
+ultimate_permeation SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ switching book_switching
+attribute_bolt WIKI_MAGIC_CAST=cast WIKI_MAGIC_BURST=burst*3
+attribute_cut WIKI_MAGIC_CAST=cast:24
+attribute_field WIKI_MAGIC_FIELD=hide MAGIC_CIRCLE=hide WIKI_MAGIC_CAST=cast +zone@24*4.5:84
+attribute_domain WIKI_MAGIC_BURST=hide WIKI_MAGIC_CAST=cast +zone@24*7:44
+attribute_guard WIKI_MAGIC_FIELD=hide WIKI_MAGIC_CAST=hide +zone*1.6:180
+switching_place_swap WIKI_MAGIC_CAST=hide WIKI_MAGIC_BURST=hide +frontburst@0.1:32 +frontburst*2:32
+blink_switch WIKI_MAGIC_CAST=cast:22
+switching_inversion_pulse WIKI_MAGIC_BURST=zone*3:30 WIKI_MAGIC_CAST=hide
+ailment_swap WIKI_MAGIC_BURST=cast:26 WIKI_MAGIC_CAST=hide
+aggro_switch WIKI_MAGIC_BURST=burst*1.6:40 WIKI_MAGIC_CAST=hide +zone*3:30
+foe_swap WIKI_MAGIC_BURST=burst*1.6:34 WIKI_MAGIC_CAST=cast +front@20*3.5:28
+up_down_switch WIKI_MAGIC_BURST=zone*3:40 WIKI_MAGIC_CAST=cast
+switching_tangle_field WIKI_MAGIC_FIELD=hide MAGIC_CIRCLE=hide WIKI_MAGIC_CAST=cast +front@24*5:84
+shuffling_barrage WIKI_MAGIC_CAST=cast:20 WIKI_MAGIC_BURST=frontburst*4:18
+grand_reversal WIKI_MAGIC_BURST=burst*1.6:36 WIKI_MAGIC_FIELD=zone*3:60 WIKI_MAGIC_CAST=hide
+ultimate_switching SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ smoke book_smoke
+attribute_bolt SMOKE_FX1=cast:24 SMOKE_FX3=burst SMOKE_FX2=zone*1.5
+attribute_cut !prop SMOKE_FX3=front*6
+attribute_field SMOKE_FX2=zone*1.5
+attribute_domain SMOKE_FX3=front*2.5:+14
+attribute_guard SMOKE_FX3=burst
+smoke_step SMOKE_FX1=cast:20 SMOKE_FX3=zone*3.6:24
+coiling_serpent !prop SMOKE_FX3=zone*2.6:+40
+smoke_wave SMOKE_FX1=cast:28 SMOKE_FX2=front*1.5
+smoke_bomb SMOKE_FX1=cast SMOKE_FX3=burst:26
+hermits_thick_smoke SMOKE_FX3=zone*3.85:60
+smoke_double SMOKE_FX3=front:40
+smoke_choking_fumes SMOKE_FX1=cast:30
+degenerate_kings_smoke_prison SMOKE_FX2=zone*1.6
+billowing_wall SMOKE_FX2=zone*1.5 MAGIC_CIRCLE=hide
+smoke_garden_of_usurpation SMOKE_FX2=zone*1.5 MAGIC_CIRCLE=hide
+ultimate_smoke SMOKE_FX2=hide SMOKE_FX3=hide +front~s:232
+@ body book_body
+body_strike BODY_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+bullet_fist BODY_FX1=cast BODY_FX3=burst*2.3
+rapid_barrage BODY_FX1=cast:9 BODY_FX3=burst*3
+body_compression BODY_FX1=cast BODY_FX3=burst
+tendon_sever BODY_FX1=cast BODY_FX3=burst
+hardened_frame BODY_FX3=zone
+tissue_mend BODY_FX2=zone BODY_FX3=burst*2
+leg_spring BODY_FX3=burst BODY_FX2=zone
+quake_stomp BODY_FX2=front BODY_FX3=burst*2
+titan_form BODY_FX2=zone BODY_FX3=front
+flesh_regrowth BODY_FX2=zone BODY_FX3=burst*1.5
+shoulder_tackle BODY_FX1=cast
+pressure_point_jab BODY_FX1=cast BODY_FX3=burst*2.4
+adrenaline_surge BODY_FX3=hide +zone*1.6:60
+second_wind BODY_FX3=zone*3
+titan_shockwave BODY_FX2=front*3
+ultimate_body SEAL_BASIC=hide SPACE_RINGGATE=hide SEAL_ORBIT=hide +zone~s:220
+@ rock book_rock
+attribute_bolt !prop EARTHFAM_CAST=hide EARTHFAM_BURST=burst +cast@24:17
+attribute_cut EARTHFAM_BURST=front!*17:36
+attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
+attribute_domain EARTHFAM_ZONE=zone*1.25:34 EARTHFAM_BURST=hide
+attribute_guard EARTHFAM_BURST=hide +zone~b
+boulder_titan EARTHFAM_BURST=burst EARTHFAM_ZONE=zone +front@2*4:40
+boulder_barrage !prop EARTHFAM_CAST=hide EARTHFAM_BURST=burst +cast@24:18
+gravel_spray EARTHFAM_BURST=cast:18
+flint_shards EARTHFAM_CAST=cast!:14 WIKI_MAGIC_BURST=burst
+rockslide_skate EARTHFAM_CAST=cast:22
+rock_fortress EARTH_SPIKES=hide +front@2.5:160
+rolling_boulder EARTHFAM_CAST=cast:24
+rock_hide EARTHFAM_ZONE=burst:200
+avalanche_crush EARTHFAM_ZONE=hide MAGIC_CIRCLE=front*1.6:64
+mountain_fall EARTHFAM_BURST=zone*3:50
+ultimate_rock EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:262
+@ sandstone book_sandstone
+attribute_bolt EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+attribute_cut EARTHFAM_BURST=front!:36
+attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
+attribute_domain EARTHFAM_ZONE=zone*1.25:34 EARTHFAM_BURST=hide
+attribute_guard EARTHFAM_BURST=hide +zone~b
+sandstone_prison !prop EARTHFAM_CAST=cast:18 EARTHFAM_BURST=hide +zone~b +burst~b
+sandstone_slabs EARTHFAM_BURST=front!:160
+sandstone_sphinx EARTHFAM_BURST=frontburst
+grit_slash EARTHFAM_BURST=cast
+sandstone_hurl EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+sandstone_leap EARTHFAM_BURST=frontburst
+rock_fall EARTHFAM_ZONE=zone*1.6:56 EARTHFAM_BURST=hide
+sandstone_shell EARTHFAM_ZONE=zone EARTHFAM_BURST=hide
+quarry_sweep EARTHFAM_BURST=front!:30 EARTHFAM_CAST=hide
+rock_storm MAGIC_CIRCLE=zone*1.6 EARTHFAM_ZONE=hide EARTHFAM_BURST=hide
+ultimate_sandstone EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:242
+@ fungus book_fungus
+fungus_strike FUNGUS_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst
+spore_burst FUNGUS_FX1=cast FUNGUS_FX3=burst FUNGUS_FX2=zone
+mycelium_roots FUNGUS_FX1=hide FUNGUS_FX2=front*6.25!
+heavy_mr_mushroom FUNGUS_FX1=cast FUNGUS_FX3=burst FUNGUS_FX2=zone
+running_mr_mushroom FUNGUS_FX1=cast:24 FUNGUS_FX2=front FUNGUS_FX3=burst
+talking_mr_mushroom FUNGUS_FX2=zone:60 FUNGUS_FX3=frontburst:60
+spore_armor FUNGUS_FX3=burst FUNGUS_FX2=zone
+mushroom_wall FUNGUS_FX2=front:200 FUNGUS_FX3=frontburst
+mycelium_mending FUNGUS_FX2=zone:50 FUNGUS_FX3=burst:30
+spore_cloud FUNGUS_FX1=cast FUNGUS_FX2=zone FUNGUS_FX3=burst
+towering_mr_mushroom FUNGUS_FX1=cast FUNGUS_FX2=zone FUNGUS_FX3=burst
+mycelium_bloom FUNGUS_FX2=zone FUNGUS_FX3=burst
+mushroom_cap_bounce FUNGUS_FX3=burst
+puffball_barrage FUNGUS_FX1=cast! MAGIC_CIRCLE_EXPLOSION=burst
+deathcap_garden FUNGUS_FX2=zone MAGIC_CIRCLE=hide
+ultimate_fungus FUNGUS_FX2=hide FUNGUS_FX3=hide +front~s:272
+@ poison book_poison
+venom_bolt POISON_BREATH=cast:24
+toxic_cloud POISON_CURTAIN=cast
+plague_nova POISON_BREATH=cast:36
+acid_ball +cast@20:16
+curse_workers_neighbor ALCHEMY_CIRCLE=zone*2.5:40
+verbotenes_obst POISON_BREATH=cast:20! POISON_CURTAIN=burst:30
+poison_clouds_abode POISON_CURTAIN=front POISON_BREATH=hide CURSE_FX1=hide
+venom_needle_volley POISON_PLANT_FX1=cast:16 MAGIC_CIRCLE_EXPLOSION=burst
+blight_spit POISON_BREATH=cast POISON_CURTAIN=burst
+badger_burrow POISON_BREATH=cast:30
+withering_touch POISON_BREATH=cast:24
+miasma_mantle POISON_CURTAIN=zone
+antidote_draught POISON_CURTAIN=front*3:40
+paralytic_sting POISON_CURTAIN=front
+poison_fog_bomb POISON_CURTAIN=front:50
+venom_rain POISON_CURTAIN=zone MAGIC_CIRCLE=hide
+pestilence_stream POISON_BREATH=cast:30
+deluge_of_venom POISON_CURTAIN=front
+ultimate_poison POISON_BREATH=hide POISON_CURTAIN=hide KOTO_SLUDGE=hide +front~s:252
+@ snow book_snow
+attribute_bolt SNOW_FX1=cast SNOW_FX3=burst
+attribute_cut SNOW_FX1=cast
+attribute_field SNOW_FX2=zone*1.5
+attribute_domain SNOW_FX3=zone*3:34
+attribute_guard SNOW_FX3=burst:180
+snow_drift SNOW_FX1=cast:24
+frost_crystal +zone@20*4.5:200
+whiteout SNOW_FX2=zone*1.5:50 SNOW_FX3=hide
+miniature_snow_garden SNOW_FX2=zone*1.5 MAGIC_CIRCLE=hide
+snow_barrier SNOW_FX2=zone*1.5 MAGIC_CIRCLE=hide
+snow_binding SNOW_FX3=zone:60
+snow_powder_burst SNOW_FX3=zone*3
+snowball_barrage SNOW_FX1=cast SNOW_FX3=burst
+frostbite_wind SNOW_FX1=cast:22
+snow_avalanche SNOW_FX3=front*3:44
+ultimate_snow SNOW_FX2=hide SNOW_FX3=hide +front~s:262
+@ scale book_scale
+attribute_bolt SCALE_FX1=cast SCALE_FX3=burst
+attribute_cut SCALE_FX1=cast:26
+attribute_field SCALE_FX2=zone MAGIC_CIRCLE=hide
+attribute_domain SCALE_FX3=zone*6:40
+attribute_guard SCALE_FX3=burst
+scale_volley SCALE_FX1=cast! SCALE_FX3=burst
+scale_serpent SCALE_FX2=front:32 SCALE_FX3=hide
+scale_shield +front:40 SCALE_FX3=hide
+scale_mail SCALE_FX3=burst:400
+scale_tide SCALE_FX2=zone*7:40 SCALE_FX3=hide
+scale_dart SCALE_FX1=cast SCALE_FX3=burst
+scale_slide SCALE_FX1=cast:22
+scale_cyclone SCALE_FX3=zone*5:34
+scale_dragon_tail SCALE_FX1=cast:26
+scale_reef SCALE_FX2=zone MAGIC_CIRCLE=hide
+ultimate_scale SCALE_FX2=hide SCALE_FX3=hide +front~s:252
+@ eyeball book_eyeball
+eyeball_strike EYEBALL_FX1=cast EYEBALL_FX3=burst
+sniper_eye EYEBALL_FX1=cast:24 EYEBALL_FX3=burst:22
+roving_eyes EYEBALL_FX1=cast:24! MAGIC_CIRCLE_EXPLOSION=burst*3.5
+petrifying_gaze EYEBALL_FX1=cast:24 EYEBALL_FX3=burst
+magicule_scan EYEBALL_FX2=zone EYEBALL_FX1=cast:16
+eye_swap EYEBALL_FX1=cast:16 EYEBALL_FX3=burst
+sight_share EYEBALL_FX3=frontburst:32
+guardian_eyes EYEBALL_FX2=zone EYEBALL_FX1=cast:10 EYEBALL_FX3=burst
+scouting_eyes EYEBALL_FX1=cast:20 EYEBALL_FX2=zone
+jamming_gaze_field EYEBALL_FX2=zone EYEBALL_FX1=cast:10
+catoblepas_s_evil_eye EYEBALL_FX2=zone EYEBALL_FX1=cast:10 EYEBALL_FX3=burst
+swarm_of_eyes EYEBALL_FX2=zone EYEBALL_FX1=cast:10 EYEBALL_FX3=burst
+eyeball_volley EYEBALL_FX1=cast! MAGIC_CIRCLE_EXPLOSION=burst*3.5
+optic_beam EYEBALL_FX1=cast:26
+eyeball_storm MAGIC_CIRCLE=hide EYEBALL_FX2=hide +zone*6:100
+ultimate_eyeball EYEBALL_FX2=hide EYEBALL_FX3=hide +front~s:272
+@ vine book_vine
+attribute_bolt VINE_FX1=cast VINE_FX3=burst VINE_FX2=hide
+attribute_cut VINE_FX1=cast:22 VINE_FX3=front:20 VINE_FX2=hide
+attribute_field VINE_FX1=cast VINE_FX2=zone
+attribute_domain VINE_FX2=zone VINE_FX3=hide
+attribute_guard VINE_FX3=burst:200 VINE_FX2=hide
+vine_serpent VINE_FX3=front:36 VINE_FX2=hide
+vine_wall VINE_FX3=front:200 VINE_FX2=hide !prop
+vine_swing VINE_FX1=cast:24 VINE_FX3=zone*3.2 VINE_FX2=hide
+strangling_bloom VINE_FX1=cast VINE_FX2=zone
+lash_barrage VINE_FX2=zone
+hooking_vine VINE_FX1=cast:24 VINE_FX2=hide
+thrashing_vines VINE_FX3=cast:24 VINE_FX2=hide
+vine_whirl VINE_FX2=zone*3
+sapping_vine VINE_FX1=cast VINE_FX3=frontburst:26 VINE_FX2=hide
+creeping_overgrowth MAGIC_CIRCLE=zone*1.6:100 VINE_FX2=hide
+ultimate_vine VINE_FX2=hide VINE_FX3=hide +front~s:262
+@ red_ochre book_red_ochre
+attribute_bolt EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+attribute_cut EARTHFAM_CAST=cast:24 EARTHFAM_BURST=burst
+attribute_field EARTHFAM_ZONE=zone EARTHFAM_BURST=burst
+attribute_domain EARTHFAM_ZONE=zone*1.25:44 EARTHFAM_BURST=burst
+attribute_guard EARTHFAM_BURST=burst +zone~b
+ochre_totem EARTHFAM_CAST=cast EARTHFAM_BURST=burst +zone@24*1:60
+war_paint EARTHFAM_ZONE=zone*2.3:36 EARTHFAM_BURST=burst +zone~b
+ochre_dust EARTHFAM_BURST=burst
+pigment_darts EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+red_handprint EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+ancestral_dance EARTHFAM_BURST=burst ELF_CIRCLE=zone*3:60
+ochre_spear EARTHFAM_CAST=cast EARTHFAM_BURST=burst
+ochre_wall EARTHFAM_BURST=burst EARTH_SPIKES=front:170
+ochre_mire EARTHFAM_BURST=burst EARTHFAM_ZONE=zone*3:80! MAGIC_CIRCLE=hide
+red_earth_rite EARTHFAM_BURST=burst EARTHFAM_ZONE=zone*3:70
+ultimate_redochre EARTHFAM_ZONE=hide EARTHFAM_BURST=hide +front~s:242
+@ shakudo book_shakudo
+attribute_bolt SHAKUDO_FX1=cast SHAKUDO_FX3=burst*3
+attribute_cut SHAKUDO_FX1=cast
+attribute_field SHAKUDO_FX2=zone MAGIC_CIRCLE=hide
+attribute_domain SHAKUDO_FX3=burst:44
+attribute_guard SHAKUDO_FX3=zone
+shakudo_lance SHAKUDO_FX1=cast:22 SHAKUDO_FX3=burst*3
+shakudo_golem SHAKUDO_FX2=front:40 SHAKUDO_FX3=burst
+shakudo_bulwark SHAKUDO_FX2=front:36 SHAKUDO_FX3=burst
+shakudo_plate_armor SHAKUDO_FX3=hide +zone~b
+shakudo_colossus SHAKUDO_FX2=front:48 SHAKUDO_FX3=burst
+gilded_darts SHAKUDO_FX1=cast SHAKUDO_FX3=burst*5
+patina_step SHAKUDO_FX1=cast:22
+inlay_snare SHAKUDO_FX2=zone
+black_gold_wave SHAKUDO_FX3=front*4:24
+gilded_kiln SHAKUDO_FX2=zone MAGIC_CIRCLE=hide
+ultimate_shakudo SHAKUDO_FX2=hide SHAKUDO_FX3=hide +front~s:212
+@ eye book_eye
+eye_strike EYE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+piercing_glance EYE_FX1=cast:12 EYE_FX3=burst:24
+seeker_eyes EYE_FX1=cast:20! MAGIC_CIRCLE_EXPLOSION=burst*3
+mark_of_sight EYE_FX1=cast:16 EYE_FX3=burst:48
+blinding_flash EYE_FX3=cast:24 EYE_FX1=hide
+evil_eye EYE_FX1=cast:30 EYE_FX3=burst:36
+keen_sight EYE_FX3=burst:30
+iris_ward EYE_FX2=zone EYE_FX3=burst*2:16
+sight_step EYE_FX1=cast:22 EYE_FX3=burst:24
+field_of_eyes EYE_FX2=zone
+reflect_iris EYE_FX2=zone MIRROR_PANE=hide EYE_FX1=cast:14 EYE_FX3=burst:24
+all_seeing_eye EYE_FX3=burst:40 EYE_FX2=zone:50
+hypnotic_gaze EYE_FX2=front:30
+dazzle_sweep EYE_FX1=cast:22
+silencing_gaze EYE_FX1=cast:26
+watchful_circle EYE_FX2=zone*3:80! MAGIC_CIRCLE=hide
+ultimate_eye EYE_FX2=hide EYE_FX3=hide +front~s:252
+@ wing book_wing
+attribute_bolt WING_FX1=cast! WING_FX3=burst
+attribute_cut WING_FX1=cast:26
+attribute_field WING_FX2=zone*4
+attribute_domain WING_FX3=front*6:40 WING_FX2=hide
+attribute_guard WING_FX3=frontburst:180
+wing_dash WING_FX1=cast:22 WING_FX2=hide
+feather_storm WING_FX3=zone*5:40
+hawk_strike +cast@24*1:24 +burst@24*1:26
+feather_flick WING_FX1=cast WING_FX3=burst
+wing_downbeat WING_FX3=front*3:36
+glide_grace WING_FX2=front*7:42
+wing_soaring_leap WING_FX3=front*3:30 WING_FX2=hide
+wing_talon_rake WING_FX1=cast:26
+feather_mantle WING_FX2=frontburst
+skyward_gale WING_FX2=front*3:38 MAGIC_CIRCLE=hide
+ultimate_wing WING_FX2=hide WING_FX3=hide +front~s:222
+@ game book_game
+game_board GAME_BOARD=zone +burst~b MAGIC_CIRCLE=hide
+monster_toy +zone@16*3:40 MAGIC_CIRCLE=hide
+temple_shuffle SPATIAL_RIFT=zone*2.6:18 +zone*6:36 MAGIC_CIRCLE=hide
+initiative KOTO_SHATTER=zone*3:32 +zone*5:36 MAGIC_CIRCLE=hide
+dm_verdict LIGHTNING_SPEAR=zone*2.5:26 +zone*6:36 MAGIC_CIRCLE=hide
+trap_squares GAME_BOARD=zone*2:30 +zone*4:34 MAGIC_CIRCLE=hide
+health_potion ELF_CIRCLE=zone*3:40 MAGIC_CIRCLE=hide
+warp_tile GAME_BOARD=cast:22 MAGIC_CIRCLE=hide
+button_mash DICE_D20=cast*2:16 MAGIC_CIRCLE_EXPLOSION=burst*4:18 MAGIC_CIRCLE=hide
+skip_turn WIKI_MAGIC_CAST=cast MAGIC_CIRCLE=hide
+fog_of_war WIKI_MAGIC_BURST=zone*3:50 MAGIC_CIRCLE=hide
+combo_chain WIKI_MAGIC_CAST=cast:26 MAGIC_CIRCLE=hide
+loot_drop WIKI_MAGIC_BURST=zone*3:36 MAGIC_CIRCLE=hide
+boss_arena WIKI_MAGIC_FIELD=zone*3:104! MAGIC_CIRCLE=hide
+random_encounter GAME_BOARD=zone:40 MAGIC_CIRCLE=hide
+@ dice book_dice
+elemental_dice DICE_D6=cast MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
+fate_die DICE_D20=cast:30 MAGIC_CIRCLE_EXPLOSION=burst LIGHT_FLARE=burst MAGIC_CIRCLE=hide
+gamblers_fallacy DICE_D20=cast:30 MAGIC_CIRCLE_EXPLOSION=burst LIGHT_FLARE=burst MAGIC_CIRCLE=hide
+loaded_dice DICE_D20=hide +zone*2.5:60 MAGIC_CIRCLE=hide
+snake_eyes DICE_D6=cast DICE_FX1=burst MAGIC_CIRCLE=hide
+pip_toss DICE_D6=cast MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
+lucky_seven DICE_FX2=zone*1.5 MAGIC_CIRCLE=hide
+dice_cup_shake DICE_FX3=cast:24 MAGIC_CIRCLE=hide
+critical_roll DICE_FX2=cast MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
+double_or_nothing DICE_FX3=burst:36 MAGIC_CIRCLE=hide
+bowling_roll DICE_D6=cast:28 MAGIC_CIRCLE=hide
+snare_roll DICE_D20=cast MAGIC_CIRCLE=hide
+reroll DICE_FX1=burst:34 MAGIC_CIRCLE=hide
+craps_table DICE_FX2=zone*3:80! MAGIC_CIRCLE=hide
+rain_of_dice DICE_D6=cast:22 MAGIC_CIRCLE_EXPLOSION=burst MAGIC_CIRCLE=hide
+@ legion book_legion
+legion_strike LEGION_FX1=cast:18 LEGION_FX3=burst MAGIC_CIRCLE=hide
+pawn_march !prop:22 LEGION_FX1=cast:24 LEGION_FX3=burst MAGIC_CIRCLE=hide
+muster_soldiers !prop:29 LEGION_FX2=front:34 MAGIC_CIRCLE=hide
+knight_gambit !prop:29 LEGION_FX1=cast:20! LEGION_FX3=burst:24 MAGIC_CIRCLE=hide
+soldier_snare !prop:-42 LEGION_FX1=hide LEGION_FX2=zone MAGIC_CIRCLE=hide
+commanders_banner LEGION_FX2=front:80 LEGION_FX3=hide MAGIC_CIRCLE=hide
+rook_barricade !prop:38 LEGION_FX2=front:44 LEGION_FX3=hide MAGIC_CIRCLE=hide
+blink_castling LEGION_FX1=cast:18 LEGION_FX3=zone*3:22 MAGIC_CIRCLE=hide
+gehenna_game LEGION_FX2=zone LEGION_FX3=hide !prop MAGIC_CIRCLE=hide
+endless_domination LEGION_FX1=cast LEGION_FX2=hide LEGION_FX3=hide +zone*4:300 !prop MAGIC_CIRCLE=hide
+end_empress LEGION_FX1=cast:30 LEGION_FX2=hide LEGION_FX3=hide +front@28*8:196 MAGIC_CIRCLE_EXPLOSION=hide !prop MAGIC_CIRCLE=hide
+bishops_reach LEGION_FX1=cast:22 MAGIC_CIRCLE=hide
+queens_charge LEGION_FX2=cast:26 MAGIC_CIRCLE=hide
+checkmate_field LEGION_FX3=zone*3:80! MAGIC_CIRCLE=hide
+@ butoh book_butoh
+butoh_strike BUTOH_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2 MAGIC_CIRCLE=hide
+butoh_flowing_blade BUTOH_FX1=cast:24! MAGIC_CIRCLE=hide
+butoh_rhythm_wave BUTOH_FX3=zone*5 MAGIC_CIRCLE=hide
+butoh_sea_god_slash BUTOH_FX1=cast:22! BUTOH_FX3=burst*1.4 MAGIC_CIRCLE=hide
+butoh_ebb_step BUTOH_FX1=cast:18 BUTOH_FX3=front:26 MAGIC_CIRCLE=hide
+butoh_trance_dance BUTOH_FX2=zone:600 MAGIC_CIRCLE=hide
+butoh_tidal_veil BUTOH_FX2=zone MAGIC_CIRCLE=hide
+butoh_undertow BUTOH_FX2=zone BUTOH_FX3=zone*1.6 MAGIC_CIRCLE=hide
+butoh_metronome_field BUTOH_FX2=zone BUTOH_FX3=hide MAGIC_CIRCLE=hide
+butoh_sea_god_descent BUTOH_FX2=zone BUTOH_FX3=zone*2:44! MAGIC_CIRCLE=hide
+butoh_seabed_hymn BUTOH_FX2=front:80 BUTOH_FX3=hide MAGIC_CIRCLE=hide
+butoh_dance BUTOH_DANCE_RIPPLE=zone BUTOH_AFTERIMAGE=burst +zone*2.5:40 MAGIC_CIRCLE=hide
+butoh_dash_deflect BUTOH_AFTERIMAGE=hide BUTOH_FX1=cast:16 BUTOH_FX3=burst*2 MAGIC_CIRCLE=hide
+butoh_hand_sway BUTOH_FX1=cast:20 MAGIC_CIRCLE=hide
+butoh_heel_stamp BUTOH_FX3=front*3 MAGIC_CIRCLE=hide
+butoh_mirror_step BUTOH_FX1=cast:20 MAGIC_CIRCLE=hide
+butoh_serpent_arm BUTOH_FX1=cast:22 MAGIC_CIRCLE=hide
+butoh_echo_step BUTOH_AFTERIMAGE=zone*2 BUTOH_DANCE_RIPPLE=hide MAGIC_CIRCLE=hide
+butoh_crescendo BUTOH_FX2=hide MAGIC_CIRCLE=hide +zone*5:80
+@ air_ultimate book_air
+ultimate_air AIR_FX2=hide AIR_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s:220
+@ barrier_ultimate book_barrier
+ultimate_barrier BARRIER_FX2=hide BARRIER_FX3=hide MAGIC_CIRCLE=hide MAGIC_CIRCLE_EXPLOSION=hide +zone~s:280
+@ soul_corpse book_soul_corpse
+attribute_bolt SOUL_CORPSE_FX1=hide +cast@28>:24 !prop
+attribute_cut SOUL_CORPSE_FX1=cast
+attribute_field SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX1=hide !prop
+attribute_domain SOUL_CORPSE_FX3=zone! SOUL_CORPSE_FX1=hide
+attribute_guard SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX1=hide
+corpse_reanimate SOUL_CORPSE_FX1=hide +burst:24 CORPSE_RAISE=zone
+corpse_marionette SOUL_CORPSE_FX3=zone! SOUL_CORPSE_FX1=hide
+corpse_swap SOUL_CORPSE_FX3=zone*1.4:60! SOUL_CORPSE_FX1=hide !prop
+corpse_legion SOUL_CORPSE_FX2=zone SOUL_CORPSE_FX3=hide SOUL_CORPSE_FX1=hide
+corpse_jimmy CORPSE_RAISE=zone
+corpse_david CORPSE_RAISE=zone
+corpse_alfredo CORPSE_RAISE=zone
+corpse_carl CORPSE_RAISE=zone
+corpse_michael_caesal CORPSE_RAISE=zone
+true_soul_corpse CORPSE_PACT=zone SOUL_CORPSE_FX1=hide
+grasping_dead SOUL_CORPSE_FX3=zone*1.2!
+corpse_bone_rattle SOUL_CORPSE_FX1=cast*1.7
+corpse_puppet_strings SOUL_CORPSE_FX1=cast
+corpse_death_rattle SOUL_CORPSE_FX3=zone*1.2! SOUL_CORPSE_FX1=hide
+corpse_revenant_rush SOUL_CORPSE_FX1=cast
+soul_abductor SOUL_CORPSE_FX2=zone*3 SOUL_CORPSE_FX1=hide
+ultimate_soulcorpse SOUL_CORPSE_FX2=hide SOUL_CORPSE_FX3=hide CORPSE_RAISE=hide +front~s:282
+@ gel book_gel
+gel_strike GEL_FX1=cast GEL_FX3=burst*1.6
+sticky_gel GEL_FX1=cast GEL_FX3=burst*1.3 GEL_FX2=zone
+gel_burst GEL_FX2=zone GEL_FX3=hide
+bouncy_gel_pad GEL_FX2=zone GEL_FX3=burst*2
+gel_smother GEL_FX1=cast GEL_FX2=zone
+gel_antidote GEL_FX2=zone GEL_FX3=burst*2
+absorbing_gel GEL_FX2=zone GEL_FX3=burst
+gel_skin GEL_FX3=hide +zone~b
+gel_mire GEL_FX2=zone
+sticky_salamander GEL_FX1=cast:5 GEL_FX3=burst GEL_FX2=zone
+huge_sticky_salamander GEL_FX1=cast:5 GEL_FX3=burst GEL_FX2=zone
+jelly_cocoon GEL_FX2=zone GEL_FX3=burst
+gel_whip GEL_FX1=cast
+gel_mortar GEL_FX1=cast GEL_FX3=burst*1.2
+gel_flood GEL_FX2=zone MAGIC_CIRCLE=hide
+ultimate_gel GEL_FX2=hide GEL_FX3=hide +front~s:212
+@ ice_wedge book_ice_wedge
+ice_wedge_strike ICE_WEDGE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2.4 MAGIC_CIRCLE=hide
+wedge_volley ICE_WEDGE_FX1=cast! MAGIC_CIRCLE_EXPLOSION=burst*3 MAGIC_CIRCLE=hide
+wedge_driver ICE_WEDGE_FX1=cast:10 ICE_WEDGE_FX3=burst MAGIC_CIRCLE=hide
+wedge_fan ICE_WEDGE_FX1=cast:18 MAGIC_CIRCLE=hide
+splitting_wedge ICE_WEDGE_FX1=cast ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=burst MAGIC_CIRCLE=hide
+frost_brand ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=burst MAGIC_CIRCLE=hide
+wedge_aegis ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=burst MAGIC_CIRCLE=hide
+wedge_wall ICE_WEDGE_FX2=front:200 ICE_WEDGE_FX3=frontburst MAGIC_CIRCLE=hide
+wedge_step ICE_WEDGE_FX1=cast:16 MAGIC_CIRCLE=hide
+wedge_field ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone MAGIC_CIRCLE=hide
+world_end_martyr ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone ICE_WEDGE_FX1=cast MAGIC_CIRCLE=hide
+world_end_church ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone MAGIC_CIRCLE=hide
+wedge_anchor ICE_WEDGE_FX3=cast MAGIC_CIRCLE=hide
+wedge_spiral ICE_WEDGE_FX1=cast MAGIC_CIRCLE=hide
+wedge_cataclysm ICE_WEDGE_FX1=zone*3:16 ICE_WEDGE_FX3=zone MAGIC_CIRCLE=hide
+@ spike book_spike
+attribute_bolt SPIKE_FX1=cast SPIKE_FX3=burst*2
+attribute_cut SPIKE_FX1=cast
+attribute_field SPIKE_FX2=zone! MAGIC_CIRCLE=hide SPIKE_FX1=hide
+attribute_domain SPIKE_FX3=zone*3:36 SPIKE_FX1=hide
+attribute_guard SPIKE_FX3=zone SPIKE_FX1=hide
+spike_eruption SPIKE_FX1=front:36 SPIKE_FX3=hide !prop
+spike_wall SPIKE_FX2=hide SPIKE_FX3=hide SPIKE_FX1=hide +front~b !prop
+spike_urchin SPIKE_FX1=hide SPIKE_FX3=burst*.75:24 +zone~b !prop
+spike_armor SPIKE_FX3=zone:400 SPIKE_FX1=hide
+spike_impaling_field SPIKE_FX2=zone!:100 SPIKE_FX3=burst*2:9 SPIKE_FX1=hide
+spike_jab SPIKE_FX1=cast
+spike_vault SPIKE_FX2=front!:22 SPIKE_FX1=hide
+spike_lance SPIKE_FX1=cast
+spike_snare SPIKE_FX2=zone! SPIKE_FX1=hide
+spike_garden SPIKE_FX2=zone! MAGIC_CIRCLE=hide SPIKE_FX1=hide
+@ curse_warding book_curse_warding
+curse_warding_strike CURSE_WARDING_FX1=cast:18 MAGIC_CIRCLE_EXPLOSION=burst*2
+hex_eater CURSE_WARDING_FX1=cast:18 CURSE_WARDING_FX3=burst*1.5
+curse_cleanse CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst*1.4
+rune_step CURSE_WARDING_FX1=cast:66 CURSE_WARDING_FX2=hide
+malevolent_femcantation CURSE_WARDING_FX1=cast:22 CURSE_WARDING_FX3=burst*1.2:32 CURSE_WARDING_FX2=zone
+curse_transfer CURSE_WARDING_FX1=cast:24 CURSE_WARDING_FX3=burst
+mirror_ward CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst CURSE_WARDING_FX1=cast:18
+unbound_slave CURSE_WARDING_FX1=cast:22 CURSE_WARDING_FX2=zone
+ward_circle CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst
+decaying_world CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst
+exploding_life CURSE_WARDING_FX1=cast:18 MANA_CHARGE=hide CURSE_WARDING_FX3=burst CURSE_WARDING_FX2=zone MAGIC_CIRCLE_EXPLOSION=hide
+undying_curse CURSE_WARDING_FX2=zone CURSE_WARDING_FX3=burst
+spell_severing_curse CURSE_WARDING_FX1=cast CURSE_WARDING_FX3=burst*2
+quickening_curse CURSE_WARDING_FX3=burst
+detonation_hex CURSE_WARDING_FX3=burst
+rune_field MAGIC_CIRCLE=hide CURSE_WARDING_FX2=zone!*3:105
+ultimate_cursewarding CURSE_WARDING_FX2=hide CURSE_WARDING_FX3=hide +front~s:282
+@ mud book_mud
+attribute_bolt MUD_FX1=cast MUD_FX3=burst*2
+attribute_cut MUD_FX1=cast
+attribute_field MUD_FX1=cast MUD_FX2=zone
+attribute_domain MUD_FX2=zone MUD_FX3=burst*2:34
+attribute_guard MUD_FX3=burst*1.43:200
+mud_golem MUD_FX3=burst
+mud_spout MUD_FX3=burst*2.5 !prop
+mud_wall MUD_FX2=hide MUD_FX3=front*3:160 +front@2.5*3:24
+mud_shackle MUD_FX1=cast MUD_FX2=zone
+mud_barrage MUD_FX2=zone MUD_FX3=burst*2.5:18
+mud_splash MUD_FX3=burst*1.2:26
+mud_slide MUD_FX1=cast:30
+grasping_mud MUD_FX1=cast:24
+mud_armor MUD_FX2=burst:240!
+quagmire MUD_FX2=zone MAGIC_CIRCLE=hide
+ultimate_mud MUD_FX2=hide MUD_FX3=hide +front~s:242

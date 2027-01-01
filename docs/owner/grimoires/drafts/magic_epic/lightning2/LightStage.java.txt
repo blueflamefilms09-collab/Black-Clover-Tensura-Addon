@@ -1,0 +1,9 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+
+/** The door from the film to the drawing: where the limbs are. In the game the caller fills the same table from the player model. */
+public final class LightStage {
+    private LightStage() {}
+    public static float[] limbs() { return HqLightning.LIMB; }
+    public static float[] past() { return HqLightning.PAST; }
+    public static void first(boolean yes) { HqLightning.first = yes; }
+}

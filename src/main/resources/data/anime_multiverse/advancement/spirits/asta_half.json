@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:spirits/devil_contract",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:demon_slayer_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.spirits.asta_half.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.spirits.asta_half.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_asta_union_half": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "asta.union.half"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_asta_union_half"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

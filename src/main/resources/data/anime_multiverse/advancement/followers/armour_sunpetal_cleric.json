@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/gift_sunpetal_cleric",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_sunpetal_cleric"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_sunpetal_cleric.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_sunpetal_cleric.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_sunpetal_cleric_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_sunpetal_cleric_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_sunpetal_cleric": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_sunpetal_cleric"
+          }
+        ]
+      }
+    },
+    "have_follower_sunpetal_cleric_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_sunpetal_cleric_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_sunpetal_cleric_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_sunpetal_cleric_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_sunpetal_cleric_hood"
+    ],
+    [
+      "have_follower_sunpetal_cleric"
+    ],
+    [
+      "have_follower_sunpetal_cleric_leggings"
+    ],
+    [
+      "have_follower_sunpetal_cleric_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

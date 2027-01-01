@@ -3,6 +3,8 @@ package com.newuniverse.nusmp.book;
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.blackclover.TimeStop;
+import com.newuniverse.nusmp.thread.ThreadConfig;
+import com.newuniverse.nusmp.thread.ThreadSpells;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.tensura.ability.magic.Element;
@@ -32,11 +34,23 @@ public class ThreadBook extends GrimoireBook {
             // 0.34: wiki spells, appended
             BookPage.zone("arachnes_web", "Arachne's Web", WikiSpells::arachnesWeb),
             BookPage.mid("dancing_doll", "Dancing Doll", WikiSpells::dancingDoll),
-            BookPage.mid("thread_mending", "Thread Magic: Mending", WikiSpells::threadMending));
+            BookPage.mid("thread_mending", "Thread Magic: Mending", WikiSpells::threadMending),
+            // 1.43.0: Vanessa's exclusive pages, appended last so no mode number moves (all are new; locked to her grimoire by CharacterSpells)
+            BookPage.mid("arresting_dark_weave", "Arresting Dark Weave", ThreadSpells::arrestingDarkWeave),
+            BookPage.mid("dancing_doll_recall", "Dancing Doll: Recall", ThreadSpells::dancingDollRecall),
+            BookPage.zone("thread_trap", "Thread Trap Generation", ThreadSpells::threadTrapGeneration),
+            new BookPage("reinforcement", "Reinforcement Magic and Mana Skin", "Reinforcement Magic and Mana Skin", 0, 0, 20, ThreadSpells::reinforcement));
 
     public ThreadBook() { super(MagicType.THREAD, 0xFFFF3355); }
     @Override protected List<BookPage> familyPages() { return pages; }
     @Override public ResourceKey<DamageType> damageType() { return TensuraDamageTypes.MAGIC_GENERIC; }
+
+    /** Rouge's page waits for the Witch Queen, for every way a page can open (mastery, the Grimoire Tower's gift). */
+    @Override
+    public String pageBlock(ServerPlayer p, ManasSkillInstance inst, int mode) {
+        String queen = com.newuniverse.nusmp.thread.RougeUnlock.block(inst, page(mode));
+        return queen != null ? queen : super.pageBlock(p, inst, mode);
+    }
 
     /** Bind one enemy with red thread (hard control, shared lock). */
     static boolean redThread(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
@@ -55,6 +69,7 @@ public class ThreadBook extends GrimoireBook {
 
     /** Summon Rouge for the day: once, she undoes your death (position 4 s ago, half your health). */
     static boolean rouge(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
+        if (ThreadConfig.rougeEntity()) return ThreadSpells.callRouge(b, i, p);   // 1.43.0: a real cat of thread; the old behaviour below runs when thread.rougeEntity is false
         if (i.getOrCreateTag().getBoolean("RougeArmed")) { fail(p, "Rouge is already watching over you."); return false; }
         i.getOrCreateTag().putBoolean("RougeArmed", true);
         b.castCircle(p, 0.8f);
@@ -70,7 +85,9 @@ public class ThreadBook extends GrimoireBook {
             t.putDouble("PX" + k, t.getDouble("PX" + (k - 1))); t.putDouble("PY" + k, t.getDouble("PY" + (k - 1))); t.putDouble("PZ" + k, t.getDouble("PZ" + (k - 1)));
         }
         t.putDouble("PX0", p.getX()); t.putDouble("PY0", p.getY()); t.putDouble("PZ0", p.getZ());
-        if (t.getBoolean("RougeArmed")) RougeCat.show(p);                  // 0.49: she stays on your head while she watches over you
+        com.newuniverse.nusmp.thread.RougeUnlock.tick(i, p);
+        ThreadSpells.reinforceTick(i, p);                                  // 1.43.0: the Mana Skin's upkeep and buffs
+        if (t.getBoolean("RougeArmed") && !ThreadConfig.rougeEntity()) RougeCat.show(p);                  // 0.49: she stays on your head while she watches over you
     }
 
     /** Rouge unravels and pulls you out of the way (the wiki: she unravels to dodge): a 12% chance to turn a blow aside. */
@@ -78,7 +95,7 @@ public class ThreadBook extends GrimoireBook {
     public boolean onTakenDamage(ManasSkillInstance i, LivingEntity owner, net.minecraft.world.damagesource.DamageSource source,
                                  io.github.manasmods.manascore.network.api.util.Changeable<Float> amount) {
         super.onTakenDamage(i, owner, source, amount);
-        if (owner instanceof ServerPlayer p && i.getOrCreateTag().getBoolean("RougeArmed") && source.getEntity() instanceof LivingEntity
+        if (owner instanceof ServerPlayer p && !ThreadConfig.rougeEntity() && i.getOrCreateTag().getBoolean("RougeArmed") && source.getEntity() instanceof LivingEntity
                 && p.getRandom().nextFloat() < 0.12f) {
             amount.set(0f);
             com.newuniverse.nusmp.vfx.VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.ROUGE_CAT, p, p.position().add(0, 1, 0), 0, 30, 2f);
@@ -91,7 +108,7 @@ public class ThreadBook extends GrimoireBook {
     public boolean onDeath(ManasSkillInstance i, LivingEntity owner, net.minecraft.world.damagesource.DamageSource source) {
         if (!super.onDeath(i, owner, source)) return false;   // five-sided fortune ward first
         var t = i.getOrCreateTag();
-        if (!(owner instanceof ServerPlayer p) || !t.getBoolean("RougeArmed")) return true;
+        if (!(owner instanceof ServerPlayer p) || ThreadConfig.rougeEntity() || !t.getBoolean("RougeArmed")) return true;   // 1.43.0: the real Rouge replaces the undo
         if (source.is(net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD)) return true;
         t.putBoolean("RougeArmed", false);
         i.setCoolDown(1200, 1);   // seconds: one in-game day
@@ -102,5 +119,19 @@ public class ThreadBook extends GrimoireBook {
         com.newuniverse.nusmp.vfx.VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.ROUGE_CAT, p, p.position().add(0, 1, 0), 0, 40, 2f);   // she unravels
         i.markDirty();
         return false;
+    }
+
+    /** VFX wave 4: the Thread sigil of the cast, next to the old circle (which stays; skills.classicVfx2 hides the new one). */
+    @Override
+    public void castCircle(ServerPlayer p, float power) {
+        super.castCircle(p, power);
+        com.newuniverse.nusmp.skill.SkillAnimeFx2.grimCast(p, com.newuniverse.nusmp.skill.SkillAnimeFx2.THREAD_BOOK, color, power);
+    }
+
+    /** VFX wave 4: the Thread impact, next to the old burst. */
+    @Override
+    public void impact(ServerPlayer p, net.minecraft.world.phys.Vec3 at, float power) {
+        super.impact(p, at, power);
+        com.newuniverse.nusmp.skill.SkillAnimeFx2.grimImpact(p, com.newuniverse.nusmp.skill.SkillAnimeFx2.THREAD_BOOK, color, at, power);
     }
 }

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:arcs/exam_last",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.arcs.exam_nine.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.arcs.exam_nine.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_exam_hands_9": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "exam.hands",
+        "arg": "9"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_exam_hands_9"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

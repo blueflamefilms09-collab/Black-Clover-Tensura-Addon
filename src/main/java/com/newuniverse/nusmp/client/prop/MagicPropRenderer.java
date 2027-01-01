@@ -14,7 +14,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /** 0.53: draws {@link MagicPropEntity} through the painter of its kind. */
 public class MagicPropRenderer extends EntityRenderer<MagicPropEntity> {
-    private static final ResourceLocation NONE = ResourceLocation.fromNamespaceAndPath("nusmp", "textures/particle/glow.png");
+    private static final ResourceLocation NONE = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/glow.png");
 
     public MagicPropRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
@@ -34,7 +34,7 @@ public class MagicPropRenderer extends EntityRenderer<MagicPropEntity> {
     @Override
     public void render(MagicPropEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         PropPainter painter = PropPainters.get(e.kind());
-        if (painter == null) return;
+        if (painter == null || com.newuniverse.nusmp.vfx.SpellArts.hidesProp(e.art(), e.life(), e.maxLife())) return;
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial, e.yRotO, e.getYRot())));
         try {

@@ -1,0 +1,22 @@
+# Needs code / to check in the game
+- rows.txt is written after the brief's form, not tried out.
+- bubble_refresher: the shell is drawn for 160 ticks at the server's radius 4, hinge behind on the caster's right (front). The caster stands in it up to the knees.
+- great_bubble: the server sends BUBBLE_FX2 also for every caught foe (small, radius 1.2 and up). They would each get a small great bubble inside the big one; that costs up to 6 times 900 faces, so hide the small ones or draw one single bubble there. The same with the small bursts (power .8).
+- great_bubble: the bubble lifts off the ground from tick 9 to 21; the foes float by the server's own levitation, check that they stay inside. The film's foe does not float.
+- ultimate_bubble: drawn for the server's own numbers: wind-up 160 ticks at radius 15, burst 60 ticks at power 4.5 (drawn radius = power x 10/3), echoes BUBBLE_FX2 for 40 ticks at power 7 (told from the wind-up by their length, 45 ticks or less). The wind-up is sent again every 40 ticks for at most 80; the drawing wants ONE run of 160.
+- ultimate_bubble: the burst is sent at ground height, the drawing takes a burst's ground as 1 below its middle: check the height, else it lies a block too deep.
+- The blows come at 0, 10 and 20 ticks after the release; the vault tears at 22.
+- All closed spaces are the finished dome (Dome.glass), recoloured, with the soap film drawn just inside it.
+- The scallop is drawn in code (its shape is a formula), painted sheet tex/magic_kit_draft.png. It is not a Blender model.
+- The soap film on the dome is drawn anew: its bands follow the outline as the watcher sees it, so it turns with them (nothing to wire).
+- bubble_strike: 1.6 blocks a tick for 22.4 blocks, like the real bolt; it pierces, so the drawn pop comes only at the end of its way. If the bolt hits a wall earlier the drawing flies on: hide it there, or send the pop where it stopped.
+- bubble_barrage: the five bubbles and the hoop are ONE drawing; the server sends one shape for each: hide those, send one along the crosshair for 20 blocks (rows.txt). They leave 1.15 ticks apart, the real ones together: up to 4.6 ticks late.
+- foam_blind: 30 ticks wanted (server 14, old row 24). The lather does not know where foes stand, it strikes the whole fan.
+- bubble_trap: throw 12 ticks, the dome shuts from tick 7 on and is shut at 13; the foe floats by the server's levitation. Radius from the server (1.2 and up).
+- bubble_burst: FX2 (16 ticks) and FX3 (26 ticks) start together; the FX3 of 16 ticks is the second pop. The first FX3 is sent at ground height, the drawing takes a burst's ground as 1 below its middle: send it 1 higher. The hit is at tick 0 on the server, the bubble tears at 3.6.
+- bubble_ride: the zone of 60 ticks must follow the caster at the feet and be turned with them (front). FX1 is sent 1 above the feet. BUBBLE_FX3 is taken as sent at ground height + 1.
+- bubble_barrier: front, because the pearly rim for the caster's own eyes lies before them. The drawing always shows four pearls; it is not told how many skins are left. The small burst (16 ticks) comes from the damage hook outside a cast: it needs the page name, else the old look stays.
+- bubble_mines: each mine is drawn for the 200 ticks the server gives it. When one goes off, ITS drawing must be stopped, else the mine is still there under its own pop. Five mines at once: about 705 faces.
+- rainbow_cocoon: the closed space is the finished dome; up to 2006 faces alone, so do not start a second one beside it.
+- bubble_whirl, bubble_bath: *3 is guessed from the server's sizes (size sent / 3 = radius in the drawing's measure); check the width in the game.
+- soap_slide: drawn behind the caster as they run; in the film the eye moves along, in the game the caster's own dash does that.

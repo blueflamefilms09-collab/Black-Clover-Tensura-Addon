@@ -1,0 +1,18 @@
+heavy_infighting GRAVITY_FX3=burst EARTH_SPIKES=hide
+demon_king GRAVITY_FX2=front:120 MAGIC_CIRCLE_EXPLOSION=hide
+gravity_sphere GRAVITY_FX1=hide GRAVITY_FX3=burst +cast@26:22
+gravity_well GRAVITY_FX2=zone SPATIAL_RIFT=hide
+crushing_weight GRAVITY_FX3=zone*2.6 EARTH_SPIKES=hide
+heavy_infighting_gladiator GRAVITY_FX1=cast GRAVITY_FX3=burst:32!
+evil_gods_pressure_craft GRAVITY_FX2=front:36 GRAVITY_FX1=cast:20 GRAVITY_FX3=burst
+lightened_step GRAVITY_FX2=zone*1.6
+weighted_blows GRAVITY_FX3=burst
+gravity_jab GRAVITY_FX1=cast
+ground_slam GRAVITY_IMPACT=zone*3
+featherfall GRAVITY_AURA=zone:200
+pressure_lane GRAVITY_LANES=front:30
+inward_pull GRAVITY_WELL=zone*3
+anchor_weight GRAVITY_LANES=cast
+weightless_burst GRAVITY_FX2=zone
+gravity_singularity GRAVITY_SINGULARITY=burst:60 MAGIC_CIRCLE_EXPLOSION=hide
+falling_weight GRAVITY_IMPACT=zone*3:30

@@ -1,0 +1,39 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.newuniverse.nusmp.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "OverlordUndeadHandlerMixin",
+    "LevelGuardMixin",
+    "LevelChunkGuardMixin",
+    "ResourceLocationMixin",
+    "HumanRaceEvolutionMixin",
+    "BeastfolkRaceEvolutionMixin",
+    "NightmareCosmeticsMixin",
+    "HeroWeaponEnchantableMixin",
+    "ChunkMapEmptyMixin",
+    "GameRulesOldNamesMixin",
+    "SkillShopPermitMixin",
+    "ResearcherEngravingMixin",
+    "SynthesisEngravingMixin",
+    "SkillShopBlacklistMixin",
+    "EnergyCostMixin",
+    "NightmareCopyGuardMixin",
+    "LuciferVictimMixin"
+  ],
+  "client": [
+    "client.ComingSoonTextMixin",
+    "client.ComingSoonTooltipMixin",
+    "client.FourKingdomsSlotMixin",
+    "client.PlayerModelMixin", "client.PlayerRendererMixin", "client.ItemInHandLayerMixin",
+    "client.OneGrimoireListMixin",
+    "client.AttackIconMixin",
+    "client.StormCloudMixin",
+    "client.StormFogMixin",
+    "client.HiddenShotHitMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -1,0 +1,1564 @@
+{
+ "pairs": [
+  {
+   "id": "db_goku",
+   "character": "Son Goku",
+   "unique": "Limitless Warrior",
+   "ultimate": "Wukong, God of Limitless Combat",
+   "exists_in_mod": true,
+   "idea": "Gets better DURING a fight. Wins long duels.",
+   "get_unique": "Win 10 fights against foes with more Battle Power than you.",
+   "awaken": "Reach Ultra Instinct Sign, then survive 60 seconds against the Goku boss without using a finisher.",
+   "unique_passives": [
+    {
+     "name": "Limit Break",
+     "does": "+2% damage for every 5 s in the same fight, up to +40%. Resets 10 s after the fight."
+    },
+    {
+     "name": "Fast Learner",
+     "does": "The second time a foe uses the same attack on you, it deals 25% less; from the fourth time 50% less (this fight only)."
+    },
+    {
+     "name": "Zenkai Blood",
+     "does": "Zenkai gains are 50% larger."
+    }
+   ],
+   "unique_actives": [
+    {
+     "name": "Kamehameha",
+     "prim": "BEAM",
+     "dmg": 90,
+     "range": 56,
+     "radius": 2.2,
+     "cost_pct": 6,
+     "cooldown_s": 10,
+     "does": "Hold to charge (100% to 250%), release. Can be bent while it flies."
+    },
+    {
+     "name": "Kaio-ken Burst",
+     "prim": "SPEED",
+     "dmg": 0,
+     "range": 0,
+     "radius": 0,
+     "cost_pct": 4,
+     "cooldown_s": 20,
+     "does": "8 s: one more Kaio-ken stage than you normally may use, strain waits until it ends."
+    },
+    {
+     "name": "Instant Transmission",
+     "prim": "RUSH",
+     "dmg": 40,
+     "range": 48,
+     "radius": 0,
+     "cost_pct": 5,
+     "cooldown_s": 8,
+     "does": "Appear behind the foe you look at; the next blow cannot be blocked."
+    }
+   ],
+   "ultimate_passives": [
+    {
+     "name": "Autonomous Ultra Instinct",
+     "does": "Dodges by itself: 65% (attacks from behind 100%), each dodge costs stamina. Never dodges what the Souls rules mark as undodgeable."
+    },
+    {
+     "name": "Limit Break: No Ceiling",
+     "does": "The bonus goes up to +100% and no longer resets between foes, only after 30 s of peace."
+    },
+    {
+     "name": "Perfect Memory",
+     "does": "Fast Learner starts at 50% and is remembered for each kind of foe forever."
+    },
+    {
+     "name": "God Ki",
+     "does": "Your Ki cannot be sensed, drained or sealed by anything below God class."
+    },
+    {
+     "name": "One More Time",
+     "does": "Once in 3 minutes a killing blow leaves you at 1 heart, gives 4 s of invulnerability and a full Zenkai."
+    }
+   ],
+   "ultimate_actives": [
+    {
+     "name": "True Kamehameha",
+     "prim": "BEAM",
+     "dmg": 260,
+     "range": 80,
+     "radius": 4,
+     "cost_pct": 10,
+     "cooldown_s": 25,
+     "does": "Breaks every barrier below God class and goes through foes."
+    },
+    {
+     "name": "Supreme Meteor Rush",
+     "prim": "RUSH",
+     "dmg": 45,
+     "range": 24,
+     "radius": 0,
+     "cost_pct": 7,
+     "cooldown_s": 14,
+     "does": "12 blows from all sides, then a kick into the air; each blow lowers armour 5% for 6 s."
+    },
+    {
+     "name": "Instant Transmission Kamehameha",
+     "prim": "BEAM",
+     "dmg": 220,
+     "range": 20,
+     "radius": 3,
+     "cost_pct": 9,
+     "cooldown_s": 22,
+     "does": "Teleports WHILE the beam is charged: fires from where the foe does not look."
+    },
+    {
+     "name": "Evil Containment Wave",
+     "prim": "SEAL",
+     "dmg": 0,
+     "range": 36,
+     "radius": 0,
+     "cost_pct": 10,
+     "cooldown_s": 60,
+     "does": "Seals a foe below 20% life. Bosses: stunned 6 s instead."
+    },
+    {
+     "name": "Dragon Fist Explosion",
+     "prim": "BLAST",
+     "dmg": 420,
+     "range": 12,
+     "radius": 10,
+     "cost_pct": 18,
+     "cooldown_s": 120,
+     "does": "Finisher. A golden dragon goes through the foe, coils round it and explodes."
+    }
+   ]
+  },
+  {
+   "id": "db_vegeta",
+   "character": "Vegeta",
+   "unique": "Saiyan Prince",
+   "ultimate": "Vegeta, God of Pride",
+   "exists_in_mod": true,
+   "idea": "Never falls back. The more he is hurt, the harder he hits.",
+   "get_unique": "Kill a foe while below 25% life, five times.",
+   "awaken": "Reach Super Saiyan Blue, then beat an elite while standing inside your own Pride circle the whole time.",
+   "unique_passives": [
+    {
+     "name": "Royal Pride",
+     "does": "No knockback and no stagger while above 50% stamina."
+    },
+    {
+     "name": "Ego's Fuel",
+     "does": "30% of the damage you take is stored; the next technique adds all of it."
+    },
+    {
+     "name": "Elite Training",
+     "does": "Training gives double progress."
+    }
+   ],
+   "unique_actives": [
+    {
+     "name": "Galick Gun",
+     "prim": "BEAM",
+     "dmg": 95,
+     "range": 56,
+     "radius": 2,
+     "cost_pct": 6,
+     "cooldown_s": 9,
+     "does": "Faster than a Kamehameha; wins a beam clash at equal charge."
+    },
+    {
+     "name": "Big Bang Attack",
+     "prim": "BLAST",
+     "dmg": 110,
+     "range": 44,
+     "radius": 8,
+     "cost_pct": 7,
+     "cooldown_s": 14,
+     "does": "One palm-sized sphere, a huge explosion."
+    },
+    {
+     "name": "Dirty Fireworks",
+     "prim": "RUSH",
+     "dmg": 70,
+     "range": 16,
+     "radius": 4,
+     "cost_pct": 5,
+     "cooldown_s": 10,
+     "does": "Grab, throw up, blast. Kills below 10% life at once (not bosses)."
+    }
+   ],
+   "ultimate_passives": [
+    {
+     "name": "Pride of the Royal Blood",
+     "does": "Foes with less Battle Power within 16 blocks lose 20% attack and cannot flee or teleport away."
+    },
+    {
+     "name": "Ego Unbound",
+     "does": "Stores 60% of taken damage, no cap below 5x your normal technique damage."
+    },
+    {
+     "name": "Blue Evolution",
+     "does": "Each 10% of missing life gives +12% damage and +6% defence."
+    },
+    {
+     "name": "Never Again",
+     "does": "Immune to fear, charm, mind control and sealing."
+    },
+    {
+     "name": "Prince's Wrath",
+     "does": "Beats a guard: 50% of blocked damage still goes through."
+    }
+   ],
+   "ultimate_actives": [
+    {
+     "name": "Final Flash",
+     "prim": "BEAM",
+     "dmg": 300,
+     "range": 80,
+     "radius": 5,
+     "cost_pct": 12,
+     "cooldown_s": 30,
+     "does": "The wide beam. Holding longer than 3 s adds 10% for each second, up to 8 s."
+    },
+    {
+     "name": "Gamma Burst Flash",
+     "prim": "BEAM",
+     "dmg": 240,
+     "range": 64,
+     "radius": 6,
+     "cost_pct": 10,
+     "cooldown_s": 24,
+     "does": "Both hands, fired as a cone at close range."
+    },
+    {
+     "name": "Hakai",
+     "prim": "SEAL",
+     "dmg": 0,
+     "range": 16,
+     "radius": 0,
+     "cost_pct": 12,
+     "cooldown_s": 45,
+     "does": "Erases projectiles, summons and shields in front of him; foes lose 20% of their current life."
+    },
+    {
+     "name": "Prideful Counter",
+     "prim": "GUARD",
+     "dmg": 180,
+     "range": 5,
+     "radius": 0,
+     "cost_pct": 5,
+     "cooldown_s": 12,
+     "does": "0.6 s stance: the blow is stopped and returned at triple strength."
+    },
+    {
+     "name": "Final Explosion",
+     "prim": "DETONATE",
+     "dmg": 520,
+     "range": 0,
+     "radius": 24,
+     "cost_pct": 25,
+     "cooldown_s": 180,
+     "does": "Finisher. Costs 60% of his own life, never kills him. Allies inside are shielded."
+    }
+   ]
+  },
+  {
+   "id": "db_gohan",
+   "character": "Gohan",
+   "unique": "Half-Saiyan Scholar",
+   "ultimate": "Gohan, God of the Beast",
+   "exists_in_mod": true,
+   "idea": "Calm until somebody he protects is hurt. The highest single hit of all twelve.",
+   "get_unique": "Read 5 codex pages about foes and let an ally or pet be saved by you 10 times.",
+   "awaken": "Let your rage bar fill to 100% twice in one fight and win it.",
+   "unique_passives": [
+    {
+     "name": "Hidden Power",
+     "does": "Below 40% life: +50% damage for 12 s, once a minute."
+    },
+    {
+     "name": "Scholar",
+     "does": "The weak point of a foe is marked after 8 s; hits on it deal +30%."
+    },
+    {
+     "name": "Guardian's Heart",
+     "does": "Allies within 12 blocks take 15% less damage."
+    }
+   ],
+   "unique_actives": [
+    {
+     "name": "Masenko",
+     "prim": "STOP",
+     "dmg": 85,
+     "range": 34,
+     "radius": 3,
+     "cost_pct": 5,
+     "cooldown_s": 8,
+     "does": "Stuns 0.8 s. Short charge, always ready."
+    },
+    {
+     "name": "Super Kamehameha",
+     "prim": "BEAM",
+     "dmg": 130,
+     "range": 60,
+     "radius": 3,
+     "cost_pct": 8,
+     "cooldown_s": 15,
+     "does": "The one-handed wave: can be fired while running."
+    },
+    {
+     "name": "Soaring Dragon Strike",
+     "prim": "RUSH",
+     "dmg": 60,
+     "range": 18,
+     "radius": 0,
+     "cost_pct": 5,
+     "cooldown_s": 9,
+     "does": "Upwards combination that keeps the foe in the air."
+    }
+   ],
+   "ultimate_passives": [
+    {
+     "name": "Beast",
+     "does": "Rage fills from damage to you AND to allies; at 100%: 20 s of Beast, +120% damage, cannot be staggered."
+    },
+    {
+     "name": "Latent Rage",
+     "does": "An ally falling fills the bar at once and heals you by 50%."
+    },
+    {
+     "name": "Ultimate Focus",
+     "does": "Weak points are always marked, hits there +75%."
+    },
+    {
+     "name": "Unwavering Guardian",
+     "does": "Takes 50% of the damage for allies within 16 blocks and 40% less himself while doing it."
+    },
+    {
+     "name": "Potential Without End",
+     "does": "Every mastered form adds +3% to all stats, for good."
+    }
+   ],
+   "ultimate_actives": [
+    {
+     "name": "Beast Masenko",
+     "prim": "STOP",
+     "dmg": 220,
+     "range": 44,
+     "radius": 4,
+     "cost_pct": 8,
+     "cooldown_s": 12,
+     "does": "Stuns 1.5 s."
+    },
+    {
+     "name": "Father-Son Kamehameha",
+     "prim": "BEAM",
+     "dmg": 300,
+     "range": 72,
+     "radius": 4,
+     "cost_pct": 11,
+     "cooldown_s": 30,
+     "does": "Every ally who also charges a beam nearby adds 50% of it."
+    },
+    {
+     "name": "Beast Rush",
+     "prim": "RUSH",
+     "dmg": 55,
+     "range": 24,
+     "radius": 0,
+     "cost_pct": 6,
+     "cooldown_s": 12,
+     "does": "10 blows; each one that hits fills rage by 4%."
+    },
+    {
+     "name": "Mystic Shield",
+     "prim": "GUARD",
+     "dmg": 0,
+     "range": 8,
+     "radius": 8,
+     "cost_pct": 6,
+     "cooldown_s": 20,
+     "does": "A dome for the whole group, 8 s."
+    },
+    {
+     "name": "Beast Special Beam Cannon",
+     "prim": "BEAM",
+     "dmg": 600,
+     "range": 96,
+     "radius": 1.2,
+     "cost_pct": 20,
+     "cooldown_s": 120,
+     "does": "Finisher. Thin, needs 2.5 s, goes through everything and ignores armour."
+    }
+   ]
+  },
+  {
+   "id": "db_future_trunks",
+   "character": "Future Trunks",
+   "unique": "Timeline Savior",
+   "ultimate": "Trunks, God of Hope",
+   "exists_in_mod": true,
+   "idea": "The sword fighter. Undoes bad moments.",
+   "get_unique": "Beat a boss that killed you before.",
+   "awaken": "Carry the last living member of a party (or a pet) through a boss fight at below 30% life.",
+   "unique_passives": [
+    {
+     "name": "Chronology Denial",
+     "does": "Once in 2 minutes a killing blow is undone: 4 s back in place and life."
+    },
+    {
+     "name": "Z Sword School",
+     "does": "Sword hits restore 2% Ki; sword techniques cost half."
+    },
+    {
+     "name": "Survivor",
+     "does": "+15% speed and +15% damage while outnumbered."
+    }
+   ],
+   "unique_actives": [
+    {
+     "name": "Burning Attack",
+     "prim": "BEAM",
+     "dmg": 100,
+     "range": 52,
+     "radius": 2.4,
+     "cost_pct": 6,
+     "cooldown_s": 9,
+     "does": "Quick hand signs, then the burst; the flash blinds mobs 2 s."
+    },
+    {
+     "name": "Shining Slash",
+     "prim": "RUSH",
+     "dmg": 24,
+     "range": 18,
+     "radius": 0,
+     "cost_pct": 5,
+     "cooldown_s": 8,
+     "does": "8 cuts with the blade in hand."
+    },
+    {
+     "name": "Finish Buster",
+     "prim": "BLAST",
+     "dmg": 120,
+     "range": 40,
+     "radius": 10,
+     "cost_pct": 8,
+     "cooldown_s": 15,
+     "does": "Overhead sphere."
+    }
+   ],
+   "ultimate_passives": [
+    {
+     "name": "Hope of the Future",
+     "does": "Allies in 24 blocks cannot fall below 1 heart for 5 s after they first would (once a minute each)."
+    },
+    {
+     "name": "Denied Fate",
+     "does": "Chronology Denial works every 45 s and also brings back cooldowns."
+    },
+    {
+     "name": "Blade of Every Survivor",
+     "does": "All sword hits add Ki damage equal to 60% of your Ki Blast."
+    },
+    {
+     "name": "Super Saiyan Rage",
+     "does": "+80% damage while any ally is down or nobody is left."
+    },
+    {
+     "name": "Time Traveller",
+     "does": "Immune to slowness, time stop and cooldown curses."
+    }
+   ],
+   "ultimate_actives": [
+    {
+     "name": "Sword of Hope",
+     "prim": "RUSH",
+     "dmg": 360,
+     "range": 14,
+     "radius": 5,
+     "cost_pct": 14,
+     "cooldown_s": 40,
+     "does": "A blade of everybody's Ki, 10 s: every swing sends a cutting wave of 120."
+    },
+    {
+     "name": "Heat Dome Attack",
+     "prim": "BEAM",
+     "dmg": 280,
+     "range": 64,
+     "radius": 6,
+     "cost_pct": 11,
+     "cooldown_s": 28,
+     "does": "Straight up: throws airborne foes out of the sky."
+    },
+    {
+     "name": "Final Hope Slash",
+     "prim": "RUSH",
+     "dmg": 70,
+     "range": 30,
+     "radius": 0,
+     "cost_pct": 8,
+     "cooldown_s": 16,
+     "does": "A dash through all foes in a line; hits 0.5 s after he passed."
+    },
+    {
+     "name": "Mafuba, Future Style",
+     "prim": "SEAL",
+     "dmg": 0,
+     "range": 30,
+     "radius": 0,
+     "cost_pct": 10,
+     "cooldown_s": 60,
+     "does": "Seals below 25% life; bosses lose one buff and are stunned 5 s."
+    },
+    {
+     "name": "Galick Gun Father and Son",
+     "prim": "BEAM",
+     "dmg": 480,
+     "range": 80,
+     "radius": 5,
+     "cost_pct": 18,
+     "cooldown_s": 120,
+     "does": "Finisher. A shadow of Vegeta fires beside him."
+    }
+   ]
+  },
+  {
+   "id": "db_goten",
+   "character": "Goten",
+   "unique": "Hybrid Prodigy",
+   "ultimate": "Goten, God of Inheritance",
+   "exists_in_mod": true,
+   "idea": "Learns everything faster and borrows from his family.",
+   "get_unique": "Become Super Saiyan below 40,000 Battle Power.",
+   "awaken": "Use 8 different arts in one fight and win it.",
+   "unique_passives": [
+    {
+     "name": "Born Talent",
+     "does": "Form mastery and Battle Power grow 50% faster."
+    },
+    {
+     "name": "Prodigy's Pace",
+     "does": "+6% speed and attack speed for each hit in a row, up to +30%."
+    },
+    {
+     "name": "Playful",
+     "does": "Foes lose sight of him for 1 s after a perfect dodge."
+    }
+   ],
+   "unique_actives": [
+    {
+     "name": "Assault!",
+     "prim": "RUSH",
+     "dmg": 45,
+     "range": 16,
+     "radius": 0,
+     "cost_pct": 4,
+     "cooldown_s": 7,
+     "does": "Three blows and a throw."
+    },
+    {
+     "name": "Full Power Energy Volley",
+     "prim": "BARRAGE",
+     "dmg": 12,
+     "range": 34,
+     "radius": 0,
+     "cost_pct": 6,
+     "cooldown_s": 12,
+     "does": "16 blasts that home in."
+    },
+    {
+     "name": "Super Kamehameha",
+     "prim": "BEAM",
+     "dmg": 115,
+     "range": 56,
+     "radius": 2.6,
+     "cost_pct": 8,
+     "cooldown_s": 15,
+     "does": "His brother's wave."
+    }
+   ],
+   "ultimate_passives": [
+    {
+     "name": "Inheritance",
+     "does": "Picks ONE passive of each: Goku, Vegeta, Gohan (the unique version), changeable once a day."
+    },
+    {
+     "name": "Family Technique",
+     "does": "May put any two unique actives of other pairs in his slots."
+    },
+    {
+     "name": "Prodigy Without Limits",
+     "does": "Every new art learned: +1% damage, up to +60%."
+    },
+    {
+     "name": "Endless Energy",
+     "does": "Ki comes back 3x as fast; arts below 5% cost are free."
+    },
+    {
+     "name": "Little Brother",
+     "does": "With any ally near: +35% to all stats."
+    }
+   ],
+   "ultimate_actives": [
+    {
+     "name": "Family Kamehameha",
+     "prim": "BEAM",
+     "dmg": 320,
+     "range": 80,
+     "radius": 5,
+     "cost_pct": 12,
+     "cooldown_s": 35,
+     "does": "Shadows of Goku and Gohan fire with him: three beams into one."
+    },
+    {
+     "name": "Charging Ultra Buu Volleyball",
+     "prim": "PSYCHIC",
+     "dmg": 60,
+     "range": 24,
+     "radius": 0,
+     "cost_pct": 7,
+     "cooldown_s": 18,
+     "does": "Hits the foe up and across three times, then smashes it down."
+    },
+    {
+     "name": "Ghost Decoys",
+     "prim": "DETONATE",
+     "dmg": 70,
+     "range": 24,
+     "radius": 4,
+     "cost_pct": 8,
+     "cooldown_s": 20,
+     "does": "Four ghosts that chase and explode."
+    },
+    {
+     "name": "Super Afterimage",
+     "prim": "VEIL",
+     "dmg": 0,
+     "range": 0,
+     "radius": 0,
+     "cost_pct": 5,
+     "cooldown_s": 14,
+     "does": "Five copies for 6 s; mobs and NPCs attack them."
+    },
+    {
+     "name": "Super Ghost Finale",
+     "prim": "DETONATE",
+     "dmg": 460,
+     "range": 32,
+     "radius": 18,
+     "cost_pct": 18,
+     "cooldown_s": 120,
+     "does": "Finisher. Ten ghosts hold the foe, then all go off at once."
+    }
+   ]
+  },
+  {
+   "id": "db_trunks",
+   "character": "Trunks",
+   "unique": "Capsule Corp Heir",
+   "ultimate": "Trunks, God of Invention",
+   "exists_in_mod": true,
+   "idea": "Gadgets and timing. The safest fighter.",
+   "get_unique": "Craft 5 relic upgrades or 10 pieces of machinery.",
+   "awaken": "Win an elite fight without being hit more than three times.",
+   "unique_passives": [
+    {
+     "name": "Tactical Mind",
+     "does": "Cooldowns run 20% faster while no foe is within 8 blocks."
+    },
+    {
+     "name": "Capsule Pocket",
+     "does": "One capsule: holds a set of armour and weapon, changes in a blink."
+    },
+    {
+     "name": "Emergency Exit",
+     "does": "Below 20% life: smoke, 3 s unseen, 12 blocks back (once in 2 minutes)."
+    }
+   ],
+   "unique_actives": [
+    {
+     "name": "High Speed Rush",
+     "prim": "RUSH",
+     "dmg": 32,
+     "range": 18,
+     "radius": 0,
+     "cost_pct": 4,
+     "cooldown_s": 7,
+     "does": "Five blows."
+    },
+    {
+     "name": "Full Power Energy Wave",
+     "prim": "BLAST",
+     "dmg": 85,
+     "range": 0,
+     "radius": 12,
+     "cost_pct": 6,
+     "cooldown_s": 13,
+     "does": "Pushes everything away."
+    },
+    {
+     "name": "Capsule Trap",
+     "prim": "CAPSULE",
+     "dmg": 60,
+     "range": 20,
+     "radius": 4,
+     "cost_pct": 4,
+     "cooldown_s": 12,
+     "does": "Holds the first foe that steps on it for 3 s."
+    }
+   ],
+   "ultimate_passives": [
+    {
+     "name": "Genius of Two Houses",
+     "does": "Cooldowns run 40% faster, always."
+    },
+    {
+     "name": "Gravity Chamber",
+     "does": "Foes within 10 blocks are slowed 30% and cannot fly higher."
+    },
+    {
+     "name": "Analyst",
+     "does": "Sees life, weak point, next move of any foe he looks at for 2 s."
+    },
+    {
+     "name": "Spare Capsules",
+     "does": "Emergency Exit has 3 charges (one back per minute)."
+    },
+    {
+     "name": "Upgrade Everything",
+     "does": "Weapon and armour count as one grade higher for him."
+    }
+   ],
+   "ultimate_actives": [
+    {
+     "name": "Finish Buster Omega",
+     "prim": "BLAST",
+     "dmg": 300,
+     "range": 48,
+     "radius": 14,
+     "cost_pct": 11,
+     "cooldown_s": 28,
+     "does": "Marks the place first: the fair warning belongs to its power."
+    },
+    {
+     "name": "Capsule Drone Swarm",
+     "prim": "BARRAGE",
+     "dmg": 22,
+     "range": 40,
+     "radius": 0,
+     "cost_pct": 8,
+     "cooldown_s": 20,
+     "does": "8 drones for 12 s, each shoots the foe he hit last."
+    },
+    {
+     "name": "Gravity Crush",
+     "prim": "PSYCHIC",
+     "dmg": 180,
+     "range": 28,
+     "radius": 8,
+     "cost_pct": 9,
+     "cooldown_s": 22,
+     "does": "400 times gravity: foes are pressed down, flyers fall."
+    },
+    {
+     "name": "Barrier Capsule",
+     "prim": "GUARD",
+     "dmg": 0,
+     "range": 0,
+     "radius": 6,
+     "cost_pct": 6,
+     "cooldown_s": 25,
+     "does": "6 s dome for everybody inside."
+    },
+    {
+     "name": "Hyper Maiden Blast",
+     "prim": "BEAM",
+     "dmg": 450,
+     "range": 72,
+     "radius": 5,
+     "cost_pct": 18,
+     "cooldown_s": 120,
+     "does": "Finisher. The cannon unfolds from a capsule (1.5 s), then one line of light."
+    }
+   ]
+  },
+  {
+   "id": "db_bardock",
+   "character": "Bardock",
+   "unique": "Fate's Rebel",
+   "ultimate": "Bardock, God of Defied Fate",
+   "exists_in_mod": false,
+   "idea": "Sees what is coming and fights it anyway.",
+   "get_unique": "Win a fight that the scouter rated as hopeless (foe above 3x your Battle Power).",
+   "awaken": "Die to a boss, come back within one day and beat it.",
+   "unique_passives": [
+    {
+     "name": "Glimpse of the Future",
+     "does": "Boss moves are outlined 0.4 s before they start."
+    },
+    {
+     "name": "Low-Class Rebel",
+     "does": "+8% damage for every 25% the foe is stronger, up to +40%."
+    },
+    {
+     "name": "Squad Leader",
+     "does": "Allies near get half of his bonus."
+    }
+   ],
+   "unique_actives": [
+    {
+     "name": "Final Spirit Cannon",
+     "prim": "BLAST",
+     "dmg": 120,
+     "range": 40,
+     "radius": 6,
+     "cost_pct": 7,
+     "cooldown_s": 12,
+     "does": "Thrown, not shot: flies in an arc."
+    },
+    {
+     "name": "Riot Javelin",
+     "prim": "STOP",
+     "dmg": 80,
+     "range": 30,
+     "radius": 3,
+     "cost_pct": 5,
+     "cooldown_s": 8,
+     "does": "Pins the foe for 1 s."
+    },
+    {
+     "name": "Rebellion Combo",
+     "prim": "RUSH",
+     "dmg": 34,
+     "range": 16,
+     "radius": 0,
+     "cost_pct": 4,
+     "cooldown_s": 8,
+     "does": "Six rough blows."
+    }
+   ],
+   "ultimate_passives": [
+    {
+     "name": "Foresight",
+     "does": "Moves are shown 1 s ahead; the first hit of every string misses him."
+    },
+    {
+     "name": "Fate Defied",
+     "does": "A killing blow has a 50% chance to miss completely (40 s wait after it worked)."
+    },
+    {
+     "name": "Last Stand",
+     "does": "Alone or last alive: +100% damage, no stagger."
+    },
+    {
+     "name": "Rebel Against Gods",
+     "does": "Against bosses and God class foes: +60% damage, no damage cap applies to him."
+    },
+    {
+     "name": "Bloodline",
+     "does": "Every Saiyan ally gets +20% to all stats."
+    }
+   ],
+   "ultimate_actives": [
+    {
+     "name": "Revenge Final Cannon",
+     "prim": "BLAST",
+     "dmg": 300,
+     "range": 56,
+     "radius": 10,
+     "cost_pct": 11,
+     "cooldown_s": 26,
+     "does": "Adds 50% of the damage taken in the last 10 s."
+    },
+    {
+     "name": "Future Counter",
+     "prim": "GUARD",
+     "dmg": 200,
+     "range": 8,
+     "radius": 0,
+     "cost_pct": 5,
+     "cooldown_s": 12,
+     "does": "Steps aside before the blow and hits first."
+    },
+    {
+     "name": "Heat Phalanx",
+     "prim": "RUSH",
+     "dmg": 260,
+     "range": 12,
+     "radius": 4,
+     "cost_pct": 8,
+     "cooldown_s": 16,
+     "does": "One burning fist, breaks guard and armour for 8 s."
+    },
+    {
+     "name": "Rebel's Roar",
+     "prim": "AURA",
+     "dmg": 0,
+     "range": 0,
+     "radius": 20,
+     "cost_pct": 6,
+     "cooldown_s": 45,
+     "does": "12 s: allies cannot be staggered and deal +30%."
+    },
+    {
+     "name": "The Last Spirit Cannon",
+     "prim": "BLAST",
+     "dmg": 560,
+     "range": 64,
+     "radius": 16,
+     "cost_pct": 20,
+     "cooldown_s": 120,
+     "does": "Finisher. Cannot be cancelled by anything once it is thrown."
+    }
+   ]
+  },
+  {
+   "id": "db_broly",
+   "character": "Broly",
+   "unique": "Legendary Berserker",
+   "ultimate": "Broly, God of Endless Wrath",
+   "exists_in_mod": false,
+   "idea": "Grows without end. Strongest body, least control.",
+   "get_unique": "Become a Great Ape and kill 20 foes in one night.",
+   "awaken": "Stay in rage for 90 seconds in a row and still win.",
+   "unique_passives": [
+    {
+     "name": "Wrath",
+     "does": "+1.5% to all stats for each second in combat, up to +60%."
+    },
+    {
+     "name": "Thick Skin",
+     "does": "Ki blasts below 5% of his life do nothing."
+    },
+    {
+     "name": "Too Angry to Fall",
+     "does": "Cannot be knocked down while in rage."
+    }
+   ],
+   "unique_actives": [
+    {
+     "name": "Eraser Blow",
+     "prim": "BLAST",
+     "dmg": 115,
+     "range": 12,
+     "radius": 6,
+     "cost_pct": 6,
+     "cooldown_s": 10,
+     "does": "A sphere pushed into the foe with the arm."
+    },
+    {
+     "name": "Gigantic Charge",
+     "prim": "RUSH",
+     "dmg": 90,
+     "range": 24,
+     "radius": 3,
+     "cost_pct": 5,
+     "cooldown_s": 9,
+     "does": "Runs through walls (if griefing is on) and carries the foe along."
+    },
+    {
+     "name": "Ground Slam",
+     "prim": "BLAST",
+     "dmg": 70,
+     "range": 0,
+     "radius": 9,
+     "cost_pct": 5,
+     "cooldown_s": 9,
+     "does": "Throws all around him into the air."
+    }
+   ],
+   "ultimate_passives": [
+    {
+     "name": "Endless Wrath",
+     "does": "+3% each second with NO ceiling up to +300%; falls slowly after the fight."
+    },
+    {
+     "name": "Legendary Body",
+     "does": "Max life x2, takes 35% less, immune to bleeding, poison, slowness."
+    },
+    {
+     "name": "Ape Without the Tail",
+     "does": "Great Ape strength in human size: +50% damage to anything larger than him."
+    },
+    {
+     "name": "Green Barrier",
+     "does": "While charging he has a barrier of 30% of his life."
+    },
+    {
+     "name": "Wrath Shield",
+     "does": "Hits that would stagger him fill wrath by 10% instead."
+    }
+   ],
+   "ultimate_actives": [
+    {
+     "name": "Omega Blaster",
+     "prim": "BLAST",
+     "dmg": 360,
+     "range": 48,
+     "radius": 18,
+     "cost_pct": 13,
+     "cooldown_s": 35,
+     "does": "A green sphere that grows while it flies."
+    },
+    {
+     "name": "Blaster Meteor",
+     "prim": "BARRAGE",
+     "dmg": 40,
+     "range": 0,
+     "radius": 20,
+     "cost_pct": 10,
+     "cooldown_s": 24,
+     "does": "Blasts in all directions for 4 s; allies are spared."
+    },
+    {
+     "name": "Grab and Smash",
+     "prim": "RUSH",
+     "dmg": 320,
+     "range": 6,
+     "radius": 4,
+     "cost_pct": 8,
+     "cooldown_s": 15,
+     "does": "The famous one: up, down, up, down. Bosses take the damage without being lifted."
+    },
+    {
+     "name": "Savage Roar",
+     "prim": "BLAST",
+     "dmg": 120,
+     "range": 16,
+     "radius": 10,
+     "cost_pct": 6,
+     "cooldown_s": 14,
+     "does": "From the mouth; foes lose their buffs."
+    },
+    {
+     "name": "Gigantic Roar",
+     "prim": "BEAM",
+     "dmg": 600,
+     "range": 72,
+     "radius": 9,
+     "cost_pct": 22,
+     "cooldown_s": 120,
+     "does": "Finisher. The widest beam of all; he cannot turn while it burns."
+    }
+   ]
+  },
+  {
+   "id": "db_vegito",
+   "character": "Vegito",
+   "unique": "Potara Warrior",
+   "ultimate": "Vegito, God of the Perfect Union",
+   "exists_in_mod": false,
+   "idea": "Two fighters in one. Never in danger, always mocking.",
+   "get_unique": "Own one Goku art and one Vegeta art, mastered, and find a pair of Potara earrings.",
+   "awaken": "Beat an elite without using your right hand: only left-hand arts and kicks.",
+   "unique_passives": [
+    {
+     "name": "Two Minds",
+     "does": "Two arts may charge at the same time."
+    },
+    {
+     "name": "Taunt",
+     "does": "Foes within 12 blocks attack him first and deal 10% less."
+    },
+    {
+     "name": "Super Dodge",
+     "does": "20% dodge while not attacking."
+    }
+   ],
+   "unique_actives": [
+    {
+     "name": "Final Kamehameha",
+     "prim": "BEAM",
+     "dmg": 140,
+     "range": 64,
+     "radius": 3.4,
+     "cost_pct": 8,
+     "cooldown_s": 15,
+     "does": "Blue and gold twisted."
+    },
+    {
+     "name": "Spirit Sword",
+     "prim": "RUSH",
+     "dmg": 90,
+     "range": 14,
+     "radius": 2,
+     "cost_pct": 5,
+     "cooldown_s": 8,
+     "does": "A blade of Ki out of the hand, length grows with the charge."
+    },
+    {
+     "name": "Split Finger Shot",
+     "prim": "BARRAGE",
+     "dmg": 11,
+     "range": 36,
+     "radius": 0,
+     "cost_pct": 5,
+     "cooldown_s": 10,
+     "does": "10 thin darts, split again after a hit."
+    }
+   ],
+   "ultimate_passives": [
+    {
+     "name": "Perfect Union",
+     "does": "All stats x1.6. With a second player who also wears a Potara: x2.2 and the second one rides along as his second mind (both agree, 5 minutes)."
+    },
+    {
+     "name": "Two Minds, One God",
+     "does": "Every art is cast twice: the echo deals 50%."
+    },
+    {
+     "name": "Barrier of Confidence",
+     "does": "Invisible barrier: the first hit of every 4 s does nothing."
+    },
+    {
+     "name": "Mockery",
+     "does": "A foe that misses him takes +40% damage for 5 s."
+    },
+    {
+     "name": "Blue Kamikaze",
+     "does": "Ki never falls below 20%."
+    }
+   ],
+   "ultimate_actives": [
+    {
+     "name": "Final Kamehameha God",
+     "prim": "BEAM",
+     "dmg": 380,
+     "range": 88,
+     "radius": 5,
+     "cost_pct": 13,
+     "cooldown_s": 32,
+     "does": "The echo fires from the other side."
+    },
+    {
+     "name": "Spirit Excalibur",
+     "prim": "RUSH",
+     "dmg": 260,
+     "range": 24,
+     "radius": 4,
+     "cost_pct": 9,
+     "cooldown_s": 16,
+     "does": "Holds the foe on the blade for 1.5 s."
+    },
+    {
+     "name": "Big Bang Flash",
+     "prim": "BLAST",
+     "dmg": 280,
+     "range": 40,
+     "radius": 12,
+     "cost_pct": 10,
+     "cooldown_s": 24,
+     "does": "Turns the foe into a sweet below 12% life (it drops a candy; not bosses, not players)."
+    },
+    {
+     "name": "Vegito Counter",
+     "prim": "GUARD",
+     "dmg": 220,
+     "range": 6,
+     "radius": 0,
+     "cost_pct": 5,
+     "cooldown_s": 10,
+     "does": "Catches the blow with one finger."
+    },
+    {
+     "name": "Omega Finish Barrage",
+     "prim": "BARRAGE",
+     "dmg": 60,
+     "range": 56,
+     "radius": 10,
+     "cost_pct": 20,
+     "cooldown_s": 120,
+     "does": "Finisher. Holds the foe in a sphere and fires 10 times into it."
+    }
+   ]
+  },
+  {
+   "id": "db_gogeta",
+   "character": "Gogeta",
+   "unique": "Dance of Fusion",
+   "ultimate": "Gogeta, God of Radiant Light",
+   "exists_in_mod": false,
+   "idea": "Short and overwhelming. Ends fights in seconds.",
+   "get_unique": "Perform the dance (a three-step emote) with a Saiyan ally or your own double without a mistake.",
+   "awaken": "Kill an elite within 20 seconds.",
+   "unique_passives": [
+    {
+     "name": "Opening Act",
+     "does": "The first 15 s of a fight: +50% damage."
+    },
+    {
+     "name": "Radiance",
+     "does": "His Ki blinds undead and demons (+30% to them)."
+    },
+    {
+     "name": "Perfect Form",
+     "does": "Perfect dodges refill 5% Ki."
+    }
+   ],
+   "unique_actives": [
+    {
+     "name": "Big Bang Kamehameha",
+     "prim": "BEAM",
+     "dmg": 150,
+     "range": 64,
+     "radius": 4,
+     "cost_pct": 9,
+     "cooldown_s": 16,
+     "does": "Sphere and beam in one."
+    },
+    {
+     "name": "Stardust Breaker",
+     "prim": "BLAST",
+     "dmg": 120,
+     "range": 14,
+     "radius": 3,
+     "cost_pct": 6,
+     "cooldown_s": 12,
+     "does": "Rainbow sphere: works on souls, double against spirits and demons."
+    },
+    {
+     "name": "Ultimate Impact",
+     "prim": "RUSH",
+     "dmg": 55,
+     "range": 18,
+     "radius": 0,
+     "cost_pct": 5,
+     "cooldown_s": 9,
+     "does": "Four heavy blows, the last one throws."
+    }
+   ],
+   "ultimate_passives": [
+    {
+     "name": "Thirty Seconds of God",
+     "does": "From the start of a fight: 30 s with +150% damage, no cooldown above 5 s. Comes back 90 s after the fight."
+    },
+    {
+     "name": "Soul Punisher",
+     "does": "All damage also hits the spiritual body; foes cannot revive or regenerate for 8 s."
+    },
+    {
+     "name": "Dancer",
+     "does": "40% dodge; each dodge lowers the finisher's cooldown by 3 s."
+    },
+    {
+     "name": "Radiant Aura",
+     "does": "Cleans curses from allies within 12 blocks."
+    },
+    {
+     "name": "Fusion Reborn",
+     "does": "With a partner who danced too: the 30 s become 90 s."
+    }
+   ],
+   "ultimate_actives": [
+    {
+     "name": "Stardust Breaker: Judgement",
+     "prim": "BLAST",
+     "dmg": 360,
+     "range": 20,
+     "radius": 6,
+     "cost_pct": 12,
+     "cooldown_s": 28,
+     "does": "Breaks the foe into light; ignores resistances."
+    },
+    {
+     "name": "Punisher Drive",
+     "prim": "RUSH",
+     "dmg": 65,
+     "range": 26,
+     "radius": 0,
+     "cost_pct": 7,
+     "cooldown_s": 13,
+     "does": "Nine blows in one second, the sound comes after them."
+    },
+    {
+     "name": "Fake Out Blast",
+     "prim": "BEAM",
+     "dmg": 240,
+     "range": 48,
+     "radius": 4,
+     "cost_pct": 8,
+     "cooldown_s": 18,
+     "does": "Shoots behind him first: the foe's guard points the wrong way."
+    },
+    {
+     "name": "Meteor Explosion",
+     "prim": "BARRAGE",
+     "dmg": 26,
+     "range": 60,
+     "radius": 0,
+     "cost_pct": 10,
+     "cooldown_s": 22,
+     "does": "20 blasts that all turn back for a second pass."
+    },
+    {
+     "name": "God Bind Finale",
+     "prim": "BEAM",
+     "dmg": 620,
+     "range": 80,
+     "radius": 6,
+     "cost_pct": 22,
+     "cooldown_s": 120,
+     "does": "Finisher. Hands crossed, the foe is bound, then one beam."
+    }
+   ]
+  },
+  {
+   "id": "db_goku_black",
+   "character": "Goku Black",
+   "unique": "Zero Mortal Plan",
+   "ultimate": "Rose, God of Divine Judgement",
+   "exists_in_mod": false,
+   "idea": "A god in a stolen body. Pain makes him stronger, time obeys him.",
+   "get_unique": "Wear a Time Ring relic (or pay 3 ultimate stones) and defeat 100 humans or villagers' enemies.",
+   "awaken": "Let a foe bring you below 10% life, then defeat it with the scythe alone.",
+   "unique_passives": [
+    {
+     "name": "Beauty of Pain",
+     "does": "Every hit he takes: +3% damage for 20 s, up to +45%."
+    },
+    {
+     "name": "Divine Eyes",
+     "does": "Sees Ki, invisible foes and lies of illusion."
+    },
+    {
+     "name": "Stolen Technique",
+     "does": "Copies the last art that hit him for 30 s."
+    }
+   ],
+   "unique_actives": [
+    {
+     "name": "Black Kamehameha",
+     "prim": "BEAM",
+     "dmg": 110,
+     "range": 56,
+     "radius": 2.6,
+     "cost_pct": 7,
+     "cooldown_s": 11,
+     "does": "Dark purple, heals him 10% of its damage."
+    },
+    {
+     "name": "God Split Cut",
+     "prim": "RUSH",
+     "dmg": 75,
+     "range": 14,
+     "radius": 2,
+     "cost_pct": 5,
+     "cooldown_s": 7,
+     "does": "Blade of Ki over the hand; bleeding 6 s."
+    },
+    {
+     "name": "Violent Fierce God Slicer",
+     "prim": "BARRAGE",
+     "dmg": 20,
+     "range": 40,
+     "radius": 2,
+     "cost_pct": 6,
+     "cooldown_s": 11,
+     "does": "Throws 6 blades that explode a second later."
+    }
+   ],
+   "ultimate_passives": [
+    {
+     "name": "Rose",
+     "does": "God Ki that never drains while he stands in a fight he started."
+    },
+    {
+     "name": "Pain Is Power",
+     "does": "+6% for every hit, up to +200%, kept for 60 s."
+    },
+    {
+     "name": "Judgement of Mortals",
+     "does": "+50% damage to anything without divine Ki."
+    },
+    {
+     "name": "Time Ring",
+     "does": "Once in 3 minutes: 5 s in which only he moves (players: slowed 60% instead)."
+    },
+    {
+     "name": "Immortal Half",
+     "does": "Regenerates 3% life each second while above 10% Ki."
+    }
+   ],
+   "ultimate_actives": [
+    {
+     "name": "Sickle of Sorrow",
+     "prim": "RUSH",
+     "dmg": 300,
+     "range": 16,
+     "radius": 6,
+     "cost_pct": 11,
+     "cooldown_s": 24,
+     "does": "A cut through space: the rift keeps cutting for 8 s."
+    },
+    {
+     "name": "Rift Clones",
+     "prim": "DETONATE",
+     "dmg": 55,
+     "range": 20,
+     "radius": 4,
+     "cost_pct": 9,
+     "cooldown_s": 30,
+     "does": "Four shadows step out of the rift and fight for 15 s."
+    },
+    {
+     "name": "Holy Wrath",
+     "prim": "BLAST",
+     "dmg": 340,
+     "range": 48,
+     "radius": 16,
+     "cost_pct": 13,
+     "cooldown_s": 34,
+     "does": "A dark sphere from above."
+    },
+    {
+     "name": "Instant Judgement",
+     "prim": "RUSH",
+     "dmg": 180,
+     "range": 40,
+     "radius": 0,
+     "cost_pct": 6,
+     "cooldown_s": 10,
+     "does": "Teleport, stab, whisper."
+    },
+    {
+     "name": "Divine Retribution",
+     "prim": "BLAST",
+     "dmg": 580,
+     "range": 60,
+     "radius": 22,
+     "cost_pct": 22,
+     "cooldown_s": 120,
+     "does": "Finisher. The sky turns rose, light falls on every marked foe."
+    }
+   ]
+  },
+  {
+   "id": "db_kefla",
+   "character": "Kefla",
+   "unique": "Twin Potara",
+   "ultimate": "Kefla, God of the Sixth Universe",
+   "exists_in_mod": false,
+   "idea": "Speed and joy: the faster the fight, the more she hits.",
+   "get_unique": "Land 30 hits in a row without being hit.",
+   "awaken": "Dodge 10 attacks of an elite in one fight.",
+   "unique_passives": [
+    {
+     "name": "Rhythm",
+     "does": "+2% attack speed for each hit in a row, up to +50%."
+    },
+    {
+     "name": "Caulifla's Talent",
+     "does": "New forms start at 100% strength instead of 85%."
+    },
+    {
+     "name": "Kale's Power",
+     "does": "Below 50% life: +25% damage and +25% defence."
+    }
+   ],
+   "unique_actives": [
+    {
+     "name": "Gigantic Blast",
+     "prim": "BLAST",
+     "dmg": 105,
+     "range": 36,
+     "radius": 7,
+     "cost_pct": 6,
+     "cooldown_s": 10,
+     "does": "One hand, at once."
+    },
+    {
+     "name": "Fist Cannonball",
+     "prim": "BLAST",
+     "dmg": 80,
+     "range": 10,
+     "radius": 4,
+     "cost_pct": 4,
+     "cooldown_s": 7,
+     "does": "A punch that explodes."
+    },
+    {
+     "name": "Crush Cannon",
+     "prim": "BARRAGE",
+     "dmg": 12,
+     "range": 34,
+     "radius": 0,
+     "cost_pct": 5,
+     "cooldown_s": 10,
+     "does": "12 fast red blasts."
+    }
+   ],
+   "ultimate_passives": [
+    {
+     "name": "Endless Rhythm",
+     "does": "+4% attack speed AND damage for each hit in a row, no loss when hit once, up to +200%."
+    },
+    {
+     "name": "Sixth Universe Prodigy",
+     "does": "May use two forms' bonuses at once (the stronger look is shown)."
+    },
+    {
+     "name": "Legend Awake",
+     "does": "Kale's side always counts: +25% damage and defence."
+    },
+    {
+     "name": "Show-Off",
+     "does": "Every 10th hit is a free Gigantic Blast."
+    },
+    {
+     "name": "Light Feet",
+     "does": "Triple air dash, no fall damage, 45% dodge while moving."
+    }
+   ],
+   "ultimate_actives": [
+    {
+     "name": "Gigantic Ray Burst",
+     "prim": "BEAM",
+     "dmg": 290,
+     "range": 64,
+     "radius": 6,
+     "cost_pct": 11,
+     "cooldown_s": 26,
+     "does": "Beams from the whole body, each looks for its own foe."
+    },
+    {
+     "name": "Blow Dealer",
+     "prim": "RUSH",
+     "dmg": 40,
+     "range": 22,
+     "radius": 0,
+     "cost_pct": 6,
+     "cooldown_s": 11,
+     "does": "15 blows, each keeps the rhythm."
+    },
+    {
+     "name": "Fused Ki Ball",
+     "prim": "BLAST",
+     "dmg": 250,
+     "range": 40,
+     "radius": 10,
+     "cost_pct": 9,
+     "cooldown_s": 18,
+     "does": "Green and red."
+    },
+    {
+     "name": "Afterburner Kick",
+     "prim": "RUSH",
+     "dmg": 170,
+     "range": 30,
+     "radius": 3,
+     "cost_pct": 5,
+     "cooldown_s": 8,
+     "does": "From above, throws the foe deep into the ground."
+    },
+    {
+     "name": "Super Gigantic Meteor",
+     "prim": "BLAST",
+     "dmg": 560,
+     "range": 56,
+     "radius": 20,
+     "cost_pct": 20,
+     "cooldown_s": 120,
+     "does": "Finisher. Uses up the rhythm: +2% for each hit in a row."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+# page part dur size len [tint]
+dream_haze cast 60 1 9
+drowsy_mist cast 24 1.5 7
+counting_sheep cast 18 1 10
+counting_sheep burst 22 1.05 10
+lucid_step cast 26 1 8
+dream_nightmare_seed cast 24 1 24
+dream_nightmare_seed burst 24 1.7 10
+sweet_dream zone 40 6 0
+pillow_burst zone 26 3.5 0
+dreamcatcher_ward zone 60 7 0
+mind_read zone 40 12 0
+slumber_field zone 80 5 10
+pastel_garden zone 80 5 10
+sleepwalker zone 40 1.2 0
+eternal_slumber zone 70 9 0
+dream_world zone 30 8 0
+dream_world zone 300 11 0
+dream_world burst 25 1.2 9 C8B0FF
+dream_world burst 24 1.4 9 FF7AC8
+dream_world burst 30 11 0
+glamour_world zone 30 12 0
+glamour_world zone 600 18 0
+glamour_world burst 25 1.2 9 C8B0FF
+imagination_manifestation zone 36 2.4 10 E8B890
+imagination_manifestation zone 36 1.6 10 FFD6A0
+imagination_manifestation zone 36 1.6 10 FF9A50
+imagination_manifestation zone 36 1.6 10 B8F0FF
+imagination_manifestation zone 36 1.6 10 E0E0F0
+imagination_manifestation zone 36 1.6 10 FFF0A0
+imagination_manifestation zone 36 2.4 10 FFB8E0
+imagination_manifestation zone 36 1.6 10 C8B8FF
+imagination_manifestation zone 36 0.9 10 FFF0A0

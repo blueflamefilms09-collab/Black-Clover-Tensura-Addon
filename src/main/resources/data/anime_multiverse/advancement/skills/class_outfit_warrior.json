@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_outfit_berserker",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:outfit_warrior"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_warrior.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_warrior.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_outfit_warrior_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_warrior_hood"
+          }
+        ]
+      }
+    },
+    "have_outfit_warrior": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_warrior"
+          }
+        ]
+      }
+    },
+    "have_outfit_warrior_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_warrior_leggings"
+          }
+        ]
+      }
+    },
+    "have_outfit_warrior_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_warrior_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_outfit_warrior_hood"
+    ],
+    [
+      "have_outfit_warrior"
+    ],
+    [
+      "have_outfit_warrior_leggings"
+    ],
+    [
+      "have_outfit_warrior_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

@@ -1,0 +1,15 @@
+beast_charge WIND_SLASH=cast:20
+lions_roar WIND_RING=cast:22
+beast_form SPIRIT_AURA=frontburst
+feral_claws WIND_SLASH=cast:18
+pack_hunt WEAPON_CONSTRUCTS=burst
+spirit_beast_summon BEAST_FX3=zone*2:30
+primal_beast_form BEAST_FX3=frontburst:34
+bear_claw BEAST_FX1=cast:18 BEAST_FX3=frontburst:16
+cheetah_charge BEAST_FX1=cast:20 BEAST_FX2=hide
+rhinoceros_armor BEAST_FX3=frontburst BEAST_FX1=hide
+tiger_pounce BEAST_FX3=zone*3.5:18 +cast@5.5:16
+hawk_eye BEAST_FX1=zone*3:34
+holy_hunting BEAST_FX1=cast:22
+bogeyman BEAST_FX3=front*3:34
+holy_howling BEAST_FX2=cast:28

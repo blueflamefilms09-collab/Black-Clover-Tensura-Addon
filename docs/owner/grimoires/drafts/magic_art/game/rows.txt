@@ -1,0 +1,15 @@
+game_board GAME_BOARD=zone
+monster_toy +zone@16*3:40
+temple_shuffle SPATIAL_RIFT=zone*2.6:18 +zone*6:36
+initiative KOTO_SHATTER=zone*3:32 +zone*5:36
+dm_verdict LIGHTNING_SPEAR=zone*2.5:26 +zone*6:36
+trap_squares GAME_BOARD=zone*2:30 +zone*4:34
+health_potion ELF_CIRCLE=zone*3:40
+warp_tile GAME_BOARD=cast:22
+button_mash DICE_D20=cast*2:16 MAGIC_CIRCLE_EXPLOSION=burst*4:18
+skip_turn WIKI_MAGIC_CAST=cast
+fog_of_war WIKI_MAGIC_BURST=zone*3:50
+combo_chain WIKI_MAGIC_CAST=cast:26
+loot_drop WIKI_MAGIC_BURST=zone*3:36
+boss_arena WIKI_MAGIC_FIELD=zone*3:104! MAGIC_CIRCLE=hide
+random_encounter GAME_BOARD=zone*1.5:40

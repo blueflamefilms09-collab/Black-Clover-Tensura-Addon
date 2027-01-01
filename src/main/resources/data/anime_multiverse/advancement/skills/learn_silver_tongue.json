@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_3",
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_silver_tongue.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_silver_tongue.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_silver_tongue": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "silver_tongue"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_silver_tongue"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}

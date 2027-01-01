@@ -1,0 +1,19 @@
+# page part dur size len [tint]
+gust_lane cast 24 1 10
+slicing_wind_emperor_gale cast 16 1 9
+slicing_wind_emperor_mountain_retreat cast 22 1 8
+slicing_wind_emperor_whirlwind cast 60 1 7
+killing_kakara_blade cast 18 1 10
+piercing_tornado_needle cast 24 1 20
+cutting_breeze cast 14 1 20
+thiefs_wind_cloud cast 40 1 12
+wind_veil zone 200 1 0
+photon_lance cast 14 1 16
+photon_lance burst 18 1 3
+radiant_flare zone 24 5 0
+radiant_ward zone 120 1 0
+dawn_beam cast 18 1 18
+protecting_light zone 40 8 0
+protecting_light burst 60 1 3
+karna_moon_trap zone 100 2 12
+karna_moon_trap burst 24 1.4 3

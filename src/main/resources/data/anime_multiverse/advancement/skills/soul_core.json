@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:skills/learn_creator_of_avatars",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:genesis_core"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.soul_core.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.soul_core.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_soul_core": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "forge.soul_core"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_soul_core"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "ban_form2",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/ban_form2.py",
+ "look": {
+  "skin": "ban_form2",
+  "slim": false,
+  "scale": 1.1307,
+  "hold_r": -0.42,
+  "glow": true,
+  "hair": "anime_spiky",
+  "hair_color": "#eef2f8",
+  "extras": [
+   {
+    "model": "pmx_ban_form2",
+    "texture": "pmx_ban_form2",
+    "glow": true
+   }
+  ]
+ }
+}

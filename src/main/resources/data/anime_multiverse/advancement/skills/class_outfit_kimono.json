@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/outfit_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:outfit_kimono"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_kimono.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_outfit_kimono.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_outfit_kimono_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_kimono_hood"
+          }
+        ]
+      }
+    },
+    "have_outfit_kimono": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_kimono"
+          }
+        ]
+      }
+    },
+    "have_outfit_kimono_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_kimono_leggings"
+          }
+        ]
+      }
+    },
+    "have_outfit_kimono_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:outfit_kimono_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_outfit_kimono_hood"
+    ],
+    [
+      "have_outfit_kimono"
+    ],
+    [
+      "have_outfit_kimono_leggings"
+    ],
+    [
+      "have_outfit_kimono_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

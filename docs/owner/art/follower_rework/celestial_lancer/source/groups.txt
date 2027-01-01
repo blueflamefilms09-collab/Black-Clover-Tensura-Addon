@@ -1,0 +1,5 @@
+    "celestial_lancer": [g("wing", "sway_wing_r", (2, 0, -5), 46, out=1), g("wing", "sway_wing_l", (2, 0, 5), 46, 4, out=1), g("hair", "sway_back", (4, 0, 1.5), 58, 6, out=1, walk=(4, (8, 0, 0), 1)), g("locks", "sway_wind", (0, 5, 7), 38), g("curl", "sway_ahoge", (0, 0, 9), 30),
+                         g("ribbon", "sway_ribbon_l", (4, 0, 5), 92, walk=(4, (8, 0, 0), 1)), g("ribbon", "sway_ribbon_l_end", (4, 0, 9), 92, 14, parent=5), g("ribbon", "sway_ribbon_r", (4, 0, -5), 104, 30, walk=(4, (8, 0, 0), 1)), g("ribbon", "sway_ribbon_r_end", (4, 0, -9), 104, 44, parent=7),
+                         g("skirt", "sway_skirt", (2, 0, 1.5), 72), g("charm", "sway_charm", (-3, 0, 6), 44, out=1)],
+# for the table L:  "celestial_lancer": ("source/after.json", None, (.3, 1), (0, 0)),
+# idle stance: light on both feet, a small happy bounce (1 pixel, period 40) with the lance resting upright and tilted outward in the right fist, the left hand open at the side; every few seconds the ear wings give two quick beats and the head tips to the left.

@@ -1,0 +1,45 @@
+{
+  "parent": "anime_multiverse:dungeon/mega_abyssal",
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_one_road.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_one_road.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "holy": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mega.aligned",
+        "arg": "holy"
+      }
+    },
+    "abyssal": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mega.aligned",
+        "arg": "abyssal"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "holy"
+    ],
+    [
+      "abyssal"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

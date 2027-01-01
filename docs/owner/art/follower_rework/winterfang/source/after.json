@@ -1,0 +1,57 @@
+{
+ "name": "AFTER (v3, lean wolf head, big fangs): Winterfang",
+ "skin": "../model/winterfang.png",
+ "skin_glow": "../model/winterfang_glow.png",
+ "pose": {
+  "arm_r": [
+   24,
+   8,
+   0
+  ],
+  "arm_l": [
+   14,
+   8,
+   0
+  ],
+  "leg_r": [
+   -6,
+   3,
+   0
+  ],
+  "leg_l": [
+   8,
+   3,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/winterfang_parts.geo.json",
+   "tex": "../model/winterfang_parts.png",
+   "glow": "../model/winterfang_parts_glow.png"
+  },
+  {
+   "geo": "../model/winterfang_armour.geo.json",
+   "tex": "../model/winterfang_armour.png",
+   "glow": "../model/winterfang_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/rimefang.txt",
+   "tex": "../weapon/rimefang.png",
+   "glow": "../weapon/rimefang_glow.png",
+   "length": 1.35,
+   "grip": 0.2026
+  },
+  {
+   "hand": "l",
+   "mesh": "../weapon/rimefang.txt",
+   "tex": "../weapon/rimefang.png",
+   "glow": "../weapon/rimefang_glow.png",
+   "length": 1.35,
+   "grip": 0.2026
+  }
+ ]
+}

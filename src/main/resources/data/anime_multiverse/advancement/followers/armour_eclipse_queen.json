@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/gift_eclipse_queen",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:follower_eclipse_queen"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_eclipse_queen.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_eclipse_queen.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_follower_eclipse_queen_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_eclipse_queen_hood"
+          }
+        ]
+      }
+    },
+    "have_follower_eclipse_queen": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_eclipse_queen"
+          }
+        ]
+      }
+    },
+    "have_follower_eclipse_queen_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_eclipse_queen_leggings"
+          }
+        ]
+      }
+    },
+    "have_follower_eclipse_queen_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:follower_eclipse_queen_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_follower_eclipse_queen_hood"
+    ],
+    [
+      "have_follower_eclipse_queen"
+    ],
+    [
+      "have_follower_eclipse_queen_leggings"
+    ],
+    [
+      "have_follower_eclipse_queen_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

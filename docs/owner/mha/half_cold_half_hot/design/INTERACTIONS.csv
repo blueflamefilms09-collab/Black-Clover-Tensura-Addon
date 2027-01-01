@@ -1,0 +1,38 @@
+﻿meets,when,what_happens,state
+Tensura cold resistance,target has it,ice damage and freeze time halved,proposal
+Tensura heat / flame attack resistance,target has it,fire damage halved,proposal
+Both resistances,target has both,only then is cold fire (Phosphor) halved,proposal
+Tensura resistances of the owner,owner of the skill,"gets cold resistance at 0%, heat resistance at 50% mastery while the skill is held",proposal
+"Tensura magic (fire ball, ice lance, heat wave ...)",hits the owner in Phosphor,"heat skills cut 60%, cold skills cut 40%",proposal
+Mod: Flame magic,used on the owner,normal heat rule; in Phosphor cut 60%. No shared moves or looks,proposal
+Mod: Demon Fire,black flame on the owner,"not normal fire: Phosphor does not stop it, only cuts it 60%",proposal
+Mod: Ice and Snow magic,freezes the owner,lasts half as long (Quick Thaw from 25%),proposal
+Mod: Ice Wedge / Demon Ice walls,Warmth or fire near them,not melted: only your own ice melts,proposal
+Mod: Ice Wedge / Demon Ice walls,Ice Wall placed next to them,"fine: placed only in air, never replaces their blocks",proposal
+Any freeze on a friend,Warmth (hold),"thawed, then 4 s Fire Resistance",proposal
+Fire zones of other skills,Great Glacial Aegir,ended inside the dome. Minecraft fire blocks stay,proposal
+Anti-Magic,sword hits ice walls or fire streams,cuts them. Does not end Phosphor or the heat bar (a quirk is not magic),proposal
+Shinso / Shishou sword,absorbs or copies,cannot copy this skill,GUESS: build chat must check how copying works
+New Order: Hazard,fire or freezing chosen,blocks the matching part. Cold fire is halved by either,proposal
+New Order: Vacuum,inside it,"fire moves 50% weaker, ice moves normal",proposal
+New Order: Bind,on the owner,stops the use of the skill,proposal
+New Order: Wall,between owner and foe,stops the Jet Kindling beam,proposal
+One For All (planned),Smash hits an Ice Wall,breaks the wall in one hit,proposal; no shared files
+One For All (planned),Float,does not stop Frost Grip,proposal
+One For All (planned),"same party, Heatwave launch","also thrown up, no fall damage",proposal
+Last Embers (planned),both skills on one player,no special rule; heat bar works as normal,GUESS: check with that design
+Bosses,Frost Grip,"feet only, 1 s, never a full shell",proposal
+Bosses,Aegir,Slowness only,proposal
+Other players,any freeze,"at most 1.5 s, shorter when repeated (BalanceLaw)",proposal
+Other players,Ice Wall,"never built where a player stands, so nobody is trapped inside",proposal
+Friends in the party,fire and ice moves,"no damage, no freeze; Warmth and the launch help them",proposal
+"Claim mods (FTB Chunks, Open Parties and Claims)",ice placed in a claim,"asks with the normal block place event; if refused, no ice",GUESS: build chat must test
+Spawn protection,ice placed there,nothing is placed,proposal
+Skill stealing,someone tries to take it,not possible for now (server setting starts OFF); if turned on later the new owner starts at heat 0,owner decided
+Water,Ice Path over it,"turns water sources to ice, puts back exactly the same water",proposal
+Water,fire under water,Flame Stream gives only steam,proposal
+Rain,fire moves,30% weaker; heat goes to the middle 3x faster,proposal
+"Lava, Nether, desert",near it,"heat pulls to +20, fire 10% stronger, ice lasts half as long",proposal
+"Snow, cold places",near it,"heat pulls to -20, ice 10% stronger",proposal
+Minecraft fire and powder snow,owner in Phosphor,no damage,proposal
+Texture packs,drawn ice,uses the pack's own ice pictures,proposal

@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:dawnward"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_dawnward.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_dawnward.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_dawnward_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:dawnward_hood"
+          }
+        ]
+      }
+    },
+    "have_dawnward": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:dawnward"
+          }
+        ]
+      }
+    },
+    "have_dawnward_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:dawnward_leggings"
+          }
+        ]
+      }
+    },
+    "have_dawnward_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:dawnward_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_dawnward_hood"
+    ],
+    [
+      "have_dawnward"
+    ],
+    [
+      "have_dawnward_leggings"
+    ],
+    [
+      "have_dawnward_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

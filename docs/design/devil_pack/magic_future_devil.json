@@ -1,0 +1,73 @@
+{
+  "devil": "future_devil",
+  "magic_name": "Future Magic",
+  "theme": "A devil living in your right eye shows the next few seconds; seeing is easy, acting on it is not.",
+  "colours": {"primary": "#3E5A2C", "secondary": "#6B4A2F", "accent": "#F2C230"},
+  "own_magic_buff": {"stat": "dodge and counter damage", "percent": 0.12, "why": "Foresight helps you place your own spells where the enemy will be."},
+  "arts": [
+    {
+      "id": "right_eye_foresight",
+      "name": "The Future Rules",
+      "type": "buff",
+      "canon_basis": "Aki's contract: the Future Devil lives in his right eye and lets him see 4-5 seconds ahead.",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 25,
+      "range_blocks": 0,
+      "max_targets": 1,
+      "effect": "For 5 s, the first 2 single-target hits (melee or projectile) aimed at the caster are sidestepped automatically. Area attacks are not dodged. When it ends the eye aches: weakness I for 3 s.",
+      "status_effects": ["weakness I 3s after it ends"],
+      "counter": "Barrage: canon shows foresight is useless against more attacks than you can act on; the third hit and any area hit land.",
+      "chant": "I can see it.",
+      "worst_case_cost": "A 5 s flag on the caster and up to 2 dodge reactions."
+    },
+    {
+      "id": "foreseen_counter",
+      "name": "Foreseen Counter",
+      "type": "dash",
+      "canon_basis": "Aki fights with his sword while reading attacks through the Future Devil. Counter stance is NOT CANON, design guess.",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 10,
+      "range_blocks": 4,
+      "max_targets": 1,
+      "effect": "A 0.6 s counter stance. If a melee hit lands in that window, the caster ignores it, dashes behind the attacker and strikes.",
+      "status_effects": ["slowness I 2s on the attacker"],
+      "counter": "Do not attack into the stance; ranged attacks are not countered.",
+      "chant": "",
+      "worst_case_cost": "One hit listener for 0.6 s and one short dash."
+    },
+    {
+      "id": "date_of_death",
+      "name": "Date of Death",
+      "type": "beam",
+      "canon_basis": "The Future Devil told 30 convicts the date of their deaths.",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 18,
+      "range_blocks": 12,
+      "max_targets": 1,
+      "effect": "The chest eye stares at one target. For 8 s it glows to the caster's team and takes 15% more damage from the caster.",
+      "status_effects": ["glowing 8s"],
+      "counter": "Break line of sight during the 0.5 s stare; Anti-Magic removes the mark.",
+      "chant": "Your future is decided.",
+      "worst_case_cost": "One raycast and one 8 s mark."
+    },
+    {
+      "id": "worst_future",
+      "name": "The Worst Way Possible",
+      "type": "zone",
+      "canon_basis": "The Future Devil shows Aki a cryptic vision of his death to distress him.",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 30,
+      "range_blocks": 5,
+      "max_targets": 6,
+      "effect": "Branches and vines burst out in a 5-block circle; enemies inside see their worst future and stagger.",
+      "status_effects": ["nausea 3s", "slowness II 3s"],
+      "counter": "Leave the circle within 0.5 s of the vines appearing; bosses only get slowness I.",
+      "chant": "The future is the worst.",
+      "worst_case_cost": "One radius check over 6 targets."
+    }
+  ]
+}

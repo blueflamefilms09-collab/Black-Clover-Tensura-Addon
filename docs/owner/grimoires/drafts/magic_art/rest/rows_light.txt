@@ -1,0 +1,6 @@
+photon_lance LIGHT_BLADE=cast*1.11 LIGHT_FLARE=burst*1.67
+radiant_flare LIGHT_FLARE=zone*3
+radiant_ward LIGHT_FLARE=zone:120
+dawn_beam DIVINE_RAY=cast*0.83
+protecting_light LIGHT_FLARE=zone*5 +burst*1:60
+karna_moon_trap MAGIC_CIRCLE=hide +zone@18*2:100 LIGHT_FLARE=burst MAGIC_CIRCLE_EXPLOSION=hide

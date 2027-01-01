@@ -174,14 +174,11 @@ final class DemonFireArts {
 
     /** Become flame and step through the fight: burns what you pass through and leaves a trail of fire. */
     static boolean flameStep(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
-        Vec3 from = p.position(), dest = null;
+        Vec3 from = p.position();
         Vec3 dir = p.getViewVector(1f).multiply(1, 0, 1);
         if (dir.lengthSqr() < 1e-4) { GrimoireBook.fail(p, "No room to move."); return false; }
         dir = dir.normalize();
-        for (double dist = 10; dist >= 1; dist -= 0.5) {
-            Vec3 c = from.add(dir.scale(dist));
-            if (p.level().noCollision(p, p.getBoundingBox().move(c.subtract(from)))) { dest = c; break; }
-        }
+        Vec3 dest = SpellFixes.dashEnd(p, dir, 10, 1);
         if (dest == null) { GrimoireBook.fail(p, "No room to move."); return false; }
         for (LivingEntity t : cap(GrimoireBook.along(p, from.add(0, 1, 0), dest.add(0, 1, 0), 1.3))) {
             hit(b, i, p, t, mode, 5f);

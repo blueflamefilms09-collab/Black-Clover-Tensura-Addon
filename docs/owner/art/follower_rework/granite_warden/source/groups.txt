@@ -1,0 +1,4 @@
+    "granite_warden": [g("beard", "sway_beard", (-2, 0, 1.5), 90, out=1), g("braid", "sway_braid_r", (-3, 0, 4), 74, 6, parent=0), g("braid", "sway_braid_l", (-3, 0, 4), 74, 20, parent=0), g("tabard", "sway_tabard", (-3, 0, 0), 84, out=1, walk=(3, (-1.15, 0, 0), 60)),
+                       g("sash", "sway_sash", (-3, 0, 0), 92, 12, out=1, walk=(3, (-1, 0, 0), 60)), g("cape", ("armour", "sway_cape", 0, 0), (4, 0, -1.5), 96, out=1, walk=(3, (.9, 0, 0), 60)), g("cape", ("armour", "sway_cape", 1, 1), (4, 0, 1.5), 96, 18, out=1, walk=(3, (.9, 0, 0), 60))],
+# line for L:     "granite_warden": ("source/after.json", None, (.3, .4), (0, 0)),
+# idle: stands like a boulder, feet wide and shield square to the foe; slow deep breaths lift the beard, and now and then the hammer sinks a hand's width and is weighed back up.

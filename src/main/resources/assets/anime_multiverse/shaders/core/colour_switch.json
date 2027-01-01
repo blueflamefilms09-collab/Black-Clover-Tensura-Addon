@@ -1,0 +1,12 @@
+{
+  "blend": { "func": "add", "srcrgb": "srcalpha", "dstrgb": "1-srcalpha", "srcalpha": "0", "dstalpha": "1" },
+  "vertex": "anime_multiverse:colour_switch",
+  "fragment": "anime_multiverse:colour_switch",
+  "attributes": [ "Position", "UV0" ],
+  "samplers": [ { "name": "Sampler0" } ],
+  "uniforms": [
+    { "name": "DarkTone", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+    { "name": "LightTone", "type": "float", "count": 3, "values": [ 1.0, 1.0, 1.0 ] },
+    { "name": "Strength", "type": "float", "count": 1, "values": [ 0.0 ] }
+  ]
+}

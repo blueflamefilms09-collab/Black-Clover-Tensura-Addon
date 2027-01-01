@@ -1,0 +1,15 @@
+spike_line STONE_SPIKES=front*8
+wall EARTH_RISE=front:40
+mother_earth_split EARTH_FISSURE=front*12
+boulder_shot +cast@16:20
+witch_hunter_claws EARTH_CLAWS=hide EARTHFAM_ZONE=zone
+rampaging_mother_earth EARTH_RAMPAGE=front EARTHFAM_BURST=hide
+earth_golem EARTHFAM_BURST=zone*1.4
+earth_armor EARTHFAM_BURST=burst
+sinkhole EARTHFAM_ZONE=zone EARTHFAM_BURST=burst
+rising_ground EARTHFAM_BURST=zone*3
+ground_wall EARTHFAM_ZONE=zone
+mud_wall_cliff EARTH_SPIKES=front:30
+dirt_clod_seal EARTHFAM_ZONE=zone
+giant_king_of_wisdom EARTHFAM_ZONE=front
+march_of_holy_fools EARTH_RAMPAGE=hide +front@1:30

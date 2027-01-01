@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:bosses/nameless_lich",
+  "display": {
+    "icon": {
+      "id": "minecraft:dragon_head"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.bosses.veldanava_great.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.bosses.veldanava_great.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_nameless_great": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "nameless.great"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_nameless_great"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

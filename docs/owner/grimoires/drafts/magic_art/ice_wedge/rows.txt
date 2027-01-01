@@ -1,0 +1,15 @@
+ice_wedge_strike ICE_WEDGE_FX1=cast MAGIC_CIRCLE_EXPLOSION=burst*2.4
+wedge_volley ICE_WEDGE_FX1=cast! MAGIC_CIRCLE_EXPLOSION=burst*3
+wedge_driver ICE_WEDGE_FX1=cast:10 ICE_WEDGE_FX3=burst
+wedge_fan ICE_WEDGE_FX1=cast:18
+splitting_wedge ICE_WEDGE_FX1=cast ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=burst
+frost_brand ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=burst
+wedge_aegis ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=burst
+wedge_wall ICE_WEDGE_FX2=front:200 ICE_WEDGE_FX3=frontburst
+wedge_step ICE_WEDGE_FX1=cast:16
+wedge_field ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone
+world_end_martyr ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone ICE_WEDGE_FX1=cast
+world_end_church ICE_WEDGE_FX2=zone ICE_WEDGE_FX3=zone
+wedge_anchor ICE_WEDGE_FX3=cast
+wedge_spiral ICE_WEDGE_FX1=cast
+wedge_cataclysm ICE_WEDGE_FX1=zone*3:16 ICE_WEDGE_FX3=zone

@@ -1,0 +1,33 @@
+{
+ "id": "griff",
+ "plan": "beast",
+ "material": "feather",
+ "colors": {
+  "main": "#c9a36a",
+  "accent": "#f2ead6",
+  "belly": "#efe1c3",
+  "dark": "#5d4426",
+  "horn": "#f0b63c",
+  "eye": "#ffcf3d"
+ },
+ "options": {
+  "height": 20,
+  "length": 26,
+  "girth": 11,
+  "head": 8,
+  "neck": 8,
+  "neck_up": 0.8,
+  "mane": true,
+  "nose": false,
+  "muzzle": 0.6,
+  "muzzle_width": 0.36,
+  "teeth": 0,
+  "tail": 20,
+  "tail_girth": 3,
+  "tail_up": 0.3,
+  "wings": "feather",
+  "span": 34,
+  "wing_depth": 17,
+  "beak": true
+ }
+}

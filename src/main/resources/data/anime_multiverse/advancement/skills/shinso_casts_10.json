@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shinso_cast",
+  "display": {
+    "icon": {
+      "id": "minecraft:fire_charge"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.shinso_casts_10.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.shinso_casts_10.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_shinso_cast_10": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "shinso.cast",
+        "count": 10
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_shinso_cast_10"
+    ]
+  ],
+  "rewards": {
+    "experience": 80
+  }
+}

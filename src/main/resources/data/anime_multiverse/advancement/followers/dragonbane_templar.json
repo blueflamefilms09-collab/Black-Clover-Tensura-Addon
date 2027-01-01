@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first_new",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.dragonbane_templar.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.dragonbane_templar.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_dragonbane_templar": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "dragonbane_templar"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_dragonbane_templar"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

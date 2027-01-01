@@ -1,0 +1,4 @@
+{"name": "AFTER (proposal): Eclipse Queen with the sceptre Last Light of Totality", "skin": "../model/eclipse_queen.png", "slim": true, "pose": {"arm_r": [34, 34, -15], "arm_l": [58, 30, 0]},
+ "pieces": [{"geo": "../model/eclipse_queen_parts.geo.json", "tex": "../model/eclipse_queen_parts.png", "glow": "../model/eclipse_queen_parts_glow.png"},
+  {"geo": "../model/eclipse_queen_armour.geo.json", "tex": "../model/eclipse_queen_armour.png", "glow": "../model/eclipse_queen_armour_glow.png"}],
+ "weapons": [{"hand": "r", "mesh": "../weapon/last_light_of_totality.txt", "tex": "../weapon/last_light_of_totality.png", "glow": "../weapon/last_light_of_totality_glow.png", "length": 1.52, "grip": 0.36, "tilt": 56, "twist": 70}]}

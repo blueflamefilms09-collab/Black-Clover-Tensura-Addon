@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/summoner_party_unique",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_krena_overlord.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_krena_overlord.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_party_krena_move_overlord_sword": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "party.krena.move",
+        "arg": "overlord_sword"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_party_krena_move_overlord_sword"
+    ]
+  ],
+  "rewards": {
+    "experience": 80
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "patolli",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/patolli.py",
+ "look": {
+  "skin": "patolli",
+  "slim": true,
+  "scale": 1.0773,
+  "glow": true,
+  "hair": "braid",
+  "hair_color": "#f6f3ec",
+  "extras": [
+   {
+    "model": "pmx_patolli",
+    "texture": "pmx_patolli",
+    "glow": true
+   }
+  ]
+ }
+}

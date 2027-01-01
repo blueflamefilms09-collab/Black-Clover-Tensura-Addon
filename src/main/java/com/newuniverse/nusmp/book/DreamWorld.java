@@ -36,6 +36,7 @@ import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.ArrayList;
@@ -52,7 +53,7 @@ import java.util.UUID;
  * dreamers' minds down until they break; and the only ways out are to break the dream itself, with enough coordinated damage
  * from the inside or with spatial / time / anti-magic that tears its fabric, or to outlast it.
  *
- * <p><b>The dimension:</b> {@code nusmp:dream} (data/nusmp/dimension), an empty void with a fixed starry dusk sky and a pastel
+ * <p><b>The dimension:</b> {@code anime_multiverse:dream} (data/anime_multiverse/dimension), an empty void with a fixed starry dusk sky and a pastel
  * fog (client {@code DreamSkyClient}). Each dream gets its own arena in it, 512 blocks apart: a disc of pastel wool and lanterns,
  * cotton-candy trees, flowers and cakes, under a dome of iridescent stained glass, all rebuilt when the arena is reused.
  *
@@ -74,7 +75,7 @@ import java.util.UUID;
  * Bosses cannot be pulled in. A dream holds at most 8 dreamers.
  */
 public final class DreamWorld {
-    public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("nusmp", "dream"));
+    public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("anime_multiverse", "dream"));
     public static final int PASTEL = 0xFFF4A8E0;
     private static final int SLOTS = 64, SPACING = 512, FLOOR_Y = 100;
     private static final String RETURN = "nusmp_dream_return";
@@ -97,6 +98,12 @@ public final class DreamWorld {
         long lastManifest = -100;
         int nextManifest;
         boolean over;
+        /** The page that opened it: what is sent later belongs to it too. */
+        final com.newuniverse.nusmp.vfx.SpellArts.Cast art = com.newuniverse.nusmp.vfx.SpellArts.now();
+
+        void send(ServerLevel level, VfxShape shape, Vec3 from, Vec3 to, int color, int ticks, float power) {
+            com.newuniverse.nusmp.vfx.SpellArts.during(art, () -> { VfxSpawn.send(level, shape, from, to, color, ticks, power); return true; });
+        }
 
         Session(UUID caster, GrimoireBook book, ManasSkillInstance inst, int mode, int slot, int radius, boolean grand, long end) {
             this.caster = caster; this.book = book; this.inst = inst; this.mode = mode; this.slot = slot; this.radius = radius;
@@ -126,7 +133,7 @@ public final class DreamWorld {
     public static boolean open(GrimoireBook b, ManasSkillInstance i, ServerPlayer caster, int mode, boolean grand) {
         MinecraftServer server = caster.getServer();
         ServerLevel dream = server.getLevel(DIMENSION);
-        if (dream == null) { GrimoireBook.fail(caster, "The dream world will not open here (the nusmp:dream dimension is missing)."); return false; }
+        if (dream == null) { GrimoireBook.fail(caster, "The dream world will not open here (the anime_multiverse:dream dimension is missing)."); return false; }
         if (inDream(caster) || BY_CASTER.containsKey(caster.getUUID()) || BY_MEMBER.containsKey(caster.getUUID())) {
             GrimoireBook.fail(caster, "You are already dreaming.");
             return false;
@@ -164,6 +171,7 @@ public final class DreamWorld {
     }
 
     private static void enter(MinecraftServer server, ServerLevel dream, Session s, ServerPlayer caster, List<LivingEntity> caught) {
+        if (s.over || BY_CASTER.get(s.caster) != s) return;
         if (!caster.isAlive() || caster.hasDisconnected()) { abort(s); return; }
         ServerLevel origin = caster.serverLevel();
         buildArena(dream, s);
@@ -178,7 +186,7 @@ public final class DreamWorld {
             int n = 0;
             for (LivingEntity e : caught) {
                 BY_MEMBER.remove(e.getUUID());
-                if (!e.isAlive() || e.level() != origin && !(e instanceof ServerPlayer)) continue;
+                if (!e.isAlive() || e.level() != origin) continue;
                 if (e instanceof ServerPlayer sp && sp.hasDisconnected()) continue;
                 float ang = Mth.TWO_PI * n / Math.max(1, caught.size()) + Mth.PI;
                 Vec3 to = c.add(Mth.sin(ang) * s.radius * 0.35, 0, -Mth.cos(ang) * s.radius * 0.35 - s.radius * 0.1);
@@ -215,9 +223,9 @@ public final class DreamWorld {
 
     /** The caster could not finish the spell: release the reserved dreamers and the arena. */
     private static void abort(Session s) {
-        BY_CASTER.remove(s.caster);
+        boolean active = BY_CASTER.remove(s.caster, s);
         BY_MEMBER.values().removeIf(x -> x == s);
-        USED[s.slot] = false;
+        if (active) USED[s.slot] = false;
         s.over = true;
     }
 
@@ -291,7 +299,18 @@ public final class DreamWorld {
     }
 
     // ================================================================ living in the dream
+    private static final com.newuniverse.nusmp.perf.PerfProbe.Section PROBE_S_BOOK_DREAM_WORLD = com.newuniverse.nusmp.perf.PerfProbe.section("s.book.dream_world");   // 1.99.0: performance probe (off by default: one flag read)
+
     public static void onServerTick(ServerTickEvent.Post e) {
+        long t0 = com.newuniverse.nusmp.perf.PerfProbe.begin();
+        try {
+            onServerTick0(e);
+        } finally {
+            com.newuniverse.nusmp.perf.PerfProbe.end(PROBE_S_BOOK_DREAM_WORLD, t0);
+        }
+    }
+
+    private static void onServerTick0(ServerTickEvent.Post e) {
         if (BY_CASTER.isEmpty()) return;
         MinecraftServer server = e.getServer();
         long now = server.overworld().getGameTime();
@@ -304,8 +323,11 @@ public final class DreamWorld {
             ServerLevel dream = server.getLevel(DIMENSION);
             if (dream == null) continue;
             float rate = s.grand ? 6f : 8f;
-            for (Iterator<UUID> it = s.dreamers.iterator(); it.hasNext(); ) {
-                UUID id = it.next();
+            // Snapshot the dreamer list: mentalBreak() can remove a dreamer or kill them while this tick is running, and the direct
+            // iterator from s.dreamers would throw ConcurrentModificationException on the server thread.
+            List<UUID> dreamers = new ArrayList<>(s.dreamers);
+            for (UUID id : dreamers) {
+                if (!s.dreamers.contains(id)) continue;
                 Entity ent = dream.getEntity(id);
                 if (!(ent instanceof LivingEntity le) || !le.isAlive()) continue;
                 float load = s.load.getOrDefault(id, 0f) + rate;
@@ -313,6 +335,7 @@ public final class DreamWorld {
                     mentalBreak(s, caster, le);
                     load = 30f;
                 }
+
                 s.load.put(id, load);
                 if (le instanceof ServerPlayer sp) sp.displayClientMessage(loadBar(load, s), true);
             }
@@ -321,9 +344,22 @@ public final class DreamWorld {
                 Vec3 c = Vec3.atBottomCenterOf(s.center.above());
                 RandomSource r = dream.getRandom();
                 Vec3 at = c.add((r.nextDouble() - 0.5) * s.radius * 1.4, 0, (r.nextDouble() - 0.5) * s.radius * 1.4);
-                VfxSpawn.send(dream, VfxShape.DREAM_MANIFEST, at, at.add(0, 1, 0), 0xFFB8E0FF, 20, 0.6f);
+                s.send(dream, VfxShape.DREAM_MANIFEST, at, at.add(0, 1, 0), 0xFFB8E0FF, 20, 0.6f);
             }
         }
+    }
+
+    /** Release static session and forced-chunk state when an integrated or dedicated server closes. */
+    public static void onServerStopping(ServerStoppingEvent e) {
+        ServerLevel dream = e.getServer().getLevel(DIMENSION);
+        for (Session s : new ArrayList<>(BY_CASTER.values())) {
+            s.over = true;
+            if (dream != null) releaseArena(dream, s);
+            else USED[s.slot] = false;
+        }
+        BY_CASTER.clear();
+        BY_MEMBER.clear();
+        java.util.Arrays.fill(USED, false);
     }
 
     private static Component loadBar(float load, Session s) {
@@ -343,7 +379,7 @@ public final class DreamWorld {
         t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 2));
         WikiSpells.drainMana(t, 0.1);
         s.book.hurt(s.inst, caster, t, s.mode, 4f + t.getMaxHealth() * 0.05f);
-        VfxSpawn.send((ServerLevel) t.level(), VfxShape.DREAM_MANIFEST, t.position(), t.position().add(0, 2, 0), 0xFFFF7AC8, 24, 1.4f);
+        s.send((ServerLevel) t.level(), VfxShape.DREAM_MANIFEST, t.position(), t.position().add(0, 2, 0), 0xFFFF7AC8, 24, 1.4f);
         if (t instanceof ServerPlayer sp) sp.displayClientMessage(Component.literal("Your mind cracks under the dream.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD), false);
     }
 
@@ -432,12 +468,13 @@ public final class DreamWorld {
         ServerLevel dream = server.getLevel(DIMENSION);
         Vec3 c = Vec3.atBottomCenterOf(s.center.above());
         if (dream != null) {
+            VfxSpawn.stop(dream, s.art, c, null, PASTEL);                  // its sky goes with it
             if (why == Ending.SHATTERED || why == Ending.TORN) {
-                VfxSpawn.send(dream, VfxShape.DREAM_SHATTER, c, c.add(0, s.radius, 0), PASTEL, 30, s.radius);
+                s.send(dream, VfxShape.DREAM_SHATTER, c, c.add(0, s.radius, 0), PASTEL, 30, s.radius);
                 dream.playSound(null, s.center, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 3f, 0.6f);
                 dream.playSound(null, s.center, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 3f, 0.8f);
             } else {
-                VfxSpawn.send(dream, VfxShape.DREAM_TRANSITION, c, c.add(0, 1, 0), PASTEL, 30, s.radius * 0.8f);
+                s.send(dream, VfxShape.DREAM_TRANSITION, c, c.add(0, 1, 0), PASTEL, 30, s.radius * 0.8f);
             }
         }
         ServerPlayer caster = server.getPlayerList().getPlayer(s.caster);
@@ -525,7 +562,7 @@ public final class DreamWorld {
         if (caster == null) return;
         p.getServer().execute(() -> {
             if (own == null) caster.displayClientMessage(Component.literal("You read " + p.getName().getString() + "'s thoughts...").withStyle(ChatFormatting.LIGHT_PURPLE), false);
-            manifest(caster, s, m, false);
+            com.newuniverse.nusmp.vfx.SpellArts.during(com.newuniverse.nusmp.vfx.SpellArts.of("book_dream", "imagination_manifestation", caster.getYRot()), () -> manifest(caster, s, m, false));      // said or cast, it looks the same
         });
     }
 
@@ -550,7 +587,8 @@ public final class DreamWorld {
         Vec3 at = focus != null ? focus.position() : GrimoireBook.aim(p, 20);
         for (ServerPlayer w : level.getEntitiesOfClass(ServerPlayer.class, new AABB(s.center).inflate(s.radius + 4)))
             w.displayClientMessage(Component.literal("✦ " + p.getName().getString() + " imagines " + m.what + "!").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC), true);
-        VfxSpawn.send(level, VfxShape.DREAM_MANIFEST, at, at.add(0, 2, 0), m.color, 24, m == Manifest.TEDDY || m == Manifest.WALL ? 2.4f : 1.6f);
+        Vec3 before = p.getLookAngle().multiply(1, 0, 1), show = m == Manifest.FEAST ? p.position().add(before.scale(2)) : m == Manifest.WALL ? p.position().add(before.normalize().scale(3)) : at;      // where its blocks will stand
+        VfxSpawn.send(level, VfxShape.DREAM_MANIFEST, show, show.add(0, 2, 0), m.color, 24, m == Manifest.TEDDY || m == Manifest.WALL ? 2.4f : 1.6f);
         level.playSound(null, BlockPos.containing(at), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.5f, 1.4f);
         int keep = 160;
         switch (m) {

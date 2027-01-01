@@ -55,6 +55,7 @@ public class MagicCircleLayer extends AbstractVfxLayer {
             return;
         }
         float b = (t - burstAt) / (1 - burstAt);   // 0..1 after the burst
+        if (RobloxFx.circleBurst(inst, ctx, buf, pose.origin(), pose.normal(), radius, b)) return;      // 4.x Roblox-style burst (vfx.robloxStyle); the old burst below runs with the setting off
         float fade = 1 - b;
         Vector3f center = pose.lift(0.2f).origin();
         // Flash
@@ -78,7 +79,7 @@ public class MagicCircleLayer extends AbstractVfxLayer {
             float tilt = (r.nextFloat() - 0.3f) * 1.2f;
             float dist = radius * (0.5f + VfxAnim.easeOutCubic(b) * (2.5f + r.nextFloat() * 2.5f));
             Vector3f p = pose.point(Mth.cos(a) * dist, Mth.sin(a) * dist).add(new Vector3f(pose.normal()).mul(tilt * dist * 0.5f));
-            buf.billboard(ctx, VfxTextures.SPARK, VfxBlend.ADD, p, 0.35f * inst.power * (1 - b * 0.6f), a,
+            buf.billboard(ctx, VfxTextures.MANA_MOTE, VfxBlend.ADD, p, 0.35f * inst.power * (1 - b * 0.6f), a,
                     VfxVertexBuffer.withAlpha(VfxVertexBuffer.whiten(col, r.nextFloat() * 0.5f), fade));
         }
     }

@@ -1,0 +1,64 @@
+{
+ "id": "horo",
+ "plan": "bird",
+ "material": "feather",
+ "colors": {
+  "main": "#34334a",
+  "accent": "#9b5a3e",
+  "belly": "#ded3c4",
+  "dark": "#22222f",
+  "eye": "#ffde39",
+  "glow": "#ffde39",
+  "horn": "#cb8d56",
+  "membrane": "#ded3c4",
+  "shell": "#34334a",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 11,
+  "girth": 13,
+  "length": 14,
+  "neck": 1,
+  "head": 11,
+  "beak": 2.5,
+  "span": 17,
+  "tail": 8
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    -4,
+    22,
+    -9
+   ],
+   "to": [
+    -7,
+    28,
+    -8
+   ],
+   "w": 2.6,
+   "d": 1.6,
+   "color": "accent"
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    4,
+    22,
+    -9
+   ],
+   "to": [
+    7,
+    28,
+    -8
+   ],
+   "w": 2.6,
+   "d": 1.6,
+   "color": "accent"
+  }
+ ],
+ "scale": 0.906
+}

@@ -1,0 +1,21 @@
+{
+ "id": "lucius_zogratis_form2",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/lucius_zogratis_form2.py",
+ "look": {
+  "skin": "lucius_zogratis_form2",
+  "slim": false,
+  "scale": 1.12,
+  "glow": true,
+  "hair": "anime_spike_tall",
+  "hair_color": "#e8e4f0",
+  "extras": [
+   {
+    "model": "pmx_lucius_zogratis_form2",
+    "texture": "pmx_lucius_zogratis_form2",
+    "glow": true
+   }
+  ]
+ }
+}

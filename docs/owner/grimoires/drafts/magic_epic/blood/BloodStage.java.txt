@@ -1,0 +1,7 @@
+package com.newuniverse.nusmp.vfx.client.flow;
+import com.newuniverse.nusmp.vfx.client.follower.MagicMesh;
+/** For the film only. */
+public class BloodStage { public static float dark(float t, float hit) { return HqBlood.dark(t, hit, 0.22f); } public static final float FREE = 1; public static void snap(float s) {  } public static float[] grip(float t, boolean first) { return new float[5]; }
+    public static void sword(MagicMesh m, String pose, float[] h, float[] d, float size, float t) { }
+    public static float[] sleeve(float t, int s, boolean dress) { return new float[]{.10f, -.84f, .55f * s}; }
+}

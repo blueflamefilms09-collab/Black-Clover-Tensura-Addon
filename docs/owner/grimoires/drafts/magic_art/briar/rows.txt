@@ -1,0 +1,19 @@
+briar_strike BLOOM_STRIKE=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+thorn_lash BLOOM_LASH=cast
+creeping_vines BLOOM_VINES=hide +zone@18*3.2:70
+bleeding_thorn_wall BLOOM_WALL=front*3.5
+rose_scent BLOOM_SCENT=zone
+thorn_reflect BLOOM_COAT=zone
+briar_leap BLOOM_LEAP=hide BLOOM_LAND=zone*3.2 +cast@22:34
+briar_garden BLOOM_GARDEN=zone
+corpse_hunting_briar_tree BLOOM_VINES=cast BLOOM_TREE=zone*3
+queen_of_briars BLOOM_QUEEN=front BLOOM_LASH=cast
+rose_garden_bloom BLOOM_ROSES=zone
+blue_rose_paradise BLUE_ROSE_PARADISE=zone*0.667
+scarlet_braided_spear BLOOM_SPEAR=cast
+thorn_spike_row BLOOM_SPIKES=front*10
+thorn_javelin BLOOM_JAVELIN=cast MAGIC_CIRCLE_EXPLOSION=burst*2
+bramble_cage BLOOM_CAGE=zone
+briar_whirl BLOOM_WHIRL=zone
+healing_rose BLOOM_HEAL=zone
+wild_rose_thicket BLOOM_THICKET=zone

@@ -1,0 +1,2 @@
+{"name": "VERSION B (proposal): Primordial Dragon on four legs", "skin": "../model/primordial_dragon.png", "no_skin": true, "pose": {},
+ "pieces": [{"geo": "../model/primordial_dragon_beast.geo.json", "tex": "../model/primordial_dragon_beast.png", "glow": "../model/primordial_dragon_beast_glow.png"}]}

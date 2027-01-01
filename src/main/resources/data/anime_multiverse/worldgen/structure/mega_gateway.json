@@ -1,0 +1,8 @@
+{
+  "type": "anime_multiverse:dungeon_entrance",
+  "biomes": "#anime_multiverse:has_structure/mega_gateway",
+  "step": "vegetal_decoration",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "anime_multiverse:mega_gateway/base"
+}

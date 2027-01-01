@@ -1,0 +1,15 @@
+thunder_fiend LIGHTNINGFX_BURST=hide +zone:76
+apocalypra_astrauza ELF_CIRCLE=hide LIGHTNING_GOD=hide FX_LIGHTNING_ARC=hide LIGHTNINGFX_BURST=hide +cast@40*2:44
+thunderbird_cavalry LIGHTNINGFX_CAST=hide LIGHTNINGFX_BURST=hide +cast@16:40
+black_lightning_battle_fiend LIGHTNINGFX_BURST=hide +zone:76
+thunder_boots LIGHTNINGFX_CAST=cast:18 LIGHTNINGFX_BURST=hide +zone:100
+thunder_gods_gloves FX_LIGHTNING_ARC=cast:7 +zone:400
+thunderclap_crumbling_orb LIGHTNINGFX_CAST=cast:16 FX_LIGHTNING_ARC=hide LIGHTNINGFX_BURST=burst:26
+keraunos LIGHTNINGFX_CAST=cast:34 LIGHTNING_SPEAR=hide LIGHTNINGFX_BURST=hide
+raging_lightning LIGHTNINGFX_BURST=burst:22 LIGHTNINGFX_CAST=cast:16
+lightning_surge LIGHTNINGFX_CAST=cast:16 LIGHTNINGFX_BURST=burst:22
+thunder_drum LIGHTNINGFX_ZONE=zone LIGHTNINGFX_CAST=cast:14
+lightning_stomp LIGHTNINGFX_BURST=zone*3:32
+tenjiolia LIGHTNING_SPEAR=cast:20 FX_LIGHTNING_ARC=hide LIGHTNINGFX_CAST=hide LIGHTNINGFX_BURST=burst:24
+pulsaranta LIGHTNINGFX_CAST=cast:20 LIGHTNINGFX_BURST=burst:22
+judgment_bolt LIGHTNING_SPEAR=cast:44

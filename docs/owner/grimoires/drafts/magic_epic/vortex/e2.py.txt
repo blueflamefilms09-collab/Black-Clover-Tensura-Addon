@@ -1,0 +1,21 @@
+h=open('look/HqVortex.java').read()
+def rep(a,b,n=1):
+    global h
+    assert a in h,a[:90]; h=h.replace(a,b,n)
+import re
+i=h.index("hy = 0.03f + 0.0012f"); j=h.index("\n",i)
+h=h[:i]+"float d = len(hx, 0, hz), see = smooth((d - 0.72f * ISLE) / (0.25f * ISLE)); if (d < ISLE) { hx *= ISLE / Math.max(0.05f, d); hz *= ISLE / Math.max(0.05f, d); } hy = 0.03f + 0.0012f * len(hx - m.eye(0), 0, hz - m.eye(2)); return see; }"+h[j:]
+k=h.index("return see; }")+len("return see; }"); 
+if h[k:k+8].strip().startswith('}'): h=h[:k]+h[h.index("}",k)+1:]
+# threads: thin, pointed at both ends
+rep("(0.05f + 0.07f * rnd(i, 21))","(0.030f + 0.045f * rnd(i, 21)) * sin(PI * (0.08f + 0.86f * j / 6f))") if "(0.05f + 0.07f * rnd(i, 21))" in h else rep("0.05f + 0.07f * rnd(i, 21)","(0.030f + 0.045f * rnd(i, 21)) * sin(PI * (0.08f + 0.86f * j / 6f))")
+rep("0.035f + 0.06f * rnd(i, 34)","(0.020f + 0.035f * rnd(i, 34)) * sin(PI * (0.08f + 0.86f * j / 7f))")
+rep("(0.06f + 0.08f * rnd(i, 53)) * (0.5f + q0 / r)","(0.035f + 0.045f * rnd(i, 53)) * (0.5f + q0 / r) * sin(PI * (0.10f + 0.84f * f))")
+rep("for (int j = 0; j < 4; j++) { float f = j / 3f, q = q0 + 0.10f * q0 * f","for (int j = 0; j < 5; j++) { float f = j / 4f, q = q0 + 0.10f * q0 * f")
+rep("v * 0.9f + 0.4f","v * 2.0f + 0.4f"); rep("f * 0.5f + t * 0.035f","f * 1.2f + t * 0.05f")
+# rags as real strips of the picture
+i=h.index("            float a0 = k * TAU / 7 - spin * 0.9f;"); j=h.index("\n",i)
+h=h[:i]+"""float a0 = k * TAU / 7 - spin * 0.9f; for (int j = 0; j <= 8; j++) { float f = j / 8f, w = 0.10f * smooth(f * 5 + 0.3f) * (1 - f * f); on(0.93f - 0.06f * f + 0.04f * sin(k * 3f), a0 + 1.5f * f, 1.12f + 0.75f * f * f * (0.6f + 0.6f * rnd(k, 1))); hy += 0.5f * f * sin(k * 2f); for (int s = -1; s <= 1; s += 2) m.node(hx, hy + s * w * r * 0.9f, hz, f * 0.55f - t * 0.02f, k * 0.31f + 0.09f * s, alpha(tone((s > 0 ? 0.95f : 0.45f) - 0.35f * f), up * left * (1 - 0.7f * f * f))); } m.net(WIND, false, 2);"""+h[j:]
+rep("-1, 0.70f, 1, on, 1)","-1, first ? 0 : 0.70f, 1, on, 1)"); rep("if (side < 0) l *= 0.45f;","if (side < 0) l *= first ? 0.95f : 0.5f;")
+rep("c = m.some(40, 16); i < c; i++) {                         // the field","c = m.some(36, 16); i < c; i++) {                         // the field")
+open('look/HqVortex.java','w').write(h)

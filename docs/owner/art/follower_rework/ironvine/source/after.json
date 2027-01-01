@@ -1,0 +1,13 @@
+{
+ "name": "Ironvine Duelist AFTER (proposal)",
+ "skin": "../model/ironvine.png",
+ "slim": true,
+ "pose": {"arm_r": [34, -14, -10], "arm_l": [-8, 12, 20]},
+ "pieces": [
+  {"geo": "../model/ironvine_parts.geo.json", "tex": "../model/ironvine_parts.png", "glow": "../model/ironvine_parts_glow.png"},
+  {"geo": "../model/ironvine_armour.geo.json", "tex": "../model/ironvine_armour.png", "glow": "../model/ironvine_armour_glow.png"}
+ ],
+ "weapons": [
+  {"hand": "r", "mesh": "../weapon/briar_oath.txt", "tex": "../weapon/briar_oath.png", "glow": "../weapon/briar_oath_glow.png", "length": 2.1, "grip": 0.143, "tilt": 98, "at": [-5.5, 13.2, 0.2]}
+ ]
+}

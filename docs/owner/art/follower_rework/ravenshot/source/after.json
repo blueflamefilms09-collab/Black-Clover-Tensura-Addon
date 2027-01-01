@@ -1,0 +1,60 @@
+{
+ "name": "Ravenshot AFTER (proposal)",
+ "skin": "../model/ravenshot.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   54,
+   0,
+   -24
+  ],
+  "arm_l": [
+   -4,
+   8,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/ravenshot_parts.geo.json",
+   "tex": "../model/ravenshot_parts.png",
+   "glow": "../model/ravenshot_parts_glow.png"
+  },
+  {
+   "geo": "../model/ravenshot_armour.geo.json",
+   "tex": "../model/ravenshot_armour.png",
+   "glow": "../model/ravenshot_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../weapon/twin_omen.txt",
+   "tex": "../weapon/twin_omen.png",
+   "glow": "../weapon/twin_omen_glow.png",
+   "length": 1.75,
+   "grip": 0.5,
+   "tilt": 54.0,
+   "twist": -121.125,
+   "at": [
+    -4.447,
+    13.514,
+    -0.374
+   ]
+  }
+ ],
+ "bow": {
+  "mesh": "../weapon/twin_omen",
+  "length": 1.75,
+  "away": [
+   -0.96,
+   0,
+   0.12
+  ],
+  "up": [
+   0,
+   1,
+   0
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "name": "Emberwing Knight AFTER (proposal)",
+ "skin": "../model/emberwing_knight.png",
+ "slim": true,
+ "pose": {"arm_r": [-2, 24, -32], "arm_l": [-8, 12, 0]},
+ "pieces": [
+  {"geo": "../model/emberwing_knight_parts.geo.json", "tex": "../model/emberwing_knight_parts.png", "glow": "../model/emberwing_knight_parts_glow.png"},
+  {"geo": "../model/emberwing_knight_armour.geo.json", "tex": "../model/emberwing_knight_armour.png", "glow": "../model/emberwing_knight_armour_glow.png"}
+ ],
+ "weapons": [
+  {"hand": "r", "mesh": "../weapon/cinderflow.txt", "tex": "../weapon/cinderflow.png", "glow": "../weapon/cinderflow_glow.png", "length": 2.15, "grip": 0.171, "tilt": 108, "twist": -42, "at": [-5.5, 13.2, 0.3]}
+ ]
+}

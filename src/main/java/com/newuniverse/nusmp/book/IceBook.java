@@ -43,13 +43,7 @@ public class IceBook extends GrimoireBook {
 
     /** Frozen Ground: the field's slow and freeze pulses, with one winter field of the real radius drawn for the whole duration. */
     private static BookPage.Cast frozenGround(double radius, int ticks, int interval, ElementBook.Rider rider) {
-        BookPage.Cast field = ElementBook.field(4, radius, ticks, interval, true, VfxShape.ICE_FX3, rider);
-        return (b, i, p, mode) -> {
-            Vec3 c = aim(p, 24);
-            if (!field.cast(b, i, p, mode)) return false;
-            b.vfx(p, VfxShape.ICE_FX2, c, c, ticks, (float) (radius * size(i, p)));
-            return true;
-        };
+        return ElementBook.field(4, radius, ticks, interval, true, VfxShape.ICE_FX2, rider);
     }
 
     /** Adds an ice cast effect on top of a Tensura projectile page: the fang or flash leaves the caster's eye along the aim. */

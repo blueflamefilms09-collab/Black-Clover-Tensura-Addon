@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.vfx.client.layer;
 
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.vfx.client.flow.FlowDraw;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 
@@ -51,6 +52,7 @@ public class EarthSpellLayer extends AbstractVfxLayer {
 
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
+        if (FlowDraw.render(inst, ctx, buf)) return;                                    // visual.flowingMagic; off = the look below
         switch (inst.shape) {
             case STONE_SPIKES -> spikes(inst, ctx, buf);
             case EARTH_RISE -> rise(inst, ctx, buf);
@@ -285,4 +287,8 @@ public class EarthSpellLayer extends AbstractVfxLayer {
             buf.billboard(ctx, EARTH_CHUNK, VfxBlend.ALPHA, q, 0.3f * p, age * 0.4f + i, VfxVertexBuffer.withAlpha(STONE, fade));
         }
     }
+
+    @Override public int hardVertexCap(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.hardVertexCap(s); }
+    @Override public int vertexBudget(VfxShape s) { return FlowDraw.has(s) ? FlowDraw.CAP : super.vertexBudget(s); }
+    @Override public int planCost(VfxInstance inst, double distance) { return FlowDraw.takes(inst) ? FlowDraw.planCostTrio(distance) : super.planCost(inst, distance); }
 }

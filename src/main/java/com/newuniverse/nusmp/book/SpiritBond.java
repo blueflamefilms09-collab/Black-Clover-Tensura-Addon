@@ -116,11 +116,13 @@ public final class SpiritBond {
         d.putInt("nusmp_spirit_trust", 30);
         save(p, d);
         p.sendSystemMessage(Component.literal(spirit + " has chosen you. Its nature: " + t.name() + " (" + t.category() + ").").withStyle(ChatFormatting.AQUA));
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "spirit.contract", "spirit");
         p.sendSystemMessage(Component.literal("It warms to: " + String.join(", ", t.likes()).replace('_', ' ')).withStyle(ChatFormatting.GREEN));
         p.sendSystemMessage(Component.literal("It resents: " + String.join(", ", t.dislikes()).replace('_', ' ')).withStyle(ChatFormatting.RED));
     }
 
     public static void addTrust(ServerPlayer p, int amount, String why) {
+        if (amount > 0) amount = com.newuniverse.nusmp.relics.djinn.Bonds.scaleTrustGain(p, amount);   // 1.24.0: each extra bond halves the trust a bond gains
         CompoundTag d = data(p);
         int before = d.getInt("nusmp_spirit_trust"), after = Math.max(0, Math.min(100, before + amount));
         if (after == before) return;
@@ -150,7 +152,7 @@ public final class SpiritBond {
     }
 
     /** Can the spirit be called? (bonded spirits below 10 Trust refuse) */
-    public static boolean willAnswer(Player p) { return !bonded(p) || trust(p) >= 10; }
+    public static boolean willAnswer(Player p) { return !com.newuniverse.nusmp.relics.Severance.isSevered(p) && (!bonded(p) || trust(p) >= 10); }   // 1.45.0: severed = does not answer, nothing is lost
 
     // ---------------------------------------------------------------- Over-Pull strain
     /** A heavy spirit use (Spirit Dive / Spirit Channeling). Returns false if the spirit has dissolved. */
@@ -183,9 +185,20 @@ public final class SpiritBond {
     }
 
     /** Stage 3: the spirit dissolves. The bond, trust and slot are lost. */
+    private static void clear(CompoundTag d) {
+        for (String k : new String[]{"nusmp_spirit_trait", "nusmp_spirit_trust", "nusmp_spirit_incarnate", "nusmp_spirit_name", "nusmp_spirit_fatigue", "nusmp_spirit_kind"}) d.remove(k);
+    }
+
+    /** Admin: the bond on record is gone (the slot is the caller's business). */
+    public static void forget(ServerPlayer p) {
+        CompoundTag d = data(p);
+        clear(d);
+        save(p, d);
+    }
+
     private static void dissolve(ServerPlayer p, CompoundTag d) {
         String spirit = d.getString("nusmp_spirit_kind");
-        for (String k : new String[]{"nusmp_spirit_trait", "nusmp_spirit_trust", "nusmp_spirit_incarnate", "nusmp_spirit_name", "nusmp_spirit_fatigue", "nusmp_spirit_kind"}) d.remove(k);
+        clear(d);
         SpiritSlots slots = SpiritSlots.get(p.getServer());
         if (p.getUUID().equals(slots.owner(spirit))) slots.release(spirit);
         p.getServer().getPlayerList().broadcastSystemMessage(Component.literal(spirit + " has dissolved from over-pulling. It is free to choose another mage.").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);

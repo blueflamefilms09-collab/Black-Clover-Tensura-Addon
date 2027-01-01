@@ -70,12 +70,12 @@ public final class ElementBooks {
     }
 
     public static GrimoireBook storm() {
-        return new ElementBook(MagicType.STORM, 0xFF96D7FF, TensuraDamageTypes.LIGHTNING_ELEMENTAL, List.of(
+        return new ElementBook(MagicType.STORM, 0xFF96D7FF, TensuraDamageTypes.LIGHTNING_ELEMENTAL, CharacterPagesGold.storm(List.of(      // character spell sets (builder gold): Kaiser's Area Helix is appended
                 starter("storm_lance", "Storm Lance", shot(Shot.LIGHTNING_LANCE, 9, 2.4f, 0.4f, 0)),
                 mid("tempest_ring", "Tempest Ring", nova(6, 5, false, VfxShape.WIND_RING, all(knock(1.4), lift(0.4)))),
                 signature("eye_of_the_storm", "Eye of the Storm", field(4, 5, 100, 10, false, VfxShape.WIND_RING, lift(0.3))),
                 zone("thunder_sphere", "Thunder Sphere", shot(Shot.THUNDER_SPHERE, 12, 1.2f, 0.6f, 0)),
-                zone("vortex_shield", "Vortex Magic: Vortex Shield", WikiSpells::vortexShield).withCooldown(900)));  // 0.34: Kaiser Granvorka
+                zone("vortex_shield", "Vortex Magic: Vortex Shield", WikiSpells::vortexShield).withCooldown(900))));  // 0.34: Kaiser Granvorka
     }
 
     public static GrimoireBook sand() {
@@ -97,7 +97,12 @@ public final class ElementBooks {
                 mid("heavens_shadow_second_sight", "Heaven's Shadow Second Sight", WikiSpells::secondSight),
                 mid("unite_canis", "Unite Mode: Canis", WikiSpells::uniteCanis).withCooldown(900),
                 mid("unite_gallus", "Unite Mode: Gallus", WikiSpells::uniteGallus).withCooldown(900),
-                signature("unite_canis_felis", "Unite Mode: Canis x Felis", WikiSpells::uniteCanisFelis).withCooldown(1200)));
+                signature("unite_canis_felis", "Unite Mode: Canis x Felis", WikiSpells::uniteCanisFelis).withCooldown(1200),
+                // 1.43.0 (appended): Nacht Faust's Shadow Travel and the new Devil Unite modes
+                mid("shadow_travel", "Shadow Travel", com.newuniverse.nusmp.shadow.ShadowTravel::cast).withCooldown(120),
+                new BookPage("unite_equus", "Unite Mode: Equus", "Unite Mode: Equus", 45, 1800, 1200, com.newuniverse.nusmp.shadow.UnitePages::equus),
+                mid("unite_felis", "Unite Mode: Felis", com.newuniverse.nusmp.shadow.UnitePages::felis).withCooldown(900),
+                mid("unite_gallus_call", "Gallus: Walgner's Call", com.newuniverse.nusmp.shadow.UnitePages::gallusCall).withCooldown(100)));
     }
 
     /** Poison Magic (Gordon Agrippa), rebuilt after the wiki in 0.34: page ids kept, Curse-Worker's Neighbor appended (Gordon only). */
@@ -110,34 +115,30 @@ public final class ElementBooks {
                 mid("curse_workers_neighbor", "Curse-Worker's Neighbor", WikiSpells::curseWorkersNeighbor)));
     }
 
-    public static GrimoireBook reinforcement() {
-        return new ElementBook(MagicType.REINFORCEMENT, 0xFFE0A050, TensuraDamageTypes.MAGIC_GENERIC, List.of(
-                starter("iron_fist", "Iron Fist", cone(10, 3.5, 0.6, VfxShape.WIND_SLASH, knock(1.2))),
-                mid("mana_reinforcement", "Mana Reinforcement", empower(240, 4, false, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 240, 0))),
-                signature("full_body", "Full Body Reinforcement", empower(160, 8, false, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 1), () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 1))),
-                // 0.49 (appended)
-                starter("palm_strike", "Palm Strike", cone(12, 3, 0.8, VfxShape.WIND_SLASH, knock(2.0))),
-                zone("titan_stomp", "Titan Stomp", nova(12, 5, false, VfxShape.EARTH_SPIKES, all(lift(0.8), effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2)))))));
-    }
-
     public static GrimoireBook beast() {
         return new ElementBook(MagicType.BEAST, 0xFFC8935A, TensuraDamageTypes.MAGIC_GENERIC, List.of(
                 starter("beast_charge", "Beast Charge", dash(9, 7, false, VfxShape.WIND_SLASH, knock(1.0))),
                 mid("lions_roar", "Lion's Roar", cone(7, 6, 0.4, VfxShape.WIND_RING, knock(1.6))),
                 signature("beast_form", "Beast Form", empower(160, 6, false, VfxShape.SPIRIT_AURA, () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 1), () -> new MobEffectInstance(MobEffects.JUMP, 160, 1))),
                 // 0.49 (appended)
-                mid("feral_claws", "Feral Claws", cone(13, 4, 1.0, VfxShape.WIND_SLASH, effect(() -> new MobEffectInstance(MobEffects.WEAKNESS, 60, 0)))),
+                mid("feral_claws", "Feral Claws", (b, i, p, mode) -> cone(13, 4, SpellFixes.on() ? 0.5 : 1.0, VfxShape.WIND_SLASH, effect(() -> new MobEffectInstance(MobEffects.WEAKNESS, 60, 0))).cast(b, i, p, mode)),      // 60 degrees to each side; 1.0 was a line without width
                 zone("pack_hunt", "Pack Hunt", constructs(6, 4, 160)))).plus(com.newuniverse.nusmp.book.ext.BeastExt.pages());
     }
 
+    /** 1.99.0: Bone Magic is now {@link BoneBook}: the old pages below (unchanged) plus the remake after the Black Clover wiki, switched by {@code magic.lightBoneJa}. */
     public static GrimoireBook bone() {
-        return new ElementBook(MagicType.BONE, 0xFFE8E0C8, TensuraDamageTypes.MAGIC_GENERIC, List.of(
+        return new BoneBook(com.newuniverse.nusmp.book.ext.Ext.join(legacyBonePages(), com.newuniverse.nusmp.book.ext.BoneExt.pages()));
+    }
+
+    /** The Bone Magic pages as they were before the remake (kept; shown while {@code magic.lightBoneJa} is off, and Bone Armor, Rib Cage and Bone Rain are reused by the remake). */
+    static List<BookPage> legacyBonePages() {
+        return List.of(
                 starter("bone_spear", "Bone Spear", bolt(9, 1.8, 0.5, 16, true, 0, VfxShape.THREAD_LINE, null, NONE)),
                 mid("bone_armor", "Bone Armor", empower(240, 0, true, VfxShape.WEAPON_CONSTRUCTS, () -> new MobEffectInstance(MobEffects.ABSORPTION, 240, 1))),
                 signature("ossuary", "Ossuary", line(14, 10, 1.4, VfxShape.EARTH_SPIKES, lift(0.6))),
                 // 0.49 (appended)
                 starter("rib_cage", "Rib Cage", bind(6, 14, false, VfxShape.EARTH_SPIKES, NONE)),
-                zone("bone_rain", "Bone Rain", field(4, 4.5, 80, 15, true, VfxShape.THREAD_LINE, NONE)))).plus(com.newuniverse.nusmp.book.ext.BoneExt.pages());
+                zone("bone_rain", "Bone Rain", field(4, 4.5, 80, 15, true, VfxShape.THREAD_LINE, NONE)));
     }
 
     public static GrimoireBook blood() {

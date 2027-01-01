@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/summoner_krena_rider",
+  "display": {
+    "icon": {
+      "id": "minecraft:fire_charge"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_dogora_kagutsuchi.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_dogora_kagutsuchi.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_party_dogora_move_kagutsuchi": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "party.dogora.move",
+        "arg": "kagutsuchi"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_party_dogora_move_kagutsuchi"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

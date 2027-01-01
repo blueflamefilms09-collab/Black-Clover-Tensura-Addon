@@ -1,0 +1,134 @@
+{
+  "devil": "keyes",
+  "magic_name": "Necromancer Curse",
+  "theme": "The Black Archbishop: raise the dead and breathe anti-magic dust.",
+  "colours": {
+    "primary": "#121212",
+    "secondary": "#E6E0CF",
+    "accent": "#7B4BD1"
+  },
+  "own_magic_buff": {
+    "stat": "summon health and damage",
+    "percent": 0.2,
+    "why": "He controls hundreds of corpses at once."
+  },
+  "arts": [
+    {
+      "id": "city_of_death",
+      "name": "City of Death",
+      "type": "summon",
+      "canon_basis": "City of Death (armored skeletons)",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 30,
+      "range_blocks": 10,
+      "max_targets": 0,
+      "effect": "Raises 3 armored skeleton warriors for 20s (never more than 6 of the holder's summons at once).",
+      "status_effects": [],
+      "counter": "Smite-type damage; killing the holder removes them all.",
+      "worst_case_cost": "Up to 3 summons per cast, 6 max, 20s."
+    },
+    {
+      "id": "grave_grasp",
+      "name": "Grave Grasp",
+      "type": "zone",
+      "canon_basis": "City of Death skeletons restraining targets",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 16,
+      "range_blocks": 14,
+      "max_targets": 4,
+      "effect": "Skeleton arms burst from the ground around up to 4 targets and hold them.",
+      "status_effects": [
+        "slowness V 2s"
+      ],
+      "counter": "Area damage breaks the arms; flight.",
+      "worst_case_cost": "4 arm models, 2s."
+    },
+    {
+      "id": "first_seal_spiral",
+      "name": "First Seal: Spiral",
+      "type": "projectile",
+      "canon_basis": "First Seal (spiral current of Barrier Particles)",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 10,
+      "range_blocks": 18,
+      "max_targets": 3,
+      "effect": "Swings the khakkhara and sends a spiral current of black particles that drains mana from up to 3 targets.",
+      "status_effects": [
+        "weakness I 3s"
+      ],
+      "counter": "Wind blows it apart; non-mages lose no mana.",
+      "worst_case_cost": "1 projectile, 3 targets."
+    },
+    {
+      "id": "particle_wave",
+      "name": "First Seal: Wave",
+      "type": "cone",
+      "canon_basis": "First Seal (wave of Barrier Particles)",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 16,
+      "range_blocks": 10,
+      "max_targets": 6,
+      "effect": "A wide wave of anti-magic dust; targets hit lose mana and become sickly.",
+      "status_effects": [
+        "poison I 4s",
+        "weakness I 4s"
+      ],
+      "counter": "Wind; leaving the cone.",
+      "worst_case_cost": "1 cone check (10 blocks), 6 targets."
+    },
+    {
+      "id": "particle_body",
+      "name": "Barrier Particle Body",
+      "type": "teleport",
+      "canon_basis": "Magical Barrier Particle Form",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 18,
+      "range_blocks": 10,
+      "max_targets": 0,
+      "effect": "Becomes black mist for 2s: moves 10 blocks fast and ignores projectiles, then reforms.",
+      "status_effects": [
+        "speed III 2s"
+      ],
+      "counter": "Area magic still hits; wind arts push the mist.",
+      "worst_case_cost": "1 short invulnerability to projectiles, 2s."
+    },
+    {
+      "id": "necromancer_revive",
+      "name": "Necromancer: Revive",
+      "type": "summon",
+      "canon_basis": "Necromancer (raising and controlling corpses)",
+      "damage_scale": "low",
+      "mana_cost": "high",
+      "cooldown_s": 60,
+      "range_blocks": 8,
+      "max_targets": 1,
+      "effect": "Raises one non-boss mob that died within 10s and 8 blocks as an ally for 20s (counts toward the 6-summon cap). Never players, never bosses.",
+      "status_effects": [],
+      "counter": "Bosses and players cannot be raised; killing the holder ends it.",
+      "worst_case_cost": "1 summon, 20s."
+    }
+  ],
+  "ultimate": {
+    "id": "judgment_of_malefic_star",
+    "name": "Judgment of Malefic Star",
+    "type": "ultimate",
+    "canon_basis": "Judgment of Malefic Star (guidebook only)",
+    "damage_scale": "extreme",
+    "mana_cost": "high",
+    "cooldown_s": 220,
+    "range_blocks": 16,
+    "max_targets": 8,
+    "effect": "Raises the staff; a dark aura gathers for 1s then crashes down on up to 8 enemies in 16 blocks.",
+    "status_effects": [
+      "wither II 4s",
+      "darkness 4s"
+    ],
+    "counter": "Breaking line of sight; Anti-Magic; light/holy arts halve it.",
+    "worst_case_cost": "1 area check radius 16 (8 targets), one hit."
+  }
+}

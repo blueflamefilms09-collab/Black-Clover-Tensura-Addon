@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dragonball/step_primal_saiyan",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:saiyan_blood_vial"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dragonball.step_primal_king.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dragonball.step_primal_king.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_saiyan_step_primal_king": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "saiyan.step",
+        "arg": "primal_king"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_saiyan_step_primal_king"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

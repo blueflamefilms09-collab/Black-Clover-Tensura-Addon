@@ -1,0 +1,73 @@
+{
+  "devil": "curse_devil",
+  "magic_name": "Curse Magic",
+  "theme": "Nail the target three times, then an unseen two-headed skeleton crucifies and bites it.",
+  "colours": {"primary": "#2A2420", "secondary": "#D9CFB8", "accent": "#B3121F"},
+  "own_magic_buff": {"stat": "damage against marked targets", "percent": 0.12, "why": "The Curse rewards patience: hits that set up the curse grow stronger."},
+  "arts": [
+    {
+      "id": "nail_stab",
+      "name": "Fire! (Nail Stab)",
+      "type": "cone",
+      "canon_basis": "Aki stabs his target with a nail-shaped blade and shouts Fire!; a Curse Devil finger flicks the nail each time.",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 2,
+      "range_blocks": 3,
+      "max_targets": 1,
+      "effect": "A short nail stab on one target. Each hit places one Nail Mark (max 3, lasts 10 s, refreshed on hit). A skeletal finger appears and flicks the nail deeper.",
+      "status_effects": [],
+      "counter": "Keep out of 3-block reach; marks fade after 10 s without a new hit.",
+      "chant": "Fire!",
+      "worst_case_cost": "One melee hit check and one counter tag on the target."
+    },
+    {
+      "id": "proxy_nail",
+      "name": "Borrowed Hand",
+      "type": "projectile",
+      "canon_basis": "Santa Claus revealed the stab can be done by someone else (Tolka stabbed Denji and the curse still counted).",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 6,
+      "range_blocks": 16,
+      "max_targets": 1,
+      "effect": "Throw a cursed nail. On hit it adds one Nail Mark. Alternatively, cast on an ally: their next melee hit within 8 s adds a mark for you.",
+      "status_effects": [],
+      "counter": "Shields and dodging; the nail is a slow, visible projectile.",
+      "chant": "",
+      "worst_case_cost": "One projectile entity for up to 2 s, or a single 8 s flag on one ally."
+    },
+    {
+      "id": "unseen_witness",
+      "name": "Unseen Witness",
+      "type": "zone",
+      "canon_basis": "The Curse Devil is invisible when it appears; Denji and Beam could not see it.",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 20,
+      "range_blocks": 4,
+      "max_targets": 4,
+      "effect": "For 6 s an invisible Curse Devil hovers over a 4-block circle around the caster. Every 2 s, each enemy inside takes light damage scaled by its Nail Marks and sees a pair of dark lips whisper at them.",
+      "status_effects": ["darkness 3s", "wither I 2s per mark"],
+      "counter": "Leave the circle; unmarked targets only get darkness.",
+      "chant": "",
+      "worst_case_cost": "Three pulses, each one radius check over 4 targets."
+    },
+    {
+      "id": "crucifixion",
+      "name": "Curse: Crucifixion",
+      "type": "summon",
+      "canon_basis": "After the required stabs, the Curse Devil manifests, lifts the target in a cross pose, crushes its arms and bites its neck and shoulders.",
+      "damage_scale": "high",
+      "mana_cost": "high",
+      "cooldown_s": 30,
+      "range_blocks": 12,
+      "max_targets": 1,
+      "effect": "Needs a target with 3 Nail Marks. The skeleton appears, lifts it into a cross for 1.5 s and bites: 24 damage to normal mobs, 16 to players, capped at 30% max health against bosses. Price of lifespan: the caster pays 4 health (cannot drop below 1) and gets weakness I for 6 s.",
+      "status_effects": ["levitation I 1.5s", "slowness IV 1.5s", "weakness II 4s"],
+      "counter": "Clear the marks (break contact for 10 s), Anti-Magic, or kill the caster first; cannot start without 3 marks.",
+      "chant": "Curse Devil - kill them.",
+      "worst_case_cost": "One summoned model for 2 s and one damage event on one target."
+    }
+  ]
+}

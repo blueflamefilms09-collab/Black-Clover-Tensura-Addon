@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/gift_winterfang",
+  "display": {
+    "icon": {
+      "id": "minecraft:powder_snow_bucket"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.sworn_winterfang.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.sworn_winterfang.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_sworn_winterfang": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.sworn",
+        "arg": "winterfang"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_sworn_winterfang"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

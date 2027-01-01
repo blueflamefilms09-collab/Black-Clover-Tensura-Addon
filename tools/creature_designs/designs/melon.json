@@ -1,0 +1,65 @@
+{
+ "id": "melon",
+ "plan": "beast",
+ "material": "scale",
+ "colors": {
+  "main": "#239662",
+  "accent": "#d9e635",
+  "belly": "#92e4aa",
+  "dark": "#11553a",
+  "eye": "#c3ff35",
+  "glow": "#c3ff35",
+  "horn": "#f2e8d0",
+  "membrane": "#92e4aa",
+  "shell": "#239662",
+  "leaf": "#4f9a35",
+  "orange": "#f9ab63"
+ },
+ "options": {
+  "height": 14,
+  "length": 18,
+  "girth": 10,
+  "head": 10,
+  "neck": 3,
+  "muzzle": 0.6,
+  "teeth": 0,
+  "ears": false,
+  "tail": 14,
+  "tail_girth": 3.4,
+  "tail_up": 1.0,
+  "marks": "stripes"
+ },
+ "extras": [
+  {
+   "kind": "spikes",
+   "bone": "body",
+   "at": [
+    0,
+    20,
+    -12
+   ],
+   "to": [
+    0,
+    19,
+    8
+   ],
+   "count": 4,
+   "size": 3,
+   "color": "orange"
+  },
+  {
+   "kind": "orbs",
+   "bone": "head",
+   "at": [
+    0,
+    22,
+    -15
+   ],
+   "count": 2,
+   "radius": 5,
+   "size": 3.4,
+   "color": "belly"
+  }
+ ],
+ "scale": 0.521
+}

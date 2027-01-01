@@ -1,0 +1,46 @@
+{
+ "id": "fenrath",
+ "plan": "beast",
+ "material": "fur",
+ "scale": 1.5,
+ "colors": {
+  "main": "#dfe6ee",
+  "accent": "#22202c",
+  "belly": "#f6f8fb",
+  "dark": "#16141d",
+  "horn": "#e9edf2",
+  "eye": "#ff4a3c",
+  "glow": "#7fe9ff"
+ },
+ "options": {
+  "height": 22,
+  "length": 32,
+  "girth": 13,
+  "shoulder": 1.35,
+  "leg": 5,
+  "neck": 9,
+  "head": 9,
+  "heads": 3,
+  "mane": true,
+  "marks": "stripes",
+  "socks": true,
+  "tail": 20,
+  "tails": 3,
+  "bushy": true,
+  "teeth": 3
+ },
+ "extras": [
+  {
+   "kind": "crystals",
+   "bone": "body",
+   "at": [
+    0,
+    29,
+    -4
+   ],
+   "count": 6,
+   "size": 2.6,
+   "color": "glow"
+  }
+ ]
+}

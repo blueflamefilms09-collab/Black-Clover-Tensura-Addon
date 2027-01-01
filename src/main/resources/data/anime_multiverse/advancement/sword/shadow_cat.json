@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:sword/black_cat",
+  "display": {
+    "icon": {
+      "id": "minecraft:ink_sac"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.sword.shadow_cat.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.sword.shadow_cat.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_blackcat_rank_2": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "blackcat.rank",
+        "arg": "2"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_blackcat_rank_2"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

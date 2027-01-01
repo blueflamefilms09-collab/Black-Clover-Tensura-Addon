@@ -1,0 +1,33 @@
+# page part dur size len [tint]
+elemental_dice cast 34 1 13 FF5A2A
+elemental_dice burst 18 1.2 10
+fate_die cast 30 1 13 B070FF
+fate_die burst 20 1.4 10
+gamblers_fallacy cast 30 0.9 13 B070FF
+gamblers_fallacy burst 20 1.4 10
+loaded_dice zone 60 1.5 0
+snake_eyes cast 24 0.9 38
+snake_eyes burst 20 0.65 10
+pip_toss cast 14 0.6 14
+pip_toss burst 18 0.45 10
+lucky_seven zone 200 1.5 0
+dice_cup_shake cast 24 1.25 5
+critical_roll cast 16 0.8 13
+critical_roll burst 20 0.9 10
+double_or_nothing burst 36 2 0
+bowling_roll cast 28 1.2 16
+snare_roll cast 60 1 12
+reroll burst 34 1 0
+craps_table zone 80 5 11
+rain_of_dice cast 22 0.6 14
+rain_of_dice burst 20 0.45 10
+elemental_dice cast 34 1 13 6AD06A
+elemental_dice cast 34 1 13 3A8CFF
+elemental_dice cast 34 1 13 E8F4FF
+elemental_dice cast 34 1 13 FFE65A
+elemental_dice cast 34 1 13 FFF6C8
+fate_die cast 30 1 13 FFC040
+fate_die cast 30 1 13 FF3030
+fate_die burst 20 2.2 10
+double_or_nothing burst 36 1 0
+critical_roll burst 20 0.5 10

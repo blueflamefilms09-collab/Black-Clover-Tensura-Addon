@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_unlimited_gacha.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_unlimited_gacha.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_unlimited_gacha": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "unlimited_gacha"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_unlimited_gacha"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

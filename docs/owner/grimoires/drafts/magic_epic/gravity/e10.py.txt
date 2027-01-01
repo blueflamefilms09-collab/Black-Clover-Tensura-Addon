@@ -1,0 +1,9 @@
+s=open('HqGravity.java').read()
+def rep(a,b,n=1):
+    global s; assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+rep('0.50f + 0.30f * rnd(i, 266), a, tip, false','0.50f + 0.30f * rnd(i, 266), a, -tip, false')
+rep('w * 0.42f, ASH, 0xFF4A454D, 3); }','w * 0.30f, 0xFF7C7780, 0xFF3A363E, 3); }')
+rep('end = clamp((gap - 7) / 4)','end = clamp((gap - 4.5f) / 4)')
+rep('+ 0.05f * at, f = clamp((t - 3.4f','+ 0.05f * at - (first ? 0.10f * at : 0), f = clamp((t - 3.4f')
+rep('block(m, X - hx * 0.85f, y, z, 0.05f,','if (!first) block(m, X - hx * 0.85f, y, z, 0.05f,')
+open('HqGravity.java','w').write(s)

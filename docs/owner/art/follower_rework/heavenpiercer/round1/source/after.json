@@ -1,0 +1,3 @@
+{"name": "Heavenpiercer AFTER (proposal)", "skin": "../model/heavenpiercer.png", "slim": false, "pose": {"arm_r": [34, 8, 0], "arm_l": [-6, 8, 0]},
+ "pieces": [{"geo": "../model/heavenpiercer_parts.geo.json", "tex": "../model/heavenpiercer_parts.png", "glow": "../model/heavenpiercer_parts_glow.png"},
+            {"geo": "../model/heavenpiercer_armour.geo.json", "tex": "../model/heavenpiercer_armour.png", "glow": "../model/heavenpiercer_armour_glow.png"}]}

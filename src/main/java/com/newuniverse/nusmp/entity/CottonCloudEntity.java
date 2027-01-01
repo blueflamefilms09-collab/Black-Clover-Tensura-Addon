@@ -1,6 +1,5 @@
 package com.newuniverse.nusmp.entity;
 
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -19,6 +18,9 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.UUID;
+import com.newuniverse.nusmp.particle.fx.Fx;
+import com.newuniverse.nusmp.particle.fx.FxOld;
+import com.newuniverse.nusmp.particle.fx.FxThemes;
 
 /**
  * 0.52: Charmy's cotton cloud, the one prop most of Cotton Magic's spells use (it replaces the old billboard sheep and puffs).
@@ -36,9 +38,13 @@ public class CottonCloudEntity extends Entity {
     private static final EntityDataAccessor<Integer> MODE = SynchedEntityData.defineId(CottonCloudEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> SCALE = SynchedEntityData.defineId(CottonCloudEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> LIFE_MAX = SynchedEntityData.defineId(CottonCloudEntity.class, EntityDataSerializers.INT);
+    /** The row of spell_arts.txt whose drawing takes its place on clients that show it, -1 = none. */
+    private static final EntityDataAccessor<Integer> ART = SynchedEntityData.defineId(CottonCloudEntity.class, EntityDataSerializers.INT);
 
     private int life;
     private UUID follow;
+    /** A cocoon of a sleeper: it opens when the sleeper wakes. */
+    private boolean sleeper;
 
     public CottonCloudEntity(EntityType<? extends CottonCloudEntity> type, Level level) {
         super(type, level);
@@ -50,18 +56,22 @@ public class CottonCloudEntity extends Entity {
         b.define(MODE, PLATFORM);
         b.define(SCALE, 1f);
         b.define(LIFE_MAX, 100);
+        b.define(ART, -1);
     }
 
     public int mode() { return entityData.get(MODE); }
     public float cloudScale() { return entityData.get(SCALE); }
     public int maxLife() { return entityData.get(LIFE_MAX); }
     public int life() { return life; }
+    /** Client: is it not shown, because the spell's own drawing takes its place? */
+    public boolean hidden() { return com.newuniverse.nusmp.vfx.SpellArts.hidesProp(entityData.get(ART)); }
 
     /** Spawns a cloud. 'scale' is relative to a 2.6-block cumulus. */
     public static CottonCloudEntity spawn(ServerLevel sl, int mode, Vec3 at, float scale, int lifeTicks) {
         CottonCloudEntity c = NUEntities.COTTON_CLOUD.get().create(sl);
         if (c == null) return null;
         c.entityData.set(MODE, mode);
+        c.entityData.set(ART, com.newuniverse.nusmp.vfx.SpellArts.propRow());
         c.entityData.set(SCALE, scale);
         c.entityData.set(LIFE_MAX, lifeTicks);
         c.setPos(at.x, at.y, at.z);
@@ -74,6 +84,13 @@ public class CottonCloudEntity extends Entity {
     public static CottonCloudEntity wrap(ServerLevel sl, LivingEntity who, int lifeTicks) {
         CottonCloudEntity c = spawn(sl, WRAP, who.position(), Math.max(0.6f, who.getBbHeight() / 1.8f), lifeTicks);
         if (c != null) c.follow = who.getUUID();
+        return c;
+    }
+
+    /** The same round somebody who sleeps in it: it opens when they wake. */
+    public static CottonCloudEntity asleep(ServerLevel sl, LivingEntity who, int lifeTicks) {
+        CottonCloudEntity c = wrap(sl, who, lifeTicks);
+        if (c != null) c.sleeper = true;
         return c;
     }
 
@@ -104,7 +121,7 @@ public class CottonCloudEntity extends Entity {
         switch (mode()) {
             case RIDE -> ride();
             case WRAP -> {
-                if (follow != null && sl.getEntity(follow) instanceof LivingEntity t && t.isAlive()) setPos(t.getX(), t.getY(), t.getZ());
+                if (follow != null && sl.getEntity(follow) instanceof LivingEntity t && t.isAlive() && (!sleeper || com.newuniverse.nusmp.book.CottonWork.asleep(t))) setPos(t.getX(), t.getY(), t.getZ());
                 else if (life > 4) end(sl);
             }
             default -> { }
@@ -130,14 +147,14 @@ public class CottonCloudEntity extends Entity {
                 if (p instanceof LivingEntity l) l.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 120, 0));
             }
         }
-        sl.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 0.5, getZ(), 16, 0.8 * cloudScale(), 0.3, 0.8 * cloudScale(), 0.03);
+        Fx.spray(sl, FxThemes.MAGIC_COTTON, FxOld.CLOUD, getX(), getY() + 0.5, getZ(), 16, 0.8 * cloudScale(), 0.3, 0.8 * cloudScale(), 0.03);
         discard();
     }
 
     private void fx() {
-        if (tickCount % 3 != 0) return;
+        if (tickCount % 3 != 0 || hidden()) return;
         float s = cloudScale();
-        level().addParticle(mode() == BURST ? ParticleTypes.POOF : ParticleTypes.CLOUD, getX() + (random.nextDouble() - 0.5) * 2.2 * s, getY() + 0.2 + random.nextDouble() * 0.6 * s,
+        level().addParticle(mode() == BURST ? Fx.options(FxThemes.MAGIC_COTTON, FxOld.POOF) : Fx.options(FxThemes.MAGIC_COTTON, FxOld.CLOUD), getX() + (random.nextDouble() - 0.5) * 2.2 * s, getY() + 0.2 + random.nextDouble() * 0.6 * s,
                 getZ() + (random.nextDouble() - 0.5) * 2.2 * s, 0, 0.01, 0);
     }
 

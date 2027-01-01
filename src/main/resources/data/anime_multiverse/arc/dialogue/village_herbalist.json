@@ -1,0 +1,42 @@
+{
+  "_why": "5.34.0: the village witches of the Witches' Forest; plain voices that point at the Queen, the Magic Room Key and the gate ring.",
+  "character": "village_herbalist",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Careful, that is nightshade you are standing on. Not that it would stop you.",
+        "key": "arc.dialogue.village_herbalist.1",
+        "first": true
+      },
+      {
+        "text": "Moss, bark, one spoon of moonlight. That is a whole afternoon's work.",
+        "key": "arc.dialogue.village_herbalist.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "The huts hold chests of what we could spare. Take little, the forest counts.",
+        "key": "arc.dialogue.village_herbalist.3"
+      },
+      {
+        "text": "Poison breath, that is what the Queen leans on. Bring milk, or bring luck.",
+        "key": "arc.dialogue.village_herbalist.4"
+      },
+      {
+        "text": "Rouge sleeps by the plaza. She knows the thread of everyone who passes.",
+        "key": "arc.dialogue.village_herbalist.5"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Wash your hands, those leaves bite.",
+        "key": "arc.dialogue.village_herbalist.6"
+      },
+      {
+        "text": "Go on, the herbs will not pick themselves.",
+        "key": "arc.dialogue.village_herbalist.7"
+      }
+    ]
+  }
+}

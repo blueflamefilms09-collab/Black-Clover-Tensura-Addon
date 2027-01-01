@@ -10,7 +10,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /** 0.52: Charmy's cotton sheep (see {@link CottonSheepModel}); a touch under life size, so a cook fits a kitchen cloud. */
 public class CottonSheepRenderer extends MobRenderer<CottonSheepEntity, CottonSheepModel> {
-    static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("nusmp", "textures/entity/cotton_sheep.png");
+    static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/cotton_sheep.png");
 
     public CottonSheepRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new CottonSheepModel(ctx.bakeLayer(CottonSheepModel.LAYER)), 0.6f);
@@ -28,6 +28,11 @@ public class CottonSheepRenderer extends MobRenderer<CottonSheepEntity, CottonSh
 
     @Override
     public ResourceLocation getTextureLocation(CottonSheepEntity e) { return TEX; }
+
+    @Override
+    public void render(CottonSheepEntity e, float yaw, float partial, PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buffers, int light) {
+        if (!e.hidden()) super.render(e, yaw, partial, pose, buffers, light);
+    }
 
     @Override
     protected void scale(CottonSheepEntity e, PoseStack pose, float partial) {
